@@ -52,6 +52,7 @@ import {
   AUTHORITY_V2_LANE,
   V2_GENESIS_PATH,
   V2_GENESIS_SHA256,
+  V2_PINS_PATH,
   V2_SCOPE_EXTENSION_SCHEMA,
   V2_SCOPE_EXTENSIONS,
   parseV2Genesis,
@@ -59,6 +60,10 @@ import {
 } from '../src/knowledge/semantics/domainContracts/authorityV2.js';
 import { ALL_DECISION_KEYS, CONTRACTS } from '../src/knowledge/semantics/domainContracts/contracts.js';
 import { createSimulatedAdoption } from '../src/knowledge/semantics/domainContracts/simulation.js';
+import { canonicalJson } from '../src/knowledge/stars/starContent.js';
+import { AI_REVIEWERS_PATH, aiLedgerPath } from '../src/knowledge/stars/aiReleasePolicy.js';
+import { readReviewers } from '../src/knowledge/stars/starReleaseGates.js';
+import { V3_LIBRARY_ID, recordOf, tokenOf } from '../src/knowledge/v3Release/v3Content.js';
 import { checkMarkdownFile } from '../../scripts/check-doc-links.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -239,6 +244,7 @@ describe('Workstream E/F/H/I — OD-DOM-CLUSTERS-94-01 Contracts, Staged Scope-0
             secondaryGatesCleared: true,
             editorialApproved: true,
           });
+          assert.equal(res.allowed, false);
           assert.equal(res.eligible, false);
           assert.equal(res.servingAllowed, false);
           assert.equal(res.ownerAuthorized, false);
@@ -321,5 +327,901 @@ describe('Workstream E/F/H/I — OD-DOM-CLUSTERS-94-01 Contracts, Staged Scope-0
     ]) {
       assert.equal(doc.includes(requiredToken), true, `Missing ${requiredToken} in ${docRel}`);
     }
+  });
+
+  it('hardens trust boundary: rejects bare booleans, mismatched digests, non-released candidates, unauthorized profiles, unpinned scope-004, and missing secondarySubGates; permits only complete verified evidence', () => {
+    const realPinsV2 = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, V2_PINS_PATH), 'utf8'));
+    const realReviewers = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, AI_REVIEWERS_PATH), 'utf8'));
+    const realLedger = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, aiLedgerPath(V3_LIBRARY_ID)), 'utf8'));
+    const realReleaseArtifact = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8'));
+
+    // Default runtime artifacts on current main must keep every Cluster-94 unit strictly INERT / WITHHELD
+    for (const uid of CLUSTER94_UNIT_IDS) {
+      const cid = tokenOf(uid);
+      assert.equal(realReleaseArtifact.candidates.some((c) => c.candidateId === cid && c.publication === 'released'), false);
+      assert.equal(realLedger.entries.some((e) => e.starId === cid), false);
+    }
+    const defaultRuntimeProbe = evaluateCluster94ReleaseEligibility({
+      cell: 'da_la:tu_tuc',
+      unitId: 'P2:da_la:tu_tuc:1',
+      authorityAccessors: {
+        inspectAuthority,
+        decisionLanes,
+        activeDecisions,
+        scopeExtensions: V2_SCOPE_EXTENSIONS,
+        adoptionPinsV2: realPinsV2,
+      },
+      ownerAuthorized: true,
+      authorityContext: { ownerAuthorized: true },
+      secondaryGatesCleared: true,
+      editorialApproved: true,
+    });
+    assert.equal(defaultRuntimeProbe.allowed, false);
+    assert.equal(defaultRuntimeProbe.eligible, false);
+    assert.equal(defaultRuntimeProbe.servingAllowed, false);
+    assert.equal(defaultRuntimeProbe.ownerAuthorized, false);
+    assert.equal(defaultRuntimeProbe.status, 'WITHHELD');
+    assert.ok(defaultRuntimeProbe.reasons.includes('AUTHORITY_V2_SCOPE_004_NOT_PINNED'));
+    assert.ok(defaultRuntimeProbe.reasons.includes('RAW_BOOLEAN_OWNER_AUTHORIZED_WITHOUT_EVIDENCE'));
+    assert.ok(defaultRuntimeProbe.reasons.includes('RAW_BOOLEAN_SECONDARY_GATES_WITHOUT_EVIDENCE'));
+    assert.ok(defaultRuntimeProbe.reasons.includes('RAW_BOOLEAN_EDITORIAL_APPROVED_WITHOUT_EVIDENCE'));
+
+    // Build a complete, test-scoped (non-hardcoded) adopted capability + pin + secondaryGateEvidence + releaseEvidence fixture
+    const targetCell = 'da_la:tu_tuc';
+    const targetUnitId = 'P2:da_la:tu_tuc:1';
+    const targetSpec = getCluster94CellSpec(targetCell);
+    const targetCluster = CLUSTER94_CLUSTERS[targetSpec.clusterId];
+    const targetCandidateId = tokenOf(targetUnitId);
+    const trustedBaseRev = 'b'.repeat(40);
+    const scope004Text = JSON.stringify({
+      schema: V2_SCOPE_EXTENSION_SCHEMA,
+      lane: AUTHORITY_V2_LANE,
+      purpose: 'SYNTHETIC_TEST_FIXTURE for OD-DOM-CLUSTERS-94-01',
+      extendsGenesisSha256: V2_GENESIS_SHA256,
+      ownerInstruction: {
+        decisionId: 'OD-DOM-CLUSTERS-94-01',
+        url: 'https://github.com/hptbee/b3_tuvi/pull/999999#issuecomment-1',
+        verbatim: 'SYNTHETIC TEST FIXTURE',
+        recordedBy: 'test fixture',
+      },
+      contracts: CLUSTER94_AUTHORITY_CONTRACTS,
+    }, null, 2) + '\n';
+    const scope004Sha = lfSha256(scope004Text);
+    const adoptionRecordSha = 'c'.repeat(64);
+    const pinnedScopeExtensions = [
+      ...V2_SCOPE_EXTENSIONS,
+      { path: CLUSTER94_LIVE_AUTHORITY_SCOPE_PATH, sha256: scope004Sha, active: true, problems: [] },
+    ];
+    const testPinsV2 = {
+      scopeExtensions: pinnedScopeExtensions,
+      [CLUSTER94_LIVE_AUTHORITY_SCOPE_PATH]: scope004Sha,
+      recordPins: [...realPinsV2, adoptionRecordSha],
+    };
+
+    const syntheticCap = Object.freeze({ kind: 'synthetic-test-only-capability' });
+    const activeSet = new Set([
+      targetCluster.authorityDecisionKey,
+      'MDC-D3/1#L-10',
+    ]);
+    const lanesMap = {
+      [targetCluster.authorityDecisionKey]: AUTHORITY_V2_LANE,
+      'MDC-D3/1#L-10': AUTHORITY_V2_LANE,
+    };
+    const reportObj = {
+      mode: 'OWNER_ADOPTION_V2',
+      lane: AUTHORITY_V2_LANE,
+      adopted: true,
+      simulated: false,
+      genesisSha256: V2_GENESIS_SHA256,
+      trustedBaseRevision: trustedBaseRev,
+      problems: [],
+      scopeExtensions: [
+        ...V2_SCOPE_EXTENSIONS.map((x) => ({ ...x, active: true, problems: [] })),
+        { path: CLUSTER94_LIVE_AUTHORITY_SCOPE_PATH, sha256: scope004Sha, active: true, problems: [] },
+      ],
+      contracts: {
+        [targetCluster.contractId]: {
+          lane: AUTHORITY_V2_LANE,
+          adopted: true,
+          decisions: [targetCluster.decisionKey],
+          problems: [],
+        },
+      },
+      decisions: [...activeSet],
+    };
+    const testAccessors = {
+      inspectAuthority: (c) => (c === syntheticCap ? reportObj : inspectAuthority(c)),
+      decisionLanes: (c) => (c === syntheticCap ? lanesMap : decisionLanes(c)),
+      activeDecisions: (c) => (c === syntheticCap ? activeSet : activeDecisions(c)),
+      scopeExtensions: pinnedScopeExtensions,
+      adoptionPinsV2: testPinsV2,
+    };
+    const testAuthorityContext = {
+      trustedBaseRevision: trustedBaseRev,
+      scope004Sha256: scope004Sha,
+      scope004Text,
+      adoptionRecordSha256: adoptionRecordSha,
+      capabilitySnapshot: {
+        mode: 'OWNER_ADOPTION_V2',
+        adopted: true,
+        simulated: false,
+        trustedBaseRevision: trustedBaseRev,
+        genesisSha256: V2_GENESIS_SHA256,
+        decisions: [...activeSet],
+      },
+    };
+    const makeSecondaryApproval = (gateId, approvedAt = '2026-12-01T09:00:00Z') => {
+      const approvalRecord = {
+        gateId,
+        status: 'CLEARED',
+        approvedBy: 'hptbee',
+        approvedAt,
+      };
+      const recordText = `${JSON.stringify(approvalRecord)}\n`;
+      return {
+        gateId,
+        status: 'CLEARED',
+        approvalRecord,
+        recordText,
+        recordSha256: lfSha256(recordText),
+      };
+    };
+    const testSecondaryGateEvidence = {
+      'MDC-D3/1': { gateId: 'MDC-D3/1', status: 'CLEARED', decisionKey: 'MDC-D3/1#L-10' },
+      'OD-SUP-QUANTITY-01': makeSecondaryApproval('OD-SUP-QUANTITY-01'),
+      'OD-SUP-VERB-HAO-01': makeSecondaryApproval('OD-SUP-VERB-HAO-01'),
+    };
+
+    const definition = {
+      schema: 'b3.v3-publication-definition/1',
+      unitId: targetUnitId,
+      scope: 'STAR_PLACEMENT',
+      anchors: {
+        hostStarId: 'da_la',
+        functionPalaceId: 'tu_tuc',
+        cohostStarIds: [],
+      },
+      attributes: {
+        valence: 'UNFAVOURABLE',
+      },
+    };
+    const editorialDefinition = {
+      candidateVersion: 'v3-test-1',
+      editorial: {
+        paragraphs: ['Synthetic verified fixture text for Đà La tại Tử Tức.'],
+        conditionVi: 'Đà La cư cung Tử Tức.',
+        exclusionVi: 'Chưa nêu ngoại lệ.',
+        cautionVi: 'Đây là lời luận truyền thống, không phải khẳng định chắc chắn.',
+        detailVi: 'Diễn giải kiểm thử đơn vị theo đúng hợp đồng b3-release-policy/3.',
+        relationNoticeVi: 'Không gộp nghĩa với sao khác.',
+        attributionVi: 'Tử Vi Đẩu Số Toàn Thư (mẫu kiểm thử).',
+        sourceDisclosureVi: 'Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.',
+      },
+    };
+    const v3Rec = recordOf(definition, editorialDefinition);
+    const { publicContent, contentDigest, sourceRevision, editorialVersion } = v3Rec;
+    const dimensionsPass = {
+      source_fidelity: 'PASS',
+      conditional_applicability: 'PASS',
+      polarity_preservation: 'PASS',
+      vietnamese_accuracy: 'PASS',
+      disputes_and_gaps: 'PASS',
+      unsupported_assertions: 'PASS',
+      provenance_and_rights_constraints: 'PASS',
+    };
+    const reportPath = `docs/knowledge/releases/${V3_LIBRARY_ID}/ai-reviews/${targetCandidateId}-${contentDigest.slice(0, 12)}.json`;
+    const reportJson = {
+      schema: 'b3.ai-review-report/1',
+      libraryId: V3_LIBRARY_ID,
+      starId: targetCandidateId,
+      reviewedDigest: contentDigest,
+      profileId: 'carbon-high-editorial',
+      model: 'gemini-4-carbon-high',
+      rubricVersion: 'b3-ai-editorial-rubric/1',
+      reviewedAt: '2026-12-01T10:00:00Z',
+      decision: 'approved',
+      dimensions: Object.fromEntries(
+        Object.entries(dimensionsPass).map(([k, verdict]) => [k, { verdict, findings: [] }]),
+      ),
+      summary: 'Synthetic complete b3-release-policy/3 editorial approval for test fixture.',
+      unresolved: { sourceAuthentication: 'UNRESOLVED', rights: 'UNRESOLVED' },
+      provenanceEvidence: 'synthetic-session-001',
+    };
+    const reportText = `${JSON.stringify(reportJson, null, 2)}\n`;
+    const reportSha256 = lfSha256(reportText);
+    const makeReleaseEvidence = (overrides = {}) => ({
+      policy: 'b3-release-policy/3',
+      candidate: {
+        candidateId: targetCandidateId,
+        publication: 'released',
+        contentDigest,
+        publicContent,
+        ...(overrides.candidate ?? {}),
+      },
+      ledgerEntry: {
+        recordId: `${V3_LIBRARY_ID}.${targetCandidateId}`,
+        starId: targetCandidateId,
+        contentDigest,
+        sourceRevision,
+        editorialVersion,
+        aiVerification: [
+          {
+            decision: 'approved',
+            profileId: 'carbon-high-editorial',
+            model: 'gemini-4-carbon-high',
+            rubricVersion: 'b3-ai-editorial-rubric/1',
+            reviewedAt: '2026-12-01T10:00:00Z',
+            reviewedDigest: contentDigest,
+            reportPath,
+            reportSha256,
+            dimensions: dimensionsPass,
+          },
+        ],
+        sourceAuthentication: { status: 'UNRESOLVED' },
+        rights: { status: 'UNRESOLVED' },
+        ...(overrides.ledgerEntry ?? {}),
+      },
+      editorialVerification: {
+        policy: 'b3-release-policy/3',
+        status: 'approved',
+        reviewedDigest: contentDigest,
+        profileId: 'carbon-high-editorial',
+        reviewerModel: 'gemini-4-carbon-high',
+        rubricVersion: 'b3-ai-editorial-rubric/1',
+        reportPath,
+        reportSha256,
+        ...(overrides.editorialVerification ?? {}),
+      },
+      reviewerProfiles: overrides.reviewerProfiles ?? realReviewers.profiles,
+      reportText: overrides.reportText !== undefined ? overrides.reportText : reportText,
+      ...(overrides.humanReviewers !== undefined ? { humanReviewers: overrides.humanReviewers } : {}),
+      ...(overrides.definition !== undefined ? { definition: overrides.definition } : {}),
+      ...(overrides.editorialDefinition !== undefined ? { editorialDefinition: overrides.editorialDefinition } : {}),
+    });
+
+    const baseValidArgs = {
+      cell: targetCell,
+      unitId: targetUnitId,
+      capability: syntheticCap,
+      authorityContext: testAuthorityContext,
+      authorityAccessors: testAccessors,
+      adoptionPinsV2: testPinsV2,
+      secondaryGateEvidence: testSecondaryGateEvidence,
+      releaseEvidence: makeReleaseEvidence(),
+    };
+
+    // 1) Valid complete evidence succeeds even WITHOUT raw caller booleans
+    const okRes = evaluateCluster94ReleaseEligibility(baseValidArgs);
+    assert.equal(okRes.allowed, true);
+    assert.equal(okRes.eligible, true);
+    assert.equal(okRes.servingAllowed, true);
+    assert.equal(okRes.ownerAuthorized, true);
+    assert.equal(okRes.status, 'ELIGIBLE_UNDER_ADOPTED_SCOPE');
+    assert.equal(okRes.contractStatus, 'ADOPTED');
+    assert.equal(okRes.candidateId, targetCandidateId);
+    assert.equal(okRes.contentDigest, contentDigest);
+    assert.deepEqual(okRes.reasons, []);
+
+    // 2) createSimulatedAdoption() MUST FAIL CLOSED even with valid pins + secondaryGateEvidence + releaseEvidence
+    const simCap = createSimulatedAdoption();
+    const simFail = evaluateCluster94ReleaseEligibility({
+      ...baseValidArgs,
+      capability: simCap,
+      authorityAccessors: {
+        ...testAccessors,
+        inspectAuthority,
+        decisionLanes,
+        activeDecisions,
+      },
+      ownerAuthorized: true,
+    });
+    assert.equal(simFail.allowed, false);
+    assert.equal(simFail.eligible, false);
+    assert.equal(simFail.servingAllowed, false);
+    assert.equal(simFail.ownerAuthorized, false);
+
+    // 3) Unpinned scope-004 (missing sha256, missing adoptionPinsV2, realPinsV2, or mismatched pin) FAILS CLOSED
+    assert.equal(isCluster94ScopePinned([{ path: CLUSTER94_LIVE_AUTHORITY_SCOPE_PATH }]), false);
+    assert.equal(isCluster94ScopePinned(pinnedScopeExtensions, realPinsV2), false);
+    assert.equal(isCluster94ScopePinned(pinnedScopeExtensions, { [CLUSTER94_LIVE_AUTHORITY_SCOPE_PATH]: '0'.repeat(64) }), false);
+    assert.equal(isCluster94AdoptedInAuthority(syntheticCap, targetCluster.clusterId, {
+      ...testAccessors,
+      adoptionPinsV2: undefined,
+    }), false);
+    for (const badPins of [
+      null,
+      realPinsV2,
+      { [CLUSTER94_LIVE_AUTHORITY_SCOPE_PATH]: '0'.repeat(64) },
+      { [CLUSTER94_LIVE_AUTHORITY_SCOPE_PATH]: 'not-a-sha256' },
+    ]) {
+      const r = evaluateCluster94ReleaseEligibility({
+        ...baseValidArgs,
+        adoptionPinsV2: badPins,
+        authorityAccessors: { ...testAccessors, adoptionPinsV2: badPins },
+      });
+      assert.equal(r.allowed, false);
+      assert.equal(r.eligible, false);
+    }
+
+    // 4) Missing secondarySubGates decision (inactive MDC-D3/1#L-10, missing gate entry, or bare boolean) FAILS CLOSED
+    const activeWithoutD3 = new Set([targetCluster.authorityDecisionKey]);
+    const noD3Res = evaluateCluster94ReleaseEligibility({
+      ...baseValidArgs,
+      secondaryGatesCleared: true,
+      authorityAccessors: {
+        ...testAccessors,
+        activeDecisions: () => activeWithoutD3,
+      },
+    });
+    assert.equal(noD3Res.allowed, false);
+    assert.equal(noD3Res.eligible, false);
+    assert.ok(noD3Res.reasons.includes('SECONDARY_SUB_GATE_DECISION_INACTIVE:MDC-D3/1#L-10'));
+    assert.ok(noD3Res.reasons.includes('RAW_BOOLEAN_SECONDARY_GATES_WITHOUT_EVIDENCE'));
+
+    const bareBoolSecRes = evaluateCluster94ReleaseEligibility({
+      ...baseValidArgs,
+      secondaryGatesCleared: true,
+      secondaryGateEvidence: {
+        ...testSecondaryGateEvidence,
+        'OD-SUP-QUANTITY-01': true,
+      },
+    });
+    assert.equal(bareBoolSecRes.allowed, false);
+    assert.ok(bareBoolSecRes.reasons.includes('SECONDARY_SUB_GATE_UNRESOLVED:OD-SUP-QUANTITY-01'));
+
+    const missingDigestSecRes = evaluateCluster94ReleaseEligibility({
+      ...baseValidArgs,
+      secondaryGateEvidence: {
+        ...testSecondaryGateEvidence,
+        'OD-SUP-VERB-HAO-01': { status: 'CLEARED' },
+      },
+    });
+    assert.equal(missingDigestSecRes.allowed, false);
+    assert.ok(missingDigestSecRes.reasons.includes('SECONDARY_SUB_GATE_UNRESOLVED:OD-SUP-VERB-HAO-01'));
+
+    // 5) Mismatched contentDigest (ledger, publicContent, editorialVerification, or reportText) FAILS CLOSED
+    const badDigest = '9'.repeat(64);
+    for (const badRel of [
+      makeReleaseEvidence({ ledgerEntry: { contentDigest: badDigest } }),
+      makeReleaseEvidence({ candidate: { contentDigest: badDigest } }),
+      makeReleaseEvidence({ candidate: { publicContent: { ...publicContent, paragraphs: ['tampered'] } } }),
+      makeReleaseEvidence({ editorialVerification: { reviewedDigest: badDigest } }),
+      makeReleaseEvidence({ reportText: reportText.replace('synthetic-session-001', 'tampered-session') }),
+    ]) {
+      const r = evaluateCluster94ReleaseEligibility({
+        ...baseValidArgs,
+        editorialApproved: true,
+        releaseEvidence: badRel,
+      });
+      assert.equal(r.allowed, false);
+      assert.equal(r.eligible, false);
+      assert.ok(r.reasons.includes('RAW_BOOLEAN_EDITORIAL_APPROVED_WITHOUT_EVIDENCE'));
+    }
+
+    // 6) Non-released candidate FAILS CLOSED
+    for (const pub of ['withheld', 'WITHHELD', 'staged', undefined]) {
+      const r = evaluateCluster94ReleaseEligibility({
+        ...baseValidArgs,
+        editorialApproved: true,
+        releaseEvidence: makeReleaseEvidence({ candidate: { publication: pub } }),
+      });
+      assert.equal(r.allowed, false);
+      assert.ok(r.reasons.includes('RELEASE_CANDIDATE_NOT_RELEASED'));
+    }
+
+    // 7) Unauthorized reviewer profile / bad model / rejected decision / wrong policy FAILS CLOSED
+    const unauthorizedProfileRes = evaluateCluster94ReleaseEligibility({
+      ...baseValidArgs,
+      editorialApproved: true,
+      releaseEvidence: makeReleaseEvidence({
+        reviewerProfiles: [
+          {
+            profileId: 'carbon-high-editorial',
+            kind: 'ai',
+            provider: 'google',
+            model: 'gemini-4-carbon-high',
+            rubricVersion: 'b3-ai-editorial-rubric/1',
+            roles: ['ai_editorial_verification'],
+            tier: 'default',
+            authorized: false,
+            registration: {
+              basis: 'OWNER_DELEGATION',
+              decisionId: 'OD-REV-DEFAULT-AGY-01',
+              registeredBy: { kind: 'ai-agent', agent: 'antigravity-argon', model: 'gemini-4-argon-high' },
+              registeredAt: '2026-11-17T18:04:00Z',
+            },
+          },
+        ],
+      }),
+    });
+    assert.equal(unauthorizedProfileRes.allowed, false);
+    assert.ok(unauthorizedProfileRes.reasons.includes('EDITORIAL_PROFILE_NOT_AUTHORIZED'));
+
+    const unknownModelRes = evaluateCluster94ReleaseEligibility({
+      ...baseValidArgs,
+      releaseEvidence: makeReleaseEvidence({
+        editorialVerification: { reviewerModel: 'unapproved-model-x' },
+      }),
+    });
+    assert.equal(unknownModelRes.allowed, false);
+    assert.ok(unknownModelRes.reasons.includes('EDITORIAL_MODEL_MISMATCH'));
+
+    const emptyProfilesRes = evaluateCluster94ReleaseEligibility({
+      ...baseValidArgs,
+      releaseEvidence: makeReleaseEvidence({ reviewerProfiles: [] }),
+    });
+    assert.equal(emptyProfilesRes.allowed, false);
+    assert.ok(emptyProfilesRes.reasons.includes('EDITORIAL_PROFILE_UNAUTHORIZED'));
+
+    const rejectedRes = evaluateCluster94ReleaseEligibility({
+      ...baseValidArgs,
+      editorialApproved: true,
+      releaseEvidence: makeReleaseEvidence({
+        editorialVerification: { status: 'rejected' },
+      }),
+    });
+    assert.equal(rejectedRes.allowed, false);
+    assert.ok(rejectedRes.reasons.includes('EDITORIAL_APPROVAL_REQUIRED:b3-release-policy/3'));
+
+    // 8) Explicitly passing false on any gate flag fails closed even with valid evidence
+    const explicitDenyRes = evaluateCluster94ReleaseEligibility({
+      ...baseValidArgs,
+      secondaryGatesCleared: false,
+    });
+    assert.equal(explicitDenyRes.allowed, false);
+    assert.ok(explicitDenyRes.reasons.includes('SECONDARY_GATES_EXPLICITLY_DENIED'));
+
+    // 9) C94-SEC-01: missing/CRLF/incomplete reportText, missing provenanceEvidence/escalationReason, or open HIGH finding FAIL CLOSED
+    const noReportTextEv = makeReleaseEvidence();
+    delete noReportTextEv.reportText;
+    const missingReportTextRes = evaluateCluster94ReleaseEligibility({
+      ...baseValidArgs,
+      releaseEvidence: noReportTextEv,
+    });
+    assert.equal(missingReportTextRes.allowed, false);
+    assert.ok(missingReportTextRes.reasons.includes('EDITORIAL_REPORT_MISSING'));
+
+    const crlfReportText = reportText.replaceAll('\n', '\r\n');
+    const crlfReportRes = evaluateCluster94ReleaseEligibility({
+      ...baseValidArgs,
+      releaseEvidence: makeReleaseEvidence({
+        reportText: crlfReportText,
+        ledgerEntry: {
+          aiVerification: [{
+            ...makeReleaseEvidence().ledgerEntry.aiVerification[0],
+            reportSha256: lfSha256(crlfReportText),
+          }],
+        },
+      }),
+    });
+    assert.equal(crlfReportRes.allowed, false);
+    assert.ok(crlfReportRes.reasons.includes('EDITORIAL_REPORT_HASH_MISMATCH'));
+
+    const noProvenanceReport = `${JSON.stringify({ ...reportJson, provenanceEvidence: '   ' }, null, 2)}\n`;
+    const noProvenanceRes = evaluateCluster94ReleaseEligibility({
+      ...baseValidArgs,
+      releaseEvidence: makeReleaseEvidence({
+        reportText: noProvenanceReport,
+        ledgerEntry: {
+          aiVerification: [{
+            ...makeReleaseEvidence().ledgerEntry.aiVerification[0],
+            reportSha256: lfSha256(noProvenanceReport),
+          }],
+        },
+      }),
+    });
+    assert.equal(noProvenanceRes.allowed, false);
+    assert.ok(noProvenanceRes.reasons.includes('EDITORIAL_PROVENANCE_EVIDENCE_MISSING'));
+
+    const openHighFindingDims = {
+      ...reportJson.dimensions,
+      source_fidelity: {
+        verdict: 'PASS',
+        findings: [{ severity: 'HIGH', text: 'Blocking defect left open under PASS' }],
+      },
+    };
+    const openHighReport = `${JSON.stringify({ ...reportJson, dimensions: openHighFindingDims }, null, 2)}\n`;
+    const openHighRes = evaluateCluster94ReleaseEligibility({
+      ...baseValidArgs,
+      releaseEvidence: makeReleaseEvidence({
+        reportText: openHighReport,
+        ledgerEntry: {
+          aiVerification: [{
+            ...makeReleaseEvidence().ledgerEntry.aiVerification[0],
+            reportSha256: lfSha256(openHighReport),
+          }],
+        },
+      }),
+    });
+    assert.equal(openHighRes.allowed, false);
+    assert.ok(openHighRes.reasons.includes('EDITORIAL_REPORT_INCONSISTENT'));
+
+    const escReportNoReason = `${JSON.stringify({
+      ...reportJson,
+      profileId: 'carbon-medium-escalation',
+      model: 'gemini-4-carbon-medium',
+    }, null, 2)}\n`;
+    const escNoReasonRes = evaluateCluster94ReleaseEligibility({
+      ...baseValidArgs,
+      releaseEvidence: makeReleaseEvidence({
+        editorialVerification: {
+          profileId: 'carbon-medium-escalation',
+          reviewerModel: 'gemini-4-carbon-medium',
+          reportSha256: lfSha256(escReportNoReason),
+        },
+        ledgerEntry: {
+          aiVerification: [{
+            ...makeReleaseEvidence().ledgerEntry.aiVerification[0],
+            profileId: 'carbon-medium-escalation',
+            model: 'gemini-4-carbon-medium',
+            reportSha256: lfSha256(escReportNoReason),
+          }],
+        },
+        reportText: escReportNoReason,
+      }),
+    });
+    assert.equal(escNoReasonRes.allowed, false);
+    assert.ok(escNoReasonRes.reasons.includes('EDITORIAL_ESCALATION_REASON_MISSING'));
+
+    // 10) C94-SEC-02: OWNER_RECORD enforces exact BOOTSTRAP_OWNER / authorized human product_owner rule
+    const spoofedOwnerRecordRes = evaluateCluster94ReleaseEligibility({
+      ...baseValidArgs,
+      releaseEvidence: makeReleaseEvidence({
+        reviewerProfiles: [
+          {
+            profileId: 'carbon-high-editorial',
+            kind: 'ai',
+            provider: 'google',
+            model: 'gemini-4-carbon-high',
+            rubricVersion: 'b3-ai-editorial-rubric/1',
+            roles: ['ai_editorial_verification'],
+            tier: 'default',
+            registration: {
+              basis: 'OWNER_RECORD',
+              addedBy: 'untrusted-attacker',
+              registeredAt: '2026-11-17T18:04:00Z',
+            },
+          },
+        ],
+      }),
+    });
+    assert.equal(spoofedOwnerRecordRes.allowed, false);
+    assert.ok(spoofedOwnerRecordRes.reasons.includes('EDITORIAL_PROFILE_NOT_AUTHORIZED'));
+
+    const compliantOwnerRecordRes = evaluateCluster94ReleaseEligibility({
+      ...baseValidArgs,
+      releaseEvidence: makeReleaseEvidence({
+        reviewerProfiles: [
+          {
+            profileId: 'carbon-high-editorial',
+            kind: 'ai',
+            provider: 'google',
+            model: 'gemini-4-carbon-high',
+            rubricVersion: 'b3-ai-editorial-rubric/1',
+            roles: ['ai_editorial_verification'],
+            tier: 'default',
+            registration: {
+              basis: 'OWNER_RECORD',
+              addedBy: 'hptbee',
+              registeredAt: '2026-11-17T18:04:00Z',
+            },
+          },
+        ],
+      }),
+    });
+    assert.equal(compliantOwnerRecordRes.allowed, true);
+    assert.equal(compliantOwnerRecordRes.eligible, true);
+
+    // 11) C94-SEC-03: missing publicContent, invalid sourceAuthentication/rights recordedBy, duplicate/trailing JSON, and invalid UTC timestamp FAIL CLOSED
+    const noPublicContentEv = makeReleaseEvidence();
+    delete noPublicContentEv.candidate.publicContent;
+    const noPublicContentRes = evaluateCluster94ReleaseEligibility({
+      ...baseValidArgs,
+      releaseEvidence: noPublicContentEv,
+    });
+    assert.equal(noPublicContentRes.allowed, false);
+    assert.ok(noPublicContentRes.reasons.includes('RELEASE_CANDIDATE_PUBLIC_CONTENT_MISSING'));
+
+    const badRecordedByRes = evaluateCluster94ReleaseEligibility({
+      ...baseValidArgs,
+      releaseEvidence: makeReleaseEvidence({
+        ledgerEntry: {
+          sourceAuthentication: {
+            status: 'AUTHENTICATED',
+            basis: 'Claimed by non-owner',
+            recordedBy: 'non-owner-user',
+            recordedAt: '2026-12-01T10:00:00Z',
+          },
+        },
+      }),
+    });
+    assert.equal(badRecordedByRes.allowed, false);
+    assert.ok(badRecordedByRes.reasons.includes('RELEASE_LEDGER_STATUS_UNAUTHORIZED'));
+
+    const duplicateKeyReportText = reportText.replace('"decision": "approved",', '"decision": "rejected",\n  "decision": "approved",');
+    const duplicateKeyReportRes = evaluateCluster94ReleaseEligibility({
+      ...baseValidArgs,
+      releaseEvidence: makeReleaseEvidence({
+        reportText: duplicateKeyReportText,
+        ledgerEntry: {
+          aiVerification: [{
+            ...makeReleaseEvidence().ledgerEntry.aiVerification[0],
+            reportSha256: lfSha256(duplicateKeyReportText),
+          }],
+        },
+      }),
+    });
+    assert.equal(duplicateKeyReportRes.allowed, false);
+    assert.ok(duplicateKeyReportRes.reasons.includes('EDITORIAL_REPORT_MALFORMED'));
+
+    const trailingGarbageReportText = `${reportText}TRAILING`;
+    const trailingGarbageRes = evaluateCluster94ReleaseEligibility({
+      ...baseValidArgs,
+      releaseEvidence: makeReleaseEvidence({
+        reportText: trailingGarbageReportText,
+        ledgerEntry: {
+          aiVerification: [{
+            ...makeReleaseEvidence().ledgerEntry.aiVerification[0],
+            reportSha256: lfSha256(trailingGarbageReportText),
+          }],
+        },
+      }),
+    });
+    assert.equal(trailingGarbageRes.allowed, false);
+    assert.ok(trailingGarbageRes.reasons.includes('EDITORIAL_REPORT_MALFORMED'));
+
+    const badDateRes = evaluateCluster94ReleaseEligibility({
+      ...baseValidArgs,
+      releaseEvidence: makeReleaseEvidence({
+        ledgerEntry: {
+          aiVerification: [{
+            ...makeReleaseEvidence().ledgerEntry.aiVerification[0],
+            reviewedAt: '2026-02-30T10:00:00Z',
+          }],
+        },
+      }),
+    });
+    assert.equal(badDateRes.allowed, false);
+    assert.ok(badDateRes.reasons.includes('RELEASE_LEDGER_DECISION_MALFORMED'));
+
+    // 12) C94-SEC-04: caller-supplied authorityContext.adoptionPinsV2 alone cannot satisfy pin gate; weak secondaryGateEvidence FAILS CLOSED
+    const contextOnlyPinsRes = evaluateCluster94ReleaseEligibility({
+      ...baseValidArgs,
+      adoptionPinsV2: null,
+      authorityAccessors: {
+        ...testAccessors,
+        adoptionPinsV2: null,
+      },
+      authorityContext: {
+        ...testAuthorityContext,
+        adoptionPinsV2: testPinsV2,
+      },
+    });
+    assert.equal(contextOnlyPinsRes.allowed, false);
+    assert.ok(contextOnlyPinsRes.reasons.includes('AUTHORITY_V2_SCOPE_004_NOT_PINNED'));
+
+    const mismatchedContextPinsRes = evaluateCluster94ReleaseEligibility({
+      ...baseValidArgs,
+      authorityContext: {
+        ...testAuthorityContext,
+        adoptionPinsV2: { [CLUSTER94_LIVE_AUTHORITY_SCOPE_PATH]: '0'.repeat(64) },
+      },
+    });
+    assert.equal(mismatchedContextPinsRes.allowed, false);
+    assert.ok(mismatchedContextPinsRes.reasons.includes('AUTHORITY_V2_SCOPE_004_PIN_MISMATCH'));
+
+    const bareShaSecondaryRes = evaluateCluster94ReleaseEligibility({
+      ...baseValidArgs,
+      secondaryGatesCleared: true,
+      secondaryGateEvidence: {
+        ...testSecondaryGateEvidence,
+        'OD-SUP-QUANTITY-01': { gateId: 'OD-SUP-QUANTITY-01', status: 'CLEARED', evidenceSha256: 'e'.repeat(64) },
+      },
+    });
+    assert.equal(bareShaSecondaryRes.allowed, false);
+    assert.ok(bareShaSecondaryRes.reasons.includes('SECONDARY_SUB_GATE_UNRESOLVED:OD-SUP-QUANTITY-01'));
+
+    const unrelatedKeySecondaryRes = evaluateCluster94ReleaseEligibility({
+      ...baseValidArgs,
+      secondaryGatesCleared: true,
+      secondaryGateEvidence: {
+        ...testSecondaryGateEvidence,
+        'OD-SUP-QUANTITY-01': {
+          gateId: 'OD-SUP-QUANTITY-01',
+          status: 'CLEARED',
+          decisionKey: 'MDC-D3/1#L-10',
+          recordSha256: 'e'.repeat(64),
+        },
+      },
+    });
+    assert.equal(unrelatedKeySecondaryRes.allowed, false);
+    assert.ok(unrelatedKeySecondaryRes.reasons.includes('SECONDARY_SUB_GATE_UNRESOLVED:OD-SUP-QUANTITY-01'));
+
+    // 13) C94-F1..F4 regression checks:
+    // C94-F1: publicContent-only hash (without v3Content recordOf envelope) FAILS CLOSED; definition+editorialDefinition parity PASSES
+    const publicContentOnlyHash = lfSha256(canonicalJson(publicContent));
+    const barePcReportText = `${JSON.stringify({ ...reportJson, reviewedDigest: publicContentOnlyHash }, null, 2)}\n`;
+    const barePcRes = evaluateCluster94ReleaseEligibility({
+      ...baseValidArgs,
+      releaseEvidence: makeReleaseEvidence({
+        candidate: { contentDigest: publicContentOnlyHash },
+        ledgerEntry: {
+          contentDigest: publicContentOnlyHash,
+          aiVerification: [{
+            ...makeReleaseEvidence().ledgerEntry.aiVerification[0],
+            reviewedDigest: publicContentOnlyHash,
+            reportPath: `docs/knowledge/releases/${V3_LIBRARY_ID}/ai-reviews/${targetCandidateId}-${publicContentOnlyHash.slice(0, 12)}.json`,
+            reportSha256: lfSha256(barePcReportText),
+          }],
+        },
+        editorialVerification: {
+          reviewedDigest: publicContentOnlyHash,
+          reportPath: `docs/knowledge/releases/${V3_LIBRARY_ID}/ai-reviews/${targetCandidateId}-${publicContentOnlyHash.slice(0, 12)}.json`,
+          reportSha256: lfSha256(barePcReportText),
+        },
+        reportText: barePcReportText,
+      }),
+    });
+    assert.equal(barePcRes.allowed, false);
+    assert.ok(barePcRes.reasons.includes('RELEASE_CANDIDATE_DIGEST_MISMATCH'));
+
+    const withDefsRes = evaluateCluster94ReleaseEligibility({
+      ...baseValidArgs,
+      releaseEvidence: makeReleaseEvidence({ definition, editorialDefinition }),
+    });
+    assert.equal(withDefsRes.allowed, true);
+
+    // C94-F2 & C94-F3: unmapped sub-gate decisionPinValid requires non-null recordPins, and invalid approvalRecord still fails even with decisionPinValid
+    const gatePinKey = 'MDC-SUP-QUANTITY-01/1#OD-SUP-QUANTITY-01';
+    const gatePinSha = '7'.repeat(64);
+    const gatePinActive = new Set([...activeSet, gatePinKey]);
+    const gatePinLanes = { ...lanesMap, [gatePinKey]: AUTHORITY_V2_LANE };
+    const pinsWithoutRecordPins = {
+      scopeExtensions: pinnedScopeExtensions,
+      [CLUSTER94_LIVE_AUTHORITY_SCOPE_PATH]: scope004Sha,
+    };
+    const missingRecordPinsRes = evaluateCluster94ReleaseEligibility({
+      ...baseValidArgs,
+      adoptionPinsV2: pinsWithoutRecordPins,
+      authorityAccessors: {
+        ...testAccessors,
+        adoptionPinsV2: pinsWithoutRecordPins,
+        activeDecisions: () => gatePinActive,
+        decisionLanes: () => gatePinLanes,
+      },
+      secondaryGateEvidence: {
+        ...testSecondaryGateEvidence,
+        'OD-SUP-QUANTITY-01': {
+          gateId: 'OD-SUP-QUANTITY-01',
+          status: 'CLEARED',
+          decisionKey: gatePinKey,
+          recordSha256: gatePinSha,
+        },
+      },
+    });
+    assert.equal(missingRecordPinsRes.allowed, false);
+    assert.ok(missingRecordPinsRes.reasons.includes('SECONDARY_SUB_GATE_UNRESOLVED:OD-SUP-QUANTITY-01'));
+
+    const pinsWithGatePin = {
+      ...testPinsV2,
+      recordPins: [...testPinsV2.recordPins, gatePinSha],
+    };
+    const validDecisionPinRes = evaluateCluster94ReleaseEligibility({
+      ...baseValidArgs,
+      adoptionPinsV2: pinsWithGatePin,
+      authorityAccessors: {
+        ...testAccessors,
+        adoptionPinsV2: pinsWithGatePin,
+        activeDecisions: () => gatePinActive,
+        decisionLanes: () => gatePinLanes,
+      },
+      secondaryGateEvidence: {
+        ...testSecondaryGateEvidence,
+        'OD-SUP-QUANTITY-01': {
+          gateId: 'OD-SUP-QUANTITY-01',
+          status: 'CLEARED',
+          decisionKey: gatePinKey,
+          recordSha256: gatePinSha,
+        },
+      },
+    });
+    assert.equal(validDecisionPinRes.allowed, true);
+
+    const poisonedApprovalWithPinRes = evaluateCluster94ReleaseEligibility({
+      ...baseValidArgs,
+      adoptionPinsV2: pinsWithGatePin,
+      authorityAccessors: {
+        ...testAccessors,
+        adoptionPinsV2: pinsWithGatePin,
+        activeDecisions: () => gatePinActive,
+        decisionLanes: () => gatePinLanes,
+      },
+      secondaryGateEvidence: {
+        ...testSecondaryGateEvidence,
+        'OD-SUP-QUANTITY-01': {
+          gateId: 'OD-SUP-QUANTITY-01',
+          status: 'CLEARED',
+          decisionKey: gatePinKey,
+          recordSha256: gatePinSha,
+          approvalRecord: { gateId: 'OD-SUP-QUANTITY-01', status: 'CLEARED', approvedBy: 'attacker', approvedAt: '2026-12-01T09:00:00Z' },
+        },
+      },
+    });
+    assert.equal(poisonedApprovalWithPinRes.allowed, false);
+    assert.ok(poisonedApprovalWithPinRes.reasons.includes('SECONDARY_SUB_GATE_UNRESOLVED:OD-SUP-QUANTITY-01'));
+
+    // C94-F4: readReviewers() Map entries (with authorized/futureDated keys) work for authorized product_owner and fail for unauthorized Map entries
+    const readHumanMap = readReviewers(JSON.stringify({
+      schema: 'b3.authorized-reviewers/1',
+      reviewers: [
+        {
+          reviewerId: 'owner-delegate-1',
+          displayName: 'Authorized Product Owner',
+          githubLogin: 'authorized-po',
+          roles: ['product_owner'],
+          kind: 'human',
+          addedBy: 'hptbee',
+          addedAt: '2026-11-01T00:00:00Z',
+        },
+        {
+          reviewerId: 'future-po-2',
+          displayName: 'Future Product Owner',
+          githubLogin: 'future-po',
+          roles: ['product_owner'],
+          kind: 'human',
+          addedBy: 'hptbee',
+          addedAt: '2026-12-05T00:00:00Z',
+        },
+      ],
+    }), Date.parse('2026-12-01T00:00:00Z')).value;
+
+    const authorizedHumanMapRes = evaluateCluster94ReleaseEligibility({
+      ...baseValidArgs,
+      releaseEvidence: makeReleaseEvidence({
+        humanReviewers: readHumanMap,
+        reviewerProfiles: [
+          {
+            profileId: 'carbon-high-editorial',
+            kind: 'ai',
+            provider: 'google',
+            model: 'gemini-4-carbon-high',
+            rubricVersion: 'b3-ai-editorial-rubric/1',
+            roles: ['ai_editorial_verification'],
+            tier: 'default',
+            registration: {
+              basis: 'OWNER_RECORD',
+              addedBy: 'authorized-po',
+              registeredAt: '2026-11-17T18:04:00Z',
+            },
+          },
+        ],
+      }),
+    });
+    assert.equal(authorizedHumanMapRes.allowed, true);
+
+    const futureHumanMapRes = evaluateCluster94ReleaseEligibility({
+      ...baseValidArgs,
+      releaseEvidence: makeReleaseEvidence({
+        humanReviewers: readHumanMap,
+        reviewerProfiles: [
+          {
+            profileId: 'carbon-high-editorial',
+            kind: 'ai',
+            provider: 'google',
+            model: 'gemini-4-carbon-high',
+            rubricVersion: 'b3-ai-editorial-rubric/1',
+            roles: ['ai_editorial_verification'],
+            tier: 'default',
+            registration: {
+              basis: 'OWNER_RECORD',
+              addedBy: 'future-po',
+              registeredAt: '2026-11-17T18:04:00Z',
+            },
+          },
+        ],
+      }),
+    });
+    assert.equal(futureHumanMapRes.allowed, false);
+    assert.ok(futureHumanMapRes.reasons.includes('EDITORIAL_PROFILE_NOT_AUTHORIZED'));
   });
 });
