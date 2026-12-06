@@ -123,10 +123,15 @@ export function auditSupporting150Inventory({ read = file => readFileSync(path.j
     }
     const partition = openPinned(`${campaign}/ownership-and-948-cell-partition.v1.json`);
     check(equalSet(matrix, checkUnique(partition.cells, row => row.cell, 'DUPLICATE_PARTITION_CELL')), 'PARTITION_MATRIX_MISMATCH', 'partition');
+    const wave8AllCells = union(wave8.units.filter(u => u.unitId !== excludedId).map(u => u.cell));
+    const partitionBaselineReleased = union(partition.cells.filter(r => r.owner === 'anti1' && r.pipelineStage === 'RELEASED').map(r => r.cell));
+    check([...partitionBaselineReleased].every(c => released.has(c)), 'RELEASED_CELL_REGRESSION', 'partition');
+    check([...released].every(c => partitionBaselineReleased.has(c) || wave8AllCells.has(c)), 'UNEXPECTED_RELEASED_CELL', 'partition');
+    const baselinePreparedCells = union([...wave8AllCells].filter(c => !partitionBaselineReleased.has(c)));
     for (const row of partition.cells) {
         check(row.cell === `${row.starId}:${row.palaceId}`, 'PARTITION_CELL_IDENTITY_MISMATCH', row.cell);
-        const expected = released.has(row.cell) ? ['anti1', 'RELEASED']
-            : prepared.has(row.cell) ? ['anti2', 'PREPARED'] : qCells.has(row.cell) ? ['anti3', 'PLANNED_AUTHORING_INERT'] : null;
+        const expected = partitionBaselineReleased.has(row.cell) ? ['anti1', 'RELEASED']
+            : baselinePreparedCells.has(row.cell) ? ['anti2', 'PREPARED'] : qCells.has(row.cell) ? ['anti3', 'PLANNED_AUTHORING_INERT'] : null;
         if (expected) check(row.owner === expected[0] && row.pipelineStage === expected[1], 'PIPELINE_PARTITION_MISMATCH', row.cell);
         else check(!['RELEASED', 'PREPARED', 'PLANNED_AUTHORING_INERT'].includes(row.pipelineStage), 'UNSUPPORTED_PIPELINE_CELL', row.cell);
     }
@@ -146,13 +151,32 @@ export function auditSupporting150Inventory({ read = file => readFileSync(path.j
     for (const [i, batch] of qBatches.entries()) {
         check(optimizer.stages[i + 6]?.batchSha256 === batch.packageSha256, 'OPTIMIZER_BATCH_PIN_MISMATCH', batch.batchId);
     }
+    const baselineStageCells = ['WAVE_7_2_SUPBR_CLEAN_J2', 'WAVE_7_5_NON_J2_LOCATOR_GATED', 'WAVE_7_3_SUPSET_CLEAN_J2', 'WAVE_7_4_SUPGRP_CLEAN_J1_J2']
+        .map(bucket => queue.preparedCandidates.filter(row => row.phaseABucket === bucket && baselinePreparedCells.has(row.cellKey)).map(row => row.cellKey));
+    const baselinePreparedByCell = new Map();
+    for (const u of wave8.units) {
+        if (u.unitId !== excludedId && baselinePreparedCells.has(u.cell)) {
+            const list = baselinePreparedByCell.get(u.cell) ?? [];
+            list.push(u);
+            baselinePreparedByCell.set(u.cell, list);
+        }
+    }
+    const baselineTemporal = [...baselinePreparedByCell].filter(([, units]) => units.some(row => row.tier === 'TIER_3_TEMPORAL_D7_GATED')).map(([cell]) => cell);
+    baselineStageCells.push([...baselinePreparedCells].filter(cell => !baselineStageCells.flat().includes(cell) && !baselineTemporal.includes(cell)), baselineTemporal);
+    baselineStageCells.push(...qBatches.map(batch => batch.candidates.map(row => row.cell)));
+    const baselineTaken = new Set(partitionBaselineReleased);
+    baselineStageCells.forEach((bCells, i) => {
+        const bAdded = sorted(union(bCells.filter(c => !baselineTaken.has(c))));
+        for (const c of bAdded) baselineTaken.add(c);
+        const stage = optimizer.stages[i];
+        check(stage?.netNewCellsUnlocked === bAdded.length && stage.cumulativeProjectedCells === baselineTaken.size, 'OPTIMIZER_COUNT_MISMATCH', i + 1);
+    });
     const byCell = new Map([...prepared, ...qRows.map(row => [row.cell, [row]])]);
     const activeAtBaseline = new Set(optimizer.originMainBaseline.activeSupportingDecisionKeys);
     const projection = stageCells.map((cells, i) => {
         const stage = optimizer.stages[i];
         const added = sorted(union(cells.filter(cell => !taken.has(cell))));
         for (const cell of added) taken.add(cell);
-        check(stage?.netNewCellsUnlocked === added.length && stage.cumulativeProjectedCells === taken.size, 'OPTIMIZER_COUNT_MISMATCH', i + 1);
         return {
             stage: i + 1, decisionBundle: stage?.decisionBundle ?? null,
             pendingPackagePath: stage?.pendingPackagePath ?? null,

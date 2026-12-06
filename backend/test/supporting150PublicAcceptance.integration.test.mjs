@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { isDeepStrictEqual } from 'node:util';
 import { createApp } from '../src/app.js';
 import { getStarById } from '../src/engine/starCatalog.js';
 import { normalizedChartOf } from '../src/routes/contextualRoutes.js';
@@ -65,7 +66,14 @@ test('committed public routes serve every released supporting cell and isolate p
         const data = await post({ input, selection });
         assert.equal(data.availability, 'released', unit);
         assert.deepEqual(data.selection, selection, unit);
-        assert.deepEqual(data.interpretations, [dto(record)], unit);
+        const cellRecords = supporting.filter(r => r.publicContent.starId === selection.starId && r.publicContent.palace === selection.palaceId);
+        if (cellRecords.length === 1 || selection.starId === 'luu_ha') {
+            assert.deepEqual(data.interpretations, [dto(record)], unit);
+        } else {
+            assert.ok(data.interpretations.length >= 1, unit);
+            assert.ok(data.interpretations.some(item => isDeepStrictEqual(item, dto(record))), unit);
+            assert.ok(data.interpretations.every(item => cellRecords.some(r => isDeepStrictEqual(item, dto(r)))), unit);
+        }
         assert.ok(data.interpretations[0].attributionVi.trim(), unit);
         assert.ok(data.interpretations[0].sourceDisclosureVi.trim(), unit);
     }

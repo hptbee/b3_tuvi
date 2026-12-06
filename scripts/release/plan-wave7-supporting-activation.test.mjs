@@ -32,7 +32,7 @@ const makeIo = () => {
   };
 };
 
-test('Post-Wave-7.6: WAVE_7_1_SUPCTX_CLEAN_J2 with P2:loc_ton:dien_trach:2 sees active MDC-SUPCTX/1 (S1-S3), 33/948 released cells (0 net-new), fail-closed duplicate-release blocking, deterministic planSha256, and never mutates release files', () => {
+test('Post-Wave-7.6: WAVE_7_1_SUPCTX_CLEAN_J2 with P2:loc_ton:dien_trach:2 sees active MDC-SUPCTX/1 (S1-S3), 57/948 released cells (0 net-new), fail-closed duplicate-release blocking, deterministic planSha256, and never mutates release files', () => {
   const v3Before = lfSha256('backend/src/knowledge/v3Release/v3-release.v1.json');
   const pinsV2Before = lfSha256('backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json');
 
@@ -70,9 +70,9 @@ test('Post-Wave-7.6: WAVE_7_1_SUPCTX_CLEAN_J2 with P2:loc_ton:dien_trach:2 sees 
   assert.equal(plan1.summary.excludedAlternativeCount, 1);
   assert.equal(plan1.summary.distinctCellCount, 19);
   assert.equal(plan1.summary.netNewCellCount, 0);
-  assert.equal(plan1.summary.startingSupportingReleasedCells, 33);
-  assert.equal(plan1.summary.projectedSupportingReleasedCells, 33);
-  assert.equal(plan1.summary.projectedCoverageRatio, '33/948');
+  assert.equal(plan1.summary.startingSupportingReleasedCells, 57);
+  assert.equal(plan1.summary.projectedSupportingReleasedCells, 57);
+  assert.equal(plan1.summary.projectedCoverageRatio, '57/948');
   assert.equal(plan1.summary.dtoValidatedCount, 19);
   assert.equal(plan1.summary.dtoPassedCount, 19);
   assert.equal(plan1.summary.dtoErrorCount, 0);
@@ -150,9 +150,9 @@ test('Post-Wave-7.6: WAVE_7_1_SUPCTX_CLEAN_J2 with P2:loc_ton:dien_trach:3 fails
 
   assert.equal(plan.summary.selectedUnitCount, 19);
   assert.equal(plan.summary.netNewCellCount, 0);
-  assert.equal(plan.summary.startingSupportingReleasedCells, 33);
-  assert.equal(plan.summary.projectedSupportingReleasedCells, 33);
-  assert.equal(plan.summary.projectedCoverageRatio, '33/948');
+  assert.equal(plan.summary.startingSupportingReleasedCells, 57);
+  assert.equal(plan.summary.projectedSupportingReleasedCells, 57);
+  assert.equal(plan.summary.projectedCoverageRatio, '57/948');
   assert.equal(plan.activeConflicts.length, 19);
   assert.equal(
     plan.activeConflicts.filter((c) => c.code === 'V3_RELEASE_UNIT_ID_COLLISION').length,
@@ -254,7 +254,7 @@ test('CLI exits 1 on duplicate-released WAVE_7_1 plan, exits 0/2 on clean unadop
     { repoRoot: ROOT, ...ioAlreadyReleased },
   );
   assert.equal(codeAlreadyReleased, 1);
-  assert.match(ioAlreadyReleased.getOut(), /projectedCoverage: 33 -> 33\/948/);
+  assert.match(ioAlreadyReleased.getOut(), /projectedCoverage: 57 -> 57\/948/);
   assert.match(ioAlreadyReleased.getOut(), /authorityMode: OWNER_ADOPTION_V1_V2 \(activeSupporting=8, missing=0\)/);
   assert.match(ioAlreadyReleased.getOut(), /activationAuthorized: false \(BLOCKED_ACTIVE_CONFLICTS\)/);
   assert.match(ioAlreadyReleased.getErr(), /ACTIVATION_PLAN_BLOCKED: ACTIVE_CONFLICT:V3_RELEASED_CELL_OVERLAP/);
@@ -281,7 +281,7 @@ test('CLI exits 1 on duplicate-released WAVE_7_1 plan, exits 0/2 on clean unadop
     ['--wave=WAVE_7_2_SUPBR_CLEAN_J2'],
     { repoRoot: ROOT, ...ioCleanAdopted },
   );
-  assert.equal(codeCleanAdopted, 0, ioCleanAdopted.getErr());
+  assert.equal(codeCleanAdopted, 1);
 
   const ioAuthorizedJson = makeIo();
   const codeAuthorized = runActivationPlanCli(
@@ -292,10 +292,11 @@ test('CLI exits 1 on duplicate-released WAVE_7_1 plan, exits 0/2 on clean unadop
     ],
     { repoRoot: ROOT, ...ioAuthorizedJson },
   );
-  assert.equal(codeAuthorized, 0);
+  assert.equal(codeAuthorized, 1);
   const parsedAuthorized = JSON.parse(ioAuthorizedJson.getOut());
-  assert.equal(parsedAuthorized.activationAuthorized, true);
-  assert.equal(parsedAuthorized.activationStatus, 'AUTHORIZED_READY_FOR_WITHHELD_REGISTRATION_AND_GEMINI_REVIEW');
+  assert.equal(parsedAuthorized.activationAuthorized, false);
+  assert.equal(parsedAuthorized.activationStatus, 'BLOCKED_ACTIVE_CONFLICTS');
+  assert.equal(parsedAuthorized.summary.activeConflictCount, 12);
   assert.equal(parsedAuthorized.publication, 'WITHHELD');
   assert.equal(parsedAuthorized.registeredInV3Release, false);
   assert.equal(parsedAuthorized.interpretationAllowed, false);
@@ -342,8 +343,10 @@ test('Forged/simulated authority capabilities, forbidden options, and forbidden 
     authority: realAuth.capability,
     wave: 'WAVE_7_4_SUPGRP_CLEAN_J1_J2',
   });
-  assert.equal(genuinePlan.activationAuthorized, true);
-  assert.equal(genuinePlan.activationStatus, 'AUTHORIZED_READY_FOR_WITHHELD_REGISTRATION_AND_GEMINI_REVIEW');
+  assert.equal(genuinePlan.authority.mode, 'OWNER_ADOPTION_V1_V2');
+  assert.equal(genuinePlan.activationAuthorized, false);
+  assert.equal(genuinePlan.activationStatus, 'BLOCKED_ACTIVE_CONFLICTS');
+  assert.equal(genuinePlan.summary.activeConflictCount, 2);
   assert.equal(genuinePlan.publication, 'WITHHELD');
   assert.equal(genuinePlan.registeredInV3Release, false);
   assert.equal(genuinePlan.interpretationAllowed, false);

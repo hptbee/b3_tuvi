@@ -42,7 +42,7 @@ function collectBrightnessLeaves(node, out = []) {
   return out;
 }
 
-test('SUPBR prepared cohorts stay unreleased (WITHHELD-only if Tier-1 W26 registered), closed when missing DK.SUP_BR, active under live AUTHORITY_V2, and clean of Han/internal codes in editorial', () => {
+test('SUPBR prepared cohorts stay non-released unless Tier-1 W26 registered (RELEASED), closed when missing DK.SUP_BR, active under live AUTHORITY_V2, and clean of Han/internal codes in editorial', () => {
   const supbr = readJson('docs/engineering/release-preparation/supporting-toan-thu-wave3-supbr-prepared/supbr-prepared-cohorts.json');
   const v3Release = readJson('backend/src/knowledge/v3Release/v3-release.v1.json');
   const candidateById = new Map((v3Release.candidates || []).map((c) => [c.candidateId, c]));
@@ -64,7 +64,7 @@ test('SUPBR prepared cohorts stay unreleased (WITHHELD-only if Tier-1 W26 regist
     assert.equal(c.registrationStatus, 'NOT_REGISTERED');
     const cand = candidateById.get(tokenOf(c.unitId));
     if (tier1W26Set.has(c.unitId)) {
-      assert.equal(cand?.publication, 'withheld', `${c.unitId} Tier-1 registration must stay withheld`);
+      assert.equal(cand?.publication, 'released', `${c.unitId} Tier-1 W26 registration is released`);
     } else {
       assert.equal(cand, undefined, `${c.unitId} must not be registered`);
     }
