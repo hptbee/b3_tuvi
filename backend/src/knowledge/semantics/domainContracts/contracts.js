@@ -179,6 +179,41 @@ export const SUPSET_DECISION_SPEC = deepFreeze({
 });
 export const SUPSET_STATEMENT_IDS = Object.freeze(['S1', 'S2', 'S3']);
 
+export const SUP_HAO_DECISION_SPEC = deepFreeze({
+    id: 'SUP-HAO-DFR/1',
+    path: 'docs/planning/adoption/contracts-2026-12-06/supporting-p2-hao-decisions.v1.json',
+    sha256: '2913c58b56350bdfd3e9452c1d062d9ae754bc2b1850cd6b36627b564092a947',
+});
+export const SUP_HAO_STATEMENT_IDS = Object.freeze(['S1', 'S2']);
+
+export const SUP_COSTAR_DECISION_SPEC = deepFreeze({
+    id: 'SUP-COSTAR-DFR/1',
+    path: 'docs/planning/adoption/contracts-2026-12-06/supporting-costar-decisions.v1.json',
+    sha256: 'be1122710c8d3a1d13ff6f4b6439b8f4a1cba7e5876d6d867a86dd1a44f04194',
+});
+export const SUP_COSTAR_STATEMENT_IDS = Object.freeze(['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7']);
+
+export const SUPBR_EXT_DECISION_SPEC = deepFreeze({
+    id: 'SUP-BR-EXT-DFR/1',
+    path: 'docs/planning/adoption/contracts-2026-12-06/supporting-brightness-ext-decisions.v1.json',
+    sha256: '8538b6691f3d93799c9b8e98f53744ec646f795456e31fc0a44cb9db0fcd8bf1',
+});
+export const SUPBR_EXT_STATEMENT_IDS = Object.freeze(['S1', 'S2']);
+
+export const SPEC_AUX_VAR_DECISION_SPEC = deepFreeze({
+    id: 'SUP-SPEC-AUX-DFR/1',
+    path: 'docs/planning/adoption/contracts-2026-12-06/supporting-spec-aux-var-decisions.v1.json',
+    sha256: '5e29e530312d76e4ac4f7615428cacd5600cba0c36536934e2760d0b42aff0c2',
+});
+export const SPEC_AUX_VAR_STATEMENT_IDS = Object.freeze(['S1', 'S2']);
+
+export const SUP_LEVELC_DECISION_SPEC = deepFreeze({
+    id: 'SUP-LEVELC-DFR/1',
+    path: 'docs/planning/adoption/contracts-2026-12-06/supporting-level-c-decisions.v1.json',
+    sha256: '0026bd4c9a44da5cb15ea9d5316d57dcc4a51b4a2afdc15587ad6f1ebeba9509',
+});
+export const SUP_LEVELC_STATEMENT_IDS = Object.freeze(['S1']);
+
 export const CONTRACTS = deepFreeze([
     contract('MDC-D8', 1, 'M3-DFR-D8/1', 'M3-D8', 'docs/planning/M3_DECISION_CONTRACT_D8.md', '52340f3c030bf1875eff8b14625ca91190606f2377aae05d3c08fc7bcc5560f0', [
         { id: 'D8-REG', statements: ['S1', 'S2'], requires: [], title: 'D8-A for the 11 named p1 registry entries (PVE not adopted)', ids: D8_REG_IDS },
@@ -252,6 +287,31 @@ export const CONTRACTS = deepFreeze([
         { id: 'SUP-SISHA', statements: ['S2'], requires: ['SUP-ZONE'], title: 'SISHA-A supporting Four Malefics in host palace with mandatory host/co-host self-exclusion' },
         { id: 'SUP-SHA', statements: ['S3'], requires: ['SUP-SISHA'], title: 'SHA-A narrowed bare 殺/煞 with mandatory host/co-host self-exclusion' },
     ], { spec: SUPSET_DECISION_SPEC, statementIds: SUPSET_STATEMENT_IDS }),
+    // Cluster-94 supporting contracts (OD-DOM-CLUSTERS-94-01) and clean-room Level C derived regime (MDC-LEVELC/1), staged in scope-004.
+    contract('MDC-P2-HAO', 1, 'SUP-HAO-DFR/1', 'P2-HAO', 'docs/planning/adoption/contracts-2026-12-06/SUPPORTING_DECISION_CONTRACT_P2_HAO.md', '3e299330fe6defbe53fc98ebd71c8677b00e7010ce49fbecbda75bced493734e', [
+        { id: 'OD-P2-HAO-01', statements: ['S1'], requires: [], title: 'Option B strict Bac Si ring dai_hao / tieu_hao binding on reachable J2 cells and J2:642 separable tai_bach clauses, with mandatory HAO-B disclosure and 0 explicit units on the 7 wholly impossible Hao cells.' },
+        { id: 'GATE-P2-HAO-IDENTITY-05', statements: ['S2'], requires: ['OD-P2-HAO-01'], title: 'Deterministic Bac Si dai_hao / tieu_hao identity leaf evaluation in P2 supporting ASTs; Hao Shi (J2:528) and Wikisource tu_tuc remain fail-closed.' },
+    ], { spec: SUP_HAO_DECISION_SPEC, statementIds: SUP_HAO_STATEMENT_IDS }),
+    contract('MDC-COSTAR', 1, 'SUP-COSTAR-DFR/1', 'SUP-COSTAR', 'docs/planning/adoption/contracts-2026-12-06/SUPPORTING_DECISION_CONTRACT_COSTAR.md', 'f581917af7690b04bd19b78c1ba5b7903880e558414cba0736d54616e8f9a5ac', [
+        { id: 'OD-COSTAR-PAIRING-01', statements: ['S1'], requires: [], title: 'Cluster-2 supporting co-star pairing umbrella with fail-closed secondary leaf guards.' },
+        { id: 'OD-P3-COSTARS', statements: ['S2'], requires: ['OD-COSTAR-PAIRING-01'], title: 'J2 supporting+major co-star scope preserving uncropped J2:596 Limb 3 and keeping birth-geography UNRESOLVED.' },
+        { id: 'OD-Q1-COSTAR-01', statements: ['S3'], requires: ['OD-COSTAR-PAIRING-01'], title: 'Q1-C1-A strict entry-head major binding with disjunctive SUP-SISHA encoding on Q1b.' },
+        { id: 'OD-SUP-VERB-HAO-01', statements: ['S4'], requires: ['OD-COSTAR-PAIRING-01'], title: 'Per-token binding for dong/dac-dong (same_palace), huu/phung/ngo (SUP-ZONE), and hao_ky ({dai_hao,tieu_hao} or L-10 Hoa Ky); corrupt/refused tokens stay UNRESOLVED.' },
+        { id: 'GEOMETRIC-DIA-KIEP-INVARIANT', statements: ['S5'], requires: ['OD-COSTAR-PAIRING-01'], title: 'Verified 1,440-state geometric co-occupancy invariant for Dia Khong/Dia Kiep and Ta Phu/Huu Bat.' },
+        { id: 'OD-SUP-THAN-01', statements: ['S6'], requires: ['OD-COSTAR-PAIRING-01'], title: 'Non-conflated Menh vs than_cu_palace AST separation on pure-J2 clauses; T1 and WS1 clauses remain held.' },
+        { id: 'OD-SUP-J3-COMPOUND-PALACE-01', statements: ['S7'], requires: ['OD-COSTAR-PAIRING-01'], title: 'Single-palace split of J3:566 Tai-Phuc couplet (not selected under Option A fail-closed).' },
+    ], { spec: SUP_COSTAR_DECISION_SPEC, statementIds: SUP_COSTAR_STATEMENT_IDS }),
+    contract('MDC-SUPBR-EXT', 1, 'SUP-BR-EXT-DFR/1', 'SUPBR-EXT', 'docs/planning/adoption/contracts-2026-12-06/SUPPORTING_DECISION_CONTRACT_SUPBR_EXT.md', 'cf400bedfbbff6d43137f7b519c1dd297376c4667286119f6b26200a7de5f4e2', [
+        { id: 'OD-SUPBR-EXT-01', statements: ['S1'], requires: [], title: 'Option A fail-closed UNRESOLVED for non-J2-table supporting brightness and Xian-Gong; zero starStatus.json or synthetic W17 brightness tables.' },
+        { id: 'OD-SUP-QUANTITY-01', statements: ['S2'], requires: [], title: 'Numeric threshold invention for Zhong-Ji-Xing / Ji-Xing-Duo (not selected under Option A fail-closed).' },
+    ], { spec: SUPBR_EXT_DECISION_SPEC, statementIds: SUPBR_EXT_STATEMENT_IDS }),
+    contract('MDC-SPEC-AUX-VAR', 1, 'SUP-SPEC-AUX-DFR/1', 'SPEC-AUX-VAR', 'docs/planning/adoption/contracts-2026-12-06/SUPPORTING_DECISION_CONTRACT_SPEC_AUX_VAR.md', '5faa2d4d01328f28e84974f0d466acd782ce51aed60d56665e727524318d6ac2', [
+        { id: 'OD-SPEC-AUX-VAR-01', statements: ['S1'], requires: [], title: 'Option A pure-J2 special auxiliary and preamble resolution while keeping R1C polarity inversions and San-Gong/Zi-Gong homographs fail-closed.' },
+        { id: 'GATE-EDITION-VARIANT-04', statements: ['S2'], requires: [], title: 'Single-edition resolution of R1C female polarity inversions and Fawei homographs (not selected under Option A).' },
+    ], { spec: SPEC_AUX_VAR_DECISION_SPEC, statementIds: SPEC_AUX_VAR_STATEMENT_IDS }),
+    contract('MDC-LEVELC', 1, 'SUP-LEVELC-DFR/1', 'SUP-LEVELC', 'docs/planning/adoption/contracts-2026-12-06/SUPPORTING_DECISION_CONTRACT_LEVELC.md', '53fd7346bca4384f84cf2c569c69a86a99e661167fabe317ef55a4ee17777699', [
+        { id: 'OD-SUP-DERIVED-01', statements: ['S1'], requires: [], title: 'Authorize clean-room Level C controlled derived supporting-star contextual units across uncovered mathematically reachable cells, strictly subordinate to explicit_rule precedence and independent carbon-high-editorial review.' },
+    ], { spec: SUP_LEVELC_DECISION_SPEC, statementIds: SUP_LEVELC_STATEMENT_IDS }),
 ]);
 export const CONTRACT_IDS = Object.freeze(CONTRACTS.map((c) => c.id));
 export const contractById = (id) => CONTRACTS.find((c) => c.id === id) ?? null;
@@ -294,11 +354,29 @@ export const DK = Object.freeze({
     SUP_JI: 'MDC-SUPSET/1#SUP-JI',
     SUP_SISHA: 'MDC-SUPSET/1#SUP-SISHA',
     SUP_SHA: 'MDC-SUPSET/1#SUP-SHA',
+    OD_P2_HAO_01: 'MDC-P2-HAO/1#OD-P2-HAO-01',
+    GATE_P2_HAO_IDENTITY_05: 'MDC-P2-HAO/1#GATE-P2-HAO-IDENTITY-05',
+    OD_COSTAR_PAIRING_01: 'MDC-COSTAR/1#OD-COSTAR-PAIRING-01',
+    OD_P3_COSTARS: 'MDC-COSTAR/1#OD-P3-COSTARS',
+    OD_Q1_COSTAR_01: 'MDC-COSTAR/1#OD-Q1-COSTAR-01',
+    OD_SUP_VERB_HAO_01: 'MDC-COSTAR/1#OD-SUP-VERB-HAO-01',
+    GEOMETRIC_DIA_KIEP_INVARIANT: 'MDC-COSTAR/1#GEOMETRIC-DIA-KIEP-INVARIANT',
+    OD_SUP_THAN_01: 'MDC-COSTAR/1#OD-SUP-THAN-01',
+    OD_SUP_J3_COMPOUND_PALACE_01: 'MDC-COSTAR/1#OD-SUP-J3-COMPOUND-PALACE-01',
+    OD_SUPBR_EXT_01: 'MDC-SUPBR-EXT/1#OD-SUPBR-EXT-01',
+    OD_SUP_QUANTITY_01: 'MDC-SUPBR-EXT/1#OD-SUP-QUANTITY-01',
+    OD_SPEC_AUX_VAR_01: 'MDC-SPEC-AUX-VAR/1#OD-SPEC-AUX-VAR-01',
+    GATE_EDITION_VARIANT_04: 'MDC-SPEC-AUX-VAR/1#GATE-EDITION-VARIANT-04',
+    OD_SUP_DERIVED_01: 'MDC-LEVELC/1#OD-SUP-DERIVED-01',
 });
 
 export const SUPPORTING_REACHABLE_DECISION_KEYS = Object.freeze([
     DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO, DK.SUP_XIANGSHENG, DK.SUP_BR,
     DK.SUP_GRP, DK.SUP_JI, DK.SUP_SISHA, DK.SUP_SHA,
+    DK.OD_P2_HAO_01, DK.GATE_P2_HAO_IDENTITY_05,
+    DK.OD_COSTAR_PAIRING_01, DK.OD_P3_COSTARS, DK.OD_Q1_COSTAR_01,
+    DK.OD_SUP_VERB_HAO_01, DK.GEOMETRIC_DIA_KIEP_INVARIANT, DK.OD_SUP_THAN_01,
+    DK.OD_SUPBR_EXT_01, DK.OD_SPEC_AUX_VAR_01, DK.OD_SUP_DERIVED_01,
 ].sort());
 
 /**

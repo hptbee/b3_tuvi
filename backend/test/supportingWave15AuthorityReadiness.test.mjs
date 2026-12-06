@@ -261,8 +261,8 @@ test('Wave 15 verifies historical pre-adoption AUTHORITY_V2 snapshot vs live pos
   assert.equal(activeDecisions(liveAuth).has(DK.D2_STRUCT), false);
   assert.equal(activeDecisions(liveAuth).has(DK.D4_A), false);
   assert.equal(activeDecisions(liveAuth).has(DK.D7_LN1), false);
-  assert.equal(parseAdoptionPins(fs.readFileSync(path.join(ROOT, V2_PINS_PATH), 'utf8')).length, 8);
-  assert.equal(fs.readdirSync(path.join(ROOT, V2_RECORD_DIR)).length, 12);
+  assert.equal(parseAdoptionPins(fs.readFileSync(path.join(ROOT, V2_PINS_PATH), 'utf8')).length, 16);
+  assert.equal(fs.readdirSync(path.join(ROOT, V2_RECORD_DIR)).length, 21);
 
   // 3. Staged templates & legacy 9-key rejection remain fail-closed
   assert.deepEqual(payload.liveAuthority.scopeTemplateChecks, {

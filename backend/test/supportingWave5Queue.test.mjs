@@ -308,9 +308,16 @@ test('Representative witnesses across all 13 batches and overlap cells fail clos
   }
 
   const liveActive = activeDecisions(loadPublishedDomainAuthority(ROOT));
-  const POST_1027_ACTIVE = new Set(
-    SUPPORTING_REACHABLE_DECISION_KEYS.filter((k) => k !== DK.SUP_XIANGSHENG),
-  );
+  const POST_1027_ACTIVE = new Set([
+    DK.SUP_EX1,
+    DK.SUP_ZONE,
+    DK.SUP_SOLO,
+    DK.SUP_BR,
+    DK.SUP_GRP,
+    DK.SUP_JI,
+    DK.SUP_SISHA,
+    DK.SUP_SHA,
+  ]);
   assert.equal(liveActive.has(DK.SUP_XIANGSHENG), false, 'MDC-SUPCTX/1#SUP-XIANGSHENG must stay INERT');
   for (const k of SUPPORTING_REACHABLE_DECISION_KEYS) {
     assert.equal(liveActive.has(k), POST_1027_ACTIVE.has(k), `${k} live AUTHORITY_V2 mismatch`);

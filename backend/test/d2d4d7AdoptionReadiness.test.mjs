@@ -49,21 +49,28 @@ test('registry: three staged contracts, five keys, pinned decision records and s
     assert.deepEqual(contractById('MDC-D2/1').decisions.find((d) => d.id === 'D2-UNIT').requires, ['D2-STRUCT', 'D2-DIGEST']);
 });
 
-test('inert: no record, no pin, no scope extension for the staged contracts', () => {
+test('scope-004 records AI-delegated V2 files & pins for MDC-D2/1, MDC-D4/1, MDC-D7/1 while staged templates stay unpinned', () => {
+    const pins = JSON.parse(read('backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json'));
     for (const id of STAGED) {
-        for (const p of [v2AdoptionPathFor(id), v2DelegatedPathFor(id)]) assert.equal(existsSync(join(root, p)), false, p);
+        assert.equal(existsSync(join(root, v2AdoptionPathFor(id))), false, v2AdoptionPathFor(id));
+        assert.equal(existsSync(join(root, v2DelegatedPathFor(id))), true, v2DelegatedPathFor(id));
+        assert.equal(pins.includes(lfSha(read(v2DelegatedPathFor(id)))), true, v2DelegatedPathFor(id));
     }
     assert.deepEqual(V2_SCOPE_EXTENSIONS.map((x) => x.path), [
         'docs/planning/adoption/v2/AUTHORITY_V2.scope-001.json',
         'docs/planning/adoption/v2/AUTHORITY_V2.scope-002.json',
         'docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json',
+        'docs/planning/adoption/v2/AUTHORITY_V2.scope-004.json',
     ]);
     for (const p of ['docs/planning/adoption/v2/AUTHORITY_V2.scope-002.json', 'docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json']) {
         const ext = JSON.parse(read(p));
         assert.equal(ext.contracts.some((c) => STAGED.includes(c.contractId)), false, p);
     }
-    assert.equal(existsSync(join(root, 'docs/planning/adoption/v2/AUTHORITY_V2.scope-004.json')), false);
-    const pins = JSON.parse(read('backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json'));
+    const ext4 = JSON.parse(read('docs/planning/adoption/v2/AUTHORITY_V2.scope-004.json'));
+    for (const id of STAGED) {
+        assert.equal(ext4.contracts.some((c) => c.contractId === id), true, id);
+    }
+    assert.equal(existsSync(join(root, 'docs/planning/adoption/v2/AUTHORITY_V2.scope-005.json')), false);
     for (const name of ['D2', 'D4', 'D7']) {
         const staged = read(`${PENDING}/${name}/${name}.adoption.v2.staged.json`);
         assert.equal(pins.includes(lfSha(staged)), false, name);

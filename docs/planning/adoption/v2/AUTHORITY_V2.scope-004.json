@@ -1,0 +1,70 @@
+{
+  "schema": "b3.domain-authority-v2-scope-extension/1",
+  "lane": "AUTHORITY_V2",
+  "purpose": "One-off AUTHORITY_V2 scope extension scope-004 for Cluster-94 supporting contracts (MDC-P2-HAO/1, MDC-COSTAR/1, MDC-SUPBR-EXT/1, MDC-SPEC-AUX-VAR/1), minimal Layer 2-4 contracts (MDC-D2/1, MDC-D4/1, MDC-D7/1), and clean-room Level C derived regime (MDC-LEVELC/1) atop scope-003, authorized under the Owner 2026-12-06 written campaign delegation (OD-DOM-CLUSTERS-94-01 / OD-DEL-CARBON-ULTIMATE-01). The generic reusable scope-extension mechanism stays PROPOSED.",
+  "extendsGenesisSha256": "a5509d0bb6e794a1ee69f8691966c04a4036936c543c29a3e5c79bbe72427b2e",
+  "ownerInstruction": {
+    "decisionId": "OD-DOM-CLUSTERS-94-01",
+    "url": "https://github.com/hptbee/b3_tuvi/issues/1048#issuecomment-7455652225",
+    "verbatim": "Owner Campaign Delegation Audit-Trail Record: OD-DEL-CARBON-ULTIMATE-01 and AUTHORITY_V2 Scope-004 Authorization\n\nRelay and authorship disclosure (AGENTS.md): Posted by Antigravity Main Orchestrator (Argon) as an audit-trail record of the Owner's (hptbee) written Antigravity chat instruction on 2026-12-06. The Owner delegated the domain, semantic, technical, and editorial choices in writing and did NOT personally author individual option selections on GitHub. All specific option dispositions summarized below are AI choices made by Carbon High (gemini-4-carbon-high) under AI_DELEGATED_DOMAIN_DECISION, NOT Owner-authored option statements. A GitHub comment or merge under shared credentials is an audit trail, not cryptographic proof of human identity.\n\nVerbatim Owner written delegation (2026-12-06 Antigravity session):\n  cho prompt để anti làm tiếp đi, có gì cần quyết định thì có Carbon High tự quyết định như trước\n  Làm cho xong hết phụ tinh đi\n\nReviewed pre-adoption baseline commit on origin/main:\n- Commit: 03ee1f13150832d63ff76ea0135493048ce8c71e (PR #1051)\n- Delegation record: docs/planning/adoption/OD-DEL-CARBON-ULTIMATE-01.decision.md (sha256: 9807b9adae4ba06d8946ab43e44d03e03512a42651bda416ebd737679be1183e)\n- Paired Carbon High primary analysis: docs/planning/adoption/records-2026-12-06/ULTIMATE-SUPPORTING.primary-analysis.md (sha256: 614a962cb29a2b172a0a2d4ed89b5c8939010356327bf178a997f3bf063844a2)\n- Paired Carbon High adversarial review: docs/planning/adoption/records-2026-12-06/ULTIMATE-SUPPORTING.adversarial-review.md (sha256: 1a14eaeda8468459429509e1a0873a3e29d42d05276d275ddc11b46b872b04f6)\n\nOne-off AUTHORITY_V2 scope-004 extension authorization (docs/planning/adoption/v2/AUTHORITY_V2.scope-004.json):\nUnder the Owner's 2026-12-06 campaign delegation above, this record authorizes one-off AUTHORITY_V2 scope extension scope-004 adding contracts MDC-P2-HAO/1 (OD-P2-HAO-01, GATE-P2-HAO-IDENTITY-05), MDC-COSTAR/1 (OD-COSTAR-PAIRING-01, OD-P3-COSTARS, OD-Q1-COSTAR-01, OD-SUP-VERB-HAO-01, GEOMETRIC-DIA-KIEP-INVARIANT, OD-SUP-THAN-01), MDC-SUPBR-EXT/1 (OD-SUPBR-EXT-01), MDC-SPEC-AUX-VAR/1 (OD-SPEC-AUX-VAR-01), MDC-SUPCTX-S4/1 (OD-SUPCTX-S4-01), MDC-D2/1 (D2-STRUCT, D2-DIGEST, D2-UNIT), MDC-D4/1 (D4-A), MDC-D7/1 (D7-LN1), MDC-LEVELC/1 (OD-SUP-DERIVED-01), and MDC-QBR01A/1 (OD-QBR01A-01). The generic reusable scope-extension mechanism remains PROPOSED.\n\nSummary of Carbon High AI-delegated dispositions (0 automatic V3 releases; every candidate still requires independent b3-release-policy/3 carbon-high-editorial approval):\n1. OD-DOM-CLUSTERS-94-01: MDC-P2-HAO/1 Option B strict Bac Si ring dai_hao/tieu_hao on reachable J2 cells and 2 separable J2:642 tai_bach cells with HAO-B and J2:648/655/656 disclosures (7 wholly impossible cells locked at 0 explicit units); MDC-COSTAR/1 Q1-C1-A + remediated disjunctive SUP-SISHA on Q1b, uncropped J2:596 Limb 3, per-token verb/hao-ky binding, pure-J2 Menh vs than_cu_palace separation, and Option A fail-closed on J3:566 Tai-Phuc; MDC-SUPBR-EXT/1 and OD-SUP-QUANTITY-01 Option A fail-closed; MDC-SPEC-AUX-VAR/1 Option A pure-J2 auxiliaries while keeping R1C female polarity inversions and San-Gong/Zi-Gong homographs fail-closed.\n2. OD-SUPCTX-S4-01: Option A append-only MDC-SUPCTX-S4/1 at Yin (branch 3) only.\n3. MDC-D2/1, MDC-D4/1, MDC-D7/1: Minimal bundle (FD-P3-28 review-eligible, D4 method NONE, D7 LUU_THAI_TUE pointer only; 11 CAT3E Dau Quan and 29 TEMPORAL_D7_GATED explicit rules remain INERT).\n4. MDC-LEVELC/1 (OD-SUP-DERIVED-01): Clean-room controlled derived contextual regime (regime: derived_rule, explicitRulePresent: false) from committed supporting-star-release.v1.json + palaceCatalog.js + star79Geometry + sectionScopeNotices.js across uncovered mathematically reachable cells (0 contact/paraphrase of barred Tan Bien, Wikisource, NAJ plates, or Wanli 1607 texts; canonical explicit_rule cell precedence in v3Runtime.js; typed Vietnamese UI badge).\n5. OD-WANLI-1607-SCHOOL-PROFILE: Strict RESEARCH_ONLY school isolation (0 evaluation on B3 3+M-H charts).\n6. Major-Star Campaign Dependencies: P2:cu_mon:tu_tuc:1 to P2:cu_mon:tu_tuc:2 atomic subtractive cutover upon carbon-high-editorial approval; M3:menh:that_sat:19 isolated promotion via wave2ThatSat19IsolatedSuccessor.js; OD-QBR01A-01 narrowed Kleene Option B on P2:vu_khuc:tat_ach:1; OD-CT13-06 Option A (163/168 boundary); OD-REL-HD-01 Option A ratification; retirement of moot OD-DEL-TIER1-01.\n7. Non-delegable holds preserved unchanged: GATE-PLATE-NAJ-03 (expertVerified: false), OD-RIGHTS-WIKISOURCE-02 (rights: UNRESOLVED), GATE-HIST-AUTH-04 (sourceAuthentication: UNRESOLVED), OD-SRC-TB-01, OD-SUP-KV-01 Pt.2, 8 QUARANTINED, and 14 ACCESS_BLOCKED editions.\n\nTwo-PR authority boundary:\nAdoption PR 2 records AUTHORITY_V2.scope-004.json, the paired AI_DELEGATED_DOMAIN_DECISION V2 records, and code pins without advancing V3_DOMAIN_AUTHORITY_V2_BASE. Runtime activation requires a separate post-merge base-move PR 3.",
+    "recordedBy": "Antigravity orchestrator audit-trail relay of the Owner's 2026-12-06 written delegation and Carbon High AI_DELEGATED_DOMAIN_DECISION selections; the GitHub comment does not prove which human acted"
+  },
+  "contracts": [
+    {
+      "contractId": "MDC-P2-HAO/1",
+      "decisions": [
+        "OD-P2-HAO-01",
+        "GATE-P2-HAO-IDENTITY-05"
+      ]
+    },
+    {
+      "contractId": "MDC-COSTAR/1",
+      "decisions": [
+        "OD-COSTAR-PAIRING-01",
+        "OD-P3-COSTARS",
+        "OD-Q1-COSTAR-01",
+        "OD-SUP-VERB-HAO-01",
+        "GEOMETRIC-DIA-KIEP-INVARIANT",
+        "OD-SUP-THAN-01"
+      ]
+    },
+    {
+      "contractId": "MDC-SUPBR-EXT/1",
+      "decisions": [
+        "OD-SUPBR-EXT-01"
+      ]
+    },
+    {
+      "contractId": "MDC-SPEC-AUX-VAR/1",
+      "decisions": [
+        "OD-SPEC-AUX-VAR-01"
+      ]
+    },
+    {
+      "contractId": "MDC-D2/1",
+      "decisions": [
+        "D2-STRUCT",
+        "D2-DIGEST",
+        "D2-UNIT"
+      ]
+    },
+    {
+      "contractId": "MDC-D4/1",
+      "decisions": [
+        "D4-A"
+      ]
+    },
+    {
+      "contractId": "MDC-D7/1",
+      "decisions": [
+        "D7-LN1"
+      ]
+    },
+    {
+      "contractId": "MDC-LEVELC/1",
+      "decisions": [
+        "OD-SUP-DERIVED-01"
+      ]
+    }
+  ]
+}

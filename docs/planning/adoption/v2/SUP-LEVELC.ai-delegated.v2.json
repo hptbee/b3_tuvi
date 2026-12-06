@@ -1,0 +1,58 @@
+{
+  "id": "SUP-LEVELC.ai-delegated",
+  "schema": "b3.ai-delegated-domain-decision/1",
+  "decisionKind": "AI_DELEGATED_DOMAIN_DECISION",
+  "status": "DELEGATED_DECISION_RECORDED",
+  "decisionRef": {
+    "spec": "docs/planning/adoption/contracts-2026-12-06/supporting-level-c-decisions.v1.json",
+    "specSha256": "0026bd4c9a44da5cb15ea9d5316d57dcc4a51b4a2afdc15587ad6f1ebeba9509",
+    "decisionId": "SUP-LEVELC-DFR/1",
+    "reviewedContract": "docs/planning/adoption/contracts-2026-12-06/SUPPORTING_DECISION_CONTRACT_LEVELC.md"
+  },
+  "statementsSelected": [
+    "S1"
+  ],
+  "scope": {
+    "decisionKeys": [
+      "MDC-LEVELC/1#OD-SUP-DERIVED-01"
+    ],
+    "leftUnresolved": [
+      "22 mathematically unreachable thien_thuong/thien_su cells permanently excluded",
+      "Barred Tan Bien 171, Wikisource, NAJ plates, QUARANTINED, and Wanli 1607 texts strictly excluded from Level C inputs",
+      "Canonical explicit_rule precedence suppresses derived_rule whenever any explicit_rule is authorized for (starId, palaceId)"
+    ]
+  },
+  "delegation": {
+    "instructionId": "OWNER-DELEGATION-2026-12-06",
+    "date": "2026-12-06",
+    "channel": "chat with Antigravity session",
+    "ownerLogin": "hptbee",
+    "verbatim": "cho prompt để anti làm tiếp đi, có gì cần quyết định thì có Carbon High tự quyết định như trước\nLàm cho xong hết phụ tinh đi",
+    "signature": null
+  },
+  "analyses": {
+    "primary": {
+      "role": "PRIMARY_ANALYSIS",
+      "agentId": "ae00d6883ed7e43f0",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-06/ULTIMATE-SUPPORTING.primary-analysis.md",
+      "sha256": "614a962cb29a2b172a0a2d4ed89b5c8939010356327bf178a997f3bf063844a2"
+    },
+    "adversarial": {
+      "role": "INDEPENDENT_ADVERSARIAL_REVIEW",
+      "agentId": "a83cd266f78574dda",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-06/ULTIMATE-SUPPORTING.adversarial-review.md",
+      "sha256": "1a14eaeda8468459429509e1a0873a3e29d42d05276d275ddc11b46b872b04f6"
+    }
+  },
+  "leadSelection": {
+    "by": "Argon Main Orchestrator (AI campaign coordinator, not a human reviewer), under Owner delegation OD-DEL-CARBON-ULTIMATE-01 on 2026-12-06",
+    "option": "S1 (OD-SUP-DERIVED-01 clean-room controlled derived supporting-star contextual regime under strict input whitelist, explicit_rule cell precedence, typed Vietnamese UI badge, and b3-release-policy/3 editorial verification)",
+    "rationale": "Primary analysis ae00d6883ed7e43f0 recommends ADOPT_WITH_CONDITIONS under the Owner written 2026-12-06 campaign directive to complete all reachable supporting stars; independent adversarial review a83cd266f78574dda identified OD-UX-01 non-substitution and OD-SRC-TB-01 Tan Bien laundering traps on unguarded pilot templates, which MDC-LEVELC/1 resolves by enforcing a strict clean-room input whitelist (committed supporting-star-release.v1.json + palaceCatalog.js + star79Geometry + sectionScopeNotices.js only, zero contact with barred Tan Bien 171 / Wikisource / NAJ plates / QUARANTINED / Wanli 1607), placement-formula-only source disclosures, canonical explicit_rule cell suppression in v3Runtime.js, typed derived_rule Vietnamese UI badge, exclusion of 22 unreachable thien_thuong/thien_su cells, and independent carbon-high-editorial approval per batch. Adopts 0 automatic V3 releases."
+  },
+  "profileApproval": null,
+  "reviewedCommit": "03ee1f13150832d63ff76ea0135493048ce8c71e",
+  "recordedAt": "2026-12-06T10:10:00.000Z",
+  "effectiveness": "ONLY_AFTER_OWNER_MERGE_TO_MAIN"
+}

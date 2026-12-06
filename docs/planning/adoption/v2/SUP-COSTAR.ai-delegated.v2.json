@@ -1,0 +1,68 @@
+{
+  "id": "SUP-COSTAR.ai-delegated",
+  "schema": "b3.ai-delegated-domain-decision/1",
+  "decisionKind": "AI_DELEGATED_DOMAIN_DECISION",
+  "status": "DELEGATED_DECISION_RECORDED",
+  "decisionRef": {
+    "spec": "docs/planning/adoption/contracts-2026-12-06/supporting-costar-decisions.v1.json",
+    "specSha256": "be1122710c8d3a1d13ff6f4b6439b8f4a1cba7e5876d6d867a86dd1a44f04194",
+    "decisionId": "SUP-COSTAR-DFR/1",
+    "reviewedContract": "docs/planning/adoption/contracts-2026-12-06/SUPPORTING_DECISION_CONTRACT_COSTAR.md"
+  },
+  "statementsSelected": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6"
+  ],
+  "scope": {
+    "decisionKeys": [
+      "MDC-COSTAR/1#GEOMETRIC-DIA-KIEP-INVARIANT",
+      "MDC-COSTAR/1#OD-COSTAR-PAIRING-01",
+      "MDC-COSTAR/1#OD-P3-COSTARS",
+      "MDC-COSTAR/1#OD-Q1-COSTAR-01",
+      "MDC-COSTAR/1#OD-SUP-THAN-01",
+      "MDC-COSTAR/1#OD-SUP-VERB-HAO-01"
+    ],
+    "leftUnresolved": [
+      "S7 (OD-SUP-J3-COMPOUND-PALACE-01: 0-chart Tai-Phuc couplet kept UNRESOLVED under Option A)",
+      "J2:807 solo-stay, Triet Lo Khong Vong, Mei-Tuo / Luo-Tuo / Pha-Sat / Hao-Shi scribal tokens, and Dong-Nam/Tay-Bac birth geography",
+      "Tan Bien (OD-SRC-TB-01) Q1a/Q2 witnesses and Wikisource (OD-RIGHTS-WIKISOURCE-02) Q1b Menh-Than clauses remain held"
+    ]
+  },
+  "delegation": {
+    "instructionId": "OWNER-DELEGATION-2026-12-06",
+    "date": "2026-12-06",
+    "channel": "chat with Antigravity session",
+    "ownerLogin": "hptbee",
+    "verbatim": "cho prompt để anti làm tiếp đi, có gì cần quyết định thì có Carbon High tự quyết định như trước\nLàm cho xong hết phụ tinh đi",
+    "signature": null
+  },
+  "analyses": {
+    "primary": {
+      "role": "PRIMARY_ANALYSIS",
+      "agentId": "ae00d6883ed7e43f0",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-06/ULTIMATE-SUPPORTING.primary-analysis.md",
+      "sha256": "614a962cb29a2b172a0a2d4ed89b5c8939010356327bf178a997f3bf063844a2"
+    },
+    "adversarial": {
+      "role": "INDEPENDENT_ADVERSARIAL_REVIEW",
+      "agentId": "a83cd266f78574dda",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-06/ULTIMATE-SUPPORTING.adversarial-review.md",
+      "sha256": "1a14eaeda8468459429509e1a0873a3e29d42d05276d275ddc11b46b872b04f6"
+    }
+  },
+  "leadSelection": {
+    "by": "Argon Main Orchestrator (AI campaign coordinator, not a human reviewer), under Owner delegation OD-DEL-CARBON-ULTIMATE-01 on 2026-12-06",
+    "option": "S1-S6 (Cluster-2 co-star umbrella with per-leaf secondary gate guards, uncropped J2:596 Limb 3, Q1-C1-A entry-head major binding with disjunctive SUP-SISHA on Q1b, per-token verb/hao-ky binding, 1,440-state geometric invariant, and pure-J2 Menh vs than_cu_palace separation; S7 unselected under Option A)",
+    "rationale": "Primary analysis ae00d6883ed7e43f0 recommends ADOPT_WITH_CONDITIONS on S1-S6 and Option A fail-closed rejection of S7 (J3:566 Tai-Phuc distributive split). Independent adversarial review a83cd266f78574dda upholds with conditions: enforce secondary-gate blocking across all 26 or-branch leak paths, preserve uncropped J2:596 Limb 3 marital-separation polarity, require disjunctive SUP-SISHA exclusions and entry-head major fixtures on Q1b, keep Mei-Tuo / Triet Lo Khong Vong / birth-geography UNRESOLVED, and hold T1 and WS1 Menh-Than witnesses behind non-delegable source/rights gates. Adopts 0 automatic V3 releases."
+  },
+  "profileApproval": null,
+  "reviewedCommit": "03ee1f13150832d63ff76ea0135493048ce8c71e",
+  "recordedAt": "2026-12-06T10:10:00.000Z",
+  "effectiveness": "ONLY_AFTER_OWNER_MERGE_TO_MAIN"
+}

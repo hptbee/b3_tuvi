@@ -80,7 +80,7 @@ function assertLfOnly(relPath) {
 }
 
 describe('Workstream E/F/H/I — OD-DOM-CLUSTERS-94-01 Contracts, Staged Scope-004 & Consolidated Decisions', () => {
-  it('enforces LF hygiene, static purity, and non-mutation of CONTRACTS (13) / ALL_DECISION_KEYS (34)', () => {
+  it('enforces LF hygiene, static purity, and CONTRACTS (18) / ALL_DECISION_KEYS (48) registration', () => {
     assertLfOnly('backend/test/cluster94Contracts.test.mjs');
     const modCode = assertLfOnly('backend/src/knowledge/domain/cluster94Contracts.js');
     const stripped = modCode.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
@@ -90,8 +90,8 @@ describe('Workstream E/F/H/I — OD-DOM-CLUSTERS-94-01 Contracts, Staged Scope-0
     assert.equal(/import\s*\(\s*[^'"\s)]/.test(stripped), false);
     assert.equal(/domainContracts|attestation/.test(stripped), false);
 
-    assert.equal(CONTRACTS.length, 13);
-    assert.equal(ALL_DECISION_KEYS.length, 34);
+    assert.equal(CONTRACTS.length, 18);
+    assert.equal(ALL_DECISION_KEYS.length, 48);
   });
 
   it('matches od-dom-clusters-94-and-gated-184.v1.json 1:1 across 94 cells, 96 units, 4 clusters, 11 Hao, and grounded non-192 cells', () => {
@@ -198,17 +198,27 @@ describe('Workstream E/F/H/I — OD-DOM-CLUSTERS-94-01 Contracts, Staged Scope-0
     assert.deepEqual(Object.keys(staged.ownerInstruction), ['decisionId', 'url', 'verbatim', 'recordedBy']);
     assert.deepEqual(staged.contracts, CLUSTER94_AUTHORITY_CONTRACTS);
 
-    // Must NOT be pinned in V2_SCOPE_EXTENSIONS or live docs/planning/adoption/v2/
-    assert.equal(isCluster94ScopePinned(V2_SCOPE_EXTENSIONS), false);
+    // Scope-004 is now pinned in V2_SCOPE_EXTENSIONS and materialized at docs/planning/adoption/v2/AUTHORITY_V2.scope-004.json,
+    // while default empty args and staged template still fail closed.
+    const liveScope004Text = assertLfOnly(CLUSTER94_LIVE_AUTHORITY_SCOPE_PATH);
+    assert.equal(isCluster94ScopePinned(V2_SCOPE_EXTENSIONS), true);
     assert.equal(isCluster94ScopePinned(), false);
-    assert.equal(V2_SCOPE_EXTENSIONS.some((e) => e.path === CLUSTER94_LIVE_AUTHORITY_SCOPE_PATH), false);
-    assert.equal(fs.existsSync(path.join(REPO_ROOT, CLUSTER94_LIVE_AUTHORITY_SCOPE_PATH)), false);
+    assert.equal(isCluster94ScopePinned(V2_SCOPE_EXTENSIONS.slice(0, 3)), false);
+    assert.equal(V2_SCOPE_EXTENSIONS.some((e) => e.path === CLUSTER94_LIVE_AUTHORITY_SCOPE_PATH), true);
 
-    // parseV2ScopeExtension refuses staged template (even if its own SHA is passed)
+    // parseV2ScopeExtension refuses staged template (even if its own SHA is passed) and accepts live scope-004
     const genesis = parseV2Genesis(fs.readFileSync(path.join(REPO_ROOT, V2_GENESIS_PATH), 'utf8'));
     assert.ok(genesis);
     const priorIds = genesis.contracts.map((c) => c.contractId);
     assert.equal(parseV2ScopeExtension(stagedText, lfSha256(stagedText), priorIds), null);
+    assert.ok(parseV2ScopeExtension(liveScope004Text, lfSha256(liveScope004Text), [
+      ...priorIds,
+      'MDC-P2BR/1',
+      'MDC-SUPCTX/1',
+      'MDC-SUPBR/1',
+      'MDC-SUPSET/1',
+      'MDC-SUPGRP/1',
+    ]));
   });
 
   it('keeps all 94 cluster cells / 96 units strictly non-serving (WITHHELD) under null, forged, simulated, and owner-flag inputs', () => {
@@ -388,8 +398,9 @@ describe('Workstream E/F/H/I — OD-DOM-CLUSTERS-94-01 Contracts, Staged Scope-0
     }, null, 2) + '\n';
     const scope004Sha = lfSha256(scope004Text);
     const adoptionRecordSha = 'c'.repeat(64);
+    const priorScopeExtensions = V2_SCOPE_EXTENSIONS.filter((x) => x.path !== CLUSTER94_LIVE_AUTHORITY_SCOPE_PATH);
     const pinnedScopeExtensions = [
-      ...V2_SCOPE_EXTENSIONS,
+      ...priorScopeExtensions,
       { path: CLUSTER94_LIVE_AUTHORITY_SCOPE_PATH, sha256: scope004Sha, active: true, problems: [] },
     ];
     const testPinsV2 = {
@@ -402,10 +413,12 @@ describe('Workstream E/F/H/I — OD-DOM-CLUSTERS-94-01 Contracts, Staged Scope-0
     const activeSet = new Set([
       targetCluster.authorityDecisionKey,
       'MDC-D3/1#L-10',
+      'MDC-COSTAR/1#OD-SUP-VERB-HAO-01',
     ]);
     const lanesMap = {
       [targetCluster.authorityDecisionKey]: AUTHORITY_V2_LANE,
       'MDC-D3/1#L-10': AUTHORITY_V2_LANE,
+      'MDC-COSTAR/1#OD-SUP-VERB-HAO-01': AUTHORITY_V2_LANE,
     };
     const reportObj = {
       mode: 'OWNER_ADOPTION_V2',
@@ -416,7 +429,7 @@ describe('Workstream E/F/H/I — OD-DOM-CLUSTERS-94-01 Contracts, Staged Scope-0
       trustedBaseRevision: trustedBaseRev,
       problems: [],
       scopeExtensions: [
-        ...V2_SCOPE_EXTENSIONS.map((x) => ({ ...x, active: true, problems: [] })),
+        ...priorScopeExtensions.map((x) => ({ ...x, active: true, problems: [] })),
         { path: CLUSTER94_LIVE_AUTHORITY_SCOPE_PATH, sha256: scope004Sha, active: true, problems: [] },
       ],
       contracts: {

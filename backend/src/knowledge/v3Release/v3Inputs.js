@@ -123,7 +123,18 @@ const SUPSET_JI=Object.freeze({decision:'MDC-SUPSET/1#SUP-JI',adoptionRecord:'do
 const SUPSET_SISHA=Object.freeze({decision:'MDC-SUPSET/1#SUP-SISHA',adoptionRecord:'docs/planning/adoption/v2/SUPSET.adoption.v2.json',pinsPath:ADOPTION_PINS_V2});
 const SUPSET_SHA=Object.freeze({decision:'MDC-SUPSET/1#SUP-SHA',adoptionRecord:'docs/planning/adoption/v2/SUPSET.adoption.v2.json',pinsPath:ADOPTION_PINS_V2});
 const SUPGRP_GRP=Object.freeze({decision:'MDC-SUPGRP/1#SUP-GRP',adoptionRecord:'docs/planning/adoption/v2/SUPGRP.adoption.v2.json',pinsPath:ADOPTION_PINS_V2});
-export const V3_DECISION_FOR_BLOCKER=Object.freeze({'D-8a (SCOPE-1)':D8A_SOLO,'D-8a':D8A_SOLO,'DSP-11':D8_REG,'DSP-64':D8_REG,'D-1 (SCH.BRIGHTNESS)':D1_BRIGHTNESS,'MDC-SUPCTX/1#SUP-EX1':SUPCTX_EX1,'MDC-SUPCTX/1#SUP-ZONE':SUPCTX_ZONE,'MDC-SUPCTX/1#SUP-SOLO':SUPCTX_SOLO,'MDC-SUPBR/1#SUP-BR':SUPBR_BR,'MDC-SUPSET/1#SUP-JI':SUPSET_JI,'MDC-SUPSET/1#SUP-SISHA':SUPSET_SISHA,'MDC-SUPSET/1#SUP-SHA':SUPSET_SHA,'MDC-SUPGRP/1#SUP-GRP':SUPGRP_GRP});
+const P2_HAO_OD=Object.freeze({decision:'MDC-P2-HAO/1#OD-P2-HAO-01',adoptionRecord:'docs/planning/adoption/v2/P2-HAO.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
+const P2_HAO_ID05=Object.freeze({decision:'MDC-P2-HAO/1#GATE-P2-HAO-IDENTITY-05',adoptionRecord:'docs/planning/adoption/v2/P2-HAO.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
+const COSTAR_PAIRING=Object.freeze({decision:'MDC-COSTAR/1#OD-COSTAR-PAIRING-01',adoptionRecord:'docs/planning/adoption/v2/SUP-COSTAR.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
+const COSTAR_P3=Object.freeze({decision:'MDC-COSTAR/1#OD-P3-COSTARS',adoptionRecord:'docs/planning/adoption/v2/SUP-COSTAR.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
+const COSTAR_Q1=Object.freeze({decision:'MDC-COSTAR/1#OD-Q1-COSTAR-01',adoptionRecord:'docs/planning/adoption/v2/SUP-COSTAR.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
+const COSTAR_VERB_HAO=Object.freeze({decision:'MDC-COSTAR/1#OD-SUP-VERB-HAO-01',adoptionRecord:'docs/planning/adoption/v2/SUP-COSTAR.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
+const COSTAR_GEO_DK=Object.freeze({decision:'MDC-COSTAR/1#GEOMETRIC-DIA-KIEP-INVARIANT',adoptionRecord:'docs/planning/adoption/v2/SUP-COSTAR.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
+const COSTAR_THAN=Object.freeze({decision:'MDC-COSTAR/1#OD-SUP-THAN-01',adoptionRecord:'docs/planning/adoption/v2/SUP-COSTAR.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
+const SUPBR_EXT_OD=Object.freeze({decision:'MDC-SUPBR-EXT/1#OD-SUPBR-EXT-01',adoptionRecord:'docs/planning/adoption/v2/SUPBR-EXT.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
+const SPEC_AUX_VAR_OD=Object.freeze({decision:'MDC-SPEC-AUX-VAR/1#OD-SPEC-AUX-VAR-01',adoptionRecord:'docs/planning/adoption/v2/SPEC-AUX-VAR.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
+const SUP_LEVELC_DERIVED=Object.freeze({decision:'MDC-LEVELC/1#OD-SUP-DERIVED-01',adoptionRecord:'docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
+export const V3_DECISION_FOR_BLOCKER=Object.freeze({'D-8a (SCOPE-1)':D8A_SOLO,'D-8a':D8A_SOLO,'DSP-11':D8_REG,'DSP-64':D8_REG,'D-1 (SCH.BRIGHTNESS)':D1_BRIGHTNESS,'MDC-SUPCTX/1#SUP-EX1':SUPCTX_EX1,'MDC-SUPCTX/1#SUP-ZONE':SUPCTX_ZONE,'MDC-SUPCTX/1#SUP-SOLO':SUPCTX_SOLO,'MDC-SUPBR/1#SUP-BR':SUPBR_BR,'MDC-SUPSET/1#SUP-JI':SUPSET_JI,'MDC-SUPSET/1#SUP-SISHA':SUPSET_SISHA,'MDC-SUPSET/1#SUP-SHA':SUPSET_SHA,'MDC-SUPGRP/1#SUP-GRP':SUPGRP_GRP,'MDC-P2-HAO/1#OD-P2-HAO-01':P2_HAO_OD,'MDC-P2-HAO/1#GATE-P2-HAO-IDENTITY-05':P2_HAO_ID05,'MDC-COSTAR/1#OD-COSTAR-PAIRING-01':COSTAR_PAIRING,'MDC-COSTAR/1#OD-P3-COSTARS':COSTAR_P3,'MDC-COSTAR/1#OD-Q1-COSTAR-01':COSTAR_Q1,'MDC-COSTAR/1#OD-SUP-VERB-HAO-01':COSTAR_VERB_HAO,'MDC-COSTAR/1#GEOMETRIC-DIA-KIEP-INVARIANT':COSTAR_GEO_DK,'MDC-COSTAR/1#OD-SUP-THAN-01':COSTAR_THAN,'MDC-SUPBR-EXT/1#OD-SUPBR-EXT-01':SUPBR_EXT_OD,'MDC-SPEC-AUX-VAR/1#OD-SPEC-AUX-VAR-01':SPEC_AUX_VAR_OD,'MDC-LEVELC/1#OD-SUP-DERIVED-01':SUP_LEVELC_DERIVED});
 export function servedUnderOf(read,c,u,sources){
  const d=c.servedUnder,map=u.blockers.map(b=>V3_DECISION_FOR_BLOCKER[b]);
  if(u.encodeStatus!=='READY_PENDING_DECISION'||!u.blockers.length||map.some(m=>!m))throw Error();
@@ -1797,13 +1808,15 @@ export const v3V2DelegatedPathFor=id=>`docs/planning/adoption/v2/${contractName(
 const v2GenesisScopes=readRaw=>{const t=lfRead(readRaw,V3_V2_CITATION.genesisPath);if(t===null||sha256Hex(t)!==V3_V2_CITATION.genesisSha256)return null;
  try{const g=parseStrictJson(t);return g.schema==='b3.domain-authority-v2-genesis/1'&&g.lane==='AUTHORITY_V2'&&Array.isArray(g.contracts)?g.contracts:null;}catch{return null;}};
 // Add-only AUTHORITY_V2 scope extensions as pure data; equal to authorityV2.js V2_SCOPE_EXTENSIONS (asserted by
-// domainAuthorityV2ScopeExtension.test.mjs). Three one-off entries: scope-001 for MDC-P2BR/1 (OD-D1D6-P2-02), scope-002 for
-// MDC-SUPCTX/1 (OD-SUPCTX-W7-01), and scope-003 for Tier-1 MDC-SUPBR/1, MDC-SUPSET/1, MDC-SUPGRP/1 (OD-SUP-TIER1-01).
+// domainAuthorityV2ScopeExtension.test.mjs). Four one-off entries: scope-001 for MDC-P2BR/1 (OD-D1D6-P2-02), scope-002 for
+// MDC-SUPCTX/1 (OD-SUPCTX-W7-01), scope-003 for Tier-1 MDC-SUPBR/1, MDC-SUPSET/1, MDC-SUPGRP/1 (OD-SUP-TIER1-01), and scope-004
+// for Cluster-94, D2/D4/D7, and Level C (OD-DOM-CLUSTERS-94-01).
 // This build-time mirror is WEAKER than the runtime check (see v2Scopes below); serving still requires the runtime capability at the accepted base.
 export const V3_V2_SCOPE_EXTENSIONS=Object.freeze([
  Object.freeze({path:'docs/planning/adoption/v2/AUTHORITY_V2.scope-001.json',sha256:'e3ad08e9b49a68fe6432a1108be774237202e77474f4f1ab28cc12c8c3589089'}),
  Object.freeze({path:'docs/planning/adoption/v2/AUTHORITY_V2.scope-002.json',sha256:'b30a45d8aa21f92d4575b2107a815b4e66395e8ceb57e5bbd05a1432b6c66295'}),
- Object.freeze({path:'docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json',sha256:'e77bdd88acd723b73bf3bddb3c207e1a8168fb4b71ebdb20fb49c206f817a16a'})]);
+ Object.freeze({path:'docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json',sha256:'e77bdd88acd723b73bf3bddb3c207e1a8168fb4b71ebdb20fb49c206f817a16a'}),
+ Object.freeze({path:'docs/planning/adoption/v2/AUTHORITY_V2.scope-004.json',sha256:'ab644e26b2bba0fdaea088432b09e0a0327f9b30b68f5e573dd015acb9d514d5'})]);
 /**
  * Genesis scopes followed by each pinned extension with its exact bytes, in order; the first invalid extension ends the chain.
  * This mirror deliberately validates LESS than authorityV2.js parseV2ScopeExtension / effectiveV2Scope: it checks only the pinned bytes,

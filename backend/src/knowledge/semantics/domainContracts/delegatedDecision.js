@@ -34,6 +34,12 @@ export const DELEGATION_INSTRUCTIONS = Object.freeze([Object.freeze({
     channel: DELEGATION_CHANNEL,
     ownerLogin: BOOTSTRAP_OWNER,
     verbatim: 'Complete the QA and coverage work autonomously. I do not have sufficient Tử Vi domain expertise to personally adjudicate classical interpretations. Delegate specialist analysis and review to independent Claude sub-agents, make evidence-based recommendations and decisions, and do not repeatedly ask me for approval.',
+}), Object.freeze({
+    id: 'OWNER-DELEGATION-2026-12-06',
+    date: '2026-12-06',
+    channel: 'chat with Antigravity session',
+    ownerLogin: BOOTSTRAP_OWNER,
+    verbatim: 'cho prompt để anti làm tiếp đi, có gì cần quyết định thì có Carbon High tự quyết định như trước\nLàm cho xong hết phụ tinh đi',
 })]);
 
 export const DELEGATED_KEYS = Object.freeze(['id', 'schema', 'decisionKind', 'status', 'decisionRef', 'statementsSelected', 'scope', 'delegation',

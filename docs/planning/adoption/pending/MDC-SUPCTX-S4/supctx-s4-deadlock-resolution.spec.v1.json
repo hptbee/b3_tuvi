@@ -67,25 +67,25 @@
     "enforcingCodeAnchors": {
       "authorityV2Js": {
         "path": "backend/src/knowledge/semantics/domainContracts/authorityV2.js",
-        "fileLfSha256": "6098f00e8350f83ed8c9f7b07a9e5fc8f9f35088bb66a6041f3198b17ed2d486",
+        "fileLfSha256": "9af291845c97687da24d20f96c29272a15aec939ceab1b74384a3284d1e6113e",
         "parseV2ScopeExtensionDuplicateReject": {
-          "startLine": 92,
-          "endLine": 105,
+          "startLine": 94,
+          "endLine": 107,
           "snippetLfSha256": "52f4c1210e709798b43600f0b0db7a7cda99a4f24fbc5492891a4913779f51e7"
         },
         "resolveDomainContractAuthorityV2SingleRecord": {
-          "startLine": 168,
-          "endLine": 205,
+          "startLine": 170,
+          "endLine": 207,
           "snippetLfSha256": "500476bccb9091b22c7f3dec3bc005db366bd6f26b6ffca29889fa248503e5ce"
         }
       },
       "v3InputsJs": {
         "path": "backend/src/knowledge/v3Release/v3Inputs.js",
-        "fileLfSha256": "7b1545a9be7fdd17cb2fff514b992b11b6dc8614f5d650aad8179dadf2963dae",
+        "fileLfSha256": "39bfdd63637c3a5858256d489c2b0d90cb65be82a9fcb5cda8d22c4cacd2ae7f",
         "v3V2ScopeExtensionsDuplicateCheck": {
-          "startLine": 1803,
-          "endLine": 1817,
-          "snippetLfSha256": "44911cc458e9979ba9db3e4a5625b5dc1950a87f9f71389c24d24274085a0e0f"
+          "startLine": 1815,
+          "endLine": 1830,
+          "snippetLfSha256": "6257ccdbbb17c07c40cab885c5d37b0fa0a06abfd5fc8d5a258ccf52e1534cad"
         }
       }
     }
@@ -222,5 +222,5 @@
       ]
     }
   ],
-  "packageSha256": "14665b44738174d2a5a21b8048d6f683505e1105a61b84191a1994ca778789c5"
+  "packageSha256": "fd814906e566bc85a284b18e02a5eeea8fcc95876238d14ef56ad2a601906ab8"
 }

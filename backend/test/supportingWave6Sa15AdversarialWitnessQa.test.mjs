@@ -290,9 +290,16 @@ function makeSyntheticZoneChart({
 // Test 1: All 105 Batches A–N Candidates × Live AUTHORITY_V2 Fail-Closed Verification
 // ============================================================================
 test('SA-15 Test 1: All 105 Batches A-N candidates x live AUTHORITY_V2 verification (post-#1027 active keys; SUP-XIANGSHENG and unresolved gates fail closed) across 379 origin & 389 batch controls', () => {
-  const POST_1027_ACTIVE = new Set(
-    SUPPORTING_REACHABLE_DECISION_KEYS.filter((k) => k !== DK.SUP_XIANGSHENG),
-  );
+  const POST_1027_ACTIVE = new Set([
+    DK.SUP_EX1,
+    DK.SUP_ZONE,
+    DK.SUP_SOLO,
+    DK.SUP_BR,
+    DK.SUP_GRP,
+    DK.SUP_JI,
+    DK.SUP_SISHA,
+    DK.SUP_SHA,
+  ]);
   assert.equal(LIVE_ACTIVE_DECISIONS.has(DK.SUP_XIANGSHENG), false, 'MDC-SUPCTX/1#SUP-XIANGSHENG must stay INERT');
   for (const key of SUPPORTING_REACHABLE_DECISION_KEYS) {
     assert.equal(
