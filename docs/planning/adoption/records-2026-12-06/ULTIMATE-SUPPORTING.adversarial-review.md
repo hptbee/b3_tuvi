@@ -2,7 +2,7 @@
 
 - **Review Role:** `INDEPENDENT_ADVERSARIAL_REVIEW` (`b3.ai-delegated-domain-decision/1` compatible)
 - **Reviewer Model:** `gemini-4-carbon-high` (`provider: "google"`, independent read-only adversarial audit)
-- **Audited Repository State:** `D:/Project/b3_tuvi/.worktrees/anti1-autonomous-hub` (`origin/main` `a7401adc`, post-PR `#1049` `e8ba93b1703f83df68389f85fae1fae04f1385f8`)
+- **Audited Repository State:** `origin/main` `a7401adcc422a1496ad1f332e792a94ae6577301` (post-PR `#1049` `e8ba93b1703f83df68389f85fae1fae04f1385f8`)
 - **Active Authority & Release Baseline:**
   - `V3_DOMAIN_AUTHORITY_V2_BASE`: `84b94e339e3cecacdf661e5ed07ff06caca3804c` (`AUTHORITY_V2.scope-002.json` and `AUTHORITY_V2.scope-003.json` active; `8/9` supporting keys live)
   - `backend/src/knowledge/v3Release/v3-release.v1.json` LF SHA-256: `21369ec67c89956f07546102e93d712e2755e2a196b28d66b132f6ffdec0f297` (`270 / 281` `RELEASED`, `11` `WITHHELD`; `155 / 168` Chính Tinh cells; `57 / 948` Phụ Tinh cells / `67 / 68` units; `REVISIONS-1.json`..`REVISIONS-42.json` committed; `v3TrineDisclosureBaseline.json` reduced `75 -> 1` `["P2:cu_mon:tu_tuc:1"]`)
@@ -44,7 +44,7 @@
    - `D7.decision-record.md`: `7f1d2009bf3b559d94a30fef495abc0a9822fe0dcadeaf6ae0759228ccfa7d49`
 7. **`OD-SUP-DERIVED-01` / `MDC-LEVEL-C-DERIVED-PILOT-01`:**
    - `pilot-manifest.v1.json`: `f97f45837504f8e71cd3a48f1c87cb97af8e05ef081c464ac7eb6f8c679fde62`
-   - `README.md`: `4d8a93fbaa169b21b0f7596127b6faa08caba1413304a287d9f8c679fde62` / `4d8a93fbaa169b21b0f7596127b6faa08caba1413304a287d9f846fc6be55d8e`
+   - `README.md`: `4d8a93fbaa169b21b0f7596127b6faa08caba1413304a287d9f846fc6be55d8e`
    - `backend/private/integrationHub/controlledDerivedSupportingPilot.js` and `backend/private/integrationHub/levelCSupportingInference.js`
 8. **`OD-CT13-01..06` (`CHINHTINH-FINAL-13`):**
    - `OWNER_CHINHTINH_FINAL_13_DECISION_PACKAGE.md`: `e22176b663a196d79ac83782bfcf2be428a6826dfbc4e26eebfce6a23c624095`

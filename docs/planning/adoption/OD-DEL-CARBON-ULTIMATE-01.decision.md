@@ -7,7 +7,7 @@ The Owner (`hptbee`) wrote the following instruction verbatim when launching the
 > cho prompt để anti làm tiếp đi, có gì cần quyết định thì có Carbon High tự quyết định như trước
 > Làm cho xong hết phụ tinh đi
 
-These two lines are the exact verbatim delegation text registered as `OWNER-DELEGATION-2026-12-06` in `backend/src/knowledge/semantics/domainContracts/delegatedDecision.js`. No other Owner wording is invented, paraphrased, or attributed.
+These two lines are the exact verbatim delegation text designated for registration as `OWNER-DELEGATION-2026-12-06` in `backend/src/knowledge/semantics/domainContracts/delegatedDecision.js` in the follow-up `AUTHORITY_V2` adoption PR (inactive in Phase A; `delegatedDecision.js` is untouched in this PR). No other Owner wording is invented, paraphrased, or attributed.
 
 ## Who decided and governance classification
 
