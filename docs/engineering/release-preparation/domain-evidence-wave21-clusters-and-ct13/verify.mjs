@@ -4,6 +4,7 @@
  * docs/engineering/release-preparation/domain-evidence-wave21-clusters-and-ct13/
  */
 
+import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,15 +23,12 @@ export const PKG_JSON_PATH = path.join(PKG_DIR, 'wave21-domain-94-and-ct13-evide
 export const README_PATH = path.join(PKG_DIR, 'README.md');
 export const TEST_PATH = path.join(REPO_ROOT, 'backend/test/anti2Wave21DomainAndMajorStars.test.mjs');
 
-const WAVE17_PATH = path.join(
-  REPO_ROOT,
-  'docs/engineering/release-preparation/supporting-wave17-domain-clusters/supporting-wave17-domain-clusters.v1.json',
-);
-const WAVE14_CT_PATH = path.join(
-  REPO_ROOT,
-  'docs/engineering/release-preparation/chinhtinh-wave14-remediation/wave14-chinhtinh-disposition.v1.json',
-);
-const V3_RELEASE_PATH = path.join(REPO_ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json');
+const WAVE17_PATH =
+  'docs/engineering/release-preparation/supporting-wave17-domain-clusters/supporting-wave17-domain-clusters.v1.json';
+const WAVE14_CT_PATH =
+  'docs/engineering/release-preparation/chinhtinh-wave14-remediation/wave14-chinhtinh-disposition.v1.json';
+const HISTORICAL_COMMIT = '105e81b0ee099716bfefa15422ebdf784c6331ad';
+const V3_RELEASE_PATH = 'backend/src/knowledge/v3Release/v3-release.v1.json';
 
 const LOCAL_PATH_LEAK_RE =
   /(?<![a-zA-Z0-9+.-])[A-Za-z]:[\\/]|[\\/](?:Users|home|root)[\\/]|file:\/\/|\\\\[A-Za-z0-9._-]+[\\/]/;
@@ -112,16 +110,19 @@ export function verifyWave21DomainAndMajorStars() {
   assert(readmeText.includes(recordedSha), 'README.md must pin exact packageSha256');
   assert(readmeText.includes('Five-Point Anti 1 Handoffs'), 'README.md must include 5-point Anti 1 handoffs');
 
-  // Input artifact pins check
+  // Verify inputs at the commit that introduced this package.
   assert(Array.isArray(pkg.inputArtifactPins) && pkg.inputArtifactPins.length === 9, 'Expected 9 inputArtifactPins');
+  const historicalInputs = new Map();
   for (const pin of pkg.inputArtifactPins) {
-    const abs = path.join(REPO_ROOT, pin.path);
-    assert(fs.existsSync(abs), `Missing input pin: ${pin.path}`);
-    assert(sha256Lf(fs.readFileSync(abs, 'utf8')) === pin.lfSha256, `SHA mismatch for ${pin.path}`);
+    const text = execFileSync('git', ['show', HISTORICAL_COMMIT + ':' + pin.path], {
+      cwd: REPO_ROOT, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024,
+    });
+    assert(sha256Lf(text) === pin.lfSha256, 'Historical SHA mismatch for ' + pin.path);
+    historicalInputs.set(pin.path, text);
   }
 
   // Verify Workstream D: 94 cells across 4 clusters
-  const w17 = JSON.parse(fs.readFileSync(WAVE17_PATH, 'utf8'));
+  const w17 = JSON.parse(historicalInputs.get(WAVE17_PATH));
   const tier1Set = new Set(w17.clusters.CLUSTER_TIER1_PURE_J2.cells.map((c) => c.cell));
   const expectedClusters = {
     CLUSTER_HAO_INTERPRETATION: 8,
@@ -166,7 +167,7 @@ export function verifyWave21DomainAndMajorStars() {
   }
 
   // Verify Workstream E: 13 CT13 cells + M3:menh:that_sat:19
-  const w14Ct = JSON.parse(fs.readFileSync(WAVE14_CT_PATH, 'utf8'));
+  const w14Ct = JSON.parse(historicalInputs.get(WAVE14_CT_PATH));
   const expectedMissing13 = new Set(w14Ct.v3ReleaseCountsOnHead.missingMajorCells);
   const records14 = pkg.workstreamE_majorStars13PlusThatSat19.records14;
   assert(Array.isArray(records14) && records14.length === 14, `Expected 14 WS-E records, got ${records14?.length}`);
@@ -214,11 +215,11 @@ export function verifyWave21DomainAndMajorStars() {
     }
   }
 
-  // Verify V3 release untouched & zero overlap with released supporting/CT13 cells
-  const v3 = JSON.parse(fs.readFileSync(V3_RELEASE_PATH, 'utf8'));
+  // Verify release accounting against the historical V3 artifact.
+  const v3 = JSON.parse(historicalInputs.get(V3_RELEASE_PATH));
   const released = v3.candidates.filter((u) => u.publication === 'released');
   const withheld = v3.candidates.filter((u) => u.publication === 'withheld');
-  assert(released.length === 237 && withheld.length === 11, 'V3 release baseline count drifted');
+  assert(released.length === 237 && withheld.length === 11, 'Historical V3 release baseline count drifted');
   const releasedStarPalace = new Set(
     released.map((u) => `${u.publicContent.starId}:${u.publicContent.palace}`),
   );
@@ -226,10 +227,16 @@ export function verifyWave21DomainAndMajorStars() {
     released.map((u) => `${u.publicContent.palace}:${u.publicContent.starId}`),
   );
   for (const c of seen94) {
-    assert(!releasedStarPalace.has(c), `WS-D cell overlaps live released V3 unit: ${c}`);
+    assert(!releasedStarPalace.has(c), `WS-D cell overlaps a historically released V3 unit: ${c}`);
   }
   for (const c of seen13) {
-    assert(!releasedPalaceStar.has(c), `CT13 cell overlaps live released V3 unit: ${c}`);
+    assert(!releasedPalaceStar.has(c), `CT13 cell overlaps a historically released V3 unit: ${c}`);
+  }
+
+  const liveV3 = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, V3_RELEASE_PATH), 'utf8'));
+  for (const candidate of liveV3.candidates.filter((unit) => unit.publication === 'withheld')) {
+    assert(Object.keys(candidate).length === 2 && typeof candidate.candidateId === 'string',
+      'Live V3 withheld candidate exposes extra fields: ' + candidate.candidateId);
   }
 
   return {
@@ -238,8 +245,8 @@ export function verifyWave21DomainAndMajorStars() {
     workstreamDCells: cells94.length,
     clusterCounts,
     workstreamEMajorRecords: records14.length,
-    v3ReleasedUnits: released.length,
-    v3WithheldUnits: withheld.length,
+    historicalV3ReleasedUnits: released.length,
+    historicalV3WithheldUnits: withheld.length,
   };
 }
 

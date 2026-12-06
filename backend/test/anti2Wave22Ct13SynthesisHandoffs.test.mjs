@@ -22,8 +22,8 @@ describe('Anti 2 Wave 22 (Cohort M4B) — Final-13 Deepening, Synthesis, Contrad
     assert.equal(res.wsTMathFindings, 10);
     assert.equal(res.wsTCheckedOrbits, 8640);
     assert.equal(res.wsVClassesPopulated, 10);
-    assert.equal(res.v3ReleasedUnits, 237);
-    assert.equal(res.v3WithheldUnits, 11);
+    assert.equal(res.historicalV3ReleasedUnits, 237);
+    assert.equal(res.historicalV3WithheldUnits, 11);
   });
 
   it('enforces INERT / WITHHELD / non-scoring / non-netting governance locks and README SHA pin', () => {

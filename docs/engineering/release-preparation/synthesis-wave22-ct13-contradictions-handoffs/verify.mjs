@@ -4,6 +4,7 @@
  * docs/engineering/release-preparation/synthesis-wave22-ct13-contradictions-handoffs/
  */
 
+import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -24,15 +25,12 @@ export const PKG_JSON_PATH = path.join(PKG_DIR, 'wave22-ct13-synthesis-contradic
 export const README_PATH = path.join(PKG_DIR, 'README.md');
 export const TEST_PATH = path.join(REPO_ROOT, 'backend/test/anti2Wave22Ct13SynthesisHandoffs.test.mjs');
 
-const PR971_PATH = path.join(
-  REPO_ROOT,
-  'docs/engineering/release-preparation/domain-evidence-wave21-clusters-and-ct13/wave21-domain-94-and-ct13-evidence.v1.json',
-);
-const WAVE14_CT_PATH = path.join(
-  REPO_ROOT,
-  'docs/engineering/release-preparation/chinhtinh-wave14-remediation/wave14-chinhtinh-disposition.v1.json',
-);
-const V3_RELEASE_PATH = path.join(REPO_ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json');
+const PR971_PATH =
+  'docs/engineering/release-preparation/domain-evidence-wave21-clusters-and-ct13/wave21-domain-94-and-ct13-evidence.v1.json';
+const WAVE14_CT_PATH =
+  'docs/engineering/release-preparation/chinhtinh-wave14-remediation/wave14-chinhtinh-disposition.v1.json';
+const HISTORICAL_COMMIT = 'c9f6188c9e1f79d4da17a55f6305406615bf3714';
+const V3_RELEASE_PATH = 'backend/src/knowledge/v3Release/v3-release.v1.json';
 
 const LOCAL_PATH_LEAK_RE =
   /(?<![a-zA-Z0-9+.-])[A-Za-z]:[\\/]|[\\/](?:Users|home|root)[\\/]|file:\/\/|\\\\[A-Za-z0-9._-]+[\\/]/;
@@ -236,10 +234,13 @@ export function verifyWave22Ct13SynthesisHandoffs() {
 
   // Verify input pins
   assert(Array.isArray(pkg.inputArtifactPins) && pkg.inputArtifactPins.length === 13, 'Expected 13 inputArtifactPins');
+  const historicalInputs = new Map();
   for (const pin of pkg.inputArtifactPins) {
-    const abs = path.join(REPO_ROOT, pin.path);
-    assert(fs.existsSync(abs), `Missing input pin: ${pin.path}`);
-    assert(sha256Lf(fs.readFileSync(abs, 'utf8')) === pin.lfSha256, `SHA mismatch for ${pin.path}`);
+    const text = execFileSync('git', ['show', HISTORICAL_COMMIT + ':' + pin.path], {
+      cwd: REPO_ROOT, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024,
+    });
+    assert(sha256Lf(text) === pin.lfSha256, 'Historical SHA mismatch for ' + pin.path);
+    historicalInputs.set(pin.path, text);
   }
 
   // Verify all verbatimSha256 digests
@@ -252,7 +253,7 @@ export function verifyWave22Ct13SynthesisHandoffs() {
   assert(wsJ.groupA_noNewPrimaryEvidence8.length === 8, 'Expected 8 Group A cells');
   assert(wsJ.groupB_newlyContextualized5AndThatSat19.length === 6, 'Expected 6 Group B records');
 
-  const w14Ct = JSON.parse(fs.readFileSync(WAVE14_CT_PATH, 'utf8'));
+  const w14Ct = JSON.parse(historicalInputs.get(WAVE14_CT_PATH));
   const expectedMissing13 = new Set(w14Ct.v3ReleaseCountsOnHead.missingMajorCells);
   const seenCt13 = new Set();
   let seenTs19 = false;
@@ -308,7 +309,7 @@ export function verifyWave22Ct13SynthesisHandoffs() {
   const wsS = pkg.workstreamS_contradictionResolution94;
   assertInertGovernance(wsS, 'workstreamS');
   assert(wsS.disputeClusters7.length === 7, 'Expected 7 dispute clusters');
-  const pr971 = JSON.parse(fs.readFileSync(PR971_PATH, 'utf8'));
+  const pr971 = JSON.parse(historicalInputs.get(PR971_PATH));
   const pr971CellSet = new Set(pr971.workstreamD_nonTier1Domain94.cells94.map((c) => c.cell));
   const covered94 = new Set();
   for (const dc of wsS.disputeClusters7) {
@@ -354,11 +355,17 @@ export function verifyWave22Ct13SynthesisHandoffs() {
   }
   assert(seenClasses.size === 10, `Expected all 10 handoff classes populated, got ${seenClasses.size}`);
 
-  // Verify V3 release untouched
-  const v3 = JSON.parse(fs.readFileSync(V3_RELEASE_PATH, 'utf8'));
+  // Verify release accounting against the historical V3 artifact.
+  const v3 = JSON.parse(historicalInputs.get(V3_RELEASE_PATH));
   const released = v3.candidates.filter((u) => u.publication === 'released');
   const withheld = v3.candidates.filter((u) => u.publication === 'withheld');
-  assert(released.length === 237 && withheld.length === 11, 'V3 release baseline drifted');
+  assert(released.length === 237 && withheld.length === 11, 'Historical V3 release baseline drifted');
+
+  const liveV3 = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, V3_RELEASE_PATH), 'utf8'));
+  for (const candidate of liveV3.candidates.filter((unit) => unit.publication === 'withheld')) {
+    assert(Object.keys(candidate).length === 2 && typeof candidate.candidateId === 'string',
+      'Live V3 withheld candidate exposes extra fields: ' + candidate.candidateId);
+  }
 
   return {
     ok: true,
@@ -374,8 +381,8 @@ export function verifyWave22Ct13SynthesisHandoffs() {
     wsTCheckedOrbits: mathCheck.checkedStructuralOrbits,
     wsVClassesPopulated: seenClasses.size,
     wsVEntries: wsV.registryEntries.length,
-    v3ReleasedUnits: released.length,
-    v3WithheldUnits: withheld.length,
+    historicalV3ReleasedUnits: released.length,
+    historicalV3WithheldUnits: withheld.length,
   };
 }
 

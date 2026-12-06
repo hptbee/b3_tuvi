@@ -22,8 +22,8 @@ describe('Anti 2 Wave 21 — 94 Non-Tier-1 Domain Clusters & 13 Unreleased Major
       CLUSTER_SPECIAL_AUXILIARY_AND_VARIANTS: 14,
     });
     assert.equal(res.workstreamEMajorRecords, 14);
-    assert.equal(res.v3ReleasedUnits, 237);
-    assert.equal(res.v3WithheldUnits, 11);
+    assert.equal(res.historicalV3ReleasedUnits, 237);
+    assert.equal(res.historicalV3WithheldUnits, 11);
   });
 
   it('enforces INERT / WITHHELD governance locks and 5-point Anti 1 handoffs in README', () => {

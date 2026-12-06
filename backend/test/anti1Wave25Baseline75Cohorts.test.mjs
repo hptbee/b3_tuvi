@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import '../../docs/engineering/release-preparation/anti1-codex-major-completion/editorial-resume.test.mjs';
 
 import {
   PLAN_JSON_PATH,
