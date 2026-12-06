@@ -40,7 +40,7 @@ function checkPackage(pkg, schema) {
   requireThat(pkg.publication === 'WITHHELD' && pkg.sourceAuthentication === 'UNRESOLVED' && pkg.rights === 'UNRESOLVED' && pkg.claimedReleasedDelta === 0, `invalid ${schema} governance`);
 }
 const HISTORICAL_RELEASE_COMMIT = 'e02ca4543637cc57758122b29a256523baffa1df';
-function supportingReleaseSummary(release, gridStars) {
+export function supportingReleaseSummary(release, gridStars) {
   const cells = [];
   let units = 0;
   for (const item of release?.candidates ?? []) {
@@ -51,6 +51,33 @@ function supportingReleaseSummary(release, gridStars) {
     units += 1;
   }
   return { cells: [...new Set(cells)].sort(), units };
+}
+export function reconcileLiveSupportingRelease(liveRelease, { wave19, wave20, grid, histRelease }) {
+  const gridStars = new Set((grid?.cells ?? []).map((c) => c.starId));
+  const histSum = supportingReleaseSummary(histRelease, gridStars);
+  const liveSum = supportingReleaseSummary(liveRelease, gridStars);
+  if (liveSum.units === histSum.units && JSON.stringify(liveSum.cells) === JSON.stringify(histSum.cells)) {
+    return { mode: 'HISTORICAL_PARITY', historical: histSum, live: liveSum, tier1AddedCells: [] };
+  }
+  requireThat(
+    histSum.cells.every((c) => liveSum.cells.includes(c)),
+    'current release differs from historical census; explicit reconciliation required',
+  );
+  const histSet = new Set(histSum.cells);
+  const addedCells = liveSum.cells.filter((c) => !histSet.has(c));
+  const expectedTier1Cells = (wave19?.cells948 ?? [])
+    .filter((c) => c.canonicalCategory === 'AUTHORED_CANDIDATE_EVIDENCE_COMPLETE')
+    .map((c) => c.cell)
+    .sort();
+  const wave20Cells = new Set((wave20?.records ?? []).map((r) => r.cell));
+  requireThat(
+    liveSum.units === histSum.units + 33
+      && liveSum.cells.length === histSum.cells.length + expectedTier1Cells.length
+      && JSON.stringify(addedCells) === JSON.stringify(expectedTier1Cells)
+      && liveSum.cells.every((c) => !wave20Cells.has(c)),
+    'current release differs from historical census; explicit reconciliation required',
+  );
+  return { mode: 'RECONCILED_POST_TIER1_PR1044', historical: histSum, live: liveSum, tier1AddedCells: addedCells };
 }
 export function readPinnedInputs(root = ROOT) {
   const docs = {};
@@ -65,13 +92,12 @@ export function readPinnedInputs(root = ROOT) {
       requireThat(sha(histText) === expected, `input pin mismatch ${file}`);
       const histRelease = JSON.parse(histText);
       const liveRelease = JSON.parse(text);
-      const gridStars = new Set((docs[GRID]?.cells ?? []).map((c) => c.starId));
-      const histSum = supportingReleaseSummary(histRelease, gridStars);
-      const liveSum = supportingReleaseSummary(liveRelease, gridStars);
-      requireThat(
-        liveSum.units === histSum.units && JSON.stringify(liveSum.cells) === JSON.stringify(histSum.cells),
-        'current release differs from historical census; explicit reconciliation required',
-      );
+      reconcileLiveSupportingRelease(liveRelease, {
+        wave19: docs[W19],
+        wave20: docs[W20],
+        grid: docs[GRID],
+        histRelease,
+      });
       docs[file] = histRelease;
       continue;
     }

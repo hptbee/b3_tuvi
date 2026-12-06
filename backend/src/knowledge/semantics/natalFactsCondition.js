@@ -61,7 +61,7 @@ function registerVerifiedFacts(facts) {
     return frozen;
 }
 
-/** Align string branch operands with claimConditionAdapter.js: exact DIA_CHI or unambiguous Tý/Tỵ; never 'Ty' or trimmed/ints. */
+/** Exact DIA_CHI or unambiguous Tý/Tỵ string branch operands; never ambiguous 'Ty', trimmed strings, or integers. */
 function branchIdFromName(value) {
     if (typeof value !== 'string' || AMBIGUOUS_BRANCH.has(value)) return null;
     if (Object.hasOwn(BRANCH_SPELLINGS, value)) return BRANCH_SPELLINGS[value];

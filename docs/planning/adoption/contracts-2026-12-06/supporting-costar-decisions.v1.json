@@ -1,0 +1,62 @@
+{
+  "schema": "b3.p2-domain-decisions/1",
+  "id": "SUP-COSTAR-DFR/1",
+  "contract": "MDC-COSTAR/1",
+  "status": "REVIEWED_FOR_AUTHORITY_V2",
+  "about": "Cluster-2 supporting co-star pairing, Q1 major-tail scope, J2:596 Limb-3 preservation, per-token verb/hao-ky binding, geometric invariants, and Menh-vs-Than AST separation.",
+  "decisions": [
+    {
+      "id": "OD-COSTAR-PAIRING-01",
+      "statement": "S1",
+      "title": "Cluster-2 supporting co-star pairing umbrella with fail-closed secondary leaf guards."
+    },
+    {
+      "id": "OD-P3-COSTARS",
+      "statement": "S2",
+      "requires": [
+        "OD-COSTAR-PAIRING-01"
+      ],
+      "title": "J2 supporting+major co-star scope preserving uncropped J2:596 Limb 3 and keeping birth-geography UNRESOLVED."
+    },
+    {
+      "id": "OD-Q1-COSTAR-01",
+      "statement": "S3",
+      "requires": [
+        "OD-COSTAR-PAIRING-01"
+      ],
+      "title": "Q1-C1-A strict entry-head major binding with disjunctive SUP-SISHA encoding on Q1b."
+    },
+    {
+      "id": "OD-SUP-VERB-HAO-01",
+      "statement": "S4",
+      "requires": [
+        "OD-COSTAR-PAIRING-01"
+      ],
+      "title": "Per-token binding for dong/dac-dong (same_palace), huu/phung/ngo (SUP-ZONE), and hao_ky ({dai_hao,tieu_hao} or L-10 Hoa Ky); corrupt/refused tokens stay UNRESOLVED."
+    },
+    {
+      "id": "GEOMETRIC-DIA-KIEP-INVARIANT",
+      "statement": "S5",
+      "requires": [
+        "OD-COSTAR-PAIRING-01"
+      ],
+      "title": "Verified 1,440-state geometric co-occupancy invariant for Dia Khong/Dia Kiep and Ta Phu/Huu Bat."
+    },
+    {
+      "id": "OD-SUP-THAN-01",
+      "statement": "S6",
+      "requires": [
+        "OD-COSTAR-PAIRING-01"
+      ],
+      "title": "Non-conflated Menh vs than_cu_palace AST separation on pure-J2 clauses; T1 and WS1 clauses remain held."
+    },
+    {
+      "id": "OD-SUP-J3-COMPOUND-PALACE-01",
+      "statement": "S7",
+      "requires": [
+        "OD-COSTAR-PAIRING-01"
+      ],
+      "title": "Single-palace split of J3:566 Tai-Phuc couplet (not selected under Option A fail-closed)."
+    }
+  ]
+}
