@@ -7,7 +7,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { canonicalJson } from '../src/knowledge/stars/starContent.js';
-import { buildSuccessor, INPUT_PINS, OUTPUT_REL, readPinnedInputs, renderSuccessor, testOnlyValidateStructuralInputs } from '../../scripts/build-supporting-948-successor.mjs';
+import { buildSuccessor, INPUT_PINS, OUTPUT_REL, readPinnedInputs, reconcileLiveSupportingRelease, renderSuccessor, testOnlyValidateStructuralInputs } from '../../scripts/build-supporting-948-successor.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const digest = (value) => createHash('sha256').update(value).digest('hex');
@@ -107,4 +107,45 @@ test('fixed input bytes and deterministic --check preserve historical artifacts'
     assert.equal(fs.lstatSync(dir).isSymbolicLink(), false);
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('live V3 supporting release reconciles post-PR #1044 Tier-1 delta while keeping frozen successor.v1.json and successor.v2.json intact', () => {
+  const inputs = readPinnedInputs();
+  const liveRelease = JSON.parse(fs.readFileSync(path.join(ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8'));
+  const reconciled = reconcileLiveSupportingRelease(liveRelease, {
+    wave19: inputs.wave19,
+    wave20: inputs.wave20,
+    grid: inputs.grid,
+    histRelease: inputs.release,
+  });
+  assert.equal(reconciled.mode, 'RECONCILED_POST_TIER1_PR1044');
+  assert.equal(reconciled.historical.cells.length, 33);
+  assert.equal(reconciled.historical.units, 34);
+  assert.equal(reconciled.live.cells.length, 57);
+  assert.equal(reconciled.live.units, 67);
+  assert.equal(reconciled.tier1AddedCells.length, 24);
+
+  // Reject unauthorized promotion of any Wave 20 external-acquisition cell or historical regression
+  const w20Rec = inputs.wave20.records[0];
+  const forgedWave20 = structuredClone(liveRelease);
+  forgedWave20.candidates.push({
+    candidateId: 'v3u-forged',
+    publication: 'released',
+    publicContent: { starId: w20Rec.starId, palace: w20Rec.palaceId },
+  });
+  assert.throws(
+    () => reconcileLiveSupportingRelease(forgedWave20, {
+      wave19: inputs.wave19,
+      wave20: inputs.wave20,
+      grid: inputs.grid,
+      histRelease: inputs.release,
+    }),
+    /explicit reconciliation required/,
+  );
+
+  execFileSync(
+    process.execPath,
+    ['docs/engineering/release-preparation/supporting-wave19-canonical-948-census/verify-successor-v2.mjs', '--check'],
+    { cwd: ROOT, stdio: 'pipe' },
+  );
 });

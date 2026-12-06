@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildWave12ConsistencyReport, REPORT_PATH } from './build-and-verify.mjs';
 
 export const HISTORICAL_DIGEST = 'b6fc74549cce9c4d0c1a8c4da593857d74ae8b30f9613555d01ba9bf4dd665f7';
-export const REFRESHED_DIGEST = 'c97c50b522a6440e87a8c036bc37cc7ad13b338eb85d2ac51d4e8934530dca97';
+export const REFRESHED_DIGEST = '65f679763663f98c5aee6fd0ecb897984f3a6d26b875eba3e5428da71f38b054';
 export const HISTORICAL_REPORT_PATH = fileURLToPath(new URL('./m6m7-consistency-report.pr986.snapshot.json', import.meta.url));
 const canonical = value => Array.isArray(value) ? value.map(canonical)
     : value !== null && typeof value === 'object'

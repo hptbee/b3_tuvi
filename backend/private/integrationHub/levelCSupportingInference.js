@@ -19,6 +19,7 @@ import {
     supportingReleaseContentProblems,
 } from '../../src/knowledge/stars/supportingStarContent.js';
 import { defaultSupportingStarRelease } from '../../src/knowledge/stars/supportingStarRelease.js';
+import { defaultV3Release } from '../../src/knowledge/v3Release/v3Runtime.js';
 import { canonicalJson, sha256Hex } from '../../src/knowledge/stars/starContent.js';
 import { snapshotData, isPlainRecord } from '../../src/knowledge/semantics/plainSnapshot.js';
 import { deepFreeze, collectSpoofedAuthorityFlags, DENIED_SPOOF_FLAGS } from '../formationParity/comparativeBounds.js';
@@ -245,7 +246,6 @@ let cachedDefaultRuntimes = null;
  */
 export async function loadLevelCDefaultRuntimes() {
     if (cachedDefaultRuntimes) return cachedDefaultRuntimes;
-    const { defaultV3Release } = await import('../../src/knowledge/v3Release/v3Runtime.js');
     cachedDefaultRuntimes = {
         v3Runtime: defaultV3Release,
         supportingRuntime: defaultSupportingStarRelease,

@@ -484,8 +484,8 @@ test('V3 family is covered by the same base-anchored ledger and current-content 
 });
 
 // M1 engineering regressions. Synthetic reviews/revisions stay in memory.
-// Later than every committed decision (the recorded V3 approval is dated 2026-11-01).
-const NOW = Date.parse('2026-12-01T00:00:00Z');
+// Later than every committed decision (committed V3 approvals and post-release revisions run through 2026-12-06).
+const NOW = Date.parse('2027-01-01T00:00:00Z');
 const BASE = 'f'.repeat(40);
 const disk = p => fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null;
 const real = readV3Inputs();
