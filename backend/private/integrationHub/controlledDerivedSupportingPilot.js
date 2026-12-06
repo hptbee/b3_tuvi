@@ -4,7 +4,7 @@
 import { types } from 'node:util';
 import { snapshotData, isPlainRecord } from '../../src/knowledge/semantics/plainSnapshot.js';
 import { canonicalJson, sha256Hex } from '../../src/knowledge/stars/starContent.js';
-import { deepFreeze, collectSpoofedAuthorityFlags } from '../formationParity/comparativeBounds.js';
+import { deepFreeze, collectSpoofedAuthorityFlags, DENIED_SPOOF_FLAGS } from '../formationParity/comparativeBounds.js';
 
 export const CONTROLLED_DERIVED_PILOT_SCHEMA = 'b3.private-controlled-derived-supporting-pilot/1';
 export const CONTROLLED_DERIVED_PILOT_DECISION_ID = 'MDC-LEVEL-C-DERIVED-PILOT-01';
@@ -49,6 +49,8 @@ const LEVEL_C_SERVING_OVERRIDE_KEYS = Object.freeze([
 ]);
 
 const LEVEL_C_OVERRIDE_KEY_SET = new Set(LEVEL_C_SERVING_OVERRIDE_KEYS);
+const DENIED_SPOOF_KEY_SET = new Set(DENIED_SPOOF_FLAGS);
+const SPOOF_WALK_MAX_DEPTH = 24;
 
 export const DERIVATION_METHODS = Object.freeze({
     DOCTOR12_GLOSS_TO_PALACE: 'CONTROLLED_DOCTOR12_GLOSS_TO_PALACE_FUNCTION_PROJECTION',
@@ -328,7 +330,7 @@ function takeSafeSnapshot(raw) {
 function collectLevelCSpoofAndOverrideFlags(plainValue) {
     const found = new Set(collectSpoofedAuthorityFlags(plainValue));
     const walk = (node, depth) => {
-        if (node === null || typeof node !== 'object' || depth > 8) return;
+        if (node === null || typeof node !== 'object' || depth > SPOOF_WALK_MAX_DEPTH) return;
         if (Array.isArray(node)) {
             for (let i = 0; i < node.length; i += 1) {
                 walk(node[i], depth + 1);
@@ -341,6 +343,9 @@ function collectLevelCSpoofAndOverrideFlags(plainValue) {
                 continue;
             }
             const val = node[key];
+            if (DENIED_SPOOF_KEY_SET.has(key)) {
+                found.add(key);
+            }
             if (LEVEL_C_OVERRIDE_KEY_SET.has(key)) {
                 if (val !== false) {
                     found.add(key);

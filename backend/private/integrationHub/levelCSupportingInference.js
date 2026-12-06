@@ -11,7 +11,6 @@ import { PALACE_FUNCTION_ORDER, getPalaceById } from '../../src/engine/palaceCat
 import { branchIndexRelations } from '../../src/engine/palaceRelation.js';
 import { getStarById } from '../../src/engine/starCatalog.js';
 import { validateChartInput } from '../../src/engine/chartInput.js';
-import { calculationIdentityFromProducer } from '../../src/engine/calculationIdentity.js';
 import { convertB3, isB3LunarYearUncertain } from '../../src/calendar/b3Calendar.js';
 import { normalizedChartCastOf } from '../../src/routes/contextualRoutes.js';
 import {
@@ -22,7 +21,7 @@ import {
 import { defaultSupportingStarRelease } from '../../src/knowledge/stars/supportingStarRelease.js';
 import { canonicalJson, sha256Hex } from '../../src/knowledge/stars/starContent.js';
 import { snapshotData, isPlainRecord } from '../../src/knowledge/semantics/plainSnapshot.js';
-import { deepFreeze, collectSpoofedAuthorityFlags } from '../formationParity/comparativeBounds.js';
+import { deepFreeze, collectSpoofedAuthorityFlags, DENIED_SPOOF_FLAGS } from '../formationParity/comparativeBounds.js';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 
@@ -127,6 +126,8 @@ const LEVEL_C_OVERRIDE_BOOLEAN_FALSE_KEYS = Object.freeze([
 ]);
 
 const LEVEL_C_OVERRIDE_KEY_SET = new Set(LEVEL_C_OVERRIDE_BOOLEAN_FALSE_KEYS);
+const DENIED_SPOOF_KEY_SET = new Set(DENIED_SPOOF_FLAGS);
+const SPOOF_WALK_MAX_DEPTH = 24;
 const SUPPORTING_STAR_SET = new Set(CANONICAL_SUPPORTING_STAR_IDS);
 const PALACE_SET = new Set(PALACE_FUNCTION_ORDER);
 
@@ -286,7 +287,7 @@ function hasHostileTopLevelKeys(obj) {
 export function collectLevelCInferenceSpoofFlags(plainValue) {
     const found = new Set(collectSpoofedAuthorityFlags(plainValue));
     const walk = (node, depth) => {
-        if (node === null || typeof node !== 'object' || depth > 12) return;
+        if (node === null || typeof node !== 'object' || depth > SPOOF_WALK_MAX_DEPTH) return;
         if (Array.isArray(node)) {
             for (let i = 0; i < node.length; i += 1) {
                 walk(node[i], depth + 1);
@@ -299,6 +300,9 @@ export function collectLevelCInferenceSpoofFlags(plainValue) {
                 continue;
             }
             const val = node[key];
+            if (DENIED_SPOOF_KEY_SET.has(key)) {
+                found.add(key);
+            }
             if (LEVEL_C_OVERRIDE_KEY_SET.has(key)) {
                 if (val !== false) {
                     found.add(key);
@@ -354,6 +358,10 @@ function sanitizeOptions(options) {
     const v3Runtime = options.v3Runtime;
     const supportingRuntime = options.supportingRuntime;
 
+    if (Object.hasOwn(options, 'preparedChart') && options.preparedChart !== undefined) {
+        return { ok: false, reasonCode: 'UNTRUSTED_PREPARED_CHART_OPTION_REJECTED', blockedSpoof: true };
+    }
+
     if (v3Runtime !== undefined) {
         if (v3Runtime === null || typeof v3Runtime !== 'object' || types.isProxy(v3Runtime) || Array.isArray(v3Runtime)) {
             return { ok: false, reasonCode: 'INVALID_V3_RUNTIME_OPTION' };
@@ -399,6 +407,21 @@ function validateNormalizedChartShape(chart) {
     return seenBranches.size === 12 && seenFunctions.size === 12;
 }
 
+function chartsAgree(callerChart, serverChart) {
+    if (!Array.isArray(callerChart?.palaces) || !Array.isArray(serverChart?.palaces) || callerChart.palaces.length !== 12) {
+        return false;
+    }
+    const serverByBranch = new Map(serverChart.palaces.map((p) => [p.branchId, p]));
+    for (const cp of callerChart.palaces) {
+        const sp = serverByBranch.get(cp.branchId);
+        if (!sp || cp.functionId !== sp.functionId || Boolean(cp.isMenh) !== Boolean(sp.isMenh)) return false;
+        const cStars = cp.stars.map((s) => `${s.starId}:${s.category}`).sort().join('|');
+        const sStars = sp.stars.map((s) => `${s.starId}:${s.category}`).sort().join('|');
+        if (cStars !== sStars) return false;
+    }
+    return true;
+}
+
 function resolveChartAndCertainty(plainInput) {
     const rawBirth = plainInput.birthInput
         ?? (plainInput.day !== undefined && plainInput.month !== undefined && plainInput.year !== undefined
@@ -413,85 +436,58 @@ function resolveChartAndCertainty(plainInput) {
             : null);
 
     let normalizedChart = null;
-    let calculationIdentity = isPlainRecord(plainInput.calculationIdentity) ? plainInput.calculationIdentity : null;
-    let birthInput = null;
-
     if (plainInput.chart !== undefined && plainInput.chart !== null) {
         const c = plainInput.chart;
         if (isPlainRecord(c) && c.ok === true && Array.isArray(c.palaces)) {
             normalizedChart = c;
         } else if (isPlainRecord(c) && isPlainRecord(c.chart) && c.chart.ok === true && Array.isArray(c.chart.palaces)) {
             normalizedChart = c.chart;
-            if (!calculationIdentity && isPlainRecord(c.calculationIdentity)) {
-                calculationIdentity = c.calculationIdentity;
-            }
         } else if (isPlainRecord(c) && isPlainRecord(c.normalizedChart) && c.normalizedChart.ok === true && Array.isArray(c.normalizedChart.palaces)) {
             normalizedChart = c.normalizedChart;
-            if (!calculationIdentity && isPlainRecord(c.tuviInfo)) {
-                calculationIdentity = calculationIdentityFromProducer(c.tuviInfo);
-            }
         } else {
             return { ok: false, reasonCode: 'INVALID_CHART_STRUCTURE' };
         }
         if (!validateNormalizedChartShape(normalizedChart)) {
             return { ok: false, reasonCode: 'INVALID_CHART_STRUCTURE' };
         }
-        const embeddedInput = normalizedChart.input;
-        const candidateBirth = rawBirth ?? (
-            isPlainRecord(embeddedInput)
-            && embeddedInput.day != null
-            && embeddedInput.month != null
-            && embeddedInput.year != null
-            && embeddedInput.hour != null
-            && embeddedInput.gender != null
-                ? embeddedInput
-                : null
-        );
-        if (candidateBirth) {
-            const parsed = validateChartInput(candidateBirth);
-            if (!parsed.ok) return { ok: false, reasonCode: 'INVALID_BIRTH_INPUT' };
-            const conv = convertB3(parsed.value);
-            if (!conv.ok || conv.calendar.certainty !== 'COMPUTED' || isB3LunarYearUncertain(parsed.value)) {
-                return { ok: false, reasonCode: 'UNCERTAIN_OR_INVALID_CALENDAR' };
-            }
-            birthInput = { ...parsed.value, name: '' };
-            if (!calculationIdentity) {
-                const recast = normalizedChartCastOf(birthInput);
-                calculationIdentity = recast?.calculationIdentity ?? {};
-            }
-        } else if (isPlainRecord(normalizedChart.calendar)) {
-            if (normalizedChart.calendar.certainty !== 'COMPUTED' || normalizedChart.calendar.lunarYearUncertain === true) {
-                return { ok: false, reasonCode: 'UNCERTAIN_OR_INVALID_CALENDAR' };
-            }
-        } else if (plainInput.certainty !== 'COMPUTED') {
-            return { ok: false, reasonCode: 'MISSING_CALENDAR_CERTAINTY' };
-        }
-        return {
-            ok: true,
-            cast: { chart: normalizedChart, calculationIdentity: calculationIdentity ?? {} },
-            birthInput,
-            certainty: 'COMPUTED',
-            lunarYearUncertain: false,
-        };
     }
 
-    if (!rawBirth) {
-        return { ok: false, reasonCode: 'MISSING_CHART_OR_BIRTH_INPUT' };
+    const embeddedInput = normalizedChart?.input;
+    const candidateBirth = rawBirth ?? (
+        isPlainRecord(embeddedInput)
+        && embeddedInput.day != null
+        && embeddedInput.month != null
+        && embeddedInput.year != null
+        && embeddedInput.hour != null
+        && embeddedInput.gender != null
+            ? embeddedInput
+            : null
+    );
+
+    // SEC-01: Never trust caller-supplied chart.calendar / chart.certainty without canonical birthInput.
+    if (!candidateBirth) {
+        return { ok: false, reasonCode: 'CALENDAR_CERTAINTY_UNVERIFIABLE_BIRTH_INPUT_REQUIRED' };
     }
-    const parsed = validateChartInput(rawBirth);
+
+    const parsed = validateChartInput(candidateBirth);
     if (!parsed.ok) return { ok: false, reasonCode: 'INVALID_BIRTH_INPUT' };
     const conv = convertB3(parsed.value);
     if (!conv.ok || conv.calendar.certainty !== 'COMPUTED' || isB3LunarYearUncertain(parsed.value)) {
         return { ok: false, reasonCode: 'UNCERTAIN_OR_INVALID_CALENDAR' };
     }
-    birthInput = { ...parsed.value, name: '' };
-    const cast = normalizedChartCastOf(birthInput);
-    if (!cast?.chart?.ok || !validateNormalizedChartShape(cast.chart)) {
+
+    const birthInput = { ...parsed.value, name: '' };
+    const serverCast = normalizedChartCastOf(birthInput);
+    if (!serverCast?.chart?.ok || !validateNormalizedChartShape(serverCast.chart)) {
         return { ok: false, reasonCode: 'CHART_CAST_FAILED' };
     }
+    if (normalizedChart && !chartsAgree(normalizedChart, serverCast.chart)) {
+        return { ok: false, reasonCode: 'CHART_MISMATCH_WITH_BIRTH_INPUT' };
+    }
+
     return {
         ok: true,
-        cast,
+        cast: serverCast,
         birthInput,
         certainty: conv.calendar.certainty,
         lunarYearUncertain: false,
@@ -609,12 +605,12 @@ function buildMajorPolarityDistribution(releasedMajorInterpretations) {
  * Requires `options.v3Runtime` (or pre-warmed default runtime) and `options.supportingRuntime`
  * (defaults to `defaultSupportingStarRelease`).
  */
-export function evaluateLevelCSupportingInferenceSync(input, options = {}) {
+function evaluateLevelCSupportingInferenceInternal(input, options = {}, internalCtx = null) {
     const inputSnap = takeSafeSnapshot(input, CHART_INPUT_LIMITS);
     const optSanitized = sanitizeOptions(options);
     if (!inputSnap.ok || !optSanitized.ok) {
         return failClosedResult(
-            'REJECTED_INVALID_INPUT',
+            optSanitized.blockedSpoof ? 'BLOCKED_PUBLIC_SERVING_ASSERTION' : 'REJECTED_INVALID_INPUT',
             !inputSnap.ok ? inputSnap.reasonCode : optSanitized.reasonCode
         );
     }
@@ -668,7 +664,8 @@ export function evaluateLevelCSupportingInferenceSync(input, options = {}) {
     // 1. Canonical Contextual Reading Precedence Check (NEVER override or fallback when canonical contextual exists)
     const authorizedSelections = v3Runtime.authorizedSelections() || [];
     const authorizedSet = new Set(authorizedSelections.map((s) => `${s.starId}|${s.palaceId}`));
-    const preparedChart = optSanitized.rest?.preparedChart
+    // SEC-02: Never accept caller options.preparedChart; derive strictly from verified server cast (or module-internal batch context).
+    const preparedChart = internalCtx?.preparedChart
         ?? (typeof v3Runtime.prepareCast === 'function' ? v3Runtime.prepareCast(cast) : null);
 
     if (authorizedSet.has(`${starId}|${palaceId}`)) {
@@ -991,6 +988,15 @@ export function evaluateLevelCSupportingInferenceSync(input, options = {}) {
 }
 
 /**
+ * Synchronous Level-C inference evaluator on a real server-cast chart.
+ * Requires `options.v3Runtime` (or pre-warmed default runtime) and `options.supportingRuntime`
+ * (defaults to `defaultSupportingStarRelease`).
+ */
+export function evaluateLevelCSupportingInferenceSync(input, options = {}) {
+    return evaluateLevelCSupportingInferenceInternal(input, options, null);
+}
+
+/**
  * Async Level-C inference evaluator. Automatically loads defaultV3Release and
  * defaultSupportingStarRelease when not explicitly supplied in options.
  */
@@ -1073,7 +1079,7 @@ export async function evaluateLevelC139Batch(options = {}) {
 
         let evalOut;
         try {
-            evalOut = evaluateLevelCSupportingInferenceSync(
+            evalOut = evaluateLevelCSupportingInferenceInternal(
                 {
                     chart: cached.cast,
                     birthInput: cached.birthInput,
@@ -1083,6 +1089,8 @@ export async function evaluateLevelC139Batch(options = {}) {
                 {
                     v3Runtime,
                     supportingRuntime,
+                },
+                {
                     preparedChart: cached.preparedChart,
                 }
             );

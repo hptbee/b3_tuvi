@@ -562,3 +562,105 @@ test('8: 139-cell batch evaluation deterministic check across representative rea
         run2.results.map((r) => ({ cellId: r.cellId, outputDigest: r.outputDigest }))
     );
 });
+
+test('9: SEC-01..03 adversarial hardening: unverifiable precomputed calendar, spoofed options.preparedChart, and depth-15 nested spoof all FAIL CLOSED', () => {
+    const birthInput = { day: 15, month: 1, year: 1975, hour: 4, gender: 1 };
+    const serverCast = normalizedChartCastOf({ ...birthInput, name: '' });
+    assert.ok(serverCast?.chart?.ok);
+
+    const noopV3 = {
+        releasedCount: () => 270,
+        authorizedSelections: () => [],
+        interpretCast: () => ({ availability: 'no_applicable', interpretations: [] }),
+    };
+
+    // SEC-01a: Precomputed chart claiming calendar: { certainty: 'COMPUTED' } WITHOUT valid birthInput MUST fail closed
+    const chartWithoutBirth = {
+        ...serverCast.chart,
+        input: { name: '' },
+        calendar: { certainty: 'COMPUTED', lunarYearUncertain: false },
+    };
+    const sec01a = evaluateLevelCSupportingInferenceSync(
+        { chart: chartWithoutBirth, certainty: 'COMPUTED', starId: 'bac_si', palaceId: 'quan_loc' },
+        { v3Runtime: noopV3, supportingRuntime: defaultSupportingStarRelease }
+    );
+    assert.equal(deepFrozen(sec01a), true);
+    assert.equal(sec01a.ok, false);
+    assert.equal(sec01a.blocked, true);
+    assert.equal(sec01a.evaluationStatus, 'REJECTED_INVALID_CHART_OR_CALENDAR');
+    assert.equal(sec01a.reasonCode, 'CALENDAR_CERTAINTY_UNVERIFIABLE_BIRTH_INPUT_REQUIRED');
+    assert.equal(sec01a.publicV3CountDelta, 0);
+
+    // SEC-01b: Tampered chart whose palaces disagree with canonical server cast for birthInput MUST fail closed
+    const tamperedChart = structuredClone(serverCast.chart);
+    tamperedChart.palaces[0].stars = [];
+    const sec01b = evaluateLevelCSupportingInferenceSync(
+        { chart: tamperedChart, birthInput, starId: 'bac_si', palaceId: 'quan_loc' },
+        { v3Runtime: noopV3, supportingRuntime: defaultSupportingStarRelease }
+    );
+    assert.equal(sec01b.ok, false);
+    assert.equal(sec01b.blocked, true);
+    assert.equal(sec01b.reasonCode, 'CHART_MISMATCH_WITH_BIRTH_INPUT');
+    assert.equal(sec01b.publicV3CountDelta, 0);
+
+    // SEC-02: Caller-supplied options.preparedChart MUST fail closed (even with valid birthInput or precomputed chart)
+    const sec02a = evaluateLevelCSupportingInferenceSync(
+        { birthInput, starId: 'bac_si', palaceId: 'quan_loc' },
+        { v3Runtime: noopV3, supportingRuntime: defaultSupportingStarRelease, preparedChart: { forged: true } }
+    );
+    assert.equal(sec02a.ok, false);
+    assert.equal(sec02a.blocked, true);
+    assert.equal(sec02a.evaluationStatus, 'BLOCKED_PUBLIC_SERVING_ASSERTION');
+    assert.equal(sec02a.reasonCode, 'UNTRUSTED_PREPARED_CHART_OPTION_REJECTED');
+    assert.equal(sec02a.publicV3CountDelta, 0);
+
+    const sec02b = evaluateLevelCSupportingInferenceSync(
+        { chart: chartWithoutBirth, starId: 'bac_si', palaceId: 'quan_loc' },
+        { v3Runtime: noopV3, supportingRuntime: defaultSupportingStarRelease, preparedChart: { ok: true } }
+    );
+    assert.equal(sec02b.ok, false);
+    assert.equal(sec02b.blocked, true);
+    assert.equal(sec02b.publicV3CountDelta, 0);
+
+    // SEC-03: Depth-15 nested spoof flag (beyond comparativeBounds depth 8, inside CHART_INPUT_LIMITS depth 16) MUST fail closed
+    let deepNode15 = { odSupDerived01Adopted: true };
+    for (let i = 0; i < 14; i += 1) {
+        deepNode15 = { nested: deepNode15 };
+    }
+    const sec03a = evaluateLevelCSupportingInferenceSync(
+        { birthInput, starId: 'bac_si', palaceId: 'quan_loc', metadata: deepNode15 },
+        { v3Runtime: noopV3, supportingRuntime: defaultSupportingStarRelease }
+    );
+    assert.equal(sec03a.ok, false);
+    assert.equal(sec03a.blocked, true);
+    assert.equal(sec03a.evaluationStatus, 'BLOCKED_PUBLIC_SERVING_ASSERTION');
+    assert.ok(sec03a.rejectedFlags.includes('odSupDerived01Adopted'));
+    assert.equal(sec03a.publicV3CountDelta, 0);
+
+    // Also test depth-15 DENIED_SPOOF_FLAGS key (`adopted: true`)
+    let deepAdopted15 = { adopted: true };
+    for (let i = 0; i < 14; i += 1) {
+        deepAdopted15 = { nested: deepAdopted15 };
+    }
+    const sec03b = evaluateLevelCSupportingInferenceSync(
+        { birthInput, starId: 'bac_si', palaceId: 'quan_loc', metadata: deepAdopted15 },
+        { v3Runtime: noopV3, supportingRuntime: defaultSupportingStarRelease }
+    );
+    assert.equal(sec03b.ok, false);
+    assert.equal(sec03b.blocked, true);
+    assert.equal(sec03b.evaluationStatus, 'BLOCKED_PUBLIC_SERVING_ASSERTION');
+    assert.ok(sec03b.rejectedFlags.includes('adopted'));
+
+    // Depth > CHART_INPUT_LIMITS.depth (16) also fails closed via snapshot bounds
+    let deepNode20 = { safe: true };
+    for (let i = 0; i < 20; i += 1) {
+        deepNode20 = { nested: deepNode20 };
+    }
+    const sec03c = evaluateLevelCSupportingInferenceSync(
+        { birthInput, starId: 'bac_si', palaceId: 'quan_loc', metadata: deepNode20 },
+        { v3Runtime: noopV3, supportingRuntime: defaultSupportingStarRelease }
+    );
+    assert.equal(sec03c.ok, false);
+    assert.equal(sec03c.blocked, true);
+    assert.equal(sec03c.evaluationStatus, 'REJECTED_INVALID_INPUT');
+});
