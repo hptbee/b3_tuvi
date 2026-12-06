@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fZG9uZzp0YWlfYmFjaDox",
+  "reviewedDigest": "85934820077d886eeb79d56ed723df4b4a44f582e229babc070292f2090ea090",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T03:41:50Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved. Solo clause 天同白手生財晚發 (J2-640), mixed polarity preserved, Thái Âm unresolved pair gate, six-malefic exclusion, CO-1 supporting-star unresolved arms (Văn Xương 陷地, Văn Khúc 家忌, Tả Phù/Hữu Bật/Lộc Tồn 耗忌), and AST-accurate tam hợp/opposite-palace disclosures align cleanly.",
+  "provenanceEvidence": "Independent subagent editorial review conversation://fa694016-5e20-4ada-bcc8-10b529d6c8a9",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

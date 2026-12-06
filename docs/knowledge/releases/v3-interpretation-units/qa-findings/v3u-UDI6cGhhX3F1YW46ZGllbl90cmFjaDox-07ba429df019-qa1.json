@@ -1,0 +1,27 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:pha_quan:dien_trach:1",
+  "starId": "v3u-UDI6cGhhX3F1YW46ZGllbl90cmFjaDox",
+  "reviewedDigest": "07ba429df01917de02b058bb12a36254c08fffb1bf3115cbb60633b4f67451e1",
+  "bundleSha256": "8a53b1df4f69c1f1129e49632f8634c60f25d00c1d5943121d6e275a174ebcf2",
+  "allegedDefect": "Alleged TRINE_ONLY: P2:pha_quan:dien_trach:1 (digest 07ba429df01917de02b058bb12a36254c08fffb1bf3115cbb60633b4f67451e1) omits required trine (±4) AST evaluation disclosure in publicContent.exclusionVi.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.exclusionVi does not accurately disclose how definition.exclusion evaluates adverse stars across tam hợp (±4) and xung chiếu (+6) relative to the function palace (TRINE_ONLY): TRINE_ONLY + false opposite suppression claim: active AST checks dien_trach only (Kình/Đà/Hỏa/Linh direct, Không/Kiếp co-star branches).",
+      "evidence": "Inspected definition.condition, definition.exclusion (zero opposite or tam_phuong_tu_chinh AST operators), and publicContent.exclusionVi in COHORT_A5/qa/v3u-UDI6cGhhX3F1YW46ZGllbl90cmFjaDox.json.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply the prepared text-only post_release_correction revision updating editorial.exclusionVi with AST-accurate tam hợp (±4) and xung chiếu (+6) non-evaluation disclosures.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "11d20af0-9aa7-4943-8261-c3600a73aac7"
+  },
+  "reviewedAt": "2026-12-06T03:27:30Z"
+}

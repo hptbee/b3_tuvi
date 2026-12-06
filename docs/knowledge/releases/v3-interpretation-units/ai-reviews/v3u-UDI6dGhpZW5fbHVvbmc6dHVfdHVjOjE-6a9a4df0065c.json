@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fbHVvbmc6dHVfdHVjOjE",
+  "reviewedDigest": "6a9a4df0065c7cc0671bf42dd83a026d25e52112343dfbcadc362955ceb0d132",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T03:41:10Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved: J2-620 neutral co-host clause 天機同有二人 at Thìn/Tuất matches AST exclusions with opposite/tam hợp disclosures, transparently notes J2-607 branch mismatch without reconciling, accurately renders J2-601 and inherited J2-604 cổ nhân disclosures (preserving 必然 vs 恐), and passes all 7 rubric dimensions.",
+  "provenanceEvidence": "Independent subagent editorial review conversation://58872ba6-7fd3-41d5-a0af-44a3d06b90d1",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

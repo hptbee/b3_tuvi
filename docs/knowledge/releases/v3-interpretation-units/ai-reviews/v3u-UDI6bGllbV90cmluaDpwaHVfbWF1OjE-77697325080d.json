@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDpwaHVfbWF1OjE",
+  "reviewedDigest": "77697325080d3837256ff1f10239b80848cdc58ae76d4a89c9c421e6e248f731",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T03:41:10Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved: J2-826 clause 天府同免刑, co-host AST (Thìn/Tuất), EX-1 six-malefic and CO-1 Tả Phù exclusions, AST-accurate opposite-palace and tam hợp non-evaluation disclosures, J2-818(b)/(c) significator notice, and unresolved source/rights statuses all pass all 7 rubric dimensions.",
+  "provenanceEvidence": "Independent subagent editorial review conversation://58872ba6-7fd3-41d5-a0af-44a3d06b90d1",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

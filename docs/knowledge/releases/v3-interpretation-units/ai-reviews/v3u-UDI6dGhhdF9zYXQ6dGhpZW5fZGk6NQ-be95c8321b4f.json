@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhdF9zYXQ6dGhpZW5fZGk6NQ",
+  "reviewedDigest": "be95c8321b4fd686a8ce6d1d52351ed0acff122992ac0b96a60c28233d69881b",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T03:41:10Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Neutrally notes the opposite-palace convention reading ('cũng có cách đọc xét cả sát tinh ở cung đối diện') without a separate clause explicitly contrasting engine in-palace evaluation, though the active exclusion ('ở cùng cung Thiên Di') and tam hợp non-evaluation ('ngoài bản cung và cung đối diện') are accurate and contain no false suppression claim.",
+          "locator": "exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved under b3-ai-editorial-rubric/1. Faithfully renders J2-700 (紫微同在外多遂誌) with favourable polarity and co-host condition; accurately states in-palace 6-malefic exclusion, EX-1 scope ambiguity, opposite-palace reading alternative without false suppression claim, and tam hợp non-evaluation disclosure.",
+  "provenanceEvidence": "Independent subagent editorial review conversation://324964f9-030c-4d82-aca7-e9b062027a65",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

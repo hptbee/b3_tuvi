@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fdHVvbmc6cGh1X21hdTox",
+  "reviewedDigest": "b54a43d364206a86dcdd3af2b4334b729b844ae709da26ac7aa118b33e3c4477",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T03:41:15Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved across all 7 rubric dimensions. Accurately renders J2:831 紫微同無刑克, keeps the J2:818 Nhật/Nguyệt significator rule strictly as an attributed non-computable companion notice (OD-H5-SCOPE-01 P-D), discloses EX-1/PAIR_LEVEL and supporting-star subsumption, and provides AST-accurate opposite-palace and tam hợp non-evaluation disclosures.",
+  "provenanceEvidence": "Independent subagent editorial review conversation://71225fcc-31d8-4950-bebf-0c0cb761d080",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

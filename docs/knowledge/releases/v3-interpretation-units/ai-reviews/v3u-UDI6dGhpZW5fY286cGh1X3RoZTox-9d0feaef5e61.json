@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fY286cGh1X3RoZTox",
+  "reviewedDigest": "9d0feaef5e6115f9fe6c0eaad35756e2729461aed24dbde6a08aa24057ddc44d",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T03:42:05Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved: faithfully renders J2-578 Thiên Cơ + Thiên Lương in Phu Thê (Thìn/Tuất), keeps neutral polarity while preserving unsoftened malefic exclusions (J2-589, J2-578) and unresolved auxiliary/grade arms (J2-592..597), accurately discloses bản cung / xung chiếu / tam hợp AST scope without internal tokens, keeps J2-589 peer reading separate without netting, and leaves sourceAuthentication/rights UNRESOLVED.",
+  "provenanceEvidence": "Independent subagent editorial review conversation://11d97e24-3f9c-4e94-baa3-ae76b0d7a829",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

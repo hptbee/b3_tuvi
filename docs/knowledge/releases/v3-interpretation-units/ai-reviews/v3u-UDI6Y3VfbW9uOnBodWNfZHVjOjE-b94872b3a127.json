@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6Y3VfbW9uOnBodWNfZHVjOjE",
+  "reviewedDigest": "b94872b3a127c5c6627386fc5a87bba97548b8667706681b4e8abc1f13f5410c",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T03:41:15Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved across all 7 rubric dimensions. Accurately renders J2:801 天機同心忙不安 (unfavourable polarity, Mão/Dậu co-host), keeps Thiên Cơ's separate reading (J2:791) unmerged, enforces the 6-malefic exclusion from both entries, and adds AST-accurate opposite-palace and tam hợp non-evaluation disclosures.",
+  "provenanceEvidence": "Independent subagent editorial review conversation://71225fcc-31d8-4950-bebf-0c0cb761d080",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6Y3VfbW9uOnRhaV9iYWNoOjE",
+  "reviewedDigest": "b69e93549e917da4d3da1e16fc9d8a800f34c05e2e9ef9157df193d8bbdf6292",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T03:41:15Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved across all 7 rubric dimensions. Preserves both favourable and unfavourable limbs of J2:646 (mixed polarity, noting 氣高之人橫破 is non-computable character commentary), enforces solo Cự Môn scope (Tý, Thìn, Tỵ, Ngọ, Tuất, Hợi), 6-malefic EX-1 exclusion (J2:647), and CO-1 supporting-star arms, with AST-accurate opposite-palace and tam hợp disclosures.",
+  "provenanceEvidence": "Independent subagent editorial review conversation://71225fcc-31d8-4950-bebf-0c0cb761d080",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

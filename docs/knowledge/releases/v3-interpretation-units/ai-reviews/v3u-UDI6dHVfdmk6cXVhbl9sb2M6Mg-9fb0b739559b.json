@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dHVfdmk6cXVhbl9sb2M6Mg",
+  "reviewedDigest": "9fb0b739559bac9a3ebfc75468b4731cb48b6649e136a1390a4cfeee71b3248c",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T03:41:25Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Independent review of P2:tu_vi:quan_loc:2 passes all 7 rubric dimensions. Preserves mixed polarity of 破軍同鬧中安身 (J2:738), keeps Phá Quân peer reading (名振揚, J2:754) separate, matches the 4-malefic direct exclusion and supporting-star + Không/Kiếp and Hữu Bật brightness arms, and accurately discloses bản cung evaluation vs. non-evaluation in xung chiếu and tam hợp without internal tokens.",
+  "provenanceEvidence": "Independent subagent editorial review conversation://a2287f83-33a8-4c80-8852-665fef257ef7",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

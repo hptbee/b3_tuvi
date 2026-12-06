@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fcGh1Om5vX2JvYzoy",
+  "reviewedDigest": "71e92d9f0f5ebf00fd511fc2a44cf0d1f860f28cb70490c6a2434b9c727216e4",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T03:41:50Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved. Classical clause 紫微同助主天家 (J2-719), co-host Dần/Thân condition, six-malefic EX-1/B3-ADJ-v1-016 exclusion, CO-1 supporting-star unresolved leaves (Văn Khúc 陷宮, Tả Phù/Hữu Bật/Lộc Tồn 耗忌), and the AST-accurate tam hợp non-evaluation and opposite-palace disclosures align across citations, definition AST, servingRules, and publicContent.",
+  "provenanceEvidence": "Independent subagent editorial review conversation://fa694016-5e20-4ada-bcc8-10b529d6c8a9",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

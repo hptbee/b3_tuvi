@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Mw",
+  "reviewedDigest": "1480a22b06d5bb96d001407ea08388b80186da40594badd19cc30c701c535758",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T03:41:15Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved across all 7 rubric dimensions. Accurately renders J2:648 紫微同財氣橫進 (Thìn/Tuất), preserves EX-1 vs PAIR_LEVEL and Tử Vi peer (J2:634) disclosures, discloses MDC-P2SETS/1#P2-HAO and MDC-D3/1#L-10 rules accurately, and tightens the tam hợp non-evaluation list to the exact 9 checked AST stars (6 malefics, Hóa Kỵ, Đại Hao, Tiểu Hao).",
+  "provenanceEvidence": "Independent subagent editorial review conversation://71225fcc-31d8-4950-bebf-0c0cb761d080",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

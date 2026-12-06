@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6Y3VfbW9uOnRhaV9iYWNoOjI",
+  "reviewedDigest": "28cf13b4cecb7bfdd69bcf1c09ccb9791702df6a3f1caa34cbaba30af337588e",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T03:41:10Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved under b3-ai-editorial-rubric/1. Faithfully renders J2-647 (天機同財氣生身，所作不一) with mixed polarity preserved equally; co-host AST (cu_mon + thien_co at tai_bach), direct 6-malefic exclusion (J2-647/J2-636), unresolved supporting-star gates (Văn Xương brightness, Văn Khúc 家忌, Tả Hữu/Lộc Tồn 耗忌), opposite-palace non-suppression, and tam hợp non-evaluation disclosures match definition AST and servingRules.",
+  "provenanceEvidence": "Independent subagent editorial review conversation://324964f9-030c-4d82-aca7-e9b062027a65",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

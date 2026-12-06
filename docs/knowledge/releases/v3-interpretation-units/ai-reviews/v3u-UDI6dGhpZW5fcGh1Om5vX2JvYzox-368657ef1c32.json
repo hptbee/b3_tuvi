@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fcGh1Om5vX2JvYzox",
+  "reviewedDigest": "368657ef1c32b921c773d8c4fc7b58e34976879d27f6c1789889c6f1965febda",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T03:42:05Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved: faithfully renders J2-719 solo Thiên Phủ in Nô Bộc (Sửu, Mão, Tỵ, Mùi, Dậu, Hợi), preserves favourable polarity and unsoftened 'đa bội chủ, đào tẩu' exclusion plus Văn Khúc/Tả Phù/Hữu Bật/Lộc Tồn withholdings, reflects open SCOPE-1 for Liêm Trinh without quoting unreleased peers, accurately discloses bản cung / xung chiếu / tam hợp AST scope without internal tokens, and leaves sourceAuthentication/rights UNRESOLVED.",
+  "provenanceEvidence": "Independent subagent editorial review conversation://11d97e24-3f9c-4e94-baa3-ae76b0d7a829",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

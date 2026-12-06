@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fcGh1OnBodV9tYXU6MQ",
+  "reviewedDigest": "689359762ecf6f31b0ce29426b18c9cee84032f7f52b0f9006461babc4a3a129",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T03:41:50Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved. Classical clause 紫微同亦無刑 (J2-827), co-host Dần/Thân condition, six-malefic exclusion (with CO-1 arms subsumed), J2-818 Thái Dương/Thái Âm companion notice, and AST-accurate tam hợp non-evaluation and opposite-palace disclosures align across citations, definition AST, servingRules, and publicContent.",
+  "provenanceEvidence": "Independent subagent editorial review conversation://fa694016-5e20-4ada-bcc8-10b529d6c8a9",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

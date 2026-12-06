@@ -1,0 +1,27 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thien_tuong:tai_bach:3",
+  "starId": "v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Mw",
+  "reviewedDigest": "8ba57ec3f5f92bbb3441fbddde10d6d30729db12149f72890bf0435948177653",
+  "bundleSha256": "6330ac7a5340da9c34f5e95a518b299ff4e564bf47480c3408395d88c1997fc7",
+  "allegedDefect": "Alleged TRINE_ONLY: P2:thien_tuong:tai_bach:3 (digest 8ba57ec3f5f92bbb3441fbddde10d6d30729db12149f72890bf0435948177653) omits required trine (±4) AST evaluation disclosure in publicContent.exclusionVi.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.exclusionVi does not accurately disclose how definition.exclusion evaluates adverse stars across tam hợp (±4) and xung chiếu (+6) relative to the function palace (TRINE_ONLY): Omits trine (±4) non-evaluation disclosure and falsely claims opposite-only (+6) hiding; active AST checks tai_bach only (6 malefics + Đại/Tiểu Hao + Hóa Kỵ).",
+      "evidence": "Inspected definition.condition, definition.exclusion (zero opposite or tam_phuong_tu_chinh AST operators), and publicContent.exclusionVi in COHORT_A3/qa/v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Mw.json.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply post_release_correction updating editorial.exclusionVi with accurate tam hợp (±4) and xung chiếu (+6) disclosures including corrected parenthetical AST operator scope.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "b0fbf936-6b84-4c95-a52a-ad00fa1fbf7b"
+  },
+  "reviewedAt": "2026-12-06T03:27:30Z"
+}

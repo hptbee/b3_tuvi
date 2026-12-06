@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dHVfdmk6cGh1Y19kdWM6MQ",
+  "reviewedDigest": "a170e7798da0af85c58f2643edda1ed3f64ed305be76dcb2d970f0d2a30db1d6",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T03:41:25Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Independent review of P2:tu_vi:phuc_duc:1 passes all 7 rubric dimensions. Preserves unfavourable polarity of 破軍同勞心費力不安 (J2:790) without softening, explicitly discloses the direct contradiction with the Phá Quân entry (Tử Vi đồng an lạc) without netting, aligns with the combined six-malefic exclusion, and accurately discloses bản cung evaluation vs. non-evaluation in xung chiếu and tam hợp without internal tokens.",
+  "provenanceEvidence": "Independent subagent editorial review conversation://a2287f83-33a8-4c80-8852-665fef257ef7",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

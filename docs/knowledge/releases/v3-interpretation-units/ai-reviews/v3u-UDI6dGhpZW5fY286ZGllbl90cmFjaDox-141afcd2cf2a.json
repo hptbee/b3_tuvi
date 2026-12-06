@@ -1,0 +1,52 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fY286ZGllbl90cmFjaDox",
+  "reviewedDigest": "141afcd2cf2a065db1dd76762b330f9e003aa04b377b8fe63ed5a2964073e7ef",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T03:42:05Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "publicContent.exclusionVi states in the tam hợp disclosure that Kình Dương and Hỏa Tinh are 'chỉ kiểm tra ở nhánh đi cùng phụ tinh hoặc sao khác tại bản cung' ('only checked in branches accompanied by a supporting star or another star at bản cung'). This misstates definition.exclusion.items[4] (standalone hoa_tinh + unresolved at dien_trach) and items[5] (standalone kinh_duong + brightness ['H'] at dien_trach) and contradicts the preceding sentence in exclusionVi stating that the reading is withheld whenever Kình Dương or Hỏa Tinh is present in Điền Trạch."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected (1 MEDIUM finding in conditional_applicability): while source fidelity, mixed polarity ('thoái tổ' and 'tân sáng trí'), Vietnamese accuracy, gaps, cautions, and provenance/rights are sound, the tam hợp parenthetical in publicContent.exclusionVi inaccurately claims Kình Dương and Hỏa Tinh are only checked at bản cung when paired with a supporting or other star, contradicting AST exclusion branches items[4] and items[5] and the preceding sentence in exclusionVi.",
+  "provenanceEvidence": "Independent subagent editorial review conversation://11d97e24-3f9c-4e94-baa3-ae76b0d7a829",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

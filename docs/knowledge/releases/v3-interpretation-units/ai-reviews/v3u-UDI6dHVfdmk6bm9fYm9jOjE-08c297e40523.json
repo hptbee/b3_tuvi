@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dHVfdmk6bm9fYm9jOjE",
+  "reviewedDigest": "08c297e40523ffc201083beb1c08169ec34f20e0d3144b1cd78dad5f8d9d737b",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T03:41:25Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Independent review of P2:tu_vi:no_boc:1 passes all 7 rubric dimensions. Faithfully renders 天相同得力 (J2:713) for Tử Vi + Thiên Tướng at Nô Bộc (Thìn/Tuất), distinguishes peer Thiên Tướng clause (J2:723) without merging, aligns with six-malefic exclusion and unresolved Văn Khúc/Tả Phù/Hữu Bật/Lộc Tồn arms, and accurately discloses bản cung evaluation vs. non-evaluation in xung chiếu and tam hợp without internal tokens.",
+  "provenanceEvidence": "Independent subagent editorial review conversation://a2287f83-33a8-4c80-8852-665fef257ef7",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
