@@ -1,0 +1,58 @@
+{
+  "id": "SUPBR-EXT.ai-delegated",
+  "schema": "b3.ai-delegated-domain-decision/1",
+  "decisionKind": "AI_DELEGATED_DOMAIN_DECISION",
+  "status": "DELEGATED_DECISION_RECORDED",
+  "decisionRef": {
+    "spec": "docs/planning/adoption/contracts-2026-12-06/supporting-brightness-ext-decisions.v1.json",
+    "specSha256": "8538b6691f3d93799c9b8e98f53744ec646f795456e31fc0a44cb9db0fcd8bf1",
+    "decisionId": "SUP-BR-EXT-DFR/1",
+    "reviewedContract": "docs/planning/adoption/contracts-2026-12-06/SUPPORTING_DECISION_CONTRACT_SUPBR_EXT.md"
+  },
+  "statementsSelected": [
+    "S1"
+  ],
+  "scope": {
+    "decisionKeys": [
+      "MDC-SUPBR-EXT/1#OD-SUPBR-EXT-01"
+    ],
+    "leftUnresolved": [
+      "S2 (OD-SUP-QUANTITY-01: Zhong-Ji-Xing / Ji-Xing-Duo numeric star-count thresholds kept UNRESOLVED under Option A)",
+      "Qing WQC/WS3 vs Ming NAJ W1V Linh Tinh 7-branch brightness inversion",
+      "Non-J2-table supporting star brightness (hoa_tinh, linh_tinh, ta_phu, huu_bat, van_xuong), loc_ton:menh Xian-Di, and kinh_duong:menh Xian-Gong remain UNRESOLVED"
+    ]
+  },
+  "delegation": {
+    "instructionId": "OWNER-DELEGATION-2026-12-06",
+    "date": "2026-12-06",
+    "channel": "chat with Antigravity session",
+    "ownerLogin": "hptbee",
+    "verbatim": "cho prompt để anti làm tiếp đi, có gì cần quyết định thì có Carbon High tự quyết định như trước\nLàm cho xong hết phụ tinh đi",
+    "signature": null
+  },
+  "analyses": {
+    "primary": {
+      "role": "PRIMARY_ANALYSIS",
+      "agentId": "ae00d6883ed7e43f0",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-06/ULTIMATE-SUPPORTING.primary-analysis.md",
+      "sha256": "614a962cb29a2b172a0a2d4ed89b5c8939010356327bf178a997f3bf063844a2"
+    },
+    "adversarial": {
+      "role": "INDEPENDENT_ADVERSARIAL_REVIEW",
+      "agentId": "a83cd266f78574dda",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-06/ULTIMATE-SUPPORTING.adversarial-review.md",
+      "sha256": "1a14eaeda8468459429509e1a0873a3e29d42d05276d275ddc11b46b872b04f6"
+    }
+  },
+  "leadSelection": {
+    "by": "Argon Main Orchestrator (AI campaign coordinator, not a human reviewer), under Owner delegation OD-DEL-CARBON-ULTIMATE-01 on 2026-12-06",
+    "option": "S1 only (Option A fail-closed UNRESOLVED for non-J2-table supporting brightness and Xian-Gong; S2 OD-SUP-QUANTITY-01 unselected under Option A)",
+    "rationale": "Primary analysis ae00d6883ed7e43f0 and independent adversarial review a83cd266f78574dda both select and uphold Option A fail-closed on OD-SUPBR-EXT-01 and OD-SUP-QUANTITY-01: forbid unsourced starStatus.json and Wave 17 synthetic RULE-BRIGHT-01/02 tables, keep Qing vs Ming 7-branch clashing Linh Tinh and non-J2 supporting brightness leaves UNRESOLVED, and refuse arbitrary numeric star-count invention for Zhong-Ji-Xing / Ji-Xing-Duo while allowing brightness-free units in Cluster 3 to evaluate under their own co-star/verb contracts. Adopts 0 automatic V3 releases."
+  },
+  "profileApproval": null,
+  "reviewedCommit": "03ee1f13150832d63ff76ea0135493048ce8c71e",
+  "recordedAt": "2026-12-06T10:10:00.000Z",
+  "effectiveness": "ONLY_AFTER_OWNER_MERGE_TO_MAIN"
+}

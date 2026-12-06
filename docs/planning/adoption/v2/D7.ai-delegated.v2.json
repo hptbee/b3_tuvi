@@ -1,0 +1,65 @@
+{
+  "id": "D7.ai-delegated",
+  "schema": "b3.ai-delegated-domain-decision/1",
+  "decisionKind": "AI_DELEGATED_DOMAIN_DECISION",
+  "status": "DELEGATED_DECISION_RECORDED",
+  "decisionRef": {
+    "spec": "backend/src/knowledge/semantics/domainContracts/d2-d4-d7-decisions.v1.json",
+    "specSha256": "ac0df917e80dd1f7b07957c9376755fe6243199098e14f02245be3e415f4bed8",
+    "decisionId": "D7-DFR/1",
+    "reviewedContract": "docs/planning/adoption/pending/D7/D7.decision-record.md"
+  },
+  "statementsSelected": [
+    "S1"
+  ],
+  "scope": {
+    "decisionKeys": [
+      "MDC-D7/1#D7-LN1"
+    ],
+    "leftUnresolved": [
+      "DV-1..DV-5 (Đại Vận profiles): NAJ W1 v1_f0080 R c8-10 box prints only adjacent-palace anchor (Phụ Mẫu / Huynh Đệ) without direction or startAge, whereas 9 worked W1 卷之六 Ming charts (v2_f0064 L - v2_f0068 L, 孔仲尼..蘇丞相) actively apply startAge = Cục (3, 4, 5) + DV-1 adjacent palace (6/9 diagrams + prose, 2/9 prose with diagram shifts, 1/9 age-64 boundary) and run 長生 by 陽男陰女順 / 陰男陽女逆 contradicting v1_f0078 L c6 〔男命順 / 女命逆〕 (HW-06, HW3-C-01, HW3-C-03, HW3-C-06, HW3-B-03 pending human sign-off); DV-1 adjacent vs DV-4 Mệnh-start (10-year shift) kept parallel as DV-5",
+      "TV-1..TV-3 (Tiểu Vận profiles) and childhood handover (安童限訣 v1_f0080 L c4-6, U-12)",
+      "LN-2 (T1 §10.3 lưu niên tiểu hạn conflation, rejected), LN-3 (Lưu Niên Mệnh 12-palace functional rotation, TSV-03 unsourced), and LN-4 (Trung Châu 3-plate Thiên/Địa/Nhân & Lưu Niên variant, TSV-02 secondary-only blocked); LUU_NIEN generic palace remains BLOCKED (LUU_THAI_TUE_POINTER_IS_NOT_GENERIC_LUU_NIEN)",
+      "P7-T01 canonical temporal clause contract and execution: OD-P7-T01-SCOPE-01/v1 confirms scope only (QUANSHU_MING_QING / P7-C-TAISUI / quanshu-ming-qing-year-branch-palace-v1 / LUU_THAI_TUE, MIXED / EMPHASIS_ONLY at Thái Tuế == Natal Mệnh); canonical contract adoption, E-4b Tết vs Lập Xuân year boundary (~2% civil days), E-3b, E-6 / D-T01-4, and P7-T05 (Annual Thiên Mã) remain unapproved and WITHHELD",
+      "Calendar and leap-month boundary sensitivity: leapDay15 (B3 lunarDay >= 15 vs external split lunarDay > 15 diverges on 72/72 day-15 leap rows across 1960 6L-15, 1984 10L-15, 1990 5L-15; classicalMajor.js refuses natal leap days 1-14; LEAP_MONTH_FORTUNE A9-04/A9-05 BLOCKED) and 1984 UTC+7 vs UTC+8 divergence (69 civil days / 1,210 chart diffs across 1984-05-30..1984-06-28 and 1984-11-23..1984-12-31, with UTC+8 1984-10L UNRESOLVED)",
+      "TH-1 (ANNUAL_TU_HOA BLOCKED; W1 v1_f0076 L c7 heading ○安祿權科忌四星變化訣〔論生年干挨次而化〕 and audited W1 temporal passages treat Tứ Hóa strictly as birth-year stem stars encountered by moving pointers), TH-2 (DAI_VAN_TU_HOA_MODERN_IZTRO NOT_ADOPTED), and D-3 non-natal gate (MDC-D3/1#L-10 is strictly NATAL-only; createD3Hook fails closed with TU_HOA_DECADAL_OUT_OF_SCOPE)",
+      "D-3 disputed stems Canh (W1 v1_f0076 L c10 庚日武同相為首 + 卷之六 孔仲尼/孟軻 charts GYWTX vs W1 w1_juan5b_J.txt:177-181 戌-list 天同庚 & WS2/T1/iztro GYWYT, plus secondary Trung Châu GYWFT/GYWTY; HW-01 / HW31-B-03 pending), Tân (W1 v1_f0076 L c10 辛巨陽曲昌至臨 + 卷之六 顏亞聖/蘇丞相 charts Thái Dương Quyền vs T1 t1-tan-bien-8-23 Thiên Lương Quyền; HW-09 pending), and Nhâm (W1 v1_f0076 L c10 壬梁紫府武宿是 + 卷之六 子羔 chart & WS2 Thiên Phủ Khoa vs T1/iztro/runtime Tả Phù Khoa)",
+      "Bắc Phái Phi Tinh / Tự Hóa (Hướng Tâm 1-7 vs Ly Tâm) / Lai Nhân Cung (unique in Dần(3)..Hợi(12), colliding on Tân [2,4] and Nhâm [1,3] under naive 12-branch scan) and normalizeChart() palace stem representation gaps (missing integer palace.canIndex 0..9 and un-abbreviated palace.stemName) remain OUT_OF_P0_SCOPE and INERT",
+      "Annual stars (ANNUAL_THIEN_MA_T1 PROPOSED, ANNUAL_THIEN_DUC_NGUYET_DUC NOT_ADOPTED pending direction ruling, LUU_TINH_LOC_KINH_DA and LUU_TINH_TANG_MON_GROUP BLOCKED), NGUYET_HAN BLOCKED, and all period prose / dated-event claims (DATED_EVENT_CLAIM_REFUSED)",
+      "11 CAT3E Dau Quan non-Menh cells and 29 TEMPORAL_D7_GATED supporting cells remain INERT"
+    ]
+  },
+  "delegation": {
+    "instructionId": "OWNER-DELEGATION-2026-12-06",
+    "date": "2026-12-06",
+    "channel": "chat with Antigravity session",
+    "ownerLogin": "hptbee",
+    "verbatim": "cho prompt để anti làm tiếp đi, có gì cần quyết định thì có Carbon High tự quyết định như trước\nLàm cho xong hết phụ tinh đi",
+    "signature": null
+  },
+  "analyses": {
+    "primary": {
+      "role": "PRIMARY_ANALYSIS",
+      "agentId": "ae00d6883ed7e43f0",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-06/ULTIMATE-SUPPORTING.primary-analysis.md",
+      "sha256": "614a962cb29a2b172a0a2d4ed89b5c8939010356327bf178a997f3bf063844a2"
+    },
+    "adversarial": {
+      "role": "INDEPENDENT_ADVERSARIAL_REVIEW",
+      "agentId": "a83cd266f78574dda",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-06/ULTIMATE-SUPPORTING.adversarial-review.md",
+      "sha256": "1a14eaeda8468459429509e1a0873a3e29d42d05276d275ddc11b46b872b04f6"
+    }
+  },
+  "leadSelection": {
+    "by": "Argon Main Orchestrator (AI campaign coordinator, not a human reviewer), under Owner delegation OD-DEL-CARBON-ULTIMATE-01 on 2026-12-06",
+    "option": "S1 minimal D-7 calculation-only pointer (D7-LN1: LUU_THAI_TUE_QUANSHU_YEAR_BRANCH pointer only; 0 palace rotation, 0 temporal prose, 11 CAT3E Dau Quan and 29 TEMPORAL_D7_GATED cells INERT)",
+    "rationale": "Primary analysis ae00d6883ed7e43f0 and independent adversarial review a83cd266f78574dda uphold minimal D7-DFR/1 (S1): authorizes only the calculation-only LUU_THAI_TUE_QUANSHU_YEAR_BRANCH branch pointer without 12-palace functional rotation or dated-event claims, while keeping all 11 CAT3E Dau Quan non-Menh cells (132/144 natal-vs-annual divergence), all 29 TEMPORAL_D7_GATED explicit supporting rules, NGUYET_HAN, and non-natal D-3 strictly INERT. Adopts 0 automatic V3 releases."
+  },
+  "profileApproval": null,
+  "reviewedCommit": "03ee1f13150832d63ff76ea0135493048ce8c71e",
+  "recordedAt": "2026-12-06T10:10:00.000Z",
+  "effectiveness": "ONLY_AFTER_OWNER_MERGE_TO_MAIN"
+}

@@ -603,15 +603,15 @@ test('[Anti3] WS-A.8: d3Natal never activates d3NonNatal, and Trung Châu 60 geo
 // 2. WS-B Historical Authority Regression Challenges
 // ============================================================================
 
-test('[Anti3] WS-B: Historical rewritten base 5bd73fd9 fails closed across all 13 CONTRACTS including all 4 MDC-SUP* contracts', () => {
+test('[Anti3] WS-B: Historical rewritten base 5bd73fd9 fails closed across all 18 CONTRACTS including all 5 MDC-SUP* contracts', () => {
     const rewrittenBase = '5bd73fd9deff2c33ec8e1e59680786f94ed4c44d';
-    assert.equal(CONTRACTS.length, 13, 'CONTRACTS registry must contain 13 contracts');
+    assert.equal(CONTRACTS.length, 18, 'CONTRACTS registry must contain 18 contracts');
 
     const supContracts = CONTRACTS.filter((c) => c.id.startsWith('MDC-SUP')).map((c) => c.id).sort();
     assert.deepEqual(
         supContracts,
-        ['MDC-SUPBR/1', 'MDC-SUPCTX/1', 'MDC-SUPGRP/1', 'MDC-SUPSET/1'],
-        'All 4 MDC-SUP* contracts must be present in CONTRACTS'
+        ['MDC-SUPBR-EXT/1', 'MDC-SUPBR/1', 'MDC-SUPCTX/1', 'MDC-SUPGRP/1', 'MDC-SUPSET/1'],
+        'All 5 MDC-SUP* contracts must be present in CONTRACTS'
     );
 
     const trustedBase = makeTrustedBase({ repoRoot: REPO_ROOT, revision: rewrittenBase });
@@ -623,7 +623,7 @@ test('[Anti3] WS-B: Historical rewritten base 5bd73fd9 fails closed across all 1
     assert.deepEqual(
         Object.keys(loaded.report.contracts),
         CONTRACTS.map((c) => c.id),
-        'Report contract keys must match all 13 CONTRACTS in order'
+        'Report contract keys must match all 18 CONTRACTS in order'
     );
 
     for (const c of CONTRACTS) {

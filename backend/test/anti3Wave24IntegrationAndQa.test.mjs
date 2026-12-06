@@ -169,9 +169,9 @@ describe('Anti 3 Wave 24 Cohort 4 — Single-Writer Integration & Cumulative Adv
         assert.equal(cohort.summary.allHoldsPreserved, true);
         assert.equal(cohort.summary.zeroDatedEventProblems, true);
 
-        // Exact post-Phase-A (natalFactsCondition.js comment hygiene + Stage-2 Major-74, 67/68 supporting, 270/281 V3 RELEASED) refreshed M6/M7 digest lineage verified byte-for-byte against m6m7-consistency-report.v1.json
-        assert.equal(committed.reportDigest, '65f679763663f98c5aee6fd0ecb897984f3a6d26b875eba3e5428da71f38b054');
-        assert.equal(committed.cohortAuditDigest, 'a6b0b78603e107ec7d0e61c57322fef732bde9f3b53aafae7037a05581101c9f');
+        // Exact post-Scope-004 (CONTRACTS=18, ALL_DECISION_KEYS=48, V3_DOMAIN_AUTHORITY_V2_BASE=84b94e33) refreshed M6/M7 digest lineage verified byte-for-byte against m6m7-consistency-report.v1.json
+        assert.equal(committed.reportDigest, 'eda81e670ebc48591726c777efaea63521caf5d2970dcfb627d5d5e61c161fbc');
+        assert.equal(committed.cohortAuditDigest, '38909760f2e426b0a6976cc49741441278235b062ad69b20ff6bb6f003252380');
         assert.equal(recomputed.reportDigest, committed.reportDigest);
         assert.equal(cohort.cohortAuditDigest, committed.cohortAuditDigest);
         assert.deepEqual(recomputed, committed);

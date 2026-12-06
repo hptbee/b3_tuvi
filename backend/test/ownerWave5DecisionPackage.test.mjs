@@ -252,7 +252,11 @@ test('all unadopted Wave 5 decision keys remain strictly INERT at runtime while 
     } else {
       assert.equal(existsSync(path.join(root, v2AdoptionPathFor(pkg.contractId))), false, `${v2AdoptionPathFor(pkg.contractId)} must not exist in v2/`);
     }
-    assert.equal(existsSync(path.join(root, v2DelegatedPathFor(pkg.contractId))), false, `${v2DelegatedPathFor(pkg.contractId)} must not exist in v2/`);
+    if (['MDC-D2/1', 'MDC-D4/1', 'MDC-D7/1'].includes(pkg.contractId)) {
+      assert.equal(existsSync(path.join(root, v2DelegatedPathFor(pkg.contractId))), true, `${v2DelegatedPathFor(pkg.contractId)} recorded under Scope-004 AI delegation`);
+    } else {
+      assert.equal(existsSync(path.join(root, v2DelegatedPathFor(pkg.contractId))), false, `${v2DelegatedPathFor(pkg.contractId)} must not exist in v2/`);
+    }
 
     const stagedText = read(pkg.adoptionPath);
     const check = adoptionRecordProblems(c, stagedText, {
@@ -271,14 +275,14 @@ test('all unadopted Wave 5 decision keys remain strictly INERT at runtime while 
       'docs/planning/adoption/v2/AUTHORITY_V2.scope-001.json',
       'docs/planning/adoption/v2/AUTHORITY_V2.scope-002.json',
       'docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json',
+      'docs/planning/adoption/v2/AUTHORITY_V2.scope-004.json',
     ],
-    'only one-off scope-001 (MDC-P2BR/1), scope-002 (MDC-SUPCTX/1), and scope-003 (OD-SUP-TIER1-01) may be pinned'
+    'only scope-001 (MDC-P2BR/1), scope-002 (MDC-SUPCTX/1), scope-003 (OD-SUP-TIER1-01), and scope-004 (OD-DOM-CLUSTERS-94-01) may be pinned'
   );
   const scope003 = JSON.parse(read('docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json'));
   const adoptedTier1AndSupctx = new Set(['MDC-SUPCTX/1', 'MDC-SUPBR/1', 'MDC-SUPSET/1', 'MDC-SUPGRP/1']);
   assert.equal(scope003.contracts.some((c) => WAVE5_PACKAGES.some((pkg) => !adoptedTier1AndSupctx.has(pkg.contractId) && pkg.contractId === c.contractId)), false);
   for (const unpinnedScope of [
-    'docs/planning/adoption/v2/AUTHORITY_V2.scope-004.json',
     'docs/planning/adoption/v2/AUTHORITY_V2.scope-005.json',
   ]) {
     assert.equal(existsSync(path.join(root, unpinnedScope)), false, `${unpinnedScope} must not exist before Owner approval`);

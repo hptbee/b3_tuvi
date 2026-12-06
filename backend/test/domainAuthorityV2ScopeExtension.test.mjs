@@ -23,17 +23,19 @@ const GENESIS = parseV2Genesis(GENESIS_TEXT);
 const EXT_PATH = 'docs/planning/adoption/v2/AUTHORITY_V2.scope-001.json';
 const EXT2_PATH = 'docs/planning/adoption/v2/AUTHORITY_V2.scope-002.json';
 const EXT3_PATH = 'docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json';
+const EXT4_PATH = 'docs/planning/adoption/v2/AUTHORITY_V2.scope-004.json';
 const extension = (patch = {}) => JSON.stringify({ schema: V2_SCOPE_EXTENSION_SCHEMA, lane: 'AUTHORITY_V2', purpose: 'SYNTHETIC test extension only',
     extendsGenesisSha256: V2_GENESIS_SHA256,
     ownerInstruction: { decisionId: 'SYNTHETIC-OD', url: 'https://github.com/hptbee/b3_tuvi/pull/999999#issuecomment-1', verbatim: 'SYNTHETIC', recordedBy: 'synthetic fixture' },
     contracts: [{ contractId: 'MDC-P2BR/1', decisions: ['P2-BR', 'P2-BR-DN', 'P2-D6-LABELS'] }], ...patch }, null, 2) + '\n';
 const PRIOR = GENESIS.contracts.map((c) => c.contractId);
 
-test('repository state: exactly the one-off MDC-P2BR/1 (OD-D1D6-P2-02), MDC-SUPCTX/1 (OD-SUPCTX-W7-01), and Tier-1 (OD-SUP-TIER1-01) extensions are pinned; both pin lists agree; bytes match', () => {
+test('repository state: exactly the one-off MDC-P2BR/1 (OD-D1D6-P2-02), MDC-SUPCTX/1 (OD-SUPCTX-W7-01), Tier-1 (OD-SUP-TIER1-01), and Scope-004 (OD-DOM-CLUSTERS-94-01) extensions are pinned; both pin lists agree; bytes match', () => {
     assert.deepEqual(V2_SCOPE_EXTENSIONS.map((x) => ({ ...x })), [
         { path: EXT_PATH, sha256: 'e3ad08e9b49a68fe6432a1108be774237202e77474f4f1ab28cc12c8c3589089' },
         { path: EXT2_PATH, sha256: 'b30a45d8aa21f92d4575b2107a815b4e66395e8ceb57e5bbd05a1432b6c66295' },
         { path: EXT3_PATH, sha256: 'e77bdd88acd723b73bf3bddb3c207e1a8168fb4b71ebdb20fb49c206f817a16a' },
+        { path: EXT4_PATH, sha256: 'ab644e26b2bba0fdaea088432b09e0a0327f9b30b68f5e573dd015acb9d514d5' },
     ]);
     assert.deepEqual(V3_V2_SCOPE_EXTENSIONS.map((x) => ({ ...x })), V2_SCOPE_EXTENSIONS.map((x) => ({ ...x })));
     const text = readFileSync(join(root, EXT_PATH), 'utf8');
@@ -61,6 +63,22 @@ test('repository state: exactly the one-off MDC-P2BR/1 (OD-D1D6-P2-02), MDC-SUPC
         { contractId: 'MDC-SUPSET/1', decisions: ['SUP-JI', 'SUP-SISHA', 'SUP-SHA'] },
         { contractId: 'MDC-SUPGRP/1', decisions: ['SUP-GRP'] },
     ]);
+    const text4 = readFileSync(join(root, EXT4_PATH), 'utf8');
+    assert.equal(hash(text4), V2_SCOPE_EXTENSIONS[3].sha256);
+    const ext4 = parseV2ScopeExtension(text4, hash(text4), [...PRIOR, 'MDC-P2BR/1', 'MDC-SUPCTX/1', 'MDC-SUPBR/1', 'MDC-SUPSET/1', 'MDC-SUPGRP/1']);
+    assert.ok(ext4);
+    assert.equal(ext4.ownerInstruction.decisionId, 'OD-DOM-CLUSTERS-94-01');
+    assert.equal(ext4.ownerInstruction.url, 'https://github.com/hptbee/b3_tuvi/issues/1048#issuecomment-7455652225');
+    assert.deepEqual(ext4.contracts, [
+        { contractId: 'MDC-P2-HAO/1', decisions: ['OD-P2-HAO-01', 'GATE-P2-HAO-IDENTITY-05'] },
+        { contractId: 'MDC-COSTAR/1', decisions: ['OD-COSTAR-PAIRING-01', 'OD-P3-COSTARS', 'OD-Q1-COSTAR-01', 'OD-SUP-VERB-HAO-01', 'GEOMETRIC-DIA-KIEP-INVARIANT', 'OD-SUP-THAN-01'] },
+        { contractId: 'MDC-SUPBR-EXT/1', decisions: ['OD-SUPBR-EXT-01'] },
+        { contractId: 'MDC-SPEC-AUX-VAR/1', decisions: ['OD-SPEC-AUX-VAR-01'] },
+        { contractId: 'MDC-D2/1', decisions: ['D2-STRUCT', 'D2-DIGEST', 'D2-UNIT'] },
+        { contractId: 'MDC-D4/1', decisions: ['D4-A'] },
+        { contractId: 'MDC-D7/1', decisions: ['D7-LN1'] },
+        { contractId: 'MDC-LEVELC/1', decisions: ['OD-SUP-DERIVED-01'] },
+    ]);
     // Head-only, the extensions are never active: each needs the trusted base (moved by a separate PR after merge).
     const scoped = effectiveV2Scope({ genesis: GENESIS, readHead: (p) => readFileSync(join(root, p), 'utf8'), readBase: () => null, historyProblems: () => [] });
     assert.deepEqual(scoped.scope.map((s) => s.contractId), ['MDC-D1-D6/1', 'MDC-D3/1', 'MDC-P2SETS/1']);
@@ -70,9 +88,13 @@ test('repository state: exactly the one-off MDC-P2BR/1 (OD-D1D6-P2-02), MDC-SUPC
     assert.equal(r.report.contracts['MDC-SUPBR/1'].adopted, false);
     assert.equal(r.report.contracts['MDC-SUPSET/1'].adopted, false);
     assert.equal(r.report.contracts['MDC-SUPGRP/1'].adopted, false);
+    for (const cid of ['MDC-P2-HAO/1', 'MDC-COSTAR/1', 'MDC-SUPBR-EXT/1', 'MDC-SPEC-AUX-VAR/1', 'MDC-D2/1', 'MDC-D4/1', 'MDC-D7/1', 'MDC-LEVELC/1']) {
+        assert.equal(r.report.contracts[cid].adopted, false, cid);
+    }
     assert.equal(r.report.scopeExtensions[0].active, false);
     assert.equal(r.report.scopeExtensions[1].active, false);
     assert.equal(r.report.scopeExtensions[2].active, false);
+    assert.equal(r.report.scopeExtensions[3].active, false);
 });
 
 test('parseV2ScopeExtension: exact pinned bytes, genesis link, owner-instruction URL and add-only contracts', () => {

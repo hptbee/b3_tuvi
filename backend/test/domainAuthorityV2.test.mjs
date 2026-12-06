@@ -73,12 +73,15 @@ test('positive control: a pinned, accepted, immutable v2 record activates exactl
 
 test('canonical v2 lane ships exactly the three genesis-scope delegated records and their pins; genesis parses only with its pinned bytes', () => {
     const shipped = ['MDC-D1-D6/1', 'MDC-D3/1', 'MDC-P2SETS/1'].map(id => hash(readFileSync(join(root, v2DelegatedPathFor(id)), 'utf8')));
-    // + the one-off MDC-P2BR/1 (OD-D1D6-P2-02, scope-001), MDC-SUPCTX/1 (OD-SUPCTX-W7-01, scope-002), and Tier-1 (OD-SUP-TIER1-01, scope-003) owner records, appended in order.
+    // + the one-off MDC-P2BR/1 (OD-D1D6-P2-02, scope-001), MDC-SUPCTX/1 (OD-SUPCTX-W7-01, scope-002), Tier-1 (OD-SUP-TIER1-01, scope-003) owner records,
+    // and Scope-004 Carbon High AI-delegated records (OD-DOM-CLUSTERS-94-01 / OD-DEL-CARBON-ULTIMATE-01), appended in order.
     shipped.push(hash(readFileSync(join(root, v2AdoptionPathFor('MDC-P2BR/1')), 'utf8')));
     shipped.push(hash(readFileSync(join(root, v2AdoptionPathFor('MDC-SUPCTX/1')), 'utf8')));
     shipped.push(hash(readFileSync(join(root, v2AdoptionPathFor('MDC-SUPBR/1')), 'utf8')));
     shipped.push(hash(readFileSync(join(root, v2AdoptionPathFor('MDC-SUPSET/1')), 'utf8')));
     shipped.push(hash(readFileSync(join(root, v2AdoptionPathFor('MDC-SUPGRP/1')), 'utf8')));
+    const scope004Delegated = ['MDC-P2-HAO/1', 'MDC-COSTAR/1', 'MDC-SUPBR-EXT/1', 'MDC-SPEC-AUX-VAR/1', 'MDC-D2/1', 'MDC-D4/1', 'MDC-D7/1', 'MDC-LEVELC/1'];
+    for (const id of scope004Delegated) shipped.push(hash(readFileSync(join(root, v2DelegatedPathFor(id)), 'utf8')));
     assert.deepEqual(adoptionPinsV2, shipped);
     assert.equal(hash(GENESIS), V2_GENESIS_SHA256);
     const g = parseV2Genesis(GENESIS);
@@ -88,7 +91,8 @@ test('canonical v2 lane ships exactly the three genesis-scope delegated records 
     assert.equal(parseV2Genesis(GENESIS.replace('"COment B"', '"Comment B"')), null);
     assert.equal(parseV2Genesis(GENESIS.replaceAll('\n', '\r\n')) !== null, true, 'LF-normalised digest');
     const ownerAdopted = new Set(['MDC-P2BR/1', 'MDC-SUPCTX/1', 'MDC-SUPBR/1', 'MDC-SUPSET/1', 'MDC-SUPGRP/1']);
-    for (const c of CONTRACTS) for (const p of [...(ownerAdopted.has(c.id) ? [] : [v2AdoptionPathFor(c.id)]), ...(['MDC-D1-D6/1', 'MDC-D3/1', 'MDC-P2SETS/1'].includes(c.id) ? [] : [v2DelegatedPathFor(c.id)])]) assert.throws(() => readFileSync(join(root, p)), /ENOENT/);
+    const delegatedAdopted = new Set(['MDC-D1-D6/1', 'MDC-D3/1', 'MDC-P2SETS/1', ...scope004Delegated]);
+    for (const c of CONTRACTS) for (const p of [...(ownerAdopted.has(c.id) ? [] : [v2AdoptionPathFor(c.id)]), ...(delegatedAdopted.has(c.id) ? [] : [v2DelegatedPathFor(c.id)])]) assert.throws(() => readFileSync(join(root, p)), /ENOENT/);
 });
 
 test('missing or forged genesis closes the lane at head and on the base', t => {

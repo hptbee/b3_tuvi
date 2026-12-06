@@ -427,8 +427,10 @@ test('3a: release artifacts, AI reviewer registry, and domain adoption pins rema
             sha256File('backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json'),
             'b39bfad9a64bee931dab6ff280718a01d4b6177d93acdf59fa4fba06d07f4593'
         );
-    } else {
+    } else if (pinsV2.length === 8) {
         assert.equal(pinsV2.length, 8);
+    } else {
+        assert.equal(pinsV2.length, 16);
     }
 });
 

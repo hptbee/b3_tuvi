@@ -111,12 +111,18 @@ test('(f) delegated record is inactive without a trusted base, when absent from 
     assert.ok(!TRUSTED_ADOPTION_RECORD_SHA256.includes(sha(text)));
 });
 
-test('the registered delegation is the Owner instruction quoted verbatim (2026-11-09, chat channel) and no other', () => {
-    assert.equal(DELEGATION_INSTRUCTIONS.length, 1);
+test('the registered delegations are the Owner instructions quoted verbatim (2026-11-09 and 2026-12-06, chat channels) and no others', () => {
+    assert.equal(DELEGATION_INSTRUCTIONS.length, 2);
     assert.equal(REG.date, '2026-11-09');
     assert.equal(REG.channel, 'chat with Claude Code session');
     assert.match(REG.verbatim, /^Complete the QA and coverage work autonomously\. .* do not repeatedly ask me for approval\.$/);
     assert.ok(!/ADOPT|D1-B|W2/.test(REG.verbatim), 'the delegation names no profile or statement set');
+    const reg2 = DELEGATION_INSTRUCTIONS[1];
+    assert.equal(reg2.id, 'OWNER-DELEGATION-2026-12-06');
+    assert.equal(reg2.date, '2026-12-06');
+    assert.equal(reg2.channel, 'chat with Antigravity session');
+    assert.equal(reg2.ownerLogin, 'hptbee');
+    assert.equal(reg2.verbatim, 'cho prompt để anti làm tiếp đi, có gì cần quyết định thì có Carbon High tự quyết định như trước\nLàm cho xong hết phụ tinh đi');
 });
 
 // ---- (f) through the REAL trusted-base adapter on an isolated synthetic Git history ---------------------------------------------

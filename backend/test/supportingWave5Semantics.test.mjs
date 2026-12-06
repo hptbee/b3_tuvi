@@ -71,7 +71,7 @@ function assertDeepFrozen(value, seen = new Set()) {
 }
 
 test('W5-SEM-01: Live AUTHORITY_V2 activates SUPCTX S1-S3 + 5 Tier-1 keys while keeping SUP-XIANGSHENG INERT (failing closed UNRESOLVED)', () => {
-    assert.equal(SUPPORTING_REACHABLE_DECISION_KEYS.length, 9);
+    assert.equal(SUPPORTING_REACHABLE_DECISION_KEYS.length, 20);
     const activeSup = new Set([
         DK.SUP_EX1,
         DK.SUP_ZONE,
