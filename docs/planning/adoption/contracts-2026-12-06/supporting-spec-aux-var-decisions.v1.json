@@ -1,0 +1,19 @@
+{
+  "schema": "b3.p2-domain-decisions/1",
+  "id": "SUP-SPEC-AUX-DFR/1",
+  "contract": "MDC-SPEC-AUX-VAR/1",
+  "status": "REVIEWED_FOR_AUTHORITY_V2",
+  "about": "Cluster-4 special auxiliary and edition-variant boundary preserving dual-tradition visibility and fail-closed homographs.",
+  "decisions": [
+    {
+      "id": "OD-SPEC-AUX-VAR-01",
+      "statement": "S1",
+      "title": "Option A pure-J2 special auxiliary and preamble resolution while keeping R1C polarity inversions and San-Gong/Zi-Gong homographs fail-closed."
+    },
+    {
+      "id": "GATE-EDITION-VARIANT-04",
+      "statement": "S2",
+      "title": "Single-edition resolution of R1C female polarity inversions and Fawei homographs (not selected under Option A)."
+    }
+  ]
+}

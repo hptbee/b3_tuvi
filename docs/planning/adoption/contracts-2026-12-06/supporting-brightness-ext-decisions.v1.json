@@ -1,0 +1,19 @@
+{
+  "schema": "b3.p2-domain-decisions/1",
+  "id": "SUP-BR-EXT-DFR/1",
+  "contract": "MDC-SUPBR-EXT/1",
+  "status": "REVIEWED_FOR_AUTHORITY_V2",
+  "about": "Option A fail-closed boundary for non-J2 supporting brightness and unquantified plurality operands.",
+  "decisions": [
+    {
+      "id": "OD-SUPBR-EXT-01",
+      "statement": "S1",
+      "title": "Option A fail-closed UNRESOLVED for non-J2-table supporting brightness and Xian-Gong; zero starStatus.json or synthetic W17 brightness tables."
+    },
+    {
+      "id": "OD-SUP-QUANTITY-01",
+      "statement": "S2",
+      "title": "Numeric threshold invention for Zhong-Ji-Xing / Ji-Xing-Duo (not selected under Option A fail-closed)."
+    }
+  ]
+}

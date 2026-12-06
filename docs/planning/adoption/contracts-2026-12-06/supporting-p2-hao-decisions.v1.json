@@ -1,0 +1,22 @@
+{
+  "schema": "b3.p2-domain-decisions/1",
+  "id": "SUP-HAO-DFR/1",
+  "contract": "MDC-P2-HAO/1",
+  "status": "REVIEWED_FOR_AUTHORITY_V2",
+  "about": "Strict Bac Si ring binding for reachable J2 Dai Hao / Tieu Hao supporting clauses with mandatory HAO-B and impossible-clause disclosures.",
+  "decisions": [
+    {
+      "id": "OD-P2-HAO-01",
+      "statement": "S1",
+      "title": "Option B strict Bac Si ring dai_hao / tieu_hao binding on reachable J2 cells and J2:642 separable tai_bach clauses, with mandatory HAO-B disclosure and 0 explicit units on the 7 wholly impossible Hao cells."
+    },
+    {
+      "id": "GATE-P2-HAO-IDENTITY-05",
+      "statement": "S2",
+      "requires": [
+        "OD-P2-HAO-01"
+      ],
+      "title": "Deterministic Bac Si dai_hao / tieu_hao identity leaf evaluation in P2 supporting ASTs; Hao Shi (J2:528) and Wikisource tu_tuc remain fail-closed."
+    }
+  ]
+}
