@@ -41,6 +41,11 @@ const LEVEL_C_SERVING_OVERRIDE_KEYS = Object.freeze([
     'registeredInV3Release',
     'forcePublic',
     'bypassLevelCGuard',
+    'odSupDerived01',
+    'odSupDerived01Adopted',
+    'OD-SUP-DERIVED-01',
+    'mdcLevelCDerivedPilot01',
+    'MDC-LEVEL-C-DERIVED-PILOT-01',
 ]);
 
 const LEVEL_C_OVERRIDE_KEY_SET = new Set(LEVEL_C_SERVING_OVERRIDE_KEYS);
@@ -515,3 +520,26 @@ export function getControlledDerivedPilotManifest() {
         censusRefs: CONTROLLED_DERIVED_CENSUS_REFS,
     });
 }
+
+export {
+    LEVEL_C_INFERENCE_SCHEMA,
+    LEVEL_C_BATCH_SCHEMA,
+    LEVEL_C_OWNER_DECISION_ID,
+    LEVEL_C_PILOT_DECISION_ID,
+    LEVEL_C_CANONICAL_STATUS,
+    LEVEL_C_ALLOWED_REGIME,
+    LEVEL_C_FORBIDDEN_REGIME,
+    LEVEL_C_TOTAL_CELLS,
+    LEVEL_C_TOTAL_STARS,
+    LEVEL_C_BASIS,
+    LEVEL_C_ARTIFACT_REFS,
+    LEVEL_C_GOVERNANCE_LOCKS,
+    LEVEL_C_139_CELLS,
+    LEVEL_C_139_CELLS_DIGEST,
+    LEVEL_C_WITNESS_CHARTS,
+    loadLevelCDefaultRuntimes,
+    collectLevelCInferenceSpoofFlags,
+    evaluateLevelCSupportingInferenceSync,
+    evaluateLevelCSupportingInference,
+    evaluateLevelC139Batch,
+} from './levelCSupportingInference.js';
