@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bG9jX3Rvbjp0dV90dWM6MQ",
+  "reviewedDigest": "25f902776632da6ea735894e852754f09120f6119fe12ec4a9e999dc8d69e141",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T09:25:50Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved in Round 2. Prose preserves J2:627 adverse polarity and both mandatory Tử Tức palace notices (J2:601 and J2:604) in relationNoticeVi without making certain fertility predictions, while conditionVi/exclusionVi/cautionVi accurately align with star_present(loc_ton) + supset_ji(gia, exclusion) including Lộc Tồn self-exclusion, 7 JI-B' stars, 4-star wider UNRESOLVED arm, opposite UNRESOLVED, two-trine non-exclusion, D-3 Tứ Hóa boundary, and the unencoded \"chư sát\" aggravating limb.",
+  "provenanceEvidence": "Independent read-only Antigravity editorial review session bfb280ac-121f-4dbb-a26b-5be4848ceddc (parent request 156231b0-87e4-433a-97d2-cdc681cdc3b3) on .b3/ai-review/v3/v3u-UDI6bG9jX3Rvbjp0dV90dWM6MQ.json (unit P2:loc_ton:tu_tuc:1, digest 25f902776632da6ea735894e852754f09120f6119fe12ec4a9e999dc8d69e141).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

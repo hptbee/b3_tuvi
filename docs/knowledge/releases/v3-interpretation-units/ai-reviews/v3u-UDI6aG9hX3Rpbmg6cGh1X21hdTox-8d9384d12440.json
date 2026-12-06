@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6aG9hX3Rpbmg6cGh1X21hdTox",
+  "reviewedDigest": "8d9384d124407ca6bdf1f60770b1fb638541fac1d84d64b14056f97cc8f5e691",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T14:24:19Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved in Round 3 (revision 2). Classical clause J2:843 ('火星獨守孤克，二姓延生，加吉星平和。') and the J2:818 Phụ Mẫu opening Thái Dương/Thái Âm principle in relationNoticeVi are accurately and neutrally conveyed without softening kin/longevity polarity or making deterministic predictions. The Round-2 AST-vs-prose contradiction regarding Tử Vi, Thiên Phủ, Thái Dương, and Thái Âm under 'Khi không có chính tinh đồng cung' is completely resolved across exclusionVi and cautionVi, and all SUP-SOLO, SUP-ZONE ('gia' verb), and SUP-JI boundaries match the AST.",
+  "provenanceEvidence": "Independent read-only Antigravity editorial review session ebfb488d-8432-4897-a1e3-8642a98d2933 (dispatched by 156231b0-87e4-433a-97d2-cdc681cdc3b3) on bundle .b3/ai-review/v3/v3u-UDI6aG9hX3Rpbmg6cGh1X21hdTox.json (unit P2:hoa_tinh:phu_mau:1, digest 8d9384d124407ca6bdf1f60770b1fb638541fac1d84d64b14056f97cc8f5e691).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

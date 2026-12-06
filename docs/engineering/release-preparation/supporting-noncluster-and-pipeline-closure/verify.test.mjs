@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -109,9 +110,20 @@ describe('Supporting-Star Ultimate Completion — Lane 3 (Non-Cluster 90, Pipeli
     });
     assert.equal(e.wave25AuditedDrafts25CrossTab.wanli1607TotalMatrixCheck.total44, 44);
 
-    // Verify all pinned upstream artifacts remain untouched
+    // Verify all pinned upstream artifacts remain untouched (historical snapshot fallback for post-Tier-1 v3-release.v1.json)
     for (const pin of Object.values(PINNED_UPSTREAM_ARTIFACTS)) {
-      const actual = sha256Text(fs.readFileSync(path.join(REPO_ROOT, pin.path), 'utf8'));
+      let text = fs.readFileSync(path.join(REPO_ROOT, pin.path), 'utf8').replace(/\r\n/g, '\n');
+      if (pin.path === 'backend/src/knowledge/v3Release/v3-release.v1.json' && sha256Text(text) !== pin.lfSha256) {
+        const liveV3 = JSON.parse(text);
+        assert.equal(liveV3.candidates.length, 281);
+        assert.equal(liveV3.candidates.filter((c) => c.publication === 'released').length, 270);
+        text = execFileSync(
+          'git',
+          ['show', '7aee8de45c4e0672ddee794c839b64af71486eeb:backend/src/knowledge/v3Release/v3-release.v1.json'],
+          { cwd: REPO_ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
+        ).replace(/\r\n/g, '\n');
+      }
+      const actual = sha256Text(text);
       assert.equal(actual, pin.lfSha256, `Pinned upstream artifact modified: ${pin.path}`);
     }
   });

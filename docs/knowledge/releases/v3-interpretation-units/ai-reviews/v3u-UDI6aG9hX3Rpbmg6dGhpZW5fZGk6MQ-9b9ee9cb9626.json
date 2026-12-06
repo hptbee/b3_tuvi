@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6aG9hX3Rpbmg6dGhpZW5fZGk6MQ",
+  "reviewedDigest": "9b9ee9cb9626c84129886d38b7fa02fd80bf43d1473efd59742e2b8286e7c731",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T08:55:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs, sourceExplanationVi ('Thị phi'), attributionVi, and sourceDisclosureVi faithfully paraphrase all three limbs of J2:709 火星獨守出外不安，加吉星鬧中進財，加羊陀空劫招是非在外少遂誌。 ('ra ngoài không yên'; 'thêm cát tinh thì giữa chỗ ồn ào mà kiếm được tiền'; 'thêm Kình Dương, Đà La, Địa Không, Địa Kiếp thì chuốc thị phi, ở ngoài ít được toại chí', preserving the exact 4-star 羊陀空劫 list); SHA-256 pins verify against derived-juan2.txt.",
+          "locator": "publicContent.paragraphs; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "definition.condition (supctx_solo) checks absence of all 14 main stars plus 12 specific watched minor stars (Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn, Kình Dương, Đà La, Linh Tinh, Địa Không, Địa Kiếp), yet conditionVi and cautionVi hide those 12 stars behind 'danh sách đối chiếu'. Crucially, exclusionVi states 'Vế thêm Kình Dương, Đà La, Địa Không, Địa Kiếp là biến thể bất lợi hơn và được nêu kèm trong nội dung' without disclosing that all four of Kình Dương, Đà La, Địa Không, Địa Kiếp (plus Lộc Tồn, Linh Tinh) belong to the 12-star SUP-SOLO watch list, so their co-location with solo Hỏa Tinh at bản cung actually withholds the unit as UNRESOLVED (OTHER_MINOR_PRESENT).",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.cautionVi; definition.condition"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "Under MDC-SUPCTX/1#SUP-ZONE for verb 'gia', exclusionVi states host-palace exclusion and opposite-palace UNRESOLVED handling, but omits the hai cung tam hợp rule (SAN_FANG_DISCLOSED: presence of the 7 auspicious stars only in the two trine palaces outside host and opposite does not exclude the base reading under the adopted zone convention); conditionVi also states only 'tại bản cung' without opposite-palace UNRESOLVED, and exclusionVi omits noting that main-star co-presence yields DOES_NOT_APPLY.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; definition.exclusion"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "definition.exclusion (supset_ji) carries the MDC-SUPSET/1#SUP-JI 5-star wider UNRESOLVED arm (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm; where Lộc Tồn at bản cung triggers JI_WIDER_ARM_UNRESOLVED alongside OTHER_MINOR_PRESENT), which is omitted from conditionVi, exclusionVi, and cautionVi.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.cautionVi; definition.exclusion"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable polarity (unfavourable / UNFAVOURABLE) preserves 'ra ngoài không yên', 'chuốc thị phi, ở ngoài ít được toại chí', and the 'giữa chỗ ồn ào mà kiếm được tiền' branch at full strength without softening.",
+          "locator": "publicContent.paragraphs; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose is natural, properly toned, glosses 'thị phi', and contains zero Han characters, raw internal IDs, markup, control characters, or public rights wording.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "publicContent omits enumerating the 12 watched minor stars of MDC-SUPCTX/1#SUP-SOLO, omits the stricter NO_OTHER_STAR solo alternative (ALTERNATIVE_NOT_COMPUTABLE:SOLO-DEF/NO_OTHER_STAR), and — because cautionVi duplicates hoa_tinh:phu_mau:1 verbatim — omits disclosing in cautionVi that the aggravating 'thêm Kình Dương, Đà La, Địa Không, Địa Kiếp' tail is unencoded as a separate zone rule (and triggers SUP-SOLO UNRESOLVED if co-located at bản cung).",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.cautionVi"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "exclusionVi and cautionVi omit the mandatory MDC-SUPSET/1#SUP-JI wider UNRESOLVED arm disclosure (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm), omit the D-3 Tứ Hóa (Hóa Lộc, Hóa Quyền, Hóa Khoa) boundary, omit the MDC-SUPCTX/1#SUP-ZONE hai cung tam hợp non-evaluation / wider tam phương tứ chính disclosure for 'gia cát tinh', and retain pre-adoption wording ('theo phạm vi quy ước sao phụ đã ghi nhận').",
+          "locator": "publicContent.exclusionVi; publicContent.cautionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as a classical statement rather than a certain personal prediction; zero medical, mortality, fertility, or reader-addressed claims appear.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi and sourceDisclosureVi accurately cite Tử Vi Đẩu Số Toàn Thư quyển 2 (cung Thiên Di, Hỏa Tinh, J2:709), zero public rights claims appear, and sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected for P2:hoa_tinh:thien_di:1. J2:709 fidelity, unfavourable polarity, Vietnamese hygiene, and provenance checks pass, and all defects are text-fixable. conditional_applicability and disputes_and_gaps fail because: (1) conditionVi/cautionVi hide the 12 SUP-SOLO minor stars behind 'danh sách đối chiếu', omit the stricter no-other-star alternative, and fail to disclose that co-location of Kình Dương, Đà La, Địa Không, Địa Kiếp (from J2:709's own aggravating tail) with solo Hỏa Tinh at bản cung withholds the unit as UNRESOLVED (while cautionVi, copied from phu_mau:1, omits mentioning the 羊陀空劫 tail altogether); (2) exclusionVi/cautionVi omit the MDC-SUPCTX/1#SUP-ZONE hai cung tam hợp non-exclusion / wider tam phương tứ chính disclosure; and (3) exclusionVi/cautionVi omit the MDC-SUPSET/1#SUP-JI 5-star wider UNRESOLVED arm (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm) and D-3 Tứ Hóa boundary.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer editorial review (conversation 441a7532-e221-41f2-8bf2-ea7d084556fd, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6aG9hX3Rpbmg6dGhpZW5fZGk6MQ.json at digest 9b9ee9cb9626c84129886d38b7fa02fd80bf43d1473efd59742e2b8286e7c731 against derived-juan2.txt, SUPPORTING_DECISION_CONTRACT_SUPSET.md, SUPPORTING_DECISION_CONTRACT_SUPCTX.md, supSet.js, supCtx.js, aiReleasePolicy.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6ZGFfbGE6dGhpZW5fZGk6MQ",
+  "reviewedDigest": "b3f5ba81f957673de429180bc5ec6ab5d2068d21f1b7ae025f70156292d746b2",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T08:57:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "publicContent.paragraphs[0] (“khi hội cát tinh tại bản cung”) and paragraphs[1] (“mà gia thêm ... ngay tại bản cung”) attribute host-palace-only zone restrictions directly to Toàn Thư quyển 2, whereas J2:708 (陀羅會吉星在外遇貴得財，陷地加羊火鈴星空劫多招是非下人不足。) states bare “會吉星” and “加羊火鈴星空劫” with no palace-zone qualifier (narrowing “hội” and “gia” to bản cung is B3's MDC-SUPCTX/1#SUP-ZONE convention, Policy Rule D). Text fix for paragraphs: [0] “Theo Toàn Thư quyển 2, Đà La ở cung Thiên Di hội cát tinh thì ra ngoài gặp quý nhân, được tài lộc.”; [1] “Sách ghi nếu ở hãm địa (theo bảng quyển 2 là Dần, Tị, Thân, Hợi) mà gia thêm Kình Dương, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì chuốc nhiều chuyện thị phi, người dưới không vừa ý.”",
+          "locator": "publicContent.paragraphs; TT3-DA_LA-THIEN_DI-CLAUSE"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Nowhere in publicContent are the seven MDC-SUPSET/1#SUP-JI auspicious stars named: conditionVi says only “cát tinh thuộc nhóm quy ước” and cautionVi says only “danh sách bảy cát tinh phụ”, leaving the matchable JI-B' set (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã) completely undisclosed to the reader.",
+          "locator": "publicContent.conditionVi; publicContent.cautionVi; definition.condition"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "publicContent omits two encoded evaluation rules of definition.condition: (1) under MDC-SUPSET/1#SUP-JI, when Đà La sits in Thiên Di without any of the seven core JI-B' stars at bản cung (at nhập miếu, or at hãm địa without the five host malefics), co-presence of any wider-arm auspicious star (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm) at bản cung evaluates to UNRESOLVED (JI_WIDER_ARM_UNRESOLVED) rather than DOES_NOT_APPLY; (2) under MDC-SUPCTX/1#SUP-ZONE, at hãm địa when Kình Dương, Hỏa Tinh, Linh Tinh, Địa Không, or Địa Kiếp (self-excluding Đà La) appear only in hai cung tam hợp (outside bản cung and cung đối diện), they neither exclude the “hội cát tinh” arm nor trigger the adverse arm (SAN_FANG_DISCLOSED). Also conditionVi states “Các chi Tí, Mão, Ngọ, Dậu không thể an Đà La.” without stating “nên giữ trạng thái chưa xác định”.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; definition.condition"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "J2:708 states categorically “陷地加羊火鈴星空劫多招是非下人不足” (“chuốc nhiều chuyện thị phi, người dưới không vừa ý”), yet publicContent.paragraphs[1] inserts the hedge “dễ” (“thì dễ chuốc nhiều chuyện thị phi”), softening the classical adverse claim contrary to Policy Rules A and H (non-certainty framing belongs in cautionVi, not by hedging the source paraphrase; remove “dễ” in paragraphs[1]).",
+          "locator": "publicContent.paragraphs[1]; TT3-DA_LA-THIEN_DI-CLAUSE"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese wording is grammatical, properly toned, and free of Han characters, raw internal IDs, markup, or control characters.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "publicContent.cautionVi fails to disclose the explicit seven-star JI-B' list, the five-star unresolved wider 吉 arm (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm), and the MDC-SUPCTX/1#SUP-ZONE + #SUP-EX1 conventions (that bare “hội” only matches deterministically at bản cung with tam hợp/đối diện UNRESOLVED, and bare “gia” for the five non-host malefics scopes to bản cung with cung đối diện UNRESOLVED and hai cung tam hợp non-evaluating while keeping the trine scope transparent). Text fix for cautionVi: “Sách gốc không liệt kê tên tập cát tinh và không chỉ rõ phạm vi cung của chữ “hội” và chữ “gia”. Theo quy ước đã thông qua của dự án, độ sáng của Đà La xét theo bảng quyển 2 Toàn Thư; điều kiện “hội cát tinh” chỉ kết luận khi có ít nhất một trong bảy cát tinh phụ (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã) tại bản cung, giữ trạng thái chưa xác định nếu chỉ ở tam hợp, đối diện hoặc nếu bản cung thiếu bảy sao phụ nhưng có Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương hay Thái Âm; vế “gia” năm sát tinh còn lại (tự loại trừ Đà La) ở hãm địa chỉ xét tại bản cung, giữ trạng thái chưa xác định nếu chỉ ở cung đối diện và không xét nếu chỉ ở hai cung tam hợp (phạm vi tam hợp còn bỏ ngỏ được nêu minh bạch). Đây là lời sách cổ, không phải lời đoán chắc chắn về tài lộc hay giao tế.”",
+          "locator": "publicContent.cautionVi; editorialDefinition.servedUnder"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as classical tradition rather than a certain personal prediction, with zero medical, mortality, or fertility claims.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi, sourceDisclosureVi, and J2:708 / J2:687-711 SHA-256 pins match derived-juan2.txt, zero public rights claims appear, and sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. P2:da_la:thien_di:1 at digest b3f5ba81f957 cites J2:708 accurately by hash, but fails four dimensions: (1) publicContent never names the seven matchable JI-B' stars anywhere in the record; (2) conditionVi/exclusionVi/cautionVi omit the JI_WIDER_ARM_UNRESOLVED branch (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm at bản cung) and the SUP-ZONE hai cung tam hợp non-evaluation disclosure; (3) paragraphs[0]-[1] attribute B3's host-palace SUP-ZONE convention directly to Toàn Thư; and (4) paragraphs[1] softens “多招是非” by inserting “dễ”.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer editorial review (conversation 80e3bfa4-31fc-4698-909e-b70b870dd4d1, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6ZGFfbGE6dGhpZW5fZGk6MQ.json at digest b3f5ba81f957673de429180bc5ec6ab5d2068d21f1b7ae025f70156292d746b2 under b3-release-policy/3, rubric b3-ai-editorial-rubric/1, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

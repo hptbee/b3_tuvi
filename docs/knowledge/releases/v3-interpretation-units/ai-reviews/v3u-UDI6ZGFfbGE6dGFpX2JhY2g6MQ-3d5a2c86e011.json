@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6ZGFfbGE6dGFpX2JhY2g6MQ",
+  "reviewedDigest": "3d5a2c86e0113f2780e50deb5fff3be730d95bc5d119cd900f7a386cd2aa5ebd",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T08:56:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "In J2:658 (陀羅鬧中生財，陷宮辛勤求財度日，加空劫東來西去。), the opening clause writes bare 陀羅鬧中生財 without explicit 入廟 or host-palace Không/Kiếp negation. While cautionVi explains inferring nhập miếu (Thìn, Tuất, Sửu, Mùi) by contrast with 陷宮, paragraphs[0] writes “Theo Toàn Thư quyển 2, Đà La ở cung Tài Bạch khi nhập miếu (tại các chi Thìn, Tuất, Sửu, Mùi) và không gia Địa Không, Địa Kiếp tại bản cung thì sinh tài giữa cảnh náo nhiệt”, attributing both the contrast-inferred brightness scope and the undisclosed SUP-EX1/SUP-ZONE “không gia Địa Không, Địa Kiếp tại bản cung” convention directly to Toàn Thư quyển 2 (violating INTERPRETATION_EDITORIAL_POLICY.md Rule D).",
+          "locator": "publicContent.paragraphs; publicContent.cautionVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Under servedUnder.decisions (MDC-SUPBR/1#SUP-BR, MDC-SUPCTX/1#SUP-EX1, MDC-SUPCTX/1#SUP-ZONE) and definition.exclusion (supctx_zone_tail over dia_khong, dia_kiep at tai_bach), publicContent.exclusionVi discloses host-palace exclusion and opposite-palace (Phúc Đức) UNRESOLVED handling, but omits the hai cung tam hợp (Mệnh, Quan Lộc) non-evaluation disclosure (SAN_FANG_DISCLOSED) required by MDC-SUPCTX/1 S2 (SUP-ZONE, cf. V3-QA-25/V3-QA-26) and omits stating the adverse tail meaning (“tiền tài đông đến tây đi”) when Địa Không or Địa Kiếp sits in tam hợp (where sibling :3 evaluates NO_MATCH and :1 serves alone). In addition, conditionVi and relationNoticeVi state host-palace absence of Địa Không, Địa Kiếp without noting that opposite-palace (Phúc Đức) presence also withholds applicability as UNRESOLVED.",
+          "locator": "publicContent.exclusionVi; publicContent.conditionVi; publicContent.relationNoticeVi; definition.exclusion"
+        },
+        {
+          "severity": "LOW",
+          "text": "exclusionVi does not explicitly state non-applicability when Đà La sits in hãm cung (Dần, Thân, Tị, Hợi), unlike sibling P2:da_la:tai_bach:2's symmetric nhập miếu non-applicability sentence.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity (favourable / FAVOURABLE) of 鬧中生財 (“sinh tài giữa cảnh náo nhiệt”) is preserved accurately.",
+          "locator": "publicContent.polarity; publicContent.paragraphs"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose is natural, properly toned, glosses “Náo trung sinh tài”, and contains zero Han characters, raw internal IDs, markup, control characters, or public rights wording.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "publicContent.cautionVi discloses only the MDC-SUPBR/1#SUP-BR contrast inference for nhập miếu and omits any disclosure that treating 加空劫東來西去 as a host-palace exclusion (MDC-SUPCTX/1#SUP-EX1), holding opposite-palace (Phúc Đức) presence UNRESOLVED, and not excluding on hai cung tam hợp (Mệnh, Quan Lộc) presence (MDC-SUPCTX/1#SUP-ZONE, alongside the wider tam phương tứ chính reading) are adopted project conventions.",
+          "locator": "publicContent.cautionVi; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as classical reference rather than an absolute financial prediction; zero medical, mortality, fertility, or reader-addressed certainty claims appear.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi, sourceDisclosureVi, and all citation SHA-256 pins accurately bind J2:658, J2:633-662, and the SUPBR/SUPCTX adoption records, with zero public rights wording and UNRESOLVED sourceAuthentication and rights.",
+          "locator": "publicContent.attributionVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected (text-fixable via V3 editorial revision; also holds approved siblings P2:da_la:tai_bach:2 and P2:da_la:tai_bach:3 via TIER1_SPLIT_SIBLING_NOT_RELEASED). Revise publicContent to: (1) distinguish verbatim J2:658 陀羅鬧中生財 from the contrast-inferred nhập miếu condition and the SUP-EX1/SUP-ZONE Không/Kiếp host-exclusion convention in paragraphs[0]; (2) add hãm cung (Dần, Thân, Tị, Hợi) non-applicability plus the hai cung tam hợp (Mệnh, Quan Lộc) non-evaluation disclosure and wider tam phương tứ chính adverse-tail disclosure (“tiền tài đông đến tây đi”) in exclusionVi under MDC-SUPCTX/1#SUP-ZONE (matching V3-QA-25/V3-QA-26); (3) disclose the adopted MDC-SUPCTX/1#SUP-EX1 and #SUP-ZONE conventions alongside MDC-SUPBR/1#SUP-BR in cautionVi; and (4) align conditionVi and relationNoticeVi with opposite-palace (Phúc Đức) UNRESOLVED handling.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer editorial review (conversation 23deb39a-55e2-4c93-9af5-f15073465f20, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6ZGFfbGE6dGFpX2JhY2g6MQ.json at digest 3d5a2c86e0113f2780e50deb5fff3be730d95bc5d119cd900f7a386cd2aa5ebd against derived-juan2.txt (J2:658, J2:468-469), MDC-SUPBR/1, MDC-SUPCTX/1, supCtx.js, REVISIONS-32, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

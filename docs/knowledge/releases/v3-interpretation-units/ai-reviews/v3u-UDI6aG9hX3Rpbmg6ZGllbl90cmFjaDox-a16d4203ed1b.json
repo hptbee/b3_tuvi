@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6aG9hX3Rpbmg6ZGllbl90cmFjaDox",
+  "reviewedDigest": "a16d4203ed1b84330c3e7f9209eb6278beb0c7813459153a6bb0bb02c26017b7",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T08:55:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "paragraphs[0] and sourceExplanationVi faithfully render J2:786 火星獨守，退祖業，會吉星先無後有，加空劫全無。, and citations match derived-juan2.txt. Minor verb precision note: paragraphs[1] renders 會吉星 as 'gặp cát tinh' whereas J2:786 uses 會 ('hội', matching conditionVi, exclusionVi, sourceDisclosureVi, and definition.exclusion verb: 'hoi'); align paragraphs[1] to 'hội cát tinh' on revision.",
+          "locator": "publicContent.paragraphs"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "conditionVi states 'và không hội cát tinh thuộc nhóm quy ước tại bản cung', misstating the positive-applicability zone of definition.exclusion (op: supset_ji, verb: 'hoi') under MDC-SUPCTX/1#SUP-ZONE and MDC-SUPSET/1#SUP-JI: positive applicability requires none of the 7 core JI-B' stars anywhere in tam phương tứ chính, because presence only in cung đối diện or hai cung tam hợp evaluates UNRESOLVED (HOI_OUTSIDE_HOST). In addition, exclusionVi states the host-palace cát tinh exclusion without noting that co-presence of a main star first makes the solo unit DOES_NOT_APPLY.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; definition.exclusion"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "definition.condition (supctx_solo) checks absence of all 14 main stars plus 12 specific watched minor stars (Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn, Kình Dương, Đà La, Linh Tinh, Địa Không, Địa Kiếp), yet conditionVi and cautionVi hide those 12 stars behind an unnamed 'danh sách đối chiếu' and fail to state that co-location of any of the 6 non-JI-B' watched minor stars (Lộc Tồn, Kình Dương, Đà La, Linh Tinh, Địa Không, Địa Kiếp — including Địa Không, Địa Kiếp from 加空劫全無) with solo Hỏa Tinh leaves the unit UNRESOLVED (OTHER_MINOR_PRESENT).",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.cautionVi; definition.condition"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "definition.exclusion (supset_ji) also carries the MDC-SUPSET/1#SUP-JI 5-star wider UNRESOLVED arm (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm; where Lộc Tồn at bản cung triggers JI_WIDER_ARM_UNRESOLVED alongside OTHER_MINOR_PRESENT), which is completely omitted from conditionVi, exclusionVi, and cautionVi.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.cautionVi; definition.exclusion"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable polarity (unfavourable / UNFAVOURABLE) preserves 'thoái tổ nghiệp', the aggravating 'thêm Địa Không, Địa Kiếp thì hoàn toàn không có' limb, and the transition 'trước không sau có' limb at full strength without softening.",
+          "locator": "publicContent.paragraphs; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose is natural, properly toned, glosses 'thoái tổ nghiệp' clearly, and contains zero Han characters, raw internal IDs, markup, control characters, or public rights wording.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "publicContent fails to enumerate the 12 watched minor stars of MDC-SUPCTX/1#SUP-SOLO, omits disclosing the stricter NO_OTHER_STAR alternative (ALTERNATIVE_NOT_COMPUTABLE:SOLO-DEF/NO_OTHER_STAR: 'vẫn còn phương án chặt hơn đòi hỏi bản cung hoàn toàn không có sao khác'), and fails to explain that co-locating Địa Không or Địa Kiếp with solo Hỏa Tinh at bản cung leaves the unit UNRESOLVED under SUP-SOLO rather than serving the base reading.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.cautionVi"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "cautionVi and exclusionVi omit the mandatory MDC-SUPSET/1#SUP-JI wider UNRESOLVED arm disclosure (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm) and the D-3 Tứ Hóa (Hóa Lộc, Hóa Quyền, Hóa Khoa) scope boundary, and retain vague pre-adoption phrasing ('theo phạm vi quy ước sao phụ đã ghi nhận').",
+          "locator": "publicContent.exclusionVi; publicContent.cautionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as classical interpretation rather than a certain personal prediction; zero medical, mortality, fertility, or reader-addressed claims appear.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi and sourceDisclosureVi accurately cite Tử Vi Đẩu Số Toàn Thư quyển 2 (cung Điền Trạch, Hỏa Tinh, J2:786), zero public rights claims appear, and sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected for P2:hoa_tinh:dien_trach:1. J2:786 citations, polarity, Vietnamese hygiene, and provenance pass, and all defects are text-fixable. conditional_applicability and disputes_and_gaps fail because: (1) conditionVi says 'không hội cát tinh ... tại bản cung' whereas verb 'hoi' requires absence of the 7 JI-B' stars across tam phương tứ chính (outside-host presence is UNRESOLVED); (2) conditionVi/cautionVi hide the 12 SUP-SOLO minor stars behind 'danh sách đối chiếu', omit the stricter no-other-star alternative, and omit that co-located Địa Không/Địa Kiếp (among the 6 non-JI-B' watched minor stars) make the solo condition UNRESOLVED; and (3) exclusionVi/cautionVi omit the MDC-SUPSET/1#SUP-JI 5-star wider UNRESOLVED arm (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm) and D-3 Tứ Hóa boundary. Also align paragraphs[1] 'gặp cát tinh' to 'hội cát tinh' (LOW).",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer editorial review (conversation 441a7532-e221-41f2-8bf2-ea7d084556fd, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6aG9hX3Rpbmg6ZGllbl90cmFjaDox.json at digest a16d4203ed1b84330c3e7f9209eb6278beb0c7813459153a6bb0bb02c26017b7 against derived-juan2.txt, SUPPORTING_DECISION_CONTRACT_SUPSET.md, SUPPORTING_DECISION_CONTRACT_SUPCTX.md, supSet.js, supCtx.js, aiReleasePolicy.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

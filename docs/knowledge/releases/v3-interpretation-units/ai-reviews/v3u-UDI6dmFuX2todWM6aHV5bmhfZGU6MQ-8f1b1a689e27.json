@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dmFuX2todWM6aHV5bmhfZGU6MQ",
+  "reviewedDigest": "8f1b1a689e2759c2a1e51ca469d24c045e91c258f647917bf3631fff92bbd528",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T08:55:26Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Text-fixable fidelity defect: paragraphs[0] renders J2:568 文昌文曲諸宮皆有三人 as “chủ về gia đình có đông anh chị em (sách cổ ước lệ khoảng ba người)”, and exclusionVi/cautionVi repeat “khoảng ba anh chị em”. J2:568 states only “ở các cung đều có ba người” (諸宮皆有三人): it never claims “đông anh chị em” (in 兄弟宮 J2:553-575, 4–5 or 5–7 siblings are distinct higher tiers, and round-1 review of P2:huu_bat:huynh_de:1 rejected inventing “đông anh em” for 三人), never uses “khoảng”, and paragraphs[0] drops 諸宮皆 (“ở các cung đều có”). Fix guidance: replace “gia đình có đông anh chị em (sách cổ ước lệ khoảng ba người)” / “khoảng ba anh chị em” with exact classical wording “ở các cung đều chủ có ba người anh chị em” / “ba người”, keeping traditional non-certainty framing in cautionVi.",
+          "locator": "paragraphs[0]; exclusionVi; cautionVi"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "Text-fixable source misstatement: exclusionVi claims “do sách quyển 2 chưa nêu đủ độ sáng mười hai chi cho sao đồng cung”. In derived-juan2.txt, Toàn Thư quyển 2 explicitly lists 12-branch brightness lines for both Văn Xương (J2:389-392: 寅午戌得地, 申子辰得地, 巳酉丑入廟, 亥卯未利益) and Văn Khúc (J2:404-407: 寅和平, 午戌陷地, 申子辰得地, 巳酉丑入廟, 亥卯未旺地). What is absent/unadopted is an approved brightness contract for Văn Xương (MDC-SUPBR/1 excludes van_xuong, and J2:392 uses 利益 at Mùi rather than 廟/旺/陷) and a rule combining two co-hosting stars' grades into pair-level 廟旺 vs 陷宮. Fix guidance: replace the false missing-12-branches claim with the exact contract/pair-grade reason.",
+          "locator": "exclusionVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "AST alignment defect (text-fixable; AST is sound): under MDC-SUPCTX/1#SUP-EX1 and #SUP-ZONE (definition.exclusion: supctx_zone_tail with verb 'kien' and 6 malefics), exclusionVi states host-palace exclusion (ngay bản cung) and opposite-palace UNRESOLVED (cung đối diện), but omits the hai cung tam hợp arm (when Kình Dương, Đà La, Hỏa Tinh, or Linh Tinh sits only in the two trine palaces outside Huynh Đệ and Nô Bộc, the base reading is NOT excluded under SUP-ZONE, while conditionVi writes only vaguely “nếu chỉ ở cung tam hợp thì vẫn ghi nhận lưu ý tam phương”). Fix guidance: explicitly state in conditionVi, exclusionVi, and cautionVi that trine-only malefics do not exclude the base reading under the adopted zone convention while disclosing the wider tam phương tứ chính reading of 見羊陀火鈴.",
+          "locator": "conditionVi; exclusionVi; cautionVi; definition.exclusion"
+        },
+        {
+          "severity": "LOW",
+          "text": "Placement geometry wording in cautionVi: “khi Văn Xương và Văn Khúc đồng cung tại Sửu hoặc Mùi thì Địa Không và Địa Kiếp luôn nằm ở hai cung Dần, Thân kề bên” is imprecise on “kề bên” — at Giờ Dậu (co-host at Sửu), Địa Không is at Dần (adjacent to Sửu) while Địa Kiếp is at Thân (5 branches away, adjacent to Mùi); at Giờ Mão (co-host at Mùi), Địa Không is at Thân while Địa Kiếp is at Dần. Drop “kề bên” (“luôn nằm ở hai cung Dần và Thân nên không lọt vào bản cung Sửu, Mùi hay tam phương tứ chính”).",
+          "locator": "cautionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Text-fixable amplification defect: rendering 諸宮皆有三人 as “gia đình có đông anh chị em” amplifies the source's stated sibling count (“ba người”) beyond J2:568, whereas paragraphs[1] accurately preserves the excluded exception limbs (廟旺不克, 陷宮孤單, 加空劫全無). Fix guidance: remove “đông anh chị em” and keep exact “ba người”.",
+          "locator": "paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese grammar and tone marks are clean, with zero Han characters, raw internal IDs, markup, or control characters.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Text-fixable gap disclosure defects: (1) exclusionVi misstates why 廟旺不克 / 陷宮孤單 is unencoded instead of disclosing that Văn Xương brightness is outside MDC-SUPBR/1 (J2:392 grades Mùi as 利益 rather than 廟/旺/陷), pair-level 廟旺/陷宮 aggregation is undecided, and Nam Phái tables diverge (grading both Xương and Khúc hãm at Sửu where J2 grades both nhập miếu); (2) omits explicit hai cung tam hợp non-exclusion vs wider tam phương tứ chính disclosure; and (3) omits noting that J2:568 writes 諸宮皆有三人 (“ở các cung đều có ba người”, which has an open distributive/broader reading across palaces) while B3 applies the adopted CO_HOST_ONLY convention (MDC-SUPGRP/1#SUP-GRP) restricting activation to simultaneous co-occupancy at Sửu or Mùi. Fix guidance: add these three disclosures in exclusionVi/cautionVi/relationNoticeVi.",
+          "locator": "exclusionVi; cautionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Text-fixable unsupported claims: “gia đình có đông anh chị em” in paragraphs[0] and “do sách quyển 2 chưa nêu đủ độ sáng mười hai chi cho sao đồng cung” in exclusionVi are unsupported by J2:568, J2:389-392, and J2:404-407. Fix guidance: remove both claims as specified under source_fidelity.",
+          "locator": "paragraphs[0]; exclusionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi, relationNoticeVi, and sourceDisclosureVi properly attribute J2:568 and satisfy MDC-SUPGRP/1 mandatory co-host scope disclosures, SHA-256 citation pins verify cleanly, zero public rights wording appears, and sourceAuthentication/rights remain UNRESOLVED.",
+          "locator": "attributionVi; relationNoticeVi; sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected (100% text-fixable via V3 editorial revision; AST supgrp_cohost + supctx_zone_tail is sound). Provenance/rights, MDC-SUPGRP/1 co-host disclosures, and Vietnamese hygiene pass, but paragraphs[0] inflates 諸宮皆有三人 (J2:568) into “gia đình có đông anh chị em (sách cổ ước lệ khoảng ba người)” while dropping 諸宮皆, exclusionVi falsely claims J2 lacks 12-branch brightness entries (listed at J2:389-392 and J2:404-407) instead of stating MDC-SUPBR/1 scope/pair-grade/school gaps, exclusionVi omits explicit SUP-ZONE hai cung tam hợp non-exclusion vs tam phương tứ chính disclosure, and cautionVi inaccurately calls both Dần and Thân “kề bên” Sửu/Mùi.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer read-only editorial review (conversation 99ecb9ca-df49-4b34-9139-35b34892af53, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6dmFuX2todWM6aHV5bmhfZGU6MQ.json at digest 8f1b1a689e2759c2a1e51ca469d24c045e91c258f647917bf3631fff92bbd528 under b3-release-policy/3 and b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

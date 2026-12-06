@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6ZGFfbGE6bm9fYm9jOjE",
+  "reviewedDigest": "d158decf329d26087e8c58b116e274918e7ab51d2bfbe61a2340e211f1ad08c4",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T09:25:34Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved in Round 2. Paragraphs faithfully render J2:733 without injecting host-zone rules into source paraphrase, sourceExplanationVi accurately glosses \"hữu phần\", and conditionVi/exclusionVi/cautionVi match the three-branch SUP-BR + SUP-ZONE + SUP-JI AST across hãm địa, nhập miếu (7 JI-B' host softening vs unsoftened base, 5-star wider UNRESOLVED arm, opposite-palace UNRESOLVED, two-trine non-softening), Tí/Mão/Ngọ/Dậu UNRESOLVED, and the D-3 Tứ Hóa boundary.",
+  "provenanceEvidence": "Independent read-only Antigravity editorial review session bfb280ac-121f-4dbb-a26b-5be4848ceddc (parent request 156231b0-87e4-433a-97d2-cdc681cdc3b3) on .b3/ai-review/v3/v3u-UDI6ZGFfbGE6bm9fYm9jOjE.json (unit P2:da_la:no_boc:1, digest d158decf329d26087e8c58b116e274918e7ab51d2bfbe61a2340e211f1ad08c4).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

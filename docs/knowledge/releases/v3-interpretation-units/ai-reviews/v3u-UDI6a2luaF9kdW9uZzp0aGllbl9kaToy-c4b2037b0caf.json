@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6a2luaF9kdW9uZzp0aGllbl9kaToy",
+  "reviewedDigest": "c4b2037b0caf544fbe94cd48fcf100b0c2f5d7b353b85ec27c5af9cf86519b85",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T08:56:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "paragraphs[0] and sourceExplanationVi accurately render 加吉星鬧中發財 (“phát tài giữa chốn náo nhiệt”, glossing “Náo trung phát tài”), though paragraphs[0] folds the project zone convention “tại bản cung” directly into the “Theo Toàn Thư quyển 2...” sentence whereas J2:707 writes bare 加吉星鬧中發財.",
+          "locator": "publicContent.paragraphs; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "publicContent.exclusionVi and cautionVi omit the hai cung tam hợp (Phúc Đức, Phu Thê) non-evaluation disclosure (SAN_FANG_DISCLOSED) under MDC-SUPCTX/1#SUP-ZONE for supset_ji(verb: \"gia\"), and cautionVi omits any mention of the MDC-SUPCTX/1#SUP-ZONE convention scoping bare “gia” to bản cung despite MDC-SUPCTX/1#SUP-ZONE being in servedUnder.decisions. In addition, exclusionVi Sentence 1 (“Không áp dụng ... hoặc khi cung Thiên Di không có cát tinh bổ trợ.”) overstates NO_MATCH and contradicts Sentence 2, where Thiên Di also lacks the 7 core auspicious stars yet evaluates UNRESOLVED when a wider-arm star sits in Thiên Di or a core auspicious star sits in Mệnh.",
+          "locator": "publicContent.exclusionVi; publicContent.cautionVi; definition.condition"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "publicContent.exclusionVi and cautionVi refer to “sao thuộc nhánh cát tinh mở rộng” / “nhóm sao cát mở rộng” without enumerating the 5 encoded wider-arm stars under MDC-SUPSET/1#SUP-JI (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm; of which Tử Vi, Thiên Phủ, Thái Dương, Thái Âm can co-locate with Kình Dương nhập miếu), leaving readers unable to tell which stars at Thiên Di evaluate UNRESOLVED (JI_WIDER_ARM_UNRESOLVED) versus NO_MATCH.",
+          "locator": "publicContent.exclusionVi; publicContent.cautionVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "conditionVi omits the impossible-branch UNRESOLVED note for Dần, Tị, Thân, Hợi that siblings P2:kinh_duong:thien_di:1 and P2:kinh_duong:thien_di:3 include.",
+          "locator": "publicContent.conditionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity (favourable / FAVOURABLE) of 加吉星鬧中發財 is preserved accurately without softening or exaggeration.",
+          "locator": "publicContent.polarity; publicContent.paragraphs"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Vietnamese is properly toned and free of Han characters, raw IDs, or markup, but sourceExplanationVi (“khắc phục hiện tượng gộp mệnh đề làm ẩn mất điều kiện kiểm tra cát tinh”) and “nhánh cát tinh mở rộng” expose internal pipeline/specification phrasing rather than plain reader-facing astrological explanation.",
+          "locator": "publicContent.sourceExplanationVi; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Fails to name the 5 stars in the unresolved wider auspicious-star arm (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm under MDC-SUPSET/1#SUP-JI) and omits disclosing the MDC-SUPCTX/1#SUP-ZONE convention for bare “gia” (host presence, opposite-palace Mệnh UNRESOLVED, and open hai cung tam hợp Phúc Đức/Phu Thê non-evaluation versus wider tam phương tứ chính readings).",
+          "locator": "publicContent.exclusionVi; publicContent.cautionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as traditional classical reference rather than a certain prediction about financial fortune; zero medical, mortality, fertility, or reader-addressed certainty claims appear.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi, sourceDisclosureVi, and all citation SHA-256 pins accurately bind J2:707, J2:687-711, and the three owner adoption records (SUPBR, SUPCTX, SUPSET), with zero public rights wording and UNRESOLVED sourceAuthentication and rights.",
+          "locator": "publicContent.attributionVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected (text-fixable via V3 editorial revision; also holds siblings P2:kinh_duong:thien_di:1 and :3 via TIER1_SPLIT_SIBLING_NOT_RELEASED). Revise publicContent to: (1) enumerate the 5 wider-arm stars (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm) instead of leaving “nhánh cát tinh mở rộng” unenumerated; (2) qualify exclusionVi Sentence 1 so it does not contradict the wider-arm and opposite-palace (Mệnh) UNRESOLVED cases, and add the hai cung tam hợp (Phúc Đức, Phu Thê) non-evaluation / wider tam phương tứ chính disclosure under MDC-SUPCTX/1#SUP-ZONE; (3) disclose MDC-SUPCTX/1#SUP-ZONE alongside MDC-SUPSET/1#SUP-JI and MDC-SUPBR/1#SUP-BR in cautionVi while keeping “tại bản cung” distinct from verbatim J2:707 wording in paragraphs[0]; and (4) replace pipeline jargon in sourceExplanationVi and align Dần/Tị/Thân/Hợi impossible-branch wording in conditionVi with siblings :1 and :3.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer editorial review (conversation 23deb39a-55e2-4c93-9af5-f15073465f20, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6a2luaF9kdW9uZzp0aGllbl9kaToy.json at digest c4b2037b0caf544fbe94cd48fcf100b0c2f5d7b353b85ec27c5af9cf86519b85 against derived-juan2.txt (J2:707, J2:454-455), MDC-SUPBR/1, MDC-SUPCTX/1, MDC-SUPSET/1, supSet.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

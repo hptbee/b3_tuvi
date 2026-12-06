@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6aG9hX3Rpbmg6dGhpZW5fZGk6MQ",
+  "reviewedDigest": "66c7d11a2ece87aecb5a5ff43e318b3f0eff8ee20c68247feba8e0b87b008d6d",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T14:24:20Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "In exclusionVi, 'khi bốn sao này đồng cung với Hỏa Tinh tại bản cung (khi không có chính tinh)' uses collective shorthand for Kình Dương, Đà La, Địa Không, Địa Kiếp alongside nested parentheses; any single star's UNRESOLVED effect is already explicitly stated in conditionVi and earlier in exclusionVi ('một trong sáu sao còn lại').",
+          "locator": "publicContent.exclusionVi; publicContent.cautionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved in Round 3 (revision 2). Classical clause J2:709 ('火星獨守出外不安，加吉星鬧中進財，加羊陀空劫招是非在外少遂誌。') is accurately rendered across all three branches with preserved unfavourable base polarity. The Round-2 AST-vs-prose contradiction claiming Tử Vi, Thiên Phủ, Thái Dương, or Thái Âm co-occupation yields UNRESOLVED under supctx_solo is fully resolved: chính tinh co-occupation is cleanly separated as non-applicable, the 6 non-core solo-check stars and opposite-palace/trine-palace 'gia' rules match SUP-SOLO, SUP-ZONE, and SUP-JI, and the '(khi không có chính tinh)' qualifier on Dương/Đà/Không/Kiếp co-occupation is exact.",
+  "provenanceEvidence": "Independent read-only Antigravity editorial review session ebfb488d-8432-4897-a1e3-8642a98d2933 (dispatched by 156231b0-87e4-433a-97d2-cdc681cdc3b3) on bundle .b3/ai-review/v3/v3u-UDI6aG9hX3Rpbmg6dGhpZW5fZGk6MQ.json (unit P2:hoa_tinh:thien_di:1, digest 66c7d11a2ece87aecb5a5ff43e318b3f0eff8ee20c68247feba8e0b87b008d6d).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

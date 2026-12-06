@@ -289,10 +289,20 @@ test('CSI-D-056 remediation stays intact on P2:thai_duong:quan_loc:1 across arti
 });
 
 test('the 3 RELEASED not_evaluable units stay legitimately fail-closed on positive charts and unadopted contracts stay inert', async (t) => {
-    // Only MDC-SUPCTX/1 (SUP-EX1, SUP-SOLO, SUP-ZONE) is active among MDC-SUP*; S4 and all other unadopted contracts stay INERT
+    // All 8 adopted supporting contracts are active among MDC-SUP*; S4 (SUP-XIANGSHENG) and all other unadopted contracts stay INERT
     const active = defaultV3Release.activeDecisionIds();
     assert.ok(Array.isArray(active) && active.length > 0);
-    const activeSup = new Set(['MDC-SUPCTX/1#SUP-EX1', 'MDC-SUPCTX/1#SUP-SOLO', 'MDC-SUPCTX/1#SUP-ZONE']);
+    const activeSup = new Set([
+        'MDC-SUPCTX/1#SUP-EX1',
+        'MDC-SUPCTX/1#SUP-SOLO',
+        'MDC-SUPCTX/1#SUP-ZONE',
+        'MDC-SUPBR/1#SUP-BR',
+        'MDC-SUPSET/1#SUP-JI',
+        'MDC-SUPSET/1#SUP-SISHA',
+        'MDC-SUPSET/1#SUP-SHA',
+        'MDC-SUPGRP/1#SUP-GRP',
+    ]);
+    assert.equal(active.includes('MDC-SUPCTX/1#SUP-XIANGSHENG'), false, 'SUP-XIANGSHENG must stay inert');
     for (const id of active) {
         if (id.startsWith('MDC-SUP')) {
             assert.ok(activeSup.has(id), `unexpected active supporting decision: ${id}`);

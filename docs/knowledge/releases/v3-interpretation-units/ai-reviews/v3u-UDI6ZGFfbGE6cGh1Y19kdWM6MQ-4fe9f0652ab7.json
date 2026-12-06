@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6ZGFfbGE6cGh1Y19kdWM6MQ",
+  "reviewedDigest": "4fe9f0652ab79697b8d1fc052dce27b34411218df9b5e8af756260c4485c48de",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T08:55:22Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs and sourceExplanationVi faithfully render the first segment 陀羅獨守辛勤 of J2:812 (“Đà La đứng độc thủ ở cung Phúc Đức thì chủ về vất vả, nhọc nhằn”, glossing “Tân cần” accurately) without copying or distortion.",
+          "locator": "paragraphs; sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "AST alignment defect (text-fixable; AST is sound): definition.condition.items[1] encodes supctx_solo(phuc_duc, hostStarId: 'da_la') under MDC-SUPCTX/1#SUP-SOLO, which evaluates NO_MATCH when any of the 14 main stars occupies phuc_duc, evaluates UNRESOLVED (OTHER_MINOR_PRESENT) when no main star is present and any of the 12 specific comparison minor stars (Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn, Kình Dương, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) co-occupies phuc_duc, and evaluates MATCH even when other stars outside those 12 (such as Thiên Mã or tạp diệu) co-occupy phuc_duc. However, conditionVi, exclusionVi, and cautionVi hide the 12 stars behind an undisclosed “mười hai sao phụ đối chiếu” / “nhóm đối chiếu” without naming them anywhere in publicContent. Fix guidance: explicitly list all 12 comparison minor stars (noting Lộc Tồn and Kình Dương never structurally co-occupy with Đà La, while co-occupancy by any of the remaining 10 without a main star yields chưa xác định) in conditionVi or exclusionVi/cautionVi.",
+          "locator": "conditionVi; exclusionVi; cautionVi; definition.condition"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable polarity (unfavourable / UNFAVOURABLE) and classical toil meaning (“vất vả, nhọc nhằn”) are preserved intact without softening.",
+          "locator": "paragraphs; sourceDisclosureVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose is clear, natural, properly toned, and free of Han characters, raw internal IDs, markup, or control characters.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Text-fixable disclosure defect: cautionVi states “quy ước độc thủ được áp dụng theo phạm vi quy ước sao phụ đã ghi nhận” without naming the 12-star SUP-SOLO watch list or disclosing the open stricter alternative (NO_OTHER_STAR: requiring no other minor/tạp diệu or Tứ Hóa stars in the palace, which remains uncomputable for stars outside the 12-star list such as Thiên Mã per MDC-SUPCTX/1 S3). In addition, exclusionVi should explicitly note that because definition.exclusion is null (an adverse base is never excluded under SUP-EX1), this độc thủ entry co-applies in parallel alongside sibling :2 (nhập miếu) or :3 (hãm địa) — and alongside :4 if Thiên Mã co-occupies without a main star — on the same chart rather than mutually excluding them. Fix guidance: add the 12-star list, the stricter no-other-star alternative disclosure, and parallel sibling co-application note in exclusionVi/cautionVi.",
+          "locator": "exclusionVi; cautionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as classical Toàn Thư quyển 2 reference material rather than a deterministic prediction about fortune or late life.",
+          "locator": "cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi and sourceDisclosureVi accurately cite Toàn Thư quyển 2 Phúc Đức Đà La (limb 1), SHA-256 citation pins match committed files, zero public rights wording appears, and sourceAuthentication/rights remain UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected (100% text-fixable via V3 editorial revision; AST and split-cell cohort structure are sound). J2:812 limb-1 fidelity, unfavourable polarity, Vietnamese hygiene, and provenance/rights checks pass, but conditionVi/exclusionVi/cautionVi leave the 12-star SUP-SOLO comparison list unnamed behind “mười hai sao phụ đối chiếu” / “nhóm đối chiếu” and omit the open stricter NO_OTHER_STAR alternative (and parallel co-application note with brightness/gia-cát siblings :2/:3/:4).",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer read-only editorial review (conversation 99ecb9ca-df49-4b34-9139-35b34892af53, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6ZGFfbGE6cGh1Y19kdWM6MQ.json at digest 4fe9f0652ab79697b8d1fc052dce27b34411218df9b5e8af756260c4485c48de under b3-release-policy/3 and b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

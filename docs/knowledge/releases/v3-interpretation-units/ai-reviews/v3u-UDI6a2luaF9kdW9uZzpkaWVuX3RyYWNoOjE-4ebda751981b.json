@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6a2luaF9kdW9uZzpkaWVuX3RyYWNoOjE",
+  "reviewedDigest": "4ebda751981b0da994b1e4cb75901b19023ae7af73184d3917122473617af6b4",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T09:03:15Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "paragraphs[1] states 'Ngược lại, nếu Kình Dương ở hãm địa (Tí, Ngọ, Mão, Dậu) gia thêm Địa Không hoặc Địa Kiếp ngay tại bản cung thì thoái bại tổ nghiệp', inserting the project's MDC-SUPCTX/1#SUP-ZONE host-zone rule ('ngay tại bản cung') directly into the J2:784 source paraphrase, whereas J2:784 writes bare 陷地加空劫退祖業 with no zone qualifier. Fix: remove 'ngay tại bản cung' from paragraphs[1] ('gia thêm Địa Không hoặc Địa Kiếp thì thoái bại tổ nghiệp') and keep the host-zone convention strictly in conditionVi, exclusionVi, and cautionVi.",
+          "locator": "publicContent.paragraphs[1]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "exclusionVi omits any hai cung tam hợp non-evaluation disclosure required by MDC-SUPCTX/1 S2 (SUP-ZONE) and backend/test/v3TrineDisclosure.test.mjs for supctx_zone_tail(verb: 'gia', tailStars: ['dia_khong', 'dia_kiep'], mode: 'adverse_only') at dien_trach, and contradicts itself within one sentence ('nếu bản cung không có Địa Không hay Địa Kiếp thì vế thoái tổ nghiệp không áp dụng; nếu Địa Không hoặc Địa Kiếp chỉ nằm ở cung đối diện thì giữ chưa xác định' — when Không/Kiếp is only in the opposite palace Tử Tức, bản cung also lacks Không/Kiếp yet the AST returns UNRESOLVED via SUP_ZONE_OPPOSITE_ONLY, not DOES_NOT_APPLY). conditionVi also omits disclosing that Dần, Tị, Thân, Hợi cannot place Kình Dương and evaluate UNRESOLVED under MDC-SUPBR/1#SUP-BR. Fix exclusionVi to state clearly that at hãm địa, when Địa Không/Địa Kiếp is at bản cung Điền Trạch the reading applies; when absent from bản cung and present at cung đối diện (Tử Tức) applicability stays chưa xác định; when absent from both bản cung and cung đối diện the hãm-địa clause does not apply, noting that hai cung tam hợp are not evaluated under the adopted host-presence convention for 'gia' even though wider tam phương tứ chính readings exist.",
+          "locator": "publicContent.exclusionVi; publicContent.conditionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Mixed polarity (mixed / MIXED) across the nhập miếu recovery clause ('trước phá tán sau mới thành tựu') and the hãm địa + Không/Kiếp loss clause ('thoái bại tổ nghiệp') is preserved without euphemism.",
+          "locator": "publicContent.paragraphs"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Prose is clear and free of Han characters, raw IDs, markup, or rights wording; minor lexical variation between 'thoái bại tổ nghiệp' (paragraphs[1]) and 'thoái tổ nghiệp' (exclusionVi, sourceExplanationVi).",
+          "locator": "publicContent.paragraphs[1]; publicContent.exclusionVi; sourceExplanationVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "cautionVi and exclusionVi disclose only the MDC-SUPBR/1#SUP-BR brightness convention and fail to disclose (a) the MDC-SUPCTX/1#SUP-ZONE convention for bare 'gia' (加) — evaluating host presence at Điền Trạch, keeping opposite-palace presence chưa xác định, and not evaluating hai cung tam hợp while wider tam phương tứ chính readings exist — and (b) that 'Không Kiếp' (空劫) is mapped to Địa Không – Địa Kiếp while broader Không Vong / Thiên Không readings remain open.",
+          "locator": "publicContent.cautionVi; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi properly frames the property/ancestral-estate reading as traditional classical guidance rather than a guaranteed personal outcome.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi and sourceDisclosureVi accurately cite Tử Vi Đẩu Số Toàn Thư quyển 2 (cung Điền Trạch, Kình Dương, J2:784 and J2:454), citation hashes match committed files, zero public rights wording appears, and sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected on source_fidelity, conditional_applicability, and disputes_and_gaps. paragraphs[1] injects the project's host-zone rule ('ngay tại bản cung') into the J2:784 source paraphrase; exclusionVi contradicts itself on opposite-palace vs host-absence behavior and omits the mandatory hai cung tam hợp non-evaluation disclosure under MDC-SUPCTX/1#SUP-ZONE; conditionVi omits the Dần/Tị/Thân/Hợi UNRESOLVED branch note; and cautionVi omits disclosing the adopted 'gia' zone convention and the Không Kiếp = Địa Không/Địa Kiếp mapping.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer editorial review (conversation 9a796fc8-ffe4-4e71-8756-7e8cec28974c, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6a2luaF9kdW9uZzpkaWVuX3RyYWNoOjE.json at digest 4ebda751981b0da994b1e4cb75901b19023ae7af73184d3917122473617af6b4 against derived-juan2.txt (J2:454, J2:784), MDC-SUPBR/1, MDC-SUPCTX/1, v3TrineDisclosure.test.mjs, aiReleasePolicy.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

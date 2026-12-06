@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bG9jX3Rvbjp0dV90dWM6MQ",
+  "reviewedDigest": "ceeee9c1f6b6d78d3b20deab9d07bd8e9a62c21f4560fc19a9bfcf2304292e73",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T08:57:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "paragraphs and sourceExplanationVi faithfully render J2:627 (祿存主孤宜庶出一螟蛉之子，加吉星有一人，加火星諸殺孤刑。; “thứ xuất”, “minh linh”), and relationNoticeVi preserves both Tử Tức section notices J2:601 and J2:604 (including the “tất nhiên”/tất yếu vs “e” modality distinction). Minor note matching approved P2:huu_bat:tu_tuc:1: J2:601 “凡看子女先看本宮星宿主有幾子” is slightly compressed to “xem con cái trước xem sao ở bản cung”.",
+          "locator": "publicContent.paragraphs; publicContent.sourceExplanationVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Under MDC-SUPSET/1#SUP-JI (evalSupSetMatch kind=\"ji\", hostStarId=\"loc_ton\", verb=\"gia\"), when Lộc Tồn sits in Tử Tức without any of the seven core JI-B' stars at bản cung, co-presence of any wider-arm auspicious star (Tử Vi, Thiên Phủ, Thái Dương, Thái Âm; Lộc Tồn self-excluded) in Tử Tức causes definition.exclusion to evaluate to UNRESOLVED (JI_WIDER_ARM_UNRESOLVED), making the entire unit UNRESOLVED. publicContent.conditionVi (“Lộc Tồn tọa thủ tại cung Tử Tức và không có cát tinh thuộc nhóm quy ước tại bản cung”) and exclusionVi omit this host-palace UNRESOLVED branch and also omit self-exclusion of host Lộc Tồn.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; definition.exclusion"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "Under MDC-SUPCTX/1#SUP-ZONE (and canonical Tử Tức precedent P2:huu_bat:tu_tuc:1 at 6eb79227793e), publicContent.exclusionVi: (1) writes “thì xét theo vế có một người con” without explicitly stating that this base adverse reading (“chủ cô, nên có con thứ xuất hoặc một người con nuôi”) is excluded (“bị loại trừ”) and has no separate automated unit for “có một người”; and (2) omits the hai cung tam hợp non-exclusion disclosure when the seven core JI-B' stars appear only in the two trine palaces outside bản cung and cung đối diện (SAN_FANG_DISCLOSED). Text fix — conditionVi: “Lộc Tồn tọa thủ tại cung Tử Tức và bản cung không có cát tinh thuộc nhóm bảy cát tinh phụ quy ước (Lộc Tồn không tự tính cho mình); nếu bản cung thiếu bảy sao này nhưng có Tử Vi, Thiên Phủ, Thái Dương hoặc Thái Âm thì giữ trạng thái chưa xác định.”; exclusionVi: “Khi cung Tử Tức gia thêm ít nhất một cát tinh thuộc nhóm Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt hoặc Thiên Mã ngay tại bản cung thì vế nền chủ cô (nên có con thứ xuất hoặc con nuôi) bị loại trừ để xét theo vế có một người (chưa có mục luận tự động riêng); nếu các cát tinh này chỉ ở cung đối diện thì giữ trạng thái chưa xác định; nếu chỉ ở hai cung tam hợp (ngoài bản cung và cung đối diện) thì ứng dụng không loại trừ vế nền theo quy ước vùng đã thông qua (theo cách hiểu tính cả tam phương tứ chính, vế thêm cát tinh có thể được xét và được nêu rõ ở đây, không bị bỏ qua); nếu bản cung thiếu bảy sao phụ nhưng có Tử Vi, Thiên Phủ, Thái Dương hoặc Thái Âm thì giữ trạng thái chưa xác định. Vế tăng nặng thêm Hỏa Tinh và các sát tinh chưa mã hóa tập “chư sát” nên được nêu kèm để đối chiếu, không loại trừ vế nền.”",
+          "locator": "publicContent.exclusionVi; definition.exclusion"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable polarity (unfavourable / UNFAVOURABLE) preserves “chủ cô, nên có con thứ xuất hoặc một người con nuôi”, the “có một người” limb, the “cô độc, hình khắc” limb, and both J2:601 and J2:604 warnings in relationNoticeVi without euphemism or sanitization.",
+          "locator": "publicContent.paragraphs; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose is natural, properly toned, and free of Han characters, raw internal IDs, markup, or control characters.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "While relationNoticeVi properly discloses undecided operands in J2:601 and J2:604, publicContent.cautionVi omits both the MDC-SUPSET/1#SUP-JI wider-arm UNRESOLVED rule (Tử Vi, Thiên Phủ, Thái Dương, Thái Âm at bản cung) and the MDC-SUPCTX/1#SUP-ZONE zone convention (bản cung exclusion, cung đối diện UNRESOLVED, hai cung tam hợp non-exclusion with open trine scope transparent), and phrases “còn “chư sát” vẫn giữ trạng thái chưa xác định” ambiguously (the operand “chư sát” is unencoded so the aggravating limb is shown alongside the base reading rather than turning the unit UNRESOLVED). Text fix for cautionVi: “Số con trong sách là cách nói của sách cổ về cung con cái, không phải lời đoán về việc sinh con của một người cụ thể. Sách gốc không kể tên các cát tinh hay nhóm “chư sát”; theo quy ước đã thông qua của dự án, vế gia cát tinh dùng tập bảy cát tinh phụ (tự loại trừ Lộc Tồn) để loại trừ vế nền khi ở tại bản cung, giữ trạng thái chưa xác định nếu chỉ ở cung đối diện hoặc nếu bản cung thiếu bảy sao phụ nhưng có Tử Vi, Thiên Phủ, Thái Dương, Thái Âm, và không loại trừ nếu chỉ ở hai cung tam hợp (phạm vi vùng tam hợp còn bỏ ngỏ được giữ minh bạch). Nhóm “chư sát” trong vế thêm Hỏa Tinh và các sát tinh chưa xác định được danh sách sao nên vế tăng nặng ấy được nêu kèm mà chưa mã hóa tự động, do đó vế nền không được xem là vô điều kiện. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.”",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi and relationNoticeVi frame classical offspring counts and J2:601/J2:604 warnings as traditional classical statements rather than deterministic fertility or childbearing predictions about an individual.",
+          "locator": "publicContent.cautionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi, sourceDisclosureVi, and SHA-256 pins for J2:627 and J2:600-632 match derived-juan2.txt, zero public rights claims appear, and sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. P2:loc_ton:tu_tuc:1 at digest ceeee9c1f6b6 faithfully renders J2:627, preserves both J2:601 and J2:604 Tử Tức section notices in relationNoticeVi, and maintains classical polarity and Rule G non-prediction framing, but conditionVi, exclusionVi, and cautionVi omit the MDC-SUPSET/1#SUP-JI wider-arm UNRESOLVED condition (Tử Vi, Thiên Phủ, Thái Dương, Thái Âm in Tử Tức when the seven core JI-B' stars are absent), omit explicit “bị loại trừ” wording on the base exclusion, and omit the MDC-SUPCTX/1#SUP-ZONE hai cung tam hợp non-exclusion and zone-convention disclosures.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer editorial review (conversation 80e3bfa4-31fc-4698-909e-b70b870dd4d1, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6bG9jX3Rvbjp0dV90dWM6MQ.json at digest ceeee9c1f6b6d78d3b20deab9d07bd8e9a62c21f4560fc19a9bfcf2304292e73 under b3-release-policy/3, rubric b3-ai-editorial-rubric/1, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

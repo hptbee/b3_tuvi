@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dmFuX2todWM6bm9fYm9jOjE",
+  "reviewedDigest": "174230f2f5431fc93e9af71389eba62e1ae2f0e5d1610f10f76c2640e2f1af9c",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T09:26:01Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Trong publicContent.exclusionVi, cụm từ mới thêm ở vòng 2 “(khi đó mục luận giải anh em riêng về vế gia sáu sát tinh tại bản cung sẽ kích hoạt)” dịch máy từ thuật ngữ kỹ thuật tiếng Anh “separate sibling unit” sang “mục luận giải anh em riêng”. Trong cú pháp tiếng Việt Tử Vi, “luận giải anh em” có nghĩa là luận giải về anh em (cung Huynh Đệ), gây hiểu nhầm trực tiếp về chủ đề — nhất là ngay trước mệnh đề nhắc tới “cung đối diện (Huynh Đệ)”. Cần diễn đạt tự nhiên như ở sourceDisclosureVi (ví dụ: “thuộc phạm vi mục luận giải tách riêng về vế gia sáu sát tinh tại bản cung”).",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Cách viết “sẽ kích hoạt” trong publicContent.exclusionVi ngầm giả định mục luận giải tách riêng của vế gia sáu sát tinh đã được phát hành đồng thời trên hệ thống, trong khi theo quy tắc phát hành từng đơn vị độc lập (servingRules[0]), nên diễn đạt trung tính (“thuộc phạm vi mục luận giải riêng về vế gia sáu sát tinh tại bản cung”) thay vì khẳng định kích hoạt runtime.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected in Round 2 due to a newly introduced Vietnamese calque defect in publicContent.exclusionVi: translating English 'separate sibling unit' literally as 'mục luận giải anh em riêng' misstates the reading topic as siblings/brothers (Huynh Đệ) in Vietnamese. All Round-1 source-fidelity, SUP-BR, and SUP-EX1/SUP-ZONE fixes are otherwise sound.",
+  "provenanceEvidence": "Independent read-only Antigravity editorial review session 844a4982-7898-4021-a79b-2db8dec8ecf3 for unit P2:van_khuc:no_boc:1 (v3u-UDI6dmFuX2todWM6bm9fYm9jOjE, digest 174230f2f5431fc93e9af71389eba62e1ae2f0e5d1610f10f76c2640e2f1af9c).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

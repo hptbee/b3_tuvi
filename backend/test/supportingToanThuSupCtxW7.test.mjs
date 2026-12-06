@@ -187,6 +187,8 @@ test('canonical V3 registration, REVISIONS-31 chain, and editorial integrity: 19
   const rev31Tokens = new Set(rev31.revisions.map((r) => r.starId));
   const rev32 = JSON.parse(read('docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-32.json'));
   const rev32Tokens = new Set(rev32.revisions.map((r) => r.starId));
+  const rev34 = JSON.parse(read('docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-34.json'));
+  const rev34Tokens = new Set(rev34.revisions.map((r) => r.starId));
 
   for (const baseRec of derivedRecords) {
     const unitId = baseRec.definition.unitId;
@@ -223,8 +225,8 @@ test('canonical V3 registration, REVISIONS-31 chain, and editorial integrity: 19
       assert.equal(entry.aiVerification[0].reviewedDigest, baseRec.contentDigest, unitId);
       assert.equal(entry.aiVerification[1].decision, 'approved', unitId);
       assert.equal(entry.aiVerification[1].reviewedDigest, eff.contentDigest, unitId);
-    } else if (rev32Tokens.has(tok)) {
-      assert.equal(entry.aiVerification.length, 2, `${unitId}: Round-1 approve + REVISIONS-32 post-release correction approve`);
+    } else if (rev32Tokens.has(tok) || rev34Tokens.has(tok)) {
+      assert.equal(entry.aiVerification.length, 2, `${unitId}: Round-1 approve + post-release correction approve`);
       assert.equal(entry.aiVerification[0].decision, 'approved', unitId);
       assert.equal(entry.aiVerification[0].reviewedDigest, baseRec.contentDigest, unitId);
       assert.equal(entry.aiVerification[1].decision, 'approved', unitId);

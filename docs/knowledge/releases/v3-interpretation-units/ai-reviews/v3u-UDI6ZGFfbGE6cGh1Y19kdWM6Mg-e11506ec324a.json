@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6ZGFfbGE6cGh1Y19kdWM6Mg",
+  "reviewedDigest": "e11506ec324a979d83fb03909ef9ec8353df1763a508c4457170f2396087e352",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T08:55:23Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs and sourceExplanationVi faithfully render segment 2 入廟有福祿 of J2:812 together with J2:468 辰戌丑未入廟 (“Đà La ở cung Phúc Đức khi nhập miếu (tại các chi Thìn, Tuất, Sửu, Mùi) thì có phúc lộc”) without invention or verbatim copying.",
+          "locator": "paragraphs; sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "conditionVi, exclusionVi, and relationNoticeVi match definition.condition (star_present(phuc_duc, da_la) ∧ brightness(phuc_duc, da_la, ['入廟'])) and definition.exclusion: null under MDC-SUPBR/1#SUP-BR: matching {Thìn, Tuất, Sửu, Mùi}, not applying at {Dần, Tị, Thân, Hợi}, and disclosing {Tí, Mão, Ngọ, Dậu} as UNRESOLVED in the SUP-BR profile/geometry guard (on valid cast charts Đà La is absent from those four branches so star_present evaluates DOES_NOT_APPLY). Across Split Cell 1 da_la:phuc_duc:1..4, :2 and :3 form a strictly mutually exclusive brightness partition over all 8 reachable Đà La branches, while orthogonal limbs :1 and :4 may co-apply in parallel and TIER1_SPLIT_SIBLING_NOT_RELEASED enforces atomic 4-unit release.",
+          "locator": "conditionVi; exclusionVi; relationNoticeVi; definition.condition"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity (favourable / FAVOURABLE, “có phúc lộc”) preserves J2:812 入廟有福祿 accurately without amplification or omission.",
+          "locator": "paragraphs; sourceDisclosureVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose is natural, accurate, properly toned, and free of Han characters, raw internal IDs, markup, or control characters.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Explicitly attributes the nhập miếu grade at {Thìn, Tuất, Sửu, Mùi} to the Toàn Thư quyển 2 brightness table, notes the four unreachable Tứ Chính branches, and discloses that the độc thủ, hãm địa, and gia cát tinh limbs of J2:812 are separated into dedicated sibling entries.",
+          "locator": "conditionVi; exclusionVi; cautionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as classical reference material rather than a deterministic prediction about a specific person's fortune.",
+          "locator": "cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi and sourceDisclosureVi accurately cite Toàn Thư quyển 2 Phúc Đức Đà La (limb 2), SHA-256 citation pins verify against committed files, zero public rights wording appears, and sourceAuthentication/rights remain UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. P2:da_la:phuc_duc:2 (Split Cell 1 limb 2, 入廟有福祿) at digest e11506ec324a faithfully renders J2:812 and J2:468 under MDC-SUPBR/1#SUP-BR, cleanly partitions the four nhập miếu branches {Thìn, Tuất, Sửu, Mùi} from sibling :3 {Dần, Tị, Thân, Hợi} while remaining atomically release-gated with siblings :1..4 (TIER1_SPLIT_SIBLING_NOT_RELEASED), preserves favourable polarity and Vietnamese hygiene, and keeps sourceAuthentication/rights UNRESOLVED.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer read-only editorial review (conversation 99ecb9ca-df49-4b34-9139-35b34892af53, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6ZGFfbGE6cGh1Y19kdWM6Mg.json at digest e11506ec324a979d83fb03909ef9ec8353df1763a508c4457170f2396087e352 under b3-release-policy/3 and b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

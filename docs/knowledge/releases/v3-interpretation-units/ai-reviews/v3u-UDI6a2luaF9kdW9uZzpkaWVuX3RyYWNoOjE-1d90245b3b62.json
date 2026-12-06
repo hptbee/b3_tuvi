@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6a2luaF9kdW9uZzpkaWVuX3RyYWNoOjE",
+  "reviewedDigest": "1d90245b3b62133b8633ec51a8d1600d1a18b7733a023d5f9c2b39a49cedfffa",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T09:25:40Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Cụm 'nếu hai sao này chỉ ở cung đối diện Tử Tức' trong conditionVi quy chiếu về 'Địa Không hoặc Địa Kiếp' ngay trước đó và đã được diễn giải tường minh theo quan hệ tuyển ('Địa Không hoặc Địa Kiếp') tại exclusionVi.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved in Round-2 independent review: all Round-1 findings are resolved. 'ngay tại bản cung' was removed from the source paraphrase in paragraphs[1], conditionVi/exclusionVi/cautionVi match the two-branch AST (nhập miếu Thìn/Tuất/Sửu/Mùi independent; hãm địa Tí/Ngọ/Mão/Dậu gated by supctx_zone_tail verb 'gia' with host TRUE, opposite Tử Tức UNRESOLVED, trine-only non-activating; Dần/Tị/Thân/Hợi unreachable UNRESOLVED), Không Kiếp mapping is disclosed, and provenance/rights remain UNRESOLVED.",
+  "provenanceEvidence": "Independent read-only editorial review in Antigravity subagent session 3f1862d1-6467-44df-99bd-101693f9d581 (caller 156231b0-87e4-433a-97d2-cdc681cdc3b3, requested 2026-12-05T09:22:25Z) for unit P2:kinh_duong:dien_trach:1 (v3u-UDI6a2luaF9kdW9uZzpkaWVuX3RyYWNoOjE) at digest 1d90245b3b62133b8633ec51a8d1600d1a18b7733a023d5f9c2b39a49cedfffa.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

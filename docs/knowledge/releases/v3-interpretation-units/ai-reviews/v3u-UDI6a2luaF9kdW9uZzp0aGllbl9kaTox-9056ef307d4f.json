@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6a2luaF9kdW9uZzp0aGllbl9kaTox",
+  "reviewedDigest": "9056ef307d4f1bddd0b163520da42e9cd929b6983b163e976b2f36109ba08406",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T08:56:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs[0] and sourceExplanationVi faithfully render the first limb of J2:707 擎羊入廟在外衣祿遂心 (“Kình Dương ở cung Thiên Di khi nhập miếu (tại các chi Thìn, Tuất, Sửu, Mùi) thì ra ngoài cơm áo, bổng lộc được như ý”, glossing “Y lộc toại tâm” as “ra ngoài mưu sinh có cơm áo, bổng lộc vừa lòng”) with zero invention.",
+          "locator": "publicContent.paragraphs; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "conditionVi, exclusionVi, and relationNoticeVi match definition.condition (star_present(thien_di, kinh_duong) AND brightness(thien_di, kinh_duong, [\"入廟\"])) and definition.exclusion (null) under MDC-SUPBR/1#SUP-BR, naming Thìn, Tuất, Sửu, Mùi for nhập miếu, Tí, Ngọ, Mão, Dậu for hãm địa non-applicability, and Dần, Tị, Thân, Hợi as structurally unreachable UNRESOLVED placements. Minor note: exclusionVi notes that the nhập miếu gia cát tinh limb (:2) is a separate reading without explicitly stating in exclusionVi that :1 continues to co-activate alongside :2 when cát tinh is present, though sourceExplanationVi clarifies “ngay cả khi chưa gia thêm cát tinh”.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity (favourable / FAVOURABLE) of 衣祿遂心 is preserved accurately without amplification or omission, while separating the additive 加吉星鬧中發財 limb (:2) and mixed 陷地有成下人多不足 limb (:3) into atomic split-cell siblings.",
+          "locator": "publicContent.polarity; publicContent.paragraphs"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose is natural, accurately toned, keeps and glosses “Y lộc toại tâm”, and contains zero Han characters, raw internal IDs, markup, control characters, or public rights wording.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Transparently discloses the Toàn Thư quyển 2 brightness table basis (J2:454-455 under MDC-SUPBR/1#SUP-BR), the unreachable Dần, Tị, Thân, Hợi UNRESOLVED branches, and the split-cell decomposition with siblings :2 and :3.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.cautionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as traditional classical reference rather than a deterministic prediction about wealth or travel; zero medical, mortality, fertility, or reader-addressed certainty claims appear.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi and sourceDisclosureVi accurately attribute the reading to Tử Vi Đẩu Số Toàn Thư quyển 2 (cung Thiên Di, Kình Dương, J2:707 and context J2:687-711), all citation SHA-256 pins match committed bytes, zero public rights wording appears, and sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. P2:kinh_duong:thien_di:1 (digest 9056ef307d4f) faithfully renders the first limb of J2:707 (擎羊入廟在外衣祿遂心) under MDC-SUPBR/1#SUP-BR with exact Thìn/Tuất/Sửu/Mùi nhập miếu conditions, Tí/Ngọ/Mão/Dậu hãm địa non-applicability, Dần/Tị/Thân/Hợi impossible-branch UNRESOLVED disclosure, intact favourable polarity, clean Vietnamese hygiene, and UNRESOLVED authentication/rights statuses. Note: release remains gated by TIER1_SPLIT_SIBLING_NOT_RELEASED until siblings P2:kinh_duong:thien_di:2 and P2:kinh_duong:thien_di:3 are revised and approved.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer editorial review (conversation 23deb39a-55e2-4c93-9af5-f15073465f20, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6a2luaF9kdW9uZzp0aGllbl9kaTox.json at digest 9056ef307d4f1bddd0b163520da42e9cd929b6983b163e976b2f36109ba08406 against derived-juan2.txt (J2:707, J2:454-455), MDC-SUPBR/1, v3Policy.js, aiReleasePolicy.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

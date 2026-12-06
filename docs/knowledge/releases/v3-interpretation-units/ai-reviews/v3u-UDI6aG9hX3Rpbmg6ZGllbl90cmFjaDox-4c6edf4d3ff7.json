@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6aG9hX3Rpbmg6ZGllbl90cmFjaDox",
+  "reviewedDigest": "4c6edf4d3ff7601839a9a0f51af15803dee6c579a1abb09915ab7e2fed47bde3",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T09:26:15Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Mâu thuẫn nội tại và lệch AST giữa supctx_solo và supset_ji: publicContent.exclusionVi nêu “Vế độc thủ không áp dụng khi cung Điền Trạch có chính tinh đồng cung. Khi không có chính tinh đồng cung: ... hoặc có Tử Vi, Thiên Phủ, Thái Dương, Thái Âm tại bản cung thì giữ trạng thái chưa xác định”, và publicContent.cautionVi cũng nói bản cung có Tử Vi, Thiên Phủ, Thái Dương, Thái Âm thì giữ trạng thái chưa xác định. Thực tế Tử Vi, Thiên Phủ, Thái Dương, Thái Âm chính là 4 trong 14 chính tinh: chúng không thể hiện diện tại bản cung khi “không có chính tinh đồng cung”, và khi có mặt tại bản cung thì toán tử supctx_solo trong definition.condition trả về false (không áp dụng, false && !UNRESOLVED = false) chứ không phải UNRESOLVED. Trong 5 sao mở rộng của SUP-JI tại bản cung, chỉ Lộc Tồn có thể xuất hiện khi không có chính tinh và giữ trạng thái chưa xác định (còn 4 chính tinh đã bị điều kiện độc thủ loại trừ trước đó).",
+          "locator": "publicContent.exclusionVi, publicContent.cautionVi, publicContent.conditionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Cụm “đồng cung với Hỏa Tinh độc thủ tại bản cung” trong publicContent.exclusionVi và publicContent.cautionVi hơi tự mâu thuẫn về mặt diễn đạt (khi Địa Không/Địa Kiếp đồng cung thì tính chất độc thủ đang ở diện chưa xác định); viết “đồng cung với Hỏa Tinh tại bản cung (khi không có chính tinh)” sẽ chuẩn xác hơn.",
+          "locator": "publicContent.exclusionVi, publicContent.cautionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected due to a Round-2 AST-vs-prose mismatch and domain self-contradiction in conditional_applicability: exclusionVi and cautionVi claim co-location with Tử Vi, Thiên Phủ, Thái Dương, or Thái Âm at bản cung under 'Khi không có chính tinh đồng cung' yields UNRESOLVED, whereas those 4 stars are chính tinh that make supctx_solo evaluate to false (non-applicable).",
+  "provenanceEvidence": "Independent read-only Antigravity editorial review session 844a4982-7898-4021-a79b-2db8dec8ecf3 for unit P2:hoa_tinh:dien_trach:1 (v3u-UDI6aG9hX3Rpbmg6ZGllbl90cmFjaDox, digest 4c6edf4d3ff7601839a9a0f51af15803dee6c579a1abb09915ab7e2fed47bde3).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

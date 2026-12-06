@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dmFuX3h1b25nOmRpZW5fdHJhY2g6MQ",
+  "reviewedDigest": "6381494e0d9969f98e512dfc95c43b4396122d8d4b9febba7e345b92834109e0",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T09:25:58Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved in Round 2. Prose faithfully renders J2:780 (文昌會諸吉田園廣置，加羊陀火鈴空劫敗祖。), and conditionVi/exclusionVi/cautionVi accurately match star_present(van_xuong) + supset_ji(hoi, condition) + supctx_zone_tail(gia, 6 malefics), including Văn Xương self-exclusion leaving 6 JI-B' stars, trine/opposite UNRESOLVED for \"hội\", 5-star wider UNRESOLVED arm at bản cung, D-3 Tứ Hóa boundary, and host/opposite/two-trine rules plus no separate automated unit for \"bại tổ nghiệp\".",
+  "provenanceEvidence": "Independent read-only Antigravity editorial review session bfb280ac-121f-4dbb-a26b-5be4848ceddc (parent request 156231b0-87e4-433a-97d2-cdc681cdc3b3) on .b3/ai-review/v3/v3u-UDI6dmFuX3h1b25nOmRpZW5fdHJhY2g6MQ.json (unit P2:van_xuong:dien_trach:1, digest 6381494e0d9969f98e512dfc95c43b4396122d8d4b9febba7e345b92834109e0).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

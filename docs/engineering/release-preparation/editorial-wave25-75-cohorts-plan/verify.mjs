@@ -212,31 +212,50 @@ export function verifyWave25Baseline75CohortsPlan() {
     ['show', 'e02ca4543637cc57758122b29a256523baffa1df:backend/src/knowledge/v3Release/v3-release.v1.json'],
     { cwd: REPO_ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
   );
+  const hist7aeeRaw = execFileSync(
+    'git',
+    ['show', '7aee8de45c4e0672ddee794c839b64af71486eeb:backend/src/knowledge/v3Release/v3-release.v1.json'],
+    { cwd: REPO_ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
+  );
   assertCondition(w24.packageSha256 === doc.upstreamConsumption.wave24PackageSha256, '#998 packageSha256 mismatch');
   assertCondition(w23.packageSha256 === doc.upstreamConsumption.wave23PackageSha256, '#991 packageSha256 mismatch');
   assertCondition(sha256Lf(histArtRaw) === doc.upstreamConsumption.v3ReleaseArtifactSha256, 'historical v3-release sha256 mismatch');
   assertCondition(
-    sha256Lf(artRaw) === '95a8d17f9e00e9bf27a3eaf4f76a1ec36657e0ca22d1de8b984a5ce703364e9b',
+    sha256Lf(hist7aeeRaw) === '95a8d17f9e00e9bf27a3eaf4f76a1ec36657e0ca22d1de8b984a5ce703364e9b',
+    '7aee8de4 v3-release sha256 mismatch',
+  );
+  assertCondition(
+    sha256Lf(artRaw) === 'ef5d375eab0352711b909735bff012ca9c45515ceabbdda77087d111d86473b2',
     'live v3-release sha256 mismatch',
   );
   assertCondition(sha256Lf(baseRaw) === doc.upstreamConsumption.v3TrineDisclosureBaselineSha256, 'baseline sha256 mismatch');
   assertCondition(baseline.unitIds.length === 75, 'v3TrineDisclosureBaseline.json must preserve all 75 entries');
 
-  // Verify ID collision audit across REVISIONS-1..33 & V3-QA-01..26
+  // Verify ID collision audit across REVISIONS-1..35 (REVISIONS-34..35 carry Tier-1 + W25-D-01/D-02 supporting fixes only, 0 overlap w/ Cohort A 75) & V3-QA-01..26
   verifyProofReceipt(doc.idCollisionAudit, 'idCollisionAudit');
   const revDir = path.join(REPO_ROOT, 'docs/knowledge/releases/v3-interpretation-units/revisions');
   const revFiles = fs
     .readdirSync(revDir)
     .filter((f) => /^REVISIONS-\d+\.json$/.test(f))
     .sort((a, b) => parseInt(a.match(/\d+/)[0], 10) - parseInt(b.match(/\d+/)[0], 10));
-  assertCondition(revFiles.length === 33 && revFiles.at(-1) === 'REVISIONS-33.json', 'Expected REVISIONS-1..33 on HEAD');
-  for (const n of [34, 35, 36, 37, 38]) {
+  assertCondition(revFiles.length === 35 && revFiles.at(-1) === 'REVISIONS-35.json', 'Expected REVISIONS-1..35 on HEAD');
+  for (const n of [36, 37, 38]) {
     assertCondition(!fs.existsSync(path.join(revDir, `REVISIONS-${n}.json`)), `REVISIONS-${n}.json must not exist on HEAD`);
   }
 
+  const baselineStarSet = new Set(doc.cohorts.flatMap((c) => c.units.map((u) => u.starId)));
+  const allocatedQaSet = new Set(doc.cohorts.flatMap((c) => c.qaFindingIds));
   const priorRevMap = new Map();
   for (const f of revFiles) {
     const revDoc = JSON.parse(fs.readFileSync(path.join(revDir, f), 'utf8'));
+    if (f === 'REVISIONS-34.json' || f === 'REVISIONS-35.json') {
+      for (const rev of revDoc.revisions) {
+        assertCondition(!baselineStarSet.has(rev.starId), `${f} overlaps 75-cohort starId ${rev.starId}`);
+        const fid = typeof rev.motivatedBy === 'string' ? rev.motivatedBy : rev.motivatedBy?.findingId;
+        assertCondition(!allocatedQaSet.has(fid), `${f} overlaps Cohort A findingId ${fid}`);
+      }
+      continue;
+    }
     for (const rev of revDoc.revisions) {
       if (!priorRevMap.has(rev.starId)) priorRevMap.set(rev.starId, []);
       priorRevMap.get(rev.starId).push(f);

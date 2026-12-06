@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6ZGFfbGE6bm9fYm9jOjE",
+  "reviewedDigest": "ca7cce94a2b41c4dfd5fec5cebf600425552b12a48d82aa397cf8d063dbb2050",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T08:57:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "publicContent.paragraphs[1] writes “Sách ghi thêm rằng nếu nhập miếu (tại các chi Thìn, Tuất, Sửu, Mùi) mà gia thêm cát tinh ngay tại bản cung thì có phần được nhờ cậy.” J2:733 (陀羅奴仆欠力怨主，入廟加吉星有分。) uses bare “加吉星” without naming a palace zone; restricting “gia” to “ngay tại bản cung” is B3's MDC-SUPCTX/1#SUP-ZONE convention rather than wording stated by Toàn Thư (Policy Rule D). Text fix for paragraphs[1]: “Sách ghi thêm rằng nếu nhập miếu (theo bảng quyển 2 là tại các chi Thìn, Tuất, Sửu, Mùi) mà gia thêm cát tinh thì có phần được nhờ cậy.”",
+          "locator": "publicContent.paragraphs[1]; TT3-DA_LA-NO_BOC-CLAUSE"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "publicContent.conditionVi states “hoặc khi ở nhập miếu (Thìn, Tuất, Sửu, Mùi) nhưng bản cung không có cát tinh thuộc nhóm quy ước thì xét vế kém đắc lực, oán chủ”. This contradicts definition.condition ($.items[1].items[1] mode=\"softening\" and $.items[1].items[2] mode=\"condition\") in two cases at nhập miếu when bản cung lacks the seven core JI-B' stars: (1) if any of the seven core JI-B' stars sits in cung đối diện (and no wider-arm star sits in bản cung), both 入廟 arms return UNRESOLVED (OPPOSITE_ONLY under SUP-ZONE), so the entire unit evaluates to UNRESOLVED rather than applying the adverse limb, yet cung đối diện is never mentioned anywhere in publicContent; (2) if bản cung contains any wider-arm star (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm), the unit likewise evaluates to UNRESOLVED (JI_WIDER_ARM_UNRESOLVED), contradicting conditionVi's unqualified claim.",
+          "locator": "publicContent.conditionVi; definition.condition.items[1]"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "publicContent.exclusionVi uses illustrative “như” (“nhóm sao cát mở rộng (như Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm)”) for the closed five-star SUPSET_JI_WIDER_ARM_UNRESOLVED set, and neither conditionVi nor exclusionVi discloses that at nhập miếu, core JI-B' stars present only in hai cung tam hợp (outside bản cung and cung đối diện) do not trigger softening and leave the unsoftened adverse arm active under SUP-ZONE (SAN_FANG_DISCLOSED). Text fix — conditionVi: “Đà La tọa thủ tại cung Nô Bộc. Khi ở hãm địa (Dần, Tị, Thân, Hợi), hoặc khi ở nhập miếu (Thìn, Tuất, Sửu, Mùi) mà bản cung và cung đối diện đều không có bảy cát tinh phụ quy ước (đồng thời bản cung không có năm sao cát mở rộng), thì xét vế kém đắc lực, oán chủ; khi ở nhập miếu và có ít nhất một cát tinh thuộc nhóm Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt hoặc Thiên Mã ngay tại cung Nô Bộc thì xét vế có phần nhờ cậy. Các chi Tí, Mão, Ngọ, Dậu không thể an Đà La nên giữ trạng thái chưa xác định.”; exclusionVi: “Vế làm dịu “nhập miếu gia cát tinh hữu phần” chỉ áp dụng khi Đà La ở thế nhập miếu (Thìn, Tuất, Sửu, Mùi) và có ít nhất một trong bảy cát tinh phụ ngay tại bản cung; ở thế nhập miếu mà thiếu bảy cát tinh phụ tại bản cung, nếu bản cung có một trong năm sao Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm hoặc nếu bảy cát tinh phụ chỉ xuất hiện ở cung đối diện thì giữ trạng thái chưa xác định; nếu bảy cát tinh phụ chỉ ở hai cung tam hợp (ngoài bản cung và cung đối diện) thì không tính làm dịu theo quy ước vùng đã thông qua.”",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Mixed polarity (mixed / MIXED) preserves both the adverse base (“kẻ dưới kém đắc lực, oán trách chủ”) and the conditional softening limb (“có phần được nhờ cậy”) without euphemism.",
+          "locator": "publicContent.polarity; publicContent.paragraphs"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Vietnamese prose is natural and free of Han characters, raw IDs, markup, or control characters. Minor note: in sourceExplanationVi, glossing “hữu phần” as “còn phần được giúp đỡ, gắn bó” adds “gắn bó” slightly beyond 有分 (“có phần nhờ cậy, giúp đỡ”).",
+          "locator": "publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "servedUnder.decisions binds MDC-SUPCTX/1#SUP-ZONE alongside MDC-SUPBR/1#SUP-BR and MDC-SUPSET/1#SUP-JI, yet publicContent.cautionVi omits any disclosure of the SUP-ZONE convention for bare “gia” (scoping “gia cát tinh” to bản cung, keeping cung đối diện UNRESOLVED, and not applying softening when core JI-B' stars sit only in hai cung tam hợp while keeping the trine scope transparent). Text fix for cautionVi: “Sách gốc không liệt kê tên tập cát tinh và không nêu rõ chữ “gia” tính riêng bản cung hay tính cả cung chiếu; theo quy ước đã thông qua của dự án, tập bảy cát tinh phụ (không tự tính sao chủ Đà La) chỉ kích hoạt vế làm dịu khi ở ngay bản cung ở thế nhập miếu, giữ trạng thái chưa xác định khi chỉ ở cung đối diện hoặc khi bản cung thiếu bảy sao phụ nhưng có một trong năm sao Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm, và không tính làm dịu khi chỉ ở hai cung tam hợp (phạm vi tam hợp còn bỏ ngỏ được nêu minh bạch). Đây là lời sách cổ, không phải lời đoán chắc chắn về người giúp việc hay bằng hữu.”",
+          "locator": "publicContent.cautionVi; editorialDefinition.servedUnder"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as classical reference rather than a deterministic prediction about subordinates or friends, with zero personal/medical/mortality/fertility claims.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi, sourceDisclosureVi, and J2:733 / J2:712-736 SHA-256 pins match derived-juan2.txt, zero public rights claims appear, and sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. P2:da_la:no_boc:1 at digest ca7cce94a2b4 preserves classical mixed polarity and citation integrity for J2:733, but fails review because: (1) conditionVi falsely states that nhập miếu without the seven JI-B' stars in bản cung applies the adverse limb even when a JI-B' star sits in cung đối diện (where both 入廟 AST arms return OPPOSITE_ONLY -> UNRESOLVED) or when a wider-arm star sits in bản cung; (2) paragraphs[1] attributes the B3 host-only SUP-ZONE rule (“ngay tại bản cung”) directly to Toàn Thư; and (3) exclusionVi/cautionVi omit the SUP-ZONE cung đối diện UNRESOLVED and hai cung tam hợp non-softening disclosures while phrasing the closed five-star wider arm with illustrative “như”.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer editorial review (conversation 80e3bfa4-31fc-4698-909e-b70b870dd4d1, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6ZGFfbGE6bm9fYm9jOjE.json at digest ca7cce94a2b41c4dfd5fec5cebf600425552b12a48d82aa397cf8d063dbb2050 under b3-release-policy/3, rubric b3-ai-editorial-rubric/1, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

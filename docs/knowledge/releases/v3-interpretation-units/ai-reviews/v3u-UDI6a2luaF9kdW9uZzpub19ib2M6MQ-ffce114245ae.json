@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6a2luaF9kdW9uZzpub19ib2M6MQ",
+  "reviewedDigest": "ffce114245ae2ca4cf9c38d51f7fae5a3c7f6a8843c074a2a89133b2261536a3",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T09:03:20Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "paragraphs[0] states 'Theo Toàn Thư quyển 2, Kình Dương ở cung Nô Bộc ở thế hãm địa (Tí, Ngọ, Mão, Dậu) thì phản chủ, chiêu oán, không đắc lực, có người giúp cũng không bền lâu', attributing 'ở thế hãm địa' directly to Toàn Thư quyển 2, whereas J2:732 (擎羊背主招怨不得力，有也不長久入廟晚年方可招。) contains NO 陷地 / 陷宮 token at all — it states an unqualified opening clause followed by the qualified tail 入廟晚年方可招. Fix: render J2:732 faithfully in paragraphs without fabricating 'ở thế hãm địa' inside the source quote (state the general/base adverse clause and the nhập miếu late-life qualification as written in J2:732, and place any project brightness-partition explanation in conditionVi/cautionVi).",
+          "locator": "publicContent.paragraphs[0]; sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Public fields contradict one another on how the two clauses of J2:732 apply across brightness regimes: conditionVi ('tách bạch hai trạng thái miếu/hãm'), sourceExplanationVi, and sourceDisclosureVi ('tách rõ vế hãm địa bất lợi và vế nhập miếu muộn màng, không trộn lẫn hai sắc thái') claim strict mutual exclusivity between hãm địa and nhập miếu, whereas exclusionVi calls the opening clause 'vế bất lợi nền' and paragraphs[1] carries 有也不長久 ('vẫn trải qua sự bất lợi khó bền trước đó') into nhập miếu while dropping 背主招怨不得力 on nhập miếu. Fix: make paragraphs, conditionVi, exclusionVi, detailVi, and sourceDisclosureVi internally consistent with J2:732 — under MDC-SUPBR/1#SUP-BR the unit matches across Kình Dương's eight reachable branches (nhập miếu Thìn, Tuất, Sửu, Mùi and hãm địa Tí, Ngọ, Mão, Dậu; Dần, Tị, Thân, Hợi stay chưa xác định), where J2:732 states the general adverse pattern ('bội chủ, chiêu oán, không đắc lực, có cũng không bền lâu') and qualifies that only when nhập miếu can helpers be retained in late life ('nhập miếu vãn niên phương khả chiêu').",
+          "locator": "publicContent.paragraphs; publicContent.conditionVi; publicContent.exclusionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "paragraphs[0] preserves the harsh classical polarity ('phản chủ, chiêu oán, không đắc lực, có người giúp cũng không bền lâu') and late-life restriction ('đến tuổi muộn mới có thể chiêu nạp, giữ được người giúp việc'); minor note: sourceExplanationVi slightly softens 'Bội chủ chiêu oán' as 'người giúp việc dễ phụ lòng, sinh oán trách' — prefer removing 'dễ' when revising.",
+          "locator": "publicContent.paragraphs; sourceExplanationVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Prose is natural and free of Han characters, raw internal IDs, markup, or rights wording; minor lexical variation between 'phản chủ' (paragraphs[0], conditionVi) and 'Bội chủ' (sourceExplanationVi).",
+          "locator": "publicContent.paragraphs[0]; sourceExplanationVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "cautionVi and conditionVi omit disclosing the textual segmentation ambiguity of unpunctuated J2:732 (擎羊背主招怨不得力，有也不長久入廟晚年方可招。): because J2:732 lacks an explicit 陷地 token, readers/schools may read 背主招怨不得力，有也不長久 either as the general baseline that still precedes late-life recruitment even at nhập miếu (Thìn, Tuất, Sửu, Mùi) or as contrasting primarily with nhập miếu across Kình Dương's remaining reachable hãm địa branches (Tí, Ngọ, Mão, Dậu) under MDC-SUPBR/1#SUP-BR. Disclose both readings neutrally in cautionVi.",
+          "locator": "publicContent.cautionVi; publicContent.conditionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the subordinates/helpers reading as traditional classical guidance rather than a deterministic personal prediction.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi and sourceDisclosureVi accurately cite Tử Vi Đẩu Số Toàn Thư quyển 2 (cung Nô Bộc, Kình Dương, J2:732 and J2:454), citation hashes match committed files, zero public rights wording appears, and sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected on source_fidelity, conditional_applicability, and disputes_and_gaps. J2:732 (擎羊背主招怨不得力，有也不長久入廟晚年方可招。) contains no 陷地 token, yet paragraphs[0] attributes 'ở thế hãm địa' to Toàn Thư quyển 2 while paragraphs[1], conditionVi, exclusionVi, and sourceDisclosureVi contradict each other on whether the opening adverse clause is strictly hãm-only or a baseline preceding late-life recruitment at nhập miếu, and cautionVi fails to disclose this clause-boundary ambiguity.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer editorial review (conversation 9a796fc8-ffe4-4e71-8756-7e8cec28974c, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6a2luaF9kdW9uZzpub19ib2M6MQ.json at digest ffce114245ae2ca4cf9c38d51f7fae5a3c7f6a8843c074a2a89133b2261536a3 against derived-juan2.txt (J2:454, J2:732), MDC-SUPBR/1, aiReleasePolicy.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

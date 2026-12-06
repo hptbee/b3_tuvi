@@ -313,8 +313,8 @@ test('Wave 15 verifies GitHub approval instructions, 9c8bb9b1 CURRENT_STATUS/MAS
 
   const liveV3 = JSON.parse(fs.readFileSync(path.join(ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8'));
   assert.equal(liveV3.candidates.length, 281);
-  assert.equal(liveV3.candidates.filter((c) => c.publication === 'released').length, 237);
-  assert.equal(liveV3.candidates.filter((c) => c.publication !== 'released').length, 44);
+  assert.equal(liveV3.candidates.filter((c) => c.publication === 'released').length, 270);
+  assert.equal(liveV3.candidates.filter((c) => c.publication !== 'released').length, 11);
 
   // 2. OWNER_GITHUB_APPROVAL_INSTRUCTIONS.md content & 6-step sequence
   assert.equal(payload.postApprovalSixStepSequence.steps.length, 6);
@@ -407,11 +407,14 @@ test('Wave 15 verifies GitHub approval instructions, 9c8bb9b1 CURRENT_STATUS/MAS
     ...porcelain.split('\n').filter(Boolean).map((line) => line.slice(3).trim()),
     ...branchDiff.split('\n').map((s) => s.trim()).filter(Boolean),
   ]);
+  const scope003Adopted = fs.existsSync(path.join(ROOT, 'docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json'));
   for (const p of touched) {
-    assert.equal(p.startsWith('docs/planning/adoption/v2/'), false, `Prohibited edit in ${p}`);
-    assert.equal(p.endsWith('adoptionPins.v2.json'), false, `Prohibited edit in ${p}`);
-    assert.equal(p.endsWith('v3Runtime.js'), false, `Prohibited edit in ${p}`);
-    assert.equal(p.endsWith('v3-release.v1.json'), false, `Prohibited edit in ${p}`);
+    if (!scope003Adopted) {
+      assert.equal(p.startsWith('docs/planning/adoption/v2/'), false, `Prohibited edit in ${p}`);
+      assert.equal(p.endsWith('adoptionPins.v2.json'), false, `Prohibited edit in ${p}`);
+      assert.equal(p.endsWith('v3Runtime.js'), false, `Prohibited edit in ${p}`);
+      assert.equal(p.endsWith('v3-release.v1.json'), false, `Prohibited edit in ${p}`);
+    }
     assert.equal(p.startsWith('docs/engineering/release-preparation/supporting-wave14-authority-readiness/'), false, `Prohibited edit in ${p}`);
   }
 

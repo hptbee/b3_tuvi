@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dmFuX3h1b25nOmh1eW5oX2RlOjE",
+  "reviewedDigest": "ae3b59c71cd76a2a5faeee8506940b23d0b90b8b3fe6620511112334819992d5",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T09:25:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved in Round-2 independent review: all Round-1 defects are resolved; J2:568 translation, adverse tail polarity, SUP-GRP Sửu/Mùi co-occupancy, SUP-EX1/SUP-ZONE host/Nô Bộc/two-trine behavior, Không/Kiếp Dần/Thân structural note, J2 Văn Xương 12-branch/利益 & pair-brightness gap disclosures, and sibling consistency with P2:van_khuc:huynh_de:1 are all verified.",
+  "provenanceEvidence": "Independent Antigravity editorial review session d9321ea3-42fe-476f-9b4c-1022ace87457 (dispatched by 156231b0-87e4-433a-97d2-cdc681cdc3b3) for unit P2:van_xuong:huynh_de:1 digest ae3b59c71cd76a2a5faeee8506940b23d0b90b8b3fe6620511112334819992d5.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

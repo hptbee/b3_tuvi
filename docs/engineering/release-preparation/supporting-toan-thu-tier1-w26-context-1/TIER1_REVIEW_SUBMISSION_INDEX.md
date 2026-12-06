@@ -1,7 +1,7 @@
 # Tier-1 Supporting-Star Review Submission Index (33 Atomic Units / 24 Cells)
 
-> Status: **WITHHELD (`AI_NO_DECISION`)** — Awaiting genuine independent editorial review (`gemini-4-carbon-high`, `b3-release-policy/3`).
-> Zero fabricated approvals; split-cell cohorts enforced atomically via `SPLIT_SIBLING_NOT_RELEASED` (`v3Policy.js`).
+> Status: **RELEASED (`33/33` approved under `carbon-high-editorial` / `gemini-4-carbon-high`, `b3-release-policy/3`)** — `7` Round-1 + `17` Round-2 (`REVISIONS-34`) + `9` Round-3 (`REVISIONS-35`); live [`v3-release.v1.json`](../../../../backend/src/knowledge/v3Release/v3-release.v1.json) LF SHA-256 `ef5d375eab0352711b909735bff012ca9c45515ceabbdda77087d111d86473b2` (`270/281` V3 `RELEASED`, `67/68` supporting contextual units / `57/948` cells `RELEASED`).
+> Table `contentDigest` values below record the original base registrations (`V3-0`); post-revision effective digests sit in [`v3-release.v1.json`](../../../../backend/src/knowledge/v3Release/v3-release.v1.json) and [`ai-release-ledger.json`](../../../knowledge/releases/v3-interpretation-units/ai-release-ledger.json); split-cell cohorts were approved and released atomically.
 
 ## B1 — SUPBR (Brightness-Dependent Semantics) (17 units)
 

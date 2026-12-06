@@ -598,7 +598,7 @@ test('CLI supports --json, exits 2 on --require-active-authority under live AUTH
   assert.match(ioMock.getErr(), /FORGED_OR_INVALID_AUTHORITY_REJECTED/);
 });
 
-test('All Wave 5 release batches C-K (71 cohorts) pass preflight with 0 errors/conflicts, A-K (89 cohorts) detect the 18 Wave 7.6 released collisions, and A-M (99 cohorts) have 0 validation errors with exact overlap detection', () => {
+test('All Wave 5 release batches C-K (71 cohorts), A-K (89 cohorts), and A-M (99 cohorts) have 0 validation errors with exact Tier-1/Wave-7.6 overlap detection', () => {
   const batchesDir = path.join(ROOT, 'docs/engineering/release-preparation/supporting-wave5-batches');
   const allBatchDirs = fs.readdirSync(batchesDir).filter((d) => /^batch-[a-m]-/.test(d)).sort();
   assert.equal(allBatchDirs.length, 13);
@@ -612,8 +612,11 @@ test('All Wave 5 release batches C-K (71 cohorts) pass preflight with 0 errors/c
   });
   assert.equal(resCK.summary.candidateCount, 71);
   assert.deepEqual(resCK.errors, []);
-  assert.deepEqual(resCK.conflicts, []);
-  assert.equal(resCK.preflightValid, true);
+  assert.equal(resCK.validationOk, true);
+  assert.equal(resCK.hasConflicts, true);
+  assert.equal(resCK.preflightValid, false);
+  assert.equal(resCK.conflicts.length, 33);
+  assert.deepEqual([...new Set(resCK.conflicts.map((c) => c.code))].sort(), ['V3_RELEASED_CELL_OVERLAP', 'V3_RELEASE_UNIT_ID_COLLISION']);
   assert.equal(resCK.promotionAuthorized, false);
   assert.equal(resCK.promotionStatus, 'BLOCKED_AWAITING_OWNER_ADOPTION');
 
@@ -627,8 +630,8 @@ test('All Wave 5 release batches C-K (71 cohorts) pass preflight with 0 errors/c
   assert.equal(resAK.validationOk, true);
   assert.equal(resAK.hasConflicts, true);
   assert.equal(resAK.preflightValid, false);
-  assert.equal(resAK.conflicts.length, 18);
-  assert.deepEqual([...new Set(resAK.conflicts.map((c) => c.code))], ['V3_RELEASE_UNIT_ID_COLLISION']);
+  assert.equal(resAK.conflicts.length, 51);
+  assert.deepEqual([...new Set(resAK.conflicts.map((c) => c.code))].sort(), ['V3_RELEASED_CELL_OVERLAP', 'V3_RELEASE_UNIT_ID_COLLISION']);
 
   const resAM = preflightSupportingBatches({
     repoRoot: ROOT,
@@ -838,7 +841,12 @@ test('P2:van_khuc:phuc_duc:1 preserves nestedRegistrationBlockers in release-QA 
     inputs: [batchKPath],
     chartCache: cache,
   });
-  assert.equal(pfK.preflightValid, true, JSON.stringify(pfK.errors));
+  assert.equal(pfK.validationOk, true, JSON.stringify(pfK.errors));
+  assert.deepEqual(pfK.errors, []);
+  assert.equal(pfK.hasConflicts, true);
+  assert.equal(pfK.preflightValid, false);
+  assert.equal(pfK.conflicts.length, 2);
+  assert.deepEqual([...new Set(pfK.conflicts.map((c) => c.code))], ['V3_RELEASE_UNIT_ID_COLLISION']);
   const vk = pfK.candidates.find((c) => c.unitId === 'P2:van_khuc:phuc_duc:1');
   assert.deepEqual(vk.extraRegistrationBlockers, []);
   assert.deepEqual(vk.nestedRegistrationBlockers, [
@@ -849,7 +857,7 @@ test('P2:van_khuc:phuc_duc:1 preserves nestedRegistrationBlockers in release-QA 
   assert.equal(vk.authorityUnlocked, true);
   assert.equal(vk.releaseEligiblePostAuthority, false);
   assert.equal(pfK.promotionAuthorized, false);
-  assert.equal(pfK.promotionStatus, 'BLOCKED_EXTRA_UNRESOLVED_OPERANDS');
+  assert.equal(pfK.promotionStatus, 'BLOCKED_PREFLIGHT_ERRORS');
   const kBreakdown = summarizeAnti1ReviewPostAuthorityEligibility(pfK);
   const vkBreakdown = kBreakdown.candidates.find((c) => c.unitId === 'P2:van_khuc:phuc_duc:1');
   assert.deepEqual(vkBreakdown.nestedRegistrationBlockers, vk.nestedRegistrationBlockers);

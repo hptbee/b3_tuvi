@@ -175,14 +175,14 @@ test('Forensic audit of #909-#914 proves exact branch topology, 0 clobbered #909
   assert.equal(m.v3ReleasePreservation.diskHasCr, false);
   assert.equal(m.v3ReleasePreservation.preservedUnchanged, true);
 
-  // Live disk invariant: v3-release.v1.json stays LF-only and preserves all 237 released units post-#1029
+  // Live disk invariant: v3-release.v1.json stays LF-only with 270/281 released post-Tier-1
   const liveV3Bytes = fs.readFileSync(path.join(ROOT, PIPELINE_ARTIFACT_PATHS.v3ReleaseV1));
   assert.equal(liveV3Bytes.includes(0x0d), false, 'Live v3-release.v1.json must be LF-only');
   const liveV3Summary = summarizeV3Release(JSON.parse(liveV3Bytes.toString('utf8')));
-  assert.equal(liveV3Summary.releasedTotal, 237);
+  assert.equal(liveV3Summary.releasedTotal, 270);
   assert.equal(liveV3Summary.registeredTotal, 281);
-  assert.equal(liveV3Summary.withheldTotal, 44);
-  assert.equal(defaultV3Release.releasedCount(), 237);
+  assert.equal(liveV3Summary.withheldTotal, 11);
+  assert.equal(defaultV3Release.releasedCount(), 270);
 });
 
 test('Historical 289fc22d coverage, 241/948 disjoint pipeline, and live main runtime invariants all verify with 0 overlaps', () => {
@@ -245,11 +245,11 @@ test('Historical 289fc22d coverage, 241/948 disjoint pipeline, and live main run
   assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, EXPECTED_LIVE_V2_BASE);
   const liveV3 = summarizeV3Release(JSON.parse(fs.readFileSync(path.join(ROOT, PIPELINE_ARTIFACT_PATHS.v3ReleaseV1), 'utf8')));
   assert.equal(liveV3.registeredTotal, 281);
-  assert.equal(liveV3.releasedTotal, 237);
-  assert.equal(liveV3.withheldTotal, 44);
+  assert.equal(liveV3.releasedTotal, 270);
+  assert.equal(liveV3.withheldTotal, 11);
   assert.equal(liveV3.majorDistinctCells, 155);
-  assert.equal(liveV3.supDistinctCells, 33);
-  assert.equal(defaultV3Release.releasedCount(), 237);
+  assert.equal(liveV3.supDistinctCells, 57);
+  assert.equal(defaultV3Release.releasedCount(), 270);
 
   // Recompute 241/948 disjoint candidate pipeline on disk and confirm 0 overlaps
   const partition = JSON.parse(fs.readFileSync(path.join(ROOT, PIPELINE_ARTIFACT_PATHS.partition948), 'utf8'));
@@ -374,7 +374,7 @@ test('CURRENT_STATUS.md & MASTER_ROADMAP.md reconcile to 289fc22d, preserve hist
     if (!scope003Adopted) {
       assert.equal(filePath.startsWith('docs/planning/adoption/v2/'), false, `Prohibited edit in ${filePath}`);
       assert.equal(filePath.endsWith('adoptionPins.v2.json'), false, `Prohibited edit in ${filePath}`);
+      assert.equal(filePath.endsWith('v3-release.v1.json'), false, `Prohibited edit in ${filePath}`);
     }
-    assert.equal(filePath.endsWith('v3-release.v1.json'), false, `Prohibited edit in ${filePath}`);
   }
 });

@@ -120,6 +120,25 @@ function collectSeedInputs() {
     ]) {
         addInput(supSoloInput);
     }
+    // Positive ENGINE_CAST witness controls for Tier-1 W26 released supporting contextual units:
+    for (const rel of [
+        'docs/engineering/release-preparation/supporting-wave15-tier1-remediation/tier1-pure-j2-editorial-remediated.v2.json',
+        'docs/engineering/release-preparation/supporting-wave15-tier1-remediation/tier1-split-regime-candidates.v1.json',
+    ]) {
+        const doc = readJson(rel);
+        for (const cand of doc.candidates ?? []) {
+            for (const ctrl of Object.values(cand.witnesses?.engineCastControls ?? {})) {
+                if (ctrl?.expectedStatus !== 'MATCH' || !ctrl.input) continue;
+                addInput({
+                    day: ctrl.input.day,
+                    month: ctrl.input.month,
+                    year: ctrl.input.year,
+                    hour: ctrl.input.hour,
+                    gender: ctrl.input.gender === -1 || ctrl.input.gender === 'nu' ? -1 : 1,
+                });
+            }
+        }
+    }
     return [...unique.values()];
 }
 
@@ -276,12 +295,12 @@ test('createV3Interpreter.warm() is idempotent, lazy-free, and fails closed once
     }
 });
 
-test('full 237/237 released V3 units serve on real ENGINE_CAST charts (234 served + 3 contract-held not_evaluable; 0/11 WITHHELD served)', () => {
+test('full 270/270 released V3 units serve on real ENGINE_CAST charts (267 served + 3 contract-held not_evaluable; 0/11 WITHHELD served)', () => {
     assert.equal(defaultV3Release.warm(), true);
     assert.equal(defaultV3Release.warm(), true);
-    assert.equal(defaultV3Release.releasedCount(), 237);
-    assert.equal(releasedCandidates.length, 237);
-    assert.equal(withheldCandidates.length, 44);
+    assert.equal(defaultV3Release.releasedCount(), 270);
+    assert.equal(releasedCandidates.length, 270);
+    assert.equal(withheldCandidates.length, 11);
 
     const withheldUnitIds = new Set(withheldCandidates.map((c) => unitIdOf(c.candidateId)));
     const expectedHeldSet = new Set(EXPECTED_HELD_UNITS);
@@ -345,7 +364,7 @@ test('full 237/237 released V3 units serve on real ENGINE_CAST charts (234 serve
         .map((c) => unitIdOf(c.candidateId))
         .filter((id) => !servedUnits.has(id))
         .sort();
-    assert.equal(servedUnits.size, 234, `expected 234 served units; missing ${remainingOutsideHeld().join(', ')}`);
+    assert.equal(servedUnits.size, 267, `expected 267 served units; missing ${remainingOutsideHeld().join(', ')}`);
     assert.deepEqual(unservedReleased, [...EXPECTED_HELD_UNITS]);
 
     // Verify all 3 remaining released units honestly evaluate to not_evaluable on positive host charts

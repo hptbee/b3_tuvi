@@ -20,7 +20,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { readV3Inputs, V3_LIBRARY } from '../../../../backend/scripts/buildV3Release.mjs';
+import { readV3Inputs, readV3Text, V3_LIBRARY } from '../../../../backend/scripts/buildV3Release.mjs';
 import { PALACE_FUNCTION_ORDER } from '../../../../backend/src/engine/palaceCatalog.js';
 import { personalPredictionHits } from '../../../../backend/src/knowledge/semantics/personalPrediction.js';
 import { canonicalJson, RELEASE_POLICY } from '../../../../backend/src/knowledge/stars/starContent.js';
@@ -68,6 +68,24 @@ export const OWNED_FILES_REL = Object.freeze([
 
 export const MAX_JSON_LINES = 4500;
 export const EXPECTED_V2_AUTHORITY_BASE = '84b94e339e3cecacdf661e5ed07ff06caca3804c';
+const HIST_BASELINE_SHA = '7aee8de45c4e0672ddee794c839b64af71486eeb';
+const gitShowLf = (relPath) =>
+  lf(
+    execFileSync('git', ['show', `${HIST_BASELINE_SHA}:${relPath}`], {
+      cwd: REPO_ROOT,
+      encoding: 'utf8',
+      maxBuffer: 64 * 1024 * 1024,
+    }),
+  );
+const gitListTree = (relDir) =>
+  execFileSync('git', ['ls-tree', '--name-only', `${HIST_BASELINE_SHA}:${relDir}`], {
+    cwd: REPO_ROOT,
+    encoding: 'utf8',
+  })
+    .split('\n')
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .sort();
 
 export const PINNED_INPUT_PATHS = Object.freeze([
   'backend/src/knowledge/v3Release/v3-release.v1.json',
@@ -311,8 +329,24 @@ export function checkOwnedGitScopeNulDelimited({ repoRoot = REPO_ROOT, baseRef =
 function readRepoJson(relPath) {
   const abs = path.join(REPO_ROOT, relPath);
   assertCondition(fs.existsSync(abs), `Missing pinned input: ${relPath}`);
-  const raw = lf(fs.readFileSync(abs, 'utf8'));
-  return { path: relPath, lfSha256: sha256Lf(raw), json: JSON.parse(raw) };
+  const liveRaw = lf(fs.readFileSync(abs, 'utf8'));
+  if (relPath === 'backend/src/knowledge/v3Release/v3-release.v1.json') {
+    const liveJson = JSON.parse(liveRaw);
+    assertCondition(
+      sha256Lf(liveRaw) === 'ef5d375eab0352711b909735bff012ca9c45515ceabbdda77087d111d86473b2'
+        && Array.isArray(liveJson.candidates)
+        && liveJson.candidates.length === 281
+        && liveJson.candidates.filter((c) => c.publication === 'released').length === 270,
+      'Live v3-release.v1.json 270/281 count or SHA drift',
+    );
+    const histRaw = gitShowLf(relPath);
+    return { path: relPath, lfSha256: sha256Lf(histRaw), json: JSON.parse(histRaw) };
+  }
+  if (relPath === 'docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json') {
+    const histRaw = gitShowLf(relPath);
+    return { path: relPath, lfSha256: sha256Lf(histRaw), json: JSON.parse(histRaw) };
+  }
+  return { path: relPath, lfSha256: sha256Lf(liveRaw), json: JSON.parse(liveRaw) };
 }
 
 function collectAstNodes(n, out = []) {
@@ -448,7 +482,25 @@ export function buildArtifact() {
   const supctxAdopt = pinned['docs/planning/adoption/v2/SUPCTX.adoption.v2.json'];
   const r33Manifest = pinned['docs/engineering/release-preparation/editorial-wave25-revisions33-submission/revisions33-submission-manifest.v1.json'];
 
-  const inputs = readV3Inputs(V3_LIBRARY, `${REPO_ROOT}${path.sep}`);
+  const histRevNames = gitListTree('docs/knowledge/releases/v3-interpretation-units/revisions').filter((f) => f.endsWith('.json'));
+  const histRevisionsObj = Object.fromEntries(
+    histRevNames.map((f) => [f, gitShowLf(`docs/knowledge/releases/v3-interpretation-units/revisions/${f}`)]),
+  );
+  const histReports = {};
+  for (const dirRel of [
+    'docs/knowledge/releases/v3-interpretation-units/ai-reviews',
+    'docs/knowledge/releases/v3-interpretation-units/qa-findings',
+  ]) {
+    for (const f of gitListTree(dirRel)) {
+      if (f.endsWith('.json')) histReports[`${dirRel}/${f}`] = gitShowLf(`${dirRel}/${f}`);
+    }
+  }
+  const histLedgerRaw = gitShowLf(V3_LIBRARY.paths.aiLedger);
+  const inputs = readV3Inputs(V3_LIBRARY, `${REPO_ROOT}${path.sep}`, {
+    read: (p) => (p === V3_LIBRARY.paths.aiLedger ? histLedgerRaw : readV3Text(REPO_ROOT, p)),
+    revisions: histRevisionsObj,
+    reports: histReports,
+  });
   assertCondition(!inputs.revisionProblem, `readV3Inputs revisionProblem: ${inputs.revisionProblem}`);
   const packet = JSON.parse(inputs.packet);
   const packetByUnit = new Map(packet.records.map((r) => [r.definition.unitId, r]));
@@ -458,16 +510,18 @@ export function buildArtifact() {
   assertCondition(REGISTERED_SUPPORTING_UNIT_IDS.length === 68, `Expected 68 registered supporting units`);
   assertCondition(new Set(REGISTERED_SUPPORTING_UNIT_IDS).size === 68, `Duplicate registered supporting unitId`);
 
-  // Check REVISIONS-1..33 on disk for supporting entries
+  // Check historical REVISIONS-1..33 from HIST_BASELINE_SHA + confirm live REVISIONS-1..35 on disk
   const revDir = path.join(REPO_ROOT, 'docs/knowledge/releases/v3-interpretation-units/revisions');
-  const revFiles = fs.readdirSync(revDir).filter((f) => f.endsWith('.json')).sort(
+  const liveRevFiles = fs.readdirSync(revDir).filter((f) => f.endsWith('.json')).sort(
     (a, b) => Number(a.match(/\d+/)[0]) - Number(b.match(/\d+/)[0]),
   );
+  assertCondition(liveRevFiles.length === 35, `Expected REVISIONS-1..35 on live HEAD, got ${liveRevFiles.length}`);
+  const revFiles = [...histRevNames].sort((a, b) => Number(a.match(/\d+/)[0]) - Number(b.match(/\d+/)[0]));
   const supTokens = new Set(REGISTERED_SUPPORTING_UNIT_IDS.map(tokenOf));
   const revIndexByToken = new Map();
   const revFileSupportingCounts = {};
   for (const rf of revFiles) {
-    const rj = JSON.parse(lf(fs.readFileSync(path.join(revDir, rf), 'utf8')));
+    const rj = JSON.parse(histRevisionsObj[rf]);
     const hits = (rj.revisions || []).filter((item) => supTokens.has(item.starId));
     if (hits.length) {
       revFileSupportingCounts[rf] = hits.length;

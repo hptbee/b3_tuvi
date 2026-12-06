@@ -1,0 +1,65 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6ZGFfbGE6cGh1Y19kdWM6NA",
+  "reviewedDigest": "830c649ebe169582b292e581eb717e52522799f9c090a9a2ce276afc3501bb67",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T14:24:42Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Round-2 source_fidelity defect resolved: 'tại bản cung' was removed from paragraphs[0], keeping the classical paraphrase strictly grounded in J2:812 ('加吉星晚年有福') while placing adopted zone conventions in conditionVi/exclusionVi/cautionVi.",
+          "locator": "publicContent.paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Round-2 HIGH palace-geometry error resolved: exclusionVi now accurately names Tài Bạch as the opposite palace and Thiên Di / Phu Thê as the two trine palaces of Phúc Đức, matching supset_ji and SUP-ZONE semantics.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Round-2 vietnamese_accuracy defects resolved: internal code 'D-3' and English calque 'các mục luận giải anh em riêng' are removed and replaced with natural Vietnamese phrasing.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved in Round-3 independent editorial review. All three Round-2 blocking issues are resolved: Phúc Đức trine geometry is corrected to Thiên Di and Phu Thê (with Tài Bạch opposite), paragraphs[0] no longer attributes 'tại bản cung' to J2:812, and internal code 'D-3' plus the 'anh em riêng' calque are eliminated. SUP-JI 7-star/5-star/Tứ Hóa boundaries, Thiên Mã co-activation with độc thủ, late-life favourable polarity, and UNRESOLVED provenance/rights are all accurate.",
+  "provenanceEvidence": "Independent read-only subagent session 44eb9065-77a6-4f10-8b58-9f95cad6d5e8 invoked by parent 156231b0-87e4-433a-97d2-cdc681cdc3b3 reviewing bundle .b3/ai-review/v3/v3u-UDI6ZGFfbGE6cGh1Y19kdWM6NA.json (unit P2:da_la:phuc_duc:4, digest 830c649ebe169582b292e581eb717e52522799f9c090a9a2ce276afc3501bb67).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

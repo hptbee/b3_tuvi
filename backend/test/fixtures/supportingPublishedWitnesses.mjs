@@ -1,4 +1,7 @@
+import { readFileSync } from 'node:fs';
+
 const birth = (day, month, year, hour, gender) => ({ day, month, year, hour, gender });
+const readJson = (rel) => JSON.parse(readFileSync(new URL('../../../' + rel, import.meta.url), 'utf8'));
 
 // Literal witnesses for the pre-Wave-9 releases, from the committed chart
 // acceptance cases. Wave 9 supplies its own numeric canonical controls below.
@@ -29,6 +32,16 @@ export function supportingPublishedWitnesses(artifact, wave9) {
         if (released.has('v3u-' + Buffer.from(row.unitId).toString('base64url'))) {
             map.set(row.unitId, row.canonicalWitnesses.positive_MATCH.input);
         }
+    }
+    const w15 = readJson('docs/engineering/release-preparation/supporting-wave15-tier1-remediation/tier1-pure-j2-editorial-remediated.v2.json');
+    const split = readJson('docs/engineering/release-preparation/supporting-wave15-tier1-remediation/tier1-split-regime-candidates.v1.json');
+    const splitParents = new Set(split.bundledCellsResolutionTable.map(c => c.replacesBundledUnitId));
+    for (const c of [...w15.candidates.filter(x => !splitParents.has(x.unitId)), ...split.candidates]) {
+        if (!released.has('v3u-' + Buffer.from(c.unitId).toString('base64url'))) continue;
+        const ctrl = Object.values(c.witnesses?.engineCastControls ?? {}).find(x => x.expectedStatus === 'MATCH');
+        if (!ctrl) continue;
+        const { day, month, year, hour, gender } = ctrl.input;
+        map.set(c.unitId, { day, month, year, hour, gender: gender === -1 || gender === 'nu' ? -1 : 1 });
     }
     return map;
 }

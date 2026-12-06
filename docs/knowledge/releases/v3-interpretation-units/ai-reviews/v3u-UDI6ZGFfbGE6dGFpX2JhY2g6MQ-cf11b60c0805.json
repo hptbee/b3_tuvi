@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6ZGFfbGE6dGFpX2JhY2g6MQ",
+  "reviewedDigest": "cf11b60c0805aa2c9dfde222a4633a447853743ad4f31e0e649de8b119b6370c",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T14:25:03Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Round-2 calque defect ('mục luận giải anh em riêng') is resolved; exclusionVi now reads 'mục luận giải tách riêng về vế gia Địa Không, Địa Kiếp xử lý trường hợp này' in natural Vietnamese.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved in Round-3 independent editorial review. Faithful to J2:658 ('陀羅鬧中生財') with transparent parenthetical explanation of its contrast-derived nhập miếu regime (Thìn, Tuất, Sửu, Mùi) against hãm cung (Dần, Thân, Tị, Hợi) and unreachable branches (Tí, Ngọ, Mão, Dậu), accurate Địa Không/Địa Kiếp tail exclusion at Tài Bạch with Phúc Đức opposite UNRESOLVED and Mệnh/Quan Lộc trine non-exclusion plus wider-zone disclosure, and idiomatic Vietnamese phrasing.",
+  "provenanceEvidence": "Independent read-only subagent session 44eb9065-77a6-4f10-8b58-9f95cad6d5e8 invoked by parent 156231b0-87e4-433a-97d2-cdc681cdc3b3 reviewing bundle .b3/ai-review/v3/v3u-UDI6ZGFfbGE6dGFpX2JhY2g6MQ.json (unit P2:da_la:tai_bach:1, digest cf11b60c0805aa2c9dfde222a4633a447853743ad4f31e0e649de8b119b6370c).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

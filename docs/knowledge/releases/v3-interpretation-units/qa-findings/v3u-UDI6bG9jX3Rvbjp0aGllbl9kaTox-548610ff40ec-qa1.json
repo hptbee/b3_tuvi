@@ -1,0 +1,39 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:loc_ton:thien_di:1",
+  "starId": "v3u-UDI6bG9jX3Rvbjp0aGllbl9kaTox",
+  "reviewedDigest": "548610ff40ec2433a4f5b477e6020ffd9e5879d98097352db54e98328008b0ba",
+  "bundleSha256": "0758198c1f995c93b03b76050c8195d44a6cbac622202906bd44ffa7b4922abd",
+  "allegedDefect": "Alleged: supporting-star P2 unit P2:loc_ton:thien_di:1 (digest 548610ff40ec2433a4f5b477e6020ffd9e5879d98097352db54e98328008b0ba, served under MDC-SUPCTX/1#SUP-EX1 and #SUP-ZONE) misstates definition.condition and definition.exclusion in publicContent.conditionVi, exclusionVi, and cautionVi by folding six-malefic absence across bản cung and tam phương tứ chính into conditionVi and omitting explicit base-exclusion and SUP-EX1/SUP-ZONE convention disclosures.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.conditionVi folds the negation of definition.exclusion into conditionVi as if six-malefic absence at bản cung and across tam phương tứ chính were a condition-side requirement (DOES_NOT_APPLY), contradicting definition.condition (which encodes only star_present('thien_di', 'loc_ton')) and definition.exclusion (which yields EXCLUDED when any of the six malefics is at thien_di and UNRESOLVED via SUP_ZONE_HOI_OUTSIDE_HOST when present only outside host in tam_phuong_tu_chinh), while using the geometrically redundant phrase 'tại bản cung hoặc trong tam phương tứ chính'.",
+      "evidence": "Verbatim publicContent.conditionVi: 'Lộc Tồn tọa thủ ngay tại cung Thiên Di và không có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hay Địa Kiếp tại bản cung hoặc trong tam phương tứ chính của cung Thiên Di.' definition.condition is solely { kind: 'star_present', palace: 'thien_di', star: 'loc_ton' }; definition.exclusion.items[0] encodes host star_present exclusion and definition.exclusion.items[1] encodes tam_phuong_tu_chinh + unresolved('SUP_ZONE_HOI_OUTSIDE_HOST').",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    },
+    {
+      "defect": "publicContent.exclusionVi and publicContent.cautionVi omit stating that co-presence of any of the six malefics at Thiên Di excludes the favourable base reading (EXCLUDED -> no_applicable on HTTP, with no separate standalone adverse unit registered for loc_ton:thien_di) and omit disclosing the adopted MDC-SUPCTX/1#SUP-EX1 and #SUP-ZONE conventions and open alternatives (entry-level tail exclusion vs keeping the adverse tail separate without excluding the base; unnamed-zone 'hội' agreement across host-only vs full tam phương tứ chính readings).",
+      "evidence": "Verbatim publicContent.exclusionVi: 'Khi cung Thiên Di có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì xét theo vế bất lợi (giao thiệp với người nhiều điều bất mãn, không vừa ý); khi một hoặc nhiều trong sáu sát tinh này xuất hiện ở cung đối diện hoặc các cung tam hợp (ngoài bản cung) trong tam phương tứ chính của cung Thiên Di thì giữ trạng thái chưa xác định.' Verbatim publicContent.cautionVi: 'Câu nguồn nêu cả vế thuận về y lộc khi ra ngoài và vế bất lợi khi hội sáu sát tinh; đây là lời sách cổ theo Tử Vi Đẩu Số Toàn Thư quyển 2 để tham khảo truyền thống, không phải lời đoán chắc chắn về tài lộc hay quan hệ giao tế của một người cụ thể.'",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    },
+    {
+      "defect": "publicContent.exclusionVi glosses J2:706 與人多不足意 as 'nhiều điều bất mãn, không vừa ý', adding 'bất mãn' beyond 不足意 ('không vừa ý' in paragraphs[1] and detailVi).",
+      "evidence": "J2:706 original: '祿存出外衣祿遂心，會羊陀火鈴空劫與人多不足意。' paragraphs[1] and sourceExplanationVi render 'nhiều điều không vừa ý', whereas exclusionVi adds 'bất mãn, không vừa ý'.",
+      "severity": "LOW",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction revision updating editorial.conditionVi, editorial.exclusionVi, and editorial.cautionVi (keeping paragraphs, detailVi, relationNoticeVi, attributionVi, and sourceDisclosureVi unchanged): conditionVi = \"Lộc Tồn tọa thủ ngay tại cung Thiên Di.\"; exclusionVi = \"Khi cung Thiên Di có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì vế nền thuận lợi (ra ngoài cơm áo, bổng lộc được như ý) bị loại trừ theo quy ước loại trừ vế đuôi đã thông qua của dự án; vế bất lợi trong câu nguồn (giao thiệp với người ngoài nhiều điều không vừa ý) được nêu kèm nguyên ý và hiện chưa có mục luận tự động riêng. Khi một hoặc nhiều trong sáu sát tinh này chỉ xuất hiện ở cung đối diện hoặc hai cung tam hợp của cung Thiên Di mà không có tại bản cung thì kết quả giữ trạng thái chưa xác định.\"; cautionVi = \"Theo quy ước đã thông qua của dự án cho câu sao phụ đơn lẻ trong quyển 2, vế đuôi bất lợi hội sáu sát tinh loại trừ vế nền khi sát tinh có mặt ngay tại bản cung (vẫn còn cách đọc giữ vế đuôi tách riêng, không tự động loại trừ vế nền); vì chữ “hội” trong câu nguồn không ghi rõ vùng nên trường hợp sát tinh chỉ nằm ở cung đối diện hoặc hai cung tam hợp (ngoài bản cung) được giữ trạng thái chưa xác định giữa cách hiểu chỉ xét bản cung và cách hiểu tính rộng cả tam phương tứ chính. Đây là lời sách cổ theo Tử Vi Đẩu Số Toàn Thư quyển 2 để tham khảo truyền thống, không phải lời đoán chắc chắn về tài lộc hay quan hệ giao tế của một người cụ thể.\"",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "9a796fc8-ffe4-4e71-8756-7e8cec28974c"
+  },
+  "reviewedAt": "2026-12-05T09:03:00Z"
+}

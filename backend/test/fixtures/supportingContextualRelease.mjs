@@ -15,7 +15,15 @@ export const SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS = Object.freeze(['P2:giai_t
     'P2:da_la:quan_loc:1', 'P2:huu_bat:huynh_de:1', 'P2:huu_bat:phu_mau:1', 'P2:huu_bat:phuc_duc:1', 'P2:huu_bat:tat_ach:1',
     'P2:huu_bat:thien_di:1', 'P2:huu_bat:tu_tuc:1', 'P2:loc_ton:dien_trach:2', 'P2:loc_ton:phu_mau:1', 'P2:loc_ton:phuc_duc:1',
     'P2:loc_ton:thien_di:1', 'P2:ta_phu:dien_trach:1', 'P2:ta_phu:huynh_de:1', 'P2:ta_phu:phu_mau:1', 'P2:ta_phu:tat_ach:1',
-    'P2:ta_phu:thien_di:1', 'P2:van_khuc:thien_di:1', 'P2:van_xuong:tat_ach:1', 'P2:van_xuong:thien_di:1']);
+    'P2:ta_phu:thien_di:1', 'P2:van_khuc:thien_di:1', 'P2:van_xuong:tat_ach:1', 'P2:van_xuong:thien_di:1',
+    'P2:da_la:menh:1', 'P2:kinh_duong:dien_trach:1', 'P2:kinh_duong:no_boc:1', 'P2:kinh_duong:quan_loc:1', 'P2:kinh_duong:tai_bach:1',
+    'P2:van_khuc:phu_mau:1', 'P2:da_la:dien_trach:1', 'P2:hoa_tinh:dien_trach:1', 'P2:hoa_tinh:phu_mau:1', 'P2:hoa_tinh:thien_di:1',
+    'P2:kinh_duong:tat_ach:1', 'P2:linh_tinh:phuc_duc:1', 'P2:loc_ton:quan_loc:1', 'P2:loc_ton:tat_ach:1', 'P2:da_la:no_boc:1',
+    'P2:da_la:thien_di:1', 'P2:loc_ton:tu_tuc:1', 'P2:van_xuong:dien_trach:1', 'P2:van_khuc:huynh_de:1', 'P2:van_xuong:huynh_de:1',
+    'P2:da_la:phuc_duc:1', 'P2:da_la:phuc_duc:2', 'P2:da_la:phuc_duc:3', 'P2:da_la:phuc_duc:4',
+    'P2:kinh_duong:thien_di:1', 'P2:kinh_duong:thien_di:2', 'P2:kinh_duong:thien_di:3',
+    'P2:van_khuc:no_boc:1', 'P2:van_khuc:no_boc:2', 'P2:van_khuc:no_boc:3',
+    'P2:da_la:tai_bach:1', 'P2:da_la:tai_bach:2', 'P2:da_la:tai_bach:3']);
 // Registered WITHHELD with no decision on file. None at the committed state: registration is not review or release.
 export const SUPPORTING_CONTEXTUAL_WITHHELD_UNIT_IDS = Object.freeze([]);
 // Registered WITHHELD on a recorded AI rejection of the current digest (AI_REJECTED). None at the committed state after Wave A approval of Đà La × Tật Ách :1.

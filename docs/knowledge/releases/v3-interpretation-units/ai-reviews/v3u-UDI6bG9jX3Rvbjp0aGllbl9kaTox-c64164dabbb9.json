@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bG9jX3Rvbjp0aGllbl9kaTox",
+  "reviewedDigest": "c64164dabbb90f54cbb7a7fb7a2c048ca817b1741b66a250040c8d35959363c8",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T09:25:10Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Cấu trúc 'khi hội ... thì khi giao thiệp ...' lặp nhẹ từ 'khi' nhưng vẫn rõ nghĩa, tự nhiên và sát nguyên văn '與人多不足意'.",
+          "locator": "publicContent.paragraphs[1]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved in Round-2 independent review: V3-QA-102 is fully resolved. conditionVi matches definition.condition (star_present loc_ton at thien_di), exclusionVi and cautionVi accurately reflect MDC-SUPCTX/1#SUP-EX1 (host-palace malefic exclusion) and #SUP-ZONE (opposite/trine malefic UNRESOLVED for verb 會), classical translation of 衣祿遂心 and 與人多不足意 is faithful without 'bất mãn', and provenance/rights remain UNRESOLVED.",
+  "provenanceEvidence": "Independent read-only editorial review in Antigravity subagent session 3f1862d1-6467-44df-99bd-101693f9d581 (caller 156231b0-87e4-433a-97d2-cdc681cdc3b3, requested 2026-12-05T09:22:25Z) for unit P2:loc_ton:thien_di:1 (v3u-UDI6bG9jX3Rvbjp0aGllbl9kaTox) at digest c64164dabbb90f54cbb7a7fb7a2c048ca817b1741b66a250040c8d35959363c8.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
