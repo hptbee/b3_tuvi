@@ -1,0 +1,27 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:cu_mon:thien_di:1",
+  "starId": "v3u-UDI6Y3VfbW9uOnRoaWVuX2RpOjE",
+  "reviewedDigest": "111fd141f7af72788aebd4e1315244534cac009e47c4b6e27e30426aba6fbe7a",
+  "bundleSha256": "74230edb682aa07a52623c4463ef74cdb1374bf3e1287ac7ef3c5c98bb5fc199",
+  "allegedDefect": "Alleged BOTH_OPPOSITE_AND_TRINE: P2:cu_mon:thien_di:1 (digest 111fd141f7af72788aebd4e1315244534cac009e47c4b6e27e30426aba6fbe7a) omits required trine (±4) and opposite-palace (+6) AST evaluation disclosure in publicContent.exclusionVi.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.exclusionVi does not accurately disclose how definition.exclusion evaluates adverse stars across tam hợp (±4) and xung chiếu (+6) relative to the function palace (BOTH_OPPOSITE_AND_TRINE): BOTH_OPPOSITE_AND_TRINE: active AST checks thien_di only (6 malefics & Lộc Tồn unresolved branches); exclusionVi omits AST behavior for both +6 and ±4.",
+      "evidence": "Inspected definition.condition, definition.exclusion (zero opposite or tam_phuong_tu_chinh AST operators), and publicContent.exclusionVi in COHORT_A4/qa/v3u-UDI6Y3VfbW9uOnRoaWVuX2RpOjE.json.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply the prepared text-only post_release_correction revision updating editorial.exclusionVi with AST-accurate tam hợp (±4) and xung chiếu (+6) non-evaluation disclosures.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "68757609-f84e-4b23-b8c5-0e8f341c5d2d"
+  },
+  "reviewedAt": "2026-12-06T03:27:30Z"
+}

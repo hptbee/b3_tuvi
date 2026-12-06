@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fZG9uZzpwaHVjX2R1Yzox",
+  "reviewedDigest": "8625eb6a30070026258da564ae5c21a4874697f64bd551705237d05e1fc04ca9",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T03:50:37Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The xung chieu (opposite-palace) disclosure in publicContent.exclusionVi scopes the B3-ADJ-v1-016 convention note to case (2), omitting the Van Xuong co-presence sub-branch in case (3) even though lineage.unit.nodes marks $.items[3].items[1] with withinConventions [CO-1, B3-ADJ-v1-016]. Non-blocking because active AST checks phuc_duc only and exclusionVi makes no false claim about case (3).",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved on all 7 dimensions of b3-ai-editorial-rubric/1 (1 non-blocking LOW completeness note). Round-2 REVISIONS-41.json resolves the Round-1 conditional_applicability defect in publicContent.exclusionVi: the tam hop parenthetical now accurately reflects standalone Kinh Duong and Da La brightness leaves alongside co-star branches, restricting Dia Khong and Dia Kiep to supporting-star co-presence at ban cung.",
+  "provenanceEvidence": "Independent subagent editorial review conversation://ddf3963b-93ad-4921-9a03-791ae43c90af",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

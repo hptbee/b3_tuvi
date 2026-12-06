@@ -1,0 +1,27 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thien_dong:dien_trach:1",
+  "starId": "v3u-UDI6dGhpZW5fZG9uZzpkaWVuX3RyYWNoOjE",
+  "reviewedDigest": "4eb4ea9231f8e34f4e40439f736b20fd6c61aab37afeccf11fa0f34bcf4db4e5",
+  "bundleSha256": "c0254ad7ef6b49fce97befadf634efc3e1471caa1aa9c92b13c8dfe5cd52154c",
+  "allegedDefect": "Alleged TRINE_ONLY: P2:thien_dong:dien_trach:1 (digest 4eb4ea9231f8e34f4e40439f736b20fd6c61aab37afeccf11fa0f34bcf4db4e5) omits required trine (±4) AST evaluation disclosure in publicContent.exclusionVi.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.exclusionVi does not accurately disclose how definition.exclusion evaluates adverse stars across tam hợp (±4) and xung chiếu (+6) relative to the function palace (TRINE_ONLY): Omits trine (±4) non-evaluation disclosure and falsely claims opposite-only (+6) suppression; active AST checks dien_trach only (5 malefics + Hóa Kỵ direct; Địa Kiếp unresolved/co-star).",
+      "evidence": "Inspected definition.condition, definition.exclusion (zero opposite or tam_phuong_tu_chinh AST operators), and publicContent.exclusionVi in COHORT_A3/qa/v3u-UDI6dGhpZW5fZG9uZzpkaWVuX3RyYWNoOjE.json.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply post_release_correction updating editorial.exclusionVi with accurate tam hợp (±4) and xung chiếu (+6) disclosures including corrected parenthetical AST operator scope.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "b0fbf936-6b84-4c95-a52a-ad00fa1fbf7b"
+  },
+  "reviewedAt": "2026-12-06T03:27:30Z"
+}

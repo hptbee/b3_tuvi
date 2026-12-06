@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6cGhhX3F1YW46cGh1Y19kdWM6MQ",
+  "reviewedDigest": "201b5e8eadba54052850ebaa6506e8d294f0bc7b073b7dd19d7049474ff19557",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T03:41:10Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved: J2-805 co-host clause 廉貞同辛勤 at Mão/Dậu preserves unfavourable polarity, matches AST six-malefic and subsumed CO-1 exclusions with accurate opposite/tam hợp disclosures, separates J2-797 peer reading, and passes all 7 rubric dimensions.",
+  "provenanceEvidence": "Independent subagent editorial review conversation://58872ba6-7fd3-41d5-a0af-44a3d06b90d1",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -107,7 +107,7 @@ const byStar=new Map(packet.records.map(r=>[r.starId,r]));
 const candidates=artifact.candidates.map(c=>{const r=byStar.get(c.candidateId);assert.ok(r,c.candidateId);return r;});
 const baseline=JSON.parse(fs.readFileSync(BASELINE_PATH,'utf8'));
 // Lower this when entries are removed; never raise it.
-const BASELINE_CEILING=75;
+const BASELINE_CEILING=1;
 
 test('committed baseline is a sorted, duplicate-free list of in-scope non-decision P2 candidates',()=>{
  assert.equal(baseline.schema,'b3.v3-trine-disclosure-baseline/1');

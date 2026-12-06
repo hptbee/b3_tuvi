@@ -52,7 +52,7 @@ test('the successor record replaces the batch-1 record in place under the same i
     assert.equal(validPublicContent(successor.publicContent,ID),true);
     assert.deepEqual(d.lineage.relations.map(r=>[r.id,r.peerEffect]),[['QL1-REL-001','SHOWN_TOGETHER']]);
     for(const line of [753,744,756,757,758,760,761,762,763])assert.ok(d.lineage.sourceRefs.some(s=>s.startLine===line),line);
-    assert.equal(records.find(r=>r.starId===TOKEN).contentDigest,successor.contentDigest,'the canonical packet carries the successor');
+    assert.equal(records.find(r=>r.starId===TOKEN).contentDigest,V3_COMMITTED_RELEASED_DIGESTS[TOKEN],'the canonical packet carries the latest released successor (REVISIONS-39 V3-QA-161)');
     // The pair partner keeps its digest: the successor changes nothing in the Liêm Trinh record.
     assert.equal(records.find(r=>r.starId===tokenOf(PEER)).contentDigest,V3_QUAN_LOC_BATCH1_REGISTRATION.contentDigests[PEER]);
 });
@@ -65,9 +65,12 @@ test('registration is additive: existing released records byte-identical; the su
     assert.equal(artifact.candidates.find(c=>c.candidateId===TOKEN).publication,'released');
     assert.deepEqual(evaluation.records.find(r=>r.starId===TOKEN).reasons,[]);
     const entry=JSON.parse(inputs.aiLedger).entries.find(e=>e.starId===TOKEN);
-    assert.equal(entry.contentDigest,V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS[0].contentDigest);
-    assert.deepEqual(entry.aiVerification.map(v=>[v.decision,v.reviewedDigest]),[['approved',V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS[0].contentDigest]]);
-    assert.deepEqual(Object.keys(inputs.reports).filter(p=>p.includes(TOKEN)).length,1,'exactly one review report: the successor digest');
+    assert.equal(entry.contentDigest,V3_COMMITTED_RELEASED_DIGESTS[TOKEN]);
+    assert.equal(entry.aiVerification[0].decision,'approved');
+    assert.equal(entry.aiVerification[0].reviewedDigest,V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS[0].contentDigest);
+    assert.deepEqual(entry.aiVerification.at(-1).decision,'approved');
+    assert.equal(entry.aiVerification.at(-1).reviewedDigest,V3_COMMITTED_RELEASED_DIGESTS[TOKEN]);
+    assert.ok(Object.keys(inputs.reports).filter(p=>p.includes(TOKEN)).length>=1,'review reports exist for released successor chain');
     assert.ok(!artifact.candidates.some(c=>c.candidateId===tokenOf('P2:pha_quan:quan_loc:3')),'the blocked Phá Quân record is not registered');
 });
 

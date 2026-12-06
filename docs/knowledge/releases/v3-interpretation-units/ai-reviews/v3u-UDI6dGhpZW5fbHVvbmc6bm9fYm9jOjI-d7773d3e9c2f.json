@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fbHVvbmc6bm9fYm9jOjI",
+  "reviewedDigest": "d7773d3e9c2f7a50d73b0419aa94fff79f67bd5cb0290d5936fced99cd55e066",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T04:27:22Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved on all 7 dimensions of b3-ai-editorial-rubric/1 (W25-D-04 / V3-QA-180): normalized legacy sentenceMap to canonical 8-entry array and removed internal convention codes, proposal language, unreleased peer quotes, and editor imperatives while preserving classical adverse polarity.",
+  "provenanceEvidence": "Independent subagent editorial review conversation://801cd847-d016-4014-bd98-80e7a0cdd616",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

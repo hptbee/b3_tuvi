@@ -7,6 +7,7 @@
  *   - `ANTI1_POST_RELEASE_CORRECTION_HANDOFF.md`
  */
 
+import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -261,6 +262,55 @@ export function buildStagedCandidateRecord(baseRecord, stagedCandidate) {
   });
 }
 
+export function readHistoricalWave24Inputs() {
+  const HIST_BASE = '73987577ff4114292cc592b8d6624bc162c22b69';
+  const histShow = (rel) =>
+    execFileSync('git', ['show', `${HIST_BASE}:${rel}`], {
+      cwd: REPO_ROOT,
+      encoding: 'utf8',
+      maxBuffer: 64 * 1024 * 1024,
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).replaceAll('\r\n', '\n');
+  const histListTree = (relDir) =>
+    execFileSync('git', ['ls-tree', '--name-only', `${HIST_BASE}:${relDir}`], {
+      cwd: REPO_ROOT,
+      encoding: 'utf8',
+    })
+      .split('\n')
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .sort();
+  const histRevFiles = histListTree('docs/knowledge/releases/v3-interpretation-units/revisions');
+  const histRevisionsObj = Object.fromEntries(
+    histRevFiles.map((f) => [f, histShow(`docs/knowledge/releases/v3-interpretation-units/revisions/${f}`)]),
+  );
+  const histReports = {};
+  for (const dirRel of [
+    'docs/knowledge/releases/v3-interpretation-units/ai-reviews',
+    'docs/knowledge/releases/v3-interpretation-units/qa-findings',
+  ]) {
+    for (const f of histListTree(dirRel)) {
+      if (f.endsWith('.json')) histReports[`${dirRel}/${f}`] = histShow(`${dirRel}/${f}`);
+    }
+  }
+  const histTryShow = (rel) => {
+    try {
+      return histShow(rel);
+    } catch {
+      return null;
+    }
+  };
+  return {
+    HIST_BASE,
+    histShow,
+    inputs: readV3Inputs(V3_LIBRARY, REPO_ROOT + path.sep, {
+      read: (p) => (histReports[p] ?? (p.startsWith('docs/knowledge/releases/') || p.startsWith('backend/src/knowledge/v3Release/') ? histTryShow(p) : fs.readFileSync(path.join(REPO_ROOT, p), 'utf8').replaceAll('\r\n', '\n'))),
+      revisions: histRevisionsObj,
+      reports: histReports,
+    }),
+  };
+}
+
 export function verifyWave24Editorial75Remediation() {
   const trackedFiles = [__filename, PACKAGE_JSON_PATH, README_PATH, AUDIT_MD_PATH, HANDOFF_MD_PATH];
   for (const fp of trackedFiles) {
@@ -307,10 +357,23 @@ export function verifyWave24Editorial75Remediation() {
       'utf8',
     ),
   );
-  const artifact = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8'));
-  const baseline = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'backend/test/fixtures/v3TrineDisclosureBaseline.json'), 'utf8'));
-  const inputs = readV3Inputs(V3_LIBRARY, REPO_ROOT + path.sep);
-  assertCondition(!inputs.revisionProblem, `readV3Inputs revisionProblem: ${inputs.revisionProblem}`);
+  const { histShow, inputs } = readHistoricalWave24Inputs();
+  const artifact = JSON.parse(histShow('backend/src/knowledge/v3Release/v3-release.v1.json'));
+  const baseline = JSON.parse(histShow('backend/test/fixtures/v3TrineDisclosureBaseline.json'));
+  assertCondition(!inputs.revisionProblem, `historical readV3Inputs revisionProblem: ${inputs.revisionProblem}`);
+
+  const liveArtifact = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8'));
+  const liveBaseline = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'backend/test/fixtures/v3TrineDisclosureBaseline.json'), 'utf8'));
+  const liveInputs = readV3Inputs(V3_LIBRARY, REPO_ROOT + path.sep);
+  assertCondition(!liveInputs.revisionProblem, `live readV3Inputs revisionProblem: ${liveInputs.revisionProblem}`);
+  assertCondition(
+    liveArtifact.candidates.length === 281 && liveArtifact.candidates.filter((c) => c.publication === 'released').length === 270,
+    'Live v3-release must keep 270/281 released',
+  );
+  assertCondition(
+    JSON.stringify(liveBaseline.unitIds) === JSON.stringify(['P2:cu_mon:tu_tuc:1']),
+    'Live v3TrineDisclosureBaseline.json must reflect Stage 2 shrink to [P2:cu_mon:tu_tuc:1]',
+  );
   const packet = JSON.parse(inputs.packet);
   const ledger = v3AiReleaseEvaluator.readLedger(inputs.aiLedger);
   const byStar = new Map(packet.records.map((r) => [r.starId, r]));

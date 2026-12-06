@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6Y3VfbW9uOnRhdF9hY2g6MQ",
+  "reviewedDigest": "db978285f9bbba7f1a669f05e23b8b31f48bf39602f75ffe1faeb0e5cda95699",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T03:41:10Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved under b3-ai-editorial-rubric/1. Faithfully preserves unfavourable reading J2-674 (巨門少年膿血之厄) without medical claims or softening; accurately reflects solo condition plus unresolved Thiên Cơ co-host, natal Hóa Kỵ / Đà La minority reading disclosure, external Tứ Hóa table attribution and Can Canh note, in-palace-only unresolved malefic/supporting-star checks, and tam hợp non-evaluation disclosure.",
+  "provenanceEvidence": "Independent subagent editorial review conversation://324964f9-030c-4d82-aca7-e9b062027a65",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thien_tuong:no_boc:1",
+  "starId": "v3u-UDI6dGhpZW5fdHVvbmc6bm9fYm9jOjE",
+  "reviewedDigest": "0e45b323bad1cccbfdf9bc17f8ec2ff07f764dee570bcee5fe2fd06f3656fff3",
+  "bundleSha256": "9137dcf766a767a1557f82ba472c4f857563d10a0058f9599886010ea705fa76",
+  "allegedDefect": "Alleged TRINE_ONLY: P2:thien_tuong:no_boc:1 (digest 0e45b323bad1cccbfdf9bc17f8ec2ff07f764dee570bcee5fe2fd06f3656fff3) omits required trine (±4) AST evaluation disclosure in publicContent.exclusionVi.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.exclusionVi does not accurately disclose how definition.exclusion evaluates adverse stars across tam hợp (±4) and xung chiếu (+6) relative to the function palace (TRINE_ONLY): Omits trine (±4) non-evaluation disclosure and falsely claims opposite-only (+6) hiding; active AST checks no_boc only.",
+      "evidence": "Inspected definition.condition, definition.exclusion (zero opposite or tam_phuong_tu_chinh AST operators), and publicContent.exclusionVi in COHORT_A3/qa/v3u-UDI6dGhpZW5fdHVvbmc6bm9fYm9jOjE.json.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply the prepared text-only post_release_correction revision updating editorial.exclusionVi with AST-accurate tam hợp (±4) and xung chiếu (+6) non-evaluation disclosures.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "b0fbf936-6b84-4c95-a52a-ad00fa1fbf7b"
+  },
+  "reviewedAt": "2026-12-06T03:27:30Z"
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDp0dV90dWM6MQ",
+  "reviewedDigest": "6ebe732df2c8a741db91b31fb577140f6671e7cb0b084b1227c0e6a702cf9463",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T03:41:10Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved: J2-612 clause 天府同主貴子三人, EX-1 six-malefic and CO-1 Tả Phù/Lộc Tồn exclusions, opposite/tam hợp disclosures, J2-601 notice, and inherited J2-604 cổ nhân disclosure (preserving 必然 vs 恐, unresolved conditions, and non-certainty disclaimer) pass all 7 rubric dimensions.",
+  "provenanceEvidence": "Independent subagent editorial review conversation://58872ba6-7fd3-41d5-a0af-44a3d06b90d1",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

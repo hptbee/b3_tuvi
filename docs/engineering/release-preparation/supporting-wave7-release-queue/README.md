@@ -7,7 +7,7 @@
 
 | Metric | Live Count / Value | Source / Invariant |
 | --- | --- | --- |
-| Canonical V3 release artifact | `270/281 RELEASED`, `11 WITHHELD` | [`v3-release.v1.json`](../../../../backend/src/knowledge/v3Release/v3-release.v1.json) (LF SHA-256 `ef5d375eab0352711b909735bff012ca9c45515ceabbdda77087d111d86473b2`) |
+| Canonical V3 release artifact | `270/281 RELEASED`, `11 WITHHELD` | [`v3-release.v1.json`](../../../../backend/src/knowledge/v3Release/v3-release.v1.json) (LF SHA-256 `21369ec67c89956f07546102e93d712e2755e2a196b28d66b132f6ffdec0f297`) |
 | Supporting V3 contextual baseline | `67/68 RELEASED` across `57/948` cells | `1` `REGISTERED_WITHHELD` (`P2:loc_ton:dien_trach:1`, `HOLD_DO_NOT_SUBMIT`) |
 | Prepared Batches A–N pool | `105` cohorts across `100` distinct cells (`0` validation errors) | `52` clean, `53` partial/ext-gated, `62` explicit preflight overlaps |
 | Source & rights eligibility (`SA-13` / `b3-release-policy/3`) | `102` policy-eligible (`98` J2 + `4` Wikisource J1) / `3` locator-gated | `sourceAuthentication: UNRESOLVED`, `rights: UNRESOLVED` (disclosed via `PROVENANCE_NOTE_VI`) |

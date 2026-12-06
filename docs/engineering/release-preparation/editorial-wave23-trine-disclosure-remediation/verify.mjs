@@ -14,6 +14,7 @@
  * `ENGINE_CAST` chart witnesses via `castLocalChart`.
  */
 
+import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -258,21 +259,79 @@ export function verifyWave23EditorialTrineRemediation() {
   assertCondition(readme.includes(packageSha256), 'README.md must pin exact packageSha256');
   assertCondition(readme.includes('Handoff Point 5'), 'README.md must include 5-point handoff');
 
-  // Verify A06 forensics against live V3 inputs on HEAD
+  // Verify A06 forensics against historical pre-Stage-2 baseline (73987577) AND live HEAD Stage-2 closure
   const a06 = doc.workstreamA06Forensics;
   verifyProofReceipt(a06, 'workstreamA06Forensics');
 
-  const artifact = JSON.parse(
-    fs.readFileSync(path.join(REPO_ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8'),
+  const HIST_BASE = 'e02ca4543637cc57758122b29a256523baffa1df';
+  const histShow = (rel) =>
+    execFileSync('git', ['show', `${HIST_BASE}:${rel}`], {
+      cwd: REPO_ROOT,
+      encoding: 'utf8',
+      maxBuffer: 64 * 1024 * 1024,
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).replaceAll('\r\n', '\n');
+  const histListTree = (relDir) =>
+    execFileSync('git', ['ls-tree', '--name-only', `${HIST_BASE}:${relDir}`], {
+      cwd: REPO_ROOT,
+      encoding: 'utf8',
+    })
+      .split('\n')
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .sort();
+  const histRevFiles = histListTree('docs/knowledge/releases/v3-interpretation-units/revisions');
+  const histRevisionsObj = Object.fromEntries(
+    histRevFiles.map((f) => [f, histShow(`docs/knowledge/releases/v3-interpretation-units/revisions/${f}`)]),
   );
-  const inputs = readV3Inputs(V3_LIBRARY, REPO_ROOT + path.sep);
-  assertCondition(!inputs.revisionProblem, `readV3Inputs revisionProblem: ${inputs.revisionProblem}`);
+  const histReports = {};
+  for (const dirRel of [
+    'docs/knowledge/releases/v3-interpretation-units/ai-reviews',
+    'docs/knowledge/releases/v3-interpretation-units/qa-findings',
+  ]) {
+    for (const f of histListTree(dirRel)) {
+      if (f.endsWith('.json')) histReports[`${dirRel}/${f}`] = histShow(`${dirRel}/${f}`);
+    }
+  }
+
+  const histTryShow = (rel) => {
+    try {
+      return histShow(rel);
+    } catch {
+      return null;
+    }
+  };
+
+  const artifact = JSON.parse(histShow('backend/src/knowledge/v3Release/v3-release.v1.json'));
+  const inputs = readV3Inputs(V3_LIBRARY, REPO_ROOT + path.sep, {
+    read: (p) => (histReports[p] ?? (p.startsWith('docs/knowledge/releases/') || p.startsWith('backend/src/knowledge/v3Release/') ? histTryShow(p) : fs.readFileSync(path.join(REPO_ROOT, p), 'utf8').replaceAll('\r\n', '\n'))),
+    revisions: histRevisionsObj,
+    reports: histReports,
+  });
+  assertCondition(!inputs.revisionProblem, `historical readV3Inputs revisionProblem: ${inputs.revisionProblem}`);
   const packet = JSON.parse(inputs.packet);
   const byStar = new Map(packet.records.map((r) => [r.starId, r]));
   const candidates = artifact.candidates.map((c) => byStar.get(c.candidateId));
-  const baseline = JSON.parse(
-    fs.readFileSync(path.join(REPO_ROOT, 'backend/test/fixtures/v3TrineDisclosureBaseline.json'), 'utf8'),
+  const baseline = JSON.parse(histShow('backend/test/fixtures/v3TrineDisclosureBaseline.json'));
+
+  const liveArtifact = JSON.parse(
+    fs.readFileSync(path.join(REPO_ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8'),
   );
+  assertCondition(
+    liveArtifact.candidates.length === 281 && liveArtifact.candidates.filter((c) => c.publication === 'released').length === 270,
+    'Live v3-release.v1.json must retain 270/281 released',
+  );
+  const liveInputs = readV3Inputs(V3_LIBRARY, REPO_ROOT + path.sep);
+  assertCondition(!liveInputs.revisionProblem, `live readV3Inputs revisionProblem: ${liveInputs.revisionProblem}`);
+  const liveByStar = new Map(JSON.parse(liveInputs.packet).records.map((r) => [r.starId, r]));
+  const liveCandidates = liveArtifact.candidates.map((c) => liveByStar.get(c.candidateId));
+  const liveBaseline = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'backend/test/fixtures/v3TrineDisclosureBaseline.json'), 'utf8'));
+  assertCondition(
+    JSON.stringify(liveBaseline.unitIds) === JSON.stringify(['P2:cu_mon:tu_tuc:1']),
+    'Live v3TrineDisclosureBaseline.json must reflect Stage 2 shrink to [P2:cu_mon:tu_tuc:1]',
+  );
+  const livePrF = trineFindingsWith(liveCandidates, liveBaseline.unitIds, pr968TrineDisclosureOf);
+  assertCondition(livePrF.hard.length === 0 && livePrF.newOffenders.length === 0, 'Live HEAD PR #968 trine lint must have 0 hard + 0 new');
 
   const mainF = trineFindingsWith(candidates, baseline.unitIds, mainTrineDisclosureOf);
   const prF = trineFindingsWith(candidates, baseline.unitIds, pr968TrineDisclosureOf);

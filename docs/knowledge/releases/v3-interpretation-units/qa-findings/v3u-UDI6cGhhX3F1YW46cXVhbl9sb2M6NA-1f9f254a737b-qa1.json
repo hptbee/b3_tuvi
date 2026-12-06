@@ -1,0 +1,27 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:pha_quan:quan_loc:4",
+  "starId": "v3u-UDI6cGhhX3F1YW46cXVhbl9sb2M6NA",
+  "reviewedDigest": "1f9f254a737b11772dfc9ca61ed9cbb68ccbf2a2c641ff6898b07c6beaa7e743",
+  "bundleSha256": "53a819d2f8e16f371c7029b0c024ffadabf79b93b4b9261b153230d434ecf6ab",
+  "allegedDefect": "Alleged TRINE_ONLY: P2:pha_quan:quan_loc:4 (digest 1f9f254a737b11772dfc9ca61ed9cbb68ccbf2a2c641ff6898b07c6beaa7e743) omits required trine (±4) AST evaluation disclosure in publicContent.exclusionVi.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.exclusionVi does not accurately disclose how definition.exclusion evaluates adverse stars across tam hợp (±4) and xung chiếu (+6) relative to the function palace (TRINE_ONLY): TRINE_ONLY + false opposite suppression claim: active AST checks quan_loc only (Kình/Đà/Hỏa/Linh direct, Không/Kiếp co-star branches).",
+      "evidence": "Inspected definition.condition, definition.exclusion (zero opposite or tam_phuong_tu_chinh AST operators), and publicContent.exclusionVi in COHORT_A5/qa/v3u-UDI6cGhhX3F1YW46cXVhbl9sb2M6NA.json.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply the prepared text-only post_release_correction revision updating editorial.exclusionVi with AST-accurate tam hợp (±4) and xung chiếu (+6) non-evaluation disclosures.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "11d20af0-9aa7-4943-8261-c3600a73aac7"
+  },
+  "reviewedAt": "2026-12-06T03:27:30Z"
+}

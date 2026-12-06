@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhdF9zYXQ6cGh1X3RoZTox",
+  "reviewedDigest": "38a0a5c516b282a01191731d7eb638d51635ddd1e0691c40ac0627b54bde1f3a",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T03:41:10Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved under b3-ai-editorial-rubric/1. Faithfully renders J2-590 (廉貞主生離) with unfavourable polarity preserved; accurately explains that Địa Không/Địa Kiếp are not in this unit's exclusion AST while grade-keyed Kình/Đà/Hỏa/Linh and supporting-star arms are checked only in Phu Thê, and aligns opposite-palace and tam hợp disclosures with AST.",
+  "provenanceEvidence": "Independent subagent editorial review conversation://324964f9-030c-4d82-aca7-e9b062027a65",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

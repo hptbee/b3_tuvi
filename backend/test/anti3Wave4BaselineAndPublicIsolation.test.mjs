@@ -249,7 +249,7 @@ const COHORT_FIXTURES = Object.freeze([
         chartDigest: 'df8d3fa6c8ecf6a9a08a206c5840f2d50c0163edc26005fc0c7d80948ca0a341',
         calcDigest: '1c38312231ac42905f9f86f0d022d09fe8f432dbb67235e0f02605a7ef2a5bbc',
         selections: Object.freeze([
-            { starId: 'thien_dong', palaceId: 'tai_bach', availability: 'released', served: ['P2:thien_dong:tai_bach:1'], undetermined: [], responseDigest: '68ef7b9d56951ecb1d8d4dbce514887df50a2812178b8948fe6aab06d7e4000a' },
+            { starId: 'thien_dong', palaceId: 'tai_bach', availability: 'released', served: ['P2:thien_dong:tai_bach:1'], undetermined: [], responseDigest: '0ab4465797f664f50c19cbfe508e197fbebfd5ca91ca4ebb8b145e8635d6e172' },
             { starId: 'tu_vi', palaceId: 'phu_mau', availability: 'not_evaluable', served: [], undetermined: ['P2:tu_vi:phu_mau:1'], responseDigest: 'b92b55c5c54324d1be2d554e111ff7581dcc836ee2d7691bfda16c08e1a77ee2' },
             { starId: 'vu_khuc', palaceId: 'tu_tuc', availability: 'no_applicable', served: [], undetermined: [], responseDigest: '1c6ef66249f2a4bd8654a88f987ac5eb0f95766d2c4a7ee56979b8a2e94d8f91' },
         ]),
@@ -287,7 +287,7 @@ const COHORT_FIXTURES = Object.freeze([
         chartDigest: 'affa24e7408c0e6f7821ded7a08d3dec28429b7be8752c58ffb136f90e2d4faf',
         calcDigest: '1c38312231ac42905f9f86f0d022d09fe8f432dbb67235e0f02605a7ef2a5bbc',
         selections: Object.freeze([
-            { starId: 'thien_tuong', palaceId: 'thien_di', availability: 'released', served: ['P2:thien_tuong:thien_di:1'], undetermined: [], responseDigest: 'afd2da854d1be406d2eafa1e0888a3c163f718017060d556f412f52383f78fcf' },
+            { starId: 'thien_tuong', palaceId: 'thien_di', availability: 'released', served: ['P2:thien_tuong:thien_di:1'], undetermined: [], responseDigest: 'a22ccf02d556edb47c645aed0d087c044e105c0acdbd5c908e63a8c5b8ed50da' },
             { starId: 'thien_co', palaceId: 'dien_trach', availability: 'not_evaluable', served: [], undetermined: ['P2:thien_co:dien_trach:1'], responseDigest: '89da18637ae4b680903e6411ce0b4958480965fe6672ebedf13c2211ba9c3f58' },
             { starId: 'tu_vi', palaceId: 'quan_loc', availability: 'no_applicable', served: [], undetermined: [], responseDigest: '239e23503ddd0c40706562643c914cbea0c958329b174fe0526345c0fa687da0' },
         ]),
@@ -302,7 +302,7 @@ const COHORT_FIXTURES = Object.freeze([
         selections: Object.freeze([
             { starId: 'dia_kiep', palaceId: 'menh', availability: 'released', served: ['P2:dia_kiep:menh:2'], undetermined: [], responseDigest: 'b6ee0a573d72302fefa7e5c0f1acf038c51b1a8a0f1a179519c6f6232f2b8882' },
             { starId: 'luu_ha', palaceId: 'menh', availability: 'released', served: ['P2:luu_ha:menh:2'], undetermined: [], responseDigest: 'cf405103b4afe89ae2ed9251d2cb147de60ea75bee6248e795888a662f911020' },
-            { starId: 'tu_vi', palaceId: 'phuc_duc', availability: 'released', served: ['P2:tu_vi:phuc_duc:1'], undetermined: [], responseDigest: '4bcfd9b36fc5155cad5a21a805c8d1cf7eb65adfae56521f1fd6291263fe805e' },
+            { starId: 'tu_vi', palaceId: 'phuc_duc', availability: 'released', served: ['P2:tu_vi:phuc_duc:1'], undetermined: [], responseDigest: '19a9e5050d209e9a6d96fedf1b6355c4d40346b4b11051557d5b5fdfceb96f86' },
             { starId: 'giai_than', palaceId: 'dien_trach', availability: 'released', served: ['P2:giai_than:dien_trach:1'], undetermined: [], responseDigest: 'fd3945c220651205f2b5168269f03d084126b7db0ebbdd5fd54b9cb04d306204' },
         ]),
     },
@@ -314,7 +314,7 @@ const COHORT_FIXTURES = Object.freeze([
         chartDigest: '1c7d17618c6e3690f0dfda9db7c4c6c6b7096879198eb82707fe78d4cfb5a8b3',
         calcDigest: '1c38312231ac42905f9f86f0d022d09fe8f432dbb67235e0f02605a7ef2a5bbc',
         selections: Object.freeze([
-            { starId: 'that_sat', palaceId: 'quan_loc', availability: 'released', served: ['P2:that_sat:quan_loc:2'], undetermined: [], responseDigest: '1a678331dd39370b73279cb743d3a97190c324dc33f91a4eb9ad4959c31c80b2' },
+            { starId: 'that_sat', palaceId: 'quan_loc', availability: 'released', served: ['P2:that_sat:quan_loc:2'], undetermined: [], responseDigest: 'c1952c76f51bebcb653ca413127001cf75b67b8c0622405c5747e8d3815ed725' },
             { starId: 'liem_trinh', palaceId: 'quan_loc', availability: 'released', served: ['P2:liem_trinh:quan_loc:2'], undetermined: [], responseDigest: 'f7dabc06c18831128dd37b4332f1334155bfc85b36b6fb436b8ecdcdd9c49bf0' },
             { starId: 'da_la', palaceId: 'tat_ach', availability: 'released', served: ['P2:da_la:tat_ach:1'], undetermined: [], responseDigest: '759326f8684ebed213ef0a8e6e28de91bfde7cea96e3dabaf31eab828cdaa5b0' },
         ]),

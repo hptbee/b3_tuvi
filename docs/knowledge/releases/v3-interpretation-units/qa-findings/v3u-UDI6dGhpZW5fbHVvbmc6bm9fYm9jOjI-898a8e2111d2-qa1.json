@@ -1,0 +1,30 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fbHVvbmc6bm9fYm9jOjI",
+  "reviewedDigest": "898a8e2111d2b4475d9a792e2ca6c4d47b55c9f2870d3a9e8c094fea870d2682",
+  "reviewedAt": "2026-12-06T04:25:18Z",
+  "reviewer": {
+    "kind": "ai-agent",
+    "agent": "antigravity-argon",
+    "model": "gemini-4-carbon-high",
+    "agentId": "b2ca8700-ef7a-4ff1-b348-3ddbe9bbf443"
+  },
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "locator": "editorialDefinition.sentenceMap",
+      "defect": "editorialDefinition.sentenceMap on approved digest 898a8e2111d2b4475d9a792e2ca6c4d47b55c9f2870d3a9e8c094fea870d2682 is a legacy non-array object using \"paragraphs[0]\" and raw UTF-8 string hashes instead of canonical 8-entry Array<{ field, sha256, sourceIds }> over EDITORIAL_FIELDS.",
+      "evidence": "editorialDefinition.sentenceMap is a non-array object with fields[5].field === \"paragraphs[0]\" and raw UTF-8 string hashes.",
+      "servingUnsafe": false
+    },
+    {
+      "severity": "MEDIUM",
+      "locator": "publicContent.relationNoticeVi; publicContent.sourceExplanationVi (editorial.detailVi); publicContent.exclusionVi",
+      "defect": "publicContent.relationNoticeVi exposes internal convention codes and proposal review language (\"DIRECTIONAL (SCOPE-1/D-8a)\", \"đề xuất này chỉ đưa câu đồng cung Thiên Cơ ra xét\"), detailVi quotes unreleased peer clauses (\"Thiên Lương, nô nhiều, vượng chủ\", \"có người hầu giữ nhà\"), and exclusionVi/detailVi use editor-directed imperatives.",
+      "evidence": "Verbatim relationNoticeVi, detailVi, and exclusionVi on 898a8e2111d2.",
+      "servingUnsafe": false
+    }
+  ]
+}

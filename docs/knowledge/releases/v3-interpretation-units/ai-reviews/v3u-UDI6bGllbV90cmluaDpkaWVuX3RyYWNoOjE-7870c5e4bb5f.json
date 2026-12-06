@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDpkaWVuX3RyYWNoOjE",
+  "reviewedDigest": "7870c5e4bb5f4333b78bac5c54e44c63d0c2f98c05853cbdf4dc069523d0ac8e",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T03:41:10Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The opposite-palace reference sentence cites case (2) ('trong trường hợp (2)'), matching definition.conventions ($.items[0].items[1]), whereas definition.alternatives[0] (B3-ADJ-v1-016) and lineage.unit.nodes also expand $.items[3].items[1] (case 3: Hỏa Tinh + opposite-palace Không/Kiếp). Because the active AST checks only Điền Trạch for both cases and exclusionVi clearly states the engine does not check the opposite palace, this is non-blocking.",
+          "locator": "exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved under b3-ai-editorial-rubric/1. Tightened AST parenthetical in exclusionVi matches definition.exclusion exactly: Đà La & Linh Tinh direct ($.items[1], $.items[2]), Kình Dương brightness + co-host ($.items[5], $.items[0]), Hỏa Tinh unresolved + Không/Kiếp + co-host ($.items[4], $.items[3], $.items[0]), and Địa Không/Địa Kiếp strictly co-host or Hỏa Tinh only ($.items[0], $.items[3]); standalone Không/Kiếp correctly not excluded.",
+  "provenanceEvidence": "Independent subagent editorial review conversation://324964f9-030c-4d82-aca7-e9b062027a65",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

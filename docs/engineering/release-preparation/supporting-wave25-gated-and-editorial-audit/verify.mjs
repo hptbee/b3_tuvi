@@ -649,8 +649,37 @@ export function buildWave25Artifact() {
     },
   });
 
-  // --- D01-D03: #998 & #991 Disjointness, addedSourceRefs, sentenceMap, adverse subset, Anti 1 readiness ---
-  const inputs = readV3Inputs(V3_LIBRARY, `${REPO_ROOT}${path.sep}`);
+  // --- D01-D03: Historical #998 & #991 Disjointness, addedSourceRefs, sentenceMap at EXPECTED_BASELINE_HEAD ---
+  const histShow = (rel) =>
+    lf(execFileSync('git', ['show', `${EXPECTED_BASELINE_HEAD}:${rel}`], { cwd: REPO_ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] }));
+  const histListTree = (relDir) =>
+    execFileSync('git', ['ls-tree', '--name-only', `${EXPECTED_BASELINE_HEAD}:${relDir}`], { cwd: REPO_ROOT, encoding: 'utf8' })
+      .split('\n').map((s) => s.trim()).filter(Boolean).sort();
+  const histRevFiles = histListTree('docs/knowledge/releases/v3-interpretation-units/revisions');
+  const histRevisionsObj = Object.fromEntries(
+    histRevFiles.map((f) => [f, histShow(`docs/knowledge/releases/v3-interpretation-units/revisions/${f}`)]),
+  );
+  const histReports = {};
+  for (const dirRel of [
+    'docs/knowledge/releases/v3-interpretation-units/ai-reviews',
+    'docs/knowledge/releases/v3-interpretation-units/qa-findings',
+  ]) {
+    for (const f of histListTree(dirRel)) {
+      if (f.endsWith('.json')) histReports[`${dirRel}/${f}`] = histShow(`${dirRel}/${f}`);
+    }
+  }
+  const histTryShow = (rel) => {
+    try {
+      return histShow(rel);
+    } catch {
+      return null;
+    }
+  };
+  const inputs = readV3Inputs(V3_LIBRARY, `${REPO_ROOT}${path.sep}`, {
+    read: (p) => (histReports[p] ?? (p.startsWith('docs/knowledge/releases/') || p.startsWith('backend/src/knowledge/v3Release/') ? histTryShow(p) : lf(fs.readFileSync(path.join(REPO_ROOT, p), 'utf8')))),
+    revisions: histRevisionsObj,
+    reports: histReports,
+  });
   assertCondition(!inputs.revisionProblem, `readV3Inputs revisionProblem: ${inputs.revisionProblem}`);
   const packet = JSON.parse(inputs.packet);
   const byStar = new Map(packet.records.map((r) => [r.starId, r]));

@@ -33,7 +33,7 @@ Computed deterministically by [`evaluate-withheld-11-readiness.mjs`](./evaluate-
   - Primary blocker: `domain_key` (`MDC-D1-D6/1#D1` & `MDC-P2BR/1#P2-BR` are already active; remaining open blockers are `D3-HUA-AGREE` alongside active `L-10` on `that_sat:1`, reciprocal pair relation ruling on `liem_trinh:1`, `OD-P2-HAO-01` `耗` on `tu_vi:1`, attached `disputed_qa` `CSI-D-052` on `thai_am:1` and `CSI-D-053` on `tu_vi:1`, plus `CO-1`/`EX-1`), alongside `r2` same-ID successor `authoring` and fresh `editorial` review (all 4 cells already served via sibling `:2` units).
 - **`1` `P2:loc_ton:dien_trach:1` — `AI_NO_DECISION` (`HOLD_DO_NOT_SUBMIT`):**
   - Primary blocker: `authoring` / `disputed_qa` (omitted adverse `J2:783` tail under `exclusion: null`; superseded by released `P2:loc_ton:dien_trach:2`).
-- **`W25-D-01..04` Status on `73987577`:** `W25-D-01` (`P2:loc_ton:thien_di:1`) and `W25-D-02` (`P2:da_la:quan_loc:1`) are **remediated & released** (`V3-QA-102` / `V3-QA-103` in `REVISIONS-34.json`); `W25-D-03` (`P2:tham_lang:phuc_duc:2`) and `W25-D-04` (`P2:thien_luong:no_boc:2`) remain open post-release audit items on already-released records.
+- **`W25-D-01..04` Status:** `W25-D-01` (`P2:loc_ton:thien_di:1`) and `W25-D-02` (`P2:da_la:quan_loc:1`) are **remediated & released** (`V3-QA-102` / `V3-QA-103` in `REVISIONS-34.json`); `W25-D-03` (`P2:tham_lang:phuc_duc:2`) and `W25-D-04` (`P2:thien_luong:no_boc:2`) are **remediated & released** (`V3-QA-179` / `V3-QA-180` in `REVISIONS-42.json`).
 
 ---
 

@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dHVfdmk6dGhpZW5fZGk6Mg",
+  "reviewedDigest": "36c00dc4191791c2d2853a3d4fb6d3abe42cb6d0d3c0af5d28be7630f219d565",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T03:42:05Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved: faithfully renders J2-688 ('Thiên Tướng đồng, tại ngoại phát tài') in Thiên Di (Thìn/Tuất), preserves favourable polarity alongside unsoftened 6-malefic and Lộc Tồn exclusions, accurately discloses bản cung evaluation vs non-evaluated xung chiếu and tam hợp AST behavior without internal tokens, keeps J2-698 separate without netting, and leaves sourceAuthentication/rights UNRESOLVED.",
+  "provenanceEvidence": "Independent subagent editorial review conversation://11d97e24-3f9c-4e94-baa3-ae76b0d7a829",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

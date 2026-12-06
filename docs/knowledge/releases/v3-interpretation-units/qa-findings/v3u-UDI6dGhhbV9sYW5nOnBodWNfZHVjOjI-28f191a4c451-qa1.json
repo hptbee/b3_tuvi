@@ -1,0 +1,23 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjI",
+  "reviewedDigest": "28f191a4c451444b41f6f22027e770fffc9e07e6e29c868fee2fabdae403ae21",
+  "reviewedAt": "2026-12-06T04:25:18Z",
+  "reviewer": {
+    "kind": "ai-agent",
+    "agent": "antigravity-argon",
+    "model": "gemini-4-carbon-high",
+    "agentId": "b2ca8700-ef7a-4ff1-b348-3ddbe9bbf443"
+  },
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "locator": "editorialDefinition.sentenceMap[2,3,5,7] (exclusionVi, cautionVi, relationNoticeVi, sourceDisclosureVi)",
+      "defect": "editorialDefinition.sentenceMap on approved digest 28f191a4c451444b41f6f22027e770fffc9e07e6e29c868fee2fabdae403ae21 carries empty sourceIds: [] on four of eight fields (exclusionVi, cautionVi, relationNoticeVi, sourceDisclosureVi) despite three citable locators in definition.lineage.sourceRefs (J2-PALACE-HEADING, J2-800, J2-CONTEXT).",
+      "evidence": "sentenceMap[2,3,5,7] all have sourceIds: [], while definition.lineage.sourceRefs provides J2-PALACE-HEADING, J2-800, and J2-CONTEXT.",
+      "servingUnsafe": false
+    }
+  ]
+}

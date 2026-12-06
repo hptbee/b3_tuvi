@@ -200,12 +200,41 @@ export function verifyWave25Baseline75CohortsPlan() {
   const artPath = path.join(REPO_ROOT, doc.upstreamConsumption.v3ReleaseArtifactPath);
   const basePath = path.join(REPO_ROOT, doc.upstreamConsumption.v3TrineDisclosureBaselinePath);
 
+  const HIST_BASE = '73987577ff4114292cc592b8d6624bc162c22b69';
+  const histShow = (rel) =>
+    execFileSync('git', ['show', `${HIST_BASE}:${rel}`], {
+      cwd: REPO_ROOT,
+      encoding: 'utf8',
+      maxBuffer: 64 * 1024 * 1024,
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).replaceAll('\r\n', '\n');
+  const histListTree = (relDir) =>
+    execFileSync('git', ['ls-tree', '--name-only', `${HIST_BASE}:${relDir}`], {
+      cwd: REPO_ROOT,
+      encoding: 'utf8',
+    })
+      .split('\n')
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .sort();
+
   const w24 = JSON.parse(fs.readFileSync(w24Path, 'utf8'));
   const w23 = JSON.parse(fs.readFileSync(w23Path, 'utf8'));
-  const artRaw = fs.readFileSync(artPath, 'utf8');
-  const baseRaw = fs.readFileSync(basePath, 'utf8');
+  const artRaw = histShow('backend/src/knowledge/v3Release/v3-release.v1.json');
+  const baseRaw = histShow('backend/test/fixtures/v3TrineDisclosureBaseline.json');
   const art = JSON.parse(artRaw);
   const baseline = JSON.parse(baseRaw);
+
+  const liveArt = JSON.parse(fs.readFileSync(artPath, 'utf8'));
+  const liveBaseline = JSON.parse(fs.readFileSync(basePath, 'utf8'));
+  assertCondition(
+    liveArt.candidates.length === 281 && liveArt.candidates.filter((c) => c.publication === 'released').length === 270,
+    'Live v3-release must keep 270/281 released',
+  );
+  assertCondition(
+    JSON.stringify(liveBaseline.unitIds) === JSON.stringify(['P2:cu_mon:tu_tuc:1']),
+    'Live v3TrineDisclosureBaseline.json must reflect Stage 2 shrink to [P2:cu_mon:tu_tuc:1]',
+  );
 
   const histArtRaw = execFileSync(
     'git',
@@ -231,23 +260,24 @@ export function verifyWave25Baseline75CohortsPlan() {
   assertCondition(sha256Lf(baseRaw) === doc.upstreamConsumption.v3TrineDisclosureBaselineSha256, 'baseline sha256 mismatch');
   assertCondition(baseline.unitIds.length === 75, 'v3TrineDisclosureBaseline.json must preserve all 75 entries');
 
-  // Verify ID collision audit across REVISIONS-1..35 (REVISIONS-34..35 carry Tier-1 + W25-D-01/D-02 supporting fixes only, 0 overlap w/ Cohort A 75) & V3-QA-01..26
+  // Verify historical pre-Stage-2 REVISIONS-1..35 state at 73987577 AND live Stage-2 REVISIONS-36..42 state on HEAD
   verifyProofReceipt(doc.idCollisionAudit, 'idCollisionAudit');
   const revDir = path.join(REPO_ROOT, 'docs/knowledge/releases/v3-interpretation-units/revisions');
-  const revFiles = fs
+  const revFiles = histListTree('docs/knowledge/releases/v3-interpretation-units/revisions')
+    .filter((f) => /^REVISIONS-\d+\.json$/.test(f))
+    .sort((a, b) => parseInt(a.match(/\d+/)[0], 10) - parseInt(b.match(/\d+/)[0], 10));
+  assertCondition(revFiles.length === 35 && revFiles.at(-1) === 'REVISIONS-35.json', 'Expected REVISIONS-1..35 at 73987577');
+  const liveRevFiles = fs
     .readdirSync(revDir)
     .filter((f) => /^REVISIONS-\d+\.json$/.test(f))
     .sort((a, b) => parseInt(a.match(/\d+/)[0], 10) - parseInt(b.match(/\d+/)[0], 10));
-  assertCondition(revFiles.length === 35 && revFiles.at(-1) === 'REVISIONS-35.json', 'Expected REVISIONS-1..35 on HEAD');
-  for (const n of [36, 37, 38]) {
-    assertCondition(!fs.existsSync(path.join(revDir, `REVISIONS-${n}.json`)), `REVISIONS-${n}.json must not exist on HEAD`);
-  }
+  assertCondition(liveRevFiles.length >= 42 && liveRevFiles.includes('REVISIONS-41.json') && liveRevFiles.includes('REVISIONS-42.json'), 'Expected Stage 2 REVISIONS-36..42 on live HEAD');
 
   const baselineStarSet = new Set(doc.cohorts.flatMap((c) => c.units.map((u) => u.starId)));
   const allocatedQaSet = new Set(doc.cohorts.flatMap((c) => c.qaFindingIds));
   const priorRevMap = new Map();
   for (const f of revFiles) {
-    const revDoc = JSON.parse(fs.readFileSync(path.join(revDir, f), 'utf8'));
+    const revDoc = JSON.parse(histShow(`docs/knowledge/releases/v3-interpretation-units/revisions/${f}`));
     if (f === 'REVISIONS-34.json' || f === 'REVISIONS-35.json') {
       for (const rev of revDoc.revisions) {
         assertCondition(!baselineStarSet.has(rev.starId), `${f} overlaps 75-cohort starId ${rev.starId}`);
@@ -263,16 +293,39 @@ export function verifyWave25Baseline75CohortsPlan() {
   }
 
   const existingQaSet = new Set([
-    ...Object.keys(RECORDED_V3_QA_FINDINGS),
+    ...Object.keys(RECORDED_V3_QA_FINDINGS).filter((id) => Number(id.slice('V3-QA-'.length)) <= 103),
     'V3-QA-08',
     ...Object.keys(RECORDED_V3_CORRECTIONS),
     ...w23.workstreamA07StagedRemediations.records.map((r) => r.stagedRevisionCandidate.motivatedBy.findingId),
   ]);
   const w23UnitSet = new Set(w23.workstreamA07StagedRemediations.records.map((r) => r.unitId));
 
-  // Verify live V3 inputs and all 5 cohorts (75 units)
-  const inputs = readV3Inputs(V3_LIBRARY, REPO_ROOT + path.sep);
-  assertCondition(!inputs.revisionProblem, `readV3Inputs revisionProblem: ${inputs.revisionProblem}`);
+  // Verify historical V3 inputs at 73987577 and all 5 cohorts (75 units)
+  const histRevisionsObj = Object.fromEntries(
+    revFiles.map((f) => [f, histShow(`docs/knowledge/releases/v3-interpretation-units/revisions/${f}`)]),
+  );
+  const histReports = {};
+  for (const dirRel of [
+    'docs/knowledge/releases/v3-interpretation-units/ai-reviews',
+    'docs/knowledge/releases/v3-interpretation-units/qa-findings',
+  ]) {
+    for (const f of histListTree(dirRel)) {
+      if (f.endsWith('.json')) histReports[`${dirRel}/${f}`] = histShow(`${dirRel}/${f}`);
+    }
+  }
+  const histTryShow = (rel) => {
+    try {
+      return histShow(rel);
+    } catch {
+      return null;
+    }
+  };
+  const inputs = readV3Inputs(V3_LIBRARY, REPO_ROOT + path.sep, {
+    read: (p) => (histReports[p] ?? (p.startsWith('docs/knowledge/releases/') || p.startsWith('backend/src/knowledge/v3Release/') ? histTryShow(p) : fs.readFileSync(path.join(REPO_ROOT, p), 'utf8').replaceAll('\r\n', '\n'))),
+    revisions: histRevisionsObj,
+    reports: histReports,
+  });
+  assertCondition(!inputs.revisionProblem, `historical readV3Inputs revisionProblem: ${inputs.revisionProblem}`);
   const packet = JSON.parse(inputs.packet);
   const ledger = v3AiReleaseEvaluator.readLedger(inputs.aiLedger);
   const byStar = new Map(packet.records.map((r) => [r.starId, r]));

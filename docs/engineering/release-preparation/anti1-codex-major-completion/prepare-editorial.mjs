@@ -241,5 +241,5 @@ console.log(JSON.stringify({
   mode: command, output: command === '--write' ? output.replaceAll('\\', '/') : null, manifestSha256: manifest.sha256,
   cohorts: cohorts.length, candidates: offset, trineOnly, dual, prepared, blocked, ...(resume ? { stagedForEditorial: stagedUnits.length, completed: offset - blocked - prepared - stagedUnits.length } : {}),
   ...(command === '--bundles' ? { bundlesWritten, bundleBlockers } : {}),
-  inheritedJ2604: cohorts.flatMap(({ units }) => units).filter(({ inheritedSourceIds }) => inheritedSourceIds.includes('J2-604')).length, releasedDelta: 0,
+  inheritedJ2604: cohorts.flatMap(({ units }) => units).filter(({ inheritedSourceIds }) => inheritedSourceIds?.includes('J2-604')).length, releasedDelta: 0,
 }));

@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fdHVvbmc6dGhpZW5fZGk6MQ",
+  "reviewedDigest": "d136618670af6268a8a10ad220e31d7169c5f712edbc4dc7f0b890d8e9d5df45",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T03:41:15Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved across all 7 rubric dimensions. Accurately translates J2:698 天相出外貴人提撕, correctly distinguishes the 4-malefic EX-1 tail (explicitly noting Địa Không/Địa Kiếp alone do not exclude) from the CO-1 unresolved branches (Lộc Tồn; Không/Kiếp + Văn Xương/Hữu Bật), and aligns opposite-palace and tam hợp disclosures with the AST.",
+  "provenanceEvidence": "Independent subagent editorial review conversation://71225fcc-31d8-4950-bebf-0c0cb761d080",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

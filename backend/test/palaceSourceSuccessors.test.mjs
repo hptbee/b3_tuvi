@@ -18,6 +18,7 @@ import {applySameIdSuccessors} from '../src/knowledge/semantics/interpretationV3
 import {applyQuanLocUnitSuccessors,quanLocR2Pins} from '../src/knowledge/semantics/interpretationV3/quanLocSuccessors.js';
 import {loadQuanLocSources,loadQuanLocR2Packets} from '../src/knowledge/semantics/interpretationV3/p2QuanLoc.js';
 import {applyPalaceSourceSuccessors,derivePhuTheD2Records,V3_PALACE_SOURCE_SUCCESSORS,V3_PHU_THE_D2_REGISTRATION,V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS} from '../src/knowledge/v3Release/v3Inputs.js';
+import {V3_COMMITTED_RELEASED_DIGESTS} from './fixtures/v3CommittedRelease.mjs';
 import {readV3Inputs,readV3Text,V3_LIBRARY,palaceSourceSuccessorProblem} from '../scripts/buildV3Release.mjs';
 import {appendOnlyProblem,releasedBaseProblem,buildPalaceSuccessorRegistration} from '../scripts/registerPalaceSuccessors.mjs';
 import {tokenOf} from '../src/knowledge/v3Release/v3Content.js';
@@ -216,7 +217,7 @@ test('Quan Lộc: the r2 successor goes through the same core with its historica
  const palaceMoved=clone(r2);palaceMoved[0].units[0].palace='phu_the';
  assert.throws(()=>applyQuanLocUnitSuccessors(qBase.packets,palaceMoved,qPins),/QUAN_LOC_R2_PACKET_MISMATCH/);
  const inputs=readV3Inputs(V3_LIBRARY,root),q=JSON.parse(inputs.packet).records.find(x=>x.definition.unitId==='P2:that_sat:quan_loc:2');
- assert.equal(q.contentDigest,V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS[0].contentDigest);
+ assert.equal(q.contentDigest,V3_COMMITTED_RELEASED_DIGESTS[tokenOf('P2:that_sat:quan_loc:2')]);
 });
 
 test('builder-only gateRevisions: a pre-revision read stays refused by the production path and every bypass case is still refused with the option',async()=>{

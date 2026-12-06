@@ -73,12 +73,13 @@ describe('Anti 1 Wave 25 (B01-B10) — 75-Unit Baseline Cohorts & REVISIONS-34..
         assert.equal(cohortStars.has(rev.starId), false, `REVISIONS-${n}.json must not overlap Cohort A`);
       }
     }
-    for (const n of [36, 37, 38]) {
-      assert.equal(fs.existsSync(path.join(revDir, `REVISIONS-${n}.json`)), false);
+    // Stage 2 committed revisions sit in REVISIONS-36..41 (V3-QA-104..178 excl. 156) and REVISIONS-42 (V3-QA-179..180)
+    for (const n of [36, 37, 38, 39, 40, 41, 42]) {
+      assert.equal(fs.existsSync(path.join(revDir, `REVISIONS-${n}.json`)), true);
     }
 
     const reservedIds = new Set([
-      ...Object.keys(RECORDED_V3_QA_FINDINGS),
+      ...Object.keys(RECORDED_V3_QA_FINDINGS).filter((id) => Number(id.slice('V3-QA-'.length)) <= 103),
       'V3-QA-08',
       ...Object.keys(RECORDED_V3_CORRECTIONS),
       ...doc.idCollisionAudit.stagedWorkstreamARevision33.qaFindingIds,

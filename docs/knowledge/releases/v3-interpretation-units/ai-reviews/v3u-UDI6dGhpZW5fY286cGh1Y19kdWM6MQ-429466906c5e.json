@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fY286cGh1Y19kdWM6MQ",
+  "reviewedDigest": "429466906c5e8b873023c41591a590e51610618e041e876f49a19173e3d8c8e5",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T03:42:05Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved: faithfully renders J2-791 Thiên Cơ + Thiên Lương in Phúc Đức (Thìn/Tuất), preserves favourable polarity and unsoftened 6-malefic exclusion (including subsumed supporting-star arms), accurately discloses bản cung / xung chiếu / tam hợp AST behavior without internal tokens, notes absence of a Thiên Lương section in Phúc Đức, and leaves sourceAuthentication/rights UNRESOLVED.",
+  "provenanceEvidence": "Independent subagent editorial review conversation://11d97e24-3f9c-4e94-baa3-ae76b0d7a829",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
