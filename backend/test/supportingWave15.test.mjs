@@ -113,16 +113,9 @@ test('All Wave 15 ENGINE_CAST controls evaluate accurately under live AUTHORITY_
   const pkg = readJson('docs/engineering/release-preparation/supporting-wave15-prepared-cohorts/wave15-prepared-cohorts.json');
   const cap = loadPublishedDomainAuthority(ROOT);
   const liveActive = activeDecisions(cap);
-  const activeTier1AndSupCtx = new Set([
-    DK.SUP_EX1,
-    DK.SUP_ZONE,
-    DK.SUP_SOLO,
-    DK.SUP_BR,
-    DK.SUP_JI,
-    DK.SUP_SISHA,
-    DK.SUP_SHA,
-    DK.SUP_GRP,
-  ]);
+  const activeTier1AndSupCtx = new Set(
+    SUPPORTING_REACHABLE_DECISION_KEYS.filter((k) => k !== DK.SUP_XIANGSHENG),
+  );
   for (const k of SUPPORTING_REACHABLE_DECISION_KEYS) {
     assert.equal(liveActive.has(k), activeTier1AndSupCtx.has(k), `${k} live AUTHORITY_V2 mismatch`);
   }

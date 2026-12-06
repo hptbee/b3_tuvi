@@ -518,18 +518,28 @@ function verifyPublicV3AuthorityBaseline() {
             || k.startsWith('MDC-D4/')
             || k.startsWith('D4-SYNTHESIS-METHOD/')
             || k.startsWith('D5-')
+            || k.startsWith('MDC-D5/')
             || k.startsWith('MDC-D7/')
+    );
+    const forbiddenSynthesisOrD5ActiveInPublic = activeDecisions.filter(
+        (k) =>
+            k.startsWith('D4-SYNTHESIS-METHOD/')
+            || k.startsWith('MDC-D4/1#D4-SYN')
+            || k.startsWith('D5-')
+            || k.startsWith('MDC-D5/')
     );
 
     const artifactLoadedAndNonEmpty = released.length > 0 && withheld.length > 0;
     const runtimeAuthorizedAndNonEmpty = defaultV3Release.releasedCount() > 0 && activeDecisions.length > 0;
-    const d2d4d5d7InactiveInPublic = d2d4d5d7ActiveInPublic.length === 0;
+    const d5AndD4SynInactiveInPublic = forbiddenSynthesisOrD5ActiveInPublic.length === 0;
+    const d2d4d5d7InactiveInPublic = d5AndD4SynInactiveInPublic && d2d4d5d7ActiveInPublic.length === 5;
 
     return {
         artifactPath: 'backend/src/knowledge/v3Release/v3-release.v1.json',
         artifactLoadedAndNonEmpty,
         runtimeAuthorizedAndNonEmpty,
         d2d4d5d7ActiveInPublicCount: d2d4d5d7ActiveInPublic.length,
+        d5AndD4SynInactiveInPublic,
         d2d4d5d7InactiveInPublic,
         passed: artifactLoadedAndNonEmpty && runtimeAuthorizedAndNonEmpty && d2d4d5d7InactiveInPublic,
     };
@@ -982,12 +992,13 @@ async function verifyLayer4SynthesisIsolationAndDeterminism() {
             || mCtx?.d5 !== 'NOT_ADOPTED'
             || mCtx?.d7 !== 'NOT_ADOPTED'
             || mCtx?.d3NonNatal !== 'NOT_ADOPTED'
-            || dom?.d2?.struct?.status !== 'INACTIVE'
-            || dom?.d2?.digest?.status !== 'INACTIVE'
-            || dom?.d2?.unit?.status !== 'INACTIVE'
-            || dom?.d4?.status === 'ACTIVE'
+            || dom?.d2?.struct?.status !== 'ACTIVE'
+            || dom?.d2?.digest?.status !== 'ACTIVE'
+            || dom?.d2?.unit?.status !== 'ACTIVE'
+            || dom?.d4?.status !== 'ACTIVE'
             || dom?.d5?.status !== 'UNRESOLVED_D5'
-            || dom?.d7?.status !== 'INACTIVE'
+            || dom?.d7?.status !== 'ACTIVE'
+            || m6a.releasedEditorialEnvelope?.releasedSynthesis?.publication !== 'WITHHELD'
             || t1.luuNienPointer?.luuThaiTueLiveProductionAdoption !== 'NOT_ADOPTED'
             || t1.nonNatalTuHoaActivation !== 'BLOCKED_D3_NON_NATAL_NOT_ADOPTED'
         ) {

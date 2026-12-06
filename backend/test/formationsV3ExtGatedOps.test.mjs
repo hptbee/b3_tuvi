@@ -250,10 +250,12 @@ test('gate security: raw caller booleans, simulated capabilities, non-boolean tr
         resolvedReal.authoritySource,
         realCap !== null ? 'VERIFIED_OWNER_CAPABILITY' : 'CLOSED_DEFAULT',
     );
-    assert.equal(resolvedReal.d1BrightnessActive, false);
-    assert.equal(resolvedReal.d3TuHoaActive, false);
+    assert.equal(resolvedReal.d1BrightnessActive, realCap !== null);
+    assert.equal(resolvedReal.d3TuHoaActive, realCap !== null);
     assert.equal(resolvedReal.sp01MarkerActive, false);
     assert.equal(resolvedReal.d7TemporalAdopted, false);
+    assert.equal(resolvedReal.publication, 'WITHHELD');
+    assert.equal(resolvedReal.interpretationAllowed, false);
 
     // createSpecProbeGates rejects spoofed authority flags and coerces non-boolean values strictly to false.
     assert.throws(() => createSpecProbeGates({ approved: true, d3TuHoaActive: true }), /SPOOFED_AUTHORITY_FORBIDDEN/);

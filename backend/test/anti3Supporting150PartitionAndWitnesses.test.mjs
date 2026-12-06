@@ -48,7 +48,7 @@ describe('Anti 3 Supporting-Star Expansion 150 — PR 1 Partition & 110-Unit Can
     pre859Cap = loadPublishedDomainAuthority(REPO_ROOT, now, V3_DOMAIN_AUTHORITY_BASE, PRE_859_V2_AUTHORITY_BASE);
     assert.ok(liveCap, 'Live AUTHORITY_V2 capability must load cleanly');
     assert.ok(pre859Cap, 'Pre-#859 domain authority must load cleanly');
-    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, '84b94e339e3cecacdf661e5ed07ff06caca3804c');
+    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, 'e66d483bd6d244bee657a0181f06be2f9faf6b64');
 
     diskPartition = JSON.parse(fs.readFileSync(PARTITION_PATH, 'utf8'));
     diskRemediation = JSON.parse(fs.readFileSync(REMEDIATION_PATH, 'utf8'));

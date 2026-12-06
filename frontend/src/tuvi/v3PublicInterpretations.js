@@ -34,7 +34,8 @@ export function normalizeV3PublicInterpretations(payload,selection){
    ||(d.availability==='released')!==Boolean(d.interpretations.length))throw Error();
   const seen=new Set();
   for(const c of d.interpretations){
-   if(!exact(c,fields)||c.starId!==selection.starId||c.palace!==selection.palaceId||c.applicability!=='APPLIES'
+   const validKeys=exact(c,fields)||(exact(c,[...fields,'regime'])&&['explicit_rule','derived_rule'].includes(c.regime));
+   if(!validKeys||c.starId!==selection.starId||c.palace!==selection.palaceId||c.applicability!=='APPLIES'
     ||!['favourable','unfavourable','mixed','neutral'].includes(c.polarity)||!Array.isArray(c.cohostStarIds)||new Set(c.cohostStarIds).size!==c.cohostStarIds.length
     ||c.cohostStarIds.some(id=>id===c.starId||!Object.hasOwn(CONTEXT_STAR_NAMES,id))||!Array.isArray(c.paragraphs)||!c.paragraphs.length||c.paragraphs.length>8||!c.paragraphs.every(plain)
     ||!fields.filter(k=>k.endsWith('Vi')).every(k=>plain(c[k]))||!normalizePublicProvenance(c.provenance))throw Error();

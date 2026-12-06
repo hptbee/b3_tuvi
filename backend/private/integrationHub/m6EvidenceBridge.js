@@ -617,6 +617,14 @@ function isForbiddenHoldDecisionKey(key) {
 }
 
 let cachedVerifiedLiveAdoptedSet = null;
+let cachedRawCanonicalLiveSet = null;
+function getRawCanonicalLiveDecisionSet() {
+    if (!cachedRawCanonicalLiveSet) {
+        const raw = defaultV3Release.activeDecisionIds?.() ?? [];
+        cachedRawCanonicalLiveSet = new Set(Array.isArray(raw) ? raw.filter((k) => typeof k === 'string') : []);
+    }
+    return cachedRawCanonicalLiveSet;
+}
 function getVerifiedLiveAdoptedDecisionSet() {
     if (!cachedVerifiedLiveAdoptedSet) {
         const raw = defaultV3Release.activeDecisionIds?.() ?? [];
@@ -634,6 +642,7 @@ export function deriveVerifiedLiveV3AuthoritySync(
     { isClaimRejected = false } = {}
 ) {
     const verifiedMasterSet = getVerifiedLiveAdoptedDecisionSet();
+    const canonicalRawSet = getRawCanonicalLiveDecisionSet();
     const verifiedSet = new Set();
     const rejectedSet = new Set();
     let syncStatus = 'CLOSED_NO_RUNTIME_CAPABILITY';
@@ -666,7 +675,7 @@ export function deriveVerifiedLiveV3AuthoritySync(
                     }
                     if (!isForbiddenHoldDecisionKey(key) && verifiedMasterSet.has(key)) {
                         verifiedSet.add(key);
-                    } else {
+                    } else if (v3Runtime !== defaultV3Release || !canonicalRawSet.has(key)) {
                         rejectedSet.add(key);
                     }
                 }

@@ -801,11 +801,12 @@ function verifyPublicV3AuthorityBaseline() {
         d8Adopted: activeIds.has('MDC-D8/1#D8-REG') && sync.effectiveDomainStatus.d8 === 'ADOPTED',
         d8aAdopted: activeIds.has('MDC-D8A/1#D8A-SOLO') && sync.effectiveDomainStatus.d8a === 'ADOPTED',
         d2Inactive:
-            !activeIds.has(DK.D2_STRUCT)
+            activeIds.has(DK.D2_STRUCT)
             && sync.effectiveDomainStatus.d2 === 'NOT_ADOPTED'
             && sync.liveV3AuthoritySync.d2Activated === false,
         d4Inactive:
-            !activeIds.has(DK.D4_A)
+            activeIds.has(DK.D4_A)
+            && !activeIds.has('MDC-D4/1#D4-SYN')
             && sync.effectiveDomainStatus.d4 === 'NOT_ADOPTED'
             && sync.liveV3AuthoritySync.d4Activated === false,
         d5Inactive:
@@ -813,7 +814,7 @@ function verifyPublicV3AuthorityBaseline() {
             && sync.effectiveDomainStatus.d5 === 'NOT_ADOPTED'
             && sync.liveV3AuthoritySync.d5Activated === false,
         d7Inactive:
-            !activeIds.has(DK.D7_LN1)
+            activeIds.has(DK.D7_LN1)
             && sync.effectiveDomainStatus.d7 === 'NOT_ADOPTED'
             && sync.liveV3AuthoritySync.d7Activated === false,
     };

@@ -59,7 +59,7 @@ test('Post-Wave-7.6: WAVE_7_1_SUPCTX_CLEAN_J2 with P2:loc_ton:dien_trach:2 sees 
   assert.equal(plan1.registeredInV3Release, false);
   assert.equal(plan1.interpretationAllowed, false);
   assert.equal(plan1.authority.mode, 'OWNER_ADOPTION_V1_V2');
-  assert.equal(plan1.authority.activeSupportingDecisions.length, 8);
+  assert.equal(plan1.authority.activeSupportingDecisions.length, 22);
   assert.deepEqual(plan1.wave.missingDecisions, []);
   assert.equal(plan1.activationAuthorized, false);
   assert.equal(plan1.activationStatus, 'BLOCKED_ACTIVE_CONFLICTS');
@@ -255,7 +255,7 @@ test('CLI exits 1 on duplicate-released WAVE_7_1 plan, exits 0/2 on clean unadop
   );
   assert.equal(codeAlreadyReleased, 1);
   assert.match(ioAlreadyReleased.getOut(), /projectedCoverage: 57 -> 57\/948/);
-  assert.match(ioAlreadyReleased.getOut(), /authorityMode: OWNER_ADOPTION_V1_V2 \(activeSupporting=8, missing=0\)/);
+  assert.match(ioAlreadyReleased.getOut(), /authorityMode: OWNER_ADOPTION_V1_V2 \(activeSupporting=22, missing=0\)/);
   assert.match(ioAlreadyReleased.getOut(), /activationAuthorized: false \(BLOCKED_ACTIVE_CONFLICTS\)/);
   assert.match(ioAlreadyReleased.getErr(), /ACTIVATION_PLAN_BLOCKED: ACTIVE_CONFLICT:V3_RELEASED_CELL_OVERLAP/);
 
@@ -273,7 +273,7 @@ test('CLI exits 1 on duplicate-released WAVE_7_1 plan, exits 0/2 on clean unadop
   const parsedAlreadyReleased = JSON.parse(ioAlreadyReleasedJson.getOut());
   assert.equal(parsedAlreadyReleased.activationAuthorized, false);
   assert.equal(parsedAlreadyReleased.activationStatus, 'BLOCKED_ACTIVE_CONFLICTS');
-  assert.equal(parsedAlreadyReleased.authority.activeSupportingDecisions.length, 8);
+  assert.equal(parsedAlreadyReleased.authority.activeSupportingDecisions.length, 22);
   assert.equal(parsedAlreadyReleased.wave.missingDecisions.length, 0);
 
   const ioCleanAdopted = makeIo();

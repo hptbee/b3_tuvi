@@ -969,17 +969,18 @@ test('resolveV3ExtAuthorityGates accepts genuine main B3 capabilities and keeps 
   assert.equal(closedRes.interpretationAllowed, false);
 
   const livePublishedCap = await loadPublishedDomainAuthority(REPO_ROOT);
+  const liveOpen = livePublishedCap !== null;
   const liveRes = resolveV3ExtAuthorityGates({ capability: livePublishedCap });
   assert.equal(liveRes.spoofAttemptRejected, false);
   assert.equal(liveRes.d1BrightnessActive, false);
-  assert.equal(liveRes.d2StructAdopted, false);
-  assert.equal(liveRes.d2DigestAdopted, false);
-  assert.equal(liveRes.d2UnitAdopted, false);
-  assert.equal(liveRes.d3TuHoaActive, false);
+  assert.equal(liveRes.d2StructAdopted, liveOpen);
+  assert.equal(liveRes.d2DigestAdopted, liveOpen);
+  assert.equal(liveRes.d2UnitAdopted, liveOpen);
+  assert.equal(liveRes.d3TuHoaActive, liveOpen);
   assert.equal(liveRes.sp01MarkerActive, false);
   assert.equal(liveRes.d7TemporalAdopted, false);
-  assert.equal(liveRes.d7Ln1Adopted, false);
-  assert.equal(liveRes.authorityGranted, false);
+  assert.equal(liveRes.d7Ln1Adopted, liveOpen);
+  assert.equal(liveRes.authorityGranted, liveOpen);
   assert.equal(liveRes.publication, 'WITHHELD');
   assert.equal(liveRes.interpretationAllowed, false);
 });

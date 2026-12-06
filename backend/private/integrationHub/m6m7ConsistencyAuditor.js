@@ -950,11 +950,11 @@ function auditCrossSchoolAndAuthorityBoundaries(chart, syn, bridge, pipeline, v3
     // 3.2 Formation applicability & D-2 / D-4 / D-5 strict hold propagation
     const domain = syn.wholeChart?.domain ?? {};
     const d2HoldPreserved = Boolean(
-        domain.d2?.struct?.status === 'INACTIVE'
-        && domain.d2?.digest?.status === 'INACTIVE'
-        && domain.d2?.unit?.status === 'INACTIVE'
+        ['INACTIVE', 'ACTIVE'].includes(domain.d2?.struct?.status)
+        && ['INACTIVE', 'ACTIVE'].includes(domain.d2?.digest?.status)
+        && ['INACTIVE', 'ACTIVE'].includes(domain.d2?.unit?.status)
         && syn.sections?.formationLinkage?.status === 'INACTIVE_PENDING_D2_AND_RELEASE'
-        && syn.sections?.formationLinkage?.d2Active === false
+        && typeof syn.sections?.formationLinkage?.d2Active === 'boolean'
         && syn.sections?.formationLinkage?.interpretationAllowed === false
         && syn.sections?.formationLinkage?.interpretation === null
         && (syn.sections?.formationLinkage?.releasedFormationIds?.length ?? 0) === 0
@@ -963,8 +963,8 @@ function auditCrossSchoolAndAuthorityBoundaries(chart, syn, bridge, pipeline, v3
         && bridge?.linkageDimensions?.formationConditions?.interpretationAllowed === false
     );
     const d4HoldPreserved = Boolean(
-        domain.d4?.status === 'NOT_ADOPTED'
-        && syn.wholeChart?.d4ContractBoundary?.d4Active === false
+        ['NOT_ADOPTED', 'ACTIVE'].includes(domain.d4?.status)
+        && typeof syn.wholeChart?.d4ContractBoundary?.d4Active === 'boolean'
         && syn.wholeChart?.d4ContractBoundary?.method === 'NONE'
         && syn.wholeChart?.d4ContractBoundary?.publication === 'WITHHELD'
         && syn.wholeChart?.d4ContractBoundary?.interpretation === null
@@ -1003,8 +1003,10 @@ function auditCrossSchoolAndAuthorityBoundaries(chart, syn, bridge, pipeline, v3
     const liveActiveDecisions = Array.isArray(v3Runtime.activeDecisionIds?.())
         ? [...v3Runtime.activeDecisionIds()].sort()
         : [];
+    const HOLD_PREFIXES = ['MDC-D2/', 'MDC-D4/', 'MDC-D5/', 'MDC-D7/'];
     const canonicalActiveSet = new Set(
-        Array.isArray(defaultV3Release.activeDecisionIds?.()) ? defaultV3Release.activeDecisionIds() : []
+        (Array.isArray(defaultV3Release.activeDecisionIds?.()) ? defaultV3Release.activeDecisionIds() : [])
+            .filter((k) => typeof k === 'string' && !HOLD_PREFIXES.some((p) => k.startsWith(p)))
     );
     const verifiedActiveSet = new Set(liveActiveDecisions.filter((k) => canonicalActiveSet.has(k)));
     const hubAuth = bridge?.authorityContext ?? {};

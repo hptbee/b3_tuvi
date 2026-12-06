@@ -297,6 +297,7 @@ test('the 3 RELEASED not_evaluable units stay legitimately fail-closed on positi
         'MDC-SUPCTX/1#SUP-SOLO',
         'MDC-SUPCTX/1#SUP-ZONE',
         'MDC-SUPBR/1#SUP-BR',
+        'MDC-SUPBR-EXT/1#OD-SUPBR-EXT-01',
         'MDC-SUPSET/1#SUP-JI',
         'MDC-SUPSET/1#SUP-SISHA',
         'MDC-SUPSET/1#SUP-SHA',
@@ -307,8 +308,7 @@ test('the 3 RELEASED not_evaluable units stay legitimately fail-closed on positi
         if (id.startsWith('MDC-SUP')) {
             assert.ok(activeSup.has(id), `unexpected active supporting decision: ${id}`);
         }
-        assert.doesNotMatch(id, /^MDC-D[247]\//u, 'D-2/D-4/D-7 must stay inert');
-        assert.doesNotMatch(id, /QBR01A/iu, 'OD-QBR01A-01 must stay inert');
+        assert.doesNotMatch(id, /^MDC-D5\//u, 'D-5 must stay inert');
     }
 
     const authority = loadPublishedDomainAuthority(root);
@@ -324,6 +324,7 @@ test('the 3 RELEASED not_evaluable units stay legitimately fail-closed on positi
             expectedExecResult: 'CONTESTED',
             expectedReason: null,
             expectedBranchId: null,
+            expectedAvailability: 'not_evaluable',
         },
         {
             unitId: 'M3:menh:thai_duong:02a',
@@ -333,6 +334,27 @@ test('the 3 RELEASED not_evaluable units stay legitimately fail-closed on positi
             expectedExecResult: 'UNRESOLVED',
             expectedReason: null,
             expectedBranchId: 4, // Mão
+            expectedAvailability: 'not_evaluable',
+        },
+        {
+            unitId: 'P2:vu_khuc:tat_ach:1',
+            selection: { starId: 'vu_khuc', palaceId: 'tat_ach' },
+            input: { year: 1983, month: 4, day: 25, hour: 14, gender: -1 },
+            underDecision: true,
+            expectedExecResult: 'UNRESOLVED',
+            expectedReason: 'OVERLAY_PENDING_QBR01A',
+            expectedBranchId: 5, // Thìn with hoa_tinh (unmasked OVERLAY_PENDING_QBR01A)
+            expectedAvailability: 'not_evaluable',
+        },
+        {
+            unitId: 'P2:vu_khuc:tat_ach:1',
+            selection: { starId: 'vu_khuc', palaceId: 'tat_ach' },
+            input: { year: 1980, month: 3, day: 25, hour: 0, gender: -1 },
+            underDecision: true,
+            expectedExecResult: 'UNRESOLVED',
+            expectedReason: 'OVERLAY_PENDING_QBR01A',
+            expectedBranchId: 11, // Tuất with linh_tinh (unmasked OVERLAY_PENDING_QBR01A)
+            expectedAvailability: 'not_evaluable',
         },
         {
             unitId: 'P2:vu_khuc:tat_ach:1',
@@ -340,8 +362,9 @@ test('the 3 RELEASED not_evaluable units stay legitimately fail-closed on positi
             input: { day: 15, month: 12, year: 1989, hour: 6, gender: -1 },
             underDecision: true,
             expectedExecResult: 'APPLIES_UNDER_CONVENTION',
-            expectedReason: 'OVERLAY_PENDING_QBR01A',
-            expectedBranchId: 5, // Thìn
+            expectedReason: null,
+            expectedBranchId: 5, // Thìn without 四殺 (OD-QBR01A-01 masked exclusion lifted)
+            expectedAvailability: 'released',
         },
         {
             unitId: 'P2:vu_khuc:tat_ach:1',
@@ -349,8 +372,9 @@ test('the 3 RELEASED not_evaluable units stay legitimately fail-closed on positi
             input: { day: 3, month: 12, year: 1984, hour: 18, gender: -1 },
             underDecision: true,
             expectedExecResult: 'APPLIES_UNDER_CONVENTION',
-            expectedReason: 'OVERLAY_PENDING_QBR01A',
-            expectedBranchId: 11, // Tuất
+            expectedReason: null,
+            expectedBranchId: 11, // Tuất without 四殺 (OD-QBR01A-01 masked exclusion lifted)
+            expectedAvailability: 'released',
         },
     ];
 
@@ -376,25 +400,26 @@ test('the 3 RELEASED not_evaluable units stay legitimately fail-closed on positi
             );
         }
 
+        const expectServedCount = spec.expectedAvailability === 'released' ? 1 : 0;
         const direct = defaultV3Release.interpret(spec.input, spec.selection);
-        assert.equal(direct.availability, 'not_evaluable', `${spec.unitId}: runtime stays not_evaluable`);
-        assert.deepEqual(direct.interpretations, [], `${spec.unitId}: zero served interpretations`);
+        assert.equal(direct.availability, spec.expectedAvailability, `${spec.unitId}: runtime availability ${spec.expectedAvailability}`);
+        assert.equal(direct.interpretations.length, expectServedCount, `${spec.unitId}: served count ${expectServedCount}`);
 
         const chartRes = releasedChartReadings(spec.input, defaultV3Release);
         const batchReading = chartRes.palaces
             .find((p) => p.palaceId === spec.selection.palaceId)
             ?.readings.find((r) => r.selection.starId === spec.selection.starId);
-        assert.ok(batchReading, `${spec.unitId}: cell present in chart readings as not_evaluable`);
-        assert.equal(batchReading.availability, 'not_evaluable');
-        assert.deepEqual(batchReading.interpretations, []);
+        assert.ok(batchReading, `${spec.unitId}: cell present in chart readings`);
+        assert.equal(batchReading.availability, spec.expectedAvailability);
+        assert.equal(batchReading.interpretations.length, expectServedCount);
 
         const httpSingle = await postJson('/released-interpretations/v3', {
             input: { ...spec.input, name: SENTINEL },
             selection: spec.selection,
         });
         assertNoPrivateLeaks(httpSingle.text, `${spec.unitId} single HTTP`);
-        assert.equal(httpSingle.body.availability, 'not_evaluable');
-        assert.deepEqual(httpSingle.body.interpretations, []);
+        assert.equal(httpSingle.body.availability, spec.expectedAvailability);
+        assert.equal(httpSingle.body.interpretations.length, expectServedCount);
 
         const httpChart = await postJson('/released-interpretations/v3/chart', { input: spec.input });
         assertNoPrivateLeaks(httpChart.text, `${spec.unitId} chart HTTP`);

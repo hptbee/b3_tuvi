@@ -188,16 +188,10 @@ test('Wave 15 prepared cohorts pass structural/editorial/witness preflight, stay
   assert.equal(res.publication, 'WITHHELD');
   assert.equal(res.registeredInV3Release, false);
   assert.equal(res.interpretationAllowed, false);
-  assert.deepEqual(res.authority.activeSupportingDecisions, [
-    'MDC-SUPBR/1#SUP-BR',
-    'MDC-SUPCTX/1#SUP-EX1',
-    'MDC-SUPCTX/1#SUP-SOLO',
-    'MDC-SUPCTX/1#SUP-ZONE',
-    'MDC-SUPGRP/1#SUP-GRP',
-    'MDC-SUPSET/1#SUP-JI',
-    'MDC-SUPSET/1#SUP-SHA',
-    'MDC-SUPSET/1#SUP-SISHA',
-  ]);
+  assert.deepEqual(
+    res.authority.activeSupportingDecisions,
+    SUPPORTING_REACHABLE_DECISION_KEYS.filter((k) => k !== DK.SUP_XIANGSHENG).sort(),
+  );
   assert.equal(res.summary.candidateCount, 12);
   assert.equal(res.summary.distinctCellCount, 12);
   assert.equal(res.summary.authorityUnlockedCount, 11);
@@ -744,16 +738,10 @@ test('Workstream 2 P0 defects: linh_tinh:tai_bach:1 supctx_solo short-circuit, h
     inputs: [batchAPath, batchBPath, batchMPath, batchFPath],
     chartCache: cache,
   });
-  assert.deepEqual(pfCleanAndF.authority.activeSupportingDecisions, [
-    DK.SUP_BR,
-    DK.SUP_EX1,
-    DK.SUP_SOLO,
-    DK.SUP_ZONE,
-    DK.SUP_GRP,
-    DK.SUP_JI,
-    DK.SUP_SHA,
-    DK.SUP_SISHA,
-  ]);
+  assert.deepEqual(
+    pfCleanAndF.authority.activeSupportingDecisions,
+    SUPPORTING_REACHABLE_DECISION_KEYS.filter((k) => k !== DK.SUP_XIANGSHENG).sort(),
+  );
   assert.equal(pfCleanAndF.summary.contractDecisionsUnlockedCount, 30);
   assert.equal(pfCleanAndF.summary.authorityUnlockedCount, 30);
   assert.equal(pfCleanAndF.summary.releaseEligiblePostAuthorityCount, 21);

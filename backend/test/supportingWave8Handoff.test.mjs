@@ -33,6 +33,8 @@ const README_REL = `${HANDOFF_DIR_REL}/README.md`;
 const PRE_859_V2_BASE = 'd539bf6e1f1c0464b448273265ad5457e93b8864';
 const POST_859_TARGET_V2_BASE = '048371b397227c5c585fb26be3c106e1a71eddd7';
 const SUPCTX_S1_S3_KEYS = ['MDC-SUPCTX/1#SUP-EX1', 'MDC-SUPCTX/1#SUP-SOLO', 'MDC-SUPCTX/1#SUP-ZONE'];
+const PRE_859_SHARED_KEYS = ['MDC-D3/1#L-10', 'MDC-P2SETS/1#P2-HAO', 'MDC-P2SETS/1#P2-KONG'];
+const POST_859_SUPPORTING_KEYS = [...PRE_859_SHARED_KEYS, ...SUPCTX_S1_S3_KEYS];
 const P_PATHS = [
   'docs/engineering/release-preparation/supporting-thirty-campaign/batches/batch-p1-yang-tuo-j2/batch.v1.json',
   'docs/engineering/release-preparation/supporting-thirty-campaign/batches/batch-p2-huo-ling-j2/batch.v1.json',
@@ -104,7 +106,7 @@ test('Wave 8 handoff enforces INERT governance, 130/125 deduplication, 0 P1-P4/r
   assert.equal(doc.counts.wave5Units, 105);
   assert.equal(doc.counts.batchOQ1bUnits, 2);
   assert.equal(doc.counts.batchP1P4Units, 23);
-  assert.equal(doc.counts.v3TokenCollisions, 19);
+  assert.equal(doc.counts.v3TokenCollisions, 43);
   assert.equal(doc.counts.totalWitnessControls, 461);
 
   assert.equal(doc.deduplicationProof.disjointPartitionOk, true);
@@ -127,11 +129,11 @@ test('Wave 8 handoff enforces INERT governance, 130/125 deduplication, 0 P1-P4/r
   assert.equal(doc.verification.p1p4Preflight.promotionAuthorized, false);
   assert.equal(doc.verification.conflictsInvolvingP1P4, 0);
   assert.equal(doc.verification.tier1CombinedCleanJ2J1Preflight.preflightValid, true);
-  assert.equal(doc.verification.tier1CombinedCleanJ2J1Preflight.unitCount, 28);
+  assert.equal(doc.verification.tier1CombinedCleanJ2J1Preflight.unitCount, 4);
   assert.equal(doc.verification.tier1CombinedCleanJ2J1Preflight.conflictCount, 0);
   assert.equal(doc.verification.tier1CombinedCleanJ2J1Preflight.promotionAuthorized, false);
   assert.equal(doc.verification.tier1CombinedAll49Preflight.preflightValid, true);
-  assert.equal(doc.verification.tier1CombinedAll49Preflight.unitCount, 31);
+  assert.equal(doc.verification.tier1CombinedAll49Preflight.unitCount, 7);
   assert.equal(doc.verification.tier1CombinedAll49Preflight.conflictCount, 0);
   assert.equal(doc.verification.tier1CombinedAll49Preflight.promotionAuthorized, false);
 
@@ -149,6 +151,7 @@ test('Wave 8 handoff enforces INERT governance, 130/125 deduplication, 0 P1-P4/r
   assert.equal(postVerif.tier1Supctx18Base.promotionAuthorized, false);
 
   const POST_1027_TARGET_V2_BASE = '84b94e339e3cecacdf661e5ed07ff06caca3804c';
+  const POST_1052_TARGET_V2_BASE = 'e66d483bd6d244bee657a0181f06be2f9faf6b64';
   const TIER1_KEYS = [
     'MDC-SUPBR/1#SUP-BR',
     'MDC-SUPGRP/1#SUP-GRP',
@@ -156,7 +159,8 @@ test('Wave 8 handoff enforces INERT governance, 130/125 deduplication, 0 P1-P4/r
     'MDC-SUPSET/1#SUP-SHA',
     'MDC-SUPSET/1#SUP-SISHA',
   ];
-  const isPost1027 = V3_DOMAIN_AUTHORITY_V2_BASE === POST_1027_TARGET_V2_BASE;
+  const isPost1052 = V3_DOMAIN_AUTHORITY_V2_BASE === POST_1052_TARGET_V2_BASE;
+  const isPost1027 = V3_DOMAIN_AUTHORITY_V2_BASE === POST_1027_TARGET_V2_BASE || isPost1052;
   const isPost859 = V3_DOMAIN_AUTHORITY_V2_BASE === POST_859_TARGET_V2_BASE || isPost1027;
   assert.ok(
     V3_DOMAIN_AUTHORITY_V2_BASE === PRE_859_V2_BASE || isPost859,
@@ -166,8 +170,14 @@ test('Wave 8 handoff enforces INERT governance, 130/125 deduplication, 0 P1-P4/r
   const activeKeys = liveAuth.liveActive;
   assert.deepEqual(
     liveAuth.summary.activeSupportingDecisions,
-    isPost1027 ? [...SUPCTX_S1_S3_KEYS, ...TIER1_KEYS].sort() : isPost859 ? SUPCTX_S1_S3_KEYS : [],
-    'Live activeSupportingDecisions must reflect pre-#859 ([]), post-#859 (SUPCTX), or post-#1027 (SUPCTX+Tier-1)',
+    isPost1052
+      ? SUPPORTING_REACHABLE_DECISION_KEYS.filter((k) => k !== DK.SUP_XIANGSHENG).sort()
+      : isPost1027
+        ? [...SUPCTX_S1_S3_KEYS, ...TIER1_KEYS].sort()
+        : isPost859
+          ? SUPCTX_S1_S3_KEYS
+          : [],
+    'Live activeSupportingDecisions must reflect pre-#859 ([]), post-#859 (SUPCTX), post-#1027 (SUPCTX+Tier-1), or post-#1052 (Scope-004)',
   );
 
   const rawOfUnit = loadRawUnitsById();
@@ -179,8 +189,9 @@ test('Wave 8 handoff enforces INERT governance, 130/125 deduplication, 0 P1-P4/r
     assert.ok(Array.isArray(sub.requiredDecisions) && sub.requiredDecisions.length > 0, `Missing requiredDecisions on ${sub.dependencyGroupId}`);
 
     const allSupctxOnly = sub.requiredDecisions.every((k) => SUPCTX_S1_S3_KEYS.includes(k));
+    const allSupctxOrTier1 = sub.requiredDecisions.every((k) => [...SUPCTX_S1_S3_KEYS, ...TIER1_KEYS].includes(k));
     if (sub.conflictFreeUnitIds.length === 0) {
-      assert.equal(allSupctxOnly, true, `${sub.dependencyGroupId} emptied only for released MDC-SUPCTX/1 subsets`);
+      assert.equal(allSupctxOrTier1, true, `${sub.dependencyGroupId} emptied only for released MDC-SUPCTX/1 or Tier-1 W26 J2 subsets`);
       assert.equal(sub.pre859Preflight, null, `Emptied subset ${sub.dependencyGroupId} pre859Preflight must be null`);
       assert.equal(sub.post859Preflight, null, `Emptied subset ${sub.dependencyGroupId} post859Preflight must be null`);
       continue;
@@ -227,7 +238,7 @@ test('Wave 8 handoff enforces INERT governance, 130/125 deduplication, 0 P1-P4/r
     if (livePf.promotionAuthorized) liveAuthorizedSubsetCount += 1;
   }
   assert.equal(post859AuthorizedSubsetCount, 0, 'All 3 MDC-SUPCTX/1 (S1-S3) Tier 1 subsets are now released in Wave 7.6');
-  assert.equal(liveAuthorizedSubsetCount, isPost1027 ? 14 : 0);
+  assert.equal(liveAuthorizedSubsetCount, isPost1027 ? 3 : 0);
 
   for (const u of doc.units) {
     assert.equal(u.publication, 'WITHHELD');
@@ -259,12 +270,12 @@ test('authorityTransitionReadiness & post-#859 capability unlock ONLY MDC-SUPCTX
   assert.ok(tr, 'Missing authorityTransitionReadiness in handoff');
   assert.equal(Object.hasOwn(tr, 'currentRuntime'), false, 'Volatile currentRuntime must not be serialized in deterministic handoff');
   assert.equal(tr.pre859Baseline.v2BaseRevision, PRE_859_V2_BASE);
-  assert.deepEqual(tr.pre859Baseline.activeSupportingKeys, []);
+  assert.deepEqual(tr.pre859Baseline.activeSupportingKeys, PRE_859_SHARED_KEYS);
   assert.equal(tr.pre859Baseline.unlockedPreparedCohortCount, 0);
   assert.equal(tr.pre859Baseline.unlockedTier1ConflictFreeBaseUnitCount, 0);
 
   assert.equal(tr.post859Target.v2BaseRevision, POST_859_TARGET_V2_BASE);
-  assert.deepEqual(tr.post859Target.activeSupportingKeys, SUPCTX_S1_S3_KEYS);
+  assert.deepEqual(tr.post859Target.activeSupportingKeys, POST_859_SUPPORTING_KEYS);
   assert.equal(tr.post859Target.allExpectedInertKeysStayBlocked, true);
   assert.deepEqual(tr.post859Target.unexpectedlyActiveKeys, []);
   assert.equal(tr.post859Target.unlockedPreparedCohortCount, 28);
@@ -276,7 +287,8 @@ test('authorityTransitionReadiness & post-#859 capability unlock ONLY MDC-SUPCTX
   assert.ok(
     liveAuth.summary.trustedBaseRevisionV2 === PRE_859_V2_BASE
     || liveAuth.summary.trustedBaseRevisionV2 === POST_859_TARGET_V2_BASE
-    || liveAuth.summary.trustedBaseRevisionV2 === '84b94e339e3cecacdf661e5ed07ff06caca3804c',
+    || liveAuth.summary.trustedBaseRevisionV2 === '84b94e339e3cecacdf661e5ed07ff06caca3804c'
+    || liveAuth.summary.trustedBaseRevisionV2 === 'e66d483bd6d244bee657a0181f06be2f9faf6b64',
   );
 
   const now = Date.now();
@@ -288,8 +300,8 @@ test('authorityTransitionReadiness & post-#859 capability unlock ONLY MDC-SUPCTX
 
   const preActive = activeDecisions(preCap);
   const postActive = activeDecisions(postCap);
-  assert.deepEqual(SUPPORTING_REACHABLE_DECISION_KEYS.filter((k) => preActive.has(k)), []);
-  assert.deepEqual(SUPPORTING_REACHABLE_DECISION_KEYS.filter((k) => postActive.has(k)), SUPCTX_S1_S3_KEYS);
+  assert.deepEqual([...SUPPORTING_REACHABLE_DECISION_KEYS].filter((k) => preActive.has(k)).sort(), PRE_859_SHARED_KEYS);
+  assert.deepEqual([...SUPPORTING_REACHABLE_DECISION_KEYS].filter((k) => postActive.has(k)).sort(), POST_859_SUPPORTING_KEYS);
 
   const expectedInert = [
     DK.SUP_XIANGSHENG,
@@ -318,7 +330,7 @@ test('authorityTransitionReadiness & post-#859 capability unlock ONLY MDC-SUPCTX
     chartCache: cache,
     authority: postCap,
   });
-  assert.deepEqual(pfPost.authority.activeSupportingDecisions, SUPCTX_S1_S3_KEYS);
+  assert.deepEqual(pfPost.authority.activeSupportingDecisions, POST_859_SUPPORTING_KEYS);
   const unlockedClean = pfPost.candidates.filter(
     (c) => c.authorityUnlocked && !c.hasUnresolvedLeaf && c.extraBlockedOperands.length === 0 && c.extraRegistrationBlockers.length === 0,
   );
@@ -328,9 +340,9 @@ test('authorityTransitionReadiness & post-#859 capability unlock ONLY MDC-SUPCTX
     assert.equal(c.registeredInV3Release, false);
     if (c.authorityUnlocked) {
       assert.equal(
-        c.effectiveRequiredDecisions.every((k) => SUPCTX_S1_S3_KEYS.includes(k)),
+        c.effectiveRequiredDecisions.every((k) => POST_859_SUPPORTING_KEYS.includes(k)),
         true,
-        `${c.unitId} unlocked only if strictly governed by MDC-SUPCTX/1 S1-S3`,
+        `${c.unitId} unlocked only if strictly governed by pre-#859 shared keys + MDC-SUPCTX/1 S1-S3`,
       );
     }
   }
@@ -435,7 +447,11 @@ test('wave71SupctxCleanJ2Variants resolves loc_ton:dien_trach (:2 vs :3) into co
     ['P2:loc_ton:dien_trach:3'],
   );
   assert.equal(
-    isPost859 && (V3_DOMAIN_AUTHORITY_V2_BASE === POST_859_TARGET_V2_BASE || V3_DOMAIN_AUTHORITY_V2_BASE === '84b94e339e3cecacdf661e5ed07ff06caca3804c'),
+    isPost859 && (
+      V3_DOMAIN_AUTHORITY_V2_BASE === POST_859_TARGET_V2_BASE
+      || V3_DOMAIN_AUTHORITY_V2_BASE === '84b94e339e3cecacdf661e5ed07ff06caca3804c'
+      || V3_DOMAIN_AUTHORITY_V2_BASE === 'e66d483bd6d244bee657a0181f06be2f9faf6b64'
+    ),
     isPost859,
   );
 });

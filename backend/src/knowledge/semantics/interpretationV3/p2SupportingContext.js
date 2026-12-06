@@ -42,6 +42,7 @@ const expectedFamily=descriptor=>{
  const kind=[...kinds][0];
  if(kind==='T1'&&!isToanThuPin(descriptor))return 'SUPPORTING_T1';
  if(kind==='TOAN_THU_J2'&&isToanThuPin(descriptor))return 'SUPPORTING_TOAN_THU';
+ if(kind==='SUPPORTING_LEVEL_C_DERIVED'&&!isToanThuPin(descriptor)&&descriptor.families.every(f=>f.sourceKind==='SUPPORTING_LEVEL_C_DERIVED'))return 'SUPPORTING_LEVEL_C_DERIVED';
  return fail('SUPPORTING_CONTEXT_SOURCE_FAMILY');
 };
 

@@ -90,7 +90,7 @@ function assertZeroHanStrings(value, seen = new WeakSet()) {
     }
 }
 
-test('1. resolveBridgeAuthority enforces live Owner AUTHORITY_V2, keeps MDC-SUP*/D-2/D-4/D-5/D-7/SP-01 UNRESOLVED, and rejects all spoof attempts', () => {
+test('1. resolveBridgeAuthority enforces live Owner AUTHORITY_V2, keeps SUP-XIANGSHENG/D-5/SP-01 UNRESOLVED while reflecting Scope-004 gates, and rejects all spoof attempts', () => {
     const liveAuth = resolveBridgeAuthority();
     assertDeepFrozen(liveAuth);
     assert.equal(liveAuth.bridgeVersion, SUPPORTING_BRIDGE_VERSION);
@@ -104,14 +104,23 @@ test('1. resolveBridgeAuthority enforces live Owner AUTHORITY_V2, keeps MDC-SUP*
     assert.equal(liveAuth.publicServingAllowed, false);
     assert.equal(liveAuth.registeredInV3Release, false);
 
-    // Every supporting decision key remains inactive in live AUTHORITY_V2
+    // 22/23 supporting decision keys are active under Scope-004; SUP-XIANGSHENG stays inactive
     for (const supKey of SUPPORTING_REACHABLE_DECISION_KEYS) {
-        assert.equal(liveAuth.activeDecisionKeys.includes(supKey), false, `${supKey} must stay inactive`);
-        assert.equal(liveAuth.inactiveSupportingKeys.includes(supKey), true, `${supKey} must be listed inactive`);
+        const expectedActive = supKey !== DK.SUP_XIANGSHENG;
+        assert.equal(liveAuth.activeDecisionKeys.includes(supKey), expectedActive, `${supKey} active mismatch`);
+        assert.equal(liveAuth.inactiveSupportingKeys.includes(supKey), !expectedActive, `${supKey} inactive list mismatch`);
     }
 
-    // All unadopted gates fail closed as UNRESOLVED / AI_NO_DECISION
-    for (const gateKey of ['supCtx', 'supBr', 'supGrp', 'supSet', 'd2', 'd4', 'd5', 'd7', 'sp01']) {
+    // Adopted Scope-003/004 gates reflect OWNER_ADOPTED; supCtx stays PARTIALLY_ADOPTED (S4 open); d5 & sp01 stay UNRESOLVED
+    for (const gateKey of ['supBr', 'supGrp', 'supSet', 'd2', 'd4', 'd7']) {
+        assert.equal(liveAuth.gates[gateKey].status, 'ADOPTED', `gate ${gateKey} status`);
+        assert.equal(liveAuth.gates[gateKey].gateState, 'OWNER_ADOPTED', `gate ${gateKey} gateState`);
+        assert.equal(liveAuth.gates[gateKey].allActive, true);
+    }
+    assert.equal(liveAuth.gates.supCtx.status, 'PARTIALLY_ADOPTED');
+    assert.equal(liveAuth.gates.supCtx.gateState, 'AI_NO_DECISION');
+    assert.equal(liveAuth.gates.supCtx.allActive, false);
+    for (const gateKey of ['d5', 'sp01']) {
         assert.equal(liveAuth.gates[gateKey].status, 'UNRESOLVED', `gate ${gateKey} status`);
         assert.equal(liveAuth.gates[gateKey].gateState, 'AI_NO_DECISION', `gate ${gateKey} gateState`);
         assert.equal(liveAuth.gates[gateKey].allActive, false);
@@ -422,9 +431,9 @@ test('4. buildFourPalaceSupportingEvidence emits deterministic structural-only M
     assert.equal(ev1.prose, null);
     assert.equal(ev1.score, null);
     assert.equal(ev1.netPolarity, null);
-    assert.equal(ev1.d4SynthesisAuthority, 'UNRESOLVED');
+    assert.equal(ev1.d4SynthesisAuthority, 'ADOPTED');
     assert.equal(ev1.d5VcdAuthority, 'UNRESOLVED');
-    assert.equal(ev1.supportingContractsAuthority, 'UNRESOLVED');
+    assert.equal(ev1.supportingContractsAuthority, 'PARTIALLY_ACTIVE');
     assert.equal(ev1.publication, 'WITHHELD');
     assert.equal(ev1.editorialRelease, 'WITHHELD');
     assert.equal(ev1.interpretationAllowed, false);
@@ -432,6 +441,8 @@ test('4. buildFourPalaceSupportingEvidence emits deterministic structural-only M
     assert.equal(ev1.registeredInV3Release, false);
     assert.deepEqual(Object.keys(ev1.palaces), [...FOUR_SYNTHESIS_PALACES]);
 
+    const liveActiveSet = new Set(resolveBridgeAuthority().activeDecisionKeys);
+    const byUnitId = new Map(fourPalaceCohorts.map((c) => [c.unitId, c]));
     let totalCited = 0;
     for (const pid of FOUR_SYNTHESIS_PALACES) {
         const palEv = ev1.palaces[pid];
@@ -449,7 +460,12 @@ test('4. buildFourPalaceSupportingEvidence emits deterministic structural-only M
         for (const cu of palEv.citedUnits) {
             totalCited += 1;
             assert.equal(cu.palace, pid);
-            assert.equal(cu.statusUnderAuthorityV2, 'UNRESOLVED');
+            const rawCohort = byUnitId.get(cu.unitId);
+            const unitWithSource = typeof rawCohort?.source === 'string' && !rawCohort.p2Unit.source
+                ? { ...rawCohort.p2Unit, source: rawCohort.source }
+                : rawCohort.p2Unit;
+            const expectedLive = evaluateSupportingPendingUnit({ p2Unit: unitWithSource, chart, active: liveActiveSet }).status;
+            assert.equal(cu.statusUnderAuthorityV2, expectedLive);
             assert.equal(cu.prose, null);
             assert.equal(cu.score, null);
             assert.equal(cu.netPolarity, null);

@@ -433,8 +433,8 @@
     "allNonNatalLayersBlocked": true,
     "spoofedTemporalAuthorityBlocked": true,
     "staticPublicPrivateIsolation": {
-      "backendSrcScannedCount": 367,
-      "frontendSrcScannedCount": 96,
+      "backendSrcScannedCount": 378,
+      "frontendSrcScannedCount": 99,
       "backendViolationCount": 0,
       "frontendViolationCount": 0,
       "dockerfileClean": true,
@@ -444,5 +444,5 @@
     "dimension5Passed": true
   },
   "allFiveDimensionsPassed": true,
-  "artifactSha256": "b3010c688e3549a4c1932b3330ae2fe17561ecbf62e4c7d202c08608b64504e9"
+  "artifactSha256": "1d4b9e3027e3b9693de231ecef586b518a165d94bbe054447bb3779d39b1ced9"
 }

@@ -812,15 +812,13 @@ describe('Anti 3 Wave 15 — Formation & Cross-School Stabilization (Workstream 
         assert.equal(lai120.filter((s) => s.isTuChinhVi === true).length, 40);
     });
 
-    it('6. enforces natal-vs-temporal locks, inactive D-2/D-4/D-5/D-7, zero backend/src exposure, and LF-only file hygiene', () => {
+    it('6. enforces natal-vs-temporal locks, Scope-004 minimal boundaries (D-5/D4-SYN inactive), zero backend/src exposure, and LF-only file hygiene', () => {
         const activeIds = defaultV3Release.activeDecisionIds();
         assert.equal(Array.isArray(activeIds), true);
         for (const id of activeIds) {
-            assert.equal(id.startsWith('MDC-D2/'), false);
-            assert.equal(id.startsWith('MDC-D4/'), false);
+            assert.equal(id.startsWith('MDC-D4/1#D4-SYN'), false);
             assert.equal(id.startsWith('D4-SYNTHESIS-METHOD/'), false);
             assert.equal(id.startsWith('MDC-D5/'), false);
-            assert.equal(id.startsWith('MDC-D7/'), false);
         }
 
         assert.equal(D7_WAVE2_BOUNDARY_LOCKS.status, 'INERT_NOT_ADOPTED');

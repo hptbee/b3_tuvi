@@ -56,6 +56,23 @@ it('contract /2 rejects undetermined without a released item, a missing or non-b
  const oldShape=payload();oldShape.schema='b3.v3-public-interpretations/1';delete oldShape.undetermined;expect(normalizeV3PublicInterpretations(oldShape,selection).status).toBe('invalid_response');
  const extra=payload();extra.reviewer='x';expect(normalizeV3PublicInterpretations(extra,selection).status).toBe('invalid_response');
 });
+it('accepts optional typed regime (explicit_rule or derived_rule) and rejects invalid regime values',()=>{
+ const derivedItem={...item(),regime:'derived_rule'};
+ const explicitItem={...item(),regime:'explicit_rule'};
+ const dDerived=normalizeV3PublicInterpretations(payload('released',[derivedItem]),selection);
+ expect(dDerived.status).toBe('available');
+ expect(dDerived.interpretations[0].regime).toBe('derived_rule');
+ const dExplicit=normalizeV3PublicInterpretations(payload('released',[explicitItem]),selection);
+ expect(dExplicit.status).toBe('available');
+ expect(dExplicit.interpretations[0].regime).toBe('explicit_rule');
+ const dOmitted=normalizeV3PublicInterpretations(payload('released',[item()]),selection);
+ expect(dOmitted.status).toBe('available');
+ expect(Object.keys(dOmitted.interpretations[0])).toHaveLength(14);
+ for(const badRegime of [null,undefined,'','LEVEL_C','unknown',123,[],{}]){
+  const bad=payload('released',[{...item(),regime:badRegime}]);
+  expect(normalizeV3PublicInterpretations(bad,selection)).toEqual({status:'invalid_response'});
+ }
+});
 it('abort and fifteen-second deadline terminate public reads, with no raw response fallback',async()=>{
  const controller=new AbortController(),fetcher=vi.fn(()=>new Promise(()=>{}));const request=loadV3PublicInterpretations(birth,selection,{fetcher,signal:controller.signal});controller.abort();expect((await request).status).toBe('unavailable');
  vi.useFakeTimers();try{const timed=loadV3PublicInterpretations(birth,selection,{fetcher});await vi.advanceTimersByTimeAsync(15001);expect((await timed).status).toBe('unavailable');}finally{vi.useRealTimers();}

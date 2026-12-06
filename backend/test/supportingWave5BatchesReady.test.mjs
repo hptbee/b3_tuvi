@@ -415,16 +415,9 @@ test('Wave 5 Tier-1 Batches A–E (42 cohorts / 41 SOURCE_READY cells) satisfy u
 test('All 42 Tier-1 candidates reflect live AUTHORITY_V2 (MDC-SUPCTX/1 S1-S3 + Tier-1 active, SUP-XIANGSHENG UNRESOLVED) and verify witnesses under requiredDecisions', () => {
   const cap = loadPublishedDomainAuthority(ROOT);
   const liveActive = activeDecisions(cap);
-  const expectedActiveSup = new Set([
-    DK.SUP_EX1,
-    DK.SUP_ZONE,
-    DK.SUP_SOLO,
-    DK.SUP_BR,
-    DK.SUP_JI,
-    DK.SUP_SISHA,
-    DK.SUP_SHA,
-    DK.SUP_GRP,
-  ]);
+  const expectedActiveSup = new Set(
+    SUPPORTING_REACHABLE_DECISION_KEYS.filter((k) => k !== DK.SUP_XIANGSHENG),
+  );
   for (const k of SUPPORTING_REACHABLE_DECISION_KEYS) {
     assert.equal(liveActive.has(k), expectedActiveSup.has(k), `${k} live AUTHORITY_V2 mismatch`);
   }

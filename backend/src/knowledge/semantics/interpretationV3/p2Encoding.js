@@ -74,6 +74,9 @@ export function supportingContextFamily(unitId){return [...supportingContextPins
 // The one J2 witness a TOAN_THU_J2 family may cite: fixed source id, edition, path and full LF file SHA-256 (never taken from the packet).
 export const TOAN_THU_J2_SOURCE=Object.freeze({sourceId:'ziwei-quanshu-iztro-transcription',editionId:'iztro-juan2-2f00e2ab0c80',
     path:'docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt',fileLfSha256:'b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7'});
+// Canonical 79-star Level-C general-basis source for SUPPORTING_LEVEL_C_DERIVED units (OD-SUP-DERIVED-01).
+export const SUPPORTING_LEVELC_BASIS_SOURCE=Object.freeze({sourceId:'b3-supporting-star-release-v1-basis',editionId:'supporting-star-release.v1',
+    path:'docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt',fileLfSha256:'b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51'});
 // Supporting successor encodings (supporting-pha-toai-r2-context-registry-pins.v1.json) carry a base id under their own pinned digest:
 // matched by id AND digest, so the unchanged base bytes still resolve to the base registration.
 const supportingPhaToaiR2Pins = JSON.parse(readFileSync(new URL('./supporting-pha-toai-r2-context-registry-pins.v1.json', import.meta.url), 'utf8'));
@@ -124,10 +127,18 @@ function checkedContext(input) {
             if(source.path!==raw.locator.path||raw.locator.source!=='T1'||source.sourceId!=='thai-thu-lang-tan-bien'||hash(span)!==lfSpanSha256||span!==raw.clause)fail('SOURCE_INTEGRITY_FAILURE');
         }else if(supportingFamily.sourceKind==='TOAN_THU_J2'){
             // At least SUPPORTING_T1 strictness, plus: the fixed J2 witness (id, edition, path, full LF hash), a J2 locator only (never T1/J3),
-            // exactly one whole line, and the exact registered star:palace cell.
+            // a bounded whole-line or multiline span (< 16 lines, enforced above), and the exact registered star:palace cell.
             const w=TOAN_THU_J2_SOURCE;
             if(source.path!==w.path||raw.locator.path!==w.path||source.sourceId!==w.sourceId||source.editionId!==w.editionId||source.fileLfSha256!==w.fileLfSha256||hash(text)!==w.fileLfSha256
-                ||raw.locator.source!=='J2'||endLine!==line||hash(span)!==lfSpanSha256||span!==raw.clause||!raw.clause)fail('SOURCE_INTEGRITY_FAILURE');
+                ||raw.locator.source!=='J2'||hash(span)!==lfSpanSha256||span!==raw.clause||!raw.clause)fail('SOURCE_INTEGRITY_FAILURE');
+            if(!Array.isArray(supportingFamily.cells)||!supportingFamily.cells.includes(`${raw.starId}:${raw.palace}`))fail('SUPPORTING_CONTEXT_INVALID_ANCHOR');
+        }else if(supportingFamily.sourceKind==='SUPPORTING_LEVEL_C_DERIVED'){
+            const w=SUPPORTING_LEVELC_BASIS_SOURCE;
+            if(source.path!==w.path||raw.locator.path!==w.path||source.sourceId!==w.sourceId||source.editionId!==w.editionId||source.fileLfSha256!==w.fileLfSha256||hash(text)!==w.fileLfSha256
+                ||raw.locator.source!=='LEVELC_BASIS'||endLine!==line||hash(span)!==lfSpanSha256||span!==raw.clause||!raw.clause
+                ||raw.encodeStatus!=='READY_PENDING_DECISION'||!Array.isArray(raw.blockers)||!raw.blockers.includes('MDC-LEVELC/1#OD-SUP-DERIVED-01'))fail('SOURCE_INTEGRITY_FAILURE');
+            let basisRow=null;try{basisRow=JSON.parse(span);}catch{basisRow=null;}
+            if(!basisRow||typeof basisRow!=='object'||Array.isArray(basisRow)||basisRow.starId!==raw.starId)fail('SOURCE_INTEGRITY_FAILURE');
             if(!Array.isArray(supportingFamily.cells)||!supportingFamily.cells.includes(`${raw.starId}:${raw.palace}`))fail('SUPPORTING_CONTEXT_INVALID_ANCHOR');
         }else fail('SOURCE_INTEGRITY_FAILURE');
         if(!supportingFamily.stars.includes(raw.starId)||!supportingFamily.palaces.includes(raw.palace)||raw.supporting!==true)fail('SUPPORTING_CONTEXT_INVALID_ANCHOR');
@@ -142,7 +153,7 @@ function checkedContext(input) {
     if(family5 && (raw.palace!==family5.palace || !family5.stars.includes(raw.starId)))fail('PALACE_INVALID_ANCHOR');
     // `wave1` marks the shared M3 packet layout; `wave` distinguishes the registration family (3 = Quan Loc, 4 = Tai Bach, 5 = palace families).
     return {...c,registration,wave1:!!family,wave:family1?1:family2?2:family3?3:family4?4:family5?5:0,supportingContext:!!supportingFamily,
-        supportingSourceFamily:supportingFamily?(supportingFamily.sourceKind==='TOAN_THU_J2'?'SUPPORTING_TOAN_THU':'SUPPORTING_T1'):null,quanLocR2:!!familyR2};
+        supportingSourceFamily:supportingFamily?(supportingFamily.sourceKind==='TOAN_THU_J2'?'SUPPORTING_TOAN_THU':supportingFamily.sourceKind==='SUPPORTING_LEVEL_C_DERIVED'?'SUPPORTING_LEVEL_C_DERIVED':'SUPPORTING_T1'):null,quanLocR2:!!familyR2};
 }
 /**
  * Decision keys a palace-family (wave 5) source unit waits on. READY with no blockers -> []. READY_PENDING_DECISION -> its blockers, which
