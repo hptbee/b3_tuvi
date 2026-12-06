@@ -52,7 +52,9 @@ test('pair records and Thái Dương:1 (REVISIONS-30 V3-QA-10) are released on f
  const ledger=JSON.parse(fs.readFileSync(root+'docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json','utf8'));
  for(const id of [THAT_SAT,LIEM_TRINH]){
   const entry=ledger.entries.find(e=>e.starId===tokenOf(id));
-  assert.deepEqual(entry.aiVerification.map(v=>[v.decision,v.reviewedDigest]),[['approved',record(id).contentDigest]],id);
+  const chain=entry.aiVerification.map(v=>[v.decision,v.reviewedDigest]);
+  assert.ok(chain.every(([decision])=>decision==='approved'),id);
+  assert.deepEqual(chain.at(-1),['approved',record(id).contentDigest],id);
  }
  // The current Thất Sát:2 record is its r2 successor (CO-1 supporting-star exclusion); the held batch-1 digest never received a decision here.
  const sat=record(THAT_SAT).definition;

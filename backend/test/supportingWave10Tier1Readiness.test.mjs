@@ -55,7 +55,7 @@ test('all 3 Wave 10 Tier-1 packages pass preflightSupportingBatches cleanly (28 
     assert.equal(
       pf.conflicts.length > 0 &&
         pf.conflicts.every((c) =>
-          ['V3_RELEASE_UNIT_ID_COLLISION', 'V3_REGISTERED_WITHHELD_CELL_OVERLAP'].includes(c.code),
+          ['V3_RELEASE_UNIT_ID_COLLISION', 'V3_REGISTERED_WITHHELD_CELL_OVERLAP', 'V3_RELEASED_CELL_OVERLAP'].includes(c.code),
         ),
       true,
       `Unexpected Wave 10 preflight conflicts: ${JSON.stringify(pf.conflicts)}`,

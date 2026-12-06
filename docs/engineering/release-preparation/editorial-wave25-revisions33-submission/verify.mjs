@@ -165,8 +165,8 @@ export function verifyWave25Revisions33Submission() {
   const liveRevisionsDir = path.join(REPO_ROOT, 'docs/knowledge/releases/v3-interpretation-units/revisions');
   const liveRevFiles = fs.readdirSync(liveRevisionsDir).sort();
   assertCondition(
-    liveRevFiles.length === 35 && liveRevFiles.includes('REVISIONS-32.json') && liveRevFiles.includes('REVISIONS-33.json') && liveRevFiles.includes('REVISIONS-34.json') && liveRevFiles.includes('REVISIONS-35.json'),
-    `Expected 35 committed revisions on live HEAD, got ${liveRevFiles.length}`,
+    liveRevFiles.length >= 42 && liveRevFiles.includes('REVISIONS-32.json') && liveRevFiles.includes('REVISIONS-33.json') && liveRevFiles.includes('REVISIONS-34.json') && liveRevFiles.includes('REVISIONS-35.json') && liveRevFiles.includes('REVISIONS-42.json'),
+    `Expected >= 42 committed revisions on live HEAD, got ${liveRevFiles.length}`,
   );
   assertCondition(manifest.revisionReservation.reservedForThatSat19 === 'REVISIONS-32', 'REVISIONS-32 reservation missing');
   assertCondition(manifest.revisionReservation.reservedUnitId === 'M3:menh:that_sat:19', 'REVISIONS-32 unit mismatch');
@@ -175,7 +175,7 @@ export function verifyWave25Revisions33Submission() {
     r32Cand.revisions32FilePayload?.revisions?.[0]?.starId === manifest.revisionReservation.reservedStarId,
     'REVISIONS-32 candidate starId mismatch',
   );
-  for (const f of ['REVISIONS-32.json', 'REVISIONS-33.json', 'REVISIONS-34.json', 'REVISIONS-35.json']) {
+  for (const f of liveRevFiles.filter((name) => /^REVISIONS-(3[2-9]|[4-9]\d+)\.json$/.test(name))) {
     const revTxt = fs.readFileSync(path.join(liveRevisionsDir, f), 'utf8');
     assertCondition(!revTxt.includes(manifest.revisionReservation.reservedStarId), `M3:menh:that_sat:19 must remain unstaged in ${f}`);
   }
@@ -225,8 +225,8 @@ export function verifyWave25Revisions33Submission() {
   const livePrF = trineFindingsWith(liveCandidates, liveBaseline.unitIds, pr968TrineDisclosureOf);
   assertCondition(livePrF.hard.length === 0 && livePrF.newOffenders.length === 0, 'Live PR #968 trine lint must yield 0 hard + 0 new');
   const candidates = artifact.candidates.map((c) => byStar.get(c.candidateId));
-  const baseline = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'backend/test/fixtures/v3TrineDisclosureBaseline.json'), 'utf8'));
-  assertCondition(baseline.unitIds.length === 75, 'v3TrineDisclosureBaseline.json must remain 75 entries');
+  const baseline = JSON.parse(gitShow('backend/test/fixtures/v3TrineDisclosureBaseline.json'));
+  assertCondition(baseline.unitIds.length === 75, 'historical v3TrineDisclosureBaseline.json at HIST_BASE must have 75 entries');
 
   const mainF = trineFindingsWith(candidates, baseline.unitIds, mainTrineDisclosureOf);
   const prF = trineFindingsWith(candidates, baseline.unitIds, pr968TrineDisclosureOf);

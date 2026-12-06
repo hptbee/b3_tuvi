@@ -12,6 +12,7 @@ import {
   evalPredicateAst,
   mainTrineDisclosureOf,
   pr968TrineDisclosureOf,
+  readHistoricalWave24Inputs,
   trineFindingsWith,
   verifyWave24Editorial75Remediation,
 } from '../../docs/engineering/release-preparation/editorial-wave24-75-baseline-remediation/verify.mjs';
@@ -81,7 +82,7 @@ describe('Anti 2 Wave 24 (A01-A10) — 75-Unit Baseline Trine & Opposite-Palace 
     assert.deepEqual(doc.workstreamA10HandoffIndex.revisionReservationPolicy.wave24ReservedRevisionIds, []);
     assert.deepEqual(doc.workstreamA10HandoffIndex.revisionReservationPolicy.wave24ReservedQaFindingIds, []);
 
-    const inputs = readV3Inputs(V3_LIBRARY);
+    const { inputs } = readHistoricalWave24Inputs();
     const packet = JSON.parse(inputs.packet);
     const byStar = new Map(packet.records.map((r) => [r.starId, r]));
 

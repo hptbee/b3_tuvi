@@ -378,7 +378,13 @@ export const RECORDED_V3_QA_FINDINGS=Object.freeze({
   ["exclusionVi omits/misstates AST disclosure for BOTH_OPPOSITE_AND_TRINE on P2:thien_luong:thien_di:1"],undefined,{kind:'ai-agent',agent:'antigravity-argon',model:'gemini-4-carbon-high'}),
  // P2:thien_luong:tu_tuc:1 (approved digest 189101be…)
  'V3-QA-178':qaEntry('v3u-UDI6dGhpZW5fbHVvbmc6dHVfdHVjOjE','189101be16e0352927056cdb9bf44b2cbcd2e030b422fd483c59f95696aa4684','b1311849f54f19e68d14d72563a092ca22f19124fc972a176408e713fd64017c',
-  ["exclusionVi omits/misstates AST disclosure for TRINE_ONLY on P2:thien_luong:tu_tuc:1"],undefined,{kind:'ai-agent',agent:'antigravity-argon',model:'gemini-4-carbon-high'})
+  ["exclusionVi omits/misstates AST disclosure for TRINE_ONLY on P2:thien_luong:tu_tuc:1"],undefined,{kind:'ai-agent',agent:'antigravity-argon',model:'gemini-4-carbon-high'}),
+ // P2:tham_lang:phuc_duc:2 (W25-D-03 sentenceMap empty sourceIds; approved digest 28f191a4…)
+ 'V3-QA-179':qaEntry('v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjI','28f191a4c451444b41f6f22027e770fffc9e07e6e29c868fee2fabdae403ae21','aecf046952e645e12a6dc5583024c7a7cd547f95ece4a3f1f5c477bb8af344fe',
+  ["sentenceMap carries empty sourceIds [] on exclusionVi, cautionVi, relationNoticeVi, and sourceDisclosureVi despite citable J2-PALACE-HEADING, J2-800, J2-CONTEXT"],undefined,{kind:'ai-agent',agent:'antigravity-argon',model:'gemini-4-carbon-high'}),
+ // P2:thien_luong:no_boc:2 (W25-D-04 legacy non-array sentenceMap + internal convention/peer leak; approved digest 898a8e21…)
+ 'V3-QA-180':qaEntry('v3u-UDI6dGhpZW5fbHVvbmc6bm9fYm9jOjI','898a8e2111d2b4475d9a792e2ca6c4d47b55c9f2870d3a9e8c094fea870d2682','2c38725bbcf72345cc5bdaaba42f4114a40c6940e279c020cbdfd807d6aab514',
+  ["sentenceMap is a legacy non-array object using paragraphs[0] instead of canonical 8-entry array","relationNoticeVi/detailVi/exclusionVi expose internal convention codes (DIRECTIONAL SCOPE-1/D-8a), unreleased peer quotes, and editor imperatives"],undefined,{kind:'ai-agent',agent:'antigravity-argon',model:'gemini-4-carbon-high'})
 });
 const QA_MODELS=['claude-opus-5-5','claude-fable-5-1','gemini-4-carbon-high','gemini-4-hydrogen-high','gemini-4-carbon-medium'];
 /** The listed QA findings of (starId, digest). Listing alone withholds that digest (fail closed). */

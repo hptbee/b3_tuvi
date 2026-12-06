@@ -4,17 +4,17 @@
   "policy": "b3-release-policy/3",
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
-    "packetSha256": "3669f448dbfa75d10fe2e8dc7a75355763e91ef6980d614251400543cf7291fd",
-    "aiLedgerSha256": "7aa1fe5be5bf4d94cf1a36fd697f7f9b3a63441b400a882930f223ec1e41aee2",
+    "packetSha256": "0f6f57ed9c711602d186c3b5b430584c86035b9815dfe32a6b788f6e81f1453c",
+    "aiLedgerSha256": "e14f3396b7a78658e5a2663b327edc6ee3af28e484183a0fd0eda2bda08ceab7",
     "aiReviewersSha256": "8ee8fb173ad286d1a2bd6dc03356ba633a8f96c46904c63b258b7d8a3444471a",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "47a672094f414d0b76a7d2702f19bc74efb95f5eaf29f17fbc872b23714687d1"
+    "reportsSha256": "220602436b942c31e901321051e467cce027dc5ac78b1c1b2577f89e255a4518"
   },
   "candidates": [
     {
       "candidateId": "v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjI",
       "publication": "released",
-      "contentDigest": "28f191a4c451444b41f6f22027e770fffc9e07e6e29c868fee2fabdae403ae21",
+      "contentDigest": "6fbd9be424704ea176ceb1ce7b16caa11bc18f9fddba860026ace95d9be89dcf",
       "publicContent": {
         "starId": "tham_lang",
         "palace": "phuc_duc",
@@ -69,7 +69,7 @@
     {
       "candidateId": "v3u-UDI6dGhpZW5fbHVvbmc6bm9fYm9jOjI",
       "publication": "released",
-      "contentDigest": "898a8e2111d2b4475d9a792e2ca6c4d47b55c9f2870d3a9e8c094fea870d2682",
+      "contentDigest": "d7773d3e9c2f7a50d73b0419aa94fff79f67bd5cb0290d5936fced99cd55e066",
       "publicContent": {
         "starId": "thien_luong",
         "palace": "no_boc",
@@ -81,10 +81,10 @@
           "Toàn Thư luận Thiên Lương tại cung Nô Bộc: khi đồng cung Thiên Cơ, người hầu hoặc kẻ dưới “không một lòng”. Câu này giữ nhận định bất lợi của nguồn về quan hệ chủ–người hầu trong cách gọi truyền thống."
         ],
         "conditionVi": "Thiên Lương và Thiên Cơ phải cùng ở cung Nô Bộc. Không áp cho Thiên Lương đứng riêng, đồng cung Thiên Đồng, hay chỉ được Thiên Cơ chiếu đến.",
-        "exclusionVi": "Câu riêng không nêu điều kiện loại trừ và không nêu yêu cầu độ sáng, Tứ Hóa, tuổi hoặc giới tính. Không tự đổi đối tượng thành mọi bạn bè, đồng nghiệp hoặc mọi quan hệ xã hội.",
+        "exclusionVi": "Câu riêng không nêu điều kiện loại trừ và không nêu yêu cầu độ sáng, Tứ Hóa, tuổi hoặc giới tính. Lời luận chỉ nói về quan hệ người hầu, kẻ dưới trong ngữ cảnh mục Nô Bộc truyền thống, không mở rộng sang mọi bạn bè, đồng nghiệp hay quan hệ xã hội.",
         "cautionVi": "“Không một lòng” là nhận định bất lợi trong sách cổ về người hầu/kẻ dưới của cách này, không phải kết luận chắc chắn rằng một người cụ thể sẽ phản bội hay có phẩm chất xấu.",
-        "sourceExplanationVi": "Đối tượng được kế thừa từ mục Nô Bộc và câu mở đầu “Thiên Lương, nô nhiều, vượng chủ”. Sau biến thể Thiên Đồng “có người hầu giữ nhà”, câu “Thiên Cơ đồng, không một lòng” là một biến thể khác. Phải giữ tách biệt cặp Thiên Lương–Thiên Cơ với cặp Thiên Lương–Thiên Đồng; không lấy lời thuận ở câu đầu hoặc câu Thiên Đồng để làm nhẹ lời bất lợi này.",
-        "relationNoticeVi": "Câu “không một lòng” ngược chiều với câu mở đầu thuận lợi của mục Thiên Lương. Cách giữ riêng lời mở đầu khi có biến thể Thiên Cơ thuộc quy ước tạm thời DIRECTIONAL (SCOPE-1/D-8a) của hồ sơ hiện có, không phải điều kiện do nguyên văn nêu. Phạm vi câu mở đầu chưa có lựa chọn chung; đề xuất này chỉ đưa câu đồng cung Thiên Cơ ra xét và không công bố lời mở đầu.",
+        "sourceExplanationVi": "Đối tượng người hầu, kẻ dưới được xác định theo ngữ cảnh mục Nô Bộc của dòng Thiên Lương; câu “Thiên Cơ đồng, không một lòng” giữ sắc thái bất lợi của 不一心. Cặp Thiên Lương–Thiên Cơ là trường hợp riêng, tách biệt với câu mở đầu của dòng Thiên Lương và với trường hợp đồng cung Thiên Đồng, không cộng gộp sắc thái từ các câu khác trong cùng dòng.",
+        "relationNoticeVi": "Còn điểm chưa thống nhất: khi Thiên Lương đồng cung Thiên Cơ tại Nô Bộc, chỉ đọc câu riêng bất lợi này hay đọc thêm câu mở đầu mang nghĩa thuận lợi của dòng Thiên Lương. Cách đọc thay thế không dùng câu mở đầu khi có biến thể Thiên Cơ; cách đọc bổ sung vẫn xét riêng từng câu mà không triệt tiêu sắc thái bất lợi của lời “không một lòng”. Các câu khác trong dòng Thiên Lương không thuộc lời diễn giải này.",
         "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Nô Bộc, dòng Thiên Lương.",
         "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
       },

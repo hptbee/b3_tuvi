@@ -198,8 +198,8 @@ export function evaluateWithheld11Readiness(root = DEFAULT_ROOT) {
         w25EditorialRemediations: {
             'W25-D-01': 'REMEDIATED_AND_RELEASED (P2:loc_ton:thien_di:1 via V3-QA-102 / REVISIONS-34)',
             'W25-D-02': 'REMEDIATED_AND_RELEASED (P2:da_la:quan_loc:1 via V3-QA-103 / REVISIONS-34)',
-            'W25-D-03': 'OPEN_POST_RELEASE_AUDIT (P2:tham_lang:phuc_duc:2 empty sentenceMap sourceIds; released record)',
-            'W25-D-04': 'OPEN_POST_RELEASE_AUDIT (P2:thien_luong:no_boc:2 non-canonical sentenceMap schema; released record)'
+            'W25-D-03': 'REMEDIATED_AND_RELEASED (P2:tham_lang:phuc_duc:2 via V3-QA-179 / REVISIONS-42)',
+            'W25-D-04': 'REMEDIATED_AND_RELEASED (P2:thien_luong:no_boc:2 via V3-QA-180 / REVISIONS-42)'
         },
         items
     };

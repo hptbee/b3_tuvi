@@ -23,6 +23,7 @@ const witnesses = JSON.parse(fs.readFileSync(root + 'docs/engineering/release-pr
 // The prepared (base) digest was rejected; REVISIONS-7 revised its text to the released digest.
 const digest = '0e0ee7bbf792b2a03c7a81b823ec72954d5b44a1ed9a94d87a78c3198b69f67b';
 const releasedDigest = 'd708352c83f481145c62b9ee1a6b403e2852ebc3d5333da2f48699f1ef76707e';
+const trineRevisedDigest = V3_COMMITTED_RELEASED_DIGESTS[token];
 
 test('exactly one prepared record registers; all four prepared digests and existing releases are preserved', () => {
     assert.equal(inputs.revisionProblem, null);
@@ -35,7 +36,7 @@ test('exactly one prepared record registers; all four prepared digests and exist
     ]);
     // Only the Vietnamese editorial text and its derived identity differ from the prepared record.
     assert.deepEqual(record.definition, prepared[3].definition);
-    assert.equal(record.contentDigest, releasedDigest);
+    assert.equal(record.contentDigest, trineRevisedDigest);
     assert.equal(record.sourceRevision, prepared[3].sourceRevision);
     assert.equal(prepared[3].sourceRevision, '747dc7fb497bc3e639efe81e75b57383314281a3ed1edf94a09f9bf6f08ee460');
     assert.deepEqual(prepared.slice(0, 3).map(r => V3_UNIT_IDS.includes(r.definition.unitId)), [false, false, false]);
@@ -48,12 +49,12 @@ test('exactly one prepared record registers; all four prepared digests and exist
     assert.deepEqual(Object.fromEntries(artifact.candidates.filter(c => c.publication === 'released').map(c => [c.candidateId, c.contentDigest])), V3_COMMITTED_RELEASED_DIGESTS);
     assert.deepEqual(evaluation.records.find(r => r.starId === token).reasons, []);
     assert.deepEqual(JSON.parse(inputs.aiLedger).entries.find(e => e.starId === token).aiVerification.map(d => [d.decision, d.profileId, d.reviewedDigest]),
-        [['rejected', 'claude-opus-editorial', digest], ['approved', 'claude-opus-editorial', releasedDigest]]);
+        [['rejected', 'claude-opus-editorial', digest], ['approved', 'claude-opus-editorial', releasedDigest], ['approved', 'carbon-high-editorial', trineRevisedDigest]]);
 });
 
 test('canonical bundle is exact, intact and approved at the released digest; siblings and tampered sources cannot register', () => {
     const b = buildV3Bundle(token, {root});
-    assert.equal(b.contentDigest, releasedDigest);
+    assert.equal(b.contentDigest, trineRevisedDigest);
     assert.deepEqual(b.definition, record.definition);
     assert.ok(b.citations.every(c => !c.unavailable));
     assert.equal(b.currentEvaluation.checks.integrity, true);

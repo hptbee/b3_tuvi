@@ -333,7 +333,7 @@ function readRepoJson(relPath) {
   if (relPath === 'backend/src/knowledge/v3Release/v3-release.v1.json') {
     const liveJson = JSON.parse(liveRaw);
     assertCondition(
-      sha256Lf(liveRaw) === 'ef5d375eab0352711b909735bff012ca9c45515ceabbdda77087d111d86473b2'
+      sha256Lf(liveRaw) === '21369ec67c89956f07546102e93d712e2755e2a196b28d66b132f6ffdec0f297'
         && Array.isArray(liveJson.candidates)
         && liveJson.candidates.length === 281
         && liveJson.candidates.filter((c) => c.publication === 'released').length === 270,
@@ -510,12 +510,15 @@ export function buildArtifact() {
   assertCondition(REGISTERED_SUPPORTING_UNIT_IDS.length === 68, `Expected 68 registered supporting units`);
   assertCondition(new Set(REGISTERED_SUPPORTING_UNIT_IDS).size === 68, `Duplicate registered supporting unitId`);
 
-  // Check historical REVISIONS-1..33 from HIST_BASELINE_SHA + confirm live REVISIONS-1..35 on disk
+  // Check historical REVISIONS-1..33 from HIST_BASELINE_SHA + confirm live REVISIONS-1..42 on disk
   const revDir = path.join(REPO_ROOT, 'docs/knowledge/releases/v3-interpretation-units/revisions');
   const liveRevFiles = fs.readdirSync(revDir).filter((f) => f.endsWith('.json')).sort(
     (a, b) => Number(a.match(/\d+/)[0]) - Number(b.match(/\d+/)[0]),
   );
-  assertCondition(liveRevFiles.length === 35, `Expected REVISIONS-1..35 on live HEAD, got ${liveRevFiles.length}`);
+  assertCondition(
+    liveRevFiles.length >= 42 && liveRevFiles.includes('REVISIONS-35.json') && liveRevFiles.includes('REVISIONS-42.json'),
+    `Expected REVISIONS-1..42 on live HEAD, got ${liveRevFiles.length}`,
+  );
   const revFiles = [...histRevNames].sort((a, b) => Number(a.match(/\d+/)[0]) - Number(b.match(/\d+/)[0]));
   const supTokens = new Set(REGISTERED_SUPPORTING_UNIT_IDS.map(tokenOf));
   const revIndexByToken = new Map();
