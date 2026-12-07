@@ -300,8 +300,8 @@ test('createV3Interpreter.warm() is idempotent, lazy-free, and fails closed once
 test('full 270/270 released V3 units serve on real ENGINE_CAST charts (267 served + 3 contract-held not_evaluable; 0/11 WITHHELD served)', () => {
     assert.equal(defaultV3Release.warm(), true);
     assert.equal(defaultV3Release.warm(), true);
-    assert.equal(defaultV3Release.releasedCount(), 312);
-    assert.equal(releasedCandidates.length, 312);
+    assert.equal(defaultV3Release.releasedCount(), 451);
+    assert.equal(releasedCandidates.length, 451);
     assert.equal(withheldCandidates.length, 11);
 
     const withheldUnitIds = new Set(withheldCandidates.map((c) => unitIdOf(c.candidateId)));
@@ -366,7 +366,7 @@ test('full 270/270 released V3 units serve on real ENGINE_CAST charts (267 serve
         .map((c) => unitIdOf(c.candidateId))
         .filter((id) => !servedUnits.has(id))
         .sort();
-    assert.equal(servedUnits.size, 310, `expected 310 served units; missing ${remainingOutsideHeld().join(', ')}`);
+    assert.equal(servedUnits.size, 449, `expected 449 served units; missing ${remainingOutsideHeld().join(', ')}`);
     assert.deepEqual(unservedReleased, [...EXPECTED_HELD_UNITS]);
 
     // Verify both remaining released units honestly evaluate to not_evaluable on positive host charts

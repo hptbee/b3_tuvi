@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithful controlled Level-C derived projection of phuong_cac general basis (line 47, Quanshu Q2:120/Quanji Q3 placement verse) onto huynh_de with explicit disclosure that no direct 12-palace clause exists."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review in Conversation ID 048e239d-2ad1-4852-a49f-98270f6ee354; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6cGh1b25nX2NhYzpodXluaF9kZTox.bundle.json; reviewedDigest ffa0a1d06a91039766b57de8721311cb793c1d0fa60695a39a26ab85a9ac5a40; cross-checked against supporting-general-basis-79.txt, SUP-LEVELC.ai-delegated.v2.json, supporting-star-release.v1.json, and SUPPORTING_DECISION_CONTRACT_LEVELC.md.",
+  "reviewedAt": "2026-12-07T01:32:00Z",
+  "reviewedDigest": "ffa0a1d06a91039766b57de8721311cb793c1d0fa60695a39a26ab85a9ac5a40",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6cGh1b25nX2NhYzpodXluaF9kZTox",
+  "summary": "Approved P2:phuong_cac:huynh_de:1 under b3-ai-editorial-rubric/1 and MDC-LEVELC/1#OD-SUP-DERIVED-01: all 7 dimensions pass with faithful cat-than placement-verse projection, exact occupation condition, preserved favourable polarity, and unresolved source/rights statuses.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

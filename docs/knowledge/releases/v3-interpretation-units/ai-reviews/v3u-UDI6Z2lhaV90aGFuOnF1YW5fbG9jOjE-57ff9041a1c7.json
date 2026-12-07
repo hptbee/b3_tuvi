@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithful controlled Level-C derived projection of giai_than general profile (supporting-star-release.v1.json shared 3-star favourable basis; line 39) onto quan_loc with explicit Dien Trach/Tai Bach adverse-clause boundary and no direct 12-palace clause disclosure."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review in Conversation ID 048e239d-2ad1-4852-a49f-98270f6ee354; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6Z2lhaV90aGFuOnF1YW5fbG9jOjE.bundle.json; reviewedDigest 57ff9041a1c7684e967bc277c9d600a66dee95918540e6c49f95ec57a7133a6c; cross-checked against supporting-general-basis-79.txt, SUP-LEVELC.ai-delegated.v2.json, supporting-star-release.v1.json, and SUPPORTING_DECISION_CONTRACT_LEVELC.md.",
+  "reviewedAt": "2026-12-07T01:32:00Z",
+  "reviewedDigest": "57ff9041a1c7684e967bc277c9d600a66dee95918540e6c49f95ec57a7133a6c",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6Z2lhaV90aGFuOnF1YW5fbG9jOjE",
+  "summary": "Approved P2:giai_than:quan_loc:1 under b3-ai-editorial-rubric/1 and MDC-LEVELC/1#OD-SUP-DERIVED-01: all 7 dimensions pass with faithful projection, exact occupation condition, explicit shared-entry and Dien Trach/Tai Bach adverse-clause limits, and unresolved source/rights statuses.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

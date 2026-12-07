@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Conversation ID cfb4594c-a246-4d15-be2f-58111b0ebd63; profile carbon-high-editorial; model gemini-4-carbon-high; reviewed v3u-UDI6cGhvbmdfY2FvOnF1YW5fbG9jOjE.bundle.json (reviewedDigest 8505da985a615918cace06e8f1efa3b0c0c7335d858c830ae38ac88728645fc8) against supporting-general-basis-79.txt (L66), SUP-LEVELC.ai-delegated.v2.json, and SUPPORTING_DECISION_CONTRACT_LEVELC.md.",
+  "reviewedAt": "2026-12-07T01:32:00Z",
+  "reviewedDigest": "8505da985a615918cace06e8f1efa3b0c0c7335d858c830ae38ac88728645fc8",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6cGhvbmdfY2FvOnF1YW5fbG9jOjE",
+  "summary": "Approved under b3-ai-editorial-rubric/1: P2:phong_cao:quan_loc:1 faithfully projects the shared Thai Phụ – Phong Cáo profile onto Quan Lộc under MDC-LEVELC/1, preserves mixed polarity without softening vanity/showiness, notes non-co-occupancy, and keeps sourceAuthentication/rights UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

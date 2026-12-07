@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithfully projects released general profile for luc_si (line 28, Toàn Thư q.2 line 101: Hỏa, chủ quyền thế) to phu_the under MDC-LEVELC/1#OD-SUP-DERIVED-01 without fabricating palace-specific quotes."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session 96c780a3-a7a7-4e3e-996a-e1280d4ce196, profile carbon-high-editorial, model gemini-4-carbon-high, bundle v3u-UDI6bHVjX3NpOnBodV90aGU6MQ.bundle.json, reviewedDigest 04478a6f21509aba92a25e58eeab0fd8041ae83a8c3a4ce7f481c92e2150ddc2; cross-checked against supporting-general-basis-79.txt (line 28) and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T01:32:00Z",
+  "reviewedDigest": "04478a6f21509aba92a25e58eeab0fd8041ae83a8c3a4ce7f481c92e2150ddc2",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6bHVjX3NpOnBodV90aGU6MQ",
+  "summary": "Approved P2:luc_si:phu_the:1 under b3-ai-editorial-rubric/1: controlled Level-C derived projection is faithful to the released general profile, preserves favourable polarity and natal occupation conditions, uses clean Vietnamese, and keeps source authentication and rights UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

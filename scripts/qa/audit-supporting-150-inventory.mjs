@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { PALACE_FUNCTION_ORDER } from '../../backend/src/engine/palaceCatalog.js';
 import { canonicalJson } from '../../backend/src/knowledge/stars/starContent.js';
-import { SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS, unitIdOf } from '../../backend/src/knowledge/v3Release/v3Content.js';
+import { SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS, SUPPORTING_LEVELC_UNIT_IDS, unitIdOf } from '../../backend/src/knowledge/v3Release/v3Content.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const prep = 'docs/engineering/release-preparation';
@@ -130,7 +130,8 @@ export function auditSupporting150Inventory({ read = file => readFileSync(path.j
     }
     check([...partitionBaselineReleased].every(c => released.has(c)), 'RELEASED_CELL_REGRESSION', 'partition');
     const explicitS004Cells = union(SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS.map(id => id.split(':').slice(1, 3).join(':')));
-    check([...released].every(c => partitionBaselineReleased.has(c) || wave8AllCells.has(c) || qCells.has(c) || explicitS004Cells.has(c)), 'UNEXPECTED_RELEASED_CELL', 'partition');
+    const levelCCells = union(SUPPORTING_LEVELC_UNIT_IDS.map(id => id.split(':').slice(1, 3).join(':')));
+    check([...released].every(c => partitionBaselineReleased.has(c) || wave8AllCells.has(c) || qCells.has(c) || explicitS004Cells.has(c) || levelCCells.has(c)), 'UNEXPECTED_RELEASED_CELL', 'partition');
     const baselinePreparedCells = union([...wave8AllCells].filter(c => !partitionBaselineReleased.has(c)));
     for (const row of partition.cells) {
         check(row.cell === `${row.starId}:${row.palaceId}`, 'PARTITION_CELL_IDENTITY_MISMATCH', row.cell);

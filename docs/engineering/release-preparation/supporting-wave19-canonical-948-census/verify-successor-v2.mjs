@@ -131,8 +131,8 @@ export function buildSuccessorV2Payload() {
       const liveV3 = JSON.parse(text);
       assert(
         Array.isArray(liveV3.candidates)
-          && liveV3.candidates.length === 323
-          && liveV3.candidates.filter((c) => c.publication === 'released').length === 312,
+          && liveV3.candidates.length === 462
+          && liveV3.candidates.filter((c) => c.publication === 'released').length === 451,
         'Live v3-release.v1.json baseline count drift',
       );
       text = execFileSync(

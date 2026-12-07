@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithful controlled Level-C derived projection of hi_than general basis (line 32, Quanshu Q2:107) onto huynh_de with explicit disclosure that no direct 12-palace clause exists."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review in Conversation ID 048e239d-2ad1-4852-a49f-98270f6ee354; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6aGlfdGhhbjpodXluaF9kZTox.bundle.json; reviewedDigest be3c45569c0aef14f4f9998ea9286138532b26fb1d52a0f964de6ce77d8a808c; cross-checked against supporting-general-basis-79.txt, SUP-LEVELC.ai-delegated.v2.json, supporting-star-release.v1.json, and SUPPORTING_DECISION_CONTRACT_LEVELC.md.",
+  "reviewedAt": "2026-12-07T01:32:00Z",
+  "reviewedDigest": "be3c45569c0aef14f4f9998ea9286138532b26fb1d52a0f964de6ce77d8a808c",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6aGlfdGhhbjpodXluaF9kZTox",
+  "summary": "Approved P2:hi_than:huynh_de:1 under b3-ai-editorial-rubric/1 and MDC-LEVELC/1#OD-SUP-DERIVED-01: all 7 dimensions pass with faithful general-basis projection, exact occupation condition, preserved favourable polarity, clean Vietnamese, and unresolved source/rights statuses.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

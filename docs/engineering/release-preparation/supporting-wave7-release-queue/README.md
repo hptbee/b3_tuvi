@@ -7,8 +7,8 @@
 
 | Metric | Live Count / Value | Source / Invariant |
 | --- | --- | --- |
-| Canonical V3 release artifact | `312/323 RELEASED`, `11 WITHHELD` | [`v3-release.v1.json`](../../../../backend/src/knowledge/v3Release/v3-release.v1.json) (LF SHA-256 `f0df20b8671c78bc8059ac675871a0aceec4abf55f7c48a7e729a577ff921562`) |
-| Supporting V3 contextual baseline | `108/109 RELEASED` across `87/948` cells | `1` `REGISTERED_WITHHELD` (`P2:loc_ton:dien_trach:1`, `HOLD_DO_NOT_SUBMIT`) |
+| Canonical V3 release artifact | `451/462 RELEASED`, `11 WITHHELD` | [`v3-release.v1.json`](../../../../backend/src/knowledge/v3Release/v3-release.v1.json) (LF SHA-256 `c55d30fc3d1bccfd8acdb7c8f34e18f37b5b3df7ebc89680308bf0ffe5c0281e`) |
+| Supporting V3 contextual baseline | `247/248 RELEASED` across `226/948` cells | `1` `REGISTERED_WITHHELD` (`P2:loc_ton:dien_trach:1`, `HOLD_DO_NOT_SUBMIT`) |
 | Prepared Batches A–N pool | `105` cohorts across `100` distinct cells (`0` validation errors) | `52` clean, `53` partial/ext-gated, `81` explicit preflight overlaps |
 | Source & rights eligibility (`SA-13` / `b3-release-policy/3`) | `102` policy-eligible (`98` J2 + `4` Wikisource J1) / `3` locator-gated | `sourceAuthentication: UNRESOLVED`, `rights: UNRESOLVED` (disclosed via `PROVENANCE_NOTE_VI`) |
 | Batch O remaining `SOURCE_READY` (`SA-09`) | `12` unprepared cells (`2` `Q1b` INERT specs, `1` D-7, `9` Tân Biên fail-closed) | [`batch-o-remaining-12-source-ready.v1.json`](../supporting-wave6-expansion/sa09-remaining-12-source-ready/batch-o-remaining-12-source-ready.v1.json) |
@@ -18,13 +18,13 @@
 
 | Phase A Bucket | Cohorts | Cells (Net-New Over V3) | Policy-Eligible / Gated | Required Contracts | Projected Cells (`SA-14` Wave) |
 | --- | ---: | ---: | :---: | --- | --- |
-| `WAVE_7_1_SUPCTX_CLEAN_J2` | 20 | 19 (0) | 20 / 0 | `MDC-SUPCTX/1` | 87 -> 87/948 |
-| `WAVE_7_2_SUPBR_CLEAN_J2` | 8 | 8 (0) | 8 / 0 | `MDC-SUPBR/1`, `MDC-SUPCTX/1` | 87 -> 87/948 |
-| `WAVE_7_3_SUPSET_CLEAN_J2` | 15 | 15 (0) | 15 / 0 | `MDC-SUPBR/1`, `MDC-SUPCTX/1`, `MDC-SUPSET/1` | 87 -> 87/948 |
-| `WAVE_7_4_SUPGRP_CLEAN_J1_J2` | 6 | 6 (4) | 6 / 0 | `MDC-SUPCTX/1`, `MDC-SUPGRP/1` | 87 -> 91/948 |
-| `WAVE_7_5_NON_J2_LOCATOR_GATED` | 3 | 2 (2) | 0 / 3 | `MDC-SUPBR/1`, `MDC-SUPCTX/1`, `MDC-SUPSET/1` | 91 -> 93/948 |
-| `WAVE_7_6_OR_BRANCH_PARTIAL_MATCH` | 5 | 5 (4) | 5 / 0 | `MDC-SUPBR/1`, `MDC-SUPCTX/1`, `MDC-SUPSET/1` | 93 -> 135/948 |
-| `WAVE_7_7_EXT_BLOCKED_FAIL_CLOSED` | 48 | 46 (38) | 48 / 0 | `MDC-SUPBR/1`, `MDC-SUPCTX/1`, `MDC-SUPGRP/1`, `MDC-SUPSET/1` | 93 -> 135/948 |
+| `WAVE_7_1_SUPCTX_CLEAN_J2` | 20 | 19 (0) | 20 / 0 | `MDC-SUPCTX/1` | 226 -> 226/948 |
+| `WAVE_7_2_SUPBR_CLEAN_J2` | 8 | 8 (0) | 8 / 0 | `MDC-SUPBR/1`, `MDC-SUPCTX/1` | 226 -> 226/948 |
+| `WAVE_7_3_SUPSET_CLEAN_J2` | 15 | 15 (0) | 15 / 0 | `MDC-SUPBR/1`, `MDC-SUPCTX/1`, `MDC-SUPSET/1` | 226 -> 226/948 |
+| `WAVE_7_4_SUPGRP_CLEAN_J1_J2` | 6 | 6 (4) | 6 / 0 | `MDC-SUPCTX/1`, `MDC-SUPGRP/1` | 226 -> 230/948 |
+| `WAVE_7_5_NON_J2_LOCATOR_GATED` | 3 | 2 (2) | 0 / 3 | `MDC-SUPBR/1`, `MDC-SUPCTX/1`, `MDC-SUPSET/1` | 230 -> 232/948 |
+| `WAVE_7_6_OR_BRANCH_PARTIAL_MATCH` | 5 | 5 (4) | 5 / 0 | `MDC-SUPBR/1`, `MDC-SUPCTX/1`, `MDC-SUPSET/1` | 232 -> 274/948 |
+| `WAVE_7_7_EXT_BLOCKED_FAIL_CLOSED` | 48 | 46 (38) | 48 / 0 | `MDC-SUPBR/1`, `MDC-SUPCTX/1`, `MDC-SUPGRP/1`, `MDC-SUPSET/1` | 232 -> 274/948 |
 
 ## 3. Preflight Cross-Batch Overlaps (`8` Explicit Conflicts, `0` Schema Errors)
 

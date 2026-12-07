@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2] / LEVELC-BASIS-THIEN_DUC:69",
+          "severity": "INFO",
+          "text": "Controlled Level-C projection faithfully reflects Thiên Đức general basis (line 69) and explicitly discloses absence of a direct 12-palace classical clause for Nô Bộc."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent AI editorial review session 392a4318-4e63-4d7b-a7fa-3b149a8d2336, profile carbon-high-editorial, model gemini-4-carbon-high; inspected bundle v3u-UDI6dGhpZW5fZHVjOm5vX2JvYzox.bundle.json (reviewedDigest f4886bac94e0664828714641ead4a3ffe13d8c1473cf8a3183b3075535112fdb) against supporting-general-basis-79.txt (line 69) and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T01:32:00Z",
+  "reviewedDigest": "f4886bac94e0664828714641ead4a3ffe13d8c1473cf8a3183b3075535112fdb",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZW5fZHVjOm5vX2JvYzox",
+  "summary": "Approved P2:thien_duc:no_boc:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01: faithful controlled projection from Thiên Đức general basis (favourable polarity and Đào/Hồng condition preserved, shared entry and Nô Bộc scope caution present, sourceAuthentication and rights UNRESOLVED).",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

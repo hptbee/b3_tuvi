@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2] / LEVELC-BASIS-NGUYET_DUC:70",
+          "severity": "INFO",
+          "text": "Controlled Level-C projection faithfully reflects Nguyệt Đức general basis (line 70) and explicitly discloses absence of a direct 12-palace classical clause for Thiên Di."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent AI editorial review session 392a4318-4e63-4d7b-a7fa-3b149a8d2336, profile carbon-high-editorial, model gemini-4-carbon-high; inspected bundle v3u-UDI6bmd1eWV0X2R1Yzp0aGllbl9kaTox.bundle.json (reviewedDigest 07590de32f965d5a79e606ccd1ec6e6b4bcc30fe409964a01a70a19194003398) against supporting-general-basis-79.txt (line 70) and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T01:32:00Z",
+  "reviewedDigest": "07590de32f965d5a79e606ccd1ec6e6b4bcc30fe409964a01a70a19194003398",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6bmd1eWV0X2R1Yzp0aGllbl9kaTox",
+  "summary": "Approved P2:nguyet_duc:thien_di:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01: faithful controlled projection from Nguyệt Đức general basis (favourable polarity and Đào/Hồng condition preserved, shared entry and default placement disclosed, non-predictive travel caution present, sourceAuthentication and rights UNRESOLVED).",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

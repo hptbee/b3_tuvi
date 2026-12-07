@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { canonicalJson } from '../backend/src/knowledge/stars/starContent.js';
+import { SUPPORTING_LEVELC_COHORTS } from '../backend/src/knowledge/v3Release/supportingLevelCCohorts.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const INPUT_PINS = Object.freeze({
@@ -81,14 +82,25 @@ export function reconcileLiveSupportingRelease(liveRelease, { wave19, wave20, gr
   const explicitS004Doc = JSON.parse(readFileSync(path.join(ROOT, 'docs/knowledge/research/v3-p2-supporting-toan-thu-explicit-s004/explicit-units.json'), 'utf8'));
   const explicitS004Cells = [...new Set((explicitS004Doc.units ?? []).map((u) => `${u.starId}:${u.palace}`))].sort();
   const expectedPostS004AddedCells = [...new Set([...expectedTier1Cells, ...explicitS004Cells])].sort();
-  requireThat(
+  if (
     liveSum.units === histSum.units + 33 + 41
-      && liveSum.cells.length === histSum.cells.length + expectedPostS004AddedCells.length
-      && JSON.stringify(addedCells) === JSON.stringify(expectedPostS004AddedCells)
+    && liveSum.cells.length === histSum.cells.length + expectedPostS004AddedCells.length
+    && JSON.stringify(addedCells) === JSON.stringify(expectedPostS004AddedCells)
+    && liveSum.cells.every((c) => !wave20Cells.has(c))
+  ) {
+    return { mode: 'RECONCILED_POST_EXPLICIT_S004', historical: histSum, live: liveSum, tier1AddedCells: expectedTier1Cells, explicitS004AddedCells: explicitS004Cells };
+  }
+  const levelCCells = [...new Set(SUPPORTING_LEVELC_COHORTS.flatMap((c) => Object.values(c.publicIdentities).map(([starId, palace]) => `${starId}:${palace}`)))].sort();
+  const levelCUnitsCount = SUPPORTING_LEVELC_COHORTS.reduce((sum, c) => sum + c.unitIds.length, 0);
+  const expectedPostLevelCAddedCells = [...new Set([...expectedPostS004AddedCells, ...levelCCells])].sort();
+  requireThat(
+    liveSum.units === histSum.units + 33 + 41 + levelCUnitsCount
+      && liveSum.cells.length === histSum.cells.length + expectedPostLevelCAddedCells.length
+      && JSON.stringify(addedCells) === JSON.stringify(expectedPostLevelCAddedCells)
       && liveSum.cells.every((c) => !wave20Cells.has(c)),
     'current release differs from historical census; explicit reconciliation required',
   );
-  return { mode: 'RECONCILED_POST_EXPLICIT_S004', historical: histSum, live: liveSum, tier1AddedCells: expectedTier1Cells, explicitS004AddedCells: explicitS004Cells };
+  return { mode: 'RECONCILED_POST_LEVELC', historical: histSum, live: liveSum, tier1AddedCells: expectedTier1Cells, explicitS004AddedCells: explicitS004Cells, levelCAddedCells: levelCCells };
 }
 export function readPinnedInputs(root = ROOT) {
   const docs = {};

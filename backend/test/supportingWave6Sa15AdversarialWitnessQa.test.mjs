@@ -1351,13 +1351,13 @@ test('SA-15 Test 9: Public release artifact & importer lock immutability (v3-rel
   const supStarIds = new Set(supRelease.stars.map((s) => s.starId));
 
   // 9B. Verify v3-release.v1.json (323 records: 270 RELEASED / 53 WITHHELD;
-  //     109 supporting contextual: 67 RELEASED across 57 cells, 42 WITHHELD: P2:loc_ton:dien_trach:1 + 41 Explicit S004 units).
+  //     248 supporting contextual: 67 RELEASED across 57 cells, 42 WITHHELD: P2:loc_ton:dien_trach:1 + 41 Explicit S004 units).
   assert.equal(Array.isArray(v3Release.candidates), true);
-  assert.equal(v3Release.candidates.length, 323, 'v3-release.v1.json must contain exactly 323 records');
+  assert.equal(v3Release.candidates.length, 462, 'v3-release.v1.json must contain exactly 462 records');
 
   const v3Released = v3Release.candidates.filter((c) => c.publication === 'released');
   const v3Withheld = v3Release.candidates.filter((c) => c.publication === 'withheld');
-  assert.equal(v3Released.length, 312, 'v3-release.v1.json must have 312 RELEASED records');
+  assert.equal(v3Released.length, 451, 'v3-release.v1.json must have 451 RELEASED records');
   assert.equal(v3Withheld.length, 11, 'v3-release.v1.json must have 11 WITHHELD records');
 
   const v3SupportingContextual = v3Release.candidates.filter((c) => {
@@ -1367,13 +1367,13 @@ test('SA-15 Test 9: Public release artifact & importer lock immutability (v3-rel
   });
   assert.equal(
     v3SupportingContextual.length,
-    109,
-    'v3-release.v1.json must contain 109 supporting contextual records',
+    248,
+    'v3-release.v1.json must contain 248 supporting contextual records',
   );
 
   const v3SupReleased = v3SupportingContextual.filter((c) => c.publication === 'released');
   const v3SupWithheld = v3SupportingContextual.filter((c) => c.publication === 'withheld');
-  assert.equal(v3SupReleased.length, 108, '108 supporting contextual records must be RELEASED');
+  assert.equal(v3SupReleased.length, 247, '247 supporting contextual records must be RELEASED');
   assert.equal(v3SupWithheld.length, 1, '1 supporting contextual record must be WITHHELD');
   const v3SupReleasedUnitIds = new Set(v3SupReleased.map((c) => unitIdOf(c.candidateId)));
   const v3SupWithheldUnitIds = new Set(v3SupWithheld.map((c) => unitIdOf(c.candidateId)));
@@ -1396,8 +1396,8 @@ test('SA-15 Test 9: Public release artifact & importer lock immutability (v3-rel
   );
   assert.equal(
     v3SupReleasedCells.size,
-    87,
-    '108 RELEASED supporting contextual records must span 87 star x palace cells',
+    226,
+    '247 RELEASED supporting contextual records must span 226 star x palace cells',
   );
 
   // 9C. Out of the 105 Batches A–N units, only the 19 Wave 7.1 units + any overlapping Tier-1 W26 / Explicit S004 units exist in v3-release.v1.json;

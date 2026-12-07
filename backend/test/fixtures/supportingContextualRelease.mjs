@@ -7,6 +7,7 @@
 import assert from 'node:assert/strict';
 import {V3_COMMITTED_RELEASED_DIGESTS} from './v3CommittedRelease.mjs';
 import {RECORDED_V3_QA_FINDINGS, V3_POST_RELEASE_KIND} from '../../src/knowledge/v3Release/v3Revisions.js';
+import {SUPPORTING_LEVELC_UNIT_IDS} from '../../src/knowledge/v3Release/supportingLevelCCohorts.js';
 
 export const SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS = Object.freeze(['P2:giai_than:dien_trach:1', 'P2:giai_than:tai_bach:1',
     'P2:thien_khong:menh:1', 'P2:thai_tue:menh:1', 'P2:tuong_quan:menh:1', 'P2:luu_ha:menh:1', 'P2:luu_ha:menh:2', 'P2:pha_toai:menh:1',
@@ -24,7 +25,8 @@ export const SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS = Object.freeze(['P2:giai_t
     'P2:kinh_duong:thien_di:1', 'P2:kinh_duong:thien_di:2', 'P2:kinh_duong:thien_di:3',
     'P2:van_khuc:no_boc:1', 'P2:van_khuc:no_boc:2', 'P2:van_khuc:no_boc:3',
     'P2:da_la:tai_bach:1', 'P2:da_la:tai_bach:2', 'P2:da_la:tai_bach:3',
-    'P2:dia_khong:tat_ach:1', 'P2:dia_kiep:tat_ach:1', 'P2:dia_khong:no_boc:1', 'P2:dia_kiep:no_boc:1', 'P2:dia_khong:quan_loc:1', 'P2:dia_kiep:quan_loc:1', 'P2:dia_khong:huynh_de:1', 'P2:dia_kiep:huynh_de:1', 'P2:dia_khong:thien_di:1', 'P2:dia_kiep:thien_di:1', 'P2:dia_khong:dien_trach:1', 'P2:dia_kiep:dien_trach:1', 'P2:dai_hao:dien_trach:1', 'P2:tieu_hao:dien_trach:1', 'P2:dai_hao:phu_the:1', 'P2:tieu_hao:phu_the:1', 'P2:dai_hao:phuc_duc:1', 'P2:tieu_hao:phuc_duc:1', 'P2:dai_hao:tai_bach:1', 'P2:tieu_hao:tai_bach:1', 'P2:kinh_duong:phu_the:1', 'P2:kinh_duong:phu_the:2', 'P2:kinh_duong:phu_the:3', 'P2:da_la:phu_the:1', 'P2:da_la:phu_the:2', 'P2:da_la:phu_the:3', 'P2:kinh_duong:phuc_duc:1', 'P2:kinh_duong:phuc_duc:2', 'P2:kinh_duong:phuc_duc:3', 'P2:kinh_duong:phuc_duc:4', 'P2:linh_tinh:thien_di:1', 'P2:linh_tinh:thien_di:2', 'P2:huu_bat:no_boc:1', 'P2:loc_ton:no_boc:1', 'P2:loc_ton:tai_bach:1', 'P2:ta_phu:tai_bach:1', 'P2:ta_phu:tai_bach:2', 'P2:huu_bat:tai_bach:1', 'P2:huu_bat:tai_bach:2', 'P2:van_khuc:quan_loc:1', 'P2:van_khuc:quan_loc:2']);
+    'P2:dia_khong:tat_ach:1', 'P2:dia_kiep:tat_ach:1', 'P2:dia_khong:no_boc:1', 'P2:dia_kiep:no_boc:1', 'P2:dia_khong:quan_loc:1', 'P2:dia_kiep:quan_loc:1', 'P2:dia_khong:huynh_de:1', 'P2:dia_kiep:huynh_de:1', 'P2:dia_khong:thien_di:1', 'P2:dia_kiep:thien_di:1', 'P2:dia_khong:dien_trach:1', 'P2:dia_kiep:dien_trach:1', 'P2:dai_hao:dien_trach:1', 'P2:tieu_hao:dien_trach:1', 'P2:dai_hao:phu_the:1', 'P2:tieu_hao:phu_the:1', 'P2:dai_hao:phuc_duc:1', 'P2:tieu_hao:phuc_duc:1', 'P2:dai_hao:tai_bach:1', 'P2:tieu_hao:tai_bach:1', 'P2:kinh_duong:phu_the:1', 'P2:kinh_duong:phu_the:2', 'P2:kinh_duong:phu_the:3', 'P2:da_la:phu_the:1', 'P2:da_la:phu_the:2', 'P2:da_la:phu_the:3', 'P2:kinh_duong:phuc_duc:1', 'P2:kinh_duong:phuc_duc:2', 'P2:kinh_duong:phuc_duc:3', 'P2:kinh_duong:phuc_duc:4', 'P2:linh_tinh:thien_di:1', 'P2:linh_tinh:thien_di:2', 'P2:huu_bat:no_boc:1', 'P2:loc_ton:no_boc:1', 'P2:loc_ton:tai_bach:1', 'P2:ta_phu:tai_bach:1', 'P2:ta_phu:tai_bach:2', 'P2:huu_bat:tai_bach:1', 'P2:huu_bat:tai_bach:2', 'P2:van_khuc:quan_loc:1', 'P2:van_khuc:quan_loc:2',
+    ...SUPPORTING_LEVELC_UNIT_IDS]);
 // Registered WITHHELD with no decision on file. None at the committed state: registration is not review or release.
 export const SUPPORTING_CONTEXTUAL_WITHHELD_UNIT_IDS = Object.freeze([]);
 // Registered WITHHELD on a recorded AI rejection of the current digest (AI_REJECTED). None at the committed state after Wave A approval of Đà La × Tật Ách :1.
