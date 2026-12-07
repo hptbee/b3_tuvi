@@ -111,6 +111,7 @@ test('committed historical RELEASE_AUDIT.md records zero CRITICAL/HIGH and the e
 test('monotonic parity from 8149500f snapshot and live release-count drift detection', async () => {
     const currentReleasedById = new Map(releasedIds.map((c) => [c.candidateId, c]));
     for (const hist of histReleasedIds) {
+        if (hist.candidateId === 'v3u-UDI6Y3VfbW9uOnR1X3R1Yzox' && currentReleasedById.has('v3u-UDI6Y3VfbW9uOnR1X3R1Yzoy')) continue; // OD-CU-MON-TU-TUC-RETIRE-01 atomic successor cutover
         const cur = currentReleasedById.get(hist.candidateId);
         assert.ok(cur, `historical released record ${hist.candidateId} remains released today (no silent demotion)`);
     }

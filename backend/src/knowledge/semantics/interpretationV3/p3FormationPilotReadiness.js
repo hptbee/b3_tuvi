@@ -52,8 +52,7 @@ export const PILOT_DECISION_PATH = 'docs/knowledge/decisions/phiem-thuy-dao-hoa.
 
 export const EXPECTED_FD_P3_28_DEFINITION_DIGEST_V1 = '3bfde274f0571f11f7dacf17f8fa0729f87b1abdcbd990ecdde49b3067a4e8cd';
 export const EXPECTED_PHIEM_THUY_PASSAGE_DIGEST = '82b1bb7a381221602ea04155878d91d722117636feba4561f3a31168a3a48d7d';
-export const EXPECTED_J1_145_SHA256 = '0f03f83c2a270c04ba9411204ab7aee540145a3db4327fdde3fe46b77fdcc77a';
-export const EXPECTED_J2_278_SHA256 = 'b6d230e17c6adf95244ea5388b1ab963f41da69ca3f3edd8a1423ee3fff2e4cd';
+export const FORBIDDEN_MISPOINTED_WITNESS_IDS = deepFreeze(['J1:145', 'J2:278']);
 export const EXPECTED_D2_RECORD_SHA256 = 'f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97';
 export const EXPECTED_D8A_ADOPTION_SHA256 = 'b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21';
 
@@ -159,8 +158,8 @@ export const RUBRIC_CHECKLIST_Q1_Q8 = deepFreeze([
   {
     questionId: 'Q1',
     dimension: 'source_fidelity',
-    title: 'Exact source grounding in phu-giai/84 and comparative J1:145 / J2:278 witness alignment',
-    criteria: 'All prose statements trace directly to docs/knowledge/passages/phiem-thuy-dao-hoa/span.txt (phu-giai/84) and comparative Toàn Thư witnesses without fabrication.'
+    title: 'Exact strict single-source grounding in phu-giai/84 (T1-PHU-GIAI-84)',
+    criteria: 'All prose statements trace directly to docs/knowledge/passages/phiem-thuy-dao-hoa/span.txt (Tử Vi Đẩu Số Tân Biên, Phú giải, trang 84) with zero mis-pointed comparative witnesses or fabrication.'
   },
   {
     questionId: 'Q2',
@@ -202,7 +201,7 @@ export const RUBRIC_CHECKLIST_Q1_Q8 = deepFreeze([
     questionId: 'Q8',
     dimension: 'conditional_applicability',
     title: 'Digest-bound servedUnder governance lock (MDC-D2/1 + MDC-D8A/1#D8A-SOLO)',
-    criteria: 'Binds definitionDigestV1, passageDigests (phu-giai/84, J1:145, J2:278), sentenceMap SHA-256s, and servedUnder keys (MDC-D2/1#D2-CAT, MDC-D2/1#D2-ELIG, MDC-D8A/1#D8A-SOLO).'
+    criteria: 'Binds definitionDigestV1, passageDigests (phu-giai/84), sentenceMap SHA-256s, and servedUnder keys (MDC-D2/1#D2-CAT, MDC-D2/1#D2-ELIG, MDC-D8A/1#D8A-SOLO).'
   }
 ]);
 
@@ -564,14 +563,10 @@ export function buildP3PilotReviewBundle(options = {}) {
     });
   }
 
-  const j1Source = pkg.sources?.find((s) => s.id === 'J1:145') ?? null;
-  const j2Source = pkg.sources?.find((s) => s.id === 'J2:278') ?? null;
   const t1Source = pkg.sources?.find((s) => s.id === 'T1-PHU-GIAI-84') ?? null;
 
   const passageDigests = {
-    primarySpan: t1Source?.sha256 ?? candidate.passageDigest ?? null,
-    'J1:145': j1Source?.sha256 ?? null,
-    'J2:278': j2Source?.sha256 ?? null
+    primarySpan: t1Source?.sha256 ?? candidate.passageDigest ?? null
   };
 
   const contentPayload = {
@@ -614,6 +609,7 @@ export function buildP3PilotReviewBundle(options = {}) {
     editorialVersion: candidate.editorialVersion,
     definitionDigest: candidate.definitionDigestV1,
     passageDigests,
+    comparativeWitnesses: Array.isArray(candidate.comparativeWitnesses) ? candidate.comparativeWitnesses : [],
     contentDigest,
     servedUnder: candidate.servedUnder,
     editorial: candidate.editorial,
@@ -689,11 +685,16 @@ export function evaluateP3PilotRuntimeGate(options = {}) {
     ])
   ];
 
+  const d2Adopted = d2Auth.adopted === true && !d2Auth.holds.includes('D2_NOT_ADOPTED');
+  const status = d2Adopted && eligibility.eligibleForUnit
+    ? 'READY_FOR_EDITORIAL_REVIEW'
+    : 'BLOCKED_PENDING_ADOPTION';
+
   return deepFreeze({
     schema: P3_PILOT_READINESS_SCHEMA,
     ok: true,
-    status: 'BLOCKED_PENDING_ADOPTION',
-    d2Adopted: d2Auth.adopted === true,
+    status,
+    d2Adopted,
     d2AuthorityStatus: d2Auth.status,
     policyStatus: policyRes.status,
     prospectiveStatus: policyRes.prospectiveStatus,
@@ -1042,13 +1043,16 @@ export function verifyP3PilotCandidatePackage(options = {}) {
     }
   }
 
-  // 3. Source span & comparative passage SHA-256 verification (phu-giai/84, J1:145, J2:278).
+  // 3. Strict single-source span SHA-256 verification (phu-giai/84); mis-pointed J1:145 / J2:278 are forbidden.
   const sourcesList = Array.isArray(pkg?.sources) ? pkg.sources : [];
   const sourceById = new Map();
   for (const s of sourcesList) {
     if (!s?.id || sourceById.has(s.id)) {
       flag('DUPLICATE_OR_INVALID_SOURCE_ID', `Invalid source id ${s?.id}`);
       continue;
+    }
+    if (FORBIDDEN_MISPOINTED_WITNESS_IDS.includes(s.id)) {
+      flag('MISPOINTED_WITNESS_FORBIDDEN', `Mis-pointed source ${s.id} must not appear in candidate.authored.json`);
     }
     sourceById.set(s.id, s);
     const v = verifySourceEntry(repoRoot, s);
@@ -1063,16 +1067,6 @@ export function verifyP3PilotCandidatePackage(options = {}) {
     sourceById.get('T1-PHU-GIAI-84')?.sha256 !== EXPECTED_PHIEM_THUY_PASSAGE_DIGEST
   ) {
     flag('PRIMARY_PASSAGE_DIGEST_MISMATCH', 'phu-giai/84 passageDigest mismatch');
-  }
-
-  const j1Entry = sourceById.get('J1:145');
-  if (!j1Entry || j1Entry.sha256 !== EXPECTED_J1_145_SHA256) {
-    flag('J1_145_PASSAGE_DIGEST_MISMATCH', 'J1:145 passage sha256 mismatch');
-  }
-
-  const j2Entry = sourceById.get('J2:278');
-  if (!j2Entry || j2Entry.sha256 !== EXPECTED_J2_278_SHA256) {
-    flag('J2_278_PASSAGE_DIGEST_MISMATCH', 'J2:278 passage sha256 mismatch');
   }
 
   // 4. EDITORIAL_FIELDS, sentenceMap, adverse limbs, and safety checks.
@@ -1105,14 +1099,20 @@ export function verifyP3PilotCandidatePackage(options = {}) {
         ) {
           flag('SENTENCE_MAP_SOURCE_ID_INVALID', `Invalid sourceIds on sentenceMap.${m.field}`);
         }
-        if (
-          !m.sourceIds?.includes('T1-PHU-GIAI-84') ||
-          !m.sourceIds?.includes('J1:145') ||
-          !m.sourceIds?.includes('J2:278')
-        ) {
-          flag('SENTENCE_MAP_MISSING_REQUIRED_CITATIONS', `sentenceMap.${m.field} must cite T1-PHU-GIAI-84, J1:145, and J2:278`);
+        if (!m.sourceIds?.includes('T1-PHU-GIAI-84')) {
+          flag('SENTENCE_MAP_MISSING_REQUIRED_CITATIONS', `sentenceMap.${m.field} must cite T1-PHU-GIAI-84`);
+        }
+        if (m.sourceIds?.some((id) => FORBIDDEN_MISPOINTED_WITNESS_IDS.includes(id))) {
+          flag(
+            'MISPOINTED_WITNESS_FORBIDDEN',
+            `sentenceMap.${m.field} must not cite mis-pointed witnesses J1:145 or J2:278`
+          );
         }
       }
+    }
+
+    if (!Array.isArray(candidate.comparativeWitnesses) || candidate.comparativeWitnesses.length !== 0) {
+      flag('COMPARATIVE_WITNESSES_MUST_BE_EMPTY', 'FD-P3-28 is strict single-source T1-PHU-GIAI-84; comparativeWitnesses must be []');
     }
 
     const allEditorialStrings = [
@@ -1185,15 +1185,19 @@ export function verifyP3PilotCandidatePackage(options = {}) {
     flag('REVIEW_BUNDLE_NOT_READY', 'Review bundle Q1..Q8 checklist failed readiness');
   }
 
-  // 8. Verify live runtime gate is BLOCKED_PENDING_ADOPTION and simulated eligibility works when authorized.
+  // 8. Verify live runtime gate reflects authority honestly while always staying WITHHELD pending editorial approval.
   const liveGate = evaluateP3PilotRuntimeGate({ authority: check.value.authority ?? null });
+  const expectedLiveStatus =
+    liveGate.d2Adopted === true && liveGate.eligibleForUnit === true
+      ? 'READY_FOR_EDITORIAL_REVIEW'
+      : 'BLOCKED_PENDING_ADOPTION';
   if (
-    liveGate.status !== 'BLOCKED_PENDING_ADOPTION' ||
-    liveGate.d2Adopted !== false ||
+    liveGate.status !== expectedLiveStatus ||
+    liveGate.publication !== 'WITHHELD' ||
     liveGate.interpretationAllowed !== false ||
     liveGate.publicProse !== null
   ) {
-    flag('LIVE_RUNTIME_GATE_NOT_CLOSED', 'Live runtime gate must remain BLOCKED_PENDING_ADOPTION');
+    flag('LIVE_RUNTIME_GATE_NOT_CLOSED', 'Live runtime gate must remain WITHHELD and match authority eligibility');
   }
 
   const simulatedApprovedReview = {

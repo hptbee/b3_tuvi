@@ -6,8 +6,42 @@ import './ReleasedV3Readings.css';
 // All text here comes from the strict released-only public DTO. No private payload/fallback rendering.
 export const UNDETERMINED_NOTE='Sách cổ còn có diễn giải khác cho sao này tại cung này, nhưng với lá số này chưa xác định được có áp dụng hay không, nên chưa đưa ra ở đây.';
 export const SCOPE_NOTE='Đây là diễn giải cho sao tại cung này; không phải kết luận cho toàn cung hay toàn lá số.';
+export const FORMATION_PEER_SCOPE_NOTE='Đây là diễn giải cách cục theo sách cổ, hiển thị song song với đơn tinh mà không cộng trừ điểm số hay triệt tiêu cát hung.';
 // Some released attributions already begin with “Nguồn:”; never print the label twice.
 const hasSourceLabel=text=>/^\s*Nguồn\s*:/u.test(text);
+function FormationPeerReading({c,index,total}){
+ const id=useId();
+ const position=total>1?`Mục ${index+1}/${total}`:null;
+ const cohosts=c.cohostStarIds.map(starId=>CONTEXT_STAR_NAMES[starId]);
+ const ownDisclosure=c.sourceDisclosureVi!==c.provenance.noteVi;
+ return <article className="released-v3-reading released-v3-formation-peer" aria-labelledby={`${id}-title`}>
+  <h4 id={`${id}-title`} className="released-v3-reading-title">
+   {position&&<><span className="released-v3-position">{position}</span>{' '}</>}
+   <span className="released-v3-formation-badge">Cách cục · {c.formationName}</span>
+   <strong className="contextual-polarity">{CONTEXT_POLARITIES[c.polarity]}</strong>
+   <span className="released-v3-kind"> · Hiển thị song song cùng đơn tinh — không cộng trừ hay triệt tiêu</span>
+  </h4>
+  <details className="released-v3-details released-v3-formation-details" key={`${c.starId}:${c.palace}:${c.formationName}`}>
+   <summary>Xem diễn giải cách cục {c.formationName}</summary>
+   {cohosts.length>0&&<p className="released-v3-cohosts">Sao nêu trong điều kiện: {cohosts.join(', ')}.</p>}
+   <div className="released-v3-text">{c.paragraphs.map((text,i)=><p key={i}>{text}</p>)}</div>
+   <dl className="released-v3-qualifiers">
+    <div className="released-v3-condition"><dt>Điều kiện:</dt><dd>{c.conditionVi}</dd></div>
+    <div className="released-v3-exclusion"><dt>Loại trừ:</dt><dd>{c.exclusionVi}</dd></div>
+    <div className="released-v3-caution"><dt>Lưu ý:</dt><dd>{c.cautionVi}</dd></div>
+   </dl>
+   <div className="released-v3-source">
+    <h5>Nguồn và phạm vi</h5>
+    <p className="released-v3-attribution">{hasSourceLabel(c.attributionVi)?c.attributionVi:<><strong>Nguồn: </strong>{c.attributionVi}</>}</p>
+    <PublicProvenanceNote provenance={c.provenance}/>
+    {ownDisclosure&&<p className="released-v3-disclosure">{c.sourceDisclosureVi}</p>}
+    <p className="released-v3-relation"><strong>Phạm vi và điểm chưa thống nhất: </strong>{c.relationNoticeVi}</p>
+    <p>{c.sourceExplanationVi}</p>
+    <p>{FORMATION_PEER_SCOPE_NOTE}</p>
+   </div>
+  </details>
+ </article>;
+}
 function Reading({c,index,total}){
  const id=useId();
  const position=total>1?`Mục ${index+1}/${total}`:null;
@@ -45,7 +79,9 @@ export default function ReleasedV3Readings({interpretations,starName,palaceName,
  return <section className="released-v3-readings" aria-label={`${starName} tại cung ${palaceName} — diễn giải đã phát hành`}>
   <h3 ref={headingRef} tabIndex={headingRef?-1:undefined}>{starName} tại cung {palaceName}</h3>
   <p className="released-v3-context">Diễn giải riêng cho sao này tại cung này, kèm điều kiện, loại trừ và nguồn.</p>
-  {interpretations.map((c,index)=><Reading key={`${c.starId}:${c.palace}:${index}`} c={c} index={index} total={interpretations.length}/>)}
+  {interpretations.map((c,index)=>c.regime==='formation_peer'
+   ?<FormationPeerReading key={`${c.starId}:${c.palace}:formation:${c.formationName}:${index}`} c={c} index={index} total={interpretations.length}/>
+   :<Reading key={`${c.starId}:${c.palace}:${index}`} c={c} index={index} total={interpretations.length}/>)}
   {undetermined&&<p role="note" className="released-v3-undetermined">{UNDETERMINED_NOTE}</p>}
  </section>;
 }

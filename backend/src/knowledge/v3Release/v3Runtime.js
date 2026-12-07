@@ -3,7 +3,7 @@ import {readV3Inputs,readV3Text,V3_PATHS,deriveV3Release} from '../../../scripts
 import {REPO_ROOT} from '../../../scripts/buildStarRelease.mjs';
 import {parseStrictJson} from '../stars/starReleaseGates.js';
 import {canonicalJson} from '../stars/starContent.js';
-import {V3_RECORD_IDS,unitIdOf,equal,requiredPairPeerOf,tokenOf} from './v3Content.js';
+import {V3_RECORD_IDS,P3_FORMATION_UNIT_IDS,P3_FORMATION_PEER_STARS,unitIdOf,equal,requiredPairPeerOf,tokenOf} from './v3Content.js';
 import {createPublishedP2Executor} from './v3Execution.js';
 import {loadDomainContractAuthority} from '../semantics/domainContracts/loadAuthority.js';
 import {inspectAuthority,activeDecisions,COMBINED_AUTHORITY_MODE} from '../semantics/domainContracts/authority.js';
@@ -34,6 +34,13 @@ export const V3_DOMAIN_AUTHORITY_V2_BASE='e66d483bd6d244bee657a0181f06be2f9faf6b
 const OWNER_MODES=new Set(['OWNER_ADOPTION',COMBINED_AUTHORITY_MODE]);
 const DERIVED_DECISION_KEY='MDC-LEVELC/1#OD-SUP-DERIVED-01';
 const isDerivedRecord=r=>Boolean(r.servedUnder?.decisions?.includes(DERIVED_DECISION_KEY));
+const isFormationRecord=r=>{try{return P3_FORMATION_UNIT_IDS.includes(unitIdOf(r.candidateId));}catch{return false;}};
+const formationPeerStarsOf=r=>{try{return P3_FORMATION_PEER_STARS[unitIdOf(r.candidateId)]??[r.publicContent.starId];}catch{return [r.publicContent.starId];}};
+const matchesSelection=(r,selection)=>r.publicContent.palace===selection.palaceId&&(isFormationRecord(r)?formationPeerStarsOf(r).includes(selection.starId):r.publicContent.starId===selection.starId);
+const validFormationAttachment=(actual,palaceId)=>{
+ const a=actual?.formationAttachment,p=a?.peerPolicy;
+ return Boolean(a&&a.matchedAnchor===palaceId&&p&&p.precedence==='NONE'&&p.netting===false&&p.suppression===false&&p.polarityRead===false);
+};
 /**
  * Owner domain-contract capability from the pinned accepted base, or null. Any failure (no Git, shallow or rewritten history,
  * origin/main missing, base not an ancestor of origin/main or of HEAD, record or pin problems) yields null: declared records are
@@ -93,7 +100,9 @@ export function createV3ReleaseRuntime(inputs,artifactText,{root=REPO_ROOT,now=D
  }catch{authorized.clear();/* malformed/missing/stale evidence always means no permission */}
  // The capability is needed only when some authorized record declares a decision. Without it, declared records are not
  // authorized at all, so every selection behaves exactly as it would without them (never a spurious not_evaluable).
- const capability=[...authorized.values()].some(r=>r.servedUnder)?domainAuthority(root,now):null;
+ const rawCapability=[...authorized.values()].some(r=>r.servedUnder)?domainAuthority(root,now):null;
+ const capReport=rawCapability?inspectAuthority(rawCapability):null;
+ const capability=capReport&&OWNER_MODES.has(capReport.mode)&&capReport.adopted===true&&capReport.simulated===false?rawCapability:null;
  // The same holds per record: one whose declared decisions are not all active under this capability (for example a decision
  // adopted after the pinned accepted base) is dropped, so it never turns a selection into a spurious not_evaluable either.
  const active=capability?activeDecisions(capability):new Set();
@@ -127,9 +136,10 @@ export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=crea
   if(!authorized.length)return response('none_released',selection);
   try{
    if(certainty!=='COMPUTED')return response('not_evaluable',selection);
-   const rawMatches=authorized.filter(r=>r.publicContent.starId===selection.starId&&r.publicContent.palace===selection.palaceId);
+   const rawMatches=authorized.filter(r=>matchesSelection(r,selection));
    if(!rawMatches.length)return response('no_applicable',selection);
-   const matches=rawMatches.some(r=>!isDerivedRecord(r))?rawMatches.filter(r=>!isDerivedRecord(r)):rawMatches;
+   const hasExplicitStar=rawMatches.some(r=>!isDerivedRecord(r)&&!isFormationRecord(r));
+   const matches=hasExplicitStar?rawMatches.filter(r=>!isDerivedRecord(r)):rawMatches;
    const chart=cast?.chart;if(!chart?.ok)return response('not_evaluable',selection);
    const palace=chart.palaces.find(p=>p.functionId===selection.palaceId);
    if(!palace?.stars.some(s=>s.starId===selection.starId))return response('no_applicable',selection);
@@ -142,6 +152,13 @@ export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=crea
     // A record served under an owner-adopted decision (owner choice 2026-11-05 UTC: presented as APPLIES, its dependency disclosed in
     // the record's reviewed prose) is served only by servedUnderDecision; any other positive on it is undetermined.
     if(released.servedUnder){
+     if(isFormationRecord(released)){
+      if(servedUnderDecision(actual,unitId,released.servedUnder,capability)&&validFormationAttachment(actual,selection.palaceId)){
+       items.push({...released.publicContent,starId:selection.starId,applicability:'APPLIES',provenance:released.provenance,regime:'formation_peer',peerPolicy:{precedence:'NONE',netting:false,suppression:false,polarityRead:false}});
+       trace?.served.push(identityOf(released,unitId));
+      }else if(!(actual&&actual.unitId===unitId&&Array.isArray(actual.conventions)&&!actual.conventions.length&&['DOES_NOT_APPLY','EXCLUDED'].includes(actual.result))){undetermined=true;trace?.undetermined.push(identityOf(released,unitId));}
+      continue;
+     }
      if(servedUnderDecision(actual,unitId,released.servedUnder,capability)){items.push({...released.publicContent,applicability:'APPLIES',provenance:released.provenance,...(isDerivedRecord(released)?{regime:'derived_rule'}:{})});trace?.served.push(identityOf(released,unitId));}
      else if(!(actual&&actual.unitId===unitId&&Array.isArray(actual.conventions)&&!actual.conventions.length&&['DOES_NOT_APPLY','EXCLUDED'].includes(actual.result))){undetermined=true;trace?.undetermined.push(identityOf(released,unitId));}
      continue;
@@ -165,7 +182,7 @@ export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=crea
   try{
    const conversion=convertB3(input);
    if(!conversion.ok||conversion.calendar.certainty!=='COMPUTED')return response('not_evaluable',selection);
-   if(!authorized.some(r=>r.publicContent.starId===selection.starId&&r.publicContent.palace===selection.palaceId))return response('no_applicable',selection);
+   if(!authorized.some(r=>matchesSelection(r,selection)))return response('no_applicable',selection);
    return evaluateCast(normalizedChartCastOf({...input,name:''}),conversion.calendar.certainty,selection,trace);
   }catch{if(trace)trace.status='EVALUATION_FAILED';return response('not_evaluable',selection);}
  }
@@ -201,7 +218,7 @@ export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=crea
    return freeze({response:out,served:served.map(x=>({...x})),undetermined:undetermined.map(x=>({...x})),traceStatus});
   },
   /** Star × function-palace pairs that have at least one authorized record (no content). */
-  authorizedSelections:()=>freeze([...new Map(authorized.map(r=>[`${r.publicContent.starId}|${r.publicContent.palace}`,{starId:r.publicContent.starId,palaceId:r.publicContent.palace}])).values()]),
+  authorizedSelections:()=>freeze([...new Map(authorized.flatMap(r=>(isFormationRecord(r)?formationPeerStarsOf(r):[r.publicContent.starId]).map(starId=>[`${starId}|${r.publicContent.palace}`,{starId,palaceId:r.publicContent.palace}]))).values()]),
   /**
    * Decision keys active under the capability this interpreter was built with, or null when no capability was loaded (the
    * runtime loads one only when an authorized record declares servedUnder). null means UNKNOWN, never "not adopted".

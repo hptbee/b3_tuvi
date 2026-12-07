@@ -4,11 +4,11 @@
   "policy": "b3-release-policy/3",
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
-    "packetSha256": "3a7b7c6fae519e81ddc9f79b58b29b10312186bd76770e5eca9920317fbe686e",
-    "aiLedgerSha256": "ef36a0c5ff34b8aa841898375476545890300e0dc10c8bf951e48f6dbf4a98b5",
+    "packetSha256": "6f33cc8db49af0c52493f38465600e5af6735a89ef4ac4b8c1b80123e225a1d5",
+    "aiLedgerSha256": "b2a90a1ee6018b522d07f4e8bb119099d1a1a81375d18f47ca2f9bde5d1062bc",
     "aiReviewersSha256": "8ee8fb173ad286d1a2bd6dc03356ba633a8f96c46904c63b258b7d8a3444471a",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "a24ebe337142d4e5d2b7c7a1011f9d59192dd292511a5808eae46718c1b83ddb"
+    "reportsSha256": "7a79215e1d1701d77cc06f374d2c789718a128178917523f2370f60589e0c7a7"
   },
   "candidates": [
     {
@@ -30866,6 +30866,35 @@
         "relationNoticeVi": "Mục này chỉ áp cho sao Quan Phủ thuộc vòng Bác Sĩ (an từ Lộc Tồn), hoàn toàn tách biệt với sao Quan Phù thuộc vòng Thái Tuế (an theo chi năm sinh); trong văn bản cổ thông thường, chữ quan phủ cũng hay dùng để chỉ nha môn việc quan chứ không phải sao này. Lời luận chỉ dành cho trường hợp sao Quan Phủ (thuộc vòng Bác Sĩ) nằm ngay trong cung Huynh Đệ; sao ở cung khác chiếu, hội hay giáp về không phải là tọa thủ, và khái niệm một sao chủ quản lĩnh vực nào trong sách cổ không bao giờ đồng nghĩa với việc sao đang tọa thủ tại cung ấy. Khi cung Huynh Đệ có nhiều sao cùng tọa thủ, các đơn vị luận giải được đối chiếu song song và không cộng trừ điểm số để triệt tiêu tính chất tốt xấu của nhau. Ý nghĩa tổng quát đầy đủ của sao Quan Phủ (thuộc vòng Bác Sĩ) có thể xem thêm tại mục Kiến thức chung về sao.",
         "attributionVi": "Suy dẫn có kiểm soát từ hồ sơ kiến thức chung đã công bố của sao Quan Phủ vòng Bác Sĩ (dựa trên Tử Vi Đẩu Số Toàn Thư quyển 2 dòng 110 và Tử Vi Đẩu Số Tân Biên mục 3.73), phóng chiếu theo quy tắc suy dẫn có kiểm soát sang phạm vi cung Huynh Đệ.",
         "sourceDisclosureVi": "Diễn giải suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung chức năng khi các mục mười hai cung đã kiểm tra không có câu luận riêng; giữ đủ mọi chiều thuận nghịch của hồ sơ gốc và bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDM6Zm9ybWF0aW9uOnBoaWVtX3RodXlfZGFvX2hvYTox",
+      "publication": "released",
+      "contentDigest": "4dd2aee1128ab63692db2c5475f915a1a3b9adfafbe83e4ac44e06c55022aae2",
+      "publicContent": {
+        "starId": "tham_lang",
+        "palace": "menh",
+        "cohostStarIds": [
+          "kinh_duong",
+          "da_la"
+        ],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo sách ghi, cung Mệnh an tại Hợi hoặc Tý có Tham Lang tọa thủ, gặp Kình Dương hoặc Đà La đồng cung, gọi là cách Phiếm Thủy Đào Hoa; sách chê cách này là rất mờ ám, xấu xa. Sách ví Tham Lang ở đây như hoa đào trôi nổi trên dòng nước, và ghi rằng người có cách này là người chơi bời, hoang đàng, thường lang thang nay đây mai đó."
+        ],
+        "conditionVi": "Cách này áp dụng khi cung Mệnh an tại Hợi hoặc Tý có Tham Lang tọa thủ và gặp Kình Dương hoặc Đà La đồng cung. Đoạn nguồn không đặt thêm điều kiện về thiên can năm sinh hay sao đồng độ khác.",
+        "exclusionVi": "Nguồn trích dẫn không ghi điều kiện phá cách riêng hay ngoại lệ miễn trừ trong đoạn Phú giải trang 84; các dị bản hoặc cách định nghĩa khác ngoài phạm vi đoạn nguồn không tự động áp dụng để làm giảm hay hủy cách này.",
+        "cautionVi": "Đây là lời cổ thư mô tả tính cách và xu hướng sinh hoạt theo một cách cục truyền thống, giữ nguyên sắc thái chê trách của nguồn cổ, hoàn toàn không phải lời phán đoán chắc chắn về phẩm hạnh hay số phận của một cá nhân cụ thể.",
+        "sourceExplanationVi": "Đoạn Phú giải trang 84 chép câu phú “Tham ngộ Dương, Đà, cư Hợi, Tý, danh vi phiếm thủy đào hoa” và giải nghĩa cung Mệnh tại Hợi hoặc Tý có Tham Lang tọa thủ gặp Kình Dương hoặc Đà La đồng cung. Về cấu trúc an sao trên lá số (không phải điều kiện riêng do đoạn nguồn đặt thêm), Kình Dương và Đà La luôn cách nhau hai cung xung quanh Lộc Tồn nên không bao giờ đồng cung với nhau; vì vậy chỉ một trong hai sao có thể đồng cung với Tham Lang tại Hợi hoặc Tý (tại cung Tý là Tham Lang độc thủ đồng cung Kình Dương ở tuổi Nhâm; tại cung Hợi là Tham Lang đồng độ Liêm Trinh và đồng cung Đà La ở tuổi Quý).",
+        "relationNoticeVi": "Lời luận cách cục này đứng độc lập bên cạnh các lời luận đơn tinh của các sao cấu thành tại cung Mệnh (như Tham Lang, Liêm Trinh, Kình Dương hoặc Đà La khi có diễn giải đã phát hành); hệ thống hiển thị song song theo đúng nguồn mà không cộng trừ điểm số hay triệt tiêu tính chất cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang), phần Phú giải, trang 84.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.",
+        "formationName": "Phiếm Thủy Đào Hoa"
       },
       "provenance": {
         "sourceAuthentication": "unverified",

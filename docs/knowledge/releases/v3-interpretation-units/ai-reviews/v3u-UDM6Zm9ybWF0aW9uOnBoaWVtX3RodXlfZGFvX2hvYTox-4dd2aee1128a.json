@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDM6Zm9ybWF0aW9uOnBoaWVtX3RodXlfZGFvX2hvYTox",
+  "reviewedDigest": "4dd2aee1128ab63692db2c5475f915a1a3b9adfafbe83e4ac44e06c55022aae2",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-07T14:00:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Independent default-tier editorial review of P3:formation:phiem_thuy_dao_hoa:1 (FD-P3-28 / combo_28, Phiếm Thủy Đào Hoa, candidate P3C-28-02) passed all seven b3-ai-editorial-rubric/1 dimensions. Every public field faithfully reflects T1-PHU-GIAI-84 (Tử Vi Đẩu Số Tân Biên, Phú giải trang 84) and T1-DECISION-28 without earlier first-pass defects (no mis-pointed J1:145/J2:278 comparative witnesses, no uncollated Toàn Thư claims, and no unverified 'mục 84'). conditionVi states strictly the source predicates (Mệnh at Hợi/Tý, Tham Lang tọa thủ, Kình Dương or Đà La đồng cung) and explicitly notes the source adds no birth-stem or other co-host predicate, while sourceExplanationVi cleanly frames verified natal star-placement geometry (Lộc Tồn flanking Kình/Đà; Tham Lang độc thủ + Kình Dương at Tý for Nhâm; Tham Lang + Liêm Trinh + Đà La at Hợi for Quý) as chart structure rather than extra source conditions. Full adverse polarity and unsoftened classical wording ('rất mờ ám, xấu xa', 'chơi bời, hoang đàng, thường lang thang nay đây mai đó') are preserved under OD-INTERP-02 with Rule G non-prediction caution, parallel D2-R6/D2-R7 peer disclosure, strict single-source Tân Biên trang 84 attribution, canonical unverified-source disclosure, zero PUBLIC_RIGHTS_WORDING, zero Han/raw ID/markup/control leakage, and UNRESOLVED authentication and rights statuses.",
+  "provenanceEvidence": "Independent Antigravity review session Conversation ID 70104782-8746-4e4d-a1f4-93fcb3c22514 (separate from authoring session 156231b0-87e4-433a-97d2-cdc681cdc3b3), profile carbon-high-editorial, model gemini-4-carbon-high, rubric b3-ai-editorial-rubric/1; directly inspected bundle fd_p3_28_review_bundle.json (reviewedDigest 4dd2aee1128ab63692db2c5475f915a1a3b9adfafbe83e4ac44e06c55022aae2, definitionDigestV1 3bfde274f0571f11f7dacf17f8fa0729f87b1abdcbd990ecdde49b3067a4e8cd), candidate.authored.json (dispatched SHA-256 2ff8eb32...), span.txt (T1-PHU-GIAI-84 LF_SPAN_NO_TERMINAL_LF SHA-256 82b1bb7a381221602ea04155878d91d722117636feba4561f3a31168a3a48d7d), phiem-thuy-dao-hoa.json (T1-DECISION-28), and D2.ai-delegated.v2.json.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

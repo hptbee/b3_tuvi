@@ -1,7 +1,7 @@
 // Additive family base; policy/3 remains the sole publication evaluator.
 import {createAiReleaseEvaluator,REASONS} from '../stars/aiReleasePolicy.js';
 import {parseStrictJson} from '../stars/starReleaseGates.js';
-import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,V3_RECORD_IDS,V3_UNIT_IDS,recordOf,equal,exact,validPublicContent,servedTexts,requiredRelationProblem,requiredPairPeerOf,splitCellSiblingsOf,tokenOf,unitIdOf,rightsWordingIn} from './v3Content.js';
+import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,V3_RECORD_IDS,V3_UNIT_IDS,P3_FORMATION_UNIT_IDS,recordOf,equal,exact,validPublicContent,servedTexts,requiredRelationProblem,requiredPairPeerOf,splitCellSiblingsOf,tokenOf,unitIdOf,rightsWordingIn} from './v3Content.js';
 import {SUPPORTING_LEVELC_DEFINITIONS} from './supportingLevelCCohorts.js';
 import {qaFindingsFor} from './v3Revisions.js';
 import {sectionNoticeProblem,j2_604NoticeProblem} from './sectionScopeNotices.js';
@@ -139,7 +139,15 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  // Tử Tức Cự Môn successor (tu-tuc-cm2-cohort, P2:cu_mon:tu_tuc:2; OD-CU-MON-TU-TUC-RETIRE-01).
  "6605173b1a100a4110c0298e69b9bbc65871bfcd4ae6919fbf46460656b012a8",
  // Controlled Level-C derived supporting contextual cohorts (MDC-LEVELC/1#OD-SUP-DERIVED-01), table-driven via supportingLevelCCohorts.js.
- ...SUPPORTING_LEVELC_DEFINITIONS]);
+ ...SUPPORTING_LEVELC_DEFINITIONS,
+ // P3 formation pilot unit FD-P3-28 (P3:formation:phiem_thuy_dao_hoa:1, P3C-28-02), governed under MDC-D2/1 (D2-STRUCT, D2-DIGEST, D2-UNIT) + MDC-D8A/1#D8A-SOLO; WITHHELD until independently approved.
+ "e1b1e11c41e99b7aed769b95e43167a16a1ba112a00e77a3408a3e7597c1129b"]);
+const P3_FORMATION_DEFINITION_DIGESTS=Object.freeze({
+ 'P3:formation:phiem_thuy_dao_hoa:1':'3bfde274f0571f11f7dacf17f8fa0729f87b1abdcbd990ecdde49b3067a4e8cd'
+});
+const P3_FORMATION_REQUIRED_DECISIONS=Object.freeze([
+ 'MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-D8A/1#D8A-SOLO'
+]);
 export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS,
  readPacket(source){
   if(source==null)return {reason:REASONS.PACKET_MISSING};
@@ -152,9 +160,15 @@ export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS
  recordProblem(r){
   if(!r)return REASONS.RECORD_MISSING;
   try{
+   const isFormation=P3_FORMATION_UNIT_IDS.includes(r.definition.unitId);
    if(!exact(r,['recordId','starId','contentDigest','sourceRevision','editorialVersion','definition','editorialDefinition','publicContent'])
     ||!V3_RECORD_IDS.includes(r.starId)||r.definition.unitId!==V3_UNIT_IDS[V3_RECORD_IDS.indexOf(r.starId)]||r.definition.schema!=='b3.v3-publication-definition/1'
-    ||r.sourceRevision!==DEFINITIONS[V3_RECORD_IDS.indexOf(r.starId)]||r.definition.scope!=='STAR_PLACEMENT'||!validPublicContent(r.publicContent,r.definition.unitId))return REASONS.RECORD_MALFORMED;
+    ||r.sourceRevision!==DEFINITIONS[V3_RECORD_IDS.indexOf(r.starId)]
+    ||r.definition.scope!==(isFormation?'FORMATION':'STAR_PLACEMENT')
+    ||(isFormation&&(r.definition.definitionDigestV1!==P3_FORMATION_DEFINITION_DIGESTS[r.definition.unitId]
+     ||!Array.isArray(r.editorialDefinition?.servedUnder?.decisions)
+     ||!P3_FORMATION_REQUIRED_DECISIONS.every(k=>r.editorialDefinition.servedUnder.decisions.includes(k))))
+    ||!validPublicContent(r.publicContent,r.definition.unitId))return REASONS.RECORD_MALFORMED;
    // Quan Lộc pair gate: a unit read together with its other-entry partner may not be released without the reviewed relation.
    if(requiredRelationProblem(r.definition.unitId,r.definition.lineage?.relations))return REASONS.RECORD_MALFORMED;
    // OD-H5-SCOPE-01: a Tử Tức / Phụ Mẫu record must show its palace's attributed section notice.

@@ -8,7 +8,7 @@ import {fileURLToPath} from 'node:url';
 import {V3_LIBRARY,V3_PATHS,readV3Inputs,deriveV3Release,v3CheckProblems} from '../scripts/buildV3Release.mjs';
 import {DECISIONS2_UNIT_IDS,NOD_WAVE_UNIT_IDS,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,WAVE_UNIT_IDS,PILOT_TOKEN,PILOT_UNIT_ID,V3_RECORD_IDS,V3_LIBRARY_ID,tokenOf,unitIdOf,recordOf,EDITORIAL_FIELDS,PUBLIC_FIELDS,digestOf,validEditorial,validPublicContent,rightsWordingIn} from '../src/knowledge/v3Release/v3Content.js';
 import {SUPPORTING_LEVELC_COHORTS} from '../src/knowledge/v3Release/supportingLevelCCohorts.js';
-import {deriveV3Packet,V3_SOURCE_PATHS,V3_WAVE_COHORTS,V3_REF001_COHORTS,V3_PREPARED_PALACE_REGISTRATION,V3_QUAN_LOC_BATCH1_REGISTRATION,V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS,V3_PALACE_SOURCE_SUCCESSORS,V3_SUPPORTING_CONTEXT_REGISTRATION,V3_SUPPORTING_KHONG_DAO_REGISTRATION,V3_SUPPORTING_TUE_CAI_TUONG_REGISTRATIONS,V3_SUPPORTING_LUU_PHA_REGISTRATIONS,V3_SUPPORTING_LUU_PHA_SUCCESSOR_REGISTRATIONS,V3_SUPPORTING_KIEP_SAT_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_WAVE3_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_WAVE3_B_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_WAVE3_C_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_SUPCTX_W7_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_TIER1_W26_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_EXPLICIT_S004_REGISTRATIONS,V3_V2_SCOPE_EXTENSIONS} from '../src/knowledge/v3Release/v3Inputs.js';
+import {deriveV3Packet,V3_SOURCE_PATHS,V3_WAVE_COHORTS,V3_REF001_COHORTS,V3_PREPARED_PALACE_REGISTRATION,V3_QUAN_LOC_BATCH1_REGISTRATION,V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS,V3_PALACE_SOURCE_SUCCESSORS,V3_SUPPORTING_CONTEXT_REGISTRATION,V3_SUPPORTING_KHONG_DAO_REGISTRATION,V3_SUPPORTING_TUE_CAI_TUONG_REGISTRATIONS,V3_SUPPORTING_LUU_PHA_REGISTRATIONS,V3_SUPPORTING_LUU_PHA_SUCCESSOR_REGISTRATIONS,V3_SUPPORTING_KIEP_SAT_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_WAVE3_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_WAVE3_B_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_WAVE3_C_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_SUPCTX_W7_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_TIER1_W26_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_EXPLICIT_S004_REGISTRATIONS,V3_P3_FORMATION_REGISTRATIONS,V3_V2_SCOPE_EXTENSIONS} from '../src/knowledge/v3Release/v3Inputs.js';
 import {personalPredictionHits} from '../src/knowledge/semantics/personalPrediction.js';
 import {releasePredictionFindings} from '../src/knowledge/stars/aiReleasePolicy.js';
 import {v3AiReleaseEvaluator} from '../src/knowledge/v3Release/v3Policy.js';
@@ -175,6 +175,10 @@ const hd1Cohort='docs/engineering/release-preparation/huynh-de-batch1-cohort/can
  for(const pin of supportingPins){
   put(pin.cohort,read(pin.cohort));put(pin.units,read(pin.units));
   // A hash-only external citation (OD-SRC-TB-01) has no file to read.
+  for(const ref of JSON.parse(read(pin.cohort)).sources)if(typeof ref.path==='string')put(ref.path,read(ref.path));
+ }
+ for(const pin of V3_P3_FORMATION_REGISTRATIONS){
+  put(pin.cohort,read(pin.cohort));
   for(const ref of JSON.parse(read(pin.cohort)).sources)if(typeof ref.path==='string')put(ref.path,read(ref.path));
  }
  const scratchRead=p=>{try{return fs.readFileSync(path.join(dir,p),'utf8');}catch{return undefined;}};

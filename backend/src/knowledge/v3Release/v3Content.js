@@ -8,8 +8,8 @@ export const V3_CONTENT_SCHEMA='b3.v3-publication-content/1';
 export const V3_ARTIFACT_SCHEMA='b3.v3-release/1';
 export const PILOT_UNIT_ID='P2:tham_lang:phuc_duc:2';
 // Ref001 packet ids (P2:<star>:<palace>:<n>), M3 Mệnh Wave 1a ids (P2M3:<star>:<palace>:<nn>[a-z]) and the later wave ids
-// (M3:<palace>:<star>:<nn>[a-z], palace first). A unit's cell is always read from its source unit, never from the id.
-const UNIT_ID=/^(?:P2:[a-z][a-z0-9_]*:[a-z][a-z0-9_]*:[1-9][0-9]*|P2M3:[a-z][a-z0-9_]*:[a-z][a-z0-9_]*:[0-9]{2}[a-z]?|M3:[a-z][a-z0-9_]*:[a-z][a-z0-9_]*:[0-9]{2}[a-z]?)$/;
+// (M3:<palace>:<star>:<nn>[a-z], palace first) and P3 formation ids (P3:formation:<slug>:<n>). A unit's cell is always read from its source unit, never from the id.
+const UNIT_ID=/^(?:P2:[a-z][a-z0-9_]*:[a-z][a-z0-9_]*:[1-9][0-9]*|P2M3:[a-z][a-z0-9_]*:[a-z][a-z0-9_]*:[0-9]{2}[a-z]?|M3:[a-z][a-z0-9_]*:[a-z][a-z0-9_]*:[0-9]{2}[a-z]?|P3:formation:[a-z][a-z0-9_]*:[1-9][0-9]*)$/;
 export function tokenOf(unitId){
  if(typeof unitId!=='string'||!UNIT_ID.test(unitId)||Buffer.byteLength(unitId)>128)throw Error('V3_INVALID_UNIT_ID');
  return 'v3u-'+Buffer.from(unitId,'utf8').toString('base64url');
@@ -293,7 +293,12 @@ export const SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS=Object.freeze([
  'P2:ta_phu:tai_bach:1','P2:ta_phu:tai_bach:2','P2:huu_bat:tai_bach:1','P2:huu_bat:tai_bach:2',
  'P2:van_khuc:quan_loc:1','P2:van_khuc:quan_loc:2'
 ]);
-export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS,...TAI_BACH_BATCH1_UNIT_IDS,...QUAN_LOC_BATCH1_UNIT_IDS,...TAI_BACH_BATCH2_UNIT_IDS,...TAI_BACH_BATCH4_UNIT_IDS,...TAI_BACH_BATCH5_UNIT_IDS,...THIEN_DI_BATCH1_UNIT_IDS,...NO_BOC_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH1_UNIT_IDS,...PHU_THE_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH1_UNIT_IDS,...TU_TUC_BATCH1_UNIT_IDS,...PHU_MAU_BATCH1_UNIT_IDS,...DIEN_TRACH_BATCH3_UNIT_IDS,...HUYNH_DE_BATCH1_UNIT_IDS,...THIEN_DI_BATCH2_UNIT_IDS,...QUAN_LOC_BATCH3_UNIT_IDS,...NO_BOC_BATCH2_UNIT_IDS,...TAT_ACH_BATCH1_UNIT_IDS,...PHU_THE_BATCH2_UNIT_IDS,...PHU_MAU_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH4_UNIT_IDS,...HUYNH_DE_BATCH2_UNIT_IDS,...DECISIONS2_UNIT_IDS,...BATCH_E_UNIT_IDS,...BATCH_F_UNIT_IDS,...BATCH_G_UNIT_IDS,...BATCH_H_UNIT_IDS,...TAT_ACH_G1_UNIT_IDS,...P2BR_G2_UNIT_IDS,...P2BR_G3_UNIT_IDS,...P2BR_BR1_UNIT_IDS,...P2BR_WHB_UNIT_IDS,...SUPPORTING_CONTEXT_UNIT_IDS,...SUPPORTING_KHONG_DAO_UNIT_IDS,...SUPPORTING_TUE_CAI_TUONG_UNIT_IDS,...SUPPORTING_LUU_PHA_UNIT_IDS,...SUPPORTING_KIEP_SAT_UNIT_IDS,...SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS,...P2BR_DISPUTED_COHORTS_UNIT_IDS,...NOD_WAVE_UNIT_IDS,...SUPPORTING_TOAN_THU_WAVE3_B_UNIT_IDS,...SUPPORTING_TOAN_THU_WAVE3_C_UNIT_IDS,...SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS,...SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS,...SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS,...TU_TUC_CM2_UNIT_IDS,...SUPPORTING_LEVELC_UNIT_IDS]);
+// P3 formation interpretation units governed under MDC-D2/1 (D2-STRUCT, D2-DIGEST, D2-UNIT) and release policy V2; registered WITHHELD until independently approved.
+export const P3_FORMATION_UNIT_IDS=Object.freeze(['P3:formation:phiem_thuy_dao_hoa:1']);
+export const P3_FORMATION_PEER_STARS=Object.freeze({
+ 'P3:formation:phiem_thuy_dao_hoa:1':Object.freeze(['tham_lang','liem_trinh'])
+});
+export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS,...TAI_BACH_BATCH1_UNIT_IDS,...QUAN_LOC_BATCH1_UNIT_IDS,...TAI_BACH_BATCH2_UNIT_IDS,...TAI_BACH_BATCH4_UNIT_IDS,...TAI_BACH_BATCH5_UNIT_IDS,...THIEN_DI_BATCH1_UNIT_IDS,...NO_BOC_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH1_UNIT_IDS,...PHU_THE_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH1_UNIT_IDS,...TU_TUC_BATCH1_UNIT_IDS,...PHU_MAU_BATCH1_UNIT_IDS,...DIEN_TRACH_BATCH3_UNIT_IDS,...HUYNH_DE_BATCH1_UNIT_IDS,...THIEN_DI_BATCH2_UNIT_IDS,...QUAN_LOC_BATCH3_UNIT_IDS,...NO_BOC_BATCH2_UNIT_IDS,...TAT_ACH_BATCH1_UNIT_IDS,...PHU_THE_BATCH2_UNIT_IDS,...PHU_MAU_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH4_UNIT_IDS,...HUYNH_DE_BATCH2_UNIT_IDS,...DECISIONS2_UNIT_IDS,...BATCH_E_UNIT_IDS,...BATCH_F_UNIT_IDS,...BATCH_G_UNIT_IDS,...BATCH_H_UNIT_IDS,...TAT_ACH_G1_UNIT_IDS,...P2BR_G2_UNIT_IDS,...P2BR_G3_UNIT_IDS,...P2BR_BR1_UNIT_IDS,...P2BR_WHB_UNIT_IDS,...SUPPORTING_CONTEXT_UNIT_IDS,...SUPPORTING_KHONG_DAO_UNIT_IDS,...SUPPORTING_TUE_CAI_TUONG_UNIT_IDS,...SUPPORTING_LUU_PHA_UNIT_IDS,...SUPPORTING_KIEP_SAT_UNIT_IDS,...SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS,...P2BR_DISPUTED_COHORTS_UNIT_IDS,...NOD_WAVE_UNIT_IDS,...SUPPORTING_TOAN_THU_WAVE3_B_UNIT_IDS,...SUPPORTING_TOAN_THU_WAVE3_C_UNIT_IDS,...SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS,...SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS,...SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS,...TU_TUC_CM2_UNIT_IDS,...SUPPORTING_LEVELC_UNIT_IDS,...P3_FORMATION_UNIT_IDS]);
 export const V3_RECORD_IDS=Object.freeze(V3_UNIT_IDS.map(tokenOf));
 // Exact public identity of each record: [starId, function palace, cohosts named in the condition, polarity].
 const PUBLIC_IDENTITIES=Object.freeze({
@@ -438,15 +443,19 @@ const PUBLIC_IDENTITIES=Object.freeze({
  'P2:van_khuc:quan_loc:1':['van_khuc','quan_loc',[],'favourable'],'P2:van_khuc:quan_loc:2':['van_khuc','quan_loc',[],'mixed'],
  'P2:cu_mon:tu_tuc:2':['cu_mon','tu_tuc',['thien_co'],'neutral'],
  ...SUPPORTING_LEVELC_PUBLIC_IDENTITIES});
+const PUBLIC_FORMATION_IDENTITIES=Object.freeze({
+ 'P3:formation:phiem_thuy_dao_hoa:1':['tham_lang','menh',['kinh_duong','da_la'],'unfavourable','Phiếm Thủy Đào Hoa']
+});
 export const digestOf=value=>sha256Hex(canonicalJson(value));
 export const equal=(a,b)=>canonicalJson(a)===canonicalJson(b);
 export const exact=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
 export const EDITORIAL_FIELDS=Object.freeze(['paragraphs','conditionVi','exclusionVi','cautionVi','detailVi','relationNoticeVi','attributionVi','sourceDisclosureVi']);
 export const PUBLIC_FIELDS=Object.freeze(['starId','palace','cohostStarIds','polarity','paragraphs','conditionVi','exclusionVi','cautionVi','sourceExplanationVi','relationNoticeVi','attributionVi','sourceDisclosureVi']);
+export const PUBLIC_FORMATION_FIELDS=Object.freeze([...PUBLIC_FIELDS,'formationName']);
 // Reject private identifiers, internal tokens, and filesystem syntax in public prose, while retaining ordinary cát/hung wording and the 3 adopted decision disclosures in released records.
 // LEGACY_EDITORIAL_TEXT preserves loading of immutable pre-revision historical packets (e.g. before V3-QA-10 / REVISIONS-32 removed CSI-D-056); validPublicContent and new revisions enforce PRIVATE_PUBLIC_TEXT.
 const LEGACY_EDITORIAL_TEXT=/(?:(?:P[1-7]:|P2M3:|M3:|P3-[IF]-|P5-[CG]-|REL-R-|CSI-v[0-9]+-|v3u-)|\bfile:|\b(?:backend|frontend|scripts|docs|src|test|tests|deploy|node_modules)[\\/]|(?:^|[\s("'“‘[{=:;])(?:\.(?:b3|git|github|agents|cursor)[\\/]|\.{1,2}[\\/]|~[\\/]|[A-Za-z]:[\\/]|[\\/]{1,2})[^\s"'“”‘’<>]+)/iu;
-export const PRIVATE_PUBLIC_TEXT=/(?:(?:P[1-7]:|P2M3:|P2S:|M3:|P3-[IF]-|P5-[CG]-|REL-R-|CSI-(?:v[0-9]*|D-)[A-Za-z0-9_-]*|CLM-[A-Za-z0-9_.-]+|DE-P[0-9]+-[0-9]+|B3-[A-Z]+-v[0-9]+-[0-9]+|MDC-(?!(?:P2SETS|D3|P2BR)\/1(?![A-Za-z0-9_/#-]|[.:][0-9A-Za-z]))[A-Z0-9-]+\/[0-9]+|v3u-)|\bai-reviews\b|\bfile:|\b(?:backend|frontend|scripts|docs|src|test|tests|deploy|node_modules)[\\/]|(?:^|[\s("'“‘[{=:;])(?:\.(?:b3|git|github|agents|cursor)[\\/]|\.{1,2}[\\/]|~[\\/]|[A-Za-z]:[\\/]|[\\/]{1,2})[^\s"'“”‘’<>]+)/iu;
+export const PRIVATE_PUBLIC_TEXT=/(?:(?:P[1-7]:|P2M3:|P2S:|M3:|P3-[IF]-|P5-[CG]-|FD-P3-[A-Z0-9-]+|P3C-[A-Z0-9-]+|combo_[0-9]+|definitionDigestV1|passageDigest|REL-R-|CSI-(?:v[0-9]*|D-)[A-Za-z0-9_-]*|CLM-[A-Za-z0-9_.-]+|DE-P[0-9]+-[0-9]+|B3-[A-Z]+-v[0-9]+-[0-9]+|MDC-(?!(?:P2SETS|D3|P2BR)\/1(?![A-Za-z0-9_/#-]|[.:][0-9A-Za-z]))[A-Z0-9-]+\/[0-9]+|v3u-)|\bai-reviews\b|\bfile:|\b(?:backend|frontend|scripts|docs|src|test|tests|deploy|node_modules)[\\/]|(?:^|[\s("'“‘[{=:;])(?:\.(?:b3|git|github|agents|cursor)[\\/]|\.{1,2}[\\/]|~[\\/]|[A-Za-z]:[\\/]|[\\/]{1,2})[^\s"'“”‘’<>]+)/iu;
 export const PUBLIC_MARKUP_CONTROL=/[<>`]|\*\*|\]\(|[\p{Cf}\u2028\u2029\p{Cc}]/u;
 const boundedText=(v,re)=>typeof v==='string'&&v.trim().length>0&&v.length<=4000&&!re.test(v);
 const text=v=>boundedText(v,LEGACY_EDITORIAL_TEXT);
@@ -462,10 +471,18 @@ export function publicContentOf(definition,editorialDefinition){
  if(!validEditorial(e))throw Error('V3_EDITORIAL_SHAPE');
  return {starId:a.hostStarId,palace:a.functionPalaceId,cohostStarIds:a.cohostStarIds,polarity:definition.attributes.valence.toLowerCase(),
   paragraphs:e.paragraphs,conditionVi:e.conditionVi,exclusionVi:e.exclusionVi,cautionVi:e.cautionVi,sourceExplanationVi:e.detailVi,
-  relationNoticeVi:e.relationNoticeVi,attributionVi:e.attributionVi,sourceDisclosureVi:e.sourceDisclosureVi};
+  relationNoticeVi:e.relationNoticeVi,attributionVi:e.attributionVi,sourceDisclosureVi:e.sourceDisclosureVi,
+  ...(definition.scope==='FORMATION'?{formationName:definition.formationName}:{})};
 }
 /** With a unitId the identity must be that record's exact identity; without one (legacy callers), any registered identity. */
 export function validPublicContent(c,unitId){
+ const isFormation=unitId!==undefined?Object.hasOwn(PUBLIC_FORMATION_IDENTITIES,unitId):Boolean(c&&typeof c==='object'&&Object.hasOwn(c,'formationName'));
+ if(isFormation){
+  const fids=unitId===undefined?Object.values(PUBLIC_FORMATION_IDENTITIES):[PUBLIC_FORMATION_IDENTITIES[unitId]];
+  return exact(c,PUBLIC_FORMATION_FIELDS)&&fids.some(([star,palace,cohosts,polarity,formationName])=>c.starId===star&&c.palace===palace&&equal(c.cohostStarIds,cohosts)&&c.polarity===polarity&&c.formationName===formationName)
+   &&publicText(c.formationName)&&Array.isArray(c.paragraphs)&&c.paragraphs.length>0&&c.paragraphs.length<=8&&c.paragraphs.every(publicText)
+   &&PUBLIC_FIELDS.filter(k=>k.endsWith('Vi')).every(k=>publicText(c[k]));
+ }
  const ids=unitId===undefined?Object.values(PUBLIC_IDENTITIES):Object.hasOwn(PUBLIC_IDENTITIES,unitId)?[PUBLIC_IDENTITIES[unitId]]:[];
  return exact(c,PUBLIC_FIELDS)&&ids.some(([star,palace,cohosts,polarity])=>c.starId===star&&c.palace===palace&&equal(c.cohostStarIds,cohosts)&&c.polarity===polarity)
   &&Array.isArray(c.paragraphs)&&c.paragraphs.length>0&&c.paragraphs.length<=8&&c.paragraphs.every(publicText)
@@ -477,4 +494,4 @@ export function recordOf(definition,editorialDefinition){
  const contentDigest=digestOf({schema:V3_CONTENT_SCHEMA,libraryId:V3_LIBRARY_ID,recordId,unitId:definition.unitId,sourceRevision,editorialVersion,publicContent,provenanceDisclosureVi:PROVENANCE_NOTE_VI});
  return {recordId,starId,contentDigest,sourceRevision,editorialVersion,definition,editorialDefinition,publicContent};
 }
-export function servedTexts(c){return [...(c?.paragraphs??[]),...PUBLIC_FIELDS.filter(k=>k.endsWith('Vi')).map(k=>c?.[k]),PROVENANCE_NOTE_VI];}
+export function servedTexts(c){return [...(c?.paragraphs??[]),...PUBLIC_FIELDS.filter(k=>k.endsWith('Vi')).map(k=>c?.[k]),...(typeof c?.formationName==='string'?[c.formationName]:[]),PROVENANCE_NOTE_VI];}

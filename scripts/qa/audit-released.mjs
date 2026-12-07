@@ -199,7 +199,7 @@ export async function runAudit({mainRef='origin/main',mainSha=null,fast=false}={
     if(inactive.length)fail('HIGH','decisions',`declared decision(s) not active at accepted base ${rt.V3_DOMAIN_AUTHORITY_BASE.slice(0,8)}: ${inactive.join(', ')}`);
     // M3 shape cites one v1 record (adoptionRecordSha256, adoptionPins.json); the P2 shape cites records by adoptionRecordSha256s, each of
     // which must be pinned in adoptionPins.json or, for AUTHORITY_V2 records, adoptionPins.v2.json.
-    const shas=[...(su.adoptionRecordSha256s??[]),...(su.adoptionRecordSha256?[su.adoptionRecordSha256]:[])];
+    const shas=[...(su.adoptionRecordSha256s??[]),...(su.adoptionRecordSha256?[su.adoptionRecordSha256]:[]),...(su.d2AdoptionRecordSha256?[su.d2AdoptionRecordSha256]:[]),...(su.d8aAdoptionRecordSha256?[su.d8aAdoptionRecordSha256]:[])];
     if(!shas.length)fail('HIGH','decisions','servedUnder cites no adoption record sha256');
     for(const sha of shas)if(!pins.includes(sha)&&!pinsV2.includes(sha))fail('HIGH','decisions',`adoption record ${String(sha).slice(0,12)} is not in adoptionPins.json or adoptionPins.v2.json`);
     pass('decisions');
@@ -267,7 +267,14 @@ export async function runAudit({mainRef='origin/main',mainSha=null,fast=false}={
   const {convertB3}=await load('backend/src/calendar/b3Calendar.js');
   const {createPublishedP2Executor}=await load('backend/src/knowledge/v3Release/v3Execution.js');
   const {releasedChartReadings}=await load('backend/src/knowledge/v3Release/v3ChartReadings.js');
+  const {P3_FORMATION_PEER_STARS}=await load('backend/src/knowledge/v3Release/v3Content.js');
   const bySig=new Map(released.map(id=>[canonicalJson(candOf.get(id).publicContent),id]));
+  const byFormationSig=new Map();
+  for(const id of released){
+   const pc=candOf.get(id).publicContent;
+   const peers=P3_FORMATION_PEER_STARS[unitIdOf(id)];
+   if(peers)for(const starId of peers)byFormationSig.set(canonicalJson({...pc,starId}),id);
+  }
   const first=new Map(),firstTag=new Map();const counts=new Map(released.map(id=>[id,0]));
   const app=createApp({publicRateLimit:{limit:1e9}});
   const server=http.createServer(app);await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -293,7 +300,10 @@ export async function runAudit({mainRef='origin/main',mainSha=null,fast=false}={
    for(const [w,ns] of needles)for(const n of ns)if(flat.includes(n)){witness.leaks++;add('CRITICAL','leak-http',unitIdOf(w),`withheld text appears in the public HTTP response for ${JSON.stringify(input)} (${tag}): "${n.slice(0,60)}"`);}
    for(const p of out.palaces??[])for(const r of p.readings??[])for(const it of r.interpretations??[]){
     const content={...it};delete content.applicability;delete content.provenance;
-    const rid=bySig.get(canonicalJson(content));
+    const isFormationPeer=content.regime==='formation_peer';
+    if(content.regime==='derived_rule'||content.regime==='explicit_rule'||isFormationPeer)delete content.regime;
+    if(isFormationPeer)delete content.peerPolicy;
+    const rid=isFormationPeer?byFormationSig.get(canonicalJson(content)):bySig.get(canonicalJson(content));
     if(!rid){witness.servedUnknown++;add('CRITICAL','served-unknown','*',`HTTP served an interpretation that is not a released artifact record (star ${r.selection?.starId}, palace ${p.palaceId}; ${JSON.stringify(input)})`);continue;}
     if(it.applicability!=='APPLIES'||canonicalJson(it.provenance)!==canonicalJson(candOf.get(rid).provenance)){witness.servedMismatch++;add('HIGH','served-shape',rid,'served item applicability/provenance differs from the artifact');}
     if(p.palaceId!==content.palace)add('HIGH','served-shape',rid,`served under palace ${p.palaceId}, record palace ${content.palace}`);

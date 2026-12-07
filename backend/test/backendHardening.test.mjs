@@ -308,7 +308,14 @@ try {
             "import {loadPublishedP2TaiBach} from '../semantics/interpretationV3/p2TaiBach.js';",
             // The palace-family loader (Phúc Đức, Điền Trạch, ...; d7e03d7d/baa07f21) has the same import graph as p2TaiBach.js and
             // registers digest-pinned packets from palace-registry-pins.v1.json with the same cross-wave evaluator.
-            "import {loadPublishedP2Palaces} from '../semantics/interpretationV3/p2Palaces.js';"
+            "import {loadPublishedP2Palaces} from '../semantics/interpretationV3/p2Palaces.js';",
+            // Reviewed P3 formation evaluation under adopted MDC-D2/1 (D2-STRUCT, D2-DIGEST, D2-UNIT, D2-R6/R7 peer display).
+            "import {TRUSTED_FORMATION_CONVENTIONS,TRUSTED_FORMATION_DEFINITIONS} from '../semantics/formationsV3/catalogV1.js';",
+            "import {prepareFormationChart} from '../semantics/formationsV3/chartFacts.js';",
+            "import {evaluateFormation} from '../semantics/formationsV3/evaluate.js';",
+            "import {loadFormationSources} from '../semantics/formationsV3/sources.js';",
+            "import {applyD2Policy,d2UnitEligibility,definitionDigestV1,attachFormationToPalace,formationStarPeers} from '../semantics/domainContracts/d2FormationAuthority.js';",
+            "import {inspectAuthority,activeDecisions,COMBINED_AUTHORITY_MODE} from '../semantics/domainContracts/authority.js';"
         ], 'the governed V3 executor imports only reviewed P2 preparation, intrinsic/Rule E evaluation, the pinned Wave 1 and Wave 2 cross-wave cell evaluation and the exact pinned Quan Loc, managed Tai Bach, supporting P2 and palace-family published cohort loaders');
         // Build-time V3 source derivation compiles the frozen units it registers (never served by itself).
         const V3_INPUTS = 'knowledge/v3Release/v3Inputs.js';

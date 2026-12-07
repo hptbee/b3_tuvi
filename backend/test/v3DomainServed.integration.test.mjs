@@ -10,7 +10,7 @@ import {servedUnderOf, V3_DECISION_FOR_BLOCKER} from '../src/knowledge/v3Release
 import {createV3ReleaseRuntime, createV3Interpreter, defaultV3Release, loadPublishedDomainAuthority, V3_DOMAIN_AUTHORITY_BASE, V3_DOMAIN_AUTHORITY_V2_BASE} from '../src/knowledge/v3Release/v3Runtime.js';
 import {SUPPORTING_LEVELC_BASIS_SOURCE} from '../src/knowledge/semantics/interpretationV3/p2Encoding.js';
 import {createPublishedP2Executor} from '../src/knowledge/v3Release/v3Execution.js';
-import {tokenOf, DECISIONS2_UNIT_IDS, BATCH_E_DECISION_UNIT_IDS, BATCH_F_DECISION_UNIT_IDS, BATCH_G_DECISION_UNIT_IDS, BATCH_H_DECISION_UNIT_IDS, TAT_ACH_G1_DECISION_UNIT_IDS, P2BR_G2_UNIT_IDS, P2BR_G3_UNIT_IDS, P2BR_BR1_UNIT_IDS, P2BR_WHB_UNIT_IDS, P2BR_DISPUTED_COHORTS_UNIT_IDS, NOD_WAVE_UNIT_IDS, TAT_ACH_WHB_UNIT_IDS, SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS, SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS, SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS, SUPPORTING_LEVELC_UNIT_IDS, TU_TUC_CM2_UNIT_IDS} from '../src/knowledge/v3Release/v3Content.js';
+import {tokenOf, DECISIONS2_UNIT_IDS, BATCH_E_DECISION_UNIT_IDS, BATCH_F_DECISION_UNIT_IDS, BATCH_G_DECISION_UNIT_IDS, BATCH_H_DECISION_UNIT_IDS, TAT_ACH_G1_DECISION_UNIT_IDS, P2BR_G2_UNIT_IDS, P2BR_G3_UNIT_IDS, P2BR_BR1_UNIT_IDS, P2BR_WHB_UNIT_IDS, P2BR_DISPUTED_COHORTS_UNIT_IDS, NOD_WAVE_UNIT_IDS, TAT_ACH_WHB_UNIT_IDS, SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS, SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS, SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS, SUPPORTING_LEVELC_UNIT_IDS, TU_TUC_CM2_UNIT_IDS, P3_FORMATION_UNIT_IDS} from '../src/knowledge/v3Release/v3Content.js';
 import {inspectAuthority, activeDecisions, COMBINED_AUTHORITY_MODE} from '../src/knowledge/semantics/domainContracts/authority.js';
 import {createSimulatedAdoption} from '../src/knowledge/semantics/domainContracts/simulation.js';
 import {normalizedChartOf} from '../src/routes/contextualRoutes.js';
@@ -100,7 +100,7 @@ test('declaration: each declared record carries exactly its own cohort decision 
         ...DECISIONS2_UNIT_IDS, ...BATCH_E_DECISION_UNIT_IDS, ...BATCH_F_DECISION_UNIT_IDS,
         ...BATCH_G_DECISION_UNIT_IDS, ...BATCH_H_DECISION_UNIT_IDS, ...TAT_ACH_G1_DECISION_UNIT_IDS,
         ...P2BR_G2_UNIT_IDS, ...P2BR_G3_UNIT_IDS, ...P2BR_BR1_UNIT_IDS, ...P2BR_WHB_UNIT_IDS,
-        ...P2BR_DISPUTED_COHORTS_UNIT_IDS, ...NOD_WAVE_UNIT_IDS, ...SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS, ...SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS, ...SUPPORTING_LEVELC_UNIT_IDS, ...TU_TUC_CM2_UNIT_IDS, 'M3:menh:that_sat:02', 'M3:menh:thai_duong:02a',
+        ...P2BR_DISPUTED_COHORTS_UNIT_IDS, ...NOD_WAVE_UNIT_IDS, ...SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS, ...SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS, ...SUPPORTING_LEVELC_UNIT_IDS, ...TU_TUC_CM2_UNIT_IDS, ...P3_FORMATION_UNIT_IDS, 'M3:menh:that_sat:02', 'M3:menh:thai_duong:02a',
     ]);
     assert.deepEqual(packet.records.filter(r => r.editorialDefinition.servedUnder && !OTHER_DECLARED.has(r.definition.unitId)).map(r => r.definition.unitId).sort(), [...DECLARED].sort()); // decisions-2 palace units: p2Decisions2Served.integration.test.mjs; batch E: p2BatchEServed.integration.test.mjs; batch F: p2BatchFServed.integration.test.mjs
 });
