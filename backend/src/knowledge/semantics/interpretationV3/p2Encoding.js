@@ -159,7 +159,7 @@ function checkedContext(input) {
     if(family4 && (raw.palace!==(family4.palace??'tai_bach') || !family4.stars.includes(raw.starId)))fail('TAI_BACH_INVALID_ANCHOR');
     if(family5 && (raw.palace!==family5.palace || !family5.stars.includes(raw.starId)))fail('PALACE_INVALID_ANCHOR');
     // `wave1` marks the shared M3 packet layout; `wave` distinguishes the registration family (3 = Quan Loc, 4 = Tai Bach, 5 = palace families).
-    return {...c,registration,wave1:!!family,wave:family1?1:family2?2:family3?3:family4?4:family5?5:0,supportingContext:!!supportingFamily,
+    return {...c,registration,expectedUnitDigest,wave1:!!family,wave:family1?1:family2?2:family3?3:family4?4:family5?5:0,supportingContext:!!supportingFamily,
         supportingSourceFamily:supportingFamily?(supportingFamily.sourceKind==='TOAN_THU_J2'?'SUPPORTING_TOAN_THU':supportingFamily.sourceKind==='SUPPORTING_LEVEL_C_DERIVED'?'SUPPORTING_LEVEL_C_DERIVED':'SUPPORTING_T1'):null,quanLocR2:!!familyR2};
 }
 /**
@@ -187,7 +187,7 @@ export function validateP2SourceRecord(input){
     catch(e){return freeze({valid:false,raw:null,wave1:false,errors:[{path:'/',code:e.message}]});}
 }
 function compile(c) {
-    const { raw: r, source, registration } = c;
+    const { raw: r, source, registration, expectedUnitDigest } = c;
     if(c.wave1 && wave1Blocked(r))fail(r.encodeStatus);
     if (!r.starId || r.encodeStatus === 'BLOCKED_RESEARCH') fail(!r.starId ? 'SECTION_ANCHOR_NOT_DEFINED' : 'RB607_RESEARCH_BLOCKED');
     if (!getStarById(r.starId)) fail('INVALID_STAR_IDENTITY');
@@ -248,7 +248,7 @@ function compile(c) {
             sourceStrength: { wording: null, gloss: null }, timing: r.timing === 'NATAL' ? 'UNSPECIFIED' : r.timing,
             nature: 'TRADITIONAL_SYMBOLIC', editorialRefs: [c.wave1||c.wave===3||c.wave===4||c.wave===5||c.supportingContext?registration.packetRef.split('/').at(-2):'v3-p2-ref001-star-specs'], notes: r.notes }, condition, exclusion,
         status: { sourceFidelity: 'NOT_REVIEWED', editorialRelease: { state: 'WITHHELD' }, traditionalValidation: 'NONE', sourceAuthentication: 'UNRESOLVED', rights: 'UNRESOLVED' },
-        provenance: { packetRef:registration.packetRef, unitDigest: registration.units[r.unitId], packetDigest: registration.packet, sourceArchiveId: `archive:${r.unitId}`,
+        provenance: { packetRef:registration.packetRef, unitDigest: expectedUnitDigest, packetDigest: registration.packet, sourceArchiveId: `archive:${r.unitId}`,
             encodeStatus: r.encodeStatus, blockers: r.blockers, unresolvedFields: ['binding.school', 'statement.sourceStrength', 'alternativePlan'],
             alternativePlanStatus: 'NOT_IMPLEMENTED', dependencyDigest: reviewedDigest(dependencies) } };
     return { unit, dependencies, ...(pendingDecisions.length ? { pendingDecisions } : {}) };

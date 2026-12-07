@@ -22,7 +22,12 @@ import {
     V3_DOMAIN_AUTHORITY_BASE,
     V3_DOMAIN_AUTHORITY_V2_BASE,
     defaultV3Release,
+    loadPublishedDomainAuthority,
 } from '../src/knowledge/v3Release/v3Runtime.js';
+import { createPublishedP2Executor } from '../src/knowledge/v3Release/v3Execution.js';
+import { compileP2Placement, ISOLATED_THAT_SAT_09A_UNIT_DIGEST } from '../src/knowledge/semantics/interpretationV3/p2Encoding.js';
+import { loadWave2Sources } from '../src/knowledge/semantics/interpretationV3/wave2Sources.js';
+import { loadThatSat19IsolatedSuccessor } from '../src/knowledge/semantics/interpretationV3/wave2ThatSat19IsolatedSuccessor.js';
 import { prepareUnifiedChartV2 } from '../private/unifiedEvidenceV2/index.js';
 import { evaluateTemporalPilotOnChart } from '../private/integrationHub/temporalPilot.js';
 import { evaluateFourLayerNormalizedChart } from '../private/integrationHub/wholeChartPipeline.js';
@@ -327,4 +332,49 @@ test('5: CURRENT_STATUS.md and MASTER_ROADMAP.md reconcile to 3455a367 with verb
         baseRoadmap.slice(baseRoadmap.indexOf(roadmapMarker)),
         'Historical blocks from Wave 5 onward in MASTER_ROADMAP.md must stay byte-for-byte identical',
     );
+});
+
+test('6: isolated M3:menh:that_sat:09a stamps ISOLATED_THAT_SAT_09A_UNIT_DIGEST and activates m3UnitViewFromRaw across all 12 PR #931 matrix charts', () => {
+    const bundle = loadThatSat19IsolatedSuccessor(REPO_ROOT);
+
+    // F2: isolated 09a provenance.unitDigest equals ISOLATED_THAT_SAT_09A_UNIT_DIGEST; frozen default stays frozenUnit09aDigest
+    const isoSources = loadWave2Sources(REPO_ROOT, { isolatedThatSat19: true });
+    const isoCtx = isoSources.contexts.find((c) => c.family === 'wave2b');
+    const isoRaw09a = isoCtx.packet.units.find((u) => u.unitId === 'M3:menh:that_sat:09a');
+    const isoCompiled09a = compileP2Placement({ ...isoCtx.context, raw: isoRaw09a });
+    assert.equal(isoCompiled09a.valid, true);
+    assert.equal(isoCompiled09a.unit.provenance.unitDigest, ISOLATED_THAT_SAT_09A_UNIT_DIGEST);
+
+    const frozenSources = loadWave2Sources(REPO_ROOT);
+    const frozenCtx = frozenSources.contexts.find((c) => c.family === 'wave2b');
+    const frozenRaw09a = frozenCtx.packet.units.find((u) => u.unitId === 'M3:menh:that_sat:09a');
+    const frozenCompiled09a = compileP2Placement({ ...frozenCtx.context, raw: frozenRaw09a });
+    assert.equal(frozenCompiled09a.valid, true);
+    assert.equal(frozenCompiled09a.unit.provenance.unitDigest, bundle.digests.frozenUnit09aDigest);
+    assert.notEqual(frozenCompiled09a.unit.provenance.unitDigest, ISOLATED_THAT_SAT_09A_UNIT_DIGEST);
+
+    // F1: domainContractBatch evaluates isolated 09a via m3UnitViewFromRaw (8 SCH.TU_HOA nodes), matching all 12 PR #931 matrix rows with 0 Case A/B false positives
+    const capability = loadPublishedDomainAuthority(REPO_ROOT);
+    assert.ok(capability);
+    const execute = createPublishedP2Executor(REPO_ROOT, { capability });
+    const pr931Matrix = bundle.disposition.empiricalEngineCastSimulationProof.matrix;
+    assert.equal(pr931Matrix.length, 12);
+
+    for (const row of pr931Matrix) {
+        const cast = normalizedChartCastOf({ ...row.cast, name: '' });
+        assert.equal(cast.chart.ok, true, row.id);
+        const actual = execute(cast.chart, 'M3:menh:that_sat:19', 'COMPUTED', {
+            underDecision: true,
+            calculationIdentity: cast.calculationIdentity,
+        });
+        const expected19 = row.simulatedPathAConjunctiveZone.thatSat19;
+        assert.equal(actual.result, expected19, `${row.id} (${row.bucket}) executor parity`);
+
+        const identified = defaultV3Release.interpretIdentified(row.cast, { starId: 'that_sat', palaceId: 'menh' });
+        const served19 = identified.served.some((s) => s.unitId === 'M3:menh:that_sat:19');
+        assert.equal(served19, expected19 === 'APPLIES_UNDER_CONVENTION', `${row.id} (${row.bucket}) runtime serving parity`);
+        if (row.bucket.startsWith('CASE_A') || row.bucket.startsWith('CASE_B')) {
+            assert.equal(served19, false, `${row.id}: Case A/B must never false-positive serve M3:menh:that_sat:19`);
+        }
+    }
 });
