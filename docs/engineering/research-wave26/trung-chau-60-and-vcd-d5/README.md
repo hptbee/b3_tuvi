@@ -3,7 +3,7 @@
 - **Scope:** `[Anti3]` Phase 2 PR 1 — Phases A + C (additive private semantic engine, source-bounded palace applicability, 60-vs-63 orthogonal reconciliation, shared-ready D-5 VCD predicate & Carbon High advisory package).
 - **Governance Locks:** `status: "INERT"` | `publication: "WITHHELD"` | `editorialRelease: "WITHHELD"` | `interpretationAllowed: false` | `publicExposure: false` | `httpRoutes: false` | `scoring: "NONE"` | `netting: false` | `winner: null` | `winnerProfileId: null` | `sourceAuthentication: "UNRESOLVED"` | `rights: "UNRESOLVED"` | `d5AuthorityState: "D5_NOT_ADOPTED"` | `borrowedStarsMutateOccupancy: false`.
 - **Canonical Artifact:** [`wave26-trung-chau-60-and-vcd-d5.v1.json`](./wave26-trung-chau-60-and-vcd-d5.v1.json)
-- **Pinned `artifactSha256`:** `3022df260dd56b9fdb0f102309df9b45f9d1cb8dadd89d0ea92157812eae0942`
+- **Pinned `artifactSha256`:** `2b3d32fcc52a6522050afe190208e614c1415b8c53516096f9251c10d7c59cf0`
 - **Deterministic Builder & Verifier:** [`build-and-verify.mjs`](./build-and-verify.mjs)
 - **Carbon High Advisory Record (`MDC-D5/1`):** [`CARBON_HIGH_D5_DECISION_PACKAGE.md`](./CARBON_HIGH_D5_DECISION_PACKAGE.md)
 
@@ -29,7 +29,7 @@
   4. `releaseReadyCoverage`: **`0/60`**.
   5. `publiclyServedCoverage`: **`0/60`** (`publicExposure: false`, `httpRoutes: false`).
 - **60-vs-63 Orthogonal Denominators:** `60 + 12 = 144` bijective cells vs `36 + 12 + 10 + 1 + 4 = 63` classical formations (`sharedIdentifierOverlapCount: 0`, `conflationAllowed: false`).
-- **D-5 Bijection & Negative Controls:** `4/4` real `ENGINE_CAST` `D5-S1` trigger fixtures matched, `2/2` isolated synthetic boundary probes verified (`MATCH` and `D5_MARKER_READING_OPEN`), `16/16` real charts confirmed `allPalacesRLiteralOccupied === true` (`minAuxAnyPalace >= 2`), and `4/4` negative controls (`NC-D5-01..04`) passed with `0` violations and `0` forbidden evaluative keys.
+- **D-5 Bijection & Negative Controls:** `4/4` real `ENGINE_CAST` `D5-S1` trigger fixtures matched, `2/2` isolated synthetic boundary probes verified (`MATCH` and `D5_MARKER_READING_OPEN`), `16/16` real charts confirmed `allPalacesRLiteralOccupied === true` (`minAuxAnyPalace >= 2`), `4/4` negative controls (`NC-D5-01..04`, `192` palace checks, `34` VCD palaces, `22` brightness-shift witnesses) and `5/5` security regression probes passed with `0` violations and `0` forbidden evaluative keys.
 
 ---
 
@@ -44,7 +44,7 @@ node --v8-pool-size=1 docs/engineering/research-wave26/trung-chau-60-and-vcd-d5/
 ## 4. Five-Point Handoffs
 
 ### 4.1 Handoff: `Anti 3 -> Anti 1` (Release Commander & Runtime Integration)
-1. **Delivered Artifacts:** Additive `INERT` modules [`sixtySystemsSemanticsEngine.js`](../../../../backend/private/trungChau60/sixtySystemsSemanticsEngine.js), [`palaceApplicability60.js`](../../../../backend/private/trungChau60/palaceApplicability60.js), [`d5SharedPredicateSpec.js`](../../../../backend/private/trungChau60/d5SharedPredicateSpec.js), and deterministic verification package [`wave26-trung-chau-60-and-vcd-d5.v1.json`](./wave26-trung-chau-60-and-vcd-d5.v1.json) (`artifactSha256: 3022df260dd56b9fdb0f102309df9b45f9d1cb8dadd89d0ea92157812eae0942`) + [`CARBON_HIGH_D5_DECISION_PACKAGE.md`](./CARBON_HIGH_D5_DECISION_PACKAGE.md).
+1. **Delivered Artifacts:** Additive `INERT` modules [`sixtySystemsSemanticsEngine.js`](../../../../backend/private/trungChau60/sixtySystemsSemanticsEngine.js), [`palaceApplicability60.js`](../../../../backend/private/trungChau60/palaceApplicability60.js), [`d5SharedPredicateSpec.js`](../../../../backend/private/trungChau60/d5SharedPredicateSpec.js), and deterministic verification package [`wave26-trung-chau-60-and-vcd-d5.v1.json`](./wave26-trung-chau-60-and-vcd-d5.v1.json) (`artifactSha256: 2b3d32fcc52a6522050afe190208e614c1415b8c53516096f9251c10d7c59cf0`) + [`CARBON_HIGH_D5_DECISION_PACKAGE.md`](./CARBON_HIGH_D5_DECISION_PACKAGE.md).
 2. **Runtime & Isolation Guarantee:** Zero edits to `backend/src/**`, `frontend/src/**`, `backend/test/**` (exact `696` files preserved), `backend/scripts/**`, `docs/knowledge/releases/**`, or existing `backend/private/trungChau60/**` barrels. All modules pass Test 1b raw-text bans and `publicToPrivateIsolationVerified: true`.
 3. **Owner Decision Readiness (`MDC-D5/1`):** Ready to route `CARBON_HIGH_D5_DECISION_PACKAGE.md` for lightweight Owner decision on `R_SECTION` vs `R_LITERAL` (`0/518,400` bijection proof) for narrow `D5-S1` (`tu_tuc` evidence only). Keep `D5-S1b`, `D5-S2`, `D5-S3` `WITHHELD` and `d5VoChinhDieu.js` unchanged until Owner adoption + Anti 2 collation close.
 4. **Denominator Discipline:** Never merge `60` Tinh Hệ (`144` cells) with `63` classical formations (`36+12+10+1+4`), and never present `454` private palace variants or `60` private structured profiles as `releaseReady` (`0/60`) or `publiclyServed` (`0/60`).

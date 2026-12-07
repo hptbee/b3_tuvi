@@ -918,16 +918,6 @@ function collectStarsByScope(safeChart, targetBranchId) {
 
 function evaluateRuleList(rules, scopeSets) {
     return rules.map((rule) => {
-        if (rule.contractGate) {
-            return {
-                triggerId: rule.triggerId,
-                kind: rule.kind,
-                status: 'UNRESOLVED',
-                reasonCode: `GATED_CONTRACT_UNADOPTED:${rule.contractGate}`,
-                contractGate: rule.contractGate,
-                matchedStarIds: [],
-            };
-        }
         if (rule.matchMode === 'ANY_MARKER') {
             const matched = rule.starIds.filter((id) => scopeSets.hostMarkers.has(id));
             return {
@@ -937,6 +927,16 @@ function evaluateRuleList(rules, scopeSets) {
                 reasonCode: 'GATED_CONTRACT_UNADOPTED:SP-01',
                 contractGate: 'SP-01',
                 matchedStarIds: matched,
+            };
+        }
+        if (rule.contractGate) {
+            return {
+                triggerId: rule.triggerId,
+                kind: rule.kind,
+                status: 'UNRESOLVED',
+                reasonCode: `GATED_CONTRACT_UNADOPTED:${rule.contractGate}`,
+                contractGate: rule.contractGate,
+                matchedStarIds: [],
             };
         }
 
@@ -1074,7 +1074,7 @@ export function evaluateSixtySystemSemanticsOnPalace(chart, palaceId, options = 
             ...SIXTY_SYSTEMS_SEMANTICS_GOVERNANCE_LOCKS,
             ok: false,
             evaluationStatus: 'NOT_EVALUABLE',
-            errorCode: geom.errorCode ?? 'STAR_SYSTEM_IDENTIFICATION_FAILED',
+            errorCode: geom.reasonCode ?? geom.errorCode ?? 'STAR_SYSTEM_IDENTIFICATION_FAILED',
             palaceId,
             resolvedFunctionPalaceId: targetFunctionId,
         });
@@ -1237,7 +1237,7 @@ export function evaluateAll12PalacesSixtySemantics(chart, options = undefined) {
             ...SIXTY_SYSTEMS_SEMANTICS_GOVERNANCE_LOCKS,
             ok: false,
             evaluationStatus: 'NOT_EVALUABLE',
-            errorCode: geomAll.errorCode ?? 'ALL_12_PALACE_GEOMETRY_FAILED',
+            errorCode: geomAll.reasonCode ?? geomAll.errorCode ?? 'ALL_12_PALACE_GEOMETRY_FAILED',
             palaces: [],
         });
     }

@@ -271,6 +271,9 @@ function inspectCalendarCertainty(safeChart) {
     ) {
         return { ok: false, errorCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
     }
+    if (safeChart.input !== undefined && safeChart.input !== null && !isPlainRecord(safeChart.input)) {
+        return { ok: false, errorCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
+    }
     if (isPlainRecord(safeChart.input)) {
         const { day, month, year } = safeChart.input;
         if (Number.isSafeInteger(day) && Number.isSafeInteger(month) && Number.isSafeInteger(year)) {
@@ -282,6 +285,33 @@ function inspectCalendarCertainty(safeChart) {
                 return { ok: false, errorCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
             }
         }
+    }
+    if (safeChart.calendar !== undefined && safeChart.calendar !== null && !isPlainRecord(safeChart.calendar)) {
+        return { ok: false, errorCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
+    }
+    if (safeChart.calendarCertainty !== undefined && safeChart.calendarCertainty !== 'COMPUTED') {
+        return {
+            ok: false,
+            errorCode: safeChart.calendarCertainty === 'BOUNDARY_UNCERTAIN'
+                ? 'LUNAR_YEAR_BOUNDARY_UNCERTAIN'
+                : 'CALENDAR_CERTAINTY_NOT_COMPUTED',
+        };
+    }
+    if (isPlainRecord(safeChart.calendar) && safeChart.calendar.certainty !== undefined && safeChart.calendar.certainty !== 'COMPUTED') {
+        return {
+            ok: false,
+            errorCode: safeChart.calendar.certainty === 'BOUNDARY_UNCERTAIN'
+                ? 'LUNAR_YEAR_BOUNDARY_UNCERTAIN'
+                : 'CALENDAR_CERTAINTY_NOT_COMPUTED',
+        };
+    }
+    if (isPlainRecord(safeChart.calendarEvidence) && safeChart.calendarEvidence.certainty !== undefined && safeChart.calendarEvidence.certainty !== 'COMPUTED') {
+        return {
+            ok: false,
+            errorCode: safeChart.calendarEvidence.certainty === 'BOUNDARY_UNCERTAIN'
+                ? 'LUNAR_YEAR_BOUNDARY_UNCERTAIN'
+                : 'CALENDAR_CERTAINTY_NOT_COMPUTED',
+        };
     }
     return { ok: true };
 }
@@ -438,12 +468,41 @@ export function evaluateD5SharedPredicate(chart, palaceId, options = undefined) 
     }
 
     const targetPalace = safeChart.palaces.find((p) => p?.functionId === palaceId) ?? null;
-    if (!targetPalace || !Number.isInteger(targetPalace.branchId)) {
+    if (
+        !targetPalace
+        || !Number.isInteger(targetPalace.branchId)
+        || targetPalace.branchId < 1
+        || targetPalace.branchId > 12
+    ) {
         return deepFreeze({
             ...D5_SHARED_PREDICATE_GOVERNANCE_LOCKS,
             ok: false,
             evaluationStatus: 'NOT_EVALUABLE',
-            errorCode: 'TARGET_PALACE_NOT_FOUND',
+            errorCode: targetPalace ? 'INVALID_PALACE_BRANCH_ID' : 'TARGET_PALACE_NOT_FOUND',
+            palaceId,
+            borrowedMainStarIds: [],
+            borrowedUnitIds: [],
+        });
+    }
+
+    const virtualLayer = evaluateTrungChauVcdVirtualLayer(safeChart, palaceId, {
+        mode: 'VIRTUAL_SIDE_BY_SIDE_4_SCHOOL',
+    });
+    if (
+        virtualLayer.status === 'BLOCKED'
+        || virtualLayer.status === 'UNRESOLVED'
+        || virtualLayer.status === 'NOT_EVALUABLE'
+        || Boolean(virtualLayer.errorCode)
+        || !virtualLayer.virtualComparison
+    ) {
+        return deepFreeze({
+            ...D5_SHARED_PREDICATE_GOVERNANCE_LOCKS,
+            ok: false,
+            evaluationStatus: virtualLayer.status ?? 'NOT_EVALUABLE',
+            errorCode: virtualLayer.errorCode ?? 'VCD_VIRTUAL_LAYER_REJECTED',
+            authoritySpoofingRejected: virtualLayer.authoritySpoofingRejected === true || virtualLayer.status === 'BLOCKED',
+            rejectedOptionKeys: virtualLayer.rejectedOptionKeys ?? [],
+            holds: virtualLayer.holds ?? ['D5_NOT_ADOPTED'],
             palaceId,
             borrowedMainStarIds: [],
             borrowedUnitIds: [],
@@ -458,10 +517,6 @@ export function evaluateD5SharedPredicate(chart, palaceId, options = undefined) 
         ? d5BorrowingEvidence(safeChart)
         : d5PalaceEvidence(safeChart, palaceId);
     const d5S1TriggerRaw = palaceId === 'tu_tuc' ? d5S1Trigger(safeChart) : null;
-
-    const virtualLayer = evaluateTrungChauVcdVirtualLayer(safeChart, palaceId, {
-        mode: 'VIRTUAL_SIDE_BY_SIDE_4_SCHOOL',
-    });
 
     const readingTriplet = computeReadingTripletForPalace(targetPalace);
     const occupyingMajorStarIds = uniqueSorted(
@@ -513,7 +568,8 @@ export function evaluateD5SharedPredicate(chart, palaceId, options = undefined) 
             b3_d5_contract: schools.b3_d5_contract ?? { status: b3ContractRaw.status, holds: b3ContractRaw.holds },
             nam_phai_quanshu: schools.nam_phai_quanshu ?? null,
             vn_tam_hop: schools.vn_tam_hop ?? null,
-            trung_chau: schools.trung_chau ?? {
+            trung_chau: {
+                summary: schools.trung_chau ?? null,
                 luc_ban_trieu: schools.trung_chau_luc_ban_trieu ?? null,
                 vuong_dinh_chi: schools.trung_chau_vuong_dinh_chi ?? null,
             },
@@ -666,7 +722,12 @@ export function verifyD5NegativeControls(charts) {
 
     for (let idx = 0; idx < charts.length; idx += 1) {
         const chart = charts[idx];
-        const beforeSnapshot = JSON.stringify(chart);
+        const beforeSnap = snapshotData(chart, SNAPSHOT_LIMITS);
+        if (!beforeSnap.ok) {
+            violations.push(`chart[${idx}]: hostile or unserializable input rejected before evaluation`);
+            continue;
+        }
+        const beforeSnapshot = JSON.stringify(beforeSnap.value);
 
         for (const fid of PALACE_FUNCTION_ORDER) {
             const res = evaluateD5SharedPredicate(chart, fid);
@@ -715,19 +776,27 @@ export function verifyD5NegativeControls(charts) {
             const sc = res.schoolComparison;
             const expectedSchools = ['b3_d5_contract', 'nam_phai_quanshu', 'vn_tam_hop', 'trung_chau'];
             const hasAllFour = expectedSchools.every((k) => Object.hasOwn(sc.schools, k) && sc.schools[k] !== null);
+            const hasBothTrungChauSubSchools = Boolean(
+                sc.schools.trung_chau?.luc_ban_trieu !== null
+                && sc.schools.trung_chau?.luc_ban_trieu !== undefined
+                && sc.schools.trung_chau?.vuong_dinh_chi !== null
+                && sc.schools.trung_chau?.vuong_dinh_chi !== undefined
+            );
             if (
                 sc.winner !== null
                 || sc.netting !== false
                 || sc.silentMergePrevented !== true
                 || !hasAllFour
+                || !hasBothTrungChauSubSchools
                 || res.stemNonBorrowing.oppositeStemBorrowed !== false
             ) {
                 violations.push(`chart[${idx}].${fid}: school separation or stem non-borrowing violated`);
             }
         }
 
-        const afterSnapshot = JSON.stringify(chart);
-        if (beforeSnapshot !== afterSnapshot) {
+        const afterSnap = snapshotData(chart, SNAPSHOT_LIMITS);
+        const afterSnapshot = afterSnap.ok ? JSON.stringify(afterSnap.value) : null;
+        if (!afterSnap.ok || beforeSnapshot !== afterSnapshot) {
             violations.push(`chart[${idx}]: caller chart was mutated`);
         }
     }

@@ -1,5 +1,5 @@
 {
-  "artifactSha256": "3022df260dd56b9fdb0f102309df9b45f9d1cb8dadd89d0ea92157812eae0942",
+  "artifactSha256": "2b3d32fcc52a6522050afe190208e614c1415b8c53516096f9251c10d7c59cf0",
   "forbiddenEvaluativeKeysCount": 0,
   "governanceLocks": {
     "borrowedStarsMutateOccupancy": false,
@@ -48,7 +48,7 @@
           "crBytes": 0,
           "file": "backend/private/trungChau60/d5SharedPredicateSpec.js",
           "lfOnly": true,
-          "lineCount": 802,
+          "lineCount": 871,
           "localPathLeak": false,
           "ok": true,
           "under4500Lines": true
@@ -688,6 +688,16 @@
         "sourceLine": "backend/src/knowledge/semantics/domainContracts/d5VoChinhDieu.js:61"
       }
     ],
+    "securityRegressionProbes": {
+      "allPassed": true,
+      "probes": {
+        "calendarCertaintyMismatchFailClosed": true,
+        "chartLevelSpoofBlocked": true,
+        "incompleteMainStarInventoryFailClosed": true,
+        "outOfRangeBranchRejectedWithoutThrow": true,
+        "trungChauLucAndVuongBothPreserved": true
+      }
+    },
     "separatedPredicateFacets": [
       "physicalOccupancy",
       "oppositePalaceBorrowing",

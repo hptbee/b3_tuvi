@@ -363,6 +363,55 @@ export function buildWave26Artifact() {
     ];
     const d5NegativeControls = verifyD5NegativeControls(allRealCharts);
 
+    // Regression probes for SEC-01 / F2 / F3 (chart-level spoofed authority, out-of-range branchId,
+    // calendarCertainty mismatch, incomplete major-star inventory, and explicit Lục/Vương preservation)
+    const chartLevelSpoof = JSON.parse(JSON.stringify(sampleChart));
+    chartLevelSpoof.d5Adopted = true;
+    const d5ChartSpoofRes = evaluateD5SharedPredicate(chartLevelSpoof, 'tu_tuc');
+
+    const outOfRangeBranchChart = JSON.parse(JSON.stringify(sampleChart));
+    const tuTucOor = outOfRangeBranchChart.palaces.find((p) => p.functionId === 'tu_tuc');
+    tuTucOor.branchId = 13;
+    const d5OutOfRangeBranchRes = evaluateD5SharedPredicate(outOfRangeBranchChart, 'tu_tuc');
+
+    const badCalCertChart = JSON.parse(JSON.stringify(sampleChart));
+    badCalCertChart.calendarCertainty = 'BOUNDARY_UNCERTAIN';
+    const d5BadCalCertRes = evaluateD5SharedPredicate(badCalCertChart, 'tu_tuc');
+
+    const incompleteInvChart = JSON.parse(JSON.stringify(sampleChart));
+    for (const p of incompleteInvChart.palaces) {
+        p.stars = p.stars.filter((s) => s.starId !== 'tu_vi');
+    }
+    const d5IncompleteInvRes = evaluateD5SharedPredicate(incompleteInvChart, 'tu_tuc');
+
+    const validD5Sample = evaluateD5SharedPredicate(sampleChart, 'tu_tuc');
+    const lucVuongPreserved = Boolean(
+        validD5Sample.ok === true
+        && validD5Sample.schoolComparison.schools.trung_chau.luc_ban_trieu !== null
+        && validD5Sample.schoolComparison.schools.trung_chau.vuong_dinh_chi !== null
+    );
+
+    const d5SecurityRegressionProbes = {
+        chartLevelSpoofBlocked:
+            d5ChartSpoofRes.ok === false
+            && d5ChartSpoofRes.evaluationStatus === 'BLOCKED'
+            && d5ChartSpoofRes.authoritySpoofingRejected === true,
+        outOfRangeBranchRejectedWithoutThrow:
+            d5OutOfRangeBranchRes.ok === false
+            && d5OutOfRangeBranchRes.evaluationStatus === 'NOT_EVALUABLE'
+            && d5OutOfRangeBranchRes.errorCode === 'INVALID_PALACE_BRANCH_ID',
+        calendarCertaintyMismatchFailClosed:
+            d5BadCalCertRes.ok === false
+            && d5BadCalCertRes.evaluationStatus === 'UNRESOLVED'
+            && d5BadCalCertRes.errorCode === 'LUNAR_YEAR_BOUNDARY_UNCERTAIN',
+        incompleteMainStarInventoryFailClosed:
+            d5IncompleteInvRes.ok === false
+            && d5IncompleteInvRes.evaluationStatus === 'NOT_EVALUABLE'
+            && d5IncompleteInvRes.errorCode === 'INCOMPLETE_MAIN_STAR_INVENTORY',
+        trungChauLucAndVuongBothPreserved: lucVuongPreserved,
+    };
+    const allD5SecurityRegressionProbesPassed = Object.values(d5SecurityRegressionProbes).every(Boolean);
+
     // 5. Hygiene, Isolation & Forbidden Key Scans
     const privateModulesHygiene = scanPrivateModulesHygiene();
     const publicToPrivateIsolationVerified = verifyPublicToPrivateIsolationBoolean(REPO_ROOT);
@@ -451,6 +500,10 @@ export function buildWave26Artifact() {
                 hostileGetterBlockedWithoutInvocation: d5NegativeControls.hostileGetterBlockedWithoutInvocation,
                 violations: d5NegativeControls.violations,
             },
+            securityRegressionProbes: {
+                allPassed: allD5SecurityRegressionProbesPassed,
+                probes: d5SecurityRegressionProbes,
+            },
         },
         hygieneAndIsolationChecks: {
             privateModulesHygiene,
@@ -516,9 +569,10 @@ export function verifyWave26Artifact(artifact) {
     if (!pC.syntheticBoundaryProbes.syntheticMatchBranchVerified) failures.push('D5_SYNTHETIC_MATCH_FAILED');
     if (!pC.syntheticBoundaryProbes.syntheticMarkerOpenBranchVerified) failures.push('D5_SYNTHETIC_MARKER_FAILED');
     if (!pC.negativeControlVerification.ok) failures.push('D5_NEGATIVE_CONTROLS_FAILED');
+    if (!pC.securityRegressionProbes?.allPassed) failures.push('D5_SECURITY_REGRESSION_PROBES_FAILED');
 
     if (!hyg.privateModulesHygiene.ok) failures.push('PRIVATE_MODULES_HYGIENE_FAILED');
-    if (!hyg.publicToPrivateIsolationVerified) failures.push('PUBLIC_TO_PRIVATE_ISOLATION_FAILED');
+    if (hyg.publicToPrivateIsolationVerified?.passed !== true) failures.push('PUBLIC_TO_PRIVATE_ISOLATION_FAILED');
     if (!hyg.moduleGovernanceLocksAligned) failures.push('MODULE_LOCKS_MISALIGNED');
     if (artifact.forbiddenEvaluativeKeysCount !== 0) failures.push('FORBIDDEN_EVALUATIVE_KEYS_NONZERO');
 
