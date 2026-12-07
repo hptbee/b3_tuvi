@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session Conversation ID db30f8d8-159b-481a-9c18-d7f05539aa76; profile carbon-high-editorial; model gemini-4-carbon-high; rubric b3-ai-editorial-rubric/1; bundle v3u-UDI6dGhhaV9kdW9uZzpodXluaF9kZTox.json; reviewedDigest d26e84e84f04a0dca7dbedafd59c2d418d1c418e7380d68a3e0c67dd165ce4a6; cross-checked against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt (lines 164-170, 553, 556, 563, 568-571), docs/knowledge/research/v3-p2-major-ct13-explicit/units.json, docs/planning/adoption/v2/CT13.ai-delegated.v2.json, docs/planning/adoption/v2/P2-BR.adoption.v2.json, docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json, docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_CT13.md, backend/src/knowledge/semantics/domainContracts/d1Brightness.js, and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.",
+  "reviewedAt": "2026-12-07T16:57:00Z",
+  "reviewedDigest": "d26e84e84f04a0dca7dbedafd59c2d418d1c418e7380d68a3e0c67dd165ce4a6",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpodXluaF9kZTox",
+  "summary": "Approved P2:thai_duong:huynh_de:1 (v3u-UDI6dGhhaV9kdW9uZzpodXluaF9kZTox). Primary clause J2:556 and supporting locators J2:164, 553, 563, 568-571 match derived-juan2.txt; solo Thái Dương M/V brightness bounds (Tý/Ngọ consensus -> Ngọ hour at Thìn/Tị/Ngọ; non-Tý/Ngọ UNRESOLVED; Sửu non-matching and Toàn Thư vs Tân Biên attribution disclosed), Thiên Lương co-host UNRESOLVED arm, 6-malefic in-palace exclusion and opposite/supporting-star UNRESOLVED guards align exactly with the AST and servedUnder decisions; neutral sibling-count framing obeys Rule G and OD-INTERP-02; zero raw internal IDs or rights claims in public prose; sourceAuthentication and rights remain UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

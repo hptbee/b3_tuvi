@@ -3,6 +3,7 @@
 // Order is the committed artifact order: Vu Khuc / Thien Di first, then the one released Pha Quan x Menh wave unit (10a; 04a, 05, 07, 12 and 14 are withheld by their OD-PP-1 commissioned rejections, as is That Sat x Menh 19), then the two Vu Khuc x Menh units (03a, 04a), then Cu Mon x Menh 04/05/06 and Thien Tuong x Menh 04c, then Liem Trinh x Menh 08a/09 and Thai Am x Menh 05a/05b, then Tu Vi x Menh 09/19b and Thien Phu x Menh 05/06a/06b (wave 2f), then the Ref001 co-host records, then the D-8a Menh cohort-2 records.
 import {tokenOf} from '../../src/knowledge/v3Release/v3Content.js';
 import {SUPPORTING_LEVELC_UNIT_IDS, SUPPORTING_LEVELC_CONTENT_DIGESTS} from '../../src/knowledge/v3Release/supportingLevelCCohorts.js';
+import {MAJOR_COMPLETION_UNIT_IDS, MAJOR_COMPLETION_CONTENT_DIGESTS} from '../../src/knowledge/v3Release/majorCompletionCohorts.js';
 export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjI': '6fbd9be424704ea176ceb1ce7b16caa11bc18f9fddba860026ace95d9be89dcf',
     'v3u-UDI6dnVfa2h1Yzp0aGllbl9kaToy': 'c9dfb285195147b912da1d669f11686c2c9a08da826f5c34b405da4554308b95',
@@ -551,6 +552,8 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6dmFuX2todWM6dGF0X2FjaDoy': 'da535b71c8de03f5cf5b40493160674a0ded71dc173d449d2287b90d217331b1',
     'v3u-UDI6dmFuX2todWM6dGF0X2FjaDoz': '65e460dfc58e3a14ba2e175139185d901d5dbaf3c6a6b82f443f9c6e9969302d',
     'v3u-UDI6dmFuX2todWM6dGF0X2FjaDo0': '75a4684ab3e22320d0eafbb927eb4e88a3d3f1a73dcd45a287e307e4bf5d49de',
+    // Phase B1-B2 Major-Star Completion (155 -> 168/168 = 100% Major coverage; 5 explicit MDC-CT13/1 + 8 clean-room MDC-LEVELC-MAJOR/1):
+    ...Object.fromEntries(MAJOR_COMPLETION_UNIT_IDS.map((id) => [tokenOf(id), MAJOR_COMPLETION_CONTENT_DIGESTS[id]])),
 });
 export const V3_COMMITTED_RELEASED = Object.freeze(Object.keys(V3_COMMITTED_RELEASED_DIGESTS));
 // Released in the artifact but not authorized at runtime: declared under a decision the pinned accepted bases do not carry. The v1
@@ -586,7 +589,9 @@ export const V3_COMMITTED_V2_CITED = Object.freeze(["v3u-TTM6bWVuaDp0aGFpX2R1b25
     // Phase B3 Quan Lộc r2 successor (MDC-P2SETS/1#P2-HAO,P2-KIAN,P2-KONG):
     'v3u-UDI6dHVfdmk6cXVhbl9sb2M6MQ',
     // Phase C2 Wave EXP-1 explicit supporting-star upgrade (9 units / 5 cells):
-    'v3u-UDI6dGFfcGh1OnBodV90aGU6Mg', 'v3u-UDI6aHV1X2JhdDpwaHVfdGhlOjI', 'v3u-UDI6dmFuX2todWM6ZGllbl90cmFjaDoy', 'v3u-UDI6dmFuX2todWM6ZGllbl90cmFjaDoz', 'v3u-UDI6dmFuX2todWM6ZGllbl90cmFjaDo0', 'v3u-UDI6dmFuX2todWM6dGFpX2JhY2g6Mg', 'v3u-UDI6dmFuX2todWM6dGF0X2FjaDoy', 'v3u-UDI6dmFuX2todWM6dGF0X2FjaDoz', 'v3u-UDI6dmFuX2todWM6dGF0X2FjaDo0']);
+    'v3u-UDI6dGFfcGh1OnBodV90aGU6Mg', 'v3u-UDI6aHV1X2JhdDpwaHVfdGhlOjI', 'v3u-UDI6dmFuX2todWM6ZGllbl90cmFjaDoy', 'v3u-UDI6dmFuX2todWM6ZGllbl90cmFjaDoz', 'v3u-UDI6dmFuX2todWM6ZGllbl90cmFjaDo0', 'v3u-UDI6dmFuX2todWM6dGFpX2JhY2g6Mg', 'v3u-UDI6dmFuX2todWM6dGF0X2FjaDoy', 'v3u-UDI6dmFuX2todWM6dGF0X2FjaDoz', 'v3u-UDI6dmFuX2todWM6dGF0X2FjaDo0',
+    // Phase B1-B2 Major-Star Completion (13 units: 5 explicit MDC-CT13/1 + 8 clean-room MDC-LEVELC-MAJOR/1):
+    ...MAJOR_COMPLETION_UNIT_IDS.map(tokenOf)]);
 export const V3_COMMITTED_RUNTIME_RELEASED_COUNT = V3_COMMITTED_RELEASED.length - V3_COMMITTED_UNSERVED.length;
 // Vu Khuc / Thien Di (the M2 pilot record) keeps its own pinned digest.
 export const V3_COMMITTED_RELEASED_DIGEST = V3_COMMITTED_RELEASED_DIGESTS['v3u-UDI6dnVfa2h1Yzp0aGllbl9kaToy'];

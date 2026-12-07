@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session 238cba34-25e5-42a4-a54e-89ff884d34e3; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dGhpZW5fbHVvbmc6cGh1Y19kdWM6MQ.json; reviewedDigest 9b00d39b1701bce7105dcd5d85fe4d6d0e78fcd74f720eb7de8412329b908d8e; cross-checked against docs/knowledge/research/v3-p2-major-levelc-general-basis/major-general-basis-14.txt:12, docs/knowledge/research/v3-p2-major-levelc-ct13-5/units.json, docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:78,332,789-816, backend/src/knowledge/stars/star-release.v2.json:936-1021, backend/src/engine/palaceCatalog.js, docs/planning/adoption/v2/MAJ-LEVELC.ai-delegated.v2.json, and docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_LEVELC_MAJOR.md.",
+  "reviewedAt": "2026-12-07T17:14:00Z",
+  "reviewedDigest": "9b00d39b1701bce7105dcd5d85fe4d6d0e78fcd74f720eb7de8412329b908d8e",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZW5fbHVvbmc6cGh1Y19kdWM6MQ",
+  "summary": "Approved P2:thien_luong:phuc_duc:1 (controlled Level-C derived major unit under MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01). Verified absence of a direct Thien Luong entry in derived-juan2.txt Phúc Đức (lines 789-816), exact clean-room alignment with major-general-basis-14.txt:12 (Nam đẩu, Thổ, hóa Ấm, no fixed governed palace with both chủ về thọ / Thọ tinh readings preserved, five favourable base traits, transparent cautionVi/sourceExplanationVi disclosure of unencoded hãm/Hỏa Tinh/Kình Dương counter-conditions from star-release.v2.json), exact AST/exclusion parity, natural Vietnamese with zero raw tokens or Han clutter, Rule G compliance, and unresolved sourceAuthentication/rights constraints.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

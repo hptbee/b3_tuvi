@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session Conversation ID 392215e6-086a-4fb0-a645-4c610dea3c45; profile carbon-high-editorial; model gemini-4-carbon-high; rubric b3-ai-editorial-rubric/1; bundle v3u-UDI6dGhpZW5fZG9uZzpxdWFuX2xvYzox.json; reviewedDigest dc777f4910186638eba8ae44155627bcc02cd42176a2bb983d9c76b58bdb0e2d. Cross-checked against docs/knowledge/research/v3-p2-major-levelc-general-basis/major-general-basis-14.txt:5, docs/knowledge/research/v3-p2-major-levelc-naj-3/units.json:17-71, backend/src/knowledge/stars/star-release.v2.json:322-409, backend/src/engine/palaceCatalog.js:14, docs/planning/adoption/v2/MAJ-LEVELC.ai-delegated.v2.json:1-58, docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_LEVELC_MAJOR.md:1-18, docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:743, backend/src/knowledge/v3Release/sectionScopeNotices.js:1-55, backend/src/knowledge/v3Release/v3Runtime.js:36-37,172-173, and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.",
+  "reviewedAt": "2026-12-07T17:21:00Z",
+  "reviewedDigest": "dc777f4910186638eba8ae44155627bcc02cd42176a2bb983d9c76b58bdb0e2d",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZW5fZG9uZzpxdWFuX2xvYzox",
+  "summary": "Approved P2:thien_dong:quan_loc:1 (controlled Level-C derived major unit under MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01). All 7 rubric dimensions pass: the clause matches major-general-basis-14.txt:5 exactly with zero J1 Q&A, Menh-bound, brightness-dependent, Tan Bien, or unverified J2:743 leakage; conditionVi and exclusionVi match star_present(quan_loc, thien_dong) with null exclusion and automatic explicit_rule precedence; no raw internal IDs or rights wording appear in public prose; element dispute (Thuy/Kim vs Thuy), held classical woodblock verification status, and conditional non-J1 adverse caveats are disclosed transparently alongside favourable baseline polarity without deterministic career predictions; sourceAuthentication and rights stay UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

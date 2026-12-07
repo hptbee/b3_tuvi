@@ -17,13 +17,14 @@ import {hasShownTogether} from '../semantics/interpretationV3/quanLocRelations.j
 import {loadPublishedP2SupportingContext,loadPublishedP2SupportingThienKhongDaoContext,loadPublishedP2SupportingTueCaiTuongContext,loadPublishedP2SupportingLuuHaPhaToaiContext,loadPublishedP2SupportingPhaToaiR2Context,loadPublishedP2SupportingKiepSatContext,loadPublishedP2SupportingToanThuWave3Context,loadPublishedP2SupportingToanThuWave3BContext,loadPublishedP2SupportingToanThuWave3CContext,loadPublishedP2SupportingToanThuSupCtxW7Context,loadPublishedP2SupportingToanThuTier1W26Context,loadPublishedP2SupportingToanThuExplicitS004Context,loadPublishedP2SupportingToanThuExplicitExp1Context,loadPublishedP2SupportingLevelCContext} from '../semantics/interpretationV3/p2SupportingContext.js';
 import {loadPublishedP2TaiBach} from '../semantics/interpretationV3/p2TaiBach.js';
 import {loadPublishedP2Palaces} from '../semantics/interpretationV3/p2Palaces.js';
+import {loadPublishedP2MajorCompletion} from '../semantics/interpretationV3/p2MajorCompletion.js';
 import {TRUSTED_FORMATION_CONVENTIONS,TRUSTED_FORMATION_DEFINITIONS} from '../semantics/formationsV3/catalogV1.js';
 import {prepareFormationChart} from '../semantics/formationsV3/chartFacts.js';
 import {evaluateFormation} from '../semantics/formationsV3/evaluate.js';
 import {loadFormationSources} from '../semantics/formationsV3/sources.js';
 import {applyD2Policy,d2UnitEligibility,definitionDigestV1,attachFormationToPalace,formationStarPeers} from '../semantics/domainContracts/d2FormationAuthority.js';
 import {inspectAuthority,activeDecisions,COMBINED_AUTHORITY_MODE} from '../semantics/domainContracts/authority.js';
-import {PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,TAI_BACH_UNIT_IDS,PALACE_FAMILY_UNIT_IDS,QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,QUAN_LOC_REQUIRED_RELATION_PAIRS,SUPPORTING_CONTEXT_UNIT_IDS,SUPPORTING_KHONG_DAO_UNIT_IDS,SUPPORTING_TUE_CAI_TUONG_UNIT_IDS,SUPPORTING_LUU_PHA_UNIT_IDS,SUPPORTING_KIEP_SAT_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_B_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_C_UNIT_IDS,SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS,SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS,SUPPORTING_LEVELC_UNIT_IDS,P3_FORMATION_UNIT_IDS} from './v3Content.js';
+import {PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,TAI_BACH_UNIT_IDS,PALACE_FAMILY_UNIT_IDS,QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,QUAN_LOC_REQUIRED_RELATION_PAIRS,SUPPORTING_CONTEXT_UNIT_IDS,SUPPORTING_KHONG_DAO_UNIT_IDS,SUPPORTING_TUE_CAI_TUONG_UNIT_IDS,SUPPORTING_LUU_PHA_UNIT_IDS,SUPPORTING_KIEP_SAT_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_B_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_C_UNIT_IDS,SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS,SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS,SUPPORTING_LEVELC_UNIT_IDS,P3_FORMATION_UNIT_IDS,MAJOR_COMPLETION_UNIT_IDS} from './v3Content.js';
 // The withheld base of P2:pha_toai:menh:1 is superseded by its r2 encoding; only the Lưu Hà units execute from the base descriptor.
 const SUPPORTING_LUU_PHA_SUCCESSOR_UNIT_IDS=Object.freeze(['P2:pha_toai:menh:1']);
 const SUPPORTING_LUU_PHA_BASE_EXECUTED_UNIT_IDS=Object.freeze(SUPPORTING_LUU_PHA_UNIT_IDS.filter(id=>!SUPPORTING_LUU_PHA_SUCCESSOR_UNIT_IDS.includes(id)));
@@ -47,7 +48,7 @@ const P3_FORMATION_SPECS=Object.freeze({
 const REF001_EXECUTED_SET=new Set(REF001_EXECUTED_IDS);
 const WAVE_UNIT_SET=new Set(WAVE_UNIT_IDS);
 const PALACE_FAMILY_UNIT_SET=new Set(PALACE_FAMILY_UNIT_IDS);
-const SUP_CTX_DECISION_SET=new Set([...SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS,...SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS,...SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS,...SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS,...SUPPORTING_LEVELC_UNIT_IDS]);
+const SUP_CTX_DECISION_SET=new Set([...SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS,...SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS,...SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS,...SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS,...SUPPORTING_LEVELC_UNIT_IDS,...MAJOR_COMPLETION_UNIT_IDS]);
 const indexInventoryCells=(inventory,unitIds)=>{
  const byId=new Map();
  for(const row of inventory){
@@ -180,6 +181,7 @@ export function createPublishedP2Executor(root,{capability=null}={}){
   {ids:SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS,load:()=>supportingContextRegistry(root,loadPublishedP2SupportingToanThuExplicitS004Context,SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS),onError:e=>`V3 supporting registry unavailable (toan_thu_explicit_s004): ${e?.message??e}`},
   {ids:SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS,load:()=>supportingContextRegistry(root,loadPublishedP2SupportingToanThuExplicitExp1Context,SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS),onError:e=>`V3 supporting registry unavailable (toan_thu_explicit_exp1): ${e?.message??e}`},
   {ids:SUPPORTING_LEVELC_UNIT_IDS,load:()=>supportingContextRegistry(root,loadPublishedP2SupportingLevelCContext,SUPPORTING_LEVELC_UNIT_IDS),onError:e=>`V3 supporting registry unavailable (levelc_derived): ${e?.message??e}`},
+  {ids:MAJOR_COMPLETION_UNIT_IDS,load:()=>supportingContextRegistry(root,loadPublishedP2MajorCompletion,MAJOR_COMPLETION_UNIT_IDS),onError:e=>`V3 major completion registry unavailable: ${e?.message??e}`},
   {ids:QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,load:()=>quanLocRegistry(root),onError:()=>'V3 Quan Lộc registry unavailable'},
  ];
  const familyByUnitId=new Map();

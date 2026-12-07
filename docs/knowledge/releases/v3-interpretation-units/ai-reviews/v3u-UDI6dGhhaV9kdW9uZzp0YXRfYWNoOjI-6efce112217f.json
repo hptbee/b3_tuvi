@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session Conversation ID db30f8d8-159b-481a-9c18-d7f05539aa76; profile carbon-high-editorial; model gemini-4-carbon-high; rubric b3-ai-editorial-rubric/1; bundle v3u-UDI6dGhhaV9kdW9uZzp0YXRfYWNoOjI.json; reviewedDigest 6efce112217ffda409836dccf615068db2113d39a120426b4ab3e5d4c8ad30d3; cross-checked against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt (lines 164-170, 663, 667, 678-684), docs/knowledge/research/v3-p2-major-ct13-explicit/units.json, backend/src/knowledge/semantics/domainContracts/d1Brightness.js, docs/planning/adoption/v2/CT13.ai-delegated.v2.json, docs/planning/adoption/v2/P2-BR.adoption.v2.json, docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_CT13.md, and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.",
+  "reviewedAt": "2026-12-07T16:57:00Z",
+  "reviewedDigest": "6efce112217ffda409836dccf615068db2113d39a120426b4ab3e5d4c8ad30d3",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzp0YXRfYWNoOjI",
+  "summary": "Approved P2:thai_duong:tat_ach:2 (v3u-UDI6dGhhaV9kdW9uZzp0YXRfYWNoOjI). Primary clause J2:667 (陷宮亦主目疾欠光明) and citations J2:164, 663, 678-684 match derived-juan2.txt; solo Thái Dương H-grade condition (Tý night hour at Tý/Tuất/Hợi matching, Ngọ+vượng non-matching, non-Tý/Ngọ and hour-vs-table conflicts UNRESOLVED), isolation from the Thái Âm/Hóa Kỵ punctuation-variant clause, and 7-star supporting UNRESOLVED guard align exactly with the AST and d1Brightness.js; unfavourable health polarity is preserved unsoftened (OD-INTERP-02) with strict non-medical-diagnosis disclaimer (Rule G); zero internal IDs or rights claims; sourceAuthentication and rights remain UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

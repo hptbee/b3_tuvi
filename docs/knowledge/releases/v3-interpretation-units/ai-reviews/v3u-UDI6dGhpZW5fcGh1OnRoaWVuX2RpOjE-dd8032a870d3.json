@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session Conversation ID f4630a25-a93d-4a80-b082-5e07b27df81f; profile carbon-high-editorial; model gemini-4-carbon-high; bundleBasename v3u-UDI6dGhpZW5fcGh1OnRoaWVuX2RpOjE.json; reviewedDigest dd8032a870d36e8708b7ff417eec86b1bdd03fa87eb414b063aaa08728a935e1; checked repo-relative locators: docs/knowledge/research/v3-p2-major-levelc-general-basis/major-general-basis-14.txt:7, backend/src/knowledge/stars/star-release.v2.json:499-584, docs/knowledge/research/v3-p2-major-levelc-naj-3/units.json:73-126, docs/planning/adoption/v2/MAJ-LEVELC.ai-delegated.v2.json:1-58, docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_LEVELC_MAJOR.md:1-18, backend/src/engine/palaceCatalog.js:16, backend/src/knowledge/v3Release/sectionScopeNotices.js:8-55, docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:694, docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, docs/tuvi/RELEASE_GOVERNANCE_V2.md.",
+  "reviewedAt": "2026-12-07T17:14:00Z",
+  "reviewedDigest": "dd8032a870d36e8708b7ff417eec86b1bdd03fa87eb414b063aaa08728a935e1",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZW5fcGh1OnRoaWVuX2RpOjE",
+  "summary": "Approved (P2:thien_phu:thien_di:1): all seven b3-ai-editorial-rubric/1 dimensions pass. The unit matches major-general-basis-14.txt:7 and star-release.v2.json:499-584 verbatim in structural facts and open disputes (hóa khí Lệnh, Tài Bạch/Điền Trạch governance split, and the unencoded four-malefics dispute between gian trá and chế hóa), truthfully notes pending woodblock verification for Toàn Thư quyển 2 without blending unverified text, preserves clean-room J1 stripping, AST/precedence fidelity, Rule G non-prediction framing, and UNRESOLVED authentication/rights posture.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

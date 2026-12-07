@@ -22,7 +22,7 @@ import { preparedP2Data } from './p2Preparation.js';
 import { reviewedDigest } from './reviewedPacket.js';
 import { ISOLATED_THAT_SAT_09A_UNIT_DIGEST } from './p2Encoding.js';
 import { inspectAuthority, activeDecisions, authorityMode, simulationExtras, COMBINED_AUTHORITY_MODE } from '../domainContracts/authority.js';
-import { DK, AUTHORITY_MODES, D3_PROFILE_ORDER, DECISION_SPEC, DECISION_INFO, P2BR_DN_PALACES } from '../domainContracts/contracts.js';
+import { DK, AUTHORITY_MODES, D3_PROFILE_ORDER, DECISION_SPEC, DECISION_INFO, P2BR_DN_PALACES, CT13_DN_PALACES } from '../domainContracts/contracts.js';
 import { loadM3Units, m3UnitViewFromRaw } from '../domainContracts/m3Units.js';
 import { unitBlockerCoverage } from '../domainContracts/blockerGroups.js';
 import { evaluateConventionPolicy, negativeConventionPolicy, exclusionConventionPolicy, nodeAt, notComputableFlags, activeRegistryIds, classifyUnitConventions, resultClass } from '../domainContracts/d8Conventions.js';
@@ -726,9 +726,10 @@ export function p2PendingOutcome(info, ctx, { baseline, overlay }) {
         if (t.item) collect(t.item);
     };
     collect(unit.condition); collect(unit.exclusion);
-    const br = pending.includes(DK.P2_BR), brDn = pending.includes(DK.P2_BR_DN), supBr = pending.includes(DK.SUP_BR);
+    const br = pending.includes(DK.P2_BR), brDn = pending.includes(DK.P2_BR_DN), ct13Dn = pending.includes(DK.OD_CT13_01), supBr = pending.includes(DK.SUP_BR);
     if (br && !brLeaves.length) failures.push(`P2_DECISION_NOT_USED:${DK.P2_BR}`);
     if (brDn && (!br || !brLeaves.some((l) => l.star === 'thai_duong' && P2BR_DN_PALACES.includes(l.target)))) failures.push(`P2_DECISION_NOT_USED:${DK.P2_BR_DN}`);
+    if (ct13Dn && (!br || !brLeaves.some((l) => l.star === 'thai_duong' && CT13_DN_PALACES.includes(l.target)))) failures.push(`P2_DECISION_NOT_USED:${DK.OD_CT13_01}`);
     if (supBr && !brLeaves.length) failures.push(`P2_DECISION_NOT_USED:${DK.SUP_BR}`);
     if (br && supBr) failures.push(`P2_DECISION_CONFLICT:${DK.P2_BR}+${DK.SUP_BR}`);
     const supSetLeafKeys = [...new Set(supSetLeaves.map((l) => SUPSET_LEAF_TO_KEY[l.op]))];
@@ -739,7 +740,7 @@ export function p2PendingOutcome(info, ctx, { baseline, overlay }) {
     const missingSupCtxListed = supCtxRequiredKeys.filter((k) => !pending.includes(k));
     for (const k of missingSupCtxListed) failures.push(`P2_DECISION_NOT_LISTED:${k}`);
     const d1 = br && brLeaves.length && !supBr
-        ? (isJ2BoundUnit(unit) ? createD1Hook({ profiles: ctx.extras?.d1Profiles ?? null, palace: { dn: brDn } }) : createProfileNotBoundHook())
+        ? (isJ2BoundUnit(unit) ? createD1Hook({ profiles: ctx.extras?.d1Profiles ?? null, palace: { dn: brDn, ct13Dn } }) : createProfileNotBoundHook())
         : null;
     const supBrHook = supBr && brLeaves.length && !br
         ? createSupBrHook({ unit, active, profile: ctx.extras?.supBrProfile ?? null })

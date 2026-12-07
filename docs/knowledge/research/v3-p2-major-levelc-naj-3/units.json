@@ -1,0 +1,183 @@
+{
+  "schema": "b3.major-completion-p2-source-units/1",
+  "scope": "PROPOSED_NOT_REGISTERED_WITHHELD",
+  "method": "CONTROLLED_DERIVED_LEVEL_C_MAJOR",
+  "releaseAuthority": "NONE",
+  "source": {
+    "sourceId": "b3-major-star-release-v2-clean-basis",
+    "editionId": "major-general-basis-14.v1",
+    "path": "docs/knowledge/research/v3-p2-major-levelc-general-basis/major-general-basis-14.txt",
+    "fileLfSha256": "8d0d2887fb419f4321e07e4af5cc21a84705cfcddd08287494fd7abcee1ccb5e",
+    "witnessFamily": "MAJOR_STAR_RELEASE_V2_CLEAN_GENERAL_BASIS",
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "independentOfJ2": null
+  },
+  "units": [
+    {
+      "unitId": "P2:thien_dong:quan_loc:1",
+      "source": "MAJOR_LEVEL_C_DERIVED",
+      "coverage": "CONTROLLED_DERIVED_LEVEL_C",
+      "starId": "thien_dong",
+      "palace": "quan_loc",
+      "supporting": false,
+      "cohostStarId": null,
+      "kind": "CONTROLLED_DERIVED_CONTEXTUAL",
+      "locator": {
+        "source": "LEVELC_BASIS",
+        "path": "docs/knowledge/research/v3-p2-major-levelc-general-basis/major-general-basis-14.txt",
+        "line": 5,
+        "endLine": 5,
+        "lfSpanSha256": "3ba29dd6f77cde929a0536873272aac957640cedfd9c543f4731982404a3030c"
+      },
+      "clause": "{\"basisVersion\":\"major-general-basis-14/1\",\"contentDigest\":\"6bed8310f64e00578d6ef46af34597f20b0cecd1324b78170903aa7f3d7ae4d2\",\"dipper\":\"nam_dau\",\"dipperDisputed\":false,\"dipperVi\":\"Nam đẩu\",\"elementDisputed\":true,\"elementsVi\":[\"Thủy\",\"Kim\"],\"governsDisputed\":false,\"governsNoteVi\":\"Bảng thuộc tính ghi chủ cung Phúc Đức (chủ quản không đồng nghĩa tọa thủ).\",\"governsPalaceIds\":[\"phuc_duc\"],\"nameVi\":\"Thiên Đồng\",\"polarity\":\"favourable\",\"provenance\":{\"noteVi\":\"Cơ sở cấu trúc lọc sạch từ hồ sơ kiến thức chung về chính tinh đã công bố (chỉ giữ ngũ hành, Nam Bắc đẩu, hóa khí, cung chủ quản và các nét tính chất nền độc lập); bản chép nguồn chưa được đối chiếu với bản khắc gốc.\",\"sourceAuthentication\":\"unverified\"},\"starId\":\"thien_dong\",\"themes\":[{\"disputed\":false,\"key\":\"transformation_blessing\",\"labelVi\":\"Bảng thuộc tính và phần đầu mục mô tả riêng ghi hóa khí Phúc, chủ quản cung Phúc Đức (chủ quản không đồng nghĩa tọa thủ)\",\"polarity\":\"favourable\"}],\"transformationDisputed\":false,\"transformationVi\":\"Phúc\"}",
+      "baseSegments": [
+        "{\"basisVersion\":\"major-general-basis-14/1\",\"contentDigest\":\"6bed8310f64e00578d6ef46af34597f20b0cecd1324b78170903aa7f3d7ae4d2\",\"dipper\":\"nam_dau\",\"dipperDisputed\":false,\"dipperVi\":\"Nam đẩu\",\"elementDisputed\":true,\"elementsVi\":[\"Thủy\",\"Kim\"],\"governsDisputed\":false,\"governsNoteVi\":\"Bảng thuộc tính ghi chủ cung Phúc Đức (chủ quản không đồng nghĩa tọa thủ).\",\"governsPalaceIds\":[\"phuc_duc\"],\"nameVi\":\"Thiên Đồng\",\"polarity\":\"favourable\",\"provenance\":{\"noteVi\":\"Cơ sở cấu trúc lọc sạch từ hồ sơ kiến thức chung về chính tinh đã công bố (chỉ giữ ngũ hành, Nam Bắc đẩu, hóa khí, cung chủ quản và các nét tính chất nền độc lập); bản chép nguồn chưa được đối chiếu với bản khắc gốc.\",\"sourceAuthentication\":\"unverified\"},\"starId\":\"thien_dong\",\"themes\":[{\"disputed\":false,\"key\":\"transformation_blessing\",\"labelVi\":\"Bảng thuộc tính và phần đầu mục mô tả riêng ghi hóa khí Phúc, chủ quản cung Phúc Đức (chủ quản không đồng nghĩa tọa thủ)\",\"polarity\":\"favourable\"}],\"transformationDisputed\":false,\"transformationVi\":\"Phúc\"}"
+      ],
+      "gloss": "Diễn giải suy dẫn có kiểm soát từ cơ sở cấu trúc lọc sạch của hồ sơ kiến thức chung đã công bố về chính tinh Thiên Đồng sang phạm vi cung Quan Lộc (hiện chưa có diễn giải sách cổ riêng được phát hành tại cung này trong khi bản chép cổ đang chờ kiểm định bản khắc gốc).",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "OFFICE"
+      ],
+      "kinRole": null,
+      "timing": "NATAL",
+      "condition": {
+        "op": "star_present",
+        "target": "quan_loc",
+        "starId": "thien_dong"
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "star_present",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "Controlled Level-C derived major unit under MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01 (NAJ_PLATE_HELD; explicitRulePresent: false). Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01"
+      ]
+    },
+    {
+      "unitId": "P2:thien_phu:thien_di:1",
+      "source": "MAJOR_LEVEL_C_DERIVED",
+      "coverage": "CONTROLLED_DERIVED_LEVEL_C",
+      "starId": "thien_phu",
+      "palace": "thien_di",
+      "supporting": false,
+      "cohostStarId": null,
+      "kind": "CONTROLLED_DERIVED_CONTEXTUAL",
+      "locator": {
+        "source": "LEVELC_BASIS",
+        "path": "docs/knowledge/research/v3-p2-major-levelc-general-basis/major-general-basis-14.txt",
+        "line": 7,
+        "endLine": 7,
+        "lfSpanSha256": "0deaf161f5a88411774a88c4ce5613fcb01fbdab08050ff6769cdadeb43a57af"
+      },
+      "clause": "{\"basisVersion\":\"major-general-basis-14/1\",\"contentDigest\":\"eef216ab0bd39e8f85a0594f25bae3bdba5ea9561c894b9c2578133fba6c7d5f\",\"dipper\":\"nam_dau\",\"dipperDisputed\":false,\"dipperVi\":\"Nam đẩu\",\"elementDisputed\":false,\"elementsVi\":[\"Thổ\"],\"governsDisputed\":true,\"governsNoteVi\":\"Bảng tra ở bản chép chính và một bản chép khác ghi chủ hai cung Tài Bạch và Điền Trạch, trong khi phần mô tả riêng chỉ nêu cung Tài Bạch (chủ quản không đồng nghĩa tọa thủ).\",\"governsPalaceIds\":[\"tai_bach\",\"dien_trach\"],\"nameVi\":\"Thiên Phủ\",\"polarity\":\"favourable\",\"provenance\":{\"noteVi\":\"Cơ sở cấu trúc lọc sạch từ hồ sơ kiến thức chung về chính tinh đã công bố (chỉ giữ ngũ hành, Nam Bắc đẩu, hóa khí, cung chủ quản và các nét tính chất nền độc lập); bản chép nguồn chưa được đối chiếu với bản khắc gốc.\",\"sourceAuthentication\":\"unverified\"},\"starId\":\"thien_phu\",\"themes\":[{\"disputed\":false,\"key\":\"gentle_learned_adaptable\",\"labelVi\":\"Phần mô tả riêng tả tính tình ôn hòa, thông minh, tuấn tú, học rộng và cơ biến\",\"polarity\":\"favourable\"}],\"transformationDisputed\":true,\"transformationVi\":\"Lệnh\"}",
+      "baseSegments": [
+        "{\"basisVersion\":\"major-general-basis-14/1\",\"contentDigest\":\"eef216ab0bd39e8f85a0594f25bae3bdba5ea9561c894b9c2578133fba6c7d5f\",\"dipper\":\"nam_dau\",\"dipperDisputed\":false,\"dipperVi\":\"Nam đẩu\",\"elementDisputed\":false,\"elementsVi\":[\"Thổ\"],\"governsDisputed\":true,\"governsNoteVi\":\"Bảng tra ở bản chép chính và một bản chép khác ghi chủ hai cung Tài Bạch và Điền Trạch, trong khi phần mô tả riêng chỉ nêu cung Tài Bạch (chủ quản không đồng nghĩa tọa thủ).\",\"governsPalaceIds\":[\"tai_bach\",\"dien_trach\"],\"nameVi\":\"Thiên Phủ\",\"polarity\":\"favourable\",\"provenance\":{\"noteVi\":\"Cơ sở cấu trúc lọc sạch từ hồ sơ kiến thức chung về chính tinh đã công bố (chỉ giữ ngũ hành, Nam Bắc đẩu, hóa khí, cung chủ quản và các nét tính chất nền độc lập); bản chép nguồn chưa được đối chiếu với bản khắc gốc.\",\"sourceAuthentication\":\"unverified\"},\"starId\":\"thien_phu\",\"themes\":[{\"disputed\":false,\"key\":\"gentle_learned_adaptable\",\"labelVi\":\"Phần mô tả riêng tả tính tình ôn hòa, thông minh, tuấn tú, học rộng và cơ biến\",\"polarity\":\"favourable\"}],\"transformationDisputed\":true,\"transformationVi\":\"Lệnh\"}"
+      ],
+      "gloss": "Diễn giải suy dẫn có kiểm soát từ cơ sở cấu trúc lọc sạch của hồ sơ kiến thức chung đã công bố về chính tinh Thiên Phủ sang phạm vi cung Thiên Di (hiện chưa có diễn giải sách cổ riêng được phát hành tại cung này trong khi bản chép cổ đang chờ kiểm định bản khắc gốc).",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "TRAVEL"
+      ],
+      "kinRole": null,
+      "timing": "NATAL",
+      "condition": {
+        "op": "star_present",
+        "target": "thien_di",
+        "starId": "thien_phu"
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "star_present",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "Controlled Level-C derived major unit under MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01 (NAJ_PLATE_HELD; explicitRulePresent: false). Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01"
+      ]
+    },
+    {
+      "unitId": "P2:thien_phu:phu_the:1",
+      "source": "MAJOR_LEVEL_C_DERIVED",
+      "coverage": "CONTROLLED_DERIVED_LEVEL_C",
+      "starId": "thien_phu",
+      "palace": "phu_the",
+      "supporting": false,
+      "cohostStarId": null,
+      "kind": "CONTROLLED_DERIVED_CONTEXTUAL",
+      "locator": {
+        "source": "LEVELC_BASIS",
+        "path": "docs/knowledge/research/v3-p2-major-levelc-general-basis/major-general-basis-14.txt",
+        "line": 7,
+        "endLine": 7,
+        "lfSpanSha256": "0deaf161f5a88411774a88c4ce5613fcb01fbdab08050ff6769cdadeb43a57af"
+      },
+      "clause": "{\"basisVersion\":\"major-general-basis-14/1\",\"contentDigest\":\"eef216ab0bd39e8f85a0594f25bae3bdba5ea9561c894b9c2578133fba6c7d5f\",\"dipper\":\"nam_dau\",\"dipperDisputed\":false,\"dipperVi\":\"Nam đẩu\",\"elementDisputed\":false,\"elementsVi\":[\"Thổ\"],\"governsDisputed\":true,\"governsNoteVi\":\"Bảng tra ở bản chép chính và một bản chép khác ghi chủ hai cung Tài Bạch và Điền Trạch, trong khi phần mô tả riêng chỉ nêu cung Tài Bạch (chủ quản không đồng nghĩa tọa thủ).\",\"governsPalaceIds\":[\"tai_bach\",\"dien_trach\"],\"nameVi\":\"Thiên Phủ\",\"polarity\":\"favourable\",\"provenance\":{\"noteVi\":\"Cơ sở cấu trúc lọc sạch từ hồ sơ kiến thức chung về chính tinh đã công bố (chỉ giữ ngũ hành, Nam Bắc đẩu, hóa khí, cung chủ quản và các nét tính chất nền độc lập); bản chép nguồn chưa được đối chiếu với bản khắc gốc.\",\"sourceAuthentication\":\"unverified\"},\"starId\":\"thien_phu\",\"themes\":[{\"disputed\":false,\"key\":\"gentle_learned_adaptable\",\"labelVi\":\"Phần mô tả riêng tả tính tình ôn hòa, thông minh, tuấn tú, học rộng và cơ biến\",\"polarity\":\"favourable\"}],\"transformationDisputed\":true,\"transformationVi\":\"Lệnh\"}",
+      "baseSegments": [
+        "{\"basisVersion\":\"major-general-basis-14/1\",\"contentDigest\":\"eef216ab0bd39e8f85a0594f25bae3bdba5ea9561c894b9c2578133fba6c7d5f\",\"dipper\":\"nam_dau\",\"dipperDisputed\":false,\"dipperVi\":\"Nam đẩu\",\"elementDisputed\":false,\"elementsVi\":[\"Thổ\"],\"governsDisputed\":true,\"governsNoteVi\":\"Bảng tra ở bản chép chính và một bản chép khác ghi chủ hai cung Tài Bạch và Điền Trạch, trong khi phần mô tả riêng chỉ nêu cung Tài Bạch (chủ quản không đồng nghĩa tọa thủ).\",\"governsPalaceIds\":[\"tai_bach\",\"dien_trach\"],\"nameVi\":\"Thiên Phủ\",\"polarity\":\"favourable\",\"provenance\":{\"noteVi\":\"Cơ sở cấu trúc lọc sạch từ hồ sơ kiến thức chung về chính tinh đã công bố (chỉ giữ ngũ hành, Nam Bắc đẩu, hóa khí, cung chủ quản và các nét tính chất nền độc lập); bản chép nguồn chưa được đối chiếu với bản khắc gốc.\",\"sourceAuthentication\":\"unverified\"},\"starId\":\"thien_phu\",\"themes\":[{\"disputed\":false,\"key\":\"gentle_learned_adaptable\",\"labelVi\":\"Phần mô tả riêng tả tính tình ôn hòa, thông minh, tuấn tú, học rộng và cơ biến\",\"polarity\":\"favourable\"}],\"transformationDisputed\":true,\"transformationVi\":\"Lệnh\"}"
+      ],
+      "gloss": "Diễn giải suy dẫn có kiểm soát từ cơ sở cấu trúc lọc sạch của hồ sơ kiến thức chung đã công bố về chính tinh Thiên Phủ sang phạm vi cung Phu Thê (hiện chưa có diễn giải sách cổ riêng được phát hành tại cung này trong khi bản chép cổ đang chờ kiểm định bản khắc gốc).",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "MARRIAGE"
+      ],
+      "kinRole": null,
+      "timing": "NATAL",
+      "condition": {
+        "op": "star_present",
+        "target": "phu_the",
+        "starId": "thien_phu"
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "star_present",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "Controlled Level-C derived major unit under MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01 (NAJ_PLATE_HELD; explicitRulePresent: false). Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "schema": "b3.major-completion-p2-registration/1",
+  "p1Ref": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+  "p2Ref": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+  "relationsRef": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+  "files": {
+    "docs/knowledge/research/v3-p2-major-ct13-explicit/units.json": "b3ccf1b6e4ee13ca63d1823308f502079e9213432f81f93bdfe87ade6a82644a",
+    "docs/knowledge/research/v3-p2-major-levelc-ct13-5/units.json": "a366223ca8b7c786cf066e2943933504bca4c1aeb6f2201c9aba5d8e02971f84",
+    "docs/knowledge/research/v3-p2-major-levelc-naj-3/units.json": "c0a3ffd2e5b1c80e21191ddb02ef0f5a33a83a7f47dac71ee4673aa7fffb223b",
+    "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+    "docs/knowledge/research/v3-p2-major-levelc-general-basis/major-general-basis-14.txt": "8d0d2887fb419f4321e07e4af5cc21a84705cfcddd08287494fd7abcee1ccb5e",
+    "docs/knowledge/research/v3-domain-rulings-p1/conventions.json": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+    "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+    "docs/knowledge/research/v3-domain-rulings-p1/relations.json": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362"
+  },
+  "families": [
+    {
+      "id": "major-b1-explicit-5",
+      "sourceKind": "MAJOR_CT13_EXPLICIT",
+      "packetRef": "docs/knowledge/research/v3-p2-major-ct13-explicit/units.json",
+      "stars": [
+        "liem_trinh",
+        "thai_am",
+        "thai_duong"
+      ],
+      "palaces": [
+        "huynh_de",
+        "phu_the",
+        "tat_ach",
+        "thien_di",
+        "tu_tuc"
+      ],
+      "cells": [
+        "liem_trinh:thien_di",
+        "thai_am:phu_the",
+        "thai_duong:huynh_de",
+        "thai_duong:tat_ach",
+        "thai_duong:tu_tuc"
+      ],
+      "packet": "1527381c26e907502037e2e8be767e48e45672d4affc4380847f3fbf53785c44",
+      "source": "321dce5cc38be85d326156ac6a439c2790ebec2c7f66d78f0a1bf78226a3f880",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:thai_duong:huynh_de:1": "541e0b42def52e2270f6b0b0683e3c20deefbffda956615c4137e387784f94a8",
+        "P2:thai_duong:tu_tuc:1": "b46fee9070d984e0a834eac3713a33cdbc0308bbdbfe8385ad3c8216d01fab40",
+        "P2:thai_duong:tat_ach:2": "3fa7c8f9ba2ebcf27d99d27d8c0c35c9df730f9895d0ddf4cf6cb4aa1818d1ed",
+        "P2:thai_am:phu_the:1": "3fa28a55302416f0b0655fb074c8d714ef498b00a80fad32bb841e3aca65064a",
+        "P2:liem_trinh:thien_di:1": "e5d94f6ea0c8cab99e304775e68c3de659656a950ad4efa7dd064b9e73304907"
+      }
+    },
+    {
+      "id": "major-b2-derived-ct13-5",
+      "sourceKind": "MAJOR_LEVEL_C_DERIVED",
+      "packetRef": "docs/knowledge/research/v3-p2-major-levelc-ct13-5/units.json",
+      "stars": [
+        "tham_lang",
+        "that_sat",
+        "thien_luong"
+      ],
+      "palaces": [
+        "dien_trach",
+        "phuc_duc",
+        "tai_bach",
+        "tat_ach"
+      ],
+      "cells": [
+        "tham_lang:tat_ach",
+        "that_sat:dien_trach",
+        "that_sat:tai_bach",
+        "thien_luong:phuc_duc",
+        "thien_luong:tat_ach"
+      ],
+      "packet": "877ad5333ef9b9d567c28fd212d932917271a7a5c2d9477229f97f52e397001d",
+      "source": "bb81f4af930d8d07ef5dae14b7eb44dae269ab05e9651193858ce40479d036e9",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:that_sat:tai_bach:1": "731cb803fdcb39fda3f0a3e35161357e8c56a32b73da35d881b1a98c21916eae",
+        "P2:thien_luong:phuc_duc:1": "69cb3a08fb5aa92e7e0f0ee79033bc2969489a231ec3c348853e1b852c59011b",
+        "P2:that_sat:dien_trach:1": "7f7bd44b9d299df40031f18174ffcebfa69f018270b6c3a39eb1809761c6849c",
+        "P2:tham_lang:tat_ach:1": "23cef29adef139fb2410fff4eda379ee0f3db2728e33ab79b0fca998c27c95ea",
+        "P2:thien_luong:tat_ach:1": "2c00216ed2249a7c0468aec4571ff1c9ece5d3cb86adcdbf9cbf604384a35da2"
+      }
+    },
+    {
+      "id": "major-b2-derived-naj-3",
+      "sourceKind": "MAJOR_LEVEL_C_DERIVED",
+      "packetRef": "docs/knowledge/research/v3-p2-major-levelc-naj-3/units.json",
+      "stars": [
+        "thien_dong",
+        "thien_phu"
+      ],
+      "palaces": [
+        "phu_the",
+        "quan_loc",
+        "thien_di"
+      ],
+      "cells": [
+        "thien_dong:quan_loc",
+        "thien_phu:phu_the",
+        "thien_phu:thien_di"
+      ],
+      "packet": "1715560ba5e9f6918a4270b6e4505b4e909d6f87459c5cc5f1c7d74d74560f00",
+      "source": "bb81f4af930d8d07ef5dae14b7eb44dae269ab05e9651193858ce40479d036e9",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:thien_dong:quan_loc:1": "28c4949e4b2cb7ecf78af59d11895e94b5b5f6755bf63bd39b0cb8f991c48ce0",
+        "P2:thien_phu:thien_di:1": "d4b4e48c60c4c358510468eb95fb9ee4295518375d0d87a40aa1b64175076b7a",
+        "P2:thien_phu:phu_the:1": "356d185476a937d9cd6ebb3fdcf5ebf70fa13703732b9373bad0226205d0fb45"
+      }
+    }
+  ]
+}

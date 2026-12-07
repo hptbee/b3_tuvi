@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [
+        {
+          "locator": "publicContent.sourceExplanationVi",
+          "severity": "INFO",
+          "text": "Incidental summary of unencoded sibling limb J2:608 (陷地有三子不成蓋) renders the iztro character 蓋 via the standard Toàn Thư reading không thành khí (cf. 不成器 at J2:614/621/623); encoded clause 太陰同五人 and all mandatory J2:601/J2:604 disclosures (including the daytime Thái Âm limb) are preserved faithfully."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session Conversation ID db30f8d8-159b-481a-9c18-d7f05539aa76; profile carbon-high-editorial; model gemini-4-carbon-high; rubric b3-ai-editorial-rubric/1; bundle v3u-UDI6dGhhaV9kdW9uZzp0dV90dWM6MQ.json; reviewedDigest a03042dff09bcb8bf392a0fedd4cd7430a0867a44db57dea24cc6979c12e795a; cross-checked against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt (lines 164-170, 255-258, 600-601, 604, 608, 615, 617, 623-627), docs/knowledge/research/v3-p2-major-ct13-explicit/units.json, backend/src/knowledge/v3Release/sectionScopeNotices.js, backend/src/knowledge/semantics/domainContracts/d1Brightness.js, docs/planning/adoption/v2/CT13.ai-delegated.v2.json, docs/planning/adoption/v2/P2-BR.adoption.v2.json, docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json, and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.",
+  "reviewedAt": "2026-12-07T16:57:00Z",
+  "reviewedDigest": "a03042dff09bcb8bf392a0fedd4cd7430a0867a44db57dea24cc6979c12e795a",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzp0dV90dWM6MQ",
+  "summary": "Approved P2:thai_duong:tu_tuc:1 (v3u-UDI6dGhhaV9kdW9uZzp0dV90dWM6MQ). Primary clause J2:608 (太陰同五人) and citations J2:164, 600-601, 604, 615, 617, 623-627 match derived-juan2.txt; co-host Thái Âm condition, night Tý exclusion, Ngọ+Mùi match, Ngọ+Sửu and non-Tý/Ngọ UNRESOLVED bounds, and 6-malefic/supporting-star exclusions match the AST and d1Brightness.js OD-CT13-01 logic exactly; relationNoticeVi carries verbatim OD-H5-SCOPE-01 (J2:601) and P2-J2-604 (J2:604) notices without softening; neutral non-predictive framing satisfies Rule G; zero internal IDs or rights wording in public prose; sourceAuthentication and rights remain UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

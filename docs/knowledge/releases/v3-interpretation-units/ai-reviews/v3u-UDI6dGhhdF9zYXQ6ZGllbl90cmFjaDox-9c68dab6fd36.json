@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session 238cba34-25e5-42a4-a54e-89ff884d34e3; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dGhhdF9zYXQ6ZGllbl90cmFjaDox.json; reviewedDigest 9c68dab6fd361d43db2b7649224708215494e9f4bcefa4bce3e62753ee4f1709; cross-checked against docs/knowledge/research/v3-p2-major-levelc-general-basis/major-general-basis-14.txt:13, docs/knowledge/research/v3-p2-major-levelc-ct13-5/units.json, docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:79,349,765-788, backend/src/knowledge/stars/star-release.v2.json:1022-1105, backend/src/engine/palaceCatalog.js, docs/planning/adoption/v2/MAJ-LEVELC.ai-delegated.v2.json, and docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_LEVELC_MAJOR.md.",
+  "reviewedAt": "2026-12-07T17:14:00Z",
+  "reviewedDigest": "9c68dab6fd361d43db2b7649224708215494e9f4bcefa4bce3e62753ee4f1709",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhhdF9zYXQ6ZGllbl90cmFjaDox",
+  "summary": "Approved P2:that_sat:dien_trach:1 (controlled Level-C derived major unit under MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01). Verified absence of a direct That Sat entry in derived-juan2.txt Điền Trạch (lines 765-788), exact clean-room alignment with major-general-basis-14.txt:13 (Nam đẩu, Hỏa/Kim, no transformation/governed palace, tướng tinh vs giáng/hàng tinh witness difference, unsoftened unfavourable sát and impulsive/moody traits, zero J1 Q&A or Tân Biên contamination), exact AST/conditionVi/exclusionVi parity, zero raw contract tokens or Han clutter, Rule G non-prediction framing for property/residence, and unresolved sourceAuthentication/rights constraints.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

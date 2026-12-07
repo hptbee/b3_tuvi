@@ -310,6 +310,7 @@ try {
             // The palace-family loader (Phúc Đức, Điền Trạch, ...; d7e03d7d/baa07f21) has the same import graph as p2TaiBach.js and
             // registers digest-pinned packets from palace-registry-pins.v1.json with the same cross-wave evaluator.
             "import {loadPublishedP2Palaces} from '../semantics/interpretationV3/p2Palaces.js';",
+            "import {loadPublishedP2MajorCompletion} from '../semantics/interpretationV3/p2MajorCompletion.js';",
             // Reviewed P3 formation evaluation under adopted MDC-D2/1 (D2-STRUCT, D2-DIGEST, D2-UNIT, D2-R6/R7 peer display).
             "import {TRUSTED_FORMATION_CONVENTIONS,TRUSTED_FORMATION_DEFINITIONS} from '../semantics/formationsV3/catalogV1.js';",
             "import {prepareFormationChart} from '../semantics/formationsV3/chartFacts.js';",
