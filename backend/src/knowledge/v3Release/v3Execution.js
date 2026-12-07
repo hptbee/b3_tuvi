@@ -14,10 +14,10 @@ import {hourBranchIndex} from '../../engine/hourBranch.js';
 import {calculationIdentityFromProducer} from '../../engine/calculationIdentity.js';
 import {loadPublishedP2QuanLoc} from '../semantics/interpretationV3/p2QuanLoc.js';
 import {hasShownTogether} from '../semantics/interpretationV3/quanLocRelations.js';
-import {loadPublishedP2SupportingContext,loadPublishedP2SupportingThienKhongDaoContext,loadPublishedP2SupportingTueCaiTuongContext,loadPublishedP2SupportingLuuHaPhaToaiContext,loadPublishedP2SupportingPhaToaiR2Context,loadPublishedP2SupportingKiepSatContext,loadPublishedP2SupportingToanThuWave3Context,loadPublishedP2SupportingToanThuWave3BContext,loadPublishedP2SupportingToanThuWave3CContext,loadPublishedP2SupportingToanThuSupCtxW7Context,loadPublishedP2SupportingToanThuTier1W26Context,loadPublishedP2SupportingToanThuExplicitS004Context} from '../semantics/interpretationV3/p2SupportingContext.js';
+import {loadPublishedP2SupportingContext,loadPublishedP2SupportingThienKhongDaoContext,loadPublishedP2SupportingTueCaiTuongContext,loadPublishedP2SupportingLuuHaPhaToaiContext,loadPublishedP2SupportingPhaToaiR2Context,loadPublishedP2SupportingKiepSatContext,loadPublishedP2SupportingToanThuWave3Context,loadPublishedP2SupportingToanThuWave3BContext,loadPublishedP2SupportingToanThuWave3CContext,loadPublishedP2SupportingToanThuSupCtxW7Context,loadPublishedP2SupportingToanThuTier1W26Context,loadPublishedP2SupportingToanThuExplicitS004Context,loadPublishedP2SupportingLevelCContext} from '../semantics/interpretationV3/p2SupportingContext.js';
 import {loadPublishedP2TaiBach} from '../semantics/interpretationV3/p2TaiBach.js';
 import {loadPublishedP2Palaces} from '../semantics/interpretationV3/p2Palaces.js';
-import {PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,TAI_BACH_UNIT_IDS,PALACE_FAMILY_UNIT_IDS,QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,QUAN_LOC_REQUIRED_RELATION_PAIRS,SUPPORTING_CONTEXT_UNIT_IDS,SUPPORTING_KHONG_DAO_UNIT_IDS,SUPPORTING_TUE_CAI_TUONG_UNIT_IDS,SUPPORTING_LUU_PHA_UNIT_IDS,SUPPORTING_KIEP_SAT_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_B_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_C_UNIT_IDS,SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS,SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS} from './v3Content.js';
+import {PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,TAI_BACH_UNIT_IDS,PALACE_FAMILY_UNIT_IDS,QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,QUAN_LOC_REQUIRED_RELATION_PAIRS,SUPPORTING_CONTEXT_UNIT_IDS,SUPPORTING_KHONG_DAO_UNIT_IDS,SUPPORTING_TUE_CAI_TUONG_UNIT_IDS,SUPPORTING_LUU_PHA_UNIT_IDS,SUPPORTING_KIEP_SAT_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_B_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_C_UNIT_IDS,SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS,SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS,SUPPORTING_LEVELC_UNIT_IDS} from './v3Content.js';
 // The withheld base of P2:pha_toai:menh:1 is superseded by its r2 encoding; only the Lưu Hà units execute from the base descriptor.
 const SUPPORTING_LUU_PHA_SUCCESSOR_UNIT_IDS=Object.freeze(['P2:pha_toai:menh:1']);
 const SUPPORTING_LUU_PHA_BASE_EXECUTED_UNIT_IDS=Object.freeze(SUPPORTING_LUU_PHA_UNIT_IDS.filter(id=>!SUPPORTING_LUU_PHA_SUCCESSOR_UNIT_IDS.includes(id)));
@@ -156,6 +156,7 @@ export function createPublishedP2Executor(root,{capability=null}={}){
   {ids:SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS,load:()=>supportingContextRegistry(root,loadPublishedP2SupportingToanThuSupCtxW7Context,SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS),onError:e=>`V3 supporting registry unavailable (toan_thu_supctx_w7): ${e?.message??e}`},
   {ids:SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS,load:()=>supportingContextRegistry(root,loadPublishedP2SupportingToanThuTier1W26Context,SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS),onError:e=>`V3 supporting registry unavailable (toan_thu_tier1_w26): ${e?.message??e}`},
   {ids:SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS,load:()=>supportingContextRegistry(root,loadPublishedP2SupportingToanThuExplicitS004Context,SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS),onError:e=>`V3 supporting registry unavailable (toan_thu_explicit_s004): ${e?.message??e}`},
+  {ids:SUPPORTING_LEVELC_UNIT_IDS,load:()=>supportingContextRegistry(root,loadPublishedP2SupportingLevelCContext,SUPPORTING_LEVELC_UNIT_IDS),onError:e=>`V3 supporting registry unavailable (levelc_derived): ${e?.message??e}`},
   {ids:QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,load:()=>quanLocRegistry(root),onError:()=>'V3 Quan Lộc registry unavailable'},
  ];
  const ensureFamily=entry=>{
@@ -175,8 +176,8 @@ export function createPublishedP2Executor(root,{capability=null}={}){
    const actual=evaluateV3Batch(ref001,prepared.handle);if(!actual.valid)return null;
    return actual.results.find(r=>r.unitId===unitId)??null;
   }
-  // Wave (M3 Menh), palace-family, Wave 7.1 SUPCTX, Wave 26 Tier-1, and Scope-004 explicit supporting units may be evaluated under the owner/delegated capability; every other family never is.
-  const supCtxW7=SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS.includes(unitId)||SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS.includes(unitId)||SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS.includes(unitId);
+  // Wave (M3 Menh), palace-family, Wave 7.1 SUPCTX, Wave 26 Tier-1, Scope-004 explicit, and Level-C derived supporting units may be evaluated under the owner/delegated capability; every other family never is.
+  const supCtxW7=SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS.includes(unitId)||SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS.includes(unitId)||SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS.includes(unitId)||SUPPORTING_LEVELC_UNIT_IDS.includes(unitId);
   if(underDecision&&(!capability||!(WAVE_UNIT_IDS.includes(unitId)||PALACE_FAMILY_UNIT_IDS.includes(unitId)||supCtxW7)))return null;
   if(WAVE_UNIT_IDS.includes(unitId))return runCrossWave(wave,prepared.handle,unitId,underDecision?{calendarCertainty,capability}:{calendarCertainty});
   if(PALACE_FAMILY_UNIT_IDS.includes(unitId))return runCrossWave(palaces,prepared.handle,unitId,underDecision?{calendarCertainty,capability}:{calendarCertainty});

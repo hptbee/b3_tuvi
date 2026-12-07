@@ -76,7 +76,11 @@ if(supportingToanThuTier1W26Pins.families.some(f=>f.sourceKind!=='TOAN_THU_J2'))
 const supportingToanThuExplicitS004Pins = JSON.parse(readFileSync(new URL('./supporting-toan-thu-explicit-s004-context-registry-pins.v1.json', import.meta.url), 'utf8'));
 freeze(supportingToanThuExplicitS004Pins);
 if(supportingToanThuExplicitS004Pins.families.some(f=>f.sourceKind!=='TOAN_THU_J2'))throw Error('SUPPORTING_TOAN_THU_FAMILY_INVALID');
-export function supportingContextFamily(unitId){return [...supportingContextPins.families,...supportingKhongPins.families,...supportingTueTuongPins.families,...supportingLuuPhaPins.families,...supportingKiepSatPins.families,...supportingToanThu3Pins.families,...supportingToanThu3BPins.families,...supportingToanThu3CPins.families,...supportingToanThuSupCtxW7Pins.families,...supportingToanThuTier1W26Pins.families,...supportingToanThuExplicitS004Pins.families].find(f=>Object.hasOwn(f.units,unitId))??null;}
+// Controlled Level-C derived supporting-star contextual cohorts (MDC-LEVELC/1#OD-SUP-DERIVED-01).
+const supportingLevelCPins = JSON.parse(readFileSync(new URL('./supporting-levelc-context-registry-pins.v1.json', import.meta.url), 'utf8'));
+freeze(supportingLevelCPins);
+if(supportingLevelCPins.families.some(f=>f.sourceKind!=='SUPPORTING_LEVEL_C_DERIVED'))throw Error('SUPPORTING_LEVELC_FAMILY_INVALID');
+export function supportingContextFamily(unitId){return [...supportingContextPins.families,...supportingKhongPins.families,...supportingTueTuongPins.families,...supportingLuuPhaPins.families,...supportingKiepSatPins.families,...supportingToanThu3Pins.families,...supportingToanThu3BPins.families,...supportingToanThu3CPins.families,...supportingToanThuSupCtxW7Pins.families,...supportingToanThuTier1W26Pins.families,...supportingToanThuExplicitS004Pins.families,...supportingLevelCPins.families].find(f=>Object.hasOwn(f.units,unitId))??null;}
 // The one J2 witness a TOAN_THU_J2 family may cite: fixed source id, edition, path and full LF file SHA-256 (never taken from the packet).
 export const TOAN_THU_J2_SOURCE=Object.freeze({sourceId:'ziwei-quanshu-iztro-transcription',editionId:'iztro-juan2-2f00e2ab0c80',
     path:'docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt',fileLfSha256:'b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7'});

@@ -19,16 +19,30 @@
   },
   "v3ReleaseBaseline": {
     "v3ReleasePath": "backend/src/knowledge/v3Release/v3-release.v1.json",
-    "v3ReleaseLfSha256": "f0df20b8671c78bc8059ac675871a0aceec4abf55f7c48a7e729a577ff921562",
-    "totalV3Units": 323,
-    "releasedV3Units": 312,
+    "v3ReleaseLfSha256": "c55d30fc3d1bccfd8acdb7c8f34e18f37b5b3df7ebc89680308bf0ffe5c0281e",
+    "totalV3Units": 462,
+    "releasedV3Units": 451,
     "withheldV3Units": 11,
-    "supportingUnitsTotal": 109,
-    "supportingUnitsReleased": 108,
+    "supportingUnitsTotal": 248,
+    "supportingUnitsReleased": 247,
     "supportingUnitsWithheld": 1,
-    "supportingReleasedCells": 87,
+    "supportingReleasedCells": 226,
     "supportingTotalInventoryCells": 948,
     "releasedSupportingCells": [
+      "an_quang:no_boc",
+      "an_quang:phu_mau",
+      "an_quang:tat_ach",
+      "an_quang:thien_di",
+      "bac_si:dien_trach",
+      "bac_si:huynh_de",
+      "bac_si:no_boc",
+      "bac_si:phu_mau",
+      "bac_si:phu_the",
+      "bac_si:phuc_duc",
+      "bac_si:quan_loc",
+      "bac_si:tai_bach",
+      "bac_si:thien_di",
+      "bac_si:tu_tuc",
       "da_la:dien_trach",
       "da_la:menh",
       "da_la:no_boc",
@@ -57,7 +71,23 @@
       "dia_kiep:tat_ach",
       "dia_kiep:thien_di",
       "giai_than:dien_trach",
+      "giai_than:huynh_de",
+      "giai_than:no_boc",
+      "giai_than:phu_mau",
+      "giai_than:phu_the",
+      "giai_than:phuc_duc",
+      "giai_than:quan_loc",
       "giai_than:tai_bach",
+      "giai_than:thien_di",
+      "giai_than:tu_tuc",
+      "hi_than:dien_trach",
+      "hi_than:huynh_de",
+      "hi_than:no_boc",
+      "hi_than:phu_mau",
+      "hi_than:phu_the",
+      "hi_than:quan_loc",
+      "hi_than:tai_bach",
+      "hi_than:thien_di",
       "hoa_tinh:dien_trach",
       "hoa_tinh:phu_mau",
       "hoa_tinh:phuc_duc",
@@ -92,20 +122,129 @@
       "loc_ton:tat_ach",
       "loc_ton:thien_di",
       "loc_ton:tu_tuc",
+      "long_duc:dien_trach",
+      "long_duc:huynh_de",
+      "long_duc:menh",
+      "long_duc:no_boc",
+      "long_duc:phu_mau",
+      "long_duc:phu_the",
+      "long_duc:phuc_duc",
+      "long_duc:quan_loc",
+      "long_duc:tai_bach",
+      "long_duc:tat_ach",
+      "long_duc:thien_di",
+      "long_duc:tu_tuc",
+      "long_tri:huynh_de",
+      "long_tri:no_boc",
+      "long_tri:phu_mau",
+      "long_tri:thien_di",
+      "luc_si:dien_trach",
+      "luc_si:huynh_de",
+      "luc_si:no_boc",
+      "luc_si:phu_mau",
+      "luc_si:phu_the",
+      "luc_si:phuc_duc",
+      "luc_si:tat_ach",
+      "luc_si:thien_di",
+      "luc_si:tu_tuc",
       "luu_ha:menh",
+      "nguyet_duc:dien_trach",
+      "nguyet_duc:huynh_de",
+      "nguyet_duc:menh",
+      "nguyet_duc:no_boc",
+      "nguyet_duc:phu_mau",
+      "nguyet_duc:phu_the",
+      "nguyet_duc:phuc_duc",
+      "nguyet_duc:quan_loc",
+      "nguyet_duc:tai_bach",
+      "nguyet_duc:tat_ach",
+      "nguyet_duc:thien_di",
+      "nguyet_duc:tu_tuc",
       "pha_toai:menh",
+      "phi_liem:dien_trach",
+      "phi_liem:no_boc",
+      "phi_liem:phu_mau",
+      "phi_liem:phu_the",
+      "phi_liem:quan_loc",
+      "phi_liem:tai_bach",
+      "phi_liem:thien_di",
+      "phong_cao:dien_trach",
+      "phong_cao:huynh_de",
+      "phong_cao:no_boc",
+      "phong_cao:phu_mau",
+      "phong_cao:phu_the",
+      "phong_cao:quan_loc",
+      "phong_cao:tai_bach",
+      "phong_cao:tat_ach",
+      "phong_cao:thien_di",
+      "phong_cao:tu_tuc",
+      "phuc_binh:phu_mau",
+      "phuong_cac:huynh_de",
+      "phuong_cac:no_boc",
+      "phuong_cac:phu_mau",
+      "phuong_cac:thien_di",
       "ta_phu:dien_trach",
       "ta_phu:huynh_de",
       "ta_phu:phu_mau",
       "ta_phu:tai_bach",
       "ta_phu:tat_ach",
       "ta_phu:thien_di",
+      "tau_thu:huynh_de",
+      "tau_thu:no_boc",
+      "tau_thu:phu_mau",
+      "tau_thu:phu_the",
+      "tau_thu:tai_bach",
+      "tau_thu:thien_di",
       "thai_tue:menh",
+      "thanh_long:huynh_de",
+      "thanh_long:no_boc",
+      "thanh_long:phu_mau",
+      "thanh_long:quan_loc",
+      "thanh_long:tai_bach",
+      "thanh_long:thien_di",
+      "thanh_long:tu_tuc",
+      "thien_duc:dien_trach",
+      "thien_duc:huynh_de",
+      "thien_duc:menh",
+      "thien_duc:no_boc",
+      "thien_duc:phu_mau",
+      "thien_duc:phu_the",
+      "thien_duc:phuc_duc",
+      "thien_duc:quan_loc",
+      "thien_duc:tai_bach",
+      "thien_duc:thien_di",
+      "thien_duc:tu_tuc",
+      "thien_hy:no_boc",
+      "thien_hy:phu_mau",
+      "thien_hy:quan_loc",
+      "thien_hy:tai_bach",
+      "thien_hy:tu_tuc",
       "thien_khong:menh",
       "tieu_hao:dien_trach",
       "tieu_hao:phu_the",
       "tieu_hao:phuc_duc",
       "tieu_hao:tai_bach",
+      "truc_phu:dien_trach",
+      "truc_phu:menh",
+      "truc_phu:no_boc",
+      "truc_phu:phu_mau",
+      "truc_phu:phu_the",
+      "truc_phu:phuc_duc",
+      "truc_phu:quan_loc",
+      "truc_phu:tai_bach",
+      "truc_phu:tat_ach",
+      "truc_phu:thien_di",
+      "truc_phu:tu_tuc",
+      "tue_pha:dien_trach",
+      "tue_pha:huynh_de",
+      "tue_pha:no_boc",
+      "tue_pha:phu_mau",
+      "tue_pha:phu_the",
+      "tue_pha:phuc_duc",
+      "tue_pha:quan_loc",
+      "tue_pha:tai_bach",
+      "tue_pha:thien_di",
+      "tue_pha:tu_tuc",
       "tuong_quan:menh",
       "van_khuc:huynh_de",
       "van_khuc:no_boc",
@@ -866,8 +1005,8 @@
         "batch-b-supctx-ready-2",
         "batch-m-v3-sibling-successors"
       ],
-      "startingReleasedSupportingCells": 87,
-      "endingReleasedSupportingCells": 87
+      "startingReleasedSupportingCells": 226,
+      "endingReleasedSupportingCells": 226
     },
     {
       "bucketId": "WAVE_7_2_SUPBR_CLEAN_J2",
@@ -886,8 +1025,8 @@
       "batches": [
         "batch-c-supbr-ready"
       ],
-      "startingReleasedSupportingCells": 87,
-      "endingReleasedSupportingCells": 87
+      "startingReleasedSupportingCells": 226,
+      "endingReleasedSupportingCells": 226
     },
     {
       "bucketId": "WAVE_7_3_SUPSET_CLEAN_J2",
@@ -909,8 +1048,8 @@
         "batch-e-supset-and-trio-ready",
         "batch-m-v3-sibling-successors"
       ],
-      "startingReleasedSupportingCells": 87,
-      "endingReleasedSupportingCells": 87
+      "startingReleasedSupportingCells": 226,
+      "endingReleasedSupportingCells": 226
     },
     {
       "bucketId": "WAVE_7_4_SUPGRP_CLEAN_J1_J2",
@@ -929,8 +1068,8 @@
       "batches": [
         "batch-k-supgrp-cohost-ready"
       ],
-      "startingReleasedSupportingCells": 87,
-      "endingReleasedSupportingCells": 91
+      "startingReleasedSupportingCells": 226,
+      "endingReleasedSupportingCells": 230
     },
     {
       "bucketId": "WAVE_7_5_NON_J2_LOCATOR_GATED",
@@ -951,8 +1090,8 @@
         "batch-e-supset-and-trio-ready",
         "batch-k-supgrp-cohost-ready"
       ],
-      "startingReleasedSupportingCells": 91,
-      "endingReleasedSupportingCells": 93
+      "startingReleasedSupportingCells": 230,
+      "endingReleasedSupportingCells": 232
     },
     {
       "bucketId": "WAVE_7_6_OR_BRANCH_PARTIAL_MATCH",
@@ -974,8 +1113,8 @@
         "batch-g-supbr-ext-gated",
         "batch-h-supset-ext-gated-1"
       ],
-      "startingReleasedSupportingCells": 93,
-      "endingReleasedSupportingCells": 135
+      "startingReleasedSupportingCells": 232,
+      "endingReleasedSupportingCells": 274
     },
     {
       "bucketId": "WAVE_7_7_EXT_BLOCKED_FAIL_CLOSED",
@@ -1003,20 +1142,20 @@
         "batch-m-v3-sibling-successors",
         "batch-n-pre553-menh-ext-6"
       ],
-      "startingReleasedSupportingCells": 93,
-      "endingReleasedSupportingCells": 135
+      "startingReleasedSupportingCells": 232,
+      "endingReleasedSupportingCells": 274
     }
   ],
   "wave6ProjectionReference": {
     "sourceOptimizerSchema": "b3.supporting-wave6-release-optimizer/1",
     "releasedCellsProgression": [
-      87,
-      87,
-      87,
-      87,
-      91,
-      93,
-      135
+      226,
+      226,
+      226,
+      226,
+      230,
+      232,
+      274
     ],
     "positiveMatchCohortsUnderAll4Contracts": 57,
     "positiveMatchDistinctCellsUnderAll4Contracts": 54
@@ -9873,6 +10012,146 @@
   ],
   "registeredV3SupportingUnits": [
     {
+      "unitId": "P2:an_quang:no_boc:1",
+      "candidateId": "v3u-UDI6YW5fcXVhbmc6bm9fYm9jOjE",
+      "starId": "an_quang",
+      "palace": "no_boc",
+      "cellKey": "an_quang:no_boc",
+      "publication": "released",
+      "contentDigest": "cdae462b3791f399f14c632237a94601cbd1b47590369d3f589ebcff3de6c31a",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:an_quang:phu_mau:1",
+      "candidateId": "v3u-UDI6YW5fcXVhbmc6cGh1X21hdTox",
+      "starId": "an_quang",
+      "palace": "phu_mau",
+      "cellKey": "an_quang:phu_mau",
+      "publication": "released",
+      "contentDigest": "c920a7a175634217657fa89ba1607907ad0fc772ab9d9855ccee822277c0afd4",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:an_quang:tat_ach:1",
+      "candidateId": "v3u-UDI6YW5fcXVhbmc6dGF0X2FjaDox",
+      "starId": "an_quang",
+      "palace": "tat_ach",
+      "cellKey": "an_quang:tat_ach",
+      "publication": "released",
+      "contentDigest": "720f6f6181697e28b648a60dba93e83810ce2fca9cec5ca28ab82c4f11d87ae3",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:an_quang:thien_di:1",
+      "candidateId": "v3u-UDI6YW5fcXVhbmc6dGhpZW5fZGk6MQ",
+      "starId": "an_quang",
+      "palace": "thien_di",
+      "cellKey": "an_quang:thien_di",
+      "publication": "released",
+      "contentDigest": "a952fc333f681cf7e2cd6f7f7e1006ed19e00f1bd806692c2099b52c3dfc0730",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:bac_si:dien_trach:1",
+      "candidateId": "v3u-UDI6YmFjX3NpOmRpZW5fdHJhY2g6MQ",
+      "starId": "bac_si",
+      "palace": "dien_trach",
+      "cellKey": "bac_si:dien_trach",
+      "publication": "released",
+      "contentDigest": "e24ba30cb17c30cea07b71ebff0e10e4db06d06e935dbca65c4a4cea5b7ede59",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:bac_si:huynh_de:1",
+      "candidateId": "v3u-UDI6YmFjX3NpOmh1eW5oX2RlOjE",
+      "starId": "bac_si",
+      "palace": "huynh_de",
+      "cellKey": "bac_si:huynh_de",
+      "publication": "released",
+      "contentDigest": "e3e2f1eec9a616e0ee4513bb2d01067744ae09cc98a7d4fc61ea289a50db3ea6",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:bac_si:no_boc:1",
+      "candidateId": "v3u-UDI6YmFjX3NpOm5vX2JvYzox",
+      "starId": "bac_si",
+      "palace": "no_boc",
+      "cellKey": "bac_si:no_boc",
+      "publication": "released",
+      "contentDigest": "fbaaeb38c0d77099b9f4846ad0e6b2ad3e0053900225b0edebf5e4e1feef5018",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:bac_si:phu_mau:1",
+      "candidateId": "v3u-UDI6YmFjX3NpOnBodV9tYXU6MQ",
+      "starId": "bac_si",
+      "palace": "phu_mau",
+      "cellKey": "bac_si:phu_mau",
+      "publication": "released",
+      "contentDigest": "c9212afb69fda0ccaf34b9ac956e9edc5508efdc39cfe6737f0287725f599f86",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:bac_si:phu_the:1",
+      "candidateId": "v3u-UDI6YmFjX3NpOnBodV90aGU6MQ",
+      "starId": "bac_si",
+      "palace": "phu_the",
+      "cellKey": "bac_si:phu_the",
+      "publication": "released",
+      "contentDigest": "4f9c5f4011b586e75728eec39d26579ad502e33814e95f6d55a053ff75eee4c7",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:bac_si:phuc_duc:1",
+      "candidateId": "v3u-UDI6YmFjX3NpOnBodWNfZHVjOjE",
+      "starId": "bac_si",
+      "palace": "phuc_duc",
+      "cellKey": "bac_si:phuc_duc",
+      "publication": "released",
+      "contentDigest": "c1b05291f3e91115681cebe64f2146482a371f86add7185cfa6b2478a1437fc9",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:bac_si:quan_loc:1",
+      "candidateId": "v3u-UDI6YmFjX3NpOnF1YW5fbG9jOjE",
+      "starId": "bac_si",
+      "palace": "quan_loc",
+      "cellKey": "bac_si:quan_loc",
+      "publication": "released",
+      "contentDigest": "d566fb9f578783484995f7f3cbb216dc3bdfc3e078dd3ef1849f31cfc4707b44",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:bac_si:tai_bach:1",
+      "candidateId": "v3u-UDI6YmFjX3NpOnRhaV9iYWNoOjE",
+      "starId": "bac_si",
+      "palace": "tai_bach",
+      "cellKey": "bac_si:tai_bach",
+      "publication": "released",
+      "contentDigest": "3cf126403b70fb9e75e9257af797ce0a30ecbe7e9dfa1ed7b6fb1e6b0d06ebee",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:bac_si:thien_di:1",
+      "candidateId": "v3u-UDI6YmFjX3NpOnRoaWVuX2RpOjE",
+      "starId": "bac_si",
+      "palace": "thien_di",
+      "cellKey": "bac_si:thien_di",
+      "publication": "released",
+      "contentDigest": "4a810acd25a26268bbc8733d8d798d1a8d630cc8f38640ce434b847aae316338",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:bac_si:tu_tuc:1",
+      "candidateId": "v3u-UDI6YmFjX3NpOnR1X3R1Yzox",
+      "starId": "bac_si",
+      "palace": "tu_tuc",
+      "cellKey": "bac_si:tu_tuc",
+      "publication": "released",
+      "contentDigest": "6500277f4c931f7dd8990329699043d0244fee55641e88917922e1796533ea1a",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
       "unitId": "P2:da_la:dien_trach:1",
       "candidateId": "v3u-UDI6ZGFfbGE6ZGllbl90cmFjaDox",
       "starId": "da_la",
@@ -10223,6 +10502,66 @@
       "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
     },
     {
+      "unitId": "P2:giai_than:huynh_de:1",
+      "candidateId": "v3u-UDI6Z2lhaV90aGFuOmh1eW5oX2RlOjE",
+      "starId": "giai_than",
+      "palace": "huynh_de",
+      "cellKey": "giai_than:huynh_de",
+      "publication": "released",
+      "contentDigest": "ff084da7321fe1fb1fc609680de2834e34a2080c353c343ea50804f7a2b0eb16",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:giai_than:no_boc:1",
+      "candidateId": "v3u-UDI6Z2lhaV90aGFuOm5vX2JvYzox",
+      "starId": "giai_than",
+      "palace": "no_boc",
+      "cellKey": "giai_than:no_boc",
+      "publication": "released",
+      "contentDigest": "19cc09c604716eba642c6695a85443413cc4f7e3389e35294593d668739ae7f6",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:giai_than:phu_mau:1",
+      "candidateId": "v3u-UDI6Z2lhaV90aGFuOnBodV9tYXU6MQ",
+      "starId": "giai_than",
+      "palace": "phu_mau",
+      "cellKey": "giai_than:phu_mau",
+      "publication": "released",
+      "contentDigest": "7fb063a1fa5f6f21b259add2b246e8e2634b8280764cccfba8a871e5b523d15d",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:giai_than:phu_the:1",
+      "candidateId": "v3u-UDI6Z2lhaV90aGFuOnBodV90aGU6MQ",
+      "starId": "giai_than",
+      "palace": "phu_the",
+      "cellKey": "giai_than:phu_the",
+      "publication": "released",
+      "contentDigest": "b06178e44da13dddac2601ff7aec19c00ce4c123c57af700b4b35cd2b0258d96",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:giai_than:phuc_duc:1",
+      "candidateId": "v3u-UDI6Z2lhaV90aGFuOnBodWNfZHVjOjE",
+      "starId": "giai_than",
+      "palace": "phuc_duc",
+      "cellKey": "giai_than:phuc_duc",
+      "publication": "released",
+      "contentDigest": "6a3121a928f00d919f2dc1bf4f3d998e233e6be85e78ee661c589fd9f415ca0d",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:giai_than:quan_loc:1",
+      "candidateId": "v3u-UDI6Z2lhaV90aGFuOnF1YW5fbG9jOjE",
+      "starId": "giai_than",
+      "palace": "quan_loc",
+      "cellKey": "giai_than:quan_loc",
+      "publication": "released",
+      "contentDigest": "57ff9041a1c7684e967bc277c9d600a66dee95918540e6c49f95ec57a7133a6c",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
       "unitId": "P2:giai_than:tai_bach:1",
       "candidateId": "v3u-UDI6Z2lhaV90aGFuOnRhaV9iYWNoOjE",
       "starId": "giai_than",
@@ -10230,6 +10569,106 @@
       "cellKey": "giai_than:tai_bach",
       "publication": "released",
       "contentDigest": "037cfebc56cc5af196b8d2eda69742545231802318b1c4f03e63ef016c1bb51f",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:giai_than:thien_di:1",
+      "candidateId": "v3u-UDI6Z2lhaV90aGFuOnRoaWVuX2RpOjE",
+      "starId": "giai_than",
+      "palace": "thien_di",
+      "cellKey": "giai_than:thien_di",
+      "publication": "released",
+      "contentDigest": "1103503eae95462862e3bba56664cec4788fc687c3b5d5efa260fe68cfc96512",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:giai_than:tu_tuc:1",
+      "candidateId": "v3u-UDI6Z2lhaV90aGFuOnR1X3R1Yzox",
+      "starId": "giai_than",
+      "palace": "tu_tuc",
+      "cellKey": "giai_than:tu_tuc",
+      "publication": "released",
+      "contentDigest": "a87cd12034e6c809edd309ee66a5bccef448346a25049a00c357e7e6628c79c1",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:hi_than:dien_trach:1",
+      "candidateId": "v3u-UDI6aGlfdGhhbjpkaWVuX3RyYWNoOjE",
+      "starId": "hi_than",
+      "palace": "dien_trach",
+      "cellKey": "hi_than:dien_trach",
+      "publication": "released",
+      "contentDigest": "55ab057bcba6037e5bf723bdffb0aebbdb64c32b629e839b9d4925f16c4b321e",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:hi_than:huynh_de:1",
+      "candidateId": "v3u-UDI6aGlfdGhhbjpodXluaF9kZTox",
+      "starId": "hi_than",
+      "palace": "huynh_de",
+      "cellKey": "hi_than:huynh_de",
+      "publication": "released",
+      "contentDigest": "be3c45569c0aef14f4f9998ea9286138532b26fb1d52a0f964de6ce77d8a808c",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:hi_than:no_boc:1",
+      "candidateId": "v3u-UDI6aGlfdGhhbjpub19ib2M6MQ",
+      "starId": "hi_than",
+      "palace": "no_boc",
+      "cellKey": "hi_than:no_boc",
+      "publication": "released",
+      "contentDigest": "8e8258a4fc55b4144a5eb01c95b642b6ef341c92af6dab90035fc3cdf29471b8",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:hi_than:phu_mau:1",
+      "candidateId": "v3u-UDI6aGlfdGhhbjpwaHVfbWF1OjE",
+      "starId": "hi_than",
+      "palace": "phu_mau",
+      "cellKey": "hi_than:phu_mau",
+      "publication": "released",
+      "contentDigest": "108c5e74c8075cab7f142d4272c4920f1979e80707d25df1b0d2dd818e75caef",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:hi_than:phu_the:1",
+      "candidateId": "v3u-UDI6aGlfdGhhbjpwaHVfdGhlOjE",
+      "starId": "hi_than",
+      "palace": "phu_the",
+      "cellKey": "hi_than:phu_the",
+      "publication": "released",
+      "contentDigest": "a1a7fe137f2259492e9fff08fbefc3f328bc4c548a13a6a4229bfb14bff2879f",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:hi_than:quan_loc:1",
+      "candidateId": "v3u-UDI6aGlfdGhhbjpxdWFuX2xvYzox",
+      "starId": "hi_than",
+      "palace": "quan_loc",
+      "cellKey": "hi_than:quan_loc",
+      "publication": "released",
+      "contentDigest": "e89601baca2c31d2808b74e8297c82ba91ba5dea62e7d6d58c0ea2f24068b51d",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:hi_than:tai_bach:1",
+      "candidateId": "v3u-UDI6aGlfdGhhbjp0YWlfYmFjaDox",
+      "starId": "hi_than",
+      "palace": "tai_bach",
+      "cellKey": "hi_than:tai_bach",
+      "publication": "released",
+      "contentDigest": "dd1ee87e8501fa5db2a1070112677dc6c2f40dc6355c44d569cdaae9a363aba3",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:hi_than:thien_di:1",
+      "candidateId": "v3u-UDI6aGlfdGhhbjp0aGllbl9kaTox",
+      "starId": "hi_than",
+      "palace": "thien_di",
+      "cellKey": "hi_than:thien_di",
+      "publication": "released",
+      "contentDigest": "67c32bbce61284b12374aac879b35b94d6d9dce7dd4ecf12a514f19a0eae803b",
       "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
     },
     {
@@ -10672,6 +11111,256 @@
       "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
     },
     {
+      "unitId": "P2:long_duc:dien_trach:1",
+      "candidateId": "v3u-UDI6bG9uZ19kdWM6ZGllbl90cmFjaDox",
+      "starId": "long_duc",
+      "palace": "dien_trach",
+      "cellKey": "long_duc:dien_trach",
+      "publication": "released",
+      "contentDigest": "f27f66eb7ce9f0690e4f78385ea8fcd775be4abd6293ed1c41fa039b4dc16f56",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:long_duc:huynh_de:1",
+      "candidateId": "v3u-UDI6bG9uZ19kdWM6aHV5bmhfZGU6MQ",
+      "starId": "long_duc",
+      "palace": "huynh_de",
+      "cellKey": "long_duc:huynh_de",
+      "publication": "released",
+      "contentDigest": "d645d54f9765600c3c799b7c23437ecd781487223feff90766d1a7ce5740d66e",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:long_duc:menh:1",
+      "candidateId": "v3u-UDI6bG9uZ19kdWM6bWVuaDox",
+      "starId": "long_duc",
+      "palace": "menh",
+      "cellKey": "long_duc:menh",
+      "publication": "released",
+      "contentDigest": "99d513cd5f9412a0d8e875dfdfc5275fb74a1b7ea5f30c2a512a44720db856d5",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:long_duc:no_boc:1",
+      "candidateId": "v3u-UDI6bG9uZ19kdWM6bm9fYm9jOjE",
+      "starId": "long_duc",
+      "palace": "no_boc",
+      "cellKey": "long_duc:no_boc",
+      "publication": "released",
+      "contentDigest": "5fbde15d3aadd31671db7e72dd5ea18b54d11e0faea5f0c4b165e011e6b909d3",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:long_duc:phu_mau:1",
+      "candidateId": "v3u-UDI6bG9uZ19kdWM6cGh1X21hdTox",
+      "starId": "long_duc",
+      "palace": "phu_mau",
+      "cellKey": "long_duc:phu_mau",
+      "publication": "released",
+      "contentDigest": "d1a25866225579415a04a2abe1213d7b7388555141e107de85261de9d480f13f",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:long_duc:phu_the:1",
+      "candidateId": "v3u-UDI6bG9uZ19kdWM6cGh1X3RoZTox",
+      "starId": "long_duc",
+      "palace": "phu_the",
+      "cellKey": "long_duc:phu_the",
+      "publication": "released",
+      "contentDigest": "a36566b35a3056311627ab1beaeb15258c864fda139dba58664ab358a08e1ef1",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:long_duc:phuc_duc:1",
+      "candidateId": "v3u-UDI6bG9uZ19kdWM6cGh1Y19kdWM6MQ",
+      "starId": "long_duc",
+      "palace": "phuc_duc",
+      "cellKey": "long_duc:phuc_duc",
+      "publication": "released",
+      "contentDigest": "887a00d1b9ab6d4b7433e7bc4a1954f9d1b7b0e0722c66db982103a90043444f",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:long_duc:quan_loc:1",
+      "candidateId": "v3u-UDI6bG9uZ19kdWM6cXVhbl9sb2M6MQ",
+      "starId": "long_duc",
+      "palace": "quan_loc",
+      "cellKey": "long_duc:quan_loc",
+      "publication": "released",
+      "contentDigest": "1371fff34baa3559b2a3e79e9c24797c3d817b6a1ce7956444b68dd5cdd56fe2",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:long_duc:tai_bach:1",
+      "candidateId": "v3u-UDI6bG9uZ19kdWM6dGFpX2JhY2g6MQ",
+      "starId": "long_duc",
+      "palace": "tai_bach",
+      "cellKey": "long_duc:tai_bach",
+      "publication": "released",
+      "contentDigest": "a9e59a52571a61b31c7c2f1e9306cad55bc82c6802b06e4f0f70bcf9e4e1670f",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:long_duc:tat_ach:1",
+      "candidateId": "v3u-UDI6bG9uZ19kdWM6dGF0X2FjaDox",
+      "starId": "long_duc",
+      "palace": "tat_ach",
+      "cellKey": "long_duc:tat_ach",
+      "publication": "released",
+      "contentDigest": "90844264274706057b24e9b0a05c43a2a4243e58cc9a2193d6534065524dcbc0",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:long_duc:thien_di:1",
+      "candidateId": "v3u-UDI6bG9uZ19kdWM6dGhpZW5fZGk6MQ",
+      "starId": "long_duc",
+      "palace": "thien_di",
+      "cellKey": "long_duc:thien_di",
+      "publication": "released",
+      "contentDigest": "b7a2fc8f618aa03b17b68071c50037f8157ff3a76964faccb1efde3b49fb8180",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:long_duc:tu_tuc:1",
+      "candidateId": "v3u-UDI6bG9uZ19kdWM6dHVfdHVjOjE",
+      "starId": "long_duc",
+      "palace": "tu_tuc",
+      "cellKey": "long_duc:tu_tuc",
+      "publication": "released",
+      "contentDigest": "356ea2e0a4f98f498116824c05cc9ce917e260002c8d0d5fe705b7ed82d3f8a0",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:long_tri:huynh_de:1",
+      "candidateId": "v3u-UDI6bG9uZ190cmk6aHV5bmhfZGU6MQ",
+      "starId": "long_tri",
+      "palace": "huynh_de",
+      "cellKey": "long_tri:huynh_de",
+      "publication": "released",
+      "contentDigest": "cd68eac8ee8589165cfd8cebdbbce72fdfa027b8a66cba559b093220d7882f16",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:long_tri:no_boc:1",
+      "candidateId": "v3u-UDI6bG9uZ190cmk6bm9fYm9jOjE",
+      "starId": "long_tri",
+      "palace": "no_boc",
+      "cellKey": "long_tri:no_boc",
+      "publication": "released",
+      "contentDigest": "c70ba08b2afd4378afe38ccf81f57acc2c86f0b7c240af510e389afd161edd2d",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:long_tri:phu_mau:1",
+      "candidateId": "v3u-UDI6bG9uZ190cmk6cGh1X21hdTox",
+      "starId": "long_tri",
+      "palace": "phu_mau",
+      "cellKey": "long_tri:phu_mau",
+      "publication": "released",
+      "contentDigest": "aa7c0fa9a290d0788c84c6a294f9ad05d9e0045cb45342ff332f196afed1196c",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:long_tri:thien_di:1",
+      "candidateId": "v3u-UDI6bG9uZ190cmk6dGhpZW5fZGk6MQ",
+      "starId": "long_tri",
+      "palace": "thien_di",
+      "cellKey": "long_tri:thien_di",
+      "publication": "released",
+      "contentDigest": "99396fbd63d5ae90408d46d6049669f48bea4771e932db808d87ca5525934175",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:luc_si:dien_trach:1",
+      "candidateId": "v3u-UDI6bHVjX3NpOmRpZW5fdHJhY2g6MQ",
+      "starId": "luc_si",
+      "palace": "dien_trach",
+      "cellKey": "luc_si:dien_trach",
+      "publication": "released",
+      "contentDigest": "a9d37af3c45f0cdd14f5cb3df0b0de1d372cb8b101599059b4d8afc7db4de471",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:luc_si:huynh_de:1",
+      "candidateId": "v3u-UDI6bHVjX3NpOmh1eW5oX2RlOjE",
+      "starId": "luc_si",
+      "palace": "huynh_de",
+      "cellKey": "luc_si:huynh_de",
+      "publication": "released",
+      "contentDigest": "21fdb494267c50a4c3f13028d36fe9d9427f03b1b7bd922de2251dcda831facd",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:luc_si:no_boc:1",
+      "candidateId": "v3u-UDI6bHVjX3NpOm5vX2JvYzox",
+      "starId": "luc_si",
+      "palace": "no_boc",
+      "cellKey": "luc_si:no_boc",
+      "publication": "released",
+      "contentDigest": "6a8b7e81c536bbd195f750f33e117b05934a86423cdf922572b767683b48f6e2",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:luc_si:phu_mau:1",
+      "candidateId": "v3u-UDI6bHVjX3NpOnBodV9tYXU6MQ",
+      "starId": "luc_si",
+      "palace": "phu_mau",
+      "cellKey": "luc_si:phu_mau",
+      "publication": "released",
+      "contentDigest": "de6b7522540e2ae58567366bf014bcc06f45ac738f3c11b54cbdccd6d1bc865d",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:luc_si:phu_the:1",
+      "candidateId": "v3u-UDI6bHVjX3NpOnBodV90aGU6MQ",
+      "starId": "luc_si",
+      "palace": "phu_the",
+      "cellKey": "luc_si:phu_the",
+      "publication": "released",
+      "contentDigest": "04478a6f21509aba92a25e58eeab0fd8041ae83a8c3a4ce7f481c92e2150ddc2",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:luc_si:phuc_duc:1",
+      "candidateId": "v3u-UDI6bHVjX3NpOnBodWNfZHVjOjE",
+      "starId": "luc_si",
+      "palace": "phuc_duc",
+      "cellKey": "luc_si:phuc_duc",
+      "publication": "released",
+      "contentDigest": "0a4973f444b334e7923c9fd828eac45e037bab0706f859f06030bc60ff8d105c",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:luc_si:tat_ach:1",
+      "candidateId": "v3u-UDI6bHVjX3NpOnRhdF9hY2g6MQ",
+      "starId": "luc_si",
+      "palace": "tat_ach",
+      "cellKey": "luc_si:tat_ach",
+      "publication": "released",
+      "contentDigest": "950c39c771fe00c57911d9780f1198ea49cef6b74477054c9aba65c02f729a6e",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:luc_si:thien_di:1",
+      "candidateId": "v3u-UDI6bHVjX3NpOnRoaWVuX2RpOjE",
+      "starId": "luc_si",
+      "palace": "thien_di",
+      "cellKey": "luc_si:thien_di",
+      "publication": "released",
+      "contentDigest": "f1053d692512d4bb2dfc82fa9301c819c0492d1216c2ed5595bfc9047eeb6156",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:luc_si:tu_tuc:1",
+      "candidateId": "v3u-UDI6bHVjX3NpOnR1X3R1Yzox",
+      "starId": "luc_si",
+      "palace": "tu_tuc",
+      "cellKey": "luc_si:tu_tuc",
+      "publication": "released",
+      "contentDigest": "8ecaae3cb8c50836c7c0ccb5e81e30a81058ef959b89f6e15fe609ed5003c105",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
       "unitId": "P2:luu_ha:menh:1",
       "candidateId": "v3u-UDI6bHV1X2hhOm1lbmg6MQ",
       "starId": "luu_ha",
@@ -10692,6 +11381,126 @@
       "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
     },
     {
+      "unitId": "P2:nguyet_duc:dien_trach:1",
+      "candidateId": "v3u-UDI6bmd1eWV0X2R1YzpkaWVuX3RyYWNoOjE",
+      "starId": "nguyet_duc",
+      "palace": "dien_trach",
+      "cellKey": "nguyet_duc:dien_trach",
+      "publication": "released",
+      "contentDigest": "da867d9e21aa28bddccafff118da50a8c78ced39e2c90df5445899f5e61da58a",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:nguyet_duc:huynh_de:1",
+      "candidateId": "v3u-UDI6bmd1eWV0X2R1YzpodXluaF9kZTox",
+      "starId": "nguyet_duc",
+      "palace": "huynh_de",
+      "cellKey": "nguyet_duc:huynh_de",
+      "publication": "released",
+      "contentDigest": "9d5dd9dd26dca71756736f3c98023f291832d846e93208b327a2ff0f21d0fdfb",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:nguyet_duc:menh:1",
+      "candidateId": "v3u-UDI6bmd1eWV0X2R1YzptZW5oOjE",
+      "starId": "nguyet_duc",
+      "palace": "menh",
+      "cellKey": "nguyet_duc:menh",
+      "publication": "released",
+      "contentDigest": "a1d0c90bc8e0d9753d869b83a6273fc4418c403644b4f390c57a6fa00e4ba275",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:nguyet_duc:no_boc:1",
+      "candidateId": "v3u-UDI6bmd1eWV0X2R1Yzpub19ib2M6MQ",
+      "starId": "nguyet_duc",
+      "palace": "no_boc",
+      "cellKey": "nguyet_duc:no_boc",
+      "publication": "released",
+      "contentDigest": "10dd613cfb6cb3a6bb13199e71dcf20db61f0168712a75bb05d1b403b5247db7",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:nguyet_duc:phu_mau:1",
+      "candidateId": "v3u-UDI6bmd1eWV0X2R1YzpwaHVfbWF1OjE",
+      "starId": "nguyet_duc",
+      "palace": "phu_mau",
+      "cellKey": "nguyet_duc:phu_mau",
+      "publication": "released",
+      "contentDigest": "1c4d8554f745b48431c346ba4d6571d94e7d0a33ff9410b116a368ea50cc6dca",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:nguyet_duc:phu_the:1",
+      "candidateId": "v3u-UDI6bmd1eWV0X2R1YzpwaHVfdGhlOjE",
+      "starId": "nguyet_duc",
+      "palace": "phu_the",
+      "cellKey": "nguyet_duc:phu_the",
+      "publication": "released",
+      "contentDigest": "f075198e298d4ee52ca8d750f3e8cd626e34af67b36c60da95d434a53616bcf6",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:nguyet_duc:phuc_duc:1",
+      "candidateId": "v3u-UDI6bmd1eWV0X2R1YzpwaHVjX2R1Yzox",
+      "starId": "nguyet_duc",
+      "palace": "phuc_duc",
+      "cellKey": "nguyet_duc:phuc_duc",
+      "publication": "released",
+      "contentDigest": "9bca632395dd4c3607cd4d27abb785aaec9841cd5787d9b23d1887dc48087919",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:nguyet_duc:quan_loc:1",
+      "candidateId": "v3u-UDI6bmd1eWV0X2R1YzpxdWFuX2xvYzox",
+      "starId": "nguyet_duc",
+      "palace": "quan_loc",
+      "cellKey": "nguyet_duc:quan_loc",
+      "publication": "released",
+      "contentDigest": "b157565e639da76e99df3c1371111ce39a5ad7d27d805fea9f39a9cd10946926",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:nguyet_duc:tai_bach:1",
+      "candidateId": "v3u-UDI6bmd1eWV0X2R1Yzp0YWlfYmFjaDox",
+      "starId": "nguyet_duc",
+      "palace": "tai_bach",
+      "cellKey": "nguyet_duc:tai_bach",
+      "publication": "released",
+      "contentDigest": "13d92c3d59468ef75c2d149319e47dbd487e4c1acbdbda837e8527eeca54e659",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:nguyet_duc:tat_ach:1",
+      "candidateId": "v3u-UDI6bmd1eWV0X2R1Yzp0YXRfYWNoOjE",
+      "starId": "nguyet_duc",
+      "palace": "tat_ach",
+      "cellKey": "nguyet_duc:tat_ach",
+      "publication": "released",
+      "contentDigest": "3eb6b2ad13e9fd38098816ffd14e30659a9a6034f4321372c688d6ad22506e47",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:nguyet_duc:thien_di:1",
+      "candidateId": "v3u-UDI6bmd1eWV0X2R1Yzp0aGllbl9kaTox",
+      "starId": "nguyet_duc",
+      "palace": "thien_di",
+      "cellKey": "nguyet_duc:thien_di",
+      "publication": "released",
+      "contentDigest": "07590de32f965d5a79e606ccd1ec6e6b4bcc30fe409964a01a70a19194003398",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:nguyet_duc:tu_tuc:1",
+      "candidateId": "v3u-UDI6bmd1eWV0X2R1Yzp0dV90dWM6MQ",
+      "starId": "nguyet_duc",
+      "palace": "tu_tuc",
+      "cellKey": "nguyet_duc:tu_tuc",
+      "publication": "released",
+      "contentDigest": "261b6eac2dce07a2b06ef9fc968eeb2c4d9f5e91150a0eaf60031e911f745d35",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
       "unitId": "P2:pha_toai:menh:1",
       "candidateId": "v3u-UDI6cGhhX3RvYWk6bWVuaDox",
       "starId": "pha_toai",
@@ -10699,6 +11508,226 @@
       "cellKey": "pha_toai:menh",
       "publication": "released",
       "contentDigest": "6480518a0c0d5bcf80a9d1b1f991927852ba5f15ae3749db63fdffd13c78d2b3",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:phi_liem:dien_trach:1",
+      "candidateId": "v3u-UDI6cGhpX2xpZW06ZGllbl90cmFjaDox",
+      "starId": "phi_liem",
+      "palace": "dien_trach",
+      "cellKey": "phi_liem:dien_trach",
+      "publication": "released",
+      "contentDigest": "154912df99f8f492c3035bbc573f5c3ccb8625e819762da2b4ade8f2feb5c271",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:phi_liem:no_boc:1",
+      "candidateId": "v3u-UDI6cGhpX2xpZW06bm9fYm9jOjE",
+      "starId": "phi_liem",
+      "palace": "no_boc",
+      "cellKey": "phi_liem:no_boc",
+      "publication": "released",
+      "contentDigest": "f2257ad5be9f73ef79cecf1facaddd82ec8abf581b781f51296c7676a4b4cb20",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:phi_liem:phu_mau:1",
+      "candidateId": "v3u-UDI6cGhpX2xpZW06cGh1X21hdTox",
+      "starId": "phi_liem",
+      "palace": "phu_mau",
+      "cellKey": "phi_liem:phu_mau",
+      "publication": "released",
+      "contentDigest": "ac63f266d6f65f833cb7e50a481f1564300d22f06df71b363bcd1dcf2525a7ec",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:phi_liem:phu_the:1",
+      "candidateId": "v3u-UDI6cGhpX2xpZW06cGh1X3RoZTox",
+      "starId": "phi_liem",
+      "palace": "phu_the",
+      "cellKey": "phi_liem:phu_the",
+      "publication": "released",
+      "contentDigest": "9dbf6f1988113f06d1af9b6a62c7b981a602c0bd8a743ff2f38eb4db4927a0cc",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:phi_liem:quan_loc:1",
+      "candidateId": "v3u-UDI6cGhpX2xpZW06cXVhbl9sb2M6MQ",
+      "starId": "phi_liem",
+      "palace": "quan_loc",
+      "cellKey": "phi_liem:quan_loc",
+      "publication": "released",
+      "contentDigest": "eee82ba6742ee0ebace06248937b309beb7073b3e8abd398a1a2cac088b016af",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:phi_liem:tai_bach:1",
+      "candidateId": "v3u-UDI6cGhpX2xpZW06dGFpX2JhY2g6MQ",
+      "starId": "phi_liem",
+      "palace": "tai_bach",
+      "cellKey": "phi_liem:tai_bach",
+      "publication": "released",
+      "contentDigest": "3d04bfc2c09670009eccde46180c11f2d182a798f452347e95c431ca7f1dbdad",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:phi_liem:thien_di:1",
+      "candidateId": "v3u-UDI6cGhpX2xpZW06dGhpZW5fZGk6MQ",
+      "starId": "phi_liem",
+      "palace": "thien_di",
+      "cellKey": "phi_liem:thien_di",
+      "publication": "released",
+      "contentDigest": "1975f8a7000681e6f02cb9846838b3b14f2da73b65b380c84f218a78fb4e5f78",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:phong_cao:dien_trach:1",
+      "candidateId": "v3u-UDI6cGhvbmdfY2FvOmRpZW5fdHJhY2g6MQ",
+      "starId": "phong_cao",
+      "palace": "dien_trach",
+      "cellKey": "phong_cao:dien_trach",
+      "publication": "released",
+      "contentDigest": "c3395907fd24acc0c03b5a7cbe218f13b369db8bdbed3fd56723b74e00a3714f",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:phong_cao:huynh_de:1",
+      "candidateId": "v3u-UDI6cGhvbmdfY2FvOmh1eW5oX2RlOjE",
+      "starId": "phong_cao",
+      "palace": "huynh_de",
+      "cellKey": "phong_cao:huynh_de",
+      "publication": "released",
+      "contentDigest": "64655ee8de3b142cdbdff4cdc196b8abf73162749419ad45de9c94fc9a05523f",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:phong_cao:no_boc:1",
+      "candidateId": "v3u-UDI6cGhvbmdfY2FvOm5vX2JvYzox",
+      "starId": "phong_cao",
+      "palace": "no_boc",
+      "cellKey": "phong_cao:no_boc",
+      "publication": "released",
+      "contentDigest": "9bbdac02952e92d4fcceac321ea9ae44a3339d05a78956b064a1e3d6ec04389c",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:phong_cao:phu_mau:1",
+      "candidateId": "v3u-UDI6cGhvbmdfY2FvOnBodV9tYXU6MQ",
+      "starId": "phong_cao",
+      "palace": "phu_mau",
+      "cellKey": "phong_cao:phu_mau",
+      "publication": "released",
+      "contentDigest": "cf1ab382ac2770089751b4d5b005a1248a48284453797a64a062e6ba3623fbfa",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:phong_cao:phu_the:1",
+      "candidateId": "v3u-UDI6cGhvbmdfY2FvOnBodV90aGU6MQ",
+      "starId": "phong_cao",
+      "palace": "phu_the",
+      "cellKey": "phong_cao:phu_the",
+      "publication": "released",
+      "contentDigest": "3aca1f63f43bc91f584b86f518df4010dbf709b04958b54c75679f20bb40cf2f",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:phong_cao:quan_loc:1",
+      "candidateId": "v3u-UDI6cGhvbmdfY2FvOnF1YW5fbG9jOjE",
+      "starId": "phong_cao",
+      "palace": "quan_loc",
+      "cellKey": "phong_cao:quan_loc",
+      "publication": "released",
+      "contentDigest": "8505da985a615918cace06e8f1efa3b0c0c7335d858c830ae38ac88728645fc8",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:phong_cao:tai_bach:1",
+      "candidateId": "v3u-UDI6cGhvbmdfY2FvOnRhaV9iYWNoOjE",
+      "starId": "phong_cao",
+      "palace": "tai_bach",
+      "cellKey": "phong_cao:tai_bach",
+      "publication": "released",
+      "contentDigest": "d0333051aa556d43a37f1f2256de1dc030c1455ac1cde2d50478131bb1920e7e",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:phong_cao:tat_ach:1",
+      "candidateId": "v3u-UDI6cGhvbmdfY2FvOnRhdF9hY2g6MQ",
+      "starId": "phong_cao",
+      "palace": "tat_ach",
+      "cellKey": "phong_cao:tat_ach",
+      "publication": "released",
+      "contentDigest": "5385a5fb694fe19093822dabcab34885fddaf4609f7b49006d9fd35c5cbf8a5b",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:phong_cao:thien_di:1",
+      "candidateId": "v3u-UDI6cGhvbmdfY2FvOnRoaWVuX2RpOjE",
+      "starId": "phong_cao",
+      "palace": "thien_di",
+      "cellKey": "phong_cao:thien_di",
+      "publication": "released",
+      "contentDigest": "f1f98802ac0fdf1f5655ed807df4d85da69fe3a95fa45cba77fb2d4327e66534",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:phong_cao:tu_tuc:1",
+      "candidateId": "v3u-UDI6cGhvbmdfY2FvOnR1X3R1Yzox",
+      "starId": "phong_cao",
+      "palace": "tu_tuc",
+      "cellKey": "phong_cao:tu_tuc",
+      "publication": "released",
+      "contentDigest": "b08c1deb121983401c210f180da5ec2928a0c16e20df1f87fb2998e5459b06eb",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:phuc_binh:phu_mau:1",
+      "candidateId": "v3u-UDI6cGh1Y19iaW5oOnBodV9tYXU6MQ",
+      "starId": "phuc_binh",
+      "palace": "phu_mau",
+      "cellKey": "phuc_binh:phu_mau",
+      "publication": "released",
+      "contentDigest": "55e1d4b903d648d19ee40775eca9cdb79b708868900d91a6872a434149ace414",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:phuong_cac:huynh_de:1",
+      "candidateId": "v3u-UDI6cGh1b25nX2NhYzpodXluaF9kZTox",
+      "starId": "phuong_cac",
+      "palace": "huynh_de",
+      "cellKey": "phuong_cac:huynh_de",
+      "publication": "released",
+      "contentDigest": "ffa0a1d06a91039766b57de8721311cb793c1d0fa60695a39a26ab85a9ac5a40",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:phuong_cac:no_boc:1",
+      "candidateId": "v3u-UDI6cGh1b25nX2NhYzpub19ib2M6MQ",
+      "starId": "phuong_cac",
+      "palace": "no_boc",
+      "cellKey": "phuong_cac:no_boc",
+      "publication": "released",
+      "contentDigest": "f4a1dcf853d7f5e21d609ca7a0e2b335cf7bfa5ed0b7902c5d9d4345252faf75",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:phuong_cac:phu_mau:1",
+      "candidateId": "v3u-UDI6cGh1b25nX2NhYzpwaHVfbWF1OjE",
+      "starId": "phuong_cac",
+      "palace": "phu_mau",
+      "cellKey": "phuong_cac:phu_mau",
+      "publication": "released",
+      "contentDigest": "c087ffeab15d8de010526a90d5791edc00c684059bc3e916c45603fce1042720",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:phuong_cac:thien_di:1",
+      "candidateId": "v3u-UDI6cGh1b25nX2NhYzp0aGllbl9kaTox",
+      "starId": "phuong_cac",
+      "palace": "thien_di",
+      "cellKey": "phuong_cac:thien_di",
+      "publication": "released",
+      "contentDigest": "bf36aec7bba16cbf59e57917486dbbb20c084eb69cc2a16db7614b2c184ad990",
       "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
     },
     {
@@ -10772,6 +11801,66 @@
       "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
     },
     {
+      "unitId": "P2:tau_thu:huynh_de:1",
+      "candidateId": "v3u-UDI6dGF1X3RodTpodXluaF9kZTox",
+      "starId": "tau_thu",
+      "palace": "huynh_de",
+      "cellKey": "tau_thu:huynh_de",
+      "publication": "released",
+      "contentDigest": "97d8aa7ff14cf38b9534c73767382ee9fe51c0c099c66455ab44235f66295146",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:tau_thu:no_boc:1",
+      "candidateId": "v3u-UDI6dGF1X3RodTpub19ib2M6MQ",
+      "starId": "tau_thu",
+      "palace": "no_boc",
+      "cellKey": "tau_thu:no_boc",
+      "publication": "released",
+      "contentDigest": "2b241362cdcff6f9cb0f8cf32f017526d83d3025a9a87b630e957799ac41b99e",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:tau_thu:phu_mau:1",
+      "candidateId": "v3u-UDI6dGF1X3RodTpwaHVfbWF1OjE",
+      "starId": "tau_thu",
+      "palace": "phu_mau",
+      "cellKey": "tau_thu:phu_mau",
+      "publication": "released",
+      "contentDigest": "8df98d5bac34bf8310b1e2db6bf6bb76855ac2e612d2266a682f62b6bdeb9fe7",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:tau_thu:phu_the:1",
+      "candidateId": "v3u-UDI6dGF1X3RodTpwaHVfdGhlOjE",
+      "starId": "tau_thu",
+      "palace": "phu_the",
+      "cellKey": "tau_thu:phu_the",
+      "publication": "released",
+      "contentDigest": "14fbe1cb1034429c7048125aa2dbe702033b87381617f5cf5be743720ddd800f",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:tau_thu:tai_bach:1",
+      "candidateId": "v3u-UDI6dGF1X3RodTp0YWlfYmFjaDox",
+      "starId": "tau_thu",
+      "palace": "tai_bach",
+      "cellKey": "tau_thu:tai_bach",
+      "publication": "released",
+      "contentDigest": "c0dbbaf39313504f462918cfa785c089fb97b4c93de9b111b8d244811483941f",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:tau_thu:thien_di:1",
+      "candidateId": "v3u-UDI6dGF1X3RodTp0aGllbl9kaTox",
+      "starId": "tau_thu",
+      "palace": "thien_di",
+      "cellKey": "tau_thu:thien_di",
+      "publication": "released",
+      "contentDigest": "a12a91b4ec3bf413d635c25b0ac51d937f7ce1aa6db040e156e8811c77791c94",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
       "unitId": "P2:thai_tue:menh:1",
       "candidateId": "v3u-UDI6dGhhaV90dWU6bWVuaDox",
       "starId": "thai_tue",
@@ -10779,6 +11868,236 @@
       "cellKey": "thai_tue:menh",
       "publication": "released",
       "contentDigest": "1c2098be3c9773037a419a9a38a18deba83f779aa0b50935d8090acf8a54e47e",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:thanh_long:huynh_de:1",
+      "candidateId": "v3u-UDI6dGhhbmhfbG9uZzpodXluaF9kZTox",
+      "starId": "thanh_long",
+      "palace": "huynh_de",
+      "cellKey": "thanh_long:huynh_de",
+      "publication": "released",
+      "contentDigest": "388027d2b5c8a228403d5e14bd1d30777db4cbe4f401905650eefc03f53c63d8",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:thanh_long:no_boc:1",
+      "candidateId": "v3u-UDI6dGhhbmhfbG9uZzpub19ib2M6MQ",
+      "starId": "thanh_long",
+      "palace": "no_boc",
+      "cellKey": "thanh_long:no_boc",
+      "publication": "released",
+      "contentDigest": "4962f343edd664735c8c493cb10ada956ac626754e302b16a87151d40b642ca4",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:thanh_long:phu_mau:1",
+      "candidateId": "v3u-UDI6dGhhbmhfbG9uZzpwaHVfbWF1OjE",
+      "starId": "thanh_long",
+      "palace": "phu_mau",
+      "cellKey": "thanh_long:phu_mau",
+      "publication": "released",
+      "contentDigest": "81dbadc33715af51d7e946c9d030c9bd2954ff0b0476ffc773a8efd65ab8f7f3",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:thanh_long:quan_loc:1",
+      "candidateId": "v3u-UDI6dGhhbmhfbG9uZzpxdWFuX2xvYzox",
+      "starId": "thanh_long",
+      "palace": "quan_loc",
+      "cellKey": "thanh_long:quan_loc",
+      "publication": "released",
+      "contentDigest": "9cfeff55fa91f666170c33bf69327cde59890d5728cfa478776308b223d12003",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:thanh_long:tai_bach:1",
+      "candidateId": "v3u-UDI6dGhhbmhfbG9uZzp0YWlfYmFjaDox",
+      "starId": "thanh_long",
+      "palace": "tai_bach",
+      "cellKey": "thanh_long:tai_bach",
+      "publication": "released",
+      "contentDigest": "593a6a27cc875523a72520029629676f07533948823b484e5a0c001e720067f8",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:thanh_long:thien_di:1",
+      "candidateId": "v3u-UDI6dGhhbmhfbG9uZzp0aGllbl9kaTox",
+      "starId": "thanh_long",
+      "palace": "thien_di",
+      "cellKey": "thanh_long:thien_di",
+      "publication": "released",
+      "contentDigest": "84524f58e15b9e2e92b9191f8392866e8a42dc587a877381c4e8a6c1dde12a70",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:thanh_long:tu_tuc:1",
+      "candidateId": "v3u-UDI6dGhhbmhfbG9uZzp0dV90dWM6MQ",
+      "starId": "thanh_long",
+      "palace": "tu_tuc",
+      "cellKey": "thanh_long:tu_tuc",
+      "publication": "released",
+      "contentDigest": "470bac109a37f324dd5e97d8d1a9e7b83f1e1a5231941534543b85923aba64bb",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:thien_duc:dien_trach:1",
+      "candidateId": "v3u-UDI6dGhpZW5fZHVjOmRpZW5fdHJhY2g6MQ",
+      "starId": "thien_duc",
+      "palace": "dien_trach",
+      "cellKey": "thien_duc:dien_trach",
+      "publication": "released",
+      "contentDigest": "c8dee09546faf0ecfd18a16157b1b2a3fd78315729a87c4abf47bc03efeb319d",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:thien_duc:huynh_de:1",
+      "candidateId": "v3u-UDI6dGhpZW5fZHVjOmh1eW5oX2RlOjE",
+      "starId": "thien_duc",
+      "palace": "huynh_de",
+      "cellKey": "thien_duc:huynh_de",
+      "publication": "released",
+      "contentDigest": "8cec59eb662ab8b65b5fce508675d37ed0bad555f85882d22188b11ae66767e9",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:thien_duc:menh:1",
+      "candidateId": "v3u-UDI6dGhpZW5fZHVjOm1lbmg6MQ",
+      "starId": "thien_duc",
+      "palace": "menh",
+      "cellKey": "thien_duc:menh",
+      "publication": "released",
+      "contentDigest": "3b0f5b374de61df625ee5f3267722592f2c843140f78ae6575ae32d1b5a387fe",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:thien_duc:no_boc:1",
+      "candidateId": "v3u-UDI6dGhpZW5fZHVjOm5vX2JvYzox",
+      "starId": "thien_duc",
+      "palace": "no_boc",
+      "cellKey": "thien_duc:no_boc",
+      "publication": "released",
+      "contentDigest": "f4886bac94e0664828714641ead4a3ffe13d8c1473cf8a3183b3075535112fdb",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:thien_duc:phu_mau:1",
+      "candidateId": "v3u-UDI6dGhpZW5fZHVjOnBodV9tYXU6MQ",
+      "starId": "thien_duc",
+      "palace": "phu_mau",
+      "cellKey": "thien_duc:phu_mau",
+      "publication": "released",
+      "contentDigest": "f53214d8d2dccdca944e0cfed102f8081da47006b7c96f4d40e920c14919694f",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:thien_duc:phu_the:1",
+      "candidateId": "v3u-UDI6dGhpZW5fZHVjOnBodV90aGU6MQ",
+      "starId": "thien_duc",
+      "palace": "phu_the",
+      "cellKey": "thien_duc:phu_the",
+      "publication": "released",
+      "contentDigest": "ff739cb37d2aa287e91abfa7740af39ab3a7cc9684b6ebc6941de576670ab809",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:thien_duc:phuc_duc:1",
+      "candidateId": "v3u-UDI6dGhpZW5fZHVjOnBodWNfZHVjOjE",
+      "starId": "thien_duc",
+      "palace": "phuc_duc",
+      "cellKey": "thien_duc:phuc_duc",
+      "publication": "released",
+      "contentDigest": "cac982966e4efad0ac1e5e2de4d6bc94f2b63ced436b6a949c8025a37e8a4858",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:thien_duc:quan_loc:1",
+      "candidateId": "v3u-UDI6dGhpZW5fZHVjOnF1YW5fbG9jOjE",
+      "starId": "thien_duc",
+      "palace": "quan_loc",
+      "cellKey": "thien_duc:quan_loc",
+      "publication": "released",
+      "contentDigest": "ac62e6cf5d6249ece26d4e31620c0cf025f6530c5ab122eb075491713d4f937f",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:thien_duc:tai_bach:1",
+      "candidateId": "v3u-UDI6dGhpZW5fZHVjOnRhaV9iYWNoOjE",
+      "starId": "thien_duc",
+      "palace": "tai_bach",
+      "cellKey": "thien_duc:tai_bach",
+      "publication": "released",
+      "contentDigest": "d070699478408663bc903307178733b6ab9794b9d9f4293ec9ddfc7051658d25",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:thien_duc:thien_di:1",
+      "candidateId": "v3u-UDI6dGhpZW5fZHVjOnRoaWVuX2RpOjE",
+      "starId": "thien_duc",
+      "palace": "thien_di",
+      "cellKey": "thien_duc:thien_di",
+      "publication": "released",
+      "contentDigest": "5769289b096a4cdf956f7ee0edba997ab872babadb718d6638d8538d23f0caa7",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:thien_duc:tu_tuc:1",
+      "candidateId": "v3u-UDI6dGhpZW5fZHVjOnR1X3R1Yzox",
+      "starId": "thien_duc",
+      "palace": "tu_tuc",
+      "cellKey": "thien_duc:tu_tuc",
+      "publication": "released",
+      "contentDigest": "588d08f6d7a6a0036d2a95e6298950900d6900e90b70c91a0cfc970ac3391725",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:thien_hy:no_boc:1",
+      "candidateId": "v3u-UDI6dGhpZW5faHk6bm9fYm9jOjE",
+      "starId": "thien_hy",
+      "palace": "no_boc",
+      "cellKey": "thien_hy:no_boc",
+      "publication": "released",
+      "contentDigest": "75aca6f86ebeb95ca46665ada50d1cb04f77af9ef1cffe52d664543775256c69",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:thien_hy:phu_mau:1",
+      "candidateId": "v3u-UDI6dGhpZW5faHk6cGh1X21hdTox",
+      "starId": "thien_hy",
+      "palace": "phu_mau",
+      "cellKey": "thien_hy:phu_mau",
+      "publication": "released",
+      "contentDigest": "9b9118b9b82db85b692813d73c8ac7f9e52659c81b8ac25ba2ebcbaec08d50bc",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:thien_hy:quan_loc:1",
+      "candidateId": "v3u-UDI6dGhpZW5faHk6cXVhbl9sb2M6MQ",
+      "starId": "thien_hy",
+      "palace": "quan_loc",
+      "cellKey": "thien_hy:quan_loc",
+      "publication": "released",
+      "contentDigest": "e307ca731ce08133c0f9aa81701eabe26e78119ad0c18aff1dc7ea829458e1f3",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:thien_hy:tai_bach:1",
+      "candidateId": "v3u-UDI6dGhpZW5faHk6dGFpX2JhY2g6MQ",
+      "starId": "thien_hy",
+      "palace": "tai_bach",
+      "cellKey": "thien_hy:tai_bach",
+      "publication": "released",
+      "contentDigest": "f89db7a18e898020183951748cd9ba3c0c88955125ff904de9627d850591b716",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:thien_hy:tu_tuc:1",
+      "candidateId": "v3u-UDI6dGhpZW5faHk6dHVfdHVjOjE",
+      "starId": "thien_hy",
+      "palace": "tu_tuc",
+      "cellKey": "thien_hy:tu_tuc",
+      "publication": "released",
+      "contentDigest": "aea6141a89d33bbb01bac08f4319dc0e1d2308fe04db1930ac4876e44d86b907",
       "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
     },
     {
@@ -10829,6 +12148,216 @@
       "cellKey": "tieu_hao:tai_bach",
       "publication": "released",
       "contentDigest": "091b4cfc4658f6b4b059c25679c7227f9b948eea16aaa26d5fb53c1907124b74",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:truc_phu:dien_trach:1",
+      "candidateId": "v3u-UDI6dHJ1Y19waHU6ZGllbl90cmFjaDox",
+      "starId": "truc_phu",
+      "palace": "dien_trach",
+      "cellKey": "truc_phu:dien_trach",
+      "publication": "released",
+      "contentDigest": "5d98b4d7b5eca6d035d69b9dd60a5c3468e7bc7670ffb82d1caf84431bb3531c",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:truc_phu:menh:1",
+      "candidateId": "v3u-UDI6dHJ1Y19waHU6bWVuaDox",
+      "starId": "truc_phu",
+      "palace": "menh",
+      "cellKey": "truc_phu:menh",
+      "publication": "released",
+      "contentDigest": "c013b98d4f2f46754497f321a493a593b729fe6098c18d1d843ddcac40800f6b",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:truc_phu:no_boc:1",
+      "candidateId": "v3u-UDI6dHJ1Y19waHU6bm9fYm9jOjE",
+      "starId": "truc_phu",
+      "palace": "no_boc",
+      "cellKey": "truc_phu:no_boc",
+      "publication": "released",
+      "contentDigest": "9235f49c790d925b2b65a9444d1ce93b37b4a9e1b2de69ca7eab56921c1f253d",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:truc_phu:phu_mau:1",
+      "candidateId": "v3u-UDI6dHJ1Y19waHU6cGh1X21hdTox",
+      "starId": "truc_phu",
+      "palace": "phu_mau",
+      "cellKey": "truc_phu:phu_mau",
+      "publication": "released",
+      "contentDigest": "e9fe0a7ae554f67a9e566525e1046e88adfe968758c58c8e277b22dac2fff4ce",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:truc_phu:phu_the:1",
+      "candidateId": "v3u-UDI6dHJ1Y19waHU6cGh1X3RoZTox",
+      "starId": "truc_phu",
+      "palace": "phu_the",
+      "cellKey": "truc_phu:phu_the",
+      "publication": "released",
+      "contentDigest": "1c8addea14561fa3d043c8e8f28b93cb25cadc376d41b512357545cc2c599309",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:truc_phu:phuc_duc:1",
+      "candidateId": "v3u-UDI6dHJ1Y19waHU6cGh1Y19kdWM6MQ",
+      "starId": "truc_phu",
+      "palace": "phuc_duc",
+      "cellKey": "truc_phu:phuc_duc",
+      "publication": "released",
+      "contentDigest": "7abd7ee2a623f31d3601d384df2ead614ede0c04e9a51118352dd1388bedb61c",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:truc_phu:quan_loc:1",
+      "candidateId": "v3u-UDI6dHJ1Y19waHU6cXVhbl9sb2M6MQ",
+      "starId": "truc_phu",
+      "palace": "quan_loc",
+      "cellKey": "truc_phu:quan_loc",
+      "publication": "released",
+      "contentDigest": "32abafa2def58998a197c7181da96a129bb6397181c6385ee48bd2db78cb6135",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:truc_phu:tai_bach:1",
+      "candidateId": "v3u-UDI6dHJ1Y19waHU6dGFpX2JhY2g6MQ",
+      "starId": "truc_phu",
+      "palace": "tai_bach",
+      "cellKey": "truc_phu:tai_bach",
+      "publication": "released",
+      "contentDigest": "338204cef50bd7565dea8793bef2b555aeeb0987f454913adcfa64540940f161",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:truc_phu:tat_ach:1",
+      "candidateId": "v3u-UDI6dHJ1Y19waHU6dGF0X2FjaDox",
+      "starId": "truc_phu",
+      "palace": "tat_ach",
+      "cellKey": "truc_phu:tat_ach",
+      "publication": "released",
+      "contentDigest": "bbc0c73688899a727bc8823d5a8d8530020be90a62a2e93ef32855d4a8508d77",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:truc_phu:thien_di:1",
+      "candidateId": "v3u-UDI6dHJ1Y19waHU6dGhpZW5fZGk6MQ",
+      "starId": "truc_phu",
+      "palace": "thien_di",
+      "cellKey": "truc_phu:thien_di",
+      "publication": "released",
+      "contentDigest": "8013b0dfcb2cf321bfc59c1c68d3b42b00e7a70cee80a03523956c46b6cea696",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:truc_phu:tu_tuc:1",
+      "candidateId": "v3u-UDI6dHJ1Y19waHU6dHVfdHVjOjE",
+      "starId": "truc_phu",
+      "palace": "tu_tuc",
+      "cellKey": "truc_phu:tu_tuc",
+      "publication": "released",
+      "contentDigest": "3f5187b8c95afcb67de9d3f0cd7dfb7eabf6605968fe017771d37a29dbf5c6ee",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:tue_pha:dien_trach:1",
+      "candidateId": "v3u-UDI6dHVlX3BoYTpkaWVuX3RyYWNoOjE",
+      "starId": "tue_pha",
+      "palace": "dien_trach",
+      "cellKey": "tue_pha:dien_trach",
+      "publication": "released",
+      "contentDigest": "5d1ade5c3f3a5aa07c2eda2ded8c92a11e3780f4bbc87696b54c6f399c36d6c1",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:tue_pha:huynh_de:1",
+      "candidateId": "v3u-UDI6dHVlX3BoYTpodXluaF9kZTox",
+      "starId": "tue_pha",
+      "palace": "huynh_de",
+      "cellKey": "tue_pha:huynh_de",
+      "publication": "released",
+      "contentDigest": "2d1b0d044d27c9b8a93c591c9593ad0be8335ff114d480efbb087913a4285f90",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:tue_pha:no_boc:1",
+      "candidateId": "v3u-UDI6dHVlX3BoYTpub19ib2M6MQ",
+      "starId": "tue_pha",
+      "palace": "no_boc",
+      "cellKey": "tue_pha:no_boc",
+      "publication": "released",
+      "contentDigest": "2d6f57d0d59f61f67ce90bef884fedf82ef89cc5572f0b385e340c568c6b8536",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:tue_pha:phu_mau:1",
+      "candidateId": "v3u-UDI6dHVlX3BoYTpwaHVfbWF1OjE",
+      "starId": "tue_pha",
+      "palace": "phu_mau",
+      "cellKey": "tue_pha:phu_mau",
+      "publication": "released",
+      "contentDigest": "e0a0a977d7f5e57314751db71d1741a1d887fe177f01e50496ba5fc1645f04cb",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:tue_pha:phu_the:1",
+      "candidateId": "v3u-UDI6dHVlX3BoYTpwaHVfdGhlOjE",
+      "starId": "tue_pha",
+      "palace": "phu_the",
+      "cellKey": "tue_pha:phu_the",
+      "publication": "released",
+      "contentDigest": "7dd74bd5afdbd3d6146efbdc321f2109709b5265a6df428508b1ef6a8f2ac0f7",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:tue_pha:phuc_duc:1",
+      "candidateId": "v3u-UDI6dHVlX3BoYTpwaHVjX2R1Yzox",
+      "starId": "tue_pha",
+      "palace": "phuc_duc",
+      "cellKey": "tue_pha:phuc_duc",
+      "publication": "released",
+      "contentDigest": "a723c86c7cf6c27cc155efb70bc0ce7cf40e63449b52822fd34b9ca1e81017b2",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:tue_pha:quan_loc:1",
+      "candidateId": "v3u-UDI6dHVlX3BoYTpxdWFuX2xvYzox",
+      "starId": "tue_pha",
+      "palace": "quan_loc",
+      "cellKey": "tue_pha:quan_loc",
+      "publication": "released",
+      "contentDigest": "adb68a6b81ee1bad88fc3e4dc95ba0368dbd4c9146a02c9cbdd9649251a73917",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:tue_pha:tai_bach:1",
+      "candidateId": "v3u-UDI6dHVlX3BoYTp0YWlfYmFjaDox",
+      "starId": "tue_pha",
+      "palace": "tai_bach",
+      "cellKey": "tue_pha:tai_bach",
+      "publication": "released",
+      "contentDigest": "de4ec26e66c0985456edf0e0066a94fdd8df86652ce929c93d01b97b7cd28eea",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:tue_pha:thien_di:1",
+      "candidateId": "v3u-UDI6dHVlX3BoYTp0aGllbl9kaTox",
+      "starId": "tue_pha",
+      "palace": "thien_di",
+      "cellKey": "tue_pha:thien_di",
+      "publication": "released",
+      "contentDigest": "3733607e06495f95fcafc29e14cf6112314aeef7322fe59b5f592a43d7e4bfb4",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:tue_pha:tu_tuc:1",
+      "candidateId": "v3u-UDI6dHVlX3BoYTp0dV90dWM6MQ",
+      "starId": "tue_pha",
+      "palace": "tu_tuc",
+      "cellKey": "tue_pha:tu_tuc",
+      "publication": "released",
+      "contentDigest": "58703508362340d65b05c0af3ada4b677301e8ee4817fecac42a9f2d071e1aab",
       "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
     },
     {

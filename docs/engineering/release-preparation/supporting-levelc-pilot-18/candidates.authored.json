@@ -1,0 +1,2534 @@
+{
+  "schema": "b3.v3-wave-editorial-candidates/2",
+  "cohortId": "supporting-levelc-pilot-18",
+  "about": "Clean-room controlled Level-C derived supporting star×palace editorial candidates (18 cells; explicitRulePresent: false) under MDC-LEVELC/1#OD-SUP-DERIVED-01.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "anti1-cleanroom-levelc-generator",
+    "role": "editorial-preparation",
+    "registeredEditorialReview": false
+  },
+  "unitsRef": {
+    "path": "docs/knowledge/research/v3-p2-supporting-levelc-pilot-18/units.json",
+    "sha256": "02beb189773e2b3222e53e8df6c53fb7b88822dd5e109568ca8ad913fad176ee"
+  },
+  "sources": [
+    {
+      "id": "SUPPORTING-STAR-RELEASE-V1",
+      "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+      "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "released_general_supporting_stars"
+    },
+    {
+      "id": "PALACE-CATALOG",
+      "path": "backend/src/engine/palaceCatalog.js",
+      "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "canonical_palace_catalog"
+    },
+    {
+      "id": "LEVELC-UNITS",
+      "path": "docs/knowledge/research/v3-p2-supporting-levelc-pilot-18/units.json",
+      "sha256": "02beb189773e2b3222e53e8df6c53fb7b88822dd5e109568ca8ad913fad176ee",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "source_units"
+    },
+    {
+      "id": "DECISION-RECORD:SUP-LEVELC",
+      "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+      "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "ai_delegated_decision_record"
+    },
+    {
+      "id": "LEVELC-BASIS-TUE_PHA",
+      "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+      "startLine": 22,
+      "endLine": 22,
+      "sha256": "b851bae1b491b184c1010286722936ddb825940cea0813ebed45d34a2842c8fe",
+      "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "{\"attributionVi\":\"Chỉ dựa trên một mục ngắn (mục 3.62) trong Tử Vi Đẩu Số Tân Biên; không mở rộng sang Tuế Phá lưu niên.\",\"contentDigest\":\"bb058837701fcb005b572ed00de9cee1f936b842b8e8a1d11f2313e8d0a070c5\",\"nameVi\":\"Tuế Phá\",\"polarity\":\"unfavourable\",\"provenance\":{\"noteVi\":\"Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.\",\"sourceAuthentication\":\"unverified\"},\"starId\":\"tue_pha\",\"summaryVi\":\"Trong mục riêng của Tử Vi Đẩu Số Tân Biên, Tuế Phá thuộc Hỏa và được luận theo nét bất lợi về tính ngang ngược, phá tán.\",\"themes\":[{\"conditional\":false,\"disputed\":false,\"key\":\"contrariness_dissipation\",\"labelVi\":\"Ngang ngược, phá tán theo nguồn\",\"polarity\":\"unfavourable\"}]}",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "b3-supporting-star-release-v1-basis",
+      "editionId": "supporting-star-release.v1",
+      "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+    },
+    {
+      "id": "LEVELC-BASIS-THIEN_HY",
+      "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+      "startLine": 26,
+      "endLine": 26,
+      "sha256": "53be87e6b257cec2746281ae209709d9f82e59b3d9019ad098655047275e3d32",
+      "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "{\"attributionVi\":\"Chỉ ý đầu tiên (một câu) trong mục Thiên Hỷ của sách Tân Biên được giữ lại và trình bày ở đây. Ghi chép khảo sát mục sách cho biết mục này còn có các ý thuận lợi khác về tình duyên, công danh và sinh nở, nhưng nội dung các ý đó không được giữ lại nên không được trình bày.\",\"contentDigest\":\"ef975ae38ec9a1e592d32c3ad82d0375bcf36da111745e1016f52895dbc65c60\",\"nameVi\":\"Thiên Hỷ\",\"polarity\":\"favourable\",\"provenance\":{\"noteVi\":\"Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.\",\"sourceAuthentication\":\"unverified\"},\"starId\":\"thien_hy\",\"summaryVi\":\"Theo ý đầu tiên trong mục Thiên Hỷ của sách Tân Biên (phần được giữ lại ở đây), sao thuộc hành Thủy và được luận về tính vui vẻ, hòa nhã, đem lại nhiều sự may mắn đáng mừng.\",\"themes\":[{\"conditional\":false,\"disputed\":false,\"key\":\"joy\",\"labelVi\":\"Vui vẻ, hòa nhã và nhiều may mắn đáng mừng\",\"polarity\":\"favourable\"}]}",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "b3-supporting-star-release-v1-basis",
+      "editionId": "supporting-star-release.v1",
+      "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+    },
+    {
+      "id": "LEVELC-BASIS-BAC_SI",
+      "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+      "startLine": 27,
+      "endLine": 27,
+      "sha256": "55ec2e610ad6e418a90eead46b7109c0cf3794ed7c68bd45faa3ddd5972435eb",
+      "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "{\"attributionVi\":\"Nguồn được trích chỉ có một câu bảng ngắn cho sao này; chưa mở rộng thành tổ hợp, cung cụ thể hoặc vận hạn.\",\"contentDigest\":\"e3489ded4975da8abb8e51c287b196816b0af3da3e702af9e2c74282df13b6e8\",\"nameVi\":\"Bác Sĩ\",\"polarity\":\"favourable\",\"provenance\":{\"noteVi\":\"Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.\",\"sourceAuthentication\":\"unverified\"},\"starId\":\"bac_si\",\"summaryVi\":\"Bảng thuộc tính trong bản chép Toàn Thư ghi Bác Sĩ thuộc Thủy, chủ sự thông minh.\",\"themes\":[{\"conditional\":false,\"disputed\":false,\"key\":\"intelligence\",\"labelVi\":\"Thông minh theo câu nguồn\",\"polarity\":\"favourable\"}]}",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "b3-supporting-star-release-v1-basis",
+      "editionId": "supporting-star-release.v1",
+      "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+    },
+    {
+      "id": "LEVELC-BASIS-LUC_SI",
+      "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+      "startLine": 28,
+      "endLine": 28,
+      "sha256": "156c68fd977d93d84584670437e0aeb362a62c9ede25c051298e6276bae5677c",
+      "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "{\"attributionVi\":\"Nguồn được trích chỉ có một câu bảng ngắn cho sao này; chưa mở rộng thành tổ hợp, cung cụ thể hoặc vận hạn.\",\"contentDigest\":\"8fa27d6fba1e2f28f1a1d88d78cfa383271c52dfb2b3a9660d4edce561af0ef4\",\"nameVi\":\"Lực Sĩ\",\"polarity\":\"favourable\",\"provenance\":{\"noteVi\":\"Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.\",\"sourceAuthentication\":\"unverified\"},\"starId\":\"luc_si\",\"summaryVi\":\"Bảng thuộc tính trong bản chép Toàn Thư ghi Lực Sĩ thuộc Hỏa, chủ quyền thế.\",\"themes\":[{\"conditional\":false,\"disputed\":false,\"key\":\"authority\",\"labelVi\":\"Quyền thế theo câu nguồn\",\"polarity\":\"favourable\"}]}",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "b3-supporting-star-release-v1-basis",
+      "editionId": "supporting-star-release.v1",
+      "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+    },
+    {
+      "id": "LEVELC-BASIS-THANH_LONG",
+      "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+      "startLine": 29,
+      "endLine": 29,
+      "sha256": "8bf8efe2cef26287ae9df7bf76abc90392e1ee783adaca648ba1755dc563d05a",
+      "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "{\"attributionVi\":\"Nghĩa của sao chỉ dựa trên một câu ngắn trong bảng thuộc tính; bản chép ghi hành Thủy chỉ được dùng để nêu sự khác biệt về hành. Không mở rộng thành tổ hợp, cung cụ thể hoặc vận hạn.\",\"contentDigest\":\"fce95bb3d5b4538b392bcd32d2ea02f16ce010d7640958918a1867b30dc79b5a\",\"nameVi\":\"Thanh Long\",\"polarity\":\"favourable\",\"provenance\":{\"noteVi\":\"Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.\",\"sourceAuthentication\":\"unverified\"},\"starId\":\"thanh_long\",\"summaryVi\":\"Bảng thuộc tính trong bản chép Toàn Thư ghi Thanh Long thuộc Mộc, chủ hỷ khí, khí vui mừng.\",\"themes\":[{\"conditional\":false,\"disputed\":false,\"key\":\"joy\",\"labelVi\":\"Hỷ khí theo câu nguồn\",\"polarity\":\"favourable\"}]}",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "b3-supporting-star-release-v1-basis",
+      "editionId": "supporting-star-release.v1",
+      "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+    },
+    {
+      "id": "LEVELC-BASIS-TAU_THU",
+      "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+      "startLine": 30,
+      "endLine": 30,
+      "sha256": "054380b079fa27d4aad41e1bf19a56a03806e77b823204b7382c16d287f94803",
+      "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "{\"attributionVi\":\"Nguồn được trích chỉ có một câu bảng ngắn cho sao này; chưa mở rộng thành tổ hợp, cung cụ thể hoặc vận hạn.\",\"contentDigest\":\"7f0220ed51cdb3c6222e45f507dcc30d6978cde5134bcf96e8fbe2daa6f2c1db\",\"nameVi\":\"Tấu Thư\",\"polarity\":\"favourable\",\"provenance\":{\"noteVi\":\"Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.\",\"sourceAuthentication\":\"unverified\"},\"starId\":\"tau_thu\",\"summaryVi\":\"Bảng thuộc tính trong bản chép Toàn Thư ghi Tấu Thư thuộc Kim, chủ phúc lộc.\",\"themes\":[{\"conditional\":false,\"disputed\":false,\"key\":\"blessing_emolument\",\"labelVi\":\"Phúc lộc theo câu nguồn\",\"polarity\":\"favourable\"}]}",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "b3-supporting-star-release-v1-basis",
+      "editionId": "supporting-star-release.v1",
+      "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+    },
+    {
+      "id": "LEVELC-BASIS-PHI_LIEM",
+      "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+      "startLine": 31,
+      "endLine": 31,
+      "sha256": "e5658eb809be70200f60fd514eb87762df7bd2cbf86184db5a337cf4faff3ee7",
+      "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "{\"attributionVi\":\"Chỉ dựa trên một câu ngắn trong bảng thuộc tính; chưa mở rộng sang tổ hợp, cung cụ thể hoặc vận hạn.\",\"contentDigest\":\"c616ab915f9a613d79b4b6b97e4bbc51455d18220b228aae591994a19a207238\",\"nameVi\":\"Phi Liêm\",\"polarity\":\"unfavourable\",\"provenance\":{\"noteVi\":\"Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.\",\"sourceAuthentication\":\"unverified\"},\"starId\":\"phi_liem\",\"summaryVi\":\"Bản chép Toàn Thư ghi Phi Liêm thuộc Hỏa, chủ cô. Đây là Phi Liêm trong vòng sao an từ Lộc Tồn; một sao khác cũng phiên âm là Phi Liêm nhưng chữ Phi trong tên được viết bằng một chữ Hán khác thì không thuộc nội dung này.\",\"themes\":[{\"conditional\":false,\"disputed\":false,\"key\":\"solitude\",\"labelVi\":\"Cô theo câu nguồn\",\"polarity\":\"unfavourable\"}]}",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "b3-supporting-star-release-v1-basis",
+      "editionId": "supporting-star-release.v1",
+      "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+    },
+    {
+      "id": "LEVELC-BASIS-HI_THAN",
+      "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+      "startLine": 32,
+      "endLine": 32,
+      "sha256": "b7c0592435107ff0380e076a58b067de2f49eb5eecbd0356c2f7d3c93475c3e0",
+      "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "{\"attributionVi\":\"Chỉ dựa trên một câu ngắn trong bảng thuộc tính; chưa mở rộng sang tổ hợp, cung cụ thể hoặc vận hạn.\",\"contentDigest\":\"0b93558c8bf35c53ce4dba96e65435818e3e48bc02a88ae7b9fa3b2414284eaa\",\"nameVi\":\"Hỉ Thần\",\"polarity\":\"favourable\",\"provenance\":{\"noteVi\":\"Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.\",\"sourceAuthentication\":\"unverified\"},\"starId\":\"hi_than\",\"summaryVi\":\"Bản chép Toàn Thư ghi Hỉ Thần thuộc Hỏa, chủ hỷ khí. Tân Biên viết tên sao là Hỷ Thần, một sao trong vòng sao an từ Lộc Tồn (vòng Bác Sĩ); sao này khác với Thiên Hỷ.\",\"themes\":[{\"conditional\":false,\"disputed\":false,\"key\":\"joy\",\"labelVi\":\"Hỷ khí theo câu nguồn\",\"polarity\":\"favourable\"}]}",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "b3-supporting-star-release-v1-basis",
+      "editionId": "supporting-star-release.v1",
+      "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+    },
+    {
+      "id": "LEVELC-BASIS-PHUC_BINH",
+      "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+      "startLine": 33,
+      "endLine": 33,
+      "sha256": "afca99f133773e74eea2cd88048464977286665585b5ad0979159ac9561ae0f0",
+      "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "{\"attributionVi\":\"Nguồn được trích chỉ có một câu bảng ngắn cho sao này; chưa mở rộng sang tổ hợp, cung cụ thể hoặc vận hạn.\",\"contentDigest\":\"2399146777d3d08d1dd290ed4c39d68365f417ab9f3c622fc53108c45fdd8254\",\"nameVi\":\"Phục Binh\",\"polarity\":\"unfavourable\",\"provenance\":{\"noteVi\":\"Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.\",\"sourceAuthentication\":\"unverified\"},\"starId\":\"phuc_binh\",\"summaryVi\":\"Bản chép Toàn Thư ghi Phục Binh thuộc Hỏa, chủ khẩu thiệt.\",\"themes\":[{\"conditional\":false,\"disputed\":false,\"key\":\"verbal_disputes\",\"labelVi\":\"Khẩu thiệt theo câu nguồn\",\"polarity\":\"unfavourable\"}]}",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "b3-supporting-star-release-v1-basis",
+      "editionId": "supporting-star-release.v1",
+      "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+    },
+    {
+      "id": "LEVELC-BASIS-GIAI_THAN",
+      "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+      "startLine": 39,
+      "endLine": 39,
+      "sha256": "60f940591a948f909cfe472a137f27488e5394f7104d93c880f3fa700914398b",
+      "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "{\"attributionVi\":\"Các lời cát ở trên thuộc mục chung về ba sao, chưa được phân định thành lời riêng cho từng sao. Câu hung gọi đích danh Giải Thần chỉ được dẫn trong phạm vi Điền Trạch hoặc Tài Bạch; không gộp thành đánh giá tổng cát hung. Giải Thần ở đây không được đồng nhất với mọi sao mang tên Giải theo tháng hoặc vận hạn.\",\"contentDigest\":\"3ccf2906e169f2e1d1b89a6482c3acf08698fc16a7f5bdf475a336507f6119d2\",\"nameVi\":\"Giải Thần\",\"polarity\":\"unfavourable\",\"provenance\":{\"noteVi\":\"Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.\",\"sourceAuthentication\":\"unverified\"},\"starId\":\"giai_than\",\"summaryVi\":\"Tân Biên ghi Giải Thần thuộc hành Mộc trong một mục chung với Thiên Giải và Địa Giải. Cùng mục ấy có một câu riêng về Giải Thần tại Điền Trạch hoặc Tài Bạch.\",\"themes\":[{\"conditional\":true,\"disputed\":false,\"key\":\"wealth_limit_and_diminution\",\"labelVi\":\"Không đạt mức giàu lớn, tài sản thường suy giảm khi tọa thủ Điền Trạch hoặc Tài Bạch\",\"polarity\":\"unfavourable\"}]}",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "b3-supporting-star-release-v1-basis",
+      "editionId": "supporting-star-release.v1",
+      "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+    },
+    {
+      "id": "LEVELC-BASIS-PHUONG_CAC",
+      "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+      "startLine": 47,
+      "endLine": 47,
+      "sha256": "eb2b876dfd7d760b068ed2013b74f9f1e2e8099018537f69db748d8fbaa1f8df",
+      "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "{\"attributionVi\":\"Nội dung dựa trên một câu hẹp trong một bản chép điện tử tự ghi là Toàn Tập quyển ba; bản dịch nghĩa do AI chuyển ngữ. Các câu thơ này được chép lại ở nơi khác không được coi là bản đối chứng độc lập.\",\"contentDigest\":\"866bd78d1193185b751000981da99f316f03d73777bc5f18f6f615bac247f9e7\",\"nameVi\":\"Phượng Các\",\"polarity\":\"favourable\",\"provenance\":{\"noteVi\":\"Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.\",\"sourceAuthentication\":\"unverified\"},\"starId\":\"phuong_cac\",\"summaryVi\":\"Trong bài an sao Long Trì và Phượng Các của bản chép Toàn Tập quyển ba, nửa sau câu thơ nói riêng về Phượng Các và gọi sao này là cát thần. Mục này chỉ trình bày tên gọi tốt lành đó; nghĩa chung của cặp Long Trì–Phượng Các ở các sách khác chưa được đưa vào mục này.\",\"themes\":[{\"conditional\":false,\"disputed\":false,\"key\":\"source_scoped_auspiciousness\",\"labelVi\":\"Tên gọi cát thần trong lời an Phượng Các\",\"polarity\":\"favourable\"}]}",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "b3-supporting-star-release-v1-basis",
+      "editionId": "supporting-star-release.v1",
+      "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+    },
+    {
+      "id": "LEVELC-BASIS-LONG_TRI",
+      "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+      "startLine": 48,
+      "endLine": 48,
+      "sha256": "9523624072cc536acc52e1b3b51b913c3f0701157188a6ab6abd7e6b46023fe5",
+      "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "{\"attributionVi\":\"Phần này biên soạn từ câu riêng về Long Trì trong một bản chép trên mạng ghi là Toàn Tập quyển ba; phần diễn giải tiếng Việt do AI soạn. Đây là tri thức truyền thống, không phải kết luận về lá số của một cá nhân.\",\"contentDigest\":\"8a32b94e314970221997f3dde9557a6527106aa0fa8eb7c34f14347dce7a3bb2\",\"nameVi\":\"Long Trì\",\"polarity\":\"favourable\",\"provenance\":{\"noteVi\":\"Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.\",\"sourceAuthentication\":\"unverified\"},\"starId\":\"long_tri\",\"summaryVi\":\"Trong bài an Long Trì và Phượng Các của bản chép Toàn Tập quyển ba, nửa đầu câu thơ dành riêng cho Long Trì và gọi vị trí Long Trì là \\\"phúc nguyên\\\" (gốc phúc). Phần này chỉ giữ sắc thái phúc lành ấy; các mô tả chung của cặp Long Trì–Phượng Các ở nguồn khác không được chia riêng cho Long Trì tại đây.\",\"themes\":[{\"conditional\":false,\"disputed\":false,\"key\":\"source_scoped_auspiciousness\",\"labelVi\":\"Phúc nguyên trong lời an Long Trì\",\"polarity\":\"favourable\"}]}",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "b3-supporting-star-release-v1-basis",
+      "editionId": "supporting-star-release.v1",
+      "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+    },
+    {
+      "id": "LEVELC-BASIS-AN_QUANG",
+      "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+      "startLine": 62,
+      "endLine": 62,
+      "sha256": "4187a3a0fbb776e495154f32e96caa8800323a7cb33b70530ec4c369b4fc1351",
+      "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "{\"attributionVi\":\"Đây là lời luận chung của mục Ân Quang – Thiên Quý trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.\",\"contentDigest\":\"6b4d4417784c77a3bb6f044eaa803c09a5ada25150daf38b84216bdd6b7530f2\",\"nameVi\":\"Ân Quang\",\"polarity\":\"favourable\",\"provenance\":{\"noteVi\":\"Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.\",\"sourceAuthentication\":\"unverified\"},\"starId\":\"an_quang\",\"summaryVi\":\"Tân Biên của Thái Thứ Lang luận chung Ân Quang và Thiên Quý trong một mục; sách ghi Ân Quang thuộc Mộc, Thiên Quý thuộc Thổ. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số.\",\"themes\":[{\"conditional\":false,\"disputed\":false,\"key\":\"kind_grateful\",\"labelVi\":\"Thông minh, ôn hòa, trọng ân nghĩa, nhân hậu\",\"polarity\":\"favourable\"},{\"conditional\":false,\"disputed\":false,\"key\":\"rescuer_lucky\",\"labelVi\":\"Cứu khốn phò nguy, đem lại nhiều may mắn\",\"polarity\":\"favourable\"},{\"conditional\":false,\"disputed\":false,\"key\":\"dispels_illness_calamity\",\"labelVi\":\"Giải trừ bệnh tật, tai họa\",\"polarity\":\"favourable\"},{\"conditional\":true,\"disputed\":false,\"key\":\"restrains_dao_hong\",\"labelVi\":\"Có Đào Hoa, Hồng Loan: chế tính hoa nguyệt\",\"polarity\":\"favourable\"},{\"conditional\":true,\"disputed\":false,\"key\":\"unharmed_by_sat\",\"labelVi\":\"Gặp sát tinh vô hại\",\"polarity\":\"favourable\"}]}",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "b3-supporting-star-release-v1-basis",
+      "editionId": "supporting-star-release.v1",
+      "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+    },
+    {
+      "id": "LEVELC-BASIS-PHONG_CAO",
+      "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+      "startLine": 66,
+      "endLine": 66,
+      "sha256": "de8ef45a49a5c385d6673de73a97a373ff3d1e767fd697695c42d9e8856cbdf9",
+      "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "{\"attributionVi\":\"Đây là lời luận chung của mục Thai Phụ – Phong Cáo trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.\",\"contentDigest\":\"727083c972348e8413925af56d7f669b7720455bd9428f8b7d47eeaf52307824\",\"nameVi\":\"Phong Cáo\",\"polarity\":\"mixed\",\"provenance\":{\"noteVi\":\"Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.\",\"sourceAuthentication\":\"unverified\"},\"starId\":\"phong_cao\",\"summaryVi\":\"Tân Biên của Thái Thứ Lang luận chung Thai Phụ và Phong Cáo trong một mục; sách ghi Thai Phụ thuộc Kim đới Thổ, Phong Cáo thuộc Thổ đới Thủy. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số.\",\"themes\":[{\"conditional\":false,\"disputed\":false,\"key\":\"exam_career_credentials\",\"labelVi\":\"Lợi thi cử, công danh; chủ bằng sắc\",\"polarity\":\"favourable\"},{\"conditional\":false,\"disputed\":false,\"key\":\"vain_showy\",\"labelVi\":\"Tự đắc, khoe khoang, hiếu danh, ưa bề ngoài\",\"polarity\":\"unfavourable\"}]}",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "b3-supporting-star-release-v1-basis",
+      "editionId": "supporting-star-release.v1",
+      "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+    },
+    {
+      "id": "LEVELC-BASIS-THIEN_DUC",
+      "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+      "startLine": 69,
+      "endLine": 69,
+      "sha256": "e98c5cc2a1937baa065d3c208066b49b7883022ca45a228639c61a1f267afd66",
+      "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "{\"attributionVi\":\"Đây là lời luận chung của mục Thiên Đức – Nguyệt Đức trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.\",\"contentDigest\":\"2f01f22be9c2e99faeaf4d9337a509d026374fd425ffb7b52be04312a88b6a0a\",\"nameVi\":\"Thiên Đức\",\"polarity\":\"favourable\",\"provenance\":{\"noteVi\":\"Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.\",\"sourceAuthentication\":\"unverified\"},\"starId\":\"thien_duc\",\"summaryVi\":\"Tân Biên của Thái Thứ Lang luận chung Thiên Đức và Nguyệt Đức trong một mục và ghi cả hai thuộc Hỏa. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số.\",\"themes\":[{\"conditional\":false,\"disputed\":false,\"key\":\"virtuous_upright\",\"labelVi\":\"Đức độ, đoan chính, nhân hậu\",\"polarity\":\"favourable\"},{\"conditional\":true,\"disputed\":false,\"key\":\"restrains_dao_hong\",\"labelVi\":\"Có Đào Hoa, Hồng Loan: chế tính hoa nguyệt\",\"polarity\":\"favourable\"},{\"conditional\":false,\"disputed\":false,\"key\":\"dispels_minor_illness\",\"labelVi\":\"Giải trừ bệnh tật nhỏ\",\"polarity\":\"favourable\"}]}",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "b3-supporting-star-release-v1-basis",
+      "editionId": "supporting-star-release.v1",
+      "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+    },
+    {
+      "id": "LEVELC-BASIS-NGUYET_DUC",
+      "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+      "startLine": 70,
+      "endLine": 70,
+      "sha256": "b69df39ce5bd63522ef0d7b6f53ae4715745eb21487a522e1414119093b7add5",
+      "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "{\"attributionVi\":\"Đây là lời luận chung của mục Thiên Đức – Nguyệt Đức trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.\",\"contentDigest\":\"2f01f22be9c2e99faeaf4d9337a509d026374fd425ffb7b52be04312a88b6a0a\",\"nameVi\":\"Nguyệt Đức\",\"polarity\":\"favourable\",\"provenance\":{\"noteVi\":\"Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.\",\"sourceAuthentication\":\"unverified\"},\"starId\":\"nguyet_duc\",\"summaryVi\":\"Tân Biên của Thái Thứ Lang luận chung Thiên Đức và Nguyệt Đức trong một mục và ghi cả hai thuộc Hỏa. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số.\",\"themes\":[{\"conditional\":false,\"disputed\":false,\"key\":\"virtuous_upright\",\"labelVi\":\"Đức độ, đoan chính, nhân hậu\",\"polarity\":\"favourable\"},{\"conditional\":true,\"disputed\":false,\"key\":\"restrains_dao_hong\",\"labelVi\":\"Có Đào Hoa, Hồng Loan: chế tính hoa nguyệt\",\"polarity\":\"favourable\"},{\"conditional\":false,\"disputed\":false,\"key\":\"dispels_minor_illness\",\"labelVi\":\"Giải trừ bệnh tật nhỏ\",\"polarity\":\"favourable\"}]}",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "b3-supporting-star-release-v1-basis",
+      "editionId": "supporting-star-release.v1",
+      "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+    },
+    {
+      "id": "LEVELC-BASIS-TRUC_PHU",
+      "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+      "startLine": 76,
+      "endLine": 76,
+      "sha256": "98c8bcb3f1fe65915ad5005dd6adf25f5691d01330d958833e21e896470813e3",
+      "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "{\"attributionVi\":\"Đây là lời luận chung của mục Tử Phù – Trực Phù trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.\",\"contentDigest\":\"14dc3d55b0b33b12088407f32d2beb18c28f84e51ec498dbe49b2fe4cec31a96\",\"nameVi\":\"Trực Phù\",\"polarity\":\"unfavourable\",\"provenance\":{\"noteVi\":\"Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.\",\"sourceAuthentication\":\"unverified\"},\"starId\":\"truc_phu\",\"summaryVi\":\"Tân Biên của Thái Thứ Lang luận chung Tử Phù và Trực Phù trong một mục và ghi cả hai thuộc Hỏa. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số.\",\"themes\":[{\"conditional\":false,\"disputed\":false,\"key\":\"sorrow_mourning\",\"labelVi\":\"Buồn thảm, chủ tang thương\",\"polarity\":\"unfavourable\"},{\"conditional\":false,\"disputed\":false,\"key\":\"obstruction\",\"labelVi\":\"Gây rắc rối, ngăn trở mọi việc\",\"polarity\":\"unfavourable\"}]}",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "b3-supporting-star-release-v1-basis",
+      "editionId": "supporting-star-release.v1",
+      "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+    },
+    {
+      "id": "LEVELC-BASIS-LONG_DUC",
+      "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+      "startLine": 77,
+      "endLine": 77,
+      "sha256": "62cee87c9c8064305f9cee19d336247e13ec590ab5956fd41ce8128e05dfa33e",
+      "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "{\"attributionVi\":\"Đây là lời luận chung của mục Long Đức – Phúc Đức trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.\",\"contentDigest\":\"56535c2d6ce6a58c6390f0dac8a48371fc8a7e4d23f057bc7340d7917512aeb1\",\"nameVi\":\"Long Đức\",\"polarity\":\"favourable\",\"provenance\":{\"noteVi\":\"Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.\",\"sourceAuthentication\":\"unverified\"},\"starId\":\"long_duc\",\"summaryVi\":\"Tân Biên của Thái Thứ Lang luận chung Long Đức và Phúc Đức trong một mục; sách ghi Long Đức thuộc Thủy, Phúc Đức thuộc Thổ. Sao Phúc Đức ở đây là một sao, khác với cung Phúc Đức. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số.\",\"themes\":[{\"conditional\":false,\"disputed\":false,\"key\":\"virtuous_gentle\",\"labelVi\":\"Đức độ, đoan chính, hòa nhã, nhân hậu, từ thiện\",\"polarity\":\"favourable\"},{\"conditional\":false,\"disputed\":false,\"key\":\"dispels_illness_calamity\",\"labelVi\":\"Giải trừ bệnh tật, tai họa\",\"polarity\":\"favourable\"},{\"conditional\":true,\"disputed\":false,\"key\":\"tu_duc_restrains_dao_hong\",\"labelVi\":\"Gặp Thiên Đức, Nguyệt Đức thành Tứ Đức; chế tính hoa nguyệt của Đào, Hồng\",\"polarity\":\"favourable\"}]}",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "b3-supporting-star-release-v1-basis",
+      "editionId": "supporting-star-release.v1",
+      "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+    },
+    {
+      "id": "J2-601",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 601,
+      "endLine": 601,
+      "sha256": "aecbd5a3f6c23bd143ee9871a49cac49832d925fee4ee1a7f0ca8a234d820407",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "凡看子女先看本宮星宿主有幾子。若加羊陀火玲空劫殺忌主生子女有刑克，次看對宮有沖刑否。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-604",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 604,
+      "endLine": 604,
+      "sha256": "fc3af239638eb0a3fd0b7d0ca7734b432325b2cf95fc7c0e88f425e31c81b12d",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "專看刑殺守本宮無製化相生，必然絕祀。日生最怕太陰臨，夜生最怕太陽照，此星若在兒女宮方恐無兒。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-818",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 818,
+      "endLine": 818,
+      "sha256": "527ade043dd46e7895658280aa27e4b602824737051f7ae2a17f703237fa8794",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "凡看父母以太陽星為父，太陰星為母。太陽在陷宮主先克父，太陰星在陷宮主先克母。 如二星具在陷地，只以人之本生時，日生者主父存，夜生者主母在。若夜生者太陰星主母存，反背不明主母先克。 日生時者主父在，反背暗晦主父先克。余試之屢驗矣，學者宜細心識之。先有本宮某星主刑克，又加惡殺的以刑克斷之， 據理參詳，在乎人之自悟耳。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  ],
+  "candidates": [
+    {
+      "unitId": "P2:tue_pha:tai_bach:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "tue_pha",
+        "functionPalaceId": "tai_bach",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-levelc-pilot-18.1",
+      "editorial": {
+        "paragraphs": [
+          "Các mục mười hai cung cổ điển đã kiểm tra không ghi câu luận trực tiếp hay câu điều kiện độc lập riêng cho sao Tuế Phá khi đóng tại cung Tài Bạch; vì vậy nội dung dưới đây là diễn giải suy dẫn có kiểm soát theo quan niệm truyền thống từ hồ sơ kiến thức chung đã công bố của sao Tuế Phá sang phạm vi chức năng của cung Tài Bạch (phương diện tiền bạc, bổng lộc và khuynh hướng tụ tán của cải vật chất theo quan niệm truyền thống). Theo mục riêng trong Tử Vi Đẩu Số Tân Biên thuộc hồ sơ chung đã công bố, Tuế Phá (thuộc vòng Thái Tuế an đối xung Thái Tuế) mang hành Hỏa và được luận theo sắc thái bất lợi rõ rệt về tính ngang ngược và sự phá tán, hao sứt; khi tọa thủ tại cung Tài Bạch, tính chất này thường gợi mở khuynh hướng tham khảo tương ứng trên phương diện tài lộc, cách tiếp cận tiền của và xu hướng giữ gìn hay hao tán tài vật, luôn cần xét thêm chính tinh tọa thủ và các sao hội hợp ở tam phương tứ chính.",
+          "Khi phóng chiếu có kiểm soát sang phạm vi cung chức năng, nét ngang ngược và phá tán của Tuế Phá thường gợi mở khuynh hướng bất phục, dễ nảy sinh va chạm làm hao hụt hoặc xáo trộn sự ổn định trong lĩnh vực của cung; riêng câu về răng xấu hay đau trong nguồn chỉ ghi gắn với vị trí Mệnh, Thân nên không tự mở rộng sang các cung chức năng khác.",
+          "Cần phân biệt rõ sao Tuế Phá trên lá số gốc thuộc vòng Thái Tuế (cách Thái Tuế sáu cung) với sao Đại Hao thuộc vòng Bác Sĩ và không mở rộng sang Tuế Phá lưu niên của năm đang xem. Do đây là luận giải suy dẫn có kiểm soát từ tính chất chung của sao đơn lẻ sang cung Tài Bạch, người đọc cần đối chiếu toàn bộ thế đứng của chính tinh và các sao đồng cung trước khi tham khảo."
+        ],
+        "conditionVi": "Áp dụng khi sao Tuế Phá thực sự tọa thủ tại cung Tài Bạch trên lá số gốc (không tính trường hợp sao chỉ chiếu, hội hoặc giáp cung); các chương mười hai cung đã kiểm tra không có câu luận trực tiếp riêng cho ô này nên đơn vị được kích hoạt theo quy ước suy dẫn có kiểm soát. Tuế Phá được an trên lá số gốc theo địa chi năm sinh ở vị trí xung chiếu trực tiếp với cung Thái Tuế.",
+        "exclusionVi": "Đơn vị suy dẫn có kiểm soát này không mã hóa điều kiện loại trừ tự động; các yếu tố chưa tách thành quy tắc riêng như độ sáng miếu, vượng, đắc, hãm của chính tinh và phụ tinh, tuần không, triệt lộ cùng các cát tinh hay sát kỵ hội chiếu ở tam phương tứ chính đều cần được cân nhắc tổng thể trên lá số thực tế thay vì tự động loại bỏ lời luận.",
+        "cautionVi": "Đây là luận giải thuộc chế độ suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung Tài Bạch khi chưa có câu luận mười hai cung trực tiếp riêng cho ô này. Giữ nguyên sắc thái bất lợi về tính ngang ngược, phá tán theo sách cổ mà không làm dịu lời luận, đồng thời cần đối chiếu thêm chính tinh tọa thủ và cát tinh hội hợp để tránh kết luận một chiều. Đây là lời luận truyền thống theo sách cổ về cung Tài Bạch để tham khảo, không phải lời bảo đảm hay tiên đoán về thu nhập, tài sản của một người cụ thể.",
+        "detailVi": "Các chương mười hai cung cổ điển đã kiểm tra không cung cấp mệnh đề trực tiếp độc lập cho sao Tuế Phá tại cung Tài Bạch; nội dung trên được suy dẫn có kiểm soát bằng cách phóng chiếu trung thực các thuộc tính, chiều thuận nghịch và giới hạn từ hồ sơ kiến thức chung đã công bố của sao sang lĩnh vực của cung Tài Bạch. Trong các mục mười hai cung của Tử Vi Đẩu Số Toàn Thư quyển 2 không có câu luận riêng cho sao Tuế Phá; hồ sơ kiến thức chung đã công bố dựa trên mục 3.62 của Tử Vi Đẩu Số Tân Biên. Cần phân biệt rõ sao Tuế Phá trên lá số gốc thuộc vòng Thái Tuế (cách Thái Tuế sáu cung) với sao Đại Hao thuộc vòng Bác Sĩ và không mở rộng sang Tuế Phá lưu niên của năm đang xem.",
+        "relationNoticeVi": "Sao Tuế Phá ở đây thuộc vòng Thái Tuế an đối xung Thái Tuế trên lá số gốc, phân biệt rõ với Đại Hao vòng Bác Sĩ và không áp cho Tuế Phá lưu niên. Lời luận chỉ dành cho trường hợp sao Tuế Phá nằm ngay trong cung Tài Bạch; sao ở cung khác chiếu, hội hay giáp về không phải là tọa thủ, và khái niệm một sao chủ quản lĩnh vực nào trong sách cổ không bao giờ đồng nghĩa với việc sao đang tọa thủ tại cung ấy. Khi cung Tài Bạch có nhiều sao cùng tọa thủ, các đơn vị luận giải được đối chiếu song song và không cộng trừ điểm số để triệt tiêu tính chất tốt xấu của nhau. Ý nghĩa tổng quát đầy đủ của sao Tuế Phá có thể xem thêm tại mục Kiến thức chung về sao.",
+        "attributionVi": "Suy dẫn có kiểm soát từ hồ sơ kiến thức chung đã công bố của sao Tuế Phá (dựa trên Tử Vi Đẩu Số Tân Biên, mục 3.62), phóng chiếu theo quy tắc suy dẫn có kiểm soát sang phạm vi cung Tài Bạch.",
+        "sourceDisclosureVi": "Diễn giải suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung chức năng khi các mục mười hai cung đã kiểm tra không có câu luận riêng; giữ đủ mọi chiều thuận nghịch của hồ sơ gốc và bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "1eee2a333daf702b4b6e88e334c175bf398f80e428c5232c8bdb7fb759db1e01",
+          "sourceIds": [
+            "LEVELC-BASIS-TUE_PHA",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "bc935b3b1bd432531e73e7a0be8aa8044faea185ba5eecf8957472ab078b7ed9",
+          "sourceIds": [
+            "LEVELC-BASIS-TUE_PHA",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "6ab214c0824b23d3fd66543e157cf9b80d091a8b16aa6f9cfc91c9e92d139ac0",
+          "sourceIds": [
+            "LEVELC-BASIS-TUE_PHA",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "1d44364203aed73808ef689773482e6cddfb7323eb7c0ebf8fd8e828e8fb88f5",
+          "sourceIds": [
+            "LEVELC-BASIS-TUE_PHA",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "43efaa8f83bd0f1cdf65eff6100d2eb90e71009a44bfafe393c8c4de27f5c360",
+          "sourceIds": [
+            "LEVELC-BASIS-TUE_PHA",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "6ff5e0760f6b7e633f55f8b427f8a1fcee973de020f80b699c1921b37921a53c",
+          "sourceIds": [
+            "LEVELC-BASIS-TUE_PHA",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "a53269051dd65d519cade7519e679865143ce06d41c2d398dbbfb00296dd95ea",
+          "sourceIds": [
+            "LEVELC-BASIS-TUE_PHA",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "b3a62140d68fc95f22fd9811e93dce482e6984da47a4c8401b3f5327bc881dc3",
+          "sourceIds": [
+            "LEVELC-BASIS-TUE_PHA",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-LEVELC/1#OD-SUP-DERIVED-01"
+        ],
+        "adoptionRecordSha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28"
+      }
+    },
+    {
+      "unitId": "P2:thien_hy:tu_tuc:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "thien_hy",
+        "functionPalaceId": "tu_tuc",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-levelc-pilot-18.1",
+      "editorial": {
+        "paragraphs": [
+          "Các mục mười hai cung cổ điển đã kiểm tra không ghi câu luận trực tiếp hay câu điều kiện độc lập riêng cho sao Thiên Hỷ khi đóng tại cung Tử Tức; vì vậy nội dung dưới đây là diễn giải suy dẫn có kiểm soát theo quan niệm truyền thống từ hồ sơ kiến thức chung đã công bố của sao Thiên Hỷ sang phạm vi chức năng của cung Tử Tức (biểu tượng truyền thống về đường con cái, hậu duệ và sự hòa hợp hay muộn màng trong duyên phận nối dõi theo sách cổ). Theo bảng ngũ hành trong Tử Vi Đẩu Số Toàn Thư và mục Thiên Hỷ trong Tử Vi Đẩu Số Tân Biên thuộc hồ sơ chung đã công bố, Thiên Hỷ thuộc hành Thủy, mang sắc thái thuận lợi về tính vui vẻ, hòa nhã và đem lại nhiều sự may mắn đáng mừng; khi tọa thủ tại cung Tử Tức, tính chất này thường gợi mở khuynh hướng tham khảo tương ứng trên phương diện duyên phận con cái, hậu duệ và không khí gắn kết với thế hệ sau theo quan niệm truyền thống, luôn cần xét thêm chính tinh tọa thủ và các sao hội hợp ở tam phương tứ chính.",
+          "Khi suy dẫn có kiểm soát sang phạm vi cung chức năng, nét vui vẻ, hòa nhã và may mắn truyền thống của Thiên Hỷ thường gợi mở bầu không khí thuận hòa, dễ đón nhận tin mừng hoặc thiện cảm trong phương diện mà cung này phản ánh; hồ sơ giữ đúng phạm vi câu nghĩa chung đã lưu, không tự suy rộng thành kết quả cố định về kết hôn, sinh nở hay thành đạt.",
+          "Cần phân biệt rõ sao Thiên Hỷ (an theo địa chi năm sinh, luôn đối xung Hồng Loan) với sao Hỉ Thần thuộc vòng Bác Sĩ (an theo Lộc Tồn) và với danh xưng Thiên Hỷ thần dùng gọi Thiên Hình nhập miếu trong bài ca cổ. Do đây là luận giải suy dẫn có kiểm soát từ tính chất chung của sao đơn lẻ sang cung Tử Tức, người đọc cần đối chiếu toàn bộ thế đứng của chính tinh và các sao đồng cung trước khi tham khảo."
+        ],
+        "conditionVi": "Áp dụng khi sao Thiên Hỷ thực sự tọa thủ tại cung Tử Tức trên lá số gốc (không tính trường hợp sao chỉ chiếu, hội hoặc giáp cung); các chương mười hai cung đã kiểm tra không có câu luận trực tiếp riêng cho ô này nên đơn vị được kích hoạt theo quy ước suy dẫn có kiểm soát. Thiên Hỷ được an trên lá số gốc theo địa chi năm sinh (luôn đứng ở cung đối diện trực tiếp với sao Hồng Loan).",
+        "exclusionVi": "Đơn vị suy dẫn có kiểm soát này không mã hóa điều kiện loại trừ tự động; các yếu tố chưa tách thành quy tắc riêng như độ sáng miếu, vượng, đắc, hãm của chính tinh và phụ tinh, tuần không, triệt lộ cùng các cát tinh hay sát kỵ hội chiếu ở tam phương tứ chính đều cần được cân nhắc tổng thể trên lá số thực tế thay vì tự động loại bỏ lời luận.",
+        "cautionVi": "Đây là luận giải thuộc chế độ suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung Tử Tức khi chưa có câu luận mười hai cung trực tiếp riêng cho ô này. Việc câu nguồn được lưu không ghi nghĩa bất lợi riêng không có nghĩa là Thiên Hỷ xóa bỏ được tác động của các hung sát tinh khác hội hợp tại bản cung. Đây là biểu tượng truyền thống theo sách cổ về cung Tử Tức để tham khảo, tuyệt đối không phải chẩn đoán y khoa hay lời tiên đoán về việc sinh nở, số con của một người cụ thể.",
+        "detailVi": "Các chương mười hai cung cổ điển đã kiểm tra không cung cấp mệnh đề trực tiếp độc lập cho sao Thiên Hỷ tại cung Tử Tức; nội dung trên được suy dẫn có kiểm soát bằng cách phóng chiếu trung thực các thuộc tính, chiều thuận nghịch và giới hạn từ hồ sơ kiến thức chung đã công bố của sao sang lĩnh vực của cung Tử Tức. Tử Vi Đẩu Số Toàn Thư quyển 2 chỉ ghi Hồng Loan – Thiên Hỷ thuộc Thủy (dòng 98) và khẩu quyết an sao (dòng 136) mà không có câu luận mười hai cung riêng cho ô này; nghĩa chung được rút từ câu đầu mục Thiên Hỷ trong Tử Vi Đẩu Số Tân Biên. Cần phân biệt rõ sao Thiên Hỷ (an theo địa chi năm sinh, luôn đối xung Hồng Loan) với sao Hỉ Thần thuộc vòng Bác Sĩ (an theo Lộc Tồn) và với danh xưng Thiên Hỷ thần dùng gọi Thiên Hình nhập miếu trong bài ca cổ.",
+        "relationNoticeVi": "Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn. Lời luận chỉ dành cho trường hợp sao Thiên Hỷ nằm ngay trong cung Tử Tức; sao ở cung khác chiếu, hội hay giáp về không phải là tọa thủ, và khái niệm một sao chủ quản lĩnh vực nào trong sách cổ không bao giờ đồng nghĩa với việc sao đang tọa thủ tại cung ấy. Khi cung Tử Tức có nhiều sao cùng tọa thủ, các đơn vị luận giải được đối chiếu song song và không cộng trừ điểm số để triệt tiêu tính chất tốt xấu của nhau. Ý nghĩa tổng quát đầy đủ của sao Thiên Hỷ có thể xem thêm tại mục Kiến thức chung về sao.",
+        "attributionVi": "Suy dẫn có kiểm soát từ hồ sơ kiến thức chung đã công bố của sao Thiên Hỷ (dựa trên Tử Vi Đẩu Số Toàn Thư quyển 2 khẩu quyết an sao và Tử Vi Đẩu Số Tân Biên mục Thiên Hỷ), phóng chiếu theo quy tắc suy dẫn có kiểm soát sang phạm vi cung Tử Tức.",
+        "sourceDisclosureVi": "Diễn giải suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung chức năng khi các mục mười hai cung đã kiểm tra không có câu luận riêng; giữ đủ mọi chiều thuận nghịch của hồ sơ gốc và bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "e06ada0db2bd56101d7ffaa219d7295625950df8715d19e73930ee27ba3bc1a0",
+          "sourceIds": [
+            "LEVELC-BASIS-THIEN_HY",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "726e2372ba06086ba95eb632ed14dd3e5ec3d2df37def39abbd23b39672806b4",
+          "sourceIds": [
+            "LEVELC-BASIS-THIEN_HY",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "6ab214c0824b23d3fd66543e157cf9b80d091a8b16aa6f9cfc91c9e92d139ac0",
+          "sourceIds": [
+            "LEVELC-BASIS-THIEN_HY",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "001e2ebf38fd1262ae4c2dbf3fb50308eb14ad2e8c227d6a55beccac60db38f8",
+          "sourceIds": [
+            "LEVELC-BASIS-THIEN_HY",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "8196e5643fc4e524c7ec1073ba144d623480941b91c3dc62bfd56e40d919f69d",
+          "sourceIds": [
+            "LEVELC-BASIS-THIEN_HY",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "409de61b6e3002e59bd97133bcaf73171eba4fd5d5a0015472e6b89f867abaf0",
+          "sourceIds": [
+            "LEVELC-BASIS-THIEN_HY",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-601",
+            "J2-604"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "a5cf1e8aa02ccc4a619f63d910821d09fa9aea7af27a47c92ef4b6a1f2a63cc4",
+          "sourceIds": [
+            "LEVELC-BASIS-THIEN_HY",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "b3a62140d68fc95f22fd9811e93dce482e6984da47a4c8401b3f5327bc881dc3",
+          "sourceIds": [
+            "LEVELC-BASIS-THIEN_HY",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-LEVELC/1#OD-SUP-DERIVED-01"
+        ],
+        "adoptionRecordSha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28"
+      }
+    },
+    {
+      "unitId": "P2:bac_si:quan_loc:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "bac_si",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-levelc-pilot-18.1",
+      "editorial": {
+        "paragraphs": [
+          "Các mục mười hai cung cổ điển đã kiểm tra không ghi câu luận trực tiếp hay câu điều kiện độc lập riêng cho sao Bác Sĩ khi đóng tại cung Quan Lộc; vì vậy nội dung dưới đây là diễn giải suy dẫn có kiểm soát theo quan niệm truyền thống từ hồ sơ kiến thức chung đã công bố của sao Bác Sĩ sang phạm vi chức năng của cung Quan Lộc (đường công danh, học vấn thi cử, chức phận và phương thức hành xử trong công việc theo cách gọi truyền thống). Theo bảng thuộc tính các sao trong Tử Vi Đẩu Số Toàn Thư thuộc hồ sơ chung đã công bố, Bác Sĩ (sao mở đầu vòng Bác Sĩ an đồng cung Lộc Tồn) thuộc hành Thủy và được sách cổ quy thuộc ngắn gọn là chủ sự thông minh; khi tọa thủ tại cung Quan Lộc, tính chất này thường gợi mở khuynh hướng tham khảo tương ứng trên phương diện học vấn, danh vị, chức trách và sự thuận lợi hay trắc trở trong công việc, luôn cần xét thêm chính tinh tọa thủ và các sao hội hợp ở tam phương tứ chính.",
+          "Khi phóng chiếu có kiểm soát thuộc tính chủ sự thông minh sang phạm vi cung chức năng, Bác Sĩ thường gợi mở khuynh hướng sáng trí, hiểu biết nhanh nhạy và có sự tỉnh táo nhất định trong các việc thuộc lĩnh vực của cung; vì câu nguồn chỉ gồm một mệnh đề thuộc tính ngắn, lời luận giữ đúng mức độ biểu tượng trí tuệ ấy mà không tự gán thêm danh tước hay tài lộc ngoài nguồn.",
+          "Hồ sơ chung lưu ý không suy diễn thêm nghĩa từ tên gọi Bác Sĩ theo nghĩa học vị hiện đại hay từ vị trí đứng đầu vòng Lộc Tồn. Do đây là luận giải suy dẫn có kiểm soát từ tính chất chung của sao đơn lẻ sang cung Quan Lộc, người đọc cần đối chiếu toàn bộ thế đứng của chính tinh và các sao đồng cung trước khi tham khảo."
+        ],
+        "conditionVi": "Áp dụng khi sao Bác Sĩ thực sự tọa thủ tại cung Quan Lộc trên lá số gốc (không tính trường hợp sao chỉ chiếu, hội hoặc giáp cung); các chương mười hai cung đã kiểm tra không có câu luận trực tiếp riêng cho ô này nên đơn vị được kích hoạt theo quy ước suy dẫn có kiểm soát. Bác Sĩ luôn luôn an đồng cung với Lộc Tồn theo thiên can năm sinh trên lá số gốc (chỉ đóng tại tám cung Dần, Mão, Tỵ, Ngọ, Thân, Dậu, Hợi, Tý).",
+        "exclusionVi": "Đơn vị suy dẫn có kiểm soát này không mã hóa điều kiện loại trừ tự động; các yếu tố chưa tách thành quy tắc riêng như độ sáng miếu, vượng, đắc, hãm của chính tinh và phụ tinh, tuần không, triệt lộ cùng các cát tinh hay sát kỵ hội chiếu ở tam phương tứ chính đều cần được cân nhắc tổng thể trên lá số thực tế thay vì tự động loại bỏ lời luận.",
+        "cautionVi": "Đây là luận giải thuộc chế độ suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung Quan Lộc khi chưa có câu luận mười hai cung trực tiếp riêng cho ô này. Câu bảng thuộc tính không nêu mặt hung riêng cho Bác Sĩ, song thực tế luận giải phải xét đồng thời Lộc Tồn cùng chính tinh tọa thủ và các sao hội chiếu tại tam phương tứ chính. Đây là lời luận truyền thống theo sách cổ về cung Quan Lộc để tham khảo, không phải lời bảo đảm hay tiên đoán về chức vụ, nghề nghiệp của một người cụ thể.",
+        "detailVi": "Các chương mười hai cung cổ điển đã kiểm tra không cung cấp mệnh đề trực tiếp độc lập cho sao Bác Sĩ tại cung Quan Lộc; nội dung trên được suy dẫn có kiểm soát bằng cách phóng chiếu trung thực các thuộc tính, chiều thuận nghịch và giới hạn từ hồ sơ kiến thức chung đã công bố của sao sang lĩnh vực của cung Quan Lộc. Hồ sơ kiến thức chung của Bác Sĩ dựa trực tiếp trên câu bảng thuộc tính trong Tử Vi Đẩu Số Toàn Thư quyển 2 (dòng 100: Bác Sĩ thuộc Thủy chủ thông minh), trong khi các chương mười hai cung không có câu luận riêng cho Bác Sĩ tại ô này. Hồ sơ chung lưu ý không suy diễn thêm nghĩa từ tên gọi Bác Sĩ theo nghĩa học vị hiện đại hay từ vị trí đứng đầu vòng Lộc Tồn.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp sao Bác Sĩ nằm ngay trong cung Quan Lộc; sao ở cung khác chiếu, hội hay giáp về không phải là tọa thủ, và khái niệm một sao chủ quản lĩnh vực nào trong sách cổ không bao giờ đồng nghĩa với việc sao đang tọa thủ tại cung ấy. Khi cung Quan Lộc có nhiều sao cùng tọa thủ, các đơn vị luận giải được đối chiếu song song và không cộng trừ điểm số để triệt tiêu tính chất tốt xấu của nhau. Ý nghĩa tổng quát đầy đủ của sao Bác Sĩ có thể xem thêm tại mục Kiến thức chung về sao.",
+        "attributionVi": "Suy dẫn có kiểm soát từ hồ sơ kiến thức chung đã công bố của sao Bác Sĩ (dựa trên Tử Vi Đẩu Số Toàn Thư quyển 2, dòng 100 bảng thuộc tính vòng Bác Sĩ), phóng chiếu theo quy tắc suy dẫn có kiểm soát sang phạm vi cung Quan Lộc.",
+        "sourceDisclosureVi": "Diễn giải suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung chức năng khi các mục mười hai cung đã kiểm tra không có câu luận riêng; giữ đủ mọi chiều thuận nghịch của hồ sơ gốc và bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "d0bcfdd893100128109a84e94b39b6b226d2df2ca0bd7d74826ee7bea07a0d94",
+          "sourceIds": [
+            "LEVELC-BASIS-BAC_SI",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "7e7bbcb234833172f0baa2c7323d5145a867ebe558ca6753f302063330539b60",
+          "sourceIds": [
+            "LEVELC-BASIS-BAC_SI",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "6ab214c0824b23d3fd66543e157cf9b80d091a8b16aa6f9cfc91c9e92d139ac0",
+          "sourceIds": [
+            "LEVELC-BASIS-BAC_SI",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "07e66c678584a9b3f97ce1fe8c0ee1395a637a2f0722a4ce6ad015bdc84add4d",
+          "sourceIds": [
+            "LEVELC-BASIS-BAC_SI",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "5794ae21066228c63cc70eef5a4f98f8b45fd19db2b5f8e701bb194b095eb22d",
+          "sourceIds": [
+            "LEVELC-BASIS-BAC_SI",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "7f640d87360961ee9a6c43c9a2b0d1693118bbbf2d6a636b0b60cd05ca49e08c",
+          "sourceIds": [
+            "LEVELC-BASIS-BAC_SI",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "1656c27b1c90b4d7ba75104b40be413d633ad974e42fbb029423ca4ca61238de",
+          "sourceIds": [
+            "LEVELC-BASIS-BAC_SI",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "b3a62140d68fc95f22fd9811e93dce482e6984da47a4c8401b3f5327bc881dc3",
+          "sourceIds": [
+            "LEVELC-BASIS-BAC_SI",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-LEVELC/1#OD-SUP-DERIVED-01"
+        ],
+        "adoptionRecordSha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28"
+      }
+    },
+    {
+      "unitId": "P2:luc_si:thien_di:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "luc_si",
+        "functionPalaceId": "thien_di",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-levelc-pilot-18.1",
+      "editorial": {
+        "paragraphs": [
+          "Các mục mười hai cung cổ điển đã kiểm tra không ghi câu luận trực tiếp hay câu điều kiện độc lập riêng cho sao Lực Sĩ khi đóng tại cung Thiên Di; vì vậy nội dung dưới đây là diễn giải suy dẫn có kiểm soát theo quan niệm truyền thống từ hồ sơ kiến thức chung đã công bố của sao Lực Sĩ sang phạm vi chức năng của cung Thiên Di (việc xuất hành, đi xa, giao thiệp bên ngoài và hoàn cảnh ứng xử ngoài xã hội theo quan niệm truyền thống). Theo bảng thuộc tính các sao trong Tử Vi Đẩu Số Toàn Thư thuộc hồ sơ chung đã công bố, Lực Sĩ (sao thứ hai trong vòng Bác Sĩ an từ Lộc Tồn) thuộc hành Hỏa và được sách cổ ghi nhận ngắn gọn là chủ quyền thế; khi tọa thủ tại cung Thiên Di, tính chất này thường gợi mở khuynh hướng tham khảo tương ứng trên phương diện đi lại bên ngoài, giao tiếp xã hội và sự thuận nghịch khi ra khỏi nơi ở quen thuộc, luôn cần xét thêm chính tinh tọa thủ và các sao hội hợp ở tam phương tứ chính.",
+          "Khi phóng chiếu có kiểm soát thuộc tính chủ quyền thế sang phạm vi cung chức năng, Lực Sĩ thường gợi mở khuynh hướng có sức nặng uy thế, sự mạnh mẽ chủ động hoặc vị thế ảnh hưởng truyền thống trong lĩnh vực mà cung này biểu đạt, nhưng hiệu lực thực tế tùy thuộc chặt chẽ vào chính tinh tọa thủ và cách cục tam phương tứ chính.",
+          "Câu bảng trong Toàn Thư quyển 2 chỉ ghi bốn chữ thuộc Hỏa chủ quyền thế, nên hồ sơ chung giữ nghiêm giới hạn không tự suy diễn từ tên Lực Sĩ sang sức vóc cơ bắp hay võ nghệ ngoài chữ của nguồn. Do đây là luận giải suy dẫn có kiểm soát từ tính chất chung của sao đơn lẻ sang cung Thiên Di, người đọc cần đối chiếu toàn bộ thế đứng của chính tinh và các sao đồng cung trước khi tham khảo."
+        ],
+        "conditionVi": "Áp dụng khi sao Lực Sĩ thực sự tọa thủ tại cung Thiên Di trên lá số gốc (không tính trường hợp sao chỉ chiếu, hội hoặc giáp cung); các chương mười hai cung đã kiểm tra không có câu luận trực tiếp riêng cho ô này nên đơn vị được kích hoạt theo quy ước suy dẫn có kiểm soát. Lực Sĩ thuộc vòng Bác Sĩ, an cách Lộc Tồn một cung theo chiều thuận với Dương nam Âm nữ hoặc nghịch với Âm nam Dương nữ trên lá số gốc.",
+        "exclusionVi": "Đơn vị suy dẫn có kiểm soát này không mã hóa điều kiện loại trừ tự động; các yếu tố chưa tách thành quy tắc riêng như độ sáng miếu, vượng, đắc, hãm của chính tinh và phụ tinh, tuần không, triệt lộ cùng các cát tinh hay sát kỵ hội chiếu ở tam phương tứ chính đều cần được cân nhắc tổng thể trên lá số thực tế thay vì tự động loại bỏ lời luận.",
+        "cautionVi": "Đây là luận giải thuộc chế độ suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung Thiên Di khi chưa có câu luận mười hai cung trực tiếp riêng cho ô này. Thuộc tính chủ quyền thế trong câu bảng ngắn chỉ là nét biểu tượng truyền thống để tham khảo kèm chính tinh, không phải lời khẳng định nắm giữ chức quyền thực tế. Đây là lời luận truyền thống theo sách cổ về cung Thiên Di để tham khảo, không phải lời tiên đoán về việc xuất hành hay giao tế của một người cụ thể.",
+        "detailVi": "Các chương mười hai cung cổ điển đã kiểm tra không cung cấp mệnh đề trực tiếp độc lập cho sao Lực Sĩ tại cung Thiên Di; nội dung trên được suy dẫn có kiểm soát bằng cách phóng chiếu trung thực các thuộc tính, chiều thuận nghịch và giới hạn từ hồ sơ kiến thức chung đã công bố của sao sang lĩnh vực của cung Thiên Di. Hồ sơ kiến thức chung của Lực Sĩ dựa trực tiếp trên câu bảng thuộc tính trong Tử Vi Đẩu Số Toàn Thư quyển 2 (dòng 101: Lực Sĩ thuộc Hỏa chủ quyền thế); các chương mười hai cung không có câu luận riêng cho ô này. Câu bảng trong Toàn Thư quyển 2 chỉ ghi bốn chữ thuộc Hỏa chủ quyền thế, nên hồ sơ chung giữ nghiêm giới hạn không tự suy diễn từ tên Lực Sĩ sang sức vóc cơ bắp hay võ nghệ ngoài chữ của nguồn.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp sao Lực Sĩ nằm ngay trong cung Thiên Di; sao ở cung khác chiếu, hội hay giáp về không phải là tọa thủ, và khái niệm một sao chủ quản lĩnh vực nào trong sách cổ không bao giờ đồng nghĩa với việc sao đang tọa thủ tại cung ấy. Khi cung Thiên Di có nhiều sao cùng tọa thủ, các đơn vị luận giải được đối chiếu song song và không cộng trừ điểm số để triệt tiêu tính chất tốt xấu của nhau. Ý nghĩa tổng quát đầy đủ của sao Lực Sĩ có thể xem thêm tại mục Kiến thức chung về sao.",
+        "attributionVi": "Suy dẫn có kiểm soát từ hồ sơ kiến thức chung đã công bố của sao Lực Sĩ (dựa trên Tử Vi Đẩu Số Toàn Thư quyển 2, dòng 101 bảng thuộc tính vòng Bác Sĩ), phóng chiếu theo quy tắc suy dẫn có kiểm soát sang phạm vi cung Thiên Di.",
+        "sourceDisclosureVi": "Diễn giải suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung chức năng khi các mục mười hai cung đã kiểm tra không có câu luận riêng; giữ đủ mọi chiều thuận nghịch của hồ sơ gốc và bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "b573ded3d7d13f1fc7dc780c41be1ebcfd6eeb8db6a9e0da1a6fa52525acc7cd",
+          "sourceIds": [
+            "LEVELC-BASIS-LUC_SI",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "8a383603c90b1205e99a9176238bd197d190b3987bc923e7a8cecff899761a55",
+          "sourceIds": [
+            "LEVELC-BASIS-LUC_SI",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "6ab214c0824b23d3fd66543e157cf9b80d091a8b16aa6f9cfc91c9e92d139ac0",
+          "sourceIds": [
+            "LEVELC-BASIS-LUC_SI",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "746495424c965944b2933f8477796f61c39764a364c8a5afd4bbd8ecff865c29",
+          "sourceIds": [
+            "LEVELC-BASIS-LUC_SI",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "646a464646f43d7fe2fef2c98a7f02865de33ea80f6e123bdcae9b4a7936036b",
+          "sourceIds": [
+            "LEVELC-BASIS-LUC_SI",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "6b36245135352f9225d6555cf6ceb43696a6f51f52b60e27e1e80750e33727f1",
+          "sourceIds": [
+            "LEVELC-BASIS-LUC_SI",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "68605ade6eea149476c43844339c50f44689144049700279d15a3de6b69ee138",
+          "sourceIds": [
+            "LEVELC-BASIS-LUC_SI",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "b3a62140d68fc95f22fd9811e93dce482e6984da47a4c8401b3f5327bc881dc3",
+          "sourceIds": [
+            "LEVELC-BASIS-LUC_SI",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-LEVELC/1#OD-SUP-DERIVED-01"
+        ],
+        "adoptionRecordSha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28"
+      }
+    },
+    {
+      "unitId": "P2:thanh_long:quan_loc:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "thanh_long",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-levelc-pilot-18.1",
+      "editorial": {
+        "paragraphs": [
+          "Các mục mười hai cung cổ điển đã kiểm tra không ghi câu luận trực tiếp hay câu điều kiện độc lập riêng cho sao Thanh Long khi đóng tại cung Quan Lộc; vì vậy nội dung dưới đây là diễn giải suy dẫn có kiểm soát theo quan niệm truyền thống từ hồ sơ kiến thức chung đã công bố của sao Thanh Long sang phạm vi chức năng của cung Quan Lộc (đường công danh, học vấn thi cử, chức phận và phương thức hành xử trong công việc theo cách gọi truyền thống). Theo bảng thuộc tính các sao trong Tử Vi Đẩu Số Toàn Thư thuộc hồ sơ chung đã công bố, Thanh Long (thuộc vòng Bác Sĩ an từ Lộc Tồn) được ghi thuộc hành Mộc và chủ hỷ khí, tức khí sắc vui mừng, tốt lành theo truyền thống; khi tọa thủ tại cung Quan Lộc, tính chất này thường gợi mở khuynh hướng tham khảo tương ứng trên phương diện học vấn, danh vị, chức trách và sự thuận lợi hay trắc trở trong công việc, luôn cần xét thêm chính tinh tọa thủ và các sao hội hợp ở tam phương tứ chính.",
+          "Khi phóng chiếu có kiểm soát thuộc tính chủ hỷ khí sang phạm vi cung chức năng, Thanh Long thường gợi mở khuynh hướng thuận hòa, tươi sáng và dễ gặp tín hiệu đáng mừng trong phương diện của cung, song vẫn cần đối chiếu chính tinh tọa thủ và sự hội hợp của các cát hung tinh ở tam phương tứ chính.",
+          "Giữa hai bản chép cổ có điểm khác biệt về ngũ hành được nêu rõ trong hồ sơ chung: bản chép Tử Vi Đẩu Số Toàn Thư ghi Thanh Long thuộc Mộc, còn một bản đọc một lượt theo bản in đời Minh lại ghi thuộc Thủy; khác biệt này vẫn để ngỏ. Do đây là luận giải suy dẫn có kiểm soát từ tính chất chung của sao đơn lẻ sang cung Quan Lộc, người đọc cần đối chiếu toàn bộ thế đứng của chính tinh và các sao đồng cung trước khi tham khảo."
+        ],
+        "conditionVi": "Áp dụng khi sao Thanh Long thực sự tọa thủ tại cung Quan Lộc trên lá số gốc (không tính trường hợp sao chỉ chiếu, hội hoặc giáp cung); các chương mười hai cung đã kiểm tra không có câu luận trực tiếp riêng cho ô này nên đơn vị được kích hoạt theo quy ước suy dẫn có kiểm soát. Thanh Long thuộc vòng Bác Sĩ, an tại vị trí thứ ba kể từ Lộc Tồn theo chiều thuận hoặc nghịch tùy âm dương nam nữ trên lá số gốc.",
+        "exclusionVi": "Đơn vị suy dẫn có kiểm soát này không mã hóa điều kiện loại trừ tự động; các yếu tố chưa tách thành quy tắc riêng như độ sáng miếu, vượng, đắc, hãm của chính tinh và phụ tinh, tuần không, triệt lộ cùng các cát tinh hay sát kỵ hội chiếu ở tam phương tứ chính đều cần được cân nhắc tổng thể trên lá số thực tế thay vì tự động loại bỏ lời luận.",
+        "cautionVi": "Đây là luận giải thuộc chế độ suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung Quan Lộc khi chưa có câu luận mười hai cung trực tiếp riêng cho ô này. Câu nguồn chỉ nêu nét hỷ khí ngắn gọn trong bảng thuộc tính; không tự suy rộng từ tên rồng xanh sang các cách cục rồng mây nếu không có căn cứ riêng đã công bố. Đây là lời luận truyền thống theo sách cổ về cung Quan Lộc để tham khảo, không phải lời bảo đảm hay tiên đoán về chức vụ, nghề nghiệp của một người cụ thể.",
+        "detailVi": "Các chương mười hai cung cổ điển đã kiểm tra không cung cấp mệnh đề trực tiếp độc lập cho sao Thanh Long tại cung Quan Lộc; nội dung trên được suy dẫn có kiểm soát bằng cách phóng chiếu trung thực các thuộc tính, chiều thuận nghịch và giới hạn từ hồ sơ kiến thức chung đã công bố của sao sang lĩnh vực của cung Quan Lộc. Hồ sơ kiến thức chung của Thanh Long dựa trên câu bảng thuộc tính trong Tử Vi Đẩu Số Toàn Thư quyển 2 (dòng 102: Thanh Long thuộc Mộc chủ hỷ khí) kèm ghi nhận dị bản hành Thủy ở bản đọc đời Minh; các mục mười hai cung không có câu luận riêng cho ô này. Giữa hai bản chép cổ có điểm khác biệt về ngũ hành được nêu rõ trong hồ sơ chung: bản chép Tử Vi Đẩu Số Toàn Thư ghi Thanh Long thuộc Mộc, còn một bản đọc một lượt theo bản in đời Minh lại ghi thuộc Thủy; khác biệt này vẫn để ngỏ.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp sao Thanh Long nằm ngay trong cung Quan Lộc; sao ở cung khác chiếu, hội hay giáp về không phải là tọa thủ, và khái niệm một sao chủ quản lĩnh vực nào trong sách cổ không bao giờ đồng nghĩa với việc sao đang tọa thủ tại cung ấy. Khi cung Quan Lộc có nhiều sao cùng tọa thủ, các đơn vị luận giải được đối chiếu song song và không cộng trừ điểm số để triệt tiêu tính chất tốt xấu của nhau. Ý nghĩa tổng quát đầy đủ của sao Thanh Long có thể xem thêm tại mục Kiến thức chung về sao.",
+        "attributionVi": "Suy dẫn có kiểm soát từ hồ sơ kiến thức chung đã công bố của sao Thanh Long (dựa trên Tử Vi Đẩu Số Toàn Thư quyển 2, dòng 102 bảng thuộc tính vòng Bác Sĩ), phóng chiếu theo quy tắc suy dẫn có kiểm soát sang phạm vi cung Quan Lộc.",
+        "sourceDisclosureVi": "Diễn giải suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung chức năng khi các mục mười hai cung đã kiểm tra không có câu luận riêng; giữ đủ mọi chiều thuận nghịch của hồ sơ gốc và bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "46d3d3b9bb2708bd05d5352136e59722c7b62d34145a0438e58edcb19a617481",
+          "sourceIds": [
+            "LEVELC-BASIS-THANH_LONG",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "1310821d5a4288e89d42628b9e8738dc253a178364ddebb4f0fbe5fc4c5fe9a4",
+          "sourceIds": [
+            "LEVELC-BASIS-THANH_LONG",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "6ab214c0824b23d3fd66543e157cf9b80d091a8b16aa6f9cfc91c9e92d139ac0",
+          "sourceIds": [
+            "LEVELC-BASIS-THANH_LONG",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "4b1d9a64804c57b3d1fd1ce86ef37d6fc47e40661d12ba8050facc201438e353",
+          "sourceIds": [
+            "LEVELC-BASIS-THANH_LONG",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "e019149b9f22628c77388e6c2ecf67beb3a9170e19b95963c77ab7309749388f",
+          "sourceIds": [
+            "LEVELC-BASIS-THANH_LONG",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "4c91b9eacdd0d025980614ce7a99cd04df730f3fbe1cd238bb205509efdf4a14",
+          "sourceIds": [
+            "LEVELC-BASIS-THANH_LONG",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "dc8d8eba3161dc4d364ad7617c627b29f3ea74e68e78f40e27640b88b4c4cd3d",
+          "sourceIds": [
+            "LEVELC-BASIS-THANH_LONG",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "b3a62140d68fc95f22fd9811e93dce482e6984da47a4c8401b3f5327bc881dc3",
+          "sourceIds": [
+            "LEVELC-BASIS-THANH_LONG",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-LEVELC/1#OD-SUP-DERIVED-01"
+        ],
+        "adoptionRecordSha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28"
+      }
+    },
+    {
+      "unitId": "P2:tau_thu:tai_bach:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "tau_thu",
+        "functionPalaceId": "tai_bach",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-levelc-pilot-18.1",
+      "editorial": {
+        "paragraphs": [
+          "Các mục mười hai cung cổ điển đã kiểm tra không ghi câu luận trực tiếp hay câu điều kiện độc lập riêng cho sao Tấu Thư khi đóng tại cung Tài Bạch; vì vậy nội dung dưới đây là diễn giải suy dẫn có kiểm soát theo quan niệm truyền thống từ hồ sơ kiến thức chung đã công bố của sao Tấu Thư sang phạm vi chức năng của cung Tài Bạch (phương diện tiền bạc, bổng lộc và khuynh hướng tụ tán của cải vật chất theo quan niệm truyền thống). Theo bảng thuộc tính các sao trong Tử Vi Đẩu Số Toàn Thư thuộc hồ sơ chung đã công bố, Tấu Thư (thuộc vòng Bác Sĩ an từ Lộc Tồn) thuộc hành Kim và được sách cổ quy thuộc là chủ phúc lộc; khi tọa thủ tại cung Tài Bạch, tính chất này thường gợi mở khuynh hướng tham khảo tương ứng trên phương diện tài lộc, cách tiếp cận tiền của và xu hướng giữ gìn hay hao tán tài vật, luôn cần xét thêm chính tinh tọa thủ và các sao hội hợp ở tam phương tứ chính.",
+          "Khi phóng chiếu có kiểm soát thuộc tính chủ phúc lộc sang phạm vi cung chức năng, Tấu Thư thường gợi mở khuynh hướng thuận lợi về phúc phần và lộc hưởng truyền thống trong lĩnh vực của cung; vì câu bảng nguồn rất ngắn, mục suy dẫn giữ đúng chữ phúc lộc mà không tự suy diễn thêm nghĩa giấy tờ, sớ tấu hay kiện tụng ngoài phạm vi hồ sơ chung đã công bố.",
+          "Trong Toàn Thư quyển 2 dòng 162 còn có khẩu quyết Phi thiên tam sát nhắc tên Tấu Thư mà không kèm cung chức năng hay lời giải cát hung theo cung, nên nghĩa nền ở đây chỉ giữ đúng câu bảng dòng 105. Do đây là luận giải suy dẫn có kiểm soát từ tính chất chung của sao đơn lẻ sang cung Tài Bạch, người đọc cần đối chiếu toàn bộ thế đứng của chính tinh và các sao đồng cung trước khi tham khảo."
+        ],
+        "conditionVi": "Áp dụng khi sao Tấu Thư thực sự tọa thủ tại cung Tài Bạch trên lá số gốc (không tính trường hợp sao chỉ chiếu, hội hoặc giáp cung); các chương mười hai cung đã kiểm tra không có câu luận trực tiếp riêng cho ô này nên đơn vị được kích hoạt theo quy ước suy dẫn có kiểm soát. Tấu Thư thuộc vòng Bác Sĩ, an tại vị trí thứ sáu kể từ Lộc Tồn theo chiều âm dương nam nữ trên lá số gốc.",
+        "exclusionVi": "Đơn vị suy dẫn có kiểm soát này không mã hóa điều kiện loại trừ tự động; các yếu tố chưa tách thành quy tắc riêng như độ sáng miếu, vượng, đắc, hãm của chính tinh và phụ tinh, tuần không, triệt lộ cùng các cát tinh hay sát kỵ hội chiếu ở tam phương tứ chính đều cần được cân nhắc tổng thể trên lá số thực tế thay vì tự động loại bỏ lời luận.",
+        "cautionVi": "Đây là luận giải thuộc chế độ suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung Tài Bạch khi chưa có câu luận mười hai cung trực tiếp riêng cho ô này. Chữ phúc lộc là lời quy thuộc biểu tượng trong bảng sao cổ, cần xét kèm chính tinh tọa thủ và không thay thế cho luận giải toàn cục lá số. Đây là lời luận truyền thống theo sách cổ về cung Tài Bạch để tham khảo, không phải lời bảo đảm hay tiên đoán về thu nhập, tài sản của một người cụ thể.",
+        "detailVi": "Các chương mười hai cung cổ điển đã kiểm tra không cung cấp mệnh đề trực tiếp độc lập cho sao Tấu Thư tại cung Tài Bạch; nội dung trên được suy dẫn có kiểm soát bằng cách phóng chiếu trung thực các thuộc tính, chiều thuận nghịch và giới hạn từ hồ sơ kiến thức chung đã công bố của sao sang lĩnh vực của cung Tài Bạch. Hồ sơ kiến thức chung của Tấu Thư dựa trực tiếp trên câu bảng thuộc tính trong Tử Vi Đẩu Số Toàn Thư quyển 2 (dòng 105: Tấu Thư thuộc Kim chủ phúc lộc); các chương mười hai cung không có câu luận riêng cho ô này. Trong Toàn Thư quyển 2 dòng 162 còn có khẩu quyết Phi thiên tam sát nhắc tên Tấu Thư mà không kèm cung chức năng hay lời giải cát hung theo cung, nên nghĩa nền ở đây chỉ giữ đúng câu bảng dòng 105.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp sao Tấu Thư nằm ngay trong cung Tài Bạch; sao ở cung khác chiếu, hội hay giáp về không phải là tọa thủ, và khái niệm một sao chủ quản lĩnh vực nào trong sách cổ không bao giờ đồng nghĩa với việc sao đang tọa thủ tại cung ấy. Khi cung Tài Bạch có nhiều sao cùng tọa thủ, các đơn vị luận giải được đối chiếu song song và không cộng trừ điểm số để triệt tiêu tính chất tốt xấu của nhau. Ý nghĩa tổng quát đầy đủ của sao Tấu Thư có thể xem thêm tại mục Kiến thức chung về sao.",
+        "attributionVi": "Suy dẫn có kiểm soát từ hồ sơ kiến thức chung đã công bố của sao Tấu Thư (dựa trên Tử Vi Đẩu Số Toàn Thư quyển 2, dòng 105 bảng thuộc tính vòng Bác Sĩ), phóng chiếu theo quy tắc suy dẫn có kiểm soát sang phạm vi cung Tài Bạch.",
+        "sourceDisclosureVi": "Diễn giải suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung chức năng khi các mục mười hai cung đã kiểm tra không có câu luận riêng; giữ đủ mọi chiều thuận nghịch của hồ sơ gốc và bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "2bbc06910f89a263383166585530f4e6eb7d858090a41b58065bf40121771729",
+          "sourceIds": [
+            "LEVELC-BASIS-TAU_THU",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "1209d3ee2d59763b218247e28489b21e39cf228c30cbb58c5754a9ba160abb00",
+          "sourceIds": [
+            "LEVELC-BASIS-TAU_THU",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "6ab214c0824b23d3fd66543e157cf9b80d091a8b16aa6f9cfc91c9e92d139ac0",
+          "sourceIds": [
+            "LEVELC-BASIS-TAU_THU",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "f3950e1726936c99fcc6a8f63e07754d0529c25ca00be7508a12fe82be775675",
+          "sourceIds": [
+            "LEVELC-BASIS-TAU_THU",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "366cfc91a2cf5d6ad204a79d57e8dbdd571d976bcc8992cfbe1e2966b91f1393",
+          "sourceIds": [
+            "LEVELC-BASIS-TAU_THU",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "ea168dfea2cb3e858f914dbbd4b351f2800c55c586105796d100995127c53c6b",
+          "sourceIds": [
+            "LEVELC-BASIS-TAU_THU",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "a1941a801b9d458d51a7cc0313af4d01375873d01e8eacdbf67235a17268150f",
+          "sourceIds": [
+            "LEVELC-BASIS-TAU_THU",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "b3a62140d68fc95f22fd9811e93dce482e6984da47a4c8401b3f5327bc881dc3",
+          "sourceIds": [
+            "LEVELC-BASIS-TAU_THU",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-LEVELC/1#OD-SUP-DERIVED-01"
+        ],
+        "adoptionRecordSha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28"
+      }
+    },
+    {
+      "unitId": "P2:phi_liem:phu_the:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "phi_liem",
+        "functionPalaceId": "phu_the",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-levelc-pilot-18.1",
+      "editorial": {
+        "paragraphs": [
+          "Các mục mười hai cung cổ điển đã kiểm tra không ghi câu luận trực tiếp hay câu điều kiện độc lập riêng cho sao Phi Liêm khi đóng tại cung Phu Thê; vì vậy nội dung dưới đây là diễn giải suy dẫn có kiểm soát theo quan niệm truyền thống từ hồ sơ kiến thức chung đã công bố của sao Phi Liêm sang phạm vi chức năng của cung Phu Thê (quan hệ hôn nhân, duyên phận phối ngẫu và sự hòa thuận hay trắc trở trong đời sống vợ chồng theo quan niệm truyền thống). Theo bảng thuộc tính các sao trong Tử Vi Đẩu Số Toàn Thư thuộc hồ sơ chung đã công bố, Phi Liêm (sao thuộc vòng Bác Sĩ an từ Lộc Tồn) thuộc hành Hỏa và được sách cổ quy thuộc ngắn gọn là chủ cô, tức khuynh hướng cô độc, lẻ loi theo nghĩa truyền thống; khi tọa thủ tại cung Phu Thê, tính chất này thường gợi mở khuynh hướng tham khảo tương ứng trên phương diện tình cảm phối ngẫu, sự gắn bó hòa hợp hay xung khắc trong quan hệ hôn nhân truyền thống, luôn cần xét thêm chính tinh tọa thủ và các sao hội hợp ở tam phương tứ chính.",
+          "Khi phóng chiếu có kiểm soát thuộc tính chủ cô sang phạm vi cung chức năng, Phi Liêm thường gợi mở khuynh hướng đơn lẻ, ít sự đồng hành chia sẻ hoặc cảm giác cách biệt trong các quan hệ và công việc thuộc lĩnh vực của cung; hồ sơ giữ nguyên sắc thái bất lợi của chữ cô mà không làm nhẹ, đồng thời không tự suy rộng thành biến cố tang tóc hay chia lìa cố định.",
+          "Cần phân biệt rõ sao Phi Liêm trong vòng Bác Sĩ an từ Lộc Tồn ở đây với một sao khác trong tài liệu cổ cũng phiên âm là Phi Liêm nhưng viết bằng chữ Hán khác (an theo địa chi năm sinh). Do đây là luận giải suy dẫn có kiểm soát từ tính chất chung của sao đơn lẻ sang cung Phu Thê, người đọc cần đối chiếu toàn bộ thế đứng của chính tinh và các sao đồng cung trước khi tham khảo."
+        ],
+        "conditionVi": "Áp dụng khi sao Phi Liêm thực sự tọa thủ tại cung Phu Thê trên lá số gốc (không tính trường hợp sao chỉ chiếu, hội hoặc giáp cung); các chương mười hai cung đã kiểm tra không có câu luận trực tiếp riêng cho ô này nên đơn vị được kích hoạt theo quy ước suy dẫn có kiểm soát. Phi Liêm ở đây thuộc vòng Bác Sĩ, an tại vị trí thứ bảy kể từ Lộc Tồn (luôn đối xung Lộc Tồn và Bác Sĩ, chỉ đóng tại tám chi Tý, Dần, Mão, Tỵ, Ngọ, Thân, Dậu, Hợi).",
+        "exclusionVi": "Đơn vị suy dẫn có kiểm soát này không mã hóa điều kiện loại trừ tự động; các yếu tố chưa tách thành quy tắc riêng như độ sáng miếu, vượng, đắc, hãm của chính tinh và phụ tinh, tuần không, triệt lộ cùng các cát tinh hay sát kỵ hội chiếu ở tam phương tứ chính đều cần được cân nhắc tổng thể trên lá số thực tế thay vì tự động loại bỏ lời luận.",
+        "cautionVi": "Đây là luận giải thuộc chế độ suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung Phu Thê khi chưa có câu luận mười hai cung trực tiếp riêng cho ô này. Chữ cô trong câu bảng ngắn chỉ nêu khuynh hướng cô đơn truyền thống, cần đối chiếu thêm chính tinh tọa thủ và tam phương tứ chính trên lá số. Đây là lời luận truyền thống theo sách cổ về cung Phu Thê để tham khảo, không phải lời tiên đoán về hôn nhân hay người phối ngẫu của một cá nhân cụ thể.",
+        "detailVi": "Các chương mười hai cung cổ điển đã kiểm tra không cung cấp mệnh đề trực tiếp độc lập cho sao Phi Liêm tại cung Phu Thê; nội dung trên được suy dẫn có kiểm soát bằng cách phóng chiếu trung thực các thuộc tính, chiều thuận nghịch và giới hạn từ hồ sơ kiến thức chung đã công bố của sao sang lĩnh vực của cung Phu Thê. Hồ sơ kiến thức chung của Phi Liêm dựa trực tiếp trên câu bảng thuộc tính trong Tử Vi Đẩu Số Toàn Thư quyển 2 (dòng 106: Phi Liêm thuộc Hỏa chủ cô), kèm phép an mục 8.4 vòng Lộc Tồn. Cần phân biệt rõ sao Phi Liêm trong vòng Bác Sĩ an từ Lộc Tồn ở đây với một sao khác trong tài liệu cổ cũng phiên âm là Phi Liêm nhưng viết bằng chữ Hán khác (an theo địa chi năm sinh).",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp sao Phi Liêm nằm ngay trong cung Phu Thê; sao ở cung khác chiếu, hội hay giáp về không phải là tọa thủ, và khái niệm một sao chủ quản lĩnh vực nào trong sách cổ không bao giờ đồng nghĩa với việc sao đang tọa thủ tại cung ấy. Khi cung Phu Thê có nhiều sao cùng tọa thủ, các đơn vị luận giải được đối chiếu song song và không cộng trừ điểm số để triệt tiêu tính chất tốt xấu của nhau. Ý nghĩa tổng quát đầy đủ của sao Phi Liêm có thể xem thêm tại mục Kiến thức chung về sao.",
+        "attributionVi": "Suy dẫn có kiểm soát từ hồ sơ kiến thức chung đã công bố của sao Phi Liêm (dựa trên Tử Vi Đẩu Số Toàn Thư quyển 2, dòng 106 bảng thuộc tính vòng Bác Sĩ), phóng chiếu theo quy tắc suy dẫn có kiểm soát sang phạm vi cung Phu Thê.",
+        "sourceDisclosureVi": "Diễn giải suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung chức năng khi các mục mười hai cung đã kiểm tra không có câu luận riêng; giữ đủ mọi chiều thuận nghịch của hồ sơ gốc và bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "c8d328776b1c8ead55cc393adc84349e9920c9314bc35deb435698bc594df4a6",
+          "sourceIds": [
+            "LEVELC-BASIS-PHI_LIEM",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "b158405588f61a5c58896f51b19b40f51311b4cd088b3d05bb30dc0cccf17366",
+          "sourceIds": [
+            "LEVELC-BASIS-PHI_LIEM",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "6ab214c0824b23d3fd66543e157cf9b80d091a8b16aa6f9cfc91c9e92d139ac0",
+          "sourceIds": [
+            "LEVELC-BASIS-PHI_LIEM",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "40b0247f503c6251c9a5136452846b3084eac4b3a7186614033770d3648900fa",
+          "sourceIds": [
+            "LEVELC-BASIS-PHI_LIEM",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "bb0e773ec00b57ffb269606ba865e12205e1c88f7bfcaa03e79ee69187125488",
+          "sourceIds": [
+            "LEVELC-BASIS-PHI_LIEM",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "9b037d21beaa4c1cfb1a3a6db59ef577a32e7fcea626b50ff2a6ce5a5a5dba82",
+          "sourceIds": [
+            "LEVELC-BASIS-PHI_LIEM",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "61bd8c086db8f2071546b32c191b6f4f526d5ce4a6e95ae4c5516e789384579f",
+          "sourceIds": [
+            "LEVELC-BASIS-PHI_LIEM",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "b3a62140d68fc95f22fd9811e93dce482e6984da47a4c8401b3f5327bc881dc3",
+          "sourceIds": [
+            "LEVELC-BASIS-PHI_LIEM",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-LEVELC/1#OD-SUP-DERIVED-01"
+        ],
+        "adoptionRecordSha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28"
+      }
+    },
+    {
+      "unitId": "P2:hi_than:phu_the:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "hi_than",
+        "functionPalaceId": "phu_the",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-levelc-pilot-18.1",
+      "editorial": {
+        "paragraphs": [
+          "Các mục mười hai cung cổ điển đã kiểm tra không ghi câu luận trực tiếp hay câu điều kiện độc lập riêng cho sao Hỉ Thần khi đóng tại cung Phu Thê; vì vậy nội dung dưới đây là diễn giải suy dẫn có kiểm soát theo quan niệm truyền thống từ hồ sơ kiến thức chung đã công bố của sao Hỉ Thần sang phạm vi chức năng của cung Phu Thê (quan hệ hôn nhân, duyên phận phối ngẫu và sự hòa thuận hay trắc trở trong đời sống vợ chồng theo quan niệm truyền thống). Theo bảng thuộc tính các sao trong Tử Vi Đẩu Số Toàn Thư thuộc hồ sơ chung đã công bố, Hỉ Thần (sách Việt Nam thường viết là Hỷ Thần, thuộc vòng Bác Sĩ an từ Lộc Tồn) thuộc hành Hỏa và được sách cổ quy thuộc là chủ hỷ khí, tức khí sắc vui mừng; khi tọa thủ tại cung Phu Thê, tính chất này thường gợi mở khuynh hướng tham khảo tương ứng trên phương diện tình cảm phối ngẫu, sự gắn bó hòa hợp hay xung khắc trong quan hệ hôn nhân truyền thống, luôn cần xét thêm chính tinh tọa thủ và các sao hội hợp ở tam phương tứ chính.",
+          "Khi phóng chiếu có kiểm soát thuộc tính chủ hỷ khí sang phạm vi cung chức năng, Hỉ Thần thường gợi mở khuynh hướng hòa vui, ấm áp và dễ đem lại tín hiệu khích lệ đáng mừng trong phương diện của cung; câu bảng nguồn không nêu sự kiện cụ thể nên không tự quy thành đám cưới, sinh con hay thăng chức cố định.",
+          "Cần phân biệt rõ sao Hỉ Thần (Hỷ Thần) thuộc vòng Bác Sĩ an theo Lộc Tồn với sao Thiên Hỷ an theo địa chi năm sinh (đối xung Hồng Loan) và với danh xưng Thiên Hỷ thần của Thiên Hình khi nhập miếu. Do đây là luận giải suy dẫn có kiểm soát từ tính chất chung của sao đơn lẻ sang cung Phu Thê, người đọc cần đối chiếu toàn bộ thế đứng của chính tinh và các sao đồng cung trước khi tham khảo."
+        ],
+        "conditionVi": "Áp dụng khi sao Hỉ Thần thực sự tọa thủ tại cung Phu Thê trên lá số gốc (không tính trường hợp sao chỉ chiếu, hội hoặc giáp cung); các chương mười hai cung đã kiểm tra không có câu luận trực tiếp riêng cho ô này nên đơn vị được kích hoạt theo quy ước suy dẫn có kiểm soát. Hỉ Thần thuộc vòng Bác Sĩ, an tại vị trí thứ tám kể từ Lộc Tồn theo chiều thuận hoặc nghịch tùy âm dương nam nữ trên lá số gốc.",
+        "exclusionVi": "Đơn vị suy dẫn có kiểm soát này không mã hóa điều kiện loại trừ tự động; các yếu tố chưa tách thành quy tắc riêng như độ sáng miếu, vượng, đắc, hãm của chính tinh và phụ tinh, tuần không, triệt lộ cùng các cát tinh hay sát kỵ hội chiếu ở tam phương tứ chính đều cần được cân nhắc tổng thể trên lá số thực tế thay vì tự động loại bỏ lời luận.",
+        "cautionVi": "Đây là luận giải thuộc chế độ suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung Phu Thê khi chưa có câu luận mười hai cung trực tiếp riêng cho ô này. Nét hỷ khí trong bảng thuộc tính chỉ là một yếu tố phụ trợ truyền thống, không thể tách rời việc xét chính tinh tọa thủ và các sao hội chiếu tại cung. Đây là lời luận truyền thống theo sách cổ về cung Phu Thê để tham khảo, không phải lời tiên đoán về hôn nhân hay người phối ngẫu của một cá nhân cụ thể.",
+        "detailVi": "Các chương mười hai cung cổ điển đã kiểm tra không cung cấp mệnh đề trực tiếp độc lập cho sao Hỉ Thần tại cung Phu Thê; nội dung trên được suy dẫn có kiểm soát bằng cách phóng chiếu trung thực các thuộc tính, chiều thuận nghịch và giới hạn từ hồ sơ kiến thức chung đã công bố của sao sang lĩnh vực của cung Phu Thê. Hồ sơ kiến thức chung của Hỉ Thần dựa trực tiếp trên câu bảng thuộc tính trong Tử Vi Đẩu Số Toàn Thư quyển 2 (dòng 107: Hỉ Thần thuộc Hỏa chủ hỷ khí); các chương mười hai cung không có câu luận riêng cho ô này. Cần phân biệt rõ sao Hỉ Thần (Hỷ Thần) thuộc vòng Bác Sĩ an theo Lộc Tồn với sao Thiên Hỷ an theo địa chi năm sinh (đối xung Hồng Loan) và với danh xưng Thiên Hỷ thần của Thiên Hình khi nhập miếu.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp sao Hỉ Thần nằm ngay trong cung Phu Thê; sao ở cung khác chiếu, hội hay giáp về không phải là tọa thủ, và khái niệm một sao chủ quản lĩnh vực nào trong sách cổ không bao giờ đồng nghĩa với việc sao đang tọa thủ tại cung ấy. Khi cung Phu Thê có nhiều sao cùng tọa thủ, các đơn vị luận giải được đối chiếu song song và không cộng trừ điểm số để triệt tiêu tính chất tốt xấu của nhau. Ý nghĩa tổng quát đầy đủ của sao Hỉ Thần có thể xem thêm tại mục Kiến thức chung về sao.",
+        "attributionVi": "Suy dẫn có kiểm soát từ hồ sơ kiến thức chung đã công bố của sao Hỉ Thần (dựa trên Tử Vi Đẩu Số Toàn Thư quyển 2, dòng 107 bảng thuộc tính vòng Bác Sĩ), phóng chiếu theo quy tắc suy dẫn có kiểm soát sang phạm vi cung Phu Thê.",
+        "sourceDisclosureVi": "Diễn giải suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung chức năng khi các mục mười hai cung đã kiểm tra không có câu luận riêng; giữ đủ mọi chiều thuận nghịch của hồ sơ gốc và bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "dcbd39888931c0f7f90c94103d9d1b7cfd347e9248be8b8dc798d59b052818e0",
+          "sourceIds": [
+            "LEVELC-BASIS-HI_THAN",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "14d684de84cec0538c4db4c8bc321cdb22d761f1116bf431d6cb59d996f28110",
+          "sourceIds": [
+            "LEVELC-BASIS-HI_THAN",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "6ab214c0824b23d3fd66543e157cf9b80d091a8b16aa6f9cfc91c9e92d139ac0",
+          "sourceIds": [
+            "LEVELC-BASIS-HI_THAN",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "6850601a1e0ae261abadd19849a19fdf2161fbe32b00a8c2fbb263c32e7a37de",
+          "sourceIds": [
+            "LEVELC-BASIS-HI_THAN",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "d57ac13b8b5519664188b9e830c55ffec351d80161b005ada1204db22879a9ce",
+          "sourceIds": [
+            "LEVELC-BASIS-HI_THAN",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "a80449d8ec70e3d6ff72457561178420ea48286312a3a07ff146c7e8bb346851",
+          "sourceIds": [
+            "LEVELC-BASIS-HI_THAN",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "9ae2be84f99293b57d8a63ac78d6375200d067439f5315c26a3791ee3236f715",
+          "sourceIds": [
+            "LEVELC-BASIS-HI_THAN",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "b3a62140d68fc95f22fd9811e93dce482e6984da47a4c8401b3f5327bc881dc3",
+          "sourceIds": [
+            "LEVELC-BASIS-HI_THAN",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-LEVELC/1#OD-SUP-DERIVED-01"
+        ],
+        "adoptionRecordSha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28"
+      }
+    },
+    {
+      "unitId": "P2:phuc_binh:phu_mau:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "phuc_binh",
+        "functionPalaceId": "phu_mau",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-levelc-pilot-18.1",
+      "editorial": {
+        "paragraphs": [
+          "Các mục mười hai cung cổ điển đã kiểm tra không ghi câu luận trực tiếp hay câu điều kiện độc lập riêng cho sao Phục Binh khi đóng tại cung Phụ Mẫu; vì vậy nội dung dưới đây là diễn giải suy dẫn có kiểm soát theo quan niệm truyền thống từ hồ sơ kiến thức chung đã công bố của sao Phục Binh sang phạm vi chức năng của cung Phụ Mẫu (quan hệ với cha mẹ, bậc sinh thành, nề nếp gia đạo và sự che chở hay cách trở giữa hai thế hệ theo cách luận truyền thống). Theo bảng thuộc tính các sao trong Tử Vi Đẩu Số Toàn Thư thuộc hồ sơ chung đã công bố, Phục Binh (thuộc vòng Bác Sĩ an từ Lộc Tồn) thuộc hành Hỏa và được sách cổ quy thuộc rõ là chủ khẩu thiệt, tức điều tiếng và sự tranh chấp bằng lời nói; khi tọa thủ tại cung Phụ Mẫu, tính chất này thường gợi mở khuynh hướng tham khảo tương ứng trên phương diện duyên phận, hòa khí và sự nâng đỡ hay bất đồng trong quan hệ với bậc sinh thành, luôn cần xét thêm chính tinh tọa thủ và các sao hội hợp ở tam phương tứ chính.",
+          "Khi phóng chiếu có kiểm soát thuộc tính chủ khẩu thiệt sang phạm vi cung chức năng, Phục Binh thường gợi mở khuynh hướng dễ nảy sinh lời qua tiếng lại, hiểu lầm, gièm pha hoặc bất đồng ngôn từ trong lĩnh vực của cung; hồ sơ giữ nguyên sắc thái bất lợi của chữ khẩu thiệt mà không làm dịu, đồng thời không tự suy rộng từ tên Phục Binh sang mưu phản hay tai biến pháp lý cố định ngoài chữ của câu bảng.",
+          "Câu bảng trong Toàn Thư quyển 2 chỉ ghi ngắn gọn Phục Binh thuộc Hỏa chủ khẩu thiệt, không kèm điều kiện độ sáng hay giới tính. Do đây là luận giải suy dẫn có kiểm soát từ tính chất chung của sao đơn lẻ sang cung Phụ Mẫu, người đọc cần đối chiếu toàn bộ thế đứng của chính tinh và các sao đồng cung trước khi tham khảo."
+        ],
+        "conditionVi": "Áp dụng khi sao Phục Binh thực sự tọa thủ tại cung Phụ Mẫu trên lá số gốc (không tính trường hợp sao chỉ chiếu, hội hoặc giáp cung); các chương mười hai cung đã kiểm tra không có câu luận trực tiếp riêng cho ô này nên đơn vị được kích hoạt theo quy ước suy dẫn có kiểm soát. Phục Binh thuộc vòng Bác Sĩ, an tại vị trí thứ mười một kể từ Lộc Tồn theo chiều âm dương nam nữ trên lá số gốc.",
+        "exclusionVi": "Đơn vị suy dẫn có kiểm soát này không mã hóa điều kiện loại trừ tự động; các yếu tố chưa tách thành quy tắc riêng như độ sáng miếu, vượng, đắc, hãm của chính tinh và phụ tinh, tuần không, triệt lộ cùng các cát tinh hay sát kỵ hội chiếu ở tam phương tứ chính đều cần được cân nhắc tổng thể trên lá số thực tế thay vì tự động loại bỏ lời luận.",
+        "cautionVi": "Đây là luận giải thuộc chế độ suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung Phụ Mẫu khi chưa có câu luận mười hai cung trực tiếp riêng cho ô này. Khuynh hướng khẩu thiệt là biểu tượng truyền thống cần đặt trong tổng thể chính tinh tọa thủ và các sao hội hợp ở tam phương tứ chính, không phải kết luận chắc chắn về quan hệ của người có lá số. Đây là biểu tượng truyền thống của sách cổ về cung Phụ Mẫu để tham khảo, không phải lời tiên đoán về cha mẹ hay gia đạo của một người cụ thể.",
+        "detailVi": "Các chương mười hai cung cổ điển đã kiểm tra không cung cấp mệnh đề trực tiếp độc lập cho sao Phục Binh tại cung Phụ Mẫu; nội dung trên được suy dẫn có kiểm soát bằng cách phóng chiếu trung thực các thuộc tính, chiều thuận nghịch và giới hạn từ hồ sơ kiến thức chung đã công bố của sao sang lĩnh vực của cung Phụ Mẫu. Hồ sơ kiến thức chung của Phục Binh dựa trực tiếp trên câu bảng thuộc tính trong Tử Vi Đẩu Số Toàn Thư quyển 2 (dòng 108: Phục Binh thuộc Hỏa chủ khẩu thiệt). Câu bảng trong Toàn Thư quyển 2 chỉ ghi ngắn gọn Phục Binh thuộc Hỏa chủ khẩu thiệt, không kèm điều kiện độ sáng hay giới tính.",
+        "relationNoticeVi": "Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời luận chỉ dành cho trường hợp sao Phục Binh nằm ngay trong cung Phụ Mẫu; sao ở cung khác chiếu, hội hay giáp về không phải là tọa thủ, và khái niệm một sao chủ quản lĩnh vực nào trong sách cổ không bao giờ đồng nghĩa với việc sao đang tọa thủ tại cung ấy. Khi cung Phụ Mẫu có nhiều sao cùng tọa thủ, các đơn vị luận giải được đối chiếu song song và không cộng trừ điểm số để triệt tiêu tính chất tốt xấu của nhau. Ý nghĩa tổng quát đầy đủ của sao Phục Binh có thể xem thêm tại mục Kiến thức chung về sao.",
+        "attributionVi": "Suy dẫn có kiểm soát từ hồ sơ kiến thức chung đã công bố của sao Phục Binh (dựa trên Tử Vi Đẩu Số Toàn Thư quyển 2, dòng 108 bảng thuộc tính vòng Bác Sĩ), phóng chiếu theo quy tắc suy dẫn có kiểm soát sang phạm vi cung Phụ Mẫu.",
+        "sourceDisclosureVi": "Diễn giải suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung chức năng khi các mục mười hai cung đã kiểm tra không có câu luận riêng; giữ đủ mọi chiều thuận nghịch của hồ sơ gốc và bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "4ae634acbbc0757028e4777ad5a367ca2a7738e13213b0d3bc9509a2e3a06095",
+          "sourceIds": [
+            "LEVELC-BASIS-PHUC_BINH",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "a8705908c649dbc24092c1aafc177b6b9f729fb0e0efa8024f4fda213f86962c",
+          "sourceIds": [
+            "LEVELC-BASIS-PHUC_BINH",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "6ab214c0824b23d3fd66543e157cf9b80d091a8b16aa6f9cfc91c9e92d139ac0",
+          "sourceIds": [
+            "LEVELC-BASIS-PHUC_BINH",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "18200e0319b0e58efc967227fe7fa2a32671fb9e8e1762f98263d917fd906f44",
+          "sourceIds": [
+            "LEVELC-BASIS-PHUC_BINH",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "ddde3ea07f86289f3c84e6533bfed7811556233c0b097772abc5a6e4b8ff773b",
+          "sourceIds": [
+            "LEVELC-BASIS-PHUC_BINH",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "4d0d0abae99d9ec0c3d837e57f2ddc76e2aff80905d068bd59430416ee34eddf",
+          "sourceIds": [
+            "LEVELC-BASIS-PHUC_BINH",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-818"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "c52f3a090e6420a807ebfa920f9192e9b890b9457107567bb955e2d2151c9af2",
+          "sourceIds": [
+            "LEVELC-BASIS-PHUC_BINH",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "b3a62140d68fc95f22fd9811e93dce482e6984da47a4c8401b3f5327bc881dc3",
+          "sourceIds": [
+            "LEVELC-BASIS-PHUC_BINH",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-LEVELC/1#OD-SUP-DERIVED-01"
+        ],
+        "adoptionRecordSha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28"
+      }
+    },
+    {
+      "unitId": "P2:giai_than:phuc_duc:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "giai_than",
+        "functionPalaceId": "phuc_duc",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-levelc-pilot-18.1",
+      "editorial": {
+        "paragraphs": [
+          "Các mục mười hai cung cổ điển đã kiểm tra không ghi câu luận trực tiếp hay câu điều kiện độc lập riêng cho sao Giải Thần khi đóng tại cung Phúc Đức; vì vậy nội dung dưới đây là diễn giải suy dẫn có kiểm soát theo quan niệm truyền thống từ hồ sơ kiến thức chung đã công bố của sao Giải Thần sang phạm vi chức năng của cung Phúc Đức (đời sống tinh thần, sự an tĩnh hay bận lòng của nội tâm và nền tảng phúc ấm truyền thống của gia tộc). Theo hồ sơ kiến thức chung đã công bố dựa trên Tử Vi Đẩu Số Tân Biên, Giải Thần thuộc hành Mộc trong mục chung Thiên Giải – Địa Giải – Giải Thần, gắn với lời luận chung thuận lợi về đức độ, khoan hòa, nhân hậu, từ thiện, cứu khốn phò nguy, giải trừ tai ách và gia tăng phúc thọ theo truyền thống; khi tọa thủ tại cung Phúc Đức, tính chất này thường gợi mở khuynh hướng tham khảo tương ứng trên phương diện phúc phận truyền thống, tâm thế tinh thần và mức độ thanh nhàn hay lo toan, luôn cần xét thêm chính tinh tọa thủ và các sao hội hợp ở tam phương tứ chính.",
+          "Khi phóng chiếu có kiểm soát phần lời chung của nhóm sao Giải sang phạm vi cung chức năng này (ngoài hai cung Điền Trạch và Tài Bạch vốn đã có câu luận bất lợi riêng được công bố độc lập), Giải Thần thường gợi mở khuynh hướng ôn hòa, thiện tâm và hóa giải bớt trắc trở nhỏ; đồng thời hồ sơ giữ nguyên giới hạn rằng các lời cát thuộc mục chung của ba sao chưa được sách gốc tách riêng từng sao.",
+          "Câu bất lợi duy nhất gọi đích danh Giải Thần trong nguồn (không đạt mức giàu lớn, của cải hay hao hụt) chỉ giới hạn chặt ở trường hợp tọa thủ Điền Trạch hoặc Tài Bạch nên không mở rộng sang cung chức năng này; Giải Thần ở đây là sao an theo năm sinh (đồng cung Phượng Các), không đồng nhất với Giải Thần theo tháng. Do đây là luận giải suy dẫn có kiểm soát từ tính chất chung của sao đơn lẻ sang cung Phúc Đức, người đọc cần đối chiếu toàn bộ thế đứng của chính tinh và các sao đồng cung trước khi tham khảo."
+        ],
+        "conditionVi": "Áp dụng khi sao Giải Thần thực sự tọa thủ tại cung Phúc Đức trên lá số gốc (không tính trường hợp sao chỉ chiếu, hội hoặc giáp cung); các chương mười hai cung đã kiểm tra không có câu luận trực tiếp riêng cho ô này nên đơn vị được kích hoạt theo quy ước suy dẫn có kiểm soát. Giải Thần ở đây được an trên lá số gốc theo địa chi năm sinh (khởi Tuất đếm nghịch đến chi năm sinh, luôn đồng cung Phượng Các).",
+        "exclusionVi": "Đơn vị suy dẫn có kiểm soát này không mã hóa điều kiện loại trừ tự động; các yếu tố chưa tách thành quy tắc riêng như độ sáng miếu, vượng, đắc, hãm của chính tinh và phụ tinh, tuần không, triệt lộ cùng các cát tinh hay sát kỵ hội chiếu ở tam phương tứ chính đều cần được cân nhắc tổng thể trên lá số thực tế thay vì tự động loại bỏ lời luận.",
+        "cautionVi": "Đây là luận giải thuộc chế độ suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung Phúc Đức khi chưa có câu luận mười hai cung trực tiếp riêng cho ô này. Các ý nghĩa giải trừ bệnh tật, tai họa và gia tăng phúc thọ thuộc lời chung của mục ba sao trong sách cổ để tham khảo, không phải lời bảo đảm cá nhân hay chẩn đoán y khoa. Đây là lời luận truyền thống theo sách cổ về cung Phúc Đức để tham khảo, không phải lời tiên đoán về phúc họa hay tuổi thọ của một người cụ thể.",
+        "detailVi": "Các chương mười hai cung cổ điển đã kiểm tra không cung cấp mệnh đề trực tiếp độc lập cho sao Giải Thần tại cung Phúc Đức; nội dung trên được suy dẫn có kiểm soát bằng cách phóng chiếu trung thực các thuộc tính, chiều thuận nghịch và giới hạn từ hồ sơ kiến thức chung đã công bố của sao sang lĩnh vực của cung Phúc Đức. Tử Vi Đẩu Số Toàn Thư quyển 2 (dòng 153–155) chỉ nêu khẩu quyết an Thiên Đức – Nguyệt Đức – Giải Thần mà không có câu luận nghĩa cho cung này; nghĩa chung được rút từ hồ sơ đã công bố dựa trên Tử Vi Đẩu Số Tân Biên. Câu bất lợi duy nhất gọi đích danh Giải Thần trong nguồn (không đạt mức giàu lớn, của cải hay hao hụt) chỉ giới hạn chặt ở trường hợp tọa thủ Điền Trạch hoặc Tài Bạch nên không mở rộng sang cung chức năng này; Giải Thần ở đây là sao an theo năm sinh (đồng cung Phượng Các), không đồng nhất với Giải Thần theo tháng.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp sao Giải Thần nằm ngay trong cung Phúc Đức; sao ở cung khác chiếu, hội hay giáp về không phải là tọa thủ, và khái niệm một sao chủ quản lĩnh vực nào trong sách cổ không bao giờ đồng nghĩa với việc sao đang tọa thủ tại cung ấy. Khi cung Phúc Đức có nhiều sao cùng tọa thủ, các đơn vị luận giải được đối chiếu song song và không cộng trừ điểm số để triệt tiêu tính chất tốt xấu của nhau. Ý nghĩa tổng quát đầy đủ của sao Giải Thần có thể xem thêm tại mục Kiến thức chung về sao.",
+        "attributionVi": "Suy dẫn có kiểm soát từ hồ sơ kiến thức chung đã công bố của sao Giải Thần (dựa trên Tử Vi Đẩu Số Toàn Thư quyển 2 khẩu quyết an sao và Tử Vi Đẩu Số Tân Biên mục Thiên Giải – Địa Giải – Giải Thần), phóng chiếu theo quy tắc suy dẫn có kiểm soát sang phạm vi cung Phúc Đức.",
+        "sourceDisclosureVi": "Diễn giải suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung chức năng khi các mục mười hai cung đã kiểm tra không có câu luận riêng; giữ đủ mọi chiều thuận nghịch của hồ sơ gốc và bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "e6191edcba352410707736874773e2878ce2d5cb6ebed1f8c3142cb0fce9e77e",
+          "sourceIds": [
+            "LEVELC-BASIS-GIAI_THAN",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "81c5b97c8bab177d6f8e33ec4bfea4674e0267465023c6d52c891493f139a066",
+          "sourceIds": [
+            "LEVELC-BASIS-GIAI_THAN",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "6ab214c0824b23d3fd66543e157cf9b80d091a8b16aa6f9cfc91c9e92d139ac0",
+          "sourceIds": [
+            "LEVELC-BASIS-GIAI_THAN",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "b7c0a41ba7cd0358edef608e1805bb7fe5319ff7617ab4df75e3578f22707355",
+          "sourceIds": [
+            "LEVELC-BASIS-GIAI_THAN",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "300fb062fe12bcfe5f86e6d134f44d4e75685a95dbf434eb4ecaa58700fca60a",
+          "sourceIds": [
+            "LEVELC-BASIS-GIAI_THAN",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "b4d99463768acacb5969d85c68aceb7eef23eb993094bc433448731456097757",
+          "sourceIds": [
+            "LEVELC-BASIS-GIAI_THAN",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "19639e54b0551e96047529072116593bbdf37c9ca078a31ec706e17a9bf4866c",
+          "sourceIds": [
+            "LEVELC-BASIS-GIAI_THAN",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "b3a62140d68fc95f22fd9811e93dce482e6984da47a4c8401b3f5327bc881dc3",
+          "sourceIds": [
+            "LEVELC-BASIS-GIAI_THAN",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-LEVELC/1#OD-SUP-DERIVED-01"
+        ],
+        "adoptionRecordSha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28"
+      }
+    },
+    {
+      "unitId": "P2:phuong_cac:thien_di:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "phuong_cac",
+        "functionPalaceId": "thien_di",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-levelc-pilot-18.1",
+      "editorial": {
+        "paragraphs": [
+          "Các mục mười hai cung cổ điển đã kiểm tra không ghi câu luận trực tiếp hay câu điều kiện độc lập riêng cho sao Phượng Các khi đóng tại cung Thiên Di; vì vậy nội dung dưới đây là diễn giải suy dẫn có kiểm soát theo quan niệm truyền thống từ hồ sơ kiến thức chung đã công bố của sao Phượng Các sang phạm vi chức năng của cung Thiên Di (việc xuất hành, đi xa, giao thiệp bên ngoài và hoàn cảnh ứng xử ngoài xã hội theo quan niệm truyền thống). Theo bài quyết an Long Trì – Phượng Các trong Tử Vi Đẩu Số Toàn Thư quyển 2 và bản chép Toàn Tập quyển ba thuộc hồ sơ chung đã công bố, nửa câu thơ dành riêng cho Phượng Các gọi sao này là cát thần, tức sao mang ý nghĩa tốt lành theo truyền thống; khi tọa thủ tại cung Thiên Di, tính chất này thường gợi mở khuynh hướng tham khảo tương ứng trên phương diện đi lại bên ngoài, giao tiếp xã hội và sự thuận nghịch khi ra khỏi nơi ở quen thuộc, luôn cần xét thêm chính tinh tọa thủ và các sao hội hợp ở tam phương tứ chính.",
+          "Khi phóng chiếu có kiểm soát danh xưng cát thần từ khẩu quyết an sao sang phạm vi cung chức năng, Phượng Các thường gợi mở khuynh hướng thanh nhã, cát tường và thuận lợi hỗ trợ cho phương diện của cung; đồng thời hồ sơ giữ đúng giới hạn của câu thơ an sao, không tự suy rộng sang kết quả thi cử, cưới hỏi, sinh nở hay nhà đất khi chưa có câu nguồn riêng công bố cho ô này.",
+          "Hồ sơ chung chỉ trình bày đúng câu gọi riêng Phượng Các là cát thần trong bài an sao theo địa chi năm sinh, chưa gộp các lời bàn chung về cặp Long Trì – Phượng Các từ tài liệu khác và không đặt điều kiện phải đồng cung Long Trì. Do đây là luận giải suy dẫn có kiểm soát từ tính chất chung của sao đơn lẻ sang cung Thiên Di, người đọc cần đối chiếu toàn bộ thế đứng của chính tinh và các sao đồng cung trước khi tham khảo."
+        ],
+        "conditionVi": "Áp dụng khi sao Phượng Các thực sự tọa thủ tại cung Thiên Di trên lá số gốc (không tính trường hợp sao chỉ chiếu, hội hoặc giáp cung); các chương mười hai cung đã kiểm tra không có câu luận trực tiếp riêng cho ô này nên đơn vị được kích hoạt theo quy ước suy dẫn có kiểm soát. Phượng Các được an trên lá số gốc khởi từ cung Tuất tính năm Tý đếm nghịch đến địa chi năm sinh (luôn đồng cung với sao Giải Thần theo năm).",
+        "exclusionVi": "Đơn vị suy dẫn có kiểm soát này không mã hóa điều kiện loại trừ tự động; các yếu tố chưa tách thành quy tắc riêng như độ sáng miếu, vượng, đắc, hãm của chính tinh và phụ tinh, tuần không, triệt lộ cùng các cát tinh hay sát kỵ hội chiếu ở tam phương tứ chính đều cần được cân nhắc tổng thể trên lá số thực tế thay vì tự động loại bỏ lời luận.",
+        "cautionVi": "Đây là luận giải thuộc chế độ suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung Thiên Di khi chưa có câu luận mười hai cung trực tiếp riêng cho ô này. Tên gọi cát thần trong khẩu quyết an sao chỉ phản ánh sắc thái tốt lành truyền thống, cần đọc kèm chính tinh tọa thủ và không phải lời bảo đảm may mắn cá nhân. Đây là lời luận truyền thống theo sách cổ về cung Thiên Di để tham khảo, không phải lời tiên đoán về việc xuất hành hay giao tế của một người cụ thể.",
+        "detailVi": "Các chương mười hai cung cổ điển đã kiểm tra không cung cấp mệnh đề trực tiếp độc lập cho sao Phượng Các tại cung Thiên Di; nội dung trên được suy dẫn có kiểm soát bằng cách phóng chiếu trung thực các thuộc tính, chiều thuận nghịch và giới hạn từ hồ sơ kiến thức chung đã công bố của sao sang lĩnh vực của cung Thiên Di. Tử Vi Đẩu Số Toàn Thư quyển 2 (dòng 120) và bản chép Toàn Tập quyển ba chỉ ghi khẩu quyết an Long Trì – Phượng Các gọi sao là cát thần mà không có câu luận mười hai cung riêng cho ô này. Hồ sơ chung chỉ trình bày đúng câu gọi riêng Phượng Các là cát thần trong bài an sao theo địa chi năm sinh, chưa gộp các lời bàn chung về cặp Long Trì – Phượng Các từ tài liệu khác và không đặt điều kiện phải đồng cung Long Trì.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp sao Phượng Các nằm ngay trong cung Thiên Di; sao ở cung khác chiếu, hội hay giáp về không phải là tọa thủ, và khái niệm một sao chủ quản lĩnh vực nào trong sách cổ không bao giờ đồng nghĩa với việc sao đang tọa thủ tại cung ấy. Khi cung Thiên Di có nhiều sao cùng tọa thủ, các đơn vị luận giải được đối chiếu song song và không cộng trừ điểm số để triệt tiêu tính chất tốt xấu của nhau. Ý nghĩa tổng quát đầy đủ của sao Phượng Các có thể xem thêm tại mục Kiến thức chung về sao.",
+        "attributionVi": "Suy dẫn có kiểm soát từ hồ sơ kiến thức chung đã công bố của sao Phượng Các (dựa trên khẩu quyết an sao trong Tử Vi Đẩu Số Toàn Thư quyển 2 dòng 120 và bản chép Toàn Tập quyển 3), phóng chiếu theo quy tắc suy dẫn có kiểm soát sang phạm vi cung Thiên Di.",
+        "sourceDisclosureVi": "Diễn giải suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung chức năng khi các mục mười hai cung đã kiểm tra không có câu luận riêng; giữ đủ mọi chiều thuận nghịch của hồ sơ gốc và bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "89a92dffc49a90dab88c633daf6b637fd37020a3e42fa6ea6b954c0de3b9e014",
+          "sourceIds": [
+            "LEVELC-BASIS-PHUONG_CAC",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "b5e8525f90552ba42ce930c6477cae2f49dd6e5f20b261c7f50bc5b98204656e",
+          "sourceIds": [
+            "LEVELC-BASIS-PHUONG_CAC",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "6ab214c0824b23d3fd66543e157cf9b80d091a8b16aa6f9cfc91c9e92d139ac0",
+          "sourceIds": [
+            "LEVELC-BASIS-PHUONG_CAC",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "6e478f5d48560ad5c7bfd958c98508bfc7ddd8006396614f4c6bfe1243d776ad",
+          "sourceIds": [
+            "LEVELC-BASIS-PHUONG_CAC",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "70b5b5af496ed01ac156b54ed6b5e6952429570ef2d796ea8ff12e19891a3fe6",
+          "sourceIds": [
+            "LEVELC-BASIS-PHUONG_CAC",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "11c9eb0b8c2d0fe69fca5adfcbc3c6ce831ee3f31fe5b1d307f7f9ee4b268a90",
+          "sourceIds": [
+            "LEVELC-BASIS-PHUONG_CAC",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "7fc8ebb0861eb8c8200b59e97604fe140f0a6cf31543df1a1f699c48b11dd84b",
+          "sourceIds": [
+            "LEVELC-BASIS-PHUONG_CAC",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "b3a62140d68fc95f22fd9811e93dce482e6984da47a4c8401b3f5327bc881dc3",
+          "sourceIds": [
+            "LEVELC-BASIS-PHUONG_CAC",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-LEVELC/1#OD-SUP-DERIVED-01"
+        ],
+        "adoptionRecordSha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28"
+      }
+    },
+    {
+      "unitId": "P2:long_tri:thien_di:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "long_tri",
+        "functionPalaceId": "thien_di",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-levelc-pilot-18.1",
+      "editorial": {
+        "paragraphs": [
+          "Các mục mười hai cung cổ điển đã kiểm tra không ghi câu luận trực tiếp hay câu điều kiện độc lập riêng cho sao Long Trì khi đóng tại cung Thiên Di; vì vậy nội dung dưới đây là diễn giải suy dẫn có kiểm soát theo quan niệm truyền thống từ hồ sơ kiến thức chung đã công bố của sao Long Trì sang phạm vi chức năng của cung Thiên Di (việc xuất hành, đi xa, giao thiệp bên ngoài và hoàn cảnh ứng xử ngoài xã hội theo quan niệm truyền thống). Theo bài quyết an Long Trì – Phượng Các trong Tử Vi Đẩu Số Toàn Thư quyển 2 và bản chép Toàn Tập quyển ba thuộc hồ sơ chung đã công bố, nửa đầu câu thơ dành riêng cho Long Trì gọi vị trí sao này là phúc nguyên, tức gốc phúc mang sắc thái phúc lành truyền thống; khi tọa thủ tại cung Thiên Di, tính chất này thường gợi mở khuynh hướng tham khảo tương ứng trên phương diện đi lại bên ngoài, giao tiếp xã hội và sự thuận nghịch khi ra khỏi nơi ở quen thuộc, luôn cần xét thêm chính tinh tọa thủ và các sao hội hợp ở tam phương tứ chính.",
+          "Khi phóng chiếu có kiểm soát ý nghĩa phúc nguyên từ khẩu quyết an sao sang phạm vi cung chức năng, Long Trì thường gợi mở khuynh hướng bồi đắp nền tảng phúc ấm và sự thuận lành hỗ trợ cho lĩnh vực của cung; hồ sơ giữ nghiêm ranh giới câu nguồn, không tự suy thêm tài lộc, khoa bảng, nhà đất hay hôn nhân ngoài phạm vi chữ phúc nguyên đã công bố.",
+          "Hồ sơ chung chỉ giữ câu riêng về Long Trì trong khẩu quyết an sao theo địa chi năm sinh trên lá số gốc, không tách gộp các lời bàn chung về cặp Long Trì – Phượng Các và không áp cho sao lưu niên. Do đây là luận giải suy dẫn có kiểm soát từ tính chất chung của sao đơn lẻ sang cung Thiên Di, người đọc cần đối chiếu toàn bộ thế đứng của chính tinh và các sao đồng cung trước khi tham khảo."
+        ],
+        "conditionVi": "Áp dụng khi sao Long Trì thực sự tọa thủ tại cung Thiên Di trên lá số gốc (không tính trường hợp sao chỉ chiếu, hội hoặc giáp cung); các chương mười hai cung đã kiểm tra không có câu luận trực tiếp riêng cho ô này nên đơn vị được kích hoạt theo quy ước suy dẫn có kiểm soát. Long Trì được an trên lá số gốc khởi từ cung Thìn tính năm Tý đếm thuận đến địa chi năm sinh.",
+        "exclusionVi": "Đơn vị suy dẫn có kiểm soát này không mã hóa điều kiện loại trừ tự động; các yếu tố chưa tách thành quy tắc riêng như độ sáng miếu, vượng, đắc, hãm của chính tinh và phụ tinh, tuần không, triệt lộ cùng các cát tinh hay sát kỵ hội chiếu ở tam phương tứ chính đều cần được cân nhắc tổng thể trên lá số thực tế thay vì tự động loại bỏ lời luận.",
+        "cautionVi": "Đây là luận giải thuộc chế độ suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung Thiên Di khi chưa có câu luận mười hai cung trực tiếp riêng cho ô này. Biểu tượng phúc nguyên trong khẩu quyết an sao chỉ mang ý nghĩa tham khảo truyền thống bên cạnh chính tinh tọa thủ, không đồng nghĩa mọi hoàn cảnh của cung đều chỉ có điều thuận. Đây là lời luận truyền thống theo sách cổ về cung Thiên Di để tham khảo, không phải lời tiên đoán về việc xuất hành hay giao tế của một người cụ thể.",
+        "detailVi": "Các chương mười hai cung cổ điển đã kiểm tra không cung cấp mệnh đề trực tiếp độc lập cho sao Long Trì tại cung Thiên Di; nội dung trên được suy dẫn có kiểm soát bằng cách phóng chiếu trung thực các thuộc tính, chiều thuận nghịch và giới hạn từ hồ sơ kiến thức chung đã công bố của sao sang lĩnh vực của cung Thiên Di. Tử Vi Đẩu Số Toàn Thư quyển 2 (dòng 120) và bản chép Toàn Tập quyển ba chỉ ghi khẩu quyết an Long Trì – Phượng Các gọi vị trí sao là phúc nguyên mà không có câu luận mười hai cung riêng cho ô này. Hồ sơ chung chỉ giữ câu riêng về Long Trì trong khẩu quyết an sao theo địa chi năm sinh trên lá số gốc, không tách gộp các lời bàn chung về cặp Long Trì – Phượng Các và không áp cho sao lưu niên.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp sao Long Trì nằm ngay trong cung Thiên Di; sao ở cung khác chiếu, hội hay giáp về không phải là tọa thủ, và khái niệm một sao chủ quản lĩnh vực nào trong sách cổ không bao giờ đồng nghĩa với việc sao đang tọa thủ tại cung ấy. Khi cung Thiên Di có nhiều sao cùng tọa thủ, các đơn vị luận giải được đối chiếu song song và không cộng trừ điểm số để triệt tiêu tính chất tốt xấu của nhau. Ý nghĩa tổng quát đầy đủ của sao Long Trì có thể xem thêm tại mục Kiến thức chung về sao.",
+        "attributionVi": "Suy dẫn có kiểm soát từ hồ sơ kiến thức chung đã công bố của sao Long Trì (dựa trên khẩu quyết an sao trong Tử Vi Đẩu Số Toàn Thư quyển 2 dòng 120 và bản chép Toàn Tập quyển 3), phóng chiếu theo quy tắc suy dẫn có kiểm soát sang phạm vi cung Thiên Di.",
+        "sourceDisclosureVi": "Diễn giải suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung chức năng khi các mục mười hai cung đã kiểm tra không có câu luận riêng; giữ đủ mọi chiều thuận nghịch của hồ sơ gốc và bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "59938ba24a65afd2e76b6f046dcd65defffed1e486421e2e7d0ba27af86c2542",
+          "sourceIds": [
+            "LEVELC-BASIS-LONG_TRI",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "2ff6110791ef132a87b1b00c889f066fc8f7f5ce021e0c5ec8310513bf58f22f",
+          "sourceIds": [
+            "LEVELC-BASIS-LONG_TRI",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "6ab214c0824b23d3fd66543e157cf9b80d091a8b16aa6f9cfc91c9e92d139ac0",
+          "sourceIds": [
+            "LEVELC-BASIS-LONG_TRI",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "46e406251ea1da8e39347e37016d9c7101e8302c34ed158de3675dd535a0b0f4",
+          "sourceIds": [
+            "LEVELC-BASIS-LONG_TRI",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "a9454bf7400156d6928195fff836a3f9a1a008af0d2be28dbee5b0c90014edfd",
+          "sourceIds": [
+            "LEVELC-BASIS-LONG_TRI",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "a3d6cba02417aa0d076c6a30386b83ce0c2646543f1aeed3cf1e04592baea118",
+          "sourceIds": [
+            "LEVELC-BASIS-LONG_TRI",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "564d66cfc7a951bc0dabe35670969d41781e21a81891891d91a0e213ea811f74",
+          "sourceIds": [
+            "LEVELC-BASIS-LONG_TRI",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "b3a62140d68fc95f22fd9811e93dce482e6984da47a4c8401b3f5327bc881dc3",
+          "sourceIds": [
+            "LEVELC-BASIS-LONG_TRI",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-LEVELC/1#OD-SUP-DERIVED-01"
+        ],
+        "adoptionRecordSha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28"
+      }
+    },
+    {
+      "unitId": "P2:an_quang:thien_di:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "an_quang",
+        "functionPalaceId": "thien_di",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-levelc-pilot-18.1",
+      "editorial": {
+        "paragraphs": [
+          "Các mục mười hai cung cổ điển đã kiểm tra không ghi câu luận trực tiếp hay câu điều kiện độc lập riêng cho sao Ân Quang khi đóng tại cung Thiên Di; vì vậy nội dung dưới đây là diễn giải suy dẫn có kiểm soát theo quan niệm truyền thống từ hồ sơ kiến thức chung đã công bố của sao Ân Quang sang phạm vi chức năng của cung Thiên Di (việc xuất hành, đi xa, giao thiệp bên ngoài và hoàn cảnh ứng xử ngoài xã hội theo quan niệm truyền thống). Theo mục chung Ân Quang – Thiên Quý trong Tử Vi Đẩu Số Tân Biên thuộc hồ sơ chung đã công bố, Ân Quang thuộc hành Mộc, mang sắc thái thuận lợi về sự thông minh, vui vẻ, ôn hòa, trọng ân nghĩa, nhân hậu, từ thiện, cứu khốn phò nguy, đem lại may mắn và giải trừ tai họa theo truyền thống; khi tọa thủ tại cung Thiên Di, tính chất này thường gợi mở khuynh hướng tham khảo tương ứng trên phương diện đi lại bên ngoài, giao tiếp xã hội và sự thuận nghịch khi ra khỏi nơi ở quen thuộc, luôn cần xét thêm chính tinh tọa thủ và các sao hội hợp ở tam phương tứ chính.",
+          "Khi phóng chiếu có kiểm soát sang phạm vi cung chức năng, các nét trọng ân nghĩa, khoan hòa và cứu giải truyền thống của Ân Quang thường gợi mở khuynh hướng thiện cảm, sự nâng đỡ tương trợ và giảm nhẹ va vấp trong lĩnh vực của cung; sách nguồn còn nêu hai vế điều kiện là chế bớt tính hoa nguyệt khi gặp Đào Hoa, Hồng Loan và gặp sát tinh thì vô hại.",
+          "Mục sách nguồn luận chung cả cặp Ân Quang – Thiên Quý không tách câu riêng từng sao, và phạm vi hội hợp Đào, Hồng hay danh sách sát tinh trong hai câu phụ không được nguồn quy định chi tiết nên chỉ giữ ở mức tham khảo. Do đây là luận giải suy dẫn có kiểm soát từ tính chất chung của sao đơn lẻ sang cung Thiên Di, người đọc cần đối chiếu toàn bộ thế đứng của chính tinh và các sao đồng cung trước khi tham khảo."
+        ],
+        "conditionVi": "Áp dụng khi sao Ân Quang thực sự tọa thủ tại cung Thiên Di trên lá số gốc (không tính trường hợp sao chỉ chiếu, hội hoặc giáp cung); các chương mười hai cung đã kiểm tra không có câu luận trực tiếp riêng cho ô này nên đơn vị được kích hoạt theo quy ước suy dẫn có kiểm soát. Ân Quang được an trên lá số gốc từ vị trí sao Văn Xương đếm thuận theo ngày sinh âm lịch rồi lùi lại một cung.",
+        "exclusionVi": "Đơn vị suy dẫn có kiểm soát này không mã hóa điều kiện loại trừ tự động; các yếu tố chưa tách thành quy tắc riêng như độ sáng miếu, vượng, đắc, hãm của chính tinh và phụ tinh, tuần không, triệt lộ cùng các cát tinh hay sát kỵ hội chiếu ở tam phương tứ chính đều cần được cân nhắc tổng thể trên lá số thực tế thay vì tự động loại bỏ lời luận.",
+        "cautionVi": "Đây là luận giải thuộc chế độ suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung Thiên Di khi chưa có câu luận mười hai cung trực tiếp riêng cho ô này. Các lời truyền thống về cứu khốn phò nguy và giải trừ bệnh tật, tai họa mang tính biểu tượng tham khảo cùng chính tinh, tuyệt đối không phải lời bảo đảm an toàn hay sức khỏe cho cá nhân. Đây là lời luận truyền thống theo sách cổ về cung Thiên Di để tham khảo, không phải lời tiên đoán về việc xuất hành hay giao tế của một người cụ thể.",
+        "detailVi": "Các chương mười hai cung cổ điển đã kiểm tra không cung cấp mệnh đề trực tiếp độc lập cho sao Ân Quang tại cung Thiên Di; nội dung trên được suy dẫn có kiểm soát bằng cách phóng chiếu trung thực các thuộc tính, chiều thuận nghịch và giới hạn từ hồ sơ kiến thức chung đã công bố của sao sang lĩnh vực của cung Thiên Di. Tử Vi Đẩu Số Toàn Thư quyển 2 chỉ nêu khẩu quyết an Ân Quang – Thiên Quý mà không có câu luận mười hai cung riêng cho ô này; nghĩa chung được rút từ mục Ân Quang – Thiên Quý của Tử Vi Đẩu Số Tân Biên. Mục sách nguồn luận chung cả cặp Ân Quang – Thiên Quý không tách câu riêng từng sao, và phạm vi hội hợp Đào, Hồng hay danh sách sát tinh trong hai câu phụ không được nguồn quy định chi tiết nên chỉ giữ ở mức tham khảo.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp sao Ân Quang nằm ngay trong cung Thiên Di; sao ở cung khác chiếu, hội hay giáp về không phải là tọa thủ, và khái niệm một sao chủ quản lĩnh vực nào trong sách cổ không bao giờ đồng nghĩa với việc sao đang tọa thủ tại cung ấy. Khi cung Thiên Di có nhiều sao cùng tọa thủ, các đơn vị luận giải được đối chiếu song song và không cộng trừ điểm số để triệt tiêu tính chất tốt xấu của nhau. Ý nghĩa tổng quát đầy đủ của sao Ân Quang có thể xem thêm tại mục Kiến thức chung về sao.",
+        "attributionVi": "Suy dẫn có kiểm soát từ hồ sơ kiến thức chung đã công bố của sao Ân Quang (dựa trên Tử Vi Đẩu Số Toàn Thư quyển 2 khẩu quyết an sao và Tử Vi Đẩu Số Tân Biên mục Ân Quang – Thiên Quý), phóng chiếu theo quy tắc suy dẫn có kiểm soát sang phạm vi cung Thiên Di.",
+        "sourceDisclosureVi": "Diễn giải suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung chức năng khi các mục mười hai cung đã kiểm tra không có câu luận riêng; giữ đủ mọi chiều thuận nghịch của hồ sơ gốc và bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "14144aa268d02a78c134c370eb06c809773f081781f01bc83bf833e35b07bcaf",
+          "sourceIds": [
+            "LEVELC-BASIS-AN_QUANG",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "5e0e8e3fd32dfff5b88e5fbd5a39faa51f01b167f429a5a885629f1156a382af",
+          "sourceIds": [
+            "LEVELC-BASIS-AN_QUANG",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "6ab214c0824b23d3fd66543e157cf9b80d091a8b16aa6f9cfc91c9e92d139ac0",
+          "sourceIds": [
+            "LEVELC-BASIS-AN_QUANG",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "bdd6688e03bf8e29a99469bc94f6fe5af9bb70141ad8264e8f7f3d5a28d98dd9",
+          "sourceIds": [
+            "LEVELC-BASIS-AN_QUANG",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "d3e8c3948283f324592d3e7c4ee554bd67ec68c56a650a1c8acb0bdea3b68aa9",
+          "sourceIds": [
+            "LEVELC-BASIS-AN_QUANG",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "2e38de817d4ec35353e1e686e1c45bf0f350f807d61faa17938d4b4f5ca25a72",
+          "sourceIds": [
+            "LEVELC-BASIS-AN_QUANG",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "830c274c321de1f81581038051ae388ba1184a9867ecea34f769679d8b62c734",
+          "sourceIds": [
+            "LEVELC-BASIS-AN_QUANG",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "b3a62140d68fc95f22fd9811e93dce482e6984da47a4c8401b3f5327bc881dc3",
+          "sourceIds": [
+            "LEVELC-BASIS-AN_QUANG",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-LEVELC/1#OD-SUP-DERIVED-01"
+        ],
+        "adoptionRecordSha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28"
+      }
+    },
+    {
+      "unitId": "P2:phong_cao:quan_loc:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "phong_cao",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-levelc-pilot-18.1",
+      "editorial": {
+        "paragraphs": [
+          "Các mục mười hai cung cổ điển đã kiểm tra không ghi câu luận trực tiếp hay câu điều kiện độc lập riêng cho sao Phong Cáo khi đóng tại cung Quan Lộc; vì vậy nội dung dưới đây là diễn giải suy dẫn có kiểm soát theo quan niệm truyền thống từ hồ sơ kiến thức chung đã công bố của sao Phong Cáo sang phạm vi chức năng của cung Quan Lộc (đường công danh, học vấn thi cử, chức phận và phương thức hành xử trong công việc theo cách gọi truyền thống). Theo mục chung Thai Phụ – Phong Cáo trong Tử Vi Đẩu Số Tân Biên thuộc hồ sơ chung đã công bố, Phong Cáo thuộc hành Thổ đới Thủy, mang hai mặt song hành: mặt thuận lợi cho việc thi cử, cầu công danh và chủ về bằng sắc, đi liền với mặt bất lợi là tính tự đắc, khoe khoang, hiếu danh, ưa hình thức bề ngoài; khi tọa thủ tại cung Quan Lộc, tính chất này thường gợi mở khuynh hướng tham khảo tương ứng trên phương diện học vấn, danh vị, chức trách và sự thuận lợi hay trắc trở trong công việc, luôn cần xét thêm chính tinh tọa thủ và các sao hội hợp ở tam phương tứ chính.",
+          "Khi phóng chiếu có kiểm soát sang phạm vi cung chức năng, chiều thuận của Phong Cáo gợi mở sự ghi nhận danh hiệu, sắc phong truyền thống và thuận lợi khoa cử; chiều bất lợi về sự tự mãn, khoe mẽ, chuộng hào nhoáng bề ngoài vẫn được bảo lưu đầy đủ để giữ trọn tính hai mặt của hồ sơ gốc.",
+          "Mục sách nguồn luận chung Thai Phụ và Phong Cáo không tách câu riêng từng sao, và theo hình học an sao theo giờ sinh hai sao này cách nhau tám cung nên không bao giờ đồng cung trên lá số gốc. Do đây là luận giải suy dẫn có kiểm soát từ tính chất chung của sao đơn lẻ sang cung Quan Lộc, người đọc cần đối chiếu toàn bộ thế đứng của chính tinh và các sao đồng cung trước khi tham khảo."
+        ],
+        "conditionVi": "Áp dụng khi sao Phong Cáo thực sự tọa thủ tại cung Quan Lộc trên lá số gốc (không tính trường hợp sao chỉ chiếu, hội hoặc giáp cung); các chương mười hai cung đã kiểm tra không có câu luận trực tiếp riêng cho ô này nên đơn vị được kích hoạt theo quy ước suy dẫn có kiểm soát. Phong Cáo được an trên lá số gốc theo giờ sinh (khởi Dần đếm thuận đến giờ sinh).",
+        "exclusionVi": "Đơn vị suy dẫn có kiểm soát này không mã hóa điều kiện loại trừ tự động; các yếu tố chưa tách thành quy tắc riêng như độ sáng miếu, vượng, đắc, hãm của chính tinh và phụ tinh, tuần không, triệt lộ cùng các cát tinh hay sát kỵ hội chiếu ở tam phương tứ chính đều cần được cân nhắc tổng thể trên lá số thực tế thay vì tự động loại bỏ lời luận.",
+        "cautionVi": "Đây là luận giải thuộc chế độ suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung Quan Lộc khi chưa có câu luận mười hai cung trực tiếp riêng cho ô này. Cần đọc cân bằng cả ý nghĩa bằng sắc công danh lẫn lời nhắc về tính tự đắc, ưa hình thức bề ngoài bên cạnh chính tinh tọa thủ tại bản cung. Đây là lời luận truyền thống theo sách cổ về cung Quan Lộc để tham khảo, không phải lời bảo đảm hay tiên đoán về chức vụ, nghề nghiệp của một người cụ thể.",
+        "detailVi": "Các chương mười hai cung cổ điển đã kiểm tra không cung cấp mệnh đề trực tiếp độc lập cho sao Phong Cáo tại cung Quan Lộc; nội dung trên được suy dẫn có kiểm soát bằng cách phóng chiếu trung thực các thuộc tính, chiều thuận nghịch và giới hạn từ hồ sơ kiến thức chung đã công bố của sao sang lĩnh vực của cung Quan Lộc. Tử Vi Đẩu Số Toàn Thư quyển 2 (dòng 126) chỉ ghi tiêu đề khẩu quyết an Thai Phụ – Phong Cáo mà không có câu luận mười hai cung riêng cho ô này; nghĩa chung được rút từ mục Thai Phụ – Phong Cáo của Tử Vi Đẩu Số Tân Biên. Mục sách nguồn luận chung Thai Phụ và Phong Cáo không tách câu riêng từng sao, và theo hình học an sao theo giờ sinh hai sao này cách nhau tám cung nên không bao giờ đồng cung trên lá số gốc.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp sao Phong Cáo nằm ngay trong cung Quan Lộc; sao ở cung khác chiếu, hội hay giáp về không phải là tọa thủ, và khái niệm một sao chủ quản lĩnh vực nào trong sách cổ không bao giờ đồng nghĩa với việc sao đang tọa thủ tại cung ấy. Khi cung Quan Lộc có nhiều sao cùng tọa thủ, các đơn vị luận giải được đối chiếu song song và không cộng trừ điểm số để triệt tiêu tính chất tốt xấu của nhau. Ý nghĩa tổng quát đầy đủ của sao Phong Cáo có thể xem thêm tại mục Kiến thức chung về sao.",
+        "attributionVi": "Suy dẫn có kiểm soát từ hồ sơ kiến thức chung đã công bố của sao Phong Cáo (dựa trên Tử Vi Đẩu Số Toàn Thư quyển 2 khẩu quyết an sao và Tử Vi Đẩu Số Tân Biên mục Thai Phụ – Phong Cáo), phóng chiếu theo quy tắc suy dẫn có kiểm soát sang phạm vi cung Quan Lộc.",
+        "sourceDisclosureVi": "Diễn giải suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung chức năng khi các mục mười hai cung đã kiểm tra không có câu luận riêng; giữ đủ mọi chiều thuận nghịch của hồ sơ gốc và bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "b2ef877fc13a22f7375df6ee1b993bf2f721b1b529b2f7e2b2fe576a8fced28d",
+          "sourceIds": [
+            "LEVELC-BASIS-PHONG_CAO",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "fb74dfcf9dedcb0650b786203cb7a6e8d4382c6717da4bcd36b39e59f77385ff",
+          "sourceIds": [
+            "LEVELC-BASIS-PHONG_CAO",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "6ab214c0824b23d3fd66543e157cf9b80d091a8b16aa6f9cfc91c9e92d139ac0",
+          "sourceIds": [
+            "LEVELC-BASIS-PHONG_CAO",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "0eb7c4c4f66346915285dda95789904e5758a8b671a4ee34909b200210d40fc1",
+          "sourceIds": [
+            "LEVELC-BASIS-PHONG_CAO",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "4ab451283754ab76dd835373a831c222305ca403d83c415634cd547d712d41de",
+          "sourceIds": [
+            "LEVELC-BASIS-PHONG_CAO",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "e11c8bf3edf059f3e844422063fd08c117df04f3baa3a693ae88ac5c5d14aab3",
+          "sourceIds": [
+            "LEVELC-BASIS-PHONG_CAO",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "fd23b5952a1e8efe6012b6079f93fa7bf2d9f06a0e1afe6d0bd1e804d9c4483f",
+          "sourceIds": [
+            "LEVELC-BASIS-PHONG_CAO",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "b3a62140d68fc95f22fd9811e93dce482e6984da47a4c8401b3f5327bc881dc3",
+          "sourceIds": [
+            "LEVELC-BASIS-PHONG_CAO",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-LEVELC/1#OD-SUP-DERIVED-01"
+        ],
+        "adoptionRecordSha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28"
+      }
+    },
+    {
+      "unitId": "P2:thien_duc:phuc_duc:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "thien_duc",
+        "functionPalaceId": "phuc_duc",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-levelc-pilot-18.1",
+      "editorial": {
+        "paragraphs": [
+          "Các mục mười hai cung cổ điển đã kiểm tra không ghi câu luận trực tiếp hay câu điều kiện độc lập riêng cho sao Thiên Đức khi đóng tại cung Phúc Đức; vì vậy nội dung dưới đây là diễn giải suy dẫn có kiểm soát theo quan niệm truyền thống từ hồ sơ kiến thức chung đã công bố của sao Thiên Đức sang phạm vi chức năng của cung Phúc Đức (đời sống tinh thần, sự an tĩnh hay bận lòng của nội tâm và nền tảng phúc ấm truyền thống của gia tộc). Theo mục chung Thiên Đức – Nguyệt Đức trong Tử Vi Đẩu Số Tân Biên thuộc hồ sơ chung đã công bố, Thiên Đức thuộc hành Hỏa, mang sắc thái thuận lợi về đức độ, đoan chính, nhân hậu, giải trừ những bệnh tật nhỏ và khi gặp Đào Hoa, Hồng Loan thì chế bớt tính hoa nguyệt; khi tọa thủ tại cung Phúc Đức, tính chất này thường gợi mở khuynh hướng tham khảo tương ứng trên phương diện phúc phận truyền thống, tâm thế tinh thần và mức độ thanh nhàn hay lo toan, luôn cần xét thêm chính tinh tọa thủ và các sao hội hợp ở tam phương tứ chính.",
+          "Khi phóng chiếu có kiểm soát sang phạm vi cung chức năng, các thuộc tính đoan chính, nhân hậu và ôn hòa của Thiên Đức thường gợi mở khuynh hướng giữ gìn chuẩn mực, thiện lành và giảm nhẹ những bất an nhỏ trong lĩnh vực của cung, cần đặt trong tương quan chung với chính tinh tọa thủ và tam phương tứ chính.",
+          "Sách nguồn luận chung Thiên Đức và Nguyệt Đức trong một mục không tách nghĩa riêng từng sao; theo hồ sơ trường phái mặc định của ứng dụng, Thiên Đức được an theo địa chi năm sinh (khởi Dậu tính năm Tý đếm thuận). Do đây là luận giải suy dẫn có kiểm soát từ tính chất chung của sao đơn lẻ sang cung Phúc Đức, người đọc cần đối chiếu toàn bộ thế đứng của chính tinh và các sao đồng cung trước khi tham khảo."
+        ],
+        "conditionVi": "Áp dụng khi sao Thiên Đức thực sự tọa thủ tại cung Phúc Đức trên lá số gốc (không tính trường hợp sao chỉ chiếu, hội hoặc giáp cung); các chương mười hai cung đã kiểm tra không có câu luận trực tiếp riêng cho ô này nên đơn vị được kích hoạt theo quy ước suy dẫn có kiểm soát. Theo hồ sơ trường phái mặc định của ứng dụng, Thiên Đức được an trên lá số gốc theo địa chi năm sinh (khởi Dậu đếm thuận đến chi năm sinh); điều kiện chế tính hoa nguyệt chỉ gắn khi có Đào, Hồng.",
+        "exclusionVi": "Đơn vị suy dẫn có kiểm soát này không mã hóa điều kiện loại trừ tự động; các yếu tố chưa tách thành quy tắc riêng như độ sáng miếu, vượng, đắc, hãm của chính tinh và phụ tinh, tuần không, triệt lộ cùng các cát tinh hay sát kỵ hội chiếu ở tam phương tứ chính đều cần được cân nhắc tổng thể trên lá số thực tế thay vì tự động loại bỏ lời luận.",
+        "cautionVi": "Đây là luận giải thuộc chế độ suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung Phúc Đức khi chưa có câu luận mười hai cung trực tiếp riêng cho ô này. Lời giải trừ bệnh tật nhỏ là cách diễn đạt truyền thống trong sách cổ, không phải lời bảo đảm sức khỏe cá nhân và không loại trừ tác động của các hung sát tinh khác. Đây là lời luận truyền thống theo sách cổ về cung Phúc Đức để tham khảo, không phải lời tiên đoán về phúc họa hay tuổi thọ của một người cụ thể.",
+        "detailVi": "Các chương mười hai cung cổ điển đã kiểm tra không cung cấp mệnh đề trực tiếp độc lập cho sao Thiên Đức tại cung Phúc Đức; nội dung trên được suy dẫn có kiểm soát bằng cách phóng chiếu trung thực các thuộc tính, chiều thuận nghịch và giới hạn từ hồ sơ kiến thức chung đã công bố của sao sang lĩnh vực của cung Phúc Đức. Tử Vi Đẩu Số Toàn Thư quyển 2 (dòng 153) chỉ ghi khẩu quyết an Thiên Đức – Nguyệt Đức – Giải Thần mà không có câu luận mười hai cung riêng cho ô này; nghĩa chung được rút từ mục Thiên Đức – Nguyệt Đức của Tử Vi Đẩu Số Tân Biên. Sách nguồn luận chung Thiên Đức và Nguyệt Đức trong một mục không tách nghĩa riêng từng sao; theo hồ sơ trường phái mặc định của ứng dụng, Thiên Đức được an theo địa chi năm sinh (khởi Dậu tính năm Tý đếm thuận).",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp sao Thiên Đức nằm ngay trong cung Phúc Đức; sao ở cung khác chiếu, hội hay giáp về không phải là tọa thủ, và khái niệm một sao chủ quản lĩnh vực nào trong sách cổ không bao giờ đồng nghĩa với việc sao đang tọa thủ tại cung ấy. Khi cung Phúc Đức có nhiều sao cùng tọa thủ, các đơn vị luận giải được đối chiếu song song và không cộng trừ điểm số để triệt tiêu tính chất tốt xấu của nhau. Ý nghĩa tổng quát đầy đủ của sao Thiên Đức có thể xem thêm tại mục Kiến thức chung về sao.",
+        "attributionVi": "Suy dẫn có kiểm soát từ hồ sơ kiến thức chung đã công bố của sao Thiên Đức (dựa trên Tử Vi Đẩu Số Toàn Thư quyển 2 khẩu quyết an sao và Tử Vi Đẩu Số Tân Biên mục Thiên Đức – Nguyệt Đức), phóng chiếu theo quy tắc suy dẫn có kiểm soát sang phạm vi cung Phúc Đức.",
+        "sourceDisclosureVi": "Diễn giải suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung chức năng khi các mục mười hai cung đã kiểm tra không có câu luận riêng; giữ đủ mọi chiều thuận nghịch của hồ sơ gốc và bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "2ad3c0eb9e9c77deefc3b676aa4786232d353e26d8bb020af9360d338e254b11",
+          "sourceIds": [
+            "LEVELC-BASIS-THIEN_DUC",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "3af08a9e3a19fceeaa7d127174aabe744e796aa656cb6f66a359b4de393c1136",
+          "sourceIds": [
+            "LEVELC-BASIS-THIEN_DUC",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "6ab214c0824b23d3fd66543e157cf9b80d091a8b16aa6f9cfc91c9e92d139ac0",
+          "sourceIds": [
+            "LEVELC-BASIS-THIEN_DUC",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "8bbdcabb3184983e8c9589a2974691092bc072b8cfa5de4b6704ef831a898ea6",
+          "sourceIds": [
+            "LEVELC-BASIS-THIEN_DUC",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "7978e82a83b018351039aebef3a96ca6e278e11f7356ace7e062f4f5de8fe7c7",
+          "sourceIds": [
+            "LEVELC-BASIS-THIEN_DUC",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "c4bc1fa28dd990afc3610f79fb165d2511223fbfbf9c2a8eb391f28336c28c46",
+          "sourceIds": [
+            "LEVELC-BASIS-THIEN_DUC",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "52a116b04cc56229103d0756f7a498c8c731c5675df7cca96d5ffcd79e672a38",
+          "sourceIds": [
+            "LEVELC-BASIS-THIEN_DUC",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "b3a62140d68fc95f22fd9811e93dce482e6984da47a4c8401b3f5327bc881dc3",
+          "sourceIds": [
+            "LEVELC-BASIS-THIEN_DUC",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-LEVELC/1#OD-SUP-DERIVED-01"
+        ],
+        "adoptionRecordSha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28"
+      }
+    },
+    {
+      "unitId": "P2:nguyet_duc:phuc_duc:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "nguyet_duc",
+        "functionPalaceId": "phuc_duc",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-levelc-pilot-18.1",
+      "editorial": {
+        "paragraphs": [
+          "Các mục mười hai cung cổ điển đã kiểm tra không ghi câu luận trực tiếp hay câu điều kiện độc lập riêng cho sao Nguyệt Đức khi đóng tại cung Phúc Đức; vì vậy nội dung dưới đây là diễn giải suy dẫn có kiểm soát theo quan niệm truyền thống từ hồ sơ kiến thức chung đã công bố của sao Nguyệt Đức sang phạm vi chức năng của cung Phúc Đức (đời sống tinh thần, sự an tĩnh hay bận lòng của nội tâm và nền tảng phúc ấm truyền thống của gia tộc). Theo mục chung Thiên Đức – Nguyệt Đức trong Tử Vi Đẩu Số Tân Biên thuộc hồ sơ chung đã công bố, Nguyệt Đức thuộc hành Hỏa, mang sắc thái thuận lợi về đức độ, đoan chính, nhân hậu, giải trừ những bệnh tật nhỏ và chế bớt tính hoa nguyệt khi gặp Đào Hoa, Hồng Loan; khi tọa thủ tại cung Phúc Đức, tính chất này thường gợi mở khuynh hướng tham khảo tương ứng trên phương diện phúc phận truyền thống, tâm thế tinh thần và mức độ thanh nhàn hay lo toan, luôn cần xét thêm chính tinh tọa thủ và các sao hội hợp ở tam phương tứ chính.",
+          "Khi phóng chiếu có kiểm soát sang phạm vi cung chức năng, nét đoan trang, nhân hậu và ôn nhu của Nguyệt Đức thường gợi mở khuynh hướng cư xử chừng mực, thiện lành và xoa dịu bớt rắc rối nhỏ trong lĩnh vực của cung, cần đọc phối hợp cùng chính tinh tọa thủ và các sao hội hợp.",
+          "Mục sách nguồn viết chung cho cả cặp Thiên Đức – Nguyệt Đức không chia câu riêng từng sao; theo hồ sơ trường phái mặc định của ứng dụng, Nguyệt Đức được an theo địa chi năm sinh (khởi Tỵ tính năm Tý đếm thuận). Do đây là luận giải suy dẫn có kiểm soát từ tính chất chung của sao đơn lẻ sang cung Phúc Đức, người đọc cần đối chiếu toàn bộ thế đứng của chính tinh và các sao đồng cung trước khi tham khảo."
+        ],
+        "conditionVi": "Áp dụng khi sao Nguyệt Đức thực sự tọa thủ tại cung Phúc Đức trên lá số gốc (không tính trường hợp sao chỉ chiếu, hội hoặc giáp cung); các chương mười hai cung đã kiểm tra không có câu luận trực tiếp riêng cho ô này nên đơn vị được kích hoạt theo quy ước suy dẫn có kiểm soát. Theo hồ sơ trường phái mặc định của ứng dụng, Nguyệt Đức được an trên lá số gốc theo địa chi năm sinh (khởi Tỵ đếm thuận đến chi năm sinh).",
+        "exclusionVi": "Đơn vị suy dẫn có kiểm soát này không mã hóa điều kiện loại trừ tự động; các yếu tố chưa tách thành quy tắc riêng như độ sáng miếu, vượng, đắc, hãm của chính tinh và phụ tinh, tuần không, triệt lộ cùng các cát tinh hay sát kỵ hội chiếu ở tam phương tứ chính đều cần được cân nhắc tổng thể trên lá số thực tế thay vì tự động loại bỏ lời luận.",
+        "cautionVi": "Đây là luận giải thuộc chế độ suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung Phúc Đức khi chưa có câu luận mười hai cung trực tiếp riêng cho ô này. Không suy từ sắc thái đức độ, giải trừ bệnh nhỏ của Nguyệt Đức thành lời bảo đảm sức khỏe hay miễn trừ mọi bất lợi trên lá số. Đây là lời luận truyền thống theo sách cổ về cung Phúc Đức để tham khảo, không phải lời tiên đoán về phúc họa hay tuổi thọ của một người cụ thể.",
+        "detailVi": "Các chương mười hai cung cổ điển đã kiểm tra không cung cấp mệnh đề trực tiếp độc lập cho sao Nguyệt Đức tại cung Phúc Đức; nội dung trên được suy dẫn có kiểm soát bằng cách phóng chiếu trung thực các thuộc tính, chiều thuận nghịch và giới hạn từ hồ sơ kiến thức chung đã công bố của sao sang lĩnh vực của cung Phúc Đức. Tử Vi Đẩu Số Toàn Thư quyển 2 (dòng 153) chỉ ghi khẩu quyết an Thiên Đức – Nguyệt Đức – Giải Thần mà không có câu luận mười hai cung riêng cho ô này; nghĩa chung dựa trên mục Thiên Đức – Nguyệt Đức của Tử Vi Đẩu Số Tân Biên. Mục sách nguồn viết chung cho cả cặp Thiên Đức – Nguyệt Đức không chia câu riêng từng sao; theo hồ sơ trường phái mặc định của ứng dụng, Nguyệt Đức được an theo địa chi năm sinh (khởi Tỵ tính năm Tý đếm thuận).",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp sao Nguyệt Đức nằm ngay trong cung Phúc Đức; sao ở cung khác chiếu, hội hay giáp về không phải là tọa thủ, và khái niệm một sao chủ quản lĩnh vực nào trong sách cổ không bao giờ đồng nghĩa với việc sao đang tọa thủ tại cung ấy. Khi cung Phúc Đức có nhiều sao cùng tọa thủ, các đơn vị luận giải được đối chiếu song song và không cộng trừ điểm số để triệt tiêu tính chất tốt xấu của nhau. Ý nghĩa tổng quát đầy đủ của sao Nguyệt Đức có thể xem thêm tại mục Kiến thức chung về sao.",
+        "attributionVi": "Suy dẫn có kiểm soát từ hồ sơ kiến thức chung đã công bố của sao Nguyệt Đức (dựa trên Tử Vi Đẩu Số Toàn Thư quyển 2 khẩu quyết an sao và Tử Vi Đẩu Số Tân Biên mục Thiên Đức – Nguyệt Đức), phóng chiếu theo quy tắc suy dẫn có kiểm soát sang phạm vi cung Phúc Đức.",
+        "sourceDisclosureVi": "Diễn giải suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung chức năng khi các mục mười hai cung đã kiểm tra không có câu luận riêng; giữ đủ mọi chiều thuận nghịch của hồ sơ gốc và bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "d4a70bbc91e574ab295019d6da59d7a4d89bdc141342d296299e3920a97fa73e",
+          "sourceIds": [
+            "LEVELC-BASIS-NGUYET_DUC",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "0db493c1f37c8888f108efbcb57924fd1e59935d90f51977c0874a0fdbc38593",
+          "sourceIds": [
+            "LEVELC-BASIS-NGUYET_DUC",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "6ab214c0824b23d3fd66543e157cf9b80d091a8b16aa6f9cfc91c9e92d139ac0",
+          "sourceIds": [
+            "LEVELC-BASIS-NGUYET_DUC",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "50b0f51091ce2bb07f3948648ea7e7df9fe6c8206de50fa210ba4a7177788bcc",
+          "sourceIds": [
+            "LEVELC-BASIS-NGUYET_DUC",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "b1aaa87e474c79566887d74e1d02ff458686de32c6047ec27ee4f8ced3548eb2",
+          "sourceIds": [
+            "LEVELC-BASIS-NGUYET_DUC",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "80c8da79bc87c6426252b4b4eabe3ccb7376ba352cb24070b98d151c7be135a0",
+          "sourceIds": [
+            "LEVELC-BASIS-NGUYET_DUC",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "f71f76fd8d8edc3f8e7b6d0b46e9b3ba61afb23e345c79676825cf3dd4586e9f",
+          "sourceIds": [
+            "LEVELC-BASIS-NGUYET_DUC",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "b3a62140d68fc95f22fd9811e93dce482e6984da47a4c8401b3f5327bc881dc3",
+          "sourceIds": [
+            "LEVELC-BASIS-NGUYET_DUC",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-LEVELC/1#OD-SUP-DERIVED-01"
+        ],
+        "adoptionRecordSha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28"
+      }
+    },
+    {
+      "unitId": "P2:truc_phu:quan_loc:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "truc_phu",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-levelc-pilot-18.1",
+      "editorial": {
+        "paragraphs": [
+          "Các mục mười hai cung cổ điển đã kiểm tra không ghi câu luận trực tiếp hay câu điều kiện độc lập riêng cho sao Trực Phù khi đóng tại cung Quan Lộc; vì vậy nội dung dưới đây là diễn giải suy dẫn có kiểm soát theo quan niệm truyền thống từ hồ sơ kiến thức chung đã công bố của sao Trực Phù sang phạm vi chức năng của cung Quan Lộc (đường công danh, học vấn thi cử, chức phận và phương thức hành xử trong công việc theo cách gọi truyền thống). Theo mục chung Tử Phù – Trực Phù trong Tử Vi Đẩu Số Tân Biên thuộc hồ sơ chung đã công bố, Trực Phù (sao cuối vòng Thái Tuế) thuộc hành Hỏa, mang sắc thái bất lợi về sự buồn thảm, biểu tượng tang thương, gây rắc rối và ngăn trở mọi công việc; khi tọa thủ tại cung Quan Lộc, tính chất này thường gợi mở khuynh hướng tham khảo tương ứng trên phương diện học vấn, danh vị, chức trách và sự thuận lợi hay trắc trở trong công việc, luôn cần xét thêm chính tinh tọa thủ và các sao hội hợp ở tam phương tứ chính.",
+          "Khi phóng chiếu có kiểm soát tính chất bất lợi của Trực Phù sang phạm vi cung chức năng, sao thường gợi mở khuynh hướng vướng bận, chậm trễ, phát sinh phiền hà cản trở hoặc tâm thế nặng nề trong lĩnh vực của cung; sắc thái bất lợi của sách cổ được giữ nguyên không làm nhẹ và luôn đối chiếu cùng chính tinh tọa thủ.",
+          "Sách nguồn luận gộp Tử Phù và Trực Phù trong một mục chung không tách câu riêng từng sao; trong Tử Vi Đẩu Số Toàn Thư quyển 2 dòng 162, Trực Phù chỉ xuất hiện tên trong khẩu quyết Phi thiên tam sát không kèm cung chức năng. Do đây là luận giải suy dẫn có kiểm soát từ tính chất chung của sao đơn lẻ sang cung Quan Lộc, người đọc cần đối chiếu toàn bộ thế đứng của chính tinh và các sao đồng cung trước khi tham khảo."
+        ],
+        "conditionVi": "Áp dụng khi sao Trực Phù thực sự tọa thủ tại cung Quan Lộc trên lá số gốc (không tính trường hợp sao chỉ chiếu, hội hoặc giáp cung); các chương mười hai cung đã kiểm tra không có câu luận trực tiếp riêng cho ô này nên đơn vị được kích hoạt theo quy ước suy dẫn có kiểm soát. Trực Phù thuộc vòng Thái Tuế, được an trên lá số gốc ở vị trí thứ mười hai (đứng liền trước cung Thái Tuế theo chiều thuận, tức liền sau Thái Tuế theo chiều nghịch).",
+        "exclusionVi": "Đơn vị suy dẫn có kiểm soát này không mã hóa điều kiện loại trừ tự động; các yếu tố chưa tách thành quy tắc riêng như độ sáng miếu, vượng, đắc, hãm của chính tinh và phụ tinh, tuần không, triệt lộ cùng các cát tinh hay sát kỵ hội chiếu ở tam phương tứ chính đều cần được cân nhắc tổng thể trên lá số thực tế thay vì tự động loại bỏ lời luận.",
+        "cautionVi": "Đây là luận giải thuộc chế độ suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung Quan Lộc khi chưa có câu luận mười hai cung trực tiếp riêng cho ô này. Các chữ buồn thảm, tang thương, ngăn trở phản ánh biểu tượng truyền thống của sách cổ, không phải lời tiên đoán sự việc cụ thể cho người có lá số. Đây là lời luận truyền thống theo sách cổ về cung Quan Lộc để tham khảo, không phải lời bảo đảm hay tiên đoán về chức vụ, nghề nghiệp của một người cụ thể.",
+        "detailVi": "Các chương mười hai cung cổ điển đã kiểm tra không cung cấp mệnh đề trực tiếp độc lập cho sao Trực Phù tại cung Quan Lộc; nội dung trên được suy dẫn có kiểm soát bằng cách phóng chiếu trung thực các thuộc tính, chiều thuận nghịch và giới hạn từ hồ sơ kiến thức chung đã công bố của sao sang lĩnh vực của cung Quan Lộc. Tử Vi Đẩu Số Toàn Thư quyển 2 (dòng 162) chỉ nhắc tên Trực Phù trong khẩu quyết Phi thiên tam sát mà không có câu luận mười hai cung riêng cho ô này; nghĩa chung dựa trên mục Tử Phù – Trực Phù của Tử Vi Đẩu Số Tân Biên. Sách nguồn luận gộp Tử Phù và Trực Phù trong một mục chung không tách câu riêng từng sao; trong Tử Vi Đẩu Số Toàn Thư quyển 2 dòng 162, Trực Phù chỉ xuất hiện tên trong khẩu quyết Phi thiên tam sát không kèm cung chức năng.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp sao Trực Phù nằm ngay trong cung Quan Lộc; sao ở cung khác chiếu, hội hay giáp về không phải là tọa thủ, và khái niệm một sao chủ quản lĩnh vực nào trong sách cổ không bao giờ đồng nghĩa với việc sao đang tọa thủ tại cung ấy. Khi cung Quan Lộc có nhiều sao cùng tọa thủ, các đơn vị luận giải được đối chiếu song song và không cộng trừ điểm số để triệt tiêu tính chất tốt xấu của nhau. Ý nghĩa tổng quát đầy đủ của sao Trực Phù có thể xem thêm tại mục Kiến thức chung về sao.",
+        "attributionVi": "Suy dẫn có kiểm soát từ hồ sơ kiến thức chung đã công bố của sao Trực Phù (dựa trên Tử Vi Đẩu Số Toàn Thư quyển 2 dòng 162 và Tử Vi Đẩu Số Tân Biên mục Tử Phù – Trực Phù), phóng chiếu theo quy tắc suy dẫn có kiểm soát sang phạm vi cung Quan Lộc.",
+        "sourceDisclosureVi": "Diễn giải suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung chức năng khi các mục mười hai cung đã kiểm tra không có câu luận riêng; giữ đủ mọi chiều thuận nghịch của hồ sơ gốc và bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "66f790f43d229ca5a2c3d4c4b83d7eeac4505233067640fed702e156fdcbdbd0",
+          "sourceIds": [
+            "LEVELC-BASIS-TRUC_PHU",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "751278eb06e07f9945f7fc11e35aedbc83c8f3671200a731cbc9997cf3f43a9b",
+          "sourceIds": [
+            "LEVELC-BASIS-TRUC_PHU",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "6ab214c0824b23d3fd66543e157cf9b80d091a8b16aa6f9cfc91c9e92d139ac0",
+          "sourceIds": [
+            "LEVELC-BASIS-TRUC_PHU",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "9acaa90894cf71f9df1f2dfb504a444b31acc99552ecf4d57250b20e673cfe3a",
+          "sourceIds": [
+            "LEVELC-BASIS-TRUC_PHU",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "81138b05ec4f7b469c02e154ca9498505e0876649631ee2e133b0d9261fd6b37",
+          "sourceIds": [
+            "LEVELC-BASIS-TRUC_PHU",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "5d27dc5672bcea3c6c23d6352755246d0b535276e83962ed8c25077cdecc3a47",
+          "sourceIds": [
+            "LEVELC-BASIS-TRUC_PHU",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "2d9417de5f6736d1146642afbba624cf86b30bbd61cd76d07f5b93cfb9974626",
+          "sourceIds": [
+            "LEVELC-BASIS-TRUC_PHU",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "b3a62140d68fc95f22fd9811e93dce482e6984da47a4c8401b3f5327bc881dc3",
+          "sourceIds": [
+            "LEVELC-BASIS-TRUC_PHU",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-LEVELC/1#OD-SUP-DERIVED-01"
+        ],
+        "adoptionRecordSha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28"
+      }
+    },
+    {
+      "unitId": "P2:long_duc:phuc_duc:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "long_duc",
+        "functionPalaceId": "phuc_duc",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-levelc-pilot-18.1",
+      "editorial": {
+        "paragraphs": [
+          "Các mục mười hai cung cổ điển đã kiểm tra không ghi câu luận trực tiếp hay câu điều kiện độc lập riêng cho sao Long Đức khi đóng tại cung Phúc Đức; vì vậy nội dung dưới đây là diễn giải suy dẫn có kiểm soát theo quan niệm truyền thống từ hồ sơ kiến thức chung đã công bố của sao Long Đức sang phạm vi chức năng của cung Phúc Đức (đời sống tinh thần, sự an tĩnh hay bận lòng của nội tâm và nền tảng phúc ấm truyền thống của gia tộc). Theo mục chung Long Đức – Phúc Đức trong Tử Vi Đẩu Số Tân Biên thuộc hồ sơ chung đã công bố, Long Đức (thuộc vòng Thái Tuế) mang hành Thủy, chủ các thuộc tính thuận lợi về đức độ, đoan chính, hòa nhã, nhân hậu, từ thiện, giải trừ tai họa và khi hội Thiên Đức, Nguyệt Đức thành bộ Tứ Đức thì chế bớt tính hoa nguyệt của Đào, Hồng; khi tọa thủ tại cung Phúc Đức, tính chất này thường gợi mở khuynh hướng tham khảo tương ứng trên phương diện phúc phận truyền thống, tâm thế tinh thần và mức độ thanh nhàn hay lo toan, luôn cần xét thêm chính tinh tọa thủ và các sao hội hợp ở tam phương tứ chính.",
+          "Khi phóng chiếu có kiểm soát sang phạm vi cung chức năng, các nét khoan hòa, đoan chính và nhân hậu của Long Đức thường gợi mở khuynh hướng ứng xử điềm đạm, thiện lành và giảm nhẹ những va vấp bất ổn trong lĩnh vực của cung, cần đọc phối hợp với chính tinh tọa thủ và tam phương tứ chính.",
+          "Mục sách nguồn luận chung Long Đức và sao Phúc Đức mà không tách câu nghĩa riêng cho từng sao. Do đây là luận giải suy dẫn có kiểm soát từ tính chất chung của sao đơn lẻ sang cung Phúc Đức, người đọc cần đối chiếu toàn bộ thế đứng của chính tinh và các sao đồng cung trước khi tham khảo."
+        ],
+        "conditionVi": "Áp dụng khi sao Long Đức thực sự tọa thủ tại cung Phúc Đức trên lá số gốc (không tính trường hợp sao chỉ chiếu, hội hoặc giáp cung); các chương mười hai cung đã kiểm tra không có câu luận trực tiếp riêng cho ô này nên đơn vị được kích hoạt theo quy ước suy dẫn có kiểm soát. Long Đức thuộc vòng Thái Tuế, được an trên lá số gốc ở vị trí thứ tám kể từ Thái Tuế theo chiều thuận.",
+        "exclusionVi": "Đơn vị suy dẫn có kiểm soát này không mã hóa điều kiện loại trừ tự động; các yếu tố chưa tách thành quy tắc riêng như độ sáng miếu, vượng, đắc, hãm của chính tinh và phụ tinh, tuần không, triệt lộ cùng các cát tinh hay sát kỵ hội chiếu ở tam phương tứ chính đều cần được cân nhắc tổng thể trên lá số thực tế thay vì tự động loại bỏ lời luận.",
+        "cautionVi": "Đây là luận giải thuộc chế độ suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung Phúc Đức khi chưa có câu luận mười hai cung trực tiếp riêng cho ô này. Lời truyền thống về giải trừ bệnh tật, tai họa mang tính biểu tượng tham khảo bên cạnh chính tinh, không phải lời bảo đảm sức khỏe hay miễn trừ mọi hung sát trên lá số. Đây là lời luận truyền thống theo sách cổ về cung Phúc Đức để tham khảo, không phải lời tiên đoán về phúc họa hay tuổi thọ của một người cụ thể.",
+        "detailVi": "Các chương mười hai cung cổ điển đã kiểm tra không cung cấp mệnh đề trực tiếp độc lập cho sao Long Đức tại cung Phúc Đức; nội dung trên được suy dẫn có kiểm soát bằng cách phóng chiếu trung thực các thuộc tính, chiều thuận nghịch và giới hạn từ hồ sơ kiến thức chung đã công bố của sao sang lĩnh vực của cung Phúc Đức. Trong các mục mười hai cung của Tử Vi Đẩu Số Toàn Thư quyển 2 không có câu luận riêng cho sao Long Đức; hồ sơ kiến thức chung đã công bố dựa trên mục Long Đức – Phúc Đức của Tử Vi Đẩu Số Tân Biên. Mục sách nguồn luận chung Long Đức và sao Phúc Đức mà không tách câu nghĩa riêng cho từng sao.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp sao Long Đức nằm ngay trong cung Phúc Đức; sao ở cung khác chiếu, hội hay giáp về không phải là tọa thủ, và khái niệm một sao chủ quản lĩnh vực nào trong sách cổ không bao giờ đồng nghĩa với việc sao đang tọa thủ tại cung ấy. Khi cung Phúc Đức có nhiều sao cùng tọa thủ, các đơn vị luận giải được đối chiếu song song và không cộng trừ điểm số để triệt tiêu tính chất tốt xấu của nhau. Ý nghĩa tổng quát đầy đủ của sao Long Đức có thể xem thêm tại mục Kiến thức chung về sao.",
+        "attributionVi": "Suy dẫn có kiểm soát từ hồ sơ kiến thức chung đã công bố của sao Long Đức (dựa trên Tử Vi Đẩu Số Tân Biên, mục Long Đức – Phúc Đức), phóng chiếu theo quy tắc suy dẫn có kiểm soát sang phạm vi cung Phúc Đức.",
+        "sourceDisclosureVi": "Diễn giải suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao đã công bố sang cung chức năng khi các mục mười hai cung đã kiểm tra không có câu luận riêng; giữ đủ mọi chiều thuận nghịch của hồ sơ gốc và bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "654f55ecede6f46897bbd1a50e0867ae672879ef7416c37968e4b4b1937090ef",
+          "sourceIds": [
+            "LEVELC-BASIS-LONG_DUC",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "2f6f8587ad8eabb2de9784fbf06d044126a21281e8ff523e7998863f288c8703",
+          "sourceIds": [
+            "LEVELC-BASIS-LONG_DUC",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "6ab214c0824b23d3fd66543e157cf9b80d091a8b16aa6f9cfc91c9e92d139ac0",
+          "sourceIds": [
+            "LEVELC-BASIS-LONG_DUC",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "0faa0ac4515f3df0b5360ccfeb796ab639a2c806b117be3a4a6b5bb07f0676e0",
+          "sourceIds": [
+            "LEVELC-BASIS-LONG_DUC",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "b9247ff85dd432a8d1e82223dd70ef5ce1fee61924140471e68ef53890e419f3",
+          "sourceIds": [
+            "LEVELC-BASIS-LONG_DUC",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "02ad881e204c2c694562b1e9cfce941795675921865bddd6442821a3559c8e7a",
+          "sourceIds": [
+            "LEVELC-BASIS-LONG_DUC",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "7889cb8afa674ce5bf9e52d5e79a48f9750acb06e388f6f07d7a47321d03827a",
+          "sourceIds": [
+            "LEVELC-BASIS-LONG_DUC",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "b3a62140d68fc95f22fd9811e93dce482e6984da47a4c8401b3f5327bc881dc3",
+          "sourceIds": [
+            "LEVELC-BASIS-LONG_DUC",
+            "SUPPORTING-STAR-RELEASE-V1",
+            "PALACE-CATALOG",
+            "LEVELC-UNITS",
+            "DECISION-RECORD:SUP-LEVELC"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-LEVELC/1#OD-SUP-DERIVED-01"
+        ],
+        "adoptionRecordSha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28"
+      }
+    }
+  ]
+}

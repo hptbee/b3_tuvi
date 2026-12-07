@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Conversation ID cfb4594c-a246-4d15-be2f-58111b0ebd63; profile carbon-high-editorial; model gemini-4-carbon-high; reviewed v3u-UDI6YmFjX3NpOnF1YW5fbG9jOjE.bundle.json (reviewedDigest d566fb9f578783484995f7f3cbb216dc3bdfc3e078dd3ef1849f31cfc4707b44) against supporting-general-basis-79.txt (L27), SUP-LEVELC.ai-delegated.v2.json, and SUPPORTING_DECISION_CONTRACT_LEVELC.md.",
+  "reviewedAt": "2026-12-07T01:32:00Z",
+  "reviewedDigest": "d566fb9f578783484995f7f3cbb216dc3bdfc3e078dd3ef1849f31cfc4707b44",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6YmFjX3NpOnF1YW5fbG9jOjE",
+  "summary": "Approved under b3-ai-editorial-rubric/1: P2:bac_si:quan_loc:1 faithfully projects the Toàn Thư Q2 L100 Bác Sĩ table gloss onto Quan Lộc under MDC-LEVELC/1 without etymological overreach, clarifies occupation vs projection, and keeps sourceAuthentication/rights UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

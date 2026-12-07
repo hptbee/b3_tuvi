@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "LEVELC-BASIS-LONG_DUC:L77",
+          "severity": "INFO",
+          "text": "Faithful MDC-LEVELC/1 controlled projection from released long_duc general profile (joint Long Đức – Phúc Đức entry, Thủy, favourable) to cung Điền Trạch with explicit no-direct-clause disclosure."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Conversation ID ba350f8f-e2e7-4e2d-8887-49e9971f2047; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6bG9uZ19kdWM6ZGllbl90cmFjaDox.bundle.json; reviewedDigest f27f66eb7ce9f0690e4f78385ea8fcd775be4abd6293ed1c41fa039b4dc16f56; checked docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt (L77) and docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T01:32:00Z",
+  "reviewedDigest": "f27f66eb7ce9f0690e4f78385ea8fcd775be4abd6293ed1c41fa039b4dc16f56",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6bG9uZ19kdWM6ZGllbl90cmFjaDox",
+  "summary": "Approved P2:long_duc:dien_trach:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01: all 7 b3-ai-editorial-rubric/1 dimensions pass, with accurate occupation condition, favourable polarity preservation, and UNRESOLVED sourceAuthentication/rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithfully projects released general profile for tau_thu (line 30, Toàn Thư q.2 line 105: Kim, chủ phúc lộc) to huynh_de under MDC-LEVELC/1#OD-SUP-DERIVED-01."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session 96c780a3-a7a7-4e3e-996a-e1280d4ce196, profile carbon-high-editorial, model gemini-4-carbon-high, bundle v3u-UDI6dGF1X3RodTpodXluaF9kZTox.bundle.json, reviewedDigest 97d8aa7ff14cf38b9534c73767382ee9fe51c0c099c66455ab44235f66295146; cross-checked against supporting-general-basis-79.txt (line 30) and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T01:32:00Z",
+  "reviewedDigest": "97d8aa7ff14cf38b9534c73767382ee9fe51c0c099c66455ab44235f66295146",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGF1X3RodTpodXluaF9kZTox",
+  "summary": "Approved P2:tau_thu:huynh_de:1 under b3-ai-editorial-rubric/1: controlled Level-C derived projection is faithful to the released general profile, preserves favourable polarity and natal occupation scope without extrapolating beyond phúc lộc, and keeps authentication/rights UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

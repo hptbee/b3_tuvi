@@ -50,14 +50,14 @@ test('Wave 7 Phase A supporting release queue matches committed artifacts byte-f
     q.v3ReleaseBaseline.v3ReleaseLfSha256,
     lfSha256('backend/src/knowledge/v3Release/v3-release.v1.json'),
   );
-  assert.equal(q.v3ReleaseBaseline.totalV3Units, 323);
-  assert.equal(q.v3ReleaseBaseline.releasedV3Units, 312);
+  assert.equal(q.v3ReleaseBaseline.totalV3Units, 462);
+  assert.equal(q.v3ReleaseBaseline.releasedV3Units, 451);
   assert.equal(q.v3ReleaseBaseline.withheldV3Units, 11);
-  assert.equal(q.v3ReleaseBaseline.supportingUnitsTotal, 109);
-  assert.equal(q.v3ReleaseBaseline.supportingUnitsReleased, 108);
+  assert.equal(q.v3ReleaseBaseline.supportingUnitsTotal, 248);
+  assert.equal(q.v3ReleaseBaseline.supportingUnitsReleased, 247);
   assert.equal(q.v3ReleaseBaseline.supportingUnitsWithheld, 1);
-  assert.equal(q.v3ReleaseBaseline.supportingReleasedCells, 87);
-  assert.equal(q.registeredV3SupportingUnits.length, 109);
+  assert.equal(q.v3ReleaseBaseline.supportingReleasedCells, 226);
+  assert.equal(q.registeredV3SupportingUnits.length, 248);
 
   // Preflight & bucket partition invariants across all 105 cohorts / 100 cells
   assert.equal(q.preflightDiagnostics.inputFileCount, 14);

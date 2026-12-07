@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Conversation ID cfb4594c-a246-4d15-be2f-58111b0ebd63; profile carbon-high-editorial; model gemini-4-carbon-high; reviewed v3u-UDI6dHJ1Y19waHU6cXVhbl9sb2M6MQ.bundle.json (reviewedDigest 32abafa2def58998a197c7181da96a129bb6397181c6385ee48bd2db78cb6135) against supporting-general-basis-79.txt (L76), SUP-LEVELC.ai-delegated.v2.json, and SUPPORTING_DECISION_CONTRACT_LEVELC.md.",
+  "reviewedAt": "2026-12-07T01:32:00Z",
+  "reviewedDigest": "32abafa2def58998a197c7181da96a129bb6397181c6385ee48bd2db78cb6135",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dHJ1Y19waHU6cXVhbl9sb2M6MQ",
+  "summary": "Approved under b3-ai-editorial-rubric/1: P2:truc_phu:quan_loc:1 faithfully projects the shared Tử Phù – Trực Phù profile onto Quan Lộc under MDC-LEVELC/1, preserves unsoftened adverse polarity, notes Toàn Thư Q2 L162 name-only scope, and keeps sourceAuthentication/rights UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

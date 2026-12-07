@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "LEVELC-BASIS-LUC_SI:L28",
+          "severity": "INFO",
+          "text": "Controlled Level-C projection faithful to released general profile of Lực Sĩ (Toàn Thư Q2:101) with J2-601 and J2-604 Tử Tức scope notices properly pinned."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Conversation ID c3fbb4ee-e33c-412f-9a77-88c611cf3dba; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6bHVjX3NpOnR1X3R1Yzox.bundle.json (reviewedDigest 8ecaae3cb8c50836c7c0ccb5e81e30a81058ef959b89f6e15fe609ed5003c105); checked supporting-general-basis-79.txt:L28 and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T01:32:00Z",
+  "reviewedDigest": "8ecaae3cb8c50836c7c0ccb5e81e30a81058ef959b89f6e15fe609ed5003c105",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6bHVjX3NpOnR1X3R1Yzox",
+  "summary": "Approved P2:luc_si:tu_tuc:1 under b3-ai-editorial-rubric/1. All seven dimensions pass: faithful controlled derived projection to Tử Tức, favourable polarity preserved, J2-601/J2-604 scope notices and non-medical/non-fertility disclaimer included, clean Vietnamese, and unresolved status preserved.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

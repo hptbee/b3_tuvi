@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithful controlled Level-C derived projection of phong_cao general basis (line 66, Tan Bien shared Thai Phu-Phong Cao entry) onto phu_mau preserving mixed polarity, 8-palace separation note, and J2-818 section scope notice."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review in Conversation ID 048e239d-2ad1-4852-a49f-98270f6ee354; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6cGhvbmdfY2FvOnBodV9tYXU6MQ.bundle.json; reviewedDigest cf1ab382ac2770089751b4d5b005a1248a48284453797a64a062e6ba3623fbfa; cross-checked against supporting-general-basis-79.txt, SUP-LEVELC.ai-delegated.v2.json, supporting-star-release.v1.json, and SUPPORTING_DECISION_CONTRACT_LEVELC.md.",
+  "reviewedAt": "2026-12-07T01:32:00Z",
+  "reviewedDigest": "cf1ab382ac2770089751b4d5b005a1248a48284453797a64a062e6ba3623fbfa",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6cGhvbmdfY2FvOnBodV9tYXU6MQ",
+  "summary": "Approved P2:phong_cao:phu_mau:1 under b3-ai-editorial-rubric/1 and MDC-LEVELC/1#OD-SUP-DERIVED-01: all 7 dimensions pass with faithful mixed-polarity projection (unsoftened favourable and unfavourable traits), J2-818 phu_mau scope notice, and unresolved source/rights statuses.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

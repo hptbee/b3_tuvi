@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Conversation ID cfb4594c-a246-4d15-be2f-58111b0ebd63; profile carbon-high-editorial; model gemini-4-carbon-high; reviewed v3u-UDI6bHVjX3NpOnRoaWVuX2RpOjE.bundle.json (reviewedDigest f1053d692512d4bb2dfc82fa9301c819c0492d1216c2ed5595bfc9047eeb6156) against supporting-general-basis-79.txt (L28), SUP-LEVELC.ai-delegated.v2.json, and SUPPORTING_DECISION_CONTRACT_LEVELC.md.",
+  "reviewedAt": "2026-12-07T01:32:00Z",
+  "reviewedDigest": "f1053d692512d4bb2dfc82fa9301c819c0492d1216c2ed5595bfc9047eeb6156",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6bHVjX3NpOnRoaWVuX2RpOjE",
+  "summary": "Approved under b3-ai-editorial-rubric/1: P2:luc_si:thien_di:1 faithfully projects the Toàn Thư Q2 L101 Lực Sĩ gloss onto Thiên Di under MDC-LEVELC/1 without physical-strength invention, preserves favourable polarity, and keeps sourceAuthentication/rights UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

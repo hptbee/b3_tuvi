@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "LEVELC-BASIS-LONG_DUC:L77",
+          "severity": "INFO",
+          "text": "Faithful MDC-LEVELC/1 controlled projection from released long_duc general profile (joint Long Đức – Phúc Đức entry, Thủy, favourable) to cung Tử Tức with explicit no-direct-clause disclosure and J2-601/J2-604 notices."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Conversation ID ba350f8f-e2e7-4e2d-8887-49e9971f2047; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6bG9uZ19kdWM6dHVfdHVjOjE.bundle.json; reviewedDigest 356ea2e0a4f98f498116824c05cc9ce917e260002c8d0d5fe705b7ed82d3f8a0; checked docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt (L77) and docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T01:32:00Z",
+  "reviewedDigest": "356ea2e0a4f98f498116824c05cc9ce917e260002c8d0d5fe705b7ed82d3f8a0",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6bG9uZ19kdWM6dHVfdHVjOjE",
+  "summary": "Approved P2:long_duc:tu_tuc:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01: all 7 b3-ai-editorial-rubric/1 dimensions pass, including J2-601/J2-604 tu_tuc notices, non-prediction fertility caution, and UNRESOLVED sourceAuthentication/rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

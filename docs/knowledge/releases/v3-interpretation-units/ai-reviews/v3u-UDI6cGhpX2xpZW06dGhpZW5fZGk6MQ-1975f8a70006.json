@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithfully projects released general profile for phi_liem (line 31, Toàn Thư q.2 line 106: Hỏa, chủ cô, homonym disambiguated) to thien_di under MDC-LEVELC/1#OD-SUP-DERIVED-01."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session 96c780a3-a7a7-4e3e-996a-e1280d4ce196, profile carbon-high-editorial, model gemini-4-carbon-high, bundle v3u-UDI6cGhpX2xpZW06dGhpZW5fZGk6MQ.bundle.json, reviewedDigest 1975f8a7000681e6f02cb9846838b3b14f2da73b65b380c84f218a78fb4e5f78; cross-checked against supporting-general-basis-79.txt (line 31) and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T01:32:00Z",
+  "reviewedDigest": "1975f8a7000681e6f02cb9846838b3b14f2da73b65b380c84f218a78fb4e5f78",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6cGhpX2xpZW06dGhpZW5fZGk6MQ",
+  "summary": "Approved P2:phi_liem:thien_di:1 under b3-ai-editorial-rubric/1: controlled Level-C derived projection preserves unfavourable polarity (chủ cô) without euphemism, disambiguates the homonymous Phi Liêm star, maintains natal occupation scope, and keeps authentication/rights UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

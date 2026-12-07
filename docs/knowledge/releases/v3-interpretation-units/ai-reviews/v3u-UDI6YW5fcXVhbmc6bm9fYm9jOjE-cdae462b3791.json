@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithful controlled Level-C derived projection of an_quang general basis (line 62, Tan Bien shared An Quang-Thien Quy entry) onto no_boc with explicit shared-entry and no-direct-clause disclosures."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review in Conversation ID 048e239d-2ad1-4852-a49f-98270f6ee354; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6YW5fcXVhbmc6bm9fYm9jOjE.bundle.json; reviewedDigest cdae462b3791f399f14c632237a94601cbd1b47590369d3f589ebcff3de6c31a; cross-checked against supporting-general-basis-79.txt, SUP-LEVELC.ai-delegated.v2.json, supporting-star-release.v1.json, and SUPPORTING_DECISION_CONTRACT_LEVELC.md.",
+  "reviewedAt": "2026-12-07T01:32:00Z",
+  "reviewedDigest": "cdae462b3791f399f14c632237a94601cbd1b47590369d3f589ebcff3de6c31a",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6YW5fcXVhbmc6bm9fYm9jOjE",
+  "summary": "Approved P2:an_quang:no_boc:1 under b3-ai-editorial-rubric/1 and MDC-LEVELC/1#OD-SUP-DERIVED-01: all 7 dimensions pass with faithful shared-entry projection, exact occupation condition, preserved favourable polarity, and unresolved source/rights statuses.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

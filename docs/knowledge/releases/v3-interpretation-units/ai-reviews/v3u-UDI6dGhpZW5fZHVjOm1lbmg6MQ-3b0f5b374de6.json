@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2] / LEVELC-BASIS-THIEN_DUC:69",
+          "severity": "INFO",
+          "text": "Controlled Level-C projection faithfully reflects Thiên Đức general basis (line 69) and explicitly discloses absence of a direct 12-palace classical clause for Mệnh."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent AI editorial review session 392a4318-4e63-4d7b-a7fa-3b149a8d2336, profile carbon-high-editorial, model gemini-4-carbon-high; inspected bundle v3u-UDI6dGhpZW5fZHVjOm1lbmg6MQ.bundle.json (reviewedDigest 3b0f5b374de61df625ee5f3267722592f2c843140f78ae6575ae32d1b5a387fe) against supporting-general-basis-79.txt (line 69) and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T01:32:00Z",
+  "reviewedDigest": "3b0f5b374de61df625ee5f3267722592f2c843140f78ae6575ae32d1b5a387fe",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZW5fZHVjOm1lbmg6MQ",
+  "summary": "Approved P2:thien_duc:menh:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01: faithful controlled projection from Thiên Đức general basis (favourable polarity and Đào/Hồng condition preserved, shared Thiên Đức–Nguyệt Đức entry and default placement disclosed, non-medical caution present, sourceAuthentication and rights UNRESOLVED).",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

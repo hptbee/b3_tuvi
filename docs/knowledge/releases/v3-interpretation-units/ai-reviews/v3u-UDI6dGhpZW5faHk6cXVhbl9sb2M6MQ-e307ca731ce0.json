@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "LEVELC-BASIS-THIEN_HY:L26",
+          "severity": "INFO",
+          "text": "Controlled Level-C projection faithful to retained general profile of Thiên Hỷ for Quan Lộc without fabricating palace-specific clauses."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Conversation ID c3fbb4ee-e33c-412f-9a77-88c611cf3dba; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dGhpZW5faHk6cXVhbl9sb2M6MQ.bundle.json (reviewedDigest e307ca731ce08133c0f9aa81701eabe26e78119ad0c18aff1dc7ea829458e1f3); checked supporting-general-basis-79.txt:L26 and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T01:32:00Z",
+  "reviewedDigest": "e307ca731ce08133c0f9aa81701eabe26e78119ad0c18aff1dc7ea829458e1f3",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZW5faHk6cXVhbl9sb2M6MQ",
+  "summary": "Approved P2:thien_hy:quan_loc:1 under b3-ai-editorial-rubric/1. All seven dimensions pass: faithful controlled derived projection to Quan Lộc, favourable polarity preserved, accurate conditions and disambiguations, clean Vietnamese, and unresolved status preserved.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "LEVELC-BASIS-BAC_SI:L27",
+          "severity": "INFO",
+          "text": "Controlled Level-C projection faithful to released general profile of Bác Sĩ (Toàn Thư Q2:100) for Nô Bộc without fabricating palace-specific clauses."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Conversation ID c3fbb4ee-e33c-412f-9a77-88c611cf3dba; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6YmFjX3NpOm5vX2JvYzox.bundle.json (reviewedDigest fbaaeb38c0d77099b9f4846ad0e6b2ad3e0053900225b0edebf5e4e1feef5018); checked supporting-general-basis-79.txt:L27 and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T01:32:00Z",
+  "reviewedDigest": "fbaaeb38c0d77099b9f4846ad0e6b2ad3e0053900225b0edebf5e4e1feef5018",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6YmFjX3NpOm5vX2JvYzox",
+  "summary": "Approved P2:bac_si:no_boc:1 under b3-ai-editorial-rubric/1. All seven dimensions pass: faithful controlled derived projection to Nô Bộc with scope boundary against general friendships, favourable polarity preserved, clean Vietnamese, and unresolved status preserved.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

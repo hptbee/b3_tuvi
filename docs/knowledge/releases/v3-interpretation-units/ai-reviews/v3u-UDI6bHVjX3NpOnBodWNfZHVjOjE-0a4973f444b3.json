@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "LEVELC-BASIS-LUC_SI:L28",
+          "severity": "INFO",
+          "text": "Controlled Level-C projection faithful to released general profile of Lực Sĩ (Toàn Thư Q2:101) for Phúc Đức without fabricating palace-specific clauses."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Conversation ID c3fbb4ee-e33c-412f-9a77-88c611cf3dba; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6bHVjX3NpOnBodWNfZHVjOjE.bundle.json (reviewedDigest 0a4973f444b334e7923c9fd828eac45e037bab0706f859f06030bc60ff8d105c); checked supporting-general-basis-79.txt:L28 and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T01:32:00Z",
+  "reviewedDigest": "0a4973f444b334e7923c9fd828eac45e037bab0706f859f06030bc60ff8d105c",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6bHVjX3NpOnBodWNfZHVjOjE",
+  "summary": "Approved P2:luc_si:phuc_duc:1 under b3-ai-editorial-rubric/1. All seven dimensions pass: faithful controlled derived projection to Phúc Đức, favourable polarity preserved, accurate conditions and disclosures, clean Vietnamese, and unresolved status preserved.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

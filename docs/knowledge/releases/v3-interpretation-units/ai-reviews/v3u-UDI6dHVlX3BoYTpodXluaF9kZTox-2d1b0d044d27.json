@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "LEVELC-BASIS-TUE_PHA:L22",
+          "severity": "INFO",
+          "text": "Controlled Level-C projection faithful to released general profile of Tuế Phá (Tân Biên 3.62) for Huynh Đệ without fabricating palace-specific clauses."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Conversation ID c3fbb4ee-e33c-412f-9a77-88c611cf3dba; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dHVlX3BoYTpodXluaF9kZTox.bundle.json (reviewedDigest 2d1b0d044d27c9b8a93c591c9593ad0be8335ff114d480efbb087913a4285f90); checked supporting-general-basis-79.txt:L22 and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T01:32:00Z",
+  "reviewedDigest": "2d1b0d044d27c9b8a93c591c9593ad0be8335ff114d480efbb087913a4285f90",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dHVlX3BoYTpodXluaF9kZTox",
+  "summary": "Approved P2:tue_pha:huynh_de:1 under b3-ai-editorial-rubric/1. All seven dimensions pass: faithful controlled derived projection to Huynh Đệ, unfavourable polarity preserved without euphemism, accurate conditions and disclosures, clean Vietnamese, and unresolved status preserved.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

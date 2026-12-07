@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2] / LEVELC-BASIS-PHONG_CAO:66",
+          "severity": "INFO",
+          "text": "Controlled Level-C projection faithfully reflects Phong Cáo general basis (line 66) and explicitly discloses absence of a direct 12-palace classical clause for Phu Thê."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent AI editorial review session 392a4318-4e63-4d7b-a7fa-3b149a8d2336, profile carbon-high-editorial, model gemini-4-carbon-high; inspected bundle v3u-UDI6cGhvbmdfY2FvOnBodV90aGU6MQ.bundle.json (reviewedDigest 3aca1f63f43bc91f584b86f518df4010dbf709b04958b54c75679f20bb40cf2f) against supporting-general-basis-79.txt (line 66) and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T01:32:00Z",
+  "reviewedDigest": "3aca1f63f43bc91f584b86f518df4010dbf709b04958b54c75679f20bb40cf2f",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6cGhvbmdfY2FvOnBodV90aGU6MQ",
+  "summary": "Approved P2:phong_cao:phu_the:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01: faithful controlled projection from Phong Cáo general basis (mixed polarity preserved, shared Thai Phụ–Phong Cáo entry and 8-palace separation disclosed, non-predictive marriage caution present, sourceAuthentication and rights UNRESOLVED).",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

@@ -213,8 +213,8 @@ export function verifyWave25Revisions33Submission() {
   // Live HEAD closure verification (0 hard failures, 0 new offenders under PR #968 lint)
   const liveArtifact = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8'));
   assertCondition(
-    liveArtifact.candidates.length === 323
-      && liveArtifact.candidates.filter((c) => c.publication === 'released').length === 312,
+    liveArtifact.candidates.length === 462
+      && liveArtifact.candidates.filter((c) => c.publication === 'released').length === 451,
     'Live v3-release 270/323 count drift',
   );
   const liveInputs = readV3Inputs(V3_LIBRARY, REPO_ROOT + path.sep);

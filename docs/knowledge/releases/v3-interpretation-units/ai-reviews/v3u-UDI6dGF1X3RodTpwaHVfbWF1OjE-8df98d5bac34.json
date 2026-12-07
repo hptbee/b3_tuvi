@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithfully projects released general profile for tau_thu (line 30, Toàn Thư q.2 line 105: Kim, chủ phúc lộc) to phu_mau with J2-818 section scope notice under MDC-LEVELC/1#OD-SUP-DERIVED-01."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session 96c780a3-a7a7-4e3e-996a-e1280d4ce196, profile carbon-high-editorial, model gemini-4-carbon-high, bundle v3u-UDI6dGF1X3RodTpwaHVfbWF1OjE.bundle.json, reviewedDigest 8df98d5bac34bf8310b1e2db6bf6bb76855ac2e612d2266a682f62b6bdeb9fe7; cross-checked against supporting-general-basis-79.txt (line 30) and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T01:32:00Z",
+  "reviewedDigest": "8df98d5bac34bf8310b1e2db6bf6bb76855ac2e612d2266a682f62b6bdeb9fe7",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGF1X3RodTpwaHVfbWF1OjE",
+  "summary": "Approved P2:tau_thu:phu_mau:1 under b3-ai-editorial-rubric/1: controlled Level-C derived projection is faithful to the released general profile, includes J2-818 Phu Mẫu scope notice, avoids extrapolating beyond phúc lộc, and keeps authentication/rights UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

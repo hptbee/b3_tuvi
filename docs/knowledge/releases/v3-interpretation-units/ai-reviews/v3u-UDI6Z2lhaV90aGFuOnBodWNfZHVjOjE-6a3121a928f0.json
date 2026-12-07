@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Conversation ID cfb4594c-a246-4d15-be2f-58111b0ebd63; profile carbon-high-editorial; model gemini-4-carbon-high; reviewed v3u-UDI6Z2lhaV90aGFuOnBodWNfZHVjOjE.bundle.json (reviewedDigest 6a3121a928f00d919f2dc1bf4f3d998e233e6be85e78ee661c589fd9f415ca0d) against supporting-general-basis-79.txt (L39), SUP-LEVELC.ai-delegated.v2.json, and SUPPORTING_DECISION_CONTRACT_LEVELC.md.",
+  "reviewedAt": "2026-12-07T01:32:00Z",
+  "reviewedDigest": "6a3121a928f00d919f2dc1bf4f3d998e233e6be85e78ee661c589fd9f415ca0d",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6Z2lhaV90aGFuOnBodWNfZHVjOjE",
+  "summary": "Approved under b3-ai-editorial-rubric/1: P2:giai_than:phuc_duc:1 faithfully projects the shared Giải Thần general profile onto Phúc Đức under MDC-LEVELC/1, discloses the 3-star shared basis and Điền Trạch/Tài Bạch adverse scope boundary, and keeps sourceAuthentication/rights UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}
