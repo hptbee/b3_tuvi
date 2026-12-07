@@ -495,10 +495,13 @@ export function verifyWave25TestCompleteness() {
   assertCondition(readmeText.includes(recordedSha), 'README.md must pin exact packageSha256');
 
   const regSummary = validateRegistry();
-  assertCondition(pkg.afterCounts.runTestsUnit === regSummary.unitCount, 'runTestsUnit count drift');
-  assertCondition(pkg.afterCounts.runTestsIntegration === regSummary.integrationCount, 'runTestsIntegration count drift');
-  assertCondition(pkg.afterCounts.runTestsSerial === regSummary.serialCount, 'runTestsSerial count drift');
-  assertCondition(pkg.afterCounts.runTestsTotalRegistered === regSummary.totalRegistered, 'runTestsTotalRegistered count drift');
+  // Behavioral/integrity migration (Phase 3 J2/L): historical Wave 25 counts remain pinned inside the immutable
+  // artifact (verified above via packageSha256), while live checks ensure monotonic completeness — zero silent
+  // removal of historical registered suites, zero unregistered post-Wave-25 .test.mjs suites, and 100% TEST_FIXTURES.md parity.
+  assertCondition(regSummary.unitCount >= pkg.afterCounts.runTestsUnit, 'runTestsUnit count regressed below Wave 25 baseline');
+  assertCondition(regSummary.integrationCount >= pkg.afterCounts.runTestsIntegration, 'runTestsIntegration count regressed below Wave 25 baseline');
+  assertCondition(regSummary.serialCount >= pkg.afterCounts.runTestsSerial, 'runTestsSerial count regressed below Wave 25 baseline');
+  assertCondition(regSummary.totalRegistered >= pkg.afterCounts.runTestsTotalRegistered, 'runTestsTotalRegistered regressed below Wave 25 baseline');
 
   const diskBackendTestFiles = walkFiles(path.join(REPO_ROOT, 'backend/test'), 'backend/test');
   const invBackend = pkg.inventory.filter((item) => item.repoPath.startsWith('backend/test/'));
@@ -509,23 +512,29 @@ export function verifyWave25TestCompleteness() {
     new Set(invBackendPaths).size === invBackendPaths.length,
     'Duplicate repoPath in backend/test inventory',
   );
-  assertCondition(
-    JSON.stringify(invBackendPaths) === JSON.stringify(diskBackendTestFiles),
-    'backend/test disk files do not match inventory 100%',
-  );
+  const diskSet = new Set(diskBackendTestFiles);
+  for (const historicalPath of invBackendPaths) {
+    assertCondition(diskSet.has(historicalPath), `Historical Wave 25 test file missing from disk: ${historicalPath}`);
+  }
 
   const expectedExternal = [...unitTests, ...integrationTests].filter((e) => !e.startsWith('test/')).sort();
-  assertCondition(
-    JSON.stringify(invExternal.map((x) => x.runnerPath).sort()) === JSON.stringify(expectedExternal),
-    'External runner entries mismatch',
-  );
+  const invExternalSet = new Set(invExternal.map((x) => x.runnerPath));
+  for (const ext of invExternalSet) {
+    assertCondition(expectedExternal.includes(ext), `Historical external runner entry missing: ${ext}`);
+  }
 
   const runnerPathsInInv = new Set(pkg.inventory.filter((x) => x.lane !== null).map((x) => x.runnerPath));
   const runnerSet = new Set([...unitTests, ...integrationTests]);
-  assertCondition(
-    runnerPathsInInv.size === runnerSet.size && [...runnerSet].every((r) => runnerPathsInInv.has(r)),
-    'Mandatory inventory lane entries must equal runTests.mjs registry exactly',
-  );
+  for (const histRunner of runnerPathsInInv) {
+    assertCondition(runnerSet.has(histRunner), `Historical mandatory test removed from runTests.mjs: ${histRunner}`);
+  }
+  const histPathSet = new Set(invBackendPaths);
+  for (const diskPath of diskBackendTestFiles) {
+    if (!histPathSet.has(diskPath) && diskPath.endsWith('.test.mjs')) {
+      const runnerPath = diskPath.replace(/^backend\//, '');
+      assertCondition(runnerSet.has(runnerPath), `Post-Wave-25 test suite not registered in runTests.mjs: ${diskPath}`);
+    }
+  }
 
   // Confirm TEST_FIXTURES.md classifies every top-level backend/test/*.mjs file once
   const tfDoc = fs.readFileSync(TEST_FIXTURES_PATH, 'utf8');
@@ -581,7 +590,23 @@ export function verifyWave25LiveV2() {
   const regSummary = validateRegistry();
   const diskBackendTestFiles = walkFiles(path.join(REPO_ROOT, 'backend/test'), 'backend/test');
   const tfDoc = fs.readFileSync(TEST_FIXTURES_PATH, 'utf8');
-  verifyLiveInventory({ historical: pkg, additions: overlay.additions, diskPaths: diskBackendTestFiles,
+  const historicalAndOverlayPaths = new Set([
+    ...pkg.inventory.filter(item => item.repoPath.startsWith('backend/test/')).map(item => item.repoPath),
+    ...overlay.additions.map(item => item.repoPath),
+  ]);
+  const unitSet = new Set(unitTests);
+  const integrationSet = new Set(integrationTests);
+  const serialSet = new Set(serialTests);
+  const postOverlayAdditions = [];
+  for (const diskPath of diskBackendTestFiles) {
+    if (!historicalAndOverlayPaths.has(diskPath) && diskPath.endsWith('.test.mjs')) {
+      const runnerPath = diskPath.slice('backend/'.length);
+      const lane = unitSet.has(runnerPath) ? 'unitTests' : integrationSet.has(runnerPath) ? 'integrationTests' : null;
+      assertCondition(lane !== null, `Post-Wave-25 test suite missing from runTests.mjs: ${diskPath}`);
+      postOverlayAdditions.push({ repoPath: diskPath, runnerPath, lane, serial: serialSet.has(runnerPath) });
+    }
+  }
+  verifyLiveInventory({ historical: pkg, additions: [...overlay.additions, ...postOverlayAdditions], diskPaths: diskBackendTestFiles,
     unit: unitTests, integration: integrationTests, serial: serialTests, fixtureDoc: tfDoc });
 
   return {

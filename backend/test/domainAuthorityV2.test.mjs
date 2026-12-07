@@ -201,6 +201,33 @@ test('pin deletion is refused even after the pin is restored', t => {
     assert(f.base().recordHistoryProblems(v2AdoptionPathFor(D3.id), f.sha).includes('PIN_HISTORY_REWRITTEN'));
 });
 
+test('rename-deletion bypass regression: deleting V2_PINS_PATH or a v2 record while copying its exact bytes to another tracked path is still detected (--no-renames)', t => {
+    const f = fixture(t);
+    const pinsContent = JSON.stringify([f.sha]) + '\n';
+    // Delete V2_PINS_PATH while moving its identical bytes into another PREINDEXED_PATHS entry (triggers Git rename detection without --no-renames).
+    f.del(V2_PINS_PATH);
+    f.put(v2AdoptionPathFor(P2.id), pinsContent);
+    f.commit('rename-like pin deletion');
+    f.del(v2AdoptionPathFor(P2.id));
+    f.put(V2_PINS_PATH, pinsContent);
+    f.accept(f.commit('restore pins after rename-like deletion'));
+    const r = f.load(); closed(r);
+    const probs = f.base().recordHistoryProblems(v2AdoptionPathFor(D3.id), f.sha);
+    assert(probs.includes('PIN_HISTORY_REWRITTEN') || probs.includes('PIN_HISTORY_INVALID'), `expected pin history problem, got ${JSON.stringify(probs)}`);
+
+    // Same attack on a v2 record itself: delete D3 record while copying its exact bytes to P2 path, then restore D3.
+    const g = fixture(t);
+    g.del(v2AdoptionPathFor(D3.id));
+    g.put(v2AdoptionPathFor(P2.id), g.text);
+    g.commit('rename-like record deletion');
+    g.del(v2AdoptionPathFor(P2.id));
+    g.put(v2AdoptionPathFor(D3.id), g.text);
+    g.accept(g.commit('restore record after rename-like deletion'));
+    const r2 = g.load(); closed(r2);
+    const probs2 = g.base().recordHistoryProblems(v2AdoptionPathFor(D3.id), g.sha);
+    assert(probs2.includes('RECORD_HISTORY_CHANGED') || probs2.includes('RECORD_HISTORY_DUPLICATE'), `expected record history problem, got ${JSON.stringify(probs2)}`);
+});
+
 test('cross-contract substitution: D-3 record bytes at the P2-SETS identity are malformed', t => {
     const f = fixture(t);
     f.put(v2AdoptionPathFor(P2.id), f.text); f.accept(f.commit());

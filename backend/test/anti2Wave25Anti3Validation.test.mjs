@@ -17,7 +17,9 @@ test('Wave 25 Workstream E independent validation of Anti 3 Wave 24 engines veri
   assert.equal(res.ownedFilesCount, 6);
   assert.ok(res.jsonLineCount < MAX_JSON_LINES);
   assert.match(res.packageSha256, /^[a-f0-9]{64}$/);
-  assert.equal(res.e01Combo22BypassReproduced, true);
+  assert.equal(res.e01Combo22BypassReproduced, false);
+  assert.equal(res.e01HistoricalBypassReceiptPreserved, true);
+  assert.equal(res.e01Post1009D3ClosedDefaultVerified, true);
   assert.equal(res.e02Combo46ParityVerified, true);
   assert.equal(res.e03Combo01HoaLinhOmissionReproduced, true);
   assert.equal(res.e04Catalog63Total, 63);

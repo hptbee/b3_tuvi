@@ -111,8 +111,8 @@ test('(f) delegated record is inactive without a trusted base, when absent from 
     assert.ok(!TRUSTED_ADOPTION_RECORD_SHA256.includes(sha(text)));
 });
 
-test('the registered delegations are the Owner instructions quoted verbatim (2026-11-09 and 2026-12-06, chat channels) and no others', () => {
-    assert.equal(DELEGATION_INSTRUCTIONS.length, 2);
+test('the registered delegations are the Owner instructions quoted verbatim (2026-11-09, 2026-12-06, and 2026-12-07, chat channels) and no others', () => {
+    assert.equal(DELEGATION_INSTRUCTIONS.length, 3);
     assert.equal(REG.date, '2026-11-09');
     assert.equal(REG.channel, 'chat with Claude Code session');
     assert.match(REG.verbatim, /^Complete the QA and coverage work autonomously\. .* do not repeatedly ask me for approval\.$/);
@@ -123,6 +123,12 @@ test('the registered delegations are the Owner instructions quoted verbatim (202
     assert.equal(reg2.channel, 'chat with Antigravity session');
     assert.equal(reg2.ownerLogin, 'hptbee');
     assert.equal(reg2.verbatim, 'cho prompt để anti làm tiếp đi, có gì cần quyết định thì có Carbon High tự quyết định như trước\nLàm cho xong hết phụ tinh đi');
+    const reg3 = DELEGATION_INSTRUCTIONS[2];
+    assert.equal(reg3.id, 'OWNER-DELEGATION-2026-12-07');
+    assert.equal(reg3.date, '2026-12-07');
+    assert.equal(reg3.channel, 'chat with Antigravity session');
+    assert.equal(reg3.ownerLogin, 'hptbee');
+    assert.equal(reg3.verbatim, 'The Owner authorizes eligible technical, semantic, interpretive, editorial, and domain-contract decisions within this new campaign to be evaluated and selected by Gemini Carbon High (`gemini-4-carbon-high`), following the successful `OD-DEL-CARBON-ULTIMATE-01` precedent.\nWhen directly submitted by the Owner, this instruction provides bounded written delegation for this campaign.');
 });
 
 // ---- (f) through the REAL trusted-base adapter on an isolated synthetic Git history ---------------------------------------------

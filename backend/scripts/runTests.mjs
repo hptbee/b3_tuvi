@@ -443,6 +443,8 @@ export const serialTests = [
     'test/v3ChartReadingsParityAndPerf.test.mjs',
     // Asserts wall-clock latency bounds (< 5000ms avgDefaultMs / avgOptInMs); run alone to avoid CPU contention.
     'test/anti3Wave24IntegrationAndQa.test.mjs',
+    // Runs all 5 Wave 26 Phase 2 deterministic --check verifiers sequentially with --v8-pool-size=1.
+    'test/wave26AdvancedPhase2Verifiers.test.mjs',
 ];
 
 export const integrationTests = [
@@ -566,6 +568,8 @@ export const integrationTests = [
     'test/anti1Wave25Revisions33Submission.test.mjs',
     'test/m6m7Wave12Consistency.test.mjs',
     'test/anti3Wave25IntegrationCacheAndReadiness.test.mjs',
+    // Wave 26 Phase 2 deterministic verifiers registered under Phase 3 single-orchestrator integration:
+    'test/wave26AdvancedPhase2Verifiers.test.mjs',
 ];
 
 // B3_TEST_PHASE selects which part of the registry one invocation runs. `all` (the default) is the original behaviour. The parallel QA

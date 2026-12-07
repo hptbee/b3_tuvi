@@ -63,8 +63,11 @@ describe('Wave 25 Workstream C (C01-C10) — Backend Test Completeness & Runner 
     };
     const basePaths = sampleHistorical.inventory.filter(item => item.repoPath.startsWith('backend/test/')).map(item => item.repoPath);
     const diskPaths = [...basePaths, sampleAddition.repoPath];
+    const sampleUnit = [...sampleHistorical.inventory.filter(item => item.lane === 'unitTests').map(item => item.runnerPath), sampleAddition.runnerPath];
+    const sampleIntegration = sampleHistorical.inventory.filter(item => item.lane === 'integrationTests').map(item => item.runnerPath);
+    const sampleSerial = sampleHistorical.inventory.filter(item => item.serial).map(item => item.runnerPath);
     const fixtureDoc = fs.readFileSync(path.join(REPO_ROOT, 'docs/engineering/TEST_FIXTURES.md'), 'utf8');
-    const input = { historical: sampleHistorical, additions: [sampleAddition], diskPaths, unit: unitTests, integration: integrationTests, serial: serialTests, fixtureDoc };
+    const input = { historical: sampleHistorical, additions: [sampleAddition], diskPaths, unit: sampleUnit, integration: sampleIntegration, serial: sampleSerial, fixtureDoc };
     assert.equal(verifyLiveInventory(input), true);
     const extra = 'backend/test/unapproved.test.mjs';
     assert.throws(() => verifyLiveInventory({ ...input, diskPaths: [...diskPaths, extra] }), /inventory mismatch/);
@@ -74,8 +77,8 @@ describe('Wave 25 Workstream C (C01-C10) — Backend Test Completeness & Runner 
     const changedLane = [{ ...sampleAddition, lane: 'integrationTests' }];
     assert.throws(() => verifyLiveInventory({ ...input, additions: changedLane }), /unitTests mismatch/);
     assert.throws(() => verifyLiveInventory({ ...input, diskPaths: diskPaths.map(p => p === sampleAddition.repoPath ? p.toUpperCase() : p) }), /inventory mismatch/);
-    assert.throws(() => verifyLiveInventory({ ...input, unit: unitTests.filter(p => p !== sampleAddition.runnerPath) }), /unitTests mismatch/);
-    assert.throws(() => verifyLiveInventory({ ...input, serial: [...serialTests, sampleAddition.runnerPath] }), /serialTests mismatch/);
+    assert.throws(() => verifyLiveInventory({ ...input, unit: sampleUnit.filter(p => p !== sampleAddition.runnerPath) }), /unitTests mismatch/);
+    assert.throws(() => verifyLiveInventory({ ...input, serial: [...sampleSerial, sampleAddition.runnerPath] }), /serialTests mismatch/);
     assert.throws(() => verifyLiveInventory({ ...input, fixtureDoc: fixtureDoc.replace('m6m7LiveSuccessor.test.mjs', 'removed') }), /missing or duplicate classification/);
     assert.throws(() => verifyLiveOverlay({ ...overlay, publication: 'RELEASED' }, historical.packageSha256, fs.readFileSync(README_PATH, 'utf8')), /governance locks/);
     assert.throws(() => verifyLiveOverlay({ ...overlay, additions: [sampleAddition] }, historical.packageSha256, fs.readFileSync(README_PATH, 'utf8')), /digest mismatch/);

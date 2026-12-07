@@ -52,18 +52,54 @@ export function makeTrustedBase({ repoRoot, revision, trustedRef = 'refs/remotes
     if (!ancestor(revision, accepted)) fail('NOT_ACCEPTED');
     if (!ancestor(revision, evaluated)) fail('NOT_EVALUATED_ANCESTOR');
 
+    const treeIndexAt = memo(at => {
+        if (!SHA_RE.test(at)) return null;
+        const tree = git(['ls-tree', '-r', '-z', '--full-tree', at, '--', 'docs/planning', 'backend/src/knowledge/semantics/domainContracts']);
+        if (tree.status !== 0) return null;
+        const map = new Map();
+        for (const entry of tree.out.split('\0')) {
+            if (!entry) continue;
+            const tab = entry.indexOf('\t');
+            if (tab < 0) continue;
+            const header = entry.slice(0, tab), file = entry.slice(tab + 1);
+            const [mode, type, sha] = header.split(' ');
+            map.set(file, { mode, type, sha });
+        }
+        return map;
+    });
+    const blobBySha = memo(sha => {
+        if (!SHA_RE.test(sha)) return null;
+        const blob = git(['cat-file', 'blob', sha], { binary: true });
+        if (blob.status !== 0 || !blob.out.equals(Buffer.from(blob.out.toString('utf8'), 'utf8'))) return null;
+        return blob.out.toString('utf8');
+    });
     const blobAt = memo((at, rel) => {
         try {
             if (!SHA_RE.test(at) || !safeRel(rel)) return null;
-            const tree = git(['ls-tree', '-z', '--full-tree', at, '--', rel]);
-            const entries = tree.out.split('\0').filter(Boolean);
-            if (tree.status !== 0 || entries.length !== 1) return null;
-            const [header, file] = entries[0].split('\t');
-            const [mode, type, sha] = header.split(' ');
-            if (file !== rel || type !== 'blob' || !['100644', '100755'].includes(mode) || !SHA_RE.test(sha)) return null;
-            const blob = git(['cat-file', 'blob', sha], {binary: true});
-            if (blob.status !== 0 || !blob.out.equals(Buffer.from(blob.out.toString('utf8'), 'utf8'))) return null;
-            return blob.out.toString('utf8');
+            let meta = null;
+            if (rel.startsWith('docs/planning/') || rel.startsWith('backend/src/knowledge/semantics/domainContracts/')) {
+                const idx = treeIndexAt(at);
+                if (idx) meta = idx.get(rel) ?? null;
+                else {
+                    const tree = git(['ls-tree', '-z', '--full-tree', at, '--', rel]);
+                    const entries = tree.out.split('\0').filter(Boolean);
+                    if (tree.status !== 0 || entries.length !== 1) return null;
+                    const [header, file] = entries[0].split('\t');
+                    const [mode, type, sha] = header.split(' ');
+                    if (file !== rel) return null;
+                    meta = { mode, type, sha };
+                }
+            } else {
+                const tree = git(['ls-tree', '-z', '--full-tree', at, '--', rel]);
+                const entries = tree.out.split('\0').filter(Boolean);
+                if (tree.status !== 0 || entries.length !== 1) return null;
+                const [header, file] = entries[0].split('\t');
+                const [mode, type, sha] = header.split(' ');
+                if (file !== rel) return null;
+                meta = { mode, type, sha };
+            }
+            if (!meta || meta.type !== 'blob' || !['100644', '100755'].includes(meta.mode) || !SHA_RE.test(meta.sha)) return null;
+            return blobBySha(meta.sha);
         } catch { return null; }
     });
     const readText = rel => blobAt(revision, rel);

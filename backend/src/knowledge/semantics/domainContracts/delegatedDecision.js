@@ -40,6 +40,12 @@ export const DELEGATION_INSTRUCTIONS = Object.freeze([Object.freeze({
     channel: 'chat with Antigravity session',
     ownerLogin: BOOTSTRAP_OWNER,
     verbatim: 'cho prompt để anti làm tiếp đi, có gì cần quyết định thì có Carbon High tự quyết định như trước\nLàm cho xong hết phụ tinh đi',
+}), Object.freeze({
+    id: 'OWNER-DELEGATION-2026-12-07',
+    date: '2026-12-07',
+    channel: 'chat with Antigravity session',
+    ownerLogin: BOOTSTRAP_OWNER,
+    verbatim: 'The Owner authorizes eligible technical, semantic, interpretive, editorial, and domain-contract decisions within this new campaign to be evaluated and selected by Gemini Carbon High (`gemini-4-carbon-high`), following the successful `OD-DEL-CARBON-ULTIMATE-01` precedent.\nWhen directly submitted by the Owner, this instruction provides bounded written delegation for this campaign.',
 })]);
 
 export const DELEGATED_KEYS = Object.freeze(['id', 'schema', 'decisionKind', 'status', 'decisionRef', 'statementsSelected', 'scope', 'delegation',
