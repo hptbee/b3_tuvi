@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review in Antigravity Conversation ID 4a30de79-6b65-498f-aee5-b071e7e77c7e, profile carbon-high-editorial, model gemini-4-carbon-high, rubric b3-ai-editorial-rubric/1; reviewed bundle v3u-UDI6ZHVvbmdfcGh1OnRhaV9iYWNoOjE.json (reviewedDigest 04f13d1a9258b70653d19a2d395380382db25d2dea431ce1ed79aca73efa2528), qaReport V3-QA-189 (v3u-UDI6ZHVvbmdfcGh1OnRhaV9iYWNoOjE-fde8cfa69d4a-qa1.json); cross-checked supporting-general-basis-79.txt (line 19), supporting-star-release.v1.json (duong_phu), tuviRules.mjs (line 216), locMap.json, constants.js, palaceCatalog.js, and REVISIONS-44.json.",
+  "reviewedAt": "2026-12-07T13:00:00Z",
+  "reviewedDigest": "04f13d1a9258b70653d19a2d395380382db25d2dea431ce1ed79aca73efa2528",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6ZHVvbmdfcGh1OnRhaV9iYWNoOjE",
+  "summary": "Approved P2:duong_phu:tai_bach:1 (revision 1, V3-QA-189): conditionVi corrects Đường Phù branches to Sửu, Dần, Thìn, Tỵ, Mùi, Thân, Tuất, Hợi matching tuviRules.mjs (locPos - 7); mixed polarity, conditional Hổ co-host caution, controlled derived disclosures for Tài Bạch, and provenance fields pass all 7 rubric dimensions.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

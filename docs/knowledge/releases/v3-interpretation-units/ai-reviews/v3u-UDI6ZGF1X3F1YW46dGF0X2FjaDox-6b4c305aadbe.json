@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session Conversation ID 7625f3d9-64d4-49fd-8b1d-c3502e6025aa; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6ZGF1X3F1YW46dGF0X2FjaDox.json; reviewedDigest 6b4c305aadbe83f8f7f7e69ecf427fde3d0d4fb38a51259015efb52e58854dcc; qaReport V3-QA-331 (v3u-UDI6ZGF1X3F1YW46dGF0X2FjaDox-4c10a97aa35f-qa1.json); checked references: supporting-general-basis-79.txt (line 44), supporting-star-release.v1.json (dau_quan), tuviRules.mjs (line 226), palaceCatalog.js, SUPPORTING_DECISION_CONTRACT_LEVELC.md, INTERPRETATION_EDITORIAL_POLICY.md, RELEASE_GOVERNANCE_V2.md.",
+  "reviewedAt": "2026-12-07T13:00:00Z",
+  "reviewedDigest": "6b4c305aadbe83f8f7f7e69ecf427fde3d0d4fb38a51259015efb52e58854dcc",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6ZGF1X3F1YW46dGF0X2FjaDox",
+  "summary": "Approved P2:dau_quan:tat_ach:1 (revision 1, V3-QA-331 remediation). Unscoped Quan Lộc clause and Tử/Phủ reference are removed from paragraphs[0] and conditionVi, and Quan Lộc scope is explicitly excluded in paragraphs[1]. Preserves classical Tân Biên §3.51 meaning and unsoftened mixed polarity, accurate natal placement formula, strong Rule G non-medical/non-fertility-diagnosis disclaimers for Tật Ách, and MDC-LEVELC/1 disclosures across all seven rubric dimensions.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [
+        {
+          "locator": "publicContent.polarity, editorialDefinition.revision.polarityCorrection, paragraphs[1], cautionVi",
+          "severity": "INFO",
+          "text": "Verified post-release reconciliation from favourable to mixed via bounded polarityCorrection (frozen definition.attributes.valence remains FAVOURABLE per b3-release-policy/3), preserving both the shared 3-star Giai favourable gloss and the basis unfavourable caution without dilution or over-generalization."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [
+        {
+          "locator": "publicContent.sourceExplanationVi",
+          "severity": "LOW",
+          "text": "Sentences 1 and 2 mildly repeat the absence of a standalone 12-palace clause; meaning remains accurate and clear."
+        }
+      ],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent Antigravity session Conversation ID 1ddf061e-8bc8-4183-8f65-6c9660d1bc90, profile carbon-high-editorial, model gemini-4-carbon-high; reviewed bundle v3u-UDI6Z2lhaV90aGFuOmh1eW5oX2RlOjE.json (reviewedDigest 6b2d3d67f443c2568b32973deeb75f5b233c57c6c5e24b8dae2edc4fadb32cc0) for qaReport V3-QA-250 (docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6Z2lhaV90aGFuOmh1eW5oX2RlOjE-ff084da7321f-qa1.json); cross-checked supporting-general-basis-79.txt (line 39), supporting-star-release.v1.json (giai_than), REVISIONS-45.json, v3Revisions.js, v3Content.js, palaceCatalog.js, tuviRules.mjs, SUPPORTING_DECISION_CONTRACT_LEVELC.md, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "reviewedAt": "2026-12-07T14:15:00Z",
+  "reviewedDigest": "6b2d3d67f443c2568b32973deeb75f5b233c57c6c5e24b8dae2edc4fadb32cc0",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6Z2lhaV90aGFuOmh1eW5oX2RlOjE",
+  "summary": "Approved P2:giai_than:huynh_de:1 (qa167-giai_than, REVISIONS-45 / V3-QA-250): polarity is faithfully reconciled to mixed matching polarityCorrection, supporting-general-basis-79.txt line 39, and supporting-star-release.v1.json; ungrounded Toan Thu quyen 2 (153-155) citation is absent in favor of Tan Bien muc Thien Giai - Dia Giai - Giai Than; natal annual-branch placement matches tuviRules.mjs; non-certainty and unresolved source/rights boundaries are preserved.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

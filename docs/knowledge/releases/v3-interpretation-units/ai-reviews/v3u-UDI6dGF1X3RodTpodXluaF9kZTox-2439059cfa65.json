@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[2], publicContent.sourceExplanationVi, publicContent.attributionVi",
+          "severity": "INFO",
+          "text": "Verified V3-QA-228 remediation: false citation to Toàn Thư quyển 2 dòng 162 is removed and replaced with accurate Toàn Thư quyển 3 Phi thiên tam sát scope-limitation provenance (matching w1_juan3_f79_C.txt L27-30), while preserving verified quyển 2 dòng 105 (奏書屬金主福祿) and supporting-star-release.v1.json tau_thu."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Antigravity independent editorial review session Conversation ID 60dfda1c-2a83-4bd0-ae38-142d1d4c8427; profile carbon-high-editorial; model gemini-4-carbon-high; batch qa167-tau_thu; bundle v3u-UDI6dGF1X3RodTpodXluaF9kZTox.json; reviewedDigest 2439059cfa65f9473efc3a033864eb8296ad9dc3e2f2070f5ff5078be1955a62; qaReport V3-QA-228 (v3u-UDI6dGF1X3RodTpodXluaF9kZTox-97d8aa7ff14c-qa1.json); checked supporting-general-basis-79.txt L30, supporting-star-release.v1.json (tau_thu), derived-juan2.txt L105/L162, w1_juan3_f79_C.txt L27-30, bsArray.json, tuviRules.mjs, palaceCatalog.js, REVISIONS-44.json.",
+  "reviewedAt": "2026-12-07T13:00:00Z",
+  "reviewedDigest": "2439059cfa65f9473efc3a033864eb8296ad9dc3e2f2070f5ff5078be1955a62",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGF1X3RodTpodXluaF9kZTox",
+  "summary": "Approved P2:tau_thu:huynh_de:1 (derived_rule, MDC-LEVELC/1#OD-SUP-DERIVED-01) after post-release QA remediation V3-QA-228: false J2:162 citation is removed, Toàn Thư quyển 3 Phi thiên tam sát provenance and quyển 2 dòng 105 basis are accurate, Huynh Đệ palace projection and placement geometry are faithful, favourable polarity and non-certainty disclaimers hold, and all 7 rubric dimensions pass.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session Conversation ID 7625f3d9-64d4-49fd-8b1d-c3502e6025aa; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6ZGF1X3F1YW46ZGllbl90cmFjaDox.json; reviewedDigest 03a4f405fb1a9aac52e02d3ea6deaaad10dcd0bc3c39d68e0ec3a6f272efac16; qaReport V3-QA-328 (v3u-UDI6ZGF1X3F1YW46ZGllbl90cmFjaDox-1372d8e8be61-qa1.json); checked references: supporting-general-basis-79.txt (line 44), supporting-star-release.v1.json (dau_quan), tuviRules.mjs (line 226), palaceCatalog.js, SUPPORTING_DECISION_CONTRACT_LEVELC.md, INTERPRETATION_EDITORIAL_POLICY.md, RELEASE_GOVERNANCE_V2.md.",
+  "reviewedAt": "2026-12-07T13:00:00Z",
+  "reviewedDigest": "03a4f405fb1a9aac52e02d3ea6deaaad10dcd0bc3c39d68e0ec3a6f272efac16",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6ZGF1X3F1YW46ZGllbl90cmFjaDox",
+  "summary": "Approved P2:dau_quan:dien_trach:1 (revision 1, V3-QA-328 remediation). Unscoped Quan Lộc clause and Tử/Phủ reference are removed from paragraphs[0] and conditionVi, and Quan Lộc scope is explicitly excluded in paragraphs[1]. Faithful projection from supporting-star-release.v1.json (Tân Biên §3.51) onto Điền Trạch with unsoftened mixed polarity, verified natal placement formula, Rule G disclaimers, and clean-room provenance passes all seven rubric dimensions.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Antigravity independent review session Conversation ID aaed92a2-d8f7-4ea0-bbb1-2551ed6d352d; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dGhpZW5fa2hvbmc6dGF0X2FjaDox.json (reviewedDigest 9e96060fd42e1d167fdbe4fd41866a9fbcafc082e3876939b33384a83a585426); qaReport V3-QA-308 (v3u-UDI6dGhpZW5fa2hvbmc6dGF0X2FjaDox-0917a1c1b966-qa1.json); checked supporting-general-basis-79.txt:50, supporting-star-release.v1.json (thien_khong), tuviRules.mjs:228, palaceCatalog.js, SUP-LEVELC.ai-delegated.v2.json, and REVISIONS-45.json.",
+  "reviewedAt": "2026-12-07T13:00:00Z",
+  "reviewedDigest": "9e96060fd42e1d167fdbe4fd41866a9fbcafc082e3876939b33384a83a585426",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZW5fa2hvbmc6dGF0X2FjaDox",
+  "summary": "Approved P2:thien_khong:tat_ach:1 revision 1 (V3-QA-308). Standardized placement phrasing to unambiguous Thái Tuế +1 cung theo chiều thuận (Tý -> Sửu) matching tuviRules.mjs:228; preserves unfavourable polarity and unsoftened classical adverse imagery while keeping Mệnh-only clauses scoped, disambiguating Địa Không, and explicitly disclaiming medical diagnosis or personal health prediction (Rule G).",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

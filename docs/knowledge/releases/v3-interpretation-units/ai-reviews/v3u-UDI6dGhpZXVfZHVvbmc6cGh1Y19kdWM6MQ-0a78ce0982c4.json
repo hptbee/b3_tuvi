@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID f591fe18-c3c0-4590-a1ca-17046ba6615e; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dGhpZXVfZHVvbmc6cGh1Y19kdWM6MQ.json; reviewedDigest 0a78ce0982c4a8d2af65584b153f5a26d8d8a23062bc0aa4f8d1d603c769918c; qaReport V3-QA-315 (v3u-UDI6dGhpZXVfZHVvbmc6cGh1Y19kdWM6MQ-e65498ade5b8-qa1.json); checked supporting-general-basis-79.txt (line 21), supporting-star-release.v1.json (thieu_duong), tuviRules.mjs (lines 151-156), palaceCatalog.js, v3Revisions.js, RELEASE_GOVERNANCE_V2.md, INTERPRETATION_EDITORIAL_POLICY.md, and SUPPORTING_DECISION_CONTRACT_LEVELC.md.",
+  "reviewedAt": "2026-12-07T13:00:00Z",
+  "reviewedDigest": "0a78ce0982c4a8d2af65584b153f5a26d8d8a23062bc0aa4f8d1d603c769918c",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZXVfZHVvbmc6cGh1Y19kdWM6MQ",
+  "summary": "Approved P2:thieu_duong:phuc_duc:1 (revision 1 under V3-QA-315). conditionVi now unambiguously states Thái Tuế +1 cung theo chiều thuận (vị trí thứ hai, Tý -> Sửu) matching tuviRules.mjs and discloses non-automated Thái Dương co-occupation checking; polarity favourable and controlled Level-C Phúc Đức projection pass all 7 rubric dimensions with Rule G non-certainty framing preserved.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

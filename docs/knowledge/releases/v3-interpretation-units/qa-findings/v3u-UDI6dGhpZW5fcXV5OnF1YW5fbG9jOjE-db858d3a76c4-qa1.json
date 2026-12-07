@@ -1,0 +1,27 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thien_quy:quan_loc:1",
+  "starId": "v3u-UDI6dGhpZW5fcXV5OnF1YW5fbG9jOjE",
+  "reviewedDigest": "db858d3a76c4915ab6cdf8ef0c2924b969a254a13560a1e504630173e8d46a28",
+  "bundleSha256": "05d967a175bd4b2d3edcca1c9faf28be03c29bfe6e718f757912e656d36ac243",
+  "allegedDefect": "P2:thien_quy:quan_loc:1: out-of-basis \"hệ Thập Bát Phi Tinh\" mention absent from supporting-star-release.v1.json.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "paragraphs[2] and detailVi introduce out-of-basis mention of he Thap Bat Phi Tinh absent from supporting-star-release.v1.json (MDC-LEVELC/1 clean-room whitelist drift)",
+      "evidence": "Verified backend/src/knowledge/stars/supporting-star-release.v1.json entry for thien_quy contains zero occurrences of \"Thập Bát Phi Tinh\" (clean-room whitelist violation under MDC-LEVELC/1).",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Remove out-of-basis \"hệ Thập Bát Phi Tinh\" mention from paragraphs[2] and detailVi via post_release_correction.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "752a6915-f3c0-4363-8974-99a5cce27d51"
+  },
+  "reviewedAt": "2026-12-07T12:00:00Z"
+}

@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session Conversation ID 7625f3d9-64d4-49fd-8b1d-c3502e6025aa; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6ZGF1X3F1YW46dHVfdHVjOjE.json; reviewedDigest fb5c20de8dd865b5677d5c184674ab5d93742007922ef51a96ca49c5d7c02a5d; qaReport V3-QA-333 (v3u-UDI6ZGF1X3F1YW46dHVfdHVjOjE-152beb7170a6-qa1.json); checked references: supporting-general-basis-79.txt (line 44), supporting-star-release.v1.json (dau_quan), tuviRules.mjs (line 226), palaceCatalog.js, sectionScopeNotices.js (J2:601, J2:604), SUPPORTING_DECISION_CONTRACT_LEVELC.md, INTERPRETATION_EDITORIAL_POLICY.md, RELEASE_GOVERNANCE_V2.md.",
+  "reviewedAt": "2026-12-07T13:00:00Z",
+  "reviewedDigest": "fb5c20de8dd865b5677d5c184674ab5d93742007922ef51a96ca49c5d7c02a5d",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6ZGF1X3F1YW46dHVfdHVjOjE",
+  "summary": "Approved P2:dau_quan:tu_tuc:1 (revision 1, V3-QA-333 remediation). Unscoped Quan Lộc clause and Tử/Phủ mention are removed from paragraphs[0] and conditionVi, with Quan Lộc scope explicitly excluded in paragraphs[1]. Preserves exact OD-H5-SCOPE-01 J2:601 and MDC-P2SETS/1 S8 J2:604 Tử Tức companion notices in relationNoticeVi (including the 必然 vs 恐 strength contrast), unsoftened mixed polarity, accurate natal placement geometry, strong Rule G non-medical/non-fertility-prediction disclaimers, and unresolved sourceAuthentication/rights statuses across all seven rubric dimensions.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

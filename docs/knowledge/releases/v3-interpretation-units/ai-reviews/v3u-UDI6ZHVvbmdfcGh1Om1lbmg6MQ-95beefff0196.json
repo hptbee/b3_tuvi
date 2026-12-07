@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review in Antigravity Conversation ID 4a30de79-6b65-498f-aee5-b071e7e77c7e, profile carbon-high-editorial, model gemini-4-carbon-high, rubric b3-ai-editorial-rubric/1; reviewed bundle v3u-UDI6ZHVvbmdfcGh1Om1lbmg6MQ.json (reviewedDigest 95beefff0196e16e202a1bdda9e3143f48cfda530a6580089b276b742ae7984a), qaReport V3-QA-181 (v3u-UDI6ZHVvbmdfcGh1Om1lbmg6MQ-76a68cacaf00-qa1.json); cross-checked supporting-general-basis-79.txt (line 19), supporting-star-release.v1.json (duong_phu), tuviRules.mjs (line 216), locMap.json, constants.js, palaceCatalog.js, and REVISIONS-44.json.",
+  "reviewedAt": "2026-12-07T13:00:00Z",
+  "reviewedDigest": "95beefff0196e16e202a1bdda9e3143f48cfda530a6580089b276b742ae7984a",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6ZHVvbmdfcGh1Om1lbmg6MQ",
+  "summary": "Approved P2:duong_phu:menh:1 (revision 1, V3-QA-181): conditionVi now states the verified 8 Đường Phù branches (Sửu, Dần, Thìn, Tỵ, Mùi, Thân, Tuất, Hợi) matching tuviRules.mjs (locPos - 7) and locMap.json; mixed polarity, conditional Hổ co-host caution, controlled derived disclosures, and unresolved source/rights statuses are faithfully preserved.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

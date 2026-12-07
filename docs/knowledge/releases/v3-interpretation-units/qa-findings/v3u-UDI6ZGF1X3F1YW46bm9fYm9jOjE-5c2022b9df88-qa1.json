@@ -1,0 +1,27 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:dau_quan:no_boc:1",
+  "starId": "v3u-UDI6ZGF1X3F1YW46bm9fYm9jOjE",
+  "reviewedDigest": "5c2022b9df88a11888470564a191dead38da1a5ccfb5cf296cd64ee06f512080",
+  "bundleSha256": "c629a517fdb8a8dc498a507c9cff82d37cf6d1cf12ac97944c1ab56dfdab3b87",
+  "allegedDefect": "P2:dau_quan:no_boc:1: unscoped Quan Lộc clause embedded in paragraphs[0] of non-quan_loc palace (no_boc).",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "paragraphs[0] on non-quan_loc palace embeds unscoped Quan Loc parenthetical clause (\"khi tọa Quan Lộc hội nhiều cát tinh sáng sủa nhất là Tử, Phủ thì chủ phú quý uy danh\") as if applicable to this palace",
+      "evidence": "Verified publicContent.paragraphs[0] of P2:dau_quan:no_boc:1 quotes the Quan Lộc-only clause from Tân Biên mục 3.51 inside the main reading for palace no_boc.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Remove the unscoped Quan Lộc parenthetical from paragraphs[0] (and Tử/Phủ mention from non-quan_loc conditionVi) and explicitly scope it as Quan Lộc-only in paragraphs[1] via post_release_correction.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "752a6915-f3c0-4363-8974-99a5cce27d51"
+  },
+  "reviewedAt": "2026-12-07T12:00:00Z"
+}

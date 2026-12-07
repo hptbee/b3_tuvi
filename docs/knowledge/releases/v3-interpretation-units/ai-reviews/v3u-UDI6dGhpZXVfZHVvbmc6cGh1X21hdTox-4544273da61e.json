@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID f591fe18-c3c0-4590-a1ca-17046ba6615e; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dGhpZXVfZHVvbmc6cGh1X21hdTox.json; reviewedDigest 4544273da61ef19900e3caf61532667f109f4eac313c2d6b59de1ae775c6e25e; qaReport V3-QA-314 (v3u-UDI6dGhpZXVfZHVvbmc6cGh1X21hdTox-390c8b339c4c-qa1.json); checked supporting-general-basis-79.txt (line 21), supporting-star-release.v1.json (thieu_duong), tuviRules.mjs (lines 151-156), palaceCatalog.js, v3Revisions.js, RELEASE_GOVERNANCE_V2.md, INTERPRETATION_EDITORIAL_POLICY.md, and SUPPORTING_DECISION_CONTRACT_LEVELC.md.",
+  "reviewedAt": "2026-12-07T13:00:00Z",
+  "reviewedDigest": "4544273da61ef19900e3caf61532667f109f4eac313c2d6b59de1ae775c6e25e",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZXVfZHVvbmc6cGh1X21hdTox",
+  "summary": "Approved P2:thieu_duong:phu_mau:1 (revision 1 under V3-QA-314). conditionVi resolves the QA defect with unambiguous Thái Tuế +1 cung theo chiều thuận wording (Tý -> Sửu) matching tuviRules.mjs; relationNoticeVi faithfully preserves the Phụ Mẫu J2-818 classical notice with unresolved brightness/day-night disclosure and non-certainty framing; polarity favourable aligns with supporting-general-basis-79.txt line 21 across all 7 rubric dimensions.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

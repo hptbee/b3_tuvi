@@ -1,0 +1,59 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [
+        {
+          "locator": "publicContent.polarity, editorialDefinition.revision.polarityCorrection, publicContent.paragraphs[1], publicContent.cautionVi",
+          "severity": "INFO",
+          "text": "Reconciled polarity to \"mixed\" matching supporting-general-basis-79.txt line 7 and polarityCorrection while frozen definition.attributes.valence stays UNFAVOURABLE; prose preserves full severe malefic strength and limits the mixed nuance strictly to conditional auspicious-star mitigation (lighter_with_auspicious)."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0], publicContent.sourceExplanationVi",
+          "severity": "INFO",
+          "text": "Verified that supporting-star-release.v1.json conditions cites only a Kiếp–Không pair remark for Phúc Đức rather than an independent solo Địa Kiếp twelve-palace clause, confirming the controlled-derivation disclosure is accurate."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID da60b175-1d03-4774-a5ba-2f2e31293b73; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6ZGlhX2tpZXA6cGh1Y19kdWM6MQ.json (reviewedDigest cd9c2597f8c26fb2fb822e9c1e9974eff9e2762ea4d42299db46d0fa1a20f3df); qaReport V3-QA-252 (v3u-UDI6ZGlhX2tpZXA6cGh1Y19kdWM6MQ-f5ef6897fef7-qa1.json); checked supporting-general-basis-79.txt (line 7), supporting-star-release.v1.json (dia_kiep), palaceCatalog.js, tuviRules.mjs (line 165), SUP-LEVELC.ai-delegated.v2.json, SUPPORTING_DECISION_CONTRACT_LEVELC.md, v3Revisions.js, v3Content.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "reviewedAt": "2026-12-07T13:00:00Z",
+  "reviewedDigest": "cd9c2597f8c26fb2fb822e9c1e9974eff9e2762ea4d42299db46d0fa1a20f3df",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6ZGlhX2tpZXA6cGh1Y19kdWM6MQ",
+  "summary": "Approved P2:dia_kiep:phuc_duc:1 post-release QA remediation (V3-QA-252, REVISIONS-45). Polarity is cleanly reconciled to \"mixed\" per supporting-general-basis-79.txt line 7 via polarityCorrection while paragraphs[0..1] and cautionVi retain full classical malefic severity under OD-INTERP-02, accurately project onto Phúc Đức under MDC-LEVELC/1 without claiming an explicit 12-palace verse, preserve the textual witness dispute, and pass all 7 rubric dimensions.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

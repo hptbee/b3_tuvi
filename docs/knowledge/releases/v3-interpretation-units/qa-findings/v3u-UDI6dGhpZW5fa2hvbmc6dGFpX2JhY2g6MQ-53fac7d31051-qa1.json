@@ -1,0 +1,27 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thien_khong:tai_bach:1",
+  "starId": "v3u-UDI6dGhpZW5fa2hvbmc6dGFpX2JhY2g6MQ",
+  "reviewedDigest": "53fac7d31051fe62d55d6d3c8c42a36f801501471ddc279293e675e924354ec7",
+  "bundleSha256": "cb28c24865c893e383e2bb0eccc55da78f2732e1c0e8f81740c9699ac87a55dd",
+  "allegedDefect": "P2:thien_khong:tai_bach:1: contradictory clockwise direction phrasing for Thái Tuế +1 offset.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "conditionVi and prose use contradictory clockwise wording (\"đứng ngay trước cung Thái Tuế một cung theo chiều thuận\") that clashes with thieu_duong (+1) and truc_phu (-1) despite tuviRules.mjs placing Thien Khong at fixChi(thaiTuePos + 1)",
+      "evidence": "Verified backend/src/engine/tuviRules.mjs line 228 places Thiên Không at fixChi(thaiTuePos + 1) (identical branch to Thiếu Dương; e.g. Thái Tuế at Tý -> Thiên Không at Sửu). Prior \"liền trước theo chiều thuận\" phrasing contradicted Trực Phù (-1).",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Standardize conditionVi and cross-referenced fields to unambiguous \"Thái Tuế +1 cung theo chiều thuận\" wording with Tý -> Sửu example via post_release_correction.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "752a6915-f3c0-4363-8974-99a5cce27d51"
+  },
+  "reviewedAt": "2026-12-07T12:00:00Z"
+}

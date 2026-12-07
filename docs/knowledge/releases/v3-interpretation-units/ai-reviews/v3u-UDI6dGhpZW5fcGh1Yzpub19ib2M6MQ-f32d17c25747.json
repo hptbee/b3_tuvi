@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent AI editorial review session Conversation ID 290158e5-29b5-4277-872e-f5574ef2c622; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dGhpZW5fcGh1Yzpub19ib2M6MQ.json (reviewedDigest f32d17c25747a9a053a51895eab0f3739dbaa497535fb1b0340301c4976cb0ae); QA finding V3-QA-283 (v3u-UDI6dGhpZW5fcGh1Yzpub19ib2M6MQ-68448a8fb531-qa1.json); cross-checked supporting-general-basis-79.txt (line 49), supporting-star-release.v1.json (thien_phuc), REVISIONS-45.json, v3Revisions.js, tuviRules.mjs, palaceCatalog.js, SUPPORTING_DECISION_CONTRACT_LEVELC.md, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "reviewedAt": "2026-12-07T13:00:00Z",
+  "reviewedDigest": "f32d17c25747a9a053a51895eab0f3739dbaa497535fb1b0340301c4976cb0ae",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZW5fcGh1Yzpub19ib2M6MQ",
+  "summary": "Approved P2:thien_phuc:no_boc:1 (revision 1 under V3-QA-283). Out-of-basis \"hệ Thập Bát Phi Tinh\" mention is fully removed from paragraphs[2] and detailVi/sourceExplanationVi, restoring MDC-LEVELC/1 clean-room whitelist compliance while preserving favourable polarity, narrow Tân/Quý at Tỵ scope, 8-branch placement geometry, classical Nô Bộc scope boundaries, open verse-scope ambiguity, Rule G framing, and unresolved source authentication/rights disclosures.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

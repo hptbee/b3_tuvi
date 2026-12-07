@@ -1,0 +1,27 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:long_tri:tat_ach:1",
+  "starId": "v3u-UDI6bG9uZ190cmk6dGF0X2FjaDox",
+  "reviewedDigest": "19821c92b0e65494be909d032b0279896fec02da4eace779a0a19fe41bf8eadc",
+  "bundleSha256": "a5f3c7f262cac3de726d854c1fada036bdd72fb8d44c4d566a181c04086fa6dc",
+  "allegedDefect": "P2:long_tri:tat_ach:1: false provenance citation to Tử Vi Đẩu Số Toàn Thư quyển 2 dòng 120 (actually Văn Xương/Văn Khúc).",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "paragraphs[0], detailVi, and attributionVi falsely cite Tu Vi Dau So Toan Thu quyen 2 dong 120 (J2:120 is actually Van Xuong/Van Khuc); supporting-star-release.v1.json grounds Long Tri solely in Toan Tap quyen 3",
+      "evidence": "Verified derived-juan2.txt line 120 is Văn Xương/Văn Khúc prose, not Long Trì; backend/src/knowledge/stars/supporting-star-release.v1.json grounds long_tri solely in the placement verse of Tử Vi Đẩu Số Toàn Tập quyển 3 (sourceAuthentication: UNRESOLVED).",
+      "severity": "HIGH",
+      "servingUnsafe": true
+    }
+  ],
+  "recommendedFix": "Remove false Toàn Thư quyển 2 dòng 120 citation from paragraphs[0], detailVi, and attributionVi, aligning provenance accurately to Toàn Tập quyển 3 via post_release_correction.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "752a6915-f3c0-4363-8974-99a5cce27d51"
+  },
+  "reviewedAt": "2026-12-07T12:00:00Z"
+}

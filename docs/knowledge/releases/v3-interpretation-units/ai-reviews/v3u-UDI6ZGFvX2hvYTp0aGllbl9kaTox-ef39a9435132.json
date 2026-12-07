@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent Antigravity review session Conversation ID 40d0a1f7-db88-45e6-a89e-9ca1148bca3e; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6ZGFvX2hvYTp0aGllbl9kaTox.json (reviewedDigest ef39a9435132bf06c5cfad229615d476d5ad1dc2f79bc6cd1b3658093aded0d4); qaReport V3-QA-342 (v3u-UDI6ZGFvX2hvYTp0aGllbl9kaTox-f5b5bad3551b-qa1.json); checked references: supporting-general-basis-79.txt (line 51), supporting-star-release.v1.json (dao_hoa), palaceCatalog.js, SUP-LEVELC.ai-delegated.v2.json, v3Revisions.js, v3Content.js, RELEASE_GOVERNANCE_V2.md, INTERPRETATION_EDITORIAL_POLICY.md.",
+  "reviewedAt": "2026-12-07T13:00:00Z",
+  "reviewedDigest": "ef39a9435132bf06c5cfad229615d476d5ad1dc2f79bc6cd1b3658093aded0d4",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6ZGFvX2hvYTp0aGllbl9kaTox",
+  "summary": "Approved P2:dao_hoa:thien_di:1 post-release QA remediation (V3-QA-342): polarity is reconciled from unconditional unfavourable to mixed via polarityCorrection matching sole source (Toan Tap quyen 3 leaving Mao/Ngo unjudged) while preserving Dau/Ty adverse clauses without softening; all 7 rubric dimensions pass.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

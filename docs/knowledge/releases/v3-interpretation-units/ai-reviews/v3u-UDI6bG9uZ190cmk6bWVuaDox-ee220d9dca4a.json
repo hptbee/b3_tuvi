@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session Conversation ID 3e3c9eae-e729-43d8-9760-670c02c27cf5, profile carbon-high-editorial, model gemini-4-carbon-high, rubric b3-ai-editorial-rubric/1. Reviewed bundle v3u-UDI6bG9uZ190cmk6bWVuaDox.json (reviewedDigest ee220d9dca4a6790d2e0b73fde6c400dfffedef08854ed30a9385dae910e9993) for QA finding V3-QA-193 (v3u-UDI6bG9uZ190cmk6bWVuaDox-b4a4c19b3587-qa1.json). Cross-checked against supporting-general-basis-79.txt line 48, supporting-star-release.v1.json (long_tri), tuviRules.mjs line 181, palaceCatalog.js, SUP-LEVELC.ai-delegated.v2.json, derived-juan2.txt line 120, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "reviewedAt": "2026-12-07T13:00:00Z",
+  "reviewedDigest": "ee220d9dca4a6790d2e0b73fde6c400dfffedef08854ed30a9385dae910e9993",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6bG9uZ190cmk6bWVuaDox",
+  "summary": "Approved P2:long_tri:menh:1 (revision 1 under V3-QA-193, MDC-LEVELC/1#OD-SUP-DERIVED-01). The false Toàn Thư quyển 2 dòng 120 citation has been completely removed from paragraphs[0], sourceExplanationVi/detailVi, and attributionVi, and provenance is accurately aligned to the released Long Trì general basis from Toàn Tập quyển 3 (phúc nguyên). Polarity (favourable), natal Thìn-from-Tý clockwise placement condition, controlled-derived disclosures, Rule G non-certainty caution, and UNRESOLVED authentication/rights posture all pass across all seven rubric dimensions.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

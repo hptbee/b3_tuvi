@@ -1,0 +1,27 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:giai_than:thien_di:1",
+  "starId": "v3u-UDI6Z2lhaV90aGFuOnRoaWVuX2RpOjE",
+  "reviewedDigest": "1103503eae95462862e3bba56664cec4788fc687c3b5d5efa260fe68cfc96512",
+  "bundleSha256": "44a8bf28e370b3a61298fdebac1df00fc27f94ad2846af90705cea4ef7751182",
+  "allegedDefect": "P2:giai_than:thien_di:1: polarity \"favourable\" diverges from supporting-general-basis-79.txt (\"unfavourable\") without mixed framing.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "polarity is set to favourable from shared 3-star Giai gloss whereas supporting-general-basis-79.txt assigns polarity unfavourable (only star-specific theme is Dien/Tai loss); reconcile polarity to mixed preserving both shared-gloss mitigation and basis caution",
+      "evidence": "Verified supporting-general-basis-79.txt line 39 sets giai_than polarity to \"unfavourable\" (sole star-specific theme is Điền Trạch/Tài Bạch diminution) while supporting-star-release.v1.json includes shared 3-star Giải favourable gloss.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Reconcile polarity to \"mixed\" via bounded polarityCorrection and align paragraphs[1] and cautionVi to preserve both the shared-gloss mitigating note and the basis caution honestly.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "752a6915-f3c0-4363-8974-99a5cce27d51"
+  },
+  "reviewedAt": "2026-12-07T12:00:00Z"
+}

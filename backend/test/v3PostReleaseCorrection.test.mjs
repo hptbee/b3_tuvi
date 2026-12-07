@@ -195,3 +195,13 @@ test('malformed added refs are refused',()=>{
  for(const refs of bad)assert.throws(()=>applyAdded([withAdded(dt,refs,mot(),[])]),/V3_REVISION_SOURCE_ADDITION_INVALID/,JSON.stringify(refs).slice(0,80));
  assert.throws(()=>applyAdded([{...withAdded(dt,[j2Ref(604)],mot(),[]),addedSourceRefs:'J2-604'}]),/V3_REVISION_SOURCE_ADDITION_INVALID/);
 });
+
+test('bounded polarityCorrection is refused outside declared Level-C post-release corrections and omitted otherwise',()=>{
+ const plain=apply([revisionOf(dt)]).packet.records.find(r=>r.starId===DT);
+ assert.equal(Object.hasOwn(plain.editorialDefinition.revision,'polarityCorrection'),false);
+ assert.throws(()=>apply([{...revisionOf(dt),polarityCorrection:'mixed'}]),/V3_REVISION_POLARITY_CORRECTION_INVALID/);
+ const raw=readV3Inputs(V3_LIBRARY,root).derivation.packet;
+ const rec=raw.records.find(r=>r.starId===RECORDED_V3_CORRECTIONS['V3-CORR-02'].starId);
+ const rev={...revisionOf(rec,{motivatedBy:{kind:'pre_publication_correction',correctionId:'V3-CORR-02'}}),polarityCorrection:'mixed'};
+ assert.throws(()=>applyV3Revisions(raw,[fileOf([rev])],{},never,()=>true,()=>true,readSource),/V3_REVISION_POLARITY_CORRECTION_NOT_ALLOWED/);
+});
