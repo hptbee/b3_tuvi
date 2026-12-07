@@ -84,7 +84,8 @@
     "docs/engineering/release-preparation/nod-wave-units/thien-di-w7-nod.json": "72e48174e6842d66b24c33a6311267c7fd246d9008c9e212006de1fa74ecfa81",
     "docs/engineering/release-preparation/nod-wave-units/phu-the-td-w72-nod.json": "be3ed00eef9c29f57051ee5c9d7bb919c11a736cc6e93886a54f8658feabcfff",
     "docs/engineering/release-preparation/nod-wave-units/phu-mau-td-w72-nod.json": "1a0f9fb9fd4d4a55c11d8adab6ae1b09a0651645653027098ea5c8e68809e840",
-    "docs/engineering/release-preparation/nod-wave-units/dien-trach-td-w72-nod.json": "e8482ecf56ca801ba8aa5a8cb2a3928e81f955c915d3652e5fc3c1c9b1a7e4ff"
+    "docs/engineering/release-preparation/nod-wave-units/dien-trach-td-w72-nod.json": "e8482ecf56ca801ba8aa5a8cb2a3928e81f955c915d3652e5fc3c1c9b1a7e4ff",
+    "docs/knowledge/research/v3-p2-tu-tuc-cu-mon-successor/tu-tuc-units-cm2.json": "14face6dbb5604f153b09dcb8b9348a9ab9e4e9168319699fedd0b23076ea3a7"
   },
   "families": [
     {
@@ -1314,6 +1315,21 @@
       "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
       "units": {
         "P2:thai_duong:dien_trach:1": "bf0e56e9f3247ce0b2c1f52e2a9f513e421bd47fc18f890e1ca2a22ec3fabb51"
+      }
+    },
+    {
+      "id": "tutuccm2",
+      "palace": "tu_tuc",
+      "packetRef": "docs/knowledge/research/v3-p2-tu-tuc-cu-mon-successor/tu-tuc-units-cm2.json",
+      "stars": [
+        "cu_mon"
+      ],
+      "packet": "39089a147e4f3fc00c3f64e7f3cdc7494a0a1da6dbc932e9d4730a1059ea3fa9",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:cu_mon:tu_tuc:2": "0388697b9273e0014cf10cf6f2c36bca8e49d7bf90445ad2c5235a5fa06a197b"
       }
     }
   ]

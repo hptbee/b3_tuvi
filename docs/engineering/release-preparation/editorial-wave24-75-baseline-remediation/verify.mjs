@@ -367,7 +367,7 @@ export function verifyWave24Editorial75Remediation() {
   const liveInputs = readV3Inputs(V3_LIBRARY, REPO_ROOT + path.sep);
   assertCondition(!liveInputs.revisionProblem, `live readV3Inputs revisionProblem: ${liveInputs.revisionProblem}`);
   assertCondition(
-    liveArtifact.candidates.length === 281 && liveArtifact.candidates.filter((c) => c.publication === 'released').length === 270,
+    liveArtifact.candidates.length === 323 && liveArtifact.candidates.filter((c) => c.publication === 'released').length === 312,
     'Live v3-release must keep 270/281 released',
   );
   assertCondition(

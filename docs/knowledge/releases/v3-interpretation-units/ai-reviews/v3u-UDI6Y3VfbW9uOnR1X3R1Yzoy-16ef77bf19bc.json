@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6Y3VfbW9uOnR1X3R1Yzoy",
+  "reviewedDigest": "16ef77bf19bcff4e1e88e966b0bbb96121934b2cd8578e674d261815c81e6947",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T18:24:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs[0] and sourceExplanationVi faithfully render J2:617 天機同一人 (“đồng cung Thiên Cơ thì ‘nhất nhân’, tức có một con”) alongside its immediate context 有吉星同二人加空劫全無 and earlier limb 加羊陀火鈴子少, while keeping 巨門入廟二入，先難後易 separate without merging.",
+          "locator": "publicContent.paragraphs; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi, exclusionVi, and relationNoticeVi match definition.condition (same_palace(tu_tuc, [\"cu_mon\", \"thien_co\"]) at Mão/Dậu) and definition.exclusion 1-to-1: host presence of any of the 7 P2-JI auspicious stars excludes (“có hai con”), Lộc Tồn at Tử Tức evaluates UNRESOLVED (correctly noting no third major star can co-occupy with Cự Môn–Thiên Cơ at Mão/Dậu), Hóa Lộc/Quyền/Khoa are disclosed as unevaluated, host presence of any of the 6 malefics excludes (“tử thiểu” / “toàn vô”), opposite-only malefic presence evaluates UNRESOLVED under B3-ADJ-v1-016, and trine-only malefic presence in hai cung tam hợp is explicitly disclosed as unevaluated alongside the wider tam phương tứ chính adverse readings.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; definition.condition; definition.exclusion"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Neutral polarity (neutral / NEUTRAL) accurately reflects 天機同一人, while all adverse limbs and section warnings (“tử thiểu”, “toàn vô”, “hình khắc”, “tất yếu tuyệt tự”, “e không có con”) are preserved at full classical strength without euphemism (OD-INTERP-02).",
+          "locator": "publicContent.polarity; publicContent.paragraphs; publicContent.exclusionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose is idiomatic, clear, properly toned, and free of Han characters, raw internal IDs, markup, control characters, or public rights wording.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Comprehensively discloses P2-JI vs Lộc Tồn wider-arm (and J2:627 “chư sát”) vs Tứ Hóa conventions, PAIR_LEVEL vs ENTRY_LEVEL attachment on 有吉星同二人 and 加羊陀火鈴子少 / 加空劫全無, KONG-A (Địa Không) vs KONG-B (Tuần/Triệt), opposite-palace UNRESOLVED and hai cung tam hợp non-evaluation vs tam phương tứ chính, non-summation with reciprocal Thiên Cơ (J2:607) and supporting-star (J2:623-630) entries, and full J2:601 and J2:604 Tử Tức scope notices (preserving “tất nhiên” vs “e”).",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi and relationNoticeVi properly frame classical child-count and childlessness statements as traditional formulations rather than deterministic fertility predictions.",
+          "locator": "publicContent.cautionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi, sourceDisclosureVi, and all citation SHA-256 pins verify against derived-juan2.txt (J2:601, 604, 607, 617, 623-630), tu-tuc-units-cm2.json, and P2-SETS.adoption.v2.json, with zero public rights claims and UNRESOLVED sourceAuthentication and rights.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. P2:cu_mon:tu_tuc:2 (digest 16ef77bf19bc, tu-tuc-cm2-r2-cohort) faithfully renders J2:617 天機同一人 with complete context, exact Cự Môn–Thiên Cơ co-host conditions and P2-SETS/EX-1/B3-ADJ-v1-016 exclusions, explicit hai cung tam hợp non-evaluation and wider tam phương tứ chính disclosures (satisfying v3TrineDisclosure.test.mjs), full J2:601 and J2:604 Tử Tức scope notices, unsoftened classical polarity, clean Vietnamese hygiene, and UNRESOLVED authentication/rights statuses.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer read-only editorial review (Conversation ID 526f4840-7322-42d5-b508-20ac02a2acb3, profile carbon-high-editorial, model gemini-4-carbon-high) of bundle v3u-UDI6Y3VfbW9uOnR1X3R1Yzoy.json at reviewedDigest 16ef77bf19bcff4e1e88e966b0bbb96121934b2cd8578e674d261815c81e6947 against derived-juan2.txt (J2:601, 604, 607, 617, 623-630), candidates.authored.json (tu-tuc-cm2-r2-cohort), v3TrineDisclosure.test.mjs, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

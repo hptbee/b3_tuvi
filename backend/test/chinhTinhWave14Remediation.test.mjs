@@ -53,7 +53,11 @@ test('Wave 14 Case 2 proof preserves protected registries and demonstrates both 
   assert.equal(p1.decisionFork, 'CASE_2_FROZEN_AST_09A_GAP_PROVEN');
   assert.equal(p1.revisions32Staged, false);
   assert.equal(p1.wave2RemainingRelationsMutated, false);
-  assert.equal(fs.existsSync(path.join(REPO_ROOT, 'docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-32.json')), false);
+  assert.equal(
+    fs.readFileSync(path.join(REPO_ROOT, 'docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-32.json'), 'utf8')
+      .includes(doc.priority1ThatSat19Audit.starId),
+    false,
+  );
 
   const mp = p1.mathematicalProof;
   assert.deepEqual(mp.unit09aConditionTargets, ['menh']);
@@ -89,9 +93,15 @@ test('Wave 14 Case 2 proof preserves protected registries and demonstrates both 
     assert.equal(row.projectedOutcomeWithLivePeerOnly.projectedThatSat19, 'APPLIES_UNDER_CONVENTION');
   }
 
-  // Protected baseline files remain unchanged
-  const v3ReleaseSha = sha256Lf(fs.readFileSync(path.join(REPO_ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8'));
-  assert.equal(v3ReleaseSha, doc.inputPins.v3Release.lfSha256);
+  // Protected Wave 14 baseline checkpoint & frozen Wave 2 files remain unchanged
+  const v3Release289Sha = sha256Lf(execFileSync('git', ['show', '289fc22daa91216d1d4fe85d7d51682536742451:backend/src/knowledge/v3Release/v3-release.v1.json'], {
+    cwd: REPO_ROOT, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024,
+  }));
+  assert.equal(v3Release289Sha, doc.inputPins.v3Release.lfSha256);
+  for (const key of ['wave2bUnits', 'wave2RemainingRelations', 'wave2RelationSuccessors']) {
+    const liveSha = sha256Lf(fs.readFileSync(path.join(REPO_ROOT, doc.inputPins[key].path), 'utf8'));
+    assert.equal(liveSha, doc.inputPins[key].lfSha256, `Frozen ${key} drifted`);
+  }
 });
 
 test('Wave 14 Priority 2 verifies all 13 remaining Major-Star cells stay non-actionable on 289fc22d', () => {

@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6aHV1X2JhdDp0YWlfYmFjaDox",
+  "reviewedDigest": "232878c375f1855a5279007b3cdf9fdb4f41478fd3802350436282cf3715a72d",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T18:24:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "J2:655 opens with 左輔右弼，諸宮富足 (“Tả Phù, Hữu Bật ở các cung đều phú túc”). paragraphs[0] drops 諸宮 (“ở các cung”) and attributes both the MDC-SUPGRP/1#SUP-GRP simultaneous co-occupancy gate (“khi Hữu Bật và Tả Phù đồng thời tọa thủ tại cung Tài Bạch”) and the MDC-SUPCTX/1#SUP-EX1/#SUP-ZONE malefic/Hao/Kỵ host-exclusion convention (“mà không bị lục sát hay Hao Kỵ xâm phạm”) directly to Toàn Thư, while paragraphs[1] attributes “tại bản cung” to “sách ghi” for bare 加羊陀火鈴空劫耗忌 (violating INTERPRETATION_EDITORIAL_POLICY.md Rule D).",
+          "locator": "publicContent.paragraphs"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Under MDC-SUPCTX/1#SUP-EX1 and #SUP-ZONE (definition.exclusion.items[0]: supctx_zone_tail over 6 malefics + dai_hao, tieu_hao at tai_bach; items[1]: star_present(tai_bach, hoa_ky)), publicContent.exclusionVi and conditionVi omit the mandatory hai cung tam hợp (Mệnh, Quan Lộc) non-evaluation disclosure (SAN_FANG_DISCLOSED): when any of the 6 malefics, Đại Hao/Tiểu Hao, or Hóa Kỵ sits only in Mệnh or Quan Lộc, the base reading is NOT excluded. Furthermore, exclusionVi states “nếu sát tinh chỉ ở đối cung ... thì giữ trạng thái chưa xác định” without disclosing that Hóa Kỵ only at đối cung (Phúc Đức) is NOT held UNRESOLVED under star_present(tai_bach, hoa_ky) (when the 5 D-3 tables agree on Hóa Kỵ), and without stating NO_MATCH when Hữu Bật appears at Tài Bạch without Tả Phù.",
+          "locator": "publicContent.exclusionVi; publicContent.conditionVi; definition.exclusion"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity (favourable / FAVOURABLE) of 諸宮富足 is preserved accurately, and paragraphs[1] retains the unsoftened adverse tail meaning 主成敗而不聚 (“chủ về thành bại thất thường, tiền tài khó tích tụ”).",
+          "locator": "publicContent.polarity; publicContent.paragraphs"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose is natural, properly toned, and free of Han characters, raw internal IDs, markup, control characters, or public rights wording.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Omits disclosing: (1) that J2:655 writes 諸宮富足 (“ở các cung đều phú túc”, which has an open broader/distributive reading across palaces) while B3 applies the adopted CO_HOST_ONLY convention (MDC-SUPGRP/1#SUP-GRP) restricting activation to simultaneous Hữu Bật–Tả Phù co-occupancy at Sửu or Mùi; (2) that treating 加羊陀火鈴空劫耗忌，主成敗而不聚 as an exclusion on the first limb (MDC-SUPCTX/1#SUP-EX1), scoping bare “gia” to Tài Bạch with Phúc Đức opposite UNRESOLVED on the 6 malefics and Mệnh/Quan Lộc trines unevaluated (MDC-SUPCTX/1#SUP-ZONE, vs wider tam phương tứ chính), and checking Hóa Kỵ only at bản cung Tài Bạch are adopted project conventions; and (3) reciprocal co-host display alongside P2:ta_phu:tai_bach:1 and co-activation with :2 when a third auspicious star co-occupies.",
+          "locator": "publicContent.exclusionVi; publicContent.cautionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as classical reference rather than a guaranteed financial outcome; zero deterministic medical, mortality, or fertility claims appear.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Violates MDC-SUPGRP/1 Rule 2 (SUPPORTING_DECISION_CONTRACT_SUPGRP.md §Rules.2: “Every unit using MDC-SUPGRP/1 must disclose in relationNoticeVi and sourceDisclosureVi that the reading applies only when the named stars co-occupy the same function palace”): relationNoticeVi states co-occupancy, but publicContent.sourceDisclosureVi contains only the generic sentence “Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.” without disclosing same-palace Hữu Bật–Tả Phù co-occupancy.",
+          "locator": "publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected (text-fixable via V3 editorial revision; mirror of P2:ta_phu:tai_bach:1). Revise publicContent to: (1) preserve 諸宮富足 (“ở các cung đều sung túc, đầy đủ”) in paragraphs[0] while separating verbatim J2:655 wording from the adopted SUP-GRP co-host and SUP-EX1/SUP-ZONE host-exclusion conventions; (2) add NO_MATCH when Tả Phù does not co-occupy Tài Bạch, add the hai cung tam hợp (Mệnh, Quan Lộc) non-exclusion and wider tam phương tứ chính adverse-tail disclosure, and clarify that Hóa Kỵ outside bản cung Tài Bạch (including at đối cung Phúc Đức) is not evaluated under star_present; (3) disclose MDC-SUPGRP/1#SUP-GRP (vs open distributive reading of 諸宮富足), MDC-SUPCTX/1#SUP-EX1/#SUP-ZONE, co-activation with :2, and reciprocal P2:ta_phu:tai_bach:1; and (4) add the mandatory MDC-SUPGRP/1 Rule 2 co-occupancy disclosure to sourceDisclosureVi.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer read-only editorial review (Conversation ID 526f4840-7322-42d5-b508-20ac02a2acb3, profile carbon-high-editorial, model gemini-4-carbon-high) of bundle v3u-UDI6aHV1X2JhdDp0YWlfYmFjaDox.json at reviewedDigest 232878c375f1855a5279007b3cdf9fdb4f41478fd3802350436282cf3715a72d against derived-juan2.txt (J2:633-662, J2:655), SUPPORTING_DECISION_CONTRACT_SUPGRP.md, MDC-SUPCTX/1, MDC-P2SETS/1, MDC-D3/1, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

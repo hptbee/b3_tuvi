@@ -1,0 +1,65 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6a2luaF9kdW9uZzpwaHVfdGhlOjE",
+  "reviewedDigest": "e6f7812463cfdee3097006df7ad6ef614406d8ee3b3289efbf09a9cb35d73d59",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T18:24:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Faithfully renders J2:596 Limb 1 ('羊陀入廟加吉星，遲娶免刑或久和，') for Kình Dương at Phu Thê as marrying late to avoid marital friction or achieve lasting harmony.",
+          "locator": "record.content.readingVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi and exclusionVi accurately reflect Nhập Miếu branches (Thìn, Tuất, Sửu, Mùi per J2:454), supset_ji JI-B' 7-star auspicious set, exclusion by the 8 Limb-3 stars (Nhật, Nguyệt, Cự, Cơ, Hỏa, Linh, Vũ, Sát), opposite-palace UNRESOLVED, wider-arm JI_WIDER_ARM_UNRESOLVED (Lộc Tồn, Tử Vi, Thiên Phủ), and unreachable Dần/Tị/Thân/Hợi.",
+          "locator": "record.definition.exclusion"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Discloses atomic 3-sibling split of J2:596, An Sao unreachable branches (Dần, Tị, Thân, Hợi), JI-B' wider-arm convention gap, and SUP-ZONE opposite/trine rules.",
+          "locator": "record.content.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:kinh_duong:phu_the:1 across all 7 rubric dimensions: faithful rendering of J2:596 Limb 1 ('羊陀入廟加吉星，遲娶免刑或久和') grounded in J2:454 Nhập Miếu brightness, exact supset_ji + 8-star supctx_zone_tail exclusion semantics, accurate mixed polarity, clean Vietnamese prose, and unresolved source/rights statuses.",
+  "provenanceEvidence": "Independent editorial review conversation://e2076f13-9ac3-4144-826f-9951feeefffa; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6a2luaF9kdW9uZzpwaHVfdGhlOjE.json (reviewedDigest e6f7812463cfdee3097006df7ad6ef614406d8ee3b3289efbf09a9cb35d73d59); verified against derived-juan2.txt (J2:454-455, J2:596) and contracts SUP-COSTAR.ai-delegated.v2.json, SUPPORTING_DECISION_CONTRACT_COSTAR.md, SUPPORTING_DECISION_CONTRACT_SUPBR.md, SUPPORTING_DECISION_CONTRACT_SUPCTX.md, SUPPORTING_DECISION_CONTRACT_SUPSET.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

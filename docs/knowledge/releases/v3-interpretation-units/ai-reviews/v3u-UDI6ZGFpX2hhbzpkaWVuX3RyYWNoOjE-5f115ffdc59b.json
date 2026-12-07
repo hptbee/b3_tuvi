@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6ZGFpX2hhbzpkaWVuX3RyYWNoOjE",
+  "reviewedDigest": "5f115ffdc59bdb57882efe905a63a8b88035a7f644ddd2d0a895747a92fc7354",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T18:24:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Faithfully renders J2:769 (Điền Trạch, Vũ Khúc entry: 破軍大耗同破蕩家產，有也不耐久) as phá tán gia sản, dù có gây dựng cũng khó bền lâu, and explains why co-named Phá Quân + Đại Hao proves Đại Hao is an independent supporting star.",
+          "locator": "publicContent.paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi, exclusionVi, and relationNoticeVi match definition.condition (star_present dai_hao + same_palace [dai_hao, vu_khuc, pha_quan] at dien_trach, reachable at Tị/Hợi) under MDC-P2-HAO/1 and MDC-COSTAR/1.",
+          "locator": "publicContent.conditionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable polarity and classical severity (phá tán gia sản, khó bền lâu) are preserved without softening or euphemism.",
+          "locator": "publicContent.polarity"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Natural, accurate Vietnamese with proper diacritics and zero Han characters, raw internal IDs, markup, control characters, or public rights wording.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Explicitly discloses Bác Sĩ ring placement (three palaces from Lộc Tồn), the HAO-B school alternative (Tuế Phá / Phá Quân hóa khí hao), and non-evaluation of trine/opposite projections.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as traditional classical reference on estate management with zero deterministic medical, mortality, fertility, or personal fate predictions.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Accurate attribution to Tử Vi Đẩu Số Toàn Thư quyển 2 (Điền Trạch, mục Vũ Khúc), canonical unverified-source disclosure present, valid citation pins, and sourceAuthentication/rights kept UNRESOLVED.",
+          "locator": "publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved P2:dai_hao:dien_trach:1 (digest 5f115ffdc59b). Faithful rendering of J2:769 Vũ Khúc + Phá Quân + Đại Hao in Điền Trạch with exact same-palace conditions, HAO-B school disclosure, preserved unfavourable polarity, clean Vietnamese, and compliant provenance.",
+  "provenanceEvidence": "Antigravity independent review session Conversation ID 48c7fdbc-a4f9-464f-90f3-ec1751848f5b; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6ZGFpX2hhbzpkaWVuX3RyYWNoOjE.json (reviewedDigest 5f115ffdc59bdb57882efe905a63a8b88035a7f644ddd2d0a895747a92fc7354); cross-checked derived-juan2.txt:765-788 (J2:769), P2-HAO.ai-delegated.v2.json, SUP-COSTAR.ai-delegated.v2.json, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dmFuX2todWM6cXVhbl9sb2M6Mg",
+  "reviewedDigest": "ab7ab8b00cda8313b41dc33d4409fa5fcbfa76b342e514f6484e2869b9691105",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T18:24:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "J2:756 tail writes bare 加羊陀火鈴空劫平常 without naming a zone. paragraphs[0] writes “khi Văn Khúc tọa thủ tại cung Quan Lộc mà gia thêm một hoặc nhiều sao trong nhóm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì sách cổ luận đường công danh chỉ ở mức bình thường”, attributing “ngay tại bản cung” directly to Toàn Thư without any convention clarification in cautionVi, exclusionVi, or sourceExplanationVi (violating INTERPRETATION_EDITORIAL_POLICY.md Rule D).",
+          "locator": "publicContent.paragraphs"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "conditionVi, exclusionVi, and relationNoticeVi match definition.condition (star_present(quan_loc, van_khuc) AND supctx_zone_tail(quan_loc, verb: \"gia\", mode: \"adverse_only\", 6 malefics)) and definition.exclusion (null): host presence across all 12 branches matches, opposite-only presence (at Phu Thê) is UNRESOLVED, and trine-only presence (Mệnh, Tài Bạch) does not activate. Naming Phu Thê as đối cung, Mệnh/Tài Bạch as hai cung tam hợp, and noting activation across all branches regardless of co-stars would sharpen precision.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Mixed/moderated polarity (mixed / MIXED) of 平常 (“chỉ ở mức bình thường”) is preserved accurately without exaggeration or euphemism.",
+          "locator": "publicContent.polarity; publicContent.paragraphs"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Vietnamese is properly toned and free of Han characters, raw IDs, or markup, but “còn nếu chỉ ở tam hợp thì không kích hoạt và được ghi nhận minh bạch” in exclusionVi uses meta-editorial placeholder wording (“được ghi nhận minh bạch”) instead of stating the wider tam phương tứ chính reading.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "publicContent.cautionVi, exclusionVi, and sourceExplanationVi fail to disclose: (1) that scoping bare “gia” in J2:756 to bản cung Quan Lộc (holding đối cung Phu Thê UNRESOLVED and not activating on hai cung tam hợp Mệnh, Tài Bạch versus the wider tam phương tứ chính reading) is an adopted project convention (MDC-SUPCTX/1#SUP-ZONE); and (2) that applying 加羊陀火鈴空劫平常 across the entire Văn Khúc Quan Lộc entry (all 12 branches and regardless of co-stars, versus attaching only to the immediately preceding limb 會紫府左右近君頻而執政 or to 廟旺) is an adopted scope convention.",
+          "locator": "publicContent.cautionVi; publicContent.exclusionVi; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as classical career commentary rather than an immutable fate prediction; zero medical, mortality, or fertility claims appear.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi, sourceDisclosureVi, and SHA-256 citation pins verify against J2:756, J2:737-764, SUPCTX.adoption.v2.json, and explicit-units.json, with zero public rights claims and UNRESOLVED sourceAuthentication and rights.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; definition.lineage.sourceRefs"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected (text-fixable via V3 editorial revision). Revise publicContent to: (1) keep “ngay tại bản cung” out of the source-attributed clause in paragraphs[0] (or explicitly clarify it in cautionVi as the adopted MDC-SUPCTX/1#SUP-ZONE convention); and (2) replace the meta-placeholder “được ghi nhận minh bạch” in exclusionVi/cautionVi with explicit disclosures of the MDC-SUPCTX/1#SUP-ZONE convention (Phu Thê đối cung UNRESOLVED, Mệnh/Tài Bạch tam hợp non-activation vs wider tam phương tứ chính) and the entry-level attachment convention across J2:756.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer read-only editorial review (Conversation ID 526f4840-7322-42d5-b508-20ac02a2acb3, profile carbon-high-editorial, model gemini-4-carbon-high) of bundle v3u-UDI6dmFuX2todWM6cXVhbl9sb2M6Mg.json at reviewedDigest ab7ab8b00cda8313b41dc33d4409fa5fcbfa76b342e514f6484e2869b9691105 against derived-juan2.txt (J2:737-764, J2:756), MDC-SUPCTX/1, supCtx.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

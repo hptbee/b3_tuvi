@@ -1,0 +1,71 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6ZGlhX2tob25nOnRhdF9hY2g6MQ",
+  "reviewedDigest": "c86800d7ab84fe848b6de0cf1dde936845d207ac293eb3d674b55390d73cf6a9",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T18:24:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Faithfully renders J2:665 tail clause '加空劫主疢疾心氣疾。' under entry-head Tử Vi at Tật Ách as lingering illness or heart/vital-qi ailments without addition or omission.",
+          "locator": "record.content.readingVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi and exclusionVi match AST and([at_palace(dia_khong, tat_ach), same_palace(dia_khong, tu_vi), supgrp_cohost([dia_khong, dia_kiep])]) at Tị/Hợi (hours Ngọ/Tý) and exclude Thiên Không per GR-01.",
+          "locator": "record.definition.condition"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Discloses opposite/trine non-evaluation (SUP-ZONE), inline-major non-merging (Q1-C1-A), and An Sao pairing of Địa Không/Địa Kiếp at Tị/Hợi.",
+          "locator": "record.content.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames classical health reference as non-diagnostic without deterministic medical prediction or prohibited co-occurrence.",
+          "locator": "record.content.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:dia_khong:tat_ach:1 across all 7 rubric dimensions: faithful rendering of J2:665 ('加空劫主疢疾心氣疾。') with exact entry-head Tử Vi + Địa Không/Địa Kiếp co-host conditions at Tị/Hợi, unsoftened unfavourable polarity, clean Vietnamese hygiene, non-diagnostic Rule G caution framing, and unresolved source/rights statuses.",
+  "provenanceEvidence": "Independent editorial review conversation://e2076f13-9ac3-4144-826f-9951feeefffa; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6ZGlhX2tob25nOnRhdF9hY2g6MQ.json (reviewedDigest c86800d7ab84fe848b6de0cf1dde936845d207ac293eb3d674b55390d73cf6a9); verified against derived-juan2.txt (J2:665) and contracts SUP-COSTAR.ai-delegated.v2.json, SUPPORTING_DECISION_CONTRACT_COSTAR.md, SUPPORTING_DECISION_CONTRACT_SUPCTX.md, SUPPORTING_DECISION_CONTRACT_SUPGRP.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

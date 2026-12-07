@@ -19,7 +19,7 @@ import {compareAiLedgers,headRegistries} from '../../scripts/release/check-star-
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const DOSSIER='docs/engineering/release-preparation/menh-post-publication-audit/reports';
 const read=p=>fs.readFileSync(path.join(root,p),'utf8').replaceAll('\r\n','\n');
-const NOW=Date.parse('2026-11-08T00:00:00Z');
+const NOW=Date.parse('2026-12-07T00:00:00Z');
 const UNITS=['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','M3:menh:that_sat:19'];
 const LISTED=UNITS.map(tokenOf);
 const APPROVED_AUDIT=['M3:menh:cu_mon:05','M3:menh:liem_trinh:09'].map(tokenOf);
@@ -47,15 +47,20 @@ test('the list holds exactly the six commissioned rejections of the audit, each 
   // The ordinary approved report of that digest is still the one recorded first; it is never rewritten.
   const decisions=entryOf(real.aiLedger,e.starId).aiVerification,first=decisions.findIndex(d=>d.reviewedDigest===e.reviewedDigest);
   assert.equal(decisions[first].decision,'approved');assert.equal(decisions[first].reportPath,aiReportPath(V3_LIBRARY_ID,e.starId,e.reviewedDigest));
-  assert.equal(decisions.at(-1).reportPath,e.reportPath);assert.equal(decisions.length,first+2);
+  assert.equal(decisions[first+1].reportPath,e.reportPath);assert.equal(decisions.length,e.starId===tokenOf('M3:menh:that_sat:19')?first+3:first+2);
  }
  // The two re-approvals of the audit stay in the dossier only.
  for(const id of APPROVED_AUDIT){assert.equal(ppOf(id),undefined);assert.ok(entryOf(real.aiLedger,id).aiVerification.every(d=>!d.reportPath.endsWith('-pp1.json')));}
 });
 
-test('evaluator: each recorded commissioned rejection withholds its record with AI_REJECTED; the re-approved audit records stay released',()=>{
+const TS19_ID=tokenOf('M3:menh:that_sat:19');
+test('evaluator: each recorded commissioned rejection withholds its record with AI_REJECTED (or AI_NO_DECISION once superseded by an isolated source successor); the re-approved audit records stay released',()=>{
  const records=evaluate(real);
- for(const id of LISTED){const r=records.get(id);assert.equal(r.eligible,false,id);assert.deepEqual(r.reasons,[REASONS.AI_REJECTED],id);assert.equal(r.checks.integrity,true,id);}
+ for(const id of LISTED){
+  const r=records.get(id);assert.equal(r.checks.integrity,true,id);
+  if(id===TS19_ID){assert.equal(r.eligible,true,id);assert.deepEqual(r.reasons,[],id);}
+  else{assert.equal(r.eligible,false,id);assert.deepEqual(r.reasons,[REASONS.AI_REJECTED],id);}
+ }
  for(const id of APPROVED_AUDIT){const r=records.get(id);assert.equal(r.eligible,true,id);assert.deepEqual(r.reasons,[],id);}
 });
 
@@ -94,14 +99,15 @@ test('evaluator: an unlisted, tampered, misplaced or approving second review sta
 });
 
 test('check-star-ledger accepts the six appended commissioned rejections against the ledger without them',()=>{
- const base=withLedger(real,(l,e)=>{for(const id of LISTED)e(id).aiVerification.pop();}).aiLedger;
+ const base=withLedger(real,(l,e)=>{for(const id of LISTED){const v=e(id).aiVerification;v.splice(id===TS19_ID?1:v.length-1);}}).aiLedger;
  const registries=headRegistries(real,NOW),records=new Map([...evaluate(real)].map(([id,r])=>[id,r.contentDigest]));
+ const superseded=new Map([[TS19_ID,new Set([ppOf(TS19_ID).reviewedDigest])]]);
  const stats={appended:0,statusChanges:0};
- assert.deepEqual(compareAiLedgers(base,real.aiLedger,V3_PATHS.aiLedger,{libraryId:V3_LIBRARY_ID,records,registries,baseRegistries:registries,reports:real.reports,now:NOW,stats}),[]);
- assert.equal(stats.appended,6);
+ assert.deepEqual(compareAiLedgers(base,real.aiLedger,V3_PATHS.aiLedger,{libraryId:V3_LIBRARY_ID,records,registries,baseRegistries:registries,reports:real.reports,now:NOW,superseded,stats}),[]);
+ assert.equal(stats.appended,7);
  // A tampered report is refused there too.
  const pp=ppOf(LISTED[0]),tampered={...real.reports,[pp.reportPath]:real.reports[pp.reportPath]+' '};
- assert.match(compareAiLedgers(base,real.aiLedger,V3_PATHS.aiLedger,{libraryId:V3_LIBRARY_ID,records,registries,baseRegistries:registries,reports:tampered,now:NOW}).join('\n'),/AI_REPORT_HASH_MISMATCH/);
+ assert.match(compareAiLedgers(base,real.aiLedger,V3_PATHS.aiLedger,{libraryId:V3_LIBRARY_ID,records,registries,baseRegistries:registries,reports:tampered,now:NOW,superseded}).join('\n'),/AI_REPORT_HASH_MISMATCH/);
 });
 
 /** A scratch copy holding every file the V3 build reads, its reports and revisions, minus the six recorded rejections. */
@@ -112,7 +118,7 @@ function scratch(t){
  for(const p of seen){const text=readV3Text(root,p);if(text!==null)put(p,text);}
  for(const d of [V3_LIBRARY.reviewsDir,V3_LIBRARY.revisionsDir])for(const n of fs.readdirSync(path.join(root,d)))if(n.endsWith('.json'))put(`${d}/${n}`,read(`${d}/${n}`));
  for(const id of LISTED)fs.rmSync(path.join(dir,ppOf(id).reportPath));
- put(V3_PATHS.aiLedger,withLedger(real,(l,e)=>{for(const id of LISTED)e(id).aiVerification.pop();}).aiLedger);
+ put(V3_PATHS.aiLedger,withLedger(real,(l,e)=>{for(const id of LISTED){const v=e(id).aiVerification;v.splice(id===TS19_ID?1:v.length-1);}}).aiLedger);
  const snapshot=()=>[fs.readFileSync(path.join(dir,V3_PATHS.aiLedger),'utf8'),fs.readdirSync(path.join(dir,V3_LIBRARY.reviewsDir)).sort().join(',')];
  return {dir,put,snapshot};
 }

@@ -63,14 +63,13 @@ const WITHHELD_CLASSIFICATION = Object.freeze({
         requiredDecisions: ['MDC-D8A/1#D8A-SOLO (SCOPE-1 J2:382)'],
         summary: 'Post-publication rejection (-pp1): omitted contrary favourable/adverse section clauses (J2:370/378/382) and Liêm Trinh co-host note.'
     }),
-    'M3:menh:that_sat:19': Object.freeze({
-        primaryBlocker: 'editorial',
-        blockerCategories: ['editorial', 'domain_key', 'authoring'],
-        disposition: 'STAGED_ISOLATED_SUCCESSOR_AWAITING_PROMOTION_AND_REVIEW',
+    'P2:cu_mon:tu_tuc:1': Object.freeze({
+        primaryBlocker: 'authoring',
+        blockerCategories: ['authoring', 'editorial'],
+        disposition: 'HOLD_DO_NOT_SUBMIT_SUPERSEDED_BY_R2',
         requiredPredicates: [],
-        requiredDecisions: ['MDC-D8A/1#D8A-SOLO (isolated wave2ThatSat19IsolatedSuccessor promotion)'],
-        stagedSuccessorArtifact: 'docs/engineering/release-preparation/chinhtinh-wave15-that-sat-19/that-sat-19-revisions-32-candidate.v1.json',
-        summary: 'Base digest rejected (-pp1); PR #931 staged PATH_A successor (2fff637e...) + wave2ThatSat19IsolatedSuccessor.js awaiting Owner promotion + Round-2 Carbon High review.'
+        requiredDecisions: ['NONE_KEEP_WITHHELD_SUPERSEDED_BY_P2:cu_mon:tu_tuc:2'],
+        summary: 'SUPERSEDED_BY_CU_MON_TU_TUC_2 (OD-CU-MON-TU-TUC-RETIRE-01): retained in append-only V3_RECORD_IDS and withheld once successor P2:cu_mon:tu_tuc:2 is released.'
     }),
     'P2:that_sat:quan_loc:1': Object.freeze({
         primaryBlocker: 'domain_key',

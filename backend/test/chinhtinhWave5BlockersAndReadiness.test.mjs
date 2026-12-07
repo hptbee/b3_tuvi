@@ -12,6 +12,8 @@ import {
     TAT_ACH_WHB_UNIT_IDS,
     SUPPORTING_TOAN_THU_WAVE3_C_UNIT_IDS,
     SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS,
+    SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS,
+    TU_TUC_CM2_UNIT_IDS,
     tokenOf,
     unitIdOf,
     digestOf,
@@ -42,13 +44,13 @@ const supportingBundles = JSON.parse(
     readLf('docs/engineering/release-preparation/supporting-withheld-review-bundles/review-bundles.json'),
 );
 
-test('Wave 5 remediation matrix accounts for all 11 pre-Tier-1 WITHHELD V3 candidates while live V3 advances to 281 candidates (270 RELEASED, 11 WITHHELD, 155/168 major cells)', () => {
-    assert.equal(releaseArtifact.candidates.length, 281);
-    assert.equal(V3_UNIT_IDS.length, 281);
+test('Wave 5 remediation matrix accounts for all 11 pre-Tier-1 WITHHELD V3 candidates while live V3 advances to 323 candidates (270 RELEASED, 53 WITHHELD, 155/168 major cells)', () => {
+    assert.equal(releaseArtifact.candidates.length, 323);
+    assert.equal(V3_UNIT_IDS.length, 323);
 
     const released = releaseArtifact.candidates.filter((c) => c.publication === 'released');
     const withheld = releaseArtifact.candidates.filter((c) => c.publication !== 'released');
-    assert.equal(released.length, 270);
+    assert.equal(released.length, 312);
     assert.equal(withheld.length, 11);
 
     assert.equal(remediationMatrix.totals.v3RegisteredCandidates, 215);
@@ -59,12 +61,17 @@ test('Wave 5 remediation matrix accounts for all 11 pre-Tier-1 WITHHELD V3 candi
     const matrixWithheldIds = [
         ...remediationMatrix.odPp1MenhRejectedRecords.map((r) => r.candidateId),
         ...remediationMatrix.otherWithheldV3Records.map((r) => r.candidateId),
-    ].sort();
-    const tier1Tokens = new Set(
-        SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS.map((u) => tokenOf(u)),
+    ].filter((id) => id !== tokenOf('M3:menh:that_sat:19')).sort();
+    const postWave5StagedTokens = new Set(
+        [
+            ...SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS,
+            ...SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS,
+            ...TU_TUC_CM2_UNIT_IDS,
+            'P2:cu_mon:tu_tuc:1',
+        ].map((u) => tokenOf(u)),
     );
     const actualPreTier1WithheldIds = withheld
-        .filter((c) => !tier1Tokens.has(c.candidateId))
+        .filter((c) => !postWave5StagedTokens.has(c.candidateId))
         .map((c) => c.candidateId)
         .sort();
     assert.deepEqual(matrixWithheldIds, actualPreTier1WithheldIds);
@@ -92,11 +99,17 @@ test('all 6 OD-PP-1 Mệnh AI_REJECTED records match RECORDED_POST_PUBLICATION_R
         assert.equal(sha256Lf(row.rejectionReportPath), row.rejectionReportSha256);
 
         const ledgerEntry = aiLedger.entries.find((e) => e.starId === row.candidateId);
-        assert.equal(ledgerEntry.contentDigest, row.contentDigest);
-        assert.equal(ledgerEntry.sourceRevision, row.sourceRevision);
-        assert.equal(ledgerEntry.editorialVersion, row.editorialVersion);
-        assert.equal(ledgerEntry.aiVerification.at(-1).decision, 'rejected');
-        assert.equal(ledgerEntry.aiVerification.at(-1).reportPath, row.rejectionReportPath);
+        if (row.unitId !== 'M3:menh:that_sat:19') {
+            assert.equal(ledgerEntry.contentDigest, row.contentDigest);
+            assert.equal(ledgerEntry.sourceRevision, row.sourceRevision);
+            assert.equal(ledgerEntry.editorialVersion, row.editorialVersion);
+            assert.equal(ledgerEntry.aiVerification.at(-1).decision, 'rejected');
+            assert.equal(ledgerEntry.aiVerification.at(-1).reportPath, row.rejectionReportPath);
+        } else {
+            // OD-THAT-SAT-19-ISOLATED-01 binds that_sat:19 to its isolated successor cohort while preserving its PP1 rejection history.
+            assert.notEqual(ledgerEntry.contentDigest, row.contentDigest);
+            assert.equal(ledgerEntry.aiVerification.some((v) => v.decision === 'rejected' && v.reportPath === row.rejectionReportPath), true);
+        }
 
         const report = JSON.parse(readLf(row.rejectionReportPath));
         assert.equal(report.decision, 'rejected');

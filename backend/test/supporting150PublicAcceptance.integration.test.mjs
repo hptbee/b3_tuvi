@@ -7,7 +7,7 @@ import { getStarById } from '../src/engine/starCatalog.js';
 import { normalizedChartOf } from '../src/routes/contextualRoutes.js';
 import { defaultV3Release } from '../src/knowledge/v3Release/v3Runtime.js';
 import { expectedOn } from './fixtures/b3Utc7References.mjs';
-import { unitIdOf, tokenOf } from '../src/knowledge/v3Release/v3Content.js';
+import { SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS, unitIdOf, tokenOf } from '../src/knowledge/v3Release/v3Content.js';
 import { V3_COMMITTED_RELEASED_DIGESTS } from './fixtures/v3CommittedRelease.mjs';
 import { supportingPublishedWitnesses } from './fixtures/supportingPublishedWitnesses.mjs';
 import { INTERNALS } from './fixtures/supportingContextualRelease.mjs';
@@ -113,11 +113,11 @@ test('committed public routes serve every released supporting cell and isolate p
             ? [['P2:dia_kiep:menh:2', kiepRecord.contentDigest]] : []);
     }
 
-    const batches = ['batch-q1-khong-kiep-j2-cohost', 'batch-q2-j2-j3-palace-clauses',
+    const batches = ['batch-q2-j2-j3-palace-clauses',
         'batch-q3-naj-w1-classical', 'batch-q4-j1-fawei-w1-fixed'];
     let checked = 0;
     for (const batch of batches) {
-        for (const candidate of read(`${batchRoot}${batch}/batch.v1.json`).candidates) {
+        for (const candidate of read(`${batchRoot}${batch}/batch.v1.json`).candidates.filter(c => !SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS.includes(c.unitId))) {
             const selection = { starId: candidate.starId, palaceId: candidate.palace };
             assert.equal(byToken.has(tokenOf(candidate.unitId)), false, candidate.unitId);
             assert.equal(releasedCells.has(key(selection)), false, candidate.unitId);
@@ -134,8 +134,8 @@ test('committed public routes serve every released supporting cell and isolate p
             checked++;
         }
     }
-    assert.equal(checked, 40);
-    t.diagnostic(`${checked} unregistered Q1–Q4 host-positive public requests returned zero prose`);
+    assert.equal(checked, 27);
+    t.diagnostic(`${checked} unregistered Q2–Q4 host-positive public requests returned zero prose`);
 
     const selection = { starId: 'loc_ton', palaceId: 'dien_trach' };
     assert.equal(byToken.get(tokenOf('P2:loc_ton:dien_trach:1')).publication, 'withheld');

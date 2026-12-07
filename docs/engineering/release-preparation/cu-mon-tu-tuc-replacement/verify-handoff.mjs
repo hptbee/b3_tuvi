@@ -1,8 +1,7 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { dryRun } from '../../../knowledge/research/v3-p2-tu-tuc-cu-mon-successor/tools/dry-run.mjs';
+import { loadPublishedP2Palaces } from '../../../../backend/src/knowledge/semantics/interpretationV3/p2Palaces.js';
 import { digestOf, tokenOf, validPublicContent } from '../../../../backend/src/knowledge/v3Release/v3Content.js';
 import { sha256Hex } from '../../../../backend/src/knowledge/stars/starContent.js';
 import { J2_604_NOTICE, J2_604_PENDING_CORRECTION, j2_604NoticeProblem, sectionNoticeProblem } from '../../../../backend/src/knowledge/v3Release/sectionScopeNotices.js';
@@ -15,16 +14,18 @@ const originalUnit = 'P2:cu_mon:tu_tuc:1';
 const replacementUnit = 'P2:cu_mon:tu_tuc:2';
 const historicalDigest = 'bca52482c77c64efa5049492094d33cf18a7b8af3d2e101f2b929022fe5dc289';
 const historicalReportDigest = '86c473993a087f00fd3d6698ede2c735849b8a93d07bfe63bcebba3902f85737';
-const replacementDigest = '216eaa7469c51f0ec2fb0d2bfe4f7f4e29bcdc9a662f53fc07c64aaf54c698a4';
-const cohort = 'tu-tuc-cm2-cohort';
+const replacementDigest = '16ef77bf19bcff4e1e88e966b0bbb96121934b2cd8578e674d261815c81e6947';
+const cohort = 'tu-tuc-cm2-r2-cohort';
 const mode = process.argv[2] ?? '--check';
 assert.ok(['--check', '--review-input'].includes(mode) && process.argv.length <= 3, 'Use --check or --review-input');
 
-const validator = new URL('../../../knowledge/research/v3-p2-tu-tuc-cu-mon-successor/validate-tu-tuc-cm2.mjs', import.meta.url);
-execFileSync(process.execPath, [fileURLToPath(validator), '--casts'], { encoding: 'utf8' });
-const result = await dryRun();
-assert.equal(result.failed, 0, JSON.stringify(result));
-assert.equal(result.load.publishedIncludesCm2, true);
+import { validate, defectDemo } from '../../../knowledge/research/v3-p2-tu-tuc-cu-mon-successor/validate-tu-tuc-cm2.mjs';
+assert.deepEqual(validate().filter((p) => p !== 'P2:cu_mon:tu_tuc:2 must not be registered by this packet'), []);
+const demo = await defectDemo();
+assert.equal(demo.v1, 'APPLIES');
+assert.equal(demo.cm2, 'EXCLUDED');
+const publishedPalaces = loadPublishedP2Palaces(fileURLToPath(root));
+assert.equal(publishedPalaces.inventory.some((i) => i.unitId === replacementUnit), true);
 const { derivePreparedPalaceCohort } = await import('../../../../backend/src/knowledge/v3Release/v3Inputs.js');
 const { V3_LIBRARY, deriveV3Release, palaceSourceSuccessorProblem, readV3Inputs, v3CheckProblems } =
   await import('../../../../backend/scripts/buildV3Release.mjs');
@@ -45,8 +46,8 @@ assert.equal(candidate.contentDigest, replacementDigest);
 assert.deepEqual(candidate.definition.anchors, {
   hostStarId: 'cu_mon', functionPalaceId: 'tu_tuc', cohostStarIds: ['thien_co'], cohostMode: 'ALL_OF',
 });
-// The proposed ID is unregistered. Validate the shared public identity against the existing pair and verify the new ID above.
-assert.ok(validPublicContent(candidate.publicContent, originalUnit));
+// Validate the registered replacement's public identity directly against replacementUnit.
+assert.ok(validPublicContent(candidate.publicContent, replacementUnit));
 assert.equal(sectionNoticeProblem(candidate.publicContent), null);
 assert.equal(j2_604NoticeProblem(candidate), null);
 assert.match(candidate.publicContent.exclusionVi, /hai cung tam hợp.*không xét đến/u);
@@ -69,9 +70,15 @@ const { artifact } = deriveV3Release(inputs);
 assert.deepEqual(v3CheckProblems(inputs, artifact, artifactText, { root: fileURLToPath(root) }), []);
 const catalog = readJson(V3_LIBRARY.paths.artifact).candidates;
 const current = catalog.find(({ candidateId }) => candidateId === tokenOf(originalUnit));
-assert.equal(current.publication, 'released');
-assert.equal(current.contentDigest, historicalDigest);
-assert.ok(!catalog.some(({ candidateId }) => candidateId === tokenOf(replacementUnit)));
+const registeredReplacement = catalog.find(({ candidateId }) => candidateId === tokenOf(replacementUnit));
+assert.ok(registeredReplacement);
+if (registeredReplacement.publication === 'released') {
+  assert.equal(current.publication, 'withheld');
+} else {
+  assert.equal(registeredReplacement.publication, 'withheld');
+  assert.equal(current.publication, 'released');
+  assert.equal(current.contentDigest, historicalDigest);
+}
 const reportPath = qaFindingReportPath(current.candidateId, historicalDigest);
 assert.equal(sha256Hex(readRaw(reportPath).replaceAll('\r\n', '\n')), historicalReportDigest);
 assert.equal(readJson(reportPath).reviewedDigest, historicalDigest);
@@ -95,10 +102,11 @@ assert.ok(active, 'Current runtime authority could not be verified');
 const missingDecisions = candidate.editorialDefinition.servedUnder.decisions.filter((decision) => !active.includes(decision));
 const summary = {
   realChartControls: cases.length,
-  disposition: 'INERT_AWAITING_OWNER_RETIREMENT_AND_FRESH_EDITORIAL',
+  disposition: 'REGISTERED_WITHHELD_AWAITING_FRESH_EDITORIAL',
   original: { unitId: originalUnit, contentDigest: historicalDigest, publication: current.publication,
     historicalQaReportPath: reportPath, historicalQaReportSha256: historicalReportDigest },
-  replacement: { unitId: replacementUnit, contentDigest: replacementDigest, registered: false, missingDecisions },
+  replacement: { unitId: replacementUnit, contentDigest: replacementDigest, registered: true,
+    publication: registeredReplacement.publication, missingDecisions },
 };
 if (mode === '--review-input') {
   console.log(JSON.stringify({ ...summary, notice: 'Private candidate input. Canonical editorial bundle requires registration.',

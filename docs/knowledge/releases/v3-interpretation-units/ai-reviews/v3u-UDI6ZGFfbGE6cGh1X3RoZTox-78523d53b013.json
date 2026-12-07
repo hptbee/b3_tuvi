@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6ZGFfbGE6cGh1X3RoZTox",
+  "reviewedDigest": "78523d53b0136c1a311fcbbb3401358e911fea8f7f3a257379d369886adc986d",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T18:24:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Faithfully renders J2:596 Limb 1 (羊陀入廟加吉星，遲娶免刑或久和) for Đà La as kết hôn muộn tránh được hình khắc hoặc giữ được hòa thuận lâu dài, while cross-referencing adverse siblings :2 and :3.",
+          "locator": "publicContent.paragraphs"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi, exclusionVi, and relationNoticeVi accurately match definition.condition (da_la 入廟 at Thìn/Tuất/Sửu/Mùi per J2:468 + supset_ji 7 core auspicious stars) and definition.exclusion (supctx_zone_tail 8 stars 日月巨機火鈴武殺) under MDC-SUPBR/1, MDC-SUPSET/1, MDC-SUPCTX/1, and MDC-COSTAR/1.",
+          "locator": "publicContent.conditionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Mixed polarity (late marriage mitigating penalty/achieving harmony) is preserved and adverse limbs (hãm địa khắc sớm, sinh ly) are explicitly retained in sibling units.",
+          "locator": "publicContent.polarity"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Natural Vietnamese with zero Han characters, raw internal IDs, markup, control characters, or public rights wording.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Discloses UNRESOLVED outcomes for opposite-palace tail stars and SUP-JI wider-arm stars (Lộc Tồn, Tử Vi, Thiên Phủ when the 7 core auspicious stars are absent; Thái Dương/Thái Âm already trigger exclusion), structurally unreachable Tý/Mão/Ngọ/Dậu branches, and non-co-located projections.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames traditional late-marriage guidance without deterministic personal fate, medical, mortality, or fertility predictions.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Accurate attribution to Tử Vi Đẩu Số Toàn Thư quyển 2 (cung Phu Thê), canonical unverified-source disclosure, valid citation pins, and UNRESOLVED sourceAuthentication/rights.",
+          "locator": "publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved P2:da_la:phu_the:1 (digest 78523d53b013). Accurate split-cell Limb 1 rendering of J2:596 Đà La in Phu Thê (nhập miếu gia cát tinh) with exact SUP-BR, SUP-JI, and Limb-3 exclusion semantics, unreachable-branch disclosure, and preserved sibling structure.",
+  "provenanceEvidence": "Antigravity independent review session Conversation ID 48c7fdbc-a4f9-464f-90f3-ec1751848f5b; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6ZGFfbGE6cGh1X3RoZTox.json (reviewedDigest 78523d53b0136c1a311fcbbb3401358e911fea8f7f3a257379d369886adc986d); cross-checked derived-juan2.txt:467-469, 576-599 (J2:596), SUP-COSTAR.ai-delegated.v2.json, SUPBR.adoption.v2.json, SUPCTX.adoption.v2.json, SUPSET.adoption.v2.json, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

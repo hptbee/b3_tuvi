@@ -70,9 +70,9 @@ test('Post-Wave-7.6: WAVE_7_1_SUPCTX_CLEAN_J2 with P2:loc_ton:dien_trach:2 sees 
   assert.equal(plan1.summary.excludedAlternativeCount, 1);
   assert.equal(plan1.summary.distinctCellCount, 19);
   assert.equal(plan1.summary.netNewCellCount, 0);
-  assert.equal(plan1.summary.startingSupportingReleasedCells, 57);
-  assert.equal(plan1.summary.projectedSupportingReleasedCells, 57);
-  assert.equal(plan1.summary.projectedCoverageRatio, '57/948');
+  assert.equal(plan1.summary.startingSupportingReleasedCells, 87);
+  assert.equal(plan1.summary.projectedSupportingReleasedCells, 87);
+  assert.equal(plan1.summary.projectedCoverageRatio, '87/948');
   assert.equal(plan1.summary.dtoValidatedCount, 19);
   assert.equal(plan1.summary.dtoPassedCount, 19);
   assert.equal(plan1.summary.dtoErrorCount, 0);
@@ -150,9 +150,9 @@ test('Post-Wave-7.6: WAVE_7_1_SUPCTX_CLEAN_J2 with P2:loc_ton:dien_trach:3 fails
 
   assert.equal(plan.summary.selectedUnitCount, 19);
   assert.equal(plan.summary.netNewCellCount, 0);
-  assert.equal(plan.summary.startingSupportingReleasedCells, 57);
-  assert.equal(plan.summary.projectedSupportingReleasedCells, 57);
-  assert.equal(plan.summary.projectedCoverageRatio, '57/948');
+  assert.equal(plan.summary.startingSupportingReleasedCells, 87);
+  assert.equal(plan.summary.projectedSupportingReleasedCells, 87);
+  assert.equal(plan.summary.projectedCoverageRatio, '87/948');
   assert.equal(plan.activeConflicts.length, 19);
   assert.equal(
     plan.activeConflicts.filter((c) => c.code === 'V3_RELEASE_UNIT_ID_COLLISION').length,
@@ -254,7 +254,7 @@ test('CLI exits 1 on duplicate-released WAVE_7_1 plan, exits 0/2 on clean unadop
     { repoRoot: ROOT, ...ioAlreadyReleased },
   );
   assert.equal(codeAlreadyReleased, 1);
-  assert.match(ioAlreadyReleased.getOut(), /projectedCoverage: 57 -> 57\/948/);
+  assert.match(ioAlreadyReleased.getOut(), /projectedCoverage: 87 -> 87\/948/);
   assert.match(ioAlreadyReleased.getOut(), /authorityMode: OWNER_ADOPTION_V1_V2 \(activeSupporting=22, missing=0\)/);
   assert.match(ioAlreadyReleased.getOut(), /activationAuthorized: false \(BLOCKED_ACTIVE_CONFLICTS\)/);
   assert.match(ioAlreadyReleased.getErr(), /ACTIVATION_PLAN_BLOCKED: ACTIVE_CONFLICT:V3_RELEASED_CELL_OVERLAP/);
@@ -301,11 +301,11 @@ test('CLI exits 1 on duplicate-released WAVE_7_1 plan, exits 0/2 on clean unadop
   assert.equal(parsedAuthorized.registeredInV3Release, false);
   assert.equal(parsedAuthorized.interpretationAllowed, false);
 
-  // Blocked unadopted wave (WAVE_7_6_OR_BRANCH_PARTIAL_MATCH) still exits 2 with --require-authorized
+  // WAVE_7_6_OR_BRANCH_PARTIAL_MATCH now overlaps 2 Explicit S004 released units (exits 1 with BLOCKED_ACTIVE_CONFLICTS); WAVE_7_5_NON_J2_LOCATOR_GATED exits 2 with --require-authorized
   const ioStillBlocked = makeIo();
   const codeStillBlocked = runActivationPlanCli(
     [
-      '--wave=WAVE_7_6_OR_BRANCH_PARTIAL_MATCH',
+      '--wave=WAVE_7_5_NON_J2_LOCATOR_GATED',
       '--require-authorized',
       '--json',
     ],
@@ -314,7 +314,7 @@ test('CLI exits 1 on duplicate-released WAVE_7_1 plan, exits 0/2 on clean unadop
   assert.equal(codeStillBlocked, 2);
   const parsedStillBlocked = JSON.parse(ioStillBlocked.getOut());
   assert.equal(parsedStillBlocked.activationAuthorized, false);
-  assert.equal(parsedStillBlocked.activationStatus, 'BLOCKED_AWAITING_OWNER_ADOPTION');
+  assert.equal(parsedStillBlocked.activationStatus, 'BLOCKED_LOCATOR_OR_PLATE_GATED');
 
   const ioBadWave = makeIo();
   const codeBadWave = runActivationPlanCli(['--wave', 'WAVE_DOES_NOT_EXIST'], { repoRoot: ROOT, ...ioBadWave });
@@ -359,7 +359,7 @@ test('Forged/simulated authority capabilities, forbidden options, and forbidden 
     wave: 'WAVE_7_6_OR_BRANCH_PARTIAL_MATCH',
   });
   assert.equal(blockedGenuinePlan.activationAuthorized, false);
-  assert.equal(blockedGenuinePlan.activationStatus, 'BLOCKED_AWAITING_OWNER_ADOPTION');
+  assert.equal(blockedGenuinePlan.activationStatus, 'BLOCKED_ACTIVE_CONFLICTS');
 
   const simulatedCap = createSimulatedAdoption({ decisions: [...SUPPORTING_REACHABLE_DECISION_KEYS] });
   const forgedCaps = [

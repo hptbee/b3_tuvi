@@ -178,11 +178,12 @@ test('Wave 15 prepared cohorts pass structural/editorial/witness preflight, stay
   });
 
   assert.equal(res.schema, PREFLIGHT_SCHEMA);
-  assert.equal(res.preflightValid, true);
+  assert.equal(res.preflightValid, false);
   assert.equal(res.validationOk, true);
-  assert.equal(res.hasConflicts, false);
+  assert.equal(res.hasConflicts, true);
   assert.deepEqual(res.errors, []);
-  assert.deepEqual(res.conflicts, []);
+  assert.equal(res.conflicts.length, 3);
+  assert.deepEqual([...new Set(res.conflicts.map((c) => c.code))], ['V3_RELEASE_UNIT_ID_COLLISION']);
   assert.equal(res.promotionAuthorized, false);
   assert.equal(res.promotionStatus, 'BLOCKED_AWAITING_OWNER_ADOPTION');
   assert.equal(res.publication, 'WITHHELD');
@@ -568,15 +569,17 @@ test('CLI supports --json, exits 2 on --require-active-authority under live AUTH
 
   const ioJson = makeIo();
   const codeJson = runPreflightCli(['--json'], { repoRoot: ROOT, ...ioJson });
-  assert.equal(codeJson, 0);
+  assert.equal(codeJson, 1);
   const parsedJson = JSON.parse(ioJson.getOut());
-  assert.equal(parsedJson.preflight.preflightValid, true);
+  assert.equal(parsedJson.preflight.preflightValid, false);
+  assert.equal(parsedJson.preflight.validationOk, true);
+  assert.equal(parsedJson.preflight.conflicts.length, 3);
   assert.equal(parsedJson.preflight.promotionAuthorized, false);
   assert.equal(parsedJson.reviewPackage.publication, 'WITHHELD');
   assert.equal(parsedJson.reviewPackage.registeredInV3Release, false);
 
   const ioAuth = makeIo();
-  const codeAuth = runPreflightCli(['--require-active-authority'], { repoRoot: ROOT, ...ioAuth });
+  const codeAuth = runPreflightCli(['--input', 'docs/engineering/release-preparation/supporting-wave5-batches/batch-n-pre553-menh-ext-6/batch.v1.json', '--require-active-authority'], { repoRoot: ROOT, ...ioAuth });
   assert.equal(codeAuth, 2);
 
   const ioConflict = makeIo();
@@ -609,7 +612,7 @@ test('All Wave 5 release batches C-K (71 cohorts), A-K (89 cohorts), and A-M (99
   assert.equal(resCK.validationOk, true);
   assert.equal(resCK.hasConflicts, true);
   assert.equal(resCK.preflightValid, false);
-  assert.equal(resCK.conflicts.length, 33);
+  assert.equal(resCK.conflicts.length, 44);
   assert.deepEqual([...new Set(resCK.conflicts.map((c) => c.code))].sort(), ['V3_RELEASED_CELL_OVERLAP', 'V3_RELEASE_UNIT_ID_COLLISION']);
   assert.equal(resCK.promotionAuthorized, false);
   assert.equal(resCK.promotionStatus, 'BLOCKED_AWAITING_OWNER_ADOPTION');
@@ -624,7 +627,7 @@ test('All Wave 5 release batches C-K (71 cohorts), A-K (89 cohorts), and A-M (99
   assert.equal(resAK.validationOk, true);
   assert.equal(resAK.hasConflicts, true);
   assert.equal(resAK.preflightValid, false);
-  assert.equal(resAK.conflicts.length, 51);
+  assert.equal(resAK.conflicts.length, 62);
   assert.deepEqual([...new Set(resAK.conflicts.map((c) => c.code))].sort(), ['V3_RELEASED_CELL_OVERLAP', 'V3_RELEASE_UNIT_ID_COLLISION']);
 
   const resAM = preflightSupportingBatches({
@@ -761,7 +764,9 @@ test('Workstream 2 P0 defects: linh_tinh:tai_bach:1 supctx_solo short-circuit, h
   assert.ok(hoaBfPreflight.extraBlockedOperands.includes('TEMPORAL_PROSE_WAN_NIAN_ZAO_NIAN'));
 
   const pfW15 = preflightSupportingBatches({ repoRoot: ROOT, inputs: [wave15Path], chartCache: cache });
-  assert.equal(pfW15.preflightValid, true);
+  assert.equal(pfW15.validationOk, true);
+  assert.equal(pfW15.preflightValid, false);
+  assert.equal(pfW15.conflicts.length, 3);
   assert.equal(pfW15.summary.contractDecisionsUnlockedCount, 11);
   assert.equal(pfW15.summary.authorityUnlockedCount, 11);
   assert.equal(pfW15.summary.releaseEligiblePostAuthorityCount, 0);

@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDp0aGF0X3NhdDoxOQ",
+  "reviewedDigest": "fbcde21cba9928c4701e41e85889077dc4fe5297156273c81e62b885cba8445f",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T18:24:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs[0], sourceExplanationVi, exclusionVi, and relationNoticeVi faithfully render J2:360-361 (女命愁逢七殺星，作事果斷又聰明，氣高誌大無男女，不免刑夫歷苦辛), J2:362, and J2:349/350-355/58, including the post-publication (-pp1) lexical refinements rendering 愁逢 as “sợ gặp” and 使婢 as “tì nữ, người hầu”.",
+          "locator": "publicContent.paragraphs; publicContent.exclusionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Resolves the -pp1 conditional_applicability defect in full: conditionVi matches definition.condition under MDC-D8A/1#D8A-SOLO (female chart, Thất Sát at Mệnh as sole major star; UNRESOLVED when co-hosting), W2B-TS19-TS09A registers the unresolved LIVE_PEER qualification against M3:menh:that_sat:09a under isolated D-8A semantics, and exclusionVi accurately explains why solo-host Thất Sát seats Dần, Thân, Thìn, Tuất (rated nhập miếu in the section table, with brightness-system and Thìn nhàn cung questions open) are subject to an unresolved precedence tension with J2:349 女人入廟加權祿，旺夫益子.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; definition.lineage.relationSuccessors"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Mixed polarity (mixed / MIXED) preserves both the positive traits (quả quyết, thông minh, khí cao chí lớn) and the full classical strength of the adverse clauses (sợ gặp, không có con trai con gái, không tránh khỏi hình khắc chồng, trải nhiều cay đắng) as well as J2:349 (“vượng phu ích tử” and “thương khắc, hạ tiện”) and J2:362 (“làm vợ lẽ, làm tì nữ, người hầu”) without softening (OD-INTERP-02).",
+          "locator": "publicContent.polarity; publicContent.paragraphs; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose is natural, idiomatic, properly toned, keeps Sino-Vietnamese verse transliteration with plain glosses, and contains zero Han characters, raw internal IDs, markup, control characters, or public rights wording.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Resolves both -pp1 disputes_and_gaps findings: exclusionVi and relationNoticeVi disclose both J2:349 female prose clauses (nhập miếu thêm Quyền, Lộc -> vượng phu ích tử, noting open Quyền/Lộc identity, zone, and conjunctive-vs-disjunctive questions plus Dần/Thân/Thìn/Tuất nhập miếu, brightness-profile openness, and J2:58 Thìn nhàn cung; and hãm địa gặp Kình Dương, Hỏa Tinh -> thương khắc, hạ tiện, noting unreferenced hãm địa in Thất Sát's table) alongside open verse-vs-prose precedence and the D-8A SCOPE-1 solo-agreement convention.",
+          "locator": "publicContent.exclusionVi; publicContent.cautionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Resolves the -pp1 unsupported_assertions defect: paragraphs[0] now attributes the mixed classification to the site (“Trang xếp lời này là lời có cả mặt tốt và mặt xấu... còn chữ mở đầu của bài phú trong sách là ‘sầu phùng’ (sợ gặp), nghiêng về chiều bất lợi”) rather than to the book, and cautionVi frames marriage/children/hardship imagery as non-deterministic.",
+          "locator": "publicContent.paragraphs; publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi, sourceDisclosureVi, and all citation SHA-256 pins verify against derived-juan2.txt (J2:360-362), SOURCE_EVIDENCE.md (W2B-EVIDENCE), wave2b-units.json, M3-D8A.adoption.json, and M3_DECISION_CONTRACT_D8A.md, with zero public rights claims and UNRESOLVED sourceAuthentication and rights.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. M3:menh:that_sat:19 isolated revision (digest fbcde21cba99) resolves every finding from post-publication review v3u-TTM6bWVuaDp0aGF0X3NhdDoxOQ-cc85b0998da8-pp1: adds the W2B-TS19-TS09A LIVE_PEER qualification relation under D-8A isolated semantics, discloses both J2:349 female prose clauses (“vượng phu ích tử” across solo-host nhập miếu seats Dần/Thân/Thìn/Tuất with open Quyền/Lộc, brightness-system, and Thìn nhàn cung questions, plus “thương khắc, hạ tiện” with unreferenced hãm địa) without resolving verse-vs-prose precedence, attributes the mixed polarity label to the site while noting “sầu phùng” (“sợ gặp”), refines “tì nữ, người hầu” on J2:362, and preserves full classical polarity and UNRESOLVED authentication/rights statuses.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer read-only editorial review (Conversation ID 526f4840-7322-42d5-b508-20ac02a2acb3, profile carbon-high-editorial, model gemini-4-carbon-high) of bundle v3u-TTM6bWVuaDp0aGF0X3NhdDoxOQ.json at reviewedDigest fbcde21cba9928c4701e41e85889077dc4fe5297156273c81e62b885cba8445f against derived-juan2.txt (J2:58, J2:348-365), v3u-TTM6bWVuaDp0aGF0X3NhdDoxOQ-cc85b0998da8-pp1.json, SOURCE_EVIDENCE.md, M3_DECISION_CONTRACT_D8A.md, M3-D8A.adoption.json, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

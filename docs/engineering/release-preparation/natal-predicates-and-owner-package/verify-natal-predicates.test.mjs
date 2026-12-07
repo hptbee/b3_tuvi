@@ -264,8 +264,8 @@ test('Kleene 3-valued composition and condition.js ctx.resolvers integration', (
 
 test('evaluateWithheld11Readiness reports exact 11 WITHHELD units and valid blocker categorization on 73987577', () => {
     const report = evaluateWithheld11Readiness(ROOT);
-    assert.equal(report.totalCandidates, 281);
-    assert.equal(report.releasedCount, 270);
+    assert.equal(report.totalCandidates, 323);
+    assert.equal(report.releasedCount, 312);
     assert.equal(report.withheldCount, 11);
     assert.equal(report.items.length, 11);
 
@@ -273,9 +273,9 @@ test('evaluateWithheld11Readiness reports exact 11 WITHHELD units and valid bloc
     assert.equal(ids.size, 11);
     assert.equal(report.countsByAnyBlocker.natal_fact_contract, 3);
     assert.equal(report.countsByAnyBlocker.disputed_qa, 3);
-    assert.equal(report.countsByPrimaryBlocker.editorial, 6);
+    assert.equal(report.countsByPrimaryBlocker.editorial, 5);
     assert.equal(report.countsByPrimaryBlocker.domain_key, 4);
-    assert.equal(report.countsByPrimaryBlocker.authoring, 1);
+    assert.equal(report.countsByPrimaryBlocker.authoring, 2);
 
     const thaiAmQl = report.items.find((x) => x.unitId === 'P2:thai_am:quan_loc:1');
     assert.ok(thaiAmQl.requiredDecisions.some((d) => d.includes('CSI-D-052')));
@@ -284,9 +284,9 @@ test('evaluateWithheld11Readiness reports exact 11 WITHHELD units and valid bloc
     assert.ok(tuViQl.requiredDecisions.some((d) => d.includes('CSI-D-053')));
     assert.match(report.w25EditorialRemediations['W25-D-01'], /REVISIONS-34/);
 
-    const thatSat19 = report.items.find((x) => x.unitId === 'M3:menh:that_sat:19');
-    assert.ok(thatSat19);
-    assert.match(thatSat19.stagedSuccessorSha256, /^[0-9a-f]{64}$/);
+    const cuMonTuTuc1 = report.items.find((x) => x.unitId === 'P2:cu_mon:tu_tuc:1');
+    assert.ok(cuMonTuTuc1);
+    assert.deepEqual(cuMonTuTuc1.reasons, ['SUPERSEDED_BY_CU_MON_TU_TUC_2']);
 });
 
 test('backend/test file count remains 696 and helper imports zero authority modules', () => {

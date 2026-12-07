@@ -87,7 +87,6 @@ const ALLOWED_DISCLOSURES = Object.freeze([
 const EXPECTED_HELD_UNITS = Object.freeze([
     'M3:menh:thai_duong:02a',
     'M3:menh:that_sat:02',
-    'P2:vu_khuc:tat_ach:1',
 ]);
 
 function collectSeedInputs() {
@@ -117,6 +116,9 @@ function collectSeedInputs() {
         { day: 5, month: 1, year: 1992, hour: 18, gender: 1 },  // P2:huu_bat:tat_ach:1
         { day: 1, month: 4, year: 1990, hour: 22, gender: -1 }, // P2:ta_phu:phu_mau:1
         { day: 1, month: 6, year: 1987, hour: 10, gender: 1 },  // P2:ta_phu:tat_ach:1
+        { day: 15, month: 12, year: 1989, hour: 6, gender: -1 }, // P2:vu_khuc:tat_ach:1 (OD-QBR01A-01)
+        { day: 18, month: 3, year: 1961, hour: 18, gender: 1 },  // P2:cu_mon:tu_tuc:2
+        { day: 28, month: 12, year: 1978, hour: 16, gender: -1 }, // M3:menh:that_sat:19
     ]) {
         addInput(supSoloInput);
     }
@@ -298,8 +300,8 @@ test('createV3Interpreter.warm() is idempotent, lazy-free, and fails closed once
 test('full 270/270 released V3 units serve on real ENGINE_CAST charts (267 served + 3 contract-held not_evaluable; 0/11 WITHHELD served)', () => {
     assert.equal(defaultV3Release.warm(), true);
     assert.equal(defaultV3Release.warm(), true);
-    assert.equal(defaultV3Release.releasedCount(), 270);
-    assert.equal(releasedCandidates.length, 270);
+    assert.equal(defaultV3Release.releasedCount(), 312);
+    assert.equal(releasedCandidates.length, 312);
     assert.equal(withheldCandidates.length, 11);
 
     const withheldUnitIds = new Set(withheldCandidates.map((c) => unitIdOf(c.candidateId)));
@@ -364,19 +366,25 @@ test('full 270/270 released V3 units serve on real ENGINE_CAST charts (267 serve
         .map((c) => unitIdOf(c.candidateId))
         .filter((id) => !servedUnits.has(id))
         .sort();
-    assert.equal(servedUnits.size, 267, `expected 267 served units; missing ${remainingOutsideHeld().join(', ')}`);
+    assert.equal(servedUnits.size, 310, `expected 310 served units; missing ${remainingOutsideHeld().join(', ')}`);
     assert.deepEqual(unservedReleased, [...EXPECTED_HELD_UNITS]);
 
-    // Verify all 3 remaining released units honestly evaluate to not_evaluable on positive host charts
+    // Verify both remaining released units honestly evaluate to not_evaluable on positive host charts
     for (const [unitId, selection, input] of [
-        ['M3:menh:that_sat:02', { starId: 'that_sat', palaceId: 'menh' }, { year: 1973, month: 6, day: 23, hour: 16, gender: -1 }],
+        ['M3:menh:that_sat:02', { starId: 'that_sat', palaceId: 'menh' }, { year: 1973, month: 6, day: 23, hour: 16, gender: 1 }],
         ['M3:menh:thai_duong:02a', { starId: 'thai_duong', palaceId: 'menh' }, { day: 19, month: 11, year: 2007, hour: 16, gender: 1 }],
-        ['P2:vu_khuc:tat_ach:1', { starId: 'vu_khuc', palaceId: 'tat_ach' }, { day: 15, month: 12, year: 1989, hour: 6, gender: -1 }],
     ]) {
         const res = defaultV3Release.interpret(input, selection);
         assert.equal(res.availability, 'not_evaluable', `${unitId} remains fail-closed not_evaluable`);
         assert.deepEqual(res.interpretations, []);
     }
+    const tsFemale = defaultV3Release.interpretIdentified({ year: 1973, month: 6, day: 23, hour: 16, gender: -1 }, { starId: 'that_sat', palaceId: 'menh' });
+    assert.equal(tsFemale.response.availability, 'released');
+    assert.equal(tsFemale.response.undetermined, true);
+    assert.deepEqual(tsFemale.served.map((x) => x.unitId), ['M3:menh:that_sat:19']);
+    assert.deepEqual(tsFemale.undetermined.map((x) => x.unitId), ['M3:menh:that_sat:02']);
+    const vuTatAch = defaultV3Release.interpret({ day: 15, month: 12, year: 1989, hour: 6, gender: -1 }, { starId: 'vu_khuc', palaceId: 'tat_ach' });
+    assert.equal(vuTatAch.availability, 'released', 'P2:vu_khuc:tat_ach:1 serves live under OD-QBR01A-01');
 });
 
 test('publicTextGuard.js parity enforces leak guards across main stars (14/14), supporting stars (79/79), and contextual V1 adapters', () => {

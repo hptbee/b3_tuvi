@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dmFuX2todWM6cXVhbl9sb2M6MQ",
+  "reviewedDigest": "b7debc55bec7736ba48ce19ca3f8bdf2be5784f3acb7db02c4621e0c2b3fea3d",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T19:20:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Resolves the Round-1 source_fidelity defect: paragraphs[0..1] faithfully render J2:756 文曲廟旺文武皆宜 (“khi ở thế miếu địa hoặc vượng địa... thì cả đường văn lẫn đường võ đều thích hợp”) alongside the multi-star limbs and the final 加羊陀火鈴空劫平常 limb without attributing SUP-SOLO or SUP-EX1/SUP-ZONE conventions to Toàn Thư.",
+          "locator": "publicContent.paragraphs"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Resolves both Round-1 conditional_applicability findings: conditionVi, exclusionVi, and relationNoticeVi state NO_MATCH at đắc địa (Tý, Thìn, Thân), hòa bình (Dần), hãm địa (Ngọ, Tuất), and when any of the 14 major stars co-occupies Quan Lộc; host six-malefic exclusion (handed to sibling :2); exact UNRESOLVED cases (any of the 6 non-malefic comparison stars Văn Xương, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn at Quan Lộc without major stars or malefics, or any of the 6 malefics only at đối cung Phu Thê); MATCH allowance on stars outside 14+12 (Thiên Mã, Đại Hao, Tiểu Hao, Tứ Hóa); and hai cung tam hợp (Mệnh, Tài Bạch) non-exclusion alongside the wider tam phương tứ chính “bình thường” reading.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity (favourable / FAVOURABLE) of 文武皆宜 and the moderated 平常 (“trở nên bình thường”) tail are both preserved accurately.",
+          "locator": "publicContent.polarity; publicContent.paragraphs; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose is natural, idiomatic, properly toned, and free of Han characters, raw internal IDs, calques, markup, control characters, or public rights wording.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Resolves the Round-1 disputes_and_gaps defect: cautionVi explicitly discloses MDC-SUPCTX/1#SUP-SOLO (including both the open broader co-host reading of 文曲廟旺 and the stricter NO_OTHER_STAR solo reading), MDC-SUPCTX/1#SUP-EX1 and #SUP-ZONE (entry-level host exclusion, Phu Thê opposite UNRESOLVED, Mệnh/Tài Bạch trine non-exclusion vs open tam phương tứ chính), and unstated base limbs at Tý/Thìn/Thân (đắc địa), Dần (hòa bình), and solo Ngọ/Tuất (hãm địa).",
+          "locator": "publicContent.cautionVi; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as classical vocational commentary rather than a guaranteed career prediction; zero deterministic medical, mortality, or fertility claims appear.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi, sourceDisclosureVi, and SHA-256 citation pins verify against J2:756, J2:737-764, SUPBR.adoption.v2.json, SUPCTX.adoption.v2.json, and explicit-units.json, with zero public rights claims and UNRESOLVED sourceAuthentication and rights.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; definition.lineage.sourceRefs"
+        }
+      ]
+    }
+  },
+  "summary": "Approved in Round-2 independent editorial review. P2:van_khuc:quan_loc:1 (digest b7debc55bec7, REVISIONS-43 r1) resolves every Round-1 finding: separates verbatim J2:756 文曲廟旺文武皆宜 from project conventions, states complete NO_MATCH boundaries (including Ngọ, Tuất hãm địa and major co-hosts), enumerates the 6 non-malefic UNRESOLVED comparison stars without overlapping the 6 malefics, adds Mệnh/Tài Bạch trine non-exclusion and wider tam phương tứ chính disclosures, and discloses open co-host and stricter NO_OTHER_STAR readings.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer Round-2 read-only editorial review (Conversation ID 526f4840-7322-42d5-b508-20ac02a2acb3, profile carbon-high-editorial, model gemini-4-carbon-high) of bundle pr4-r2/v3u-UDI6dmFuX2todWM6cXVhbl9sb2M6MQ.json at reviewedDigest b7debc55bec7736ba48ce19ca3f8bdf2be5784f3acb7db02c4621e0c2b3fea3d against derived-juan2.txt (J2:404-407, J2:737-764, J2:756), MDC-SUPBR/1, MDC-SUPCTX/1, supCtx.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

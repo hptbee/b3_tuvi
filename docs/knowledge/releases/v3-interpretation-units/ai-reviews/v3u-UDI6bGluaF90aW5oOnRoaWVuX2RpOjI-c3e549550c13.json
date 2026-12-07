@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGluaF90aW5oOnRoaWVuX2RpOjI",
+  "reviewedDigest": "c3e549550c13bbfb896240d3224fabb176bf25a57ec00b5b8752cc2a7fe4a667",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T18:24:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "In J2:710 (鈴星有吉星同在外吉，加羊火鈴空劫不足招是非。), the second limb writes bare 加羊火鈴空劫不足招是非 without naming a zone. paragraphs[0] writes “khi Linh Tinh tọa thủ cung Thiên Di mà gia thêm Kình Dương, Hỏa Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì sách cổ luận ra ngoài thường thiếu thốn, dễ chuốc điều thị phi”, attributing “ngay tại bản cung” directly to Toàn Thư without any convention clarification in cautionVi/exclusionVi (violating INTERPRETATION_EDITORIAL_POLICY.md Rule D), and narrowing 不足 (which across 遷移宮 J2:688, 697, 704, 706, 707 denotes interpersonal dissatisfaction/inadequacy “không đủ, bất mãn / bất hòa” alongside lack) solely to “thường thiếu thốn” while adding unstated frequency “thường”.",
+          "locator": "publicContent.paragraphs; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "conditionVi, exclusionVi, and relationNoticeVi match definition.condition (star_present(thien_di, linh_tinh) AND supctx_zone_tail(thien_di, verb: \"gia\", mode: \"adverse_only\", [\"kinh_duong\", \"hoa_tinh\", \"linh_tinh\", \"dia_khong\", \"dia_kiep\"])) and definition.exclusion (null): host presence of any of the 4 other malefics matches, opposite-only presence (at Mệnh) is UNRESOLVED, and trine-only presence (Phúc Đức, Phu Thê) does not activate. Naming Mệnh as đối cung and Phúc Đức, Phu Thê as hai cung tam hợp (and noting activation regardless of whether auspicious stars are present) would improve clarity.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable polarity (unfavourable / UNFAVOURABLE) of 不足招是非 is preserved without euphemism.",
+          "locator": "publicContent.polarity; publicContent.paragraphs"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Vietnamese is properly toned and free of Han characters, raw IDs, or markup, but “còn nếu chỉ ở tam hợp thì không kích hoạt và được ghi nhận minh bạch” in exclusionVi uses meta-editorial placeholder wording (“được ghi nhận minh bạch”) instead of stating what the wider tam phương tứ chính reading actually says.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "publicContent.cautionVi, exclusionVi, and sourceExplanationVi omit disclosing: (1) that scoping bare “gia” in J2:710 to bản cung Thiên Di (holding đối cung Mệnh UNRESOLVED and not activating on hai cung tam hợp Phúc Đức, Phu Thê versus the wider tam phương tứ chính reading) is an adopted project convention (MDC-SUPCTX/1#SUP-ZONE); (2) that J2:710 writes 加羊火鈴空劫 (repeating Linh and omitting Đà La, unlike standard 羊陀火鈴空劫 in J2:688-709, so Đà La is not tested); and (3) entry-level activation across all Linh Tinh placements versus attaching only to the preceding 有吉星同 limb.",
+          "locator": "publicContent.cautionVi; publicContent.exclusionVi; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as classical caution rather than a deterministic prediction of calamity; zero medical, mortality, or fertility claims appear.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi, sourceDisclosureVi, and SHA-256 citation pins accurately bind J2:710, J2:687-711, SUPCTX.adoption.v2.json, and explicit-units.json, with zero public rights claims and UNRESOLVED sourceAuthentication and rights.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; definition.lineage.sourceRefs"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected (text-fixable via V3 editorial revision). Revise publicContent to: (1) keep “ngay tại bản cung” out of the source-attributed clause in paragraphs[0] (or explicitly frame it in cautionVi as the adopted MDC-SUPCTX/1#SUP-ZONE convention) and render 不足招是非 faithfully as “bất túc (không đủ, dễ bất mãn), chuốc điều thị phi” without adding “thường”; and (2) replace the meta-placeholder “được ghi nhận minh bạch” in exclusionVi/cautionVi with explicit disclosures of the MDC-SUPCTX/1#SUP-ZONE convention (Mệnh đối cung UNRESOLVED, Phúc Đức/Phu Thê tam hợp non-activation vs wider tam phương tứ chính), the J2:710 omission of Đà La in 加羊火鈴空劫, and entry-level scope.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer read-only editorial review (Conversation ID 526f4840-7322-42d5-b508-20ac02a2acb3, profile carbon-high-editorial, model gemini-4-carbon-high) of bundle v3u-UDI6bGluaF90aW5oOnRoaWVuX2RpOjI.json at reviewedDigest c3e549550c13bbfb896240d3224fabb176bf25a57ec00b5b8752cc2a7fe4a667 against derived-juan2.txt (J2:687-711, J2:710), MDC-SUPCTX/1, supCtx.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

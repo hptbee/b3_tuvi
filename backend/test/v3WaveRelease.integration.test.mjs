@@ -11,7 +11,10 @@ import {createPublishedP2Executor} from '../src/knowledge/v3Release/v3Execution.
 import {tokenOf, WAVE_UNIT_IDS, V3_RECORD_IDS} from '../src/knowledge/v3Release/v3Content.js';
 import {normalizedChartOf} from '../src/routes/contextualRoutes.js';
 import {loadP2Wave1} from '../src/knowledge/semantics/interpretationV3/p2Wave1.js';
-import {loadP2Wave2} from '../src/knowledge/semantics/interpretationV3/p2Wave2.js';
+import {loadWave2Sources} from '../src/knowledge/semantics/interpretationV3/wave2Sources.js';
+import {wave1Blocked, compileP2Placement} from '../src/knowledge/semantics/interpretationV3/p2Encoding.js';
+import {prepareV3P2Unit, prepareP2Archive} from '../src/knowledge/semantics/interpretationV3/p2Preparation.js';
+import {createP2IntegrationWithArchives} from '../src/knowledge/semantics/interpretationV3/p2Integration.js';
 import {evaluateP2CrossWaveCell} from '../src/knowledge/semantics/interpretationV3/crossWave.js';
 import {prepareV3Chart} from '../src/knowledge/semantics/interpretationV3/applicability.js';
 import {castLocalChart, LOCAL_PROFILE} from '../src/knowledge/semantics/interpretationV3/natalCast.js';
@@ -169,8 +172,8 @@ test('committed artifact: every earlier release preserved except the six OD-PP-1
     // 35 once Thien Phu / Tai Bach 1 is released at its REVISIONS-9 successor digest after a fresh review.
     // 42 with the seven D-8a Menh cohort-2 records served under decision; 36 once the six commissioned post-publication
     // rejections (OD-PP-1: Pha Quan 04a, 05, 07, 12, 14 and That Sat 19) withhold their records (AI_REJECTED).
-    assert.equal(V3_COMMITTED_RELEASED.length, 203 + SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS.length, 'plus Wave A/B/C and Wave 5-7.2 major-star approvals and all earlier committed releases plus all released supporting contextual units');
-    const PP1_WITHHELD = ['P2M3:pha_quan:menh:04a', 'P2M3:pha_quan:menh:05', 'P2M3:pha_quan:menh:07', 'P2M3:pha_quan:menh:12', 'P2M3:pha_quan:menh:14', 'M3:menh:that_sat:19'];
+    assert.equal(V3_COMMITTED_RELEASED.length, 204 + SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS.length, 'plus Wave A/B/C, Wave 5-7.2, isolated M3:menh:that_sat:19, P2:cu_mon:tu_tuc:2 replacing :1, and all released supporting contextual units');
+    const PP1_WITHHELD = ['P2M3:pha_quan:menh:04a', 'P2M3:pha_quan:menh:05', 'P2M3:pha_quan:menh:07', 'P2M3:pha_quan:menh:12', 'P2M3:pha_quan:menh:14'];
     for (const id of PP1_WITHHELD) assert.equal(candidate(id).publication, 'withheld', id);
     for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, PP1_WITHHELD.includes(id) ? 'withheld' : 'released', id);
 });
@@ -358,7 +361,17 @@ test('real HTTP chart readings /2: the Pha Quan reading under Menh carries the s
 });
 
 test('differential: the published executor row equals the full Wave1+Wave2 cross-wave cell for every witness cast and case input', () => {
-    const wave1 = loadP2Wave1(root), wave2 = loadP2Wave2(root, wave1), registries = [wave1.registry, wave2.registry];
+    const wave2Isolated = (() => {
+        const sources = loadWave2Sources(root, {isolatedThatSat19: true});
+        const handles = [], archives = [];
+        for (const {packet, context} of sources.contexts) for (const raw of packet.units) {
+            const inp = {...context, raw};
+            if (wave1Blocked(raw)) archives.push(prepareP2Archive(inp));
+            else handles.push(prepareV3P2Unit(compileP2Placement(inp).unit, inp, sources.relations).handle);
+        }
+        return {registry: createP2IntegrationWithArchives(handles, archives)};
+    })();
+    const wave1 = loadP2Wave1(root), registries = [wave1.registry, wave2Isolated.registry];
     const units = ['v3-m3-menh-wave1a-units/menh-wave1a-units.json', 'v3-m3-menh-wave1b-units/wave1b-units.json', 'v3-m3-menh-wave2a-units/wave2a-units.json', 'v3-m3-menh-wave2b-units/wave2b-units.json', 'v3-m3-menh-wave2c-units/wave2c-units.json', 'v3-m3-menh-wave2f-tu-vi-thien-phu-units/wave2f-units.json','v3-m3-menh-wave2e-thien-dong-units/wave2e-units.json']
         .flatMap(file => JSON.parse(fs.readFileSync(new URL(`../../docs/knowledge/research/${file}`, import.meta.url), 'utf8')).units);
     const casts = new Map();

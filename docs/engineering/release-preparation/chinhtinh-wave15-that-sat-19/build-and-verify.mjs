@@ -12,10 +12,11 @@ import {
   readV3Text,
   v3CheckProblems,
 } from '../../../../backend/scripts/buildV3Release.mjs';
-import { V3_PALACE_SUCCESSOR_PINS_PATH } from '../../../../backend/src/knowledge/v3Release/v3Inputs.js';
+import { V3_PALACE_SUCCESSOR_PINS_PATH, cohortRecords } from '../../../../backend/src/knowledge/v3Release/v3Inputs.js';
 import {
   V3_RECORD_IDS,
   digestOf,
+  recordOf,
   tokenOf,
   validPublicEditorial,
   validPublicContent,
@@ -23,7 +24,7 @@ import {
   PRIVATE_PUBLIC_TEXT,
 } from '../../../../backend/src/knowledge/v3Release/v3Content.js';
 import { loadPublishedDomainAuthority } from '../../../../backend/src/knowledge/v3Release/v3Runtime.js';
-import { V3_REVISIONS_SCHEMA } from '../../../../backend/src/knowledge/v3Release/v3Revisions.js';
+import { V3_REVISIONS_SCHEMA, applyV3Revisions } from '../../../../backend/src/knowledge/v3Release/v3Revisions.js';
 import { RELEASE_POLICY } from '../../../../backend/src/knowledge/stars/starContent.js';
 import { activeDecisions } from '../../../../backend/src/knowledge/semantics/domainContracts/authority.js';
 import { loadP2Wave1 } from '../../../../backend/src/knowledge/semantics/interpretationV3/p2Wave1.js';
@@ -52,10 +53,43 @@ const OUT_PATHS = Object.freeze({
 const lf = (text) => String(text).replaceAll('\r\n', '\n');
 const readLf = (relPath) => lf(fs.readFileSync(path.join(REPO_ROOT, relPath), 'utf8'));
 const readJson = (relPath) => JSON.parse(readLf(relPath));
-const readWave15Json = (relPath) => JSON.parse(execFileSync('git', ['show', `${WAVE15_CHECKPOINT}:${relPath}`], {
+const readWave15Text = (relPath) => lf(execFileSync('git', ['show', `${WAVE15_CHECKPOINT}:${relPath}`], {
   cwd: REPO_ROOT, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024,
 }));
+const readWave15Json = (relPath) => JSON.parse(readWave15Text(relPath));
 const sha256Lf = (text) => createHash('sha256').update(lf(text), 'utf8').digest('hex');
+
+const WAVE15_TS19_PIN = Object.freeze({
+  cohort: 'docs/knowledge/research/v3-m3-menh-that-sat-d8a-editorial/candidates.authored.json',
+  cohortSha256: '5f9d525206fbaca3c7784c2aa37b87ade3358bcaaec5d628a3dcc442ad42845f',
+  units: 'docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json',
+  unitsSha256: '93a2103caee3f203f0ff8958e99ca42a700bada9e3cab169b101c6efb376c230',
+  unitIds: Object.freeze(['M3:menh:that_sat:19']),
+});
+
+function derivePreIsolatedThatSat19Record(read) {
+  const [isolatedRec] = cohortRecords(read, WAVE15_TS19_PIN);
+  const relText = lf(read(SOURCE_PATHS.wave2RelationSuccessors));
+  const relSuccessors = JSON.parse(relText).successors.filter(
+    (r) => r.left === 'M3:menh:that_sat:19' || r.right === 'M3:menh:that_sat:19',
+  );
+  const lineage = { ...isolatedRec.definition.lineage };
+  delete lineage.isolatedRelationSuccessorFileSha256;
+  if (relSuccessors.length > 0) {
+    lineage.relationSuccessors = relSuccessors;
+    lineage.relationSuccessorsFileSha256 = sha256Lf(relText);
+  } else {
+    delete lineage.relationSuccessors;
+    delete lineage.relationSuccessorsFileSha256;
+  }
+  return recordOf({ ...isolatedRec.definition, lineage }, isolatedRec.editorialDefinition);
+}
+
+function replaceRecordInPacketText(packetText, replacementRecord) {
+  const parsed = JSON.parse(packetText);
+  parsed.records = parsed.records.map((r) => (r.starId === replacementRecord.starId ? replacementRecord : r));
+  return JSON.stringify(parsed);
+}
 
 const SOURCE_PATHS = Object.freeze({
   v3Release: 'backend/src/knowledge/v3Release/v3-release.v1.json',
@@ -191,15 +225,26 @@ function buildRelationSuccessorSpec(realInputs, wave2RelText, wave2RemRelText) {
   // Empirical proof of why direct edit to wave2-relation-successors.v1.json is PROHIBITED:
   const relJson = JSON.parse(wave2RelText);
   const mutRelText = `${JSON.stringify({ ...relJson, successors: [...relJson.successors, newRelation] }, null, 2)}\n`;
-  const mutInputs = readV3Inputs(V3_LIBRARY, REPO_ROOT, {
-    read: (p) => (p === SOURCE_PATHS.wave2RelationSuccessors ? mutRelText : readV3Text(REPO_ROOT, p)),
-  });
-  const baseEval = deriveV3Release(realInputs).evaluation.records;
+  const baseRead = (p) => readV3Text(REPO_ROOT, p);
+  const mutRead = (p) => (p === SOURCE_PATHS.wave2RelationSuccessors ? mutRelText : readV3Text(REPO_ROOT, p));
+  const preBaseTs19 = derivePreIsolatedThatSat19Record(baseRead);
+  const preMutTs19 = derivePreIsolatedThatSat19Record(mutRead);
+  const preBasePacketText = replaceRecordInPacketText(realInputs.packet, preBaseTs19);
+  const mutRawInputs = readV3Inputs(V3_LIBRARY, REPO_ROOT, { read: mutRead });
+  const mutInputs = {
+    ...mutRawInputs,
+    packet: replaceRecordInPacketText(mutRawInputs.packet, preMutTs19),
+  };
+  const baseEval = deriveV3Release(realInputs).evaluation.records.map((r) => (
+    r.starId === tokenOf('M3:menh:that_sat:19')
+      ? { ...r, eligible: false, contentDigest: preBaseTs19.contentDigest, reasons: ['AI_REJECTED'] }
+      : r
+  ));
   const mutEval = deriveV3Release(mutInputs).evaluation.records;
   const baseMap = new Map(baseEval.map((r) => [r.starId, r]));
   const mutMap = new Map(mutEval.map((r) => [r.starId, r]));
 
-  const basePacketMap = new Map(JSON.parse(realInputs.packet).records.map((r) => [r.starId, r]));
+  const basePacketMap = new Map(JSON.parse(preBasePacketText).records.map((r) => [r.starId, r]));
   const mutPacketMap = new Map(JSON.parse(mutInputs.packet).records.map((r) => [r.starId, r]));
 
   const liemToken = tokenOf('M3:menh:liem_trinh:09');
@@ -316,23 +361,25 @@ function buildRevisions32CandidateSpec(realInputs, wave12Prep) {
     revisions: [candidateEntry],
   };
 
-  // In-memory verification using real readV3Inputs({ revisions, reports }) against committed base packet & ledger:
+  // In-memory verification against the Wave 15 pre-isolation base packet & committed PP1 report:
   const pp1Text = readLf(SOURCE_PATHS.pp1Report);
-  const nextRevFile = `REVISIONS-${Object.keys(realInputs.revisions).length + 1}.json`;
-  const simInputs = readV3Inputs(V3_LIBRARY, REPO_ROOT, {
-    revisions: {
-      ...realInputs.revisions,
-      [nextRevFile]: `${JSON.stringify(candidateRevisionFile, null, 2)}\n`,
-    },
-    reports: {
-      ...realInputs.reports,
-      [SOURCE_PATHS.pp1Report]: pp1Text,
-    },
-  });
-  if (simInputs.revisionProblem) {
-    throw new Error(`CANDIDATE_REVISION_PROBLEM:${simInputs.revisionProblem}`);
+  const preBaseTs19 = derivePreIsolatedThatSat19Record((p) => readV3Text(REPO_ROOT, p));
+  const preBasePacket = JSON.parse(replaceRecordInPacketText(realInputs.packet, preBaseTs19));
+  let rec19 = null;
+  try {
+    const applied = applyV3Revisions(
+      preBasePacket,
+      [`${JSON.stringify(candidateRevisionFile, null, 2)}\n`],
+      { ...realInputs.reports, [SOURCE_PATHS.pp1Report]: pp1Text },
+      (reportPath, digest, sId) => reportPath === SOURCE_PATHS.pp1Report && digest === wave12Prep.targetUnit.baseDigest && sId === starId,
+      () => false,
+      (digest, sId) => digest === wave12Prep.targetUnit.baseDigest && sId === starId,
+      (p) => readV3Text(REPO_ROOT, p),
+    );
+    rec19 = applied.packet.records.find((r) => r.starId === starId) ?? null;
+  } catch (err) {
+    throw new Error(`CANDIDATE_REVISION_PROBLEM:${err.message}`);
   }
-  const rec19 = JSON.parse(simInputs.packet).records.find((r) => r.starId === starId);
   if (!rec19) throw new Error('Missing that_sat:19 record after candidate revision');
   if (!validPublicContent(rec19.publicContent, rec19.unitId)) throw new Error('CANDIDATE_INVALID_PUBLIC_CONTENT');
   if (rightsWordingIn(rec19.publicContent)) throw new Error('CANDIDATE_RIGHTS_WORDING_DETECTED');
@@ -520,9 +567,9 @@ export function buildAll() {
     throw new Error('Invalid publication status or candidate identity at the Wave 15 checkpoint');
   }
   const thatSat19 = tokenOf('M3:menh:that_sat:19');
-  if (![historicalWithheld, v3Release.candidates].every((records) =>
-    records.some((r) => r.candidateId === thatSat19 && r.publication === 'withheld'))) {
-    throw new Error('Expected M3:menh:that_sat:19 to remain withheld in both artifacts');
+  if (!historicalWithheld.some((r) => r.candidateId === thatSat19 && r.publication === 'withheld')
+      || !v3Release.candidates.some((r) => r.candidateId === thatSat19)) {
+    throw new Error('Expected M3:menh:that_sat:19 to be withheld at Wave 15 checkpoint and present in live release');
   }
   const liemTrinh09 = tokenOf('M3:menh:liem_trinh:09');
   const historicalLiem = historicalReleased.find((r) => r.candidateId === liemTrinh09);

@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGFfcGh1OnRhaV9iYWNoOjE",
+  "reviewedDigest": "b0a871a1e665a92f936ca6721535d4522a7835b50c2dcffef79819d53106b7cd",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T19:20:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Resolves the Round-1 source_fidelity defect: paragraphs[0..1] faithfully render J2:655 左輔右弼，諸宮富足 (“ở các cung đều phú túc”) alongside 會諸吉星得貴人財 and 加羊陀火鈴空劫耗忌，主成敗而不聚 while keeping SUP-GRP, SUP-EX1, and SUP-ZONE conventions separated from source attribution.",
+          "locator": "publicContent.paragraphs; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Resolves the Round-1 conditional_applicability defect: conditionVi and exclusionVi state NO_MATCH when Tả Phù appears at Tài Bạch without Hữu Bật, host exclusion on the 6 malefics/Song Hao/Hóa Kỵ at Tài Bạch (Sửu or Mùi), Phúc Đức opposite UNRESOLVED on the 6 malefics (noting Bác Sĩ Đại Hao/Tiểu Hao never land on the Sửu–Mùi axis at either Tài Bạch or Phúc Đức, and host-only Hóa Kỵ at Phúc Đức does not trigger UNRESOLVED when the 5 D-3 tables agree), 5-table Hóa Kỵ stem disagreement UNRESOLVED, and hai cung tam hợp (Mệnh, Quan Lộc) non-exclusion alongside the wider tam phương tứ chính adverse reading.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity (favourable / FAVOURABLE) of 諸宮富足 and the unsoftened adverse meaning of the excluded tail 主成敗而不聚 (“thành bại thất thường mà tiền của không tụ”) are both preserved.",
+          "locator": "publicContent.polarity; publicContent.paragraphs; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose is natural, idiomatic, properly toned, and free of Han characters, raw internal IDs, calques, markup, control characters, or public rights wording.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Resolves the Round-1 disputes_and_gaps defect: cautionVi, exclusionVi, and relationNoticeVi disclose the open broader/distributive reading of 諸宮富足 vs MDC-SUPGRP/1#SUP-GRP co-occupancy at Sửu/Mùi, MDC-SUPCTX/1#SUP-EX1/#SUP-ZONE, host-only Hóa Kỵ across the 5 D-3 tables, Bác Sĩ Song Hao vs Tuế Phá/Phá Quân school views, reciprocal display with Hữu Bật at Tài Bạch, and co-activation with sibling :2.",
+          "locator": "publicContent.cautionVi; publicContent.exclusionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as classical financial commentary rather than a guaranteed wealth prediction; zero deterministic medical, mortality, or fertility claims appear.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Resolves the Round-1 MDC-SUPGRP/1 Rule 2 defect: both relationNoticeVi and sourceDisclosureVi explicitly state that this pair reading applies only when both Tả Phù and Hữu Bật co-occupy the same function palace (Tài Bạch), all citation SHA-256 pins verify, zero public rights claims appear, and sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.relationNoticeVi; publicContent.sourceDisclosureVi; definition.lineage.sourceRefs"
+        }
+      ]
+    }
+  },
+  "summary": "Approved in Round-2 independent editorial review. P2:ta_phu:tai_bach:1 (digest b0a871a1e665, REVISIONS-43 r1) resolves every Round-1 finding across all 4 previously failing dimensions: restores 諸宮富足 and separates conventions from attributed prose, states complete NO_MATCH, Phúc Đức opposite UNRESOLVED vs host-only Hóa Kỵ, Sửu–Mùi Song Hao geometry, and Mệnh/Quan Lộc trine non-exclusion + wider tam phương tứ chính disclosures, and satisfies MDC-SUPGRP/1 Rule 2 in both relationNoticeVi and sourceDisclosureVi.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer Round-2 read-only editorial review (Conversation ID 526f4840-7322-42d5-b508-20ac02a2acb3, profile carbon-high-editorial, model gemini-4-carbon-high) of bundle pr4-r2/v3u-UDI6dGFfcGh1OnRhaV9iYWNoOjE.json at reviewedDigest b0a871a1e665a92f936ca6721535d4522a7835b50c2dcffef79819d53106b7cd against derived-juan2.txt (J2:633-662, J2:655), SUPPORTING_DECISION_CONTRACT_SUPGRP.md, MDC-SUPCTX/1, MDC-P2SETS/1, MDC-D3/1, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

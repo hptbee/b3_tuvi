@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6aHV1X2JhdDpub19ib2M6MQ",
+  "reviewedDigest": "1fa45839b4b2ac95fc4d97372e2042ef32e0f763a95cbf1487932c2031871a59",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T18:24:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "J2:730 (右弼獨守成行，加羊陀火鈴空劫耗忌，背主盜財而走) specifies three adverse elements in its second clause: 背主 (bội chủ), 盜財 (trộm cắp tiền của), and 而走 (mà bỏ đi/bỏ trốn). As the sole unit covering J2:730, paragraphs[1] renders 盜財而走 as thất thoát tiền của, replacing active theft (盜財) with generic loss and omitting absconding/departure (而走).",
+          "locator": "publicContent.paragraphs[1]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi, exclusionVi, and relationNoticeVi accurately match definition.condition (supctx_solo huu_bat in no_boc) and definition.exclusion (6 malefics + dai_hao/tieu_hao + L-10 hoa_ky) under MDC-SUPCTX/1, MDC-P2-HAO/1, MDC-COSTAR/1, and MDC-D3/1.",
+          "locator": "publicContent.conditionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Euphemises classical servant-theft and absconding imagery 盜財而走 into thất thoát tiền của (and hao tài in exclusionVi), softening the adverse clause's traditional conduct severity contrary to OD-INTERP-02 and INTERPRETATION_EDITORIAL_POLICY Rules A, E, and H.",
+          "locator": "publicContent.paragraphs[1]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Natural Vietnamese with zero Han characters, raw internal IDs, markup, control characters, or public rights wording.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Discloses SUP-SOLO 14-major + 12-supporting scope, Bác Sĩ Song Hao vs HAO-B alternatives, 5-table Tứ Hóa Hóa Kỵ agreement, and opposite/trine handling.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames historical servant/subordinate relations without deterministic character judgments or medical/mortality/fertility predictions.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Accurate attribution to Tử Vi Đẩu Số Toàn Thư quyển 2 (cung Nô Bộc), canonical unverified-source disclosure, valid citation pins, and UNRESOLVED sourceAuthentication/rights.",
+          "locator": "publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected P2:huu_bat:no_boc:1 (digest 1fa45839b4b2) on source_fidelity and polarity_preservation: J2:730 背主盜財而走 specifies betrayal, stealing property (盜財), and running away (而走), whereas paragraphs[1] euphemises 盜財而走 to thất thoát tiền của and omits 而走.",
+  "provenanceEvidence": "Antigravity independent review session Conversation ID 48c7fdbc-a4f9-464f-90f3-ec1751848f5b; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6aHV1X2JhdDpub19ib2M6MQ.json (reviewedDigest 1fa45839b4b2ac95fc4d97372e2042ef32e0f763a95cbf1487932c2031871a59); cross-checked derived-juan2.txt:712-736 (J2:730), M3-D3.ai-delegated.v2.json, P2-HAO.ai-delegated.v2.json, P2-SETS.ai-delegated.v2.json, SUP-COSTAR.ai-delegated.v2.json, SUPCTX.adoption.v2.json, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

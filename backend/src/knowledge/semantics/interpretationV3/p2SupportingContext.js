@@ -32,10 +32,12 @@ const toanThuSupCtxW7Pins=JSON.parse(readFileSync(new URL('./supporting-toan-thu
 freeze(toanThuSupCtxW7Pins);
 const toanThuTier1W26Pins=JSON.parse(readFileSync(new URL('./supporting-toan-thu-tier1-w26-context-registry-pins.v1.json',import.meta.url),'utf8'));
 freeze(toanThuTier1W26Pins);
+const toanThuExplicitS004Pins=JSON.parse(readFileSync(new URL('./supporting-toan-thu-explicit-s004-context-registry-pins.v1.json',import.meta.url),'utf8'));
+freeze(toanThuExplicitS004Pins);
 const sha=text=>createHash('sha256').update(text,'utf8').digest('hex');
 const fail=code=>{throw Error(code);};
 // The compiled source family a descriptor must yield: T1 descriptors never accept a Toàn Thư unit, and the reverse.
-const isToanThuPin=d=>d===toanThu3Pins||d===toanThu3BPins||d===toanThu3CPins||d===toanThuSupCtxW7Pins||d===toanThuTier1W26Pins;
+const isToanThuPin=d=>d===toanThu3Pins||d===toanThu3BPins||d===toanThu3CPins||d===toanThuSupCtxW7Pins||d===toanThuTier1W26Pins||d===toanThuExplicitS004Pins;
 const expectedFamily=descriptor=>{
  const kinds=new Set(descriptor.families.map(f=>f.sourceKind??'T1'));
  if(kinds.size!==1)fail('SUPPORTING_CONTEXT_MIXED_SOURCE_FAMILY');
@@ -108,6 +110,8 @@ export const loadSupportingToanThuSupCtxW7Sources=root=>loadSources(root,toanThu
 export const loadP2SupportingToanThuSupCtxW7Context=root=>loadPrepared(root,toanThuSupCtxW7Pins);
 export const loadSupportingToanThuTier1W26Sources=root=>loadSources(root,toanThuTier1W26Pins);
 export const loadP2SupportingToanThuTier1W26Context=root=>loadPrepared(root,toanThuTier1W26Pins);
+export const loadSupportingToanThuExplicitS004Sources=root=>loadSources(root,toanThuExplicitS004Pins);
+export const loadP2SupportingToanThuExplicitS004Context=root=>loadPrepared(root,toanThuExplicitS004Pins);
 function prepareSources(sources,relations,known,family){
  const handles=[],inventory=[];
  for(const {packet,context} of sources.contexts)for(const raw of packet.units){
@@ -132,7 +136,7 @@ function loadPrepared(root,descriptor){
  * have no peer edges or touching cell disputes. Any new dependency needs a reviewed closure adapter. */
 export function verifySupportingPublishedClosure(relations,rawUnits){
  const ids=new Set(rawUnits.map(u=>u.unitId));
- const descriptor=[pins,khongPins,tueTuongPins,luuPhaPins,phaToaiR2Pins,kiepSatPins,toanThu3Pins,toanThu3BPins,toanThu3CPins,toanThuSupCtxW7Pins,toanThuTier1W26Pins].find(d=>{
+ const descriptor=[pins,khongPins,tueTuongPins,luuPhaPins,phaToaiR2Pins,kiepSatPins,toanThu3Pins,toanThu3BPins,toanThu3CPins,toanThuSupCtxW7Pins,toanThuTier1W26Pins,toanThuExplicitS004Pins].find(d=>{
   const expected=d.families.flatMap(f=>Object.keys(f.units));
   return ids.size===rawUnits.length&&expected.length===ids.size&&expected.every(id=>ids.has(id));
  });
@@ -160,3 +164,4 @@ export const loadPublishedP2SupportingToanThuWave3BContext=root=>loadPublishedPr
 export const loadPublishedP2SupportingToanThuWave3CContext=root=>loadPublishedPrepared(root,toanThu3CPins);
 export const loadPublishedP2SupportingToanThuSupCtxW7Context=root=>loadPublishedPrepared(root,toanThuSupCtxW7Pins);
 export const loadPublishedP2SupportingToanThuTier1W26Context=root=>loadPublishedPrepared(root,toanThuTier1W26Pins);
+export const loadPublishedP2SupportingToanThuExplicitS004Context=root=>loadPublishedPrepared(root,toanThuExplicitS004Pins);

@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 import { getStarById } from '../src/engine/starCatalog.js';
 import { canonicalJson } from '../src/knowledge/stars/starContent.js';
-import { unitIdOf } from '../src/knowledge/v3Release/v3Content.js';
+import { SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS, unitIdOf } from '../src/knowledge/v3Release/v3Content.js';
 import {
   V3_DOMAIN_AUTHORITY_BASE,
   V3_DOMAIN_AUTHORITY_V2_BASE,
@@ -179,10 +179,10 @@ test('Forensic audit of #909-#914 proves exact branch topology, 0 clobbered #909
   const liveV3Bytes = fs.readFileSync(path.join(ROOT, PIPELINE_ARTIFACT_PATHS.v3ReleaseV1));
   assert.equal(liveV3Bytes.includes(0x0d), false, 'Live v3-release.v1.json must be LF-only');
   const liveV3Summary = summarizeV3Release(JSON.parse(liveV3Bytes.toString('utf8')));
-  assert.equal(liveV3Summary.releasedTotal, 270);
-  assert.equal(liveV3Summary.registeredTotal, 281);
+  assert.equal(liveV3Summary.releasedTotal, 312);
+  assert.equal(liveV3Summary.registeredTotal, 323);
   assert.equal(liveV3Summary.withheldTotal, 11);
-  assert.equal(defaultV3Release.releasedCount(), 270);
+  assert.equal(defaultV3Release.releasedCount(), 312);
 });
 
 test('Historical 289fc22d coverage, 241/948 disjoint pipeline, and live main runtime invariants all verify with 0 overlaps', () => {
@@ -244,12 +244,12 @@ test('Historical 289fc22d coverage, 241/948 disjoint pipeline, and live main run
   assert.equal(V3_DOMAIN_AUTHORITY_BASE, '57eee2073cd44fc8c19cfb8aad15f92f2804af3f');
   assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, EXPECTED_LIVE_V2_BASE);
   const liveV3 = summarizeV3Release(JSON.parse(fs.readFileSync(path.join(ROOT, PIPELINE_ARTIFACT_PATHS.v3ReleaseV1), 'utf8')));
-  assert.equal(liveV3.registeredTotal, 281);
-  assert.equal(liveV3.releasedTotal, 270);
+  assert.equal(liveV3.registeredTotal, 323);
+  assert.equal(liveV3.releasedTotal, 312);
   assert.equal(liveV3.withheldTotal, 11);
   assert.equal(liveV3.majorDistinctCells, 155);
-  assert.equal(liveV3.supDistinctCells, 57);
-  assert.equal(defaultV3Release.releasedCount(), 270);
+  assert.equal(liveV3.supDistinctCells, 87);
+  assert.equal(defaultV3Release.releasedCount(), 312);
 
   // Recompute 241/948 disjoint candidate pipeline on disk and confirm 0 overlaps
   const partition = JSON.parse(fs.readFileSync(path.join(ROOT, PIPELINE_ARTIFACT_PATHS.partition948), 'utf8'));
@@ -265,11 +265,16 @@ test('Historical 289fc22d coverage, 241/948 disjoint pipeline, and live main run
   const batchKeys = ['wave12R1A', 'wave12R1B', 'wave12R1C', 'wave13R2A', 'wave13R2B', 'wave13R2C', 'wave13R2D'];
   const buckets = [['baseline178', baseline178]];
   let batchUnionCount = 0;
+  const explicitS004Set = new Set(SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS);
   for (const k of batchKeys) {
     const doc = JSON.parse(fs.readFileSync(path.join(ROOT, PIPELINE_ARTIFACT_PATHS[k]), 'utf8'));
     const cells = new Set(doc.candidates.map((c) => c.cell ?? `${c.starId}:${c.palace}`));
     for (const c of doc.candidates) {
-      assert.equal(liveV3.allRegisteredUnitIds.has(c.unitId), false, `${k} unit ${c.unitId} collided with live V3`);
+      assert.equal(
+        liveV3.allRegisteredUnitIds.has(c.unitId),
+        explicitS004Set.has(c.unitId),
+        `${k} unit ${c.unitId} unexpected live V3 registration state`,
+      );
     }
     batchUnionCount += cells.size;
     buckets.push([k, cells]);

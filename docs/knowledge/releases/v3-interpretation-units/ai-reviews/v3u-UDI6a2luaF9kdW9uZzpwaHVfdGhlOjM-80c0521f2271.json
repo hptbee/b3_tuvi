@@ -1,0 +1,71 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6a2luaF9kdW9uZzpwaHVfdGhlOjM",
+  "reviewedDigest": "80c0521f227173c293912c88ab8839151359acc75f7acc1abea4793ae86e5e09",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T18:24:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Faithfully renders uncropped J2:596 Limb 3 ('加日月巨機火鈴武殺，主生離。') for Kình Dương at Phu Thê co-hosted with any of the 8 named stars.",
+          "locator": "record.content.readingVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi and exclusionVi match supctx_zone_tail(mode: 'adverse_only', verb: 'gia', tailStars: [thai_duong, thai_am, cu_mon, thien_co, hoa_tinh, linh_tinh, vu_khuc, that_sat]): host-palace match, opposite-palace UNRESOLVED, trine-only non-match with SAN_FANG_DISCLOSED, and unreachable Dần/Tị/Thân/Hợi.",
+          "locator": "record.definition.condition"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Preserves classical '主生離' (marital separation) without softening or euphemism per OD-INTERP-02.",
+          "locator": "record.content.readingVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Discloses atomic 3-sibling split of J2:596, SUP-ZONE opposite UNRESOLVED vs trine non-match behavior, and An Sao unreachable branches (Dần, Tị, Thân, Hợi).",
+          "locator": "record.content.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:kinh_duong:phu_the:3 across all 7 rubric dimensions: faithful rendering of uncropped J2:596 Limb 3 ('加日月巨機火鈴武殺，主生離。') under COSTAR_J2_596_UNCROPPED_SPLIT, exact 8-star supctx_zone_tail host/opposite/trine semantics, unsoftened unfavourable polarity, clean Vietnamese prose, and unresolved source/rights statuses.",
+  "provenanceEvidence": "Independent editorial review conversation://e2076f13-9ac3-4144-826f-9951feeefffa; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6a2luaF9kdW9uZzpwaHVfdGhlOjM.json (reviewedDigest 80c0521f227173c293912c88ab8839151359acc75f7acc1abea4793ae86e5e09); verified against derived-juan2.txt (J2:596) and contracts SUP-COSTAR.ai-delegated.v2.json, SUPPORTING_DECISION_CONTRACT_COSTAR.md, SUPPORTING_DECISION_CONTRACT_SUPCTX.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

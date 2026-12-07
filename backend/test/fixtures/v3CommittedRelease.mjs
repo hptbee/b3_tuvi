@@ -27,6 +27,7 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-TTM6bWVuaDp0aGFtX2xhbmc6MDVh': '8f16ae437727f79ad2342ce5db8937bfb391181b495ee3c8636a35d74999a030',
     'v3u-TTM6bWVuaDp0aGllbl9sdW9uZzowMg': '811549910f93542c873f7069871ff1f92aee97803851a08fe79879d1a6c6f3dd',
     'v3u-TTM6bWVuaDp0aGllbl9sdW9uZzowN2E': 'd56d8984011bb24f8cf729c273d9230f3dc36363451c0ec7b80d403be95505d0',
+    'v3u-TTM6bWVuaDp0aGF0X3NhdDoxOQ': 'fbcde21cba9928c4701e41e85889077dc4fe5297156273c81e62b885cba8445f', // M3:menh:that_sat:19 (isolated r2 successor, OD-THAT-SAT-19-ISOLATED-01)
     'v3u-UDJNMzpwaGFfcXVhbjptZW5oOjAy': '26c74a6664f4a7ff0f93f8cfb413b9053f06e89c5e7a2f4be3fa34fad1204fd7',
     'v3u-UDJNMzpwaGFfcXVhbjptZW5oOjAz': '602d475c90c62b943831fc1e052dafc672e2886c25ad8ecfac05765ed8e8723b',
     'v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI0YQ': '60594cc024a3af12daea9dd2bb68b96c43756ef9646a32d309d3fa59113f5627',
@@ -92,7 +93,6 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6dnVfa2h1Yzp0dV90dWM6MQ': 'c7ead75cb5f0fbd821542508633d09e2122578e49924c8e8dfd85e50f23e98d2',
     'v3u-UDI6bGllbV90cmluaDp0dV90dWM6MQ': '6ebe732df2c8a741db91b31fb577140f6671e7cb0b084b1227c0e6a702cf9463',
     'v3u-UDI6dGhpZW5fcGh1OnR1X3R1Yzox': 'b262eab3cedc38f907ffb9b2e369c39716a1979dad7a462ffbf73b7a1056d7cb',
-    'v3u-UDI6Y3VfbW9uOnR1X3R1Yzox': 'bca52482c77c64efa5049492094d33cf18a7b8af3d2e101f2b929022fe5dc289',
     'v3u-UDI6dGhpZW5fbHVvbmc6dHVfdHVjOjE': '6a9a4df0065c7cc0671bf42dd83a026d25e52112343dfbcadc362955ceb0d132',
     'v3u-UDI6dHVfdmk6cGh1X21hdTox': 'aa5bc598f3e7178191dc609a8538b3671e3d2222a640546db2d67e2a4e507b84',
     'v3u-UDI6bGllbV90cmluaDpwaHVfbWF1OjE': '77697325080d3837256ff1f10239b80848cdc58ae76d4a89c9c421e6e248f731',
@@ -323,6 +323,49 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6ZGFfbGE6dGFpX2JhY2g6MQ': 'cf11b60c0805aa2c9dfde222a4633a447853743ad4f31e0e649de8b119b6370c', // P2:da_la:tai_bach:1
     'v3u-UDI6ZGFfbGE6dGFpX2JhY2g6Mg': '837d657a3c4a35ec54f98deea702a1ab7686bf0155b0916b7b1dea099fb053b1', // P2:da_la:tai_bach:2
     'v3u-UDI6ZGFfbGE6dGFpX2JhY2g6Mw': '50810c73d2a11fb1a213b7de6c346e254237116438a6275f455546904c6e4fc3', // P2:da_la:tai_bach:3
+    // Explicit S004 pure-J2 Supporting-Star units (41 units / 30 cells) + P2:cu_mon:tu_tuc:2 successor (retiring :1):
+    'v3u-UDI6ZGlhX2tob25nOnRhdF9hY2g6MQ': 'c86800d7ab84fe848b6de0cf1dde936845d207ac293eb3d674b55390d73cf6a9', // P2:dia_khong:tat_ach:1
+    'v3u-UDI6ZGlhX2tpZXA6dGF0X2FjaDox': 'd40e73e52eefef4984339b8461b995f106dec4897339f04e7217e745ae2dba88', // P2:dia_kiep:tat_ach:1
+    'v3u-UDI6ZGlhX2tob25nOm5vX2JvYzox': '937bc698b3eb1d9f03f6caf1491b36840079fb6ed6b235b20907b5dd9f6861d6', // P2:dia_khong:no_boc:1
+    'v3u-UDI6ZGlhX2tpZXA6bm9fYm9jOjE': '5604882757d170d247b1bde845daf1b45c06cdf09951f5b0390294c80de35902', // P2:dia_kiep:no_boc:1
+    'v3u-UDI6ZGlhX2tob25nOnF1YW5fbG9jOjE': 'd6f177f1616a0f554075cc58d64a0f1f7fad7b6604238398d5d628292044fc83', // P2:dia_khong:quan_loc:1
+    'v3u-UDI6ZGlhX2tpZXA6cXVhbl9sb2M6MQ': '4114c99dc6ecc654f2ea20509996575c07f09664f1af622dfd21f0a48cd3a3f8', // P2:dia_kiep:quan_loc:1
+    'v3u-UDI6ZGlhX2tob25nOmh1eW5oX2RlOjE': 'c6626c2136b266b9917d2b81e83842f00cc0c72d8751e1453169ee9ab71213e0', // P2:dia_khong:huynh_de:1
+    'v3u-UDI6ZGlhX2tpZXA6aHV5bmhfZGU6MQ': '26c94d603f7ceab691744d3202d3e3de1b5a3ab377280db4d0571dd88eccc049', // P2:dia_kiep:huynh_de:1
+    'v3u-UDI6ZGlhX2tob25nOnRoaWVuX2RpOjE': '4234bfce2d6cc87e26abfa461000a577ca3736eb8c5966160a1527925d985181', // P2:dia_khong:thien_di:1
+    'v3u-UDI6ZGlhX2tpZXA6dGhpZW5fZGk6MQ': '5f32d620d40339946072d226a0ac6b7bffb053b00abed01e44d841d8f0caccd6', // P2:dia_kiep:thien_di:1
+    'v3u-UDI6ZGlhX2tob25nOmRpZW5fdHJhY2g6MQ': '81b607ab0a1da05c3ce9550210d36774f1582a41fae4c3649a301f21b49a2d69', // P2:dia_khong:dien_trach:1
+    'v3u-UDI6ZGlhX2tpZXA6ZGllbl90cmFjaDox': 'b10820a4f43c3356f02c71ab2dfab9e17af6354d6162d2c019463ae231b8344b', // P2:dia_kiep:dien_trach:1
+    'v3u-UDI6ZGFpX2hhbzpkaWVuX3RyYWNoOjE': '5f115ffdc59bdb57882efe905a63a8b88035a7f644ddd2d0a895747a92fc7354', // P2:dai_hao:dien_trach:1
+    'v3u-UDI6dGlldV9oYW86ZGllbl90cmFjaDox': 'f8ca631f5a8872c2ea44ab2a12642b9db4cef8fcc96381acbbe9f02d76dae891', // P2:tieu_hao:dien_trach:1
+    'v3u-UDI6ZGFpX2hhbzpwaHVfdGhlOjE': '073a8ae78cd9ea6ea8e10338a00e526ace343cb947fc0ee9e79c27ce585da46f', // P2:dai_hao:phu_the:1
+    'v3u-UDI6dGlldV9oYW86cGh1X3RoZTox': '9f0a751c51e7e2852a6bac6ca1991615eb5a4b7aac913dd98210315d72d7d303', // P2:tieu_hao:phu_the:1
+    'v3u-UDI6ZGFpX2hhbzpwaHVjX2R1Yzox': '06fbffb3f2702e1b8aabc8cff5afb45afb6921266ff19d576a72229179364584', // P2:dai_hao:phuc_duc:1
+    'v3u-UDI6dGlldV9oYW86cGh1Y19kdWM6MQ': 'b82cc7ae915213d2e96ff45e37d4c46091ff8ac00e4203e57227888693a8922e', // P2:tieu_hao:phuc_duc:1
+    'v3u-UDI6ZGFpX2hhbzp0YWlfYmFjaDox': 'e98442594f06b8d4b3cf8e7f4957c0124421c724a07fc901100a6de3a8dbe4b3', // P2:dai_hao:tai_bach:1
+    'v3u-UDI6dGlldV9oYW86dGFpX2JhY2g6MQ': '091b4cfc4658f6b4b059c25679c7227f9b948eea16aaa26d5fb53c1907124b74', // P2:tieu_hao:tai_bach:1
+    'v3u-UDI6a2luaF9kdW9uZzpwaHVfdGhlOjE': 'e6f7812463cfdee3097006df7ad6ef614406d8ee3b3289efbf09a9cb35d73d59', // P2:kinh_duong:phu_the:1
+    'v3u-UDI6a2luaF9kdW9uZzpwaHVfdGhlOjI': '12058b0929fb6f4c25cc584dc8a68fd90d914b4b78e21a07692ed85433f845b9', // P2:kinh_duong:phu_the:2
+    'v3u-UDI6a2luaF9kdW9uZzpwaHVfdGhlOjM': '80c0521f227173c293912c88ab8839151359acc75f7acc1abea4793ae86e5e09', // P2:kinh_duong:phu_the:3
+    'v3u-UDI6ZGFfbGE6cGh1X3RoZTox': '78523d53b0136c1a311fcbbb3401358e911fea8f7f3a257379d369886adc986d', // P2:da_la:phu_the:1
+    'v3u-UDI6ZGFfbGE6cGh1X3RoZToy': '58af3059422bb35d6b1ec1d9c438f4ec06b0e22fd3774b70cbd7239c57bc24c4', // P2:da_la:phu_the:2
+    'v3u-UDI6ZGFfbGE6cGh1X3RoZToz': '58657e0ed0faefbdaa281098fc5484cdd9b7146413f20d232fd2f89c7992daf5', // P2:da_la:phu_the:3
+    'v3u-UDI6a2luaF9kdW9uZzpwaHVjX2R1Yzox': '16bd3c7aa1487c389d7ff40b28cfd5729a38a11abd5c1bd0079d9a16add85713', // P2:kinh_duong:phuc_duc:1
+    'v3u-UDI6a2luaF9kdW9uZzpwaHVjX2R1Yzoy': '177690a7a3bdc5864c77d1da7610dbf2ac9a19298aeecc7e49d941416231e6a7', // P2:kinh_duong:phuc_duc:2
+    'v3u-UDI6a2luaF9kdW9uZzpwaHVjX2R1Yzoz': 'bb8b12d9bb74f8e18cc84182bc01a8197f9e2ce9996cbd661eda96b4dc4f6f8c', // P2:kinh_duong:phuc_duc:3
+    'v3u-UDI6a2luaF9kdW9uZzpwaHVjX2R1Yzo0': 'b7ac31a3844f46827f2221905cf6716cf9f89fbf99cfc94fe2c6340fd805089d', // P2:kinh_duong:phuc_duc:4
+    'v3u-UDI6bGluaF90aW5oOnRoaWVuX2RpOjE': '0a35f894ca99512d2eeb98fb9a57db2ca67d6bd42d6d623b156398102b0e9f97', // P2:linh_tinh:thien_di:1
+    'v3u-UDI6bGluaF90aW5oOnRoaWVuX2RpOjI': 'bf8daac063634198caf316e08c5a89509a5cb2b9fb82318edf92ebee5834abf5', // P2:linh_tinh:thien_di:2
+    'v3u-UDI6aHV1X2JhdDpub19ib2M6MQ': '8ad0b46132db13cbc987856efcac9758264d5ae0fb2661ad520e1866ccb64854', // P2:huu_bat:no_boc:1
+    'v3u-UDI6bG9jX3Rvbjpub19ib2M6MQ': 'f053567dc0a74c71d76d969f3842421bafe97de7e172ad1eb7e8a82aa2085b2b', // P2:loc_ton:no_boc:1
+    'v3u-UDI6bG9jX3Rvbjp0YWlfYmFjaDox': 'a7567dd9ed0d223fa8be6cdcf57f837c620185da4ce5ecfe15589c1b8be594fb', // P2:loc_ton:tai_bach:1
+    'v3u-UDI6dGFfcGh1OnRhaV9iYWNoOjE': 'b0a871a1e665a92f936ca6721535d4522a7835b50c2dcffef79819d53106b7cd', // P2:ta_phu:tai_bach:1
+    'v3u-UDI6dGFfcGh1OnRhaV9iYWNoOjI': '6fcb4d8ef681e51ce49df586271cf887d40d8788fff09ac88ffd582e09687dee', // P2:ta_phu:tai_bach:2
+    'v3u-UDI6aHV1X2JhdDp0YWlfYmFjaDox': '53b5ed2e2e9828d60035a915c7783634d03d0dd38dc7947a0ca8ab40b350eac6', // P2:huu_bat:tai_bach:1
+    'v3u-UDI6aHV1X2JhdDp0YWlfYmFjaDoy': '4d3fb797bda95be3f095a71810758803932d192a4211c25e1afc664d71426c31', // P2:huu_bat:tai_bach:2
+    'v3u-UDI6dmFuX2todWM6cXVhbl9sb2M6MQ': 'b7debc55bec7736ba48ce19ca3f8bdf2be5784f3acb7db02c4621e0c2b3fea3d', // P2:van_khuc:quan_loc:1
+    'v3u-UDI6dmFuX2todWM6cXVhbl9sb2M6Mg': '82873811418f293574159c00bef0062dc8a20851be198f8995b16e26721ed059', // P2:van_khuc:quan_loc:2
+    'v3u-UDI6Y3VfbW9uOnR1X3R1Yzoy': '16ef77bf19bcff4e1e88e966b0bbb96121934b2cd8578e674d261815c81e6947', // P2:cu_mon:tu_tuc:2
 });
 export const V3_COMMITTED_RELEASED = Object.freeze(Object.keys(V3_COMMITTED_RELEASED_DIGESTS));
 // Released in the artifact but not authorized at runtime: declared under a decision the pinned accepted bases do not carry. The v1
@@ -348,7 +391,9 @@ export const V3_COMMITTED_V2_CITED = Object.freeze(["v3u-TTM6bWVuaDp0aGFpX2R1b25
     // Wave 7.6 WAVE_7_1_SUPCTX_CLEAN_J2 Supporting-Star AUTHORITY_V2-cited units (MDC-SUPCTX/1 S1-S3):
     "v3u-UDI6ZGFfbGE6cXVhbl9sb2M6MQ", "v3u-UDI6aHV1X2JhdDpodXluaF9kZTox", "v3u-UDI6aHV1X2JhdDpwaHVfbWF1OjE", "v3u-UDI6aHV1X2JhdDpwaHVjX2R1Yzox", "v3u-UDI6aHV1X2JhdDp0YXRfYWNoOjE", "v3u-UDI6aHV1X2JhdDp0aGllbl9kaTox", "v3u-UDI6aHV1X2JhdDp0dV90dWM6MQ", "v3u-UDI6bG9jX3RvbjpkaWVuX3RyYWNoOjI", "v3u-UDI6bG9jX3RvbjpwaHVfbWF1OjE", "v3u-UDI6bG9jX3RvbjpwaHVjX2R1Yzox", "v3u-UDI6bG9jX3Rvbjp0aGllbl9kaTox", "v3u-UDI6dGFfcGh1OmRpZW5fdHJhY2g6MQ", "v3u-UDI6dGFfcGh1Omh1eW5oX2RlOjE", "v3u-UDI6dGFfcGh1OnBodV9tYXU6MQ", "v3u-UDI6dGFfcGh1OnRhdF9hY2g6MQ", "v3u-UDI6dGFfcGh1OnRoaWVuX2RpOjE", "v3u-UDI6dmFuX2todWM6dGhpZW5fZGk6MQ", "v3u-UDI6dmFuX3h1b25nOnRhdF9hY2g6MQ", "v3u-UDI6dmFuX3h1b25nOnRoaWVuX2RpOjE",
     // Tier-1 W26 Supporting-Star AUTHORITY_V2-cited units (MDC-SUPBR/1, MDC-SUPSET/1, MDC-SUPGRP/1, MDC-SUPCTX/1):
-    "v3u-UDI6ZGFfbGE6bWVuaDox", "v3u-UDI6a2luaF9kdW9uZzpkaWVuX3RyYWNoOjE", "v3u-UDI6a2luaF9kdW9uZzpub19ib2M6MQ", "v3u-UDI6a2luaF9kdW9uZzpxdWFuX2xvYzox", "v3u-UDI6a2luaF9kdW9uZzp0YWlfYmFjaDox", "v3u-UDI6dmFuX2todWM6cGh1X21hdTox", "v3u-UDI6ZGFfbGE6ZGllbl90cmFjaDox", "v3u-UDI6aG9hX3Rpbmg6ZGllbl90cmFjaDox", "v3u-UDI6aG9hX3Rpbmg6cGh1X21hdTox", "v3u-UDI6aG9hX3Rpbmg6dGhpZW5fZGk6MQ", "v3u-UDI6a2luaF9kdW9uZzp0YXRfYWNoOjE", "v3u-UDI6bGluaF90aW5oOnBodWNfZHVjOjE", "v3u-UDI6bG9jX3RvbjpxdWFuX2xvYzox", "v3u-UDI6bG9jX3Rvbjp0YXRfYWNoOjE", "v3u-UDI6ZGFfbGE6bm9fYm9jOjE", "v3u-UDI6ZGFfbGE6dGhpZW5fZGk6MQ", "v3u-UDI6bG9jX3Rvbjp0dV90dWM6MQ", "v3u-UDI6dmFuX3h1b25nOmRpZW5fdHJhY2g6MQ", "v3u-UDI6dmFuX2todWM6aHV5bmhfZGU6MQ", "v3u-UDI6dmFuX3h1b25nOmh1eW5oX2RlOjE", "v3u-UDI6ZGFfbGE6cGh1Y19kdWM6MQ", "v3u-UDI6ZGFfbGE6cGh1Y19kdWM6Mg", "v3u-UDI6ZGFfbGE6cGh1Y19kdWM6Mw", "v3u-UDI6ZGFfbGE6cGh1Y19kdWM6NA", "v3u-UDI6a2luaF9kdW9uZzp0aGllbl9kaTox", "v3u-UDI6a2luaF9kdW9uZzp0aGllbl9kaToy", "v3u-UDI6a2luaF9kdW9uZzp0aGllbl9kaToz", "v3u-UDI6dmFuX2todWM6bm9fYm9jOjE", "v3u-UDI6dmFuX2todWM6bm9fYm9jOjI", "v3u-UDI6dmFuX2todWM6bm9fYm9jOjM", "v3u-UDI6ZGFfbGE6dGFpX2JhY2g6MQ", "v3u-UDI6ZGFfbGE6dGFpX2JhY2g6Mg", "v3u-UDI6ZGFfbGE6dGFpX2JhY2g6Mw"]);
+    "v3u-UDI6ZGFfbGE6bWVuaDox", "v3u-UDI6a2luaF9kdW9uZzpkaWVuX3RyYWNoOjE", "v3u-UDI6a2luaF9kdW9uZzpub19ib2M6MQ", "v3u-UDI6a2luaF9kdW9uZzpxdWFuX2xvYzox", "v3u-UDI6a2luaF9kdW9uZzp0YWlfYmFjaDox", "v3u-UDI6dmFuX2todWM6cGh1X21hdTox", "v3u-UDI6ZGFfbGE6ZGllbl90cmFjaDox", "v3u-UDI6aG9hX3Rpbmg6ZGllbl90cmFjaDox", "v3u-UDI6aG9hX3Rpbmg6cGh1X21hdTox", "v3u-UDI6aG9hX3Rpbmg6dGhpZW5fZGk6MQ", "v3u-UDI6a2luaF9kdW9uZzp0YXRfYWNoOjE", "v3u-UDI6bGluaF90aW5oOnBodWNfZHVjOjE", "v3u-UDI6bG9jX3RvbjpxdWFuX2xvYzox", "v3u-UDI6bG9jX3Rvbjp0YXRfYWNoOjE", "v3u-UDI6ZGFfbGE6bm9fYm9jOjE", "v3u-UDI6ZGFfbGE6dGhpZW5fZGk6MQ", "v3u-UDI6bG9jX3Rvbjp0dV90dWM6MQ", "v3u-UDI6dmFuX3h1b25nOmRpZW5fdHJhY2g6MQ", "v3u-UDI6dmFuX2todWM6aHV5bmhfZGU6MQ", "v3u-UDI6dmFuX3h1b25nOmh1eW5oX2RlOjE", "v3u-UDI6ZGFfbGE6cGh1Y19kdWM6MQ", "v3u-UDI6ZGFfbGE6cGh1Y19kdWM6Mg", "v3u-UDI6ZGFfbGE6cGh1Y19kdWM6Mw", "v3u-UDI6ZGFfbGE6cGh1Y19kdWM6NA", "v3u-UDI6a2luaF9kdW9uZzp0aGllbl9kaTox", "v3u-UDI6a2luaF9kdW9uZzp0aGllbl9kaToy", "v3u-UDI6a2luaF9kdW9uZzp0aGllbl9kaToz", "v3u-UDI6dmFuX2todWM6bm9fYm9jOjE", "v3u-UDI6dmFuX2todWM6bm9fYm9jOjI", "v3u-UDI6dmFuX2todWM6bm9fYm9jOjM", "v3u-UDI6ZGFfbGE6dGFpX2JhY2g6MQ", "v3u-UDI6ZGFfbGE6dGFpX2JhY2g6Mg", "v3u-UDI6ZGFfbGE6dGFpX2JhY2g6Mw",
+    // Explicit S004 Supporting-Star units (41) + P2:cu_mon:tu_tuc:2 successor:
+    "v3u-UDI6ZGlhX2tob25nOnRhdF9hY2g6MQ", "v3u-UDI6ZGlhX2tpZXA6dGF0X2FjaDox", "v3u-UDI6ZGlhX2tob25nOm5vX2JvYzox", "v3u-UDI6ZGlhX2tpZXA6bm9fYm9jOjE", "v3u-UDI6ZGlhX2tob25nOnF1YW5fbG9jOjE", "v3u-UDI6ZGlhX2tpZXA6cXVhbl9sb2M6MQ", "v3u-UDI6ZGlhX2tob25nOmh1eW5oX2RlOjE", "v3u-UDI6ZGlhX2tpZXA6aHV5bmhfZGU6MQ", "v3u-UDI6ZGlhX2tob25nOnRoaWVuX2RpOjE", "v3u-UDI6ZGlhX2tpZXA6dGhpZW5fZGk6MQ", "v3u-UDI6ZGlhX2tob25nOmRpZW5fdHJhY2g6MQ", "v3u-UDI6ZGlhX2tpZXA6ZGllbl90cmFjaDox", "v3u-UDI6ZGFpX2hhbzpkaWVuX3RyYWNoOjE", "v3u-UDI6dGlldV9oYW86ZGllbl90cmFjaDox", "v3u-UDI6ZGFpX2hhbzpwaHVfdGhlOjE", "v3u-UDI6dGlldV9oYW86cGh1X3RoZTox", "v3u-UDI6ZGFpX2hhbzpwaHVjX2R1Yzox", "v3u-UDI6dGlldV9oYW86cGh1Y19kdWM6MQ", "v3u-UDI6ZGFpX2hhbzp0YWlfYmFjaDox", "v3u-UDI6dGlldV9oYW86dGFpX2JhY2g6MQ", "v3u-UDI6a2luaF9kdW9uZzpwaHVfdGhlOjE", "v3u-UDI6a2luaF9kdW9uZzpwaHVfdGhlOjI", "v3u-UDI6a2luaF9kdW9uZzpwaHVfdGhlOjM", "v3u-UDI6ZGFfbGE6cGh1X3RoZTox", "v3u-UDI6ZGFfbGE6cGh1X3RoZToy", "v3u-UDI6ZGFfbGE6cGh1X3RoZToz", "v3u-UDI6a2luaF9kdW9uZzpwaHVjX2R1Yzox", "v3u-UDI6a2luaF9kdW9uZzpwaHVjX2R1Yzoy", "v3u-UDI6a2luaF9kdW9uZzpwaHVjX2R1Yzoz", "v3u-UDI6a2luaF9kdW9uZzpwaHVjX2R1Yzo0", "v3u-UDI6bGluaF90aW5oOnRoaWVuX2RpOjE", "v3u-UDI6bGluaF90aW5oOnRoaWVuX2RpOjI", "v3u-UDI6aHV1X2JhdDpub19ib2M6MQ", "v3u-UDI6bG9jX3Rvbjpub19ib2M6MQ", "v3u-UDI6bG9jX3Rvbjp0YWlfYmFjaDox", "v3u-UDI6dGFfcGh1OnRhaV9iYWNoOjE", "v3u-UDI6dGFfcGh1OnRhaV9iYWNoOjI", "v3u-UDI6aHV1X2JhdDp0YWlfYmFjaDox", "v3u-UDI6aHV1X2JhdDp0YWlfYmFjaDoy", "v3u-UDI6dmFuX2todWM6cXVhbl9sb2M6MQ", "v3u-UDI6dmFuX2todWM6cXVhbl9sb2M6Mg", "v3u-UDI6Y3VfbW9uOnR1X3R1Yzoy"]);
 export const V3_COMMITTED_RUNTIME_RELEASED_COUNT = V3_COMMITTED_RELEASED.length - V3_COMMITTED_UNSERVED.length;
 // Vu Khuc / Thien Di (the M2 pilot record) keeps its own pinned digest.
 export const V3_COMMITTED_RELEASED_DIGEST = V3_COMMITTED_RELEASED_DIGESTS['v3u-UDI6dnVfa2h1Yzp0aGllbl9kaToy'];

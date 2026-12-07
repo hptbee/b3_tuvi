@@ -25,6 +25,50 @@ export const legacySupportingInputs = Object.freeze([
 
 // Release status comes from the caller's committed artifact, since the evidence
 // packet also describes a competing Lộc Tồn alternative that did not ship.
+export const explicitS004SupportingInputs = Object.freeze([
+    ['P2:dia_khong:tat_ach:1', birth(5, 5, 1991, 0, 1)],
+    ['P2:dia_kiep:tat_ach:1', birth(5, 5, 1991, 0, 1)],
+    ['P2:dia_khong:no_boc:1', birth(5, 7, 1991, 12, 1)],
+    ['P2:dia_kiep:no_boc:1', birth(5, 7, 1991, 12, 1)],
+    ['P2:dia_khong:quan_loc:1', birth(25, 7, 1986, 0, 1)],
+    ['P2:dia_kiep:quan_loc:1', birth(25, 7, 1986, 0, 1)],
+    ['P2:dia_khong:huynh_de:1', birth(18, 12, 1977, 12, 1)],
+    ['P2:dia_kiep:huynh_de:1', birth(18, 12, 1977, 12, 1)],
+    ['P2:dia_khong:thien_di:1', birth(28, 5, 1973, 0, 1)],
+    ['P2:dia_kiep:thien_di:1', birth(28, 5, 1973, 0, 1)],
+    ['P2:dia_khong:dien_trach:1', birth(8, 9, 1977, 12, 1)],
+    ['P2:dia_kiep:dien_trach:1', birth(8, 9, 1977, 12, 1)],
+    ['P2:dai_hao:dien_trach:1', birth(15, 7, 1984, 22, 1)],
+    ['P2:tieu_hao:dien_trach:1', birth(1, 1, 1978, 0, 1)],
+    ['P2:dai_hao:phu_the:1', birth(15, 1, 1984, 16, 1)],
+    ['P2:tieu_hao:phu_the:1', birth(25, 1, 1984, 4, 1)],
+    ['P2:dai_hao:phuc_duc:1', birth(5, 1, 1984, 0, 1)],
+    ['P2:tieu_hao:phuc_duc:1', birth(5, 3, 1984, 0, 1)],
+    ['P2:dai_hao:tai_bach:1', birth(8, 3, 1970, 12, 1)],
+    ['P2:tieu_hao:tai_bach:1', birth(5, 3, 1984, 12, 1)],
+    ['P2:kinh_duong:phu_the:1', birth(5, 3, 1991, 4, 1)],
+    ['P2:kinh_duong:phu_the:2', birth(4, 8, 1978, 0, 1)],
+    ['P2:kinh_duong:phu_the:3', birth(1, 1, 1978, 6, 1)],
+    ['P2:da_la:phu_the:1', birth(9, 6, 1978, 0, 1)],
+    ['P2:da_la:phu_the:2', birth(5, 1, 1984, 0, 1)],
+    ['P2:da_la:phu_the:3', birth(9, 7, 1978, 2, 1)],
+    ['P2:kinh_duong:phuc_duc:1', birth(5, 1, 1984, 4, 1)],
+    ['P2:kinh_duong:phuc_duc:2', birth(9, 4, 1978, 0, 1)],
+    ['P2:kinh_duong:phuc_duc:3', birth(9, 4, 1978, 0, 1)],
+    ['P2:kinh_duong:phuc_duc:4', birth(25, 3, 1984, 4, 1)],
+    ['P2:linh_tinh:thien_di:1', birth(1, 1, 1978, 8, 1)],
+    ['P2:linh_tinh:thien_di:2', birth(5, 5, 1985, 12, 1)],
+    ['P2:huu_bat:no_boc:1', birth(5, 3, 1992, 22, 1)],
+    ['P2:loc_ton:no_boc:1', birth(9, 1, 1978, 0, 1)],
+    ['P2:loc_ton:tai_bach:1', birth(5, 5, 1984, 22, 1)],
+    ['P2:ta_phu:tai_bach:1', birth(25, 5, 1985, 12, 1)],
+    ['P2:ta_phu:tai_bach:2', birth(25, 5, 1988, 12, 1)],
+    ['P2:huu_bat:tai_bach:1', birth(25, 5, 1985, 12, 1)],
+    ['P2:huu_bat:tai_bach:2', birth(25, 5, 1988, 12, 1)],
+    ['P2:van_khuc:quan_loc:1', birth(13, 2, 1970, 2, 1)],
+    ['P2:van_khuc:quan_loc:2', birth(25, 9, 1984, 22, 1)],
+]);
+
 export function supportingPublishedWitnesses(artifact, wave9) {
     const released = new Set(artifact.candidates.filter(row => row.publication === 'released').map(row => row.candidateId));
     const map = new Map(legacySupportingInputs);
@@ -42,6 +86,11 @@ export function supportingPublishedWitnesses(artifact, wave9) {
         if (!ctrl) continue;
         const { day, month, year, hour, gender } = ctrl.input;
         map.set(c.unitId, { day, month, year, hour, gender: gender === -1 || gender === 'nu' ? -1 : 1 });
+    }
+    for (const [unitId, witness] of explicitS004SupportingInputs) {
+        if (released.has('v3u-' + Buffer.from(unitId).toString('base64url'))) {
+            map.set(unitId, witness);
+        }
     }
     return map;
 }

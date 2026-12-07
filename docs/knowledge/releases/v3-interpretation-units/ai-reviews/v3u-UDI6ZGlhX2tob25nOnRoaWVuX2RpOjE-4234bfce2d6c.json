@@ -1,0 +1,65 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6ZGlhX2tob25nOnRoaWVuX2RpOjE",
+  "reviewedDigest": "4234bfce2d6cc87e26abfa461000a577ca3736eb8c5966160a1527925d985181",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T18:24:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Faithfully translates J2:688 tail clause '加羊陀火鈴空劫在外不安靜。' under entry-head Tử Vi at Thiên Di as restlessness and lack of peace away from home.",
+          "locator": "record.content.readingVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Q1b remediation verified: AST encodes supset_sisha(..., mode: 'condition') with same_palace(tu_vi) and supgrp_cohost([dia_khong, dia_kiep]), matching disjunctive >=1 Tứ Sát prose and opposite/trine UNRESOLVED exclusion.",
+          "locator": "record.definition.condition"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Discloses SUP-SISHA disjunctive matching, SUP-ZONE opposite/trine UNRESOLVED boundary, Q1-C1-A inline-major non-merging, and GR-01 Thiên Không exclusion.",
+          "locator": "record.content.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:dia_khong:thien_di:1 across all 7 rubric dimensions: faithful rendering of J2:688 ('加羊陀火鈴空劫在外不安靜。') with verified disjunctive supset_sisha + Tử Vi + Không Kiếp AST/prose alignment, preserved unfavourable polarity, clean Vietnamese prose, and unresolved source/rights statuses.",
+  "provenanceEvidence": "Independent editorial review conversation://e2076f13-9ac3-4144-826f-9951feeefffa; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6ZGlhX2tob25nOnRoaWVuX2RpOjE.json (reviewedDigest 4234bfce2d6cc87e26abfa461000a577ca3736eb8c5966160a1527925d985181); verified against derived-juan2.txt (J2:688) and contracts SUP-COSTAR.ai-delegated.v2.json, SUPPORTING_DECISION_CONTRACT_COSTAR.md, SUPPORTING_DECISION_CONTRACT_SUPCTX.md, SUPPORTING_DECISION_CONTRACT_SUPSET.md, SUPPORTING_DECISION_CONTRACT_SUPGRP.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

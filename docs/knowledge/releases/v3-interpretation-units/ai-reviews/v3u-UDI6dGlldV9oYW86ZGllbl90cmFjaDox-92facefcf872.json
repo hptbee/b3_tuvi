@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGlldV9oYW86ZGllbl90cmFjaDox",
+  "reviewedDigest": "92facefcf8726ca03b8667f8005c577c6dd1b86708497d1dd997a945b2ec1128",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T18:24:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "J2:779 base segment 耗忌全無 states complete absence of property (toàn vô / hoàn toàn không có điền sản), contrasting directly with 退祖田少 earlier in J2:779 and 有也不耐久 in J2:769; rendering 全無 as khó giữ được điền sản alters the stated classical outcome to mere retention difficulty.",
+          "locator": "publicContent.paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi, exclusionVi, and relationNoticeVi accurately reflect definition.condition (star_present tieu_hao + same_palace [tieu_hao, pha_quan] in dien_trach) under MDC-P2-HAO/1, MDC-P2SETS/1#P2-HAO, and MDC-COSTAR/1.",
+          "locator": "publicContent.conditionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Softens the severe classical grade 全無 (hoàn toàn không có điền sản) into khó giữ được điền sản (and xu hướng biến động điền sản), diluting traditional strength contrary to OD-INTERP-02 and INTERPRETATION_EDITORIAL_POLICY Rules A and H.",
+          "locator": "publicContent.paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Grammatical Vietnamese with zero Han characters, raw internal IDs, markup, control characters, or public rights claims.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Discloses Bác Sĩ ring Song Hao identity, HAO-B school alternatives (Tuế Phá / Phá Quân hóa khí hao), and non-evaluation of trine/opposite projections.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Contains no deterministic medical, mortality, fertility, or reader-addressed personal predictions.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư quyển 2 (Điền Trạch, mục Phá Quân), canonical unverified-source disclosure, and UNRESOLVED sourceAuthentication/rights are compliant.",
+          "locator": "publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected P2:tieu_hao:dien_trach:1 (digest 92facefcf872) on source_fidelity and polarity_preservation: J2:779 耗忌全無 grades property as 全無 (hoàn toàn không có điền sản), distinct from 田少 in the same line, whereas paragraphs[0] softens it to khó giữ được điền sản.",
+  "provenanceEvidence": "Antigravity independent review session Conversation ID 48c7fdbc-a4f9-464f-90f3-ec1751848f5b; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dGlldV9oYW86ZGllbl90cmFjaDox.json (reviewedDigest 92facefcf8726ca03b8667f8005c577c6dd1b86708497d1dd997a945b2ec1128); cross-checked derived-juan2.txt:765-788 (J2:779), P2-HAO.ai-delegated.v2.json, P2-SETS.ai-delegated.v2.json, SUP-COSTAR.ai-delegated.v2.json, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

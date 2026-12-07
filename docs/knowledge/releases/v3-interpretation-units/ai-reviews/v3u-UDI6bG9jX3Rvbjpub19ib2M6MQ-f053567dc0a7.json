@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bG9jX3Rvbjpub19ib2M6MQ",
+  "reviewedDigest": "f053567dc0a74c71d76d969f3842421bafe97de7e172ad1eb7e8a82aa2085b2b",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T18:24:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Faithfully renders J2:731 (祿存奴仆多，加吉星衛主起家，見羊陀火鈴耗忌欠力) with both the base reading, conditional auspicious-star clause, and adverse 欠力 contrast.",
+          "locator": "publicContent.paragraphs"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi, exclusionVi, and relationNoticeVi accurately match definition.condition (star_present loc_ton in no_boc) and definition.exclusion (supctx_zone_tail kien over [kinh_duong, da_la, hoa_tinh, linh_tinh, dai_hao, tieu_hao] + L-10 hoa_ky), keeping 加吉星 explicitly conditional in prose.",
+          "locator": "publicContent.conditionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable base polarity and the adverse 欠力 (kém lực trợ giúp) contrast are both preserved at their classical strength.",
+          "locator": "publicContent.polarity"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Natural Vietnamese with zero Han characters, raw internal IDs, markup, control characters, or public rights wording.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Explicitly discloses geometric non-co-occupancy of Lộc Tồn with Kình Đà and Bác Sĩ Song Hao, HAO-B school alternatives, 5-table Hóa Kỵ stem disagreements, and opposite/trine non-co-location.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames traditional support-network symbolism without deterministic personnel guarantees or medical/mortality/fertility claims.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Accurate attribution to Tử Vi Đẩu Số Toàn Thư quyển 2 (cung Nô Bộc), canonical unverified-source disclosure, valid citation pins, and UNRESOLVED sourceAuthentication/rights.",
+          "locator": "publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved P2:loc_ton:no_boc:1 (digest f053567dc0a7). Faithful rendering of J2:731 Lộc Tồn in Nô Bộc with exact malefic/Hao/Hóa Kỵ exclusions, geometric Kình Đà & Song Hao disclosures, HAO-B and L-10 Tứ Hóa disclosures, and compliant provenance.",
+  "provenanceEvidence": "Antigravity independent review session Conversation ID 48c7fdbc-a4f9-464f-90f3-ec1751848f5b; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6bG9jX3Rvbjpub19ib2M6MQ.json (reviewedDigest f053567dc0a74c71d76d969f3842421bafe97de7e172ad1eb7e8a82aa2085b2b); cross-checked derived-juan2.txt:712-736 (J2:731), M3-D3.ai-delegated.v2.json, P2-HAO.ai-delegated.v2.json, P2-SETS.ai-delegated.v2.json, SPEC-AUX-VAR.ai-delegated.v2.json, SUP-COSTAR.ai-delegated.v2.json, SUPCTX.adoption.v2.json, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

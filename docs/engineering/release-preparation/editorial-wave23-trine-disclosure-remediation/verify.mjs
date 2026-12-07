@@ -318,7 +318,7 @@ export function verifyWave23EditorialTrineRemediation() {
     fs.readFileSync(path.join(REPO_ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8'),
   );
   assertCondition(
-    liveArtifact.candidates.length === 281 && liveArtifact.candidates.filter((c) => c.publication === 'released').length === 270,
+    liveArtifact.candidates.length === 323 && liveArtifact.candidates.filter((c) => c.publication === 'released').length === 312,
     'Live v3-release.v1.json must retain 270/281 released',
   );
   const liveInputs = readV3Inputs(V3_LIBRARY, REPO_ROOT + path.sep);

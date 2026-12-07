@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {isDeepStrictEqual} from 'node:util';
 import {reviewedDigest} from './reviewedPacket.js';
 import {wave1Blocked} from './p2Encoding.js';
+import {loadThatSat19IsolatedSuccessor,applyThatSat19IsolatedUnitSuccessor,applyThatSat19IsolatedRelationSuccessor} from './wave2ThatSat19IsolatedSuccessor.js';
 const freeze=x=>{if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(freeze);Object.freeze(x);}return x;};
 const pins=freeze(JSON.parse(readFileSync(new URL('./wave2-registry-pins.v1.json',import.meta.url),'utf8')));
 const fail=code=>{throw Error(code);};
@@ -137,7 +138,7 @@ function readPinned(root){
     }
     return data;
 }
-export function loadWave2Sources(root){
+export function loadWave2Sources(root,{isolatedThatSat19=false}={}){
     const data=readPinned(root),json=p=>{if(!Object.hasOwn(data,p))fail('WAVE2_UNPINNED_INPUT');return JSON.parse(data[p]);};
     const packets=pins.families.map(f=>json(f.packetRef));
     const p1Conventions=json(pins.p1Ref),specs=json(pins.specsRef),source=specs.sources.J2;
@@ -148,17 +149,20 @@ export function loadWave2Sources(root){
     if(sha(successorText)!==pins.relationSuccessors.fileSha256)fail('WAVE2_SUCCESSOR_FILE_HASH_MISMATCH');
     const unitIds=new Set(packets.flatMap(p=>p.units.map(u=>u.unitId)));
     const historical=applyWave2RelationSuccessors(frozenRelations,JSON.parse(successorText),unitIds);
-    const relations=applyWave2RelationSuccessors(historical,json(WAVE2_REMAINING_RELATIONS_PATH),unitIds);
-    if(reviewedDigest(relations)!==pins.relationSuccessors.relations)fail('WAVE2_RELATION_SUCCESSOR_BINDING_MISMATCH');
+    const baseRelations=applyWave2RelationSuccessors(historical,json(WAVE2_REMAINING_RELATIONS_PATH),unitIds);
+    if(reviewedDigest(baseRelations)!==pins.relationSuccessors.relations)fail('WAVE2_RELATION_SUCCESSOR_BINDING_MISMATCH');
     const successor=json(pins.unitSuccessors.path);
     for(const [path,digest] of Object.entries(successor.evidencePins)){if(!Object.hasOwn(data,path)||sha(data[path])!==digest)fail('WAVE2_UNIT_SUCCESSOR_EVIDENCE');}
-    const effectivePackets=applyWave2UnitSuccessors(packets,successor);
+    const baseEffectivePackets=applyWave2UnitSuccessors(packets,successor);
+    const ts19Bundle=isolatedThatSat19?loadThatSat19IsolatedSuccessor(root):null;
+    const effectivePackets=ts19Bundle?baseEffectivePackets.map((p,idx)=>pins.families[idx].id==='wave2b'?applyThatSat19IsolatedUnitSuccessor(p,ts19Bundle):p):baseEffectivePackets;
+    const relations=ts19Bundle?applyThatSat19IsolatedRelationSuccessor(baseRelations,unitIds,ts19Bundle):baseRelations;
     const contexts=effectivePackets.map((packet,index)=>{
         const family=pins.families[index];
         const p2Conventions=wave2Conventions(json(pins.p2Ref),family.conventionRefs.map(json));
         if(new Set([...p1Conventions.conventions,...p2Conventions.conventions].map(c=>c.id)).size!==p1Conventions.conventions.length+p2Conventions.conventions.length)fail('WAVE2_DUPLICATE_CONVENTION');
         if(packet.units.some(u=>u.palace!=='menh'||!family.stars.includes(u.starId)))fail('WAVE2_INVALID_ANCHOR');
-        return {family:family.id,packet,context:{source,sourceText:data[source.path],p1Conventions,p2Conventions}};
+        return {family:family.id,packet,context:{source,sourceText:data[source.path],p1Conventions,p2Conventions,...(ts19Bundle?{isolatedThatSat19:true}:{})}};
     });
     const witnessText=readFileSync(WITNESS_SUCCESSOR_PATH,'utf8').replaceAll('\r\n','\n');
     if(sha(witnessText)!==pins.witnessSuccessors.fileSha256)fail('WAVE2_WITNESS_SUCCESSOR_FILE_HASH_MISMATCH');

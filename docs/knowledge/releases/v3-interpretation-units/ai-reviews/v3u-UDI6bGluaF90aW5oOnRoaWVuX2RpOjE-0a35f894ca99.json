@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGluaF90aW5oOnRoaWVuX2RpOjE",
+  "reviewedDigest": "0a35f894ca99512d2eeb98fb9a57db2ca67d6bd42d6d623b156398102b0e9f97",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T19:20:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs[0..1] cleanly separate verbatim J2:710 鈴星有吉星同在外吉 (“khi có cát tinh đi cùng thì ra ngoài được cát lợi”) from the second limb 加羊火鈴空劫不足招是非 (“bất túc ... và chuốc điều thị phi”) and its project exclusion role, resolving the Round-1 Rule D note.",
+          "locator": "publicContent.paragraphs"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Resolves all Round-1 conditional_applicability findings: conditionVi, exclusionVi, and relationNoticeVi state the full NO_MATCH base case, host exclusion on Kình Dương/Hỏa Tinh/Địa Không/Địa Kiếp at Thiên Di, exact UNRESOLVED cases (4 tail malefics or 7 core auspicious stars only at đối cung Mệnh, or 5 wider-arm stars at Thiên Di, noting wider-arm stars at Mệnh do not cause UNRESOLVED), and explicit hai cung tam hợp (Phúc Đức, Phu Thê) non-exclusion and non-activation alongside the wider tam phương tứ chính adverse reading.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity (favourable / FAVOURABLE) of 在外吉 is preserved accurately while keeping the unsoftened adverse tail meaning visible in paragraphs[1] and exclusionVi.",
+          "locator": "publicContent.polarity; publicContent.paragraphs; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose is natural, idiomatic, properly toned, and free of Han characters, raw internal IDs, calques, markup, control characters, or public rights wording.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Resolves the Round-1 disputes_and_gaps finding: cautionVi and sourceExplanationVi disclose MDC-SUPCTX/1#SUP-EX1 and #SUP-ZONE (host exclusion, Mệnh opposite UNRESOLVED, Phúc Đức/Phu Thê trine non-exclusion vs open tam phương tứ chính), MDC-SUPSET/1#SUP-JI (7 core vs 5 wider-arm stars, Tứ Hóa non-evaluation, and why supset_ji(verb: \"gia\") holds Mệnh 7-star presence UNRESOLVED), and J2:710's repetition of Linh and omission of Đà La.",
+          "locator": "publicContent.cautionVi; publicContent.sourceExplanationVi; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as classical reference about travel and external dealings rather than a deterministic prediction.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi, sourceDisclosureVi, and SHA-256 citation pins verify against J2:710, J2:687-711, and the SUP-COSTAR/SUPCTX/SUPSET records, with zero public rights claims and UNRESOLVED sourceAuthentication and rights.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; definition.lineage.sourceRefs"
+        }
+      ]
+    }
+  },
+  "summary": "Approved in Round-2 independent editorial review. P2:linh_tinh:thien_di:1 (digest 0a35f894ca99, REVISIONS-43 r1) resolves every Round-1 finding: separates verbatim J2:710 wording from project conventions in paragraphs, states complete NO_MATCH and Mệnh opposite UNRESOLVED boundaries, adds hai cung tam hợp (Phúc Đức, Phu Thê) non-evaluation and wider tam phương tứ chính adverse-tail disclosures, and explains SUP-EX1/SUP-ZONE/SUP-JI/Tứ Hóa plus J2:710's omission of Đà La.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer Round-2 read-only editorial review (Conversation ID 526f4840-7322-42d5-b508-20ac02a2acb3, profile carbon-high-editorial, model gemini-4-carbon-high) of bundle pr4-r2/v3u-UDI6bGluaF90aW5oOnRoaWVuX2RpOjE.json at reviewedDigest 0a35f894ca99512d2eeb98fb9a57db2ca67d6bd42d6d623b156398102b0e9f97 against derived-juan2.txt (J2:687-711, J2:710), MDC-COSTAR/1, MDC-SUPCTX/1, MDC-SUPSET/1, supCtx.js, supSet.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

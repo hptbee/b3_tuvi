@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6a2luaF9kdW9uZzpwaHVjX2R1Yzo0",
+  "reviewedDigest": "9244a41f14b75173031c26671bb2ca493b5c0ab010b2e3766d127d3bc5354b5b",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T18:24:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs[0] faithfully renders the fourth limb of J2:811 獨守身心不安 (“khi Kình Dương đứng độc thủ tại cung Phúc Đức thì sách cổ luận thân tâm kém phần an tĩnh”).",
+          "locator": "publicContent.paragraphs"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Under MDC-SUPCTX/1#SUP-SOLO (definition.condition: supctx_solo(phuc_duc, kinh_duong)), conditionVi and exclusionVi refer opaquely to “mười hai phụ tinh chủ chốt khác trong danh mục đối chiếu đơn thủ” and “nhóm mười ba phụ tinh quyển 2” without naming the 12 comparison supporting stars (Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp; of which Lộc Tồn and Đà La structurally never co-occupy with Kình Dương). Readers cannot tell which co-occupying stars trigger UNRESOLVED versus which stars outside that list (such as Thiên Mã, Đại Hao, Tiểu Hao, or Tứ Hóa) still allow MATCH — including parallel co-activation with sibling :3 when Thiên Mã co-occupies without major stars or the 12 comparison stars, and parallel co-activation with :1 or :2. Also add the unreachable Dần, Tị, Thân, Hợi Kình Dương placement note for consistency with :1 and :2.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; definition.condition"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable polarity (unfavourable / UNFAVOURABLE) of 獨守身心不安 is preserved without softening or numeric netting.",
+          "locator": "publicContent.polarity; publicContent.paragraphs; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Vietnamese is properly toned and free of Han characters, raw IDs, or markup, though “trong danh mục đối chiếu đơn thủ” in conditionVi reads like internal specification terminology rather than plain astrological phrasing.",
+          "locator": "publicContent.conditionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "publicContent.cautionVi and exclusionVi fail to disclose that defining “độc thủ” for a supporting star as absence of the 14 major stars with an UNRESOLVED guard on the 12 named supporting stars is an adopted project convention (MDC-SUPCTX/1#SUP-SOLO), and omit acknowledging the open stricter NO_OTHER_STAR reading (under which any other co-occupying star in Phúc Đức, such as Thiên Mã or minor stars outside the 12-star list, would negate solo status).",
+          "locator": "publicContent.cautionVi; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the statement as traditional classical commentary rather than a psychological or medical diagnosis; zero deterministic claims appear.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi, sourceDisclosureVi, and SHA-256 citation pins accurately bind J2:811, J2:789-816, SUPCTX.adoption.v2.json, and explicit-units.json, with zero public rights claims and UNRESOLVED sourceAuthentication and rights.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; definition.lineage.sourceRefs"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected (text-fixable via V3 editorial revision; also holds approved siblings P2:kinh_duong:phuc_duc:1 and :2 via TIER1_SPLIT_SIBLING_NOT_RELEASED). Revise publicContent to: (1) explicitly enumerate the 12 SUP-SOLO comparison supporting stars (Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, noting Lộc Tồn and Đà La never co-occupy with Kình Dương) instead of leaving “mười hai phụ tinh chủ chốt” / “nhóm mười ba phụ tinh quyển 2” unnamed; (2) disclose the adopted MDC-SUPCTX/1#SUP-SOLO convention and the open stricter NO_OTHER_STAR alternative (including that stars outside the 14 major + 12 supporting list such as Thiên Mã leave :4 active alongside :3 and :1/:2); and (3) add the unreachable Dần, Tị, Thân, Hợi Kình Dương placement note.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer read-only editorial review (Conversation ID 526f4840-7322-42d5-b508-20ac02a2acb3, profile carbon-high-editorial, model gemini-4-carbon-high) of bundle v3u-UDI6a2luaF9kdW9uZzpwaHVjX2R1Yzo0.json at reviewedDigest 9244a41f14b75173031c26671bb2ca493b5c0ab010b2e3766d127d3bc5354b5b against derived-juan2.txt (J2:789-816, J2:811), MDC-SUPCTX/1, supCtx.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
