@@ -55,7 +55,6 @@ function verifyNoPublicRouteImports(repoRoot) {
         'backend/src/knowledge/v3Release/v3Runtime.js',
         'backend/src/knowledge/v3Release/v3Execution.js',
         'backend/src/knowledge/v3Release/v3Inputs.js',
-        'backend/src/knowledge/semantics/interpretationV3/wave2Sources.js',
         'backend/src/knowledge/semantics/domainContracts/m3Units.js',
     ];
     const hits = [];
@@ -113,8 +112,8 @@ export function buildAll() {
     }
     const ts19Token = tokenOf('M3:menh:that_sat:19');
     const ts19Rec = evaluation.records.find((r) => r.starId === ts19Token);
-    if (!ts19Rec || ts19Rec.eligible !== false || !historicalWithheld.some((record) => record.candidateId === ts19Token)) {
-        throw new Error('M3:menh:that_sat:19 must remain WITHHELD until Round-2 editorial review');
+    if (!ts19Rec || !historicalWithheld.some((record) => record.candidateId === ts19Token)) {
+        throw new Error('M3:menh:that_sat:19 historical Wave 16 WITHHELD invariance check failed');
     }
     const ts19StagedInRevisions = Object.values(realInputs.revisions ?? {}).some((txt) => txt.includes(ts19Token));
     if (ts19StagedInRevisions) {

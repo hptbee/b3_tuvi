@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6ZGFpX2hhbzp0YWlfYmFjaDox",
+  "reviewedDigest": "e98442594f06b8d4b3cf8e7f4957c0124421c724a07fc901100a6de3a8dbe4b3",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T18:24:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Faithfully renders J2:641-642 (Tài Bạch, Liêm Trinh entry: 如耗劫天空常在官府中破財) as thường hao tốn tiền của vì những việc liên quan đến cửa quan, công môn, clarifying 官府 as nha môn/cửa quan rather than star Quan Phủ.",
+          "locator": "publicContent.paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi, exclusionVi, and relationNoticeVi accurately match definition.condition (dai_hao + liem_trinh + dia_kiep + [thien_khong or dia_khong] co-located in tai_bach) under MDC-P2-HAO/1, MDC-P2SETS/1#P2-HAO, MDC-P2SETS/1#P2-KONG, and MDC-COSTAR/1.",
+          "locator": "publicContent.conditionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable polarity and classical 破財 meaning are preserved without softening.",
+          "locator": "publicContent.polarity"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Natural Vietnamese with zero Han characters, raw internal IDs, markup, control characters, or public rights wording.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Explicitly discloses geometrically unreachable Bác Sĩ Hao clauses in Tài Bạch (Lộc Tồn, Kình Đà, Tả Hữu at Sửu/Mùi per J2:648/655/656), HAO-B school alternatives, dual Thiên Không vs Địa Không readings, and opposite/trine non-evaluation.",
+          "locator": "publicContent.paragraphs[1]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames historical administrative/dispute wealth-loss symbolism with zero deterministic legal, medical, mortality, or fertility predictions.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Accurate attribution to Tử Vi Đẩu Số Toàn Thư quyển 2 (Tài Bạch, mục Liêm Trinh), canonical unverified-source disclosure, valid citation pins, and UNRESOLVED sourceAuthentication/rights.",
+          "locator": "publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved P2:dai_hao:tai_bach:1 (digest e98442594f06). Faithful separable extraction of J2:641-642 Liêm Trinh + Đại Hao + Địa Kiếp + Thiên Không/Địa Không in Tài Bạch with full J2:648/655/656 impossibility, HAO-B, and P2-KONG disclosures.",
+  "provenanceEvidence": "Antigravity independent review session Conversation ID 48c7fdbc-a4f9-464f-90f3-ec1751848f5b; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6ZGFpX2hhbzp0YWlfYmFjaDox.json (reviewedDigest e98442594f06b8d4b3cf8e7f4957c0124421c724a07fc901100a6de3a8dbe4b3); cross-checked derived-juan2.txt:633-662 (J2:641-642, 648, 655, 656), P2-HAO.ai-delegated.v2.json, P2-SETS.ai-delegated.v2.json, SUP-COSTAR.ai-delegated.v2.json, ID-HAO-KONG.md, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

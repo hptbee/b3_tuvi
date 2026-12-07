@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6a2luaF9kdW9uZzpwaHVjX2R1Yzox",
+  "reviewedDigest": "16bd3c7aa1487c389d7ff40b28cfd5729a38a11abd5c1bd0079d9a16add85713",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T18:24:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs[0] and sourceExplanationVi faithfully render the first limb of J2:811 擎羊入廟動中有福 (“trong sự năng động, bôn ba mà có phúc” at Thìn, Tuất, Sửu, Mùi per J2:454) with zero invention or omission.",
+          "locator": "publicContent.paragraphs; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "conditionVi, exclusionVi, and relationNoticeVi accurately match definition.condition (star_present(phuc_duc, kinh_duong) AND brightness(phuc_duc, kinh_duong, [\"入廟\"])) and definition.exclusion (null) under MDC-SUPBR/1#SUP-BR across Thìn, Tuất, Sửu, Mùi, excluding hãm cung (Tý, Ngọ, Mão, Dậu) and noting Dần, Tị, Thân, Hợi as unreachable placements. Minor wording note: exclusionVi groups “vế hãm cung” with siblings :3 and :4 before “cùng hiển thị khi đồng thời thỏa điều kiện”, though :2 (hãm cung) is mutually exclusive with :1 (nhập miếu) and only :3 or :4 can co-activate alongside :1.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity (favourable / FAVOURABLE) of 動中有福 is preserved intact while keeping the adverse hãm cung (:2), auspicious co-star (:3), and solo (:4) limbs separate without numeric netting.",
+          "locator": "publicContent.polarity; publicContent.paragraphs"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose is natural, properly toned, and free of Han characters, raw internal IDs, markup, control characters, or public rights wording.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Transparently discloses the Toàn Thư quyển 2 brightness table basis (J2:454-455 under MDC-SUPBR/1#SUP-BR), unreachable Dần, Tị, Thân, Hợi branches, and atomic split-cell separation across J2:811.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as classical reference rather than an absolute guarantee of fortune; zero medical, mortality, fertility, or reader-addressed certainty claims appear.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi, sourceDisclosureVi, and SHA-256 citation pins accurately bind J2:811, J2:789-816, SUPBR.adoption.v2.json, and explicit-units.json, with zero public rights claims and UNRESOLVED sourceAuthentication and rights.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; definition.lineage.sourceRefs"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. P2:kinh_duong:phuc_duc:1 (digest 16bd3c7aa148) faithfully renders the first limb of J2:811 (擎羊入廟動中有福) under MDC-SUPBR/1#SUP-BR with exact Thìn/Tuất/Sửu/Mùi nhập miếu conditions, Tý/Ngọ/Mão/Dậu hãm địa non-applicability, Dần/Tị/Thân/Hợi unreachable-branch disclosure, intact favourable polarity, clean Vietnamese hygiene, and UNRESOLVED authentication/rights statuses. Publication remains gated by TIER1_SPLIT_SIBLING_NOT_RELEASED until siblings P2:kinh_duong:phuc_duc:3 and P2:kinh_duong:phuc_duc:4 are revised and approved.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer read-only editorial review (Conversation ID 526f4840-7322-42d5-b508-20ac02a2acb3, profile carbon-high-editorial, model gemini-4-carbon-high) of bundle v3u-UDI6a2luaF9kdW9uZzpwaHVjX2R1Yzox.json at reviewedDigest 16bd3c7aa1487c389d7ff40b28cfd5729a38a11abd5c1bd0079d9a16add85713 against derived-juan2.txt (J2:454-455, J2:789-816, J2:811), SUPBR.adoption.v2.json, explicit-units.json, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

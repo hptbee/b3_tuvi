@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGluaF90aW5oOnRoaWVuX2RpOjE",
+  "reviewedDigest": "2951476be162a3a94c8d98bdd382ac90bbdf7fcf73e1439aee59fdc2b16630b9",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T18:24:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "paragraphs[0] accurately renders 鈴星有吉星同在外吉 (“ra ngoài được cát lợi”), though folding “và không gia thêm các sát tinh Kình Dương, Hỏa Tinh, Địa Không, Địa Kiếp” directly into the “Theo Tử Vi Đẩu Số Toàn Thư... sách cổ luận” clause blends the project's SUP-EX1/SUP-ZONE host-exclusion convention into the attributed first limb.",
+          "locator": "publicContent.paragraphs"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Under MDC-SUPCTX/1#SUP-EX1 and #SUP-ZONE (definition.exclusion: supctx_zone_tail over kinh_duong, hoa_tinh, linh_tinh, dia_khong, dia_kiep at thien_di; definition.condition: supset_ji(verb: \"gia\")), publicContent.exclusionVi and conditionVi omit any hai cung tam hợp (Phúc Đức, Phu Thê) non-evaluation disclosure (SAN_FANG_DISCLOSED, cf. V3-QA-25): when Kình Dương, Hỏa Tinh, Địa Không, or Địa Kiếp sits only in Phúc Đức or Phu Thê, :1 is not excluded while sibling :2 evaluates NO_MATCH, and when auspicious stars sit only in Phúc Đức or Phu Thê, :1 does not activate.",
+          "locator": "publicContent.exclusionVi; publicContent.conditionVi; definition.exclusion; definition.condition"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "publicContent.exclusionVi omits the base NO_MATCH condition (does not apply when Thiên Di lacks both the 7 core auspicious stars and the 5 wider-arm stars and đối cung Mệnh lacks the 7 core auspicious stars), leaves “nếu các sát tinh hoặc cát tinh chỉ ở đối cung” ambiguous as to whether wider-arm stars at đối cung (Mệnh) trigger UNRESOLVED (in supSet.js only the 7 core stars at Mệnh trigger UNRESOLVED), and conditionVi/relationNoticeVi state host absence of the 4 malefics without noting that opposite-palace (Mệnh) malefic presence also withholds applicability as UNRESOLVED.",
+          "locator": "publicContent.exclusionVi; publicContent.conditionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity (favourable / FAVOURABLE) of 在外吉 is preserved accurately while naming the adverse tail transition in exclusionVi.",
+          "locator": "publicContent.polarity; publicContent.paragraphs; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose is natural, properly toned, and free of Han characters, raw internal IDs, markup, control characters, or public rights wording.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "publicContent.cautionVi, exclusionVi, and sourceExplanationVi fail to disclose: (1) the adopted MDC-SUPCTX/1#SUP-EX1 and #SUP-ZONE conventions (treating 加羊火鈴空劫不足招是非 as an exclusion on the first limb, scoping bare “gia” to Thiên Di with đối cung Mệnh UNRESOLVED, and not excluding on hai cung tam hợp Phúc Đức/Phu Thê versus the wider tam phương tứ chính reading); (2) the MDC-SUPSET/1#SUP-JI convention (7 core auspicious stars vs 5 wider-arm UNRESOLVED stars at Thiên Di, non-evaluation of Tứ Hóa Hóa Lộc/Quyền/Khoa, and why supset_ji(verb: \"gia\") holds Mệnh 7-star presence UNRESOLVED despite sourceExplanationVi claiming “quy ước đồng cung trực tiếp”); and (3) that J2:710 writes 加羊火鈴空劫 (repeating Linh and omitting Đà La, unlike standard 羊陀火鈴空劫 in J2:688-709, so Đà La is not tested).",
+          "locator": "publicContent.cautionVi; publicContent.exclusionVi; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as classical reference about travel and external dealings rather than a deterministic prediction.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi, sourceDisclosureVi, and SHA-256 citation pins verify against J2:710, J2:687-711, and the SUP-COSTAR/SUPCTX/SUPSET records, with zero public rights claims and UNRESOLVED sourceAuthentication and rights.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; definition.lineage.sourceRefs"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected (text-fixable via V3 editorial revision). Revise publicContent to: (1) add explicit NO_MATCH base conditions, clarify that at đối cung (Mệnh) only the 4 tail malefics or the 7 core auspicious stars trigger UNRESOLVED, and add the hai cung tam hợp (Phúc Đức, Phu Thê) non-evaluation plus wider tam phương tứ chính adverse-tail disclosure (“bất túc, chuốc thị phi”) under MDC-SUPCTX/1#SUP-ZONE; (2) disclose the adopted SUP-EX1, SUP-ZONE, and SUP-JI conventions (including Tứ Hóa non-evaluation and J2:710 omitting Đà La in 加羊火鈴空劫) in cautionVi/exclusionVi; and (3) keep verbatim J2:710 鈴星有吉星同在外吉 distinct from the SUP-EX1/SUP-ZONE exclusion convention in paragraphs[0].",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer read-only editorial review (Conversation ID 526f4840-7322-42d5-b508-20ac02a2acb3, profile carbon-high-editorial, model gemini-4-carbon-high) of bundle v3u-UDI6bGluaF90aW5oOnRoaWVuX2RpOjE.json at reviewedDigest 2951476be162a3a94c8d98bdd382ac90bbdf7fcf73e1439aee59fdc2b16630b9 against derived-juan2.txt (J2:687-711, J2:710), MDC-COSTAR/1, MDC-SUPCTX/1, MDC-SUPSET/1, supCtx.js, supSet.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

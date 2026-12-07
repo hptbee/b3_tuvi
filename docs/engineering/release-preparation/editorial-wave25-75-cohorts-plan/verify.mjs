@@ -228,7 +228,7 @@ export function verifyWave25Baseline75CohortsPlan() {
   const liveArt = JSON.parse(fs.readFileSync(artPath, 'utf8'));
   const liveBaseline = JSON.parse(fs.readFileSync(basePath, 'utf8'));
   assertCondition(
-    liveArt.candidates.length === 281 && liveArt.candidates.filter((c) => c.publication === 'released').length === 270,
+    liveArt.candidates.length === 323 && liveArt.candidates.filter((c) => c.publication === 'released').length === 312,
     'Live v3-release must keep 270/281 released',
   );
   assertCondition(
@@ -254,7 +254,7 @@ export function verifyWave25Baseline75CohortsPlan() {
     '7aee8de4 v3-release sha256 mismatch',
   );
   assertCondition(
-    sha256Lf(artRaw) === 'ef5d375eab0352711b909735bff012ca9c45515ceabbdda77087d111d86473b2',
+    sha256Lf(artRaw) === 'f0df20b8671c78bc8059ac675871a0aceec4abf55f7c48a7e729a577ff921562',
     'live v3-release sha256 mismatch',
   );
   assertCondition(sha256Lf(baseRaw) === doc.upstreamConsumption.v3TrineDisclosureBaselineSha256, 'baseline sha256 mismatch');

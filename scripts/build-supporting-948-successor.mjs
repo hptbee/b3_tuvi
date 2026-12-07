@@ -70,14 +70,25 @@ export function reconcileLiveSupportingRelease(liveRelease, { wave19, wave20, gr
     .map((c) => c.cell)
     .sort();
   const wave20Cells = new Set((wave20?.records ?? []).map((r) => r.cell));
-  requireThat(
+  if (
     liveSum.units === histSum.units + 33
-      && liveSum.cells.length === histSum.cells.length + expectedTier1Cells.length
-      && JSON.stringify(addedCells) === JSON.stringify(expectedTier1Cells)
+    && liveSum.cells.length === histSum.cells.length + expectedTier1Cells.length
+    && JSON.stringify(addedCells) === JSON.stringify(expectedTier1Cells)
+    && liveSum.cells.every((c) => !wave20Cells.has(c))
+  ) {
+    return { mode: 'RECONCILED_POST_TIER1_PR1044', historical: histSum, live: liveSum, tier1AddedCells: addedCells };
+  }
+  const explicitS004Doc = JSON.parse(readFileSync(path.join(ROOT, 'docs/knowledge/research/v3-p2-supporting-toan-thu-explicit-s004/explicit-units.json'), 'utf8'));
+  const explicitS004Cells = [...new Set((explicitS004Doc.units ?? []).map((u) => `${u.starId}:${u.palace}`))].sort();
+  const expectedPostS004AddedCells = [...new Set([...expectedTier1Cells, ...explicitS004Cells])].sort();
+  requireThat(
+    liveSum.units === histSum.units + 33 + 41
+      && liveSum.cells.length === histSum.cells.length + expectedPostS004AddedCells.length
+      && JSON.stringify(addedCells) === JSON.stringify(expectedPostS004AddedCells)
       && liveSum.cells.every((c) => !wave20Cells.has(c)),
     'current release differs from historical census; explicit reconciliation required',
   );
-  return { mode: 'RECONCILED_POST_TIER1_PR1044', historical: histSum, live: liveSum, tier1AddedCells: addedCells };
+  return { mode: 'RECONCILED_POST_EXPLICIT_S004', historical: histSum, live: liveSum, tier1AddedCells: expectedTier1Cells, explicitS004AddedCells: explicitS004Cells };
 }
 export function readPinnedInputs(root = ROOT) {
   const docs = {};

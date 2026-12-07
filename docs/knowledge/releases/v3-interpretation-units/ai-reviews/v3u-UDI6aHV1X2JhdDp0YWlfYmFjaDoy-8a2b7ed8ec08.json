@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6aHV1X2JhdDp0YWlfYmFjaDoy",
+  "reviewedDigest": "8a2b7ed8ec082c5a71edb838bc48f0b095250e519a6fff517b941b152a9062da",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T18:24:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "J2:655 second limb writes 會諸吉星得貴人財 using the meeting verb 會 (“hội các cát tinh”), not 同. paragraphs[0] writes “khi Hữu Bật và Tả Phù đồng thời tọa thủ tại cung Tài Bạch, có thêm cát tinh khác cùng ở bản cung và không bị lục sát hay Hao Kỵ xâm phạm thì sách cổ luận được hưởng tài lộc nhờ sự nâng đỡ của quý nhân”, replacing 會諸吉星 with “cùng ở bản cung” and folding the SUP-GRP, SUP-ZONE (host-agreement for 會), and SUP-EX1 conventions directly into the clause attributed to Toàn Thư (violating INTERPRETATION_EDITORIAL_POLICY.md Rule D).",
+          "locator": "publicContent.paragraphs"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "publicContent.exclusionVi omits: (1) the base NO_MATCH conditions (when Tả Phù does not co-occupy Tài Bạch at Sửu/Mùi, or when neither Tài Bạch nor tam phương tứ chính holds any of Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã and Tài Bạch lacks the 5 wider-arm stars); (2) the hai cung tam hợp (Mệnh, Quan Lộc) non-evaluation disclosure (SAN_FANG_DISCLOSED) for the malefic exclusion tail (and stating the excluded tail's adverse meaning “chủ về thành bại thất thường, tiền tài khó tích tụ” when a malefic sits in tam hợp and :2 still serves); and (3) the distinction that Hóa Kỵ outside bản cung Tài Bạch (including at đối cung Phúc Đức) is not evaluated under star_present(tai_bach, hoa_ky), whereas the 6 malefics at Phúc Đức trigger UNRESOLVED.",
+          "locator": "publicContent.exclusionVi; publicContent.conditionVi; definition.condition; definition.exclusion"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Favourable polarity (favourable / FAVOURABLE) of 得貴人財 is preserved, though unlike sibling :1, neither paragraphs nor exclusionVi states the adverse meaning of the excluded third limb 主成敗而不聚 (“thành bại mà không tụ”).",
+          "locator": "publicContent.polarity; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose is natural, properly toned, and free of Han characters, raw internal IDs, markup, control characters, or public rights wording.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Omits disclosing: (1) why 會諸吉星 (verb: \"hoi\" under MDC-SUPCTX/1#SUP-ZONE and MDC-SUPSET/1#SUP-JI) activates only when one of the 5 remaining core auspicious stars sits in bản cung Tài Bạch (where host-only and tam phương tứ chính readings agree) while holding tam hợp/đối cung presence of those 5 stars UNRESOLVED, holding wider-arm stars (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm) UNRESOLVED at Tài Bạch, and not evaluating Tứ Hóa (Hóa Lộc, Hóa Quyền, Hóa Khoa) as cát tinh; (2) the MDC-SUPGRP/1#SUP-GRP co-host convention, MDC-SUPCTX/1#SUP-EX1/#SUP-ZONE malefic tail convention (with wider tam phương tứ chính adverse reading “thành bại không tụ”), and host-only Hóa Kỵ check; and (3) parallel co-display alongside base sibling :1 and reciprocal P2:ta_phu:tai_bach:2.",
+          "locator": "publicContent.exclusionVi; publicContent.cautionVi; publicContent.sourceExplanationVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as classical reference rather than a guaranteed financial prediction; zero deterministic medical, mortality, or fertility claims appear.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Violates MDC-SUPGRP/1 Rule 2 (SUPPORTING_DECISION_CONTRACT_SUPGRP.md §Rules.2): publicContent.sourceDisclosureVi omits the mandatory disclosure that this pair reading applies only when Hữu Bật and Tả Phù co-occupy the same function palace (Tài Bạch).",
+          "locator": "publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected (text-fixable via V3 editorial revision; mirror of P2:ta_phu:tai_bach:2). Revise publicContent to: (1) render J2:655 會諸吉星得貴人財 with “hội các cát tinh” in paragraphs[0] instead of attributing “cùng ở bản cung” and host malefic negation directly to Toàn Thư, and state the excluded adverse tail meaning (“thành bại thất thường, tiền tài khó tích tụ”); (2) add NO_MATCH base conditions, the hai cung tam hợp (Mệnh, Quan Lộc) malefic non-exclusion plus wider tam phương tứ chính disclosure, and the host-only Hóa Kỵ vs Phúc Đức opposite 6-malefic UNRESOLVED distinction in exclusionVi; (3) disclose SUP-GRP, SUP-ZONE (host-agreement for “hội” and host-exclusion for “gia”), SUP-JI (including Tứ Hóa non-evaluation), and co-activation with :1 / P2:ta_phu:tai_bach:2; and (4) add the mandatory MDC-SUPGRP/1 Rule 2 co-occupancy disclosure to sourceDisclosureVi.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer read-only editorial review (Conversation ID 526f4840-7322-42d5-b508-20ac02a2acb3, profile carbon-high-editorial, model gemini-4-carbon-high) of bundle v3u-UDI6aHV1X2JhdDp0YWlfYmFjaDoy.json at reviewedDigest 8a2b7ed8ec082c5a71edb838bc48f0b095250e519a6fff517b941b152a9062da against derived-juan2.txt (J2:633-662, J2:655), SUPPORTING_DECISION_CONTRACT_SUPGRP.md, MDC-SUPCTX/1, MDC-SUPSET/1, MDC-P2SETS/1, MDC-D3/1, supSet.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

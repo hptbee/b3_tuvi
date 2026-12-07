@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6a2luaF9kdW9uZzpwaHVjX2R1Yzoz",
+  "reviewedDigest": "ec99d8b0a12f0ffb1aa7cc24ea11d9141f528ba27a24c64bef24b263b6f188de",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T18:24:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs[0] faithfully renders the third limb of J2:811 得吉星，同減憂 (classical syntax 得吉星同減憂: “được cát tinh đồng cung thì sách cổ luận giúp giảm bớt nỗi lo âu”).",
+          "locator": "publicContent.paragraphs"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "In publicContent.exclusionVi, Clause 1 (“Không áp dụng khi cung Phúc Đức và đối cung không có cát tinh thuộc nhóm trên”) contradicts Clause 2 (“nếu bản cung không có bảy cát tinh phụ này nhưng có Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm hoặc cát tinh chỉ ở đối cung thì giữ trạng thái chưa xác định”): when Phúc Đức and đối cung (Tài Bạch) lack the 7 core stars yet Phúc Đức holds Tử Vi, Thiên Phủ, Thái Dương, or Thái Âm (note Lộc Tồn structurally never co-occupies with Kình Dương), Clause 1 declares NO_MATCH while Clause 2 and supset_ji(verb: \"gia\") evaluate UNRESOLVED. In addition, “hoặc cát tinh chỉ ở đối cung” is ambiguous after naming the 5 wider-arm stars: in supSet.js, only the 7 core stars (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã) at đối cung (Tài Bạch) trigger UNRESOLVED (OPPOSITE_ONLY), whereas wider-arm stars only at Tài Bạch evaluate NO_MATCH.",
+          "locator": "publicContent.exclusionVi; definition.condition"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "Under MDC-SUPCTX/1#SUP-ZONE and definition.condition (supset_ji(verb: \"gia\")), exclusionVi and cautionVi omit disclosing that auspicious stars appearing only in hai cung tam hợp of Phúc Đức (Thiên Di, Phu Thê) are not evaluated and do not activate this reading (SAN_FANG_DISCLOSED), and sourceExplanationVi (“được giải theo quy ước đồng cung trực tiếp”) omits explaining why opposite-palace (Tài Bạch) presence of the 7 core stars is held UNRESOLVED. Also disclose that when Kình Dương co-occupies only with Thiên Mã at Phúc Đức (without major stars or the 12 SUP-SOLO minor stars), both this reading (:3) and the solo sibling (:4) co-activate simultaneously alongside :1 or :2.",
+          "locator": "publicContent.exclusionVi; publicContent.cautionVi; publicContent.sourceExplanationVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "conditionVi/exclusionVi omit the unreachable Dần, Tị, Thân, Hợi Kình Dương placement note carried by siblings :1 and :2.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Mixed polarity (mixed / MIXED) accurately reflects 減憂 (“giảm bớt nỗi lo âu”) while preserving parallel display alongside Kình Dương's brightness reading without numeric cancellation.",
+          "locator": "publicContent.polarity; publicContent.exclusionVi; publicContent.cautionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose is natural, properly toned, and free of Han characters, raw internal IDs, markup, control characters, or public rights wording.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "publicContent.cautionVi and sourceExplanationVi fail to disclose: (1) that scoping “cát tinh” to the 7 auxiliary stars, holding wider-arm stars (Tử Vi, Thiên Phủ, Thái Dương, Thái Âm; plus Lộc Tồn in the encoded list though structurally non-colocating with Kình Dương) UNRESOLVED at Phúc Đức, and not evaluating Tứ Hóa (Hóa Lộc, Hóa Quyền, Hóa Khoa) are adopted project conventions (MDC-SUPSET/1#SUP-JI); and (2) the iztro transcription comma split (得吉星，同減憂 for 得吉星同減憂) and MDC-SUPCTX/1#SUP-ZONE convention holding Tài Bạch 7-star presence UNRESOLVED while Thiên Di/Phu Thê trine-only presence is not evaluated.",
+          "locator": "publicContent.cautionVi; publicContent.sourceExplanationVi; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as traditional classical commentary without making deterministic medical, psychological, or fate predictions.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi, sourceDisclosureVi, and SHA-256 citation pins verify against J2:811, J2:789-816, and the SUP-COSTAR/SUPCTX/SUPSET records, with zero public rights claims and UNRESOLVED sourceAuthentication and rights.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; definition.lineage.sourceRefs"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected (text-fixable via V3 editorial revision; also holds approved siblings P2:kinh_duong:phuc_duc:1 and :2 via TIER1_SPLIT_SIBLING_NOT_RELEASED). Revise publicContent to: (1) qualify exclusionVi Clause 1 so NO_MATCH requires absence of the wider-arm stars at Phúc Đức as well, specify that at đối cung (Tài Bạch) only the 7 core auspicious stars trigger UNRESOLVED (and note Lộc Tồn never co-occupies with Kình Dương), and state non-evaluation when auspicious stars sit only in hai cung tam hợp (Thiên Di, Phu Thê); (2) disclose MDC-SUPSET/1#SUP-JI (including non-evaluation of Hóa Lộc/Quyền/Khoa), MDC-SUPCTX/1#SUP-ZONE (including the iztro comma in 得吉星，同減憂), and parallel co-activation with sibling :4 when Thiên Mã co-occupies without major or 12 SUP-SOLO minor stars; and (3) align the Dần/Tị/Thân/Hợi unreachable-branch note with siblings :1 and :2.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer read-only editorial review (Conversation ID 526f4840-7322-42d5-b508-20ac02a2acb3, profile carbon-high-editorial, model gemini-4-carbon-high) of bundle v3u-UDI6a2luaF9kdW9uZzpwaHVjX2R1Yzoz.json at reviewedDigest ec99d8b0a12f0ffb1aa7cc24ea11d9141f528ba27a24c64bef24b263b6f188de against derived-juan2.txt (J2:789-816, J2:811), MDC-COSTAR/1, MDC-SUPCTX/1, MDC-SUPSET/1, supSet.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

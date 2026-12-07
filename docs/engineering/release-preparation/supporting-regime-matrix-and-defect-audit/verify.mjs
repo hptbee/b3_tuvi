@@ -333,10 +333,10 @@ function readRepoJson(relPath) {
   if (relPath === 'backend/src/knowledge/v3Release/v3-release.v1.json') {
     const liveJson = JSON.parse(liveRaw);
     assertCondition(
-      sha256Lf(liveRaw) === '21369ec67c89956f07546102e93d712e2755e2a196b28d66b132f6ffdec0f297'
+      sha256Lf(liveRaw) === 'f0df20b8671c78bc8059ac675871a0aceec4abf55f7c48a7e729a577ff921562'
         && Array.isArray(liveJson.candidates)
-        && liveJson.candidates.length === 281
-        && liveJson.candidates.filter((c) => c.publication === 'released').length === 270,
+        && liveJson.candidates.length === 323
+        && liveJson.candidates.filter((c) => c.publication === 'released').length === 312,
       'Live v3-release.v1.json 270/281 count or SHA drift',
     );
     const histRaw = gitShowLf(relPath);

@@ -59,7 +59,8 @@ const hex=s=>/^[0-9a-f]{64}$/.test(s);
 export async function runAudit({mainRef='origin/main',mainSha=null,fast=false}={}){
  const findings=[];const add=(severity,check,record,message)=>findings.push({severity,check,record,message});
  const {readV3Inputs,deriveV3Release,V3_PATHS,V3_LIBRARY,readV3Text}=await load('backend/scripts/buildV3Release.mjs');
- const {V3_RECORD_IDS,unitIdOf,recordOf,servedTexts,digestOf}=await load('backend/src/knowledge/v3Release/v3Content.js');
+ const {V3_RECORD_IDS,unitIdOf,tokenOf,recordOf,servedTexts,digestOf}=await load('backend/src/knowledge/v3Release/v3Content.js');
+ const {CU_MON_TU_TUC_RETIRED}=await load('backend/src/knowledge/v3Release/v3Policy.js');
  const policy=await load('backend/src/knowledge/stars/aiReleasePolicy.js');
  const {canonicalJson}=await load('backend/src/knowledge/stars/starContent.js');
  const {v3Base,v3AiReleaseEvaluator}=await load('backend/src/knowledge/v3Release/v3Policy.js');
@@ -218,7 +219,9 @@ export async function runAudit({mainRef='origin/main',mainSha=null,fast=false}={
   for(const k of ['relationNoticeVi','sourceExplanationVi'])if(typeof pc[k]==='string'&&pc[k].length>=20)raw.push(pc[k]);
   for(const s of strings(pc))for(const m of s.match(/[㐀-鿿]{4,}/gu)??[])raw.push(m);
   if(rec.definition?.clause&&rec.definition.clause.length>=4)raw.push(rec.definition.clause);
-  const list=[...new Set(raw)].filter(n=>{if(sharedBoiler(n)){boilerplate++;return false;}return true;});
+  const cm1Tok=tokenOf('P2:cu_mon:tu_tuc:1'),cm2Tok=tokenOf('P2:cu_mon:tu_tuc:2');
+  const cm2SuccTexts=id===cm1Tok&&candOf.get(cm2Tok)?.publication==='released'&&(evalOf.get(cm1Tok)?.reasons??[]).includes(CU_MON_TU_TUC_RETIRED)?strings(pkt.get(cm2Tok)?.publicContent):null;
+  const list=[...new Set(raw)].filter(n=>{if(sharedBoiler(n)||(cm2SuccTexts&&cm2SuccTexts.some(s=>s.includes(n)))){boilerplate++;return false;}return true;});
   needles.set(id,list);
  }
  // Static: released served text must not quote a withheld unit's Han clause or distinctive sentence.
@@ -236,7 +239,14 @@ export async function runAudit({mainRef='origin/main',mainSha=null,fast=false}={
    main.released++;
    const now=candOf.get(c.candidateId);
    if(!now){main.problems++;add('CRITICAL','main-parity',c.candidateId,`released on ${mainRef} but absent from the feature artifact`);main.detail.push({id:c.candidateId,state:'MISSING'});}
-   else if(now.publication!=='released'){main.problems++;add('CRITICAL','main-parity',c.candidateId,`released on ${mainRef} but ${now.publication} on the feature branch (demotion)`);main.detail.push({id:c.candidateId,state:'DEMOTED'});}
+   else if(now.publication!=='released'){
+    if(c.candidateId===tokenOf('P2:cu_mon:tu_tuc:1')&&candOf.get(tokenOf('P2:cu_mon:tu_tuc:2'))?.publication==='released'&&(evalOf.get(c.candidateId)?.reasons??[]).includes(CU_MON_TU_TUC_RETIRED)){
+     main.detail.push({id:c.candidateId,state:'SUPERSEDED',by:'P2:cu_mon:tu_tuc:2'});
+     add('INFO','main-parity',c.candidateId,'retired since main via OD-CU-MON-TU-TUC-RETIRE-01 (SUPERSEDED_BY_CU_MON_TU_TUC_2) with P2:cu_mon:tu_tuc:2 released');
+    }else{
+     main.problems++;add('CRITICAL','main-parity',c.candidateId,`released on ${mainRef} but ${now.publication} on the feature branch (demotion)`);main.detail.push({id:c.candidateId,state:'DEMOTED'});
+    }
+   }
    else if(now.contentDigest!==c.contentDigest){
     const succ=inputs.supersededByRecord?.get(c.candidateId),post=inputs.postReleaseBases?.get(c.candidateId);
     if((succ&&succ.has(c.contentDigest))||(post&&post.has(c.contentDigest)))main.detail.push({id:c.candidateId,state:'REVISED',from:c.contentDigest,to:now.contentDigest});

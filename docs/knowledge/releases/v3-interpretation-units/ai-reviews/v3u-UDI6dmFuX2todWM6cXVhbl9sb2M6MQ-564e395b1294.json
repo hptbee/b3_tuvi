@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dmFuX2todWM6cXVhbl9sb2M6MQ",
+  "reviewedDigest": "564e395b1294a1ee1f2833de5717e74d67e421d175426ee92c875d28a00eb893",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T18:24:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "J2:756 opens with bare 文曲廟旺文武皆宜 (with no 獨守/單居 solo marker and no host-only malefic negation in the opening clause). paragraphs[0] writes “khi Văn Khúc tọa thủ đơn độc tại cung Quan Lộc ở thế miếu địa hoặc vượng địa (Sửu, Tị, Dậu, Mão, Mùi, Hợi) và không gia lục sát thì sách cổ luận cả đường văn lẫn đường võ đều thích hợp”, attributing both the MDC-SUPCTX/1#SUP-SOLO solo gate (“tọa thủ đơn độc”) and the SUP-EX1/SUP-ZONE six-malefic exclusion convention (“và không gia lục sát”) directly to Toàn Thư (violating INTERPRETATION_EDITORIAL_POLICY.md Rule D).",
+          "locator": "publicContent.paragraphs"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "In publicContent.exclusionVi, Clause 2 (“hoặc có phụ tinh khác trong nhóm mười ba phụ tinh quyển 2 đồng cung khi vắng chính tinh thì giữ trạng thái chưa xác định”) fails to enumerate the comparison supporting stars and overlaps with Clause 1's six malefics (which are part of the 13 J2 supporting stars and exclude :1 as DOES_NOT_APPLY at Quan Lộc rather than UNRESOLVED). Only the 6 non-malefic comparison stars (Văn Xương, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn) at Quan Lộc without major stars or the 6 malefics produce UNRESOLVED under supctx_solo + supctx_zone_tail, while stars outside that list (such as Thiên Mã or Tứ Hóa) still allow MATCH. exclusionVi also omits stating NO_MATCH when any of the 14 major stars co-occupies Quan Lộc or when Văn Khúc sits at hãm địa (Ngọ, Tuất), đắc địa (Tý, Thìn, Thân), or hòa bình (Dần).",
+          "locator": "publicContent.exclusionVi; publicContent.conditionVi; definition.condition; definition.exclusion"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "Under MDC-SUPCTX/1#SUP-EX1 and #SUP-ZONE (definition.exclusion: supctx_zone_tail over the 6 malefics at quan_loc), publicContent.exclusionVi and conditionVi omit the mandatory hai cung tam hợp (Mệnh, Tài Bạch) non-evaluation disclosure (SAN_FANG_DISCLOSED): when any of the 6 malefics sits only in Mệnh or Tài Bạch, :1 is not excluded while sibling :2 evaluates NO_MATCH, and conditionVi/relationNoticeVi omit noting that opposite-palace (Phu Thê) malefic presence also withholds applicability as UNRESOLVED.",
+          "locator": "publicContent.exclusionVi; publicContent.conditionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity (favourable / FAVOURABLE) of 文武皆宜 is preserved accurately while noting the transition to bình thường (:2) when the six malefics co-occupy.",
+          "locator": "publicContent.polarity; publicContent.paragraphs; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose is natural, properly toned, and free of Han characters, raw internal IDs, markup, control characters, or public rights wording.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Omits disclosing: (1) that gating bare 文曲廟旺文武皆宜 to NO_MAIN_STAR + 12-star UNRESOLVED (MDC-SUPCTX/1#SUP-SOLO) is an adopted project convention (both the broader co-host reading of 文曲廟旺 and the stricter NO_OTHER_STAR solo reading remain open); (2) that treating 加羊陀火鈴空劫平常 as an entry-level exclusion (MDC-SUPCTX/1#SUP-EX1) and scoping bare “gia” to Quan Lộc with Phu Thê opposite UNRESOLVED and Mệnh/Tài Bạch trines unevaluated (MDC-SUPCTX/1#SUP-ZONE, vs wider tam phương tứ chính) are adopted project conventions; and (3) that solo Văn Khúc at hãm địa (Ngọ, Tuất per J2:405, where J2:756 states only the Thiên Cơ/Thái Âm co-host limb) is also unstated alongside đắc địa (Tý, Thìn, Thân) and hòa bình (Dần).",
+          "locator": "publicContent.exclusionVi; publicContent.cautionVi; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as classical vocational commentary rather than a guaranteed career prediction; zero deterministic medical, mortality, or fertility claims appear.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi, sourceDisclosureVi, and SHA-256 citation pins verify against J2:756, J2:737-764, SUPBR.adoption.v2.json, SUPCTX.adoption.v2.json, and explicit-units.json, with zero public rights claims and UNRESOLVED sourceAuthentication and rights.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; definition.lineage.sourceRefs"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected (text-fixable via V3 editorial revision). Revise publicContent to: (1) separate verbatim J2:756 文曲廟旺文武皆宜 from the project's SUP-SOLO and SUP-EX1/SUP-ZONE conventions in paragraphs[0]; (2) state NO_MATCH when any major star co-occupies Quan Lộc or when Văn Khúc sits outside miếu/vượng (including Ngọ, Tuất hãm địa as well as Tý, Thìn, Thân đắc địa and Dần hòa bình), name the exact 6 non-malefic comparison stars (Văn Xương, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn) that trigger UNRESOLVED when solo without malefics, and add the hai cung tam hợp (Mệnh, Tài Bạch) non-exclusion plus wider tam phương tứ chính adverse-tail disclosure (“bình thường”); and (3) disclose the adopted SUP-SOLO (including open co-host and stricter NO_OTHER_STAR readings), SUP-EX1, and SUP-ZONE conventions in cautionVi/exclusionVi.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer read-only editorial review (Conversation ID 526f4840-7322-42d5-b508-20ac02a2acb3, profile carbon-high-editorial, model gemini-4-carbon-high) of bundle v3u-UDI6dmFuX2todWM6cXVhbl9sb2M6MQ.json at reviewedDigest 564e395b1294a1ee1f2833de5717e74d67e421d175426ee92c875d28a00eb893 against derived-juan2.txt (J2:404-407, J2:737-764, J2:756), MDC-SUPBR/1, MDC-SUPCTX/1, supCtx.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

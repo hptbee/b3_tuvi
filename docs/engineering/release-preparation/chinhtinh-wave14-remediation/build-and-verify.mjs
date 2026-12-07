@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 import { loadP2Wave1 } from '../../../../backend/src/knowledge/semantics/interpretationV3/p2Wave1.js';
@@ -10,7 +11,7 @@ import { prepareV3Chart, evaluateV3Batch } from '../../../../backend/src/knowled
 import { evaluateV3BatchUnderDomainContracts } from '../../../../backend/src/knowledge/semantics/interpretationV3/domainContractBatch.js';
 import { castLocalChart, LOCAL_PROFILE } from '../../../../backend/src/knowledge/semantics/interpretationV3/natalCast.js';
 import { loadPublishedDomainAuthority } from '../../../../backend/src/knowledge/v3Release/v3Runtime.js';
-import { readV3Inputs, V3_LIBRARY } from '../../../../backend/scripts/buildV3Release.mjs';
+import { readV3Inputs, deriveV3Release, v3CheckProblems, V3_LIBRARY } from '../../../../backend/scripts/buildV3Release.mjs';
 import { activeDecisions } from '../../../../backend/src/knowledge/semantics/domainContracts/authority.js';
 import { P2BR_DN_PALACES, DK } from '../../../../backend/src/knowledge/semantics/domainContracts/contracts.js';
 import { TU_HOA_PROFILE_IDS, TU_HOA_STEMS, tuHoaCarrier } from '../../../../backend/src/knowledge/tuHoa/tuHoaProfiles.js';
@@ -21,10 +22,16 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, '../../../..');
 const OUT_JSON = path.join(__dirname, 'wave14-chinhtinh-disposition.v1.json');
+const WAVE14_CHECKPOINT = '289fc22daa91216d1d4fe85d7d51682536742451';
+const WAVE14_AUTHORITY_BASE = '57eee2073cd44fc8c19cfb8aad15f92f2804af3f';
+const WAVE14_AUTHORITY_V2_BASE = '048371b397227c5c585fb26be3c106e1a71eddd7';
 
 const lf = (text) => String(text).replaceAll('\r\n', '\n');
 const readLf = (relPath) => lf(fs.readFileSync(path.join(REPO_ROOT, relPath), 'utf8'));
 const readJson = (relPath) => JSON.parse(readLf(relPath));
+const readCheckpointLf = (relPath) => lf(execFileSync('git', ['show', `${WAVE14_CHECKPOINT}:${relPath}`], {
+  cwd: REPO_ROOT, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024,
+}));
 const sha256Lf = (text) => createHash('sha256').update(lf(text), 'utf8').digest('hex');
 
 const PATHS = Object.freeze({
@@ -84,11 +91,17 @@ function collectAstTargets(node, targets = new Set()) {
 
 function runAudit() {
   const pins = Object.fromEntries(
-    Object.entries(PATHS).map(([k, p]) => [k, { path: p, lfSha256: sha256Lf(readLf(p)) }]),
+    Object.entries(PATHS).map(([k, p]) => [k, { path: p, lfSha256: sha256Lf(readCheckpointLf(p)) }]),
   );
+  // Frozen Wave 2 and classical source inputs must remain byte-identical on live HEAD.
+  for (const k of ['wave2bUnits', 'wave2RemainingRelations', 'wave2RelationSuccessors', 'wave12ThatSatPrep', 'wave12Final13', 'final13Evidence', 'najW1Registry', 'locMap', 'tuHoaProfiles', 'w2Brightness', 'derivedJuan2']) {
+    if (sha256Lf(readLf(PATHS[k])) !== pins[k].lfSha256) {
+      throw new Error(`Frozen Wave 14 input drifted on live HEAD: ${PATHS[k]}`);
+    }
+  }
 
-  // 1. Live 289fc22d V3 release counts & authority state
-  const v3Release = readJson(PATHS.v3Release);
+  // 1. Replay 289fc22d V3 release counts & authority state while verifying live V3 integrity independently.
+  const v3Release = JSON.parse(readCheckpointLf(PATHS.v3Release));
   const releasedCandidates = v3Release.candidates.filter((c) => c.publication === 'released');
   const withheldCandidates = v3Release.candidates.filter((c) => c.publication === 'withheld');
   const releasedMajorCells = new Set(
@@ -112,14 +125,16 @@ function runAudit() {
   const ts19Token = tokenOf('M3:menh:that_sat:19');
   const ts19ReleaseEntry = v3Release.candidates.find((c) => c.candidateId === ts19Token);
   if (!ts19ReleaseEntry || ts19ReleaseEntry.publication !== 'withheld') {
-    throw new Error('Expected M3:menh:that_sat:19 to be WITHHELD in v3-release.v1.json');
+    throw new Error('Expected M3:menh:that_sat:19 to be WITHHELD in 289fc22d v3-release.v1.json');
   }
 
   const realInputs = readV3Inputs(V3_LIBRARY, REPO_ROOT);
-  if (realInputs.revisionProblem) {
-    throw new Error(`Unexpected V3 revisionProblem: ${realInputs.revisionProblem}`);
+  const { artifact: liveArtifact, evaluation: liveEvaluation } = deriveV3Release(realInputs);
+  const liveProblems = [...liveEvaluation.fileReasons, ...v3CheckProblems(realInputs, liveArtifact, readLf(PATHS.v3Release), { root: REPO_ROOT })];
+  if (liveProblems.length > 0) {
+    throw new Error(`Live V3 release verification failed: ${liveProblems.join(', ')}`);
   }
-  const capability = loadPublishedDomainAuthority(REPO_ROOT);
+  const capability = loadPublishedDomainAuthority(REPO_ROOT, Date.now(), WAVE14_AUTHORITY_BASE, WAVE14_AUTHORITY_V2_BASE);
   if (!capability) {
     throw new Error('Failed to load published domain authority');
   }
@@ -193,7 +208,7 @@ function runAudit() {
   const packetRecord19 = JSON.parse(realInputs.packet).records.find((r) => r.starId === ts19Token);
   const lineageRelCount = packetRecord19.definition.lineage.relations.length;
   const remainingRelationCount = readJson(PATHS.wave2RemainingRelations).successors.length;
-  const censusText = readLf(PATHS.unifiedCensus);
+  const censusText = readCheckpointLf(PATHS.unifiedCensus);
   const censusPinnedSha = /assert\.equal\(sha,'([a-f0-9]{64})'\)/.exec(censusText)?.[1] ?? null;
 
   const empiricalCases = [

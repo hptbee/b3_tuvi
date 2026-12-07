@@ -23,6 +23,9 @@ freeze(wave2Pins);
 export function wave2Family(unitId){return wave2Pins.families.find(f=>Object.hasOwn(f.units,unitId))??null;}
 // The final registry digest: the frozen relations plus the reviewed successors (wave2-relation-successors.v1.json).
 export function wave2RelationDigest(){return wave2Pins.relationSuccessors.relations;}
+// Opt-in isolated successor digests for M3:menh:that_sat:19 / 09a (OD-THAT-SAT-19-ISOLATED-01); frozen Wave 2 pins stay untouched.
+export const ISOLATED_THAT_SAT_09A_UNIT_DIGEST='cb0dbb781674772467a2b8608783c6905d68149f06deb05d9c7b47e60a0551a7';
+export function wave2IsolatedRelationDigest(){return 'fbe9f247aac278f000b8875dbde8feb38c4f75d82ca3f7955c0366ec6cecd8b6';}
 // Tài Bạch (non-Menh) source family: an additive, separately pinned registration (tai-bach-registry-pins.v1.json). It never
 // widens the Menh-only wave1/wave2 anchors and changes no Ref001/Menh unit digest; the frozen P1 relation registry is used as is.
 const taiBachPins = JSON.parse(readFileSync(new URL('./tai-bach-registry-pins.v1.json', import.meta.url), 'utf8'));
@@ -70,7 +73,10 @@ if(supportingToanThuSupCtxW7Pins.families.some(f=>f.sourceKind!=='TOAN_THU_J2'))
 const supportingToanThuTier1W26Pins = JSON.parse(readFileSync(new URL('./supporting-toan-thu-tier1-w26-context-registry-pins.v1.json', import.meta.url), 'utf8'));
 freeze(supportingToanThuTier1W26Pins);
 if(supportingToanThuTier1W26Pins.families.some(f=>f.sourceKind!=='TOAN_THU_J2'))throw Error('SUPPORTING_TOAN_THU_FAMILY_INVALID');
-export function supportingContextFamily(unitId){return [...supportingContextPins.families,...supportingKhongPins.families,...supportingTueTuongPins.families,...supportingLuuPhaPins.families,...supportingKiepSatPins.families,...supportingToanThu3Pins.families,...supportingToanThu3BPins.families,...supportingToanThu3CPins.families,...supportingToanThuSupCtxW7Pins.families,...supportingToanThuTier1W26Pins.families].find(f=>Object.hasOwn(f.units,unitId))??null;}
+const supportingToanThuExplicitS004Pins = JSON.parse(readFileSync(new URL('./supporting-toan-thu-explicit-s004-context-registry-pins.v1.json', import.meta.url), 'utf8'));
+freeze(supportingToanThuExplicitS004Pins);
+if(supportingToanThuExplicitS004Pins.families.some(f=>f.sourceKind!=='TOAN_THU_J2'))throw Error('SUPPORTING_TOAN_THU_FAMILY_INVALID');
+export function supportingContextFamily(unitId){return [...supportingContextPins.families,...supportingKhongPins.families,...supportingTueTuongPins.families,...supportingLuuPhaPins.families,...supportingKiepSatPins.families,...supportingToanThu3Pins.families,...supportingToanThu3BPins.families,...supportingToanThu3CPins.families,...supportingToanThuSupCtxW7Pins.families,...supportingToanThuTier1W26Pins.families,...supportingToanThuExplicitS004Pins.families].find(f=>Object.hasOwn(f.units,unitId))??null;}
 // The one J2 witness a TOAN_THU_J2 family may cite: fixed source id, edition, path and full LF file SHA-256 (never taken from the packet).
 export const TOAN_THU_J2_SOURCE=Object.freeze({sourceId:'ziwei-quanshu-iztro-transcription',editionId:'iztro-juan2-2f00e2ab0c80',
     path:'docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt',fileLfSha256:'b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7'});
@@ -115,7 +121,8 @@ function checkedContext(input) {
     // A palace-family (wave 5) successor resolves the same way (palace-successor-pins.v1.json, palaceSuccessors.js): id AND digest.
     const family3=raw&&!family?(familyR2??quanLocFamily(raw.unitId)):null, family4=raw&&!family?taiBachFamily(raw.unitId):null, family5=raw&&!family&&!family3&&!family4?(palaceSuccessorFamily(raw.unitId,reviewedDigest(raw))??palaceFamily(raw.unitId)):null;
     const supportingFamily=raw&&!family&&!family3&&!family4&&!family5?(supportingSuccessorFamily(raw.unitId,reviewedDigest(raw))??supportingContextFamily(raw.unitId)):null, registration=family??family3??family4??family5??supportingFamily??{...pins,packetRef};
-    if (!raw || reviewedDigest(raw) !== registration.units[raw.unitId] || reviewedDigest(source) !== registration.source
+    const expectedUnitDigest=c.isolatedThatSat19===true&&raw?.unitId==='M3:menh:that_sat:09a'?ISOLATED_THAT_SAT_09A_UNIT_DIGEST:registration.units[raw?.unitId];
+    if (!raw || reviewedDigest(raw) !== expectedUnitDigest || reviewedDigest(source) !== registration.source
         || reviewedDigest(c.p1Conventions) !== registration.p1Conventions || reviewedDigest(c.p2Conventions) !== registration.p2Conventions) fail('P2_REGISTRY_MISMATCH');
     const text = typeof c.sourceText === 'string' ? c.sourceText.replace(/\r\n/g, '\n') : null;
     if (text === null || hash(text) !== source.fileLfSha256) fail('SOURCE_INTEGRITY_FAILURE');
@@ -152,7 +159,7 @@ function checkedContext(input) {
     if(family4 && (raw.palace!==(family4.palace??'tai_bach') || !family4.stars.includes(raw.starId)))fail('TAI_BACH_INVALID_ANCHOR');
     if(family5 && (raw.palace!==family5.palace || !family5.stars.includes(raw.starId)))fail('PALACE_INVALID_ANCHOR');
     // `wave1` marks the shared M3 packet layout; `wave` distinguishes the registration family (3 = Quan Loc, 4 = Tai Bach, 5 = palace families).
-    return {...c,registration,wave1:!!family,wave:family1?1:family2?2:family3?3:family4?4:family5?5:0,supportingContext:!!supportingFamily,
+    return {...c,registration,expectedUnitDigest,wave1:!!family,wave:family1?1:family2?2:family3?3:family4?4:family5?5:0,supportingContext:!!supportingFamily,
         supportingSourceFamily:supportingFamily?(supportingFamily.sourceKind==='TOAN_THU_J2'?'SUPPORTING_TOAN_THU':supportingFamily.sourceKind==='SUPPORTING_LEVEL_C_DERIVED'?'SUPPORTING_LEVEL_C_DERIVED':'SUPPORTING_T1'):null,quanLocR2:!!familyR2};
 }
 /**
@@ -180,7 +187,7 @@ export function validateP2SourceRecord(input){
     catch(e){return freeze({valid:false,raw:null,wave1:false,errors:[{path:'/',code:e.message}]});}
 }
 function compile(c) {
-    const { raw: r, source, registration } = c;
+    const { raw: r, source, registration, expectedUnitDigest } = c;
     if(c.wave1 && wave1Blocked(r))fail(r.encodeStatus);
     if (!r.starId || r.encodeStatus === 'BLOCKED_RESEARCH') fail(!r.starId ? 'SECTION_ANCHOR_NOT_DEFINED' : 'RB607_RESEARCH_BLOCKED');
     if (!getStarById(r.starId)) fail('INVALID_STAR_IDENTITY');
@@ -241,7 +248,7 @@ function compile(c) {
             sourceStrength: { wording: null, gloss: null }, timing: r.timing === 'NATAL' ? 'UNSPECIFIED' : r.timing,
             nature: 'TRADITIONAL_SYMBOLIC', editorialRefs: [c.wave1||c.wave===3||c.wave===4||c.wave===5||c.supportingContext?registration.packetRef.split('/').at(-2):'v3-p2-ref001-star-specs'], notes: r.notes }, condition, exclusion,
         status: { sourceFidelity: 'NOT_REVIEWED', editorialRelease: { state: 'WITHHELD' }, traditionalValidation: 'NONE', sourceAuthentication: 'UNRESOLVED', rights: 'UNRESOLVED' },
-        provenance: { packetRef:registration.packetRef, unitDigest: registration.units[r.unitId], packetDigest: registration.packet, sourceArchiveId: `archive:${r.unitId}`,
+        provenance: { packetRef:registration.packetRef, unitDigest: expectedUnitDigest, packetDigest: registration.packet, sourceArchiveId: `archive:${r.unitId}`,
             encodeStatus: r.encodeStatus, blockers: r.blockers, unresolvedFields: ['binding.school', 'statement.sourceStrength', 'alternativePlan'],
             alternativePlanStatus: 'NOT_IMPLEMENTED', dependencyDigest: reviewedDigest(dependencies) } };
     return { unit, dependencies, ...(pendingDecisions.length ? { pendingDecisions } : {}) };

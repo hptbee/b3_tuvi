@@ -313,8 +313,8 @@ test('Wave 15 verifies GitHub approval instructions, 9c8bb9b1 CURRENT_STATUS/MAS
   assert.equal(histV3.candidates.filter((c) => c.publication !== 'released').length, 11);
 
   const liveV3 = JSON.parse(fs.readFileSync(path.join(ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8'));
-  assert.equal(liveV3.candidates.length, 281);
-  assert.equal(liveV3.candidates.filter((c) => c.publication === 'released').length, 270);
+  assert.equal(liveV3.candidates.length, 323);
+  assert.equal(liveV3.candidates.filter((c) => c.publication === 'released').length, 312);
   assert.equal(liveV3.candidates.filter((c) => c.publication !== 'released').length, 11);
 
   // 2. OWNER_GITHUB_APPROVAL_INSTRUCTIONS.md content & 6-step sequence

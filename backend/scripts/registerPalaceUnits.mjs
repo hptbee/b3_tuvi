@@ -60,7 +60,9 @@ export const PALACE_REFS={
         // NOD wave 7.2 packets (docs/engineering/release-preparation/nod-wave-units, 3 actionable co-host Chính Tinh cells under active AUTHORITY_V2).
         {id:'phuthetdw72nod',palace:'phu_the',packetRef:'docs/engineering/release-preparation/nod-wave-units/phu-the-td-w72-nod.json'},
         {id:'phumautdw72nod',palace:'phu_mau',packetRef:'docs/engineering/release-preparation/nod-wave-units/phu-mau-td-w72-nod.json'},
-        {id:'dientrachtdw72nod',palace:'dien_trach',packetRef:'docs/engineering/release-preparation/nod-wave-units/dien-trach-td-w72-nod.json'}],
+        {id:'dientrachtdw72nod',palace:'dien_trach',packetRef:'docs/engineering/release-preparation/nod-wave-units/dien-trach-td-w72-nod.json'},
+        // Tử Tức Cự Môn successor (v3-p2-tu-tuc-cu-mon-successor): new unit P2:cu_mon:tu_tuc:2, READY_PENDING_DECISION on MDC-P2SETS/1.
+        {id:'tutuccm2',palace:'tu_tuc',packetRef:`${R}v3-p2-tu-tuc-cu-mon-successor/tu-tuc-units-cm2.json`}],
 };
 const source=json(PALACE_REFS.specsRef).sources.J2;
 const families=PALACE_REFS.families.map(f=>{

@@ -48,11 +48,10 @@ test('actual artifact returns only the released Tham Lang at Phuc Duc, Cu Mon at
 test('synthetic approved P2 records produce real chart-scoped source paragraphs, with no synthesized or temporal conclusion',async t=>{
  // This fixture's `now` (2026-10-27) predates the D-8a adoption (2026-11-05), so the owner capability is refused and the
  // eleven records declared under it are not authorized (INTERPRETATION_F_PUBLIC_GATEWAY.md); every other record is.
- const declared=JSON.parse(fixture.packet).records.filter(r=>r.editorialDefinition.servedUnder).length;assert.equal(declared,152); // 12 M3 + 10 decisions-2 + batch E/F/G/H + P2-BR/G1/G2/G3/BR1/WHB/disputed + NOD + Wave 7.6 MDC-SUPCTX/1 + 33 Wave 26 Tier-1 servedUnder records
- // Every synthetic approval is honoured except M3:menh:thien_dong:04a, whose candidate text states a rights status in sourceDisclosureVi:
- // the release policy refuses it (V3_PUBLIC_RIGHTS_WORDING). That text belongs to the Mệnh session and is not fixed here, so it is the one expected exception.
+ const declared=JSON.parse(fixture.packet).records.filter(r=>r.editorialDefinition.servedUnder).length;assert.equal(declared,194); // 152 pre-PR4 + 41 Explicit S004 + 1 P2:cu_mon:tu_tuc:2 servedUnder records
+ // When all records are synthetically approved, P2:cu_mon:tu_tuc:2 retires P2:cu_mon:tu_tuc:1 (OD-CU-MON-TU-TUC-RETIRE-01).
  const policyBlocked=deriveV3Release(fixture,{now}).evaluation.records.filter(r=>r.reasons.length);
- assert.deepEqual(policyBlocked.map(r=>[unitIdOf(r.starId),r.reasons]),[]); // no record is policy-blocked: the d2 Tu Tuc unit's REVISIONS-18 text (released) no longer trips the regression gate
+ assert.deepEqual(policyBlocked.map(r=>[unitIdOf(r.starId),r.reasons]),[['P2:cu_mon:tu_tuc:1',['SUPERSEDED_BY_CU_MON_TU_TUC_2']]]);
  assert.equal(runtime.releasedCount(),V3_RECORD_IDS.length-declared-policyBlocked.filter(r=>unitIdOf(r.starId)!=='P2:thien_tuong:tu_tuc:1').length);const h=await host(t,runtime);
  for(const birth of [input,{day:28,month:2,year:1993,hour:8,gender:1},{day:2,month:3,year:1993,hour:10,gender:1}]){
   const body=await (await h.post({input:birth})).json();assert.equal(normalizeChartReadings(body).status,'available');assert.equal(body.availability,'released');

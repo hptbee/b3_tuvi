@@ -1,0 +1,71 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6ZGlhX2tob25nOnF1YW5fbG9jOjE",
+  "reviewedDigest": "d6f177f1616a0f554075cc58d64a0f1f7fad7b6604238398d5d628292044fc83",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T18:24:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Faithfully renders J2:745 tail clause '見空劫平常。' under entry-head Thiên Phủ at Quan Lộc in context of the line's opening '無...全美'.",
+          "locator": "record.content.readingVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi and exclusionVi match AST and([at_palace(dia_khong, quan_loc), same_palace(dia_khong, thien_phu), supgrp_cohost([dia_khong, dia_kiep])]) at Tị/Hợi (reachable where Thiên Phủ sits solo Đắc Địa) and exclude Thiên Không.",
+          "locator": "record.definition.condition"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Mixed polarity accurately reflects classical '平常' (ordinary/tempered auspiciousness) without artificial inflation or negativism.",
+          "locator": "record.content.polarity"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Discloses SUP-ZONE opposite/trine non-evaluation for '見', Q1-C1-A inline-major non-merging (Tử Vi, Liêm Trinh, Vũ Khúc), and Tị/Hợi co-placement.",
+          "locator": "record.content.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:dia_khong:quan_loc:1 across all 7 rubric dimensions: faithful rendering of J2:745 ('見空劫平常。') under entry-head Thiên Phủ + Không Kiếp co-host at Quan Lộc, accurate mixed polarity, clean Vietnamese hygiene, complete SUP-ZONE/GR-01/Q1-C1-A disclosures, and unresolved source/rights statuses.",
+  "provenanceEvidence": "Independent editorial review conversation://e2076f13-9ac3-4144-826f-9951feeefffa; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6ZGlhX2tob25nOnF1YW5fbG9jOjE.json (reviewedDigest d6f177f1616a0f554075cc58d64a0f1f7fad7b6604238398d5d628292044fc83); verified against derived-juan2.txt (J2:745) and contracts SUP-COSTAR.ai-delegated.v2.json, SUPPORTING_DECISION_CONTRACT_COSTAR.md, SUPPORTING_DECISION_CONTRACT_SUPCTX.md, SUPPORTING_DECISION_CONTRACT_SUPGRP.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

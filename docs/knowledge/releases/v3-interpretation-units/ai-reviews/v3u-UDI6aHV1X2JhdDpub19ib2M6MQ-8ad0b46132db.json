@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6aHV1X2JhdDpub19ib2M6MQ",
+  "reviewedDigest": "8ad0b46132db13cbc987856efcac9758264d5ae0fb2661ad520e1866ccb64854",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T19:20:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Round-1 omission/euphemism resolved: paragraphs[0..1], sourceExplanationVi, and sourceDisclosureVi faithfully render both halves of derived-juan2.txt line 730 ('người giúp việc, kẻ dưới đông đúc ngay ngắn thành hàng' and 'kẻ dưới phản chủ, trộm cắp tiền của rồi bỏ trốn'), restoring all three actions of the classical tail.",
+          "locator": "publicContent.paragraphs[0..1]; derived-juan2.txt:730"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi, exclusionVi, and relationNoticeVi accurately reflect definition.condition (star_present huu_bat + supctx_solo in no_boc) and definition.exclusion (supctx_zone_tail gia over 6 malefics + dai_hao/tieu_hao, plus star_present hoa_ky under MDC-D3/1#L-10), naming all 12 SUP-SOLO reference supporting stars and exact Nô Bộc ring geometry (opposite Huynh Đệ; trines Phụ Mẫu and Tử Tức).",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; definition.condition; definition.exclusion"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Round-1 conduct-polarity softening resolved under OD-INTERP-02: favourable solo base polarity and the full unsoftened adverse conduct/theft/flight tail ('phản chủ, trộm cắp tiền của rồi bỏ trốn') are preserved across paragraphs[1], exclusionVi, sourceExplanationVi, and sourceDisclosureVi.",
+          "locator": "publicContent.polarity; publicContent.paragraphs[1]; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose is natural, precise, and clean of Han characters, raw internal identifiers, markup, control characters, or public rights claims (checks.regression: true).",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "exclusionVi and cautionVi explicitly disclose the SUP-SOLO convention (14 majors + 12 core supporting stars vs stricter NO_OTHER_STAR reading for stars like Thiên Mã), SUP-ZONE host-only exclusion vs UNRESOLVED opposite (Huynh Đệ) vs open wider tam phương tứ chính reading on trines (Phụ Mẫu, Tử Tức), Bác Sĩ Song Hao vs Tuế Phá / Phá Quân hóa khí hao, and 5-table Tứ Hóa agreement for Hóa Kỵ.",
+          "locator": "publicContent.exclusionVi; publicContent.cautionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the classical master-servant reading in historical textual context without deterministic character judgments or medical, mortality, or fertility predictions.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi and sourceDisclosureVi accurately cite Tử Vi Đẩu Số Toàn Thư juan 2 Nô Bộc (Hữu Bật clause) and disclose the uncollated transcription; revision 1 properly pins Round-1 rejection motivatedBy and keeps sourceAuthentication and rights UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; editorialDefinition.revision; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Approved in Round 2 (revision 1): P2:huu_bat:no_boc:1 completely restores the unsoftened three-part classical tail of J2:730 ('phản chủ, trộm cắp tiền của rồi bỏ trốn'), accurately states SUP-SOLO, SUP-ZONE, Song Hao, and L-10 Hóa Kỵ conditions and disclosures for Nô Bộc, and satisfies all 7 b3-ai-editorial-rubric/1 dimensions.",
+  "provenanceEvidence": "Independent Round-2 editorial review in Antigravity session Conversation ID 48c7fdbc-a4f9-464f-90f3-ec1751848f5b under profile carbon-high-editorial (model gemini-4-carbon-high) on pr4-r2 bundle v3u-UDI6aHV1X2JhdDpub19ib2M6MQ.json (reviewedDigest 8ad0b46132db13cbc987856efcac9758264d5ae0fb2661ad520e1866ccb64854, superseding baseDigest 1fa45839b4b2ac95fc4d97372e2042ef32e0f763a95cbf1487932c2031871a59), cross-checked against derived-juan2.txt lines 712-736 (clause line 730), MDC-SUPCTX/1, MDC-P2SETS/1#P2-HAO, MDC-SUP-COSTAR/1, MDC-D3/1#L-10, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

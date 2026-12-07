@@ -22,7 +22,12 @@ import {
     V3_DOMAIN_AUTHORITY_BASE,
     V3_DOMAIN_AUTHORITY_V2_BASE,
     defaultV3Release,
+    loadPublishedDomainAuthority,
 } from '../src/knowledge/v3Release/v3Runtime.js';
+import { createPublishedP2Executor } from '../src/knowledge/v3Release/v3Execution.js';
+import { compileP2Placement, ISOLATED_THAT_SAT_09A_UNIT_DIGEST } from '../src/knowledge/semantics/interpretationV3/p2Encoding.js';
+import { loadWave2Sources } from '../src/knowledge/semantics/interpretationV3/wave2Sources.js';
+import { loadThatSat19IsolatedSuccessor } from '../src/knowledge/semantics/interpretationV3/wave2ThatSat19IsolatedSuccessor.js';
 import { prepareUnifiedChartV2 } from '../private/unifiedEvidenceV2/index.js';
 import { evaluateTemporalPilotOnChart } from '../private/integrationHub/temporalPilot.js';
 import { evaluateFourLayerNormalizedChart } from '../private/integrationHub/wholeChartPipeline.js';
@@ -43,7 +48,7 @@ const EXPECTED_NORMALIZE_CHART_SHA256 = '403af468b1f152f1b5689e4955852788b26895c
 const HISTORICAL_WAVE16_V3_RELEASE_LF_SHA256 = 'ffb83a08f4e4ca2b9db0a52c1266c396d0444137a5ce2ac8276f2763b3485421';
 const HISTORICAL_PR968_MAIN_SHA = '08e1a05ee135646a977c67fa5675e7d0e131824f';
 const EXPECTED_V3_RELEASE_LF_SHA256 = 'd5488e8815143350df1ba66727da3d55f0dc73bade3a3c66d16d1b8d23fd685e';
-const LIVE_V3_RELEASE_LF_SHA256 = '21369ec67c89956f07546102e93d712e2755e2a196b28d66b132f6ffdec0f297';
+const LIVE_V3_RELEASE_LF_SHA256 = 'f0df20b8671c78bc8059ac675871a0aceec4abf55f7c48a7e729a577ff921562';
 const BASELINE_WAVE15_MAIN_SHA = '3455a3672e571b9e18ffac226bb292e1a1b15724';
 
 const lf = (s) => String(s).replaceAll('\r\n', '\n');
@@ -100,10 +105,10 @@ test('1: verify-anti1-calendar-patch.mjs reports ALREADY_APPLIED cleanly while p
     assert.equal(v3Raw.includes('\r'), false, 'Live v3-release.v1.json must remain LF-only');
     assert.equal(sha256Lf(v3Raw), LIVE_V3_RELEASE_LF_SHA256);
     const liveV3 = JSON.parse(v3Raw);
-    assert.equal(liveV3.candidates.length, 281);
-    assert.equal(liveV3.candidates.filter((c) => c.publication === 'released').length, 270);
+    assert.equal(liveV3.candidates.length, 323);
+    assert.equal(liveV3.candidates.filter((c) => c.publication === 'released').length, 312);
     assert.equal(liveV3.candidates.filter((c) => c.publication !== 'released').length, 11);
-    assert.equal(defaultV3Release.releasedCount(), 270);
+    assert.equal(defaultV3Release.releasedCount(), 312);
 });
 
 test('2: castLocalChart propagates normalizedChart.calendar certainty across 2117-02-01, 1967-07-07, 1990 leap months, late-Ti, and COMPUTED charts while keeping chartDigest bit-identical', () => {
@@ -327,4 +332,49 @@ test('5: CURRENT_STATUS.md and MASTER_ROADMAP.md reconcile to 3455a367 with verb
         baseRoadmap.slice(baseRoadmap.indexOf(roadmapMarker)),
         'Historical blocks from Wave 5 onward in MASTER_ROADMAP.md must stay byte-for-byte identical',
     );
+});
+
+test('6: isolated M3:menh:that_sat:09a stamps ISOLATED_THAT_SAT_09A_UNIT_DIGEST and activates m3UnitViewFromRaw across all 12 PR #931 matrix charts', () => {
+    const bundle = loadThatSat19IsolatedSuccessor(REPO_ROOT);
+
+    // F2: isolated 09a provenance.unitDigest equals ISOLATED_THAT_SAT_09A_UNIT_DIGEST; frozen default stays frozenUnit09aDigest
+    const isoSources = loadWave2Sources(REPO_ROOT, { isolatedThatSat19: true });
+    const isoCtx = isoSources.contexts.find((c) => c.family === 'wave2b');
+    const isoRaw09a = isoCtx.packet.units.find((u) => u.unitId === 'M3:menh:that_sat:09a');
+    const isoCompiled09a = compileP2Placement({ ...isoCtx.context, raw: isoRaw09a });
+    assert.equal(isoCompiled09a.valid, true);
+    assert.equal(isoCompiled09a.unit.provenance.unitDigest, ISOLATED_THAT_SAT_09A_UNIT_DIGEST);
+
+    const frozenSources = loadWave2Sources(REPO_ROOT);
+    const frozenCtx = frozenSources.contexts.find((c) => c.family === 'wave2b');
+    const frozenRaw09a = frozenCtx.packet.units.find((u) => u.unitId === 'M3:menh:that_sat:09a');
+    const frozenCompiled09a = compileP2Placement({ ...frozenCtx.context, raw: frozenRaw09a });
+    assert.equal(frozenCompiled09a.valid, true);
+    assert.equal(frozenCompiled09a.unit.provenance.unitDigest, bundle.digests.frozenUnit09aDigest);
+    assert.notEqual(frozenCompiled09a.unit.provenance.unitDigest, ISOLATED_THAT_SAT_09A_UNIT_DIGEST);
+
+    // F1: domainContractBatch evaluates isolated 09a via m3UnitViewFromRaw (8 SCH.TU_HOA nodes), matching all 12 PR #931 matrix rows with 0 Case A/B false positives
+    const capability = loadPublishedDomainAuthority(REPO_ROOT);
+    assert.ok(capability);
+    const execute = createPublishedP2Executor(REPO_ROOT, { capability });
+    const pr931Matrix = bundle.disposition.empiricalEngineCastSimulationProof.matrix;
+    assert.equal(pr931Matrix.length, 12);
+
+    for (const row of pr931Matrix) {
+        const cast = normalizedChartCastOf({ ...row.cast, name: '' });
+        assert.equal(cast.chart.ok, true, row.id);
+        const actual = execute(cast.chart, 'M3:menh:that_sat:19', 'COMPUTED', {
+            underDecision: true,
+            calculationIdentity: cast.calculationIdentity,
+        });
+        const expected19 = row.simulatedPathAConjunctiveZone.thatSat19;
+        assert.equal(actual.result, expected19, `${row.id} (${row.bucket}) executor parity`);
+
+        const identified = defaultV3Release.interpretIdentified(row.cast, { starId: 'that_sat', palaceId: 'menh' });
+        const served19 = identified.served.some((s) => s.unitId === 'M3:menh:that_sat:19');
+        assert.equal(served19, expected19 === 'APPLIES_UNDER_CONVENTION', `${row.id} (${row.bucket}) runtime serving parity`);
+        if (row.bucket.startsWith('CASE_A') || row.bucket.startsWith('CASE_B')) {
+            assert.equal(served19, false, `${row.id}: Case A/B must never false-positive serve M3:menh:that_sat:19`);
+        }
+    }
 });

@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6a2luaF9kdW9uZzpwaHVjX2R1Yzo0",
+  "reviewedDigest": "b7ac31a3844f46827f2221905cf6716cf9f89fbf99cfc94fe2c6340fd805089d",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T19:20:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs[0] and sourceExplanationVi faithfully render the fourth limb of J2:811 獨守身心不安 (“khi đứng độc thủ tại cung Phúc Đức thì thân tâm kém phần an tĩnh”) without invention or omission.",
+          "locator": "publicContent.paragraphs; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Resolves the Round-1 conditional_applicability finding: conditionVi and exclusionVi enumerate all 12 SUP-SOLO comparison supporting stars (Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), note that Lộc Tồn and Đà La structurally never co-occupy with Kình Dương so the 10 remaining stars trigger UNRESOLVED when major stars are absent, clarify that stars outside 14+12 (such as Thiên Mã, Đại Hao, Tiểu Hao, or Tứ Hóa) still allow MATCH (co-activating alongside sibling :3 when Thiên Mã is present and alongside :1/:2), and include the Dần/Tị/Thân/Hợi unreachable-branch note.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable polarity (unfavourable / UNFAVOURABLE) of 獨守身心不安 is preserved at full classical strength without softening or numeric netting (OD-INTERP-02).",
+          "locator": "publicContent.polarity; publicContent.paragraphs; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose is natural, properly toned, replaces Round-1 pipeline phrasing (“trong danh mục đối chiếu đơn thủ”) with plain enumeration, and contains zero Han characters, raw internal IDs, markup, control characters, or public rights wording.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Resolves the Round-1 disputes_and_gaps finding: cautionVi explicitly discloses the adopted MDC-SUPCTX/1#SUP-SOLO convention (absence of 14 major stars + UNRESOLVED guard on the 12 named supporting stars) alongside the open stricter NO_OTHER_STAR solo reading.",
+          "locator": "publicContent.cautionVi; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as classical reference rather than a deterministic conclusion; zero medical, psychological, mortality, or fertility predictions appear.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi, sourceDisclosureVi, and SHA-256 citation pins verify against J2:811, J2:789-816, SUPCTX.adoption.v2.json, and explicit-units.json, with zero public rights claims and UNRESOLVED sourceAuthentication and rights.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; definition.lineage.sourceRefs"
+        }
+      ]
+    }
+  },
+  "summary": "Approved in Round-2 independent editorial review. P2:kinh_duong:phuc_duc:4 (digest b7ac31a3844f, REVISIONS-43 r1) resolves every Round-1 finding: names all 12 SUP-SOLO comparison supporting stars with Lộc Tồn/Đà La structural non-colocation noted, discloses the adopted SUP-SOLO convention and open stricter NO_OTHER_STAR alternative (including Thiên Mã parallel co-activation with sibling :3 alongside :1/:2), adds the Dần/Tị/Thân/Hợi unreachable-branch note, and uses clean idiomatic Vietnamese.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer Round-2 read-only editorial review (Conversation ID 526f4840-7322-42d5-b508-20ac02a2acb3, profile carbon-high-editorial, model gemini-4-carbon-high) of bundle pr4-r2/v3u-UDI6a2luaF9kdW9uZzpwaHVjX2R1Yzo0.json at reviewedDigest b7ac31a3844f46827f2221905cf6716cf9f89fbf99cfc94fe2c6340fd805089d against derived-juan2.txt (J2:789-816, J2:811), MDC-SUPCTX/1, supCtx.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

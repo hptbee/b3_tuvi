@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dmFuX2todWM6cXVhbl9sb2M6Mg",
+  "reviewedDigest": "82873811418f293574159c00bef0062dc8a20851be198f8995b16e26721ed059",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T19:20:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Resolves the Round-1 source_fidelity defect: paragraphs[0] renders J2:756 加羊陀火鈴空劫平常 faithfully (“nếu gia thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì đường quan lộc trở nên bình thường”) without attributing “ngay tại bản cung” to Toàn Thư.",
+          "locator": "publicContent.paragraphs"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi, exclusionVi, and relationNoticeVi match definition.condition (star_present(quan_loc, van_khuc) AND supctx_zone_tail(quan_loc, verb: \"gia\", mode: \"adverse_only\", 6 malefics)) across all 12 branches and co-star combinations, naming Phu Thê as đối cung (UNRESOLVED) and Mệnh, Tài Bạch as hai cung tam hợp (non-activating).",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Mixed/moderated polarity (mixed / MIXED) of 平常 (“trở nên bình thường”) is preserved accurately without exaggeration or euphemism.",
+          "locator": "publicContent.polarity; publicContent.paragraphs; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose is natural, properly toned, replaces the Round-1 “được ghi nhận minh bạch” placeholder with substantive explanation, and contains zero Han characters, raw internal IDs, markup, control characters, or public rights wording.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Resolves the Round-1 disputes_and_gaps defect: cautionVi and exclusionVi explicitly disclose the MDC-SUPCTX/1#SUP-ZONE convention for bare “gia” (Quan Lộc host match, Phu Thê opposite UNRESOLVED, Mệnh/Tài Bạch trine non-activation vs open tam phương tứ chính) and the entry-level scope convention across all 12 branches and co-star combinations vs narrower attachment to 會紫府左右近君頻而執政 or 文曲廟旺.",
+          "locator": "publicContent.cautionVi; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as classical career commentary rather than an immutable fate prediction; zero medical, mortality, or fertility claims appear.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi, sourceDisclosureVi, and SHA-256 citation pins verify against J2:756, J2:737-764, SUPCTX.adoption.v2.json, and explicit-units.json, with zero public rights claims and UNRESOLVED sourceAuthentication and rights.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; definition.lineage.sourceRefs"
+        }
+      ]
+    }
+  },
+  "summary": "Approved in Round-2 independent editorial review. P2:van_khuc:quan_loc:2 (digest 82873811418f, REVISIONS-43 r1) resolves every Round-1 finding: keeps “ngay tại bản cung” out of the source-attributed clause in paragraphs[0], and replaces the meta-placeholder with explicit SUP-ZONE (Phu Thê đối cung UNRESOLVED, Mệnh/Tài Bạch tam hợp non-activation vs wider tam phương tứ chính) and entry-level 12-branch/co-star scope disclosures.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer Round-2 read-only editorial review (Conversation ID 526f4840-7322-42d5-b508-20ac02a2acb3, profile carbon-high-editorial, model gemini-4-carbon-high) of bundle pr4-r2/v3u-UDI6dmFuX2todWM6cXVhbl9sb2M6Mg.json at reviewedDigest 82873811418f293574159c00bef0062dc8a20851be198f8995b16e26721ed059 against derived-juan2.txt (J2:737-764, J2:756), MDC-SUPCTX/1, supCtx.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

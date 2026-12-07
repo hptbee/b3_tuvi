@@ -18,9 +18,12 @@
 //     use evaluateV3BatchUnderDomainContractsForSimulation;
 //   * Rule E (resolveRuleE, relations, absence guards) is the unchanged batch machinery and sees the adjusted intrinsic results.
 import { evaluateV3Batch, evaluateV3Applicability, inspectPreparedP2Unit, inspectV3Chart, __registerDomainContractChannel } from './applicability.js';
+import { preparedP2Data } from './p2Preparation.js';
+import { reviewedDigest } from './reviewedPacket.js';
+import { ISOLATED_THAT_SAT_09A_UNIT_DIGEST } from './p2Encoding.js';
 import { inspectAuthority, activeDecisions, authorityMode, simulationExtras, COMBINED_AUTHORITY_MODE } from '../domainContracts/authority.js';
 import { DK, AUTHORITY_MODES, D3_PROFILE_ORDER, DECISION_SPEC, DECISION_INFO, P2BR_DN_PALACES } from '../domainContracts/contracts.js';
-import { loadM3Units } from '../domainContracts/m3Units.js';
+import { loadM3Units, m3UnitViewFromRaw } from '../domainContracts/m3Units.js';
 import { unitBlockerCoverage } from '../domainContracts/blockerGroups.js';
 import { evaluateConventionPolicy, negativeConventionPolicy, exclusionConventionPolicy, nodeAt, notComputableFlags, activeRegistryIds, classifyUnitConventions, resultClass } from '../domainContracts/d8Conventions.js';
 import { createD1Hook, createProfileNotBoundHook, evaluateSeatLabel, d1Disputes, D1_CONTRACT, P2BR_CONTRACT, p2BrightnessDisputes, isJ2BoundUnit } from '../domainContracts/d1Brightness.js';
@@ -835,7 +838,11 @@ function evaluateUnderCapability(handles, chartHandle, capability, options) {
     };
     return channel.evaluateBatchWithIntrinsic(handles, chartHandle, (handle) => {
         const info = inspectPreparedP2Unit(handle);
-        const view = info ? m3.units.get(info.unit.unitId) : null;
+        const rawSourceArchive = info?.unit?.unitId === 'M3:menh:that_sat:09a' ? preparedP2Data(handle)?.sourceArchive : null;
+        const isIsolated09a = Boolean(rawSourceArchive)
+            && info?.unit?.provenance?.unitDigest === ISOLATED_THAT_SAT_09A_UNIT_DIGEST
+            && reviewedDigest(rawSourceArchive) === ISOLATED_THAT_SAT_09A_UNIT_DIGEST;
+        const view = info ? (isIsolated09a ? m3UnitViewFromRaw(rawSourceArchive, 'W2B') : m3.units.get(info.unit.unitId)) : null;
         if (info?.pendingDecisions?.length) return p2Intrinsic(handle, info, ctx); // palace-family unit waiting on decision keys (checked first)
         if (!view) return evaluateV3Applicability(handle, chartHandle); // legacy P2 / Ref001 / P3 / P4 / READY palace units: untouched
         return m3Intrinsic(handle, view, info, ctx);

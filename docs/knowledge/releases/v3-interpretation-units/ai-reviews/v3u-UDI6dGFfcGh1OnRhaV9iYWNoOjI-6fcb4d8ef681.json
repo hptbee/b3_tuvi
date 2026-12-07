@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGFfcGh1OnRhaV9iYWNoOjI",
+  "reviewedDigest": "6fcb4d8ef681e51ce49df586271cf887d40d8788fff09ac88ffd582e09687dee",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-06T19:20:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Resolves the Round-1 source_fidelity defect: paragraphs[0..1] faithfully render J2:655 會諸吉星得貴人財 with literal meeting verb “hội các cát tinh thì được tiền của nhờ quý nhân” alongside 諸宮富足 and the adverse third limb 加羊陀火鈴空劫耗忌，主成敗而不聚, keeping project conventions separated from attributed source text.",
+          "locator": "publicContent.paragraphs"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Resolves the Round-1 conditional_applicability defect: conditionVi and exclusionVi state complete NO_MATCH conditions (missing Hữu Bật at Sửu/Mùi or absence of the 5 remaining core auspicious stars across tam phương tứ chính and absence of the 5 wider-arm stars at Tài Bạch, noting Lộc Tồn never sits at Sửu/Mùi and wider-arm stars outside Tài Bạch do not cause UNRESOLVED), host malefic/Hao/Kỵ exclusion, Mệnh/Quan Lộc/Phúc Đức UNRESOLVED on the 5 core auspicious stars for verb: \"hoi\", Phúc Đức opposite 6-malefic UNRESOLVED vs host-only Hóa Kỵ, and Mệnh/Quan Lộc trine malefic non-exclusion plus wider tam phương tứ chính adverse disclosure.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity (favourable / FAVOURABLE) of 得貴人財 and the unsoftened adverse meaning of the excluded third limb 主成敗而不聚 (“thành bại thất thường mà tiền của không tụ”) are both preserved.",
+          "locator": "publicContent.polarity; publicContent.paragraphs; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose is natural, idiomatic, properly toned, and free of Han characters, raw internal IDs, calques, markup, control characters, or public rights wording.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Resolves the Round-1 disputes_and_gaps defect: cautionVi and sourceExplanationVi disclose MDC-SUPGRP/1#SUP-GRP co-occupancy (vs broader per-star reading), MDC-SUPCTX/1#SUP-ZONE host-agreement for “hội” (with Mệnh/Quan Lộc/Phúc Đức held UNRESOLVED) and host-exclusion for “gia” (with Phúc Đức 6-malefic UNRESOLVED and Mệnh/Quan Lộc trines unevaluated), MDC-SUPSET/1#SUP-JI (self-excluding Tả–Hữu, wider-arm UNRESOLVED, and Tứ Hóa non-evaluation), host-only Hóa Kỵ, Song Hao school views, and co-display with :1 and Hữu Bật at Tài Bạch.",
+          "locator": "publicContent.cautionVi; publicContent.sourceExplanationVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as classical financial commentary rather than a guaranteed prediction; zero deterministic medical, mortality, or fertility claims appear.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Resolves the Round-1 MDC-SUPGRP/1 Rule 2 defect: both relationNoticeVi and sourceDisclosureVi explicitly state that this pair reading applies only when both Tả Phù and Hữu Bật co-occupy the same function palace (Tài Bạch), all citation SHA-256 pins verify, zero public rights claims appear, and sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.relationNoticeVi; publicContent.sourceDisclosureVi; definition.lineage.sourceRefs"
+        }
+      ]
+    }
+  },
+  "summary": "Approved in Round-2 independent editorial review. P2:ta_phu:tai_bach:2 (digest 6fcb4d8ef681, REVISIONS-43 r1) resolves every Round-1 finding: preserves literal “hội các cát tinh” and states the adverse third limb in paragraphs, specifies exact NO_MATCH, verb:\"hoi\" trine/opposite UNRESOLVED, Mệnh/Quan Lộc malefic trine non-exclusion + wider tam phương tứ chính, and host-only Hóa Kỵ boundaries, discloses SUP-GRP/SUP-ZONE/SUP-JI/Tứ Hóa conventions, and satisfies MDC-SUPGRP/1 Rule 2 in sourceDisclosureVi.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer Round-2 read-only editorial review (Conversation ID 526f4840-7322-42d5-b508-20ac02a2acb3, profile carbon-high-editorial, model gemini-4-carbon-high) of bundle pr4-r2/v3u-UDI6dGFfcGh1OnRhaV9iYWNoOjI.json at reviewedDigest 6fcb4d8ef681e51ce49df586271cf887d40d8788fff09ac88ffd582e09687dee against derived-juan2.txt (J2:633-662, J2:655), SUPPORTING_DECISION_CONTRACT_SUPGRP.md, MDC-SUPCTX/1, MDC-SUPSET/1, MDC-P2SETS/1, MDC-D3/1, supSet.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

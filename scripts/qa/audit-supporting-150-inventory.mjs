@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { PALACE_FUNCTION_ORDER } from '../../backend/src/engine/palaceCatalog.js';
 import { canonicalJson } from '../../backend/src/knowledge/stars/starContent.js';
-import { unitIdOf } from '../../backend/src/knowledge/v3Release/v3Content.js';
+import { SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS, unitIdOf } from '../../backend/src/knowledge/v3Release/v3Content.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const prep = 'docs/engineering/release-preparation';
@@ -119,14 +119,18 @@ export function auditSupporting150Inventory({ read = file => readFileSync(path.j
             'Q_IDENTITY_MISMATCH', row.unitId);
         check(row.publication === 'WITHHELD' && !row.registeredInV3Release && !row.interpretationAllowed,
             'Q_NOT_INERT', row.unitId);
-        check(!released.has(row.cell) && !prepared.has(row.cell), 'Q_NOT_NET_NEW', row.unitId);
+        check(!prepared.has(row.cell), 'Q_NOT_NET_NEW', row.unitId);
     }
     const partition = openPinned(`${campaign}/ownership-and-948-cell-partition.v1.json`);
     check(equalSet(matrix, checkUnique(partition.cells, row => row.cell, 'DUPLICATE_PARTITION_CELL')), 'PARTITION_MATRIX_MISMATCH', 'partition');
     const wave8AllCells = union(wave8.units.filter(u => u.unitId !== excludedId).map(u => u.cell));
     const partitionBaselineReleased = union(partition.cells.filter(r => r.owner === 'anti1' && r.pipelineStage === 'RELEASED').map(r => r.cell));
+    for (const row of qRows) {
+        check(!partitionBaselineReleased.has(row.cell) && !wave8AllCells.has(row.cell), 'Q_NOT_NET_NEW', row.unitId);
+    }
     check([...partitionBaselineReleased].every(c => released.has(c)), 'RELEASED_CELL_REGRESSION', 'partition');
-    check([...released].every(c => partitionBaselineReleased.has(c) || wave8AllCells.has(c)), 'UNEXPECTED_RELEASED_CELL', 'partition');
+    const explicitS004Cells = union(SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS.map(id => id.split(':').slice(1, 3).join(':')));
+    check([...released].every(c => partitionBaselineReleased.has(c) || wave8AllCells.has(c) || qCells.has(c) || explicitS004Cells.has(c)), 'UNEXPECTED_RELEASED_CELL', 'partition');
     const baselinePreparedCells = union([...wave8AllCells].filter(c => !partitionBaselineReleased.has(c)));
     for (const row of partition.cells) {
         check(row.cell === `${row.starId}:${row.palaceId}`, 'PARTITION_CELL_IDENTITY_MISMATCH', row.cell);

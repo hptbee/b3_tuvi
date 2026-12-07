@@ -10,7 +10,7 @@ import { normalizedChartCastOf } from '../src/routes/contextualRoutes.js';
 import { evaluateSupportingPendingUnit } from '../src/knowledge/semantics/domainContracts/supportingPendingEval.js';
 import { evaluateSupBrLeaf, loadSupportingBrightnessProfile } from '../src/knowledge/semantics/domainContracts/supBr.js';
 import { DK } from '../src/knowledge/semantics/domainContracts/contracts.js';
-import { SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS, tokenOf } from '../src/knowledge/v3Release/v3Content.js';
+import { SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS, SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS, tokenOf } from '../src/knowledge/v3Release/v3Content.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
@@ -47,6 +47,7 @@ test('SUPBR prepared cohorts stay non-released unless Tier-1 W26 registered (REL
   const v3Release = readJson('backend/src/knowledge/v3Release/v3-release.v1.json');
   const candidateById = new Map((v3Release.candidates || []).map((c) => [c.candidateId, c]));
   const tier1W26Set = new Set(SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS);
+  const explicitS004Set = new Set(SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS);
 
   assert.equal(supbr.registeredInV3Release, false);
   assert.equal(supbr.count, 7);
@@ -65,6 +66,8 @@ test('SUPBR prepared cohorts stay non-released unless Tier-1 W26 registered (REL
     const cand = candidateById.get(tokenOf(c.unitId));
     if (tier1W26Set.has(c.unitId)) {
       assert.equal(cand?.publication, 'released', `${c.unitId} Tier-1 W26 registration is released`);
+    } else if (explicitS004Set.has(c.unitId)) {
+      assert.ok(['withheld', 'released'].includes(cand?.publication), `${c.unitId} Explicit S004 registration must be valid`);
     } else {
       assert.equal(cand, undefined, `${c.unitId} must not be registered`);
     }

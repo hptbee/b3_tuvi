@@ -251,8 +251,8 @@ test('Live HTTP /api/supporting-stars serves 79/79 RELEASED general supporting s
 
 test('Live HTTP /api/released-interpretations/v3 & /chart serve RELEASED contextual supporting units (incl. Tier-1 W26 + W25-D-01/D-02) with attribution and zero loc_ton:1 leak', async (t) => {
   const baseUrl = await startLiveServer(t);
-  assert.equal(defaultV3Release.releasedCount(), 270);
-  assert.equal(v3Artifact.candidates.filter((c) => c.publication === 'released').length, 270);
+  assert.equal(defaultV3Release.releasedCount(), 312);
+  assert.equal(v3Artifact.candidates.filter((c) => c.publication === 'released').length, 312);
 
   for (const fx of RELEASED_MATCH_FIXTURES) {
     const [starId, palaceId] = fx.cell.split(':');

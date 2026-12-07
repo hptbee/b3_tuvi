@@ -39,6 +39,22 @@ const treeOf = (a) => {
     return Object.keys(tree).length ? tree : null;
 };
 
+export function m3UnitViewFromRaw(raw, packetTag = 'W2B') {
+    const conventionEntries = (raw.conventions ?? []).map((c) => ({ id: c.id, side: c.side, path: c.path }));
+    const treeIds = new Set([...conventionEntries.map((c) => c.id), ...(raw.nodes ?? []).flatMap((n) => [...(n.conventions ?? []), ...(n.withinConventions ?? [])])]);
+    const usedIds = new Set([...conventionEntries.map((c) => c.id), ...(raw.nodes ?? []).flatMap((n) => n.conventions ?? [])]);
+    return deepFreeze({
+        unitId: raw.unitId, packet: packetTag, encodeStatus: raw.encodeStatus, blockers: [...(raw.blockers ?? [])],
+        notComputable: [...(raw.notComputable ?? [])], conventions: conventionEntries, treeIds: [...treeIds].sort(), usedIds: [...usedIds].sort(),
+        alternatives: (raw.alternatives ?? []).map((a) => ({ convention: a.convention, alternative: a.alternative, side: a.side ?? null, path: a.path ?? null, dropsRelations: a.dropsRelations === true, tree: treeOf(a) })),
+        // GAP units record RU.READING_OPEN readings in readingAlternatives[] (not executed by the engine plan): D8-AM3 inputs.
+        readingAlternatives: (raw.readingAlternatives ?? []).map((a) => { const [convention, alternative] = String(a.reading ?? '').split('/'); return { convention, alternative: alternative ?? null, side: a.side ?? null, path: a.path ?? null, dropsRelations: a.dropsRelations === true, tree: treeOf(a) }; }),
+        clause: typeof raw.clause === 'string' ? raw.clause : '',
+        seatLabel: typeof raw.seatLabel === 'string' ? raw.seatLabel : null, starId: raw.starId, locatorSource: raw.locator?.source ?? null,
+        timing: raw.timing ?? null, condition: raw.condition ?? null, exclusion: raw.exclusion ?? null,
+    });
+}
+
 const cache = new Map();
 /**
  * { units: Map<unitId, view>, registry: { ok, sha256, conventions: Map<id, {id, origin, alternatives:[ids]}> } }.
@@ -56,19 +72,7 @@ export function loadM3Units(root = repositoryRoot()) {
         if (sha(text) !== pinned) fail('M3_PACKET_HASH_MISMATCH');
         for (const raw of JSON.parse(text).units) {
             if (units.has(raw.unitId)) fail('M3_UNIT_SET_MISMATCH');
-            const conventionEntries = (raw.conventions ?? []).map((c) => ({ id: c.id, side: c.side, path: c.path }));
-            const treeIds = new Set([...conventionEntries.map((c) => c.id), ...(raw.nodes ?? []).flatMap((n) => [...(n.conventions ?? []), ...(n.withinConventions ?? [])])]);
-            const usedIds = new Set([...conventionEntries.map((c) => c.id), ...(raw.nodes ?? []).flatMap((n) => n.conventions ?? [])]);
-            units.set(raw.unitId, deepFreeze({
-                unitId: raw.unitId, packet: packet.tag, encodeStatus: raw.encodeStatus, blockers: [...(raw.blockers ?? [])],
-                notComputable: [...(raw.notComputable ?? [])], conventions: conventionEntries, treeIds: [...treeIds].sort(), usedIds: [...usedIds].sort(),
-                alternatives: (raw.alternatives ?? []).map((a) => ({ convention: a.convention, alternative: a.alternative, side: a.side ?? null, path: a.path ?? null, dropsRelations: a.dropsRelations === true, tree: treeOf(a) })),
-                // GAP units record RU.READING_OPEN readings in readingAlternatives[] (not executed by the engine plan): D8-AM3 inputs.
-                readingAlternatives: (raw.readingAlternatives ?? []).map((a) => { const [convention, alternative] = String(a.reading ?? '').split('/'); return { convention, alternative: alternative ?? null, side: a.side ?? null, path: a.path ?? null, dropsRelations: a.dropsRelations === true, tree: treeOf(a) }; }),
-                clause: typeof raw.clause === 'string' ? raw.clause : '',
-                seatLabel: typeof raw.seatLabel === 'string' ? raw.seatLabel : null, starId: raw.starId, locatorSource: raw.locator?.source ?? null,
-                timing: raw.timing ?? null, condition: raw.condition ?? null, exclusion: raw.exclusion ?? null,
-            }));
+            units.set(raw.unitId, m3UnitViewFromRaw(raw, packet.tag));
         }
     }
     if (units.size !== M3_UNIT_COUNT) fail('M3_UNIT_SET_MISMATCH');
