@@ -364,13 +364,13 @@ test('3a: release artifacts, AI reviewer registry, and domain adoption pins rema
     const v3Released = v3Artifact.candidates.filter((c) => c.publication === 'released');
     const v3Withheld = v3Artifact.candidates.filter((c) => c.publication === 'withheld');
     assert.equal(v3Artifact.candidates.length, 1163);
-    assert.equal(v3Released.length, 1152);
-    assert.equal(v3Withheld.length, 11);
+    assert.equal(v3Released.length, 1153);
+    assert.equal(v3Withheld.length, 10);
     assert.equal(V3_DOMAIN_AUTHORITY_BASE, '57eee2073cd44fc8c19cfb8aad15f92f2804af3f');
     assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, 'fd6c5e1ad851531c5b3273fdcfc70be535bb4759');
-    // Full non-shallow repo authorizes all 270 released records; shallow/Git-less repo fails closed to the 119 undeclared records.
+    // Full non-shallow repo authorizes all 1153 released records; shallow/Git-less repo fails closed to the 118 undeclared records.
     const activeIds = defaultV3Release.activeDecisionIds();
-    assert.equal(defaultV3Release.releasedCount(), activeIds === null ? 118 : 1152);
+    assert.equal(defaultV3Release.releasedCount(), activeIds === null ? 118 : 1153);
 
     const starArtifact = JSON.parse(readFileSync(join(BACKEND_DIR, 'src/knowledge/stars/star-release.v2.json'), 'utf8'));
     assert.equal(starArtifact.stars.length, 14);
@@ -429,8 +429,10 @@ test('3a: release artifacts, AI reviewer registry, and domain adoption pins rema
         );
     } else if (pinsV2.length === 8) {
         assert.equal(pinsV2.length, 8);
-    } else {
+    } else if (pinsV2.length === 16) {
         assert.equal(pinsV2.length, 16);
+    } else {
+        assert.equal(pinsV2.length, 24);
     }
 });
 

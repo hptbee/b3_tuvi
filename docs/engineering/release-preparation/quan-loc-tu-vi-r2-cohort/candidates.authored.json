@@ -1,0 +1,355 @@
+{
+  "schema": "b3.v3-wave-editorial-candidates/2",
+  "cohortId": "quan-loc-tu-vi-r2-cohort",
+  "about": "Editorial preparation for the Quan Lộc r2 same-ID source successor of P2:tu_vi:quan_loc:1 (J2:738 天府同權貴名利兩全 at Dần/Thân), citing AUTHORITY_V2 MDC-P2SETS/1 (P2-HAO, P2-KIAN, P2-KONG), reciprocal J2:745, CO-1 J2:755-763, and CSI-D-053 / HAO-B / KONG-B disclosures. Engineering preparation; no editorial approval or release decision.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-argon",
+    "role": "editorial-preparation",
+    "registeredEditorialReview": false
+  },
+  "unitsRef": {
+    "path": "docs/engineering/release-preparation/quan-loc-tu-vi-r2-units/quan-loc-tu-vi-units-r2.json",
+    "sha256": "8c8293490671bd4c97f7c54141dbb0195c59bd6a9bde2969ed574b28715079a2"
+  },
+  "sources": [
+    {
+      "id": "J2-738",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 738,
+      "endLine": 738,
+      "sha256": "aa2a1aea9715e635a14860697fb14f68bcec1ff4db330680bce564f309a231f2",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "紫微廟旺遇左右昌曲魁鉞，軒勝位至封候伯，加羊陀火鈴平常，天府同權貴名利兩全，天相加內外權貴清正，破軍同鬧中安身。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-745",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 745,
+      "endLine": 745,
+      "sha256": "1d2c54e92ab7dfa18cc191f41e8c33886f30598fa7dbaba97fa9df8896735965",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "天府入廟文武皆吉，無羊陀火鈴空耗全美，紫微同文武聲名，廉貞武曲同權貴，見空劫平常。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-754",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 754,
+      "endLine": 754,
+      "sha256": "f2a17eb08f47e0a5709a9a80af7c15a6d2a967aca1532307db691a8816ecb3c0",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "破軍廟旺武職軒勝，武曲同加權祿，文昌文曲顯達，加羊陀火鈴平常，紫微同宮名振揚，廉貞同文人不耐久，胥吏最美。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-755",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 755,
+      "endLine": 755,
+      "sha256": "57bbff57a97ac8f0cd898dad3dc11bbc4edb599c8562e24905bfce7cd99d4569",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "文昌入廟太陽同加吉科權祿，文武之材，同天府文曲富貴雙全。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-756",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 756,
+      "endLine": 756,
+      "sha256": "39afac09b62bfafe2a75b8426f1724da52e273d8e57d176374d63bf529867fcf",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "文曲廟旺文武皆宜，陷宮與天機太陰同宮，胥吏權貴，會紫府左右近君頻而執政，加羊陀火鈴空劫平常。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-757",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 757,
+      "endLine": 757,
+      "sha256": "d1b2d3d5d6be432345b94bf16ed445a13a2682541ab118157420ecfb827eee5d",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "左輔入廟文武之材，武職最旺，不利文人，會吉星身中清，文武皆良，見羊陀火鈴空劫進退聲名。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-758",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 758,
+      "endLine": 758,
+      "sha256": "08e3b3fbd543487d82b194505f5d33a49977f0a9de1aaedd2a54b054fbee9040",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "右弼宜居武職，不和文人，與紫府昌曲同，財官雙美，陷宮成敗有貶謫，見美陀火鈴空劫亦有黜降。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-759",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 759,
+      "endLine": 759,
+      "sha256": "9c78b0d67d8e01a06b956f7dd8fa088370aaa9f2edad0d095cd7eb7f323567d6",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "祿存會吉文武皆良，財官雙美，子孫爵秩，諸宮為美。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-760",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 760,
+      "endLine": 760,
+      "sha256": "56099add9d27877bf10ce4896adab31cfcfbee777a7f456332024f32f14f9075",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "擎羊入廟最利武職，同吉星權貴，陷地平常，虛名而已。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-761",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 761,
+      "endLine": 761,
+      "sha256": "0dfa7485c105b524f8845657c9269a5455c52b73f18998c79723ff249188ae24",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "陀羅獨守平常，加吉星亦虛名而已。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-762",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 762,
+      "endLine": 762,
+      "sha256": "e53a876f2d4cd3bcb93cce9bb5a57c7b85e2364a54254b6c6f9ca61ccc962f57",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "火星晚年功名遂心，早年成敗，會紫微貪狼吉，陷地不美。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-763",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 763,
+      "endLine": 763,
+      "sha256": "13e47ababfbd095c1c719fd8a44937d4694ca3b1eb2028d6c567b01186471af8",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "鈴星獨守旺宮吉，陷地不美，加諸吉星權貴。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "P2-PACKET",
+      "path": "docs/engineering/release-preparation/quan-loc-tu-vi-r2-units/quan-loc-tu-vi-units-r2.json",
+      "sha256": "8c8293490671bd4c97f7c54141dbb0195c59bd6a9bde2969ed574b28715079a2",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "quan loc tu vi r2 successor source unit (EX-1, P2-KIAN, P2-HAO, P2-KONG, CO-1)"
+    },
+    {
+      "id": "P1-RELATIONS",
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+      "role": "runtime relations and separate cell-dispute signals",
+      "sha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+      "hashMethod": "FULL_FILE_BYTES"
+    },
+    {
+      "id": "P1-CONVENTIONS",
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+      "role": "source convention registry",
+      "sha256": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+      "hashMethod": "FULL_FILE_BYTES"
+    },
+    {
+      "id": "P2-CONVENTIONS",
+      "path": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+      "role": "frozen P2 alternatives",
+      "sha256": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+      "hashMethod": "FULL_FILE_BYTES"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "role": "editorial qualifications",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES"
+    },
+    {
+      "id": "P6-PRESENTATION",
+      "path": "docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json",
+      "role": "presentation contract",
+      "sha256": "ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7",
+      "hashMethod": "FULL_FILE_BYTES"
+    },
+    {
+      "id": "DECISION-RECORD:P2-SETS",
+      "path": "docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json",
+      "sha256": "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "AI_DELEGATED_DOMAIN_DECISION record for MDC-P2SETS/1 (pinned in AUTHORITY_V2)"
+    }
+  ],
+  "candidates": [
+    {
+      "unitId": "P2:tu_vi:quan_loc:1",
+      "editorialVersion": "quan-loc-tu-vi-r2-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-P2SETS/1#P2-HAO",
+          "MDC-P2SETS/1#P2-KIAN",
+          "MDC-P2SETS/1#P2-KONG"
+        ],
+        "adoptionRecordSha256s": [
+          "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+        ]
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Quan Lộc, mục sao Tử Vi ghi câu “Thiên Phủ đồng, quyền quý danh lợi lưỡng toàn”. Theo nghĩa chữ của câu cổ văn này, khi Tử Vi đồng cung với Thiên Phủ tại cung Quan Lộc thì sách luận chủ về công danh có quyền vị, sang quý, cả danh tiếng lẫn lợi lộc đều trọn vẹn."
+        ],
+        "conditionVi": "Tử Vi và Thiên Phủ phải đồng cung tại cung Quan Lộc (hai sao này chỉ đồng cung ở địa chi Dần hoặc Thân). Đây là điều kiện duy nhất được mã hóa ở vế áp dụng. Việc không gộp điều kiện độ sáng ở câu mở đầu của mục Tử Vi và mục Thiên Phủ vào vế cặp sao này là quy ước của dự án; theo một cách đọc khác, điều kiện độ sáng ở câu mở đầu mỗi mục vẫn có thể chi phối các vế cặp sao đứng sau trong cùng mục.",
+        "exclusionVi": "Các sao dưới đây được xét ngay tại cung Quan Lộc trừ khi có ghi chú riêng. Một là vế sát tinh của hai mục: giữa mục Tử Vi ghi “gia Dương Đà Hỏa Linh bình thường”, còn cuối mục Thiên Phủ ghi “kiến Không Kiếp bình thường” (chữ “kiến” được đọc là sao ở ngay cung Quan Lộc theo quy ước dự án đã thông qua). Khi Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ở ngay cung Quan Lộc, lời luận “bình thường” chi phối và lời luận trên bị loại trừ; theo cách hiểu hẹp hơn, hai vế ấy chỉ gắn với vế đứng ngay trước chúng trong từng mục. Hai là vế vô sát ở giữa mục Thiên Phủ ghi “vô Dương Đà Hỏa Linh Không Hao toàn mỹ”: theo quy ước dự án đã thông qua, chữ “Không” được đọc là Địa Không (trong khi một cách đọc cổ truyền khác hiểu rộng hơn gồm cả Tuần Không, Triệt Lộ hoặc Thiên Không) và chữ “Hao” được đọc là Đại Hao hoặc Tiểu Hao (trong khi một cách đọc khác chỉ tính riêng sao Đại Hao). Vì vế này không nêu lời luận bất lợi riêng và sách không nói rõ có ràng buộc vế cặp sao đứng sau hay không, khi Địa Không, Đại Hao hoặc Tiểu Hao ở cung Quan Lộc mà chưa bị vế sát tinh loại trừ, lời luận giữ trạng thái chưa phân giải thay vì ép áp dụng; hai sao Hao ở cung đối diện hoặc tam hợp không được xét. Ba là sao chỉ ở cung đối diện: khi một trong sáu sát tinh trên chỉ ở cung đối diện mà không ở cung Quan Lộc, lời luận giữ trạng thái chưa phân giải theo quy ước thận trọng của dự án; theo cách hiểu khác chỉ xét sao ở ngay chính cung Quan Lộc mà không tính đối cung, sát tinh chỉ nằm ở cung đối diện sẽ không làm gián đoạn lời luận này. Hai cung tam hợp không được xét trong quy tắc hiện tại và được công bố rõ vì cách hiểu tính tam phương tứ chính sẽ đưa lời luận “bình thường” vào xét. Bốn là nhóm phụ tinh và sát tinh có mục riêng trong cùng phần Quan Lộc (Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh): khi xuất hiện ngay tại cung Quan Lộc mà chưa bị vế sát tinh loại trừ, lời luận giữ trạng thái chưa phân giải để tránh tự ý chọn mục nào ưu tiên; cách hiểu khác trình bày song song các lời luận mà không cộng trừ.",
+        "cautionVi": "Đây là lời luận cát lợi theo sách cổ về khuynh hướng danh vị và lợi lộc khi Tử Vi đồng cung Thiên Phủ tại Quan Lộc, không phải kết luận chắc chắn hay sự bảo đảm cho sự nghiệp thực tế của từng cá nhân. Lời luận này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi hoặc trung tính, trên cùng lá số.",
+        "detailVi": "Câu gốc ghép từ các chữ Thiên Phủ đồng (cùng đồng cung với Thiên Phủ), quyền quý (có quyền thế và sang quý), danh lợi lưỡng toàn (cả danh tiếng lẫn lợi ích đều vẹn toàn). Trong cùng phần Quan Lộc, cả mục Tử Vi lẫn mục Thiên Phủ đều có câu mở đầu riêng gắn với điều kiện độ sáng miếu vượng; các câu mở đầu đó tách biệt và không được gộp kết quả vào lời luận cặp sao này. Theo bảng độ sáng nguồn quyển 2, Thiên Phủ ở Dần nhập miếu và ở Thân đắc địa, không rơi vào đất hãm ở cả hai vị trí đồng cung; cả hai mục Tử Vi và Thiên Phủ đều không có vế bất lợi theo độ sáng cho cặp sao này. Mục Tử Vi còn có vế riêng cho Tử Vi đồng cung Phá Quân tại Sửu hoặc Mùi (có sai khác đối ứng giữa mục Tử Vi và mục Phá Quân); sự khác biệt đó thuộc cặp Tử Vi với Phá Quân và không thay thế hay làm đổi nghĩa lời luận của cặp Tử Vi với Thiên Phủ ở Dần hoặc Thân.",
+        "relationNoticeVi": "Lời luận này thuộc mục sao Tử Vi trong phần Quan Lộc. Trên cùng lá số có Tử Vi và Thiên Phủ đồng cung tại Quan Lộc, mục sao Thiên Phủ cũng có câu đối ứng “Tử Vi đồng, văn võ thanh danh” cùng chiều cát lợi; hai lời luận từ hai mục là độc lập, được trình bày song song và không gộp hay cộng trừ. Ngoài ra, trong cùng mục Tử Vi tại Quan Lộc còn có ghi nhận sai khác đối ứng ở cặp Tử Vi đồng cung Phá Quân (giữa “náo trung an thân” ở mục Tử Vi và “danh chấn dương” ở mục Phá Quân); cặp đó chỉ xảy ra tại Sửu hoặc Mùi, tách biệt hoàn toàn với cặp Tử Vi đồng cung Thiên Phủ tại Dần hoặc Thân.",
+        "attributionVi": "Trích từ Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Quan Lộc, mục sao Tử Vi, đối chiếu cùng mục sao Thiên Phủ, mục sao Phá Quân và các mục phụ tinh trong cùng phần Quan Lộc.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "tu_vi",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [
+          "thien_phu"
+        ],
+        "cohostMode": "ALL_OF"
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "17b9e5099c28c1271797e4da25dd22a1258ba84fd8b6f222c99939194fa258d7",
+          "sourceIds": [
+            "J2-738",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "6c70c809a1482c21f24988e414848a5b055e125f2a926045cdb2b8bb4ec367a1",
+          "sourceIds": [
+            "J2-738",
+            "J2-745",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "229adad4a6217990a17149d96e8fe7defa111c77f9118a8cf7c2364fa5e1d9ac",
+          "sourceIds": [
+            "DECISION-RECORD:P2-SETS",
+            "J2-738",
+            "J2-745",
+            "J2-755",
+            "J2-756",
+            "J2-757",
+            "J2-758",
+            "J2-759",
+            "J2-760",
+            "J2-761",
+            "J2-762",
+            "J2-763",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "249edcb28db6033332d3601818eeb228d472af10ffc2bacab574b41e1a67419c",
+          "sourceIds": [
+            "EDITORIAL-POLICY",
+            "J2-738",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "be9689fec6b6b1f74d89d15d72122d5d8ccf467e3ce6fa02274ef2e11e767e52",
+          "sourceIds": [
+            "J2-738",
+            "J2-745",
+            "J2-754",
+            "P1-RELATIONS",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "162d791bc5ee8cef4899dd4e437e14ad5b096d825099e222dbcb1a4357a1c8ec",
+          "sourceIds": [
+            "EDITORIAL-POLICY",
+            "J2-738",
+            "J2-745",
+            "J2-754",
+            "P1-RELATIONS",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "f3ad7d068d54c56254ef937cde2a07e82198e95328d65a24b57171f59c672e14",
+          "sourceIds": [
+            "J2-738",
+            "J2-745",
+            "J2-754",
+            "J2-755",
+            "J2-756",
+            "J2-757",
+            "J2-758",
+            "J2-759",
+            "J2-760",
+            "J2-761",
+            "J2-762",
+            "J2-763",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        }
+      ]
+    }
+  ]
+}

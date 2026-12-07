@@ -13,9 +13,10 @@ export const ROOT=fileURLToPath(new URL('../../',import.meta.url));
 export const COHORT_ID='quan-loc-batch1-cohort';
 export const COHORT_PATH='docs/engineering/release-preparation/quan-loc-batch1-cohort/candidates.authored.json';
 export const ARTIFACT_PATH='backend/src/knowledge/v3Release/v3-release.v1.json';
-// Four units failed the source/domain review: exclusion:null silently takes the alternative of conventions CO-1, EX-1 and R-GRADE
-// that the project has not adopted. They stay registered WITHHELD and must never become release candidates.
-export const BLOCKED_UNIT_IDS=Object.freeze(['P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:tu_vi:quan_loc:1']);
+// Three units remain blocked from source/domain review (P2:liem_trinh:quan_loc:1 and P2:thai_am:quan_loc:1 fail CO-1/EX-1/R-GRADE;
+// P2:that_sat:quan_loc:1 stays blocked by OD-D1D6-P2-01 Q1c NO_REFERENT on reciprocal J2:742 vu_khuc 陷宮 in W2;
+// P2:tu_vi:quan_loc:1 is RELEASED on its r2 same-ID successor under carbon-high-editorial). Blocked units must never become release candidates.
+export const BLOCKED_UNIT_IDS=Object.freeze(['P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1']);
 export const PACKET_PATH='docs/knowledge/research/v3-p2-quan-loc-units/quan-loc-units.json';
 // Other authored editorial text this cohort must not copy sentences from.
 export const OTHER_COHORTS=Object.freeze(['docs/engineering/release-preparation/p2-palaces-cohort-1/candidates.authored.json',
@@ -24,9 +25,9 @@ const NAMES=Object.freeze({that_sat:'Thất Sát',vu_khuc:'Vũ Khúc',liem_trinh
 const BOOK='Tử Vi Đẩu Số Toàn Thư';
 const CERTAIN=/(chắc chắn (sẽ|bạn|người)|nhất định (sẽ|phải)|bạn sẽ|người xem sẽ|đảm bảo (rằng )?(bạn|người xem)|chắc chắn thành|ắt (sẽ )?(được|có))/iu;
 const OTHER_PALACES=/(Mệnh|Thiên Di|Tài Bạch|Phu Thê|Phúc Đức|Điền Trạch|Tật Ách|Tử Tức|Huynh Đệ|Nô Bộc|Phụ Mẫu|Điền Sản)/u;
-// Units released: Thất Sát:2 (r2 successor digest 6349d685, CO-1 supporting-star arms) / Liêm Trinh:2 (6af9af25) pair, and Thái Dương:1 (r2 + REVISIONS-30 V3-QA-10 successor 79e3efd2).
-// The four blocked units stay withheld (exclusion:null taking unadopted CO-1/EX-1/R-GRADE defaults).
-const RELEASED_UNIT_IDS=["P2:that_sat:quan_loc:2","P2:liem_trinh:quan_loc:2","P2:thai_duong:quan_loc:1"];
+// Units released: Thất Sát:2 (r2 successor digest d426f343, CO-1 supporting-star arms) / Liêm Trinh:2 (6af9af25) pair, Thái Dương:1 (r2 + REVISIONS-30 V3-QA-10 successor 7e4064d7), and Tử Vi:1 (r2 successor d8d2e6e1).
+// The three blocked units stay withheld (exclusion:null taking unadopted CO-1/EX-1/R-GRADE defaults or NO_REFERENT).
+const RELEASED_UNIT_IDS=["P2:that_sat:quan_loc:2","P2:liem_trinh:quan_loc:2","P2:thai_duong:quan_loc:1","P2:tu_vi:quan_loc:1"];
 const FAVOUR=/(quyền|quý|hiển|đạt|hợp|rạng rỡ|trọn vẹn)/iu;
 const NEUTRAL_FORBIDDEN=/(cát|hung|tốt|xấu|quý|hiển|đạt|bất lợi|thành công|thất bại)/iu;
 const PRIVATE=/(P[1-7]:|P2M3:|M3:|v3u-|REL-R-|CSI-D?-?v?\d*-?|\bfile:|[\\/]|\.b3)/u;

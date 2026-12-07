@@ -47,10 +47,11 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6dHVfdmk6dGFpX2JhY2g6MQ': '56b3b4bd4effbb717caa7b915bcc18e966b61f275a04d65eb5dfeb2cd1a8164b',
     // Thien Phu / Tai Bach 1: REVISIONS-9 successor of the rejected c96b5559 digest, approved by a fresh review.
     'v3u-UDI6dGhpZW5fcGh1OnRhaV9iYWNoOjE': '348e8c9a1dd7be37aac503b829ad731a4307731d72fc8c05a8c9d63e94080409',
-    // Quan Lộc pair (SHOWN_TOGETHER, released atomically) on fresh reviews: Thất Sát:2 (r2 successor) and Liêm Trinh:2, plus Thái Dương:1 (r2 + REVISIONS-30 V3-QA-10 successor).
+    // Quan Lộc pair (SHOWN_TOGETHER, released atomically) on fresh reviews: Thất Sát:2 (r2 successor) and Liêm Trinh:2, plus Thái Dương:1 (r2 + REVISIONS-30 V3-QA-10 successor) and Tử Vi:1 (r2 successor, carbon-high-editorial).
     'v3u-UDI6dGhhdF9zYXQ6cXVhbl9sb2M6Mg': 'd426f34311ecdaf13e5cb8ef521b1bbf65c5ddaa5430c8a3a9e71a219d8a6cdd',
     'v3u-UDI6bGllbV90cmluaDpxdWFuX2xvYzoy': '6af9af257e97817b332861b15921d34a507eb8f08587e35b807245f7eac71d4d',
     'v3u-UDI6dGhhaV9kdW9uZzpxdWFuX2xvYzox': '7e4064d79e0020d534ed2fad081991aa2e5c08e17aae0b8b4b0b4fd737673223',
+    'v3u-UDI6dHVfdmk6cXVhbl9sb2M6MQ': 'd8d2e6e1dac3d40ad12296c87cdc089b4d225b54e3015b97c82da126a641b363',
     // Tài Bạch batch 2 (solo openings): Tử Vi :2 (REVISIONS-10 successor), Thiên Cơ :1, Thiên Đồng :1, Cự Môn :1.
     'v3u-UDI6dHVfdmk6dGFpX2JhY2g6Mg': 'cc8a0e82f982474642efb4175cb0b810f617b16f1c1eab977820bfbc3ac98236',
     'v3u-UDI6dGhpZW5fY286dGFpX2JhY2g6MQ': 'b1b873794b2d6d15fb0a0ade4c8be89b8c108503ebfcc3bb023d3f4aef10fe26',
@@ -571,7 +572,9 @@ export const V3_COMMITTED_V2_CITED = Object.freeze(["v3u-TTM6bWVuaDp0aGFpX2R1b25
     // Controlled Level-C derived supporting-star contextual cohorts (MDC-LEVELC/1#OD-SUP-DERIVED-01):
     ...SUPPORTING_LEVELC_UNIT_IDS.map(tokenOf),
     // Phase A1 P3 formation release (MDC-D2/1 + MDC-D8A/1):
-    'v3u-UDM6Zm9ybWF0aW9uOnBoaWVtX3RodXlfZGFvX2hvYTox']);
+    'v3u-UDM6Zm9ybWF0aW9uOnBoaWVtX3RodXlfZGFvX2hvYTox',
+    // Phase B3 Quan Lộc r2 successor (MDC-P2SETS/1#P2-HAO,P2-KIAN,P2-KONG):
+    'v3u-UDI6dHVfdmk6cXVhbl9sb2M6MQ']);
 export const V3_COMMITTED_RUNTIME_RELEASED_COUNT = V3_COMMITTED_RELEASED.length - V3_COMMITTED_UNSERVED.length;
 // Vu Khuc / Thien Di (the M2 pilot record) keeps its own pinned digest.
 export const V3_COMMITTED_RELEASED_DIGEST = V3_COMMITTED_RELEASED_DIGESTS['v3u-UDI6dnVfa2h1Yzp0aGllbl9kaToy'];

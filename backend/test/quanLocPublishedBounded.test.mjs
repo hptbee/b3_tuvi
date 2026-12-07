@@ -57,7 +57,7 @@ test('deduplicated existing ENGINE_CAST positive/negative/unknown and cohost Rul
 // Isolated filesystem fixtures copy required inputs; realpath source checks remain active.
 const fixture=(path,text)=>{
  const temp=mkdtempSync(join(tmpdir(),'quanloc-bounded-')),needed=new Set(Object.values(MIGRATION_INPUTS));
- for(const pinsPath of ['backend/src/knowledge/semantics/interpretationV3/quan-loc-registry-pins.v1.json','backend/src/knowledge/semantics/interpretationV3/quan-loc-r2-registry-pins.v1.json','backend/src/knowledge/semantics/interpretationV3/quan-loc-thai-duong-r2-registry-pins.v1.json']){
+ for(const pinsPath of ['backend/src/knowledge/semantics/interpretationV3/quan-loc-registry-pins.v1.json','backend/src/knowledge/semantics/interpretationV3/quan-loc-r2-registry-pins.v1.json','backend/src/knowledge/semantics/interpretationV3/quan-loc-thai-duong-r2-registry-pins.v1.json','backend/src/knowledge/semantics/interpretationV3/quan-loc-major-r2-registry-pins.v1.json']){
   const p=JSON.parse(read(pinsPath));Object.keys(p.files).forEach(x=>needed.add(x));needed.add(pinsPath);
  }
  for(const source of Object.values(JSON.parse(read(MIGRATION_INPUTS.specs)).sources))needed.add(source.path);
@@ -72,6 +72,7 @@ test('missing inputs, tampered sources, stale r2 and foreign-peer successors ref
   ['docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt','tampered',/QUAN_LOC_FILE_HASH_MISMATCH/],
   ['backend/src/knowledge/semantics/interpretationV3/quan-loc-registry-pins.v1.json','{}',/QUAN_LOC_R2_BASE_PINS_MISMATCH/],
   ['docs/knowledge/research/v3-p2-quan-loc-units-r2/quan-loc-units-r2.json','{}',/QUAN_LOC_R2_FILE_HASH_MISMATCH/],
+  ['docs/engineering/release-preparation/quan-loc-tu-vi-r2-units/quan-loc-tu-vi-units-r2.json','{}',/QUAN_LOC_R2_FILE_HASH_MISMATCH/],
   ['backend/src/knowledge/semantics/interpretationV3/quan-loc-relation-successors.v1.json',read('backend/src/knowledge/semantics/interpretationV3/quan-loc-relation-successors.v1.json').replace('P2:liem_trinh:quan_loc:2','P2:foreign:quan_loc:2'),/QUAN_LOC_RELATION_SUCCESSOR_FILE_HASH_MISMATCH/],
   [MIGRATION_INPUTS.relations,read(MIGRATION_INPUTS.relations).replace('"left": "CSI-v1-thien_phu-tai_bach-02"','"left": "P2:that_sat:quan_loc:2"'),/QUAN_LOC_BASE_RELATIONS_MISMATCH/],
  ];

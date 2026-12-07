@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dHVfdmk6cXVhbl9sb2M6MQ",
+  "reviewedDigest": "d8d2e6e1dac3d40ad12296c87cdc089b4d225b54e3015b97c82da126a641b363",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-07T15:11:37Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "All 7 b3-release-policy/3 dimensions PASS with no defects. J2:738 (天府同權貴名利兩全) and all 12 cited Quan Lộc spans (#L738, #L745, #L754-L763) plus Thiên Phủ Dần/Thân seat grades (#L240) match verbatim; unreleased opening-clause outcomes are not paraphrased, while the three quoted peer clauses correspond to already-released peers in docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json. Condition (Tu Vi + Thien Phu co-hosted in Quan Loc at Dan/Than), all four exclusion arms, servedUnder bindings (P2-HAO, P2-KIAN, P2-KONG), SCOPE-1, EX-1 PAIR_LEVEL, HOST_ONLY, tam hop non-evaluation, KONG-B, HAO-B, and CO-1 REPORT_BOTH disclosures match the AST with zero raw internal identifiers in public Vietnamese prose. Favourable polarity and adverse counter-readings are preserved at classical strength with Rule G non-certainty framing, exact attribution, natural Vietnamese, and UNRESOLVED sourceAuthentication/rights.",
+  "provenanceEvidence": "Independent b3-release-policy/3 editorial verification session as carbon-high-editorial (gemini-4-carbon-high, tier: default; conversation://f73d388e-af73-4bc0-806e-05d129053919). Verified review-bundle-v3u-UDI6dHVfdmk6cXVhbl9sb2M6MQ.json (digest d8d2e6e1dac3d40ad12296c87cdc089b4d225b54e3015b97c82da126a641b363) against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L131, #L240, #L738, #L745, #L754-L763, docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, docs/engineering/release-preparation/quan-loc-tu-vi-r2-units/quan-loc-tu-vi-units-r2.json, docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json, backend/src/knowledge/semantics/domainContracts/P2_DECISION_CONTRACT_SETS.md, and docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

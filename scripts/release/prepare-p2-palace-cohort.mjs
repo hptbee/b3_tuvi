@@ -35,6 +35,7 @@ const COHORTS=Object.freeze({
  [QUAN_LOC_COHORT]:{ids:QUAN_LOC_BATCH1_UNIT_IDS,lines:[753,744,746,740,738,742,743,745,747]},
  [QUAN_LOC_BATCH2_COHORT]:{ids:['P2:that_sat:quan_loc:2'],lines:[753,744,756,757,758,760,761,762,763]},
  'quan-loc-thai-duong-r2-cohort':{ids:['P2:thai_duong:quan_loc:1'],lines:[740,746,756,757,758,760,761,762,763]},
+ 'quan-loc-tu-vi-r2-cohort':{ids:['P2:tu_vi:quan_loc:1'],lines:[738,745,754,755,756,757,758,759,760,761,762,763]},
  'tai-bach-batch2-cohort':{ids:TAI_BACH_BATCH2_UNIT_IDS,lines:[634,636,640,646,647,653,654,655,656]},
  'tai-bach-batch4-cohort':{ids:TAI_BACH_BATCH4_UNIT_IDS,lines:[636,640,647,653,654,655,656]},
  'tai-bach-batch5-cohort':{ids:TAI_BACH_BATCH5_UNIT_IDS,lines:[643,653,654,655,656]},

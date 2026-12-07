@@ -246,6 +246,9 @@ const PREPARED_PALACE_SOURCES=Object.freeze({
  'quan-loc-thai-duong-r2-cohort':{ids:['P2:thai_duong:quan_loc:1'],lines:[740,746,756,757,758,760,761,762,763],
   disputes:{'P2:thai_duong:quan_loc:1':['CSI-D-056']},
   units:{path:'docs/engineering/release-preparation/quan-loc-thai-duong-r2-units/quan-loc-thai-duong-units-r2.json',sha256:'82c67f039a5a10cbc0247430dd156818c2b50c34bb96d3bffa32b5f4d7305b5d'}},
+ 'quan-loc-tu-vi-r2-cohort':{ids:['P2:tu_vi:quan_loc:1'],lines:[738,745,754,755,756,757,758,759,760,761,762,763],
+  disputes:{'P2:tu_vi:quan_loc:1':['CSI-D-053']},
+  units:{path:'docs/engineering/release-preparation/quan-loc-tu-vi-r2-units/quan-loc-tu-vi-units-r2.json',sha256:'8c8293490671bd4c97f7c54141dbb0195c59bd6a9bde2969ed574b28715079a2'}},
  // Tài Bạch batch 2: solo entry openings (no co-host; anchors NAMED_IN_CONDITION), own frozen packet. Lines: clauses, tails, CO-1 arms.
  'tai-bach-batch2-cohort':{ids:TAI_BACH_BATCH2_UNIT_IDS,lines:[634,636,640,646,647,653,654,655,656],soloIds:TAI_BACH_BATCH2_UNIT_IDS,
   units:{path:'docs/knowledge/research/v3-p2-tai-bach-units-2/tai-bach-units-2.json',sha256:'fb45f55a561ad3f5c8a0548208562b86663a780823331e7ecd1251cdaa00aac5'}},
@@ -1024,6 +1027,13 @@ export const V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS=Object.freeze([Object.freeze({
  unitId:'P2:thai_duong:quan_loc:1',
  baseDigest:'925e1bd9c2761e3699ccb785c70a2fd0012f891debfcf7be75c272af4ded633c',
  contentDigest:'62559d2d693c531daa2f6b50deb4ff4b7db76c6bd9cdfec0c87130c61d174ec4'
+}),Object.freeze({
+ cohortId:'quan-loc-tu-vi-r2-cohort',
+ cohort:'docs/engineering/release-preparation/quan-loc-tu-vi-r2-cohort/candidates.authored.json',
+ cohortSha256:'6360fc0a92c9ad56c79bd717c49bd147b2e6b082f62efebff1a75bbbd732a4ac',
+ unitId:'P2:tu_vi:quan_loc:1',
+ baseDigest:'a85f37ecb6bc9070a24a8ba9cf4f9dddc2897283134911f05f8a0247ef2f07d6',
+ contentDigest:'d8d2e6e1dac3d40ad12296c87cdc089b4d225b54e3015b97c82da126a641b363'
 })]);
 // Tài Bạch batch 2: four solo openings registered together WITHHELD, pinned the same way as batch 1.
 export const V3_TAI_BACH_BATCH2_REGISTRATION=Object.freeze({
