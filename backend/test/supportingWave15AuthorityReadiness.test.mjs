@@ -40,7 +40,7 @@ import {
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const WAVE15_PR927_MERGE_SHA = '6eef58cf60c4cf09b3f3891e4590195a5a529461';
 const HISTORICAL_V2_BASE = '048371b397227c5c585fb26be3c106e1a71eddd7';
-const LIVE_V2_BASE = 'e66d483bd6d244bee657a0181f06be2f9faf6b64';
+const LIVE_V2_BASE = 'fd6c5e1ad851531c5b3273fdcfc70be535bb4759';
 const HISTORICAL_POST_ADOPTION_CHANGED_PATHS = new Set([
   'backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json',
   'backend/src/knowledge/v3Release/v3-release.v1.json',
@@ -243,13 +243,15 @@ test('Wave 15 verifies historical pre-adoption AUTHORITY_V2 snapshot vs live pos
   assert.equal(payload.adoptionDirectoryAudit.supsetV2RecordExists, false);
   assert.equal(payload.adoptionDirectoryAudit.supgrpV2RecordExists, false);
 
-  // 2. Live current-main authority invariants (post-#1052 Scope-004 adoption at e66d483b)
+  // 2. Live current-main authority invariants (post-#1066 Scope-005 adoption at fd6c5e1a)
   assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, LIVE_V2_BASE);
   const liveAuth = loadPublishedDomainAuthority();
   const activeSup = [...activeDecisions(liveAuth)].filter((k) => k.startsWith('MDC-SUP')).sort();
   assert.deepEqual(activeSup, [
     'MDC-SUPBR-EXT/1#OD-SUPBR-EXT-01',
     'MDC-SUPBR/1#SUP-BR',
+    'MDC-SUPCTX-S4/1#PRE553-MENH',
+    'MDC-SUPCTX-S4/1#SUP-XIANGSHENG',
     'MDC-SUPCTX/1#SUP-EX1',
     'MDC-SUPCTX/1#SUP-SOLO',
     'MDC-SUPCTX/1#SUP-ZONE',
@@ -258,12 +260,12 @@ test('Wave 15 verifies historical pre-adoption AUTHORITY_V2 snapshot vs live pos
     'MDC-SUPSET/1#SUP-SHA',
     'MDC-SUPSET/1#SUP-SISHA',
   ]);
-  assert.equal(activeDecisions(liveAuth).has(DK.SUP_XIANGSHENG), false);
+  assert.equal(activeDecisions(liveAuth).has(DK.SUP_XIANGSHENG), true);
   assert.equal(activeDecisions(liveAuth).has(DK.D2_STRUCT), true);
   assert.equal(activeDecisions(liveAuth).has(DK.D4_A), true);
   assert.equal(activeDecisions(liveAuth).has(DK.D7_LN1), true);
-  assert.equal(parseAdoptionPins(fs.readFileSync(path.join(ROOT, V2_PINS_PATH), 'utf8')).length, 16);
-  assert.equal(fs.readdirSync(path.join(ROOT, V2_RECORD_DIR)).length, 21);
+  assert.equal(parseAdoptionPins(fs.readFileSync(path.join(ROOT, V2_PINS_PATH), 'utf8')).length, 24);
+  assert.equal(fs.readdirSync(path.join(ROOT, V2_RECORD_DIR)).length, 30);
 
   // 3. Staged templates & legacy 9-key rejection remain fail-closed
   assert.deepEqual(payload.liveAuthority.scopeTemplateChecks, {

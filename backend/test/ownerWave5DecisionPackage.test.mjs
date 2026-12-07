@@ -233,16 +233,17 @@ test('every contract file, spec file, and pending .adoption.v2.json template SHA
   assert.ok(pkgText.includes(definitionDigestV1(fd28)), 'package must record exact FD-P3-28 definitionDigestV1');
 });
 
-test('Wave 5 decision keys reflect Scope-004 live authority while SUP-XIANGSHENG remains strictly INERT at runtime', () => {
+test('Wave 5 decision keys reflect Scope-005 live authority while legacy MDC-SUPCTX/1#SUP-XIANGSHENG remains strictly INERT at runtime', () => {
   const cap = loadPublishedDomainAuthority(root);
   const active = activeDecisions(cap);
   const expectedActive = new Set([
-    DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO,
+    DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO, DK.SUP_XIANGSHENG,
     DK.SUP_BR, DK.SUP_JI, DK.SUP_SISHA, DK.SUP_SHA, DK.SUP_GRP,
     DK.D2_STRUCT, DK.D2_DIGEST, DK.D2_UNIT, DK.D4_A, DK.D7_LN1,
   ]);
 
-  assert.equal(active.has(DK.SUP_XIANGSHENG), false, 'SUP-XIANGSHENG remains inert under live V3_DOMAIN_AUTHORITY_V2_BASE');
+  assert.equal(active.has(DK.SUP_XIANGSHENG), true, 'MDC-SUPCTX-S4/1#SUP-XIANGSHENG is active under live Scope-005 V3_DOMAIN_AUTHORITY_V2_BASE');
+  assert.equal(active.has('MDC-SUPCTX/1#SUP-XIANGSHENG'), false, 'legacy deadlocked MDC-SUPCTX/1#SUP-XIANGSHENG remains inert under live V3_DOMAIN_AUTHORITY_V2_BASE');
   for (const pkg of WAVE5_PACKAGES) {
     const c = contractById(pkg.contractId);
     assert.equal(c.status, 'AI_DECISION_PENDING_OWNER_ADOPTION');
@@ -303,12 +304,15 @@ test('Wave 5 decision keys reflect Scope-004 live authority while SUP-XIANGSHENG
     DK.D2_DIGEST,
     DK.D2_STRUCT,
     DK.D2_UNIT,
+    DK.D2P_3,
+    DK.D4_ENTAILMENT_V1,
     DK.D4_A,
+    DK.D5_1A,
     DK.D7_LN1,
   ]);
   const liveD245 = d245Authority(cap);
   assert.equal(liveD245.adopted, true);
-  assert.deepEqual(liveD245.holds, ['D5_NOT_ADOPTED']);
+  assert.deepEqual(liveD245.holds, []);
   const d2Res = applyD2Policy({ definition: {}, readings: [{ status: 'APPLIES' }], evidenceState: 'COMPLETE', authority: cap });
   assert.equal(d2Res.reasonCodes[0], 'DEFINITION_IDENTITY_INCOMPLETE');
   assert.equal(d2Res.publication, 'WITHHELD');

@@ -278,6 +278,8 @@ test('production reachability: exactly the reviewed edges reach the domain-contr
     // The public release runtime loads the owner capability from the pinned accepted base (INTERPRETATION_F_PUBLIC_GATEWAY.md,
     // "Served under an owner-adopted decision"); it takes only the loader and the capability inspectors.
     const RUNTIME = 'backend/src/knowledge/v3Release/v3Runtime.js', CROSS = 'backend/src/knowledge/semantics/interpretationV3/crossWave.js';
+    // v3Execution.js (PR #1064 P3 formation executor) imports only pure D-2 formation helpers and read-only authority inspectors.
+    const EXEC = 'backend/src/knowledge/v3Release/v3Execution.js';
     // v3Inputs.js reads adoptionPins.json as build-time data for the cohort declaration check; it imports no domain-contract code.
     const INPUTS = 'backend/src/knowledge/v3Release/v3Inputs.js';
     // p2Encoding.js (palace pending-decision keys) and v3Inputs.js (palace cohort /2 declaration) import only the pure contracts.js data.
@@ -300,7 +302,13 @@ test('production reachability: exactly the reviewed edges reach the domain-contr
     const AUTH_EXEC = 'backend/src/knowledge/semantics/autonomousAuthority/executor.js';
     const AUTH_POLICY = 'backend/src/knowledge/semantics/autonomousAuthority/policyEngine.js';
     const AUTH_SCHEMA = 'backend/src/knowledge/semantics/autonomousAuthority/schema.js';
-    assert.deepEqual(importers.sort(), [APP, AUTH_ADAPTERS, AUTH_EXEC, AUTH_POLICY, AUTH_SCHEMA, BATCH, INPUTS, P2ENC, P3PILOT, PSUCC, RUNTIME, SYNTH, SYNTH_SEC, TEMPORAL, TEMPORAL_OVERLAY_PREVIEW, TEMPORAL_PREVIEW].sort());
+    assert.deepEqual(importers.sort(), [APP, AUTH_ADAPTERS, AUTH_EXEC, AUTH_POLICY, AUTH_SCHEMA, BATCH, EXEC, INPUTS, P2ENC, P3PILOT, PSUCC, RUNTIME, SYNTH, SYNTH_SEC, TEMPORAL, TEMPORAL_OVERLAY_PREVIEW, TEMPORAL_PREVIEW].sort());
+    assert.deepEqual([...readFileSync(join(root, EXEC), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]),
+        ['../semantics/domainContracts/d2FormationAuthority.js', '../semantics/domainContracts/authority.js'], EXEC);
+    assert.deepEqual([...readFileSync(join(root, EXEC), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/d2FormationAuthority\.js['"]/g)].map((m) => m[1].split(',').map((s) => s.trim()).sort()),
+        [['applyD2Policy', 'attachFormationToPalace', 'd2UnitEligibility', 'definitionDigestV1', 'formationStarPeers']], EXEC);
+    assert.deepEqual([...readFileSync(join(root, EXEC), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/authority\.js['"]/g)].map((m) => m[1].split(',').map((s) => s.trim()).sort()),
+        [['COMBINED_AUTHORITY_MODE', 'activeDecisions', 'inspectAuthority']], EXEC);
     for (const [f, only] of [[INPUTS, '../semantics/domainContracts/contracts.js'], [P2ENC, '../domainContracts/contracts.js'], [PSUCC, '../domainContracts/contracts.js'], [SYNTH, '../knowledge/semantics/domainContracts/contracts.js'], [SYNTH_SEC, '../knowledge/semantics/domainContracts/contracts.js'], [TEMPORAL, '../domainContracts/d7Temporal.js'], [TEMPORAL_PREVIEW, '../../domainContracts/publishedAuthority.js'], [TEMPORAL_OVERLAY_PREVIEW, '../../domainContracts/publishedAuthority.js'], [AUTH_SCHEMA, '../domainContracts/contracts.js']])
         assert.deepEqual([...readFileSync(join(root, f), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]), [only], f);
     assert.deepEqual([...readFileSync(join(root, P3PILOT), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]),
@@ -377,10 +385,10 @@ test('production reachability: exactly the reviewed edges reach the domain-contr
     assert.deepEqual([...code(join(root, `${DC}authorityV2.js`)).matchAll(/import\s*\{([^}]*)\}\s*from\s*['"]\.\/trustedBaseV2Registry\.js['"]/g)].map((m) => m[1].trim()), ['isMintedTrustedBaseV2']);
     // (That only scripts/trust/authority-v2-adapter.mjs claims the v2 trusted-base minter is the repo-wide static guard in
     // domainAuthorityV2.test.mjs; it is not restated here so this file does not name the claim.)
-    // The production lane is on only at the reviewed base: the pin is exactly the literal reviewed SHA (merge e66d483b, #1052; earlier 84b94e33, #1027; 048371b3, #854; d539bf6e, #606; 8bb26890, #530), never a
+    // The production lane is on only at the reviewed base: the pin is exactly the literal reviewed SHA (merge fd6c5e1a, #1066; earlier e66d483b, #1052; 84b94e33, #1027; 048371b3, #854; d539bf6e, #606; 8bb26890, #530), never a
     // computed value, another SHA or an expression.
     assert.deepEqual([...code(join(root, RUNTIME)).matchAll(/\bV3_DOMAIN_AUTHORITY_V2_BASE\s*=\s*([^;]*);/g)].map((m) => m[1].trim()),
-        ["'e66d483bd6d244bee657a0181f06be2f9faf6b64'"]);
+        ["'fd6c5e1ad851531c5b3273fdcfc70be535bb4759'"]);
     // applicability.js takes only the capability check from the runtime (its overlay hooks verify the capability)
     assert.deepEqual([...readFileSync(join(root, APP), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]), ['../domainContracts/authority.js']);
     // Only the cross-wave evaluator imports the batch, and only its owner-only entry (never the simulation entry).

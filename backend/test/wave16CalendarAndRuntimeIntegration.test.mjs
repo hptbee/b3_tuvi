@@ -74,15 +74,15 @@ test('1: verify-anti1-calendar-patch.mjs reports ALREADY_APPLIED cleanly while p
     assert.equal(m6m7Patch.ok, true);
     assert.equal(m6m7Patch.patchState, 'ALREADY_APPLIED');
 
-    // Authority pins and Scope-004 minimal contract boundaries
+    // Authority pins and Scope-005 contract boundaries
     assert.equal(V3_DOMAIN_AUTHORITY_BASE, '57eee2073cd44fc8c19cfb8aad15f92f2804af3f');
-    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, 'e66d483bd6d244bee657a0181f06be2f9faf6b64');
+    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, 'fd6c5e1ad851531c5b3273fdcfc70be535bb4759');
     const active = new Set(defaultV3Release.activeDecisionIds());
     assert.equal(active.has(DK.D2_STRUCT), true);
     assert.equal(active.has(DK.D4_A), true);
     assert.equal(active.has(DK.D7_LN1), true);
     assert.equal(active.has('MDC-D5/1#D5-VCD'), false);
-    assert.equal(active.has(DK.SUP_XIANGSHENG), false);
+    assert.equal(active.has(DK.SUP_XIANGSHENG), true);
 
     // Historical v3-release.v1.json snapshots (Wave 16 baseline 3455a367 & PR #968 closure 08e1a05e) anchored via git show
     const v3RelPath = 'backend/src/knowledge/v3Release/v3-release.v1.json';

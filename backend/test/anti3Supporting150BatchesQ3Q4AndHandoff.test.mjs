@@ -50,7 +50,7 @@ describe('Anti 3 Supporting-Star Expansion 150 — PR 3 Batches Q3 & Q4, Decisio
   before(() => {
     liveCap = loadPublishedDomainAuthority(REPO_ROOT, Date.now());
     assert.ok(liveCap, 'Live AUTHORITY_V2 capability must load cleanly');
-    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, 'e66d483bd6d244bee657a0181f06be2f9faf6b64');
+    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, 'fd6c5e1ad851531c5b3273fdcfc70be535bb4759');
     cache = createChartCastCache();
     diskQ1 = JSON.parse(fs.readFileSync(Q1_BATCH_PATH, 'utf8'));
     diskQ2 = JSON.parse(fs.readFileSync(Q2_BATCH_PATH, 'utf8'));

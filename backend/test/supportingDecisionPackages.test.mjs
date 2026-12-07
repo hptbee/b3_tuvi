@@ -11,13 +11,13 @@ import { activeDecisions } from '../src/knowledge/semantics/domainContracts/auth
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const lfSha = (rel) => createHash('sha256').update(readFileSync(path.join(root, rel), 'utf8').replaceAll('\r\n', '\n')).digest('hex');
 
-test('MDC-SUPCTX/1 (S1-S3) and Tier-1 (MDC-SUPBR/1, MDC-SUPGRP/1, MDC-SUPSET/1) are active on live authority while SUP-XIANGSHENG (S4) remains INERT', () => {
+test('MDC-SUPCTX/1 (S1-S3), Tier-1, and Scope-005 MDC-SUPCTX-S4/1#SUP-XIANGSHENG are active on live authority while legacy MDC-SUPCTX/1#SUP-XIANGSHENG remains INERT', () => {
   const cap = loadPublishedDomainAuthority(root);
   const active = activeDecisions(cap);
-  for (const k of [DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO, DK.SUP_BR, DK.SUP_GRP, DK.SUP_JI, DK.SUP_SISHA, DK.SUP_SHA]) {
+  for (const k of [DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO, DK.SUP_XIANGSHENG, DK.SUP_BR, DK.SUP_GRP, DK.SUP_JI, DK.SUP_SISHA, DK.SUP_SHA]) {
     assert.equal(active.has(k), true, `expected active under V3_DOMAIN_AUTHORITY_V2_BASE: ${k}`);
   }
-  for (const k of [DK.SUP_XIANGSHENG]) {
+  for (const k of ['MDC-SUPCTX/1#SUP-XIANGSHENG']) {
     assert.equal(active.has(k), false, `must stay inert: ${k}`);
   }
 

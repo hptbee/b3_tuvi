@@ -152,6 +152,7 @@ test('Wave 8 handoff enforces INERT governance, 130/125 deduplication, 0 P1-P4/r
 
   const POST_1027_TARGET_V2_BASE = '84b94e339e3cecacdf661e5ed07ff06caca3804c';
   const POST_1052_TARGET_V2_BASE = 'e66d483bd6d244bee657a0181f06be2f9faf6b64';
+  const POST_1066_TARGET_V2_BASE = 'fd6c5e1ad851531c5b3273fdcfc70be535bb4759';
   const TIER1_KEYS = [
     'MDC-SUPBR/1#SUP-BR',
     'MDC-SUPGRP/1#SUP-GRP',
@@ -159,7 +160,8 @@ test('Wave 8 handoff enforces INERT governance, 130/125 deduplication, 0 P1-P4/r
     'MDC-SUPSET/1#SUP-SHA',
     'MDC-SUPSET/1#SUP-SISHA',
   ];
-  const isPost1052 = V3_DOMAIN_AUTHORITY_V2_BASE === POST_1052_TARGET_V2_BASE;
+  const isPost1066 = V3_DOMAIN_AUTHORITY_V2_BASE === POST_1066_TARGET_V2_BASE;
+  const isPost1052 = V3_DOMAIN_AUTHORITY_V2_BASE === POST_1052_TARGET_V2_BASE || isPost1066;
   const isPost1027 = V3_DOMAIN_AUTHORITY_V2_BASE === POST_1027_TARGET_V2_BASE || isPost1052;
   const isPost859 = V3_DOMAIN_AUTHORITY_V2_BASE === POST_859_TARGET_V2_BASE || isPost1027;
   assert.ok(
@@ -170,14 +172,16 @@ test('Wave 8 handoff enforces INERT governance, 130/125 deduplication, 0 P1-P4/r
   const activeKeys = liveAuth.liveActive;
   assert.deepEqual(
     liveAuth.summary.activeSupportingDecisions,
-    isPost1052
-      ? SUPPORTING_REACHABLE_DECISION_KEYS.filter((k) => k !== DK.SUP_XIANGSHENG).sort()
-      : isPost1027
-        ? [...SUPCTX_S1_S3_KEYS, ...TIER1_KEYS].sort()
-        : isPost859
-          ? SUPCTX_S1_S3_KEYS
-          : [],
-    'Live activeSupportingDecisions must reflect pre-#859 ([]), post-#859 (SUPCTX), post-#1027 (SUPCTX+Tier-1), or post-#1052 (Scope-004)',
+    isPost1066
+      ? [...SUPPORTING_REACHABLE_DECISION_KEYS].sort()
+      : isPost1052
+        ? SUPPORTING_REACHABLE_DECISION_KEYS.filter((k) => k !== DK.SUP_XIANGSHENG).sort()
+        : isPost1027
+          ? [...SUPCTX_S1_S3_KEYS, ...TIER1_KEYS].sort()
+          : isPost859
+            ? SUPCTX_S1_S3_KEYS
+            : [],
+    'Live activeSupportingDecisions must reflect pre-#859 ([]), post-#859 (SUPCTX), post-#1027 (SUPCTX+Tier-1), post-#1052 (Scope-004), or post-#1066 (Scope-005)',
   );
 
   const rawOfUnit = loadRawUnitsById();
@@ -288,7 +292,8 @@ test('authorityTransitionReadiness & post-#859 capability unlock ONLY MDC-SUPCTX
     liveAuth.summary.trustedBaseRevisionV2 === PRE_859_V2_BASE
     || liveAuth.summary.trustedBaseRevisionV2 === POST_859_TARGET_V2_BASE
     || liveAuth.summary.trustedBaseRevisionV2 === '84b94e339e3cecacdf661e5ed07ff06caca3804c'
-    || liveAuth.summary.trustedBaseRevisionV2 === 'e66d483bd6d244bee657a0181f06be2f9faf6b64',
+    || liveAuth.summary.trustedBaseRevisionV2 === 'e66d483bd6d244bee657a0181f06be2f9faf6b64'
+    || liveAuth.summary.trustedBaseRevisionV2 === 'fd6c5e1ad851531c5b3273fdcfc70be535bb4759',
   );
 
   const now = Date.now();
@@ -451,6 +456,7 @@ test('wave71SupctxCleanJ2Variants resolves loc_ton:dien_trach (:2 vs :3) into co
       V3_DOMAIN_AUTHORITY_V2_BASE === POST_859_TARGET_V2_BASE
       || V3_DOMAIN_AUTHORITY_V2_BASE === '84b94e339e3cecacdf661e5ed07ff06caca3804c'
       || V3_DOMAIN_AUTHORITY_V2_BASE === 'e66d483bd6d244bee657a0181f06be2f9faf6b64'
+      || V3_DOMAIN_AUTHORITY_V2_BASE === 'fd6c5e1ad851531c5b3273fdcfc70be535bb4759'
     ),
     isPost859,
   );

@@ -374,7 +374,7 @@ test('static guard: only authorityCombined.js claims the combined-authority mint
 
 test('v2 is wired on: v3Runtime pins V3_DOMAIN_AUTHORITY_V2_BASE to the reviewed main merge and loads v2 only through the reviewed loader/combiner', () => {
     const runtime = readFileSync(join(root, 'backend/src/knowledge/v3Release/v3Runtime.js'), 'utf8');
-    assert.match(runtime, /^export const V3_DOMAIN_AUTHORITY_V2_BASE='e66d483bd6d244bee657a0181f06be2f9faf6b64';$/m);
+    assert.match(runtime, /^export const V3_DOMAIN_AUTHORITY_V2_BASE='fd6c5e1ad851531c5b3273fdcfc70be535bb4759';$/m);
     assert.equal(runtime.match(/V3_DOMAIN_AUTHORITY_V2_BASE\s*=/g).length, 1);
     assert.deepEqual(runtime.match(/authorityV2[A-Za-z.]*|loadAuthorityV2[A-Za-z.]*|authority-v2-adapter[A-Za-z.]*/g).filter((x) => x.endsWith('.js') || x.endsWith('.mjs')).sort(),
         ['authority-v2-adapter.mjs', 'loadAuthorityV2.js']);
