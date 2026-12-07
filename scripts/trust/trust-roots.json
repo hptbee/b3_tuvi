@@ -442,6 +442,12 @@
       "why": "imports domainContracts/contracts.js (P2_REACHABLE_DECISION_KEYS) to validate same-ID palace successors"
     },
     {
+      "path": "backend/src/knowledge/semantics/interpretationV3/quanLocSuccessors.js",
+      "kind": "file",
+      "category": "authority",
+      "why": "imports domainContracts/contracts.js (P2_REACHABLE_DECISION_KEYS) to validate same-ID Quan Loc r2 successors (PR #1069)"
+    },
+    {
       "path": "backend/src/knowledge/semantics/interpretationV3/temporalEvaluation.js",
       "kind": "file",
       "category": "authority",
@@ -460,6 +466,24 @@
       "why": "imports domainContracts/publishedAuthority.js (getCachedPublishedDomainAuthority) for calculation-only temporal-natal overlay MDC-D7/1#D7-LN1 preview (PR #1062)"
     },
     {
+      "path": "backend/src/knowledge/semantics/starSystems60/sharedTinhHeRuntime.js",
+      "kind": "file",
+      "category": "authority",
+      "why": "imports domainContracts/authority.js inspectors and contracts.js (DK) for fail-closed Phase D MDC-TINHHE-DERIVED/1 two-regime 60 Tinh He runtime"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/tuHoaPhiTinh/sharedTuHoaPhiTinhRuntime.js",
+      "kind": "file",
+      "category": "authority",
+      "why": "imports domainContracts/authority.js inspectors and contracts.js (D3_PROFILE_ORDER, DK) for fail-closed Phase G MDC-D3-TUHOA/1 natal Tu Hoa, topology-only Phi Tinh and school-isolated Lai Nhan runtime"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/advancedStructural/index.js",
+      "kind": "file",
+      "category": "authority",
+      "why": "imports domainContracts/publishedAuthority.js (getCachedPublishedDomainAuthority, loadPublishedDomainAuthority) as server-owned authority seam for Phase D/G shared structural helper"
+    },
+    {
       "path": "backend/src/interpretation/releasedSynthesis.js",
       "kind": "file",
       "category": "authority",
@@ -470,6 +494,12 @@
       "kind": "file",
       "category": "authority",
       "why": "imports domainContracts/contracts.js (DK) when registering palace successor candidates"
+    },
+    {
+      "path": "backend/scripts/registerQuanLocR2.mjs",
+      "kind": "file",
+      "category": "authority",
+      "why": "imports domainContracts/contracts.js (P2_REACHABLE_DECISION_KEYS) when registering Quan Loc r2 successor candidates (PR #1069)"
     },
     {
       "path": "scripts/planning/build-chinhtinh-coverage.mjs",

@@ -59,7 +59,7 @@ test('positive clean-checkout validation passes in < 2s with exact 60 systems, S
   assert.equal(result.summary.d5RLiteralEmptyCount, 0);
   assert.equal(result.summary.d5RSectionEmptyCount, 17241);
   assert.equal(result.summary.comparatorTestVectors, 10);
-  assert.equal(result.summary.verifiedLineAnchors, 55);
+  assert.equal(result.summary.verifiedLineAnchors, 56);
 });
 
 test('rejects promoted governance flags, denied activation booleans, and spoiled README locks', () => {

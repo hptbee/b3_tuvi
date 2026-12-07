@@ -186,11 +186,16 @@ backend/src/knowledge/semantics/interpretationV3/p2Encoding.js
 backend/src/knowledge/semantics/interpretationV3/p2UnitValidator.generated.js
 backend/src/knowledge/semantics/interpretationV3/ajvRuntime.js
 backend/src/knowledge/semantics/interpretationV3/palaceSuccessors.js
+backend/src/knowledge/semantics/interpretationV3/quanLocSuccessors.js
 backend/src/knowledge/semantics/interpretationV3/temporalEvaluation.js
 backend/src/knowledge/semantics/interpretationV3/preview/temporalEvaluation.js
 backend/src/knowledge/semantics/interpretationV3/preview/temporalNatalOverlay.js
+backend/src/knowledge/semantics/starSystems60/sharedTinhHeRuntime.js
+backend/src/knowledge/semantics/tuHoaPhiTinh/sharedTuHoaPhiTinhRuntime.js
+backend/src/knowledge/semantics/advancedStructural/index.js
 backend/src/interpretation/releasedSynthesis.js
 backend/scripts/registerPalaceSuccessors.mjs
+backend/scripts/registerQuanLocR2.mjs
 scripts/planning/build-chinhtinh-coverage.mjs
 backend/private
 backend/src/knowledge/semantics/autonomousAuthority
