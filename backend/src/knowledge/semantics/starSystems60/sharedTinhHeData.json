@@ -1,0 +1,2989 @@
+{
+  "schema": "b3.shared-tinh-he-60-manifest/1",
+  "contract": "MDC-TINHHE-DERIVED/1",
+  "decisionKey": "MDC-TINHHE-DERIVED/1#OD-TINHHE-DERIVED-01",
+  "explicitTrungChauPrintVerified": false,
+  "sbZzQuarantined": true,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "verifiedSystemCount": 46,
+  "noValidVerseSystemCount": 14,
+  "systems": [
+    {
+      "systemIndex": 1,
+      "shortCode": "SYS_01",
+      "systemId": "SYS_01_tu_vi_子午",
+      "orbitId": "ORBIT_1_子午",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "tu_vi"
+      ],
+      "oppositeStars": [
+        "tham_lang"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Tý/Ngọ",
+      "poleA": {
+        "poleGeometry": "tuVi=Tý|seat=Tý|opp=Ngọ|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Ngọ|seat=Ngọ|opp=Tý|extEmpty=0"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 18,
+          "endLine": 18,
+          "locator": "w1_tongyuan_D.txt:18",
+          "spanLfSha256": "020c9ce8ec0a4318366ea18bcd028dcd4d355dc7c89e58690f0f7b490f901dba",
+          "exactLineText": "8 紫微居午無刑忌甲丁己命至公卿〔加刑忌平常刑乃擎羊也〕",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 19,
+          "endLine": 19,
+          "locator": "w1_tongyuan_D.txt:19",
+          "spanLfSha256": "9849384cbd29f59493865bca87fbac0b84166c8b8fd8480ca2be3d60c1d04673",
+          "exactLineText": "9 紫微居子午科權祿照最為奇〔科權祿三方照是也為仰面朝斗格〕",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "startLine": 100,
+          "endLine": 100,
+          "locator": "w1_dingju_C.txt:100",
+          "spanLfSha256": "b37b8cdc949848bbb008c5e0eef4ee3010e08cb32f2ae08ded492d963ae0d638",
+          "exactLineText": "8 〔假如身命紫微與貪狼同垣男女邪淫奸詐巧計施机[若?]得輔弼夾帝貪狼受制則不拘此論〕",
+          "palacesAddressed": [
+            "menh",
+            "than"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 2,
+      "shortCode": "SYS_02",
+      "systemId": "SYS_02_tham_lang_子午",
+      "orbitId": "ORBIT_1_子午",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "tham_lang"
+      ],
+      "oppositeStars": [
+        "tu_vi"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Tý/Ngọ",
+      "poleA": {
+        "poleGeometry": "tuVi=Tý|seat=Ngọ|opp=Tý|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Ngọ|seat=Tý|opp=Ngọ|extEmpty=0"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+          "startLine": 105,
+          "endLine": 105,
+          "locator": "w1_gusui_F.txt:105",
+          "spanLfSha256": "136fde0e38051c76e6496dfc91989ad641466215f5d732b1eb0ea233d4d0f955",
+          "exactLineText": "7 〔如辰戌丑未四宮安命值此上格三方吉化拱照尤美如／卯宮安命無殺次之加羊陀劫空不是〕",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 48,
+          "endLine": 48,
+          "locator": "w1_tongyuan_E.txt:48",
+          "spanLfSha256": "0ad5cf9c6f9baa5281d1538cd9b7233782e7904dcaccd3055d8cab7e8d3adad5",
+          "exactLineText": "2 貪遇羊陀居亥子名為泛水桃花〔男女花酒喪身有吉曜則吉〕",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 3,
+      "shortCode": "SYS_03",
+      "systemId": "SYS_03_cu_mon_thien_dong_丑未",
+      "orbitId": "ORBIT_1_子午",
+      "hostKind": "DUAL_HOST",
+      "definingStars": [
+        "cu_mon",
+        "thien_dong"
+      ],
+      "oppositeStars": [],
+      "oppositeIsVcd": true,
+      "branchPairVn": "Sửu/Mùi",
+      "poleA": {
+        "poleGeometry": "tuVi=Tý|seat=Mùi|opp=Sửu|extEmpty=2"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Ngọ|seat=Sửu|opp=Mùi|extEmpty=2"
+      },
+      "regimeDAStatus": "NO_NON_FALSIFIED_CLASSICAL_VERSE",
+      "verifiedClassicalSpans": [],
+      "falsifiedClassicalVariants": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "startLine": 19,
+          "endLine": 19,
+          "locator": "w1_dingju_C.txt:19",
+          "classification": "FALSIFIED_CLASSICAL_VARIANT",
+          "geometricDetail": "0/12 impossible pairs: 紫破辰戌 (0/12), 貪貞午宮 (0/12), 陰巨 co-residence (0/12; Cự always Âm+1)."
+        }
+      ],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 4,
+      "shortCode": "SYS_04",
+      "systemId": "SYS_04_pha_quan_寅申",
+      "orbitId": "ORBIT_1_子午",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "pha_quan"
+      ],
+      "oppositeStars": [
+        "thien_tuong",
+        "vu_khuc"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Dần/Thân",
+      "poleA": {
+        "poleGeometry": "tuVi=Tý|seat=Dần|opp=Thân|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Ngọ|seat=Thân|opp=Dần|extEmpty=0"
+      },
+      "regimeDAStatus": "NO_NON_FALSIFIED_CLASSICAL_VERSE",
+      "verifiedClassicalSpans": [],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": [
+        {
+          "code": "SYS_04_FILE_LETTER_TYPO_FIXED",
+          "previousTypoLocator": "w1_tongyuan_E.txt:178",
+          "correctedLocator": "w1_tongyuan_D.txt:178",
+          "status": "FIXED_ERRATUM_AWAITING_TRANSCRIPTION_COLLATION",
+          "detail": "File-letter typo fixed to w1_tongyuan_D.txt:178 (昌曲破軍臨虎兔殺羊沖破定奔波); held outside Regime D-A 46/60 allowlist due to [午/寅?] transcription uncertainty and Xương/Khúc co-residence geometry."
+        }
+      ]
+    },
+    {
+      "systemIndex": 5,
+      "shortCode": "SYS_05",
+      "systemId": "SYS_05_vu_khuc_thien_tuong_寅申",
+      "orbitId": "ORBIT_1_子午",
+      "hostKind": "DUAL_HOST",
+      "definingStars": [
+        "thien_tuong",
+        "vu_khuc"
+      ],
+      "oppositeStars": [
+        "pha_quan"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Dần/Thân",
+      "poleA": {
+        "poleGeometry": "tuVi=Tý|seat=Thân|opp=Dần|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Ngọ|seat=Dần|opp=Thân|extEmpty=0"
+      },
+      "regimeDAStatus": "NO_NON_FALSIFIED_CLASSICAL_VERSE",
+      "verifiedClassicalSpans": [],
+      "falsifiedClassicalVariants": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "startLine": 29,
+          "endLine": 29,
+          "locator": "w1_dingju_C.txt:29",
+          "classification": "FALSIFIED_CLASSICAL_VARIANT",
+          "geometricDetail": "Clause 1 財蔭夾印 (相守命武梁來夾) is 0/12 impossible in tuviRules.mjs (cited by SYS_05/14/22/41/56); Clause 2 日月夾財 (武守命日月來夾) is 2/12 possible (tv=Tỵ/Hợi)."
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "startLine": 110,
+          "endLine": 110,
+          "locator": "w1_dingju_C.txt:110",
+          "classification": "FALSIFIED_CLASSICAL_VARIANT",
+          "geometricDetail": "刑囚夾印 (L110-111 身命有天相却被羊貞夾之) is 0/12 impossible: (Tướng - Liêm) is always even."
+        }
+      ],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 6,
+      "shortCode": "SYS_06",
+      "systemId": "SYS_06_thai_duong_thien_luong_卯酉",
+      "orbitId": "ORBIT_1_子午",
+      "hostKind": "DUAL_HOST",
+      "definingStars": [
+        "thai_duong",
+        "thien_luong"
+      ],
+      "oppositeStars": [],
+      "oppositeIsVcd": true,
+      "branchPairVn": "Mão/Dậu",
+      "poleA": {
+        "poleGeometry": "tuVi=Tý|seat=Dậu|opp=Mão|extEmpty=2"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Ngọ|seat=Mão|opp=Dậu|extEmpty=2"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 110,
+          "endLine": 110,
+          "locator": "w1_tongyuan_D.txt:110",
+          "spanLfSha256": "42c7a7204d0cd5d13fb76659e51c6a4443dcec86e916efc64b4e21c04f84e173",
+          "exactLineText": "4 日照雷門子辰卯地晝生富貴聲揚",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+          "startLine": 141,
+          "endLine": 141,
+          "locator": "w1_gusui_F.txt:141",
+          "spanLfSha256": "04b3000c5d360a555b000f454757e0f87c7da136a2eb676cb56239797e801086",
+          "exactLineText": "6 日照雷門榮華富貴",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 7,
+      "shortCode": "SYS_07",
+      "systemId": "SYS_07_thien_phu_liem_trinh_辰戌",
+      "orbitId": "ORBIT_1_子午",
+      "hostKind": "DUAL_HOST",
+      "definingStars": [
+        "liem_trinh",
+        "thien_phu"
+      ],
+      "oppositeStars": [
+        "that_sat"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Thìn/Tuất",
+      "poleA": {
+        "poleGeometry": "tuVi=Tý|seat=Thìn|opp=Tuất|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Ngọ|seat=Tuất|opp=Thìn|extEmpty=0"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 65,
+          "endLine": 65,
+          "locator": "w1_tongyuan_E.txt:65",
+          "spanLfSha256": "5f3a35a76bfaf2a7eec24d597d1ce5e6636bd0027aee6db2b52039fecd42584f",
+          "exactLineText": "7 廉貞白虎刑杖難逃〔如流年太歲併小限坐宮又值白虎加臨必主官非遭刑杖〕",
+          "palacesAddressed": [
+            "temporal_limit_context"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 53,
+          "endLine": 53,
+          "locator": "w1_tongyuan_D.txt:53",
+          "spanLfSha256": "59e2f2fa6e86f16ec32e25d6ff1fbe89f0f43e617e908b88117a6026ef52f8b6",
+          "exactLineText": "7 天府戌宮無殺湊甲巳人腰金又且富〔加四殺有疵〕",
+          "palacesAddressed": [
+            "unspecified_palace_general_star_verse"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 8,
+      "shortCode": "SYS_08",
+      "systemId": "SYS_08_that_sat_辰戌",
+      "orbitId": "ORBIT_1_子午",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "that_sat"
+      ],
+      "oppositeStars": [
+        "liem_trinh",
+        "thien_phu"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Thìn/Tuất",
+      "poleA": {
+        "poleGeometry": "tuVi=Tý|seat=Tuất|opp=Thìn|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Ngọ|seat=Thìn|opp=Tuất|extEmpty=0"
+      },
+      "regimeDAStatus": "NO_NON_FALSIFIED_CLASSICAL_VERSE",
+      "verifiedClassicalSpans": [],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 9,
+      "shortCode": "SYS_09",
+      "systemId": "SYS_09_thai_am_巳亥",
+      "orbitId": "ORBIT_1_子午",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "thai_am"
+      ],
+      "oppositeStars": [
+        "thien_co"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Tỵ/Hợi",
+      "poleA": {
+        "poleGeometry": "tuVi=Tý|seat=Tỵ|opp=Hợi|extEmpty=1"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Ngọ|seat=Hợi|opp=Tỵ|extEmpty=1"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 125,
+          "endLine": 125,
+          "locator": "w1_tongyuan_D.txt:125",
+          "spanLfSha256": "933c9c5447a312cdb4075d276cba0940601bcbba8fcdd8bb6f085574a9ccdb72",
+          "exactLineText": "7 月朗天門於亥地登雲職掌大權〔子生人夜時生合局不貴則大富〕",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+          "startLine": 49,
+          "endLine": 49,
+          "locator": "w1_gusui_F.txt:49",
+          "spanLfSha256": "e06ff0166b086bdda6b3d2bf62175fcea339f618ae75f8fbce6d70b62f2ed6ef",
+          "exactLineText": "1 〔假如身命巳亥遇廉貞乃爲陷地三方前後二宮又無吉／星拱夾乃爲貧賤又如身命自未至子宮遇太陰必主富〕",
+          "palacesAddressed": [
+            "menh",
+            "than"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 10,
+      "shortCode": "SYS_10",
+      "systemId": "SYS_10_thien_co_巳亥",
+      "orbitId": "ORBIT_1_子午",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "thien_co"
+      ],
+      "oppositeStars": [
+        "thai_am"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Tỵ/Hợi",
+      "poleA": {
+        "poleGeometry": "tuVi=Tý|seat=Hợi|opp=Tỵ|extEmpty=1"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Ngọ|seat=Tỵ|opp=Hợi|extEmpty=1"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 104,
+          "endLine": 104,
+          "locator": "w1_tongyuan_D.txt:104",
+          "spanLfSha256": "a3cb02e74ed9f7a2093785cc79887db2e1c8fc383614077e2e01f0e9a0e841f0",
+          "exactLineText": "10 天機巳宮酉宮逢好飲離宗奸較重",
+          "palacesAddressed": [
+            "unspecified_palace_general_star_verse"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 11,
+      "shortCode": "SYS_11",
+      "systemId": "SYS_11_thien_co_子午",
+      "orbitId": "ORBIT_2_丑未",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "thien_co"
+      ],
+      "oppositeStars": [
+        "cu_mon"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Tý/Ngọ",
+      "poleA": {
+        "poleGeometry": "tuVi=Sửu|seat=Tý|opp=Ngọ|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Mùi|seat=Ngọ|opp=Tý|extEmpty=0"
+      },
+      "regimeDAStatus": "NO_NON_FALSIFIED_CLASSICAL_VERSE",
+      "verifiedClassicalSpans": [],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 12,
+      "shortCode": "SYS_12",
+      "systemId": "SYS_12_cu_mon_子午",
+      "orbitId": "ORBIT_2_丑未",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "cu_mon"
+      ],
+      "oppositeStars": [
+        "thien_co"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Tý/Ngọ",
+      "poleA": {
+        "poleGeometry": "tuVi=Sửu|seat=Ngọ|opp=Tý|extEmpty=1"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Mùi|seat=Tý|opp=Ngọ|extEmpty=1"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 77,
+          "endLine": 77,
+          "locator": "w1_tongyuan_E.txt:77",
+          "spanLfSha256": "c21ad49589545fad4c9e9e105266b2f45520a7860807a6bd97120ffd1e629de8",
+          "exactLineText": "7 巨門子午科權祿石中隱玉福興隆〔冨丑[?]貴辛癸人上格丁[己/巳]次之丙戊主困〕",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+          "startLine": 90,
+          "endLine": 90,
+          "locator": "w1_shisi_A.txt:90",
+          "spanLfSha256": "bf66a24e9a40e3e48490a56dd2321d7a84d57a8fb33d8b998293422be051a047",
+          "exactLineText": "6 論石中隱玉格命在子午逢巨門是也",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 13,
+      "shortCode": "SYS_13",
+      "systemId": "SYS_13_tu_vi_pha_quan_丑未",
+      "orbitId": "ORBIT_2_丑未",
+      "hostKind": "DUAL_HOST",
+      "definingStars": [
+        "pha_quan",
+        "tu_vi"
+      ],
+      "oppositeStars": [
+        "thien_tuong"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Sửu/Mùi",
+      "poleA": {
+        "poleGeometry": "tuVi=Sửu|seat=Sửu|opp=Mùi|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Mùi|seat=Mùi|opp=Sửu|extEmpty=0"
+      },
+      "regimeDAStatus": "NO_NON_FALSIFIED_CLASSICAL_VERSE",
+      "verifiedClassicalSpans": [],
+      "falsifiedClassicalVariants": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 44,
+          "endLine": 44,
+          "locator": "w1_tongyuan_D.txt:44",
+          "classification": "FALSIFIED_CLASSICAL_VARIANT",
+          "geometricDetail": "紫破辰戌君臣不義 is 0/12 impossible (Tử+Phá only at Sửu/Mùi)."
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 43,
+          "endLine": 43,
+          "locator": "w1_tongyuan_D.txt:43",
+          "classification": "PARTIALLY_FALSIFIED_CLASSICAL_VARIANT",
+          "geometricDetail": "紫破命臨於辰戌丑未: 辰戌 co-residence is 0/12 impossible; 丑未 is 2/12 valid."
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 43,
+          "endLine": 44,
+          "locator": "w1_tongyuan_D.txt:43-44",
+          "classification": "PARTIALLY_FALSIFIED_CLASSICAL_VARIANT",
+          "geometricDetail": "L43 mixes 0/12 辰戌 with 2/12 丑未; L44 (紫破辰戌君臣不義) is purely 0/12 impossible."
+        }
+      ],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 14,
+      "shortCode": "SYS_14",
+      "systemId": "SYS_14_thien_tuong_丑未",
+      "orbitId": "ORBIT_2_丑未",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "thien_tuong"
+      ],
+      "oppositeStars": [
+        "pha_quan",
+        "tu_vi"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Sửu/Mùi",
+      "poleA": {
+        "poleGeometry": "tuVi=Sửu|seat=Mùi|opp=Sửu|extEmpty=1"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Mùi|seat=Sửu|opp=Mùi|extEmpty=1"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 67,
+          "endLine": 67,
+          "locator": "w1_tongyuan_D.txt:67",
+          "spanLfSha256": "cfbda78dc77cbb03ab82f01814629a555944b3035b31a8640cd85407f990876f",
+          "exactLineText": "9 〔未亥宮不貴子午卯酉皆少稱〕",
+          "palacesAddressed": [
+            "unspecified_palace_general_star_verse"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "startLine": 29,
+          "endLine": 29,
+          "locator": "w1_dingju_C.txt:29",
+          "classification": "FALSIFIED_CLASSICAL_VARIANT",
+          "geometricDetail": "Clause 1 財蔭夾印 (相守命武梁來夾) is 0/12 impossible in tuviRules.mjs (cited by SYS_05/14/22/41/56); Clause 2 日月夾財 (武守命日月來夾) is 2/12 possible (tv=Tỵ/Hợi)."
+        }
+      ],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 15,
+      "shortCode": "SYS_15",
+      "systemId": "SYS_15_thien_dong_thien_luong_寅申",
+      "orbitId": "ORBIT_2_丑未",
+      "hostKind": "DUAL_HOST",
+      "definingStars": [
+        "thien_dong",
+        "thien_luong"
+      ],
+      "oppositeStars": [],
+      "oppositeIsVcd": true,
+      "branchPairVn": "Dần/Thân",
+      "poleA": {
+        "poleGeometry": "tuVi=Sửu|seat=Thân|opp=Dần|extEmpty=1"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Mùi|seat=Dần|opp=Thân|extEmpty=1"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 83,
+          "endLine": 83,
+          "locator": "w1_tongyuan_D.txt:83",
+          "spanLfSha256": "2c0d38969c843a3eeac4e03946d647eda2692bb3264d94f298d2c9510969ff72",
+          "exactLineText": "1 天梁天馬為人飄蕩風流",
+          "palacesAddressed": [
+            "unspecified_palace_general_star_verse"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 75,
+          "endLine": 75,
+          "locator": "w1_tongyuan_D.txt:75",
+          "spanLfSha256": "35a9a5d0a205401254e4715a630a9c5f2114970248bf7a34174bed3633767a3b",
+          "exactLineText": "5 梁同機月寅申位一生吏業聰明〔吉多不論〕",
+          "palacesAddressed": [
+            "unspecified_palace_general_star_verse"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 16,
+      "shortCode": "SYS_16",
+      "systemId": "SYS_16_thien_phu_卯酉",
+      "orbitId": "ORBIT_2_丑未",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "thien_phu"
+      ],
+      "oppositeStars": [
+        "that_sat",
+        "vu_khuc"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Mão/Dậu",
+      "poleA": {
+        "poleGeometry": "tuVi=Sửu|seat=Mão|opp=Dậu|extEmpty=1"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Mùi|seat=Dậu|opp=Mão|extEmpty=1"
+      },
+      "regimeDAStatus": "NO_NON_FALSIFIED_CLASSICAL_VERSE",
+      "verifiedClassicalSpans": [],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 17,
+      "shortCode": "SYS_17",
+      "systemId": "SYS_17_vu_khuc_that_sat_卯酉",
+      "orbitId": "ORBIT_2_丑未",
+      "hostKind": "DUAL_HOST",
+      "definingStars": [
+        "that_sat",
+        "vu_khuc"
+      ],
+      "oppositeStars": [
+        "thien_phu"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Mão/Dậu",
+      "poleA": {
+        "poleGeometry": "tuVi=Sửu|seat=Dậu|opp=Mão|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Mùi|seat=Mão|opp=Dậu|extEmpty=0"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 24,
+          "endLine": 24,
+          "locator": "w1_tongyuan_E.txt:24",
+          "spanLfSha256": "f08cbf86f7f8166bf763713bac79c4e4beb82ddbe667b56749b577d2f277d3c1",
+          "exactLineText": "1 武曲七殺會擎羊因財持刀",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 21,
+          "endLine": 21,
+          "locator": "w1_tongyuan_E.txt:21",
+          "classification": "FALSIFIED_CLASSICAL_VARIANT",
+          "geometricDetail": "武曲破貞於卯地木壓雷驚 is 0/12 impossible (Liêm+Phá at Mão while Vũ sits in trine at Mùi)."
+        }
+      ],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 18,
+      "shortCode": "SYS_18",
+      "systemId": "SYS_18_thai_am_辰戌",
+      "orbitId": "ORBIT_2_丑未",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "thai_am"
+      ],
+      "oppositeStars": [
+        "thai_duong"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Thìn/Tuất",
+      "poleA": {
+        "poleGeometry": "tuVi=Sửu|seat=Thìn|opp=Tuất|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Mùi|seat=Tuất|opp=Thìn|extEmpty=0"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 136,
+          "endLine": 136,
+          "locator": "w1_tongyuan_D.txt:136",
+          "spanLfSha256": "01614ebca0895d414a1cdcd25d6427240575fd5fd6dd8fa1315a5ae5ab011d21",
+          "exactLineText": "6 日辰月戌並爭耀權祿非淺",
+          "palacesAddressed": [
+            "unspecified_palace_general_star_verse"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+          "startLine": 123,
+          "endLine": 123,
+          "locator": "w1_gusui_F.txt:123",
+          "spanLfSha256": "5e41af854686efec2aad77f065b8806099512a057521ef3ff1ee1ef3963d80d1",
+          "exactLineText": "1 〔如在未宮安命日在卯宮月在亥宮來朝照爲明珠出海／定主財官雙美如辰宮日守命戌宮月對照戌宮月守命〕",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 19,
+      "shortCode": "SYS_19",
+      "systemId": "SYS_19_thai_duong_辰戌",
+      "orbitId": "ORBIT_2_丑未",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "thai_duong"
+      ],
+      "oppositeStars": [
+        "thai_am"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Thìn/Tuất",
+      "poleA": {
+        "poleGeometry": "tuVi=Sửu|seat=Tuất|opp=Thìn|extEmpty=1"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Mùi|seat=Thìn|opp=Tuất|extEmpty=1"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 136,
+          "endLine": 136,
+          "locator": "w1_tongyuan_D.txt:136",
+          "spanLfSha256": "01614ebca0895d414a1cdcd25d6427240575fd5fd6dd8fa1315a5ae5ab011d21",
+          "exactLineText": "6 日辰月戌並爭耀權祿非淺",
+          "palacesAddressed": [
+            "unspecified_palace_general_star_verse"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+          "startLine": 68,
+          "endLine": 68,
+          "locator": "w1_gusui_F.txt:68",
+          "classification": "FALSIFIED_CLASSICAL_VARIANT",
+          "geometricDetail": "太陽在戌化科太陰在卯 is 0/12 impossible under (Sun+Moon)≡4 mod 12 (Sun=Tuất forces Moon=Thìn)."
+        }
+      ],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 20,
+      "shortCode": "SYS_20",
+      "systemId": "SYS_20_tham_lang_liem_trinh_巳亥",
+      "orbitId": "ORBIT_2_丑未",
+      "hostKind": "DUAL_HOST",
+      "definingStars": [
+        "liem_trinh",
+        "tham_lang"
+      ],
+      "oppositeStars": [],
+      "oppositeIsVcd": true,
+      "branchPairVn": "Tỵ/Hợi",
+      "poleA": {
+        "poleGeometry": "tuVi=Sửu|seat=Tỵ|opp=Hợi|extEmpty=1"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Mùi|seat=Hợi|opp=Tỵ|extEmpty=1"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 36,
+          "endLine": 36,
+          "locator": "w1_tongyuan_E.txt:36",
+          "spanLfSha256": "595f4ab6384e4038998434632b29f811e8df58a895744fd4f45ac7d4ec39b646",
+          "exactLineText": "2 貪貞巳亥加殺不為屠戶亦遭刑〔享福不久〕",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 47,
+          "endLine": 47,
+          "locator": "w1_tongyuan_E.txt:47",
+          "spanLfSha256": "74a510fe85480fe81b3b3c3cfe60f5690ead4c0da3be38402b04f7b52769023f",
+          "exactLineText": "1 貪貞同度男多浪蕩女多淫",
+          "palacesAddressed": [
+            "unspecified_palace_general_star_verse"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 21,
+      "shortCode": "SYS_21",
+      "systemId": "SYS_21_pha_quan_子午",
+      "orbitId": "ORBIT_3_寅申",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "pha_quan"
+      ],
+      "oppositeStars": [
+        "liem_trinh",
+        "thien_tuong"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Tý/Ngọ",
+      "poleA": {
+        "poleGeometry": "tuVi=Dần|seat=Tý|opp=Ngọ|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Thân|seat=Ngọ|opp=Tý|extEmpty=0"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 119,
+          "endLine": 119,
+          "locator": "w1_tongyuan_E.txt:119",
+          "spanLfSha256": "b82d73b4c3c791866872852b8830ce9aaae40dbce74accd279f11d671efcc4f6",
+          "exactLineText": "1 破軍子午宮無殺官資清顯至三公〔甲癸人合格丁[己/巳]人次之丙戊人主困〕",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 22,
+      "shortCode": "SYS_22",
+      "systemId": "SYS_22_thien_tuong_liem_trinh_子午",
+      "orbitId": "ORBIT_3_寅申",
+      "hostKind": "DUAL_HOST",
+      "definingStars": [
+        "liem_trinh",
+        "thien_tuong"
+      ],
+      "oppositeStars": [
+        "pha_quan"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Tý/Ngọ",
+      "poleA": {
+        "poleGeometry": "tuVi=Dần|seat=Ngọ|opp=Tý|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Thân|seat=Tý|opp=Ngọ|extEmpty=0"
+      },
+      "regimeDAStatus": "NO_NON_FALSIFIED_CLASSICAL_VERSE",
+      "verifiedClassicalSpans": [],
+      "falsifiedClassicalVariants": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "startLine": 29,
+          "endLine": 29,
+          "locator": "w1_dingju_C.txt:29",
+          "classification": "FALSIFIED_CLASSICAL_VARIANT",
+          "geometricDetail": "Clause 1 財蔭夾印 (相守命武梁來夾) is 0/12 impossible in tuviRules.mjs (cited by SYS_05/14/22/41/56); Clause 2 日月夾財 (武守命日月來夾) is 2/12 possible (tv=Tỵ/Hợi)."
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "startLine": 110,
+          "endLine": 110,
+          "locator": "w1_dingju_C.txt:110",
+          "classification": "FALSIFIED_CLASSICAL_VARIANT",
+          "geometricDetail": "刑囚夾印 (L110-111 身命有天相却被羊貞夾之) is 0/12 impossible: (Tướng - Liêm) is always even."
+        }
+      ],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 23,
+      "shortCode": "SYS_23",
+      "systemId": "SYS_23_thien_co_丑未",
+      "orbitId": "ORBIT_3_寅申",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "thien_co"
+      ],
+      "oppositeStars": [
+        "thien_luong"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Sửu/Mùi",
+      "poleA": {
+        "poleGeometry": "tuVi=Dần|seat=Sửu|opp=Mùi|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Thân|seat=Mùi|opp=Sửu|extEmpty=0"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 99,
+          "endLine": 99,
+          "locator": "w1_tongyuan_D.txt:99",
+          "spanLfSha256": "73fbae85598248bab83c850489ebd3105d4ce0f13698f72bcfef77b41fc04aa4",
+          "exactLineText": "5 機梁同照命身空偏宜僧道〔机同[单/巢?]守命身又逢空亡〕",
+          "palacesAddressed": [
+            "menh",
+            "than"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 24,
+      "shortCode": "SYS_24",
+      "systemId": "SYS_24_thien_luong_丑未",
+      "orbitId": "ORBIT_3_寅申",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "thien_luong"
+      ],
+      "oppositeStars": [
+        "thien_co"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Sửu/Mùi",
+      "poleA": {
+        "poleGeometry": "tuVi=Dần|seat=Mùi|opp=Sửu|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Thân|seat=Sửu|opp=Mùi|extEmpty=0"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 99,
+          "endLine": 99,
+          "locator": "w1_tongyuan_D.txt:99",
+          "spanLfSha256": "73fbae85598248bab83c850489ebd3105d4ce0f13698f72bcfef77b41fc04aa4",
+          "exactLineText": "5 機梁同照命身空偏宜僧道〔机同[单/巢?]守命身又逢空亡〕",
+          "palacesAddressed": [
+            "menh",
+            "than"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 25,
+      "shortCode": "SYS_25",
+      "systemId": "SYS_25_tu_vi_thien_phu_寅申",
+      "orbitId": "ORBIT_3_寅申",
+      "hostKind": "DUAL_HOST",
+      "definingStars": [
+        "thien_phu",
+        "tu_vi"
+      ],
+      "oppositeStars": [
+        "that_sat"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Dần/Thân",
+      "poleA": {
+        "poleGeometry": "tuVi=Dần|seat=Dần|opp=Thân|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Thân|seat=Thân|opp=Dần|extEmpty=0"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 25,
+          "endLine": 25,
+          "locator": "w1_tongyuan_D.txt:25",
+          "spanLfSha256": "8307e6680c4903641e90e005f7eebd2ca7cd0c8415a8d9c8b079a44c6f56dd8b",
+          "exactLineText": "3 紫府同宮無殺湊甲人享福終身〔紫府同在寅申宮守命六甲人富貴〕",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+          "startLine": 76,
+          "endLine": 76,
+          "locator": "w1_gusui_F.txt:76",
+          "spanLfSha256": "37bd1eb53ffd641a1ead89a5beec15a007182ffa16920dd5191c3bc880de157d",
+          "exactLineText": "2 紫府同宮終身福厚",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 26,
+      "shortCode": "SYS_26",
+      "systemId": "SYS_26_that_sat_寅申",
+      "orbitId": "ORBIT_3_寅申",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "that_sat"
+      ],
+      "oppositeStars": [
+        "thien_phu",
+        "tu_vi"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Dần/Thân",
+      "poleA": {
+        "poleGeometry": "tuVi=Dần|seat=Thân|opp=Dần|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Thân|seat=Dần|opp=Thân|extEmpty=0"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+          "startLine": 72,
+          "endLine": 75,
+          "locator": "w1_gusui_F.txt:72-75",
+          "spanLfSha256": "fa1a5dd3c88c8672b2a660fbc3f6597bd9f52bd21c746d9f2e0cb8309e42e32a",
+          "exactLineText": "11 〔假如寅申子午四宮安身命七殺值之是也亦要左右魁〕\n\n== 冊1 frame 42 R (margin: 紫微斗數全書 卷之二 三) ==\n1 〔鉞昌曲坐照拱合一生富貴榮華或遇吉限尤美若加殺／不是〕",
+          "palacesAddressed": [
+            "menh",
+            "than",
+            "temporal_limit_context"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 104,
+          "endLine": 104,
+          "locator": "w1_tongyuan_E.txt:104",
+          "spanLfSha256": "5327ebe978ffa4c5a392fbbe6dd21bcaf5edf6fb9a75e23793ecf07d4ae40e8f",
+          "exactLineText": "10 七殺重逢四殺腰陀背曲陣中亡〔殺與鈴火主陣亡又看[疾/庚]厄〕",
+          "palacesAddressed": [
+            "tat_ach"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 98,
+          "endLine": 98,
+          "locator": "w1_tongyuan_E.txt:98",
+          "spanLfSha256": "c89d7c8396ef72c14e35bd6dc64bd867c57a74c1ac888632fc04af7d11208c7c",
+          "exactLineText": "4 七殺寅申子午一生爵祿榮昌〔為七殺朝斗格〕",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+          "startLine": 71,
+          "endLine": 71,
+          "locator": "w1_gusui_F.txt:71",
+          "spanLfSha256": "e0c2ab8ba127791af3bc18da1a875b82226d2a8f479eefdf85900af9491f05e0",
+          "exactLineText": "10 七殺朝斗爵祿榮昌",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 27,
+      "shortCode": "SYS_27",
+      "systemId": "SYS_27_thai_am_卯酉",
+      "orbitId": "ORBIT_3_寅申",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "thai_am"
+      ],
+      "oppositeStars": [
+        "thien_dong"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Mão/Dậu",
+      "poleA": {
+        "poleGeometry": "tuVi=Dần|seat=Mão|opp=Dậu|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Thân|seat=Dậu|opp=Mão|extEmpty=0"
+      },
+      "regimeDAStatus": "NO_NON_FALSIFIED_CLASSICAL_VERSE",
+      "verifiedClassicalSpans": [],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 28,
+      "shortCode": "SYS_28",
+      "systemId": "SYS_28_thien_dong_卯酉",
+      "orbitId": "ORBIT_3_寅申",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "thien_dong"
+      ],
+      "oppositeStars": [
+        "thai_am"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Mão/Dậu",
+      "poleA": {
+        "poleGeometry": "tuVi=Dần|seat=Dậu|opp=Mão|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Thân|seat=Mão|opp=Dậu|extEmpty=0"
+      },
+      "regimeDAStatus": "NO_NON_FALSIFIED_CLASSICAL_VERSE",
+      "verifiedClassicalSpans": [],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 29,
+      "shortCode": "SYS_29",
+      "systemId": "SYS_29_tham_lang_辰戌",
+      "orbitId": "ORBIT_3_寅申",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "tham_lang"
+      ],
+      "oppositeStars": [
+        "vu_khuc"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Thìn/Tuất",
+      "poleA": {
+        "poleGeometry": "tuVi=Dần|seat=Thìn|opp=Tuất|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Thân|seat=Tuất|opp=Thìn|extEmpty=0"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+          "startLine": 105,
+          "endLine": 105,
+          "locator": "w1_gusui_F.txt:105",
+          "spanLfSha256": "136fde0e38051c76e6496dfc91989ad641466215f5d732b1eb0ea233d4d0f955",
+          "exactLineText": "7 〔如辰戌丑未四宮安命值此上格三方吉化拱照尤美如／卯宮安命無殺次之加羊陀劫空不是〕",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "startLine": 24,
+          "endLine": 24,
+          "locator": "w1_dingju_C.txt:24",
+          "spanLfSha256": "d7e7708b1dcd0f4df882331e7d103bdbee22ed43c59cb8e763581343209eb336",
+          "exactLineText": "3 奸盜此是刑[耶?]不必論貪狼化祿居四墓縱然遇吉亦中",
+          "palacesAddressed": [
+            "unspecified_palace_general_star_verse"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 30,
+      "shortCode": "SYS_30",
+      "systemId": "SYS_30_vu_khuc_辰戌",
+      "orbitId": "ORBIT_3_寅申",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "vu_khuc"
+      ],
+      "oppositeStars": [
+        "tham_lang"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Thìn/Tuất",
+      "poleA": {
+        "poleGeometry": "tuVi=Dần|seat=Tuất|opp=Thìn|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Thân|seat=Thìn|opp=Tuất|extEmpty=0"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+          "startLine": 87,
+          "endLine": 87,
+          "locator": "w1_gusui_F.txt:87",
+          "spanLfSha256": "6b2becb231ade5d7ef2bfc3fc9fe9a0f8df18c06a446d9d2a232d4180e87cf03",
+          "exactLineText": "1 〔假如辰戌二宮安命值之上格丑未安命次之宜見權祿／左右昌曲諸吉星則依此斷〕",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 12,
+          "endLine": 12,
+          "locator": "w1_tongyuan_E.txt:12",
+          "spanLfSha256": "f36132c390789f59881715d60e4febc43385b027dcc5080cc9f59e7e6b9abb82",
+          "exactLineText": "1 武曲廟垣威名赫奕〔辰戌丑未生人安命在辰戌丑未宮為四墓佳辰戌丑未次之〕",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 31,
+      "shortCode": "SYS_31",
+      "systemId": "SYS_31_cu_mon_巳亥",
+      "orbitId": "ORBIT_3_寅申",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "cu_mon"
+      ],
+      "oppositeStars": [
+        "thai_duong"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Tỵ/Hợi",
+      "poleA": {
+        "poleGeometry": "tuVi=Dần|seat=Tỵ|opp=Hợi|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Thân|seat=Hợi|opp=Tỵ|extEmpty=0"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 78,
+          "endLine": 78,
+          "locator": "w1_tongyuan_E.txt:78",
+          "spanLfSha256": "a7d5db3fb300fd8589109767496e1f6dd7081831435eaca346517b35a22e14c9",
+          "exactLineText": "8 巨在亥宮日命巳食祿馳名",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 79,
+          "endLine": 79,
+          "locator": "w1_tongyuan_E.txt:79",
+          "spanLfSha256": "1cfe0650639f8abac3c8ca9480b503e1b00a7f3a4b3176daee527e743833b20c",
+          "exactLineText": "9 巨在巳宮日命亥反不為佳",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 32,
+      "shortCode": "SYS_32",
+      "systemId": "SYS_32_thai_duong_巳亥",
+      "orbitId": "ORBIT_3_寅申",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "thai_duong"
+      ],
+      "oppositeStars": [
+        "cu_mon"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Tỵ/Hợi",
+      "poleA": {
+        "poleGeometry": "tuVi=Dần|seat=Hợi|opp=Tỵ|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Thân|seat=Tỵ|opp=Hợi|extEmpty=0"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 78,
+          "endLine": 78,
+          "locator": "w1_tongyuan_E.txt:78",
+          "spanLfSha256": "a7d5db3fb300fd8589109767496e1f6dd7081831435eaca346517b35a22e14c9",
+          "exactLineText": "8 巨在亥宮日命巳食祿馳名",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 79,
+          "endLine": 79,
+          "locator": "w1_tongyuan_E.txt:79",
+          "spanLfSha256": "1cfe0650639f8abac3c8ca9480b503e1b00a7f3a4b3176daee527e743833b20c",
+          "exactLineText": "9 巨在巳宮日命亥反不為佳",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 78,
+          "endLine": 79,
+          "locator": "w1_tongyuan_E.txt:78-79",
+          "spanLfSha256": "4ee6f1917c0aa289261cb536d554aeb757500541e2c55dd5b1c652bc3b54cc1c",
+          "exactLineText": "8 巨在亥宮日命巳食祿馳名\n9 巨在巳宮日命亥反不為佳",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 33,
+      "shortCode": "SYS_33",
+      "systemId": "SYS_33_thai_duong_子午",
+      "orbitId": "ORBIT_4_卯酉",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "thai_duong"
+      ],
+      "oppositeStars": [
+        "thien_luong"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Tý/Ngọ",
+      "poleA": {
+        "poleGeometry": "tuVi=Mão|seat=Tý|opp=Ngọ|extEmpty=1"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Dậu|seat=Ngọ|opp=Tý|extEmpty=1"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 111,
+          "endLine": 111,
+          "locator": "w1_tongyuan_D.txt:111",
+          "spanLfSha256": "48b8fa7040b98717b10ec98e5d0da3221d72e6ba35e7dd8acedb197aaf1a0a01",
+          "exactLineText": "5 太陽居午庚辛丁巳人富貴雙全",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 34,
+      "shortCode": "SYS_34",
+      "systemId": "SYS_34_thien_luong_子午",
+      "orbitId": "ORBIT_4_卯酉",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "thien_luong"
+      ],
+      "oppositeStars": [
+        "thai_duong"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Tý/Ngọ",
+      "poleA": {
+        "poleGeometry": "tuVi=Mão|seat=Ngọ|opp=Tý|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Dậu|seat=Tý|opp=Ngọ|extEmpty=0"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 73,
+          "endLine": 74,
+          "locator": "w1_tongyuan_D.txt:73-74",
+          "spanLfSha256": "6434835c9e09f4015812b7ad7c980227b80cb37d075913a28c6738a4bc2d226b",
+          "exactLineText": "3 天梁守照吉相逢平生福壽〔在午位極佳〕\n4 梁居午位官資清顯朝堂〔丁巳癸人合格〕",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 35,
+      "shortCode": "SYS_35",
+      "systemId": "SYS_35_thien_phu_丑未",
+      "orbitId": "ORBIT_4_卯酉",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "thien_phu"
+      ],
+      "oppositeStars": [
+        "liem_trinh",
+        "that_sat"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Sửu/Mùi",
+      "poleA": {
+        "poleGeometry": "tuVi=Mão|seat=Sửu|opp=Mùi|extEmpty=1"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Dậu|seat=Mùi|opp=Sửu|extEmpty=1"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+          "startLine": 53,
+          "endLine": 53,
+          "locator": "w1_tongyuan_H.txt:53",
+          "spanLfSha256": "e6d1d64054128137fbe4ef28155a1b3a6a284902c664f453ee23e57e1c44313b",
+          "exactLineText": "8 日月夾財加吉曜不權則富〔如財帛宮在未天府星守日 / 在午月在申夾財是也〕",
+          "palacesAddressed": [
+            "tai_bach"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 36,
+      "shortCode": "SYS_36",
+      "systemId": "SYS_36_that_sat_liem_trinh_丑未",
+      "orbitId": "ORBIT_4_卯酉",
+      "hostKind": "DUAL_HOST",
+      "definingStars": [
+        "liem_trinh",
+        "that_sat"
+      ],
+      "oppositeStars": [
+        "thien_phu"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Sửu/Mùi",
+      "poleA": {
+        "poleGeometry": "tuVi=Mão|seat=Mùi|opp=Sửu|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Dậu|seat=Sửu|opp=Mùi|extEmpty=0"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 53,
+          "endLine": 53,
+          "locator": "w1_tongyuan_E.txt:53",
+          "spanLfSha256": "cf8c6be94a1d7eaa67f38bcc020a65c533fa21db33c81f04abc9ff4e9e37636d",
+          "exactLineText": "7 廉貞申未宮無殺富貴聲揚播遠名〔雄宿朝元格加殺平常〕",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 100,
+          "endLine": 100,
+          "locator": "w1_tongyuan_E.txt:100",
+          "spanLfSha256": "06f05eecdcb14819044d8d55169b025ff83af50d32c6f07a35ad17364bb267bc",
+          "exactLineText": "6 七殺廉貞同位路上埋屍〔觀廉貞內註會耗於遷移亦然陷地加化忌尤凶〕",
+          "palacesAddressed": [
+            "thien_di"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 61,
+          "endLine": 61,
+          "locator": "w1_tongyuan_E.txt:61",
+          "classification": "FALSIFIED_CLASSICAL_VARIANT",
+          "geometricDetail": "廉貞七殺居巳亥流蕩天涯 is 0/12 impossible (Liêm+Sát only at Sửu/Mùi)."
+        }
+      ],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 37,
+      "shortCode": "SYS_37",
+      "systemId": "SYS_37_thien_co_thai_am_寅申",
+      "orbitId": "ORBIT_4_卯酉",
+      "hostKind": "DUAL_HOST",
+      "definingStars": [
+        "thai_am",
+        "thien_co"
+      ],
+      "oppositeStars": [],
+      "oppositeIsVcd": true,
+      "branchPairVn": "Dần/Thân",
+      "poleA": {
+        "poleGeometry": "tuVi=Mão|seat=Dần|opp=Thân|extEmpty=1"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Dậu|seat=Thân|opp=Dần|extEmpty=1"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 126,
+          "endLine": 126,
+          "locator": "w1_tongyuan_D.txt:126",
+          "spanLfSha256": "d688bbf91962205d5d7cf0e71a22c045ce58dd5dd65ab2360909bf72ee976c39",
+          "exactLineText": "8 月曜天梁女淫貧〔太陰寅申巳淫貧偏房侍婢若會文曲同夫宮招配賢明之夫〕",
+          "palacesAddressed": [
+            "phu_the"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 101,
+          "endLine": 101,
+          "locator": "w1_tongyuan_D.txt:101",
+          "spanLfSha256": "c8aae83cf3e859afd739af76391794702645ecfbeae7e2990bb9f890ebd09fd6",
+          "exactLineText": "7 機月同梁作吏人〔命在寅申方論加吉亦不論無吉無殺平常人加四殺空劫化忌宿為下格〕",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 38,
+      "shortCode": "SYS_38",
+      "systemId": "SYS_38_tu_vi_tham_lang_卯酉",
+      "orbitId": "ORBIT_4_卯酉",
+      "hostKind": "DUAL_HOST",
+      "definingStars": [
+        "tham_lang",
+        "tu_vi"
+      ],
+      "oppositeStars": [],
+      "oppositeIsVcd": true,
+      "branchPairVn": "Mão/Dậu",
+      "poleA": {
+        "poleGeometry": "tuVi=Mão|seat=Mão|opp=Dậu|extEmpty=1"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Dậu|seat=Dậu|opp=Mão|extEmpty=1"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "startLine": 99,
+          "endLine": 99,
+          "locator": "w1_dingju_C.txt:99",
+          "spanLfSha256": "126e9818105923725cd7bce43dda7d34b6cc550bfb0c7bfefb06ad978e84c44e",
+          "exactLineText": "7 輔弼夾帝為上品桃花犯主為至淫",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 23,
+          "endLine": 23,
+          "locator": "w1_tongyuan_D.txt:23",
+          "spanLfSha256": "a21cd74cd87d40b66bfada97ea0d4e0324e53d937aab9d62f5aed87253926c92",
+          "exactLineText": "1 紫微卯酉劫空四殺多為脫俗之僧〔四殺羊陀火鈴也〕",
+          "palacesAddressed": [
+            "unspecified_palace_general_star_verse"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 47,
+          "endLine": 47,
+          "locator": "w1_tongyuan_D.txt:47",
+          "spanLfSha256": "244972934bb3e409b32341758342e222dbc660b94642d0eb3649eb2b126d4283",
+          "exactLineText": "1 紫微貪狼為至淫男女邪淫",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 39,
+      "shortCode": "SYS_39",
+      "systemId": "SYS_39_cu_mon_辰戌",
+      "orbitId": "ORBIT_4_卯酉",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "cu_mon"
+      ],
+      "oppositeStars": [
+        "thien_dong"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Thìn/Tuất",
+      "poleA": {
+        "poleGeometry": "tuVi=Mão|seat=Thìn|opp=Tuất|extEmpty=1"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Dậu|seat=Tuất|opp=Thìn|extEmpty=1"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 86,
+          "endLine": 86,
+          "locator": "w1_tongyuan_E.txt:86",
+          "spanLfSha256": "f67fad8c2dd7c586752a20f5085b94bd8c811480cd902cc0679ab2e85b7cb847",
+          "exactLineText": "4 巨門辰宮化忌辛人命遇反為奇",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+          "startLine": 30,
+          "endLine": 30,
+          "locator": "w1_gusui_F.txt:30",
+          "spanLfSha256": "9c73ab5276174462c5d6ace14fafda8ffa5624b3c58b2b25af5b3738882386d3",
+          "exactLineText": "7 〔假如丙丁壬癸生人在辰戌安命魁鉞加夾更遇紫微天／府日月權祿左右昌曲夾身夾命是爲夾貴富貴必矣〕",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 40,
+      "shortCode": "SYS_40",
+      "systemId": "SYS_40_thien_dong_辰戌",
+      "orbitId": "ORBIT_4_卯酉",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "thien_dong"
+      ],
+      "oppositeStars": [
+        "cu_mon"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Thìn/Tuất",
+      "poleA": {
+        "poleGeometry": "tuVi=Mão|seat=Tuất|opp=Thìn|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Dậu|seat=Thìn|opp=Tuất|extEmpty=0"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 90,
+          "endLine": 90,
+          "locator": "w1_tongyuan_D.txt:90",
+          "spanLfSha256": "f990d6d1f94ab631fc1deac16ce5d396bee6d473dc550d4049da3eaa37cd30b8",
+          "exactLineText": "8 天同戌宮化忌丁人命遇反為佳",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 41,
+      "shortCode": "SYS_41",
+      "systemId": "SYS_41_thien_tuong_巳亥",
+      "orbitId": "ORBIT_4_卯酉",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "thien_tuong"
+      ],
+      "oppositeStars": [
+        "pha_quan",
+        "vu_khuc"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Tỵ/Hợi",
+      "poleA": {
+        "poleGeometry": "tuVi=Mão|seat=Tỵ|opp=Hợi|extEmpty=1"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Dậu|seat=Hợi|opp=Tỵ|extEmpty=1"
+      },
+      "regimeDAStatus": "NO_NON_FALSIFIED_CLASSICAL_VERSE",
+      "verifiedClassicalSpans": [],
+      "falsifiedClassicalVariants": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "startLine": 29,
+          "endLine": 29,
+          "locator": "w1_dingju_C.txt:29",
+          "classification": "FALSIFIED_CLASSICAL_VARIANT",
+          "geometricDetail": "Clause 1 財蔭夾印 (相守命武梁來夾) is 0/12 impossible in tuviRules.mjs (cited by SYS_05/14/22/41/56); Clause 2 日月夾財 (武守命日月來夾) is 2/12 possible (tv=Tỵ/Hợi)."
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "startLine": 110,
+          "endLine": 110,
+          "locator": "w1_dingju_C.txt:110",
+          "classification": "FALSIFIED_CLASSICAL_VARIANT",
+          "geometricDetail": "刑囚夾印 (L110-111 身命有天相却被羊貞夾之) is 0/12 impossible: (Tướng - Liêm) is always even."
+        }
+      ],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 42,
+      "shortCode": "SYS_42",
+      "systemId": "SYS_42_vu_khuc_pha_quan_巳亥",
+      "orbitId": "ORBIT_4_卯酉",
+      "hostKind": "DUAL_HOST",
+      "definingStars": [
+        "pha_quan",
+        "vu_khuc"
+      ],
+      "oppositeStars": [
+        "thien_tuong"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Tỵ/Hợi",
+      "poleA": {
+        "poleGeometry": "tuVi=Mão|seat=Hợi|opp=Tỵ|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Dậu|seat=Tỵ|opp=Hợi|extEmpty=0"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 20,
+          "endLine": 20,
+          "locator": "w1_tongyuan_E.txt:20",
+          "spanLfSha256": "015d831542c4f8268d7153cd4a8bf7887eccaf00a3cfcd16e946e74da263d0f0",
+          "exactLineText": "9 武曲破軍破祖破家勞碌",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 39,
+          "endLine": 39,
+          "locator": "w1_tongyuan_D.txt:39",
+          "spanLfSha256": "1d0634f898dfa5692f4662671a69824deb48b3d88a5d1eb65f1d30b56d9cf95c",
+          "exactLineText": "5 紫微武破會羊陀欺公禍亂〔只宜經商〕",
+          "palacesAddressed": [
+            "unspecified_palace_general_star_verse"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 21,
+          "endLine": 21,
+          "locator": "w1_tongyuan_E.txt:21",
+          "classification": "FALSIFIED_CLASSICAL_VARIANT",
+          "geometricDetail": "武曲破貞於卯地木壓雷驚 is 0/12 impossible (Liêm+Phá at Mão while Vũ sits in trine at Mùi)."
+        }
+      ],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 43,
+      "shortCode": "SYS_43",
+      "systemId": "SYS_43_thien_phu_vu_khuc_子午",
+      "orbitId": "ORBIT_5_辰戌",
+      "hostKind": "DUAL_HOST",
+      "definingStars": [
+        "thien_phu",
+        "vu_khuc"
+      ],
+      "oppositeStars": [
+        "that_sat"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Tý/Ngọ",
+      "poleA": {
+        "poleGeometry": "tuVi=Thìn|seat=Tý|opp=Ngọ|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Tuất|seat=Ngọ|opp=Tý|extEmpty=0"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 182,
+          "endLine": 182,
+          "locator": "w1_tongyuan_E.txt:182",
+          "spanLfSha256": "dbb9260c72c6524219372028b7ff6eea1c27797e31c5d6bb3ab6b6cea871e950",
+          "exactLineText": "4 祿存子午位遷移身命逢之利祿宜",
+          "palacesAddressed": [
+            "menh",
+            "than",
+            "thien_di"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 61,
+          "endLine": 61,
+          "locator": "w1_tongyuan_D.txt:61",
+          "spanLfSha256": "6776bf29f8e3fed353ead9ab2d25ead4dd425b221c1b94b35a211cc1f30b5bfe",
+          "exactLineText": "3 天府武曲居財宅更兼權祿富奢翁〔有左右祿存亦美〕",
+          "palacesAddressed": [
+            "dien_trach",
+            "tai_bach"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 44,
+      "shortCode": "SYS_44",
+      "systemId": "SYS_44_that_sat_子午",
+      "orbitId": "ORBIT_5_辰戌",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "that_sat"
+      ],
+      "oppositeStars": [
+        "thien_phu",
+        "vu_khuc"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Tý/Ngọ",
+      "poleA": {
+        "poleGeometry": "tuVi=Thìn|seat=Ngọ|opp=Tý|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Tuất|seat=Tý|opp=Ngọ|extEmpty=0"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 98,
+          "endLine": 98,
+          "locator": "w1_tongyuan_E.txt:98",
+          "spanLfSha256": "c89d7c8396ef72c14e35bd6dc64bd867c57a74c1ac888632fc04af7d11208c7c",
+          "exactLineText": "4 七殺寅申子午一生爵祿榮昌〔為七殺朝斗格〕",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 104,
+          "endLine": 104,
+          "locator": "w1_tongyuan_E.txt:104",
+          "spanLfSha256": "5327ebe978ffa4c5a392fbbe6dd21bcaf5edf6fb9a75e23793ecf07d4ae40e8f",
+          "exactLineText": "10 七殺重逢四殺腰陀背曲陣中亡〔殺與鈴火主陣亡又看[疾/庚]厄〕",
+          "palacesAddressed": [
+            "tat_ach"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 45,
+      "shortCode": "SYS_45",
+      "systemId": "SYS_45_thai_am_thai_duong_丑未",
+      "orbitId": "ORBIT_5_辰戌",
+      "hostKind": "DUAL_HOST",
+      "definingStars": [
+        "thai_am",
+        "thai_duong"
+      ],
+      "oppositeStars": [],
+      "oppositeIsVcd": true,
+      "branchPairVn": "Sửu/Mùi",
+      "poleA": {
+        "poleGeometry": "tuVi=Thìn|seat=Sửu|opp=Mùi|extEmpty=2"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Tuất|seat=Mùi|opp=Sửu|extEmpty=2"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 134,
+          "endLine": 134,
+          "locator": "w1_tongyuan_D.txt:134",
+          "spanLfSha256": "4a2a21bfba80451c2ebc16a6c8c3e36a79e527a16a657a565fc53214c78fd4ee",
+          "exactLineText": "4 日月命身居丑未三方無吉反為凶〔子午辰戌身命更佳〕",
+          "palacesAddressed": [
+            "menh",
+            "than"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 132,
+          "endLine": 133,
+          "locator": "w1_tongyuan_D.txt:132-133",
+          "spanLfSha256": "9f2fad6504a732408e2fba6c43c1082adc8490833d2081119948b3cb62177be9",
+          "exactLineText": "2 日月同未命安丑侯伯之材\n3 日月丑宮安命未公侯之器",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 46,
+      "shortCode": "SYS_46",
+      "systemId": "SYS_46_tham_lang_寅申",
+      "orbitId": "ORBIT_5_辰戌",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "tham_lang"
+      ],
+      "oppositeStars": [
+        "liem_trinh"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Dần/Thân",
+      "poleA": {
+        "poleGeometry": "tuVi=Thìn|seat=Dần|opp=Thân|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Tuất|seat=Thân|opp=Dần|extEmpty=0"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 49,
+          "endLine": 49,
+          "locator": "w1_tongyuan_E.txt:49",
+          "spanLfSha256": "1081f461db02cb627f2d6645230c76d22a26135e8fde56e245b0074894dbb844",
+          "exactLineText": "3 貪狼陀羅在寅宮號曰風流彩杖",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 35,
+          "endLine": 35,
+          "locator": "w1_tongyuan_E.txt:35",
+          "spanLfSha256": "72d31e2b1a9067eca7b3a8f0cafc62842b2308fbb42582ceacab75ab015a7d61",
+          "exactLineText": "1 貪狼加吉坐長生壽考永如彭祖〔寅午戌火生人命坐寅 / 水申金〕",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 47,
+      "shortCode": "SYS_47",
+      "systemId": "SYS_47_liem_trinh_寅申",
+      "orbitId": "ORBIT_5_辰戌",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "liem_trinh"
+      ],
+      "oppositeStars": [
+        "tham_lang"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Dần/Thân",
+      "poleA": {
+        "poleGeometry": "tuVi=Thìn|seat=Thân|opp=Dần|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Tuất|seat=Dần|opp=Thân|extEmpty=0"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 53,
+          "endLine": 53,
+          "locator": "w1_tongyuan_E.txt:53",
+          "spanLfSha256": "cf8c6be94a1d7eaa67f38bcc020a65c533fa21db33c81f04abc9ff4e9e37636d",
+          "exactLineText": "7 廉貞申未宮無殺富貴聲揚播遠名〔雄宿朝元格加殺平常〕",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 48,
+      "shortCode": "SYS_48",
+      "systemId": "SYS_48_thien_co_cu_mon_卯酉",
+      "orbitId": "ORBIT_5_辰戌",
+      "hostKind": "DUAL_HOST",
+      "definingStars": [
+        "cu_mon",
+        "thien_co"
+      ],
+      "oppositeStars": [],
+      "oppositeIsVcd": true,
+      "branchPairVn": "Mão/Dậu",
+      "poleA": {
+        "poleGeometry": "tuVi=Thìn|seat=Mão|opp=Dậu|extEmpty=2"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Tuất|seat=Dậu|opp=Mão|extEmpty=2"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 83,
+          "endLine": 83,
+          "locator": "w1_tongyuan_E.txt:83",
+          "spanLfSha256": "d48f58fe2b08d7082ea5fe3e8d507582ae2d36b86817b81a074423d5fb6d86d0",
+          "exactLineText": "1 巨机居卯乙辛[己/巳]丙至公卿〔不貴即冨甲人平常何也因甲祿到寅卯宮有擎羊破格〕",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 84,
+          "endLine": 84,
+          "locator": "w1_tongyuan_E.txt:84",
+          "spanLfSha256": "92becbf7eb004146909814dfb3e0f855831e22e001e7536766b0813edb3f533c",
+          "exactLineText": "2 巨机酉上化吉者縱有財官也不終〔如值孤貧多有壽巨冨即夭亡加化忌尤",
+          "palacesAddressed": [
+            "unspecified_palace_general_star_verse"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 95,
+          "endLine": 95,
+          "locator": "w1_tongyuan_E.txt:95",
+          "spanLfSha256": "03ecb850679b3a1494ff8acb4b30bcbeaf50632c5d651dbcac2524a5ed9d0240",
+          "exactLineText": "1 巨宿天機為破蕩〔女命巨机于卯酉雖冨貴不免淫佚陷地下賤〕",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 87,
+          "endLine": 87,
+          "locator": "w1_tongyuan_E.txt:87",
+          "classification": "FALSIFIED_CLASSICAL_VARIANT",
+          "geometricDetail": "巨机丑未為下格 is 0/12 impossible (Cự+Cơ only at Mão/Dậu)."
+        }
+      ],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 49,
+      "shortCode": "SYS_49",
+      "systemId": "SYS_49_tu_vi_thien_tuong_辰戌",
+      "orbitId": "ORBIT_5_辰戌",
+      "hostKind": "DUAL_HOST",
+      "definingStars": [
+        "thien_tuong",
+        "tu_vi"
+      ],
+      "oppositeStars": [
+        "pha_quan"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Thìn/Tuất",
+      "poleA": {
+        "poleGeometry": "tuVi=Thìn|seat=Thìn|opp=Tuất|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Tuất|seat=Tuất|opp=Thìn|extEmpty=0"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+          "startLine": 30,
+          "endLine": 30,
+          "locator": "w1_gusui_F.txt:30",
+          "spanLfSha256": "9c73ab5276174462c5d6ace14fafda8ffa5624b3c58b2b25af5b3738882386d3",
+          "exactLineText": "7 〔假如丙丁壬癸生人在辰戌安命魁鉞加夾更遇紫微天／府日月權祿左右昌曲夾身夾命是爲夾貴富貴必矣〕",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 44,
+          "endLine": 44,
+          "locator": "w1_tongyuan_D.txt:44",
+          "classification": "FALSIFIED_CLASSICAL_VARIANT",
+          "geometricDetail": "紫破辰戌君臣不義 is 0/12 impossible (Tử+Phá only at Sửu/Mùi)."
+        }
+      ],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 50,
+      "shortCode": "SYS_50",
+      "systemId": "SYS_50_pha_quan_辰戌",
+      "orbitId": "ORBIT_5_辰戌",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "pha_quan"
+      ],
+      "oppositeStars": [
+        "thien_tuong",
+        "tu_vi"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Thìn/Tuất",
+      "poleA": {
+        "poleGeometry": "tuVi=Thìn|seat=Tuất|opp=Thìn|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Tuất|seat=Thìn|opp=Tuất|extEmpty=0"
+      },
+      "regimeDAStatus": "NO_NON_FALSIFIED_CLASSICAL_VERSE",
+      "verifiedClassicalSpans": [],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 51,
+      "shortCode": "SYS_51",
+      "systemId": "SYS_51_thien_luong_巳亥",
+      "orbitId": "ORBIT_5_辰戌",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "thien_luong"
+      ],
+      "oppositeStars": [
+        "thien_dong"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Tỵ/Hợi",
+      "poleA": {
+        "poleGeometry": "tuVi=Thìn|seat=Tỵ|opp=Hợi|extEmpty=1"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Tuất|seat=Hợi|opp=Tỵ|extEmpty=1"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 72,
+          "endLine": 72,
+          "locator": "w1_tongyuan_D.txt:72",
+          "spanLfSha256": "866f225b213d6de4a16e929cefb0b952fb7fa154be0994e7cf1d9b1616cbebc2",
+          "exactLineText": "2 天梁月曜女淫貧〔梁巳亥陰寅申主淫佚不陷衣祿遂如陷下賤〕",
+          "palacesAddressed": [
+            "unspecified_palace_general_star_verse"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 83,
+          "endLine": 83,
+          "locator": "w1_tongyuan_D.txt:83",
+          "spanLfSha256": "2c0d38969c843a3eeac4e03946d647eda2692bb3264d94f298d2c9510969ff72",
+          "exactLineText": "1 天梁天馬為人飄蕩風流",
+          "palacesAddressed": [
+            "unspecified_palace_general_star_verse"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 52,
+      "shortCode": "SYS_52",
+      "systemId": "SYS_52_thien_dong_巳亥",
+      "orbitId": "ORBIT_5_辰戌",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "thien_dong"
+      ],
+      "oppositeStars": [
+        "thien_luong"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Tỵ/Hợi",
+      "poleA": {
+        "poleGeometry": "tuVi=Thìn|seat=Hợi|opp=Tỵ|extEmpty=1"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Tuất|seat=Tỵ|opp=Hợi|extEmpty=1"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 76,
+          "endLine": 76,
+          "locator": "w1_tongyuan_D.txt:76",
+          "spanLfSha256": "deece15b8e2f2b79cbd53d992bb9cdfefe085019fb299e50171125923e22225e",
+          "exactLineText": "6 梁同巳亥男多浪蕩女多淫〔加刑忌殺湊下賤〕",
+          "palacesAddressed": [
+            "unspecified_palace_general_star_verse"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 53,
+      "shortCode": "SYS_53",
+      "systemId": "SYS_53_thai_am_thien_dong_子午",
+      "orbitId": "ORBIT_6_巳亥",
+      "hostKind": "DUAL_HOST",
+      "definingStars": [
+        "thai_am",
+        "thien_dong"
+      ],
+      "oppositeStars": [],
+      "oppositeIsVcd": true,
+      "branchPairVn": "Tý/Ngọ",
+      "poleA": {
+        "poleGeometry": "tuVi=Tỵ|seat=Tý|opp=Ngọ|extEmpty=2"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Hợi|seat=Ngọ|opp=Tý|extEmpty=2"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 121,
+          "endLine": 121,
+          "locator": "w1_tongyuan_D.txt:121",
+          "spanLfSha256": "a6468d41b74a0f17fd60d788bc4b2b8e5d3f01007fa4406663cce4e8a52118b1",
+          "exactLineText": "3 太陰居子丙丁富貴忠良〔夜生人合局〕",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 88,
+          "endLine": 88,
+          "locator": "w1_tongyuan_D.txt:88",
+          "spanLfSha256": "e04a470b73a0b1b02273375f4ca6013fee4368b0e6267dd6e44e9a0209c252e1",
+          "exactLineText": "6 同[貪/會]羊陀居午位丙戊鎮禦邊疆為馬頭帶劍富且貴",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 54,
+      "shortCode": "SYS_54",
+      "systemId": "SYS_54_tham_lang_vu_khuc_丑未",
+      "orbitId": "ORBIT_6_巳亥",
+      "hostKind": "DUAL_HOST",
+      "definingStars": [
+        "tham_lang",
+        "vu_khuc"
+      ],
+      "oppositeStars": [],
+      "oppositeIsVcd": true,
+      "branchPairVn": "Sửu/Mùi",
+      "poleA": {
+        "poleGeometry": "tuVi=Tỵ|seat=Sửu|opp=Mùi|extEmpty=1"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Hợi|seat=Mùi|opp=Sửu|extEmpty=1"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 37,
+          "endLine": 37,
+          "locator": "w1_tongyuan_E.txt:37",
+          "spanLfSha256": "5de74c4e5e9ae218bb22f61069db2e0fb65928222489517d369fe87741c2c3b2",
+          "exactLineText": "3 貪武同行晚[?]景遐夷臣服〔三十年後發財坐命武曲守照辰戌佳丑未次之〕",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 38,
+          "endLine": 38,
+          "locator": "w1_tongyuan_E.txt:38",
+          "spanLfSha256": "9ba0b51bf27335006d1804360e05f0e10a6d00c135c7ef6e6010275f8d965634",
+          "exactLineText": "4 貪武先貧而後富〔利己損人命有紫府日月左右昌曲限逢祿權科則貴顯〕",
+          "palacesAddressed": [
+            "menh",
+            "temporal_limit_context"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 29,
+          "endLine": 29,
+          "locator": "w1_tongyuan_E.txt:29",
+          "spanLfSha256": "ee0a353b206934ef3da24b33b51f28209506438442f73f4c37dfea72b304dd35",
+          "exactLineText": "6 貪狼遇鈴火四墓宮豪富家資侯伯貴〔辰戌佳丑未次守照俱可〕",
+          "palacesAddressed": [
+            "unspecified_palace_general_star_verse"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 55,
+      "shortCode": "SYS_55",
+      "systemId": "SYS_55_thai_duong_cu_mon_寅申",
+      "orbitId": "ORBIT_6_巳亥",
+      "hostKind": "DUAL_HOST",
+      "definingStars": [
+        "cu_mon",
+        "thai_duong"
+      ],
+      "oppositeStars": [],
+      "oppositeIsVcd": true,
+      "branchPairVn": "Dần/Thân",
+      "poleA": {
+        "poleGeometry": "tuVi=Tỵ|seat=Dần|opp=Thân|extEmpty=3"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Hợi|seat=Thân|opp=Dần|extEmpty=3"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 73,
+          "endLine": 76,
+          "locator": "w1_tongyuan_E.txt:73-76",
+          "spanLfSha256": "010af2553f65161a590fafe713c812cae71a7db25378a49d52a08acf9354993f",
+          "exactLineText": "3 巨日寅宮立命申先驅名而食祿\n4 巨日命宮寅位食祿馳名\n5 巨日申宮立命寅馳名食祿\n6 巨日命立申宮亦妙",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 56,
+      "shortCode": "SYS_56",
+      "systemId": "SYS_56_thien_tuong_卯酉",
+      "orbitId": "ORBIT_6_巳亥",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "thien_tuong"
+      ],
+      "oppositeStars": [
+        "liem_trinh",
+        "pha_quan"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Mão/Dậu",
+      "poleA": {
+        "poleGeometry": "tuVi=Tỵ|seat=Mão|opp=Dậu|extEmpty=1"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Hợi|seat=Dậu|opp=Mão|extEmpty=1"
+      },
+      "regimeDAStatus": "NO_NON_FALSIFIED_CLASSICAL_VERSE",
+      "verifiedClassicalSpans": [],
+      "falsifiedClassicalVariants": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "startLine": 29,
+          "endLine": 29,
+          "locator": "w1_dingju_C.txt:29",
+          "classification": "FALSIFIED_CLASSICAL_VARIANT",
+          "geometricDetail": "Clause 1 財蔭夾印 (相守命武梁來夾) is 0/12 impossible in tuviRules.mjs (cited by SYS_05/14/22/41/56); Clause 2 日月夾財 (武守命日月來夾) is 2/12 possible (tv=Tỵ/Hợi)."
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "startLine": 110,
+          "endLine": 110,
+          "locator": "w1_dingju_C.txt:110",
+          "classification": "FALSIFIED_CLASSICAL_VARIANT",
+          "geometricDetail": "刑囚夾印 (L110-111 身命有天相却被羊貞夾之) is 0/12 impossible: (Tướng - Liêm) is always even."
+        }
+      ],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 57,
+      "shortCode": "SYS_57",
+      "systemId": "SYS_57_liem_trinh_pha_quan_卯酉",
+      "orbitId": "ORBIT_6_巳亥",
+      "hostKind": "DUAL_HOST",
+      "definingStars": [
+        "liem_trinh",
+        "pha_quan"
+      ],
+      "oppositeStars": [
+        "thien_tuong"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Mão/Dậu",
+      "poleA": {
+        "poleGeometry": "tuVi=Tỵ|seat=Dậu|opp=Mão|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Hợi|seat=Mão|opp=Dậu|extEmpty=0"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 54,
+          "endLine": 54,
+          "locator": "w1_tongyuan_E.txt:54",
+          "spanLfSha256": "c9972a87c19831edb2e41cc8a2f1086d379c01b9951186456ad119ad1316fa12",
+          "exactLineText": "8 廉貞卯酉宮加殺公胥無[向/面]官人〔或巧藝人〕",
+          "palacesAddressed": [
+            "unspecified_palace_general_star_verse"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 21,
+          "endLine": 21,
+          "locator": "w1_tongyuan_E.txt:21",
+          "classification": "FALSIFIED_CLASSICAL_VARIANT",
+          "geometricDetail": "武曲破貞於卯地木壓雷驚 is 0/12 impossible (Liêm+Phá at Mão while Vũ sits in trine at Mùi)."
+        }
+      ],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 58,
+      "shortCode": "SYS_58",
+      "systemId": "SYS_58_thien_co_thien_luong_辰戌",
+      "orbitId": "ORBIT_6_巳亥",
+      "hostKind": "DUAL_HOST",
+      "definingStars": [
+        "thien_co",
+        "thien_luong"
+      ],
+      "oppositeStars": [],
+      "oppositeIsVcd": true,
+      "branchPairVn": "Thìn/Tuất",
+      "poleA": {
+        "poleGeometry": "tuVi=Tỵ|seat=Thìn|opp=Tuất|extEmpty=2"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Hợi|seat=Tuất|opp=Thìn|extEmpty=2"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 97,
+          "endLine": 97,
+          "locator": "w1_tongyuan_D.txt:97",
+          "spanLfSha256": "1d5396dd17421ba7f1edfe4022f086161703925b75cf909df3c75cc3476e592f",
+          "exactLineText": "3 機梁會合善談兵居戌亦為美論〔孟子遷移戌宮有机梁〕",
+          "palacesAddressed": [
+            "menh",
+            "thien_di"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+          "startLine": 30,
+          "endLine": 30,
+          "locator": "w1_gusui_F.txt:30",
+          "spanLfSha256": "9c73ab5276174462c5d6ace14fafda8ffa5624b3c58b2b25af5b3738882386d3",
+          "exactLineText": "7 〔假如丙丁壬癸生人在辰戌安命魁鉞加夾更遇紫微天／府日月權祿左右昌曲夾身夾命是爲夾貴富貴必矣〕",
+          "palacesAddressed": [
+            "menh"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 99,
+          "endLine": 100,
+          "locator": "w1_tongyuan_D.txt:99-100",
+          "spanLfSha256": "219903a91ef3f9c65bef8e5e717ec77feac3088c1ce48e13f16ef0bbe8459c93",
+          "exactLineText": "5 機梁同照命身空偏宜僧道〔机同[单/巢?]守命身又逢空亡〕\n6 機梁七殺破軍沖羽客僧流命所逢〔若無帝座加太陽吉〕",
+          "palacesAddressed": [
+            "menh",
+            "than"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 59,
+      "shortCode": "SYS_59",
+      "systemId": "SYS_59_tu_vi_that_sat_巳亥",
+      "orbitId": "ORBIT_6_巳亥",
+      "hostKind": "DUAL_HOST",
+      "definingStars": [
+        "that_sat",
+        "tu_vi"
+      ],
+      "oppositeStars": [
+        "thien_phu"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Tỵ/Hợi",
+      "poleA": {
+        "poleGeometry": "tuVi=Tỵ|seat=Tỵ|opp=Hợi|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Hợi|seat=Hợi|opp=Tỵ|extEmpty=0"
+      },
+      "regimeDAStatus": "VERIFIED_CLASSICAL_AXIS_VERSE",
+      "verifiedClassicalSpans": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 41,
+          "endLine": 41,
+          "locator": "w1_tongyuan_D.txt:41",
+          "spanLfSha256": "90dcc9fb492bdd127debb300a964828d0aae1f91229dc3f56c587b15f27bae3f",
+          "exactLineText": "7 紫微七殺化權反作禎祥",
+          "palacesAddressed": [
+            "unspecified_palace_general_star_verse"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 42,
+          "endLine": 42,
+          "locator": "w1_tongyuan_D.txt:42",
+          "spanLfSha256": "418424eac484bca647692d085c6ef65c8774179ce3b615256aee7b6752277419",
+          "exactLineText": "8 紫微七殺加空亡虛名受蔭",
+          "palacesAddressed": [
+            "unspecified_palace_general_star_verse"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        },
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 50,
+          "endLine": 50,
+          "locator": "w1_tongyuan_D.txt:50",
+          "spanLfSha256": "9f40cdd717e19635ba9a9d36c375be669defb8a3274fb2611bf28e3594e21237",
+          "exactLineText": "4 宮及巳亥加四殺美玉瑕玷日後不美",
+          "palacesAddressed": [
+            "unspecified_palace_general_star_verse"
+          ],
+          "sourceAttribution": "Nam Phái / Tử Vi Đẩu Số Toàn Thư (W1/J2)"
+        }
+      ],
+      "falsifiedClassicalVariants": [],
+      "errataNotes": []
+    },
+    {
+      "systemIndex": 60,
+      "shortCode": "SYS_60",
+      "systemId": "SYS_60_thien_phu_巳亥",
+      "orbitId": "ORBIT_6_巳亥",
+      "hostKind": "SOLO_HOST",
+      "definingStars": [
+        "thien_phu"
+      ],
+      "oppositeStars": [
+        "that_sat",
+        "tu_vi"
+      ],
+      "oppositeIsVcd": false,
+      "branchPairVn": "Tỵ/Hợi",
+      "poleA": {
+        "poleGeometry": "tuVi=Tỵ|seat=Hợi|opp=Tỵ|extEmpty=1"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Hợi|seat=Tỵ|opp=Hợi|extEmpty=1"
+      },
+      "regimeDAStatus": "NO_NON_FALSIFIED_CLASSICAL_VERSE",
+      "verifiedClassicalSpans": [],
+      "falsifiedClassicalVariants": [
+        {
+          "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 27,
+          "endLine": 27,
+          "locator": "w1_tongyuan_D.txt:27",
+          "classification": "FALSIFIED_CLASSICAL_VARIANT",
+          "geometricDetail": "紫府同臨巳亥: co-resident Tử+Phủ at Tỵ/Hợi is 0/12 impossible (they sit opposite in 2/12 orbits)."
+        }
+      ],
+      "errataNotes": []
+    }
+  ],
+  "vcdAxes": [
+    {
+      "vcdAxisIndex": 1,
+      "vcdSystemId": "VCD_ORBIT_1_子午_丑未_OPP_cu_mon_thien_dong",
+      "orbitId": "ORBIT_1_子午",
+      "emptyBranchesVn": "Sửu/Mùi",
+      "borrowedOppositeStars": [
+        "cu_mon",
+        "thien_dong"
+      ],
+      "poleA": {
+        "poleGeometry": "tuVi=Tý|seat=Sửu|opp=Mùi|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Ngọ|seat=Mùi|opp=Sửu|extEmpty=0"
+      }
+    },
+    {
+      "vcdAxisIndex": 2,
+      "vcdSystemId": "VCD_ORBIT_1_子午_卯酉_OPP_thai_duong_thien_luong",
+      "orbitId": "ORBIT_1_子午",
+      "emptyBranchesVn": "Mão/Dậu",
+      "borrowedOppositeStars": [
+        "thai_duong",
+        "thien_luong"
+      ],
+      "poleA": {
+        "poleGeometry": "tuVi=Tý|seat=Mão|opp=Dậu|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Ngọ|seat=Dậu|opp=Mão|extEmpty=0"
+      }
+    },
+    {
+      "vcdAxisIndex": 3,
+      "vcdSystemId": "VCD_ORBIT_2_丑未_寅申_OPP_thien_dong_thien_luong",
+      "orbitId": "ORBIT_2_丑未",
+      "emptyBranchesVn": "Dần/Thân",
+      "borrowedOppositeStars": [
+        "thien_dong",
+        "thien_luong"
+      ],
+      "poleA": {
+        "poleGeometry": "tuVi=Sửu|seat=Dần|opp=Thân|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Mùi|seat=Thân|opp=Dần|extEmpty=0"
+      }
+    },
+    {
+      "vcdAxisIndex": 4,
+      "vcdSystemId": "VCD_ORBIT_2_丑未_巳亥_OPP_tham_lang_liem_trinh",
+      "orbitId": "ORBIT_2_丑未",
+      "emptyBranchesVn": "Hợi/Tỵ",
+      "borrowedOppositeStars": [
+        "liem_trinh",
+        "tham_lang"
+      ],
+      "poleA": {
+        "poleGeometry": "tuVi=Sửu|seat=Hợi|opp=Tỵ|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Mùi|seat=Tỵ|opp=Hợi|extEmpty=0"
+      }
+    },
+    {
+      "vcdAxisIndex": 5,
+      "vcdSystemId": "VCD_ORBIT_4_卯酉_寅申_OPP_thien_co_thai_am",
+      "orbitId": "ORBIT_4_卯酉",
+      "emptyBranchesVn": "Thân/Dần",
+      "borrowedOppositeStars": [
+        "thai_am",
+        "thien_co"
+      ],
+      "poleA": {
+        "poleGeometry": "tuVi=Mão|seat=Thân|opp=Dần|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Dậu|seat=Dần|opp=Thân|extEmpty=0"
+      }
+    },
+    {
+      "vcdAxisIndex": 6,
+      "vcdSystemId": "VCD_ORBIT_4_卯酉_卯酉_OPP_tu_vi_tham_lang",
+      "orbitId": "ORBIT_4_卯酉",
+      "emptyBranchesVn": "Dậu/Mão",
+      "borrowedOppositeStars": [
+        "tham_lang",
+        "tu_vi"
+      ],
+      "poleA": {
+        "poleGeometry": "tuVi=Mão|seat=Dậu|opp=Mão|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Dậu|seat=Mão|opp=Dậu|extEmpty=0"
+      }
+    },
+    {
+      "vcdAxisIndex": 7,
+      "vcdSystemId": "VCD_ORBIT_5_辰戌_丑未_OPP_thai_am_thai_duong",
+      "orbitId": "ORBIT_5_辰戌",
+      "emptyBranchesVn": "Mùi/Sửu",
+      "borrowedOppositeStars": [
+        "thai_am",
+        "thai_duong"
+      ],
+      "poleA": {
+        "poleGeometry": "tuVi=Thìn|seat=Mùi|opp=Sửu|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Tuất|seat=Sửu|opp=Mùi|extEmpty=0"
+      }
+    },
+    {
+      "vcdAxisIndex": 8,
+      "vcdSystemId": "VCD_ORBIT_5_辰戌_卯酉_OPP_thien_co_cu_mon",
+      "orbitId": "ORBIT_5_辰戌",
+      "emptyBranchesVn": "Dậu/Mão",
+      "borrowedOppositeStars": [
+        "cu_mon",
+        "thien_co"
+      ],
+      "poleA": {
+        "poleGeometry": "tuVi=Thìn|seat=Dậu|opp=Mão|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Tuất|seat=Mão|opp=Dậu|extEmpty=0"
+      }
+    },
+    {
+      "vcdAxisIndex": 9,
+      "vcdSystemId": "VCD_ORBIT_6_巳亥_子午_OPP_thai_am_thien_dong",
+      "orbitId": "ORBIT_6_巳亥",
+      "emptyBranchesVn": "Ngọ/Tý",
+      "borrowedOppositeStars": [
+        "thai_am",
+        "thien_dong"
+      ],
+      "poleA": {
+        "poleGeometry": "tuVi=Tỵ|seat=Ngọ|opp=Tý|extEmpty=1"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Hợi|seat=Tý|opp=Ngọ|extEmpty=1"
+      }
+    },
+    {
+      "vcdAxisIndex": 10,
+      "vcdSystemId": "VCD_ORBIT_6_巳亥_丑未_OPP_tham_lang_vu_khuc",
+      "orbitId": "ORBIT_6_巳亥",
+      "emptyBranchesVn": "Mùi/Sửu",
+      "borrowedOppositeStars": [
+        "tham_lang",
+        "vu_khuc"
+      ],
+      "poleA": {
+        "poleGeometry": "tuVi=Tỵ|seat=Mùi|opp=Sửu|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Hợi|seat=Sửu|opp=Mùi|extEmpty=0"
+      }
+    },
+    {
+      "vcdAxisIndex": 11,
+      "vcdSystemId": "VCD_ORBIT_6_巳亥_寅申_OPP_thai_duong_cu_mon",
+      "orbitId": "ORBIT_6_巳亥",
+      "emptyBranchesVn": "Thân/Dần",
+      "borrowedOppositeStars": [
+        "cu_mon",
+        "thai_duong"
+      ],
+      "poleA": {
+        "poleGeometry": "tuVi=Tỵ|seat=Thân|opp=Dần|extEmpty=0"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Hợi|seat=Dần|opp=Thân|extEmpty=0"
+      }
+    },
+    {
+      "vcdAxisIndex": 12,
+      "vcdSystemId": "VCD_ORBIT_6_巳亥_辰戌_OPP_thien_co_thien_luong",
+      "orbitId": "ORBIT_6_巳亥",
+      "emptyBranchesVn": "Tuất/Thìn",
+      "borrowedOppositeStars": [
+        "thien_co",
+        "thien_luong"
+      ],
+      "poleA": {
+        "poleGeometry": "tuVi=Tỵ|seat=Tuất|opp=Thìn|extEmpty=1"
+      },
+      "poleB": {
+        "poleGeometry": "tuVi=Hợi|seat=Thìn|opp=Tuất|extEmpty=1"
+      }
+    }
+  ]
+}

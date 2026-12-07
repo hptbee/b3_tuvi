@@ -1,0 +1,275 @@
+// Unified Phase D & Phase G Shared Structural API Helper (`/api/advanced-structural` contract).
+// Server-only `options.authority` seam defaults to the pinned published combined authority (`publishedAuthority.js`)
+// when omitted, and strictly fails closed when explicitly passed null/forged/missing required Scope-005 keys.
+// Never accepts client-forged pre-cast charts (`chart` / `input.palaces`): always casts server-side from raw birth input.
+// Never reads authority or permission flags from untrusted request payloads. Zero V3 release mutation.
+
+import { convertB3, isB3LunarYearUncertain } from '../../../calendar/b3Calendar.js';
+import { hourBranchIndex } from '../../../engine/hourBranch.js';
+import { normalizeChart } from '../../../engine/normalizeChart.js';
+import { calculateTuVi } from '../../../engine/tuviRules.mjs';
+import { isPlainRecord, snapshotData } from '../plainSnapshot.js';
+import { getCachedPublishedDomainAuthority, loadPublishedDomainAuthority } from '../domainContracts/publishedAuthority.js';
+import { evaluateSharedTinhHe60 } from '../starSystems60/sharedTinhHeRuntime.js';
+import { evaluateSharedTuHoaPhiTinh } from '../tuHoaPhiTinh/sharedTuHoaPhiTinhRuntime.js';
+
+function deepFreeze(value, seen = new WeakSet()) {
+    if (value !== null && typeof value === 'object' && !seen.has(value)) {
+        seen.add(value);
+        if (!Object.isFrozen(value)) {
+            for (const child of Object.values(value)) {
+                deepFreeze(child, seen);
+            }
+            Object.freeze(value);
+        }
+    }
+    return value;
+}
+
+export const ADVANCED_STRUCTURAL_SCHEMA = 'b3.shared.advanced-structural/1';
+export const ADVANCED_STRUCTURAL_MAX_BYTES = 256 * 1024;
+
+const ALLOWED_REQUEST_KEYS = new Set(['input', 'palaceId', 'tuHoaProfileId', 'schoolView', 'timing', 'layer']);
+const ALLOWED_BIRTH_INPUT_KEYS = new Set(['day', 'month', 'year', 'hour', 'gender', 'name']);
+const ALLOWED_OPTIONS_KEYS = new Set(['authority', 'reloadAuthority', 'palaceId', 'tuHoaProfileId', 'schoolView', 'timing', 'layer']);
+const SPOOF_KEY_RX = /authority|adopted|approved|allow|bypass|override|grant|releas|verif|spoof|winner/i;
+
+function resolveServerAuthority(options) {
+    if (options && typeof options === 'object' && Object.hasOwn(options, 'authority')) {
+        return options.authority;
+    }
+    if (options && typeof options === 'object' && options.reloadAuthority === true) {
+        return loadPublishedDomainAuthority();
+    }
+    return getCachedPublishedDomainAuthority();
+}
+
+function castBirthInputServerSide(rawInput) {
+    if (!isPlainRecord(rawInput)) {
+        return { ok: false, status: 'BLOCKED', reasonCode: 'MISSING_BIRTH_INPUT' };
+    }
+    if (Object.hasOwn(rawInput, 'palaces') || Object.hasOwn(rawInput, 'chart') || Object.hasOwn(rawInput, 'normalizedChart')) {
+        return { ok: false, status: 'BLOCKED', reasonCode: 'BLOCKED_CLIENT_CHART_FORBIDDEN' };
+    }
+    for (const k of Object.keys(rawInput)) {
+        if (!ALLOWED_BIRTH_INPUT_KEYS.has(k)) {
+            return {
+                ok: false,
+                status: 'BLOCKED',
+                reasonCode: SPOOF_KEY_RX.test(k) ? 'AUTHORITY_SPOOFING_FORBIDDEN' : 'UNKNOWN_BIRTH_INPUT_KEY',
+            };
+        }
+    }
+    const { day, month, year, hour, gender } = rawInput;
+    if (
+        ![day, month, year, hour, gender].every(Number.isSafeInteger)
+        || ![1, -1].includes(gender)
+        || hour < 0
+        || hour > 23
+        || (rawInput.name !== undefined && (typeof rawInput.name !== 'string' || rawInput.name.length > 100))
+    ) {
+        return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_BIRTH_INPUT' };
+    }
+    if (isB3LunarYearUncertain({ day, month, year })) {
+        return { ok: false, status: 'UNRESOLVED', reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
+    }
+    const b3 = convertB3({ day, month, year });
+    if (!b3.ok) {
+        return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_BIRTH_INPUT' };
+    }
+    if (b3.calendar?.certainty !== 'COMPUTED') {
+        return { ok: false, status: 'UNRESOLVED', reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
+    }
+    const ld = b3.lunar;
+    const tv = calculateTuVi(
+        ld.canIndex,
+        ld.chiIndex,
+        ld.lunarDay,
+        ld.lunarMonth,
+        hourBranchIndex(hour),
+        gender,
+        ld.isLeapMonth,
+    );
+    const normalized = normalizeChart({
+        tuviInfo: tv,
+        lunarInfo: ld,
+        input: { name: '', day, month, year, hour, gender },
+    });
+    if (!normalized.ok) {
+        return { ok: false, status: 'BLOCKED', reasonCode: 'CHART_CAST_FAILED' };
+    }
+    return { ok: true, chart: normalized };
+}
+
+/**
+ * Evaluates both Phase D (60 Tinh Hệ Two-Regime) and Phase G (Natal Tứ Hóa, Topology-Only Phi Tinh,
+ * School-Isolated Lai Nhân Cung) for a cast chart or solar birth input.
+ */
+export function evaluateAdvancedStructural(rawChartOrBirth, options = {}) {
+    if (!isPlainRecord(options)) {
+        return deepFreeze({
+            schemaVersion: ADVANCED_STRUCTURAL_SCHEMA,
+            ok: false,
+            status: 'BLOCKED',
+            reasonCode: 'INVALID_OPTIONS',
+        });
+    }
+    for (const k of Object.keys(options)) {
+        if (!ALLOWED_OPTIONS_KEYS.has(k)) {
+            return deepFreeze({
+                schemaVersion: ADVANCED_STRUCTURAL_SCHEMA,
+                ok: false,
+                status: 'BLOCKED',
+                reasonCode: SPOOF_KEY_RX.test(k) ? 'AUTHORITY_SPOOFING_FORBIDDEN' : 'UNKNOWN_OPTION_KEY',
+            });
+        }
+    }
+
+    const authority = resolveServerAuthority(options);
+    const tinhHe60 = evaluateSharedTinhHe60(rawChartOrBirth, {
+        authority,
+        ...(options.palaceId !== undefined ? { palaceId: options.palaceId } : {}),
+    });
+    const tuHoaPhiTinh = evaluateSharedTuHoaPhiTinh(rawChartOrBirth, {
+        authority,
+        ...(options.timing !== undefined ? { timing: options.timing } : {}),
+        ...(options.layer !== undefined ? { layer: options.layer } : {}),
+        ...(options.tuHoaProfileId !== undefined ? { tuHoaProfileId: options.tuHoaProfileId } : {}),
+        ...(options.schoolView !== undefined ? { schoolView: options.schoolView } : {}),
+    });
+
+    const ok = tinhHe60.ok === true && tuHoaPhiTinh.ok === true;
+    const status = ok
+        ? 'EVALUATED_ADVANCED_STRUCTURAL'
+        : (!tinhHe60.ok ? tinhHe60.status : tuHoaPhiTinh.status);
+    const reasonCode = ok
+        ? null
+        : (!tinhHe60.ok ? tinhHe60.reasonCode : tuHoaPhiTinh.reasonCode);
+
+    const dto = {
+        schemaVersion: ADVANCED_STRUCTURAL_SCHEMA,
+        ok,
+        status,
+        reasonCode,
+        publication: 'WITHHELD',
+        editorialRelease: 'WITHHELD',
+        scoring: 'NONE',
+        netting: false,
+        winner: null,
+        phaseDTinhHe60: tinhHe60,
+        phaseGTuHoaPhiTinh: tuHoaPhiTinh,
+    };
+
+    const bytes = Buffer.byteLength(JSON.stringify(dto));
+    if (bytes > ADVANCED_STRUCTURAL_MAX_BYTES) {
+        return deepFreeze({
+            schemaVersion: ADVANCED_STRUCTURAL_SCHEMA,
+            ok: false,
+            status: 'BLOCKED',
+            reasonCode: 'RESPONSE_LIMIT_EXCEEDED',
+        });
+    }
+    return deepFreeze(dto);
+}
+
+/**
+ * Pure request helper for `/api/advanced-structural` endpoints.
+ * Rejects client-forged pre-cast charts fail-closed, validates raw birth `input`, casts strictly server-side,
+ * rejects spoofed authority/permission keys, and injects only server-owned authority.
+ */
+export function handleAdvancedStructuralRequest(rawBody, serverOptions = {}) {
+    if (serverOptions !== undefined && serverOptions !== null && !isPlainRecord(serverOptions)) {
+        return deepFreeze({
+            httpStatus: 400,
+            body: {
+                schemaVersion: ADVANCED_STRUCTURAL_SCHEMA,
+                ok: false,
+                status: 'BLOCKED',
+                reasonCode: 'INVALID_SERVER_OPTIONS',
+            },
+        });
+    }
+    const safeServerOpts = serverOptions && typeof serverOptions === 'object' ? serverOptions : {};
+
+    const snap = snapshotData(rawBody, {
+        nodes: 256,
+        depth: 6,
+        keys: 16,
+        string: 256,
+        allowUndefined: false,
+        truncate: false,
+    });
+    if (!snap.ok || !isPlainRecord(snap.value)) {
+        return deepFreeze({
+            httpStatus: 400,
+            body: {
+                schemaVersion: ADVANCED_STRUCTURAL_SCHEMA,
+                ok: false,
+                status: 'BLOCKED',
+                reasonCode: 'INVALID_REQUEST_BODY',
+            },
+        });
+    }
+
+    const reqObj = snap.value;
+    if (Object.hasOwn(reqObj, 'chart') || Object.hasOwn(reqObj, 'normalizedChart') || Object.hasOwn(reqObj, 'palaces')) {
+        return deepFreeze({
+            httpStatus: 400,
+            body: {
+                schemaVersion: ADVANCED_STRUCTURAL_SCHEMA,
+                ok: false,
+                status: 'BLOCKED',
+                reasonCode: 'BLOCKED_CLIENT_CHART_FORBIDDEN',
+            },
+        });
+    }
+
+    for (const k of Object.keys(reqObj)) {
+        if (!ALLOWED_REQUEST_KEYS.has(k)) {
+            return deepFreeze({
+                httpStatus: 400,
+                body: {
+                    schemaVersion: ADVANCED_STRUCTURAL_SCHEMA,
+                    ok: false,
+                    status: 'BLOCKED',
+                    reasonCode: SPOOF_KEY_RX.test(k) ? 'AUTHORITY_SPOOFING_FORBIDDEN' : 'UNKNOWN_REQUEST_KEY',
+                },
+            });
+        }
+    }
+
+    const castRes = castBirthInputServerSide(reqObj.input);
+    if (!castRes.ok) {
+        return deepFreeze({
+            httpStatus: 400,
+            body: {
+                schemaVersion: ADVANCED_STRUCTURAL_SCHEMA,
+                ok: false,
+                status: castRes.status,
+                reasonCode: castRes.reasonCode,
+            },
+        });
+    }
+
+    const evalOpts = {
+        ...(Object.hasOwn(safeServerOpts, 'authority') ? { authority: safeServerOpts.authority } : {}),
+        ...(safeServerOpts.reloadAuthority === true ? { reloadAuthority: true } : {}),
+        ...(reqObj.palaceId !== undefined ? { palaceId: reqObj.palaceId } : {}),
+        ...(reqObj.tuHoaProfileId !== undefined ? { tuHoaProfileId: reqObj.tuHoaProfileId } : {}),
+        ...(reqObj.schoolView !== undefined ? { schoolView: reqObj.schoolView } : {}),
+        ...(reqObj.timing !== undefined ? { timing: reqObj.timing } : {}),
+        ...(reqObj.layer !== undefined ? { layer: reqObj.layer } : {}),
+    };
+
+    const result = evaluateAdvancedStructural(castRes.chart, evalOpts);
+    const httpStatus = result.ok
+        ? 200
+        : result.status === 'UNRESOLVED_AUTHORITY' || result.status === 'WITHHELD'
+            ? 403
+            : 400;
+
+    return deepFreeze({
+        httpStatus,
+        body: result,
+    });
+}
