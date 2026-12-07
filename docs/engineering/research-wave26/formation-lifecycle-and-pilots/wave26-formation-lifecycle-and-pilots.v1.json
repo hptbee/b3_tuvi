@@ -1,0 +1,141 @@
+{
+  "schema": "b3.research-wave26.formation-lifecycle-and-pilots/1",
+  "ok": true,
+  "allChecksPassed": true,
+  "workstream": "Anti 3 Phase 2 PR 2 — Phase B: 63-Entry Formation Lifecycle Matrix, Unified Thanh-Pha-Bien Engine, P0 FD-P3-28 & Tier-1/Tier-2 Cohorts",
+  "modulesVerified": {
+    "canonicalLifecycleEngine": {
+      "path": "backend/private/formationsV3Ext/canonicalLifecycleEngine.js",
+      "schema": "b3.formations-ast.canonical-lifecycle/1",
+      "catalogSchema": "b3.formations-ast.catalog-63-lifecycle/1",
+      "canonicalStateCount": 9,
+      "catalogClassificationCount": 10,
+      "unifiedSourceTaxonomies": [
+        "FORMATIONS_V3_STRUCTURE",
+        "FORMATIONS_V3_EXT_EVALUATE",
+        "TRUNG_CHAU_60_STATE_MACHINE",
+        "WAVE12_EXT_PRIVATE",
+        "WAVE16_EXT_PRIVATE"
+      ]
+    },
+    "declarativePhaseCatalog": {
+      "path": "backend/private/formationsV3Ext/declarativePhaseCatalog.js",
+      "schema": "b3.formations-ast.declarative-phase-catalog/1",
+      "specCount": 18,
+      "formationIds": [
+        "combo_28",
+        "combo_07",
+        "combo_12",
+        "combo_55",
+        "patterns-19",
+        "patterns-20",
+        "dinggui-04",
+        "dinggui-05",
+        "dinggui-18",
+        "dingfu-03",
+        "dingfu-05",
+        "combo_01",
+        "combo_10",
+        "combo_15",
+        "combo_22",
+        "combo_41a",
+        "combo_44",
+        "combo_46"
+      ]
+    }
+  },
+  "phaseB1Catalog63LifecycleSummary": {
+    "ok": true,
+    "totalCatalogEntries": 63,
+    "structuralDispositionFormula": "36 + 12 + 10 + 1 + 4 = 63 / 63",
+    "liveReleasedP3FormationsCount": 0,
+    "conflates63DispositionWith63Released": false,
+    "countsByClassification": {
+      "STRUCTURALLY_IMPLEMENTED": 58,
+      "SOURCE_SUPPORTED": 23,
+      "CONDITIONS_COMPLETE": 1,
+      "REVIEW_READY": 1,
+      "RELEASE_ELIGIBLE": 1,
+      "RELEASED": 0,
+      "TEMPORAL_ONLY": 1,
+      "REMAPPED": 1,
+      "DEPRECATED": 3,
+      "EXTERNALLY_BLOCKED": 57
+    },
+    "mutuallyExclusivePrimaryCounts": {
+      "STRUCTURALLY_IMPLEMENTED": 0,
+      "SOURCE_SUPPORTED": 0,
+      "CONDITIONS_COMPLETE": 0,
+      "REVIEW_READY": 0,
+      "RELEASE_ELIGIBLE": 1,
+      "RELEASED": 0,
+      "TEMPORAL_ONLY": 1,
+      "REMAPPED": 1,
+      "DEPRECATED": 3,
+      "EXTERNALLY_BLOCKED": 57
+    },
+    "cohorts": {
+      "p0PilotReviewReady": [
+        "combo_28"
+      ],
+      "tier1D2p3ConflictTiebreak": [
+        "combo_07",
+        "combo_12",
+        "combo_55"
+      ],
+      "temporalOnly": [
+        "combo_21"
+      ],
+      "remapped": [
+        "combo_52"
+      ],
+      "deprecated": [
+        "combo_31",
+        "combo_42",
+        "combo_51"
+      ]
+    },
+    "reconciliationDigestSha256": "4531217e97121d539ec4ed181c8329c7a4a6713b04bc9438570d15ec7245d268"
+  },
+  "phaseB2DeclarativeParityChecks": {
+    "catalogSpecCountIs18": true,
+    "combo01Wave25BreakerParity": true,
+    "combo10DayBoundaryNightParity": true,
+    "combo15ClosedVsD3Probe": true,
+    "combo22D3FailClosedParity": true,
+    "combo41aEvaluatesCleanly": true,
+    "combo44TuHoaOnStarBinding": true,
+    "combo46ParityWithWave24": true
+  },
+  "phaseB3Invariants": {
+    "primaryStarsAloneNeverThanhCach": true,
+    "singleAdverseStarNeverAutoPhaCach": true,
+    "polarityContrastNeverAutoBienCach": true,
+    "breakAndRescueBothPreservedNonNetted": true,
+    "allTaxonomyMappingsValid": true
+  },
+  "phaseB4FdP328HandoffPin": {
+    "artifactPath": "docs/engineering/research-wave26/formation-lifecycle-and-pilots/fd-p3-28-release-ready-handoff.v1.json",
+    "artifactSha256": "a82651e49a82285b0aeebb48f5cb2b637bb3fd53b769ae6b0666c6e9a67369ae",
+    "ok": true
+  },
+  "phaseB5CohortsHandoffPin": {
+    "artifactPath": "docs/engineering/research-wave26/formation-lifecycle-and-pilots/tier1-d2p3-and-tier2-w1-cohorts.v1.json",
+    "artifactSha256": "84434cedd4dbeb9e51d6070f1156d154ef49791aafac56120b07424c2826825a",
+    "ok": true
+  },
+  "publicToPrivateIsolationVerified": true,
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "httpRoutes": false,
+  "scoring": "NONE",
+  "netting": false,
+  "winner": null,
+  "winnerProfileId": null,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "artifactSha256": "7f01dc4aed7fc48440c1234b2a9ae1dc7b88744c0926aa11155f6317e4e4bd5d"
+}

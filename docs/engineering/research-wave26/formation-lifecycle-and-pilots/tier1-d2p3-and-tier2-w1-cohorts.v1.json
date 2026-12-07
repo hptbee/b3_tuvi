@@ -1,0 +1,835 @@
+{
+  "schema": "b3.research-wave26.tier1-d2p3-and-tier2-w1-cohorts/1",
+  "ok": true,
+  "tier1D2p3Cohort": {
+    "count": 3,
+    "targetDecision": "Bounded Carbon High AI_DELEGATED_DOMAIN_DECISION (D2P-3 narrow tie-break for combo_07, combo_12, combo_55 only; excludes 0/518,400 impossible combos 05, 38, 48 and Q-19.5/marker/brightness combos 11, 26, 34)",
+    "allVerified": true,
+    "formations": [
+      {
+        "formationId": "combo_07",
+        "recommendedDefinitionId": "FD-V07A",
+        "siblingDefinitionId": "FD-V07B",
+        "name": "Cự Nhật Đồng Cung",
+        "locator": "phu-giai/88",
+        "spanPath": "docs/knowledge/passages/cu-nhat-dong-cung/span.txt",
+        "passageDigest": "92f5e2400be292d5b760020719797ed802624e53327982e3f30d3d284958b550",
+        "definitionDigests": {
+          "FD_V07A": "8efc1e4d77394a4b83a29221a76565129db1a43a11737274cb1cf4041cbf967f",
+          "FD_V07B": "f20fa5fc02be537017431193220c9e88a5aed5df90720b5869f8c537e66916a3"
+        },
+        "d2p3TieBreakRationale": "Both REVIEW_A (FD-V07A) and REVIEW_B (FD-V07B) emit the identical AST predicate zone(menh, [cu_mon, thai_duong]) and identical condition IDs; disagreement was solely on legacy runtime comparison verdict (PARTIAL vs MATCH). Zero blocked operands, zero Q-19.5 qualifiers, zero unapproved conventions.",
+        "witnesses": {
+          "positive": [
+            {
+              "witnessLabel": "T1-V07-POS-DAN",
+              "birthInput": {
+                "year": 1970,
+                "month": 3,
+                "day": 15,
+                "hour": 2,
+                "gender": 1
+              },
+              "menhBranch": "Dần",
+              "dienTrachBranch": "Tị",
+              "primaryLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+              "activeStates": [
+                "BASE_STRUCTURAL_PRESENT",
+                "FULLY_SATISFIED_THANH_CACH"
+              ],
+              "establishmentStatus": "MATCH",
+              "verified": true
+            }
+          ],
+          "negative": [
+            {
+              "witnessLabel": "T1-V07-NEG-CU-ONLY",
+              "birthInput": {
+                "year": 1970,
+                "month": 1,
+                "day": 15,
+                "hour": 18,
+                "gender": 1
+              },
+              "menhBranch": "Thìn",
+              "dienTrachBranch": "Mùi",
+              "primaryLifecycleState": "PARTIALLY_SATISFIED",
+              "activeStates": [
+                "BASE_STRUCTURAL_PRESENT",
+                "PARTIALLY_SATISFIED"
+              ],
+              "establishmentStatus": "NO_MATCH",
+              "verified": true
+            }
+          ]
+        },
+        "candidateDraft": {
+          "candidateId": "P3C-07-DRAFT-01",
+          "unitId": "P3:formation:cu_nhat_dong_cung:1",
+          "status": "INERT",
+          "publication": "WITHHELD",
+          "editorialReview": "NOT_PERFORMED",
+          "interpretationAllowed": false,
+          "polarity": "FAVOURABLE",
+          "draftVietnameseSummary": "Theo sách ghi, cung Mệnh có Cự Môn và Thái Dương đồng cung tọa thủ gọi là cách Cự Nhật đồng cung, quan phong tam đại; sách chép từ đời ông, đời cha đã vinh hiển và liên tục ba đời đều có danh giá.",
+          "conditionSummaryVi": "Cung Mệnh có cả hai sao Cự Môn và Thái Dương đồng cung tọa thủ.",
+          "exclusionSummaryVi": "Đoạn Phú giải mục 88 không nêu điều kiện phá cách hay ngoại lệ miễn trừ riêng.",
+          "cautionNoticeVi": "Đây là lời cổ thư chép về một cách cục truyền thống, không phải lời phán đoán tất định về địa vị hay hoàn cảnh gia đình của một cá nhân cụ thể.",
+          "attributionVi": "Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang), phần Phú giải, mục 88.",
+          "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+        }
+      },
+      {
+        "formationId": "combo_12",
+        "recommendedDefinitionId": "FD-V12A",
+        "siblingDefinitionId": "FD-V12B",
+        "name": "Tham Vũ Đồng Hành",
+        "locator": "phu-giai/83",
+        "spanPath": "docs/knowledge/passages/tham-vu-dong-hanh/span.txt",
+        "passageDigest": "d984566cbce8d7ed26acc141c078fc30557f1dc54b0aaa6ccd938fe1e1192786",
+        "definitionDigests": {
+          "FD_V12A": "3f8bc2004c2dbfc3e42a16afdb3bbd9072e5c7c6269e8cfc54f717732b4c3f8d",
+          "FD_V12B": "b628f3b45135ec947eeccc83985429c91a16559df86b57b495cd4fd8c15714b0"
+        },
+        "d2p3TieBreakRationale": "Both reviewers returned MATCH; REVIEW_B (FD-V12B) redundantly emitted branch_suu alongside branch_suu_mui, creating an unintended conjunctive Suu-only predicate that excludes Mui despite literal span text naming both Suu and Mui. FD-V12A matches the exact span across both Suu and Mui with zero blocked operands.",
+        "witnesses": {
+          "positive": [
+            {
+              "witnessLabel": "T1-V12A-POS-SUU",
+              "birthInput": {
+                "year": 1970,
+                "month": 1,
+                "day": 15,
+                "hour": 0,
+                "gender": 1
+              },
+              "menhBranch": "Sửu",
+              "dienTrachBranch": "Thìn",
+              "primaryLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+              "activeStates": [
+                "BASE_STRUCTURAL_PRESENT",
+                "FULLY_SATISFIED_THANH_CACH"
+              ],
+              "establishmentStatus": "MATCH",
+              "verified": true
+            },
+            {
+              "witnessLabel": "T1-V12A-POS-MUI",
+              "birthInput": {
+                "year": 1973,
+                "month": 5,
+                "day": 15,
+                "hour": 20,
+                "gender": 1
+              },
+              "menhBranch": "Mùi",
+              "dienTrachBranch": "Tuất",
+              "primaryLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+              "activeStates": [
+                "BASE_STRUCTURAL_PRESENT",
+                "FULLY_SATISFIED_THANH_CACH"
+              ],
+              "establishmentStatus": "MATCH",
+              "verified": true
+            }
+          ],
+          "negative": [
+            {
+              "witnessLabel": "T1-V12A-NEG-MUI-NO-THAM-VU",
+              "birthInput": {
+                "year": 1970,
+                "month": 1,
+                "day": 15,
+                "hour": 12,
+                "gender": 1
+              },
+              "menhBranch": "Mùi",
+              "dienTrachBranch": "Tuất",
+              "primaryLifecycleState": "NOT_APPLICABLE",
+              "activeStates": [
+                "NOT_APPLICABLE"
+              ],
+              "establishmentStatus": "NO_MATCH",
+              "verified": true
+            }
+          ]
+        },
+        "candidateDraft": {
+          "candidateId": "P3C-12-DRAFT-01",
+          "unitId": "P3:formation:tham_vu_dong_hanh:1",
+          "status": "INERT",
+          "publication": "WITHHELD",
+          "editorialReview": "NOT_PERFORMED",
+          "interpretationAllowed": false,
+          "polarity": "FAVOURABLE",
+          "draftVietnameseSummary": "Theo sách ghi, cung Mệnh an tại Sửu hoặc Mùi có Tham Lang và Vũ Khúc tọa thủ đồng cung gọi là cách Tham Vũ đồng hành; sách chép về già có uy quyền, được nhiều người lui tới thần phục.",
+          "conditionSummaryVi": "Cung Mệnh an tại cung Sửu hoặc cung Mùi, có Tham Lang và Vũ Khúc tọa thủ đồng cung.",
+          "exclusionSummaryVi": "Đoạn Phú giải mục 83 không nêu điều kiện phá cách riêng trong phạm vi đoạn nguồn.",
+          "cautionNoticeVi": "Đây là lời cổ thư mô tả cách cục truyền thống với sắc thái phát đạt muộn, không phải lời phán đoán tất định về thời điểm hay kết quả cụ thể của một cá nhân.",
+          "attributionVi": "Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang), phần Phú giải, mục 83.",
+          "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+        }
+      },
+      {
+        "formationId": "combo_55",
+        "recommendedDefinitionId": "FD-V55A",
+        "siblingDefinitionId": "FD-V55B",
+        "name": "Nhật Lệ Trung Thiên",
+        "locator": "phu-giai/70",
+        "spanPath": "docs/knowledge/passages/nhat-le-trung-thien/span.txt",
+        "passageDigest": "54375e708b99f295a6700aca5548bff97fe8a558e4a0a04626353761e36cc265",
+        "definitionDigests": {
+          "FD_V55A": "3d6aa31077f2a0d57d98af6b4bf862d84609b1511d8b115840f54df2bdeef9f5",
+          "FD_V55B": "640e22398d16bbb0fca04f378421e76ed4e1e3194d1ea4bd2432f9501c319211"
+        },
+        "d2p3TieBreakRationale": "REVIEW_A (FD-V55A) reads \"nên rất sáng sủa tốt đẹp\" as a grammatical consequence (\"nên\" = therefore) of Thái Dương occupying Ngọ, requiring only branch(menh, [Ngọ]) AND thai_duong in menh. REVIEW_B (FD-V55B) adds a redundant brightness gate that is blocked under MDC-P2BR/1 despite Thái Dương at Ngọ being invariantly bright (Vượng/Miếu). Adopting FD-V55A resolves the conflict cleanly with zero blocked operands.",
+        "witnesses": {
+          "positive": [
+            {
+              "witnessLabel": "T1-V55A-POS-NGO",
+              "birthInput": {
+                "year": 1976,
+                "month": 9,
+                "day": 15,
+                "hour": 6,
+                "gender": 1
+              },
+              "menhBranch": "Ngọ",
+              "dienTrachBranch": "Dậu",
+              "primaryLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+              "activeStates": [
+                "BASE_STRUCTURAL_PRESENT",
+                "FULLY_SATISFIED_THANH_CACH"
+              ],
+              "establishmentStatus": "MATCH",
+              "verified": true
+            }
+          ],
+          "negative": [
+            {
+              "witnessLabel": "T1-V55A-NEG-NGO-NO-THAI-DUONG",
+              "birthInput": {
+                "year": 1970,
+                "month": 1,
+                "day": 15,
+                "hour": 14,
+                "gender": 1
+              },
+              "menhBranch": "Ngọ",
+              "dienTrachBranch": "Dậu",
+              "primaryLifecycleState": "NOT_APPLICABLE",
+              "activeStates": [
+                "NOT_APPLICABLE"
+              ],
+              "establishmentStatus": "NO_MATCH",
+              "verified": true
+            }
+          ]
+        },
+        "candidateDraft": {
+          "candidateId": "P3C-55-DRAFT-01",
+          "unitId": "P3:formation:nhat_le_trung_thien:1",
+          "status": "INERT",
+          "publication": "WITHHELD",
+          "editorialReview": "NOT_PERFORMED",
+          "interpretationAllowed": false,
+          "polarity": "MIXED_FAVOURABLE_WITH_CAUTION",
+          "draftVietnameseSummary": "Theo sách ghi, cung Mệnh an tại Ngọ có Thái Dương tọa thủ gọi là cách Nhật lệ trung thiên, ví như mặt trời rực rỡ trên tầng cao. Sách chép tuổi Canh, Tân, Đinh, Kỷ có cách này thường hay chuyên quyền nhưng hưởng phú quý lớn; các tuổi khác cũng hưởng giàu sang trọn đời.",
+          "conditionSummaryVi": "Cung Mệnh an tại cung Ngọ và có Thái Dương tọa thủ (phân biệt ghi chú theo thiên can năm sinh trong đoạn sách cổ mang tính mô tả kèm theo).",
+          "exclusionSummaryVi": "Đoạn Phú giải mục 70 không nêu điều kiện phá cách riêng trong phạm vi đoạn nguồn.",
+          "cautionNoticeVi": "Đây là lời cổ thư ghi nhận cả khía cạnh phú quý lẫn khuynh hướng chuyên quyền theo từng tuổi, không phải lời phán đoán tất định về tài sản hay tính cách cá nhân.",
+          "attributionVi": "Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang), phần Phú giải, mục 70.",
+          "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+        }
+      }
+    ]
+  },
+  "tier2W1PureGeometryCohort": {
+    "count": 7,
+    "upstreamSource": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json#pureGeometrySpecs7",
+    "allVerified": true,
+    "formations": [
+      {
+        "definitionId": "W3-PURE-01-PATTERNS-19",
+        "formationId": "patterns-19",
+        "candidateId": "RF-P1-W1-patterns-19",
+        "name": "Phụ Bật Giáp Mệnh",
+        "classicalTitleZh": "輔弼夾命",
+        "anchors": [
+          "menh"
+        ],
+        "astTreeValidated": true,
+        "w1WitnessAnchors": [
+          {
+            "anchorRole": "W1_TONGYUAN_FLANK_SUU",
+            "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+            "startLine": 168,
+            "endLine": 168,
+            "expectedFileLfSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+            "expectedSpanLfSha256": "9a07a9dc2b6364f0571672146f5a1aa8bc546c04ece251502867cd278c820f3e",
+            "computedSpanLfSha256": "9a07a9dc2b6364f0571672146f5a1aa8bc546c04ece251502867cd278c820f3e",
+            "fileHashMatched": true,
+            "spanHashMatched": true,
+            "readingTier": "SINGLE_PASS_AI_TRANSCRIPTION_NOT_HUMAN_VERIFIED"
+          },
+          {
+            "anchorRole": "W1_SHISI_A_JIAGUI",
+            "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+            "startLine": 21,
+            "endLine": 25,
+            "expectedFileLfSha256": "3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988",
+            "expectedSpanLfSha256": "1c6b127083dab4a43ce6869a149dad5275be5711fb4edba13b11713618ca41b7",
+            "computedSpanLfSha256": "1c6b127083dab4a43ce6869a149dad5275be5711fb4edba13b11713618ca41b7",
+            "fileHashMatched": true,
+            "spanHashMatched": true,
+            "readingTier": "TWO_INDEPENDENT_AI_BLIND_READS_NOT_HUMAN_VERIFIED"
+          },
+          {
+            "anchorRole": "W1_SHISI_B_JIAGUI",
+            "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_B.txt",
+            "startLine": 17,
+            "endLine": 21,
+            "expectedFileLfSha256": "5de1f92f894955a62680ccd6622f89ce5de7c881e8fb5250541a088542d486da",
+            "expectedSpanLfSha256": "7dba1a3a18d6437d28337e3cf7d4cf41d58d836c211af5ec3159e1a999f05a85",
+            "computedSpanLfSha256": "7dba1a3a18d6437d28337e3cf7d4cf41d58d836c211af5ec3159e1a999f05a85",
+            "fileHashMatched": true,
+            "spanHashMatched": true,
+            "readingTier": "TWO_INDEPENDENT_AI_BLIND_READS_NOT_HUMAN_VERIFIED"
+          }
+        ],
+        "allW1AnchorsHashVerified": true,
+        "witnesses": {
+          "positive": {
+            "cwId": "CW-53",
+            "birthInput": {
+              "year": 1985,
+              "month": 5,
+              "day": 15,
+              "hour": 18,
+              "gender": 1
+            },
+            "menhBranch": "Mùi",
+            "dienTrachBranch": "Tuất",
+            "primaryLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+            "activeStates": [
+              "BASE_STRUCTURAL_PRESENT",
+              "FULLY_SATISFIED_THANH_CACH"
+            ],
+            "establishmentStatus": "MATCH",
+            "verified": true
+          },
+          "negative": {
+            "cwId": "CW-54",
+            "birthInput": {
+              "year": 1984,
+              "month": 5,
+              "day": 15,
+              "hour": 20,
+              "gender": 1
+            },
+            "menhBranch": "Mùi",
+            "dienTrachBranch": "Tuất",
+            "primaryLifecycleState": "NOT_APPLICABLE",
+            "activeStates": [
+              "NOT_APPLICABLE"
+            ],
+            "establishmentStatus": "NO_MATCH",
+            "verified": true
+          }
+        },
+        "promotionChecklist": [
+          "Anti 2: Complete dual blind primary W1 transcription check & classical reading review for pinned spanLfSha256.",
+          "Anti 1: Register source_bound definition in formationsV3 catalog under MDC-D2/1 (zero D-1/D-3/D-5/D-7/SP-01 blocked operands).",
+          "Anti 2/1: Author Vietnamese candidate obeying OD-INTERP-01/02 with UNRESOLVED sourceAuthentication/rights disclosure.",
+          "Editorial: Obtain independent carbon-high-editorial Q1-Q8 APPROVE verdict bound to contentDigest & definitionDigestV1."
+        ],
+        "verified": true
+      },
+      {
+        "definitionId": "W3-PURE-02-PATTERNS-20",
+        "formationId": "patterns-20",
+        "candidateId": "RF-P1-W1-patterns-20",
+        "name": "Xương Khúc Giáp Mệnh",
+        "classicalTitleZh": "昌曲夾命",
+        "anchors": [
+          "menh"
+        ],
+        "astTreeValidated": true,
+        "w1WitnessAnchors": [
+          {
+            "anchorRole": "W1_TONGYUAN_CHANGQU_FLANK",
+            "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+            "startLine": 166,
+            "endLine": 166,
+            "expectedFileLfSha256": "61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e",
+            "expectedSpanLfSha256": "4e9ba293f1a777d37070d00b5e3fc9729c6950fa821021f7add2d5ce0c379dec",
+            "computedSpanLfSha256": "4e9ba293f1a777d37070d00b5e3fc9729c6950fa821021f7add2d5ce0c379dec",
+            "fileHashMatched": true,
+            "spanHashMatched": true,
+            "readingTier": "SINGLE_PASS_AI_TRANSCRIPTION_NOT_HUMAN_VERIFIED"
+          },
+          {
+            "anchorRole": "W1_GUSUI_CHANGQU_FLANK",
+            "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+            "startLine": 33,
+            "endLine": 36,
+            "expectedFileLfSha256": "6ae5e91cd3da0000a206a0fbd111a5151f0d96e103588fc7e4e34657a48671b7",
+            "expectedSpanLfSha256": "ca68045226c22d6dde761d210732018b86d5bca3c9f500b0ddd625c6508688b4",
+            "computedSpanLfSha256": "ca68045226c22d6dde761d210732018b86d5bca3c9f500b0ddd625c6508688b4",
+            "fileHashMatched": true,
+            "spanHashMatched": true,
+            "readingTier": "SINGLE_PASS_AI_TRANSCRIPTION_NOT_HUMAN_VERIFIED"
+          },
+          {
+            "anchorRole": "W1_SHISI_A_JIAGUI",
+            "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+            "startLine": 21,
+            "endLine": 25,
+            "expectedFileLfSha256": "3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988",
+            "expectedSpanLfSha256": "1c6b127083dab4a43ce6869a149dad5275be5711fb4edba13b11713618ca41b7",
+            "computedSpanLfSha256": "1c6b127083dab4a43ce6869a149dad5275be5711fb4edba13b11713618ca41b7",
+            "fileHashMatched": true,
+            "spanHashMatched": true,
+            "readingTier": "TWO_INDEPENDENT_AI_BLIND_READS_NOT_HUMAN_VERIFIED"
+          }
+        ],
+        "allW1AnchorsHashVerified": true,
+        "witnesses": {
+          "positive": {
+            "cwId": "CW-55",
+            "birthInput": {
+              "year": 1984,
+              "month": 11,
+              "day": 15,
+              "hour": 8,
+              "gender": 1
+            },
+            "menhBranch": "Mùi",
+            "dienTrachBranch": "Tuất",
+            "primaryLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+            "activeStates": [
+              "BASE_STRUCTURAL_PRESENT",
+              "FULLY_SATISFIED_THANH_CACH"
+            ],
+            "establishmentStatus": "MATCH",
+            "verified": true
+          },
+          "negative": {
+            "cwId": "CW-01",
+            "birthInput": {
+              "year": 1984,
+              "month": 2,
+              "day": 15,
+              "hour": 0,
+              "gender": 1
+            },
+            "menhBranch": "Dần",
+            "dienTrachBranch": "Tị",
+            "primaryLifecycleState": "NOT_APPLICABLE",
+            "activeStates": [
+              "NOT_APPLICABLE"
+            ],
+            "establishmentStatus": "NO_MATCH",
+            "verified": true
+          }
+        },
+        "promotionChecklist": [
+          "Anti 2: Complete dual blind primary W1 transcription check & classical reading review for pinned spanLfSha256.",
+          "Anti 1: Register source_bound definition in formationsV3 catalog under MDC-D2/1 (zero D-1/D-3/D-5/D-7/SP-01 blocked operands).",
+          "Anti 2/1: Author Vietnamese candidate obeying OD-INTERP-01/02 with UNRESOLVED sourceAuthentication/rights disclosure.",
+          "Editorial: Obtain independent carbon-high-editorial Q1-Q8 APPROVE verdict bound to contentDigest & definitionDigestV1."
+        ],
+        "verified": true
+      },
+      {
+        "definitionId": "W3-PURE-03-DINGGUI-04",
+        "formationId": "dinggui-04",
+        "candidateId": "RF-P1-W1-dinggui-04",
+        "name": "Nguyệt Sinh Thương Hải",
+        "classicalTitleZh": "月生滄海",
+        "anchors": [
+          "dien_trach"
+        ],
+        "astTreeValidated": true,
+        "w1WitnessAnchors": [
+          {
+            "anchorRole": "W1_DINGJU_YUESHENG_CANGHAI",
+            "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+            "startLine": 36,
+            "endLine": 36,
+            "expectedFileLfSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+            "expectedSpanLfSha256": "8e96299af646837de5334c986ab827c8c40d3ee1cbe3720e0b5158aa801bf0e0",
+            "computedSpanLfSha256": "8e96299af646837de5334c986ab827c8c40d3ee1cbe3720e0b5158aa801bf0e0",
+            "fileHashMatched": true,
+            "spanHashMatched": true,
+            "readingTier": "SINGLE_PASS_AI_TRANSCRIPTION_NOT_HUMAN_VERIFIED"
+          }
+        ],
+        "allW1AnchorsHashVerified": true,
+        "witnesses": {
+          "positive": {
+            "cwId": "CW-60",
+            "birthInput": {
+              "year": 1984,
+              "month": 8,
+              "day": 15,
+              "hour": 22,
+              "gender": 1
+            },
+            "menhBranch": "Dậu",
+            "dienTrachBranch": "Tí",
+            "primaryLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+            "activeStates": [
+              "BASE_STRUCTURAL_PRESENT",
+              "FULLY_SATISFIED_THANH_CACH"
+            ],
+            "establishmentStatus": "MATCH",
+            "verified": true
+          },
+          "negative": {
+            "cwId": "CW-32",
+            "birthInput": {
+              "year": 1984,
+              "month": 2,
+              "day": 15,
+              "hour": 10,
+              "gender": 1
+            },
+            "menhBranch": "Dậu",
+            "dienTrachBranch": "Tí",
+            "primaryLifecycleState": "NOT_APPLICABLE",
+            "activeStates": [
+              "NOT_APPLICABLE"
+            ],
+            "establishmentStatus": "NO_MATCH",
+            "verified": true
+          }
+        },
+        "promotionChecklist": [
+          "Anti 2: Complete dual blind primary W1 transcription check & classical reading review for pinned spanLfSha256.",
+          "Anti 1: Register source_bound definition in formationsV3 catalog under MDC-D2/1 (zero D-1/D-3/D-5/D-7/SP-01 blocked operands).",
+          "Anti 2/1: Author Vietnamese candidate obeying OD-INTERP-01/02 with UNRESOLVED sourceAuthentication/rights disclosure.",
+          "Editorial: Obtain independent carbon-high-editorial Q1-Q8 APPROVE verdict bound to contentDigest & definitionDigestV1."
+        ],
+        "verified": true
+      },
+      {
+        "definitionId": "W3-PURE-04-DINGGUI-05",
+        "formationId": "dinggui-05",
+        "candidateId": "RF-P1-W1-dinggui-05",
+        "name": "Phụ Bật Củng Chủ",
+        "classicalTitleZh": "輔弼拱主",
+        "anchors": [
+          "menh"
+        ],
+        "astTreeValidated": true,
+        "w1WitnessAnchors": [
+          {
+            "anchorRole": "W1_DINGJU_FUBI_GONGZHU",
+            "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+            "startLine": 37,
+            "endLine": 37,
+            "expectedFileLfSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+            "expectedSpanLfSha256": "d2f827104a46afebf13cd3f60e63185e99a1d075ca252d62764d68de317ab5bc",
+            "computedSpanLfSha256": "d2f827104a46afebf13cd3f60e63185e99a1d075ca252d62764d68de317ab5bc",
+            "fileHashMatched": true,
+            "spanHashMatched": true,
+            "readingTier": "SINGLE_PASS_AI_TRANSCRIPTION_NOT_HUMAN_VERIFIED"
+          },
+          {
+            "anchorRole": "W1_GUSUI_FUBI_JIADI",
+            "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+            "startLine": 205,
+            "endLine": 206,
+            "expectedFileLfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+            "expectedSpanLfSha256": "b467860781dda798116677f8f313268d9103969f6233b5e6927280dbf1817af9",
+            "computedSpanLfSha256": "b467860781dda798116677f8f313268d9103969f6233b5e6927280dbf1817af9",
+            "fileHashMatched": true,
+            "spanHashMatched": true,
+            "readingTier": "SINGLE_PASS_AI_TRANSCRIPTION_NOT_HUMAN_VERIFIED"
+          }
+        ],
+        "allW1AnchorsHashVerified": true,
+        "witnesses": {
+          "positive": {
+            "cwId": "CW-61",
+            "birthInput": {
+              "year": 1986,
+              "month": 2,
+              "day": 15,
+              "hour": 20,
+              "gender": 1
+            },
+            "menhBranch": "Thìn",
+            "dienTrachBranch": "Mùi",
+            "primaryLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+            "activeStates": [
+              "BASE_STRUCTURAL_PRESENT",
+              "FULLY_SATISFIED_THANH_CACH"
+            ],
+            "establishmentStatus": "MATCH",
+            "verified": true
+          },
+          "negative": {
+            "cwId": "CW-29",
+            "birthInput": {
+              "year": 1984,
+              "month": 2,
+              "day": 15,
+              "hour": 18,
+              "gender": 1
+            },
+            "menhBranch": "Tị",
+            "dienTrachBranch": "Thân",
+            "primaryLifecycleState": "PARTIALLY_SATISFIED",
+            "activeStates": [
+              "BASE_STRUCTURAL_PRESENT",
+              "PARTIALLY_SATISFIED"
+            ],
+            "establishmentStatus": "NO_MATCH",
+            "verified": true
+          }
+        },
+        "promotionChecklist": [
+          "Anti 2: Complete dual blind primary W1 transcription check & classical reading review for pinned spanLfSha256.",
+          "Anti 1: Register source_bound definition in formationsV3 catalog under MDC-D2/1 (zero D-1/D-3/D-5/D-7/SP-01 blocked operands).",
+          "Anti 2/1: Author Vietnamese candidate obeying OD-INTERP-01/02 with UNRESOLVED sourceAuthentication/rights disclosure.",
+          "Editorial: Obtain independent carbon-high-editorial Q1-Q8 APPROVE verdict bound to contentDigest & definitionDigestV1."
+        ],
+        "verified": true
+      },
+      {
+        "definitionId": "W3-PURE-05-DINGGUI-18",
+        "formationId": "dinggui-18",
+        "candidateId": "RF-P1-W1-dinggui-18",
+        "name": "Vũ Khúc Thủ Viên",
+        "classicalTitleZh": "武曲守垣",
+        "anchors": [
+          "menh"
+        ],
+        "astTreeValidated": true,
+        "w1WitnessAnchors": [
+          {
+            "anchorRole": "W1_DINGJU_WUQU_SHOUYUAN",
+            "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+            "startLine": 43,
+            "endLine": 43,
+            "expectedFileLfSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+            "expectedSpanLfSha256": "d78f4c8c9b5f3b5c03d6c16b0649c4928f8615ff0917b1203060025d4f41ae0c",
+            "computedSpanLfSha256": "d78f4c8c9b5f3b5c03d6c16b0649c4928f8615ff0917b1203060025d4f41ae0c",
+            "fileHashMatched": true,
+            "spanHashMatched": true,
+            "readingTier": "SINGLE_PASS_AI_TRANSCRIPTION_NOT_HUMAN_VERIFIED"
+          }
+        ],
+        "allW1AnchorsHashVerified": true,
+        "witnesses": {
+          "positive": {
+            "cwId": "CW-65",
+            "birthInput": {
+              "year": 1986,
+              "month": 8,
+              "day": 15,
+              "hour": 10,
+              "gender": 1
+            },
+            "menhBranch": "Mão",
+            "dienTrachBranch": "Ngọ",
+            "primaryLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+            "activeStates": [
+              "BASE_STRUCTURAL_PRESENT",
+              "FULLY_SATISFIED_THANH_CACH"
+            ],
+            "establishmentStatus": "MATCH",
+            "verified": true
+          },
+          "negative": {
+            "cwId": "CW-10",
+            "birthInput": {
+              "year": 1984,
+              "month": 11,
+              "day": 15,
+              "hour": 14,
+              "gender": 1
+            },
+            "menhBranch": "Thìn",
+            "dienTrachBranch": "Mùi",
+            "primaryLifecycleState": "PARTIALLY_SATISFIED",
+            "activeStates": [
+              "BASE_STRUCTURAL_PRESENT",
+              "PARTIALLY_SATISFIED"
+            ],
+            "establishmentStatus": "NO_MATCH",
+            "verified": true
+          }
+        },
+        "promotionChecklist": [
+          "Anti 2: Complete dual blind primary W1 transcription check & classical reading review for pinned spanLfSha256.",
+          "Anti 1: Register source_bound definition in formationsV3 catalog under MDC-D2/1 (zero D-1/D-3/D-5/D-7/SP-01 blocked operands).",
+          "Anti 2/1: Author Vietnamese candidate obeying OD-INTERP-01/02 with UNRESOLVED sourceAuthentication/rights disclosure.",
+          "Editorial: Obtain independent carbon-high-editorial Q1-Q8 APPROVE verdict bound to contentDigest & definitionDigestV1."
+        ],
+        "verified": true
+      },
+      {
+        "definitionId": "W3-PURE-06-DINGFU-03",
+        "formationId": "dingfu-03",
+        "candidateId": "RF-P1-W1-dingfu-03",
+        "name": "Tài Lộc Giáp Mã",
+        "classicalTitleZh": "財祿夾馬",
+        "anchors": [
+          "menh"
+        ],
+        "astTreeValidated": true,
+        "w1WitnessAnchors": [
+          {
+            "anchorRole": "W1_DINGJU_CAILU_JIAMA",
+            "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+            "startLine": 30,
+            "endLine": 30,
+            "expectedFileLfSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+            "expectedSpanLfSha256": "b6c4080478fe221c08497caa7393e3e2feecc6298d3a0c70ad7aa170380d045c",
+            "computedSpanLfSha256": "b6c4080478fe221c08497caa7393e3e2feecc6298d3a0c70ad7aa170380d045c",
+            "fileHashMatched": true,
+            "spanHashMatched": true,
+            "readingTier": "SINGLE_PASS_AI_TRANSCRIPTION_NOT_HUMAN_VERIFIED"
+          }
+        ],
+        "allW1AnchorsHashVerified": true,
+        "witnesses": {
+          "positive": {
+            "cwId": "CW-69",
+            "birthInput": {
+              "year": 1988,
+              "month": 2,
+              "day": 15,
+              "hour": 16,
+              "gender": 1
+            },
+            "menhBranch": "Tị",
+            "dienTrachBranch": "Thân",
+            "primaryLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+            "activeStates": [
+              "BASE_STRUCTURAL_PRESENT",
+              "FULLY_SATISFIED_THANH_CACH"
+            ],
+            "establishmentStatus": "MATCH",
+            "verified": true
+          },
+          "negative": {
+            "cwId": "CW-01",
+            "birthInput": {
+              "year": 1984,
+              "month": 2,
+              "day": 15,
+              "hour": 0,
+              "gender": 1
+            },
+            "menhBranch": "Dần",
+            "dienTrachBranch": "Tị",
+            "primaryLifecycleState": "PARTIALLY_SATISFIED",
+            "activeStates": [
+              "BASE_STRUCTURAL_PRESENT",
+              "PARTIALLY_SATISFIED"
+            ],
+            "establishmentStatus": "NO_MATCH",
+            "verified": true
+          }
+        },
+        "promotionChecklist": [
+          "Anti 2: Complete dual blind primary W1 transcription check & classical reading review for pinned spanLfSha256.",
+          "Anti 1: Register source_bound definition in formationsV3 catalog under MDC-D2/1 (zero D-1/D-3/D-5/D-7/SP-01 blocked operands).",
+          "Anti 2/1: Author Vietnamese candidate obeying OD-INTERP-01/02 with UNRESOLVED sourceAuthentication/rights disclosure.",
+          "Editorial: Obtain independent carbon-high-editorial Q1-Q8 APPROVE verdict bound to contentDigest & definitionDigestV1."
+        ],
+        "verified": true
+      },
+      {
+        "definitionId": "W3-PURE-07-DINGFU-05",
+        "formationId": "dingfu-05",
+        "candidateId": "RF-P1-W1-dingfu-05",
+        "name": "Nhật Nguyệt Chiếu Bích",
+        "classicalTitleZh": "日月照壁",
+        "anchors": [
+          "dien_trach"
+        ],
+        "astTreeValidated": true,
+        "w1WitnessAnchors": [
+          {
+            "anchorRole": "W1_DINGJU_RIYUE_ZHAOBI",
+            "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+            "startLine": 31,
+            "endLine": 31,
+            "expectedFileLfSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+            "expectedSpanLfSha256": "84c6335fe19185332e5e587997e92a8d6aae7e1d12db6512f65bdcc6a0d0d871",
+            "computedSpanLfSha256": "84c6335fe19185332e5e587997e92a8d6aae7e1d12db6512f65bdcc6a0d0d871",
+            "fileHashMatched": true,
+            "spanHashMatched": true,
+            "readingTier": "SINGLE_PASS_AI_TRANSCRIPTION_NOT_HUMAN_VERIFIED"
+          }
+        ],
+        "allW1AnchorsHashVerified": true,
+        "witnesses": {
+          "positive": {
+            "cwId": "CW-70",
+            "birthInput": {
+              "year": 1984,
+              "month": 8,
+              "day": 15,
+              "hour": 8,
+              "gender": 1
+            },
+            "menhBranch": "Thìn",
+            "dienTrachBranch": "Mùi",
+            "primaryLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+            "activeStates": [
+              "BASE_STRUCTURAL_PRESENT",
+              "FULLY_SATISFIED_THANH_CACH"
+            ],
+            "establishmentStatus": "MATCH",
+            "verified": true
+          },
+          "negative": {
+            "cwId": "CW-01",
+            "birthInput": {
+              "year": 1984,
+              "month": 2,
+              "day": 15,
+              "hour": 0,
+              "gender": 1
+            },
+            "menhBranch": "Dần",
+            "dienTrachBranch": "Tị",
+            "primaryLifecycleState": "PARTIALLY_SATISFIED",
+            "activeStates": [
+              "BASE_STRUCTURAL_PRESENT",
+              "PARTIALLY_SATISFIED"
+            ],
+            "establishmentStatus": "NO_MATCH",
+            "verified": true
+          }
+        },
+        "promotionChecklist": [
+          "Anti 2: Complete dual blind primary W1 transcription check & classical reading review for pinned spanLfSha256.",
+          "Anti 1: Register source_bound definition in formationsV3 catalog under MDC-D2/1 (zero D-1/D-3/D-5/D-7/SP-01 blocked operands).",
+          "Anti 2/1: Author Vietnamese candidate obeying OD-INTERP-01/02 with UNRESOLVED sourceAuthentication/rights disclosure.",
+          "Editorial: Obtain independent carbon-high-editorial Q1-Q8 APPROVE verdict bound to contentDigest & definitionDigestV1."
+        ],
+        "verified": true
+      }
+    ]
+  },
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "httpRoutes": false,
+  "scoring": "NONE",
+  "netting": false,
+  "winner": null,
+  "winnerProfileId": null,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "artifactSha256": "84434cedd4dbeb9e51d6070f1156d154ef49791aafac56120b07424c2826825a"
+}
