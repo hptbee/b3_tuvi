@@ -1,0 +1,1312 @@
+{
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "httpRoutes": false,
+  "scoring": "NONE",
+  "netting": false,
+  "winner": null,
+  "winnerProfileId": null,
+  "decisionOutcome": "AI_NO_DECISION",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "temporalActivation": "INERT_RESEARCH_SPEC_ONLY",
+  "runtimeActivated": false,
+  "expertVerified": false,
+  "schemaVersion": "b3.wave26.anti3.tuhoa-phitinh-lainhan/1",
+  "workstream": "ANTI3_PHASE2_PR3_PHASES_D_AND_E",
+  "baseCommit": "ef4e6224",
+  "additivePrivateModules": {
+    "backend/private/phiTinh/tuHoaSemanticCatalog.js": {
+      "lineCount": 2420,
+      "lfSha256": "edb3b7f6512bd7882800cf238b217d47b58f8b6b25bff2ff9761c1d159d76205"
+    },
+    "backend/private/phiTinh/phiTinhVisualGraphAndPatterns.js": {
+      "lineCount": 1442,
+      "lfSha256": "00d4c7038e6fb68ea519d7251524335014559566a3d49dac7fe32dd03c2ed20c"
+    },
+    "backend/private/phiTinh/laiNhanThreeSchoolComparator.js": {
+      "lineCount": 780,
+      "lfSha256": "2bde8ced547b9b1eb10bb59e2bef4203f5f8f0a0218a4127c9d6ce37293e1e3b"
+    }
+  },
+  "phaseD1D2_tuHoaMatrixAndSemanticCatalog": {
+    "matrixCounts": {
+      "profilesCount": 10,
+      "completeProfileCount": 9,
+      "partialProfileCount": 1,
+      "stemsCount": 10,
+      "slotsCount": 4,
+      "totalCells": 400,
+      "attestedCells": 381,
+      "unresolvedOrGatedCells": 19,
+      "completeProfilesAttestedCells": 360,
+      "khamThienPartialAttestedCells": 21,
+      "khamThienPartialUnresolvedCells": 19,
+      "b3UnanimousSlots": 36,
+      "b3DisputedSlots": 4,
+      "extendedUnanimousSlots": 34,
+      "extendedDisputedSlots": 6
+    },
+    "rejectedFolkSwapsCount": 9,
+    "allFolkSwapsRejected": true,
+    "carrierInventory": {
+      "totalCarriers": 18,
+      "majorCarrierCount": 14,
+      "supportingCarrierCount": 4,
+      "zeroHoaMajorStars": [
+        "that_sat"
+      ],
+      "disputedOnlyCarriers": [
+        "thien_phu",
+        "thien_tuong",
+        "ta_phu"
+      ],
+      "extendedDisputedOnlyCarriers": [
+        "huu_bat"
+      ],
+      "totalSemanticEntries": 43
+    },
+    "catalogSha256": "63b6256325159815c5e909a330e42bbac1ea8f59dc44575e196ad70310a0f9f0",
+    "matrixReportSha256": "a97ce2913343fc4e544ea38a457104c06c841d86892611103fb9e7ff98a77f03",
+    "carrierSummary18": [
+      {
+        "starId": "tu_vi",
+        "canonicalName": "Tử Vi",
+        "starClass": "MAJOR_14",
+        "carrierStatus": "ACTIVE_TU_HOA_CARRIER",
+        "applicableHoaTypes": [
+          "hoa_quyen",
+          "hoa_khoa"
+        ]
+      },
+      {
+        "starId": "thien_co",
+        "canonicalName": "Thiên Cơ",
+        "starClass": "MAJOR_14",
+        "carrierStatus": "ACTIVE_TU_HOA_CARRIER",
+        "applicableHoaTypes": [
+          "hoa_loc",
+          "hoa_quyen",
+          "hoa_khoa",
+          "hoa_ky"
+        ]
+      },
+      {
+        "starId": "thai_duong",
+        "canonicalName": "Thái Dương",
+        "starClass": "MAJOR_14",
+        "carrierStatus": "ACTIVE_TU_HOA_CARRIER",
+        "applicableHoaTypes": [
+          "hoa_loc",
+          "hoa_quyen",
+          "hoa_khoa",
+          "hoa_ky"
+        ]
+      },
+      {
+        "starId": "vu_khuc",
+        "canonicalName": "Vũ Khúc",
+        "starClass": "MAJOR_14",
+        "carrierStatus": "ACTIVE_TU_HOA_CARRIER",
+        "applicableHoaTypes": [
+          "hoa_loc",
+          "hoa_quyen",
+          "hoa_khoa",
+          "hoa_ky"
+        ]
+      },
+      {
+        "starId": "thien_dong",
+        "canonicalName": "Thiên Đồng",
+        "starClass": "MAJOR_14",
+        "carrierStatus": "ACTIVE_TU_HOA_CARRIER",
+        "applicableHoaTypes": [
+          "hoa_loc",
+          "hoa_quyen",
+          "hoa_khoa",
+          "hoa_ky"
+        ]
+      },
+      {
+        "starId": "liem_trinh",
+        "canonicalName": "Liêm Trinh",
+        "starClass": "MAJOR_14",
+        "carrierStatus": "ACTIVE_TU_HOA_CARRIER",
+        "applicableHoaTypes": [
+          "hoa_loc",
+          "hoa_ky"
+        ]
+      },
+      {
+        "starId": "thien_phu",
+        "canonicalName": "Thiên Phủ",
+        "starClass": "MAJOR_14",
+        "carrierStatus": "DISPUTED_D3_PROFILES_ONLY_CARRIER",
+        "applicableHoaTypes": [
+          "hoa_khoa"
+        ]
+      },
+      {
+        "starId": "thai_am",
+        "canonicalName": "Thái Âm",
+        "starClass": "MAJOR_14",
+        "carrierStatus": "ACTIVE_TU_HOA_CARRIER",
+        "applicableHoaTypes": [
+          "hoa_loc",
+          "hoa_quyen",
+          "hoa_khoa",
+          "hoa_ky"
+        ]
+      },
+      {
+        "starId": "tham_lang",
+        "canonicalName": "Tham Lang",
+        "starClass": "MAJOR_14",
+        "carrierStatus": "ACTIVE_TU_HOA_CARRIER",
+        "applicableHoaTypes": [
+          "hoa_loc",
+          "hoa_quyen",
+          "hoa_ky"
+        ]
+      },
+      {
+        "starId": "cu_mon",
+        "canonicalName": "Cự Môn",
+        "starClass": "MAJOR_14",
+        "carrierStatus": "ACTIVE_TU_HOA_CARRIER",
+        "applicableHoaTypes": [
+          "hoa_loc",
+          "hoa_quyen",
+          "hoa_ky"
+        ]
+      },
+      {
+        "starId": "thien_tuong",
+        "canonicalName": "Thiên Tướng",
+        "starClass": "MAJOR_14",
+        "carrierStatus": "DISPUTED_D3_PROFILES_ONLY_CARRIER",
+        "applicableHoaTypes": [
+          "hoa_ky"
+        ]
+      },
+      {
+        "starId": "thien_luong",
+        "canonicalName": "Thiên Lương",
+        "starClass": "MAJOR_14",
+        "carrierStatus": "ACTIVE_TU_HOA_CARRIER",
+        "applicableHoaTypes": [
+          "hoa_loc",
+          "hoa_quyen",
+          "hoa_khoa"
+        ]
+      },
+      {
+        "starId": "that_sat",
+        "canonicalName": "Thất Sát",
+        "starClass": "MAJOR_14",
+        "carrierStatus": "NEVER_CARRIES_TU_HOA_UNANIMOUS_10_PROFILES",
+        "applicableHoaTypes": []
+      },
+      {
+        "starId": "pha_quan",
+        "canonicalName": "Phá Quân",
+        "starClass": "MAJOR_14",
+        "carrierStatus": "ACTIVE_TU_HOA_CARRIER",
+        "applicableHoaTypes": [
+          "hoa_loc",
+          "hoa_quyen"
+        ]
+      },
+      {
+        "starId": "ta_phu",
+        "canonicalName": "Tả Phù",
+        "starClass": "SUPPORTING_4",
+        "carrierStatus": "DISPUTED_D3_PROFILES_ONLY_CARRIER",
+        "applicableHoaTypes": [
+          "hoa_khoa"
+        ]
+      },
+      {
+        "starId": "huu_bat",
+        "canonicalName": "Hữu Bật",
+        "starClass": "SUPPORTING_4",
+        "carrierStatus": "B3_UNANIMOUS_EXTENDED_DISPUTED_CARRIER",
+        "applicableHoaTypes": [
+          "hoa_khoa"
+        ]
+      },
+      {
+        "starId": "van_xuong",
+        "canonicalName": "Văn Xương",
+        "starClass": "SUPPORTING_4",
+        "carrierStatus": "ACTIVE_TU_HOA_CARRIER",
+        "applicableHoaTypes": [
+          "hoa_khoa",
+          "hoa_ky"
+        ]
+      },
+      {
+        "starId": "van_khuc",
+        "canonicalName": "Văn Khúc",
+        "starClass": "SUPPORTING_4",
+        "carrierStatus": "ACTIVE_TU_HOA_CARRIER",
+        "applicableHoaTypes": [
+          "hoa_khoa",
+          "hoa_ky"
+        ]
+      }
+    ]
+  },
+  "phaseD3_visualizablePhiTinhAndPatterns": {
+    "explicitBindingProbe": {
+      "boundSemanticEdgeCount": 1,
+      "topologyOnlyEdgeCount": 47
+    },
+    "newWave22PatternsImplemented": [
+      "detectLocChuyenKy",
+      "detectPhapTuong",
+      "detectXuyenLien"
+    ],
+    "integratedPatterns": [
+      "tuHoa",
+      "songLocAndSongKy",
+      "kyChuyenKy",
+      "locTuyKyTau",
+      "locChuyenKy",
+      "phapTuong",
+      "xuyenLien"
+    ],
+    "topologyAloneNeverInfersSemanticClaim": true
+  },
+  "phaseE_laiNhanThreeSchoolAnd120Corpus": {
+    "threeSchoolApplicability": {
+      "nam_phai_toan_thu": "ABSENT_NOT_USED",
+      "trung_chau_three_plate": "ABSENT_REPLACED_BY_THREE_PLATE",
+      "bac_phai_kham_thien": "CORE_MANDATORY_PRIVATE_INERT"
+    },
+    "corpus120Sha256": "f7437176be598ab4b3bf21f3b8ccb5e390926bd1e17686c32f3d340df44e09fd",
+    "corpus120Summary": {
+      "totalStates": 120,
+      "stemCount": 10,
+      "menhBranchCount": 12,
+      "uniqueDanToHoiStates": 120,
+      "tySuuBranchHits": 0,
+      "noiCucCount": 60,
+      "ngoaiCucCount": 60,
+      "tuLapMenhCount": 10,
+      "noiCucInternalSphereCount": 50,
+      "ngoaiCucExternalRelationalCount": 60,
+      "tuChinhViCount": 40,
+      "laiNhanBranchByStem": [
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        12
+      ],
+      "noiCucFunctions": [
+        "menh",
+        "tai_bach",
+        "quan_loc",
+        "dien_trach",
+        "tat_ach",
+        "phuc_duc"
+      ],
+      "ngoaiCucFunctions": [
+        "phu_mau",
+        "no_boc",
+        "thien_di",
+        "tu_tuc",
+        "phu_the",
+        "huynh_de"
+      ],
+      "tuChinhViFunctions": [
+        "menh",
+        "dien_trach",
+        "thien_di",
+        "tu_tuc"
+      ],
+      "collisionDisambiguation": {
+        "tan": {
+          "stemIndex": 7,
+          "stemName": "Tân",
+          "naive12BranchHits": [
+            2,
+            4
+          ],
+          "resolvedLaiNhanBranchId": 4,
+          "resolvedLaiNhanBranchName": "Mão",
+          "ignoredTiSuuBranches": [
+            2
+          ],
+          "verifiedMenhStates": 12
+        },
+        "nham": {
+          "stemIndex": 8,
+          "stemName": "Nhâm",
+          "naive12BranchHits": [
+            1,
+            3
+          ],
+          "resolvedLaiNhanBranchId": 3,
+          "resolvedLaiNhanBranchName": "Dần",
+          "ignoredTiSuuBranches": [
+            1
+          ],
+          "verifiedMenhStates": 12
+        }
+      },
+      "threeSchoolApplicability": {
+        "nam_phai_toan_thu": "ABSENT_NOT_USED",
+        "trung_chau_three_plate": "ABSENT_REPLACED_BY_THREE_PLATE",
+        "bac_phai_kham_thien": "CORE_MANDATORY_PRIVATE_INERT"
+      },
+      "primaryTextStatusBySchool": {
+        "nam_phai_toan_thu": "PRIMARY_VERIFIED_WITNESS_ABSENT_ZERO_OCCURRENCES",
+        "trung_chau_three_plate": "ATTRIBUTED_DOCTRINE_REPLACED_BY_THREE_PLATE",
+        "bac_phai_kham_thien": "NO_MING_PRIMARY_TEXT_SCHOOL_TRANSMISSION_CLASS_D_UNINGESTED"
+      }
+    },
+    "corpusArtifactRelativePath": "docs/engineering/research-wave26/tuhoa-phitinh-lainhan/lai-nhan-120-reference-corpus.v1.json"
+  },
+  "tenStemEngineCastVerification": [
+    {
+      "stemIndex": 0,
+      "stemName": "Giáp",
+      "birthInput": {
+        "year": 1984,
+        "month": 6,
+        "day": 15,
+        "hour": 1,
+        "gender": 1
+      },
+      "chartDigest": "bb77a8331dba84740e27641044c9061d10b9d292176ca921624884e20df7f3b3",
+      "tuHoaSemantics": {
+        "consensusResolvedSlots": 4,
+        "consensusUnresolvedSlots": 0,
+        "khamThienPartialResolvedSlots": 3,
+        "khamThienPartialUnresolvedSlots": 1,
+        "runtimeSlots": [
+          {
+            "slot": "hoa_loc",
+            "carrierStarId": "liem_trinh",
+            "semanticEntryId": "tu_hoa_sem:liem_trinh:hoa_loc",
+            "branchId": 11,
+            "functionPalaceId": "no_boc",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": true
+          },
+          {
+            "slot": "hoa_quyen",
+            "carrierStarId": "pha_quan",
+            "semanticEntryId": "tu_hoa_sem:pha_quan:hoa_quyen",
+            "branchId": 9,
+            "functionPalaceId": "dien_trach",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": false
+          },
+          {
+            "slot": "hoa_khoa",
+            "carrierStarId": "vu_khuc",
+            "semanticEntryId": "tu_hoa_sem:vu_khuc:hoa_khoa",
+            "branchId": 3,
+            "functionPalaceId": "tu_tuc",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": false
+          },
+          {
+            "slot": "hoa_ky",
+            "carrierStarId": "thai_duong",
+            "semanticEntryId": "tu_hoa_sem:thai_duong:hoa_ky",
+            "branchId": 4,
+            "functionPalaceId": "phu_the",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": false
+          }
+        ]
+      },
+      "phiTinhVisualAndPatterns": {
+        "nodeCount": 12,
+        "edgeCount": 48,
+        "resolvedEdgeCount": 48,
+        "selfLoopCount": 6,
+        "oppositeChordCount": 3,
+        "topologyOnlyEdgeCount": 48,
+        "locChuyenKyResolved": 12,
+        "locChuyenKyHighlights": 7,
+        "strictDisputeLocChuyenKyUnresolvedStops": 0,
+        "phapTuongMirrors": 9,
+        "phapTuongSamePalaceCount": 1,
+        "xuyenLienTuHoaChains": 2,
+        "xuyenLienConvergentGroups": 13,
+        "xuyenLienMutualLinks": 10,
+        "kyChuyenKyDistinctCycles": 3,
+        "graphSha256": "b4f251eb361dead7baab8ad97ec1782e87af3e051b4449694d27d323ec58f4a8"
+      },
+      "laiNhanThreeSchool": {
+        "namPhaiApplicability": "ABSENT_NOT_USED",
+        "trungChauApplicability": "ABSENT_REPLACED_BY_THREE_PLATE",
+        "bacPhaiApplicability": "CORE_MANDATORY_PRIVATE_INERT",
+        "laiNhanBranchId": 11,
+        "laiNhanBranchName": "Tuất",
+        "laiNhanFunctionId": "no_boc",
+        "cucPolarity": "NGOAI_CUC",
+        "laiNhanClassification": "NGOAI_CUC_EXTERNAL_RELATIONAL",
+        "isTuChinhVi": false,
+        "hasTiSuuStemRepeatCollision": false,
+        "nhatLuc16PartnerFunctionId": "menh",
+        "khiSoVi19PartnerFunctionId": "tu_tuc"
+      }
+    },
+    {
+      "stemIndex": 1,
+      "stemName": "Ất",
+      "birthInput": {
+        "year": 1985,
+        "month": 6,
+        "day": 15,
+        "hour": 3,
+        "gender": -1
+      },
+      "chartDigest": "94cba308e6b28ae5cbdcb820770dba625aca8fb76ac357692deefa0930a95bc6",
+      "tuHoaSemantics": {
+        "consensusResolvedSlots": 4,
+        "consensusUnresolvedSlots": 0,
+        "khamThienPartialResolvedSlots": 3,
+        "khamThienPartialUnresolvedSlots": 1,
+        "runtimeSlots": [
+          {
+            "slot": "hoa_loc",
+            "carrierStarId": "thien_co",
+            "semanticEntryId": "tu_hoa_sem:thien_co:hoa_loc",
+            "branchId": 4,
+            "functionPalaceId": "menh",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": true
+          },
+          {
+            "slot": "hoa_quyen",
+            "carrierStarId": "thien_luong",
+            "semanticEntryId": "tu_hoa_sem:thien_luong:hoa_quyen",
+            "branchId": 6,
+            "functionPalaceId": "phuc_duc",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": false
+          },
+          {
+            "slot": "hoa_khoa",
+            "carrierStarId": "tu_vi",
+            "semanticEntryId": "tu_hoa_sem:tu_vi:hoa_khoa",
+            "branchId": 5,
+            "functionPalaceId": "phu_mau",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": false
+          },
+          {
+            "slot": "hoa_ky",
+            "carrierStarId": "thai_am",
+            "semanticEntryId": "tu_hoa_sem:thai_am:hoa_ky",
+            "branchId": 2,
+            "functionPalaceId": "phu_the",
+            "tuMoStorageModulatorActive": true,
+            "locPhungKhongKiepCoexistence": false
+          }
+        ]
+      },
+      "phiTinhVisualAndPatterns": {
+        "nodeCount": 12,
+        "edgeCount": 48,
+        "resolvedEdgeCount": 48,
+        "selfLoopCount": 3,
+        "oppositeChordCount": 3,
+        "topologyOnlyEdgeCount": 48,
+        "locChuyenKyResolved": 12,
+        "locChuyenKyHighlights": 1,
+        "strictDisputeLocChuyenKyUnresolvedStops": 0,
+        "phapTuongMirrors": 6,
+        "phapTuongSamePalaceCount": 0,
+        "xuyenLienTuHoaChains": 1,
+        "xuyenLienConvergentGroups": 14,
+        "xuyenLienMutualLinks": 7,
+        "kyChuyenKyDistinctCycles": 1,
+        "graphSha256": "cd640e8a8975ab33c2b441ff6d87af9941e1ac24c972fec424fef6c4fb634149"
+      },
+      "laiNhanThreeSchool": {
+        "namPhaiApplicability": "ABSENT_NOT_USED",
+        "trungChauApplicability": "ABSENT_REPLACED_BY_THREE_PLATE",
+        "bacPhaiApplicability": "CORE_MANDATORY_PRIVATE_INERT",
+        "laiNhanBranchId": 10,
+        "laiNhanBranchName": "Dậu",
+        "laiNhanFunctionId": "thien_di",
+        "cucPolarity": "NGOAI_CUC",
+        "laiNhanClassification": "NGOAI_CUC_EXTERNAL_RELATIONAL",
+        "isTuChinhVi": true,
+        "hasTiSuuStemRepeatCollision": false,
+        "nhatLuc16PartnerFunctionId": "phu_mau",
+        "khiSoVi19PartnerFunctionId": "phu_the"
+      }
+    },
+    {
+      "stemIndex": 2,
+      "stemName": "Bính",
+      "birthInput": {
+        "year": 1986,
+        "month": 6,
+        "day": 15,
+        "hour": 5,
+        "gender": 1
+      },
+      "chartDigest": "99f97cf6f011604f0c246ee589ae1404c3a053036c6438dcc44f660b0566988e",
+      "tuHoaSemantics": {
+        "consensusResolvedSlots": 4,
+        "consensusUnresolvedSlots": 0,
+        "khamThienPartialResolvedSlots": 2,
+        "khamThienPartialUnresolvedSlots": 2,
+        "runtimeSlots": [
+          {
+            "slot": "hoa_loc",
+            "carrierStarId": "thien_dong",
+            "semanticEntryId": "tu_hoa_sem:thien_dong:hoa_loc",
+            "branchId": 12,
+            "functionPalaceId": "tai_bach",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": false
+          },
+          {
+            "slot": "hoa_quyen",
+            "carrierStarId": "thien_co",
+            "semanticEntryId": "tu_hoa_sem:thien_co:hoa_quyen",
+            "branchId": 4,
+            "functionPalaceId": "menh",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": false
+          },
+          {
+            "slot": "hoa_khoa",
+            "carrierStarId": "van_xuong",
+            "semanticEntryId": "tu_hoa_sem:van_xuong:hoa_khoa",
+            "branchId": 8,
+            "functionPalaceId": "quan_loc",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": false
+          },
+          {
+            "slot": "hoa_ky",
+            "carrierStarId": "liem_trinh",
+            "semanticEntryId": "tu_hoa_sem:liem_trinh:hoa_ky",
+            "branchId": 9,
+            "functionPalaceId": "no_boc",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": false
+          }
+        ]
+      },
+      "phiTinhVisualAndPatterns": {
+        "nodeCount": 12,
+        "edgeCount": 48,
+        "resolvedEdgeCount": 48,
+        "selfLoopCount": 5,
+        "oppositeChordCount": 7,
+        "topologyOnlyEdgeCount": 48,
+        "locChuyenKyResolved": 12,
+        "locChuyenKyHighlights": 4,
+        "strictDisputeLocChuyenKyUnresolvedStops": 2,
+        "phapTuongMirrors": 12,
+        "phapTuongSamePalaceCount": 1,
+        "xuyenLienTuHoaChains": 3,
+        "xuyenLienConvergentGroups": 11,
+        "xuyenLienMutualLinks": 15,
+        "kyChuyenKyDistinctCycles": 2,
+        "graphSha256": "42ef99debe8ffc778296f0ea73c3f39f6125a08e0c6c66dc8c8fa1dadcf62241"
+      },
+      "laiNhanThreeSchool": {
+        "namPhaiApplicability": "ABSENT_NOT_USED",
+        "trungChauApplicability": "ABSENT_REPLACED_BY_THREE_PLATE",
+        "bacPhaiApplicability": "CORE_MANDATORY_PRIVATE_INERT",
+        "laiNhanBranchId": 9,
+        "laiNhanBranchName": "Thân",
+        "laiNhanFunctionId": "no_boc",
+        "cucPolarity": "NGOAI_CUC",
+        "laiNhanClassification": "NGOAI_CUC_EXTERNAL_RELATIONAL",
+        "isTuChinhVi": false,
+        "hasTiSuuStemRepeatCollision": false,
+        "nhatLuc16PartnerFunctionId": "menh",
+        "khiSoVi19PartnerFunctionId": "tu_tuc"
+      }
+    },
+    {
+      "stemIndex": 3,
+      "stemName": "Đinh",
+      "birthInput": {
+        "year": 1987,
+        "month": 6,
+        "day": 15,
+        "hour": 7,
+        "gender": -1
+      },
+      "chartDigest": "d172d43413a032bc07b84412b032262ab2fee20b35dcea6ad3cbeca43a4fa419",
+      "tuHoaSemantics": {
+        "consensusResolvedSlots": 4,
+        "consensusUnresolvedSlots": 0,
+        "khamThienPartialResolvedSlots": 1,
+        "khamThienPartialUnresolvedSlots": 3,
+        "runtimeSlots": [
+          {
+            "slot": "hoa_loc",
+            "carrierStarId": "thai_am",
+            "semanticEntryId": "tu_hoa_sem:thai_am:hoa_loc",
+            "branchId": 12,
+            "functionPalaceId": "tu_tuc",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": false
+          },
+          {
+            "slot": "hoa_quyen",
+            "carrierStarId": "thien_dong",
+            "semanticEntryId": "tu_hoa_sem:thien_dong:hoa_quyen",
+            "branchId": 2,
+            "functionPalaceId": "huynh_de",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": false
+          },
+          {
+            "slot": "hoa_khoa",
+            "carrierStarId": "thien_co",
+            "semanticEntryId": "tu_hoa_sem:thien_co:hoa_khoa",
+            "branchId": 6,
+            "functionPalaceId": "dien_trach",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": false
+          },
+          {
+            "slot": "hoa_ky",
+            "carrierStarId": "cu_mon",
+            "semanticEntryId": "tu_hoa_sem:cu_mon:hoa_ky",
+            "branchId": 2,
+            "functionPalaceId": "huynh_de",
+            "tuMoStorageModulatorActive": true,
+            "locPhungKhongKiepCoexistence": false
+          }
+        ]
+      },
+      "phiTinhVisualAndPatterns": {
+        "nodeCount": 12,
+        "edgeCount": 48,
+        "resolvedEdgeCount": 48,
+        "selfLoopCount": 4,
+        "oppositeChordCount": 7,
+        "topologyOnlyEdgeCount": 48,
+        "locChuyenKyResolved": 12,
+        "locChuyenKyHighlights": 5,
+        "strictDisputeLocChuyenKyUnresolvedStops": 1,
+        "phapTuongMirrors": 11,
+        "phapTuongSamePalaceCount": 1,
+        "xuyenLienTuHoaChains": 4,
+        "xuyenLienConvergentGroups": 12,
+        "xuyenLienMutualLinks": 8,
+        "kyChuyenKyDistinctCycles": 1,
+        "graphSha256": "25ab7be9b128c51eebe06966875165f9c84129a9613c563929d1a27e6433e952"
+      },
+      "laiNhanThreeSchool": {
+        "namPhaiApplicability": "ABSENT_NOT_USED",
+        "trungChauApplicability": "ABSENT_REPLACED_BY_THREE_PLATE",
+        "bacPhaiApplicability": "CORE_MANDATORY_PRIVATE_INERT",
+        "laiNhanBranchId": 8,
+        "laiNhanBranchName": "Mùi",
+        "laiNhanFunctionId": "no_boc",
+        "cucPolarity": "NGOAI_CUC",
+        "laiNhanClassification": "NGOAI_CUC_EXTERNAL_RELATIONAL",
+        "isTuChinhVi": false,
+        "hasTiSuuStemRepeatCollision": false,
+        "nhatLuc16PartnerFunctionId": "menh",
+        "khiSoVi19PartnerFunctionId": "tu_tuc"
+      }
+    },
+    {
+      "stemIndex": 4,
+      "stemName": "Mậu",
+      "birthInput": {
+        "year": 1988,
+        "month": 6,
+        "day": 15,
+        "hour": 9,
+        "gender": 1
+      },
+      "chartDigest": "30738db2ded3e38bbfcc50255fe6a88e1545a9dad2cd5c160b6d6b0d5a02d476",
+      "tuHoaSemantics": {
+        "consensusResolvedSlots": 4,
+        "consensusUnresolvedSlots": 0,
+        "khamThienPartialResolvedSlots": 2,
+        "khamThienPartialUnresolvedSlots": 2,
+        "runtimeSlots": [
+          {
+            "slot": "hoa_loc",
+            "carrierStarId": "tham_lang",
+            "semanticEntryId": "tu_hoa_sem:tham_lang:hoa_loc",
+            "branchId": 3,
+            "functionPalaceId": "phu_mau",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": false
+          },
+          {
+            "slot": "hoa_quyen",
+            "carrierStarId": "thai_am",
+            "semanticEntryId": "tu_hoa_sem:thai_am:hoa_quyen",
+            "branchId": 2,
+            "functionPalaceId": "menh",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": false
+          },
+          {
+            "slot": "hoa_khoa",
+            "carrierStarId": "huu_bat",
+            "semanticEntryId": "tu_hoa_sem:huu_bat:hoa_khoa",
+            "branchId": 7,
+            "functionPalaceId": "no_boc",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": false
+          },
+          {
+            "slot": "hoa_ky",
+            "carrierStarId": "thien_co",
+            "semanticEntryId": "tu_hoa_sem:thien_co:hoa_ky",
+            "branchId": 4,
+            "functionPalaceId": "phuc_duc",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": false
+          }
+        ]
+      },
+      "phiTinhVisualAndPatterns": {
+        "nodeCount": 12,
+        "edgeCount": 48,
+        "resolvedEdgeCount": 48,
+        "selfLoopCount": 5,
+        "oppositeChordCount": 4,
+        "topologyOnlyEdgeCount": 48,
+        "locChuyenKyResolved": 12,
+        "locChuyenKyHighlights": 4,
+        "strictDisputeLocChuyenKyUnresolvedStops": 2,
+        "phapTuongMirrors": 9,
+        "phapTuongSamePalaceCount": 2,
+        "xuyenLienTuHoaChains": 3,
+        "xuyenLienConvergentGroups": 13,
+        "xuyenLienMutualLinks": 11,
+        "kyChuyenKyDistinctCycles": 1,
+        "graphSha256": "92568392dccb9d33fa4866b95fa16389c0471e36c575e665ba77cb0e58beb8da"
+      },
+      "laiNhanThreeSchool": {
+        "namPhaiApplicability": "ABSENT_NOT_USED",
+        "trungChauApplicability": "ABSENT_REPLACED_BY_THREE_PLATE",
+        "bacPhaiApplicability": "CORE_MANDATORY_PRIVATE_INERT",
+        "laiNhanBranchId": 7,
+        "laiNhanBranchName": "Ngọ",
+        "laiNhanFunctionId": "no_boc",
+        "cucPolarity": "NGOAI_CUC",
+        "laiNhanClassification": "NGOAI_CUC_EXTERNAL_RELATIONAL",
+        "isTuChinhVi": false,
+        "hasTiSuuStemRepeatCollision": false,
+        "nhatLuc16PartnerFunctionId": "menh",
+        "khiSoVi19PartnerFunctionId": "tu_tuc"
+      }
+    },
+    {
+      "stemIndex": 5,
+      "stemName": "Kỷ",
+      "birthInput": {
+        "year": 1989,
+        "month": 6,
+        "day": 15,
+        "hour": 11,
+        "gender": -1
+      },
+      "chartDigest": "60b62db09546fff40e12b0bff91c0f8dd8e9ed03637b5af97db9a00df73f860c",
+      "tuHoaSemantics": {
+        "consensusResolvedSlots": 4,
+        "consensusUnresolvedSlots": 0,
+        "khamThienPartialResolvedSlots": 2,
+        "khamThienPartialUnresolvedSlots": 2,
+        "runtimeSlots": [
+          {
+            "slot": "hoa_loc",
+            "carrierStarId": "vu_khuc",
+            "semanticEntryId": "tu_hoa_sem:vu_khuc:hoa_loc",
+            "branchId": 4,
+            "functionPalaceId": "dien_trach",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": false
+          },
+          {
+            "slot": "hoa_quyen",
+            "carrierStarId": "tham_lang",
+            "semanticEntryId": "tu_hoa_sem:tham_lang:hoa_quyen",
+            "branchId": 12,
+            "functionPalaceId": "huynh_de",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": false
+          },
+          {
+            "slot": "hoa_khoa",
+            "carrierStarId": "thien_luong",
+            "semanticEntryId": "tu_hoa_sem:thien_luong:hoa_khoa",
+            "branchId": 3,
+            "functionPalaceId": "phuc_duc",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": false
+          },
+          {
+            "slot": "hoa_ky",
+            "carrierStarId": "van_khuc",
+            "semanticEntryId": "tu_hoa_sem:van_khuc:hoa_ky",
+            "branchId": 11,
+            "functionPalaceId": "phu_the",
+            "tuMoStorageModulatorActive": true,
+            "locPhungKhongKiepCoexistence": false
+          }
+        ]
+      },
+      "phiTinhVisualAndPatterns": {
+        "nodeCount": 12,
+        "edgeCount": 48,
+        "resolvedEdgeCount": 48,
+        "selfLoopCount": 2,
+        "oppositeChordCount": 5,
+        "topologyOnlyEdgeCount": 48,
+        "locChuyenKyResolved": 12,
+        "locChuyenKyHighlights": 3,
+        "strictDisputeLocChuyenKyUnresolvedStops": 1,
+        "phapTuongMirrors": 7,
+        "phapTuongSamePalaceCount": 1,
+        "xuyenLienTuHoaChains": 2,
+        "xuyenLienConvergentGroups": 13,
+        "xuyenLienMutualLinks": 6,
+        "kyChuyenKyDistinctCycles": 1,
+        "graphSha256": "9680d8d9f9016bed3765276c509ad41d1fe95a2a8253c24b5ded8dbdaf84ad50"
+      },
+      "laiNhanThreeSchool": {
+        "namPhaiApplicability": "ABSENT_NOT_USED",
+        "trungChauApplicability": "ABSENT_REPLACED_BY_THREE_PLATE",
+        "bacPhaiApplicability": "CORE_MANDATORY_PRIVATE_INERT",
+        "laiNhanBranchId": 6,
+        "laiNhanBranchName": "Tị",
+        "laiNhanFunctionId": "no_boc",
+        "cucPolarity": "NGOAI_CUC",
+        "laiNhanClassification": "NGOAI_CUC_EXTERNAL_RELATIONAL",
+        "isTuChinhVi": false,
+        "hasTiSuuStemRepeatCollision": false,
+        "nhatLuc16PartnerFunctionId": "menh",
+        "khiSoVi19PartnerFunctionId": "tu_tuc"
+      }
+    },
+    {
+      "stemIndex": 6,
+      "stemName": "Canh",
+      "birthInput": {
+        "year": 1990,
+        "month": 6,
+        "day": 15,
+        "hour": 13,
+        "gender": 1
+      },
+      "chartDigest": "084ab51e0caf091817a84acd4992cc4065776ca84a2069fa2db204f5e067e762",
+      "tuHoaSemantics": {
+        "consensusResolvedSlots": 2,
+        "consensusUnresolvedSlots": 2,
+        "khamThienPartialResolvedSlots": 1,
+        "khamThienPartialUnresolvedSlots": 3,
+        "runtimeSlots": [
+          {
+            "slot": "hoa_loc",
+            "carrierStarId": "thai_duong",
+            "semanticEntryId": "tu_hoa_sem:thai_duong:hoa_loc",
+            "branchId": 6,
+            "functionPalaceId": "thien_di",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": false
+          },
+          {
+            "slot": "hoa_quyen",
+            "carrierStarId": "vu_khuc",
+            "semanticEntryId": "tu_hoa_sem:vu_khuc:hoa_quyen",
+            "branchId": 5,
+            "functionPalaceId": "no_boc",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": false
+          },
+          {
+            "slot": "hoa_khoa",
+            "carrierStarId": "thai_am",
+            "semanticEntryId": "tu_hoa_sem:thai_am:hoa_khoa",
+            "branchId": 10,
+            "functionPalaceId": "phu_the",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": false
+          },
+          {
+            "slot": "hoa_ky",
+            "carrierStarId": "thien_dong",
+            "semanticEntryId": "tu_hoa_sem:thien_dong:hoa_ky",
+            "branchId": 4,
+            "functionPalaceId": "quan_loc",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": false
+          }
+        ]
+      },
+      "phiTinhVisualAndPatterns": {
+        "nodeCount": 12,
+        "edgeCount": 48,
+        "resolvedEdgeCount": 48,
+        "selfLoopCount": 5,
+        "oppositeChordCount": 3,
+        "topologyOnlyEdgeCount": 48,
+        "locChuyenKyResolved": 12,
+        "locChuyenKyHighlights": 4,
+        "strictDisputeLocChuyenKyUnresolvedStops": 2,
+        "phapTuongMirrors": 8,
+        "phapTuongSamePalaceCount": 2,
+        "xuyenLienTuHoaChains": 3,
+        "xuyenLienConvergentGroups": 11,
+        "xuyenLienMutualLinks": 5,
+        "kyChuyenKyDistinctCycles": 3,
+        "graphSha256": "f0b0c9bfebdf9960fd650e4fd0d104045051a77cb1b056c0836e01d93ad5f920"
+      },
+      "laiNhanThreeSchool": {
+        "namPhaiApplicability": "ABSENT_NOT_USED",
+        "trungChauApplicability": "ABSENT_REPLACED_BY_THREE_PLATE",
+        "bacPhaiApplicability": "CORE_MANDATORY_PRIVATE_INERT",
+        "laiNhanBranchId": 5,
+        "laiNhanBranchName": "Thìn",
+        "laiNhanFunctionId": "no_boc",
+        "cucPolarity": "NGOAI_CUC",
+        "laiNhanClassification": "NGOAI_CUC_EXTERNAL_RELATIONAL",
+        "isTuChinhVi": false,
+        "hasTiSuuStemRepeatCollision": false,
+        "nhatLuc16PartnerFunctionId": "menh",
+        "khiSoVi19PartnerFunctionId": "tu_tuc"
+      }
+    },
+    {
+      "stemIndex": 7,
+      "stemName": "Tân",
+      "birthInput": {
+        "year": 1991,
+        "month": 6,
+        "day": 15,
+        "hour": 15,
+        "gender": -1
+      },
+      "chartDigest": "971c7e061e2628dbad4ccf7eefdbb2bdbee9e5b6a2611108dc0af02f7141d81a",
+      "tuHoaSemantics": {
+        "consensusResolvedSlots": 3,
+        "consensusUnresolvedSlots": 1,
+        "khamThienPartialResolvedSlots": 3,
+        "khamThienPartialUnresolvedSlots": 1,
+        "runtimeSlots": [
+          {
+            "slot": "hoa_loc",
+            "carrierStarId": "cu_mon",
+            "semanticEntryId": "tu_hoa_sem:cu_mon:hoa_loc",
+            "branchId": 3,
+            "functionPalaceId": "quan_loc",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": false
+          },
+          {
+            "slot": "hoa_quyen",
+            "carrierStarId": "thai_duong",
+            "semanticEntryId": "tu_hoa_sem:thai_duong:hoa_quyen",
+            "branchId": 3,
+            "functionPalaceId": "quan_loc",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": false
+          },
+          {
+            "slot": "hoa_khoa",
+            "carrierStarId": "van_khuc",
+            "semanticEntryId": "tu_hoa_sem:van_khuc:hoa_khoa",
+            "branchId": 1,
+            "functionPalaceId": "phuc_duc",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": false
+          },
+          {
+            "slot": "hoa_ky",
+            "carrierStarId": "van_xuong",
+            "semanticEntryId": "tu_hoa_sem:van_xuong:hoa_ky",
+            "branchId": 3,
+            "functionPalaceId": "quan_loc",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": false
+          }
+        ]
+      },
+      "phiTinhVisualAndPatterns": {
+        "nodeCount": 12,
+        "edgeCount": 48,
+        "resolvedEdgeCount": 48,
+        "selfLoopCount": 4,
+        "oppositeChordCount": 2,
+        "topologyOnlyEdgeCount": 48,
+        "locChuyenKyResolved": 12,
+        "locChuyenKyHighlights": 4,
+        "strictDisputeLocChuyenKyUnresolvedStops": 6,
+        "phapTuongMirrors": 6,
+        "phapTuongSamePalaceCount": 2,
+        "xuyenLienTuHoaChains": 3,
+        "xuyenLienConvergentGroups": 14,
+        "xuyenLienMutualLinks": 13,
+        "kyChuyenKyDistinctCycles": 1,
+        "graphSha256": "a3b9b905668262710830eeab65783b36a8e4e3dcedc775745ccf6ce74fda09b2"
+      },
+      "laiNhanThreeSchool": {
+        "namPhaiApplicability": "ABSENT_NOT_USED",
+        "trungChauApplicability": "ABSENT_REPLACED_BY_THREE_PLATE",
+        "bacPhaiApplicability": "CORE_MANDATORY_PRIVATE_INERT",
+        "laiNhanBranchId": 4,
+        "laiNhanBranchName": "Mão",
+        "laiNhanFunctionId": "no_boc",
+        "cucPolarity": "NGOAI_CUC",
+        "laiNhanClassification": "NGOAI_CUC_EXTERNAL_RELATIONAL",
+        "isTuChinhVi": false,
+        "hasTiSuuStemRepeatCollision": true,
+        "nhatLuc16PartnerFunctionId": "menh",
+        "khiSoVi19PartnerFunctionId": "tu_tuc"
+      }
+    },
+    {
+      "stemIndex": 8,
+      "stemName": "Nhâm",
+      "birthInput": {
+        "year": 1992,
+        "month": 6,
+        "day": 15,
+        "hour": 17,
+        "gender": 1
+      },
+      "chartDigest": "074d0eaf0a5fbb61ec28f4a75436c84575a638a5de77cd6b275b511b7a20cfac",
+      "tuHoaSemantics": {
+        "consensusResolvedSlots": 3,
+        "consensusUnresolvedSlots": 1,
+        "khamThienPartialResolvedSlots": 1,
+        "khamThienPartialUnresolvedSlots": 3,
+        "runtimeSlots": [
+          {
+            "slot": "hoa_loc",
+            "carrierStarId": "thien_luong",
+            "semanticEntryId": "tu_hoa_sem:thien_luong:hoa_loc",
+            "branchId": 6,
+            "functionPalaceId": "tai_bach",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": false
+          },
+          {
+            "slot": "hoa_quyen",
+            "carrierStarId": "tu_vi",
+            "semanticEntryId": "tu_hoa_sem:tu_vi:hoa_quyen",
+            "branchId": 5,
+            "functionPalaceId": "tat_ach",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": false
+          },
+          {
+            "slot": "hoa_khoa",
+            "carrierStarId": "ta_phu",
+            "semanticEntryId": "tu_hoa_sem:ta_phu:hoa_khoa",
+            "branchId": 9,
+            "functionPalaceId": "huynh_de",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": false
+          },
+          {
+            "slot": "hoa_ky",
+            "carrierStarId": "vu_khuc",
+            "semanticEntryId": "tu_hoa_sem:vu_khuc:hoa_ky",
+            "branchId": 1,
+            "functionPalaceId": "dien_trach",
+            "tuMoStorageModulatorActive": true,
+            "locPhungKhongKiepCoexistence": false
+          }
+        ]
+      },
+      "phiTinhVisualAndPatterns": {
+        "nodeCount": 12,
+        "edgeCount": 48,
+        "resolvedEdgeCount": 48,
+        "selfLoopCount": 4,
+        "oppositeChordCount": 4,
+        "topologyOnlyEdgeCount": 48,
+        "locChuyenKyResolved": 12,
+        "locChuyenKyHighlights": 1,
+        "strictDisputeLocChuyenKyUnresolvedStops": 2,
+        "phapTuongMirrors": 8,
+        "phapTuongSamePalaceCount": 2,
+        "xuyenLienTuHoaChains": 3,
+        "xuyenLienConvergentGroups": 13,
+        "xuyenLienMutualLinks": 11,
+        "kyChuyenKyDistinctCycles": 1,
+        "graphSha256": "ca01a819d250bcda1ed00f30a325b7256851b5c01415cf020422b2d0adda34fc"
+      },
+      "laiNhanThreeSchool": {
+        "namPhaiApplicability": "ABSENT_NOT_USED",
+        "trungChauApplicability": "ABSENT_REPLACED_BY_THREE_PLATE",
+        "bacPhaiApplicability": "CORE_MANDATORY_PRIVATE_INERT",
+        "laiNhanBranchId": 3,
+        "laiNhanBranchName": "Dần",
+        "laiNhanFunctionId": "no_boc",
+        "cucPolarity": "NGOAI_CUC",
+        "laiNhanClassification": "NGOAI_CUC_EXTERNAL_RELATIONAL",
+        "isTuChinhVi": false,
+        "hasTiSuuStemRepeatCollision": true,
+        "nhatLuc16PartnerFunctionId": "menh",
+        "khiSoVi19PartnerFunctionId": "tu_tuc"
+      }
+    },
+    {
+      "stemIndex": 9,
+      "stemName": "Quý",
+      "birthInput": {
+        "year": 1993,
+        "month": 6,
+        "day": 15,
+        "hour": 19,
+        "gender": -1
+      },
+      "chartDigest": "5ddd6259381d70ae118e4e9e4d21ffb60a203eb844a4b5432fe817b5290bac79",
+      "tuHoaSemantics": {
+        "consensusResolvedSlots": 4,
+        "consensusUnresolvedSlots": 0,
+        "khamThienPartialResolvedSlots": 3,
+        "khamThienPartialUnresolvedSlots": 1,
+        "runtimeSlots": [
+          {
+            "slot": "hoa_loc",
+            "carrierStarId": "pha_quan",
+            "semanticEntryId": "tu_hoa_sem:pha_quan:hoa_loc",
+            "branchId": 5,
+            "functionPalaceId": "tu_tuc",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": false
+          },
+          {
+            "slot": "hoa_quyen",
+            "carrierStarId": "cu_mon",
+            "semanticEntryId": "tu_hoa_sem:cu_mon:hoa_quyen",
+            "branchId": 10,
+            "functionPalaceId": "phuc_duc",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": false
+          },
+          {
+            "slot": "hoa_khoa",
+            "carrierStarId": "thai_am",
+            "semanticEntryId": "tu_hoa_sem:thai_am:hoa_khoa",
+            "branchId": 8,
+            "functionPalaceId": "menh",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": false
+          },
+          {
+            "slot": "hoa_ky",
+            "carrierStarId": "tham_lang",
+            "semanticEntryId": "tu_hoa_sem:tham_lang:hoa_ky",
+            "branchId": 9,
+            "functionPalaceId": "phu_mau",
+            "tuMoStorageModulatorActive": false,
+            "locPhungKhongKiepCoexistence": false
+          }
+        ]
+      },
+      "phiTinhVisualAndPatterns": {
+        "nodeCount": 12,
+        "edgeCount": 48,
+        "resolvedEdgeCount": 48,
+        "selfLoopCount": 4,
+        "oppositeChordCount": 3,
+        "topologyOnlyEdgeCount": 48,
+        "locChuyenKyResolved": 12,
+        "locChuyenKyHighlights": 1,
+        "strictDisputeLocChuyenKyUnresolvedStops": 1,
+        "phapTuongMirrors": 7,
+        "phapTuongSamePalaceCount": 0,
+        "xuyenLienTuHoaChains": 2,
+        "xuyenLienConvergentGroups": 13,
+        "xuyenLienMutualLinks": 6,
+        "kyChuyenKyDistinctCycles": 1,
+        "graphSha256": "b2953fb0d23a454fd68370a24745455745ef1321e0822669ec06d21e734b9610"
+      },
+      "laiNhanThreeSchool": {
+        "namPhaiApplicability": "ABSENT_NOT_USED",
+        "trungChauApplicability": "ABSENT_REPLACED_BY_THREE_PLATE",
+        "bacPhaiApplicability": "CORE_MANDATORY_PRIVATE_INERT",
+        "laiNhanBranchId": 12,
+        "laiNhanBranchName": "Hợi",
+        "laiNhanFunctionId": "quan_loc",
+        "cucPolarity": "NOI_CUC",
+        "laiNhanClassification": "NOI_CUC_INTERNAL_SPHERE",
+        "isTuChinhVi": false,
+        "hasTiSuuStemRepeatCollision": false,
+        "nhatLuc16PartnerFunctionId": "huynh_de",
+        "khiSoVi19PartnerFunctionId": "tai_bach"
+      }
+    }
+  ],
+  "negativeAndAdversarialControls": {
+    "calendarYearUncertainDates": [
+      {
+        "date": "2117-02-01",
+        "allFourEvaluatorsUnresolved": true,
+        "reasonCode": "LUNAR_YEAR_BOUNDARY_UNCERTAIN"
+      },
+      {
+        "date": "2175-01-22",
+        "allFourEvaluatorsUnresolved": true,
+        "reasonCode": "LUNAR_YEAR_BOUNDARY_UNCERTAIN"
+      },
+      {
+        "date": "2179-02-06",
+        "allFourEvaluatorsUnresolved": true,
+        "reasonCode": "LUNAR_YEAR_BOUNDARY_UNCERTAIN"
+      },
+      {
+        "date": "2199-01-26",
+        "allFourEvaluatorsUnresolved": true,
+        "reasonCode": "LUNAR_YEAR_BOUNDARY_UNCERTAIN"
+      }
+    ],
+    "monthUncertain1967_07_07": {
+      "allEvaluatorsUnresolved": true,
+      "reasonCode": "CALENDAR_CERTAINTY_NOT_COMPUTED"
+    },
+    "nonNatalLayerDaiHanBlocked": "NON_NATAL_LAYER_BLOCKED_D3",
+    "nonNatalLayerDecadalBlocked": "NON_NATAL_LAYER_BLOCKED_D3",
+    "authoritySpoofBlocked": "AUTHORITY_SPOOFING_FORBIDDEN",
+    "forcedNamPhaiProjectionBlocked": "AUTHORITY_SPOOFING_FORBIDDEN",
+    "proxyTrapCount": 0,
+    "arrayGetterCalls": 0,
+    "tamperedResolvedEdgeBlocked": "MALFORMED_RESOLVED_EDGE_TARGET_BRANCH",
+    "tamperedNatalAnchorBlocked": "MALFORMED_NATAL_SINH_NIEN_ANCHOR",
+    "thuyCucKyModulatorWitness": {
+      "birthInput": {
+        "year": 1984,
+        "month": 6,
+        "day": 15,
+        "hour": 10,
+        "gender": 1
+      },
+      "cucNumber": 2,
+      "hoaKyCarrierStarId": "thai_duong",
+      "thuyCucKyModulatorActive": true
+    },
+    "canhStrictSongKyStatus": "UNRESOLVED_TU_HOA_PROFILE_DEPENDENT"
+  },
+  "artifactSha256": "c61959fd28951cfa4846e2de98ead315f6c0f0fa6dc259357babf8b99d587472"
+}
