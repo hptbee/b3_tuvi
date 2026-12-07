@@ -252,6 +252,7 @@ try {
         // resolver, the quality linter, the preview or any shadow, provisional or diagnostics module).
         const POLICY_IMPORTERS = ['knowledge/stars/aiReleasePolicy.js', 'knowledge/contextualRelease/contextualReleasePolicy.js'];
         const PRIVATE_SYNTHESIS_IMPORTERS = ['interpretation/releasedSynthesis.js', 'interpretation/releasedSynthesisSections.js'];
+        const SHARED_TEMPORAL_DISPLAY = 'time/sharedTemporalDisplay.js';
         const reachableFrom = entry => {
             const seen = new Set(), stack = [entry];
             const spec = /(?:\bimport|\bexport)\b[^'";]*?\bfrom\s*['"]([^'"]+)['"]|\bimport\s*['"]([^'"]+)['"]|\bimport\(\s*['"]([^'"]+)['"]\s*\)/g;
@@ -272,7 +273,7 @@ try {
         };
         const serverReach = reachableFrom(path.join(srcRoot, '../server.js'));
         const appReach = reachableFrom(path.join(srcRoot, 'app.js'));
-        for (const rel of PRIVATE_SYNTHESIS_IMPORTERS) {
+        for (const rel of [...PRIVATE_SYNTHESIS_IMPORTERS, SHARED_TEMPORAL_DISPLAY]) {
             const abs = path.join(srcRoot, rel);
             assert.equal(serverReach.has(abs), false, `${rel} must never be reachable from server.js`);
             assert.equal(appReach.has(abs), false, `${rel} must never be reachable from src/app.js`);
@@ -336,7 +337,13 @@ try {
             "import {loadDomainContractAuthorityV2} from '../semantics/domainContracts/loadAuthorityV2.js';",
             "import {combineDomainAuthority} from '../semantics/domainContracts/authorityCombined.js';"
         ], 'the V3 gateway imports only the owner-capability loaders, the v1+v2 combiner and inspectors');
-        assert.deepEqual(importers.map(f => path.relative(srcRoot, f).replaceAll('\\', '/')).filter(f => !POLICY_IMPORTERS.includes(f) && !PRIVATE_SYNTHESIS_IMPORTERS.includes(f) && f !== SERVED_CONTEXTUAL && f !== SERVED_V3 && f !== V3_INPUTS && f !== V3_RUNTIME), [], 'no additional semantic-engine importer bypasses the reviewed publication gateways');
+        assert.deepEqual(semanticsLines(SHARED_TEMPORAL_DISPLAY), [
+            "import { isPlainRecord, snapshotData } from '../knowledge/semantics/plainSnapshot.js';",
+            "import { COMBINED_AUTHORITY_MODE, DECISION_LANES, activeDecisions, decisionLanes, inspectAuthority } from '../knowledge/semantics/domainContracts/authority.js';",
+            "import { DK } from '../knowledge/semantics/domainContracts/contracts.js';",
+            "import { D7_DAU_QUAN_BOUNDARY_LOCK, D7_WAVE2_BOUNDARY_LOCKS, d7ConventionAdoption } from '../knowledge/semantics/domainContracts/d7Temporal.js';"
+        ], 'sharedTemporalDisplay.js imports only read-only domain-contract inspectors, constants, D-7 locks and plainSnapshot');
+        assert.deepEqual(importers.map(f => path.relative(srcRoot, f).replaceAll('\\', '/')).filter(f => !POLICY_IMPORTERS.includes(f) && !PRIVATE_SYNTHESIS_IMPORTERS.includes(f) && f !== SERVED_CONTEXTUAL && f !== SERVED_V3 && f !== V3_INPUTS && f !== V3_RUNTIME && f !== SHARED_TEMPORAL_DISPLAY), [], 'no additional semantic-engine importer bypasses the reviewed publication gateways');
         const rel = f => path.relative(srcRoot, f).replaceAll('\\', '/');
         const envReaders = files.filter(f => /process\.env/.test(readFileSync(f, 'utf8'))).map(rel).sort();
         assert.deepEqual(envReaders, ['db/sqlite.js', 'http/numerologyRateLimit.js', 'http/publicRateConfig.js', 'knowledge/projection/buildProjection.js'],

@@ -2,7 +2,7 @@ import { parentPort, workerData } from 'node:worker_threads';
 import { createLocalEvaluator } from './evaluate.js';
 import { createTemporalPreview } from './temporal.js';
 import { createTemporalReadiness } from './temporalReadiness.js';
-import { createTemporalEvaluationPreview } from './temporalEvaluation.js';
+import { createTemporalEvaluationPreview, warmTemporalEvaluationAuthority } from './temporalEvaluation.js';
 try {
     let evaluate;
     try {
@@ -12,6 +12,8 @@ try {
         // P5 input disables ordinary preview and stays subject to the P5 pin check.
         if (error?.message !== 'P5_INPUT_PIN_MISMATCH') throw error;
     }
+    // Pre-warm published domain authority once during startup (matching synthesisWorker.js).
+    warmTemporalEvaluationAuthority();
     const kinds={ 'temporal': createTemporalPreview, 'temporal-readiness': createTemporalReadiness, 'temporal-evaluation': createTemporalEvaluationPreview };
     parentPort.on('message', request => {
         const kind=request?.selection?.kind;

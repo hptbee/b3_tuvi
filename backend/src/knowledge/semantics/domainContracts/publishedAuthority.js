@@ -23,12 +23,44 @@ const REPO_ROOT = path.resolve(fileURLToPath(new URL('../../../../..', import.me
 export const PUBLISHED_DOMAIN_AUTHORITY_BASE = '57eee2073cd44fc8c19cfb8aad15f92f2804af3f';
 export const PUBLISHED_DOMAIN_AUTHORITY_V2_BASE = 'fd6c5e1ad851531c5b3273fdcfc70be535bb4759';
 
-let cachedPublishedAuthorityLoaded = false;
+export const AUTHORITY_RETRY_COOLDOWN_MS = 30_000;
+
 let cachedPublishedAuthority = null;
-export function getCachedPublishedDomainAuthority() {
-    if (!cachedPublishedAuthorityLoaded) {
-        cachedPublishedAuthorityLoaded = true;
-        try { cachedPublishedAuthority = loadPublishedDomainAuthority(); } catch { cachedPublishedAuthority = null; }
+let cachedCombinedComplete = false;
+let lastAuthorityAttemptAt = -Infinity;
+
+function isFullCombinedAuthority(cap) {
+    if (!cap) return false;
+    try {
+        const report = inspectAuthority(cap);
+        return Boolean(
+            report
+            && report.mode === COMBINED_AUTHORITY_MODE
+            && report.adopted === true
+            && report.simulated === false
+            && report.trustedBaseRevision === PUBLISHED_DOMAIN_AUTHORITY_BASE
+            && report.trustedBaseRevisionV2 === PUBLISHED_DOMAIN_AUTHORITY_V2_BASE,
+        );
+    } catch {
+        return false;
+    }
+}
+
+export function getCachedPublishedDomainAuthority(now = Date.now()) {
+    if (cachedCombinedComplete && cachedPublishedAuthority !== null) {
+        return cachedPublishedAuthority;
+    }
+    if (now - lastAuthorityAttemptAt < AUTHORITY_RETRY_COOLDOWN_MS) {
+        return cachedPublishedAuthority;
+    }
+    lastAuthorityAttemptAt = now;
+    try {
+        const loaded = loadPublishedDomainAuthority();
+        cachedPublishedAuthority = loaded;
+        cachedCombinedComplete = isFullCombinedAuthority(loaded);
+    } catch {
+        cachedPublishedAuthority = null;
+        cachedCombinedComplete = false;
     }
     return cachedPublishedAuthority;
 }

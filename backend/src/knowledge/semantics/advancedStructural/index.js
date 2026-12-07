@@ -12,6 +12,10 @@ import { isPlainRecord, snapshotData } from '../plainSnapshot.js';
 import { getCachedPublishedDomainAuthority, loadPublishedDomainAuthority } from '../domainContracts/publishedAuthority.js';
 import { evaluateSharedTinhHe60 } from '../starSystems60/sharedTinhHeRuntime.js';
 import { evaluateSharedTuHoaPhiTinh } from '../tuHoaPhiTinh/sharedTuHoaPhiTinhRuntime.js';
+import {
+    SHARED_TEMPORAL_DISPLAY_SCHEMA,
+    evaluateSharedTemporalDisplay as evaluateSharedTemporalDisplayCore,
+} from '../../../time/sharedTemporalDisplay.js';
 
 function deepFreeze(value, seen = new WeakSet()) {
     if (value !== null && typeof value === 'object' && !seen.has(value)) {
@@ -272,4 +276,161 @@ export function handleAdvancedStructuralRequest(rawBody, serverOptions = {}) {
         httpStatus,
         body: result,
     });
+}
+
+const ALLOWED_TEMPORAL_DISPLAY_OPTIONS_KEYS = new Set(['authority', 'reloadAuthority', 'natalSynthesis']);
+const ALLOWED_TEMPORAL_REQUEST_KEYS = new Set(['input', 'view']);
+
+/**
+ * Phase H2-H4 bounded temporal structural display entrypoint exported alongside `/api/advanced-structural`.
+ * Uses the server-owned `resolveServerAuthority` seam (defaults to live pinned combined AUTHORITY_V2 when
+ * omitted; fails closed UNRESOLVED_AUTHORITY when passed null/forged/simulated). Casts strictly server-side
+ * from raw birth input and rejects client-forged pre-cast charts and late-Ty overrides.
+ */
+export function evaluateSharedTemporalDisplay(rawBirthInput, rawViewRequest, options = {}) {
+    if (!isPlainRecord(options)) {
+        return deepFreeze({
+            schemaVersion: SHARED_TEMPORAL_DISPLAY_SCHEMA,
+            ok: false,
+            status: 'BLOCKED',
+            reasonCode: 'INVALID_OPTIONS',
+        });
+    }
+    for (const k of Object.keys(options)) {
+        if (k === 'allowLateTySingleChartOverride') {
+            return deepFreeze({
+                schemaVersion: SHARED_TEMPORAL_DISPLAY_SCHEMA,
+                ok: false,
+                status: 'BLOCKED',
+                reasonCode: 'LATE_TY_OVERRIDE_FORBIDDEN',
+            });
+        }
+        if (!ALLOWED_TEMPORAL_DISPLAY_OPTIONS_KEYS.has(k)) {
+            return deepFreeze({
+                schemaVersion: SHARED_TEMPORAL_DISPLAY_SCHEMA,
+                ok: false,
+                status: 'BLOCKED',
+                reasonCode: SPOOF_KEY_RX.test(k) ? 'AUTHORITY_SPOOFING_FORBIDDEN' : 'UNKNOWN_OPTION_KEY',
+            });
+        }
+    }
+    const authority = resolveServerAuthority(options);
+    return evaluateSharedTemporalDisplayCore(rawBirthInput, rawViewRequest, {
+        authority,
+        ...(options.natalSynthesis !== undefined ? { natalSynthesis: options.natalSynthesis } : {}),
+    });
+}
+
+/**
+ * Pure request helper for bounded Phase H temporal structural display requests.
+ * Rejects client-forged pre-cast charts, spoofed authority/override keys, and injects only server-owned authority.
+ */
+export function handleSharedTemporalDisplayRequest(rawBody, serverOptions = {}) {
+    if (serverOptions !== undefined && serverOptions !== null && !isPlainRecord(serverOptions)) {
+        return deepFreeze({
+            httpStatus: 400,
+            body: {
+                schemaVersion: SHARED_TEMPORAL_DISPLAY_SCHEMA,
+                ok: false,
+                status: 'BLOCKED',
+                reasonCode: 'INVALID_SERVER_OPTIONS',
+            },
+        });
+    }
+    const safeServerOpts = serverOptions && typeof serverOptions === 'object' ? serverOptions : {};
+    if (
+        isPlainRecord(rawBody)
+        && (
+            Object.hasOwn(rawBody, 'chart')
+            || Object.hasOwn(rawBody, 'normalizedChart')
+            || Object.hasOwn(rawBody, 'palaces')
+            || (
+                isPlainRecord(rawBody.input)
+                && (
+                    Object.hasOwn(rawBody.input, 'chart')
+                    || Object.hasOwn(rawBody.input, 'normalizedChart')
+                    || Object.hasOwn(rawBody.input, 'palaces')
+                    || Object.hasOwn(rawBody.input, 'stars')
+                )
+            )
+        )
+    ) {
+        return deepFreeze({
+            httpStatus: 400,
+            body: {
+                schemaVersion: SHARED_TEMPORAL_DISPLAY_SCHEMA,
+                ok: false,
+                status: 'BLOCKED',
+                reasonCode: 'BLOCKED_CLIENT_CHART_FORBIDDEN',
+            },
+        });
+    }
+    const snap = snapshotData(rawBody, {
+        nodes: 256,
+        depth: 6,
+        keys: 16,
+        string: 256,
+        allowUndefined: false,
+        truncate: false,
+    });
+    if (!snap.ok || !isPlainRecord(snap.value)) {
+        return deepFreeze({
+            httpStatus: 400,
+            body: {
+                schemaVersion: SHARED_TEMPORAL_DISPLAY_SCHEMA,
+                ok: false,
+                status: 'BLOCKED',
+                reasonCode: 'INVALID_REQUEST_BODY',
+            },
+        });
+    }
+    const reqObj = snap.value;
+    if (Object.hasOwn(reqObj, 'chart') || Object.hasOwn(reqObj, 'normalizedChart') || Object.hasOwn(reqObj, 'palaces')) {
+        return deepFreeze({
+            httpStatus: 400,
+            body: {
+                schemaVersion: SHARED_TEMPORAL_DISPLAY_SCHEMA,
+                ok: false,
+                status: 'BLOCKED',
+                reasonCode: 'BLOCKED_CLIENT_CHART_FORBIDDEN',
+            },
+        });
+    }
+    for (const k of Object.keys(reqObj)) {
+        if (k === 'allowLateTySingleChartOverride') {
+            return deepFreeze({
+                httpStatus: 400,
+                body: {
+                    schemaVersion: SHARED_TEMPORAL_DISPLAY_SCHEMA,
+                    ok: false,
+                    status: 'BLOCKED',
+                    reasonCode: 'LATE_TY_OVERRIDE_FORBIDDEN',
+                },
+            });
+        }
+        if (!ALLOWED_TEMPORAL_REQUEST_KEYS.has(k)) {
+            return deepFreeze({
+                httpStatus: 400,
+                body: {
+                    schemaVersion: SHARED_TEMPORAL_DISPLAY_SCHEMA,
+                    ok: false,
+                    status: 'BLOCKED',
+                    reasonCode: SPOOF_KEY_RX.test(k) ? 'AUTHORITY_SPOOFING_FORBIDDEN' : 'UNKNOWN_REQUEST_KEY',
+                },
+            });
+        }
+    }
+    const result = evaluateSharedTemporalDisplay(reqObj.input, reqObj.view, {
+        ...(Object.hasOwn(safeServerOpts, 'authority') ? { authority: safeServerOpts.authority } : {}),
+        ...(safeServerOpts.reloadAuthority === true ? { reloadAuthority: true } : {}),
+        ...(safeServerOpts.natalSynthesis !== undefined ? { natalSynthesis: safeServerOpts.natalSynthesis } : {}),
+    });
+    const httpStatus = result.ok
+        ? 200
+        : result.status === 'UNRESOLVED_AUTHORITY' || result.status === 'WITHHELD'
+            ? 403
+            : result.status === 'UNRESOLVED'
+                ? 422
+                : 400;
+    return deepFreeze({ httpStatus, body: result });
 }

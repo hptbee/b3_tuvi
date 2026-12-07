@@ -481,7 +481,13 @@
       "path": "backend/src/knowledge/semantics/advancedStructural/index.js",
       "kind": "file",
       "category": "authority",
-      "why": "imports domainContracts/publishedAuthority.js (getCachedPublishedDomainAuthority, loadPublishedDomainAuthority) as server-owned authority seam for Phase D/G shared structural helper"
+      "why": "imports domainContracts/publishedAuthority.js (getCachedPublishedDomainAuthority, loadPublishedDomainAuthority) as server-owned authority seam for Phase D/G/H shared structural helper"
+    },
+    {
+      "path": "backend/src/time/sharedTemporalDisplay.js",
+      "kind": "file",
+      "category": "authority",
+      "why": "imports domainContracts/authority.js inspectors, contracts.js (DK), and d7Temporal.js locks for fail-closed Phase H bounded multi-plate temporal display under MDC-D7/1#D7-LN1 and MDC-D3-TUHOA/1#OD-D3-TUHOA-AB"
     },
     {
       "path": "backend/src/interpretation/releasedSynthesis.js",

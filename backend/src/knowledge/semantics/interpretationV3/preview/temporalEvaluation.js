@@ -2,6 +2,7 @@
 import { snapshotData } from '../../plainSnapshot.js';
 import { getCachedPublishedDomainAuthority } from '../../domainContracts/publishedAuthority.js';
 import { prepareTemporalEvaluationNatal, buildTemporalEvaluation, validateTemporalEvaluation } from '../temporalEvaluation.js';
+export const warmTemporalEvaluationAuthority = getCachedPublishedDomainAuthority;
 const exact = (v, keys) => v && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).sort().join() === [...keys].sort().join();
 const id = v => typeof v === 'string' && /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/.test(v);
 export const TEMPORAL_EVALUATION_PREVIEW_VERSION = 'v3-temporal-evaluation-preview/1';
