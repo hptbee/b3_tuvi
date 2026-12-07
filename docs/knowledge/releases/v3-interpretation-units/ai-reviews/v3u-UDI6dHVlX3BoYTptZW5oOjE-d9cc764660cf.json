@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2], LEVELC-BASIS-TUE_PHA:L22",
+          "severity": "INFO",
+          "text": "Controlled Level-C projection faithfully reflects the released Tuế Phá profile (Tân Biên 3.62), preserving adverse polarity and distinguishing natal Tuế Phá from Đại Hao and annual Tuế Phá."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review in Conversation ID 626d3914-329f-414b-96a9-8212f6ba8fe8; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dHVlX3BoYTptZW5oOjE.bundle.json (reviewedDigest d9cc764660cfa66361e585c22d73a9ccc3096e3506256c33f67f34a296a35294); cross-checked supporting-general-basis-79.txt (L22), SUP-LEVELC.ai-delegated.v2.json, and supporting-star-release.v1.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "d9cc764660cfa66361e585c22d73a9ccc3096e3506256c33f67f34a296a35294",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dHVlX3BoYTptZW5oOjE",
+  "summary": "Approved P2:tue_pha:menh:1 under b3-ai-editorial-rubric/1: faithful controlled Level-C derived projection of Tuế Phá to Mệnh preserving unfavourable polarity without softening and keeping UNRESOLVED authentication/rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

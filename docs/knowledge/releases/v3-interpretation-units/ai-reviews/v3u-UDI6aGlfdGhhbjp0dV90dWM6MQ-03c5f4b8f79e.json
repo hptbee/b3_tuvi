@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithfully projects Hỉ Thần (Hỏa, chủ hỷ khí, Toàn Thư q.2 line 107) under MDC-LEVELC/1 controlled derived regime without inventing palace-specific quotes or concrete events; distinguishes Hỉ Thần from Thiên Hỷ and Thiên Hỷ thần."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review in Conversation ID 44066d0c-2e7c-4d64-9798-f31d119225da, profile carbon-high-editorial, model gemini-4-carbon-high; reviewed v3u-UDI6aGlfdGhhbjp0dV90dWM6MQ.bundle.json (reviewedDigest 03c5f4b8f79e37afa56677acd4e16c453fe86c7eeeeb063562c52702a455433e) against supporting-general-basis-79.txt (line 32) and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "03c5f4b8f79e37afa56677acd4e16c453fe86c7eeeeb063562c52702a455433e",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6aGlfdGhhbjp0dV90dWM6MQ",
+  "summary": "Approved P2:hi_than:tu_tuc:1 under b3-ai-editorial-rubric/1: faithful Level-C controlled projection from released Hỉ Thần general profile, accurate natal occupation condition, preserved favourable polarity, Tử Tức J2-601/J2-604 scope notices included, no medical/fertility predictions, and unresolved source/rights preserved.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

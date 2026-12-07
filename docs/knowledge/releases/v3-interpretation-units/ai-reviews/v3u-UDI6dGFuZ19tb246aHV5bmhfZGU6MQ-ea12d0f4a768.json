@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Controlled Level-C derived projection faithfully reflects Tang Môn released general profile (supporting-general-basis-79.txt:56, supporting-star-release.v1.json) and discloses absence of a direct 12-palace clause for Huynh Đệ."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent AI editorial review session Conversation ID 40a6a7a6-a509-4588-a263-411c2c03f10f, profile carbon-high-editorial, model gemini-4-carbon-high, rubric b3-ai-editorial-rubric/1; inspected v3u-UDI6dGFuZ19tb246aHV5bmhfZGU6MQ.bundle.json (reviewedDigest ea12d0f4a76849565c1d673f7acff9bfc27943cef73cbae5d415e7993069b81c) against supporting-general-basis-79.txt:56, supporting-star-release.v1.json, and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "ea12d0f4a76849565c1d673f7acff9bfc27943cef73cbae5d415e7993069b81c",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGFuZ19tb246aHV5bmhfZGU6MQ",
+  "summary": "Approved P2:tang_mon:huynh_de:1 under b3-release-policy/3 and MDC-LEVELC/1#OD-SUP-DERIVED-01: all 7 rubric dimensions PASS with faithful general-profile projection, preserved mixed polarity, exact star_present condition, shared-entry/brightness gap disclosures, and unresolved source/rights status.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

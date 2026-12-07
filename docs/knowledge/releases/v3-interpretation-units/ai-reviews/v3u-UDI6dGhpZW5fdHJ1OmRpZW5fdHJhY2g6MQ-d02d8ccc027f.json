@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0]",
+          "severity": "INFO",
+          "text": "Faithful Level-C controlled projection from supporting-star-release.v1.json (thien_tru, Tan Bien 3.45) to Dien Trach with explicit absence of direct 12-palace clause."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID e43a2441-c752-41c0-98cb-fbc4fa6aa8d8; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dGhpZW5fdHJ1OmRpZW5fdHJhY2g6MQ.bundle.json (reviewedDigest d02d8ccc027f10beef715620db4e573c86fb12a104f2e4afdb923368bad0c4e9); checked supporting-general-basis-79.txt (line 16), supporting-star-release.v1.json (thien_tru), and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "d02d8ccc027f10beef715620db4e573c86fb12a104f2e4afdb923368bad0c4e9",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZW5fdHJ1OmRpZW5fdHJhY2g6MQ",
+  "summary": "Approved P2:thien_tru:dien_trach:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01: all 7 b3-ai-editorial-rubric/1 dimensions pass with faithful favourable polarity, exact star_present condition, clear source limits, and UNRESOLVED source/rights statuses.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

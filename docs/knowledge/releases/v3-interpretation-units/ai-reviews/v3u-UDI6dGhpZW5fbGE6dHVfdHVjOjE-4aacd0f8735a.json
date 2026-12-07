@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithfully projects released thien_la general basis (line 73) to tu_tuc under MDC-LEVELC/1#OD-SUP-DERIVED-01 and includes J2-601 and J2-604 section scope notices in relationNoticeVi."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Conversation ID feff6d63-d94b-4ff4-be29-f5689bcde332; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dGhpZW5fbGE6dHVfdHVjOjE.bundle.json; reviewedDigest 4aacd0f8735a5b2d23bd82ab7e7f5e563bcbbd3b57c0bab1848e53a08d1be511; cross-checked supporting-general-basis-79.txt (line 73) and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "4aacd0f8735a5b2d23bd82ab7e7f5e563bcbbd3b57c0bab1848e53a08d1be511",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZW5fbGE6dHVfdHVjOjE",
+  "summary": "Approved P2:thien_la:tu_tuc:1 under b3-ai-editorial-rubric/1; all 7 dimensions pass including J2-601/J2-604 Tu Tuc section scope notices, non-fertility disclaimers, unfavourable polarity preservation, and unresolved source/rights status.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

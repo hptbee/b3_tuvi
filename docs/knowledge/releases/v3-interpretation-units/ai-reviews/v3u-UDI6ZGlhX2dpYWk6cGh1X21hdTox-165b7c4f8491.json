@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithfully projects released general profile of Địa Giải (line 68, Thổ, favourable) to Phụ Mẫu under MDC-LEVELC/1#OD-SUP-DERIVED-01 with J2-818 section scope notice included."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID 0dc1f966-a5b9-41fe-ab3f-b83b75ffb84f, profile carbon-high-editorial, model gemini-4-carbon-high; reviewed v3u-UDI6ZGlhX2dpYWk6cGh1X21hdTox.bundle.json (reviewedDigest 165b7c4f8491da4f70086c54b4554fbc694a0647a4bd68189f6da073ab352eb9) against supporting-general-basis-79.txt (line 68) and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "165b7c4f8491da4f70086c54b4554fbc694a0647a4bd68189f6da073ab352eb9",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6ZGlhX2dpYWk6cGh1X21hdTox",
+  "summary": "Approved P2:dia_giai:phu_mau:1 under b3-ai-editorial-rubric/1; controlled Level-C derived projection faithfully preserves Địa Giải general profile, favourable polarity, Phụ Mẫu J2-818 section scope notice, and unresolved provenance/rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

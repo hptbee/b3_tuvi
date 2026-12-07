@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2] / LEVELC-BASIS-DAI_HAO:18",
+          "severity": "INFO",
+          "text": "Controlled Level-C derived projection under MDC-LEVELC/1#OD-SUP-DERIVED-01 accurately reflects Đại Hao (Toàn Thư quyển 2: hành Hỏa, thoái tổ) from supporting-general-basis-79.txt:18 and supporting-star-release.v1.json, with Bác Sĩ Hao co-occupancy impossibility notice."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent AI editorial review in Antigravity session Conversation ID eefbbf71-741b-4694-b7f0-39b3e9b08761, profile carbon-high-editorial, model gemini-4-carbon-high; reviewed bundle v3u-UDI6ZGFpX2hhbzpxdWFuX2xvYzox.bundle.json (reviewedDigest 174b35ef20beac32e0e0d9f1311e78a3eaf31a7b07db66920059a7691294f63e) against supporting-general-basis-79.txt:18, SUP-LEVELC.ai-delegated.v2.json, and supporting-star-release.v1.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "174b35ef20beac32e0e0d9f1311e78a3eaf31a7b07db66920059a7691294f63e",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6ZGFpX2hhbzpxdWFuX2xvYzox",
+  "summary": "Approved P2:dai_hao:quan_loc:1 under b3-ai-editorial-rubric/1: faithful Level-C derived projection of Đại Hao (thoái tổ) to Quan Lộc with preserved unfavourable polarity, impossible Hao co-occupancy geometric disclosure, exact star_present condition, and UNRESOLVED source/rights status.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

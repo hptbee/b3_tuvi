@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithful MDC-LEVELC/1 controlled derived projection of released thai_tue general profile (supporting-general-basis-79.txt:40, Tan Bien 3.58) to thien_di without fabricated palace quotes."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session Conversation ID 1e53f63d-5514-48bb-8b0c-fe60f12501ba; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dGhhaV90dWU6dGhpZW5fZGk6MQ.bundle.json (reviewedDigest 6cb9be1d7b36e580558258451e3876655f1139d079b7b56e324edd6555ef98e5); checked against supporting-general-basis-79.txt:40, SUP-LEVELC.ai-delegated.v2.json, and supporting-star-release.v1.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "6cb9be1d7b36e580558258451e3876655f1139d079b7b56e324edd6555ef98e5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhhaV90dWU6dGhpZW5fZGk6MQ",
+  "summary": "Approved P2:thai_tue:thien_di:1 under MDC-LEVELC/1 controlled derived regime; all 7 b3-ai-editorial-rubric/1 dimensions pass with faithful mixed polarity, static natal vs annual Thai Tue boundary, and unresolved provenance/rights preserved.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

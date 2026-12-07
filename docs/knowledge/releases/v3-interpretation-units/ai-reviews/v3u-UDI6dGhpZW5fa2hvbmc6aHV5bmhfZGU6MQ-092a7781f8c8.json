@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2], definition.lineage.sourceRefs[LEVELC-BASIS-THIEN_KHONG]",
+          "severity": "INFO",
+          "text": "Faithfully projects Thiên Không general profile (supporting-general-basis-79.txt:50) to Huynh Đệ under MDC-LEVELC/1 without softening adverse polarity or conflating with Địa Không."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent AI editorial review session Conversation ID c3a501bb-8a01-4eb3-b4ee-620e5d9a512f, profile carbon-high-editorial, model gemini-4-carbon-high; reviewed v3u-UDI6dGhpZW5fa2hvbmc6aHV5bmhfZGU6MQ.bundle.json (reviewedDigest 092a7781f8c8ca03a338da7e7ca384c2a0f759d7c30a6bf805d8f9bc5feafebf) against supporting-general-basis-79.txt:50 and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "092a7781f8c8ca03a338da7e7ca384c2a0f759d7c30a6bf805d8f9bc5feafebf",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZW5fa2hvbmc6aHV5bmhfZGU6MQ",
+  "summary": "Approved P2:thien_khong:huynh_de:1 under b3-ai-editorial-rubric/1 and MDC-LEVELC/1#OD-SUP-DERIVED-01; all seven dimensions pass with full unfavourable polarity preservation, Địa Không disambiguation, and unresolved provenance/rights status.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

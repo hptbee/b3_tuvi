@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2], LEVELC-BASIS-DIEU_KHACH:L23",
+          "severity": "INFO",
+          "text": "Controlled Level-C projection faithfully reflects the released Điếu Khách profile (Tân Biên 3.64) without fabricating Huynh Đệ clauses."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review in Conversation ID 626d3914-329f-414b-96a9-8212f6ba8fe8; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6ZGlldV9raGFjaDpodXluaF9kZTox.bundle.json (reviewedDigest 03d59f53dac0c779351a0cd2ffbb7f195f7ed85689014f95c7634e538efa36a0); cross-checked supporting-general-basis-79.txt (L23), SUP-LEVELC.ai-delegated.v2.json, and supporting-star-release.v1.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "03d59f53dac0c779351a0cd2ffbb7f195f7ed85689014f95c7634e538efa36a0",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6ZGlldV9raGFjaDpodXluaF9kZTox",
+  "summary": "Approved P2:dieu_khach:huynh_de:1 under b3-ai-editorial-rubric/1: faithful controlled Level-C derived projection of Điếu Khách to Huynh Đệ preserving unfavourable polarity, textual-gap disclosure, and UNRESOLVED authentication/rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

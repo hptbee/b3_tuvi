@@ -45,12 +45,12 @@ const supportingBundles = JSON.parse(
 );
 
 test('Wave 5 remediation matrix accounts for all 11 pre-Tier-1 WITHHELD V3 candidates while live V3 advances to 323 candidates (270 RELEASED, 53 WITHHELD, 155/168 major cells)', () => {
-    assert.equal(releaseArtifact.candidates.length, 462);
-    assert.equal(V3_UNIT_IDS.length, 462);
+    assert.equal(releaseArtifact.candidates.length, 1162);
+    assert.equal(V3_UNIT_IDS.length, 1162);
 
     const released = releaseArtifact.candidates.filter((c) => c.publication === 'released');
     const withheld = releaseArtifact.candidates.filter((c) => c.publication !== 'released');
-    assert.equal(released.length, 451);
+    assert.equal(released.length, 1151);
     assert.equal(withheld.length, 11);
 
     assert.equal(remediationMatrix.totals.v3RegisteredCandidates, 215);

@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "LEVELC-BASIS-THIEN_HY:L26",
+          "severity": "INFO",
+          "text": "Controlled Level-C derived projection faithfully preserves Thiên Hỷ general profile (Thủy; vui vẻ, hòa nhã, may mắn) and discloses absence of direct 12-palace clause."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID b84bbc5d-9747-4a9e-a723-b12648555d06, profile carbon-high-editorial, model gemini-4-carbon-high; reviewed v3u-UDI6dGhpZW5faHk6aHV5bmhfZGU6MQ.bundle.json (reviewedDigest 9682cd053d0b8d8eaf7ab512b10a24ca0c31d73c7b3ef1cf121f6a1ee6dd6752) against supporting-general-basis-79.txt (line 26) and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "9682cd053d0b8d8eaf7ab512b10a24ca0c31d73c7b3ef1cf121f6a1ee6dd6752",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZW5faHk6aHV5bmhfZGU6MQ",
+  "summary": "Approved P2:thien_hy:huynh_de:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01; all 7 b3-ai-editorial-rubric/1 dimensions pass with faithful general-basis projection, star disambiguation, and unresolved source/rights status.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

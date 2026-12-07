@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2] / LEVELC-BASIS-DAI_HAO:18",
+          "severity": "INFO",
+          "text": "Controlled Level-C derived projection under MDC-LEVELC/1#OD-SUP-DERIVED-01 accurately reflects Đại Hao (Toàn Thư quyển 2: hành Hỏa, thoái tổ) from supporting-general-basis-79.txt:18 and supporting-star-release.v1.json while disclosing absence of a direct 12-palace clause for Huynh Đệ."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent AI editorial review in Antigravity session Conversation ID eefbbf71-741b-4694-b7f0-39b3e9b08761, profile carbon-high-editorial, model gemini-4-carbon-high; reviewed bundle v3u-UDI6ZGFpX2hhbzpodXluaF9kZTox.bundle.json (reviewedDigest dc9f993c44d4dd2cf6377a4819d9388823ed71c57c1391675a574ec47c90cdbc) against supporting-general-basis-79.txt:18, SUP-LEVELC.ai-delegated.v2.json, and supporting-star-release.v1.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "dc9f993c44d4dd2cf6377a4819d9388823ed71c57c1391675a574ec47c90cdbc",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6ZGFpX2hhbzpodXluaF9kZTox",
+  "summary": "Approved P2:dai_hao:huynh_de:1 under b3-ai-editorial-rubric/1: faithful Level-C derived projection of Đại Hao (thoái tổ) to Huynh Đệ preserving unfavourable polarity without softening, exact star_present condition, clear ring disambiguation, and UNRESOLVED source/rights status.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

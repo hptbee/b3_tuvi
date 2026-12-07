@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithfully projects released Hoa Cái general profile (Tân Biên) to Điền Trạch under MDC-LEVELC/1 without fabricating palace-specific quotes."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Antigravity independent review session 94c59658-a12c-4972-8749-3affde8620a4; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6aG9hX2NhaTpkaWVuX3RyYWNoOjE.bundle.json (reviewedDigest 13186c2d81f67b1d710e6293db0f186f1b0c77a32d64142900ef7491a0703c50); cross-checked supporting-general-basis-79.txt (line 20), supporting-star-release.v1.json (hoa_cai), SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "13186c2d81f67b1d710e6293db0f186f1b0c77a32d64142900ef7491a0703c50",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6aG9hX2NhaTpkaWVuX3RyYWNoOjE",
+  "summary": "Approved P2:hoa_cai:dien_trach:1: passes all 7 b3-ai-editorial-rubric/1 dimensions under MDC-LEVELC/1; preserves mixed polarity, textual gap disclosures, and UNRESOLVED source/rights statuses.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

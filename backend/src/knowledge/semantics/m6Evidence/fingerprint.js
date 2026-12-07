@@ -23,7 +23,7 @@ export function fingerprintM6Software(){
     let totalBytes=0;const hash=createHash('sha256');
     for(const path of files){
         const bytes=readFileSync(new URL(path,root));totalBytes+=bytes.length;
-        if(bytes.length>4*1024*1024||totalBytes>32*1024*1024)throw Error('M6_SOFTWARE_LIMIT');
+        if(bytes.length>16*1024*1024||totalBytes>64*1024*1024)throw Error('M6_SOFTWARE_LIMIT');
         const fileHash=createHash('sha256').update(bytes.toString('utf8').replaceAll('\r\n','\n')).digest('hex');
         hash.update(`${path}\0${fileHash}\n`);
     }

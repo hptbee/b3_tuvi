@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Verified controlled derived projection from supporting-general-basis-79.txt line 40 and supporting-star-release.v1.json (thai_tue) to phu_mau under MDC-LEVELC/1#OD-SUP-DERIVED-01 with J2-818 section scope notice and natal vs annual separation."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent AI editorial review in Antigravity session Conversation ID cde18f6d-f247-4995-a09c-8409efa6a794, profile carbon-high-editorial, model gemini-4-carbon-high; reviewed bundle v3u-UDI6dGhhaV90dWU6cGh1X21hdTox.bundle.json (reviewedDigest a2e941de33e6904bf22214c60465bbef78643cc99d3cfcc605a82db97eca5b83) against supporting-general-basis-79.txt, SUP-LEVELC.ai-delegated.v2.json, and supporting-star-release.v1.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "a2e941de33e6904bf22214c60465bbef78643cc99d3cfcc605a82db97eca5b83",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhhaV90dWU6cGh1X21hdTox",
+  "summary": "Approved P2:thai_tue:phu_mau:1 under b3-ai-editorial-rubric/1: faithful controlled derived projection of released thai_tue general profile to Phu Mau with J2-818 scope notice, unsoftened mixed polarity, natal vs Luu Nien distinction, and UNRESOLVED sourceAuthentication/rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

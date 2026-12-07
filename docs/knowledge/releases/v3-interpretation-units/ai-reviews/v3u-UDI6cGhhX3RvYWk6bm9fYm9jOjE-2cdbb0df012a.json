@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Controlled Level-C derived projection faithfully reflects Phá Toái's baseline adverse profile (Tân Biên 3.55, line 45) into Nô Bộc without extending the Mệnh-only Lưu–Phá clause and separates Phá Toái from Phá Quân."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Conversation ID bd5007ca-86f9-4e0d-a801-e0f45e3d0cb9; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6cGhhX3RvYWk6bm9fYm9jOjE.bundle.json (reviewedDigest 2cdbb0df012ac95a70b92a897135be07ed1491d30608a3bf6b8483c14b4ddb3a); checked supporting-general-basis-79.txt (line 45), SUP-LEVELC.ai-delegated.v2.json, supporting-star-release.v1.json (pha_toai).",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "2cdbb0df012ac95a70b92a897135be07ed1491d30608a3bf6b8483c14b4ddb3a",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6cGhhX3RvYWk6bm9fYm9jOjE",
+  "summary": "Approved P2:pha_toai:no_boc:1 under b3-ai-editorial-rubric/1 and MDC-LEVELC/1#OD-SUP-DERIVED-01; all 7 dimensions pass with unfavourable polarity preserved, Mệnh-only Lưu–Phá boundary and Nô Bộc scope cautions intact, and sourceAuthentication/rights left UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "LEVELC-BASIS-PHUC_DUC:line 78",
+          "severity": "INFO",
+          "text": "Controlled Level-C projection faithfully reflects Phuc Duc (Thai Tue ring) released general profile at Tat Ach and explicitly frames illness/calamity dispelling as classical symbolism, not medical advice."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session Conversation ID 07cdc789-6ced-415a-937a-46d41440f171, profile carbon-high-editorial, model gemini-4-carbon-high, bundle v3u-UDI6cGh1Y19kdWM6dGF0X2FjaDox.bundle.json (reviewedDigest b9eaa1f8d00cc1c58b529ebc1fcdd1ab6fd99e09f5345a2587bec760ce4608a6), cross-checked against supporting-general-basis-79.txt (line 78), supporting-star-release.v1.json, and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "b9eaa1f8d00cc1c58b529ebc1fcdd1ab6fd99e09f5345a2587bec760ce4608a6",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6cGh1Y19kdWM6dGF0X2FjaDox",
+  "summary": "Approved P2:phuc_duc:tat_ach:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01; all 7 rubric dimensions pass with explicit non-medical disclaimer, star-vs-palace disambiguation, and unresolved authentication/rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

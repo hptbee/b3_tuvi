@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Verified controlled derived projection from supporting-general-basis-79.txt line 38 and supporting-star-release.v1.json (thien_tai) to no_boc under MDC-LEVELC/1#OD-SUP-DERIVED-01 with all five conditional cases preserved."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent AI editorial review in Antigravity session Conversation ID cde18f6d-f247-4995-a09c-8409efa6a794, profile carbon-high-editorial, model gemini-4-carbon-high; reviewed bundle v3u-UDI6dGhpZW5fdGFpOm5vX2JvYzox.bundle.json (reviewedDigest 6cd3c458d26a00e1bad957792a959c0b07d2888dbc0e213d59918003f6f9a9bc) against supporting-general-basis-79.txt, SUP-LEVELC.ai-delegated.v2.json, and supporting-star-release.v1.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "6cd3c458d26a00e1bad957792a959c0b07d2888dbc0e213d59918003f6f9a9bc",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZW5fdGFpOm5vX2JvYzox",
+  "summary": "Approved P2:thien_tai:no_boc:1 under b3-ai-editorial-rubric/1: faithful controlled derived projection of released thien_tai general profile to No Boc with balanced mixed polarity, clear co-host/brightness disclaimers, natural Vietnamese, and UNRESOLVED sourceAuthentication/rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

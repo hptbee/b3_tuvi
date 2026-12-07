@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithfully projects released qua_tu general basis (line 72) to tat_ach under MDC-LEVELC/1#OD-SUP-DERIVED-01 with explicit no-direct-clause and non-medical caution disclosures."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Conversation ID feff6d63-d94b-4ff4-be29-f5689bcde332; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6cXVhX3R1OnRhdF9hY2g6MQ.bundle.json; reviewedDigest d2ceb42babd93572f8710ce55a90dd39d736b259cc165fecc47141e255e0d870; cross-checked supporting-general-basis-79.txt (line 72) and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "d2ceb42babd93572f8710ce55a90dd39d736b259cc165fecc47141e255e0d870",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6cXVhX3R1OnRhdF9hY2g6MQ",
+  "summary": "Approved P2:qua_tu:tat_ach:1 under b3-ai-editorial-rubric/1; all 7 dimensions pass with accurate controlled derived-rule disclosures, non-medical disclaimers, mixed polarity preservation, and unresolved source/rights status.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

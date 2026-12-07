@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2], definition.lineage.sourceRefs[LEVELC-BASIS-THIEN_PHUC]",
+          "severity": "INFO",
+          "text": "Faithfully projects Thiên Phúc general profile (supporting-general-basis-79.txt:49) to Tật Ách under MDC-LEVELC/1 with explicit non-medical disclaimer and no fabricated palace-specific quotes."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent AI editorial review session Conversation ID c3a501bb-8a01-4eb3-b4ee-620e5d9a512f, profile carbon-high-editorial, model gemini-4-carbon-high; reviewed v3u-UDI6dGhpZW5fcGh1Yzp0YXRfYWNoOjE.bundle.json (reviewedDigest 77c1853282a331a9106334124c26003d0999161f706f3b2bdca2aa8d216367a8) against supporting-general-basis-79.txt:49 and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "77c1853282a331a9106334124c26003d0999161f706f3b2bdca2aa8d216367a8",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZW5fcGh1Yzp0YXRfYWNoOjE",
+  "summary": "Approved P2:thien_phuc:tat_ach:1 under b3-ai-editorial-rubric/1 and MDC-LEVELC/1#OD-SUP-DERIVED-01; all seven dimensions pass with accurate controlled derived projection, clear non-medical caution, and unresolved provenance/rights status.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

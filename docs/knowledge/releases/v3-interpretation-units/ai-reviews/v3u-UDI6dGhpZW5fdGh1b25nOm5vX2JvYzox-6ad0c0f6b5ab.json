@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0]",
+          "severity": "INFO",
+          "text": "Faithful Level-C controlled projection from supporting-star-release.v1.json (thien_thuong, Toan Thu Q&A) to fixed palace No Boc, separating temporal limit readings and homophonous element dispute."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID e43a2441-c752-41c0-98cb-fbc4fa6aa8d8; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dGhpZW5fdGh1b25nOm5vX2JvYzox.bundle.json (reviewedDigest 6ad0c0f6b5ab598a51a9b0fc3f4f1d2155f8a646a2dd94e88b0d9e67f3de486e); checked supporting-general-basis-79.txt (line 14), supporting-star-release.v1.json (thien_thuong), and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "6ad0c0f6b5ab598a51a9b0fc3f4f1d2155f8a646a2dd94e88b0d9e67f3de486e",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZW5fdGh1b25nOm5vX2JvYzox",
+  "summary": "Approved P2:thien_thuong:no_boc:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01: all 7 b3-ai-editorial-rubric/1 dimensions pass with faithful unfavourable polarity, fixed No Boc placement disclosure, temporal/natal separation, and UNRESOLVED source/rights statuses.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

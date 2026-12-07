@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithfully projects Bệnh Phù (chủ bệnh, Toàn Thư q.2 line 109, no element stated) to Tử Tức under MDC-LEVELC/1; distinguishes Bác Sĩ ring from Thái Tuế ring homonym."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review in Conversation ID 44066d0c-2e7c-4d64-9798-f31d119225da, profile carbon-high-editorial, model gemini-4-carbon-high; reviewed v3u-UDI6YmVuaF9waHU6dHVfdHVjOjE.bundle.json (reviewedDigest 43cd9930e1732f6403b9e3754a55b8099a49cb1450c8616c7b2078442e9552bb) against supporting-general-basis-79.txt (line 34) and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "43cd9930e1732f6403b9e3754a55b8099a49cb1450c8616c7b2078442e9552bb",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6YmVuaF9waHU6dHVfdHVjOjE",
+  "summary": "Approved P2:benh_phu:tu_tuc:1 under b3-ai-editorial-rubric/1: faithful Level-C controlled projection of Bệnh Phù to Tử Tức, accurate natal occupation condition, preserved unfavourable polarity, Tử Tức J2-601/J2-604 scope notices included, explicit medical/fertility non-prediction disclaimers, and unresolved source/rights preserved.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

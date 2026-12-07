@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Verified controlled derived projection from supporting-general-basis-79.txt line 39 and supporting-star-release.v1.json (giai_than) to tat_ach under MDC-LEVELC/1#OD-SUP-DERIVED-01, keeping shared three-star auspicious scope and Dien Trach/Tai Bach adverse scope explicit."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent AI editorial review in Antigravity session Conversation ID cde18f6d-f247-4995-a09c-8409efa6a794, profile carbon-high-editorial, model gemini-4-carbon-high; reviewed bundle v3u-UDI6Z2lhaV90aGFuOnRhdF9hY2g6MQ.bundle.json (reviewedDigest 36d02ea8b7ca474f395aab47bf2f012fb4f9afa23749c4b95229bd3a462080a2) against supporting-general-basis-79.txt, SUP-LEVELC.ai-delegated.v2.json, and supporting-star-release.v1.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "36d02ea8b7ca474f395aab47bf2f012fb4f9afa23749c4b95229bd3a462080a2",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6Z2lhaV90aGFuOnRhdF9hY2g6MQ",
+  "summary": "Approved P2:giai_than:tat_ach:1 under b3-ai-editorial-rubric/1: faithful controlled derived projection of released giai_than general profile to Tat Ach with non-diagnostic medical disclaimer, shared three-star scope disclosure, and UNRESOLVED sourceAuthentication/rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

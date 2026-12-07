@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithfully projects Dia Kiep general profile (line 7 of supporting-general-basis-79.txt and supporting-star-release.v1.json) to Phuc Duc under MDC-LEVELC/1#OD-SUP-DERIVED-01 without fabricating palace-specific quotes."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID 4cc1113f-674a-483d-a1df-c1d8ed288ef0, profile carbon-high-editorial, model gemini-4-carbon-high, bundle v3u-UDI6ZGlhX2tpZXA6cGh1Y19kdWM6MQ.bundle.json (reviewedDigest f5ef6897fef7181a4e3561ac7bf86786c387b24ab7d535f51b6e0b38f0801c62); cross-checked supporting-general-basis-79.txt, SUP-LEVELC.ai-delegated.v2.json, supporting-star-release.v1.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "f5ef6897fef7181a4e3561ac7bf86786c387b24ab7d535f51b6e0b38f0801c62",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6ZGlhX2tpZXA6cGh1Y19kdWM6MQ",
+  "summary": "Approved P2:dia_kiep:phuc_duc:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01; all 7 dimensions pass with unfavourable polarity preserved, textual dispute over broken-wing imagery disclosed, and unresolved provenance/rights maintained.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

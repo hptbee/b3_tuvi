@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Controlled MDC-LEVELC/1 derived projection faithfully reflects released general profile of thien_quy (line 63 of supporting-general-basis-79.txt) and discloses absence of a direct 12-palace clause for thien_di."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID 47698c96-c614-4a52-991f-9de870ab07f5; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dGhpZW5fcXV5OnRoaWVuX2RpOjE.bundle.json (reviewedDigest 24282430ffb437de2d48db1f2398b389fa6b9f015bf635761488228c580a9685); cross-checked against supporting-general-basis-79.txt (line 63) and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "24282430ffb437de2d48db1f2398b389fa6b9f015bf635761488228c580a9685",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZW5fcXV5OnRoaWVuX2RpOjE",
+  "summary": "Approved P2:thien_quy:thien_di:1 under b3-ai-editorial-rubric/1; controlled Level-C projection from released thien_quy general profile passes all 7 dimensions cleanly.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

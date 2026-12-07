@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2], LEVELC-BASIS-DIEU_KHACH:L23",
+          "severity": "INFO",
+          "text": "Controlled Level-C projection faithfully reflects Điếu Khách (Tân Biên 3.64) and includes explicit non-medical caution for Tật Ách."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review in Conversation ID 626d3914-329f-414b-96a9-8212f6ba8fe8; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6ZGlldV9raGFjaDp0YXRfYWNoOjE.bundle.json (reviewedDigest ec7873aa721ba2fc17fee602513006e7cabdf3efb2120a8ddc4aaa8a0d788d94); cross-checked supporting-general-basis-79.txt (L23), SUP-LEVELC.ai-delegated.v2.json, and supporting-star-release.v1.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "ec7873aa721ba2fc17fee602513006e7cabdf3efb2120a8ddc4aaa8a0d788d94",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6ZGlldV9raGFjaDp0YXRfYWNoOjE",
+  "summary": "Approved P2:dieu_khach:tat_ach:1 under b3-ai-editorial-rubric/1: faithful controlled Level-C derived projection of Điếu Khách to Tật Ách with non-medical caution, preserved unfavourable polarity, and UNRESOLVED authentication/rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

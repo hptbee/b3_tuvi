@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Controlled Level-C derived projection faithfully reflects LEVELC-BASIS-LONG_TRI (line 48) and discloses absence of direct 12-palace classical clause."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID 9475af7a-e4d9-4a90-b8d2-35f5e5a0156f, profile carbon-high-editorial, model gemini-4-carbon-high; reviewed bundle v3u-UDI6bG9uZ190cmk6cGh1Y19kdWM6MQ.bundle.json (reviewedDigest bdaf31be1d72f62765679ba5cf917830a9844d8efc10544607ccbfa4d9955c99) against supporting-general-basis-79.txt (line 48) and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "bdaf31be1d72f62765679ba5cf917830a9844d8efc10544607ccbfa4d9955c99",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6bG9uZ190cmk6cGh1Y19kdWM6MQ",
+  "summary": "Approved P2:long_tri:phuc_duc:1 under b3-ai-editorial-rubric/1; faithful controlled Level-C derivation from Long Trì general basis with exact star_present condition, preserved favourable polarity, clean Vietnamese, and unresolved sourceAuthentication/rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

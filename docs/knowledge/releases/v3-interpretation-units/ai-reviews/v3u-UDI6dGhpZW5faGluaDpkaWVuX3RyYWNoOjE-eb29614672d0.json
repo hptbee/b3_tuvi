@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2], LEVELC-BASIS-THIEN_HINH:L24",
+          "severity": "INFO",
+          "text": "Controlled Level-C projection faithfully reflects the released Thiên Hình mixed profile (Toàn Thư Qing Q&A and verse) without fabricating Điền Trạch clauses."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review in Conversation ID 626d3914-329f-414b-96a9-8212f6ba8fe8; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dGhpZW5faGluaDpkaWVuX3RyYWNoOjE.bundle.json (reviewedDigest eb29614672d07901c6495566d53e1a85d007af2d7af52816a503be66bc74c89c); cross-checked supporting-general-basis-79.txt (L24), SUP-LEVELC.ai-delegated.v2.json, and supporting-star-release.v1.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "eb29614672d07901c6495566d53e1a85d007af2d7af52816a503be66bc74c89c",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZW5faGluaDpkaWVuX3RyYWNoOjE",
+  "summary": "Approved P2:thien_hinh:dien_trach:1 under b3-ai-editorial-rubric/1: faithful controlled Level-C derived projection of Thiên Hình to Điền Trạch preserving mixed polarity, source disputes, and UNRESOLVED authentication/rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithfully projects the released general profile of Linh Tinh (line 5) to cung Phu Thê under MDC-LEVELC/1 without fabricating direct 12-palace clauses."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review in session ec7fb0d9-bf70-4460-bdfd-d35f32376e64 using profile carbon-high-editorial and model gemini-4-carbon-high on bundle v3u-UDI6bGluaF90aW5oOnBodV90aGU6MQ.bundle.json (reviewedDigest 0329514283c088bab1fafc0eef26b3576c78023bb9a808ebb9c08151290e4b95); cross-checked against supporting-general-basis-79.txt, supporting-star-release.v1.json, and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "0329514283c088bab1fafc0eef26b3576c78023bb9a808ebb9c08151290e4b95",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6bGluaF90aW5oOnBodV90aGU6MQ",
+  "summary": "Approved P2:linh_tinh:phu_the:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01: all 7 rubric dimensions PASS with faithful general-basis projection to cung Phu Thê, preserved mixed polarity, disclosed brightness-table dispute, non-predictive marriage caution, and unresolved provenance/rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

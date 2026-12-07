@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "LEVELC-BASIS-HI_THAN:L32",
+          "severity": "INFO",
+          "text": "Controlled Level-C derived projection faithfully preserves Hỉ Thần general profile (Hỏa; chủ hỷ khí), disambiguates from Thiên Hỷ, and discloses absence of direct 12-palace clause."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID b84bbc5d-9747-4a9e-a723-b12648555d06, profile carbon-high-editorial, model gemini-4-carbon-high; reviewed v3u-UDI6aGlfdGhhbjpwaHVjX2R1Yzox.bundle.json (reviewedDigest 17516ab91be645dd0b2396b0b635d76ad57fc0fd7e5199cf30a44b75376f5316) against supporting-general-basis-79.txt (line 32) and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "17516ab91be645dd0b2396b0b635d76ad57fc0fd7e5199cf30a44b75376f5316",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6aGlfdGhhbjpwaHVjX2R1Yzox",
+  "summary": "Approved P2:hi_than:phuc_duc:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01; all 7 b3-ai-editorial-rubric/1 dimensions pass with faithful projection, star disambiguation, and unresolved source/rights status.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

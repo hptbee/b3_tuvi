@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Controlled derived projection of tuong_quan (Toan Thu vol. 2 attribute table, Qing/Ming variant) to phuc_duc matches supporting-star-release.v1.json and supporting-general-basis-79.txt line 43 without fabricating palace clauses."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Antigravity independent editorial review session bd22ec6d-0a6c-403f-84af-78c4c4b77802; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dHVvbmdfcXVhbjpwaHVjX2R1Yzox.bundle.json (reviewedDigest dc950f4c81e781f1719519535f6a2f4e08f049e5bc15dd35a1d83df87a650733); cross-checked against supporting-general-basis-79.txt line 43, supporting-star-release.v1.json, and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "dc950f4c81e781f1719519535f6a2f4e08f049e5bc15dd35a1d83df87a650733",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dHVvbmdfcXVhbjpwaHVjX2R1Yzox",
+  "summary": "Approved P2:tuong_quan:phuc_duc:1 under b3-ai-editorial-rubric/1 and MDC-LEVELC/1#OD-SUP-DERIVED-01; all 7 dimensions pass with neutral Qing/Ming variant disclosure, unfavourable polarity preservation, and unresolved provenance/rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

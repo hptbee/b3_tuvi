@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "LEVELC-BASIS-PHUC_DUC:line 78",
+          "severity": "INFO",
+          "text": "Controlled Level-C projection faithfully reflects Phuc Duc (Thai Tue ring) released general profile at Dien Trach with no fabricated palace-specific classical quotes."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session Conversation ID 07cdc789-6ced-415a-937a-46d41440f171, profile carbon-high-editorial, model gemini-4-carbon-high, bundle v3u-UDI6cGh1Y19kdWM6ZGllbl90cmFjaDox.bundle.json (reviewedDigest a9943353864b1604cd8dbd69e32b479bbfa826ad589da28472a3dfbe331be929), cross-checked against supporting-general-basis-79.txt (line 78), supporting-star-release.v1.json, and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "a9943353864b1604cd8dbd69e32b479bbfa826ad589da28472a3dfbe331be929",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6cGh1Y19kdWM6ZGllbl90cmFjaDox",
+  "summary": "Approved P2:phuc_duc:dien_trach:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01; all 7 rubric dimensions pass with exact natal star_present condition, clear star-vs-palace disambiguation, and unresolved authentication/rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

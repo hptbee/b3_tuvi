@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Controlled Level-C derived projection (MDC-LEVELC/1#OD-SUP-DERIVED-01) faithfully matches bat_toa general profile (supporting-general-basis-79.txt L61 / supporting-star-release.v1.json) and discloses absence of a direct 12-palace clause."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID b67626d3-1364-49a5-aed4-67a8dfc7e1fb, profile carbon-high-editorial, model gemini-4-carbon-high; reviewed v3u-UDI6YmF0X3RvYTpwaHVfdGhlOjE.bundle.json (reviewedDigest 279685aca77b0d9c89e143f8244609bac4d8e377a4e76b2c86747a60ef6879d6) against supporting-general-basis-79.txt (L61), supporting-star-release.v1.json (bat_toa), and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "279685aca77b0d9c89e143f8244609bac4d8e377a4e76b2c86747a60ef6879d6",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6YmF0X3RvYTpwaHVfdGhlOjE",
+  "summary": "Approved P2:bat_toa:phu_the:1 across all 7 b3-ai-editorial-rubric/1 dimensions: faithful Level-C derived projection of bat_toa to phu_the with accurate condition/exclusion/relation notices, preserved favourable polarity, clean Vietnamese, full gap disclosure, and unresolved source/rights status.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

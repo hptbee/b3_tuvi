@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2], LEVELC-BASIS-THIEU_DUONG:L21",
+          "severity": "INFO",
+          "text": "Controlled Level-C projection faithfully reflects the released Thiếu Dương conditional profile (Tân Biên 3.59) without fabricating palace-specific clauses."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review in Conversation ID 626d3914-329f-414b-96a9-8212f6ba8fe8; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dGhpZXVfZHVvbmc6dGhpZW5fZGk6MQ.bundle.json (reviewedDigest e3cd0e8440ef0586374f16565539eceb7739a8a681fa6847a2f09f5c218a54d9); cross-checked supporting-general-basis-79.txt (L21), SUP-LEVELC.ai-delegated.v2.json, and supporting-star-release.v1.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "e3cd0e8440ef0586374f16565539eceb7739a8a681fa6847a2f09f5c218a54d9",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZXVfZHVvbmc6dGhpZW5fZGk6MQ",
+  "summary": "Approved P2:thieu_duong:thien_di:1 under b3-ai-editorial-rubric/1: faithful controlled Level-C derived projection of Thiếu Dương to Thiên Di with exact star_present condition, preserved conditional favourable polarity, natural Vietnamese, and UNRESOLVED authentication/rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0]",
+          "severity": "INFO",
+          "text": "Faithfully projects Thien Giai's released general profile (line 67) to tai_bach under MDC-LEVELC/1#OD-SUP-DERIVED-01 without fabricating palace-specific classical quotes."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review in Antigravity conversation 4b4cc634-5859-4725-86cc-e22f9242f48b, profile carbon-high-editorial, model gemini-4-carbon-high, bundle v3u-UDI6dGhpZW5fZ2lhaTp0YWlfYmFjaDox.bundle.json, reviewedDigest 474c647ad9c5c80ff2f0b3c942ecd18e1d278fa33d74f4cf78c2349468a54e62; cross-checked against supporting-general-basis-79.txt (line 67) and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "474c647ad9c5c80ff2f0b3c942ecd18e1d278fa33d74f4cf78c2349468a54e62",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZW5fZ2lhaTp0YWlfYmFjaDox",
+  "summary": "Approved P2:thien_giai:tai_bach:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01; all 7 rubric dimensions pass with faithful favourable polarity and explicit Giai Than Tai Bach non-transfer note.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

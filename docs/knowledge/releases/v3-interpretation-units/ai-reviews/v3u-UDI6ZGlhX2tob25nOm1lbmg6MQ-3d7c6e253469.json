@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithfully projects Dia Khong general profile (line 6 of supporting-general-basis-79.txt and supporting-star-release.v1.json) to Menh under MDC-LEVELC/1#OD-SUP-DERIVED-01 without fabricating palace-specific classical quotes."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID 4cc1113f-674a-483d-a1df-c1d8ed288ef0, profile carbon-high-editorial, model gemini-4-carbon-high, bundle v3u-UDI6ZGlhX2tob25nOm1lbmg6MQ.bundle.json (reviewedDigest 3d7c6e253469bdf68904e5d5df8c8968e2c6b295e7ada93e76531727e0115633); cross-checked supporting-general-basis-79.txt, SUP-LEVELC.ai-delegated.v2.json, supporting-star-release.v1.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "3d7c6e253469bdf68904e5d5df8c8968e2c6b295e7ada93e76531727e0115633",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6ZGlhX2tob25nOm1lbmg6MQ",
+  "summary": "Approved P2:dia_khong:menh:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01; all 7 dimensions pass with stark unfavourable polarity preserved, Tu sat vs Van Khuc and Thien Khong/Dia Khong disputes disclosed, and unresolved provenance/rights maintained.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

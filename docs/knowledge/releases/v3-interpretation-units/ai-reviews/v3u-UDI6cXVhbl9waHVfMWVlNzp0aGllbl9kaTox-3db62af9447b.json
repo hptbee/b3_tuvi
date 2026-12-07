@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "LEVELC-BASIS-QUAN_PHU_1EE7:line 79",
+          "severity": "INFO",
+          "text": "Controlled Level-C projection faithfully reflects Quan Phu (Bac Si ring) released general profile at Thien Di with full source-dispute disclosure and strict ring separation."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session Conversation ID 07cdc789-6ced-415a-937a-46d41440f171, profile carbon-high-editorial, model gemini-4-carbon-high, bundle v3u-UDI6cXVhbl9waHVfMWVlNzp0aGllbl9kaTox.bundle.json (reviewedDigest 3db62af9447b7797a018d20d63a05df190dea87733daa7ce72a072b89d2da69a), cross-checked against supporting-general-basis-79.txt (line 79), supporting-star-release.v1.json, and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "3db62af9447b7797a018d20d63a05df190dea87733daa7ce72a072b89d2da69a",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6cXVhbl9waHVfMWVlNzp0aGllbl9kaTox",
+  "summary": "Approved P2:quan_phu_1ee7:thien_di:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01; all 7 rubric dimensions pass with full source-dispute disclosure, exact natal condition, and unresolved authentication/rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

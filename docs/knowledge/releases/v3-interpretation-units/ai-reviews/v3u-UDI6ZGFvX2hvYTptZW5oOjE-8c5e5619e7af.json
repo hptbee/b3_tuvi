@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2], definition.lineage.sourceRefs[LEVELC-BASIS-DAO_HOA]",
+          "severity": "INFO",
+          "text": "Faithfully projects Đào Hoa general profile (supporting-general-basis-79.txt:51) to Mệnh under MDC-LEVELC/1, keeping strict evidence bounds for the two annotated year-branch groups and avoiding Đào–Hồng conflation."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent AI editorial review session Conversation ID c3a501bb-8a01-4eb3-b4ee-620e5d9a512f, profile carbon-high-editorial, model gemini-4-carbon-high; reviewed v3u-UDI6ZGFvX2hvYTptZW5oOjE.bundle.json (reviewedDigest 8c5e5619e7af6f2b5e03eaee7fbfa86246865f2604ffb6aa551954400e3cea25) against supporting-general-basis-79.txt:51 and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "8c5e5619e7af6f2b5e03eaee7fbfa86246865f2604ffb6aa551954400e3cea25",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6ZGFvX2hvYTptZW5oOjE",
+  "summary": "Approved P2:dao_hoa:menh:1 under b3-ai-editorial-rubric/1 and MDC-LEVELC/1#OD-SUP-DERIVED-01; all seven dimensions pass with accurate controlled derived projection, strict year-branch scope disclosure, unfavourable polarity preservation, and unresolved provenance/rights status.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

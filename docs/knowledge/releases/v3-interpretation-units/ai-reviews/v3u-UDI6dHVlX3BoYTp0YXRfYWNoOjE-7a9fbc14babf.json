@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2], LEVELC-BASIS-TUE_PHA:L22",
+          "severity": "INFO",
+          "text": "Controlled Level-C projection faithfully reflects Tuế Phá (Tân Biên 3.62), keeps the dental clause scoped to Mệnh/Thân, and includes non-diagnostic caution."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review in Conversation ID 626d3914-329f-414b-96a9-8212f6ba8fe8; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dHVlX3BoYTp0YXRfYWNoOjE.bundle.json (reviewedDigest 7a9fbc14babf077ea65f7d4babb6bae1429d660c2cc74d88d71ad563c113b98e); cross-checked supporting-general-basis-79.txt (L22), SUP-LEVELC.ai-delegated.v2.json, and supporting-star-release.v1.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "7a9fbc14babf077ea65f7d4babb6bae1429d660c2cc74d88d71ad563c113b98e",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dHVlX3BoYTp0YXRfYWNoOjE",
+  "summary": "Approved P2:tue_pha:tat_ach:1 under b3-ai-editorial-rubric/1: faithful controlled Level-C derived projection of Tuế Phá to Tật Ách with preserved unfavourable polarity, non-medical caution, and UNRESOLVED authentication/rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

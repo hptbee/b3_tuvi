@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2], publicContent.relationNoticeVi, LEVELC-BASIS-THIEU_DUONG:L21",
+          "severity": "INFO",
+          "text": "Controlled Level-C projection faithfully reflects Thiếu Dương (Tân Biên 3.59) and includes canonical J2-601/J2-604 Tử Tức section-scope notices."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review in Conversation ID 626d3914-329f-414b-96a9-8212f6ba8fe8; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dGhpZXVfZHVvbmc6dHVfdHVjOjE.bundle.json (reviewedDigest a0fcdf08a2731b3b82933dc2dd461d97f008adad5877f6e295d476068642e964); cross-checked supporting-general-basis-79.txt (L21), SUP-LEVELC.ai-delegated.v2.json, and supporting-star-release.v1.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "a0fcdf08a2731b3b82933dc2dd461d97f008adad5877f6e295d476068642e964",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZXVfZHVvbmc6dHVfdHVjOjE",
+  "summary": "Approved P2:thieu_duong:tu_tuc:1 under b3-ai-editorial-rubric/1: faithful controlled Level-C projection of Thiếu Dương to Tử Tức with J2-601/J2-604 section-scope notices, non-fertility caution, and UNRESOLVED authentication/rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

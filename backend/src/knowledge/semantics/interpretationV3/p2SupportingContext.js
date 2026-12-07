@@ -155,7 +155,9 @@ export function verifySupportingPublishedClosure(relations,rawUnits){
 function loadPublishedPrepared(root,descriptor){
  const {sources,relations}=loadPinnedSources(root,descriptor),raw=sources.contexts.flatMap(c=>c.packet.units);
  const closure=verifySupportingPublishedClosure(relations,raw),{handles,inventory}=prepareSources(sources,relations,new Set(),expectedFamily(descriptor));
- return freeze({sources,relations,handles,inventory,closure,registry:createP2Integration(handles)});
+ const registries=[];
+ for(let i=0;i<handles.length;i+=256)registries.push(createP2Integration(handles.slice(i,i+256)));
+ return freeze({sources,relations,handles,inventory,closure,registry:registries.length===1?registries[0]:null,registries});
 }
 // Fixed public-executor loaders retain all pins and complete preparation without unrelated legacy migration.
 export const loadPublishedP2SupportingContext=root=>loadPublishedPrepared(root,pins);

@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2], publicContent.relationNoticeVi, definition.lineage.sourceRefs[LEVELC-BASIS-THIEN_PHUC, J2-601, J2-604]",
+          "severity": "INFO",
+          "text": "Faithfully projects Thiên Phúc general profile (supporting-general-basis-79.txt:49) to Tử Tức under MDC-LEVELC/1 and preserves J2-601/J2-604 section scope notices with non-fertility-prediction caution."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent AI editorial review session Conversation ID c3a501bb-8a01-4eb3-b4ee-620e5d9a512f, profile carbon-high-editorial, model gemini-4-carbon-high; reviewed v3u-UDI6dGhpZW5fcGh1Yzp0dV90dWM6MQ.bundle.json (reviewedDigest 966f85b5948386d0d64b59b475aaf1cb9888ebaa5853b6c6208f9f3b30c1e8a3) against supporting-general-basis-79.txt:49 and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "966f85b5948386d0d64b59b475aaf1cb9888ebaa5853b6c6208f9f3b30c1e8a3",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZW5fcGh1Yzp0dV90dWM6MQ",
+  "summary": "Approved P2:thien_phuc:tu_tuc:1 under b3-ai-editorial-rubric/1 and MDC-LEVELC/1#OD-SUP-DERIVED-01; all seven dimensions pass with J2-601/J2-604 Tử Tức section notices, non-prediction caution, and unresolved provenance/rights status.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

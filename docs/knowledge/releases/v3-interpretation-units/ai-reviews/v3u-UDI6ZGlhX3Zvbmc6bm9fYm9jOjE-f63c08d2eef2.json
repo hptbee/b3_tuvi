@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithfully projects released Địa Võng general profile (supporting-general-basis-79.txt:74, joint Tân Biên entry) to Nô Bộc under MDC-LEVELC/1 without fabricating palace-specific classical quotes."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent AI editorial review in Antigravity session e71a4a7e-b718-4eb4-9008-0fc64f9412cf, profile carbon-high-editorial, model gemini-4-carbon-high, bundle v3u-UDI6ZGlhX3Zvbmc6bm9fYm9jOjE.bundle.json, reviewedDigest f63c08d2eef2e1eb2b660102dea5e40f65d51d3fd5e1b222e160993675e482c2; cross-checked supporting-general-basis-79.txt (line 74) and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "f63c08d2eef2e1eb2b660102dea5e40f65d51d3fd5e1b222e160993675e482c2",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6ZGlhX3Zvbmc6bm9fYm9jOjE",
+  "summary": "Approved P2:dia_vong:no_boc:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01: all 7 b3-ai-editorial-rubric/1 dimensions PASS, preserving Địa Võng's unfavourable polarity, fixed-Tuất condition, scoped Nô Bộc caution, and unresolved provenance/rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

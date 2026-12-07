@@ -40,6 +40,7 @@ import {
   sectionNoticeProblem,
 } from '../src/knowledge/v3Release/sectionScopeNotices.js';
 import { SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS, SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS, SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS, unitIdOf, validEditorial } from '../src/knowledge/v3Release/v3Content.js';
+import { SUPPORTING_LEVELC_UNIT_IDS } from '../src/knowledge/v3Release/supportingLevelCCohorts.js';
 import { loadPublishedDomainAuthority } from '../src/knowledge/v3Release/v3Runtime.js';
 import {
   ANTI1_REVIEW_PACKAGE_SCHEMA,
@@ -1351,13 +1352,13 @@ test('SA-15 Test 9: Public release artifact & importer lock immutability (v3-rel
   const supStarIds = new Set(supRelease.stars.map((s) => s.starId));
 
   // 9B. Verify v3-release.v1.json (323 records: 270 RELEASED / 53 WITHHELD;
-  //     248 supporting contextual: 67 RELEASED across 57 cells, 42 WITHHELD: P2:loc_ton:dien_trach:1 + 41 Explicit S004 units).
+  //     948 supporting contextual: 67 RELEASED across 57 cells, 42 WITHHELD: P2:loc_ton:dien_trach:1 + 41 Explicit S004 units).
   assert.equal(Array.isArray(v3Release.candidates), true);
-  assert.equal(v3Release.candidates.length, 462, 'v3-release.v1.json must contain exactly 462 records');
+  assert.equal(v3Release.candidates.length, 1162, 'v3-release.v1.json must contain exactly 1162 records');
 
   const v3Released = v3Release.candidates.filter((c) => c.publication === 'released');
   const v3Withheld = v3Release.candidates.filter((c) => c.publication === 'withheld');
-  assert.equal(v3Released.length, 451, 'v3-release.v1.json must have 451 RELEASED records');
+  assert.equal(v3Released.length, 1151, 'v3-release.v1.json must have 1151 RELEASED records');
   assert.equal(v3Withheld.length, 11, 'v3-release.v1.json must have 11 WITHHELD records');
 
   const v3SupportingContextual = v3Release.candidates.filter((c) => {
@@ -1367,13 +1368,13 @@ test('SA-15 Test 9: Public release artifact & importer lock immutability (v3-rel
   });
   assert.equal(
     v3SupportingContextual.length,
-    248,
-    'v3-release.v1.json must contain 248 supporting contextual records',
+    948,
+    'v3-release.v1.json must contain 948 supporting contextual records',
   );
 
   const v3SupReleased = v3SupportingContextual.filter((c) => c.publication === 'released');
   const v3SupWithheld = v3SupportingContextual.filter((c) => c.publication === 'withheld');
-  assert.equal(v3SupReleased.length, 247, '247 supporting contextual records must be RELEASED');
+  assert.equal(v3SupReleased.length, 947, '947 supporting contextual records must be RELEASED');
   assert.equal(v3SupWithheld.length, 1, '1 supporting contextual record must be WITHHELD');
   const v3SupReleasedUnitIds = new Set(v3SupReleased.map((c) => unitIdOf(c.candidateId)));
   const v3SupWithheldUnitIds = new Set(v3SupWithheld.map((c) => unitIdOf(c.candidateId)));
@@ -1396,21 +1397,22 @@ test('SA-15 Test 9: Public release artifact & importer lock immutability (v3-rel
   );
   assert.equal(
     v3SupReleasedCells.size,
-    226,
-    '247 RELEASED supporting contextual records must span 226 star x palace cells',
+    926,
+    '947 RELEASED supporting contextual records must span 926 star x palace cells',
   );
 
-  // 9C. Out of the 105 Batches A–N units, only the 19 Wave 7.1 units + any overlapping Tier-1 W26 / Explicit S004 units exist in v3-release.v1.json;
+  // 9C. Out of the 105 Batches A–N units, only the 19 Wave 7.1 units + any overlapping Tier-1 W26 / Explicit S004 / Level-C units exist in v3-release.v1.json;
   // adoptionPins.v2.json pins no raw contract strings prior to publication.
   const v3UnitIds = new Set(v3Release.candidates.map((c) => unitIdOf(c.candidateId)));
   const w7Set = new Set(SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS);
   const tier1W26Set = new Set(SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS);
   const explicitS004Set = new Set(SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS);
+  const levelCSet = new Set(SUPPORTING_LEVELC_UNIT_IDS);
   const all105UnitIds = loadAll14BatchManifests().flatMap((b) =>
     b.manifest.candidates.map((c) => c.unitId),
   );
   for (const pendingId of all105UnitIds) {
-    const expectedRegistered = w7Set.has(pendingId) || tier1W26Set.has(pendingId) || explicitS004Set.has(pendingId);
+    const expectedRegistered = w7Set.has(pendingId) || tier1W26Set.has(pendingId) || explicitS004Set.has(pendingId) || levelCSet.has(pendingId);
     assert.equal(
       v3UnitIds.has(pendingId),
       expectedRegistered,
