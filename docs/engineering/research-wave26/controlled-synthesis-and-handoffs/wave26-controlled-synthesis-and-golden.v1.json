@@ -1,0 +1,389 @@
+{
+  "schema": "b3.research-wave26.controlled-synthesis-and-golden/1",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "httpRoutes": false,
+  "promotedToCatalog": false,
+  "runtimeActivated": false,
+  "scoring": "NONE",
+  "netting": false,
+  "winner": null,
+  "winnerProfileId": null,
+  "universalPrecedence": false,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "datedEventPredictionsAllowed": false,
+  "definitePersonalPredictionsAllowed": false,
+  "definiteFutureEventPredictionsAllowed": false,
+  "borrowedStarsMutateOccupancy": false,
+  "governsNeverEqualsOccupies": true,
+  "periodRelabelOfNatalUnits": "FORBIDDEN",
+  "d4Method": "NONE",
+  "biographicalPredictionClaimsUsed": false,
+  "allChecksPassed": true,
+  "dockerVerification": "NOT_RUN — Docker DEFERRED",
+  "sections": {
+    "phaseG1_tenLevelControlledSynthesis": {
+      "passed": true,
+      "checks": {
+        "all10LevelsPresent": true,
+        "liveV3Counts1151And1081": true,
+        "v3SelectionEvaluationServedUnits": true,
+        "l2NonConcatenated": true,
+        "l3D5NonMutatingAndRLiteralOccupied": true,
+        "l4TinhHeAntiConcatAndNoBlind720": true,
+        "l5GovernsNeverOccupies": true,
+        "l6Catalog63ZeroReleasedAnd18Specs": true,
+        "l8VisualGraph12Nodes48EdgesAnd3Schools": true,
+        "l9FourLayersSeparatedAndLiveD7Ln1Aware": true,
+        "l10D4ANoHoldOnLiveButHeldOnDefault": true
+      },
+      "schema": "b3.private.multi-level-synthesis-v26/1",
+      "levelCount": 10,
+      "liveV3Counts": {
+        "releasedGeneralMajorCount": 14,
+        "releasedGeneralSupportingCount": 79,
+        "releasedV3UnitCount": 1151,
+        "authorizedV3CellCount": 1081,
+        "v3SelectionEvaluationExecuted": true,
+        "servedContextualUnitCount": 74,
+        "undeterminedContextualUnitCount": 8
+      },
+      "liveSynthesisDigestSha256": "b026c08e55980ce6147af23642fa5b70d703e221e28e4c0127be7d94386f0418",
+      "defaultSynthesisDigestSha256": "a8bb2e3276b4421ac59e910ef43eea294360cbe057186fb965baa0b466b2b05a"
+    },
+    "phaseG2_sixPairedAxesAndD4Upgrade": {
+      "passed": true,
+      "checks": {
+        "sixPairedAxesPlusTatAch": true,
+        "bothPalacesPreservedSeparately": true,
+        "fiveImplementedRules": true,
+        "eightUpgradedPartialRulesWith6FieldAttributionAndDigest": true,
+        "fiveBlockedRulesHonestlyAbstaining": true,
+        "allFive1001DiscrepanciesDocumented": true,
+        "d4RawNullEvaluativeFieldsVerified": true,
+        "liveScope004RemovesD4HoldOnly": true
+      },
+      "schema": "b3.private.six-paired-axes-v26/1",
+      "counts": {
+        "pairedAxesCount": 6,
+        "totalAxesWithTatAchCount": 7,
+        "totalRulesCount": 18,
+        "implementedRulesCount": 5,
+        "upgradedPartialRulesCount": 8,
+        "blockedGateAbstentionRulesCount": 5,
+        "discrepancies1001ResolvedCount": 5,
+        "d4ClaimsTotal": 18
+      },
+      "liveAxesDigestSha256": "7751b3960a6c87169e8970977955710c97b2c11e7165c0acedb94579b2a738e8"
+    },
+    "phaseG3_conflictAndD4R3Narrowing": {
+      "passed": true,
+      "checks": {
+        "allSixD4R3TriggersNarrowedToUnknown": true,
+        "d4AuditReflectsNarrowedUnknownsF3": true,
+        "schoolDisagreementPreservedNoWinner": true,
+        "countervailingPreservedWithoutNetting": true
+      },
+      "schema": "b3.private.d4-conflict-narrowing-v26/1",
+      "summary": {
+        "totalClaimsProcessed": 7,
+        "evidencedCount": 1,
+        "unknownNarrowedCount": 6,
+        "refusedCount": 0,
+        "narrowedByD4R3Count": 6,
+        "schoolDisagreementsPreservedCount": 1,
+        "countervailingPairsPreservedCount": 1,
+        "declaredContradictionsCount": 0,
+        "premiseTriggerCounts": {
+          "PEER_UNKNOWN": 1,
+          "PEER_MISSING": 1,
+          "UNRESOLVED_D5": 1,
+          "CALENDAR_BOUNDARY_UNCERTAIN": 1,
+          "HOUR_UNKNOWN": 1,
+          "MISSING_CLAUSE": 1,
+          "UNRESOLVED": 0,
+          "NOT_EVALUABLE": 0,
+          "CONTESTED": 0,
+          "NOT_INTEGRATED": 0
+        }
+      },
+      "narrowingDigestSha256": "7baff5589d728cc9c24f5d332534832f215af7039deae0694992ed2b77282ff4"
+    },
+    "phaseH_goldenChartCorpusPhase2": {
+      "passed": true,
+      "checks": {
+        "all11GoldenDimensionsPassed": true,
+        "base106CorpusUntouched": true,
+        "biographicalPredictionClaimsFalse": true,
+        "expertVerifiedFalse": true,
+        "all60TinhHeAnd12VcdCovered": true,
+        "allFormationPairsAndB3ContrastsPassed": true,
+        "d5BijectionAndControlsPassed": true,
+        "tenStemsAndCuc2Passed": true,
+        "laiNhan120AndPhiTinhVisualPassed": true,
+        "temporalAndUncertaintyPassed": true,
+        "scope004AndAdversarialPassed": true
+      },
+      "schema": "b3.private.golden-chart-corpus-phase2/1",
+      "dimensionsCount": 11,
+      "baseGoldenCorpusCount": 106,
+      "biographicalPredictionClaimsUsed": false,
+      "expertVerified": false,
+      "corpusPhase2DigestSha256": "e1bff0542a11b8415365fea0e3482f7b6ddc1edfd36335a90389d9f047eeb5de",
+      "dimensionStatuses": {
+        "H01_SIXTY_TINH_HE_AND_VCD_AXES": {
+          "passed": true,
+          "metrics": {
+            "orbitChartsCast": 12,
+            "distinctSystemsCovered": 60,
+            "distinctVcdAxesCovered": 12,
+            "totalCellsEvaluated": 144,
+            "orthogonalOverlapCount": 0
+          }
+        },
+        "H02_FORMATIONS_COHORTS_AND_PERTURBATIONS": {
+          "passed": true,
+          "metrics": {
+            "catalog63Total": 63,
+            "catalog63Released": 0,
+            "declarativeSpecCount": 18,
+            "pairFixturesVerified": 18,
+            "flagshipFormationsVerified": 7
+          }
+        },
+        "H03_THANH_PHA_BIEN_CUU_GIAI_CONTRASTS": {
+          "passed": true,
+          "metrics": null
+        },
+        "H04_VCD_D5_BIJECTION_AND_CONTROLS": {
+          "passed": true,
+          "metrics": {
+            "bijectionChartsChecked": 16,
+            "tuTucVcdFixturesCount": 3,
+            "negativeControlsPassed": true
+          }
+        },
+        "H05_TEN_HEAVENLY_STEMS_AND_DISPUTED_TU_HOA": {
+          "passed": true,
+          "metrics": {
+            "stemsEvaluated": 10,
+            "attestedSlots": 381,
+            "unresolvedSlots": 19,
+            "rejectedFolkSwaps": 9
+          }
+        },
+        "H06_LAI_NHAN_120_AND_THREE_SCHOOLS": {
+          "passed": true,
+          "metrics": {
+            "abstractStatesAudited": 120,
+            "tiSuuHits": 0,
+            "tanBranch4Count": 12,
+            "nhamBranch3Count": 12
+          }
+        },
+        "H07_PHI_TINH_VISUAL_GRAPH_AND_PATTERNS": {
+          "passed": true,
+          "metrics": {
+            "nodeCount": 12,
+            "edgeCount": 48,
+            "locChuyenKyCount": 0,
+            "phapTuongCount": 10,
+            "xuyenLienCount": 0
+          }
+        },
+        "H08_TEMPORAL_BOUNDARIES_AND_COMBO21": {
+          "passed": true,
+          "metrics": {
+            "preTetLunarYear": 2025,
+            "tetLunarYear": 2026,
+            "postTetPreLapXuanLunarYear": 2025,
+            "preCucStatus": "BEFORE_FIRST_PERIOD_PRE_CUC",
+            "post12thStatus": "AFTER_LAST_PERIOD_POST_12TH_DECADE",
+            "combo21Status": "UNRESOLVED"
+          }
+        },
+        "H09_CALENDAR_AND_HOUR_UNCERTAINTY": {
+          "passed": true,
+          "metrics": {
+            "lunarYearUncertainDatesCount": 4,
+            "leap1990IsLeap": true
+          }
+        },
+        "H10_CROSS_SCHOOL_AND_SCOPE004_PARITY": {
+          "passed": true,
+          "metrics": {
+            "liveAuthorityTested": true,
+            "liveActiveKeyCount": 41,
+            "closedDefaultD4Holds": [
+              "D4_NOT_ADOPTED"
+            ],
+            "liveD4Holds": []
+          }
+        },
+        "H11_NEGATIVE_MUTATION_AND_ADVERSARIAL_CONTROLS": {
+          "passed": true,
+          "metrics": {
+            "proxyTrapHits": 0,
+            "getterTrapHits": 0,
+            "datedEventProblemsCount": 0,
+            "forbiddenEvaluativeKeysCount": 0,
+            "v3ReleasedUnitsCount": 1151,
+            "v3ReleasedCellsCount": 1081,
+            "v3WithheldCheckedCount": 11,
+            "v3WithheldLeakedCount": 0,
+            "d4r3NarrowedCount": 6
+          }
+        }
+      }
+    },
+    "phaseI_optInIntegrationHubWiring": {
+      "passed": true,
+      "checks": {
+        "allPhase2SymbolsExportedFromPhase2Barrel": true,
+        "wave25PinnedLineCountsPreservedZeroCascade": true,
+        "pipelineDefaultOffBitIdentical": true,
+        "pipelineOptInPhase2EvaluatesCleanly": true,
+        "pipelineNonBooleanFlagRejected": true,
+        "m6BridgeDefaultOffBitIdentical": true,
+        "m6BridgeOptInIsolatedCleanly": true,
+        "m6BridgeNonBooleanFlagRejected": true
+      },
+      "verifiedPhase2BarrelExportsCount": 19
+    },
+    "reviewRegressions_F1ToF8_SEC01To04": {
+      "passed": true,
+      "checks": {
+        "f1NhiHopCanonicalOk": true,
+        "f2Sec0102Ok": true,
+        "f3D4AuditNarrowedOk": true,
+        "f4LevelCDerivedWithoutExecOk": true,
+        "f6Layer2Layer3PopulatedOk": true,
+        "f7WrapperParityOk": true,
+        "f8LunarYearHashedOk": true,
+        "sec03NestedPrimitiveBudgetOk": true,
+        "sec04MalformedFailClosedOk": true
+      },
+      "handleTrapHits": 0
+    },
+    "hygieneAndIsolation": {
+      "passed": true,
+      "checks": {
+        "allOwnedFilesCleanLfZeroPathLeaksUnder4500AndTest1bClean": true,
+        "publicToPrivateIsolationVerified": true,
+        "backendTestCountExact696": true,
+        "allThreeMasterHandoffDocsExist": true
+      },
+      "backendTestFileCount": 696,
+      "publicToPrivateIsolationVerified": {
+        "passed": true,
+        "scannedPublicFilesCount": 487,
+        "privateImportHits": []
+      },
+      "fileHygieneReports": [
+        {
+          "file": "backend/private/integrationHub/multiLevelSynthesisV26.js",
+          "crCount": 0,
+          "lineCount": 2291,
+          "under4500Lines": true,
+          "pathLeakHit": false,
+          "test1bBannedHits": [],
+          "sha256Lf": "eba6738ed675c590435a26b8e65f1844c3220b6ee161c7e1298896b99aa365b6",
+          "passed": true
+        },
+        {
+          "file": "backend/private/integrationHub/goldenChartCorpusPhase2.js",
+          "crCount": 0,
+          "lineCount": 982,
+          "under4500Lines": true,
+          "pathLeakHit": false,
+          "test1bBannedHits": [],
+          "sha256Lf": "591bb06417801977308e63fcf73dac12a421ebc0d52e51caad5a018401fb5c09",
+          "passed": true
+        },
+        {
+          "file": "backend/private/integrationHub/phase2Index.js",
+          "crCount": 0,
+          "lineCount": 386,
+          "under4500Lines": true,
+          "pathLeakHit": false,
+          "test1bBannedHits": [],
+          "sha256Lf": "45359985ac3a1ee832cfa373258185142e154f8590ee2e01402130e476647342",
+          "passed": true
+        },
+        {
+          "file": "backend/private/integrationHub/index.js",
+          "crCount": 0,
+          "lineCount": 1720,
+          "under4500Lines": true,
+          "pathLeakHit": false,
+          "test1bBannedHits": [],
+          "sha256Lf": "41e67e92f8778f18e5bdb3006f53555d9816b93b34b79fe9d15d1c3af277ebfc",
+          "passed": true
+        },
+        {
+          "file": "backend/private/integrationHub/wholeChartPipeline.js",
+          "crCount": 0,
+          "lineCount": 3664,
+          "under4500Lines": true,
+          "pathLeakHit": false,
+          "test1bBannedHits": [],
+          "sha256Lf": "24b5e20cd8a1faa2341ee5546c15bb493132f097afb163506f5c48807bc2fc8c",
+          "passed": true
+        },
+        {
+          "file": "backend/private/integrationHub/m6EvidenceBridge.js",
+          "crCount": 0,
+          "lineCount": 3305,
+          "under4500Lines": true,
+          "pathLeakHit": false,
+          "test1bBannedHits": [],
+          "sha256Lf": "c04f118f4f5a4eec2938de191b77ec313cdde328e7dcf7f71e8b97825935e7cc",
+          "passed": true
+        },
+        {
+          "file": "docs/engineering/research-wave26/controlled-synthesis-and-handoffs/CARBON_HIGH_D4_ENTAILMENT_PROPOSAL.md",
+          "crCount": 0,
+          "lineCount": 63,
+          "under4500Lines": true,
+          "pathLeakHit": false,
+          "test1bBannedHits": [],
+          "passed": true
+        },
+        {
+          "file": "docs/engineering/research-wave26/controlled-synthesis-and-handoffs/ANTI1_PHASE2_MASTER_HANDOFF.md",
+          "crCount": 0,
+          "lineCount": 109,
+          "under4500Lines": true,
+          "pathLeakHit": false,
+          "test1bBannedHits": [],
+          "passed": true
+        },
+        {
+          "file": "docs/engineering/research-wave26/controlled-synthesis-and-handoffs/ANTI2_PHASE2_SUPPORTING_REQUESTS.md",
+          "crCount": 0,
+          "lineCount": 66,
+          "under4500Lines": true,
+          "pathLeakHit": false,
+          "test1bBannedHits": [],
+          "passed": true
+        },
+        {
+          "file": "docs/engineering/research-wave26/controlled-synthesis-and-handoffs/build-and-verify.mjs",
+          "crCount": 0,
+          "lineCount": 750,
+          "under4500Lines": true,
+          "pathLeakHit": false,
+          "test1bBannedHits": [],
+          "sha256Lf": "ea79acd4126570bceec972bbc3b44d07950fa45e08dfa8958bd1868ea494a6b3",
+          "passed": true
+        }
+      ]
+    }
+  },
+  "artifactSha256": "dd709fb1e880ba397ea05964cfa6f3e40809bc37b3901a2c7af22cceaa0ecd08"
+}
