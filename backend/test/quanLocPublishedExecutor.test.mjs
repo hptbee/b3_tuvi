@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {createPublishedP2Executor} from '../src/knowledge/v3Release/v3Execution.js';
-import {createV3Interpreter} from '../src/knowledge/v3Release/v3Runtime.js';
+import {createV3Interpreter,loadPublishedDomainAuthority} from '../src/knowledge/v3Release/v3Runtime.js';
 import {QUAN_LOC_BATCH1_UNIT_IDS,QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS,QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,QUAN_LOC_REQUIRED_RELATION_PAIRS,requiredRelationProblem,tokenOf} from '../src/knowledge/v3Release/v3Content.js';
 import {v3Base} from '../src/knowledge/v3Release/v3Policy.js';
 import {deriveQuanLocBatch1Records} from '../src/knowledge/v3Release/v3Inputs.js';
@@ -18,29 +18,35 @@ import {normalizedChartOf} from '../src/routes/contextualRoutes.js';
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const lf=p=>fs.readFileSync(root+p,'utf8').replaceAll('\r\n','\n');
 const packet=JSON.parse(lf('docs/knowledge/research/v3-p2-quan-loc-units/quan-loc-units.json'));
-// P2:that_sat:quan_loc:2 and P2:thai_duong:quan_loc:1 execute their r2 successor encodings (CO-1 supporting-star exclusion), so their witnesses come from their r2 packets.
+// P2:that_sat:quan_loc:2, P2:thai_duong:quan_loc:1, and P2:tu_vi:quan_loc:1 execute their r2 successor encodings, so their witnesses come from their r2 packets.
 const r2=JSON.parse(lf('docs/knowledge/research/v3-p2-quan-loc-units-r2/quan-loc-units-r2.json'));
 const r2Td=JSON.parse(lf('docs/engineering/release-preparation/quan-loc-thai-duong-r2-units/quan-loc-thai-duong-units-r2.json'));
-const unit=id=>r2.units.find(u=>u.unitId===id)??r2Td.units.find(u=>u.unitId===id)??packet.units.find(u=>u.unitId===id);
+const r2Tv=JSON.parse(lf('docs/engineering/release-preparation/quan-loc-tu-vi-r2-units/quan-loc-tu-vi-units-r2.json'));
+const DECISION_CANDIDATES=['P2:tu_vi:quan_loc:1'];
+const PLAIN_CANDIDATES=QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS.filter(id=>!DECISION_CANDIDATES.includes(id));
+const unit=id=>r2.units.find(u=>u.unitId===id)??r2Td.units.find(u=>u.unitId===id)??r2Tv.units.find(u=>u.unitId===id)??packet.units.find(u=>u.unitId===id);
 const witness=(id,role)=>unit(id).witnesses.find(w=>w.role===role);
 const chartOf=cast=>normalizedChartOf({...cast,name:''});
 const records=deriveQuanLocBatch1Records(p=>lf(p));
+const capability=loadPublishedDomainAuthority(root);
 const execute=createPublishedP2Executor(root);
+const executeWithCap=createPublishedP2Executor(root,{capability});
 // Selection tests reuse the same real, immutable source registry. Changed roots or authority profiles must never share it.
-const sharedExecutorFactory=(actualRoot,{capability})=>{
- assert.equal(actualRoot,root);assert.equal(capability,null);return execute;
+const sharedExecutorFactory=(actualRoot,{capability:cap})=>{
+ assert.equal(actualRoot,root);return cap?executeWithCap:execute;
 };
 const synthetic=id=>{const r=records.find(x=>x.definition.unitId===id);
- return {candidateId:tokenOf(id),publication:'released',contentDigest:r.contentDigest,publicContent:r.publicContent,provenance:publicProvenance('UNRESOLVED')};};
+ return {candidateId:tokenOf(id),publication:'released',contentDigest:r.contentDigest,publicContent:r.publicContent,provenance:publicProvenance('UNRESOLVED'),
+  ...(r.editorialDefinition.servedUnder?{servedUnder:structuredClone(r.editorialDefinition.servedUnder)}:{})};};
 
-test('scope: three candidates and four blocked units partition the seven registered Quan Lộc units', () => {
- assert.deepEqual(QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS,['P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:tu_vi:quan_loc:1']);
- assert.deepEqual(QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,['P2:that_sat:quan_loc:2','P2:liem_trinh:quan_loc:2','P2:thai_duong:quan_loc:1']);
+test('scope: four candidates (three plain, one decision-keyed r2) and three blocked units partition the seven registered Quan Lộc units', () => {
+ assert.deepEqual(QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS,['P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1']);
+ assert.deepEqual(QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,['P2:that_sat:quan_loc:2','P2:liem_trinh:quan_loc:2','P2:thai_duong:quan_loc:1','P2:tu_vi:quan_loc:1']);
  assert.deepEqual([...QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,...QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS].sort(),[...QUAN_LOC_BATCH1_UNIT_IDS].sort());
 });
 
-test('the published executor runs each candidate through the real evaluator: APPLIES only when the pair holds, convention-free', () => {
- for(const id of QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS){
+test('the published executor runs each candidate through the real evaluator: plain READY units APPLY convention-free, decision-keyed r2 unit lifts under live Scope-004 capability', () => {
+ for(const id of PLAIN_CANDIDATES){
   for(const role of ['positive_a','positive_b']){
    const r=execute(chartOf(witness(id,role).cast),id,'COMPUTED');
    assert.ok(r,`${id} ${role}`);assert.equal(r.unitId,id);assert.equal(r.result,'APPLIES',`${id} ${role}`);assert.deepEqual(r.conventions,[]);
@@ -49,9 +55,23 @@ test('the published executor runs each candidate through the real evaluator: APP
    const r=execute(chartOf(witness(id,role).cast),id,'COMPUTED');
    assert.ok(r,`${id} ${role}`);assert.equal(r.result,'DOES_NOT_APPLY',`${id} ${role}`);
   }
-  // A calendar conversion that is not COMPUTED never yields an evaluated result.
   assert.equal(execute(chartOf(witness(id,'positive_a').cast),id,'BOUNDARY_UNCERTAIN'),null,id);
   assert.equal(execute(chartOf(witness(id,'positive_a').cast),id,undefined),null,id);
+ }
+ for(const [id,posRoles] of [['P2:tu_vi:quan_loc:1',['positive_dan','positive_than']]]){
+  assert.ok(capability,'live Scope-004 authority capability available');
+  for(const role of posRoles){
+   const chart=chartOf(witness(id,role).cast);
+   const r=executeWithCap(chart,id,'COMPUTED',{underDecision:true});
+   assert.ok(r,`${id} ${role}`);assert.equal(r.unitId,id);assert.equal(r.result,'APPLIES_UNDER_CONVENTION',`${id} ${role}`);
+   assert.equal(r.domainContracts?.lifted,true,`${id} ${role}`);assert.deepEqual(r.conventions,[]);
+   assert.equal(execute(chart,id,'COMPUTED',{underDecision:true}),null,`${id} fails closed without capability`);
+  }
+  for(const role of ['negative_host_only','negative_host_absent']){
+   const r=executeWithCap(chartOf(witness(id,role).cast),id,'COMPUTED',{underDecision:true});
+   assert.ok(r,`${id} ${role}`);assert.equal(r.result,'DOES_NOT_APPLY',`${id} ${role}`);
+  }
+  assert.equal(executeWithCap(chartOf(witness(id,posRoles[0]).cast),id,'BOUNDARY_UNCERTAIN',{underDecision:true}),null,id);
  }
 });
 
@@ -91,12 +111,14 @@ test('blocked and unregistered Quan Lộc ids are never executed, on any witness
 
 test('a hypothetical released candidate is served through the real runtime only on a chart where it applies', () => {
  for(const id of QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS){
+  const isDecision=DECISION_CANDIDATES.includes(id);
   // The pair is served atomically, so a pair unit is authorized together with its peer.
   const peers=QUAN_LOC_REQUIRED_RELATION_PAIRS[0].includes(id)?QUAN_LOC_REQUIRED_RELATION_PAIRS[0]:[id];
-  // Keep the first positive + negative on the production default-factory path.
-  const options=id===QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS[0]?{root}:{root,executorFactory:sharedExecutorFactory};
+  // Keep the first plain positive + negative on the production default-factory path.
+  const options=id===PLAIN_CANDIDATES[0]?{root}:{root,executorFactory:sharedExecutorFactory,...(isDecision?{capability}:{})};
   const interpreter=createV3Interpreter(peers.map(synthetic),options),u=unit(id),selection={starId:u.starId,palaceId:'quan_loc'};
-  const hit=interpreter.interpret(witness(id,'positive_a').cast,selection);
+  const posRole=id==='P2:tu_vi:quan_loc:1'?'positive_dan':'positive_a';
+  const hit=interpreter.interpret(witness(id,posRole).cast,selection);
   assert.equal(hit.availability,'released',id);assert.equal(hit.interpretations.length,1);
   assert.equal(hit.interpretations[0].starId,u.starId);assert.deepEqual(hit.interpretations[0].cohostStarIds,[u.cohostStarId]);assert.equal(hit.interpretations[0].applicability,'APPLIES');
   const miss=interpreter.interpret(witness(id,'negative_host_only').cast,selection);

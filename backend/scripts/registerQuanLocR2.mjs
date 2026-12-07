@@ -8,10 +8,12 @@ import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {reviewedDigest} from '../src/knowledge/semantics/interpretationV3/reviewedPacket.js';
+import {P2_REACHABLE_DECISION_KEYS} from '../src/knowledge/semantics/domainContracts/contracts.js';
 // Same paths as quanLocSuccessors.js (not imported: that module reads the file this script writes).
 const QUAN_LOC_BASE_PINS_PATH='backend/src/knowledge/semantics/interpretationV3/quan-loc-registry-pins.v1.json';
 const QUAN_LOC_R2_PINS_PATH='backend/src/knowledge/semantics/interpretationV3/quan-loc-r2-registry-pins.v1.json';
 const QUAN_LOC_TD_R2_PINS_PATH='backend/src/knowledge/semantics/interpretationV3/quan-loc-thai-duong-r2-registry-pins.v1.json';
+const QUAN_LOC_MAJOR_R2_PINS_PATH='backend/src/knowledge/semantics/interpretationV3/quan-loc-major-r2-registry-pins.v1.json';
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const read=p=>fs.readFileSync(resolve(root,p),'utf8').replaceAll('\r\n','\n');
 const json=p=>JSON.parse(read(p));
@@ -22,13 +24,23 @@ export const QUAN_LOC_R2_REFS={
     p1Ref:`${R}v3-domain-rulings-p1/conventions.json`,p2Ref:`${R}v3-p2-ref001-star-specs/p2-conventions.json`,specsRef:`${R}contextual-stars-v2/SPECS.json`,
     families:[{id:'quanloc2',packetRef:`${R}v3-p2-quan-loc-units-r2/quan-loc-units-r2.json`}],
     thaiDuongFamilies:[{id:'quanloc2_td',packetRef:`${E}quan-loc-thai-duong-r2-units/quan-loc-thai-duong-units-r2.json`}],
+    majorFamilies:[
+        {id:'quanloc2_tv',packetRef:`${E}quan-loc-tu-vi-r2-units/quan-loc-tu-vi-units-r2.json`},
+    ],
 };
 const base=json(QUAN_LOC_BASE_PINS_PATH),source=json(QUAN_LOC_R2_REFS.specsRef).sources.J2;
 const baseUnits=Object.assign({},...base.families.map(f=>f.units));
+const statusOk=u=>{
+    const b=u?.blockers;
+    if(!Array.isArray(b))return false;
+    if(u.encodeStatus==='READY')return b.length===0;
+    if(u.encodeStatus!=='READY_PENDING_DECISION')return false;
+    return b.length>0&&new Set(b).size===b.length&&b.every(k=>typeof k==='string'&&P2_REACHABLE_DECISION_KEYS.includes(k));
+};
 const buildPins=familyDefs=>{
     const families=familyDefs.map(f=>{
         const packet=json(f.packetRef);
-        if(packet.units.some(u=>u.palace!=='quan_loc'||u.encodeStatus!=='READY'))throw Error('QUAN_LOC_R2_PACKET_SCOPE');
+        if(packet.units.some(u=>u.palace!=='quan_loc'||!statusOk(u)))throw Error('QUAN_LOC_R2_PACKET_SCOPE');
         if(packet.blocked.some(b=>b.registered!==false||b.releaseCandidate!==false||b.encodeStatus==='READY'))throw Error('QUAN_LOC_R2_BLOCKED_SCOPE');
         const supersedes={};
         for(const u of packet.units){
@@ -48,9 +60,11 @@ const buildPins=familyDefs=>{
 };
 const primary=buildPins(QUAN_LOC_R2_REFS.families);
 const companion=buildPins(QUAN_LOC_R2_REFS.thaiDuongFamilies);
-const allFamilies=[...primary.families,...companion.families];
+const major=buildPins(QUAN_LOC_R2_REFS.majorFamilies);
+const allFamilies=[...primary.families,...companion.families,...major.families];
 const targets=[[resolve(root,QUAN_LOC_R2_PINS_PATH),JSON.stringify(primary.pins,null,2)+'\n'],
-    [resolve(root,QUAN_LOC_TD_R2_PINS_PATH),JSON.stringify(companion.pins,null,2)+'\n']];
+    [resolve(root,QUAN_LOC_TD_R2_PINS_PATH),JSON.stringify(companion.pins,null,2)+'\n'],
+    [resolve(root,QUAN_LOC_MAJOR_R2_PINS_PATH),JSON.stringify(major.pins,null,2)+'\n']];
 if(process.argv[1]&&fileURLToPath(import.meta.url)===process.argv[1]){
     if(process.argv.slice(2).length!==1||!['--write','--check'].includes(process.argv[2]))throw Error('Use --check or --write');
     for(const [out,text] of targets){

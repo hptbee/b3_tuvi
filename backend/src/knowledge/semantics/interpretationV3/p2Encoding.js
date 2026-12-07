@@ -383,7 +383,7 @@ function compile(c) {
     }
     inspect(r.condition, 'condition'); inspect(r.exclusion, 'exclusion');
     r.alternatives.forEach((alternative, i) => { if (Object.hasOwn(alternative, 'condition')) inspect(alternative.condition, 'condition', '$', i); if (Object.hasOwn(alternative, 'exclusion')) inspect(alternative.exclusion, 'exclusion', '$', i); });
-    const pendingDecisions = c.wave===5 ? palacePendingDecisions(r) : c.supportingContext ? supportingPendingDecisions(r) : [];
+    const pendingDecisions = (c.wave===5 || c.quanLocR2) ? palacePendingDecisions(r) : c.supportingContext ? supportingPendingDecisions(r) : [];
     const unit = { schemaVersion: 'b3.interpretation-v3/3', unitId: r.unitId, scope: 'STAR_PLACEMENT', executionStatus: 'STAGED_NOT_EXECUTABLE', calculationLayer: 'NATAL',
         anchors: { stars: [{ starId: r.starId, role: 'host' }], palace: { functionPalaceId: r.palace } },
         binding: { school: null, schoolBindingStatus: 'UNSPECIFIED_IN_PACKET', sources: [{ sourceId: source.sourceId, editionId: source.editionId, locator, role: 'primary', witnessFamily: source.sourceId }], witnessIndependence: 'UNKNOWN' },

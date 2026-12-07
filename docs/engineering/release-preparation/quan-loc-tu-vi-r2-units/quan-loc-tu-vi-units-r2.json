@@ -1,0 +1,1705 @@
+{
+  "schema": "b3.p2-quan-loc-r2-units/1",
+  "about": "Quan Lộc r2 same-ID source successor for P2:tu_vi:quan_loc:1 (J2:738 天府同權貴名利兩全 at Dần/Thân) under EX-1/J2:745 reciprocal limbs (P2-KIAN, P2-HAO, P2-KONG), B3-ADJ-v1-016, and CO-1 supporting-star exclusion (J2:755-763). Engineering preparation; not a human approval or publication decision.",
+  "method": "NONE",
+  "releaseAuthority": "NONE",
+  "scope": "RESEARCH_ONLY",
+  "counts": {
+    "units": 1,
+    "blocked": 0,
+    "witnesses": 11
+  },
+  "units": [
+    {
+      "unitId": "P2:tu_vi:quan_loc:1",
+      "source": "P2_AUTHORED",
+      "coverage": "RESEARCH_ONLY",
+      "starId": "tu_vi",
+      "palace": "quan_loc",
+      "supporting": false,
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 738,
+        "lfLineSha256": "aa2a1aea9715e635a14860697fb14f68bcec1ff4db330680bce564f309a231f2"
+      },
+      "clause": "天府同權貴名利兩全",
+      "gloss": "With Thiên Phủ: power, nobility, and both fame and profit complete.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "OFFICE",
+        "STATUS"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "quan_loc",
+            "starId": "tu_vi"
+          },
+          {
+            "op": "same_palace",
+            "target": "quan_loc",
+            "starIds": [
+              "tu_vi",
+              "thien_phu"
+            ]
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "or",
+        "items": [
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "linh_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "dia_kiep"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "opposite",
+                    "target": "quan_loc",
+                    "starIds": [
+                      "kinh_duong"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "quan_loc",
+                    "starIds": [
+                      "da_la"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "quan_loc",
+                    "starIds": [
+                      "hoa_tinh"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "quan_loc",
+                    "starIds": [
+                      "linh_tinh"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "quan_loc",
+                    "starIds": [
+                      "dia_khong"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "quan_loc",
+                    "starIds": [
+                      "dia_kiep"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "formation"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "van_xuong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "van_khuc"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "ta_phu"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "huu_bat"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "loc_ton"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "kinh_duong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "da_la"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "hoa_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "linh_tinh"
+                  }
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "formation"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "dia_khong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "dai_hao"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "tieu_hao"
+                  }
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "formation"
+              }
+            ]
+          }
+        ]
+      },
+      "conventions": [
+        {
+          "id": "EX-1",
+          "side": "exclusion",
+          "path": "$.items[0]"
+        },
+        {
+          "id": "B3-ADJ-v1-016",
+          "side": "exclusion",
+          "path": "$.items[1]"
+        },
+        {
+          "id": "CO-1",
+          "side": "exclusion",
+          "path": "$.items[2]"
+        },
+        {
+          "id": "RU.UNDEFINED_SET",
+          "side": "exclusion",
+          "path": "$.items[2].items[1]"
+        },
+        {
+          "id": "EX-1",
+          "side": "exclusion",
+          "path": "$.items[3]"
+        }
+      ],
+      "alternatives": [
+        {
+          "convention": "EX-1",
+          "alternative": "PAIR_LEVEL (ATTACH_PAIR_LEVEL: no adverse tail directly follows this clause in the host Tử Vi entry or in the co-host Thiên Phủ entry's own clause for the pair; the host mid-entry limb 加羊陀火鈴平常 (J2:738) follows the opening and the co-host end tail 見空劫平常 (J2:745) follows 廉貞武曲同權貴; the own-entry malefic arms of $.items[2] and the absence arm $.items[3] stay)",
+          "path": "$.items[0]",
+          "exclusion": {
+            "op": "or",
+            "items": [
+              {
+                "op": "and",
+                "items": [
+                  {
+                    "op": "or",
+                    "items": [
+                      {
+                        "op": "opposite",
+                        "target": "quan_loc",
+                        "starIds": [
+                          "kinh_duong"
+                        ]
+                      },
+                      {
+                        "op": "opposite",
+                        "target": "quan_loc",
+                        "starIds": [
+                          "da_la"
+                        ]
+                      },
+                      {
+                        "op": "opposite",
+                        "target": "quan_loc",
+                        "starIds": [
+                          "hoa_tinh"
+                        ]
+                      },
+                      {
+                        "op": "opposite",
+                        "target": "quan_loc",
+                        "starIds": [
+                          "linh_tinh"
+                        ]
+                      },
+                      {
+                        "op": "opposite",
+                        "target": "quan_loc",
+                        "starIds": [
+                          "dia_khong"
+                        ]
+                      },
+                      {
+                        "op": "opposite",
+                        "target": "quan_loc",
+                        "starIds": [
+                          "dia_kiep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "unresolved",
+                    "operand": "formation"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "items": [
+                  {
+                    "op": "or",
+                    "items": [
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "van_xuong"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "van_khuc"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "ta_phu"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "huu_bat"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "loc_ton"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "kinh_duong"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "da_la"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "hoa_tinh"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "linh_tinh"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "unresolved",
+                    "operand": "formation"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "items": [
+                  {
+                    "op": "or",
+                    "items": [
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "dia_khong"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "dai_hao"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "tieu_hao"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "unresolved",
+                    "operand": "formation"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "convention": "B3-ADJ-v1-016",
+          "alternative": "HOST_ONLY (the opposite-palace arm removed: a malefic only in the opposite palace is not evaluated and the reading is given)",
+          "path": "$.items[1]",
+          "exclusion": {
+            "op": "or",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "kinh_duong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "da_la"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "hoa_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "linh_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "dia_khong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "dia_kiep"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "items": [
+                  {
+                    "op": "or",
+                    "items": [
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "van_xuong"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "van_khuc"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "ta_phu"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "huu_bat"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "loc_ton"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "kinh_duong"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "da_la"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "hoa_tinh"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "linh_tinh"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "unresolved",
+                    "operand": "formation"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "items": [
+                  {
+                    "op": "or",
+                    "items": [
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "dia_khong"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "dai_hao"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "tieu_hao"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "unresolved",
+                    "operand": "formation"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "convention": "CO-1",
+          "alternative": "REPORT_BOTH (EXCLUSION_FRAGMENT_REMOVE: the supporting-star and own-entry arms; both readings shown, never netted)",
+          "path": "$.items[2]",
+          "exclusion": {
+            "op": "or",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "kinh_duong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "da_la"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "hoa_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "linh_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "dia_khong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "dia_kiep"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "items": [
+                  {
+                    "op": "or",
+                    "items": [
+                      {
+                        "op": "opposite",
+                        "target": "quan_loc",
+                        "starIds": [
+                          "kinh_duong"
+                        ]
+                      },
+                      {
+                        "op": "opposite",
+                        "target": "quan_loc",
+                        "starIds": [
+                          "da_la"
+                        ]
+                      },
+                      {
+                        "op": "opposite",
+                        "target": "quan_loc",
+                        "starIds": [
+                          "hoa_tinh"
+                        ]
+                      },
+                      {
+                        "op": "opposite",
+                        "target": "quan_loc",
+                        "starIds": [
+                          "linh_tinh"
+                        ]
+                      },
+                      {
+                        "op": "opposite",
+                        "target": "quan_loc",
+                        "starIds": [
+                          "dia_khong"
+                        ]
+                      },
+                      {
+                        "op": "opposite",
+                        "target": "quan_loc",
+                        "starIds": [
+                          "dia_kiep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "unresolved",
+                    "operand": "formation"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "items": [
+                  {
+                    "op": "or",
+                    "items": [
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "dia_khong"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "dai_hao"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "tieu_hao"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "unresolved",
+                    "operand": "formation"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "convention": "EX-1",
+          "alternative": "PAIR_LEVEL (ATTACH_PAIR_LEVEL: the co-host mid-entry absence clause 無羊陀火鈴空耗全美 (J2:745) does not reach the later pair clause; Đại Hao, Tiểu Hao and bare 空 do not change the reading)",
+          "path": "$.items[3]",
+          "exclusion": {
+            "op": "or",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "kinh_duong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "da_la"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "hoa_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "linh_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "dia_khong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "dia_kiep"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "items": [
+                  {
+                    "op": "or",
+                    "items": [
+                      {
+                        "op": "opposite",
+                        "target": "quan_loc",
+                        "starIds": [
+                          "kinh_duong"
+                        ]
+                      },
+                      {
+                        "op": "opposite",
+                        "target": "quan_loc",
+                        "starIds": [
+                          "da_la"
+                        ]
+                      },
+                      {
+                        "op": "opposite",
+                        "target": "quan_loc",
+                        "starIds": [
+                          "hoa_tinh"
+                        ]
+                      },
+                      {
+                        "op": "opposite",
+                        "target": "quan_loc",
+                        "starIds": [
+                          "linh_tinh"
+                        ]
+                      },
+                      {
+                        "op": "opposite",
+                        "target": "quan_loc",
+                        "starIds": [
+                          "dia_khong"
+                        ]
+                      },
+                      {
+                        "op": "opposite",
+                        "target": "quan_loc",
+                        "starIds": [
+                          "dia_kiep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "unresolved",
+                    "operand": "formation"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "items": [
+                  {
+                    "op": "or",
+                    "items": [
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "van_xuong"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "van_khuc"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "ta_phu"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "huu_bat"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "loc_ton"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "kinh_duong"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "da_la"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "hoa_tinh"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "linh_tinh"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "unresolved",
+                    "operand": "formation"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "notComputable": [
+        "SCH.BRIGHTNESS (grade-keyed openings 紫微廟旺遇左右昌曲魁鉞… (J2:738) and 天府入廟文武皆吉 (J2:745) are favourable; neither entry has a grade-keyed adverse limb for this pair, and W2 grades Thiên Phủ 入廟 at Dần and 得地 at Thân, never 陷)",
+        "RU.UNDEFINED_SET (supporting-star and malefic entries J2:755-763 state their own readings in Quan Lộc; not netted, UNRESOLVED when present)",
+        "SCOPE-1 (DIRECTIONAL, owner D-8a: entry openings are read as not reaching a pair clause the entry names; alternative disclosed)",
+        "RU.READING_OPEN (J2:745 無羊陀火鈴空耗全美 states no adverse reading of its own; carried as UNRESOLVED arm $.items[3] under HAO-A and KONG-A, with HAO-B Đại Hao only and KONG-B Tuần/Triệt/Thiên Không disclosed)",
+        "RU.READING_OPEN (J2:738 破軍同鬧中安身 vs J2:754 紫微同宮名振揚 is a separate reciprocal divergence on the Tử Vi + Phá Quân pair at Sửu/Mùi, not applicable to Tử Vi + Thiên Phủ at Dần/Thân)"
+      ],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "or",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0]",
+          "op": "or",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": [
+            "EX-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "EX-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "EX-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[2]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "EX-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[3]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "EX-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[4]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "EX-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[5]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "EX-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1]",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": [
+            "B3-ADJ-v1-016"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0]",
+          "op": "or",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "B3-ADJ-v1-016"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0].items[0]",
+          "op": "opposite",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "B3-ADJ-v1-016"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0].items[1]",
+          "op": "opposite",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "B3-ADJ-v1-016"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0].items[2]",
+          "op": "opposite",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "B3-ADJ-v1-016"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0].items[3]",
+          "op": "opposite",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "B3-ADJ-v1-016"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0].items[4]",
+          "op": "opposite",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "B3-ADJ-v1-016"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0].items[5]",
+          "op": "opposite",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "B3-ADJ-v1-016"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[1]",
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "conventions": [],
+          "withinConventions": [
+            "B3-ADJ-v1-016"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2]",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0]",
+          "op": "or",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[2]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[3]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[4]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[5]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[6]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[7]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[8]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[1]",
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "conventions": [
+            "RU.UNDEFINED_SET"
+          ],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[3]",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": [
+            "EX-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[3].items[0]",
+          "op": "or",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "EX-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[3].items[0].items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "EX-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[3].items[0].items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "EX-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[3].items[0].items[2]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "EX-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[3].items[1]",
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "conventions": [],
+          "withinConventions": [
+            "EX-1"
+          ]
+        }
+      ],
+      "notes": "Same-ID r2 successor for the Tử Vi + Thiên Phủ pair clause in Quan Lộc (J2:738 天府同權貴名利兩全, seats Dần/Thân; not superseded by the separate Tử Vi + Phá Quân clause at Sửu/Mùi). Encodes host mid-entry limb J2:738 加羊陀火鈴平常, reciprocal co-host Thiên Phủ end tail J2:745 見空劫平常 (P2-KIAN), co-host mid-entry absence clause J2:745 無羊陀火鈴空耗全美 (P2-HAO, P2-KONG; HAO-B and KONG-B disclosed), opposite-palace malefics, and CO-1 supporting/malefic entries J2:755-763. W2 grades Thiên Phủ 入廟 at Dần and 得地 at Thân (never 陷); neither entry has a grade-keyed adverse limb. Reciprocal cell dispute on Tử Vi + Phá Quân in Quan Lộc is disclosed structurally on the cohort record.",
+      "cohostStarId": "thien_phu",
+      "witnesses": [
+        {
+          "role": "positive_dan",
+          "kind": "ENGINE_CAST",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 2,
+            "day": 1,
+            "hour": 8,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 3,
+            "stars": [
+              "tu_vi",
+              "thien_phu",
+              "thien_ma",
+              "thien_tru",
+              "phi_liem",
+              "tang_mon",
+              "co_than"
+            ],
+            "oppositeBranchId": 9,
+            "oppositeStars": [
+              "that_sat",
+              "loc_ton",
+              "bac_si",
+              "van_khuc",
+              "thien_giai",
+              "tam_thai",
+              "bach_ho",
+              "luu_ha"
+            ]
+          },
+          "expected": "APPLIES"
+        },
+        {
+          "role": "positive_than",
+          "kind": "ENGINE_CAST",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1964,
+            "month": 2,
+            "day": 25,
+            "hour": 20,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 9,
+            "stars": [
+              "tu_vi",
+              "thien_phu",
+              "quan_phu_f9",
+              "long_tri",
+              "thien_giai",
+              "thien_tai",
+              "phi_liem"
+            ],
+            "oppositeBranchId": 3,
+            "oppositeStars": [
+              "that_sat",
+              "loc_ton",
+              "bac_si",
+              "van_khuc",
+              "thien_ma",
+              "dieu_khach",
+              "thien_khoc",
+              "dau_quan"
+            ]
+          },
+          "expected": "APPLIES"
+        },
+        {
+          "role": "excluded_sisha_linh_tinh",
+          "kind": "ENGINE_CAST",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 2,
+            "day": 1,
+            "hour": 8,
+            "gender": -1
+          },
+          "facts": {
+            "branchId": 3,
+            "stars": [
+              "tu_vi",
+              "thien_phu",
+              "thien_ma",
+              "thien_tru",
+              "phi_liem",
+              "tang_mon",
+              "linh_tinh",
+              "co_than"
+            ],
+            "oppositeBranchId": 9,
+            "oppositeStars": [
+              "that_sat",
+              "loc_ton",
+              "bac_si",
+              "van_khuc",
+              "thien_giai",
+              "tam_thai",
+              "bach_ho",
+              "luu_ha"
+            ]
+          },
+          "expected": "EXCLUDED"
+        },
+        {
+          "role": "excluded_kong_kiep_dia_kiep",
+          "kind": "ENGINE_CAST",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 9,
+            "hour": 6,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 3,
+            "stars": [
+              "tu_vi",
+              "thien_phu",
+              "tuong_quan",
+              "quoc_an",
+              "thieu_am",
+              "thien_phuc",
+              "dia_kiep",
+              "co_than"
+            ],
+            "oppositeBranchId": 9,
+            "oppositeStars": [
+              "that_sat",
+              "phuc_duc",
+              "thien_viet",
+              "thien_tru",
+              "thien_duc",
+              "phuc_binh",
+              "dia_khong",
+              "thien_hinh",
+              "kiep_sat"
+            ]
+          },
+          "expected": "EXCLUDED"
+        },
+        {
+          "role": "unresolved_hao_tieu_hao",
+          "kind": "ENGINE_CAST",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1962,
+            "month": 2,
+            "day": 17,
+            "hour": 8,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 3,
+            "stars": [
+              "tu_vi",
+              "thien_phu",
+              "van_tinh",
+              "hoa_quyen",
+              "tieu_hao",
+              "thai_tue"
+            ],
+            "oppositeBranchId": 9,
+            "oppositeStars": [
+              "that_sat",
+              "van_khuc",
+              "phuong_cac",
+              "thien_ma",
+              "thien_giai",
+              "giai_than",
+              "thien_tho",
+              "dai_hao",
+              "tue_pha",
+              "thien_hu"
+            ]
+          },
+          "expected": "UNRESOLVED"
+        },
+        {
+          "role": "unresolved_opposite_da_la",
+          "kind": "ENGINE_CAST",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1961,
+            "month": 2,
+            "day": 17,
+            "hour": 8,
+            "gender": -1
+          },
+          "facts": {
+            "branchId": 3,
+            "stars": [
+              "tu_vi",
+              "thien_phu",
+              "tau_thu",
+              "thieu_duong",
+              "thien_viet",
+              "hong_loan",
+              "duong_phu",
+              "co_than",
+              "thien_khong",
+              "kiep_sat"
+            ],
+            "oppositeBranchId": 9,
+            "oppositeStars": [
+              "that_sat",
+              "long_duc",
+              "van_khuc",
+              "thien_hy",
+              "thien_giai",
+              "bat_toa",
+              "hoa_khoa",
+              "da_la",
+              "quan_phu_1ee7"
+            ]
+          },
+          "expected": "UNRESOLVED"
+        },
+        {
+          "role": "unresolved_co1_loc_ton",
+          "kind": "ENGINE_CAST",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 3,
+            "day": 25,
+            "hour": 22,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 9,
+            "stars": [
+              "tu_vi",
+              "thien_phu",
+              "loc_ton",
+              "bac_si",
+              "dia_giai",
+              "tam_thai",
+              "bach_ho",
+              "luu_ha"
+            ],
+            "oppositeBranchId": 3,
+            "oppositeStars": [
+              "that_sat",
+              "thien_ma",
+              "thien_y",
+              "thien_tru",
+              "thien_tho",
+              "phi_liem",
+              "tang_mon",
+              "co_than",
+              "thien_dieu"
+            ]
+          },
+          "expected": "UNRESOLVED"
+        },
+        {
+          "role": "negative_host_only",
+          "kind": "ENGINE_CAST",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 1,
+            "hour": 8,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 2,
+            "stars": [
+              "tu_vi",
+              "pha_quan",
+              "tau_thu",
+              "tang_mon"
+            ],
+            "oppositeBranchId": 8,
+            "oppositeStars": [
+              "thien_tuong",
+              "thien_giai",
+              "an_quang",
+              "thien_quy",
+              "hoa_cai",
+              "kinh_duong",
+              "quan_phu_1ee7",
+              "bach_ho",
+              "dia_khong",
+              "thien_khoc"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY"
+        },
+        {
+          "role": "negative_cohost_opposite",
+          "kind": "ENGINE_CAST",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 2,
+            "day": 25,
+            "hour": 2,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 6,
+            "stars": [
+              "tu_vi",
+              "that_sat",
+              "van_khuc",
+              "nguyet_duc",
+              "dai_hao",
+              "tu_phu",
+              "kiep_sat",
+              "pha_toai"
+            ],
+            "oppositeBranchId": 12,
+            "oppositeStars": [
+              "thien_phu",
+              "van_tinh",
+              "thien_quan",
+              "tieu_hao",
+              "truc_phu"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY"
+        },
+        {
+          "role": "negative_host_absent",
+          "kind": "ENGINE_CAST",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 5,
+            "hour": 22,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 7,
+            "stars": [
+              "thien_phu",
+              "vu_khuc",
+              "loc_ton",
+              "bac_si",
+              "long_duc",
+              "dia_giai",
+              "hoa_loc",
+              "luu_ha"
+            ],
+            "oppositeBranchId": 1,
+            "oppositeStars": [
+              "that_sat",
+              "thieu_duong",
+              "thien_khoi",
+              "dao_hoa",
+              "thien_y",
+              "phi_liem",
+              "dia_khong",
+              "thien_dieu",
+              "thien_khong"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY"
+        },
+        {
+          "role": "uncertain",
+          "kind": "ENGINE_CAST",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1967,
+            "month": 7,
+            "day": 20,
+            "hour": 0,
+            "gender": 1
+          },
+          "expected": "NOT_EVALUABLE"
+        }
+      ],
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-P2SETS/1#P2-HAO",
+        "MDC-P2SETS/1#P2-KIAN",
+        "MDC-P2SETS/1#P2-KONG"
+      ],
+      "exclusionSourceLines": [
+        {
+          "line": 738,
+          "lfLineSha256": "aa2a1aea9715e635a14860697fb14f68bcec1ff4db330680bce564f309a231f2"
+        },
+        {
+          "line": 745,
+          "lfLineSha256": "1d2c54e92ab7dfa18cc191f41e8c33886f30598fa7dbaba97fa9df8896735965"
+        },
+        {
+          "line": 755,
+          "lfLineSha256": "57bbff57a97ac8f0cd898dad3dc11bbc4edb599c8562e24905bfce7cd99d4569"
+        },
+        {
+          "line": 756,
+          "lfLineSha256": "39afac09b62bfafe2a75b8426f1724da52e273d8e57d176374d63bf529867fcf"
+        },
+        {
+          "line": 757,
+          "lfLineSha256": "d1b2d3d5d6be432345b94bf16ed445a13a2682541ab118157420ecfb827eee5d"
+        },
+        {
+          "line": 758,
+          "lfLineSha256": "08e3b3fbd543487d82b194505f5d33a49977f0a9de1aaedd2a54b054fbee9040"
+        },
+        {
+          "line": 759,
+          "lfLineSha256": "9c78b0d67d8e01a06b956f7dd8fa088370aaa9f2edad0d095cd7eb7f323567d6"
+        },
+        {
+          "line": 760,
+          "lfLineSha256": "56099add9d27877bf10ce4896adab31cfcfbee777a7f456332024f32f14f9075"
+        },
+        {
+          "line": 761,
+          "lfLineSha256": "0dfa7485c105b524f8845657c9269a5455c52b73f18998c79723ff249188ae24"
+        },
+        {
+          "line": 762,
+          "lfLineSha256": "e53a876f2d4cd3bcb93cce9bb5a57c7b85e2364a54254b6c6f9ca61ccc962f57"
+        },
+        {
+          "line": 763,
+          "lfLineSha256": "13e47ababfbd095c1c719fd8a44937d4694ca3b1eb2028d6c567b01186471af8"
+        }
+      ],
+      "exclusionArms": [
+        {
+          "path": "$.items[0]",
+          "lines": [
+            738,
+            745
+          ],
+          "rule": "EX-1 entry-level adverse limbs: host J2:738 加羊陀火鈴平常 and co-host J2:745 見空劫平常 (P2-KIAN bare 見 = host presence): any of the six malefics in Quan Lộc EXCLUDES."
+        },
+        {
+          "path": "$.items[1]",
+          "lines": [
+            738,
+            745
+          ],
+          "rule": "Opposite palace (B3-ADJ-v1-016): any of the six malefics only in the opposite palace is UNRESOLVED; tam hợp not evaluated (disclosed)."
+        },
+        {
+          "path": "$.items[2]",
+          "lines": [
+            755,
+            756,
+            757,
+            758,
+            759,
+            760,
+            761,
+            762,
+            763
+          ],
+          "rule": "CO-1 supporting-star and own-entry malefic arms (J2:755-763): Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh in Quan Lộc yield UNRESOLVED when no tail excludes."
+        },
+        {
+          "path": "$.items[3]",
+          "lines": [
+            745
+          ],
+          "rule": "Co-host mid-entry absence clause J2:745 無羊陀火鈴空耗全美 (P2-KONG bare 空 = 地空, P2-HAO bare 耗 = 大耗 or 小耗; HAO-B and KONG-B disclosed): UNRESOLVED when present and no tail excludes."
+        }
+      ],
+      "supersedes": {
+        "packetRef": "docs/knowledge/research/v3-p2-quan-loc-units/quan-loc-units.json",
+        "packetFileSha256": "8629036f6a2950da972de0fcb8c4b8cc9ba3cebfdc1b1617ec493f68ecd679b9",
+        "unitId": "P2:tu_vi:quan_loc:1",
+        "unitDigest": "efbb5e6fcd80f36a013d1ed0edc594f64d1857bdf7757e54aaf2976a94ed6911"
+      }
+    }
+  ],
+  "blocked": []
+}

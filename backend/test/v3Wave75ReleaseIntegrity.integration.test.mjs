@@ -119,6 +119,7 @@ function collectSeedInputs() {
         { day: 15, month: 12, year: 1989, hour: 6, gender: -1 }, // P2:vu_khuc:tat_ach:1 (OD-QBR01A-01)
         { day: 18, month: 3, year: 1961, hour: 18, gender: 1 },  // P2:cu_mon:tu_tuc:2
         { day: 15, month: 9, year: 1962, hour: 18, gender: 1 },  // P3:formation:phiem_thuy_dao_hoa:1 (FD-P3-28 POS-1)
+        { day: 1, month: 2, year: 1960, hour: 8, gender: 1 },    // P2:tu_vi:quan_loc:1 (Phase B3 r2 positive_dan)
         { day: 28, month: 12, year: 1978, hour: 16, gender: -1 }, // M3:menh:that_sat:19
     ]) {
         addInput(supSoloInput);
@@ -301,9 +302,9 @@ test('createV3Interpreter.warm() is idempotent, lazy-free, and fails closed once
 test('full 270/270 released V3 units serve on real ENGINE_CAST charts (267 served + 3 contract-held not_evaluable; 0/11 WITHHELD served)', () => {
     assert.equal(defaultV3Release.warm(), true);
     assert.equal(defaultV3Release.warm(), true);
-    assert.equal(defaultV3Release.releasedCount(), 1152);
-    assert.equal(releasedCandidates.length, 1152);
-    assert.equal(withheldCandidates.length, 11);
+    assert.equal(defaultV3Release.releasedCount(), 1153);
+    assert.equal(releasedCandidates.length, 1153);
+    assert.equal(withheldCandidates.length, 10);
 
     const withheldUnitIds = new Set(withheldCandidates.map((c) => unitIdOf(c.candidateId)));
     const expectedHeldSet = new Set(EXPECTED_HELD_UNITS);
@@ -367,7 +368,7 @@ test('full 270/270 released V3 units serve on real ENGINE_CAST charts (267 serve
         .map((c) => unitIdOf(c.candidateId))
         .filter((id) => !servedUnits.has(id))
         .sort();
-    assert.equal(servedUnits.size, 1150, `expected 1150 served units; missing ${remainingOutsideHeld().join(', ')}`);
+    assert.equal(servedUnits.size, 1151, `expected 1151 served units; missing ${remainingOutsideHeld().join(', ')}`);
     assert.deepEqual(unservedReleased, [...EXPECTED_HELD_UNITS]);
 
     // Verify both remaining released units honestly evaluate to not_evaluable on positive host charts

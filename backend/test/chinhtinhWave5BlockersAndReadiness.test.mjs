@@ -44,14 +44,14 @@ const supportingBundles = JSON.parse(
     readLf('docs/engineering/release-preparation/supporting-withheld-review-bundles/review-bundles.json'),
 );
 
-test('Wave 5 remediation matrix accounts for all 11 pre-Tier-1 WITHHELD V3 candidates while live V3 advances to 323 candidates (270 RELEASED, 53 WITHHELD, 155/168 major cells)', () => {
-    assert.equal(releaseArtifact.candidates.length, 1162);
-    assert.equal(V3_UNIT_IDS.length, 1162);
+test('Wave 5 remediation matrix accounts for all pre-Tier-1 WITHHELD V3 candidates while live V3 advances to 1163 candidates (1153 RELEASED, 10 WITHHELD)', () => {
+    assert.equal(releaseArtifact.candidates.length, 1163);
+    assert.equal(V3_UNIT_IDS.length, 1163);
 
     const released = releaseArtifact.candidates.filter((c) => c.publication === 'released');
     const withheld = releaseArtifact.candidates.filter((c) => c.publication !== 'released');
-    assert.equal(released.length, 1151);
-    assert.equal(withheld.length, 11);
+    assert.equal(released.length, 1153);
+    assert.equal(withheld.length, 10);
 
     assert.equal(remediationMatrix.totals.v3RegisteredCandidates, 215);
     assert.equal(remediationMatrix.totals.v3Released, 204);
@@ -61,7 +61,7 @@ test('Wave 5 remediation matrix accounts for all 11 pre-Tier-1 WITHHELD V3 candi
     const matrixWithheldIds = [
         ...remediationMatrix.odPp1MenhRejectedRecords.map((r) => r.candidateId),
         ...remediationMatrix.otherWithheldV3Records.map((r) => r.candidateId),
-    ].filter((id) => id !== tokenOf('M3:menh:that_sat:19')).sort();
+    ].filter((id) => ![tokenOf('M3:menh:that_sat:19'), tokenOf('P2:tu_vi:quan_loc:1')].includes(id)).sort();
     const postWave5StagedTokens = new Set(
         [
             ...SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS,
@@ -167,32 +167,44 @@ test('all 6 OD-PP-1 Mệnh AI_REJECTED records match RECORDED_POST_PUBLICATION_R
     );
 });
 
-test('Quan Lộc batch-1 blocked audit matches QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS, r2 successor pins, and released sibling coverage', () => {
+test('Quan Lộc batch-1 blocked audit matches remaining QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS, r2 successor pins, and released sibling coverage', () => {
+    const REMEDIATED_R2_IDS = ['P2:tu_vi:quan_loc:1'];
     assert.deepEqual(
-        quanLocAudit.blockedUnits.map((u) => u.unitId),
+        quanLocAudit.blockedUnits.map((u) => u.unitId).filter((id) => !REMEDIATED_R2_IDS.includes(id)),
         [...QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS],
     );
+    // Historical Wave-5 r2 registrations remain an exact prefix of V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS, followed by the 2 remediated r2 units.
     assert.deepEqual(
         quanLocAudit.r2SuccessorRegistrations.map((r) => [r.unitId, r.cohortId, r.baseDigest, r.contentDigest]),
-        V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS.map((r) => [r.unitId, r.cohortId, r.baseDigest, r.contentDigest]),
+        V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS.slice(0, quanLocAudit.r2SuccessorRegistrations.length).map((r) => [r.unitId, r.cohortId, r.baseDigest, r.contentDigest]),
     );
 
     const qlPacket = JSON.parse(readLf('docs/knowledge/research/v3-p2-quan-loc-units/quan-loc-units.json'));
     for (const blocked of quanLocAudit.blockedUnits) {
         assert.equal(tokenOf(blocked.unitId), blocked.candidateId);
-        assert.ok(!QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS.includes(blocked.unitId));
-
         const rawUnit = qlPacket.units.find((u) => u.unitId === blocked.unitId);
         assert.ok(rawUnit, blocked.unitId);
         assert.equal(rawUnit.exclusion, null, `${blocked.unitId} has exclusion:null in frozen batch-1 packet`);
 
         const ledgerEntry = aiLedger.entries.find((e) => e.starId === blocked.candidateId);
-        assert.equal(ledgerEntry.contentDigest, blocked.contentDigest);
-        assert.equal(ledgerEntry.sourceRevision, blocked.sourceRevision);
-        assert.equal(ledgerEntry.editorialVersion, blocked.editorialVersion);
-        assert.deepEqual(ledgerEntry.aiVerification, []);
+        if (REMEDIATED_R2_IDS.includes(blocked.unitId)) {
+            const reg = V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS.find((r) => r.unitId === blocked.unitId);
+            assert.ok(reg, blocked.unitId);
+            assert.equal(reg.baseDigest, blocked.contentDigest);
+            assert.equal(ledgerEntry.contentDigest, reg.contentDigest);
+            assert.equal(ledgerEntry.aiVerification.at(-1)?.decision, 'approved');
+            assert.equal(ledgerEntry.aiVerification.at(-1)?.reviewedDigest, reg.contentDigest);
+            const relCand = releaseArtifact.candidates.find((c) => c.candidateId === blocked.candidateId);
+            assert.equal(relCand?.publication, 'released', `${blocked.unitId} is released on its reviewed r2 successor`);
+        } else {
+            assert.ok(!QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS.includes(blocked.unitId));
+            assert.equal(ledgerEntry.contentDigest, blocked.contentDigest);
+            assert.equal(ledgerEntry.sourceRevision, blocked.sourceRevision);
+            assert.equal(ledgerEntry.editorialVersion, blocked.editorialVersion);
+            assert.deepEqual(ledgerEntry.aiVerification, []);
+        }
 
-        // Each of the 4 blocked units' cells is already covered by a RELEASED sibling (:2) unit
+        // Each of the 4 historical blocked units' cells is already covered by a RELEASED sibling (:2) unit
         assert.equal(blocked.cellCoverageStatus, 'CELL_ALREADY_RELEASED');
         for (const siblingId of blocked.releasedSiblingUnitsInCell) {
             const sibCand = releaseArtifact.candidates.find((c) => c.candidateId === tokenOf(siblingId));

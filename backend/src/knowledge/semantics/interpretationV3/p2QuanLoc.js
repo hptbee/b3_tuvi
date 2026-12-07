@@ -10,7 +10,7 @@ import {preparedP2Data,prepareV3P2Unit} from './p2Preparation.js';
 import {loadP2ExecutionCorpus} from './p2Corpus.js';
 import {createP2Integration,createP2IntegrationFromCorpus} from './p2Integration.js';
 import {effectiveQuanLocRelations,QUAN_LOC_RELATION_SUCCESSORS_PATH} from './quanLocRelations.js';
-import {applyQuanLocUnitSuccessors,quanLocR2Pins,quanLocTdR2Pins,quanLocAllR2Pins,QUAN_LOC_BASE_PINS_PATH} from './quanLocSuccessors.js';
+import {applyQuanLocUnitSuccessors,quanLocR2Pins,quanLocTdR2Pins,quanLocMajorR2Pins,quanLocAllR2Pins,QUAN_LOC_BASE_PINS_PATH} from './quanLocSuccessors.js';
 import {loadMigrationInputs} from './migration.js';
 import {reviewedDigest} from './reviewedPacket.js';
 const freeze=x=>{if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(freeze);Object.freeze(x);}return x;};
@@ -33,7 +33,7 @@ export function loadQuanLocSources(root){
 }
 /** The pinned r2 successor packets, each file hash-checked; also re-checks the batch-1 pin file. */
 export function loadQuanLocR2Packets(root,{all=false}={}){
-    const r2Pins=all?[quanLocR2Pins(),quanLocTdR2Pins()]:[quanLocR2Pins()];
+    const r2Pins=all?[quanLocR2Pins(),quanLocTdR2Pins(),quanLocMajorR2Pins()]:[quanLocR2Pins()];
     const read=p=>{const bytes=readFileSync(resolve(root,p));if(bytes.length>8<<20)fail('QUAN_LOC_SOURCE_LIMIT');return bytes.toString('utf8').replaceAll('\r\n','\n');};
     const packets=[];
     for(const r2 of r2Pins){

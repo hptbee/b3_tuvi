@@ -27,6 +27,9 @@ import {PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,PREPA
 // The withheld base of P2:pha_toai:menh:1 is superseded by its r2 encoding; only the Lưu Hà units execute from the base descriptor.
 const SUPPORTING_LUU_PHA_SUCCESSOR_UNIT_IDS=Object.freeze(['P2:pha_toai:menh:1']);
 const SUPPORTING_LUU_PHA_BASE_EXECUTED_UNIT_IDS=Object.freeze(SUPPORTING_LUU_PHA_UNIT_IDS.filter(id=>!SUPPORTING_LUU_PHA_SUCCESSOR_UNIT_IDS.includes(id)));
+// Quan Lộc r2 major-star successor that declares P2-reachable decision keys (MDC-P2SETS/1).
+const QUAN_LOC_DECISION_UNIT_IDS=Object.freeze(['P2:tu_vi:quan_loc:1']);
+const QUAN_LOC_DECISION_UNIT_SET=new Set(QUAN_LOC_DECISION_UNIT_IDS);
 const REF001_EXECUTED_IDS=Object.freeze([...REF001_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS]);
 const OWNER_MODES=new Set(['OWNER_ADOPTION',COMBINED_AUTHORITY_MODE]);
 const P3_FORMATION_UNIT_SET=new Set(P3_FORMATION_UNIT_IDS);
@@ -253,13 +256,14 @@ export function createPublishedP2Executor(root,{capability=null}={}){
    const actual=evaluateV3Batch(ref001,prepared.handle);if(!actual.valid)return null;
    return actual.results.find(r=>r.unitId===unitId)??null;
   }
-  // Wave (M3 Menh), palace-family, Wave 7.1 SUPCTX, Wave 26 Tier-1, Scope-004 explicit, and Level-C derived supporting units may be evaluated under the owner/delegated capability; every other family never is.
+  // Wave (M3 Menh), palace-family, Wave 7.1 SUPCTX, Wave 26 Tier-1, Scope-004 explicit, Level-C derived supporting, and Quan Lộc r2 decision-keyed units may be evaluated under the owner/delegated capability; every other family never is.
   const supCtxW7=SUP_CTX_DECISION_SET.has(unitId);
-  if(underDecision&&(!capability||!(WAVE_UNIT_SET.has(unitId)||PALACE_FAMILY_UNIT_SET.has(unitId)||supCtxW7)))return null;
+  const quanLocDecision=QUAN_LOC_DECISION_UNIT_SET.has(unitId);
+  if(underDecision&&(!capability||!(WAVE_UNIT_SET.has(unitId)||PALACE_FAMILY_UNIT_SET.has(unitId)||supCtxW7||quanLocDecision)))return null;
   if(WAVE_UNIT_SET.has(unitId))return runCrossWave(wave,prepared.handle,unitId,underDecision?{calendarCertainty,capability}:{calendarCertainty});
   if(PALACE_FAMILY_UNIT_SET.has(unitId))return runCrossWave(palaces,prepared.handle,unitId,underDecision?{calendarCertainty,capability}:{calendarCertainty});
   const entry=familyByUnitId.get(unitId);
-  if(entry)return runCrossWave(ensureFamily(entry),prepared.handle,unitId,underDecision&&supCtxW7?{calendarCertainty,capability}:{calendarCertainty});
+  if(entry)return runCrossWave(ensureFamily(entry),prepared.handle,unitId,underDecision&&(supCtxW7||quanLocDecision)?{calendarCertainty,capability}:{calendarCertainty});
   return null;
  }
  execute.prepare=(chart,calculationIdentity)=>prepareChart(chart,calculationIdentity);

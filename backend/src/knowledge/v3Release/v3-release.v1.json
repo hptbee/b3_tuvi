@@ -4,11 +4,11 @@
   "policy": "b3-release-policy/3",
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
-    "packetSha256": "6bd920954d63a4ab5566478c16dfa24679d53db6aa61ae78bbbd33245f8b96cc",
-    "aiLedgerSha256": "9d6e4cc7d7e7493f91e8a7f75891895eaeaa9a5efdbe4e1c54e5748317add747",
+    "packetSha256": "df74a61bde53416d1dbc8c9c242bddc8508129545799665f33dd60cd2debcb24",
+    "aiLedgerSha256": "908df8c90804db6591b9156460ef57c59020bc7ba0bfd7d1ab088aa5baf1c9f2",
     "aiReviewersSha256": "8ee8fb173ad286d1a2bd6dc03356ba633a8f96c46904c63b258b7d8a3444471a",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "7a7b68cccc311089d1e4121dd6acfd1789b9011a98eb18298c10bffaced93d37"
+    "reportsSha256": "6fba91603f52661db97f6cb68c3c8a563adf10458a042967694361f0f99ac0c8"
   },
   "candidates": [
     {
@@ -1183,7 +1183,30 @@
     },
     {
       "candidateId": "v3u-UDI6dHVfdmk6cXVhbl9sb2M6MQ",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "d8d2e6e1dac3d40ad12296c87cdc089b4d225b54e3015b97c82da126a641b363",
+      "publicContent": {
+        "starId": "tu_vi",
+        "palace": "quan_loc",
+        "cohostStarIds": [
+          "thien_phu"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Quan Lộc, mục sao Tử Vi ghi câu “Thiên Phủ đồng, quyền quý danh lợi lưỡng toàn”. Theo nghĩa chữ của câu cổ văn này, khi Tử Vi đồng cung với Thiên Phủ tại cung Quan Lộc thì sách luận chủ về công danh có quyền vị, sang quý, cả danh tiếng lẫn lợi lộc đều trọn vẹn."
+        ],
+        "conditionVi": "Tử Vi và Thiên Phủ phải đồng cung tại cung Quan Lộc (hai sao này chỉ đồng cung ở địa chi Dần hoặc Thân). Đây là điều kiện duy nhất được mã hóa ở vế áp dụng. Việc không gộp điều kiện độ sáng ở câu mở đầu của mục Tử Vi và mục Thiên Phủ vào vế cặp sao này là quy ước của dự án; theo một cách đọc khác, điều kiện độ sáng ở câu mở đầu mỗi mục vẫn có thể chi phối các vế cặp sao đứng sau trong cùng mục.",
+        "exclusionVi": "Các sao dưới đây được xét ngay tại cung Quan Lộc trừ khi có ghi chú riêng. Một là vế sát tinh của hai mục: giữa mục Tử Vi ghi “gia Dương Đà Hỏa Linh bình thường”, còn cuối mục Thiên Phủ ghi “kiến Không Kiếp bình thường” (chữ “kiến” được đọc là sao ở ngay cung Quan Lộc theo quy ước dự án đã thông qua). Khi Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ở ngay cung Quan Lộc, lời luận “bình thường” chi phối và lời luận trên bị loại trừ; theo cách hiểu hẹp hơn, hai vế ấy chỉ gắn với vế đứng ngay trước chúng trong từng mục. Hai là vế vô sát ở giữa mục Thiên Phủ ghi “vô Dương Đà Hỏa Linh Không Hao toàn mỹ”: theo quy ước dự án đã thông qua, chữ “Không” được đọc là Địa Không (trong khi một cách đọc cổ truyền khác hiểu rộng hơn gồm cả Tuần Không, Triệt Lộ hoặc Thiên Không) và chữ “Hao” được đọc là Đại Hao hoặc Tiểu Hao (trong khi một cách đọc khác chỉ tính riêng sao Đại Hao). Vì vế này không nêu lời luận bất lợi riêng và sách không nói rõ có ràng buộc vế cặp sao đứng sau hay không, khi Địa Không, Đại Hao hoặc Tiểu Hao ở cung Quan Lộc mà chưa bị vế sát tinh loại trừ, lời luận giữ trạng thái chưa phân giải thay vì ép áp dụng; hai sao Hao ở cung đối diện hoặc tam hợp không được xét. Ba là sao chỉ ở cung đối diện: khi một trong sáu sát tinh trên chỉ ở cung đối diện mà không ở cung Quan Lộc, lời luận giữ trạng thái chưa phân giải theo quy ước thận trọng của dự án; theo cách hiểu khác chỉ xét sao ở ngay chính cung Quan Lộc mà không tính đối cung, sát tinh chỉ nằm ở cung đối diện sẽ không làm gián đoạn lời luận này. Hai cung tam hợp không được xét trong quy tắc hiện tại và được công bố rõ vì cách hiểu tính tam phương tứ chính sẽ đưa lời luận “bình thường” vào xét. Bốn là nhóm phụ tinh và sát tinh có mục riêng trong cùng phần Quan Lộc (Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh): khi xuất hiện ngay tại cung Quan Lộc mà chưa bị vế sát tinh loại trừ, lời luận giữ trạng thái chưa phân giải để tránh tự ý chọn mục nào ưu tiên; cách hiểu khác trình bày song song các lời luận mà không cộng trừ.",
+        "cautionVi": "Đây là lời luận cát lợi theo sách cổ về khuynh hướng danh vị và lợi lộc khi Tử Vi đồng cung Thiên Phủ tại Quan Lộc, không phải kết luận chắc chắn hay sự bảo đảm cho sự nghiệp thực tế của từng cá nhân. Lời luận này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi hoặc trung tính, trên cùng lá số.",
+        "sourceExplanationVi": "Câu gốc ghép từ các chữ Thiên Phủ đồng (cùng đồng cung với Thiên Phủ), quyền quý (có quyền thế và sang quý), danh lợi lưỡng toàn (cả danh tiếng lẫn lợi ích đều vẹn toàn). Trong cùng phần Quan Lộc, cả mục Tử Vi lẫn mục Thiên Phủ đều có câu mở đầu riêng gắn với điều kiện độ sáng miếu vượng; các câu mở đầu đó tách biệt và không được gộp kết quả vào lời luận cặp sao này. Theo bảng độ sáng nguồn quyển 2, Thiên Phủ ở Dần nhập miếu và ở Thân đắc địa, không rơi vào đất hãm ở cả hai vị trí đồng cung; cả hai mục Tử Vi và Thiên Phủ đều không có vế bất lợi theo độ sáng cho cặp sao này. Mục Tử Vi còn có vế riêng cho Tử Vi đồng cung Phá Quân tại Sửu hoặc Mùi (có sai khác đối ứng giữa mục Tử Vi và mục Phá Quân); sự khác biệt đó thuộc cặp Tử Vi với Phá Quân và không thay thế hay làm đổi nghĩa lời luận của cặp Tử Vi với Thiên Phủ ở Dần hoặc Thân.",
+        "relationNoticeVi": "Lời luận này thuộc mục sao Tử Vi trong phần Quan Lộc. Trên cùng lá số có Tử Vi và Thiên Phủ đồng cung tại Quan Lộc, mục sao Thiên Phủ cũng có câu đối ứng “Tử Vi đồng, văn võ thanh danh” cùng chiều cát lợi; hai lời luận từ hai mục là độc lập, được trình bày song song và không gộp hay cộng trừ. Ngoài ra, trong cùng mục Tử Vi tại Quan Lộc còn có ghi nhận sai khác đối ứng ở cặp Tử Vi đồng cung Phá Quân (giữa “náo trung an thân” ở mục Tử Vi và “danh chấn dương” ở mục Phá Quân); cặp đó chỉ xảy ra tại Sửu hoặc Mùi, tách biệt hoàn toàn với cặp Tử Vi đồng cung Thiên Phủ tại Dần hoặc Thân.",
+        "attributionVi": "Trích từ Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Quan Lộc, mục sao Tử Vi, đối chiếu cùng mục sao Thiên Phủ, mục sao Phá Quân và các mục phụ tinh trong cùng phần Quan Lộc.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-UDI6dHVfdmk6dGFpX2JhY2g6Mg",

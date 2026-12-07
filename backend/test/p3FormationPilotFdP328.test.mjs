@@ -492,7 +492,7 @@ test('canonical v3Release P3:formation:phiem_thuy_dao_hoa:1 is legitimately RELE
   assert.equal(realArt?.publicContent?.formationName, 'Phiếm Thủy Đào Hoa');
 
   const runtime = createV3ReleaseRuntime(realInputs, JSON.stringify(realRelease.artifact), { root: ROOT });
-  assert.equal(runtime.releasedCount(), 1152);
+  assert.equal(runtime.releasedCount(), 1153);
   assert.equal(runtime.warm(), true);
 
   const NOW = Date.parse('2026-12-07T00:00:00Z');

@@ -31,16 +31,18 @@ test('validator accepts the authored cohort: one successor candidate, Phá Quân
     assert.deepEqual(BLOCKED_UNIT_IDS,['P2:pha_quan:quan_loc:3']);
     assert.deepEqual(V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS.map(r=>[r.unitId,r.baseDigest]),[
         [ID,V3_QUAN_LOC_BATCH1_REGISTRATION.contentDigests[ID]],
-        ['P2:thai_duong:quan_loc:1',V3_QUAN_LOC_BATCH1_REGISTRATION.contentDigests['P2:thai_duong:quan_loc:1']]
+        ['P2:thai_duong:quan_loc:1',V3_QUAN_LOC_BATCH1_REGISTRATION.contentDigests['P2:thai_duong:quan_loc:1']],
+        ['P2:tu_vi:quan_loc:1',V3_QUAN_LOC_BATCH1_REGISTRATION.contentDigests['P2:tu_vi:quan_loc:1']]
     ]);
 });
 
 test('the successor record replaces the batch-1 record in place under the same id and token; every other record is unchanged', () => {
-    const base=deriveQuanLocBatch1BaseRecords(read),current=deriveQuanLocBatch1Records(read),[successor]=preparePalaceCohort(ROOT,QUAN_LOC_BATCH2_COHORT).records,[tdSuccessor]=preparePalaceCohort(ROOT,'quan-loc-thai-duong-r2-cohort').records;
+    const base=deriveQuanLocBatch1BaseRecords(read),current=deriveQuanLocBatch1Records(read),[successor]=preparePalaceCohort(ROOT,QUAN_LOC_BATCH2_COHORT).records,[tdSuccessor]=preparePalaceCohort(ROOT,'quan-loc-thai-duong-r2-cohort').records,[tvSuccessor]=preparePalaceCohort(ROOT,'quan-loc-tu-vi-r2-cohort').records;
+    const byId=new Map([[ID,successor],['P2:thai_duong:quan_loc:1',tdSuccessor],['P2:tu_vi:quan_loc:1',tvSuccessor]]);
     assert.deepEqual(current.map(r=>r.definition.unitId),QUAN_LOC_BATCH1_UNIT_IDS);
     for(let i=0;i<base.length;i++){
-        if(base[i].definition.unitId===ID){assert.equal(current[i].contentDigest,successor.contentDigest);assert.notEqual(current[i].contentDigest,base[i].contentDigest);}
-        else if(base[i].definition.unitId==='P2:thai_duong:quan_loc:1'){assert.equal(current[i].contentDigest,tdSuccessor.contentDigest);assert.notEqual(current[i].contentDigest,base[i].contentDigest);}
+        const expectedSucc=byId.get(base[i].definition.unitId);
+        if(expectedSucc){assert.equal(current[i].contentDigest,expectedSucc.contentDigest);assert.notEqual(current[i].contentDigest,base[i].contentDigest);}
         else assert.deepEqual(current[i],base[i],base[i].definition.unitId);
     }
     assert.equal(successor.contentDigest,V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS[0].contentDigest);
