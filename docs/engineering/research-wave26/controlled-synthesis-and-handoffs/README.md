@@ -5,7 +5,7 @@
 > **Isolation Guarantee:** Zero edits to `backend/src/**`, `frontend/src/**`, `backend/test/**` (exact `696` files preserved), `backend/scripts/**`, `docs/knowledge/releases/**`, `docs/planning/adoption/v2/**`, `docs/planning/CURRENT_STATUS.md`, `docs/planning/MASTER_ROADMAP.md`, `docs/engineering/TEST_FIXTURES.md`, `backend/private/unifiedEvidenceV2/**`, `deploy/**`, `.dockerignore`, or existing Wave 12/24/25 JSON artifacts.
 
 - **Canonical Verification Artifact:** [`wave26-controlled-synthesis-and-golden.v1.json`](./wave26-controlled-synthesis-and-golden.v1.json)
-- **Pinned `artifactSha256`:** `dd709fb1e880ba397ea05964cfa6f3e40809bc37b3901a2c7af22cceaa0ecd08`
+- **Pinned `artifactSha256`:** `8283eda53415506a30af6bbd11c1184b30f37c7c3f430dd8f5dae70b84bf4979`
 - **Deterministic Builder & Verifier:** [`build-and-verify.mjs`](./build-and-verify.mjs)
 - **Carbon High `D4-ENTAILMENT/v1` Proposal:** [`CARBON_HIGH_D4_ENTAILMENT_PROPOSAL.md`](./CARBON_HIGH_D4_ENTAILMENT_PROPOSAL.md)
 - **Master `Anti 3 -> Anti 1` Handoff (PRs `#1057`–`#1060` + PR 5):** [`ANTI1_PHASE2_MASTER_HANDOFF.md`](./ANTI1_PHASE2_MASTER_HANDOFF.md)
@@ -19,7 +19,7 @@
 | :--- | :--- | :--- |
 | **Phase G Module** | 10-Level Multi-Level Controlled Synthesis (`L1_INDIVIDUAL_STAR`..`L10_WHOLE_CHART_SYNTHESIS`), Six Paired-Palace Axes + Axis 7 (`5` implemented, `8` upgraded `PARTIAL` `d4Synthesis.js`-compatible claims with 6-field `ATTRIBUTION_FIELDS` & `#1001` resolutions, `5` `BLOCKED_BY_GATE` abstentions), and deterministic D4-R3 missing-premise narrowing (`propagateSynthesisConflictsAndAbstentions`) | [`multiLevelSynthesisV26.js`](../../../../backend/private/integrationHub/multiLevelSynthesisV26.js) |
 | **Phase H Module** | Phase 2 Golden-Chart & Adversarial Verification Suite (`11` dimensions `H01..H11`, extending untouched `106`-entry `goldenChartCorpus.js` on real `ENGINE_CAST` charts, `biographicalPredictionClaimsUsed: false`, `expertVerified: false`) | [`goldenChartCorpusPhase2.js`](../../../../backend/private/integrationHub/goldenChartCorpusPhase2.js) |
-| **Opt-In Hub Barrel** | Strictly additive Phase 2 PRs 1–5 barrel & default-off opt-in wrappers (`evaluateWholeChartPipelineWithPhase2`, `buildM6EvidenceBridgeWithPhase2`, `includePhase2Synthesis: false`, `verifyM6EnvelopeIsolation().isolated === true`), keeping Wave 25-pinned `index.js` (`1720L`), `m6EvidenceBridge.js` (`3305L`), and `wholeChartPipeline.js` (`3664L`) byte-identical (Zero-Cascade!) | [`phase2Index.js`](../../../../backend/private/integrationHub/phase2Index.js) |
+| **Opt-In Hub Barrel** | Phase 2 PRs 1–5 barrel & default-off opt-in wrappers (`evaluateWholeChartPipelineWithPhase2`, `buildM6EvidenceBridgeWithPhase2`, `includePhase2Synthesis: false`, `verifyM6EnvelopeIsolation().isolated === true`), consolidated into [`index.js`](../../../../backend/private/integrationHub/index.js) with [`phase2Index.js`](../../../../backend/private/integrationHub/phase2Index.js) retained as a backwards-compatible re-export shim | [`index.js`](../../../../backend/private/integrationHub/index.js) · [`phase2Index.js`](../../../../backend/private/integrationHub/phase2Index.js) |
 | **Phase I Packages** | Narrow `D4-ENTAILMENT/v1` proposal + Master 5-Point `Anti 3 -> Anti 1` & `Anti 3 -> Anti 2` Handoffs consolidating PRs `#1057`–`#1060` + PR 5 | [`CARBON_HIGH_D4_ENTAILMENT_PROPOSAL.md`](./CARBON_HIGH_D4_ENTAILMENT_PROPOSAL.md) · [`ANTI1_PHASE2_MASTER_HANDOFF.md`](./ANTI1_PHASE2_MASTER_HANDOFF.md) · [`ANTI2_PHASE2_SUPPORTING_REQUESTS.md`](./ANTI2_PHASE2_SUPPORTING_REQUESTS.md) |
 
 ---

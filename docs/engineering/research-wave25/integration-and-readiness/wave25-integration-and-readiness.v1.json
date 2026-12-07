@@ -71,19 +71,19 @@
         "nonGatingObservationalBenchmark": true,
         "defaultOffSummary": {
           "chartCount": 7,
-          "totalMs": 2375.762,
-          "avgMsPerChart": 339.395,
-          "minMs": 311.182,
-          "maxMs": 427.177
+          "totalMs": 1298.629,
+          "avgMsPerChart": 185.518,
+          "minMs": 183.074,
+          "maxMs": 188.01
         },
         "allOptInSummary": {
           "chartCount": 7,
-          "totalMs": 6986.409,
-          "avgMsPerChart": 998.058,
-          "minMs": 843.168,
-          "maxMs": 1434.151
+          "totalMs": 3825.406,
+          "avgMsPerChart": 546.487,
+          "minMs": 491.455,
+          "maxMs": 799.484
         },
-        "heapDeltaBytesObserved": 388744104,
+        "heapDeltaBytesObserved": 366766904,
         "environment": {
           "nodeVersion": "v22.23.2",
           "platform": "win32",
@@ -101,49 +101,49 @@
             "caseId": "W12-C01-SAME-PALACE-COUNTERVAILING",
             "chartDigest": "c202061cff0160c0bec10988a384bf4890b803f1ce4dd28d51aa84d6d496c71a",
             "defaultOffResultDigest": "c61758132b72d3a2e240fbecbe0d5c6badde4ba75e76b527321d3891334963b8",
-            "allOptInResultDigest": "e3bc20574fa7b4912dfc56252d6ed98eb04a5805d8cfb6ef77c0ba1f0078ede6",
+            "allOptInResultDigest": "7a4194727ef9358ed79fd314f17a7e17622558a0c912e39ddefbaaea3e351ffd",
             "layer1DigestInvariant": true
           },
           {
             "caseId": "W12-C02-CROSS-PALACE-COUNTERVAILING-VCD",
             "chartDigest": "55ab2b4ca15f764aea6dabe81567013751aec6e273f7cd98bf98e11248d42c6c",
             "defaultOffResultDigest": "19a4ae623c3669b8164aedb6442b1165ec7986efb3ff586b63e4239c0ae770b5",
-            "allOptInResultDigest": "756104b7f51ce675a36c4786da5b1c661d7e23673294b3f8300c663f0827bf59",
+            "allOptInResultDigest": "dd25f6994739fcb02094f07be184e19c591a1fbe76ea6d921f13f7a4c28dc70a",
             "layer1DigestInvariant": true
           },
           {
             "caseId": "W12-C03-MENH-THAN-COLOCATED",
             "chartDigest": "899e98964306d0a96455ef93377e62eee18dfacec45444e69c39cd61e322484a",
             "defaultOffResultDigest": "6ee27bdfa1079239fccc115cb85c689cc2d899fdb8771b725175ceb3b1386280",
-            "allOptInResultDigest": "88539ad59b6302117d65bde9c5c89c5eeff075444851ca10900064f59701b0f2",
+            "allOptInResultDigest": "508bfe9a20ab549325ff311c3fb39f2ff4b9324d8d3c879faab4f51395f2f852",
             "layer1DigestInvariant": true
           },
           {
             "caseId": "W12-C04-FULL-PHUC-TAI-QUAN-TRIAD",
             "chartDigest": "cef03144a0ab95748713069d074cca3831c70e0ae2712969d7d0257c1936eb1a",
             "defaultOffResultDigest": "1634522f4498d22c5624b15ab276ac83d76b6d97e9b6430bfed676404c686b80",
-            "allOptInResultDigest": "306e83657db8c5d7364f4a66fda4ba10db56ecc5a7532d8a58a1f5d277751023",
+            "allOptInResultDigest": "7b35a90d1d983a603232764690084ae4ba08c458e732e0392edf5cbee80d0cba",
             "layer1DigestInvariant": true
           },
           {
             "caseId": "W12-C05-1984-UTC-SENSITIVE-WINDOW",
             "chartDigest": "f8ceee1b750b8e46914fb8a8dc694f58f8f8753e9cdc9e3ca719b37d97f67931",
             "defaultOffResultDigest": "4e73ff29a279e828854a96bb703120d0da81c04fe7ad71298eff2ce4cbfa75ed",
-            "allOptInResultDigest": "4730e71a9d60d788d7e5a96ad4eca0e10ffcecdd31d4597bf5e9e9ce6b5ac373",
+            "allOptInResultDigest": "e0088204a64f8e20629ba49b84400169ccabfe33f7fce3a7572f6ebdf297fa10",
             "layer1DigestInvariant": true
           },
           {
             "caseId": "W12-C06-1990-LEAP-DAYS-1-TO-14",
             "chartDigest": "705f1bd36e7bbc12477b6143d05fc5c40b5bbdf32e3d012a8e69d18f14c46dca",
             "defaultOffResultDigest": "6e300e54b53fe556c1cc3f33c5599a119329d9f981bc9c18b143bb9ebb1e90e7",
-            "allOptInResultDigest": "2e66f9fc6e93ea4d52482ee0c9196803b27559c0f46d62d7db1fbab39c743052",
+            "allOptInResultDigest": "93101e2cbcf7bbbdf39b6fedec4eaa09bdbfcf5d200280d1628e497d1002abff",
             "layer1DigestInvariant": true
           },
           {
             "caseId": "W12-C07-PRE-TET-BOUNDARY-VIEW",
             "chartDigest": "a514725accff5e955c86da8b965b820105063630dd12ba7981669415809816a1",
             "defaultOffResultDigest": "22430eb18ad1d2104ba134683410e29243770a827ce4e326da174608d423dbfb",
-            "allOptInResultDigest": "435c70b3eaba1677124c9c1a2e5ead52ea00b6efc0bc2819cbe24d4cd42c5e6d",
+            "allOptInResultDigest": "1cbafdec2eb018711bde8107e3c5f2a77af832e5e737e0c1dc52e174439130c0",
             "layer1DigestInvariant": true
           }
         ]
@@ -154,8 +154,8 @@
       "driftAnalysis": {
         "semanticDigestsUnchangedAcrossCohort": true,
         "m6m7ProvenanceReportDriftedAfterAnti1SrcEdits": false,
-        "committedWave12ReportDigest": "9806428e4e458071cac75a93baafffa29b3b2196f4da8be2382a8f2b345ed771",
-        "recomputedWave12ReportDigest": "9806428e4e458071cac75a93baafffa29b3b2196f4da8be2382a8f2b345ed771",
+        "committedWave12ReportDigest": "b5980428a201580e5e6e8da9d47d8d17a30488e79a06bbf5f71503173b1eb375",
+        "recomputedWave12ReportDigest": "b5980428a201580e5e6e8da9d47d8d17a30488e79a06bbf5f71503173b1eb375",
         "committedWave12SoftwareLfSha256": null,
         "recomputedWave12SoftwareLfSha256": null,
         "reason": "fingerprint.js hashes backend/src/** plus 4 manifest/script extras (never frontend/src/**), while m6m7-private-consistency/build-and-verify.mjs leaves software.lfSha256 null because it does not invoke fingerprint.js directly; Anti 1 PR #1018 already refreshed m6m7-consistency-report.v1.json to 4a422de8... (0 drift on main), whereas backend/test/anti3Wave24IntegrationAndQa.test.mjs:171 still pins the pre-#1018 #986 digest b6fc7454...",
@@ -233,54 +233,46 @@
         {
           "file": "backend/private/integrationHub/index.js",
           "passed": true,
-          "lineCount": 1720,
           "under4500Lines": true
         },
         {
           "file": "backend/private/integrationHub/m6EvidenceBridge.js",
           "passed": true,
-          "lineCount": 3305,
           "under4500Lines": true
         },
         {
           "file": "backend/private/integrationHub/wholeChartPipeline.js",
           "passed": true,
-          "lineCount": 3664,
           "under4500Lines": true
         },
         {
           "file": "backend/test/anti3Wave25IntegrationCacheAndReadiness.test.mjs",
           "passed": true,
-          "lineCount": 349,
           "under4500Lines": true
         },
         {
           "file": "docs/engineering/research-wave25/integration-and-readiness/README.md",
           "passed": true,
-          "lineCount": 56,
           "under4500Lines": true
         },
         {
           "file": "docs/engineering/research-wave25/integration-and-readiness/ANTI1_TEST_REGISTRATION_HANDOFF.md",
           "passed": true,
-          "lineCount": 63,
           "under4500Lines": true
         },
         {
           "file": "docs/engineering/research-wave25/integration-and-readiness/ADVANCED_ENGINE_READINESS_MATRIX.md",
           "passed": true,
-          "lineCount": 27,
           "under4500Lines": true
         },
         {
           "file": "docs/engineering/research-wave25/integration-and-readiness/build-and-verify.mjs",
           "passed": true,
-          "lineCount": 839,
           "under4500Lines": true
         }
       ],
       "passed": true
     }
   },
-  "artifactSha256": "085889bbdbc871e7aa16fc1f4e36605a66e4430ebf3d22ae089a7be8ae5e4ea6"
+  "artifactSha256": "f7f27a605b1f6f563b345edb1b2ec9a082928168e0c323cebc67646950f4211d"
 }

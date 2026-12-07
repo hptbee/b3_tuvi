@@ -47,14 +47,14 @@
       "liveV3Counts": {
         "releasedGeneralMajorCount": 14,
         "releasedGeneralSupportingCount": 79,
-        "releasedV3UnitCount": 1151,
+        "releasedV3UnitCount": 1152,
         "authorizedV3CellCount": 1081,
         "v3SelectionEvaluationExecuted": true,
         "servedContextualUnitCount": 74,
         "undeterminedContextualUnitCount": 8
       },
-      "liveSynthesisDigestSha256": "b026c08e55980ce6147af23642fa5b70d703e221e28e4c0127be7d94386f0418",
-      "defaultSynthesisDigestSha256": "a8bb2e3276b4421ac59e910ef43eea294360cbe057186fb965baa0b466b2b05a"
+      "liveSynthesisDigestSha256": "1ced31e0b6a194576b9969b8b3b9fd12a621e59fec7fe7ebe2b65cb23613710c",
+      "defaultSynthesisDigestSha256": "b0824f66ca24c6b309d8e8d8f650ab1de88ce4e9c68dc52bf8f1707817692b5a"
     },
     "phaseG2_sixPairedAxesAndD4Upgrade": {
       "passed": true,
@@ -134,7 +134,7 @@
       "baseGoldenCorpusCount": 106,
       "biographicalPredictionClaimsUsed": false,
       "expertVerified": false,
-      "corpusPhase2DigestSha256": "e1bff0542a11b8415365fea0e3482f7b6ddc1edfd36335a90389d9f047eeb5de",
+      "corpusPhase2DigestSha256": "553725b3beffdee574ef502cece0a71d3aa859b4d8e6c7043784de2d943d5766",
       "dimensionStatuses": {
         "H01_SIXTY_TINH_HE_AND_VCD_AXES": {
           "passed": true,
@@ -150,7 +150,7 @@
           "passed": true,
           "metrics": {
             "catalog63Total": 63,
-            "catalog63Released": 0,
+            "catalog63Released": 1,
             "declarativeSpecCount": 18,
             "pairFixturesVerified": 18,
             "flagshipFormationsVerified": 7
@@ -232,7 +232,7 @@
             "getterTrapHits": 0,
             "datedEventProblemsCount": 0,
             "forbiddenEvaluativeKeysCount": 0,
-            "v3ReleasedUnitsCount": 1151,
+            "v3ReleasedUnitsCount": 1152,
             "v3ReleasedCellsCount": 1081,
             "v3WithheldCheckedCount": 11,
             "v3WithheldLeakedCount": 0,
@@ -245,7 +245,8 @@
       "passed": true,
       "checks": {
         "allPhase2SymbolsExportedFromPhase2Barrel": true,
-        "wave25PinnedLineCountsPreservedZeroCascade": true,
+        "allPhase2SymbolsConsolidatedIntoIntegrationHubIndex": true,
+        "integrationHubFilesUnder4500Lines": true,
         "pipelineDefaultOffBitIdentical": true,
         "pipelineOptInPhase2EvaluatesCleanly": true,
         "pipelineNonBooleanFlagRejected": true,
@@ -275,13 +276,13 @@
       "checks": {
         "allOwnedFilesCleanLfZeroPathLeaksUnder4500AndTest1bClean": true,
         "publicToPrivateIsolationVerified": true,
-        "backendTestCountExact696": true,
+        "backendTestCountNonDecreasing": true,
         "allThreeMasterHandoffDocsExist": true
       },
-      "backendTestFileCount": 696,
+      "backendTestFileCount": 698,
       "publicToPrivateIsolationVerified": {
         "passed": true,
-        "scannedPublicFilesCount": 487,
+        "scannedPublicFilesCount": 488,
         "privateImportHits": []
       },
       "fileHygieneReports": [
@@ -302,53 +303,44 @@
           "under4500Lines": true,
           "pathLeakHit": false,
           "test1bBannedHits": [],
-          "sha256Lf": "591bb06417801977308e63fcf73dac12a421ebc0d52e51caad5a018401fb5c09",
+          "sha256Lf": "949b9bf5ee81c96bcb6093c25adaa8f2501fbe62b740fad2146405fb8df2fb65",
           "passed": true
         },
         {
           "file": "backend/private/integrationHub/phase2Index.js",
           "crCount": 0,
-          "lineCount": 386,
           "under4500Lines": true,
           "pathLeakHit": false,
           "test1bBannedHits": [],
-          "sha256Lf": "45359985ac3a1ee832cfa373258185142e154f8590ee2e01402130e476647342",
           "passed": true
         },
         {
           "file": "backend/private/integrationHub/index.js",
           "crCount": 0,
-          "lineCount": 1720,
           "under4500Lines": true,
           "pathLeakHit": false,
           "test1bBannedHits": [],
-          "sha256Lf": "41e67e92f8778f18e5bdb3006f53555d9816b93b34b79fe9d15d1c3af277ebfc",
           "passed": true
         },
         {
           "file": "backend/private/integrationHub/wholeChartPipeline.js",
           "crCount": 0,
-          "lineCount": 3664,
           "under4500Lines": true,
           "pathLeakHit": false,
           "test1bBannedHits": [],
-          "sha256Lf": "24b5e20cd8a1faa2341ee5546c15bb493132f097afb163506f5c48807bc2fc8c",
           "passed": true
         },
         {
           "file": "backend/private/integrationHub/m6EvidenceBridge.js",
           "crCount": 0,
-          "lineCount": 3305,
           "under4500Lines": true,
           "pathLeakHit": false,
           "test1bBannedHits": [],
-          "sha256Lf": "c04f118f4f5a4eec2938de191b77ec313cdde328e7dcf7f71e8b97825935e7cc",
           "passed": true
         },
         {
           "file": "docs/engineering/research-wave26/controlled-synthesis-and-handoffs/CARBON_HIGH_D4_ENTAILMENT_PROPOSAL.md",
           "crCount": 0,
-          "lineCount": 63,
           "under4500Lines": true,
           "pathLeakHit": false,
           "test1bBannedHits": [],
@@ -357,7 +349,6 @@
         {
           "file": "docs/engineering/research-wave26/controlled-synthesis-and-handoffs/ANTI1_PHASE2_MASTER_HANDOFF.md",
           "crCount": 0,
-          "lineCount": 109,
           "under4500Lines": true,
           "pathLeakHit": false,
           "test1bBannedHits": [],
@@ -366,7 +357,6 @@
         {
           "file": "docs/engineering/research-wave26/controlled-synthesis-and-handoffs/ANTI2_PHASE2_SUPPORTING_REQUESTS.md",
           "crCount": 0,
-          "lineCount": 66,
           "under4500Lines": true,
           "pathLeakHit": false,
           "test1bBannedHits": [],
@@ -375,15 +365,13 @@
         {
           "file": "docs/engineering/research-wave26/controlled-synthesis-and-handoffs/build-and-verify.mjs",
           "crCount": 0,
-          "lineCount": 750,
           "under4500Lines": true,
           "pathLeakHit": false,
           "test1bBannedHits": [],
-          "sha256Lf": "ea79acd4126570bceec972bbc3b44d07950fa45e08dfa8958bd1868ea494a6b3",
           "passed": true
         }
       ]
     }
   },
-  "artifactSha256": "dd709fb1e880ba397ea05964cfa6f3e40809bc37b3901a2c7af22cceaa0ecd08"
+  "artifactSha256": "8283eda53415506a30af6bbd11c1184b30f37c7c3f430dd8f5dae70b84bf4979"
 }

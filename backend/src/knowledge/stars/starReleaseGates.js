@@ -84,39 +84,71 @@ export function isIsoTimestamp(value) {
 export function parseStrictJson(source) {
     if (typeof source !== 'string') throw new TypeError('expected JSON text');
     const value = JSON.parse(source);
+    const len = source.length;
     let i = 0;
-    const skip = () => { while (i < source.length && ' \t\n\r'.includes(source[i])) i += 1; };
-    const readString = () => {
-        const start = i; i += 1;
-        while (source[i] !== '"') i += source[i] === '\\' ? 2 : 1;
-        i += 1;
+    const skip = () => {
+        while (i < len) {
+            const code = source.charCodeAt(i);
+            if (code === 32 || code === 9 || code === 10 || code === 13) i += 1;
+            else break;
+        }
+    };
+    const skipString = () => {
+        i += 1; // opening '"'
+        while (i < len) {
+            const code = source.charCodeAt(i);
+            if (code === 34) { i += 1; return; } // '"'
+            i += code === 92 ? 2 : 1; // '\\'
+        }
+    };
+    const readKeyString = () => {
+        const start = i;
+        i += 1; // opening '"'
+        let hasEscape = false;
+        while (i < len) {
+            const code = source.charCodeAt(i);
+            if (code === 34) {
+                i += 1;
+                return hasEscape ? JSON.parse(source.slice(start, i)) : source.slice(start + 1, i - 1);
+            }
+            if (code === 92) { hasEscape = true; i += 2; }
+            else i += 1;
+        }
         return JSON.parse(source.slice(start, i));
     };
     const readValue = () => {
         skip();
-        const c = source[i];
-        if (c === '{') {
+        const code = source.charCodeAt(i);
+        if (code === 123) { // '{'
             i += 1; skip();
+            if (source.charCodeAt(i) === 125) { i += 1; return; } // '}'
             const seen = new Set();
-            if (source[i] === '}') { i += 1; return; }
             for (;;) {
                 skip();
-                const key = readString();
+                const key = readKeyString();
                 if (seen.has(key)) throw new SyntaxError('duplicate key in JSON object');
                 seen.add(key);
                 skip(); i += 1; // ':'
                 readValue(); skip();
-                if (source[i] === ',') { i += 1; continue; }
+                if (source.charCodeAt(i) === 44) { i += 1; continue; } // ','
                 i += 1; return; // '}'
             }
         }
-        if (c === '[') {
+        if (code === 91) { // '['
             i += 1; skip();
-            if (source[i] === ']') { i += 1; return; }
-            for (;;) { readValue(); skip(); if (source[i] === ',') { i += 1; continue; } i += 1; return; }
+            if (source.charCodeAt(i) === 93) { i += 1; return; } // ']'
+            for (;;) {
+                readValue(); skip();
+                if (source.charCodeAt(i) === 44) { i += 1; continue; } // ','
+                i += 1; return; // ']'
+            }
         }
-        if (c === '"') { readString(); return; }
-        while (i < source.length && !',]} \t\n\r'.includes(source[i])) i += 1;
+        if (code === 34) { skipString(); return; } // '"'
+        while (i < len) {
+            const c = source.charCodeAt(i);
+            if (c === 44 || c === 93 || c === 125 || c === 32 || c === 9 || c === 10 || c === 13) break;
+            i += 1;
+        }
     };
     readValue();
     return value;

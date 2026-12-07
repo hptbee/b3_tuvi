@@ -34,7 +34,7 @@
 | [`backend/private/trungChau60/temporalFormationDynamics.js`](../../../../backend/private/trungChau60/temporalFormationDynamics.js) | `1,040` | `475ca5d929bbcdd8e417c30390d62cc52512cec6aaabca2beaedf3c80ffc55d7` |
 | [`backend/private/integrationHub/multiLevelSynthesisV26.js`](../../../../backend/private/integrationHub/multiLevelSynthesisV26.js) | `2,291` | `eba6738ed675c590435a26b8e65f1844c3220b6ee161c7e1298896b99aa365b6` |
 | [`backend/private/integrationHub/goldenChartCorpusPhase2.js`](../../../../backend/private/integrationHub/goldenChartCorpusPhase2.js) | `982` | `591bb06417801977308e63fcf73dac12a421ebc0d52e51caad5a018401fb5c09` |
-| [`backend/private/integrationHub/phase2Index.js`](../../../../backend/private/integrationHub/phase2Index.js) | `386` | `45359985ac3a1ee832cfa373258185142e154f8590ee2e01402130e476647342` |
+| [`backend/private/integrationHub/phase2Index.js`](../../../../backend/private/integrationHub/phase2Index.js) | shim | Consolidated into [`backend/private/integrationHub/index.js`](../../../../backend/private/integrationHub/index.js); retained as backwards-compatible re-export shim |
 | [`wave26-trung-chau-60-and-vcd-d5.v1.json`](../trung-chau-60-and-vcd-d5/wave26-trung-chau-60-and-vcd-d5.v1.json) | — | `artifactSha256: 2b3d32fcc52a6522050afe190208e614c1415b8c53516096f9251c10d7c59cf0` |
 | [`wave26-formation-lifecycle-and-pilots.v1.json`](../formation-lifecycle-and-pilots/wave26-formation-lifecycle-and-pilots.v1.json) | — | `artifactSha256: d47eb72d6758c5620758ffdacaef1d380109d9f8eadf0d0a90aa87fce46d6dee` |
 | [`fd-p3-28-release-ready-handoff.v1.json`](../formation-lifecycle-and-pilots/fd-p3-28-release-ready-handoff.v1.json) | — | `artifactSha256: a82651e49a82285b0aeebb48f5cb2b637bb3fd53b769ae6b0666c6e9a67369ae` |
@@ -42,7 +42,7 @@
 | [`wave26-tuhoa-phitinh-lainhan.v1.json`](../tuhoa-phitinh-lainhan/wave26-tuhoa-phitinh-lainhan.v1.json) | — | `artifactSha256: c61959fd28951cfa4846e2de98ead315f6c0f0fa6dc259357babf8b99d587472` |
 | [`lai-nhan-120-reference-corpus.v1.json`](../tuhoa-phitinh-lainhan/lai-nhan-120-reference-corpus.v1.json) | — | `corpusSha256: f7437176be598ab4b3bf21f3b8ccb5e390926bd1e17686c32f3d340df44e09fd` |
 | [`wave26-temporal-multiplate-engine.v1.json`](../temporal-multiplate-engine/wave26-temporal-multiplate-engine.v1.json) | — | `lfSha256: a61ea72a57cd3ef9d5e20a9854fd99e7ff40b2a866c9687942802618f7a97c86` |
-| [`wave26-controlled-synthesis-and-golden.v1.json`](./wave26-controlled-synthesis-and-golden.v1.json) | — | `artifactSha256: dd709fb1e880ba397ea05964cfa6f3e40809bc37b3901a2c7af22cceaa0ecd08` |
+| [`wave26-controlled-synthesis-and-golden.v1.json`](./wave26-controlled-synthesis-and-golden.v1.json) | — | `artifactSha256: 8283eda53415506a30af6bbd11c1184b30f37c7c3f430dd8f5dae70b84bf4979` |
 
 ---
 
@@ -69,7 +69,7 @@
 - **Frontend / Public Route Gate:** MUST NOT be wired to any Express route or React component until Owner approves `D3` Phi Tinh exposure and Anti 2 supplies authenticated semantic bindings; initial UI preview (if ever approved) MUST render pure topology arrows only with explicit non-interpretive disclaimer and zero numeric weight badges.
 
 ### 3.2 Controlled Synthesis Integration Patch Blueprint (`multiLevelSynthesisV26.js` & `phase2Index.js`)
-- **Zero-Cascade Wave 25 Pin Preservation:** Because committed [`wave25-integration-and-readiness.v1.json`](../../research-wave25/integration-and-readiness/wave25-integration-and-readiness.v1.json) pins exact line counts for `integrationHub/index.js` (`1720`), `m6EvidenceBridge.js` (`3305`), and `wholeChartPipeline.js` (`3664`), PR 5 leaves all three files **byte-identical** and exposes the unified Phase 2 PRs 1–5 barrel and opt-in wrappers via additive [`phase2Index.js`](../../../../backend/private/integrationHub/phase2Index.js).
+- **Consolidated Hub Barrel (Phase J2):** All Phase 2 PRs 1–5 exports and strictly opt-in default-off wrappers are consolidated directly into [`integrationHub/index.js`](../../../../backend/private/integrationHub/index.js), while [`phase2Index.js`](../../../../backend/private/integrationHub/phase2Index.js) is retained as a thin backwards-compatible re-export shim (brittle exact line-count pins in Wave 25/26 verifiers migrated to behavioral/export-surface and `<4500L` hygiene checks).
 - **Opt-In Private Entry Points (Strictly Default-Off via `phase2Index.js`):**
   - `phase2Hub.evaluateTenLevelControlledSynthesis(chartOrBirth, { viewDate, authority, v3Runtime })`
   - `phase2Hub.evaluateSixPairedAxesV26(chartOrBirth, { authority, v3Runtime })`

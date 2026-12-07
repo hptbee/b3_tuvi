@@ -29,6 +29,7 @@ const SUPPORTING_LUU_PHA_SUCCESSOR_UNIT_IDS=Object.freeze(['P2:pha_toai:menh:1']
 const SUPPORTING_LUU_PHA_BASE_EXECUTED_UNIT_IDS=Object.freeze(SUPPORTING_LUU_PHA_UNIT_IDS.filter(id=>!SUPPORTING_LUU_PHA_SUCCESSOR_UNIT_IDS.includes(id)));
 const REF001_EXECUTED_IDS=Object.freeze([...REF001_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS]);
 const OWNER_MODES=new Set(['OWNER_ADOPTION',COMBINED_AUTHORITY_MODE]);
+const P3_FORMATION_UNIT_SET=new Set(P3_FORMATION_UNIT_IDS);
 const P3_FORMATION_SPECS=Object.freeze({
  'P3:formation:phiem_thuy_dao_hoa:1':Object.freeze({
   definitionId:'FD-P3-28',
@@ -40,6 +41,25 @@ const P3_FORMATION_SPECS=Object.freeze({
   requiredDecisions:Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-D8A/1#D8A-SOLO'])
  })
 });
+const REF001_EXECUTED_SET=new Set(REF001_EXECUTED_IDS);
+const WAVE_UNIT_SET=new Set(WAVE_UNIT_IDS);
+const PALACE_FAMILY_UNIT_SET=new Set(PALACE_FAMILY_UNIT_IDS);
+const SUP_CTX_DECISION_SET=new Set([...SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS,...SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS,...SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS,...SUPPORTING_LEVELC_UNIT_IDS]);
+const indexInventoryCells=(inventory,unitIds)=>{
+ const byId=new Map();
+ for(const row of inventory){
+  let list=byId.get(row.unitId);
+  if(!list){list=[];byId.set(row.unitId,list);}
+  list.push(row);
+ }
+ const cells=new Map();
+ for(const id of unitIds){
+  const rows=byId.get(id);
+  if(!rows||rows.length!==1)throw Error('V3_MISSING_SOURCE_UNIT');
+  cells.set(id,Object.freeze({palaceId:rows[0].palaceId,starId:rows[0].starId}));
+ }
+ return cells;
+};
 import {V3_WAVE_COHORTS} from './v3Inputs.js';
 const prepareChart=(chart,calculationIdentity)=>prepareV3Chart(chart,{engineVersion:'b3-normalized-natal-v1',schoolId:DEFAULT_SCHOOL.id,calendarConvention:'b3-vietnamese-utc7/v1',brightnessProfile:null,tuHoaTable:'RUNTIME_ENGINE',chuMenhBy:DEFAULT_SCHOOL.chuMenhBy,hourBranch:hourBranchIndex(chart.input.hour),...calculationIdentityFromProducer(calculationIdentity)});
 const closure=(seed,relations)=>{const ids=new Set(seed);let changed=true;while(changed){changed=false;for(const r of relations)if(ids.has(r.left)||ids.has(r.right)){for(const id of [r.left,r.right])if(!ids.has(id)){ids.add(id);changed=true;}}}return ids;};
@@ -99,25 +119,15 @@ function waveRegistry(root){
  * each unit is read from its own source unit. Built lazily once per executor so the Ref001 and Menh paths pay nothing.
  */
 function taiBachRegistry(root){
- const loaded=loadPublishedP2TaiBach(root),cells=new Map();
- for(const id of TAI_BACH_UNIT_IDS){
-  const row=loaded.inventory.filter(i=>i.unitId===id);
-  if(row.length!==1)throw Error('V3_MISSING_SOURCE_UNIT');
-  cells.set(id,Object.freeze({palaceId:row[0].palaceId,starId:row[0].starId}));
- }
- return {registries:loaded.registries??[loaded.registry],cells};
+ const loaded=loadPublishedP2TaiBach(root);
+ return {registries:loaded.registries??[loaded.registry],cells:indexInventoryCells(loaded.inventory,TAI_BACH_UNIT_IDS)};
 }
 /** P2 palace families: same compiler and complete verified peer/dispute closure, without unrelated legacy preparation. */
 // Same-ID source successors (palace-successor-pins.v1.json) replace their frozen units in place, so the executed definition is the one
 // the release record carries (v3Inputs.js V3_PALACE_SOURCE_SUCCESSORS substitutes the same successor).
 function palaceRegistry(root){
- const loaded=loadPublishedP2Palaces(root,{unitSuccessors:true}),cells=new Map();
- for(const id of PALACE_FAMILY_UNIT_IDS){
-  const row=loaded.inventory.filter(i=>i.unitId===id);
-  if(row.length!==1)throw Error('V3_MISSING_SOURCE_UNIT');
-  cells.set(id,Object.freeze({palaceId:row[0].palaceId,starId:row[0].starId}));
- }
- return {registries:loaded.registries??[loaded.registry],cells};
+ const loaded=loadPublishedP2Palaces(root,{unitSuccessors:true});
+ return {registries:loaded.registries??[loaded.registry],cells:indexInventoryCells(loaded.inventory,PALACE_FAMILY_UNIT_IDS)};
 }
 /**
  * Quan Lộc uses the same cross-wave evaluator and complete verified peer/dispute closure.
@@ -127,24 +137,15 @@ function palaceRegistry(root){
 function quanLocRegistry(root){
  // The r2 successor encodings (CO-1 supporting-star exclusion of P2:that_sat:quan_loc:2) replace their batch-1 units in place, so the
  // executed definition is the one the release record carries (deriveQuanLocBatch1Records substitutes the same successor).
- const loaded=loadPublishedP2QuanLoc(root),cells=new Map();
- for(const id of QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS){
-  const row=loaded.inventory.filter(i=>i.unitId===id);
-  if(row.length!==1)throw Error('V3_MISSING_SOURCE_UNIT');
-  cells.set(id,Object.freeze({palaceId:row[0].palaceId,starId:row[0].starId}));
- }
+ const loaded=loadPublishedP2QuanLoc(root);
+ const cells=indexInventoryCells(loaded.inventory,QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS);
  for(const [a,b] of QUAN_LOC_REQUIRED_RELATION_PAIRS)if(!hasShownTogether(loaded.relations.relations,a,b))throw Error('V3_QUAN_LOC_RELATION_MISSING');
  return {registries:loaded.registries??[loaded.registry],cells};
 }
 // Same source-pinned /3 preparation and cross-wave guard as the existing families; never a second interpreter.
 function supportingContextRegistry(root,loader=loadPublishedP2SupportingContext,unitIds=SUPPORTING_CONTEXT_UNIT_IDS){
- const loaded=loader(root),cells=new Map();
- for(const id of unitIds){
-  const rows=loaded.inventory.filter(row=>row.unitId===id);
-  if(rows.length!==1)throw Error('V3_MISSING_SOURCE_UNIT');
-  cells.set(id,Object.freeze({palaceId:rows[0].palaceId,starId:rows[0].starId}));
- }
- return {registries:loaded.registries??[loaded.registry],cells};
+ const loaded=loader(root);
+ return {registries:loaded.registries??[loaded.registry],cells:indexInventoryCells(loaded.inventory,unitIds)};
 }
 /**
  * executor(chart, unitId, calendarCertainty, {underDecision, calculationIdentity}) -> applicability row for one released unit, or null. The runtime
@@ -177,6 +178,8 @@ export function createPublishedP2Executor(root,{capability=null}={}){
   {ids:SUPPORTING_LEVELC_UNIT_IDS,load:()=>supportingContextRegistry(root,loadPublishedP2SupportingLevelCContext,SUPPORTING_LEVELC_UNIT_IDS),onError:e=>`V3 supporting registry unavailable (levelc_derived): ${e?.message??e}`},
   {ids:QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,load:()=>quanLocRegistry(root),onError:()=>'V3 Quan Lộc registry unavailable'},
  ];
+ const familyByUnitId=new Map();
+ for(const entry of families)for(const id of (entry.matchIds??entry.ids))if(!familyByUnitId.has(id))familyByUnitId.set(id,entry);
  const ensureFamily=entry=>{
   if(entry.state===undefined){try{entry.state=entry.load();}catch(e){entry.state=null;console.error(entry.onError(e));}}
   return entry.state;
@@ -243,21 +246,20 @@ export function createPublishedP2Executor(root,{capability=null}={}){
   return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
  };
  function execute(chart,unitId=PILOT_UNIT_ID,calendarCertainty,{underDecision=false,calculationIdentity,preparedChart=null}={}){
-  if(P3_FORMATION_UNIT_IDS.includes(unitId))return runFormation(chart,unitId,calendarCertainty,underDecision);
+  if(P3_FORMATION_UNIT_SET.has(unitId))return runFormation(chart,unitId,calendarCertainty,underDecision);
   const prepared=preparedChart??prepareChart(chart,calculationIdentity);if(!prepared?.valid)return null;
-  if(REF001_EXECUTED_IDS.includes(unitId)){
+  if(REF001_EXECUTED_SET.has(unitId)){
    if(!ref001)return null;
    const actual=evaluateV3Batch(ref001,prepared.handle);if(!actual.valid)return null;
    return actual.results.find(r=>r.unitId===unitId)??null;
   }
   // Wave (M3 Menh), palace-family, Wave 7.1 SUPCTX, Wave 26 Tier-1, Scope-004 explicit, and Level-C derived supporting units may be evaluated under the owner/delegated capability; every other family never is.
-  const supCtxW7=SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS.includes(unitId)||SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS.includes(unitId)||SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS.includes(unitId)||SUPPORTING_LEVELC_UNIT_IDS.includes(unitId);
-  if(underDecision&&(!capability||!(WAVE_UNIT_IDS.includes(unitId)||PALACE_FAMILY_UNIT_IDS.includes(unitId)||supCtxW7)))return null;
-  if(WAVE_UNIT_IDS.includes(unitId))return runCrossWave(wave,prepared.handle,unitId,underDecision?{calendarCertainty,capability}:{calendarCertainty});
-  if(PALACE_FAMILY_UNIT_IDS.includes(unitId))return runCrossWave(palaces,prepared.handle,unitId,underDecision?{calendarCertainty,capability}:{calendarCertainty});
-  for(const entry of families){
-   if((entry.matchIds??entry.ids).includes(unitId))return runCrossWave(ensureFamily(entry),prepared.handle,unitId,underDecision&&supCtxW7?{calendarCertainty,capability}:{calendarCertainty});
-  }
+  const supCtxW7=SUP_CTX_DECISION_SET.has(unitId);
+  if(underDecision&&(!capability||!(WAVE_UNIT_SET.has(unitId)||PALACE_FAMILY_UNIT_SET.has(unitId)||supCtxW7)))return null;
+  if(WAVE_UNIT_SET.has(unitId))return runCrossWave(wave,prepared.handle,unitId,underDecision?{calendarCertainty,capability}:{calendarCertainty});
+  if(PALACE_FAMILY_UNIT_SET.has(unitId))return runCrossWave(palaces,prepared.handle,unitId,underDecision?{calendarCertainty,capability}:{calendarCertainty});
+  const entry=familyByUnitId.get(unitId);
+  if(entry)return runCrossWave(ensureFamily(entry),prepared.handle,unitId,underDecision&&supCtxW7?{calendarCertainty,capability}:{calendarCertainty});
   return null;
  }
  execute.prepare=(chart,calculationIdentity)=>prepareChart(chart,calculationIdentity);

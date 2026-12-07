@@ -643,7 +643,6 @@ export async function buildWave25IntegrationAndReadinessArtifact({
         return {
             file: path.relative(REPO_ROOT, p).replace(/\\/g, '/'),
             passed: h.passed,
-            lineCount,
             under4500Lines: lineCount > 0 && lineCount < 4500,
         };
     });

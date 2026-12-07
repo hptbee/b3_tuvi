@@ -148,6 +148,8 @@ const P3_FORMATION_DEFINITION_DIGESTS=Object.freeze({
 const P3_FORMATION_REQUIRED_DECISIONS=Object.freeze([
  'MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-D8A/1#D8A-SOLO'
 ]);
+const P3_FORMATION_UNIT_SET=new Set(P3_FORMATION_UNIT_IDS);
+const V3_RECORD_INDEX=new Map(V3_RECORD_IDS.map((id,i)=>[id,i]));
 export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS,
  readPacket(source){
   if(source==null)return {reason:REASONS.PACKET_MISSING};
@@ -160,10 +162,11 @@ export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS
  recordProblem(r){
   if(!r)return REASONS.RECORD_MISSING;
   try{
-   const isFormation=P3_FORMATION_UNIT_IDS.includes(r.definition.unitId);
-   if(!exact(r,['recordId','starId','contentDigest','sourceRevision','editorialVersion','definition','editorialDefinition','publicContent'])
-    ||!V3_RECORD_IDS.includes(r.starId)||r.definition.unitId!==V3_UNIT_IDS[V3_RECORD_IDS.indexOf(r.starId)]||r.definition.schema!=='b3.v3-publication-definition/1'
-    ||r.sourceRevision!==DEFINITIONS[V3_RECORD_IDS.indexOf(r.starId)]
+   const idx=V3_RECORD_INDEX.get(r.starId);
+   const isFormation=P3_FORMATION_UNIT_SET.has(r.definition?.unitId);
+   if(idx===undefined||!exact(r,['recordId','starId','contentDigest','sourceRevision','editorialVersion','definition','editorialDefinition','publicContent'])
+    ||r.definition.unitId!==V3_UNIT_IDS[idx]||r.definition.schema!=='b3.v3-publication-definition/1'
+    ||r.sourceRevision!==DEFINITIONS[idx]
     ||r.definition.scope!==(isFormation?'FORMATION':'STAR_PLACEMENT')
     ||(isFormation&&(r.definition.definitionDigestV1!==P3_FORMATION_DEFINITION_DIGESTS[r.definition.unitId]
      ||!Array.isArray(r.editorialDefinition?.servedUnder?.decisions)
@@ -180,11 +183,15 @@ export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS
    const polCorr=r.editorialDefinition?.revision?.polarityCorrection;
    if(polCorr!==undefined&&(r.definition.lineage?.unit?.source!=='SUPPORTING_LEVEL_C_DERIVED'||!Object.hasOwn(V3_LEVELC_POLARITY_CORRECTIONS,r.definition.unitId)||polCorr!==V3_LEVELC_POLARITY_CORRECTIONS[r.definition.unitId]||r.publicContent.polarity!==polCorr))return REASONS.RECORD_MALFORMED;
    if(polCorr===undefined&&r.publicContent.polarity!==r.definition.attributes.valence.toLowerCase())return REASONS.RECORD_MALFORMED;
-   return equal(recordOf(r.definition,r.editorialDefinition),r)?null:REASONS.CONTENT_DIGEST_INVALID;
+   const computed=recordOf(r.definition,r.editorialDefinition);
+   return computed.recordId===r.recordId&&computed.starId===r.starId&&computed.contentDigest===r.contentDigest
+    &&computed.sourceRevision===r.sourceRevision&&computed.editorialVersion===r.editorialVersion
+    &&equal(computed.publicContent,r.publicContent)?null:REASONS.CONTENT_DIGEST_INVALID;
   }catch{return REASONS.RECORD_MALFORMED;}
  }
 });
-const baseEvaluator=createAiReleaseEvaluator({base:v3Base,servedTexts});
+let capturedPacket=null;
+const baseEvaluator=createAiReleaseEvaluator({base:{...v3Base,readPacket(source){const res=v3Base.readPacket(source);if(capturedPacket!==null)capturedPacket.value=res.value;return res;}},servedTexts});
 export const PAIR_PEER_NOT_RELEASED='QUAN_LOC_PAIR_PEER_NOT_RELEASED';
 export const SPLIT_SIBLING_NOT_RELEASED='TIER1_SPLIT_SIBLING_NOT_RELEASED';
 export const RIGHTS_WORDING_SERVED='V3_PUBLIC_RIGHTS_WORDING';
@@ -196,8 +203,10 @@ export const CU_MON_TU_TUC_RETIRED='SUPERSEDED_BY_CU_MON_TU_TUC_2';
  * Purely subtractive: it can only withhold, never release, and it adds no ledger or approval.
  */
 function evaluate(args){
- const out=baseEvaluator.evaluate(args);
- const packet=v3Base.readPacket(args?.packet??null).value;
+ const prev=capturedPacket,slot={value:undefined};capturedPacket=slot;
+ let out;
+ try{out=baseEvaluator.evaluate(args);}finally{capturedPacket=prev;}
+ const packet=slot.value;
  // Rights status is internal and never served: a record whose served text names it is withheld, whatever its review says.
  const screened=out.records.map(r=>r.eligible&&rightsWordingIn(packet?.get(r.starId)?.publicContent)?{...r,eligible:false,reasons:[...r.reasons,RIGHTS_WORDING_SERVED]}:r);
  // Post-release QA hold (fail closed): a digest with a listed QA finding (RECORDED_V3_QA_FINDINGS) is withheld until a

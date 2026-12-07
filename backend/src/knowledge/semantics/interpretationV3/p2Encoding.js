@@ -3,7 +3,7 @@ import validateInterpretationUnitV3 from './p2UnitValidator.generated.js';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { createHash } from 'node:crypto';
-import { isDeepStrictEqual } from 'node:util';
+import { isDeepStrictEqual, types } from 'node:util';
 import { snapshotData } from '../plainSnapshot.js';
 import { reviewedDigest, REVIEWED_TREE_LIMITS } from './reviewedPacket.js';
 import { getStarById } from '../../../engine/starCatalog.js';
@@ -14,13 +14,16 @@ import { P2_REACHABLE_DECISION_KEYS, SUPPORTING_REACHABLE_DECISION_KEYS } from '
 const pins = JSON.parse(readFileSync(new URL('./p2-registry-pins.v1.json', import.meta.url), 'utf8'));
 // Intrinsic compiler metadata only. The public gateway must never import the
 // private Wave1 filesystem loader or research packets, even without calling it.
+const indexFamilies=(families)=>{const m=new Map();for(const f of families)for(const id of Object.keys(f.units))if(!m.has(id))m.set(id,f);return m;};
 const wave1Pins = JSON.parse(readFileSync(new URL('./wave1-registry-pins.v1.json', import.meta.url), 'utf8'));
 freeze(wave1Pins);
-export function wave1Family(unitId){return wave1Pins.families.find(f=>Object.hasOwn(f.units,unitId))??null;}
+const wave1FamilyMap = indexFamilies(wave1Pins.families);
+export function wave1Family(unitId){return wave1FamilyMap.get(unitId)??null;}
 // Wave2 families carry their own pinned star set and relation registry. Same compiler, no second evaluator.
 const wave2Pins = JSON.parse(readFileSync(new URL('./wave2-registry-pins.v1.json', import.meta.url), 'utf8'));
 freeze(wave2Pins);
-export function wave2Family(unitId){return wave2Pins.families.find(f=>Object.hasOwn(f.units,unitId))??null;}
+const wave2FamilyMap = indexFamilies(wave2Pins.families);
+export function wave2Family(unitId){return wave2FamilyMap.get(unitId)??null;}
 // The final registry digest: the frozen relations plus the reviewed successors (wave2-relation-successors.v1.json).
 export function wave2RelationDigest(){return wave2Pins.relationSuccessors.relations;}
 // Opt-in isolated successor digests for M3:menh:that_sat:19 / 09a (OD-THAT-SAT-19-ISOLATED-01); frozen Wave 2 pins stay untouched.
@@ -30,17 +33,20 @@ export function wave2IsolatedRelationDigest(){return 'fbe9f247aac278f000b8875dbd
 // widens the Menh-only wave1/wave2 anchors and changes no Ref001/Menh unit digest; the frozen P1 relation registry is used as is.
 const taiBachPins = JSON.parse(readFileSync(new URL('./tai-bach-registry-pins.v1.json', import.meta.url), 'utf8'));
 freeze(taiBachPins);
-export function taiBachFamily(unitId){return taiBachPins.families.find(f=>Object.hasOwn(f.units,unitId))??null;}
+const taiBachFamilyMap = indexFamilies(taiBachPins.families);
+export function taiBachFamily(unitId){return taiBachFamilyMap.get(unitId)??null;}
 // P2 palace families (non-Menh palaces other than Tài Bạch / Quan Lộc: Phúc Đức, Điền Trạch, ...): an additive, separately pinned
 // registration (palace-registry-pins.v1.json, wave 5). Each family names its one palace; no existing unit digest changes.
 const palacePins = JSON.parse(readFileSync(new URL('./palace-registry-pins.v1.json', import.meta.url), 'utf8'));
 freeze(palacePins);
-export function palaceFamily(unitId){return palacePins.families.find(f=>Object.hasOwn(f.units,unitId))??null;}
+const palaceFamilyMap = indexFamilies(palacePins.families);
+export function palaceFamily(unitId){return palaceFamilyMap.get(unitId)??null;}
 // Quan Lộc (non-Menh) source families: an additive, separately pinned registration (quan-loc-registry-pins.v1.json). It never
 // widens the Menh-only wave1/wave2 anchors above and changes no Ref001/Menh unit digest. The Ref001 P1 relation registry is used as is.
 const quanLocPins = JSON.parse(readFileSync(new URL('./quan-loc-registry-pins.v1.json', import.meta.url), 'utf8'));
 freeze(quanLocPins);
-export function quanLocFamily(unitId){return quanLocPins.families.find(f=>Object.hasOwn(f.units,unitId))??null;}
+const quanLocFamilyMap = indexFamilies(quanLocPins.families);
+export function quanLocFamily(unitId){return quanLocFamilyMap.get(unitId)??null;}
 // Final Quan Lộc relation registry digest: the frozen P1 relations plus the reviewed additive successor (quan-loc-relation-successors.v1.json).
 export function quanLocRelationDigest(){return quanLocPins.relationSuccessors.relations;}
 // Supporting-star T1 source family: separately pinned star/function-palace anchors and exact multiline source spans.
@@ -80,7 +86,8 @@ if(supportingToanThuExplicitS004Pins.families.some(f=>f.sourceKind!=='TOAN_THU_J
 const supportingLevelCPins = JSON.parse(readFileSync(new URL('./supporting-levelc-context-registry-pins.v1.json', import.meta.url), 'utf8'));
 freeze(supportingLevelCPins);
 if(supportingLevelCPins.families.some(f=>f.sourceKind!=='SUPPORTING_LEVEL_C_DERIVED'))throw Error('SUPPORTING_LEVELC_FAMILY_INVALID');
-export function supportingContextFamily(unitId){return [...supportingContextPins.families,...supportingKhongPins.families,...supportingTueTuongPins.families,...supportingLuuPhaPins.families,...supportingKiepSatPins.families,...supportingToanThu3Pins.families,...supportingToanThu3BPins.families,...supportingToanThu3CPins.families,...supportingToanThuSupCtxW7Pins.families,...supportingToanThuTier1W26Pins.families,...supportingToanThuExplicitS004Pins.families,...supportingLevelCPins.families].find(f=>Object.hasOwn(f.units,unitId))??null;}
+const supportingContextFamilyMap = indexFamilies([...supportingContextPins.families,...supportingKhongPins.families,...supportingTueTuongPins.families,...supportingLuuPhaPins.families,...supportingKiepSatPins.families,...supportingToanThu3Pins.families,...supportingToanThu3BPins.families,...supportingToanThu3CPins.families,...supportingToanThuSupCtxW7Pins.families,...supportingToanThuTier1W26Pins.families,...supportingToanThuExplicitS004Pins.families,...supportingLevelCPins.families]);
+export function supportingContextFamily(unitId){return supportingContextFamilyMap.get(unitId)??null;}
 // The one J2 witness a TOAN_THU_J2 family may cite: fixed source id, edition, path and full LF file SHA-256 (never taken from the packet).
 export const TOAN_THU_J2_SOURCE=Object.freeze({sourceId:'ziwei-quanshu-iztro-transcription',editionId:'iztro-juan2-2f00e2ab0c80',
     path:'docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt',fileLfSha256:'b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7'});
@@ -99,9 +106,140 @@ export function wave1RelationDigest(){return wave1Pins.relations;}
 // reaches it (scripts/release/check-star-ledger.mjs) also run from scripts/trust/run-at-base.mjs, where node_modules is absent.
 const schema = validateInterpretationUnitV3;
 const packetRef = 'docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json';
-function freeze(x) { if (x && typeof x === 'object') { Object.values(x).forEach(freeze); Object.freeze(x); } return x; }
+function freeze(x) { if (x && typeof x === 'object' && !Object.isFrozen(x)) { Object.values(x).forEach(freeze); Object.freeze(x); } return x; }
+const P2_SNAP_LIMITS = Object.freeze({ nodes: 65536, depth: 48, keys: 1024, string: 1 << 20 });
+const FORBIDDEN_SNAP_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+const frozenPlainMeta = new WeakMap();
+const sourceTextCache = new Map();
+function getSourceTextInfo(rawText) {
+    let info = sourceTextCache.get(rawText);
+    if (info) return info;
+    const text = rawText.replace(/\r\n/g, '\n');
+    const lfSha = createHash('sha256').update(text).digest('hex');
+    const lines = text.split('\n');
+    const byteLen = Buffer.byteLength(rawText, 'utf8');
+    info = Object.freeze({ text, lfSha, lines, byteLen });
+    if (sourceTextCache.size >= 16) sourceTextCache.delete(sourceTextCache.keys().next().value);
+    sourceTextCache.set(rawText, info);
+    return info;
+}
+// Verifies whether `root` is a mathematically immutable, deeply-frozen plain-data structure within P2 limits.
+// Once verified, its node count, aggregate text bytes, and reviewedDigest can never change.
+export function verifiedFrozenP2Meta(root) {
+    if (root === null || typeof root !== 'object' || types.isProxy(root) || !Object.isFrozen(root)) return null;
+    const cached = frozenPlainMeta.get(root);
+    if (cached !== undefined) return cached;
+    let nodes = 0, textBytes = 0;
+    const active = new Set();
+    const walk = (v, level) => {
+        if (++nodes > P2_SNAP_LIMITS.nodes || level > P2_SNAP_LIMITS.depth) return false;
+        if (v === null) return true;
+        const t = typeof v;
+        if (t === 'boolean' || (t === 'number' && Number.isFinite(v))) return true;
+        if (t === 'string') {
+            if (v.length > P2_SNAP_LIMITS.string) return false;
+            textBytes += Buffer.byteLength(v, 'utf8');
+            return textBytes <= (4 << 20);
+        }
+        if (t !== 'object' || types.isProxy(v) || !Object.isFrozen(v) || active.has(v)) return false;
+        const isArr = Array.isArray(v);
+        const proto = Object.getPrototypeOf(v);
+        if (isArr ? proto !== Array.prototype : proto !== Object.prototype && proto !== null) return false;
+        if (isArr && v.length > P2_SNAP_LIMITS.keys) return false;
+        const own = Reflect.ownKeys(v);
+        const n = own.length;
+        if (n > P2_SNAP_LIMITS.keys + 1) return false;
+        for (let i = 0; i < n; i++) if (typeof own[i] !== 'string') return false;
+        active.add(v);
+        if (isArr) {
+            const len = v.length;
+            if (n !== len + 1 || own[len] !== 'length') { active.delete(v); return false; }
+            for (let i = 0; i < len; i++) {
+                const k = own[i];
+                const d = Object.getOwnPropertyDescriptor(v, k);
+                if (!d || !d.enumerable || d.writable || d.configurable || !Object.hasOwn(d, 'value')) { active.delete(v); return false; }
+                textBytes += Buffer.byteLength(k, 'utf8');
+                if (textBytes > (4 << 20) || !walk(d.value, level + 1)) { active.delete(v); return false; }
+            }
+        } else {
+            for (let i = 0; i < n; i++) {
+                const k = own[i];
+                const d = Object.getOwnPropertyDescriptor(v, k);
+                if (!d || !d.enumerable || d.writable || d.configurable || !Object.hasOwn(d, 'value') || FORBIDDEN_SNAP_KEYS.has(k)) { active.delete(v); return false; }
+                textBytes += Buffer.byteLength(k, 'utf8');
+                if (textBytes > (4 << 20) || !walk(d.value, level + 1)) { active.delete(v); return false; }
+            }
+        }
+        active.delete(v);
+        return true;
+    };
+    if (!walk(root, 0)) return null;
+    const meta = { nodes, textBytes, digest: null };
+    frozenPlainMeta.set(root, meta);
+    return meta;
+}
+export function cachedFrozenReviewedDigest(v) {
+    const meta = verifiedFrozenP2Meta(v);
+    if (!meta) return reviewedDigest(v);
+    if (meta.digest === null) meta.digest = reviewedDigest(v);
+    return meta.digest;
+}
+function snapshotP2ReadOnly(x) {
+    const rootMeta = verifiedFrozenP2Meta(x);
+    if (rootMeta) return x;
+    if (x && typeof x === 'object' && !Array.isArray(x) && !types.isProxy(x)) {
+        const proto = Object.getPrototypeOf(x);
+        if (proto === Object.prototype || proto === null) {
+            const own = Reflect.ownKeys(x);
+            if (own.length <= P2_SNAP_LIMITS.keys && own.every(k => typeof k === 'string' && !FORBIDDEN_SNAP_KEYS.has(k))) {
+                let totalNodes = 1, totalBytes = 0, fastOk = true;
+                const out = {};
+                for (let i = 0; i < own.length; i++) {
+                    const k = own[i];
+                    const d = Object.getOwnPropertyDescriptor(x, k);
+                    if (!d || !d.enumerable || !Object.hasOwn(d, 'value')) { fastOk = false; break; }
+                    totalBytes += Buffer.byteLength(k, 'utf8');
+                    const val = d.value;
+                    if (typeof val === 'string') {
+                        if (val.length > P2_SNAP_LIMITS.string) { fastOk = false; break; }
+                        totalNodes += 1;
+                        totalBytes += sourceTextCache.has(val) ? sourceTextCache.get(val).byteLen : Buffer.byteLength(val, 'utf8');
+                        out[k] = val;
+                    } else if (val === null || typeof val === 'boolean' || (typeof val === 'number' && Number.isFinite(val))) {
+                        totalNodes += 1;
+                        out[k] = val;
+                    } else {
+                        const cm = verifiedFrozenP2Meta(val);
+                        if (cm) {
+                            totalNodes += cm.nodes;
+                            totalBytes += cm.textBytes;
+                            out[k] = val;
+                        } else {
+                            const s = snapshotData(val, { nodes: P2_SNAP_LIMITS.nodes - totalNodes, depth: P2_SNAP_LIMITS.depth - 1, keys: P2_SNAP_LIMITS.keys, string: P2_SNAP_LIMITS.string });
+                            if (!s.ok) { fastOk = false; break; }
+                            let subBytes = 0, subNodes = 0;
+                            const visit = v => {
+                                subNodes += 1;
+                                if (typeof v === 'string') { subBytes += Buffer.byteLength(v, 'utf8'); if (totalBytes + subBytes > (4 << 20)) throw Error('AGGREGATE_TEXT_LIMIT'); }
+                                else if (v && typeof v === 'object') for (const [ck, child] of Object.entries(v)) { subBytes += Buffer.byteLength(ck, 'utf8'); if (totalBytes + subBytes > (4 << 20)) throw Error('AGGREGATE_TEXT_LIMIT'); visit(child); }
+                            };
+                            visit(s.value);
+                            totalNodes += subNodes;
+                            totalBytes += subBytes;
+                            out[k] = s.value;
+                        }
+                    }
+                    if (totalNodes > P2_SNAP_LIMITS.nodes) { fastOk = false; break; }
+                    if (totalBytes > (4 << 20)) throw Error('AGGREGATE_TEXT_LIMIT');
+                }
+                if (fastOk) return out;
+            }
+        }
+    }
+    return snapshotP2Data(x);
+}
 export const snapshotP2Data = x => {
-    const s = snapshotData(x, { nodes: 65536, depth: 48, keys: 1024, string: 1 << 20 });
+    const s = snapshotData(x, P2_SNAP_LIMITS);
     if (!s.ok) throw Error('INVALID_DATA');
     // Bound aggregate text before canonical digest serialization or Ajv; repeated strings count at every occurrence.
     let textBytes = 0;
@@ -117,21 +255,22 @@ const snap = snapshotP2Data;
 const hash = text => createHash('sha256').update(text).digest('hex');
 const fail = code => { throw Error(code); };
 function checkedContext(input) {
-    const c = snap(input), { raw, source } = c;
+    const c = snapshotP2ReadOnly(input), { raw, source } = c;
+    const rawDigest = raw ? cachedFrozenReviewedDigest(raw) : null;
     const family1=raw&&wave1Family(raw.unitId), family2=raw&&!family1?wave2Family(raw.unitId):null, family=family1||family2||null;
     // A Quan Lộc r2 successor carries a batch-1 id under its own pinned digest (quan-loc-r2-registry-pins.v1.json): matched by id AND digest,
     // so the batch-1 bytes still resolve to the batch-1 registration.
-    const familyR2=raw&&!family?quanLocR2Family(raw.unitId,reviewedDigest(raw)):null;
+    const familyR2=raw&&!family?quanLocR2Family(raw.unitId,rawDigest):null;
     // A palace-family (wave 5) successor resolves the same way (palace-successor-pins.v1.json, palaceSuccessors.js): id AND digest.
-    const family3=raw&&!family?(familyR2??quanLocFamily(raw.unitId)):null, family4=raw&&!family?taiBachFamily(raw.unitId):null, family5=raw&&!family&&!family3&&!family4?(palaceSuccessorFamily(raw.unitId,reviewedDigest(raw))??palaceFamily(raw.unitId)):null;
-    const supportingFamily=raw&&!family&&!family3&&!family4&&!family5?(supportingSuccessorFamily(raw.unitId,reviewedDigest(raw))??supportingContextFamily(raw.unitId)):null, registration=family??family3??family4??family5??supportingFamily??{...pins,packetRef};
+    const family3=raw&&!family?(familyR2??quanLocFamily(raw.unitId)):null, family4=raw&&!family?taiBachFamily(raw.unitId):null, family5=raw&&!family&&!family3&&!family4?(palaceSuccessorFamily(raw.unitId,rawDigest)??palaceFamily(raw.unitId)):null;
+    const supportingFamily=raw&&!family&&!family3&&!family4&&!family5?(supportingSuccessorFamily(raw.unitId,rawDigest)??supportingContextFamily(raw.unitId)):null, registration=family??family3??family4??family5??supportingFamily??{...pins,packetRef};
     const expectedUnitDigest=c.isolatedThatSat19===true&&raw?.unitId==='M3:menh:that_sat:09a'?ISOLATED_THAT_SAT_09A_UNIT_DIGEST:registration.units[raw?.unitId];
-    if (!raw || reviewedDigest(raw) !== expectedUnitDigest || reviewedDigest(source) !== registration.source
-        || reviewedDigest(c.p1Conventions) !== registration.p1Conventions || reviewedDigest(c.p2Conventions) !== registration.p2Conventions) fail('P2_REGISTRY_MISMATCH');
-    const text = typeof c.sourceText === 'string' ? c.sourceText.replace(/\r\n/g, '\n') : null;
-    if (text === null || hash(text) !== source.fileLfSha256) fail('SOURCE_INTEGRITY_FAILURE');
+    if (!raw || rawDigest !== expectedUnitDigest || cachedFrozenReviewedDigest(source) !== registration.source
+        || cachedFrozenReviewedDigest(c.p1Conventions) !== registration.p1Conventions || cachedFrozenReviewedDigest(c.p2Conventions) !== registration.p2Conventions) fail('P2_REGISTRY_MISMATCH');
+    const textInfo = typeof c.sourceText === 'string' ? getSourceTextInfo(c.sourceText) : null;
+    if (textInfo === null || textInfo.lfSha !== source.fileLfSha256) fail('SOURCE_INTEGRITY_FAILURE');
     if(supportingFamily){
-        const {line,endLine,lfSpanSha256}=raw.locator,lines=text.split('\n');
+        const {line,endLine,lfSpanSha256}=raw.locator,lines=textInfo.lines;
         if(!Number.isInteger(line)||!Number.isInteger(endLine)||line<1||endLine<line||endLine>lines.length||endLine-line>=16)fail('SOURCE_INTEGRITY_FAILURE');
         const span=lines.slice(line-1,endLine).join('\n');
         if(supportingFamily.sourceKind===undefined){
@@ -140,12 +279,12 @@ function checkedContext(input) {
             // At least SUPPORTING_T1 strictness, plus: the fixed J2 witness (id, edition, path, full LF hash), a J2 locator only (never T1/J3),
             // a bounded whole-line or multiline span (< 16 lines, enforced above), and the exact registered star:palace cell.
             const w=TOAN_THU_J2_SOURCE;
-            if(source.path!==w.path||raw.locator.path!==w.path||source.sourceId!==w.sourceId||source.editionId!==w.editionId||source.fileLfSha256!==w.fileLfSha256||hash(text)!==w.fileLfSha256
+            if(source.path!==w.path||raw.locator.path!==w.path||source.sourceId!==w.sourceId||source.editionId!==w.editionId||source.fileLfSha256!==w.fileLfSha256||textInfo.lfSha!==w.fileLfSha256
                 ||raw.locator.source!=='J2'||hash(span)!==lfSpanSha256||span!==raw.clause||!raw.clause)fail('SOURCE_INTEGRITY_FAILURE');
             if(!Array.isArray(supportingFamily.cells)||!supportingFamily.cells.includes(`${raw.starId}:${raw.palace}`))fail('SUPPORTING_CONTEXT_INVALID_ANCHOR');
         }else if(supportingFamily.sourceKind==='SUPPORTING_LEVEL_C_DERIVED'){
             const w=SUPPORTING_LEVELC_BASIS_SOURCE;
-            if(source.path!==w.path||raw.locator.path!==w.path||source.sourceId!==w.sourceId||source.editionId!==w.editionId||source.fileLfSha256!==w.fileLfSha256||hash(text)!==w.fileLfSha256
+            if(source.path!==w.path||raw.locator.path!==w.path||source.sourceId!==w.sourceId||source.editionId!==w.editionId||source.fileLfSha256!==w.fileLfSha256||textInfo.lfSha!==w.fileLfSha256
                 ||raw.locator.source!=='LEVELC_BASIS'||endLine!==line||hash(span)!==lfSpanSha256||span!==raw.clause||!raw.clause
                 ||raw.encodeStatus!=='READY_PENDING_DECISION'||!Array.isArray(raw.blockers)||!raw.blockers.includes('MDC-LEVELC/1#OD-SUP-DERIVED-01'))fail('SOURCE_INTEGRITY_FAILURE');
             let basisRow=null;try{basisRow=JSON.parse(span);}catch{basisRow=null;}
@@ -154,7 +293,7 @@ function checkedContext(input) {
         }else fail('SOURCE_INTEGRITY_FAILURE');
         if(!supportingFamily.stars.includes(raw.starId)||!supportingFamily.palaces.includes(raw.palace)||raw.supporting!==true)fail('SUPPORTING_CONTEXT_INVALID_ANCHOR');
     }else{
-        const line = text.split('\n')[raw.locator.line - 1];
+        const line = textInfo.lines[raw.locator.line - 1];
         if (!line || source.path !== raw.locator.path || raw.locator.source !== 'J2' || hash(line) !== raw.locator.lfLineSha256 || !line.includes(raw.clause)) fail('SOURCE_INTEGRITY_FAILURE');
     }
     if(family1 && (raw.palace!=='menh' || !['pha_quan','vu_khuc','cu_mon','thien_tuong'].includes(raw.starId)))fail('WAVE1_INVALID_ANCHOR');
@@ -163,7 +302,7 @@ function checkedContext(input) {
     if(family4 && (raw.palace!==(family4.palace??'tai_bach') || !family4.stars.includes(raw.starId)))fail('TAI_BACH_INVALID_ANCHOR');
     if(family5 && (raw.palace!==family5.palace || !family5.stars.includes(raw.starId)))fail('PALACE_INVALID_ANCHOR');
     // `wave1` marks the shared M3 packet layout; `wave` distinguishes the registration family (3 = Quan Loc, 4 = Tai Bach, 5 = palace families).
-    return {...c,registration,expectedUnitDigest,wave1:!!family,wave:family1?1:family2?2:family3?3:family4?4:family5?5:0,supportingContext:!!supportingFamily,
+    return {...c,textInfo,registration,expectedUnitDigest,wave1:!!family,wave:family1?1:family2?2:family3?3:family4?4:family5?5:0,supportingContext:!!supportingFamily,
         supportingSourceFamily:supportingFamily?(supportingFamily.sourceKind==='TOAN_THU_J2'?'SUPPORTING_TOAN_THU':supportingFamily.sourceKind==='SUPPORTING_LEVEL_C_DERIVED'?'SUPPORTING_LEVEL_C_DERIVED':'SUPPORTING_T1'):null,quanLocR2:!!familyR2};
 }
 /**
@@ -210,7 +349,7 @@ function compile(c) {
         // Wave2 catalogs list several arms per source line; evidence is one locator per distinct line.
         if(c.wave===2)exclusionLines=exclusionLines.filter((ref,i,all)=>all.findIndex(x=>x.line===ref.line)===i);
         const evidence=exclusionLines.length?exclusionLines.map(ref=>{
-            const line=c.sourceText.replaceAll('\r\n','\n').split('\n')[ref.line-1];
+            const line=c.textInfo.lines[ref.line-1];
             const digest=hash(line);if(ref.lfLineSha256&&digest!==ref.lfLineSha256)fail('SOURCE_INTEGRITY_FAILURE');
             return {...locator,startLine:ref.line,endLine:ref.line,hash:digest};
         }):[locator];
@@ -259,11 +398,23 @@ function compile(c) {
 }
 export function validateP2EncodedUnit(input, context) {
     try {
-        const unit = snap(input), c = checkedContext(context), expected = compile(c);
+        const unit = snapshotP2ReadOnly(input), c = checkedContext(context), expected = compile(c);
         if (!schema(unit)) fail('SCHEMA_VIOLATION');
         if (!isDeepStrictEqual(unit, expected.unit)) fail('P2_ENCODING_MISMATCH');
         return freeze({ valid: true, errors: [] });
     } catch (e) { return freeze({ valid: false, errors: [{ path: '/', code: e.message }] }); }
+}
+export function validateAndCompileP2Placement(input, context) {
+    try {
+        const unit = snapshotP2ReadOnly(input), c = checkedContext(context), output = compile(c);
+        if (!schema(unit)) fail('SCHEMA_VIOLATION');
+        if (!isDeepStrictEqual(unit, output.unit)) fail('P2_ENCODING_MISMATCH');
+        return {
+            valid: true, errors: [], contextSnapshot: c,
+            compiled: freeze({ valid: true, errors: [], ...output, sourceArchive: c.raw,
+                ...(c.wave1?{wave1:true,interpretationAllowed:c.registration.positiveUnitIds.includes(c.raw.unitId)}:{}),...(c.wave===2?{wave:2}:{}),...(c.wave===3?{wave:3}:{}),...(c.wave===4?{wave:4}:{}),...(c.wave===5?{wave:5}:{}),...(c.supportingContext?{sourceFamily:c.supportingSourceFamily}:{}) })
+        };
+    } catch (e) { return { valid: false, errors: [{ path: '/', code: e.message }], contextSnapshot: null, compiled: null }; }
 }
 export function compileP2Placement(context) {
     try {
@@ -277,11 +428,11 @@ export function loadP2EncodingInputs(root) {
     const read = file => JSON.parse(readFileSync(resolve(root, file), 'utf8'));
     const packet = read(packetRef);
     if (reviewedDigest(packet) !== pins.packet) fail('P2_PACKET_MISMATCH');
-    const source = read('docs/knowledge/research/contextual-stars-v2/SPECS.json').sources.J2;
-    if (reviewedDigest(source) !== pins.source) fail('P2_SOURCE_DESCRIPTOR_MISMATCH');
+    const source = freeze(read('docs/knowledge/research/contextual-stars-v2/SPECS.json').sources.J2);
+    if (cachedFrozenReviewedDigest(source) !== pins.source) fail('P2_SOURCE_DESCRIPTOR_MISMATCH');
     return { packet, source, sourceText: readFileSync(resolve(root, source.path), 'utf8'),
-        p1Conventions: read('docs/knowledge/research/v3-domain-rulings-p1/conventions.json'),
-        p2Conventions: read('docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json') };
+        p1Conventions: freeze(read('docs/knowledge/research/v3-domain-rulings-p1/conventions.json')),
+        p2Conventions: freeze(read('docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json')) };
 }
 
 export function buildP2Staging(root) {

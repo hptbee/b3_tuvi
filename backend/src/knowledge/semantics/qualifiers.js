@@ -2,10 +2,11 @@
 // Spec: docs/engineering/semantic-engine/B_QUALIFIERS.md
 // Contract: docs/engineering/CLAIM_SEMANTICS_CONTRACT.md section 2.
 //
-// The condition evaluator is injected (`options.evaluate`); this module imports no project code.
+// The condition evaluator is injected (`options.evaluate`); only the pure plainSnapshot helper is imported.
 // Nothing here is wired into routes, the pipeline, eligibility or public output.
 
 import { types } from 'node:util';
+import { snapshotData } from './plainSnapshot.js';
 
 export const QUALIFIER_KINDS =Object.freeze([
   'MANDATORY_CONDITION',
@@ -29,43 +30,6 @@ const isPlainObject = (v) => {
   return proto === Object.prototype || proto === null;
 };
 const isNonEmptyString = (v) => typeof v === 'string' && v.trim().length > 0;
-
-// Plain-data deep copy (same intent as conditional/contract.js copyData, kept
-// local so this module has no project imports). Accepts only null, booleans,
-// finite numbers, strings, plain objects and dense arrays whose own properties
-// are enumerable data properties. Rejects accessors, Proxies, symbols, sparse
-// arrays (holes), cycles, class instances and prototype-pollution keys.
-// Never throws; returns {ok, value}.
-function snapshotData(value, { nodes = 8192, depth = 32 } = {}) {
-  let count = 0;
-  const path = new Set();
-  const copy = (v, level) => {
-    if (++count > nodes || level > depth) throw new Error('limit');
-    if (v === null || typeof v === 'boolean' || (typeof v === 'number' && Number.isFinite(v))) return v;
-    if (typeof v === 'string') return v;
-    if (typeof v !== 'object' || types.isProxy(v) || path.has(v)) throw new Error('invalid');
-    const isArr = Array.isArray(v);
-    if (!isArr && !isPlainObject(v)) throw new Error('invalid');
-    path.add(v);
-    if (Reflect.ownKeys(v).some((k) => typeof k !== 'string')) throw new Error('symbol');
-    const descriptors = Object.getOwnPropertyDescriptors(v);
-    const keys = Object.keys(descriptors).filter((k) => !(isArr && k === 'length'));
-    if (isArr && (keys.length !== v.length || keys.some((k, i) => k !== String(i)))) throw new Error('sparse');
-    const out = isArr ? [] : {};
-    for (const key of keys) {
-      const d = descriptors[key];
-      if (!d.enumerable || !Object.hasOwn(d, 'value') || key === '__proto__' || key === 'constructor' || key === 'prototype') throw new Error('property');
-      out[key] = copy(d.value, level + 1);
-    }
-    path.delete(v);
-    return out;
-  };
-  try {
-    return { ok: true, value: copy(value, 0) };
-  } catch {
-    return { ok: false, value: undefined };
-  }
-}
 
 // Contract 4.2/4.3: an approval carries an owner-decision id, two or more
 // distinct reviewers and a cohort evidence tuple [year, month, day, hour, gender].
