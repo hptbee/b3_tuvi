@@ -114,6 +114,15 @@
     "breakAndRescueBothPreservedNonNetted": true,
     "allTaxonomyMappingsValid": true
   },
+  "securityAndReviewRegressions": {
+    "f1NoSelfTransitionOnUnresolvedAxes": true,
+    "f2DecodesCanonicalV3ReleaseTokens": true,
+    "f3Sec03HostileHandleInvalidHandleAndForgedProbe": true,
+    "f4EmptyLifecycleInputFailsClosed": true,
+    "f5Sec01RawUncertainCalendarAndCanonicalForwarding": true,
+    "sec02ProtoKeysAndHostileContextRejected": true,
+    "sec04ReconcileSpoofAndMissingRepoRootFailClosed": true
+  },
   "phaseB4FdP328HandoffPin": {
     "artifactPath": "docs/engineering/research-wave26/formation-lifecycle-and-pilots/fd-p3-28-release-ready-handoff.v1.json",
     "artifactSha256": "a82651e49a82285b0aeebb48f5cb2b637bb3fd53b769ae6b0666c6e9a67369ae",
@@ -137,5 +146,5 @@
   "winnerProfileId": null,
   "sourceAuthentication": "UNRESOLVED",
   "rights": "UNRESOLVED",
-  "artifactSha256": "7f01dc4aed7fc48440c1234b2a9ae1dc7b88744c0926aa11155f6317e4e4bd5d"
+  "artifactSha256": "d47eb72d6758c5620758ffdacaef1d380109d9f8eadf0d0a90aa87fce46d6dee"
 }

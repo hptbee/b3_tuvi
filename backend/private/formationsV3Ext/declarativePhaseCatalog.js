@@ -64,6 +64,12 @@ const ALLOWED_EVAL_OPTIONS = new Set([
     'probeToken',
     'tuHoaProfileId',
     'schoolProfileId',
+    'hour',
+    'hourBranch',
+    'chiHour',
+    'yearStem',
+    'canYear',
+    'birthContext',
     'birthTime',
     'birthStem',
     'gender',
@@ -999,29 +1005,100 @@ export function getDeclarativePhaseSpec(formationIdOrSpecId) {
     return SPEC_LOOKUP.get(formationIdOrSpecId) ?? null;
 }
 
-function detectCalendarUncertainty(chartObj, provenanceObj) {
+function safeDataProp(obj, key) {
+    if (obj === null || typeof obj !== 'object' || types.isProxy(obj) || FORBIDDEN_PROTO_KEYS.has(key)) {
+        return { ok: false, present: false, value: undefined };
+    }
+    try {
+        const d = Object.getOwnPropertyDescriptor(obj, key);
+        if (!d) return { ok: true, present: false, value: undefined };
+        if (d.get !== undefined || d.set !== undefined) return { ok: false, present: true, value: undefined };
+        return { ok: true, present: true, value: d.value };
+    } catch {
+        return { ok: false, present: false, value: undefined };
+    }
+}
+
+function hasHostileShallowOwnProps(obj) {
+    if (obj === null || typeof obj !== 'object' || types.isProxy(obj)) return true;
+    try {
+        if (Object.getOwnPropertySymbols(obj).length > 0) return true;
+        for (const k of Object.getOwnPropertyNames(obj)) {
+            if (FORBIDDEN_PROTO_KEYS.has(k)) return true;
+            const d = Object.getOwnPropertyDescriptor(obj, k);
+            if (!d || d.get !== undefined || d.set !== undefined || !d.enumerable) return true;
+        }
+        return false;
+    } catch {
+        return true;
+    }
+}
+
+function detectCalendarUncertainty(chartObj, provenanceObj, optionsProvenance = null) {
     if (
         chartObj?.lunarYearUncertain === true
         || chartObj?.calendarBoundaryUncertain === true
+        || chartObj?.calendar?.lunarYearUncertain === true
+        || chartObj?.calendar?.calendarBoundaryUncertain === true
+        || chartObj?.calendar?.certainty === 'BOUNDARY_UNCERTAIN'
         || provenanceObj?.lunarYearUncertain === true
         || provenanceObj?.calendarBoundaryUncertain === true
+        || optionsProvenance?.lunarYearUncertain === true
+        || optionsProvenance?.calendarBoundaryUncertain === true
         || chartObj?.lunar?.yearBoundaryUncertain === true
         || chartObj?.lunar?.lunarYearUncertain === true
         || chartObj?.lunar?.calendarBoundaryUncertain === true
     ) {
         return { uncertain: true, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
     }
-    const solar = chartObj?.input?.solar ?? chartObj?.birthContext?.solar ?? chartObj?.solar ?? null;
-    if (
-        solar
-        && Number.isInteger(solar.year)
-        && Number.isInteger(solar.month)
-        && Number.isInteger(solar.day)
-        && isB3LunarYearUncertain({ year: solar.year, month: solar.month, day: solar.day })
-    ) {
-        return { uncertain: true, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
+    const solarCandidates = [
+        chartObj?.input,
+        chartObj?.input?.solar,
+        chartObj?.birthContext?.solar,
+        chartObj?.solar,
+        chartObj?.calendar?.solar,
+    ];
+    for (const solar of solarCandidates) {
+        if (
+            solar
+            && typeof solar === 'object'
+            && Number.isInteger(solar.year)
+            && Number.isInteger(solar.month)
+            && Number.isInteger(solar.day)
+            && isB3LunarYearUncertain({ year: solar.year, month: solar.month, day: solar.day })
+        ) {
+            return { uncertain: true, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
+        }
     }
     return { uncertain: false, reasonCode: null };
+}
+
+function extractCanonicalBirthForwarding(options) {
+    const out = {};
+    if (options.hour !== undefined) out.hour = options.hour;
+    if (options.hourBranch !== undefined) out.hourBranch = options.hourBranch;
+    if (options.chiHour !== undefined) out.chiHour = options.chiHour;
+    if (options.yearStem !== undefined) out.yearStem = options.yearStem;
+    if (options.canYear !== undefined) out.canYear = options.canYear;
+    if (options.gender !== undefined) out.gender = options.gender;
+    if (options.birthContext !== undefined) out.birthContext = options.birthContext;
+
+    // Backwards-compatible mapping from convenience keys into canonical prepareFormationChartV3Ext keys
+    if (options.birthTime !== undefined) {
+        if (Number.isInteger(options.birthTime) && out.hour === undefined) {
+            out.hour = options.birthTime;
+        } else if (typeof options.birthTime === 'string' && out.hourBranch === undefined) {
+            out.hourBranch = options.birthTime;
+        } else if (isPlainRecord(options.birthTime)) {
+            if (options.birthTime.hour !== undefined && out.hour === undefined) out.hour = options.birthTime.hour;
+            if (options.birthTime.hourBranch !== undefined && out.hourBranch === undefined) out.hourBranch = options.birthTime.hourBranch;
+            if (options.birthTime.chiHour !== undefined && out.chiHour === undefined) out.chiHour = options.birthTime.chiHour;
+        }
+    }
+    if (options.birthStem !== undefined && out.yearStem === undefined) {
+        out.yearStem = options.birthStem;
+    }
+    return out;
 }
 
 function resolvePreparedHandle(rawChart, options) {
@@ -1030,24 +1107,46 @@ function resolvePreparedHandle(rawChart, options) {
     }
     const existingExtRecord = formationChartRecordV3Ext(rawChart);
     if (existingExtRecord) {
+        if (existingExtRecord.valid !== true) {
+            return { ok: false, reasonCode: 'INVALID_PREPARED_HANDLE' };
+        }
         return { ok: true, handle: rawChart, chart: existingExtRecord.chart, provenance: existingExtRecord.provenance };
     }
     const existingV1Record = formationChartRecord(rawChart);
     if (existingV1Record) {
+        if (existingV1Record.valid !== true) {
+            return { ok: false, reasonCode: 'INVALID_PREPARED_HANDLE' };
+        }
         return { ok: true, handle: rawChart, chart: existingV1Record.chart, provenance: existingV1Record.provenance };
     }
-    if (isPlainRecord(rawChart) && rawChart.handle) {
-        const recExt = formationChartRecordV3Ext(rawChart.handle);
-        if (recExt) return { ok: true, handle: rawChart.handle, chart: recExt.chart, provenance: recExt.provenance };
-        const recV1 = formationChartRecord(rawChart.handle);
-        if (recV1) return { ok: true, handle: rawChart.handle, chart: recV1.chart, provenance: recV1.provenance };
+    if (!isPlainRecord(rawChart) || hasHostileShallowOwnProps(rawChart)) {
+        return { ok: false, reasonCode: 'HOSTILE_CHART_DESCRIPTOR' };
     }
+    const handleProp = safeDataProp(rawChart, 'handle');
+    if (!handleProp.ok) {
+        return { ok: false, reasonCode: 'HOSTILE_CHART_DESCRIPTOR' };
+    }
+    if (handleProp.present && handleProp.value && typeof handleProp.value === 'object' && !types.isProxy(handleProp.value)) {
+        const recExt = formationChartRecordV3Ext(handleProp.value);
+        if (recExt) {
+            if (recExt.valid !== true) return { ok: false, reasonCode: 'INVALID_PREPARED_HANDLE' };
+            return { ok: true, handle: handleProp.value, chart: recExt.chart, provenance: recExt.provenance };
+        }
+        const recV1 = formationChartRecord(handleProp.value);
+        if (recV1) {
+            if (recV1.valid !== true) return { ok: false, reasonCode: 'INVALID_PREPARED_HANDLE' };
+            return { ok: true, handle: handleProp.value, chart: recV1.chart, provenance: recV1.provenance };
+        }
+        return { ok: false, reasonCode: 'INVALID_PREPARED_HANDLE' };
+    }
+    if (hasHostileDescriptors(rawChart)) {
+        return { ok: false, reasonCode: 'HOSTILE_CHART_DESCRIPTOR' };
+    }
+    const canonicalForward = extractCanonicalBirthForwarding(options);
     const prepared = prepareFormationChartV3Ext({
         chart: rawChart,
         provenance: options.provenance ?? { kind: 'ENGINE_CAST' },
-        ...(options.birthTime !== undefined ? { birthTime: options.birthTime } : {}),
-        ...(options.birthStem !== undefined ? { birthStem: options.birthStem } : {}),
-        ...(options.gender !== undefined ? { gender: options.gender } : {}),
+        ...canonicalForward,
     });
     if (!prepared.valid || !prepared.handle) {
         const firstErr = prepared.errors?.[0];
@@ -1055,7 +1154,10 @@ function resolvePreparedHandle(rawChart, options) {
         return { ok: false, reasonCode: errCode };
     }
     const rec = formationChartRecordV3Ext(prepared.handle);
-    return { ok: true, handle: prepared.handle, chart: rec?.chart ?? rawChart, provenance: rec?.provenance ?? null };
+    if (!rec || rec.valid !== true) {
+        return { ok: false, reasonCode: 'INVALID_PREPARED_HANDLE' };
+    }
+    return { ok: true, handle: prepared.handle, chart: rec.chart ?? rawChart, provenance: rec.provenance ?? null };
 }
 
 function evaluateSinglePhaseAst(phase, handle, treeOptions) {
@@ -1148,6 +1250,22 @@ export function evaluateFormationLifecycleDeclarative(chart, formationId, option
         }
     }
 
+    if (options !== undefined && Object.hasOwn(options, 'probeToken') && options.probeToken !== undefined) {
+        if (!isInertSpecProbeToken(options.probeToken)) {
+            return deepFreeze({
+                schema: DECLARATIVE_PHASE_CATALOG_SCHEMA,
+                ok: false,
+                formationId: typeof formationId === 'string' ? formationId : null,
+                primaryLifecycleState: 'EXPLICITLY_UNRESOLVED',
+                activeStates: ['EXPLICITLY_UNRESOLVED'],
+                reasonCodes: ['AUTHORITY_SPOOF_REJECTED'],
+                bothBreakAndRescuePreserved: true,
+                contradictoryEvidencePreserved: true,
+                ...CANONICAL_LIFECYCLE_GOVERNANCE_LOCKS,
+            });
+        }
+    }
+
     const spec = getDeclarativePhaseSpec(formationId);
     if (!spec) {
         return deepFreeze({
@@ -1181,7 +1299,7 @@ export function evaluateFormationLifecycleDeclarative(chart, formationId, option
         });
     }
 
-    const cal = detectCalendarUncertainty(prepared.chart, prepared.provenance);
+    const cal = detectCalendarUncertainty(prepared.chart, prepared.provenance, options?.provenance ?? null);
     if (cal.uncertain) {
         const calLifecycle = computeCanonicalLifecycleState({
             formationId: spec.formationId,

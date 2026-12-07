@@ -39,6 +39,7 @@ import {
 import {
     createInertSpecProbeToken,
     validateTreeV3Ext,
+    prepareFormationChartV3Ext,
     castWitnessChart,
 } from '../../../../backend/private/formationsV3Ext/index.js';
 import {
@@ -213,12 +214,11 @@ export function buildFdP328HandoffArtifact() {
     const advSpoofDeclarative = evaluateFormationLifecycleDeclarative(pos1.w.handle, 'combo_28', { forceRelease: true });
 
     // Calendar uncertainty control (2117-02-01 is in b3Calendar lunarYearUncertain)
+    // Exercised directly on raw ENGINE_CAST chart WITHOUT options.provenance (F5 / SEC-01)
     const uncertainDate = { year: 2117, month: 2, day: 1, hour: 12, gender: 1 };
     const uncertainFlag = isB3LunarYearUncertain({ year: 2117, month: 2, day: 1 });
     const uncertainCast = castWitnessChart(uncertainDate);
-    const uncertainEval = evaluateFormationLifecycleDeclarative(uncertainCast.chart, 'combo_28', {
-        provenance: { kind: 'ENGINE_CAST', lunarYearUncertain: true },
-    });
+    const uncertainEval = evaluateFormationLifecycleDeclarative(uncertainCast.chart, 'combo_28');
 
     const controls = {
         positive: [
@@ -788,6 +788,112 @@ export function buildWave26MasterArtifact(fdP328Artifact, cohortsArtifact) {
             d46Cw16.activeStates.includes('FULLY_SATISFIED_THANH_CACH') && p46Cw16.ok === true,
     };
 
+    // Targeted security & correctness regression checks (F1-F5 & SEC-01..04)
+    const f1ReinfUnres = computeCanonicalLifecycleState({
+        formationId: 'combo_01',
+        definitionId: 'FD-01',
+        baseStructure: { status: M, sourceSupported: true, evidenceRefs: ['f1#base'] },
+        establishment: { status: M, sourceSupported: true, evidenceRefs: ['f1#est'] },
+        reinforcement: { status: U, sourceSupported: true, evidenceRefs: ['f1#reinf'] },
+    });
+    const f1BrkUnres = computeCanonicalLifecycleState({
+        formationId: 'combo_01',
+        definitionId: 'FD-01',
+        baseStructure: { status: M, sourceSupported: true, evidenceRefs: ['f1#base'] },
+        establishment: { status: M, sourceSupported: true, evidenceRefs: ['f1#est'] },
+        breaker: { status: U, sourceSupported: true, evidenceRefs: ['f1#brk'] },
+    });
+    const f1TransUnres = computeCanonicalLifecycleState({
+        formationId: 'combo_01',
+        definitionId: 'FD-01',
+        baseStructure: { status: M, sourceSupported: true, evidenceRefs: ['f1#base'] },
+        establishment: { status: M, sourceSupported: true, evidenceRefs: ['f1#est'] },
+        transformation: { status: U, sourceSupported: true, evidenceRefs: ['f1#trans'] },
+    });
+    const f1NoSelfTransition = [f1ReinfUnres, f1BrkUnres, f1TransUnres].every((res) => {
+        const unresTr = res.transitions.find((t) => t.toState === 'EXPLICITLY_UNRESOLVED');
+        return Boolean(unresTr && unresTr.fromState === 'FULLY_SATISFIED_THANH_CACH' && unresTr.fromState !== 'EXPLICITLY_UNRESOLVED');
+    });
+
+    const f4Empty = computeCanonicalLifecycleState({});
+    const f4EmptyFailsClosed =
+        f4Empty.ok === false
+        && f4Empty.primaryLifecycleState === 'EXPLICITLY_UNRESOLVED'
+        && f4Empty.activeStates.length === 1
+        && f4Empty.activeStates[0] === 'EXPLICITLY_UNRESOLVED'
+        && f4Empty.axes.unresolved.present === true
+        && f4Empty.reasonCodes.includes('NO_BASE_OR_ESTABLISHMENT_SIGNAL_SPECIFIED');
+
+    let hostileHandleGetterInvoked = false;
+    const hostileHandleChart = {
+        get handle() {
+            hostileHandleGetterInvoked = true;
+            throw new Error('HOSTILE_HANDLE_GETTER_TRAP');
+        },
+    };
+    const f3HostileHandle = evaluateFormationLifecycleDeclarative(hostileHandleChart, 'combo_28');
+    const invalidPrepared = prepareFormationChartV3Ext(null);
+    const f3InvalidHandle = evaluateFormationLifecycleDeclarative(invalidPrepared.handle, 'combo_28');
+    const f3ForgedProbe = evaluateFormationLifecycleDeclarative(w01Clean.handle, 'combo_28', {
+        probeToken: { isInertSpecProbe: true, d3TuHoaActive: true },
+    });
+    const f3Sec03Passed =
+        hostileHandleGetterInvoked === false
+        && f3HostileHandle.ok === false
+        && f3HostileHandle.reasonCodes.includes('HOSTILE_CHART_DESCRIPTOR')
+        && f3InvalidHandle.ok === false
+        && f3InvalidHandle.reasonCodes.includes('INVALID_PREPARED_HANDLE')
+        && f3ForgedProbe.ok === false
+        && f3ForgedProbe.reasonCodes.includes('AUTHORITY_SPOOF_REJECTED');
+
+    const f5RawUncertainCast = castWitnessChart({ year: 2117, month: 2, day: 1, hour: 12, gender: 1 });
+    const f5RawUncertain = evaluateFormationLifecycleDeclarative(f5RawUncertainCast.chart, 'combo_28');
+    const f5HandleWithUncertainProv = evaluateFormationLifecycleDeclarative(w01Clean.handle, 'combo_28', {
+        provenance: { kind: 'ENGINE_CAST', lunarYearUncertain: true },
+    });
+    const f5CanonicalForward = evaluateFormationLifecycleDeclarative(w10Day.chart, 'combo_10', {
+        probeToken: probeD3,
+        hour: 12,
+        yearStem: 'Nhâm',
+    });
+    const f5Sec01Passed =
+        f5RawUncertain.ok === false
+        && f5RawUncertain.primaryLifecycleState === 'EXPLICITLY_UNRESOLVED'
+        && f5RawUncertain.reasonCodes.includes('LUNAR_YEAR_BOUNDARY_UNCERTAIN')
+        && f5HandleWithUncertainProv.ok === false
+        && f5HandleWithUncertainProv.reasonCodes.includes('LUNAR_YEAR_BOUNDARY_UNCERTAIN')
+        && f5CanonicalForward.ok === true
+        && f5CanonicalForward.activeStates.includes('FULLY_SATISFIED_THANH_CACH');
+
+    const sec02ToString = adaptLegacyTaxonomyState('FORMATIONS_V3_STRUCTURE', 'toString');
+    const sec02Proto = adaptLegacyTaxonomyState('FORMATIONS_V3_STRUCTURE', '__proto__');
+    const sec02Ctor = adaptLegacyTaxonomyState('FORMATIONS_V3_STRUCTURE', 'constructor');
+    const sec02SpoofCtx = adaptLegacyTaxonomyState('FORMATIONS_V3_STRUCTURE', 'THANH_CACH_STRUCTURAL', { forceRelease: true });
+    const sec02Passed =
+        sec02ToString.ok === false
+        && sec02Proto.ok === false
+        && sec02Ctor.ok === false
+        && sec02SpoofCtx.ok === false
+        && sec02SpoofCtx.reasonCodes.includes('AUTHORITY_SPOOF_REJECTED');
+
+    const sec04SpoofOpts = reconcile63FormationCatalogLifecycle({ forceRelease: true });
+    const sec04MissingRoot = reconcile63FormationCatalogLifecycle({ repoRoot: 'nonexistent-wave26-repo-root-sentinel' });
+    const sec04Passed =
+        sec04SpoofOpts.ok === false
+        && sec04SpoofOpts.reasonCodes.includes('AUTHORITY_SPOOF_REJECTED')
+        && sec04MissingRoot.ok === false
+        && sec04MissingRoot.reasonCodes.includes('REPO_ROOT_READ_FAILED');
+
+    const securityAndReviewRegressions = {
+        f1NoSelfTransitionOnUnresolvedAxes: f1NoSelfTransition,
+        f2DecodesCanonicalV3ReleaseTokens: catalog63.ok === true && catalog63.liveReleasedP3FormationsCount === 0 && catalog63.countsByClassification.RELEASED === 0,
+        f3Sec03HostileHandleInvalidHandleAndForgedProbe: f3Sec03Passed,
+        f4EmptyLifecycleInputFailsClosed: f4EmptyFailsClosed,
+        f5Sec01RawUncertainCalendarAndCanonicalForwarding: f5Sec01Passed,
+        sec02ProtoKeysAndHostileContextRejected: sec02Passed,
+        sec04ReconcileSpoofAndMissingRepoRootFailClosed: sec04Passed,
+    };
+
     const publicPrivateIsolationReport = verifyPublicToPrivateIsolationBoolean();
     const publicPrivateIsolated = publicPrivateIsolationReport?.passed === true;
     const allChecksPassed = Boolean(
@@ -795,6 +901,7 @@ export function buildWave26MasterArtifact(fdP328Artifact, cohortsArtifact) {
         && catalog63.countsByClassification.RELEASED === 0
         && Object.values(phaseB3Invariants).every((v) => v === true)
         && Object.values(declarativeParityChecks).every((v) => v === true)
+        && Object.values(securityAndReviewRegressions).every((v) => v === true)
         && fdP328Artifact.ok === true
         && cohortsArtifact.ok === true
         && publicPrivateIsolated === true
@@ -834,6 +941,7 @@ export function buildWave26MasterArtifact(fdP328Artifact, cohortsArtifact) {
         },
         phaseB2DeclarativeParityChecks: declarativeParityChecks,
         phaseB3Invariants,
+        securityAndReviewRegressions,
         phaseB4FdP328HandoffPin: {
             artifactPath: 'docs/engineering/research-wave26/formation-lifecycle-and-pilots/fd-p3-28-release-ready-handoff.v1.json',
             artifactSha256: fdP328Artifact.artifactSha256,

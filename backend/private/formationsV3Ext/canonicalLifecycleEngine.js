@@ -510,6 +510,16 @@ export function computeCanonicalLifecycleState(rawInput) {
     const reasonCodes = [...extraUnresolvedReasons];
 
     // Step 1: Base structural anchor vs Full establishment satisfaction (Invariant B3-1)
+    // F4: When neither baseStructure nor establishment is specified, fail closed consistently.
+    if (!baseStructure.specified && !establishment.specified) {
+        return failClosedLifecycleResult({
+            formationId,
+            definitionId,
+            name,
+            reasonCodes: [...extraUnresolvedReasons, 'NO_BASE_OR_ESTABLISHMENT_SIGNAL_SPECIFIED'],
+        });
+    }
+
     const baseMatch = baseStructure.specified
         ? baseStructure.status === M
         : establishment.status === M;
@@ -644,9 +654,10 @@ export function computeCanonicalLifecycleState(rawInput) {
         } else if (reinforcement.status === U) {
             reasonCodes.push(...reinforcement.reasonCodes, ...reinforcement.blockedOperands, 'REINFORCEMENT_UNRESOLVED');
             if (!activeStates.includes('EXPLICITLY_UNRESOLVED')) {
+                const prevState = activeStates[activeStates.length - 1] ?? 'BASE_STRUCTURAL_PRESENT';
                 activeStates.push('EXPLICITLY_UNRESOLVED');
                 transitions.push({
-                    fromState: activeStates[activeStates.length - 1] ?? 'BASE_STRUCTURAL_PRESENT',
+                    fromState: prevState,
                     toState: 'EXPLICITLY_UNRESOLVED',
                     trigger: 'REINFORCEMENT_GATED_UNRESOLVED',
                     evidenceRefs: uniqueOrdered([
@@ -681,9 +692,10 @@ export function computeCanonicalLifecycleState(rawInput) {
         } else if (breaker.status === U) {
             reasonCodes.push(...breaker.reasonCodes, ...breaker.blockedOperands, 'BREAKER_EVALUATION_UNRESOLVED');
             if (!activeStates.includes('EXPLICITLY_UNRESOLVED')) {
+                const prevState = activeStates[activeStates.length - 1] ?? 'BASE_STRUCTURAL_PRESENT';
                 activeStates.push('EXPLICITLY_UNRESOLVED');
                 transitions.push({
-                    fromState: activeStates[activeStates.length - 1] ?? 'BASE_STRUCTURAL_PRESENT',
+                    fromState: prevState,
                     toState: 'EXPLICITLY_UNRESOLVED',
                     trigger: 'BREAKER_GATED_UNRESOLVED',
                     evidenceRefs: uniqueOrdered([
@@ -724,9 +736,10 @@ export function computeCanonicalLifecycleState(rawInput) {
         } else if (transformation.status === U) {
             reasonCodes.push(...transformation.reasonCodes, ...transformation.blockedOperands, 'TRANSFORMATION_EVALUATION_UNRESOLVED');
             if (!activeStates.includes('EXPLICITLY_UNRESOLVED')) {
+                const prevState = activeStates[activeStates.length - 1] ?? 'BASE_STRUCTURAL_PRESENT';
                 activeStates.push('EXPLICITLY_UNRESOLVED');
                 transitions.push({
-                    fromState: activeStates[activeStates.length - 1] ?? 'BASE_STRUCTURAL_PRESENT',
+                    fromState: prevState,
                     toState: 'EXPLICITLY_UNRESOLVED',
                     trigger: 'TRANSFORMATION_GATED_UNRESOLVED',
                     evidenceRefs: uniqueOrdered([
@@ -892,8 +905,15 @@ export function computeCanonicalLifecycleState(rawInput) {
  * Losslessly adapts a state label from any of the 4 existing taxonomies into
  * `CANONICAL_FORMATION_LIFECYCLE_STATES` without silent promotion or netting.
  */
+const ALLOWED_ADAPT_CONTEXT_KEYS = new Set([
+    'evidenceRefs',
+    'fullConditionSatisfied',
+    'hasSourceSupportedBreaker',
+    'hasSourceSupportedTransformation',
+]);
+
 export function adaptLegacyTaxonomyState(sourceTaxonomy, rawState, context = {}) {
-    if (!SOURCE_TAXONOMY_IDS.includes(sourceTaxonomy) || typeof rawState !== 'string') {
+    if (arguments.length < 2 || arguments.length > 3 || !SOURCE_TAXONOMY_IDS.includes(sourceTaxonomy) || typeof rawState !== 'string') {
         return deepFreeze({
             ok: false,
             sourceTaxonomy: typeof sourceTaxonomy === 'string' ? sourceTaxonomy : null,
@@ -908,8 +928,7 @@ export function adaptLegacyTaxonomyState(sourceTaxonomy, rawState, context = {})
         });
     }
     const table = TAXONOMY_UNIFICATION_MAP[sourceTaxonomy];
-    const rule = table.stateMap[rawState];
-    if (!rule) {
+    if (!Object.hasOwn(table.stateMap, rawState)) {
         return deepFreeze({
             ok: false,
             sourceTaxonomy,
@@ -923,8 +942,56 @@ export function adaptLegacyTaxonomyState(sourceTaxonomy, rawState, context = {})
             ...CANONICAL_LIFECYCLE_GOVERNANCE_LOCKS,
         });
     }
+    const rule = table.stateMap[rawState];
 
-    const safeCtx = isPlainRecord(context) && !hasHostileDescriptors(context) ? context : {};
+    if (context !== undefined) {
+        if (!isPlainRecord(context) || hasHostileDescriptors(context)) {
+            return deepFreeze({
+                ok: false,
+                sourceTaxonomy,
+                rawState,
+                canonicalState: 'EXPLICITLY_UNRESOLVED',
+                activeStates: ['EXPLICITLY_UNRESOLVED'],
+                evidenceRefs: [`taxonomy:${sourceTaxonomy}:invalid-context`],
+                reasonCodes: ['INVALID_ADAPT_CONTEXT'],
+                bothBreakAndRescuePreserved: true,
+                contradictoryEvidencePreserved: true,
+                ...CANONICAL_LIFECYCLE_GOVERNANCE_LOCKS,
+            });
+        }
+        for (const k of Object.keys(context)) {
+            if (SPOOF_KEYS.has(k)) {
+                return deepFreeze({
+                    ok: false,
+                    sourceTaxonomy,
+                    rawState,
+                    canonicalState: 'EXPLICITLY_UNRESOLVED',
+                    activeStates: ['EXPLICITLY_UNRESOLVED'],
+                    evidenceRefs: [`taxonomy:${sourceTaxonomy}:spoof-rejected`],
+                    reasonCodes: ['AUTHORITY_SPOOF_REJECTED'],
+                    bothBreakAndRescuePreserved: true,
+                    contradictoryEvidencePreserved: true,
+                    ...CANONICAL_LIFECYCLE_GOVERNANCE_LOCKS,
+                });
+            }
+            if (!ALLOWED_ADAPT_CONTEXT_KEYS.has(k)) {
+                return deepFreeze({
+                    ok: false,
+                    sourceTaxonomy,
+                    rawState,
+                    canonicalState: 'EXPLICITLY_UNRESOLVED',
+                    activeStates: ['EXPLICITLY_UNRESOLVED'],
+                    evidenceRefs: [`taxonomy:${sourceTaxonomy}:unknown-context-key`],
+                    reasonCodes: [`UNKNOWN_ADAPT_CONTEXT_KEY:${k}`],
+                    bothBreakAndRescuePreserved: true,
+                    contradictoryEvidencePreserved: true,
+                    ...CANONICAL_LIFECYCLE_GOVERNANCE_LOCKS,
+                });
+            }
+        }
+    }
+
+    const safeCtx = context ?? {};
     const evidenceRefs = Array.isArray(safeCtx.evidenceRefs) && safeCtx.evidenceRefs.length > 0
         ? uniqueOrdered(safeCtx.evidenceRefs)
         : [`taxonomy:${sourceTaxonomy}:${rawState}`];
@@ -1006,10 +1073,42 @@ function classifyExternalBlockers(nonD2Reasons, disposition, combinationId) {
     return [...blockers].sort(compareStrings);
 }
 
+const ALLOWED_RECONCILE_OPTIONS = new Set(['repoRoot']);
+
+function decodeV3ReleaseCandidateUnitId(candidate) {
+    if (typeof candidate?.unitId === 'string' && candidate.unitId.length > 0) {
+        return candidate.unitId;
+    }
+    const token = candidate?.candidateId;
+    if (typeof token !== 'string' || !/^v3u-[A-Za-z0-9_-]+$/.test(token) || token.length > 176) {
+        return null;
+    }
+    try {
+        const decoded = new TextDecoder('utf-8', { fatal: true }).decode(Buffer.from(token.slice(4), 'base64url'));
+        const roundTrip = `v3u-${Buffer.from(decoded, 'utf8').toString('base64url')}`;
+        if (roundTrip !== token) return null;
+        return decoded;
+    } catch {
+        return null;
+    }
+}
+
+function slugFromFormationName(name) {
+    if (typeof name !== 'string' || name.length === 0) return null;
+    return name
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[đĐ]/g, 'd')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '_')
+        .replace(/^_+|_+$/g, '');
+}
+
 /**
  * Reconciles all 63/63 formation catalog entries (`combo_01..combo_63`) across all 10
  * required Phase B1 lifecycle classifications, explicitly verifying `RELEASED === 0`
- * so 63/63 catalog disposition is NEVER conflated with 63 released formations.
+ * on the current release artifact while dynamically decoding `v3-release.v1.json`
+ * `v3u-<base64url>` candidateId tokens so future P3 formation releases are accurately tracked.
  */
 export function reconcile63FormationCatalogLifecycle(options = {}) {
     if (arguments.length > 1 || (options !== undefined && (!isPlainRecord(options) || hasHostileDescriptors(options)))) {
@@ -1020,24 +1119,80 @@ export function reconcile63FormationCatalogLifecycle(options = {}) {
             ...CANONICAL_LIFECYCLE_GOVERNANCE_LOCKS,
         });
     }
-    const repoRoot = typeof options.repoRoot === 'string' && options.repoRoot.length > 0
+    if (options !== undefined) {
+        for (const k of Object.keys(options)) {
+            if (SPOOF_KEYS.has(k)) {
+                return deepFreeze({
+                    schema: CATALOG_63_LIFECYCLE_SCHEMA,
+                    ok: false,
+                    reasonCodes: ['AUTHORITY_SPOOF_REJECTED'],
+                    ...CANONICAL_LIFECYCLE_GOVERNANCE_LOCKS,
+                });
+            }
+            if (!ALLOWED_RECONCILE_OPTIONS.has(k)) {
+                return deepFreeze({
+                    schema: CATALOG_63_LIFECYCLE_SCHEMA,
+                    ok: false,
+                    reasonCodes: [`UNKNOWN_RECONCILE_OPTION:${k}`],
+                    ...CANONICAL_LIFECYCLE_GOVERNANCE_LOCKS,
+                });
+            }
+        }
+        if (Object.hasOwn(options, 'repoRoot') && options.repoRoot !== undefined) {
+            if (typeof options.repoRoot !== 'string' || options.repoRoot.trim().length === 0) {
+                return deepFreeze({
+                    schema: CATALOG_63_LIFECYCLE_SCHEMA,
+                    ok: false,
+                    reasonCodes: ['INVALID_REPO_ROOT'],
+                    ...CANONICAL_LIFECYCLE_GOVERNANCE_LOCKS,
+                });
+            }
+        }
+    }
+    const repoRoot = typeof options?.repoRoot === 'string' && options.repoRoot.length > 0
         ? options.repoRoot
         : DEFAULT_REPO_ROOT;
 
-    const combinationResearch = JSON.parse(
-        readFileSync(resolve(repoRoot, 'docs/knowledge/combination-research.json'), 'utf8')
-    );
-    const v3Release = JSON.parse(
-        readFileSync(resolve(repoRoot, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8')
-    );
-    const releasedP3UnitIds = new Set(
-        (v3Release.candidates ?? [])
-            .filter((c) => c?.publication === 'released' && typeof c?.unitId === 'string' && c.unitId.startsWith('P3:'))
-            .map((c) => c.unitId)
-    );
+    let combinationResearch;
+    let v3Release;
+    let sources;
+    try {
+        combinationResearch = JSON.parse(
+            readFileSync(resolve(repoRoot, 'docs/knowledge/combination-research.json'), 'utf8')
+        );
+        v3Release = JSON.parse(
+            readFileSync(resolve(repoRoot, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8')
+        );
+        sources = loadFormationSources(repoRoot, TRUSTED_FORMATION_DEFINITIONS);
+    } catch {
+        return deepFreeze({
+            schema: CATALOG_63_LIFECYCLE_SCHEMA,
+            ok: false,
+            reasonCodes: ['REPO_ROOT_READ_FAILED'],
+            ...CANONICAL_LIFECYCLE_GOVERNANCE_LOCKS,
+        });
+    }
+
+    const releasedP3UnitIds = new Set();
+    const releasedP3FormationIds = new Set();
+    const releasedP3DefinitionIds = new Set();
+    const releasedP3Slugs = new Set();
+    for (const c of v3Release.candidates ?? []) {
+        if (c?.publication !== 'released') continue;
+        const unitId = decodeV3ReleaseCandidateUnitId(c);
+        if (!unitId || !unitId.startsWith('P3:')) continue;
+        releasedP3UnitIds.add(unitId);
+        if (typeof c?.publicContent?.formationId === 'string') {
+            releasedP3FormationIds.add(c.publicContent.formationId);
+        }
+        if (typeof c?.publicContent?.definitionId === 'string') {
+            releasedP3DefinitionIds.add(c.publicContent.definitionId);
+        }
+        const m = /^P3:formation:([a-z0-9_]+):/.exec(unitId);
+        if (m) releasedP3Slugs.add(m[1]);
+    }
 
     const partitionCheck = verifyTrungChau63CatalogDisposition();
-    const sources = loadFormationSources(repoRoot, TRUSTED_FORMATION_DEFINITIONS);
     const researchByCombo = new Map((combinationResearch.entries ?? []).map((e) => [e.combinationId, e]));
     const defsByCombo = new Map();
     for (const def of TRUSTED_FORMATION_DEFINITIONS) {
@@ -1095,7 +1250,10 @@ export function reconcile63FormationCatalogLifecycle(options = {}) {
         // authored candidate P3C-28-02, and active Scope-004 MDC-D2/1 keys.
         const isReviewReady = combinationId === 'combo_28' && conditionsComplete && hasCompleteSourceEvidence;
         const isReleaseEligible = isReviewReady; // Pending independent carbon-high-editorial Q1-Q8 approval + v3Release wiring
-        const isReleased = false; // Verified against v3-release.v1.json (0 P3 units released)
+        const comboSlug = slugFromFormationName(disp?.name ?? research?.combinationName ?? null);
+        const isReleased = releasedP3FormationIds.has(combinationId)
+            || v3Defs.some((d) => releasedP3DefinitionIds.has(d.definitionId))
+            || (comboSlug !== null && releasedP3Slugs.has(comboSlug));
 
         const allNonD2Reasons = uniqueSorted(defDiagnostics.flatMap((d) => d.nonD2BlockingReasons));
         const externalBlockers = classifyExternalBlockers(allNonD2Reasons, disp?.disposition, combinationId);

@@ -14,7 +14,7 @@
   - `18` declarative AST phase specs (`FD-P3-28`, Tier-1 `FD-V07`/`FD-V12A`/`FD-V55A`, Tier-2 `pureGeometrySpecs7`, and flagship contrasts `combo_01`, `combo_10`, `combo_15`, `combo_22`, `combo_41a`, `combo_44`, `combo_46`) validated via `validateTreeV3Ext` and evaluated via `evaluateTreeV3Ext`.
 - **Priority P0 `FD-P3-28` Handoff:** [`FD_P3_28_ANTI1_HANDOFF.md`](./FD_P3_28_ANTI1_HANDOFF.md) & [`fd-p3-28-release-ready-handoff.v1.json`](./fd-p3-28-release-ready-handoff.v1.json) (`artifactSha256`: `a82651e49a82285b0aeebb48f5cb2b637bb3fd53b769ae6b0666c6e9a67369ae`)
 - **Phase B5 Tier-1 & Tier-2 Cohorts Handoff:** [`NEXT_COHORTS_ANTI1_HANDOFF.md`](./NEXT_COHORTS_ANTI1_HANDOFF.md) & [`tier1-d2p3-and-tier2-w1-cohorts.v1.json`](./tier1-d2p3-and-tier2-w1-cohorts.v1.json) (`artifactSha256`: `84434cedd4dbeb9e51d6070f1156d154ef49791aafac56120b07424c2826825a`)
-- **Master Wave 26 Verification Artifact & Builder:** [`wave26-formation-lifecycle-and-pilots.v1.json`](./wave26-formation-lifecycle-and-pilots.v1.json) (`artifactSha256`: `7f01dc4aed7fc48440c1234b2a9ae1dc7b88744c0926aa11155f6317e4e4bd5d`) & [`build-and-verify.mjs`](./build-and-verify.mjs)
+- **Master Wave 26 Verification Artifact & Builder:** [`wave26-formation-lifecycle-and-pilots.v1.json`](./wave26-formation-lifecycle-and-pilots.v1.json) (`artifactSha256`: `d47eb72d6758c5620758ffdacaef1d380109d9f8eadf0d0a90aa87fce46d6dee`) & [`build-and-verify.mjs`](./build-and-verify.mjs)
 
 ---
 
@@ -48,7 +48,7 @@
 
 ## 4. Five-Point Handoff to Anti 2 (Knowledge Production)
 
-1. **Scope & Artifact:** Consume [`NEXT_COHORTS_ANTI1_HANDOFF.md`](./NEXT_COHORTS_ANTI1_HANDOFF.md) (`84434ced...`) and [`wave26-formation-lifecycle-and-pilots.v1.json`](./wave26-formation-lifecycle-and-pilots.v1.json) (`7f01dc4a...`).
+1. **Scope & Artifact:** Consume [`NEXT_COHORTS_ANTI1_HANDOFF.md`](./NEXT_COHORTS_ANTI1_HANDOFF.md) (`84434ced...`) and [`wave26-formation-lifecycle-and-pilots.v1.json`](./wave26-formation-lifecycle-and-pilots.v1.json) (`d47eb72d...`).
 2. **Tier-1 Editorial Prep:** Verify the `3` `INERT`/`WITHHELD` Vietnamese candidate drafts (`P3C-07-DRAFT-01`, `P3C-12-DRAFT-01`, `P3C-55-DRAFT-01`) against their pinned `phu-giai/88`, `phu-giai/83`, and `phu-giai/70` spans once Carbon High resolves `D2P-3`.
 3. **Tier-2 Primary W1 Verification:** Complete dual-blind primary W1 transcription and classical reading verification for all `7` `pureGeometrySpecs7` entries (`RF-P1-W1-patterns-19/20`, `dinggui-04/05/18`, `dingfu-03/05`) using their live-verified `spanLfSha256` pins.
 4. **Non-Negotiable Honesty & Rights Locks:** Preserve `sourceAuthentication: "UNRESOLVED"`, `rights: "UNRESOLVED"`, `OD-INTERP-01/02` polarity fidelity, and `0/63` released accounting until `b3-release-policy/3` approvals land.
