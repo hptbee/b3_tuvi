@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithfully projects Dia Kiep general profile (line 7 of supporting-general-basis-79.txt and supporting-star-release.v1.json) to Tu Tuc with canonical J2-601 and J2-604 section scope notices and citation pins."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID 4cc1113f-674a-483d-a1df-c1d8ed288ef0, profile carbon-high-editorial, model gemini-4-carbon-high, bundle v3u-UDI6ZGlhX2tpZXA6dHVfdHVjOjE.bundle.json (reviewedDigest 2e60a91e258c69f7bf6046f4c49aea5b8315c6d05679f684450929a630cf7f54); cross-checked supporting-general-basis-79.txt, SUP-LEVELC.ai-delegated.v2.json, supporting-star-release.v1.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "2e60a91e258c69f7bf6046f4c49aea5b8315c6d05679f684450929a630cf7f54",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6ZGlhX2tpZXA6dHVfdHVjOjE",
+  "summary": "Approved P2:dia_kiep:tu_tuc:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01; all 7 dimensions pass with unfavourable polarity preserved, J2-601/J2-604 Tu Tuc scope notices included and cited, zero fertility predictions, and unresolved provenance/rights maintained.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

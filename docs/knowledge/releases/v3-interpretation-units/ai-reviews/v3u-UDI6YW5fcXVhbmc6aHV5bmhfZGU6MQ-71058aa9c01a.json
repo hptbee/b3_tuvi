@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Controlled MDC-LEVELC/1 derived projection faithfully reflects released general profile of an_quang (line 62 of supporting-general-basis-79.txt) and discloses absence of a direct 12-palace clause for huynh_de."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID 47698c96-c614-4a52-991f-9de870ab07f5; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6YW5fcXVhbmc6aHV5bmhfZGU6MQ.bundle.json (reviewedDigest 71058aa9c01a9746ed28faf6e104a287b792733a562f23ac7cb4de1db71f70b5); cross-checked against supporting-general-basis-79.txt (line 62) and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "71058aa9c01a9746ed28faf6e104a287b792733a562f23ac7cb4de1db71f70b5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6YW5fcXVhbmc6aHV5bmhfZGU6MQ",
+  "summary": "Approved P2:an_quang:huynh_de:1 under b3-ai-editorial-rubric/1; controlled Level-C projection from released an_quang general profile passes all 7 dimensions with favourable polarity preserved and joint-entry limits disclosed.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

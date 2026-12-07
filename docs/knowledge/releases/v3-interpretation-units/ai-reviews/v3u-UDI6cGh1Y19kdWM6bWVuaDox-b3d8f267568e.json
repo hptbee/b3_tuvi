@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "LEVELC-BASIS-PHUC_DUC:line 78",
+          "severity": "INFO",
+          "text": "Controlled Level-C projection faithfully reflects Phuc Duc (Thai Tue ring) released general profile (combined Long Duc - Phuc Duc entry in Tan Bien, element Tho, favourable) and clearly disambiguates the star from the Phuc Duc palace and Thien Phuc star."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session Conversation ID 07cdc789-6ced-415a-937a-46d41440f171, profile carbon-high-editorial, model gemini-4-carbon-high, bundle v3u-UDI6cGh1Y19kdWM6bWVuaDox.bundle.json (reviewedDigest b3d8f267568e15e79cf098bd4a08cd2a9789b1d180c2843ce4e8efdb9d261fad), cross-checked against supporting-general-basis-79.txt (line 78), supporting-star-release.v1.json, and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "b3d8f267568e15e79cf098bd4a08cd2a9789b1d180c2843ce4e8efdb9d261fad",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6cGh1Y19kdWM6bWVuaDox",
+  "summary": "Approved P2:phuc_duc:menh:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01; all 7 rubric dimensions pass with clear star-vs-palace disambiguation, exact natal star_present condition, and unresolved authentication/rights preserved.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithfully projects released qua_tu general basis (line 72) to huynh_de under MDC-LEVELC/1#OD-SUP-DERIVED-01 with explicit no-direct-clause and Vu Khuc epithet disambiguation."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Conversation ID feff6d63-d94b-4ff4-be29-f5689bcde332; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6cXVhX3R1Omh1eW5oX2RlOjE.bundle.json; reviewedDigest ce76206533390eb314e07d67e714c7382cd7b92204fb5fe71029acfa8ef104a1; cross-checked supporting-general-basis-79.txt (line 72) and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "ce76206533390eb314e07d67e714c7382cd7b92204fb5fe71029acfa8ef104a1",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6cXVhX3R1Omh1eW5oX2RlOjE",
+  "summary": "Approved P2:qua_tu:huynh_de:1 under b3-ai-editorial-rubric/1; all 7 dimensions pass with accurate controlled derived-rule disclosures, mixed polarity preservation, and unresolved source/rights status.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

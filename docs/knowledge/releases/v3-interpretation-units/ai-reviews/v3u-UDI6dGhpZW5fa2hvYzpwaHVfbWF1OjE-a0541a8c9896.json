@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Controlled Level-C derived projection faithfully reflects Thiên Khốc released general profile (supporting-general-basis-79.txt:58, supporting-star-release.v1.json), discloses absence of a direct 12-palace clause, and includes Phụ Mẫu section scope notice J2-818."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent AI editorial review session Conversation ID 40a6a7a6-a509-4588-a263-411c2c03f10f, profile carbon-high-editorial, model gemini-4-carbon-high, rubric b3-ai-editorial-rubric/1; inspected v3u-UDI6dGhpZW5fa2hvYzpwaHVfbWF1OjE.bundle.json (reviewedDigest a0541a8c9896a97e52cba1a64d49fc59a0ca13085552492709aa39aca9c9350c) against supporting-general-basis-79.txt:58, supporting-star-release.v1.json, and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "a0541a8c9896a97e52cba1a64d49fc59a0ca13085552492709aa39aca9c9350c",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZW5fa2hvYzpwaHVfbWF1OjE",
+  "summary": "Approved P2:thien_khoc:phu_mau:1 under b3-release-policy/3 and MDC-LEVELC/1#OD-SUP-DERIVED-01: all 7 rubric dimensions PASS with faithful general-profile projection, preserved mixed polarity, Phụ Mẫu J2-818 section scope notice, shared Khốc–Hư/brightness gap disclosures, and unresolved source/rights status.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

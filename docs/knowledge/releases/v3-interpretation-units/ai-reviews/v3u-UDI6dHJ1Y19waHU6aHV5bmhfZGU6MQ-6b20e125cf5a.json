@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "LEVELC-BASIS-TRUC_PHU:line 76",
+          "severity": "INFO",
+          "text": "Controlled Level-C projection faithfully reflects Truc Phu's released general profile (combined Tu Phu - Truc Phu entry in Tan Bien, element Hoa, unfavourable) and discloses absence of a direct 12-palace clause at Huynh De."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session Conversation ID 07cdc789-6ced-415a-937a-46d41440f171, profile carbon-high-editorial, model gemini-4-carbon-high, bundle v3u-UDI6dHJ1Y19waHU6aHV5bmhfZGU6MQ.bundle.json (reviewedDigest 6b20e125cf5a29a8bbac27de29971387fdf6799b06a60b302329b89d9539fe19), cross-checked against supporting-general-basis-79.txt (line 76), supporting-star-release.v1.json, and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "6b20e125cf5a29a8bbac27de29971387fdf6799b06a60b302329b89d9539fe19",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dHJ1Y19waHU6aHV5bmhfZGU6MQ",
+  "summary": "Approved P2:truc_phu:huynh_de:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01; all 7 rubric dimensions pass with full unfavourable polarity, combined-entry disclosure, exact natal star_present condition, and unresolved authentication/rights preserved.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

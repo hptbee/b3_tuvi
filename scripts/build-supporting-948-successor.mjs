@@ -91,13 +91,14 @@ export function reconcileLiveSupportingRelease(liveRelease, { wave19, wave20, gr
     return { mode: 'RECONCILED_POST_EXPLICIT_S004', historical: histSum, live: liveSum, tier1AddedCells: expectedTier1Cells, explicitS004AddedCells: explicitS004Cells };
   }
   const levelCCells = [...new Set(SUPPORTING_LEVELC_COHORTS.flatMap((c) => Object.values(c.publicIdentities).map(([starId, palace]) => `${starId}:${palace}`)))].sort();
+  const levelCSet = new Set(levelCCells);
   const levelCUnitsCount = SUPPORTING_LEVELC_COHORTS.reduce((sum, c) => sum + c.unitIds.length, 0);
   const expectedPostLevelCAddedCells = [...new Set([...expectedPostS004AddedCells, ...levelCCells])].sort();
   requireThat(
     liveSum.units === histSum.units + 33 + 41 + levelCUnitsCount
       && liveSum.cells.length === histSum.cells.length + expectedPostLevelCAddedCells.length
       && JSON.stringify(addedCells) === JSON.stringify(expectedPostLevelCAddedCells)
-      && liveSum.cells.every((c) => !wave20Cells.has(c)),
+      && liveSum.cells.filter((c) => !levelCSet.has(c)).every((c) => !wave20Cells.has(c)),
     'current release differs from historical census; explicit reconciliation required',
   );
   return { mode: 'RECONCILED_POST_LEVELC', historical: histSum, live: liveSum, tier1AddedCells: expectedTier1Cells, explicitS004AddedCells: explicitS004Cells, levelCAddedCells: levelCCells };

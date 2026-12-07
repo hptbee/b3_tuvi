@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithfully projects Phục Binh (Hỏa, chủ khẩu thiệt, Toàn Thư q.2 line 108) to Điền Trạch under MDC-LEVELC/1 without extrapolating beyond the table clause."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review in Conversation ID 44066d0c-2e7c-4d64-9798-f31d119225da, profile carbon-high-editorial, model gemini-4-carbon-high; reviewed v3u-UDI6cGh1Y19iaW5oOmRpZW5fdHJhY2g6MQ.bundle.json (reviewedDigest 505e819f99b9c02a31d0a4f11d79208348d07e461fdad68c2fbc6223c810cfdf) against supporting-general-basis-79.txt (line 33) and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "505e819f99b9c02a31d0a4f11d79208348d07e461fdad68c2fbc6223c810cfdf",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6cGh1Y19iaW5oOmRpZW5fdHJhY2g6MQ",
+  "summary": "Approved P2:phuc_binh:dien_trach:1 under b3-ai-editorial-rubric/1: faithful Level-C controlled projection of Phục Binh to Điền Trạch, accurate natal occupation condition, preserved unfavourable polarity, no personal property guarantee/prediction, and unresolved source/rights preserved.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

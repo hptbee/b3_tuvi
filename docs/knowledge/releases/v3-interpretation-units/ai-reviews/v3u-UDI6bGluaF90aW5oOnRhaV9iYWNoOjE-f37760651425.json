@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithfully projects the released general profile of Linh Tinh (line 5) to cung Tài Bạch under MDC-LEVELC/1 without fabricating direct 12-palace clauses."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review in session ec7fb0d9-bf70-4460-bdfd-d35f32376e64 using profile carbon-high-editorial and model gemini-4-carbon-high on bundle v3u-UDI6bGluaF90aW5oOnRhaV9iYWNoOjE.bundle.json (reviewedDigest f37760651425bdba7c3e3e36e0f8ef7f9310acce3083d81188b8b28c22af6f9b); cross-checked against supporting-general-basis-79.txt, supporting-star-release.v1.json, and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "f37760651425bdba7c3e3e36e0f8ef7f9310acce3083d81188b8b28c22af6f9b",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6bGluaF90aW5oOnRhaV9iYWNoOjE",
+  "summary": "Approved P2:linh_tinh:tai_bach:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01: all 7 rubric dimensions PASS with faithful general-basis projection to cung Tài Bạch, preserved mixed polarity, disclosed brightness-table dispute, and unresolved provenance/rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

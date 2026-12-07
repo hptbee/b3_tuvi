@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithful MDC-LEVELC/1 controlled derived projection of released thieu_am general profile (supporting-general-basis-79.txt:42, Tan Bien 3.59 Khoa-conditional clause) to menh without importing shared-pair or Thieu Duong-only lines."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session Conversation ID 1e53f63d-5514-48bb-8b0c-fe60f12501ba; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dGhpZXVfYW06bWVuaDox.bundle.json (reviewedDigest 6b64eed46b8263cef15abd711e733872a31f836a2142ed2ca1842ebe32aab209); checked against supporting-general-basis-79.txt:42, SUP-LEVELC.ai-delegated.v2.json, and supporting-star-release.v1.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "6b64eed46b8263cef15abd711e733872a31f836a2142ed2ca1842ebe32aab209",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZXVfYW06bWVuaDox",
+  "summary": "Approved P2:thieu_am:menh:1 under MDC-LEVELC/1 controlled derived regime; all 7 b3-ai-editorial-rubric/1 dimensions pass with faithful Khoa-conditional favourable scope, Thieu Am vs Thai Am distinction, and unresolved provenance/rights preserved.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

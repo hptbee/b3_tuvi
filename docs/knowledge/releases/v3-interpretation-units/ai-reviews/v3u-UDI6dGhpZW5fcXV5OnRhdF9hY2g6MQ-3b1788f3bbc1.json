@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Controlled MDC-LEVELC/1 derived projection faithfully reflects released general profile of thien_quy (line 63 of supporting-general-basis-79.txt) and discloses absence of a direct 12-palace clause for tat_ach."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID 47698c96-c614-4a52-991f-9de870ab07f5; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dGhpZW5fcXV5OnRhdF9hY2g6MQ.bundle.json (reviewedDigest 3b1788f3bbc110e279b25a7eed9219b446b6e4ddc6d26759b9cf4d6b9880c760); cross-checked against supporting-general-basis-79.txt (line 63) and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "3b1788f3bbc110e279b25a7eed9219b446b6e4ddc6d26759b9cf4d6b9880c760",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZW5fcXV5OnRhdF9hY2g6MQ",
+  "summary": "Approved P2:thien_quy:tat_ach:1 under b3-ai-editorial-rubric/1; controlled Level-C projection passes all 7 dimensions with clear non-medical and non-certainty cautions.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

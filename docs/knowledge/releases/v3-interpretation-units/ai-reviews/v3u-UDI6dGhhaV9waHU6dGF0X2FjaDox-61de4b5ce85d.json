@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0]",
+          "severity": "INFO",
+          "text": "Faithfully projects Thai Phu's released general profile (line 65) to tat_ach under MDC-LEVELC/1#OD-SUP-DERIVED-01 without fabricating palace-specific classical quotes."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review in Antigravity conversation 4b4cc634-5859-4725-86cc-e22f9242f48b, profile carbon-high-editorial, model gemini-4-carbon-high, bundle v3u-UDI6dGhhaV9waHU6dGF0X2FjaDox.bundle.json, reviewedDigest 61de4b5ce85d51a5308c97d70f623b1f31adead59263843f96d9e46f81acaf8c; cross-checked against supporting-general-basis-79.txt (line 65) and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "61de4b5ce85d51a5308c97d70f623b1f31adead59263843f96d9e46f81acaf8c",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhhaV9waHU6dGF0X2FjaDox",
+  "summary": "Approved P2:thai_phu:tat_ach:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01; all 7 rubric dimensions pass with symmetric mixed polarity and explicit non-medical disclaimer.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

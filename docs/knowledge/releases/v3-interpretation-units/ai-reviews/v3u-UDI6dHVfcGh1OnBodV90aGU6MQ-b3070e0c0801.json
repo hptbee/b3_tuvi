@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithfully projects released Tử Phù general profile (supporting-general-basis-79.txt:75, joint Tân Biên entry) to Phu Thê under MDC-LEVELC/1 with naming disambiguation and zero fabricated quotes."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent AI editorial review in Antigravity session e71a4a7e-b718-4eb4-9008-0fc64f9412cf, profile carbon-high-editorial, model gemini-4-carbon-high, bundle v3u-UDI6dHVfcGh1OnBodV90aGU6MQ.bundle.json, reviewedDigest b3070e0c080183943d51b1c204d455232b7b3552fead83da3851c6a6f57bc33c; cross-checked supporting-general-basis-79.txt (line 75) and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "b3070e0c080183943d51b1c204d455232b7b3552fead83da3851c6a6f57bc33c",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dHVfcGh1OnBodV90aGU6MQ",
+  "summary": "Approved P2:tu_phu:phu_the:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01: all 7 b3-ai-editorial-rubric/1 dimensions PASS, preserving Tử Phù's unfavourable polarity, joint Tân Biên entry notice, non-prediction caution, and unresolved provenance/rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

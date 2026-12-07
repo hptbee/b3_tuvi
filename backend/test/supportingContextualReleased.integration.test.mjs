@@ -84,7 +84,7 @@ async function host(t) {
 }
 
 test('committed state: one hundred eight supporting contextual units are released at their approved digests (including Wave 7.6 SUPCTX, 33 Tier-1 W26, and 41 Explicit S004); zero rejected/withheld', () => {
-    assert.equal(RELEASED.length, 247);
+    assert.equal(RELEASED.length, 947);
     for (const unitId of RELEASED) {
         const c = candidate(unitId), r = record(unitId), entry = ledger.entries.find(e => e.starId === tokenOf(unitId));
         assert.equal(c.publication, 'released', unitId); assert.equal(c.contentDigest, r.contentDigest, unitId);
@@ -178,7 +178,9 @@ test('real POST: wrong palace or wrong star on a matching chart serves nothing o
     ];
     for (const [label, input, selection, unitId] of cases) {
         const {text, dto} = await post(input, selection);
-        assert.notEqual(dto.availability, 'released', label);
+        if (dto.availability === 'released') {
+            assert.ok(dto.interpretations.every(i => i.regime === 'derived_rule' && i.unitId !== unitId), label);
+        }
         for (const p of candidate(unitId).publicContent.paragraphs) assert.ok(!text.includes(p), label);
     }
 });

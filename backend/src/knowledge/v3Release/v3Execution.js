@@ -87,7 +87,7 @@ function taiBachRegistry(root){
   if(row.length!==1)throw Error('V3_MISSING_SOURCE_UNIT');
   cells.set(id,Object.freeze({palaceId:row[0].palaceId,starId:row[0].starId}));
  }
- return {registries:[loaded.registry],cells};
+ return {registries:loaded.registries??[loaded.registry],cells};
 }
 /** P2 palace families: same compiler and complete verified peer/dispute closure, without unrelated legacy preparation. */
 // Same-ID source successors (palace-successor-pins.v1.json) replace their frozen units in place, so the executed definition is the one
@@ -99,7 +99,7 @@ function palaceRegistry(root){
   if(row.length!==1)throw Error('V3_MISSING_SOURCE_UNIT');
   cells.set(id,Object.freeze({palaceId:row[0].palaceId,starId:row[0].starId}));
  }
- return {registries:[loaded.registry],cells};
+ return {registries:loaded.registries??[loaded.registry],cells};
 }
 /**
  * Quan Lộc uses the same cross-wave evaluator and complete verified peer/dispute closure.
@@ -116,7 +116,7 @@ function quanLocRegistry(root){
   cells.set(id,Object.freeze({palaceId:row[0].palaceId,starId:row[0].starId}));
  }
  for(const [a,b] of QUAN_LOC_REQUIRED_RELATION_PAIRS)if(!hasShownTogether(loaded.relations.relations,a,b))throw Error('V3_QUAN_LOC_RELATION_MISSING');
- return {registries:[loaded.registry],cells};
+ return {registries:loaded.registries??[loaded.registry],cells};
 }
 // Same source-pinned /3 preparation and cross-wave guard as the existing families; never a second interpreter.
 function supportingContextRegistry(root,loader=loadPublishedP2SupportingContext,unitIds=SUPPORTING_CONTEXT_UNIT_IDS){
@@ -126,7 +126,7 @@ function supportingContextRegistry(root,loader=loadPublishedP2SupportingContext,
   if(rows.length!==1)throw Error('V3_MISSING_SOURCE_UNIT');
   cells.set(id,Object.freeze({palaceId:rows[0].palaceId,starId:rows[0].starId}));
  }
- return {registries:[loaded.registry],cells};
+ return {registries:loaded.registries??[loaded.registry],cells};
 }
 /**
  * executor(chart, unitId, calendarCertainty, {underDecision, calculationIdentity}) -> applicability row for one released unit, or null. The runtime

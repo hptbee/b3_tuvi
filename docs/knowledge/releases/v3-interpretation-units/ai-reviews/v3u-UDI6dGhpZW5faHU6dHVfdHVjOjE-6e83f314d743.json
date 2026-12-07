@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "LEVELC-BASIS-THIEN_HU:L59",
+          "severity": "INFO",
+          "text": "Faithfully projects released general profile of Thiên Hư (line 59) to Tử Tức under MDC-LEVELC/1 with required J2-601/J2-604 section scope notices and zero fabricated palace quotes."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Conversation ID b042d1fe-6e91-4110-a49c-190ec36ce187; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dGhpZW5faHU6dHVfdHVjOjE.bundle.json (reviewedDigest 6e83f314d74372b7d63d58fcc3d2cb726ec51340bb0cd700904e874c9e10aa35); checked supporting-general-basis-79.txt:L59 and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "6e83f314d74372b7d63d58fcc3d2cb726ec51340bb0cd700904e874c9e10aa35",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZW5faHU6dHVfdHVjOjE",
+  "summary": "Approved P2:thien_hu:tu_tuc:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01; all 7 b3-ai-editorial-rubric/1 dimensions pass, including required Tử Tức J2-601/J2-604 notices, non-fertility caution, exact star_present condition, and unresolved provenance/rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

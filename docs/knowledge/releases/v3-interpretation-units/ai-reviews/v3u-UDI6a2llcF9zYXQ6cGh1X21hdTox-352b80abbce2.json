@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0]",
+          "severity": "INFO",
+          "text": "Controlled Level-C projection faithfully aligns with LEVELC-BASIS-KIEP_SAT (line 36, Tan Bien 3.53) and discloses absence of direct 12-palace clauses."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Conversation ID e92faf95-c041-4b57-af1d-ea885339cfbe; profile carbon-high-editorial; model gemini-4-carbon-high; reviewed v3u-UDI6a2llcF9zYXQ6cGh1X21hdTox.bundle.json (reviewedDigest 352b80abbce256813642f67223f25741153004aa1045621914ea225b346267c6); cross-checked supporting-general-basis-79.txt (line 36) and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "352b80abbce256813642f67223f25741153004aa1045621914ea225b346267c6",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6a2llcF9zYXQ6cGh1X21hdTox",
+  "summary": "Approved P2:kiep_sat:phu_mau:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01: faithful to released general profile (Tan Bien 3.53), preserves full unfavourable polarity without euphemism, includes J2-818 Phu Mau scope notice, and keeps source/rights UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

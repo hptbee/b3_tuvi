@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithfully projects the released general profile of Kình Dương (line 2) to cung Phụ Mẫu under MDC-LEVELC/1 and includes the J2-818 section scope notice."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review in session ec7fb0d9-bf70-4460-bdfd-d35f32376e64 using profile carbon-high-editorial and model gemini-4-carbon-high on bundle v3u-UDI6a2luaF9kdW9uZzpwaHVfbWF1OjE.bundle.json (reviewedDigest c3a6cb8f0cd01f5b2e433341f992b2300591fba0594ddbcb9c7194613cb55d7e); cross-checked against supporting-general-basis-79.txt, supporting-star-release.v1.json, and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "c3a6cb8f0cd01f5b2e433341f992b2300591fba0594ddbcb9c7194613cb55d7e",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6a2luaF9kdW9uZzpwaHVfbWF1OjE",
+  "summary": "Approved P2:kinh_duong:phu_mau:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01: all 7 rubric dimensions PASS with unsoftened malefic polarity, all 4 classical disputes and J2-818 Phụ Mẫu section scope notice properly cited and disclosed, and unresolved provenance/rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

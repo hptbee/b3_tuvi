@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2] / LEVELC-BASIS-DUONG_PHU:19",
+          "severity": "INFO",
+          "text": "Controlled Level-C derived projection under MDC-LEVELC/1#OD-SUP-DERIVED-01 accurately reflects Đường Phù (mục 3.40 Tân Biên) from supporting-general-basis-79.txt:19 and supporting-star-release.v1.json, with canonical J2-818 Phụ Mẫu section scope notice attached."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent AI editorial review in Antigravity session Conversation ID eefbbf71-741b-4694-b7f0-39b3e9b08761, profile carbon-high-editorial, model gemini-4-carbon-high; reviewed bundle v3u-UDI6ZHVvbmdfcGh1OnBodV9tYXU6MQ.bundle.json (reviewedDigest e6c74b1646098af5568298476f953b0c4a6790eae566c9a1d0de6cc833b4c752) against supporting-general-basis-79.txt:19, SUP-LEVELC.ai-delegated.v2.json, and supporting-star-release.v1.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "e6c74b1646098af5568298476f953b0c4a6790eae566c9a1d0de6cc833b4c752",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6ZHVvbmdfcGh1OnBodV9tYXU6MQ",
+  "summary": "Approved P2:duong_phu:phu_mau:1 under b3-ai-editorial-rubric/1: faithful Level-C derived projection of Đường Phù to Phụ Mẫu preserving mixed polarity, canonical J2-818 notice, unresolved Hổ abbreviation disclosure, and UNRESOLVED source/rights status.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Controlled derived projection for Tả Phù at Quan Lộc faithfully reflects supporting-general-basis-79.txt line 11 and supporting-star-release.v1.json without fabricating a 12-palace classical clause."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID 43473840-840f-451b-bb5f-74f58574de2d; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dGFfcGh1OnF1YW5fbG9jOjE.bundle.json (reviewedDigest 09ee437f136048ca86af86a220d91d8f5666da334ff952d9ecee162c9b8a6ac1); checked supporting-general-basis-79.txt (line 11), supporting-star-release.v1.json, and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "09ee437f136048ca86af86a220d91d8f5666da334ff952d9ecee162c9b8a6ac1",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGFfcGh1OnF1YW5fbG9jOjE",
+  "summary": "Approved P2:ta_phu:quan_loc:1 under b3-ai-editorial-rubric/1: all 7 dimensions pass with faithful Level-C derived projection, mixed polarity, complete preservation of three source disputes, and clean Vietnamese.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Controlled Level-C projection faithfully reflects Tiểu Hao general profile (supporting-general-basis-79.txt:55) without fabricating palace-specific classical quotes."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID 365ee393-4d7e-4ab1-83d8-77a7e459034b, profile carbon-high-editorial, model gemini-4-carbon-high; reviewed v3u-UDI6dGlldV9oYW86cXVhbl9sb2M6MQ.bundle.json (reviewedDigest 32e7b3c20bd71e5a89dd9b388136f477e51fe2f5c7b25e1f97d8e68c436d09c6) against supporting-general-basis-79.txt:55 and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "32e7b3c20bd71e5a89dd9b388136f477e51fe2f5c7b25e1f97d8e68c436d09c6",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGlldV9oYW86cXVhbl9sb2M6MQ",
+  "summary": "Approved under b3-ai-editorial-rubric/1: P2:tieu_hao:quan_loc:1 faithfully projects Tiểu Hao's released general profile to Quan Lộc under MDC-LEVELC/1, preserves unfavourable polarity without softening, distinguishes Bác Sĩ vs Thái Tuế Hao rings, and keeps sourceAuthentication/rights UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

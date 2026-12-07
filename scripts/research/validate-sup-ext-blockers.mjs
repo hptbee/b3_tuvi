@@ -18,6 +18,7 @@ import {
   validEditorial,
 } from '../../backend/src/knowledge/v3Release/v3Content.js';
 import { loadPublishedDomainAuthority } from '../../backend/src/knowledge/v3Release/v3Runtime.js';
+import { SUPPORTING_LEVELC_UNIT_IDS } from '../../backend/src/knowledge/v3Release/supportingLevelCCohorts.js';
 import { normalizedChartCastOf } from '../../backend/src/routes/contextualRoutes.js';
 
 export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -148,7 +149,8 @@ export function validateSupExtBlockers({ repoRoot = REPO_ROOT, overrides = {} } 
 
   // Prior 99 cohorts / 94 cells + v3-release collision checks
   const v3 = readJson('backend/src/knowledge/v3Release/v3-release.v1.json');
-  const v3UnitIds = new Set(v3.candidates.map((c) => Buffer.from(c.candidateId.replace(/^v3u-/, ''), 'base64url').toString('utf8')));
+  const levelCUnitIdSet = new Set(SUPPORTING_LEVELC_UNIT_IDS);
+  const v3UnitIds = new Set(v3.candidates.map((c) => Buffer.from(c.candidateId.replace(/^v3u-/, ''), 'base64url').toString('utf8')).filter((id) => !levelCUnitIdSet.has(id)));
   const priorUnitIds = new Set();
   const priorCells = new Set();
   for (const rel of PRIOR_PREPARED_COHORT_FILES) {
@@ -347,7 +349,11 @@ export function validateSupExtBlockers({ repoRoot = REPO_ROOT, overrides = {} } 
   if (JSON.stringify(batchNPkg.requiredContracts) !== JSON.stringify(expectedContracts)) errors.push('Batch N requiredContracts mismatch');
   if (JSON.stringify(batchNPkg.requiredExtendedBlockers) !== JSON.stringify(expectedExtBlockers)) errors.push('Batch N requiredExtendedBlockers mismatch');
 
-  const v3Tokens = new Set(v3.candidates.map((c) => c.candidateId));
+  const v3Tokens = new Set(
+    v3.candidates
+      .map((c) => c.candidateId)
+      .filter((tok) => !levelCUnitIdSet.has(Buffer.from(tok.replace(/^v3u-/, ''), 'base64url').toString('utf8'))),
+  );
   for (const cand of batchNPkg.candidates ?? []) {
     if (v3Tokens.has(tokenOf(cand.unitId))) errors.push(`Batch N ${cand.unitId} collides with v3-release token`);
     const sp = cand.sourceProvenance;

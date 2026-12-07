@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "LEVELC-BASIS-LUU_HA (supporting-general-basis-79.txt:52)",
+          "severity": "INFO",
+          "text": "Faithful controlled Level-C derived projection of Luu Ha to Quan Loc with mandatory t1-tan-bien-8-31 table identity, unsoftened adverse polarity, and explicit non-extension of Menh-only clauses."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent AI editorial review in Antigravity Conversation ID 3efa6900-abc4-43a5-b7fa-30322f73dcd6, profile carbon-high-editorial, model gemini-4-carbon-high, rubric b3-ai-editorial-rubric/1; reviewed bundle v3u-UDI6bHV1X2hhOnF1YW5fbG9jOjE.bundle.json (reviewedDigest e17f7e91b503a6e983db85539825d3778e7f212f2ba07f7ca3fb4c1780fe0308) against supporting-general-basis-79.txt:52 and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "e17f7e91b503a6e983db85539825d3778e7f212f2ba07f7ca3fb4c1780fe0308",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6bHV1X2hhOnF1YW5fbG9jOjE",
+  "summary": "Approved P2:luu_ha:quan_loc:1 (Level-C derived_rule under MDC-LEVELC/1#OD-SUP-DERIVED-01); all 7 rubric dimensions passed with mandatory t1-tan-bien-8-31 table dependency and faithful adverse polarity.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

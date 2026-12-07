@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithfully projects Van Khuc general profile (line 9 of supporting-general-basis-79.txt and supporting-star-release.v1.json) to Tat Ach under MDC-LEVELC/1#OD-SUP-DERIVED-01 without fabricating palace-specific quotes."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID 4cc1113f-674a-483d-a1df-c1d8ed288ef0, profile carbon-high-editorial, model gemini-4-carbon-high, bundle v3u-UDI6dmFuX2todWM6dGF0X2FjaDox.bundle.json (reviewedDigest c1272afe334dbaeba3dfc365acd0047ec81de1bdc2eebe12533ed9cbc01aee8d); cross-checked supporting-general-basis-79.txt, SUP-LEVELC.ai-delegated.v2.json, supporting-star-release.v1.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "c1272afe334dbaeba3dfc365acd0047ec81de1bdc2eebe12533ed9cbc01aee8d",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dmFuX2todWM6dGF0X2FjaDox",
+  "summary": "Approved P2:van_khuc:tat_ach:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01; all 7 dimensions pass with balanced mixed polarity, zero medical/mortality predictions, Thanh/Minh brightness table dispute disclosed, and unresolved provenance/rights maintained.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

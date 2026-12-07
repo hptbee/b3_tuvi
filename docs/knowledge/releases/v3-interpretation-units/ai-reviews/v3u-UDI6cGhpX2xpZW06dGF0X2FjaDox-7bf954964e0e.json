@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "LEVELC-BASIS-PHI_LIEM:L31",
+          "severity": "INFO",
+          "text": "Controlled Level-C derived projection faithfully preserves Phi Liêm general profile (Hỏa; chủ cô; unfavourable), disambiguates the Bác Sĩ-ring star, and discloses absence of direct 12-palace clause."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID b84bbc5d-9747-4a9e-a723-b12648555d06, profile carbon-high-editorial, model gemini-4-carbon-high; reviewed v3u-UDI6cGhpX2xpZW06dGF0X2FjaDox.bundle.json (reviewedDigest 7bf954964e0ee52136aa85c80e791c1de46702d50a1065cb91f04692f786b3a0) against supporting-general-basis-79.txt (line 31) and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "7bf954964e0ee52136aa85c80e791c1de46702d50a1065cb91f04692f786b3a0",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6cGhpX2xpZW06dGF0X2FjaDox",
+  "summary": "Approved P2:phi_liem:tat_ach:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01; all 7 b3-ai-editorial-rubric/1 dimensions pass with unsoftened unfavourable polarity, non-medical caution, and unresolved source/rights status.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

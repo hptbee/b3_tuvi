@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithfully projects released general profile of Cô Thần (line 71, Thổ, mixed) to Tật Ách under MDC-LEVELC/1#OD-SUP-DERIVED-01 with explicit non-medical caution."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID 0dc1f966-a5b9-41fe-ab3f-b83b75ffb84f, profile carbon-high-editorial, model gemini-4-carbon-high; reviewed v3u-UDI6Y29fdGhhbjp0YXRfYWNoOjE.bundle.json (reviewedDigest 5a92724d25b90a6c64726e374e38780a2e99ea4cd0d2e864582ce2399cafec9c) against supporting-general-basis-79.txt (line 71) and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "5a92724d25b90a6c64726e374e38780a2e99ea4cd0d2e864582ce2399cafec9c",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6Y29fdGhhbjp0YXRfYWNoOjE",
+  "summary": "Approved P2:co_than:tat_ach:1 under b3-ai-editorial-rubric/1; controlled Level-C derived projection faithfully preserves Cô Thần mixed polarity, non-medical caution, shared-entry disclosure, and unresolved provenance/rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

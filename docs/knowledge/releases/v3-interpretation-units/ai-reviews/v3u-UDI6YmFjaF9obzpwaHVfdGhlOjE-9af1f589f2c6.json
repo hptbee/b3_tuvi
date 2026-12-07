@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Controlled Level-C derived projection faithfully reflects Bạch Hổ released general profile (supporting-general-basis-79.txt:57, supporting-star-release.v1.json) and discloses absence of a direct 12-palace clause for Phu Thê."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent AI editorial review session Conversation ID 40a6a7a6-a509-4588-a263-411c2c03f10f, profile carbon-high-editorial, model gemini-4-carbon-high, rubric b3-ai-editorial-rubric/1; inspected v3u-UDI6YmFjaF9obzpwaHVfdGhlOjE.bundle.json (reviewedDigest 9af1f589f2c6c2eef15479590e53296ca189d53e1c39d89c761cb5c567b445a8) against supporting-general-basis-79.txt:57, supporting-star-release.v1.json, and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "9af1f589f2c6c2eef15479590e53296ca189d53e1c39d89c761cb5c567b445a8",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6YmFjaF9obzpwaHVfdGhlOjE",
+  "summary": "Approved P2:bach_ho:phu_the:1 under b3-release-policy/3 and MDC-LEVELC/1#OD-SUP-DERIVED-01: all 7 rubric dimensions PASS with faithful general-profile projection, preserved mixed polarity, exact star_present condition, shared-entry/brightness gap disclosures, and unresolved source/rights status.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

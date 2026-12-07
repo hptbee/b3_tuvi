@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithfully projects released Đường Phù general profile (Tân Biên 3.40) to Tật Ách under MDC-LEVELC/1 without fabricating palace-specific quotes or medical claims."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Antigravity independent review session 94c59658-a12c-4972-8749-3affde8620a4; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6ZHVvbmdfcGh1OnRhdF9hY2g6MQ.bundle.json (reviewedDigest e65f45b5435d6a2b1fb39b696345ab7a2dbae53cc6987d560b05f7f020b4fe3e); cross-checked supporting-general-basis-79.txt (line 19), supporting-star-release.v1.json (duong_phu), SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "e65f45b5435d6a2b1fb39b696345ab7a2dbae53cc6987d560b05f7f020b4fe3e",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6ZHVvbmdfcGh1OnRhdF9hY2g6MQ",
+  "summary": "Approved P2:duong_phu:tat_ach:1: passes all 7 b3-ai-editorial-rubric/1 dimensions under MDC-LEVELC/1 controlled derived regime; includes non-medical disclaimer, mixed polarity, and UNRESOLVED source/rights statuses.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

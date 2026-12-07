@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Verified controlled derived projection from supporting-general-basis-79.txt line 37 and supporting-star-release.v1.json (van_tinh) to quan_loc under MDC-LEVELC/1#OD-SUP-DERIVED-01 with explicit absence of direct 12-palace clause."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent AI editorial review in Antigravity session Conversation ID cde18f6d-f247-4995-a09c-8409efa6a794, profile carbon-high-editorial, model gemini-4-carbon-high; reviewed bundle v3u-UDI6dmFuX3Rpbmg6cXVhbl9sb2M6MQ.bundle.json (reviewedDigest 73481841afc60b8fbcdb1a7616da106c7ebbe19cc54c2ed7ba2ae3b96d4903c3) against supporting-general-basis-79.txt, SUP-LEVELC.ai-delegated.v2.json, and supporting-star-release.v1.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "73481841afc60b8fbcdb1a7616da106c7ebbe19cc54c2ed7ba2ae3b96d4903c3",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dmFuX3Rpbmg6cXVhbl9sb2M6MQ",
+  "summary": "Approved P2:van_tinh:quan_loc:1 under b3-ai-editorial-rubric/1: faithful controlled derived projection of released van_tinh general profile to Quan Loc with accurate natal stem placement disclosure, preserved favourable polarity, natural Vietnamese, and UNRESOLVED sourceAuthentication/rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

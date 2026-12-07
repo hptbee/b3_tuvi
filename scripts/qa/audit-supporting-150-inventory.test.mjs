@@ -18,21 +18,20 @@ test('recounts pipeline cells and excludes non-net-new Lộc Tồn successors', 
     const report = auditSupporting150Inventory();
     assert.deepEqual(report.errors, []);
     assert.equal(report.inventoryCells, 948);
-    assert.equal(report.registryUnits, 462);
-    assert.equal(report.releasedRegistryUnits, 451);
-    assert.equal(report.registeredSupportingUnits, 248);
-    assert.equal(report.registeredSupportingCells, 226);
-    assert.equal(report.releasedSupportingUnits, 247);
-    assert.equal(report.releasedCells, 226);
-    assert.equal(report.anti2PreparedUnits, 72);
-    assert.equal(report.anti2NetNewCells, 71);
+    assert.equal(report.registryUnits, 1162);
+    assert.equal(report.releasedRegistryUnits, 1151);
+    assert.equal(report.registeredSupportingUnits, 948);
+    assert.equal(report.registeredSupportingCells, 926);
+    assert.equal(report.releasedSupportingUnits, 947);
+    assert.equal(report.releasedCells, 926);
+    assert.equal(report.anti2PreparedUnits, 0);
+    assert.equal(report.anti2NetNewCells, 0);
     assert.equal(report.anti3NetNewCells, 40);
-    assert.equal(report.pipelineCells, 324);
+    assert.equal(report.pipelineCells, 926);
     assert.deepEqual(report.alternatives.map(row => row.status), ['withheld', 'released', 'excluded', 'prepared_sibling']);
     assert.ok(report.alternatives.every(row => row.netNewCells === 0));
-    assert.deepEqual(report.projection.map(row => row.cumulativeCells), [226, 228, 228, 232, 286, 297, 297, 306, 316, 324]);
-    const dauQuan = report.projection[5].units.find(row => row.unitId === 'P2:dau_quan:quan_loc:1');
-    assert.ok(dauQuan.extendedBlockers.includes('OD-SRC-TB-01'));
+    assert.deepEqual(report.projection.map(row => row.cumulativeCells), [926, 926, 926, 926, 926, 926, 926, 926, 926, 926]);
+    assert.ok(report.projection.every(row => row.units.length === 0));
 });
 
 test('flags stale digest and duplicated cells in a Q batch', () => {
@@ -66,7 +65,7 @@ test('rejects a swapped Lộc Tồn publication even when cell coverage does not
         released.publication = 'withheld';
         released.publicContent = null;
     });
-    assert.equal(report.releasedCells, 226);
+    assert.equal(report.releasedCells, 926);
     assert.equal(report.ok, false);
     assert.equal(report.errors.filter(error => error.code === 'LOC_TON_ALTERNATIVE_STATUS_MISMATCH').length, 2);
 });

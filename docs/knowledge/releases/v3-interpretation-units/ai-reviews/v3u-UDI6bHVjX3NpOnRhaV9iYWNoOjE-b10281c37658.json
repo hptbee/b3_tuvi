@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "LEVELC-BASIS-LUC_SI:L28",
+          "severity": "INFO",
+          "text": "Controlled Level-C derived projection faithfully preserves Lực Sĩ general profile (Hỏa; chủ quyền thế) and discloses absence of direct 12-palace clause."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID b84bbc5d-9747-4a9e-a723-b12648555d06, profile carbon-high-editorial, model gemini-4-carbon-high; reviewed v3u-UDI6bHVjX3NpOnRhaV9iYWNoOjE.bundle.json (reviewedDigest b10281c3765838ddf7b205ea9b21a0ff81f4c38670632b5e5ad0aa1734901dbd) against supporting-general-basis-79.txt (line 28) and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "b10281c3765838ddf7b205ea9b21a0ff81f4c38670632b5e5ad0aa1734901dbd",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6bHVjX3NpOnRhaV9iYWNoOjE",
+  "summary": "Approved P2:luc_si:tai_bach:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01; all 7 b3-ai-editorial-rubric/1 dimensions pass with faithful projection, non-prediction wealth caution, and unresolved source/rights status.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithfully projects Bệnh Phù (chủ bệnh, Toàn Thư q.2 line 109, no element stated) to Phúc Đức under MDC-LEVELC/1; distinguishes Bác Sĩ ring from Thái Tuế ring homonym."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review in Conversation ID 44066d0c-2e7c-4d64-9798-f31d119225da, profile carbon-high-editorial, model gemini-4-carbon-high; reviewed v3u-UDI6YmVuaF9waHU6cGh1Y19kdWM6MQ.bundle.json (reviewedDigest 2ee253a5b6d10444a8c60e01b9ec412bf2df8eeabbead5af4eae5172612e90f6) against supporting-general-basis-79.txt (line 34) and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "2ee253a5b6d10444a8c60e01b9ec412bf2df8eeabbead5af4eae5172612e90f6",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6YmVuaF9waHU6cGh1Y19kdWM6MQ",
+  "summary": "Approved P2:benh_phu:phuc_duc:1 under b3-ai-editorial-rubric/1: faithful Level-C controlled projection of Bệnh Phù to Phúc Đức, accurate natal occupation condition, preserved unfavourable polarity, explicit medical/longevity non-prediction disclaimers, and unresolved source/rights preserved.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

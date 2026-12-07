@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithfully projects released general profile of Thiên Đức (line 69, Hỏa, favourable) to Tật Ách under MDC-LEVELC/1#OD-SUP-DERIVED-01 with conditional Đào/Hồng restraint and default placement disclosure."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID 0dc1f966-a5b9-41fe-ab3f-b83b75ffb84f, profile carbon-high-editorial, model gemini-4-carbon-high; reviewed v3u-UDI6dGhpZW5fZHVjOnRhdF9hY2g6MQ.bundle.json (reviewedDigest c68a39f7d0bb90b2e199a9dc856e87b1ffceb9d01cdef67ac834f666d5f50a8b) against supporting-general-basis-79.txt (line 69) and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "c68a39f7d0bb90b2e199a9dc856e87b1ffceb9d01cdef67ac834f666d5f50a8b",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZW5fZHVjOnRhdF9hY2g6MQ",
+  "summary": "Approved P2:thien_duc:tat_ach:1 under b3-ai-editorial-rubric/1; controlled Level-C derived projection faithfully preserves Thiên Đức general profile, favourable polarity, Đào/Hồng conditional clause, non-medical caution, and unresolved provenance/rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

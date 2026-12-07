@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithfully projects the retained Thiên Hỷ general profile (supporting-star-release.v1.json / supporting-general-basis-79.txt line 26) to cung Phu Thê under MDC-LEVELC/1 without fabricating palace-specific quotes or over-extending beyond the retained first sentence."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID 12cc9d85-63e8-4ea6-aab7-fd314be35463; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dGhpZW5faHk6cGh1X3RoZTox.bundle.json (reviewedDigest cc9ba5e14b29031d8e88b98d0b84f85f54bdefae41f276d96c5551ef01ef6ac1); cross-checked supporting-general-basis-79.txt (line 26), SUP-LEVELC.ai-delegated.v2.json, and supporting-star-release.v1.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "cc9ba5e14b29031d8e88b98d0b84f85f54bdefae41f276d96c5551ef01ef6ac1",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZW5faHk6cGh1X3RoZTox",
+  "summary": "Approved P2:thien_hy:phu_the:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01; all 7 b3-ai-editorial-rubric/1 dimensions pass with faithful favourable polarity, Hỉ Thần/Thiên Hỷ thần disambiguation, and unresolved source/rights status.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

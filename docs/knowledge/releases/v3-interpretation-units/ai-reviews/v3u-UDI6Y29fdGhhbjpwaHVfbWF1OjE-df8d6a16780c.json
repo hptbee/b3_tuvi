@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithfully projects released general profile of Cô Thần (line 71, Thổ, mixed) to Phụ Mẫu under MDC-LEVELC/1#OD-SUP-DERIVED-01 with J2-818 section scope notice included."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID 0dc1f966-a5b9-41fe-ab3f-b83b75ffb84f, profile carbon-high-editorial, model gemini-4-carbon-high; reviewed v3u-UDI6Y29fdGhhbjpwaHVfbWF1OjE.bundle.json (reviewedDigest df8d6a16780c1b0d20f02ebe6e518403d32ab70f1c3520701ffc9803f1d1480b) against supporting-general-basis-79.txt (line 71) and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "df8d6a16780c1b0d20f02ebe6e518403d32ab70f1c3520701ffc9803f1d1480b",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6Y29fdGhhbjpwaHVfbWF1OjE",
+  "summary": "Approved P2:co_than:phu_mau:1 under b3-ai-editorial-rubric/1; controlled Level-C derived projection faithfully preserves Cô Thần mixed polarity, Phụ Mẫu J2-818 section scope notice, and unresolved provenance/rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

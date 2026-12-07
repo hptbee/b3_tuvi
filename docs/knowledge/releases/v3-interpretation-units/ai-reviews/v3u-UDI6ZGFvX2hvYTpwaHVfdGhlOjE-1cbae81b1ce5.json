@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "LEVELC-BASIS-DAO_HOA (supporting-general-basis-79.txt:51)",
+          "severity": "INFO",
+          "text": "Faithful controlled Level-C derived projection of Dao Hoa to Phu The with explicit no-direct-clause disclosure and strict preservation of Dao Hoa Sat evidence boundaries."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent AI editorial review in Antigravity Conversation ID 3efa6900-abc4-43a5-b7fa-30322f73dcd6, profile carbon-high-editorial, model gemini-4-carbon-high, rubric b3-ai-editorial-rubric/1; reviewed bundle v3u-UDI6ZGFvX2hvYTpwaHVfdGhlOjE.bundle.json (reviewedDigest 1cbae81b1ce53d8aadc5d3a189732e8ed786f718df61668ff0b6a31f8ea67326) against supporting-general-basis-79.txt:51 and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "1cbae81b1ce53d8aadc5d3a189732e8ed786f718df61668ff0b6a31f8ea67326",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6ZGFvX2hvYTpwaHVfdGhlOjE",
+  "summary": "Approved P2:dao_hoa:phu_the:1 (Level-C derived_rule under MDC-LEVELC/1#OD-SUP-DERIVED-01); all 7 rubric dimensions passed with faithful adverse polarity, exact conditions, and unresolved source/rights status.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

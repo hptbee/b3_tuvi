@@ -170,8 +170,8 @@ describe('Anti 3 Wave 24 Cohort 4 — Single-Writer Integration & Cumulative Adv
         assert.equal(cohort.summary.zeroDatedEventProblems, true);
 
         // Exact PR 4 (Explicit S004 + cu_mon:tu_tuc:2 + that_sat:19 WITHHELD) refreshed M6/M7 digest lineage verified byte-for-byte against m6m7-consistency-report.v1.json
-        assert.equal(committed.reportDigest, '4c17b224f63a56010a79125e449b546f9cb350b7cfb4b1e914c780fb4833b293');
-        assert.equal(committed.cohortAuditDigest, 'b0967529e24a32da42b749f7ed3ed6fc5fc6824de0c10fed04423beb369c4899');
+        assert.equal(committed.reportDigest, '9806428e4e458071cac75a93baafffa29b3b2196f4da8be2382a8f2b345ed771');
+        assert.equal(committed.cohortAuditDigest, '78da20a16e75c9f369df21928dc699dfda65a36ddecd09ad3fb996f4f254c7cc');
         assert.equal(recomputed.reportDigest, committed.reportDigest);
         assert.equal(cohort.cohortAuditDigest, committed.cohortAuditDigest);
         assert.deepEqual(recomputed, committed);

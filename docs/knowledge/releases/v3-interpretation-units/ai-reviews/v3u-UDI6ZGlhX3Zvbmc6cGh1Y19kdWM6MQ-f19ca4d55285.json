@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithfully projects released Địa Võng general profile (supporting-general-basis-79.txt:74, joint Tân Biên entry) to Phúc Đức under MDC-LEVELC/1 without fabricating palace-specific classical quotes."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent AI editorial review in Antigravity session e71a4a7e-b718-4eb4-9008-0fc64f9412cf, profile carbon-high-editorial, model gemini-4-carbon-high, bundle v3u-UDI6ZGlhX3Zvbmc6cGh1Y19kdWM6MQ.bundle.json, reviewedDigest f19ca4d55285428aa79c31d094d77a99e0dd0f2fc75430d3b4a5f631cc6a961d; cross-checked supporting-general-basis-79.txt (line 74) and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "f19ca4d55285428aa79c31d094d77a99e0dd0f2fc75430d3b4a5f631cc6a961d",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6ZGlhX3Zvbmc6cGh1Y19kdWM6MQ",
+  "summary": "Approved P2:dia_vong:phuc_duc:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01: all 7 b3-ai-editorial-rubric/1 dimensions PASS, preserving Địa Võng's unfavourable polarity, fixed-Tuất condition, joint Tân Biên entry disclosure, and unresolved provenance/rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

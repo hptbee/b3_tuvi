@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithfully projects the released Thiên Hình general profile (supporting-star-release.v1.json / supporting-general-basis-79.txt line 24) to cung Tử Tức under MDC-LEVELC/1 with required J2-601 and J2-604 section scope notices in relationNoticeVi."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID 12cc9d85-63e8-4ea6-aab7-fd314be35463; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dGhpZW5faGluaDp0dV90dWM6MQ.bundle.json (reviewedDigest 7c1e3300e26d4243ee2bac2d7c5a8f5cb1f54cea67bbb822c92f131ee1a0b21d); cross-checked supporting-general-basis-79.txt (line 24), SUP-LEVELC.ai-delegated.v2.json, and supporting-star-release.v1.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "7c1e3300e26d4243ee2bac2d7c5a8f5cb1f54cea67bbb822c92f131ee1a0b21d",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZW5faGluaDp0dV90dWM6MQ",
+  "summary": "Approved P2:thien_hinh:tu_tuc:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01; all 7 b3-ai-editorial-rubric/1 dimensions pass including J2-601/J2-604 Tử Tức notices, non-fertility caution, mixed polarity, and unresolved source/rights status.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

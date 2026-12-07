@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Controlled Level-C derived projection faithfully reflects Thiên Quan's narrow released profile (Toàn Tập quyển 3 placement verse, line 46) into Nô Bộc without inventing element, hóa khí, or merging with Thiên Phúc."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Conversation ID bd5007ca-86f9-4e0d-a801-e0f45e3d0cb9; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dGhpZW5fcXVhbjpub19ib2M6MQ.bundle.json (reviewedDigest 1f6285b7560677694e0a659cab5c7b7b1874d19572faf2c127cc3def72162f94); checked supporting-general-basis-79.txt (line 46), SUP-LEVELC.ai-delegated.v2.json, supporting-star-release.v1.json (thien_quan).",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "1f6285b7560677694e0a659cab5c7b7b1874d19572faf2c127cc3def72162f94",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZW5fcXVhbjpub19ib2M6MQ",
+  "summary": "Approved P2:thien_quan:no_boc:1 under b3-ai-editorial-rubric/1 and MDC-LEVELC/1#OD-SUP-DERIVED-01; all 7 dimensions pass with favourable polarity preserved, narrow source scope and Nô Bộc cautions intact, and sourceAuthentication/rights left UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

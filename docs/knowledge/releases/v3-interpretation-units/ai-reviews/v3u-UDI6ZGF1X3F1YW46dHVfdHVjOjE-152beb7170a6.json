@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Controlled Level-C derived projection faithfully reflects Đẩu Quân's released general profile (Tân Biên 3.51, line 44) into Tử Tức without fabricating palace-specific classical quotes and includes J2-601/J2-604 section scope notices."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Conversation ID bd5007ca-86f9-4e0d-a801-e0f45e3d0cb9; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6ZGF1X3F1YW46dHVfdHVjOjE.bundle.json (reviewedDigest 152beb7170a64d526b3cb68e6b68dcb1632d4c46800ddbbdc983fbe46d6b3e57); checked supporting-general-basis-79.txt (line 44), SUP-LEVELC.ai-delegated.v2.json, supporting-star-release.v1.json (dau_quan).",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "152beb7170a64d526b3cb68e6b68dcb1632d4c46800ddbbdc983fbe46d6b3e57",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6ZGF1X3F1YW46dHVfdHVjOjE",
+  "summary": "Approved P2:dau_quan:tu_tuc:1 under b3-ai-editorial-rubric/1 and MDC-LEVELC/1#OD-SUP-DERIVED-01; all 7 dimensions pass with mixed polarity preserved, J2-601/J2-604 Tử Tức notices and non-fertility-diagnosis cautions intact, and sourceAuthentication/rights left UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

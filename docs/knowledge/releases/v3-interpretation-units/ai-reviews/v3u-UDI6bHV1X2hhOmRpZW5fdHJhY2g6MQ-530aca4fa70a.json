@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "LEVELC-BASIS-LUU_HA (supporting-general-basis-79.txt:52)",
+          "severity": "INFO",
+          "text": "Faithful controlled Level-C derived projection of Luu Ha to Dien Trach with mandatory t1-tan-bien-8-31 table identity, unsoftened adverse polarity, and explicit non-extension of Menh-only clauses."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent AI editorial review in Antigravity Conversation ID 3efa6900-abc4-43a5-b7fa-30322f73dcd6, profile carbon-high-editorial, model gemini-4-carbon-high, rubric b3-ai-editorial-rubric/1; reviewed bundle v3u-UDI6bHV1X2hhOmRpZW5fdHJhY2g6MQ.bundle.json (reviewedDigest 530aca4fa70aa6649f283bf0863b873a59249f2ee0ccbb84c3fd549a84a1ed70) against supporting-general-basis-79.txt:52 and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "530aca4fa70aa6649f283bf0863b873a59249f2ee0ccbb84c3fd549a84a1ed70",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6bHV1X2hhOmRpZW5fdHJhY2g6MQ",
+  "summary": "Approved P2:luu_ha:dien_trach:1 (Level-C derived_rule under MDC-LEVELC/1#OD-SUP-DERIVED-01); all 7 rubric dimensions passed with mandatory t1-tan-bien-8-31 table dependency and faithful adverse polarity.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

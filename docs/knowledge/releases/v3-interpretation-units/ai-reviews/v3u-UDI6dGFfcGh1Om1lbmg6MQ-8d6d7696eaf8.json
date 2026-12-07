@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Controlled derived projection for Tả Phù at Mệnh faithfully reflects supporting-general-basis-79.txt line 11 and supporting-star-release.v1.json without fabricating a 12-palace classical clause."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID 43473840-840f-451b-bb5f-74f58574de2d; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dGFfcGh1Om1lbmg6MQ.bundle.json (reviewedDigest 8d6d7696eaf8cee74ecdf3a93b8389a509f25e153fd9a8a6278fee7cf2a7acd2); checked supporting-general-basis-79.txt (line 11), supporting-star-release.v1.json, and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "8d6d7696eaf8cee74ecdf3a93b8389a509f25e153fd9a8a6278fee7cf2a7acd2",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGFfcGh1Om1lbmg6MQ",
+  "summary": "Approved P2:ta_phu:menh:1 under b3-ai-editorial-rubric/1: all 7 dimensions pass with faithful Level-C derived projection, mixed polarity, complete preservation of three source disputes, and accurate lunar-month placement condition.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

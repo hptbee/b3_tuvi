@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithful MDC-LEVELC/1 controlled derived projection of released thai_tue general profile (supporting-general-basis-79.txt:40, Tan Bien 3.58) to tat_ach without fabricated palace quotes or medical claims."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session Conversation ID 1e53f63d-5514-48bb-8b0c-fe60f12501ba; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dGhhaV90dWU6dGF0X2FjaDox.bundle.json (reviewedDigest d648f3184c0ecfcd7e8f865650d5ac3c21dc290b0364c5f050554a2304b99d79); checked against supporting-general-basis-79.txt:40, SUP-LEVELC.ai-delegated.v2.json, and supporting-star-release.v1.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "d648f3184c0ecfcd7e8f865650d5ac3c21dc290b0364c5f050554a2304b99d79",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhhaV90dWU6dGF0X2FjaDox",
+  "summary": "Approved P2:thai_tue:tat_ach:1 under MDC-LEVELC/1 controlled derived regime; all 7 b3-ai-editorial-rubric/1 dimensions pass with faithful mixed polarity, explicit non-medical caution, and unresolved provenance/rights preserved.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

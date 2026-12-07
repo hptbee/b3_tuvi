@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithfully projects Phục Binh (Hỏa, chủ khẩu thiệt, Toàn Thư q.2 line 108) to Mệnh under MDC-LEVELC/1 without extrapolating beyond the table clause."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review in Conversation ID 44066d0c-2e7c-4d64-9798-f31d119225da, profile carbon-high-editorial, model gemini-4-carbon-high; reviewed v3u-UDI6cGh1Y19iaW5oOm1lbmg6MQ.bundle.json (reviewedDigest 9e1dde4448e9f3615c7b8336466131d8315503d9651be2ded02ad12bf1ffaf2f) against supporting-general-basis-79.txt (line 33) and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "9e1dde4448e9f3615c7b8336466131d8315503d9651be2ded02ad12bf1ffaf2f",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6cGh1Y19iaW5oOm1lbmg6MQ",
+  "summary": "Approved P2:phuc_binh:menh:1 under b3-ai-editorial-rubric/1: faithful Level-C controlled projection of Phục Binh (chủ khẩu thiệt) to Mệnh, accurate natal occupation condition, preserved unfavourable polarity without softening, natural Vietnamese, and unresolved source/rights preserved.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithfully projects released Tử Phù general profile (supporting-general-basis-79.txt:75) to Phụ Mẫu under MDC-LEVELC/1 and includes the J2-818 section scope notice in relationNoticeVi."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent AI editorial review in Antigravity session e71a4a7e-b718-4eb4-9008-0fc64f9412cf, profile carbon-high-editorial, model gemini-4-carbon-high, bundle v3u-UDI6dHVfcGh1OnBodV9tYXU6MQ.bundle.json, reviewedDigest 1ca32c5d9af9c9f2ba9be3a65774e1be7c7cd768046885d1e3625aee7afb4256; cross-checked supporting-general-basis-79.txt (line 75) and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "1ca32c5d9af9c9f2ba9be3a65774e1be7c7cd768046885d1e3625aee7afb4256",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dHVfcGh1OnBodV9tYXU6MQ",
+  "summary": "Approved P2:tu_phu:phu_mau:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01: all 7 b3-ai-editorial-rubric/1 dimensions PASS, preserving Tử Phù's unfavourable polarity, J2-818 Phụ Mẫu scope notice, naming disambiguation, and unresolved provenance/rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

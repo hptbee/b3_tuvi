@@ -43,8 +43,8 @@ test('structured source clauses locate a bounded source scope without executable
   assert.equal(result.totals.contextualAuthoredPrivateProposals,9);
   for(const star of ['thien_khoc','thien_hu']){
     assert.equal(cell(star,'tat_ach').sourceStatus,'LOCATED');
-    assert.equal(cell(star,'tat_ach').executionStatus,'UNREGISTERED');
-    assert.deepEqual(cell(star,'tat_ach').releasedUnitIds,[]);
+    assert.equal(cell(star,'tat_ach').executionStatus,'REGISTERED_UNVERIFIED');
+    assert.deepEqual(cell(star,'tat_ach').releasedUnitIds,[`P2:${star}:tat_ach:1`]);
     const claim=result.contextualClaims.find(c=>c.scope==='PRIVATE_SOURCE_PROPOSAL_NOT_REGISTERED'&&c.starIds.includes(star));
     assert.equal(claim.operandBinding,'SOURCE_CONTEXT_UNRESOLVED');assert.equal(claim.evidence.length,3);
   }
@@ -132,7 +132,7 @@ test('private Thien Khong cohost proposals enrich one existing cell without prom
  assert.equal(claims.find(c=>c.cohostStarIds[0]==='dao_hoa').operandBinding,'SCOPED_SOURCE_READING_NOT_REGISTERED');
  assert.equal(claims.find(c=>c.cohostStarIds[0]==='hong_loan').operandBinding,'SOURCE_PROFILE_AMBIGUOUS');
  assert.throws(()=>buildSupportingCampaign(mutate(x=>x.contextualClaims.find(c=>c.cohostStarIds).cohostStarIds=['nonexistent'])),/cohost identity/);
- assert.equal(r.totals.contextualReleasedUnits,RELEASED_CONTEXTUAL.length);assert.equal(r.totals.contextualCanonicalUnits,248);
+ assert.equal(r.totals.contextualReleasedUnits,RELEASED_CONTEXTUAL.length);assert.equal(r.totals.contextualCanonicalUnits,948);
 });
 
 
@@ -153,7 +153,7 @@ test('private typed-source compilation remains separate from canonical registrat
   assert.equal(cell.executionStatus,'REGISTERED_UNVERIFIED');
  }
  assert.deepEqual(r.cells.find(c=>c.starId==='hoa_tinh'&&c.palaceId==='phuc_duc').canonicalUnitIds,['P2:hoa_tinh:phuc_duc:1']);assert.deepEqual(r.cells.find(c=>c.starId==='hoa_tinh'&&c.palaceId==='phuc_duc').releasedUnitIds,['P2:hoa_tinh:phuc_duc:1']);
- assert.equal(r.totals.contextualCanonicalUnits,248);assert.equal(r.totals.contextualReleasedUnits,RELEASED_CONTEXTUAL.length);
+ assert.equal(r.totals.contextualCanonicalUnits,948);assert.equal(r.totals.contextualReleasedUnits,RELEASED_CONTEXTUAL.length);
  assert.throws(()=>buildSupportingCampaign(mutate(x=>x.compiledSourceUnits.push(x.compiledSourceUnits[0]))),/Duplicate compiled source unit/);
  assert.throws(()=>buildSupportingCampaign(mutate(x=>x.compiledSourceUnits[0].starId='unknown')),/Compiled source identity/);
 });

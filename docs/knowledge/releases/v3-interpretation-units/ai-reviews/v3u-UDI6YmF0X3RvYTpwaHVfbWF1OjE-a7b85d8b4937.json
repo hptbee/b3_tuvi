@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Controlled Level-C derived projection (MDC-LEVELC/1#OD-SUP-DERIVED-01) faithfully matches bat_toa general profile (supporting-general-basis-79.txt L61 / supporting-star-release.v1.json) and includes canonical phu_mau J2-818 scope notice."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID b67626d3-1364-49a5-aed4-67a8dfc7e1fb, profile carbon-high-editorial, model gemini-4-carbon-high; reviewed v3u-UDI6YmF0X3RvYTpwaHVfbWF1OjE.bundle.json (reviewedDigest a7b85d8b49379f79610854ee2ab44a52a128eb52dd067c4763b1e07b194b005f) against supporting-general-basis-79.txt (L61), supporting-star-release.v1.json (bat_toa), and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "a7b85d8b49379f79610854ee2ab44a52a128eb52dd067c4763b1e07b194b005f",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6YmF0X3RvYTpwaHVfbWF1OjE",
+  "summary": "Approved P2:bat_toa:phu_mau:1 across all 7 b3-ai-editorial-rubric/1 dimensions: faithful Level-C derived projection of bat_toa to phu_mau with canonical J2-818 scope notice, preserved favourable polarity, clean Vietnamese, full gap disclosure, and unresolved source/rights status.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

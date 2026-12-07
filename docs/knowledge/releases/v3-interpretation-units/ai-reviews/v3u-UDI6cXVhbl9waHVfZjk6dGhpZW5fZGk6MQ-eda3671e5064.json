@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithful MDC-LEVELC/1 controlled derived projection of released quan_phu_f9 general profile (supporting-general-basis-79.txt:41, Tan Bien 3.60) to thien_di with clear Quan Phu Thai Tue vs Quan Phu Bac Si distinction."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session Conversation ID 1e53f63d-5514-48bb-8b0c-fe60f12501ba; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6cXVhbl9waHVfZjk6dGhpZW5fZGk6MQ.bundle.json (reviewedDigest eda3671e5064817cde6f6fc882eef1946b8b7fbdc0e57b9659d2893584c50251); checked against supporting-general-basis-79.txt:41, SUP-LEVELC.ai-delegated.v2.json, and supporting-star-release.v1.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "eda3671e5064817cde6f6fc882eef1946b8b7fbdc0e57b9659d2893584c50251",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6cXVhbl9waHVfZjk6dGhpZW5fZGk6MQ",
+  "summary": "Approved P2:quan_phu_f9:thien_di:1 under MDC-LEVELC/1 controlled derived regime; all 7 b3-ai-editorial-rubric/1 dimensions pass with faithful mixed polarity, Quan Phu ring-disambiguation notice, and unresolved provenance/rights preserved.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

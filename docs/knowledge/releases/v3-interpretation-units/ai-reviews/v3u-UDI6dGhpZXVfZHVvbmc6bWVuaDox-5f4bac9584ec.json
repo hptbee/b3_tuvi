@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Faithfully projects released Thiếu Dương general profile (Tân Biên 3.59) to Mệnh under MDC-LEVELC/1, keeping bright Thái Dương conditionality and excluding joint Thiếu Dương–Thiếu Âm prose."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Antigravity independent review session 94c59658-a12c-4972-8749-3affde8620a4; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dGhpZXVfZHVvbmc6bWVuaDox.bundle.json (reviewedDigest 5f4bac9584eca19e1d783a486ca36142c8c22801c3da6f68b67339e3a4f4cc63); cross-checked supporting-general-basis-79.txt (line 21), supporting-star-release.v1.json (thieu_duong), SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "5f4bac9584eca19e1d783a486ca36142c8c22801c3da6f68b67339e3a4f4cc63",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZXVfZHVvbmc6bWVuaDox",
+  "summary": "Approved P2:thieu_duong:menh:1: passes all 7 b3-ai-editorial-rubric/1 dimensions under MDC-LEVELC/1; distinguishes Thiếu Dương from Thái Dương, preserves conditional favourable polarity, and keeps UNRESOLVED statuses.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

@@ -2502,7 +2502,7 @@ export function propagateUnknowns(bridgeReport) {
 
 // A diagnostic must never enter any depth of the released payload.
 function containsMultiPlateObservation(value) {
-    const snap = snapshotData(value, { nodes: 2000000, depth: 48, keys: 2048, string: 65536 });
+    const snap = snapshotData(value, { nodes: 16000000, depth: 48, keys: 8192, string: 65536 });
     if (!snap.ok) return true; // Unknown, hostile or oversized payload fails isolation.
     const pending = [snap.value];
     while (pending.length) {
@@ -2859,7 +2859,7 @@ function assembleBridgeFromResolvedComponents(birthInput, extractedOpts, release
 
     // Caller-supplied prebuilt synthesis is untrusted; snapshot before reading fields.
     const safeSynthesis = snapshotData(releasedSynthesis, {
-        nodes: 2000000, depth: 48, keys: 2048, string: 65536, allowUndefined: true,
+        nodes: 16000000, depth: 48, keys: 8192, string: 65536, allowUndefined: true,
     });
     if (!safeSynthesis.ok || !isPlainRecord(safeSynthesis.value)) {
         return refusedBridgeReport('RELEASED_SYNTHESIS_ISOLATION_FAILED', ['RELEASED_SYNTHESIS_ISOLATION_FAILED']);

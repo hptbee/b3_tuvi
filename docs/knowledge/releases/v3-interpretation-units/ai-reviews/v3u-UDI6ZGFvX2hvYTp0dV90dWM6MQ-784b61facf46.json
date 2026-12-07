@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "LEVELC-BASIS-DAO_HOA (supporting-general-basis-79.txt:51), J2-601, J2-604",
+          "severity": "INFO",
+          "text": "Faithful controlled Level-C derived projection of Dao Hoa to Tu Tuc with J2-601/J2-604 section scope notices, explicit fertility disclaimer, and strict non-extension boundaries."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent AI editorial review in Antigravity Conversation ID 3efa6900-abc4-43a5-b7fa-30322f73dcd6, profile carbon-high-editorial, model gemini-4-carbon-high, rubric b3-ai-editorial-rubric/1; reviewed bundle v3u-UDI6ZGFvX2hvYTp0dV90dWM6MQ.bundle.json (reviewedDigest 784b61facf4643c0ef338a60ca646dfa8eda8c70067a1356dd034bdfc40f0fdb) against supporting-general-basis-79.txt:51 and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "784b61facf4643c0ef338a60ca646dfa8eda8c70067a1356dd034bdfc40f0fdb",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6ZGFvX2hvYTp0dV90dWM6MQ",
+  "summary": "Approved P2:dao_hoa:tu_tuc:1 (Level-C derived_rule under MDC-LEVELC/1#OD-SUP-DERIVED-01); all 7 rubric dimensions passed including J2-601/J2-604 Tu Tuc scope notices and non-prediction fertility caution.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

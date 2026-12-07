@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0]",
+          "severity": "INFO",
+          "text": "Faithful Level-C controlled projection from supporting-star-release.v1.json (thien_su, Toan Thu Qing edition) to fixed palace Tat Ach, keeping neutral static symbol distinct from temporal warnings."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID e43a2441-c752-41c0-98cb-fbc4fa6aa8d8; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dGhpZW5fc3U6dGF0X2FjaDox.bundle.json (reviewedDigest c37fbe2593dc696d6a35c0eab5cdbf2eca30a6c364ea5980e8c3f27b2f853d03); checked supporting-general-basis-79.txt (line 15), supporting-star-release.v1.json (thien_su), and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "c37fbe2593dc696d6a35c0eab5cdbf2eca30a6c364ea5980e8c3f27b2f853d03",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZW5fc3U6dGF0X2FjaDox",
+  "summary": "Approved P2:thien_su:tat_ach:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01: all 7 b3-ai-editorial-rubric/1 dimensions pass with faithful neutral static polarity, fixed Tat Ach placement disclosure, non-medical caution, and UNRESOLVED source/rights statuses.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

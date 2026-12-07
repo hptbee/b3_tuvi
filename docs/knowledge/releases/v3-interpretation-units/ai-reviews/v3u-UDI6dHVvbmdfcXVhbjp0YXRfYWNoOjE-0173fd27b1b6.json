@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0..2]",
+          "severity": "INFO",
+          "text": "Controlled derived projection of tuong_quan (Toan Thu vol. 2 attribute table, Qing/Ming variant) to tat_ach matches supporting-star-release.v1.json and supporting-general-basis-79.txt line 43 without fabricating palace clauses."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Antigravity independent editorial review session bd22ec6d-0a6c-403f-84af-78c4c4b77802; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dHVvbmdfcXVhbjp0YXRfYWNoOjE.bundle.json (reviewedDigest 0173fd27b1b67b07c83ce222e0c4cfe737bc58c057e4b2699a3a662072cd5409); cross-checked against supporting-general-basis-79.txt line 43, supporting-star-release.v1.json, and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "0173fd27b1b67b07c83ce222e0c4cfe737bc58c057e4b2699a3a662072cd5409",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dHVvbmdfcXVhbjp0YXRfYWNoOjE",
+  "summary": "Approved P2:tuong_quan:tat_ach:1 under b3-ai-editorial-rubric/1 and MDC-LEVELC/1#OD-SUP-DERIVED-01; all 7 dimensions pass with neutral Qing/Ming variant disclosure, non-medical disclaimer, unfavourable polarity preservation, and unresolved provenance/rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

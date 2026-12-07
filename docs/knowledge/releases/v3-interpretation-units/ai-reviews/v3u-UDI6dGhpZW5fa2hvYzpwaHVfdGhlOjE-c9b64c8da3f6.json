@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "LEVELC-BASIS-THIEN_KHOC:L58",
+          "severity": "INFO",
+          "text": "Faithfully projects released general profile of Thiên Khốc (Tân Biên combined Khốc–Hư entry, line 58) to Phu Thê under MDC-LEVELC/1 without fabricating palace-specific classical quotes."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Conversation ID b042d1fe-6e91-4110-a49c-190ec36ce187; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dGhpZW5fa2hvYzpwaHVfdGhlOjE.bundle.json (reviewedDigest c9b64c8da3f6a2a900a28c3dbdd82be816978299b338fd89a2b6103e6919e997); checked supporting-general-basis-79.txt:L58 and SUP-LEVELC.ai-delegated.v2.json.",
+  "reviewedAt": "2026-12-07T04:26:00Z",
+  "reviewedDigest": "c9b64c8da3f6a2a900a28c3dbdd82be816978299b338fd89a2b6103e6919e997",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZW5fa2hvYzpwaHVfdGhlOjE",
+  "summary": "Approved P2:thien_khoc:phu_the:1 under MDC-LEVELC/1#OD-SUP-DERIVED-01; all 7 b3-ai-editorial-rubric/1 dimensions pass with faithful mixed polarity, exact star_present condition, clear derived-regime and combined-entry disclosures, and unresolved provenance/rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}
