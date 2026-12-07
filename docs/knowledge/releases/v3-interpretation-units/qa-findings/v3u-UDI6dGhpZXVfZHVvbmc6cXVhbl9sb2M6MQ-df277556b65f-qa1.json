@@ -1,0 +1,27 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thieu_duong:quan_loc:1",
+  "starId": "v3u-UDI6dGhpZXVfZHVvbmc6cXVhbl9sb2M6MQ",
+  "reviewedDigest": "df277556b65f8536e8018b6691d989aa98069169cc86cde087cd09b5655ce758",
+  "bundleSha256": "eec70b2877154c0c341a8f1bb6d7049ca783e285ee2ad4d5e85108e87ae6bd7c",
+  "allegedDefect": "P2:thieu_duong:quan_loc:1: non-standardized clockwise phrasing in conditionVi without explicit +1 offset and concrete example.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "conditionVi lacks standardized unambiguous Thái Tuế +1 cung theo chiều thuận offset phrasing matching tuviRules.mjs (tueArray[1] = fixChi(thaiTuePos + 1)) and sibling stars thien_khong/truc_phu",
+      "evidence": "Verified backend/src/engine/tuviRules.mjs lines 152-154 place Thiếu Dương at fixChi(thaiTuePos + 1) (same +1 clockwise offset as Thiên Không; e.g. Thái Tuế at Tý -> Thiếu Dương at Sửu).",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Standardize conditionVi to unambiguous \"Thái Tuế +1 cung theo chiều thuận\" wording with concrete Tý -> Sửu example via post_release_correction.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "752a6915-f3c0-4363-8974-99a5cce27d51"
+  },
+  "reviewedAt": "2026-12-07T12:00:00Z"
+}

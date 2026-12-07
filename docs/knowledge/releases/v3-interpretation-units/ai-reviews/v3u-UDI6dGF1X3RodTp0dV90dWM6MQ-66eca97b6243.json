@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[2], publicContent.sourceExplanationVi, publicContent.relationNoticeVi",
+          "severity": "INFO",
+          "text": "Verified V3-QA-226 remediation: false J2:162 citation is removed and replaced with accurate Toàn Thư quyển 3 Phi thiên tam sát provenance while preserving J2:105 (奏書屬金主福祿), supporting-star-release.v1.json tau_thu, and required J2:601 and J2:604 Tử Tức section-scope notices in relationNoticeVi."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Antigravity independent editorial review session Conversation ID 60dfda1c-2a83-4bd0-ae38-142d1d4c8427; profile carbon-high-editorial; model gemini-4-carbon-high; batch qa167-tau_thu; bundle v3u-UDI6dGF1X3RodTp0dV90dWM6MQ.json; reviewedDigest 66eca97b6243ee8bf576078c0d68d4e155b1c9f0a8debe658a8f306993ff3fde; qaReport V3-QA-226 (v3u-UDI6dGF1X3RodTp0dV90dWM6MQ-494526759f23-qa1.json); checked supporting-general-basis-79.txt L30, supporting-star-release.v1.json (tau_thu), derived-juan2.txt L105/L162/L601/L604, w1_juan3_f79_C.txt L27-30, bsArray.json, tuviRules.mjs, palaceCatalog.js, REVISIONS-44.json.",
+  "reviewedAt": "2026-12-07T13:00:00Z",
+  "reviewedDigest": "66eca97b6243ee8bf576078c0d68d4e155b1c9f0a8debe658a8f306993ff3fde",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGF1X3RodTp0dV90dWM6MQ",
+  "summary": "Approved P2:tau_thu:tu_tuc:1 (derived_rule, MDC-LEVELC/1#OD-SUP-DERIVED-01) after post-release QA remediation V3-QA-226: false J2:162 citation is removed, Toàn Thư quyển 3 Phi thiên tam sát provenance and quyển 2 dòng 105 basis are accurate, unsoftened J2:601 and J2:604 Tử Tức notices with UNRESOLVED operand caveats are intact, favourable polarity and Rule G fertility non-prediction disclaimers hold, and all 7 rubric dimensions pass.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

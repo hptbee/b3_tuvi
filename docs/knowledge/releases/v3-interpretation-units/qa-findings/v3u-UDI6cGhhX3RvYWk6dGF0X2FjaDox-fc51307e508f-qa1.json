@@ -1,0 +1,27 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:pha_toai:tat_ach:1",
+  "starId": "v3u-UDI6cGhhX3RvYWk6dGF0X2FjaDox",
+  "reviewedDigest": "fc51307e508f9a6be23f0a246615f8276db8958bb8b57355fbb544038cabd083",
+  "bundleSha256": "cda0c0cbe8d24a17e9dd60be9c06db3464dfcce580344d24a1a0cd18551e0611",
+  "allegedDefect": "P2:pha_toai:tat_ach:1: polarity \"unfavourable\" diverges from supporting-general-basis-79.txt (\"mixed\").",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "polarity is set to unfavourable whereas supporting-general-basis-79.txt assigns polarity mixed due to Menh conditional favourable theme (luu_pha_menh_pair)",
+      "evidence": "Verified supporting-general-basis-79.txt line 45 sets pha_toai polarity to \"mixed\" (dominant unfavourable theme plus conditional Mệnh-only favourable theme luu_pha_menh_pair).",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Reconcile polarity to \"mixed\" via bounded polarityCorrection and harmonize paragraphs[1] and cautionVi without softening adverse wording or extending the Mệnh clause.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "752a6915-f3c0-4363-8974-99a5cce27d51"
+  },
+  "reviewedAt": "2026-12-07T12:00:00Z"
+}

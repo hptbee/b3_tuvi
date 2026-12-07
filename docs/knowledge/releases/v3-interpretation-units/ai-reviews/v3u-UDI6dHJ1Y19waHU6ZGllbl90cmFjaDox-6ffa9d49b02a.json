@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session Conversation ID 9adefee9-d30b-4aae-b8ba-bb78f0f5b3a9; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dHJ1Y19waHU6ZGllbl90cmFjaDox.json (reviewedDigest 6ffa9d49b02af32a96eeba69157602c9b6f46b4fcf66ee72db31f3162cd1279d); qaReport V3-QA-232 (v3u-UDI6dHJ1Y19waHU6ZGllbl90cmFjaDox-5d98b4d7b5ec-qa1.json); checked references: supporting-general-basis-79.txt L76, supporting-star-release.v1.json (truc_phu), derived-juan2.txt L162, backend/src/engine/tuviRules.mjs L151-157, REVISIONS-44.json, v3Revisions.js, SUPPORTING_DECISION_CONTRACT_LEVELC.md.",
+  "reviewedAt": "2026-12-07T13:00:00Z",
+  "reviewedDigest": "6ffa9d49b02af32a96eeba69157602c9b6f46b4fcf66ee72db31f3162cd1279d",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dHJ1Y19waHU6ZGllbl90cmFjaDox",
+  "summary": "Approved P2:truc_phu:dien_trach:1 (revision 1 under V3-QA-232). Verified complete removal of false Toàn Thư quyển 2 dòng 162 citation, accurate Toàn Thư quyển 3 / Tân Biên provenance, unambiguous Thái Tuế -1 placement wording with Tý->Hợi example, unsoftened unfavourable polarity projected to Điền Trạch, and Rule G non-certainty disclosures across all seven rubric dimensions.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

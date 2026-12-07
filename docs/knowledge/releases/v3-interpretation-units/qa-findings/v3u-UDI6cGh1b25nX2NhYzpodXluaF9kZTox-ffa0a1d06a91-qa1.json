@@ -1,0 +1,27 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:phuong_cac:huynh_de:1",
+  "starId": "v3u-UDI6cGh1b25nX2NhYzpodXluaF9kZTox",
+  "reviewedDigest": "ffa0a1d06a91039766b57de8721311cb793c1d0fa60695a39a26ab85a9ac5a40",
+  "bundleSha256": "caa1db26167fd7a48bc0c5c88a7dfbee0511dfde795eae54215bc9f4d38d2e9a",
+  "allegedDefect": "P2:phuong_cac:huynh_de:1: false provenance citation to Tử Vi Đẩu Số Toàn Thư quyển 2 dòng 120 (actually Văn Xương/Văn Khúc).",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "paragraphs[0], detailVi, and attributionVi falsely cite Tu Vi Dau So Toan Thu quyen 2 dong 120 (J2:120 is actually Van Xuong/Van Khuc); supporting-star-release.v1.json grounds Phuong Cac solely in Toan Tap quyen 3",
+      "evidence": "Verified derived-juan2.txt line 120 is Văn Xương/Văn Khúc prose, not Phượng Các; backend/src/knowledge/stars/supporting-star-release.v1.json grounds phuong_cac solely in the placement verse of Tử Vi Đẩu Số Toàn Tập quyển 3 (sourceAuthentication: UNRESOLVED).",
+      "severity": "HIGH",
+      "servingUnsafe": true
+    }
+  ],
+  "recommendedFix": "Remove false Toàn Thư quyển 2 dòng 120 citation from paragraphs[0], detailVi, and attributionVi, aligning provenance accurately to Toàn Tập quyển 3 via post_release_correction.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "752a6915-f3c0-4363-8974-99a5cce27d51"
+  },
+  "reviewedAt": "2026-12-07T12:00:00Z"
+}

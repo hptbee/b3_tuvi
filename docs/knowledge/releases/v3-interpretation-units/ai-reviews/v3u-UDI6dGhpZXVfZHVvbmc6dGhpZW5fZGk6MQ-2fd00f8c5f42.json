@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID f591fe18-c3c0-4590-a1ca-17046ba6615e; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dGhpZXVfZHVvbmc6dGhpZW5fZGk6MQ.json; reviewedDigest 2fd00f8c5f42510d6965e83bb303f2a13209e8a8d935ecfa9f6e1c508d28c094; qaReport V3-QA-319 (v3u-UDI6dGhpZXVfZHVvbmc6dGhpZW5fZGk6MQ-e3cd0e8440ef-qa1.json); checked supporting-general-basis-79.txt (line 21), supporting-star-release.v1.json (thieu_duong), tuviRules.mjs (lines 151-156), palaceCatalog.js, v3Revisions.js, RELEASE_GOVERNANCE_V2.md, INTERPRETATION_EDITORIAL_POLICY.md, and SUPPORTING_DECISION_CONTRACT_LEVELC.md.",
+  "reviewedAt": "2026-12-07T13:00:00Z",
+  "reviewedDigest": "2fd00f8c5f42510d6965e83bb303f2a13209e8a8d935ecfa9f6e1c508d28c094",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZXVfZHVvbmc6dGhpZW5fZGk6MQ",
+  "summary": "Approved P2:thieu_duong:thien_di:1 (revision 1 under V3-QA-319). conditionVi resolves the QA defect with unambiguous Thái Tuế +1 cung theo chiều thuận wording (Tý -> Sửu) matching tuviRules.mjs; Thiên Di controlled Level-C projection preserves conditional bright Thái Dương co-occupation limits, favourable polarity, and provenance/rights constraints across all 7 rubric dimensions.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

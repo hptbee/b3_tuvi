@@ -1,0 +1,27 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:dia_kiep:tai_bach:1",
+  "starId": "v3u-UDI6ZGlhX2tpZXA6dGFpX2JhY2g6MQ",
+  "reviewedDigest": "48982119aaaa886a3910f6b430b19e32adae5832c0581d3b6e514a5c27a3c40d",
+  "bundleSha256": "62b348a2e71d68a2a0b054832dfcd8b5af866ba5a2dd6b1d58218a4d939ab2f6",
+  "allegedDefect": "P2:dia_kiep:tai_bach:1: polarity \"unfavourable\" diverges from supporting-general-basis-79.txt (\"mixed\").",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "polarity is set to unfavourable whereas supporting-general-basis-79.txt assigns polarity mixed due to conditional mitigation theme (lighter_with_auspicious)",
+      "evidence": "Verified supporting-general-basis-79.txt line 7 sets dia_kiep polarity to \"mixed\" (contains conditional favourable theme lighter_with_auspicious alongside dominant unfavourable themes).",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Reconcile polarity to \"mixed\" via bounded polarityCorrection and harmonize paragraphs[1] and cautionVi without softening dominant adverse wording.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "752a6915-f3c0-4363-8974-99a5cce27d51"
+  },
+  "reviewedAt": "2026-12-07T12:00:00Z"
+}

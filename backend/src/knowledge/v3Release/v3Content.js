@@ -466,10 +466,20 @@ export const rightsWordingIn=c=>servedTexts(c).some(t=>typeof t==='string'&&PUBL
 const editorialWith=(e,check)=>exact(e,EDITORIAL_FIELDS)&&Array.isArray(e.paragraphs)&&e.paragraphs.length>0&&e.paragraphs.length<=8&&e.paragraphs.every(check)&&EDITORIAL_FIELDS.filter(k=>k!=='paragraphs').every(k=>check(e[k]));
 export function validEditorial(e){return editorialWith(e,text);}
 export function validPublicEditorial(e){return editorialWith(e,publicText);}
+// Bounded post-release polarity reconciliations for controlled Level-C supporting units (aligned with supporting-general-basis-79.txt
+// and source scope on dao_hoa). Applied strictly via post_release_correction revisions without mutating frozen cohort definitions.
+export const V3_LEVELC_POLARITY_CORRECTIONS=Object.freeze({
+ ...Object.fromEntries(['menh','phu_mau','phuc_duc','quan_loc','no_boc','thien_di','tat_ach','tu_tuc','phu_the','huynh_de'].map(p=>[`P2:giai_than:${p}:1`,'mixed'])),
+ ...Object.fromEntries(['phu_mau','phuc_duc','tai_bach','tu_tuc','phu_the'].map(p=>[`P2:dia_kiep:${p}:1`,'mixed'])),
+ ...Object.fromEntries(['phu_mau','phuc_duc','dien_trach','quan_loc','no_boc','thien_di','tat_ach','tai_bach','tu_tuc','phu_the','huynh_de'].map(p=>[`P2:pha_toai:${p}:1`,'mixed'])),
+ ...Object.fromEntries(['phu_mau','phuc_duc','dien_trach','quan_loc','no_boc','thien_di','tat_ach','tai_bach','tu_tuc','phu_the','huynh_de'].map(p=>[`P2:luu_ha:${p}:1`,'mixed'])),
+ ...Object.fromEntries(['menh','phu_mau','phuc_duc','dien_trach','quan_loc','no_boc','thien_di','tat_ach','tai_bach','tu_tuc','phu_the','huynh_de'].map(p=>[`P2:dao_hoa:${p}:1`,'mixed']))
+});
 export function publicContentOf(definition,editorialDefinition){
  const a=definition.anchors,e=editorialDefinition.editorial;
  if(!validEditorial(e))throw Error('V3_EDITORIAL_SHAPE');
- return {starId:a.hostStarId,palace:a.functionPalaceId,cohostStarIds:a.cohostStarIds,polarity:definition.attributes.valence.toLowerCase(),
+ const polarity=editorialDefinition.revision?.polarityCorrection??definition.attributes.valence.toLowerCase();
+ return {starId:a.hostStarId,palace:a.functionPalaceId,cohostStarIds:a.cohostStarIds,polarity,
   paragraphs:e.paragraphs,conditionVi:e.conditionVi,exclusionVi:e.exclusionVi,cautionVi:e.cautionVi,sourceExplanationVi:e.detailVi,
   relationNoticeVi:e.relationNoticeVi,attributionVi:e.attributionVi,sourceDisclosureVi:e.sourceDisclosureVi,
   ...(definition.scope==='FORMATION'?{formationName:definition.formationName}:{})};
@@ -483,8 +493,9 @@ export function validPublicContent(c,unitId){
    &&publicText(c.formationName)&&Array.isArray(c.paragraphs)&&c.paragraphs.length>0&&c.paragraphs.length<=8&&c.paragraphs.every(publicText)
    &&PUBLIC_FIELDS.filter(k=>k.endsWith('Vi')).every(k=>publicText(c[k]));
  }
- const ids=unitId===undefined?Object.values(PUBLIC_IDENTITIES):Object.hasOwn(PUBLIC_IDENTITIES,unitId)?[PUBLIC_IDENTITIES[unitId]]:[];
- return exact(c,PUBLIC_FIELDS)&&ids.some(([star,palace,cohosts,polarity])=>c.starId===star&&c.palace===palace&&equal(c.cohostStarIds,cohosts)&&c.polarity===polarity)
+ const ids=unitId===undefined?Object.entries(PUBLIC_IDENTITIES):Object.hasOwn(PUBLIC_IDENTITIES,unitId)?[[unitId,PUBLIC_IDENTITIES[unitId]]]:[];
+ return exact(c,PUBLIC_FIELDS)&&ids.some(([uid,[star,palace,cohosts,polarity]])=>c.starId===star&&c.palace===palace&&equal(c.cohostStarIds,cohosts)
+  &&(c.polarity===polarity||(Object.hasOwn(V3_LEVELC_POLARITY_CORRECTIONS,uid)&&c.polarity===V3_LEVELC_POLARITY_CORRECTIONS[uid])))
   &&Array.isArray(c.paragraphs)&&c.paragraphs.length>0&&c.paragraphs.length<=8&&c.paragraphs.every(publicText)
   &&PUBLIC_FIELDS.filter(k=>k.endsWith('Vi')).every(k=>publicText(c[k]));
 }

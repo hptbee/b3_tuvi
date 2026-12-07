@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Antigravity independent review session Conversation ID aaed92a2-d8f7-4ea0-bbb1-2551ed6d352d; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dGhpZW5fa2hvbmc6cGh1Y19kdWM6MQ.json (reviewedDigest a4268a5462e2fb0bc658de03c71457a4128a71704275babc8cfe076d28c3708f); qaReport V3-QA-303 (v3u-UDI6dGhpZW5fa2hvbmc6cGh1Y19kdWM6MQ-46e1c885f7ef-qa1.json); checked supporting-general-basis-79.txt:50, supporting-star-release.v1.json (thien_khong), tuviRules.mjs:228, palaceCatalog.js, SUP-LEVELC.ai-delegated.v2.json, and REVISIONS-45.json.",
+  "reviewedAt": "2026-12-07T13:00:00Z",
+  "reviewedDigest": "a4268a5462e2fb0bc658de03c71457a4128a71704275babc8cfe076d28c3708f",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZW5fa2hvbmc6cGh1Y19kdWM6MQ",
+  "summary": "Approved P2:thien_khong:phuc_duc:1 revision 1 (V3-QA-303). Standardized placement wording to unambiguous Thái Tuế +1 cung theo chiều thuận (Tý -> Sửu) matching tuviRules.mjs:228 across paragraphs, conditionVi, detailVi, and relationNoticeVi; unfavourable polarity, unsoftened classical adverse phrasing, Mệnh-only scoping, Địa Không disambiguation, and Phúc Đức non-prediction disclaimers all pass all seven rubric dimensions.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

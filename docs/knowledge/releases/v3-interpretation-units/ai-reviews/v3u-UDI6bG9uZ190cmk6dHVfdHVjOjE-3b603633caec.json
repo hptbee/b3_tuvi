@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session Conversation ID 3e3c9eae-e729-43d8-9760-670c02c27cf5, profile carbon-high-editorial, model gemini-4-carbon-high, rubric b3-ai-editorial-rubric/1. Reviewed bundle v3u-UDI6bG9uZ190cmk6dHVfdHVjOjE.json (reviewedDigest 3b603633caec88a8abe6a2d6e1fa5284574bb83d9a3ba94d7ccf644fa4234b59) for QA finding V3-QA-202 (v3u-UDI6bG9uZ190cmk6dHVfdHVjOjE-5ac4f7a6fbfc-qa1.json). Cross-checked against supporting-general-basis-79.txt line 48, supporting-star-release.v1.json (long_tri), tuviRules.mjs line 181, palaceCatalog.js, SUP-LEVELC.ai-delegated.v2.json, derived-juan2.txt lines 120, 601, and 604, sectionScopeNotices.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "reviewedAt": "2026-12-07T13:00:00Z",
+  "reviewedDigest": "3b603633caec88a8abe6a2d6e1fa5284574bb83d9a3ba94d7ccf644fa4234b59",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6bG9uZ190cmk6dHVfdHVjOjE",
+  "summary": "Approved P2:long_tri:tu_tuc:1 (revision 1 under V3-QA-202, MDC-LEVELC/1#OD-SUP-DERIVED-01). The false Toàn Thư quyển 2 dòng 120 citation is fully removed and provenance accurately matches supporting-star-release.v1.json (Toàn Tập quyển 3, phúc nguyên). Polarity (favourable), Tử Tức natal placement condition, required J2:601 and J2:604 companion notices in relationNoticeVi (with J2-601 and J2-604 cited and strength contrast preserved), Rule G non-fertility/non-medical caution, and UNRESOLVED statuses all pass.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

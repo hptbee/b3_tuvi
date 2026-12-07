@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent AI editorial review session Conversation ID 9b46af48-f04b-49f9-bb3b-8ee9be4f623b, profile carbon-high-editorial, model gemini-4-carbon-high, batch qa167-luu_ha; reviewed bundle v3u-UDI6bHV1X2hhOnRhdF9hY2g6MQ.json (reviewedDigest 26eabe49d5f12d417a81956cca335cd89897d3807f2e3b4dbc6c56958da5bb7a) against QA finding V3-QA-273 (v3u-UDI6bHV1X2hhOnRhdF9hY2g6MQ-7fd2ce4aa42c-qa1.json) and reference files supporting-general-basis-79.txt (line 52), supporting-star-release.v1.json (luu_ha), REVISIONS-45.json, schoolProfile.js (t1-tan-bien-8-31), palaceCatalog.js, and SUPPORTING_DECISION_CONTRACT_LEVELC.md.",
+  "reviewedAt": "2026-12-07T13:00:00Z",
+  "reviewedDigest": "26eabe49d5f12d417a81956cca335cd89897d3807f2e3b4dbc6c56958da5bb7a",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6bHV1X2hhOnRhdF9hY2g6MQ",
+  "summary": "Approved P2:luu_ha:tat_ach:1 post-release QA remediation (V3-QA-273). Polarity is reconciled to mixed matching supporting-general-basis-79.txt line 52 and polarityCorrection while paragraphs[0-1] and cautionVi preserve full unsoftened adverse strength (OD-INTERP-02) and strictly bound the conditional Phá and sex-differentiated Mệnh clauses outside Tật Ách. Required luuHaTable t1-tan-bien-8-31 condition, medical/mortality non-prediction framing (Rule G), and unresolved sourceAuthentication/rights disclosures all pass.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

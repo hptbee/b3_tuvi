@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session Conversation ID 7625f3d9-64d4-49fd-8b1d-c3502e6025aa; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6ZGF1X3F1YW46cGh1Y19kdWM6MQ.json; reviewedDigest 0f0aeb44ec186a2edecbca50e15b37978cf4cf35c3022b6fe23f529a36e7989a; qaReport V3-QA-327 (v3u-UDI6ZGF1X3F1YW46cGh1Y19kdWM6MQ-25941814888c-qa1.json); checked references: supporting-general-basis-79.txt (line 44), supporting-star-release.v1.json (dau_quan), tuviRules.mjs (line 226), palaceCatalog.js, SUPPORTING_DECISION_CONTRACT_LEVELC.md, INTERPRETATION_EDITORIAL_POLICY.md, RELEASE_GOVERNANCE_V2.md.",
+  "reviewedAt": "2026-12-07T13:00:00Z",
+  "reviewedDigest": "0f0aeb44ec186a2edecbca50e15b37978cf4cf35c3022b6fe23f529a36e7989a",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6ZGF1X3F1YW46cGh1Y19kdWM6MQ",
+  "summary": "Approved P2:dau_quan:phuc_duc:1 (revision 1, V3-QA-327 remediation). Unscoped Quan Lộc clause and Tử/Phủ reference are removed from paragraphs[0] and conditionVi, and Quan Lộc scope is explicitly excluded in paragraphs[1]. Source fidelity to Tân Biên §3.51 via supporting-star-release.v1.json, natal placement geometry, unsoftened mixed polarity, Rule G non-prediction disclaimers, and MDC-LEVELC/1 disclosures pass across all seven rubric dimensions.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

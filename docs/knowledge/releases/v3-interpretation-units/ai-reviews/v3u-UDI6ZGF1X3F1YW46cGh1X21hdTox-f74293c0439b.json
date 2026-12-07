@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session Conversation ID 7625f3d9-64d4-49fd-8b1d-c3502e6025aa; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6ZGF1X3F1YW46cGh1X21hdTox.json; reviewedDigest f74293c0439bab18d51513d9f61727e57ac3aa6e68d55fcd3190f158348a1058; qaReport V3-QA-326 (v3u-UDI6ZGF1X3F1YW46cGh1X21hdTox-8b3cd5c961a7-qa1.json); checked references: supporting-general-basis-79.txt (line 44), supporting-star-release.v1.json (dau_quan), tuviRules.mjs (line 226), palaceCatalog.js, sectionScopeNotices.js (J2:818), SUPPORTING_DECISION_CONTRACT_LEVELC.md, INTERPRETATION_EDITORIAL_POLICY.md, RELEASE_GOVERNANCE_V2.md.",
+  "reviewedAt": "2026-12-07T13:00:00Z",
+  "reviewedDigest": "f74293c0439bab18d51513d9f61727e57ac3aa6e68d55fcd3190f158348a1058",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6ZGF1X3F1YW46cGh1X21hdTox",
+  "summary": "Approved P2:dau_quan:phu_mau:1 (revision 1, V3-QA-326 remediation). Unscoped Quan Lộc clause and Tử/Phủ mention are removed from paragraphs[0] and conditionVi, with Quan Lộc scope explicitly bounded in paragraphs[1]. Preserves exact OD-H5-SCOPE-01 Phụ Mẫu J2:818 companion notice in relationNoticeVi, unsoftened mixed classical polarity, accurate natal Đẩu Quân placement formula, Rule G non-prediction disclaimers, and unresolved sourceAuthentication/rights statuses across all seven rubric dimensions.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

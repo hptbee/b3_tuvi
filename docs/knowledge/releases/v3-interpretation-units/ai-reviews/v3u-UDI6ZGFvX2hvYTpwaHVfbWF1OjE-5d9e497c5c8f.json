@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent Antigravity review session Conversation ID 40d0a1f7-db88-45e6-a89e-9ca1148bca3e; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6ZGFvX2hvYTpwaHVfbWF1OjE.json (reviewedDigest 5d9e497c5c8f3b5116a1a37f214e2271be2bd037e9269c8199289f677176a255); qaReport V3-QA-337 (v3u-UDI6ZGFvX2hvYTpwaHVfbWF1OjE-ee2957022090-qa1.json); checked references: supporting-general-basis-79.txt (line 51), supporting-star-release.v1.json (dao_hoa), palaceCatalog.js, SUP-LEVELC.ai-delegated.v2.json, J2-818 (cited in bundle), v3Revisions.js, v3Content.js, RELEASE_GOVERNANCE_V2.md, INTERPRETATION_EDITORIAL_POLICY.md.",
+  "reviewedAt": "2026-12-07T13:00:00Z",
+  "reviewedDigest": "5d9e497c5c8f3b5116a1a37f214e2271be2bd037e9269c8199289f677176a255",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6ZGFvX2hvYTpwaHVfbWF1OjE",
+  "summary": "Approved P2:dao_hoa:phu_mau:1 post-release QA remediation (V3-QA-337): polarity is reconciled to mixed matching sole source (Toan Tap quyen 3 leaving Mao/Ngo without verdict) while preserving full Dau/Ty adverse clauses and attributed Phu Mau J2-818 section notice with non-certainty disclosure; all 7 rubric dimensions pass.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

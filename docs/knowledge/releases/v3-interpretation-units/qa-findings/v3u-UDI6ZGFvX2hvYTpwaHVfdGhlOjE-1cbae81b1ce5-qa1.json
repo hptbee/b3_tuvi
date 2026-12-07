@@ -1,0 +1,27 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:dao_hoa:phu_the:1",
+  "starId": "v3u-UDI6ZGFvX2hvYTpwaHVfdGhlOjE",
+  "reviewedDigest": "1cbae81b1ce53d8aadc5d3a189732e8ed786f718df61668ff0b6a31f8ea67326",
+  "bundleSha256": "5c25da425e6e2a818b40aea33f012037820be15996de9448f755cb94314b71f0",
+  "allegedDefect": "P2:dao_hoa:phu_the:1: unconditional \"unfavourable\" polarity conflicts with sole source leaving Mão/Ngọ (50% of birth years) without verdict.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "polarity is set to unconditional unfavourable whereas the sole source (Toan Tap quyen 3) gives no verdict on Mao/Ngo (50% of birth years), contradicting paragraphs[1] and cautionVi",
+      "evidence": "Verified supporting-star-release.v1.json for dao_hoa (Toàn Tập quyển 3 Đào Hoa Sát): adverse clauses apply only at Dậu (Thân/Tý/Thìn) and Tý (Hợi/Mão/Mùi); Mão (Dần/Ngọ/Tuất) and Ngọ (Tỵ/Dậu/Sửu) have no good/bad verdict.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Change polarity from unconditional \"unfavourable\" to \"mixed\" via bounded polarityCorrection and harmonize paragraphs[1] and cautionVi without softening the Dậu/Tý adverse clauses.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "752a6915-f3c0-4363-8974-99a5cce27d51"
+  },
+  "reviewedAt": "2026-12-07T12:00:00Z"
+}

@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session Conversation ID 3e3c9eae-e729-43d8-9760-670c02c27cf5, profile carbon-high-editorial, model gemini-4-carbon-high, rubric b3-ai-editorial-rubric/1. Reviewed bundle v3u-UDI6bG9uZ190cmk6dGF0X2FjaDox.json (reviewedDigest d5e05194c7b0eb1190570249feede4218c6b61820168f9171054995a8f7079f9) for QA finding V3-QA-200 (v3u-UDI6bG9uZ190cmk6dGF0X2FjaDox-19821c92b0e6-qa1.json). Cross-checked against supporting-general-basis-79.txt line 48, supporting-star-release.v1.json (long_tri), tuviRules.mjs line 181, palaceCatalog.js, SUP-LEVELC.ai-delegated.v2.json, derived-juan2.txt line 120, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "reviewedAt": "2026-12-07T13:00:00Z",
+  "reviewedDigest": "d5e05194c7b0eb1190570249feede4218c6b61820168f9171054995a8f7079f9",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6bG9uZ190cmk6dGF0X2FjaDox",
+  "summary": "Approved P2:long_tri:tat_ach:1 (revision 1 under V3-QA-200, MDC-LEVELC/1#OD-SUP-DERIVED-01). The false Toàn Thư quyển 2 dòng 120 citation is completely removed and replaced with accurate provenance to Toàn Tập quyển 3 (phúc nguyên) from supporting-star-release.v1.json. Polarity (favourable), Tật Ách natal placement condition, Rule G non-medical/non-diagnostic caution, controlled-derived disclosures, and UNRESOLVED authentication/rights statuses all pass.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

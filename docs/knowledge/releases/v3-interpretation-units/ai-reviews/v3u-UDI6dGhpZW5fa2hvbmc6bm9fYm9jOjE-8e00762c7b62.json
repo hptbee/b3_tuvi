@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Antigravity independent review session Conversation ID aaed92a2-d8f7-4ea0-bbb1-2551ed6d352d; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dGhpZW5fa2hvbmc6bm9fYm9jOjE.json (reviewedDigest 8e00762c7b62bd0b054f0776282f00ec037b8eef819cdc676400231782de8734); qaReport V3-QA-306 (v3u-UDI6dGhpZW5fa2hvbmc6bm9fYm9jOjE-c5bf50779e05-qa1.json); checked supporting-general-basis-79.txt:50, supporting-star-release.v1.json (thien_khong), tuviRules.mjs:228, palaceCatalog.js, SUP-LEVELC.ai-delegated.v2.json, and REVISIONS-45.json.",
+  "reviewedAt": "2026-12-07T13:00:00Z",
+  "reviewedDigest": "8e00762c7b62bd0b054f0776282f00ec037b8eef819cdc676400231782de8734",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZW5fa2hvbmc6bm9fYm9jOjE",
+  "summary": "Approved P2:thien_khong:no_boc:1 revision 1 (V3-QA-306). Standardized placement phrasing to unambiguous Thái Tuế +1 cung theo chiều thuận (Tý -> Sửu) matching tuviRules.mjs:228; preserves unfavourable polarity, unsoftened classical adverse attributes, Mệnh-only clause boundaries, Địa Không disambiguation, and traditional Nô Bộc scope limits without over-generalizing to all social friendships.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

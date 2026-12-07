@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent Antigravity review session Conversation ID 40d0a1f7-db88-45e6-a89e-9ca1148bca3e; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6ZGFvX2hvYTp0dV90dWM6MQ.json (reviewedDigest e5751b00b4382ab2d7d0c22e8bbd18e6b8dadcb26fb8ecaa5c419acaef3261fb); qaReport V3-QA-345 (v3u-UDI6ZGFvX2hvYTp0dV90dWM6MQ-784b61facf46-qa1.json); checked references: supporting-general-basis-79.txt (line 51), supporting-star-release.v1.json (dao_hoa), palaceCatalog.js, SUP-LEVELC.ai-delegated.v2.json, J2-601 and J2-604 (cited in bundle), v3Revisions.js, v3Content.js, RELEASE_GOVERNANCE_V2.md, INTERPRETATION_EDITORIAL_POLICY.md.",
+  "reviewedAt": "2026-12-07T13:00:00Z",
+  "reviewedDigest": "e5751b00b4382ab2d7d0c22e8bbd18e6b8dadcb26fb8ecaa5c419acaef3261fb",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6ZGFvX2hvYTp0dV90dWM6MQ",
+  "summary": "Approved P2:dao_hoa:tu_tuc:1 post-release QA remediation (V3-QA-345): polarity is reconciled to mixed matching sole source (Toan Tap quyen 3 leaving Mao/Ngo unjudged) while preserving Dau/Ty adverse clauses, attributed Tu Tuc J2-601 and J2-604 notices (tat nhien vs e distinction), and Rule G non-prediction caution; all 7 rubric dimensions pass.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:tau_thu:menh:1",
+  "starId": "v3u-UDI6dGF1X3RodTptZW5oOjE",
+  "reviewedDigest": "71234a8d777f1c2dac5396b52f349429d9033b61268aab5bbc734af1a6f0dbae",
+  "bundleSha256": "e1e0a91993bcebacbe367a518e87bcf527f305edb9a098d97a9df7d0677eed1c",
+  "allegedDefect": "P2:tau_thu:menh:1: false provenance citation to Toàn Thư quyển 2 dòng 162 for Phi thiên tam sát.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "paragraphs[2] and detailVi falsely cite Toan Thu quyen 2 dong 162 for Phi thien tam sat (J2:162 is actually Thien Co temporal; Phi thien tam sat is in Toan Thu quyen 3 per w1_juan3_f79_C.txt)",
+      "evidence": "Verified derived-juan2.txt line 162 is Thiên Cơ temporal verse, whereas Phi thiên tam sát (Tấu Thư, Tướng Quân, Trực Phù) is in Tử Vi Đẩu Số Toàn Thư quyển 3 (docs/knowledge/research/knowledge-wave-3/temporal/w1_juan3_f79_C.txt lines 27-30). Attribute-table line J2:105 for Tấu Thư remains verified.",
+      "severity": "HIGH",
+      "servingUnsafe": true
+    }
+  ],
+  "recommendedFix": "Correct Phi thiên tam sát provenance from Toàn Thư quyển 2 dòng 162 to Toàn Thư quyển 3 in paragraphs[2] and detailVi via post_release_correction.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "752a6915-f3c0-4363-8974-99a5cce27d51"
+  },
+  "reviewedAt": "2026-12-07T12:00:00Z"
+}

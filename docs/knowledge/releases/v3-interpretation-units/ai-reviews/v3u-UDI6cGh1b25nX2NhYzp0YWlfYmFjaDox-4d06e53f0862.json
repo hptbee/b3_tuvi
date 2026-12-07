@@ -1,0 +1,59 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [
+        {
+          "locator": "publicContent.attributionVi, publicContent.sourceExplanationVi, editorialDefinition.revision",
+          "severity": "INFO",
+          "text": "Verified V3-QA-213 remediation: false Toàn Thư quyển 2 dòng 120 citation removed and aligned to Toàn Tập quyển 3 per supporting-star-release.v1.json; sourceAuthentication and rights stay UNRESOLVED."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[1]",
+          "severity": "LOW",
+          "text": "Controlled derived projection adds mild stylistic adjective 'thanh nhã' alongside 'cát tường và thuận lợi' from the cát thần label, but immediately bounds scope to the placement verse and disclaims concrete outcomes; non-blocking."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID 55e7fdf5-7134-448c-ada4-c9fd97d4d466, profile carbon-high-editorial, model gemini-4-carbon-high; reviewed bundle v3u-UDI6cGh1b25nX2NhYzp0YWlfYmFjaDox.json (reviewedDigest 4d06e53f086244f0b0bb4c8eb1830e27830204acc673863dc99f181f6c4620e8) remediating qaReport V3-QA-213 (v3u-UDI6cGh1b25nX2NhYzp0YWlfYmFjaDox-567ae947f8f9-qa1.json); cross-checked supporting-general-basis-79.txt (L47), supporting-star-release.v1.json (L4328-4394), REVISIONS-44.json, v3Revisions.js, tuviRules.mjs (L181, L203), palaceCatalog.js, SUP-LEVELC.ai-delegated.v2.json, and SUPPORTING_DECISION_CONTRACT_LEVELC.md.",
+  "reviewedAt": "2026-12-07T13:00:00Z",
+  "reviewedDigest": "4d06e53f086244f0b0bb4c8eb1830e27830204acc673863dc99f181f6c4620e8",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6cGh1b25nX2NhYzp0YWlfYmFjaDox",
+  "summary": "Approved P2:phuong_cac:tai_bach:1 under b3-ai-editorial-rubric/1 after verifying V3-QA-213 remediation: false Toàn Thư quyển 2 dòng 120 citation is completely removed and replaced with faithful Toàn Tập quyển 3 provenance matching supporting-star-release.v1.json and supporting-general-basis-79.txt (L47), preserving star_present condition, favourable polarity, Rule G framing, and UNRESOLVED sourceAuthentication/rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

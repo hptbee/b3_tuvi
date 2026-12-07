@@ -1,0 +1,27 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:duong_phu:quan_loc:1",
+  "starId": "v3u-UDI6ZHVvbmdfcGh1OnF1YW5fbG9jOjE",
+  "reviewedDigest": "56f282c0bef74e736b71857fe34a8902af62729d74a5616667c9cd2ed60bfdec",
+  "bundleSha256": "b19cc823510a4584c09bb52bca86be0552aebb789618a33c15cc5243b6b806c3",
+  "allegedDefect": "P2:duong_phu:quan_loc:1: conditionVi lists Lộc Tồn's 8 branches instead of Đường Phù's true 8 branches (fixChi(locPos - 7)).",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "conditionVi falsely lists Loc Ton 8 branches (Ty, Dan, Mao, Ty, Ngo, Than, Dau, Hoi) instead of Duong Phu empirical 8 branches (Suu, Dan, Thin, Ty, Mui, Than, Tuat, Hoi) per tuviRules.mjs:216 (locPos - 7)",
+      "evidence": "Verified against backend/src/engine/tuviRules.mjs line 216 (addGood(fixChi(locPos - 7), \"Đường Phù\")): over all 10 stems, Lộc Tồn occupies {1,3,4,6,7,9,10,12}, so Đường Phù occupies {2,3,5,6,8,9,11,12} = Sửu, Dần, Thìn, Tỵ, Mùi, Thân, Tuất, Hợi (never Tý, Mão, Ngọ, Dậu).",
+      "severity": "HIGH",
+      "servingUnsafe": true
+    }
+  ],
+  "recommendedFix": "Correct conditionVi branch list to Sửu, Dần, Thìn, Tỵ, Mùi, Thân, Tuất, Hợi via post_release_correction.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "752a6915-f3c0-4363-8974-99a5cce27d51"
+  },
+  "reviewedAt": "2026-12-07T12:00:00Z"
+}

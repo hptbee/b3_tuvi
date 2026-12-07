@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Antigravity independent review session Conversation ID aaed92a2-d8f7-4ea0-bbb1-2551ed6d352d; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6dGhpZW5fa2hvbmc6aHV5bmhfZGU6MQ.json (reviewedDigest e73a65e73cd8fab5dc4e8972af9593e86c3428d69eac1ff74c6bc736bb399bc6); qaReport V3-QA-312 (v3u-UDI6dGhpZW5fa2hvbmc6aHV5bmhfZGU6MQ-092a7781f8c8-qa1.json); checked supporting-general-basis-79.txt:50, supporting-star-release.v1.json (thien_khong), tuviRules.mjs:228, palaceCatalog.js, SUP-LEVELC.ai-delegated.v2.json, and REVISIONS-45.json.",
+  "reviewedAt": "2026-12-07T13:00:00Z",
+  "reviewedDigest": "e73a65e73cd8fab5dc4e8972af9593e86c3428d69eac1ff74c6bc736bb399bc6",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhpZW5fa2hvbmc6aHV5bmhfZGU6MQ",
+  "summary": "Approved P2:thien_khong:huynh_de:1 revision 1 (V3-QA-312). Remediated ambiguous clockwise phrasing across all served fields to unambiguous Thái Tuế +1 cung theo chiều thuận (Tý -> Sửu) matching tuviRules.mjs:228; preserves unfavourable polarity, unsoftened classical adverse sense, Mệnh-only clause scoping, Địa Không disambiguation, and Huynh Đệ controlled-derived disclosures.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

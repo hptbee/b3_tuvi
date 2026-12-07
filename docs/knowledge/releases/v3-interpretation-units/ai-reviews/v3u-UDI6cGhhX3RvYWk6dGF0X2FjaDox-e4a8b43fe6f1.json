@@ -1,0 +1,59 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [
+        {
+          "locator": "publicContent.relationNoticeVi",
+          "severity": "INFO",
+          "text": "Uses the contextual gloss Lưu Hà from supporting-star-release.v1.json (disputes section) when stating the Mệnh-only exclusion boundary, while paragraphs[1] keeps the source abbreviation Lưu gặp Phá and notes the two readings of Phá; acceptable and non-blocking."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[1]",
+          "severity": "LOW",
+          "text": "Minor stylistic awkwardness in \"dễ ngang ngang cản trở giữa chừng\"; intelligible in Vietnamese and does not affect meaning or polarity."
+        }
+      ],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session Conversation ID 5d0b4892-85b8-4015-b36b-83a35123a4f9, profile carbon-high-editorial, model gemini-4-carbon-high; bundle v3u-UDI6cGhhX3RvYWk6dGF0X2FjaDox.json, reviewedDigest e4a8b43fe6f1aab22ad2b4c812d834a18bb8da787a7f076ae2bb7427d6446353; QA finding V3-QA-262 (docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6cGhhX3RvYWk6dGF0X2FjaDox-fc51307e508f-qa1.json); checked references: docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt (line 45), backend/src/knowledge/stars/supporting-star-release.v1.json (pha_toai), backend/src/engine/tuviRules.mjs, backend/src/engine/palaceCatalog.js, docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-45.json.",
+  "reviewedAt": "2026-12-07T13:00:00Z",
+  "reviewedDigest": "e4a8b43fe6f1aab22ad2b4c812d834a18bb8da787a7f076ae2bb7427d6446353",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6cGhhX3RvYWk6dGF0X2FjaDox",
+  "summary": "Approved P2:pha_toai:tat_ach:1 under b3-ai-editorial-rubric/1. Post-release QA remediation V3-QA-262 (REVISIONS-45.json) reconciles publicContent.polarity to mixed matching supporting-general-basis-79.txt line 45 and polarityCorrection while preserving Phá Toái's full adverse strength at Tật Ách without dilution (OD-INTERP-02), keeping the Lưu–Phá martial clause strictly bounded to Mệnh, framing health/calamity strictly as traditional symbolism without medical diagnosis or personal prediction (Rule G), and keeping provenance and rights UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

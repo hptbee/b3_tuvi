@@ -1,0 +1,27 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:truc_phu:quan_loc:1",
+  "starId": "v3u-UDI6dHJ1Y19waHU6cXVhbl9sb2M6MQ",
+  "reviewedDigest": "32abafa2def58998a197c7181da96a129bb6397181c6385ee48bd2db78cb6135",
+  "bundleSha256": "10fccc1cb777f598cdbf18d784374042c7f803c45cd1be39651f8336517f2790",
+  "allegedDefect": "P2:truc_phu:quan_loc:1: false provenance citation to Toàn Thư quyển 2 dòng 162 and ambiguous clockwise offset wording in conditionVi.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "paragraphs[2], detailVi, and attributionVi falsely cite Toan Thu quyen 2 dong 162 for Phi thien tam sat (actually in Toan Thu quyen 3 per w1_juan3_f79_C.txt); conditionVi clockwise wording lacks unambiguous -1 offset and concrete example matching tuviRules.mjs (tueArray[11] = fixChi(thaiTuePos - 1))",
+      "evidence": "Verified derived-juan2.txt line 162 is Thiên Cơ temporal verse (Phi thiên tam sát is in Toàn Thư quyển 3, w1_juan3_f79_C.txt L27-30); backend/src/engine/tuviRules.mjs lines 152-154 place Trực Phù at fixChi(thaiTuePos + 11) = fixChi(thaiTuePos - 1) (e.g. Thái Tuế at Tý -> Trực Phù at Hợi).",
+      "severity": "HIGH",
+      "servingUnsafe": true
+    }
+  ],
+  "recommendedFix": "Replace false Toàn Thư quyển 2 dòng 162 citation with Toàn Thư quyển 3 / Tân Biên mục Tử Phù – Trực Phù and standardize conditionVi to unambiguous Thái Tuế -1 cung theo chiều nghịch wording via post_release_correction.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "752a6915-f3c0-4363-8974-99a5cce27d51"
+  },
+  "reviewedAt": "2026-12-07T12:00:00Z"
+}

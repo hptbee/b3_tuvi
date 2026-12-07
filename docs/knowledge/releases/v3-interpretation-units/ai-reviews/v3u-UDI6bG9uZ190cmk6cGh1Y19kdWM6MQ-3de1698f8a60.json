@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session Conversation ID 3e3c9eae-e729-43d8-9760-670c02c27cf5, profile carbon-high-editorial, model gemini-4-carbon-high, rubric b3-ai-editorial-rubric/1. Reviewed bundle v3u-UDI6bG9uZ190cmk6cGh1Y19kdWM6MQ.json (reviewedDigest 3de1698f8a609221103a0de51996381be3d91838d8ac207970a4dccba6c71148) for QA finding V3-QA-195 (v3u-UDI6bG9uZ190cmk6cGh1Y19kdWM6MQ-bdaf31be1d72-qa1.json). Cross-checked against supporting-general-basis-79.txt line 48, supporting-star-release.v1.json (long_tri), tuviRules.mjs line 181, palaceCatalog.js, SUP-LEVELC.ai-delegated.v2.json, derived-juan2.txt line 120, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "reviewedAt": "2026-12-07T13:00:00Z",
+  "reviewedDigest": "3de1698f8a609221103a0de51996381be3d91838d8ac207970a4dccba6c71148",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6bG9uZ190cmk6cGh1Y19kdWM6MQ",
+  "summary": "Approved P2:long_tri:phuc_duc:1 (revision 1 under V3-QA-195, MDC-LEVELC/1#OD-SUP-DERIVED-01). The false Toàn Thư quyển 2 dòng 120 citation is completely removed and provenance accurately cites the Toàn Tập quyển 3 Long Trì–Phượng Các placement verse (phúc nguyên) via supporting-star-release.v1.json. Polarity (favourable), Phúc Đức controlled-derived scope, natal placement rule, non-prediction caution, and UNRESOLVED authentication/rights statuses all pass.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

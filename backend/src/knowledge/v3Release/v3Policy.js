@@ -1,7 +1,7 @@
 // Additive family base; policy/3 remains the sole publication evaluator.
 import {createAiReleaseEvaluator,REASONS} from '../stars/aiReleasePolicy.js';
 import {parseStrictJson} from '../stars/starReleaseGates.js';
-import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,V3_RECORD_IDS,V3_UNIT_IDS,P3_FORMATION_UNIT_IDS,recordOf,equal,exact,validPublicContent,servedTexts,requiredRelationProblem,requiredPairPeerOf,splitCellSiblingsOf,tokenOf,unitIdOf,rightsWordingIn} from './v3Content.js';
+import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,V3_RECORD_IDS,V3_UNIT_IDS,P3_FORMATION_UNIT_IDS,V3_LEVELC_POLARITY_CORRECTIONS,recordOf,equal,exact,validPublicContent,servedTexts,requiredRelationProblem,requiredPairPeerOf,splitCellSiblingsOf,tokenOf,unitIdOf,rightsWordingIn} from './v3Content.js';
 import {SUPPORTING_LEVELC_DEFINITIONS} from './supportingLevelCCohorts.js';
 import {qaFindingsFor} from './v3Revisions.js';
 import {sectionNoticeProblem,j2_604NoticeProblem} from './sectionScopeNotices.js';
@@ -176,6 +176,10 @@ export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS
    // MDC-P2SETS/1 S8 (P2-J2-604): a Tử Tức record must also show the attributed J2:604 notice (digest-bound transitional
    // exemption for the five pre-adoption batch-1 records, J2_604_PENDING_CORRECTION).
    if(j2_604NoticeProblem(r))return REASONS.RECORD_MALFORMED;
+   // Bounded Level-C polarity reconciliation: polarityCorrection may appear only for declared SUPPORTING_LEVEL_C_DERIVED units.
+   const polCorr=r.editorialDefinition?.revision?.polarityCorrection;
+   if(polCorr!==undefined&&(r.definition.lineage?.unit?.source!=='SUPPORTING_LEVEL_C_DERIVED'||!Object.hasOwn(V3_LEVELC_POLARITY_CORRECTIONS,r.definition.unitId)||polCorr!==V3_LEVELC_POLARITY_CORRECTIONS[r.definition.unitId]||r.publicContent.polarity!==polCorr))return REASONS.RECORD_MALFORMED;
+   if(polCorr===undefined&&r.publicContent.polarity!==r.definition.attributes.valence.toLowerCase())return REASONS.RECORD_MALFORMED;
    return equal(recordOf(r.definition,r.editorialDefinition),r)?null:REASONS.CONTENT_DIGEST_INVALID;
   }catch{return REASONS.RECORD_MALFORMED;}
  }
