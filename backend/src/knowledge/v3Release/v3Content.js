@@ -74,7 +74,11 @@ export const EXPLICIT_S004_SPLIT_CELL_SIBLING_GROUPS=Object.freeze([
  Object.freeze(['P2:ta_phu:tai_bach:1','P2:ta_phu:tai_bach:2']),
  Object.freeze(['P2:van_khuc:quan_loc:1','P2:van_khuc:quan_loc:2'])
 ]);
-export const SPLIT_CELL_GROUPS=Object.freeze([...TIER1_SPLIT_CELL_SIBLING_GROUPS,...EXPLICIT_S004_SPLIT_CELL_SIBLING_GROUPS]);
+export const EXPLICIT_EXP1_SPLIT_CELL_SIBLING_GROUPS=Object.freeze([
+ Object.freeze(['P2:van_khuc:dien_trach:2','P2:van_khuc:dien_trach:3','P2:van_khuc:dien_trach:4']),
+ Object.freeze(['P2:van_khuc:tat_ach:2','P2:van_khuc:tat_ach:3','P2:van_khuc:tat_ach:4'])
+]);
+export const SPLIT_CELL_GROUPS=Object.freeze([...TIER1_SPLIT_CELL_SIBLING_GROUPS,...EXPLICIT_S004_SPLIT_CELL_SIBLING_GROUPS,...EXPLICIT_EXP1_SPLIT_CELL_SIBLING_GROUPS]);
 export function splitCellSiblingsOf(unitId){
  return SPLIT_CELL_GROUPS.find(group=>group.includes(unitId))??null;
 }
@@ -295,12 +299,19 @@ export const SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS=Object.freeze([
  'P2:ta_phu:tai_bach:1','P2:ta_phu:tai_bach:2','P2:huu_bat:tai_bach:1','P2:huu_bat:tai_bach:2',
  'P2:van_khuc:quan_loc:1','P2:van_khuc:quan_loc:2'
 ]);
+// Phase C2 Wave EXP-1 explicit pure-J2 supporting contextual upgrade units unlocked under Scope-004 (9 registered atomic units / 5 cells, starting at :2 to avoid collision with Level-C :1; P2:kiep_sat:tu_tuc:2 dropped after editorial review); registered WITHHELD only.
+export const SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS=Object.freeze([
+ 'P2:ta_phu:phu_the:2','P2:huu_bat:phu_the:2',
+ 'P2:van_khuc:dien_trach:2','P2:van_khuc:dien_trach:3','P2:van_khuc:dien_trach:4',
+ 'P2:van_khuc:tai_bach:2',
+ 'P2:van_khuc:tat_ach:2','P2:van_khuc:tat_ach:3','P2:van_khuc:tat_ach:4'
+]);
 // P3 formation interpretation units governed under MDC-D2/1 (D2-STRUCT, D2-DIGEST, D2-UNIT) and release policy V2; registered WITHHELD until independently approved.
 export const P3_FORMATION_UNIT_IDS=Object.freeze(['P3:formation:phiem_thuy_dao_hoa:1']);
 export const P3_FORMATION_PEER_STARS=Object.freeze({
  'P3:formation:phiem_thuy_dao_hoa:1':Object.freeze(['tham_lang','liem_trinh'])
 });
-export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS,...TAI_BACH_BATCH1_UNIT_IDS,...QUAN_LOC_BATCH1_UNIT_IDS,...TAI_BACH_BATCH2_UNIT_IDS,...TAI_BACH_BATCH4_UNIT_IDS,...TAI_BACH_BATCH5_UNIT_IDS,...THIEN_DI_BATCH1_UNIT_IDS,...NO_BOC_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH1_UNIT_IDS,...PHU_THE_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH1_UNIT_IDS,...TU_TUC_BATCH1_UNIT_IDS,...PHU_MAU_BATCH1_UNIT_IDS,...DIEN_TRACH_BATCH3_UNIT_IDS,...HUYNH_DE_BATCH1_UNIT_IDS,...THIEN_DI_BATCH2_UNIT_IDS,...QUAN_LOC_BATCH3_UNIT_IDS,...NO_BOC_BATCH2_UNIT_IDS,...TAT_ACH_BATCH1_UNIT_IDS,...PHU_THE_BATCH2_UNIT_IDS,...PHU_MAU_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH4_UNIT_IDS,...HUYNH_DE_BATCH2_UNIT_IDS,...DECISIONS2_UNIT_IDS,...BATCH_E_UNIT_IDS,...BATCH_F_UNIT_IDS,...BATCH_G_UNIT_IDS,...BATCH_H_UNIT_IDS,...TAT_ACH_G1_UNIT_IDS,...P2BR_G2_UNIT_IDS,...P2BR_G3_UNIT_IDS,...P2BR_BR1_UNIT_IDS,...P2BR_WHB_UNIT_IDS,...SUPPORTING_CONTEXT_UNIT_IDS,...SUPPORTING_KHONG_DAO_UNIT_IDS,...SUPPORTING_TUE_CAI_TUONG_UNIT_IDS,...SUPPORTING_LUU_PHA_UNIT_IDS,...SUPPORTING_KIEP_SAT_UNIT_IDS,...SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS,...P2BR_DISPUTED_COHORTS_UNIT_IDS,...NOD_WAVE_UNIT_IDS,...SUPPORTING_TOAN_THU_WAVE3_B_UNIT_IDS,...SUPPORTING_TOAN_THU_WAVE3_C_UNIT_IDS,...SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS,...SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS,...SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS,...TU_TUC_CM2_UNIT_IDS,...SUPPORTING_LEVELC_UNIT_IDS,...P3_FORMATION_UNIT_IDS]);
+export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS,...TAI_BACH_BATCH1_UNIT_IDS,...QUAN_LOC_BATCH1_UNIT_IDS,...TAI_BACH_BATCH2_UNIT_IDS,...TAI_BACH_BATCH4_UNIT_IDS,...TAI_BACH_BATCH5_UNIT_IDS,...THIEN_DI_BATCH1_UNIT_IDS,...NO_BOC_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH1_UNIT_IDS,...PHU_THE_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH1_UNIT_IDS,...TU_TUC_BATCH1_UNIT_IDS,...PHU_MAU_BATCH1_UNIT_IDS,...DIEN_TRACH_BATCH3_UNIT_IDS,...HUYNH_DE_BATCH1_UNIT_IDS,...THIEN_DI_BATCH2_UNIT_IDS,...QUAN_LOC_BATCH3_UNIT_IDS,...NO_BOC_BATCH2_UNIT_IDS,...TAT_ACH_BATCH1_UNIT_IDS,...PHU_THE_BATCH2_UNIT_IDS,...PHU_MAU_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH4_UNIT_IDS,...HUYNH_DE_BATCH2_UNIT_IDS,...DECISIONS2_UNIT_IDS,...BATCH_E_UNIT_IDS,...BATCH_F_UNIT_IDS,...BATCH_G_UNIT_IDS,...BATCH_H_UNIT_IDS,...TAT_ACH_G1_UNIT_IDS,...P2BR_G2_UNIT_IDS,...P2BR_G3_UNIT_IDS,...P2BR_BR1_UNIT_IDS,...P2BR_WHB_UNIT_IDS,...SUPPORTING_CONTEXT_UNIT_IDS,...SUPPORTING_KHONG_DAO_UNIT_IDS,...SUPPORTING_TUE_CAI_TUONG_UNIT_IDS,...SUPPORTING_LUU_PHA_UNIT_IDS,...SUPPORTING_KIEP_SAT_UNIT_IDS,...SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS,...P2BR_DISPUTED_COHORTS_UNIT_IDS,...NOD_WAVE_UNIT_IDS,...SUPPORTING_TOAN_THU_WAVE3_B_UNIT_IDS,...SUPPORTING_TOAN_THU_WAVE3_C_UNIT_IDS,...SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS,...SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS,...SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS,...TU_TUC_CM2_UNIT_IDS,...SUPPORTING_LEVELC_UNIT_IDS,...P3_FORMATION_UNIT_IDS,...SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS]);
 export const V3_RECORD_IDS=Object.freeze(V3_UNIT_IDS.map(tokenOf));
 // Exact public identity of each record: [starId, function palace, cohosts named in the condition, polarity].
 const PUBLIC_IDENTITIES=Object.freeze({
@@ -444,6 +455,11 @@ const PUBLIC_IDENTITIES=Object.freeze({
  'P2:ta_phu:tai_bach:1':['ta_phu','tai_bach',['huu_bat'],'favourable'],'P2:ta_phu:tai_bach:2':['ta_phu','tai_bach',['huu_bat'],'favourable'],'P2:huu_bat:tai_bach:1':['huu_bat','tai_bach',['ta_phu'],'favourable'],'P2:huu_bat:tai_bach:2':['huu_bat','tai_bach',['ta_phu'],'favourable'],
  'P2:van_khuc:quan_loc:1':['van_khuc','quan_loc',[],'favourable'],'P2:van_khuc:quan_loc:2':['van_khuc','quan_loc',[],'mixed'],
  'P2:cu_mon:tu_tuc:2':['cu_mon','tu_tuc',['thien_co'],'neutral'],
+ // Phase C2 Wave EXP-1 explicit pure-J2 supporting contextual upgrade units (9 registered atomic units / 5 cells).
+ 'P2:ta_phu:phu_the:2':['ta_phu','phu_the',['huu_bat'],'mixed'],'P2:huu_bat:phu_the:2':['huu_bat','phu_the',['ta_phu'],'mixed'],
+ 'P2:van_khuc:dien_trach:2':['van_khuc','dien_trach',[],'favourable'],'P2:van_khuc:dien_trach:3':['van_khuc','dien_trach',[],'favourable'],'P2:van_khuc:dien_trach:4':['van_khuc','dien_trach',[],'mixed'],
+ 'P2:van_khuc:tai_bach:2':['van_khuc','tai_bach',[],'unfavourable'],
+ 'P2:van_khuc:tat_ach:2':['van_khuc','tat_ach',[],'favourable'],'P2:van_khuc:tat_ach:3':['van_khuc','tat_ach',[],'favourable'],'P2:van_khuc:tat_ach:4':['van_khuc','tat_ach',[],'unfavourable'],
  ...SUPPORTING_LEVELC_PUBLIC_IDENTITIES});
 const PUBLIC_FORMATION_IDENTITIES=Object.freeze({
  'P3:formation:phiem_thuy_dao_hoa:1':['tham_lang','menh',['kinh_duong','da_la'],'unfavourable','Phiếm Thủy Đào Hoa']

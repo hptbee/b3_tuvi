@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [
+        {
+          "locator": "definition.condition / publicContent.conditionVi / publicContent.exclusionVi",
+          "severity": "INFO",
+          "text": "Matches supctx_zone_tail (verb='gia', mode='adverse_only') across all three zones: host-palace match, opposite-palace-only UNRESOLVED, and tam-hợp non-activation with transparent disclosure."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session cd2d2464-77bc-4fb0-a0d3-a27f478b5281, profile carbon-high-editorial, model gemini-4-carbon-high, rubric b3-ai-editorial-rubric/1, bundle v3u-UDI6dmFuX2todWM6ZGllbl90cmFjaDo0.json, reviewedDigest d703de1fa0bdaf97bb85f268e8f76d81477e9b95c7f0cbcf1e21797a58f47bf9. Cross-checked against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt (lines 765-788, 781), backend/src/knowledge/semantics/domainContracts/supCtx.js, docs/knowledge/research/v3-p2-supporting-toan-thu-explicit-exp1/explicit-units.json, docs/planning/adoption/v2/SUP-COSTAR.ai-delegated.v2.json, docs/planning/adoption/v2/SUPCTX.adoption.v2.json, and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.",
+  "reviewedAt": "2026-12-07T15:20:00Z",
+  "reviewedDigest": "d703de1fa0bdaf97bb85f268e8f76d81477e9b95c7f0cbcf1e21797a58f47bf9",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dmFuX2todWM6ZGllbl90cmFjaDo0",
+  "summary": "Approved P2:van_khuc:dien_trach:4 across all seven b3-ai-editorial-rubric/1 dimensions. Primary clause J2:781 (同羊陀火鈴空劫湊有進有退) faithfully preserves mixed fluctuating property polarity without euphemism, matches the 6-malefic adverse_only zone AST and opposite-palace/tam-hợp disclosures, pairs cleanly under Rule E with sibling units :2 and :3, and maintains non-certainty caution and unresolved authentication and rights statuses.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

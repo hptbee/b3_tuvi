@@ -82,11 +82,14 @@ if(supportingToanThuTier1W26Pins.families.some(f=>f.sourceKind!=='TOAN_THU_J2'))
 const supportingToanThuExplicitS004Pins = JSON.parse(readFileSync(new URL('./supporting-toan-thu-explicit-s004-context-registry-pins.v1.json', import.meta.url), 'utf8'));
 freeze(supportingToanThuExplicitS004Pins);
 if(supportingToanThuExplicitS004Pins.families.some(f=>f.sourceKind!=='TOAN_THU_J2'))throw Error('SUPPORTING_TOAN_THU_FAMILY_INVALID');
+const supportingToanThuExplicitExp1Pins = JSON.parse(readFileSync(new URL('./supporting-toan-thu-explicit-exp1-context-registry-pins.v1.json', import.meta.url), 'utf8'));
+freeze(supportingToanThuExplicitExp1Pins);
+if(supportingToanThuExplicitExp1Pins.families.some(f=>f.sourceKind!=='TOAN_THU_J2'))throw Error('SUPPORTING_TOAN_THU_FAMILY_INVALID');
 // Controlled Level-C derived supporting-star contextual cohorts (MDC-LEVELC/1#OD-SUP-DERIVED-01).
 const supportingLevelCPins = JSON.parse(readFileSync(new URL('./supporting-levelc-context-registry-pins.v1.json', import.meta.url), 'utf8'));
 freeze(supportingLevelCPins);
 if(supportingLevelCPins.families.some(f=>f.sourceKind!=='SUPPORTING_LEVEL_C_DERIVED'))throw Error('SUPPORTING_LEVELC_FAMILY_INVALID');
-const supportingContextFamilyMap = indexFamilies([...supportingContextPins.families,...supportingKhongPins.families,...supportingTueTuongPins.families,...supportingLuuPhaPins.families,...supportingKiepSatPins.families,...supportingToanThu3Pins.families,...supportingToanThu3BPins.families,...supportingToanThu3CPins.families,...supportingToanThuSupCtxW7Pins.families,...supportingToanThuTier1W26Pins.families,...supportingToanThuExplicitS004Pins.families,...supportingLevelCPins.families]);
+const supportingContextFamilyMap = indexFamilies([...supportingContextPins.families,...supportingKhongPins.families,...supportingTueTuongPins.families,...supportingLuuPhaPins.families,...supportingKiepSatPins.families,...supportingToanThu3Pins.families,...supportingToanThu3BPins.families,...supportingToanThu3CPins.families,...supportingToanThuSupCtxW7Pins.families,...supportingToanThuTier1W26Pins.families,...supportingToanThuExplicitS004Pins.families,...supportingToanThuExplicitExp1Pins.families,...supportingLevelCPins.families]);
 export function supportingContextFamily(unitId){return supportingContextFamilyMap.get(unitId)??null;}
 // The one J2 witness a TOAN_THU_J2 family may cite: fixed source id, edition, path and full LF file SHA-256 (never taken from the packet).
 export const TOAN_THU_J2_SOURCE=Object.freeze({sourceId:'ziwei-quanshu-iztro-transcription',editionId:'iztro-juan2-2f00e2ab0c80',

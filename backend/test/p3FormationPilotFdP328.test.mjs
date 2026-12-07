@@ -15,6 +15,7 @@ import { normalizedChartOf } from '../src/routes/contextualRoutes.js';
 import { normalizeChart } from '../src/engine/normalizeChart.js';
 import { CUNG_CHUC, DIA_CHI } from '../src/engine/constants.js';
 import { aiFixtureTexts } from './fixtures/aiReleaseFixtures.mjs';
+import { V3_COMMITTED_RUNTIME_RELEASED_COUNT } from './fixtures/v3CommittedRelease.mjs';
 import { normalizeV3PublicInterpretations } from '../../frontend/src/tuvi/v3PublicInterpretations.js';
 import {
   P3_PILOT_READINESS_SCHEMA,
@@ -492,7 +493,7 @@ test('canonical v3Release P3:formation:phiem_thuy_dao_hoa:1 is legitimately RELE
   assert.equal(realArt?.publicContent?.formationName, 'Phiếm Thủy Đào Hoa');
 
   const runtime = createV3ReleaseRuntime(realInputs, JSON.stringify(realRelease.artifact), { root: ROOT });
-  assert.equal(runtime.releasedCount(), 1153);
+  assert.equal(runtime.releasedCount(), V3_COMMITTED_RUNTIME_RELEASED_COUNT);
   assert.equal(runtime.warm(), true);
 
   const NOW = Date.parse('2026-12-07T00:00:00Z');

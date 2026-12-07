@@ -143,7 +143,9 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  // Controlled Level-C derived supporting contextual cohorts (MDC-LEVELC/1#OD-SUP-DERIVED-01), table-driven via supportingLevelCCohorts.js.
  ...SUPPORTING_LEVELC_DEFINITIONS,
  // P3 formation pilot unit FD-P3-28 (P3:formation:phiem_thuy_dao_hoa:1, P3C-28-02), governed under MDC-D2/1 (D2-STRUCT, D2-DIGEST, D2-UNIT) + MDC-D8A/1#D8A-SOLO; WITHHELD until independently approved.
- "e1b1e11c41e99b7aed769b95e43167a16a1ba112a00e77a3408a3e7597c1129b"]);
+ "e1b1e11c41e99b7aed769b95e43167a16a1ba112a00e77a3408a3e7597c1129b",
+ // Phase C2 Wave EXP-1 explicit pure-J2 supporting contextual upgrade units unlocked under Scope-004 (9 registered atomic units / 5 cells; WITHHELD until independently approved).
+ "5d31b0ccd2bf4f8a4860f1b90c2991558ad5ca0a6141d37c52cecce599384404","5d0ec88007e103c905816ed0bc7e5cb457d486cfef15cf874a8066d13df50f6d","2a2338e0502c59c2674700e6f3ca7fd5b370aaea27c89762f6a0eadbf68a9302","f7cdff33364ac4f760da873ae00a6474e0633ad702d084c21e2c517c0290e8be","228f727630d0f0466c447f4e790e60e9265a0206494287f9d71f1298e0a5d10b","bd434dab4be02810fcaa5c994823c8c89424cb8deb55155158b7304b74ef9751","cf6ab3e2a393b3fbb5247e9833a9a0317daac1af7970c135734982fbbe2cfbb2","3ee36bd1a41bc3c99d7d8c9a0be3102439ad63245c314350361221137f7046bd","6b5689b005a00b465f2ca0569509d624ab5ff37ae243cc4d1a5badf85d080c79"]);
 const P3_FORMATION_DEFINITION_DIGESTS=Object.freeze({
  'P3:formation:phiem_thuy_dao_hoa:1':'3bfde274f0571f11f7dacf17f8fa0729f87b1abdcbd990ecdde49b3067a4e8cd'
 });
