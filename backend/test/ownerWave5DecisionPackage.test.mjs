@@ -23,7 +23,7 @@ const WAVE5_PACKAGES = Object.freeze([
     order: 1,
     contractId: 'MDC-SUPCTX/1',
     conceptualKeys: ['#SUP-SCOPE', '#SUP-COHOST', '#SUP-TABLE-ID'],
-    runtimeKeys: [DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO, DK.SUP_XIANGSHENG],
+    runtimeKeys: [DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO],
     statementsAdopted: ['S1', 'S2', 'S3'],
     contractDocPath: 'docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md',
     specPath: 'docs/planning/adoption/pending/MDC-SUPCTX/supporting-context-decisions.v1.draft.json',
@@ -242,6 +242,7 @@ test('Wave 5 decision keys reflect Scope-004 live authority while SUP-XIANGSHENG
     DK.D2_STRUCT, DK.D2_DIGEST, DK.D2_UNIT, DK.D4_A, DK.D7_LN1,
   ]);
 
+  assert.equal(active.has(DK.SUP_XIANGSHENG), false, 'SUP-XIANGSHENG remains inert under live V3_DOMAIN_AUTHORITY_V2_BASE');
   for (const pkg of WAVE5_PACKAGES) {
     const c = contractById(pkg.contractId);
     assert.equal(c.status, 'AI_DECISION_PENDING_OWNER_ADOPTION');
@@ -280,14 +281,15 @@ test('Wave 5 decision keys reflect Scope-004 live authority while SUP-XIANGSHENG
       'docs/planning/adoption/v2/AUTHORITY_V2.scope-002.json',
       'docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json',
       'docs/planning/adoption/v2/AUTHORITY_V2.scope-004.json',
+      'docs/planning/adoption/v2/AUTHORITY_V2.scope-005.json',
     ],
-    'only scope-001 (MDC-P2BR/1), scope-002 (MDC-SUPCTX/1), scope-003 (OD-SUP-TIER1-01), and scope-004 (OD-DOM-CLUSTERS-94-01) may be pinned'
+    'only scope-001 (MDC-P2BR/1), scope-002 (MDC-SUPCTX/1), scope-003 (OD-SUP-TIER1-01), scope-004 (OD-DOM-CLUSTERS-94-01), and scope-005 (OD-DOM-PHASE3-SCOPE005-01) may be pinned'
   );
   const scope003 = JSON.parse(read('docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json'));
   const adoptedTier1AndSupctx = new Set(['MDC-SUPCTX/1', 'MDC-SUPBR/1', 'MDC-SUPSET/1', 'MDC-SUPGRP/1']);
   assert.equal(scope003.contracts.some((c) => WAVE5_PACKAGES.some((pkg) => !adoptedTier1AndSupctx.has(pkg.contractId) && pkg.contractId === c.contractId)), false);
   for (const unpinnedScope of [
-    'docs/planning/adoption/v2/AUTHORITY_V2.scope-005.json',
+    'docs/planning/adoption/v2/AUTHORITY_V2.scope-006.json',
   ]) {
     assert.equal(existsSync(path.join(root, unpinnedScope)), false, `${unpinnedScope} must not exist before Owner approval`);
   }

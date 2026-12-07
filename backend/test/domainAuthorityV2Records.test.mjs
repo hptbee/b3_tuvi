@@ -44,6 +44,20 @@ const SCOPE004_KEYS = [
 ];
 const WITH_SCOPE004 = [...WITH_TIER1, ...SCOPE004_KEYS].sort();
 const carriesSCOPE004 = (revision) => execFileSync('git', ['-C', root, 'ls-tree', '--name-only', revision, '--', 'docs/planning/adoption/v2/AUTHORITY_V2.scope-004.json'], { encoding: 'utf8' }).trim() !== '';
+// One-off Scope-005 Carbon High AI-delegated contracts (OD-DOM-PHASE3-SCOPE005-01 / OD-DEL-CARBON-PHASE3-01, #1063); active only at a base carrying scope-005, records and pins.
+const SCOPE005_CONTRACTS = ['MDC-D2P3/1', 'MDC-D5/1', 'MDC-SUPCTX-S4/1', 'MDC-CT13/1', 'MDC-LEVELC-MAJOR/1', 'MDC-D4-ENTAIL/1', 'MDC-D3-TUHOA/1', 'MDC-TINHHE-DERIVED/1'];
+const SCOPE005_KEYS = [
+    'MDC-D2P3/1#D2P-3',
+    'MDC-D5/1#D5-1A',
+    'MDC-SUPCTX-S4/1#SUP-XIANGSHENG', 'MDC-SUPCTX-S4/1#PRE553-MENH',
+    'MDC-CT13/1#OD-CT13-01', 'MDC-CT13/1#OD-CT13-02', 'MDC-CT13/1#OD-CT13-04', 'MDC-CT13/1#CO1-REPORT-BOTH', 'MDC-CT13/1#OPENING-BEARING',
+    'MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01',
+    'MDC-D4-ENTAIL/1#D4-ENTAILMENT-V1',
+    'MDC-D3-TUHOA/1#OD-D3-TUHOA-AB',
+    'MDC-TINHHE-DERIVED/1#OD-TINHHE-DERIVED-01',
+];
+const WITH_SCOPE005 = [...WITH_SCOPE004, ...SCOPE005_KEYS].sort();
+const carriesSCOPE005 = (revision) => execFileSync('git', ['-C', root, 'ls-tree', '--name-only', revision, '--', 'docs/planning/adoption/v2/AUTHORITY_V2.scope-005.json'], { encoding: 'utf8' }).trim() !== '';
 
 function candidate(t) {
     const head = execFileSync('git', ['-C', root, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
@@ -64,7 +78,7 @@ test('v2 records at this HEAD as a candidate accepted base activate exactly the 
     assert.equal([...activeDecisions(v1.capability)].some(k => SCOPED.some(id => k.startsWith(`${id}#`))), false);
     const r = loadDomainContractAuthorityV2(root, Date.now(), { trustedBase: makeTrustedBaseV2({ repoRoot: dir, revision: head }), v1Capability: v1.capability });
     for (const id of SCOPED) assert.deepEqual(r.report.contracts[id].problems, [], id);
-    const expectedHead = carriesSCOPE004(head) ? WITH_SCOPE004 : carriesSUPBR(head) ? WITH_TIER1 : carriesSUPCTX(head) ? WITH_SUPCTX : carriesP2BR(head) ? WITH_P2BR : EXPECTED;
+    const expectedHead = carriesSCOPE005(head) ? WITH_SCOPE005 : carriesSCOPE004(head) ? WITH_SCOPE004 : carriesSUPBR(head) ? WITH_TIER1 : carriesSUPCTX(head) ? WITH_SUPCTX : carriesP2BR(head) ? WITH_P2BR : EXPECTED;
     if (carriesP2BR(head)) assert.deepEqual(r.report.contracts['MDC-P2BR/1'].problems, []);
     if (carriesSUPCTX(head)) {
         assert.deepEqual(r.report.contracts['MDC-SUPCTX/1'].problems, []);
@@ -75,6 +89,9 @@ test('v2 records at this HEAD as a candidate accepted base activate exactly the 
     }
     if (carriesSCOPE004(head)) {
         for (const id of SCOPE004_CONTRACTS) assert.deepEqual(r.report.contracts[id].problems, [], id);
+    }
+    if (carriesSCOPE005(head)) {
+        for (const id of SCOPE005_CONTRACTS) assert.deepEqual(r.report.contracts[id].problems, [], id);
     }
     assert.deepEqual([...activeDecisionsV2(r.capability)].sort(), expectedHead);
     assert.deepEqual(r.report.decisions, expectedHead);
@@ -88,7 +105,7 @@ test('the real repository activates the v2 records on actual origin/main (main s
     const accepted = execFileSync('git', ['-C', root, 'rev-parse', 'refs/remotes/origin/main'], { encoding: 'utf8' }).trim();
     const merge = '8bb26890320da7fd7cf233428b1127339a704995';
     // Actual origin/main and the reviewed merge that first carried the records on the main line both activate exactly the v2 decisions.
-    assert.deepEqual(at(accepted), carriesSCOPE004(accepted) ? WITH_SCOPE004 : carriesSUPBR(accepted) ? WITH_TIER1 : carriesSUPCTX(accepted) ? WITH_SUPCTX : carriesP2BR(accepted) ? WITH_P2BR : EXPECTED);
+    assert.deepEqual(at(accepted), carriesSCOPE005(accepted) ? WITH_SCOPE005 : carriesSCOPE004(accepted) ? WITH_SCOPE004 : carriesSUPBR(accepted) ? WITH_TIER1 : carriesSUPCTX(accepted) ? WITH_SUPCTX : carriesP2BR(accepted) ? WITH_P2BR : EXPECTED);
     assert.deepEqual(at(merge), EXPECTED);
     // The #606 merge (previous v2 base) adds the three MDC-P2BR/1 decisions; #854 merge (current v2 base) adds the three MDC-SUPCTX/1 decisions.
     assert.deepEqual(at('d539bf6e1f1c0464b448273265ad5457e93b8864'), WITH_P2BR);

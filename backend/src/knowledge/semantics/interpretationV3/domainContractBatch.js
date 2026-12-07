@@ -651,7 +651,7 @@ export function createSupCtxHook({ unit = null, active = new Set() } = {}) {
         }
 
         if (node?.op === 'supctx_xiangsheng') {
-            const detailBase = { contract: SUPCTX_CONTRACT, decision: 'SUP-XIANGSHENG', op: node.op, target: node.target };
+            const detailBase = { contract: 'MDC-SUPCTX-S4/1', decision: 'SUP-XIANGSHENG', op: node.op, target: node.target };
             const gate = checkSupCtxGate([DK.SUP_XIANGSHENG], active);
             if (!gate.ok) {
                 return { status: 'UNRESOLVED', detail: { ...detailBase, state: 'UNRESOLVED', reasons: [...gate.reasons] } };
@@ -788,7 +788,7 @@ export function p2PendingOutcome(info, ctx, { baseline, overlay }) {
     if (merge && !merge.agree) { failures.push('TU_HOA_PROFILE_DEPENDENT'); meta.details.tuHoa = { byProfile: merge.byProfile, cells: merge.cells }; }
     failures.push(...domainContractChartGuards([unit.condition, unit.exclusion], ctx, l10));
     if (failures.length) return failPending();
-    const attrContracts = new Set([D1_CONTRACT, P2BR_CONTRACT, SUPBR_CONTRACT, SUPSET_CONTRACT, SUPGRP_CONTRACT, SUPCTX_CONTRACT]);
+    const attrContracts = new Set([D1_CONTRACT, P2BR_CONTRACT, SUPBR_CONTRACT, SUPSET_CONTRACT, SUPGRP_CONTRACT, SUPCTX_CONTRACT, 'MDC-SUPCTX-S4/1']);
     const d1Rows = contractRows(base).filter((r) => attrContracts.has(r.contract.contract) && r.contract.attribution);
     if (d1Rows.length) meta.attribution = { leaves: d1Rows.map((r) => ({ side: r.side, path: r.path, state: r.contract.state, ...r.contract.attribution })) };
     if (merge?.agree) meta.attribution = { ...(meta.attribution ?? {}), tuHoa: { profiles: D3_PROFILE_ORDER, rule: D3_CONTRACT, ...profileSetIdentity() } };

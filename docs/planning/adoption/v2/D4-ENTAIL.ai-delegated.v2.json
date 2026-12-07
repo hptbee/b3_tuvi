@@ -1,0 +1,58 @@
+{
+  "id": "D4-ENTAIL.ai-delegated",
+  "schema": "b3.ai-delegated-domain-decision/1",
+  "decisionKind": "AI_DELEGATED_DOMAIN_DECISION",
+  "status": "DELEGATED_DECISION_RECORDED",
+  "decisionRef": {
+    "spec": "docs/planning/adoption/contracts-2026-12-07/d4-entailment-decisions.v1.json",
+    "specSha256": "48da22898888c9ace3f132c00599fa41d800d6c9a0380b7ad3ffe26bc5ca66ce",
+    "decisionId": "D4-ENTAIL-DFR/1",
+    "reviewedContract": "docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_D4_ENTAIL.md"
+  },
+  "statementsSelected": [
+    "S1"
+  ],
+  "scope": {
+    "decisionKeys": [
+      "MDC-D4-ENTAIL/1#D4-ENTAILMENT-V1"
+    ],
+    "leftUnresolved": [
+      "Downstream public synthesis contract D4-TRACEABLE-SUMMARY/v1 (kept strictly separate pending D4-R7 per-claim digest-bound review, traceStatus COMPLETE gate, and 256 KiB public cap)",
+      "5/18 abstaining entailment axis rules (R-AX03-02, R-AX03-03, R-AX06-01, R-AX07-02, R-AX07-03) and open partial holds on 8/18 axis rules",
+      "D4-B non-precedence presentation and D4-C cross-section synthesis weighting"
+    ]
+  },
+  "delegation": {
+    "instructionId": "OWNER-DELEGATION-2026-12-07",
+    "date": "2026-12-07",
+    "channel": "chat with Antigravity session",
+    "ownerLogin": "hptbee",
+    "verbatim": "The Owner authorizes eligible technical, semantic, interpretive, editorial, and domain-contract decisions within this new campaign to be evaluated and selected by Gemini Carbon High (`gemini-4-carbon-high`), following the successful `OD-DEL-CARBON-ULTIMATE-01` precedent.\nWhen directly submitted by the Owner, this instruction provides bounded written delegation for this campaign.",
+    "signature": null
+  },
+  "analyses": {
+    "primary": {
+      "role": "PRIMARY_ANALYSIS",
+      "agentId": "abcc0a3b9225846c2",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-07/PHASE3-SCOPE005.primary-analysis.md",
+      "sha256": "18e23213b27fdb14c01eddaf09de4ea92770df5015e7ff76e774045f23cab874"
+    },
+    "adversarial": {
+      "role": "INDEPENDENT_ADVERSARIAL_REVIEW",
+      "agentId": "a3bac1aaf7dc342e9",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-07/PHASE3-SCOPE005.adversarial-review.md",
+      "sha256": "e408593f7d319960976273024080175960514906a3ee1a8c7c81889cb0563912"
+    }
+  },
+  "leadSelection": {
+    "by": "Argon Main Orchestrator (AI campaign coordinator, not a human reviewer), under Owner delegation OD-DEL-CARBON-PHASE3-01 on 2026-12-07",
+    "option": "S1 structural-only D4-ENTAILMENT-V1 claim-reference bridge (eligibleForText false, publication WITHHELD, method NONE, scoring NONE, netting false, winner null) separated from D4-TRACEABLE-SUMMARY/v1",
+    "rationale": "Primary analysis abcc0a3b9225846c2 and independent adversarial review a3bac1aaf7dc342e9 uphold structural-only D4-ENTAILMENT/v1 Bridges A/B/C across the 18 axis rules while strictly separating D4-TRACEABLE-SUMMARY/v1 into a distinct downstream contract governed by D4-R7, traceStatus COMPLETE gating, and v3ChartReadings.js 256 KiB public isolation. Adopts 0 automatic V3 releases."
+  },
+  "profileApproval": null,
+  "reviewedCommit": "7d8859afee5de779244364ba4c0dc95573720eda",
+  "recordedAt": "2026-12-07T13:50:00.000Z",
+  "effectiveness": "ONLY_AFTER_OWNER_MERGE_TO_MAIN"
+}

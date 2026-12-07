@@ -1,0 +1,66 @@
+{
+  "id": "CT13.ai-delegated",
+  "schema": "b3.ai-delegated-domain-decision/1",
+  "decisionKind": "AI_DELEGATED_DOMAIN_DECISION",
+  "status": "DELEGATED_DECISION_RECORDED",
+  "decisionRef": {
+    "spec": "docs/planning/adoption/contracts-2026-12-07/ct13-major-decisions.v1.json",
+    "specSha256": "68d679d4165fb22e0cd4e66a77950f1d03ac2941a1fff794c468486457ca1cb3",
+    "decisionId": "CT13-DFR/1",
+    "reviewedContract": "docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_CT13.md"
+  },
+  "statementsSelected": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5"
+  ],
+  "scope": {
+    "decisionKeys": [
+      "MDC-CT13/1#CO1-REPORT-BOTH",
+      "MDC-CT13/1#OD-CT13-01",
+      "MDC-CT13/1#OD-CT13-02",
+      "MDC-CT13/1#OD-CT13-04",
+      "MDC-CT13/1#OPENING-BEARING"
+    ],
+    "leftUnresolved": [
+      "OD-CT13-03 and OD-CT13-05 (held on GATE-PLATE-NAJ-03 human plate review of v2_f0005/0006, v2_f0012, v2_f0015, v2_f0019, W1 R09-R10)",
+      "Corrupt Fu-Tong-Tong token on J2:585, non-Ty/Ngo birth hours, tu_tuc J2:604 outside-palace Zhao scope, and unlisted-malefic Xiong-Sha abstention cases",
+      "Secondary blockers on 5 P2M3:pha_quan:menh successors (H-P2-1 body_palace, DSP-61/64, R-P1-2, D-1/D-3/Sha), P2:{that_sat,thai_am,tu_vi}:quan_loc:1 hard-blocks, and b3-release-policy/3 editorial reviews"
+    ]
+  },
+  "delegation": {
+    "instructionId": "OWNER-DELEGATION-2026-12-07",
+    "date": "2026-12-07",
+    "channel": "chat with Antigravity session",
+    "ownerLogin": "hptbee",
+    "verbatim": "The Owner authorizes eligible technical, semantic, interpretive, editorial, and domain-contract decisions within this new campaign to be evaluated and selected by Gemini Carbon High (`gemini-4-carbon-high`), following the successful `OD-DEL-CARBON-ULTIMATE-01` precedent.\nWhen directly submitted by the Owner, this instruction provides bounded written delegation for this campaign.",
+    "signature": null
+  },
+  "analyses": {
+    "primary": {
+      "role": "PRIMARY_ANALYSIS",
+      "agentId": "abcc0a3b9225846c2",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-07/PHASE3-SCOPE005.primary-analysis.md",
+      "sha256": "18e23213b27fdb14c01eddaf09de4ea92770df5015e7ff76e774045f23cab874"
+    },
+    "adversarial": {
+      "role": "INDEPENDENT_ADVERSARIAL_REVIEW",
+      "agentId": "a3bac1aaf7dc342e9",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-07/PHASE3-SCOPE005.adversarial-review.md",
+      "sha256": "e408593f7d319960976273024080175960514906a3ee1a8c7c81889cb0563912"
+    }
+  },
+  "leadSelection": {
+    "by": "Argon Main Orchestrator (AI campaign coordinator, not a human reviewer), under Owner delegation OD-DEL-CARBON-PHASE3-01 on 2026-12-07",
+    "option": "S1-S5 pure-J2 OD-CT13-01/02/04 unlocks plus isolated CO1-REPORT-BOTH r2 disclosure and isolated non-mutating OPENING-BEARING channel",
+    "rationale": "Primary analysis abcc0a3b9225846c2 and independent adversarial review a3bac1aaf7dc342e9 uphold pure-J2 OD-CT13-01 (Ty/Ngo hours only with tu_tuc night Ty and Suu exclusions), OD-CT13-02 (disjunctive hao_ky on L-10 unanimous stems, zero Fu-Tong-Tong claim), OD-CT13-04 (P2-SANFANG conservative superset with asymmetric unlisted-malefic abstention), CO1-REPORT-BOTH isolated r2 disclosure preserving frozen Batch-1 blocks and :2 atomic pair invariance, and isolated non-mutating OPENING-BEARING successor channel for 5 P2M3:pha_quan:menh units preserving all secondary fail-closed gates. Adopts 0 automatic V3 releases."
+  },
+  "profileApproval": null,
+  "reviewedCommit": "7d8859afee5de779244364ba4c0dc95573720eda",
+  "recordedAt": "2026-12-07T13:50:00.000Z",
+  "effectiveness": "ONLY_AFTER_OWNER_MERGE_TO_MAIN"
+}

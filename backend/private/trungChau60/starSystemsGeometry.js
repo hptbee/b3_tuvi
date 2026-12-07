@@ -1541,7 +1541,7 @@ function classifySystemSourceEvidence(sys) {
     if (sys.systemId === 'SYS_06_thai_duong_thien_luong_卯酉') {
         classicalFormations.push('NHAT_CHIEU_LOI_MON');
     }
-    if (sys.systemId === 'SYS_22_thai_am_巳亥') {
+    if (sys.systemId === 'SYS_09_thai_am_巳亥') {
         classicalFormations.push('NGUYET_LANG_THIEN_MON');
     }
     if (sys.systemId === 'SYS_25_tu_vi_thien_phu_寅申' || hostSet.has('tu_vi') || hostSet.has('thien_phu')) {

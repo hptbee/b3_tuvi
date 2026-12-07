@@ -1,0 +1,58 @@
+{
+  "id": "D3-TUHOA.ai-delegated",
+  "schema": "b3.ai-delegated-domain-decision/1",
+  "decisionKind": "AI_DELEGATED_DOMAIN_DECISION",
+  "status": "DELEGATED_DECISION_RECORDED",
+  "decisionRef": {
+    "spec": "docs/planning/adoption/contracts-2026-12-07/d3-tuhoa-decisions.v1.json",
+    "specSha256": "ef72184aff408edaa6bc0942dfa5b1ebc0bb181244c53dc7723369ba2fc37893",
+    "decisionId": "D3-TUHOA-DFR/1",
+    "reviewedContract": "docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_D3_TUHOA.md"
+  },
+  "statementsSelected": [
+    "S1"
+  ],
+  "scope": {
+    "decisionKeys": [
+      "MDC-D3-TUHOA/1#OD-D3-TUHOA-AB"
+    ],
+    "leftUnresolved": [
+      "4 B3 disputed Tu Hoa slots (Canh Khoa/Ky, Tan Quyen, Nham Khoa), 2 extended splits (Mau Khoa, Quy Khoa), 9/9 unattested folk swaps, and 19/40 Kham Thien Class-D slots",
+      "Non-natal Tu Hoa layers (TH-1 annual, TH-2 Dai Van), Phi Tinh semantic claims, Lai Nhan semantic claims, and multi-plate Song Ky / TRUNG_DIEP",
+      "DV-1 vs DV-4 human collation (HW-06, HW3-B-03), 11 CAT3E Dau Quan (132/144 diverge), NGUYET_HAN, E-4b year boundary, and b3-release-policy/3 review of the 4 fenced J2:520-552 general essays"
+    ]
+  },
+  "delegation": {
+    "instructionId": "OWNER-DELEGATION-2026-12-07",
+    "date": "2026-12-07",
+    "channel": "chat with Antigravity session",
+    "ownerLogin": "hptbee",
+    "verbatim": "The Owner authorizes eligible technical, semantic, interpretive, editorial, and domain-contract decisions within this new campaign to be evaluated and selected by Gemini Carbon High (`gemini-4-carbon-high`), following the successful `OD-DEL-CARBON-ULTIMATE-01` precedent.\nWhen directly submitted by the Owner, this instruction provides bounded written delegation for this campaign.",
+    "signature": null
+  },
+  "analyses": {
+    "primary": {
+      "role": "PRIMARY_ANALYSIS",
+      "agentId": "abcc0a3b9225846c2",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-07/PHASE3-SCOPE005.primary-analysis.md",
+      "sha256": "18e23213b27fdb14c01eddaf09de4ea92770df5015e7ff76e774045f23cab874"
+    },
+    "adversarial": {
+      "role": "INDEPENDENT_ADVERSARIAL_REVIEW",
+      "agentId": "a3bac1aaf7dc342e9",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-07/PHASE3-SCOPE005.adversarial-review.md",
+      "sha256": "e408593f7d319960976273024080175960514906a3ee1a8c7c81889cb0563912"
+    }
+  },
+  "leadSelection": {
+    "by": "Argon Main Orchestrator (AI campaign coordinator, not a human reviewer), under Owner delegation OD-DEL-CARBON-PHASE3-01 on 2026-12-07",
+    "option": "S1 OD-D3-TUHOA-AB natal-only Option A+B with fenced non-evaluative J2:520-552 essays, topology-only Phi Tinh, school-isolated Lai Nhan, and DV-5 parallel display",
+    "rationale": "Primary analysis abcc0a3b9225846c2 and independent adversarial review a3bac1aaf7dc342e9 uphold Option A+B strictly for layer NATAL leaving tuHoaMap.json unchanged and that_sat at 0 Hoa slots, fence the 4 J2:520-552 essays as non-evaluative general star-library entries disclosing W1 anomalies and temporal mentions, enforce TOPOLOGY_ONLY_NO_SEMANTIC_RULE on 48-edge Phi Tinh and school isolation on Lai Nhan, keep DV-5 winner null, lock 11 CAT3E Dau Quan and NGUYET_HAN BLOCKED, and enforce datedEventProblems === 0. Adopts 0 automatic V3 releases."
+  },
+  "profileApproval": null,
+  "reviewedCommit": "7d8859afee5de779244364ba4c0dc95573720eda",
+  "recordedAt": "2026-12-07T13:50:00.000Z",
+  "effectiveness": "ONLY_AFTER_OWNER_MERGE_TO_MAIN"
+}

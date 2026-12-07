@@ -10,11 +10,18 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { makeTrustedBaseV2 } from '../../scripts/trust/authority-v2-adapter.mjs';
-import { CONTRACTS, specOf } from '../src/knowledge/semantics/domainContracts/contracts.js';
-import { ADOPTION_PINS_PATH } from '../src/knowledge/semantics/domainContracts/authority.js';
+import { CONTRACTS, DK, specOf } from '../src/knowledge/semantics/domainContracts/contracts.js';
+import { ADOPTION_PINS_PATH, activeDecisions } from '../src/knowledge/semantics/domainContracts/authority.js';
+import { combineDomainAuthority } from '../src/knowledge/semantics/domainContracts/authorityCombined.js';
+import { loadDomainContractAuthority } from '../src/knowledge/semantics/domainContracts/loadAuthority.js';
 import { V2_GENESIS_PATH, V2_GENESIS_SHA256, V2_PINS_PATH, V2_SCOPE_EXTENSIONS, V2_SCOPE_EXTENSION_SCHEMA, V2_SCOPE_EXTENSION_PATH_RE,
-    parseV2Genesis, parseV2ScopeExtension, effectiveV2Scope, resolveDomainContractAuthorityV2 } from '../src/knowledge/semantics/domainContracts/authorityV2.js';
+    parseV2Genesis, parseV2ScopeExtension, effectiveV2Scope, resolveDomainContractAuthorityV2, v2DelegatedPathFor } from '../src/knowledge/semantics/domainContracts/authorityV2.js';
 import { V3_V2_SCOPE_EXTENSIONS } from '../src/knowledge/v3Release/v3Inputs.js';
+import { D2P3_TIER1_ALLOWLIST, isD2P3Tier1Allowed, d2UnitEligibility, applyD2Policy } from '../src/knowledge/semantics/domainContracts/d2FormationAuthority.js';
+import { d5S1Trigger, d5BorrowingEvidence } from '../src/knowledge/semantics/domainContracts/d5VoChinhDieu.js';
+import { d245Authority } from '../src/knowledge/semantics/domainContracts/d245Contracts.js';
+import { FORMATION_CONFLICT_VARIANTS_V1 } from '../src/knowledge/semantics/formationsV3/catalogV2.js';
+import { getStarById } from '../src/engine/starCatalog.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const hash = (s) => createHash('sha256').update(s.replaceAll('\r\n', '\n')).digest('hex');
@@ -24,18 +31,20 @@ const EXT_PATH = 'docs/planning/adoption/v2/AUTHORITY_V2.scope-001.json';
 const EXT2_PATH = 'docs/planning/adoption/v2/AUTHORITY_V2.scope-002.json';
 const EXT3_PATH = 'docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json';
 const EXT4_PATH = 'docs/planning/adoption/v2/AUTHORITY_V2.scope-004.json';
+const EXT5_PATH = 'docs/planning/adoption/v2/AUTHORITY_V2.scope-005.json';
 const extension = (patch = {}) => JSON.stringify({ schema: V2_SCOPE_EXTENSION_SCHEMA, lane: 'AUTHORITY_V2', purpose: 'SYNTHETIC test extension only',
     extendsGenesisSha256: V2_GENESIS_SHA256,
     ownerInstruction: { decisionId: 'SYNTHETIC-OD', url: 'https://github.com/hptbee/b3_tuvi/pull/999999#issuecomment-1', verbatim: 'SYNTHETIC', recordedBy: 'synthetic fixture' },
     contracts: [{ contractId: 'MDC-P2BR/1', decisions: ['P2-BR', 'P2-BR-DN', 'P2-D6-LABELS'] }], ...patch }, null, 2) + '\n';
 const PRIOR = GENESIS.contracts.map((c) => c.contractId);
 
-test('repository state: exactly the one-off MDC-P2BR/1 (OD-D1D6-P2-02), MDC-SUPCTX/1 (OD-SUPCTX-W7-01), Tier-1 (OD-SUP-TIER1-01), and Scope-004 (OD-DOM-CLUSTERS-94-01) extensions are pinned; both pin lists agree; bytes match', () => {
+test('repository state: exactly the one-off MDC-P2BR/1 (OD-D1D6-P2-02), MDC-SUPCTX/1 (OD-SUPCTX-W7-01), Tier-1 (OD-SUP-TIER1-01), Scope-004 (OD-DOM-CLUSTERS-94-01), and Scope-005 (OD-DOM-PHASE3-SCOPE005-01) extensions are pinned; both pin lists agree; bytes match', () => {
     assert.deepEqual(V2_SCOPE_EXTENSIONS.map((x) => ({ ...x })), [
         { path: EXT_PATH, sha256: 'e3ad08e9b49a68fe6432a1108be774237202e77474f4f1ab28cc12c8c3589089' },
         { path: EXT2_PATH, sha256: 'b30a45d8aa21f92d4575b2107a815b4e66395e8ceb57e5bbd05a1432b6c66295' },
         { path: EXT3_PATH, sha256: 'e77bdd88acd723b73bf3bddb3c207e1a8168fb4b71ebdb20fb49c206f817a16a' },
         { path: EXT4_PATH, sha256: 'ab644e26b2bba0fdaea088432b09e0a0327f9b30b68f5e573dd015acb9d514d5' },
+        { path: EXT5_PATH, sha256: '7250ac801a3287b660cc5080c5c94d1340ba3190f262f30df81b73c92a271577' },
     ]);
     assert.deepEqual(V3_V2_SCOPE_EXTENSIONS.map((x) => ({ ...x })), V2_SCOPE_EXTENSIONS.map((x) => ({ ...x })));
     const text = readFileSync(join(root, EXT_PATH), 'utf8');
@@ -79,6 +88,25 @@ test('repository state: exactly the one-off MDC-P2BR/1 (OD-D1D6-P2-02), MDC-SUPC
         { contractId: 'MDC-D7/1', decisions: ['D7-LN1'] },
         { contractId: 'MDC-LEVELC/1', decisions: ['OD-SUP-DERIVED-01'] },
     ]);
+    const text5 = readFileSync(join(root, EXT5_PATH), 'utf8');
+    assert.equal(hash(text5), V2_SCOPE_EXTENSIONS[4].sha256);
+    const ext5 = parseV2ScopeExtension(text5, hash(text5), [
+        ...PRIOR, 'MDC-P2BR/1', 'MDC-SUPCTX/1', 'MDC-SUPBR/1', 'MDC-SUPSET/1', 'MDC-SUPGRP/1',
+        'MDC-P2-HAO/1', 'MDC-COSTAR/1', 'MDC-SUPBR-EXT/1', 'MDC-SPEC-AUX-VAR/1', 'MDC-D2/1', 'MDC-D4/1', 'MDC-D7/1', 'MDC-LEVELC/1',
+    ]);
+    assert.ok(ext5);
+    assert.equal(ext5.ownerInstruction.decisionId, 'OD-DOM-PHASE3-SCOPE005-01');
+    assert.equal(ext5.ownerInstruction.url, 'https://github.com/hptbee/b3_tuvi/issues/1063#issuecomment-7484175814');
+    assert.deepEqual(ext5.contracts, [
+        { contractId: 'MDC-D2P3/1', decisions: ['D2P-3'] },
+        { contractId: 'MDC-D5/1', decisions: ['D5-1A'] },
+        { contractId: 'MDC-SUPCTX-S4/1', decisions: ['SUP-XIANGSHENG', 'PRE553-MENH'] },
+        { contractId: 'MDC-CT13/1', decisions: ['OD-CT13-01', 'OD-CT13-02', 'OD-CT13-04', 'CO1-REPORT-BOTH', 'OPENING-BEARING'] },
+        { contractId: 'MDC-LEVELC-MAJOR/1', decisions: ['OD-MAJ-DERIVED-01'] },
+        { contractId: 'MDC-D4-ENTAIL/1', decisions: ['D4-ENTAILMENT-V1'] },
+        { contractId: 'MDC-D3-TUHOA/1', decisions: ['OD-D3-TUHOA-AB'] },
+        { contractId: 'MDC-TINHHE-DERIVED/1', decisions: ['OD-TINHHE-DERIVED-01'] },
+    ]);
     // Head-only, the extensions are never active: each needs the trusted base (moved by a separate PR after merge).
     const scoped = effectiveV2Scope({ genesis: GENESIS, readHead: (p) => readFileSync(join(root, p), 'utf8'), readBase: () => null, historyProblems: () => [] });
     assert.deepEqual(scoped.scope.map((s) => s.contractId), ['MDC-D1-D6/1', 'MDC-D3/1', 'MDC-P2SETS/1']);
@@ -88,13 +116,17 @@ test('repository state: exactly the one-off MDC-P2BR/1 (OD-D1D6-P2-02), MDC-SUPC
     assert.equal(r.report.contracts['MDC-SUPBR/1'].adopted, false);
     assert.equal(r.report.contracts['MDC-SUPSET/1'].adopted, false);
     assert.equal(r.report.contracts['MDC-SUPGRP/1'].adopted, false);
-    for (const cid of ['MDC-P2-HAO/1', 'MDC-COSTAR/1', 'MDC-SUPBR-EXT/1', 'MDC-SPEC-AUX-VAR/1', 'MDC-D2/1', 'MDC-D4/1', 'MDC-D7/1', 'MDC-LEVELC/1']) {
+    for (const cid of [
+        'MDC-P2-HAO/1', 'MDC-COSTAR/1', 'MDC-SUPBR-EXT/1', 'MDC-SPEC-AUX-VAR/1', 'MDC-D2/1', 'MDC-D4/1', 'MDC-D7/1', 'MDC-LEVELC/1',
+        'MDC-D2P3/1', 'MDC-D5/1', 'MDC-SUPCTX-S4/1', 'MDC-CT13/1', 'MDC-LEVELC-MAJOR/1', 'MDC-D4-ENTAIL/1', 'MDC-D3-TUHOA/1', 'MDC-TINHHE-DERIVED/1',
+    ]) {
         assert.equal(r.report.contracts[cid].adopted, false, cid);
     }
     assert.equal(r.report.scopeExtensions[0].active, false);
     assert.equal(r.report.scopeExtensions[1].active, false);
     assert.equal(r.report.scopeExtensions[2].active, false);
     assert.equal(r.report.scopeExtensions[3].active, false);
+    assert.equal(r.report.scopeExtensions[4].active, false);
 });
 
 test('parseV2ScopeExtension: exact pinned bytes, genesis link, owner-instruction URL and add-only contracts', () => {
@@ -212,4 +244,126 @@ test('adapter: an extension not yet on the accepted base is refused', (t) => {
     f.put(EXT_PATH, text); f.commit(); // head only
     const problems = f.base().scopeExtensionHistoryProblems(EXT_PATH, hash(text));
     assert.ok(problems.includes('SCOPE_EXTENSION_NOT_ON_TRUSTED_BASE'));
+});
+
+test('synthetic Scope-005 activation on an accepted base unlocks D2P-3 exact allowlist and D5-1A with dual Tuan/Triet guard while keeping non-allowlisted items closed', (t) => {
+    const f = repo(t);
+    const readRepo = (p) => readFileSync(join(root, p), 'utf8');
+    // Put all 5 scope extensions + Scope-004 D2 + all 8 Scope-005 delegated records + paired analysis docs + pins onto synthetic origin/main.
+    for (const p of [
+        EXT_PATH, EXT2_PATH, EXT3_PATH, EXT4_PATH, EXT5_PATH,
+        'docs/planning/adoption/records-2026-12-06/ULTIMATE-SUPPORTING.primary-analysis.md',
+        'docs/planning/adoption/records-2026-12-06/ULTIMATE-SUPPORTING.adversarial-review.md',
+        'docs/planning/adoption/records-2026-12-07/PHASE3-SCOPE005.primary-analysis.md',
+        'docs/planning/adoption/records-2026-12-07/PHASE3-SCOPE005.adversarial-review.md',
+    ]) f.put(p, readRepo(p));
+    const activeContracts = ['MDC-D2/1', 'MDC-D2P3/1', 'MDC-D5/1', 'MDC-SUPCTX-S4/1', 'MDC-CT13/1', 'MDC-LEVELC-MAJOR/1', 'MDC-D4-ENTAIL/1', 'MDC-D3-TUHOA/1', 'MDC-TINHHE-DERIVED/1'];
+    const pins = [];
+    for (const cid of activeContracts) {
+        const p = v2DelegatedPathFor(cid);
+        const rec = JSON.parse(readRepo(p));
+        rec.reviewedCommit = f.genesisCommit;
+        const txt = JSON.stringify(rec, null, 2) + '\n';
+        f.put(p, txt);
+        pins.push(hash(txt));
+    }
+    f.put(V2_PINS_PATH, JSON.stringify(pins, null, 2) + '\n');
+    const rev = f.commit();
+    f.accept(rev);
+
+    const v1 = loadDomainContractAuthority(f.dir, Date.now()).capability;
+    const v2 = resolveDomainContractAuthorityV2({
+        readText: (p) => { try { return readFileSync(join(f.dir, p), 'utf8'); } catch { return null; } },
+        now: Date.now(),
+        trustedBase: f.base(),
+        v1Capability: v1,
+    });
+    for (const cid of activeContracts) assert.deepEqual(v2.report.contracts[cid].problems, [], cid);
+    const combined = combineDomainAuthority(v1, v2.capability, { expectedRevisionV2: rev });
+    const keys = activeDecisions(combined);
+    for (const k of [
+        DK.D2P_3, DK.D5_1A, DK.SUP_XIANGSHENG, DK.PRE553_MENH,
+        DK.OD_CT13_01, DK.OD_CT13_02, DK.OD_CT13_04, DK.CO1_REPORT_BOTH, DK.OPENING_BEARING,
+        DK.OD_MAJ_DERIVED_01, DK.D4_ENTAILMENT_V1, DK.OD_D3_TUHOA_AB, DK.OD_TINHHE_DERIVED_01,
+    ]) assert.equal(keys.has(k), true, `expected ${k} active`);
+
+    // 1. D2P-3 unlocks ONLY FD-V07A, FD-V12A, FD-V55A (exact full-definition digest match + source_bound); FD-V07B/V12B/V55B, spoofed identity-only objects, capture_bound, & formulaComparison CONFLICT stay locked.
+    for (const id of Object.keys(D2P3_TIER1_ALLOWLIST)) {
+        const def = FORMATION_CONFLICT_VARIANTS_V1.find((d) => d.definitionId === id);
+        assert.equal(isD2P3Tier1Allowed(def, null), false, `${id} closed without authority`);
+        assert.equal(isD2P3Tier1Allowed(def, combined), true, `${id} allowed under D2P-3`);
+        assert.equal(isD2P3Tier1Allowed(def, combined, { usage: 'capture_bound' }), false, `${id} capture_bound must stay locked (SEC-02)`);
+        assert.equal(isD2P3Tier1Allowed(def, combined, { usage: 'unsourced_peer' }), false, `${id} unsourced_peer must stay locked (SEC-02)`);
+        const elig = d2UnitEligibility({ definition: def, evidenceState: 'CONFLICT', authority: combined });
+        assert.equal(elig.eligibleForUnit, true, `${id} unit-eligible under D2 + D2P-3: ${JSON.stringify(elig.reasons)}`);
+        assert.equal(elig.interpretationAllowed, false);
+        // Spoofed identity-only object carrying a copied definitionDigest without readings MUST fail closed (SEC-01 / F3).
+        const spoofedIdentity = {
+            formationId: def.formationId,
+            definitionId: def.definitionId,
+            sourceId: def.source.sourceId,
+            editionId: def.source.editionId,
+            locator: def.source.locator,
+            passageDigest: def.source.passageDigest,
+            definitionDigest: D2P3_TIER1_ALLOWLIST[id],
+            researchDecision: 'CONFLICT',
+        };
+        assert.equal(isD2P3Tier1Allowed(spoofedIdentity, combined), false, `${id} spoofed identity without readings must fail closed (SEC-01)`);
+        const polSpoof = applyD2Policy({
+            definition: spoofedIdentity,
+            readings: [{ label: 'R', status: 'APPLIES' }],
+            evidenceState: 'CONFLICT',
+            authority: combined,
+        });
+        assert.equal(polSpoof.status, 'UNRESOLVED', `${id} applyD2Policy must fail closed on spoofed identity without readings`);
+        // capture_bound usage MUST fail closed even on the real frozen definition (SEC-02).
+        const polCapture = applyD2Policy({
+            definition: def,
+            readings: [{ label: 'R', status: 'APPLIES' }],
+            evidenceState: 'CONFLICT',
+            usage: 'capture_bound',
+            authority: combined,
+        });
+        assert.equal(polCapture.status, 'UNRESOLVED', `${id} applyD2Policy capture_bound must fail closed (SEC-02)`);
+    }
+    for (const id of ['FD-V07B', 'FD-V12B', 'FD-V55B']) {
+        const def = FORMATION_CONFLICT_VARIANTS_V1.find((d) => d.definitionId === id);
+        assert.equal(isD2P3Tier1Allowed(def, combined), false, `${id} must stay locked`);
+        const elig = d2UnitEligibility({ definition: def, evidenceState: 'CONFLICT', authority: combined });
+        assert.equal(elig.eligibleForUnit, false, `${id} must not be unit-eligible`);
+        assert.ok(elig.reasons.includes('CONFLICT_HOLD'));
+    }
+    const tampered = { ...FORMATION_CONFLICT_VARIANTS_V1.find((d) => d.definitionId === 'FD-V07A'), formulaComparison: 'CONFLICT' };
+    assert.equal(isD2P3Tier1Allowed(tampered, combined), false, 'formulaComparison CONFLICT stays locked');
+
+    // 2. D5-1A unlocks R_SECTION 31-star roster on tu_tuc while dual marker guard holds isTuan/isTriet UNRESOLVED.
+    const FUNCTIONS = ['menh', 'phu_mau', 'phuc_duc', 'dien_trach', 'quan_loc', 'no_boc', 'thien_di', 'tat_ach', 'tai_bach', 'tu_tuc', 'phu_the', 'huynh_de'];
+    const MAIN = ['tu_vi', 'thien_phu', 'thai_duong', 'vu_khuc', 'thien_dong', 'liem_trinh', 'thai_am', 'tham_lang', 'cu_mon', 'thien_tuong', 'thien_co', 'thien_luong', 'that_sat', 'pha_quan'];
+    const makeChart = (tuTucStars = [], tuTucFlags = {}) => {
+        const palaces = FUNCTIONS.map((functionId, i) => ({ functionId, branchId: i + 1, stars: [], ...(functionId === 'tu_tuc' ? tuTucFlags : {}) }));
+        const targets = palaces.filter((p) => p.functionId !== 'tu_tuc');
+        MAIN.forEach((id, i) => targets[i % targets.length].stars.push({ starId: id, category: getStarById(id).category }));
+        palaces.find((p) => p.functionId === 'tu_tuc').stars.push(...tuTucStars.map((id) => ({ starId: id, category: getStarById(id).category })));
+        return { palaces };
+    };
+    const nonRosterOnly = makeChart(['hong_loan']);
+    assert.equal(d5S1Trigger(nonRosterOnly).trigger, 'UNRESOLVED', 'fail-closed without capability');
+    assert.equal(d5S1Trigger(nonRosterOnly, { capability: combined }).trigger, 'MATCH', 'D5-1A R_SECTION matches non-roster auxiliary');
+    const evMatch = d5BorrowingEvidence(nonRosterOnly, { capability: combined });
+    assert.equal(evMatch.status, 'BORROWING_CONTEXT_ONLY');
+    assert.equal(evMatch.borrowedStarsMutateOccupancy, false);
+    assert.equal(evMatch.oppositeStemBorrowed, false);
+    assert.equal(evMatch.expertVerified, false);
+    assert.equal(evMatch.sourceAuthentication, 'UNRESOLVED');
+    assert.equal(evMatch.publication, 'WITHHELD');
+    // Tuan/Triet boolean flags without marker star objects MUST hold UNRESOLVED!
+    for (const flags of [{ isTuan: true }, { isTriet: true }]) {
+        const flagged = makeChart(['hong_loan'], flags);
+        const trig = d5S1Trigger(flagged, { capability: combined });
+        assert.equal(trig.trigger, 'UNRESOLVED', JSON.stringify(flags));
+        assert.equal(trig.reason, 'D5_MARKER_READING_OPEN');
+        assert.equal(d5BorrowingEvidence(flagged, { capability: combined }).status, 'UNRESOLVED_D5');
+    }
+    assert.equal(d5S1Trigger(makeChart(['thien_hinh']), { capability: combined }).trigger, 'NO_MATCH', 'roster star occupies R_SECTION');
+    assert.equal(d245Authority(combined).holds.includes('D5_NOT_ADOPTED'), false);
 });

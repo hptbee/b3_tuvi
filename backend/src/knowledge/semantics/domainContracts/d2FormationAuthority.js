@@ -25,6 +25,24 @@ const canonical = (v) => (Array.isArray(v) ? v.map(canonical) : v !== null && ty
 /** Proposed D2-R1 definitionDigest: sha256 of the UTF-8 JSON of the frozen definition with every object key sorted, recursively. */
 export const definitionDigestV1 = (def) => createHash('sha256').update(JSON.stringify(canonical(def)), 'utf8').digest('hex');
 
+/** Narrow D2P-3 Tier-1 tie-break allowlist strictly keyed by exact (definitionId, definitionDigestV1). Unlocked ONLY under genuine AUTHORITY_V2 MDC-D2P3/1#D2P-3. */
+export const D2P3_TIER1_ALLOWLIST = deepFreeze({
+    'FD-V07A': '8efc1e4d77394a4b83a29221a76565129db1a43a11737274cb1cf4041cbf967f',
+    'FD-V12A': '3f8bc2004c2dbfc3e42a16afdb3bbd9072e5c7c6269e8cfc54f717732b4c3f8d',
+    'FD-V55A': '3d6aa31077f2a0d57d98af6b4bf862d84609b1511d8b115840f54df2bdeef9f5',
+});
+
+/** True iff usage is source_bound, MDC-D2P3/1#D2P-3 is active in AUTHORITY_V2, definition is a full frozen definition with readings whose definitionDigestV1 matches the exact allowlist, and formulaComparison is not CONFLICT. */
+export function isD2P3Tier1Allowed(definition, authority = null, { usage = 'source_bound' } = {}) {
+    if (usage !== 'source_bound') return false;
+    if (!definition || typeof definition !== 'object' || definition.formulaComparison === 'CONFLICT') return false;
+    if (definition.usage !== undefined && definition.usage !== 'source_bound') return false;
+    if (!Array.isArray(definition.readings) || definition.readings.length === 0) return false;
+    const expected = Object.hasOwn(D2P3_TIER1_ALLOWLIST, definition.definitionId) ? D2P3_TIER1_ALLOWLIST[definition.definitionId] : null;
+    if (!expected || !v2ActiveStagedKeys(authority).has(DK.D2P_3)) return false;
+    return definitionDigestV1(definition) === expected;
+}
+
 /** Same definition only when all seven identity fields are equal. Never by name, alias or text. */
 export function sameDefinition(a, b) {
     const ia = definitionIdentity(a), ib = definitionIdentity(b);
@@ -87,13 +105,21 @@ export function applyD2Policy({ definition, readings = [], readingRelation = nul
     for (const c of decisive) if (c.approved !== true) { reasonCodes.push(`CONVENTION_UNAPPROVED:${c.id}`); if (status !== 'CONTESTED') status = 'UNRESOLVED'; }
     if (status === 'APPLIES' && decisive.length && decisive.every((c) => c.approved === true)) status = 'APPLIES_UNDER_CONVENTION';
     // (c) source evidence (capBySource) and research decisions (D2-R8).
-    const capped = capBySource(status, evidenceState, usage);
+    const d2p3Allowed = isD2P3Tier1Allowed(definition, authority, { usage });
+    const effectiveEvidence = d2p3Allowed && evidenceState === 'CONFLICT' ? 'COMPLETE' : evidenceState;
+    const capped = capBySource(status, effectiveEvidence, usage);
     status = capped.status; reasonCodes.push(...capped.reasonCodes);
-    if (['PASSAGE_NOT_LOCATED', 'CONFLICT', 'UNRESOLVED'].includes(definition?.researchDecision) && isPositive(status)) {
+    if (['PASSAGE_NOT_LOCATED', 'CONFLICT', 'UNRESOLVED'].includes(definition?.researchDecision) && isPositive(status)
+        && !(d2p3Allowed && definition?.researchDecision === 'CONFLICT')) {
         status = 'UNRESOLVED'; reasonCodes.push(definition.researchDecision === 'CONFLICT' ? 'DEFINITION_DISPUTE' : 'SOURCE_EVIDENCE_INCOMPLETE');
     }
     // (d) D2-R2: a disputed definition is never positive; negatives keep their status.
-    if (definitionDisputed(definition) && isPositive(status)) { status = 'UNRESOLVED'; reasonCodes.push('DEFINITION_DISPUTE'); }
+    const disputed = d2p3Allowed
+        ? (definition?.formulaComparison === 'CONFLICT'
+            || (definition?.readingRelation !== null && definition?.readingRelation !== undefined)
+            || (Array.isArray(definition?.openDisputes) && definition.openDisputes.length > 0))
+        : definitionDisputed(definition);
+    if (disputed && isPositive(status)) { status = 'UNRESOLVED'; reasonCodes.push('DEFINITION_DISPUTE'); }
     if (!identity.ok) { status = 'UNRESOLVED'; reasonCodes.push('DEFINITION_IDENTITY_INCOMPLETE'); }
     // (e) gate: while D-2 is not adopted, no positive status is ever released. Adoption keeps it, as a structural status only.
     const prospectiveStatus = status;
@@ -121,10 +147,12 @@ function opsOf(tree, out = new Set()) {
 /** definition: a frozen formationsV3 definition; evidenceState: from formationsV3 bindEvidence. Pure. */
 export function d2UnitEligibility({ definition, evidenceState, authority = null } = {}) {
     const on = v2ActiveStagedKeys(authority);
+    const d2p3Allowed = isD2P3Tier1Allowed(definition, authority, { usage: definition?.usage });
     const reasons = [];
     for (const [key, code] of [[DK.D2_STRUCT, 'D2_STRUCT_NOT_ADOPTED'], [DK.D2_DIGEST, 'D2_DIGEST_NOT_ADOPTED'], [DK.D2_UNIT, 'D2_UNIT_NOT_ADOPTED']]) if (!on.has(key)) reasons.push(code);
     if (definition?.usage !== 'source_bound') reasons.push('USAGE_NOT_SOURCE_BOUND');
-    if (evidenceState !== 'COMPLETE') reasons.push('EVIDENCE_NOT_COMPLETE');
+    const effectiveEvidence = d2p3Allowed && evidenceState === 'CONFLICT' ? 'COMPLETE' : evidenceState;
+    if (effectiveEvidence !== 'COMPLETE') reasons.push('EVIDENCE_NOT_COMPLETE');
     const ops = opsOf([definition?.readings ?? [], definition?.exclusions ?? []]);
     for (const op of BLOCKED_OPS) if (ops.has(op)) reasons.push(`BLOCKED_OPERAND:${op}`);
     if (ops.has('undefined_set')) reasons.push('UNDEFINED_SOURCE_SET');
@@ -132,9 +160,14 @@ export function d2UnitEligibility({ definition, evidenceState, authority = null 
     // D2P-5 not adopted: every referenced zone convention is unapproved.
     for (const op of [...ops].filter((o) => o.startsWith('convention:')).sort()) reasons.push(`CONVENTION_UNAPPROVED:${op.slice('convention:'.length)}`);
     if (Array.isArray(definition?.qualifiers) && definition.qualifiers.length) reasons.push('QUALIFIER_EFFECT_NOT_AUTHORIZED');
-    if (definition?.conflictHold) reasons.push('CONFLICT_HOLD');
+    if (definition?.conflictHold && !d2p3Allowed) reasons.push('CONFLICT_HOLD');
     if (Array.isArray(definition?.evidenceHolds) && definition.evidenceHolds.length) reasons.push('EVIDENCE_HOLD');
-    if (definitionDisputed(definition)) reasons.push('DEFINITION_DISPUTE');
+    const disputed = d2p3Allowed
+        ? (definition?.formulaComparison === 'CONFLICT'
+            || (definition?.readingRelation !== null && definition?.readingRelation !== undefined)
+            || (Array.isArray(definition?.openDisputes) && definition.openDisputes.length > 0))
+        : definitionDisputed(definition);
+    if (disputed) reasons.push('DEFINITION_DISPUTE');
     // A vô chính diệu formation's meaning is the D-5 subject (D4-R7): never unit-eligible under D-2 alone.
     if (ops.has('no_major')) reasons.push('DEPENDS_ON_D5');
     const digestAdopted = on.has(DK.D2_DIGEST);

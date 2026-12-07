@@ -1,0 +1,58 @@
+{
+  "id": "D5.ai-delegated",
+  "schema": "b3.ai-delegated-domain-decision/1",
+  "decisionKind": "AI_DELEGATED_DOMAIN_DECISION",
+  "status": "DELEGATED_DECISION_RECORDED",
+  "decisionRef": {
+    "spec": "docs/planning/adoption/contracts-2026-12-07/d5-vcd-decisions.v1.json",
+    "specSha256": "a943c48633ae00019cb81aee49c8b5afb6b3cb727190e46588d8e8f3a93e165c",
+    "decisionId": "D5-DFR/1",
+    "reviewedContract": "docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_D5.md"
+  },
+  "statementsSelected": [
+    "S1"
+  ],
+  "scope": {
+    "decisionKeys": [
+      "MDC-D5/1#D5-1A"
+    ],
+    "leftUnresolved": [
+      "D5-S1b (J2:605-631 child-count prose applied to borrowed stars), D5-S2 (menh), D5-S3 (other 10 palaces), and FD-02 P3 prose (D4-R7)",
+      "All 5,090 Tuan/Triet tu_tuc marker states (D5_MARKER_READING_OPEN / SP-01)",
+      "GATE-PLATE-NAJ-03 human paleographic collation of v2_f0007.jpg (W3-W1-F06 vs W23-C01-J4-04 conflict; expertVerified false, sourceAuthentication UNRESOLVED)"
+    ]
+  },
+  "delegation": {
+    "instructionId": "OWNER-DELEGATION-2026-12-07",
+    "date": "2026-12-07",
+    "channel": "chat with Antigravity session",
+    "ownerLogin": "hptbee",
+    "verbatim": "The Owner authorizes eligible technical, semantic, interpretive, editorial, and domain-contract decisions within this new campaign to be evaluated and selected by Gemini Carbon High (`gemini-4-carbon-high`), following the successful `OD-DEL-CARBON-ULTIMATE-01` precedent.\nWhen directly submitted by the Owner, this instruction provides bounded written delegation for this campaign.",
+    "signature": null
+  },
+  "analyses": {
+    "primary": {
+      "role": "PRIMARY_ANALYSIS",
+      "agentId": "abcc0a3b9225846c2",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-07/PHASE3-SCOPE005.primary-analysis.md",
+      "sha256": "18e23213b27fdb14c01eddaf09de4ea92770df5015e7ff76e774045f23cab874"
+    },
+    "adversarial": {
+      "role": "INDEPENDENT_ADVERSARIAL_REVIEW",
+      "agentId": "a3bac1aaf7dc342e9",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-07/PHASE3-SCOPE005.adversarial-review.md",
+      "sha256": "e408593f7d319960976273024080175960514906a3ee1a8c7c81889cb0563912"
+    }
+  },
+  "leadSelection": {
+    "by": "Argon Main Orchestrator (AI campaign coordinator, not a human reviewer), under Owner delegation OD-DEL-CARBON-PHASE3-01 on 2026-12-07",
+    "option": "S1 narrow D5-1A R_SECTION 31-star roster for D5-S1 tu_tuc only via bounded secondary-transcription acceptance of J2:602 with dual marker guard",
+    "rationale": "Primary analysis abcc0a3b9225846c2 and independent adversarial review a3bac1aaf7dc342e9 confirm D5-1B literal emptiness is 0/518,400 unreachable and verify the W3-W1-F06 vs W23-C01-J4-04 conflict on single NAJ plate v2_f0007.jpg. Adopting D5-1A strictly for D5-S1 tu_tuc under bounded secondary-transcription acceptance of J2:602 with dual marker detection (stars category marker plus palace isTuan/isTriet), borrowedStarsMutateOccupancy false, oppositeStemBorrowed false, and D5-S1b/S2/S3 WITHHELD preserves every governance lock. Adopts 0 automatic V3 releases."
+  },
+  "profileApproval": null,
+  "reviewedCommit": "7d8859afee5de779244364ba4c0dc95573720eda",
+  "recordedAt": "2026-12-07T13:50:00.000Z",
+  "effectiveness": "ONLY_AFTER_OWNER_MERGE_TO_MAIN"
+}

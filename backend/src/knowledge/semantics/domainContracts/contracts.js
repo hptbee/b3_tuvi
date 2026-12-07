@@ -214,6 +214,62 @@ export const SUP_LEVELC_DECISION_SPEC = deepFreeze({
 });
 export const SUP_LEVELC_STATEMENT_IDS = Object.freeze(['S1']);
 
+export const D2P3_DECISION_SPEC = deepFreeze({
+    id: 'D2P3-DFR/1',
+    path: 'docs/planning/adoption/contracts-2026-12-07/d2p3-tier1-decisions.v1.json',
+    sha256: '5b675094cae5c8c6ba849dfb4bdb2f736919716f93e063cf548abdbf48c06ddb',
+});
+export const D2P3_STATEMENT_IDS = Object.freeze(['S1']);
+
+export const D5_DECISION_SPEC = deepFreeze({
+    id: 'D5-DFR/1',
+    path: 'docs/planning/adoption/contracts-2026-12-07/d5-vcd-decisions.v1.json',
+    sha256: 'a943c48633ae00019cb81aee49c8b5afb6b3cb727190e46588d8e8f3a93e165c',
+});
+export const D5_STATEMENT_IDS = Object.freeze(['S1']);
+
+export const SUPCTX_S4_DECISION_SPEC = deepFreeze({
+    id: 'SUP-CTX-S4-DFR/1',
+    path: 'docs/planning/adoption/contracts-2026-12-07/supctx-s4-decisions.v1.json',
+    sha256: '6da16e01354cf28dd16477712a85d2729ba9f66aa00e186689f043a565a09910',
+});
+export const SUPCTX_S4_STATEMENT_IDS = Object.freeze(['S1', 'S2']);
+
+export const CT13_DECISION_SPEC = deepFreeze({
+    id: 'CT13-DFR/1',
+    path: 'docs/planning/adoption/contracts-2026-12-07/ct13-major-decisions.v1.json',
+    sha256: '68d679d4165fb22e0cd4e66a77950f1d03ac2941a1fff794c468486457ca1cb3',
+});
+export const CT13_STATEMENT_IDS = Object.freeze(['S1', 'S2', 'S3', 'S4', 'S5']);
+
+export const MAJ_LEVELC_DECISION_SPEC = deepFreeze({
+    id: 'MAJ-LEVELC-DFR/1',
+    path: 'docs/planning/adoption/contracts-2026-12-07/major-levelc-decisions.v1.json',
+    sha256: '2f4d64837821e4f7bf81631fce0af6167caf4b37110430563d34d7614889333c',
+});
+export const MAJ_LEVELC_STATEMENT_IDS = Object.freeze(['S1']);
+
+export const D4_ENTAIL_DECISION_SPEC = deepFreeze({
+    id: 'D4-ENTAIL-DFR/1',
+    path: 'docs/planning/adoption/contracts-2026-12-07/d4-entailment-decisions.v1.json',
+    sha256: '48da22898888c9ace3f132c00599fa41d800d6c9a0380b7ad3ffe26bc5ca66ce',
+});
+export const D4_ENTAIL_STATEMENT_IDS = Object.freeze(['S1']);
+
+export const D3_TUHOA_DECISION_SPEC = deepFreeze({
+    id: 'D3-TUHOA-DFR/1',
+    path: 'docs/planning/adoption/contracts-2026-12-07/d3-tuhoa-decisions.v1.json',
+    sha256: 'ef72184aff408edaa6bc0942dfa5b1ebc0bb181244c53dc7723369ba2fc37893',
+});
+export const D3_TUHOA_STATEMENT_IDS = Object.freeze(['S1']);
+
+export const TINHHE_DERIVED_DECISION_SPEC = deepFreeze({
+    id: 'TINHHE-DERIVED-DFR/1',
+    path: 'docs/planning/adoption/contracts-2026-12-07/tinhhe-derived-decisions.v1.json',
+    sha256: '545bfb947aca98118b9efd2be3f5d67564991e62e15dba914c682023fd811998',
+});
+export const TINHHE_DERIVED_STATEMENT_IDS = Object.freeze(['S1']);
+
 export const CONTRACTS = deepFreeze([
     contract('MDC-D8', 1, 'M3-DFR-D8/1', 'M3-D8', 'docs/planning/M3_DECISION_CONTRACT_D8.md', '52340f3c030bf1875eff8b14625ca91190606f2377aae05d3c08fc7bcc5560f0', [
         { id: 'D8-REG', statements: ['S1', 'S2'], requires: [], title: 'D8-A for the 11 named p1 registry entries (PVE not adopted)', ids: D8_REG_IDS },
@@ -268,7 +324,6 @@ export const CONTRACTS = deepFreeze([
         { id: 'SUP-EX1', statements: ['S1'], requires: ['SUP-ZONE'], title: 'Supporting own-entry contrary tail exclusion on favourable/neutral base in J2:553-847 (adverse bases untouched)' },
         { id: 'SUP-ZONE', statements: ['S2'], requires: [], title: 'Supporting tail zone: 加/見 host-presence (opposite UNRESOLVED, 三方 disclosed); bare 會 3-way; 見 governs 湊' },
         { id: 'SUP-SOLO', statements: ['S3'], requires: [], title: 'Supporting 獨守/單居 in J2:553-847: 3-way across 14 main + 13 named minor stars (J2:807 & essays excluded)' },
-        { id: 'SUP-XIANGSHENG', statements: ['S4'], requires: [], title: 'Supporting 相生 at 寅 only for single-element stars where SZ-A and SZ-B agree' },
     ], { spec: SUPCTX_DECISION_SPEC, statementIds: SUPCTX_STATEMENT_IDS }),
     // Supporting-star J2-bound brightness (docs/planning/adoption/pending/MDC-SUPBR/SUPPORTING_DECISION_CONTRACT_SUPBR.md).
     // INERT (DRAFT_PENDING_LEAD_SELECTION): isolated from MDC-P2BR/1 and MDC-SUPCTX/1; requires Lead selection + Owner scope extension to activate.
@@ -312,6 +367,36 @@ export const CONTRACTS = deepFreeze([
     contract('MDC-LEVELC', 1, 'SUP-LEVELC-DFR/1', 'SUP-LEVELC', 'docs/planning/adoption/contracts-2026-12-06/SUPPORTING_DECISION_CONTRACT_LEVELC.md', '53fd7346bca4384f84cf2c569c69a86a99e661167fabe317ef55a4ee17777699', [
         { id: 'OD-SUP-DERIVED-01', statements: ['S1'], requires: [], title: 'Authorize clean-room Level C controlled derived supporting-star contextual units across uncovered mathematically reachable cells, strictly subordinate to explicit_rule precedence and independent carbon-high-editorial review.' },
     ], { spec: SUP_LEVELC_DECISION_SPEC, statementIds: SUP_LEVELC_STATEMENT_IDS }),
+    // Phase 3 Scope-005 contracts (OD-DOM-PHASE3-SCOPE005-01 / OD-DEL-CARBON-PHASE3-01).
+    contract('MDC-D2P3', 1, 'D2P3-DFR/1', 'D2P3', 'docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_D2P3.md', 'fee797cef854f82d677683cbca3d38d02812c3e735b2677874b1658e88c54b32', [
+        { id: 'D2P-3', statements: ['S1'], requires: [], title: 'Capability-gated Tier-1 formation tie-break allowlist strictly keyed by exact (definitionId, definitionDigestV1) for FD-V07A, FD-V12A, and FD-V55A only; FD-V07B/V12B/V55B, formulaComparison CONFLICT, impossible/blocked combos, and capture_bound definitions stay locked; OD-SRC-TB-01 zero new text.' },
+    ], { spec: D2P3_DECISION_SPEC, statementIds: D2P3_STATEMENT_IDS }),
+    contract('MDC-D5', 1, 'D5-DFR/1', 'D5', 'docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_D5.md', '6ae55d13842facfa0f66c34d1ff083d053c7d5546e08e25690a6f91b59cb31a5', [
+        { id: 'D5-1A', statements: ['S1'], requires: [], title: 'Narrow D5-1A R_SECTION 31-star roster for D5-S1 tu_tuc only, checking both marker star category and palace isTuan/isTriet so all 5,090 Tuan/Triet states hold UNRESOLVED; J2:602 bounded secondary-transcription acceptance (sourceAuthentication UNRESOLVED, expertVerified false); borrowedStarsMutateOccupancy false; D5-S1b/S2/S3 WITHHELD.' },
+    ], { spec: D5_DECISION_SPEC, statementIds: D5_STATEMENT_IDS }),
+    contract('MDC-SUPCTX-S4', 1, 'SUP-CTX-S4-DFR/1', 'SUPCTX-S4', 'docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_SUPCTX_S4.md', '5401451996ff1b10e7c524a1c94ad48410afccb889e38101730f8b8d3bbf98c4', [
+        { id: 'SUP-XIANGSHENG', statements: ['S1'], requires: [], title: 'Supporting 相生 at 寅 (branch 3) only for single-element J2 stars where SZ-A and SZ-B agree, cleanly re-homed from MDC-SUPCTX/1 into append-only MDC-SUPCTX-S4/1.' },
+        { id: 'PRE553-MENH', statements: ['S2'], requires: [], title: 'Bounded natal menh essay binding (J2:393-509) for 8 Menh supporting stars (plus dia_kiep/dia_khong non-overlapping clauses), never overriding FORBIDDEN_BRIGHTNESS_5, Xian-Gong, Shen-Ming, birth-region, quantity, VH-1..3, or Xian-Chong.' },
+    ], { spec: SUPCTX_S4_DECISION_SPEC, statementIds: SUPCTX_S4_STATEMENT_IDS }),
+    contract('MDC-CT13', 1, 'CT13-DFR/1', 'CT13', 'docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_CT13.md', '973caf827653b17bba34c11824952c36124abe16aa9b82b964f17cf73ab4a778', [
+        { id: 'OD-CT13-01', statements: ['S1'], requires: [], title: 'Extend P2-BR-DN (Ty/Ngo hours only) to huynh_de, tu_tuc, and tat_ach thai_duong clauses with tu_tuc night Ty exclusion, J2:604 notice integrity, Suu variant exclusion, and L-10/v2_f0012 fail-closed bounds.' },
+        { id: 'OD-CT13-02', statements: ['S2'], requires: [], title: 'Pure-J2:585 phu_the:thai_am disjunctive hao_ky ({dai_hao, tieu_hao} union L-10 unanimous hoa_ky) with zero positive claim from corrupt Fu-Tong-Tong token.' },
+        { id: 'OD-CT13-04', statements: ['S3'], requires: [], title: 'thien_di:liem_trinh J2:693 P2-SANFANG conservative exclusion superset with asymmetric unlisted-malefic abstention (UNRESOLVED on unlisted minor malefics, never false APPLIES) and non-certain-mortality framing.' },
+        { id: 'CO1-REPORT-BOTH', statements: ['S4'], requires: [], title: 'CO-1 REPORT_BOTH side-by-side non-netting disclosure for isolated r2 successor of P2:liem_trinh:quan_loc:1 preserving frozen batch-1 block and 0 drift on released :2 atomic pair.' },
+        { id: 'OPENING-BEARING', statements: ['S5'], requires: [], title: 'Isolated non-mutating successor channel for 5 P2M3:pha_quan:menh units (04a, 05, 07, 12, 14) resolving OPENING-BEARING while preserving H-P2-1, DSP-61/64, R-P1-2, and D-1/D-3/Sha fail-closed gates.' },
+    ], { spec: CT13_DECISION_SPEC, statementIds: CT13_STATEMENT_IDS }),
+    contract('MDC-LEVELC-MAJOR', 1, 'MAJ-LEVELC-DFR/1', 'MAJ-LEVELC', 'docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_LEVELC_MAJOR.md', '16b540af67da54c673f10c82a6e7e9ec86fda77fa87309478ee169356350616c', [
+        { id: 'OD-MAJ-DERIVED-01', statements: ['S1'], requires: [], title: 'Clean-room J1/Lop van dap-stripped, non-Menh-bound Major structural derived fallback reconciling OD-CT13-06 Option A to typed derived_rule with strict explicit_rule precedence and truthful UI badge copy.' },
+    ], { spec: MAJ_LEVELC_DECISION_SPEC, statementIds: MAJ_LEVELC_STATEMENT_IDS }),
+    contract('MDC-D4-ENTAIL', 1, 'D4-ENTAIL-DFR/1', 'D4-ENTAIL', 'docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_D4_ENTAIL.md', '248dd117c1cace6ec7ebc61a64c911d65a56d5b4f9c90bc043c0ef012418d22e', [
+        { id: 'D4-ENTAILMENT-V1', statements: ['S1'], requires: [], title: 'Structural-only D4-ENTAILMENT/v1 claim-reference bridge (eligibleForText false, publication WITHHELD, method NONE, scoring NONE, netting false, winner null), strictly separated from D4-TRACEABLE-SUMMARY/v1.' },
+    ], { spec: D4_ENTAIL_DECISION_SPEC, statementIds: D4_ENTAIL_STATEMENT_IDS }),
+    contract('MDC-D3-TUHOA', 1, 'D3-TUHOA-DFR/1', 'D3-TUHOA', 'docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_D3_TUHOA.md', 'de42c372b680dce07906b7889ddcc479d40cff85bc012eb2b01262e9585365dc', [
+        { id: 'OD-D3-TUHOA-AB', statements: ['S1'], requires: [], title: 'Natal-only Tu Hoa Option A+B (layer NATAL only, tuHoaMap.json unchanged, that_sat 0, disputed/Kham Thien slots UNRESOLVED, 4 J2:520-552 essays fenced non-evaluative general library), topology-only Phi Tinh, isolated Lai Nhan, DV-5 winner null, Dau Quan and NGUYET_HAN BLOCKED, datedEventProblems === 0.' },
+    ], { spec: D3_TUHOA_DECISION_SPEC, statementIds: D3_TUHOA_STATEMENT_IDS }),
+    contract('MDC-TINHHE-DERIVED', 1, 'TINHHE-DERIVED-DFR/1', 'TINHHE-DERIVED', 'docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_TINHHE_DERIVED.md', '037ca1d9bcc045cd9a2231173c36d2b781f9c18d78f53b35bd9dc145fb8ba5cf', [
+        { id: 'OD-TINHHE-DERIVED-01', statements: ['S1'], requires: [], title: 'Two-regime 60 Tinh He separation: Regime D-A explicit machine-verified non-falsified (systemId, lineSpan) allowlist plus Regime D-B clean-room derived with explicitTrungChauPrintVerified false, SB_ZZ quarantined, phu_mau/no_boc/huynh_de locked at 0/60, and SYS_09_thai_am_巳亥 geometry fix.' },
+    ], { spec: TINHHE_DERIVED_DECISION_SPEC, statementIds: TINHHE_DERIVED_STATEMENT_IDS }),
 ]);
 export const CONTRACT_IDS = Object.freeze(CONTRACTS.map((c) => c.id));
 export const contractById = (id) => CONTRACTS.find((c) => c.id === id) ?? null;
@@ -348,7 +433,8 @@ export const DK = Object.freeze({
     SUP_EX1: 'MDC-SUPCTX/1#SUP-EX1',
     SUP_ZONE: 'MDC-SUPCTX/1#SUP-ZONE',
     SUP_SOLO: 'MDC-SUPCTX/1#SUP-SOLO',
-    SUP_XIANGSHENG: 'MDC-SUPCTX/1#SUP-XIANGSHENG',
+    SUP_XIANGSHENG: 'MDC-SUPCTX-S4/1#SUP-XIANGSHENG',
+    PRE553_MENH: 'MDC-SUPCTX-S4/1#PRE553-MENH',
     SUP_BR: 'MDC-SUPBR/1#SUP-BR',
     SUP_GRP: 'MDC-SUPGRP/1#SUP-GRP',
     SUP_JI: 'MDC-SUPSET/1#SUP-JI',
@@ -368,6 +454,17 @@ export const DK = Object.freeze({
     OD_SPEC_AUX_VAR_01: 'MDC-SPEC-AUX-VAR/1#OD-SPEC-AUX-VAR-01',
     GATE_EDITION_VARIANT_04: 'MDC-SPEC-AUX-VAR/1#GATE-EDITION-VARIANT-04',
     OD_SUP_DERIVED_01: 'MDC-LEVELC/1#OD-SUP-DERIVED-01',
+    D2P_3: 'MDC-D2P3/1#D2P-3',
+    D5_1A: 'MDC-D5/1#D5-1A',
+    OD_CT13_01: 'MDC-CT13/1#OD-CT13-01',
+    OD_CT13_02: 'MDC-CT13/1#OD-CT13-02',
+    OD_CT13_04: 'MDC-CT13/1#OD-CT13-04',
+    CO1_REPORT_BOTH: 'MDC-CT13/1#CO1-REPORT-BOTH',
+    OPENING_BEARING: 'MDC-CT13/1#OPENING-BEARING',
+    OD_MAJ_DERIVED_01: 'MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01',
+    D4_ENTAILMENT_V1: 'MDC-D4-ENTAIL/1#D4-ENTAILMENT-V1',
+    OD_D3_TUHOA_AB: 'MDC-D3-TUHOA/1#OD-D3-TUHOA-AB',
+    OD_TINHHE_DERIVED_01: 'MDC-TINHHE-DERIVED/1#OD-TINHHE-DERIVED-01',
 });
 
 export const SUPPORTING_REACHABLE_DECISION_KEYS = Object.freeze([

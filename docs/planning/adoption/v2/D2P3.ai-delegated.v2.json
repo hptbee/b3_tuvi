@@ -1,0 +1,58 @@
+{
+  "id": "D2P3.ai-delegated",
+  "schema": "b3.ai-delegated-domain-decision/1",
+  "decisionKind": "AI_DELEGATED_DOMAIN_DECISION",
+  "status": "DELEGATED_DECISION_RECORDED",
+  "decisionRef": {
+    "spec": "docs/planning/adoption/contracts-2026-12-07/d2p3-tier1-decisions.v1.json",
+    "specSha256": "5b675094cae5c8c6ba849dfb4bdb2f736919716f93e063cf548abdbf48c06ddb",
+    "decisionId": "D2P3-DFR/1",
+    "reviewedContract": "docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_D2P3.md"
+  },
+  "statementsSelected": [
+    "S1"
+  ],
+  "scope": {
+    "decisionKeys": [
+      "MDC-D2P3/1#D2P-3"
+    ],
+    "leftUnresolved": [
+      "Siblings FD-V07B, FD-V12B, FD-V55B and impossible/blocked groups combo_05, combo_11, combo_26, combo_34, combo_38, combo_48, dingpin-07",
+      "All 12 capture_bound definitions (FD-C*) and every formulaComparison CONFLICT record (D2-R2)",
+      "D2P-5 unapproved zone conventions, D2P-6..D2P-8, D2P-11, Tier-2 pureGeometrySpecs7, and independent b3-release-policy/3 carbon-high-editorial approval for P3C-07/12/55 candidates"
+    ]
+  },
+  "delegation": {
+    "instructionId": "OWNER-DELEGATION-2026-12-07",
+    "date": "2026-12-07",
+    "channel": "chat with Antigravity session",
+    "ownerLogin": "hptbee",
+    "verbatim": "The Owner authorizes eligible technical, semantic, interpretive, editorial, and domain-contract decisions within this new campaign to be evaluated and selected by Gemini Carbon High (`gemini-4-carbon-high`), following the successful `OD-DEL-CARBON-ULTIMATE-01` precedent.\nWhen directly submitted by the Owner, this instruction provides bounded written delegation for this campaign.",
+    "signature": null
+  },
+  "analyses": {
+    "primary": {
+      "role": "PRIMARY_ANALYSIS",
+      "agentId": "abcc0a3b9225846c2",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-07/PHASE3-SCOPE005.primary-analysis.md",
+      "sha256": "18e23213b27fdb14c01eddaf09de4ea92770df5015e7ff76e774045f23cab874"
+    },
+    "adversarial": {
+      "role": "INDEPENDENT_ADVERSARIAL_REVIEW",
+      "agentId": "a3bac1aaf7dc342e9",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-07/PHASE3-SCOPE005.adversarial-review.md",
+      "sha256": "e408593f7d319960976273024080175960514906a3ee1a8c7c81889cb0563912"
+    }
+  },
+  "leadSelection": {
+    "by": "Argon Main Orchestrator (AI campaign coordinator, not a human reviewer), under Owner delegation OD-DEL-CARBON-PHASE3-01 on 2026-12-07",
+    "option": "S1 narrow D2P-3 Tier-1 tie-break allowlist strictly keyed by exact (definitionId, definitionDigestV1) for FD-V07A, FD-V12A, and FD-V55A only",
+    "rationale": "Primary analysis abcc0a3b9225846c2 and independent adversarial review a3bac1aaf7dc342e9 uphold narrow D2P-3 tie-break activation strictly for exact (definitionId, definitionDigestV1) pairs FD-V07A, FD-V12A, and FD-V55A under genuine combined AUTHORITY_V2 capability, keeping FD-V07B/V12B/V55B, formulaComparison CONFLICT, impossible/blocked combos, capture_bound definitions, and OD-SRC-TB-01 zero-new-text locks intact. Adopts 0 automatic V3 releases."
+  },
+  "profileApproval": null,
+  "reviewedCommit": "7d8859afee5de779244364ba4c0dc95573720eda",
+  "recordedAt": "2026-12-07T13:50:00.000Z",
+  "effectiveness": "ONLY_AFTER_OWNER_MERGE_TO_MAIN"
+}

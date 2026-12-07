@@ -1,0 +1,58 @@
+{
+  "id": "TINHHE-DERIVED.ai-delegated",
+  "schema": "b3.ai-delegated-domain-decision/1",
+  "decisionKind": "AI_DELEGATED_DOMAIN_DECISION",
+  "status": "DELEGATED_DECISION_RECORDED",
+  "decisionRef": {
+    "spec": "docs/planning/adoption/contracts-2026-12-07/tinhhe-derived-decisions.v1.json",
+    "specSha256": "545bfb947aca98118b9efd2be3f5d67564991e62e15dba914c682023fd811998",
+    "decisionId": "TINHHE-DERIVED-DFR/1",
+    "reviewedContract": "docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_TINHHE_DERIVED.md"
+  },
+  "statementsSelected": [
+    "S1"
+  ],
+  "scope": {
+    "decisionKeys": [
+      "MDC-TINHHE-DERIVED/1#OD-TINHHE-DERIVED-01"
+    ],
+    "leftUnresolved": [
+      "Human print-edition verification of Vuong Dinh Chi and Luc Ban Trieu Trung Chau editions (DR-T20 / TSV-02; explicitTrungChauPrintVerified remains false)",
+      "Quarantined SB_ZZ software data, 0/12 geometrically impossible axis verses (SYS_22, SYS_49, C:29, C:110, D:27, and explicit SYS_05/SYS_60 audits), and unvarianted secondary palaces phu_mau/no_boc/huynh_de (0/60)",
+      "Machine-verified Regime D-A (systemId, lineSpan) manifest authoring and independent b3-release-policy/3 carbon-high-editorial reviews for any Regime D-A or D-B unit"
+    ]
+  },
+  "delegation": {
+    "instructionId": "OWNER-DELEGATION-2026-12-07",
+    "date": "2026-12-07",
+    "channel": "chat with Antigravity session",
+    "ownerLogin": "hptbee",
+    "verbatim": "The Owner authorizes eligible technical, semantic, interpretive, editorial, and domain-contract decisions within this new campaign to be evaluated and selected by Gemini Carbon High (`gemini-4-carbon-high`), following the successful `OD-DEL-CARBON-ULTIMATE-01` precedent.\nWhen directly submitted by the Owner, this instruction provides bounded written delegation for this campaign.",
+    "signature": null
+  },
+  "analyses": {
+    "primary": {
+      "role": "PRIMARY_ANALYSIS",
+      "agentId": "abcc0a3b9225846c2",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-07/PHASE3-SCOPE005.primary-analysis.md",
+      "sha256": "18e23213b27fdb14c01eddaf09de4ea92770df5015e7ff76e774045f23cab874"
+    },
+    "adversarial": {
+      "role": "INDEPENDENT_ADVERSARIAL_REVIEW",
+      "agentId": "a3bac1aaf7dc342e9",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-07/PHASE3-SCOPE005.adversarial-review.md",
+      "sha256": "e408593f7d319960976273024080175960514906a3ee1a8c7c81889cb0563912"
+    }
+  },
+  "leadSelection": {
+    "by": "Argon Main Orchestrator (AI campaign coordinator, not a human reviewer), under Owner delegation OD-DEL-CARBON-PHASE3-01 on 2026-12-07",
+    "option": "S1 OD-TINHHE-DERIVED-01 strict two-regime separation (Regime D-A explicit non-falsified allowlist vs Regime D-B clean-room with explicitTrungChauPrintVerified false) plus SYS_09_thai_am_巳亥 fix",
+    "rationale": "Primary analysis abcc0a3b9225846c2 and independent adversarial review a3bac1aaf7dc342e9 enforce strict separation between machine-verified non-falsified Regime D-A axis verses (excluding all 0/12 geometric impossibilities) and clean-room Regime D-B relational derivations carrying explicitTrungChauPrintVerified false, require fixing starSystemsGeometry.js:1544 to SYS_09_thai_am_巳亥 with unit regression coverage, and preserve SB_ZZ quarantine and phu_mau/no_boc/huynh_de 0/60 locks. Adopts 0 automatic V3 releases."
+  },
+  "profileApproval": null,
+  "reviewedCommit": "7d8859afee5de779244364ba4c0dc95573720eda",
+  "recordedAt": "2026-12-07T13:50:00.000Z",
+  "effectiveness": "ONLY_AFTER_OWNER_MERGE_TO_MAIN"
+}

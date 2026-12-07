@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { D245_STATUS, D245_CONTRACTS, D245_SPEC, d245PinProblems, d245Authority, INTERPRETATION_HOLD, PUBLICATION } from '../src/knowledge/semantics/domainContracts/d245Contracts.js';
 import {
     DEFINITION_IDENTITY_FIELDS, definitionIdentity, sameDefinition, definitionDisputed, d2ReadingStatus, applyD2Policy, attachFormationToPalace, formationStarPeers,
+    D2P3_TIER1_ALLOWLIST, isD2P3Tier1Allowed,
 } from '../src/knowledge/semantics/domainContracts/d2FormationAuthority.js';
 import {
     UNKNOWN_STATES, makeClaim, reviewBinding, declaredContradictions, synthesize, synthesisTextPrerequisites,
@@ -650,4 +651,28 @@ test('D5-CX5 empty Tu Tuc, opposite palace holds a malefic: context only; no cou
     assert.equal(b.status, 'UNRESOLVED_D5');
     const json = JSON.stringify(b);
     assert.ok(!/ADVERSE|FAVOURABLE|polarity|fertil/i.test(json));
+});
+
+test('D5 dual marker guard: palace.isTuan and palace.isTriet flags hold UNRESOLVED even without marker star objects in stars[]', () => {
+    for (const flag of [{ isTuan: true }, { isTriet: true }, { isTuan: true, isTriet: true }]) {
+        const n = chart();
+        Object.assign(n.palaces.find((p) => p.functionId === 'tu_tuc'), flag);
+        const t = d5S1Trigger(n);
+        assert.equal(t.trigger, 'UNRESOLVED', JSON.stringify(flag));
+        assert.equal(t.reason, 'D5_MARKER_READING_OPEN');
+        assert.equal(t.readings.R_LITERAL, 'MARKER_ONLY_OPEN');
+        const b = d5BorrowingEvidence(n);
+        assert.equal(b.status, 'UNRESOLVED_D5');
+        assert.deepEqual(b.prospective.context, []);
+        assert.deepEqual(d5BorrowingEvidence(n, { capability: createSimulatedAdoption() }), b);
+    }
+});
+
+test('D2P-3 allowlist stays strictly closed for null, forged, simulated capabilities, spoofed identity-only objects, and non-source_bound usage', () => {
+    assert.deepEqual(Object.keys(D2P3_TIER1_ALLOWLIST).sort(), ['FD-V07A', 'FD-V12A', 'FD-V55A']);
+    for (const cap of [null, undefined, {}, { kind: 'b3-domain-contract-authority' }, createSimulatedAdoption()]) {
+        assert.equal(isD2P3Tier1Allowed({ definitionId: 'FD-V07A' }, cap), false);
+        assert.equal(isD2P3Tier1Allowed({ ...DEF, definitionId: 'FD-V07A', definitionDigest: D2P3_TIER1_ALLOWLIST['FD-V07A'] }, cap), false);
+        assert.equal(isD2P3Tier1Allowed({ definitionId: 'FD-V07A', readings: [{}] }, cap, { usage: 'capture_bound' }), false);
+    }
 });
