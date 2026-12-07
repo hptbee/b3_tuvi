@@ -20,25 +20,32 @@ import { convertB3 } from '../calendar/b3Calendar.js';
 import { normalizedChartCastOf } from '../routes/contextualRoutes.js';
 import { requiredPairPeerOf } from '../knowledge/v3Release/v3Content.js';
 import { DK, P2BR_DN_PALACES } from '../knowledge/semantics/domainContracts/contracts.js';
+import { evaluateSharedVcdD51A, R_SECTION_CANDIDATE_ROSTER } from '../knowledge/semantics/domainContracts/d5VoChinhDieu.js';
+import { getCachedPublishedDomainAuthority } from '../knowledge/semantics/domainContracts/publishedAuthority.js';
 import { interpretChart } from './pipeline.js';
 import { publicAnalysis } from './publicAnalysis.js';
-import { GROUP_LABELS_VI, SECTION_LABELS_VI, POLARITY_LABELS_VI, D4_GOVERNANCE_GUARD,
+import { GROUP_LABELS_VI, SECTION_LABELS_VI, POLARITY_LABELS_VI, PALACE_LABELS_VI, SUMMARY_SECTION_LABELS_VI, D4_GOVERNANCE_GUARD,
     TEMPORAL_BOUNDARY_DISCLOSURE_SCHEMA, FOUR_LAYER_ISOLATION_SCHEMA, VERIFIED_STRUCTURAL_DIAGNOSTICS_SCHEMA,
+    SIX_PLUS_ONE_AXES_SCHEMA, D4_ENTAILMENT_BRIDGE_SCHEMA, D4_TRACEABLE_SUMMARY_SCHEMA,
     countervailingGroup, buildEvidenceIndex, buildAttributionSummary,
     buildMenhThanCuc, buildPhucTaiQuanLinkage, buildTamPhuongTuChinhLinkage, buildTemporalReadiness, buildFourLayerLimitations,
     buildFormationLinkage, buildControlledFormationLinkage, buildEvidenceAttribution, buildUnresolvedAndCountervailing,
     buildD4ContractBoundary, buildTemporalBoundaryDisclosure, buildFourLayerIsolationSummary, attachVerifiedStructuralDiagnostics,
+    buildSixPlusOneAxesGeometry, buildD4EntailmentBridge, buildD4TraceableSummary,
     buildWave5ControlledSynthesis, defaultFormationEvaluator, getCachedFormationEvaluator } from './releasedSynthesisSections.js';
 
 export const RELEASED_SYNTHESIS_SCHEMA = 'b3.private-released-synthesis/1';
 /** The only Vietnamese this layer authors: a fixed gap marker, never a reading. */
 export const GAP_TEXT_VI = 'Chưa có luận giải được phát hành.';
 export {
-    GROUP_LABELS_VI, SECTION_LABELS_VI, POLARITY_LABELS_VI, D4_GOVERNANCE_GUARD,
+    GROUP_LABELS_VI, SECTION_LABELS_VI, POLARITY_LABELS_VI, PALACE_LABELS_VI, SUMMARY_SECTION_LABELS_VI, D4_GOVERNANCE_GUARD,
     TEMPORAL_BOUNDARY_DISCLOSURE_SCHEMA, FOUR_LAYER_ISOLATION_SCHEMA, VERIFIED_STRUCTURAL_DIAGNOSTICS_SCHEMA,
+    SIX_PLUS_ONE_AXES_SCHEMA, D4_ENTAILMENT_BRIDGE_SCHEMA, D4_TRACEABLE_SUMMARY_SCHEMA,
+    R_SECTION_CANDIDATE_ROSTER, evaluateSharedVcdD51A,
     buildControlledFormationLinkage, buildEvidenceAttribution, buildUnresolvedAndCountervailing,
     buildD4ContractBoundary, buildTemporalBoundaryDisclosure, buildFourLayerIsolationSummary,
-    attachVerifiedStructuralDiagnostics, buildWave5ControlledSynthesis,
+    attachVerifiedStructuralDiagnostics, buildSixPlusOneAxesGeometry, buildD4EntailmentBridge, buildD4TraceableSummary,
+    buildWave5ControlledSynthesis,
 };
 export const GROUPS = Object.freeze(['majorStarHosted', 'supporting', 'countervailing', 'conditional', 'unresolved', 'periodDependent']);
 /** MDC-P2SETS/1 S2 (P2-SISHA): 擎羊, 陀羅, 火星, 鈴星, presence in the palace itself. */
@@ -217,6 +224,7 @@ function refused(code) {
     return deepFreeze({
         schema: RELEASED_SYNTHESIS_SCHEMA, ok: false, code, audience: 'PRIVATE_INTERNAL', publication: PUBLICATION,
         palaces: [], wholeChart: null, wave5ControlledSynthesis: null,
+        vcdStructuralEvidence: null, d4Entailment: null, d4TraceableSummary: null,
         sections: null, evidenceUnits: [], temporalBoundary, fourLayerIsolation,
     });
 }
@@ -445,7 +453,7 @@ function inertV3Runtime(activeDecisions = []) {
     };
 }
 
-function evaluateChartSynthesisSync(chart, birth, { v3Runtime, supportingRuntime = null, formationEvaluator = null, releasedFormations = [], cast = null } = {}) {
+function evaluateChartSynthesisSync(chart, birth, { v3Runtime, supportingRuntime = null, formationEvaluator = null, releasedFormations = [], cast = null, authority = null } = {}) {
     const analysis = interpretChart(chart);
     if (!analysis.ok) return refused('STRUCTURE_UNAVAILABLE');
     const structure = publicAnalysis(analysis);
@@ -529,6 +537,27 @@ function evaluateChartSynthesisSync(chart, birth, { v3Runtime, supportingRuntime
         evidenceIndex: builtEvidenceIndex,
         active,
         releasedFormations,
+        authority,
+    });
+    const vcdStructuralEvidence = evaluateSharedVcdD51A(chart, authority);
+    const axes6Plus1 = buildSixPlusOneAxesGeometry(chart, byFn);
+    const d4Entailment = buildD4EntailmentBridge({
+        chart,
+        palaces,
+        evidenceIndex: builtEvidenceIndex,
+        unresolvedAndCountervailing: wave5ControlledSynthesis.unresolvedAndCountervailing,
+        axes6Plus1,
+        vcdStructuralEvidence,
+        authority,
+    });
+    const d4TraceableSummary = buildD4TraceableSummary({
+        palaces,
+        evidenceIndex: builtEvidenceIndex,
+        unresolvedAndCountervailing: wave5ControlledSynthesis.unresolvedAndCountervailing,
+        d4Entailment,
+        vcdStructuralEvidence,
+        axes6Plus1,
+        authority,
     });
     const wholeChart = {
         menh: { functionId: 'menh', branchName: menh?.branchName ?? null },
@@ -563,6 +592,10 @@ function evaluateChartSynthesisSync(chart, birth, { v3Runtime, supportingRuntime
         d4ContractBoundary: wave5ControlledSynthesis.d4ContractBoundary,
         controlledSynthesisPolicy: wave5ControlledSynthesis.controlledSynthesisPolicy,
         wave5ControlledSynthesis,
+        vcdStructuralEvidence,
+        axes6Plus1,
+        d4Entailment,
+        d4TraceableSummary,
         sectionLabelsVi: SECTION_LABELS_VI,
         gaps: palaces.filter((p) => !p.evidence.length).map((p) => ({ functionId: p.functionId, textVi: GAP_TEXT_VI })),
         unresolvedDisclosed: palaces.flatMap((p) => p.groups.unresolved.map((u) => ({ functionId: p.functionId, ...u }))),
@@ -571,15 +604,30 @@ function evaluateChartSynthesisSync(chart, birth, { v3Runtime, supportingRuntime
         limitations: buildFourLayerLimitations(palaces, formationLinkage, active),
         domain: {
             activeDecisions: active,
-            // MDC-D4/1#D4-A is the staged AUTHORITY_V2 key for D4-SYNTHESIS-METHOD/v1 (no record or scope exists, so INACTIVE today). Metadata only.
-            d4: { contract: 'D4-SYNTHESIS-METHOD/v1', decision: DK.D4_A, status: active !== null && active.includes(DK.D4_A) ? 'ACTIVE' : status('D4-SYNTHESIS-METHOD/', 'ACTIVE', 'NOT_ADOPTED') },
+            // MDC-D4/1#D4-A is the staged AUTHORITY_V2 key for D4-SYNTHESIS-METHOD/v1; MDC-D4-ENTAIL/1#D4-ENTAILMENT-V1 governs Bridges A/B/C.
+            d4: {
+                contract: 'D4-SYNTHESIS-METHOD/v1',
+                decision: DK.D4_A,
+                status: active !== null && active.includes(DK.D4_A) ? 'ACTIVE' : status('D4-SYNTHESIS-METHOD/', 'ACTIVE', 'NOT_ADOPTED'),
+                entailment: { contract: 'MDC-D4-ENTAIL/1', decision: DK.D4_ENTAILMENT_V1, status: keyStatus(DK.D4_ENTAILMENT_V1) },
+            },
             d2: {
                 contract: 'D2-FORMATION-AUTHORITY/v1',
                 struct: { decision: DK.D2_STRUCT, status: keyStatus(DK.D2_STRUCT) },
                 digest: { decision: DK.D2_DIGEST, status: keyStatus(DK.D2_DIGEST) },
                 unit: { decision: DK.D2_UNIT, status: keyStatus(DK.D2_UNIT) },
             },
-            d5: { contract: 'D5-VCD-BORROWING/v1', status: 'UNRESOLVED_D5' },
+            d5: {
+                contract: 'D5-VCD-BORROWING/v1',
+                status: 'UNRESOLVED_D5',
+                d51a: {
+                    contract: 'MDC-D5/1',
+                    decision: DK.D5_1A,
+                    scope: 'D5-S1_TU_TUC_ONLY',
+                    status: keyStatus(DK.D5_1A),
+                    authorityActive: vcdStructuralEvidence.authorityActive,
+                },
+            },
             d7: { contract: 'MDC-D7/1', decision: DK.D7_LN1, status: keyStatus(DK.D7_LN1) },
             supporting: {
                 supCtx: {
@@ -613,6 +661,7 @@ function evaluateChartSynthesisSync(chart, birth, { v3Runtime, supportingRuntime
     const body = {
         schema: RELEASED_SYNTHESIS_SCHEMA, ok: true, audience: 'PRIVATE_INTERNAL', publication: PUBLICATION,
         schoolId: chart.schoolId ?? null, palaces, wholeChart, wave5ControlledSynthesis,
+        vcdStructuralEvidence, d4Entailment, d4TraceableSummary,
         sections: wave5ControlledSynthesis.sections,
         evidenceUnits: wave5ControlledSynthesis.evidenceUnits,
         temporalBoundary: wave5ControlledSynthesis.temporalBoundary,
@@ -665,6 +714,9 @@ export function buildReleasedChartSynthesis(chartData, options = {}) {
     if (typeof v3Runtime?.interpretIdentified !== 'function' || typeof v3Runtime?.authorizedSelections !== 'function') {
         return refused('RUNTIME_UNAVAILABLE');
     }
+    const explicitAuthority = Object.hasOwn(options, 'authority')
+        ? options.authority
+        : (Object.hasOwn(options, 'capability') ? options.capability : null);
     try {
         return evaluateChartSynthesisSync(chart, birth, {
             v3Runtime,
@@ -672,6 +724,7 @@ export function buildReleasedChartSynthesis(chartData, options = {}) {
             formationEvaluator: options.formationEvaluator ?? getCachedFormationEvaluator(),
             releasedFormations: options.releasedFormations ?? [],
             cast,
+            authority: explicitAuthority,
         });
     } catch {
         return refused('SYNTHESIS_FAILED');
@@ -709,12 +762,16 @@ export function buildControlledM6SynthesisReadiness(chartOrInput, options = {}) 
             releasedFormations: options.releasedFormations ?? [],
         }));
     }
+    const explicitAuthority = Object.hasOwn(options, 'authority')
+        ? options.authority
+        : (Object.hasOwn(options, 'capability') ? options.capability : null);
     const evaluated = evaluateChartSynthesisSync(chart, birth, {
         v3Runtime,
         supportingRuntime: options.supportingRuntime ?? null,
         formationEvaluator: options.formationEvaluator ?? getCachedFormationEvaluator(),
         releasedFormations: options.releasedFormations ?? [],
         cast,
+        authority: explicitAuthority,
     });
     return evaluated.ok ? evaluated.wave5ControlledSynthesis : deepFreeze(buildWave5ControlledSynthesis({
         chart,
@@ -747,12 +804,17 @@ export async function buildReleasedSynthesis(input, options = {}) {
         const chart = cast?.chart;
         if (!chart?.ok || chart.palaces.length !== 12) return refused('NOT_EVALUABLE_CHART');
         const formationEvaluator = options.formationEvaluator ?? await defaultFormationEvaluator().catch(() => null);
+        const hasExplicitAuthority = Object.hasOwn(options, 'authority') || Object.hasOwn(options, 'capability');
+        const authority = hasExplicitAuthority
+            ? (Object.hasOwn(options, 'authority') ? options.authority : options.capability)
+            : (!requestedRuntime ? getCachedPublishedDomainAuthority() : null);
         return evaluateChartSynthesisSync(chart, birth, {
             v3Runtime,
             supportingRuntime,
             formationEvaluator,
             releasedFormations: options.releasedFormations ?? [],
             cast,
+            authority,
         });
     } catch {
         return refused('SYNTHESIS_FAILED');

@@ -79,8 +79,12 @@ const P3_PILOT_REL = 'knowledge/semantics/interpretationV3/p3FormationPilotReadi
 const P3_PILOT_ALLOWED = new Set(['d245Contracts', 'd2FormationAuthority']);
 const V3_EXEC_REL = 'knowledge/v3Release/v3Execution.js';
 const V3_EXEC_ALLOWED = new Set(['d2FormationAuthority']);
+const SYNTH_REL = 'interpretation/releasedSynthesis.js';
+const SYNTH_ALLOWED = new Set(['d5VoChinhDieu']);
+const SYNTH_SEC_REL = 'interpretation/releasedSynthesisSections.js';
+const SYNTH_SEC_ALLOWED = new Set(['d245Contracts', 'd4Synthesis']);
 
-test('static isolation: nothing outside the four modules imports them (except unrouted p3FormationPilotReadiness D-2 pins and v3Execution D-2 formation executor); they use no fs/env/clock/network', () => {
+test('static isolation: nothing outside the four modules imports them (except reviewed p3FormationPilotReadiness D-2 pins, v3Execution D-2 formation executor, and releasedSynthesis/Sections D-5/D-4 shared consumers); they use no fs/env/clock/network', () => {
     const files = jsFiles(srcRoot);
     assert.ok(files.length > 50);
     for (const f of files) {
@@ -102,6 +106,21 @@ test('static isolation: nothing outside the four modules imports them (except un
             assert.ok(!/p3FormationPilotReadiness(\.js)?['"]/.test(text), `${rel} imports ${P3_PILOT_REL}`);
             assert.deepEqual([...text.matchAll(/import\s*\{([^}]*)\}\s*from\s*['"]\.\.\/semantics\/domainContracts\/d2FormationAuthority\.js['"]/g)].map((m) => m[1].split(',').map((s) => s.trim()).sort()),
                 [['applyD2Policy', 'attachFormationToPalace', 'd2UnitEligibility', 'definitionDigestV1', 'formationStarPeers']]);
+        } else if (rel === SYNTH_REL) {
+            for (const n of OWN) {
+                if (!SYNTH_ALLOWED.has(n)) assert.ok(!new RegExp(`${n}(\\.js)?['"]`).test(text), `${rel} imports ${n}`);
+            }
+            assert.ok(!/p3FormationPilotReadiness(\.js)?['"]/.test(text), `${rel} imports ${P3_PILOT_REL}`);
+            assert.deepEqual([...text.matchAll(/import\s*\{([^}]*)\}\s*from\s*['"]\.\.\/knowledge\/semantics\/domainContracts\/d5VoChinhDieu\.js['"]/g)].map((m) => m[1].split(',').map((s) => s.trim()).sort()),
+                [['R_SECTION_CANDIDATE_ROSTER', 'evaluateSharedVcdD51A']]);
+        } else if (rel === SYNTH_SEC_REL) {
+            for (const n of OWN) {
+                if (!SYNTH_SEC_ALLOWED.has(n)) assert.ok(!new RegExp(`${n}(\\.js)?['"]`).test(text), `${rel} imports ${n}`);
+            }
+            assert.ok(!/p3FormationPilotReadiness(\.js)?['"]/.test(text), `${rel} imports ${P3_PILOT_REL}`);
+            assert.deepEqual([...text.matchAll(/import\s*\{([^}]*)\}\s*from\s*['"]\.\.\/knowledge\/semantics\/domainContracts\/d245Contracts\.js['"]/g)].map((m) => m[1].trim()), ['v2ActiveStagedKeys']);
+            assert.deepEqual([...text.matchAll(/import\s*\{([^}]*)\}\s*from\s*['"]\.\.\/knowledge\/semantics\/domainContracts\/d4Synthesis\.js['"]/g)].map((m) => m[1].split(',').map((s) => s.trim()).filter(Boolean).sort()),
+                [['ATTRIBUTION_FIELDS', 'DETERMINATE_STATES', 'UNKNOWN_STATES', 'declaredContradictions', 'makeClaim', 'reviewBinding', 'synthesisTextPrerequisites', 'synthesize as d4Synthesize']]);
         } else {
             for (const n of OWN) assert.ok(!new RegExp(`${n}(\\.js)?['"]`).test(text), `${rel} imports ${n}`);
             assert.ok(!/p3FormationPilotReadiness(\.js)?['"]/.test(text), `${rel} imports ${P3_PILOT_REL}`);

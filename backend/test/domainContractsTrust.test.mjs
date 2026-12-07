@@ -338,8 +338,12 @@ test('production reachability: exactly the reviewed edges reach the domain-contr
         [['applyD2Policy', 'attachFormationToPalace', 'd2UnitEligibility', 'definitionDigestV1', 'formationStarPeers']], EXEC);
     assert.deepEqual([...readFileSync(join(root, EXEC), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/authority\.js['"]/g)].map((m) => m[1].split(',').map((s) => s.trim()).sort()),
         [['COMBINED_AUTHORITY_MODE', 'activeDecisions', 'inspectAuthority']], EXEC);
-    for (const [f, only] of [[INPUTS, '../semantics/domainContracts/contracts.js'], [P2ENC, '../domainContracts/contracts.js'], [PSUCC, '../domainContracts/contracts.js'], [QSUCC, '../domainContracts/contracts.js'], [SYNTH, '../knowledge/semantics/domainContracts/contracts.js'], [SYNTH_SEC, '../knowledge/semantics/domainContracts/contracts.js'], [TEMPORAL, '../domainContracts/d7Temporal.js'], [TEMPORAL_PREVIEW, '../../domainContracts/publishedAuthority.js'], [TEMPORAL_OVERLAY_PREVIEW, '../../domainContracts/publishedAuthority.js'], [AUTH_SCHEMA, '../domainContracts/contracts.js']])
+    for (const [f, only] of [[INPUTS, '../semantics/domainContracts/contracts.js'], [P2ENC, '../domainContracts/contracts.js'], [PSUCC, '../domainContracts/contracts.js'], [QSUCC, '../domainContracts/contracts.js'], [TEMPORAL, '../domainContracts/d7Temporal.js'], [TEMPORAL_PREVIEW, '../../domainContracts/publishedAuthority.js'], [TEMPORAL_OVERLAY_PREVIEW, '../../domainContracts/publishedAuthority.js'], [AUTH_SCHEMA, '../domainContracts/contracts.js']])
         assert.deepEqual([...readFileSync(join(root, f), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]), [only], f);
+    assert.deepEqual([...readFileSync(join(root, SYNTH), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]),
+        ['../knowledge/semantics/domainContracts/contracts.js', '../knowledge/semantics/domainContracts/d5VoChinhDieu.js', '../knowledge/semantics/domainContracts/publishedAuthority.js'], SYNTH);
+    assert.deepEqual([...readFileSync(join(root, SYNTH_SEC), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]),
+        ['../knowledge/semantics/domainContracts/contracts.js', '../knowledge/semantics/domainContracts/d245Contracts.js', '../knowledge/semantics/domainContracts/d4Synthesis.js'], SYNTH_SEC);
     assert.deepEqual([...readFileSync(join(root, P3PILOT), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]),
         ['../domainContracts/contracts.js', '../domainContracts/d245Contracts.js', '../domainContracts/d2FormationAuthority.js'], P3PILOT);
     assert.deepEqual([...readFileSync(join(root, AUTH_EXEC), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]),
@@ -354,8 +358,16 @@ test('production reachability: exactly the reviewed edges reach the domain-contr
         ['P2_REACHABLE_DECISION_KEYS'], QSUCC);
     assert.deepEqual([...readFileSync(join(root, SYNTH), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/contracts\.js['"]/g)].map((m) => m[1].trim()),
         ['DK, P2BR_DN_PALACES'], SYNTH);
+    assert.deepEqual([...readFileSync(join(root, SYNTH), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/d5VoChinhDieu\.js['"]/g)].map((m) => m[1].split(',').map((s) => s.trim()).sort()),
+        [['R_SECTION_CANDIDATE_ROSTER', 'evaluateSharedVcdD51A']], SYNTH);
+    assert.deepEqual([...readFileSync(join(root, SYNTH), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/publishedAuthority\.js['"]/g)].map((m) => m[1].trim()),
+        ['getCachedPublishedDomainAuthority'], SYNTH);
     assert.deepEqual([...readFileSync(join(root, SYNTH_SEC), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/contracts\.js['"]/g)].map((m) => m[1].trim()),
         ['DK'], SYNTH_SEC);
+    assert.deepEqual([...readFileSync(join(root, SYNTH_SEC), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/d245Contracts\.js['"]/g)].map((m) => m[1].trim()),
+        ['v2ActiveStagedKeys'], SYNTH_SEC);
+    assert.deepEqual([...readFileSync(join(root, SYNTH_SEC), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/d4Synthesis\.js['"]/g)].map((m) => m[1].split(',').map((s) => s.trim()).filter(Boolean).sort()),
+        [['ATTRIBUTION_FIELDS', 'DETERMINATE_STATES', 'UNKNOWN_STATES', 'declaredContradictions', 'makeClaim', 'reviewBinding', 'synthesisTextPrerequisites', 'synthesize as d4Synthesize']], SYNTH_SEC);
     assert.deepEqual([...readFileSync(join(root, TEMPORAL), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/d7Temporal\.js['"]/g)].map((m) => m[1].trim()),
         ['d7ConventionAdoption'], TEMPORAL);
     for (const f of [TEMPORAL_PREVIEW, TEMPORAL_OVERLAY_PREVIEW]) {
