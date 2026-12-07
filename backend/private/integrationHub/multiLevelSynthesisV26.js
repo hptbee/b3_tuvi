@@ -7,6 +7,7 @@
 // zero forbidden evaluative keys; zero natal occupancy mutation.
 
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { types } from 'node:util';
 
 // ---- Read-only Engine, Calendar & Release Runtime Imports ----
@@ -17,7 +18,7 @@ import { castLocalChart } from '../../src/knowledge/semantics/interpretationV3/n
 import { defaultStarRelease } from '../../src/knowledge/stars/starReleaseV2.js';
 import { defaultSupportingStarRelease } from '../../src/knowledge/stars/supportingStarRelease.js';
 import { defaultV3Release } from '../../src/knowledge/v3Release/v3Runtime.js';
-import { SUPPORTING_LEVELC_UNIT_IDS } from '../../src/knowledge/v3Release/v3Content.js';
+import { SUPPORTING_LEVELC_UNIT_IDS, unitIdOf } from '../../src/knowledge/v3Release/v3Content.js';
 import {
     activeDecisions,
     decisionLanes,
@@ -58,6 +59,13 @@ import {
 } from './controlledSynthesisWave25.js';
 
 // ---- All 10 Merged Phase 2 Additive Engines (PRs #1057-#1060) ----
+import { evaluateTrungChauFormationState } from '../trungChau60/index.js';
+import {
+    DISPUTED_TU_HOA_STEMS,
+    PHI_TINH_MODES,
+    buildPhiHoaGraph,
+    identifyLaiNhanCung,
+} from '../phiTinh/index.js';
 import {
     SIXTY_SYSTEMS_SEMANTICS_SCHEMA,
     evaluateAll12PalacesSixtySemantics,
@@ -166,6 +174,39 @@ export const D4_UNKNOWN_PREMISE_TRIGGERS = Object.freeze([
 const D4_UNKNOWN_PREMISE_SET = Object.freeze(new Set(D4_UNKNOWN_PREMISE_TRIGGERS));
 const D4_DETERMINATE_SET = Object.freeze(new Set(DETERMINATE_STATES));
 const LEVELC_UNIT_SET = Object.freeze(new Set(SUPPORTING_LEVELC_UNIT_IDS));
+
+const V3_RELEASE_ARTIFACT_URL = new URL('../../src/knowledge/v3Release/v3-release.v1.json', import.meta.url);
+
+// Precompute canonical cell-level explicit vs Level-C derived classification once (read-only)
+// so includeV3SelectionEvaluation: false never misclassifies Level-C-only cells as explicit_rule.
+const { LEVELC_DERIVED_ONLY_CELL_SET, EXPLICIT_CONTEXTUAL_CELL_SET } = (() => {
+    const derivedCells = new Set();
+    const explicitCells = new Set();
+    try {
+        const raw = JSON.parse(readFileSync(V3_RELEASE_ARTIFACT_URL, 'utf8'));
+        for (const c of raw.candidates ?? []) {
+            if (c?.publication !== 'released' || !c.publicContent?.starId || !c.publicContent?.palace) continue;
+            const cellKey = `${c.publicContent.starId}|${c.publicContent.palace}`;
+            let uid = null;
+            try { uid = unitIdOf(c.candidateId); } catch { uid = null; }
+            if (uid && LEVELC_UNIT_SET.has(uid)) {
+                derivedCells.add(cellKey);
+            } else {
+                explicitCells.add(cellKey);
+            }
+        }
+    } catch {
+        for (const uid of SUPPORTING_LEVELC_UNIT_IDS) {
+            const parts = uid.split(':');
+            if (parts.length >= 3) derivedCells.add(`${parts[1]}|${parts[2]}`);
+        }
+    }
+    const derivedOnly = new Set([...derivedCells].filter((k) => !explicitCells.has(k)));
+    return {
+        LEVELC_DERIVED_ONLY_CELL_SET: Object.freeze(derivedOnly),
+        EXPLICIT_CONTEXTUAL_CELL_SET: Object.freeze(explicitCells),
+    };
+})();
 
 const MAJOR_STAR_SET = Object.freeze(new Set([
     'tu_vi', 'thien_co', 'thai_duong', 'vu_khuc', 'thien_dong', 'liem_trinh', 'thien_phu',
@@ -345,6 +386,10 @@ function scanAndCloneSafeInput(input, limits = SCAN_LIMITS, options = {}) {
         if (depth > limits.maxDepth) {
             return { ok: false, reasonCode: 'INPUT_DEPTH_EXCEEDED' };
         }
+        state.nodes += 1;
+        if (state.nodes > limits.maxNodes) {
+            return { ok: false, reasonCode: 'INPUT_NODE_LIMIT_EXCEEDED' };
+        }
         if (val === null || val === undefined) {
             return { ok: true, value: val };
         }
@@ -369,10 +414,6 @@ function scanAndCloneSafeInput(input, limits = SCAN_LIMITS, options = {}) {
         }
         if (seen.has(val)) {
             return { ok: false, reasonCode: 'CYCLIC_INPUT_FORBIDDEN' };
-        }
-        state.nodes += 1;
-        if (state.nodes > limits.maxNodes) {
-            return { ok: false, reasonCode: 'INPUT_NODE_LIMIT_EXCEEDED' };
         }
         seen.add(val);
 
@@ -440,6 +481,53 @@ function scanAndCloneSafeInput(input, limits = SCAN_LIMITS, options = {}) {
     }
 
     return walk(input, 0, true);
+}
+
+function validateOpaqueHandleDescriptors(handle, { rejectSpoofKeys = false, label = 'HANDLE' } = {}) {
+    if (handle === undefined || handle === null) {
+        return { ok: true };
+    }
+    if (typeof handle !== 'object' || Array.isArray(handle) || types.isProxy(handle)) {
+        return { ok: false, reasonCode: `INVALID_${label}` };
+    }
+    let proto;
+    try {
+        proto = Object.getPrototypeOf(handle);
+    } catch {
+        return { ok: false, reasonCode: `INVALID_${label}` };
+    }
+    if (proto !== Object.prototype && proto !== null) {
+        return { ok: false, reasonCode: `INVALID_${label}` };
+    }
+    if (Object.getOwnPropertySymbols(handle).length > 0) {
+        return { ok: false, reasonCode: `INVALID_${label}` };
+    }
+    const ownKeys = Object.getOwnPropertyNames(handle);
+    if (ownKeys.length > 64) {
+        return { ok: false, reasonCode: `INVALID_${label}` };
+    }
+    for (let i = 0; i < ownKeys.length; i += 1) {
+        const k = ownKeys[i];
+        if (FORBIDDEN_PROTO_KEYS.has(k)) {
+            return { ok: false, reasonCode: `INVALID_${label}` };
+        }
+        const desc = Object.getOwnPropertyDescriptor(handle, k);
+        if (!desc || !Object.hasOwn(desc, 'value') || desc.get !== undefined || desc.set !== undefined || !desc.enumerable) {
+            return { ok: false, reasonCode: `INVALID_${label}` };
+        }
+        if (rejectSpoofKeys && DENIED_SPOOF_KEYS.has(k)) {
+            return { ok: false, reasonCode: 'SPOOF_KEY_REJECTED', spoofKey: k };
+        }
+    }
+    return { ok: true };
+}
+
+function validateV3RuntimeHandle(rawRuntime) {
+    return validateOpaqueHandleDescriptors(rawRuntime, { rejectSpoofKeys: true, label: 'V3_RUNTIME' });
+}
+
+function validateAuthorityHandle(rawAuthority) {
+    return validateOpaqueHandleDescriptors(rawAuthority, { rejectSpoofKeys: false, label: 'AUTHORITY_HANDLE' });
 }
 
 function inspectGenuineAuthority(rawAuthority) {
@@ -513,8 +601,12 @@ function isBirthInputCandidate(obj) {
         && Number.isInteger(obj.year)
         && Number.isInteger(obj.month)
         && Number.isInteger(obj.day)
-        && (obj.gender === 1 || obj.gender === -1)
+        && (obj.gender === 1 || obj.gender === -1 || obj.gender === 0)
     );
+}
+
+function normalizeGenderValue(gender) {
+    return gender === 0 ? -1 : gender;
 }
 
 function isNormalizedChartCandidate(obj) {
@@ -544,6 +636,12 @@ function resolveSafeChartAndBirth(rawChartOrBirth, extraOptions = {}) {
             if (!p || typeof p.functionId !== 'string' || !Number.isInteger(p.branchId) || p.branchId < 1 || p.branchId > 12 || !Array.isArray(p.stars)) {
                 return { ok: false, reasonCode: 'MALFORMED_NORMALIZED_CHART' };
             }
+            for (let j = 0; j < p.stars.length; j += 1) {
+                const st = p.stars[j];
+                if (!st || typeof st !== 'object' || Array.isArray(st) || typeof st.starId !== 'string' || !st.starId) {
+                    return { ok: false, reasonCode: 'MALFORMED_NORMALIZED_CHART' };
+                }
+            }
             palacesByFn.set(p.functionId, p);
         }
         for (let i = 0; i < PALACE_FUNCTION_ORDER.length; i += 1) {
@@ -557,9 +655,11 @@ function resolveSafeChartAndBirth(rawChartOrBirth, extraOptions = {}) {
                 month: safeObj.input.month,
                 day: safeObj.input.day,
                 hour: Number.isInteger(safeObj.input.hour) ? safeObj.input.hour : null,
-                gender: safeObj.input.gender,
+                gender: normalizeGenderValue(safeObj.input.gender),
             }
-            : (isBirthInputCandidate(extraOptions.birthInput) ? extraOptions.birthInput : null);
+            : (isBirthInputCandidate(extraOptions.birthInput)
+                ? { ...extraOptions.birthInput, gender: normalizeGenderValue(extraOptions.birthInput.gender) }
+                : null);
         const calendarCertainty = extraOptions.calendarCertainty
             ?? safeObj.calendar?.certainty
             ?? (birthInput ? (isB3LunarYearUncertain(birthInput) ? 'BOUNDARY_UNCERTAIN' : 'COMPUTED') : 'COMPUTED');
@@ -572,7 +672,7 @@ function resolveSafeChartAndBirth(rawChartOrBirth, extraOptions = {}) {
             cucNumber: Number.isInteger(safeObj.cuc?.number) ? safeObj.cuc.number : null,
             chartRevision: sha256Canonical({
                 cucNumber: safeObj.cuc?.number ?? null,
-                lunarYear: safeObj.lunar?.year ?? null,
+                lunarYear: safeObj.lunar?.lunarYear ?? safeObj.lunar?.year ?? null,
                 palaces: safeObj.palaces.map((p) => ({
                     functionId: p.functionId,
                     branchId: p.branchId,
@@ -584,6 +684,7 @@ function resolveSafeChartAndBirth(rawChartOrBirth, extraOptions = {}) {
     }
 
     if (isBirthInputCandidate(safeObj)) {
+        const normalizedGender = normalizeGenderValue(safeObj.gender);
         const hourKnown = extraOptions.hourKnown !== false && Number.isInteger(safeObj.hour) && safeObj.hour >= 0 && safeObj.hour <= 23;
         if (safeObj.year < 1960 || safeObj.year > 2199) {
             return {
@@ -621,7 +722,7 @@ function resolveSafeChartAndBirth(rawChartOrBirth, extraOptions = {}) {
             month: safeObj.month,
             day: safeObj.day,
             hour: safeObj.hour,
-            gender: safeObj.gender,
+            gender: normalizedGender,
         });
         const chart = cast.normalizedChart;
         return {
@@ -633,13 +734,13 @@ function resolveSafeChartAndBirth(rawChartOrBirth, extraOptions = {}) {
                 month: safeObj.month,
                 day: safeObj.day,
                 hour: safeObj.hour,
-                gender: safeObj.gender,
+                gender: normalizedGender,
             },
             calendarCertainty: uncertain ? 'BOUNDARY_UNCERTAIN' : 'COMPUTED',
             cucNumber: Number.isInteger(chart.cuc?.number) ? chart.cuc.number : null,
             chartRevision: sha256Canonical({
                 cucNumber: chart.cuc?.number ?? null,
-                lunarYear: chart.lunar?.year ?? null,
+                lunarYear: chart.lunar?.lunarYear ?? chart.lunar?.year ?? null,
                 palaces: chart.palaces.map((p) => ({
                     functionId: p.functionId,
                     branchId: p.branchId,
@@ -734,6 +835,10 @@ export function propagateSynthesisConflictsAndAbstentions(rawClaims, rawContext 
         }
         safeCtx = ctxScan.value;
         rawAuthority = safeCtx.authority ?? null;
+        const authHandleCheck = validateAuthorityHandle(rawAuthority);
+        if (!authHandleCheck.ok) {
+            return buildFailClosedNarrowing(authHandleCheck.reasonCode);
+        }
         authInfo = inspectGenuineAuthority(rawAuthority);
     }
 
@@ -879,8 +984,85 @@ export function propagateSynthesisConflictsAndAbstentions(rawClaims, rawContext 
             });
         }
 
-        if (c.d4Claim && typeof c.d4Claim === 'object') {
-            d4ClaimsInput.push(c.d4Claim);
+        if (c.d4Claim !== undefined && c.d4Claim !== null) {
+            if (typeof c.d4Claim !== 'object' || Array.isArray(c.d4Claim) || !Array.isArray(c.d4Claim.evidenceRefs)) {
+                return buildFailClosedNarrowing('INVALID_D4_CLAIM');
+            }
+            for (let k = 0; k < c.d4Claim.evidenceRefs.length; k += 1) {
+                const evRef = c.d4Claim.evidenceRefs[k];
+                if (!evRef || typeof evRef !== 'object' || Array.isArray(evRef)) {
+                    return buildFailClosedNarrowing('INVALID_D4_CLAIM');
+                }
+            }
+            if (isNarrowed && c.d4Claim.state !== 'UNKNOWN' && c.d4Claim.state !== 'REFUSED') {
+                // F3: Rebuild narrowed d4Claim via makeClaim so d4SynthesisAudit.claims[].state and unknownsCount reflect narrowing
+                const rawTrigger = uniqueTriggers[0] ?? 'UNRESOLVED';
+                const d4Status = UNKNOWN_STATES.includes(rawTrigger)
+                    ? rawTrigger
+                    : (rawTrigger === 'HOUR_UNKNOWN' ? 'PEER_UNKNOWN' : 'NOT_EVALUABLE');
+                const baseAttr = Array.isArray(c.d4Claim.attribution) && c.d4Claim.attribution[0]
+                    ? c.d4Claim.attribution[0]
+                    : null;
+                const safeAttr = {
+                    sourceId: baseAttr?.sourceId ?? 'B3_D4_R3_NARROWING',
+                    editionId: baseAttr?.editionId ?? (c.schoolScope ?? 'B3_CONTROLLED_SYNTHESIS_V26'),
+                    locator: baseAttr?.locator ?? c.claimId,
+                    passageDigest: baseAttr?.passageDigest ?? sha256Canonical({ claimId: c.claimId, triggers: uniqueTriggers }),
+                    chartRevision: baseAttr?.chartRevision ?? 'NARROWED_CONTEXT',
+                    sourceRevision: baseAttr?.sourceRevision ?? WAVE24_EVIDENCE_1001_PIN.packageSha256,
+                    ...(baseAttr?.unitId ? { unitId: baseAttr.unitId } : { definitionId: baseAttr?.definitionId ?? `b3.d4r3.${c.claimId}` }),
+                    conventions: Array.isArray(baseAttr?.conventions) ? [...baseAttr.conventions] : [],
+                    disputes: Array.isArray(baseAttr?.disputes) ? [...baseAttr.disputes] : [],
+                };
+                const narrowedEvidence = [
+                    ...c.d4Claim.evidenceRefs.map((er, idx) => ({
+                        id: er.id ?? `ev:${c.claimId}:${idx}`,
+                        kind: er.kind ?? 'CALCULATED_FACT',
+                        status: er.status ?? 'COMPUTED',
+                        attribution: Array.isArray(c.d4Claim.attribution) && c.d4Claim.attribution[idx]
+                            ? {
+                                ...safeAttr,
+                                ...c.d4Claim.attribution[idx],
+                                ...(c.d4Claim.attribution[idx].unitId ? { unitId: c.d4Claim.attribution[idx].unitId, definitionId: undefined } : { definitionId: c.d4Claim.attribution[idx].definitionId ?? safeAttr.definitionId, unitId: undefined }),
+                            }
+                            : safeAttr,
+                    })),
+                    {
+                        id: `ev:${c.claimId}:d4r3_narrow`,
+                        kind: 'CALCULATED_FACT',
+                        status: d4Status,
+                        attribution: safeAttr,
+                    },
+                ];
+                d4ClaimsInput.push(makeClaim({ claimId: c.claimId, evidence: narrowedEvidence }));
+            } else {
+                d4ClaimsInput.push(c.d4Claim);
+            }
+        } else if (isNarrowed) {
+            // F3: Also synthesize a formal D4-R3 narrowed claim when caller passes premise-only claim without pre-built d4Claim
+            const rawTrigger = uniqueTriggers[0] ?? 'UNRESOLVED';
+            const d4Status = UNKNOWN_STATES.includes(rawTrigger)
+                ? rawTrigger
+                : (rawTrigger === 'HOUR_UNKNOWN' ? 'PEER_UNKNOWN' : 'NOT_EVALUABLE');
+            d4ClaimsInput.push(makeClaim({
+                claimId: c.claimId,
+                evidence: [{
+                    id: `ev:${c.claimId}:d4r3_narrow`,
+                    kind: 'CALCULATED_FACT',
+                    status: d4Status,
+                    attribution: {
+                        sourceId: 'B3_D4_R3_NARROWING',
+                        editionId: c.schoolScope ?? 'B3_CONTROLLED_SYNTHESIS_V26',
+                        locator: c.claimId,
+                        passageDigest: sha256Canonical({ claimId: c.claimId, triggers: uniqueTriggers }),
+                        chartRevision: 'NARROWED_CONTEXT',
+                        sourceRevision: WAVE24_EVIDENCE_1001_PIN.packageSha256,
+                        definitionId: `b3.d4r3.${c.claimId}`,
+                        conventions: uniqueTriggers,
+                        disputes: [],
+                    },
+                }],
+            }));
         }
     }
 
@@ -1080,6 +1262,14 @@ export function evaluateSixPairedAxesV26(rawChartOrBirth, rawOptions = undefined
         safeOpts = optScan.value;
         rawAuthority = safeOpts.authority ?? null;
         v3RuntimeOpt = safeOpts.v3Runtime;
+        const authHandleCheck = validateAuthorityHandle(rawAuthority);
+        if (!authHandleCheck.ok) {
+            return buildFailClosedAxes(authHandleCheck.reasonCode);
+        }
+        const v3HandleCheck = validateV3RuntimeHandle(v3RuntimeOpt);
+        if (!v3HandleCheck.ok) {
+            return buildFailClosedAxes(v3HandleCheck.reasonCode, { spoofKey: v3HandleCheck.spoofKey ?? null });
+        }
     }
 
     const authInfo = inspectGenuineAuthority(rawAuthority);
@@ -1146,7 +1336,7 @@ export function evaluateSixPairedAxesV26(rawChartOrBirth, rawOptions = undefined
                 const gp = byBranch.get(b);
                 return gp ? { functionId: gp.functionId, branchId: gp.branchId, starSet: new Set(gp.stars.map((s) => s.starId)) } : null;
             }).filter(Boolean);
-            const nhiHopBranch = ((13 - p.branchId) % 12) || 12;
+            const nhiHopBranch = rel.nhiHop;
             const nhiP = byBranch.get(nhiHopBranch);
             return {
                 tptcFunctionIds: tptcFns,
@@ -1165,6 +1355,56 @@ export function evaluateSixPairedAxesV26(rawChartOrBirth, rawOptions = undefined
             };
         },
     };
+
+    // F6: Populate real Layer 2 (Trung Chau Than/palace states) and Layer 3 (Lai Nhan + Phi Hoa + disputed stems)
+    // so R-AX01-02 and R-AX02-02 emit complete Wave 25 structural additions instead of nulls.
+    const palaceStatesL2 = {};
+    for (let i = 0; i < PALACE_FUNCTION_ORDER.length; i += 1) {
+        const fnId = PALACE_FUNCTION_ORDER[i];
+        const lucState = evaluateTrungChauFormationState(chart, fnId, { variant: 'LUC_BAN_TRIEU' });
+        const vuongState = evaluateTrungChauFormationState(chart, fnId, { variant: 'VUONG_DINH_CHI' });
+        palaceStatesL2[fnId] = {
+            functionId: fnId,
+            systemId: lucState.systemId ?? vuongState.systemId ?? null,
+            lucBanTrieuState: lucState.state ?? null,
+            vuongDinhChiState: vuongState.state ?? null,
+        };
+    }
+    const canIndex = chart?.lunar?.canIndex;
+    const laiNhanEval = Number.isInteger(canIndex) ? identifyLaiNhanCung(canIndex, chart) : { ok: false };
+    const phiHoaEval = buildPhiHoaGraph(chart, {
+        mode: PHI_TINH_MODES.BAC_PHAI_KHAM_THIEN_18_STAR_SUBSET,
+        tuHoaProfileId: 'RUNTIME_ENGINE',
+        activateTemporal: false,
+    });
+    const birthYearStemName = laiNhanEval?.birthYearStemName ?? chart?.lunar?.canName ?? chart?.lunar?.can ?? null;
+    const layer3Partial = {
+        laiNhanCung: laiNhanEval?.ok
+            ? {
+                ok: true,
+                laiNhanFunctionId: laiNhanEval.laiNhanFunctionId ?? null,
+                laiNhanClassification: laiNhanEval.laiNhanClassification ?? null,
+            }
+            : { ok: false },
+        cucBoundary: laiNhanEval?.ok ? { cucPolarity: laiNhanEval.cucPolarity ?? null } : null,
+        phiHoaGraph: {
+            ok: Boolean(phiHoaEval?.ok),
+            edges: Array.isArray(phiHoaEval?.edges)
+                ? phiHoaEval.edges.map((e) => ({
+                    sourceFunction: e.sourceFunction ?? null,
+                    targetFunction: e.targetFunction ?? null,
+                    hoaType: typeof e.hoaSlot === 'string'
+                        ? e.hoaSlot.toUpperCase()
+                        : (typeof e.hoaType === 'string' && !e.hoaType.startsWith('HOA_') ? `HOA_${e.hoaType}` : (e.hoaType ?? null)),
+                }))
+                : [],
+        },
+        birthYearStem: {
+            stemName: birthYearStemName,
+            isDisputedStem: typeof birthYearStemName === 'string' && DISPUTED_TU_HOA_STEMS.includes(birthYearStemName),
+        },
+    };
+
     const evalCtxForPartial = {
         chart,
         chartIdx: {
@@ -1173,8 +1413,8 @@ export function evaluateSixPairedAxesV26(rawChartOrBirth, rawOptions = undefined
             than: thanPalace ? chartIdxMini.byFunction.get(thanPalace.functionId) : null,
         },
         effectiveBirthInput: birthInput,
-        layer2: null,
-        layer3: null,
+        layer2: { palaceStates: palaceStatesL2 },
+        layer3: layer3Partial,
     };
 
     const rules = Array.isArray(baseAxes.rules) ? baseAxes.rules : [];
@@ -1457,12 +1697,19 @@ function evaluateLevel1IndividualStars(chart, birthInput, v3Runtime, calendarCer
                 ? defaultStarRelease.entry(s.starId)
                 : defaultSupportingStarRelease.entry(s.starId);
             const hasGeneralReleased = generalEntry?.publication?.state === 'released';
-            const hasAuthorizedV3Cell = authSelSet.has(`${s.starId}|${p.functionId}`);
+            const cellKey = `${s.starId}|${p.functionId}`;
+            const hasAuthorizedV3Cell = authSelSet.has(cellKey);
 
             let servedUnits = [];
             let undeterminedUnits = [];
             let v3Availability = hasAuthorizedV3Cell ? 'AUTHORIZED_NOT_EXECUTED' : 'NO_AUTHORIZED_RECORD';
-            let ruleBasis = isMajor ? 'classical_rule' : (hasAuthorizedV3Cell ? 'explicit_rule' : 'general_only_no_contextual_v3');
+            let ruleBasis = isMajor
+                ? 'classical_rule'
+                : (hasAuthorizedV3Cell
+                    ? (LEVELC_DERIVED_ONLY_CELL_SET.has(cellKey) && !EXPLICIT_CONTEXTUAL_CELL_SET.has(cellKey)
+                        ? 'derived_rule'
+                        : 'explicit_rule')
+                    : 'general_only_no_contextual_v3');
 
             if (includeV3SelectionEvaluation && hasAuthorizedV3Cell && birthInput && calendarCertainty === 'COMPUTED' && typeof v3Runtime?.interpretIdentified === 'function') {
                 const res = v3Runtime.interpretIdentified(birthInput, { starId: s.starId, palaceId: p.functionId });
@@ -1905,6 +2152,14 @@ export function evaluateTenLevelControlledSynthesis(rawChartOrBirth, rawOptions 
         safeOpts = optScan.value;
         rawAuthority = safeOpts.authority ?? null;
         v3RuntimeOpt = safeOpts.v3Runtime;
+        const authHandleCheck = validateAuthorityHandle(rawAuthority);
+        if (!authHandleCheck.ok) {
+            return buildFailClosedTenLevel(authHandleCheck.reasonCode);
+        }
+        const v3HandleCheck = validateV3RuntimeHandle(v3RuntimeOpt);
+        if (!v3HandleCheck.ok) {
+            return buildFailClosedTenLevel(v3HandleCheck.reasonCode, { spoofKey: v3HandleCheck.spoofKey ?? null });
+        }
     }
 
     const authInfo = inspectGenuineAuthority(rawAuthority);

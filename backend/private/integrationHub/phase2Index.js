@@ -258,6 +258,21 @@ function extractOptInFlag(rawOptions) {
  * - Non-boolean `includePhase2Synthesis` fails closed with `reasonCode: 'INVALID_OPTIONS'`.
  * - Opt-in `includePhase2Synthesis: true` attaches `phase2MultiLevelSynthesis` inside `layers.layer4`.
  */
+function unwrapPipelineInputForSynthesis(rawInput) {
+    if (rawInput === null || typeof rawInput !== 'object' || Array.isArray(rawInput) || types.isProxy(rawInput)) {
+        return rawInput;
+    }
+    const normDesc = Object.getOwnPropertyDescriptor(rawInput, 'normalizedChart');
+    if (normDesc && Object.hasOwn(normDesc, 'value') && normDesc.get === undefined && normDesc.set === undefined && normDesc.value && typeof normDesc.value === 'object') {
+        return normDesc.value;
+    }
+    const birthDesc = Object.getOwnPropertyDescriptor(rawInput, 'birthInput');
+    if (birthDesc && Object.hasOwn(birthDesc, 'value') && birthDesc.get === undefined && birthDesc.set === undefined && birthDesc.value && typeof birthDesc.value === 'object') {
+        return birthDesc.value;
+    }
+    return rawInput;
+}
+
 export function evaluateWholeChartPipelineWithPhase2(chartOrBirth, rawOptions = undefined) {
     const ext = extractOptInFlag(rawOptions);
     if (!ext.ok) {
@@ -275,9 +290,11 @@ export function evaluateWholeChartPipelineWithPhase2(chartOrBirth, rawOptions = 
     }
     const synOpts = {};
     if (ext.forwardedOptions?.viewDate !== undefined) synOpts.viewDate = ext.forwardedOptions.viewDate;
-    if (ext.forwardedOptions?.authority !== undefined) synOpts.authority = ext.forwardedOptions.authority;
+    const authCap = ext.forwardedOptions?.authorityCapability ?? ext.forwardedOptions?.authority ?? ext.forwardedOptions?.capability;
+    if (authCap !== undefined) synOpts.authority = authCap;
     if (ext.forwardedOptions?.v3Runtime !== undefined) synOpts.v3Runtime = ext.forwardedOptions.v3Runtime;
-    const phase2MultiLevelSynthesis = evaluateTenLevelControlledSynthesis(chartOrBirth, synOpts);
+    const unwrappedTarget = unwrapPipelineInputForSynthesis(chartOrBirth);
+    const phase2MultiLevelSynthesis = evaluateTenLevelControlledSynthesis(unwrappedTarget, synOpts);
 
     const layer4 = deepFreeze({
         ...base.layers.layer4,

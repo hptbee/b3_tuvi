@@ -32,9 +32,9 @@
 | [`backend/private/phiTinh/laiNhanThreeSchoolComparator.js`](../../../../backend/private/phiTinh/laiNhanThreeSchoolComparator.js) | `779` | `2bde8ced547b9b1eb10bb59e2bef4203f5f8f0a0218a4127c9d6ce37293e1e3b` |
 | [`backend/private/phiTinh/temporalMultiPlateOverlay.js`](../../../../backend/private/phiTinh/temporalMultiPlateOverlay.js) | `1,690` | `b8fc3c3dd707607df1207ef80c4525b59170175e70178ec9e6278f6bd4d6bf6d` |
 | [`backend/private/trungChau60/temporalFormationDynamics.js`](../../../../backend/private/trungChau60/temporalFormationDynamics.js) | `1,040` | `475ca5d929bbcdd8e417c30390d62cc52512cec6aaabca2beaedf3c80ffc55d7` |
-| [`backend/private/integrationHub/multiLevelSynthesisV26.js`](../../../../backend/private/integrationHub/multiLevelSynthesisV26.js) | `2,036` | `b64436c16eaaf0278c58c86785d43aa5ca6c8dd4dd94f3cc2d860a72c6e9d76d` |
-| [`backend/private/integrationHub/goldenChartCorpusPhase2.js`](../../../../backend/private/integrationHub/goldenChartCorpusPhase2.js) | `949` | `ce605612684f9503bb53d35db95ae70ccdd0c89a2ef2f6cad08bb912140c828b` |
-| [`backend/private/integrationHub/phase2Index.js`](../../../../backend/private/integrationHub/phase2Index.js) | `369` | `28ae6d607228bf5b1ae61541ea0247cf63ed428dfe281b0d251e4d8b897ce909` |
+| [`backend/private/integrationHub/multiLevelSynthesisV26.js`](../../../../backend/private/integrationHub/multiLevelSynthesisV26.js) | `2,291` | `eba6738ed675c590435a26b8e65f1844c3220b6ee161c7e1298896b99aa365b6` |
+| [`backend/private/integrationHub/goldenChartCorpusPhase2.js`](../../../../backend/private/integrationHub/goldenChartCorpusPhase2.js) | `982` | `591bb06417801977308e63fcf73dac12a421ebc0d52e51caad5a018401fb5c09` |
+| [`backend/private/integrationHub/phase2Index.js`](../../../../backend/private/integrationHub/phase2Index.js) | `386` | `45359985ac3a1ee832cfa373258185142e154f8590ee2e01402130e476647342` |
 | [`wave26-trung-chau-60-and-vcd-d5.v1.json`](../trung-chau-60-and-vcd-d5/wave26-trung-chau-60-and-vcd-d5.v1.json) | — | `artifactSha256: 2b3d32fcc52a6522050afe190208e614c1415b8c53516096f9251c10d7c59cf0` |
 | [`wave26-formation-lifecycle-and-pilots.v1.json`](../formation-lifecycle-and-pilots/wave26-formation-lifecycle-and-pilots.v1.json) | — | `artifactSha256: d47eb72d6758c5620758ffdacaef1d380109d9f8eadf0d0a90aa87fce46d6dee` |
 | [`fd-p3-28-release-ready-handoff.v1.json`](../formation-lifecycle-and-pilots/fd-p3-28-release-ready-handoff.v1.json) | — | `artifactSha256: a82651e49a82285b0aeebb48f5cb2b637bb3fd53b769ae6b0666c6e9a67369ae` |
@@ -42,7 +42,7 @@
 | [`wave26-tuhoa-phitinh-lainhan.v1.json`](../tuhoa-phitinh-lainhan/wave26-tuhoa-phitinh-lainhan.v1.json) | — | `artifactSha256: c61959fd28951cfa4846e2de98ead315f6c0f0fa6dc259357babf8b99d587472` |
 | [`lai-nhan-120-reference-corpus.v1.json`](../tuhoa-phitinh-lainhan/lai-nhan-120-reference-corpus.v1.json) | — | `corpusSha256: f7437176be598ab4b3bf21f3b8ccb5e390926bd1e17686c32f3d340df44e09fd` |
 | [`wave26-temporal-multiplate-engine.v1.json`](../temporal-multiplate-engine/wave26-temporal-multiplate-engine.v1.json) | — | `lfSha256: a61ea72a57cd3ef9d5e20a9854fd99e7ff40b2a866c9687942802618f7a97c86` |
-| [`wave26-controlled-synthesis-and-golden.v1.json`](./wave26-controlled-synthesis-and-golden.v1.json) | — | Verified live by `build-and-verify.mjs --check` (exact `artifactSha256` pinned in [`README.md`](./README.md)) |
+| [`wave26-controlled-synthesis-and-golden.v1.json`](./wave26-controlled-synthesis-and-golden.v1.json) | — | `artifactSha256: dd709fb1e880ba397ea05964cfa6f3e40809bc37b3901a2c7af22cceaa0ecd08` |
 
 ---
 
@@ -62,7 +62,7 @@
 ## Point 3 — Visualizable Phi Tinh API Interface Contract & Controlled Synthesis Integration Blueprint
 
 ### 3.1 Visualizable Phi Tinh Graph DTO Contract (`buildVisualizablePhiTinhGraph`)
-- **Producer:** [`phiTinhVisualGraphAndPatterns.js`](../../../../backend/private/phiTinh/phiTinhVisualGraphAndPatterns.js) (re-exported via `integrationHub/index.js`).
+- **Producer:** [`phiTinhVisualGraphAndPatterns.js`](../../../../backend/private/phiTinh/phiTinhVisualGraphAndPatterns.js) (re-exported via [`integrationHub/phase2Index.js`](../../../../backend/private/integrationHub/phase2Index.js)).
 - **Frozen Schema (`b3.private.phi-tinh.visual-graph-and-patterns/1`):**
   - `graph.nodes[12]`: `{ branchId, functionPalaceId, palaceStem, isLaiNhan, starAnchors[], incomingEdgeIds[], outgoingEdgeIds[], selfLoopEdgeIds[], oppositeChordEdgeIds[], inDegree, outDegree }`.
   - `graph.edges[48]`: `{ edgeId, claimId, sourcePalace, targetPalace, hoaType, carrierStarId, epistemicClass, schoolAttribution, d3CrossProfileDeterminate, semanticRuleBinding: "TOPOLOGY_ONLY_NO_SEMANTIC_RULE", witnessLocators[], sourceAuthentication: "UNRESOLVED", rights: "UNRESOLVED" }`.

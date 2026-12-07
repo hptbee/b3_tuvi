@@ -53,8 +53,8 @@
         "servedContextualUnitCount": 74,
         "undeterminedContextualUnitCount": 8
       },
-      "liveSynthesisDigestSha256": "92c0279b5d27a953b77515cae453c0017dfe1175d1b03725b9ab9b44e45ac490",
-      "defaultSynthesisDigestSha256": "55c37068a142cb919c53d7de13d7d116effb6f5b27503a4a46a0f83d1acec44f"
+      "liveSynthesisDigestSha256": "b026c08e55980ce6147af23642fa5b70d703e221e28e4c0127be7d94386f0418",
+      "defaultSynthesisDigestSha256": "a8bb2e3276b4421ac59e910ef43eea294360cbe057186fb965baa0b466b2b05a"
     },
     "phaseG2_sixPairedAxesAndD4Upgrade": {
       "passed": true,
@@ -79,12 +79,13 @@
         "discrepancies1001ResolvedCount": 5,
         "d4ClaimsTotal": 18
       },
-      "liveAxesDigestSha256": "8bd0a69ee5114d120b229a0e1f823163393d7ec43568c769d08a1da506e12b62"
+      "liveAxesDigestSha256": "7751b3960a6c87169e8970977955710c97b2c11e7165c0acedb94579b2a738e8"
     },
     "phaseG3_conflictAndD4R3Narrowing": {
       "passed": true,
       "checks": {
         "allSixD4R3TriggersNarrowedToUnknown": true,
+        "d4AuditReflectsNarrowedUnknownsF3": true,
         "schoolDisagreementPreservedNoWinner": true,
         "countervailingPreservedWithoutNetting": true
       },
@@ -111,7 +112,7 @@
           "NOT_INTEGRATED": 0
         }
       },
-      "narrowingDigestSha256": "9810739743880598395e21331c70c3fc573a32984f7a0e08e0e4814f4a1a7a86"
+      "narrowingDigestSha256": "7baff5589d728cc9c24f5d332534832f215af7039deae0694992ed2b77282ff4"
     },
     "phaseH_goldenChartCorpusPhase2": {
       "passed": true,
@@ -254,6 +255,21 @@
       },
       "verifiedPhase2BarrelExportsCount": 19
     },
+    "reviewRegressions_F1ToF8_SEC01To04": {
+      "passed": true,
+      "checks": {
+        "f1NhiHopCanonicalOk": true,
+        "f2Sec0102Ok": true,
+        "f3D4AuditNarrowedOk": true,
+        "f4LevelCDerivedWithoutExecOk": true,
+        "f6Layer2Layer3PopulatedOk": true,
+        "f7WrapperParityOk": true,
+        "f8LunarYearHashedOk": true,
+        "sec03NestedPrimitiveBudgetOk": true,
+        "sec04MalformedFailClosedOk": true
+      },
+      "handleTrapHits": 0
+    },
     "hygieneAndIsolation": {
       "passed": true,
       "checks": {
@@ -272,31 +288,31 @@
         {
           "file": "backend/private/integrationHub/multiLevelSynthesisV26.js",
           "crCount": 0,
-          "lineCount": 2036,
+          "lineCount": 2291,
           "under4500Lines": true,
           "pathLeakHit": false,
           "test1bBannedHits": [],
-          "sha256Lf": "b64436c16eaaf0278c58c86785d43aa5ca6c8dd4dd94f3cc2d860a72c6e9d76d",
+          "sha256Lf": "eba6738ed675c590435a26b8e65f1844c3220b6ee161c7e1298896b99aa365b6",
           "passed": true
         },
         {
           "file": "backend/private/integrationHub/goldenChartCorpusPhase2.js",
           "crCount": 0,
-          "lineCount": 949,
+          "lineCount": 982,
           "under4500Lines": true,
           "pathLeakHit": false,
           "test1bBannedHits": [],
-          "sha256Lf": "ce605612684f9503bb53d35db95ae70ccdd0c89a2ef2f6cad08bb912140c828b",
+          "sha256Lf": "591bb06417801977308e63fcf73dac12a421ebc0d52e51caad5a018401fb5c09",
           "passed": true
         },
         {
           "file": "backend/private/integrationHub/phase2Index.js",
           "crCount": 0,
-          "lineCount": 369,
+          "lineCount": 386,
           "under4500Lines": true,
           "pathLeakHit": false,
           "test1bBannedHits": [],
-          "sha256Lf": "28ae6d607228bf5b1ae61541ea0247cf63ed428dfe281b0d251e4d8b897ce909",
+          "sha256Lf": "45359985ac3a1ee832cfa373258185142e154f8590ee2e01402130e476647342",
           "passed": true
         },
         {
@@ -336,7 +352,6 @@
           "under4500Lines": true,
           "pathLeakHit": false,
           "test1bBannedHits": [],
-          "sha256Lf": "657e2dd965d694dc522c0d6367734f8637b4430bdaff8af70719f02722af2c43",
           "passed": true
         },
         {
@@ -346,7 +361,6 @@
           "under4500Lines": true,
           "pathLeakHit": false,
           "test1bBannedHits": [],
-          "sha256Lf": "8f5f333ed6de03814a2d72eafd20bca439429d2dcdd2c7bcbd3471f0ca692484",
           "passed": true
         },
         {
@@ -356,21 +370,20 @@
           "under4500Lines": true,
           "pathLeakHit": false,
           "test1bBannedHits": [],
-          "sha256Lf": "69941b7b4594d98585ad7e7c03f328df99e1594c06c6b7db197061378048da08",
           "passed": true
         },
         {
           "file": "docs/engineering/research-wave26/controlled-synthesis-and-handoffs/build-and-verify.mjs",
           "crCount": 0,
-          "lineCount": 589,
+          "lineCount": 750,
           "under4500Lines": true,
           "pathLeakHit": false,
           "test1bBannedHits": [],
-          "sha256Lf": "05843008f480836686dc696a324adffe819d790df8cc7ebad6ae05c674886af4",
+          "sha256Lf": "ea79acd4126570bceec972bbc3b44d07950fa45e08dfa8958bd1868ea494a6b3",
           "passed": true
         }
       ]
     }
   },
-  "artifactSha256": "78455189626edc8e5a142dcf3796abb0342bb3376308e05364ca9e34ff4e8308"
+  "artifactSha256": "dd709fb1e880ba397ea05964cfa6f3e40809bc37b3901a2c7af22cceaa0ecd08"
 }

@@ -206,6 +206,31 @@ function collectForbiddenKeys(value, pathLabel = '$', out = []) {
     return out;
 }
 
+function validateCorpusOpaqueHandle(handle, { rejectSpoofKeys = false, label = 'HANDLE' } = {}) {
+    if (handle === undefined || handle === null) return { ok: true };
+    if (typeof handle !== 'object' || Array.isArray(handle) || types.isProxy(handle)) {
+        return { ok: false, reasonCode: `INVALID_${label}` };
+    }
+    let proto;
+    try { proto = Object.getPrototypeOf(handle); } catch { return { ok: false, reasonCode: `INVALID_${label}` }; }
+    if (proto !== Object.prototype && proto !== null) return { ok: false, reasonCode: `INVALID_${label}` };
+    if (Object.getOwnPropertySymbols(handle).length > 0) return { ok: false, reasonCode: `INVALID_${label}` };
+    const keys = Object.getOwnPropertyNames(handle);
+    if (keys.length > 64) return { ok: false, reasonCode: `INVALID_${label}` };
+    for (let i = 0; i < keys.length; i += 1) {
+        const k = keys[i];
+        if (FORBIDDEN_PROTO_KEYS.has(k)) return { ok: false, reasonCode: `INVALID_${label}` };
+        const d = Object.getOwnPropertyDescriptor(handle, k);
+        if (!d || !Object.hasOwn(d, 'value') || d.get !== undefined || d.set !== undefined || !d.enumerable) {
+            return { ok: false, reasonCode: `INVALID_${label}` };
+        }
+        if (rejectSpoofKeys && DENIED_SPOOF_KEYS.has(k)) {
+            return { ok: false, reasonCode: 'SPOOF_KEY_REJECTED', spoofKey: k };
+        }
+    }
+    return { ok: true };
+}
+
 function inspectSafeOptions(rawOptions) {
     if (rawOptions === undefined) return { ok: true, value: {} };
     if (rawOptions === null || typeof rawOptions !== 'object' || Array.isArray(rawOptions) || types.isProxy(rawOptions)) {
@@ -245,6 +270,14 @@ function inspectSafeOptions(rawOptions) {
                 dims.push(ed.value);
             }
             out.dimensions = dims;
+        } else if (k === 'authority') {
+            const ah = validateCorpusOpaqueHandle(d.value, { rejectSpoofKeys: false, label: 'AUTHORITY_HANDLE' });
+            if (!ah.ok) return ah;
+            out[k] = d.value;
+        } else if (k === 'v3Runtime') {
+            const vh = validateCorpusOpaqueHandle(d.value, { rejectSpoofKeys: true, label: 'V3_RUNTIME' });
+            if (!vh.ok) return vh;
+            out[k] = d.value;
         } else {
             out[k] = d.value;
         }

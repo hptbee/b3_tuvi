@@ -11,6 +11,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 
+import { branchIndexRelations } from '../../../../backend/src/engine/palaceRelation.js';
+import { castLocalChart } from '../../../../backend/src/knowledge/semantics/interpretationV3/natalCast.js';
+import { makeClaim } from '../../../../backend/src/knowledge/semantics/domainContracts/d4Synthesis.js';
 import { datedEventProblems } from '../../../../backend/src/knowledge/semantics/interpretationV3/temporalEvaluation.js';
 import { defaultV3Release, loadPublishedDomainAuthority } from '../../../../backend/src/knowledge/v3Release/v3Runtime.js';
 import * as integrationHub from '../../../../backend/private/integrationHub/index.js';
@@ -123,7 +126,7 @@ function collectLocalPathLeaks(value, pathLabel = '$', out = []) {
     return out;
 }
 
-function checkFileHygiene(absPath, checkTest1b = false) {
+function checkFileHygiene(absPath, checkTest1b = false, includeSha256 = true) {
     const rawBuf = readFileSync(absPath);
     const crCount = rawBuf.filter((b) => b === 13).length;
     const text = rawBuf.toString('utf8');
@@ -143,7 +146,7 @@ function checkFileHygiene(absPath, checkTest1b = false) {
         under4500Lines: lineCount > 0 && lineCount < 4500,
         pathLeakHit,
         test1bBannedHits: bannedHits,
-        sha256Lf: sha256Lf(absPath),
+        ...(includeSha256 ? { sha256Lf: sha256Lf(absPath) } : {}),
         passed: crCount === 0 && !pathLeakHit && lineCount > 0 && lineCount < 4500 && bannedHits.length === 0,
     };
 }
@@ -327,6 +330,10 @@ export function buildWave26ControlledSynthesisArtifact() {
             && g3Probe.summary.unknownNarrowedCount === 6
             && g3Probe.summary.evidencedCount === 1
         ),
+        d4AuditReflectsNarrowedUnknownsF3: (
+            g3Probe.d4SynthesisAudit.unknownsCount === 6
+            && g3Probe.d4SynthesisAudit.claims.every((c) => c.state === 'UNKNOWN')
+        ),
         schoolDisagreementPreservedNoWinner: (
             g3Probe.summary.schoolDisagreementsPreservedCount === 1
             && g3Probe.schoolDisagreements[0].winnerProfileId === null
@@ -337,6 +344,147 @@ export function buildWave26ControlledSynthesisArtifact() {
             && g3Probe.countervailingPairs[0].netting === false
             && g3Probe.countervailingPairs[0].winner === null
         ),
+    };
+
+    // 3b. Targeted Review Regressions (F1-F8 & SEC-01..04)
+    // F1: Canonical Nhi Hop (Ty 1 <-> Suu 2, Mao 4 <-> Tuat 11) on concrete ENGINE_CAST charts
+    const chartTyMenh = castLocalChart({ year: 1984, month: 4, day: 18, hour: 8, gender: 1 }).normalizedChart;
+    const chartMaoMenh = castLocalChart({ year: 1984, month: 4, day: 18, hour: 2, gender: 1 }).normalizedChart;
+    const tyMenhBranch = chartTyMenh.palaces.find((p) => p.functionId === 'menh').branchId;
+    const maoMenhBranch = chartMaoMenh.palaces.find((p) => p.functionId === 'menh').branchId;
+    const axesTyCheck = evaluateSixPairedAxesV26(chartTyMenh, { v3Runtime: defaultV3Release });
+    const axesMaoCheck = evaluateSixPairedAxesV26(chartMaoMenh, { v3Runtime: defaultV3Release });
+    const f1NhiHopCanonicalOk = (
+        tyMenhBranch === 1
+        && maoMenhBranch === 4
+        && branchIndexRelations(1).nhiHop === 2
+        && branchIndexRelations(4).nhiHop === 11
+        && axesTyCheck.upgradedPartialClaims['R-AX02-02'].partialStructuralPortion.nhiHopPartnerBranchId === 2
+        && axesMaoCheck.upgradedPartialClaims['R-AX02-02'].partialStructuralPortion.nhiHopPartnerBranchId === 11
+    );
+
+    // F2 / SEC-01 / SEC-02: Hostile Proxy / getter / spoofed v3Runtime & authority fail closed with 0 trap hits
+    let handleTrapHits = 0;
+    const proxyRuntime = new Proxy({}, { get() { handleTrapHits += 1; return () => 0; } });
+    const getterRuntime = {};
+    Object.defineProperty(getterRuntime, 'releasedCount', { enumerable: true, get() { handleTrapHits += 1; return () => 0; } });
+    const spoofRuntime = { released: true };
+    const proxyAuth = new Proxy({}, { get() { handleTrapHits += 1; return true; } });
+    const getterAuth = {};
+    Object.defineProperty(getterAuth, 'kind', { enumerable: true, get() { handleTrapHits += 1; return 'b3-domain-contract-authority'; } });
+    const f2Res1 = evaluateTenLevelControlledSynthesis(sampleBirth, { v3Runtime: proxyRuntime });
+    const f2Res2 = evaluateTenLevelControlledSynthesis(sampleBirth, { v3Runtime: getterRuntime });
+    const f2Res3 = evaluateSixPairedAxesV26(sampleBirth, { v3Runtime: spoofRuntime });
+    const f2Res4 = evaluateTenLevelControlledSynthesis(sampleBirth, { authority: proxyAuth });
+    const f2Res5 = propagateSynthesisConflictsAndAbstentions([], { authority: getterAuth });
+    const f2Res6 = evaluatePhase2GoldenCorpus({ v3Runtime: proxyRuntime });
+    const f2Res7 = evaluatePhase2GoldenCorpus({ authority: getterAuth });
+    const f2Sec0102Ok = (
+        handleTrapHits === 0
+        && f2Res1.ok === false && f2Res1.reasonCode === 'INVALID_V3_RUNTIME'
+        && f2Res2.ok === false && f2Res2.reasonCode === 'INVALID_V3_RUNTIME'
+        && f2Res3.ok === false && f2Res3.reasonCode === 'SPOOF_KEY_REJECTED'
+        && f2Res4.ok === false && f2Res4.reasonCode === 'INVALID_AUTHORITY_HANDLE'
+        && f2Res5.ok === false && f2Res5.reasonCode === 'INVALID_AUTHORITY_HANDLE'
+        && f2Res6.ok === false && f2Res6.reasonCode === 'INVALID_V3_RUNTIME'
+        && f2Res7.ok === false && f2Res7.reasonCode === 'INVALID_AUTHORITY_HANDLE'
+    );
+
+    // F3: Pre-built EVIDENCED d4Claim narrowed by calendarBoundaryUncertain must update d4SynthesisAudit
+    const evidencedD4Claim = makeClaim({
+        claimId: 'f3:evidenced_claim',
+        evidence: [{
+            id: 'ev:f3:1',
+            kind: 'CALCULATED_FACT',
+            status: 'COMPUTED',
+            attribution: {
+                sourceId: 'SRC_F3',
+                editionId: 'ED_F3',
+                locator: 'L1',
+                passageDigest: 'a'.repeat(64),
+                chartRevision: 'rev1',
+                sourceRevision: 'srev1',
+                definitionId: 'def:f3:1',
+                conventions: [],
+                disputes: [],
+            },
+        }],
+    });
+    const f3Narrowed = propagateSynthesisConflictsAndAbstentions(
+        [{ claimId: 'f3:evidenced_claim', state: 'EVIDENCED', d4Claim: evidencedD4Claim }],
+        { calendarBoundaryUncertain: true }
+    );
+    const f3D4AuditNarrowedOk = (
+        evidencedD4Claim.state === 'EVIDENCED'
+        && f3Narrowed.ok === true
+        && f3Narrowed.d4SynthesisAudit.unknownsCount === 1
+        && f3Narrowed.d4SynthesisAudit.claims[0].state === 'UNKNOWN'
+    );
+
+    // F4: includeV3SelectionEvaluation: false still classifies Level-C-only cells as derived_rule
+    const f4LevelCDerivedWithoutExecOk = tenDefault.levels.L1_INDIVIDUAL_STAR.ruleBasisCounts.derived_rule > 0;
+
+    // F6: R-AX01-02 and R-AX02-02 receive real Layer 2 and Layer 3 structural portions
+    const rAx0102Portion = axesLive.upgradedPartialClaims['R-AX01-02'].partialStructuralPortion;
+    const rAx0202Portion = axesLive.upgradedPartialClaims['R-AX02-02'].partialStructuralPortion;
+    const internalPhiTotal = Object.values(rAx0202Portion.internalPhiHoaEdgesByType ?? {}).reduce((a, b) => a + b, 0);
+    const f6Layer2Layer3PopulatedOk = (
+        typeof rAx0102Portion.thanTrungChauSystemId === 'string' && rAx0102Portion.thanTrungChauSystemId.length > 0
+        && typeof rAx0102Portion.thanLucBanTrieuState === 'string'
+        && typeof rAx0102Portion.laiNhanFunctionId === 'string' && rAx0102Portion.laiNhanFunctionId.length > 0
+        && typeof rAx0102Portion.laiNhanCucPolarity === 'string'
+        && internalPhiTotal > 0
+    );
+
+    // F7: evaluateWholeChartPipelineWithPhase2 supports gender:0, { normalizedChart }, { birthInput }, and authorityCapability
+    const f7Gender0 = phase2Hub.evaluateWholeChartPipelineWithPhase2({ year: 1984, month: 4, day: 18, hour: 1, gender: 0 }, { includePhase2Synthesis: true });
+    const f7WrappedChart = phase2Hub.evaluateWholeChartPipelineWithPhase2({ normalizedChart: chartTyMenh }, { includePhase2Synthesis: true });
+    const f7WrappedBirth = phase2Hub.evaluateWholeChartPipelineWithPhase2({ birthInput: sampleBirth }, { includePhase2Synthesis: true, authorityCapability: liveAuthority });
+    const f7WrapperParityOk = (
+        f7Gender0.ok === true && f7Gender0.layers.layer4.phase2MultiLevelSynthesis?.ok === true
+        && f7WrappedChart.ok === true && f7WrappedChart.layers.layer4.phase2MultiLevelSynthesis?.ok === true
+        && f7WrappedBirth.ok === true
+        && f7WrappedBirth.layers.layer4.phase2MultiLevelSynthesis?.ok === true
+        && f7WrappedBirth.layers.layer4.phase2MultiLevelSynthesis?.authorityStatus?.d4AActiveInV2 === true
+        && f7WrappedBirth.layers.layer4.phase2MultiLevelSynthesis?.levels?.L10_WHOLE_CHART_SYNTHESIS?.d4AuthorityHolds?.length === 0
+    );
+
+    // F8: chartRevision hashes lunar.lunarYear (changing lunarYear changes chartRevision)
+    const chartCloneYearA = JSON.parse(JSON.stringify(chartTyMenh));
+    const chartCloneYearB = JSON.parse(JSON.stringify(chartTyMenh));
+    chartCloneYearA.lunar.lunarYear = 1984;
+    chartCloneYearB.lunar.lunarYear = 1985;
+    const f8RevA = evaluateSixPairedAxesV26(chartCloneYearA, { v3Runtime: defaultV3Release }).chartRevision;
+    const f8RevB = evaluateSixPairedAxesV26(chartCloneYearB, { v3Runtime: defaultV3Release }).chartRevision;
+    const f8LunarYearHashedOk = typeof f8RevA === 'string' && typeof f8RevB === 'string' && f8RevA !== f8RevB;
+
+    // SEC-03: Nested primitive array exceeding maxNodes fails closed with INPUT_NODE_LIMIT_EXCEEDED
+    const bigNestedPrimitives = Array.from({ length: 40 }, () => Array.from({ length: 500 }, () => 1));
+    const sec03Res = propagateSynthesisConflictsAndAbstentions(bigNestedPrimitives);
+    const sec03NestedPrimitiveBudgetOk = sec03Res.ok === false && sec03Res.reasonCode === 'INPUT_NODE_LIMIT_EXCEEDED';
+
+    // SEC-04: Malformed palaces[*].stars[*] and malformed d4Claim.evidenceRefs fail closed without throwing
+    const badStarsChart = JSON.parse(JSON.stringify(chartTyMenh));
+    badStarsChart.palaces[0].stars = [null];
+    const sec04ChartRes = evaluateTenLevelControlledSynthesis(badStarsChart);
+    const sec04D4Res1 = propagateSynthesisConflictsAndAbstentions([{ claimId: 'bad1', d4Claim: { evidenceRefs: 'not-an-array' } }]);
+    const sec04D4Res2 = propagateSynthesisConflictsAndAbstentions([{ claimId: 'bad2', d4Claim: { evidenceRefs: [null] } }]);
+    const sec04MalformedFailClosedOk = (
+        sec04ChartRes.ok === false && sec04ChartRes.reasonCode === 'MALFORMED_NORMALIZED_CHART'
+        && sec04D4Res1.ok === false && sec04D4Res1.reasonCode === 'INVALID_D4_CLAIM'
+        && sec04D4Res2.ok === false && sec04D4Res2.reasonCode === 'INVALID_D4_CLAIM'
+    );
+
+    const reviewRegressionChecks = {
+        f1NhiHopCanonicalOk,
+        f2Sec0102Ok,
+        f3D4AuditNarrowedOk,
+        f4LevelCDerivedWithoutExecOk,
+        f6Layer2Layer3PopulatedOk,
+        f7WrapperParityOk,
+        f8LunarYearHashedOk,
+        sec03NestedPrimitiveBudgetOk,
+        sec04MalformedFailClosedOk,
     };
 
     // 4. Phase H — Phase 2 Golden-Chart Corpus & Adversarial Suite (all 11 dimensions)
@@ -449,11 +597,11 @@ export function buildWave26ControlledSynthesisArtifact() {
         path.join(__dirname, 'CARBON_HIGH_D4_ENTAILMENT_PROPOSAL.md'),
         path.join(__dirname, 'ANTI1_PHASE2_MASTER_HANDOFF.md'),
         path.join(__dirname, 'ANTI2_PHASE2_SUPPORTING_REQUESTS.md'),
-        __filename,
     ];
     const fileHygieneReports = [
-        ...privateFiles.map((f) => checkFileHygiene(f, true)),
-        ...docFiles.map((f) => checkFileHygiene(f, false)),
+        ...privateFiles.map((f) => checkFileHygiene(f, true, true)),
+        ...docFiles.map((f) => checkFileHygiene(f, false, false)),
+        checkFileHygiene(__filename, false, true),
     ];
     const staticIsolation = scanPublicToPrivateIsolation(REPO_ROOT);
     const backendTestCount = countBackendTestFiles();
@@ -511,6 +659,11 @@ export function buildWave26ControlledSynthesisArtifact() {
             checks: wiringChecks,
             verifiedPhase2BarrelExportsCount: requiredPhase2HubSymbols.length,
         },
+        reviewRegressions_F1ToF8_SEC01To04: {
+            passed: exactAnd(reviewRegressionChecks),
+            checks: reviewRegressionChecks,
+            handleTrapHits,
+        },
         hygieneAndIsolation: {
             passed: exactAnd(hygieneChecks),
             checks: hygieneChecks,
@@ -559,15 +712,23 @@ function main() {
         const onDisk = JSON.parse(rawText);
         assert.deepEqual(onDisk, artifact, 'Committed artifact JSON drifted from live build');
 
-        // Enforce exact doc-to-JSON SHA-256 parity in README.md
-        assert.equal(existsSync(README_PATH), true, 'README.md missing');
-        const readmeText = readFileSync(README_PATH, 'utf8');
-        assert.equal(readmeText.includes('\r'), false, 'README.md must be LF-only');
-        assert.equal(
-            readmeText.includes(artifact.artifactSha256),
-            true,
-            `README.md missing exact pinned artifactSha256 ${artifact.artifactSha256}`
-        );
+        // Enforce exact doc-to-JSON SHA-256 parity across README.md and all 3 master handoff/proposal docs
+        const pinnedDocs = [
+            README_PATH,
+            path.join(__dirname, 'ANTI1_PHASE2_MASTER_HANDOFF.md'),
+            path.join(__dirname, 'ANTI2_PHASE2_SUPPORTING_REQUESTS.md'),
+            path.join(__dirname, 'CARBON_HIGH_D4_ENTAILMENT_PROPOSAL.md'),
+        ];
+        for (const docAbs of pinnedDocs) {
+            assert.equal(existsSync(docAbs), true, `${path.basename(docAbs)} missing`);
+            const docText = readFileSync(docAbs, 'utf8');
+            assert.equal(docText.includes('\r'), false, `${path.basename(docAbs)} must be LF-only`);
+            assert.equal(
+                docText.includes(artifact.artifactSha256),
+                true,
+                `${path.basename(docAbs)} missing exact pinned artifactSha256 ${artifact.artifactSha256}`
+            );
+        }
 
         // Enforce publicToPrivateIsolationVerified.passed === true explicitly
         assert.equal(artifact.sections.hygieneAndIsolation.publicToPrivateIsolationVerified?.passed, true);
