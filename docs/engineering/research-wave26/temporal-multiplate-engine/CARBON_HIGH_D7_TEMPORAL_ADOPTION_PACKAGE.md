@@ -91,7 +91,7 @@ All items below remain strictly **`INERT` / `BLOCKED` / `WITHHELD`** even after 
 2. **Recommended Next PR (Anti 1):** Wire live `loadPublishedDomainAuthority()` into `preview/temporalEvaluation.js` strictly for calculation-only `MDC-D7/1#D7-LN1` (`1/4` layer `LUU_THAI_TUE` pointer only), keeping `DAI_VAN`, `TIEU_VAN`, `LUU_NIEN`, `DAU_QUAN`, `NGUYET_HAN`, non-natal `D-3`, and all temporal prose strictly held.
 3. **Non-Regression Guarantees:** Zero edits to `backend/src/**`, `frontend/src/**`, `backend/test/**` (exact `696` files preserved), `docs/planning/**`, or `deploy/**`; `datedEventProblems() === 0`; `Test 1b` raw-text ban clean.
 4. **Deferred Gates Preserved:** M0/M1 and Docker remain deferred; `HW-06`, `HW3-C-01`, `HW3-C-03`, `HW3-C-06`, `HW3-B-03`, `E-4b`, `sourceAuthentication: "UNRESOLVED"`, and `rights: "UNRESOLVED"` remain untouched.
-5. **Verification Command:** `node --v8-pool-size=1 docs/engineering/research-wave26/temporal-multiplate-engine/build-and-verify.mjs --check`.
+5. **Verification Command:** `node --v8-pool-size=1 docs/engineering/research-wave26/temporal-multiplate-engine/build-and-verify.mjs --check` (verified artifact [wave26-temporal-multiplate-engine.v1.json](./wave26-temporal-multiplate-engine.v1.json), `artifactSha256`: `a61ea72a57cd3ef9d5e20a9854fd99e7ff40b2a866c9687942802618f7a97c86`).
 
 ### Handoff to Anti 2 (Knowledge Production)
 1. **Contradiction & Precedence Preservation:** `evaluateNatalVsTemporalContradictions` preserves simultaneous favourable/unfavourable Natal vs Temporal signals without netting and surfaces the `WS1` (natal primary) vs `T1` (transit co-equal) precedence split for future classical source sourcing.

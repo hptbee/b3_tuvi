@@ -141,16 +141,127 @@ const ALLOWED_DYNAMICS_OPTION_KEYS = new Set([
   'allowLateTySingleChartOverride',
 ]);
 
-const LIVE_V3_STATUSES = new Set(['APPLIES', 'APPLIES_UNDER_CONVENTION', 'UNRESOLVED', 'CONTESTED']);
+const MATCHED_V3_STATUSES = new Set(['APPLIES', 'APPLIES_UNDER_CONVENTION']);
+const UNRESOLVED_V3_STATUSES = new Set(['UNRESOLVED', 'CONTESTED']);
 const LIVE_WAVE12_STATES = new Set(['THANH_CACH', 'BIEN_CACH', 'PHA_CACH_CONDITIONAL', 'PHA_CACH_BROKEN', 'CUU_GIAI_RESTORED']);
 const LIVE_WAVE16_STATES = new Set(['DAC_CACH', 'PHA_CACH', 'BIEN_CACH', 'BINH_THUONG']);
 
-const ADVERSE_NATAL_V3_FORMATION_IDS = new Set([
-  'combo_28', // Phiem Thuy Dao Hoa (FD-P3-28)
-  'combo_09',
-  'combo_59',
-  'combo_21',
-]);
+// Explicit verified formation valence maps (OD-INTERP-01: preserve favourable, unfavourable, mixed, neutral/unresolved).
+// Never invert favourable formations (e.g. combo_09 Nguyet Lang Thien Mon, combo_59 Quan Than Khanh Hoi) or default
+// adverse/neutral formations to FAVOURABLE.
+export const FORMATION_VALENCE_MAP_V3 = Object.freeze({
+  'FD-01': 'FAVOURABLE',     // combo_01 Tu Phu Dong Cung
+  'FD-02': 'NEUTRAL',        // combo_32 Menh Vo Chinh Dieu (structural condition)
+  'FD-03': 'FAVOURABLE',     // combo_36 Ta Huu Dong Cung
+  'FD-04': 'FAVOURABLE',     // combo_09 Nguyet Lang Thien Mon
+  'FD-05': 'FAVOURABLE',     // combo_59 Quan Than Khanh Hoi
+  'FD-06': 'FAVOURABLE',     // combo_03 Co Nguyet Dong Luong
+  'FD-P58': 'UNFAVOURABLE',  // combo_58 Kinh Da Giap Menh
+  'FD-P3-06': 'FAVOURABLE',  // combo_06 Minh Chau Xuat Hai
+  'FD-P3-18': 'FAVOURABLE',  // combo_18 Khoa Minh Loc Am
+  'FD-P3-19': 'FAVOURABLE',  // combo_19 Loc Ma Giao Tri
+  'FD-P3-25': 'UNFAVOURABLE', // combo_25 Loc Phung Xung Pha
+  'FD-P3-27': 'UNFAVOURABLE', // combo_27 Cu Hoa Kinh Duong
+  'FD-P3-28': 'UNFAVOURABLE', // combo_28 Phiem Thuy Dao Hoa
+  'FD-P3-33': 'FAVOURABLE',  // combo_33 Am Loc
+  'FD-P3-54': 'FAVOURABLE',  // combo_54 Phu Tuong Trieu Vien
+  'FD-P57': 'UNFAVOURABLE',  // combo_57 Khong Kiep Giap Menh
+  'FD-V05A': 'FAVOURABLE',   // combo_05 Nhat Nguyet Tinh Minh
+  'FD-V05B': 'FAVOURABLE',   // combo_05 Nhat Nguyet Tinh Minh
+  'FD-V07A': 'FAVOURABLE',   // combo_07 Cu Nhat Dong Cung
+  'FD-V07B': 'FAVOURABLE',   // combo_07 Cu Nhat Dong Cung
+  'FD-V11A': 'FAVOURABLE',   // combo_11 That Sat Trieu Dau
+  'FD-V11B': 'FAVOURABLE',   // combo_11 That Sat Trieu Dau
+  'FD-V12A': 'FAVOURABLE',   // combo_12 Tham Vu Dong Hanh
+  'FD-V12B': 'FAVOURABLE',   // combo_12 Tham Vu Dong Hanh
+  'FD-V26A': 'UNFAVOURABLE', // combo_26 Ma Lac Khong Vong
+  'FD-V26B': 'UNFAVOURABLE', // combo_26 Ma Lac Khong Vong
+  'FD-V34A': 'FAVOURABLE',   // combo_34 Tu Phu Trieu Vien
+  'FD-V34B': 'FAVOURABLE',   // combo_34 Tu Phu Trieu Vien
+  'FD-V38A': 'FAVOURABLE',   // combo_38 Nhat Nguyet Dong Lam
+  'FD-V38B': 'FAVOURABLE',   // combo_38 Nhat Nguyet Dong Lam
+  'FD-V48A': 'UNFAVOURABLE', // combo_48 Hinh Tu Giap An
+  'FD-V48B': 'UNFAVOURABLE', // combo_48 Hinh Tu Giap An
+  'FD-V55A': 'FAVOURABLE',   // combo_55 Nhat Le Trung Thien
+  'FD-V55B': 'FAVOURABLE',   // combo_55 Nhat Le Trung Thien
+  'FD-C08': 'FAVOURABLE',    // combo_08 Duong Luong Xuong Loc
+  'FD-C20': 'FAVOURABLE',    // combo_20 Hung Tu Trieu Vien
+  'FD-C24': 'UNFAVOURABLE',  // combo_24 Kinh Da Hiep Ky
+  'FD-C29': 'UNFAVOURABLE',  // combo_29 Phong Luu Thai Truong
+  'FD-C39': 'FAVOURABLE',    // combo_39 Tho Tinh Nhap Mieu
+  'FD-C40': 'MIXED',         // combo_40 Anh Tinh Nhap Mieu (phu quy + co than)
+  'FD-C43': 'FAVOURABLE',    // combo_43 Giap De Dang Khoa
+  'FD-C49': 'UNFAVOURABLE',  // combo_49 Cu Phung Tu Sat
+  'FD-C60A': 'UNFAVOURABLE', // combo_60 Co Cu Dong Lam (adverse tai quan khong ben)
+  'FD-C60B': 'FAVOURABLE',   // combo_60 Co Cu Dong Lam (favourable chi cong khanh)
+  'FD-C61': 'FAVOURABLE',    // combo_61 Thuy Trung Que Ngac
+  'FD-C63': 'FAVOURABLE',    // combo_63 Menh VCD Dac Tam Khong
+});
+
+export const FORMATION_VALENCE_MAP_W12 = Object.freeze({
+  'WF12-01': 'FAVOURABLE',   // combo_02 Tu Phu Vu Tuong
+  'WF12-02': 'MIXED',        // combo_04 Sat Pha Tham
+  'WF12-03': 'FAVOURABLE',   // combo_10 Nhat Chieu Loi Mon
+  'WF12-04': 'FAVOURABLE',   // combo_13 Hoa Tham
+  'WF12-05': 'FAVOURABLE',   // combo_14 Linh Tham
+  'WF12-06': 'MIXED',        // combo_15 Thach Trung An Ngoc
+  'WF12-07': 'FAVOURABLE',   // combo_16 Tam Ky Gia Hoi
+  'WF12-08': 'UNFAVOURABLE', // combo_22 Hinh Ky Giap An (vs Tai Am Giap An)
+  'WF12-09': 'UNFAVOURABLE', // combo_30 Nhat Nguyet Tang Huy / Phan Boi
+  'WF12-10': 'UNFAVOURABLE', // combo_44 De Ngo Hung Do
+  'WF12-11': 'UNFAVOURABLE', // combo_53 Cat Xu Tang Hung
+  'WF12-12': 'FAVOURABLE',   // combo_56 Chung Thuy Trieu Dong
+});
+
+export const FORMATION_VALENCE_MAP_W16 = Object.freeze({
+  'WF16-01': 'FAVOURABLE',   // combo_17 Song Loc Trieu Vien
+  'WF16-02': 'UNFAVOURABLE', // combo_23 Menh Ly Phung Khong
+  'WF16-03': 'FAVOURABLE',   // combo_35 Thien At Cung Menh
+  'WF16-04': 'FAVOURABLE',   // combo_37 Van Tinh Cung Menh
+  'WF16-05': 'MIXED',        // combo_41 Kinh Duong Nhap Mieu / Ma Dau Doi Tien
+  'WF16-06': 'UNFAVOURABLE', // combo_45 Nhat Nguyet Tat Ach
+  'WF16-07': 'UNFAVOURABLE', // combo_46 Khuc Am Dong Cung
+  'WF16-08': 'MIXED',        // combo_47 Thien Co Ty Hoi
+  'WF16-09': 'UNFAVOURABLE', // combo_50 Lo Bang Mai Thi
+  'WF16-10': 'MIXED',        // combo_62 Dong Luong Ty Hoi
+});
+
+export function resolveFormationValence(sourceCatalog, definitionId, natalStatus = null) {
+  if (sourceCatalog === 'formationsV3') {
+    return Object.hasOwn(FORMATION_VALENCE_MAP_V3, definitionId)
+      ? FORMATION_VALENCE_MAP_V3[definitionId]
+      : 'UNRESOLVED';
+  }
+  if (sourceCatalog === 'wave12FormationsExt') {
+    if (natalStatus === 'PHA_CACH_BROKEN') return 'UNFAVOURABLE';
+    if (
+      natalStatus === 'PHA_CACH_CONDITIONAL'
+      || natalStatus === 'BIEN_CACH'
+      || natalStatus === 'CUU_GIAI_RESTORED'
+    ) {
+      return 'MIXED';
+    }
+    if (natalStatus === 'THANH_CACH') {
+      return Object.hasOwn(FORMATION_VALENCE_MAP_W12, definitionId)
+        ? FORMATION_VALENCE_MAP_W12[definitionId]
+        : 'UNRESOLVED';
+    }
+    return 'UNRESOLVED';
+  }
+  if (sourceCatalog === 'wave16FormationsExt') {
+    if (natalStatus === 'PHA_CACH') return 'UNFAVOURABLE';
+    if (natalStatus === 'BINH_THUONG') return 'NEUTRAL';
+    if (natalStatus === 'BIEN_CACH') return 'MIXED';
+    if (natalStatus === 'DAC_CACH') {
+      return Object.hasOwn(FORMATION_VALENCE_MAP_W16, definitionId)
+        ? FORMATION_VALENCE_MAP_W16[definitionId]
+        : 'UNRESOLVED';
+    }
+    return 'UNRESOLVED';
+  }
+  if (definitionId === 'combo_21') return 'UNFAVOURABLE';
+  return 'UNRESOLVED';
+}
 
 const CHART_SNAPSHOT_LIMITS = Object.freeze({
   nodes: 32768,
@@ -169,13 +280,22 @@ function getFormationSources() {
   return cachedFormationSources;
 }
 
-function scanUnsafeOrSpoof(rawValue, { maxDepth = 12, allowAuthorityKey = false } = {}) {
+function scanUnsafeOrSpoof(
+  rawValue,
+  { maxDepth = 12, maxNodes = 4096, maxKeys = 2048, allowAuthorityKey = false } = {},
+) {
   const spoofFound = [];
   const seen = new WeakSet();
   let unsafeReason = null;
+  let visitedNodes = 0;
 
   const walk = (node, depth, isTop) => {
     if (unsafeReason !== null) return;
+    visitedNodes += 1;
+    if (visitedNodes > maxNodes) {
+      unsafeReason = 'INPUT_NODE_LIMIT_EXCEEDED';
+      return;
+    }
     if (depth > maxDepth) {
       unsafeReason = 'INPUT_DEPTH_EXCEEDED';
       return;
@@ -192,8 +312,35 @@ function scanUnsafeOrSpoof(rawValue, { maxDepth = 12, allowAuthorityKey = false 
     seen.add(node);
 
     if (Array.isArray(node)) {
+      if (Object.getPrototypeOf(node) !== Array.prototype) {
+        unsafeReason = 'NON_PLAIN_OBJECT_REJECTED';
+        return;
+      }
+      if (node.length > maxKeys) {
+        unsafeReason = 'INPUT_KEY_LIMIT_EXCEEDED';
+        return;
+      }
+      const own = Reflect.ownKeys(node);
+      if (own.length > maxKeys + 1) {
+        unsafeReason = 'INPUT_KEY_LIMIT_EXCEEDED';
+        return;
+      }
+      if (own.length !== node.length + 1 || own[node.length] !== 'length') {
+        unsafeReason = 'SPARSE_OR_EXTRA_ARRAY_PROPERTY_REJECTED';
+        return;
+      }
       for (let i = 0; i < node.length; i += 1) {
-        walk(node[i], depth + 1, false);
+        const key = own[i];
+        if (typeof key !== 'string' || key !== String(i)) {
+          unsafeReason = 'SPARSE_OR_EXTRA_ARRAY_PROPERTY_REJECTED';
+          return;
+        }
+        const desc = Object.getOwnPropertyDescriptor(node, key);
+        if (!desc || !desc.enumerable || !Object.hasOwn(desc, 'value')) {
+          unsafeReason = 'ACCESSOR_OR_NON_ENUMERABLE_REJECTED';
+          return;
+        }
+        walk(desc.value, depth + 1, false);
         if (unsafeReason !== null) return;
       }
       return;
@@ -205,6 +352,10 @@ function scanUnsafeOrSpoof(rawValue, { maxDepth = 12, allowAuthorityKey = false 
     }
 
     const keys = Reflect.ownKeys(node);
+    if (keys.length > maxKeys) {
+      unsafeReason = 'INPUT_KEY_LIMIT_EXCEEDED';
+      return;
+    }
     for (const key of keys) {
       if (typeof key !== 'string' || FORBIDDEN_POISON_KEYS.has(key)) {
         unsafeReason = 'FORBIDDEN_KEY_REJECTED';
@@ -216,6 +367,10 @@ function scanUnsafeOrSpoof(rawValue, { maxDepth = 12, allowAuthorityKey = false 
         return;
       }
       if (isTop && allowAuthorityKey && key === 'authority') {
+        if (desc.value !== null && desc.value !== undefined && types.isProxy(desc.value)) {
+          unsafeReason = 'PROXY_INPUT_REJECTED';
+          return;
+        }
         continue;
       }
       if (SPOOF_KEYS.has(key)) {
@@ -251,7 +406,12 @@ function validateDynamicsOptions(rawOptions) {
     }
   }
   const clean = {};
-  if (Object.hasOwn(rawOptions, 'authority')) clean.authority = rawOptions.authority;
+  if (Object.hasOwn(rawOptions, 'authority')) {
+    if (rawOptions.authority !== null && rawOptions.authority !== undefined && types.isProxy(rawOptions.authority)) {
+      return { ok: false, reasonCode: 'PROXY_INPUT_REJECTED' };
+    }
+    clean.authority = rawOptions.authority;
+  }
   if (Object.hasOwn(rawOptions, 'nominalAge')) clean.nominalAge = rawOptions.nominalAge;
   if (Object.hasOwn(rawOptions, 'allowLateTySingleChartOverride')) {
     clean.allowLateTySingleChartOverride = rawOptions.allowLateTySingleChartOverride;
@@ -286,12 +446,14 @@ function buildClosedDynamics(outcome, dynamicsState, reasonCode, extra = {}) {
     outcome,
     dynamicsState,
     reasonCode,
+    errorCode: outcome === 'BLOCKED' ? reasonCode : null,
     presentation: TEMPORAL_PRESENTATION,
     uncertaintyDegradation: extra.uncertaintyDegradation ?? null,
     scope004D7Ln1Authority: extra.scope004D7Ln1Authority ?? null,
     fdP328Summary: null,
     combo21Dynamics: null,
     natalFormationCounts: null,
+    unresolvedFormationHolds: [],
     interactions: extra.interactions ?? [],
     countsByInteractionState: extra.countsByInteractionState ?? Object.fromEntries(
       TEMPORAL_FORMATION_INTERACTION_STATES.map((s) => [s, 0]),
@@ -494,6 +656,9 @@ export function evaluateTemporalFormationDynamics(rawChartOrBirth, rawViewDate, 
       ...(viewScan.spoofKeys.length ? { rejectedSpoofKeys: viewScan.spoofKeys } : {}),
     });
   }
+  if (rawViewDate === undefined || rawViewDate === null || !isPlainRecord(rawViewDate)) {
+    return buildClosedDynamics('BLOCKED', 'UNCERTAIN_TEMPORAL_BOUNDARY', 'INVALID_VIEW_DATE');
+  }
 
   // Step 1: Delegate to multi-plate temporal overlay (enforces uncertainty degradation + Scope-004 awareness).
   const overlay = evaluateMultiPlateTemporalOverlay(rawChartOrBirth, rawViewDate, optRes.options);
@@ -555,10 +720,14 @@ export function evaluateTemporalFormationDynamics(rawChartOrBirth, rawViewDate, 
   const natalContradictionSignals = [];
   const periodContradictionSignals = [];
 
-  // Process formationsV3 (including FD-P3-28)
+  // Process formationsV3 (including FD-P3-28):
+  // Only formations whose structural status actually matches (APPLIES / APPLIES_UNDER_CONVENTION with non-empty
+  // matchedAnchors and without an open VARIANT_CONFLICT_OPEN hold) emit temporal interactions and contradiction
+  // signals. Unmatched UNRESOLVED / CONTESTED / conflictHold formations are recorded separately as non-active holds.
   let fdP328Summary = null;
   const defById = new Map(TRUSTED_FORMATION_DEFINITIONS.map((d) => [d.definitionId, d]));
-  const liveV3Results = (v3Batch.results ?? []).filter((r) => LIVE_V3_STATUSES.has(r.status));
+  const matchedV3Results = [];
+  const unresolvedFormationHolds = [];
 
   for (const res of v3Batch.results ?? []) {
     const def = defById.get(res.definitionId);
@@ -575,7 +744,9 @@ export function evaluateTemporalFormationDynamics(rawChartOrBirth, rawViewDate, 
         formationId: def?.formationId ?? 'combo_28',
         name: def?.name ?? 'Phiếm Thủy Đào Hoa',
         natalStatus: res.status,
+        natalValence: resolveFormationValence('formationsV3', 'FD-P3-28', res.status),
         anchors: [...anchors],
+        matchedAnchors: [...(res.matchedAnchors ?? [])],
         menhBranchId,
         arrivals,
         effectiveResolution: 'UNRESOLVED',
@@ -585,10 +756,34 @@ export function evaluateTemporalFormationDynamics(rawChartOrBirth, rawViewDate, 
       };
     }
 
-    if (!LIVE_V3_STATUSES.has(res.status)) continue;
+    const reasonCodes = Array.isArray(res.reasonCodes) ? res.reasonCodes : [];
+    const matchedAnchors = Array.isArray(res.matchedAnchors) ? res.matchedAnchors : [];
+    const hasConflictHold = reasonCodes.some((c) => c.startsWith('VARIANT_CONFLICT_OPEN:'));
+    const heldNonMatch =
+      res.heldStructuralStatus === 'DOES_NOT_APPLY' || reasonCodes.includes('CONDITION_NOT_MET');
 
-    const natalPolarity = ADVERSE_NATAL_V3_FORMATION_IDS.has(res.formationId) ? 'UNFAVOURABLE' : 'FAVOURABLE';
-    for (const anchor of anchors) {
+    if (UNRESOLVED_V3_STATUSES.has(res.status) || hasConflictHold) {
+      unresolvedFormationHolds.push({
+        sourceCatalog: 'formationsV3',
+        definitionId: res.definitionId,
+        formationId: res.formationId,
+        name: def?.name ?? res.formationId,
+        natalStatus: res.status,
+        natalValence: resolveFormationValence('formationsV3', res.definitionId, res.status),
+        matchedAnchors: [...matchedAnchors],
+        reasonCodes: [...reasonCodes],
+        phantomInteractionPrevented: true,
+      });
+      continue;
+    }
+
+    if (!MATCHED_V3_STATUSES.has(res.status) || matchedAnchors.length === 0 || heldNonMatch) {
+      continue;
+    }
+
+    matchedV3Results.push(res);
+    const natalPolarity = resolveFormationValence('formationsV3', res.definitionId, res.status);
+    for (const anchor of matchedAnchors) {
       const anchorPalace = anchor === 'than' ? thanPalace : palaceByFunction.get(anchor);
       if (!anchorPalace) continue;
       const arrivals = collectArrivalsAtBranch(anchorPalace.branchId, overlay);
@@ -602,6 +797,7 @@ export function evaluateTemporalFormationDynamics(rawChartOrBirth, rawViewDate, 
         formationId: res.formationId,
         name: def?.name ?? res.formationId,
         natalStatus: res.status,
+        natalValence: natalPolarity,
         anchorFunctionId: anchor,
         anchorBranchId: anchorPalace.branchId,
         anchorBranchName: DIA_CHI[anchorPalace.branchId],
@@ -663,7 +859,7 @@ export function evaluateTemporalFormationDynamics(rawChartOrBirth, rawViewDate, 
     const anchorBranchId = r.targetBranchId ?? r.menhBranchId;
     if (!Number.isSafeInteger(anchorBranchId)) continue;
     const arrivals = collectArrivalsAtBranch(anchorBranchId, overlay);
-    const natalPolarity = r.state === 'PHA_CACH_BROKEN' ? 'UNFAVOURABLE' : 'FAVOURABLE';
+    const natalPolarity = resolveFormationValence('wave12FormationsExt', r.formationKey, r.state);
     const state = classifyInteractionState({ natalPolarity, arrivals });
     if (!state) continue;
 
@@ -674,6 +870,7 @@ export function evaluateTemporalFormationDynamics(rawChartOrBirth, rawViewDate, 
       formationId: r.combinationId,
       name: r.name,
       natalStatus: r.state,
+      natalValence: natalPolarity,
       anchorFunctionId: r.targetAnchor ?? 'menh',
       anchorBranchId,
       anchorBranchName: DIA_CHI[anchorBranchId],
@@ -697,7 +894,7 @@ export function evaluateTemporalFormationDynamics(rawChartOrBirth, rawViewDate, 
   for (const r of liveWave16) {
     if (!menhPalace) continue;
     const arrivals = collectArrivalsAtBranch(menhPalace.branchId, overlay);
-    const natalPolarity = r.state === 'PHA_CACH' ? 'UNFAVOURABLE' : 'FAVOURABLE';
+    const natalPolarity = resolveFormationValence('wave16FormationsExt', r.formationKey, r.state);
     const state = classifyInteractionState({ natalPolarity, arrivals });
     if (!state) continue;
 
@@ -708,6 +905,7 @@ export function evaluateTemporalFormationDynamics(rawChartOrBirth, rawViewDate, 
       formationId: r.combinationId,
       name: r.name,
       natalStatus: r.state,
+      natalValence: natalPolarity,
       anchorFunctionId: 'menh',
       anchorBranchId: menhPalace.branchId,
       anchorBranchName: DIA_CHI[menhPalace.branchId],
@@ -818,12 +1016,14 @@ export function evaluateTemporalFormationDynamics(rawChartOrBirth, rawViewDate, 
     combo21Dynamics,
     natalFormationCounts: {
       formationsV3CatalogCount: TRUSTED_FORMATION_DEFINITIONS.length,
-      formationsV3LiveCount: liveV3Results.length,
+      formationsV3MatchedCount: matchedV3Results.length,
+      formationsV3UnresolvedHoldCount: unresolvedFormationHolds.length,
       wave12CatalogCount: WAVE12_FORMATION_CATALOG.length,
       wave12LiveCount: liveWave12.length,
       wave16CatalogCount: WAVE16_FORMATION_CATALOG.length,
       wave16LiveCount: liveWave16.length,
     },
+    unresolvedFormationHolds,
     interactions,
     countsByInteractionState,
     contradictions,

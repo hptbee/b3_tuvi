@@ -19,11 +19,18 @@ import {
   evaluateNatalVsTemporalContradictions,
 } from '../../../../backend/private/phiTinh/temporalMultiPlateOverlay.js';
 import {
+  FORMATION_VALENCE_MAP_V3,
+  FORMATION_VALENCE_MAP_W12,
+  FORMATION_VALENCE_MAP_W16,
   TEMPORAL_FORMATION_DYNAMICS_GOVERNANCE_LOCKS,
   TEMPORAL_FORMATION_DYNAMICS_SCHEMA,
   TEMPORAL_FORMATION_INTERACTION_STATES,
   evaluateTemporalFormationDynamics,
+  resolveFormationValence,
 } from '../../../../backend/private/trungChau60/temporalFormationDynamics.js';
+import { TRUSTED_FORMATION_DEFINITIONS } from '../../../../backend/src/knowledge/semantics/formationsV3/catalogV1.js';
+import { WAVE12_FORMATION_CATALOG } from '../../../../backend/private/trungChau60/wave12FormationsExt.js';
+import { WAVE16_FORMATION_CATALOG } from '../../../../backend/private/trungChau60/wave16FormationsExt.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -250,7 +257,7 @@ function buildAndVerifyArtifact() {
   assert.equal(lateTyOv.singleChartSelectionForbidden, true);
   assert.equal(lateTyDyn.dynamicsState, 'UNCERTAIN_TEMPORAL_BOUNDARY');
 
-  // 4d. +/-1 canh gio boundary uncertainty
+  // 4d. +/-1 canh gio boundary uncertainty (including F6: exact 01:00 -> lower candidate hour 0 early-Ty on same civilDate)
   const canhGioBirth = { year: 1990, month: 6, day: 15, hour: 7, minute: 0, gender: 1 };
   const canhGioDeg = evaluateHourAndCalendarUncertaintyDegradation(canhGioBirth, view2026PostTet);
   assertCleanPayload(canhGioDeg, 'canhGioDeg');
@@ -258,6 +265,118 @@ function buildAndVerifyArtifact() {
   assert.equal(canhGioDeg.canSelectSingleChart, false);
   assert.equal(canhGioDeg.hourBoundary.hourStatus, 'DUAL_CANDIDATE_CANH_GIO_BOUNDARY');
   assert.equal(canhGioDeg.dualCandidates.length, 2);
+
+  const canhGio0100Deg = evaluateHourAndCalendarUncertaintyDegradation(
+    { year: 1990, month: 6, day: 15, hour: 1, minute: 0, gender: 1 },
+    view2026PostTet,
+  );
+  assertCleanPayload(canhGio0100Deg, 'canhGio0100Deg');
+  assert.equal(canhGio0100Deg.degradationState, 'UNRESOLVED');
+  assert.equal(canhGio0100Deg.dualCandidates[0].hour, 0);
+  assert.equal(canhGio0100Deg.dualCandidates[0].hourBranchId, 1);
+  assert.deepEqual(canhGio0100Deg.dualCandidates[0].civilDate, { year: 1990, month: 6, day: 15 });
+  assert.equal(canhGio0100Deg.dualCandidates[1].hour, 1);
+  assert.equal(canhGio0100Deg.dualCandidates[1].hourBranchId, 2);
+
+  // 4d-bis. F5: Symmetric post-Tet pre-Feb-4 divergence window (2025-01-29..2025-02-03)
+  const postTetPreLapXuanDeg = evaluateHourAndCalendarUncertaintyDegradation(birth1984, { year: 2025, month: 1, day: 30 });
+  const lapXuanExactDeg = evaluateHourAndCalendarUncertaintyDegradation(birth1984, { year: 2025, month: 2, day: 4 });
+  assertCleanPayload(postTetPreLapXuanDeg, 'postTetPreLapXuanDeg');
+  assertCleanPayload(lapXuanExactDeg, 'lapXuanExactDeg');
+  assert.equal(overlayPreTet.uncertaintyDegradation.viewCalendar.tetVsLapXuanDivergenceSide, 'PRE_TET_POST_LAP_XUAN');
+  assert.equal(postTetPreLapXuanDeg.viewCalendar.tetVsLapXuanDivergenceWindow, true);
+  assert.equal(postTetPreLapXuanDeg.viewCalendar.tetVsLapXuanDivergenceSide, 'POST_TET_PRE_LAP_XUAN');
+  assert.equal(lapXuanExactDeg.viewCalendar.tetVsLapXuanDivergenceWindow, false);
+  assert.equal(lapXuanExactDeg.viewCalendar.tetVsLapXuanDivergenceSide, null);
+
+  // 4d-ter. F4: Valid 12th-decade ages 121..cucNumber+119 resolve IN_RANGE with placed branches (1984 Cuc 6 -> 116..125)
+  const overlay12thDecade123 = evaluateMultiPlateTemporalOverlay(chart1984, view2026PostTet, { nominalAge: 123 });
+  assertCleanPayload(overlay12thDecade123, 'overlay12thDecade123');
+  assert.equal(overlay12thDecade123.layers.DAI_VAN.boundsStatus, 'IN_RANGE');
+  assert.equal(overlay12thDecade123.layers.DAI_VAN.nominalAge, 123);
+  assert.ok(Number.isSafeInteger(overlay12thDecade123.layers.DAI_VAN.dv1Candidate.branchId));
+  assert.ok(Number.isSafeInteger(overlay12thDecade123.layers.DAI_VAN.dv4Candidate.branchId));
+  assert.equal(overlay12thDecade123.layers.DAI_VAN.dv4Candidate.status, 'branch_placed');
+
+  // 4d-quater. F3 / SEC-02: Missing/undefined/null rawViewDate fails closed (never throws TypeError)
+  const missingViewOv = evaluateMultiPlateTemporalOverlay(chart1984);
+  const undefViewOv = evaluateMultiPlateTemporalOverlay(chart1984, undefined);
+  const nullViewOv = evaluateMultiPlateTemporalOverlay(chart1984, null);
+  const missingViewDyn = evaluateTemporalFormationDynamics(chart1984);
+  for (const [label, res] of [
+    ['missingViewOv', missingViewOv],
+    ['undefViewOv', undefViewOv],
+    ['nullViewOv', nullViewOv],
+    ['missingViewDyn', missingViewDyn],
+  ]) {
+    assertCleanPayload(res, label);
+    assert.equal(res.ok, false, `${label}: ok === false`);
+    assert.equal(res.outcome, 'BLOCKED', `${label}: outcome === BLOCKED`);
+    assert.equal(res.reasonCode, 'INVALID_VIEW_DATE', `${label}: reasonCode === INVALID_VIEW_DATE`);
+    assert.equal(res.errorCode, 'INVALID_VIEW_DATE', `${label}: errorCode === INVALID_VIEW_DATE`);
+  }
+
+  // 4d-quinquies. SEC-01 & SEC-03: Hostile Array element getter, sparse 1e9 array, >4096 node graph, and Proxy authority
+  let arrayGetterFired = false;
+  const hostileArray = [];
+  Object.defineProperty(hostileArray, '0', {
+    enumerable: true,
+    configurable: true,
+    get() {
+      arrayGetterFired = true;
+      return { year: 1984 };
+    },
+  });
+  const hostileArrOv = evaluateMultiPlateTemporalOverlay({ year: 1984, month: 4, day: 18, hour: 1, gender: 1, extra: hostileArray }, view2026PostTet);
+  const hostileArrDyn = evaluateTemporalFormationDynamics({ year: 1984, month: 4, day: 18, hour: 1, gender: 1, extra: hostileArray }, view2026PostTet);
+  assertCleanPayload(hostileArrOv, 'hostileArrOv');
+  assertCleanPayload(hostileArrDyn, 'hostileArrDyn');
+  assert.equal(arrayGetterFired, false, 'SEC-01: hostile array getter must never fire');
+  assert.equal(hostileArrOv.outcome, 'BLOCKED');
+  assert.equal(hostileArrOv.reasonCode, 'ACCESSOR_OR_NON_ENUMERABLE_REJECTED');
+  assert.equal(hostileArrDyn.outcome, 'BLOCKED');
+  assert.equal(hostileArrDyn.reasonCode, 'ACCESSOR_OR_NON_ENUMERABLE_REJECTED');
+
+  const sparseArray = [];
+  sparseArray.length = 1e9;
+  const sparseOv = evaluateMultiPlateTemporalOverlay({ year: 1984, month: 4, day: 18, hour: 1, gender: 1, extra: sparseArray }, view2026PostTet);
+  const sparseDyn = evaluateTemporalFormationDynamics({ year: 1984, month: 4, day: 18, hour: 1, gender: 1, extra: sparseArray }, view2026PostTet);
+  assertCleanPayload(sparseOv, 'sparseOv');
+  assertCleanPayload(sparseDyn, 'sparseDyn');
+  assert.equal(sparseOv.outcome, 'BLOCKED');
+  assert.equal(sparseOv.reasonCode, 'INPUT_KEY_LIMIT_EXCEEDED');
+  assert.equal(sparseDyn.outcome, 'BLOCKED');
+  assert.equal(sparseDyn.reasonCode, 'INPUT_KEY_LIMIT_EXCEEDED');
+
+  const hugeGraph = { items: Array.from({ length: 1500 }, (_, i) => ({ a: i, b: i + 1, c: i + 2 })) };
+  const hugeOv = evaluateMultiPlateTemporalOverlay(hugeGraph, view2026PostTet);
+  const hugeDyn = evaluateTemporalFormationDynamics(hugeGraph, view2026PostTet);
+  assertCleanPayload(hugeOv, 'hugeOv');
+  assertCleanPayload(hugeDyn, 'hugeDyn');
+  assert.equal(hugeOv.outcome, 'BLOCKED');
+  assert.equal(hugeOv.reasonCode, 'INPUT_NODE_LIMIT_EXCEEDED');
+  assert.equal(hugeDyn.outcome, 'BLOCKED');
+  assert.equal(hugeDyn.reasonCode, 'INPUT_NODE_LIMIT_EXCEEDED');
+
+  let proxyTrapFired = false;
+  const proxyAuthority = new Proxy(
+    {},
+    {
+      get() {
+        proxyTrapFired = true;
+        return undefined;
+      },
+    },
+  );
+  const proxyAuthOv = evaluateMultiPlateTemporalOverlay(chart1984, view2026PostTet, { authority: proxyAuthority });
+  const proxyAuthDyn = evaluateTemporalFormationDynamics(chart1984, view2026PostTet, { authority: proxyAuthority });
+  assertCleanPayload(proxyAuthOv, 'proxyAuthOv');
+  assertCleanPayload(proxyAuthDyn, 'proxyAuthDyn');
+  assert.equal(proxyTrapFired, false, 'SEC-03: proxy authority trap must never fire');
+  assert.equal(proxyAuthOv.outcome, 'BLOCKED');
+  assert.equal(proxyAuthOv.reasonCode, 'PROXY_INPUT_REJECTED');
+  assert.equal(proxyAuthDyn.outcome, 'BLOCKED');
+  assert.equal(proxyAuthDyn.reasonCode, 'PROXY_INPUT_REJECTED');
 
   // 4e. HOUR_UNKNOWN fail-closed
   const hourUnknownBirth = { year: 1990, month: 6, day: 15, hour: null, gender: 1 };
@@ -348,16 +467,36 @@ function buildAndVerifyArtifact() {
   assert.equal(contradictionSample.precedenceSplit.winnerPrecedence, null);
 
   // ---------------------------------------------------------------------------
-  // 6. General Temporal Formation Dynamics (FD-P3-28, formationsV3, wave12/16, combo_21)
+  // 6. General Temporal Formation Dynamics (F1 valence, F2 no phantom UNRESOLVED holds, FD-P3-28, combo_21)
   // ---------------------------------------------------------------------------
+  // F1: Explicit verified valence map coverage and zero polarity inversion
+  assert.equal(Object.keys(FORMATION_VALENCE_MAP_V3).length, TRUSTED_FORMATION_DEFINITIONS.length);
+  assert.equal(Object.keys(FORMATION_VALENCE_MAP_W12).length, WAVE12_FORMATION_CATALOG.length);
+  assert.equal(Object.keys(FORMATION_VALENCE_MAP_W16).length, WAVE16_FORMATION_CATALOG.length);
+  assert.equal(resolveFormationValence('formationsV3', 'FD-04', 'APPLIES'), 'FAVOURABLE'); // combo_09 Nguyet Lang Thien Mon
+  assert.equal(resolveFormationValence('formationsV3', 'FD-05', 'APPLIES'), 'FAVOURABLE'); // combo_59 Quan Than Khanh Hoi
+  assert.equal(resolveFormationValence('formationsV3', 'FD-02', 'APPLIES'), 'NEUTRAL');    // combo_32 Menh VCD
+  assert.equal(resolveFormationValence('formationsV3', 'FD-C40', 'APPLIES'), 'MIXED');     // combo_40 Anh Tinh Nhap Mieu
+  for (const advId of ['FD-P58', 'FD-P57', 'FD-P3-25', 'FD-P3-27', 'FD-P3-28', 'FD-V26A', 'FD-V48A', 'FD-C24', 'FD-C29', 'FD-C49', 'FD-C60A']) {
+    assert.equal(resolveFormationValence('formationsV3', advId, 'APPLIES'), 'UNFAVOURABLE', `F1 adverse V3 ${advId}`);
+  }
+  assert.equal(resolveFormationValence('wave12FormationsExt', 'WF12-09', 'THANH_CACH'), 'UNFAVOURABLE'); // combo_30
+  assert.equal(resolveFormationValence('wave12FormationsExt', 'WF12-01', 'PHA_CACH_CONDITIONAL'), 'MIXED');
+  assert.equal(resolveFormationValence('wave16FormationsExt', 'WF16-02', 'DAC_CACH'), 'UNFAVOURABLE');   // combo_23
+  assert.equal(resolveFormationValence('wave16FormationsExt', 'WF16-01', 'BINH_THUONG'), 'NEUTRAL');
+  assert.equal(resolveFormationValence('formationsV3', 'UNKNOWN_FUTURE_ID', 'APPLIES'), 'UNRESOLVED');
+
   const dyn1984 = evaluateTemporalFormationDynamics(chart1984, view2026PostTet);
   const dyn1988 = evaluateTemporalFormationDynamics(chart1988, view2026PostTet);
   const dyn1990 = evaluateTemporalFormationDynamics(birth1990, view2026PostTet);
+  const dyn1992 = evaluateTemporalFormationDynamics({ year: 1992, month: 11, day: 3, hour: 0, gender: -1 }, view2026PostTet);
   assertCleanPayload(dyn1984, 'dyn1984');
   assertCleanPayload(dyn1988, 'dyn1988');
   assertCleanPayload(dyn1990, 'dyn1990');
+  assertCleanPayload(dyn1992, 'dyn1992');
   assert.equal(dyn1984.autoPhaCachLabellingForbidden, true);
   assert.equal(dyn1984.fdP328Summary.definitionId, 'FD-P3-28');
+  assert.equal(dyn1984.fdP328Summary.natalValence, 'UNFAVOURABLE');
   assert.equal(dyn1984.fdP328Summary.effectiveResolution, 'UNRESOLVED');
   assert.equal(dyn1984.fdP328Summary.autoPhaCachApplied, false);
   assert.equal(dyn1984.combo21Dynamics.prototypeDefaultState, 'UNRESOLVED');
@@ -365,10 +504,16 @@ function buildAndVerifyArtifact() {
   assert.equal(dyn1984.combo21Dynamics.effectiveResolution, 'UNRESOLVED');
   assert.equal(dyn1984.combo21Dynamics.gateReasonCode, 'D7_INTERPRETATION_NOT_ADOPTED');
   assert.equal(dyn1984.natalFormationCounts.formationsV3CatalogCount, 46);
+  assert.equal(dyn1984.natalFormationCounts.formationsV3MatchedCount, 0);
+  assert.ok(dyn1984.natalFormationCounts.formationsV3UnresolvedHoldCount > 0);
+  assert.equal(dyn1984.interactions.filter((i) => i.sourceCatalog === 'formationsV3').length, 0, 'F2: 0 phantom V3 interactions when unmatched/UNRESOLVED');
+  assert.equal(dyn1984.unresolvedFormationHolds.length, dyn1984.natalFormationCounts.formationsV3UnresolvedHoldCount);
+  assert.equal(dyn1992.natalFormationCounts.formationsV3MatchedCount, 1); // FD-02 combo_32 matched at menh
   assert.equal(dyn1984.natalFormationCounts.wave12CatalogCount, 12);
   assert.equal(dyn1984.natalFormationCounts.wave16CatalogCount, 10);
   assert.equal(auditTemporalThreePlateOutput(dyn1984).ok, true);
-  for (const item of [...dyn1984.interactions, ...dyn1988.interactions, ...dyn1990.interactions]) {
+  assert.equal(auditTemporalThreePlateOutput(dyn1992).ok, true);
+  for (const item of [...dyn1984.interactions, ...dyn1988.interactions, ...dyn1990.interactions, ...dyn1992.interactions]) {
     assert.ok(TEMPORAL_FORMATION_INTERACTION_STATES.includes(item.state), `valid state ${item.state}`);
     assert.equal(item.effectiveResolution, 'UNRESOLVED');
     assert.equal(item.autoPhaCachApplied, false);
@@ -396,9 +541,6 @@ function buildAndVerifyArtifact() {
       ),
       'backend/private/trungChau60/temporalFormationDynamics.js': sha256Lf(
         path.join(REPO_ROOT, 'backend/private/trungChau60/temporalFormationDynamics.js'),
-      ),
-      'docs/engineering/research-wave26/temporal-multiplate-engine/CARBON_HIGH_D7_TEMPORAL_ADOPTION_PACKAGE.md': sha256Lf(
-        path.join(__dirname, 'CARBON_HIGH_D7_TEMPORAL_ADOPTION_PACKAGE.md'),
       ),
     },
     verificationSummary: {
@@ -428,16 +570,39 @@ function buildAndVerifyArtifact() {
         preTetLunarYear: overlayPreTet.view.viewingLunarYear,
         preTetYearStemBranch: `${overlayPreTet.view.yearStem} ${overlayPreTet.view.yearBranch}`,
         preTetDivergenceWindow: overlayPreTet.uncertaintyDegradation.viewCalendar.tetVsLapXuanDivergenceWindow,
+        preTetDivergenceSide: overlayPreTet.uncertaintyDegradation.viewCalendar.tetVsLapXuanDivergenceSide,
         tetCivilDate: view2026PostTet,
         tetLunarYear: overlayDefault.view.viewingLunarYear,
         tetYearStemBranch: `${overlayDefault.view.yearStem} ${overlayDefault.view.yearBranch}`,
         tetDivergenceWindow: overlayDefault.uncertaintyDegradation.viewCalendar.tetVsLapXuanDivergenceWindow,
+        postTetPreLapXuanCivilDate: { year: 2025, month: 1, day: 30 },
+        postTetPreLapXuanDivergenceWindow: postTetPreLapXuanDeg.viewCalendar.tetVsLapXuanDivergenceWindow,
+        postTetPreLapXuanDivergenceSide: postTetPreLapXuanDeg.viewCalendar.tetVsLapXuanDivergenceSide,
       },
       daiVanBoundsVerification: {
         preCucNominalAge: overlayPreCuc.layers.DAI_VAN.nominalAge,
         preCucBoundsStatus: overlayPreCuc.layers.DAI_VAN.boundsStatus,
+        valid12thDecadeAge123BoundsStatus: overlay12thDecade123.layers.DAI_VAN.boundsStatus,
+        valid12thDecadeAge123Dv1BranchId: overlay12thDecade123.layers.DAI_VAN.dv1Candidate.branchId,
+        valid12thDecadeAge123Dv4BranchId: overlay12thDecade123.layers.DAI_VAN.dv4Candidate.branchId,
         post12thNominalAge: overlayPost12.layers.DAI_VAN.nominalAge,
         post12thBoundsStatus: overlayPost12.layers.DAI_VAN.boundsStatus,
+      },
+      securityAndBoundaryRegressions: {
+        f1ValenceMapSizes: {
+          v3: Object.keys(FORMATION_VALENCE_MAP_V3).length,
+          w12: Object.keys(FORMATION_VALENCE_MAP_W12).length,
+          w16: Object.keys(FORMATION_VALENCE_MAP_W16).length,
+        },
+        f2ZeroPhantomV3InteractionsOn1984: dyn1984.interactions.filter((i) => i.sourceCatalog === 'formationsV3').length === 0,
+        f2MatchedV3On1992Count: dyn1992.natalFormationCounts.formationsV3MatchedCount,
+        f3MissingViewDateErrorCode: missingViewOv.errorCode,
+        f6Hour0100LowerCandidateHour: canhGio0100Deg.dualCandidates[0].hour,
+        sec01HostileArrayGetterFired: arrayGetterFired,
+        sec01SparseArrayReasonCode: sparseOv.reasonCode,
+        sec01HugeGraphReasonCode: hugeOv.reasonCode,
+        sec03ProxyAuthorityTrapFired: proxyTrapFired,
+        sec03ProxyAuthorityReasonCode: proxyAuthOv.reasonCode,
       },
       uncertaintyDegradationVerification: {
         lunarYearUncertainDatesVerifiedCount: lunarYearUncertainResults.length,
@@ -524,12 +689,18 @@ const artifact = buildAndVerifyArtifact();
 const serialized = stableJson(artifact);
 assert.equal(serialized.includes('\r'), false, 'serialized JSON must be LF-only');
 
+const artifactSha256 = createHash('sha256').update(serialized, 'utf8').digest('hex');
+
 if (isCheck) {
   const existing = readFileSync(ARTIFACT_PATH, 'utf8');
   assert.equal(existing.includes('\r'), false, 'committed JSON must be LF-only');
   assert.equal(existing, serialized, 'committed wave26-temporal-multiplate-engine.v1.json does not match recomputed artifact');
-  process.stdout.write(`${JSON.stringify({ ok: true, mode: 'check', datedEventProblems: 0, artifactSha256: createHash('sha256').update(serialized, 'utf8').digest('hex') })}\n`);
+  const readmeText = readFileSync(path.join(__dirname, 'README.md'), 'utf8');
+  const pkgDocText = readFileSync(path.join(__dirname, 'CARBON_HIGH_D7_TEMPORAL_ADOPTION_PACKAGE.md'), 'utf8');
+  assert.equal(readmeText.includes(artifactSha256), true, 'README.md must pin exact artifactSha256');
+  assert.equal(pkgDocText.includes(artifactSha256), true, 'CARBON_HIGH_D7_TEMPORAL_ADOPTION_PACKAGE.md must pin exact artifactSha256');
+  process.stdout.write(`${JSON.stringify({ ok: true, mode: 'check', datedEventProblems: 0, artifactSha256 })}\n`);
 } else {
   writeFileSync(ARTIFACT_PATH, serialized, 'utf8');
-  process.stdout.write(`${JSON.stringify({ ok: true, mode: 'write', datedEventProblems: 0, artifactSha256: createHash('sha256').update(serialized, 'utf8').digest('hex') })}\n`);
+  process.stdout.write(`${JSON.stringify({ ok: true, mode: 'write', datedEventProblems: 0, artifactSha256 })}\n`);
 }

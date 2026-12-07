@@ -9,7 +9,7 @@
 - General temporal formation dynamics module: [temporalFormationDynamics.js](../../../../backend/private/trungChau60/temporalFormationDynamics.js)
 - Bounded Carbon High D-7 adoption specification (Anti 1 handoff): [CARBON_HIGH_D7_TEMPORAL_ADOPTION_PACKAGE.md](./CARBON_HIGH_D7_TEMPORAL_ADOPTION_PACKAGE.md)
 - Deterministic builder & `--check` verifier: [build-and-verify.mjs](./build-and-verify.mjs)
-- Committed verification artifact: [wave26-temporal-multiplate-engine.v1.json](./wave26-temporal-multiplate-engine.v1.json)
+- Committed verification artifact: [wave26-temporal-multiplate-engine.v1.json](./wave26-temporal-multiplate-engine.v1.json) (`artifactSha256`: `a61ea72a57cd3ef9d5e20a9854fd99e7ff40b2a866c9687942802618f7a97c86`)
 
 ## Verified Capabilities
 

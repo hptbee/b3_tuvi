@@ -23,9 +23,8 @@
     "temporalFormationDynamics": "b3.private.trung-chau-temporal-formation-dynamics/1"
   },
   "sourceFileSha256": {
-    "backend/private/phiTinh/temporalMultiPlateOverlay.js": "58975804780f98da158df32f81ba887196e826652493708fd51385eb0cfa0017",
-    "backend/private/trungChau60/temporalFormationDynamics.js": "7817f14a66051377e05502dbffe4d25e8d99303e9d196512d33e1192d1ce3f82",
-    "docs/engineering/research-wave26/temporal-multiplate-engine/CARBON_HIGH_D7_TEMPORAL_ADOPTION_PACKAGE.md": "2c342ba2c0361a2b7b7fb0f47ddd8c5c03e91387c3fc8edfb40ef2d29b5f6b62"
+    "backend/private/phiTinh/temporalMultiPlateOverlay.js": "b8fc3c3dd707607df1207ef80c4525b59170175e70178ec9e6278f6bd4d6bf6d",
+    "backend/private/trungChau60/temporalFormationDynamics.js": "475ca5d929bbcdd8e417c30390d62cc52512cec6aaabca2beaedf3c80ffc55d7"
   },
   "verificationSummary": {
     "datedEventProblemsCount": 0,
@@ -63,6 +62,7 @@
       "preTetLunarYear": 2025,
       "preTetYearStemBranch": "Ất Tị",
       "preTetDivergenceWindow": true,
+      "preTetDivergenceSide": "PRE_TET_POST_LAP_XUAN",
       "tetCivilDate": {
         "year": 2026,
         "month": 2,
@@ -70,13 +70,39 @@
       },
       "tetLunarYear": 2026,
       "tetYearStemBranch": "Bính Ngọ",
-      "tetDivergenceWindow": false
+      "tetDivergenceWindow": false,
+      "postTetPreLapXuanCivilDate": {
+        "year": 2025,
+        "month": 1,
+        "day": 30
+      },
+      "postTetPreLapXuanDivergenceWindow": true,
+      "postTetPreLapXuanDivergenceSide": "POST_TET_PRE_LAP_XUAN"
     },
     "daiVanBoundsVerification": {
       "preCucNominalAge": 3,
       "preCucBoundsStatus": "BEFORE_FIRST_PERIOD_PRE_CUC",
+      "valid12thDecadeAge123BoundsStatus": "IN_RANGE",
+      "valid12thDecadeAge123Dv1BranchId": 4,
+      "valid12thDecadeAge123Dv4BranchId": 3,
       "post12thNominalAge": 123,
       "post12thBoundsStatus": "AFTER_LAST_PERIOD_POST_12TH_DECADE"
+    },
+    "securityAndBoundaryRegressions": {
+      "f1ValenceMapSizes": {
+        "v3": 46,
+        "w12": 12,
+        "w16": 10
+      },
+      "f2ZeroPhantomV3InteractionsOn1984": true,
+      "f2MatchedV3On1992Count": 1,
+      "f3MissingViewDateErrorCode": "INVALID_VIEW_DATE",
+      "f6Hour0100LowerCandidateHour": 0,
+      "sec01HostileArrayGetterFired": false,
+      "sec01SparseArrayReasonCode": "INPUT_KEY_LIMIT_EXCEEDED",
+      "sec01HugeGraphReasonCode": "INPUT_NODE_LIMIT_EXCEEDED",
+      "sec03ProxyAuthorityTrapFired": false,
+      "sec03ProxyAuthorityReasonCode": "PROXY_INPUT_REJECTED"
     },
     "uncertaintyDegradationVerification": {
       "lunarYearUncertainDatesVerifiedCount": 4,
@@ -180,7 +206,8 @@
       "combo21GateReasonCode": "D7_INTERPRETATION_NOT_ADOPTED",
       "catalogCounts": {
         "formationsV3CatalogCount": 46,
-        "formationsV3LiveCount": 22,
+        "formationsV3MatchedCount": 0,
+        "formationsV3UnresolvedHoldCount": 22,
         "wave12CatalogCount": 12,
         "wave12LiveCount": 0,
         "wave16CatalogCount": 10,
@@ -188,24 +215,24 @@
       },
       "sampleInteractionCounts": {
         "chart1984": {
-          "NATAL_REINFORCED_IN_PERIOD": 22,
-          "TEMPORAL_FORMATION_TRIGGER_CANDIDATE": 11,
+          "NATAL_REINFORCED_IN_PERIOD": 0,
+          "TEMPORAL_FORMATION_TRIGGER_CANDIDATE": 0,
           "TEMPORAL_DISRUPTION_SIGNAL": 0,
           "CONTRADICTORY_NATAL_AND_TEMPORAL_EVIDENCE": 0,
           "UNCERTAIN_TEMPORAL_BOUNDARY": 0
         },
         "chart1988": {
           "NATAL_REINFORCED_IN_PERIOD": 0,
-          "TEMPORAL_FORMATION_TRIGGER_CANDIDATE": 2,
-          "TEMPORAL_DISRUPTION_SIGNAL": 22,
-          "CONTRADICTORY_NATAL_AND_TEMPORAL_EVIDENCE": 11,
+          "TEMPORAL_FORMATION_TRIGGER_CANDIDATE": 4,
+          "TEMPORAL_DISRUPTION_SIGNAL": 0,
+          "CONTRADICTORY_NATAL_AND_TEMPORAL_EVIDENCE": 0,
           "UNCERTAIN_TEMPORAL_BOUNDARY": 0
         },
         "chart1990": {
           "NATAL_REINFORCED_IN_PERIOD": 0,
-          "TEMPORAL_FORMATION_TRIGGER_CANDIDATE": 0,
-          "TEMPORAL_DISRUPTION_SIGNAL": 23,
-          "CONTRADICTORY_NATAL_AND_TEMPORAL_EVIDENCE": 11,
+          "TEMPORAL_FORMATION_TRIGGER_CANDIDATE": 1,
+          "TEMPORAL_DISRUPTION_SIGNAL": 2,
+          "CONTRADICTORY_NATAL_AND_TEMPORAL_EVIDENCE": 0,
           "UNCERTAIN_TEMPORAL_BOUNDARY": 0
         }
       }

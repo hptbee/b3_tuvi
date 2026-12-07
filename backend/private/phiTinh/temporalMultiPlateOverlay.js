@@ -246,13 +246,22 @@ function parseIsoTuple(iso) {
   return { year: parts[0], month: parts[1], day: parts[2] };
 }
 
-function scanUnsafeOrSpoof(rawValue, { maxDepth = 10, allowAuthorityKey = false } = {}) {
+function scanUnsafeOrSpoof(
+  rawValue,
+  { maxDepth = 10, maxNodes = 4096, maxKeys = 2048, allowAuthorityKey = false } = {},
+) {
   const spoofFound = [];
   const seen = new WeakSet();
   let unsafeReason = null;
+  let visitedNodes = 0;
 
   const walk = (node, depth, isTop) => {
     if (unsafeReason !== null) return;
+    visitedNodes += 1;
+    if (visitedNodes > maxNodes) {
+      unsafeReason = 'INPUT_NODE_LIMIT_EXCEEDED';
+      return;
+    }
     if (depth > maxDepth) {
       unsafeReason = 'INPUT_DEPTH_EXCEEDED';
       return;
@@ -269,8 +278,36 @@ function scanUnsafeOrSpoof(rawValue, { maxDepth = 10, allowAuthorityKey = false 
     seen.add(node);
 
     if (Array.isArray(node)) {
+      if (Object.getPrototypeOf(node) !== Array.prototype) {
+        unsafeReason = 'NON_PLAIN_OBJECT_REJECTED';
+        return;
+      }
+      if (node.length > maxKeys) {
+        unsafeReason = 'INPUT_KEY_LIMIT_EXCEEDED';
+        return;
+      }
+      const own = Reflect.ownKeys(node);
+      if (own.length > maxKeys + 1) {
+        unsafeReason = 'INPUT_KEY_LIMIT_EXCEEDED';
+        return;
+      }
+      // Dense array check matching plainSnapshot.js: own keys must be '0'..'len-1' + 'length'.
+      if (own.length !== node.length + 1 || own[node.length] !== 'length') {
+        unsafeReason = 'SPARSE_OR_EXTRA_ARRAY_PROPERTY_REJECTED';
+        return;
+      }
       for (let i = 0; i < node.length; i += 1) {
-        walk(node[i], depth + 1, false);
+        const key = own[i];
+        if (typeof key !== 'string' || key !== String(i)) {
+          unsafeReason = 'SPARSE_OR_EXTRA_ARRAY_PROPERTY_REJECTED';
+          return;
+        }
+        const desc = Object.getOwnPropertyDescriptor(node, key);
+        if (!desc || !desc.enumerable || !Object.hasOwn(desc, 'value')) {
+          unsafeReason = 'ACCESSOR_OR_NON_ENUMERABLE_REJECTED';
+          return;
+        }
+        walk(desc.value, depth + 1, false);
         if (unsafeReason !== null) return;
       }
       return;
@@ -282,6 +319,10 @@ function scanUnsafeOrSpoof(rawValue, { maxDepth = 10, allowAuthorityKey = false 
     }
 
     const keys = Reflect.ownKeys(node);
+    if (keys.length > maxKeys) {
+      unsafeReason = 'INPUT_KEY_LIMIT_EXCEEDED';
+      return;
+    }
     for (const key of keys) {
       if (typeof key !== 'string' || FORBIDDEN_POISON_KEYS.has(key)) {
         unsafeReason = 'FORBIDDEN_KEY_REJECTED';
@@ -293,7 +334,11 @@ function scanUnsafeOrSpoof(rawValue, { maxDepth = 10, allowAuthorityKey = false 
         return;
       }
       if (isTop && allowAuthorityKey && key === 'authority') {
-        // Genuine domain-contract capabilities are opaque frozen objects validated by authority.js.
+        // Reject hostile Proxy authority up front; genuine domain capabilities are opaque frozen objects.
+        if (desc.value !== null && desc.value !== undefined && types.isProxy(desc.value)) {
+          unsafeReason = 'PROXY_INPUT_REJECTED';
+          return;
+        }
         continue;
       }
       if (SPOOF_KEYS.has(key)) {
@@ -631,7 +676,8 @@ export function evaluateHourAndCalendarUncertaintyDegradation(rawBirthInput, raw
       canSelectSingleChart = false;
       reasonCodes.push('HOUR_CANH_GIO_BOUNDARY_UNCERTAIN');
       affectedLayers.push('NATAL', 'DAI_VAN', 'LUU_NIEN', 'TIEU_VAN');
-      const prevHour = (rawHour + 22) % 24;
+      // At 01:00 (Suu start), the lower candidate on the same civilDate is early-Ty (hour 0), not late-Ty (hour 23).
+      const prevHour = rawHour === 1 ? 0 : (rawHour + 22) % 24;
       const prevBranchId = hourBranchIndex(prevHour);
       dualCandidates.push(
         {
@@ -715,15 +761,26 @@ export function evaluateHourAndCalendarUncertaintyDegradation(rawBirthInput, raw
         affectedLayers.push('DAI_VAN', 'LUU_NIEN', 'TIEU_VAN');
       }
 
-      // E-4b Tet vs Lap Xuan divergence window: civil date is after approximate Lap Xuan (Feb 4)
-      // while still in lunar month 12 of the prior lunar year (before Tet).
-      const tetVsLapXuanDivergenceWindow = Boolean(
+      // E-4b Tet vs Lap Xuan divergence window covers BOTH symmetric sides:
+      // 1) Pre-Tet, post-Lap-Xuan (Feb 4..Tet, lunarYear < civil year, e.g. 2026-02-16)
+      // 2) Post-Tet, pre-Lap-Xuan (Jan/Feb 1..3 when lunarYear === civil year, e.g. 2025-01-29..02-03)
+      const isPreTetPostLapXuan = Boolean(
         viewConv.ok
           && viewDate.month === 2
           && viewDate.day >= 4
-          && viewConv.lunar.lunarMonth === 12
           && viewConv.lunar.lunarYear < viewDate.year,
       );
+      const isPostTetPreLapXuan = Boolean(
+        viewConv.ok
+          && (viewDate.month === 1 || (viewDate.month === 2 && viewDate.day < 4))
+          && viewConv.lunar.lunarYear === viewDate.year,
+      );
+      const tetVsLapXuanDivergenceWindow = isPreTetPostLapXuan || isPostTetPreLapXuan;
+      const tetVsLapXuanDivergenceSide = isPreTetPostLapXuan
+        ? 'PRE_TET_POST_LAP_XUAN'
+        : isPostTetPreLapXuan
+          ? 'POST_TET_PRE_LAP_XUAN'
+          : null;
 
       viewCalendar = {
         valid: viewConv.ok && !(birthConv.ok && compareCivilDates(viewDate, birthDate) < 0),
@@ -740,6 +797,7 @@ export function evaluateHourAndCalendarUncertaintyDegradation(rawBirthInput, raw
         conventionReasons: [...viewEv.conventionReasons],
         futureDeltaTExtrapolated: viewEv.conventionReasons.includes(FUTURE_DELTA_T_REASON),
         tetVsLapXuanDivergenceWindow,
+        tetVsLapXuanDivergenceSide,
         e4bGateStatus: 'OPEN_TET_CONVENTION_ONLY',
       };
     }
@@ -1130,6 +1188,7 @@ function buildClosedOverlay(outcome, reasonCode, extra = {}) {
     ok: outcome !== 'BLOCKED',
     outcome,
     reasonCode,
+    errorCode: outcome === 'BLOCKED' ? reasonCode : null,
     presentation: TEMPORAL_PRESENTATION,
     scope004D7Ln1Authority: extra.scope004D7Ln1Authority ?? inspectScope004D7Ln1Authority(null),
     uncertaintyDegradation: extra.uncertaintyDegradation ?? null,
@@ -1159,6 +1218,9 @@ function validateOverlayOptions(rawOptions) {
     }
   }
   const authority = Object.hasOwn(rawOptions, 'authority') ? rawOptions.authority : null;
+  if (authority !== null && authority !== undefined && types.isProxy(authority)) {
+    return { ok: false, reasonCode: 'PROXY_INPUT_REJECTED' };
+  }
   const nominalAge = Object.hasOwn(rawOptions, 'nominalAge') ? rawOptions.nominalAge : undefined;
   if (nominalAge !== undefined && (!Number.isSafeInteger(nominalAge) || nominalAge < 1 || nominalAge > 125)) {
     return { ok: false, reasonCode: 'INVALID_NOMINAL_AGE' };
@@ -1205,6 +1267,11 @@ export function evaluateMultiPlateTemporalOverlay(rawChartOrBirth, rawViewDate, 
     return buildClosedOverlay('BLOCKED', viewScan.reasonCode, {
       scope004D7Ln1Authority: scope004Auth,
       ...(viewScan.spoofKeys.length ? { rejectedSpoofKeys: viewScan.spoofKeys } : {}),
+    });
+  }
+  if (rawViewDate === undefined || rawViewDate === null || !isPlainRecord(rawViewDate)) {
+    return buildClosedOverlay('BLOCKED', 'INVALID_VIEW_DATE', {
+      scope004D7Ln1Authority: scope004Auth,
     });
   }
 
@@ -1255,6 +1322,12 @@ export function evaluateMultiPlateTemporalOverlay(rawChartOrBirth, rawViewDate, 
     hour: birthObj.hour,
     gender: birthObj.gender,
   };
+  if (!uncertainty.viewCalendar || !uncertainty.viewCalendar.valid || !uncertainty.viewCalendar.civilDate) {
+    return buildClosedOverlay('BLOCKED', 'INVALID_VIEW_DATE', {
+      scope004D7Ln1Authority: scope004Auth,
+      uncertaintyDegradation: uncertainty,
+    });
+  }
   const viewDate = uncertainty.viewCalendar.civilDate;
 
   let cast;
@@ -1358,7 +1431,18 @@ export function evaluateMultiPlateTemporalOverlay(rawChartOrBirth, rawViewDate, 
     daiVanBoundsStatus = 'AFTER_LAST_PERIOD_POST_12TH_DECADE';
   }
 
-  const reqCmp = daiVanRes.ok ? daiVanRes.requestedAgeComparison : null;
+  // Support valid 12th-decade ages 121..cucNumber+119 via periods[11] so IN_RANGE never yields NOT_PLACED.
+  let reqCmp = null;
+  if (daiVanRes.ok) {
+    if (daiVanRes.requestedAgeComparison) {
+      reqCmp = daiVanRes.requestedAgeComparison;
+    } else if (daiVanBoundsStatus === 'IN_RANGE' && Array.isArray(daiVanRes.periods)) {
+      reqCmp =
+        daiVanRes.periods.find(
+          (p) => effectiveNominalAge >= p.startAge && effectiveNominalAge <= p.endAge,
+        ) ?? null;
+    }
+  }
   const menhPalace = chart.palaces.find((p) => p.functionId === 'menh');
   const thanPalace = chart.palaces.find((p) => p.isThan === true);
   const b3LttLayer = b3Eval.layers.find((l) => l.layerId === 'LUU_THAI_TUE');
