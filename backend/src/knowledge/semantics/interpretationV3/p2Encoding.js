@@ -10,7 +10,7 @@ import { getStarById } from '../../../engine/starCatalog.js';
 import {calculationDependencies} from './calculationDependencies.js';
 import { quanLocR2Family } from './quanLocSuccessors.js';
 import { palaceSuccessorFamily } from './palaceSuccessors.js';
-import { P2_REACHABLE_DECISION_KEYS, SUPPORTING_REACHABLE_DECISION_KEYS } from '../domainContracts/contracts.js';
+import { P2_REACHABLE_DECISION_KEYS, SUPPORTING_REACHABLE_DECISION_KEYS, MAJOR_COMPLETION_REACHABLE_DECISION_KEYS } from '../domainContracts/contracts.js';
 const pins = JSON.parse(readFileSync(new URL('./p2-registry-pins.v1.json', import.meta.url), 'utf8'));
 // Intrinsic compiler metadata only. The public gateway must never import the
 // private Wave1 filesystem loader or research packets, even without calling it.
@@ -97,6 +97,14 @@ export const TOAN_THU_J2_SOURCE=Object.freeze({sourceId:'ziwei-quanshu-iztro-tra
 // Canonical 79-star Level-C general-basis source for SUPPORTING_LEVEL_C_DERIVED units (OD-SUP-DERIVED-01).
 export const SUPPORTING_LEVELC_BASIS_SOURCE=Object.freeze({sourceId:'b3-supporting-star-release-v1-basis',editionId:'supporting-star-release.v1',
     path:'docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt',fileLfSha256:'b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51'});
+// Phase B1-B2 Major-Star Completion family (MDC-CT13/1 explicit + MDC-LEVELC-MAJOR/1 clean-room derived).
+const majorCompletionPins = JSON.parse(readFileSync(new URL('./major-completion-registry-pins.v1.json', import.meta.url), 'utf8'));
+freeze(majorCompletionPins);
+if(majorCompletionPins.families.some(f=>!['MAJOR_CT13_EXPLICIT','MAJOR_LEVEL_C_DERIVED'].includes(f.sourceKind)))throw Error('MAJOR_COMPLETION_FAMILY_INVALID');
+const majorCompletionFamilyMap = indexFamilies(majorCompletionPins.families);
+export function majorCompletionFamily(unitId){return majorCompletionFamilyMap.get(unitId)??null;}
+export const MAJOR_LEVELC_BASIS_SOURCE=Object.freeze({sourceId:'b3-major-star-release-v2-clean-basis',editionId:'major-general-basis-14.v1',
+    path:'docs/knowledge/research/v3-p2-major-levelc-general-basis/major-general-basis-14.txt',fileLfSha256:'8d0d2887fb419f4321e07e4af5cc21a84705cfcddd08287494fd7abcee1ccb5e'});
 // Supporting successor encodings (supporting-pha-toai-r2-context-registry-pins.v1.json) carry a base id under their own pinned digest:
 // matched by id AND digest, so the unchanged base bytes still resolve to the base registration.
 const supportingPhaToaiR2Pins = JSON.parse(readFileSync(new URL('./supporting-pha-toai-r2-context-registry-pins.v1.json', import.meta.url), 'utf8'));
@@ -266,7 +274,9 @@ function checkedContext(input) {
     const familyR2=raw&&!family?quanLocR2Family(raw.unitId,rawDigest):null;
     // A palace-family (wave 5) successor resolves the same way (palace-successor-pins.v1.json, palaceSuccessors.js): id AND digest.
     const family3=raw&&!family?(familyR2??quanLocFamily(raw.unitId)):null, family4=raw&&!family?taiBachFamily(raw.unitId):null, family5=raw&&!family&&!family3&&!family4?(palaceSuccessorFamily(raw.unitId,rawDigest)??palaceFamily(raw.unitId)):null;
-    const supportingFamily=raw&&!family&&!family3&&!family4&&!family5?(supportingSuccessorFamily(raw.unitId,rawDigest)??supportingContextFamily(raw.unitId)):null, registration=family??family3??family4??family5??supportingFamily??{...pins,packetRef};
+    const supportingFamily=raw&&!family&&!family3&&!family4&&!family5?(supportingSuccessorFamily(raw.unitId,rawDigest)??supportingContextFamily(raw.unitId)):null;
+    const majorCompFamily=raw&&!family&&!family3&&!family4&&!family5&&!supportingFamily?majorCompletionFamily(raw.unitId):null;
+    const registration=family??family3??family4??family5??supportingFamily??majorCompFamily??{...pins,packetRef};
     const expectedUnitDigest=c.isolatedThatSat19===true&&raw?.unitId==='M3:menh:that_sat:09a'?ISOLATED_THAT_SAT_09A_UNIT_DIGEST:registration.units[raw?.unitId];
     if (!raw || rawDigest !== expectedUnitDigest || cachedFrozenReviewedDigest(source) !== registration.source
         || cachedFrozenReviewedDigest(c.p1Conventions) !== registration.p1Conventions || cachedFrozenReviewedDigest(c.p2Conventions) !== registration.p2Conventions) fail('P2_REGISTRY_MISMATCH');
@@ -295,6 +305,23 @@ function checkedContext(input) {
             if(!Array.isArray(supportingFamily.cells)||!supportingFamily.cells.includes(`${raw.starId}:${raw.palace}`))fail('SUPPORTING_CONTEXT_INVALID_ANCHOR');
         }else fail('SOURCE_INTEGRITY_FAILURE');
         if(!supportingFamily.stars.includes(raw.starId)||!supportingFamily.palaces.includes(raw.palace)||raw.supporting!==true)fail('SUPPORTING_CONTEXT_INVALID_ANCHOR');
+    }else if(majorCompFamily){
+        if(majorCompFamily.sourceKind==='MAJOR_CT13_EXPLICIT'){
+            const w=TOAN_THU_J2_SOURCE,line=textInfo.lines[raw.locator.line-1];
+            if(!line||source.path!==w.path||raw.locator.path!==w.path||source.sourceId!==w.sourceId||source.editionId!==w.editionId||source.fileLfSha256!==w.fileLfSha256||textInfo.lfSha!==w.fileLfSha256
+                ||raw.locator.source!=='J2'||hash(line)!==raw.locator.lfLineSha256||!line.includes(raw.clause)||!raw.clause)fail('SOURCE_INTEGRITY_FAILURE');
+        }else if(majorCompFamily.sourceKind==='MAJOR_LEVEL_C_DERIVED'){
+            const w=MAJOR_LEVELC_BASIS_SOURCE,{line,endLine,lfSpanSha256}=raw.locator,lines=textInfo.lines;
+            if(!Number.isInteger(line)||!Number.isInteger(endLine)||line<1||endLine!==line||endLine>lines.length)fail('SOURCE_INTEGRITY_FAILURE');
+            const span=lines[line-1];
+            if(source.path!==w.path||raw.locator.path!==w.path||source.sourceId!==w.sourceId||source.editionId!==w.editionId||source.fileLfSha256!==w.fileLfSha256||textInfo.lfSha!==w.fileLfSha256
+                ||raw.locator.source!=='LEVELC_BASIS'||hash(span)!==lfSpanSha256||span!==raw.clause||!raw.clause
+                ||raw.encodeStatus!=='READY_PENDING_DECISION'||!Array.isArray(raw.blockers)||!raw.blockers.includes('MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01'))fail('SOURCE_INTEGRITY_FAILURE');
+            let basisRow=null;try{basisRow=JSON.parse(span);}catch{basisRow=null;}
+            if(!basisRow||typeof basisRow!=='object'||Array.isArray(basisRow)||basisRow.starId!==raw.starId)fail('SOURCE_INTEGRITY_FAILURE');
+        }else fail('SOURCE_INTEGRITY_FAILURE');
+        if(!Array.isArray(majorCompFamily.cells)||!majorCompFamily.cells.includes(`${raw.starId}:${raw.palace}`)
+            ||!majorCompFamily.stars.includes(raw.starId)||!majorCompFamily.palaces.includes(raw.palace)||raw.supporting!==false)fail('MAJOR_COMPLETION_INVALID_ANCHOR');
     }else{
         const line = textInfo.lines[raw.locator.line - 1];
         if (!line || source.path !== raw.locator.path || raw.locator.source !== 'J2' || hash(line) !== raw.locator.lfLineSha256 || !line.includes(raw.clause)) fail('SOURCE_INTEGRITY_FAILURE');
@@ -306,6 +333,8 @@ function checkedContext(input) {
     if(family5 && (raw.palace!==family5.palace || !family5.stars.includes(raw.starId)))fail('PALACE_INVALID_ANCHOR');
     // `wave1` marks the shared M3 packet layout; `wave` distinguishes the registration family (3 = Quan Loc, 4 = Tai Bach, 5 = palace families).
     return {...c,textInfo,registration,expectedUnitDigest,wave1:!!family,wave:family1?1:family2?2:family3?3:family4?4:family5?5:0,supportingContext:!!supportingFamily,
+        majorCompletion:!!majorCompFamily,
+        majorCompletionSourceFamily:majorCompFamily?majorCompFamily.sourceKind:null,
         supportingSourceFamily:supportingFamily?(supportingFamily.sourceKind==='TOAN_THU_J2'?'SUPPORTING_TOAN_THU':supportingFamily.sourceKind==='SUPPORTING_LEVEL_C_DERIVED'?'SUPPORTING_LEVEL_C_DERIVED':'SUPPORTING_T1'):null,quanLocR2:!!familyR2};
 }
 /**
@@ -328,6 +357,13 @@ export function supportingPendingDecisions(raw){
     if(!b.length||new Set(b).size!==b.length||b.some(k=>typeof k!=='string'||!SUPPORTING_REACHABLE_DECISION_KEYS.includes(k)))fail('SUPPORTING_DECISION_BLOCKER_INVALID');
     return [...b].sort();
 }
+export function majorCompletionPendingDecisions(raw){
+    const b=raw?.blockers??[];
+    if(!Array.isArray(b))fail('MAJOR_COMPLETION_BLOCKERS_INVALID');
+    if(raw.encodeStatus!=='READY_PENDING_DECISION')return [];
+    if(!b.length||new Set(b).size!==b.length||b.some(k=>typeof k!=='string'||!MAJOR_COMPLETION_REACHABLE_DECISION_KEYS.includes(k)))fail('MAJOR_COMPLETION_DECISION_BLOCKER_INVALID');
+    return [...b].sort();
+}
 export function validateP2SourceRecord(input){
     try{const c=checkedContext(input);return freeze({valid:true,raw:c.raw,wave1:c.wave1,errors:[]});}
     catch(e){return freeze({valid:false,raw:null,wave1:false,errors:[{path:'/',code:e.message}]});}
@@ -337,7 +373,8 @@ function compile(c) {
     if(c.wave1 && wave1Blocked(r))fail(r.encodeStatus);
     if (!r.starId || r.encodeStatus === 'BLOCKED_RESEARCH') fail(!r.starId ? 'SECTION_ANCHOR_NOT_DEFINED' : 'RB607_RESEARCH_BLOCKED');
     if (!getStarById(r.starId)) fail('INVALID_STAR_IDENTITY');
-    const locator = { file: source.path, startLine: r.locator.line, endLine: c.supportingContext?r.locator.endLine:r.locator.line, hash: c.supportingContext?r.locator.lfSpanSha256:r.locator.lfLineSha256, hashMethod: 'LF_SPAN_SHA256' };
+    const spanLocator = c.supportingContext || c.majorCompletionSourceFamily === 'MAJOR_LEVEL_C_DERIVED';
+    const locator = { file: source.path, startLine: r.locator.line, endLine: spanLocator?r.locator.endLine:r.locator.line, hash: spanLocator?r.locator.lfSpanSha256:r.locator.lfLineSha256, hashMethod: 'LF_SPAN_SHA256' };
     const known = new Set([...c.p1Conventions.conventions, ...c.p2Conventions.conventions].map(v => v.id));
     const visited = new Set();
     function annotate(node, side, path = '$', depth = 1, state = { count: 0 }) {
@@ -386,13 +423,13 @@ function compile(c) {
     }
     inspect(r.condition, 'condition'); inspect(r.exclusion, 'exclusion');
     r.alternatives.forEach((alternative, i) => { if (Object.hasOwn(alternative, 'condition')) inspect(alternative.condition, 'condition', '$', i); if (Object.hasOwn(alternative, 'exclusion')) inspect(alternative.exclusion, 'exclusion', '$', i); });
-    const pendingDecisions = (c.wave===5 || c.quanLocR2) ? palacePendingDecisions(r) : c.supportingContext ? supportingPendingDecisions(r) : [];
+    const pendingDecisions = (c.wave===5 || c.quanLocR2) ? palacePendingDecisions(r) : c.supportingContext ? supportingPendingDecisions(r) : c.majorCompletion ? majorCompletionPendingDecisions(r) : [];
     const unit = { schemaVersion: 'b3.interpretation-v3/3', unitId: r.unitId, scope: 'STAR_PLACEMENT', executionStatus: 'STAGED_NOT_EXECUTABLE', calculationLayer: 'NATAL',
         anchors: { stars: [{ starId: r.starId, role: 'host' }], palace: { functionPalaceId: r.palace } },
         binding: { school: null, schoolBindingStatus: 'UNSPECIFIED_IN_PACKET', sources: [{ sourceId: source.sourceId, editionId: source.editionId, locator, role: 'primary', witnessFamily: source.sourceId }], witnessIndependence: 'UNKNOWN' },
         statement: { clause: r.clause, gloss: c.wave1?(r.glossVi??r.gloss):r.gloss, valence: r.valence, domains: r.domains, kinRole: r.kinRole ?? null,
             sourceStrength: { wording: null, gloss: null }, timing: r.timing === 'NATAL' ? 'UNSPECIFIED' : r.timing,
-            nature: 'TRADITIONAL_SYMBOLIC', editorialRefs: [c.wave1||c.wave===3||c.wave===4||c.wave===5||c.supportingContext?registration.packetRef.split('/').at(-2):'v3-p2-ref001-star-specs'], notes: r.notes }, condition, exclusion,
+            nature: 'TRADITIONAL_SYMBOLIC', editorialRefs: [c.wave1||c.wave===3||c.wave===4||c.wave===5||c.supportingContext||c.majorCompletion?registration.packetRef.split('/').at(-2):'v3-p2-ref001-star-specs'], notes: r.notes }, condition, exclusion,
         status: { sourceFidelity: 'NOT_REVIEWED', editorialRelease: { state: 'WITHHELD' }, traditionalValidation: 'NONE', sourceAuthentication: 'UNRESOLVED', rights: 'UNRESOLVED' },
         provenance: { packetRef:registration.packetRef, unitDigest: expectedUnitDigest, packetDigest: registration.packet, sourceArchiveId: `archive:${r.unitId}`,
             encodeStatus: r.encodeStatus, blockers: r.blockers, unresolvedFields: ['binding.school', 'statement.sourceStrength', 'alternativePlan'],
@@ -415,7 +452,7 @@ export function validateAndCompileP2Placement(input, context) {
         return {
             valid: true, errors: [], contextSnapshot: c,
             compiled: freeze({ valid: true, errors: [], ...output, sourceArchive: c.raw,
-                ...(c.wave1?{wave1:true,interpretationAllowed:c.registration.positiveUnitIds.includes(c.raw.unitId)}:{}),...(c.wave===2?{wave:2}:{}),...(c.wave===3?{wave:3}:{}),...(c.wave===4?{wave:4}:{}),...(c.wave===5?{wave:5}:{}),...(c.supportingContext?{sourceFamily:c.supportingSourceFamily}:{}) })
+                ...(c.wave1?{wave1:true,interpretationAllowed:c.registration.positiveUnitIds.includes(c.raw.unitId)}:{}),...(c.wave===2?{wave:2}:{}),...(c.wave===3?{wave:3}:{}),...(c.wave===4?{wave:4}:{}),...(c.wave===5?{wave:5}:{}),...(c.supportingContext?{sourceFamily:c.supportingSourceFamily}:{}),...(c.majorCompletion?{sourceFamily:c.majorCompletionSourceFamily}:{}) })
         };
     } catch (e) { return { valid: false, errors: [{ path: '/', code: e.message }], contextSnapshot: null, compiled: null }; }
 }
@@ -424,7 +461,7 @@ export function compileP2Placement(context) {
         const c = checkedContext(context), output = compile(c);
         if (!schema(output.unit)) fail(`SCHEMA_VIOLATION:${JSON.stringify(schema.errors)}`);
         return freeze({ valid: true, errors: [], ...output, sourceArchive: c.raw,
-            ...(c.wave1?{wave1:true,interpretationAllowed:c.registration.positiveUnitIds.includes(c.raw.unitId)}:{}),...(c.wave===2?{wave:2}:{}),...(c.wave===3?{wave:3}:{}),...(c.wave===4?{wave:4}:{}),...(c.wave===5?{wave:5}:{}),...(c.supportingContext?{sourceFamily:c.supportingSourceFamily}:{}) });
+            ...(c.wave1?{wave1:true,interpretationAllowed:c.registration.positiveUnitIds.includes(c.raw.unitId)}:{}),...(c.wave===2?{wave:2}:{}),...(c.wave===3?{wave:3}:{}),...(c.wave===4?{wave:4}:{}),...(c.wave===5?{wave:5}:{}),...(c.supportingContext?{sourceFamily:c.supportingSourceFamily}:{}),...(c.majorCompletion?{sourceFamily:c.majorCompletionSourceFamily}:{}) });
     } catch (e) { return freeze({ valid: false, errors: [{ path: '/', code: e.message }], unit: null, dependencies: [], sourceArchive: null }); }
 }
 export function loadP2EncodingInputs(root) {

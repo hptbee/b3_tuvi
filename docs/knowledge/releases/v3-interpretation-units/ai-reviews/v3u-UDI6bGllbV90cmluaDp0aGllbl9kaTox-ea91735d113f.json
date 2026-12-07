@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session Conversation ID db30f8d8-159b-481a-9c18-d7f05539aa76; profile carbon-high-editorial; model gemini-4-carbon-high; rubric b3-ai-editorial-rubric/1; bundle v3u-UDI6bGllbV90cmluaDp0aGllbl9kaTox.json; reviewedDigest ea91735d113fdfbdc27ef3500ac619d57d34850ebc3077f15e16a4b66abd29a5; cross-checked against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt (lines 687, 693, 702-706), docs/knowledge/research/v3-p2-major-ct13-explicit/units.json, docs/planning/adoption/v2/CT13.ai-delegated.v2.json, docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json, docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json, docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_CT13.md, and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.",
+  "reviewedAt": "2026-12-07T16:57:00Z",
+  "reviewedDigest": "ea91735d113fdfbdc27ef3500ac619d57d34850ebc3077f15e16a4b66abd29a5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6bGllbV90cmluaDp0aGllbl9kaTox",
+  "summary": "Approved P2:liem_trinh:thien_di:1 (v3u-UDI6bGllbV90cmluaDp0aGllbl9kaTox). Primary clause J2:693 (廉貞出外通達近貴，在家日少) and citations J2:687, 702-706 match derived-juan2.txt; solo Liêm Trinh condition, conservative tam phương tứ chính exclusion over the 8 named malefics, asymmetric UNRESOLVED abstention over the 6 unlisted minor malefics (including multi-table L-10 Hóa Kỵ), and 5-supporting-star UNRESOLVED guard match the AST and OD-CT13-04 exactly; severe adverse clause tử ư ngoại đạo is preserved unsoftened (OD-INTERP-02) with strict non-certain-mortality framing (Rule G), and edition variants are disclosed cleanly; zero internal IDs or rights claims; sourceAuthentication and rights remain UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

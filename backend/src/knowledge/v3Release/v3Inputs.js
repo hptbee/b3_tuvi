@@ -8,6 +8,7 @@ import {reviewedDigest} from '../semantics/interpretationV3/reviewedPacket.js';
 import {CONTRACTS,DECISION_INFO,P2_REACHABLE_DECISION_KEYS,adoptionPathFor,delegatedRecordPathFor} from '../semantics/domainContracts/contracts.js';
 import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,recordOf,equal,exact,EDITORIAL_FIELDS,digestOf,validEditorial,PREPARED_PALACE_UNIT_IDS,TAI_BACH_BATCH1_UNIT_IDS,TAI_BACH_BATCH2_UNIT_IDS,TAI_BACH_BATCH4_UNIT_IDS,TAI_BACH_BATCH5_UNIT_IDS,THIEN_DI_BATCH1_UNIT_IDS,THIEN_DI_BATCH2_UNIT_IDS,NO_BOC_BATCH1_UNIT_IDS,NO_BOC_BATCH2_UNIT_IDS,PHUC_DUC_BATCH1_UNIT_IDS,PHU_THE_BATCH1_UNIT_IDS,PHUC_DUC_BATCH2_UNIT_IDS,DIEN_TRACH_BATCH1_UNIT_IDS,TU_TUC_BATCH1_UNIT_IDS,PHU_MAU_BATCH1_UNIT_IDS,PHU_MAU_BATCH2_UNIT_IDS,DIEN_TRACH_BATCH3_UNIT_IDS,PHU_THE_BATCH2_UNIT_IDS,QUAN_LOC_BATCH3_UNIT_IDS,HUYNH_DE_BATCH1_UNIT_IDS,HUYNH_DE_BATCH2_UNIT_IDS,DIEN_TRACH_BATCH4_UNIT_IDS,QUAN_LOC_BATCH1_UNIT_IDS,TAT_ACH_BATCH1_UNIT_IDS,DIEN_TRACH_D2_UNIT_IDS,HUYNH_DE_D2_UNIT_IDS,PHU_THE_D2_UNIT_IDS,PHUC_DUC_D2_UNIT_IDS,TAI_BACH_D2_UNIT_IDS,TAT_ACH_D2_UNIT_IDS,TU_TUC_D2_UNIT_IDS,TU_TUC_E_UNIT_IDS,NO_BOC_E_UNIT_IDS,DIEN_TRACH_E_UNIT_IDS,HUYNH_DE_E_UNIT_IDS,PHU_MAU_F_UNIT_IDS,PHUC_DUC_F_UNIT_IDS,TAI_BACH_F_UNIT_IDS,PHU_THE_F_UNIT_IDS,TU_TUC_F_UNIT_IDS,QUAN_LOC_G_UNIT_IDS,TU_TUC_G_UNIT_IDS,PHU_MAU_H_UNIT_IDS,TU_TUC_H_UNIT_IDS,TAT_ACH_G1_UNIT_IDS,HUYNH_DE_G2_UNIT_IDS,TAI_BACH_G2_UNIT_IDS,TAT_ACH_G2_UNIT_IDS,TU_TUC_G2_UNIT_IDS,DIEN_TRACH_G2_UNIT_IDS,NO_BOC_G3_UNIT_IDS,THIEN_DI_G3_UNIT_IDS,TAI_BACH_G3_UNIT_IDS,HUYNH_DE_G3_UNIT_IDS,PHUC_DUC_G3_UNIT_IDS,HUYNH_DE_BR1_UNIT_IDS,NO_BOC_BR1_UNIT_IDS,TAT_ACH_BR1_UNIT_IDS,PHU_MAU_WHB_UNIT_IDS,TU_TUC_WHB_UNIT_IDS,TAT_ACH_WHB_UNIT_IDS,DIEN_TRACH_CM5_UNIT_IDS,QUAN_LOC_G2_UNIT_IDS,THIEN_DI_G2_UNIT_IDS,QUAN_LOC_BR1_UNIT_IDS,NO_BOC_TD_BR1_UNIT_IDS,TAI_BACH_TD_BR1_UNIT_IDS,PHU_MAU_NOD_UNIT_IDS,QUAN_LOC_NOD_UNIT_IDS,NO_BOC_NOD_UNIT_IDS,NO_BOC_THAI_AM_NOD_UNIT_IDS,NO_BOC_TL_CM_NOD_UNIT_IDS,TAI_BACH_NOD_UNIT_IDS,HUYNH_DE_W6_NOD_UNIT_IDS,QUAN_LOC_W6_NOD_UNIT_IDS,TU_TUC_W6_NOD_UNIT_IDS,DIEN_TRACH_W6_NOD_UNIT_IDS,HUYNH_DE_W7_NOD_UNIT_IDS,PHU_THE_W7_NOD_UNIT_IDS,PHU_MAU_W7_NOD_UNIT_IDS,TAT_ACH_W7_NOD_UNIT_IDS,THIEN_DI_W7_NOD_UNIT_IDS,PHU_THE_TD_W72_NOD_UNIT_IDS,PHU_MAU_TD_W72_NOD_UNIT_IDS,DIEN_TRACH_TD_W72_NOD_UNIT_IDS,SUPPORTING_CONTEXT_UNIT_IDS,SUPPORTING_KHONG_DAO_UNIT_IDS,SUPPORTING_TUE_CAI_TUONG_UNIT_IDS,SUPPORTING_LUU_PHA_UNIT_IDS,SUPPORTING_KIEP_SAT_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_B_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_C_UNIT_IDS,SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS,SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS,TU_TUC_CM2_UNIT_IDS,P3_FORMATION_UNIT_IDS,P3_FORMATION_PEER_STARS} from './v3Content.js';
 import {SUPPORTING_LEVELC_COHORTS,SUPPORTING_LEVELC_UNIT_IDS,SUPPORTING_LEVELC_CONTENT_DIGESTS} from './supportingLevelCCohorts.js';
+import {MAJOR_COMPLETION_COHORTS,MAJOR_CT13_EXPLICIT_UNIT_IDS,MAJOR_LEVELC_DERIVED_UNIT_IDS,MAJOR_COMPLETION_UNIT_IDS,MAJOR_COMPLETION_CONTENT_DIGESTS} from './majorCompletionCohorts.js';
 export const V3_SOURCE_PATHS=Object.freeze({sourceDescriptor:'docs/knowledge/research/contextual-stars-v2/SPECS.json',pilot:'docs/knowledge/research/v3-p6-release-candidate-pilot/candidate.json',
  units:'docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json',relations:'docs/knowledge/research/v3-domain-rulings-p1/relations.json'});
 const R='docs/knowledge/research/',W1A=`${R}v3-m3-menh-wave1a-units/menh-wave1a-units.json`,W1B=`${R}v3-m3-menh-wave1b-units/wave1b-units.json`;
@@ -150,7 +151,14 @@ const SUP_LEVELC_DERIVED=Object.freeze({decision:'MDC-LEVELC/1#OD-SUP-DERIVED-01
 const D3_L10=Object.freeze({decision:'MDC-D3/1#L-10',adoptionRecord:'docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
 const P2SETS_HAO=Object.freeze({decision:'MDC-P2SETS/1#P2-HAO',adoptionRecord:'docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
 const P2SETS_KONG=Object.freeze({decision:'MDC-P2SETS/1#P2-KONG',adoptionRecord:'docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
-export const V3_DECISION_FOR_BLOCKER=Object.freeze({'D-8a (SCOPE-1)':D8A_SOLO,'D-8a':D8A_SOLO,'DSP-11':D8_REG,'DSP-64':D8_REG,'D-1 (SCH.BRIGHTNESS)':D1_BRIGHTNESS,'MDC-SUPCTX/1#SUP-EX1':SUPCTX_EX1,'MDC-SUPCTX/1#SUP-ZONE':SUPCTX_ZONE,'MDC-SUPCTX/1#SUP-SOLO':SUPCTX_SOLO,'MDC-SUPBR/1#SUP-BR':SUPBR_BR,'MDC-SUPSET/1#SUP-JI':SUPSET_JI,'MDC-SUPSET/1#SUP-SISHA':SUPSET_SISHA,'MDC-SUPSET/1#SUP-SHA':SUPSET_SHA,'MDC-SUPGRP/1#SUP-GRP':SUPGRP_GRP,'MDC-P2-HAO/1#OD-P2-HAO-01':P2_HAO_OD,'MDC-P2-HAO/1#GATE-P2-HAO-IDENTITY-05':P2_HAO_ID05,'MDC-COSTAR/1#OD-COSTAR-PAIRING-01':COSTAR_PAIRING,'MDC-COSTAR/1#OD-P3-COSTARS':COSTAR_P3,'MDC-COSTAR/1#OD-Q1-COSTAR-01':COSTAR_Q1,'MDC-COSTAR/1#OD-SUP-VERB-HAO-01':COSTAR_VERB_HAO,'MDC-COSTAR/1#GEOMETRIC-DIA-KIEP-INVARIANT':COSTAR_GEO_DK,'MDC-COSTAR/1#OD-SUP-THAN-01':COSTAR_THAN,'MDC-SUPBR-EXT/1#OD-SUPBR-EXT-01':SUPBR_EXT_OD,'MDC-SPEC-AUX-VAR/1#OD-SPEC-AUX-VAR-01':SPEC_AUX_VAR_OD,'MDC-LEVELC/1#OD-SUP-DERIVED-01':SUP_LEVELC_DERIVED,'MDC-D3/1#L-10':D3_L10,'MDC-P2SETS/1#P2-HAO':P2SETS_HAO,'MDC-P2SETS/1#P2-KONG':P2SETS_KONG});
+const P2SETS_SISHA=Object.freeze({decision:'MDC-P2SETS/1#P2-SISHA',adoptionRecord:'docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
+const P2SETS_J2_604=Object.freeze({decision:'MDC-P2SETS/1#P2-J2-604',adoptionRecord:'docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
+const P2BR_BR=Object.freeze({decision:'MDC-P2BR/1#P2-BR',adoptionRecord:'docs/planning/adoption/v2/P2-BR.adoption.v2.json',pinsPath:ADOPTION_PINS_V2});
+const CT13_01=Object.freeze({decision:'MDC-CT13/1#OD-CT13-01',adoptionRecord:'docs/planning/adoption/v2/CT13.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
+const CT13_02=Object.freeze({decision:'MDC-CT13/1#OD-CT13-02',adoptionRecord:'docs/planning/adoption/v2/CT13.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
+const CT13_04=Object.freeze({decision:'MDC-CT13/1#OD-CT13-04',adoptionRecord:'docs/planning/adoption/v2/CT13.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
+const MAJ_LEVELC_DERIVED=Object.freeze({decision:'MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01',adoptionRecord:'docs/planning/adoption/v2/MAJ-LEVELC.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
+export const V3_DECISION_FOR_BLOCKER=Object.freeze({'D-8a (SCOPE-1)':D8A_SOLO,'D-8a':D8A_SOLO,'DSP-11':D8_REG,'DSP-64':D8_REG,'D-1 (SCH.BRIGHTNESS)':D1_BRIGHTNESS,'MDC-SUPCTX/1#SUP-EX1':SUPCTX_EX1,'MDC-SUPCTX/1#SUP-ZONE':SUPCTX_ZONE,'MDC-SUPCTX/1#SUP-SOLO':SUPCTX_SOLO,'MDC-SUPBR/1#SUP-BR':SUPBR_BR,'MDC-SUPSET/1#SUP-JI':SUPSET_JI,'MDC-SUPSET/1#SUP-SISHA':SUPSET_SISHA,'MDC-SUPSET/1#SUP-SHA':SUPSET_SHA,'MDC-SUPGRP/1#SUP-GRP':SUPGRP_GRP,'MDC-P2-HAO/1#OD-P2-HAO-01':P2_HAO_OD,'MDC-P2-HAO/1#GATE-P2-HAO-IDENTITY-05':P2_HAO_ID05,'MDC-COSTAR/1#OD-COSTAR-PAIRING-01':COSTAR_PAIRING,'MDC-COSTAR/1#OD-P3-COSTARS':COSTAR_P3,'MDC-COSTAR/1#OD-Q1-COSTAR-01':COSTAR_Q1,'MDC-COSTAR/1#OD-SUP-VERB-HAO-01':COSTAR_VERB_HAO,'MDC-COSTAR/1#GEOMETRIC-DIA-KIEP-INVARIANT':COSTAR_GEO_DK,'MDC-COSTAR/1#OD-SUP-THAN-01':COSTAR_THAN,'MDC-SUPBR-EXT/1#OD-SUPBR-EXT-01':SUPBR_EXT_OD,'MDC-SPEC-AUX-VAR/1#OD-SPEC-AUX-VAR-01':SPEC_AUX_VAR_OD,'MDC-LEVELC/1#OD-SUP-DERIVED-01':SUP_LEVELC_DERIVED,'MDC-D3/1#L-10':D3_L10,'MDC-P2SETS/1#P2-HAO':P2SETS_HAO,'MDC-P2SETS/1#P2-KONG':P2SETS_KONG,'MDC-P2SETS/1#P2-SISHA':P2SETS_SISHA,'MDC-P2SETS/1#P2-J2-604':P2SETS_J2_604,'MDC-P2BR/1#P2-BR':P2BR_BR,'MDC-CT13/1#OD-CT13-01':CT13_01,'MDC-CT13/1#OD-CT13-02':CT13_02,'MDC-CT13/1#OD-CT13-04':CT13_04,'MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01':MAJ_LEVELC_DERIVED});
 export function servedUnderOf(read,c,u,sources){
  const d=c.servedUnder,map=u.blockers.map(b=>V3_DECISION_FOR_BLOCKER[b]);
  if(u.encodeStatus!=='READY_PENDING_DECISION'||!u.blockers.length||map.some(m=>!m))throw Error();
@@ -189,13 +197,15 @@ export function cohortRecords(read,pin){
    ||!c.sentenceMap.every(m=>exact(m,['field','sha256','sourceIds'])&&EDITORIAL_FIELDS.includes(m.field)&&m.sha256===digestOf(c.editorial?.[m.field])&&Array.isArray(m.sourceIds)&&m.sourceIds.length&&m.sourceIds.every(s=>sources.has(s))))throw Error();
   const refs=[...new Set(c.sentenceMap.flatMap(m=>m.sourceIds))].sort().map(s=>sources.get(s));
   // Cite the exact source line (or the explicitly registered T1 span) and the frozen units file.
-  const luuPha=pin.sourceFamily==='T1_SUPPORTING_LUU_PHA',khongDao=pin.sourceFamily==='T1_SUPPORTING_KHONG_DAO',tueTuong=pin.sourceFamily==='T1_SUPPORTING_TUE_CAI_TUONG',kiepSat=pin.sourceFamily==='T1_SUPPORTING_KIEP_SAT',toanThu3=pin.sourceFamily==='TT_SUPPORTING_WAVE3'||pin.sourceFamily==='TT_SUPPORTING_WAVE3_B'||pin.sourceFamily==='TT_SUPPORTING_WAVE3_C',supCtxW7=pin.sourceFamily==='TT_SUPPORTING_SUPCTX_W7',tier1W26=pin.sourceFamily==='TT_SUPPORTING_TIER1_W26',explicitS004=pin.sourceFamily==='TT_SUPPORTING_EXPLICIT_S004',explicitExp1=pin.sourceFamily==='TT_SUPPORTING_EXPLICIT_EXP1',levelC=pin.sourceFamily==='SUPPORTING_LEVEL_C_DERIVED',supporting=luuPha||khongDao||tueTuong||kiepSat||toanThu3||supCtxW7||tier1W26||explicitS004||explicitExp1||levelC||pin.sourceFamily==='T1_SUPPORTING_GIAI_THAN';
+  const luuPha=pin.sourceFamily==='T1_SUPPORTING_LUU_PHA',khongDao=pin.sourceFamily==='T1_SUPPORTING_KHONG_DAO',tueTuong=pin.sourceFamily==='T1_SUPPORTING_TUE_CAI_TUONG',kiepSat=pin.sourceFamily==='T1_SUPPORTING_KIEP_SAT',toanThu3=pin.sourceFamily==='TT_SUPPORTING_WAVE3'||pin.sourceFamily==='TT_SUPPORTING_WAVE3_B'||pin.sourceFamily==='TT_SUPPORTING_WAVE3_C',supCtxW7=pin.sourceFamily==='TT_SUPPORTING_SUPCTX_W7',tier1W26=pin.sourceFamily==='TT_SUPPORTING_TIER1_W26',explicitS004=pin.sourceFamily==='TT_SUPPORTING_EXPLICIT_S004',explicitExp1=pin.sourceFamily==='TT_SUPPORTING_EXPLICIT_EXP1',levelC=pin.sourceFamily==='SUPPORTING_LEVEL_C_DERIVED',majorCt13=pin.sourceFamily==='MAJOR_CT13_EXPLICIT',majorLevelC=pin.sourceFamily==='MAJOR_LEVEL_C_DERIVED',supporting=luuPha||khongDao||tueTuong||kiepSat||toanThu3||supCtxW7||tier1W26||explicitS004||explicitExp1||levelC||pin.sourceFamily==='T1_SUPPORTING_GIAI_THAN';
   if(toanThu3)verifyToanThu3Candidate(read,u,c,refs,cohort.sources,pin);
   else if(supCtxW7)verifyToanThuSupCtxW7Candidate(read,u,c,refs,cohort.sources,pin);
   else if(tier1W26)verifyToanThuTier1W26Candidate(read,u,c,refs,cohort.sources,pin);
   else if(explicitS004)verifyToanThuExplicitS004Candidate(read,u,c,refs,cohort.sources,pin);
   else if(explicitExp1)verifyToanThuExplicitExp1Candidate(read,u,c,refs,cohort.sources,pin);
   else if(levelC)verifySupportingLevelCCandidate(read,u,c,refs,cohort.sources,pin);
+  else if(majorCt13)verifyMajorCt13ExplicitCandidate(read,u,c,refs,cohort.sources,pin);
+  else if(majorLevelC)verifyMajorLevelCCandidate(read,u,c,refs,cohort.sources,pin);
   else if(supporting&&(u.supporting!==true||u.locator.source!=='T1'||(luuPha?(!SUPPORTING_LUU_PHA_UNIT_IDS.includes(u.unitId)||u.palace!=='menh'||!equal(c.anchors.cohostStarIds,u.starId==='pha_toai'?(pin.successorOf?['luu_ha','pha_quan']:['luu_ha']):[])||!equal(u.requiredCalculationIdentity,{luuHaTable:'t1-tan-bien-8-31'})):(kiepSat?(!SUPPORTING_KIEP_SAT_UNIT_IDS.includes(u.unitId)||u.starId!=='kiep_sat'||!['menh','tat_ach'].includes(u.palace)||!equal(c.anchors.cohostStarIds,[])):(tueTuong?(!SUPPORTING_TUE_CAI_TUONG_UNIT_IDS.includes(u.unitId)||u.palace!=='menh'||!equal(c.anchors.cohostStarIds,u.starId==='thai_tue'?['hoa_cai']:[])):(khongDao?(u.starId!=='thien_khong'||u.palace!=='menh'||!equal(c.anchors.cohostStarIds,['dao_hoa'])):(u.starId!=='giai_than'||!['dien_trach','tai_bach'].includes(u.palace))))))))throw Error();
   if(khongDao&&!['T1-KHONG-CLAUSE','T1-KHONG-CONTEXT','T1-DAO-HONG-CONTEXT','T1-KHONG-MAPPING','T1-KHONG-SOURCE-DESCRIPTOR','T1-KHONG-UNITS'].every(id=>refs.some(r=>r.id===id)))throw Error('V3_SUPPORTING_SOURCE_SCOPE');
   if(kiepSat&&!['T1-KIEP-CLAUSE','T1-KIEP-CONTEXT','T1-KIEP-MAPPING','T1-KIEP-SOURCE-DESCRIPTOR','T1-KIEP-UNITS'].every(id=>refs.some(r=>r.id===id)))throw Error('V3_SUPPORTING_SOURCE_SCOPE');
@@ -212,9 +222,10 @@ export function cohortRecords(read,pin){
    if(ext?.hashMethod!=='EXTERNAL_PDF_TEXT_SHA256'||!ds||!ev||ev.textCommitted!==false||d.workingPdf.url!==ext.sourceUrl||d.workingPdf.sha256!==ext.pdfSha256||ev.sourceUrl!==ext.sourceUrl||ev.pdfSha256!==ext.pdfSha256
     ||ds.textLfSha256!==ext.sha256||ev.textLfSha256!==ext.sha256||ds.originalPdfPage1Based!==ext.pdfPage1Based||ev.pdfPage1Based!==ext.pdfPage1Based||ds.section!==ext.section
     ||!equal(ds.originalPhysicalLines,ext.physicalLines)||!equal(ev.physicalLines,ext.physicalLines)||ds.transform!==ext.transform||ev.transform!==ext.transform)throw Error('V3_SUPPORTING_SUCCESSOR_SCOPE');}
-  const endLine=supporting?u.locator.endLine:u.locator.line,spanHash=supporting?u.locator.lfSpanSha256:u.locator.lfLineSha256;
-  if(supporting&&(!Number.isInteger(endLine)||endLine<u.locator.line||endLine-u.locator.line>=16))throw Error();
-  if(!refs.some(r=>r.path===u.locator.path&&r.startLine===u.locator.line&&r.endLine===endLine&&r.sha256===spanHash&&(supporting?r.original===u.clause:r.original.includes(u.clause)))
+  const spanLocator=supporting||majorLevelC;
+  const endLine=spanLocator?u.locator.endLine:u.locator.line,spanHash=spanLocator?u.locator.lfSpanSha256:u.locator.lfLineSha256;
+  if(spanLocator&&(!Number.isInteger(endLine)||endLine<u.locator.line||endLine-u.locator.line>=16))throw Error();
+  if(!refs.some(r=>r.path===u.locator.path&&r.startLine===u.locator.line&&r.endLine===endLine&&r.sha256===spanHash&&(spanLocator?r.original===u.clause:r.original.includes(u.clause)))
    ||!refs.some(r=>r.path===pin.units&&r.sha256===pin.unitsSha256))throw Error();
   const definition={schema:'b3.v3-publication-definition/1',unitId:id,scope:c.scope,clause:u.clause,clauseSha256:sha256Hex(u.clause),anchors:c.anchors,
    condition:u.condition,exclusion:u.exclusion,conventions:u.conventions,alternatives:u.alternatives,...(luuPha||(levelC&&u.requiredCalculationIdentity)?{requiredCalculationIdentity:u.requiredCalculationIdentity}:{}),
@@ -1024,6 +1035,86 @@ export function deriveSupportingLevelCRecords(read){
  if(!equal(SUPPORTING_LEVELC_COHORTS.flatMap(p=>p.unitIds),SUPPORTING_LEVELC_UNIT_IDS))throw Error('V3_SUPPORTING_REGISTRY_SCOPE');
  const records=SUPPORTING_LEVELC_COHORTS.flatMap(pin=>cohortRecords(read,pin));
  if(!equal(records.map(r=>r.definition.unitId),SUPPORTING_LEVELC_UNIT_IDS)||records.some(r=>r.contentDigest!==SUPPORTING_LEVELC_CONTENT_DIGESTS[r.definition.unitId]))throw Error('V3_SUPPORTING_RECORD_IDENTITY');
+ return records;
+}
+
+// Phase B1-B2 Major-Star Completion cohorts (MDC-CT13/1 explicit + MDC-LEVELC-MAJOR/1 clean-room derived).
+export const V3_MAJOR_LEVELC_BASIS_SOURCE=Object.freeze({
+ sourceId:'b3-major-star-release-v2-clean-basis',
+ editionId:'major-general-basis-14.v1',
+ sourceFamily:'MAJOR_STAR_RELEASE_V2_CLEAN_GENERAL_BASIS',
+ path:'docs/knowledge/research/v3-p2-major-levelc-general-basis/major-general-basis-14.txt',
+ fullFileSha256:'8d0d2887fb419f4321e07e4af5cc21a84705cfcddd08287494fd7abcee1ccb5e'
+});
+const MAJOR_LEVELC_SHARED_REFS=Object.freeze({
+ 'MAJOR-STAR-RELEASE-V2':Object.freeze({path:'backend/src/knowledge/stars/star-release.v2.json',role:'released_general_major_stars'}),
+ 'PALACE-CATALOG':Object.freeze({path:'backend/src/engine/palaceCatalog.js',role:'canonical_palace_catalog'}),
+ 'DECISION-RECORD:MAJ-LEVELC':Object.freeze({path:'docs/planning/adoption/v2/MAJ-LEVELC.ai-delegated.v2.json',role:'ai_delegated_decision_record'})
+});
+const MAJOR_CT13_SHARED_REFS=Object.freeze({
+ 'MAJOR-CT13-UNITS':Object.freeze({path:'docs/knowledge/research/v3-p2-major-ct13-explicit/units.json',role:'source_units'}),
+ 'DECISION-RECORD:CT13':Object.freeze({path:'docs/planning/adoption/v2/CT13.ai-delegated.v2.json',role:'ai_delegated_decision_record'}),
+ 'DECISION-RECORD:M3-D3':Object.freeze({path:'docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json',role:'ai_delegated_decision_record'}),
+ 'DECISION-RECORD:P2-BR':Object.freeze({path:'docs/planning/adoption/v2/P2-BR.adoption.v2.json',role:'owner_adoption_record'}),
+ 'DECISION-RECORD:P2-SETS':Object.freeze({path:'docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json',role:'ai_delegated_decision_record'})
+});
+const MAJOR_CT13_DECISION_REF=b=>b.startsWith('MDC-CT13/1#')?'DECISION-RECORD:CT13':b.startsWith('MDC-D3/1#')?'DECISION-RECORD:M3-D3':b.startsWith('MDC-P2BR/1#')?'DECISION-RECORD:P2-BR':b.startsWith('MDC-P2SETS/1#')?'DECISION-RECORD:P2-SETS':null;
+export function verifyMajorCt13ExplicitCandidate(read,u,c,refs,cohortSources,pin=null){
+ const f=fail=>{throw Error('V3_MAJOR_CT13_'+fail);};
+ const j2=V3_TOAN_THU_J2_SOURCE;
+ if(!pin||!MAJOR_CT13_EXPLICIT_UNIT_IDS.includes(u.unitId)||u.supporting!==false||u.source!=='MAJOR_CT13_EXPLICIT')f('SCOPE');
+ if(u.encodeStatus!=='READY_PENDING_DECISION'||!u.blockers.length||u.blockers.some(b=>!MAJOR_CT13_DECISION_REF(b)))f('SCOPE');
+ if(!exact(u.locator,['source','path','line','lfLineSha256'])||u.locator.source!=='J2'||u.locator.path!==j2.path||!Number.isInteger(u.locator.line)||u.locator.line<1)f('LOCATOR');
+ const t=lfRead(read,j2.path);if(t===null||sha256Hex(t)!==j2.fullFileSha256)f('FILE');
+ const lines=t.split('\n'),line=lines[u.locator.line-1];
+ if(!line||!line.includes(u.clause)||sha256Hex(line)!==u.locator.lfLineSha256)f('LINE');
+ const decIds=[...new Set(u.blockers.map(MAJOR_CT13_DECISION_REF))];
+ for(const id of ['MAJOR-CT13-UNITS',...decIds])if(!refs.some(r=>r.id===id))f('SOURCE_SCOPE');
+ if(!refs.some(r=>r.id===`J2-${u.locator.line}`&&r.startLine===u.locator.line&&r.endLine===u.locator.line&&r.sha256===u.locator.lfLineSha256))f('SOURCE_CLAUSE');
+ if(u.palace==='tu_tuc'&&(!refs.some(r=>r.id==='J2-601')||!refs.some(r=>r.id==='J2-604')))f('TU_TUC_NOTICE');
+ for(const r of refs){
+  if(Object.hasOwn(MAJOR_CT13_SHARED_REFS,r.id)){const x=MAJOR_CT13_SHARED_REFS[r.id];if(r.hashMethod!=='FULL_FILE_BYTES'||r.path!==x.path||r.role!==x.role)f('SOURCE_SCOPE');continue;}
+  if(/^J2-[1-9][0-9]*$/.test(r.id)){
+   const ln=Number(r.id.slice(3));
+   if(!exact(r,LEVELC_J2_NOTICE_SPAN_KEYS)||r.hashMethod!=='LF_SPAN_NO_TERMINAL_LF'||r.path!==j2.path||r.fullFileSha256!==j2.fullFileSha256
+    ||r.startLine!==ln||r.endLine!==ln||r.original!==lines[ln-1]||sha256Hex(r.original)!==r.sha256
+    ||r.sourceAuthentication!=='UNRESOLVED'||r.rights!=='UNRESOLVED')f('J2_SPAN');
+   continue;
+  }
+  f('SOURCE_SCOPE');
+ }
+}
+export function verifyMajorLevelCCandidate(read,u,c,refs,cohortSources,pin=null){
+ const f=fail=>{throw Error('V3_MAJOR_LEVELC_'+fail);};
+ const w=V3_MAJOR_LEVELC_BASIS_SOURCE;
+ if(!pin||!MAJOR_LEVELC_DERIVED_UNIT_IDS.includes(u.unitId)||u.supporting!==false||u.source!=='MAJOR_LEVEL_C_DERIVED'||u.coverage!=='CONTROLLED_DERIVED_LEVEL_C'||u.kind!=='CONTROLLED_DERIVED_CONTEXTUAL')f('SCOPE');
+ if(!equal(c.anchors,{hostStarId:u.starId,functionPalaceId:u.palace,cohostStarIds:[],cohostMode:'NAMED_IN_CONDITION'}))f('SCOPE');
+ if(u.encodeStatus!=='READY_PENDING_DECISION'||!equal(u.blockers,['MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01']))f('SCOPE');
+ if(!exact(u.locator,['source','path','line','endLine','lfSpanSha256'])||u.locator.source!=='LEVELC_BASIS'||u.locator.path!==w.path||!Number.isInteger(u.locator.line)||u.locator.line<1||u.locator.endLine!==u.locator.line)f('LOCATOR');
+ const t=lfRead(read,w.path);if(t===null||sha256Hex(t)!==w.fullFileSha256)f('FILE');
+ const lines=t.split('\n'),span=lines[u.locator.line-1];
+ if(!span||span!==u.clause||sha256Hex(span)!==u.locator.lfSpanSha256)f('LINE');
+ let basisRow=null;try{basisRow=JSON.parse(span);}catch{basisRow=null;}
+ if(!basisRow||typeof basisRow!=='object'||Array.isArray(basisRow)||basisRow.starId!==u.starId)f('BASIS_ROW');
+ const basisId='LEVELC-MAJOR-BASIS-'+u.starId.toUpperCase();
+ const want=[basisId,'MAJOR-STAR-RELEASE-V2','PALACE-CATALOG','LEVELC-MAJOR-UNITS','DECISION-RECORD:MAJ-LEVELC'];
+ if(!equal(refs.map(r=>r.id),[...want].sort()))f('SOURCE_SCOPE');
+ for(const r of refs){
+  if(r.id==='LEVELC-MAJOR-UNITS'){if(r.hashMethod!=='FULL_FILE_BYTES'||r.path!==pin.units||r.sha256!==pin.unitsSha256||r.role!=='source_units')f('SOURCE_SCOPE');continue;}
+  if(Object.hasOwn(MAJOR_LEVELC_SHARED_REFS,r.id)){const x=MAJOR_LEVELC_SHARED_REFS[r.id];if(r.hashMethod!=='FULL_FILE_BYTES'||r.path!==x.path||r.role!==x.role)f('SOURCE_SCOPE');continue;}
+  if(r.id===basisId){
+   if(!exact(r,TT3_SPAN_KEYS)||r.hashMethod!=='LF_SPAN_NO_TERMINAL_LF'||r.path!==w.path||r.fullFileSha256!==w.fullFileSha256||r.sourceId!==w.sourceId||r.editionId!==w.editionId
+    ||r.sourceFamily!==w.sourceFamily||r.startLine!==u.locator.line||r.endLine!==u.locator.line||r.original!==span||sha256Hex(r.original)!==r.sha256
+    ||r.sourceAuthentication!=='UNRESOLVED'||r.rights!=='UNRESOLVED')f('SOURCE_SPAN');
+   continue;
+  }
+  f('SOURCE_SCOPE');
+ }
+}
+export function deriveMajorCompletionRecords(read){
+ if(!equal(MAJOR_COMPLETION_COHORTS.flatMap(p=>p.unitIds),MAJOR_COMPLETION_UNIT_IDS))throw Error('V3_MAJOR_COMPLETION_REGISTRY_SCOPE');
+ const records=MAJOR_COMPLETION_COHORTS.flatMap(pin=>cohortRecords(read,pin));
+ if(!equal(records.map(r=>r.definition.unitId),MAJOR_COMPLETION_UNIT_IDS)||records.some(r=>r.contentDigest!==MAJOR_COMPLETION_CONTENT_DIGESTS[r.definition.unitId]))throw Error('V3_MAJOR_COMPLETION_RECORD_IDENTITY');
  return records;
 }
 
@@ -2375,7 +2466,7 @@ export function deriveV3Packet(readRaw){
    const definition={schema:'b3.v3-publication-definition/1',unitId:id,scope:c.scope,clause:c.clause,clauseSha256:c.clauseSha256,anchors:c.anchors,condition:c.condition,exclusion:c.exclusion,conventions:c.conventions,alternatives:c.alternatives,attributes:c.attributes,sourceAuthentication:c.sourceAuthentication,rights:c.rights,lineage:{unit:semanticUnit(u),sourceRefs:refs,relations:relations.relations.filter(r=>[r.left,r.right].includes(id)),rulings:relevantRulings,relationships:c.relationships}};
    return recordOf(definition,{candidateVersion:c.editorialVersion,editorial:c.editorial,statementMap:c.statementMap,sentenceMap:map,schoolLimitations:c.schoolLimitations});
   });
-  const packet={schema:V3_PACKET_SCHEMA,libraryId:V3_LIBRARY_ID,records:applyPalaceSourceSuccessors(read,[record,...added,...deriveWaveRecords(read),...deriveRef001CohortRecords(read),...deriveRegisteredPalaceRecords(read),...deriveTaiBachBatch1Records(read),...deriveQuanLocBatch1Records(read),...deriveTaiBachBatch2Records(read),...deriveTaiBachBatch4Records(read),...deriveTaiBachBatch5Records(read),...deriveThienDiBatch1Records(read),...deriveNoBocBatch1Records(read),...derivePhucDucBatch1Records(read),...derivePhuTheBatch1Records(read),...derivePhucDucBatch2Records(read),...deriveDienTrachBatch1Records(read),...deriveTuTucBatch1Records(read),...derivePhuMauBatch1Records(read),...deriveDienTrachBatch3Records(read),...deriveHuynhDeBatch1Records(read),...deriveThienDiBatch2Records(read),...deriveQuanLocBatch3Records(read),...deriveNoBocBatch2Records(read),...deriveTatAchBatch1Records(read),...derivePhuTheBatch2Records(read),...derivePhuMauBatch2Records(read),...deriveDienTrachBatch4Records(read),...deriveHuynhDeBatch2Records(read),...deriveDienTrachD2Records(read),...deriveHuynhDeD2Records(read),...derivePhuTheD2Records(read),...derivePhucDucD2Records(read),...deriveTaiBachD2Records(read),...deriveTatAchD2Records(read),...deriveTuTucD2Records(read),...deriveTuTucERecords(read),...deriveNoBocERecords(read),...deriveDienTrachERecords(read),...deriveHuynhDeERecords(read),...derivePhuMauFRecords(read),...derivePhucDucFRecords(read),...deriveTaiBachFRecords(read),...derivePhuTheFRecords(read),...deriveTuTucFRecords(read),...deriveQuanLocGRecords(read),...deriveTuTucGRecords(read),...derivePhuMauHRecords(read),...deriveTuTucHRecords(read),...deriveTatAchG1Records(read),...deriveHuynhDeG2Records(read),...deriveTaiBachG2Records(read),...deriveTatAchG2Records(read),...deriveTuTucG2Records(read),...deriveDienTrachG2Records(read),...deriveNoBocG3Records(read),...deriveThienDiG3Records(read),...deriveTaiBachG3Records(read),...deriveHuynhDeG3Records(read),...derivePhucDucG3Records(read),...deriveHuynhDeBr1Records(read),...deriveNoBocBr1Records(read),...deriveTatAchBr1Records(read),...derivePhuMauWhbRecords(read),...deriveTuTucWhbRecords(read),...deriveTatAchWhbRecords(read),...deriveSupportingContextRecords(read),...deriveSupportingKhongDaoRecords(read),...deriveSupportingTueCaiTuongRecords(read),...deriveSupportingLuuPhaRecords(read),...deriveSupportingKiepSatRecords(read),...deriveSupportingToanThuWave3Records(read),...deriveDienTrachCm5Records(read),...deriveQuanLocG2Records(read),...deriveThienDiG2Records(read),...deriveQuanLocBr1Records(read),...deriveNoBocTdBr1Records(read),...deriveTaiBachTdBr1Records(read),...derivePhuMauNodRecords(read),...deriveQuanLocNodRecords(read),...deriveNoBocNodRecords(read),...deriveTaiBachNodRecords(read),...deriveNoBocThaiAmNodRecords(read),...deriveNoBocTlCmNodRecords(read),...deriveHuynhDeW6NodRecords(read),...deriveQuanLocW6NodRecords(read),...deriveTuTucW6NodRecords(read),...deriveDienTrachW6NodRecords(read),...deriveHuynhDeW7NodRecords(read),...derivePhuTheW7NodRecords(read),...derivePhuMauW7NodRecords(read),...deriveTatAchW7NodRecords(read),...deriveThienDiW7NodRecords(read),...derivePhuTheTdW72NodRecords(read),...derivePhuMauTdW72NodRecords(read),...deriveDienTrachTdW72NodRecords(read),...deriveSupportingToanThuWave3BRecords(read),...deriveSupportingToanThuWave3CRecords(read),...deriveSupportingToanThuSupCtxW7Records(read),...deriveSupportingToanThuTier1W26Records(read),...deriveSupportingToanThuExplicitS004Records(read),...deriveTuTucCm2Records(read),...deriveSupportingLevelCRecords(read),...deriveP3FormationRecords(read),...deriveSupportingToanThuExplicitExp1Records(read)])};
+  const packet={schema:V3_PACKET_SCHEMA,libraryId:V3_LIBRARY_ID,records:applyPalaceSourceSuccessors(read,[record,...added,...deriveWaveRecords(read),...deriveRef001CohortRecords(read),...deriveRegisteredPalaceRecords(read),...deriveTaiBachBatch1Records(read),...deriveQuanLocBatch1Records(read),...deriveTaiBachBatch2Records(read),...deriveTaiBachBatch4Records(read),...deriveTaiBachBatch5Records(read),...deriveThienDiBatch1Records(read),...deriveNoBocBatch1Records(read),...derivePhucDucBatch1Records(read),...derivePhuTheBatch1Records(read),...derivePhucDucBatch2Records(read),...deriveDienTrachBatch1Records(read),...deriveTuTucBatch1Records(read),...derivePhuMauBatch1Records(read),...deriveDienTrachBatch3Records(read),...deriveHuynhDeBatch1Records(read),...deriveThienDiBatch2Records(read),...deriveQuanLocBatch3Records(read),...deriveNoBocBatch2Records(read),...deriveTatAchBatch1Records(read),...derivePhuTheBatch2Records(read),...derivePhuMauBatch2Records(read),...deriveDienTrachBatch4Records(read),...deriveHuynhDeBatch2Records(read),...deriveDienTrachD2Records(read),...deriveHuynhDeD2Records(read),...derivePhuTheD2Records(read),...derivePhucDucD2Records(read),...deriveTaiBachD2Records(read),...deriveTatAchD2Records(read),...deriveTuTucD2Records(read),...deriveTuTucERecords(read),...deriveNoBocERecords(read),...deriveDienTrachERecords(read),...deriveHuynhDeERecords(read),...derivePhuMauFRecords(read),...derivePhucDucFRecords(read),...deriveTaiBachFRecords(read),...derivePhuTheFRecords(read),...deriveTuTucFRecords(read),...deriveQuanLocGRecords(read),...deriveTuTucGRecords(read),...derivePhuMauHRecords(read),...deriveTuTucHRecords(read),...deriveTatAchG1Records(read),...deriveHuynhDeG2Records(read),...deriveTaiBachG2Records(read),...deriveTatAchG2Records(read),...deriveTuTucG2Records(read),...deriveDienTrachG2Records(read),...deriveNoBocG3Records(read),...deriveThienDiG3Records(read),...deriveTaiBachG3Records(read),...deriveHuynhDeG3Records(read),...derivePhucDucG3Records(read),...deriveHuynhDeBr1Records(read),...deriveNoBocBr1Records(read),...deriveTatAchBr1Records(read),...derivePhuMauWhbRecords(read),...deriveTuTucWhbRecords(read),...deriveTatAchWhbRecords(read),...deriveSupportingContextRecords(read),...deriveSupportingKhongDaoRecords(read),...deriveSupportingTueCaiTuongRecords(read),...deriveSupportingLuuPhaRecords(read),...deriveSupportingKiepSatRecords(read),...deriveSupportingToanThuWave3Records(read),...deriveDienTrachCm5Records(read),...deriveQuanLocG2Records(read),...deriveThienDiG2Records(read),...deriveQuanLocBr1Records(read),...deriveNoBocTdBr1Records(read),...deriveTaiBachTdBr1Records(read),...derivePhuMauNodRecords(read),...deriveQuanLocNodRecords(read),...deriveNoBocNodRecords(read),...deriveTaiBachNodRecords(read),...deriveNoBocThaiAmNodRecords(read),...deriveNoBocTlCmNodRecords(read),...deriveHuynhDeW6NodRecords(read),...deriveQuanLocW6NodRecords(read),...deriveTuTucW6NodRecords(read),...deriveDienTrachW6NodRecords(read),...deriveHuynhDeW7NodRecords(read),...derivePhuTheW7NodRecords(read),...derivePhuMauW7NodRecords(read),...deriveTatAchW7NodRecords(read),...deriveThienDiW7NodRecords(read),...derivePhuTheTdW72NodRecords(read),...derivePhuMauTdW72NodRecords(read),...deriveDienTrachTdW72NodRecords(read),...deriveSupportingToanThuWave3BRecords(read),...deriveSupportingToanThuWave3CRecords(read),...deriveSupportingToanThuSupCtxW7Records(read),...deriveSupportingToanThuTier1W26Records(read),...deriveSupportingToanThuExplicitS004Records(read),...deriveTuTucCm2Records(read),...deriveSupportingLevelCRecords(read),...deriveP3FormationRecords(read),...deriveSupportingToanThuExplicitExp1Records(read),...deriveMajorCompletionRecords(read)])};
   return {packet,packetText:JSON.stringify(packet),problem:null};
  }catch{return {packet:null,packetText:'{}',problem:'V3_SOURCE_OR_DEFINITION_INVALID'};}
  finally{activeTextMemo=prevMemo;}

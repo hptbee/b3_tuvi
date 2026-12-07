@@ -1,0 +1,437 @@
+{
+  "schema": "b3.v3-wave-editorial-candidates/2",
+  "cohortId": "major-b2-derived-naj-3",
+  "about": "Phase B2 clean-room controlled Level-C derived major starxpalace editorial candidates (3 GATE-PLATE-NAJ-03-held cells; explicitRulePresent: false) under MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01. WITHHELD pending independent registered AI editorial review.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-argon",
+    "role": "editorial-preparation",
+    "registeredEditorialReview": false
+  },
+  "unitsRef": {
+    "path": "docs/knowledge/research/v3-p2-major-levelc-naj-3/units.json",
+    "sha256": "c0a3ffd2e5b1c80e21191ddb02ef0f5a33a83a7f47dac71ee4673aa7fffb223b"
+  },
+  "sources": [
+    {
+      "id": "MAJOR-STAR-RELEASE-V2",
+      "path": "backend/src/knowledge/stars/star-release.v2.json",
+      "sha256": "d18ee36cf2d429f8c923ee8bbf9373ba642984fc4f6ea114f13f9326cbbb95b4",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "released_general_major_stars"
+    },
+    {
+      "id": "PALACE-CATALOG",
+      "path": "backend/src/engine/palaceCatalog.js",
+      "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "canonical_palace_catalog"
+    },
+    {
+      "id": "LEVELC-MAJOR-UNITS",
+      "path": "docs/knowledge/research/v3-p2-major-levelc-naj-3/units.json",
+      "sha256": "c0a3ffd2e5b1c80e21191ddb02ef0f5a33a83a7f47dac71ee4673aa7fffb223b",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "source_units"
+    },
+    {
+      "id": "DECISION-RECORD:MAJ-LEVELC",
+      "path": "docs/planning/adoption/v2/MAJ-LEVELC.ai-delegated.v2.json",
+      "sha256": "a2663845dfda250831d64a867aae940cd57cb6e83dbf3eb4491e287b617488bc",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "ai_delegated_decision_record"
+    },
+    {
+      "id": "LEVELC-MAJOR-BASIS-THIEN_DONG",
+      "path": "docs/knowledge/research/v3-p2-major-levelc-general-basis/major-general-basis-14.txt",
+      "startLine": 5,
+      "endLine": 5,
+      "sha256": "3ba29dd6f77cde929a0536873272aac957640cedfd9c543f4731982404a3030c",
+      "fullFileSha256": "8d0d2887fb419f4321e07e4af5cc21a84705cfcddd08287494fd7abcee1ccb5e",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "{\"basisVersion\":\"major-general-basis-14/1\",\"contentDigest\":\"6bed8310f64e00578d6ef46af34597f20b0cecd1324b78170903aa7f3d7ae4d2\",\"dipper\":\"nam_dau\",\"dipperDisputed\":false,\"dipperVi\":\"Nam đẩu\",\"elementDisputed\":true,\"elementsVi\":[\"Thủy\",\"Kim\"],\"governsDisputed\":false,\"governsNoteVi\":\"Bảng thuộc tính ghi chủ cung Phúc Đức (chủ quản không đồng nghĩa tọa thủ).\",\"governsPalaceIds\":[\"phuc_duc\"],\"nameVi\":\"Thiên Đồng\",\"polarity\":\"favourable\",\"provenance\":{\"noteVi\":\"Cơ sở cấu trúc lọc sạch từ hồ sơ kiến thức chung về chính tinh đã công bố (chỉ giữ ngũ hành, Nam Bắc đẩu, hóa khí, cung chủ quản và các nét tính chất nền độc lập); bản chép nguồn chưa được đối chiếu với bản khắc gốc.\",\"sourceAuthentication\":\"unverified\"},\"starId\":\"thien_dong\",\"themes\":[{\"disputed\":false,\"key\":\"transformation_blessing\",\"labelVi\":\"Bảng thuộc tính và phần đầu mục mô tả riêng ghi hóa khí Phúc, chủ quản cung Phúc Đức (chủ quản không đồng nghĩa tọa thủ)\",\"polarity\":\"favourable\"}],\"transformationDisputed\":false,\"transformationVi\":\"Phúc\"}",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "b3-major-star-release-v2-clean-basis",
+      "editionId": "major-general-basis-14.v1",
+      "sourceFamily": "MAJOR_STAR_RELEASE_V2_CLEAN_GENERAL_BASIS"
+    },
+    {
+      "id": "LEVELC-MAJOR-BASIS-THIEN_PHU",
+      "path": "docs/knowledge/research/v3-p2-major-levelc-general-basis/major-general-basis-14.txt",
+      "startLine": 7,
+      "endLine": 7,
+      "sha256": "0deaf161f5a88411774a88c4ce5613fcb01fbdab08050ff6769cdadeb43a57af",
+      "fullFileSha256": "8d0d2887fb419f4321e07e4af5cc21a84705cfcddd08287494fd7abcee1ccb5e",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "{\"basisVersion\":\"major-general-basis-14/1\",\"contentDigest\":\"eef216ab0bd39e8f85a0594f25bae3bdba5ea9561c894b9c2578133fba6c7d5f\",\"dipper\":\"nam_dau\",\"dipperDisputed\":false,\"dipperVi\":\"Nam đẩu\",\"elementDisputed\":false,\"elementsVi\":[\"Thổ\"],\"governsDisputed\":true,\"governsNoteVi\":\"Bảng tra ở bản chép chính và một bản chép khác ghi chủ hai cung Tài Bạch và Điền Trạch, trong khi phần mô tả riêng chỉ nêu cung Tài Bạch (chủ quản không đồng nghĩa tọa thủ).\",\"governsPalaceIds\":[\"tai_bach\",\"dien_trach\"],\"nameVi\":\"Thiên Phủ\",\"polarity\":\"favourable\",\"provenance\":{\"noteVi\":\"Cơ sở cấu trúc lọc sạch từ hồ sơ kiến thức chung về chính tinh đã công bố (chỉ giữ ngũ hành, Nam Bắc đẩu, hóa khí, cung chủ quản và các nét tính chất nền độc lập); bản chép nguồn chưa được đối chiếu với bản khắc gốc.\",\"sourceAuthentication\":\"unverified\"},\"starId\":\"thien_phu\",\"themes\":[{\"disputed\":false,\"key\":\"gentle_learned_adaptable\",\"labelVi\":\"Phần mô tả riêng tả tính tình ôn hòa, thông minh, tuấn tú, học rộng và cơ biến\",\"polarity\":\"favourable\"}],\"transformationDisputed\":true,\"transformationVi\":\"Lệnh\"}",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "b3-major-star-release-v2-clean-basis",
+      "editionId": "major-general-basis-14.v1",
+      "sourceFamily": "MAJOR_STAR_RELEASE_V2_CLEAN_GENERAL_BASIS"
+    }
+  ],
+  "candidates": [
+    {
+      "unitId": "P2:thien_dong:quan_loc:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "thien_dong",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "major-b2-derived-naj-3.3",
+      "editorial": {
+        "paragraphs": [
+          "Hiện chưa có diễn giải sách cổ riêng được phát hành cho sao Thiên Đồng tại cung Quan Lộc (các bản chép cổ có đề cập nhưng đang chờ kiểm định bản khắc gốc nên chưa đưa vào phát hành). Vì vậy, nội dung dưới đây là diễn giải suy dẫn có kiểm soát theo quan niệm truyền thống từ cơ sở cấu trúc nền đã lọc sạch của hồ sơ kiến thức chung về sao Thiên Đồng phóng chiếu sang phạm vi cung Quan Lộc (phương diện công danh, chức vụ, nghề nghiệp và đường tiến thủ theo quan niệm truyền thống). Theo hồ sơ kiến thức chung đã công bố (chỉ lấy các thuộc tính cấu trúc nền, đã loại bỏ hoàn toàn lớp vấn đáp, lời luận riêng cung Mệnh, điều kiện độ sáng và tổ hợp sao khác), Thiên Đồng thuộc Nam đẩu, mang ngũ hành có dị biệt giữa các nguồn (cả bảng tra ở bản chép chính lẫn bảng tra ở một bản chép khác đều ghi hai hành Thủy và Kim, còn phần mô tả riêng của sao chỉ ghi hành Thủy), hóa khí Phúc và chủ quản cung Phúc Đức (lưu ý chủ quản không bao giờ đồng nghĩa với tọa thủ); cơ sở cấu trúc lọc sạch này chỉ giữ sắc thái biểu tượng nền gắn với hóa khí Phúc và vai trò chủ cung Phúc Đức, không mang sang các phẩm chất phụ thuộc điều kiện nhập miếu hay lớp vấn đáp.",
+          "Khi đặt các nét tính chất nền ấy trong ngữ cảnh tham khảo của cung Quan Lộc, người đọc có thể liên hệ sắc thái biểu tượng của sao Thiên Đồng với phương diện công danh, chức vụ, nghề nghiệp và đường tiến thủ theo quan niệm truyền thống. Tuy nhiên, vì đây là suy dẫn định hướng từ tính chất chung của một sao đơn lẻ chứ không phải câu luận chuyên biệt theo cung trong sách cổ, nội dung này không tự tổng hợp thêm chính tinh đồng cung, không mượn sao từ cung đối diện và không suy luận chéo từ mục của sao khác."
+        ],
+        "conditionVi": "Áp dụng khi sao Thiên Đồng thực sự tọa thủ tại cung Quan Lộc trên lá số gốc (không tính trường hợp sao chỉ chiếu, hội hoặc giáp cung) và chưa có diễn giải sách cổ riêng nào được phát hành cho ô sao và cung này. Khi diễn giải sách cổ riêng được phát hành trong tương lai, hệ thống sẽ tự động ưu tiên bản sách cổ riêng và không hiển thị bản suy dẫn này.",
+        "exclusionVi": "Đơn vị suy dẫn có kiểm soát này không mã hóa quy tắc loại trừ tự động theo sát tinh, độ sáng miếu vượng đắc hãm, Tuần Triệt hay Tứ Hóa. Mọi yếu tố phối hợp thực tế trên lá số (như chính tinh đồng cung, sát tinh, cát tinh ở tam phương tứ chính và độ sáng từng cung) cần được người đọc cân nhắc song song khi tham khảo.",
+        "cautionVi": "Đây là diễn giải thuộc chế độ suy dẫn có kiểm soát khi chưa có diễn giải sách cổ riêng được phát hành cho sao Thiên Đồng tại cung Quan Lộc. Dù sắc thái nền của hóa khí Phúc mang chiều hướng thuận lợi, phần mô tả riêng trong hồ sơ chung vẫn ghi nhận những trường hợp bất lợi có điều kiện khi rơi vào vị trí bất lợi, gặp sát tinh hoặc theo can năm sinh (các điều kiện độ sáng, sát tinh và can năm sinh này không được mã hóa tự động ở chế độ suy dẫn nên cần đối chiếu toàn lá số). Đây là nội dung tham khảo theo quan niệm truyền thống Tử Vi, tuyệt đối không phải lời kết luận hay dự đoán về nghề nghiệp, thăng tiến hay địa vị công danh của một người cụ thể.",
+        "detailVi": "Trong các bản chép Toàn Thư quyển 2 có câu chữ liên quan đến Thiên Đồng ở cung Quan Lộc nhưng đang chờ kiểm định bản khắc gốc nên chưa được phát hành; tuyệt đối không trích hay pha trộn văn bản chưa kiểm định vào bản suy dẫn này. Bản suy dẫn chỉ dựa trên cơ sở cấu trúc nền trích xuất từ hồ sơ kiến thức chung về chính tinh đã công bố và danh mục mười hai cung chức năng. Toàn bộ câu thuộc lớp vấn đáp (như khả năng chịu sát tinh, giữ gìn tuổi thọ hay các nét tính cách gắn với cung Thân, Mệnh) cùng các mô tả phụ thuộc điều kiện nhập miếu trong phần mô tả riêng đã được lược hoàn toàn khỏi cơ sở suy dẫn nền này.",
+        "relationNoticeVi": "Lưu ý phân biệt rõ: khái niệm một sao chủ quản một cung chức năng trong sách cổ không bao giờ đồng nghĩa với việc sao đang tọa thủ tại cung ấy, và sao ở cung khác chiếu hay giáp về không phải là tọa thủ tại cung Quan Lộc. Khi cung Quan Lộc có nhiều sao cùng tọa thủ, mỗi sao được xem độc lập song song, không gộp nghĩa tự phát và không cộng trừ điểm số tốt xấu. Ý nghĩa tổng quát đầy đủ của sao Thiên Đồng có thể xem thêm tại mục Kiến thức chung về sao.",
+        "attributionVi": "Suy dẫn có kiểm soát từ cơ sở cấu trúc nền trích xuất từ hồ sơ kiến thức chung đã công bố về chính tinh Thiên Đồng, phóng chiếu theo phạm vi cung chức năng Quan Lộc.",
+        "sourceDisclosureVi": "Diễn giải suy dẫn có kiểm soát từ cơ sở cấu trúc nền của hồ sơ kiến thức chung về chính tinh đã công bố trong thời gian chưa có diễn giải sách cổ riêng được phát hành tại cung Quan Lộc; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "0b54f2974f6dc19502e30d1c66fd3f1bf571010403df2e8d80f8a0d299b0a8ae",
+          "sourceIds": [
+            "LEVELC-MAJOR-BASIS-THIEN_DONG",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG",
+            "LEVELC-MAJOR-UNITS",
+            "DECISION-RECORD:MAJ-LEVELC"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "d5d804aa13b0d128d52fe85da0b650dd2b69d2f1c0b48e76c872fdb703c0f886",
+          "sourceIds": [
+            "LEVELC-MAJOR-BASIS-THIEN_DONG",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG",
+            "LEVELC-MAJOR-UNITS",
+            "DECISION-RECORD:MAJ-LEVELC"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "59f7f114ba710cced700be098257efc9a904841a741f3640e62ad22b5d42a02b",
+          "sourceIds": [
+            "LEVELC-MAJOR-BASIS-THIEN_DONG",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG",
+            "LEVELC-MAJOR-UNITS",
+            "DECISION-RECORD:MAJ-LEVELC"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "7e8e0be3ec11a9c44a89e336c34bc598877741f2dca10c9b35a659673fcd11a1",
+          "sourceIds": [
+            "LEVELC-MAJOR-BASIS-THIEN_DONG",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG",
+            "LEVELC-MAJOR-UNITS",
+            "DECISION-RECORD:MAJ-LEVELC"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "4c40bcf447ad5ccf1a9b7edf3ccf2fba16c9712198a14092bb15182d3cbedc4e",
+          "sourceIds": [
+            "LEVELC-MAJOR-BASIS-THIEN_DONG",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG",
+            "LEVELC-MAJOR-UNITS",
+            "DECISION-RECORD:MAJ-LEVELC"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "2e4d8132272c23e4edb8ed07265fcd2270053ff79fa43d1a0850ee8772110755",
+          "sourceIds": [
+            "LEVELC-MAJOR-BASIS-THIEN_DONG",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG",
+            "LEVELC-MAJOR-UNITS",
+            "DECISION-RECORD:MAJ-LEVELC"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "6f9c315db9c91899324f32cb0bab5211f77891ca7b11226059604bb8880d7c18",
+          "sourceIds": [
+            "LEVELC-MAJOR-BASIS-THIEN_DONG",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG",
+            "LEVELC-MAJOR-UNITS",
+            "DECISION-RECORD:MAJ-LEVELC"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "b34d7b845ef43c296661143e0ddff7ab79a42886742f5b099ec052f8fdcaf1d1",
+          "sourceIds": [
+            "LEVELC-MAJOR-BASIS-THIEN_DONG",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG",
+            "LEVELC-MAJOR-UNITS",
+            "DECISION-RECORD:MAJ-LEVELC"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01"
+        ],
+        "adoptionRecordSha256": "a2663845dfda250831d64a867aae940cd57cb6e83dbf3eb4491e287b617488bc"
+      }
+    },
+    {
+      "unitId": "P2:thien_phu:thien_di:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "thien_phu",
+        "functionPalaceId": "thien_di",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "major-b2-derived-naj-3.2",
+      "editorial": {
+        "paragraphs": [
+          "Hiện chưa có diễn giải sách cổ riêng được phát hành cho sao Thiên Phủ tại cung Thiên Di (các bản chép cổ có đề cập nhưng đang chờ kiểm định bản khắc gốc nên chưa đưa vào phát hành). Vì vậy, nội dung dưới đây là diễn giải suy dẫn có kiểm soát theo quan niệm truyền thống từ cơ sở cấu trúc nền đã lọc sạch của hồ sơ kiến thức chung về sao Thiên Phủ phóng chiếu sang phạm vi cung Thiên Di (phương diện ra ngoài xã hội, đi xa, môi trường giao tiếp và biến chuyển bên ngoài theo quan niệm truyền thống). Theo hồ sơ kiến thức chung đã công bố (chỉ lấy các thuộc tính cấu trúc nền, đã loại bỏ hoàn toàn lớp vấn đáp, lời luận riêng cung Mệnh, điều kiện độ sáng và tổ hợp sao khác), Thiên Phủ thuộc Nam đẩu, hành Thổ; về hóa khí có nhiều cách đọc chưa thống nhất giữa các nguồn (có cách hiểu hóa khí là Lệnh tức hiệu lệnh, có cách hiểu Lệnh tinh là danh hiệu của sao, lại có nguồn không dùng thuật ngữ hóa khí mà chỉ mô tả vai trò đứng đầu giữ hiệu lệnh ở Nam đẩu); về cung chủ quản, bảng tra ở bản chép chính và một bản chép khác ghi hai cung Tài Bạch và Điền Trạch trong khi phần mô tả riêng chỉ nêu cung Tài Bạch (lưu ý chủ quản không bao giờ đồng nghĩa với tọa thủ); phần mô tả riêng nêu các nét tính chất nền gồm tính tình ôn hòa, thông minh, tuấn tú, học rộng và cơ biến.",
+          "Khi đặt các nét tính chất nền ấy trong ngữ cảnh tham khảo của cung Thiên Di, người đọc có thể liên hệ sắc thái biểu tượng của sao Thiên Phủ với phương diện ra ngoài xã hội, đi xa, môi trường giao tiếp và biến chuyển bên ngoài theo quan niệm truyền thống. Tuy nhiên, vì đây là suy dẫn định hướng từ tính chất chung của một sao đơn lẻ chứ không phải câu luận chuyên biệt theo cung trong sách cổ, nội dung này không tự tổng hợp thêm chính tinh đồng cung, không mượn sao từ cung đối diện và không suy luận chéo từ mục của sao khác."
+        ],
+        "conditionVi": "Áp dụng khi sao Thiên Phủ thực sự tọa thủ tại cung Thiên Di trên lá số gốc (không tính trường hợp sao chỉ chiếu, hội hoặc giáp cung) và chưa có diễn giải sách cổ riêng nào được phát hành cho ô sao và cung này. Khi diễn giải sách cổ riêng được phát hành trong tương lai, hệ thống sẽ tự động ưu tiên bản sách cổ riêng và không hiển thị bản suy dẫn này.",
+        "exclusionVi": "Đơn vị suy dẫn có kiểm soát này không mã hóa quy tắc loại trừ tự động theo sát tinh, độ sáng miếu vượng đắc hãm, Tuần Triệt hay Tứ Hóa. Mọi yếu tố phối hợp thực tế trên lá số (như chính tinh đồng cung, sát tinh, cát tinh ở tam phương tứ chính và độ sáng từng cung) cần được người đọc cân nhắc song song khi tham khảo.",
+        "cautionVi": "Đây là diễn giải thuộc chế độ suy dẫn có kiểm soát khi chưa có diễn giải sách cổ riêng được phát hành cho sao Thiên Phủ tại cung Thiên Di. Dù sắc thái nền trong phần mô tả riêng thiên về tính ôn hòa, thông minh, tuấn tú, học rộng và cơ biến, hồ sơ kiến thức chung cũng ghi nhận một điểm tranh luận chưa được giải quyết giữa các lớp nguồn về tác động khi đồng thời hội hợp bốn sao Kình Dương, Đà La, Hỏa Tinh, Linh Tinh (phần mô tả riêng nêu khuynh hướng hay gian trá, trong khi một lớp nguồn khác lại ghi chiều hướng chế hóa); tổ hợp sao có điều kiện và còn tranh luận này không được mã hóa tự động ở chế độ suy dẫn nên cần đối chiếu toàn lá số. Đây là nội dung tham khảo theo quan niệm truyền thống Tử Vi, tuyệt đối không phải lời kết luận hay dự đoán về việc đi xa, di chuyển hay quan hệ xã hội của một người cụ thể.",
+        "detailVi": "Trong các bản chép Toàn Thư quyển 2 có câu chữ liên quan đến Thiên Phủ ở cung Thiên Di nhưng đang chờ kiểm định bản khắc gốc nên chưa được phát hành; tuyệt đối không trích hay pha trộn văn bản chưa kiểm định vào bản suy dẫn này. Bản suy dẫn chỉ dựa trên cơ sở cấu trúc nền trích xuất từ hồ sơ kiến thức chung về chính tinh đã công bố và danh mục mười hai cung chức năng. Toàn bộ câu thuộc lớp vấn đáp (như hình ảnh phụ tá đế tinh, Lộc khố ở cung Mệnh hay công năng kéo dài tuổi thọ), các điều kiện độ sáng miếu vượng, giới hạn cung Nô Bộc hay Tướng Mạo và các tổ hợp sao cụ thể trong hồ sơ chung đã được lược hoàn toàn khỏi cơ sở suy dẫn nền này.",
+        "relationNoticeVi": "Lưu ý phân biệt rõ: khái niệm một sao chủ quản một cung chức năng trong sách cổ không bao giờ đồng nghĩa với việc sao đang tọa thủ tại cung ấy, và sao ở cung khác chiếu hay giáp về không phải là tọa thủ tại cung Thiên Di. Khi cung Thiên Di có nhiều sao cùng tọa thủ, mỗi sao được xem độc lập song song, không gộp nghĩa tự phát và không cộng trừ điểm số tốt xấu. Ý nghĩa tổng quát đầy đủ của sao Thiên Phủ có thể xem thêm tại mục Kiến thức chung về sao.",
+        "attributionVi": "Suy dẫn có kiểm soát từ cơ sở cấu trúc nền trích xuất từ hồ sơ kiến thức chung đã công bố về chính tinh Thiên Phủ, phóng chiếu theo phạm vi cung chức năng Thiên Di.",
+        "sourceDisclosureVi": "Diễn giải suy dẫn có kiểm soát từ cơ sở cấu trúc nền của hồ sơ kiến thức chung về chính tinh đã công bố trong thời gian chưa có diễn giải sách cổ riêng được phát hành tại cung Thiên Di; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "ac9575d1837b6712a5e19856a445ce7f0d7c34b474eea849e69725d08264b146",
+          "sourceIds": [
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG",
+            "LEVELC-MAJOR-UNITS",
+            "DECISION-RECORD:MAJ-LEVELC"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "04936e8ed34cc865c936063ad1870a10f7981e207893f48782f13b9b6ee68532",
+          "sourceIds": [
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG",
+            "LEVELC-MAJOR-UNITS",
+            "DECISION-RECORD:MAJ-LEVELC"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "59f7f114ba710cced700be098257efc9a904841a741f3640e62ad22b5d42a02b",
+          "sourceIds": [
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG",
+            "LEVELC-MAJOR-UNITS",
+            "DECISION-RECORD:MAJ-LEVELC"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "5676ba6956812aabd2521bac6086bbff3b64f66f8083f8d33a1148b8ebbbbfdd",
+          "sourceIds": [
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG",
+            "LEVELC-MAJOR-UNITS",
+            "DECISION-RECORD:MAJ-LEVELC"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "9232e46ffef7a57427d1c7f9743b4aa106454cc98fd4275d9cf2c6b504587fad",
+          "sourceIds": [
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG",
+            "LEVELC-MAJOR-UNITS",
+            "DECISION-RECORD:MAJ-LEVELC"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "39fb4d71ee897f7f54d2d8998875131f53190c7e01d859016912025a2b66d7de",
+          "sourceIds": [
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG",
+            "LEVELC-MAJOR-UNITS",
+            "DECISION-RECORD:MAJ-LEVELC"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "4ce7a3654537e864e735e96d3cd1a7a10ce485b54723417e9ea0d0d62506d51d",
+          "sourceIds": [
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG",
+            "LEVELC-MAJOR-UNITS",
+            "DECISION-RECORD:MAJ-LEVELC"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "6609c9526b945561f7e2d0284d5d1a3173d4d29b38465f78bcfe27b5101645f3",
+          "sourceIds": [
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG",
+            "LEVELC-MAJOR-UNITS",
+            "DECISION-RECORD:MAJ-LEVELC"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01"
+        ],
+        "adoptionRecordSha256": "a2663845dfda250831d64a867aae940cd57cb6e83dbf3eb4491e287b617488bc"
+      }
+    },
+    {
+      "unitId": "P2:thien_phu:phu_the:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "thien_phu",
+        "functionPalaceId": "phu_the",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "major-b2-derived-naj-3.2",
+      "editorial": {
+        "paragraphs": [
+          "Hiện chưa có diễn giải sách cổ riêng được phát hành cho sao Thiên Phủ tại cung Phu Thê (các bản chép cổ có đề cập nhưng đang chờ kiểm định bản khắc gốc nên chưa đưa vào phát hành). Vì vậy, nội dung dưới đây là diễn giải suy dẫn có kiểm soát theo quan niệm truyền thống từ cơ sở cấu trúc nền đã lọc sạch của hồ sơ kiến thức chung về sao Thiên Phủ phóng chiếu sang phạm vi cung Phu Thê (phương diện hôn nhân, tình cảm lứa đôi và sự hòa hợp giữa vợ chồng theo quan niệm truyền thống). Theo hồ sơ kiến thức chung đã công bố (chỉ lấy các thuộc tính cấu trúc nền, đã loại bỏ hoàn toàn lớp vấn đáp, lời luận riêng cung Mệnh, điều kiện độ sáng và tổ hợp sao khác), Thiên Phủ thuộc Nam đẩu, hành Thổ; về hóa khí có nhiều cách đọc chưa thống nhất giữa các nguồn (có cách hiểu hóa khí là Lệnh tức hiệu lệnh, có cách hiểu Lệnh tinh là danh hiệu của sao, lại có nguồn không dùng thuật ngữ hóa khí mà chỉ mô tả vai trò đứng đầu giữ hiệu lệnh ở Nam đẩu); về cung chủ quản, bảng tra ở bản chép chính và một bản chép khác ghi hai cung Tài Bạch và Điền Trạch trong khi phần mô tả riêng chỉ nêu cung Tài Bạch (lưu ý chủ quản không bao giờ đồng nghĩa với tọa thủ); phần mô tả riêng nêu các nét tính chất nền gồm tính tình ôn hòa, thông minh, tuấn tú, học rộng và cơ biến.",
+          "Khi đặt các nét tính chất nền ấy trong ngữ cảnh tham khảo của cung Phu Thê, người đọc có thể liên hệ sắc thái biểu tượng của sao Thiên Phủ với phương diện hôn nhân, tình cảm lứa đôi và sự hòa hợp giữa vợ chồng theo quan niệm truyền thống. Tuy nhiên, vì đây là suy dẫn định hướng từ tính chất chung của một sao đơn lẻ chứ không phải câu luận chuyên biệt theo cung trong sách cổ, nội dung này không tự tổng hợp thêm chính tinh đồng cung, không mượn sao từ cung đối diện và không suy luận chéo từ mục của sao khác."
+        ],
+        "conditionVi": "Áp dụng khi sao Thiên Phủ thực sự tọa thủ tại cung Phu Thê trên lá số gốc (không tính trường hợp sao chỉ chiếu, hội hoặc giáp cung) và chưa có diễn giải sách cổ riêng nào được phát hành cho ô sao và cung này. Khi diễn giải sách cổ riêng được phát hành trong tương lai, hệ thống sẽ tự động ưu tiên bản sách cổ riêng và không hiển thị bản suy dẫn này.",
+        "exclusionVi": "Đơn vị suy dẫn có kiểm soát này không mã hóa quy tắc loại trừ tự động theo sát tinh, độ sáng miếu vượng đắc hãm, Tuần Triệt hay Tứ Hóa. Mọi yếu tố phối hợp thực tế trên lá số (như chính tinh đồng cung, sát tinh, cát tinh ở tam phương tứ chính và độ sáng từng cung) cần được người đọc cân nhắc song song khi tham khảo.",
+        "cautionVi": "Đây là diễn giải thuộc chế độ suy dẫn có kiểm soát khi chưa có diễn giải sách cổ riêng được phát hành cho sao Thiên Phủ tại cung Phu Thê. Dù sắc thái nền trong phần mô tả riêng thiên về tính ôn hòa, thông minh, tuấn tú, học rộng và cơ biến, hồ sơ kiến thức chung cũng ghi nhận một điểm tranh luận chưa được giải quyết giữa các lớp nguồn về tác động khi đồng thời hội hợp bốn sao Kình Dương, Đà La, Hỏa Tinh, Linh Tinh (phần mô tả riêng nêu khuynh hướng hay gian trá, trong khi một lớp nguồn khác lại ghi chiều hướng chế hóa); tổ hợp sao có điều kiện và còn tranh luận này không được mã hóa tự động ở chế độ suy dẫn nên cần đối chiếu toàn lá số. Đây là nội dung tham khảo theo quan niệm truyền thống Tử Vi, tuyệt đối không phải lời kết luận hay dự đoán về hôn nhân, hạnh phúc hay chia ly của một người cụ thể.",
+        "detailVi": "Trong các bản chép Toàn Thư quyển 2 có câu chữ liên quan đến Thiên Phủ ở cung Phu Thê nhưng đang chờ kiểm định bản khắc gốc nên chưa được phát hành; tuyệt đối không trích hay pha trộn văn bản chưa kiểm định vào bản suy dẫn này. Bản suy dẫn chỉ dựa trên cơ sở cấu trúc nền trích xuất từ hồ sơ kiến thức chung về chính tinh đã công bố và danh mục mười hai cung chức năng. Toàn bộ câu thuộc lớp vấn đáp (như hình ảnh phụ tá đế tinh, Lộc khố ở cung Mệnh hay công năng kéo dài tuổi thọ), các điều kiện độ sáng miếu vượng, giới hạn cung Nô Bộc hay Tướng Mạo và các tổ hợp sao cụ thể trong hồ sơ chung đã được lược hoàn toàn khỏi cơ sở suy dẫn nền này.",
+        "relationNoticeVi": "Lưu ý phân biệt rõ: khái niệm một sao chủ quản một cung chức năng trong sách cổ không bao giờ đồng nghĩa với việc sao đang tọa thủ tại cung ấy, và sao ở cung khác chiếu hay giáp về không phải là tọa thủ tại cung Phu Thê. Khi cung Phu Thê có nhiều sao cùng tọa thủ, mỗi sao được xem độc lập song song, không gộp nghĩa tự phát và không cộng trừ điểm số tốt xấu. Ý nghĩa tổng quát đầy đủ của sao Thiên Phủ có thể xem thêm tại mục Kiến thức chung về sao.",
+        "attributionVi": "Suy dẫn có kiểm soát từ cơ sở cấu trúc nền trích xuất từ hồ sơ kiến thức chung đã công bố về chính tinh Thiên Phủ, phóng chiếu theo phạm vi cung chức năng Phu Thê.",
+        "sourceDisclosureVi": "Diễn giải suy dẫn có kiểm soát từ cơ sở cấu trúc nền của hồ sơ kiến thức chung về chính tinh đã công bố trong thời gian chưa có diễn giải sách cổ riêng được phát hành tại cung Phu Thê; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "de62d1b3f633fd5079e78e5008fa364774e1becb08223845d8f21ea4f6687ea1",
+          "sourceIds": [
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG",
+            "LEVELC-MAJOR-UNITS",
+            "DECISION-RECORD:MAJ-LEVELC"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "bb91ab43a3869653f9421827d11d4e818f9a829541114f937a2bbecfbf03e9a5",
+          "sourceIds": [
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG",
+            "LEVELC-MAJOR-UNITS",
+            "DECISION-RECORD:MAJ-LEVELC"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "59f7f114ba710cced700be098257efc9a904841a741f3640e62ad22b5d42a02b",
+          "sourceIds": [
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG",
+            "LEVELC-MAJOR-UNITS",
+            "DECISION-RECORD:MAJ-LEVELC"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "2523b5212ba236ae85a900a3ab28ebc7fb4f98592dee915f9eab55d752686c21",
+          "sourceIds": [
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG",
+            "LEVELC-MAJOR-UNITS",
+            "DECISION-RECORD:MAJ-LEVELC"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "8dfbe41f870c3dcca7234e94b8a2fb31b3fb26ccf0fd881b1a4ad5701250b445",
+          "sourceIds": [
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG",
+            "LEVELC-MAJOR-UNITS",
+            "DECISION-RECORD:MAJ-LEVELC"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "cd25c2db68278be162acf02b39dc16ed88fe49a0e9b67e6d65c8e2af5a5bd947",
+          "sourceIds": [
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG",
+            "LEVELC-MAJOR-UNITS",
+            "DECISION-RECORD:MAJ-LEVELC"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "bf8312f022e9a2dc6de684b04ad804b3e2736f66dc91332c2755718f407afd42",
+          "sourceIds": [
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG",
+            "LEVELC-MAJOR-UNITS",
+            "DECISION-RECORD:MAJ-LEVELC"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "e88a17ff1ca86840de71bcff343378e379c444624767ca42bd4bfd70f707144b",
+          "sourceIds": [
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG",
+            "LEVELC-MAJOR-UNITS",
+            "DECISION-RECORD:MAJ-LEVELC"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01"
+        ],
+        "adoptionRecordSha256": "a2663845dfda250831d64a867aae940cd57cb6e83dbf3eb4491e287b617488bc"
+      }
+    }
+  ]
+}

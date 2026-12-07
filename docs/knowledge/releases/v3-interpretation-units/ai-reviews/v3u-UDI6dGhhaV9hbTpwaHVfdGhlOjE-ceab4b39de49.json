@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session Conversation ID db30f8d8-159b-481a-9c18-d7f05539aa76; profile carbon-high-editorial; model gemini-4-carbon-high; rubric b3-ai-editorial-rubric/1; bundle v3u-UDI6dGhhaV9hbTpwaHVfdGhlOjE.json; reviewedDigest ceab4b39de49cf207d758ef978bab26d0b55447d70f9a0d76d651fa960868060; cross-checked against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt (lines 576, 578, 585, 592-595, 598), docs/knowledge/research/v3-p2-major-ct13-explicit/units.json, docs/planning/adoption/v2/CT13.ai-delegated.v2.json, docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json, docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json, docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_CT13.md, and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.",
+  "reviewedAt": "2026-12-07T16:57:00Z",
+  "reviewedDigest": "ceab4b39de49cf207d758ef978bab26d0b55447d70f9a0d76d651fa960868060",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGhhaV9hbTpwaHVfdGhlOjE",
+  "summary": "Approved P2:thai_am:phu_the:1 (v3u-UDI6dGhhaV9hbTpwaHVfdGhlOjE). Primary clause J2:585 (天機同美好宜少年) and citations J2:576, 578, 592-595, 598 match derived-juan2.txt; co-host Thiên Cơ condition (Dần/Thân only), disjunctive 6-malefic plus Đại/Tiểu Hao and multi-table L-10 Hóa Kỵ exclusion, opposite-palace and 7-supporting-star UNRESOLVED guards, and zero positive claim from the corrupt preceding token align exactly with the AST and OD-CT13-02; favourable polarity is balanced by unsoftened disclosure of the adverse sinh ly clause and Hao/Tứ Hóa school differences without deterministic marriage claims; zero internal IDs or rights claims; sourceAuthentication and rights remain UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

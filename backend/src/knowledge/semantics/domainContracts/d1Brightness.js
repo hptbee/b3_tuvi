@@ -8,7 +8,7 @@ import {
 } from '../sourceBrightness/sourceBrightness.js';
 import { PROPOSED_CLAUSE_BINDINGS } from '../sourceBrightness/bindings.js';
 import { profileContentSha256 } from '../brightnessProfiles.js';
-import { D1_PROFILE_PIN, BR_CONTEST, D1_DISPUTES, P2BR_DN_PALACES } from './contracts.js';
+import { D1_PROFILE_PIN, BR_CONTEST, D1_DISPUTES, P2BR_DN_PALACES, CT13_DN_PALACES } from './contracts.js';
 
 export const D1_CONTRACT = 'MDC-D1-D6/1';
 /** MDC-P2BR/1 (owner decision OD-D1D6-P2-01): the palace hook's contract id on its leaf details. */
@@ -148,7 +148,8 @@ export function createD1Hook({ profiles = null, bindings = adoptedBindings(), dn
         const unresolved = (state, reasons, extra = {}) => ({ status: 'UNRESOLVED', detail: { ...detailBase, state, reasons, ...extra } });
         if (p2 && node.target === 'menh') return unresolved('UNRESOLVED', ['MENH_NOT_IN_P2_SCOPE']);
         if (!p2 && node.target !== 'menh') return unresolved('UNRESOLVED', [node.star === 'thai_duong' ? 'DN_GRADE_OPEN' : 'PALACE_BRIGHTNESS_NOT_DECIDED']);
-        const dnActive = p2 ? palaceScope.dn === true && P2BR_DN_PALACES.includes(node.target) : dnCombined;
+        const ct13Dn = p2 && palaceScope.ct13Dn === true && CT13_DN_PALACES.includes(node.target);
+        const dnActive = p2 ? (palaceScope.dn === true && P2BR_DN_PALACES.includes(node.target)) || ct13Dn : dnCombined;
         const pin = profilePinProblem(profiles);
         if (pin) return unresolved('UNRESOLVED', [pin]);
         const profile = profilesOf(profiles)[D1_PROFILE_PIN.profileId];
@@ -178,6 +179,18 @@ export function createD1Hook({ profiles = null, bindings = adoptedBindings(), dn
             if (cell.overlay.length) return unresolved('UNRESOLVED', ['OVERLAY_PENDING_QBR01A'], { branch, attribution: attribution(cellEvaluated(cell)) });
             if (cell.folded && !foldCovered(profile)) return unresolved('UNRESOLVED', ['FOLD_NOT_APPROVED'], { branch, attribution: attribution(cellEvaluated(cell)) });
             const g = norm(cell.grade);
+            // MDC-CT13/1#OD-CT13-01 (tu_tuc exclusion-side 陷 / night-Tý guard): night Tý hour is deterministically excluded (J2:604),
+            // day Ngọ hour on a non-陷 seat (e.g. Mùi 得地) agrees NO_MATCH across both seat grade and DAY {廟,旺}, while day Ngọ on a
+            // 陷 seat (Sửu) stays UNRESOLVED (DN_GRADE_DISAGREE) via combinedThaiDuongLeaf below.
+            if (ct13Dn && node.target === 'tu_tuc' && side === 'exclusion' && words.size === 1 && words.has('陷') && !negated) {
+                const evaluated = { ...cellEvaluated(cell), dn: { rule: 'OD-CT13-01 TU_TUC_EXCLUSION', birth: dn.birth, hourBranch: env.chartRef.hourBranch, seatGrade: g } };
+                if (dn.birth === 'NIGHT') {
+                    return { status: 'MATCH', detail: { ...detailBase, state: 'MATCH', reasons: [], branch, originalReasons: [], attribution: attribution(evaluated) } };
+                }
+                if (dn.birth === 'DAY' && g !== '陷') {
+                    return { status: 'NO_MATCH', detail: { ...detailBase, state: 'NO_MATCH', reasons: [], branch, originalReasons: [], attribution: attribution(evaluated) } };
+                }
+            }
             const combined = combinedThaiDuongLeaf({ seatGrade: g, birth: dn.birth, evaluateUnder: (grade) => leafUnder(grade, words, negated) });
             const evaluated = { ...cellEvaluated(cell), dn: { rule: 'DN-AGREE/1 + COMBINED', birth: dn.birth, hourBranch: env.chartRef.hourBranch, seatGrade: g } };
             if (combined.result === 'UNRESOLVED') return unresolved('UNRESOLVED', [combined.reason], { branch, attribution: attribution(evaluated) });

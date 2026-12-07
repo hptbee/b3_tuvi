@@ -478,6 +478,21 @@ export const SUPPORTING_REACHABLE_DECISION_KEYS = Object.freeze([
 ].sort());
 
 /**
+ * Palaces added strictly by MDC-CT13/1#OD-CT13-01 (Tý/Ngọ Thái Dương day/night brightness extension).
+ * P2BR_DN_PALACES stays frozen to ['no_boc', 'tai_bach'] (OD-D1D6-P2-01 Q3).
+ */
+export const CT13_DN_PALACES = Object.freeze(['huynh_de', 'tu_tuc', 'tat_ach']);
+
+/**
+ * Decision keys reachable by the additive Phase B1–B2 Major-Star Completion family (MDC-CT13/1 explicit + MDC-LEVELC-MAJOR/1 derived).
+ * Kept distinct from P2_REACHABLE_DECISION_KEYS so existing wave-5 palace pins stay untouched.
+ */
+export const MAJOR_COMPLETION_REACHABLE_DECISION_KEYS = Object.freeze([
+    DK.L10, DK.P2_BR, DK.P2_HAO, DK.P2_J2_604, DK.P2_KONG, DK.P2_SISHA,
+    DK.OD_CT13_01, DK.OD_CT13_02, DK.OD_CT13_04, DK.OD_MAJ_DERIVED_01,
+].sort());
+
+/**
  * Decision keys a P2 palace-family (wave 5) unit may list in `blockers` (with encodeStatus READY_PENDING_DECISION). The D-3 (L-10) key
  * reaches P2 units through its existing hook; every MDC-P2SETS/1 key authorises an explicit member encoding. D-1 (MDC-D1-D6/1#D1) is NOT
  * reachable: the recorded D-1 decision is Menh-scoped and leaves "DK.D1 extension to P2 palace units" UNRESOLVED
