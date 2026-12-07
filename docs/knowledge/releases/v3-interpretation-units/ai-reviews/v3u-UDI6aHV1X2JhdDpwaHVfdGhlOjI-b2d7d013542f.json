@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session b2d83fde-6953-4545-b91e-398683e99693; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6aHV1X2JhdDpwaHVfdGhlOjI.json; reviewedDigest b2d7d013542f470c2c7db8e3f735ef8e891677dbf428e41d01a1bc5de95917b3; verified against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:595 (context :576-599), docs/knowledge/research/v3-p2-supporting-toan-thu-explicit-exp1/explicit-units.json, docs/planning/adoption/v2/SUP-COSTAR.ai-delegated.v2.json, docs/planning/adoption/v2/SUPCTX.adoption.v2.json, docs/planning/adoption/v2/SUPGRP.adoption.v2.json, docs/planning/adoption/contracts-2026-12-06/SUPPORTING_DECISION_CONTRACT_COSTAR.md, docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md, docs/planning/adoption/pending/MDC-SUPGRP/SUPPORTING_DECISION_CONTRACT_SUPGRP.md, docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, backend/src/engine/tuviRules.mjs, backend/src/knowledge/semantics/domainContracts/supCtx.js, and backend/src/knowledge/semantics/domainContracts/supGrp.js.",
+  "reviewedAt": "2026-12-07T15:37:00Z",
+  "reviewedDigest": "b2d7d013542f470c2c7db8e3f735ef8e891677dbf428e41d01a1bc5de95917b3",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6aHV1X2JhdDpwaHVfdGhlOjI",
+  "summary": "Approved P2:huu_bat:phu_the:2 (Pass-2 remediation) across all 7 b3-ai-editorial-rubric/1 dimensions. Exact J2:595 classical clause match verified with zero barred-source contact and clean Huu Bat host orientation (no Ta Phu copy-paste swap defects across AST or prose), faithful mixed polarity preserving both the opening harmony clause and the unsoftened older/strong-willed wife tail, exact alignment between the supgrp_cohost + supctx_zone_tail AST and Vietnamese conditions/exclusions, verified Suu/Mui and hour-Than Dia Kiep geometric invariant properly scoped to the active co-host and opposite-palace conventions, transparent disclosure of open readings (split single-star, strict co-occupancy, wider tam phuong tu chinh, disjunctive Tham Lang/Liem Trinh, male-normative wording, reciprocal Ta Phu display), zero raw internal IDs in public prose, no deterministic predictions, and intact OD-REL-04/UNRESOLVED provenance and rights disclosures.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

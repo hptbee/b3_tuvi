@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[0]",
+          "severity": "LOW",
+          "text": "Renders the classical phrase 一世無災 as \"một đời ít hoặc không vướng tai ách lớn\" before citing \"nhất thế vô tai\"; the added hedge mildly softens literal \"vô tai\", though the favourable polarity, elevated strength relative to the base unit, and traditional phrase \"nhất thế vô tai\" remain explicitly preserved alongside Rule G caution."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review in Conversation ID c65efe30-ecca-4c4f-b766-0c6de6c839bd under profile carbon-high-editorial and model gemini-4-carbon-high on bundle v3u-UDI6dmFuX2todWM6dGF0X2FjaDoz.json (reviewedDigest 65e460dfc58e3a14ba2e175139185d901d5dbaf3c6a6b82f443f9c6e9969302d). Cross-checked primary classical text at docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:679 (context :663-686, brightness :404-407), docs/knowledge/research/v3-p2-supporting-toan-thu-explicit-exp1/explicit-units.json:797-916, backend/src/data/brightness-profiles/supporting/supbr-j2-wave3.v1.json:65-158, backend/src/knowledge/semantics/domainContracts/supSet.js, backend/src/knowledge/semantics/domainContracts/supCtx.js, docs/planning/adoption/v2/SUPBR.adoption.v2.json, docs/planning/adoption/v2/SUPCTX.adoption.v2.json, docs/planning/adoption/v2/SUPSET.adoption.v2.json, and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.",
+  "reviewedAt": "2026-12-07T15:20:00Z",
+  "reviewedDigest": "65e460dfc58e3a14ba2e175139185d901d5dbaf3c6a6b82f443f9c6e9969302d",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dmFuX2todWM6dGF0X2FjaDoz",
+  "summary": "Approved P2:van_khuc:tat_ach:3 across all seven b3-ai-editorial-rubric/1 dimensions (one LOW observation on mild phrasing hedge alongside the preserved traditional phrase \"nhất thế vô tai\"). The unit matches J2:679, accurately encodes the ten non-ham branches, the six self-excluded auspicious co-stars (with wider-arm and opposite-palace UNRESOLVED rules under SUP-JI), and host-palace six-malefic exclusion under SUP-EX1/SUP-ZONE, with clean Vietnamese prose, Rule G caution, and UNRESOLVED sourceAuthentication and rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

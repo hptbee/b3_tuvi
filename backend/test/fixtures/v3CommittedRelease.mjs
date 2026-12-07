@@ -541,6 +541,16 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6dHJ1Y19waHU6aHV5bmhfZGU6MQ': '9beb01cd93904bb5bbbb7b8d19bccdaf42491d4698d1bd0990c0ef985e8e3cff', // P2:truc_phu:huynh_de:1
     // Phase A1 first public P3 formation release (FD-P3-28 / Phiếm Thủy Đào Hoa, MDC-D2/1 + MDC-D8A/1):
     'v3u-UDM6Zm9ybWF0aW9uOnBoaWVtX3RodXlfZGFvX2hvYTox': '4dd2aee1128ab63692db2c5475f915a1a3b9adfafbe83e4ac44e06c55022aae2',
+    // Phase C2 Wave EXP-1 Scope-004 pure-J2 explicit supporting-star upgrade (9 units / 5 cells):
+    'v3u-UDI6dGFfcGh1OnBodV90aGU6Mg': '994bf697b1f6ed9b1a53f92fe046f43aad0790686a1b2f20d1907a9f1b9ce480',
+    'v3u-UDI6aHV1X2JhdDpwaHVfdGhlOjI': 'b2d7d013542f470c2c7db8e3f735ef8e891677dbf428e41d01a1bc5de95917b3',
+    'v3u-UDI6dmFuX2todWM6ZGllbl90cmFjaDoy': 'cadcdd3a939baf583f2c2b28c4b4293c243220660ecb27d09a9500c76cb70792',
+    'v3u-UDI6dmFuX2todWM6ZGllbl90cmFjaDoz': '41f67bd96e39e35c69c58a645512ebb5985684d717d851f72350d424805b01bd',
+    'v3u-UDI6dmFuX2todWM6ZGllbl90cmFjaDo0': 'd703de1fa0bdaf97bb85f268e8f76d81477e9b95c7f0cbcf1e21797a58f47bf9',
+    'v3u-UDI6dmFuX2todWM6dGFpX2JhY2g6Mg': 'e338109cf90b637ef152f7c839f59197e433c07c235333d49eb02955c23afff4',
+    'v3u-UDI6dmFuX2todWM6dGF0X2FjaDoy': 'da535b71c8de03f5cf5b40493160674a0ded71dc173d449d2287b90d217331b1',
+    'v3u-UDI6dmFuX2todWM6dGF0X2FjaDoz': '65e460dfc58e3a14ba2e175139185d901d5dbaf3c6a6b82f443f9c6e9969302d',
+    'v3u-UDI6dmFuX2todWM6dGF0X2FjaDo0': '75a4684ab3e22320d0eafbb927eb4e88a3d3f1a73dcd45a287e307e4bf5d49de',
 });
 export const V3_COMMITTED_RELEASED = Object.freeze(Object.keys(V3_COMMITTED_RELEASED_DIGESTS));
 // Released in the artifact but not authorized at runtime: declared under a decision the pinned accepted bases do not carry. The v1
@@ -574,7 +584,9 @@ export const V3_COMMITTED_V2_CITED = Object.freeze(["v3u-TTM6bWVuaDp0aGFpX2R1b25
     // Phase A1 P3 formation release (MDC-D2/1 + MDC-D8A/1):
     'v3u-UDM6Zm9ybWF0aW9uOnBoaWVtX3RodXlfZGFvX2hvYTox',
     // Phase B3 Quan Lộc r2 successor (MDC-P2SETS/1#P2-HAO,P2-KIAN,P2-KONG):
-    'v3u-UDI6dHVfdmk6cXVhbl9sb2M6MQ']);
+    'v3u-UDI6dHVfdmk6cXVhbl9sb2M6MQ',
+    // Phase C2 Wave EXP-1 explicit supporting-star upgrade (9 units / 5 cells):
+    'v3u-UDI6dGFfcGh1OnBodV90aGU6Mg', 'v3u-UDI6aHV1X2JhdDpwaHVfdGhlOjI', 'v3u-UDI6dmFuX2todWM6ZGllbl90cmFjaDoy', 'v3u-UDI6dmFuX2todWM6ZGllbl90cmFjaDoz', 'v3u-UDI6dmFuX2todWM6ZGllbl90cmFjaDo0', 'v3u-UDI6dmFuX2todWM6dGFpX2JhY2g6Mg', 'v3u-UDI6dmFuX2todWM6dGF0X2FjaDoy', 'v3u-UDI6dmFuX2todWM6dGF0X2FjaDoz', 'v3u-UDI6dmFuX2todWM6dGF0X2FjaDo0']);
 export const V3_COMMITTED_RUNTIME_RELEASED_COUNT = V3_COMMITTED_RELEASED.length - V3_COMMITTED_UNSERVED.length;
 // Vu Khuc / Thien Di (the M2 pilot record) keeps its own pinned digest.
 export const V3_COMMITTED_RELEASED_DIGEST = V3_COMMITTED_RELEASED_DIGESTS['v3u-UDI6dnVfa2h1Yzp0aGllbl9kaToy'];

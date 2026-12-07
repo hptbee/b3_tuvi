@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent Antigravity editorial review session Conversation ID df795790-6adf-48aa-90a1-09967f43fc4d; profile carbon-high-editorial; model gemini-4-carbon-high; rubric b3-ai-editorial-rubric/1; bundle v3u-UDI6dmFuX2todWM6dGFpX2JhY2g6Mg.json; reviewedDigest e338109cf90b637ef152f7c839f59197e433c07c235333d49eb02955c23afff4; cross-checked against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L654 and #L633-L662, docs/knowledge/research/v3-p2-supporting-toan-thu-explicit-exp1/explicit-units.json, docs/planning/adoption/v2/SUP-COSTAR.ai-delegated.v2.json, docs/planning/adoption/v2/SUPCTX.adoption.v2.json, docs/planning/adoption/contracts-2026-12-06/SUPPORTING_DECISION_CONTRACT_COSTAR.md, docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md, backend/src/knowledge/semantics/domainContracts/supCtx.js, docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, and docs/tuvi/RELEASE_GOVERNANCE_V2.md.",
+  "reviewedAt": "2026-12-07T15:20:00Z",
+  "reviewedDigest": "e338109cf90b637ef152f7c839f59197e433c07c235333d49eb02955c23afff4",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dmFuX2todWM6dGFpX2JhY2g6Mg",
+  "summary": "Approved P2:van_khuc:tai_bach:2 (v3u-UDI6dmFuX2todWM6dGFpX2JhY2g6Mg) across all seven b3-ai-editorial-rubric/1 dimensions. Public Vietnamese prose faithfully renders the adverse six-malefic limb of derived-juan2.txt#L654 (Tai Bach section, lines 633-662), matches the AST (star_present van_khuc at tai_bach and supctx_zone_tail verb gia adverse_only over the six named malefics with opposite-only UNRESOLVED and absent NO_MATCH), preserves full unfavourable polarity without euphemism or certainty claims, transparently discloses the unencoded textual variant gia ky and the two withheld favourable opening clauses, contains zero raw internal contract IDs or barred sources, and keeps sourceAuthentication and rights UNRESOLVED with canonical OD-REL-04 disclosure.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

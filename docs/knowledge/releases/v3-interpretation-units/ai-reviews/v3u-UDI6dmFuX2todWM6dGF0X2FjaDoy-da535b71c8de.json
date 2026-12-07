@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review in Conversation ID c65efe30-ecca-4c4f-b766-0c6de6c839bd under profile carbon-high-editorial and model gemini-4-carbon-high on bundle v3u-UDI6dmFuX2todWM6dGF0X2FjaDoy.json (reviewedDigest da535b71c8de03f5cf5b40493160674a0ded71dc173d449d2287b90d217331b1). Cross-checked primary classical text at docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:679 (context :663-686, brightness :404-407), docs/knowledge/research/v3-p2-supporting-toan-thu-explicit-exp1/explicit-units.json:700-795, backend/src/data/brightness-profiles/supporting/supbr-j2-wave3.v1.json:65-158, backend/src/knowledge/semantics/domainContracts/supCtx.js, docs/planning/adoption/v2/SUPBR.adoption.v2.json, docs/planning/adoption/v2/SUPCTX.adoption.v2.json, and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.",
+  "reviewedAt": "2026-12-07T15:20:00Z",
+  "reviewedDigest": "da535b71c8de03f5cf5b40493160674a0ded71dc173d449d2287b90d217331b1",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dmFuX2todWM6dGF0X2FjaDoy",
+  "summary": "Approved P2:van_khuc:tat_ach:2 across all seven b3-ai-editorial-rubric/1 dimensions. The unit faithfully renders the favourable opening clause of J2:679 (derived-juan2.txt:679), aligns conditionVi and exclusionVi exactly with the brightness AST (ten non-ham branches per J2:404-407) and host-palace six-malefic exclusion with opposite-palace UNRESOLVED disclosure, avoids internal contract identifiers and raw Han clutter, complies with Rule G and OD-UX-01, and keeps sourceAuthentication and rights UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [
+        {
+          "locator": "definition.exclusion / publicContent.exclusionVi",
+          "severity": "INFO",
+          "text": "Malefic tail '同羊陀火鈴空劫湊' is encoded via supctx_zone_tail (verb='gia') which requires host-palace co-occupancy to exclude and conservatively keeps opposite-palace-only presence UNRESOLVED, matching exclusionVi verbatim."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session cd2d2464-77bc-4fb0-a0d3-a27f478b5281, profile carbon-high-editorial, model gemini-4-carbon-high, rubric b3-ai-editorial-rubric/1, bundle v3u-UDI6dmFuX2todWM6ZGllbl90cmFjaDoy.json, reviewedDigest cadcdd3a939baf583f2c2b28c4b4293c243220660ecb27d09a9500c76cb70792. Cross-checked against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt (lines 404-407, 765-788, 781), backend/src/data/brightness-profiles/supporting/supbr-j2-wave3.v1.json, docs/knowledge/research/v3-p2-supporting-toan-thu-explicit-exp1/explicit-units.json, docs/planning/adoption/v2/SUP-COSTAR.ai-delegated.v2.json, docs/planning/adoption/v2/SUPBR.adoption.v2.json, docs/planning/adoption/v2/SUPCTX.adoption.v2.json, and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.",
+  "reviewedAt": "2026-12-07T15:20:00Z",
+  "reviewedDigest": "cadcdd3a939baf583f2c2b28c4b4293c243220660ecb27d09a9500c76cb70792",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dmFuX2todWM6ZGllbl90cmFjaDoy",
+  "summary": "Approved P2:van_khuc:dien_trach:2 across all seven b3-ai-editorial-rubric/1 dimensions. Primary clause J2:781 (文曲旺地有分，守祖業), brightness grade 旺地 (Mão/Mùi/Hợi per J2:407), six-malefic host exclusion with opposite-palace UNRESOLVED boundary, favourable polarity, sibling-limb separation disclosures, non-certainty caution, and unresolved source authentication and rights statuses are all faithfully and cleanly rendered in Vietnamese with zero internal contract ID leakage.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

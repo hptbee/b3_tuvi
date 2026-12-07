@@ -423,6 +423,7 @@ export const unitTests = [
     'test/cluster94Contracts.test.mjs',
     'test/controlledDerivedSupportingPilot.test.mjs',
     'test/supportingLevelCQualityAudit.test.mjs',
+    'test/supportingExplicitExp1.test.mjs',
 ];
 
 // Files that assert a wall-clock budget. Under TEST_JOBS>1 they run alone, after the concurrent phase, so CPU contention
