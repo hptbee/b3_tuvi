@@ -43,7 +43,7 @@ const CLOSED = deepFreeze({ adopted: false, mechanism: 'NONE', holds: ['D2_NOT_A
  * can carry these keys. Adoption = a pinned scope extension (authorityV2.js V2_SCOPE_EXTENSIONS) + a pinned v2 owner record + a base move.
  */
 export const D2D4D7_KEYS = deepFreeze({ D2: [DK.D2_STRUCT, DK.D2_DIGEST, DK.D2_UNIT], D4: [DK.D4_A], D7: [DK.D7_LN1] });
-const STAGED_KEYS = Object.freeze(Object.values(D2D4D7_KEYS).flat());
+const STAGED_KEYS = Object.freeze([...Object.values(D2D4D7_KEYS).flat(), DK.D2P_3, DK.D5_1A, DK.D4_ENTAILMENT_V1]);
 
 /**
  * The staged keys active through the AUTHORITY_V2 lane of a genuine owner or combined capability. A simulated, forged or null capability,
@@ -64,8 +64,8 @@ export function v2ActiveStagedKeys(capability) {
  */
 export function d245Authority(capability) {
     const on = v2ActiveStagedKeys(capability);
-    const d2 = on.has(DK.D2_STRUCT), d4 = on.has(DK.D4_A);
-    if (!d2 && !d4) return CLOSED;
-    return deepFreeze({ adopted: true, mechanism: 'AUTHORITY_V2', holds: [...(d2 ? [] : ['D2_NOT_ADOPTED']), ...(d4 ? [] : ['D4_NOT_ADOPTED']), 'D5_NOT_ADOPTED'],
+    const d2 = on.has(DK.D2_STRUCT), d4 = on.has(DK.D4_A), d5 = on.has(DK.D5_1A);
+    if (!d2 && !d4 && !d5) return CLOSED;
+    return deepFreeze({ adopted: true, mechanism: 'AUTHORITY_V2', holds: [...(d2 ? [] : ['D2_NOT_ADOPTED']), ...(d4 ? [] : ['D4_NOT_ADOPTED']), ...(d5 ? [] : ['D5_NOT_ADOPTED'])],
         reason: null, decisions: [...on].filter((k) => !k.startsWith('MDC-D7/')).sort() });
 }

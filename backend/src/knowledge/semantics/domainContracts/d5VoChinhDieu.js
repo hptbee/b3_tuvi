@@ -2,7 +2,8 @@
 // statement. Opposite-palace geometry is navigation only. No module in backend/src imports this file. Pure (no fs/env/clock/network).
 import { getStarById, listCatalogStars } from '../../../engine/starCatalog.js';
 import { mainStarInventory } from './d8aScope.js';
-import { INTERPRETATION_HOLD, PUBLICATION } from './d245Contracts.js';
+import { INTERPRETATION_HOLD, PUBLICATION, v2ActiveStagedKeys } from './d245Contracts.js';
+import { DK } from './contracts.js';
 
 const deepFreeze = (v) => { if (v !== null && typeof v === 'object' && !Object.isFrozen(v)) { Object.values(v).forEach(deepFreeze); Object.freeze(v); } return v; };
 
@@ -41,8 +42,10 @@ const starsValid = (palace) => Array.isArray(palace?.stars) && palace.stars.ever
  * (D5_MARKER_READING_OPEN), never MATCH (markerReading:'OPEN'). Any other star of the engine profile, 紅鸞 and 天刑 included,
  * makes R-LITERAL occupied.
  */
-export function d5S1Trigger(normalized) {
-    const unresolved = (reason, extra = {}) => deepFreeze({ trigger: 'UNRESOLVED', reason, readings: null, tuTucBranch: null, oppositeBranch: null, rosterStatus: ROSTER_STATUS, markerReading: 'OPEN', ...extra });
+export function d5S1Trigger(normalized, { capability = null } = {}) {
+    const d5Adopted = v2ActiveStagedKeys(capability).has(DK.D5_1A);
+    const rosterStatus = d5Adopted ? 'ADOPTED_D5_1A' : ROSTER_STATUS;
+    const unresolved = (reason, extra = {}) => deepFreeze({ trigger: 'UNRESOLVED', reason, readings: null, tuTucBranch: null, oppositeBranch: null, rosterStatus, markerReading: 'OPEN', ...extra });
     const found = palaceOf(normalized, 'tu_tuc');
     if (found.length !== 1 || !Number.isInteger(found[0].branchId) || found[0].branchId < 1 || found[0].branchId > 12 || !mainStarInventory(normalized).complete || !starsValid(found[0])) {
         return unresolved('INSUFFICIENT_FACTS');
@@ -51,18 +54,36 @@ export function d5S1Trigger(normalized) {
     const main = stars.some((s) => s.category === 'chinh_tinh');
     const literal = stars.some((s) => STAR_CATEGORIES.includes(s.category));
     const section = stars.some((s) => ROSTER.has(s.starId));
-    const readings = { R_MAIN: main ? 'OCCUPIED' : 'EMPTY', R_SECTION: section ? 'OCCUPIED' : 'EMPTY_UNDER_CANDIDATE_ROSTER', R_LITERAL: literal ? 'OCCUPIED' : stars.some((s) => s.category === 'marker') ? 'MARKER_ONLY_OPEN' : 'EMPTY' };
+    const marker = stars.some((s) => s.category === 'marker') || Boolean(found[0]?.isTuan || found[0]?.isTriet);
+    const readings = {
+        R_MAIN: main ? 'OCCUPIED' : 'EMPTY',
+        R_SECTION: section ? 'OCCUPIED' : d5Adopted ? 'EMPTY' : 'EMPTY_UNDER_CANDIDATE_ROSTER',
+        R_LITERAL: literal ? 'OCCUPIED' : marker ? 'MARKER_ONLY_OPEN' : 'EMPTY',
+    };
     let trigger, reason;
-    const marker = stars.some((s) => s.category === 'marker');
-    if (!literal && marker) { trigger = 'UNRESOLVED'; reason = 'D5_MARKER_READING_OPEN'; } else if (!literal) { trigger = 'MATCH'; reason = null; } else if (main) { trigger = 'NO_MATCH'; reason = 'MAIN_STAR_PRESENT'; } else { trigger = 'UNRESOLVED'; reason = 'D5_TRIGGER_READING_DISAGREES'; }
-    return deepFreeze({ trigger, reason, readings, tuTucBranch: found[0].branchId, oppositeBranch: oppositeBranch(found[0].branchId), rosterStatus: ROSTER_STATUS, markerReading: 'OPEN' });
+    if (d5Adopted) {
+        if (main) { trigger = 'NO_MATCH'; reason = 'MAIN_STAR_PRESENT'; }
+        else if (section) { trigger = 'NO_MATCH'; reason = 'R_SECTION_OCCUPIED'; }
+        else if (marker) { trigger = 'UNRESOLVED'; reason = 'D5_MARKER_READING_OPEN'; }
+        else { trigger = 'MATCH'; reason = null; }
+    } else if (!literal && marker) {
+        trigger = 'UNRESOLVED'; reason = 'D5_MARKER_READING_OPEN';
+    } else if (!literal) {
+        trigger = 'MATCH'; reason = null;
+    } else if (main) {
+        trigger = 'NO_MATCH'; reason = 'MAIN_STAR_PRESENT';
+    } else {
+        trigger = 'UNRESOLVED'; reason = 'D5_TRIGGER_READING_DISAGREES';
+    }
+    return deepFreeze({ trigger, reason, readings, tuTucBranch: found[0].branchId, oppositeBranch: oppositeBranch(found[0].branchId), rosterStatus, markerReading: 'OPEN' });
 }
 
 const REQUIRED_EVIDENCE = ['REVIEWED_R_SECTION_ROSTER', 'SCHOOL_BINDING_FOR_BORROWING_UNIT', 'INDEPENDENT_COLLATION_OF_J2_602_OR_OWNER_ACCEPTANCE', 'ENGINE_CAST_TRIGGER_FIXTURES'];
 
-/** Always held now; `capability` is accepted for symmetry and can change nothing (no adoption mechanism exists). */
-export function d5BorrowingEvidence(normalized, { capability } = {}) { // eslint-disable-line no-unused-vars
-    const trigger = d5S1Trigger(normalized);
+/** Fail-closed unless MDC-D5/1#D5-1A is active in AUTHORITY_V2 of a genuine capability (null/simulated/forged always stay held). */
+export function d5BorrowingEvidence(normalized, { capability } = {}) {
+    const d5Adopted = v2ActiveStagedKeys(capability).has(DK.D5_1A);
+    const trigger = d5S1Trigger(normalized, { capability });
     const opp = trigger.oppositeBranch;
     const oppPalace = opp === null ? null : (normalized?.palaces ?? []).find((p) => p?.branchId === opp) ?? null;
     const oppFunctionId = oppPalace && typeof oppPalace.functionId === 'string' ? oppPalace.functionId : null;
@@ -70,9 +91,19 @@ export function d5BorrowingEvidence(normalized, { capability } = {}) { // eslint
     const context = trigger.trigger === 'MATCH' && oppFunctionId && Array.isArray(oppPalace.stars)
         ? oppPalace.stars.filter((s) => s.category !== 'marker').map((s) => ({ starId: s.starId, category: s.category, palaceFunctionId: oppFunctionId, citation: 'J2:602', role: 'BORROWING_CONTEXT' }))
         : [];
+    if (!d5Adopted) {
+        return deepFreeze({
+            status: 'UNRESOLVED_D5', borrowedUnitIds: [], borrowedMainStarIds: [], holds: ['D5_NOT_ADOPTED', 'D5_S1_REQUIRED_EVIDENCE_MISSING'], requiredEvidence: REQUIRED_EVIDENCE,
+            publication: PUBLICATION, interpretation: INTERPRETATION_HOLD, geometry: 'NAVIGATION_ONLY',
+            prospective: { scope: 'D5-S1', trigger, oppositeBranch: opp, oppositeFunctionId: oppFunctionId, context, childCount: null, countRule: 'D5-S1b WITHHELD',
+                brightnessAtEmptyBranch: 'NOT_EVALUATED', tuanTrietEffect: 'NONE_ADOPTED', clauseScope: '主有幾子 only' },
+        });
+    }
+    const status = trigger.trigger === 'MATCH' ? 'BORROWING_CONTEXT_ONLY' : trigger.trigger === 'NO_MATCH' ? 'NOT_APPLICABLE' : 'UNRESOLVED_D5';
     return deepFreeze({
-        status: 'UNRESOLVED_D5', borrowedUnitIds: [], borrowedMainStarIds: [], holds: ['D5_NOT_ADOPTED', 'D5_S1_REQUIRED_EVIDENCE_MISSING'], requiredEvidence: REQUIRED_EVIDENCE,
-        publication: PUBLICATION, interpretation: INTERPRETATION_HOLD, geometry: 'NAVIGATION_ONLY',
+        status, borrowedUnitIds: [], borrowedMainStarIds: [], borrowedStarsMutateOccupancy: false, oppositeStemBorrowed: false,
+        sourceAuthentication: 'UNRESOLVED', expertVerified: false, sourceBasis: 'J2:602_SECONDARY_TRANSCRIPTION_BOUNDED',
+        holds: [], requiredEvidence: REQUIRED_EVIDENCE, publication: PUBLICATION, interpretation: INTERPRETATION_HOLD, geometry: 'NAVIGATION_ONLY',
         prospective: { scope: 'D5-S1', trigger, oppositeBranch: opp, oppositeFunctionId: oppFunctionId, context, childCount: null, countRule: 'D5-S1b WITHHELD',
             brightnessAtEmptyBranch: 'NOT_EVALUATED', tuanTrietEffect: 'NONE_ADOPTED', clauseScope: '主有幾子 only' },
     });

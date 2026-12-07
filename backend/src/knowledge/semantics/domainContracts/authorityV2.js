@@ -84,6 +84,7 @@ export const V2_SCOPE_EXTENSIONS = Object.freeze([
     Object.freeze({ path: 'docs/planning/adoption/v2/AUTHORITY_V2.scope-002.json', sha256: 'b30a45d8aa21f92d4575b2107a815b4e66395e8ceb57e5bbd05a1432b6c66295' }),
     Object.freeze({ path: 'docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json', sha256: 'e77bdd88acd723b73bf3bddb3c207e1a8168fb4b71ebdb20fb49c206f817a16a' }),
     Object.freeze({ path: 'docs/planning/adoption/v2/AUTHORITY_V2.scope-004.json', sha256: 'ab644e26b2bba0fdaea088432b09e0a0327f9b30b68f5e573dd015acb9d514d5' }),
+    Object.freeze({ path: 'docs/planning/adoption/v2/AUTHORITY_V2.scope-005.json', sha256: '7250ac801a3287b660cc5080c5c94d1340ba3190f262f30df81b73c92a271577' }),
 ]);
 // The owner instruction must be one exact comment or review permalink: a bare /pull/N or /issues/N is refused (fail closed).
 const OWNER_INSTRUCTION_URL = /^https:\/\/github\.com\/hptbee\/b3_tuvi\/(?:(?:pull|issues)\/[1-9]\d{0,9}#issuecomment-[1-9]\d{0,19}|pull\/[1-9]\d{0,9}#pullrequestreview-[1-9]\d{0,19})$/;

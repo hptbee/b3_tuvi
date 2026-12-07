@@ -1,0 +1,58 @@
+{
+  "id": "MAJ-LEVELC.ai-delegated",
+  "schema": "b3.ai-delegated-domain-decision/1",
+  "decisionKind": "AI_DELEGATED_DOMAIN_DECISION",
+  "status": "DELEGATED_DECISION_RECORDED",
+  "decisionRef": {
+    "spec": "docs/planning/adoption/contracts-2026-12-07/major-levelc-decisions.v1.json",
+    "specSha256": "2f4d64837821e4f7bf81631fce0af6167caf4b37110430563d34d7614889333c",
+    "decisionId": "MAJ-LEVELC-DFR/1",
+    "reviewedContract": "docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_LEVELC_MAJOR.md"
+  },
+  "statementsSelected": [
+    "S1"
+  ],
+  "scope": {
+    "decisionKeys": [
+      "MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01"
+    ],
+    "leftUnresolved": [
+      "GATE-PLATE-NAJ-03 human woodblock verification for explicit candidates on quan_loc:thien_dong, thien_di:thien_phu, and phu_the:thien_phu",
+      "WS1 / J1 Vol. 1 Lop van dap leads (strictly excluded from clean-room Major derived basis)",
+      "Dedicated J1-stripped structural basis extraction, candidate authoring, and independent b3-release-policy/3 carbon-high-editorial review for each derived Major unit"
+    ]
+  },
+  "delegation": {
+    "instructionId": "OWNER-DELEGATION-2026-12-07",
+    "date": "2026-12-07",
+    "channel": "chat with Antigravity session",
+    "ownerLogin": "hptbee",
+    "verbatim": "The Owner authorizes eligible technical, semantic, interpretive, editorial, and domain-contract decisions within this new campaign to be evaluated and selected by Gemini Carbon High (`gemini-4-carbon-high`), following the successful `OD-DEL-CARBON-ULTIMATE-01` precedent.\nWhen directly submitted by the Owner, this instruction provides bounded written delegation for this campaign.",
+    "signature": null
+  },
+  "analyses": {
+    "primary": {
+      "role": "PRIMARY_ANALYSIS",
+      "agentId": "abcc0a3b9225846c2",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-07/PHASE3-SCOPE005.primary-analysis.md",
+      "sha256": "18e23213b27fdb14c01eddaf09de4ea92770df5015e7ff76e774045f23cab874"
+    },
+    "adversarial": {
+      "role": "INDEPENDENT_ADVERSARIAL_REVIEW",
+      "agentId": "a3bac1aaf7dc342e9",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-07/PHASE3-SCOPE005.adversarial-review.md",
+      "sha256": "e408593f7d319960976273024080175960514906a3ee1a8c7c81889cb0563912"
+    }
+  },
+  "leadSelection": {
+    "by": "Argon Main Orchestrator (AI campaign coordinator, not a human reviewer), under Owner delegation OD-DEL-CARBON-PHASE3-01 on 2026-12-07",
+    "option": "S1 OD-MAJ-DERIVED-01 clean-room J1-stripped non-Menh-bound Major derived fallback with explicit_rule precedence and truthful UI badge copy",
+    "rationale": "Primary analysis abcc0a3b9225846c2 and independent adversarial review a3bac1aaf7dc342e9 reconcile OD-CT13-06 Option A to typed derived_rule structural orientation strictly conditioned on extracting a J1/Lop van dap-stripped non-Menh-bound structural basis, generalizing v3Runtime.js DERIVED_DECISION_KEYS while keeping canonical explicit_rule cell precedence, updating ReleasedV3Readings.jsx derived badge copy truthfully for GATE-PLATE-NAJ-03-held cells, and requiring independent b3-release-policy/3 approval per unit. Adopts 0 automatic V3 releases."
+  },
+  "profileApproval": null,
+  "reviewedCommit": "7d8859afee5de779244364ba4c0dc95573720eda",
+  "recordedAt": "2026-12-07T13:50:00.000Z",
+  "effectiveness": "ONLY_AFTER_OWNER_MERGE_TO_MAIN"
+}

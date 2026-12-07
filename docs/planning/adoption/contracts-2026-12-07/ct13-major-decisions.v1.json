@@ -1,0 +1,34 @@
+{
+  "schema": "b3.p2-domain-decisions/1",
+  "id": "CT13-DFR/1",
+  "contract": "MDC-CT13/1",
+  "status": "REVIEWED_FOR_AUTHORITY_V2",
+  "about": "Pure-J2 Major-Star completions (OD-CT13-01 Ty/Ngo hours only, OD-CT13-02 pure-J2 phu_the:thai_am disjunctive hao_ky with zero Fu-Tong-Tong, OD-CT13-04 thien_di:liem_trinh P2-SANFANG conservative superset with asymmetric unlisted-malefic abstention), CO1-REPORT-BOTH r2 disclosure for P2:liem_trinh:quan_loc:1, and isolated non-mutating OPENING-BEARING channel for 5 P2M3:pha_quan:menh units.",
+  "decisions": [
+    {
+      "id": "OD-CT13-01",
+      "statement": "S1",
+      "title": "Extend P2-BR-DN (Ty/Ngo hours only) to huynh_de, tu_tuc, and tat_ach thai_duong clauses with tu_tuc night Ty exclusion, J2:604 notice integrity, Suu variant exclusion, and L-10/v2_f0012 fail-closed bounds."
+    },
+    {
+      "id": "OD-CT13-02",
+      "statement": "S2",
+      "title": "Pure-J2:585 phu_the:thai_am disjunctive hao_ky ({dai_hao, tieu_hao} union L-10 unanimous hoa_ky) with zero positive claim from corrupt Fu-Tong-Tong token."
+    },
+    {
+      "id": "OD-CT13-04",
+      "statement": "S3",
+      "title": "thien_di:liem_trinh J2:693 P2-SANFANG conservative exclusion superset with asymmetric unlisted-malefic abstention (UNRESOLVED on unlisted minor malefics, never false APPLIES) and non-certain-mortality framing."
+    },
+    {
+      "id": "CO1-REPORT-BOTH",
+      "statement": "S4",
+      "title": "CO-1 REPORT_BOTH side-by-side non-netting disclosure for isolated r2 successor of P2:liem_trinh:quan_loc:1 preserving frozen batch-1 block and 0 drift on released :2 atomic pair."
+    },
+    {
+      "id": "OPENING-BEARING",
+      "statement": "S5",
+      "title": "Isolated non-mutating successor channel for 5 P2M3:pha_quan:menh units (04a, 05, 07, 12, 14) resolving OPENING-BEARING while preserving H-P2-1, DSP-61/64, R-P1-2, and D-1/D-3/Sha fail-closed gates."
+    }
+  ]
+}

@@ -24,6 +24,7 @@ import {
     evaluatePalaceGeometry,
     identifyChartOrbit,
     identifyPalaceStarSystem,
+    verifyAll60StarSystemsCatalogAndOrbits,
 } from '../private/trungChau60/starSystemsGeometry.js';
 
 const TEST_DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -764,4 +765,18 @@ test('fail-closed rejection of incomplete, algebraically corrupted, Proxy, gette
             assertNoForbiddenKeys(res);
         }
     }
+});
+
+test('Scope-005 regression: NGUYET_LANG_THIEN_MON fires exclusively on SYS_09_thai_am_巳亥 and never on SYS_22_thien_tuong_liem_trinh_子午', () => {
+    const audit = verifyAll60StarSystemsCatalogAndOrbits();
+    assert.equal(audit.ok, true);
+    const systems = audit.sourceEvidenceAudit.systems;
+    const sys09 = systems.find((s) => s.systemId === 'SYS_09_thai_am_巳亥');
+    const sys22 = systems.find((s) => s.systemId === 'SYS_22_thien_tuong_liem_trinh_子午');
+    assert.ok(sys09, 'SYS_09_thai_am_巳亥 must exist');
+    assert.ok(sys22, 'SYS_22_thien_tuong_liem_trinh_子午 must exist');
+    assert.equal(sys09.classicalFormations.includes('NGUYET_LANG_THIEN_MON'), true);
+    assert.equal(sys22.classicalFormations.includes('NGUYET_LANG_THIEN_MON'), false);
+    const matches = systems.filter((s) => s.classicalFormations.includes('NGUYET_LANG_THIEN_MON')).map((s) => s.systemId);
+    assert.deepEqual(matches, ['SYS_09_thai_am_巳亥']);
 });

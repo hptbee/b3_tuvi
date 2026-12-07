@@ -1,0 +1,60 @@
+{
+  "id": "SUPCTX-S4.ai-delegated",
+  "schema": "b3.ai-delegated-domain-decision/1",
+  "decisionKind": "AI_DELEGATED_DOMAIN_DECISION",
+  "status": "DELEGATED_DECISION_RECORDED",
+  "decisionRef": {
+    "spec": "docs/planning/adoption/contracts-2026-12-07/supctx-s4-decisions.v1.json",
+    "specSha256": "6da16e01354cf28dd16477712a85d2729ba9f66aa00e186689f043a565a09910",
+    "decisionId": "SUP-CTX-S4-DFR/1",
+    "reviewedContract": "docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_SUPCTX_S4.md"
+  },
+  "statementsSelected": [
+    "S1",
+    "S2"
+  ],
+  "scope": {
+    "decisionKeys": [
+      "MDC-SUPCTX-S4/1#PRE553-MENH",
+      "MDC-SUPCTX-S4/1#SUP-XIANGSHENG"
+    ],
+    "leftUnresolved": [
+      "Non-Yin Xiang-Sheng branches (J2:571 loc_ton:huynh_de:1), Wu-Ke base separation, and Triet Lo Khong Vong (J2:594)",
+      "FORBIDDEN_BRIGHTNESS_5 non-J2 supporting brightness tables, Xian-Gong (J2:459), Shen-Ming (OD-SUP-THAN-01#Q1b), birth-region, quantity thresholds, VH-1..3, and Xian-Chong (J2:395)",
+      "Independent b3-release-policy/3 carbon-high-editorial approval and exact non-overlap with released P2:dia_kiep:menh:2 for every future pre-J2:553 Menh unit"
+    ]
+  },
+  "delegation": {
+    "instructionId": "OWNER-DELEGATION-2026-12-07",
+    "date": "2026-12-07",
+    "channel": "chat with Antigravity session",
+    "ownerLogin": "hptbee",
+    "verbatim": "The Owner authorizes eligible technical, semantic, interpretive, editorial, and domain-contract decisions within this new campaign to be evaluated and selected by Gemini Carbon High (`gemini-4-carbon-high`), following the successful `OD-DEL-CARBON-ULTIMATE-01` precedent.\nWhen directly submitted by the Owner, this instruction provides bounded written delegation for this campaign.",
+    "signature": null
+  },
+  "analyses": {
+    "primary": {
+      "role": "PRIMARY_ANALYSIS",
+      "agentId": "abcc0a3b9225846c2",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-07/PHASE3-SCOPE005.primary-analysis.md",
+      "sha256": "18e23213b27fdb14c01eddaf09de4ea92770df5015e7ff76e774045f23cab874"
+    },
+    "adversarial": {
+      "role": "INDEPENDENT_ADVERSARIAL_REVIEW",
+      "agentId": "a3bac1aaf7dc342e9",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-07/PHASE3-SCOPE005.adversarial-review.md",
+      "sha256": "e408593f7d319960976273024080175960514906a3ee1a8c7c81889cb0563912"
+    }
+  },
+  "leadSelection": {
+    "by": "Argon Main Orchestrator (AI campaign coordinator, not a human reviewer), under Owner delegation OD-DEL-CARBON-PHASE3-01 on 2026-12-07",
+    "option": "S1-S2 append-only MDC-SUPCTX-S4/1 re-homing SUP-XIANGSHENG (Yin branch 3 only) plus bounded PRE553-MENH natal Menh essay scope",
+    "rationale": "Primary analysis abcc0a3b9225846c2 and independent adversarial review a3bac1aaf7dc342e9 resolve the scope-002 deadlock and contracts.js DECISION_ID_NOT_UNIQUE crash cleanly by re-homing SUP-XIANGSHENG out of MDC-SUPCTX/1 into append-only MDC-SUPCTX-S4/1 (preserving immutable scope-002.json and SUPCTX.adoption.v2.json byte-identical) while authorizing bounded natal menh essay binding (PRE553-MENH) strictly without overriding secondary fail-closed operand gates. Adopts 0 automatic V3 releases."
+  },
+  "profileApproval": null,
+  "reviewedCommit": "7d8859afee5de779244364ba4c0dc95573720eda",
+  "recordedAt": "2026-12-07T13:50:00.000Z",
+  "effectiveness": "ONLY_AFTER_OWNER_MERGE_TO_MAIN"
+}

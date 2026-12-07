@@ -1,0 +1,67 @@
+{
+  "schema": "b3.domain-authority-v2-scope-extension/1",
+  "lane": "AUTHORITY_V2",
+  "purpose": "One-off AUTHORITY_V2 scope extension scope-005 for Phase 3 domain contracts (MDC-D2P3/1, MDC-D5/1, MDC-SUPCTX-S4/1, MDC-CT13/1, MDC-LEVELC-MAJOR/1, MDC-D4-ENTAIL/1, MDC-D3-TUHOA/1, MDC-TINHHE-DERIVED/1) atop scope-004, authorized under the Owner 2026-12-07 written campaign delegation (OD-DOM-PHASE3-SCOPE005-01 / OD-DEL-CARBON-PHASE3-01). The generic reusable scope-extension mechanism stays PROPOSED.",
+  "extendsGenesisSha256": "a5509d0bb6e794a1ee69f8691966c04a4036936c543c29a3e5c79bbe72427b2e",
+  "ownerInstruction": {
+    "decisionId": "OD-DOM-PHASE3-SCOPE005-01",
+    "url": "https://github.com/hptbee/b3_tuvi/issues/1063#issuecomment-7484175814",
+    "verbatim": "Owner Campaign Delegation Audit-Trail Record: OD-DEL-CARBON-PHASE3-01 and AUTHORITY_V2 Scope-005 Authorization\n\nRelay and authorship disclosure (AGENTS.md): Posted by Antigravity Single Main Orchestrator (Argon) as an audit-trail record of the Owner's (hptbee) written Antigravity chat instruction on 2026-12-07. The Owner delegated eligible technical, semantic, interpretive, editorial, and domain-contract decisions in writing and did NOT personally author individual option selections on GitHub. All specific option dispositions summarized below are AI choices made by Carbon High (gemini-4-carbon-high) via paired independent PRIMARY_ANALYSIS and INDEPENDENT_ADVERSARIAL_REVIEW under AI_DELEGATED_DOMAIN_DECISION, NOT Owner-authored option statements. A GitHub comment or merge under shared credentials is an audit trail, not cryptographic proof of human identity.\n\nVerbatim Owner written delegation (2026-12-07 Antigravity session):\n  The Owner authorizes eligible technical, semantic, interpretive, editorial, and domain-contract decisions within this new campaign to be evaluated and selected by Gemini Carbon High (gemini-4-carbon-high), following the successful OD-DEL-CARBON-ULTIMATE-01 precedent.\n\nReviewed pre-adoption baseline commit on origin/main:\n- Commit: c14410b9b75b9e4cbe89e2be8099431ea4049a59 (PR #1062)\n- Delegation record: docs/planning/adoption/OD-DEL-CARBON-PHASE3-01.decision.md (sha256: 556530df1d41c59b7368c237eb5cd31394eeea50340851fff7d3b31e4a7d5900)\n- Paired Carbon High primary analysis: docs/planning/adoption/records-2026-12-07/PHASE3-SCOPE005.primary-analysis.md (sha256: 18e23213b27fdb14c01eddaf09de4ea92770df5015e7ff76e774045f23cab874)\n- Paired Carbon High adversarial review: docs/planning/adoption/records-2026-12-07/PHASE3-SCOPE005.adversarial-review.md (sha256: e408593f7d319960976273024080175960514906a3ee1a8c7c81889cb0563912)\n\nOne-off AUTHORITY_V2 scope-005 extension authorization (docs/planning/adoption/v2/AUTHORITY_V2.scope-005.json):\nUnder the Owner's 2026-12-07 written campaign delegation above, this record authorizes one-off AUTHORITY_V2 scope extension scope-005 adding contracts MDC-D2P3/1 (D2P-3 narrow Tier-1 tie-break for FD-V07A, FD-V12A, FD-V55A), MDC-D5/1 (D5-1A R_SECTION 31-star roster for D5-S1 tu_tuc only with isTuan/isTriet marker guard), MDC-SUPCTX-S4/1 (SUP-XIANGSHENG at Yin branch 3 only + PRE553-MENH natal essay scope), MDC-CT13/1 (OD-CT13-01, OD-CT13-02, OD-CT13-04, CO1-REPORT-BOTH, OPENING-BEARING), MDC-LEVELC-MAJOR/1 (OD-MAJ-DERIVED-01 clean-room J1-stripped Major derived fallback with explicit_rule precedence and honest UI badge copy), MDC-D4-ENTAIL/1 (D4-ENTAILMENT-V1 structural-only entailment separated from D4-TRACEABLE-SUMMARY/v1), MDC-D3-TUHOA/1 (OD-D3-TUHOA-AB natal-only Tu Hoa + topology-only Phi Tinh/Lai Nhan + DV-5 parallel display), and MDC-TINHHE-DERIVED/1 (OD-TINHHE-DERIVED-01 Regime D-A explicit non-falsified allowlist + Regime D-B clean-room with explicitTrungChauPrintVerified false). The generic reusable scope-extension mechanism remains PROPOSED.\n\nSummary of mandatory adversarial conditions upheld (0 automatic V3 releases; every public unit still requires independent b3-release-policy/3 carbon-high-editorial approval):\n1. D2P-3 tie-break capability-gated strictly by exact (definitionId, definitionDigestV1) allowlist for FD-V07A, FD-V12A, FD-V55A only; FD-V07B/V12B/V55B and formulaComparison CONFLICT stay locked; OD-SRC-TB-01 zero new Tan Bien text.\n2. MDC-D5/1 D5-1A R_SECTION 31-star roster for tu_tuc only; checks both marker star category and palace.isTuan/isTriet so all 5,090 Tuan/Triet states stay UNRESOLVED; J2:602 bounded secondary-transcription acceptance (sourceAuthentication UNRESOLVED, expertVerified false); borrowedStarsMutateOccupancy false; D5-S1b/S2/S3 WITHHELD.\n3. MDC-SUPCTX-S4/1 re-homes SUP-XIANGSHENG cleanly from MDC-SUPCTX/1 (keeping scope-002.json and SUPCTX.adoption.v2.json byte-identical, avoiding DECISION_ID_NOT_UNIQUE); Yin branch 3 only; PRE553-MENH never overrides FORBIDDEN_BRIGHTNESS_5, Xian-Gong, Shen-Ming, birth-region, quantity, VH-1..3, or Xian-Chong.\n4. MDC-CT13/1 and MDC-LEVELC-MAJOR/1: pure-J2 OD-CT13-01 (Ty/Ngo hours only), OD-CT13-02 (L-10 unanimous hoa_ky, zero Fu-Tong-Tong), OD-CT13-04 (asymmetric unlisted-malefic abstention, P2-SANFANG conservative superset); CO-1 REPORT_BOTH for P2:liem_trinh:quan_loc:1 r2; isolated OPENING-BEARING for 5 P2M3:pha_quan:menh successors; clean-room J1-stripped non-Menh basis manifest + honest ReleasedV3Readings.jsx derived badge copy reconciling OD-CT13-06 Option A to typed derived_rule fallback with strict explicit_rule precedence.\n5. MDC-D4-ENTAIL/1: structural-only entailment (eligibleForText false, publication WITHHELD, method NONE, scoring NONE, netting false, winner null), strictly separate from D4-TRACEABLE-SUMMARY/v1.\n6. MDC-D3-TUHOA/1: layer NATAL only, tuHoaMap.json unchanged, that_sat 0 Hoa slots, 4 B3 disputed + 2 extended + 19/40 Kham Thien UNRESOLVED, 4 J2:520-552 essays fenced as non-evaluative general library entries; Phi Tinh TOPOLOGY_ONLY_NO_SEMANTIC_RULE; Lai Nhan school-isolated; DV-5 winner null; 11 CAT3E Dau Quan and NGUYET_HAN BLOCKED; datedEventProblems === 0.\n7. MDC-TINHHE-DERIVED/1: starSystemsGeometry.js:1544 fixed to SYS_09_thai_am_巳亥; Regime D-A keyed by machine-verified non-falsified (systemId, lineSpan) allowlist; Regime D-B explicitTrungChauPrintVerified false, SB_ZZ quarantined, phu_mau/no_boc/huynh_de locked at 0/60.\n8. Non-delegable external holds preserved unchanged: GATE-PLATE-NAJ-03 (expertVerified false), OD-RIGHTS-WIKISOURCE-02 (rights UNRESOLVED), GATE-HIST-AUTH-04 (sourceAuthentication UNRESOLVED), OD-SRC-TB-01, M0/M1 DEFERRED, Docker DEFERRED.\n\nTwo-PR authority boundary:\nAdoption PR A records AUTHORITY_V2.scope-005.json, the paired AI_DELEGATED_DOMAIN_DECISION V2 records, and code pins without advancing V3_DOMAIN_AUTHORITY_V2_BASE. Runtime activation requires a separate post-merge base-move PR B.",
+    "recordedBy": "Antigravity orchestrator audit-trail relay of the Owner's 2026-12-07 written delegation and Carbon High AI_DELEGATED_DOMAIN_DECISION selections; the GitHub comment does not prove which human acted"
+  },
+  "contracts": [
+    {
+      "contractId": "MDC-D2P3/1",
+      "decisions": [
+        "D2P-3"
+      ]
+    },
+    {
+      "contractId": "MDC-D5/1",
+      "decisions": [
+        "D5-1A"
+      ]
+    },
+    {
+      "contractId": "MDC-SUPCTX-S4/1",
+      "decisions": [
+        "SUP-XIANGSHENG",
+        "PRE553-MENH"
+      ]
+    },
+    {
+      "contractId": "MDC-CT13/1",
+      "decisions": [
+        "OD-CT13-01",
+        "OD-CT13-02",
+        "OD-CT13-04",
+        "CO1-REPORT-BOTH",
+        "OPENING-BEARING"
+      ]
+    },
+    {
+      "contractId": "MDC-LEVELC-MAJOR/1",
+      "decisions": [
+        "OD-MAJ-DERIVED-01"
+      ]
+    },
+    {
+      "contractId": "MDC-D4-ENTAIL/1",
+      "decisions": [
+        "D4-ENTAILMENT-V1"
+      ]
+    },
+    {
+      "contractId": "MDC-D3-TUHOA/1",
+      "decisions": [
+        "OD-D3-TUHOA-AB"
+      ]
+    },
+    {
+      "contractId": "MDC-TINHHE-DERIVED/1",
+      "decisions": [
+        "OD-TINHHE-DERIVED-01"
+      ]
+    }
+  ]
+}

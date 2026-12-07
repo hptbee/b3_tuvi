@@ -32,8 +32,8 @@ export const V3_DOMAIN_AUTHORITY_BASE='57eee2073cd44fc8c19cfb8aad15f92f2804af3f'
 // No environment variable, flag, option or request input sets or overrides it.
 export const V3_DOMAIN_AUTHORITY_V2_BASE='e66d483bd6d244bee657a0181f06be2f9faf6b64';
 const OWNER_MODES=new Set(['OWNER_ADOPTION',COMBINED_AUTHORITY_MODE]);
-const DERIVED_DECISION_KEY='MDC-LEVELC/1#OD-SUP-DERIVED-01';
-const isDerivedRecord=r=>Boolean(r.servedUnder?.decisions?.includes(DERIVED_DECISION_KEY));
+const DERIVED_DECISION_KEYS=new Set(['MDC-LEVELC/1#OD-SUP-DERIVED-01','MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01']);
+const isDerivedRecord=r=>Boolean(r.servedUnder?.decisions?.some(d=>DERIVED_DECISION_KEYS.has(d)));
 const isFormationRecord=r=>{try{return P3_FORMATION_UNIT_IDS.includes(unitIdOf(r.candidateId));}catch{return false;}};
 const formationPeerStarsOf=r=>{try{return P3_FORMATION_PEER_STARS[unitIdOf(r.candidateId)]??[r.publicContent.starId];}catch{return [r.publicContent.starId];}};
 const matchesSelection=(r,selection)=>r.publicContent.palace===selection.palaceId&&(isFormationRecord(r)?formationPeerStarsOf(r).includes(selection.starId):r.publicContent.starId===selection.starId);

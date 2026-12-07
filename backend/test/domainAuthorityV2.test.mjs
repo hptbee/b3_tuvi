@@ -82,6 +82,8 @@ test('canonical v2 lane ships exactly the three genesis-scope delegated records 
     shipped.push(hash(readFileSync(join(root, v2AdoptionPathFor('MDC-SUPGRP/1')), 'utf8')));
     const scope004Delegated = ['MDC-P2-HAO/1', 'MDC-COSTAR/1', 'MDC-SUPBR-EXT/1', 'MDC-SPEC-AUX-VAR/1', 'MDC-D2/1', 'MDC-D4/1', 'MDC-D7/1', 'MDC-LEVELC/1'];
     for (const id of scope004Delegated) shipped.push(hash(readFileSync(join(root, v2DelegatedPathFor(id)), 'utf8')));
+    const scope005Delegated = ['MDC-D2P3/1', 'MDC-D5/1', 'MDC-SUPCTX-S4/1', 'MDC-CT13/1', 'MDC-LEVELC-MAJOR/1', 'MDC-D4-ENTAIL/1', 'MDC-D3-TUHOA/1', 'MDC-TINHHE-DERIVED/1'];
+    for (const id of scope005Delegated) shipped.push(hash(readFileSync(join(root, v2DelegatedPathFor(id)), 'utf8')));
     assert.deepEqual(adoptionPinsV2, shipped);
     assert.equal(hash(GENESIS), V2_GENESIS_SHA256);
     const g = parseV2Genesis(GENESIS);
@@ -91,7 +93,7 @@ test('canonical v2 lane ships exactly the three genesis-scope delegated records 
     assert.equal(parseV2Genesis(GENESIS.replace('"COment B"', '"Comment B"')), null);
     assert.equal(parseV2Genesis(GENESIS.replaceAll('\n', '\r\n')) !== null, true, 'LF-normalised digest');
     const ownerAdopted = new Set(['MDC-P2BR/1', 'MDC-SUPCTX/1', 'MDC-SUPBR/1', 'MDC-SUPSET/1', 'MDC-SUPGRP/1']);
-    const delegatedAdopted = new Set(['MDC-D1-D6/1', 'MDC-D3/1', 'MDC-P2SETS/1', ...scope004Delegated]);
+    const delegatedAdopted = new Set(['MDC-D1-D6/1', 'MDC-D3/1', 'MDC-P2SETS/1', ...scope004Delegated, ...scope005Delegated]);
     for (const c of CONTRACTS) for (const p of [...(ownerAdopted.has(c.id) ? [] : [v2AdoptionPathFor(c.id)]), ...(delegatedAdopted.has(c.id) ? [] : [v2DelegatedPathFor(c.id)])]) assert.throws(() => readFileSync(join(root, p)), /ENOENT/);
 });
 

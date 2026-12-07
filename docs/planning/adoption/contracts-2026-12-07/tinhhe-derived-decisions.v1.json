@@ -1,0 +1,14 @@
+{
+  "schema": "b3.p2-domain-decisions/1",
+  "id": "TINHHE-DERIVED-DFR/1",
+  "contract": "MDC-TINHHE-DERIVED/1",
+  "status": "REVIEWED_FOR_AUTHORITY_V2",
+  "about": "Strict two-regime separation for 60 Tinh He: Regime D-A keyed by machine-verified non-falsified (systemId, lineSpan) allowlist and Regime D-B clean-room derived relational systems with explicitTrungChauPrintVerified false, SB_ZZ quarantined, phu_mau/no_boc/huynh_de locked at 0/60, and starSystemsGeometry.js:1544 fixed to SYS_09_thai_am_巳亥.",
+  "decisions": [
+    {
+      "id": "OD-TINHHE-DERIVED-01",
+      "statement": "S1",
+      "title": "Two-regime 60 Tinh He separation: Regime D-A explicit machine-verified non-falsified (systemId, lineSpan) allowlist plus Regime D-B clean-room derived with explicitTrungChauPrintVerified false, SB_ZZ quarantined, phu_mau/no_boc/huynh_de locked at 0/60, and SYS_09_thai_am_巳亥 geometry fix."
+    }
+  ]
+}
