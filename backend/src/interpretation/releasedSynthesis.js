@@ -53,9 +53,161 @@ const POLARITIES = Object.freeze(['favourable', 'unfavourable', 'mixed', 'neutra
 /** D4 §5 hold: every dossier and the whole-chart DTO stay WITHHELD. */
 export const PUBLICATION = 'WITHHELD';
 
-const canonical = (v) => (Array.isArray(v) ? v.map(canonical) : v !== null && typeof v === 'object'
-    ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, canonical(v[k])])) : v);
-const sha256 = (v) => createHash('sha256').update(JSON.stringify(canonical(v)), 'utf8').digest('hex');
+function canonicalSortedKeys(v) {
+    const rawKeys = Object.keys(v);
+    let idxEnd = 0;
+    while (idxEnd < rawKeys.length) {
+        const k = rawKeys[idxEnd];
+        const n = k >>> 0;
+        if (String(n) === k && n !== 0xffffffff) idxEnd += 1;
+        else break;
+    }
+    if (idxEnd === 0) return rawKeys.sort();
+    if (idxEnd === rawKeys.length) return rawKeys;
+    return [...rawKeys.slice(0, idxEnd), ...rawKeys.slice(idxEnd).sort()];
+}
+
+// DAG-memoized streaming canonical SHA-256: mathematically bit-identical to
+// sha256(JSON.stringify(canonical(v))), without re-serializing shared sub-objects or
+// allocating a giant whole-document canonical clone.
+function sha256(root) {
+    const refCounts = new Map();
+    const countRefs = (v) => {
+        if (v === null || typeof v !== 'object') return;
+        const prev = refCounts.get(v) ?? 0;
+        refCounts.set(v, prev + 1);
+        if (prev > 0) return;
+        if (Array.isArray(v)) {
+            for (let i = 0; i < v.length; i += 1) countRefs(v[i]);
+        } else {
+            const keys = Object.keys(v);
+            for (let i = 0; i < keys.length; i += 1) countRefs(v[keys[i]]);
+        }
+    };
+    countRefs(root);
+
+    const sharedBufCache = new Map();
+    const serializeToBuf = (obj) => {
+        const parts = [];
+        let chunk = '';
+        const push = (s) => {
+            chunk += s;
+            if (chunk.length >= 16384) {
+                parts.push(Buffer.from(chunk, 'utf8'));
+                chunk = '';
+            }
+        };
+        const emit = (v) => {
+            if (v === null) { push('null'); return; }
+            const t = typeof v;
+            if (t === 'string') { push(JSON.stringify(v)); return; }
+            if (t === 'number') { push(Number.isFinite(v) ? String(v) : 'null'); return; }
+            if (t === 'boolean') { push(v ? 'true' : 'false'); return; }
+            if (t !== 'object') return;
+            if (v !== obj && refCounts.get(v) > 1) {
+                let cached = sharedBufCache.get(v);
+                if (!cached) {
+                    cached = serializeToBuf(v);
+                    sharedBufCache.set(v, cached);
+                }
+                if (chunk.length > 0) {
+                    parts.push(Buffer.from(chunk, 'utf8'));
+                    chunk = '';
+                }
+                parts.push(cached);
+                return;
+            }
+            if (Array.isArray(v)) {
+                push('[');
+                for (let i = 0; i < v.length; i += 1) {
+                    if (i > 0) push(',');
+                    const el = v[i];
+                    if (el === undefined || typeof el === 'function' || typeof el === 'symbol') push('null');
+                    else emit(el);
+                }
+                push(']');
+                return;
+            }
+            const keys = canonicalSortedKeys(v);
+            push('{');
+            let first = true;
+            for (let i = 0; i < keys.length; i += 1) {
+                const k = keys[i];
+                const prop = v[k];
+                if (prop === undefined || typeof prop === 'function' || typeof prop === 'symbol') continue;
+                if (!first) push(',');
+                first = false;
+                push(`${JSON.stringify(k)}:`);
+                emit(prop);
+            }
+            push('}');
+        };
+        emit(obj);
+        if (chunk.length > 0) parts.push(Buffer.from(chunk, 'utf8'));
+        return parts.length === 1 ? parts[0] : Buffer.concat(parts);
+    };
+
+    const hash = createHash('sha256');
+    let buf = '';
+    const flushBuf = () => {
+        if (buf.length > 0) {
+            hash.update(buf, 'utf8');
+            buf = '';
+        }
+    };
+    const flush = (chunk) => {
+        buf += chunk;
+        if (buf.length >= 16384) {
+            hash.update(buf, 'utf8');
+            buf = '';
+        }
+    };
+    const write = (v) => {
+        if (v === null) { flush('null'); return; }
+        const t = typeof v;
+        if (t === 'string') { flush(JSON.stringify(v)); return; }
+        if (t === 'number') { flush(Number.isFinite(v) ? String(v) : 'null'); return; }
+        if (t === 'boolean') { flush(v ? 'true' : 'false'); return; }
+        if (t !== 'object') return;
+        if (v !== root && refCounts.get(v) > 1) {
+            let cached = sharedBufCache.get(v);
+            if (!cached) {
+                cached = serializeToBuf(v);
+                sharedBufCache.set(v, cached);
+            }
+            flushBuf();
+            hash.update(cached);
+            return;
+        }
+        if (Array.isArray(v)) {
+            flush('[');
+            for (let i = 0; i < v.length; i += 1) {
+                if (i > 0) flush(',');
+                const el = v[i];
+                if (el === undefined || typeof el === 'function' || typeof el === 'symbol') flush('null');
+                else write(el);
+            }
+            flush(']');
+            return;
+        }
+        const keys = canonicalSortedKeys(v);
+        flush('{');
+        let first = true;
+        for (let i = 0; i < keys.length; i += 1) {
+            const k = keys[i];
+            const prop = v[k];
+            if (prop === undefined || typeof prop === 'function' || typeof prop === 'symbol') continue;
+            if (!first) flush(',');
+            first = false;
+            flush(`${JSON.stringify(k)}:`);
+            write(prop);
+        }
+        flush('}');
+    };
+    write(root);
+    flushBuf();
+    return hash.digest('hex');
+}
 const deepFreeze = (v) => { if (v && typeof v === 'object' && !Object.isFrozen(v)) { Object.values(v).forEach(deepFreeze); Object.freeze(v); } return v; };
 const copy = (v) => JSON.parse(JSON.stringify(v));
 
@@ -227,15 +379,18 @@ export function groupPalaceEvidence(evidence, unresolved, functionId = null) {
 const brightnessKeyOutOfScope = (functionId, key) => (functionId === 'menh' ? key.startsWith('MDC-P2BR/')
     : key === DK.D1 || key === DK.DN_COMBINED);
 
-function evaluatePalace(chart, palace, input, v3Runtime, authorized, seen, alsoSurfaced) {
+function evaluatePalace(chart, palace, input, v3Runtime, authorized, seen, alsoSurfaced, cast = null, preparedChart = null) {
     const evidence = [], unresolved = [], gaps = [], readings = new Map();
+    const useCastFastPath = Boolean(cast && typeof v3Runtime.interpretCastIdentified === 'function');
     for (const star of palace.stars) {
         const selection = { starId: star.starId, palaceId: palace.functionId };
         if (!authorized.has(`${star.starId}|${palace.functionId}`)) {
             if (star.category === 'chinh_tinh') gaps.push({ starId: star.starId, code: 'NO_AUTHORIZED_RECORD', textVi: GAP_TEXT_VI });
             continue;
         }
-        const { response, served, undetermined, traceStatus } = v3Runtime.interpretIdentified(input, selection);
+        const { response, served, undetermined, traceStatus } = useCastFastPath
+            ? v3Runtime.interpretCastIdentified(cast, 'COMPUTED', selection, preparedChart)
+            : v3Runtime.interpretIdentified(input, selection);
         if (traceStatus && traceStatus !== 'COMPLETE') unresolved.push({ kind: 'SELECTION_TRACE_INCOMPLETE', starId: star.starId, traceStatus });
         const servedUnitIds = [];
         if (response.availability === 'released') {
@@ -290,7 +445,7 @@ function inertV3Runtime(activeDecisions = []) {
     };
 }
 
-function evaluateChartSynthesisSync(chart, birth, { v3Runtime, supportingRuntime = null, formationEvaluator = null, releasedFormations = [] } = {}) {
+function evaluateChartSynthesisSync(chart, birth, { v3Runtime, supportingRuntime = null, formationEvaluator = null, releasedFormations = [], cast = null } = {}) {
     const analysis = interpretChart(chart);
     if (!analysis.ok) return refused('STRUCTURE_UNAVAILABLE');
     const structure = publicAnalysis(analysis);
@@ -299,6 +454,12 @@ function evaluateChartSynthesisSync(chart, birth, { v3Runtime, supportingRuntime
     const status = (prefix, on, off) => (active === null ? 'UNKNOWN_NO_CAPABILITY' : active.some((k) => k.startsWith(prefix)) ? on : off);
     const keyStatus = (key) => (active === null ? 'UNKNOWN_NO_CAPABILITY' : active.includes(key) ? 'ACTIVE' : 'INACTIVE');
     const authorized = new Set(v3Runtime.authorizedSelections().map((s) => `${s.starId}|${s.palaceId}`));
+    const effectiveCast = typeof v3Runtime.interpretCastIdentified === 'function'
+        ? (cast ?? normalizedChartCastOf({ ...birth, name: '' }))
+        : null;
+    const preparedChart = effectiveCast && typeof v3Runtime.prepareCast === 'function'
+        ? v3Runtime.prepareCast(effectiveCast)
+        : null;
     const seen = new Set(), alsoSurfaced = [];
     const evidenceIndex = new Map();
     const formationLinkage = buildFormationLinkage(chart, formationEvaluator, active);
@@ -306,7 +467,7 @@ function evaluateChartSynthesisSync(chart, birth, { v3Runtime, supportingRuntime
         const palace = chart.palaces.find((p) => p.functionId === functionId);
         if (!palace) throw Error('MISSING_PALACE');
         const statement = structure.statements.find((s) => s.statementId === `palace:${functionId}`);
-        const { evidence, unresolved, gaps, readings } = evaluatePalace(chart, palace, birth, v3Runtime, authorized, seen, alsoSurfaced);
+        const { evidence, unresolved, gaps, readings } = evaluatePalace(chart, palace, birth, v3Runtime, authorized, seen, alsoSurfaced, effectiveCast, preparedChart);
         const facts = structureOf(chart, palace, statement, active, readings);
         if (facts.voChinhDieu) unresolved.push({ kind: 'VO_CHINH_DIEU_BORROWING', status: 'UNRESOLVED_D5' });
         if (facts.formations.length) unresolved.push({ kind: 'FORMATION_STRUCTURE_ONLY', catalogIds: facts.formations.map((f) => f.catalogId) });
@@ -467,6 +628,7 @@ function resolveChartAndBirthInput(chartOrInput, options = {}) {
             ? chartOrInput.chart
             : (Array.isArray(chartOrInput?.normalizedChart?.palaces) ? chartOrInput.normalizedChart : null));
     let chart = rawChart;
+    let cast = null;
     let birth = null;
     let calendarCertainty = null;
     const candidateInput = options.input ?? (rawChart?.input && typeof rawChart.input === 'object' ? rawChart.input : (!rawChart ? chartOrInput : null));
@@ -478,11 +640,12 @@ function resolveChartAndBirthInput(chartOrInput, options = {}) {
             const conversion = convertB3(birth);
             calendarCertainty = conversion.ok ? conversion.calendar.certainty : 'UNCOMPUTED';
             if (!chart && calendarCertainty === 'COMPUTED') {
-                chart = normalizedChartCastOf({ ...birth, name: '' })?.chart ?? null;
+                cast = normalizedChartCastOf({ ...birth, name: '' });
+                chart = cast?.chart ?? null;
             }
         }
     }
-    return { chart, birth, calendarCertainty };
+    return { chart, cast, birth, calendarCertainty };
 }
 
 /**
@@ -491,7 +654,7 @@ function resolveChartAndBirthInput(chartOrInput, options = {}) {
  */
 export function buildReleasedChartSynthesis(chartData, options = {}) {
     if (!chartData || typeof chartData !== 'object') return refused('INVALID_CHART_INPUT');
-    const { chart, birth, calendarCertainty } = resolveChartAndBirthInput(chartData, options);
+    const { chart, cast, birth, calendarCertainty } = resolveChartAndBirthInput(chartData, options);
     if (!birth) return refused('INVALID_CHART_INPUT');
     if (calendarCertainty !== 'COMPUTED') return refused('NOT_EVALUABLE_CALENDAR');
     if (!chart || !Array.isArray(chart.palaces) || chart.palaces.length !== 12) return refused('NOT_EVALUABLE_CHART');
@@ -508,6 +671,7 @@ export function buildReleasedChartSynthesis(chartData, options = {}) {
             supportingRuntime: options.supportingRuntime ?? null,
             formationEvaluator: options.formationEvaluator ?? getCachedFormationEvaluator(),
             releasedFormations: options.releasedFormations ?? [],
+            cast,
         });
     } catch {
         return refused('SYNTHESIS_FAILED');
@@ -521,7 +685,7 @@ export function buildReleasedChartSynthesis(chartData, options = {}) {
 export function buildControlledM6SynthesisReadiness(chartOrInput, options = {}) {
     if (chartOrInput?.wholeChart?.wave5ControlledSynthesis) return chartOrInput.wholeChart.wave5ControlledSynthesis;
     if (chartOrInput?.wave5ControlledSynthesis) return chartOrInput.wave5ControlledSynthesis;
-    const { chart, birth, calendarCertainty } = resolveChartAndBirthInput(chartOrInput, options);
+    const { chart, cast, birth, calendarCertainty } = resolveChartAndBirthInput(chartOrInput, options);
     if (!birth || calendarCertainty !== 'COMPUTED' || !chart || !Array.isArray(chart.palaces) || chart.palaces.length !== 12) {
         return deepFreeze(buildWave5ControlledSynthesis({
             chart: { palaces: [] },
@@ -550,6 +714,7 @@ export function buildControlledM6SynthesisReadiness(chartOrInput, options = {}) 
         supportingRuntime: options.supportingRuntime ?? null,
         formationEvaluator: options.formationEvaluator ?? getCachedFormationEvaluator(),
         releasedFormations: options.releasedFormations ?? [],
+        cast,
     });
     return evaluated.ok ? evaluated.wave5ControlledSynthesis : deepFreeze(buildWave5ControlledSynthesis({
         chart,
@@ -578,7 +743,8 @@ export async function buildReleasedSynthesis(input, options = {}) {
         const birth = { day, month, year, hour, gender };
         const conversion = convertB3(birth);
         if (!conversion.ok || conversion.calendar.certainty !== 'COMPUTED') return refused('NOT_EVALUABLE_CALENDAR');
-        const chart = normalizedChartCastOf({ ...birth, name: '' })?.chart;
+        const cast = normalizedChartCastOf({ ...birth, name: '' });
+        const chart = cast?.chart;
         if (!chart?.ok || chart.palaces.length !== 12) return refused('NOT_EVALUABLE_CHART');
         const formationEvaluator = options.formationEvaluator ?? await defaultFormationEvaluator().catch(() => null);
         return evaluateChartSynthesisSync(chart, birth, {
@@ -586,6 +752,7 @@ export async function buildReleasedSynthesis(input, options = {}) {
             supportingRuntime,
             formationEvaluator,
             releasedFormations: options.releasedFormations ?? [],
+            cast,
         });
     } catch {
         return refused('SYNTHESIS_FAILED');

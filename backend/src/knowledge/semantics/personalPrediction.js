@@ -92,25 +92,74 @@ const lower = (text) => text.normalize('NFC').toLowerCase();
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** Whole-word (Unicode letter/number boundary) matcher; terms without letters (100%) are plain substrings. */
 const matcher = (term) => (/\p{L}/u.test(term) ? new RegExp(`(?<![\\p{L}\\p{N}])${escape(lower(term))}(?![\\p{L}\\p{N}])`, 'u') : { test: (t) => t.includes(term) });
+const MATCHER_CACHE = new Map();
+const cachedMatcher = (term) => {
+    let m = MATCHER_CACHE.get(term);
+    if (!m) {
+        m = matcher(term);
+        if (MATCHER_CACHE.size < 1024) MATCHER_CACHE.set(term, m);
+    }
+    return m;
+};
+const compileAnyMatcher = (terms) => {
+    const letterTerms = [];
+    const plainTerms = [];
+    for (const term of terms) {
+        if (/\p{L}/u.test(term)) letterTerms.push(escape(lower(term)));
+        else plainTerms.push(term);
+    }
+    letterTerms.sort((a, b) => b.length - a.length);
+    const re = letterTerms.length ? new RegExp(`(?<![\\p{L}\\p{N}])(?:${letterTerms.join('|')})(?![\\p{L}\\p{N}])`, 'u') : null;
+    if (plainTerms.length === 0) return re ?? { test: () => false };
+    return { test: (t) => (re !== null && re.test(t)) || plainTerms.some((p) => t.includes(p)) };
+};
 const TOPIC_MATCHERS = Object.entries(TOPIC_TERMS).flatMap(([category, terms]) => terms.map((term) => ({ category, term, re: matcher(term) })));
 const PREDICTION_TOPIC_MATCHERS = TOPIC_MATCHERS.filter((m) => PREDICTION_TOPICS.includes(m.category));
+const PREDICTION_TOPIC_ANY = compileAnyMatcher(PREDICTION_TOPIC_MATCHERS.map((m) => m.term));
 const CERTAINTY_MATCHERS = CERTAINTY_TERMS.map((term) => ({ term, re: matcher(term) }));
 const ADDRESS_MATCHERS = PERSONAL_ADDRESS_TERMS.map((term) => ({ term, re: matcher(term) }));
-const DISCLAIMER_MATCHERS = PREDICTION_DISCLAIMERS.map(matcher);
+const DISCLAIMER_ANY = compileAnyMatcher(PREDICTION_DISCLAIMERS);
 const NATIVE_SUBJECT_MATCHERS = NATIVE_SUBJECTS.map((term) => ({ term, re: matcher(term) }));
+const NATIVE_SUBJECT_ANY = compileAnyMatcher(NATIVE_SUBJECTS);
 const DECLARATIVE_MATCHERS = Object.values(DECLARATIVE_PREDICATES).flat().map((term) => ({ term, re: matcher(term) }));
-const DECLARATIVE_HEDGE_MATCHERS = DECLARATIVE_HEDGES.map(matcher);
+const DECLARATIVE_HEDGE_ANY = compileAnyMatcher(DECLARATIVE_HEDGES);
+const TRADITIONAL_FRAME_ANY = compileAnyMatcher(TRADITIONAL_FRAMES);
+const WITHOUT_RE_CACHE = new Map();
+const withoutRegex = (p) => {
+    let re = WITHOUT_RE_CACHE.get(p);
+    if (!re) {
+        re = new RegExp(`(?<![\\p{L}\\p{N}])${escape(lower(p))}(?![\\p{L}\\p{N}])`, 'gu');
+        if (WITHOUT_RE_CACHE.size < 256) WITHOUT_RE_CACHE.set(p, re);
+    }
+    return re;
+};
 /** Remove every whole-word occurrence of the listed phrases (replaced by a space). */
-const without = (t, phrases) => phrases.reduce((s, p) => s.replace(new RegExp(`(?<![\\p{L}\\p{N}])${escape(lower(p))}(?![\\p{L}\\p{N}])`, 'gu'), ' '), t);
+const without = (t, phrases) => {
+    let s = t;
+    for (let i = 0; i < phrases.length; i += 1) {
+        const re = withoutRegex(phrases[i]);
+        re.lastIndex = 0;
+        s = s.replace(re, ' ');
+    }
+    return s;
+};
 /** Lower-cased text with palace names removed (Tật Ách is a palace, not an outcome term; Thân is a branch). */
-const withoutPalaces = (text) => { let t = lower(text); for (const name of PALACE_NAMES) t = t.split(name).join(' '); return t; };
+const withoutPalaces = (text) => {
+    let t = lower(text);
+    for (let i = 0; i < PALACE_NAMES.length; i += 1) {
+        const name = PALACE_NAMES[i];
+        if (t.includes(name)) t = t.split(name).join(' ');
+    }
+    return t;
+};
 /** Sentences of a text: split on . ! ? ; … and line breaks. */
 const sentences = (text) => text.split(/[.!?;…\n]+/u).map((s) => s.trim()).filter(Boolean);
 
 /** True when the text carries a traditional frame of `frames`. */
 export function hasTraditionalFrame(text, frames = TRADITIONAL_FRAMES) {
     const t = lower(text);
-    return frames.some((f) => matcher(f).test(t));
+    if (frames === TRADITIONAL_FRAMES) return TRADITIONAL_FRAME_ANY.test(t);
+    return frames.some((f) => cachedMatcher(f).test(t));
 }
 
 /**
@@ -121,33 +170,45 @@ export function hasTraditionalFrame(text, frames = TRADITIONAL_FRAMES) {
 export function personalPredictionHits(text, frames = TRADITIONAL_FRAMES) {
     const hits = new Map();
     const add = (kind, terms) => { const k = `${kind}|${terms.join(',')}`; if (!hits.has(k)) hits.set(k, { kind, terms }); };
-    const framed = (s) => hasTraditionalFrame(s, frames) || DECLARATIVE_HEDGE_MATCHERS.some((re) => re.test(s));
+    const useDefaultFrames = frames === TRADITIONAL_FRAMES;
+    const framedLowered = (s) => (useDefaultFrames ? TRADITIONAL_FRAME_ANY.test(s) : frames.some((f) => cachedMatcher(f).test(s)))
+        || DECLARATIVE_HEDGE_ANY.test(s);
     // Bare declaratives about the native: frame or hedge in the SAME sentence, or a blocker. Read on the full text
     // (palace names kept: "đoản mệnh" must not lose its "mệnh").
-    for (const s of sentences(lower(text))) {
-        if (framed(s)) continue;
-        const subjects = NATIVE_SUBJECT_MATCHERS.filter((m) => m.re.test(s)).map((m) => m.term);
-        if (subjects.length) {
-            const plain = without(s, DECLARATIVE_PREDICATE_EXCEPTIONS);
-            const predicates = DECLARATIVE_MATCHERS.filter((m) => m.re.test(plain)).map((m) => m.term);
-            for (const re of [CHILD_COUNT, CHILD_NONE]) { const m = re.exec(s); if (m) predicates.push(m[0]); }
-            if (predicates.length) add('DECLARATIVE_ABOUT_NATIVE', [...new Set([...subjects.sort(), ...predicates.sort()])]);
+    const lowered = lower(text);
+    for (const s of sentences(lowered)) {
+        if (framedLowered(s)) continue;
+        if (NATIVE_SUBJECT_ANY.test(s)) {
+            const subjects = NATIVE_SUBJECT_MATCHERS.filter((m) => m.re.test(s)).map((m) => m.term);
+            if (subjects.length) {
+                const plain = without(s, DECLARATIVE_PREDICATE_EXCEPTIONS);
+                const predicates = DECLARATIVE_MATCHERS.filter((m) => m.re.test(plain)).map((m) => m.term);
+                for (const re of [CHILD_COUNT, CHILD_NONE]) { const m = re.exec(s); if (m) predicates.push(m[0]); }
+                if (predicates.length) add('DECLARATIVE_ABOUT_NATIVE', [...new Set([...subjects.sort(), ...predicates.sort()])]);
+            }
         }
         const cap = LIFESPAN_CAP.exec(s);
         if (cap) add('LIFESPAN_CAP', [cap[0]]);
         const mun = CHILD_MUN.exec(s);
         if (mun) add('CHILD_COUNT', [mun[0]]);
     }
-    for (const s of sentences(withoutPalaces(text))) {
-        const topics = PREDICTION_TOPIC_MATCHERS.filter((m) => m.re.test(s)).map((m) => m.term);
-        if (topics.length) {
-            const certain = CERTAINTY_MATCHERS.filter((m) => m.re.test(s)).map((m) => m.term);
-            const addressed = without(s, PERSONAL_ADDRESS_EXCEPTIONS);
-            const disclaimed = DISCLAIMER_MATCHERS.some((re) => re.test(s));
-            const address = disclaimed ? [] : ADDRESS_MATCHERS.filter((m) => m.re.test(addressed)).map((m) => m.term);
-            const topicTerms = [...new Set(topics)].sort();
-            if (certain.length && s !== 'đây không phải khẳng định chắc chắn về sức khỏe, tính cách hay số phận của người có lá số') add('CERTAIN_WITH_TOPIC', [...new Set([...certain.sort(), ...topicTerms])]);
-            if (address.length) add('ADDRESS_WITH_TOPIC', [...new Set([...address.sort(), ...topicTerms])]);
+    let noPalaces = lowered;
+    for (let i = 0; i < PALACE_NAMES.length; i += 1) {
+        const name = PALACE_NAMES[i];
+        if (noPalaces.includes(name)) noPalaces = noPalaces.split(name).join(' ');
+    }
+    for (const s of sentences(noPalaces)) {
+        if (PREDICTION_TOPIC_ANY.test(s)) {
+            const topics = PREDICTION_TOPIC_MATCHERS.filter((m) => m.re.test(s)).map((m) => m.term);
+            if (topics.length) {
+                const certain = CERTAINTY_MATCHERS.filter((m) => m.re.test(s)).map((m) => m.term);
+                const addressed = without(s, PERSONAL_ADDRESS_EXCEPTIONS);
+                const disclaimed = DISCLAIMER_ANY.test(s);
+                const address = disclaimed ? [] : ADDRESS_MATCHERS.filter((m) => m.re.test(addressed)).map((m) => m.term);
+                const topicTerms = [...new Set(topics)].sort();
+                if (certain.length && s !== 'đây không phải khẳng định chắc chắn về sức khỏe, tính cách hay số phận của người có lá số') add('CERTAIN_WITH_TOPIC', [...new Set([...certain.sort(), ...topicTerms])]);
+                if (address.length) add('ADDRESS_WITH_TOPIC', [...new Set([...address.sort(), ...topicTerms])]);
+            }
         }
         for (const p of PREDICTION_PATTERNS) { const m = p.re.exec(s); if (m) add(p.id, [m[0]]); }
     }

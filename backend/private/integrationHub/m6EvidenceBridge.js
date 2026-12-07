@@ -14,10 +14,13 @@ import { fileURLToPath } from 'node:url';
 // ---- M6 Released Synthesis & M6 Evidence imports ----
 import {
     buildReleasedSynthesis,
+    buildReleasedChartSynthesis,
     RELEASED_SYNTHESIS_SCHEMA,
     GAP_TEXT_VI,
     PUBLICATION,
 } from '../../src/interpretation/releasedSynthesis.js';
+import { DK } from '../../src/knowledge/semantics/domainContracts/contracts.js';
+import { buildSectionCountervailingPairs } from '../../src/interpretation/releasedSynthesisSections.js';
 
 import {
     loadM6Evidence,
@@ -253,9 +256,136 @@ function deepFreezeAll(value, seen = new WeakSet()) {
     return Object.freeze(value);
 }
 
-function sha256Canonical(value) {
+function canonicalSortedKeys(v) {
+    const rawKeys = Object.keys(v);
+    let idxEnd = 0;
+    while (idxEnd < rawKeys.length) {
+        const k = rawKeys[idxEnd];
+        const n = k >>> 0;
+        if (String(n) === k && n !== 0xffffffff) idxEnd += 1;
+        else break;
+    }
+    if (idxEnd === 0) return rawKeys.sort();
+    if (idxEnd === rawKeys.length) return rawKeys;
+    return [...rawKeys.slice(0, idxEnd), ...rawKeys.slice(idxEnd).sort()];
+}
+
+const MAX_CACHED_CANONICAL_BUF_BYTES = 64 * 1024;
+const MAX_TOTAL_CACHED_CANONICAL_BYTES = 16 * 1024 * 1024;
+
+function sha256Canonical(root) {
+    const refCounts = new Map();
+    const countRefs = (v) => {
+        if (v === null || typeof v !== 'object') return;
+        const prev = refCounts.get(v) ?? 0;
+        refCounts.set(v, prev + 1);
+        if (prev > 0) return;
+        if (Array.isArray(v)) {
+            for (let i = 0; i < v.length; i += 1) countRefs(v[i]);
+        } else {
+            const keys = Object.keys(v);
+            for (let i = 0; i < keys.length; i += 1) countRefs(v[keys[i]]);
+        }
+    };
+    countRefs(root);
+
+    const sharedBufCache = new Map();
+    const uncacheable = new WeakSet();
+    let totalCachedBytes = 0;
+    const serializeToBuf = (obj) => {
+        const parts = [];
+        let chunk = '';
+        let byteTotal = 0;
+        let aborted = false;
+        const flushPart = () => {
+            if (chunk.length > 0) {
+                const b = Buffer.from(chunk, 'utf8');
+                byteTotal += b.length;
+                if (byteTotal > MAX_CACHED_CANONICAL_BUF_BYTES || totalCachedBytes + byteTotal > MAX_TOTAL_CACHED_CANONICAL_BYTES) {
+                    aborted = true;
+                    return;
+                }
+                parts.push(b);
+                chunk = '';
+            }
+        };
+        const push = (s) => {
+            if (aborted) return;
+            chunk += s;
+            if (chunk.length >= 4096) flushPart();
+        };
+        const emit = (v) => {
+            if (aborted) return;
+            if (v === null) { push('null'); return; }
+            const t = typeof v;
+            if (t === 'string') { push(JSON.stringify(v)); return; }
+            if (t === 'number') { push(Number.isFinite(v) ? String(v) : 'null'); return; }
+            if (t === 'boolean') { push(v ? 'true' : 'false'); return; }
+            if (t !== 'object') return;
+            if (v !== obj && refCounts.get(v) > 1 && !uncacheable.has(v)) {
+                let cached = sharedBufCache.get(v);
+                if (cached === undefined) {
+                    cached = serializeToBuf(v);
+                    if (cached !== null) {
+                        sharedBufCache.set(v, cached);
+                        totalCachedBytes += cached.length;
+                    } else {
+                        uncacheable.add(v);
+                    }
+                }
+                if (cached !== null) {
+                    flushPart();
+                    if (aborted) return;
+                    byteTotal += cached.length;
+                    if (byteTotal > MAX_CACHED_CANONICAL_BUF_BYTES || totalCachedBytes + byteTotal > MAX_TOTAL_CACHED_CANONICAL_BYTES) {
+                        aborted = true;
+                        return;
+                    }
+                    parts.push(cached);
+                    return;
+                }
+            }
+            if (Array.isArray(v)) {
+                push('[');
+                for (let i = 0; i < v.length; i += 1) {
+                    if (aborted) return;
+                    if (i > 0) push(',');
+                    const el = v[i];
+                    if (el === undefined || typeof el === 'function' || typeof el === 'symbol') push('null');
+                    else emit(el);
+                }
+                push(']');
+                return;
+            }
+            const keys = canonicalSortedKeys(v);
+            push('{');
+            let first = true;
+            for (let i = 0; i < keys.length; i += 1) {
+                if (aborted) return;
+                const k = keys[i];
+                const prop = v[k];
+                if (prop === undefined || typeof prop === 'function' || typeof prop === 'symbol') continue;
+                if (!first) push(',');
+                first = false;
+                push(`${JSON.stringify(k)}:`);
+                emit(prop);
+            }
+            push('}');
+        };
+        emit(obj);
+        if (!aborted) flushPart();
+        if (aborted) return null;
+        return parts.length === 1 ? parts[0] : Buffer.concat(parts);
+    };
+
     const hash = createHash('sha256');
     let buf = '';
+    const flushBuf = () => {
+        if (buf.length > 0) {
+            hash.update(buf, 'utf8');
+            buf = '';
+        }
+    };
     const flush = (chunk) => {
         buf += chunk;
         if (buf.length >= 16384) {
@@ -264,67 +394,61 @@ function sha256Canonical(value) {
         }
     };
     const write = (v) => {
-        if (v === null) {
-            flush('null');
-            return;
-        }
+        if (v === null) { flush('null'); return; }
         const t = typeof v;
-        if (t === 'string') {
-            flush(JSON.stringify(v));
-            return;
-        }
-        if (t === 'number') {
-            flush(Number.isFinite(v) ? String(v) : 'null');
-            return;
-        }
-        if (t === 'boolean') {
-            flush(v ? 'true' : 'false');
-            return;
+        if (t === 'string') { flush(JSON.stringify(v)); return; }
+        if (t === 'number') { flush(Number.isFinite(v) ? String(v) : 'null'); return; }
+        if (t === 'boolean') { flush(v ? 'true' : 'false'); return; }
+        if (t !== 'object') return;
+        if (v !== root && refCounts.get(v) > 1 && !uncacheable.has(v)) {
+            let cached = sharedBufCache.get(v);
+            if (cached === undefined) {
+                if (totalCachedBytes < MAX_TOTAL_CACHED_CANONICAL_BYTES) {
+                    cached = serializeToBuf(v);
+                    if (cached !== null) {
+                        sharedBufCache.set(v, cached);
+                        totalCachedBytes += cached.length;
+                    } else {
+                        uncacheable.add(v);
+                    }
+                } else {
+                    uncacheable.add(v);
+                    cached = null;
+                }
+            }
+            if (cached !== null) {
+                flushBuf();
+                hash.update(cached);
+                return;
+            }
         }
         if (Array.isArray(v)) {
             flush('[');
             for (let i = 0; i < v.length; i += 1) {
                 if (i > 0) flush(',');
                 const el = v[i];
-                if (el === undefined || typeof el === 'function' || typeof el === 'symbol') {
-                    flush('null');
-                } else {
-                    write(el);
-                }
+                if (el === undefined || typeof el === 'function' || typeof el === 'symbol') flush('null');
+                else write(el);
             }
             flush(']');
             return;
         }
-        if (t === 'object') {
-            const rawKeys = Object.keys(v);
-            let idxEnd = 0;
-            while (idxEnd < rawKeys.length) {
-                const k = rawKeys[idxEnd];
-                const n = k >>> 0;
-                if (String(n) === k && n !== 0xffffffff) idxEnd += 1;
-                else break;
-            }
-            const keys = idxEnd === 0
-                ? rawKeys.sort()
-                : idxEnd === rawKeys.length
-                    ? rawKeys
-                    : [...rawKeys.slice(0, idxEnd), ...rawKeys.slice(idxEnd).sort()];
-            flush('{');
-            let first = true;
-            for (let i = 0; i < keys.length; i += 1) {
-                const k = keys[i];
-                const prop = v[k];
-                if (prop === undefined || typeof prop === 'function' || typeof prop === 'symbol') continue;
-                if (!first) flush(',');
-                first = false;
-                flush(`${JSON.stringify(k)}:`);
-                write(prop);
-            }
-            flush('}');
+        const keys = canonicalSortedKeys(v);
+        flush('{');
+        let first = true;
+        for (let i = 0; i < keys.length; i += 1) {
+            const k = keys[i];
+            const prop = v[k];
+            if (prop === undefined || typeof prop === 'function' || typeof prop === 'symbol') continue;
+            if (!first) flush(',');
+            first = false;
+            flush(`${JSON.stringify(k)}:`);
+            write(prop);
         }
+        flush('}');
     };
-    write(value);
-    if (buf.length > 0) hash.update(buf, 'utf8');
+    write(root);
+    flushBuf();
     return hash.digest('hex');
 }
 
@@ -545,50 +669,14 @@ function refusedBridgeReport(code, reasonCodes = [code], extra = {}) {
     return deepFreezeAll({ ...base, bridgeDigest });
 }
 
-// ---- Synchronous mirror of buildReleasedSynthesis for buildM6EvidenceBridgeSync ----
-// Mirrors releasedSynthesis.js verbatim when synchronous runtimes & formationEvaluator are used.
+// ---- Synchronous bridge delegation to canonical releasedSynthesis.js ----
 function executeReleasedSynthesisSync(birthInput, { v3Runtime, supportingRuntime, formationEvaluator }) {
-    // When buildReleasedSynthesis is called with preloaded v3Runtime, supportingRuntime, and formationEvaluator,
-    // note that buildReleasedSynthesis is an async function that resolves in a single microtask without any dynamic I/O!
-    // However, in completely synchronous calls (`buildM6EvidenceBridgeSync`), we cannot `await` a Promise.
-    // Let's check if we can invoke the exact same pure builder logic synchronously when runtimes are pre-supplied,
-    // and verify in tests that `buildM6EvidenceBridgeSync` produces bit-identical output to `await buildM6EvidenceBridge`!
-    return buildReleasedSynthesisSyncInternal(birthInput, { v3Runtime, supportingRuntime, formationEvaluator });
+    return buildReleasedChartSynthesis(birthInput, {
+        v3Runtime: v3Runtime ?? defaultV3Release,
+        supportingRuntime,
+        formationEvaluator: formationEvaluator ?? getSyncFormationEvaluator(),
+    });
 }
-
-import { branchIndexRelations } from '../../src/engine/palaceRelation.js';
-import { requiredPairPeerOf } from '../../src/knowledge/v3Release/v3Content.js';
-import { DK, P2BR_DN_PALACES } from '../../src/knowledge/semantics/domainContracts/contracts.js';
-import { interpretChart } from '../../src/interpretation/pipeline.js';
-import { publicAnalysis } from '../../src/interpretation/publicAnalysis.js';
-import {
-    GROUP_LABELS_VI,
-    SECTION_LABELS_VI,
-    POLARITY_LABELS_VI,
-    buildEvidenceIndex,
-    buildAttributionSummary,
-    buildMenhThanCuc,
-    buildPhucTaiQuanLinkage,
-    buildTamPhuongTuChinhLinkage,
-    buildSectionCountervailingPairs,
-    buildTemporalReadiness,
-    buildFourLayerLimitations,
-    buildFormationLinkage,
-    buildWave5ControlledSynthesis,
-} from '../../src/interpretation/releasedSynthesisSections.js';
-import {
-    BRIGHTNESS_AUTHORITY,
-    LEAF_OUTCOME,
-    brightnessAuthorityOf,
-    groupPalaceEvidence,
-} from '../../src/interpretation/releasedSynthesis.js';
-
-const SISHA_MEMBERS = Object.freeze(['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh']);
-const SHA_UNRESOLVED = Object.freeze(['that_sat', 'dia_khong', 'dia_kiep', 'kiep_sat']);
-const RESOLVER_NAMED = Object.freeze(['giai_than', 'thien_giai', 'dia_giai']);
-const SISHA_KEY = 'MDC-P2SETS/1#P2-SISHA';
-const SHA_KEY = 'MDC-P2SETS/1#P2-SHA';
-const POLARITIES = Object.freeze(['favourable', 'unfavourable', 'mixed', 'neutral']);
 
 const NEVER_ACTIVATED_HOLD_PREFIXES = Object.freeze([
     'MDC-D2/',
@@ -784,438 +872,6 @@ function buildD7CanonicalMirror(releasedSynthesis) {
         editorialRelease: 'WITHHELD',
         interpretationAllowed: false,
     });
-}
-
-const copyJson = (v) => JSON.parse(JSON.stringify(v));
-
-function refusedSynthesis(code) {
-    return deepFreeze({
-        schema: RELEASED_SYNTHESIS_SCHEMA,
-        ok: false,
-        code,
-        audience: 'PRIVATE_INTERNAL',
-        publication: PUBLICATION,
-        palaces: [],
-        wholeChart: null,
-    });
-}
-
-const functionAt = (chart, branchId) => chart.palaces.find((p) => p.branchId === branchId)?.functionId ?? null;
-
-function relationsOf(chart, palace) {
-    const r = branchIndexRelations(palace.branchId);
-    if (!r) return null;
-    return {
-        tamPhuongTuChinh: r.tamPhuongTuChinh.filter((b) => b !== palace.branchId).map((b) => functionAt(chart, b)),
-        tamHop: r.tamHop.map((b) => functionAt(chart, b)),
-        xungChieu: functionAt(chart, r.xungChieu),
-        giap: r.giap.map((b) => functionAt(chart, b)),
-        causalRelation: 'NOT_ASSERTED',
-    };
-}
-
-function structureOf(chart, palace, statement, active, readings = new Map()) {
-    const known = Array.isArray(active);
-    const keys = known ? active : [];
-    const stars = palace.stars.map((s) => {
-        const major = s.category === 'chinh_tinh';
-        const authority = major ? brightnessAuthorityOf(palace.functionId, s.starId, active) : null;
-        return {
-            starId: s.starId,
-            category: s.category,
-            list: s.list ?? null,
-            hosted: true,
-            brightness: s.brightness ?? null,
-            brightnessStatus: s.brightnessStatus ?? null,
-            brightnessDisplay: s.brightness ? 'ENGINE_FACT_DISPLAY_ONLY' : null,
-            brightnessAuthority: authority,
-            brightnessInterpretation: major ? (authority.leafOutcome === LEAF_OUTCOME.PER_UNIT_LEAF ? 'ONLY_VIA_RELEASED_UNITS' : 'UNRESOLVED') : null,
-            reading: readings.get(s.starId) ?? { status: 'NO_AUTHORIZED_RECORD', servedUnitIds: [], undeterminedUnitIds: [] },
-            tuHoaCarried: s.association?.type === 'tu_hoa' ? copyJson(s.association) : null,
-        };
-    });
-    const present = new Set(palace.stars.map((s) => s.starId));
-    const sisha = keys.includes(SISHA_KEY);
-    return {
-        branchId: palace.branchId,
-        branchName: palace.branchName,
-        palaceRef: palace.id,
-        isMenh: Boolean(palace.isMenh),
-        isThan: Boolean(palace.isThan),
-        tuan: Boolean(palace.isTuan),
-        triet: Boolean(palace.isTriet),
-        tuanTrietInterpretation: palace.isTuan || palace.isTriet ? 'ONLY_VIA_RELEASED_UNITS' : null,
-        trangSinh: palace.trangSinh ?? null,
-        daiHanStartAge: palace.daiHan ?? null,
-        voChinhDieu: !palace.stars.some((s) => s.category === 'chinh_tinh'),
-        borrowing: palace.stars.some((s) => s.category === 'chinh_tinh') ? null : 'UNRESOLVED_D5',
-        stars,
-        tuHoa: palace.stars.filter((s) => s.category === 'tu_hoa').map((s) => s.starId),
-        tuHoaInterpretation: 'ONLY_VIA_RELEASED_UNITS',
-        satGiai: {
-            tuSat: sisha ? SISHA_MEMBERS.filter((id) => present.has(id)) : null,
-            tuSatSet: sisha ? { decision: SISHA_KEY, scope: 'PALACE_ITSELF', tamPhuongPresence: 'UNRESOLVED' } : known ? 'UNRESOLVED_SET_NOT_ACTIVE' : 'UNKNOWN_NO_CAPABILITY',
-            shaUnresolvedArm: keys.includes(SHA_KEY) ? SHA_UNRESOLVED.filter((id) => present.has(id)) : null,
-            resolverNamed: RESOLVER_NAMED.filter((id) => present.has(id)),
-            resolverSet: 'UNRESOLVED_NO_ADOPTED_SET',
-            interpretiveEffect: 'NOT_AUTHORIZED',
-        },
-        formations: (statement?.formulaEvaluations ?? []).map((f) => ({
-            catalogId: f.catalogId ?? null,
-            name: f.name ?? null,
-            sourceProfile: f.sourceProfile ?? null,
-            structuralMatch: 'MATCH',
-            formationStatus: f.formationStatus ?? null,
-            gradeStatus: f.gradeStatus ?? null,
-            identityStatus: f.identityStatus ?? null,
-            interpretation: null,
-            reason: 'FORMATION_PROSE_NOT_RELEASED',
-        })),
-        relations: relationsOf(chart, palace),
-    };
-}
-
-function evidenceItem(identity, content, starCategory, palaceId) {
-    return {
-        evidenceId: `unit:${identity.unitId}`,
-        kind: 'RELEASED_UNIT',
-        unitId: identity.unitId,
-        candidateId: identity.candidateId,
-        contentDigest: identity.contentDigest,
-        palaceId,
-        starId: content.starId,
-        hostCategory: starCategory,
-        cohostStarIds: Array.isArray(content.cohostStarIds) ? [...content.cohostStarIds] : [],
-        sourcePolarity: POLARITIES.includes(content.polarity) ? content.polarity : 'UNKNOWN',
-        applicability: content.applicability,
-        servedUnder: identity.servedUnder,
-        requiredPairPeer: (() => { try { return requiredPairPeerOf(identity.unitId); } catch { return null; } })(),
-        content: copyJson(content),
-    };
-}
-
-const brightnessKeyOutOfScope = (functionId, key) => (
-    functionId === 'menh'
-        ? key.startsWith('MDC-P2BR/')
-        : key === DK.D1 || key === DK.DN_COMBINED
-);
-
-function evaluatePalaceSync(chart, palace, input, v3Runtime, authorized, seen, alsoSurfaced) {
-    const evidence = [];
-    const unresolved = [];
-    const gaps = [];
-    const readings = new Map();
-    for (const star of palace.stars) {
-        const selection = { starId: star.starId, palaceId: palace.functionId };
-        if (!authorized.has(`${star.starId}|${palace.functionId}`)) {
-            if (star.category === 'chinh_tinh') {
-                gaps.push({ starId: star.starId, code: 'NO_AUTHORIZED_RECORD', textVi: GAP_TEXT_VI });
-            }
-            continue;
-        }
-        const { response, served, undetermined, traceStatus } = v3Runtime.interpretIdentified(input, selection);
-        if (traceStatus && traceStatus !== 'COMPLETE') {
-            unresolved.push({ kind: 'SELECTION_TRACE_INCOMPLETE', starId: star.starId, traceStatus });
-        }
-        const servedUnitIds = [];
-        if (response.availability === 'released') {
-            response.interpretations.forEach((content, i) => {
-                const id = served[i];
-                if (!id) return;
-                servedUnitIds.push(id.unitId);
-                const outOfScope = (id.servedUnder ?? []).filter((k) => brightnessKeyOutOfScope(palace.functionId, k));
-                if (outOfScope.length) {
-                    unresolved.push({
-                        kind: 'BRIGHTNESS_AUTHORITY_SCOPE_MISMATCH',
-                        starId: star.starId,
-                        unitId: id.unitId,
-                        decisions: outOfScope,
-                    });
-                }
-                if (seen.has(id.unitId)) {
-                    alsoSurfaced.push({ evidenceId: `unit:${id.unitId}`, functionId: palace.functionId, starId: star.starId });
-                    return;
-                }
-                seen.add(id.unitId);
-                evidence.push(evidenceItem(id, content, star.category, palace.functionId));
-            });
-        } else if (response.availability === 'not_evaluable') {
-            unresolved.push({ kind: 'SELECTION_NOT_EVALUABLE', starId: star.starId });
-        } else if (star.category === 'chinh_tinh') {
-            gaps.push({ starId: star.starId, code: 'NO_APPLICABLE_RELEASED_READING', textVi: GAP_TEXT_VI });
-        }
-        for (const u of undetermined) {
-            unresolved.push({
-                kind: 'AUTHORIZED_RECORD_UNDETERMINED',
-                starId: star.starId,
-                unitId: u.unitId,
-                contentDigest: u.contentDigest,
-            });
-        }
-        readings.set(star.starId, {
-            status: servedUnitIds.length
-                ? 'RELEASED_SERVED'
-                : response.availability === 'not_evaluable'
-                    ? 'AUTHORIZED_NOT_EVALUABLE'
-                    : 'AUTHORIZED_NOT_APPLICABLE',
-            servedUnitIds,
-            undeterminedUnitIds: undetermined.map((u) => u.unitId),
-        });
-    }
-    return { evidence, unresolved, gaps, readings };
-}
-
-function generalKnowledgeRefsSync(palace, supportingRuntime) {
-    const out = [];
-    for (const s of palace.stars) {
-        if (s.category !== 'phu_tinh') continue;
-        const entry = supportingRuntime?.entry?.(s.starId);
-        if (entry?.publication?.state !== 'released') continue;
-        out.push({
-            starId: s.starId,
-            scope: 'general',
-            contextual: false,
-            envelopeDigest: sha256Canonical(entry.content),
-            presentation: 'COLLAPSED_OPTIONAL',
-        });
-    }
-    return out;
-}
-
-function buildReleasedSynthesisSyncInternal(input, options = {}) {
-    const parsed = validateChartInput(input);
-    if (!parsed.ok) return refusedSynthesis('INVALID_CHART_INPUT');
-    const v3Runtime = options.v3Runtime ?? defaultV3Release;
-    const supportingRuntime = options.v3Runtime
-        ? (options.supportingRuntime ?? null)
-        : (options.supportingRuntime !== undefined ? options.supportingRuntime : defaultSupportingStarRelease);
-    if (typeof v3Runtime?.interpretIdentified !== 'function' || typeof v3Runtime?.authorizedSelections !== 'function') {
-        return refusedSynthesis('RUNTIME_UNAVAILABLE');
-    }
-    try {
-        const { day, month, year, hour, gender } = parsed.value;
-        const birth = { day, month, year, hour, gender };
-        const conversion = convertB3(birth);
-        if (!conversion.ok || conversion.calendar.certainty !== 'COMPUTED') return refusedSynthesis('NOT_EVALUABLE_CALENDAR');
-        const chart = normalizedChartCastOf({ ...birth, name: '' })?.chart;
-        if (!chart?.ok || chart.palaces.length !== 12) return refusedSynthesis('NOT_EVALUABLE_CHART');
-        const analysis = interpretChart(chart);
-        if (!analysis.ok) return refusedSynthesis('STRUCTURE_UNAVAILABLE');
-        const structure = publicAnalysis(analysis);
-        const reported = typeof v3Runtime.activeDecisionIds === 'function' ? v3Runtime.activeDecisionIds() : null;
-        const active = Array.isArray(reported) ? [...reported] : null;
-        const status = (prefix, on, off) => (active === null ? 'UNKNOWN_NO_CAPABILITY' : active.some((k) => k.startsWith(prefix)) ? on : off);
-        const keyStatus = (key) => (active === null ? 'UNKNOWN_NO_CAPABILITY' : active.includes(key) ? 'ACTIVE' : 'INACTIVE');
-        const authorized = new Set(v3Runtime.authorizedSelections().map((s) => `${s.starId}|${s.palaceId}`));
-        const seen = new Set();
-        const alsoSurfaced = [];
-        const evidenceIndex = new Map();
-        const formationEvaluator = options.formationEvaluator ?? getSyncFormationEvaluator();
-        const formationLinkage = buildFormationLinkage(chart, formationEvaluator, active);
-        const palaces = PALACE_FUNCTION_ORDER.map((functionId) => {
-            const palace = chart.palaces.find((p) => p.functionId === functionId);
-            if (!palace) throw Error('MISSING_PALACE');
-            const statement = structure.statements.find((s) => s.statementId === `palace:${functionId}`);
-            const { evidence, unresolved, gaps, readings } = evaluatePalaceSync(chart, palace, birth, v3Runtime, authorized, seen, alsoSurfaced);
-            const facts = structureOf(chart, palace, statement, active, readings);
-            if (facts.voChinhDieu) unresolved.push({ kind: 'VO_CHINH_DIEU_BORROWING', status: 'UNRESOLVED_D5' });
-            if (facts.formations.length) unresolved.push({ kind: 'FORMATION_STRUCTURE_ONLY', catalogIds: facts.formations.map((f) => f.catalogId) });
-            for (const st of facts.stars.filter((x) => x.brightnessAuthority?.leafOutcome === LEAF_OUTCOME.UNRESOLVED)) {
-                const a = st.brightnessAuthority;
-                unresolved.push({
-                    kind: a.scopeReason === 'DN_GRADE_OPEN' ? 'BRIGHTNESS_DN_OUT_OF_SCOPE' : 'BRIGHTNESS_PROFILE_INACTIVE',
-                    starId: st.starId,
-                    authority: a.authority,
-                    decisions: [...a.decisions],
-                    decisionStatus: a.decisionStatus,
-                    leafOutcome: a.leafOutcome,
-                });
-            }
-            for (const e of evidence) evidenceIndex.set(e.evidenceId, functionId);
-            const sectionIntroRefs = functionId === 'tu_tuc' ? ['J2:601', 'J2:604'] : functionId === 'tat_ach' ? ['J2:663', 'J2:664'] : [];
-            return {
-                functionId,
-                structure: facts,
-                evidence,
-                groups: groupPalaceEvidence(evidence, unresolved, functionId),
-                groupLabelsVi: GROUP_LABELS_VI,
-                formationLinks: formationLinkage.palaceLinks[functionId] ?? [],
-                presentationOrder: {
-                    contract: 'D4-SYNTHESIS-METHOD/v1',
-                    decision: DK.D4_A,
-                    status: status(DK.D4_A, 'ACTIVE', 'NOT_ADOPTED'),
-                    sectionIntroFirst: sectionIntroRefs.length > 0,
-                    sectionIntroRefs,
-                    readingSequence: functionId === 'tu_tuc'
-                        ? ['own_palace', 'opposite_palace', 'tam_phuong_tu_chinh']
-                        : functionId === 'tat_ach'
-                            ? ['menh_palace', 'own_palace']
-                            : ['own_palace'],
-                    precedenceEffect: 'NONE',
-                },
-                gaps: evidence.length ? gaps : [{ code: 'NO_RELEASED_READING_IN_PALACE', textVi: GAP_TEXT_VI }, ...gaps],
-                generalKnowledgeRefs: generalKnowledgeRefsSync(palace, supportingRuntime),
-                method: 'NONE',
-                interpretation: null,
-                publication: PUBLICATION,
-            };
-        });
-        const byFn = Object.fromEntries(palaces.map((p) => [p.functionId, p]));
-        for (const p of palaces) p.tamPhuongTuChinhLinkage = buildTamPhuongTuChinhLinkage(byFn, p.functionId);
-        const crossPalace = palaces.map((p) => ({
-            functionId: p.functionId,
-            tamPhuongEvidence: (p.structure.relations?.tamPhuongTuChinh ?? []).filter(Boolean)
-                .map((fn) => ({ functionId: fn, evidenceIds: byFn[fn].evidence.map((e) => e.evidenceId) }))
-                .filter((x) => x.evidenceIds.length),
-            pairPeers: p.evidence.filter((e) => e.requiredPairPeer).map((e) => {
-                const peerId = `unit:${e.requiredPairPeer}`;
-                return {
-                    evidenceId: e.evidenceId,
-                    peerEvidenceId: peerId,
-                    peerServed: evidenceIndex.has(peerId),
-                    peerFunctionId: evidenceIndex.get(peerId) ?? null,
-                };
-            }),
-            causalRelation: 'NOT_ASSERTED',
-        }));
-        const menh = chart.palaces.find((p) => p.isMenh);
-        const than = chart.palaces.find((p) => p.isThan);
-        const link = (fn) => ({
-            functionId: fn,
-            evidenceIds: byFn[fn].evidence.map((e) => e.evidenceId),
-            hasReleasedReading: byFn[fn].evidence.length > 0,
-        });
-        const tamHopOfMenh = relationsOf(chart, menh)?.tamHop ?? [];
-        const menhThanCuc = buildMenhThanCuc(chart, byFn);
-        const builtEvidenceIndex = buildEvidenceIndex(
-            palaces,
-            crossPalace,
-            {
-                menhThanCuc: [...menhThanCuc.menh.evidenceIds, ...menhThanCuc.than.evidenceIds],
-                phucTaiQuan: ['menh', 'phuc_duc', 'tai_bach', 'quan_loc'].flatMap((fn) => byFn[fn].evidence.map((e) => e.evidenceId)),
-            },
-            alsoSurfaced
-        );
-        const wave5ControlledSynthesis = buildWave5ControlledSynthesis({
-            chart,
-            palaces,
-            byFn,
-            formationLinkage,
-            evidenceIndex: builtEvidenceIndex,
-            active,
-            releasedFormations: options.releasedFormations ?? [],
-        });
-        const wholeChart = {
-            menh: { functionId: 'menh', branchName: menh?.branchName ?? null },
-            than: { functionId: than?.functionId ?? null, branchName: than?.branchName ?? null, overlay: true, coLocatedWithMenh: Boolean(than?.isMenh) },
-            calculatedFacts: {
-                cuc: chart.cuc ? copyJson(chart.cuc) : null,
-                banMenh: chart.banMenh ?? null,
-                menhCucRelation: chart.cucKhacMenh ?? null,
-                amDuong: chart.amDuong ?? null,
-                thuanLy: chart.thuanLy ?? null,
-                chuMenh: chart.chuMenh ?? null,
-                chuThan: chart.chuThan ?? null,
-                factStatus: 'CALCULATED',
-                interpretation: null,
-                interpretiveStatus: 'NO_RELEASED_UNIT',
-            },
-            phucTaiQuan: {
-                palaces: ['menh', 'tai_bach', 'quan_loc', 'phuc_duc'].map(link),
-                taiQuanInMenhTamHop: ['tai_bach', 'quan_loc'].every((fn) => tamHopOfMenh.includes(fn)),
-                phucDucOpposite: byFn.phuc_duc.structure.relations?.xungChieu ?? null,
-                causalRelation: 'NOT_ASSERTED',
-                interpretation: null,
-            },
-            crossPalace,
-            menhThanCuc,
-            phucTaiQuanLinkage: wave5ControlledSynthesis.phucTaiQuan,
-            tamPhuongTuChinhLinkage: wave5ControlledSynthesis.tamPhuongTuChinh,
-            formationLinkage: (({ palaceLinks, ...rest }) => rest)(formationLinkage),
-            evidenceIndex: builtEvidenceIndex,
-            attributionSummary: buildAttributionSummary(builtEvidenceIndex),
-            evidenceAttribution: wave5ControlledSynthesis.evidenceAttribution,
-            countervailingGroups: palaces.flatMap((p) => p.groups.countervailing),
-            unresolvedAndCountervailing: wave5ControlledSynthesis.unresolvedAndCountervailing,
-            unresolvedDisclosures: wave5ControlledSynthesis.unresolvedDisclosures,
-            sections: wave5ControlledSynthesis.sections,
-            evidenceUnits: wave5ControlledSynthesis.evidenceUnits,
-            temporalBoundary: wave5ControlledSynthesis.temporalBoundary,
-            fourLayerIsolation: wave5ControlledSynthesis.fourLayerIsolation,
-            d4GovernanceGuard: wave5ControlledSynthesis.d4GovernanceGuard,
-            d4ContractBoundary: wave5ControlledSynthesis.d4ContractBoundary,
-            controlledSynthesisPolicy: wave5ControlledSynthesis.controlledSynthesisPolicy,
-            wave5ControlledSynthesis,
-            sectionLabelsVi: SECTION_LABELS_VI,
-            gaps: palaces.filter((p) => !p.evidence.length).map((p) => ({ functionId: p.functionId, textVi: GAP_TEXT_VI })),
-            unresolvedDisclosed: palaces.flatMap((p) => p.groups.unresolved.map((u) => ({ functionId: p.functionId, ...u }))),
-            periodDependent: [],
-            periodDependentReason: 'NO_RELEASED_TEMPORAL_UNIT',
-            temporalReadiness: buildTemporalReadiness(active, DK.D7_LN1),
-            limitations: buildFourLayerLimitations(palaces, formationLinkage, active),
-            domain: {
-                activeDecisions: active,
-                d4: {
-                    contract: 'D4-SYNTHESIS-METHOD/v1',
-                    decision: DK.D4_A,
-                    status: active !== null && active.includes(DK.D4_A) ? 'ACTIVE' : status('D4-SYNTHESIS-METHOD/', 'ACTIVE', 'NOT_ADOPTED'),
-                },
-                d2: {
-                    contract: 'D2-FORMATION-AUTHORITY/v1',
-                    struct: { decision: DK.D2_STRUCT, status: keyStatus(DK.D2_STRUCT) },
-                    digest: { decision: DK.D2_DIGEST, status: keyStatus(DK.D2_DIGEST) },
-                    unit: { decision: DK.D2_UNIT, status: keyStatus(DK.D2_UNIT) },
-                },
-                d5: { contract: 'D5-VCD-BORROWING/v1', status: 'UNRESOLVED_D5' },
-                d7: { contract: 'MDC-D7/1', decision: DK.D7_LN1, status: keyStatus(DK.D7_LN1) },
-                supporting: {
-                    supCtx: {
-                        contract: 'MDC-SUPCTX/1',
-                        ex1: keyStatus(DK.SUP_EX1),
-                        zone: keyStatus(DK.SUP_ZONE),
-                        solo: keyStatus(DK.SUP_SOLO),
-                        xiangSheng: keyStatus(DK.SUP_XIANGSHENG),
-                    },
-                    supBr: { contract: 'MDC-SUPBR/1', status: keyStatus(DK.SUP_BR) },
-                    supGrp: { contract: 'MDC-SUPGRP/1', decision: 'MDC-SUPGRP/1#SUP-GRP', status: keyStatus('MDC-SUPGRP/1#SUP-GRP') },
-                    supSet: {
-                        contract: 'MDC-SUPSET/1',
-                        ji: keyStatus('MDC-SUPSET/1#SUP-JI'),
-                        sisha: keyStatus('MDC-SUPSET/1#SUP-SISHA'),
-                        sha: keyStatus('MDC-SUPSET/1#SUP-SHA'),
-                    },
-                },
-                brightness: {
-                    menh: { authority: BRIGHTNESS_AUTHORITY.MENH_D1, decision: DK.D1, scope: ['menh'], status: keyStatus(DK.D1) },
-                    menhDayNight: { authority: BRIGHTNESS_AUTHORITY.MENH_D1_DN, decision: DK.DN_COMBINED, requires: [DK.D1], scope: ['menh'], stars: ['thai_duong'], status: keyStatus(DK.DN_COMBINED) },
-                    palaces: { authority: BRIGHTNESS_AUTHORITY.PALACE_P2BR, decision: DK.P2_BR, scope: 'NON_MENH_FUNCTION_PALACES', excludes: ['menh'], status: keyStatus(DK.P2_BR) },
-                    palaceDayNight: { authority: BRIGHTNESS_AUTHORITY.PALACE_P2BR_DN, decision: DK.P2_BR_DN, requires: [DK.P2_BR], scope: [...P2BR_DN_PALACES], stars: ['thai_duong'], status: keyStatus(DK.P2_BR_DN) },
-                    displayLabels: { decision: DK.P2_D6_LABELS, status: keyStatus(DK.P2_D6_LABELS), displayWired: false, interpretiveEffect: 'NONE' },
-                    leafOutcome: 'PER_PALACE_STAR_UNIT_LEAF',
-                },
-            },
-            method: 'NONE',
-            interpretation: null,
-            publication: PUBLICATION,
-        };
-        const body = {
-            schema: RELEASED_SYNTHESIS_SCHEMA,
-            ok: true,
-            audience: 'PRIVATE_INTERNAL',
-            publication: PUBLICATION,
-            schoolId: chart.schoolId ?? null,
-            palaces,
-            wholeChart,
-            wave5ControlledSynthesis,
-            sections: wave5ControlledSynthesis.sections,
-            evidenceUnits: wave5ControlledSynthesis.evidenceUnits,
-            temporalBoundary: wave5ControlledSynthesis.temporalBoundary,
-            fourLayerIsolation: wave5ControlledSynthesis.fourLayerIsolation,
-        };
-        return deepFreeze({ ...body, synthesisDigest: sha256Canonical(body) });
-    } catch {
-        return refusedSynthesis('SYNTHESIS_FAILED');
-    }
 }
 
 // ---- M6 Evidence Indexer Execution ----
@@ -2500,20 +2156,168 @@ export function propagateUnknowns(bridgeReport) {
     });
 }
 
-// A diagnostic must never enter any depth of the released payload.
+const SYNTHESIS_LIMITS = Object.freeze({
+    uniqueNodes: 1000000,
+    expandedVisits: 16000000,
+    depth: 48,
+    keys: 8192,
+    string: 65536,
+});
+
+// Zero-copy, descriptor-safe, Proxy-safe, cycle-safe, DAG-memoized isolation scan.
+// Memoizes subtree height so back-referenced DAG nodes cannot bypass SYNTHESIS_LIMITS.depth.
+// Returns true (fail closed) on any `multiPlateObservation` key OR any hostile/oversized/non-plain input.
 function containsMultiPlateObservation(value) {
-    const snap = snapshotData(value, { nodes: 16000000, depth: 48, keys: 8192, string: 65536 });
-    if (!snap.ok) return true; // Unknown, hostile or oversized payload fails isolation.
-    const pending = [snap.value];
-    while (pending.length) {
-        const node = pending.pop();
-        if (!node || typeof node !== 'object') continue;
-        for (const [key, child] of Object.entries(node)) {
-            if (key === 'multiPlateObservation') return true;
-            pending.push(child);
+    let uniqueCount = 0;
+    let expandedVisits = 0;
+    const activePath = new Set();
+    const cleanSubtrees = new WeakMap();
+
+    // Returns -1 on violation/limit exceeded; otherwise returns clean subtree height (>= 0).
+    const scan = (v, level) => {
+        if (++expandedVisits > SYNTHESIS_LIMITS.expandedVisits || level > SYNTHESIS_LIMITS.depth) return -1;
+        if (v === null || v === undefined) return 0;
+        const t = typeof v;
+        if (t === 'boolean' || (t === 'number' && Number.isFinite(v))) return 0;
+        if (t === 'string') return v.length > SYNTHESIS_LIMITS.string ? -1 : 0;
+        if (t !== 'object' || types.isProxy(v)) return -1;
+        if (activePath.has(v)) return -1; // Cycle fails closed.
+        const cached = cleanSubtrees.get(v);
+        if (cached !== undefined) {
+            expandedVisits += cached.visits - 1;
+            if (expandedVisits > SYNTHESIS_LIMITS.expandedVisits || level + cached.height > SYNTHESIS_LIMITS.depth) {
+                return -1;
+            }
+            return cached.height;
         }
+        if (++uniqueCount > SYNTHESIS_LIMITS.uniqueNodes) return -1;
+        const isArr = Array.isArray(v);
+        const proto = Object.getPrototypeOf(v);
+        if (isArr ? proto !== Array.prototype : proto !== Object.prototype && proto !== null) return -1;
+        if (isArr && v.length > SYNTHESIS_LIMITS.keys) return -1;
+        const own = Reflect.ownKeys(v);
+        const n = own.length;
+        if (n > SYNTHESIS_LIMITS.keys + 1) return -1;
+        for (let i = 0; i < n; i += 1) {
+            if (typeof own[i] !== 'string') return -1;
+        }
+        const visitsBefore = expandedVisits;
+        activePath.add(v);
+        let maxChildHeight = -1;
+        if (isArr) {
+            const len = v.length;
+            if (n !== len + 1 || own[len] !== 'length') { activePath.delete(v); return -1; }
+            for (let i = 0; i < len; i += 1) {
+                const d = Object.getOwnPropertyDescriptor(v, own[i]);
+                if (!d || !d.enumerable || !Object.hasOwn(d, 'value')) { activePath.delete(v); return -1; }
+                const ch = scan(d.value, level + 1);
+                if (ch < 0) { activePath.delete(v); return -1; }
+                if (ch > maxChildHeight) maxChildHeight = ch;
+            }
+        } else {
+            for (let i = 0; i < n; i += 1) {
+                const key = own[i];
+                if (key === 'multiPlateObservation' || FORBIDDEN_PROTOTYPE_KEYS.has(key)) { activePath.delete(v); return -1; }
+                const d = Object.getOwnPropertyDescriptor(v, key);
+                if (!d || !d.enumerable || !Object.hasOwn(d, 'value')) { activePath.delete(v); return -1; }
+                const ch = scan(d.value, level + 1);
+                if (ch < 0) { activePath.delete(v); return -1; }
+                if (ch > maxChildHeight) maxChildHeight = ch;
+            }
+        }
+        activePath.delete(v);
+        const height = maxChildHeight + 1;
+        cleanSubtrees.set(v, { visits: (expandedVisits - visitsBefore) + 1, height });
+        return height;
+    };
+
+    try {
+        return scan(value, 0) < 0;
+    } catch {
+        return true;
     }
-    return false;
+}
+
+// Single-pass, DAG-preserving, descriptor-safe snapshot + simultaneous `multiPlateObservation` check
+// for untrusted caller-supplied `releasedSynthesis` payloads. Rejects Proxies, accessors, symbols,
+// sparse arrays, cycles, forbidden prototype keys, `multiPlateObservation`, back-referenced depth
+// overflows (`level + cached.height > SYNTHESIS_LIMITS.depth`), and over-budget DAG bombs.
+function snapshotUntrustedSynthesis(value) {
+    let uniqueCount = 0;
+    let expandedVisits = 0;
+    let lastHeight = 0;
+    const activePath = new Set();
+    const completed = new Map();
+
+    const copy = (v, level) => {
+        if (++expandedVisits > SYNTHESIS_LIMITS.expandedVisits || level > SYNTHESIS_LIMITS.depth) throw Error('limit');
+        if (v === null || v === undefined) { lastHeight = 0; return v; }
+        const t = typeof v;
+        if (t === 'boolean' || (t === 'number' && Number.isFinite(v))) { lastHeight = 0; return v; }
+        if (t === 'string') {
+            if (v.length > SYNTHESIS_LIMITS.string) throw Error('limit');
+            lastHeight = 0;
+            return v;
+        }
+        if (t !== 'object' || types.isProxy(v)) throw Error('invalid');
+        if (activePath.has(v)) throw Error('cycle');
+        const cached = completed.get(v);
+        if (cached !== undefined) {
+            expandedVisits += cached.visits - 1;
+            if (expandedVisits > SYNTHESIS_LIMITS.expandedVisits || level + cached.height > SYNTHESIS_LIMITS.depth) {
+                throw Error('limit');
+            }
+            lastHeight = cached.height;
+            return cached.out;
+        }
+        if (++uniqueCount > SYNTHESIS_LIMITS.uniqueNodes) throw Error('limit');
+        const isArr = Array.isArray(v);
+        const proto = Object.getPrototypeOf(v);
+        if (isArr ? proto !== Array.prototype : proto !== Object.prototype && proto !== null) throw Error('invalid');
+        if (isArr && v.length > SYNTHESIS_LIMITS.keys) throw Error('limit');
+        const own = Reflect.ownKeys(v);
+        const n = own.length;
+        if (n > SYNTHESIS_LIMITS.keys + 1) throw Error('limit');
+        for (let i = 0; i < n; i += 1) {
+            if (typeof own[i] !== 'string') throw Error('symbol');
+        }
+        const visitsBefore = expandedVisits;
+        activePath.add(v);
+        let maxChildHeight = -1;
+        let out;
+        if (isArr) {
+            const len = v.length;
+            if (n !== len + 1 || own[len] !== 'length') throw Error('sparse');
+            out = new Array(len);
+            for (let i = 0; i < len; i += 1) {
+                const d = Object.getOwnPropertyDescriptor(v, own[i]);
+                if (!d || !d.enumerable || !Object.hasOwn(d, 'value')) throw Error('property');
+                out[i] = copy(d.value, level + 1);
+                if (lastHeight > maxChildHeight) maxChildHeight = lastHeight;
+            }
+        } else {
+            out = {};
+            for (let i = 0; i < n; i += 1) {
+                const key = own[i];
+                if (key === 'multiPlateObservation' || FORBIDDEN_PROTOTYPE_KEYS.has(key)) throw Error('property');
+                const d = Object.getOwnPropertyDescriptor(v, key);
+                if (!d || !d.enumerable || !Object.hasOwn(d, 'value')) throw Error('property');
+                out[key] = copy(d.value, level + 1);
+                if (lastHeight > maxChildHeight) maxChildHeight = lastHeight;
+            }
+        }
+        activePath.delete(v);
+        const height = maxChildHeight + 1;
+        completed.set(v, { out, visits: (expandedVisits - visitsBefore) + 1, height });
+        lastHeight = height;
+        return out;
+    };
+
+    try {
+        return { ok: true, value: copy(value, 0) };
+    } catch {
+        return { ok: false, value: undefined };
+    }
 }
 
 function multiPlateLocksValid(diagnostic) {
@@ -2829,7 +2633,7 @@ function hasValidReleasedSynthesisShape(syn) {
     return true;
 }
 
-function assembleBridgeFromResolvedComponents(birthInput, extractedOpts, releasedSynthesis) {
+function assembleBridgeFromResolvedComponents(birthInput, extractedOpts, releasedSynthesis, { trustedInternalSynthesis = false } = {}) {
     const parsed = validateChartInput(birthInput);
     if (!parsed.ok) {
         return refusedBridgeReport('INVALID_CHART_INPUT', ['INVALID_CHART_INPUT']);
@@ -2857,22 +2661,36 @@ function assembleBridgeFromResolvedComponents(birthInput, extractedOpts, release
         return refusedBridgeReport('NOT_EVALUABLE_CALENDAR', ['NOT_EVALUABLE_CALENDAR']);
     }
 
-    // Caller-supplied prebuilt synthesis is untrusted; snapshot before reading fields.
-    const safeSynthesis = snapshotData(releasedSynthesis, {
-        nodes: 16000000, depth: 48, keys: 8192, string: 65536, allowUndefined: true,
-    });
-    if (!safeSynthesis.ok || !isPlainRecord(safeSynthesis.value)) {
-        return refusedBridgeReport('RELEASED_SYNTHESIS_ISOLATION_FAILED', ['RELEASED_SYNTHESIS_ISOLATION_FAILED']);
-    }
-    releasedSynthesis = safeSynthesis.value;
-    if (releasedSynthesis.ok !== true) {
-        const code = typeof releasedSynthesis.code === 'string' && releasedSynthesis.code.length > 0
-            ? releasedSynthesis.code
-            : 'SYNTHESIS_FAILED';
-        return refusedBridgeReport(code, [code]);
-    }
-    if (containsMultiPlateObservation(releasedSynthesis) || !hasValidReleasedSynthesisShape(releasedSynthesis)) {
-        return refusedBridgeReport('RELEASED_SYNTHESIS_ISOLATION_FAILED', ['RELEASED_SYNTHESIS_ISOLATION_FAILED']);
+    if (trustedInternalSynthesis) {
+        if (!isPlainRecord(releasedSynthesis)) {
+            return refusedBridgeReport('RELEASED_SYNTHESIS_ISOLATION_FAILED', ['RELEASED_SYNTHESIS_ISOLATION_FAILED']);
+        }
+        if (releasedSynthesis.ok !== true) {
+            const code = typeof releasedSynthesis.code === 'string' && releasedSynthesis.code.length > 0
+                ? releasedSynthesis.code
+                : 'SYNTHESIS_FAILED';
+            return refusedBridgeReport(code, [code]);
+        }
+        if (containsMultiPlateObservation(releasedSynthesis) || !hasValidReleasedSynthesisShape(releasedSynthesis)) {
+            return refusedBridgeReport('RELEASED_SYNTHESIS_ISOLATION_FAILED', ['RELEASED_SYNTHESIS_ISOLATION_FAILED']);
+        }
+    } else {
+        // Caller-supplied prebuilt synthesis is untrusted: single-pass DAG-preserving descriptor-safe snapshot
+        // that simultaneously enforces plain-data safety, cycle/Proxy/getter refusal, and zero multiPlateObservation.
+        const safeSynthesis = snapshotUntrustedSynthesis(releasedSynthesis);
+        if (!safeSynthesis.ok || !isPlainRecord(safeSynthesis.value)) {
+            return refusedBridgeReport('RELEASED_SYNTHESIS_ISOLATION_FAILED', ['RELEASED_SYNTHESIS_ISOLATION_FAILED']);
+        }
+        releasedSynthesis = safeSynthesis.value;
+        if (releasedSynthesis.ok !== true) {
+            const code = typeof releasedSynthesis.code === 'string' && releasedSynthesis.code.length > 0
+                ? releasedSynthesis.code
+                : 'SYNTHESIS_FAILED';
+            return refusedBridgeReport(code, [code]);
+        }
+        if (!hasValidReleasedSynthesisShape(releasedSynthesis)) {
+            return refusedBridgeReport('RELEASED_SYNTHESIS_ISOLATION_FAILED', ['RELEASED_SYNTHESIS_ISOLATION_FAILED']);
+        }
     }
 
     const castResult = normalizedChartCastOf({ ...normalizedBirth, name: '' });
@@ -3054,8 +2872,14 @@ export function buildM6EvidenceBridgeSync(birthInput, options = {}) {
         extracted.hubOptions = { ...extracted.hubOptions, authorityContext: { spoof: true } };
     }
 
-    const releasedSynthesis = extracted.releasedSynthesis
-        ?? executeReleasedSynthesisSync(birthInput, {
+    const callerSuppliedSynthesis = extracted.releasedSynthesis !== null && extracted.releasedSynthesis !== undefined;
+    const trustedInternalSynthesis = !callerSuppliedSynthesis
+        && !extracted.v3Runtime
+        && !extracted.formationEvaluator
+        && !extracted.supportingRuntime;
+    const releasedSynthesis = callerSuppliedSynthesis
+        ? extracted.releasedSynthesis
+        : executeReleasedSynthesisSync(birthInput, {
             v3Runtime: extracted.v3Runtime ?? defaultV3Release,
             supportingRuntime: extracted.v3Runtime
                 ? (extracted.supportingRuntime ?? null)
@@ -3063,7 +2887,9 @@ export function buildM6EvidenceBridgeSync(birthInput, options = {}) {
             formationEvaluator: extracted.formationEvaluator ?? getSyncFormationEvaluator(),
         });
 
-    return assembleBridgeFromResolvedComponents(birthInput, extracted, releasedSynthesis);
+    return assembleBridgeFromResolvedComponents(birthInput, extracted, releasedSynthesis, {
+        trustedInternalSynthesis,
+    });
 }
 
 /**
@@ -3092,10 +2918,18 @@ export async function buildM6EvidenceBridge(birthInput, options = {}) {
     if (extracted.supportingRuntime !== undefined) synthesisOpts.supportingRuntime = extracted.supportingRuntime;
     if (extracted.formationEvaluator) synthesisOpts.formationEvaluator = extracted.formationEvaluator;
 
-    const releasedSynthesis = extracted.releasedSynthesis
-        ?? await buildReleasedSynthesis(birthInput, synthesisOpts);
+    const callerSuppliedSynthesis = extracted.releasedSynthesis !== null && extracted.releasedSynthesis !== undefined;
+    const trustedInternalSynthesis = !callerSuppliedSynthesis
+        && !extracted.v3Runtime
+        && !extracted.formationEvaluator
+        && !extracted.supportingRuntime;
+    const releasedSynthesis = callerSuppliedSynthesis
+        ? extracted.releasedSynthesis
+        : await buildReleasedSynthesis(birthInput, synthesisOpts);
 
-    return assembleBridgeFromResolvedComponents(birthInput, extracted, releasedSynthesis);
+    return assembleBridgeFromResolvedComponents(birthInput, extracted, releasedSynthesis, {
+        trustedInternalSynthesis,
+    });
 }
 
 /**

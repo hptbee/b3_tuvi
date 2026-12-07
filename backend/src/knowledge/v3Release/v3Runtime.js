@@ -2,8 +2,7 @@
 import {readV3Inputs,readV3Text,V3_PATHS,deriveV3Release} from '../../../scripts/buildV3Release.mjs';
 import {REPO_ROOT} from '../../../scripts/buildStarRelease.mjs';
 import {parseStrictJson} from '../stars/starReleaseGates.js';
-import {canonicalJson} from '../stars/starContent.js';
-import {V3_RECORD_IDS,P3_FORMATION_UNIT_IDS,P3_FORMATION_PEER_STARS,unitIdOf,equal,requiredPairPeerOf,tokenOf} from './v3Content.js';
+import {V3_RECORD_IDS,P3_FORMATION_UNIT_IDS,P3_FORMATION_PEER_STARS,unitIdOf,requiredPairPeerOf,tokenOf} from './v3Content.js';
 import {createPublishedP2Executor} from './v3Execution.js';
 import {loadDomainContractAuthority} from '../semantics/domainContracts/loadAuthority.js';
 import {inspectAuthority,activeDecisions,COMBINED_AUTHORITY_MODE} from '../semantics/domainContracts/authority.js';
@@ -34,9 +33,9 @@ export const V3_DOMAIN_AUTHORITY_V2_BASE='e66d483bd6d244bee657a0181f06be2f9faf6b
 const OWNER_MODES=new Set(['OWNER_ADOPTION',COMBINED_AUTHORITY_MODE]);
 const DERIVED_DECISION_KEYS=new Set(['MDC-LEVELC/1#OD-SUP-DERIVED-01','MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01']);
 const isDerivedRecord=r=>Boolean(r.servedUnder?.decisions?.some(d=>DERIVED_DECISION_KEYS.has(d)));
-const isFormationRecord=r=>{try{return P3_FORMATION_UNIT_IDS.includes(unitIdOf(r.candidateId));}catch{return false;}};
+const P3_FORMATION_UNIT_SET=new Set(P3_FORMATION_UNIT_IDS);
+const isFormationRecord=r=>{try{return P3_FORMATION_UNIT_SET.has(unitIdOf(r.candidateId));}catch{return false;}};
 const formationPeerStarsOf=r=>{try{return P3_FORMATION_PEER_STARS[unitIdOf(r.candidateId)]??[r.publicContent.starId];}catch{return [r.publicContent.starId];}};
-const matchesSelection=(r,selection)=>r.publicContent.palace===selection.palaceId&&(isFormationRecord(r)?formationPeerStarsOf(r).includes(selection.starId):r.publicContent.starId===selection.starId);
 const validFormationAttachment=(actual,palaceId)=>{
  const a=actual?.formationAttachment,p=a?.peerPolicy;
  return Boolean(a&&a.matchedAnchor===palaceId&&p&&p.precedence==='NONE'&&p.netting===false&&p.suppression===false&&p.polarityRead===false);
@@ -80,7 +79,17 @@ function servedUnderDecision(actual,unitId,declared,capability){
   &&Array.isArray(meta.flags)&&!meta.flags.length&&Array.isArray(meta.reasons)&&!meta.reasons.length
   &&sortedEqual(meta.decisions,declared.decisions)&&Array.isArray(actual.conventions)&&!actual.conventions.length);
 }
-const freeze=v=>{if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Object.freeze(v);}return v;};
+const freeze=v=>{if(v&&typeof v==='object'&&!Object.isFrozen(v)){Object.values(v).forEach(freeze);Object.freeze(v);}return v;};
+const jsonEqual=(a,b)=>{
+ if(a===b)return true;
+ if(a===null||b===null||typeof a!=='object'||typeof b!=='object')return false;
+ const arrA=Array.isArray(a);if(arrA!==Array.isArray(b))return false;
+ if(arrA){if(a.length!==b.length)return false;for(let i=0;i<a.length;i+=1)if(!jsonEqual(a[i],b[i]))return false;return true;}
+ const ka=Object.keys(a),kb=Object.keys(b);if(ka.length!==kb.length)return false;
+ for(let i=0;i<ka.length;i+=1){const k=ka[i];if(!Object.hasOwn(b,k)||!jsonEqual(a[k],b[k]))return false;}
+ return true;
+};
+const PREFROZEN_RECORDS=Symbol('b3.v3.prefrozenRecords');
 const identityOf=(r,unitId)=>({unitId,candidateId:r.candidateId,contentDigest:r.contentDigest,servedUnder:r.servedUnder?[...r.servedUnder.decisions].sort():null});
 const response=(availability,selection,interpretations=[],undetermined=false)=>freeze({schema:PUBLIC_V3_SCHEMA,availability,selection:{starId:selection.starId,palaceId:selection.palaceId},interpretations,undetermined});
 /** Fixtures supply only server-owned input texts, never a frontend allowlist or approval boolean. */
@@ -89,14 +98,17 @@ export function createV3ReleaseRuntime(inputs,artifactText,{root=REPO_ROOT,now=D
  try{
   // Shared canonical evaluator derives permission from current exact content, registries, decisions and reports.
   const {artifact,evaluation}=deriveV3Release(inputs,{now});
-  if(typeof artifactText!=='string'||!equal(parseStrictJson(artifactText),artifact))throw Error();
+  if(typeof artifactText!=='string'||!jsonEqual(parseStrictJson(artifactText),artifact))throw Error();
   const packet=JSON.parse(inputs.packet);
-  for(const id of V3_RECORD_IDS){const result=evaluation.records.find(r=>r.starId===id),item=artifact.candidates.find(r=>r.candidateId===id);
+  const evalById=new Map(evaluation.records.map(r=>[r.starId,r]));
+  const candById=new Map(artifact.candidates.map(r=>[r.candidateId,r]));
+  const packetById=new Map((packet.records??[]).map(r=>[r.starId,r]));
+  for(const id of V3_RECORD_IDS){const result=evalById.get(id),item=candById.get(id);
    if(!(result?.eligible&&item?.publication==='released'))continue;
    // The reviewed declaration is read from the record whose exact digest was approved, never from the artifact or a request.
-   const record=packet.records.find(r=>r.starId===id&&r.contentDigest===item.contentDigest);if(!record)continue;
+   const record=packetById.get(id);if(!record||record.contentDigest!==item.contentDigest)continue;
    const servedUnder=record.editorialDefinition.servedUnder;
-   authorized.set(id,freeze({...JSON.parse(canonicalJson(item)),...(servedUnder?{servedUnder:structuredClone(servedUnder)}:{})}));}
+   authorized.set(id,freeze({...structuredClone(item),...(servedUnder?{servedUnder:structuredClone(servedUnder)}:{})}));}
  }catch{authorized.clear();/* malformed/missing/stale evidence always means no permission */}
  // The capability is needed only when some authorized record declares a decision. Without it, declared records are not
  // authorized at all, so every selection behaves exactly as it would without them (never a spurious not_evaluable).
@@ -107,7 +119,7 @@ export function createV3ReleaseRuntime(inputs,artifactText,{root=REPO_ROOT,now=D
  // adopted after the pinned accepted base) is dropped, so it never turns a selection into a spurious not_evaluable either.
  const active=capability?activeDecisions(capability):new Set();
  for(const [id,r] of authorized)if(r.servedUnder&&!(capability&&r.servedUnder.decisions.every(d=>active.has(d))))authorized.delete(id);
- return createV3Interpreter(authorized.values(),{root,executorFactory,capability});
+ return createV3Interpreter(authorized.values(),{root,executorFactory,capability,[PREFROZEN_RECORDS]:true});
 }
 /**
  * Serves already-authorized records only. Exported so tests can exercise the selection
@@ -120,13 +132,30 @@ export function createV3ReleaseRuntime(inputs,artifactText,{root=REPO_ROOT,now=D
  * convention, NOT_EVALUABLE or a failed execution). With no APPLIES item, any undetermined
  * record makes the selection `not_evaluable`; otherwise it is `no_applicable`.
  */
-export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=createPublishedP2Executor,capability=null}={}){
- const all=[...records].map(r=>freeze(structuredClone(r)));
+export function createV3Interpreter(records,options={}){
+ const {root=REPO_ROOT,executorFactory=createPublishedP2Executor,capability=null}=options;
+ const all=options[PREFROZEN_RECORDS]===true?[...records]:[...records].map(r=>freeze(structuredClone(r)));
  // Atomic pair: a record whose same-chart pair is read from two entries is served only while its peer is authorized too.
  const ids=new Set(all.map(r=>r.candidateId));
  // A noncanonical id is not a pair member here; the per-selection checks below keep failing it closed as before.
  const peerOf=r=>{try{return requiredPairPeerOf(unitIdOf(r.candidateId));}catch{return null;}};
- const authorized=Object.freeze(all.filter(r=>{const peer=peerOf(r);return peer===null||ids.has(tokenOf(peer));}));let executor=null,executorReady=false,warmed=false;
+ const authorized=Object.freeze(all.filter(r=>{const peer=peerOf(r);return peer===null||ids.has(tokenOf(peer));}));
+ const bySelection=new Map();
+ const selectionPairs=[];
+ for(const r of authorized){
+  const stars=isFormationRecord(r)?formationPeerStarsOf(r):[r.publicContent.starId];
+  const seenStars=stars.length>1?new Set(stars):stars;
+  for(const starId of seenStars){
+   const key=`${starId}|${r.publicContent.palace}`;
+   let bucket=bySelection.get(key);
+   if(!bucket){bucket=[];bySelection.set(key,bucket);selectionPairs.push({starId,palaceId:r.publicContent.palace});}
+   bucket.push(r);
+  }
+ }
+ for(const [key,bucket] of bySelection)bySelection.set(key,Object.freeze(bucket));
+ const cachedAuthorizedSelections=freeze(selectionPairs);
+ const cachedActiveDecisionIds=capability?freeze([...activeDecisions(capability)].sort()):null;
+ let executor=null,executorReady=false,warmed=false;
  // Built once per process. A failed build is cached as an executor that determines nothing (fail closed, logged
  // once) instead of re-loading every pinned wave source on each request.
  const ensureExecutor=()=>{if(!executor){try{const built=executorFactory(root,{capability});if(typeof built!=='function')throw Error('V3_EXECUTOR_INVALID');executor=built;executorReady=true;}catch(e){console.error(`V3 executor unavailable: ${e?.message??e}`);executor=()=>null;executorReady=false;}}return executor;};
@@ -136,8 +165,8 @@ export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=crea
   if(!authorized.length)return response('none_released',selection);
   try{
    if(certainty!=='COMPUTED')return response('not_evaluable',selection);
-   const rawMatches=authorized.filter(r=>matchesSelection(r,selection));
-   if(!rawMatches.length)return response('no_applicable',selection);
+   const rawMatches=bySelection.get(`${selection.starId}|${selection.palaceId}`);
+   if(!rawMatches?.length)return response('no_applicable',selection);
    const hasExplicitStar=rawMatches.some(r=>!isDerivedRecord(r)&&!isFormationRecord(r));
    const matches=hasExplicitStar?rawMatches.filter(r=>!isDerivedRecord(r)):rawMatches;
    const chart=cast?.chart;if(!chart?.ok)return response('not_evaluable',selection);
@@ -182,9 +211,15 @@ export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=crea
   try{
    const conversion=convertB3(input);
    if(!conversion.ok||conversion.calendar.certainty!=='COMPUTED')return response('not_evaluable',selection);
-   if(!authorized.some(r=>matchesSelection(r,selection)))return response('no_applicable',selection);
+   if(!bySelection.has(`${selection.starId}|${selection.palaceId}`))return response('no_applicable',selection);
    return evaluateCast(normalizedChartCastOf({...input,name:''}),conversion.calendar.certainty,selection,trace);
   }catch{if(trace)trace.status='EVALUATION_FAILED';return response('not_evaluable',selection);}
+ }
+ function formatIdentified(out,trace){
+  const served=out.availability==='released'&&trace.served.length===out.interpretations.length?trace.served:[];
+  const undetermined=out.availability==='released'||out.availability==='not_evaluable'?trace.undetermined:[];
+  const traceStatus=trace.status==='COMPLETE'&&served.length!==trace.served.length?'SERVED_TRACE_DISCARDED':trace.status;
+  return freeze({response:out,served:served.map(x=>({...x})),undetermined:undetermined.map(x=>({...x})),traceStatus});
  }
  return Object.freeze({
   releasedCount:()=>authorized.length,
@@ -204,6 +239,11 @@ export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=crea
   },
   /** Server-internal only: reuses a pre-cast validated chart + COMPUTED certainty (and optional preparedChart handle) across selections in one batch request. */
   interpretCast:(cast,certainty,selection,preparedChart=null)=>evaluateCast(cast,certainty,selection,null,preparedChart),
+  /** Server-internal only: reuses a pre-cast validated chart + preparedChart handle for identified synthesis sweeps (zero repeated chart casting). */
+  interpretCastIdentified:(cast,certainty,selection,preparedChart=null)=>{
+   const trace={served:[],undetermined:[],status:'COMPLETE'};
+   return formatIdentified(evaluateCast(cast,certainty,selection,trace,preparedChart),trace);
+  },
   /**
    * Server-internal (not routed): the same frozen public response plus the identity of every served and undetermined record.
    * Identities are copied from the authorized set only, so a WITHHELD record can never appear. A response that is not `released`
@@ -211,19 +251,16 @@ export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=crea
    * turned a released selection into not_evaluable) or EVALUATION_FAILED (late exception; undetermined may be partial).
    */
   interpretIdentified(input,selection){
-   const trace={served:[],undetermined:[],status:'COMPLETE'};const out=evaluate(input,selection,trace);
-   const served=out.availability==='released'&&trace.served.length===out.interpretations.length?trace.served:[];
-   const undetermined=out.availability==='released'||out.availability==='not_evaluable'?trace.undetermined:[];
-   const traceStatus=trace.status==='COMPLETE'&&served.length!==trace.served.length?'SERVED_TRACE_DISCARDED':trace.status;
-   return freeze({response:out,served:served.map(x=>({...x})),undetermined:undetermined.map(x=>({...x})),traceStatus});
+   const trace={served:[],undetermined:[],status:'COMPLETE'};
+   return formatIdentified(evaluate(input,selection,trace),trace);
   },
   /** Star × function-palace pairs that have at least one authorized record (no content). */
-  authorizedSelections:()=>freeze([...new Map(authorized.flatMap(r=>(isFormationRecord(r)?formationPeerStarsOf(r):[r.publicContent.starId]).map(starId=>[`${starId}|${r.publicContent.palace}`,{starId,palaceId:r.publicContent.palace}]))).values()]),
+  authorizedSelections:()=>cachedAuthorizedSelections,
   /**
    * Decision keys active under the capability this interpreter was built with, or null when no capability was loaded (the
    * runtime loads one only when an authorized record declares servedUnder). null means UNKNOWN, never "not adopted".
    */
-  activeDecisionIds:()=>capability?freeze([...activeDecisions(capability)].sort()):null
+  activeDecisionIds:()=>cachedActiveDecisionIds
  });
 }
 export const defaultV3Release=createV3ReleaseRuntime(readV3Inputs(),readV3Text(REPO_ROOT,V3_PATHS.artifact));

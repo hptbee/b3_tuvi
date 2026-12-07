@@ -66,7 +66,7 @@ function pinnedText(root,file){
   fd=openSync(current,constants.O_RDONLY|(constants.O_NOFOLLOW??0));const stat=fstatSync(fd);
   if(!stat.isFile()||stat.nlink!==1)fail('SUPPORTING_CONTEXT_NONREGULAR_SOURCE');
   if(stat.size>MAX_SOURCE_BYTES)fail('SUPPORTING_CONTEXT_SOURCE_LIMIT');
-  const buffer=Buffer.alloc(MAX_SOURCE_BYTES+1);let count=0;
+  const buffer=Buffer.alloc(Math.min(stat.size+1,MAX_SOURCE_BYTES+1));let count=0;
   for(;;){const n=readSync(fd,buffer,count,buffer.length-count,null);count+=n;if(!n||count===buffer.length)break;}
   if(count>MAX_SOURCE_BYTES)fail('SUPPORTING_CONTEXT_SOURCE_LIMIT');
   return buffer.subarray(0,count).toString('utf8').replaceAll('\r\n','\n');
@@ -86,7 +86,7 @@ function loadPinnedSources(root,descriptor){
   if(!Object.hasOwn(data,source.path))fail('SUPPORTING_CONTEXT_UNPINNED_INPUT');
   return {packet,context:{source,sourceText:data[source.path],p1Conventions,p2Conventions}};
  })});
- return {sources,relations:json(descriptor.relationsRef)};
+ return {sources,relations:freeze(json(descriptor.relationsRef))};
 }
 const loadSources=(root,descriptor)=>loadPinnedSources(root,descriptor).sources;
 

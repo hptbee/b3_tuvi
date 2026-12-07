@@ -1,12 +1,12 @@
 // Internal capability boundary: staging data alone is never an execution handle.
 import { readFileSync } from 'node:fs';
-import { compileP2Placement, validateP2EncodedUnit, snapshotP2Data, validateP2SourceRecord, wave1Blocked, wave1RelationDigest, wave2RelationDigest, wave2IsolatedRelationDigest, quanLocRelationDigest } from './p2Encoding.js';
+import { validateAndCompileP2Placement, snapshotP2Data, verifiedFrozenP2Meta, cachedFrozenReviewedDigest, validateP2SourceRecord, wave1Blocked, wave1RelationDigest, wave2RelationDigest, wave2IsolatedRelationDigest, quanLocRelationDigest } from './p2Encoding.js';
 import { reviewedDigest } from './reviewedPacket.js';
 import { p2AlternativePlan } from './p2ExecutionPlan.js';
 const pins = JSON.parse(readFileSync(new URL('./reviewed-registry-pins.v1.json', import.meta.url), 'utf8'));
 const prepared = new WeakMap();
 const archives = new WeakMap();
-const freeze = x => { if (x && typeof x === 'object') { Object.values(x).forEach(freeze); Object.freeze(x); } return x; };
+const freeze = x => { if (x && typeof x === 'object' && !Object.isFrozen(x)) { Object.values(x).forEach(freeze); Object.freeze(x); } return x; };
 export function preparedP2Data(handle) { return prepared.get(handle); }
 export function preparedP2Archive(handle){return archives.get(handle)??null;}
 const archive=raw=>Object.fromEntries(Object.entries(raw).filter(([key])=>!['expected','witnesses','coverage'].includes(key)));
@@ -20,14 +20,21 @@ export function prepareP2Archive(context){
 }
 export function prepareV3P2Unit(input, context, relationRegistry) {
     const invalid = errors => freeze({ valid: false, errors, handle: null });
-    const validation = validateP2EncodedUnit(input, context);
-    if (!validation.valid) return invalid(validation.errors);
-    const compiled = compileP2Placement(context); // Independent recomputation retains guarded dependencies, not caller metadata.
-    let relationsSnapshot, contextSnapshot;
-    try { relationsSnapshot = snapshotP2Data(relationRegistry); contextSnapshot = snapshotP2Data(context); }
-    catch (e) { return invalid([{ path: '/relations', code: e.message }]); }
+    const checked = validateAndCompileP2Placement(input, context);
+    if (!checked.valid) return invalid(checked.errors);
+    const compiled = checked.compiled, contextSnapshot = checked.contextSnapshot;
+    let relationsSnapshot, relationDigest;
+    try {
+        if (verifiedFrozenP2Meta(relationRegistry)) {
+            relationsSnapshot = relationRegistry;
+            relationDigest = cachedFrozenReviewedDigest(relationRegistry);
+        } else {
+            relationsSnapshot = snapshotP2Data(relationRegistry);
+            relationDigest = reviewedDigest(relationsSnapshot);
+        }
+    } catch (e) { return invalid([{ path: '/relations', code: e.message }]); }
     // Quan Lộc (wave 3) accepts the frozen P1 registry or the P1 registry plus its reviewed additive successor; both digests are pinned.
-    const relationDigest = reviewedDigest(relationsSnapshot), allowedRelationDigests = compiled.wave===2?[contextSnapshot.isolatedThatSat19===true?wave2IsolatedRelationDigest():wave2RelationDigest()]:compiled.wave===3?[pins.relations,quanLocRelationDigest()]:[compiled.wave1?wave1RelationDigest():pins.relations];
+    const allowedRelationDigests = compiled.wave===2?[contextSnapshot.isolatedThatSat19===true?wave2IsolatedRelationDigest():wave2RelationDigest()]:compiled.wave===3?[pins.relations,quanLocRelationDigest()]:[compiled.wave1?wave1RelationDigest():pins.relations];
     if (!allowedRelationDigests.includes(relationDigest)) return invalid([{ path: '/relations', code: 'RELATION_REGISTRY_MISMATCH' }]);
     let plan;
     try { plan = p2AlternativePlan(compiled.unit, compiled.sourceArchive, contextSnapshot); }

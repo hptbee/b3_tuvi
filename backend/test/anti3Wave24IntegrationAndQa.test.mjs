@@ -169,9 +169,9 @@ describe('Anti 3 Wave 24 Cohort 4 — Single-Writer Integration & Cumulative Adv
         assert.equal(cohort.summary.allHoldsPreserved, true);
         assert.equal(cohort.summary.zeroDatedEventProblems, true);
 
-        // Exact PR 4 (Explicit S004 + cu_mon:tu_tuc:2 + that_sat:19 WITHHELD) refreshed M6/M7 digest lineage verified byte-for-byte against m6m7-consistency-report.v1.json
-        assert.equal(committed.reportDigest, '9806428e4e458071cac75a93baafffa29b3b2196f4da8be2382a8f2b345ed771');
-        assert.equal(committed.cohortAuditDigest, '78da20a16e75c9f369df21928dc699dfda65a36ddecd09ad3fb996f4f254c7cc');
+        // Refreshed M6/M7 digest lineage (Phase J1-J3 on cc9efa96 FD-P3-28 release)
+        assert.equal(committed.reportDigest, 'b5980428a201580e5e6e8da9d47d8d17a30488e79a06bbf5f71503173b1eb375');
+        assert.equal(committed.cohortAuditDigest, '22a5d0ed6e0e427a0bf83cb2d9b69a40d8833284150e24f535d01e48bdfa66aa');
         assert.equal(recomputed.reportDigest, committed.reportDigest);
         assert.equal(cohort.cohortAuditDigest, committed.cohortAuditDigest);
         assert.deepEqual(recomputed, committed);
@@ -297,5 +297,79 @@ describe('Anti 3 Wave 24 Cohort 4 — Single-Writer Integration & Cumulative Adv
             const hygiene = checkFileLfAndPathHygiene(fileAbs);
             assert.equal(hygiene.passed, true, `LF / path-leak hygiene failed on ${path.basename(fileAbs)}: ${JSON.stringify(hygiene)}`);
         }
+    });
+
+    it('S1–S2 security regression: rejects back-referenced DAG depth > 48 without RangeError and forces caller-injected evaluators through untrusted snapshot', () => {
+        // S1: shared subtree of height 40 visited first at depth 1 (total 41 <= 48), then back-referenced at depth 15 (total 56 > 48).
+        let sharedTail = { leaf: 'ok' };
+        for (let i = 0; i < 39; i += 1) {
+            sharedTail = { next: sharedTail };
+        }
+        let deepBranch = sharedTail;
+        for (let i = 0; i < 15; i += 1) {
+            deepBranch = { wrap: deepBranch };
+        }
+        const backRefDag = {
+            ok: true,
+            schema: 'b3.private-released-synthesis/1',
+            a_shallowRefFirst: sharedTail,
+            b_deepBackRefExceeds48: deepBranch,
+        };
+        const bridgeRes = integrationHub.buildM6EvidenceBridgeSync(SAMPLE_BIRTH, {
+            releasedSynthesis: backRefDag,
+        });
+        assert.equal(bridgeRes.ok, false);
+        assert.equal(bridgeRes.reasonCode, 'RELEASED_SYNTHESIS_ISOLATION_FAILED');
+        assert.equal(bridgeRes.publication, 'WITHHELD');
+        assert.equal(bridgeRes.interpretationAllowed, false);
+
+        // Verify verifyM6EnvelopeIsolation (containsMultiPlateObservation) also rejects the back-referenced depth > 48 DAG cleanly.
+        const isoRes = integrationHub.verifyM6EnvelopeIsolation({
+            publication: 'WITHHELD',
+            editorialRelease: 'WITHHELD',
+            interpretationAllowed: false,
+            concatenationWithReleasedProse: 'FORBIDDEN',
+            promotedToApprovedClaim: false,
+            releasedEditorialEnvelope: {
+                envelopeId: 'RELEASED_EDITORIAL_ENVELOPE',
+                publication: 'WITHHELD',
+                editorialRelease: 'WITHHELD',
+                interpretationAllowed: false,
+                concatenationWithExperimentalStructure: 'FORBIDDEN',
+                experimentalInjectionCount: 0,
+                releasedSynthesis: backRefDag,
+            },
+        });
+        assert.equal(isoRes.isolated, false);
+        assert.ok(isoRes.violations.includes('MULTI_PLATE_OBSERVATION_LEAKED_INTO_RELEASED_SYNTHESIS'));
+
+        // S2: caller-injected formationEvaluator returning a hostile getter/multiPlateObservation cannot bypass snapshotUntrustedSynthesis.
+        const poisonedAnchor = {};
+        Object.defineProperty(poisonedAnchor, 'multiPlateObservation', {
+            enumerable: true,
+            get() {
+                return { spoof: true };
+            },
+        });
+        const injectedRes = integrationHub.buildM6EvidenceBridgeSync(SAMPLE_BIRTH, {
+            formationEvaluator: () => ({
+                status: 'EVALUATED',
+                reasonCodes: [],
+                results: [{
+                    definitionId: 'FD-TEST',
+                    formationId: 'test',
+                    name: 'test',
+                    usage: 'test',
+                    status: 'MATCH',
+                    anchors: [poisonedAnchor],
+                    matchedAnchors: [],
+                    reasonCodes: [],
+                }],
+            }),
+        });
+        assert.equal(injectedRes.ok, false);
+        assert.equal(injectedRes.reasonCode, 'RELEASED_SYNTHESIS_ISOLATION_FAILED');
+        assert.equal(injectedRes.publication, 'WITHHELD');
+        assert.equal(injectedRes.interpretationAllowed, false);
     });
 });

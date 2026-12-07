@@ -272,6 +272,42 @@ function canonicalSort(value) {
     );
 }
 
+function dagDeepStrictEqual(rootA, rootB) {
+    const verified = new WeakMap();
+    const eq = (a, b) => {
+        if (Object.is(a, b)) return true;
+        if (a === null || b === null || typeof a !== 'object' || typeof b !== 'object') return false;
+        let seenB = verified.get(a);
+        if (seenB && seenB.has(b)) return true;
+        if (Object.getPrototypeOf(a) !== Object.getPrototypeOf(b)) return false;
+        if (Object.getOwnPropertySymbols(a).length !== 0 || Object.getOwnPropertySymbols(b).length !== 0) {
+            return isDeepStrictEqual(a, b);
+        }
+        const arrA = Array.isArray(a);
+        if (arrA !== Array.isArray(b)) return false;
+        if (arrA) {
+            if (a.length !== b.length) return false;
+            if (!seenB) { seenB = new WeakSet(); verified.set(a, seenB); }
+            seenB.add(b);
+            for (let i = 0; i < a.length; i += 1) {
+                if (!eq(a[i], b[i])) return false;
+            }
+            return true;
+        }
+        const keysA = Object.keys(a);
+        const keysB = Object.keys(b);
+        if (keysA.length !== keysB.length) return false;
+        if (!seenB) { seenB = new WeakSet(); verified.set(a, seenB); }
+        seenB.add(b);
+        for (let i = 0; i < keysA.length; i += 1) {
+            const k = keysA[i];
+            if (!Object.hasOwn(b, k) || !eq(a[k], b[k])) return false;
+        }
+        return true;
+    };
+    return eq(rootA, rootB);
+}
+
 function sha256Canonical(value) {
     const hash = createHash('sha256');
     let buf = '';
@@ -693,12 +729,12 @@ function auditStructuralLinkage(chart, birth, syn, bridge, v3Runtime) {
         && isDeepStrictEqual(indexUnitIds, servedUnitIds);
     if (!evidenceAccountingMatch) violations.push('EVIDENCE_INDEX_ACCOUNTING_MISMATCH');
 
-    // Verify sync/bridge releasedSynthesis bit-identical parity
+    // Verify sync/bridge releasedSynthesis bit-identical parity (DAG-memoized strict equality)
     const bridgeSyn = bridge?.releasedEditorialEnvelope?.releasedSynthesis ?? null;
     const bridgeSynthesisParityOk = Boolean(
         bridgeSyn
         && bridgeSyn.synthesisDigest === syn.synthesisDigest
-        && isDeepStrictEqual(bridgeSyn, syn)
+        && dagDeepStrictEqual(bridgeSyn, syn)
     );
     if (!bridgeSynthesisParityOk) violations.push('M6_BRIDGE_SYNTHESIS_PARITY_MISMATCH');
 

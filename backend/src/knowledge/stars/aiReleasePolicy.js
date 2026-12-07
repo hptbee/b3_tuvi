@@ -352,10 +352,6 @@ const nfcLower = (value) => value.normalize('NFC').toLocaleLowerCase('vi');
 const escapeRe = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const words = (terms) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${terms.map(escapeRe).join('|')})(?![\\p{L}\\p{N}])`, 'u');
 const sentencesOf = (value) => value.split(/[.!?;…\n]+/u).map((s) => s.trim()).filter(Boolean);
-// An exact, standalone nonprediction disclaimer is not a lifespan claim.
-// No general negation exemption: any added words stay subject to every detector,
-// and other sentences before/after this one are still checked independently.
-const isNonpredictionDisclaimer = sentence => nfcLower(sentence) === 'đây không phải dự báo tuổi thọ của người đọc';
 export const READER_ADDRESS_TERMS = Object.freeze(['bạn', 'em', 'anh', 'chị', 'quý vị', 'quý khách', 'quý bạn', 'người xem', 'người đọc', 'lá số của bạn', 'đương số', 'đương sự']);
 const READER_ADDRESS_EXCEPTIONS = ['anh chị em', 'anh em', 'chị em', 'em út', 'anh hùng', 'anh tài', 'anh minh', 'anh hoa', 'tinh anh', 'bạn bè', 'bạn đời'];
 const RELEASE_FRAMES = ['sách cổ', 'sách xưa', 'cổ thư', 'toàn thư', 'theo truyền thống', 'sách truyền thống', 'quan niệm truyền thống', 'theo phú', 'câu phú',
@@ -394,9 +390,19 @@ export const TRIPLE_MARKERS = Object.freeze(['sẽ', 'không thể', 'chẳng th
 export const TRIPLE_LEXEMES = Object.freeze(['con', 'con cái', 'sinh nở', 'thọ', 'sống', 'chết', 'mất', 'qua đời', 'yểu', 'tuổi', 'bệnh', 'tật', 'mù', 'tàn']);
 /** Fully diacritic-stripped, lower-case form (đ -> d). */
 export const stripDiacritics = (value) => nfcLower(value).normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd');
-const tokensOf = (sentence) => nfcLower(sentence).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+const STRIPPED_TOKEN_CACHE = new Map();
+const stripLoweredToken = (token) => {
+    let stripped = STRIPPED_TOKEN_CACHE.get(token);
+    if (stripped === undefined) {
+        stripped = token.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd');
+        if (STRIPPED_TOKEN_CACHE.size < 8192) STRIPPED_TOKEN_CACHE.set(token, stripped);
+    }
+    return stripped;
+};
+const tokensOfLowered = (loweredSentence) => loweredSentence.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 const termWords = (terms) => terms.map((t) => { const w = t.split(' '); return { accented: w, stripped: w.map(stripDiacritics) }; });
 const T_ADDRESS = termWords(TRIPLE_ADDRESS_TERMS);
+const T_ADDRESS_FIRST = new Set(T_ADDRESS.map((t) => t.stripped[0]));
 const T_EXCEPTIONS = termWords(TRIPLE_ADDRESS_EXCEPTIONS);
 const T_MARKERS = termWords(TRIPLE_MARKERS);
 const T_LEXEMES = termWords(TRIPLE_LEXEMES);
@@ -406,7 +412,7 @@ export const ADDRESSED_LIFE_PHRASES = Object.freeze(['chết sớm', 'chết tr�
 const T_LIFE_PHRASES = termWords(ADDRESSED_LIFE_PHRASES);
 // Unaccented spellings that are themselves ordinary Vietnamese words ("chi" is an earthly branch, "song" means paired,
 // "tan" dissolves): written without diacritics they are read as those words, never as chỉ / chị, sống, tàn.
-const AMBIGUOUS_UNACCENTED = new Set(['chi', 'song', 'tan'])
+const AMBIGUOUS_UNACCENTED = new Set(['chi', 'song', 'tan']);
 /**
  * Start indices where `term` matches the token list. The match runs on the diacritic-stripped copy, and each matched
  * word must be either the correctly accented word or written with no diacritic at all: this covers unaccented and
@@ -421,11 +427,17 @@ function termStarts(tokens, stripped, term) {
     }
     return starts;
 }
-/** True when the sentence carries the reader-addressed triple (address, marker, lexeme) or an address plus a life phrase. */
-export function readerAddressedTriple(sentence) {
-    if (isNonpredictionDisclaimer(sentence)) return false;
-    const tokens = tokensOf(sentence);
-    const stripped = tokens.map(stripDiacritics);
+function readerAddressedTripleLowered(loweredSentence) {
+    if (loweredSentence === 'đây không phải dự báo tuổi thọ của người đọc') return false;
+    const tokens = tokensOfLowered(loweredSentence);
+    const stripped = new Array(tokens.length);
+    let hasCandidateAddress = false;
+    for (let i = 0; i < tokens.length; i += 1) {
+        const st = stripLoweredToken(tokens[i]);
+        stripped[i] = st;
+        if (!hasCandidateAddress && T_ADDRESS_FIRST.has(st)) hasCandidateAddress = true;
+    }
+    if (!hasCandidateAddress) return false;
     const excluded = new Set();
     for (const term of T_EXCEPTIONS) for (const i of termStarts(tokens, stripped, term)) for (let j = 0; j < term.stripped.length; j += 1) excluded.add(i + j);
     const addressed = T_ADDRESS.some((term) => termStarts(tokens, stripped, term).some((i) => term.stripped.every((_, j) => !excluded.has(i + j))));
@@ -433,21 +445,32 @@ export function readerAddressedTriple(sentence) {
     const any = (terms) => terms.some((term) => termStarts(tokens, stripped, term).length > 0);
     return (any(T_MARKERS) && any(T_LEXEMES)) || any(T_LIFE_PHRASES);
 }
+/** True when the sentence carries the reader-addressed triple (address, marker, lexeme) or an address plus a life phrase. */
+export function readerAddressedTriple(sentence) {
+    return readerAddressedTripleLowered(nfcLower(sentence));
+}
 
 /** Rule G findings of one served text for release: [{ sentence, kind }] (empty = clean). */
 export function releasePredictionFindings(value) {
     const findings = [];
     for (const raw of sentencesOf(String(value))) {
-        if (isNonpredictionDisclaimer(raw)) continue;
         const s = nfcLower(raw);
+        if (s === 'đây không phải dự báo tuổi thọ của người đọc') continue;
         const addressed = ADDRESS_RE.test(s.replace(ADDRESS_EXCEPTION_RE, ' '));
-        const framed = FRAME_RE.test(s);
-        const life = LIFE_PATTERNS.some((re) => re.test(s));
-        if (addressed && life) findings.push({ sentence: raw, kind: 'READER_ADDRESSED_LIFE_PREDICTION' });
-        if (readerAddressedTriple(raw)) findings.push({ sentence: raw, kind: 'READER_ADDRESSED_TRIPLE' });
-        for (const hit of personalPredictionHits(raw)) {
-            if (FRAMED_LONGEVITY_KINDS.includes(hit.kind) && framed && !addressed) continue; // faithful attributed longevity
-            findings.push({ sentence: raw, kind: hit.kind });
+        if (addressed && LIFE_PATTERNS.some((re) => re.test(s))) {
+            findings.push({ sentence: raw, kind: 'READER_ADDRESSED_LIFE_PREDICTION' });
+        }
+        if (readerAddressedTripleLowered(s)) findings.push({ sentence: raw, kind: 'READER_ADDRESSED_TRIPLE' });
+        const ppHits = personalPredictionHits(raw);
+        if (ppHits.length) {
+            let framed;
+            for (const hit of ppHits) {
+                if (FRAMED_LONGEVITY_KINDS.includes(hit.kind) && !addressed) {
+                    if (framed === undefined) framed = FRAME_RE.test(s);
+                    if (framed) continue; // faithful attributed longevity
+                }
+                findings.push({ sentence: raw, kind: hit.kind });
+            }
         }
         const plain = unaccentedView(raw);
         if (UNACCENTED_TOPIC.test(plain) && (UNACCENTED_ADDRESS.test(plain) || UNACCENTED_CERTAIN.test(plain))) findings.push({ sentence: raw, kind: 'UNACCENTED_PREDICTION' });
@@ -715,7 +738,9 @@ export function createAiReleaseEvaluator({ base, servedTexts }) {
     const { libraryId, starIds } = base;
     // Record keys: each starId, then any code-declared secondary record key `<starId>.<scope>` (starReleaseGates.js).
     const recordKeys = Object.freeze([...(base.recordKeys ?? starIds)]);
-    const starIdOf = typeof base.starIdOf === 'function' ? base.starIdOf : (key) => (starIds.includes(key) ? key : null);
+    const starIdSet = new Set(starIds);
+    const recordKeySet = new Set(recordKeys);
+    const starIdOf = typeof base.starIdOf === 'function' ? base.starIdOf : (key) => (starIdSet.has(key) ? key : null);
     const keyOfEntry = (e) => (typeof e?.recordId === 'string' && e.recordId.startsWith(`${libraryId}.`) ? e.recordId.slice(libraryId.length + 1) : null);
 
     /** AI ledger entries keyed by record key (= starId for a star's primary record), or { reason } (--sync-ledger refuses on any reason). */
@@ -728,7 +753,7 @@ export function createAiReleaseEvaluator({ base, servedTexts }) {
         const map = new Map();
         for (const e of file.entries) {
             const key = keyOfEntry(e);
-            const valid = exactKeys(e, AI_ENTRY_KEYS) && recordKeys.includes(key) && starIdOf(key) === e.starId
+            const valid = exactKeys(e, AI_ENTRY_KEYS) && recordKeySet.has(key) && starIdOf(key) === e.starId
                 && typeof e.contentDigest === 'string' && typeof e.sourceRevision === 'string' && typeof e.editorialVersion === 'string'
                 && Array.isArray(e.aiVerification) && statusShapeOk(e.sourceAuthentication, SOURCE_AUTHENTICATION_VALUES) && statusShapeOk(e.rights, RIGHTS_VALUES);
             if (!valid) return { reason: REASONS.AI_LEDGER_MALFORMED };
@@ -788,7 +813,21 @@ export function createAiReleaseEvaluator({ base, servedTexts }) {
         const reportsOk = isObject(reports) && Object.values(reports).every((value) => typeof value === 'string');
         const fileReasons = [lib.reason, led.reason, registries.reason, reportsOk ? null : REASONS.REPORTS_MALFORMED].filter(Boolean);
         // Every star is evaluated; a declared secondary record only when the packet carries it (absent = nothing to serve).
-        const keys = fileReasons.length ? starIds : recordKeys.filter((key) => starIds.includes(key) || lib.value.has(key));
+        const keys = fileReasons.length ? starIds : recordKeys.filter((key) => starIdSet.has(key) || lib.value.has(key));
+        const textRegressionCache = new Map();
+        const cachedRegressionReasons = (texts) => {
+            const set = new Set();
+            for (let i = 0; i < texts.length; i += 1) {
+                const val = texts[i];
+                let hit = textRegressionCache.get(val);
+                if (hit === undefined) {
+                    hit = textRegressionReasons(val);
+                    textRegressionCache.set(val, hit);
+                }
+                for (let j = 0; j < hit.length; j += 1) set.add(hit[j]);
+            }
+            return [...set];
+        };
         const records = keys.map((recordKey) => {
             const starId = starIdOf(recordKey);
             const withheld = { recordKey, starId, eligible: false, contentDigest: null, checks: { integrity: false, regression: false, aiVerification: false },
@@ -804,7 +843,7 @@ export function createAiReleaseEvaluator({ base, servedTexts }) {
                 reasons.push(REASONS.AI_LEDGER_ENTRY_STALE);
             }
             const integrity = reasons.length === 0;
-            const regression = problem ? [] : regressionReasons(servedTexts(record.publicContent));
+            const regression = problem ? [] : cachedRegressionReasons(servedTexts(record.publicContent));
             reasons.push(...regression);
             const ai = entry && !problem
                 ? verify(entry, record.contentDigest, { libraryId, profiles: registries.profiles, reports, now })
@@ -827,7 +866,9 @@ export function createAiReleaseEvaluator({ base, servedTexts }) {
         const eligible = records.filter((r) => r.eligible);
         // eligibleStarIds: stars with exactly one eligible record, i.e. the stars that are served (two eligible records of
         // one star withhold it, buildStarRelease.mjs servedResultOf). Without secondary records this is every eligible record.
-        const servedStars = [...new Set(eligible.map((r) => r.starId))].filter((starId) => eligible.filter((r) => r.starId === starId).length === 1);
+        const eligibleCounts = new Map();
+        for (const r of eligible) eligibleCounts.set(r.starId, (eligibleCounts.get(r.starId) ?? 0) + 1);
+        const servedStars = [...eligibleCounts.entries()].filter(([, n]) => n === 1).map(([starId]) => starId);
         return { fileReasons, records, eligibleStarIds: servedStars, eligibleRecordKeys: eligible.map((r) => r.recordKey) };
     }
 
