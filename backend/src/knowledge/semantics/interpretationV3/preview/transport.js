@@ -18,7 +18,7 @@ const loopback=address=>['127.0.0.1','::1','::ffff:127.0.0.1'].includes(address)
  * SYNTHESIS_MAX_RESTARTS times, then the synthesis stays 'failed' (fail closed) until the workflow is restarted.
  */
 export const spawnSynthesisWorker=()=>new Worker(new URL('./synthesisWorker.js',import.meta.url),{resourceLimits:{maxOldGenerationSizeMb:1024,stackSizeMb:4},execArgv:[]});
-const createSharedWorker=root=>new Worker(new URL('./worker.js',import.meta.url),{workerData:{root},resourceLimits:{maxOldGenerationSizeMb:256,stackSizeMb:4},execArgv:[]});
+const createSharedWorker=root=>new Worker(new URL('./worker.js',import.meta.url),{workerData:{root},resourceLimits:{maxOldGenerationSizeMb:512,stackSizeMb:4},execArgv:[]});
 /** Exported for tests: `spawn` returns a worker-like EventEmitter with terminate(); limits are fixed by default. */
 export function superviseSynthesisWorker({spawn:spawnWorker=spawnSynthesisWorker,startupTimeoutMs=SYNTHESIS_STARTUP_TIMEOUT_MS,maxRestarts=SYNTHESIS_MAX_RESTARTS}={}){
     const state={status:'warming',worker:null,restarts:0,closed:false};
@@ -53,7 +53,7 @@ export async function startLocalPreview(root,{synthesis:withSynthesis=false,crea
     const worker=createWorker(root);
     let stopped=false,busy=false;
     try { await new Promise((resolve,reject)=>{
-        const timer=setTimeout(()=>{worker.terminate();reject(Error('PREVIEW_STARTUP_TIMEOUT'));},30000);
+        const timer=setTimeout(()=>{worker.terminate();reject(Error('PREVIEW_STARTUP_TIMEOUT'));},60000);
         worker.once('message',message=>{clearTimeout(timer);message.ready?resolve():reject(Error('PREVIEW_STARTUP_FAILED'));});
         worker.once('error',()=>{clearTimeout(timer);reject(Error('PREVIEW_STARTUP_FAILED'));});
         worker.once('exit',()=>{clearTimeout(timer);reject(Error('PREVIEW_STARTUP_FAILED'));});
@@ -96,12 +96,12 @@ export async function startLocalPreview(root,{synthesis:withSynthesis=false,crea
                 // A timeout terminates this worker; the supervisor replaces it within its restart cap, else stays failed.
                 try { value=await exchange(current.worker,request,SYNTHESIS_REQUEST_TIMEOUT_MS,()=>{synthesis.lost();}); }
                 catch(error) { return error?.message==='EVALUATION_TIMEOUT'?finish(504,{error:'RELEASED_SYNTHESIS_TIMEOUT'}):finish(400); }
-            } else value=await exchange(worker,request,5000,()=>{stopped=true;});
+            } else value=await exchange(worker,request,kind==='temporal-evaluation'?60000:5000,()=>{stopped=true;});
             if(Buffer.byteLength(JSON.stringify(value))>256*1024)return finish(503);
             finish(200,value);
         } catch {finish(400);} finally {clearTimeout(bodyTimer);busy=false;}
     });
-    server.headersTimeout=3000;server.requestTimeout=8000;server.keepAliveTimeout=1000;server.maxConnections=4;
+    server.headersTimeout=3000;server.requestTimeout=65000;server.keepAliveTimeout=1000;server.maxConnections=4;
     try { await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',()=>{server.off('error',reject);resolve();});}); }
     catch (error) { stopped=true; await worker.terminate(); throw error; }
     if(withSynthesis)synthesis=superviseSynthesis();

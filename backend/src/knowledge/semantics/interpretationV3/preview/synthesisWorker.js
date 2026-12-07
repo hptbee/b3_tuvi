@@ -30,7 +30,9 @@ try {
     }
     // Also warms the supporting-star runtime, formation catalogue and structure path used by every synthesis.
     await buildReleasedSynthesis(WARM_UP[0]);
-    const { createTemporalNatalOverlayPreview } = await import('./temporalNatalOverlay.js');
+    const { createTemporalNatalOverlayPreview, warmTemporalNatalOverlayAuthority } = await import('./temporalNatalOverlay.js');
+    // Pre-warm published domain authority once during startup so cold temporal-natal-overlay requests stay well within SYNTHESIS_REQUEST_TIMEOUT_MS.
+    warmTemporalNatalOverlayAuthority();
     const kinds = { 'released-synthesis': createReleasedSynthesisPreview, 'temporal-natal-overlay': createTemporalNatalOverlayPreview };
     parentPort.on('message', async request => {
         const kind = request?.selection?.kind;

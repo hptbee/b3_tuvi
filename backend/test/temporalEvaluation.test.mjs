@@ -11,6 +11,8 @@ import { prepareTemporalEvaluationNatal, buildTemporalEvaluation, validateTempor
     from '../src/knowledge/semantics/interpretationV3/temporalEvaluation.js';
 import { createTemporalEvaluationPreview, boundedTemporalEvaluationDto, TEMPORAL_EVALUATION_PREVIEW_LIMIT }
     from '../src/knowledge/semantics/interpretationV3/preview/temporalEvaluation.js';
+import { PUBLISHED_DOMAIN_AUTHORITY_BASE, PUBLISHED_DOMAIN_AUTHORITY_V2_BASE }
+    from '../src/knowledge/semantics/domainContracts/publishedAuthority.js';
 import { startLocalPreview } from '../src/knowledge/semantics/interpretationV3/preview/transport.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -124,13 +126,31 @@ test('bare civil years, injected fields, stale charts and foreign handles fail c
     assert.equal(prepareTemporalEvaluationNatal({ ...committed(CHARTS[0]), extra: true }).valid, false);
 });
 
-test('the preview adapter rederives, refuses oversized DTOs and over-cap candidates fail validation closed', () => {
+test('the preview adapter wires live Scope-004 D7-LN1 calculation pointer only, fails closed on null/forged authority, refuses oversized DTOs and over-cap candidates', () => {
     const c = committed(CHARTS[0]);
     const selection = { kind: 'temporal-evaluation', chartId: 'chart-1', requestId: 'req-1', evaluation: request(DATES[0]) };
     const dto = createTemporalEvaluationPreview({ ...c, selection });
     assert.equal(dto.schemaVersion, 'v3-temporal-evaluation-preview/1'); assert.equal(dto.state, 'ready');
     assert.ok(Buffer.byteLength(JSON.stringify(dto)) <= TEMPORAL_EVALUATION_PREVIEW_LIMIT);
-    assert.equal(validateTemporalEvaluation(dto.evaluation, prepareTemporalEvaluationNatal(c).handle, selection.evaluation).valid, true);
+    // Live Scope-004 MDC-D7/1#D7-LN1 resolves LUU_THAI_TUE calculation pointer ONLY (3/20 conventions, 1/4 layer, 0 prose).
+    const adopted = dto.evaluation.conventions.filter(x => x.adoption === 'OWNER_ADOPTED').map(x => x.id).sort();
+    assert.deepEqual(adopted, ['CALENDAR_B3_VIETNAMESE_UTC7_V1', 'LUU_THAI_TUE_QUANSHU_YEAR_BRANCH', 'TIMEZONE_ASIA_HO_CHI_MINH']);
+    const resolvedLayers = dto.evaluation.layers.filter(l => l.resolution === 'RESOLVED').map(l => l.layerId);
+    assert.deepEqual(resolvedLayers, ['LUU_THAI_TUE']);
+    assert.deepEqual(dto.evaluation.prose.items, []);
+    assert.equal(dto.evaluation.interpretation, null);
+    assert.equal(dto.evaluation.publicRelease, 'WITHHELD');
+    // Pin parity guard: publishedAuthority.js must match v3Runtime.js accepted bases verbatim.
+    const rtText = readFileSync(join(root, 'backend/src/knowledge/v3Release/v3Runtime.js'), 'utf8');
+    assert.equal(rtText.match(/V3_DOMAIN_AUTHORITY_BASE\s*=\s*'([a-f0-9]{40})'/)?.[1], PUBLISHED_DOMAIN_AUTHORITY_BASE);
+    assert.equal(rtText.match(/V3_DOMAIN_AUTHORITY_V2_BASE\s*=\s*'([a-f0-9]{40})'/)?.[1], PUBLISHED_DOMAIN_AUTHORITY_V2_BASE);
+    // Server-only authority seam fails closed on null or forged capability (never lifts LUU_THAI_TUE).
+    for (const fake of [null, {}, { kind: 'b3-domain-contract-authority', decisions: ['MDC-D7/1#D7-LN1'] }]) {
+        const closed = createTemporalEvaluationPreview({ ...c, selection }, { authority: fake });
+        assert.equal(closed.evaluation.conventions.find(x => x.id === 'LUU_THAI_TUE_QUANSHU_YEAR_BRANCH').adoption, 'NOT_ADOPTED');
+        assert.equal(closed.evaluation.layers.find(l => l.layerId === 'LUU_THAI_TUE').resolution, 'UNRESOLVED');
+        assert.equal(validateTemporalEvaluation(closed.evaluation, prepareTemporalEvaluationNatal(c).handle, selection.evaluation).valid, true);
+    }
     // 64 KiB response cap: refused, never truncated; an unserializable DTO is refused the same way.
     assert.throws(() => boundedTemporalEvaluationDto({ ...dto, padding: 'x'.repeat(TEMPORAL_EVALUATION_PREVIEW_LIMIT) }), /RESPONSE_LIMIT/);
     const cyclic = { ...dto }; cyclic.self = cyclic;

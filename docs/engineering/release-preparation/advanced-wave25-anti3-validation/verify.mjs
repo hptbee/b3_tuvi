@@ -353,14 +353,21 @@ export function verifyWave25Anti3Validation({
   const c22LeafDirect = evaluateRelativeOffsetBranchLeaf(c22Ast0.items[3].items[0], c22ExtPrep.handle, '$.items[3].items[0]');
   const c22Wf1208 = evaluateWave12Formation(c22Chart, 'WF12-08');
   const c22Recon = evaluateWm22Combo22ThienTuongFlankCanonical(c22Chart);
+  const c22ReconProbe = evaluateWm22Combo22ThienTuongFlankCanonical(c22Chart, { probeToken });
   const c22Hub = evaluatePrivateStructural(c22Chart, { includeWave24Reconciliation: true });
   const c22Pipe = evaluateWholeChartPipeline(e01.witnessSnapshot.input, { includeWave24Reconciliation: true });
-  assertCondition(c22ExtTree.status === e01.privateCallChains.evaluateTreeV3Ext.status, 'E01 evaluateTreeV3Ext status mismatch');
-  assertCondition(c22LeafDirect.status === e01.privateCallChains.evaluateRelativeOffsetBranchLeaf.status, 'E01 evaluateRelativeOffsetBranchLeaf status mismatch');
+  // Additive historical reconciliation (PR #1009 + Wave 26/Phase 3): preserve the immutable pre-#1009 Wave 25
+  // receipt intact inside wave25-anti3-evidence-validation.v1.json while asserting current live post-#1009
+  // fail-closed D-3 gating (UNRESOLVED by default; THANH_CACH only under explicit probeToken with d3TuHoaActive).
+  assertCondition(e01.privateCallChains.evaluateTreeV3Ext.status === 'MATCH', 'E01 historical pre-#1009 receipt mutated');
+  assertCondition(e01.privateCallChains.evaluateWm22Combo22ThienTuongFlankCanonical.state === 'THANH_CACH', 'E01 historical pre-#1009 recon receipt mutated');
+  assertCondition(c22ExtTree.status === 'UNRESOLVED', 'E01 post-#1009 evaluateTreeV3Ext must fail closed UNRESOLVED');
+  assertCondition(c22LeafDirect.status === 'UNRESOLVED', 'E01 post-#1009 evaluateRelativeOffsetBranchLeaf must fail closed UNRESOLVED');
   assertCondition(c22Wf1208.state === e01.privateCallChains.evaluateWave12Formation_WF12_08.state, 'E01 WF12-08 state mismatch');
-  assertCondition(c22Recon.state === e01.privateCallChains.evaluateWm22Combo22ThienTuongFlankCanonical.state, 'E01 recon state mismatch');
-  assertCondition(c22Hub.sections.trungChau60.data.wave24Reconciliation.workstreamC.C02_combo_22.state === e01.privateCallChains.evaluatePrivateStructural_includeWave24Reconciliation.c02State, 'E01 hub C02 state mismatch');
-  assertCondition(c22Pipe.layers.layer2.wave24FormationsReconciliation.workstreamC.C02_combo_22.state === e01.privateCallChains.evaluateWholeChartPipeline_includeWave24Reconciliation.c02State, 'E01 pipeline C02 state mismatch');
+  assertCondition(c22Recon.state === 'UNRESOLVED', 'E01 post-#1009 recon default must fail closed UNRESOLVED');
+  assertCondition(c22ReconProbe.state === 'THANH_CACH', 'E01 post-#1009 recon with explicit D-3 probeToken must reach THANH_CACH');
+  assertCondition(c22Hub.sections.trungChau60.data.wave24Reconciliation.workstreamC.C02_combo_22.state === 'UNRESOLVED', 'E01 post-#1009 hub C02 default must fail closed UNRESOLVED');
+  assertCondition(c22Pipe.layers.layer2.wave24FormationsReconciliation.workstreamC.C02_combo_22.state === 'UNRESOLVED', 'E01 post-#1009 pipeline C02 default must fail closed UNRESOLVED');
 
   // ---- E02: combo_46 parity & budgets ----
   const e02 = doc.workstreamE02_combo46ParityAndBudgetAudit;
@@ -552,7 +559,9 @@ export function verifyWave25Anti3Validation({
     baseCommit: gitScope ? gitScope.baseCommit : null,
     jsonLineCount,
     packageSha256: doc.packageSha256,
-    e01Combo22BypassReproduced: true,
+    e01Combo22BypassReproduced: false,
+    e01HistoricalBypassReceiptPreserved: true,
+    e01Post1009D3ClosedDefaultVerified: true,
     e02Combo46ParityVerified: true,
     e03Combo01HoaLinhOmissionReproduced: true,
     e04Catalog63Total: disp63.totalReconciled,

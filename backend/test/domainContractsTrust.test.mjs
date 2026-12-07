@@ -290,6 +290,9 @@ test('production reachability: exactly the reviewed edges reach the domain-contr
     const SYNTH_SEC = 'backend/src/interpretation/releasedSynthesisSections.js';
     // temporalEvaluation.js (#728 Layer 3) queries pure d7ConventionAdoption from d7Temporal.js; no authority code.
     const TEMPORAL = 'backend/src/knowledge/semantics/interpretationV3/temporalEvaluation.js';
+    // Authenticated private preview adapters (Phase 3 H1) load only the pinned combined published capability for calculation-only MDC-D7/1#D7-LN1.
+    const TEMPORAL_PREVIEW = 'backend/src/knowledge/semantics/interpretationV3/preview/temporalEvaluation.js';
+    const TEMPORAL_OVERLAY_PREVIEW = 'backend/src/knowledge/semantics/interpretationV3/preview/temporalNatalOverlay.js';
     // p3FormationPilotReadiness.js (#769) imports only pure contracts.js data, d245Authority, and pure D-2 eligibility/digest helpers; no authority loader.
     const P3PILOT = 'backend/src/knowledge/semantics/interpretationV3/p3FormationPilotReadiness.js';
     // Unrouted autonomousAuthority/* reads pure contracts.js constants and non-minter authorityV2.js constants/parsers only.
@@ -297,8 +300,8 @@ test('production reachability: exactly the reviewed edges reach the domain-contr
     const AUTH_EXEC = 'backend/src/knowledge/semantics/autonomousAuthority/executor.js';
     const AUTH_POLICY = 'backend/src/knowledge/semantics/autonomousAuthority/policyEngine.js';
     const AUTH_SCHEMA = 'backend/src/knowledge/semantics/autonomousAuthority/schema.js';
-    assert.deepEqual(importers.sort(), [APP, AUTH_ADAPTERS, AUTH_EXEC, AUTH_POLICY, AUTH_SCHEMA, BATCH, INPUTS, P2ENC, P3PILOT, PSUCC, RUNTIME, SYNTH, SYNTH_SEC, TEMPORAL].sort());
-    for (const [f, only] of [[INPUTS, '../semantics/domainContracts/contracts.js'], [P2ENC, '../domainContracts/contracts.js'], [PSUCC, '../domainContracts/contracts.js'], [SYNTH, '../knowledge/semantics/domainContracts/contracts.js'], [SYNTH_SEC, '../knowledge/semantics/domainContracts/contracts.js'], [TEMPORAL, '../domainContracts/d7Temporal.js'], [AUTH_SCHEMA, '../domainContracts/contracts.js']])
+    assert.deepEqual(importers.sort(), [APP, AUTH_ADAPTERS, AUTH_EXEC, AUTH_POLICY, AUTH_SCHEMA, BATCH, INPUTS, P2ENC, P3PILOT, PSUCC, RUNTIME, SYNTH, SYNTH_SEC, TEMPORAL, TEMPORAL_OVERLAY_PREVIEW, TEMPORAL_PREVIEW].sort());
+    for (const [f, only] of [[INPUTS, '../semantics/domainContracts/contracts.js'], [P2ENC, '../domainContracts/contracts.js'], [PSUCC, '../domainContracts/contracts.js'], [SYNTH, '../knowledge/semantics/domainContracts/contracts.js'], [SYNTH_SEC, '../knowledge/semantics/domainContracts/contracts.js'], [TEMPORAL, '../domainContracts/d7Temporal.js'], [TEMPORAL_PREVIEW, '../../domainContracts/publishedAuthority.js'], [TEMPORAL_OVERLAY_PREVIEW, '../../domainContracts/publishedAuthority.js'], [AUTH_SCHEMA, '../domainContracts/contracts.js']])
         assert.deepEqual([...readFileSync(join(root, f), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]), [only], f);
     assert.deepEqual([...readFileSync(join(root, P3PILOT), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]),
         ['../domainContracts/contracts.js', '../domainContracts/d245Contracts.js', '../domainContracts/d2FormationAuthority.js'], P3PILOT);
@@ -316,6 +319,10 @@ test('production reachability: exactly the reviewed edges reach the domain-contr
         ['DK'], SYNTH_SEC);
     assert.deepEqual([...readFileSync(join(root, TEMPORAL), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/d7Temporal\.js['"]/g)].map((m) => m[1].trim()),
         ['d7ConventionAdoption'], TEMPORAL);
+    for (const f of [TEMPORAL_PREVIEW, TEMPORAL_OVERLAY_PREVIEW]) {
+        assert.deepEqual([...readFileSync(join(root, f), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/publishedAuthority\.js['"]/g)].map((m) => m[1].trim()),
+            ['getCachedPublishedDomainAuthority'], f);
+    }
     assert.deepEqual([...readFileSync(join(root, P3PILOT), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/contracts\.js['"]/g)].map((m) => m[1].trim()),
         ['DK'], P3PILOT);
     assert.deepEqual([...readFileSync(join(root, P3PILOT), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/d245Contracts\.js['"]/g)].map((m) => m[1].trim()),

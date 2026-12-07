@@ -99,4 +99,25 @@ test('preview: synthesis-worker kind, chart binding through the released-synthes
     const worker = readFileSync(`${root}backend/src/knowledge/semantics/interpretationV3/preview/synthesisWorker.js`, 'utf8');
     assert.match(worker, /Object\.hasOwn\(kinds, kind\)/);
     assert.match(worker, /'temporal-natal-overlay': createTemporalNatalOverlayPreview/);
+    assert.match(worker, /warmTemporalNatalOverlayAuthority\(\)/);
+});
+
+test('preview: live Scope-004 D7-LN1 resolves LUU_THAI_TUE pointer (0 prose) and options.authority: null fails closed', async () => {
+    const selection = { kind: 'temporal-natal-overlay', chartId: 'chart-1', requestId: 'req-d7-ln1', evaluation: request };
+    const build = async () => synthesis();
+    const cast = () => ({ chart: castLocalChart(input).normalizedChart });
+    const liveDto = await createTemporalNatalOverlayPreview({ ...committed, selection }, build, cast);
+    assert.equal(liveDto.overlay.publicRelease, 'WITHHELD');
+    assert.equal(liveDto.overlay.interpretation, null);
+    assert.equal(datedEventProblems(liveDto.overlay).length, 0);
+    const livePointers = liveDto.overlay.overlays.flatMap(x => x.pointers);
+    const liveThaiTue = livePointers.find(p => p.source === 'LUU_THAI_TUE');
+    assert.equal(liveThaiTue?.resolution, 'RESOLVED');
+    assert.equal(liveThaiTue?.profileAdoption, 'OWNER_ADOPTED');
+    assert.ok(livePointers.filter(p => p.source !== 'LUU_THAI_TUE').every(p => p.resolution === 'UNRESOLVED'));
+    assert.ok(liveDto.overlay.overlays.every(x => x.link.periodReading === null));
+    const closedDto = await createTemporalNatalOverlayPreview({ ...committed, selection }, build, cast, { authority: null });
+    assert.equal(datedEventProblems(closedDto.overlay).length, 0);
+    const closedPointers = closedDto.overlay.overlays.flatMap(x => x.pointers);
+    assert.ok(closedPointers.every(p => p.resolution === 'UNRESOLVED'));
 });
