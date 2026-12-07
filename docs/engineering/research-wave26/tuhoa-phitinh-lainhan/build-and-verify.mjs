@@ -278,6 +278,25 @@ function buildArtifacts() {
     'NEVER_CARRIES_TU_HOA_UNANIMOUS_10_PROFILES',
   );
   assert.deepEqual(TU_HOA_CARRIER_SEMANTIC_CATALOG.carriersByStarId.thien_tuong.applicableHoaTypes, ['hoa_ky']);
+  // F2 consistency: B3 D-3 disputed-only carriers vs extended-only disputed carriers
+  assert.deepEqual(TU_HOA_CARRIER_SEMANTIC_CATALOG.carrierInventory.disputedOnlyCarriers, [
+    'thien_phu',
+    'thien_tuong',
+    'ta_phu',
+  ]);
+  assert.deepEqual(TU_HOA_CARRIER_SEMANTIC_CATALOG.carrierInventory.extendedDisputedOnlyCarriers, ['huu_bat']);
+  assert.equal(
+    TU_HOA_CARRIER_SEMANTIC_CATALOG.carriersByStarId.huu_bat.carrierStatus,
+    'B3_UNANIMOUS_EXTENDED_DISPUTED_CARRIER',
+  );
+  assert.equal(
+    TU_HOA_CARRIER_SEMANTIC_CATALOG.entriesByCarrierSlot['huu_bat:hoa_khoa'].originatingStems[0].agreementClass,
+    'B3_UNANIMOUS_EXTENDED_DISPUTED',
+  );
+  assert.equal(
+    TU_HOA_CARRIER_SEMANTIC_CATALOG.entriesByCarrierSlot['ta_phu:hoa_khoa'].originatingStems[0].agreementClass,
+    'DISPUTED_D3',
+  );
   for (const entry of TU_HOA_CARRIER_SEMANTIC_CATALOG.entries) {
     assert.equal(entry.contextualPolarity.universalPolarityAllowed, false, `${entry.entryId}: universalPolarityAllowed`);
     assert.equal(entry.targetPalaceLayer.activeScope, 'NATAL', `${entry.entryId}: activeScope`);
@@ -315,6 +334,9 @@ function buildArtifacts() {
     const semRuntime = evaluateChartTuHoaSemantics(chart, { tuHoaProfileId: 'RUNTIME_ENGINE' });
     assert.equal(semRuntime.ok, true);
     assert.equal(semRuntime.counts.resolvedSlotCount, 4);
+    // F1: cucNumber must resolve accurately from chart.cuc.number (never null on ENGINE_CAST charts)
+    assert.equal(semRuntime.cucNumber, chart.cuc.number);
+    assert.ok([2, 3, 4, 5, 6].includes(semRuntime.cucNumber));
     assert.deepEqual(scanForbiddenEvaluativeKeys(semRuntime), []);
 
     const semPartialKt = evaluateChartTuHoaSemantics(chart, {
@@ -383,6 +405,10 @@ function buildArtifacts() {
     assert.equal(strictLocChuyenKy.ok, true);
     const strictPhapTuong = detectPhapTuong(strictGraph);
     assert.equal(strictPhapTuong.ok, true);
+    // F3: detectPhapTuong must track unresolved non-natal edges and emit PARTIAL_UNRESOLVED
+    assert.equal(strictPhapTuong.patternResolutionStatus, 'PARTIAL_UNRESOLVED');
+    assert.equal(strictPhapTuong.counts.unresolvedEdgeCount, strictGraph.visualSummary.unresolvedEdgeCount);
+    assert.ok(strictPhapTuong.counts.unresolvedEdgeCount > 0);
     const strictXuyenLien = detectXuyenLien(strictGraph);
     assert.equal(strictXuyenLien.ok, true);
     assert.ok(strictXuyenLien.counts.unresolvedSkippedEdgeCount > 0);
@@ -407,6 +433,8 @@ function buildArtifacts() {
     assert.equal(laiNhan3.schools.nam_phai_toan_thu.laiNhanProjected, false);
     assert.equal(laiNhan3.schools.nam_phai_toan_thu.mingQingToanThuOccurrences, 0);
     assert.equal(laiNhan3.schools.nam_phai_toan_thu.laiNhanBranchId, null);
+    // F1: Nam Phái Cục number resolved from chart.cuc.number
+    assert.equal(laiNhan3.schools.nam_phai_toan_thu.cucNumber, chart.cuc.number);
 
     assert.equal(laiNhan3.schools.trung_chau_three_plate.applicability, 'ABSENT_REPLACED_BY_THREE_PLATE');
     assert.equal(laiNhan3.schools.trung_chau_three_plate.laiNhanProjected, false);
@@ -586,11 +614,95 @@ function buildArtifacts() {
     assert.equal(res.reasonCode, 'CALENDAR_CERTAINTY_NOT_COMPUTED');
   }
 
-  // Non-natal D-3 block, authority spoof rejection, Proxy/getter rejection
+  // F1 regression: find a deterministic real ENGINE_CAST Thủy Nhị Cục (cucNumber === 2) chart and verify thuyCucKyModulatorActive === true
+  let thuyCucWitness = null;
+  for (let h = 0; h < 24 && !thuyCucWitness; h += 2) {
+    const candidateInput = { year: 1984, month: 6, day: 15, hour: h, gender: 1 };
+    const candidateChart = castLocalChart(candidateInput).normalizedChart;
+    if (candidateChart.cuc?.number === 2) {
+      const semThuy = evaluateChartTuHoaSemantics(candidateChart, { tuHoaProfileId: 'RUNTIME_ENGINE' });
+      const kySlot = semThuy.slots.find((s) => s.slot === 'hoa_ky');
+      assert.equal(semThuy.cucNumber, 2);
+      assert.equal(kySlot.contextualActivations.thuyCucKyModulatorActive, true);
+      thuyCucWitness = {
+        birthInput: candidateInput,
+        cucNumber: semThuy.cucNumber,
+        hoaKyCarrierStarId: kySlot.carrierStarId,
+        thuyCucKyModulatorActive: kySlot.contextualActivations.thuyCucKyModulatorActive,
+      };
+    }
+  }
+  assert.ok(thuyCucWitness !== null, 'Expected deterministic Thủy Nhị Cục witness chart');
+
+  // F4 regression: strictDisputeMode on evaluateCompletePhiTinhPatterns propagates to songLocAndSongKy (Canh chart)
+  const canhCompleteStrict = evaluateCompletePhiTinhPatterns(tenStemCohort[6].chart, {
+    mode: PHI_TINH_MODES.BAC_PHAI_KHAM_THIEN_18_STAR_SUBSET,
+    tuHoaProfileId: 'RUNTIME_ENGINE',
+    strictDisputeMode: true,
+  });
+  assert.equal(canhCompleteStrict.ok, true);
+  assert.equal(
+    canhCompleteStrict.patterns.songLocAndSongKy.classicalSongKyAntecedents.status,
+    'UNRESOLVED_TU_HOA_PROFILE_DEPENDENT',
+  );
+  assert.equal(canhCompleteStrict.patterns.phapTuong.patternResolutionStatus, 'PARTIAL_UNRESOLVED');
+
+  // Non-natal D-3 block (incl. SEC-03 DECADAL), authority spoof rejection, Proxy/getter/sparse-array rejection
   const nonNatalBlocked = evaluateChartTuHoaSemantics(tenStemCohort[0].chart, { layer: 'DAI_HAN' });
   assert.equal(nonNatalBlocked.ok, false);
   assert.equal(nonNatalBlocked.status, 'BLOCKED');
   assert.equal(nonNatalBlocked.reasonCode, 'NON_NATAL_LAYER_BLOCKED_D3');
+
+  const decadalBlocked = evaluateChartTuHoaSemantics(tenStemCohort[0].chart, { layer: 'DECADAL' });
+  assert.equal(decadalBlocked.ok, false);
+  assert.equal(decadalBlocked.status, 'BLOCKED');
+  assert.equal(decadalBlocked.reasonCode, 'NON_NATAL_LAYER_BLOCKED_D3');
+
+  // SEC-01 regression: sparse array and array element getter rejected without invoking getter
+  let arrayGetterCalls = 0;
+  const sparseArr = new Array(2);
+  sparseArr[0] = 1;
+  const getterArr = [];
+  Object.defineProperty(getterArr, '0', {
+    enumerable: true,
+    get() {
+      arrayGetterCalls += 1;
+      return 'trap';
+    },
+  });
+  assert.equal(
+    evaluateChartTuHoaSemantics({ ok: true, palaces: sparseArr }).reasonCode,
+    'UNSAFE_INPUT_ACCESSOR_OR_PROXY',
+  );
+  assert.equal(
+    buildVisualizablePhiTinhGraph({ ok: true, palaces: getterArr }).reasonCode,
+    'UNSAFE_INPUT_ACCESSOR_OR_PROXY',
+  );
+  assert.equal(
+    compareLaiNhanAcrossThreeSchools({ ok: true, palaces: getterArr }).reasonCode,
+    'UNSAFE_INPUT_ACCESSOR_OR_PROXY',
+  );
+  assert.equal(arrayGetterCalls, 0);
+
+  // SEC-02 regression: malformed RESOLVED edge with null targetBranchId & malformed natalSinhNienTuHoa fail closed
+  const tamperedGraphEdge = {
+    ...explicitBindingGraph,
+    edges: explicitBindingGraph.edges.map((e, idx) => (idx === 0 ? { ...e, edgeStatus: 'RESOLVED', targetBranchId: null } : e)),
+  };
+  const tamperedEdgeRes = detectLocChuyenKy(tamperedGraphEdge);
+  assert.equal(tamperedEdgeRes.ok, false);
+  assert.equal(tamperedEdgeRes.reasonCode, 'MALFORMED_RESOLVED_EDGE_TARGET_BRANCH');
+
+  const tamperedGraphAnchor = {
+    ...explicitBindingGraph,
+    natalSinhNienTuHoa: {
+      ...explicitBindingGraph.natalSinhNienTuHoa,
+      hoa_loc: { status: 'RESOLVED', targetBranchId: 99 },
+    },
+  };
+  const tamperedAnchorRes = detectPhapTuong(tamperedGraphAnchor);
+  assert.equal(tamperedAnchorRes.ok, false);
+  assert.equal(tamperedAnchorRes.reasonCode, 'MALFORMED_NATAL_SINH_NIEN_ANCHOR');
 
   const spoofBlocked1 = evaluateChartTuHoaSemantics(tenStemCohort[0].chart, { publication: 'RELEASED' });
   assert.equal(spoofBlocked1.ok, false);
@@ -676,9 +788,15 @@ function buildArtifacts() {
         reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED',
       },
       nonNatalLayerDaiHanBlocked: nonNatalBlocked.reasonCode,
+      nonNatalLayerDecadalBlocked: decadalBlocked.reasonCode,
       authoritySpoofBlocked: spoofBlocked1.reasonCode,
       forcedNamPhaiProjectionBlocked: spoofBlocked2.reasonCode,
       proxyTrapCount,
+      arrayGetterCalls,
+      tamperedResolvedEdgeBlocked: tamperedEdgeRes.reasonCode,
+      tamperedNatalAnchorBlocked: tamperedAnchorRes.reasonCode,
+      thuyCucKyModulatorWitness: thuyCucWitness,
+      canhStrictSongKyStatus: canhCompleteStrict.patterns.songLocAndSongKy.classicalSongKyAntecedents.status,
     },
   };
 

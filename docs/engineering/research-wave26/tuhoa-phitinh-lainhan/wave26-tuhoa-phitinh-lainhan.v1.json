@@ -20,16 +20,16 @@
   "baseCommit": "ef4e6224",
   "additivePrivateModules": {
     "backend/private/phiTinh/tuHoaSemanticCatalog.js": {
-      "lineCount": 2362,
-      "lfSha256": "712d4ec9c0de25cf89de12c0a0b099b99c48db60b05f08f82712dd0d0192cfdf"
+      "lineCount": 2420,
+      "lfSha256": "edb3b7f6512bd7882800cf238b217d47b58f8b6b25bff2ff9761c1d159d76205"
     },
     "backend/private/phiTinh/phiTinhVisualGraphAndPatterns.js": {
-      "lineCount": 1313,
-      "lfSha256": "085aa6d549a4350e8246fb86f3c75fad0f7d9c04b044e5a4970c37720503334c"
+      "lineCount": 1442,
+      "lfSha256": "00d4c7038e6fb68ea519d7251524335014559566a3d49dac7fe32dd03c2ed20c"
     },
     "backend/private/phiTinh/laiNhanThreeSchoolComparator.js": {
-      "lineCount": 752,
-      "lfSha256": "2d0d1cfce0bc7ed9e269e24242a606d8af861c540a0c5d8cb0b6ed921ac1ae23"
+      "lineCount": 780,
+      "lfSha256": "2bde8ced547b9b1eb10bb59e2bef4203f5f8f0a0218a4127c9d6ce37293e1e3b"
     }
   },
   "phaseD1D2_tuHoaMatrixAndSemanticCatalog": {
@@ -60,14 +60,17 @@
         "that_sat"
       ],
       "disputedOnlyCarriers": [
-        "thien_tuong",
         "thien_phu",
+        "thien_tuong",
         "ta_phu"
+      ],
+      "extendedDisputedOnlyCarriers": [
+        "huu_bat"
       ],
       "totalSemanticEntries": 43
     },
-    "catalogSha256": "25a9067171368d84776510b305aa8951f763c4d90271456f426855e6d3812ff0",
-    "matrixReportSha256": "9f84cd9898393a2d875c24a4aa76d8c2d2fe2f16d4b8b734de5fa0c1468f6d8f",
+    "catalogSha256": "63b6256325159815c5e909a330e42bbac1ea8f59dc44575e196ad70310a0f9f0",
+    "matrixReportSha256": "a97ce2913343fc4e544ea38a457104c06c841d86892611103fb9e7ff98a77f03",
     "carrierSummary18": [
       {
         "starId": "tu_vi",
@@ -141,7 +144,7 @@
         "starId": "thien_phu",
         "canonicalName": "Thiên Phủ",
         "starClass": "MAJOR_14",
-        "carrierStatus": "DISPUTED_PROFILES_ONLY_CARRIER",
+        "carrierStatus": "DISPUTED_D3_PROFILES_ONLY_CARRIER",
         "applicableHoaTypes": [
           "hoa_khoa"
         ]
@@ -184,7 +187,7 @@
         "starId": "thien_tuong",
         "canonicalName": "Thiên Tướng",
         "starClass": "MAJOR_14",
-        "carrierStatus": "DISPUTED_PROFILES_ONLY_CARRIER",
+        "carrierStatus": "DISPUTED_D3_PROFILES_ONLY_CARRIER",
         "applicableHoaTypes": [
           "hoa_ky"
         ]
@@ -221,7 +224,7 @@
         "starId": "ta_phu",
         "canonicalName": "Tả Phù",
         "starClass": "SUPPORTING_4",
-        "carrierStatus": "DISPUTED_PROFILES_ONLY_CARRIER",
+        "carrierStatus": "DISPUTED_D3_PROFILES_ONLY_CARRIER",
         "applicableHoaTypes": [
           "hoa_khoa"
         ]
@@ -230,7 +233,7 @@
         "starId": "huu_bat",
         "canonicalName": "Hữu Bật",
         "starClass": "SUPPORTING_4",
-        "carrierStatus": "DISPUTED_PROFILES_ONLY_CARRIER",
+        "carrierStatus": "B3_UNANIMOUS_EXTENDED_DISPUTED_CARRIER",
         "applicableHoaTypes": [
           "hoa_khoa"
         ]
@@ -1284,9 +1287,26 @@
       "reasonCode": "CALENDAR_CERTAINTY_NOT_COMPUTED"
     },
     "nonNatalLayerDaiHanBlocked": "NON_NATAL_LAYER_BLOCKED_D3",
+    "nonNatalLayerDecadalBlocked": "NON_NATAL_LAYER_BLOCKED_D3",
     "authoritySpoofBlocked": "AUTHORITY_SPOOFING_FORBIDDEN",
     "forcedNamPhaiProjectionBlocked": "AUTHORITY_SPOOFING_FORBIDDEN",
-    "proxyTrapCount": 0
+    "proxyTrapCount": 0,
+    "arrayGetterCalls": 0,
+    "tamperedResolvedEdgeBlocked": "MALFORMED_RESOLVED_EDGE_TARGET_BRANCH",
+    "tamperedNatalAnchorBlocked": "MALFORMED_NATAL_SINH_NIEN_ANCHOR",
+    "thuyCucKyModulatorWitness": {
+      "birthInput": {
+        "year": 1984,
+        "month": 6,
+        "day": 15,
+        "hour": 10,
+        "gender": 1
+      },
+      "cucNumber": 2,
+      "hoaKyCarrierStarId": "thai_duong",
+      "thuyCucKyModulatorActive": true
+    },
+    "canhStrictSongKyStatus": "UNRESOLVED_TU_HOA_PROFILE_DEPENDENT"
   },
-  "artifactSha256": "88da21e9e95a2f834c5943a51bbd9f605aa37504bcc99b55864726983332b1d4"
+  "artifactSha256": "c61959fd28951cfa4846e2de98ead315f6c0f0fa6dc259357babf8b99d587472"
 }

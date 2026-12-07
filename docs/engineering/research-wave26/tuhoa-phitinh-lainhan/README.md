@@ -14,7 +14,7 @@
 | **Phase D3 Module** | Visualizable `12`-node / `48`-edge Phi Tinh Graph DTO with per-edge claim provenance & `TOPOLOGY_ONLY_NO_SEMANTIC_RULE` lock, plus Wave 22 `WN-06`/`WN-09` evaluators (`detectLocChuyenKy`, `detectPhapTuong`, `detectXuyenLien`) integrated into `evaluateCompletePhiTinhPatterns` | [`phiTinhVisualGraphAndPatterns.js`](../../../../backend/private/phiTinh/phiTinhVisualGraphAndPatterns.js) |
 | **Phase E Module** | Non-merged 3-School Lai Nhân Cung comparator (`nam_phai_toan_thu`, `trung_chau_three_plate`, `bac_phai_kham_thien`) & `120/120` `(canIndex × menhBranchId)` reference corpus builder | [`laiNhanThreeSchoolComparator.js`](../../../../backend/private/phiTinh/laiNhanThreeSchoolComparator.js) |
 | **Deterministic Builder & Verifier** | Recomputes Phases D & E across all `10` stems (`ENGINE_CAST`), `120` Lai Nhân states, calendar-uncertainty negative controls, and hygiene scans (`--check`) | [`build-and-verify.mjs`](./build-and-verify.mjs) |
-| **Wave 26 Package Snapshot** | Canonical verification artifact (`artifactSha256 = 88da21e9e95a2f834c5943a51bbd9f605aa37504bcc99b55864726983332b1d4`) | [`wave26-tuhoa-phitinh-lainhan.v1.json`](./wave26-tuhoa-phitinh-lainhan.v1.json) |
+| **Wave 26 Package Snapshot** | Canonical verification artifact (`artifactSha256 = c61959fd28951cfa4846e2de98ead315f6c0f0fa6dc259357babf8b99d587472`) | [`wave26-tuhoa-phitinh-lainhan.v1.json`](./wave26-tuhoa-phitinh-lainhan.v1.json) |
 | **Committed 120-State Lai Nhân Corpus** | Complete `120/120` state table (`corpusSha256 = f7437176be598ab4b3bf21f3b8ccb5e390926bd1e17686c32f3d340df44e09fd`) | [`lai-nhan-120-reference-corpus.v1.json`](./lai-nhan-120-reference-corpus.v1.json) |
 
 ---

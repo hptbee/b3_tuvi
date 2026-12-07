@@ -152,13 +152,19 @@ const OPTIONS_SNAPSHOT_LIMITS = Object.freeze({
   truncate: false,
 });
 
-function scanSafeInput(raw, maxDepth = 12) {
+function scanSafeInput(raw, maxDepth = 12, maxNodes = 32768) {
   const spoofed = [];
   const activeStack = new WeakSet();
   let failureReason = null;
+  let visitedNodes = 0;
 
   const walk = (node, depth) => {
     if (failureReason !== null) return;
+    visitedNodes += 1;
+    if (visitedNodes > maxNodes) {
+      failureReason = 'INPUT_NODE_LIMIT_EXCEEDED';
+      return;
+    }
     if (depth > maxDepth) {
       failureReason = 'INPUT_DEPTH_EXCEEDED';
       return;
@@ -174,8 +180,24 @@ function scanSafeInput(raw, maxDepth = 12) {
     }
     activeStack.add(node);
     if (Array.isArray(node)) {
+      if (node.length > maxNodes) {
+        activeStack.delete(node);
+        failureReason = 'INPUT_NODE_LIMIT_EXCEEDED';
+        return;
+      }
+      if (Reflect.ownKeys(node).length !== node.length + 1) {
+        activeStack.delete(node);
+        failureReason = 'UNSAFE_INPUT_ACCESSOR_OR_PROXY';
+        return;
+      }
       for (let i = 0; i < node.length; i += 1) {
-        walk(node[i], depth + 1);
+        const desc = Object.getOwnPropertyDescriptor(node, String(i));
+        if (!desc || !desc.enumerable || !Object.hasOwn(desc, 'value')) {
+          activeStack.delete(node);
+          failureReason = 'UNSAFE_INPUT_ACCESSOR_OR_PROXY';
+          return;
+        }
+        walk(desc.value, depth + 1);
         if (failureReason !== null) {
           activeStack.delete(node);
           return;
@@ -189,7 +211,13 @@ function scanSafeInput(raw, maxDepth = 12) {
       failureReason = 'NON_PLAIN_OBJECT_REJECTED';
       return;
     }
-    for (const key of Reflect.ownKeys(node)) {
+    const ownKeys = Reflect.ownKeys(node);
+    if (ownKeys.length > 2048) {
+      activeStack.delete(node);
+      failureReason = 'INPUT_KEY_LIMIT_EXCEEDED';
+      return;
+    }
+    for (const key of ownKeys) {
       if (typeof key !== 'string' || FORBIDDEN_POISON_KEYS.has(key)) {
         activeStack.delete(node);
         failureReason = 'FORBIDDEN_KEY_REJECTED';
@@ -484,7 +512,7 @@ export function compareLaiNhanAcrossThreeSchools(rawChartOrBirth, rawOptions = {
           stemName: menhStemEntry.stemName,
           fullCanChi: menhStemEntry.fullCanChi,
         },
-        cucNumber: chart.lunar.cucNumber ?? null,
+        cucNumber: chart.cuc?.number ?? chart.lunar?.cucNumber ?? null,
         laiNhanBranchId: null,
         laiNhanFunctionId: null,
         epistemicClass: 'PRIMARY_VERIFIED_WITNESS',

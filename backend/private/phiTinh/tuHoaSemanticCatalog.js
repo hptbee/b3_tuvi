@@ -104,7 +104,10 @@ const TU_CHINH_BRANCHES = new Set([1, 4, 7, 10]);
 const TU_SINH_BRANCHES = new Set([3, 6, 9, 12]);
 const TU_MO_BRANCHES = new Set([2, 5, 8, 11]);
 const STORAGE_PALACE_FUNCTIONS = new Set(['tai_bach', 'dien_trach']);
-const NON_NATAL_BLOCKED_SET = new Set(NON_NATAL_BLOCKED_LAYERS);
+const EXTENDED_NON_NATAL_BLOCKED_LAYERS = Object.freeze([
+  ...new Set([...NON_NATAL_BLOCKED_LAYERS, 'DECADAL']),
+]);
+const NON_NATAL_BLOCKED_SET = new Set(EXTENDED_NON_NATAL_BLOCKED_LAYERS);
 
 const FORBIDDEN_POISON_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
@@ -161,13 +164,19 @@ const OPTIONS_SNAPSHOT_LIMITS = Object.freeze({
   truncate: false,
 });
 
-function scanSafeInput(raw, maxDepth = 12) {
+function scanSafeInput(raw, maxDepth = 12, maxNodes = 32768) {
   const spoofed = [];
   const activeStack = new WeakSet();
   let failureReason = null;
+  let visitedNodes = 0;
 
   const walk = (node, depth) => {
     if (failureReason !== null) return;
+    visitedNodes += 1;
+    if (visitedNodes > maxNodes) {
+      failureReason = 'INPUT_NODE_LIMIT_EXCEEDED';
+      return;
+    }
     if (depth > maxDepth) {
       failureReason = 'INPUT_DEPTH_EXCEEDED';
       return;
@@ -183,8 +192,24 @@ function scanSafeInput(raw, maxDepth = 12) {
     }
     activeStack.add(node);
     if (Array.isArray(node)) {
+      if (node.length > maxNodes) {
+        activeStack.delete(node);
+        failureReason = 'INPUT_NODE_LIMIT_EXCEEDED';
+        return;
+      }
+      if (Reflect.ownKeys(node).length !== node.length + 1) {
+        activeStack.delete(node);
+        failureReason = 'UNSAFE_INPUT_ACCESSOR_OR_PROXY';
+        return;
+      }
       for (let i = 0; i < node.length; i += 1) {
-        walk(node[i], depth + 1);
+        const desc = Object.getOwnPropertyDescriptor(node, String(i));
+        if (!desc || !desc.enumerable || !Object.hasOwn(desc, 'value')) {
+          activeStack.delete(node);
+          failureReason = 'UNSAFE_INPUT_ACCESSOR_OR_PROXY';
+          return;
+        }
+        walk(desc.value, depth + 1);
         if (failureReason !== null) {
           activeStack.delete(node);
           return;
@@ -198,7 +223,13 @@ function scanSafeInput(raw, maxDepth = 12) {
       failureReason = 'NON_PLAIN_OBJECT_REJECTED';
       return;
     }
-    for (const key of Reflect.ownKeys(node)) {
+    const ownKeys = Reflect.ownKeys(node);
+    if (ownKeys.length > 2048) {
+      activeStack.delete(node);
+      failureReason = 'INPUT_KEY_LIMIT_EXCEEDED';
+      return;
+    }
+    for (const key of ownKeys) {
       if (typeof key !== 'string' || FORBIDDEN_POISON_KEYS.has(key)) {
         activeStack.delete(node);
         failureReason = 'FORBIDDEN_KEY_REJECTED';
@@ -286,7 +317,12 @@ function computeOriginatingStemsIndex() {
 
       for (const [carrierStarId, agreeingProfiles] of profilesByCarrier.entries()) {
         const isUnanimous9 = agreeingProfiles.length === COMPLETE_CROSS_SCHOOL_PROFILE_IDS.length;
-        const agreementClass = isUnanimous9 ? 'UNANIMOUS_9_COMPLETE' : 'DISPUTED_D3';
+        const isB3DisputedSlot = b3Distinct.size > 1;
+        const agreementClass = isUnanimous9
+          ? 'UNANIMOUS_9_COMPLETE'
+          : isB3DisputedSlot
+            ? 'DISPUTED_D3'
+            : 'B3_UNANIMOUS_EXTENDED_DISPUTED';
         const khamThienPartialStatus =
           khamThienPartialCarrier === carrierStarId
             ? 'ATTESTED_MATCH'
@@ -325,7 +361,7 @@ const TARGET_PALACE_LAYER_LOCK = deepFreeze({
   activeScope: 'NATAL',
   natalSupported: true,
   nonNatalStatus: 'NON_NATAL_BLOCKED',
-  blockedLayers: NON_NATAL_BLOCKED_LAYERS,
+  blockedLayers: EXTENDED_NON_NATAL_BLOCKED_LAYERS,
   authorityContract: 'MDC-D3/1#L-10',
 });
 
@@ -346,8 +382,16 @@ function buildSemanticEntrySpec(carrierStarId, hoaType, spec) {
     throw new Error(`TU_HOA_SEMANTIC_NO_ORIGINATING_STEMS:${key}`);
   }
   const starClass = MAJOR_14_SET.has(carrierStarId) ? 'MAJOR_14' : 'SUPPORTING_4';
-  const hasDisputedStem = originatingStems.some((s) => s.agreementClass === 'DISPUTED_D3');
+  const hasB3DisputedStem = originatingStems.some((s) => s.agreementClass === 'DISPUTED_D3');
+  const hasExtendedOnlyDisputedStem = originatingStems.some(
+    (s) => s.agreementClass === 'B3_UNANIMOUS_EXTENDED_DISPUTED',
+  );
+  const hasDisputedStem = hasB3DisputedStem || hasExtendedOnlyDisputedStem;
   const allStemsUnanimous = originatingStems.every((s) => s.agreementClass === 'UNANIMOUS_9_COMPLETE');
+  const allStemsB3Disputed = originatingStems.every((s) => s.agreementClass === 'DISPUTED_D3');
+  const allStemsExtendedOnlyDisputed = originatingStems.every(
+    (s) => s.agreementClass === 'B3_UNANIMOUS_EXTENDED_DISPUTED',
+  );
 
   return {
     entryId: `tu_hoa_sem:${carrierStarId}:${hoaType}`,
@@ -358,9 +402,13 @@ function buildSemanticEntrySpec(carrierStarId, hoaType, spec) {
     originatingStems,
     originatingAgreementSummary: allStemsUnanimous
       ? 'UNANIMOUS_9_COMPLETE'
-      : hasDisputedStem && originatingStems.some((s) => s.agreementClass === 'UNANIMOUS_9_COMPLETE')
-        ? 'MIXED_UNANIMOUS_AND_DISPUTED_D3'
-        : 'DISPUTED_D3_ONLY',
+      : allStemsB3Disputed
+        ? 'DISPUTED_D3_ONLY'
+        : allStemsExtendedOnlyDisputed
+          ? 'B3_UNANIMOUS_EXTENDED_DISPUTED'
+          : hasB3DisputedStem
+            ? 'MIXED_WITH_DISPUTED_D3'
+            : 'MIXED_UNANIMOUS_AND_EXTENDED_DISPUTED',
     targetPalaceLayer: TARGET_PALACE_LAYER_LOCK,
     contextualPolarity: {
       universalPolarityAllowed: false,
@@ -1776,8 +1824,10 @@ function buildCarrierSemanticCatalog() {
         starEntries.length === 0
           ? 'NEVER_CARRIES_TU_HOA_UNANIMOUS_10_PROFILES'
           : starEntries.every((e) => e.originatingAgreementSummary === 'DISPUTED_D3_ONLY')
-            ? 'DISPUTED_PROFILES_ONLY_CARRIER'
-            : 'ACTIVE_TU_HOA_CARRIER',
+            ? 'DISPUTED_D3_PROFILES_ONLY_CARRIER'
+            : starEntries.every((e) => e.originatingAgreementSummary === 'B3_UNANIMOUS_EXTENDED_DISPUTED')
+              ? 'B3_UNANIMOUS_EXTENDED_DISPUTED_CARRIER'
+              : 'ACTIVE_TU_HOA_CARRIER',
       applicableHoaTypes: starEntries.map((e) => e.hoaType),
       entryIds: starEntries.map((e) => e.entryId),
       entries: starEntries,
@@ -1797,6 +1847,13 @@ function buildCarrierSemanticCatalog() {
     }
   }
 
+  const disputedOnlyCarriers = Object.values(carriersByStarId)
+    .filter((c) => c.carrierStatus === 'DISPUTED_D3_PROFILES_ONLY_CARRIER')
+    .map((c) => c.starId);
+  const extendedDisputedOnlyCarriers = Object.values(carriersByStarId)
+    .filter((c) => c.carrierStatus === 'B3_UNANIMOUS_EXTENDED_DISPUTED_CARRIER')
+    .map((c) => c.starId);
+
   const payload = {
     ...TU_HOA_SEMANTIC_CATALOG_GOVERNANCE_LOCKS,
     carrierInventory: {
@@ -1804,7 +1861,8 @@ function buildCarrierSemanticCatalog() {
       majorCarrierCount: MAJOR_14_SET.size,
       supportingCarrierCount: SUPPORTING_4_SET.size,
       zeroHoaMajorStars: ['that_sat'],
-      disputedOnlyCarriers: ['thien_tuong', 'thien_phu', 'ta_phu'],
+      disputedOnlyCarriers,
+      extendedDisputedOnlyCarriers,
       totalSemanticEntries: SEMANTIC_ENTRY_DEFINITIONS.length,
     },
     carriersByStarId,
@@ -2161,7 +2219,7 @@ export function evaluateChartTuHoaSemantics(rawChartOrBirth, rawOptions = {}) {
 
   const stemIndex = chart.lunar.canIndex;
   const stemName = THIEN_CAN[stemIndex];
-  const cucNumber = chart.lunar.cucNumber ?? null;
+  const cucNumber = chart.cuc?.number ?? chart.lunar?.cucNumber ?? null;
 
   const palaceByBranch = new Map();
   const starPlacement = new Map();
