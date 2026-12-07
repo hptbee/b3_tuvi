@@ -1,0 +1,224 @@
+{
+  "schema": "b3.research-wave26.fd-p3-28-release-ready-handoff/1",
+  "ok": true,
+  "priority": "P0",
+  "formationId": "combo_28",
+  "definitionId": "FD-P3-28",
+  "candidateId": "P3C-28-02",
+  "unitId": "P3:formation:phiem_thuy_dao_hoa:1",
+  "formationName": "Phiếm Thủy Đào Hoa",
+  "verifiedPins": {
+    "definitionDigestV1": "3bfde274f0571f11f7dacf17f8fa0729f87b1abdcbd990ecdde49b3067a4e8cd",
+    "expectedDefinitionDigestV1": "3bfde274f0571f11f7dacf17f8fa0729f87b1abdcbd990ecdde49b3067a4e8cd",
+    "t1PhuGiai84PassageDigest": "82b1bb7a381221602ea04155878d91d722117636feba4561f3a31168a3a48d7d",
+    "expectedPassageDigest": "82b1bb7a381221602ea04155878d91d722117636feba4561f3a31168a3a48d7d",
+    "t1Decision28Sha256": "b335b81b52e2b264eaf8d7d243c3dd2308a0f8d6853f4fd2ce401d46664ff6fb",
+    "j1145ComparativeSha256": "0f03f83c2a270c04ba9411204ab7aee540145a3db4327fdde3fe46b77fdcc77a",
+    "j2278ComparativeSha256": "b6d230e17c6adf95244ea5388b1ab963f41da69ca3f3edd8a1423ee3fff2e4cd",
+    "d2DelegatedRecordPath": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+    "d2DelegatedRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+    "liveAuthorityV2Base": "e66d483bd6d244bee657a0181f06be2f9faf6b64",
+    "liveActiveD2Keys": [
+      "MDC-D2/1#D2-DIGEST",
+      "MDC-D2/1#D2-STRUCT",
+      "MDC-D2/1#D2-UNIT"
+    ],
+    "liveActiveD8aKeys": [
+      "MDC-D8A/1#D8A-SOLO"
+    ],
+    "currentReviewBundleContentDigest": "bb44c3ba7ba924ad7b91915a1239ff97942c91bb2ef4bd0ec0d8f8d7af950814",
+    "currentReviewBundleDigest": "30ed703f51746cd98884ebc3849c7b1e5d855bd3bb7354d6e7f0ae0e1448ee12",
+    "pinsVerified": true
+  },
+  "citationScopingCleanupRecommendation": {
+    "issueDetected": true,
+    "currentState": "Every sentenceMap row in candidate.authored.json lists comparative witnesses J1:145 (0f03f83c...) and J2:278 (b6d230e1...) alongside T1-PHU-GIAI-84.",
+    "recommendedActionForAnti1": "Retain J1:145 and J2:278 in comparativeWitnesses metadata only; scope sentenceMap[].sourceIds strictly to T1-PHU-GIAI-84 (plus T1-DECISION-28 / D2-CONTRACT / D8A-ADOPTION / EDITORIAL-POLICY where applicable) so editorial review Q1 verifies strict single-source provenance without cross-source conflation.",
+    "recomputeRequiredAfterCleanup": "Recompute contentDigest and bundleDigest via buildP3PilotReviewBundle() before submitting to carbon-high-editorial Q1-Q8."
+  },
+  "staleReadinessGateFinding": {
+    "location": "backend/src/knowledge/semantics/interpretationV3/p3FormationPilotReadiness.js:695",
+    "observedBehaviorWithNullAuthority": "BLOCKED_PENDING_ADOPTION",
+    "observedSimulatedWithLiveKeysNoReview": "WITHHELD_PENDING_EDITORIAL_REVIEW",
+    "defectDescription": "evaluateP3PilotRuntimeGate() hardcodes status: BLOCKED_PENDING_ADOPTION even if a live Scope-004 authority capability with MDC-D2/1 active keys is passed.",
+    "exactPatchBlueprint": [
+      "Step 1 (p3FormationPilotReadiness.js): Derive status dynamically from d2Auth.adopted && eligibility.eligibleForUnit -> READY_FOR_EDITORIAL_REVIEW (keep BLOCKED_PENDING_ADOPTION whenever MDC-D2/1 is missing; keep publication: WITHHELD and interpretationAllowed: false).",
+      "Step 2 (candidate.authored.json): Apply citation-scoping cleanup keeping J1:145 and J2:278 comparative-only and scoping sentenceMap strictly to T1-PHU-GIAI-84.",
+      "Step 3 (Editorial Review): Submit regenerated review bundle to independent default-tier reviewer carbon-high-editorial (gemini-4-carbon-high) for Q1-Q8 verdict bound to exact contentDigest and definitionDigestV1.",
+      "Step 4 (v3Release Registration): Upon APPROVE verdict, register P3:formation:phiem_thuy_dao_hoa:1 in backend/src/knowledge/v3Release/v3-release.v1.json and wire formation evaluation in v3Runtime.js without auto-releasing any other combo.",
+      "Step 5 (Peer Display D2-R6/R7): Anchor strictly to menh via attachFormationToPalace(..., via: ANCHOR) and display beside single-star tham_lang / liem_trinh readings via formationStarPeers with precedence: NONE, netting: false, suppression: false."
+    ]
+  },
+  "controls": {
+    "positive": [
+      {
+        "controlId": "POS-1-TY-SOLO-THAM-KINH",
+        "birthInput": {
+          "year": 1962,
+          "month": 9,
+          "day": 15,
+          "hour": 18,
+          "gender": 1
+        },
+        "menhBranch": "Tí",
+        "v3Status": "APPLIES",
+        "declarativePrimaryState": "FULLY_SATISFIED_THANH_CACH",
+        "declarativeActiveStates": [
+          "BASE_STRUCTURAL_PRESENT",
+          "FULLY_SATISFIED_THANH_CACH"
+        ],
+        "verified": true
+      },
+      {
+        "controlId": "POS-2-HOI-LIEM-THAM-DA",
+        "birthInput": {
+          "year": 1973,
+          "month": 2,
+          "day": 15,
+          "hour": 6,
+          "gender": 1
+        },
+        "menhBranch": "Hợi",
+        "v3Status": "APPLIES",
+        "declarativePrimaryState": "FULLY_SATISFIED_THANH_CACH",
+        "declarativeActiveStates": [
+          "BASE_STRUCTURAL_PRESENT",
+          "FULLY_SATISFIED_THANH_CACH"
+        ],
+        "verified": true
+      }
+    ],
+    "negative": [
+      {
+        "controlId": "NEG-1-HOI-LIEM-THAM-NO-DA-KINH",
+        "birthInput": {
+          "year": 1960,
+          "month": 3,
+          "day": 15,
+          "hour": 8,
+          "gender": 1
+        },
+        "menhBranch": "Hợi",
+        "v3Status": "DOES_NOT_APPLY",
+        "declarativePrimaryState": "PARTIALLY_SATISFIED",
+        "declarativeActiveStates": [
+          "BASE_STRUCTURAL_PRESENT",
+          "PARTIALLY_SATISFIED"
+        ],
+        "verified": true
+      },
+      {
+        "controlId": "NEG-2-TY-SOLO-THAM-NO-KINH-DA",
+        "birthInput": {
+          "year": 1961,
+          "month": 2,
+          "day": 15,
+          "hour": 4,
+          "gender": 1
+        },
+        "menhBranch": "Tí",
+        "v3Status": "DOES_NOT_APPLY",
+        "declarativePrimaryState": "PARTIALLY_SATISFIED",
+        "declarativeActiveStates": [
+          "BASE_STRUCTURAL_PRESENT",
+          "PARTIALLY_SATISFIED"
+        ],
+        "verified": true
+      }
+    ],
+    "adversarial": [
+      {
+        "controlId": "ADV-1-AUTHORITY-SPOOF-REJECTED",
+        "pilotGateStatus": "BLOCKED",
+        "pilotGateReasons": [
+          "AUTHORITY_SPOOF_REJECTED"
+        ],
+        "declarativeOk": false,
+        "declarativeReasons": [
+          "AUTHORITY_SPOOF_REJECTED"
+        ],
+        "verified": true
+      },
+      {
+        "controlId": "ADV-2-WRONG-PALACE-TY-NO-BOC",
+        "birthInput": {
+          "year": 1962,
+          "month": 2,
+          "day": 15,
+          "hour": 14,
+          "gender": 1
+        },
+        "menhBranch": "Mùi",
+        "v3Status": "DOES_NOT_APPLY",
+        "declarativePrimaryState": "NOT_APPLICABLE",
+        "verified": true
+      },
+      {
+        "controlId": "ADV-3-SYNTHETIC-COHOST-CONTROL",
+        "fromPilotReadiness": {
+          "menhBranchId": 1,
+          "majorStarIds": [
+            "tham_lang",
+            "tu_vi"
+          ],
+          "status": "DOES_NOT_APPLY",
+          "verified": true
+        },
+        "verified": true
+      },
+      {
+        "controlId": "ADV-4-FX02-CU-MON-EXCLUSION",
+        "birthInput": {
+          "year": 1972,
+          "month": 11,
+          "day": 15,
+          "hour": 22,
+          "gender": 1
+        },
+        "menhBranch": "Tí",
+        "fd28Status": "DOES_NOT_APPLY",
+        "fx02ExclusionCheck": {
+          "exclusionId": "FX-02",
+          "state": "CONSISTENT",
+          "left": "FD-P3-27",
+          "right": "FD-P3-28"
+        },
+        "conflicts": [],
+        "verified": true
+      }
+    ],
+    "unresolvedCalendar": [
+      {
+        "controlId": "UNRES-1-LUNAR-YEAR-BOUNDARY-UNCERTAIN",
+        "birthInput": {
+          "year": 2117,
+          "month": 2,
+          "day": 1,
+          "hour": 12,
+          "gender": 1
+        },
+        "isB3LunarYearUncertain": true,
+        "declarativeOk": false,
+        "declarativePrimaryState": "EXPLICITLY_UNRESOLVED",
+        "reasonCodes": [
+          "LUNAR_YEAR_BOUNDARY_UNCERTAIN"
+        ],
+        "verified": true
+      }
+    ]
+  },
+  "allControlsVerified": true,
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "httpRoutes": false,
+  "scoring": "NONE",
+  "netting": false,
+  "winner": null,
+  "winnerProfileId": null,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "artifactSha256": "a82651e49a82285b0aeebb48f5cb2b637bb3fd53b769ae6b0666c6e9a67369ae"
+}

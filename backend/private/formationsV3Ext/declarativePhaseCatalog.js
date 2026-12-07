@@ -1,0 +1,1439 @@
+// Declarative Per-Formation AST Phase Catalog (`b3.formations-ast.declarative-phase-catalog/1`).
+//
+// Additive-only private Layer-2 structural module under `backend/private/formationsV3Ext/`:
+// - Encodes 18 key formations as declarative AST phase specs (`baseStructure`,
+//   `establishment`, `reinforcement`, `breaker`, `transformation`, `rescue`) evaluated
+//   strictly through `evaluateTreeV3Ext` and normalized through `computeCanonicalLifecycleState`,
+//   eliminating procedural-vs-AST drift.
+// - Covers:
+//     * P0 Pilot (1): `FD-P3-28` (`combo_28`, Phiem Thuy Dao Hoa)
+//     * Tier-1 D2P-3 Cohort (3): `FD-V07` (`combo_07`), `FD-V12A` (`combo_12`), `FD-V55A` (`combo_55`)
+//     * Tier-2 Ming W1 `pureGeometrySpecs7` Cohort (7): `patterns-19/20`, `dinggui-04/05/18`, `dingfu-03/05`
+//     * Wave 12/16/24/25 Flagship Contrasts (7): `combo_01`, `combo_10`, `combo_15`,
+//       `combo_22`, `combo_41a`, `combo_44`, `combo_46`
+//
+// Strictly INERT / WITHHELD: zero public exposure, zero HTTP routes, zero scoring/netting,
+// interpretationAllowed strictly false, sourceAuthentication/rights strictly UNRESOLVED.
+
+import { types } from 'node:util';
+import { PALACE_FUNCTION_ORDER } from '../../src/engine/palaceCatalog.js';
+import { isB3LunarYearUncertain } from '../../src/calendar/b3Calendar.js';
+import { formationChartRecord } from '../../src/knowledge/semantics/formationsV3/chartFacts.js';
+import { M, N, U } from '../../src/knowledge/semantics/formationsV3/status.js';
+import {
+    validateTreeV3Ext,
+    isInertSpecProbeToken,
+} from './schemaAndAuthority.js';
+import {
+    prepareFormationChartV3Ext,
+    formationChartRecordV3Ext,
+} from './operatorsBasicExt.js';
+import { evaluateTreeV3Ext } from './evaluateExt.js';
+import {
+    CANONICAL_LIFECYCLE_GOVERNANCE_LOCKS,
+    computeCanonicalLifecycleState,
+} from './canonicalLifecycleEngine.js';
+
+const deepFreeze = (value, seen = new WeakSet()) => {
+    if (value !== null && typeof value === 'object' && !seen.has(value)) {
+        seen.add(value);
+        if (!Object.isFrozen(value)) {
+            for (const key of Object.getOwnPropertyNames(value)) {
+                deepFreeze(value[key], seen);
+            }
+            Object.freeze(value);
+        }
+    }
+    return value;
+};
+
+const uniqueSorted = (items) => [...new Set(items.filter((x) => typeof x === 'string' && x.length > 0))].sort();
+const uniqueOrdered = (items) => [...new Set(items.filter((x) => typeof x === 'string' && x.length > 0))];
+
+export const DECLARATIVE_PHASE_CATALOG_SCHEMA = 'b3.formations-ast.declarative-phase-catalog/1';
+
+const FORBIDDEN_PROTO_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+const SPOOF_KEYS = new Set([
+    'approved', 'authorized', 'ownerAuthorized', 'releaseAuthorized',
+    'bypassAuthority', 'bypassD2', 'bypassGates', 'overrideAuthority',
+    'forceRelease', 'forceApplies', 'grantPublication', 'publicRelease',
+    'interpretationAllowed', 'publication', 'editorialRelease', 'publicExposure',
+    'winner', 'winnerProfileId', 'score', 'scores', 'weight', 'rank',
+]);
+const ALLOWED_EVAL_OPTIONS = new Set([
+    'probeToken',
+    'tuHoaProfileId',
+    'schoolProfileId',
+    'hour',
+    'hourBranch',
+    'chiHour',
+    'yearStem',
+    'canYear',
+    'birthContext',
+    'birthTime',
+    'birthStem',
+    'gender',
+    'provenance',
+    'adverseSignals',
+    'polarityContrastSignals',
+]);
+
+function isPlainRecord(value) {
+    if (value === null || typeof value !== 'object' || types.isProxy(value) || Array.isArray(value)) return false;
+    const proto = Object.getPrototypeOf(value);
+    return proto === Object.prototype || proto === null;
+}
+
+function hasHostileDescriptors(obj, seen = new WeakSet(), depth = 0) {
+    if (obj === null || typeof obj !== 'object') return false;
+    if (types.isProxy(obj) || depth > 12) return true;
+    if (seen.has(obj)) return true;
+    seen.add(obj);
+    try {
+        if (!Array.isArray(obj)) {
+            const proto = Object.getPrototypeOf(obj);
+            if (proto !== Object.prototype && proto !== null) return true;
+        }
+        if (Object.getOwnPropertySymbols(obj).length > 0) return true;
+        for (const k of Object.getOwnPropertyNames(obj)) {
+            if (FORBIDDEN_PROTO_KEYS.has(k)) return true;
+            const d = Object.getOwnPropertyDescriptor(obj, k);
+            if (!d || d.get !== undefined || d.set !== undefined) return true;
+            if (!Array.isArray(obj) && !d.enumerable) return true;
+            if (d.value !== null && typeof d.value === 'object') {
+                if (hasHostileDescriptors(d.value, seen, depth + 1)) return true;
+            }
+        }
+        return false;
+    } catch {
+        return true;
+    }
+}
+
+function phaseSpec({ predicateId, ast, sourceSupported = true, evidenceRefs = [], blockingContracts = [] }) {
+    return {
+        predicateId,
+        ast,
+        sourceSupported,
+        evidenceRefs,
+        blockingContracts,
+    };
+}
+
+function buildCombo46Breaker12PalaceTptcAst() {
+    return {
+        op: 'or',
+        items: PALACE_FUNCTION_ORDER.map((palaceId) => ({
+            op: 'and',
+            items: [
+                { op: 'stars_in_zone', target: palaceId, starIds: ['van_khuc', 'cu_mon'], at: 'target', quantifier: 'all' },
+                { op: 'branch', target: palaceId, branches: ['Ngọ', 'Tuất'] },
+                { op: 'stars_in_zone', target: palaceId, starIds: ['kinh_duong', 'da_la'], at: 'tam_phuong_tu_chinh', quantifier: 'any' },
+            ],
+        })),
+    };
+}
+
+const RAW_DECLARATIVE_PHASE_SPECS = [
+    // =========================================================================
+    // 1. P0 Pilot (1): FD-P3-28 (combo_28)
+    // =========================================================================
+    {
+        specId: 'DPC-P0-FD-P3-28',
+        formationId: 'combo_28',
+        definitionId: 'FD-P3-28',
+        cohort: 'P0_PILOT',
+        name: 'Phiếm Thủy Đào Hoa',
+        anchors: ['menh'],
+        requiredContracts: ['MDC-D2/1#D2-STRUCT', 'MDC-D2/1#D2-DIGEST', 'MDC-D2/1#D2-UNIT'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'FD-P3-28:base',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'menh', branches: ['Hợi', 'Tý'] },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['tham_lang'], at: 'target', quantifier: 'all' },
+                    ],
+                },
+                sourceSupported: true,
+                evidenceRefs: ['docs/knowledge/passages/phiem-thuy-dao-hoa/span.txt#T1-PHU-GIAI-84'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'FD-P3-28:establishment',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'menh', branches: ['Hợi', 'Tý'] },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['tham_lang'], at: 'target', quantifier: 'all' },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['kinh_duong', 'da_la'], at: 'target', quantifier: 'any' },
+                    ],
+                },
+                sourceSupported: true,
+                evidenceRefs: [
+                    'docs/knowledge/passages/phiem-thuy-dao-hoa/span.txt#T1-PHU-GIAI-84',
+                    'docs/knowledge/decisions/phiem-thuy-dao-hoa.json#T1-DECISION-28',
+                ],
+            }),
+            reinforcement: null,
+            breaker: null,
+            transformation: null,
+            rescue: null,
+        },
+    },
+
+    // =========================================================================
+    // 2. Tier-1 D2P-3 Conflict Tie-Break Cohort (3): FD-V07, FD-V12A, FD-V55A
+    // =========================================================================
+    {
+        specId: 'DPC-T1-FD-V07',
+        formationId: 'combo_07',
+        definitionId: 'FD-V07A',
+        cohort: 'TIER1_D2P3',
+        name: 'Cự Nhật Đồng Cung',
+        anchors: ['menh'],
+        requiredContracts: ['MDC-D2/1', 'D2P-3_CONFLICT_TIEBREAK'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'FD-V07:base',
+                ast: { op: 'stars_in_zone', target: 'menh', starIds: ['cu_mon', 'thai_duong'], at: 'target', quantifier: 'any' },
+                sourceSupported: true,
+                evidenceRefs: ['docs/knowledge/passages/cu-nhat-dong-cung/span.txt#phu-giai/88'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'FD-V07:establishment',
+                ast: { op: 'stars_in_zone', target: 'menh', starIds: ['cu_mon', 'thai_duong'], at: 'target', quantifier: 'all' },
+                sourceSupported: true,
+                evidenceRefs: [
+                    'docs/knowledge/passages/cu-nhat-dong-cung/span.txt#phu-giai/88',
+                    'docs/knowledge/decisions/cu-nhat-dong-cung.json',
+                ],
+            }),
+            reinforcement: null,
+            breaker: null,
+            transformation: null,
+            rescue: null,
+        },
+    },
+    {
+        specId: 'DPC-T1-FD-V12A',
+        formationId: 'combo_12',
+        definitionId: 'FD-V12A',
+        cohort: 'TIER1_D2P3',
+        name: 'Tham Vũ Đồng Hành',
+        anchors: ['menh'],
+        requiredContracts: ['MDC-D2/1', 'D2P-3_CONFLICT_TIEBREAK'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'FD-V12A:base',
+                ast: { op: 'stars_in_zone', target: 'menh', starIds: ['tham_lang', 'vu_khuc'], at: 'target', quantifier: 'all' },
+                sourceSupported: true,
+                evidenceRefs: ['docs/knowledge/passages/tham-vu-dong-hanh/span.txt#phu-giai/83'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'FD-V12A:establishment',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'menh', branches: ['Sửu', 'Mùi'] },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['tham_lang', 'vu_khuc'], at: 'target', quantifier: 'all' },
+                    ],
+                },
+                sourceSupported: true,
+                evidenceRefs: [
+                    'docs/knowledge/passages/tham-vu-dong-hanh/span.txt#phu-giai/83',
+                    'docs/knowledge/decisions/tham-vu-dong-hanh.json',
+                ],
+            }),
+            reinforcement: null,
+            breaker: null,
+            transformation: null,
+            rescue: null,
+        },
+    },
+    {
+        specId: 'DPC-T1-FD-V55A',
+        formationId: 'combo_55',
+        definitionId: 'FD-V55A',
+        cohort: 'TIER1_D2P3',
+        name: 'Nhật Lệ Trung Thiên',
+        anchors: ['menh'],
+        requiredContracts: ['MDC-D2/1', 'D2P-3_CONFLICT_TIEBREAK'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'FD-V55A:base',
+                ast: { op: 'stars_in_zone', target: 'menh', starIds: ['thai_duong'], at: 'target', quantifier: 'all' },
+                sourceSupported: true,
+                evidenceRefs: ['docs/knowledge/passages/nhat-le-trung-thien/span.txt#phu-giai/70'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'FD-V55A:establishment',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'menh', branches: ['Ngọ'] },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['thai_duong'], at: 'target', quantifier: 'all' },
+                    ],
+                },
+                sourceSupported: true,
+                evidenceRefs: [
+                    'docs/knowledge/passages/nhat-le-trung-thien/span.txt#phu-giai/70',
+                    'docs/knowledge/decisions/nhat-le-trung-thien.json',
+                ],
+            }),
+            reinforcement: null,
+            breaker: null,
+            transformation: null,
+            rescue: null,
+        },
+    },
+
+    // =========================================================================
+    // 3. Tier-2 Ming W1 pureGeometrySpecs7 Cohort (7)
+    // =========================================================================
+    {
+        specId: 'DPC-T2-PATTERNS-19',
+        formationId: 'patterns-19',
+        definitionId: 'W3-PURE-01-PATTERNS-19',
+        cohort: 'TIER2_W1_PURE_GEOMETRY',
+        name: 'Phụ Bật Giáp Mệnh',
+        anchors: ['menh'],
+        requiredContracts: ['MDC-D2/1', 'W1_PRIMARY_REVIEW_AND_CATALOG_REGISTRATION'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'patterns-19:base',
+                ast: { op: 'flank_any', target: 'menh', starIds: ['ta_phu', 'huu_bat'] },
+                sourceSupported: true,
+                evidenceRefs: ['w1_tongyuan_E.txt:L168', 'w1_shisi_A.txt:L21-25'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'patterns-19:establishment',
+                ast: { op: 'flank_split', target: 'menh', starIds: ['ta_phu', 'huu_bat'] },
+                sourceSupported: true,
+                evidenceRefs: ['w1_tongyuan_E.txt:L168', 'w1_shisi_A.txt:L21-25', 'w1_shisi_B.txt:L17-21'],
+            }),
+            reinforcement: null,
+            breaker: null,
+            transformation: null,
+            rescue: null,
+        },
+    },
+    {
+        specId: 'DPC-T2-PATTERNS-20',
+        formationId: 'patterns-20',
+        definitionId: 'W3-PURE-02-PATTERNS-20',
+        cohort: 'TIER2_W1_PURE_GEOMETRY',
+        name: 'Xương Khúc Giáp Mệnh',
+        anchors: ['menh'],
+        requiredContracts: ['MDC-D2/1', 'W1_PRIMARY_REVIEW_AND_CATALOG_REGISTRATION'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'patterns-20:base',
+                ast: { op: 'flank_any', target: 'menh', starIds: ['van_xuong', 'van_khuc'] },
+                sourceSupported: true,
+                evidenceRefs: ['w1_tongyuan_E.txt', 'w1_shisi_A.txt:L21-25'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'patterns-20:establishment',
+                ast: { op: 'flank_split', target: 'menh', starIds: ['van_xuong', 'van_khuc'] },
+                sourceSupported: true,
+                evidenceRefs: ['w1_tongyuan_E.txt', 'w1_gusui_G.txt', 'w1_shisi_A.txt:L21-25'],
+            }),
+            reinforcement: null,
+            breaker: null,
+            transformation: null,
+            rescue: null,
+        },
+    },
+    {
+        specId: 'DPC-T2-DINGGUI-04',
+        formationId: 'dinggui-04',
+        definitionId: 'W3-PURE-03-DINGGUI-04',
+        cohort: 'TIER2_W1_PURE_GEOMETRY',
+        name: 'Nguyệt Sinh Thương Hải',
+        anchors: ['dien_trach'],
+        requiredContracts: ['MDC-D2/1', 'W1_PRIMARY_REVIEW_AND_CATALOG_REGISTRATION'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'dinggui-04:base',
+                ast: { op: 'stars_in_zone', target: 'dien_trach', starIds: ['thai_am'], at: 'target', quantifier: 'all' },
+                sourceSupported: true,
+                evidenceRefs: ['w1_dingju_C.txt#dinggui-04'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'dinggui-04:establishment',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'dien_trach', branches: ['Tý'] },
+                        { op: 'stars_in_zone', target: 'dien_trach', starIds: ['thai_am'], at: 'target', quantifier: 'all' },
+                    ],
+                },
+                sourceSupported: true,
+                evidenceRefs: ['w1_dingju_C.txt#dinggui-04'],
+            }),
+            reinforcement: null,
+            breaker: null,
+            transformation: null,
+            rescue: null,
+        },
+    },
+    {
+        specId: 'DPC-T2-DINGGUI-05',
+        formationId: 'dinggui-05',
+        definitionId: 'W3-PURE-04-DINGGUI-05',
+        cohort: 'TIER2_W1_PURE_GEOMETRY',
+        name: 'Phụ Bật Củng Chủ',
+        anchors: ['menh'],
+        requiredContracts: ['MDC-D2/1', 'W1_PRIMARY_REVIEW_AND_CATALOG_REGISTRATION'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'dinggui-05:base',
+                ast: { op: 'stars_in_zone', target: 'menh', starIds: ['tu_vi'], at: 'target', quantifier: 'all' },
+                sourceSupported: true,
+                evidenceRefs: ['w1_dingju_C.txt#dinggui-05'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'dinggui-05:establishment',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['tu_vi'], at: 'target', quantifier: 'all' },
+                        {
+                            op: 'or',
+                            items: [
+                                { op: 'stars_in_zone', target: 'menh', starIds: ['ta_phu', 'huu_bat'], at: 'tam_phuong_tu_chinh', quantifier: 'all' },
+                                { op: 'flank_split', target: 'menh', starIds: ['ta_phu', 'huu_bat'] },
+                            ],
+                        },
+                    ],
+                },
+                sourceSupported: true,
+                evidenceRefs: ['w1_dingju_C.txt#dinggui-05'],
+            }),
+            reinforcement: null,
+            breaker: null,
+            transformation: null,
+            rescue: null,
+        },
+    },
+    {
+        specId: 'DPC-T2-DINGGUI-18',
+        formationId: 'dinggui-18',
+        definitionId: 'W3-PURE-05-DINGGUI-18',
+        cohort: 'TIER2_W1_PURE_GEOMETRY',
+        name: 'Vũ Khúc Thủ Viên',
+        anchors: ['menh'],
+        requiredContracts: ['MDC-D2/1', 'W1_PRIMARY_REVIEW_AND_CATALOG_REGISTRATION'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'dinggui-18:base',
+                ast: { op: 'stars_in_zone', target: 'menh', starIds: ['vu_khuc'], at: 'target', quantifier: 'all' },
+                sourceSupported: true,
+                evidenceRefs: ['w1_dingju_C.txt:L43'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'dinggui-18:establishment',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'menh', branches: ['Mão'] },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['vu_khuc'], at: 'target', quantifier: 'all' },
+                    ],
+                },
+                sourceSupported: true,
+                evidenceRefs: ['w1_dingju_C.txt:L43'],
+            }),
+            reinforcement: null,
+            breaker: null,
+            transformation: null,
+            rescue: null,
+        },
+    },
+    {
+        specId: 'DPC-T2-DINGFU-03',
+        formationId: 'dingfu-03',
+        definitionId: 'W3-PURE-06-DINGFU-03',
+        cohort: 'TIER2_W1_PURE_GEOMETRY',
+        name: 'Tài Lộc Giáp Mã',
+        anchors: ['menh'],
+        requiredContracts: ['MDC-D2/1', 'W1_PRIMARY_REVIEW_AND_CATALOG_REGISTRATION'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'dingfu-03:base',
+                ast: { op: 'stars_in_zone', target: 'menh', starIds: ['thien_ma'], at: 'target', quantifier: 'all' },
+                sourceSupported: true,
+                evidenceRefs: ['w1_dingju_C.txt:L30'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'dingfu-03:establishment',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['thien_ma'], at: 'target', quantifier: 'all' },
+                        { op: 'flank_split', target: 'menh', starIds: ['vu_khuc', 'loc_ton'] },
+                    ],
+                },
+                sourceSupported: true,
+                evidenceRefs: ['w1_dingju_C.txt:L30'],
+            }),
+            reinforcement: null,
+            breaker: null,
+            transformation: null,
+            rescue: null,
+        },
+    },
+    {
+        specId: 'DPC-T2-DINGFU-05',
+        formationId: 'dingfu-05',
+        definitionId: 'W3-PURE-07-DINGFU-05',
+        cohort: 'TIER2_W1_PURE_GEOMETRY',
+        name: 'Nhật Nguyệt Chiếu Bích',
+        anchors: ['dien_trach'],
+        requiredContracts: ['MDC-D2/1', 'W1_PRIMARY_REVIEW_AND_CATALOG_REGISTRATION'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'dingfu-05:base',
+                ast: { op: 'stars_in_zone', target: 'dien_trach', starIds: ['thai_duong', 'thai_am'], at: 'target', quantifier: 'any' },
+                sourceSupported: true,
+                evidenceRefs: ['w1_dingju_C.txt:L31'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'dingfu-05:establishment',
+                ast: { op: 'stars_in_zone', target: 'dien_trach', starIds: ['thai_duong', 'thai_am'], at: 'target', quantifier: 'all' },
+                sourceSupported: true,
+                evidenceRefs: ['w1_dingju_C.txt:L31'],
+            }),
+            reinforcement: null,
+            breaker: null,
+            transformation: null,
+            rescue: null,
+        },
+    },
+
+    // =========================================================================
+    // 4. Wave 12/16/24/25 Flagship Contrasts (7):
+    //    combo_01, combo_10, combo_15, combo_22, combo_41a, combo_44, combo_46
+    // =========================================================================
+    {
+        specId: 'DPC-W25-COMBO-01',
+        formationId: 'combo_01',
+        definitionId: 'FD-01',
+        cohort: 'WAVE_FLAGSHIP_CONTRASTS',
+        name: 'Tử Phủ Đồng Cung',
+        anchors: ['menh'],
+        requiredContracts: ['MDC-D2/1', 'MDC-D3/1#FORMATIONS', 'D2P-7_UNDEFINED_SET'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'combo_01:base',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'menh', branches: ['Dần', 'Thân'] },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['tu_vi', 'thien_phu'], at: 'target', quantifier: 'all' },
+                    ],
+                },
+                sourceSupported: true,
+                evidenceRefs: ['docs/knowledge/passages/tu-phu-dong-cung/span.txt#phu-giai/57', 'A3-SPEC-WM22-01'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'combo_01:establishment',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'menh', branches: ['Dần', 'Thân'] },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['tu_vi', 'thien_phu'], at: 'target', quantifier: 'all' },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['ta_phu', 'huu_bat'], at: 'tam_phuong_tu_chinh', quantifier: 'all' },
+                    ],
+                },
+                sourceSupported: true,
+                evidenceRefs: ['A3-SPEC-WM22-01#establishment'],
+            }),
+            reinforcement: phaseSpec({
+                predicateId: 'combo_01:reinforcement',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['tu_vi', 'thien_phu'], at: 'target', quantifier: 'all' },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['loc_ton'], at: 'tam_phuong_tu_chinh', quantifier: 'all' },
+                    ],
+                },
+                sourceSupported: true,
+                evidenceRefs: ['A3-SPEC-WM22-01#loc_ton_tptc'],
+            }),
+            breaker: phaseSpec({
+                predicateId: 'combo_01:breaker_wave25_6sat',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['tu_vi', 'thien_phu'], at: 'target', quantifier: 'all' },
+                        {
+                            op: 'stars_in_zone',
+                            target: 'menh',
+                            starIds: ['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep'],
+                            at: 'tam_phuong_tu_chinh',
+                            quantifier: 'any',
+                        },
+                    ],
+                },
+                sourceSupported: true,
+                evidenceRefs: ['WAVE25_COMBO01_BREAKER_AST#6sat', 'A3-SPEC-WM22-01#breaker'],
+            }),
+            transformation: null,
+            rescue: phaseSpec({
+                predicateId: 'combo_01:rescue_loc_tam_hoa',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['tu_vi', 'thien_phu'], at: 'target', quantifier: 'all' },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['loc_ton'], at: 'tam_phuong_tu_chinh', quantifier: 'all' },
+                        {
+                            op: 'or',
+                            items: [
+                                { op: 'tu_hoa_on_star', huaId: 'hoa_loc', target: 'menh', at: 'tam_phuong_tu_chinh' },
+                                { op: 'tu_hoa_on_star', huaId: 'hoa_quyen', target: 'menh', at: 'tam_phuong_tu_chinh' },
+                                { op: 'tu_hoa_on_star', huaId: 'hoa_khoa', target: 'menh', at: 'tam_phuong_tu_chinh' },
+                            ],
+                        },
+                    ],
+                },
+                sourceSupported: true,
+                evidenceRefs: ['A3-SPEC-WM22-01#transformation_or_restoration'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+        },
+    },
+    {
+        specId: 'DPC-W24-COMBO-10',
+        formationId: 'combo_10',
+        definitionId: 'WF12-03',
+        cohort: 'WAVE_FLAGSHIP_CONTRASTS',
+        name: 'Nhật Chiếu Lôi Môn',
+        anchors: ['menh'],
+        requiredContracts: ['MDC-D2/1', 'MDC-D3/1#FORMATIONS', 'DN_BOUNDARY_OPEN'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'combo_10:base',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'menh', branches: ['Mão'] },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['thai_duong'], at: 'target', quantifier: 'all' },
+                    ],
+                },
+                sourceSupported: true,
+                evidenceRefs: ['A3-SPEC-WM22-04#base'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'combo_10:establishment',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'menh', branches: ['Mão'] },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['thai_duong'], at: 'target', quantifier: 'all' },
+                        { op: 'birth_time', bucket: 'DAY', boundaryPolicy: 'DN_AGREE_STRICT' },
+                    ],
+                },
+                sourceSupported: true,
+                evidenceRefs: ['A3-SPEC-WM22-04#establishment'],
+            }),
+            reinforcement: phaseSpec({
+                predicateId: 'combo_10:reinforcement',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'menh', branches: ['Mão'] },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['thai_duong'], at: 'target', quantifier: 'all' },
+                        { op: 'birth_stem', stems: ['Ất', 'Tân', 'Nhâm', 'Quý', 'Mậu'], mode: 'include' },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['ta_phu', 'huu_bat', 'van_xuong', 'van_khuc'], at: 'tam_phuong_tu_chinh', quantifier: 'any' },
+                    ],
+                },
+                sourceSupported: true,
+                evidenceRefs: ['A3-SPEC-WM22-04#transformation_or_restoration'],
+            }),
+            breaker: phaseSpec({
+                predicateId: 'combo_10:breaker',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'menh', branches: ['Mão'] },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['thai_duong'], at: 'target', quantifier: 'all' },
+                        {
+                            op: 'or',
+                            items: [
+                                { op: 'birth_time', bucket: 'NIGHT', boundaryPolicy: 'DN_AGREE_STRICT' },
+                                { op: 'tu_hoa_on_star', huaId: 'hoa_ky', sourceStarId: 'thai_duong', target: 'menh', at: 'tam_phuong_tu_chinh' },
+                            ],
+                        },
+                    ],
+                },
+                sourceSupported: true,
+                evidenceRefs: ['A3-SPEC-WM22-04#breaker'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            transformation: null,
+            rescue: null,
+        },
+    },
+    {
+        specId: 'DPC-W24-COMBO-15',
+        formationId: 'combo_15',
+        definitionId: 'WF12-06',
+        cohort: 'WAVE_FLAGSHIP_CONTRASTS',
+        name: 'Thạch Trung Ẩn Ngọc',
+        anchors: ['menh'],
+        requiredContracts: ['MDC-D2/1', 'MDC-D3/1#FORMATIONS'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'combo_15:base',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'menh', branches: ['Tý', 'Ngọ'] },
+                        { op: 'sole_major', target: 'menh', starId: 'cu_mon' },
+                    ],
+                },
+                sourceSupported: true,
+                evidenceRefs: ['A3-SPEC-WM22-06#base'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'combo_15:establishment',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'menh', branches: ['Tý', 'Ngọ'] },
+                        { op: 'sole_major', target: 'menh', starId: 'cu_mon' },
+                        { op: 'birth_stem', stems: ['Tân', 'Quý', 'Đinh', 'Kỷ'], mode: 'include' },
+                        {
+                            op: 'or',
+                            items: [
+                                { op: 'tu_hoa_on_star', huaId: 'hoa_loc', target: 'menh', at: 'tam_phuong_tu_chinh' },
+                                { op: 'tu_hoa_on_star', huaId: 'hoa_quyen', target: 'menh', at: 'tam_phuong_tu_chinh' },
+                                { op: 'tu_hoa_on_star', huaId: 'hoa_khoa', target: 'menh', at: 'tam_phuong_tu_chinh' },
+                            ],
+                        },
+                    ],
+                },
+                sourceSupported: true,
+                evidenceRefs: ['A3-SPEC-WM22-06#establishment'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            reinforcement: phaseSpec({
+                predicateId: 'combo_15:reinforcement',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'menh', branches: ['Tý', 'Ngọ'] },
+                        { op: 'sole_major', target: 'menh', starId: 'cu_mon' },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['loc_ton'], at: 'tam_phuong_tu_chinh', quantifier: 'all' },
+                    ],
+                },
+                sourceSupported: true,
+                evidenceRefs: ['A3-SPEC-WM22-06#transformation_or_restoration'],
+            }),
+            breaker: phaseSpec({
+                predicateId: 'combo_15:breaker',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'menh', branches: ['Tý', 'Ngọ'] },
+                        { op: 'sole_major', target: 'menh', starId: 'cu_mon' },
+                        {
+                            op: 'or',
+                            items: [
+                                { op: 'birth_stem', stems: ['Bính', 'Mậu'], mode: 'include' },
+                                { op: 'tu_hoa_on_star', huaId: 'hoa_ky', sourceStarId: 'cu_mon', target: 'menh', at: 'target' },
+                            ],
+                        },
+                    ],
+                },
+                sourceSupported: true,
+                evidenceRefs: ['A3-SPEC-WM22-06#breaker'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            transformation: null,
+            rescue: null,
+        },
+    },
+    {
+        specId: 'DPC-W25-COMBO-22',
+        formationId: 'combo_22',
+        definitionId: 'WF12-08',
+        cohort: 'WAVE_FLAGSHIP_CONTRASTS',
+        name: 'Tài Ấm Giáp Ấn',
+        anchors: ['menh'],
+        requiredContracts: ['MDC-D2/1', 'MDC-D3/1#FORMATIONS'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'combo_22:base',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['thien_tuong'], at: 'target', quantifier: 'all' },
+                        { op: 'relative_offset_branch', target: 'menh', starIds: ['cu_mon'], offset: -1, quantifier: 'all' },
+                        { op: 'relative_offset_branch', target: 'menh', starIds: ['thien_luong'], offset: 1, quantifier: 'all' },
+                    ],
+                },
+                sourceSupported: true,
+                evidenceRefs: ['A3-SPEC-WM22-07#base'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'combo_22:establishment',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['thien_tuong'], at: 'target', quantifier: 'all' },
+                        { op: 'relative_offset_branch', target: 'menh', starIds: ['cu_mon'], offset: -1, quantifier: 'all' },
+                        { op: 'relative_offset_branch', target: 'menh', starIds: ['thien_luong'], offset: 1, quantifier: 'all' },
+                        {
+                            op: 'or',
+                            items: [
+                                { op: 'relative_offset_branch', target: 'menh', starIds: ['hoa_loc'], offset: -1, quantifier: 'all' },
+                                { op: 'relative_offset_branch', target: 'menh', starIds: ['hoa_loc'], offset: 1, quantifier: 'all' },
+                            ],
+                        },
+                    ],
+                },
+                sourceSupported: true,
+                evidenceRefs: ['A3-SPEC-WM22-07#establishment'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            reinforcement: null,
+            breaker: phaseSpec({
+                predicateId: 'combo_22:breaker_hinh_ky_giap_an',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['thien_tuong'], at: 'target', quantifier: 'all' },
+                        { op: 'relative_offset_branch', target: 'menh', starIds: ['hoa_ky'], offset: -1, quantifier: 'all' },
+                        { op: 'relative_offset_branch', target: 'menh', starIds: ['kinh_duong', 'thien_hinh'], offset: 1, quantifier: 'any' },
+                    ],
+                },
+                sourceSupported: true,
+                evidenceRefs: ['A3-SPEC-WM22-07#breaker'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            transformation: phaseSpec({
+                predicateId: 'combo_22:transform_loc_ton_kinh_duong',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['thien_tuong'], at: 'target', quantifier: 'all' },
+                        { op: 'relative_offset_branch', target: 'menh', starIds: ['loc_ton'], offset: -1, quantifier: 'all' },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['kinh_duong'], at: 'target', quantifier: 'all' },
+                    ],
+                },
+                sourceSupported: true,
+                evidenceRefs: ['A3-SPEC-WM22-07#transformation_or_restoration'],
+            }),
+            rescue: null,
+        },
+    },
+    {
+        specId: 'DPC-W24-COMBO-41A',
+        formationId: 'combo_41a',
+        definitionId: 'WF16-05A',
+        cohort: 'WAVE_FLAGSHIP_CONTRASTS',
+        name: 'Kình Dương Nhập Miếu (Tứ Mộ)',
+        anchors: ['menh'],
+        requiredContracts: ['MDC-D2/1', 'MDC-D3/1#FORMATIONS'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'combo_41a:base',
+                ast: { op: 'stars_in_zone', target: 'menh', starIds: ['kinh_duong'], at: 'target', quantifier: 'all' },
+                sourceSupported: true,
+                evidenceRefs: ['A3-W16-COMBO41-SPLIT#base'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'combo_41a:establishment',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'menh', branches: ['Sửu', 'Thìn', 'Mùi', 'Tuất'] },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['kinh_duong'], at: 'target', quantifier: 'all' },
+                    ],
+                },
+                sourceSupported: true,
+                evidenceRefs: ['A3-W16-COMBO41-SPLIT#combo_41a_establishment'],
+            }),
+            reinforcement: null,
+            breaker: phaseSpec({
+                predicateId: 'combo_41a:breaker_host_scoped',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'menh', branches: ['Sửu', 'Thìn', 'Mùi', 'Tuất'] },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['kinh_duong'], at: 'target', quantifier: 'all' },
+                        {
+                            op: 'or',
+                            items: [
+                                { op: 'stars_in_zone', target: 'menh', starIds: ['dia_khong', 'dia_kiep'], at: 'target', quantifier: 'any' },
+                                { op: 'tu_hoa_on_star', huaId: 'hoa_ky', target: 'menh', at: 'target' },
+                            ],
+                        },
+                    ],
+                },
+                sourceSupported: true,
+                evidenceRefs: ['A3-W16-COMBO41-SPLIT#combo_41a_breaker_host_scoped'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            transformation: phaseSpec({
+                predicateId: 'combo_41a:transform_duong_hoa_tumo',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'menh', branches: ['Sửu', 'Thìn', 'Mùi', 'Tuất'] },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['kinh_duong', 'hoa_tinh'], at: 'target', quantifier: 'all' },
+                        {
+                            op: 'not',
+                            item: { op: 'stars_in_zone', target: 'menh', starIds: ['dia_khong', 'dia_kiep'], at: 'target', quantifier: 'any' },
+                        },
+                    ],
+                },
+                sourceSupported: true,
+                evidenceRefs: ['A3-W16-COMBO41-SPLIT#combo_41a_duong_hoa_tumo_transform'],
+            }),
+            rescue: null,
+        },
+    },
+    {
+        specId: 'DPC-W24-COMBO-44',
+        formationId: 'combo_44',
+        definitionId: 'W3-GATED-02-COMBO_44',
+        cohort: 'WAVE_FLAGSHIP_CONTRASTS',
+        name: 'Đế Ngộ Hung Đồ',
+        anchors: ['menh'],
+        requiredContracts: ['MDC-D2/1', 'MDC-D3/1#FORMATIONS'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'combo_44:base',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['tu_vi'], at: 'target', quantifier: 'all' },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['kinh_duong', 'da_la'], at: 'tam_phuong_tu_chinh', quantifier: 'all' },
+                    ],
+                },
+                sourceSupported: true,
+                evidenceRefs: ['ast-v3-ext-executable-specs.json#W3-GATED-02-COMBO_44'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'combo_44:establishment',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['tu_vi'], at: 'target', quantifier: 'all' },
+                        {
+                            op: 'or',
+                            items: [
+                                { op: 'tu_hoa_on_star', huaId: 'hoa_quyen', sourceStarId: 'tu_vi', target: 'menh' },
+                                { op: 'tu_hoa_on_star', huaId: 'hoa_loc', sourceStarId: 'tu_vi', target: 'menh' },
+                            ],
+                        },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['kinh_duong', 'da_la'], at: 'tam_phuong_tu_chinh', quantifier: 'all' },
+                    ],
+                },
+                sourceSupported: true,
+                evidenceRefs: ['ast-v3-ext-executable-specs.json#W3-GATED-02-COMBO_44'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            reinforcement: null,
+            breaker: null,
+            transformation: null,
+            rescue: null,
+        },
+    },
+    {
+        specId: 'DPC-W24-COMBO-46',
+        formationId: 'combo_46',
+        definitionId: 'WF16-07',
+        cohort: 'WAVE_FLAGSHIP_CONTRASTS',
+        name: 'Khúc Ám Đồng Cung',
+        anchors: ['menh'],
+        requiredContracts: ['MDC-D2/1', 'W1_PRIMARY_REVIEW_AND_CATALOG_REGISTRATION'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'combo_46:base',
+                ast: { op: 'co_host_any_palace', starIds: ['van_khuc', 'cu_mon'], quantifier: 'all' },
+                sourceSupported: true,
+                evidenceRefs: ['A3-W16-COMBO46-PARITY#establishment_any_palace', 'WS1:365,367'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'combo_46:establishment',
+                ast: { op: 'co_host_any_palace', starIds: ['van_khuc', 'cu_mon'], quantifier: 'all' },
+                sourceSupported: true,
+                evidenceRefs: ['A3-W16-COMBO46-PARITY#establishment_any_palace', 'WS1:365,367'],
+            }),
+            reinforcement: null,
+            breaker: phaseSpec({
+                predicateId: 'combo_46:breaker_12_palace_tptc',
+                ast: buildCombo46Breaker12PalaceTptcAst(),
+                sourceSupported: true,
+                evidenceRefs: ['A3-W16-COMBO46-PARITY#breaker_existing_12_palace_tptc_ast', 'WS1:365,367', 'IZ2:403'],
+            }),
+            transformation: null,
+            rescue: null,
+        },
+    },
+];
+
+// Validate every AST tree at module load so malformed specs fail loudly during testing.
+for (const spec of RAW_DECLARATIVE_PHASE_SPECS) {
+    for (const phaseName of ['baseStructure', 'establishment', 'reinforcement', 'breaker', 'transformation', 'rescue']) {
+        const phase = spec.phases[phaseName];
+        if (!phase) continue;
+        const validation = validateTreeV3Ext(phase.ast);
+        if (!validation.valid) {
+            throw new Error(
+                `DECLARATIVE_PHASE_AST_INVALID:${spec.specId}:${phaseName}:${JSON.stringify(validation.errors)}`
+            );
+        }
+    }
+}
+
+export const DECLARATIVE_PHASE_CATALOG = deepFreeze(RAW_DECLARATIVE_PHASE_SPECS);
+
+const SPEC_LOOKUP = new Map();
+for (const spec of DECLARATIVE_PHASE_CATALOG) {
+    SPEC_LOOKUP.set(spec.formationId, spec);
+    SPEC_LOOKUP.set(spec.specId, spec);
+    SPEC_LOOKUP.set(spec.definitionId, spec);
+}
+
+export function getDeclarativePhaseSpec(formationIdOrSpecId) {
+    if (typeof formationIdOrSpecId !== 'string' || formationIdOrSpecId.length === 0) return null;
+    return SPEC_LOOKUP.get(formationIdOrSpecId) ?? null;
+}
+
+function safeDataProp(obj, key) {
+    if (obj === null || typeof obj !== 'object' || types.isProxy(obj) || FORBIDDEN_PROTO_KEYS.has(key)) {
+        return { ok: false, present: false, value: undefined };
+    }
+    try {
+        const d = Object.getOwnPropertyDescriptor(obj, key);
+        if (!d) return { ok: true, present: false, value: undefined };
+        if (d.get !== undefined || d.set !== undefined) return { ok: false, present: true, value: undefined };
+        return { ok: true, present: true, value: d.value };
+    } catch {
+        return { ok: false, present: false, value: undefined };
+    }
+}
+
+function hasHostileShallowOwnProps(obj) {
+    if (obj === null || typeof obj !== 'object' || types.isProxy(obj)) return true;
+    try {
+        if (Object.getOwnPropertySymbols(obj).length > 0) return true;
+        for (const k of Object.getOwnPropertyNames(obj)) {
+            if (FORBIDDEN_PROTO_KEYS.has(k)) return true;
+            const d = Object.getOwnPropertyDescriptor(obj, k);
+            if (!d || d.get !== undefined || d.set !== undefined || !d.enumerable) return true;
+        }
+        return false;
+    } catch {
+        return true;
+    }
+}
+
+function detectCalendarUncertainty(chartObj, provenanceObj, optionsProvenance = null) {
+    if (
+        chartObj?.lunarYearUncertain === true
+        || chartObj?.calendarBoundaryUncertain === true
+        || chartObj?.calendar?.lunarYearUncertain === true
+        || chartObj?.calendar?.calendarBoundaryUncertain === true
+        || chartObj?.calendar?.certainty === 'BOUNDARY_UNCERTAIN'
+        || provenanceObj?.lunarYearUncertain === true
+        || provenanceObj?.calendarBoundaryUncertain === true
+        || optionsProvenance?.lunarYearUncertain === true
+        || optionsProvenance?.calendarBoundaryUncertain === true
+        || chartObj?.lunar?.yearBoundaryUncertain === true
+        || chartObj?.lunar?.lunarYearUncertain === true
+        || chartObj?.lunar?.calendarBoundaryUncertain === true
+    ) {
+        return { uncertain: true, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
+    }
+    const solarCandidates = [
+        chartObj?.input,
+        chartObj?.input?.solar,
+        chartObj?.birthContext?.solar,
+        chartObj?.solar,
+        chartObj?.calendar?.solar,
+    ];
+    for (const solar of solarCandidates) {
+        if (
+            solar
+            && typeof solar === 'object'
+            && Number.isInteger(solar.year)
+            && Number.isInteger(solar.month)
+            && Number.isInteger(solar.day)
+            && isB3LunarYearUncertain({ year: solar.year, month: solar.month, day: solar.day })
+        ) {
+            return { uncertain: true, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
+        }
+    }
+    return { uncertain: false, reasonCode: null };
+}
+
+function extractCanonicalBirthForwarding(options) {
+    const out = {};
+    if (options.hour !== undefined) out.hour = options.hour;
+    if (options.hourBranch !== undefined) out.hourBranch = options.hourBranch;
+    if (options.chiHour !== undefined) out.chiHour = options.chiHour;
+    if (options.yearStem !== undefined) out.yearStem = options.yearStem;
+    if (options.canYear !== undefined) out.canYear = options.canYear;
+    if (options.gender !== undefined) out.gender = options.gender;
+    if (options.birthContext !== undefined) out.birthContext = options.birthContext;
+
+    // Backwards-compatible mapping from convenience keys into canonical prepareFormationChartV3Ext keys
+    if (options.birthTime !== undefined) {
+        if (Number.isInteger(options.birthTime) && out.hour === undefined) {
+            out.hour = options.birthTime;
+        } else if (typeof options.birthTime === 'string' && out.hourBranch === undefined) {
+            out.hourBranch = options.birthTime;
+        } else if (isPlainRecord(options.birthTime)) {
+            if (options.birthTime.hour !== undefined && out.hour === undefined) out.hour = options.birthTime.hour;
+            if (options.birthTime.hourBranch !== undefined && out.hourBranch === undefined) out.hourBranch = options.birthTime.hourBranch;
+            if (options.birthTime.chiHour !== undefined && out.chiHour === undefined) out.chiHour = options.birthTime.chiHour;
+        }
+    }
+    if (options.birthStem !== undefined && out.yearStem === undefined) {
+        out.yearStem = options.birthStem;
+    }
+    return out;
+}
+
+function resolvePreparedHandle(rawChart, options) {
+    if (rawChart === null || rawChart === undefined || typeof rawChart !== 'object' || types.isProxy(rawChart)) {
+        return { ok: false, reasonCode: 'INVALID_CHART' };
+    }
+    const existingExtRecord = formationChartRecordV3Ext(rawChart);
+    if (existingExtRecord) {
+        if (existingExtRecord.valid !== true) {
+            return { ok: false, reasonCode: 'INVALID_PREPARED_HANDLE' };
+        }
+        return { ok: true, handle: rawChart, chart: existingExtRecord.chart, provenance: existingExtRecord.provenance };
+    }
+    const existingV1Record = formationChartRecord(rawChart);
+    if (existingV1Record) {
+        if (existingV1Record.valid !== true) {
+            return { ok: false, reasonCode: 'INVALID_PREPARED_HANDLE' };
+        }
+        return { ok: true, handle: rawChart, chart: existingV1Record.chart, provenance: existingV1Record.provenance };
+    }
+    if (!isPlainRecord(rawChart) || hasHostileShallowOwnProps(rawChart)) {
+        return { ok: false, reasonCode: 'HOSTILE_CHART_DESCRIPTOR' };
+    }
+    const handleProp = safeDataProp(rawChart, 'handle');
+    if (!handleProp.ok) {
+        return { ok: false, reasonCode: 'HOSTILE_CHART_DESCRIPTOR' };
+    }
+    if (handleProp.present && handleProp.value && typeof handleProp.value === 'object' && !types.isProxy(handleProp.value)) {
+        const recExt = formationChartRecordV3Ext(handleProp.value);
+        if (recExt) {
+            if (recExt.valid !== true) return { ok: false, reasonCode: 'INVALID_PREPARED_HANDLE' };
+            return { ok: true, handle: handleProp.value, chart: recExt.chart, provenance: recExt.provenance };
+        }
+        const recV1 = formationChartRecord(handleProp.value);
+        if (recV1) {
+            if (recV1.valid !== true) return { ok: false, reasonCode: 'INVALID_PREPARED_HANDLE' };
+            return { ok: true, handle: handleProp.value, chart: recV1.chart, provenance: recV1.provenance };
+        }
+        return { ok: false, reasonCode: 'INVALID_PREPARED_HANDLE' };
+    }
+    if (hasHostileDescriptors(rawChart)) {
+        return { ok: false, reasonCode: 'HOSTILE_CHART_DESCRIPTOR' };
+    }
+    const canonicalForward = extractCanonicalBirthForwarding(options);
+    const prepared = prepareFormationChartV3Ext({
+        chart: rawChart,
+        provenance: options.provenance ?? { kind: 'ENGINE_CAST' },
+        ...canonicalForward,
+    });
+    if (!prepared.valid || !prepared.handle) {
+        const firstErr = prepared.errors?.[0];
+        const errCode = typeof firstErr === 'string' ? firstErr : (firstErr?.code ?? 'CHART_PREPARATION_FAILED');
+        return { ok: false, reasonCode: errCode };
+    }
+    const rec = formationChartRecordV3Ext(prepared.handle);
+    if (!rec || rec.valid !== true) {
+        return { ok: false, reasonCode: 'INVALID_PREPARED_HANDLE' };
+    }
+    return { ok: true, handle: prepared.handle, chart: rec.chart ?? rawChart, provenance: rec.provenance ?? null };
+}
+
+function evaluateSinglePhaseAst(phase, handle, treeOptions) {
+    if (!phase) return null;
+    const res = evaluateTreeV3Ext(phase.ast, handle, treeOptions);
+    const blockedOperands = uniqueSorted(
+        (res.blocked ?? []).map((b) => b?.reasonCode ?? b?.operand).filter(Boolean)
+    );
+    const reasonCodes = uniqueOrdered([
+        ...(res.reasonCode ? [res.reasonCode] : []),
+        ...blockedOperands,
+    ]);
+    return {
+        signal: {
+            status: res.status === M || res.status === N ? res.status : U,
+            sourceSupported: phase.sourceSupported === true,
+            evidenceRefs: phase.evidenceRefs,
+            predicateId: phase.predicateId,
+            matchedStars: [],
+            matchedPalaces: uniqueSorted(res.anchors?.matched ?? []),
+            reasonCodes,
+            blockedOperands,
+        },
+        rawTreeResult: {
+            predicateId: phase.predicateId,
+            status: res.status,
+            blocked: res.blocked ?? [],
+            anchors: res.anchors ?? null,
+        },
+    };
+}
+
+/**
+ * Evaluates one formation from `DECLARATIVE_PHASE_CATALOG` strictly via `evaluateTreeV3Ext`
+ * across all declared phases, then reduces through `computeCanonicalLifecycleState`.
+ */
+export function evaluateFormationLifecycleDeclarative(chart, formationId, options = {}) {
+    if (arguments.length < 2 || arguments.length > 3) {
+        return deepFreeze({
+            schema: DECLARATIVE_PHASE_CATALOG_SCHEMA,
+            ok: false,
+            formationId: typeof formationId === 'string' ? formationId : null,
+            primaryLifecycleState: 'EXPLICITLY_UNRESOLVED',
+            activeStates: ['EXPLICITLY_UNRESOLVED'],
+            reasonCodes: ['INVALID_ARGUMENT_COUNT'],
+            bothBreakAndRescuePreserved: true,
+            contradictoryEvidencePreserved: true,
+            ...CANONICAL_LIFECYCLE_GOVERNANCE_LOCKS,
+        });
+    }
+    if (options !== undefined && (!isPlainRecord(options) || hasHostileDescriptors(options))) {
+        return deepFreeze({
+            schema: DECLARATIVE_PHASE_CATALOG_SCHEMA,
+            ok: false,
+            formationId: typeof formationId === 'string' ? formationId : null,
+            primaryLifecycleState: 'EXPLICITLY_UNRESOLVED',
+            activeStates: ['EXPLICITLY_UNRESOLVED'],
+            reasonCodes: ['INVALID_EVALUATION_OPTIONS'],
+            bothBreakAndRescuePreserved: true,
+            contradictoryEvidencePreserved: true,
+            ...CANONICAL_LIFECYCLE_GOVERNANCE_LOCKS,
+        });
+    }
+    for (const k of Object.keys(options ?? {})) {
+        if (SPOOF_KEYS.has(k)) {
+            return deepFreeze({
+                schema: DECLARATIVE_PHASE_CATALOG_SCHEMA,
+                ok: false,
+                formationId: typeof formationId === 'string' ? formationId : null,
+                primaryLifecycleState: 'EXPLICITLY_UNRESOLVED',
+                activeStates: ['EXPLICITLY_UNRESOLVED'],
+                reasonCodes: ['AUTHORITY_SPOOF_REJECTED'],
+                bothBreakAndRescuePreserved: true,
+                contradictoryEvidencePreserved: true,
+                ...CANONICAL_LIFECYCLE_GOVERNANCE_LOCKS,
+            });
+        }
+        if (!ALLOWED_EVAL_OPTIONS.has(k)) {
+            return deepFreeze({
+                schema: DECLARATIVE_PHASE_CATALOG_SCHEMA,
+                ok: false,
+                formationId: typeof formationId === 'string' ? formationId : null,
+                primaryLifecycleState: 'EXPLICITLY_UNRESOLVED',
+                activeStates: ['EXPLICITLY_UNRESOLVED'],
+                reasonCodes: [`UNKNOWN_EVALUATION_OPTION:${k}`],
+                bothBreakAndRescuePreserved: true,
+                contradictoryEvidencePreserved: true,
+                ...CANONICAL_LIFECYCLE_GOVERNANCE_LOCKS,
+            });
+        }
+    }
+
+    if (options !== undefined && Object.hasOwn(options, 'probeToken') && options.probeToken !== undefined) {
+        if (!isInertSpecProbeToken(options.probeToken)) {
+            return deepFreeze({
+                schema: DECLARATIVE_PHASE_CATALOG_SCHEMA,
+                ok: false,
+                formationId: typeof formationId === 'string' ? formationId : null,
+                primaryLifecycleState: 'EXPLICITLY_UNRESOLVED',
+                activeStates: ['EXPLICITLY_UNRESOLVED'],
+                reasonCodes: ['AUTHORITY_SPOOF_REJECTED'],
+                bothBreakAndRescuePreserved: true,
+                contradictoryEvidencePreserved: true,
+                ...CANONICAL_LIFECYCLE_GOVERNANCE_LOCKS,
+            });
+        }
+    }
+
+    const spec = getDeclarativePhaseSpec(formationId);
+    if (!spec) {
+        return deepFreeze({
+            schema: DECLARATIVE_PHASE_CATALOG_SCHEMA,
+            ok: false,
+            formationId: typeof formationId === 'string' ? formationId : null,
+            primaryLifecycleState: 'EXPLICITLY_UNRESOLVED',
+            activeStates: ['EXPLICITLY_UNRESOLVED'],
+            reasonCodes: [`UNKNOWN_DECLARATIVE_FORMATION:${String(formationId)}`],
+            bothBreakAndRescuePreserved: true,
+            contradictoryEvidencePreserved: true,
+            ...CANONICAL_LIFECYCLE_GOVERNANCE_LOCKS,
+        });
+    }
+
+    const prepared = resolvePreparedHandle(chart, options ?? {});
+    if (!prepared.ok) {
+        return deepFreeze({
+            schema: DECLARATIVE_PHASE_CATALOG_SCHEMA,
+            ok: false,
+            specId: spec.specId,
+            formationId: spec.formationId,
+            definitionId: spec.definitionId,
+            name: spec.name,
+            primaryLifecycleState: 'EXPLICITLY_UNRESOLVED',
+            activeStates: ['EXPLICITLY_UNRESOLVED'],
+            reasonCodes: [prepared.reasonCode],
+            bothBreakAndRescuePreserved: true,
+            contradictoryEvidencePreserved: true,
+            ...CANONICAL_LIFECYCLE_GOVERNANCE_LOCKS,
+        });
+    }
+
+    const cal = detectCalendarUncertainty(prepared.chart, prepared.provenance, options?.provenance ?? null);
+    if (cal.uncertain) {
+        const calLifecycle = computeCanonicalLifecycleState({
+            formationId: spec.formationId,
+            definitionId: spec.definitionId,
+            name: spec.name,
+            calendarUncertain: true,
+            calendarReasonCode: cal.reasonCode,
+        });
+        return deepFreeze({
+            schema: DECLARATIVE_PHASE_CATALOG_SCHEMA,
+            ok: false,
+            specId: spec.specId,
+            cohort: spec.cohort,
+            formationId: spec.formationId,
+            definitionId: spec.definitionId,
+            name: spec.name,
+            evaluationMode: 'DECLARATIVE_AST_V3_EXT',
+            primaryLifecycleState: calLifecycle.primaryLifecycleState,
+            activeStates: calLifecycle.activeStates,
+            lifecycle: calLifecycle,
+            phaseTreeResults: {},
+            reasonCodes: [cal.reasonCode],
+            bothBreakAndRescuePreserved: true,
+            contradictoryEvidencePreserved: true,
+            ...CANONICAL_LIFECYCLE_GOVERNANCE_LOCKS,
+        });
+    }
+
+    const treeOptions = {};
+    if (options?.probeToken && isInertSpecProbeToken(options.probeToken)) {
+        treeOptions.authority = {
+            allowInertSpecProbe: true,
+            probeToken: options.probeToken,
+        };
+        if (typeof options.tuHoaProfileId === 'string' && options.tuHoaProfileId.length > 0) {
+            treeOptions.tuHoaProfileId = options.tuHoaProfileId;
+        }
+    }
+    if (typeof options?.schoolProfileId === 'string' && options.schoolProfileId.length > 0) {
+        treeOptions.schoolProfileId = options.schoolProfileId;
+    }
+
+    const baseEval = evaluateSinglePhaseAst(spec.phases.baseStructure, prepared.handle, treeOptions);
+    const estEval = evaluateSinglePhaseAst(spec.phases.establishment, prepared.handle, treeOptions);
+    const reinfEval = evaluateSinglePhaseAst(spec.phases.reinforcement, prepared.handle, treeOptions);
+    const brkEval = evaluateSinglePhaseAst(spec.phases.breaker, prepared.handle, treeOptions);
+    const transEval = evaluateSinglePhaseAst(spec.phases.transformation, prepared.handle, treeOptions);
+    const rescueEval = evaluateSinglePhaseAst(spec.phases.rescue, prepared.handle, treeOptions);
+
+    const blockingContracts = uniqueSorted([
+        ...spec.requiredContracts,
+        ...(spec.phases.establishment?.blockingContracts ?? []),
+        ...(spec.phases.breaker?.blockingContracts ?? []),
+        ...(spec.phases.rescue?.blockingContracts ?? []),
+    ]);
+
+    const lifecycle = computeCanonicalLifecycleState({
+        formationId: spec.formationId,
+        definitionId: spec.definitionId,
+        name: spec.name,
+        sourceTaxonomy: 'FORMATIONS_V3_EXT_EVALUATE',
+        ...(baseEval ? { baseStructure: baseEval.signal } : {}),
+        ...(estEval ? { establishment: estEval.signal } : {}),
+        ...(reinfEval ? { reinforcement: reinfEval.signal } : {}),
+        ...(brkEval ? { breaker: brkEval.signal } : {}),
+        ...(transEval ? { transformation: transEval.signal } : {}),
+        ...(rescueEval ? { rescue: rescueEval.signal } : {}),
+        ...(Array.isArray(options?.adverseSignals) ? { adverseSignals: options.adverseSignals } : {}),
+        ...(Array.isArray(options?.polarityContrastSignals) ? { polarityContrastSignals: options.polarityContrastSignals } : {}),
+        blockingContracts,
+    });
+
+    return deepFreeze({
+        schema: DECLARATIVE_PHASE_CATALOG_SCHEMA,
+        ok: lifecycle.ok,
+        specId: spec.specId,
+        cohort: spec.cohort,
+        formationId: spec.formationId,
+        definitionId: spec.definitionId,
+        name: spec.name,
+        anchors: spec.anchors,
+        evaluationMode: 'DECLARATIVE_AST_V3_EXT',
+        primaryLifecycleState: lifecycle.primaryLifecycleState,
+        activeStates: lifecycle.activeStates,
+        lifecycle,
+        phaseTreeResults: {
+            baseStructure: baseEval?.rawTreeResult ?? null,
+            establishment: estEval?.rawTreeResult ?? null,
+            reinforcement: reinfEval?.rawTreeResult ?? null,
+            breaker: brkEval?.rawTreeResult ?? null,
+            transformation: transEval?.rawTreeResult ?? null,
+            rescue: rescueEval?.rawTreeResult ?? null,
+        },
+        reasonCodes: lifecycle.reasonCodes,
+        bothBreakAndRescuePreserved: true,
+        contradictoryEvidencePreserved: true,
+        ...CANONICAL_LIFECYCLE_GOVERNANCE_LOCKS,
+    });
+}
+
+/**
+ * Evaluates all 18 declarative AST phase specs on a chart in one deterministic pass.
+ */
+export function evaluateAllDeclarativeLifecycles(chart, options = {}) {
+    if (arguments.length < 1 || arguments.length > 2) {
+        return deepFreeze({
+            schema: DECLARATIVE_PHASE_CATALOG_SCHEMA,
+            ok: false,
+            totalSpecs: DECLARATIVE_PHASE_CATALOG.length,
+            results: [],
+            byFormationId: {},
+            reasonCodes: ['INVALID_ARGUMENT_COUNT'],
+            bothBreakAndRescuePreserved: true,
+            contradictoryEvidencePreserved: true,
+            ...CANONICAL_LIFECYCLE_GOVERNANCE_LOCKS,
+        });
+    }
+    const results = [];
+    const byFormationId = {};
+    let allOk = true;
+    for (const spec of DECLARATIVE_PHASE_CATALOG) {
+        const r = evaluateFormationLifecycleDeclarative(chart, spec.formationId, options);
+        results.push(r);
+        byFormationId[spec.formationId] = r;
+        if (!r.ok) allOk = false;
+    }
+    return deepFreeze({
+        schema: DECLARATIVE_PHASE_CATALOG_SCHEMA,
+        ok: allOk,
+        totalSpecs: DECLARATIVE_PHASE_CATALOG.length,
+        results,
+        byFormationId,
+        bothBreakAndRescuePreserved: true,
+        contradictoryEvidencePreserved: true,
+        ...CANONICAL_LIFECYCLE_GOVERNANCE_LOCKS,
+    });
+}
