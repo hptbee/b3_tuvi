@@ -1,0 +1,714 @@
+{
+  "artifactSha256": "3022df260dd56b9fdb0f102309df9b45f9d1cb8dadd89d0ea92157812eae0942",
+  "forbiddenEvaluativeKeysCount": 0,
+  "governanceLocks": {
+    "borrowedStarsMutateOccupancy": false,
+    "d5AuthorityState": "D5_NOT_ADOPTED",
+    "decisionOutcome": "AI_ADVISORY_NO_OWNER_ADOPTION",
+    "editorialRelease": "WITHHELD",
+    "expertVerified": false,
+    "httpRoutes": false,
+    "interpretationAllowed": false,
+    "netting": false,
+    "publicExposure": false,
+    "publication": "WITHHELD",
+    "rights": "UNRESOLVED",
+    "scoring": "NONE",
+    "sourceAuthentication": "UNRESOLVED",
+    "status": "INERT",
+    "winner": null,
+    "winnerProfileId": null
+  },
+  "hygieneAndIsolationChecks": {
+    "moduleGovernanceLocksAligned": true,
+    "privateModulesHygiene": {
+      "files": [
+        {
+          "bannedPatternHits": [],
+          "crBytes": 0,
+          "file": "backend/private/trungChau60/sixtySystemsSemanticsEngine.js",
+          "lfOnly": true,
+          "lineCount": 1340,
+          "localPathLeak": false,
+          "ok": true,
+          "under4500Lines": true
+        },
+        {
+          "bannedPatternHits": [],
+          "crBytes": 0,
+          "file": "backend/private/trungChau60/palaceApplicability60.js",
+          "lfOnly": true,
+          "lineCount": 440,
+          "localPathLeak": false,
+          "ok": true,
+          "under4500Lines": true
+        },
+        {
+          "bannedPatternHits": [],
+          "crBytes": 0,
+          "file": "backend/private/trungChau60/d5SharedPredicateSpec.js",
+          "lfOnly": true,
+          "lineCount": 802,
+          "localPathLeak": false,
+          "ok": true,
+          "under4500Lines": true
+        }
+      ],
+      "ok": true
+    },
+    "publicToPrivateIsolationVerified": {
+      "backendViolationCount": 0,
+      "frontendViolationCount": 0,
+      "nonEmptyPublicTreesVerified": true,
+      "passed": true
+    }
+  },
+  "packageId": "anti3-phase2-pr1-trung-chau-60-and-vcd-d5",
+  "phaseA60Vs63OrthogonalReconciliation": {
+    "axisATrungChau60Topology": {
+      "catalogVerified": true,
+      "formula": "60 populated systems (120 cells) + 12 VCD axes (24 cells) = 144 (12x12) bijective cells",
+      "kind": "PER_PALACE_BIJECTIVE_12X12_STAR_SYSTEM_PARTITION",
+      "orbitCount": 6,
+      "populatedCellsCount": 120,
+      "populatedSystemCount": 60,
+      "totalBijectiveCells": 144,
+      "vcdAxisCount": 12,
+      "vcdCellsCount": 24
+    },
+    "axisBSixtyThreeClassicalFormations": {
+      "catalogVerified": true,
+      "countsByCategory": {
+        "CATALOG_REMAPPED_OR_DEPRECATED": 4,
+        "MODELED_V3_CATALOG": 36,
+        "MODELED_WAVE12_PRIVATE": 12,
+        "MODELED_WAVE16_PRIVATE": 10,
+        "TEMPORALLY_DEPENDENT_D7": 1
+      },
+      "forcedSyntheticFormationsCount": 0,
+      "formula": "36 + 12 + 10 + 1 + 4 = 63 / 63",
+      "kind": "MULTI_PALACE_CLASSICAL_FORMATION_CATALOG",
+      "totalCatalogCombinations": 63,
+      "zeroOverlapVerified": true
+    },
+    "conflationAllowed": false,
+    "ok": true,
+    "orthogonalDenominatorsVerified": true,
+    "sharedIdentifierOverlapCount": 0
+  },
+  "phaseAPalaceApplicabilityAndCoverage": {
+    "blind60x12MultiplicationPrevented": true,
+    "fiveSeparateMetrics": {
+      "palaceSpecificVariantCoverage": {
+        "blind60x12MultiplicationPrevented": true,
+        "naiveCartesianDenominator": 720,
+        "prioritizedCanonicalPalacesCount": 6,
+        "prioritizedCanonicalVariants": 360,
+        "secondaryContractBoundedPalaces": [
+          "dien_trach",
+          "tat_ach",
+          "tu_tuc"
+        ],
+        "secondaryContractBoundedVariants": 94,
+        "thanDualOverlayVariants": 60,
+        "totalCanonical12PalaceVariants": 454,
+        "totalCanonical12Unvarianted": 266,
+        "unvariantedSecondaryPalaces": [
+          "phu_mau",
+          "no_boc",
+          "huynh_de"
+        ],
+        "unvariantedSecondaryVariants": 0
+      },
+      "publiclyServedCoverage": {
+        "covered": 0,
+        "denominator": 60,
+        "httpRoutes": false,
+        "publicExposure": false
+      },
+      "releaseReadyCoverage": {
+        "blockingGates": [
+          "DR-T20_PRIMARY_PRINT_COLLATION",
+          "TSV-02_SCHOOL_VARIANT_VERIFICATION",
+          "EDITORIAL_REVIEW_B3_RELEASE_POLICY_3",
+          "OWNER_DOMAIN_CONTRACTS_D1_D3_D5_SP01"
+        ],
+        "covered": 0,
+        "denominator": 60
+      },
+      "structuralSystemCoverage": {
+        "bijectiveCellsCovered": 144,
+        "bijectiveCellsDenominator": 144,
+        "populatedSystemsCovered": 60,
+        "populatedSystemsDenominator": 60,
+        "status": "STRUCTURAL_COMPLETE",
+        "vcdAxesCovered": 12,
+        "vcdAxesDenominator": 12
+      },
+      "structuredSemanticCoverage": {
+        "antiConcatenationVerified": true,
+        "covered": 60,
+        "denominator": 60,
+        "privateOnly": true,
+        "status": "INTERPRETATION_STRUCTURED_PRIVATE",
+        "vcdAxisHooksCovered": 12
+      }
+    },
+    "perCanonicalPalaceBreakdown": [
+      {
+        "applicabilityTier": "PRIORITIZED_PRIMARY_ANCHOR",
+        "applicableSystemCount": 60,
+        "isPrioritized": true,
+        "palaceId": "menh",
+        "unvariantedSystemCount": 0
+      },
+      {
+        "applicabilityTier": "STRUCTURAL_GEOMETRY_ONLY_UNVARIANTED",
+        "applicableSystemCount": 0,
+        "isPrioritized": false,
+        "palaceId": "phu_mau",
+        "unvariantedSystemCount": 60
+      },
+      {
+        "applicabilityTier": "PRIORITIZED_SPIRITUAL_MENTAL_AXIS",
+        "applicableSystemCount": 60,
+        "isPrioritized": true,
+        "palaceId": "phuc_duc",
+        "unvariantedSystemCount": 0
+      },
+      {
+        "applicabilityTier": "SECONDARY_CONTRACT_BOUNDED_SUBSET",
+        "applicableSystemCount": 27,
+        "isPrioritized": false,
+        "palaceId": "dien_trach",
+        "unvariantedSystemCount": 33
+      },
+      {
+        "applicabilityTier": "PRIORITIZED_TRIAD_WING",
+        "applicableSystemCount": 60,
+        "isPrioritized": true,
+        "palaceId": "quan_loc",
+        "unvariantedSystemCount": 0
+      },
+      {
+        "applicabilityTier": "STRUCTURAL_GEOMETRY_ONLY_UNVARIANTED",
+        "applicableSystemCount": 0,
+        "isPrioritized": false,
+        "palaceId": "no_boc",
+        "unvariantedSystemCount": 60
+      },
+      {
+        "applicabilityTier": "PRIORITIZED_OPPOSITE_AXIS",
+        "applicableSystemCount": 60,
+        "isPrioritized": true,
+        "palaceId": "thien_di",
+        "unvariantedSystemCount": 0
+      },
+      {
+        "applicabilityTier": "SECONDARY_CONTRACT_BOUNDED_SUBSET",
+        "applicableSystemCount": 32,
+        "isPrioritized": false,
+        "palaceId": "tat_ach",
+        "unvariantedSystemCount": 28
+      },
+      {
+        "applicabilityTier": "PRIORITIZED_TRIAD_WING",
+        "applicableSystemCount": 60,
+        "isPrioritized": true,
+        "palaceId": "tai_bach",
+        "unvariantedSystemCount": 0
+      },
+      {
+        "applicabilityTier": "SECONDARY_CONTRACT_BOUNDED_SUBSET",
+        "applicableSystemCount": 35,
+        "isPrioritized": false,
+        "palaceId": "tu_tuc",
+        "unvariantedSystemCount": 25
+      },
+      {
+        "applicabilityTier": "PRIORITIZED_RELATIONAL_AXIS",
+        "applicableSystemCount": 60,
+        "isPrioritized": true,
+        "palaceId": "phu_the",
+        "unvariantedSystemCount": 0
+      },
+      {
+        "applicabilityTier": "STRUCTURAL_GEOMETRY_ONLY_UNVARIANTED",
+        "applicableSystemCount": 0,
+        "isPrioritized": false,
+        "palaceId": "huynh_de",
+        "unvariantedSystemCount": 60
+      }
+    ],
+    "prioritizedPalaces": [
+      "menh",
+      "than",
+      "quan_loc",
+      "tai_bach",
+      "phuc_duc",
+      "phu_the",
+      "thien_di"
+    ],
+    "profileCount": 13,
+    "thanOverlayProfile": {
+      "applicabilityTier": "PRIORITIZED_DUAL_PALACE_OVERLAY",
+      "applicableSystemCount": 60,
+      "isDualPalaceOverlay": true,
+      "palaceId": "than"
+    }
+  },
+  "phaseASixtySystemsSemanticsVerification": {
+    "all60SystemsAntiConcatenationVerified": true,
+    "all60SystemsReleaseReadyFalse": true,
+    "allLiveEvaluationsCleanKeys": true,
+    "catalogSystemCount": 60,
+    "catalogTotal12x12Cells": 144,
+    "catalogVcdAxisCount": 12,
+    "orbit6SelfReflectedPoleCount": 8,
+    "orbitWitnessRuns": [
+      {
+        "allPalacesRLiteralOccupied": true,
+        "input": {
+          "day": 1,
+          "gender": 1,
+          "hour": 19,
+          "month": 3,
+          "year": 1990
+        },
+        "minAuxAnyPalace": 3,
+        "orbitId": "ORBIT_1_子午",
+        "phuMauPalaceVariantStatus": "UNVARIANTED_NO_SOURCE_SUPPORT",
+        "populatedPalaceCount": 10,
+        "thanResolvedCanonicalPalaceId": "tai_bach",
+        "tuViBranchId": 1,
+        "vcdPalaceCount": 2,
+        "witnessId": "W26_TV01_TY"
+      },
+      {
+        "allPalacesRLiteralOccupied": true,
+        "input": {
+          "day": 25,
+          "gender": 1,
+          "hour": 21,
+          "month": 11,
+          "year": 1992
+        },
+        "minAuxAnyPalace": 4,
+        "orbitId": "ORBIT_2_丑未",
+        "phuMauPalaceVariantStatus": "VCD_HELD_BY_D5_CONTRACT",
+        "populatedPalaceCount": 10,
+        "thanResolvedCanonicalPalaceId": "phu_the",
+        "tuViBranchId": 2,
+        "vcdPalaceCount": 2,
+        "witnessId": "W26_TV02_SUU"
+      },
+      {
+        "allPalacesRLiteralOccupied": true,
+        "input": {
+          "day": 1,
+          "gender": 1,
+          "hour": 17,
+          "month": 3,
+          "year": 1987
+        },
+        "minAuxAnyPalace": 4,
+        "orbitId": "ORBIT_3_寅申",
+        "phuMauPalaceVariantStatus": "UNVARIANTED_NO_SOURCE_SUPPORT",
+        "populatedPalaceCount": 12,
+        "thanResolvedCanonicalPalaceId": "thien_di",
+        "tuViBranchId": 3,
+        "vcdPalaceCount": 0,
+        "witnessId": "W26_TV03_DAN"
+      },
+      {
+        "allPalacesRLiteralOccupied": true,
+        "input": {
+          "day": 10,
+          "gender": 1,
+          "hour": 2,
+          "month": 1,
+          "year": 1984
+        },
+        "minAuxAnyPalace": 4,
+        "orbitId": "ORBIT_4_卯酉",
+        "phuMauPalaceVariantStatus": "UNVARIANTED_NO_SOURCE_SUPPORT",
+        "populatedPalaceCount": 10,
+        "thanResolvedCanonicalPalaceId": "phuc_duc",
+        "tuViBranchId": 4,
+        "vcdPalaceCount": 2,
+        "witnessId": "W26_TV04_MAO"
+      },
+      {
+        "allPalacesRLiteralOccupied": true,
+        "input": {
+          "day": 5,
+          "gender": 1,
+          "hour": 18,
+          "month": 1,
+          "year": 1984
+        },
+        "minAuxAnyPalace": 4,
+        "orbitId": "ORBIT_5_辰戌",
+        "phuMauPalaceVariantStatus": "UNVARIANTED_NO_SOURCE_SUPPORT",
+        "populatedPalaceCount": 10,
+        "thanResolvedCanonicalPalaceId": "thien_di",
+        "tuViBranchId": 5,
+        "vcdPalaceCount": 2,
+        "witnessId": "W26_TV05_THIN"
+      },
+      {
+        "allPalacesRLiteralOccupied": true,
+        "input": {
+          "day": 10,
+          "gender": 1,
+          "hour": 22,
+          "month": 1,
+          "year": 1984
+        },
+        "minAuxAnyPalace": 4,
+        "orbitId": "ORBIT_6_巳亥",
+        "phuMauPalaceVariantStatus": "UNVARIANTED_NO_SOURCE_SUPPORT",
+        "populatedPalaceCount": 8,
+        "thanResolvedCanonicalPalaceId": "phu_the",
+        "tuViBranchId": 6,
+        "vcdPalaceCount": 4,
+        "witnessId": "W26_TV06_TY6"
+      },
+      {
+        "allPalacesRLiteralOccupied": true,
+        "input": {
+          "day": 4,
+          "gender": 1,
+          "hour": 11,
+          "month": 1,
+          "year": 1984
+        },
+        "minAuxAnyPalace": 3,
+        "orbitId": "ORBIT_1_子午",
+        "phuMauPalaceVariantStatus": "UNVARIANTED_NO_SOURCE_SUPPORT",
+        "populatedPalaceCount": 10,
+        "thanResolvedCanonicalPalaceId": "menh",
+        "tuViBranchId": 7,
+        "vcdPalaceCount": 2,
+        "witnessId": "W26_TV07_NGO"
+      },
+      {
+        "allPalacesRLiteralOccupied": true,
+        "input": {
+          "day": 1,
+          "gender": 1,
+          "hour": 15,
+          "month": 2,
+          "year": 1984
+        },
+        "minAuxAnyPalace": 3,
+        "orbitId": "ORBIT_2_丑未",
+        "phuMauPalaceVariantStatus": "UNVARIANTED_NO_SOURCE_SUPPORT",
+        "populatedPalaceCount": 10,
+        "thanResolvedCanonicalPalaceId": "quan_loc",
+        "tuViBranchId": 8,
+        "vcdPalaceCount": 2,
+        "witnessId": "W26_TV08_MUI"
+      },
+      {
+        "allPalacesRLiteralOccupied": true,
+        "input": {
+          "day": 28,
+          "gender": 1,
+          "hour": 11,
+          "month": 2,
+          "year": 1991
+        },
+        "minAuxAnyPalace": 4,
+        "orbitId": "ORBIT_3_寅申",
+        "phuMauPalaceVariantStatus": "UNVARIANTED_NO_SOURCE_SUPPORT",
+        "populatedPalaceCount": 12,
+        "thanResolvedCanonicalPalaceId": "menh",
+        "tuViBranchId": 9,
+        "vcdPalaceCount": 0,
+        "witnessId": "W26_TV09_THAN"
+      },
+      {
+        "allPalacesRLiteralOccupied": true,
+        "input": {
+          "day": 3,
+          "gender": 1,
+          "hour": 14,
+          "month": 1,
+          "year": 1984
+        },
+        "minAuxAnyPalace": 5,
+        "orbitId": "ORBIT_4_卯酉",
+        "phuMauPalaceVariantStatus": "UNVARIANTED_NO_SOURCE_SUPPORT",
+        "populatedPalaceCount": 10,
+        "thanResolvedCanonicalPalaceId": "phuc_duc",
+        "tuViBranchId": 10,
+        "vcdPalaceCount": 2,
+        "witnessId": "W26_TV10_DAU"
+      },
+      {
+        "allPalacesRLiteralOccupied": true,
+        "input": {
+          "day": 20,
+          "gender": 1,
+          "hour": 6,
+          "month": 1,
+          "year": 1984
+        },
+        "minAuxAnyPalace": 4,
+        "orbitId": "ORBIT_5_辰戌",
+        "phuMauPalaceVariantStatus": "UNVARIANTED_NO_SOURCE_SUPPORT",
+        "populatedPalaceCount": 10,
+        "thanResolvedCanonicalPalaceId": "thien_di",
+        "tuViBranchId": 11,
+        "vcdPalaceCount": 2,
+        "witnessId": "W26_TV11_TUAT"
+      },
+      {
+        "allPalacesRLiteralOccupied": true,
+        "input": {
+          "day": 2,
+          "gender": 1,
+          "hour": 8,
+          "month": 1,
+          "year": 1984
+        },
+        "minAuxAnyPalace": 3,
+        "orbitId": "ORBIT_6_巳亥",
+        "phuMauPalaceVariantStatus": "UNVARIANTED_NO_SOURCE_SUPPORT",
+        "populatedPalaceCount": 8,
+        "thanResolvedCanonicalPalaceId": "tai_bach",
+        "tuViBranchId": 12,
+        "vcdPalaceCount": 4,
+        "witnessId": "W26_TV12_HOI"
+      }
+    ],
+    "realEngineCastDistinctSystemPolesCovered": 120,
+    "realEngineCastDistinctSystemsCovered": 60,
+    "realEngineCastDistinctVcdAxesCovered": 12,
+    "realEngineCastDistinctVcdPolesCovered": 24,
+    "semanticsAdversarialControlsPassed": true,
+    "sys55VacuumVerified": true,
+    "totalBijectiveCellsEvaluated": 144,
+    "totalPopulatedCellsEvaluated": 120,
+    "totalVcdCellsEvaluated": 24
+  },
+  "phaseCD5VoChinhDieuDecisionAndPredicate": {
+    "allEngineCastTriggerFixturesMatched": true,
+    "baseContractRef": "D5-VCD-BORROWING/v1",
+    "bijectionProof": {
+      "allPalacesRLiteralOccupiedOn93StarEngine": true,
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "consequence": "On real 93-star B3 engine charts, R_LITERAL=EMPTY is mathematically unreachable (0/518,400); D5-S1 requires an explicit owner ruling on R_MAIN vs R_SECTION vs R_LITERAL before any runtime wiring.",
+      "disjointTwelveBranchBijections": [
+        {
+          "distinctStarsPerChartExact": 12,
+          "ringName": "bac_si_ring",
+          "sourceFile": "backend/src/data/bsArray.json",
+          "starCategory": "phu_tinh",
+          "starsPerPalaceExact": 1
+        },
+        {
+          "distinctStarsPerChartExact": 12,
+          "ringName": "thai_tue_ring",
+          "sourceFile": "backend/src/engine/tuviRules.mjs",
+          "starCategory": "phu_tinh",
+          "starsPerPalaceExact": 1
+        }
+      ],
+      "minAuxAnyPalaceLowerBound": 2,
+      "proofId": "D5-PROOF-RLITERAL-0-OF-518400",
+      "readingReachabilityAcross518400Charts": {
+        "R_LITERAL_tuTucEmptyOnFullEngine": 0,
+        "R_MAIN_tuTucEmpty": 85824,
+        "R_SECTION_tuTucEmptyUnderCandidateRoster": 17241,
+        "R_SECTION_tuTucEmptyWithTuanTriet": 5090,
+        "R_SECTION_tuTucEmptyWithoutTuanTriet": 12151,
+        "d5S1MatchCountOnFullEngine": 0,
+        "d5S1NoMatchCountOnFullEngine": 432576,
+        "d5S1UnresolvedReadingDisagreesOnFullEngine": 85824
+      },
+      "tamKhongMenhVcdPartitions": {
+        "setA_tuan_triet_dia_khong": {
+          "allThreeInMenh": 204,
+          "atLeastOneInMenh": 7324,
+          "exactOneInMenh": 5316,
+          "exactTwoInMenh": 1804,
+          "totalInTptc": 12544,
+          "zeroInMenh": 5220
+        },
+        "setB_tuan_triet_thien_khong": {
+          "allThreeInMenh": 48,
+          "atLeastOneInMenh": 7464,
+          "exactOneInMenh": 5520,
+          "exactTwoInMenh": 1896,
+          "totalInTptc": 11880,
+          "zeroInMenh": 4416
+        }
+      },
+      "totalPalaceSlotsAllCharts": 6220800,
+      "totalSexagenaryCharts": 518400,
+      "twoVcdInTriadPerPalaceCount": 14400
+    },
+    "contractCandidateId": "MDC-D5/1",
+    "d5AuthorityState": "D5_NOT_ADOPTED",
+    "engineCastTriggerFixtures": [
+      {
+        "b3ContractStatus": "UNRESOLVED_D5",
+        "branchId": 3,
+        "fixtureId": "D5_FX_01_TUTUC_OCCUPIED_NO_MATCH",
+        "hasTuanOrTrietMarker": false,
+        "input": {
+          "day": 1,
+          "gender": 1,
+          "hour": 19,
+          "month": 3,
+          "year": 1990
+        },
+        "isVcd": false,
+        "matchedExpectation": true,
+        "rLiteralUnreachableConfirmedOnChart": true,
+        "readings": {
+          "R_LITERAL": "OCCUPIED",
+          "R_MAIN": "OCCUPIED",
+          "R_SECTION": "OCCUPIED"
+        },
+        "reason": "MAIN_STAR_PRESENT",
+        "trigger": "NO_MATCH"
+      },
+      {
+        "b3ContractStatus": "UNRESOLVED_D5",
+        "branchId": 8,
+        "fixtureId": "D5_FX_02_TUTUC_VCD_RSECTION_OCCUPIED_UNRESOLVED",
+        "hasTuanOrTrietMarker": false,
+        "input": {
+          "day": 1,
+          "gender": 1,
+          "hour": 6,
+          "month": 2,
+          "year": 1984
+        },
+        "isVcd": true,
+        "matchedExpectation": true,
+        "rLiteralUnreachableConfirmedOnChart": true,
+        "readings": {
+          "R_LITERAL": "OCCUPIED",
+          "R_MAIN": "EMPTY",
+          "R_SECTION": "OCCUPIED"
+        },
+        "reason": "D5_TRIGGER_READING_DISAGREES",
+        "trigger": "UNRESOLVED"
+      },
+      {
+        "b3ContractStatus": "UNRESOLVED_D5",
+        "branchId": 10,
+        "fixtureId": "D5_FX_03_TUTUC_VCD_RSECTION_EMPTY_NO_MARKER_UNRESOLVED",
+        "hasTuanOrTrietMarker": false,
+        "input": {
+          "day": 3,
+          "gender": 1,
+          "hour": 0,
+          "month": 1,
+          "year": 1986
+        },
+        "isVcd": true,
+        "matchedExpectation": true,
+        "rLiteralUnreachableConfirmedOnChart": true,
+        "readings": {
+          "R_LITERAL": "OCCUPIED",
+          "R_MAIN": "EMPTY",
+          "R_SECTION": "EMPTY_UNDER_CANDIDATE_ROSTER"
+        },
+        "reason": "D5_TRIGGER_READING_DISAGREES",
+        "trigger": "UNRESOLVED"
+      },
+      {
+        "b3ContractStatus": "UNRESOLVED_D5",
+        "branchId": 11,
+        "fixtureId": "D5_FX_04_TUTUC_VCD_RSECTION_EMPTY_WITH_MARKER_UNRESOLVED",
+        "hasTuanOrTrietMarker": true,
+        "input": {
+          "day": 16,
+          "gender": 1,
+          "hour": 6,
+          "month": 4,
+          "year": 1986
+        },
+        "isVcd": true,
+        "matchedExpectation": true,
+        "rLiteralUnreachableConfirmedOnChart": true,
+        "readings": {
+          "R_LITERAL": "OCCUPIED",
+          "R_MAIN": "EMPTY",
+          "R_SECTION": "EMPTY_UNDER_CANDIDATE_ROSTER"
+        },
+        "reason": "D5_TRIGGER_READING_DISAGREES",
+        "trigger": "UNRESOLVED"
+      }
+    ],
+    "negativeControlVerification": {
+      "brightnessShiftWitnessCount": 22,
+      "chartsCheckedCount": 16,
+      "checkedPalaceCount": 192,
+      "controls": {
+        "ncD5_01_occupancyAndD5S1bNonMutation": true,
+        "ncD5_02_oppositeBrightnessNonConflation": true,
+        "ncD5_03_schoolNonMergingAndStemNonBorrowing": true,
+        "ncD5_04_spoofedAuthorityFailClosed": true
+      },
+      "hostileGetterBlockedWithoutInvocation": true,
+      "ok": true,
+      "spoofProbeCount": 8,
+      "vcdPalaceCheckedCount": 34,
+      "violations": []
+    },
+    "requiredEvidenceCrosswalk": [
+      {
+        "currentStatus": "CANDIDATE_READY_FOR_OWNER_AND_ANTI2_COLLATION",
+        "evidenceId": "REVIEWED_R_SECTION_ROSTER",
+        "resolutionPath": "Collate all 31 candidate IDs (14 majors + 17 modifiers named in J2:601-631) against derived-juan2.txt line locators and resolve Tuần/Triệt marker reading (D5_MARKER_READING_OPEN).",
+        "sourceLine": "backend/src/knowledge/semantics/domainContracts/d5VoChinhDieu.js:61"
+      },
+      {
+        "currentStatus": "PREPARED_4_SCHOOL_SIDE_BY_SIDE_NO_WINNER",
+        "evidenceId": "SCHOOL_BINDING_FOR_BORROWING_UNIT",
+        "resolutionPath": "Bind any adopted D5-S1 borrowing evidence strictly to attributed Nam Phái Juan 2 (J2:602) without overriding VN Tam Hợp or Trung Châu; keep D5-S1b, D5-S2, D5-S3 WITHHELD.",
+        "sourceLine": "backend/src/knowledge/semantics/domainContracts/d5VoChinhDieu.js:61"
+      },
+      {
+        "currentStatus": "PENDING_ANTI2_SECOND_WITNESS_OR_OWNER_DECISION",
+        "evidenceId": "INDEPENDENT_COLLATION_OF_J2_602_OR_OWNER_ACCEPTANCE",
+        "resolutionPath": "Either collate J2:602 against a second authenticated witness of Tử Vi Đẩu Số Toàn Thư Quyển 2 Tử Tức Cung, or record an explicit no-signature owner decision accepting the secondary transcription for narrow D5-S1 evidence scope.",
+        "sourceLine": "backend/src/knowledge/semantics/domainContracts/d5VoChinhDieu.js:61"
+      },
+      {
+        "currentStatus": "VERIFIED_IN_WAVE26_WITH_BIJECTION_PROOF",
+        "evidenceId": "ENGINE_CAST_TRIGGER_FIXTURES",
+        "resolutionPath": "Real ENGINE_CAST fixtures prove NO_MATCH (occupied tu_tuc), UNRESOLVED (VCD tu_tuc with R_SECTION empty vs occupied), and 0/518,400 R_LITERAL unreachability; isolated synthetic boundary probes verify MATCH & D5_MARKER_READING_OPEN.",
+        "sourceLine": "backend/src/knowledge/semantics/domainContracts/d5VoChinhDieu.js:61"
+      }
+    ],
+    "separatedPredicateFacets": [
+      "physicalOccupancy",
+      "oppositePalaceBorrowing",
+      "trineRelationships",
+      "localSupportingStars",
+      "stemNonBorrowing",
+      "schoolComparison"
+    ],
+    "stemNonBorrowingRule": {
+      "classicalFormula": "借星不借干",
+      "doctrineRef": "BAC_PHAI_PHI_TINH_JIE_XING_BU_JIE_GAN",
+      "oppositeStemBorrowed": false,
+      "ruleSummary": "Opposite palace major stars may be inspected as cross-palace context, but the opposite palace heavenly stem NEVER transfers to the empty palace; self-transformations and flying stems remain strictly bound to the empty palace own natal stem."
+    },
+    "syntheticBoundaryProbes": {
+      "markerOnlyReason": "D5_MARKER_READING_OPEN",
+      "markerOnlyTrigger": "UNRESOLVED",
+      "matchTrigger": "MATCH",
+      "syntheticMarkerOpenBranchVerified": true,
+      "syntheticMatchBranchVerified": true
+    }
+  },
+  "schema": "b3.research-wave26.trung-chau-60-and-vcd-d5/1"
+}
