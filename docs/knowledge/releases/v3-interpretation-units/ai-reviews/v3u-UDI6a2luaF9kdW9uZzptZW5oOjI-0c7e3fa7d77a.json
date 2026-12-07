@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session 385076b2-1f42-40f9-af35-dac121d01e42, profile carbon-high-editorial, model gemini-4-carbon-high, bundle v3u-UDI6a2luaF9kdW9uZzptZW5oOjI.json, reviewedDigest 0c7e3fa7d77a17efc51433099bfab32c74496f446f3649ade20149ec3c67e4db. Cross-checked against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:L452-465 (clause L453, brightness L454-455), backend/src/data/brightness-profiles/supporting/supbr-j2-wave3.v1.json, docs/planning/adoption/pending/MDC-SUPBR/SUPPORTING_DECISION_CONTRACT_SUPBR.md, and docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_SUPCTX_S4.md.",
+  "reviewedAt": "2026-12-07T17:17:00Z",
+  "reviewedDigest": "0c7e3fa7d77a17efc51433099bfab32c74496f446f3649ade20149ec3c67e4db",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6a2luaF9kdW9uZzptZW5oOjI",
+  "summary": "Approved P2:kinh_duong:menh:2. Exact match with derived-juan2.txt L453 (Mao/Dau ham dia clause) and L454-455 brightness table; AST condition (star_present, branch [4,10], brightness ham dia) aligns cleanly with conditionVi and exclusionVi, unencoded sibling clauses are disclosed as unresolved, unfavourable polarity and Rule G caution are preserved, and sourceAuthentication/rights remain UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs[1], publicContent.exclusionVi",
+          "severity": "INFO",
+          "text": "Transparently discloses the J2:626 scribal character transposition (La Da for Da La) and why the adverse tail is left unencoded as a standalone unit while still conservatively excluding Tu Sat in host (and holding opposite Dien Trach UNRESOLVED) so the favourable base never fires over an adverse malefic placement."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID f10e4878-b0bc-4efc-8bcf-6656ce1c07a0 under profile carbon-high-editorial, model gemini-4-carbon-high, rubric b3-ai-editorial-rubric/1. Reviewed bundle v3u-UDI6dmFuX2todWM6dHVfdHVjOjI.json (reviewedDigest 578cb4bb1ac5f3f48be9e57c4955dbfab7b32df4529adc95934d9fddcc71a6db) against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:404-407 and :600-632 (primary clause line 626; section notices lines 601 and 604), docs/planning/adoption/v2/SUPBR.adoption.v2.json, docs/planning/adoption/pending/MDC-SUPBR/SUPPORTING_DECISION_CONTRACT_SUPBR.md, backend/src/data/brightness-profiles/supporting/supbr-j2-wave3.v1.json, docs/planning/adoption/v2/SUPCTX.adoption.v2.json, docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md, docs/planning/adoption/OD-H5-SCOPE-01.decision.md, backend/src/knowledge/v3Release/sectionScopeNotices.js, and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.",
+  "reviewedAt": "2026-12-07T17:45:00Z",
+  "reviewedDigest": "578cb4bb1ac5f3f48be9e57c4955dbfab7b32df4529adc95934d9fddcc71a6db",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dmFuX2todWM6dHVfdHVjOjI",
+  "summary": "Approved P2:van_khuc:tu_tuc:2 across all 7 b3-ai-editorial-rubric/1 dimensions. Primary clause J2:626 and Van Khuc brightness mapping (J2:404-407: Mieu Suu/Ti/Dau, Vuong Mao/Mui/Hoi, Dac Ty/Thin/Than, Hoa binh Dan, Ham Ngo/Tuat) match exactly. Condition AST (brightness Mieu/Vuong) and precautionary Tu Sat exclusion AST (supctx_zone_tail gia, opposite Dien Trach UNRESOLVED) match conditionVi and exclusionVi; both mandatory Tu Tuc section notices (OD-H5-SCOPE-01 J2:601 and MDC-P2SETS/1 J2:604) appear verbatim in relationNoticeVi. Rule G non-certainty fertility caution is preserved, zero raw internal IDs appear in public prose, and sourceAuthentication and rights stay UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

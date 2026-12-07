@@ -1,0 +1,59 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [
+        {
+          "locator": "v3u-UDI6a2luaF9kdW9uZzpwaHVfbWF1OjI.json#publicContent.exclusionVi",
+          "severity": "LOW",
+          "text": "Minor Kleene-and phrasing nuance: if one of Thai Duong/Thai Am lies in tam phuong/opposite (UNRESOLVED) while the other lies outside tam phuong tu chinh altogether (NO_MATCH), the conjunctive AST evaluates NO_MATCH rather than UNRESOLVED; conditionVi accurately states the hoi convention."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [
+        {
+          "locator": "v3u-UDI6a2luaF9kdW9uZzpwaHVfbWF1OjI.json#definition.clause",
+          "severity": "INFO",
+          "text": "Unlike J2:842, J2:841 omits an internal comma between hinh khac tao and hoi Nhat Nguyet; combining them under co-occupancy of Kinh Duong, Thai Duong, and Thai Am conservatively narrows applicability without over-generalising, and the unencoded cat tinh chung mien hinh tail is transparently disclosed as UNRESOLVED."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent Antigravity review session conversationId=2ebc5fa7-273e-4f7e-9820-0d5b85d2e87d; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6a2luaF9kdW9uZzpwaHVfbWF1OjI.json; reviewedDigest 22ed86bc78968b16f747563f8a37c383709ddb39f7cca21cd037b4913f6041cc; checked primary text docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:817-846 (L841, L842, L818), docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md, docs/planning/adoption/contracts-2026-12-06/SUPPORTING_DECISION_CONTRACT_COSTAR.md, backend/src/knowledge/semantics/domainContracts/supCtx.js, and backend/src/knowledge/v3Release/sectionScopeNotices.js.",
+  "reviewedAt": "2026-12-07T17:17:00Z",
+  "reviewedDigest": "22ed86bc78968b16f747563f8a37c383709ddb39f7cca21cd037b4913f6041cc",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6a2luaF9kdW9uZzpwaHVfbWF1OjI",
+  "summary": "Approved across all 7 rubric dimensions: P2:kinh_duong:phu_mau:2 faithfully encodes J2:841 under MDC-SUPCTX/1#SUP-ZONE (hoi) and MDC-COSTAR/1 (Suu/Mui co-occupancy), preserves unsoftened adverse polarity with Rule G framing, includes the verbatim OD-H5-SCOPE-01 (J2:818) Phu Mau companion notice, transparently discloses the unencoded cat tinh chung mien hinh clause as UNRESOLVED, and keeps sourceAuthentication and rights UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

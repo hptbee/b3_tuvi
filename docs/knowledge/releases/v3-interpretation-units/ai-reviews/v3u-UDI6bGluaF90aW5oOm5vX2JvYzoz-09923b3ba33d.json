@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session 8ca97335-de7f-4008-b8e7-5386359b0ae4 (profile carbon-high-editorial, model gemini-4-carbon-high) of bundle v3u-UDI6bGluaF90aW5oOm5vX2JvYzoz.json, reviewedDigest 09923b3ba33d864ae899df7cb6fa81039a348e179bdae47a6d7aeccc5411a697, cross-checked against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:712-736 (line 735), docs/planning/adoption/v2/SUPCTX.adoption.v2.json, docs/planning/adoption/v2/SUP-COSTAR.ai-delegated.v2.json, docs/planning/adoption/v2/P2-HAO.ai-delegated.v2.json, docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json, docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json, backend/src/knowledge/semantics/domainContracts/supCtx.js, and backend/src/knowledge/semantics/interpretationV3/domainContractBatch.js.",
+  "reviewedAt": "2026-12-07T17:45:00Z",
+  "reviewedDigest": "09923b3ba33d864ae899df7cb6fa81039a348e179bdae47a6d7aeccc5411a697",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6bGluaF90aW5oOm5vX2JvYzoz",
+  "summary": "Approved P2:linh_tinh:no_boc:3 across all 7 rubric dimensions. The prose faithfully renders the adverse limb at derived-juan2.txt:735 without dilution, aligns exactly with the disjunctive AST combining supctx_zone_tail (gia, adverse_only) for Dia Khong/Dia Kiep/Dai Hao/Tieu Hao and host-only star_present for Hoa Ky under multi-profile Tu Hoa agreement, transparently discloses alternative Hao school rings (Tue Pha, Pha Quan Hoa Hao, Dai Hao only), Tu Hoa stem disputes, and the unencoded brightness-dependent auspicious limb, contains zero raw internal IDs or deterministic claims, and keeps sourceAuthentication and rights UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

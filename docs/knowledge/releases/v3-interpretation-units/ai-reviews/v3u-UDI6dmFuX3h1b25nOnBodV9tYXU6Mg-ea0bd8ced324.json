@@ -1,0 +1,89 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [
+        {
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.relationNoticeVi; definition.condition",
+          "severity": "LOW",
+          "text": "conditionVi, exclusionVi, sourceExplanationVi, and relationNoticeVi match definition.condition (star_present(phu_mau, van_xuong) AND supctx_zone_tail(phu_mau, verb: \"gia\", mode: \"adverse_only\", 4 malefics: kinh_duong, da_la, hoa_tinh, linh_tinh)) and definition.exclusion (null) under MDC-SUPCTX/1#SUP-ZONE, and relationNoticeVi includes the exact verbatim OD-H5-SCOPE-01 Phu Mau J2:818 companion section notice from backend/src/knowledge/v3Release/sectionScopeNotices.js. Minor note: naming Tat Ach as the opposite palace and Giao Huu/Tu Tuc trine context would further improve specificity."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs; publicContent.conditionVi; publicContent.exclusionVi; publicContent.sourceExplanationVi; publicContent.relationNoticeVi",
+          "severity": "INFO",
+          "text": "Transparently discloses the unencoded opening clause (gia cat tinh nhap mieu vo hinh) due to absence of an adopted Van Xuong brightness table, clarifies the exact 4-malefic scope (excluding Khong Kiep per J2:836), states the application gia/kien zone convention, and preserves the unresolved status of the J2:818 luminary/day-night companion notice."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [
+        {
+          "locator": "publicContent.polarity; publicContent.paragraphs; publicContent.cautionVi",
+          "severity": "INFO",
+          "text": "Unfavourable polarity (unfavourable / UNFAVOURABLE) of hinh khac voi cha me, hao giam to nghiep, and nhi tinh dien sinh is preserved at full classical strength without euphemism or softening under OD-INTERP-02."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [
+        {
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; definition.lineage.sourceRefs",
+          "severity": "INFO",
+          "text": "Accurate attribution to Tu Vi Dau So Toan Thu quyen 2 (cung Phu Mau, J2:836; context J2:817-846 including J2:818), canonical OD-REL-04 unverified-source disclosure, zero public rights wording, zero Tan Bien laundering, and sourceAuthentication and rights recorded as UNRESOLVED."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs; publicContent.conditionVi; publicContent.sourceExplanationVi",
+          "severity": "LOW",
+          "text": "Faithfully renders derived-juan2.txt J2:836 second limb (exact 4-malefic list Duong Da Hoa Linh without Khong Kiep; huu hinh, thoai to, nhi tinh dien sinh) with zero invented claims. Minor note: paragraphs[0] renders bare gia with dong cung inside the attributed sentence, which conditionVi and sourceExplanationVi explicitly clarify as the application zone convention for gia/kien."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [
+        {
+          "locator": "publicContent.cautionVi; publicContent.relationNoticeVi",
+          "severity": "INFO",
+          "text": "cautionVi and the OD-H5-SCOPE-01 companion notice explicitly frame the harsh classical kinship wording as traditional reference and never as a certain prediction about parental health or longevity (Rule G)."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [
+        {
+          "locator": "publicContent",
+          "severity": "INFO",
+          "text": "Vietnamese prose is natural, clear, properly toned, glosses nhi tinh dien sinh cleanly, and contains zero raw Han clutter, internal contract IDs, markup, control characters, or typos."
+        }
+      ],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer read-only editorial review (Conversation ID 335b2e98-25d3-4fa9-ac2b-8b154b1c67a8, profile carbon-high-editorial, model gemini-4-carbon-high) of bundle v3u-UDI6dmFuX3h1b25nOnBodV9tYXU6Mg.json at reviewedDigest ea0bd8ced3241c047669d0bbaf6189f008c1616c79bae35e981283e868af2511 against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt (J2:817-846, J2:818, J2:836), docs/knowledge/research/v3-p2-supporting-toan-thu-explicit-exp23/explicit-exp23-units.json, docs/planning/adoption/v2/SUPCTX.adoption.v2.json, docs/planning/adoption/OD-H5-SCOPE-01.decision.md, backend/src/knowledge/v3Release/sectionScopeNotices.js, docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, and docs/tuvi/RELEASE_GOVERNANCE_V2.md.",
+  "reviewedAt": "2026-12-07T17:17:00Z",
+  "reviewedDigest": "ea0bd8ced3241c047669d0bbaf6189f008c1616c79bae35e981283e868af2511",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dmFuX3h1b25nOnBodV9tYXU6Mg",
+  "summary": "Approved. P2:van_xuong:phu_mau:2 (digest ea0bd8ced324) passes all 7 b3-ai-editorial-rubric/1 dimensions: exact J2:836 4-malefic (Tu Sat) adverse clause match without Khong Kiep, exact OD-H5-SCOPE-01 Phu Mau J2:818 notice verbatim in relationNoticeVi, faithful unsoftened kinship polarity with explicit Rule G non-certainty caution, clear disclosure of the unencoded opening brightness clause and SUP-ZONE convention, clean Vietnamese, and UNRESOLVED sourceAuthentication and rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

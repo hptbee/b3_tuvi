@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session 81535a56-4ffe-412e-9d82-93c95593745a; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6bGluaF90aW5oOm5vX2JvYzoy.json; reviewedDigest 8379ed60d1729b5622cc6524eda774d11c44a361715bf4273e9ba970a04402a4; cross-checked against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:712-736 (primary line 735), docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md, and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.",
+  "reviewedAt": "2026-12-07T17:17:00Z",
+  "reviewedDigest": "8379ed60d1729b5622cc6524eda774d11c44a361715bf4273e9ba970a04402a4",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6bGluaF90aW5oOm5vX2JvYzoy",
+  "summary": "Approved P2:linh_tinh:no_boc:2. Faithfully renders J2:735 '鈴星獨守不得力，恨主', aligns conditionVi with supctx_solo (14 main stars + 13 core minor stars with 3-way unresolved state for other core minor stars), discloses the unencoded '會吉星入廟，助主衛家' limb and separate '加空劫耗忌全欠力' unit, preserves unfavourable polarity accurately, uses natural Vietnamese without internal IDs, and keeps sourceAuthentication and rights UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

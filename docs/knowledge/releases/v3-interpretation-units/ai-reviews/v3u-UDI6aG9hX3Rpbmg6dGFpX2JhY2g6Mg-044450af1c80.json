@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session 3bb23758-36f7-4c18-b2e7-6136127d2d26; profile carbon-high-editorial; model gemini-4-carbon-high; rubric b3-ai-editorial-rubric/1; bundle v3u-UDI6aG9hX3Rpbmg6dGFpX2JhY2g6Mg.json; reviewedDigest 044450af1c8077ea1f79c18c32173befa1d94a0a47c829481af39bc7444b289c; verified against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L633-L662 (clause L659), docs/knowledge/research/v3-p2-supporting-toan-thu-explicit-exp23/explicit-exp23-units.json, docs/planning/adoption/v2/SUPCTX.adoption.v2.json, docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md, backend/src/knowledge/semantics/domainContracts/supCtx.js, and backend/src/knowledge/semantics/domainContracts/supSet.js.",
+  "reviewedAt": "2026-12-07T17:45:00Z",
+  "reviewedDigest": "044450af1c8077ea1f79c18c32173befa1d94a0a47c829481af39bc7444b289c",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6aG9hX3Rpbmg6dGFpX2JhY2g6Mg",
+  "summary": "Approved: P2:hoa_tinh:tai_bach:2 accurately renders the mixed two-sided polarity of J2:659 (火星獨守橫發橫破) without softening or netting, aligns precisely with supctx_solo evaluation (including exact 14 main stars, 12 watch minor stars, stricter alternative disclosure, and truthful co-activation disclosure with the auspicious-star unit when Thien Ma co-occurs in a VCD Tai Bach at Dan/Than/Ti/Hoi), keeps the fallen-palace clause UNRESOLVED, avoids raw internal IDs and deterministic financial claims, and preserves UNRESOLVED sourceAuthentication and rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

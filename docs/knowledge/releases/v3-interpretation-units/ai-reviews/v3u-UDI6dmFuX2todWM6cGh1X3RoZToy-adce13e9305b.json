@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [
+        {
+          "locator": "publicContent.exclusionVi, publicContent.sourceExplanationVi",
+          "severity": "INFO",
+          "text": "Exclusion AST combines supctx_zone_tail (Luc Sat, gia: host excludes, opposite Quan Loc UNRESOLVED, tam hop no exclusion) with star_present (Hoa Ky under L-10: strict host phu_the only, opposite Quan Loc neither excludes nor causes UNRESOLVED, stem-table disagreement UNRESOLVED only when decisive for phu_the occupancy). publicContent.exclusionVi states this dual-zone distinction with exact runtime fidelity."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID f10e4878-b0bc-4efc-8bcf-6656ce1c07a0 under profile carbon-high-editorial, model gemini-4-carbon-high, rubric b3-ai-editorial-rubric/1. Reviewed bundle v3u-UDI6dmFuX2todWM6cGh1X3RoZToy.json (reviewedDigest adce13e9305b94835a91d89a5cc0aa732b02cb747727527e45abe00dcc011a4f) against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:576-599 (primary clause line 593), docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json, docs/planning/M3_DECISION_CONTRACT_D3.md, docs/planning/adoption/v2/SUP-COSTAR.ai-delegated.v2.json, docs/planning/adoption/contracts-2026-12-06/SUPPORTING_DECISION_CONTRACT_COSTAR.md, docs/planning/adoption/v2/SUPCTX.adoption.v2.json, docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md, docs/planning/adoption/v2/SUPGRP.adoption.v2.json, docs/planning/adoption/pending/MDC-SUPGRP/SUPPORTING_DECISION_CONTRACT_SUPGRP.md, backend/src/knowledge/semantics/domainContracts/supCtx.js, backend/src/knowledge/semantics/domainContracts/d3TuHoa.js, and backend/src/knowledge/semantics/interpretationV3/domainContractBatch.js.",
+  "reviewedAt": "2026-12-07T17:45:00Z",
+  "reviewedDigest": "adce13e9305b94835a91d89a5cc0aa732b02cb747727527e45abe00dcc011a4f",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dmFuX2todWM6cGh1X3RoZToy",
+  "summary": "Approved P2:van_khuc:phu_the:2 across all 7 b3-ai-editorial-rubric/1 dimensions. Primary clause J2:593 matches byte-for-byte; condition AST (van_khuc + supgrp_cohost [van_xuong, van_khuc] at phu_the) matches conditionVi (including verified Suu/Dau and Mui/Mao co-occupancy) and MDC-SUPGRP/1 mandatory disclosures in relationNoticeVi and sourceDisclosureVi. Exclusion AST (or of Luc Sat supctx_zone_tail gia and Hoa Ky star_present under L-10) matches exclusionVi with exact dual-zone and Tu Hoa dispute fidelity. Unencoded opening tuong sinh limb (water star van_khuc open even at Dan) is transparently disclosed, mixed polarity preserves classical multi-relationship meaning without euphemism, zero internal IDs appear, and sourceAuthentication and rights stay UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

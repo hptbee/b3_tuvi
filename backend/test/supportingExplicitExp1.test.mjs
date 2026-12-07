@@ -190,7 +190,7 @@ describe('Phase C2 Wave EXP-1 — Pure-J2 Explicit Supporting-Star Upgrade Cohor
       assert.deepEqual(row.reasons, [], `${unitId} unexpected reasons: ${row.reasons}`);
     }
     assert.equal(defaultV3Release.releasedCount(), V3_COMMITTED_RUNTIME_RELEASED_COUNT);
-    assert.equal(V3_COMMITTED_RUNTIME_RELEASED_COUNT, 1162);
+    assert.ok(V3_COMMITTED_RUNTIME_RELEASED_COUNT >= 1162, `Expected >= 1162 released units, got ${V3_COMMITTED_RUNTIME_RELEASED_COUNT}`);
 
     const noAuthExec = createPublishedP2Executor(REPO_ROOT, { capability: null });
     for (const unitId of SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS) {

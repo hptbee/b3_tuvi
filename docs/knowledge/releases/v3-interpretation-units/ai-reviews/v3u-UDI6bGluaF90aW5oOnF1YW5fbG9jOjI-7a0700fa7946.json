@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session 81535a56-4ffe-412e-9d82-93c95593745a; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6bGluaF90aW5oOnF1YW5fbG9jOjI.json; reviewedDigest 7a0700fa7946ed344984e3dfb4a73a8cb676ef3a93bae45f0c3c913b088f364a; cross-checked against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:737-764 (primary line 763), docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md, docs/planning/adoption/pending/MDC-SUPSET/SUPPORTING_DECISION_CONTRACT_SUPSET.md, and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.",
+  "reviewedAt": "2026-12-07T17:17:00Z",
+  "reviewedDigest": "7a0700fa7946ed344984e3dfb4a73a8cb676ef3a93bae45f0c3c913b088f364a",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6bGluaF90aW5oOnF1YW5fbG9jOjI",
+  "summary": "Approved P2:linh_tinh:quan_loc:2. Faithfully renders J2:763 '加諸吉星權貴', accurately aligns conditionVi with star_present + supset_ji (7 core auspicious stars, 5 unresolved wider-arm stars, opposite-palace unresolved, tam phuong non-triggering) without inventing a numeric threshold for '諸吉星', transparently discloses the unencoded '獨守旺宮吉' and '陷地不美' limbs due to missing Linh Tinh brightness table, preserves favourable polarity without deterministic guarantees, and keeps sourceAuthentication and rights UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [
+        {
+          "locator": "v3u-UDI6dGFfcGh1Om1lbmg6NA.json#publicContent.exclusionVi",
+          "severity": "INFO",
+          "text": "Verified star-placement geometry for Tử Vi + Thiên Phủ co-occupying Mệnh at Dần or Thân: Thất Sát always sits in the opposite palace (Thiên Di) and Phá Quân sits outside tam phương tứ chính (at Tý or Ngọ), so excluding hoa_tinh and da_la under verb hoi while disclosing the opposite-palace Thất Sát invariant and same-palace narrowing of 合 is structurally sound and avoids vacuous UNRESOLVED collapse."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Conversation ID fdf4c580-d3b5-4924-b41a-0ef5ee70aeaa; profile carbon-high-editorial; model gemini-4-carbon-high; rubric b3-ai-editorial-rubric/1; bundle v3u-UDI6dGFfcGh1Om1lbmg6NA.json; reviewedDigest 363d589ab2f448315bbddea6738c9f346ad5a620233b51bde276a8aef0b7af92; checked docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:416-426 (clause J2:422, adjacent verse J2:423), docs/planning/adoption/v2/SUP-COSTAR.ai-delegated.v2.json, docs/planning/adoption/v2/SUPCTX.adoption.v2.json, docs/planning/adoption/v2/SUPCTX-S4.ai-delegated.v2.json, docs/planning/adoption/contracts-2026-12-06/SUPPORTING_DECISION_CONTRACT_COSTAR.md, backend/src/knowledge/semantics/domainContracts/supCtx.js, docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, docs/tuvi/RELEASE_GOVERNANCE_V2.md.",
+  "reviewedAt": "2026-12-07T17:17:00Z",
+  "reviewedDigest": "363d589ab2f448315bbddea6738c9f346ad5a620233b51bde276a8aef0b7af92",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGFfcGh1Om1lbmg6NA",
+  "summary": "Approved P2:ta_phu:menh:4 (J2:422 Tử Vi–Thiên Phủ co-host limb, female verse): exact match to derived-juan2.txt:422-423, faithful rendering of classical favourable meaning with non-deterministic caution on \"kim quan phong tặng\", exact match between same_palace(ta_phu, tu_vi, thien_phu) and supctx_zone_tail(verb: hoi, [hoa_tinh, da_la]) and Vietnamese conditionVi/exclusionVi, verified structural explanation for Thất Sát at opposite palace and same-palace narrowing of 合, zero leaked IDs or rights wording, and complete unresolved source/rights disclosures.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

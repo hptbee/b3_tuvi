@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session 3bb23758-36f7-4c18-b2e7-6136127d2d26; profile carbon-high-editorial; model gemini-4-carbon-high; rubric b3-ai-editorial-rubric/1; bundle v3u-UDI6aG9hX3Rpbmg6bm9fYm9jOjI.json; reviewedDigest f314bfada465a4a6507cd6e33ee9c100abc9ff276e0e86a8d64f054b7a7dd4f0; verified against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L712-L736 (clause L734), docs/knowledge/research/v3-p2-supporting-toan-thu-explicit-exp23/explicit-exp23-units.json, docs/planning/adoption/v2/SUPCTX.adoption.v2.json, docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md, and backend/src/knowledge/semantics/domainContracts/supCtx.js.",
+  "reviewedAt": "2026-12-07T17:45:00Z",
+  "reviewedDigest": "f314bfada465a4a6507cd6e33ee9c100abc9ff276e0e86a8d64f054b7a7dd4f0",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6aG9hX3Rpbmg6bm9fYm9jOjI",
+  "summary": "Approved: P2:hoa_tinh:no_boc:2 faithfully renders the J2:734 solo-host adverse clause (火星獨守怨主不得力), matches the supctx_solo evaluator semantics (14 main stars NO_MATCH, 12 non-host watch minor stars UNRESOLVED, non-watch minors and Tu Hoa permitted under convention with stricter no-other-star alternative disclosed), leaves the brightness-dependent second clause UNRESOLVED, uses clean Vietnamese without raw contract IDs or deterministic predictions, and preserves UNRESOLVED sourceAuthentication and rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

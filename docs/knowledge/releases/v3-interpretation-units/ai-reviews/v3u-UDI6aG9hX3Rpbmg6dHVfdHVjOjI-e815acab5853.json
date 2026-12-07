@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session 3bb23758-36f7-4c18-b2e7-6136127d2d26; profile carbon-high-editorial; model gemini-4-carbon-high; rubric b3-ai-editorial-rubric/1; bundle v3u-UDI6aG9hX3Rpbmg6dHVfdHVjOjI.json; reviewedDigest e815acab585360f981c51695a2e2be7ccec07174dbb67af92586dea7380b4e2c; verified against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L600-L632 (clause L629; section notices L601 and L604), docs/knowledge/research/v3-p2-supporting-toan-thu-explicit-exp23/explicit-exp23-units.json, docs/planning/adoption/v2/SUP-COSTAR.ai-delegated.v2.json, docs/planning/adoption/v2/SUPCTX.adoption.v2.json, docs/planning/adoption/v2/SUPSET.adoption.v2.json, docs/planning/adoption/OD-H5-SCOPE-01.decision.md, backend/src/knowledge/v3Release/sectionScopeNotices.js, and backend/src/knowledge/semantics/domainContracts/supSet.js.",
+  "reviewedAt": "2026-12-07T17:45:00Z",
+  "reviewedDigest": "e815acab585360f981c51695a2e2be7ccec07174dbb67af92586dea7380b4e2c",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6aG9hX3Rpbmg6dHVfdHVjOjI",
+  "summary": "Approved: P2:hoa_tinh:tu_tuc:2 faithfully renders J2:629 (火星逢吉同不孤), accurately explains the unified supset_ji (verb gia) zone convention vs literal dong (7 core stars at Tu Tuc -> MATCH; 5 wider-arm stars at Tu Tuc or 7 core stars at opposite Dien Trach -> UNRESOLVED; trines No Boc/Phu Mau -> NO_MATCH), transparently discloses the unencoded fallen-palace malefic limb and lack of auto-exclusion, includes exact canonical OD-H5-SCOPE-01 (J2:601) and MDC-P2SETS/1 S8 (J2:604) companion notices in relationNoticeVi, satisfies Rule G (no deterministic fertility or medical claim), and preserves UNRESOLVED sourceAuthentication and rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

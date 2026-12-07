@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session 3bb23758-36f7-4c18-b2e7-6136127d2d26; profile carbon-high-editorial; model gemini-4-carbon-high; rubric b3-ai-editorial-rubric/1; bundle v3u-UDI6aG9hX3Rpbmg6dGFpX2JhY2g6Mw.json; reviewedDigest be3cdc6c9d5c8cd137170738993ecc219834a700779df91b369feee49261c359; verified against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L633-L662 (clause L659), docs/knowledge/research/v3-p2-supporting-toan-thu-explicit-exp23/explicit-exp23-units.json, docs/planning/adoption/v2/SUPCTX.adoption.v2.json, docs/planning/adoption/v2/SUPSET.adoption.v2.json, docs/planning/adoption/pending/MDC-SUPSET/SUPPORTING_DECISION_CONTRACT_SUPSET.md, and backend/src/knowledge/semantics/domainContracts/supSet.js.",
+  "reviewedAt": "2026-12-07T17:45:00Z",
+  "reviewedDigest": "be3cdc6c9d5c8cd137170738993ecc219834a700779df91b369feee49261c359",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6aG9hX3Rpbmg6dGFpX2JhY2g6Mw",
+  "summary": "Approved: P2:hoa_tinh:tai_bach:3 accurately renders the favourable J2:659 limb (加吉星財多遂誌) and matches supset_ji (verb gia) runtime semantics across all branches (7 core auspicious stars at Tai Bach -> MATCH; 5 wider-arm stars at Tai Bach or 7 core stars at opposite Phuc Duc -> UNRESOLVED; 5 wider-arm stars only at Phuc Duc or auspicious stars only in Menh/Quan Loc trines -> NO_MATCH; Hoa Loc/Quyen/Khoa not evaluated; non-blocking interaction with unencoded fallen-palace limb and co-activation with solo unit on Thien Ma disclosed). Vietnamese prose is clean, free of raw IDs or certain wealth guarantees, and preserves UNRESOLVED sourceAuthentication and rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

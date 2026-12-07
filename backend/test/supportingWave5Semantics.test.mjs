@@ -70,11 +70,9 @@ function assertDeepFrozen(value, seen = new Set()) {
     }
 }
 
-test('W5-SEM-01: Live AUTHORITY_V2 activates SUPCTX S1-S3 + 5 Tier-1 keys while keeping SUP-XIANGSHENG INERT (failing closed UNRESOLVED)', () => {
-    assert.equal(SUPPORTING_REACHABLE_DECISION_KEYS.length, 23);
-    const activeSup = new Set(
-        SUPPORTING_REACHABLE_DECISION_KEYS.filter((k) => k !== DK.SUP_XIANGSHENG),
-    );
+test('W5-SEM-01: Live AUTHORITY_V2 (Scope-005) activates all 24 supporting reachable decision keys including SUP-XIANGSHENG and PRE553-MENH', () => {
+    assert.equal(SUPPORTING_REACHABLE_DECISION_KEYS.length, 24);
+    const activeSup = new Set(SUPPORTING_REACHABLE_DECISION_KEYS);
     for (const key of SUPPORTING_REACHABLE_DECISION_KEYS) {
         assert.equal(LIVE_ACTIVE.has(key), activeSup.has(key), `${key} live AUTHORITY_V2 mismatch`);
     }

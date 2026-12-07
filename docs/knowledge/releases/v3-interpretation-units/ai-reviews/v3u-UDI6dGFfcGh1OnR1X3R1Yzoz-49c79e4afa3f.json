@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [
+        {
+          "locator": "definition.condition.items[1]; publicContent.conditionVi",
+          "severity": "INFO",
+          "text": "Binding 見紫微天府 to same_palace co-occupancy (Dan/Than) is conservative and explicitly stated in conditionVi; keeping Pha Sat UNRESOLVED while excluding Luc Sat via SUP-EX1/SUP-ZONE is transparently disclosed in paragraphs[1] and exclusionVi."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session Conversation ID 52c3094d-1073-490a-8ac2-57ddd22101ad, profile carbon-high-editorial, model gemini-4-carbon-high, bundle v3u-UDI6dGFfcGh1OnR1X3R1Yzoz.json, reviewedDigest 49c79e4afa3f9369d9dbcdaae863427b4795b78e7986ae9e9acd77968b3c1a54. Verified against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L600-L632 (clause L623), docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, docs/tuvi/RELEASE_GOVERNANCE_V2.md, docs/planning/adoption/contracts-2026-12-06/SUPPORTING_DECISION_CONTRACT_COSTAR.md, docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md, docs/planning/adoption/pending/MDC-SUPSET/SUPPORTING_DECISION_CONTRACT_SUPSET.md, docs/planning/adoption/OD-H5-SCOPE-01.decision.md, backend/src/knowledge/semantics/domainContracts/supSet.js, and backend/src/knowledge/v3Release/sectionScopeNotices.js.",
+  "reviewedAt": "2026-12-07T17:17:00Z",
+  "reviewedDigest": "49c79e4afa3f9369d9dbcdaae863427b4795b78e7986ae9e9acd77968b3c1a54",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGFfcGh1OnR1X3R1Yzoz",
+  "summary": "Approved P2:ta_phu:tu_tuc:3 (J2:623): faithful encoding and Vietnamese rendering of 見紫微天府諸吉星主貴子 with same_palace(ta_phu, tu_vi, thien_phu), self-excluded supset_ji (verb kien, no invented count threshold for chu cat tinh), prudent SUP-EX1/SUP-ZONE Luc Sat exclusion, transparent UNRESOLVED disclosure for Pha Sat, verbatim J2:601 and J2:604 Tu Tuc companion notices, zero raw internal IDs, Rule G compliant, and UNRESOLVED authentication/rights preserved.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

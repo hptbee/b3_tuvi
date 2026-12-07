@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session Conversation ID 52c3094d-1073-490a-8ac2-57ddd22101ad, profile carbon-high-editorial, model gemini-4-carbon-high, bundle v3u-UDI6dGFfcGh1OnBodWNfZHVjOjI.json, reviewedDigest aeb6dd2fab04af61507f0be11c70949a4144aeec805e9f4acd508e9b68505358. Verified against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L789-L816 (clause L807), docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, docs/tuvi/RELEASE_GOVERNANCE_V2.md, docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md, docs/planning/adoption/v2/SUPCTX.adoption.v2.json, and backend/src/knowledge/semantics/domainContracts/supCtx.js.",
+  "reviewedAt": "2026-12-07T17:17:00Z",
+  "reviewedDigest": "aeb6dd2fab04af61507f0be11c70949a4144aeec805e9f4acd508e9b68505358",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGFfcGh1OnBodWNfZHVjOjI",
+  "summary": "Approved P2:ta_phu:phuc_duc:2 (J2:807): properly honors the J2:807 solo-stay open-punctuation hold by keeping the opening limb UNRESOLVED and transparently disclosed while encoding only the unambiguous adverse Luc Sat final clause under SUP-ZONE (verb gia, adverse_only). Preserves UNFAVOURABLE polarity without euphemism, aligns AST and Vietnamese prose cleanly, avoids raw internal IDs, satisfies Rule G, and keeps authentication/rights UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

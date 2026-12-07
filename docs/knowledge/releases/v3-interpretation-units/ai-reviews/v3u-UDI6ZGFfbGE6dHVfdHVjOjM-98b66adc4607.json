@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session 4ccc6362-196c-4fb3-a17e-647460d8c77d; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6ZGFfbGE6dHVfdHVjOjM.json; reviewedDigest 98b66adc4607806b124f88dd7e9ef29e6eee1df635a45d49fe4a21ddc899c64d; cross-checked docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:468-469,600-632,601,604,628, backend/src/data/brightness-profiles/supporting/supbr-j2-wave3.v1.json, backend/src/knowledge/v3Release/sectionScopeNotices.js, backend/src/knowledge/semantics/domainContracts/supSet.js, backend/src/knowledge/semantics/domainContracts/supCtx.js, backend/src/knowledge/semantics/domainContracts/d3TuHoa.js, and backend/src/engine/tuviRules.mjs.",
+  "reviewedAt": "2026-12-07T17:45:00Z",
+  "reviewedDigest": "98b66adc4607806b124f88dd7e9ef29e6eee1df635a45d49fe4a21ddc899c64d",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6ZGFfbGE6dHVfdHVjOjM",
+  "summary": "Approved P2:da_la:tu_tuc:3 after independent verification against derived-juan2.txt:628 and :468-469. Neutral polarity for the mitigated one-child clause (gia cat tinh mieu vuong huu nhat nhan) is faithful and framed per Rule G as non-deterministic classical convention. AST condition (Da La Mieu at Thin/Tuat/Suu/Mui, Ham at Dan/Than/Ti/Hoi, absent in Tu Chinh, plus 7 core auspicious stars in host) and 3-branch exclusion (Bac Si Dai/Tieu Hao with alternative school disclosure and verified 2/4-palace separation geometry from Da La, self-excluded Tu Sat plus 4 extended sha and opposite/trine UNRESOLVED bounds, and strict host-palace Hoa Ky with L-10 stem-disagreement scope) match Vietnamese prose accurately. Verbatim J2:601 (OD-H5-SCOPE-01) and J2:604 companion notices appear in relationNoticeVi, unencoded opposite-palace limb stays disclosed UNRESOLVED, no raw internal IDs appear in publicContent, and sourceAuthentication/rights remain UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

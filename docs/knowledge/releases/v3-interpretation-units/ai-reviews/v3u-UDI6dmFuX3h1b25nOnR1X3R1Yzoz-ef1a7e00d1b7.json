@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent Antigravity review session 0e735134-5ac7-473b-8c0a-552e6eab3712, profile carbon-high-editorial, model gemini-4-carbon-high, bundle v3u-UDI6dmFuX3h1b25nOnR1X3R1Yzoz.json, reviewedDigest ef1a7e00d1b7e4a253e917710466a946e7d0e5ffd013cb1e6bef99a4095c5461; cross-checked against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:600-632 (lines 601, 604, 625), docs/planning/adoption/contracts-2026-12-06/SUPPORTING_DECISION_CONTRACT_COSTAR.md, docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md, backend/src/knowledge/v3Release/sectionScopeNotices.js, and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.",
+  "reviewedAt": "2026-12-07T17:17:00Z",
+  "reviewedDigest": "ef1a7e00d1b7e4a253e917710466a946e7d0e5ffd013cb1e6bef99a4095c5461",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dmFuX3h1b25nOnR1X3R1Yzoz",
+  "summary": "Approved P2:van_xuong:tu_tuc:3 across all 7 rubric dimensions: faithful to derived-juan2.txt:625 (有擎陀火鈴空劫只可一子之分), preserves adverse polarity without softening, aligns adverse_only SUP-ZONE AST under OD-SUP-VERB-HAO-01 with Vietnamese conditions and disclosures, includes exact J2:601 and J2:604 Tử Tức notices and Rule G fertility caution, clean Vietnamese, and UNRESOLVED source authentication and rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

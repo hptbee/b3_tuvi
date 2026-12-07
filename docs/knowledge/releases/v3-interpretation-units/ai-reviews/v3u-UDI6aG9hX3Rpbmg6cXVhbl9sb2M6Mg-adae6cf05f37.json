@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session 3bb23758-36f7-4c18-b2e7-6136127d2d26; profile carbon-high-editorial; model gemini-4-carbon-high; rubric b3-ai-editorial-rubric/1; bundle v3u-UDI6aG9hX3Rpbmg6cXVhbl9sb2M6Mg.json; reviewedDigest adae6cf05f3728053122e2cecd911f825902d2b5807128ef681d289d79e47c40; verified against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L737-L764 (clause L762), docs/knowledge/research/v3-p2-supporting-toan-thu-explicit-exp23/explicit-exp23-units.json, docs/planning/adoption/v2/SUP-COSTAR.ai-delegated.v2.json, docs/planning/adoption/v2/SUPCTX.adoption.v2.json, backend/src/knowledge/semantics/domainContracts/supCtx.js, backend/src/knowledge/semantics/interpretationV3/domainContractBatch.js#L552-L621, backend/src/engine/tuviRules.mjs#L127-L133, backend/src/data/tuviRing.json, and backend/src/data/phuRing.json.",
+  "reviewedAt": "2026-12-07T17:45:00Z",
+  "reviewedDigest": "adae6cf05f3728053122e2cecd911f825902d2b5807128ef681d289d79e47c40",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6aG9hX3Rpbmg6cXVhbl9sb2M6Mg",
+  "summary": "Approved: P2:hoa_tinh:quan_loc:2 faithfully renders the natal favourable J2:762 clause (會紫微貪狼吉), matches the three-valued conjunctive AST across two supctx_zone_tail (verb hoi) leaves (host co-occupancy of Tu Vi and Tham Lang at Mao/Dau -> MATCH; both within Quan Loc tam phuong tu chinh [Quan Loc, Phu The, Menh, Tai Bach] with at least one outside Quan Loc -> UNRESOLVED; either outside tam phuong tu chinh -> NO_MATCH), transparently discloses both narrowing conventions and the unencoded temporal and fallen-palace limbs, uses clean Vietnamese without raw IDs or guaranteed career claims, and preserves UNRESOLVED sourceAuthentication and rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

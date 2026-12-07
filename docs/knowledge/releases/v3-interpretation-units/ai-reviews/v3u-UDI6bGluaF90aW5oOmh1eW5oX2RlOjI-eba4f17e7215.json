@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session 81535a56-4ffe-412e-9d82-93c95593745a; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6bGluaF90aW5oOmh1eW5oX2RlOjI.json; reviewedDigest eba4f17e7215f382b206d315c7a046f813a9575728bed6683236d5a08ece3914; cross-checked against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:553-575 (primary line 574), docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md, backend/src/knowledge/semantics/domainContracts/supCtx.js, and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.",
+  "reviewedAt": "2026-12-07T17:17:00Z",
+  "reviewedDigest": "eba4f17e7215f382b206d315c7a046f813a9575728bed6683236d5a08ece3914",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6bGluaF90aW5oOmh1eW5oX2RlOjI",
+  "summary": "Approved P2:linh_tinh:huynh_de:2. Faithfully renders J2:574 '加羊陀火空劫全無' preserving 'toan vo' and adverse strength, aligns conditionVi/exclusionVi with star_present + supctx_zone_tail (5 listed malefics, host presence, opposite-palace unresolved, tam phuong non-triggering), accurately discloses why the opening '入廟相生有兄弟' limb remains unencoded (missing Linh Tinh brightness table despite Yin-branch xiangsheng applicability), includes explicit Rule G sibling-count caution, and keeps sourceAuthentication and rights UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

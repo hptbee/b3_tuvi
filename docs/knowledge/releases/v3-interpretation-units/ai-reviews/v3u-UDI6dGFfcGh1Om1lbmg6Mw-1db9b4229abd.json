@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Conversation ID fdf4c580-d3b5-4924-b41a-0ef5ee70aeaa; profile carbon-high-editorial; model gemini-4-carbon-high; rubric b3-ai-editorial-rubric/1; bundle v3u-UDI6dGFfcGh1Om1lbmg6Mw.json; reviewedDigest 1db9b4229abdaf8350fb7f351fe3ad6a7bb0e9c62d1bc733b038644ff5a8dd67; checked docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:416-426 (clause J2:422, adjacent verse J2:423), docs/planning/adoption/v2/SUPCTX.adoption.v2.json, docs/planning/adoption/v2/SUPCTX-S4.ai-delegated.v2.json, docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_SUPCTX_S4.md, backend/src/knowledge/semantics/domainContracts/supCtx.js, docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, docs/tuvi/RELEASE_GOVERNANCE_V2.md.",
+  "reviewedAt": "2026-12-07T17:17:00Z",
+  "reviewedDigest": "1db9b4229abdaf8350fb7f351fe3ad6a7bb0e9c62d1bc733b038644ff5a8dd67",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGFfcGh1Om1lbmg6Mw",
+  "summary": "Approved P2:ta_phu:menh:3 (J2:422 opening limb, female verse): exact match to derived-juan2.txt:422-423, faithful Vietnamese rendering and favourable polarity, exact match between supctx_zone_tail(verb: hoi) on all four J2:423 adverse stars (hoa_tinh, da_la, that_sat, pha_quan) and exclusionVi/relationNoticeVi, transparent separation of the Tử Vi–Thiên Phủ limb and adjacent adverse verse without softening or deterministic mortality claims, and complete unresolved source/rights handling.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}
