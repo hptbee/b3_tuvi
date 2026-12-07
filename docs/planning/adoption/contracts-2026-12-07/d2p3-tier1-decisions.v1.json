@@ -1,0 +1,14 @@
+{
+  "schema": "b3.p2-domain-decisions/1",
+  "id": "D2P3-DFR/1",
+  "contract": "MDC-D2P3/1",
+  "status": "REVIEWED_FOR_AUTHORITY_V2",
+  "about": "Narrow Tier-1 D2P-3 formation tie-break allowlist strictly keyed by exact (definitionId, definitionDigestV1) for FD-V07A, FD-V12A, and FD-V55A only, preserving conflict holds on all other definitions and OD-SRC-TB-01 zero-new-text locks.",
+  "decisions": [
+    {
+      "id": "D2P-3",
+      "statement": "S1",
+      "title": "Capability-gated Tier-1 formation tie-break allowlist strictly keyed by exact (definitionId, definitionDigestV1) for FD-V07A, FD-V12A, and FD-V55A only; FD-V07B/V12B/V55B, formulaComparison CONFLICT, impossible/blocked combos, and capture_bound definitions stay locked; OD-SRC-TB-01 zero new text."
+    }
+  ]
+}

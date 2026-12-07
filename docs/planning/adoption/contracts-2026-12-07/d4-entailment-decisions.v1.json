@@ -1,0 +1,14 @@
+{
+  "schema": "b3.p2-domain-decisions/1",
+  "id": "D4-ENTAIL-DFR/1",
+  "contract": "MDC-D4-ENTAIL/1",
+  "status": "REVIEWED_FOR_AUTHORITY_V2",
+  "about": "Structural-only D4-ENTAILMENT-V1 claim-reference bridge (eligibleForText false, publication WITHHELD, method NONE, scoring NONE, netting false, winner null), strictly separated from downstream public contract D4-TRACEABLE-SUMMARY/v1.",
+  "decisions": [
+    {
+      "id": "D4-ENTAILMENT-V1",
+      "statement": "S1",
+      "title": "Structural-only D4-ENTAILMENT/v1 claim-reference bridge (eligibleForText false, publication WITHHELD, method NONE, scoring NONE, netting false, winner null), strictly separated from D4-TRACEABLE-SUMMARY/v1."
+    }
+  ]
+}
