@@ -1,0 +1,230 @@
+{
+  "schemaVersion": "b3.wave26.temporal-multiplate-engine-verification/1",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "httpRoutes": false,
+  "scoring": "NONE",
+  "netting": false,
+  "winner": null,
+  "winnerProfileId": null,
+  "decisionOutcome": "AI_NO_DECISION",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "periodRelabelOfNatalUnits": "FORBIDDEN",
+  "dauQuanInterpretationActive": false,
+  "nguyetHanInterpretationActive": false,
+  "datedEventPredictionsAllowed": false,
+  "phase": "Phase F: Multi-Plate Temporal Interpretation Engine, Temporal Formation Dynamics, Hour/Calendar Uncertainty & Bounded D-7 Adoption Package",
+  "moduleSchemas": {
+    "temporalMultiPlateOverlay": "b3.private.phi-tinh.temporal-multiplate-overlay/1",
+    "temporalFormationDynamics": "b3.private.trung-chau-temporal-formation-dynamics/1"
+  },
+  "sourceFileSha256": {
+    "backend/private/phiTinh/temporalMultiPlateOverlay.js": "58975804780f98da158df32f81ba887196e826652493708fd51385eb0cfa0017",
+    "backend/private/trungChau60/temporalFormationDynamics.js": "7817f14a66051377e05502dbffe4d25e8d99303e9d196512d33e1192d1ce3f82",
+    "docs/engineering/research-wave26/temporal-multiplate-engine/CARBON_HIGH_D7_TEMPORAL_ADOPTION_PACKAGE.md": "2c342ba2c0361a2b7b7fb0f47ddd8c5c03e91387c3fc8edfb40ef2d29b5f6b62"
+  },
+  "verificationSummary": {
+    "datedEventProblemsCount": 0,
+    "fourLayersVerified": [
+      "NATAL",
+      "DAI_VAN",
+      "LUU_NIEN",
+      "TIEU_VAN"
+    ],
+    "periodRelabelOfNatalUnits": "FORBIDDEN",
+    "schoolIsolationVerified": {
+      "namPhaiQuanshuNonNatalTuHoaCount": 0,
+      "trungChauD5BorrowingHeld": true,
+      "bacPhaiD3NonNatalRefused": true
+    },
+    "scope004D7Ln1Awareness": {
+      "scopeExtensionPinnedInCode": true,
+      "defaultNullAdoption": "NOT_ADOPTED",
+      "simulatedCapAdoption": "NOT_ADOPTED",
+      "forgedCapAdoption": "NOT_ADOPTED",
+      "liveCombinedAdoption": "OWNER_ADOPTED",
+      "liveCombinedLuuThaiTueLayerResolution": "RESOLVED",
+      "liveCombinedDaiVanResolution": "UNRESOLVED",
+      "liveCombinedTieuVanResolution": "UNRESOLVED",
+      "liveCombinedGenericLuuNienStatus": "BLOCKED",
+      "liveCombinedDauQuanAdoptedByD7Ln1": false,
+      "liveCombinedNguyetHanActive": false
+    },
+    "tetVsLapXuanTransition": {
+      "preTetCivilDate": {
+        "year": 2026,
+        "month": 2,
+        "day": 16
+      },
+      "preTetLunarYear": 2025,
+      "preTetYearStemBranch": "Ất Tị",
+      "preTetDivergenceWindow": true,
+      "tetCivilDate": {
+        "year": 2026,
+        "month": 2,
+        "day": 17
+      },
+      "tetLunarYear": 2026,
+      "tetYearStemBranch": "Bính Ngọ",
+      "tetDivergenceWindow": false
+    },
+    "daiVanBoundsVerification": {
+      "preCucNominalAge": 3,
+      "preCucBoundsStatus": "BEFORE_FIRST_PERIOD_PRE_CUC",
+      "post12thNominalAge": 123,
+      "post12thBoundsStatus": "AFTER_LAST_PERIOD_POST_12TH_DECADE"
+    },
+    "uncertaintyDegradationVerification": {
+      "lunarYearUncertainDatesVerifiedCount": 4,
+      "lunarYearUncertainResults": [
+        {
+          "civilDate": {
+            "year": 2117,
+            "month": 2,
+            "day": 1
+          },
+          "degradationState": "UNRESOLVED",
+          "overlayOutcome": "UNRESOLVED",
+          "dynamicsState": "UNCERTAIN_TEMPORAL_BOUNDARY"
+        },
+        {
+          "civilDate": {
+            "year": 2175,
+            "month": 1,
+            "day": 22
+          },
+          "degradationState": "UNRESOLVED",
+          "overlayOutcome": "UNRESOLVED",
+          "dynamicsState": "UNCERTAIN_TEMPORAL_BOUNDARY"
+        },
+        {
+          "civilDate": {
+            "year": 2179,
+            "month": 2,
+            "day": 6
+          },
+          "degradationState": "UNRESOLVED",
+          "overlayOutcome": "UNRESOLVED",
+          "dynamicsState": "UNCERTAIN_TEMPORAL_BOUNDARY"
+        },
+        {
+          "civilDate": {
+            "year": 2199,
+            "month": 1,
+            "day": 26
+          },
+          "degradationState": "UNRESOLVED",
+          "overlayOutcome": "UNRESOLVED",
+          "dynamicsState": "UNCERTAIN_TEMPORAL_BOUNDARY"
+        }
+      ],
+      "monthBoundaryUncertain1967": {
+        "civilDate": {
+          "year": 1967,
+          "month": 7,
+          "day": 7
+        },
+        "degradationState": "UNRESOLVED",
+        "overlayOutcome": "UNRESOLVED",
+        "dynamicsState": "UNCERTAIN_TEMPORAL_BOUNDARY"
+      },
+      "lateTy23DualCandidate": {
+        "degradationState": "UNRESOLVED",
+        "canSelectSingleChart": false,
+        "dualCandidateCount": 2,
+        "overlayOutcome": "UNRESOLVED",
+        "dynamicsState": "UNCERTAIN_TEMPORAL_BOUNDARY"
+      },
+      "canhGioBoundaryDualCandidate": {
+        "degradationState": "UNRESOLVED",
+        "canSelectSingleChart": false,
+        "dualCandidateCount": 2
+      },
+      "hourUnknown": {
+        "degradationState": "UNRESOLVED",
+        "hourStatus": "HOUR_UNKNOWN",
+        "overlayOutcome": "UNRESOLVED"
+      },
+      "outOfRangeRejected": {
+        "below1960State": "BLOCKED",
+        "above2199State": "BLOCKED"
+      },
+      "leapMonthConflict": {
+        "day14ClassicalBlocked": true,
+        "day15SplitConflict": true
+      }
+    },
+    "contradictionsVerification": {
+      "natalVsPeriodCount": 1,
+      "crossPeriodCount": 1,
+      "bothSidesPreserved": true,
+      "precedenceSplitStatus": "UNRESOLVED_SCHOOL_PRECEDENCE_SPLIT",
+      "winnerPrecedence": null
+    },
+    "formationDynamicsVerification": {
+      "supportedStates": [
+        "NATAL_REINFORCED_IN_PERIOD",
+        "TEMPORAL_FORMATION_TRIGGER_CANDIDATE",
+        "TEMPORAL_DISRUPTION_SIGNAL",
+        "CONTRADICTORY_NATAL_AND_TEMPORAL_EVIDENCE",
+        "UNCERTAIN_TEMPORAL_BOUNDARY"
+      ],
+      "fdP328EffectiveResolution": "UNRESOLVED",
+      "fdP328AutoPhaCachApplied": false,
+      "combo21PrototypeDefaultState": "UNRESOLVED",
+      "combo21EffectiveResolution": "UNRESOLVED",
+      "combo21GateReasonCode": "D7_INTERPRETATION_NOT_ADOPTED",
+      "catalogCounts": {
+        "formationsV3CatalogCount": 46,
+        "formationsV3LiveCount": 22,
+        "wave12CatalogCount": 12,
+        "wave12LiveCount": 0,
+        "wave16CatalogCount": 10,
+        "wave16LiveCount": 0
+      },
+      "sampleInteractionCounts": {
+        "chart1984": {
+          "NATAL_REINFORCED_IN_PERIOD": 22,
+          "TEMPORAL_FORMATION_TRIGGER_CANDIDATE": 11,
+          "TEMPORAL_DISRUPTION_SIGNAL": 0,
+          "CONTRADICTORY_NATAL_AND_TEMPORAL_EVIDENCE": 0,
+          "UNCERTAIN_TEMPORAL_BOUNDARY": 0
+        },
+        "chart1988": {
+          "NATAL_REINFORCED_IN_PERIOD": 0,
+          "TEMPORAL_FORMATION_TRIGGER_CANDIDATE": 2,
+          "TEMPORAL_DISRUPTION_SIGNAL": 22,
+          "CONTRADICTORY_NATAL_AND_TEMPORAL_EVIDENCE": 11,
+          "UNCERTAIN_TEMPORAL_BOUNDARY": 0
+        },
+        "chart1990": {
+          "NATAL_REINFORCED_IN_PERIOD": 0,
+          "TEMPORAL_FORMATION_TRIGGER_CANDIDATE": 0,
+          "TEMPORAL_DISRUPTION_SIGNAL": 23,
+          "CONTRADICTORY_NATAL_AND_TEMPORAL_EVIDENCE": 11,
+          "UNCERTAIN_TEMPORAL_BOUNDARY": 0
+        }
+      }
+    }
+  },
+  "handoffs": {
+    "anti1ReleaseCommander": [
+      "Additive private modules temporalMultiPlateOverlay.js and temporalFormationDynamics.js delivered with zero edits to backend/src, frontend/src, backend/test (696 files), or docs/planning.",
+      "Bounded Carbon High D-7 adoption package specifies separate reviewed consumer PR wiring live Scope-004 MDC-D7/1#D7-LN1 into preview/temporalEvaluation.js for calculation-only LUU_THAI_TUE pointer (1/4 layers) only.",
+      "DV-1 vs DV-4 parallel-candidate contract (DV-5) preserves expertVerified: false and pending human checks HW-06/HW3-C-01/HW3-C-03/HW3-C-06/HW3-B-03.",
+      "Explicit continued hold on D7-DAU-QUAN (11 CAT3E cells), NGUYET_HAN, non-natal D-3 Tu Hoa, 29 TEMPORAL_D7_GATED cells, P7-T01..05 prose, and all dated-event predictions.",
+      "Verification command: node --v8-pool-size=1 docs/engineering/research-wave26/temporal-multiplate-engine/build-and-verify.mjs --check."
+    ],
+    "anti2KnowledgeProduction": [
+      "evaluateNatalVsTemporalContradictions preserves simultaneous contradictory natal and period signals without netting and records the WS1 vs T1 precedence split.",
+      "evaluateTemporalFormationDynamics tracks FD-P3-28, formationsV3, wave12/16, and combo_21 structural arrivals while forbidding automatic Pha Cach labelling without source-backed rules.",
+      "Open classical witness items preserved for Anti 2: E-4b Tet vs Lap Xuan for P7-T01, Dong Han childhood handover (WPQ-01), Toan Thu 10-stem Luu Loc (U-08), and combo_21 mitigators.",
+      "All 11 CAT3E Dau Quan non-Menh cells, 29 TEMPORAL_D7_GATED cells, and NGUYET_HAN remain strictly WITHHELD pending contract and editorial gates.",
+      "Zero primary source authentication, copyright clearance, or human expert verification was fabricated."
+    ]
+  }
+}
