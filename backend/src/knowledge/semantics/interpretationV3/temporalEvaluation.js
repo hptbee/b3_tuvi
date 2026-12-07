@@ -432,7 +432,8 @@ export const TEMPORAL_PRESENTATION = freeze({
 });
 const EVENT_KEYS = new Set(['eventDate', 'eventDates', 'eventDay', 'occursOn', 'occursAt', 'predictedDate', 'predictedEvent', 'datedEvent', 'happensOn', 'when']);
 const DATE_TEXT = [/\b\d{4}-\d{1,2}-\d{1,2}\b/u, /\b\d{1,2}\/\d{1,2}\/\d{2,4}\b/u, /(?:^|[\s,(])ngày\s+\d{1,2}/iu, /(?:^|[\s,(])tháng\s+\d{1,2}(?:\s|$|,)/iu,
-    /(?:^|[\s,(])năm\s+\d{4}/iu, /(?:^|[\s,(])(?:sẽ|chắc chắn)\s/iu];
+    /(?:^|[\s,(])năm\s+\d{4}/iu, /(?:^|[\s,(])(?:sẽ|chắc chắn)\s/iu,
+    /(?:作死限斷|mạng\s+vong|tất\s+phải|chắc\s+chắn\s+chết|\bwill\s+die\b|\bcertain(?:ly)?\s+(?:die|death|fatal)\b)/iu];
 const METADATA_KEYS = new Set(['request', 'view', 'conventions', 'presentation']);
 /** Paths of every value that would present a period claim as a dated or certain event. Pure; never throws. */
 export function datedEventProblems(value, path = '$', depth = 0) {

@@ -193,6 +193,7 @@ backend/src/knowledge/semantics/interpretationV3/preview/temporalNatalOverlay.js
 backend/src/knowledge/semantics/starSystems60/sharedTinhHeRuntime.js
 backend/src/knowledge/semantics/tuHoaPhiTinh/sharedTuHoaPhiTinhRuntime.js
 backend/src/knowledge/semantics/advancedStructural/index.js
+backend/src/time/sharedTemporalDisplay.js
 backend/src/interpretation/releasedSynthesis.js
 backend/scripts/registerPalaceSuccessors.mjs
 backend/scripts/registerQuanLocR2.mjs
