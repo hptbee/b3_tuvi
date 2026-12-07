@@ -1,9 +1,22 @@
 // Sections of the private released-unit synthesis (increment 2). Contract: docs/engineering/M6_RELEASED_SYNTHESIS.md.
 // Pure reference builders over the evidence releasedSynthesis.js already collected from the runtime-authorized loader:
 // they add no unit, no reading and no conclusion. Labels are fixed Vietnamese headings, never generated text.
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { PALACE_FUNCTION_ORDER } from '../engine/palaceCatalog.js';
+import { branchIndexRelations } from '../engine/palaceRelation.js';
 import { DK } from '../knowledge/semantics/domainContracts/contracts.js';
+import { v2ActiveStagedKeys } from '../knowledge/semantics/domainContracts/d245Contracts.js';
+import {
+    ATTRIBUTION_FIELDS,
+    DETERMINATE_STATES,
+    UNKNOWN_STATES,
+    declaredContradictions,
+    makeClaim,
+    reviewBinding,
+    synthesize as d4Synthesize,
+    synthesisTextPrerequisites,
+} from '../knowledge/semantics/domainContracts/d4Synthesis.js';
 
 export const GAP_TEXT_VI = 'Chưa có luận giải được phát hành.';
 
@@ -681,17 +694,24 @@ export const D4_GOVERNANCE_GUARD = Object.freeze({
     requiresReleasedDigestBoundEvidence: true,
 });
 
-export function buildD4ContractBoundary(active = null) {
+export function buildD4ContractBoundary(active = null, authority = null) {
     const known = Array.isArray(active);
-    const d4Active = Boolean(known && (active.includes('MDC-D4/1#D4-A') || active.some((k) => k.startsWith('D4-SYNTHESIS-METHOD/'))));
+    const staged = v2ActiveStagedKeys(authority);
+    const d4Active = Boolean((known && (active.includes('MDC-D4/1#D4-A') || active.some((k) => k.startsWith('D4-SYNTHESIS-METHOD/')))) || staged.has(DK.D4_A));
+    const entailmentActive = Boolean((known && active.includes(DK.D4_ENTAILMENT_V1)) || staged.has(DK.D4_ENTAILMENT_V1));
     return {
         contract: 'D4-SYNTHESIS-METHOD/v1',
         decision: 'MDC-D4/1#D4-A',
-        status: !known ? 'UNKNOWN_NO_CAPABILITY' : d4Active ? 'ACTIVE' : 'NOT_ADOPTED',
+        status: !known && !staged.size ? 'UNKNOWN_NO_CAPABILITY' : d4Active ? 'ACTIVE' : 'NOT_ADOPTED',
         d4Active,
+        entailmentContract: 'MDC-D4-ENTAIL/1',
+        entailmentDecision: DK.D4_ENTAILMENT_V1,
+        entailmentActive,
+        entailmentContractStatus: entailmentActive ? 'ACTIVE' : 'NOT_ADOPTED',
+        traceableSummaryContract: D4_TRACEABLE_SUMMARY_SCHEMA,
+        traceableSummarySeparated: true,
         ...D4_GOVERNANCE_GUARD,
         crossSourceMergeAllowed: false,
-        entailmentContractStatus: 'NOT_ADOPTED',
         perClaimDigestReviewStatus: 'NOT_PERFORMED',
         method: 'NONE',
         interpretation: null,
@@ -702,6 +722,1315 @@ export function buildD4ContractBoundary(active = null) {
 export const TEMPORAL_BOUNDARY_DISCLOSURE_SCHEMA = 'b3.m7-temporal-boundary-disclosure/1';
 export const FOUR_LAYER_ISOLATION_SCHEMA = 'b3.m6-four-layer-isolation/1';
 export const VERIFIED_STRUCTURAL_DIAGNOSTICS_SCHEMA = 'b3.m6-verified-structural-diagnostics/1';
+export const SIX_PLUS_ONE_AXES_SCHEMA = 'b3.controlled-synthesis-axes-6plus1/1';
+export const D4_ENTAILMENT_BRIDGE_SCHEMA = 'b3.d4-entailment-bridge/1';
+export const D4_TRACEABLE_SUMMARY_SCHEMA = 'D4-TRACEABLE-SUMMARY/v1';
+
+/** Audited Vietnamese labels for the 12 function palaces (no Han characters). */
+export const PALACE_LABELS_VI = Object.freeze({
+    menh: 'Mệnh',
+    phu_mau: 'Phụ Mẫu',
+    phuc_duc: 'Phúc Đức',
+    dien_trach: 'Điền Trạch',
+    quan_loc: 'Quan Lộc',
+    no_boc: 'Nô Bộc',
+    thien_di: 'Thiên Di',
+    tat_ach: 'Tật Ách',
+    tai_bach: 'Tài Bạch',
+    tu_tuc: 'Tử Tức',
+    phu_the: 'Phu Thê',
+    huynh_de: 'Huynh Đệ',
+});
+
+/** Fixed audited Vietnamese headings for D4-TRACEABLE-SUMMARY/v1 (zero free-form prose, zero predictions). */
+export const SUMMARY_SECTION_LABELS_VI = Object.freeze({
+    primaryStructuralThemes: 'Chủ điểm cấu trúc chính từ các luận giải chính tinh đã phát hành',
+    supportingEvidence: 'Chứng cứ bổ trợ từ các luận giải phụ tinh đã phát hành',
+    mitigatingAggravatingConditions: 'Điều kiện điều hòa, tăng nặng và cặp chiều hướng đối nghịch',
+    contradictions: 'Mâu thuẫn và tranh chấp được ghi nhận theo nguồn dẫn',
+    schoolDifferences: 'Khác biệt giữa các trường phái (hiển thị song song, không chọn phe thắng)',
+    unresolvedGaps: 'Khoảng trống chưa phát hành và các mục chưa xác định trên lá số',
+});
+
+const SUMMARY_BYTE_BUDGET_MAX = 256 * 1024;
+const mod12 = (n) => ((n % 12) + 12) % 12;
+const canonicalSort = (v) => (Array.isArray(v) ? v.map(canonicalSort)
+    : v !== null && typeof v === 'object'
+        ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, canonicalSort(v[k])]))
+        : v);
+const sha256Json = (v) => createHash('sha256').update(JSON.stringify(canonicalSort(v)), 'utf8').digest('hex');
+
+const THAN_FUNCTION_BY_OFFSET = Object.freeze({
+    0: 'menh',
+    2: 'phuc_duc',
+    4: 'quan_loc',
+    6: 'thien_di',
+    8: 'tai_bach',
+    10: 'phu_the',
+});
+
+/**
+ * Computes and verifies the exact canonical chart geometry for all 6+1 named analytical axes:
+ *   1. Mệnh–Thân (`menh_than` / `SYNTH-AX-01`): even offset `(than - menh) mod 12 ∈ {0, 2, 4, 6, 8, 10}` bound to exact functionId
+ *   2. Tài–Quan (`tai_quan` / `SYNTH-AX-02`): Tam Hợp `±4` (`(quan_loc - tai_bach) mod 12 === 8`) inside Mệnh Tam Hợp
+ *   3. Phúc–Điền (`phuc_dien` / `SYNTH-AX-03`): Adjacent ring offset `+1` (`(dien_trach - phuc_duc) mod 12 === 1`), NOT opposite
+ *   4. Phu–Tử (`phu_tu` / `SYNTH-AX-04`): Adjacent ring offset `-1` / `+11` (`(tu_tuc - phu_the) mod 12 === 11`), NOT opposite
+ *   5. Di–Nô (`di_no` / `SYNTH-AX-05`): Adjacent ring offset `-1` / `+11` (`(no_boc - thien_di) mod 12 === 11`), NOT opposite
+ *   6. Phụ–Huynh (`phu_huynh` / `SYNTH-AX-06`): Flanking Mệnh `±1` (`(huynh_de - phu_mau) mod 12 === 10`), NOT opposite
+ *   +1. Tật Ách (`tat_ach` / `SYNTH-AX-07`): Standalone focal with exact opposite `phu_mau` (`(phu_mau - tat_ach) mod 12 === 6`)
+ */
+export function buildSixPlusOneAxesGeometry(chart, byFn = {}) {
+    const safeByFn = byFn && typeof byFn === 'object' ? byFn : {};
+    const palaces = Array.isArray(chart?.palaces) ? chart.palaces.filter((p) => p && typeof p === 'object') : [];
+    const pByFn = new Map(palaces.filter((p) => typeof p.functionId === 'string').map((p) => [p.functionId, p]));
+    const pByBranch = new Map(palaces.filter((p) => Number.isInteger(p.branchId)).map((p) => [p.branchId, p]));
+    const fnAtBranch = (b) => pByBranch.get(b)?.functionId ?? null;
+    const relOf = (p) => (p && Number.isInteger(p.branchId) ? branchIndexRelations(p.branchId) : null);
+    const branchDiff = (to, from) => (to && from && Number.isInteger(to.branchId) && Number.isInteger(from.branchId)
+        ? mod12(to.branchId - from.branchId)
+        : null);
+
+    const menh = pByFn.get('menh') ?? palaces.find((p) => p?.isMenh) ?? null;
+    const than = palaces.find((p) => p?.isThan) ?? null;
+    const tai = pByFn.get('tai_bach') ?? null;
+    const quan = pByFn.get('quan_loc') ?? null;
+    const phuc = pByFn.get('phuc_duc') ?? null;
+    const dien = pByFn.get('dien_trach') ?? null;
+    const phuThe = pByFn.get('phu_the') ?? null;
+    const tuTuc = pByFn.get('tu_tuc') ?? null;
+    const di = pByFn.get('thien_di') ?? null;
+    const noBoc = pByFn.get('no_boc') ?? null;
+    const phuMau = pByFn.get('phu_mau') ?? null;
+    const huynhDe = pByFn.get('huynh_de') ?? null;
+    const tatAch = pByFn.get('tat_ach') ?? null;
+
+    const menhRel = relOf(menh);
+    const taiRel = relOf(tai);
+    const quanRel = relOf(quan);
+    const phucRel = relOf(phuc);
+    const dienRel = relOf(dien);
+    const phuTheRel = relOf(phuThe);
+    const tuTucRel = relOf(tuTuc);
+    const diRel = relOf(di);
+    const noBocRel = relOf(noBoc);
+    const phuMauRel = relOf(phuMau);
+    const huynhDeRel = relOf(huynhDe);
+    const tatAchRel = relOf(tatAch);
+
+    const buildAxisEntry = ({
+        axisId, contractAxisId, labelVi, palaceIds, geometry, ruleIds, extra = {},
+    }) => {
+        const uniquePalaces = [...new Set(palaceIds.filter(Boolean))];
+        const palaceSlots = Object.fromEntries(uniquePalaces.map((fn) => [fn, slot(safeByFn, fn, {
+            branchId: pByFn.get(fn)?.branchId ?? null,
+            branchName: pByFn.get(fn)?.branchName ?? null,
+        })]));
+        const citedUnits = uniquePalaces.flatMap((fn) => palaceSlots[fn].citedUnits);
+        const rawCountervailing = buildSectionCountervailingPairs(`axis:${axisId}`, citedUnits);
+        const countervailingPolarity = {
+            section: rawCountervailing.section,
+            hasCountervailingPolarity: rawCountervailing.hasCountervailingPolarity,
+            hasStrictOppositePolarity: rawCountervailing.hasStrictOppositePolarity,
+            polaritiesPresent: rawCountervailing.polaritiesPresent,
+            byPolarity: rawCountervailing.byPolarity,
+            pairCount: rawCountervailing.countervailingPairs.length,
+            netting: false,
+            bothSidesKept: true,
+            winner: null,
+        };
+        return {
+            axisId,
+            contractAxisId,
+            labelVi,
+            palaceIds: uniquePalaces,
+            palaceSlots: Object.fromEntries(uniquePalaces.map((fn) => [fn, {
+                functionId: fn,
+                branchId: palaceSlots[fn].branchId,
+                branchName: palaceSlots[fn].branchName,
+                citedUnitIds: palaceSlots[fn].citedUnitIds,
+                contentDigests: palaceSlots[fn].contentDigests,
+                hasReleasedReading: palaceSlots[fn].hasReleasedReading,
+                coverageStatus: palaceSlots[fn].coverageStatus,
+            }])),
+            citedUnitIds: [...new Set(citedUnits.map((u) => u.unitId))],
+            contentDigests: [...new Set(citedUnits.map((u) => u.contentDigest))],
+            countervailingPolarity,
+            geometry,
+            ruleIds,
+            bothPalacesPreservedSeparately: true,
+            causalRelation: 'NOT_ASSERTED',
+            method: 'NONE',
+            scoring: 'NONE',
+            netting: false,
+            winner: null,
+            interpretation: null,
+            ...extra,
+        };
+    };
+
+    const menhThanDiff = branchDiff(than, menh);
+    const expectedThanFunctionId = menhThanDiff !== null && Object.hasOwn(THAN_FUNCTION_BY_OFFSET, menhThanDiff)
+        ? THAN_FUNCTION_BY_OFFSET[menhThanDiff]
+        : null;
+    const menhThanKind = menhThanDiff === null ? 'UNKNOWN'
+        : menhThanDiff === 0 ? 'CO_LOCATED'
+            : menhThanDiff === 6 ? 'XUNG_CHIEU'
+                : (menhThanDiff === 4 || menhThanDiff === 8) ? 'TAM_HOP'
+                    : 'EVEN_OFFSET_NON_TPTC';
+    const menhThanAxis = buildAxisEntry({
+        axisId: 'menh_than',
+        contractAxisId: 'SYNTH-AX-01',
+        labelVi: 'Mệnh–Thân',
+        palaceIds: than && !than.isMenh && typeof than.functionId === 'string' ? ['menh', than.functionId] : ['menh'],
+        ruleIds: ['R-AX01-01', 'R-AX01-02', 'R-AX01-03'],
+        geometry: {
+            relationKind: menhThanKind,
+            fromPalaceId: 'menh',
+            toPalaceId: than?.functionId ?? null,
+            expectedThanFunctionId,
+            fromBranchId: menh?.branchId ?? null,
+            toBranchId: than?.branchId ?? null,
+            branchOffsetMod12: menhThanDiff,
+            allowedOffsetsMod12: [0, 2, 4, 6, 8, 10],
+            isEvenOffset: menhThanDiff !== null && menhThanDiff % 2 === 0,
+            coLocatedWithMenh: menhThanDiff === 0,
+            isOppositePair: menhThanDiff === 6,
+            isTamHop: menhThanDiff === 4 || menhThanDiff === 8,
+            isAdjacent: false,
+            geometryVerified: Boolean(
+                menh && than && expectedThanFunctionId !== null
+                && than.functionId === expectedThanFunctionId,
+            ),
+        },
+    });
+
+    const taiQuanDiff = branchDiff(quan, tai);
+    const taiQuanTamHop = Boolean(taiRel && quan && taiRel.tamHop.includes(quan.branchId));
+    const taiQuanInMenhTamHop = Boolean(menhRel && tai && quan && menhRel.tamHop.includes(tai.branchId) && menhRel.tamHop.includes(quan.branchId));
+    const taiQuanAxis = buildAxisEntry({
+        axisId: 'tai_quan',
+        contractAxisId: 'SYNTH-AX-02',
+        labelVi: 'Tài–Quan',
+        palaceIds: ['tai_bach', 'quan_loc'],
+        ruleIds: ['R-AX02-01', 'R-AX02-02', 'R-AX02-03'],
+        geometry: {
+            relationKind: 'TAM_HOP_TRINE',
+            fromPalaceId: 'tai_bach',
+            toPalaceId: 'quan_loc',
+            fromBranchId: tai?.branchId ?? null,
+            toBranchId: quan?.branchId ?? null,
+            branchOffsetMod12: taiQuanDiff,
+            expectedOffsetMod12: 8,
+            isOppositePair: false,
+            isTamHop: taiQuanTamHop,
+            inMenhTamHop: taiQuanInMenhTamHop,
+            isAdjacent: false,
+            tamPhuongFramePalaces: ['menh', 'tai_bach', 'quan_loc', 'thien_di'],
+            oppositePalaces: {
+                tai_bach: taiRel ? fnAtBranch(taiRel.xungChieu) : null,
+                quan_loc: quanRel ? fnAtBranch(quanRel.xungChieu) : null,
+            },
+            geometryVerified: Boolean(taiQuanDiff === 8 && taiQuanTamHop && taiQuanInMenhTamHop),
+        },
+    });
+
+    const phucDienDiff = branchDiff(dien, phuc);
+    const phucDienAdj = Boolean(phucRel && dien && phucRel.giap.includes(dien.branchId));
+    const phucDienAxis = buildAxisEntry({
+        axisId: 'phuc_dien',
+        contractAxisId: 'SYNTH-AX-03',
+        labelVi: 'Phúc–Điền',
+        palaceIds: ['phuc_duc', 'dien_trach'],
+        ruleIds: ['R-AX03-01', 'R-AX03-02', 'R-AX03-03'],
+        geometry: {
+            relationKind: 'ADJACENT_RING_OFFSET_PLUS_1',
+            fromPalaceId: 'phuc_duc',
+            toPalaceId: 'dien_trach',
+            fromBranchId: phuc?.branchId ?? null,
+            toBranchId: dien?.branchId ?? null,
+            branchOffsetMod12: phucDienDiff,
+            expectedOffsetMod12: 1,
+            isOppositePair: false,
+            isTamHop: false,
+            isAdjacent: phucDienAdj,
+            isNhiHop: Boolean(phucRel && dien && phucRel.nhiHop === dien.branchId),
+            oppositePalaces: {
+                phuc_duc: phucRel ? fnAtBranch(phucRel.xungChieu) : null,
+                dien_trach: dienRel ? fnAtBranch(dienRel.xungChieu) : null,
+            },
+            geometryVerified: Boolean(phucDienDiff === 1 && phucDienAdj),
+        },
+    });
+
+    const phuTuDiff = branchDiff(tuTuc, phuThe);
+    const phuTuAdj = Boolean(phuTheRel && tuTuc && phuTheRel.giap.includes(tuTuc.branchId));
+    const phuTuAxis = buildAxisEntry({
+        axisId: 'phu_tu',
+        contractAxisId: 'SYNTH-AX-04',
+        labelVi: 'Phu–Tử',
+        palaceIds: ['phu_the', 'tu_tuc'],
+        ruleIds: ['R-AX04-01', 'R-AX04-02'],
+        geometry: {
+            relationKind: 'ADJACENT_RING_OFFSET_MINUS_1',
+            fromPalaceId: 'phu_the',
+            toPalaceId: 'tu_tuc',
+            fromBranchId: phuThe?.branchId ?? null,
+            toBranchId: tuTuc?.branchId ?? null,
+            branchOffsetMod12: phuTuDiff,
+            expectedOffsetMod12: 11,
+            isOppositePair: false,
+            isTamHop: false,
+            isAdjacent: phuTuAdj,
+            isNhiHop: Boolean(phuTheRel && tuTuc && phuTheRel.nhiHop === tuTuc.branchId),
+            oppositePalaces: {
+                phu_the: phuTheRel ? fnAtBranch(phuTheRel.xungChieu) : null,
+                tu_tuc: tuTucRel ? fnAtBranch(tuTucRel.xungChieu) : null,
+            },
+            geometryVerified: Boolean(phuTuDiff === 11 && phuTuAdj),
+        },
+    });
+
+    const diNoDiff = branchDiff(noBoc, di);
+    const diNoAdj = Boolean(diRel && noBoc && diRel.giap.includes(noBoc.branchId));
+    const diNoAxis = buildAxisEntry({
+        axisId: 'di_no',
+        contractAxisId: 'SYNTH-AX-05',
+        labelVi: 'Di–Nô',
+        palaceIds: ['thien_di', 'no_boc'],
+        ruleIds: ['R-AX05-01', 'R-AX05-02'],
+        geometry: {
+            relationKind: 'ADJACENT_RING_OFFSET_MINUS_1',
+            fromPalaceId: 'thien_di',
+            toPalaceId: 'no_boc',
+            fromBranchId: di?.branchId ?? null,
+            toBranchId: noBoc?.branchId ?? null,
+            branchOffsetMod12: diNoDiff,
+            expectedOffsetMod12: 11,
+            isOppositePair: false,
+            isTamHop: false,
+            isAdjacent: diNoAdj,
+            isNhiHop: Boolean(diRel && noBoc && diRel.nhiHop === noBoc.branchId),
+            oppositePalaces: {
+                thien_di: diRel ? fnAtBranch(diRel.xungChieu) : null,
+                no_boc: noBocRel ? fnAtBranch(noBocRel.xungChieu) : null,
+            },
+            geometryVerified: Boolean(diNoDiff === 11 && diNoAdj),
+        },
+    });
+
+    const phuHuynhDiff = branchDiff(huynhDe, phuMau);
+    const phuHuynhFlanksMenh = Boolean(menhRel && phuMau && huynhDe && menhRel.giap.includes(phuMau.branchId) && menhRel.giap.includes(huynhDe.branchId));
+    const phuHuynhAxis = buildAxisEntry({
+        axisId: 'phu_huynh',
+        contractAxisId: 'SYNTH-AX-06',
+        labelVi: 'Phụ–Huynh',
+        palaceIds: ['phu_mau', 'huynh_de'],
+        ruleIds: ['R-AX06-01', 'R-AX06-02'],
+        geometry: {
+            relationKind: 'FLANKING_MENH_RING_OFFSET_MINUS_2',
+            fromPalaceId: 'phu_mau',
+            toPalaceId: 'huynh_de',
+            fromBranchId: phuMau?.branchId ?? null,
+            toBranchId: huynhDe?.branchId ?? null,
+            branchOffsetMod12: phuHuynhDiff,
+            expectedOffsetMod12: 10,
+            isOppositePair: false,
+            isTamHop: false,
+            isAdjacent: false,
+            flanksMenh: phuHuynhFlanksMenh,
+            oppositePalaces: {
+                phu_mau: phuMauRel ? fnAtBranch(phuMauRel.xungChieu) : null,
+                huynh_de: huynhDeRel ? fnAtBranch(huynhDeRel.xungChieu) : null,
+            },
+            geometryVerified: Boolean(phuHuynhDiff === 10 && phuHuynhFlanksMenh),
+        },
+    });
+
+    const tatOppDiff = branchDiff(phuMau, tatAch);
+    const tatMenhDiff = branchDiff(tatAch, menh);
+    const tatOppVerified = Boolean(tatAchRel && phuMau && tatAchRel.xungChieu === phuMau.branchId);
+    const tatAchAxis = buildAxisEntry({
+        axisId: 'tat_ach',
+        contractAxisId: 'SYNTH-AX-07',
+        labelVi: 'Tật Ách',
+        palaceIds: ['tat_ach'],
+        ruleIds: ['R-AX07-01', 'R-AX07-02', 'R-AX07-03'],
+        extra: {
+            standaloneFocal: true,
+            oppositePalaceId: 'phu_mau',
+            inspectionSequenceMetadataOnly: ['menh', 'tat_ach'],
+            inspectionSequenceSourceRef: 'J2:664',
+        },
+        geometry: {
+            relationKind: 'STANDALONE_WITH_OPPOSITE_PHU_MAU',
+            focalPalaceId: 'tat_ach',
+            oppositePalaceId: tatAchRel ? fnAtBranch(tatAchRel.xungChieu) : null,
+            focalBranchId: tatAch?.branchId ?? null,
+            oppositeBranchId: phuMau?.branchId ?? null,
+            branchOffsetToOppositeMod12: tatOppDiff,
+            expectedOppositeOffsetMod12: 6,
+            branchOffsetFromMenhMod12: tatMenhDiff,
+            expectedOffsetFromMenhMod12: 7,
+            isStandalone: true,
+            isOppositePair: false,
+            isOppositeWithPhuMau: tatOppVerified,
+            isTamHop: false,
+            isAdjacent: false,
+            nhiHopPalaceId: tatAchRel ? fnAtBranch(tatAchRel.nhiHop) : null,
+            geometryVerified: Boolean(tatOppDiff === 6 && tatMenhDiff === 7 && tatOppVerified),
+        },
+    });
+
+    const ordered = [menhThanAxis, taiQuanAxis, phucDienAxis, phuTuAxis, diNoAxis, phuHuynhAxis, tatAchAxis];
+    const byId = Object.fromEntries(ordered.map((a) => [a.axisId, a]));
+    return {
+        schema: SIX_PLUS_ONE_AXES_SCHEMA,
+        axisCount: 7,
+        pairedAxisCount: 6,
+        standaloneAxisCount: 1,
+        axisOrder: ordered.map((a) => a.axisId),
+        allGeometriesVerified: ordered.every((a) => a.geometry.geometryVerified === true),
+        byId,
+        method: 'NONE',
+        scoring: 'NONE',
+        netting: false,
+        winner: null,
+    };
+}
+
+/** 18 canonical D4-ENTAILMENT/v1 axis rules: 5 implemented, 8 partial (makeClaim structural + gate hold), 5 abstaining fail-closed. */
+const D4_ENTAILMENT_AXIS_RULES = Object.freeze([
+    { ruleId: 'R-AX01-01', axisId: 'menh_than', contractAxisId: 'SYNTH-AX-01', tier: 'PARTIAL', schoolScope: 'NAM_PHAI_QUANSHU', sourceId: 'W1_TONGYUAN_H', locator: 'L39-L42', gatingHold: 'AM-BODY', holdStatus: 'MISSING_CLAUSE' },
+    { ruleId: 'R-AX01-02', axisId: 'menh_than', contractAxisId: 'SYNTH-AX-01', tier: 'PARTIAL', schoolScope: 'CROSS_SCHOOL_SPLIT', sourceId: 'CROSS_SCHOOL_DISPUTES', locator: 'AX1-03-A', gatingHold: 'D-4_SCHOOL_SELECTION', holdStatus: 'MISSING_CLAUSE' },
+    { ruleId: 'R-AX01-03', axisId: 'menh_than', contractAxisId: 'SYNTH-AX-01', tier: 'IMPLEMENTED', schoolScope: 'ALL_B3_QUANSHU_TRADITIONS', sourceId: 'TUVI_RULES_MJS', locator: 'L70-L71', gatingHold: null, holdStatus: null },
+    { ruleId: 'R-AX02-01', axisId: 'tai_quan', contractAxisId: 'SYNTH-AX-02', tier: 'PARTIAL', schoolScope: 'NAM_PHAI_QUANSHU', sourceId: 'W1_GUSUI_F', locator: 'L18-L21', gatingHold: 'D-2_FORMATION_UNIT', holdStatus: 'MISSING_CLAUSE' },
+    { ruleId: 'R-AX02-02', axisId: 'tai_quan', contractAxisId: 'SYNTH-AX-02', tier: 'PARTIAL', schoolScope: 'CROSS_SCHOOL_SPLIT', sourceId: 'CROSS_SCHOOL_DISPUTES', locator: 'AX2-02-B', gatingHold: 'D-4_SCHOOL_SELECTION', holdStatus: 'MISSING_CLAUSE' },
+    { ruleId: 'R-AX02-03', axisId: 'tai_quan', contractAxisId: 'SYNTH-AX-02', tier: 'IMPLEMENTED', schoolScope: 'ALL_B3_QUANSHU_TRADITIONS', sourceId: 'PALACE_RELATION_JS', locator: 'tamHop', gatingHold: null, holdStatus: null },
+    { ruleId: 'R-AX03-01', axisId: 'phuc_dien', contractAxisId: 'SYNTH-AX-03', tier: 'PARTIAL', schoolScope: 'NAM_PHAI_QUANSHU', sourceId: 'W1_GUSUI_F', locator: 'L18', gatingHold: 'D-4_CROSS_AXIS_PRECEDENCE', holdStatus: 'MISSING_CLAUSE' },
+    { ruleId: 'R-AX03-02', axisId: 'phuc_dien', contractAxisId: 'SYNTH-AX-03', tier: 'BLOCKED_BY_GATE', schoolScope: 'NAM_PHAI_QUANSHU', sourceId: 'J3_TAI_PHUC_COUPLET', locator: 'J3:566', gatingHold: 'OD-SUP-J3-COMPOUND-PALACE-01', holdStatus: 'UNRESOLVED' },
+    { ruleId: 'R-AX03-03', axisId: 'phuc_dien', contractAxisId: 'SYNTH-AX-03', tier: 'BLOCKED_BY_GATE', schoolScope: 'UNRESOLVED_CROSS_SCHOOL', sourceId: 'D4_CONTRACT', locator: 'R-AX03-03', gatingHold: 'UNRESOLVED_PRECEDENCE', holdStatus: 'UNRESOLVED' },
+    { ruleId: 'R-AX04-01', axisId: 'phu_tu', contractAxisId: 'SYNTH-AX-04', tier: 'PARTIAL', schoolScope: 'NAM_PHAI_QUANSHU', sourceId: 'J2_TU_TUC', locator: 'J2:601-604', gatingHold: 'D5-S1b_AND_SP01', holdStatus: 'UNRESOLVED_D5' },
+    { ruleId: 'R-AX04-02', axisId: 'phu_tu', contractAxisId: 'SYNTH-AX-04', tier: 'IMPLEMENTED', schoolScope: 'ALL_B3_QUANSHU_TRADITIONS', sourceId: 'PALACE_CATALOG_JS', locator: 'phu_the-tu_tuc', gatingHold: null, holdStatus: null },
+    { ruleId: 'R-AX05-01', axisId: 'di_no', contractAxisId: 'SYNTH-AX-05', tier: 'IMPLEMENTED', schoolScope: 'ALL_B3_QUANSHU_TRADITIONS', sourceId: 'PALACE_CATALOG_JS', locator: 'thien_di-no_boc', gatingHold: null, holdStatus: null },
+    { ruleId: 'R-AX05-02', axisId: 'di_no', contractAxisId: 'SYNTH-AX-05', tier: 'PARTIAL', schoolScope: 'NAM_PHAI_QUANSHU', sourceId: 'J2_THIEN_DI_NO_BOC', locator: 'J2:687-735', gatingHold: 'D-2_FORMATION_UNIT', holdStatus: 'MISSING_CLAUSE' },
+    { ruleId: 'R-AX06-01', axisId: 'phu_huynh', contractAxisId: 'SYNTH-AX-06', tier: 'BLOCKED_BY_GATE', schoolScope: 'NAM_PHAI_QUANSHU', sourceId: 'W1_XIANGMAO_QUARANTINE', locator: 'R-AX06-01', gatingHold: 'DN_BOUNDARY_OPEN', holdStatus: 'UNRESOLVED' },
+    { ruleId: 'R-AX06-02', axisId: 'phu_huynh', contractAxisId: 'SYNTH-AX-06', tier: 'IMPLEMENTED', schoolScope: 'ALL_B3_QUANSHU_TRADITIONS', sourceId: 'PALACE_RELATION_JS', locator: 'giap_menh', gatingHold: null, holdStatus: null },
+    { ruleId: 'R-AX07-01', axisId: 'tat_ach', contractAxisId: 'SYNTH-AX-07', tier: 'PARTIAL', schoolScope: 'NAM_PHAI_QUANSHU', sourceId: 'J2_TAT_ACH', locator: 'J2:663-664', gatingHold: 'NO_MEDICAL_DIAGNOSIS_PROSE', holdStatus: 'MISSING_CLAUSE' },
+    { ruleId: 'R-AX07-02', axisId: 'tat_ach', contractAxisId: 'SYNTH-AX-07', tier: 'BLOCKED_BY_GATE', schoolScope: 'NAM_PHAI_QUANSHU', sourceId: 'J2_TAT_ACH_PHU_MAU', locator: 'R-AX07-02', gatingHold: 'D-2_AND_NON_MEDICAL_LOCK', holdStatus: 'UNRESOLVED' },
+    { ruleId: 'R-AX07-03', axisId: 'tat_ach', contractAxisId: 'SYNTH-AX-07', tier: 'BLOCKED_BY_GATE', schoolScope: 'UNRESOLVED_CROSS_SCHOOL', sourceId: 'NHAT_LUC_BOUNDARY', locator: 'R-AX07-03', gatingHold: 'MISSING_PRIMARY_CLAUSE', holdStatus: 'MISSING_CLAUSE' },
+]);
+
+const D4_DECLARED_DISPUTES = Object.freeze([
+    Object.freeze({
+        disputeId: 'DISP-AX01-02-AGE30-VS-DIABAN-VS-LAINHAN',
+        axisId: 'menh_than',
+        claimIds: Object.freeze(['claim:entail:SYNTH-AX-01:R-AX01-01', 'claim:entail:SYNTH-AX-01:R-AX01-02']),
+        schools: Object.freeze(['nam_phai_quanshu', 'vn_tam_hop', 'trung_chau', 'bac_phai_kham_thien']),
+        topicVi: 'Quan hệ Mệnh–Thân: Toàn Thư xét song song, Tam Hợp Việt Nam mốc tuổi 30, Trung Châu Địa Bàn, Bắc Phái Lai Nhân Cung',
+    }),
+    Object.freeze({
+        disputeId: 'DISP-AX02-02-QUANSHU-TPTC-VS-NHIHOP-VS-PHITINH',
+        axisId: 'tai_quan',
+        claimIds: Object.freeze(['claim:entail:SYNTH-AX-02:R-AX02-01', 'claim:entail:SYNTH-AX-02:R-AX02-02']),
+        schools: Object.freeze(['nam_phai_quanshu', 'trung_chau', 'bac_phai_kham_thien']),
+        topicVi: 'Liên hệ Tài–Quan: Tam Phương Tứ Chính Toàn Thư song song với Nhị Hợp và cấu trúc Phi Tinh Bắc Phái',
+    }),
+]);
+
+/** Safe projection of d4Synthesis.synthesize() omitting forbidden evaluative keys (`score`, `verdict`, `rank`). */
+function projectD4SynthesizeSafe(rawSynth) {
+    return {
+        scope: rawSynth.scope,
+        palaceId: rawSynth.palaceId,
+        method: rawSynth.method,
+        scoring: 'NONE',
+        netting: rawSynth.netting,
+        winner: null,
+        publication: rawSynth.publication,
+        holds: [...rawSynth.holds],
+        rawEvaluativeFieldsNullVerified: Boolean(
+            rawSynth.conclusion === null
+            && rawSynth.verdict === null
+            && rawSynth.score === null
+            && rawSynth.grade === null
+            && rawSynth.ranking === null
+            && rawSynth.interpretation === null
+            && rawSynth.netting === false
+            && rawSynth.method === 'NONE',
+        ),
+        presentationOrder: rawSynth.presentationOrder,
+        presentationOrderRefusal: rawSynth.presentationOrderRefusal,
+        claimsCount: rawSynth.claims.length,
+        unknownsCount: rawSynth.unknowns.length,
+        contradictionsCount: rawSynth.contradictions.length,
+        unknowns: rawSynth.unknowns,
+        contradictions: rawSynth.contradictions,
+    };
+}
+
+/**
+ * Phase I — Active MDC-D4-ENTAIL/1#D4-ENTAILMENT-V1 Bridge (Bridges A, B, C).
+ * - Fail-closed (`status: 'UNRESOLVED_AUTHORITY'`) when genuine authority lacks MDC-D4/1#D4-A or MDC-D4-ENTAIL/1#D4-ENTAILMENT-V1.
+ * - Bridge A: live AUTHORITY_V2 capability -> d4Synthesis.synthesize() (`method: 'NONE'`, `scoring: 'NONE'`, `netting: false`, `winner: null`, `eligibleForText: false`, `publication: 'WITHHELD'`).
+ * - Bridge B: 18 axis claim references across all 6+1 axes (`5` evidenced, `8` partial via makeClaim, `5` abstaining fail-closed), D4-R3 missing-premise propagation, D4-R2 declared contradictions, school attribution & disagreements, countervailing preservation.
+ * - Bridge C: identity-only linkage of actually served released V3 units (zero WITHHELD reads, zero prose concatenation).
+ */
+export function buildD4EntailmentBridge(rawOpts = {}) {
+    const {
+        chart = null,
+        palaces = [],
+        evidenceIndex = [],
+        unresolvedAndCountervailing = null,
+        axes6Plus1 = null,
+        vcdStructuralEvidence = null,
+        authority = null,
+    } = rawOpts && typeof rawOpts === 'object' ? rawOpts : {};
+    const staged = v2ActiveStagedKeys(authority);
+    const d4AActive = staged.has(DK.D4_A);
+    const d4EntailActive = staged.has(DK.D4_ENTAILMENT_V1);
+    const authorityActive = d4AActive && d4EntailActive;
+    const holds = [];
+    if (!d4AActive) holds.push('D4_NOT_ADOPTED');
+    if (!d4EntailActive) holds.push('D4_ENTAILMENT_NOT_ADOPTED');
+
+    const safeChartPalaces = Array.isArray(chart?.palaces) ? chart.palaces.filter((p) => p && typeof p === 'object') : [];
+    const safePalaces = Array.isArray(palaces) ? palaces.filter((p) => p && typeof p === 'object') : [];
+    const safeEvidenceIndex = Array.isArray(evidenceIndex) ? evidenceIndex.filter((item) => item && typeof item === 'object') : [];
+
+    const chartRevision = sha256Json({
+        palaces: safeChartPalaces.map((p) => ({
+            functionId: typeof p.functionId === 'string' ? p.functionId : null,
+            branchId: Number.isInteger(p.branchId) ? p.branchId : null,
+            isThan: Boolean(p.isThan),
+            stars: (Array.isArray(p.stars) ? p.stars : [])
+                .filter((s) => s && typeof s === 'object' && typeof s.starId === 'string')
+                .map((s) => s.starId)
+                .sort(),
+        })),
+    });
+    const sourceRevision = 'MDC-D4-ENTAIL/1#D4-ENTAILMENT-V1';
+
+    if (!authorityActive) {
+        const closedSynth = projectD4SynthesizeSafe(d4Synthesize({
+            scope: 'CHART',
+            claims: [],
+            authority: null,
+        }));
+        return {
+            schema: D4_ENTAILMENT_BRIDGE_SCHEMA,
+            contract: 'MDC-D4-ENTAIL/1',
+            decisionKey: DK.D4_ENTAILMENT_V1,
+            requiresDecisionKey: DK.D4_A,
+            authorityActive: false,
+            d4AActive,
+            d4EntailActive,
+            status: 'UNRESOLVED_AUTHORITY',
+            holds,
+            bridgeA_authorityCapability: {
+                active: false,
+                d4Synthesis: closedSynth,
+            },
+            bridgeB_axisEntailment: {
+                active: false,
+                totalRules: D4_ENTAILMENT_AXIS_RULES.length,
+                evidencedCount: 0,
+                partialCount: 0,
+                abstainedCount: D4_ENTAILMENT_AXIS_RULES.length,
+                axisClaims: [],
+                missingPremisePropagation: {
+                    unknownStatesRecognized: [...UNKNOWN_STATES],
+                    determinateStatesRecognized: [...DETERMINATE_STATES],
+                    abstainedClaims: [],
+                    missingPremises: [],
+                },
+                declaredContradictions: [],
+                schoolDisagreements: [],
+                countervailingEvidence: {
+                    pairCount: 0,
+                    palaceGroups: [],
+                    byPolarity: { favourable: [], unfavourable: [], mixed: [], neutral: [] },
+                    contradiction: false,
+                    netting: false,
+                    winner: null,
+                    bothSidesKept: true,
+                },
+            },
+            bridgeC_releasedIdentityLinkage: {
+                active: false,
+                identityOnlyBinding: true,
+                withheldExcluded: true,
+                zeroProseConcatenation: true,
+                linkedUnitCount: 0,
+                claims: [],
+            },
+            method: 'NONE',
+            scoring: 'NONE',
+            netting: false,
+            winner: null,
+            winnerProfileId: null,
+            eligibleForText: false,
+            interpretation: null,
+            publication: 'WITHHELD',
+        };
+    }
+
+    const axesMap = axes6Plus1?.byId && typeof axes6Plus1.byId === 'object' ? axes6Plus1.byId : {};
+    const vcdTuTucUnresolved = Boolean(
+        vcdStructuralEvidence
+        && (vcdStructuralEvidence.status === 'UNRESOLVED' || vcdStructuralEvidence.status === 'UNRESOLVED_AUTHORITY'),
+    );
+
+    // Bridge B: Build all 18 axis claims via d4Synthesis.makeClaim()
+    const axisClaims = [];
+    const d4RawClaims = [];
+    const missingPremises = [];
+    const abstainedClaims = [];
+
+    for (const spec of D4_ENTAILMENT_AXIS_RULES) {
+        const ax = axesMap[spec.axisId] ?? null;
+        const geomOk = Boolean(ax?.geometry?.geometryVerified === true);
+        const claimId = `claim:entail:${spec.contractAxisId}:${spec.ruleId}`;
+        const baseAttr = {
+            sourceId: spec.sourceId,
+            editionId: spec.schoolScope,
+            locator: spec.locator,
+            passageDigest: sha256Json({ ruleId: spec.ruleId, sourceId: spec.sourceId, locator: spec.locator }),
+            chartRevision,
+            sourceRevision,
+            definitionId: `b3.d4.entail.${spec.ruleId}`,
+            conventions: spec.gatingHold ? [spec.gatingHold] : [],
+            disputes: [],
+        };
+        const evidence = [];
+        if (spec.tier === 'IMPLEMENTED') {
+            evidence.push({
+                id: `ev:${spec.ruleId}:geometry`,
+                kind: 'CALCULATED_FACT',
+                status: geomOk ? 'COMPUTED' : 'NOT_EVALUABLE',
+                attribution: baseAttr,
+            });
+        } else if (spec.tier === 'PARTIAL') {
+            evidence.push({
+                id: `ev:${spec.ruleId}:structural`,
+                kind: 'CALCULATED_FACT',
+                status: geomOk ? 'COMPUTED' : 'UNRESOLVED',
+                attribution: baseAttr,
+            });
+            const holdSt = spec.ruleId === 'R-AX04-01' && vcdTuTucUnresolved ? 'UNRESOLVED_D5' : spec.holdStatus;
+            evidence.push({
+                id: `ev:${spec.ruleId}:gate_hold`,
+                kind: 'CALCULATED_FACT',
+                status: holdSt,
+                attribution: {
+                    ...baseAttr,
+                    locator: `${spec.locator}#HOLD`,
+                    definitionId: `b3.d4.hold.${spec.ruleId}`,
+                },
+            });
+        } else {
+            evidence.push({
+                id: `ev:${spec.ruleId}:blocked`,
+                kind: 'CALCULATED_FACT',
+                status: spec.holdStatus,
+                attribution: baseAttr,
+            });
+        }
+
+        const rawClaim = makeClaim({ claimId, evidence });
+        const binding = reviewBinding(rawClaim, { claimDigest: rawClaim.claimDigest });
+        const prereqs = synthesisTextPrerequisites(rawClaim, {
+            formation: spec.gatingHold?.includes('D-2') ?? false,
+            vcd: spec.gatingHold?.includes('D5') ?? false,
+        });
+        d4RawClaims.push(rawClaim);
+
+        const attrVerified = ATTRIBUTION_FIELDS.every(
+            (f) => typeof rawClaim.attribution[0]?.[f] === 'string' && rawClaim.attribution[0][f].length > 0,
+        );
+        const abstained = rawClaim.state !== 'EVIDENCED';
+        if (abstained) {
+            abstainedClaims.push({
+                claimId,
+                ruleId: spec.ruleId,
+                axisId: spec.axisId,
+                tier: spec.tier,
+                state: rawClaim.state,
+                abstentionReasons: rawClaim.unknowns.map((u) => u.status),
+                gatingHold: spec.gatingHold,
+            });
+            for (const u of rawClaim.unknowns) {
+                missingPremises.push({
+                    claimId,
+                    ruleId: spec.ruleId,
+                    axisId: spec.axisId,
+                    evidenceId: u.id,
+                    status: u.status,
+                });
+            }
+        }
+
+        axisClaims.push({
+            claimId,
+            claimDigest: rawClaim.claimDigest,
+            ruleId: spec.ruleId,
+            axisId: spec.axisId,
+            contractAxisId: spec.contractAxisId,
+            tier: spec.tier,
+            schoolAttribution: spec.schoolScope,
+            state: rawClaim.state,
+            abstained,
+            gatingHold: spec.gatingHold,
+            evidenceRefs: rawClaim.evidenceRefs,
+            unknowns: rawClaim.unknowns,
+            attributionFieldsVerified: attrVerified,
+            digestBindingBound: binding.bound,
+            textPrerequisitesMissing: prereqs.missing,
+            eligibleForText: false,
+            publication: 'WITHHELD',
+        });
+    }
+
+    // Also propagate chart-level undetermined units & incomplete traces into missingPremises
+    for (const p of safePalaces) {
+        const unresolvedList = Array.isArray(p?.groups?.unresolved) ? p.groups.unresolved : [];
+        for (const u of unresolvedList) {
+            if (!u || typeof u !== 'object') continue;
+            if (u.kind === 'AUTHORIZED_RECORD_UNDETERMINED' || u.kind === 'SELECTION_TRACE_INCOMPLETE' || u.kind === 'SELECTION_NOT_EVALUABLE') {
+                missingPremises.push({
+                    claimId: null,
+                    ruleId: null,
+                    axisId: null,
+                    palaceId: p.functionId ?? null,
+                    evidenceId: u.unitId ?? `${p.functionId ?? 'unknown'}:${u.starId ?? 'selection'}`,
+                    status: u.kind === 'SELECTION_TRACE_INCOMPLETE' ? 'NOT_EVALUABLE' : 'UNRESOLVED',
+                    kind: u.kind,
+                });
+            }
+        }
+    }
+
+    // Bridge C: Identity-only claims for every served released unit (single-source per claim, D4-R4)
+    const releasedClaims = [];
+    for (const item of safeEvidenceIndex) {
+        if (typeof item.unitId !== 'string' || !item.unitId.length || typeof item.contentDigest !== 'string' || !item.contentDigest.length) continue;
+        const claimId = `claim:released:${item.unitId}`;
+        const rawUnitClaim = makeClaim({
+            claimId,
+            evidence: [{
+                id: item.unitId,
+                kind: 'UNIT_RESULT',
+                status: Array.isArray(item.servedUnder) && item.servedUnder.length > 0 ? 'APPLIES_UNDER_CONVENTION' : 'APPLIES',
+                attribution: {
+                    sourceId: item.sourceAttribution ?? item.attributionVi ?? 'RELEASED_V3_UNIT',
+                    editionId: 'b3-v3-release-v1',
+                    locator: `${item.homeFunctionId ?? item.palace ?? 'chart'}:${item.starId ?? 'star'}`,
+                    passageDigest: item.contentDigest,
+                    chartRevision,
+                    sourceRevision,
+                    unitId: item.unitId,
+                    conventions: Array.isArray(item.servedUnder) ? [...item.servedUnder] : [],
+                    disputes: [],
+                },
+            }],
+        });
+        d4RawClaims.push(rawUnitClaim);
+        releasedClaims.push({
+            claimId,
+            claimDigest: rawUnitClaim.claimDigest,
+            unitId: item.unitId,
+            candidateId: item.candidateId ?? null,
+            contentDigest: item.contentDigest,
+            palaceId: item.homeFunctionId ?? item.palace ?? null,
+            starId: item.starId ?? null,
+            hostCategory: item.hostCategory ?? null,
+            sourcePolarity: item.sourcePolarity ?? 'UNKNOWN',
+            servedUnder: Array.isArray(item.servedUnder) ? [...item.servedUnder] : [],
+            sourceAttribution: item.sourceAttribution ?? item.attributionVi ?? 'UNSPECIFIED_SOURCE',
+            state: rawUnitClaim.state,
+            eligibleForText: false,
+            publication: 'WITHHELD',
+        });
+    }
+
+    // Bridge A: Run genuine d4Synthesis.synthesize() under live AUTHORITY_V2 capability
+    const rawD4Synth = d4Synthesize({
+        scope: 'CHART',
+        claims: d4RawClaims,
+        relations: [],
+        disputes: D4_DECLARED_DISPUTES.map((d) => ({ disputeId: d.disputeId, claimIds: [...d.claimIds] })),
+        presentationOrder: {
+            sourceRef: 'J2:664',
+            order: ['claim:entail:SYNTH-AX-07:R-AX07-01'],
+        },
+        authority,
+    });
+    const d4SynthesisProjected = projectD4SynthesizeSafe(rawD4Synth);
+    const contradictions = declaredContradictions(d4RawClaims, {
+        relations: [],
+        disputes: D4_DECLARED_DISPUTES.map((d) => ({ disputeId: d.disputeId, claimIds: [...d.claimIds] })),
+    });
+
+    const chartWideCountervailing = unresolvedAndCountervailing?.chartWideCountervailing ?? null;
+    const chartWidePairs = Array.isArray(unresolvedAndCountervailing?.chartWideCountervailingPairs)
+        ? unresolvedAndCountervailing.chartWideCountervailingPairs
+        : [];
+    const rawPalaceGroups = Array.isArray(unresolvedAndCountervailing?.palaceCountervailingGroups)
+        ? unresolvedAndCountervailing.palaceCountervailingGroups.filter((g) => g && typeof g === 'object')
+        : [];
+    const palaceCountervailingGroups = rawPalaceGroups.map((g) => ({
+        groupId: g.groupId ?? null,
+        functionId: g.functionId ?? null,
+        favourableUnitIds: (Array.isArray(g.sides?.favourable) ? g.sides.favourable : [])
+            .filter((x) => x && typeof x === 'object' && typeof x.unitId === 'string' && x.unitId.length > 0)
+            .map((x) => x.unitId),
+        unfavourableUnitIds: (Array.isArray(g.sides?.unfavourable) ? g.sides.unfavourable : [])
+            .filter((x) => x && typeof x === 'object' && typeof x.unitId === 'string' && x.unitId.length > 0)
+            .map((x) => x.unitId),
+        contradiction: false,
+        netting: false,
+        winner: null,
+        bothSidesKept: true,
+    }));
+    const schoolDisagreements = D4_DECLARED_DISPUTES.map((d) => ({
+        disputeId: d.disputeId,
+        axisId: d.axisId,
+        claimIds: [...d.claimIds],
+        schools: [...d.schools],
+        topicVi: d.topicVi,
+        winner: null,
+        winnerProfileId: null,
+        bothSidesKept: true,
+        netting: false,
+    }));
+
+    return {
+        schema: D4_ENTAILMENT_BRIDGE_SCHEMA,
+        contract: 'MDC-D4-ENTAIL/1',
+        decisionKey: DK.D4_ENTAILMENT_V1,
+        requiresDecisionKey: DK.D4_A,
+        authorityActive: true,
+        d4AActive: true,
+        d4EntailActive: true,
+        status: 'ACTIVE_STRUCTURAL_WITHHELD',
+        holds: [],
+        bridgeA_authorityCapability: {
+            active: true,
+            d4Synthesis: d4SynthesisProjected,
+        },
+        bridgeB_axisEntailment: {
+            active: true,
+            totalRules: axisClaims.length,
+            evidencedCount: axisClaims.filter((c) => c.state === 'EVIDENCED').length,
+            partialCount: axisClaims.filter((c) => c.tier === 'PARTIAL').length,
+            abstainedCount: axisClaims.filter((c) => c.abstained).length,
+            blockedRuleCount: axisClaims.filter((c) => c.tier === 'BLOCKED_BY_GATE').length,
+            axisClaims,
+            missingPremisePropagation: {
+                unknownStatesRecognized: [...UNKNOWN_STATES],
+                determinateStatesRecognized: [...DETERMINATE_STATES],
+                abstainedClaims,
+                missingPremises,
+            },
+            declaredContradictions: contradictions,
+            schoolDisagreements,
+            countervailingEvidence: {
+                pairCount: chartWidePairs.length,
+                palaceGroups: palaceCountervailingGroups,
+                byPolarity: chartWideCountervailing?.byPolarity ?? { favourable: [], unfavourable: [], mixed: [], neutral: [] },
+                contradiction: false,
+                netting: false,
+                winner: null,
+                bothSidesKept: true,
+            },
+        },
+        bridgeC_releasedIdentityLinkage: {
+            active: true,
+            identityOnlyBinding: true,
+            withheldExcluded: true,
+            zeroProseConcatenation: true,
+            linkedUnitCount: releasedClaims.length,
+            claims: releasedClaims,
+        },
+        method: 'NONE',
+        scoring: 'NONE',
+        netting: false,
+        winner: null,
+        winnerProfileId: null,
+        eligibleForText: false,
+        interpretation: null,
+        publication: 'WITHHELD',
+    };
+}
+
+/**
+ * Separately governed `D4-TRACEABLE-SUMMARY/v1` deterministic Vietnamese structural summary block.
+ * - Requires active genuine AUTHORITY_V2 capability carrying BOTH MDC-D4/1#D4-A AND MDC-D4-ENTAIL/1#D4-ENTAILMENT-V1.
+ * - `traceStatus === 'COMPLETE'` ONLY when zero selection traces are incomplete AND every summary claim references
+ *   an actually released unit ID & non-empty contentDigest from the chart (`D4-R7` full claim-ID traceability).
+ * - Zero free-form invented prose (audited fixed Vietnamese templates + verbatim source attribution/identifiers only).
+ * - Surfaces: primary structural themes, supporting evidence, mitigating/aggravating conditions, contradictions,
+ *   school differences, and unresolved gaps. `scoring: 'NONE'`, `netting: false`, `winner: null`, zero predictions.
+ */
+export function buildD4TraceableSummary(rawOpts = {}) {
+    const {
+        palaces = [],
+        evidenceIndex = [],
+        unresolvedAndCountervailing = null,
+        d4Entailment = null,
+        vcdStructuralEvidence = null,
+        axes6Plus1 = null,
+        authority = null,
+    } = rawOpts && typeof rawOpts === 'object' ? rawOpts : {};
+    const staged = v2ActiveStagedKeys(authority);
+    const d4AActive = staged.has(DK.D4_A);
+    const d4EntailActive = staged.has(DK.D4_ENTAILMENT_V1);
+    const authorityActive = d4AActive && d4EntailActive;
+    const holds = [];
+    if (!d4AActive) holds.push('D4_NOT_ADOPTED');
+    if (!d4EntailActive) holds.push('D4_ENTAILMENT_NOT_ADOPTED');
+
+    const safePalaces = Array.isArray(palaces) ? palaces.filter((p) => p && typeof p === 'object') : [];
+    const safeEvidenceIndex = Array.isArray(evidenceIndex) ? evidenceIndex.filter((item) => item && typeof item === 'object') : [];
+
+    const baseGovernance = {
+        schema: D4_TRACEABLE_SUMMARY_SCHEMA,
+        separatelyGoverned: true,
+        bundledInD4Entailment: false,
+        requiredContracts: [DK.D4_A, DK.D4_ENTAILMENT_V1],
+        sectionLabelsVi: SUMMARY_SECTION_LABELS_VI,
+        method: 'NONE',
+        scoring: 'NONE',
+        netting: false,
+        winner: null,
+        winnerProfileId: null,
+        freeFormProseAllowed: false,
+        definitePredictionsAllowed: false,
+        datedEventPredictionsAllowed: false,
+        eligibleForText: false,
+        publication: 'WITHHELD',
+        d4R7Gate: {
+            perClaimDigestReviewStatus: 'NOT_PERFORMED',
+            publicProseAllowed: false,
+            publication: 'WITHHELD',
+        },
+    };
+
+    if (!authorityActive) {
+        return {
+            ...baseGovernance,
+            authorityActive: false,
+            status: 'UNRESOLVED_AUTHORITY',
+            traceStatus: 'INCOMPLETE_AUTHORITY',
+            d4R7TraceabilityComplete: false,
+            holds,
+            incompleteTracePalaces: [],
+            primaryStructuralThemes: [],
+            supportingEvidence: [],
+            mitigatingAggravatingConditions: [],
+            contradictions: [],
+            schoolDifferences: [],
+            unresolvedGaps: [{
+                kind: 'AUTHORITY_NOT_ACTIVE',
+                holds,
+                textVi: GAP_TEXT_VI,
+            }],
+            referencedClaimIds: [],
+            referencedUnitIds: [],
+            byteBudgetMax: SUMMARY_BYTE_BUDGET_MAX,
+            byteBudgetWithinLimit: true,
+        };
+    }
+
+    // Trace completeness gate: any SELECTION_TRACE_INCOMPLETE fails closed
+    const incompleteTracePalaces = [];
+    for (const p of safePalaces) {
+        const unresolvedList = Array.isArray(p?.groups?.unresolved) ? p.groups.unresolved : [];
+        for (const u of unresolvedList) {
+            if (!u || typeof u !== 'object') continue;
+            if (u.kind === 'SELECTION_TRACE_INCOMPLETE') {
+                incompleteTracePalaces.push({
+                    palaceId: p.functionId ?? null,
+                    starId: u.starId ?? null,
+                    traceStatus: u.traceStatus ?? 'INCOMPLETE',
+                });
+            }
+        }
+    }
+
+    if (incompleteTracePalaces.length > 0) {
+        return {
+            ...baseGovernance,
+            authorityActive: true,
+            status: 'WITHHELD_INCOMPLETE_TRACE',
+            traceStatus: 'INCOMPLETE_TRACE',
+            d4R7TraceabilityComplete: false,
+            holds: ['SELECTION_TRACE_INCOMPLETE'],
+            incompleteTracePalaces,
+            primaryStructuralThemes: [],
+            supportingEvidence: [],
+            mitigatingAggravatingConditions: [],
+            contradictions: [],
+            schoolDifferences: [],
+            unresolvedGaps: incompleteTracePalaces.map((it) => ({
+                kind: 'SELECTION_TRACE_INCOMPLETE',
+                palaceId: it.palaceId,
+                starId: it.starId,
+                traceStatus: it.traceStatus,
+                textVi: GAP_TEXT_VI,
+            })),
+            referencedClaimIds: [],
+            referencedUnitIds: [],
+            byteBudgetMax: SUMMARY_BYTE_BUDGET_MAX,
+            byteBudgetWithinLimit: true,
+        };
+    }
+
+    // Index actually released served units and Bridge C claims
+    const servedUnitMap = new Map();
+    for (const item of safeEvidenceIndex) {
+        if (typeof item.unitId === 'string' && item.unitId.length > 0 && typeof item.contentDigest === 'string' && item.contentDigest.length > 0) {
+            servedUnitMap.set(item.unitId, item);
+        }
+    }
+    const bridgeCByUnitId = new Map();
+    const bridgeCClaims = Array.isArray(d4Entailment?.bridgeC_releasedIdentityLinkage?.claims)
+        ? d4Entailment.bridgeC_releasedIdentityLinkage.claims
+        : [];
+    for (const c of bridgeCClaims) {
+        if (c && typeof c === 'object' && typeof c.unitId === 'string' && c.unitId.length > 0) bridgeCByUnitId.set(c.unitId, c);
+    }
+
+    const axesByPalace = new Map();
+    const axesEntries = axes6Plus1?.byId && typeof axes6Plus1.byId === 'object' ? Object.values(axes6Plus1.byId) : [];
+    for (const ax of axesEntries) {
+        if (!ax || typeof ax !== 'object' || !Array.isArray(ax.palaceIds)) continue;
+        for (const fn of ax.palaceIds) {
+            if (typeof fn !== 'string') continue;
+            if (!axesByPalace.has(fn)) axesByPalace.set(fn, []);
+            axesByPalace.get(fn).push(ax.axisId);
+        }
+    }
+
+    const resolveClaimRef = (item) => {
+        const bc = bridgeCByUnitId.get(item.unitId);
+        const claimId = bc?.claimId ?? `claim:released:${item.unitId}`;
+        const claimDigest = bc?.claimDigest ?? sha256Json({ claimId, unitId: item.unitId, contentDigest: item.contentDigest });
+        return { claimId, claimDigest };
+    };
+
+    const primaryStructuralThemes = [];
+    const supportingEvidence = [];
+    const mitigatingAggravatingConditions = [];
+
+    for (const item of safeEvidenceIndex) {
+        const palaceId = item.homeFunctionId ?? item.palace ?? null;
+        const palaceVi = PALACE_LABELS_VI[palaceId] ?? palaceId ?? 'Chưa rõ cung';
+        const polLabel = POLARITY_LABELS_VI[item.sourcePolarity] ?? 'Chưa phân loại chiều hướng nguồn';
+        const { claimId, claimDigest } = resolveClaimRef(item);
+        const baseRef = {
+            claimId,
+            claimDigest,
+            unitId: item.unitId,
+            contentDigest: item.contentDigest,
+            palaceId,
+            palaceLabelVi: palaceVi,
+            starId: item.starId ?? null,
+            hostCategory: item.hostCategory ?? null,
+            sourcePolarity: item.sourcePolarity ?? 'UNKNOWN',
+            polarityLabelVi: polLabel,
+            sourceAttribution: item.sourceAttribution ?? item.attributionVi ?? 'UNSPECIFIED_SOURCE',
+            decisionsServedUnder: Array.isArray(item.servedUnder) ? [...item.servedUnder] : [],
+            axisIds: [...(axesByPalace.get(palaceId) ?? [])],
+        };
+
+        if (item.hostCategory === 'chinh_tinh') {
+            primaryStructuralThemes.push({
+                ...baseRef,
+                summaryLabelVi: `Cung ${palaceVi}: chính tinh tọa thủ — ${polLabel}.`,
+            });
+        } else {
+            supportingEvidence.push({
+                ...baseRef,
+                summaryLabelVi: `Cung ${palaceVi}: phụ tinh tọa thủ — ${polLabel}.`,
+            });
+        }
+
+        if (Array.isArray(item.servedUnder) && item.servedUnder.length > 0) {
+            mitigatingAggravatingConditions.push({
+                kind: 'CONDITIONAL_DECISION_GATED',
+                claimId,
+                claimDigest,
+                unitId: item.unitId,
+                contentDigest: item.contentDigest,
+                palaceId,
+                starId: item.starId ?? null,
+                decisionsServedUnder: [...item.servedUnder],
+                summaryLabelVi: `Cung ${palaceVi}: đơn vị có điều kiện áp dụng theo quy ước đã thông qua.`,
+            });
+        }
+    }
+
+    const palaceCountervailingGroups = Array.isArray(unresolvedAndCountervailing?.palaceCountervailingGroups)
+        ? unresolvedAndCountervailing.palaceCountervailingGroups.filter((g) => g && typeof g === 'object')
+        : [];
+    for (const group of palaceCountervailingGroups) {
+        const favItems = (Array.isArray(group.sides?.favourable) ? group.sides.favourable : [])
+            .filter((x) => x && typeof x === 'object' && x.unitId && x.contentDigest);
+        const unfavItems = (Array.isArray(group.sides?.unfavourable) ? group.sides.unfavourable : [])
+            .filter((x) => x && typeof x === 'object' && x.unitId && x.contentDigest);
+        if (!favItems.length || !unfavItems.length) continue;
+        const pVi = PALACE_LABELS_VI[group.functionId] ?? group.functionId;
+        const favLead = favItems[0];
+        const unfavLead = unfavItems[0];
+        const favRef = resolveClaimRef(favLead);
+        const unfavRef = resolveClaimRef(unfavLead);
+        mitigatingAggravatingConditions.push({
+            kind: 'COUNTERVAILING_PALACE_GROUP',
+            groupId: group.groupId,
+            palaceId: group.functionId,
+            claimId: favRef.claimId,
+            claimDigest: favRef.claimDigest,
+            unitId: favLead.unitId,
+            contentDigest: favLead.contentDigest,
+            countervailingClaimId: unfavRef.claimId,
+            countervailingClaimDigest: unfavRef.claimDigest,
+            countervailingUnitId: unfavLead.unitId,
+            countervailingContentDigest: unfavLead.contentDigest,
+            favourableRefs: favItems.map((x) => ({ ...resolveClaimRef(x), unitId: x.unitId, contentDigest: x.contentDigest })),
+            unfavourableRefs: unfavItems.map((x) => ({ ...resolveClaimRef(x), unitId: x.unitId, contentDigest: x.contentDigest })),
+            contradiction: false,
+            netting: false,
+            winner: null,
+            bothSidesKept: true,
+            summaryLabelVi: `Cung ${pVi}: ghi nhận đồng thời luận giải thuận và bất lợi (giữ nguyên cả hai phía).`,
+        });
+    }
+    const chartWidePairs = Array.isArray(unresolvedAndCountervailing?.chartWideCountervailingPairs)
+        ? unresolvedAndCountervailing.chartWideCountervailingPairs
+        : [];
+    if (palaceCountervailingGroups.length === 0 && chartWidePairs.length > 0) {
+        const lead = chartWidePairs[0];
+        if (lead && typeof lead === 'object' && lead?.favourable?.unitId && lead?.countervailing?.unitId) {
+            const favRef = resolveClaimRef(lead.favourable);
+            const ctrRef = resolveClaimRef(lead.countervailing);
+            mitigatingAggravatingConditions.push({
+                kind: 'COUNTERVAILING_CHART_WIDE_SAMPLE',
+                pairId: lead.pairId,
+                totalChartWidePairs: chartWidePairs.length,
+                claimId: favRef.claimId,
+                claimDigest: favRef.claimDigest,
+                unitId: lead.favourable.unitId,
+                contentDigest: lead.favourable.contentDigest,
+                countervailingClaimId: ctrRef.claimId,
+                countervailingClaimDigest: ctrRef.claimDigest,
+                countervailingUnitId: lead.countervailing.unitId,
+                countervailingContentDigest: lead.countervailing.contentDigest,
+                polarities: Array.isArray(lead.polarities) ? [...lead.polarities] : [],
+                contradiction: false,
+                netting: false,
+                winner: null,
+                bothSidesKept: true,
+                summaryLabelVi: 'Toàn lá số ghi nhận các cặp luận giải trái chiều giữa các cung (giữ nguyên cả hai phía).',
+            });
+        }
+    }
+
+    const rawDeclaredContradictions = Array.isArray(d4Entailment?.bridgeB_axisEntailment?.declaredContradictions)
+        ? d4Entailment.bridgeB_axisEntailment.declaredContradictions.filter((c) => c && typeof c === 'object')
+        : [];
+    const contradictions = rawDeclaredContradictions.map((c) => ({
+        basis: c.basis,
+        disputeId: c.disputeId ?? null,
+        relationId: c.relationId ?? null,
+        claimIds: Array.isArray(c.claimIds) ? [...c.claimIds] : [],
+        bothSidesKept: true,
+        netting: false,
+        winner: null,
+        summaryLabelVi: 'Mâu thuẫn hoặc tranh chấp được khai báo rõ trong nguồn (không chọn phe thắng).',
+    }));
+
+    const rawSchoolDisagreements = Array.isArray(d4Entailment?.bridgeB_axisEntailment?.schoolDisagreements)
+        ? d4Entailment.bridgeB_axisEntailment.schoolDisagreements.filter((sd) => sd && typeof sd === 'object')
+        : [];
+    const vcdSchools = Array.isArray(vcdStructuralEvidence?.schoolComparison?.schools)
+        ? [...vcdStructuralEvidence.schoolComparison.schools]
+        : ['b3_d5_contract', 'nam_phai_quanshu', 'vn_tam_hop', 'trung_chau'];
+    const schoolDifferences = [
+        ...rawSchoolDisagreements.map((sd) => ({
+            disputeId: sd.disputeId,
+            axisId: sd.axisId,
+            claimIds: Array.isArray(sd.claimIds) ? [...sd.claimIds] : [],
+            schools: Array.isArray(sd.schools) ? [...sd.schools] : [],
+            topicVi: sd.topicVi,
+            winner: null,
+            winnerProfileId: null,
+            bothSidesKept: true,
+            netting: false,
+        })),
+        {
+            disputeId: 'DISP-D5-VCD-FOUR-SCHOOLS',
+            axisId: 'phu_tu',
+            claimIds: ['claim:entail:SYNTH-AX-04:R-AX04-01'],
+            schools: vcdSchools,
+            topicVi: 'Cung Vô Chính Diệu: giữ nguyên khác biệt giữa bốn trường phái, chỉ áp dụng phạm vi hẹp D5-1A tại Tử Tức.',
+            winner: null,
+            winnerProfileId: null,
+            bothSidesKept: true,
+            netting: false,
+        },
+    ];
+
+    const unresolvedGaps = [];
+    const rawUnreleasedNotices = Array.isArray(unresolvedAndCountervailing?.unreleasedPalaceNotices)
+        ? unresolvedAndCountervailing.unreleasedPalaceNotices.filter((n) => n && typeof n === 'object')
+        : [];
+    for (const notice of rawUnreleasedNotices) {
+        const pVi = PALACE_LABELS_VI[notice.palace] ?? notice.palace;
+        unresolvedGaps.push({
+            kind: 'UNRELEASED_PALACE_GAP',
+            palaceId: notice.palace,
+            voChinhDieu: Boolean(notice.voChinhDieu),
+            textVi: GAP_TEXT_VI,
+            summaryLabelVi: `Cung ${pVi}: ${GAP_TEXT_VI}`,
+        });
+    }
+    const rawUndeterminedUnits = Array.isArray(unresolvedAndCountervailing?.undeterminedUnits)
+        ? unresolvedAndCountervailing.undeterminedUnits.filter((u) => u && typeof u === 'object')
+        : [];
+    for (const u of rawUndeterminedUnits) {
+        unresolvedGaps.push({
+            kind: 'AUTHORIZED_RECORD_UNDETERMINED',
+            palaceId: u.palace ?? u.functionId ?? null,
+            starId: u.starId ?? null,
+            unitId: u.unitId ?? null,
+            contentDigest: u.contentDigest ?? null,
+            summaryLabelVi: 'Bản ghi đã cấp quyền nhưng chưa đủ điều kiện xác định trên lá số này.',
+        });
+    }
+    if (vcdStructuralEvidence && (vcdStructuralEvidence.status === 'UNRESOLVED' || vcdStructuralEvidence.status === 'UNRESOLVED_AUTHORITY')) {
+        unresolvedGaps.push({
+            kind: 'VCD_D5_1A_UNRESOLVED',
+            palaceId: 'tu_tuc',
+            status: vcdStructuralEvidence.status,
+            reason: vcdStructuralEvidence.reason ?? null,
+            summaryLabelVi: 'Ngữ cảnh Vô Chính Diệu tại cung Tử Tức đang giữ ở trạng thái chưa xác định.',
+        });
+    }
+    const rawAbstainedClaims = Array.isArray(d4Entailment?.bridgeB_axisEntailment?.missingPremisePropagation?.abstainedClaims)
+        ? d4Entailment.bridgeB_axisEntailment.missingPremisePropagation.abstainedClaims.filter((ab) => ab && typeof ab === 'object')
+        : [];
+    for (const ab of rawAbstainedClaims) {
+        unresolvedGaps.push({
+            kind: 'D4_R3_ABSTAINED_AXIS_CLAIM',
+            claimId: ab.claimId,
+            ruleId: ab.ruleId,
+            axisId: ab.axisId,
+            gatingHold: ab.gatingHold ?? null,
+            abstentionReasons: Array.isArray(ab.abstentionReasons) ? [...ab.abstentionReasons] : [],
+            summaryLabelVi: 'Mệnh đề liên cung được giữ lại do còn tiền đề hoặc cổng quy ước chưa mở.',
+        });
+    }
+
+    // D4-R7 full claim-ID traceability verification: every claim item MUST reference an actually released unitId + contentDigest on this chart
+    const verifySingleRef = (claimId, claimDigest, unitId, contentDigest) => {
+        if (typeof claimId !== 'string' || !claimId.length) return false;
+        if (typeof claimDigest !== 'string' || !/^[a-f0-9]{64}$/.test(claimDigest)) return false;
+        const served = servedUnitMap.get(unitId);
+        return Boolean(served && served.contentDigest === contentDigest);
+    };
+    const verifyUnitClaim = (entry) => {
+        if (!entry || !verifySingleRef(entry.claimId, entry.claimDigest, entry.unitId, entry.contentDigest)) return false;
+        if (entry.kind === 'COUNTERVAILING_PALACE_GROUP') {
+            if (!verifySingleRef(entry.countervailingClaimId, entry.countervailingClaimDigest, entry.countervailingUnitId, entry.countervailingContentDigest)) return false;
+            for (const r of [...(entry.favourableRefs ?? []), ...(entry.unfavourableRefs ?? [])]) {
+                if (!verifySingleRef(r.claimId, r.claimDigest, r.unitId, r.contentDigest)) return false;
+            }
+        } else if (entry.kind === 'COUNTERVAILING_CHART_WIDE_SAMPLE') {
+            if (!verifySingleRef(entry.countervailingClaimId, entry.countervailingClaimDigest, entry.countervailingUnitId, entry.countervailingContentDigest)) return false;
+        }
+        return true;
+    };
+
+    const allClaimEntries = [
+        ...primaryStructuralThemes,
+        ...supportingEvidence,
+        ...mitigatingAggravatingConditions,
+    ];
+    const allClaimsVerified = allClaimEntries.every(verifyUnitClaim);
+    if (!allClaimsVerified) {
+        return {
+            ...baseGovernance,
+            authorityActive: true,
+            status: 'WITHHELD_TRACEABILITY_ERROR',
+            traceStatus: 'INCOMPLETE_CLAIM_TRACE',
+            d4R7TraceabilityComplete: false,
+            holds: ['D4_R7_CLAIM_TRACE_INCOMPLETE'],
+            incompleteTracePalaces: [],
+            primaryStructuralThemes: [],
+            supportingEvidence: [],
+            mitigatingAggravatingConditions: [],
+            contradictions: [],
+            schoolDifferences: [],
+            unresolvedGaps: [],
+            referencedClaimIds: [],
+            referencedUnitIds: [],
+            byteBudgetMax: SUMMARY_BYTE_BUDGET_MAX,
+            byteBudgetWithinLimit: true,
+        };
+    }
+
+    const referencedClaimIds = [...new Set([
+        ...allClaimEntries.map((e) => e.claimId),
+        ...mitigatingAggravatingConditions.map((e) => e.countervailingClaimId).filter(Boolean),
+    ])];
+    const referencedUnitIds = [...new Set([
+        ...allClaimEntries.map((e) => e.unitId),
+        ...mitigatingAggravatingConditions.map((e) => e.countervailingUnitId).filter(Boolean),
+    ])];
+
+    const draft = {
+        ...baseGovernance,
+        authorityActive: true,
+        status: 'READY_STRUCTURAL_WITHHELD',
+        traceStatus: 'COMPLETE',
+        d4R7TraceabilityComplete: true,
+        holds: [],
+        incompleteTracePalaces: [],
+        primaryStructuralThemes,
+        supportingEvidence,
+        mitigatingAggravatingConditions,
+        contradictions,
+        schoolDifferences,
+        unresolvedGaps,
+        referencedClaimIds,
+        referencedUnitIds,
+        byteBudgetMax: SUMMARY_BYTE_BUDGET_MAX,
+        byteBudgetWithinLimit: true,
+    };
+    const byteLength = Buffer.byteLength(JSON.stringify(draft), 'utf8');
+    if (byteLength > SUMMARY_BYTE_BUDGET_MAX) {
+        return {
+            ...baseGovernance,
+            authorityActive: true,
+            status: 'WITHHELD_BUDGET_EXCEEDED',
+            traceStatus: 'INCOMPLETE_BUDGET_EXCEEDED',
+            d4R7TraceabilityComplete: false,
+            holds: ['D4_TRACEABLE_SUMMARY_BUDGET_EXCEEDED'],
+            incompleteTracePalaces: [],
+            primaryStructuralThemes: [],
+            supportingEvidence: [],
+            mitigatingAggravatingConditions: [],
+            contradictions: [],
+            schoolDifferences: [],
+            unresolvedGaps: [{ kind: 'BUDGET_EXCEEDED', byteLength, byteBudgetMax: SUMMARY_BYTE_BUDGET_MAX, textVi: GAP_TEXT_VI }],
+            referencedClaimIds: [],
+            referencedUnitIds: [],
+            byteBudgetMax: SUMMARY_BYTE_BUDGET_MAX,
+            byteBudgetWithinLimit: false,
+        };
+    }
+    return draft;
+}
 
 function normalizeAuthorityKeySet(input) {
     if (!input) return null;
@@ -996,7 +2325,7 @@ export function attachVerifiedStructuralDiagnostics(synthesis, structuralEnvelop
 /**
  * Wave 5/6 Controlled M6 Synthesis builder over authorized released units.
  */
-export function buildWave5ControlledSynthesis({ chart, palaces = [], byFn = {}, formationLinkage = null, evidenceIndex = [], active = null, releasedFormations = [] } = {}) {
+export function buildWave5ControlledSynthesis({ chart, palaces = [], byFn = {}, formationLinkage = null, evidenceIndex = [], active = null, releasedFormations = [], authority = null } = {}) {
     const menhThanCuc = buildMenhThanCuc(chart, byFn);
     const phucTaiQuan = buildPhucTaiQuanLinkage(byFn);
     const tamPhuongTuChinh = buildTamPhuongTuChinhLinkage(byFn, 'menh');
@@ -1025,7 +2354,7 @@ export function buildWave5ControlledSynthesis({ chart, palaces = [], byFn = {}, 
         activeAuthorityKeys: active,
     });
     const d4GovernanceGuard = { ...D4_GOVERNANCE_GUARD };
-    const d4ContractBoundary = buildD4ContractBoundary(active);
+    const d4ContractBoundary = buildD4ContractBoundary(active, authority);
     return {
         menhThanCuc,
         phucTaiQuan,
@@ -1099,6 +2428,7 @@ export function buildFourLayerLimitations(palaces, formationLinkage, active = nu
                 gapPalaceIds: gapPalaces,
                 voChinhDieuPalaceIds: vcdPalaces,
                 d5BorrowingStatus: 'UNRESOLVED_D5',
+                d51aActive: has(DK.D5_1A),
             },
             layer2SupportingStarContextual: {
                 servedUnitCount: palaces.reduce((n, p) => n + p.groups.supporting.length, 0),
@@ -1115,9 +2445,10 @@ export function buildFourLayerLimitations(palaces, formationLinkage, active = nu
             layer4SynthesisAndTemporal: {
                 d4Contract: 'D4-SYNTHESIS-METHOD/v1',
                 d4Active: has('MDC-D4/1#D4-A'),
+                d4EntailmentActive: has(DK.D4_ENTAILMENT_V1),
                 d7Contract: 'MDC-D7/1',
                 d7Ln1Active: has('MDC-D7/1#D7-LN1'),
-                entailmentContractStatus: 'NOT_ADOPTED',
+                entailmentContractStatus: has(DK.D4_ENTAILMENT_V1) ? 'ACTIVE' : 'NOT_ADOPTED',
                 perClaimDigestReviewStatus: 'NOT_PERFORMED',
                 method: 'NONE',
                 publication: 'WITHHELD',

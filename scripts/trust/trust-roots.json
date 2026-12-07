@@ -493,7 +493,7 @@
       "path": "backend/src/interpretation/releasedSynthesis.js",
       "kind": "file",
       "category": "authority",
-      "why": "imports domainContracts/contracts.js (DK, P2BR_DN_PALACES) for four-layer M6 synthesis disclosure"
+      "why": "imports domainContracts/contracts.js, d5VoChinhDieu.js (evaluateSharedVcdD51A), and publishedAuthority.js (getCachedPublishedDomainAuthority) for four-layer M6 synthesis, MDC-D5/1#D5-1A shared VCD evidence, and MDC-D4-ENTAIL/1 wiring"
     },
     {
       "path": "backend/scripts/registerPalaceSuccessors.mjs",
@@ -535,7 +535,7 @@
       "path": "backend/src/interpretation/releasedSynthesisSections.js",
       "kind": "file",
       "category": "authority",
-      "why": "imports domainContracts/contracts.js (DK.D7_LN1) for four-layer M6/M7 synthesis temporal boundary disclosure"
+      "why": "imports domainContracts/contracts.js, d245Contracts.js (v2ActiveStagedKeys), and d4Synthesis.js for four-layer M6/M7 synthesis, MDC-D4-ENTAIL/1 Bridges A/B/C, 6+1 axes geometry, and D4-TRACEABLE-SUMMARY/v1"
     },
     {
       "path": "backend/src/knowledge/semantics/interpretationV3/p3FormationPilotReadiness.js",

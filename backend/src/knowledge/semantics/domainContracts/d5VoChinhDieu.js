@@ -1,5 +1,6 @@
 // D5-VCD-BORROWING/v1 (option D5-B/v1-narrow). INERT: borrowing is ALWAYS held (D5_NOT_ADOPTED). Records carry no prose and no fertility
 // statement. Opposite-palace geometry is navigation only. No module in backend/src imports this file. Pure (no fs/env/clock/network).
+import { PALACE_FUNCTION_ORDER } from '../../../engine/palaceCatalog.js';
 import { getStarById, listCatalogStars } from '../../../engine/starCatalog.js';
 import { mainStarInventory } from './d8aScope.js';
 import { INTERPRETATION_HOLD, PUBLICATION, v2ActiveStagedKeys } from './d245Contracts.js';
@@ -32,9 +33,17 @@ export const ROSTER_STATUS = 'CANDIDATE_NEEDS_REVIEW';
 const ROSTER = new Set(R_SECTION_CANDIDATE_ROSTER);
 const STAR_CATEGORIES = ['chinh_tinh', 'phu_tinh', 'tu_hoa'];
 
-const palaceOf = (normalized, functionId) => (normalized?.palaces ?? []).filter((p) => p?.functionId === functionId);
+const safePalacesOf = (normalized) => (Array.isArray(normalized?.palaces) ? normalized.palaces.filter((p) => p && typeof p === 'object') : []);
+const safeStarsOf = (palace) => (Array.isArray(palace?.stars) ? palace.stars.filter((s) => s && typeof s === 'object' && typeof s.starId === 'string') : []);
+const isChartStructureSafe = (normalized) => Array.isArray(normalized?.palaces)
+    && normalized.palaces.every((p) => p && typeof p === 'object' && (p.stars === undefined || Array.isArray(p.stars)));
+const palaceOf = (normalized, functionId) => safePalacesOf(normalized).filter((p) => p.functionId === functionId);
 /** true when every star of the palace is a catalog star whose given category is present and equals the catalog's. */
-const starsValid = (palace) => Array.isArray(palace?.stars) && palace.stars.every((s) => { const c = getStarById(s?.starId); return !!c && typeof s.category === 'string' && s.category === c.category; });
+const starsValid = (palace) => Array.isArray(palace?.stars) && palace.stars.every((s) => {
+    if (!s || typeof s !== 'object' || typeof s.starId !== 'string') return false;
+    const c = getStarById(s.starId);
+    return !!c && typeof s.category === 'string' && s.category === c.category;
+});
 
 /**
  * D5-S1 trigger. R-LITERAL is 'no star of any class the engine profile places'. Whether the engine's Tuần/Triệt markers (category 'marker') count is not
@@ -47,7 +56,7 @@ export function d5S1Trigger(normalized, { capability = null } = {}) {
     const rosterStatus = d5Adopted ? 'ADOPTED_D5_1A' : ROSTER_STATUS;
     const unresolved = (reason, extra = {}) => deepFreeze({ trigger: 'UNRESOLVED', reason, readings: null, tuTucBranch: null, oppositeBranch: null, rosterStatus, markerReading: 'OPEN', ...extra });
     const found = palaceOf(normalized, 'tu_tuc');
-    if (found.length !== 1 || !Number.isInteger(found[0].branchId) || found[0].branchId < 1 || found[0].branchId > 12 || !mainStarInventory(normalized).complete || !starsValid(found[0])) {
+    if (!isChartStructureSafe(normalized) || found.length !== 1 || !Number.isInteger(found[0].branchId) || found[0].branchId < 1 || found[0].branchId > 12 || !mainStarInventory(normalized).complete || !starsValid(found[0])) {
         return unresolved('INSUFFICIENT_FACTS');
     }
     const stars = found[0].stars;
@@ -85,11 +94,12 @@ export function d5BorrowingEvidence(normalized, { capability } = {}) {
     const d5Adopted = v2ActiveStagedKeys(capability).has(DK.D5_1A);
     const trigger = d5S1Trigger(normalized, { capability });
     const opp = trigger.oppositeBranch;
-    const oppPalace = opp === null ? null : (normalized?.palaces ?? []).find((p) => p?.branchId === opp) ?? null;
+    const matchingOpp = opp === null ? [] : safePalacesOf(normalized).filter((p) => p.branchId === opp);
+    const oppPalace = matchingOpp.length === 1 ? matchingOpp[0] : null;
     const oppFunctionId = oppPalace && typeof oppPalace.functionId === 'string' ? oppPalace.functionId : null;
-    // Context only when the trigger MATCHes. Markers (Tuần/Triệt) are not stars and are not cited. Stars keep their OWN palace identity.
-    const context = trigger.trigger === 'MATCH' && oppFunctionId && Array.isArray(oppPalace.stars)
-        ? oppPalace.stars.filter((s) => s.category !== 'marker').map((s) => ({ starId: s.starId, category: s.category, palaceFunctionId: oppFunctionId, citation: 'J2:602', role: 'BORROWING_CONTEXT' }))
+    // Context only when the trigger MATCHes and the opposite palace has unique branch + valid catalog stars. Markers (Tuần/Triệt) are not stars and are not cited. Stars keep their OWN palace identity.
+    const context = trigger.trigger === 'MATCH' && oppFunctionId && starsValid(oppPalace)
+        ? safeStarsOf(oppPalace).filter((s) => s.category !== 'marker').map((s) => ({ starId: s.starId, category: s.category, palaceFunctionId: oppFunctionId, citation: 'J2:602', role: 'BORROWING_CONTEXT' }))
         : [];
     if (!d5Adopted) {
         return deepFreeze({
@@ -114,8 +124,263 @@ export function d5PalaceEvidence(normalized, functionId) {
     if (functionId === 'tu_tuc') return deepFreeze({ scope: 'D5-S1', status: 'REFUSED', reason: 'USE_d5BorrowingEvidence', borrowedUnitIds: [], borrowedMainStarIds: [], geometry: 'NAVIGATION_ONLY' });
     const scope = d5ScopeFor(functionId);
     const found = palaceOf(normalized, functionId);
-    const known = !!scope && found.length === 1 && mainStarInventory(normalized).complete && starsValid(found[0]);
+    const known = !!scope && isChartStructureSafe(normalized) && found.length === 1 && mainStarInventory(normalized).complete && starsValid(found[0]);
     const vcd = known ? !found[0].stars.some((s) => s.category === 'chinh_tinh') : null;
     return deepFreeze({ scope: scope?.scopeId ?? null, status: 'WITHHELD', vcd, result: vcd ? 'UNRESOLVED_D5' : null, borrowedUnitIds: [], borrowedMainStarIds: [],
         geometry: 'NAVIGATION_ONLY', publication: PUBLICATION, interpretation: INTERPRETATION_HOLD, holds: ['D5_NOT_ADOPTED'] });
+}
+
+export const SHARED_VCD_D5_1A_SCHEMA = 'b3.shared-vcd-d5-1a/1';
+export const R_SECTION_ROSTER_31 = R_SECTION_CANDIDATE_ROSTER;
+const NON_TU_TUC_FUNCTIONS = Object.freeze(PALACE_FUNCTION_ORDER.filter((fn) => fn !== 'tu_tuc'));
+const FOUR_SCHOOL_IDS = Object.freeze(['b3_d5_contract', 'nam_phai_quanshu', 'vn_tam_hop', 'trung_chau']);
+
+const hasTuanTrietMarker = (palace) => Boolean(
+    palace?.isTuan
+    || palace?.isTriet
+    || safeStarsOf(palace).some((s) => s.category === 'marker' || s.starId === 'tuan' || s.starId === 'triet'),
+);
+
+const stemOfPalace = (palace) => (typeof palace?.can === 'string' && palace.can.length > 0
+    ? palace.can
+    : (typeof palace?.stem === 'string' && palace.stem.length > 0 ? palace.stem : null));
+
+function buildNonTuTucScopes(chart) {
+    const out = {};
+    for (const fn of NON_TU_TUC_FUNCTIONS) {
+        const ev = d5PalaceEvidence(chart, fn);
+        out[fn] = {
+            functionId: fn,
+            scopeId: ev.scope,
+            status: 'WITHHELD',
+            reason: 'OUT_OF_D5_1A_SCOPE',
+            vcd: ev.vcd,
+            result: ev.result,
+            borrowedUnitIds: [],
+            borrowedMainStarIds: [],
+            borrowedStarsMutateOccupancy: false,
+            publication: PUBLICATION,
+        };
+    }
+    return out;
+}
+
+/**
+ * Shared MDC-D5/1#D5-1A Vô Chính Diệu structural evaluator (Phase F).
+ * - Fail-closed (`status: 'UNRESOLVED_AUTHORITY'`) when authority is null, missing, forged, simulated, or lacks MDC-D5/1#D5-1A.
+ * - Narrow scope: ONLY `tu_tuc` (`D5-S1`); `D5-S1b`, `D5-S2` (`menh`), and `D5-S3` (all other 10 palaces) stay strictly WITHHELD / OUT_OF_D5_1A_SCOPE.
+ * - Never mutates caller chart occupancy (`borrowedStarsMutateOccupancy: false`), preserves opposite-palace brightness (never recomputed at target),
+ *   preserves local supporting stars, preserves stem non-borrowing (`oppositeStemBorrowed: false`), holds UNRESOLVED (`TUAN_TRIET_UNCERTAINTY`)
+ *   when Tuần/Triệt sits on target OR opposite palace, emits zero child-count predictions, and emits zero fabricated VCD prose.
+ */
+export function evaluateSharedVcdD51A(chart, authority = null) {
+    const d5Adopted = v2ActiveStagedKeys(authority).has(DK.D5_1A);
+    const nonTuTucScopes = buildNonTuTucScopes(chart);
+    const d5S1bChildCountScope = {
+        scopeId: 'D5-S1b',
+        palace: 'tu_tuc',
+        status: 'WITHHELD',
+        reason: 'OUT_OF_D5_1A_SCOPE',
+        childCountPrediction: null,
+        countRule: 'D5-S1b WITHHELD',
+    };
+    const invariants = {
+        borrowedStarsMutateOccupancy: false,
+        oppositeStemBorrowed: false,
+        brightnessAtEmptyBranch: 'NOT_EVALUATED',
+        oppositeBrightnessPreserved: true,
+        localSupportingStarsPreserved: true,
+        childCountPredictionAllowed: false,
+        fabricatedProseAllowed: false,
+        scoring: 'NONE',
+        netting: false,
+        winner: null,
+    };
+    const schoolComparison = {
+        nonMerging: true,
+        winner: null,
+        netting: false,
+        schools: [...FOUR_SCHOOL_IDS],
+    };
+
+    if (!d5Adopted) {
+        return deepFreeze({
+            schema: SHARED_VCD_D5_1A_SCHEMA,
+            contract: 'MDC-D5/1',
+            decisionKey: DK.D5_1A,
+            authorityActive: false,
+            status: 'UNRESOLVED_AUTHORITY',
+            reason: 'D5_1A_AUTHORITY_NOT_ACTIVE',
+            holds: ['D5_NOT_ADOPTED', 'D5_1A_AUTHORITY_REQUIRED'],
+            scope: 'D5-S1',
+            targetFunctionId: 'tu_tuc',
+            roster: {
+                status: ROSTER_STATUS,
+                count: R_SECTION_CANDIDATE_ROSTER.length,
+                starIds: [...R_SECTION_CANDIDATE_ROSTER],
+            },
+            borrowingContextAvailable: false,
+            tuTucEvaluation: null,
+            borrowedContext: [],
+            borrowedUnitIds: [],
+            borrowedMainStarIds: [],
+            nonTuTucScopes,
+            d5S1bChildCountScope,
+            schoolComparison,
+            invariants,
+            sourceAuthentication: 'UNRESOLVED',
+            expertVerified: false,
+            rights: 'UNRESOLVED',
+            sourceBasis: 'J2:602_SECONDARY_TRANSCRIPTION_BOUNDED',
+            proseAllowed: false,
+            interpretation: null,
+            publication: PUBLICATION,
+        });
+    }
+
+    const trigger = d5S1Trigger(chart, { capability: authority });
+    const baseEvidence = d5BorrowingEvidence(chart, { capability: authority });
+    const rawPalaces = safePalacesOf(chart);
+    const foundTuTuc = palaceOf(chart, 'tu_tuc');
+    const tuTuc = foundTuTuc.length === 1 ? foundTuTuc[0] : null;
+    const oppBranch = trigger.oppositeBranch;
+    const matchingOpp = oppBranch !== null ? rawPalaces.filter((p) => p.branchId === oppBranch) : [];
+    const duplicateOppBranch = matchingOpp.length > 1;
+    const oppPalace = matchingOpp.length === 1 ? matchingOpp[0] : null;
+    const oppStarsValid = Boolean(oppPalace && starsValid(oppPalace));
+    const tuTucStars = safeStarsOf(tuTuc);
+    const oppStars = safeStarsOf(oppPalace);
+
+    const targetHasTuanTriet = hasTuanTrietMarker(tuTuc);
+    const oppositeHasTuanTriet = hasTuanTrietMarker(oppPalace);
+    const markerReasons = [];
+    if (targetHasTuanTriet) markerReasons.push('TARGET_TUAN_TRIET_OPEN');
+    if (oppositeHasTuanTriet) markerReasons.push('OPPOSITE_TUAN_TRIET_OPEN');
+
+    const localSupportingStars = tuTucStars
+        .filter((s) => s.category === 'phu_tinh' || s.category === 'tu_hoa')
+        .map((s) => ({
+            starId: s.starId,
+            category: s.category,
+            brightness: s.brightness ?? null,
+            hosted: true,
+        }));
+    const targetMajorStars = tuTucStars.filter((s) => s.category === 'chinh_tinh').map((s) => s.starId);
+    const rSectionStarsPresent = tuTucStars.filter((s) => ROSTER.has(s.starId)).map((s) => s.starId);
+
+    let status;
+    let reason;
+    let borrowedContext = [];
+    if (trigger.trigger === 'UNRESOLVED' && trigger.reason === 'D5_MARKER_READING_OPEN') {
+        status = 'UNRESOLVED';
+        reason = 'TUAN_TRIET_UNCERTAINTY';
+    } else if (duplicateOppBranch) {
+        status = 'UNRESOLVED';
+        reason = 'DUPLICATE_OPPOSITE_BRANCH';
+    } else if (trigger.trigger === 'MATCH' && (targetHasTuanTriet || oppositeHasTuanTriet)) {
+        status = 'UNRESOLVED';
+        reason = 'TUAN_TRIET_UNCERTAINTY';
+    } else if (trigger.trigger === 'MATCH' && (!oppPalace || typeof oppPalace.functionId !== 'string')) {
+        status = 'UNRESOLVED';
+        reason = 'INSUFFICIENT_FACTS';
+    } else if (trigger.trigger === 'MATCH' && !oppStarsValid) {
+        status = 'UNRESOLVED';
+        reason = 'OPPOSITE_STARS_INVALID';
+    } else if (trigger.trigger === 'MATCH') {
+        status = 'BORROWING_CONTEXT_ONLY';
+        reason = null;
+        borrowedContext = oppStars
+            .filter((s) => s.category !== 'marker' && s.starId !== 'tuan' && s.starId !== 'triet')
+            .map((s) => ({
+                starId: s.starId,
+                category: s.category,
+                sourcePalaceFunctionId: oppPalace.functionId,
+                sourceBranchId: oppPalace.branchId,
+                oppositeBrightness: s.brightness ?? null,
+                oppositeBrightnessStatus: s.brightnessStatus ?? null,
+                brightnessPreservedFromOpposite: true,
+                brightnessAtTargetBranch: 'NOT_EVALUATED',
+                mutatesTargetOccupancy: false,
+                stemBorrowed: false,
+                citation: 'J2:602',
+                role: 'BORROWING_CONTEXT',
+            }));
+    } else if (trigger.trigger === 'NO_MATCH') {
+        status = 'NOT_APPLICABLE';
+        reason = trigger.reason;
+    } else {
+        status = 'UNRESOLVED';
+        reason = trigger.reason ?? 'INSUFFICIENT_FACTS';
+    }
+
+    const tuTucEvaluation = {
+        scopeId: 'D5-S1',
+        functionId: 'tu_tuc',
+        branchId: trigger.tuTucBranch,
+        branchName: tuTuc?.branchName ?? null,
+        targetStem: stemOfPalace(tuTuc),
+        isVcd: trigger.readings ? trigger.readings.R_MAIN === 'EMPTY' : null,
+        rSectionEmpty: trigger.readings ? trigger.readings.R_SECTION === 'EMPTY' : null,
+        readings: trigger.readings ? { ...trigger.readings } : null,
+        trigger: trigger.trigger,
+        triggerReason: trigger.reason,
+        targetMajorStars,
+        rSectionStarsPresent,
+        localSupportingStars,
+        targetTuan: Boolean(tuTuc?.isTuan || tuTucStars.some((s) => s.starId === 'tuan')),
+        targetTriet: Boolean(tuTuc?.isTriet || tuTucStars.some((s) => s.starId === 'triet')),
+        targetHasTuanTriet,
+        oppositePalace: oppPalace ? {
+            functionId: oppPalace.functionId ?? null,
+            branchId: oppPalace.branchId ?? null,
+            branchName: oppPalace.branchName ?? null,
+            stem: stemOfPalace(oppPalace),
+            stemBorrowed: false,
+            tuan: Boolean(oppPalace.isTuan || oppStars.some((s) => s.starId === 'tuan')),
+            triet: Boolean(oppPalace.isTriet || oppStars.some((s) => s.starId === 'triet')),
+            hasTuanTriet: oppositeHasTuanTriet,
+        } : null,
+        markerReasons,
+        d5MarkerReading: 'OPEN',
+        tuanTrietEffect: baseEvidence.prospective.tuanTrietEffect,
+        clauseScope: baseEvidence.prospective.clauseScope,
+        childCountPrediction: null,
+        countRule: baseEvidence.prospective.countRule,
+        brightnessAtEmptyBranch: baseEvidence.prospective.brightnessAtEmptyBranch,
+        oppositeStemBorrowed: false,
+        borrowedStarsMutateOccupancy: false,
+    };
+
+    return deepFreeze({
+        schema: SHARED_VCD_D5_1A_SCHEMA,
+        contract: 'MDC-D5/1',
+        decisionKey: DK.D5_1A,
+        authorityActive: true,
+        status,
+        reason,
+        holds: status === 'UNRESOLVED' && reason === 'TUAN_TRIET_UNCERTAINTY' ? ['D5_MARKER_READING_OPEN'] : [],
+        scope: 'D5-S1',
+        targetFunctionId: 'tu_tuc',
+        roster: {
+            status: 'ADOPTED_D5_1A',
+            count: R_SECTION_CANDIDATE_ROSTER.length,
+            starIds: [...R_SECTION_CANDIDATE_ROSTER],
+        },
+        borrowingContextAvailable: status === 'BORROWING_CONTEXT_ONLY',
+        tuTucEvaluation,
+        borrowedContext,
+        borrowedUnitIds: [],
+        borrowedMainStarIds: [],
+        nonTuTucScopes,
+        d5S1bChildCountScope,
+        schoolComparison,
+        invariants,
+        sourceAuthentication: baseEvidence.sourceAuthentication,
+        expertVerified: baseEvidence.expertVerified,
+        rights: 'UNRESOLVED',
+        sourceBasis: baseEvidence.sourceBasis,
+        proseAllowed: false,
+        interpretation: null,
+        publication: PUBLICATION,
+    });
 }

@@ -909,14 +909,16 @@ test('Layer 4.2 (Authority propagation & adversarial spoofing): D-2, D-4, D-5, D
     const birthInput = DEFAULT_WAVE12_AUDIT_COHORT[0].input;
     const viewDate = DEFAULT_WAVE12_AUDIT_COHORT[0].viewDate;
 
-    // 1. Public V3 runtime & releasedSynthesis keep D-5 and whole-chart synthesis prose strictly withheld under minimal Scope-004
+    // 1. Public V3 runtime & releasedSynthesis keep universal D-5 borrowing and whole-chart synthesis prose strictly withheld under Scope-005 (only narrow structural MDC-D5/1#D5-1A is active)
     const activeIds = defaultV3Release.activeDecisionIds();
     assert.ok(Array.isArray(activeIds) && activeIds.length >= 20);
     for (const key of activeIds) {
         assert.equal(key.startsWith('D4-SYNTHESIS-METHOD/'), false, `D-4 method must not be active: ${key}`);
         assert.equal(key.startsWith('MDC-D4/1#D4-SYN'), false, `D-4 synthesis prose must not be active: ${key}`);
-        assert.equal(key.startsWith('D5-'), false, `D-5 must not be active: ${key}`);
-        assert.equal(key.startsWith('MDC-D5/'), false, `D-5 must not be active: ${key}`);
+        assert.equal(key.startsWith('D5-'), false, `D-5 legacy key must not be active: ${key}`);
+        if (key.startsWith('MDC-D5/')) {
+            assert.equal(key, 'MDC-D5/1#D5-1A', `Only narrow Scope-005 MDC-D5/1#D5-1A may be active: ${key}`);
+        }
     }
 
     const syn = await buildReleasedSynthesis(birthInput);
@@ -1114,7 +1116,7 @@ test('Layer 4.4 (Public/Private Isolation & Real-Chart HTTP Behavior): Static im
     // 2. Load committed V3 artifact to verify zero WITHHELD candidate digests/IDs ever appear on HTTP
     const v3Artifact = JSON.parse(fs.readFileSync(V3_ARTIFACT_PATH, 'utf8'));
     const withheldCandidates = v3Artifact.candidates.filter((c) => c.publication !== 'released');
-    assert.ok(withheldCandidates.length >= 11);
+    assert.ok(withheldCandidates.length >= 10);
     const withheldDigests = withheldCandidates.map((c) => c.contentDigest).filter(Boolean);
     const withheldIds = withheldCandidates.map((c) => c.candidateId).filter(Boolean);
 
@@ -1401,7 +1403,7 @@ test('Layer 4.5: Wave 14 four-layer-verification-summary.v1.json matches build-a
     assert.equal(computed.schema, SUMMARY_SCHEMA);
     assert.equal(computed.allFourLayersPassed, true);
     assert.equal(computed.publicV3AuthorityBaseline.passed, true);
-    assert.equal(computed.publicV3AuthorityBaseline.d2d4d5d7ActiveInPublicCount, 5);
+    assert.equal(computed.publicV3AuthorityBaseline.d2d4d5d7ActiveInPublicCount, 6);
     assert.equal(computed.publicV3AuthorityBaseline.d5AndD4SynInactiveInPublic, true);
     assert.equal(computed.verificationMatrix.layer1NatalGeometryAndBoundaries.layer1Passed, true);
     assert.equal(computed.verificationMatrix.layer2TrungChauFormationsAndSchools.layer2Passed, true);
