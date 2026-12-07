@@ -448,6 +448,18 @@
       "why": "imports domainContracts/d7Temporal.js (d7ConventionAdoption) for Layer-3 temporal convention status"
     },
     {
+      "path": "backend/src/knowledge/semantics/interpretationV3/preview/temporalEvaluation.js",
+      "kind": "file",
+      "category": "authority",
+      "why": "imports domainContracts/publishedAuthority.js (getCachedPublishedDomainAuthority) for calculation-only Layer-3 MDC-D7/1#D7-LN1 preview (PR #1062)"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/preview/temporalNatalOverlay.js",
+      "kind": "file",
+      "category": "authority",
+      "why": "imports domainContracts/publishedAuthority.js (getCachedPublishedDomainAuthority) for calculation-only temporal-natal overlay MDC-D7/1#D7-LN1 preview (PR #1062)"
+    },
+    {
       "path": "backend/src/interpretation/releasedSynthesis.js",
       "kind": "file",
       "category": "authority",
@@ -549,6 +561,7 @@
     "backend/src/knowledge/semantics/domainContracts/loadAuthorityV2.js",
     "backend/src/knowledge/semantics/domainContracts/trustedBaseV2Registry.js",
     "backend/src/knowledge/semantics/domainContracts/authorityCombined.js",
+    "backend/src/knowledge/semantics/domainContracts/publishedAuthority.js",
     "scripts/trust/authority-v2-adapter.mjs",
     "backend/src/knowledge/semantics/domainContracts/index.js",
     "backend/src/knowledge/attestation/policyAdoption.js",

@@ -10,7 +10,7 @@ import { evaluateSupportingPendingUnit } from '../src/knowledge/semantics/domain
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 
-test('MDC-SUPCTX/1 S1-S3 and Tier-1 supporting keys are active on live authority while SUP-XIANGSHENG (S4) remains INERT', () => {
+test('MDC-SUPCTX/1 S1-S3, Tier-1, and Scope-005 MDC-SUPCTX-S4/1#SUP-XIANGSHENG are active on live authority while empty set fails closed', () => {
   const c = contractById('MDC-SUPCTX/1');
   assert.ok(c);
   assert.equal(c.decisionId, 'SUP-CTX-DFR/1');
@@ -18,22 +18,17 @@ test('MDC-SUPCTX/1 S1-S3 and Tier-1 supporting keys are active on live authority
   assert.ok(soloDecision.title.includes('13 named minor stars'), 'SUP-SOLO title must match 13 named minor stars');
   const cap = loadPublishedDomainAuthority(root);
   const active = activeDecisions(cap);
-  const expectedActiveSup = new Set(
-    SUPPORTING_REACHABLE_DECISION_KEYS.filter((k) => k !== DK.SUP_XIANGSHENG),
-  );
-  for (const k of expectedActiveSup) {
+  for (const k of SUPPORTING_REACHABLE_DECISION_KEYS) {
     assert.equal(active.has(k), true, `expected active at current V3_DOMAIN_AUTHORITY_V2_BASE: ${k}`);
   }
-  for (const k of SUPPORTING_REACHABLE_DECISION_KEYS) {
-    if (!expectedActiveSup.has(k)) {
-      assert.equal(active.has(k), false, `must stay inert: ${k}`);
-    }
-  }
+  assert.equal(active.has('MDC-SUPCTX/1#SUP-XIANGSHENG'), false, 'legacy deadlocked key stays inert');
   const activeGate = checkSupCtxGate([DK.SUP_EX1, DK.SUP_ZONE], active);
   assert.equal(activeGate.ok, true);
-  const deferredGate = checkSupCtxGate([DK.SUP_XIANGSHENG], active);
-  assert.equal(deferredGate.ok, false);
-  assert.deepEqual(deferredGate.reasons, [`P2_DECISION_NOT_ACTIVE:${DK.SUP_XIANGSHENG}`]);
+  const s4Gate = checkSupCtxGate([DK.SUP_XIANGSHENG], active);
+  assert.equal(s4Gate.ok, true);
+  const closedS4Gate = checkSupCtxGate([DK.SUP_XIANGSHENG], new Set());
+  assert.equal(closedS4Gate.ok, false);
+  assert.deepEqual(closedS4Gate.reasons, [`P2_DECISION_NOT_ACTIVE:${DK.SUP_XIANGSHENG}`]);
   const emptyGate = checkSupCtxGate([DK.SUP_EX1, DK.SUP_ZONE], new Set());
   assert.equal(emptyGate.ok, false);
   assert.deepEqual(emptyGate.reasons, [`P2_DECISION_NOT_ACTIVE:${DK.SUP_EX1}`, `P2_DECISION_NOT_ACTIVE:${DK.SUP_ZONE}`]);

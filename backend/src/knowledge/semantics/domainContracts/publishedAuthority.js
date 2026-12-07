@@ -21,7 +21,7 @@ try { ({ makeTrustedBaseV2 } = require('../../../../../scripts/trust/authority-v
 const REPO_ROOT = path.resolve(fileURLToPath(new URL('../../../../..', import.meta.url)));
 
 export const PUBLISHED_DOMAIN_AUTHORITY_BASE = '57eee2073cd44fc8c19cfb8aad15f92f2804af3f';
-export const PUBLISHED_DOMAIN_AUTHORITY_V2_BASE = 'e66d483bd6d244bee657a0181f06be2f9faf6b64';
+export const PUBLISHED_DOMAIN_AUTHORITY_V2_BASE = 'fd6c5e1ad851531c5b3273fdcfc70be535bb4759';
 
 let cachedPublishedAuthorityLoaded = false;
 let cachedPublishedAuthority = null;

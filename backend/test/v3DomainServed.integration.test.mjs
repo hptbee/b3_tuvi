@@ -45,7 +45,7 @@ const capability = loadPublishedDomainAuthority(root);
 const v1Capability = loadPublishedDomainAuthority(root, Date.now(), V3_DOMAIN_AUTHORITY_BASE, null);
 const V2_DECISIONS = ['MDC-D1-D6/1#D1', 'MDC-D1-D6/1#DN-COMBINED', 'MDC-D3/1#L-10',
     ...['P2-HAO', 'P2-J2-604', 'P2-JI', 'P2-KIAN', 'P2-KONG', 'P2-RECIPROCAL', 'P2-SHA', 'P2-SISHA', 'P2-XIANGSHENG-ZHI'].map(d => `MDC-P2SETS/1#${d}`),
-    // one-off MDC-P2BR/1 (#606), MDC-SUPCTX/1 S1-S3 (#854), Tier-1 OD-SUP-TIER1-01 (#1027), and Scope-004 (#1052, active at e66d483b)
+    // one-off MDC-P2BR/1 (#606), MDC-SUPCTX/1 S1-S3 (#854), Tier-1 OD-SUP-TIER1-01 (#1027), Scope-004 (#1052), and Scope-005 (#1066, active at fd6c5e1a)
     ...['P2-BR', 'P2-BR-DN', 'P2-D6-LABELS'].map(d => `MDC-P2BR/1#${d}`),
     ...['SUP-EX1', 'SUP-SOLO', 'SUP-ZONE'].map(d => `MDC-SUPCTX/1#${d}`),
     'MDC-SUPBR/1#SUP-BR',
@@ -56,7 +56,12 @@ const V2_DECISIONS = ['MDC-D1-D6/1#D1', 'MDC-D1-D6/1#DN-COMBINED', 'MDC-D3/1#L-1
     'MDC-COSTAR/1#OD-SUP-VERB-HAO-01', 'MDC-COSTAR/1#GEOMETRIC-DIA-KIEP-INVARIANT', 'MDC-COSTAR/1#OD-SUP-THAN-01',
     'MDC-SUPBR-EXT/1#OD-SUPBR-EXT-01', 'MDC-SPEC-AUX-VAR/1#OD-SPEC-AUX-VAR-01',
     'MDC-D2/1#D2-STRUCT', 'MDC-D2/1#D2-DIGEST', 'MDC-D2/1#D2-UNIT', 'MDC-D4/1#D4-A', 'MDC-D7/1#D7-LN1',
-    'MDC-LEVELC/1#OD-SUP-DERIVED-01'];
+    'MDC-LEVELC/1#OD-SUP-DERIVED-01',
+    'MDC-D2P3/1#D2P-3', 'MDC-D5/1#D5-1A',
+    'MDC-SUPCTX-S4/1#SUP-XIANGSHENG', 'MDC-SUPCTX-S4/1#PRE553-MENH',
+    'MDC-CT13/1#OD-CT13-01', 'MDC-CT13/1#OD-CT13-02', 'MDC-CT13/1#OD-CT13-04', 'MDC-CT13/1#CO1-REPORT-BOTH', 'MDC-CT13/1#OPENING-BEARING',
+    'MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01', 'MDC-D4-ENTAIL/1#D4-ENTAILMENT-V1',
+    'MDC-D3-TUHOA/1#OD-D3-TUHOA-AB', 'MDC-TINHHE-DERIVED/1#OD-TINHHE-DERIVED-01'];
 const inputs = readV3Inputs();
 const packet = JSON.parse(inputs.packet);
 const synthetic = () => {
@@ -65,7 +70,7 @@ const synthetic = () => {
     return {texts, artifactText: JSON.stringify(artifact)};
 };
 
-test('authority: the pinned accepted bases yield exactly the owner D-8a and D-8 (D8-REG) decisions plus the 39 AUTHORITY_V2 ones; every failure is a null capability', () => {
+test('authority: the pinned accepted bases yield exactly the owner D-8a and D-8 (D8-REG) decisions plus the 52 AUTHORITY_V2 ones; every failure is a null capability', () => {
     const report = inspectAuthority(v1Capability);
     assert.equal(report.mode, 'OWNER_ADOPTION');
     assert.equal(report.adopted, true);

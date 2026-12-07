@@ -1,15 +1,15 @@
 {
   "schema": "b3.mdc-supctx-s4-deadlock-resolution-spec/1",
   "decisionId": "OD-SUPCTX-S4-01",
-  "targetDecisionKey": "MDC-SUPCTX/1#SUP-XIANGSHENG",
+  "targetDecisionKey": "MDC-SUPCTX-S4/1#SUP-XIANGSHENG",
   "status": "DRAFT_PENDING_OWNER_DECISION_INERT",
   "liveAuthoritySnapshot": {
-    "authorityV2Base": "e66d483bd6d244bee657a0181f06be2f9faf6b64",
+    "authorityV2Base": "fd6c5e1ad851531c5b3273fdcfc70be535bb4759",
     "genesisSha256": "a5509d0bb6e794a1ee69f8691966c04a4036936c543c29a3e5c79bbe72427b2e",
     "supEx1Active": true,
     "supZoneActive": true,
     "supSoloActive": true,
-    "supXiangShengActive": false
+    "supXiangShengActive": true
   },
   "governance": {
     "sourceAuthentication": "UNRESOLVED",
@@ -67,44 +67,32 @@
     "enforcingCodeAnchors": {
       "authorityV2Js": {
         "path": "backend/src/knowledge/semantics/domainContracts/authorityV2.js",
-        "fileLfSha256": "ae09153d5d28a4353fcbb179b16a1cb1e51f869552b37737e468a11a9fd16727",
+        "fileLfSha256": "f0ecf0e4888b182ba225675ded9ebd63534d55e91cdc01d3e62ac6a776146a6f",
         "parseV2ScopeExtensionDuplicateReject": {
-          "startLine": 94,
-          "endLine": 107,
+          "startLine": 95,
+          "endLine": 108,
           "snippetLfSha256": "52f4c1210e709798b43600f0b0db7a7cda99a4f24fbc5492891a4913779f51e7"
         },
         "resolveDomainContractAuthorityV2SingleRecord": {
-          "startLine": 170,
-          "endLine": 207,
+          "startLine": 171,
+          "endLine": 208,
           "snippetLfSha256": "500476bccb9091b22c7f3dec3bc005db366bd6f26b6ffca29889fa248503e5ce"
         }
       },
       "v3InputsJs": {
         "path": "backend/src/knowledge/v3Release/v3Inputs.js",
-        "fileLfSha256": "d6b96e2b6aa2961df11a8259ff2858e078d78e724685071d033c40f167dde549",
+        "fileLfSha256": "54b0c9d7be43282619aedc6a6816e3d78be264a5ef1a62ea5b0d510e4816d88b",
         "v3V2ScopeExtensionsDuplicateCheck": {
-          "startLine": 1928,
-          "endLine": 1943,
-          "snippetLfSha256": "6257ccdbbb17c07c40cab885c5d37b0fa0a06abfd5fc8d5a258ccf52e1534cad"
+          "startLine": 1992,
+          "endLine": 2008,
+          "snippetLfSha256": "d110dcc25d431560e745efc59710e1b8eb096edb2dac91df8363e1e7a1c97eeb"
         }
       }
     }
   },
   "affectedCorpusInventory": {
     "totalPreparedBatchFilesScanned": 22,
-    "affectedBatchHeaders": [
-      {
-        "batchGroup": "WAVE5_BATCHES",
-        "batchId": "batch-f-supctx-ext-gated",
-        "batchFile": "docs/engineering/release-preparation/supporting-wave5-batches/batch-f-supctx-ext-gated/batch.v1.json",
-        "requiredDecisionKeys": [
-          "MDC-SUPCTX/1#SUP-EX1",
-          "MDC-SUPCTX/1#SUP-SOLO",
-          "MDC-SUPCTX/1#SUP-XIANGSHENG",
-          "MDC-SUPCTX/1#SUP-ZONE"
-        ]
-      }
-    ],
+    "affectedBatchHeaders": [],
     "affectedUnitsCount": 3,
     "affectedUnits": [
       {
@@ -222,5 +210,5 @@
       ]
     }
   ],
-  "packageSha256": "38797d37b2150eca3f7f5a2e9b7d276e93d6ee27c652e0dd4211563a831536c5"
+  "packageSha256": "e443927e100ef55de705032e13d8e4a8757327fc96652d88678f85a89b1336da"
 }

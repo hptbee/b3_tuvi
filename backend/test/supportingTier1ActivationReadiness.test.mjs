@@ -159,13 +159,13 @@ test('staged SUPBR/SUPSET/SUPGRP Owner adoption templates pass adoptionRecordPro
   }
 });
 
-test('live AUTHORITY_V2 activates SUPCTX (S1-S3), Tier-1, and Scope-004 decision keys while keeping SUP-XIANGSHENG INACTIVE', () => {
+test('live AUTHORITY_V2 activates SUPCTX (S1-S3), Tier-1, Scope-004, and Scope-005 decision keys while keeping legacy/broad keys INACTIVE', () => {
   const cap = loadPublishedDomainAuthority(ROOT);
   const live = activeDecisions(cap);
-  for (const key of [DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO, DK.SUP_BR, DK.SUP_JI, DK.SUP_SISHA, DK.SUP_SHA, DK.SUP_GRP, DK.D2_STRUCT, DK.D4_A, DK.D7_LN1]) {
+  for (const key of [DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO, DK.SUP_XIANGSHENG, DK.SUP_BR, DK.SUP_JI, DK.SUP_SISHA, DK.SUP_SHA, DK.SUP_GRP, DK.D2_STRUCT, DK.D4_A, DK.D5_1A, DK.D7_LN1]) {
     assert.equal(live.has(key), true, `Expected active: ${key}`);
   }
-  for (const key of [DK.SUP_XIANGSHENG, 'MDC-D5/1#D5-VCD']) {
+  for (const key of ['MDC-SUPCTX/1#SUP-XIANGSHENG', 'MDC-D5/1#D5-VCD']) {
     assert.equal(live.has(key), false, `Expected strictly inactive on live base: ${key}`);
   }
 });

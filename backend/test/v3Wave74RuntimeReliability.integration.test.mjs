@@ -289,13 +289,15 @@ test('CSI-D-056 remediation stays intact on P2:thai_duong:quan_loc:1 across arti
 });
 
 test('the 3 RELEASED not_evaluable units stay legitimately fail-closed on positive charts and unadopted contracts stay inert', async (t) => {
-    // All 8 adopted supporting contracts are active among MDC-SUP*; S4 (SUP-XIANGSHENG) and all other unadopted contracts stay INERT
+    // Adopted supporting contracts among MDC-SUP* (S1-S3, Tier-1, Scope-004, Scope-005 MDC-SUPCTX-S4/1); legacy deadlocked MDC-SUPCTX/1#SUP-XIANGSHENG and broad D5-VCD stay INERT
     const active = defaultV3Release.activeDecisionIds();
     assert.ok(Array.isArray(active) && active.length > 0);
     const activeSup = new Set([
         'MDC-SUPCTX/1#SUP-EX1',
         'MDC-SUPCTX/1#SUP-SOLO',
         'MDC-SUPCTX/1#SUP-ZONE',
+        'MDC-SUPCTX-S4/1#SUP-XIANGSHENG',
+        'MDC-SUPCTX-S4/1#PRE553-MENH',
         'MDC-SUPBR/1#SUP-BR',
         'MDC-SUPBR-EXT/1#OD-SUPBR-EXT-01',
         'MDC-SUPSET/1#SUP-JI',
@@ -303,12 +305,14 @@ test('the 3 RELEASED not_evaluable units stay legitimately fail-closed on positi
         'MDC-SUPSET/1#SUP-SHA',
         'MDC-SUPGRP/1#SUP-GRP',
     ]);
-    assert.equal(active.includes('MDC-SUPCTX/1#SUP-XIANGSHENG'), false, 'SUP-XIANGSHENG must stay inert');
+    assert.equal(active.includes('MDC-SUPCTX/1#SUP-XIANGSHENG'), false, 'legacy MDC-SUPCTX/1#SUP-XIANGSHENG must stay inert');
     for (const id of active) {
         if (id.startsWith('MDC-SUP')) {
             assert.ok(activeSup.has(id), `unexpected active supporting decision: ${id}`);
         }
-        assert.doesNotMatch(id, /^MDC-D5\//u, 'D-5 must stay inert');
+        if (id.startsWith('MDC-D5/')) {
+            assert.equal(id, 'MDC-D5/1#D5-1A', 'only scoped D5-1A is active under MDC-D5/1');
+        }
     }
 
     const authority = loadPublishedDomainAuthority(root);

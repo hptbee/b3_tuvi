@@ -81,7 +81,7 @@ test('Q1 empirical ENGINE_CAST witnesses prove all 6 entryHeadMajor + dia_khong 
   }
 });
 
-test('MDC-SUPCTX-S4 deadlock spec & memo verify deterministically, preserve AUTHORITY_V2 parity, and keep SUP-XIANGSHENG INACTIVE', () => {
+test('MDC-SUPCTX-S4 deadlock spec & memo verify deterministically, preserve AUTHORITY_V2 parity, and keep legacy MDC-SUPCTX/1#SUP-XIANGSHENG INACTIVE', () => {
   const res = verifySupCtxS4Spec(ROOT);
   assert.equal(res.ok, true, JSON.stringify(res.errors));
   assert.deepEqual(res.errors, []);
@@ -113,7 +113,8 @@ test('MDC-SUPCTX-S4 deadlock spec & memo verify deterministically, preserve AUTH
   assert.equal(activeV2.has(DK.SUP_EX1), true);
   assert.equal(activeV2.has(DK.SUP_ZONE), true);
   assert.equal(activeV2.has(DK.SUP_SOLO), true);
-  assert.equal(activeV2.has(DK.SUP_XIANGSHENG), false);
+  assert.equal(activeV2.has('MDC-SUPCTX/1#SUP-XIANGSHENG'), false);
+  assert.equal(activeV2.has(DK.SUP_XIANGSHENG), true);
   assert.equal(spec.liveAuthoritySnapshot.authorityV2Base, V3_DOMAIN_AUTHORITY_V2_BASE);
 
   const discoveredIds = new Set(spec.affectedCorpusInventory.affectedUnits.map((u) => u.unitId));

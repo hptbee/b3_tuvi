@@ -61,7 +61,7 @@ describe('Wave 9 MDC-SUPCTX/1 (S1-S3) release-evidence & canonical witness packa
     assert.ok(pre859Cap, 'Pinned pre-#859 domain authority must load cleanly in git worktree');
     pre859Active = activeDecisions(pre859Cap);
 
-    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, 'e66d483bd6d244bee657a0181f06be2f9faf6b64', 'Live V3_DOMAIN_AUTHORITY_V2_BASE reflects merged #1052 Scope-004 transition (descendant of #854)');
+    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, 'fd6c5e1ad851531c5b3273fdcfc70be535bb4759', 'Live V3_DOMAIN_AUTHORITY_V2_BASE reflects merged #1066 Scope-005 transition (descendant of #854)');
     liveCap = loadPublishedDomainAuthority(REPO_ROOT, now);
     assert.ok(liveCap, 'Live post-#859 domain authority must load cleanly');
     liveActive = activeDecisions(liveCap);

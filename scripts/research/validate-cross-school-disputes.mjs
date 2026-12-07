@@ -313,7 +313,7 @@ export function verifyLiveB3RepoFiles(data, repoRoot) {
   if (!v3Runtime.includes("V3_DOMAIN_AUTHORITY_BASE='57eee2073cd44fc8c19cfb8aad15f92f2804af3f'")) {
     errors.push('Live v3Runtime.js V3_DOMAIN_AUTHORITY_BASE mismatch');
   }
-  if (!v3Runtime.includes("V3_DOMAIN_AUTHORITY_V2_BASE='e66d483bd6d244bee657a0181f06be2f9faf6b64'")) {
+  if (!v3Runtime.includes("V3_DOMAIN_AUTHORITY_V2_BASE='fd6c5e1ad851531c5b3273fdcfc70be535bb4759'")) {
     errors.push('Live v3Runtime.js V3_DOMAIN_AUTHORITY_V2_BASE mismatch');
   }
 

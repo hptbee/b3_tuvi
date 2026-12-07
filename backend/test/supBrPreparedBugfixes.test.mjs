@@ -55,9 +55,9 @@ test('SUPBR prepared cohorts stay non-released unless Tier-1 W26 registered (REL
 
   const cap = loadPublishedDomainAuthority(ROOT);
   const liveActive = activeDecisions(cap);
-  assert.equal(liveActive.has(DK.SUP_XIANGSHENG), false, `${DK.SUP_XIANGSHENG} must remain INERT under live AUTHORITY_V2`);
-  for (const k of [DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO, DK.SUP_BR]) {
-    assert.equal(liveActive.has(k), true, `${k} is active under OD-SUPCTX-W7-01 / OD-SUP-TIER1-01`);
+  assert.equal(liveActive.has('MDC-SUPCTX/1#SUP-XIANGSHENG'), false, 'legacy MDC-SUPCTX/1#SUP-XIANGSHENG must remain INERT under live AUTHORITY_V2');
+  for (const k of [DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO, DK.SUP_XIANGSHENG, DK.SUP_BR]) {
+    assert.equal(liveActive.has(k), true, `${k} is active under OD-SUPCTX-W7-01 / OD-SUP-TIER1-01 / OD-DOM-PHASE3-SCOPE005-01`);
   }
   const closedWithoutSupBr = new Set([...liveActive].filter((k) => k !== DK.SUP_BR));
 

@@ -171,14 +171,15 @@ function toApplicabilityInfo(c) {
   };
 }
 
-test('live AUTHORITY_V2 keeps supctx_xiangsheng strictly INERT and fail-closed across createSupCtxHook and p2PendingOutcome', () => {
+test('live AUTHORITY_V2 activates MDC-SUPCTX-S4/1#SUP-XIANGSHENG while keeping legacy MDC-SUPCTX/1#SUP-XIANGSHENG inert and failing closed when DK.SUP_XIANGSHENG is absent', () => {
   const cap = loadPublishedDomainAuthority(ROOT);
   const liveActive = activeDecisions(cap);
 
   assert.equal(liveActive.has(DK.SUP_EX1), true);
   assert.equal(liveActive.has(DK.SUP_ZONE), true);
   assert.equal(liveActive.has(DK.SUP_SOLO), true);
-  assert.equal(liveActive.has(DK.SUP_XIANGSHENG), false);
+  assert.equal(liveActive.has(DK.SUP_XIANGSHENG), true);
+  assert.equal(liveActive.has('MDC-SUPCTX/1#SUP-XIANGSHENG'), false);
 
   const xsUnit = {
     starId: 'hoa_tinh',
@@ -187,26 +188,36 @@ test('live AUTHORITY_V2 keeps supctx_xiangsheng strictly INERT and fail-closed a
     exclusion: null,
     statement: { clause: '火星寅相生' },
   };
+  const withoutXs = new Set([...liveActive].filter((k) => k !== DK.SUP_XIANGSHENG));
   const xsOut = p2PendingOutcome(
     { unit: xsUnit, pendingDecisions: [DK.SUP_XIANGSHENG] },
-    ctxOf(liveActive),
+    ctxOf(withoutXs),
     {
       baseline: () => baselineClosedRow([DK.SUP_XIANGSHENG]),
-      overlay: () => assert.fail('SUP-XIANGSHENG must stay fail-closed on live AUTHORITY_V2'),
+      overlay: () => assert.fail('SUP-XIANGSHENG must stay fail-closed when DK.SUP_XIANGSHENG is absent'),
     },
   );
   assert.equal(xsOut.result, 'UNRESOLVED');
   assert.deepEqual(xsOut.domainContracts.reasons, [`P2_DECISION_NOT_ACTIVE:${DK.SUP_XIANGSHENG}`]);
 
-  const xsHook = createSupCtxHook({ unit: xsUnit, active: liveActive });
-  const xsHookRes = xsHook(
+  const xsClosedHook = createSupCtxHook({ unit: xsUnit, active: withoutXs });
+  const xsClosedHookRes = xsClosedHook(
     xsUnit.condition,
     'condition',
     '$.items[0]',
     { normalized: { palaces: [{ functionId: 'phu_the', branchId: 3, stars: [{ starId: 'hoa_tinh' }] }] } },
   );
-  assert.equal(xsHookRes.status, 'UNRESOLVED');
-  assert.deepEqual(xsHookRes.detail.reasons, [`P2_DECISION_NOT_ACTIVE:${DK.SUP_XIANGSHENG}`]);
+  assert.equal(xsClosedHookRes.status, 'UNRESOLVED');
+  assert.deepEqual(xsClosedHookRes.detail.reasons, [`P2_DECISION_NOT_ACTIVE:${DK.SUP_XIANGSHENG}`]);
+
+  const xsLiveHook = createSupCtxHook({ unit: xsUnit, active: liveActive });
+  const xsLiveHookRes = xsLiveHook(
+    xsUnit.condition,
+    'condition',
+    '$.items[0]',
+    { normalized: { palaces: [{ functionId: 'phu_the', branchId: 3, stars: [{ starId: 'hoa_tinh' }] }] } },
+  );
+  assert.equal(xsLiveHookRes.status, 'MATCH');
 });
 
 test('createSupCtxHook matches supCtx evaluators, rejects invalid/adversarial inputs, and p2PendingOutcome enforces P2_DECISION_NOT_LISTED', () => {

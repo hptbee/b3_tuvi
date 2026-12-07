@@ -77,8 +77,10 @@ const OWN = ['d245Contracts', 'd2FormationAuthority', 'd4Synthesis', 'd5VoChinhD
 
 const P3_PILOT_REL = 'knowledge/semantics/interpretationV3/p3FormationPilotReadiness.js';
 const P3_PILOT_ALLOWED = new Set(['d245Contracts', 'd2FormationAuthority']);
+const V3_EXEC_REL = 'knowledge/v3Release/v3Execution.js';
+const V3_EXEC_ALLOWED = new Set(['d2FormationAuthority']);
 
-test('static isolation: nothing outside the four modules imports them (except unrouted p3FormationPilotReadiness D-2 pins); they use no fs/env/clock/network', () => {
+test('static isolation: nothing outside the four modules imports them (except unrouted p3FormationPilotReadiness D-2 pins and v3Execution D-2 formation executor); they use no fs/env/clock/network', () => {
     const files = jsFiles(srcRoot);
     assert.ok(files.length > 50);
     for (const f of files) {
@@ -93,6 +95,13 @@ test('static isolation: nothing outside the four modules imports them (except un
             }
             assert.deepEqual([...text.matchAll(/import\s*\{([^}]*)\}\s*from\s*['"]\.\.\/domainContracts\/d245Contracts\.js['"]/g)].map((m) => m[1].trim()), ['d245Authority']);
             assert.deepEqual([...text.matchAll(/import\s*\{([^}]*)\}\s*from\s*['"]\.\.\/domainContracts\/d2FormationAuthority\.js['"]/g)].map((m) => m[1].trim()), ['applyD2Policy, d2UnitEligibility, definitionDigestV1']);
+        } else if (rel === V3_EXEC_REL) {
+            for (const n of OWN) {
+                if (!V3_EXEC_ALLOWED.has(n)) assert.ok(!new RegExp(`${n}(\\.js)?['"]`).test(text), `${rel} imports ${n}`);
+            }
+            assert.ok(!/p3FormationPilotReadiness(\.js)?['"]/.test(text), `${rel} imports ${P3_PILOT_REL}`);
+            assert.deepEqual([...text.matchAll(/import\s*\{([^}]*)\}\s*from\s*['"]\.\.\/semantics\/domainContracts\/d2FormationAuthority\.js['"]/g)].map((m) => m[1].split(',').map((s) => s.trim()).sort()),
+                [['applyD2Policy', 'attachFormationToPalace', 'd2UnitEligibility', 'definitionDigestV1', 'formationStarPeers']]);
         } else {
             for (const n of OWN) assert.ok(!new RegExp(`${n}(\\.js)?['"]`).test(text), `${rel} imports ${n}`);
             assert.ok(!/p3FormationPilotReadiness(\.js)?['"]/.test(text), `${rel} imports ${P3_PILOT_REL}`);

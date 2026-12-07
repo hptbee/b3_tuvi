@@ -193,7 +193,8 @@ export function buildSupCtxS4Spec(repoRoot = DEFAULT_REPO_ROOT) {
   assertCondition(activeV2.has(DK.SUP_EX1), 'Expected SUP-EX1 active on AUTHORITY_V2');
   assertCondition(activeV2.has(DK.SUP_ZONE), 'Expected SUP-ZONE active on AUTHORITY_V2');
   assertCondition(activeV2.has(DK.SUP_SOLO), 'Expected SUP-SOLO active on AUTHORITY_V2');
-  assertCondition(!activeV2.has(DK.SUP_XIANGSHENG), 'Expected SUP-XIANGSHENG INACTIVE on AUTHORITY_V2');
+  assertCondition(!activeV2.has('MDC-SUPCTX/1#SUP-XIANGSHENG'), 'Expected legacy MDC-SUPCTX/1#SUP-XIANGSHENG INACTIVE on AUTHORITY_V2');
+  assertCondition(activeV2.has(DK.SUP_XIANGSHENG), 'Expected Option-A MDC-SUPCTX-S4/1#SUP-XIANGSHENG active on AUTHORITY_V2 (Scope-005)');
 
   const batchFiles = collectPreparedBatchFiles(repoRoot);
   const affectedBatchHeaders = [];
