@@ -104,17 +104,18 @@ function parseUnit(u) {
   if (p[0] === 'M3') return { star: p[2], palace: p[1], key: p[3] };
   if (p[0] === 'P2M3') return { star: p[1], palace: p[2], key: p[3] };
   if (p[0] === 'P2') return { star: p[1], palace: p[2], key: p[3] };
+  if (p[0] === 'P3' && p[1] === 'formation' && p[2] && p[3]) return { scope: 'formation', formation: p[2], key: p[3] };
   return null;
 }
 // servedUnder declarations -> unit id -> { decisions, lanes (of the cited decision records) }
 const served = new Map();
 const tracked = execFileSync('git', ['ls-files', 'docs/knowledge/research', 'docs/engineering/release-preparation'], { cwd: fileURLToPath(ROOT), encoding: 'utf8' }).split('\n');
-for (const f of tracked.filter((x) => x.endsWith('candidates.authored.json'))) {
+for (const f of tracked.filter((x) => x.endsWith('candidates.authored.json') || x.endsWith('candidate.authored.json'))) {
   const walk = (o) => {
     if (o && typeof o === 'object') {
       if (o.servedUnder && (o.unitId || o.id)) {
         const id = o.unitId || o.id;
-        const shas = [...(o.servedUnder.adoptionRecordSha256s ?? []), ...(o.servedUnder.adoptionRecordSha256 ? [o.servedUnder.adoptionRecordSha256] : [])];
+        const shas = [...(o.servedUnder.adoptionRecordSha256s ?? []), ...(o.servedUnder.adoptionRecordSha256 ? [o.servedUnder.adoptionRecordSha256] : []), ...(o.servedUnder.d2AdoptionRecordSha256 ? [o.servedUnder.d2AdoptionRecordSha256] : []), ...(o.servedUnder.d8aAdoptionRecordSha256 ? [o.servedUnder.d8aAdoptionRecordSha256] : [])];
         const next = { decisions: o.servedUnder.decisions, shas, lanes: [...new Set(shas.map(laneOf))] };
         const prev = served.get(id);
         if (!prev || (!next.lanes.includes(null) && next.lanes.length > 0)) served.set(id, next);
@@ -172,17 +173,19 @@ const allUnits = release.candidates.map((c) => {
   return { unitId, candidateId: c.candidateId, ...p, category, publication: c.publication, runtime, decisions: decl?.decisions ?? [], ai: lastAi(c.candidateId), aiState: aiState(c.candidateId) };
 });
 const isMajor = (u) => u.category === 'chinh_tinh';
+const isFormation = (u) => u.scope === 'formation';
 const units = allUnits.filter(isMajor);
-const supportingUnits = allUnits.filter((u) => !isMajor(u));
-// Every candidate must decode to a major-star cell, or to a known supporting star with a known function palace.
-const undecoded = allUnits.filter((u) => !u.star || !PALACES.includes(u.palace) || (isMajor(u) ? !STARS.includes(u.star) : !u.category || u.category === 'unknown'));
+const supportingUnits = allUnits.filter((u) => !isMajor(u) && !isFormation(u));
+const formationUnits = allUnits.filter(isFormation);
+// Every candidate must decode to a major-star cell, a known supporting star with a known function palace, or a P3 formation unit.
+const undecoded = allUnits.filter((u) => isFormation(u) ? (!u.formation || !u.key) : (!u.star || !PALACES.includes(u.palace) || (isMajor(u) ? !STARS.includes(u.star) : !u.category || u.category === 'unknown')));
 const decoded = undecoded.length === 0;
 const SUP = {
   released: supportingUnits.filter((u) => u.publication === 'released').length,
   withheld: supportingUnits.filter((u) => u.publication !== 'released').length,
   stars: [...new Set(supportingUnits.map((u) => u.star))].sort(),
 };
-const supportingLine = `Supporting-star units, outside the 168 major-star cells: ${SUP.released} released, ${SUP.withheld} withheld (${supportingUnits.length} of ${allUnits.length} artifact candidates; hosts ${SUP.stars.map((s) => `\`${s}\``).join(', ') || 'none'}). They are not counted in any cell, class or metric below.`;
+const supportingLine = `Supporting-star units, outside the 168 major-star cells: ${SUP.released} released, ${SUP.withheld} withheld (${supportingUnits.length} of ${allUnits.length} artifact candidates; hosts ${SUP.stars.map((s) => `\`${s}\``).join(', ') || 'none'}; plus ${formationUnits.length} P3 formation unit(s)). They are not counted in any cell, class or metric below.`;
 
 const cells = new Map(ledger.cells.map((c) => [`${c.palaceId}:${c.starId}`, c]));
 const rows = [];

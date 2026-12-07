@@ -89,8 +89,7 @@ import {
     PILOT_WITHHELD_CANDIDATE_PATH,
     EXPECTED_FD_P3_28_DEFINITION_DIGEST_V1,
     EXPECTED_PHIEM_THUY_PASSAGE_DIGEST,
-    EXPECTED_J1_145_SHA256,
-    EXPECTED_J2_278_SHA256,
+    FORBIDDEN_MISPOINTED_WITNESS_IDS,
     EXPECTED_D2_RECORD_SHA256,
     EXPECTED_D8A_ADOPTION_SHA256,
     REQUIRED_PILOT_SERVED_UNDER_KEYS,
@@ -1755,24 +1754,15 @@ export function verifyFdP328PublicPrivateParity(options = {}) {
     });
 
     // -------------------------------------------------------------------------
-    // Dimension 2: Definition & Source Digest Parity
+    // Dimension 2: Definition & Source Digest Parity (strict single-source T1-PHU-GIAI-84)
     // -------------------------------------------------------------------------
-    const j1Source = authoredPkg?.sources?.find((s) => s.id === 'J1:145') ?? null;
-    const j2Source = authoredPkg?.sources?.find((s) => s.id === 'J2:278') ?? null;
     const d2Source = authoredPkg?.sources?.find((s) => s.id === 'D2-CONTRACT') ?? null;
     const t1Source = authoredPkg?.sources?.find((s) => s.id === 'T1-PHU-GIAI-84') ?? null;
-
-    const j1Raw = readFileSync(join(repoRoot, j1Source.path), 'utf8').replaceAll('\r\n', '\n');
-    const j1Lines = j1Raw.split('\n');
-    const j1Span = j1Lines.slice(j1Source.startLine - 1, j1Source.endLine).join('\n');
-    const computedJ1SpanSha256 = sha256LfText(j1Span);
-    const computedJ1FullFileSha256 = sha256LfText(j1Raw);
-
-    const j2Raw = readFileSync(join(repoRoot, j2Source.path), 'utf8').replaceAll('\r\n', '\n');
-    const j2Lines = j2Raw.split('\n');
-    const j2Span = j2Lines.slice(j2Source.startLine - 1, j2Source.endLine).join('\n');
-    const computedJ2SpanSha256 = sha256LfText(j2Span);
-    const computedJ2FullFileSha256 = sha256LfText(j2Raw);
+    const mispointedAbsent = FORBIDDEN_MISPOINTED_WITNESS_IDS.every(
+        (id) => !authoredPkg?.sources?.some((s) => s.id === id)
+            && !(Array.isArray(authoredCandidate?.comparativeWitnesses) && authoredCandidate.comparativeWitnesses.includes(id))
+            && !Object.prototype.hasOwnProperty.call(publicReviewBundle.passageDigests ?? {}, id)
+    );
 
     const d2DocRaw = readFileSync(join(repoRoot, d2Source.path), 'utf8').replaceAll('\r\n', '\n');
     const computedD2RecordSha256 = sha256LfText(d2DocRaw);
@@ -1789,19 +1779,8 @@ export function verifyFdP328PublicPrivateParity(options = {}) {
         && EXPECTED_PHIEM_THUY_PASSAGE_DIGEST === FD_P3_28_EXPECTED_PASSAGE_DIGEST
         && authoredCandidate?.passageDigest === FD_P3_28_EXPECTED_PASSAGE_DIGEST
         && withheldCandidate?.passageDigest === FD_P3_28_EXPECTED_PASSAGE_DIGEST
-        && t1Source?.sha256 === FD_P3_28_EXPECTED_PASSAGE_DIGEST;
-
-    const j1DigestMatch =
-        computedJ1SpanSha256 === EXPECTED_J1_145_SHA256
-        && j1Source?.sha256 === EXPECTED_J1_145_SHA256
-        && computedJ1FullFileSha256 === j1Source?.fullFileSha256
-        && publicReviewBundle.passageDigests?.['J1:145'] === EXPECTED_J1_145_SHA256;
-
-    const j2DigestMatch =
-        computedJ2SpanSha256 === EXPECTED_J2_278_SHA256
-        && j2Source?.sha256 === EXPECTED_J2_278_SHA256
-        && computedJ2FullFileSha256 === j2Source?.fullFileSha256
-        && publicReviewBundle.passageDigests?.['J2:278'] === EXPECTED_J2_278_SHA256;
+        && t1Source?.sha256 === FD_P3_28_EXPECTED_PASSAGE_DIGEST
+        && publicReviewBundle.passageDigests?.primarySpan === FD_P3_28_EXPECTED_PASSAGE_DIGEST;
 
     const d2RecordDigestMatch =
         computedD2RecordSha256 === EXPECTED_D2_RECORD_SHA256
@@ -1816,8 +1795,7 @@ export function verifyFdP328PublicPrivateParity(options = {}) {
     const dim2Ok = Boolean(
         defDigestMatch
         && passageDigestMatch
-        && j1DigestMatch
-        && j2DigestMatch
+        && mispointedAbsent
         && d2RecordDigestMatch
         && withheldPointerMatch
     );
@@ -1839,20 +1817,7 @@ export function verifyFdP328PublicPrivateParity(options = {}) {
             privateWithheld: withheldCandidate?.passageDigest ?? null,
             computedFromSpan: privateArtifacts.sourceVerification.computedPassageDigest,
         }),
-        j1_145: Object.freeze({
-            matched: j1DigestMatch,
-            spanSha256: computedJ1SpanSha256,
-            expectedSpanSha256: EXPECTED_J1_145_SHA256,
-            fullFileSha256: computedJ1FullFileSha256,
-            expectedFullFileSha256: j1Source?.fullFileSha256 ?? null,
-        }),
-        j2_278: Object.freeze({
-            matched: j2DigestMatch,
-            spanSha256: computedJ2SpanSha256,
-            expectedSpanSha256: EXPECTED_J2_278_SHA256,
-            fullFileSha256: computedJ2FullFileSha256,
-            expectedFullFileSha256: j2Source?.fullFileSha256 ?? null,
-        }),
+        strictSingleSourceVerified: mispointedAbsent,
         d2DecisionRecord: Object.freeze({
             matched: d2RecordDigestMatch,
             sha256: computedD2RecordSha256,
@@ -2045,12 +2010,18 @@ export function verifyFdP328PublicPrivateParity(options = {}) {
     const livePrivateEval = evaluateFdP328OnChart(p1BirthInput);
 
     const v3ReleaseRaw = readFileSync(join(repoRoot, FD_P3_28_V3_RELEASE_PATH), 'utf8');
+    const v3ReleaseParsed = JSON.parse(v3ReleaseRaw);
+    const fdP328Entry = (v3ReleaseParsed?.candidates ?? []).find(
+        (c) => c.candidateId === 'v3u-UDM6Zm9ybWF0aW9uOnBoaWVtX3RodXlfZGFvX2hvYTox'
+    );
+    const legitimatelyReleased = fdP328Entry?.publication === 'released'
+        && fdP328Entry?.publicContent?.formationName === 'Phiếm Thủy Đào Hoa';
     const zeroV3ReleaseLeak = Boolean(
         !v3ReleaseRaw.includes('FD-P3-28')
         && !v3ReleaseRaw.includes('P3C-28-02')
         && !v3ReleaseRaw.includes('P3C-28-01')
         && !v3ReleaseRaw.includes('phiem_thuy_dao_hoa')
-        && !v3ReleaseRaw.includes('Phiếm Thủy Đào Hoa')
+        && (legitimatelyReleased || !v3ReleaseRaw.includes('Phiếm Thủy Đào Hoa'))
     );
 
     const canonicalD2Keys = Object.freeze([DK.D2_STRUCT, DK.D2_DIGEST, DK.D2_UNIT]);
@@ -2152,15 +2123,17 @@ export function verifyFdP328PublicPrivateParity(options = {}) {
         && simPendingReview.reasonCodes.includes('AI_NO_DECISION')
     );
 
-    const allSentenceMapCiteJ1J2 = Array.isArray(authoredCandidate?.sentenceMap)
+    const comparativeWitnesses = Array.isArray(authoredCandidate?.comparativeWitnesses) ? authoredCandidate.comparativeWitnesses : [];
+    const strictSingleSourceScoped = Array.isArray(authoredCandidate?.sentenceMap)
         && authoredCandidate.sentenceMap.length === 8
         && authoredCandidate.sentenceMap.every(
             (m) =>
                 Array.isArray(m.sourceIds)
                 && m.sourceIds.includes('T1-PHU-GIAI-84')
-                && m.sourceIds.includes('J1:145')
-                && m.sourceIds.includes('J2:278')
-        );
+                && !m.sourceIds.some((id) => FORBIDDEN_MISPOINTED_WITNESS_IDS.includes(id))
+        )
+        && comparativeWitnesses.length === 0
+        && !authoredPkg?.sources?.some((s) => FORBIDDEN_MISPOINTED_WITNESS_IDS.includes(s.id));
 
     const allAdverseLimbsInBoth = EXPECTED_ADVERSE_LIMBS.every(
         (limb) => publicMainParagraph.includes(limb) && privateMainText.includes(limb)
@@ -2174,7 +2147,7 @@ export function verifyFdP328PublicPrivateParity(options = {}) {
         && withheldCandidate.favourableLimbs.length === 0
         && verbatimProseMatch
         && allAdverseLimbsInBoth
-        && allSentenceMapCiteJ1J2
+        && strictSingleSourceScoped
         && aiNoDecisionPreserved
         && privateArtifacts.candidateInspection.odInterp02Compliance.adverseStrengthPreserved === true
         && privateArtifacts.candidateInspection.odInterp02Compliance.noHanCharacters === true
@@ -2190,7 +2163,7 @@ export function verifyFdP328PublicPrivateParity(options = {}) {
         privateFavourableLimbsCount: withheldCandidate?.favourableLimbs?.length ?? null,
         verbatimPrimaryParagraphMatch: verbatimProseMatch,
         allAdverseLimbsPreservedInBoth: allAdverseLimbsInBoth,
-        comparativeCitationsJ1J2Verified: allSentenceMapCiteJ1J2,
+        strictSingleSourceScopedVerified: strictSingleSourceScoped,
         aiNoDecisionReviewPlaceholderVerified: aiNoDecisionPreserved,
         publicReviewStatus: authoredPkg?.reviewStatus ?? null,
         privateReviewStatus: withheldPkg?.reviewStatus ?? null,

@@ -17,11 +17,29 @@ import {hasShownTogether} from '../semantics/interpretationV3/quanLocRelations.j
 import {loadPublishedP2SupportingContext,loadPublishedP2SupportingThienKhongDaoContext,loadPublishedP2SupportingTueCaiTuongContext,loadPublishedP2SupportingLuuHaPhaToaiContext,loadPublishedP2SupportingPhaToaiR2Context,loadPublishedP2SupportingKiepSatContext,loadPublishedP2SupportingToanThuWave3Context,loadPublishedP2SupportingToanThuWave3BContext,loadPublishedP2SupportingToanThuWave3CContext,loadPublishedP2SupportingToanThuSupCtxW7Context,loadPublishedP2SupportingToanThuTier1W26Context,loadPublishedP2SupportingToanThuExplicitS004Context,loadPublishedP2SupportingLevelCContext} from '../semantics/interpretationV3/p2SupportingContext.js';
 import {loadPublishedP2TaiBach} from '../semantics/interpretationV3/p2TaiBach.js';
 import {loadPublishedP2Palaces} from '../semantics/interpretationV3/p2Palaces.js';
-import {PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,TAI_BACH_UNIT_IDS,PALACE_FAMILY_UNIT_IDS,QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,QUAN_LOC_REQUIRED_RELATION_PAIRS,SUPPORTING_CONTEXT_UNIT_IDS,SUPPORTING_KHONG_DAO_UNIT_IDS,SUPPORTING_TUE_CAI_TUONG_UNIT_IDS,SUPPORTING_LUU_PHA_UNIT_IDS,SUPPORTING_KIEP_SAT_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_B_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_C_UNIT_IDS,SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS,SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS,SUPPORTING_LEVELC_UNIT_IDS} from './v3Content.js';
+import {TRUSTED_FORMATION_CONVENTIONS,TRUSTED_FORMATION_DEFINITIONS} from '../semantics/formationsV3/catalogV1.js';
+import {prepareFormationChart} from '../semantics/formationsV3/chartFacts.js';
+import {evaluateFormation} from '../semantics/formationsV3/evaluate.js';
+import {loadFormationSources} from '../semantics/formationsV3/sources.js';
+import {applyD2Policy,d2UnitEligibility,definitionDigestV1,attachFormationToPalace,formationStarPeers} from '../semantics/domainContracts/d2FormationAuthority.js';
+import {inspectAuthority,activeDecisions,COMBINED_AUTHORITY_MODE} from '../semantics/domainContracts/authority.js';
+import {PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,TAI_BACH_UNIT_IDS,PALACE_FAMILY_UNIT_IDS,QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,QUAN_LOC_REQUIRED_RELATION_PAIRS,SUPPORTING_CONTEXT_UNIT_IDS,SUPPORTING_KHONG_DAO_UNIT_IDS,SUPPORTING_TUE_CAI_TUONG_UNIT_IDS,SUPPORTING_LUU_PHA_UNIT_IDS,SUPPORTING_KIEP_SAT_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_B_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_C_UNIT_IDS,SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS,SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS,SUPPORTING_LEVELC_UNIT_IDS,P3_FORMATION_UNIT_IDS} from './v3Content.js';
 // The withheld base of P2:pha_toai:menh:1 is superseded by its r2 encoding; only the Lưu Hà units execute from the base descriptor.
 const SUPPORTING_LUU_PHA_SUCCESSOR_UNIT_IDS=Object.freeze(['P2:pha_toai:menh:1']);
 const SUPPORTING_LUU_PHA_BASE_EXECUTED_UNIT_IDS=Object.freeze(SUPPORTING_LUU_PHA_UNIT_IDS.filter(id=>!SUPPORTING_LUU_PHA_SUCCESSOR_UNIT_IDS.includes(id)));
 const REF001_EXECUTED_IDS=Object.freeze([...REF001_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS]);
+const OWNER_MODES=new Set(['OWNER_ADOPTION',COMBINED_AUTHORITY_MODE]);
+const P3_FORMATION_SPECS=Object.freeze({
+ 'P3:formation:phiem_thuy_dao_hoa:1':Object.freeze({
+  definitionId:'FD-P3-28',
+  formationId:'combo_28',
+  definitionDigestV1:'3bfde274f0571f11f7dacf17f8fa0729f87b1abdcbd990ecdde49b3067a4e8cd',
+  anchorPalaceId:'menh',
+  researchDecision:'AI_ACCEPTED',
+  formulaComparison:'PARTIAL',
+  requiredDecisions:Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-D8A/1#D8A-SOLO'])
+ })
+});
 import {V3_WAVE_COHORTS} from './v3Inputs.js';
 const prepareChart=(chart,calculationIdentity)=>prepareV3Chart(chart,{engineVersion:'b3-normalized-natal-v1',schoolId:DEFAULT_SCHOOL.id,calendarConvention:'b3-vietnamese-utc7/v1',brightnessProfile:null,tuHoaTable:'RUNTIME_ENGINE',chuMenhBy:DEFAULT_SCHOOL.chuMenhBy,hourBranch:hourBranchIndex(chart.input.hour),...calculationIdentityFromProducer(calculationIdentity)});
 const closure=(seed,relations)=>{const ids=new Set(seed);let changed=true;while(changed){changed=false;for(const r of relations)if(ids.has(r.left)||ids.has(r.right)){for(const id of [r.left,r.right])if(!ids.has(id)){ids.add(id);changed=true;}}}return ids;};
@@ -163,6 +181,61 @@ export function createPublishedP2Executor(root,{capability=null}={}){
   if(entry.state===undefined){try{entry.state=entry.load();}catch(e){entry.state=null;console.error(entry.onError(e));}}
   return entry.state;
  };
+ let formationState=undefined;
+ const ensureFormationRegistry=()=>{
+  if(formationState===undefined){
+   try{
+    const defs=Object.values(P3_FORMATION_SPECS).map(spec=>{
+     const def=TRUSTED_FORMATION_DEFINITIONS.find(d=>d.definitionId===spec.definitionId);
+     if(!def||def.formationId!==spec.formationId||definitionDigestV1(def)!==spec.definitionDigestV1)throw Error('V3_FORMATION_DEFINITION_DIGEST_MISMATCH');
+     return def;
+    });
+    const sources=loadFormationSources(root,defs);
+    formationState={defs:new Map(defs.map(d=>[d.definitionId,d])),sources};
+   }catch(e){formationState=null;console.error(`V3 formation registry unavailable: ${e?.message??e}`);}
+  }
+  return formationState;
+ };
+ const runFormation=(chart,unitId,calendarCertainty,underDecision)=>{
+  if(calendarCertainty!=='COMPUTED'||!underDecision||!capability)return null;
+  const spec=Object.hasOwn(P3_FORMATION_SPECS,unitId)?P3_FORMATION_SPECS[unitId]:null;if(!spec)return null;
+  const report=inspectAuthority(capability),active=activeDecisions(capability);
+  if(!(report&&OWNER_MODES.has(report.mode)&&report.adopted===true&&report.simulated===false&&spec.requiredDecisions.every(d=>active.has(d))))return null;
+  const reg=ensureFormationRegistry();if(!reg)return null;
+  const def=reg.defs.get(spec.definitionId),ev=reg.sources.get(spec.definitionId);
+  if(!def||!ev||ev.state!=='COMPLETE')return null;
+  const eligibility=d2UnitEligibility({definition:def,evidenceState:ev.state,authority:capability});
+  if(!eligibility.eligibleForUnit||eligibility.definitionDigest!==spec.definitionDigestV1)return null;
+  const preparedF=prepareFormationChart({chart,provenance:{kind:'ENGINE_CAST'}});
+  if(!preparedF.valid)return null;
+  const evalRes=evaluateFormation(spec.definitionId,preparedF.handle,{definitions:[def],conventions:TRUSTED_FORMATION_CONVENTIONS,sources:reg.sources});
+  const d2Res=applyD2Policy({
+   definition:{
+    formationId:def.formationId,definitionId:def.definitionId,sourceId:def.source.sourceId,editionId:def.source.editionId,
+    locator:def.source.locator,passageDigest:def.source.passageDigest,definitionDigest:spec.definitionDigestV1,
+    researchDecision:spec.researchDecision,formulaComparison:spec.formulaComparison,readingRelation:null,openDisputes:[]
+   },
+   readings:[{status:evalRes.status}],
+   evidenceState:evalRes.evidence?.state??'INCOMPLETE',
+   usage:def.usage,
+   authority:capability
+  });
+  const attachment=attachFormationToPalace({result:d2Res,functionId:spec.anchorPalaceId,anchors:def.anchors,via:'ANCHOR'});
+  if(!attachment.attached||attachment.matchedAnchor!==spec.anchorPalaceId)return null;
+  const peers=formationStarPeers({formations:[{definitionId:def.definitionId,unitId}],starUnits:[],relations:[]});
+  if(evalRes.status==='APPLIES'&&d2Res.status==='APPLIES'){
+   return {
+    unitId,
+    result:'APPLIES_UNDER_CONVENTION',
+    conventions:[],
+    domainContracts:{authorityMode:report.mode,adopted:true,simulated:false,lifted:true,flags:[],reasons:[],decisions:[...spec.requiredDecisions]},
+    formationAttachment:{matchedAnchor:attachment.matchedAnchor,peerPolicy:{precedence:peers.precedence,netting:peers.netting,suppression:peers.suppression,polarityRead:peers.polarityRead}}
+   };
+  }
+  if(evalRes.status==='DOES_NOT_APPLY'&&d2Res.status==='DOES_NOT_APPLY')return {unitId,result:'DOES_NOT_APPLY',conventions:[]};
+  if(evalRes.status==='EXCLUDED'&&d2Res.status==='EXCLUDED')return {unitId,result:'EXCLUDED',conventions:[]};
+  return {unitId,result:'UNRESOLVED',conventions:[]};
+ };
  const runCrossWave=(reg,preparedHandle,unitId,opts)=>{
   if(!reg)return null;
   const out=evaluateP2CrossWaveCells(reg.registries,preparedHandle,[reg.cells.get(unitId)],{...opts,unitIds:[unitId],peerClosure:'direct'});
@@ -170,6 +243,7 @@ export function createPublishedP2Executor(root,{capability=null}={}){
   return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
  };
  function execute(chart,unitId=PILOT_UNIT_ID,calendarCertainty,{underDecision=false,calculationIdentity,preparedChart=null}={}){
+  if(P3_FORMATION_UNIT_IDS.includes(unitId))return runFormation(chart,unitId,calendarCertainty,underDecision);
   const prepared=preparedChart??prepareChart(chart,calculationIdentity);if(!prepared?.valid)return null;
   if(REF001_EXECUTED_IDS.includes(unitId)){
    if(!ref001)return null;
@@ -190,6 +264,7 @@ export function createPublishedP2Executor(root,{capability=null}={}){
  execute.warmUnits=(unitIds=[])=>{
   const idSet=new Set(unitIds);
   for(const entry of families)if(entry.ids.some(id=>idSet.has(id)))ensureFamily(entry);
+  if(P3_FORMATION_UNIT_IDS.some(id=>idSet.has(id)))ensureFormationRegistry();
  };
  return execute;
 }

@@ -1134,7 +1134,7 @@ test('Layer 4.4 (Public/Private Isolation & Real-Chart HTTP Behavior): Static im
     const baseUrl = `http://127.0.0.1:${server.address().port}`;
     const privatePiiMarker = 'WAVE14_ADVERSARIAL_PRIVATE_NAME_DO_NOT_ECHO';
 
-    const assertZeroPublicLeak = (resMeta, label, { allowInputEcho = false } = {}) => {
+    const assertZeroPublicLeak = (resMeta, label, { allowInputEcho = false, allowReleasedFormationPeer = false } = {}) => {
         assert.equal(resMeta.cacheControl, 'no-store', `${label}: cache-control no-store`);
         assert.equal(resMeta.text.includes(privatePiiMarker), false, `${label}: must never echo PII name`);
         if (!allowInputEcho) {
@@ -1148,8 +1148,11 @@ test('Layer 4.4 (Public/Private Isolation & Real-Chart HTTP Behavior): Static im
             /\b(?:wave5ControlledSynthesis|releasedEditorialEnvelope|experimentalStructuralEnvelope|daiVanPointer|luuNienPointer|threePlateOverlay|WF12-|LUC_BAN_TRIEU|VUONG_DINH_CHI|INERT_RESEARCH_SPEC_ONLY)\b/u,
             `${label}: leaked private structural field`
         );
-        for (const forbiddenToken of [PILOT_DEFINITION_ID, PILOT_CANDIDATE_ID, PILOT_UNIT_ID, 'Phiếm Thủy Đào Hoa']) {
+        for (const forbiddenToken of [PILOT_DEFINITION_ID, PILOT_CANDIDATE_ID, PILOT_UNIT_ID]) {
             assert.equal(resMeta.text.includes(forbiddenToken), false, `${label}: leaked P3 pilot ${forbiddenToken}`);
+        }
+        if (!allowReleasedFormationPeer) {
+            assert.equal(resMeta.text.includes('Phiếm Thủy Đào Hoa'), false, `${label}: unexpected Phiếm Thủy Đào Hoa outside released formation_peer`);
         }
         for (const wd of withheldDigests) {
             assert.equal(resMeta.text.includes(wd), false, `${label}: leaked withheld digest`);
@@ -1247,7 +1250,7 @@ test('Layer 4.4 (Public/Private Isolation & Real-Chart HTTP Behavior): Static im
         assert.equal(section.availability, 'withheld');
         assert.equal(section.interpretation, null);
     }
-    assertZeroPublicLeak(v3ChartFd28, 'V3 chart FD-P3-28');
+    assertZeroPublicLeak(v3ChartFd28, 'V3 chart FD-P3-28', { allowReleasedFormationPeer: true });
 
     // 3c. NEGATIVE / NEUTRAL UNAVAILABLE (matching withheld cell & non-matching cell; never substitutes general star knowledge)
     const generalSupporting = await callHttp('GET', '/api/supporting-stars/thien_khong');

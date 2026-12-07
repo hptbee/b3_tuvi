@@ -32,8 +32,6 @@ import {
 } from '../private/integrationHub/fdP328Pilot.js';
 import {
     PILOT_WITNESS_SPECS,
-    EXPECTED_J1_145_SHA256,
-    EXPECTED_J2_278_SHA256,
     EXPECTED_D2_RECORD_SHA256,
 } from '../src/knowledge/semantics/interpretationV3/p3FormationPilotReadiness.js';
 import {
@@ -574,19 +572,7 @@ test('W6-WS04.1: FD_P3_28_AUTHORED_PACKAGE_PATH and verifyFdP328PublicPrivatePar
     assert.equal(dim2.passageDigest.publicAuthored, FD_P3_28_EXPECTED_PASSAGE_DIGEST);
     assert.equal(dim2.passageDigest.privateWithheld, FD_P3_28_EXPECTED_PASSAGE_DIGEST);
 
-    assert.equal(dim2.j1_145.matched, true);
-    assert.equal(dim2.j1_145.spanSha256, EXPECTED_J1_145_SHA256);
-    assert.equal(
-        dim2.j1_145.fullFileSha256,
-        'd64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c'
-    );
-
-    assert.equal(dim2.j2_278.matched, true);
-    assert.equal(dim2.j2_278.spanSha256, EXPECTED_J2_278_SHA256);
-    assert.equal(
-        dim2.j2_278.fullFileSha256,
-        'b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7'
-    );
+    assert.equal(dim2.strictSingleSourceVerified, true);
 
     assert.equal(dim2.d2DecisionRecord.matched, true);
     assert.equal(dim2.d2DecisionRecord.sha256, EXPECTED_D2_RECORD_SHA256);
@@ -757,7 +743,7 @@ test('W6-WS04.5: Dimension 6 (Classical Polarity & Editorial Integrity) and Dime
     assert.equal(dim6.privateFavourableLimbsCount, 0);
     assert.equal(dim6.verbatimPrimaryParagraphMatch, true);
     assert.equal(dim6.allAdverseLimbsPreservedInBoth, true);
-    assert.equal(dim6.comparativeCitationsJ1J2Verified, true);
+    assert.equal(dim6.strictSingleSourceScopedVerified, true);
     assert.equal(dim6.aiNoDecisionReviewPlaceholderVerified, true);
     assert.ok(dim6.simulatedMissingReviewReasonCodes.includes('AI_NO_DECISION'));
 

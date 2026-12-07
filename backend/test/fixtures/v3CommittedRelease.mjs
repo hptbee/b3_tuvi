@@ -369,7 +369,9 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6dmFuX2todWM6cXVhbl9sb2M6Mg': '82873811418f293574159c00bef0062dc8a20851be198f8995b16e26721ed059', // P2:van_khuc:quan_loc:2
     'v3u-UDI6Y3VfbW9uOnR1X3R1Yzoy': '16ef77bf19bcff4e1e88e966b0bbb96121934b2cd8578e674d261815c81e6947', // P2:cu_mon:tu_tuc:2
     // Controlled Level-C derived supporting-star contextual cohorts (table-driven via supportingLevelCCohorts.js):
-    ...Object.fromEntries(SUPPORTING_LEVELC_UNIT_IDS.map(id => [tokenOf(id), SUPPORTING_LEVELC_CONTENT_DIGESTS[id]]))
+    ...Object.fromEntries(SUPPORTING_LEVELC_UNIT_IDS.map(id => [tokenOf(id), SUPPORTING_LEVELC_CONTENT_DIGESTS[id]])),
+    // Phase A1 first public P3 formation release (FD-P3-28 / Phiếm Thủy Đào Hoa, MDC-D2/1 + MDC-D8A/1):
+    'v3u-UDM6Zm9ybWF0aW9uOnBoaWVtX3RodXlfZGFvX2hvYTox': '4dd2aee1128ab63692db2c5475f915a1a3b9adfafbe83e4ac44e06c55022aae2',
 });
 export const V3_COMMITTED_RELEASED = Object.freeze(Object.keys(V3_COMMITTED_RELEASED_DIGESTS));
 // Released in the artifact but not authorized at runtime: declared under a decision the pinned accepted bases do not carry. The v1
@@ -399,7 +401,9 @@ export const V3_COMMITTED_V2_CITED = Object.freeze(["v3u-TTM6bWVuaDp0aGFpX2R1b25
     // Explicit S004 Supporting-Star units (41) + P2:cu_mon:tu_tuc:2 successor:
     "v3u-UDI6ZGlhX2tob25nOnRhdF9hY2g6MQ", "v3u-UDI6ZGlhX2tpZXA6dGF0X2FjaDox", "v3u-UDI6ZGlhX2tob25nOm5vX2JvYzox", "v3u-UDI6ZGlhX2tpZXA6bm9fYm9jOjE", "v3u-UDI6ZGlhX2tob25nOnF1YW5fbG9jOjE", "v3u-UDI6ZGlhX2tpZXA6cXVhbl9sb2M6MQ", "v3u-UDI6ZGlhX2tob25nOmh1eW5oX2RlOjE", "v3u-UDI6ZGlhX2tpZXA6aHV5bmhfZGU6MQ", "v3u-UDI6ZGlhX2tob25nOnRoaWVuX2RpOjE", "v3u-UDI6ZGlhX2tpZXA6dGhpZW5fZGk6MQ", "v3u-UDI6ZGlhX2tob25nOmRpZW5fdHJhY2g6MQ", "v3u-UDI6ZGlhX2tpZXA6ZGllbl90cmFjaDox", "v3u-UDI6ZGFpX2hhbzpkaWVuX3RyYWNoOjE", "v3u-UDI6dGlldV9oYW86ZGllbl90cmFjaDox", "v3u-UDI6ZGFpX2hhbzpwaHVfdGhlOjE", "v3u-UDI6dGlldV9oYW86cGh1X3RoZTox", "v3u-UDI6ZGFpX2hhbzpwaHVjX2R1Yzox", "v3u-UDI6dGlldV9oYW86cGh1Y19kdWM6MQ", "v3u-UDI6ZGFpX2hhbzp0YWlfYmFjaDox", "v3u-UDI6dGlldV9oYW86dGFpX2JhY2g6MQ", "v3u-UDI6a2luaF9kdW9uZzpwaHVfdGhlOjE", "v3u-UDI6a2luaF9kdW9uZzpwaHVfdGhlOjI", "v3u-UDI6a2luaF9kdW9uZzpwaHVfdGhlOjM", "v3u-UDI6ZGFfbGE6cGh1X3RoZTox", "v3u-UDI6ZGFfbGE6cGh1X3RoZToy", "v3u-UDI6ZGFfbGE6cGh1X3RoZToz", "v3u-UDI6a2luaF9kdW9uZzpwaHVjX2R1Yzox", "v3u-UDI6a2luaF9kdW9uZzpwaHVjX2R1Yzoy", "v3u-UDI6a2luaF9kdW9uZzpwaHVjX2R1Yzoz", "v3u-UDI6a2luaF9kdW9uZzpwaHVjX2R1Yzo0", "v3u-UDI6bGluaF90aW5oOnRoaWVuX2RpOjE", "v3u-UDI6bGluaF90aW5oOnRoaWVuX2RpOjI", "v3u-UDI6aHV1X2JhdDpub19ib2M6MQ", "v3u-UDI6bG9jX3Rvbjpub19ib2M6MQ", "v3u-UDI6bG9jX3Rvbjp0YWlfYmFjaDox", "v3u-UDI6dGFfcGh1OnRhaV9iYWNoOjE", "v3u-UDI6dGFfcGh1OnRhaV9iYWNoOjI", "v3u-UDI6aHV1X2JhdDp0YWlfYmFjaDox", "v3u-UDI6aHV1X2JhdDp0YWlfYmFjaDoy", "v3u-UDI6dmFuX2todWM6cXVhbl9sb2M6MQ", "v3u-UDI6dmFuX2todWM6cXVhbl9sb2M6Mg", "v3u-UDI6Y3VfbW9uOnR1X3R1Yzoy",
     // Controlled Level-C derived supporting-star contextual cohorts (MDC-LEVELC/1#OD-SUP-DERIVED-01):
-    ...SUPPORTING_LEVELC_UNIT_IDS.map(tokenOf)]);
+    ...SUPPORTING_LEVELC_UNIT_IDS.map(tokenOf),
+    // Phase A1 P3 formation release (MDC-D2/1 + MDC-D8A/1):
+    'v3u-UDM6Zm9ybWF0aW9uOnBoaWVtX3RodXlfZGFvX2hvYTox']);
 export const V3_COMMITTED_RUNTIME_RELEASED_COUNT = V3_COMMITTED_RELEASED.length - V3_COMMITTED_UNSERVED.length;
 // Vu Khuc / Thien Di (the M2 pilot record) keeps its own pinned digest.
 export const V3_COMMITTED_RELEASED_DIGEST = V3_COMMITTED_RELEASED_DIGESTS['v3u-UDI6dnVfa2h1Yzp0aGllbl9kaToy'];

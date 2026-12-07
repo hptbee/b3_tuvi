@@ -160,4 +160,78 @@ describe('ReleasedV3Readings (contract /2)', () => {
     view.rerender(<ReleasedV3Readings interpretations={[{ ...first(), starId: 'tu_vi', palace: 'quan_loc' }]} starName="Tử Vi" palaceName="Quan Lộc" />);
     expect(details()).not.toHaveAttribute('open');
   });
+
+  it('renders a compact expandable non-suppressing Cách Cục peer badge alongside single-star units under D2-R7 without netting or scoring', async () => {
+    const user = userEvent.setup();
+    const singleStar = {
+      ...first(),
+      starId: 'tham_lang',
+      palace: 'menh',
+      polarity: 'neutral',
+      paragraphs: ['SYN_THAM_LANG_SOLO_MENH_UNIT'],
+      conditionVi: 'SYN điều kiện Tham Lang đơn tinh tại Mệnh.'
+    };
+    const formationPeer = {
+      ...first(),
+      starId: 'tham_lang',
+      palace: 'menh',
+      cohostStarIds: ['kinh_duong', 'da_la'],
+      polarity: 'unfavourable',
+      formationName: 'Phiếm Thủy Đào Hoa',
+      regime: 'formation_peer',
+      peerPolicy: { precedence: 'NONE', netting: false, suppression: false, polarityRead: false },
+      paragraphs: [
+        'Theo sách ghi, cung Mệnh an tại Hợi hoặc Tý có Tham Lang tọa thủ, gặp Kình Dương hoặc Đà La đồng cung, gọi là cách Phiếm Thủy Đào Hoa; sách chê cách này là rất mờ ám, xấu xa. Sách ví Tham Lang ở đây như hoa đào trôi nổi trên dòng nước, và ghi rằng người có cách này là người chơi bời, hoang đàng, thường lang thang nay đây mai đó.'
+      ],
+      conditionVi: 'Cách này áp dụng khi cung Mệnh an tại Hợi hoặc Tý có Tham Lang tọa thủ và gặp Kình Dương hoặc Đà La đồng cung.',
+      relationNoticeVi: 'Lời luận cách cục này đứng độc lập bên cạnh các lời luận đơn tinh của Tham Lang, Liêm Trinh tại cung Mệnh; hệ thống hiển thị song song theo đúng nguồn mà không cộng trừ điểm số hay triệt tiêu tính chất cát hung.'
+    };
+
+    const selection = { starId: 'tham_lang', palaceId: 'menh' };
+    const dto = {
+      schema: 'b3.v3-public-interpretations/2',
+      availability: 'released',
+      selection,
+      interpretations: [singleStar, formationPeer],
+      undetermined: false
+    };
+    expect(normalizeV3PublicInterpretations(dto, selection).status).toBe('available');
+
+    // Forged D2-R7 peerPolicy (netting/suppression/precedence) or leaked private tokens are rejected fail-closed.
+    for (const badPeer of [
+      { ...formationPeer, peerPolicy: { precedence: 'FORMATION', netting: false, suppression: false, polarityRead: false } },
+      { ...formationPeer, peerPolicy: { precedence: 'NONE', netting: true, suppression: false, polarityRead: false } },
+      { ...formationPeer, peerPolicy: { precedence: 'NONE', netting: false, suppression: true, polarityRead: false } },
+      { ...formationPeer, peerPolicy: { precedence: 'NONE', netting: false, suppression: false, polarityRead: true } },
+      { ...formationPeer, formationName: 'P3:formation:phiem_thuy_dao_hoa:1' }
+    ]) {
+      expect(
+        normalizeV3PublicInterpretations({ ...dto, interpretations: [singleStar, badPeer] }, selection).status
+      ).toBe('invalid_response');
+    }
+
+    const { container } = render(
+      <ReleasedV3Readings interpretations={[singleStar, formationPeer]} starName="Tham Lang" palaceName="Mệnh" />
+    );
+    const panel = screen.getByRole('region', { name: /Tham Lang tại cung Mệnh.*diễn giải đã phát hành/ });
+    // Single-star unit stays fully visible (non-suppressing peer display).
+    expect(within(panel).getByText('SYN_THAM_LANG_SOLO_MENH_UNIT')).toBeVisible();
+    // Formation peer renders compact badge and stays collapsed until expanded.
+    const peerArticle = container.querySelector('.released-v3-formation-peer');
+    expect(peerArticle).not.toBeNull();
+    expect(peerArticle.querySelector('.released-v3-formation-badge')).toHaveTextContent('Cách cục · Phiếm Thủy Đào Hoa');
+    expect(peerArticle.querySelector('.contextual-polarity')).toHaveTextContent('Hung');
+    expect(peerArticle.querySelector('.released-v3-kind')).toHaveTextContent('Hiển thị song song cùng đơn tinh — không cộng trừ hay triệt tiêu');
+    const details = peerArticle.querySelector('details.released-v3-formation-details');
+    expect(details).not.toHaveAttribute('open');
+
+    // Expanding reveals full adverse limbs and peer co-host conditions.
+    await user.click(within(details).getByText('Xem diễn giải cách cục Phiếm Thủy Đào Hoa'));
+    expect(details).toHaveAttribute('open');
+    expect(within(details).getByText('Sao nêu trong điều kiện: Kình Dương, Đà La.')).toBeVisible();
+    for (const limb of ['mờ ám', 'xấu xa', 'chơi bời', 'hoang đàng', 'nay đây mai đó']) {
+      expect(details.textContent).toContain(limb);
+    }
+    expect(details.textContent).not.toMatch(/FD-P3-28|P3C-28-02|P3:formation:|combo_28/);
+  });
 });
