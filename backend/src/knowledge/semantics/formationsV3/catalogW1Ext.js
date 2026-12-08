@@ -4235,7 +4235,8 @@ function zoneBranchIds(palace, at) {
     if (at === 'menh_or_opposite') return [b, wrapIndex(b + 6)];
     if (at === 'tam_hop') return [b, wrapIndex(b + 4), wrapIndex(b + 8)];
     if (at === 'tam_hop_partners') return [wrapIndex(b + 4), wrapIndex(b + 8)];
-    if (at === 'tam_phuong_tu_chinh' || at === 'aspect') return [b, wrapIndex(b + 4), wrapIndex(b + 8), wrapIndex(b + 6)];
+    if (at === 'tam_phuong_tu_chinh') return [b, wrapIndex(b + 4), wrapIndex(b + 8), wrapIndex(b + 6)];
+    if (at === 'aspect') return [wrapIndex(b + 4), wrapIndex(b + 8), wrapIndex(b + 6)];
     if (at === 'flanking') return [wrapIndex(b - 1), wrapIndex(b + 1)];
     if (at === 'nhi_hop') {
         const partner = nhiHop(b);
