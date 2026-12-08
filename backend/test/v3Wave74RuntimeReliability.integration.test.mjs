@@ -328,7 +328,10 @@ test('the 3 RELEASED not_evaluable units stay legitimately fail-closed on positi
             expectedExecResult: 'CONTESTED',
             expectedReason: null,
             expectedBranchId: null,
-            expectedAvailability: 'not_evaluable',
+            // Sibling M3:menh:that_sat:19 (female Thất Sát Mệnh) is legitimately released on this female chart,
+            // while M3:menh:that_sat:02 itself remains CONTESTED and MUST NOT be served.
+            expectedAvailability: 'released',
+            expectUnitExcludedFromServed: true,
         },
         {
             unitId: 'M3:menh:thai_duong:02a',
@@ -408,6 +411,14 @@ test('the 3 RELEASED not_evaluable units stay legitimately fail-closed on positi
         const direct = defaultV3Release.interpret(spec.input, spec.selection);
         assert.equal(direct.availability, spec.expectedAvailability, `${spec.unitId}: runtime availability ${spec.expectedAvailability}`);
         assert.equal(direct.interpretations.length, expectServedCount, `${spec.unitId}: served count ${expectServedCount}`);
+        if (spec.expectUnitExcludedFromServed) {
+            const excludedParagraphs = JSON.stringify(cand.publicContent.paragraphs);
+            assert.equal(
+                direct.interpretations.some((item) => JSON.stringify(item.paragraphs) === excludedParagraphs),
+                false,
+                `${spec.unitId}: contested unit must never be served even when a sibling unit is released`,
+            );
+        }
 
         const chartRes = releasedChartReadings(spec.input, defaultV3Release);
         const batchReading = chartRes.palaces
