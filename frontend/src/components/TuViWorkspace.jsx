@@ -11,6 +11,7 @@ import { mapAnalysis } from '../tuvi/chartModel';
 import useContextualInterpretations from '../tuvi/useContextualInterpretations';
 import useChartReadings from '../tuvi/useChartReadings';
 import ChartReadings from './ChartReadings';
+import ElevenLayerReadingHub from './ElevenLayerReadingHub';
 
 // Owns cross-panel state so the chart can show formation and time-position data
 // that the side panels fetch. Each panel stays independently usable.
@@ -60,6 +61,15 @@ function TuViWorkspace({ chartData, userInfo }) {
       </ChartScroll>
       <ChartActions chartData={chartData} />
       <ChartReadings resource={chartReadings} temporalFocus={temporalPalace ? {...timeFocus,functionPalaceId:temporalPalace.functionId} : null} onClearTimeFocus={() => onTimeFocus(null)} />
+      <ElevenLayerReadingHub
+        chartData={chartData}
+        userInfo={userInfo}
+        chartReadings={chartReadings}
+        analysis={analysis}
+        formations={formations}
+        selection={selectionContext?.chart === chartData ? selectionContext.selection : null}
+        onNavigateAnchor={onNavigateAnchor}
+      />
     </div>
     <details className="chart-more-tools evidence-panel">
       <summary id="chart-more-tools">Khám phá thêm</summary>
