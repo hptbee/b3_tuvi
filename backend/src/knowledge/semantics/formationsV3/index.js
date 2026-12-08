@@ -15,6 +15,27 @@ export {
 export { FORMATION_DEFINITIONS_CATALOG_V2, FORMATION_CONFLICT_VARIANTS_V1, FORMATION_CAPTURES_V1 } from './catalogV2.js';
 export { FORMATION_DEFINITIONS_W1_PURE_7, loadW1FormationSources, evaluateW1Formation } from './catalogW1.js';
 export {
+    FORMATION_CATALOG_W1_EXT_SCHEMA,
+    QUARANTINED_SCHOOL_PROFILES_W1_EXT,
+    CLASSICAL_SCHOOL_PROFILES_W1_EXT,
+    FORMATION_DEFINITIONS_SAFE_GATED_9,
+    FORMATION_DEFINITIONS_DISPUTED_24,
+    FORMATION_DEFINITIONS_W1_EXT_33,
+    TEMPORAL_D7_ISOLATED_FORMATIONS_9,
+    EXCLUDED_DEPRECATED_UNREACHABLE_FORMATIONS_7,
+    SHARED_REACHABLE_NATAL_FORMATION_SUMMARY,
+    evaluateExtAstTree,
+    evaluateW1ExtFormation,
+} from './catalogW1Ext.js';
+export {
+    SHARED_LIFECYCLE_ENGINE_SCHEMA,
+    CANONICAL_FORMATION_LIFECYCLE_STATES,
+    LIFECYCLE_GOVERNANCE_LOCKS,
+    SHARED_DECLARATIVE_PHASE_SPECS,
+    computeCanonicalLifecycleState,
+    evaluateDynamicFormationLifecycle,
+} from './lifecycleEngine.js';
+export {
     FORMATION_LIFECYCLE_METADATA_SCHEMA,
     FORMATION_LIFECYCLE_METADATA_23,
     FORMATION_LIFECYCLE_METADATA_W1_7,
@@ -22,4 +43,4 @@ export {
     getFormationLifecycleMetadata,
     publicFormationLifecycleFor,
 } from './formationLifecycleMetadata.js';
-export { CACH_STATES, cachStateOf, analyzeFormationSet, FORMATION_EXCLUSIONS_V1, FORMATION_PRIORITIES_V1 } from './structure.js';
+export { CACH_STATES, cachStateOf, analyzeFormationSet, FORMATION_EXCLUSIONS_V1, FORMATION_EXCLUSIONS_EXT_V2, FORMATION_PRIORITIES_V1 } from './structure.js';

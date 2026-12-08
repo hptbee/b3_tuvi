@@ -21,6 +21,7 @@ import {loadPublishedP2MajorCompletion} from '../semantics/interpretationV3/p2Ma
 import {TRUSTED_FORMATION_CONVENTIONS,TRUSTED_FORMATION_DEFINITIONS} from '../semantics/formationsV3/catalogV1.js';
 import {FORMATION_DEFINITIONS_W1_PURE_7,loadW1FormationSources,evaluateW1Formation} from '../semantics/formationsV3/catalogW1.js';
 import {publicFormationLifecycleFor} from '../semantics/formationsV3/formationLifecycleMetadata.js';
+import {evaluateDynamicFormationLifecycle} from '../semantics/formationsV3/lifecycleEngine.js';
 import {prepareFormationChart} from '../semantics/formationsV3/chartFacts.js';
 import {evaluateFormation} from '../semantics/formationsV3/evaluate.js';
 import {loadFormationSources} from '../semantics/formationsV3/sources.js';
@@ -313,12 +314,24 @@ export function createPublishedP2Executor(root,{capability=null}={}){
   const lifecycle=publicFormationLifecycleFor(spec.formationId);
   const effectiveStatus=spec.tier==='TIER_1_D2P3'?readingStatuses[0].status:evalRes.status;
   if(effectiveStatus==='APPLIES'&&d2Res.status==='APPLIES'){
+   const dynLc=evaluateDynamicFormationLifecycle(spec.formationId,preparedF.handle,{authorizationStatus:`RELEASED:${report.mode}`});
+   const dynamicLifecycle=dynLc.found?{
+    primaryLifecycleState:dynLc.canonicalLifecycle.primaryLifecycleState,
+    activeStates:dynLc.canonicalLifecycle.activeStates,
+    axes:dynLc.canonicalLifecycle.axes,
+    transitions:dynLc.canonicalLifecycle.transitions,
+    bothBreakAndRescuePreserved:dynLc.canonicalLifecycle.bothBreakAndRescuePreserved,
+    scoring:dynLc.scoring,
+    netting:dynLc.netting,
+    precedence:dynLc.precedence,
+    explainability:dynLc.explainability
+   }:null;
    return {
     unitId,
     result:'APPLIES_UNDER_CONVENTION',
     conventions:[],
     domainContracts:{authorityMode:report.mode,adopted:true,simulated:false,lifted:true,flags:[],reasons:[],decisions:[...spec.requiredDecisions]},
-    formationAttachment:{matchedAnchor:attachment.matchedAnchor,peerPolicy:{precedence:peers.precedence,netting:peers.netting,suppression:peers.suppression,polarityRead:peers.polarityRead},...(lifecycle?{lifecycle}:{})}
+    formationAttachment:{matchedAnchor:attachment.matchedAnchor,peerPolicy:{precedence:peers.precedence,netting:peers.netting,suppression:peers.suppression,polarityRead:peers.polarityRead},...(lifecycle?{lifecycle}:{}),...(dynamicLifecycle?{dynamicLifecycle}:{})}
    };
   }
   if(effectiveStatus==='DOES_NOT_APPLY'&&d2Res.status==='DOES_NOT_APPLY')return {unitId,result:'DOES_NOT_APPLY',conventions:[]};
