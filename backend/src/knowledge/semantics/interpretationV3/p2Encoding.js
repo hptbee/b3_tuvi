@@ -105,7 +105,7 @@ const majorCompletionPins = JSON.parse(readFileSync(new URL('./major-completion-
 freeze(majorCompletionPins);
 if(majorCompletionPins.families.some(f=>!['MAJOR_CT13_EXPLICIT','MAJOR_LEVEL_C_DERIVED'].includes(f.sourceKind)))throw Error('MAJOR_COMPLETION_FAMILY_INVALID');
 const majorCompletionFamilyMap = indexFamilies(majorCompletionPins.families);
-export function majorCompletionFamily(unitId){return majorCompletionFamilyMap.get(unitId)??null;}
+export function majorCompletionFamily(unitId,digest){const f=majorCompletionFamilyMap.get(unitId)??null;if(!f)return null;if(digest!==undefined&&f.units[unitId]!==digest)return null;return f;}
 export const MAJOR_LEVELC_BASIS_SOURCE=Object.freeze({sourceId:'b3-major-star-release-v2-clean-basis',editionId:'major-general-basis-14.v1',
     path:'docs/knowledge/research/v3-p2-major-levelc-general-basis/major-general-basis-14.txt',fileLfSha256:'8d0d2887fb419f4321e07e4af5cc21a84705cfcddd08287494fd7abcee1ccb5e'});
 // Supporting successor encodings (supporting-pha-toai-r2-context-registry-pins.v1.json) carry a base id under their own pinned digest:
@@ -278,7 +278,7 @@ function checkedContext(input) {
     // A palace-family (wave 5) successor resolves the same way (palace-successor-pins.v1.json, palaceSuccessors.js): id AND digest.
     const family3=raw&&!family?(familyR2??quanLocFamily(raw.unitId)):null, family4=raw&&!family?taiBachFamily(raw.unitId):null, family5=raw&&!family&&!family3&&!family4?(palaceSuccessorFamily(raw.unitId,rawDigest)??palaceFamily(raw.unitId)):null;
     const supportingFamily=raw&&!family&&!family3&&!family4&&!family5?(supportingSuccessorFamily(raw.unitId,rawDigest)??supportingContextFamily(raw.unitId)):null;
-    const majorCompFamily=raw&&!family&&!family3&&!family4&&!family5&&!supportingFamily?majorCompletionFamily(raw.unitId):null;
+    const majorCompFamily=raw&&!family&&!family3&&!family4&&!family5&&!supportingFamily?majorCompletionFamily(raw.unitId,rawDigest):null;
     const registration=family??family3??family4??family5??supportingFamily??majorCompFamily??{...pins,packetRef};
     const expectedUnitDigest=c.isolatedThatSat19===true&&raw?.unitId==='M3:menh:that_sat:09a'?ISOLATED_THAT_SAT_09A_UNIT_DIGEST:registration.units[raw?.unitId];
     if (!raw || rawDigest !== expectedUnitDigest || cachedFrozenReviewedDigest(source) !== registration.source

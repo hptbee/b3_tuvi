@@ -49,6 +49,7 @@ import {
     decisionLanes,
     inspectAuthority,
 } from '../../src/knowledge/semantics/domainContracts/authority.js';
+import { getCachedPublishedDomainAuthority } from '../../src/knowledge/semantics/domainContracts/publishedAuthority.js';
 
 // ---- Wave-4 Private Structural Engines & Hub imports ----
 import {
@@ -670,11 +671,12 @@ function refusedBridgeReport(code, reasonCodes = [code], extra = {}) {
 }
 
 // ---- Synchronous bridge delegation to canonical releasedSynthesis.js ----
-function executeReleasedSynthesisSync(birthInput, { v3Runtime, supportingRuntime, formationEvaluator }) {
+function executeReleasedSynthesisSync(birthInput, { v3Runtime, supportingRuntime, formationEvaluator, authority }) {
     return buildReleasedChartSynthesis(birthInput, {
         v3Runtime: v3Runtime ?? defaultV3Release,
         supportingRuntime,
         formationEvaluator: formationEvaluator ?? getSyncFormationEvaluator(),
+        ...(authority !== undefined ? { authority } : {}),
     });
 }
 
@@ -2885,6 +2887,7 @@ export function buildM6EvidenceBridgeSync(birthInput, options = {}) {
                 ? (extracted.supportingRuntime ?? null)
                 : (extracted.supportingRuntime !== undefined ? extracted.supportingRuntime : defaultSupportingStarRelease),
             formationEvaluator: extracted.formationEvaluator ?? getSyncFormationEvaluator(),
+            authority: !extracted.v3Runtime ? getCachedPublishedDomainAuthority() : null,
         });
 
     return assembleBridgeFromResolvedComponents(birthInput, extracted, releasedSynthesis, {
