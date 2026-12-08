@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [
+        {
+          "locator": "publicContent.sourceExplanationVi",
+          "severity": "LOW",
+          "text": "Minor word-order slip in parenthetical \"(vị trí Lộc cách 3 cung so với Kình Dương sau Lộc 1 cung, khoảng cách 2 hoặc 4 cung)\" (intended \"vị trí cách Lộc 3 cung...\"); meaning remains clear from the stated 2/4-palace distance and conditionVi."
+        }
+      ],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session 4ccc6362-196c-4fb3-a17e-647460d8c77d; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6a2luaF9kdW9uZzp0dV90dWM6NA.json; reviewedDigest 31a00b4eec9da1912cd89826f8158358bb23cc3eb3b2e89b24fe945554bc4f00; cross-checked docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:600-632,601,604,628, backend/src/knowledge/v3Release/sectionScopeNotices.js, backend/src/knowledge/semantics/domainContracts/supSet.js, backend/src/knowledge/semantics/domainContracts/supCtx.js, backend/src/knowledge/semantics/domainContracts/d3TuHoa.js, and backend/src/engine/tuviRules.mjs.",
+  "reviewedAt": "2026-12-07T17:45:00Z",
+  "reviewedDigest": "31a00b4eec9da1912cd89826f8158358bb23cc3eb3b2e89b24fe945554bc4f00",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6a2luaF9kdW9uZzp0dV90dWM6NA",
+  "summary": "Approved P2:kinh_duong:tu_tuc:4 after independent verification against derived-juan2.txt:628. Severe unfavourable classical wording (tuyet tu / khong co con noi doi) is preserved without euphemism under OD-INTERP-02 while explicitly framed as traditional symbolism rather than medical or fertility certainty under Rule G. The 3-branch disjunctive condition (Bac Si Dai/Tieu Hao with alternative school disclosure and verified 2/4-palace separation geometry, self-excluded Tu Sat with opposite/trine and 4-extended-sha UNRESOLVED bounds, and strict host-palace Hoa Ky under L-10) matches conditionVi and exclusionVi accurately. Verbatim J2:601 and J2:604 section notices are included in relationNoticeVi, no raw internal IDs appear in publicContent, and sourceAuthentication/rights remain UNRESOLVED. One non-blocking LOW phrasing slip in sourceExplanationVi is noted.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

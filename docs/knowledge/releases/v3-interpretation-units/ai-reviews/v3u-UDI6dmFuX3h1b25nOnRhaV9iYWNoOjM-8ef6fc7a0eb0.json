@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent Antigravity review session 0e735134-5ac7-473b-8c0a-552e6eab3712, profile carbon-high-editorial, model gemini-4-carbon-high, bundle v3u-UDI6dmFuX3h1b25nOnRhaV9iYWNoOjM.json, reviewedDigest 8ef6fc7a0eb02d17a110adc53aa68801b9eea399bf1f4216caaf01409bef5644; cross-checked against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:633-662 (lines 646-647, 653), docs/planning/adoption/contracts-2026-12-06/SUPPORTING_DECISION_CONTRACT_COSTAR.md, docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md, and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.",
+  "reviewedAt": "2026-12-07T17:17:00Z",
+  "reviewedDigest": "8ef6fc7a0eb02d17a110adc53aa68801b9eea399bf1f4216caaf01409bef5644",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dmFuX3h1b25nOnRhaV9iYWNoOjM",
+  "summary": "Approved P2:van_xuong:tai_bach:3 across all 7 rubric dimensions: faithful to derived-juan2.txt:653 (巨門同富), exact strict same_palace co-occupancy with Cự Môn and conservative Lục Sát SUP-ZONE/SUP-EX1 exclusion, clear disclosure of unencoded final limb and separated sibling limb, clean idiomatic Vietnamese, Rule G non-certainty, and UNRESOLVED source authentication and rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [
+        {
+          "locator": "publicContent.conditionVi",
+          "severity": "LOW",
+          "text": "The generic zone-rule disclosure sentence mentions \"chu gia hoac kien\" whereas the cited J2:485 clause uses \"ngo\" (遇吉), mapped to the host-presence rule (verb: \"gia\") under MDC-COSTAR/1#OD-SUP-VERB-HAO-01; sourceExplanationVi explicitly notes \"ngo cat\" and the runtime evaluation behavior matches the AST accurately."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session 385076b2-1f42-40f9-af35-dac121d01e42, profile carbon-high-editorial, model gemini-4-carbon-high, bundle v3u-UDI6bGluaF90aW5oOm1lbmg6Mw.json, reviewedDigest 10c0fc3483edaf987db3758d80f8a71f3c31da848e7646be385b3b3b1b370b21. Cross-checked against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:L484-488 (clause L485), backend/src/knowledge/semantics/domainContracts/supSet.js, docs/planning/adoption/pending/MDC-SUPSET/SUPPORTING_DECISION_CONTRACT_SUPSET.md, docs/planning/adoption/contracts-2026-12-06/SUPPORTING_DECISION_CONTRACT_COSTAR.md, and docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_SUPCTX_S4.md.",
+  "reviewedAt": "2026-12-07T17:17:00Z",
+  "reviewedDigest": "10c0fc3483edaf987db3758d80f8a71f3c31da848e7646be385b3b3b1b370b21",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6bGluaF90aW5oOm1lbmg6Mw",
+  "summary": "Approved P2:linh_tinh:menh:3 (with one LOW wording note). Faithfully encodes the full female Linh Tinh at Menh with auspicious co-stars clause from derived-juan2.txt L485 as MIXED without netting adverse character/kin/marriage polarity against material sufficiency, aligns AST supset_ji condition with prose disclosures, upholds Rule E/Rule G, and preserves UNRESOLVED sourceAuthentication and rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

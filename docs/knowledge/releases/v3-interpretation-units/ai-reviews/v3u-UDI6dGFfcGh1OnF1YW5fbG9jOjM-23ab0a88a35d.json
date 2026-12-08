@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session Conversation ID 52c3094d-1073-490a-8ac2-57ddd22101ad, profile carbon-high-editorial, model gemini-4-carbon-high, bundle v3u-UDI6dGFfcGh1OnF1YW5fbG9jOjM.json, reviewedDigest 23ab0a88a35dcfa905f2cd4d1f9ce8f9bcbbd5d0bee5450416a8dd52977d925a. Verified against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L737-L764 (clause L757), docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, docs/tuvi/RELEASE_GOVERNANCE_V2.md, docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md, and backend/src/knowledge/semantics/domainContracts/supCtx.js.",
+  "reviewedAt": "2026-12-07T17:17:00Z",
+  "reviewedDigest": "23ab0a88a35dcfa905f2cd4d1f9ce8f9bcbbd5d0bee5450416a8dd52977d925a",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGFfcGh1OnF1YW5fbG9jOjM",
+  "summary": "Approved P2:ta_phu:quan_loc:3 (J2:757): faithful encoding and Vietnamese rendering of the Luc Sat fluctuating-reputation clause with MIXED polarity preserved accurately, exact AST-to-prose alignment under SUP-ZONE (verb kien, adverse_only), clean disclosure of unencoded nhap mieu and separated hui-ji limbs, zero raw internal IDs, Rule G compliant, and UNRESOLVED authentication/rights preserved.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

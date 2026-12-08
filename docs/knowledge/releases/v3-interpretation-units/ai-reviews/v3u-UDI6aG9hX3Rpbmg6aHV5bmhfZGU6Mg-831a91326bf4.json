@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent AI editorial review session a4c2c943-7fd4-46f2-9d00-02890805bcb3 under profile carbon-high-editorial and model gemini-4-carbon-high (rubric b3-ai-editorial-rubric/1) reviewing bundle v3u-UDI6aG9hX3Rpbmg6aHV5bmhfZGU6Mg.json (unit P2:hoa_tinh:huynh_de:2, reviewedDigest 831a91326bf43b84a4f28004fd71a64cf3447a6012431749822cc08f817b19c8). Independently cross-checked against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:553-575 (exact clause at line 573), docs/knowledge/research/v3-p2-supporting-toan-thu-explicit-exp23/explicit-exp23-units.json, docs/planning/adoption/v2/SUP-COSTAR.ai-delegated.v2.json, docs/planning/adoption/v2/SUPCTX.adoption.v2.json, docs/planning/adoption/contracts-2026-12-06/SUPPORTING_DECISION_CONTRACT_COSTAR.md, docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md, docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, docs/tuvi/RELEASE_GOVERNANCE_V2.md, backend/src/knowledge/semantics/domainContracts/supCtx.js, backend/src/knowledge/semantics/domainContracts/supBr.js, and backend/src/knowledge/semantics/interpretationV3/domainContractBatch.js.",
+  "reviewedAt": "2026-12-07T17:55:00Z",
+  "reviewedDigest": "831a91326bf43b84a4f28004fd71a64cf3447a6012431749822cc08f817b19c8",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6aG9hX3Rpbmg6aHV5bmhfZGU6Mg",
+  "summary": "Approved P2:hoa_tinh:huynh_de:2 (digest 831a91326bf43b84a4f28004fd71a64cf3447a6012431749822cc08f817b19c8) across all seven b3-ai-editorial-rubric/1 dimensions. The Vietnamese prose faithfully renders the adverse limb of derived-juan2.txt:573 (加廉殺破鈴孤克 under 兄弟宮 火星) without softening its unfavourable polarity or introducing deterministic predictions, accurately aligns with the encoded supctx_zone_tail AST (verb gia, mode adverse_only, host-palace activation, opposite-palace Nô Bộc UNRESOLVED, trine-only Tật Ách/Điền Trạch non-triggering with open tam phương tứ chính school disclosure), accurately states the Sát Phá Tham trine and Liêm-Sát (Sửu/Mùi) / Liêm-Phá (Mão/Dậu) placement invariants, discloses the unencoded opening brightness-and-auspicious limb as UNRESOLVED because Hỏa Tinh has no applied brightness table, contains zero raw internal identifiers, and preserves canonical attribution and UNRESOLVED sourceAuthentication and rights statuses.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

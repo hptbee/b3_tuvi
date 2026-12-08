@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session 385076b2-1f42-40f9-af35-dac121d01e42, profile carbon-high-editorial, model gemini-4-carbon-high, bundle v3u-UDI6aG9hX3Rpbmg6bWVuaDoz.json, reviewedDigest 33e91b27812f31b88455b824fee5aafb3457b20b619039a1023f571b766b969d. Cross-checked against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:L478-483 (clause L479) and L492-494 (joint female verse boundary), and docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_SUPCTX_S4.md.",
+  "reviewedAt": "2026-12-07T17:17:00Z",
+  "reviewedDigest": "33e91b27812f31b88455b824fee5aafb3457b20b619039a1023f571b766b969d",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6aG9hX3Rpbmg6bWVuaDoz",
+  "summary": "Approved P2:hoa_tinh:menh:3. Preserves the severe female-chart Hoa Tinh at Menh clause from derived-juan2.txt L479 without dilution (OD-INTERP-02), matches AST condition (star_present + native_sex female), transparently discloses birth-region, birth-branch, and separate Hoa-Linh-Tham-Lang verse boundaries as unresolved, includes Rule G caution, and preserves UNRESOLVED sourceAuthentication and rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

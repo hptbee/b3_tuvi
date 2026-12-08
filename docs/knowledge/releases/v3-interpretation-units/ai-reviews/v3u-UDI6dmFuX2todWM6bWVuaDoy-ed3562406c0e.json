@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session 8ca97335-de7f-4008-b8e7-5386359b0ae4 (profile carbon-high-editorial, model gemini-4-carbon-high) of bundle v3u-UDI6dmFuX2todWM6bWVuaDoy.json, reviewedDigest ed3562406c0e5e6cb48e31d17de30d433931692c6b83bafca9e3cbc63cafc5a5, cross-checked against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:402-415 (lines 409-410), docs/planning/adoption/v2/SUPCTX-S4.ai-delegated.v2.json, docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_SUPCTX_S4.md, docs/planning/adoption/v2/SUPCTX.adoption.v2.json, docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json, backend/src/knowledge/semantics/domainContracts/supCtx.js, and backend/src/knowledge/semantics/interpretationV3/domainContractBatch.js.",
+  "reviewedAt": "2026-12-07T17:45:00Z",
+  "reviewedDigest": "ed3562406c0e5e6cb48e31d17de30d433931692c6b83bafca9e3cbc63cafc5a5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dmFuX2todWM6bWVuaDoy",
+  "summary": "Approved P2:van_khuc:menh:2 across all 7 rubric dimensions. The Vietnamese prose accurately translates the male natal Menh verse at derived-juan2.txt:409, properly scopes the pre-J2:553 essay binding to natal Menh only (non-conflated with Than or temporal periods), precisely matches the exclusion AST (Luc Sat via hoi zone semantics plus host-only Hoa Ky under Tu Hoa agreement), honestly discloses the open classical ac sat category beyond Luc Sat and the paired adverse verse at line 410, avoids raw internal IDs and deterministic claims, and preserves UNRESOLVED sourceAuthentication and rights statuses.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

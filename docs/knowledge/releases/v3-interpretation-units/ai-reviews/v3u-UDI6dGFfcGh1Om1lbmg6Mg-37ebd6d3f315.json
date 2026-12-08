@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [
+        {
+          "locator": "v3u-UDI6dGFfcGh1Om1lbmg6Mg.json#publicContent.paragraphs[1]",
+          "severity": "INFO",
+          "text": "Clearly separates the compound second half of J2:419 (紫府祿權貪武會) and the adverse verse J2:420 (羊陀火鈴三方照, 廉貞破巨更來沖), while keeping scope bounded to the male verse (J2:418-420) distinct from the general prose overview at J2:417."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Conversation ID fdf4c580-d3b5-4924-b41a-0ef5ee70aeaa; profile carbon-high-editorial; model gemini-4-carbon-high; rubric b3-ai-editorial-rubric/1; bundle v3u-UDI6dGFfcGh1Om1lbmg6Mg.json; reviewedDigest 37ebd6d3f3154dc3a05959a90f0c7440bc603a94c5516a194757f078005060ed; checked docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:416-426 (clause J2:419, adjacent verse J2:420), docs/planning/adoption/v2/SUPCTX.adoption.v2.json, docs/planning/adoption/v2/SUPCTX-S4.ai-delegated.v2.json, docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_SUPCTX_S4.md, backend/src/knowledge/semantics/domainContracts/supCtx.js, docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, docs/tuvi/RELEASE_GOVERNANCE_V2.md.",
+  "reviewedAt": "2026-12-07T17:17:00Z",
+  "reviewedDigest": "37ebd6d3f3154dc3a05959a90f0c7440bc603a94c5516a194757f078005060ed",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGFfcGh1Om1lbmg6Mg",
+  "summary": "Approved P2:ta_phu:menh:2 (J2:419 opening limb, male verse): exact match to derived-juan2.txt:419-420, faithful Vietnamese rendering of the favourable polarity, exact alignment between supctx_zone_tail(verb: hoi) on all seven J2:420 adverse stars and exclusionVi/relationNoticeVi, transparent separation of the compound second half and adverse verse without euphemism, zero leaked internal IDs or rights wording, and proper Rule G and unresolved provenance disclosures.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

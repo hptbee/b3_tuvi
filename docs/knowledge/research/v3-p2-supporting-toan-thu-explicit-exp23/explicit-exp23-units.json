@@ -1,0 +1,5830 @@
+{
+  "schema": "b3.supporting-p2-source-units/1",
+  "scope": "PROPOSED_NOT_REGISTERED_WITHHELD",
+  "method": "NONE",
+  "releaseAuthority": "NONE",
+  "source": {
+    "sourceId": "ziwei-quanshu-iztro-transcription",
+    "editionId": "iztro-juan2-2f00e2ab0c80",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+    "witnessFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION",
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "independentOfJ2": null
+  },
+  "units": [
+    {
+      "unitId": "P2:hoa_tinh:no_boc:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "hoa_tinh",
+      "palace": "no_boc",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 734,
+        "endLine": 734,
+        "lfSpanSha256": "bd8d4d5c1726a2f2193866a0e8571eb082e52fd1579263df528b5e138a4be9e2"
+      },
+      "clause": "火星獨守怨主不得力，加吉星入廟可招一二。",
+      "baseSegments": [
+        "火星獨守怨主不得力"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Nô Bộc), khi Hỏa Tinh độc thủ tại cung Nô Bộc thì sách cổ luận bộ hạ, người dưới quyền dễ oán trách chủ và không đắc lực.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "SERVANTS"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "no_boc",
+            "starId": "hoa_tinh"
+          },
+          {
+            "op": "supctx_solo",
+            "target": "no_boc",
+            "hostStarId": "hoa_tinh"
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "supctx_solo",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-hoa_tinh) anchored to J2:734 under MDC-SUPCTX/1#SUP-SOLO. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-SUPCTX/1#SUP-SOLO"
+      ]
+    },
+    {
+      "unitId": "P2:hoa_tinh:tai_bach:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "hoa_tinh",
+      "palace": "tai_bach",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 659,
+        "endLine": 659,
+        "lfSpanSha256": "7a853495728b48f0efed4a2a7e4d50f37ff34c05037ef3f8750b9b9e4be4cd6f"
+      },
+      "clause": "火星獨守橫發橫破，陷宮辛勤，加吉星財多遂誌。",
+      "baseSegments": [
+        "火星獨守橫發橫破"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tài Bạch), khi Hỏa Tinh độc thủ tại cung Tài Bạch thì sách cổ luận tiền tài có tính bạo phát đột ngột nhưng cũng dễ hao tán nhanh chóng.",
+      "valence": "MIXED",
+      "domains": [
+        "WEALTH"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "hoa_tinh"
+          },
+          {
+            "op": "supctx_solo",
+            "target": "tai_bach",
+            "hostStarId": "hoa_tinh"
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "supctx_solo",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-hoa_tinh) anchored to J2:659 under MDC-SUPCTX/1#SUP-SOLO. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-SUPCTX/1#SUP-SOLO"
+      ]
+    },
+    {
+      "unitId": "P2:hoa_tinh:tai_bach:3",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "hoa_tinh",
+      "palace": "tai_bach",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 659,
+        "endLine": 659,
+        "lfSpanSha256": "7a853495728b48f0efed4a2a7e4d50f37ff34c05037ef3f8750b9b9e4be4cd6f"
+      },
+      "clause": "火星獨守橫發橫破，陷宮辛勤，加吉星財多遂誌。",
+      "baseSegments": [
+        "加吉星財多遂誌"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tài Bạch), khi Hỏa Tinh tại cung Tài Bạch gia thêm cát tinh thì sách cổ luận tiền tài dồi dào, toại chí.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "WEALTH"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "hoa_tinh"
+          },
+          {
+            "op": "supset_ji",
+            "target": "tai_bach",
+            "hostStarId": "hoa_tinh",
+            "cohostStarIds": [],
+            "verb": "gia",
+            "mode": "condition"
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "supset_ji",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-hoa_tinh) anchored to J2:659 under MDC-SUPCTX/1#SUP-ZONE, MDC-SUPSET/1#SUP-JI. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ]
+    },
+    {
+      "unitId": "P2:hoa_tinh:tu_tuc:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "hoa_tinh",
+      "palace": "tu_tuc",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 629,
+        "endLine": 629,
+        "lfSpanSha256": "94a28ceae6924ef92ec77341594b484e8a913491147c567db64230387a2903bc"
+      },
+      "clause": "火星逢吉同不孤，陷宮加殺刑傷。",
+      "baseSegments": [
+        "火星逢吉同不孤"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tử Tức), khi Hỏa Tinh tại cung Tử Tức gặp cát tinh đồng cung thì sách cổ luận không rơi vào cảnh cô độc con cái.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "CHILDREN",
+        "KIN"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tu_tuc",
+            "starId": "hoa_tinh"
+          },
+          {
+            "op": "supset_ji",
+            "target": "tu_tuc",
+            "hostStarId": "hoa_tinh",
+            "cohostStarIds": [],
+            "verb": "gia",
+            "mode": "condition"
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "supset_ji",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-hoa_tinh) anchored to J2:629 under MDC-COSTAR/1#OD-COSTAR-PAIRING-01, MDC-COSTAR/1#OD-SUP-VERB-HAO-01, MDC-SUPCTX/1#SUP-ZONE, MDC-SUPSET/1#SUP-JI. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-COSTAR/1#OD-COSTAR-PAIRING-01",
+        "MDC-COSTAR/1#OD-SUP-VERB-HAO-01",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ]
+    },
+    {
+      "unitId": "P2:hoa_tinh:huynh_de:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "hoa_tinh",
+      "palace": "huynh_de",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 573,
+        "endLine": 573,
+        "lfSpanSha256": "ab8e3686985e2ca143f7b62129ef4fcfcb224c066ba72b7b20a6b2a3554d0869"
+      },
+      "clause": "火星入廟逢有吉星有一二人，加廉殺破鈴孤克。",
+      "baseSegments": [
+        "加廉殺破鈴孤克"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Huynh Đệ), khi Hỏa Tinh tại cung Huynh Đệ gia thêm Liêm Trinh, Thất Sát, Phá Quân hoặc Linh Tinh thì sách cổ luận anh em cô khắc.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "KIN"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "huynh_de",
+            "starId": "hoa_tinh"
+          },
+          {
+            "op": "supctx_zone_tail",
+            "target": "huynh_de",
+            "hostStarId": "hoa_tinh",
+            "verb": "gia",
+            "mode": "adverse_only",
+            "tailStars": [
+              "liem_trinh",
+              "that_sat",
+              "pha_quan",
+              "linh_tinh"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-hoa_tinh) anchored to J2:573 under MDC-COSTAR/1#OD-COSTAR-PAIRING-01, MDC-COSTAR/1#OD-P3-COSTARS, MDC-SUPCTX/1#SUP-ZONE. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-COSTAR/1#OD-COSTAR-PAIRING-01",
+        "MDC-COSTAR/1#OD-P3-COSTARS",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ]
+    },
+    {
+      "unitId": "P2:hoa_tinh:quan_loc:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "hoa_tinh",
+      "palace": "quan_loc",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 762,
+        "endLine": 762,
+        "lfSpanSha256": "e53a876f2d4cd3bcb93cce9bb5a57c7b85e2364a54254b6c6f9ca61ccc962f57"
+      },
+      "clause": "火星晚年功名遂心，早年成敗，會紫微貪狼吉，陷地不美。",
+      "baseSegments": [
+        "會紫微貪狼吉"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Quan Lộc), khi Hỏa Tinh tại cung Quan Lộc hội cùng Tử Vi và Tham Lang thì sách cổ luận sự nghiệp tốt đẹp.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "OFFICE",
+        "VOCATION",
+        "STATUS"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "quan_loc",
+            "starId": "hoa_tinh"
+          },
+          {
+            "op": "supctx_zone_tail",
+            "target": "quan_loc",
+            "hostStarId": "hoa_tinh",
+            "verb": "hoi",
+            "mode": "adverse_only",
+            "tailStars": [
+              "tu_vi"
+            ]
+          },
+          {
+            "op": "supctx_zone_tail",
+            "target": "quan_loc",
+            "hostStarId": "hoa_tinh",
+            "verb": "hoi",
+            "mode": "adverse_only",
+            "tailStars": [
+              "tham_lang"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-hoa_tinh) anchored to J2:762 under MDC-COSTAR/1#OD-COSTAR-PAIRING-01, MDC-COSTAR/1#OD-P3-COSTARS, MDC-SUPCTX/1#SUP-ZONE. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-COSTAR/1#OD-COSTAR-PAIRING-01",
+        "MDC-COSTAR/1#OD-P3-COSTARS",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ]
+    },
+    {
+      "unitId": "P2:linh_tinh:dien_trach:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "linh_tinh",
+      "palace": "dien_trach",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 787,
+        "endLine": 787,
+        "lfSpanSha256": "d2dac86892e100a4f716cb08546d74e2ba8a69ef4ead0db053c8f72f611e2410"
+      },
+      "clause": "鈴星退祖，入廟加吉星自有置，見空劫全無。",
+      "baseSegments": [
+        "鈴星退祖"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Điền Trạch), khi Linh Tinh tọa thủ tại cung Điền Trạch mà không có cát tinh đồng cung giảm nhẹ thì sách cổ luận dễ hao giảm điền sản tổ nghiệp.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "PROPERTY"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "star_present",
+        "target": "dien_trach",
+        "starId": "linh_tinh"
+      },
+      "exclusion": {
+        "op": "supset_ji",
+        "target": "dien_trach",
+        "hostStarId": "linh_tinh",
+        "cohostStarIds": [],
+        "verb": "gia",
+        "mode": "softening",
+        "clauseMode": "ADVERSE_BASE_SOFTENED_BY_JI"
+      },
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "supset_ji",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-linh_tinh) anchored to J2:787 under MDC-SUPCTX/1#SUP-ZONE, MDC-SUPSET/1#SUP-JI. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ]
+    },
+    {
+      "unitId": "P2:linh_tinh:dien_trach:3",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "linh_tinh",
+      "palace": "dien_trach",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 787,
+        "endLine": 787,
+        "lfSpanSha256": "d2dac86892e100a4f716cb08546d74e2ba8a69ef4ead0db053c8f72f611e2410"
+      },
+      "clause": "鈴星退祖，入廟加吉星自有置，見空劫全無。",
+      "baseSegments": [
+        "見空劫全無"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Điền Trạch), khi Linh Tinh tại cung Điền Trạch gặp Địa Không hoặc Địa Kiếp thì sách cổ luận điền sản tổ nghiệp tiêu tán hết.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "PROPERTY"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "dien_trach",
+            "starId": "linh_tinh"
+          },
+          {
+            "op": "supctx_zone_tail",
+            "target": "dien_trach",
+            "hostStarId": "linh_tinh",
+            "verb": "kien",
+            "mode": "adverse_only",
+            "tailStars": [
+              "dia_khong",
+              "dia_kiep"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-linh_tinh) anchored to J2:787 under MDC-SUPCTX/1#SUP-ZONE. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ]
+    },
+    {
+      "unitId": "P2:linh_tinh:no_boc:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "linh_tinh",
+      "palace": "no_boc",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 735,
+        "endLine": 735,
+        "lfSpanSha256": "a360bc62523dffa9afc4787d60bfd001fb152cf58da58da4ea519e99ddd7f46e"
+      },
+      "clause": "鈴星獨守不得力，恨主，會吉星入廟，助主衛家，加空劫耗忌全欠力。",
+      "baseSegments": [
+        "鈴星獨守不得力，恨主"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Nô Bộc), khi Linh Tinh độc thủ tại cung Nô Bộc thì sách cổ luận người dưới quyền không đắc lực và dễ sinh lòng oán hận chủ.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "SERVANTS"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "no_boc",
+            "starId": "linh_tinh"
+          },
+          {
+            "op": "supctx_solo",
+            "target": "no_boc",
+            "hostStarId": "linh_tinh"
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "supctx_solo",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-linh_tinh) anchored to J2:735 under MDC-SUPCTX/1#SUP-SOLO. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-SUPCTX/1#SUP-SOLO"
+      ]
+    },
+    {
+      "unitId": "P2:linh_tinh:no_boc:3",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "linh_tinh",
+      "palace": "no_boc",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 735,
+        "endLine": 735,
+        "lfSpanSha256": "a360bc62523dffa9afc4787d60bfd001fb152cf58da58da4ea519e99ddd7f46e"
+      },
+      "clause": "鈴星獨守不得力，恨主，會吉星入廟，助主衛家，加空劫耗忌全欠力。",
+      "baseSegments": [
+        "加空劫耗忌全欠力"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Nô Bộc), khi Linh Tinh tại cung Nô Bộc gia thêm Địa Không, Địa Kiếp, Đại Hao, Tiểu Hao hoặc Hóa Kỵ thì sách cổ luận người dưới quyền hoàn toàn thiếu đắc lực.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "SERVANTS"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "no_boc",
+            "starId": "linh_tinh"
+          },
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "supctx_zone_tail",
+                "target": "no_boc",
+                "hostStarId": "linh_tinh",
+                "verb": "gia",
+                "mode": "adverse_only",
+                "tailStars": [
+                  "dia_khong",
+                  "dia_kiep",
+                  "dai_hao",
+                  "tieu_hao"
+                ]
+              },
+              {
+                "op": "star_present",
+                "target": "no_boc",
+                "starId": "hoa_ky"
+              }
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "or",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1].items[0]",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1].items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-linh_tinh) anchored to J2:735 under MDC-COSTAR/1#OD-COSTAR-PAIRING-01, MDC-COSTAR/1#OD-SUP-VERB-HAO-01, MDC-D3/1#L-10, MDC-P2-HAO/1#GATE-P2-HAO-IDENTITY-05, MDC-P2-HAO/1#OD-P2-HAO-01, MDC-P2SETS/1#P2-HAO, MDC-SUPCTX/1#SUP-ZONE. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-COSTAR/1#OD-COSTAR-PAIRING-01",
+        "MDC-COSTAR/1#OD-SUP-VERB-HAO-01",
+        "MDC-D3/1#L-10",
+        "MDC-P2-HAO/1#GATE-P2-HAO-IDENTITY-05",
+        "MDC-P2-HAO/1#OD-P2-HAO-01",
+        "MDC-P2SETS/1#P2-HAO",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ]
+    },
+    {
+      "unitId": "P2:linh_tinh:quan_loc:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "linh_tinh",
+      "palace": "quan_loc",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 763,
+        "endLine": 763,
+        "lfSpanSha256": "13e47ababfbd095c1c719fd8a44937d4694ca3b1eb2028d6c567b01186471af8"
+      },
+      "clause": "鈴星獨守旺宮吉，陷地不美，加諸吉星權貴。",
+      "baseSegments": [
+        "加諸吉星權貴"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Quan Lộc), khi Linh Tinh tại cung Quan Lộc gia thêm cát tinh thì sách cổ luận công danh có quyền quý.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "OFFICE",
+        "STATUS",
+        "VOCATION"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "quan_loc",
+            "starId": "linh_tinh"
+          },
+          {
+            "op": "supset_ji",
+            "target": "quan_loc",
+            "hostStarId": "linh_tinh",
+            "cohostStarIds": [],
+            "verb": "gia",
+            "mode": "condition"
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "supset_ji",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-linh_tinh) anchored to J2:763 under MDC-SUPCTX/1#SUP-ZONE, MDC-SUPSET/1#SUP-JI. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ]
+    },
+    {
+      "unitId": "P2:linh_tinh:tu_tuc:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "linh_tinh",
+      "palace": "tu_tuc",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 630,
+        "endLine": 630,
+        "lfSpanSha256": "0342972269f7a78d761f79cfc59abe3520bc89c15778dfae93246f6112c1bfdf"
+      },
+      "clause": "鈴星獨守孤單，加吉星入廟可許庶出，看對宮吉多二三人。",
+      "baseSegments": [
+        "鈴星獨守孤單"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tử Tức), khi Linh Tinh độc thủ tại cung Tử Tức thì sách cổ luận đường con cái cô đơn.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "CHILDREN",
+        "KIN"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tu_tuc",
+            "starId": "linh_tinh"
+          },
+          {
+            "op": "supctx_solo",
+            "target": "tu_tuc",
+            "hostStarId": "linh_tinh"
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "supctx_solo",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-linh_tinh) anchored to J2:630 under MDC-SUPCTX/1#SUP-SOLO. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-SUPCTX/1#SUP-SOLO"
+      ]
+    },
+    {
+      "unitId": "P2:linh_tinh:huynh_de:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "linh_tinh",
+      "palace": "huynh_de",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 574,
+        "endLine": 574,
+        "lfSpanSha256": "6d6b1f9a233c0e9436caa7d1063e9f53113625d1e7f65e8c21a00f8d5ef886d8"
+      },
+      "clause": "鈴星入廟相生有兄弟，加羊陀火空劫全無。",
+      "baseSegments": [
+        "加羊陀火空劫全無"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Huynh Đệ), khi Linh Tinh tại cung Huynh Đệ gia thêm Kình Dương, Đà La, Hỏa Tinh, Địa Không hoặc Địa Kiếp thì sách cổ luận không có anh em hoặc hoàn toàn thiếu trợ lực anh em.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "KIN"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "huynh_de",
+            "starId": "linh_tinh"
+          },
+          {
+            "op": "supctx_zone_tail",
+            "target": "huynh_de",
+            "hostStarId": "linh_tinh",
+            "verb": "gia",
+            "mode": "adverse_only",
+            "tailStars": [
+              "kinh_duong",
+              "da_la",
+              "hoa_tinh",
+              "dia_khong",
+              "dia_kiep"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-linh_tinh) anchored to J2:574 under MDC-SUPCTX/1#SUP-ZONE. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ]
+    },
+    {
+      "unitId": "P2:ta_phu:no_boc:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "ta_phu",
+      "palace": "no_boc",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 729,
+        "endLine": 729,
+        "lfSpanSha256": "af43c364ee2709702478f918ae9da375d53d94b13acce8c08d81d9acc3dfe307"
+      },
+      "clause": "左輔獨守旺相一呼百諾，加羊陀火鈴空劫耗忌背主難招。",
+      "baseSegments": [
+        "加羊陀火鈴空劫耗忌背主難招"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Nô Bộc), khi Tả Phù tại cung Nô Bộc gia thêm Lục Sát, Đại Hao, Tiểu Hao hoặc Hóa Kỵ thì sách cổ luận người giúp việc, thuộc cấp dễ phản chủ và khó chiêu mộ.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "SERVANTS"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "no_boc",
+            "starId": "ta_phu"
+          },
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "supctx_zone_tail",
+                "target": "no_boc",
+                "hostStarId": "ta_phu",
+                "verb": "gia",
+                "mode": "adverse_only",
+                "tailStars": [
+                  "kinh_duong",
+                  "da_la",
+                  "hoa_tinh",
+                  "linh_tinh",
+                  "dia_khong",
+                  "dia_kiep",
+                  "dai_hao",
+                  "tieu_hao"
+                ]
+              },
+              {
+                "op": "star_present",
+                "target": "no_boc",
+                "starId": "hoa_ky"
+              }
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "or",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1].items[0]",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1].items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-ta_phu) anchored to J2:729 under MDC-COSTAR/1#OD-COSTAR-PAIRING-01, MDC-COSTAR/1#OD-SUP-VERB-HAO-01, MDC-D3/1#L-10, MDC-P2-HAO/1#GATE-P2-HAO-IDENTITY-05, MDC-P2-HAO/1#OD-P2-HAO-01, MDC-P2SETS/1#P2-HAO, MDC-SUPCTX/1#SUP-ZONE. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-COSTAR/1#OD-COSTAR-PAIRING-01",
+        "MDC-COSTAR/1#OD-SUP-VERB-HAO-01",
+        "MDC-D3/1#L-10",
+        "MDC-P2-HAO/1#GATE-P2-HAO-IDENTITY-05",
+        "MDC-P2-HAO/1#OD-P2-HAO-01",
+        "MDC-P2SETS/1#P2-HAO",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ]
+    },
+    {
+      "unitId": "P2:ta_phu:quan_loc:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "ta_phu",
+      "palace": "quan_loc",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 757,
+        "endLine": 757,
+        "lfSpanSha256": "d1b2d3d5d6be432345b94bf16ed445a13a2682541ab118157420ecfb827eee5d"
+      },
+      "clause": "左輔入廟文武之材，武職最旺，不利文人，會吉星身中清，文武皆良，見羊陀火鈴空劫進退聲名。",
+      "baseSegments": [
+        "會吉星身中清，文武皆良"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Quan Lộc), khi Tả Phù tại cung Quan Lộc hội cát tinh và không gặp Lục Sát phá cách thì sách cổ luận thanh liêm ngay thẳng, văn võ đều tốt.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "OFFICE",
+        "VOCATION",
+        "CHARACTER"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "quan_loc",
+            "starId": "ta_phu"
+          },
+          {
+            "op": "supset_ji",
+            "target": "quan_loc",
+            "hostStarId": "ta_phu",
+            "cohostStarIds": [],
+            "verb": "hoi",
+            "mode": "condition"
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "supctx_zone_tail",
+        "target": "quan_loc",
+        "hostStarId": "ta_phu",
+        "verb": "kien",
+        "tailStars": [
+          "kinh_duong",
+          "da_la",
+          "hoa_tinh",
+          "linh_tinh",
+          "dia_khong",
+          "dia_kiep"
+        ]
+      },
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "supset_ji",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-ta_phu) anchored to J2:757 under MDC-SUPCTX/1#SUP-EX1, MDC-SUPCTX/1#SUP-ZONE, MDC-SUPSET/1#SUP-JI. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ]
+    },
+    {
+      "unitId": "P2:ta_phu:quan_loc:3",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "ta_phu",
+      "palace": "quan_loc",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 757,
+        "endLine": 757,
+        "lfSpanSha256": "d1b2d3d5d6be432345b94bf16ed445a13a2682541ab118157420ecfb827eee5d"
+      },
+      "clause": "左輔入廟文武之材，武職最旺，不利文人，會吉星身中清，文武皆良，見羊陀火鈴空劫進退聲名。",
+      "baseSegments": [
+        "見羊陀火鈴空劫進退聲名"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Quan Lộc), khi Tả Phù tại cung Quan Lộc gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì sách cổ luận danh tiếng công danh lên xuống bất định.",
+      "valence": "MIXED",
+      "domains": [
+        "OFFICE",
+        "STATUS"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "quan_loc",
+            "starId": "ta_phu"
+          },
+          {
+            "op": "supctx_zone_tail",
+            "target": "quan_loc",
+            "hostStarId": "ta_phu",
+            "verb": "kien",
+            "mode": "adverse_only",
+            "tailStars": [
+              "kinh_duong",
+              "da_la",
+              "hoa_tinh",
+              "linh_tinh",
+              "dia_khong",
+              "dia_kiep"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-ta_phu) anchored to J2:757 under MDC-SUPCTX/1#SUP-ZONE. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ]
+    },
+    {
+      "unitId": "P2:ta_phu:phuc_duc:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "ta_phu",
+      "palace": "phuc_duc",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 807,
+        "endLine": 807,
+        "lfSpanSha256": "89a5e37c54e26002da67427c5f4bfca510e8a1c127e81488cd29a1dbc1365246"
+      },
+      "clause": "左輔加吉星享福獨守，晚年安寧，加羊陀火鈴空劫辛勤。",
+      "baseSegments": [
+        "加羊陀火鈴空劫辛勤"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phúc Đức), khi Tả Phù tại cung Phúc Đức gia thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì sách cổ luận đời sống tinh thần và phúc phận phải vất vả cần lao.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "FORTUNE",
+        "WELLBEING"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "phuc_duc",
+            "starId": "ta_phu"
+          },
+          {
+            "op": "supctx_zone_tail",
+            "target": "phuc_duc",
+            "hostStarId": "ta_phu",
+            "verb": "gia",
+            "mode": "adverse_only",
+            "tailStars": [
+              "kinh_duong",
+              "da_la",
+              "hoa_tinh",
+              "linh_tinh",
+              "dia_khong",
+              "dia_kiep"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-ta_phu) anchored to J2:807 under MDC-SUPCTX/1#SUP-ZONE. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ]
+    },
+    {
+      "unitId": "P2:ta_phu:tu_tuc:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "ta_phu",
+      "palace": "tu_tuc",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 623,
+        "endLine": 623,
+        "lfSpanSha256": "031ea0c2e41bc701ceba1b57cf2076fd7070a4652c658347306a977549a92176"
+      },
+      "clause": "左輔單居男三女一，見紫微天府諸吉星主貴子，見破殺羊陀火鈴空劫止二人，有也不成器。",
+      "baseSegments": [
+        "左輔單居男三女一"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tử Tức), khi Tả Phù đơn cư tại cung Tử Tức thì sách cổ luận con cái đông đủ, theo lệ cổ ghi ba trai một gái.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "CHILDREN",
+        "KIN"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tu_tuc",
+            "starId": "ta_phu"
+          },
+          {
+            "op": "supctx_solo",
+            "target": "tu_tuc",
+            "hostStarId": "ta_phu"
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "supctx_solo",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-ta_phu) anchored to J2:623 under MDC-SUPCTX/1#SUP-SOLO. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-SUPCTX/1#SUP-SOLO"
+      ]
+    },
+    {
+      "unitId": "P2:ta_phu:tu_tuc:3",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "ta_phu",
+      "palace": "tu_tuc",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 623,
+        "endLine": 623,
+        "lfSpanSha256": "031ea0c2e41bc701ceba1b57cf2076fd7070a4652c658347306a977549a92176"
+      },
+      "clause": "左輔單居男三女一，見紫微天府諸吉星主貴子，見破殺羊陀火鈴空劫止二人，有也不成器。",
+      "baseSegments": [
+        "見紫微天府諸吉星主貴子"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tử Tức), khi Tả Phù tại cung Tử Tức gặp Tử Vi, Thiên Phủ cùng cát tinh đồng cung và không gặp Lục Sát thì sách cổ luận chủ sinh quý tử.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "CHILDREN",
+        "KIN",
+        "STATUS"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tu_tuc",
+            "starId": "ta_phu"
+          },
+          {
+            "op": "same_palace",
+            "target": "tu_tuc",
+            "starIds": [
+              "ta_phu",
+              "tu_vi",
+              "thien_phu"
+            ]
+          },
+          {
+            "op": "supset_ji",
+            "target": "tu_tuc",
+            "hostStarId": "ta_phu",
+            "cohostStarIds": [
+              "tu_vi",
+              "thien_phu"
+            ],
+            "verb": "kien",
+            "mode": "condition"
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "supctx_zone_tail",
+        "target": "tu_tuc",
+        "hostStarId": "ta_phu",
+        "verb": "kien",
+        "tailStars": [
+          "kinh_duong",
+          "da_la",
+          "hoa_tinh",
+          "linh_tinh",
+          "dia_khong",
+          "dia_kiep"
+        ]
+      },
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "same_palace",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "supset_ji",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-ta_phu) anchored to J2:623 under MDC-COSTAR/1#OD-COSTAR-PAIRING-01, MDC-COSTAR/1#OD-P3-COSTARS, MDC-SUPCTX/1#SUP-EX1, MDC-SUPCTX/1#SUP-ZONE, MDC-SUPSET/1#SUP-JI. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-COSTAR/1#OD-COSTAR-PAIRING-01",
+        "MDC-COSTAR/1#OD-P3-COSTARS",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ]
+    },
+    {
+      "unitId": "P2:van_xuong:no_boc:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "van_xuong",
+      "palace": "no_boc",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 727,
+        "endLine": 727,
+        "lfSpanSha256": "99b21f879e3563a11e19e13f50ebcbcb9e05acd84688ab2a244ce7fd5f0fec57"
+      },
+      "clause": "文昌入廟獨守得力助主，加羊陀火鈴空劫雖有背主。",
+      "baseSegments": [
+        "加羊陀火鈴空劫雖有背主"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Nô Bộc), khi Văn Xương tại cung Nô Bộc gia thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì sách cổ luận tuy có người dưới quyền nhưng dễ phản chủ.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "SERVANTS"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "no_boc",
+            "starId": "van_xuong"
+          },
+          {
+            "op": "supctx_zone_tail",
+            "target": "no_boc",
+            "hostStarId": "van_xuong",
+            "verb": "gia",
+            "mode": "adverse_only",
+            "tailStars": [
+              "kinh_duong",
+              "da_la",
+              "hoa_tinh",
+              "linh_tinh",
+              "dia_khong",
+              "dia_kiep"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-van_xuong) anchored to J2:727 under MDC-SUPCTX/1#SUP-ZONE. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ]
+    },
+    {
+      "unitId": "P2:van_xuong:phu_mau:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "van_xuong",
+      "palace": "phu_mau",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 836,
+        "endLine": 836,
+        "lfSpanSha256": "c4e8eaf73ad4f45da3e97713ddb258426e64e2f49ccea998352049a58cafb753"
+      },
+      "clause": "文昌加吉星入廟無刑，加羊陀火鈴有刑，或退祖二姓延生。",
+      "baseSegments": [
+        "加羊陀火鈴有刑，或退祖二姓延生"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phụ Mẫu), khi Văn Xương tại cung Phụ Mẫu gia thêm Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh thì sách cổ luận có hình khắc với song thân, hoặc thoái tổ, làm con nuôi đổi họ mới yên.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "KIN",
+        "PROPERTY"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "phu_mau",
+            "starId": "van_xuong"
+          },
+          {
+            "op": "supctx_zone_tail",
+            "target": "phu_mau",
+            "hostStarId": "van_xuong",
+            "verb": "gia",
+            "mode": "adverse_only",
+            "tailStars": [
+              "kinh_duong",
+              "da_la",
+              "hoa_tinh",
+              "linh_tinh"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-van_xuong) anchored to J2:836 under MDC-SUPCTX/1#SUP-ZONE. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ]
+    },
+    {
+      "unitId": "P2:van_xuong:phu_the:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "van_xuong",
+      "palace": "phu_the",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 592,
+        "endLine": 592,
+        "lfSpanSha256": "8632653ec823f460cee8ff2b25284a8ec4a9d66b4cf05187ee0a566623e86faa"
+      },
+      "clause": "文昌妻少內助聰明，天機太陰同主美容，不宜陷地，加羊陀火鈴空劫深忌。",
+      "baseSegments": [
+        "天機太陰同主美容"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phu Thê), khi Văn Xương tại cung Phu Thê đồng cung cùng Thiên Cơ và Thái Âm, không gặp Lục Sát, thì sách cổ luận người phối ngẫu có dung mạo đẹp.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "MARRIAGE",
+        "KIN"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "phu_the",
+            "starId": "van_xuong"
+          },
+          {
+            "op": "same_palace",
+            "target": "phu_the",
+            "starIds": [
+              "van_xuong",
+              "thien_co",
+              "thai_am"
+            ]
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "supctx_zone_tail",
+        "target": "phu_the",
+        "hostStarId": "van_xuong",
+        "verb": "gia",
+        "tailStars": [
+          "kinh_duong",
+          "da_la",
+          "hoa_tinh",
+          "linh_tinh",
+          "dia_khong",
+          "dia_kiep"
+        ]
+      },
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "same_palace",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-van_xuong) anchored to J2:592 under MDC-COSTAR/1#OD-COSTAR-PAIRING-01, MDC-COSTAR/1#OD-P3-COSTARS, MDC-COSTAR/1#OD-SUP-VERB-HAO-01, MDC-SUPCTX/1#SUP-EX1, MDC-SUPCTX/1#SUP-ZONE. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-COSTAR/1#OD-COSTAR-PAIRING-01",
+        "MDC-COSTAR/1#OD-P3-COSTARS",
+        "MDC-COSTAR/1#OD-SUP-VERB-HAO-01",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ]
+    },
+    {
+      "unitId": "P2:van_xuong:phu_the:3",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "van_xuong",
+      "palace": "phu_the",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 592,
+        "endLine": 592,
+        "lfSpanSha256": "8632653ec823f460cee8ff2b25284a8ec4a9d66b4cf05187ee0a566623e86faa"
+      },
+      "clause": "文昌妻少內助聰明，天機太陰同主美容，不宜陷地，加羊陀火鈴空劫深忌。",
+      "baseSegments": [
+        "加羊陀火鈴空劫深忌"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phu Thê), khi Văn Xương tại cung Phu Thê gia thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì sách cổ luận là điều rất kỵ cho hôn nhân.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "MARRIAGE",
+        "KIN"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "phu_the",
+            "starId": "van_xuong"
+          },
+          {
+            "op": "supctx_zone_tail",
+            "target": "phu_the",
+            "hostStarId": "van_xuong",
+            "verb": "gia",
+            "mode": "adverse_only",
+            "tailStars": [
+              "kinh_duong",
+              "da_la",
+              "hoa_tinh",
+              "linh_tinh",
+              "dia_khong",
+              "dia_kiep"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-van_xuong) anchored to J2:592 under MDC-SUPCTX/1#SUP-ZONE. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ]
+    },
+    {
+      "unitId": "P2:van_xuong:quan_loc:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "van_xuong",
+      "palace": "quan_loc",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 755,
+        "endLine": 755,
+        "lfSpanSha256": "57bbff57a97ac8f0cd898dad3dc11bbc4edb599c8562e24905bfce7cd99d4569"
+      },
+      "clause": "文昌入廟太陽同加吉科權祿，文武之材，同天府文曲富貴雙全。",
+      "baseSegments": [
+        "同天府文曲富貴雙全"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Quan Lộc), khi Văn Xương đồng cung cùng Thiên Phủ và Văn Khúc tại cung Quan Lộc thì sách cổ luận phú quý song toàn.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "OFFICE",
+        "STATUS",
+        "WEALTH"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "quan_loc",
+            "starId": "van_xuong"
+          },
+          {
+            "op": "same_palace",
+            "target": "quan_loc",
+            "starIds": [
+              "van_xuong",
+              "thien_phu",
+              "van_khuc"
+            ]
+          },
+          {
+            "op": "supgrp_cohost",
+            "target": "quan_loc",
+            "stars": [
+              "van_xuong",
+              "van_khuc"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "same_palace",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "supgrp_cohost",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-van_xuong) anchored to J2:755 under MDC-COSTAR/1#OD-COSTAR-PAIRING-01, MDC-COSTAR/1#OD-P3-COSTARS, MDC-COSTAR/1#OD-SUP-VERB-HAO-01, MDC-SUPGRP/1#SUP-GRP. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-COSTAR/1#OD-COSTAR-PAIRING-01",
+        "MDC-COSTAR/1#OD-P3-COSTARS",
+        "MDC-COSTAR/1#OD-SUP-VERB-HAO-01",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ]
+    },
+    {
+      "unitId": "P2:van_xuong:tai_bach:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "van_xuong",
+      "palace": "tai_bach",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 653,
+        "endLine": 653,
+        "lfSpanSha256": "b88d299410387bf3a7e6720b7e90a006056da328b7f6c33bede4067d8583bfd2"
+      },
+      "clause": "文昌富足倉箱，加吉星財氣旺，巨門同富，陷地將同陀火鈴空敗寒儒輩。",
+      "baseSegments": [
+        "加吉星財氣旺"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tài Bạch), khi Văn Xương tại cung Tài Bạch gia thêm cát tinh và không gặp sát tinh phá cách thì sách cổ luận tài khí hưng vượng.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "WEALTH"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "van_xuong"
+          },
+          {
+            "op": "supset_ji",
+            "target": "tai_bach",
+            "hostStarId": "van_xuong",
+            "cohostStarIds": [],
+            "verb": "gia",
+            "mode": "condition"
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "supctx_zone_tail",
+        "target": "tai_bach",
+        "hostStarId": "van_xuong",
+        "verb": "gia",
+        "tailStars": [
+          "kinh_duong",
+          "da_la",
+          "hoa_tinh",
+          "linh_tinh",
+          "dia_khong",
+          "dia_kiep"
+        ]
+      },
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "supset_ji",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-van_xuong) anchored to J2:653 under MDC-SUPCTX/1#SUP-EX1, MDC-SUPCTX/1#SUP-ZONE, MDC-SUPSET/1#SUP-JI. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ]
+    },
+    {
+      "unitId": "P2:van_xuong:tai_bach:3",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "van_xuong",
+      "palace": "tai_bach",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 653,
+        "endLine": 653,
+        "lfSpanSha256": "b88d299410387bf3a7e6720b7e90a006056da328b7f6c33bede4067d8583bfd2"
+      },
+      "clause": "文昌富足倉箱，加吉星財氣旺，巨門同富，陷地將同陀火鈴空敗寒儒輩。",
+      "baseSegments": [
+        "巨門同富"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tài Bạch), khi Văn Xương đồng cung với Cự Môn tại cung Tài Bạch và không gặp sát tinh phá cách thì sách cổ luận chủ về giàu có.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "WEALTH"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "van_xuong"
+          },
+          {
+            "op": "same_palace",
+            "target": "tai_bach",
+            "starIds": [
+              "van_xuong",
+              "cu_mon"
+            ]
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "supctx_zone_tail",
+        "target": "tai_bach",
+        "hostStarId": "van_xuong",
+        "verb": "gia",
+        "tailStars": [
+          "kinh_duong",
+          "da_la",
+          "hoa_tinh",
+          "linh_tinh",
+          "dia_khong",
+          "dia_kiep"
+        ]
+      },
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "same_palace",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-van_xuong) anchored to J2:653 under MDC-COSTAR/1#OD-COSTAR-PAIRING-01, MDC-COSTAR/1#OD-P3-COSTARS, MDC-COSTAR/1#OD-SUP-VERB-HAO-01, MDC-SUPCTX/1#SUP-EX1, MDC-SUPCTX/1#SUP-ZONE. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-COSTAR/1#OD-COSTAR-PAIRING-01",
+        "MDC-COSTAR/1#OD-P3-COSTARS",
+        "MDC-COSTAR/1#OD-SUP-VERB-HAO-01",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ]
+    },
+    {
+      "unitId": "P2:van_xuong:tu_tuc:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "van_xuong",
+      "palace": "tu_tuc",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 625,
+        "endLine": 625,
+        "lfSpanSha256": "0fe9099e5a67cf2afe061c308880a5ca6100794d5f173ee3b8038480dd9f31d4"
+      },
+      "clause": "文昌三人，加吉星更多，有擎陀火鈴空劫只可一子之分。",
+      "baseSegments": [
+        "文昌三人"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tử Tức), khi Văn Xương tọa thủ tại cung Tử Tức mà không có Lục Sát đồng cung thì sách cổ nêu mức gốc ước lệ ba người con.",
+      "valence": "NEUTRAL",
+      "domains": [
+        "CHILDREN",
+        "KIN"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "star_present",
+        "target": "tu_tuc",
+        "starId": "van_xuong"
+      },
+      "exclusion": {
+        "op": "supctx_zone_tail",
+        "target": "tu_tuc",
+        "hostStarId": "van_xuong",
+        "verb": "gia",
+        "tailStars": [
+          "kinh_duong",
+          "da_la",
+          "hoa_tinh",
+          "linh_tinh",
+          "dia_khong",
+          "dia_kiep"
+        ]
+      },
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-van_xuong) anchored to J2:625 under MDC-COSTAR/1#OD-COSTAR-PAIRING-01, MDC-COSTAR/1#OD-SUP-VERB-HAO-01, MDC-SUPCTX/1#SUP-EX1, MDC-SUPCTX/1#SUP-ZONE. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-COSTAR/1#OD-COSTAR-PAIRING-01",
+        "MDC-COSTAR/1#OD-SUP-VERB-HAO-01",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ]
+    },
+    {
+      "unitId": "P2:van_xuong:tu_tuc:3",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "van_xuong",
+      "palace": "tu_tuc",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 625,
+        "endLine": 625,
+        "lfSpanSha256": "0fe9099e5a67cf2afe061c308880a5ca6100794d5f173ee3b8038480dd9f31d4"
+      },
+      "clause": "文昌三人，加吉星更多，有擎陀火鈴空劫只可一子之分。",
+      "baseSegments": [
+        "有擎陀火鈴空劫只可一子之分"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tử Tức), khi Văn Xương tại cung Tử Tức có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp đồng cung thì sách cổ luận chỉ có phần một người con.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "CHILDREN",
+        "KIN"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tu_tuc",
+            "starId": "van_xuong"
+          },
+          {
+            "op": "supctx_zone_tail",
+            "target": "tu_tuc",
+            "hostStarId": "van_xuong",
+            "verb": "gia",
+            "mode": "adverse_only",
+            "tailStars": [
+              "kinh_duong",
+              "da_la",
+              "hoa_tinh",
+              "linh_tinh",
+              "dia_khong",
+              "dia_kiep"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-van_xuong) anchored to J2:625 under MDC-COSTAR/1#OD-COSTAR-PAIRING-01, MDC-COSTAR/1#OD-SUP-VERB-HAO-01, MDC-SUPCTX/1#SUP-ZONE. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-COSTAR/1#OD-COSTAR-PAIRING-01",
+        "MDC-COSTAR/1#OD-SUP-VERB-HAO-01",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ]
+    },
+    {
+      "unitId": "P2:van_khuc:tu_tuc:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "van_khuc",
+      "palace": "tu_tuc",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 626,
+        "endLine": 626,
+        "lfSpanSha256": "89705bd2f7e380262109baf10693906386305ca54b23af0440596393752b8e76"
+      },
+      "clause": "文曲廟旺有四人，陷地有二三人，加擎羊羅陀火鈴子少。",
+      "baseSegments": [
+        "文曲廟旺有四人"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tử Tức), khi Văn Khúc ở thế miếu vượng tại cung Tử Tức và không có Tứ Sát đồng cung thì sách cổ nêu mức ước lệ có bốn người con.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "CHILDREN",
+        "KIN",
+        "SEAT_GRADE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tu_tuc",
+            "starId": "van_khuc"
+          },
+          {
+            "op": "brightness",
+            "target": "tu_tuc",
+            "star": "van_khuc",
+            "grades": [
+              "入廟",
+              "旺地"
+            ]
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "supctx_zone_tail",
+        "target": "tu_tuc",
+        "hostStarId": "van_khuc",
+        "verb": "gia",
+        "tailStars": [
+          "kinh_duong",
+          "da_la",
+          "hoa_tinh",
+          "linh_tinh"
+        ]
+      },
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "brightness",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-van_khuc) anchored to J2:626 under MDC-SUPBR/1#SUP-BR, MDC-SUPCTX/1#SUP-EX1, MDC-SUPCTX/1#SUP-ZONE. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ]
+    },
+    {
+      "unitId": "P2:van_khuc:tu_tuc:3",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "van_khuc",
+      "palace": "tu_tuc",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 626,
+        "endLine": 626,
+        "lfSpanSha256": "89705bd2f7e380262109baf10693906386305ca54b23af0440596393752b8e76"
+      },
+      "clause": "文曲廟旺有四人，陷地有二三人，加擎羊羅陀火鈴子少。",
+      "baseSegments": [
+        "陷地有二三人"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tử Tức), khi Văn Khúc ở thế hãm địa tại cung Tử Tức và không có Tứ Sát đồng cung thì sách cổ nêu mức ước lệ hai hoặc ba người con.",
+      "valence": "NEUTRAL",
+      "domains": [
+        "CHILDREN",
+        "KIN",
+        "SEAT_GRADE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tu_tuc",
+            "starId": "van_khuc"
+          },
+          {
+            "op": "brightness",
+            "target": "tu_tuc",
+            "star": "van_khuc",
+            "grades": [
+              "陷地"
+            ]
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "supctx_zone_tail",
+        "target": "tu_tuc",
+        "hostStarId": "van_khuc",
+        "verb": "gia",
+        "tailStars": [
+          "kinh_duong",
+          "da_la",
+          "hoa_tinh",
+          "linh_tinh"
+        ]
+      },
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "brightness",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-van_khuc) anchored to J2:626 under MDC-SUPBR/1#SUP-BR, MDC-SUPCTX/1#SUP-EX1, MDC-SUPCTX/1#SUP-ZONE. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ]
+    },
+    {
+      "unitId": "P2:van_khuc:phu_the:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "van_khuc",
+      "palace": "phu_the",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 593,
+        "endLine": 593,
+        "lfSpanSha256": "e9971ba18c10863256d413a1e1e0ba966f8a77a8386dba7e66bcebcbf7182100"
+      },
+      "clause": "文曲相生會太陰諸吉星諧老，同昌曲妻妾多，加羊陀火鈴空劫忌星有克。",
+      "baseSegments": [
+        "同昌曲妻妾多"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phu Thê), khi Văn Khúc đồng cung cùng Văn Xương tại cung Phu Thê và không gặp Lục Sát hay Hóa Kỵ thì sách cổ luận nhiều duyên vợ thiếp.",
+      "valence": "MIXED",
+      "domains": [
+        "MARRIAGE",
+        "KIN"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "phu_the",
+            "starId": "van_khuc"
+          },
+          {
+            "op": "supgrp_cohost",
+            "target": "phu_the",
+            "stars": [
+              "van_xuong",
+              "van_khuc"
+            ]
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "or",
+        "items": [
+          {
+            "op": "supctx_zone_tail",
+            "target": "phu_the",
+            "hostStarId": "van_khuc",
+            "verb": "gia",
+            "tailStars": [
+              "kinh_duong",
+              "da_la",
+              "hoa_tinh",
+              "linh_tinh",
+              "dia_khong",
+              "dia_kiep"
+            ]
+          },
+          {
+            "op": "star_present",
+            "target": "phu_the",
+            "starId": "hoa_ky"
+          }
+        ]
+      },
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "supgrp_cohost",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "or",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0]",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-van_khuc) anchored to J2:593 under MDC-COSTAR/1#OD-COSTAR-PAIRING-01, MDC-COSTAR/1#OD-SUP-VERB-HAO-01, MDC-D3/1#L-10, MDC-SUPCTX/1#SUP-EX1, MDC-SUPCTX/1#SUP-ZONE, MDC-SUPGRP/1#SUP-GRP. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-COSTAR/1#OD-COSTAR-PAIRING-01",
+        "MDC-COSTAR/1#OD-SUP-VERB-HAO-01",
+        "MDC-D3/1#L-10",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ]
+    },
+    {
+      "unitId": "P2:van_khuc:phu_the:3",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "van_khuc",
+      "palace": "phu_the",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 593,
+        "endLine": 593,
+        "lfSpanSha256": "e9971ba18c10863256d413a1e1e0ba966f8a77a8386dba7e66bcebcbf7182100"
+      },
+      "clause": "文曲相生會太陰諸吉星諧老，同昌曲妻妾多，加羊陀火鈴空劫忌星有克。",
+      "baseSegments": [
+        "加羊陀火鈴空劫忌星有克"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phu Thê), khi Văn Khúc tại cung Phu Thê gia thêm Lục Sát hoặc Hóa Kỵ thì sách cổ luận đời sống vợ chồng có hình khắc.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "MARRIAGE",
+        "KIN"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "phu_the",
+            "starId": "van_khuc"
+          },
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "supctx_zone_tail",
+                "target": "phu_the",
+                "hostStarId": "van_khuc",
+                "verb": "gia",
+                "mode": "adverse_only",
+                "tailStars": [
+                  "kinh_duong",
+                  "da_la",
+                  "hoa_tinh",
+                  "linh_tinh",
+                  "dia_khong",
+                  "dia_kiep"
+                ]
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "hoa_ky"
+              }
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "or",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1].items[0]",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1].items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-van_khuc) anchored to J2:593 under MDC-D3/1#L-10, MDC-SUPCTX/1#SUP-ZONE. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-D3/1#L-10",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ]
+    },
+    {
+      "unitId": "P2:loc_ton:huynh_de:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "loc_ton",
+      "palace": "huynh_de",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 571,
+        "endLine": 571,
+        "lfSpanSha256": "97f5e553accf35972c74ba1e90e13fd27426e909e87305218ac09009b622cc5e"
+      },
+      "clause": "祿存相生有兄弟見殺克害招怨。",
+      "baseSegments": [
+        "見殺克害招怨"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Huynh Đệ), khi Lộc Tồn tại cung Huynh Đệ gặp sát tinh đồng cung thì sách cổ luận anh em có khắc hại và dễ chuốc oán trách.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "KIN"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "huynh_de",
+            "starId": "loc_ton"
+          },
+          {
+            "op": "supset_sha",
+            "target": "huynh_de",
+            "hostStarId": "loc_ton",
+            "cohostStarIds": [],
+            "verb": "kien",
+            "mode": "condition"
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "supset_sha",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-loc_kinh_da) anchored to J2:571 under MDC-SUPCTX/1#SUP-ZONE, MDC-SUPSET/1#SUP-SHA, MDC-SUPSET/1#SUP-SISHA. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-SHA",
+        "MDC-SUPSET/1#SUP-SISHA"
+      ]
+    },
+    {
+      "unitId": "P2:kinh_duong:tu_tuc:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "kinh_duong",
+      "palace": "tu_tuc",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 628,
+        "endLine": 628,
+        "lfSpanSha256": "595f7e562941c3184220a27f19029981c275791dd2a7e6c48bddcdfb78762bd4"
+      },
+      "clause": "羊陀陷宮孤單，加吉星廟旺有一人，如對宮有吉星多無殺沖，亦有三四人，見耗殺忌，在本宮絕嗣。",
+      "baseSegments": [
+        "羊陀陷宮孤單"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tử Tức), khi Kình Dương tọa thủ tại cung Tử Tức ở vị trí hãm địa thì sách cổ luận đường con cái cô đơn.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "CHILDREN",
+        "KIN",
+        "SEAT_GRADE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tu_tuc",
+            "starId": "kinh_duong"
+          },
+          {
+            "op": "brightness",
+            "target": "tu_tuc",
+            "star": "kinh_duong",
+            "grades": [
+              "陷地"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "brightness",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-loc_kinh_da) anchored to J2:628 under MDC-SUPBR/1#SUP-BR. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-SUPBR/1#SUP-BR"
+      ]
+    },
+    {
+      "unitId": "P2:kinh_duong:tu_tuc:3",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "kinh_duong",
+      "palace": "tu_tuc",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 628,
+        "endLine": 628,
+        "lfSpanSha256": "595f7e562941c3184220a27f19029981c275791dd2a7e6c48bddcdfb78762bd4"
+      },
+      "clause": "羊陀陷宮孤單，加吉星廟旺有一人，如對宮有吉星多無殺沖，亦有三四人，見耗殺忌，在本宮絕嗣。",
+      "baseSegments": [
+        "加吉星廟旺有一人"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tử Tức), khi Kình Dương ở thế miếu vượng tại cung Tử Tức, có cát tinh đồng cung và không gặp Hao, sát tinh khác hay Hóa Kỵ thì sách cổ luận có thể có một người con.",
+      "valence": "NEUTRAL",
+      "domains": [
+        "CHILDREN",
+        "KIN",
+        "SEAT_GRADE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tu_tuc",
+            "starId": "kinh_duong"
+          },
+          {
+            "op": "brightness",
+            "target": "tu_tuc",
+            "star": "kinh_duong",
+            "grades": [
+              "入廟",
+              "旺地"
+            ]
+          },
+          {
+            "op": "supset_ji",
+            "target": "tu_tuc",
+            "hostStarId": "kinh_duong",
+            "cohostStarIds": [],
+            "verb": "gia",
+            "mode": "condition"
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "or",
+        "items": [
+          {
+            "op": "supctx_zone_tail",
+            "target": "tu_tuc",
+            "hostStarId": "kinh_duong",
+            "verb": "kien",
+            "tailStars": [
+              "dai_hao",
+              "tieu_hao"
+            ]
+          },
+          {
+            "op": "supset_sha",
+            "target": "tu_tuc",
+            "hostStarId": "kinh_duong",
+            "cohostStarIds": [],
+            "verb": "kien",
+            "mode": "exclusion"
+          },
+          {
+            "op": "star_present",
+            "target": "tu_tuc",
+            "starId": "hoa_ky"
+          }
+        ]
+      },
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "brightness",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "supset_ji",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "or",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0]",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1]",
+          "op": "supset_sha",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-loc_kinh_da) anchored to J2:628 under MDC-COSTAR/1#OD-COSTAR-PAIRING-01, MDC-COSTAR/1#OD-SUP-VERB-HAO-01, MDC-D3/1#L-10, MDC-P2-HAO/1#GATE-P2-HAO-IDENTITY-05, MDC-P2-HAO/1#OD-P2-HAO-01, MDC-P2SETS/1#P2-HAO, MDC-SUPBR/1#SUP-BR, MDC-SUPCTX/1#SUP-EX1, MDC-SUPCTX/1#SUP-ZONE, MDC-SUPSET/1#SUP-JI, MDC-SUPSET/1#SUP-SHA, MDC-SUPSET/1#SUP-SISHA. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-COSTAR/1#OD-COSTAR-PAIRING-01",
+        "MDC-COSTAR/1#OD-SUP-VERB-HAO-01",
+        "MDC-D3/1#L-10",
+        "MDC-P2-HAO/1#GATE-P2-HAO-IDENTITY-05",
+        "MDC-P2-HAO/1#OD-P2-HAO-01",
+        "MDC-P2SETS/1#P2-HAO",
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI",
+        "MDC-SUPSET/1#SUP-SHA",
+        "MDC-SUPSET/1#SUP-SISHA"
+      ]
+    },
+    {
+      "unitId": "P2:kinh_duong:tu_tuc:4",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "kinh_duong",
+      "palace": "tu_tuc",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 628,
+        "endLine": 628,
+        "lfSpanSha256": "595f7e562941c3184220a27f19029981c275791dd2a7e6c48bddcdfb78762bd4"
+      },
+      "clause": "羊陀陷宮孤單，加吉星廟旺有一人，如對宮有吉星多無殺沖，亦有三四人，見耗殺忌，在本宮絕嗣。",
+      "baseSegments": [
+        "見耗殺忌，在本宮絕嗣"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tử Tức), khi Kình Dương tại cung Tử Tức gặp thêm Đại Hao, Tiểu Hao, sát tinh khác thuộc Tứ Sát hoặc Hóa Kỵ ngay tại bản cung thì sách cổ dùng lời luận rất nặng là tuyệt tự.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "CHILDREN",
+        "KIN"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tu_tuc",
+            "starId": "kinh_duong"
+          },
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "supctx_zone_tail",
+                "target": "tu_tuc",
+                "hostStarId": "kinh_duong",
+                "verb": "kien",
+                "mode": "adverse_only",
+                "tailStars": [
+                  "dai_hao",
+                  "tieu_hao"
+                ]
+              },
+              {
+                "op": "supset_sha",
+                "target": "tu_tuc",
+                "hostStarId": "kinh_duong",
+                "cohostStarIds": [],
+                "verb": "kien",
+                "mode": "condition"
+              },
+              {
+                "op": "star_present",
+                "target": "tu_tuc",
+                "starId": "hoa_ky"
+              }
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "or",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1].items[0]",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1].items[1]",
+          "op": "supset_sha",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1].items[2]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-loc_kinh_da) anchored to J2:628 under MDC-COSTAR/1#OD-COSTAR-PAIRING-01, MDC-COSTAR/1#OD-SUP-VERB-HAO-01, MDC-D3/1#L-10, MDC-P2-HAO/1#GATE-P2-HAO-IDENTITY-05, MDC-P2-HAO/1#OD-P2-HAO-01, MDC-P2SETS/1#P2-HAO, MDC-SUPCTX/1#SUP-ZONE, MDC-SUPSET/1#SUP-SHA, MDC-SUPSET/1#SUP-SISHA. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-COSTAR/1#OD-COSTAR-PAIRING-01",
+        "MDC-COSTAR/1#OD-SUP-VERB-HAO-01",
+        "MDC-D3/1#L-10",
+        "MDC-P2-HAO/1#GATE-P2-HAO-IDENTITY-05",
+        "MDC-P2-HAO/1#OD-P2-HAO-01",
+        "MDC-P2SETS/1#P2-HAO",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-SHA",
+        "MDC-SUPSET/1#SUP-SISHA"
+      ]
+    },
+    {
+      "unitId": "P2:da_la:tu_tuc:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "da_la",
+      "palace": "tu_tuc",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 628,
+        "endLine": 628,
+        "lfSpanSha256": "595f7e562941c3184220a27f19029981c275791dd2a7e6c48bddcdfb78762bd4"
+      },
+      "clause": "羊陀陷宮孤單，加吉星廟旺有一人，如對宮有吉星多無殺沖，亦有三四人，見耗殺忌，在本宮絕嗣。",
+      "baseSegments": [
+        "羊陀陷宮孤單"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tử Tức), khi Đà La tọa thủ tại cung Tử Tức ở vị trí hãm địa thì sách cổ luận đường con cái cô đơn.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "CHILDREN",
+        "KIN",
+        "SEAT_GRADE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tu_tuc",
+            "starId": "da_la"
+          },
+          {
+            "op": "brightness",
+            "target": "tu_tuc",
+            "star": "da_la",
+            "grades": [
+              "陷地"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "brightness",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-loc_kinh_da) anchored to J2:628 under MDC-SUPBR/1#SUP-BR. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-SUPBR/1#SUP-BR"
+      ]
+    },
+    {
+      "unitId": "P2:da_la:tu_tuc:3",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "da_la",
+      "palace": "tu_tuc",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 628,
+        "endLine": 628,
+        "lfSpanSha256": "595f7e562941c3184220a27f19029981c275791dd2a7e6c48bddcdfb78762bd4"
+      },
+      "clause": "羊陀陷宮孤單，加吉星廟旺有一人，如對宮有吉星多無殺沖，亦有三四人，見耗殺忌，在本宮絕嗣。",
+      "baseSegments": [
+        "加吉星廟旺有一人"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tử Tức), khi Đà La ở thế miếu vượng tại cung Tử Tức, có cát tinh đồng cung và không gặp Hao, sát tinh khác hay Hóa Kỵ thì sách cổ luận có thể có một người con.",
+      "valence": "NEUTRAL",
+      "domains": [
+        "CHILDREN",
+        "KIN",
+        "SEAT_GRADE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tu_tuc",
+            "starId": "da_la"
+          },
+          {
+            "op": "brightness",
+            "target": "tu_tuc",
+            "star": "da_la",
+            "grades": [
+              "入廟",
+              "旺地"
+            ]
+          },
+          {
+            "op": "supset_ji",
+            "target": "tu_tuc",
+            "hostStarId": "da_la",
+            "cohostStarIds": [],
+            "verb": "gia",
+            "mode": "condition"
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "or",
+        "items": [
+          {
+            "op": "supctx_zone_tail",
+            "target": "tu_tuc",
+            "hostStarId": "da_la",
+            "verb": "kien",
+            "tailStars": [
+              "dai_hao",
+              "tieu_hao"
+            ]
+          },
+          {
+            "op": "supset_sha",
+            "target": "tu_tuc",
+            "hostStarId": "da_la",
+            "cohostStarIds": [],
+            "verb": "kien",
+            "mode": "exclusion"
+          },
+          {
+            "op": "star_present",
+            "target": "tu_tuc",
+            "starId": "hoa_ky"
+          }
+        ]
+      },
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "brightness",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "supset_ji",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "or",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0]",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1]",
+          "op": "supset_sha",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-loc_kinh_da) anchored to J2:628 under MDC-COSTAR/1#OD-COSTAR-PAIRING-01, MDC-COSTAR/1#OD-SUP-VERB-HAO-01, MDC-D3/1#L-10, MDC-P2-HAO/1#GATE-P2-HAO-IDENTITY-05, MDC-P2-HAO/1#OD-P2-HAO-01, MDC-P2SETS/1#P2-HAO, MDC-SUPBR/1#SUP-BR, MDC-SUPCTX/1#SUP-EX1, MDC-SUPCTX/1#SUP-ZONE, MDC-SUPSET/1#SUP-JI, MDC-SUPSET/1#SUP-SHA, MDC-SUPSET/1#SUP-SISHA. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-COSTAR/1#OD-COSTAR-PAIRING-01",
+        "MDC-COSTAR/1#OD-SUP-VERB-HAO-01",
+        "MDC-D3/1#L-10",
+        "MDC-P2-HAO/1#GATE-P2-HAO-IDENTITY-05",
+        "MDC-P2-HAO/1#OD-P2-HAO-01",
+        "MDC-P2SETS/1#P2-HAO",
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI",
+        "MDC-SUPSET/1#SUP-SHA",
+        "MDC-SUPSET/1#SUP-SISHA"
+      ]
+    },
+    {
+      "unitId": "P2:da_la:tu_tuc:4",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "da_la",
+      "palace": "tu_tuc",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 628,
+        "endLine": 628,
+        "lfSpanSha256": "595f7e562941c3184220a27f19029981c275791dd2a7e6c48bddcdfb78762bd4"
+      },
+      "clause": "羊陀陷宮孤單，加吉星廟旺有一人，如對宮有吉星多無殺沖，亦有三四人，見耗殺忌，在本宮絕嗣。",
+      "baseSegments": [
+        "見耗殺忌，在本宮絕嗣"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tử Tức), khi Đà La tại cung Tử Tức gặp thêm Đại Hao, Tiểu Hao, sát tinh khác thuộc Tứ Sát hoặc Hóa Kỵ ngay tại bản cung thì sách cổ dùng lời luận rất nặng là tuyệt tự.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "CHILDREN",
+        "KIN"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tu_tuc",
+            "starId": "da_la"
+          },
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "supctx_zone_tail",
+                "target": "tu_tuc",
+                "hostStarId": "da_la",
+                "verb": "kien",
+                "mode": "adverse_only",
+                "tailStars": [
+                  "dai_hao",
+                  "tieu_hao"
+                ]
+              },
+              {
+                "op": "supset_sha",
+                "target": "tu_tuc",
+                "hostStarId": "da_la",
+                "cohostStarIds": [],
+                "verb": "kien",
+                "mode": "condition"
+              },
+              {
+                "op": "star_present",
+                "target": "tu_tuc",
+                "starId": "hoa_ky"
+              }
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "or",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1].items[0]",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1].items[1]",
+          "op": "supset_sha",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1].items[2]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-loc_kinh_da) anchored to J2:628 under MDC-COSTAR/1#OD-COSTAR-PAIRING-01, MDC-COSTAR/1#OD-SUP-VERB-HAO-01, MDC-D3/1#L-10, MDC-P2-HAO/1#GATE-P2-HAO-IDENTITY-05, MDC-P2-HAO/1#OD-P2-HAO-01, MDC-P2SETS/1#P2-HAO, MDC-SUPCTX/1#SUP-ZONE, MDC-SUPSET/1#SUP-SHA, MDC-SUPSET/1#SUP-SISHA. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-COSTAR/1#OD-COSTAR-PAIRING-01",
+        "MDC-COSTAR/1#OD-SUP-VERB-HAO-01",
+        "MDC-D3/1#L-10",
+        "MDC-P2-HAO/1#GATE-P2-HAO-IDENTITY-05",
+        "MDC-P2-HAO/1#OD-P2-HAO-01",
+        "MDC-P2SETS/1#P2-HAO",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-SHA",
+        "MDC-SUPSET/1#SUP-SISHA"
+      ]
+    },
+    {
+      "unitId": "P2:kinh_duong:phu_mau:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "kinh_duong",
+      "palace": "phu_mau",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 841,
+        "endLine": 841,
+        "lfSpanSha256": "d23875dd2577edcd195c40b50be4f47087a3856b4a146f8fea76f3edde3fb396"
+      },
+      "clause": "擎羊刑克早會日月重重退祖，加吉星眾免刑。",
+      "baseSegments": [
+        "擎羊刑克早會日月重重退祖"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phụ Mẫu), khi Kình Dương tại cung Phụ Mẫu hội cùng Thái Dương và Thái Âm thì sách cổ luận sớm hình khắc và hao giảm tổ nghiệp chồng chất.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "KIN",
+        "PROPERTY"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "phu_mau",
+            "starId": "kinh_duong"
+          },
+          {
+            "op": "supctx_zone_tail",
+            "target": "phu_mau",
+            "hostStarId": "kinh_duong",
+            "verb": "hoi",
+            "mode": "adverse_only",
+            "tailStars": [
+              "thai_duong"
+            ]
+          },
+          {
+            "op": "supctx_zone_tail",
+            "target": "phu_mau",
+            "hostStarId": "kinh_duong",
+            "verb": "hoi",
+            "mode": "adverse_only",
+            "tailStars": [
+              "thai_am"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-loc_kinh_da) anchored to J2:841 under MDC-COSTAR/1#OD-COSTAR-PAIRING-01, MDC-COSTAR/1#OD-P3-COSTARS, MDC-SUPCTX/1#SUP-ZONE. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-COSTAR/1#OD-COSTAR-PAIRING-01",
+        "MDC-COSTAR/1#OD-P3-COSTARS",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ]
+    },
+    {
+      "unitId": "P2:van_khuc:menh:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "van_khuc",
+      "palace": "menh",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 409,
+        "endLine": 409,
+        "lfSpanSha256": "00fe268a549969e2a5ef41de7030b2aa31a8ca07fbd606f511ccbffa93fb7f64"
+      },
+      "clause": "文曲守命最為良，相貌堂堂誌氣昂，士庶逢之應福厚，丈夫得此受金章。",
+      "baseSegments": [
+        "文曲守命最為良，相貌堂堂誌氣昂，士庶逢之應福厚，丈夫得此受金章。"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, ca quyết Văn Khúc nhập nam mệnh), khi Văn Khúc thủ cung Mệnh ở nam mệnh và không bị Lục Sát hay Hóa Kỵ phá cách thì sách cổ luận tướng mạo đường hoàng, chí khí cao rộng, phúc hậu và dễ có danh vị.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "CHARACTER",
+        "STATUS",
+        "FORTUNE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "van_khuc"
+          },
+          {
+            "op": "native_sex",
+            "sex": "male"
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "or",
+        "items": [
+          {
+            "op": "supctx_zone_tail",
+            "target": "menh",
+            "hostStarId": "van_khuc",
+            "verb": "hoi",
+            "tailStars": [
+              "kinh_duong",
+              "da_la",
+              "hoa_tinh",
+              "linh_tinh",
+              "dia_khong",
+              "dia_kiep"
+            ]
+          },
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "hoa_ky"
+          }
+        ]
+      },
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "native_sex",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "or",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0]",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-menh-cat) anchored to J2:409 under MDC-D3/1#L-10, MDC-SUPCTX-S4/1#PRE553-MENH, MDC-SUPCTX/1#SUP-EX1, MDC-SUPCTX/1#SUP-ZONE. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-D3/1#L-10",
+        "MDC-SUPCTX-S4/1#PRE553-MENH",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ]
+    },
+    {
+      "unitId": "P2:van_khuc:menh:3",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "van_khuc",
+      "palace": "menh",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 412,
+        "endLine": 412,
+        "lfSpanSha256": "d60799a3a0520bc86134bb40fed4d8ba576c56874051aff782a94d6cb600557d"
+      },
+      "clause": "女人命裏逢文曲，相貌清奇多有福，聰明伶俐不尋常，有殺偏房也淫欲。",
+      "baseSegments": [
+        "女人命裏逢文曲，相貌清奇多有福，聰明伶俐不尋常"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, ca quyết Văn Khúc nhập nữ mệnh), khi Văn Khúc tọa thủ cung Mệnh ở nữ mệnh và không có sát tinh Tứ Sát đồng cung thì sách cổ luận dung mạo thanh tú, nhiều phúc và thông minh lanh lợi khác thường.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "CHARACTER",
+        "FORTUNE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "van_khuc"
+          },
+          {
+            "op": "native_sex",
+            "sex": "female"
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "supset_sha",
+        "target": "menh",
+        "hostStarId": "van_khuc",
+        "cohostStarIds": [],
+        "verb": "gia",
+        "mode": "exclusion"
+      },
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "native_sex",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "supset_sha",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-menh-cat) anchored to J2:412 under MDC-SUPCTX-S4/1#PRE553-MENH, MDC-SUPCTX/1#SUP-EX1, MDC-SUPCTX/1#SUP-ZONE, MDC-SUPSET/1#SUP-SHA, MDC-SUPSET/1#SUP-SISHA. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-SUPCTX-S4/1#PRE553-MENH",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-SHA",
+        "MDC-SUPSET/1#SUP-SISHA"
+      ]
+    },
+    {
+      "unitId": "P2:van_khuc:menh:4",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "van_khuc",
+      "palace": "menh",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 412,
+        "endLine": 412,
+        "lfSpanSha256": "d60799a3a0520bc86134bb40fed4d8ba576c56874051aff782a94d6cb600557d"
+      },
+      "clause": "女人命裏逢文曲，相貌清奇多有福，聰明伶俐不尋常，有殺偏房也淫欲。",
+      "baseSegments": [
+        "有殺偏房也淫欲"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, ca quyết Văn Khúc nhập nữ mệnh), khi Văn Khúc tọa thủ cung Mệnh ở nữ mệnh mà gặp sát tinh thuộc Tứ Sát đồng cung thì sách cổ luận dễ rơi vào phận thứ thất và nặng sắc thái phóng túng, dâm dục.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "MARRIAGE",
+        "MORALITY"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "van_khuc"
+          },
+          {
+            "op": "native_sex",
+            "sex": "female"
+          },
+          {
+            "op": "supset_sha",
+            "target": "menh",
+            "hostStarId": "van_khuc",
+            "cohostStarIds": [],
+            "verb": "gia",
+            "mode": "condition"
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "native_sex",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "supset_sha",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-menh-cat) anchored to J2:412 under MDC-SUPCTX-S4/1#PRE553-MENH, MDC-SUPCTX/1#SUP-ZONE, MDC-SUPSET/1#SUP-SHA, MDC-SUPSET/1#SUP-SISHA. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-SUPCTX-S4/1#PRE553-MENH",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-SHA",
+        "MDC-SUPSET/1#SUP-SISHA"
+      ]
+    },
+    {
+      "unitId": "P2:ta_phu:menh:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "ta_phu",
+      "palace": "menh",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 419,
+        "endLine": 419,
+        "lfSpanSha256": "aeb4004ba601160007c9146e504dcf09daa2694bd721a7cd636e24e9d596bc84"
+      },
+      "clause": "左輔尊星能降福，風流敦厚通今古，紫府祿權貪武會，文官武職多清貴。",
+      "baseSegments": [
+        "左輔尊星能降福，風流敦厚通今古"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, ca quyết Tả Phù nhập nam mệnh), khi Tả Phù thủ cung Mệnh ở nam mệnh và không bị Tứ Sát hay Liêm Trinh, Phá Quân, Cự Môn xung chiếu thì sách cổ luận là sao tôn quý đem lại phúc khí, phong lưu đôn hậu và am hiểu kim cổ.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "CHARACTER",
+        "FORTUNE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "ta_phu"
+          },
+          {
+            "op": "native_sex",
+            "sex": "male"
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "supctx_zone_tail",
+        "target": "menh",
+        "hostStarId": "ta_phu",
+        "verb": "hoi",
+        "tailStars": [
+          "kinh_duong",
+          "da_la",
+          "hoa_tinh",
+          "linh_tinh",
+          "liem_trinh",
+          "pha_quan",
+          "cu_mon"
+        ]
+      },
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "native_sex",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-menh-cat) anchored to J2:419 under MDC-SUPCTX-S4/1#PRE553-MENH, MDC-SUPCTX/1#SUP-EX1, MDC-SUPCTX/1#SUP-ZONE. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-SUPCTX-S4/1#PRE553-MENH",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ]
+    },
+    {
+      "unitId": "P2:ta_phu:menh:3",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "ta_phu",
+      "palace": "menh",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 422,
+        "endLine": 422,
+        "lfSpanSha256": "2d04a91c59d72029575c33c721595efd025755b744d3444c5503533b11bffe42"
+      },
+      "clause": "女命左輔主賢豪，能幹能為又氣高，更與紫微天府合，金冠封贈過滔滔。",
+      "baseSegments": [
+        "女命左輔主賢豪，能幹能為又氣高"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, ca quyết Tả Phù nhập nữ mệnh), khi Tả Phù thủ cung Mệnh ở nữ mệnh và không gặp Hỏa Tinh, Đà La, Thất Sát hay Phá Quân thì sách cổ luận là người hiền đức hào sảng, đảm đang tháo vát và khí khái cao.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "CHARACTER",
+        "MORALITY"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "ta_phu"
+          },
+          {
+            "op": "native_sex",
+            "sex": "female"
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "supctx_zone_tail",
+        "target": "menh",
+        "hostStarId": "ta_phu",
+        "verb": "hoi",
+        "tailStars": [
+          "hoa_tinh",
+          "da_la",
+          "that_sat",
+          "pha_quan"
+        ]
+      },
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "native_sex",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-menh-cat) anchored to J2:422 under MDC-SUPCTX-S4/1#PRE553-MENH, MDC-SUPCTX/1#SUP-EX1, MDC-SUPCTX/1#SUP-ZONE. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-SUPCTX-S4/1#PRE553-MENH",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ]
+    },
+    {
+      "unitId": "P2:ta_phu:menh:4",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "ta_phu",
+      "palace": "menh",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 422,
+        "endLine": 422,
+        "lfSpanSha256": "2d04a91c59d72029575c33c721595efd025755b744d3444c5503533b11bffe42"
+      },
+      "clause": "女命左輔主賢豪，能幹能為又氣高，更與紫微天府合，金冠封贈過滔滔。",
+      "baseSegments": [
+        "更與紫微天府合，金冠封贈過滔滔。"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, ca quyết Tả Phù nhập nữ mệnh), khi Tả Phù đồng cung cùng Tử Vi và Thiên Phủ tại cung Mệnh ở nữ mệnh mà không gặp Hỏa Tinh hay Đà La thì sách cổ luận phúc quý phong tặng rạng rỡ.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "STATUS",
+        "FORTUNE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "ta_phu"
+          },
+          {
+            "op": "native_sex",
+            "sex": "female"
+          },
+          {
+            "op": "same_palace",
+            "target": "menh",
+            "starIds": [
+              "ta_phu",
+              "tu_vi",
+              "thien_phu"
+            ]
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "supctx_zone_tail",
+        "target": "menh",
+        "hostStarId": "ta_phu",
+        "verb": "hoi",
+        "tailStars": [
+          "hoa_tinh",
+          "da_la"
+        ]
+      },
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "native_sex",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "same_palace",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-menh-cat) anchored to J2:422 under MDC-COSTAR/1#OD-COSTAR-PAIRING-01, MDC-COSTAR/1#OD-P3-COSTARS, MDC-SUPCTX-S4/1#PRE553-MENH, MDC-SUPCTX/1#SUP-EX1, MDC-SUPCTX/1#SUP-ZONE. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-COSTAR/1#OD-COSTAR-PAIRING-01",
+        "MDC-COSTAR/1#OD-P3-COSTARS",
+        "MDC-SUPCTX-S4/1#PRE553-MENH",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ]
+    },
+    {
+      "unitId": "P2:huu_bat:menh:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "huu_bat",
+      "palace": "menh",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 430,
+        "endLine": 430,
+        "lfSpanSha256": "ec8e50bb5ebbe10e308c43e7ad28287107c30bf1b1142543b4be01d702322472"
+      },
+      "clause": "右弼天機上宰星，命逢重厚最聰明，若無火忌羊陀會，加吉財官冠世英。",
+      "baseSegments": [
+        "右弼天機上宰星，命逢重厚最聰明，若無火忌羊陀會，加吉財官冠世英。"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, ca quyết Hữu Bật nhập nam mệnh), khi Hữu Bật thủ cung Mệnh ở nam mệnh, có cát tinh đồng cung và không gặp Hỏa Tinh, Hóa Kỵ, Kình Dương, Đà La hay sát tinh phá cách thì sách cổ luận tính trọng hậu rất thông minh, tài quan xuất chúng.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "CHARACTER",
+        "OFFICE",
+        "WEALTH",
+        "STATUS"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "huu_bat"
+          },
+          {
+            "op": "native_sex",
+            "sex": "male"
+          },
+          {
+            "op": "supset_ji",
+            "target": "menh",
+            "hostStarId": "huu_bat",
+            "cohostStarIds": [],
+            "verb": "gia",
+            "mode": "condition"
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "or",
+        "items": [
+          {
+            "op": "supctx_zone_tail",
+            "target": "menh",
+            "hostStarId": "huu_bat",
+            "verb": "hoi",
+            "tailStars": [
+              "kinh_duong",
+              "da_la",
+              "hoa_tinh",
+              "linh_tinh",
+              "dia_khong",
+              "dia_kiep"
+            ]
+          },
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "hoa_ky"
+          }
+        ]
+      },
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "native_sex",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "supset_ji",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "or",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0]",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-menh-cat) anchored to J2:430 under MDC-D3/1#L-10, MDC-SUPCTX-S4/1#PRE553-MENH, MDC-SUPCTX/1#SUP-EX1, MDC-SUPCTX/1#SUP-ZONE, MDC-SUPSET/1#SUP-JI. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-D3/1#L-10",
+        "MDC-SUPCTX-S4/1#PRE553-MENH",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ]
+    },
+    {
+      "unitId": "P2:huu_bat:menh:3",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "huu_bat",
+      "palace": "menh",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 431,
+        "endLine": 431,
+        "lfSpanSha256": "c42a6bbf6dc88d722f1920cfbd61ee7c2b51d4a49061fcf1c24d74af40f160ef"
+      },
+      "clause": "右弼尊星入命宮，若還殺湊主常庸，羊陀空劫三方湊，須知帶疾免災兇。",
+      "baseSegments": [
+        "右弼尊星入命宮，若還殺湊主常庸"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, ca quyết Hữu Bật nhập nam mệnh), khi Hữu Bật thủ cung Mệnh ở nam mệnh mà bị sát tinh thuộc Tứ Sát tụ vào bản cung thì sách cổ luận giảm mất quý cách, chỉ ở mức tầm thường.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "STATUS",
+        "FATE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "huu_bat"
+          },
+          {
+            "op": "native_sex",
+            "sex": "male"
+          },
+          {
+            "op": "supset_sha",
+            "target": "menh",
+            "hostStarId": "huu_bat",
+            "cohostStarIds": [],
+            "verb": "kien",
+            "mode": "condition"
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "native_sex",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "supset_sha",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-menh-cat) anchored to J2:431 under MDC-SUPCTX-S4/1#PRE553-MENH, MDC-SUPCTX/1#SUP-ZONE, MDC-SUPSET/1#SUP-SHA, MDC-SUPSET/1#SUP-SISHA. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-SUPCTX-S4/1#PRE553-MENH",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-SHA",
+        "MDC-SUPSET/1#SUP-SISHA"
+      ]
+    },
+    {
+      "unitId": "P2:loc_ton:menh:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "loc_ton",
+      "palace": "menh",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 438,
+        "endLine": 438,
+        "lfSpanSha256": "a43e54318449adb4e29f6e834e6d96b73fd589c126780f900030b75e96fabfda"
+      },
+      "clause": "人生若遇祿存星，性格剛強百事成，官員遷兮昌曲會，滔滔衣祿顯門庭。",
+      "baseSegments": [
+        "人生若遇祿存星，性格剛強百事成"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, ca quyết Lộc Tồn nhập nam mệnh), khi Lộc Tồn thủ cung Mệnh ở nam mệnh và không bị Hỏa Tinh, Linh Tinh, Không Kiếp hay Hóa Kỵ phá cách thì sách cổ luận tính cách cương cường, làm việc dễ thành đạt.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "CHARACTER",
+        "FORTUNE",
+        "VOCATION"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "loc_ton"
+          },
+          {
+            "op": "native_sex",
+            "sex": "male"
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "or",
+        "items": [
+          {
+            "op": "supctx_zone_tail",
+            "target": "menh",
+            "hostStarId": "loc_ton",
+            "verb": "hoi",
+            "tailStars": [
+              "hoa_tinh",
+              "linh_tinh",
+              "dia_khong",
+              "dia_kiep"
+            ]
+          },
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "hoa_ky"
+          }
+        ]
+      },
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "native_sex",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "or",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0]",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-menh-cat) anchored to J2:438 under MDC-D3/1#L-10, MDC-SUPCTX-S4/1#PRE553-MENH, MDC-SUPCTX/1#SUP-EX1, MDC-SUPCTX/1#SUP-ZONE. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-D3/1#L-10",
+        "MDC-SUPCTX-S4/1#PRE553-MENH",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ]
+    },
+    {
+      "unitId": "P2:loc_ton:menh:3",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "loc_ton",
+      "palace": "menh",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 441,
+        "endLine": 441,
+        "lfSpanSha256": "edb828a53519838e3d1707c3f6a154e86b027082c3a0356077fa62f01b93104b"
+      },
+      "clause": "女命若遇祿存星，紫府加臨百事寧，更遇同貞相湊合，必然註定是夫人。",
+      "baseSegments": [
+        "女命若遇祿存星，紫府加臨百事寧"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, ca quyết Lộc Tồn nhập nữ mệnh), khi Lộc Tồn đồng cung cùng Tử Vi và Thiên Phủ tại cung Mệnh ở nữ mệnh, không gặp Không Kiếp Hỏa Linh, thì sách cổ luận trăm việc yên lành.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "FORTUNE",
+        "WELLBEING"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "loc_ton"
+          },
+          {
+            "op": "native_sex",
+            "sex": "female"
+          },
+          {
+            "op": "same_palace",
+            "target": "menh",
+            "starIds": [
+              "loc_ton",
+              "tu_vi",
+              "thien_phu"
+            ]
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "supctx_zone_tail",
+        "target": "menh",
+        "hostStarId": "loc_ton",
+        "verb": "gia",
+        "tailStars": [
+          "hoa_tinh",
+          "linh_tinh",
+          "dia_khong",
+          "dia_kiep"
+        ]
+      },
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "native_sex",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "same_palace",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-menh-cat) anchored to J2:441 under MDC-COSTAR/1#OD-COSTAR-PAIRING-01, MDC-COSTAR/1#OD-P3-COSTARS, MDC-SUPCTX-S4/1#PRE553-MENH, MDC-SUPCTX/1#SUP-EX1, MDC-SUPCTX/1#SUP-ZONE. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-COSTAR/1#OD-COSTAR-PAIRING-01",
+        "MDC-COSTAR/1#OD-P3-COSTARS",
+        "MDC-SUPCTX-S4/1#PRE553-MENH",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ]
+    },
+    {
+      "unitId": "P2:kinh_duong:menh:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "kinh_duong",
+      "palace": "menh",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 453,
+        "endLine": 453,
+        "lfSpanSha256": "e383f3939aec663c07402b2abcb2bae9c61248d88f69fad0e3b0e945f3aa6c33"
+      },
+      "clause": "擎羊火金，北鬥浮星，化氣為刑。入廟權貴，身旺形粗破相，剛強果決，好勇鬥狠，機謀狡詐，橫立功名，能奪君子之權， 喜西北生人為福，宜命在四墓宮廟地，亦喜四墓生人，會日月男克妻而女克夫，會昌曲左右有暗痣斑痕， 居卯酉陷宮作禍興殃，傷殘帶疾目眇，六甲六戊寅申生人守命，主其人孤單，不守祖業，二姓延生，巧藝為活， 廉貞火巨忌星陷地同宮，則帶暗疾，或面手足有傷殘，且不善終，一生多招刑禍，否則為僧道。 女命入廟權貴，陷地傷夫克子，孤刑破相淫蕩。",
+      "baseSegments": [
+        "居卯酉陷宮作禍興殃，傷殘帶疾目眇"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, mục Kình Dương), khi Kình Dương tọa thủ tại cung Mệnh ở hai cung Mão hoặc Dậu (thế hãm địa) thì sách cổ luận dễ gây tai họa, thương tật mang bệnh hoặc tật về mắt.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "HEALTH",
+        "FATE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "kinh_duong"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              4,
+              10
+            ]
+          },
+          {
+            "op": "brightness",
+            "target": "menh",
+            "star": "kinh_duong",
+            "grades": [
+              "陷地"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "brightness",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-menh-sat) anchored to J2:453 under MDC-SUPBR/1#SUP-BR, MDC-SUPCTX-S4/1#PRE553-MENH. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX-S4/1#PRE553-MENH"
+      ]
+    },
+    {
+      "unitId": "P2:kinh_duong:menh:3",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "kinh_duong",
+      "palace": "menh",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 453,
+        "endLine": 453,
+        "lfSpanSha256": "e383f3939aec663c07402b2abcb2bae9c61248d88f69fad0e3b0e945f3aa6c33"
+      },
+      "clause": "擎羊火金，北鬥浮星，化氣為刑。入廟權貴，身旺形粗破相，剛強果決，好勇鬥狠，機謀狡詐，橫立功名，能奪君子之權， 喜西北生人為福，宜命在四墓宮廟地，亦喜四墓生人，會日月男克妻而女克夫，會昌曲左右有暗痣斑痕， 居卯酉陷宮作禍興殃，傷殘帶疾目眇，六甲六戊寅申生人守命，主其人孤單，不守祖業，二姓延生，巧藝為活， 廉貞火巨忌星陷地同宮，則帶暗疾，或面手足有傷殘，且不善終，一生多招刑禍，否則為僧道。 女命入廟權貴，陷地傷夫克子，孤刑破相淫蕩。",
+      "baseSegments": [
+        "女命入廟權貴"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, mục Kình Dương), khi Kình Dương ở thế nhập miếu tại cung Mệnh ở nữ mệnh và không gặp Hỏa Cơ Cự Kỵ hay sát tinh hội phá thì sách cổ luận chủ về quyền quý.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "STATUS",
+        "OFFICE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "kinh_duong"
+          },
+          {
+            "op": "native_sex",
+            "sex": "female"
+          },
+          {
+            "op": "brightness",
+            "target": "menh",
+            "star": "kinh_duong",
+            "grades": [
+              "入廟"
+            ]
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "or",
+        "items": [
+          {
+            "op": "supctx_zone_tail",
+            "target": "menh",
+            "hostStarId": "kinh_duong",
+            "verb": "hoi",
+            "tailStars": [
+              "hoa_tinh",
+              "thien_co",
+              "cu_mon",
+              "da_la",
+              "linh_tinh",
+              "dia_khong",
+              "dia_kiep"
+            ]
+          },
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "hoa_ky"
+          }
+        ]
+      },
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "native_sex",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "brightness",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "or",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0]",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-menh-sat) anchored to J2:453 under MDC-D3/1#L-10, MDC-SUPBR/1#SUP-BR, MDC-SUPCTX-S4/1#PRE553-MENH, MDC-SUPCTX/1#SUP-EX1, MDC-SUPCTX/1#SUP-ZONE. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-D3/1#L-10",
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX-S4/1#PRE553-MENH",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ]
+    },
+    {
+      "unitId": "P2:kinh_duong:menh:4",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "kinh_duong",
+      "palace": "menh",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 453,
+        "endLine": 453,
+        "lfSpanSha256": "e383f3939aec663c07402b2abcb2bae9c61248d88f69fad0e3b0e945f3aa6c33"
+      },
+      "clause": "擎羊火金，北鬥浮星，化氣為刑。入廟權貴，身旺形粗破相，剛強果決，好勇鬥狠，機謀狡詐，橫立功名，能奪君子之權， 喜西北生人為福，宜命在四墓宮廟地，亦喜四墓生人，會日月男克妻而女克夫，會昌曲左右有暗痣斑痕， 居卯酉陷宮作禍興殃，傷殘帶疾目眇，六甲六戊寅申生人守命，主其人孤單，不守祖業，二姓延生，巧藝為活， 廉貞火巨忌星陷地同宮，則帶暗疾，或面手足有傷殘，且不善終，一生多招刑禍，否則為僧道。 女命入廟權貴，陷地傷夫克子，孤刑破相淫蕩。",
+      "baseSegments": [
+        "陷地傷夫克子，孤刑破相淫蕩。"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, mục Kình Dương), khi Kình Dương ở thế hãm địa tại cung Mệnh ở nữ mệnh thì sách cổ luận rất khắc nghiệt là thương phu khắc tử, cô hình, phá tướng và phóng đãng.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "MARRIAGE",
+        "CHILDREN",
+        "MORALITY",
+        "HEALTH"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "kinh_duong"
+          },
+          {
+            "op": "native_sex",
+            "sex": "female"
+          },
+          {
+            "op": "brightness",
+            "target": "menh",
+            "star": "kinh_duong",
+            "grades": [
+              "陷地"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "native_sex",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "brightness",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-menh-sat) anchored to J2:453 under MDC-SUPBR/1#SUP-BR, MDC-SUPCTX-S4/1#PRE553-MENH. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX-S4/1#PRE553-MENH"
+      ]
+    },
+    {
+      "unitId": "P2:hoa_tinh:menh:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "hoa_tinh",
+      "palace": "menh",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 479,
+        "endLine": 479,
+        "lfSpanSha256": "98789e9d889775eaf4b4c8fbece11647d9bfbd7a053a5a596fb53f97bc89ccbc"
+      },
+      "clause": "火星，南鬥浮星。性剛強出眾，唇齒四肢有傷，毛發有異，形容各別。諸宮不美，惟貪狼廟旺同度，指日立邊功，為財官格， 利東南生人不利西北生人，及喜寅卯巳午生人為禍較輕，更與擎羊同垣，則繈褓災厄，孤克下局，只宜過房由外家寄養，或重拜父母方可。 女命心毒內狠外虛狡詐，淩夫克子，不守婦道，多是非，淫欲下賤。",
+      "baseSegments": [
+        "更與擎羊同垣，則繈褓災厄，孤克下局，只宜過房由外家寄養，或重拜父母方可。"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, mục Hỏa Tinh), khi Hỏa Tinh đồng cung với Kình Dương tại cung Mệnh thì sách cổ luận thuở nhỏ nhiều tai ách, thuộc cách cô khắc hạ cục, xưa thường khuyên quá phòng gửi nuôi bên ngoại hoặc nhận cha mẹ nuôi.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "KIN",
+        "HEALTH",
+        "FATE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "hoa_tinh"
+          },
+          {
+            "op": "same_palace",
+            "target": "menh",
+            "starIds": [
+              "hoa_tinh",
+              "kinh_duong"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "same_palace",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-menh-sat) anchored to J2:479 under MDC-COSTAR/1#OD-COSTAR-PAIRING-01, MDC-COSTAR/1#OD-P3-COSTARS, MDC-SUPCTX-S4/1#PRE553-MENH. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-COSTAR/1#OD-COSTAR-PAIRING-01",
+        "MDC-COSTAR/1#OD-P3-COSTARS",
+        "MDC-SUPCTX-S4/1#PRE553-MENH"
+      ]
+    },
+    {
+      "unitId": "P2:hoa_tinh:menh:3",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "hoa_tinh",
+      "palace": "menh",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 479,
+        "endLine": 479,
+        "lfSpanSha256": "98789e9d889775eaf4b4c8fbece11647d9bfbd7a053a5a596fb53f97bc89ccbc"
+      },
+      "clause": "火星，南鬥浮星。性剛強出眾，唇齒四肢有傷，毛發有異，形容各別。諸宮不美，惟貪狼廟旺同度，指日立邊功，為財官格， 利東南生人不利西北生人，及喜寅卯巳午生人為禍較輕，更與擎羊同垣，則繈褓災厄，孤克下局，只宜過房由外家寄養，或重拜父母方可。 女命心毒內狠外虛狡詐，淩夫克子，不守婦道，多是非，淫欲下賤。",
+      "baseSegments": [
+        "女命心毒內狠外虛狡詐，淩夫克子，不守婦道，多是非，淫欲下賤。"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, mục Hỏa Tinh), khi Hỏa Tinh thủ cung Mệnh ở nữ mệnh thì sách cổ dùng lời luận rất gay gắt về tâm tính nóng nảy khắc nghiệt, lấn át chồng khắc con, nhiều thị phi và phê phán nặng về lễ giáo.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "CHARACTER",
+        "MORALITY",
+        "MARRIAGE",
+        "CHILDREN"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "hoa_tinh"
+          },
+          {
+            "op": "native_sex",
+            "sex": "female"
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "native_sex",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-menh-sat) anchored to J2:479 under MDC-SUPCTX-S4/1#PRE553-MENH. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-SUPCTX-S4/1#PRE553-MENH"
+      ]
+    },
+    {
+      "unitId": "P2:linh_tinh:menh:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "linh_tinh",
+      "palace": "menh",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 485,
+        "endLine": 485,
+        "lfSpanSha256": "366910fc5390945fda7253ae9567812165e8b51ad9a522152a253ba415050301"
+      },
+      "clause": "鈴星火，南鬥浮星。性毒形神破相，膽大出眾，宜寅午戌人權貴，亦利東南生人限行福厚，西北生人限行成敗，雖富貴亦不耐久， 入廟遇貪狼武曲，威鎮邊夷，更會紫府左右不貴即富， 如居陷地夭折破相延壽，或離祖重拜父母。 女命性剛背六親，傷夫克子，遇吉始能豐足。",
+      "baseSegments": [
+        "女命性剛背六親，傷夫克子"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, mục Linh Tinh), khi Linh Tinh thủ cung Mệnh ở nữ mệnh mà không có cát tinh đồng cung giảm nhẹ thì sách cổ luận tính tình cứng cỏi, dễ xa cách lục thân và thương chồng khắc con.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "CHARACTER",
+        "KIN",
+        "MARRIAGE",
+        "CHILDREN"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "linh_tinh"
+          },
+          {
+            "op": "native_sex",
+            "sex": "female"
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "supset_ji",
+        "target": "menh",
+        "hostStarId": "linh_tinh",
+        "cohostStarIds": [],
+        "verb": "gia",
+        "mode": "softening",
+        "clauseMode": "ADVERSE_BASE_SOFTENED_BY_JI"
+      },
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "native_sex",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "supset_ji",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-menh-sat) anchored to J2:485 under MDC-COSTAR/1#OD-COSTAR-PAIRING-01, MDC-COSTAR/1#OD-SUP-VERB-HAO-01, MDC-SUPCTX-S4/1#PRE553-MENH, MDC-SUPCTX/1#SUP-ZONE, MDC-SUPSET/1#SUP-JI. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-COSTAR/1#OD-COSTAR-PAIRING-01",
+        "MDC-COSTAR/1#OD-SUP-VERB-HAO-01",
+        "MDC-SUPCTX-S4/1#PRE553-MENH",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ]
+    },
+    {
+      "unitId": "P2:linh_tinh:menh:3",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "linh_tinh",
+      "palace": "menh",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 485,
+        "endLine": 485,
+        "lfSpanSha256": "366910fc5390945fda7253ae9567812165e8b51ad9a522152a253ba415050301"
+      },
+      "clause": "鈴星火，南鬥浮星。性毒形神破相，膽大出眾，宜寅午戌人權貴，亦利東南生人限行福厚，西北生人限行成敗，雖富貴亦不耐久， 入廟遇貪狼武曲，威鎮邊夷，更會紫府左右不貴即富， 如居陷地夭折破相延壽，或離祖重拜父母。 女命性剛背六親，傷夫克子，遇吉始能豐足。",
+      "baseSegments": [
+        "女命性剛背六親，傷夫克子，遇吉始能豐足。"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, mục Linh Tinh), khi Linh Tinh thủ cung Mệnh ở nữ mệnh mà gặp cát tinh đồng cung thì sách cổ luận trên nền tính cứng cỏi, bất hòa lục thân và hình khắc gia đạo, nhờ gặp cát tinh mới có thể đạt được đời sống phong túc.",
+      "valence": "MIXED",
+      "domains": [
+        "CHARACTER",
+        "KIN",
+        "MARRIAGE",
+        "WEALTH"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "linh_tinh"
+          },
+          {
+            "op": "native_sex",
+            "sex": "female"
+          },
+          {
+            "op": "supset_ji",
+            "target": "menh",
+            "hostStarId": "linh_tinh",
+            "cohostStarIds": [],
+            "verb": "gia",
+            "mode": "condition"
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "native_sex",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "supset_ji",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-menh-sat) anchored to J2:485 under MDC-COSTAR/1#OD-COSTAR-PAIRING-01, MDC-COSTAR/1#OD-SUP-VERB-HAO-01, MDC-SUPCTX-S4/1#PRE553-MENH, MDC-SUPCTX/1#SUP-ZONE, MDC-SUPSET/1#SUP-JI. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-COSTAR/1#OD-COSTAR-PAIRING-01",
+        "MDC-COSTAR/1#OD-SUP-VERB-HAO-01",
+        "MDC-SUPCTX-S4/1#PRE553-MENH",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ]
+    },
+    {
+      "unitId": "P2:dia_khong:menh:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "dia_khong",
+      "palace": "menh",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 507,
+        "endLine": 507,
+        "lfSpanSha256": "9ae625150afab43e287e2a43deaa15c0f3ce70065edb044927552e132536d76f"
+      },
+      "clause": "女命單守只可為偏房妓婢。",
+      "baseSegments": [
+        "女命單守只可為偏房妓婢。"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, mục Địa Không), khi Địa Không đơn thủ tại cung Mệnh ở nữ mệnh thì sách cổ dùng lời luận rất khắc nghiệt là chỉ làm thứ thất hoặc phận kỹ tỳ.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "MARRIAGE",
+        "STATUS",
+        "FATE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "dia_khong"
+          },
+          {
+            "op": "native_sex",
+            "sex": "female"
+          },
+          {
+            "op": "supctx_solo",
+            "target": "menh",
+            "hostStarId": "dia_khong"
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "native_sex",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "supctx_solo",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "notes": "EXP23_EXPLICIT_J2 unit (exp23-menh-sat) anchored to J2:507 under MDC-SUPCTX-S4/1#PRE553-MENH, MDC-SUPCTX/1#SUP-SOLO. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-SUPCTX-S4/1#PRE553-MENH",
+        "MDC-SUPCTX/1#SUP-SOLO"
+      ]
+    }
+  ]
+}

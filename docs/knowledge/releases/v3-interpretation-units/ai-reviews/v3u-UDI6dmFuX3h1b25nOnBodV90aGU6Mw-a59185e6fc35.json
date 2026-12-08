@@ -1,0 +1,89 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [
+        {
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.sourceExplanationVi; definition.condition",
+          "severity": "LOW",
+          "text": "conditionVi, exclusionVi, sourceExplanationVi, and relationNoticeVi align 1-to-1 with definition.condition (star_present(phu_the, van_xuong) AND supctx_zone_tail(phu_the, verb: \"gia\", mode: \"adverse_only\", 6 malefics)) and definition.exclusion (null) under MDC-SUPCTX/1#SUP-ZONE: host presence of at least one of the 6 malefics matches, opposite-only presence is UNRESOLVED, and tam phuong presence does not trigger host activation. Minor note: naming Quan Loc as the opposite palace and Thien Di, Phuc Duc as the trine palaces would further sharpen specificity."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs; publicContent.conditionVi; publicContent.sourceExplanationVi",
+          "severity": "INFO",
+          "text": "Transparently discloses that the opening limb and bat nghi ham dia remain UNRESOLVED due to no adopted Van Xuong brightness table, notes that the Thien Co Thai Am co-host limb is split into a separate unit, and clearly states the application gia/kien zone convention."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [
+        {
+          "locator": "publicContent.polarity; publicContent.paragraphs; publicContent.cautionVi",
+          "severity": "INFO",
+          "text": "Unfavourable polarity (unfavourable / UNFAVOURABLE) of tham ky (rat ky doi voi doi song vo chong) is preserved at full classical strength without euphemism or softening under OD-INTERP-02."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [
+        {
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; definition.lineage.sourceRefs",
+          "severity": "INFO",
+          "text": "Accurate attribution to Tu Vi Dau So Toan Thu quyen 2 (cung Phu The, J2:592; context J2:576-599), canonical OD-REL-04 unverified-source disclosure, verified SUPCTX adoption citation, zero public rights wording, zero Tan Bien laundering, and sourceAuthentication and rights recorded as UNRESOLVED."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs; publicContent.conditionVi; publicContent.sourceExplanationVi",
+          "severity": "LOW",
+          "text": "Faithfully renders derived-juan2.txt J2:592 final limb (gia Duong Da Hoa Linh Khong Kiep tham ky) with exact 6-malefic list and zero invented claims. Minor note: paragraphs[0] uses dong cung inside the attributed sentence, which conditionVi and sourceExplanationVi explicitly clarify as the application zone convention for gia/kien."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [
+        {
+          "locator": "publicContent.cautionVi",
+          "severity": "INFO",
+          "text": "cautionVi preserves the classical warning level while explicitly disclaiming any absolute conclusion about marital happiness; zero deterministic medical, mortality, or fertility claims appear (Rule G)."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [
+        {
+          "locator": "publicContent",
+          "severity": "INFO",
+          "text": "Vietnamese prose is natural, clear, properly toned, and free of raw Han clutter, internal contract IDs, markup, control characters, or typos."
+        }
+      ],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer read-only editorial review (Conversation ID 335b2e98-25d3-4fa9-ac2b-8b154b1c67a8, profile carbon-high-editorial, model gemini-4-carbon-high) of bundle v3u-UDI6dmFuX3h1b25nOnBodV90aGU6Mw.json at reviewedDigest a59185e6fc3558c421e9ffb9824235e6f6132e69be138e0295c1c6c7a601810e against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt (J2:576-599, J2:592), docs/knowledge/research/v3-p2-supporting-toan-thu-explicit-exp23/explicit-exp23-units.json, docs/planning/adoption/v2/SUPCTX.adoption.v2.json, docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md, docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, and docs/tuvi/RELEASE_GOVERNANCE_V2.md.",
+  "reviewedAt": "2026-12-07T17:17:00Z",
+  "reviewedDigest": "a59185e6fc3558c421e9ffb9824235e6f6132e69be138e0295c1c6c7a601810e",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dmFuX3h1b25nOnBodV90aGU6Mw",
+  "summary": "Approved. P2:van_xuong:phu_the:3 (digest a59185e6fc35) passes all 7 b3-ai-editorial-rubric/1 dimensions: faithful to J2:592 final 6-malefic adverse clause (gia Duong Da Hoa Linh Khong Kiep tham ky), exact SUP-ZONE condition alignment, unsoftened unfavourable polarity, transparent disclosure of unencoded opening/bat nghi ham dia clauses and split sibling :2, clean Vietnamese, Rule G framing, and UNRESOLVED sourceAuthentication and rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

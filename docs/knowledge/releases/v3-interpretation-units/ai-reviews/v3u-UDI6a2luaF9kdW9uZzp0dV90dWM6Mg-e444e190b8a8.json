@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent Antigravity review session conversationId=2ebc5fa7-273e-4f7e-9820-0d5b85d2e87d; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6a2luaF9kdW9uZzp0dV90dWM6Mg.json; reviewedDigest e444e190b8a8f789daa5887cee2ec0114e6325146800e295a15522b8d3298e07; checked primary text docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:600-632 (L628, L601, L604) and L454-455, docs/planning/adoption/pending/MDC-SUPBR/SUPPORTING_DECISION_CONTRACT_SUPBR.md, backend/src/data/brightness-profiles/supporting/supbr-j2-wave3.v1.json, and backend/src/knowledge/v3Release/sectionScopeNotices.js.",
+  "reviewedAt": "2026-12-07T17:17:00Z",
+  "reviewedDigest": "e444e190b8a8f789daa5887cee2ec0114e6325146800e295a15522b8d3298e07",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6a2luaF9kdW9uZzp0dV90dWM6Mg",
+  "summary": "Approved across all 7 rubric dimensions: P2:kinh_duong:tu_tuc:2 faithfully encodes J2:628 (Kinh Duong ham dia at Ty/Ngo/Mao/Dau per J2:454-455 and MDC-SUPBR/1#SUP-BR), preserves unsoftened adverse polarity with Rule G framing, includes verbatim OD-H5-SCOPE-01 (J2:601) and J2:604 companion notices, transparently discloses the joint heading split and unencoded opposite-palace clause, and keeps sourceAuthentication and rights UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

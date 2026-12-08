@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session 81535a56-4ffe-412e-9d82-93c95593745a; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6bGluaF90aW5oOnR1X3R1Yzoy.json; reviewedDigest d85c6657010ce7bc6a8223629e35cb93d0caffb9059907b218c5f8fb71ee2a2f; cross-checked against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:600-632 (primary line 630; section notices lines 601 and 604), docs/planning/adoption/OD-H5-SCOPE-01.decision.md, backend/src/knowledge/v3Release/sectionScopeNotices.js, docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md, and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.",
+  "reviewedAt": "2026-12-07T17:17:00Z",
+  "reviewedDigest": "d85c6657010ce7bc6a8223629e35cb93d0caffb9059907b218c5f8fb71ee2a2f",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6bGluaF90aW5oOnR1X3R1Yzoy",
+  "summary": "Approved P2:linh_tinh:tu_tuc:2. Faithfully renders J2:630 '鈴星獨守孤單', aligns conditionVi with supctx_solo (14 main + 13 core minor stars, 3-way unresolved for other core minor stars), carries verbatim canonical J2:601 (OD-H5-SCOPE-01) and J2:604 (MDC-P2SETS/1 S8) section notices in relationNoticeVi, discloses both unencoded limbs ('加吉星入廟可許庶出' and '看對宮吉多二三人'), preserves unfavourable polarity with explicit Rule G fertility non-certainty caution, and keeps sourceAuthentication and rights UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

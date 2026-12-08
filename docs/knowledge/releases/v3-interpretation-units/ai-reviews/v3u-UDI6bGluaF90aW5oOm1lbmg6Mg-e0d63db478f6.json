@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [
+        {
+          "locator": "publicContent.exclusionVi",
+          "severity": "LOW",
+          "text": "The generic zone-rule disclosure sentence mentions \"chu gia hoac kien\" whereas the cited J2:485 clause uses the verb \"ngo\" (遇吉), which maps to that same host-presence zone rule (verb: \"gia\") under MDC-COSTAR/1#OD-SUP-VERB-HAO-01; runtime evaluation behavior (host match, opposite unresolved, tam phuong no-match) matches the AST accurately."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session 385076b2-1f42-40f9-af35-dac121d01e42, profile carbon-high-editorial, model gemini-4-carbon-high, bundle v3u-UDI6bGluaF90aW5oOm1lbmg6Mg.json, reviewedDigest e0d63db478f6b4bbe7d17152ec6a7c9d53b912b6de67a77017b2684ebb5bd7e7. Cross-checked against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:L484-488 (clause L485), backend/src/knowledge/semantics/domainContracts/supSet.js, docs/planning/adoption/pending/MDC-SUPSET/SUPPORTING_DECISION_CONTRACT_SUPSET.md, docs/planning/adoption/contracts-2026-12-06/SUPPORTING_DECISION_CONTRACT_COSTAR.md, and docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_SUPCTX_S4.md.",
+  "reviewedAt": "2026-12-07T17:17:00Z",
+  "reviewedDigest": "e0d63db478f6b4bbe7d17152ec6a7c9d53b912b6de67a77017b2684ebb5bd7e7",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6bGluaF90aW5oOm1lbmg6Mg",
+  "summary": "Approved P2:linh_tinh:menh:2 (with one LOW wording note). Faithfully encodes the adverse female Linh Tinh at Menh base clause at derived-juan2.txt L485 with supset_ji softening exclusion routing to the mixed sibling unit when core auspicious stars co-occupy Menh, accurately discloses core/wider-arm auspicious sets and opposite-palace unresolved handling, upholds OD-INTERP-02 and Rule G, and keeps sourceAuthentication/rights UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

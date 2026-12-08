@@ -4,11 +4,11 @@
   "policy": "b3-release-policy/3",
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
-    "packetSha256": "b2f54de161f9b01b910c9e69ce39a9e3a07da7c761452e385be749e4babcd3dd",
-    "aiLedgerSha256": "486f82321b50463d2b0d2376bb226bc74ed6746b5a026324920cdf85911e5333",
+    "packetSha256": "1e10b5d5354cbb7b7e5e4a0e8325eaf689bee89d5d001bf7f98e87700da0dd9e",
+    "aiLedgerSha256": "6128e63d616b899b800218695073d3c81ee207b7aedf248c4196e2fe31ce0f02",
     "aiReviewersSha256": "8ee8fb173ad286d1a2bd6dc03356ba633a8f96c46904c63b258b7d8a3444471a",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "c1e74cfaba30d7ecdc05c36539547d458aea60120ea474b1f2757d3f33665a9e"
+    "reportsSha256": "53962d57f97d47f21c45b5d5fef04823e6617f2e3c2c71ebe23db58e127e0be5"
   },
   "candidates": [
     {
@@ -31740,6 +31740,1379 @@
         "relationNoticeVi": "Lưu ý phân biệt rõ: khái niệm một sao chủ quản một cung chức năng trong sách cổ không bao giờ đồng nghĩa với việc sao đang tọa thủ tại cung ấy, và sao ở cung khác chiếu hay giáp về không phải là tọa thủ tại cung Phu Thê. Khi cung Phu Thê có nhiều sao cùng tọa thủ, mỗi sao được xem độc lập song song, không gộp nghĩa tự phát và không cộng trừ điểm số tốt xấu. Ý nghĩa tổng quát đầy đủ của sao Thiên Phủ có thể xem thêm tại mục Kiến thức chung về sao.",
         "attributionVi": "Suy dẫn có kiểm soát từ cơ sở cấu trúc nền trích xuất từ hồ sơ kiến thức chung đã công bố về chính tinh Thiên Phủ, phóng chiếu theo phạm vi cung chức năng Phu Thê.",
         "sourceDisclosureVi": "Diễn giải suy dẫn có kiểm soát từ cơ sở cấu trúc nền của hồ sơ kiến thức chung về chính tinh đã công bố trong thời gian chưa có diễn giải sách cổ riêng được phát hành tại cung Phu Thê; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6aG9hX3Rpbmg6bm9fYm9jOjI",
+      "publication": "released",
+      "contentDigest": "f314bfada465a4a6507cd6e33ee9c100abc9ff276e0e86a8d64f054b7a7dd4f0",
+      "publicContent": {
+        "starId": "hoa_tinh",
+        "palace": "no_boc",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Nô Bộc), khi Hỏa Tinh độc thủ tại cung Nô Bộc thì sách cổ luận người giúp việc, cộng sự hoặc thuộc cấp thường sinh lòng oán trách và thiếu đắc lực.",
+          "Phần sau cùng câu về trường hợp gặp cát tinh và ở miếu địa có thể chiêu nạp một vài người chưa được mã hóa vì Hỏa Tinh chưa có bảng miếu hãm được áp dụng trong ứng dụng."
+        ],
+        "conditionVi": "Hỏa Tinh độc thủ tại cung Nô Bộc. Quy ước độc thủ trong ứng dụng yêu cầu cung Nô Bộc không có bất kỳ chính tinh nào trong 14 chính tinh và không có bất kỳ sao nào trong 12 phụ tinh đối chiếu (Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn, Kình Dương, Đà La, Linh Tinh, Địa Không và Địa Kiếp, đã tự loại trừ sao chủ Hỏa Tinh). Các phụ tinh ngoài danh sách 12 sao này (như Thiên Mã, Đại Hao, Tiểu Hao) và các dấu hiệu Tứ Hóa không được xếp làm chính tinh hay sao đối chiếu độc thủ nên vẫn cho phép kích hoạt theo quy ước đã chọn; tuy nhiên có cách hiểu cổ học chặt hơn cho rằng bất kỳ phụ tinh nào khác đồng cung cũng phá thế độc thủ.",
+        "exclusionVi": "Khi cung Nô Bộc có bất kỳ chính tinh nào trong 14 chính tinh đồng cung thì điều kiện độc thủ không kích hoạt. Khi cung Nô Bộc vắng cả 14 chính tinh nhưng có ít nhất một sao trong 12 phụ tinh đối chiếu (Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn, Kình Dương, Đà La, Linh Tinh, Địa Không và Địa Kiếp) đồng cung thì ứng dụng giữ trạng thái chưa xác định thay vì kết luận độc thủ. Các dấu hiệu Tứ Hóa không thuộc phạm vi đánh giá độc thủ; cách đọc chặt hơn (không còn bất kỳ phụ tinh nào khác đồng cung, kể cả Thiên Mã, Đại Hao, Tiểu Hao) vẫn là phương án đối chiếu mở. Vế gặp cát tinh và nhập miếu trong cùng dòng hiện để ở mức chưa xác định do chưa áp dụng bảng miếu hãm cho Hỏa Tinh.",
+        "cautionVi": "Đây là lời luận truyền thống trong sách cổ về quan hệ chủ tớ và cộng sự, chỉ mang tính tham khảo biểu trưng chứ không phải kết luận tuyệt đối về nhân sự hay người cộng tác của một cá nhân.",
+        "sourceExplanationVi": "Câu sách cổ viết Hỏa Tinh độc thủ thì oán chủ, bất đắc lực; ứng dụng tách riêng vế độc thủ này khỏi vế nhập miếu gia cát tinh. Quy ước độc thủ kiểm tra vắng mặt 14 chính tinh (không kích hoạt nếu có chính tinh) và vắng mặt 12 phụ tinh đối chiếu (Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn, Kình Dương, Đà La, Linh Tinh, Địa Không và Địa Kiếp; nếu có sao thuộc 12 sao này đồng cung thì giữ chưa xác định). Phụ tinh ngoài nhóm 12 sao (như Thiên Mã, Đại Hao, Tiểu Hao) và Tứ Hóa không làm mất điều kiện theo quy ước hiện hành, đồng thời ứng dụng ghi nhận rõ vẫn tồn tại cách hiểu chặt hơn đòi hỏi cung hoàn toàn không có bất kỳ phụ tinh nào khác.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Hỏa Tinh độc thủ ngay tại cung Nô Bộc. Ý nghĩa chung của sao Hỏa Tinh xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Nô Bộc (mục Hỏa Tinh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6aG9hX3Rpbmg6dGFpX2JhY2g6Mg",
+      "publication": "released",
+      "contentDigest": "044450af1c8077ea1f79c18c32173befa1d94a0a47c829481af39bc7444b289c",
+      "publicContent": {
+        "starId": "hoa_tinh",
+        "palace": "tai_bach",
+        "cohostStarIds": [],
+        "polarity": "mixed",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tài Bạch), khi Hỏa Tinh độc thủ tại cung Tài Bạch thì sách cổ luận tài lộc biến động mạnh theo hướng phát lên nhanh chóng nhưng cũng dễ tan vỡ đột ngột.",
+          "Hai vế tiếp theo về thế hãm cung tân khổ (chưa xác định vì Hỏa Tinh chưa có bảng miếu hãm áp dụng) và vế gia cát tinh (được tách thành một mục luận giải độc lập) không gộp chung vào điều kiện độc thủ này. Riêng trường hợp cung Tài Bạch vô chính diệu chỉ có Hỏa Tinh đồng cung với Thiên Mã (không có sao nào trong 14 chính tinh hay 12 phụ tinh đối chiếu độc thủ) thì cả mục độc thủ này lẫn mục gia cát tinh có thể cùng hiển thị do Thiên Mã thuộc tập cát tinh quy ước nhưng nằm ngoài 12 phụ tinh đối chiếu độc thủ."
+        ],
+        "conditionVi": "Hỏa Tinh độc thủ tại cung Tài Bạch. Quy ước độc thủ trong ứng dụng yêu cầu cung Tài Bạch không có bất kỳ chính tinh nào trong 14 chính tinh và không có bất kỳ sao nào trong 12 phụ tinh đối chiếu (Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn, Kình Dương, Đà La, Linh Tinh, Địa Không và Địa Kiếp, đã tự loại trừ sao chủ Hỏa Tinh). Các phụ tinh ngoài danh sách 12 sao này (như Thiên Mã, Đại Hao, Tiểu Hao) và các dấu hiệu Tứ Hóa không nằm trong nhóm loại trừ độc thủ theo quy ước hiện hành; đặc biệt khi Hỏa Tinh đồng cung Thiên Mã tại cung Tài Bạch vô chính diệu (tại Dần, Thân, Tị hoặc Hợi, vắng 14 chính tinh và 12 phụ tinh đối chiếu), cả mục độc thủ này lẫn mục gia cát tinh đều cùng kích hoạt. Vẫn tồn tại cách hiểu cổ học chặt hơn cho rằng bất kỳ phụ tinh nào khác (kể cả Thiên Mã, Đại Hao, Tiểu Hao) đều phủ định thế độc thủ.",
+        "exclusionVi": "Khi cung Tài Bạch có bất kỳ chính tinh nào trong 14 chính tinh đồng cung thì vế độc thủ không kích hoạt. Khi cung Tài Bạch vắng cả 14 chính tinh nhưng có ít nhất một sao trong 12 phụ tinh đối chiếu (Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn, Kình Dương, Đà La, Linh Tinh, Địa Không và Địa Kiếp) đồng cung thì ứng dụng giữ trạng thái chưa xác định. Các dấu hiệu Tứ Hóa không được đánh giá trong quy ước độc thủ; nếu áp dụng cách hiểu chặt hơn (không còn bất kỳ phụ tinh nào khác đồng cung) thì Thiên Mã, Đại Hao hay Tiểu Hao sẽ phủ định thế độc thủ và không xảy ra việc cùng hiển thị với mục gia cát tinh. Vế hãm cung vất vả trong cùng câu hiện giữ chưa xác định do chưa có bảng miếu hãm cho Hỏa Tinh.",
+        "cautionVi": "Đây là lời luận truyền thống có hai mặt song hành (phát nhanh và tán nhanh), mang tính biểu trưng tham khảo chứ không phải dự báo tài chính tuyệt đối.",
+        "sourceExplanationVi": "Sách cổ mô tả trực diện đặc tính bạo phát bạo phá của Hỏa Tinh khi đứng một mình tại Tài Bạch, được giữ nguyên sắc thái hai chiều mà không làm mềm. Quy ước độc thủ kiểm tra vắng 14 chính tinh (không kích hoạt nếu có chính tinh) và vắng 12 phụ tinh đối chiếu (Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn, Kình Dương, Đà La, Linh Tinh, Địa Không và Địa Kiếp; giữ chưa xác định nếu có sao trong nhóm 12 sao này đồng cung). Các phụ tinh ngoài nhóm 12 sao (như Thiên Mã, Đại Hao, Tiểu Hao) và Tứ Hóa nằm ngoài danh sách đối chiếu này (khi có Thiên Mã tại Tài Bạch vô chính diệu, mục độc thủ và mục gia cát tinh cùng hiển thị); phương án đọc chặt hơn loại trừ mọi phụ tinh khác vẫn được ghi nhận là bất đồng mở.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Hỏa Tinh độc thủ ngay tại cung Tài Bạch. Ý nghĩa chung của sao Hỏa Tinh xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tài Bạch (mục Hỏa Tinh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6aG9hX3Rpbmg6dGFpX2JhY2g6Mw",
+      "publication": "released",
+      "contentDigest": "be3cdc6c9d5c8cd137170738993ecc219834a700779df91b369feee49261c359",
+      "publicContent": {
+        "starId": "hoa_tinh",
+        "palace": "tai_bach",
+        "cohostStarIds": [],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tài Bạch), khi Hỏa Tinh tọa thủ tại cung Tài Bạch mà có thêm cát tinh đồng cung thì sách cổ luận tiền tài phong phú, đạt được sở nguyện.",
+          "Vế hãm cung tân khổ trong cùng dòng chưa được mã hóa vì Hỏa Tinh chưa có bảng miếu hãm áp dụng; vế độc thủ bạo phát bạo phá được tách thành một mục riêng."
+        ],
+        "conditionVi": "Hỏa Tinh tọa thủ tại cung Tài Bạch và có ít nhất một sao trong 7 cát tinh nòng cốt (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt và Thiên Mã) đồng cung ngay tại bản cung. Năm cát tinh mở rộng (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương và Thái Âm) không gộp tự động: nếu Tài Bạch vắng cả 7 cát tinh nòng cốt nhưng có sao thuộc 5 cát tinh mở rộng này thì giữ trạng thái chưa xác định; Hóa Lộc, Hóa Quyền và Hóa Khoa không nằm trong tập 7 cát tinh và không được đánh giá ở đây. Về vùng ảnh hưởng của chữ gia, nếu Tài Bạch vắng 7 cát tinh nòng cốt và 5 cát tinh mở rộng nhưng đối cung (Phúc Đức) có sao thuộc 7 cát tinh nòng cốt thì giữ chưa xác định (5 cát tinh mở rộng chỉ nằm ở Phúc Đức không gây chưa xác định mà ghi nhận không kích hoạt); cát tinh chỉ xuất hiện ở hai cung tam hợp (Mệnh, Quan Lộc) được ghi nhận không kích hoạt, dù một số trường phái cổ học mở rộng có thể tính cả tam phương tứ chính. Lưu ý rằng khi Hỏa Tinh đồng cung Thiên Mã tại Tài Bạch vô chính diệu (vắng 14 chính tinh và 12 phụ tinh đối chiếu độc thủ), mục cát này và mục độc thủ trong cùng ô có thể cùng hiển thị.",
+        "exclusionVi": "Khi cung Tài Bạch không có sao nào trong 7 cát tinh nòng cốt (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt và Thiên Mã): nếu Tài Bạch có ít nhất một sao trong 5 cát tinh mở rộng (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương và Thái Âm), hoặc nếu đối cung Phúc Đức có ít nhất một sao trong 7 cát tinh nòng cốt, thì ứng dụng giữ trạng thái chưa xác định; trường hợp không rơi vào hai điều kiện trên (kể cả khi cát tinh chỉ nằm ở hai cung tam hợp Mệnh và Quan Lộc, hoặc chỉ có 5 cát tinh mở rộng ở Phúc Đức) thì mục này mới ghi nhận không kích hoạt. Hóa Lộc, Hóa Quyền, Hóa Khoa không được đánh giá. Vì mục này không có điều kiện loại trừ tự động và Hỏa Tinh chưa có bảng miếu hãm áp dụng, vế hãm cung tân khổ tuy giữ chưa xác định nhưng không tự động chặn mục cát này hiển thị; khi có Thiên Mã đồng cung Hỏa Tinh ở Tài Bạch vô chính diệu (vắng 14 chính tinh và 12 phụ tinh đối chiếu), mục này và mục độc thủ cùng kích hoạt.",
+        "cautionVi": "Đây là lời luận truyền thống trong sách cổ, không phải cam kết tuyệt đối về mức thu nhập hay tài sản thực tế.",
+        "sourceExplanationVi": "Vế gia cát tinh tài đa toại chí được đánh giá theo tập 7 cát tinh nòng cốt (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt và Thiên Mã) tại bản cung Tài Bạch; 5 cát tinh mở rộng (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương và Thái Âm) tại Tài Bạch và 7 cát tinh nòng cốt tại đối cung Phúc Đức đều được giữ ở mức chưa xác định, còn Hóa Lộc, Hóa Quyền, Hóa Khoa không thuộc tập đánh giá này. Ứng dụng áp dụng quy ước bản cung và ghi nhận rõ trường phái cổ học rộng hơn có thể xét cả cát tinh tại hai cung tam hợp (Mệnh, Quan Lộc).",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Hỏa Tinh và cát tinh đồng cung ngay tại cung Tài Bạch; sao ở cung khác không tự động tính là đồng cung. Ý nghĩa chung của sao Hỏa Tinh xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tài Bạch (mục Hỏa Tinh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6aG9hX3Rpbmg6dHVfdHVjOjI",
+      "publication": "released",
+      "contentDigest": "e815acab585360f981c51695a2e2be7ccec07174dbb67af92586dea7380b4e2c",
+      "publicContent": {
+        "starId": "hoa_tinh",
+        "palace": "tu_tuc",
+        "cohostStarIds": [],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tử Tức), khi Hỏa Tinh tọa thủ tại cung Tử Tức và gặp cát tinh đồng cung thì sách cổ luận đường con cái không cô độc.",
+          "Vế sau trong cùng dòng nói về Hỏa Tinh ở hãm cung gia sát chủ hình thương chưa được mã hóa vì Hỏa Tinh chưa có bảng miếu hãm áp dụng trong ứng dụng."
+        ],
+        "conditionVi": "Hỏa Tinh tọa thủ tại cung Tử Tức và có ít nhất một sao trong 7 cát tinh nòng cốt (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt và Thiên Mã) đồng cung ngay tại bản cung (theo vế cổ văn phùng cát đồng). Năm cát tinh mở rộng (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương và Thái Âm) không gộp tự động: nếu Tử Tức vắng cả 7 cát tinh nòng cốt nhưng có sao thuộc 5 cát tinh mở rộng này thì giữ trạng thái chưa xác định; Hóa Lộc, Hóa Quyền và Hóa Khoa không thuộc tập 7 cát tinh và không được đánh giá ở đây. Dù nguyên văn có chữ đồng, ứng dụng áp dụng quy ước vùng gặp cát tinh thống nhất: nếu Tử Tức vắng 7+5 cát tinh nhưng đối cung (Điền Trạch) có sao thuộc 7 cát tinh nòng cốt thì giữ chưa xác định (5 cát tinh mở rộng chỉ nằm ở Điền Trạch ghi nhận không kích hoạt); cát tinh chỉ xuất hiện ở hai cung tam hợp (Nô Bộc, Phụ Mẫu) ghi nhận không kích hoạt, dù các trường phái đọc rộng theo tam phương tứ chính có thể tính cả tam hợp.",
+        "exclusionVi": "Khi cung Tử Tức không có sao nào trong 7 cát tinh nòng cốt (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt và Thiên Mã): nếu Tử Tức có ít nhất một sao trong 5 cát tinh mở rộng (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương và Thái Âm), hoặc nếu đối cung Điền Trạch có ít nhất một sao trong 7 cát tinh nòng cốt, thì ứng dụng giữ trạng thái chưa xác định; khi không rơi vào các trường hợp đó (kể cả khi cát tinh chỉ nằm ở hai cung tam hợp Nô Bộc, Phụ Mẫu hoặc 5 cát tinh mở rộng chỉ ở Điền Trạch) thì vế này mới ghi nhận không kích hoạt. Hóa Lộc, Hóa Quyền, Hóa Khoa không nằm trong tập đánh giá. Vì mục này không có điều kiện loại trừ tự động và Hỏa Tinh chưa có bảng miếu hãm áp dụng, vế hãm cung gia sát hình thương giữ trạng thái chưa xác định và sự hiện diện đồng thời của các sát tinh (như Kình Dương, Đà La, Linh Tinh) tại Tử Tức không tự động chặn mục cát này hiển thị.",
+        "cautionVi": "Đây là lời luận truyền thống trong sách cổ về đường con cái, hoàn toàn không phải dự đoán y khoa hay kết luận tuyệt đối về khả năng sinh nở của một cá nhân.",
+        "sourceExplanationVi": "Sách cổ dùng cụm phùng cát đồng để chỉ Hỏa Tinh gặp cát tinh tại Tử Tức giúp hóa giải thế cô độc; ứng dụng đánh giá theo tập 7 cát tinh nòng cốt (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt và Thiên Mã) tại bản cung, giữ chưa xác định với 5 cát tinh mở rộng (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương và Thái Âm) tại bản cung hoặc 7 cát tinh nòng cốt tại đối cung Điền Trạch (thay vì đóng cứng chỉ đồng cung hẹp), loại trừ Hóa Lộc, Hóa Quyền, Hóa Khoa khỏi tập cát tinh này, và ghi nhận rõ cách đọc rộng theo tam phương tứ chính (Nô Bộc, Phụ Mẫu) của một số trường phái cổ học.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Hỏa Tinh và cát tinh cùng tọa thủ tại cung Tử Tức. Ý nghĩa chung của sao Hỏa Tinh xem tại mục kiến thức chung về sao. Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tử Tức (mục Hỏa Tinh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6aG9hX3Rpbmg6aHV5bmhfZGU6Mg",
+      "publication": "released",
+      "contentDigest": "831a91326bf43b84a4f28004fd71a64cf3447a6012431749822cc08f817b19c8",
+      "publicContent": {
+        "starId": "hoa_tinh",
+        "palace": "huynh_de",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Huynh Đệ), khi Hỏa Tinh tọa thủ cung Huynh Đệ mà có thêm Liêm Trinh, Thất Sát, Phá Quân hoặc Linh Tinh đồng cung thì sách cổ luận anh em cô khắc.",
+          "Vế mở đầu cùng dòng về Hỏa Tinh nhập miếu gặp cát tinh có một hai người chưa được mã hóa vì Hỏa Tinh chưa có bảng miếu hãm áp dụng trong ứng dụng."
+        ],
+        "conditionVi": "Hỏa Tinh tọa thủ tại cung Huynh Đệ và có ít nhất một trong bốn sao Liêm Trinh, Thất Sát, Phá Quân hoặc Linh Tinh đồng cung ngay tại bản cung (việc hiểu cụm gia Liêm Sát Phá Linh theo nghĩa tuyển chọn ít nhất một trong bốn sao là quy ước mã hóa của dự án). Theo quy luật an sao Tử Vi, Thất Sát và Phá Quân luôn ở thế tam hợp trong bộ Sát Phá Tham nên không bao giờ đồng cung với nhau (trong khi Liêm Trinh có thể đồng cung với Thất Sát tại Sửu, Mùi và với Phá Quân tại Mão, Dậu), do đó cả ba chính tinh này không bao giờ cùng đồng cung trong một cung. Về vùng ảnh hưởng với chữ gia, ứng dụng kiểm tra sự hiện diện ngay tại bản cung Huynh Đệ để kích hoạt; nếu cả bốn sao vắng ở Huynh Đệ nhưng có ít nhất một sao nằm ở đối cung (Nô Bộc) thì giữ trạng thái chưa xác định; nếu chỉ xuất hiện ở hai cung tam hợp (Tật Ách, Điền Trạch) thì ghi nhận không kích hoạt, đồng thời ghi nhận rõ các trường phái đọc rộng theo tam phương tứ chính có thể luận hội chiếu tam phương là kích hoạt vế cô khắc.",
+        "exclusionVi": "Khi cả cung Huynh Đệ lẫn đối cung Nô Bộc đều không có sao nào trong nhóm bốn sao Liêm Trinh, Thất Sát, Phá Quân và Linh Tinh (kể cả khi một hoặc nhiều sao này chỉ nằm ở hai cung tam hợp Tật Ách hoặc Điền Trạch) thì vế cô khắc này ghi nhận không kích hoạt. Nếu cung Huynh Đệ không có sao nào trong bốn sao nhưng đối cung Nô Bộc có ít nhất một sao trong nhóm này thì ứng dụng giữ trạng thái chưa xác định chứ không kết luận không áp dụng. Vế nhập miếu gặp cát tinh ở đầu dòng giữ nguyên chưa xác định.",
+        "cautionVi": "Đây là lời luận truyền thống trong sách cổ về tương quan anh chị em, giữ nguyên sắc thái bất lợi nguyên bản nhưng không phải kết luận định mệnh hay dự đoán tuyệt đối về gia đình.",
+        "sourceExplanationVi": "Trong cụm Liêm Sát Phá Linh của dòng sách cổ, chữ Sát đi liền Liêm Trinh và Phá Quân được đọc là chính tinh Thất Sát, và việc kích hoạt khi gặp ít nhất một trong bốn sao tại bản cung là quy ước mã hóa của ứng dụng. Theo quy luật an sao, Thất Sát và Phá Quân nằm ở thế tam hợp (thuộc bộ Sát Phá Tham) nên không bao giờ đồng cung với nhau — trong khi Liêm Trinh có thể đồng cung với Thất Sát tại Sửu, Mùi hoặc với Phá Quân tại Mão, Dậu — vì vậy cả ba chính tinh này không bao giờ đồng thời hội tụ trong cùng một cung. Ứng dụng áp dụng quy ước vùng bản cung (chỉ giữ chưa xác định khi gặp ở đối cung Nô Bộc, không mở sang hai cung tam hợp Tật Ách và Điền Trạch) đồng thời ghi nhận rõ cách đọc rộng theo tam phương tứ chính của các trường phái khác là phương án mở.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Hỏa Tinh cùng ít nhất một sao trong nhóm Liêm Trinh, Thất Sát, Phá Quân, Linh Tinh tọa thủ ngay tại cung Huynh Đệ. Ý nghĩa chung của sao Hỏa Tinh xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Huynh Đệ (mục Hỏa Tinh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6aG9hX3Rpbmg6cXVhbl9sb2M6Mg",
+      "publication": "released",
+      "contentDigest": "adae6cf05f3728053122e2cecd911f825902d2b5807128ef681d289d79e47c40",
+      "publicContent": {
+        "starId": "hoa_tinh",
+        "palace": "quan_loc",
+        "cohostStarIds": [],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Quan Lộc), khi Hỏa Tinh tại cung Quan Lộc hội cùng Tử Vi và Tham Lang thì sách cổ luận công danh sự nghiệp là cách tốt.",
+          "Vế mở đầu nói về sớm thành bại, muộn toại tâm (liên quan giai đoạn thời vận) và vế cuối hãm địa bất mỹ (liên quan miếu hãm của Hỏa Tinh) đều được giữ riêng ở mức chưa xác định, không gộp vào vế nguyên cục này."
+        ],
+        "conditionVi": "Hỏa Tinh, Tử Vi và Tham Lang cùng tọa thủ ngay tại cung Quan Lộc (cặp Tử Vi – Tham Lang đồng cung tại Mão hoặc Dậu). Việc mã hóa vế hội Tử Vi Tham Lang cát theo điều kiện đồng thời có cả hai sao Tử Vi và Tham Lang (thay vì chỉ gặp một trong hai sao) và yêu cầu đồng cung tại bản cung Quan Lộc (thay vì hội chiếu tam phương tứ chính) là quy ước thu hẹp của ứng dụng, giới hạn kích hoạt xác định vào hai cung Mão và Dậu. Theo quy ước chữ hội trên cả hai sao, trạng thái chưa xác định xảy ra khi cả Tử Vi và Tham Lang đều nằm trong phạm vi tam phương tứ chính của Quan Lộc (Quan Lộc, đối cung Phu Thê, hai cung tam hợp Mệnh và Tài Bạch) nhưng ít nhất một trong hai sao không nằm ngay tại Quan Lộc.",
+        "exclusionVi": "Nếu bất kỳ sao nào trong hai sao Tử Vi hoặc Tham Lang nằm hoàn toàn ngoài tam phương tứ chính của cung Quan Lộc (Quan Lộc, đối cung Phu Thê, hai cung tam hợp Mệnh và Tài Bạch) — kể cả khi sao còn lại đang ở đối cung hay tam hợp — thì điều kiện này ghi nhận không kích hoạt. Trạng thái giữ ở mức chưa xác định chỉ xảy ra khi cả hai sao Tử Vi và Tham Lang đều nằm trong tam phương tứ chính của Quan Lộc nhưng có ít nhất một sao không ở ngay bản cung Quan Lộc (ví dụ cặp Tử Vi – Tham Lang cùng đồng cung tại đối cung Phu Thê ở Dậu khi Hỏa Tinh ở Quan Lộc tại Mão). Vì mục này không có điều kiện loại trừ tự động và Hỏa Tinh chưa có bảng miếu hãm áp dụng, vế cuối hãm địa bất mỹ và vế mở đầu theo thời vận (sớm thành bại, muộn công danh toại tâm) đều không tự động chặn mục cát này hiển thị.",
+        "cautionVi": "Đây là lời luận truyền thống về cách cục công danh trên lá số nguyên cục, không phải bảo đảm tuyệt đối về nghề nghiệp hay thăng tiến.",
+        "sourceExplanationVi": "Ứng dụng tách riêng vế nguyên cục hội Tử Vi Tham Lang cát và mã hóa theo điều kiện đồng thời cả hai sao Tử Vi và Tham Lang cùng đồng cung với Hỏa Tinh tại Quan Lộc (giới hạn vào Mão hoặc Dậu); cả hai lựa chọn (đọc kết hợp cả hai sao thay vì tuyển chọn một trong hai, và yêu cầu bản cung đồng cung trong khi giữ tam phương tứ chính ở mức chưa xác định) đều là quy ước thu hẹp của dự án chứ không phải cách đọc duy nhất của chữ hội trong cổ học. Vế sớm muộn theo thời vận và vế hãm địa của Hỏa Tinh giữ nguyên chưa xác định.",
+        "relationNoticeVi": "Lời luận chỉ kích hoạt xác định khi Hỏa Tinh, Tử Vi và Tham Lang cùng tọa thủ tại cung Quan Lộc. Ý nghĩa chung của sao Hỏa Tinh xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Quan Lộc (mục Hỏa Tinh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6bGluaF90aW5oOmRpZW5fdHJhY2g6Mg",
+      "publication": "released",
+      "contentDigest": "047dab3e40a4dc47b52d6e9aa5c58d286a75b978592b50634f04f5fc807e79b7",
+      "publicContent": {
+        "starId": "linh_tinh",
+        "palace": "dien_trach",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Điền Trạch), Linh Tinh tọa thủ tại cung Điền Trạch mang ý thoái tổ, tức khó giữ trọn vẹn điền sản tổ nghiệp để lại.",
+          "Vế nhập miếu gia cát tinh tự tạo lập được nhà đất chưa được mã hóa dương tính vì Linh Tinh chưa có bảng miếu hãm áp dụng, nhưng khi có cát tinh đồng cung thì vế thoái tổ gốc này được loại trừ thận trọng; vế kiến Không Kiếp toàn vô được tách thành mục riêng."
+        ],
+        "conditionVi": "Linh Tinh tọa thủ tại cung Điền Trạch.",
+        "exclusionVi": "Loại trừ vế thoái tổ gốc khi có cát tinh thuộc tập quy ước đồng cung tại Điền Trạch (nhằm không bỏ sót khả năng giảm nhẹ ở vế nhập miếu gia cát tinh vốn chưa xác định độ sáng của Linh Tinh). Quy ước tập cát tinh trong ứng dụng gồm Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt và Thiên Mã (tự loại trừ sao chủ và đồng cung đã nêu); các cát tinh mở rộng như Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm chưa được gộp tự động và được giữ ở mức chưa xác định. Quy ước vùng ảnh hưởng với chữ gia hoặc kiến trong ứng dụng kiểm tra sự hiện diện ngay tại bản cung; nếu sao liên quan chỉ nằm ở cung đối diện thì giữ chưa xác định, còn nếu chỉ nằm ở tam phương thì ghi nhận không kích hoạt điều kiện bản cung.",
+        "cautionVi": "Đây là lời luận truyền thống trong sách cổ về điền sản và gia nghiệp, chỉ mang tính tham khảo biểu trưng chứ không phải kết luận tuyệt đối về tài sản đất đai.",
+        "sourceExplanationVi": "Lời gốc viết Linh Tinh thoái tổ; quy ước phòng ngừa của ứng dụng tự động loại trừ vế bất lợi gốc nếu có cát tinh đồng cung để giữ tính thận trọng khi độ sáng Linh Tinh chưa được áp dụng. Quy ước tập cát tinh trong ứng dụng gồm Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt và Thiên Mã (tự loại trừ sao chủ và đồng cung đã nêu); các cát tinh mở rộng như Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm chưa được gộp tự động và được giữ ở mức chưa xác định.",
+        "relationNoticeVi": "Lời luận áp dụng khi Linh Tinh tọa thủ tại cung Điền Trạch và không có cát tinh đồng cung. Ý nghĩa chung của sao Linh Tinh xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Điền Trạch (mục Linh Tinh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6bGluaF90aW5oOmRpZW5fdHJhY2g6Mw",
+      "publication": "released",
+      "contentDigest": "6a47332131364b2d292bd7e23da175dab4fc9bf3dc54219300cd4f97ce15928c",
+      "publicContent": {
+        "starId": "linh_tinh",
+        "palace": "dien_trach",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Điền Trạch), khi Linh Tinh tọa thủ tại cung Điền Trạch mà gặp Địa Không hoặc Địa Kiếp đồng cung thì sách cổ luận là toàn vô, tức hoàn toàn không có điền sản.",
+          "Vế nhập miếu gia cát tinh trong cùng dòng hiện giữ ở trạng thái chưa xác định vì Linh Tinh chưa có bảng miếu hãm áp dụng."
+        ],
+        "conditionVi": "Linh Tinh tọa thủ tại cung Điền Trạch và có Địa Không hoặc Địa Kiếp đồng cung ngay tại bản cung. Quy ước vùng ảnh hưởng với chữ gia hoặc kiến trong ứng dụng kiểm tra sự hiện diện ngay tại bản cung; nếu sao liên quan chỉ nằm ở cung đối diện thì giữ chưa xác định, còn nếu chỉ nằm ở tam phương thì ghi nhận không kích hoạt điều kiện bản cung.",
+        "exclusionVi": "Khi cung Điền Trạch không có Địa Không và Địa Kiếp đồng cung với Linh Tinh thì vế này không kích hoạt; nếu Địa Không hoặc Địa Kiếp chỉ nằm ở cung đối diện thì giữ ở trạng thái chưa xác định.",
+        "cautionVi": "Đây là lời luận truyền thống trong sách cổ mang sắc thái bất lợi nặng về điền sản, được giữ trung thực nguyên văn nhưng không phải khẳng định tuyệt đối về tài sản nhà đất trong thực tế.",
+        "sourceExplanationVi": "Địa Không và Địa Kiếp là cặp Không Kiếp an theo giờ sinh, tách biệt hoàn toàn với Thiên Không an theo địa chi năm sinh. Quy ước vùng ảnh hưởng với chữ gia hoặc kiến trong ứng dụng kiểm tra sự hiện diện ngay tại bản cung; nếu sao liên quan chỉ nằm ở cung đối diện thì giữ chưa xác định, còn nếu chỉ nằm ở tam phương thì ghi nhận không kích hoạt điều kiện bản cung.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Linh Tinh cùng Địa Không hoặc Địa Kiếp tọa thủ ngay tại cung Điền Trạch. Ý nghĩa chung của sao Linh Tinh xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Điền Trạch (mục Linh Tinh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6bGluaF90aW5oOm5vX2JvYzoy",
+      "publication": "released",
+      "contentDigest": "8379ed60d1729b5622cc6524eda774d11c44a361715bf4273e9ba970a04402a4",
+      "publicContent": {
+        "starId": "linh_tinh",
+        "palace": "no_boc",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Nô Bộc), khi Linh Tinh độc thủ tại cung Nô Bộc thì sách cổ luận bộ hạ, người giúp việc thiếu đắc lực và dễ oán hận chủ nhân.",
+          "Vế hội cát tinh nhập miếu trợ chủ vệ gia chưa được mã hóa vì Linh Tinh chưa có bảng miếu hãm áp dụng; vế gia Không Kiếp Hao Kỵ được tách thành luận giải riêng."
+        ],
+        "conditionVi": "Linh Tinh độc thủ tại cung Nô Bộc. Quy ước độc thủ (đơn cư) trong ứng dụng kiểm tra sao chủ tọa thủ tại cung mà không có bất kỳ chính tinh nào trong 14 chính tinh và không có phụ tinh nào trong nhóm 13 phụ tinh chủ chốt đồng cung; nếu có phụ tinh khác thuộc nhóm này đi cùng thì trạng thái giữ ở mức chưa xác định.",
+        "exclusionVi": "Khi cung Nô Bộc có chính tinh hoặc phụ tinh chủ chốt khác đồng cung thì vế độc thủ không kích hoạt. Vế hội cát tinh nhập miếu giữ nguyên chưa xác định.",
+        "cautionVi": "Đây là lời luận truyền thống trong sách cổ về quan hệ chủ tớ và cộng sự, không phải nhận định tuyệt đối về nhân phẩm hay lòng trung thành của người cộng tác.",
+        "sourceExplanationVi": "Câu sách cổ nêu trực diện trạng thái bất đắc lực và hận chủ khi Linh Tinh đứng một mình tại Nô Bộc. Quy ước độc thủ (đơn cư) trong ứng dụng kiểm tra sao chủ tọa thủ tại cung mà không có bất kỳ chính tinh nào trong 14 chính tinh và không có phụ tinh nào trong nhóm 13 phụ tinh chủ chốt đồng cung; nếu có phụ tinh khác thuộc nhóm này đi cùng thì trạng thái giữ ở mức chưa xác định.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Linh Tinh độc thủ ngay tại cung Nô Bộc. Ý nghĩa chung của sao Linh Tinh xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Nô Bộc (mục Linh Tinh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6bGluaF90aW5oOm5vX2JvYzoz",
+      "publication": "released",
+      "contentDigest": "09923b3ba33d864ae899df7cb6fa81039a348e179bdae47a6d7aeccc5411a697",
+      "publicContent": {
+        "starId": "linh_tinh",
+        "palace": "no_boc",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Nô Bộc), khi Linh Tinh tọa thủ tại cung Nô Bộc mà có thêm Địa Không, Địa Kiếp, Đại Hao, Tiểu Hao hoặc Hóa Kỵ đồng cung thì sách cổ luận bộ hạ, người giúp việc hoàn toàn kém đắc lực.",
+          "Vế hội cát tinh nhập miếu trong cùng dòng vẫn giữ ở trạng thái chưa xác định do chưa có bảng miếu hãm áp dụng cho Linh Tinh."
+        ],
+        "conditionVi": "Linh Tinh tọa thủ tại cung Nô Bộc và có ít nhất một sao trong nhóm Địa Không, Địa Kiếp, Đại Hao, Tiểu Hao hoặc Hóa Kỵ đồng cung ngay tại bản cung. Quy ước ứng dụng gắn chữ Hao với cặp Đại Hao – Tiểu Hao thuộc vòng Bác Sĩ; các trường phái cổ học khác còn có cách hiểu chữ Hao là Tuế Phá (vòng Thái Tuế), là hóa khí Hao của Phá Quân, hoặc chỉ tính riêng Đại Hao. Về vùng ảnh hưởng, bốn sao Địa Không, Địa Kiếp, Đại Hao và Tiểu Hao được kiểm tra tại bản cung Nô Bộc để kích hoạt, giữ chưa xác định nếu vắng ở bản cung nhưng xuất hiện ở đối cung (Huynh Đệ), và không kích hoạt nếu chỉ nằm ở tam hợp; riêng Hóa Kỵ được kiểm tra nghiêm ngặt chỉ tại bản cung Nô Bộc (nếu Hóa Kỵ chỉ ở đối cung Huynh Đệ và bốn sao Không, Kiếp, Hao đều vắng ở bản cung lẫn đối cung thì ghi nhận không kích hoạt chứ không giữ chưa xác định). Về bất đồng bảng Tứ Hóa theo thiên can năm sinh, vì điều kiện là dạng tuyển chọn nên sự bất đồng an Hóa Kỵ chỉ làm kết quả chuyển sang chưa xác định khi không có Không, Kiếp hay Hao tại Nô Bộc và sự khác biệt giữa các bảng Tứ Hóa thực sự làm thay đổi việc Hóa Kỵ có rơi vào cung Nô Bộc hay không.",
+        "exclusionVi": "Khi cung Nô Bộc không có Địa Không, Địa Kiếp, Đại Hao, Tiểu Hao hay Hóa Kỵ đồng cung với Linh Tinh: nếu đối cung Huynh Đệ có ít nhất một trong bốn sao Địa Không, Địa Kiếp, Đại Hao, Tiểu Hao, hoặc nếu bốn sao đó đều vắng ở bản cung và sự bất đồng giữa các bảng Tứ Hóa theo thiên can năm sinh thực sự làm thay đổi việc Hóa Kỵ có rơi vào cung Nô Bộc hay không, thì giữ trạng thái chưa xác định. Trường hợp bốn sao Không, Kiếp, Hao đều vắng ở cả Nô Bộc lẫn đối cung Huynh Đệ và Hóa Kỵ không rơi vào bản cung Nô Bộc (kể cả khi Hóa Kỵ nằm ở đối cung Huynh Đệ hoặc các sao trên chỉ nằm ở tam hợp) thì mục này ghi nhận không kích hoạt.",
+        "cautionVi": "Đây là lời luận truyền thống mang tính tham khảo biểu trưng về quan hệ cộng sự và người hỗ trợ, không phải đánh giá tuyệt đối về từng cá nhân.",
+        "sourceExplanationVi": "Sách cổ liệt kê nhóm Không, Kiếp, Hao, Kỵ đi cùng Linh Tinh. Quy ước ứng dụng gắn chữ Hao với cặp Đại Hao – Tiểu Hao thuộc vòng Bác Sĩ; các trường phái cổ học khác còn có cách hiểu chữ Hao là Tuế Phá (vòng Thái Tuế), là hóa khí Hao của Phá Quân, hoặc chỉ tính riêng Đại Hao. Về vùng đánh giá, bốn sao Địa Không, Địa Kiếp, Đại Hao, Tiểu Hao theo quy ước bản cung và đối cung chưa xác định, còn Hóa Kỵ kiểm tra nghiêm ngặt chỉ tại bản cung Nô Bộc (bất đồng Tứ Hóa theo thiên can chỉ giữ chưa xác định khi thực sự làm đổi kết quả Hóa Kỵ tại bản cung trong trường hợp vắng Không, Kiếp, Hao).",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Linh Tinh cùng Địa Không, Địa Kiếp, Đại Hao, Tiểu Hao hoặc Hóa Kỵ tọa thủ ngay tại cung Nô Bộc. Ý nghĩa chung của sao Linh Tinh xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Nô Bộc (mục Linh Tinh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6bGluaF90aW5oOnF1YW5fbG9jOjI",
+      "publication": "released",
+      "contentDigest": "7a0700fa7946ed344984e3dfb4a73a8cb676ef3a93bae45f0c3c913b088f364a",
+      "publicContent": {
+        "starId": "linh_tinh",
+        "palace": "quan_loc",
+        "cohostStarIds": [],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Quan Lộc), khi Linh Tinh tọa thủ tại cung Quan Lộc mà được gia thêm các cát tinh đồng cung thì sách cổ luận sự nghiệp chủ về quyền quý.",
+          "Hai vế mở đầu về độc thủ vượng cung cát và hãm địa bất mỹ chưa được mã hóa vì Linh Tinh chưa có bảng miếu hãm áp dụng; chữ chư cát tinh trong bản cổ được đánh giá theo quy ước hiện diện cát tinh bản cung mà không tự đặt ngưỡng số lượng sao."
+        ],
+        "conditionVi": "Linh Tinh tọa thủ tại cung Quan Lộc và có cát tinh thuộc tập quy ước đồng cung ngay tại bản cung. Quy ước tập cát tinh trong ứng dụng gồm Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt và Thiên Mã (tự loại trừ sao chủ và đồng cung đã nêu); các cát tinh mở rộng như Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm chưa được gộp tự động và được giữ ở mức chưa xác định. Quy ước vùng ảnh hưởng với chữ gia hoặc kiến trong ứng dụng kiểm tra sự hiện diện ngay tại bản cung; nếu sao liên quan chỉ nằm ở cung đối diện thì giữ chưa xác định, còn nếu chỉ nằm ở tam phương thì ghi nhận không kích hoạt điều kiện bản cung.",
+        "exclusionVi": "Khi cung Quan Lộc không có cát tinh thuộc tập quy ước đi cùng Linh Tinh thì vế này không áp dụng. Các vế vượng cung và hãm địa của Linh Tinh giữ nguyên chưa xác định.",
+        "cautionVi": "Đây là lời luận truyền thống trong sách cổ về công danh và chức vị, không phải bảo chứng tuyệt đối về địa vị xã hội hay quyền lực.",
+        "sourceExplanationVi": "Sách cổ viết gia chư cát tinh quyền quý; ứng dụng không tự đặt ngưỡng phải có bao nhiêu cát tinh mà đánh giá theo tập cát tinh quy ước đồng cung. Quy ước tập cát tinh trong ứng dụng gồm Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt và Thiên Mã (tự loại trừ sao chủ và đồng cung đã nêu); các cát tinh mở rộng như Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm chưa được gộp tự động và được giữ ở mức chưa xác định.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Linh Tinh và cát tinh cùng tọa thủ tại cung Quan Lộc. Ý nghĩa chung của sao Linh Tinh xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Quan Lộc (mục Linh Tinh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6bGluaF90aW5oOnR1X3R1Yzoy",
+      "publication": "released",
+      "contentDigest": "d85c6657010ce7bc6a8223629e35cb93d0caffb9059907b218c5f8fb71ee2a2f",
+      "publicContent": {
+        "starId": "linh_tinh",
+        "palace": "tu_tuc",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tử Tức), khi Linh Tinh độc thủ tại cung Tử Tức thì sách cổ luận đường con cái dễ rơi vào cảnh cô đơn, ít con.",
+          "Hai vế tiếp theo về gia cát tinh nhập miếu khả hứa thứ xuất (cần độ sáng Linh Tinh) và xem đối cung nhiều cát tinh có hai ba người (cần ngưỡng số lượng sao ở đối cung) đều giữ ở trạng thái chưa xác định."
+        ],
+        "conditionVi": "Linh Tinh độc thủ tại cung Tử Tức. Quy ước độc thủ (đơn cư) trong ứng dụng kiểm tra sao chủ tọa thủ tại cung mà không có bất kỳ chính tinh nào trong 14 chính tinh và không có phụ tinh nào trong nhóm 13 phụ tinh chủ chốt đồng cung; nếu có phụ tinh khác thuộc nhóm này đi cùng thì trạng thái giữ ở mức chưa xác định.",
+        "exclusionVi": "Khi cung Tử Tức có chính tinh hoặc phụ tinh chủ chốt khác đồng cung với Linh Tinh thì điều kiện độc thủ không thỏa mãn. Các vế gia cát tinh nhập miếu và đối cung nhiều cát tinh giữ nguyên chưa xác định.",
+        "cautionVi": "Đây là lời luận truyền thống trong sách cổ về đường con cái, hoàn toàn không phải dự đoán y khoa hay kết luận tuyệt đối về sinh sản hay số lượng con cái.",
+        "sourceExplanationVi": "Câu mở đầu nêu rõ Linh Tinh độc thủ thì cô đơn; phần luận về miếu địa và đối cung nhiều cát tinh chưa có quy ước áp dụng nên được giữ tách biệt. Quy ước độc thủ (đơn cư) trong ứng dụng kiểm tra sao chủ tọa thủ tại cung mà không có bất kỳ chính tinh nào trong 14 chính tinh và không có phụ tinh nào trong nhóm 13 phụ tinh chủ chốt đồng cung; nếu có phụ tinh khác thuộc nhóm này đi cùng thì trạng thái giữ ở mức chưa xác định.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Linh Tinh độc thủ ngay tại cung Tử Tức. Ý nghĩa chung của sao Linh Tinh xem tại mục kiến thức chung về sao. Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tử Tức (mục Linh Tinh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6bGluaF90aW5oOmh1eW5oX2RlOjI",
+      "publication": "released",
+      "contentDigest": "eba4f17e7215f382b206d315c7a046f813a9575728bed6683236d5a08ece3914",
+      "publicContent": {
+        "starId": "linh_tinh",
+        "palace": "huynh_de",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Huynh Đệ), khi Linh Tinh tọa thủ tại cung Huynh Đệ mà có thêm Kình Dương, Đà La, Hỏa Tinh, Địa Không hoặc Địa Kiếp đồng cung thì sách cổ luận cảnh toàn vô, tức hiếm hoặc không có anh em nương tựa.",
+          "Vế mở đầu trong cùng câu về Linh Tinh nhập miếu tương sinh có anh em chưa được mã hóa vì tuy quy ước tương sinh tại cung Dần có áp dụng cho Linh Tinh nhưng điều kiện nhập miếu đi kèm vẫn chưa có bảng miếu hãm cho Linh Tinh."
+        ],
+        "conditionVi": "Linh Tinh tọa thủ tại cung Huynh Đệ và có ít nhất một sao trong nhóm Kình Dương, Đà La, Hỏa Tinh, Địa Không, Địa Kiếp đồng cung ngay tại bản cung. Quy ước vùng ảnh hưởng với chữ gia hoặc kiến trong ứng dụng kiểm tra sự hiện diện ngay tại bản cung; nếu sao liên quan chỉ nằm ở cung đối diện thì giữ chưa xác định, còn nếu chỉ nằm ở tam phương thì ghi nhận không kích hoạt điều kiện bản cung.",
+        "exclusionVi": "Khi cung Huynh Đệ không có sao nào trong năm sát tinh kể trên đồng cung với Linh Tinh thì vế này không kích hoạt; nếu sao chỉ nằm ở cung đối diện thì giữ chưa xác định. Vế nhập miếu tương sinh ở đầu dòng giữ nguyên chưa xác định.",
+        "cautionVi": "Đây là lời luận truyền thống trong sách cổ mang sắc thái bất lợi mạnh về huynh đệ, được giữ nguyên ý cổ văn nhưng không phải khẳng định tuyệt đối về số lượng anh chị em thực tế.",
+        "sourceExplanationVi": "Vế gia Dương Đà Hỏa Không Kiếp toàn vô không phụ thuộc độ sáng hay tương sinh nên được tách độc lập khỏi vế nhập miếu tương sinh ở đầu câu. Quy ước vùng ảnh hưởng với chữ gia hoặc kiến trong ứng dụng kiểm tra sự hiện diện ngay tại bản cung; nếu sao liên quan chỉ nằm ở cung đối diện thì giữ chưa xác định, còn nếu chỉ nằm ở tam phương thì ghi nhận không kích hoạt điều kiện bản cung.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Linh Tinh cùng ít nhất một sao trong nhóm Kình Dương, Đà La, Hỏa Tinh, Địa Không, Địa Kiếp tọa thủ ngay tại cung Huynh Đệ. Ý nghĩa chung của sao Linh Tinh xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Huynh Đệ (mục Linh Tinh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGFfcGh1OnF1YW5fbG9jOjI",
+      "publication": "released",
+      "contentDigest": "4778b3a1378f85f430a2931fb2eaaad2b838460ecf862b735788899f5a20db10",
+      "publicContent": {
+        "starId": "ta_phu",
+        "palace": "quan_loc",
+        "cohostStarIds": [],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Quan Lộc), khi Tả Phù tọa thủ cung Quan Lộc, có cát tinh đồng cung và không gặp Lục Sát tại bản cung thì sách cổ luận phong thái trong sạch, theo đường văn hay võ đều tốt đẹp.",
+          "Vế mở đầu về Tả Phù nhập miếu văn võ chi tài, võ chức tối vượng, bất lợi văn nhân chưa được mã hóa vì Tả Phù chưa có bảng miếu hãm áp dụng; vế kiến Lục Sát tiến thoái thanh danh được tách thành mục riêng."
+        ],
+        "conditionVi": "Tả Phù tọa thủ tại cung Quan Lộc và có cát tinh thuộc tập quy ước đồng cung ngay tại bản cung (theo quy ước chữ hội, nếu cát tinh chỉ nằm ở tam phương hay đối cung thì giữ chưa xác định). Quy ước tập cát tinh trong ứng dụng gồm Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt và Thiên Mã (tự loại trừ sao chủ và đồng cung đã nêu); các cát tinh mở rộng như Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm chưa được gộp tự động và được giữ ở mức chưa xác định. Quy ước chữ hội trong ứng dụng kích hoạt xác định khi sao liên quan đồng cung tại bản cung, và giữ chưa xác định nếu sao chỉ xuất hiện ở cung đối diện hoặc tam phương.",
+        "exclusionVi": "Loại trừ khi cung Quan Lộc có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp đồng cung (vế tiến thoái thanh danh ở cuối dòng); nếu sát tinh chỉ nằm ở cung đối diện thì giữ chưa xác định. Vế nhập miếu đầu câu giữ nguyên chưa xác định.",
+        "cautionVi": "Đây là lời luận truyền thống về khuynh hướng nghề nghiệp và phẩm chất công danh, mang tính tham khảo biểu trưng chứ không phải bảo chứng tuyệt đối.",
+        "sourceExplanationVi": "Tả Phù tự loại trừ khỏi tập cát tinh nên cần thêm ít nhất một cát tinh khác thuộc tập quy ước đồng cung tại Quan Lộc. Quy ước tập cát tinh trong ứng dụng gồm Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt và Thiên Mã (tự loại trừ sao chủ và đồng cung đã nêu); các cát tinh mở rộng như Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm chưa được gộp tự động và được giữ ở mức chưa xác định.",
+        "relationNoticeVi": "Lời luận chỉ kích hoạt xác định khi Tả Phù và cát tinh khác cùng tọa thủ tại cung Quan Lộc và không có Lục Sát đồng cung. Ý nghĩa chung của sao Tả Phù xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Quan Lộc (mục Tả Phù).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGFfcGh1OnF1YW5fbG9jOjM",
+      "publication": "released",
+      "contentDigest": "23ab0a88a35dcfa905f2cd4d1f9ce8f9bcbbd5d0bee5450416a8dd52977d925a",
+      "publicContent": {
+        "starId": "ta_phu",
+        "palace": "quan_loc",
+        "cohostStarIds": [],
+        "polarity": "mixed",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Quan Lộc), khi Tả Phù tọa thủ tại cung Quan Lộc mà gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp đồng cung thì sách cổ luận danh tiếng sự nghiệp có lúc tiến lúc lui, khó giữ ổn định một chiều.",
+          "Vế nhập miếu ở đầu dòng chưa được mã hóa vì Tả Phù chưa có bảng miếu hãm áp dụng; vế hội cát tinh thanh liêm được tách thành mục riêng."
+        ],
+        "conditionVi": "Tả Phù tọa thủ tại cung Quan Lộc và có ít nhất một sao trong nhóm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp đồng cung ngay tại bản cung. Quy ước vùng ảnh hưởng với chữ gia hoặc kiến trong ứng dụng kiểm tra sự hiện diện ngay tại bản cung; nếu sao liên quan chỉ nằm ở cung đối diện thì giữ chưa xác định, còn nếu chỉ nằm ở tam phương thì ghi nhận không kích hoạt điều kiện bản cung.",
+        "exclusionVi": "Khi cung Quan Lộc không có sao nào trong Lục Sát đồng cung với Tả Phù thì vế này không kích hoạt; nếu sát tinh chỉ nằm ở cung đối diện thì giữ chưa xác định.",
+        "cautionVi": "Đây là lời luận truyền thống mang tính hai chiều về sự thăng trầm danh tiếng, không phải dự đoán tuyệt đối về sự nghiệp.",
+        "sourceExplanationVi": "Sắc thái tiến thoái thanh danh giữ nguyên tính dao động lên xuống của nguyên văn thay vì quy giản một chiều. Quy ước vùng ảnh hưởng với chữ gia hoặc kiến trong ứng dụng kiểm tra sự hiện diện ngay tại bản cung; nếu sao liên quan chỉ nằm ở cung đối diện thì giữ chưa xác định, còn nếu chỉ nằm ở tam phương thì ghi nhận không kích hoạt điều kiện bản cung.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Tả Phù cùng ít nhất một sao trong Lục Sát tọa thủ ngay tại cung Quan Lộc. Ý nghĩa chung của sao Tả Phù xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Quan Lộc (mục Tả Phù).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGFfcGh1OnBodWNfZHVjOjI",
+      "publication": "released",
+      "contentDigest": "aeb6dd2fab04af61507f0be11c70949a4144aeec805e9f4acd508e9b68505358",
+      "publicContent": {
+        "starId": "ta_phu",
+        "palace": "phuc_duc",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phúc Đức), khi Tả Phù tọa thủ tại cung Phúc Đức mà có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp đồng cung thì sách cổ luận phải chịu cảnh tân cần, vất vả lo toan.",
+          "Vế mở đầu của dòng sách về gia cát tinh hưởng phúc và độc thủ vãn niên an ninh có điểm ngắt câu còn tranh luận giữa hai cách chấm câu cổ văn nên được giữ ở trạng thái chưa xác định, chỉ mã hóa vế sát tinh rõ nghĩa ở cuối câu."
+        ],
+        "conditionVi": "Tả Phù tọa thủ tại cung Phúc Đức và có ít nhất một sao trong nhóm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp đồng cung ngay tại bản cung. Quy ước vùng ảnh hưởng với chữ gia hoặc kiến trong ứng dụng kiểm tra sự hiện diện ngay tại bản cung; nếu sao liên quan chỉ nằm ở cung đối diện thì giữ chưa xác định, còn nếu chỉ nằm ở tam phương thì ghi nhận không kích hoạt điều kiện bản cung.",
+        "exclusionVi": "Khi cung Phúc Đức không có sao nào trong Lục Sát đồng cung với Tả Phù thì vế này không kích hoạt; nếu sát tinh chỉ nằm ở cung đối diện thì giữ chưa xác định. Vế đầu dòng có ngắt câu còn mở được giữ nguyên chưa xác định.",
+        "cautionVi": "Đây là lời luận truyền thống trong sách cổ về trạng thái tâm ý và mức độ nhàn nhã, chỉ mang tính tham khảo biểu trưng.",
+        "sourceExplanationVi": "Chỉ vế cuối gia Lục Sát tân cần có cấu trúc rõ ràng được đưa vào đánh giá; phần đầu dòng chưa thống nhất ngắt câu giữa gia cát tinh và độc thủ được giữ tách bạch. Quy ước vùng ảnh hưởng với chữ gia hoặc kiến trong ứng dụng kiểm tra sự hiện diện ngay tại bản cung; nếu sao liên quan chỉ nằm ở cung đối diện thì giữ chưa xác định, còn nếu chỉ nằm ở tam phương thì ghi nhận không kích hoạt điều kiện bản cung.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Tả Phù cùng ít nhất một sao trong Lục Sát tọa thủ ngay tại cung Phúc Đức. Ý nghĩa chung của sao Tả Phù xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phúc Đức (mục Tả Phù).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGFfcGh1OnR1X3R1Yzoz",
+      "publication": "released",
+      "contentDigest": "49c79e4afa3f9369d9dbcdaae863427b4795b78e7986ae9e9acd77968b3c1a54",
+      "publicContent": {
+        "starId": "ta_phu",
+        "palace": "tu_tuc",
+        "cohostStarIds": [
+          "tu_vi",
+          "thien_phu"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tử Tức), khi Tả Phù đồng cung cùng Tử Vi, Thiên Phủ và thêm cát tinh ngay tại cung Tử Tức, không bị Lục Sát phá cách, thì sách cổ luận chủ về sinh con quý hiển.",
+          "Vế cuối trong cùng câu về Phá Sát và Lục Sát hiện giữ ở trạng thái chưa xác định do cụm Phá Sát chưa mở quy ước; tuy nhiên Lục Sát đồng cung vẫn được loại trừ thận trọng khỏi vế cát này."
+        ],
+        "conditionVi": "Tả Phù, Tử Vi, Thiên Phủ cùng ít nhất một cát tinh khác thuộc tập quy ước đồng cung ngay tại cung Tử Tức (Tử Vi và Thiên Phủ đồng cung tại Dần hoặc Thân). Quy ước tập cát tinh trong ứng dụng gồm Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt và Thiên Mã (tự loại trừ sao chủ và đồng cung đã nêu); các cát tinh mở rộng như Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm chưa được gộp tự động và được giữ ở mức chưa xác định. Quy ước vùng ảnh hưởng với chữ gia hoặc kiến trong ứng dụng kiểm tra sự hiện diện ngay tại bản cung; nếu sao liên quan chỉ nằm ở cung đối diện thì giữ chưa xác định, còn nếu chỉ nằm ở tam phương thì ghi nhận không kích hoạt điều kiện bản cung.",
+        "exclusionVi": "Loại trừ khi cung Tử Tức có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp đồng cung; nếu sát tinh chỉ nằm ở cung đối diện thì giữ chưa xác định. Vế kiến Phá Sát ở cuối dòng giữ nguyên chưa xác định.",
+        "cautionVi": "Đây là lời luận truyền thống trong sách cổ về phúc khí con cái, không phải dự đoán tuyệt đối về năng lực, địa vị hay đường sinh nở.",
+        "sourceExplanationVi": "Tả Phù tự loại trừ khỏi tập cát tinh nên cần thêm cát tinh khác thuộc tập quy ước đồng cung cùng Tử Vi và Thiên Phủ tại Tử Tức; ứng dụng không tự đặt ngưỡng số lượng cho chữ chư cát tinh. Quy ước tập cát tinh trong ứng dụng gồm Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt và Thiên Mã (tự loại trừ sao chủ và đồng cung đã nêu); các cát tinh mở rộng như Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm chưa được gộp tự động và được giữ ở mức chưa xác định.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Tả Phù, Tử Vi, Thiên Phủ và cát tinh khác cùng tọa thủ tại cung Tử Tức và không có Lục Sát đồng cung. Ý nghĩa chung của sao Tả Phù xem tại mục kiến thức chung về sao. Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tử Tức (mục Tả Phù).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dmFuX3h1b25nOm5vX2JvYzoy",
+      "publication": "released",
+      "contentDigest": "cc76e647372b49a735eecdfedca657d95e6dce780fe294db33a521299f1b0ed1",
+      "publicContent": {
+        "starId": "van_xuong",
+        "palace": "no_boc",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Nô Bộc), khi Văn Xương tọa thủ tại cung Nô Bộc mà có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp đồng cung thì sách cổ luận tuy có bộ hạ hoặc người giúp việc nhưng dễ xảy ra cảnh phản chủ.",
+          "Vế mở đầu về Văn Xương nhập miếu độc thủ đắc lực trợ chủ chưa được mã hóa vì Văn Xương chưa có bảng miếu hãm được áp dụng trong ứng dụng."
+        ],
+        "conditionVi": "Văn Xương tọa thủ tại cung Nô Bộc và có ít nhất một sao trong nhóm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp đồng cung ngay tại bản cung. Quy ước vùng ảnh hưởng với chữ gia hoặc kiến trong ứng dụng kiểm tra sự hiện diện ngay tại bản cung; nếu sao liên quan chỉ nằm ở cung đối diện thì giữ chưa xác định, còn nếu chỉ nằm ở tam phương thì ghi nhận không kích hoạt điều kiện bản cung.",
+        "exclusionVi": "Khi cung Nô Bộc không có sao nào trong Lục Sát đồng cung với Văn Xương thì vế này không kích hoạt; nếu sát tinh chỉ nằm ở cung đối diện thì giữ chưa xác định. Vế nhập miếu độc thủ ở đầu dòng giữ nguyên chưa xác định.",
+        "cautionVi": "Đây là lời luận truyền thống trong sách cổ về quan hệ chủ tớ và cộng sự, không phải kết luận tuyệt đối về người cộng tác của một cá nhân.",
+        "sourceExplanationVi": "Vế gia Lục Sát tuy có nhưng phản chủ không phụ thuộc độ sáng nên được đánh giá độc lập khỏi vế nhập miếu đầu câu. Quy ước vùng ảnh hưởng với chữ gia hoặc kiến trong ứng dụng kiểm tra sự hiện diện ngay tại bản cung; nếu sao liên quan chỉ nằm ở cung đối diện thì giữ chưa xác định, còn nếu chỉ nằm ở tam phương thì ghi nhận không kích hoạt điều kiện bản cung.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Văn Xương cùng ít nhất một sao trong Lục Sát tọa thủ ngay tại cung Nô Bộc. Ý nghĩa chung của sao Văn Xương xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Nô Bộc (mục Văn Xương).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dmFuX3h1b25nOnBodV9tYXU6Mg",
+      "publication": "released",
+      "contentDigest": "ea0bd8ced3241c047669d0bbaf6189f008c1616c79bae35e981283e868af2511",
+      "publicContent": {
+        "starId": "van_xuong",
+        "palace": "phu_mau",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phụ Mẫu), khi Văn Xương tọa thủ tại cung Phụ Mẫu mà có thêm Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh đồng cung thì sách cổ luận chủ về hình khắc với cha mẹ, hoặc hao giảm tổ nghiệp, hay phải nương nhờ họ khác (nhị tính diên sinh).",
+          "Vế mở đầu về Văn Xương gia cát tinh nhập miếu vô hình chưa được mã hóa vì Văn Xương chưa có bảng miếu hãm áp dụng trong ứng dụng."
+        ],
+        "conditionVi": "Văn Xương tọa thủ tại cung Phụ Mẫu và có ít nhất một sao trong nhóm Tứ Sát gồm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh đồng cung ngay tại bản cung. Quy ước vùng ảnh hưởng với chữ gia hoặc kiến trong ứng dụng kiểm tra sự hiện diện ngay tại bản cung; nếu sao liên quan chỉ nằm ở cung đối diện thì giữ chưa xác định, còn nếu chỉ nằm ở tam phương thì ghi nhận không kích hoạt điều kiện bản cung.",
+        "exclusionVi": "Khi cung Phụ Mẫu không có sao nào trong Tứ Sát đồng cung với Văn Xương thì vế này không kích hoạt; nếu sát tinh chỉ nằm ở cung đối diện thì giữ chưa xác định. Vế gia cát tinh nhập miếu ở đầu câu giữ nguyên chưa xác định.",
+        "cautionVi": "Đây là lời luận truyền thống trong sách cổ về tương quan cha mẹ và gia nghiệp, được giữ nguyên sắc thái nghiêm khắc cổ văn nhưng tuyệt đối không phải dự đoán tuyệt đối về sức khỏe hay tuổi thọ của cha mẹ.",
+        "sourceExplanationVi": "Sách cổ nêu rõ bốn sát tinh Dương Đà Hỏa Linh (Tứ Sát) đi cùng Văn Xương tại Phụ Mẫu mà không liệt kê Không Kiếp ở vế này. Quy ước vùng ảnh hưởng với chữ gia hoặc kiến trong ứng dụng kiểm tra sự hiện diện ngay tại bản cung; nếu sao liên quan chỉ nằm ở cung đối diện thì giữ chưa xác định, còn nếu chỉ nằm ở tam phương thì ghi nhận không kích hoạt điều kiện bản cung.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Văn Xương cùng ít nhất một sao trong Tứ Sát tọa thủ ngay tại cung Phụ Mẫu. Ý nghĩa chung của sao Văn Xương xem tại mục kiến thức chung về sao. Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phụ Mẫu (mục Văn Xương).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dmFuX3h1b25nOnBodV90aGU6Mg",
+      "publication": "released",
+      "contentDigest": "cae41a35b2010b3e297cef18269c4af208924b73156203ec4c043a73c79f541a",
+      "publicContent": {
+        "starId": "van_xuong",
+        "palace": "phu_the",
+        "cohostStarIds": [
+          "thien_co",
+          "thai_am"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phu Thê), khi Văn Xương đồng cung với cặp Thiên Cơ và Thái Âm ngay tại cung Phu Thê và không bị Lục Sát xâm phạm thì sách cổ luận người bạn đời có dung mạo thanh tú, đẹp đẽ.",
+          "Vế mở đầu về vợ trẻ nội trợ thông minh và lời dặn bất nghi hãm địa trong cùng câu chưa được mã hóa vì Văn Xương chưa có bảng miếu hãm áp dụng; vế gia Lục Sát thâm kỵ được tách thành mục riêng."
+        ],
+        "conditionVi": "Văn Xương, Thiên Cơ và Thái Âm cùng tọa thủ ngay tại cung Phu Thê (cặp Thiên Cơ – Thái Âm đồng cung tại Dần hoặc Thân).",
+        "exclusionVi": "Loại trừ khi cung Phu Thê có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp đồng cung (vế gia Lục Sát thâm kỵ ở cuối dòng); nếu sát tinh chỉ nằm ở đối cung thì giữ chưa xác định. Lưu ý bất nghi hãm địa của Văn Xương chưa đánh giá được do chưa có bảng miếu hãm áp dụng cho Văn Xương.",
+        "cautionVi": "Đây là lời luận truyền thống trong sách cổ về diện mạo và duyên phối ngẫu, chỉ mang tính tham khảo biểu trưng.",
+        "sourceExplanationVi": "Chữ đồng trong Thiên Cơ Thái Âm đồng được gắn với điều kiện đồng cung tại bản cung Phu Thê; tình trạng hãm địa của Văn Xương vẫn được công bố là chưa xác định. Quy ước vùng ảnh hưởng với chữ gia hoặc kiến trong ứng dụng kiểm tra sự hiện diện ngay tại bản cung; nếu sao liên quan chỉ nằm ở cung đối diện thì giữ chưa xác định, còn nếu chỉ nằm ở tam phương thì ghi nhận không kích hoạt điều kiện bản cung.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Văn Xương, Thiên Cơ và Thái Âm cùng tọa thủ tại cung Phu Thê và không có Lục Sát đồng cung. Ý nghĩa chung của sao Văn Xương xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phu Thê (mục Văn Xương).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dmFuX3h1b25nOnBodV90aGU6Mw",
+      "publication": "released",
+      "contentDigest": "a59185e6fc3558c421e9ffb9824235e6f6132e69be138e0295c1c6c7a601810e",
+      "publicContent": {
+        "starId": "van_xuong",
+        "palace": "phu_the",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phu Thê), khi Văn Xương tọa thủ tại cung Phu Thê mà có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp đồng cung thì sách cổ luận là cách rất kỵ đối với đời sống vợ chồng.",
+          "Vế mở đầu và lời dặn bất nghi hãm địa trong cùng dòng giữ ở trạng thái chưa xác định do Văn Xương chưa có bảng miếu hãm áp dụng; vế đồng cung Thiên Cơ Thái Âm được tách thành mục riêng."
+        ],
+        "conditionVi": "Văn Xương tọa thủ tại cung Phu Thê và có ít nhất một sao trong nhóm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp đồng cung ngay tại bản cung. Quy ước vùng ảnh hưởng với chữ gia hoặc kiến trong ứng dụng kiểm tra sự hiện diện ngay tại bản cung; nếu sao liên quan chỉ nằm ở cung đối diện thì giữ chưa xác định, còn nếu chỉ nằm ở tam phương thì ghi nhận không kích hoạt điều kiện bản cung.",
+        "exclusionVi": "Khi cung Phu Thê không có sao nào trong Lục Sát đồng cung với Văn Xương thì vế này không kích hoạt; nếu sát tinh chỉ nằm ở cung đối diện thì giữ chưa xác định.",
+        "cautionVi": "Đây là lời luận truyền thống trong sách cổ về trở ngại hôn nhân, được giữ nguyên mức độ cảnh báo nhưng không phải kết luận tuyệt đối về hạnh phúc vợ chồng.",
+        "sourceExplanationVi": "Vế gia Lục Sát thâm kỵ ở cuối dòng không phụ thuộc vào bảng miếu hãm nên được đánh giá độc lập. Quy ước vùng ảnh hưởng với chữ gia hoặc kiến trong ứng dụng kiểm tra sự hiện diện ngay tại bản cung; nếu sao liên quan chỉ nằm ở cung đối diện thì giữ chưa xác định, còn nếu chỉ nằm ở tam phương thì ghi nhận không kích hoạt điều kiện bản cung.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Văn Xương cùng ít nhất một sao trong Lục Sát tọa thủ ngay tại cung Phu Thê. Ý nghĩa chung của sao Văn Xương xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phu Thê (mục Văn Xương).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dmFuX3h1b25nOnF1YW5fbG9jOjI",
+      "publication": "released",
+      "contentDigest": "c5628a6aaedd5553d7fbc0a57aa8d8af56a6b4a80aad84187b9867e7910ac4c0",
+      "publicContent": {
+        "starId": "van_xuong",
+        "palace": "quan_loc",
+        "cohostStarIds": [
+          "thien_phu",
+          "van_khuc"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Quan Lộc), khi Văn Xương đồng cung cùng Thiên Phủ và Văn Khúc ngay tại cung Quan Lộc thì sách cổ luận sự nghiệp và tài vị đều vẹn toàn, chủ phú quý song toàn.",
+          "Vế mở đầu về Văn Xương nhập miếu đồng Thái Dương gia cát Khoa Quyền Lộc chưa được mã hóa vì Văn Xương chưa có bảng miếu hãm áp dụng và có thêm tổ hợp Tứ Hóa Khoa Quyền Lộc."
+        ],
+        "conditionVi": "Văn Xương, Thiên Phủ và Văn Khúc cùng tọa thủ ngay tại cung Quan Lộc (theo quy luật an sao, cặp Văn Xương – Văn Khúc chỉ đồng cung tại Sửu hoặc Mùi theo giờ sinh Dậu hoặc Mão).",
+        "exclusionVi": "Khi cung Quan Lộc thiếu Thiên Phủ hoặc thiếu Văn Khúc đồng cung với Văn Xương thì vế này không kích hoạt. Vế mở đầu về nhập miếu đồng Thái Dương và Khoa Quyền Lộc giữ nguyên chưa xác định.",
+        "cautionVi": "Đây là lời luận truyền thống trong sách cổ về cách cục công danh tài lộc, không phải cam kết tuyệt đối về sự giàu sang hay chức vị.",
+        "sourceExplanationVi": "Quy ước cặp đồng cung Xương – Khúc chỉ cho phép kích hoạt khi cả Văn Xương lẫn Văn Khúc thực sự cùng tọa thủ tại bản cung Quan Lộc cùng Thiên Phủ, không gộp trường hợp chiếu từ cung khác.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Văn Xương, Thiên Phủ và Văn Khúc cùng tọa thủ ngay tại cung Quan Lộc. Ý nghĩa chung của sao Văn Xương xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Quan Lộc (mục Văn Xương).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc. Mục này chỉ áp dụng dưới hình thức luận giải nhóm sao đồng cung khi cả Văn Xương, Văn Khúc và Thiên Phủ cùng tọa thủ tại cung Quan Lộc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dmFuX3h1b25nOnRhaV9iYWNoOjI",
+      "publication": "released",
+      "contentDigest": "95888a57dbd31292a80e28a032ef770bfc0c86151c5b0abaf677020782a282fd",
+      "publicContent": {
+        "starId": "van_xuong",
+        "palace": "tai_bach",
+        "cohostStarIds": [],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tài Bạch), khi Văn Xương tọa thủ cung Tài Bạch, có thêm cát tinh đồng cung và không gặp sát tinh xâm phạm thì sách cổ luận tài khí dồi dào, vượng phát.",
+          "Vế cuối câu về thế hãm địa cùng Đà Hỏa Linh Không (có chữ nghi chép nhầm ở bản nguồn và cần độ sáng Văn Xương) được giữ ở trạng thái chưa xác định; đồng thời Lục Sát đồng cung vẫn được loại trừ thận trọng khỏi vế cát này."
+        ],
+        "conditionVi": "Văn Xương tọa thủ tại cung Tài Bạch và có thêm ít nhất một cát tinh khác thuộc tập quy ước đồng cung ngay tại bản cung. Quy ước tập cát tinh trong ứng dụng gồm Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt và Thiên Mã (tự loại trừ sao chủ và đồng cung đã nêu); các cát tinh mở rộng như Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm chưa được gộp tự động và được giữ ở mức chưa xác định. Quy ước vùng ảnh hưởng với chữ gia hoặc kiến trong ứng dụng kiểm tra sự hiện diện ngay tại bản cung; nếu sao liên quan chỉ nằm ở cung đối diện thì giữ chưa xác định, còn nếu chỉ nằm ở tam phương thì ghi nhận không kích hoạt điều kiện bản cung.",
+        "exclusionVi": "Loại trừ khi cung Tài Bạch có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp đồng cung (phòng ngừa vế hãm địa gặp sát ở cuối dòng vốn chưa đánh giá được độ sáng Văn Xương); nếu sát tinh chỉ nằm ở đối cung thì giữ chưa xác định.",
+        "cautionVi": "Đây là lời luận truyền thống trong sách cổ về tài khí, chỉ mang tính tham khảo biểu trưng chứ không phải dự báo tài chính tuyệt đối.",
+        "sourceExplanationVi": "Văn Xương tự loại trừ khỏi tập cát tinh nên cần thêm cát tinh khác thuộc tập quy ước đồng cung; vế đồng cung Cự Môn được tách thành mục riêng. Quy ước tập cát tinh trong ứng dụng gồm Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt và Thiên Mã (tự loại trừ sao chủ và đồng cung đã nêu); các cát tinh mở rộng như Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm chưa được gộp tự động và được giữ ở mức chưa xác định.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Văn Xương và cát tinh khác cùng tọa thủ tại cung Tài Bạch và không có Lục Sát đồng cung. Ý nghĩa chung của sao Văn Xương xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tài Bạch (mục Văn Xương).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dmFuX3h1b25nOnRhaV9iYWNoOjM",
+      "publication": "released",
+      "contentDigest": "8ef6fc7a0eb02d17a110adc53aa68801b9eea399bf1f4216caaf01409bef5644",
+      "publicContent": {
+        "starId": "van_xuong",
+        "palace": "tai_bach",
+        "cohostStarIds": [
+          "cu_mon"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tài Bạch), khi Văn Xương đồng cung cùng Cự Môn ngay tại cung Tài Bạch và không có Lục Sát đồng cung xâm phạm thì sách cổ luận chủ về phú túc, giàu có.",
+          "Vế cuối dòng về thế hãm địa gặp sát (có chữ nghi lỗi sao chép và phụ thuộc độ sáng Văn Xương) được giữ nguyên ở mức chưa xác định, đồng thời Lục Sát đồng cung vẫn được loại trừ thận trọng."
+        ],
+        "conditionVi": "Văn Xương và Cự Môn cùng tọa thủ ngay tại cung Tài Bạch.",
+        "exclusionVi": "Loại trừ khi cung Tài Bạch có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp đồng cung; nếu sát tinh chỉ nằm ở đối cung thì giữ chưa xác định. Vế hãm địa gặp sát ở cuối câu giữ nguyên chưa xác định.",
+        "cautionVi": "Đây là lời luận truyền thống trong sách cổ về cách cục tài bạch, không phải bảo đảm tuyệt đối về sự giàu có.",
+        "sourceExplanationVi": "Chữ đồng trong Cự Môn đồng phú được gắn với điều kiện đồng cung tại bản cung Tài Bạch; vế gia cát tinh tài khí vượng được tách riêng ở mục khác. Quy ước vùng ảnh hưởng với chữ gia hoặc kiến trong ứng dụng kiểm tra sự hiện diện ngay tại bản cung; nếu sao liên quan chỉ nằm ở cung đối diện thì giữ chưa xác định, còn nếu chỉ nằm ở tam phương thì ghi nhận không kích hoạt điều kiện bản cung.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Văn Xương và Cự Môn cùng tọa thủ tại cung Tài Bạch và không có Lục Sát đồng cung. Ý nghĩa chung của sao Văn Xương xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tài Bạch (mục Văn Xương).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dmFuX3h1b25nOnR1X3R1Yzoy",
+      "publication": "released",
+      "contentDigest": "541517907e4d669ec1e78ee2c97a88ca4581ef384afc7a6a884919ef0a6df9fe",
+      "publicContent": {
+        "starId": "van_xuong",
+        "palace": "tu_tuc",
+        "cohostStarIds": [],
+        "polarity": "neutral",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tử Tức), khi Văn Xương tọa thủ cung Tử Tức và không bị Lục Sát đồng cung xâm phạm thì sách cổ nêu con số ước lệ ba người con.",
+          "Vế gia cát tinh càng nhiều hơn (tính chất so sánh tăng thêm) chưa được mã hóa thành ngưỡng riêng và giữ chưa xác định; vế có Lục Sát chỉ còn phần một con được tách thành mục riêng."
+        ],
+        "conditionVi": "Văn Xương tọa thủ tại cung Tử Tức.",
+        "exclusionVi": "Loại trừ khi cung Tử Tức có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp đồng cung (khi đó chuyển sang vế chỉ có phần một con); nếu sát tinh chỉ nằm ở cung đối diện thì giữ chưa xác định. Quy ước vùng ảnh hưởng với chữ gia hoặc kiến trong ứng dụng kiểm tra sự hiện diện ngay tại bản cung; nếu sao liên quan chỉ nằm ở cung đối diện thì giữ chưa xác định, còn nếu chỉ nằm ở tam phương thì ghi nhận không kích hoạt điều kiện bản cung.",
+        "cautionVi": "Con số ba người là ước lệ cổ văn trong sách Tử Vi truyền thống, tuyệt đối không phải dự đoán y khoa hay kết luận tuyệt đối về số lượng con cái.",
+        "sourceExplanationVi": "Đuôi bất lợi có Kình Đà Hỏa Linh Không Kiếp trong cùng dòng đóng vai trò điều kiện loại trừ đối với mức gốc ba người. Quy ước vùng ảnh hưởng với chữ gia hoặc kiến trong ứng dụng kiểm tra sự hiện diện ngay tại bản cung; nếu sao liên quan chỉ nằm ở cung đối diện thì giữ chưa xác định, còn nếu chỉ nằm ở tam phương thì ghi nhận không kích hoạt điều kiện bản cung.",
+        "relationNoticeVi": "Lời luận áp dụng khi Văn Xương tọa thủ tại cung Tử Tức và không có Lục Sát đồng cung. Ý nghĩa chung của sao Văn Xương xem tại mục kiến thức chung về sao. Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tử Tức (mục Văn Xương).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dmFuX3h1b25nOnR1X3R1Yzoz",
+      "publication": "released",
+      "contentDigest": "ef1a7e00d1b7e4a253e917710466a946e7d0e5ffd013cb1e6bef99a4095c5461",
+      "publicContent": {
+        "starId": "van_xuong",
+        "palace": "tu_tuc",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tử Tức), khi Văn Xương tọa thủ tại cung Tử Tức mà có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp đồng cung thì sách cổ luận đường con cái thu hẹp hẳn, chỉ còn phần một người con.",
+          "Vế gia cát tinh càng nhiều hơn trong cùng câu vẫn giữ tách riêng ở trạng thái chưa xác định."
+        ],
+        "conditionVi": "Văn Xương tọa thủ tại cung Tử Tức và có ít nhất một sao trong nhóm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp đồng cung ngay tại bản cung. Quy ước vùng ảnh hưởng với chữ gia hoặc kiến trong ứng dụng kiểm tra sự hiện diện ngay tại bản cung; nếu sao liên quan chỉ nằm ở cung đối diện thì giữ chưa xác định, còn nếu chỉ nằm ở tam phương thì ghi nhận không kích hoạt điều kiện bản cung.",
+        "exclusionVi": "Khi cung Tử Tức không có sao nào trong Lục Sát đồng cung với Văn Xương thì vế này không kích hoạt; nếu sát tinh chỉ nằm ở cung đối diện thì giữ chưa xác định.",
+        "cautionVi": "Đây là lời luận truyền thống trong sách cổ phản ánh mức thu hẹp con cái so với mức gốc, tuyệt đối không phải kết luận y khoa hay dự báo tuyệt đối về sinh sản.",
+        "sourceExplanationVi": "Chữ hữu trong đuôi sát tinh tại quyển 2 được đánh giá theo quy ước hiện diện tại bản cung tương đương chữ gia. Quy ước vùng ảnh hưởng với chữ gia hoặc kiến trong ứng dụng kiểm tra sự hiện diện ngay tại bản cung; nếu sao liên quan chỉ nằm ở cung đối diện thì giữ chưa xác định, còn nếu chỉ nằm ở tam phương thì ghi nhận không kích hoạt điều kiện bản cung.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Văn Xương cùng ít nhất một sao trong Lục Sát tọa thủ ngay tại cung Tử Tức. Ý nghĩa chung của sao Văn Xương xem tại mục kiến thức chung về sao. Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tử Tức (mục Văn Xương).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dmFuX2todWM6dHVfdHVjOjI",
+      "publication": "released",
+      "contentDigest": "578cb4bb1ac5f3f48be9e57c4955dbfab7b32df4529adc95934d9fddcc71a6db",
+      "publicContent": {
+        "starId": "van_khuc",
+        "palace": "tu_tuc",
+        "cohostStarIds": [],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tử Tức), khi Văn Khúc tọa thủ cung Tử Tức tại các vị trí miếu vượng và không bị Tứ Sát xâm phạm thì sách cổ luận đường con cái đông đủ, nêu con số ước lệ bốn người.",
+          "Vế cuối dòng nói về gia Kình Dương, La Đà, Hỏa Tinh, Linh Tinh thì ít con chứa chữ chép đảo thứ tự La Đà (thay cho Đà La) nên không được mã hóa thành mục luận giải độc lập; tuy nhiên vế miếu vượng này vẫn loại trừ thận trọng khi có Tứ Sát đồng cung."
+        ],
+        "conditionVi": "Văn Khúc tọa thủ tại cung Tử Tức và đang ở vị trí Miếu hoặc Vượng. Độ sáng của Văn Khúc được tra theo bảng trong Tử Vi Đẩu Số Toàn Thư quyển 2 tại địa chi của cung đích (Miếu tại Sửu, Tị, Dậu; Vượng tại Mão, Mùi, Hợi; Đắc địa tại Tý, Thìn, Thân; Hòa bình tại Dần; Hãm tại Ngọ, Tuất).",
+        "exclusionVi": "Loại trừ thận trọng khi cung Tử Tức có Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh đồng cung (phòng ngừa vế cuối dòng tuy vế ấy chứa chữ chép đảo thứ tự La Đà thay cho Đà La nên không mã hóa thành mục luận giải độc lập); nếu Tứ Sát chỉ nằm ở đối cung Điền Trạch thì giữ chưa xác định.",
+        "cautionVi": "Con số bốn người là ước lệ cổ văn trong sách Tử Vi truyền thống, hoàn toàn không phải dự đoán y khoa hay kết luận tuyệt đối về số lượng con cái.",
+        "sourceExplanationVi": "Độ sáng của Văn Khúc được tra theo bảng trong Tử Vi Đẩu Số Toàn Thư quyển 2 tại địa chi của cung đích (Miếu tại Sửu, Tị, Dậu; Vượng tại Mão, Mùi, Hợi; Đắc địa tại Tý, Thìn, Thân; Hòa bình tại Dần; Hãm tại Ngọ, Tuất). Các vị trí Đắc địa (Tý, Thìn, Thân) và Hòa bình (Dần) không thuộc vế miếu vượng hay hãm địa nên không kích hoạt mục này.",
+        "relationNoticeVi": "Lời luận áp dụng khi Văn Khúc ở thế Miếu hoặc Vượng ngay tại cung Tử Tức và không có Tứ Sát đồng cung. Ý nghĩa chung của sao Văn Khúc xem tại mục kiến thức chung về sao. Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tử Tức (mục Văn Khúc).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dmFuX2todWM6dHVfdHVjOjM",
+      "publication": "released",
+      "contentDigest": "b09010f1122ebbc4223edc03ffac4836b7a0bcf422f0e01073c7e8aff4923441",
+      "publicContent": {
+        "starId": "van_khuc",
+        "palace": "tu_tuc",
+        "cohostStarIds": [],
+        "polarity": "neutral",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tử Tức), khi Văn Khúc tọa thủ cung Tử Tức tại vị trí hãm địa (Ngọ hoặc Tuất) và không bị Tứ Sát đồng cung thì sách cổ nêu con số ước lệ hai hoặc ba người con, giảm hơn so với thế miếu vượng.",
+          "Vế cuối dòng chứa chữ chép đảo thứ tự La Đà (thay cho Đà La) không được mã hóa thành mục luận giải độc lập, nhưng Tứ Sát đồng cung vẫn được loại trừ thận trọng khỏi vế này."
+        ],
+        "conditionVi": "Văn Khúc tọa thủ tại cung Tử Tức và đang ở vị trí Hãm (Ngọ hoặc Tuất). Độ sáng của Văn Khúc được tra theo bảng trong Tử Vi Đẩu Số Toàn Thư quyển 2 tại địa chi của cung đích (Miếu tại Sửu, Tị, Dậu; Vượng tại Mão, Mùi, Hợi; Đắc địa tại Tý, Thìn, Thân; Hòa bình tại Dần; Hãm tại Ngọ, Tuất).",
+        "exclusionVi": "Loại trừ thận trọng khi cung Tử Tức có Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh đồng cung; nếu Tứ Sát chỉ nằm ở đối cung Điền Trạch thì giữ chưa xác định.",
+        "cautionVi": "Con số hai đến ba người là ước lệ cổ văn, không phải dự đoán y khoa hay kết luận tuyệt đối về số lượng con cái.",
+        "sourceExplanationVi": "Độ sáng của Văn Khúc được tra theo bảng trong Tử Vi Đẩu Số Toàn Thư quyển 2 tại địa chi của cung đích (Miếu tại Sửu, Tị, Dậu; Vượng tại Mão, Mùi, Hợi; Đắc địa tại Tý, Thìn, Thân; Hòa bình tại Dần; Hãm tại Ngọ, Tuất). Mục này phản ánh riêng thế Hãm tại Ngọ và Tuất theo nguyên văn sách cổ.",
+        "relationNoticeVi": "Lời luận áp dụng khi Văn Khúc ở thế Hãm ngay tại cung Tử Tức và không có Tứ Sát đồng cung. Ý nghĩa chung của sao Văn Khúc xem tại mục kiến thức chung về sao. Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tử Tức (mục Văn Khúc).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dmFuX2todWM6cGh1X3RoZToy",
+      "publication": "released",
+      "contentDigest": "adce13e9305b94835a91d89a5cc0aa732b02cb747727527e45abe00dcc011a4f",
+      "publicContent": {
+        "starId": "van_khuc",
+        "palace": "phu_the",
+        "cohostStarIds": [
+          "van_xuong"
+        ],
+        "polarity": "mixed",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phu Thê), khi Văn Khúc và Văn Xương đồng cung ngay tại cung Phu Thê và không có Lục Sát hay Hóa Kỵ đồng cung thì sách cổ luận người có nhiều duyên vợ thiếp, đa tình duyên.",
+          "Vế mở đầu về Văn Khúc tương sinh hội Thái Âm chư cát tinh hài lão chưa được mã hóa vì quy ước tương sinh của Văn Khúc còn để mở ngay cả tại cung Dần; vế gia Lục Sát Kỵ tinh hữu khắc được tách thành mục riêng."
+        ],
+        "conditionVi": "Văn Khúc và Văn Xương đồng cung ngay tại cung Phu Thê (theo quy luật an sao, cặp Văn Xương – Văn Khúc chỉ đồng cung tại Sửu hoặc Mùi theo giờ sinh Dậu hoặc Mão).",
+        "exclusionVi": "Loại trừ khi cung Phu Thê có ít nhất một sao trong Lục Sát (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) hoặc Hóa Kỵ đồng cung (vế hữu khắc ở cuối dòng). Cần phân biệt hai quy ước vùng: với Lục Sát, nếu không có tại bản cung Phu Thê nhưng xuất hiện ở đối cung (Quan Lộc) thì giữ chưa xác định (chỉ nằm ở tam hợp thì không loại trừ); riêng Hóa Kỵ chỉ kiểm tra nghiêm ngặt tại bản cung Phu Thê (Hóa Kỵ chỉ nằm ở đối cung Quan Lộc không gây loại trừ hay chưa xác định, và bất đồng bảng Tứ Hóa theo thiên can chỉ giữ chưa xác định khi thực sự làm thay đổi việc Hóa Kỵ có rơi vào cung Phu Thê hay không).",
+        "cautionVi": "Cách nói thê thiếp nhiều phản ánh bối cảnh xã hội cổ đại của văn bản gốc và sắc thái đa duyên hai mặt, không phải kết luận tuyệt đối về đời sống hôn nhân hiện đại.",
+        "sourceExplanationVi": "Cặp đồng cung Văn Xương – Văn Khúc được kiểm tra nghiêm ngặt ngay tại bản cung Phu Thê; vế mở đầu có yếu tố tương sinh của Văn Khúc giữ nguyên trạng thái chưa xác định. Quy ước vùng ảnh hưởng với chữ gia hoặc kiến trong ứng dụng kiểm tra sự hiện diện ngay tại bản cung; nếu sao liên quan chỉ nằm ở cung đối diện thì giữ chưa xác định, còn nếu chỉ nằm ở tam phương thì ghi nhận không kích hoạt điều kiện bản cung.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Văn Khúc và Văn Xương đồng cung tại cung Phu Thê và không có Lục Sát hay Hóa Kỵ đồng cung. Ý nghĩa chung của sao Văn Khúc xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phu Thê (mục Văn Khúc).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc. Mục này chỉ áp dụng dưới hình thức luận giải cặp sao đồng cung khi cả Văn Khúc và Văn Xương cùng tọa thủ tại cung Phu Thê."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dmFuX2todWM6cGh1X3RoZToz",
+      "publication": "released",
+      "contentDigest": "5ab72f71988c4c784a226af36715e1bb389a79d124694a3e1ff994e02896c6f1",
+      "publicContent": {
+        "starId": "van_khuc",
+        "palace": "phu_the",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phu Thê), khi Văn Khúc tọa thủ tại cung Phu Thê mà có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp hoặc Hóa Kỵ đồng cung thì sách cổ luận hôn nhân có hình khắc, trắc trở.",
+          "Vế mở đầu về tương sinh hội Thái Âm chư cát tinh vẫn giữ ở trạng thái chưa xác định; vế đồng cung Văn Xương được tách thành mục riêng."
+        ],
+        "conditionVi": "Văn Khúc tọa thủ tại cung Phu Thê và có ít nhất một sao trong nhóm Lục Sát (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) hoặc Hóa Kỵ đồng cung ngay tại bản cung. Cần phân biệt rõ hai quy ước vùng đánh giá: với Lục Sát, ứng dụng kiểm tra sự hiện diện ngay tại bản cung Phu Thê để kích hoạt, giữ trạng thái chưa xác định nếu vắng ở bản cung nhưng xuất hiện ở đối cung (Quan Lộc), và ghi nhận không kích hoạt nếu chỉ nằm ở tam hợp; riêng Hóa Kỵ được kiểm tra nghiêm ngặt chỉ tại bản cung Phu Thê (nếu Lục Sát vắng ở cả Phu Thê lẫn đối cung Quan Lộc và Hóa Kỵ chỉ nằm ở đối cung Quan Lộc thì ghi nhận không kích hoạt, không giữ chưa xác định), và bất đồng giữa các bảng Tứ Hóa theo thiên can năm sinh chỉ chuyển kết quả sang chưa xác định khi không có Lục Sát tại Phu Thê và sự khác biệt an Hóa Kỵ thực sự làm thay đổi việc Hóa Kỵ có rơi vào bản cung Phu Thê hay không.",
+        "exclusionVi": "Khi cung Phu Thê không có Lục Sát hay Hóa Kỵ đồng cung với Văn Khúc: nếu đối cung Quan Lộc có ít nhất một sao trong Lục Sát, hoặc nếu Lục Sát vắng ở bản cung và sự bất đồng giữa các bảng Tứ Hóa theo thiên can làm thay đổi việc Hóa Kỵ có rơi vào cung Phu Thê hay không, thì giữ trạng thái chưa xác định; trường hợp Lục Sát vắng ở cả Phu Thê lẫn đối cung Quan Lộc và Hóa Kỵ không rơi vào bản cung Phu Thê (kể cả khi Hóa Kỵ nằm ở đối cung Quan Lộc hoặc Lục Sát chỉ nằm ở tam hợp) thì mục này ghi nhận không kích hoạt.",
+        "cautionVi": "Đây là lời luận truyền thống trong sách cổ giữ nguyên sắc thái bất lợi về hôn nhân, không phải kết luận định mệnh hay dự đoán tuyệt đối về vợ chồng.",
+        "sourceExplanationVi": "Vế gia Lục Sát và Kỵ tinh hữu khắc ở cuối dòng không phụ thuộc quy ước tương sinh nên được đánh giá độc lập. Lục Sát được kiểm tra theo quy ước vùng bản cung và đối cung Quan Lộc chưa xác định, còn Hóa Kỵ kiểm tra nghiêm ngặt chỉ tại bản cung Phu Thê (bất đồng Tứ Hóa theo thiên can chỉ giữ chưa xác định khi thực sự làm thay đổi sự hiện diện của Hóa Kỵ tại Phu Thê trong trường hợp vắng Lục Sát).",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Văn Khúc cùng Lục Sát hoặc Hóa Kỵ tọa thủ ngay tại cung Phu Thê. Ý nghĩa chung của sao Văn Khúc xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phu Thê (mục Văn Khúc).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6bG9jX3RvbjpodXluaF9kZToy",
+      "publication": "released",
+      "contentDigest": "ba8d60ee353f64fc376d46e57e5d21a263417b550e344901ffa25c08dfc3d8cc",
+      "publicContent": {
+        "starId": "loc_ton",
+        "palace": "huynh_de",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Huynh Đệ), khi Lộc Tồn tọa thủ tại cung Huynh Đệ mà gặp sát tinh đồng cung thì sách cổ luận quan hệ anh em dễ sinh khắc hại, chuốc lấy oán trách.",
+          "Vế mở đầu về Lộc Tồn tương sinh có anh em chưa được mã hóa vì tại cung Dần hành Mộc khắc hành Thổ của Lộc Tồn (không tương sinh) còn mười một cung khác chưa mở quy ước tương sinh."
+        ],
+        "conditionVi": "Lộc Tồn tọa thủ tại cung Huynh Đệ và có sát tinh thuộc nhóm Tứ Sát đồng cung ngay tại bản cung (vì theo quy luật an sao Kình Dương và Đà La luôn kẹp hai bên Lộc Tồn, không bao giờ đồng cung hay đối xung, tam hợp với Lộc Tồn nên thực tế điều kiện bản cung vận hành qua Hỏa Tinh hoặc Linh Tinh). Quy ước chữ sát đứng độc lập trong ứng dụng thu hẹp về nhóm Tứ Sát gồm Kình Dương, Đà La, Hỏa Tinh và Linh Tinh (tự loại trừ sao chủ); bốn sát tinh mở rộng (Thất Sát, Địa Không, Địa Kiếp và Kiếp Sát) tại bản cung Huynh Đệ chưa được gộp tự động và giữ ở trạng thái chưa xác định. Theo quy ước tập Sát của ứng dụng, nếu không có Tứ Sát tại bản cung Huynh Đệ nhưng Hỏa Tinh hoặc Linh Tinh nằm ở đối cung (Nô Bộc) hoặc ở bất kỳ cung nào trong hai cung tam hợp (Tật Ách, Điền Trạch) thì kết quả đều giữ trạng thái chưa xác định.",
+        "exclusionVi": "Khi Hỏa Tinh và Linh Tinh đều vắng mặt ở toàn bộ tam phương tứ chính của cung Huynh Đệ (bản cung Huynh Đệ, đối cung Nô Bộc, hai cung tam hợp Tật Ách và Điền Trạch) và cung Huynh Đệ cũng không có bốn sát tinh mở rộng (Thất Sát, Địa Không, Địa Kiếp và Kiếp Sát) thì vế này ghi nhận không kích hoạt. Nếu Hỏa Tinh hoặc Linh Tinh nằm ở đối cung (Nô Bộc) hoặc hai cung tam hợp (Tật Ách, Điền Trạch), hoặc nếu cung Huynh Đệ có ít nhất một trong bốn sát tinh mở rộng nói trên, thì ứng dụng giữ trạng thái chưa xác định. Vế mở đầu tương sinh giữ nguyên chưa xác định.",
+        "cautionVi": "Đây là lời luận truyền thống trong sách cổ về bất hòa huynh đệ, không phải kết luận tuyệt đối về quan hệ gia đình của một cá nhân.",
+        "sourceExplanationVi": "Theo cấu trúc an sao, Kình Dương và Đà La luôn nằm liền trước và liền sau Lộc Tồn nên không bao giờ đồng cung, đối xung hay tam hợp với Lộc Tồn; vế kiến sát theo tập Tứ Sát do đó thực tế xoay quanh Hỏa Tinh và Linh Tinh. Quy ước tập Sát của ứng dụng kích hoạt khi gặp Tứ Sát tại bản cung Huynh Đệ, giữ chưa xác định khi Tứ Sát nằm ở đối cung (Nô Bộc) hoặc hai cung tam hợp (Tật Ách, Điền Trạch), và cũng giữ chưa xác định khi bản cung có bốn sát tinh mở rộng (Thất Sát, Địa Không, Địa Kiếp và Kiếp Sát).",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Lộc Tồn cùng sát tinh thuộc nhóm Tứ Sát tọa thủ ngay tại cung Huynh Đệ. Ý nghĩa chung của sao Lộc Tồn xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Huynh Đệ (mục Lộc Tồn).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6a2luaF9kdW9uZzp0dV90dWM6Mg",
+      "publication": "released",
+      "contentDigest": "e444e190b8a8f789daa5887cee2ec0114e6325146800e295a15522b8d3298e07",
+      "publicContent": {
+        "starId": "kinh_duong",
+        "palace": "tu_tuc",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tử Tức), khi Kình Dương tọa thủ cung Tử Tức rơi vào vị trí hãm địa (Tý, Ngọ, Mão hoặc Dậu) thì sách cổ luận đường con cái cô đơn, hiếm muộn.",
+          "Dòng sách viết chung mục Dương Đà nhưng hai sao Kình Dương và Đà La không bao giờ đồng cung nên mỗi sao được đọc độc lập; vế đối cung nhiều cát tinh không có sát xung giữ ở trạng thái chưa xác định do chưa có ngưỡng số lượng."
+        ],
+        "conditionVi": "Kình Dương tọa thủ tại cung Tử Tức và đang ở vị trí Hãm (Tý, Ngọ, Mão hoặc Dậu). Độ sáng của Kình Dương được tra theo bảng trong Tử Vi Đẩu Số Toàn Thư quyển 2 tại địa chi của cung đích (Miếu tại Thìn, Tuất, Sửu, Mùi; Hãm tại Tý, Ngọ, Mão, Dậu; bốn cung Tứ Sinh không xuất hiện Kình Dương trên lá số).",
+        "exclusionVi": "Khi Kình Dương ở vị trí Miếu (Thìn, Tuất, Sửu, Mùi) thì vế hãm cung này không áp dụng. Vế đối cung nhiều cát tinh giữ nguyên chưa xác định.",
+        "cautionVi": "Đây là lời luận truyền thống trong sách cổ về sự hiếm muộn con cái, hoàn toàn không phải dự đoán y khoa hay kết luận tuyệt đối về khả năng sinh sản.",
+        "sourceExplanationVi": "Độ sáng của Kình Dương được tra theo bảng trong Tử Vi Đẩu Số Toàn Thư quyển 2 tại địa chi của cung đích (Miếu tại Thìn, Tuất, Sửu, Mùi; Hãm tại Tý, Ngọ, Mão, Dậu; bốn cung Tứ Sinh không xuất hiện Kình Dương trên lá số). Hai vế gia cát tinh miếu vượng và kiến Hao Sát Kỵ trong cùng câu được tách thành các luận giải riêng.",
+        "relationNoticeVi": "Lời luận áp dụng khi Kình Dương ở thế Hãm ngay tại cung Tử Tức. Ý nghĩa chung của sao Kình Dương xem tại mục kiến thức chung về sao. Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tử Tức (mục Kình Dương – Đà La).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6a2luaF9kdW9uZzp0dV90dWM6Mw",
+      "publication": "released",
+      "contentDigest": "71be1316f8395de736f505e903c6b8c2aac32fa0e974282e3a4d8b97dd79f757",
+      "publicContent": {
+        "starId": "kinh_duong",
+        "palace": "tu_tuc",
+        "cohostStarIds": [],
+        "polarity": "neutral",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tử Tức), khi Kình Dương tọa thủ cung Tử Tức ở vị trí miếu (Thìn, Tuất, Sửu, Mùi), được cát tinh đồng cung trợ giúp và không bị Song Hao, sát tinh khác hay Hóa Kỵ phá cách thì sách cổ luận vẫn có thể có một người con.",
+          "Vế đối cung nhiều cát tinh không có sát xung vẫn giữ ở trạng thái chưa xác định; vế kiến Hao Sát Kỵ tuyệt tự ở cuối câu đóng vai trò loại trừ đối với mục này và được tách thành mục riêng."
+        ],
+        "conditionVi": "Kình Dương tọa thủ tại cung Tử Tức ở vị trí Miếu (Thìn, Tuất, Sửu, Mùi) và có ít nhất một sao trong 7 cát tinh nòng cốt (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt và Thiên Mã) đồng cung ngay tại bản cung. Độ sáng của Kình Dương được tra theo bảng trong Tử Vi Đẩu Số Toàn Thư quyển 2 tại địa chi của cung đích (Miếu tại Thìn, Tuất, Sửu, Mùi; Hãm tại Tý, Ngọ, Mão, Dậu; bốn cung Tứ Sinh không xuất hiện Kình Dương trên lá số). Với điều kiện gia cát tinh: năm cát tinh mở rộng (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương và Thái Âm) tại bản cung Tử Tức hoặc bảy cát tinh nòng cốt tại đối cung Điền Trạch đều giữ trạng thái chưa xác định, còn cát tinh chỉ nằm ở tam hợp (Nô Bộc, Phụ Mẫu) ghi nhận không kích hoạt (Hóa Lộc, Hóa Quyền, Hóa Khoa không nằm trong tập đánh giá này).",
+        "exclusionVi": "Loại trừ khi cung Tử Tức có Đại Hao, Tiểu Hao, sát tinh khác thuộc Tứ Sát (tự loại trừ Kình Dương, tức Hỏa Tinh hoặc Linh Tinh) hoặc Hóa Kỵ đồng cung (vế kiến Hao Sát Kỵ tuyệt tự ở cuối dòng). Cần phân biệt rõ ba quy ước vùng loại trừ: (1) Quy ước ứng dụng gắn chữ Hao với cặp Đại Hao – Tiểu Hao thuộc vòng Bác Sĩ; các trường phái cổ học khác còn có cách hiểu chữ Hao là Tuế Phá (vòng Thái Tuế), là hóa khí Hao của Phá Quân, hoặc chỉ tính riêng Đại Hao. Theo quy luật vòng Bác Sĩ, Đại Hao và Tiểu Hao luôn cách Lộc Tồn 3 cung trong khi Kình Dương đứng ngay sau Lộc Tồn 1 cung (khoảng cách tới Kình Dương luôn là 2 hoặc 4 cung), nên hai sao Hao vòng Bác Sĩ không bao giờ đồng cung hay đối xung với Kình Dương trên bất kỳ lá số nào; (2) Với tập Sát (Hỏa Tinh, Linh Tinh thuộc Tứ Sát), có mặt tại bản cung Tử Tức sẽ loại trừ, còn nằm ở đối cung (Điền Trạch) hoặc hai cung tam hợp (Nô Bộc, Phụ Mẫu), hay có bốn sát tinh mở rộng (Thất Sát, Địa Không, Địa Kiếp và Kiếp Sát) tại bản cung Tử Tức, đều làm trạng thái loại trừ giữ ở mức chưa xác định; (3) Riêng Hóa Kỵ chỉ kiểm tra nghiêm ngặt tại bản cung Tử Tức (Hóa Kỵ chỉ nằm ở đối cung Điền Trạch không gây loại trừ hay chưa xác định), và bất đồng bảng Tứ Hóa theo thiên can chỉ giữ chưa xác định khi làm thay đổi việc Hóa Kỵ có rơi vào bản cung Tử Tức hay không.",
+        "cautionVi": "Con số một người là ước lệ cổ văn cho thấy thế miếu địa gặp cát tinh có phần giảm nhẹ sự cô đơn, tuyệt đối không phải dự đoán y khoa hay kết luận tuyệt đối về số con.",
+        "sourceExplanationVi": "Độ sáng của Kình Dương được tra theo bảng trong Tử Vi Đẩu Số Toàn Thư quyển 2 tại địa chi của cung đích (Miếu tại Thìn, Tuất, Sửu, Mùi; Hãm tại Tý, Ngọ, Mão, Dậu; bốn cung Tứ Sinh không xuất hiện Kình Dương trên lá số). Điều kiện gia cát tinh xét 7 cát tinh nòng cốt (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt và Thiên Mã) tại bản cung (giữ chưa xác định với 5 cát tinh mở rộng tại bản cung hoặc 7 cát tinh nòng cốt tại đối cung Điền Trạch). Phần loại trừ Hao Sát Kỵ tuân theo ba ranh giới tách biệt: Quy ước ứng dụng gắn chữ Hao với cặp Đại Hao – Tiểu Hao thuộc vòng Bác Sĩ; các trường phái cổ học khác còn có cách hiểu chữ Hao là Tuế Phá (vòng Thái Tuế), là hóa khí Hao của Phá Quân, hoặc chỉ tính riêng Đại Hao. Trên vòng Bác Sĩ, Đại Hao và Tiểu Hao luôn cách Kình Dương 2 hoặc 4 cung nên không bao giờ đồng cung hay đối xung với Kình Dương; tập Tứ Sát giữ chưa xác định cả khi Hỏa Tinh hoặc Linh Tinh ở đối cung Điền Trạch lẫn hai cung tam hợp (Nô Bộc, Phụ Mẫu) cũng như khi bản cung có bốn sát tinh mở rộng (Thất Sát, Địa Không, Địa Kiếp và Kiếp Sát); còn Hóa Kỵ kiểm tra nghiêm ngặt tại bản cung Tử Tức.",
+        "relationNoticeVi": "Lời luận áp dụng khi Kình Dương ở thế Miếu cùng cát tinh tại cung Tử Tức và không có Song Hao, sát tinh khác hay Hóa Kỵ đồng cung. Ý nghĩa chung của sao Kình Dương xem tại mục kiến thức chung về sao. Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tử Tức (mục Kình Dương – Đà La).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6a2luaF9kdW9uZzp0dV90dWM6NA",
+      "publication": "released",
+      "contentDigest": "31a00b4eec9da1912cd89826f8158358bb23cc3eb3b2e89b24fe945554bc4f00",
+      "publicContent": {
+        "starId": "kinh_duong",
+        "palace": "tu_tuc",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tử Tức), khi Kình Dương tọa thủ cung Tử Tức mà gặp thêm Đại Hao, Tiểu Hao, sát tinh khác thuộc Tứ Sát hoặc Hóa Kỵ ngay tại bản cung thì sách cổ ghi là tuyệt tự, tức không có con nối dõi.",
+          "Nguyên văn dùng lời luận rất nặng được giữ trung thực theo cổ thư mà không làm nhẹ đi, đồng thời được hiểu hoàn toàn là lời luận biểu trưng truyền thống chứ không phải phán quyết sinh sản tuyệt đối. Do đặc điểm hình học của vòng Bác Sĩ (Đại Hao và Tiểu Hao luôn cách Kình Dương 2 hoặc 4 cung nên không bao giờ đồng cung với Kình Dương), vế kích hoạt tại bản cung trên lá số thực tế vận hành qua Hỏa Tinh, Linh Tinh hoặc Hóa Kỵ."
+        ],
+        "conditionVi": "Kình Dương tọa thủ tại cung Tử Tức và có ít nhất một sao trong nhóm Đại Hao, Tiểu Hao, sát tinh khác thuộc Tứ Sát (tự loại trừ Kình Dương, tức Hỏa Tinh hoặc Linh Tinh) hoặc Hóa Kỵ đồng cung ngay tại bản cung. Phân biệt rõ ba quy ước vùng đánh giá: (1) Quy ước ứng dụng gắn chữ Hao với cặp Đại Hao – Tiểu Hao thuộc vòng Bác Sĩ; các trường phái cổ học khác còn có cách hiểu chữ Hao là Tuế Phá (vòng Thái Tuế), là hóa khí Hao của Phá Quân, hoặc chỉ tính riêng Đại Hao. Theo quy luật vòng Bác Sĩ, Đại Hao và Tiểu Hao luôn ở vị trí cách Lộc Tồn 3 cung trong khi Kình Dương ở ngay sau Lộc Tồn 1 cung (khoảng cách luôn là 2 hoặc 4 cung), nên Đại Hao và Tiểu Hao vòng Bác Sĩ không bao giờ đồng cung hay đối xung với Kình Dương trên bất kỳ lá số nào; (2) Với tập Sát, Hỏa Tinh hoặc Linh Tinh tại bản cung Tử Tức sẽ kích hoạt, còn nếu nằm ở đối cung (Điền Trạch) hoặc hai cung tam hợp (Nô Bộc, Phụ Mẫu), hay nếu bản cung Tử Tức có bốn sát tinh mở rộng (Thất Sát, Địa Không, Địa Kiếp và Kiếp Sát), thì kết quả giữ trạng thái chưa xác định; (3) Riêng Hóa Kỵ được kiểm tra nghiêm ngặt chỉ tại bản cung Tử Tức (nếu Hóa Kỵ chỉ nằm ở đối cung Điền Trạch trong khi không có sao điều kiện nào khác thì ghi nhận không kích hoạt, không giữ chưa xác định), và bất đồng Tứ Hóa theo thiên can chỉ giữ chưa xác định khi thực sự làm thay đổi việc Hóa Kỵ có rơi vào bản cung Tử Tức hay không.",
+        "exclusionVi": "Khi cung Tử Tức không có Hỏa Tinh, Linh Tinh, Hóa Kỵ hay bốn sát tinh mở rộng (Thất Sát, Địa Không, Địa Kiếp và Kiếp Sát), đồng thời Hỏa Tinh và Linh Tinh đều vắng mặt ở đối cung (Điền Trạch) lẫn hai cung tam hợp (Nô Bộc, Phụ Mẫu) và không có bất đồng Tứ Hóa làm đổi trạng thái Hóa Kỵ tại bản cung Tử Tức, thì vế này ghi nhận không kích hoạt (kể cả khi Hóa Kỵ nằm ở đối cung Điền Trạch). Nếu Hỏa Tinh hoặc Linh Tinh nằm ở đối cung Điền Trạch hay hai cung tam hợp (Nô Bộc, Phụ Mẫu), hoặc bản cung có bốn sát tinh mở rộng nói trên, hoặc các bảng Tứ Hóa bất đồng về việc Hóa Kỵ có vào bản cung Tử Tức hay không, thì giữ trạng thái chưa xác định.",
+        "cautionVi": "Chữ tuyệt tự là cách nói truyền thống rất nặng trong sách cổ, được giữ nguyên để trung thực với văn bản nhưng tuyệt đối không phải chẩn đoán y khoa hay dự đoán tuyệt đối về khả năng sinh con của bất kỳ ai.",
+        "sourceExplanationVi": "Bản thân Kình Dương được tự loại trừ khỏi tập Tứ Sát để tránh tự kích hoạt; vế đối cung nhiều cát tinh trong cùng dòng vẫn giữ chưa xác định. Quy ước ứng dụng gắn chữ Hao với cặp Đại Hao – Tiểu Hao thuộc vòng Bác Sĩ; các trường phái cổ học khác còn có cách hiểu chữ Hao là Tuế Phá (vòng Thái Tuế), là hóa khí Hao của Phá Quân, hoặc chỉ tính riêng Đại Hao. Theo hình học vòng Bác Sĩ (vị trí Lộc cách 3 cung so với Kình Dương sau Lộc 1 cung, khoảng cách 2 hoặc 4 cung), Đại Hao và Tiểu Hao vòng Bác Sĩ không bao giờ đồng cung hay đối xung với Kình Dương trên bất kỳ lá số nào. Tập Tứ Sát (Hỏa Tinh, Linh Tinh) giữ chưa xác định ở cả đối cung (Điền Trạch) và hai cung tam hợp (Nô Bộc, Phụ Mẫu) cũng như khi bản cung có bốn sát tinh mở rộng (Thất Sát, Địa Không, Địa Kiếp và Kiếp Sát); Hóa Kỵ kiểm tra nghiêm ngặt chỉ tại bản cung Tử Tức.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Kình Dương cùng Song Hao, sát tinh khác thuộc Tứ Sát hoặc Hóa Kỵ tọa thủ ngay tại cung Tử Tức. Ý nghĩa chung của sao Kình Dương xem tại mục kiến thức chung về sao. Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tử Tức (mục Kình Dương – Đà La).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6ZGFfbGE6dHVfdHVjOjI",
+      "publication": "released",
+      "contentDigest": "9854f026f6c7b99d3eedff4540e6a2e110edce175cb5d82022723d248e07a2bd",
+      "publicContent": {
+        "starId": "da_la",
+        "palace": "tu_tuc",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tử Tức), khi Đà La tọa thủ cung Tử Tức rơi vào vị trí hãm địa (Dần, Thân, Tị hoặc Hợi) thì sách cổ luận đường con cái cô đơn, hiếm muộn.",
+          "Dòng sách viết chung mục Dương Đà nhưng Kình Dương và Đà La không bao giờ đồng cung nên mỗi sao được đánh giá riêng biệt; vế đối cung nhiều cát tinh giữ nguyên chưa xác định."
+        ],
+        "conditionVi": "Đà La tọa thủ tại cung Tử Tức và đang ở vị trí Hãm (Dần, Thân, Tị hoặc Hợi). Độ sáng của Đà La được tra theo bảng trong Tử Vi Đẩu Số Toàn Thư quyển 2 tại địa chi của cung đích (Miếu tại Thìn, Tuất, Sửu, Mùi; Hãm tại Dần, Thân, Tị, Hợi; bốn cung Tứ Chính không xuất hiện Đà La trên lá số).",
+        "exclusionVi": "Khi Đà La ở vị trí Miếu (Thìn, Tuất, Sửu, Mùi) thì vế hãm cung này không áp dụng. Vế đối cung nhiều cát tinh giữ nguyên chưa xác định.",
+        "cautionVi": "Đây là lời luận truyền thống trong sách cổ về sự hiếm muộn con cái, hoàn toàn không phải dự đoán y khoa hay kết luận tuyệt đối về khả năng sinh sản.",
+        "sourceExplanationVi": "Độ sáng của Đà La được tra theo bảng trong Tử Vi Đẩu Số Toàn Thư quyển 2 tại địa chi của cung đích (Miếu tại Thìn, Tuất, Sửu, Mùi; Hãm tại Dần, Thân, Tị, Hợi; bốn cung Tứ Chính không xuất hiện Đà La trên lá số). Hai vế gia cát tinh miếu vượng và kiến Hao Sát Kỵ trong cùng dòng được tách thành các mục riêng.",
+        "relationNoticeVi": "Lời luận áp dụng khi Đà La ở thế Hãm ngay tại cung Tử Tức. Ý nghĩa chung của sao Đà La xem tại mục kiến thức chung về sao. Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tử Tức (mục Kình Dương – Đà La).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6ZGFfbGE6dHVfdHVjOjM",
+      "publication": "released",
+      "contentDigest": "98b66adc4607806b124f88dd7e9ef29e6eee1df635a45d49fe4a21ddc899c64d",
+      "publicContent": {
+        "starId": "da_la",
+        "palace": "tu_tuc",
+        "cohostStarIds": [],
+        "polarity": "neutral",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tử Tức), khi Đà La tọa thủ cung Tử Tức ở vị trí miếu (Thìn, Tuất, Sửu, Mùi), được cát tinh đồng cung trợ lực và không bị Song Hao, sát tinh khác hay Hóa Kỵ phá cách thì sách cổ luận vẫn có thể có một người con.",
+          "Vế đối cung nhiều cát tinh giữ nguyên chưa xác định; vế kiến Hao Sát Kỵ tuyệt tự ở cuối dòng đóng vai trò điều kiện loại trừ đối với mục này và được tách thành mục riêng."
+        ],
+        "conditionVi": "Đà La tọa thủ tại cung Tử Tức ở vị trí Miếu (Thìn, Tuất, Sửu, Mùi) và có ít nhất một sao trong 7 cát tinh nòng cốt (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt và Thiên Mã) đồng cung ngay tại bản cung. Độ sáng của Đà La được tra theo bảng trong Tử Vi Đẩu Số Toàn Thư quyển 2 tại địa chi của cung đích (Miếu tại Thìn, Tuất, Sửu, Mùi; Hãm tại Dần, Thân, Tị, Hợi; bốn cung Tứ Chính không xuất hiện Đà La trên lá số). Với điều kiện gia cát tinh: năm cát tinh mở rộng (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương và Thái Âm) tại bản cung Tử Tức hoặc bảy cát tinh nòng cốt tại đối cung Điền Trạch đều giữ trạng thái chưa xác định, còn cát tinh chỉ nằm ở tam hợp (Nô Bộc, Phụ Mẫu) ghi nhận không kích hoạt (Hóa Lộc, Hóa Quyền, Hóa Khoa không nằm trong tập đánh giá này).",
+        "exclusionVi": "Loại trừ khi cung Tử Tức có Đại Hao, Tiểu Hao, sát tinh khác thuộc Tứ Sát (tự loại trừ Đà La, tức Hỏa Tinh hoặc Linh Tinh) hoặc Hóa Kỵ đồng cung (vế kiến Hao Sát Kỵ tuyệt tự ở cuối dòng). Cần phân biệt rõ ba quy ước vùng loại trừ: (1) Quy ước ứng dụng gắn chữ Hao với cặp Đại Hao – Tiểu Hao thuộc vòng Bác Sĩ; các trường phái cổ học khác còn có cách hiểu chữ Hao là Tuế Phá (vòng Thái Tuế), là hóa khí Hao của Phá Quân, hoặc chỉ tính riêng Đại Hao. Theo quy luật vòng Bác Sĩ, Đại Hao và Tiểu Hao luôn cách Lộc Tồn 3 cung trong khi Đà La đứng ngay trước Lộc Tồn 1 cung (khoảng cách tới Đà La luôn là 2 hoặc 4 cung), nên hai sao Hao vòng Bác Sĩ không bao giờ đồng cung hay đối xung với Đà La trên bất kỳ lá số nào; (2) Với tập Sát (Hỏa Tinh, Linh Tinh thuộc Tứ Sát), có mặt tại bản cung Tử Tức sẽ loại trừ, còn nằm ở đối cung (Điền Trạch) hoặc hai cung tam hợp (Nô Bộc, Phụ Mẫu), hay có bốn sát tinh mở rộng (Thất Sát, Địa Không, Địa Kiếp và Kiếp Sát) tại bản cung Tử Tức, đều làm trạng thái loại trừ giữ ở mức chưa xác định; (3) Riêng Hóa Kỵ chỉ kiểm tra nghiêm ngặt tại bản cung Tử Tức (Hóa Kỵ chỉ nằm ở đối cung Điền Trạch không gây loại trừ hay chưa xác định), và bất đồng bảng Tứ Hóa theo thiên can chỉ giữ chưa xác định khi làm thay đổi việc Hóa Kỵ có rơi vào bản cung Tử Tức hay không.",
+        "cautionVi": "Con số một người là ước lệ cổ văn cho thấy thế miếu địa gặp cát tinh có phần giảm nhẹ sự cô đơn, tuyệt đối không phải dự đoán y khoa hay kết luận tuyệt đối về số con.",
+        "sourceExplanationVi": "Độ sáng của Đà La được tra theo bảng trong Tử Vi Đẩu Số Toàn Thư quyển 2 tại địa chi của cung đích (Miếu tại Thìn, Tuất, Sửu, Mùi; Hãm tại Dần, Thân, Tị, Hợi; bốn cung Tứ Chính không xuất hiện Đà La trên lá số). Điều kiện gia cát tinh xét 7 cát tinh nòng cốt (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt và Thiên Mã) tại bản cung (giữ chưa xác định với 5 cát tinh mở rộng tại bản cung hoặc 7 cát tinh nòng cốt tại đối cung Điền Trạch). Phần loại trừ Hao Sát Kỵ tuân theo ba ranh giới tách biệt: Quy ước ứng dụng gắn chữ Hao với cặp Đại Hao – Tiểu Hao thuộc vòng Bác Sĩ; các trường phái cổ học khác còn có cách hiểu chữ Hao là Tuế Phá (vòng Thái Tuế), là hóa khí Hao của Phá Quân, hoặc chỉ tính riêng Đại Hao. Trên vòng Bác Sĩ, Đại Hao và Tiểu Hao luôn cách Đà La 2 hoặc 4 cung nên không bao giờ đồng cung hay đối xung với Đà La; tập Tứ Sát giữ chưa xác định cả khi Hỏa Tinh hoặc Linh Tinh ở đối cung Điền Trạch lẫn hai cung tam hợp (Nô Bộc, Phụ Mẫu) cũng như khi bản cung có bốn sát tinh mở rộng (Thất Sát, Địa Không, Địa Kiếp và Kiếp Sát); còn Hóa Kỵ kiểm tra nghiêm ngặt tại bản cung Tử Tức.",
+        "relationNoticeVi": "Lời luận áp dụng khi Đà La ở thế Miếu cùng cát tinh tại cung Tử Tức và không có Song Hao, sát tinh khác hay Hóa Kỵ đồng cung. Ý nghĩa chung của sao Đà La xem tại mục kiến thức chung về sao. Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tử Tức (mục Kình Dương – Đà La).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6ZGFfbGE6dHVfdHVjOjQ",
+      "publication": "released",
+      "contentDigest": "dc0173918f144c6d823f740a358307cb73fffb24bb4e0c12fe9b172eb81e4bf7",
+      "publicContent": {
+        "starId": "da_la",
+        "palace": "tu_tuc",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tử Tức), khi Đà La tọa thủ cung Tử Tức mà gặp thêm Đại Hao, Tiểu Hao, sát tinh khác thuộc Tứ Sát hoặc Hóa Kỵ ngay tại bản cung thì sách cổ ghi là tuyệt tự, tức không có con nối dõi.",
+          "Nguyên văn cổ mang sắc thái bất lợi mạnh được giữ trung thực không né tránh, đồng thời chỉ mang tính tham khảo biểu trưng truyền thống chứ không phải dự đoán sinh sản tuyệt đối. Do đặc điểm hình học của vòng Bác Sĩ (Đại Hao và Tiểu Hao luôn cách Đà La 2 hoặc 4 cung nên không bao giờ đồng cung với Đà La), vế kích hoạt tại bản cung trên lá số thực tế vận hành qua Hỏa Tinh, Linh Tinh hoặc Hóa Kỵ."
+        ],
+        "conditionVi": "Đà La tọa thủ tại cung Tử Tức và có ít nhất một sao trong nhóm Đại Hao, Tiểu Hao, sát tinh khác thuộc Tứ Sát (tự loại trừ Đà La, tức Hỏa Tinh hoặc Linh Tinh) hoặc Hóa Kỵ đồng cung ngay tại bản cung. Phân biệt rõ ba quy ước vùng đánh giá: (1) Quy ước ứng dụng gắn chữ Hao với cặp Đại Hao – Tiểu Hao thuộc vòng Bác Sĩ; các trường phái cổ học khác còn có cách hiểu chữ Hao là Tuế Phá (vòng Thái Tuế), là hóa khí Hao của Phá Quân, hoặc chỉ tính riêng Đại Hao. Theo quy luật vòng Bác Sĩ, Đại Hao và Tiểu Hao luôn ở vị trí cách Lộc Tồn 3 cung trong khi Đà La đứng ngay trước Lộc Tồn 1 cung (khoảng cách luôn là 2 hoặc 4 cung), nên Đại Hao và Tiểu Hao vòng Bác Sĩ không bao giờ đồng cung hay đối xung với Đà La trên bất kỳ lá số nào; (2) Với tập Sát, Hỏa Tinh hoặc Linh Tinh tại bản cung Tử Tức sẽ kích hoạt, còn nếu nằm ở đối cung (Điền Trạch) hoặc hai cung tam hợp (Nô Bộc, Phụ Mẫu), hay nếu bản cung Tử Tức có bốn sát tinh mở rộng (Thất Sát, Địa Không, Địa Kiếp và Kiếp Sát), thì kết quả giữ trạng thái chưa xác định; (3) Riêng Hóa Kỵ được kiểm tra nghiêm ngặt chỉ tại bản cung Tử Tức (nếu Hóa Kỵ chỉ nằm ở đối cung Điền Trạch trong khi không có sao điều kiện nào khác thì ghi nhận không kích hoạt, không giữ chưa xác định), và bất đồng Tứ Hóa theo thiên can chỉ giữ chưa xác định khi thực sự làm thay đổi việc Hóa Kỵ có rơi vào bản cung Tử Tức hay không.",
+        "exclusionVi": "Khi cung Tử Tức không có Hỏa Tinh, Linh Tinh, Hóa Kỵ hay bốn sát tinh mở rộng (Thất Sát, Địa Không, Địa Kiếp và Kiếp Sát), đồng thời Hỏa Tinh và Linh Tinh đều vắng mặt ở đối cung (Điền Trạch) lẫn hai cung tam hợp (Nô Bộc, Phụ Mẫu) và không có bất đồng Tứ Hóa làm đổi trạng thái Hóa Kỵ tại bản cung Tử Tức, thì vế này ghi nhận không kích hoạt (kể cả khi Hóa Kỵ nằm ở đối cung Điền Trạch). Nếu Hỏa Tinh hoặc Linh Tinh nằm ở đối cung Điền Trạch hay hai cung tam hợp (Nô Bộc, Phụ Mẫu), hoặc bản cung có bốn sát tinh mở rộng nói trên, hoặc các bảng Tứ Hóa bất đồng về việc Hóa Kỵ có vào bản cung Tử Tức hay không, thì giữ trạng thái chưa xác định.",
+        "cautionVi": "Chữ tuyệt tự là lời luận truyền thống rất nặng trong sách cổ, được giữ nguyên để trung thực với văn bản nhưng tuyệt đối không phải chẩn đoán y khoa hay dự đoán tuyệt đối về khả năng sinh con của bất kỳ ai.",
+        "sourceExplanationVi": "Bản thân Đà La được tự loại trừ khỏi tập Tứ Sát để tránh tự kích hoạt; vế đối cung nhiều cát tinh trong cùng câu vẫn giữ chưa xác định. Quy ước ứng dụng gắn chữ Hao với cặp Đại Hao – Tiểu Hao thuộc vòng Bác Sĩ; các trường phái cổ học khác còn có cách hiểu chữ Hao là Tuế Phá (vòng Thái Tuế), là hóa khí Hao của Phá Quân, hoặc chỉ tính riêng Đại Hao. Theo hình học vòng Bác Sĩ (vị trí Lộc cách 3 cung so với Đà La trước Lộc 1 cung, khoảng cách 2 hoặc 4 cung), Đại Hao và Tiểu Hao vòng Bác Sĩ không bao giờ đồng cung hay đối xung với Đà La trên bất kỳ lá số nào. Tập Tứ Sát (Hỏa Tinh, Linh Tinh) giữ chưa xác định ở cả đối cung (Điền Trạch) và hai cung tam hợp (Nô Bộc, Phụ Mẫu) cũng như khi bản cung có bốn sát tinh mở rộng (Thất Sát, Địa Không, Địa Kiếp và Kiếp Sát); Hóa Kỵ kiểm tra nghiêm ngặt chỉ tại bản cung Tử Tức.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Đà La cùng Song Hao, sát tinh khác thuộc Tứ Sát hoặc Hóa Kỵ tọa thủ ngay tại cung Tử Tức. Ý nghĩa chung của sao Đà La xem tại mục kiến thức chung về sao. Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tử Tức (mục Kình Dương – Đà La).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6a2luaF9kdW9uZzpwaHVfbWF1OjI",
+      "publication": "released",
+      "contentDigest": "22ed86bc78968b16f747563f8a37c383709ddb39f7cca21cd037b4913f6041cc",
+      "publicContent": {
+        "starId": "kinh_duong",
+        "palace": "phu_mau",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phụ Mẫu), khi Kình Dương đồng cung cùng cặp Thái Dương và Thái Âm ngay tại cung Phụ Mẫu thì sách cổ luận sớm gặp hình khắc với cha mẹ và tổ nghiệp hao giảm chồng chất.",
+          "Vế cuối dòng nói về gia nhiều cát tinh (cát tinh chúng) thì miễn hình không được mã hóa vì ứng dụng không tự đặt ngưỡng số lượng sao cho chữ chúng, và giữ ở trạng thái chưa xác định."
+        ],
+        "conditionVi": "Kình Dương, Thái Dương và Thái Âm cùng tọa thủ ngay tại cung Phụ Mẫu (cặp Nhật Nguyệt đồng cung tại Sửu hoặc Mùi). Quy ước chữ hội trong ứng dụng kích hoạt xác định khi sao liên quan đồng cung tại bản cung, và giữ chưa xác định nếu sao chỉ xuất hiện ở cung đối diện hoặc tam phương.",
+        "exclusionVi": "Khi Thái Dương hoặc Thái Âm không cùng hiện diện với Kình Dương tại cung Phụ Mẫu thì vế này không kích hoạt; nếu một trong hai sao chỉ nằm ở tam phương hay đối cung thì trạng thái giữ chưa xác định theo quy ước chữ hội. Vế gia nhiều cát tinh miễn hình giữ nguyên chưa xác định.",
+        "cautionVi": "Đây là lời luận truyền thống trong sách cổ giữ nguyên sắc thái bất lợi về song thân và gia nghiệp, tuyệt đối không phải dự đoán tuyệt đối về sức khỏe hay tuổi thọ của cha mẹ.",
+        "sourceExplanationVi": "Vế hội Nhật Nguyệt trùng trùng thoái tổ được tách khỏi vế gia cát tinh chúng miễn hình vốn đòi hỏi ngưỡng số lượng chưa được quy ước. Quy ước chữ hội trong ứng dụng kích hoạt xác định khi sao liên quan đồng cung tại bản cung, và giữ chưa xác định nếu sao chỉ xuất hiện ở cung đối diện hoặc tam phương.",
+        "relationNoticeVi": "Lời luận chỉ kích hoạt xác định khi Kình Dương, Thái Dương và Thái Âm cùng tọa thủ ngay tại cung Phụ Mẫu. Ý nghĩa chung của sao Kình Dương xem tại mục kiến thức chung về sao. Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phụ Mẫu (mục Kình Dương).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dmFuX2todWM6bWVuaDoy",
+      "publication": "released",
+      "contentDigest": "ed3562406c0e5e6cb48e31d17de30d433931692c6b83bafca9e3cbc63cafc5a5",
+      "publicContent": {
+        "starId": "van_khuc",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, ca quyết Văn Khúc nhập nam mệnh), khi Văn Khúc thủ cung Mệnh của nam mệnh và không bị Lục Sát hay Hóa Kỵ xâm phạm thì sách cổ khen là cách rất tốt: dung mạo đường hoàng, chí khí cao vươn, cả kẻ sĩ lẫn người thường gặp được đều phúc hậu, bậc trượng phu dễ đạt ấn tín công danh.",
+          "Bài thơ kế tiếp nói về Văn Khúc gặp Hỏa Tinh, Hóa Kỵ và không ưa ác sát tụ ở tam phương được dùng làm ranh giới loại trừ thận trọng đối với bài ca cát này (ứng dụng mã hóa phần loại trừ qua Lục Sát trong tam phương tứ chính và Hóa Kỵ tại Mệnh, đồng thời ghi nhận khái niệm cổ ác sát là tập mở ngoài Lục Sát); các luận giải theo năm sinh hoặc hạn vận trong mục Văn Khúc không thuộc phạm vi câu này."
+        ],
+        "conditionVi": "Văn Khúc tọa thủ tại cung Mệnh trên lá số nam mệnh. Câu luận được trích từ phần tổng luận và ca quyết sao nhập Mệnh trong Tử Vi Đẩu Số Toàn Thư quyển 2, chỉ gắn chặt vào cung Mệnh gốc trên lá số nguyên cục (không đánh đồng với cung Thân hay các vận hạn).",
+        "exclusionVi": "Loại trừ khi cung Mệnh có ít nhất một sao trong Lục Sát (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) hoặc Hóa Kỵ đồng cung ngay tại Mệnh. Theo quy ước chữ hội đối với Lục Sát, nếu bất kỳ sao nào trong Lục Sát nằm ở đối cung (Thiên Di) hoặc hai cung tam hợp (Tài Bạch, Quan Lộc) thì trạng thái giữ ở mức chưa xác định; riêng Hóa Kỵ được kiểm tra nghiêm ngặt chỉ tại bản cung Mệnh (nếu Hóa Kỵ chỉ nằm ở đối cung hay tam hợp khi Lục Sát vắng bóng thì không loại trừ, còn bất đồng bảng Tứ Hóa theo thiên can chỉ giữ chưa xác định khi thực sự làm thay đổi việc Hóa Kỵ có rơi vào cung Mệnh hay không). Lưu ý rằng cụm cổ văn bất hỷ tam phương ác sát tụ dùng khái niệm mở ác sát: các hung tinh hay sát tinh khác ngoài Lục Sát (như Thiên Hình, Kiếp Sát, Thất Sát) chưa có tập đóng được quy ước nên chưa được mã hóa tự động vào vế loại trừ này.",
+        "cautionVi": "Đây là lời ca quyết truyền thống trong sách cổ dành cho nam mệnh, chỉ mang tính tham khảo biểu trưng chứ không phải bảo chứng tuyệt đối về ngoại hình hay địa vị.",
+        "sourceExplanationVi": "Câu luận được trích từ phần tổng luận và ca quyết sao nhập Mệnh trong Tử Vi Đẩu Số Toàn Thư quyển 2, chỉ gắn chặt vào cung Mệnh gốc trên lá số nguyên cục (không đánh đồng với cung Thân hay các vận hạn). Điều kiện loại trừ mã hóa Lục Sát theo quy ước chữ hội (đồng cung tại Mệnh loại trừ, tam phương hoặc đối cung giữ chưa xác định) và Hóa Kỵ nghiêm ngặt tại bản cung Mệnh; đồng thời ghi nhận rõ khái niệm cổ ác sát trong nguyên văn là phạm trù mở mà các hung tinh ngoài Lục Sát (như Thiên Hình, Kiếp Sát, Thất Sát) vẫn còn để mở, chưa được mã hóa tự động.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng cho lá số nam mệnh khi Văn Khúc tọa thủ tại cung Mệnh và không có Lục Sát trong tam phương tứ chính hay Hóa Kỵ đồng cung tại Mệnh. Ý nghĩa chung của sao Văn Khúc xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, mục Văn Khúc (ca quyết nhập nam mệnh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dmFuX2todWM6bWVuaDoz",
+      "publication": "released",
+      "contentDigest": "2a09373c333cea06042a6dbbb9d95cc55dd053b985b88b2ed02d1d090dcfa5cc",
+      "publicContent": {
+        "starId": "van_khuc",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, ca quyết Văn Khúc nhập nữ mệnh), khi Văn Khúc thủ cung Mệnh của nữ mệnh và không gặp sát tinh thuộc Tứ Sát đồng cung thì sách cổ luận dung mạo thanh kỳ, nhiều phúc khí, tính tình thông minh lanh lợi khác thường.",
+          "Vế cuối trong cùng bài thơ nói về hữu sát thì làm thứ thất và mang lời chê nặng là dâm dục được tách thành luận giải bất lợi riêng và đóng vai trò loại trừ khỏi vế cát này."
+        ],
+        "conditionVi": "Văn Khúc tọa thủ tại cung Mệnh trên lá số nữ mệnh. Câu luận được trích từ phần tổng luận và ca quyết sao nhập Mệnh trong Tử Vi Đẩu Số Toàn Thư quyển 2, chỉ gắn chặt vào cung Mệnh gốc trên lá số nguyên cục (không đánh đồng với cung Thân hay các vận hạn).",
+        "exclusionVi": "Loại trừ khi cung Mệnh có ít nhất một sao trong nhóm Tứ Sát (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh) đồng cung (ứng với vế cổ văn hữu sát ở cuối bài ca). Theo quy ước tập Sát của ứng dụng đối với chữ sát đứng độc lập: nếu Tứ Sát không đồng cung tại Mệnh nhưng có bất kỳ sao nào trong Tứ Sát nằm ở đối cung (Thiên Di) hoặc hai cung tam hợp (Tài Bạch, Quan Lộc), thì trạng thái loại trừ đều giữ ở mức chưa xác định; đồng thời nếu bản cung Mệnh có ít nhất một trong bốn sát tinh mở rộng (Thất Sát, Địa Không, Địa Kiếp và Kiếp Sát) thì kết quả cũng giữ ở mức chưa xác định vì các sao này chưa được gộp tự động vào tập Tứ Sát.",
+        "cautionVi": "Đây là lời ca quyết truyền thống trong sách cổ dành cho nữ mệnh, chỉ mang tính tham khảo biểu trưng về khí chất và phúc phận.",
+        "sourceExplanationVi": "Câu luận được trích từ phần tổng luận và ca quyết sao nhập Mệnh trong Tử Vi Đẩu Số Toàn Thư quyển 2, chỉ gắn chặt vào cung Mệnh gốc trên lá số nguyên cục (không đánh đồng với cung Thân hay các vận hạn). Vế cuối dùng chữ hữu sát nên ứng dụng áp dụng quy ước tập Sát: Tứ Sát (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh) đồng cung tại Mệnh sẽ loại trừ, Tứ Sát tại đối cung (Thiên Di) hoặc hai cung tam hợp (Tài Bạch, Quan Lộc) giữ chưa xác định, và bốn sát tinh mở rộng (Thất Sát, Địa Không, Địa Kiếp và Kiếp Sát) tại bản cung Mệnh cũng giữ chưa xác định.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng cho lá số nữ mệnh khi Văn Khúc tọa thủ tại cung Mệnh và không có Tứ Sát đồng cung. Ý nghĩa chung của sao Văn Khúc xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, mục Văn Khúc (ca quyết nhập nữ mệnh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dmFuX2todWM6bWVuaDo0",
+      "publication": "released",
+      "contentDigest": "bd5d38aced4059569306baf9ffc3639632e36ca241c0edd99156683f8d008d76",
+      "publicContent": {
+        "starId": "van_khuc",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, ca quyết Văn Khúc nhập nữ mệnh), khi Văn Khúc thủ cung Mệnh của nữ mệnh mà có sát tinh thuộc Tứ Sát đồng cung thì sách cổ luận dễ chịu phận thứ thất (lẽ mọn) và mang lời cảnh báo nặng về tính dâm dục.",
+          "Ứng dụng giữ trung thực nguyên ý cổ thư mà không làm mềm hay che giấu chủ đề đạo đức và hôn nhân theo chính sách biên tập, đồng thời nhấn mạnh đây là quan niệm xã hội cổ đại chứ không phải đánh giá nhân phẩm hiện đại."
+        ],
+        "conditionVi": "Văn Khúc tọa thủ tại cung Mệnh trên lá số nữ mệnh và có ít nhất một sao trong nhóm Tứ Sát (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh) đồng cung ngay tại bản cung (ứng với vế cổ văn hữu sát ở cuối bài ca). Câu luận được trích từ phần tổng luận và ca quyết sao nhập Mệnh trong Tử Vi Đẩu Số Toàn Thư quyển 2, chỉ gắn chặt vào cung Mệnh gốc trên lá số nguyên cục (không đánh đồng với cung Thân hay các vận hạn). Theo quy ước tập Sát của ứng dụng đối với chữ sát đứng độc lập: nếu Tứ Sát không đồng cung tại Mệnh nhưng nằm ở đối cung (Thiên Di) hoặc hai cung tam hợp (Tài Bạch, Quan Lộc), thì trạng thái giữ ở mức chưa xác định; đồng thời nếu bản cung Mệnh có ít nhất một trong bốn sát tinh mở rộng (Thất Sát, Địa Không, Địa Kiếp và Kiếp Sát) thì cũng giữ ở mức chưa xác định vì không gộp tự động vào Tứ Sát.",
+        "exclusionVi": "Khi cung Mệnh không có sao nào trong Tứ Sát và cũng không có bốn sát tinh mở rộng (Thất Sát, Địa Không, Địa Kiếp và Kiếp Sát), đồng thời cả bốn sao Tứ Sát đều vắng mặt ở đối cung (Thiên Di) lẫn hai cung tam hợp (Tài Bạch, Quan Lộc), thì vế bất lợi này ghi nhận không kích hoạt. Nếu Tứ Sát nằm ở đối cung (Thiên Di) hoặc hai cung tam hợp (Tài Bạch, Quan Lộc), hoặc nếu bản cung Mệnh có một trong bốn sát tinh mở rộng (Thất Sát, Địa Không, Địa Kiếp và Kiếp Sát), thì ứng dụng giữ trạng thái chưa xác định.",
+        "cautionVi": "Cách diễn đạt thiên phòng và dâm dục phản ánh lễ giáo cổ đại trong văn bản gốc, được giữ trung thực để tra cứu cổ học chứ không phải phán xét đạo đức hay dự đoán tuyệt đối về đời tư của bất kỳ cá nhân nào.",
+        "sourceExplanationVi": "Câu luận được trích từ phần tổng luận và ca quyết sao nhập Mệnh trong Tử Vi Đẩu Số Toàn Thư quyển 2, chỉ gắn chặt vào cung Mệnh gốc trên lá số nguyên cục (không đánh đồng với cung Thân hay các vận hạn). Vế cuối dùng chữ hữu sát nên ứng dụng áp dụng quy ước tập Sát: Tứ Sát tại bản cung Mệnh kích hoạt, Tứ Sát tại đối cung (Thiên Di) hoặc hai cung tam hợp (Tài Bạch, Quan Lộc) giữ chưa xác định, và bốn sát tinh mở rộng (Thất Sát, Địa Không, Địa Kiếp và Kiếp Sát) tại bản cung Mệnh giữ chưa xác định.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng cho lá số nữ mệnh khi Văn Khúc cùng sát tinh thuộc Tứ Sát tọa thủ ngay tại cung Mệnh. Ý nghĩa chung của sao Văn Khúc xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, mục Văn Khúc (ca quyết nhập nữ mệnh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGFfcGh1Om1lbmg6Mg",
+      "publication": "released",
+      "contentDigest": "37ebd6d3f3154dc3a05959a90f0c7440bc603a94c5516a194757f078005060ed",
+      "publicContent": {
+        "starId": "ta_phu",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, ca quyết Tả Phù nhập nam mệnh), khi Tả Phù tọa thủ cung Mệnh của nam mệnh và không bị Tứ Sát hay Liêm Trinh, Phá Quân, Cự Môn hội chiếu phá cách thì sách cổ khen là tôn tinh giáng phúc, phong thái nho nhã đôn hậu, thông hiểu xưa nay.",
+          "Hai câu sau về hội Tử Phủ Lộc Quyền Tham Vũ (tổ hợp nhiều sao kèm Tứ Hóa) và bài thơ kế tiếp về Tứ Sát tam phương chiếu, Liêm Phá Cự xung (thương tàn yểu chiết) được giữ tách riêng, trong đó nhóm sao xung khắc đóng vai trò loại trừ thận trọng khỏi vế cát này."
+        ],
+        "conditionVi": "Tả Phù tọa thủ tại cung Mệnh trên lá số nam mệnh. Câu luận được trích từ phần tổng luận và ca quyết sao nhập Mệnh trong Tử Vi Đẩu Số Toàn Thư quyển 2, chỉ gắn chặt vào cung Mệnh gốc trên lá số nguyên cục (không đánh đồng với cung Thân hay các vận hạn).",
+        "exclusionVi": "Loại trừ khi cung Mệnh có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Liêm Trinh, Phá Quân hoặc Cự Môn đồng cung; nếu bất kỳ sao nào trong nhóm này xuất hiện ở tam phương hay đối cung (ứng với bài thơ kế tiếp về tam phương chiếu và lai xung) thì giữ ở trạng thái chưa xác định. Quy ước chữ hội trong ứng dụng kích hoạt xác định khi sao liên quan đồng cung tại bản cung, và giữ chưa xác định nếu sao chỉ xuất hiện ở cung đối diện hoặc tam phương.",
+        "cautionVi": "Đây là lời ca quyết truyền thống trong sách cổ dành cho nam mệnh, chỉ mang tính tham khảo biểu trưng về tính cách và phúc khí.",
+        "sourceExplanationVi": "Câu luận được trích từ phần tổng luận và ca quyết sao nhập Mệnh trong Tử Vi Đẩu Số Toàn Thư quyển 2, chỉ gắn chặt vào cung Mệnh gốc trên lá số nguyên cục (không đánh đồng với cung Thân hay các vận hạn). Nhóm sao xung khắc ở câu thơ kế tiếp được đặt vào hàng rào loại trừ theo quy ước chữ hội để tránh đưa ra lời khen khi có thế tam phương chiếu phá.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng cho lá số nam mệnh khi Tả Phù tọa thủ tại cung Mệnh và không có Tứ Sát hay Liêm Trinh, Phá Quân, Cự Môn trong tam phương tứ chính. Ý nghĩa chung của sao Tả Phù xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, mục Tả Phù (ca quyết nhập nam mệnh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGFfcGh1Om1lbmg6Mw",
+      "publication": "released",
+      "contentDigest": "1db9b4229abdaf8350fb7f351fe3ad6a7bb0e9c62d1bc733b038644ff5a8dd67",
+      "publicContent": {
+        "starId": "ta_phu",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, ca quyết Tả Phù nhập nữ mệnh), khi Tả Phù tọa thủ cung Mệnh của nữ mệnh và không bị Hỏa Tinh, Đà La, Thất Sát hoặc Phá Quân hội phá thì sách cổ luận tính cách hiền hậu hào sảng, có tài đảm đang tháo vát và khí khái cao.",
+          "Vế sau về hợp Tử Vi Thiên Phủ được tách thành mục riêng; bài thơ kế tiếp về Hỏa Đà tương hội và Thất Sát Phá Quân làm giảm thọ, chỉ hợp thiên phòng đóng vai trò điều kiện loại trừ thận trọng khỏi vế cát này."
+        ],
+        "conditionVi": "Tả Phù tọa thủ tại cung Mệnh trên lá số nữ mệnh. Câu luận được trích từ phần tổng luận và ca quyết sao nhập Mệnh trong Tử Vi Đẩu Số Toàn Thư quyển 2, chỉ gắn chặt vào cung Mệnh gốc trên lá số nguyên cục (không đánh đồng với cung Thân hay các vận hạn).",
+        "exclusionVi": "Loại trừ khi cung Mệnh có Hỏa Tinh, Đà La, Thất Sát hoặc Phá Quân đồng cung; nếu các sao này nằm ở tam phương hay đối cung thì giữ trạng thái chưa xác định theo quy ước chữ hội. Quy ước chữ hội trong ứng dụng kích hoạt xác định khi sao liên quan đồng cung tại bản cung, và giữ chưa xác định nếu sao chỉ xuất hiện ở cung đối diện hoặc tam phương.",
+        "cautionVi": "Đây là lời ca quyết truyền thống trong sách cổ dành cho nữ mệnh, chỉ mang tính tham khảo biểu trưng về khí chất và năng lực.",
+        "sourceExplanationVi": "Câu luận được trích từ phần tổng luận và ca quyết sao nhập Mệnh trong Tử Vi Đẩu Số Toàn Thư quyển 2, chỉ gắn chặt vào cung Mệnh gốc trên lá số nguyên cục (không đánh đồng với cung Thân hay các vận hạn). Hàng rào loại trừ bao quát cả bốn sao nêu trong câu thơ bất lợi liền kề (Hỏa Tinh, Đà La, Thất Sát, Phá Quân).",
+        "relationNoticeVi": "Lời luận chỉ áp dụng cho lá số nữ mệnh khi Tả Phù tọa thủ tại cung Mệnh và không có Hỏa Tinh, Đà La, Thất Sát hay Phá Quân trong tam phương tứ chính. Ý nghĩa chung của sao Tả Phù xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, mục Tả Phù (ca quyết nhập nữ mệnh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGFfcGh1Om1lbmg6NA",
+      "publication": "released",
+      "contentDigest": "363d589ab2f448315bbddea6738c9f346ad5a620233b51bde276a8aef0b7af92",
+      "publicContent": {
+        "starId": "ta_phu",
+        "palace": "menh",
+        "cohostStarIds": [
+          "tu_vi",
+          "thien_phu"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, ca quyết Tả Phù nhập nữ mệnh), khi Tả Phù đồng cung cùng Tử Vi và Thiên Phủ ngay tại cung Mệnh của nữ mệnh mà không bị Hỏa Tinh hay Đà La hội phá thì sách cổ khen là cách quý hiển, được mũ vàng phong tặng, phúc lộc dồi dào.",
+          "Điều kiện đồng cung tại bản cung Mệnh được áp dụng chặt chẽ cho cặp Tử Vi – Thiên Phủ (tại Dần hoặc Thân); trường hợp chỉ tam hợp từ cung khác chưa được gộp tự động."
+        ],
+        "conditionVi": "Tả Phù, Tử Vi và Thiên Phủ cùng tọa thủ ngay tại cung Mệnh trên lá số nữ mệnh (cặp Tử Vi – Thiên Phủ đồng cung tại Dần hoặc Thân). Câu luận được trích từ phần tổng luận và ca quyết sao nhập Mệnh trong Tử Vi Đẩu Số Toàn Thư quyển 2, chỉ gắn chặt vào cung Mệnh gốc trên lá số nguyên cục (không đánh đồng với cung Thân hay các vận hạn).",
+        "exclusionVi": "Loại trừ khi cung Mệnh có Hỏa Tinh hoặc Đà La đồng cung (ứng với vế Hỏa Đà tương hội ở bài thơ liền kề); nếu Hỏa Tinh hoặc Đà La nằm ở tam phương hay đối cung thì giữ trạng thái chưa xác định. Theo cấu trúc an sao, khi Tử Vi và Thiên Phủ đồng cung tại Dần hoặc Thân thì Thất Sát luôn nằm cố định ở cung đối diện và không bao giờ đồng cung với Tử Phủ, nên chỉ loại trừ Hỏa Tinh và Đà La trên vế đồng cung này. Quy ước chữ hội trong ứng dụng kích hoạt xác định khi sao liên quan đồng cung tại bản cung, và giữ chưa xác định nếu sao chỉ xuất hiện ở cung đối diện hoặc tam phương.",
+        "cautionVi": "Hình ảnh kim quan phong tặng là ẩn dụ cổ đại chỉ địa vị và vinh hiển, không phải bảo đảm tuyệt đối về tước vị hay tài sản.",
+        "sourceExplanationVi": "Câu luận được trích từ phần tổng luận và ca quyết sao nhập Mệnh trong Tử Vi Đẩu Số Toàn Thư quyển 2, chỉ gắn chặt vào cung Mệnh gốc trên lá số nguyên cục (không đánh đồng với cung Thân hay các vận hạn). Ứng dụng đánh giá chặt chẽ trường hợp đồng cung Tử Vi – Thiên Phủ tại bản cung Mệnh để tránh mở rộng quá mức chữ hợp.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng cho lá số nữ mệnh khi Tả Phù, Tử Vi và Thiên Phủ cùng tọa thủ tại cung Mệnh và không có Hỏa Tinh hay Đà La trong tam phương tứ chính. Ý nghĩa chung của sao Tả Phù xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, mục Tả Phù (ca quyết nhập nữ mệnh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6bG9jX3RvbjptZW5oOjM",
+      "publication": "released",
+      "contentDigest": "147ba55fbd649b3bda702a201d32bc685fc3a1596d73c26161f28fe2356464ee",
+      "publicContent": {
+        "starId": "loc_ton",
+        "palace": "menh",
+        "cohostStarIds": [
+          "tu_vi",
+          "thien_phu"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, ca quyết Lộc Tồn nhập nữ mệnh), khi Lộc Tồn đồng cung cùng Tử Vi và Thiên Phủ ngay tại cung Mệnh của nữ mệnh và không có Không Kiếp, Hỏa Tinh, Linh Tinh đồng cung thì sách cổ luận đời sống yên ổn, trăm việc an ninh.",
+          "Hai câu sau về Thiên Đồng và Liêm Trinh tương tấu (hai sao không bao giờ đồng cung) và bài thơ kế tiếp về Lộc Tồn nhập hãm cung gặp Không Kiếp Hỏa Linh (cần độ sáng Lộc Tồn vốn chưa được áp dụng) đều được giữ tách riêng ở mức chưa xác định, đồng thời Không Kiếp Hỏa Linh đồng cung được loại trừ thận trọng."
+        ],
+        "conditionVi": "Lộc Tồn, Tử Vi và Thiên Phủ cùng tọa thủ ngay tại cung Mệnh trên lá số nữ mệnh (cả ba sao có thể đồng cung tại Dần hoặc Thân). Câu luận được trích từ phần tổng luận và ca quyết sao nhập Mệnh trong Tử Vi Đẩu Số Toàn Thư quyển 2, chỉ gắn chặt vào cung Mệnh gốc trên lá số nguyên cục (không đánh đồng với cung Thân hay các vận hạn).",
+        "exclusionVi": "Loại trừ khi cung Mệnh có Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp đồng cung (phòng ngừa bài thơ bất lợi liền kề); nếu các sao này chỉ nằm ở đối cung thì giữ chưa xác định. Vế Đồng Trinh tương tấu và vế hãm cung của Lộc Tồn giữ nguyên chưa xác định.",
+        "cautionVi": "Đây là lời ca quyết truyền thống trong sách cổ dành cho nữ mệnh, chỉ mang tính tham khảo biểu trưng về sự bình an chứ không phải bảo đảm tuyệt đối.",
+        "sourceExplanationVi": "Câu luận được trích từ phần tổng luận và ca quyết sao nhập Mệnh trong Tử Vi Đẩu Số Toàn Thư quyển 2, chỉ gắn chặt vào cung Mệnh gốc trên lá số nguyên cục (không đánh đồng với cung Thân hay các vận hạn). Tại cung Dần (năm Giáp) hoặc cung Thân (năm Canh), Lộc Tồn có thể đồng cung cùng cặp Tử Vi – Thiên Phủ trên lá số thực tế.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng cho lá số nữ mệnh khi Lộc Tồn, Tử Vi và Thiên Phủ cùng tọa thủ tại cung Mệnh và không có Hỏa Tinh, Linh Tinh, Địa Không hay Địa Kiếp đồng cung. Ý nghĩa chung của sao Lộc Tồn xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, mục Lộc Tồn (ca quyết nhập nữ mệnh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6a2luaF9kdW9uZzptZW5oOjI",
+      "publication": "released",
+      "contentDigest": "0c7e3fa7d77a17efc51433099bfab32c74496f446f3649ade20149ec3c67e4db",
+      "publicContent": {
+        "starId": "kinh_duong",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, mục Kình Dương), khi Kình Dương thủ cung Mệnh tại cung Mão hoặc cung Dậu (đều thuộc thế hãm địa của Kình Dương) thì sách cổ luận dễ phát sinh tai ương, thương tàn, mang bệnh hoặc suy kém thị lực.",
+          "Các vế khác trong cùng đoạn liên quan phương hướng sinh (tây bắc sinh nhân), tuổi sinh theo địa chi (tứ mộ sinh nhân, lục Giáp lục Mậu), hay câu thơ về nhàn cung và thân mệnh đồng kiếp sát đều giữ nguyên ở trạng thái chưa xác định."
+        ],
+        "conditionVi": "Kình Dương tọa thủ tại cung Mệnh đúng vào cung Mão hoặc cung Dậu và đang ở vị trí Hãm. Câu luận được trích từ phần tổng luận và ca quyết sao nhập Mệnh trong Tử Vi Đẩu Số Toàn Thư quyển 2, chỉ gắn chặt vào cung Mệnh gốc trên lá số nguyên cục (không đánh đồng với cung Thân hay các vận hạn). Độ sáng của Kình Dương được tra theo bảng trong Tử Vi Đẩu Số Toàn Thư quyển 2 tại địa chi của cung đích (Miếu tại Thìn, Tuất, Sửu, Mùi; Hãm tại Tý, Ngọ, Mão, Dậu; bốn cung Tứ Sinh không xuất hiện Kình Dương trên lá số).",
+        "exclusionVi": "Khi Kình Dương tọa thủ tại các cung khác ngoài Mão và Dậu (kể cả Tý, Ngọ tuy cũng là hãm địa nhưng không thuộc câu riêng về Mão Dậu này) thì mục này không kích hoạt.",
+        "cautionVi": "Các mô tả về thương tàn, mang bệnh hay tật mắt là lời cảnh báo truyền thống trong cổ thư, tuyệt đối không phải chẩn đoán y khoa hay dự đoán tuyệt đối về sức khỏe hay tai nạn.",
+        "sourceExplanationVi": "Câu luận được trích từ phần tổng luận và ca quyết sao nhập Mệnh trong Tử Vi Đẩu Số Toàn Thư quyển 2, chỉ gắn chặt vào cung Mệnh gốc trên lá số nguyên cục (không đánh đồng với cung Thân hay các vận hạn). Độ sáng của Kình Dương được tra theo bảng trong Tử Vi Đẩu Số Toàn Thư quyển 2 tại địa chi của cung đích (Miếu tại Thìn, Tuất, Sửu, Mùi; Hãm tại Tý, Ngọ, Mão, Dậu; bốn cung Tứ Sinh không xuất hiện Kình Dương trên lá số). Ứng dụng giữ chặt phạm vi hai địa chi Mão và Dậu đúng như nguyên văn câu sách cổ.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Kình Dương tọa thủ tại cung Mệnh ở cung Mão hoặc cung Dậu. Ý nghĩa chung của sao Kình Dương xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, mục Kình Dương (tổng luận sao nhập Mệnh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6a2luaF9kdW9uZzptZW5oOjQ",
+      "publication": "released",
+      "contentDigest": "908bf436d63503d64a54e55528034d74a6a7db89573d93f05925078ec72ac896",
+      "publicContent": {
+        "starId": "kinh_duong",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, mục Kình Dương), khi Kình Dương thủ cung Mệnh của nữ mệnh tại vị trí hãm địa (Tý, Ngọ, Mão hoặc Dậu) thì sách cổ luận rất nặng về hôn nhân và gia đạo: thương chồng khắc con, cô độc hình khắc, phá tướng và mang lời phê phán đạo đức là dâm đãng.",
+          "Lời cổ văn khắc nghiệt được giữ nguyên vẹn sắc thái bất lợi để trung thực với nguồn sách cổ theo chính sách biên tập, không làm nhẹ hay che giấu, đồng thời hoàn toàn tách biệt với phán xét thực tế đời sống hiện đại."
+        ],
+        "conditionVi": "Kình Dương tọa thủ tại cung Mệnh trên lá số nữ mệnh và đang ở vị trí Hãm (Tý, Ngọ, Mão hoặc Dậu). Câu luận được trích từ phần tổng luận và ca quyết sao nhập Mệnh trong Tử Vi Đẩu Số Toàn Thư quyển 2, chỉ gắn chặt vào cung Mệnh gốc trên lá số nguyên cục (không đánh đồng với cung Thân hay các vận hạn). Độ sáng của Kình Dương được tra theo bảng trong Tử Vi Đẩu Số Toàn Thư quyển 2 tại địa chi của cung đích (Miếu tại Thìn, Tuất, Sửu, Mùi; Hãm tại Tý, Ngọ, Mão, Dậu; bốn cung Tứ Sinh không xuất hiện Kình Dương trên lá số).",
+        "exclusionVi": "Khi Kình Dương ở thế Miếu (Thìn, Tuất, Sửu, Mùi) hoặc trên lá số nam mệnh thì mục này không kích hoạt.",
+        "cautionVi": "Các từ thương phu khắc tử, phá tướng và dâm đãng phản ánh văn phong khắc nghiệt của cổ thư, tuyệt đối không phải dự đoán tuyệt đối về sức khỏe, sinh nở, hôn nhân hay đánh giá đạo đức của bất kỳ ai.",
+        "sourceExplanationVi": "Câu luận được trích từ phần tổng luận và ca quyết sao nhập Mệnh trong Tử Vi Đẩu Số Toàn Thư quyển 2, chỉ gắn chặt vào cung Mệnh gốc trên lá số nguyên cục (không đánh đồng với cung Thân hay các vận hạn). Độ sáng của Kình Dương được tra theo bảng trong Tử Vi Đẩu Số Toàn Thư quyển 2 tại địa chi của cung đích (Miếu tại Thìn, Tuất, Sửu, Mùi; Hãm tại Tý, Ngọ, Mão, Dậu; bốn cung Tứ Sinh không xuất hiện Kình Dương trên lá số). Vế nữ mệnh nhập miếu quyền quý được tách thành luận giải riêng biệt.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng cho lá số nữ mệnh khi Kình Dương ở thế Hãm ngay tại cung Mệnh. Ý nghĩa chung của sao Kình Dương xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, mục Kình Dương (tổng luận nữ mệnh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6aG9hX3Rpbmg6bWVuaDoy",
+      "publication": "released",
+      "contentDigest": "c619299bbfcfbe1282fabfadb338fb7e68fa14579b2e460ffcd4978df2b84125",
+      "publicContent": {
+        "starId": "hoa_tinh",
+        "palace": "menh",
+        "cohostStarIds": [
+          "kinh_duong"
+        ],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần tổng luận Hỏa Tinh), khi Hỏa Tinh đồng cung cùng Kình Dương ngay tại cung Mệnh thì sách cổ luận thuở ấu thơ dễ gặp tai ách, thuộc thế cô khắc hạ cục; theo tập tục cổ thư thường khuyên cho làm con nuôi, gửi nuôi bên ngoại hoặc trùng bái phụ mẫu mới yên ổn.",
+          "Các vế khác trong cùng đoạn về Tham Lang miếu vượng đồng độ (không áp dụng độ sáng chính tinh trong kênh phụ tinh), phương hướng sinh đông nam hay tây bắc, và tuổi sinh theo địa chi đều giữ nguyên ở trạng thái chưa xác định."
+        ],
+        "conditionVi": "Hỏa Tinh và Kình Dương đồng cung ngay tại cung Mệnh. Câu luận được trích từ phần tổng luận và ca quyết sao nhập Mệnh trong Tử Vi Đẩu Số Toàn Thư quyển 2, chỉ gắn chặt vào cung Mệnh gốc trên lá số nguyên cục (không đánh đồng với cung Thân hay các vận hạn).",
+        "exclusionVi": "Khi Kình Dương không đồng cung với Hỏa Tinh tại cung Mệnh thì mục này không kích hoạt. Các vế về Tham Lang miếu vượng, phương hướng sinh và chi năm sinh giữ nguyên chưa xác định.",
+        "cautionVi": "Lời luận về tai ách thuở nhỏ và tập tục gửi nuôi là quan niệm cổ học truyền thống, tuyệt đối không phải dự đoán y khoa hay khẳng định tuyệt đối về sức khỏe hay gia đình.",
+        "sourceExplanationVi": "Câu luận được trích từ phần tổng luận và ca quyết sao nhập Mệnh trong Tử Vi Đẩu Số Toàn Thư quyển 2, chỉ gắn chặt vào cung Mệnh gốc trên lá số nguyên cục (không đánh đồng với cung Thân hay các vận hạn). Chữ đồng viên trong nguyên văn chỉ sự đồng cung trực tiếp giữa Hỏa Tinh và Kình Dương ngay tại cung Mệnh.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Hỏa Tinh và Kình Dương cùng tọa thủ ngay tại cung Mệnh. Ý nghĩa chung của sao Hỏa Tinh xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, mục Hỏa Tinh (tổng luận sao nhập Mệnh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6aG9hX3Rpbmg6bWVuaDoz",
+      "publication": "released",
+      "contentDigest": "33e91b27812f31b88455b824fee5aafb3457b20b619039a1023f571b766b969d",
+      "publicContent": {
+        "starId": "hoa_tinh",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần tổng luận Hỏa Tinh), khi Hỏa Tinh thủ cung Mệnh của nữ mệnh thì sách cổ luận rất khắc nghiệt: tâm tính cay nghiệt, trong hung ngoài giả dối giảo hoạt, lấn chồng khắc con, không giữ phụ đạo, hay vướng thị phi và mang lời chê nặng là dâm dục hạ tiện.",
+          "Vế cổ văn khắc nghiệt được giữ nguyên vẹn không che giấu theo chính sách trung thực cổ thư, đồng thời ghi nhận rõ các yếu tố phương hướng sinh, tuổi sinh theo địa chi và bài ca quyết riêng của cặp Hỏa Linh gặp Tham Lang vẫn giữ tách biệt ở trạng thái chưa xác định."
+        ],
+        "conditionVi": "Hỏa Tinh tọa thủ tại cung Mệnh trên lá số nữ mệnh. Câu luận được trích từ phần tổng luận và ca quyết sao nhập Mệnh trong Tử Vi Đẩu Số Toàn Thư quyển 2, chỉ gắn chặt vào cung Mệnh gốc trên lá số nguyên cục (không đánh đồng với cung Thân hay các vận hạn).",
+        "exclusionVi": "Không áp dụng cho lá số nam mệnh hoặc khi Hỏa Tinh không tọa thủ tại cung Mệnh. Các vế phương hướng sinh, chi năm sinh và cách cục cặp Hỏa Linh gặp Tham Lang giữ nguyên chưa xác định.",
+        "cautionVi": "Những nhận xét khắc nghiệt về tâm tính, phụ đạo và hôn nhân phản ánh chuẩn mực lễ giáo cổ đại trong văn bản gốc, tuyệt đối không phải đánh giá nhân phẩm hay dự đoán tuyệt đối về gia đình hay sinh nở của bất kỳ cá nhân nào.",
+        "sourceExplanationVi": "Câu luận được trích từ phần tổng luận và ca quyết sao nhập Mệnh trong Tử Vi Đẩu Số Toàn Thư quyển 2, chỉ gắn chặt vào cung Mệnh gốc trên lá số nguyên cục (không đánh đồng với cung Thân hay các vận hạn). Mục này tách riêng câu nữ mệnh ở cuối đoạn tổng luận Hỏa Tinh khỏi câu đồng cung Kình Dương.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng cho lá số nữ mệnh khi Hỏa Tinh tọa thủ ngay tại cung Mệnh. Ý nghĩa chung của sao Hỏa Tinh xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, mục Hỏa Tinh (tổng luận nữ mệnh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6bGluaF90aW5oOm1lbmg6Mg",
+      "publication": "released",
+      "contentDigest": "e0d63db478f6b4bbe7d17152ec6a7c9d53b912b6de67a77017b2684ebb5bd7e7",
+      "publicContent": {
+        "starId": "linh_tinh",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần tổng luận Linh Tinh), khi Linh Tinh thủ cung Mệnh của nữ mệnh mà không có cát tinh đồng cung trợ giúp thì sách cổ luận tính tình cương cứng, dễ bất hòa hay xa cách lục thân, và mang lời cảnh báo thương chồng khắc con.",
+          "Vế liền sau nói về gặp cát tinh mới có thể phong túc đóng vai trò loại trừ vế thuần bất lợi này và được tách thành một mục riêng; các vế về phương hướng sinh, tuổi Dần Ngọ Tuất, nhập miếu và hãm địa của Linh Tinh đều giữ nguyên ở trạng thái chưa xác định."
+        ],
+        "conditionVi": "Linh Tinh tọa thủ tại cung Mệnh trên lá số nữ mệnh. Câu luận được trích từ phần tổng luận và ca quyết sao nhập Mệnh trong Tử Vi Đẩu Số Toàn Thư quyển 2, chỉ gắn chặt vào cung Mệnh gốc trên lá số nguyên cục (không đánh đồng với cung Thân hay các vận hạn).",
+        "exclusionVi": "Loại trừ khi cung Mệnh có cát tinh thuộc tập quy ước đồng cung với Linh Tinh (khi đó chuyển sang vế gặp cát tinh mới có thể phong túc); nếu cát tinh chỉ nằm ở đối cung thì giữ chưa xác định. Quy ước tập cát tinh trong ứng dụng gồm Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt và Thiên Mã (tự loại trừ sao chủ và đồng cung đã nêu); các cát tinh mở rộng như Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm chưa được gộp tự động và được giữ ở mức chưa xác định. Quy ước vùng ảnh hưởng với chữ gia hoặc kiến trong ứng dụng kiểm tra sự hiện diện ngay tại bản cung; nếu sao liên quan chỉ nằm ở cung đối diện thì giữ chưa xác định, còn nếu chỉ nằm ở tam phương thì ghi nhận không kích hoạt điều kiện bản cung.",
+        "cautionVi": "Đây là lời luận truyền thống trong sách cổ mang sắc thái bất lợi về tính cách và gia đạo, được giữ trung thực cổ văn nhưng tuyệt đối không phải dự đoán tuyệt đối về hôn nhân, sinh sản hay quan hệ người thân.",
+        "sourceExplanationVi": "Câu luận được trích từ phần tổng luận và ca quyết sao nhập Mệnh trong Tử Vi Đẩu Số Toàn Thư quyển 2, chỉ gắn chặt vào cung Mệnh gốc trên lá số nguyên cục (không đánh đồng với cung Thân hay các vận hạn). Quy ước tập cát tinh trong ứng dụng gồm Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt và Thiên Mã (tự loại trừ sao chủ và đồng cung đã nêu); các cát tinh mở rộng như Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm chưa được gộp tự động và được giữ ở mức chưa xác định.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng cho lá số nữ mệnh khi Linh Tinh tọa thủ tại cung Mệnh và không có cát tinh đồng cung. Ý nghĩa chung của sao Linh Tinh xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, mục Linh Tinh (tổng luận nữ mệnh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6bGluaF90aW5oOm1lbmg6Mw",
+      "publication": "released",
+      "contentDigest": "10c0fc3483edaf987db3758d80f8a71f3c31da848e7646be385b3b3b1b370b21",
+      "publicContent": {
+        "starId": "linh_tinh",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "mixed",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần tổng luận Linh Tinh), khi Linh Tinh thủ cung Mệnh của nữ mệnh và có cát tinh đồng cung thì sách cổ giữ nguyên vế nền là tính cương cứng, dễ xa cách lục thân và thương chồng khắc con, nhưng nhờ gặp cát tinh mới có thể đạt cuộc sống vật chất phong túc.",
+          "Hai chiều bất lợi về tình cảm gia đạo và cải thiện về mặt tài lộc phong túc được trình bày song hành mà không bù trừ cho nhau; các vế về phương hướng sinh, tuổi sinh và độ sáng Linh Tinh vẫn giữ chưa xác định."
+        ],
+        "conditionVi": "Linh Tinh tọa thủ tại cung Mệnh trên lá số nữ mệnh và có ít nhất một cát tinh thuộc tập quy ước đồng cung ngay tại bản cung. Câu luận được trích từ phần tổng luận và ca quyết sao nhập Mệnh trong Tử Vi Đẩu Số Toàn Thư quyển 2, chỉ gắn chặt vào cung Mệnh gốc trên lá số nguyên cục (không đánh đồng với cung Thân hay các vận hạn). Quy ước tập cát tinh trong ứng dụng gồm Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt và Thiên Mã (tự loại trừ sao chủ và đồng cung đã nêu); các cát tinh mở rộng như Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm chưa được gộp tự động và được giữ ở mức chưa xác định. Quy ước vùng ảnh hưởng với chữ gia hoặc kiến trong ứng dụng kiểm tra sự hiện diện ngay tại bản cung; nếu sao liên quan chỉ nằm ở cung đối diện thì giữ chưa xác định, còn nếu chỉ nằm ở tam phương thì ghi nhận không kích hoạt điều kiện bản cung.",
+        "exclusionVi": "Khi cung Mệnh không có cát tinh thuộc tập quy ước đồng cung với Linh Tinh thì vế này không kích hoạt; nếu cát tinh chỉ nằm ở đối cung thì giữ chưa xác định.",
+        "cautionVi": "Đây là lời luận truyền thống hai chiều giữ nguyên cả mặt khắc nghiệt về gia đạo lẫn mặt phong túc vật chất khi gặp cát tinh, tuyệt đối không phải dự đoán tuyệt đối về hôn nhân hay tài sản.",
+        "sourceExplanationVi": "Câu luận được trích từ phần tổng luận và ca quyết sao nhập Mệnh trong Tử Vi Đẩu Số Toàn Thư quyển 2, chỉ gắn chặt vào cung Mệnh gốc trên lá số nguyên cục (không đánh đồng với cung Thân hay các vận hạn). Chữ ngộ cát trong câu nữ mệnh được đánh giá theo quy ước hiện diện cát tinh bản cung. Quy ước tập cát tinh trong ứng dụng gồm Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt và Thiên Mã (tự loại trừ sao chủ và đồng cung đã nêu); các cát tinh mở rộng như Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm chưa được gộp tự động và được giữ ở mức chưa xác định.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng cho lá số nữ mệnh khi Linh Tinh và cát tinh cùng tọa thủ tại cung Mệnh. Ý nghĩa chung của sao Linh Tinh xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, mục Linh Tinh (tổng luận nữ mệnh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6ZGlhX2tob25nOm1lbmg6Mg",
+      "publication": "released",
+      "contentDigest": "b1a2a5b3bcb7f332e841e90fc9dadf5924c8b4b32af6da53efdbc8f4431c4d96",
+      "publicContent": {
+        "starId": "dia_khong",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần tổng luận Địa Không), khi Địa Không đơn thủ tại cung Mệnh của nữ mệnh thì sách cổ luận rất khắc nghiệt rằng chỉ có thể làm phận thứ thất (lẽ mọn) hoặc thân phận kỹ tỳ thời xưa.",
+          "Lời cổ văn được giữ trung thực không né tránh theo chính sách biên tập, đồng thời chỉ áp dụng đúng cho Địa Không an theo giờ sinh (tách biệt với Thiên Không an theo địa chi năm sinh và tách biệt với Địa Kiếp); các đoạn về lượng sát ít hay nhiều, Thái Tuế nhị hạn và câu thơ có chữ thân mệnh đều giữ nguyên ở trạng thái chưa xác định."
+        ],
+        "conditionVi": "Địa Không (an theo giờ sinh) đơn thủ tại cung Mệnh trên lá số nữ mệnh. Câu luận được trích từ phần tổng luận và ca quyết sao nhập Mệnh trong Tử Vi Đẩu Số Toàn Thư quyển 2, chỉ gắn chặt vào cung Mệnh gốc trên lá số nguyên cục (không đánh đồng với cung Thân hay các vận hạn). Quy ước độc thủ (đơn cư) trong ứng dụng kiểm tra sao chủ tọa thủ tại cung mà không có bất kỳ chính tinh nào trong 14 chính tinh và không có phụ tinh nào trong nhóm 13 phụ tinh chủ chốt đồng cung; nếu có phụ tinh khác thuộc nhóm này đi cùng thì trạng thái giữ ở mức chưa xác định.",
+        "exclusionVi": "Khi cung Mệnh có chính tinh hoặc phụ tinh chủ chốt khác đồng cung với Địa Không, hoặc trên lá số nam mệnh, thì mục này không kích hoạt. Các đoạn về số lượng Tứ Sát ít hay nhiều, hạn vận và câu thơ thân mệnh giữ nguyên chưa xác định.",
+        "cautionVi": "Cách gọi thiên phòng và kỹ tỳ phản ánh bối cảnh phân tầng xã hội cổ đại của văn bản gốc, được giữ trung thực để tra cứu cổ thư chứ tuyệt đối không phải đánh giá nhân phẩm hay dự đoán tuyệt đối về số phận và hôn nhân ngày nay.",
+        "sourceExplanationVi": "Câu luận được trích từ phần tổng luận và ca quyết sao nhập Mệnh trong Tử Vi Đẩu Số Toàn Thư quyển 2, chỉ gắn chặt vào cung Mệnh gốc trên lá số nguyên cục (không đánh đồng với cung Thân hay các vận hạn). Địa Không an theo giờ sinh hoàn toàn tách biệt với sao Thiên Không an theo địa chi năm sinh và với sao Địa Kiếp. Quy ước độc thủ (đơn cư) trong ứng dụng kiểm tra sao chủ tọa thủ tại cung mà không có bất kỳ chính tinh nào trong 14 chính tinh và không có phụ tinh nào trong nhóm 13 phụ tinh chủ chốt đồng cung; nếu có phụ tinh khác thuộc nhóm này đi cùng thì trạng thái giữ ở mức chưa xác định.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng cho lá số nữ mệnh khi Địa Không đơn thủ ngay tại cung Mệnh. Ý nghĩa chung của sao Địa Không xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, mục Địa Không (tổng luận nữ mệnh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
       },
       "provenance": {
         "sourceAuthentication": "unverified",

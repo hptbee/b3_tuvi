@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session 385076b2-1f42-40f9-af35-dac121d01e42, profile carbon-high-editorial, model gemini-4-carbon-high, bundle v3u-UDI6aG9hX3Rpbmg6bWVuaDoy.json, reviewedDigest c619299bbfcfbe1282fabfadb338fb7e68fa14579b2e460ffcd4978df2b84125. Cross-checked against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:L478-483 (clause L479), docs/planning/adoption/contracts-2026-12-06/SUPPORTING_DECISION_CONTRACT_COSTAR.md, and docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_SUPCTX_S4.md.",
+  "reviewedAt": "2026-12-07T17:17:00Z",
+  "reviewedDigest": "c619299bbfcfbe1282fabfadb338fb7e68fa14579b2e460ffcd4978df2b84125",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6aG9hX3Rpbmg6bWVuaDoy",
+  "summary": "Approved P2:hoa_tinh:menh:2. Accurately renders the Hoa Tinh + Kinh Duong same-palace clause at derived-juan2.txt L479, matches AST (star_present + same_palace(menh, [hoa_tinh, kinh_duong])) and cohostStarIds, discloses unencoded sibling clauses (Tham Lang mieu vuong, birth region, birth branches) as unresolved, upholds Rule G caution, and preserves UNRESOLVED sourceAuthentication and rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

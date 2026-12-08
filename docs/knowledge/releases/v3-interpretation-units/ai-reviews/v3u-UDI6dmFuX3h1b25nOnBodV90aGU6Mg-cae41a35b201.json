@@ -1,0 +1,89 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [
+        {
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.sourceExplanationVi; definition.condition; definition.exclusion",
+          "severity": "INFO",
+          "text": "conditionVi, exclusionVi, sourceExplanationVi, and relationNoticeVi align 1-to-1 with definition.condition (star_present(phu_the, van_xuong) AND same_palace(phu_the, [van_xuong, thien_co, thai_am])) and definition.exclusion (supctx_zone_tail(phu_the, verb: \"gia\", 6 malefics)) under MDC-COSTAR/1 and MDC-SUPCTX/1#SUP-EX1/#SUP-ZONE. Engine geometry in backend/src/engine/tuviRules.mjs confirms Thien Co and Thai Am co-occupy exclusively at Dan or Than (where J2 grades Van Xuong, Thien Co, and Thai Am non-ham), while bat nghi ham dia is still transparently disclosed as unencoded/UNRESOLVED."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs; publicContent.exclusionVi; publicContent.sourceExplanationVi",
+          "severity": "INFO",
+          "text": "Transparently discloses the unencoded opening limb (vo tre noi tro thong minh), the unencoded bat nghi ham dia brightness caution (no adopted Van Xuong brightness table), the separate sibling unit for gia Luc Sat tham ky, the strict same-palace binding of dong, and the application gia/kien zone convention (opposite palace UNRESOLVED, tam phuong non-activating)."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [
+        {
+          "locator": "publicContent.polarity; publicContent.paragraphs; publicContent.exclusionVi",
+          "severity": "INFO",
+          "text": "Favourable polarity (favourable / FAVOURABLE) of Thien Co Thai Am dong chu my dung (dung mao thanh tu, dep de) is preserved accurately without exaggeration, while the contrary 6-malefic adverse tail (gia Luc Sat tham ky) is properly excluded and paired with split-cell sibling :3."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [
+        {
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; definition.lineage.sourceRefs",
+          "severity": "INFO",
+          "text": "Accurate attribution to Tu Vi Dau So Toan Thu quyen 2 (cung Phu The, J2:592; context J2:576-599), canonical OD-REL-04 unverified-source disclosure, verified SUP-COSTAR and SUPCTX adoption citations, zero public rights wording, zero Tan Bien laundering, and sourceAuthentication and rights recorded as UNRESOLVED."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs; publicContent.conditionVi; publicContent.exclusionVi",
+          "severity": "INFO",
+          "text": "Faithfully renders derived-juan2.txt J2:592 second limb (Thien Co Thai Am dong chu my dung) with accurate 6-malefic exclusion from the final limb (gia Duong Da Hoa Linh Khong Kiep tham ky), zero invented claims, and exact line/span match."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [
+        {
+          "locator": "publicContent.cautionVi",
+          "severity": "INFO",
+          "text": "cautionVi frames the reading cleanly as traditional symbolic commentary on spouse appearance and marriage affinity rather than a deterministic personal claim (Rule G)."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [
+        {
+          "locator": "publicContent",
+          "severity": "INFO",
+          "text": "Vietnamese prose is natural, idiomatic, properly toned, and free of raw Han clutter, internal contract IDs, markup, control characters, or typos."
+        }
+      ],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer read-only editorial review (Conversation ID 335b2e98-25d3-4fa9-ac2b-8b154b1c67a8, profile carbon-high-editorial, model gemini-4-carbon-high) of bundle v3u-UDI6dmFuX3h1b25nOnBodV90aGU6Mg.json at reviewedDigest cae41a35b2010b3e297cef18269c4af208924b73156203ec4c043a73c79f541a against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt (J2:150, J2:255-257, J2:389-390, J2:576-599, J2:592), docs/knowledge/research/v3-p2-supporting-toan-thu-explicit-exp23/explicit-exp23-units.json, docs/planning/adoption/v2/SUP-COSTAR.ai-delegated.v2.json, docs/planning/adoption/v2/SUPCTX.adoption.v2.json, docs/planning/adoption/contracts-2026-12-06/SUPPORTING_DECISION_CONTRACT_COSTAR.md, backend/src/engine/tuviRules.mjs, docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, and docs/tuvi/RELEASE_GOVERNANCE_V2.md.",
+  "reviewedAt": "2026-12-07T17:17:00Z",
+  "reviewedDigest": "cae41a35b2010b3e297cef18269c4af208924b73156203ec4c043a73c79f541a",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dmFuX3h1b25nOnBodV90aGU6Mg",
+  "summary": "Approved. P2:van_xuong:phu_the:2 (digest cae41a35b201) passes all 7 b3-ai-editorial-rubric/1 dimensions: faithful to J2:592 (Thien Co Thai Am dong chu my dung) with verified Dan/Than co-occupancy geometry, exact 6-malefic exclusion under SUP-EX1/SUP-ZONE, transparent disclosure of unencoded opening and bat nghi ham dia clauses plus sibling :3 separation, clean Vietnamese free of raw internal IDs, and UNRESOLVED sourceAuthentication and rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

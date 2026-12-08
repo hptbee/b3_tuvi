@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session 8ca97335-de7f-4008-b8e7-5386359b0ae4 (profile carbon-high-editorial, model gemini-4-carbon-high) of bundle v3u-UDI6dmFuX2todWM6bWVuaDo0.json, reviewedDigest bd5d38aced4059569306baf9ffc3639632e36ca241c0edd99156683f8d008d76, cross-checked against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:402-415 (line 412), docs/planning/adoption/v2/SUPCTX-S4.ai-delegated.v2.json, docs/planning/adoption/v2/SUPCTX.adoption.v2.json, docs/planning/adoption/v2/SUPSET.adoption.v2.json, docs/planning/adoption/pending/MDC-SUPSET/SUPPORTING_DECISION_CONTRACT_SUPSET.md, and backend/src/knowledge/semantics/domainContracts/supSet.js.",
+  "reviewedAt": "2026-12-07T17:45:00Z",
+  "reviewedDigest": "bd5d38aced4059569306baf9ffc3639632e36ca241c0edd99156683f8d008d76",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dmFuX2todWM6bWVuaDo0",
+  "summary": "Approved P2:van_khuc:menh:4 across all 7 rubric dimensions. The Vietnamese prose preserves the full unfavourable classical polarity of the closing limb at derived-juan2.txt:412 without euphemism or sanitization per OD-INTERP-02 while framing it strictly as historical classical commentary rather than modern moral judgment or deterministic prediction per Rule G. Condition and non-activation prose accurately reflect the natal Menh female AST and supset_sha (condition mode) rules for Tu Sat and the four wider-arm sha stars, with zero raw internal IDs, natural Vietnamese, and UNRESOLVED sourceAuthentication and rights statuses.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

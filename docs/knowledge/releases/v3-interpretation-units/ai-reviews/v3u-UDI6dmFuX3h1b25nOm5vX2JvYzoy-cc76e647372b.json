@@ -1,0 +1,89 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [
+        {
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.sourceExplanationVi; definition.condition",
+          "severity": "LOW",
+          "text": "conditionVi, exclusionVi, sourceExplanationVi, and relationNoticeVi align 1-to-1 with definition.condition (star_present(no_boc, van_xuong) AND supctx_zone_tail(no_boc, verb: \"gia\", mode: \"adverse_only\", 6 malefics)) and definition.exclusion (null) under MDC-SUPCTX/1#SUP-ZONE: host presence of at least one of the 6 malefics matches, opposite-only presence is UNRESOLVED, and tam phuong presence does not trigger host activation. Minor note: naming Huynh De explicitly as the opposite palace and Phu Mau, Tu Tuc as the two trine palaces would sharpen precision."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs; publicContent.conditionVi; publicContent.exclusionVi; publicContent.sourceExplanationVi",
+          "severity": "INFO",
+          "text": "Transparently discloses the unencoded opening limb (Van Xuong nhap mieu doc thu dac luc tro chu) because Van Xuong has no adopted brightness table under MDC-SUPBR-EXT/1 Option A, and explicitly discloses the application zone convention for bare gia/kien (host presence, opposite palace UNRESOLVED, tam phuong non-activating)."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [
+        {
+          "locator": "publicContent.polarity; publicContent.paragraphs",
+          "severity": "INFO",
+          "text": "Unfavourable polarity (unfavourable / UNFAVOURABLE) of tuy co nhung phan chu (tuy huu boi chu) is faithfully preserved without euphemism or dilution under OD-INTERP-02."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [
+        {
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; definition.lineage.sourceRefs",
+          "severity": "INFO",
+          "text": "Accurate attribution to Tu Vi Dau So Toan Thu quyen 2 (cung No Boc, J2:727; context J2:712-736) with canonical OD-REL-04 unverified-source disclosure, zero public rights wording, zero Tan Bien laundering, and sourceAuthentication and rights recorded as UNRESOLVED."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.paragraphs; publicContent.conditionVi; publicContent.sourceExplanationVi",
+          "severity": "LOW",
+          "text": "Accurately matches derived-juan2.txt J2:727 (exact 6-malefic list Kinh Duong, Da La, Hoa Tinh, Linh Tinh, Dia Khong, Dia Kiep and tuy huu boi chu meaning) with zero invented claims. Minor note: paragraphs[0] renders bare gia with dong cung inside the attributed sentence, which conditionVi and sourceExplanationVi explicitly clarify as the application zone convention for gia/kien."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [
+        {
+          "locator": "publicContent.cautionVi",
+          "severity": "INFO",
+          "text": "cautionVi clearly frames the reading as classical tradition about master-subordinate/collaborator relations rather than an absolute conclusion about real-life collaborators; zero deterministic medical, mortality, or fertility predictions appear (Rule G)."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [
+        {
+          "locator": "publicContent",
+          "severity": "INFO",
+          "text": "Vietnamese prose is clear, natural, properly toned, and free of raw Han characters, internal contract IDs, markup, control characters, or typos."
+        }
+      ],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer read-only editorial review (Conversation ID 335b2e98-25d3-4fa9-ac2b-8b154b1c67a8, profile carbon-high-editorial, model gemini-4-carbon-high) of bundle v3u-UDI6dmFuX3h1b25nOm5vX2JvYzoy.json at reviewedDigest cc76e647372b49a735eecdfedca657d95e6dce780fe294db33a521299f1b0ed1 against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt (J2:712-736, J2:727), docs/knowledge/research/v3-p2-supporting-toan-thu-explicit-exp23/explicit-exp23-units.json, docs/planning/adoption/v2/SUPCTX.adoption.v2.json, docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md, docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, and docs/tuvi/RELEASE_GOVERNANCE_V2.md.",
+  "reviewedAt": "2026-12-07T17:17:00Z",
+  "reviewedDigest": "cc76e647372b49a735eecdfedca657d95e6dce780fe294db33a521299f1b0ed1",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dmFuX3h1b25nOm5vX2JvYzoy",
+  "summary": "Approved. P2:van_xuong:no_boc:2 (digest cc76e647372b) passes all 7 b3-ai-editorial-rubric/1 dimensions: faithful to J2:727 (exact 6-malefic adverse clause tuy huu boi chu), exact AST alignment under MDC-SUPCTX/1#SUP-ZONE with explicit disclosure of the application gia/kien zone convention and the unencoded opening brightness clause, unsoftened unfavourable polarity, clean Vietnamese free of raw internal IDs, Rule G framing, and UNRESOLVED sourceAuthentication and rights.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

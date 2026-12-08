@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID f10e4878-b0bc-4efc-8bcf-6656ce1c07a0 under profile carbon-high-editorial, model gemini-4-carbon-high, rubric b3-ai-editorial-rubric/1. Reviewed bundle v3u-UDI6dmFuX3h1b25nOnF1YW5fbG9jOjI.json (reviewedDigest c5628a6aaedd5553d7fbc0a57aa8d8af56a6b4a80aad84187b9867e7910ac4c0) against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:737-764 (primary clause line 755), docs/planning/adoption/v2/SUP-COSTAR.ai-delegated.v2.json, docs/planning/adoption/contracts-2026-12-06/SUPPORTING_DECISION_CONTRACT_COSTAR.md, docs/planning/adoption/v2/SUPGRP.adoption.v2.json, docs/planning/adoption/pending/MDC-SUPGRP/SUPPORTING_DECISION_CONTRACT_SUPGRP.md, docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, and docs/tuvi/RELEASE_GOVERNANCE_V2.md.",
+  "reviewedAt": "2026-12-07T17:45:00Z",
+  "reviewedDigest": "c5628a6aaedd5553d7fbc0a57aa8d8af56a6b4a80aad84187b9867e7910ac4c0",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dmFuX3h1b25nOnF1YW5fbG9jOjI",
+  "summary": "Approved P2:van_xuong:quan_loc:2 across all 7 b3-ai-editorial-rubric/1 dimensions. Primary clause J2:755 matches byte-for-byte; condition AST (star_present + same_palace [van_xuong, thien_phu, van_khuc] + supgrp_cohost [van_xuong, van_khuc]) aligns exactly with conditionVi (including the verified Suu/Dau and Mui/Mao co-occupancy invariant) and MDC-SUPGRP/1 co-occupancy disclosures in relationNoticeVi and sourceDisclosureVi. The unencoded opening clause (nhap mieu + Thai Duong + gia cat Khoa Quyen Loc) is transparently disclosed as unresolved, favourable polarity is faithfully preserved without deterministic claims, Vietnamese is clean with zero internal IDs or Han clutter, and sourceAuthentication and rights stay UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

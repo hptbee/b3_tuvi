@@ -88,12 +88,43 @@ const ALLOWED_DISCLOSURES = Object.freeze([
 const EXPECTED_HELD_UNITS = Object.freeze([
     'M3:menh:thai_duong:02a',
     'M3:menh:that_sat:02',
-    // Level-C derived units superseded at runtime by Wave EXP-1 released explicit units for the same 5 cells:
+    'P2:da_la:tu_tuc:1',
+    'P2:dia_khong:menh:1',
+    'P2:hoa_tinh:huynh_de:1',
+    'P2:hoa_tinh:menh:1',
+    'P2:hoa_tinh:no_boc:1',
+    'P2:hoa_tinh:quan_loc:1',
+    'P2:hoa_tinh:tai_bach:1',
+    'P2:hoa_tinh:tu_tuc:1',
     'P2:huu_bat:phu_the:1',
+    'P2:kinh_duong:menh:1',
+    'P2:kinh_duong:phu_mau:1',
+    'P2:kinh_duong:tu_tuc:1',
+    'P2:linh_tinh:dien_trach:1',
+    'P2:linh_tinh:huynh_de:1',
+    'P2:linh_tinh:menh:1',
+    'P2:linh_tinh:no_boc:1',
+    'P2:linh_tinh:quan_loc:1',
+    'P2:linh_tinh:tu_tuc:1',
+    'P2:loc_ton:huynh_de:1',
+    'P2:loc_ton:menh:1',
+    'P2:ta_phu:menh:1',
     'P2:ta_phu:phu_the:1',
+    'P2:ta_phu:phuc_duc:1',
+    'P2:ta_phu:quan_loc:1',
+    'P2:ta_phu:tu_tuc:1',
     'P2:van_khuc:dien_trach:1',
+    'P2:van_khuc:menh:1',
+    'P2:van_khuc:phu_the:1',
     'P2:van_khuc:tai_bach:1',
     'P2:van_khuc:tat_ach:1',
+    'P2:van_khuc:tu_tuc:1',
+    'P2:van_xuong:no_boc:1',
+    'P2:van_xuong:phu_mau:1',
+    'P2:van_xuong:phu_the:1',
+    'P2:van_xuong:quan_loc:1',
+    'P2:van_xuong:tai_bach:1',
+    'P2:van_xuong:tu_tuc:1',
 ]);
 
 function collectSeedInputs() {
@@ -143,6 +174,52 @@ function collectSeedInputs() {
         { day: 28, month: 3, year: 1971, hour: 0, gender: 1 },   // P2:thai_duong:tat_ach:2
         { day: 16, month: 4, year: 1973, hour: 0, gender: 1 },   // P2:thai_am:phu_the:1
         { day: 4, month: 9, year: 1974, hour: 12, gender: 1 },   // P2:liem_trinh:thien_di:1
+        // Positive ENGINE_CAST witnesses for Wave EXP-2/3 explicit supporting units (52 units / 32 cells):
+        { day: 27, month: 4, year: 1970, hour: 8, gender: 1 },
+        { day: 8, month: 5, year: 1970, hour: 4, gender: -1 },
+        { day: 8, month: 1, year: 1970, hour: 18, gender: -1 },
+        { day: 2, month: 1, year: 1970, hour: 18, gender: -1 },
+        { day: 2, month: 1, year: 1970, hour: 20, gender: -1 },
+        { day: 22, month: 9, year: 1970, hour: 8, gender: -1 },
+        { day: 2, month: 5, year: 1970, hour: 4, gender: -1 },
+        { day: 2, month: 8, year: 1970, hour: 8, gender: -1 },
+        { day: 8, month: 1, year: 1970, hour: 8, gender: 1 },
+        { day: 2, month: 3, year: 1970, hour: 4, gender: -1 },
+        { day: 8, month: 3, year: 1970, hour: 4, gender: -1 },
+        { day: 2, month: 7, year: 1970, hour: 0, gender: 1 },
+        { day: 8, month: 1, year: 1970, hour: 14, gender: 1 },
+        { day: 2, month: 5, year: 1970, hour: 4, gender: 1 },
+        { day: 8, month: 1, year: 1970, hour: 0, gender: 1 },
+        { day: 22, month: 12, year: 1976, hour: 14, gender: 1 },
+        { day: 8, month: 5, year: 1970, hour: 2, gender: 1 },
+        { day: 2, month: 9, year: 1970, hour: 2, gender: 1 },
+        { day: 15, month: 12, year: 1970, hour: 16, gender: 1 },
+        { day: 2, month: 1, year: 1970, hour: 0, gender: 1 },
+        { day: 2, month: 7, year: 1970, hour: 18, gender: 1 },
+        { day: 2, month: 3, year: 1970, hour: 0, gender: 1 },
+        { day: 8, month: 2, year: 1970, hour: 4, gender: 1 },
+        { day: 8, month: 1, year: 1970, hour: 2, gender: 1 },
+        { day: 8, month: 7, year: 1970, hour: 12, gender: 1 },
+        { day: 2, month: 12, year: 1978, hour: 6, gender: 1 },
+        { day: 2, month: 1, year: 1970, hour: 6, gender: 1 },
+        { day: 2, month: 3, year: 1970, hour: 10, gender: -1 },
+        { day: 2, month: 3, year: 1970, hour: 4, gender: 1 },
+        { day: 8, month: 11, year: 1973, hour: 14, gender: -1 },
+        { day: 8, month: 1, year: 1970, hour: 6, gender: -1 },
+        { day: 2, month: 1, year: 1970, hour: 8, gender: 1 },
+        { day: 8, month: 3, year: 1970, hour: 10, gender: 1 },
+        { day: 8, month: 1, year: 1970, hour: 10, gender: -1 },
+        { day: 8, month: 9, year: 1973, hour: 18, gender: 1 },
+        { day: 2, month: 5, year: 1970, hour: 0, gender: 1 },
+        { day: 2, month: 1, year: 1970, hour: 8, gender: -1 },
+        { day: 2, month: 3, year: 1970, hour: 20, gender: 1 },
+        { day: 15, month: 12, year: 1970, hour: 20, gender: -1 },
+        { day: 22, month: 3, year: 1970, hour: 14, gender: -1 },
+        { day: 2, month: 3, year: 1970, hour: 10, gender: 1 },
+        { day: 8, month: 5, year: 1970, hour: 16, gender: 1 },
+        { day: 8, month: 5, year: 1970, hour: 2, gender: -1 },
+        { day: 8, month: 3, year: 1970, hour: 12, gender: -1 },
+        { day: 2, month: 11, year: 1970, hour: 10, gender: -1 },
     ]) {
         addInput(supSoloInput);
     }
@@ -324,8 +401,8 @@ test('createV3Interpreter.warm() is idempotent, lazy-free, and fails closed once
 test('full 1184/1184 released V3 units serve on real ENGINE_CAST charts (1177 served + 7 contract-held/superseded; 0/11 WITHHELD served)', () => {
     assert.equal(defaultV3Release.warm(), true);
     assert.equal(defaultV3Release.warm(), true);
-    assert.equal(defaultV3Release.releasedCount(), 1184);
-    assert.equal(releasedCandidates.length, 1184);
+    assert.equal(defaultV3Release.releasedCount(), 1236);
+    assert.equal(releasedCandidates.length, 1236);
     assert.equal(withheldCandidates.length, 11);
 
     const withheldUnitIds = new Set(withheldCandidates.map((c) => unitIdOf(c.candidateId)));
@@ -404,7 +481,7 @@ test('full 1184/1184 released V3 units serve on real ENGINE_CAST charts (1177 se
         .map((c) => unitIdOf(c.candidateId))
         .filter((id) => !servedUnits.has(id))
         .sort();
-    assert.equal(servedUnits.size, 1177, `expected 1177 served units; missing ${remainingOutsideHeld().join(', ')}`);
+    assert.equal(servedUnits.size, 1197, `expected 1197 served units; missing ${remainingOutsideHeld().join(', ')}`);
     assert.deepEqual(unservedReleased, [...EXPECTED_HELD_UNITS]);
 
     // Verify both remaining released units honestly evaluate to not_evaluable on positive host charts

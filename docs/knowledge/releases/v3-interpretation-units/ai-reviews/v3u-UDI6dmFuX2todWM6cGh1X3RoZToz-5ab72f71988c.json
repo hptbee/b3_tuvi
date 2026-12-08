@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID f10e4878-b0bc-4efc-8bcf-6656ce1c07a0 under profile carbon-high-editorial, model gemini-4-carbon-high, rubric b3-ai-editorial-rubric/1. Reviewed bundle v3u-UDI6dmFuX2todWM6cGh1X3RoZToz.json (reviewedDigest 5ab72f71988c4c784a226af36715e1bb389a79d124694a3e1ff994e02896c6f1) against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:576-599 (primary clause line 593), docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json, docs/planning/M3_DECISION_CONTRACT_D3.md, docs/planning/adoption/v2/SUPCTX.adoption.v2.json, docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md, backend/src/knowledge/semantics/domainContracts/supCtx.js, backend/src/knowledge/semantics/domainContracts/d3TuHoa.js, backend/src/knowledge/semantics/interpretationV3/domainContractBatch.js, and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.",
+  "reviewedAt": "2026-12-07T17:45:00Z",
+  "reviewedDigest": "5ab72f71988c4c784a226af36715e1bb389a79d124694a3e1ff994e02896c6f1",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dmFuX2todWM6cGh1X3RoZToz",
+  "summary": "Approved P2:van_khuc:phu_the:3 across all 7 b3-ai-editorial-rubric/1 dimensions. Primary clause J2:593 (gia Luc Sat Ky tinh huu khac) matches byte-for-byte. Condition AST (and of star_present van_khuc with or of supctx_zone_tail gia adverse_only Luc Sat and star_present Hoa Ky under L-10) matches conditionVi, exclusionVi, and sourceExplanationVi across all tri-state and cross-profile edge cases (Luc Sat host match, opposite Quan Loc UNRESOLVED, tam hop no match; Hoa Ky strict host phu_the only, L-10 disagreement UNRESOLVED only when Luc Sat is absent from phu_the and carrier split alters phu_the occupancy). Unfavourable marital-conflict polarity is preserved unsoftened with Rule G non-certainty caution, zero internal IDs appear, and sourceAuthentication and rights stay UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

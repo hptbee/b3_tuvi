@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [
+        {
+          "locator": "publicContent.exclusionVi, publicContent.conditionVi",
+          "severity": "LOW",
+          "text": "exclusionVi groups 'phụ tinh chủ chốt khác đồng cung' with 'chính tinh' and 'nam mệnh' under 'không kích hoạt', whereas evalSupSolo returns UNRESOLVED (rather than NO_MATCH) when another of the 13 key minor stars co-occupies without a main star; non-blocking because conditionVi and sourceExplanationVi both explicitly specify 'trạng thái giữ ở mức chưa xác định' and UNRESOLVED likewise does not activate the reading."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent AI editorial review session aa85d47b-db2b-4b9c-aebb-d4f9d063aea8, profile carbon-high-editorial, model gemini-4-carbon-high, rubric b3-ai-editorial-rubric/1, bundle v3u-UDI6ZGlhX2tob25nOm1lbmg6Mg.json, reviewedDigest b1a2a5b3bcb7f332e841e90fc9dadf5924c8b4b32af6da53efdbc8f4431c4d96. Cross-checked against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:505-514 (clause L507), docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md, docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_SUPCTX_S4.md, and backend/src/knowledge/semantics/domainContracts/supCtx.js.",
+  "reviewedAt": "2026-12-07T17:17:00Z",
+  "reviewedDigest": "b1a2a5b3bcb7f332e841e90fc9dadf5924c8b4b32af6da53efdbc8f4431c4d96",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6ZGlhX2tob25nOm1lbmg6Mg",
+  "summary": "Approved P2:dia_khong:menh:2 across all 7 rubric dimensions (1 non-blocking LOW wording note): exact match to derived-juan2.txt:507 ('女命單守只可為偏房妓婢。'), faithful unsoftened adverse polarity per OD-INTERP-02 with clear Rule G historical-context caution, accurate PRE553-MENH and SUP-SOLO AST-to-prose alignment (14 main + 13 key minor stars), clear separation of Địa Không (hour-based) from Thiên Không and Địa Kiếp, transparent disclosure of unencoded clauses, zero raw internal IDs, and preserved UNRESOLVED authentication/rights statuses.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

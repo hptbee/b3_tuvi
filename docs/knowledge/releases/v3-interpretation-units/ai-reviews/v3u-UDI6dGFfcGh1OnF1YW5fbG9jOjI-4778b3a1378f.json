@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [
+        {
+          "locator": "publicContent.conditionVi",
+          "severity": "INFO",
+          "text": "The hoi-zone rule is stated both parenthetically in sentence 1 and again in sentence 3; clear and accurate, though mildly repetitive."
+        }
+      ],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session Conversation ID 52c3094d-1073-490a-8ac2-57ddd22101ad, profile carbon-high-editorial, model gemini-4-carbon-high, bundle v3u-UDI6dGFfcGh1OnF1YW5fbG9jOjI.json, reviewedDigest 4778b3a1378f85f430a2931fb2eaaad2b838460ecf862b735788899f5a20db10. Verified against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L737-L764 (clause L757), docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, docs/tuvi/RELEASE_GOVERNANCE_V2.md, docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md, docs/planning/adoption/pending/MDC-SUPSET/SUPPORTING_DECISION_CONTRACT_SUPSET.md, and backend/src/knowledge/semantics/domainContracts/supSet.js.",
+  "reviewedAt": "2026-12-07T17:17:00Z",
+  "reviewedDigest": "4778b3a1378f85f430a2931fb2eaaad2b838460ecf862b735788899f5a20db10",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dGFfcGh1OnF1YW5fbG9jOjI",
+  "summary": "Approved P2:ta_phu:quan_loc:2 (J2:757): exact primary-line fidelity for the auspicious hui-ji clause, exact alignment between supset_ji (verb hoi, host self-excluded, wider arm UNRESOLVED) + supctx_zone_tail Luc Sat exclusion (verb kien) and Vietnamese prose, transparent disclosure of the unencoded nhap mieu opening clause and separated Luc Sat unit, zero raw internal IDs, Rule G compliant, and UNRESOLVED authentication/rights preserved.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

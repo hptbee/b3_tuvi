@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session 8ca97335-de7f-4008-b8e7-5386359b0ae4 (profile carbon-high-editorial, model gemini-4-carbon-high) of bundle v3u-UDI6dmFuX2todWM6bWVuaDoz.json, reviewedDigest 2a09373c333cea06042a6dbbb9d95cc55dd053b985b88b2ed02d1d090dcfa5cc, cross-checked against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:402-415 (line 412), docs/planning/adoption/v2/SUPCTX-S4.ai-delegated.v2.json, docs/planning/adoption/v2/SUPCTX.adoption.v2.json, docs/planning/adoption/v2/SUPSET.adoption.v2.json, docs/planning/adoption/pending/MDC-SUPSET/SUPPORTING_DECISION_CONTRACT_SUPSET.md, and backend/src/knowledge/semantics/domainContracts/supSet.js.",
+  "reviewedAt": "2026-12-07T17:45:00Z",
+  "reviewedDigest": "2a09373c333cea06042a6dbbb9d95cc55dd053b985b88b2ed02d1d090dcfa5cc",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6dmFuX2todWM6bWVuaDoz",
+  "summary": "Approved P2:van_khuc:menh:3 across all 7 rubric dimensions. The Vietnamese prose faithfully renders the favourable female natal Menh opening lines of derived-juan2.txt:412 while explicitly referencing the unsoftened adverse closing limb as a separate unit and exclusion boundary. Condition and exclusion prose accurately match the natal Menh female AST and supset_sha (exclusion mode) behavior, including Tu Sat exclusion at Menh, UNRESOLVED for Tu Sat in opposite/trine palaces, and UNRESOLVED for the four wider-arm sha stars at Menh, with zero raw internal IDs, clean Vietnamese, and UNRESOLVED sourceAuthentication and rights statuses.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

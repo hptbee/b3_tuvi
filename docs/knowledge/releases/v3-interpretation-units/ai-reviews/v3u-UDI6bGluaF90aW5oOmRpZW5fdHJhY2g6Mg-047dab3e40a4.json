@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session 81535a56-4ffe-412e-9d82-93c95593745a; profile carbon-high-editorial; model gemini-4-carbon-high; bundle v3u-UDI6bGluaF90aW5oOmRpZW5fdHJhY2g6Mg.json; reviewedDigest 047dab3e40a4dc47b52d6e9aa5c58d286a75b978592b50634f04f5fc807e79b7; cross-checked against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:765-788 (primary line 787), docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md, docs/planning/adoption/pending/MDC-SUPSET/SUPPORTING_DECISION_CONTRACT_SUPSET.md, and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.",
+  "reviewedAt": "2026-12-07T17:17:00Z",
+  "reviewedDigest": "047dab3e40a4dc47b52d6e9aa5c58d286a75b978592b50634f04f5fc807e79b7",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDI6bGluaF90aW5oOmRpZW5fdHJhY2g6Mg",
+  "summary": "Approved P2:linh_tinh:dien_trach:2. Faithfully renders the base adverse clause (Linh Tinh thoai to) at J2:787, accurately matches the star_present condition and supset_ji softening exclusion (7 core auspicious stars, 5 unresolved wider-arm stars, opposite-palace unresolved, tam phuong non-triggering), transparently discloses the unencoded mieu-dia + auspicious limb and separate Khong-Kiep unit, preserves unfavourable polarity without deterministic claims, and keeps sourceAuthentication and rights UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}
