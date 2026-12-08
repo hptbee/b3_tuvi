@@ -1,0 +1,173 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "formation-completion-2026-12-nhat-nguyet-tat-ach",
+  "eligibilityBucket": "BUCKET_B",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Phase 3.1/3.2 formation release-preparation package for W3-GATED-03-COMBO_45 (Nhật Nguyệt Tật Ách, candidate RF-P1-combo_45, BUCKET_B). WITHHELD and INERT until applicable domain authority wiring and an independent registered AI editorial review (b3-release-policy/3 carbon-high-editorial) approve the exact contentDigest.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti2",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "W3-GATED-03-COMBO_45",
+    "formationId": "combo_45",
+    "formationName": "Nhật Nguyệt Tật Ách",
+    "catalogPath": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
+    "definitionDigestV1": null,
+    "tier": "BUCKET_B_SCOPE_006"
+  },
+  "sources": [
+    {
+      "id": "W1-TONGYUAN-D-152",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+      "startLine": 152,
+      "endLine": 152,
+      "sha256": "2f89f00ee302d22689028c7d9c6916de11e3943af541cf36e67ed51a290fa4f9",
+      "fullFileSha256": "61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "4 日月疾厄命宮空腰陀目瞽〔如日月在疾厄宮逢空亡必主腰陀目瞽命宮亦然〕",
+      "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, Thông Huyền Phú, Nhật Nguyệt Tật Ách)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-EXEC-SPECS",
+      "path": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
+      "sha256": "8ee863f097f83d931604d6c3e902344204f1cf7b0bc0b3e61ea6edd7d0b2c81c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "machine-verified formation executable specs (ast-v3-ext-executable-specs.json)"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "RF-P1-combo_45",
+      "unitId": "P3:formation:nhat_nguyet_tat_ach:1",
+      "definitionId": "W3-GATED-03-COMBO_45",
+      "formationId": "combo_45",
+      "formationName": "Nhật Nguyệt Tật Ách",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "thai_duong",
+        "functionPalaceId": "tat_ach",
+        "cohostStarIds": [
+          "thai_am"
+        ],
+        "cohostMode": "ANY_LUMINARY_WITH_KHONG_VONG_AT_TAT_ACH"
+      },
+      "polarity": "ADVERSE",
+      "valence": "ADVERSE",
+      "passageDigest": "2f89f00ee302d22689028c7d9c6916de11e3943af541cf36e67ed51a290fa4f9",
+      "definitionDigestV1": null,
+      "comparativeWitnesses": [],
+      "editorialVersion": "p3-w1-combo-45-nhat-nguyet-tat-ach-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-D2/1#D2-DIGEST",
+          "MDC-D2/1#D2-STRUCT",
+          "MDC-D2/1#D2-UNIT",
+          "SCOPE-006#SP-01-KHONG-VONG"
+        ],
+        "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo cổ văn Tử Vi Đẩu Số Toàn Thư, khi Thái Dương hoặc Thái Âm tọa thủ tại cung Tật Ách và gặp Không Vong thì gọi là cách Nhật Nguyệt Tật Ách; cổ thư ghi đây là dấu hiệu bất lợi về thể chất, đặc biệt hay liên hệ tới các vấn đề về lưng và thị lực theo ngôn ngữ cổ văn, đồng thời chú thích rằng cung Mệnh gặp thế tương tự cũng luận như vậy."
+        ],
+        "conditionVi": "Cách này áp dụng khi cung Tật Ách có Thái Dương hoặc Thái Âm tọa thủ và đồng thời gặp Không Vong (Tuần, Triệt hoặc Địa Không tại cung Tật Ách theo quy ước cấu trúc). Ghi chú mở rộng sang cung Mệnh trong cổ văn được trình bày rõ để đối chiếu.",
+        "exclusionVi": "Đoạn nguồn Thông Huyền Phú không nêu điều kiện miễn trừ hay cứu giải riêng nào; các trạng thái biến cách hoặc cứu giải hiện chưa được xác định từ đoạn nguồn này.",
+        "cautionVi": "Đây là lời mô tả hình tượng theo cổ văn Tử Vi Đẩu Số Toàn Thư, hoàn toàn không phải lời chẩn đoán y khoa hay kết luận thực tế về thể chất của một cá nhân cụ thể.",
+        "detailVi": "Nguyên văn mục Thông Huyền Phú ghi câu Nhật Nguyệt tại cung Tật Ách gặp Không Vong chủ về chứng gù lưng và suy giảm thị lực, và chú thêm cung Mệnh gặp Không Vong cũng luận tương tự. Việc giữ đúng tính bất lợi của cổ văn đồng thời tách bạch rạch ròi với chẩn đoán y khoa bảo đảm tuân thủ đầy đủ chính sách diễn giải.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cung Tật Ách và đứng độc lập song song với các lời luận đơn tinh của Thái Dương và Thái Âm tại cung Tật Ách khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, mục Thông Huyền Phú, cách Nhật Nguyệt Tật Ách).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "e581eafa332843a8efdb510ed7b914d764a651b450076397944f25fbf8af3168",
+          "sourceIds": [
+            "W1-TONGYUAN-D-152"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "0879c7240e2e2e61a977f9bc6355b3b524223b6c22f9365b50ed6f048caf7885",
+          "sourceIds": [
+            "W1-TONGYUAN-D-152",
+            "D2-CONTRACT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "6424da4df6a80ae277d519e5a1f2582c27ac40c973cbbde83f8e5b34c2468d1e",
+          "sourceIds": [
+            "W1-TONGYUAN-D-152"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "7a0faff23f0cda1d2a75bac61fb766cb694b87726ec7fd337e177b0021fef87e",
+          "sourceIds": [
+            "W1-TONGYUAN-D-152",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "5aad4e55482024abc6eb42136be2d2d6b7fa5c80b8ff35ee74e3e23dd3b42144",
+          "sourceIds": [
+            "W1-TONGYUAN-D-152"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "baa6433a1451895ba79be32eb654e1dc0c9c3fd68a063f8fb42e3180bd76d5f5",
+          "sourceIds": [
+            "W1-TONGYUAN-D-152",
+            "D2-CONTRACT",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "fbe8207e3b8fe9a818faeeef25d23a46eab2a6f6243feaeea64a7768aa1db7a7",
+          "sourceIds": [
+            "W1-TONGYUAN-D-152"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "W1-TONGYUAN-D-152",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

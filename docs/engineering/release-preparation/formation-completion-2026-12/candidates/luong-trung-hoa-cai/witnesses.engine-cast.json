@@ -1,0 +1,72 @@
+{
+  "schema": "b3.formation-engine-cast-witnesses/1",
+  "formationId": "dingpin-08",
+  "definitionId": "W3-GATED-09-DINGPIN-08",
+  "candidateId": "RF-P1-W1-dingpin-08",
+  "unitId": "P3:formation:luong_trung_hoa_cai:1",
+  "eligibilityBucket": "BUCKET_A",
+  "provenanceKind": "ENGINE_CAST",
+  "calendarConvention": "b3-vietnamese-utc7/v1",
+  "calendarCertainty": "COMPUTED",
+  "publication": "WITHHELD",
+  "interpretationAllowed": false,
+  "witnesses": [
+    {
+      "witnessId": "DINGPIN-08-POS-1",
+      "kind": "POSITIVE",
+      "expectedMatch": true,
+      "birthInput": {
+        "day": 5,
+        "month": 1,
+        "year": 1974,
+        "hour": 2,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Tí",
+        "locTon": true,
+        "hoaLoc": true,
+        "diaKhong": false,
+        "diaKiep": true
+      }
+    },
+    {
+      "witnessId": "DINGPIN-08-NEARMISS-1",
+      "kind": "NEAR_MISS",
+      "expectedMatch": false,
+      "birthInput": {
+        "day": 26,
+        "month": 2,
+        "year": 1970,
+        "hour": 12,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Thân",
+        "locTon": true,
+        "hoaLoc": true,
+        "diaKhong": false,
+        "diaKiep": false
+      }
+    },
+    {
+      "witnessId": "DINGPIN-08-NEG-1",
+      "kind": "NEGATIVE",
+      "expectedMatch": false,
+      "birthInput": {
+        "day": 5,
+        "month": 1,
+        "year": 1970,
+        "hour": 0,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Tí",
+        "locTon": false,
+        "hoaLoc": false,
+        "diaKhong": false,
+        "diaKiep": false
+      }
+    }
+  ]
+}

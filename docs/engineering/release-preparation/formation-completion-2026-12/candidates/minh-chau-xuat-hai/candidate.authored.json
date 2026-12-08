@@ -1,0 +1,164 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "formation-completion-2026-12-minh-chau-xuat-hai",
+  "eligibilityBucket": "BUCKET_B",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Phase 3.1/3.2 formation release-preparation package for FD-P3-06 (Minh Châu Xuất Hải (Nguyệt Sinh Thương Hải), candidate P3C-06-01, BUCKET_B). WITHHELD and INERT until applicable domain authority wiring and an independent registered AI editorial review (b3-release-policy/3 carbon-high-editorial) approve the exact contentDigest.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti2",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "FD-P3-06",
+    "formationId": "combo_06",
+    "formationName": "Minh Châu Xuất Hải (Nguyệt Sinh Thương Hải)",
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+    "definitionDigestV1": "b4ee569b68590cd9ded44d2236178226b09dbc87cee9e136afc9467c58f1421b",
+    "tier": "BUCKET_B_SCOPE_006"
+  },
+  "sources": [
+    {
+      "id": "T1-19-2-12-13-19-5",
+      "path": "docs/knowledge/passages/minh-chau-xuat-hai/span.txt",
+      "startLine": 1,
+      "endLine": 7,
+      "sha256": "80539f3dfae40951f28fbd662d63b2d0966d05a6eb1dcb4b07ad03af25d4c5e2",
+      "fullFileSha256": "15dbfb7e3321decdbfd132c750aa34a5a50ea438598b8e0943ced70b8f9adb7d",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "19.2.12. Minh Châu Xuất Hải\nCoi Qúy cục 19.2.13. dưới đây.\n19.2.13. Nguyệt Sinh Thương Hải\nCung Mệnh hay Quan Lộc an tại Tý, có Nguyệt tọa thủ (Tý thuộc que Khảm là biểu tượng của nước, của biển cá, nên gọi là Thương hải).\n19.5. Phụ luận\nPhú cục và Qúy cục trình bày sơ lược ở trên rất cần phải xa lánh Tuần, Triệt, Sát tinh và Bại tinh. Ngoại trừ Qúy cục 19.2.9 - 19.2.16 - 19.2.22 gặp Sát tinh cũng không bị chiết giảm mất sự tốt đẹp. Nếu Sát tinh sáng sủa, dĩ nhiên lại càng thêm rực rỡ.\nPhú cục và Qúy cục rất cần gặp Khoa, Quyền, Lộc hội hợp, như vậy mới được toàn mỹ.",
+      "role": "primary source-bound span (Tử Vi Đẩu Số Tân Biên, 19.2.12 + 19.2.13 + 19.5)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "P3C-06-01",
+      "unitId": "P3:formation:minh_chau_xuat_hai:1",
+      "definitionId": "FD-P3-06",
+      "formationId": "combo_06",
+      "formationName": "Minh Châu Xuất Hải (Nguyệt Sinh Thương Hải)",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "thai_am",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [],
+        "cohostMode": "BRANCH_TY_MENH_OR_QUAN_LOC"
+      },
+      "polarity": "FAVOURABLE",
+      "valence": "FAVOURABLE",
+      "passageDigest": "80539f3dfae40951f28fbd662d63b2d0966d05a6eb1dcb4b07ad03af25d4c5e2",
+      "definitionDigestV1": "b4ee569b68590cd9ded44d2236178226b09dbc87cee9e136afc9467c58f1421b",
+      "comparativeWitnesses": [],
+      "editorialVersion": "p3-fd-p3-06-minh-chau-xuat-hai-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-D2/1#D2-DIGEST",
+          "MDC-D2/1#D2-STRUCT",
+          "MDC-D2/1#D2-UNIT",
+          "SCOPE-006#D2P-6-Q195-DIMINISHES"
+        ],
+        "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo sách ghi tại mục Quý cục trong Tử Vi Đẩu Số Tân Biên, cung Mệnh hoặc cung Quan Lộc an tại cung Tý có Thái Âm tọa thủ là cách Minh Châu Xuất Hải (được dẫn chiếu sang mục Nguyệt Sinh Thương Hải). Phần phụ luận kèm theo nhấn mạnh nhóm phú quý cục này rất cần xa lánh Tuần, Triệt, sát tinh, bại tinh và rất cần gặp Khoa, Quyền, Lộc hội hợp mới được toàn mỹ."
+        ],
+        "conditionVi": "Cách này áp dụng khi cung Mệnh hoặc cung Quan Lộc an tại cung Tý và có Thái Âm tọa thủ. Lưu ý khác biệt nguồn: bản cổ văn Tử Vi Đẩu Số Toàn Thư đặt cách Nguyệt Sinh Thương Hải tại cung Điền Trạch ở Tý, tách biệt với phạm vi Mệnh hoặc Quan Lộc của đoạn Tân Biên này.",
+        "exclusionVi": "Phần phụ luận mục 19.5 nêu rằng cách này cần xa lánh Tuần, Triệt, sát tinh và bại tinh để khỏi chiết giảm sự tốt đẹp; đây là yếu tố chiết giảm mức độ ở tầng vòng đời cách cục, không có danh sách sát tinh và bại tinh cố định trong đoạn nguồn nên được trình bày minh bạch thay vì loại trừ cứng. Biến cách và cứu giải chưa được xác định từ đoạn nguồn này.",
+        "cautionVi": "Đây là lời phân loại quý cục theo Tử Vi Đẩu Số Tân Biên, hoàn toàn không phải lời khẳng định hay dự báo chắc chắn về công danh, địa vị hay cuộc đời của một cá nhân cụ thể.",
+        "detailVi": "Mục 19.2.12 Minh Châu Xuất Hải dẫn thẳng sang mục 19.2.13 Nguyệt Sinh Thương Hải, định nghĩa là cung Mệnh hay cung Quan Lộc an tại Tý có Thái Âm tọa thủ (giải thích Tý thuộc quẻ Khảm tượng trưng cho nước và biển cả). Phần phụ luận mục 19.5 áp dụng chung cho nhóm phú quý cục không thuộc danh sách ngoại lệ, nhắc nhở tránh Tuần, Triệt, sát tinh, bại tinh và chuộng Khoa, Quyền, Lộc hội hợp để đạt mức toàn mỹ.",
+        "relationNoticeVi": "Lời luận cách cục này theo riêng nguồn Tử Vi Đẩu Số Tân Biên (gắn Mệnh hoặc Quan Lộc tại Tý), giữ tách biệt với cách Nguyệt Sinh Thương Hải gắn Điền Trạch tại Tý của Tử Vi Đẩu Số Toàn Thư, và đứng song song độc lập với các lời luận đơn tinh đã phát hành.",
+        "attributionVi": "Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang), mục Quý cục 19.2.12, 19.2.13 và Phụ luận 19.5.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "35c349b949b411b998eb3f78391ba67e50e5dab82a491a4039cce33d2db9c74b",
+          "sourceIds": [
+            "T1-19-2-12-13-19-5"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "221bc218e94e4c6f6ddaa85391f0642565bd39c2dffc9737402f3623cac39be7",
+          "sourceIds": [
+            "T1-19-2-12-13-19-5",
+            "D2-CONTRACT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "17b7dad686a4fa49dcd9d646646cfb3fa9eac26cef69b5d25756b9202d331f4a",
+          "sourceIds": [
+            "T1-19-2-12-13-19-5"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "023be3b7af84dfa08b2324497a2fe639f43e929508da5837347e86d5fe000cb1",
+          "sourceIds": [
+            "T1-19-2-12-13-19-5",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "74f0fb5a44d54b306a7e60ffbe56a08bd775a31067e5a5d186cbf3f3c6b65e2b",
+          "sourceIds": [
+            "T1-19-2-12-13-19-5"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "c2ca98d91ec9a76c7a397383b1119f10fe621f4b6a7ce68df66005c5b59cacb5",
+          "sourceIds": [
+            "T1-19-2-12-13-19-5",
+            "D2-CONTRACT",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "90ec0c6be14b6e4a06dc990e90a117b586f0749ceb42839760e8e0ec914e7cd1",
+          "sourceIds": [
+            "T1-19-2-12-13-19-5"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "T1-19-2-12-13-19-5",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

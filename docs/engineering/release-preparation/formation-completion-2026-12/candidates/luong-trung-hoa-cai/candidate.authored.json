@@ -1,0 +1,175 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "formation-completion-2026-12-luong-trung-hoa-cai",
+  "eligibilityBucket": "BUCKET_A",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Phase 3.1/3.2 formation release-preparation package for W3-GATED-09-DINGPIN-08 (Lưỡng Trùng Hoa Cái, candidate RF-P1-W1-dingpin-08, BUCKET_A). WITHHELD and INERT until applicable domain authority wiring and an independent registered AI editorial review (b3-release-policy/3 carbon-high-editorial) approve the exact contentDigest.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti2",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "W3-GATED-09-DINGPIN-08",
+    "formationId": "dingpin-08",
+    "formationName": "Lưỡng Trùng Hoa Cái",
+    "catalogPath": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
+    "definitionDigestV1": null,
+    "tier": "BUCKET_A_SCOPE_005"
+  },
+  "sources": [
+    {
+      "id": "W1-DINGJU-C-55",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "startLine": 55,
+      "endLine": 55,
+      "sha256": "b7c9c537f662160e565ce5a8adc202d674190b181663385d86f4087e21e76a69",
+      "fullFileSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "10 君子在野〔謂四殺守身命而吉臨陷地是也〕两重華蓋〔謂祿存化祿坐命遇空刼是也〕",
+      "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, Định Bần Tiện Cục, Lưỡng Trùng Hoa Cái)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-EXEC-SPECS",
+      "path": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
+      "sha256": "8ee863f097f83d931604d6c3e902344204f1cf7b0bc0b3e61ea6edd7d0b2c81c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "machine-verified formation executable specs (ast-v3-ext-executable-specs.json)"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "RF-P1-W1-dingpin-08",
+      "unitId": "P3:formation:luong_trung_hoa_cai:1",
+      "definitionId": "W3-GATED-09-DINGPIN-08",
+      "formationId": "dingpin-08",
+      "formationName": "Lưỡng Trùng Hoa Cái",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "loc_ton",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "hoa_loc",
+          "dia_khong",
+          "dia_kiep"
+        ],
+        "cohostMode": "LOC_HOA_LOC_AND_KHONG_KIEP_IN_MENH"
+      },
+      "polarity": "ADVERSE",
+      "valence": "ADVERSE",
+      "passageDigest": "b7c9c537f662160e565ce5a8adc202d674190b181663385d86f4087e21e76a69",
+      "definitionDigestV1": null,
+      "comparativeWitnesses": [],
+      "editorialVersion": "p3-w1-dingpin-08-luong-trung-hoa-cai-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-D2/1#D2-DIGEST",
+          "MDC-D2/1#D2-STRUCT",
+          "MDC-D2/1#D2-UNIT",
+          "MDC-D3/1#L-10"
+        ],
+        "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo mục Định Bần Tiện Cục trong Tử Vi Đẩu Số Toàn Thư, khi cả Lộc Tồn và Hóa Lộc cùng tọa thủ tại cung Mệnh nhưng lại gặp Địa Không hoặc Địa Kiếp đồng cung thì thành cách Lưỡng Trùng Hoa Cái, được xếp vào nhóm bần tiện cục theo phân loại cổ văn."
+        ],
+        "conditionVi": "Cách này áp dụng khi cung Mệnh đồng thời có Lộc Tồn và Hóa Lộc năm sinh tọa thủ, kèm theo ít nhất một trong hai sao Địa Không hoặc Địa Kiếp tại cung Mệnh. Vị trí Hóa Lộc năm sinh thống nhất trên cả mười thiên can.",
+        "exclusionVi": "Đoạn nguồn mục Định Bần Tiện Cục không ghi ngoại lệ miễn trừ hay điều kiện cứu giải riêng; các trạng thái biến cách hoặc cứu giải hiện chưa được xác định từ đoạn nguồn này.",
+        "cautionVi": "Đây là lời phân loại bần tiện cục theo mục Định Bần Tiện Cục trong Tử Vi Đẩu Số Toàn Thư, hoàn toàn không phải lời khẳng định hay dự báo chắc chắn về hoàn cảnh kinh tế hay số phận của một cá nhân cụ thể.",
+        "detailVi": "Nguyên văn mục Định Bần Tiện Cục ghi ngắn gọn rằng Lưỡng Trùng Hoa Cái là thế Lộc Tồn và Hóa Lộc cùng đóng tại cung Mệnh nhưng gặp Không Kiếp. Cổ thư xếp cấu trúc này vào nhóm bần tiện cục nhằm phản ánh tính bất lợi khi lộc bị Không Kiếp tác động ngay tại bản cung, và không kèm thêm bài phú diễn giải dài hơn tại vị trí trích dẫn này.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh và đứng độc lập song song với các lời luận đơn tinh của Lộc Tồn, Địa Không, Địa Kiếp cũng như chính tinh tại cung Mệnh khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, mục Định Bần Tiện Cục, mục Lưỡng Trùng Hoa Cái).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "bd21006cf705188286acfbe032a60ad0a579d308d120233edeed2feb4ca1f9d8",
+          "sourceIds": [
+            "W1-DINGJU-C-55"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "98448b061e1a777b62d03e5ee9d5e35878913e3094801f435b334601183189b5",
+          "sourceIds": [
+            "W1-DINGJU-C-55",
+            "D2-CONTRACT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "5b67e717193a742ddb3c4024713a5a36d2f8b3fd4b79cea220be22ffd2608b59",
+          "sourceIds": [
+            "W1-DINGJU-C-55"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "046e9f2518f539429934c8120befa1185e4d7bed0934234a5dfbcf578f41a5b0",
+          "sourceIds": [
+            "W1-DINGJU-C-55",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "c737c64990a3aac77481a6c2dd2813bf4d96929759f17d0935756d379e2cf1fa",
+          "sourceIds": [
+            "W1-DINGJU-C-55"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "13dda0fea76d28ffa19a5f68288a0289b122ba4763b418136b5531b9c9619eda",
+          "sourceIds": [
+            "W1-DINGJU-C-55",
+            "D2-CONTRACT",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "ca088990bcb6ea7374e4cc6241347f291d451226db24512a3cc60346a24a6129",
+          "sourceIds": [
+            "W1-DINGJU-C-55"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "W1-DINGJU-C-55",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

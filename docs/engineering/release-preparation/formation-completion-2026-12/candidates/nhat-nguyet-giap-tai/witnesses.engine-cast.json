@@ -1,0 +1,75 @@
+{
+  "schema": "b3.formation-engine-cast-witnesses/1",
+  "formationId": "dingfu-02",
+  "definitionId": "SPEC-W3-DINGFU-02",
+  "candidateId": "RF-P1-W1-dingfu-02",
+  "unitId": "P3:formation:nhat_nguyet_giap_tai:1",
+  "eligibilityBucket": "BUCKET_B",
+  "provenanceKind": "ENGINE_CAST",
+  "calendarConvention": "b3-vietnamese-utc7/v1",
+  "calendarCertainty": "COMPUTED",
+  "publication": "WITHHELD",
+  "interpretationAllowed": false,
+  "witnesses": [
+    {
+      "witnessId": "DINGFU-02-POS-1",
+      "kind": "POSITIVE",
+      "expectedMatch": true,
+      "birthInput": {
+        "day": 20,
+        "month": 1,
+        "year": 1970,
+        "hour": 4,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Hợi",
+        "menhVuKhuc": false,
+        "menhFlankLuminaries": false,
+        "taiBachBranch": "Mùi",
+        "taiBachVuKhuc": true,
+        "taiBachFlankLuminaries": true
+      }
+    },
+    {
+      "witnessId": "DINGFU-02-NEARMISS-1",
+      "kind": "NEAR_MISS",
+      "expectedMatch": false,
+      "birthInput": {
+        "day": 12,
+        "month": 1,
+        "year": 1970,
+        "hour": 10,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Thân",
+        "menhVuKhuc": true,
+        "menhFlankLuminaries": false,
+        "taiBachBranch": "Thìn",
+        "taiBachVuKhuc": false,
+        "taiBachFlankLuminaries": false
+      }
+    },
+    {
+      "witnessId": "DINGFU-02-NEG-1",
+      "kind": "NEGATIVE",
+      "expectedMatch": false,
+      "birthInput": {
+        "day": 5,
+        "month": 1,
+        "year": 1970,
+        "hour": 0,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Tí",
+        "menhVuKhuc": false,
+        "menhFlankLuminaries": false,
+        "taiBachBranch": "Thân",
+        "taiBachVuKhuc": false,
+        "taiBachFlankLuminaries": false
+      }
+    }
+  ]
+}

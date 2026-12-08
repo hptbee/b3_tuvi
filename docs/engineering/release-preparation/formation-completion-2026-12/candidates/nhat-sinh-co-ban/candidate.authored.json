@@ -1,0 +1,171 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "formation-completion-2026-12-nhat-sinh-co-ban",
+  "eligibilityBucket": "BUCKET_B",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Phase 3.1/3.2 formation release-preparation package for W3-GATED-08-DINGPIN-06 (Nhất Sinh Cô Bần, candidate RF-P1-W1-dingpin-06, BUCKET_B). WITHHELD and INERT until applicable domain authority wiring and an independent registered AI editorial review (b3-release-policy/3 carbon-high-editorial) approve the exact contentDigest.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti2",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "W3-GATED-08-DINGPIN-06",
+    "formationId": "dingpin-06",
+    "formationName": "Nhất Sinh Cô Bần",
+    "catalogPath": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
+    "definitionDigestV1": null,
+    "tier": "BUCKET_B_SCOPE_006"
+  },
+  "sources": [
+    {
+      "id": "W1-DINGJU-C-54",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "startLine": 54,
+      "endLine": 54,
+      "sha256": "169cfa8ef12d35ade1e62fab8593f39e5b36e66e335fc48ed7523267528b553d",
+      "fullFileSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "9 財與囚仇〔武貞同守身命是也〕一生孤貧〔謂破守命居陷地是也〕",
+      "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, Định Bần Tiện Cục, Nhất Sinh Cô Bần)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-EXEC-SPECS",
+      "path": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
+      "sha256": "8ee863f097f83d931604d6c3e902344204f1cf7b0bc0b3e61ea6edd7d0b2c81c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "machine-verified formation executable specs (ast-v3-ext-executable-specs.json)"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "RF-P1-W1-dingpin-06",
+      "unitId": "P3:formation:nhat_sinh_co_ban:1",
+      "definitionId": "W3-GATED-08-DINGPIN-06",
+      "formationId": "dingpin-06",
+      "formationName": "Nhất Sinh Cô Bần",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "pha_quan",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [],
+        "cohostMode": "HOST_HAM_AT_MENH"
+      },
+      "polarity": "ADVERSE",
+      "valence": "ADVERSE",
+      "passageDigest": "169cfa8ef12d35ade1e62fab8593f39e5b36e66e335fc48ed7523267528b553d",
+      "definitionDigestV1": null,
+      "comparativeWitnesses": [],
+      "editorialVersion": "p3-w1-dingpin-06-nhat-sinh-co-ban-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-D2/1#D2-DIGEST",
+          "MDC-D2/1#D2-STRUCT",
+          "MDC-D2/1#D2-UNIT",
+          "SCOPE-006#D1-MENH-BRIGHTNESS"
+        ],
+        "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo mục Định Bần Tiện Cục trong Tử Vi Đẩu Số Toàn Thư, khi Phá Quân tọa thủ tại cung Mệnh và rơi vào đất hãm địa thì thành cách Nhất Sinh Cô Bần, được xếp vào nhóm bần tiện cục theo phân loại cổ văn."
+        ],
+        "conditionVi": "Cách này áp dụng khi Phá Quân tọa thủ tại cung Mệnh ở trạng thái hãm địa theo bảng miếu vượng đắc hãm của cung Mệnh.",
+        "exclusionVi": "Đoạn nguồn mục Định Bần Tiện Cục không ghi điều kiện miễn trừ hay cứu giải riêng; các trạng thái biến cách hoặc cứu giải hiện chưa được xác định từ đoạn nguồn này.",
+        "cautionVi": "Đây là lời phân loại bần tiện cục theo mục Định Bần Tiện Cục trong Tử Vi Đẩu Số Toàn Thư, hoàn toàn không phải lời khẳng định hay dự báo chắc chắn về tài chính, gia đạo hay cuộc đời của một cá nhân cụ thể.",
+        "detailVi": "Nguyên văn mục Định Bần Tiện Cục định nghĩa trực tiếp cách Nhất Sinh Cô Bần là Phá Quân thủ cung Mệnh ở vị trí hãm địa, phản ánh quan niệm cổ thư về tính hao tán và cô độc khi sao Phá Quân mất thế tại bản mệnh. Lời luận cách cục này đứng riêng ở tầng cách cục và không thay thế cho các lời luận chi tiết theo từng cung của Phá Quân.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh và đứng độc lập song song với các lời luận đơn tinh của Phá Quân tại cung Mệnh khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, mục Định Bần Tiện Cục, mục Nhất Sinh Cô Bần).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "200c06a1b84ea4bb04e5ff407e22d4a53339224465e875c3b86dbce4cba5e2c7",
+          "sourceIds": [
+            "W1-DINGJU-C-54"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "ba99ed50cb51c0a2e2efc1d4e90ab0d1059473dde70325cd02b5ce2f4d2fc1d8",
+          "sourceIds": [
+            "W1-DINGJU-C-54",
+            "D2-CONTRACT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "1e9691b924a25ceb7391cb67ac0be86f91520acbc43a6f68ccfc1faf18656f69",
+          "sourceIds": [
+            "W1-DINGJU-C-54"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "bc49c4b6788ea05a238bfd9e6f31a60177b88a13312c3f178071a5aaa6730e10",
+          "sourceIds": [
+            "W1-DINGJU-C-54",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "dbc9e3e4e84b19fac35b851bf3ab672268e8953092883ac93d81178d2ec69b5d",
+          "sourceIds": [
+            "W1-DINGJU-C-54"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "11b94030cb05cb009b2a94b3b29f113cc960adc84e7374f7c5bae97a6207a063",
+          "sourceIds": [
+            "W1-DINGJU-C-54",
+            "D2-CONTRACT",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "e362f6dce62a0cd45de795f0f781f9c3ef9f5a8cb1c364d0219cd5d2426d9639",
+          "sourceIds": [
+            "W1-DINGJU-C-54"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "W1-DINGJU-C-54",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

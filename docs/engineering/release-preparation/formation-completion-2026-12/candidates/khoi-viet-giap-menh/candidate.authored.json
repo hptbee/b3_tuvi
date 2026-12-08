@@ -1,0 +1,173 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "formation-completion-2026-12-khoi-viet-giap-menh",
+  "eligibilityBucket": "BUCKET_B",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Phase 3.1/3.2 formation release-preparation package for SPEC-W3-PATTERNS-21 (Khôi Việt Giáp Mệnh, candidate RF-P1-W1-patterns-21, BUCKET_B). WITHHELD and INERT until applicable domain authority wiring and an independent registered AI editorial review (b3-release-policy/3 carbon-high-editorial) approve the exact contentDigest.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti2",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "SPEC-W3-PATTERNS-21",
+    "formationId": "patterns-21",
+    "formationName": "Khôi Việt Giáp Mệnh",
+    "catalogPath": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
+    "definitionDigestV1": null,
+    "tier": "BUCKET_B_SCOPE_006"
+  },
+  "sources": [
+    {
+      "id": "W1-TONGYUAN-E-159",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+      "startLine": 159,
+      "endLine": 159,
+      "sha256": "8e0c966c37bc6314387875b724b7156b0f572cc8e66e209f4cd48ce3046cd9fc",
+      "fullFileSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "5 魁鉞夾命為奇格〔如命安在辰宮魁在卯鉞在巳宮是也〕",
+      "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, Thông Huyền Phú, Khôi Việt Giáp Mệnh)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-EXEC-SPECS",
+      "path": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
+      "sha256": "8ee863f097f83d931604d6c3e902344204f1cf7b0bc0b3e61ea6edd7d0b2c81c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "machine-verified formation executable specs (ast-v3-ext-executable-specs.json)"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "RF-P1-W1-patterns-21",
+      "unitId": "P3:formation:khoi_viet_giap_menh:1",
+      "definitionId": "SPEC-W3-PATTERNS-21",
+      "formationId": "patterns-21",
+      "formationName": "Khôi Việt Giáp Mệnh",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "thien_khoi",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "thien_viet"
+        ],
+        "cohostMode": "FLANK_SPLIT"
+      },
+      "polarity": "FAVOURABLE",
+      "valence": "FAVOURABLE",
+      "passageDigest": "8e0c966c37bc6314387875b724b7156b0f572cc8e66e209f4cd48ce3046cd9fc",
+      "definitionDigestV1": null,
+      "comparativeWitnesses": [],
+      "editorialVersion": "p3-w1-patterns-21-khoi-viet-giap-menh-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-D2/1#D2-DIGEST",
+          "MDC-D2/1#D2-STRUCT",
+          "MDC-D2/1#D2-UNIT",
+          "SCOPE-006#D6-KHOI-VIET-TABLE-DISCLOSURE"
+        ],
+        "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo cổ văn Tử Vi Đẩu Số Toàn Thư, khi Thiên Khôi và Thiên Việt chia nhau giáp hai bên cung Mệnh thì thành cách Khôi Việt Giáp Mệnh; cổ thư gọi đây là kỳ cách thuộc nhóm giáp quý cách, chủ về không quý hiển thì cũng đại phú."
+        ],
+        "conditionVi": "Cách này áp dụng khi Thiên Khôi và Thiên Việt chia nhau đóng ở hai cung liền kề phía trước và phía sau cung Mệnh, mỗi bên một sao (như ví dụ cổ văn nêu cung Mệnh ở Thìn, Khôi ở Mão và Việt ở Tỵ). Lưu ý rằng bảng an Khôi Việt ở hai năm Bính, Đinh có sự khác biệt giữa quy ước Hợi Dậu và Hợi Tuất ở một số truyền bản, nên kết quả gắn chặt với bảng an sao hiện hành của lá số.",
+        "exclusionVi": "Đoạn nguồn cổ văn không nêu điều kiện phá cách riêng hay ngoại lệ miễn trừ nào; các trạng thái phá cách, biến cách hoặc cứu giải hiện chưa được xác định từ đoạn nguồn này.",
+        "cautionVi": "Đây là lời cổ thư mô tả một giáp quý cách truyền thống trong Tử Vi Đẩu Số Toàn Thư, hoàn toàn không phải lời khẳng định hay dự báo chắc chắn về địa vị hay tài sản của một cá nhân cụ thể.",
+        "detailVi": "Mục Thông Huyền Phú gọi Khôi Việt Giáp Mệnh là kỳ cách và đưa ví dụ cụ thể cung Mệnh tại Thìn có Khôi ở Mão, Việt ở Tỵ; mục Nhất Thập Tứ Đẳng Quyết xếp Khôi Việt Giáp Mệnh vào sáu cách giáp quý chủ quý hiển hoặc giàu lớn. Cách cục này được giữ tách biệt hoàn toàn với cách tọa quý hướng quý ở thế chiếu.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh và đứng độc lập song song với các lời luận đơn tinh tại cung Mệnh khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, mục Thông Huyền Phú và Nhất Thập Tứ Đẳng Quyết, cách Khôi Việt Giáp Mệnh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "3a2df33cb9a895a785ceab51d6f5d8d59095d88d0c27fe9f9fbe8003ddb1781d",
+          "sourceIds": [
+            "W1-TONGYUAN-E-159"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "60157755bd9727fadf1539c3c430fe6b1b7e9007444241a21bfbcc68395c2276",
+          "sourceIds": [
+            "W1-TONGYUAN-E-159",
+            "D2-CONTRACT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "1f77ea97f18cca003dfc334708ca087643bda1e7c953c09bf9c07019909f3e4c",
+          "sourceIds": [
+            "W1-TONGYUAN-E-159"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "8344baa89b097dfd61897c198c770843681393ef0e6fb350e8d47f8896763c21",
+          "sourceIds": [
+            "W1-TONGYUAN-E-159",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "18edd35f4fe63d93ae1cf55e0d1b083d530acea0da390646bc7e63b160f33d3e",
+          "sourceIds": [
+            "W1-TONGYUAN-E-159"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "4675b7a98ecf8bbf2197ae3a948d46cb1aa3f6a9485f595f76a10afe0cb68fc3",
+          "sourceIds": [
+            "W1-TONGYUAN-E-159",
+            "D2-CONTRACT",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "20340d407e53809cda6b1d5cd11d83902cf49a3a896a29b2d614694c7fde3592",
+          "sourceIds": [
+            "W1-TONGYUAN-E-159"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "W1-TONGYUAN-E-159",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

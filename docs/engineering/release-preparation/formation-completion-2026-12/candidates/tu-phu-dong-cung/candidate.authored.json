@@ -1,0 +1,166 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "formation-completion-2026-12-tu-phu-dong-cung",
+  "eligibilityBucket": "BUCKET_B",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Phase 3.1/3.2 formation release-preparation package for FD-01 (Tử Phủ Đồng Cung, candidate P3C-01-01, BUCKET_B). WITHHELD and INERT until applicable domain authority wiring and an independent registered AI editorial review (b3-release-policy/3 carbon-high-editorial) approve the exact contentDigest.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti2",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "FD-01",
+    "formationId": "combo_01",
+    "formationName": "Tử Phủ Đồng Cung",
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+    "definitionDigestV1": "4fba298ee31d1716faa584568f65b85de8f70ff48fcd8f627b64996fe8c9f688",
+    "tier": "BUCKET_B_SCOPE_006"
+  },
+  "sources": [
+    {
+      "id": "T1-PHU-GIAI-57",
+      "path": "docs/knowledge/passages/tu-phu-dong-cung/span.txt",
+      "startLine": 1,
+      "endLine": 2,
+      "sha256": "f58dc4692312e3b8e17dedf7ce2bc33b540716fdc4c72959d47be3572e80f384",
+      "fullFileSha256": "107476e3995c1079965e52f718cd90696e226a9dcab0ca27b43d1c0f4b6b559b",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "Tử Phủ đồng cung vô Sát, Giáp nhân hưởng phúc chung thân.\nCung Mệnh an tại Dần, Thân có Tử Phủ tọa thủ đồng cung nên rất rực rỡ tốt đẹp. Tuổi Giáp có cách này chắc chắn là được hưởng phúc trọn đời và dĩ nhiên là được hưởng phú qúy song toàn. Các tuổi khác có cách này rất qúy hiển và khá giả.",
+      "role": "primary source-bound span (Tử Vi Đẩu Số Tân Biên, Phú giải p.57)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "P3C-01-01",
+      "unitId": "P3:formation:tu_phu_dong_cung:1",
+      "definitionId": "FD-01",
+      "formationId": "combo_01",
+      "formationName": "Tử Phủ Đồng Cung",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "tu_vi",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "thien_phu"
+        ],
+        "cohostMode": "ALL_IN_TARGET_PALACE"
+      },
+      "polarity": "FAVOURABLE",
+      "valence": "FAVOURABLE",
+      "passageDigest": "f58dc4692312e3b8e17dedf7ce2bc33b540716fdc4c72959d47be3572e80f384",
+      "definitionDigestV1": "4fba298ee31d1716faa584568f65b85de8f70ff48fcd8f627b64996fe8c9f688",
+      "comparativeWitnesses": [],
+      "editorialVersion": "p3-fd-01-tu-phu-dong-cung-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-D2/1#D2-DIGEST",
+          "MDC-D2/1#D2-STRUCT",
+          "MDC-D2/1#D2-UNIT",
+          "SCOPE-006#D2P-6-QUALIFIER-DISCLOSURE"
+        ],
+        "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo sách ghi trong phần Phú giải của Tử Vi Đẩu Số Tân Biên, cung Mệnh an tại Dần hoặc Thân có Tử Vi và Thiên Phủ tọa thủ đồng cung nên rất rực rỡ tốt đẹp. Sách chép tuổi Giáp có cách này được hưởng phúc trọn đời và phú quý song toàn, còn các tuổi khác cũng rất quý hiển và khá giả."
+        ],
+        "conditionVi": "Cách này áp dụng khi cung Mệnh an tại cung Dần hoặc cung Thân và có cả hai sao Tử Vi và Thiên Phủ tọa thủ đồng cung. Câu phú mở đầu có nhắc đến vế không gặp sát tinh nhưng đoạn giải thích không liệt kê bộ sát tinh cụ thể hay phạm vi cung xét, nên vế này được trình bày minh bạch như lưu ý suy giảm chưa mã hóa thành điều kiện loại trừ cứng.",
+        "exclusionVi": "Câu phú có nhắc điều kiện tránh sát tinh nhưng đoạn nguồn không định nghĩa rõ danh sách sát tinh và phạm vi cung xét; do đó trạng thái phá cách do sát tinh được giữ tách biệt như lưu ý mở, còn biến cách và cứu giải chưa được xác định từ đoạn nguồn này.",
+        "cautionVi": "Đây là lời cổ thư mô tả một cách cục cát lợi truyền thống theo Tử Vi Đẩu Số Tân Biên, hoàn toàn không phải lời khẳng định hay dự báo chắc chắn về phúc thọ, tài sản hay địa vị của một cá nhân cụ thể.",
+        "detailVi": "Đoạn Phú giải trang 57 ghi câu phú về Tử Phủ đồng cung không gặp sát tinh, người tuổi Giáp hưởng phúc trọn đời, và giải thích cung Mệnh an tại Dần hoặc Thân có Tử Vi và Thiên Phủ đồng cung đều rất rực rỡ tốt đẹp, trong đó tuổi Giáp được nhấn mạnh ở mức cao hơn còn các tuổi khác vẫn quý hiển và khá giả. Sự phân bậc theo thiên can tuổi Giáp và lưu ý tránh sát tinh được giữ làm nội dung mô tả trung thực thay vì biến thành điểm số hay loại trừ ngầm.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh và đứng độc lập song song với các lời luận đơn tinh của Tử Vi và Thiên Phủ tại cung Mệnh khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang), phần Phú giải, trang 57.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "fe35a9514ee9adcf264dd41f80071c63ea8cdeacd025e8fc37f61bc9e5004849",
+          "sourceIds": [
+            "T1-PHU-GIAI-57"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "40bb11f39a27651fcf73c94b6b6fc2706f176830ba3d69505868ea797d6bf365",
+          "sourceIds": [
+            "T1-PHU-GIAI-57",
+            "D2-CONTRACT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "3501d90953599f41f70beb69da28951f9fd84db83b86e600289eac22b60bb661",
+          "sourceIds": [
+            "T1-PHU-GIAI-57"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "470ea642076a3cd2909903010e327e63ea8c2bc309b08c32fa0fbc069e7aac68",
+          "sourceIds": [
+            "T1-PHU-GIAI-57",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "5fd169caf13407ff925281f9f95a6de00d1f3d32fd42eff466f6feae2a85c3af",
+          "sourceIds": [
+            "T1-PHU-GIAI-57"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "a5372bf264470a27341d2d7d83ca2351a7649af8b064990e2bae883b82e79047",
+          "sourceIds": [
+            "T1-PHU-GIAI-57",
+            "D2-CONTRACT",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "e7e612d9be1d380012fccf11292044278686b5e8c9fd1096e602c38d5be390fe",
+          "sourceIds": [
+            "T1-PHU-GIAI-57"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "T1-PHU-GIAI-57",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}
