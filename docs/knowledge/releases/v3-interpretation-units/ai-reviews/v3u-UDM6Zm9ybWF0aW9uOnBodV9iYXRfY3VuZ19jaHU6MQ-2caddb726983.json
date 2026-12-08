@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session Conversation ID 1525ec9f-73af-40a3-94b8-6c3dd90c7a2a; profile carbon-high-editorial; model gemini-4-carbon-high; rubric b3-ai-editorial-rubric/1; bundle v3u-UDM6Zm9ybWF0aW9uOnBodV9iYXRfY3VuZ19jaHU6MQ.json; reviewedDigest 2caddb72698301daa9939d4c1cd83ab3e5de9e2105367d7654be4e6009ca6959. Cross-checked against docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:33-37, docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:183-206, docs/knowledge/passages/quan-than-khanh-hoi/span.txt:1-7, docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json:283-294, backend/src/knowledge/semantics/formationsV3/catalogW1.js:202-260, backend/src/engine/palaceRelation.js:33-51, docs/planning/adoption/pending/D2/D2.decision-record.md, docs/planning/adoption/v2/D2.ai-delegated.v2.json, and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.",
+  "reviewedAt": "2026-12-07T17:13:00Z",
+  "reviewedDigest": "2caddb72698301daa9939d4c1cd83ab3e5de9e2105367d7654be4e6009ca6959",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDM6Zm9ybWF0aW9uOnBodV9iYXRfY3VuZ19jaHU6MQ",
+  "summary": "Approved P3:formation:phu_bat_cung_chu:1 (Phụ Bật Củng Chủ, W3-PURE-04-DINGGUI-05) across all 7 b3-ai-editorial-rubric/1 dimensions. Primary spans w1_dingju_C.txt:37 (Định Quý Cục, quyển 2) and w1_gusui_G.txt:205-206 (Thái Vi Phú, quyển 1) match the prose and attribution exactly; conditionVi matches the TPTC_OR_FLANK_SPLIT AST (Tu Vi in Menh with Ta Phu and Huu Bat in tam_phuong_tu_chinh or flank_split) and transparently discloses the co-residence precision caveat where the same classical line names Quan Than Khanh Hoi; cross-school differences with Tan Bien §§19.2.3-19.2.4 and §19.5 (Quan Loc addition, brightness, absence of flank-split, general qualifiers) are faithfully paraphrased from the pre-existing committed comparative witness without conflation; polarity (favourable), Rule G caution, D2-R6 notice, Vietnamese clarity, and UNRESOLVED statuses all pass.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

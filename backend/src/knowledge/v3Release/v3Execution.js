@@ -19,6 +19,8 @@ import {loadPublishedP2TaiBach} from '../semantics/interpretationV3/p2TaiBach.js
 import {loadPublishedP2Palaces} from '../semantics/interpretationV3/p2Palaces.js';
 import {loadPublishedP2MajorCompletion} from '../semantics/interpretationV3/p2MajorCompletion.js';
 import {TRUSTED_FORMATION_CONVENTIONS,TRUSTED_FORMATION_DEFINITIONS} from '../semantics/formationsV3/catalogV1.js';
+import {FORMATION_DEFINITIONS_W1_PURE_7,loadW1FormationSources,evaluateW1Formation} from '../semantics/formationsV3/catalogW1.js';
+import {publicFormationLifecycleFor} from '../semantics/formationsV3/formationLifecycleMetadata.js';
 import {prepareFormationChart} from '../semantics/formationsV3/chartFacts.js';
 import {evaluateFormation} from '../semantics/formationsV3/evaluate.js';
 import {loadFormationSources} from '../semantics/formationsV3/sources.js';
@@ -34,15 +36,74 @@ const QUAN_LOC_DECISION_UNIT_SET=new Set(QUAN_LOC_DECISION_UNIT_IDS);
 const REF001_EXECUTED_IDS=Object.freeze([...REF001_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS]);
 const OWNER_MODES=new Set(['OWNER_ADOPTION',COMBINED_AUTHORITY_MODE]);
 const P3_FORMATION_UNIT_SET=new Set(P3_FORMATION_UNIT_IDS);
+const P3_D2_BASE=Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT']);
+const P3_D2P3=Object.freeze([...P3_D2_BASE,'MDC-D2P3/1#D2P-3']);
 const P3_FORMATION_SPECS=Object.freeze({
  'P3:formation:phiem_thuy_dao_hoa:1':Object.freeze({
-  definitionId:'FD-P3-28',
-  formationId:'combo_28',
+  tier:'PILOT_TB',definitionId:'FD-P3-28',formationId:'combo_28',
   definitionDigestV1:'3bfde274f0571f11f7dacf17f8fa0729f87b1abdcbd990ecdde49b3067a4e8cd',
-  anchorPalaceId:'menh',
-  researchDecision:'AI_ACCEPTED',
-  formulaComparison:'PARTIAL',
-  requiredDecisions:Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-D8A/1#D8A-SOLO'])
+  anchorPalaceId:'menh',researchDecision:'AI_ACCEPTED',formulaComparison:'PARTIAL',
+  requiredDecisions:Object.freeze([...P3_D2_BASE,'MDC-D8A/1#D8A-SOLO'])
+ }),
+ 'P3:formation:cu_nhat_dong_cung:1':Object.freeze({
+  tier:'TIER_1_D2P3',definitionId:'FD-V07A',formationId:'combo_07',
+  definitionDigestV1:'8efc1e4d77394a4b83a29221a76565129db1a43a11737274cb1cf4041cbf967f',
+  anchorPalaceId:'menh',researchDecision:'CONFLICT',formulaComparison:'PARTIAL',
+  requiredDecisions:P3_D2P3
+ }),
+ 'P3:formation:tham_vu_dong_hanh:1':Object.freeze({
+  tier:'TIER_1_D2P3',definitionId:'FD-V12A',formationId:'combo_12',
+  definitionDigestV1:'3f8bc2004c2dbfc3e42a16afdb3bbd9072e5c7c6269e8cfc54f717732b4c3f8d',
+  anchorPalaceId:'menh',researchDecision:'CONFLICT',formulaComparison:'MATCH',
+  requiredDecisions:P3_D2P3
+ }),
+ 'P3:formation:nhat_le_trung_thien:1':Object.freeze({
+  tier:'TIER_1_D2P3',definitionId:'FD-V55A',formationId:'combo_55',
+  definitionDigestV1:'3d6aa31077f2a0d57d98af6b4bf862d84609b1511d8b115840f54df2bdeef9f5',
+  anchorPalaceId:'menh',researchDecision:'CONFLICT',formulaComparison:'MATCH',
+  requiredDecisions:P3_D2P3
+ }),
+ 'P3:formation:phu_bat_giap_menh:1':Object.freeze({
+  tier:'TIER_2_W1',definitionId:'W3-PURE-01-PATTERNS-19',formationId:'patterns-19',
+  definitionDigestV1:'5a88aaae8fe593f6239f137f1ae9ea26de61240287b3652a0b352229d2a3999a',
+  anchorPalaceId:'menh',researchDecision:'AI_ACCEPTED',formulaComparison:'MATCH',
+  requiredDecisions:P3_D2_BASE
+ }),
+ 'P3:formation:xuong_khuc_giap_menh:1':Object.freeze({
+  tier:'TIER_2_W1',definitionId:'W3-PURE-02-PATTERNS-20',formationId:'patterns-20',
+  definitionDigestV1:'07fba04cf7bc6c5c5df13ecad2766265462d458c7f4467a9649c5bc9ae0adad5',
+  anchorPalaceId:'menh',researchDecision:'AI_ACCEPTED',formulaComparison:'MATCH',
+  requiredDecisions:P3_D2_BASE
+ }),
+ 'P3:formation:nguyet_sinh_thuong_hai:1':Object.freeze({
+  tier:'TIER_2_W1',definitionId:'W3-PURE-03-DINGGUI-04',formationId:'dinggui-04',
+  definitionDigestV1:'590606862784939e1766d93a0fbe899d4345646b6a3aa122a442efbb2beb8a34',
+  anchorPalaceId:'dien_trach',researchDecision:'AI_ACCEPTED',formulaComparison:'MATCH',
+  requiredDecisions:P3_D2_BASE
+ }),
+ 'P3:formation:phu_bat_cung_chu:1':Object.freeze({
+  tier:'TIER_2_W1',definitionId:'W3-PURE-04-DINGGUI-05',formationId:'dinggui-05',
+  definitionDigestV1:'9df65f8d78a6d8ad8865b7962b3e34a96e92820cddc8b4a9fd1e25c2a29233d8',
+  anchorPalaceId:'menh',researchDecision:'AI_ACCEPTED',formulaComparison:'MATCH',
+  requiredDecisions:P3_D2_BASE
+ }),
+ 'P3:formation:vu_khuc_thu_vien:1':Object.freeze({
+  tier:'TIER_2_W1',definitionId:'W3-PURE-05-DINGGUI-18',formationId:'dinggui-18',
+  definitionDigestV1:'361545b24bd45b4c44449da776d1a1663d89fcb1fdb02b1c44c72b48196b1352',
+  anchorPalaceId:'menh',researchDecision:'AI_ACCEPTED',formulaComparison:'MATCH',
+  requiredDecisions:P3_D2_BASE
+ }),
+ 'P3:formation:tai_loc_giap_ma:1':Object.freeze({
+  tier:'TIER_2_W1',definitionId:'W3-PURE-06-DINGFU-03',formationId:'dingfu-03',
+  definitionDigestV1:'838244b8092337f42eb37c62aaac8bea5e9112c13ff40155d7f67688a359d3f8',
+  anchorPalaceId:'menh',researchDecision:'AI_ACCEPTED',formulaComparison:'MATCH',
+  requiredDecisions:P3_D2_BASE
+ }),
+ 'P3:formation:nhat_nguyet_chieu_bich:1':Object.freeze({
+  tier:'TIER_2_W1',definitionId:'W3-PURE-07-DINGFU-05',formationId:'dingfu-05',
+  definitionDigestV1:'26efa3afeb29ed6149edafabd17dda7b37c6ca720e67bedc5a99f88f263a5389',
+  anchorPalaceId:'dien_trach',researchDecision:'AI_ACCEPTED',formulaComparison:'MATCH',
+  requiredDecisions:P3_D2_BASE
  })
 });
 const REF001_EXECUTED_SET=new Set(REF001_EXECUTED_IDS);
@@ -194,13 +255,18 @@ export function createPublishedP2Executor(root,{capability=null}={}){
  const ensureFormationRegistry=()=>{
   if(formationState===undefined){
    try{
-    const defs=Object.values(P3_FORMATION_SPECS).map(spec=>{
-     const def=TRUSTED_FORMATION_DEFINITIONS.find(d=>d.definitionId===spec.definitionId);
+    const tbPool=new Map(TRUSTED_FORMATION_DEFINITIONS.map(d=>[d.definitionId,d]));
+    const w1Pool=new Map(FORMATION_DEFINITIONS_W1_PURE_7.map(d=>[d.definitionId,d]));
+    const tbDefs=[],w1Defs=[],allDefs=new Map();
+    for(const spec of Object.values(P3_FORMATION_SPECS)){
+     const def=spec.tier==='TIER_2_W1'?w1Pool.get(spec.definitionId):tbPool.get(spec.definitionId);
      if(!def||def.formationId!==spec.formationId||definitionDigestV1(def)!==spec.definitionDigestV1)throw Error('V3_FORMATION_DEFINITION_DIGEST_MISMATCH');
-     return def;
-    });
-    const sources=loadFormationSources(root,defs);
-    formationState={defs:new Map(defs.map(d=>[d.definitionId,d])),sources};
+     allDefs.set(def.definitionId,def);
+     if(spec.tier==='TIER_2_W1')w1Defs.push(def);else tbDefs.push(def);
+    }
+    const tbSources=loadFormationSources(root,tbDefs);
+    const w1Sources=loadW1FormationSources(root,w1Defs);
+    formationState={defs:allDefs,tbSources,w1Sources};
    }catch(e){formationState=null;console.error(`V3 formation registry unavailable: ${e?.message??e}`);}
   }
   return formationState;
@@ -211,20 +277,31 @@ export function createPublishedP2Executor(root,{capability=null}={}){
   const report=inspectAuthority(capability),active=activeDecisions(capability);
   if(!(report&&OWNER_MODES.has(report.mode)&&report.adopted===true&&report.simulated===false&&spec.requiredDecisions.every(d=>active.has(d))))return null;
   const reg=ensureFormationRegistry();if(!reg)return null;
-  const def=reg.defs.get(spec.definitionId),ev=reg.sources.get(spec.definitionId);
-  if(!def||!ev||ev.state!=='COMPLETE')return null;
+  const def=reg.defs.get(spec.definitionId);
+  const ev=spec.tier==='TIER_2_W1'?reg.w1Sources.get(spec.definitionId):reg.tbSources.get(spec.definitionId);
+  const evOk=Boolean(def&&ev&&ev.digestVerified===true&&ev.literalFound===true
+   &&(ev.state==='COMPLETE'||(spec.tier==='TIER_1_D2P3'&&ev.state==='CONFLICT')));
+  if(!evOk)return null;
   const eligibility=d2UnitEligibility({definition:def,evidenceState:ev.state,authority:capability});
   if(!eligibility.eligibleForUnit||eligibility.definitionDigest!==spec.definitionDigestV1)return null;
   const preparedF=prepareFormationChart({chart,provenance:{kind:'ENGINE_CAST'}});
   if(!preparedF.valid)return null;
-  const evalRes=evaluateFormation(spec.definitionId,preparedF.handle,{definitions:[def],conventions:TRUSTED_FORMATION_CONVENTIONS,sources:reg.sources});
+  const evalRes=spec.tier==='TIER_2_W1'
+   ?evaluateW1Formation(spec.definitionId,preparedF.handle,{sources:reg.w1Sources})
+   :evaluateFormation(spec.definitionId,preparedF.handle,{definitions:[def],conventions:TRUSTED_FORMATION_CONVENTIONS,sources:reg.tbSources});
+  if(!evalRes||!Array.isArray(evalRes.readings)||!evalRes.readings.length
+   ||(evalRes.conventions?.decisive?.length??0)>0||(evalRes.peers?.length??0)>0)return null;
+  const readingStatuses=spec.tier==='TIER_1_D2P3'
+   ?evalRes.readings.map(r=>({status:r.outcome}))
+   :[{status:evalRes.status}];
   const d2Res=applyD2Policy({
    definition:{
     formationId:def.formationId,definitionId:def.definitionId,sourceId:def.source.sourceId,editionId:def.source.editionId,
     locator:def.source.locator,passageDigest:def.source.passageDigest,definitionDigest:spec.definitionDigestV1,
     researchDecision:spec.researchDecision,formulaComparison:spec.formulaComparison,readingRelation:null,openDisputes:[]
    },
-   readings:[{status:evalRes.status}],
+   fullDefinition:def,
+   readings:readingStatuses,
    evidenceState:evalRes.evidence?.state??'INCOMPLETE',
    usage:def.usage,
    authority:capability
@@ -232,17 +309,19 @@ export function createPublishedP2Executor(root,{capability=null}={}){
   const attachment=attachFormationToPalace({result:d2Res,functionId:spec.anchorPalaceId,anchors:def.anchors,via:'ANCHOR'});
   if(!attachment.attached||attachment.matchedAnchor!==spec.anchorPalaceId)return null;
   const peers=formationStarPeers({formations:[{definitionId:def.definitionId,unitId}],starUnits:[],relations:[]});
-  if(evalRes.status==='APPLIES'&&d2Res.status==='APPLIES'){
+  const lifecycle=publicFormationLifecycleFor(spec.formationId);
+  const effectiveStatus=spec.tier==='TIER_1_D2P3'?readingStatuses[0].status:evalRes.status;
+  if(effectiveStatus==='APPLIES'&&d2Res.status==='APPLIES'){
    return {
     unitId,
     result:'APPLIES_UNDER_CONVENTION',
     conventions:[],
     domainContracts:{authorityMode:report.mode,adopted:true,simulated:false,lifted:true,flags:[],reasons:[],decisions:[...spec.requiredDecisions]},
-    formationAttachment:{matchedAnchor:attachment.matchedAnchor,peerPolicy:{precedence:peers.precedence,netting:peers.netting,suppression:peers.suppression,polarityRead:peers.polarityRead}}
+    formationAttachment:{matchedAnchor:attachment.matchedAnchor,peerPolicy:{precedence:peers.precedence,netting:peers.netting,suppression:peers.suppression,polarityRead:peers.polarityRead},...(lifecycle?{lifecycle}:{})}
    };
   }
-  if(evalRes.status==='DOES_NOT_APPLY'&&d2Res.status==='DOES_NOT_APPLY')return {unitId,result:'DOES_NOT_APPLY',conventions:[]};
-  if(evalRes.status==='EXCLUDED'&&d2Res.status==='EXCLUDED')return {unitId,result:'EXCLUDED',conventions:[]};
+  if(effectiveStatus==='DOES_NOT_APPLY'&&d2Res.status==='DOES_NOT_APPLY')return {unitId,result:'DOES_NOT_APPLY',conventions:[]};
+  if(effectiveStatus==='EXCLUDED'&&d2Res.status==='EXCLUDED')return {unitId,result:'EXCLUDED',conventions:[]};
   return {unitId,result:'UNRESOLVED',conventions:[]};
  };
  const runCrossWave=(reg,preparedHandle,unitId,opts)=>{

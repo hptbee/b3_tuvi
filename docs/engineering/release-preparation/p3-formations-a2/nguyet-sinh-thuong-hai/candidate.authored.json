@@ -1,0 +1,192 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "p3-a2-nguyet-sinh-thuong-hai",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Phase A2 formation release-preparation package for W3-PURE-03-DINGGUI-04 (Nguyệt Sinh Thương Hải, candidate RF-P1-W1-dinggui-04). WITHHELD and INERT until an independent registered AI editorial review approves the exact contentDigest.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti1",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "W3-PURE-03-DINGGUI-04",
+    "formationId": "dinggui-04",
+    "formationName": "Nguyệt Sinh Thương Hải",
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1.js",
+    "definitionDigestV1": "590606862784939e1766d93a0fbe899d4345646b6a3aa122a442efbb2beb8a34",
+    "tier": "TIER_2_W1"
+  },
+  "sources": [
+    {
+      "id": "W1-DINGJU-C-36",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "startLine": 36,
+      "endLine": 36,
+      "sha256": "8e96299af646837de5334c986ab827c8c40d3ee1cbe3720e0b5158aa801bf0e0",
+      "fullFileSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "3 月落亥宮〔月在亥守命是也又名月朗天門〕月生滄海〔月在子宮守田宅是也〕",
+      "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, Định Quý Cục, Nguyệt Sinh Thương Hải)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-EXEC-SPECS",
+      "path": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
+      "sha256": "8ee863f097f83d931604d6c3e902344204f1cf7b0bc0b3e61ea6edd7d0b2c81c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "machine-verified pure-geometry executable formation specs (pureGeometrySpecs7)"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    },
+    {
+      "id": "COMP-T1-MINH-CHAU-XUAT-HAI",
+      "path": "docs/knowledge/passages/minh-chau-xuat-hai/span.txt",
+      "startLine": 1,
+      "endLine": 4,
+      "sha256": "10f0e208371ced03670aa1e3c9238d6bd953505e9b46cff3098c38364e46cbe5",
+      "fullFileSha256": "15dbfb7e3321decdbfd132c750aa34a5a50ea438598b8e0943ced70b8f9adb7d",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "19.2.12. Minh Châu Xuất Hải\nCoi Qúy cục 19.2.13. dưới đây.\n19.2.13. Nguyệt Sinh Thương Hải\nCung Mệnh hay Quan Lộc an tại Tý, có Nguyệt tọa thủ (Tý thuộc que Khảm là biểu tượng của nước, của biển cá, nên gọi là Thương hải).",
+      "role": "pre-existing committed comparative witness (Tử Vi Đẩu Số Tân Biên §§19.2.12-19.2.13: Minh Châu Xuất Hải & Nguyệt Sinh Thương Hải at Mệnh/Quan Lộc Tý)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "RF-P1-W1-dinggui-04",
+      "unitId": "P3:formation:nguyet_sinh_thuong_hai:1",
+      "definitionId": "W3-PURE-03-DINGGUI-04",
+      "formationId": "dinggui-04",
+      "formationName": "Nguyệt Sinh Thương Hải",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "thai_am",
+        "functionPalaceId": "dien_trach",
+        "cohostStarIds": [],
+        "cohostMode": "HOST_IN_TARGET_PALACE",
+        "palaceBranches": [
+          "Tý"
+        ],
+        "palaceBranchIds": [
+          1
+        ]
+      },
+      "polarity": "FAVOURABLE",
+      "valence": "FAVOURABLE",
+      "passageDigest": "8e96299af646837de5334c986ab827c8c40d3ee1cbe3720e0b5158aa801bf0e0",
+      "definitionDigestV1": "590606862784939e1766d93a0fbe899d4345646b6a3aa122a442efbb2beb8a34",
+      "comparativeWitnesses": [
+        "COMP-T1-MINH-CHAU-XUAT-HAI"
+      ],
+      "editorialVersion": "p3-w1-dinggui-04-nguyet-sinh-thuong-hai-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-D2/1#D2-DIGEST",
+          "MDC-D2/1#D2-STRUCT",
+          "MDC-D2/1#D2-UNIT"
+        ],
+        "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo mục Định Quý Cục trong Tử Vi Đẩu Số Toàn Thư, khi Thái Âm tọa thủ cung Điền Trạch tại cung Tý thì thành cách Nguyệt Sinh Thương Hải và được xếp vào nhóm quý cách trong hệ thống phân cục của sách này."
+        ],
+        "conditionVi": "Cách này áp dụng theo Tử Vi Đẩu Số Toàn Thư khi cung Điền Trạch an tại cung Tý và có Thái Âm tọa thủ. Trên lá số, Thái Âm ở cung Tý luôn đồng cung với Thiên Đồng theo cấu trúc an sao tự nhiên.",
+        "exclusionVi": "Đoạn nguồn mục Định Quý Cục không ghi điều kiện phá cách riêng hay ngoại lệ miễn trừ; các trạng thái phá cách, biến cách hoặc cứu giải hiện chưa được xác định từ đoạn nguồn này.",
+        "cautionVi": "Đây là lời phân loại cách cục quý theo mục Định Quý Cục của Tử Vi Đẩu Số Toàn Thư, không phải lời dự báo chắc chắn về điền sản, tài lộc hay địa vị của một cá nhân cụ thể.",
+        "detailVi": "Nguyên văn mục Định Quý Cục ghi ngắn gọn rằng Nguyệt Sinh Thương Hải là Thái Âm đóng ở cung Tý thủ cung Điền Trạch. Cần lưu ý sự khác biệt giữa các hệ sách: trong khi Tử Vi Đẩu Số Toàn Thư gắn cách Nguyệt Sinh Thương Hải vào cung Điền Trạch tại cung Tý, một số sách biên soạn sau này như Tử Vi Đẩu Số Tân Biên lại gắn tên cách này (cùng Minh Châu Xuất Hải) cho cung Mệnh hoặc cung Quan Lộc tại Tý. Diễn giải này giữ nguyên đúng cung Điền Trạch theo bản cổ văn Toàn Thư và nêu rõ khác biệt giữa các truyền bản mà không gộp lẫn.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cung Điền Trạch và đứng độc lập song song với các lời luận đơn tinh của Thái Âm và Thiên Đồng tại cung Điền Trạch khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số hay triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn quyển 2, mục Định Quý Cục, cách Nguyệt Sinh Thương Hải).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "08cfafd52125944fb40ab5d6dc103cc59e0b8f44ead09f9d90e02a9c55e74cfd",
+          "sourceIds": [
+            "W1-DINGJU-C-36"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "5e93e7c7e53c207f90e264b11470111b3a498be81e53d429be10cb939fe9e089",
+          "sourceIds": [
+            "W1-DINGJU-C-36",
+            "W1-EXEC-SPECS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "dab6d41121cad6e32a4108085e3e08db2ca02a4ab8409401604d4fd952bd321d",
+          "sourceIds": [
+            "W1-DINGJU-C-36"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "2596ab7973bf9d68c3df1545abcb96d1d57a647f0ffb03ad0b5bf04d72e2eca7",
+          "sourceIds": [
+            "W1-DINGJU-C-36",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "3fecb1f231fc80a9a8fe6fa9c8628c67933e7e4d8488f05842a822cc19a5dd62",
+          "sourceIds": [
+            "W1-DINGJU-C-36",
+            "EDITORIAL-POLICY",
+            "COMP-T1-MINH-CHAU-XUAT-HAI"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "e9d4a9674de200aece2c7088319fb96610ce776dd87e35c660374913a99776a5",
+          "sourceIds": [
+            "W1-DINGJU-C-36",
+            "D2-CONTRACT",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "f2f56338155d5b5adcb417fa3bfa125beb4c5235786a9511779bedf0f45b29c8",
+          "sourceIds": [
+            "W1-DINGJU-C-36"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "W1-DINGJU-C-36",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

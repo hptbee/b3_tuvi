@@ -5,9 +5,11 @@ import { normalizePublicProvenance } from './publicProvenance.js';
 import { isSafePublicText } from './publicTextGuard.js';
 const fields=['starId','palace','cohostStarIds','polarity','paragraphs','conditionVi','exclusionVi','cautionVi','sourceExplanationVi','relationNoticeVi','attributionVi','sourceDisclosureVi','applicability','provenance'];
 const peerPolicyFields=['precedence','netting','suppression','polarityRead'];
+const lifecycleFields=['thanhCach','phaCach','bienCach','cuuGiai'];
 const exact=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
 const plain=v=>isSafePublicText(v,4000);
 const validPeerPolicy=p=>exact(p,peerPolicyFields)&&p.precedence==='NONE'&&p.netting===false&&p.suppression===false&&p.polarityRead===false;
+const validLifecycle=l=>exact(l,lifecycleFields)&&['SOURCE_BACKED','UNRESOLVED'].includes(l.thanhCach)&&['UNRESOLVED','QUALIFIER_HELD','DISPUTED_HELD'].includes(l.phaCach)&&l.bienCach==='UNRESOLVED'&&['UNRESOLVED','GATED_HELD'].includes(l.cuuGiai);
 const freeze=v=>{if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Object.freeze(v);}return v;};
 function snapshot(input){
  let nodes=0;
@@ -36,7 +38,9 @@ export function normalizeV3PublicInterpretations(payload,selection){
    ||(d.availability==='released')!==Boolean(d.interpretations.length))throw Error();
   const seen=new Set();
   for(const c of d.interpretations){
-   const isFormationPeer=exact(c,[...fields,'formationName','regime','peerPolicy'])&&c.regime==='formation_peer'&&plain(c.formationName)&&validPeerPolicy(c.peerPolicy);
+   const isFormationPeer=(exact(c,[...fields,'formationName','regime','peerPolicy'])
+    ||(exact(c,[...fields,'formationName','regime','peerPolicy','lifecycle'])&&validLifecycle(c.lifecycle)))
+    &&c.regime==='formation_peer'&&plain(c.formationName)&&validPeerPolicy(c.peerPolicy);
    const validKeys=exact(c,fields)||(exact(c,[...fields,'regime'])&&['explicit_rule','derived_rule'].includes(c.regime))||isFormationPeer;
    if(!validKeys||c.starId!==selection.starId||c.palace!==selection.palaceId||c.applicability!=='APPLIES'
     ||!['favourable','unfavourable','mixed','neutral'].includes(c.polarity)||!Array.isArray(c.cohostStarIds)||new Set(c.cohostStarIds).size!==c.cohostStarIds.length

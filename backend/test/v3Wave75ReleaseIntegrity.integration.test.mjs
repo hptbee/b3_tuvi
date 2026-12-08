@@ -20,6 +20,7 @@ import {
     defaultV3Release,
 } from '../src/knowledge/v3Release/v3Runtime.js';
 import {
+    P3_FORMATION_PEER_STARS,
     PRIVATE_PUBLIC_TEXT,
     PUBLIC_MARKUP_CONTROL,
     tokenOf,
@@ -125,6 +126,15 @@ function collectSeedInputs() {
         { day: 15, month: 12, year: 1989, hour: 6, gender: -1 }, // P2:vu_khuc:tat_ach:1 (OD-QBR01A-01)
         { day: 18, month: 3, year: 1961, hour: 18, gender: 1 },  // P2:cu_mon:tu_tuc:2
         { day: 15, month: 9, year: 1962, hour: 18, gender: 1 },  // P3:formation:phiem_thuy_dao_hoa:1 (FD-P3-28 POS-1)
+        { day: 15, month: 3, year: 1970, hour: 2, gender: 1 },   // P3:formation:cu_nhat_dong_cung:1 (FD-V07A POS)
+        { day: 15, month: 1, year: 1970, hour: 0, gender: 1 },   // P3:formation:tham_vu_dong_hanh:1 (FD-V12A POS)
+        { day: 15, month: 9, year: 1976, hour: 6, gender: 1 },   // P3:formation:nhat_le_trung_thien:1 (FD-V55A POS)
+        { day: 15, month: 5, year: 1985, hour: 18, gender: 1 },  // P3:formation:phu_bat_giap_menh:1 (W3-PURE-01 POS)
+        { day: 15, month: 11, year: 1984, hour: 8, gender: 1 },  // P3:formation:xuong_khuc_giap_menh:1 (W3-PURE-02 POS)
+        { day: 15, month: 8, year: 1984, hour: 22, gender: 1 },  // P3:formation:nguyet_sinh_thuong_hai:1 (W3-PURE-03 POS)
+        { day: 15, month: 2, year: 1986, hour: 20, gender: 1 },  // P3:formation:phu_bat_cung_chu:1 (W3-PURE-04 POS)
+        { day: 15, month: 8, year: 1986, hour: 10, gender: 1 },  // P3:formation:vu_khuc_thu_vien:1 (W3-PURE-05 POS)
+        { day: 15, month: 8, year: 1984, hour: 8, gender: 1 },   // P3:formation:nhat_nguyet_chieu_bich:1 (W3-PURE-07 POS)
         { day: 1, month: 2, year: 1960, hour: 8, gender: 1 },    // P2:tu_vi:quan_loc:1 (Phase B3 r2 positive_dan)
         { day: 28, month: 12, year: 1978, hour: 16, gender: -1 }, // M3:menh:that_sat:19
         // Positive ENGINE_CAST witnesses for Phase B1 explicit MDC-CT13/1 Major-168 units:
@@ -311,25 +321,32 @@ test('createV3Interpreter.warm() is idempotent, lazy-free, and fails closed once
     }
 });
 
-test('full 270/270 released V3 units serve on real ENGINE_CAST charts (267 served + 3 contract-held not_evaluable; 0/11 WITHHELD served)', () => {
+test('full 1184/1184 released V3 units serve on real ENGINE_CAST charts (1177 served + 7 contract-held/superseded; 0/11 WITHHELD served)', () => {
     assert.equal(defaultV3Release.warm(), true);
     assert.equal(defaultV3Release.warm(), true);
-    assert.equal(defaultV3Release.releasedCount(), 1175);
-    assert.equal(releasedCandidates.length, 1175);
-    assert.equal(withheldCandidates.length, 10);
+    assert.equal(defaultV3Release.releasedCount(), 1184);
+    assert.equal(releasedCandidates.length, 1184);
+    assert.equal(withheldCandidates.length, 11);
 
     const withheldUnitIds = new Set(withheldCandidates.map((c) => unitIdOf(c.candidateId)));
     const expectedHeldSet = new Set(EXPECTED_HELD_UNITS);
     const unverifiedByCell = new Map();
     const selectionByCell = new Map();
+    const unitToCellKey = new Map();
     for (const c of releasedCandidates) {
         const unitId = unitIdOf(c.candidateId);
-        const cellKey = `${c.publicContent.starId}|${c.publicContent.palace}`;
+        const peerStars = P3_FORMATION_PEER_STARS[unitId] ?? null;
+        const cellKey = peerStars ? `${unitId}|${c.publicContent.palace}` : `${c.publicContent.starId}|${c.publicContent.palace}`;
         if (!unverifiedByCell.has(cellKey)) {
             unverifiedByCell.set(cellKey, new Set());
-            selectionByCell.set(cellKey, { starId: c.publicContent.starId, palaceId: c.publicContent.palace });
+            selectionByCell.set(cellKey, {
+                starId: c.publicContent.starId,
+                palaceId: c.publicContent.palace,
+                peerStars,
+            });
         }
         unverifiedByCell.get(cellKey).add(unitId);
+        unitToCellKey.set(unitId, cellKey);
     }
 
     const servedUnits = new Set();
@@ -351,15 +368,22 @@ test('full 270/270 released V3 units serve on real ENGINE_CAST charts (267 serve
         if (!chart?.ok) continue;
         for (const [cellKey, pending] of unverifiedByCell) {
             if (!hasPendingActionable(pending)) continue;
-            const sel = selectionByCell.get(cellKey);
-            const palace = chart.palaces.find((p) => p.functionId === sel.palaceId);
-            if (!palace?.stars.some((s) => s.starId === sel.starId)) continue;
+            const entry = selectionByCell.get(cellKey);
+            const palace = chart.palaces.find((p) => p.functionId === entry.palaceId);
+            if (!palace) continue;
+            const starId = entry.peerStars
+                ? entry.peerStars.find((sid) => palace.stars.some((s) => s.starId === sid))
+                : (palace.stars.some((s) => s.starId === entry.starId) ? entry.starId : null);
+            if (!starId) continue;
+            const sel = { starId, palaceId: entry.palaceId };
 
             const trace = defaultV3Release.interpretIdentified(input, sel);
             for (const row of trace.served) {
                 assert.equal(withheldUnitIds.has(row.unitId), false, `WITHHELD unit ${row.unitId} must never be served`);
                 servedUnits.add(row.unitId);
                 pending.delete(row.unitId);
+                const ownerCell = unitToCellKey.get(row.unitId);
+                if (ownerCell) unverifiedByCell.get(ownerCell)?.delete(row.unitId);
             }
             if (trace.served.length > 0) {
                 assert.equal(trace.response.availability, 'released');
@@ -380,7 +404,7 @@ test('full 270/270 released V3 units serve on real ENGINE_CAST charts (267 serve
         .map((c) => unitIdOf(c.candidateId))
         .filter((id) => !servedUnits.has(id))
         .sort();
-    assert.equal(servedUnits.size, 1168, `expected 1168 served units; missing ${remainingOutsideHeld().join(', ')}`);
+    assert.equal(servedUnits.size, 1177, `expected 1177 served units; missing ${remainingOutsideHeld().join(', ')}`);
     assert.deepEqual(unservedReleased, [...EXPECTED_HELD_UNITS]);
 
     // Verify both remaining released units honestly evaluate to not_evaluable on positive host charts

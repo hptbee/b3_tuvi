@@ -185,7 +185,9 @@ export function createV3Interpreter(records,options={}){
     if(released.servedUnder){
      if(isFormationRecord(released)){
       if(servedUnderDecision(actual,unitId,released.servedUnder,capability)&&validFormationAttachment(actual,selection.palaceId)){
-       items.push({...released.publicContent,starId:selection.starId,applicability:'APPLIES',provenance:released.provenance,regime:'formation_peer',peerPolicy:{precedence:'NONE',netting:false,suppression:false,polarityRead:false}});
+       const peerCohosts=[...new Set([released.publicContent.starId,...(released.publicContent.cohostStarIds||[])])].filter(s=>s&&s!==selection.starId);
+       const lifecycle=actual.formationAttachment?.lifecycle;
+       items.push({...released.publicContent,starId:selection.starId,cohostStarIds:peerCohosts,applicability:'APPLIES',provenance:released.provenance,regime:'formation_peer',peerPolicy:{precedence:'NONE',netting:false,suppression:false,polarityRead:false},...(lifecycle?{lifecycle}:{})});
        trace?.served.push(identityOf(released,unitId));
       }else if(!(actual&&actual.unitId===unitId&&Array.isArray(actual.conventions)&&!actual.conventions.length&&['DOES_NOT_APPLY','EXCLUDED'].includes(actual.result))){undetermined=true;trace?.undetermined.push(identityOf(released,unitId));}
       continue;

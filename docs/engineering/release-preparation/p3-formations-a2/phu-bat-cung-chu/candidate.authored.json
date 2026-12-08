@@ -1,0 +1,206 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "p3-a2-phu-bat-cung-chu",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Phase A2 formation release-preparation package for W3-PURE-04-DINGGUI-05 (Phụ Bật Củng Chủ, candidate RF-P1-W1-dinggui-05). WITHHELD and INERT until an independent registered AI editorial review approves the exact contentDigest.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti1",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "W3-PURE-04-DINGGUI-05",
+    "formationId": "dinggui-05",
+    "formationName": "Phụ Bật Củng Chủ",
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1.js",
+    "definitionDigestV1": "9df65f8d78a6d8ad8865b7962b3e34a96e92820cddc8b4a9fd1e25c2a29233d8",
+    "tier": "TIER_2_W1"
+  },
+  "sources": [
+    {
+      "id": "W1-DINGJU-C-37",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "startLine": 37,
+      "endLine": 37,
+      "sha256": "d2f827104a46afebf13cd3f60e63185e99a1d075ca252d62764d68de317ab5bc",
+      "fullFileSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "4 輔弼拱主〔紫微守命二星來拱是也夾之亦然〕君臣慶會〔紫微左右同守命是也更會相武陰妙〕",
+      "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, Định Quý Cục, Phụ Bật Củng Chủ & Quân Thần Khánh Hội)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-GUSUI-G-205-206",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+      "startLine": 205,
+      "endLine": 206,
+      "sha256": "b467860781dda798116677f8f313268d9103969f6233b5e6927280dbf1817af9",
+      "fullFileSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "8 大有奇功紫微天府全依輔弼之功七殺破軍專依羊鈴之\n9 虐諸星吉逢凶也吉諸星凶逢吉也凶輔弼夾帝為上品桃",
+      "role": "companion W1 span (Tử Vi Đẩu Số Toàn Thư, Phụ Bật Giáp Đế vi thượng phẩm)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-EXEC-SPECS",
+      "path": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
+      "sha256": "8ee863f097f83d931604d6c3e902344204f1cf7b0bc0b3e61ea6edd7d0b2c81c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "machine-verified pure-geometry executable formation specs (pureGeometrySpecs7)"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    },
+    {
+      "id": "COMP-T1-QUAN-THAN-KHANH-HOI",
+      "path": "docs/knowledge/passages/quan-than-khanh-hoi/span.txt",
+      "startLine": 1,
+      "endLine": 7,
+      "sha256": "56f853f9f34d622075312af673416400bc7ce8aace930e6f06980ba66c063996",
+      "fullFileSha256": "e720f495a64382b06a62045fb665b2cb0033ecb51adecd99f7ec0d910a157ce6",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "19.2.3. Phụ Bật Củng Chủ\nCung Mệnh hay Quan Lộc có Tử sáng sủa tốt đẹp tọa thủ có Phụ - Bật hợp chiếu.\n19.2.4. Quân Thần Khánh Hội\nCùng như trên, nhưng có thêm đủ bộ Xương, Khúc, Khôi, Việt, Long, Phượng hội hợp.\n19.5. Phụ luận\nPhú cục và Qúy cục trình bày sơ lược ở trên rất cần phải xa lánh Tuần, Triệt, Sát tinh và Bại tinh. Ngoại trừ Qúy cục 19.2.9 - 19.2.16 - 19.2.22 gặp Sát tinh cũng không bị chiết giảm mất sự tốt đẹp. Nếu Sát tinh sáng sủa, dĩ nhiên lại càng thêm rực rỡ.\nPhú cục và Qúy cục rất cần gặp Khoa, Quyền, Lộc hội hợp, như vậy mới được toàn mỹ.",
+      "role": "pre-existing committed comparative witness (Tử Vi Đẩu Số Tân Biên §§19.2.3-19.2.4 & §19.5: Phụ Bật Củng Chủ, Quân Thần Khánh Hội & Phụ luận)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "RF-P1-W1-dinggui-05",
+      "unitId": "P3:formation:phu_bat_cung_chu:1",
+      "definitionId": "W3-PURE-04-DINGGUI-05",
+      "formationId": "dinggui-05",
+      "formationName": "Phụ Bật Củng Chủ",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "tu_vi",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "ta_phu",
+          "huu_bat"
+        ],
+        "cohostMode": "TPTC_OR_FLANK_SPLIT"
+      },
+      "polarity": "FAVOURABLE",
+      "valence": "FAVOURABLE",
+      "passageDigest": "d2f827104a46afebf13cd3f60e63185e99a1d075ca252d62764d68de317ab5bc",
+      "definitionDigestV1": "9df65f8d78a6d8ad8865b7962b3e34a96e92820cddc8b4a9fd1e25c2a29233d8",
+      "comparativeWitnesses": [
+        "COMP-T1-QUAN-THAN-KHANH-HOI"
+      ],
+      "editorialVersion": "p3-w1-dinggui-05-phu-bat-cung-chu-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-D2/1#D2-DIGEST",
+          "MDC-D2/1#D2-STRUCT",
+          "MDC-D2/1#D2-UNIT"
+        ],
+        "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo mục Định Quý Cục trong Tử Vi Đẩu Số Toàn Thư, khi Tử Vi tọa thủ cung Mệnh có hai sao Tả Phù và Hữu Bật cùng củng chiếu hoặc chia nhau giáp cung Mệnh thì thành cách Phụ Bật Củng Chủ, được xếp vào nhóm quý cách; một đoạn phú khác trong cùng bộ sách cũng khen thế Phụ Bật giáp đế tinh là thượng phẩm và nhấn mạnh Tử Vi đắc lực nhờ công trợ giúp của Tả Phù, Hữu Bật."
+        ],
+        "conditionVi": "Cách này áp dụng khi Tử Vi tọa thủ tại cung Mệnh và cả hai sao Tả Phù, Hữu Bật đều nằm trong tam phương tứ chính của cung Mệnh hoặc chia nhau đóng ở hai cung liền kề giáp cung Mệnh. Cần lưu ý rằng khi Tả Phù và Hữu Bật cùng đồng cung ngay trong cung Mệnh với Tử Vi, cùng dòng cổ văn gọi riêng là cách Quân Thần Khánh Hội; phạm vi kiểm tra tam phương tứ chính hiện nay cũng ghi nhận cả trường hợp đồng cung đó nên người đọc cần phân biệt rõ sắc thái tên gọi này.",
+        "exclusionVi": "Các đoạn nguồn trích dẫn trong Tử Vi Đẩu Số Toàn Thư không ghi điều kiện phá cách riêng hay ngoại lệ miễn trừ; các trạng thái phá cách, biến cách hoặc cứu giải hiện chưa được xác định.",
+        "cautionVi": "Đây là lời cổ thư mô tả quý cách theo truyền thống Tử Vi Đẩu Số Toàn Thư, không phải lời khẳng định hay dự báo chắc chắn về địa vị, sự nghiệp hay số phận của một cá nhân cụ thể.",
+        "detailVi": "Nguyên văn mục Định Quý Cục ghi liền hai cách cạnh nhau: Phụ Bật Củng Chủ là Tử Vi thủ Mệnh có hai sao Tả Phù, Hữu Bật đến củng chiếu hoặc giáp cung, còn Quân Thần Khánh Hội là Tử Vi cùng Tả Phù, Hữu Bật đồng thủ tại Mệnh (gặp thêm Thiên Tướng, Vũ Khúc, Thái Âm càng hay). Cần lưu ý khác biệt giữa các truyền bản: trong Tử Vi Đẩu Số Tân Biên, chính cách Phụ Bật Củng Chủ cũng được định nghĩa khác khi xét cung Mệnh hoặc cung Quan Lộc có Tử Vi sáng sủa tốt đẹp tọa thủ và Tả Phù, Hữu Bật hợp chiếu (thêm cung Quan Lộc và điều kiện độ sáng của Tử Vi, không nêu thế giáp cung, kèm phụ luận chung về việc tránh Tuần, Triệt, sát tinh, bại tinh và chuộng Khoa, Quyền, Lộc hội hợp); còn mục Quân Thần Khánh Hội nối tiếp ngay sau đó dựa trên cấu trúc này cùng Xương, Khúc, Khôi, Việt, Long, Phượng hội hợp chứ không quy định đồng thủ tại Mệnh như bản cổ văn Toàn Thư. Diễn giải này giữ nguyên phạm vi của Tử Vi Đẩu Số Toàn Thư và nêu rõ khác biệt giữa các sách mà không gộp lẫn.",
+        "relationNoticeVi": "Lời luận cách cục này đứng độc lập bên cạnh các lời luận đơn tinh của Tử Vi, Tả Phù và Hữu Bật tại cung Mệnh khi có diễn giải đã phát hành; hệ thống hiển thị song song theo đúng nguồn, không cộng trừ điểm số và không triệt tiêu tính chất cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn quyển 2, mục Định Quý Cục và quyển 1, Thái Vi Phú).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "b99945172e1aa8a8f62747f7b6afe24e9e6f500cff7fbfac4a9c144b96046643",
+          "sourceIds": [
+            "W1-DINGJU-C-37",
+            "W1-GUSUI-G-205-206"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "39ebeeef1e874b80e5cb509a8a6f5fde490c6e074fbe110969be7c7a1768ca60",
+          "sourceIds": [
+            "W1-DINGJU-C-37",
+            "W1-EXEC-SPECS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "67584757fc149f4cdd419cd8b4e1ce048a0191df4195ec0ba2d784feca12388b",
+          "sourceIds": [
+            "W1-DINGJU-C-37",
+            "W1-GUSUI-G-205-206"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "5ef3a733df5e900c4132db604bd4f3dbf98cea8e8f92e9c024c9cd3e594a20eb",
+          "sourceIds": [
+            "W1-DINGJU-C-37",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "13bb19a232c8fd80707269fbeaaad538f3d1a497a64d351772086c9651dffb0c",
+          "sourceIds": [
+            "W1-DINGJU-C-37",
+            "W1-GUSUI-G-205-206",
+            "EDITORIAL-POLICY",
+            "COMP-T1-QUAN-THAN-KHANH-HOI"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "1f045cc5060e900fdd359830b82eded4fbbf1650bb6ac9a61237536427871aba",
+          "sourceIds": [
+            "W1-DINGJU-C-37",
+            "D2-CONTRACT",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "0580263e69667e92e8eba40a6d51cd1dda10cfdf1edd889c2cce095625cb0ead",
+          "sourceIds": [
+            "W1-DINGJU-C-37",
+            "W1-GUSUI-G-205-206"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "W1-DINGJU-C-37",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

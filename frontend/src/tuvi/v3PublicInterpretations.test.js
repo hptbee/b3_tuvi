@@ -14,13 +14,13 @@ it('rejects incomplete conditions/cautions, private fields, malformed states/ide
  for(const attack of attacks){const d=payload();attack(d);expect(normalizeV3PublicInterpretations(d,selection)).toEqual({status:'invalid_response'});}
  const privateTexts=["backend/src/private.js", "scripts/release/private.json", "frontend/src/private.js", "src/private.json", ".b3/review.json", "../private/review.json", "/workspace/review.json", "/etc/private.json", "/private", "C:\\private\\review.json", "C:/private/review.json", "\\\\server\\private\\review.json", "\\private\\review.json", "file:///workspace/review.json", "P3-I-011", "LuậnP3-I-011", "P3-F-PRIVATE", "P5-C-HOUR-PARITY", "P5-G-PRIVATE", "P1:private", "P7:private", "REL-R-03", "CSI-v1-private", "v3u-private"];
  privateTexts.push('P2M3:pha_quan:menh:04a','p2m3:pha_quan:menh:04a','LuậnP2M3:pha_quan:menh:04a','M3:menh:thien_dong:02','m3:menh:thien_dong:02','LuậnM3:menh:thien_dong:02');
- privateTexts.push('CSI-D-056','CSI-v','CSI-v1-','CSI-D-','P2S:foo:bar:1','CLM-01','DE-P2-01','B3-ADJ-v1-016','MDC-SUPCTX/1','MDC-P2SETS/1#P2-JI','MDC-D3/1#L-10','MDC-P2SETS/1.2','CLM-01.2','ai-reviews');
+ privateTexts.push('CSI-D-056','CSI-v','CSI-v1-','CSI-D-','P2S:foo:bar:1','CLM-01','DE-P2-01','B3-ADJ-v1-016','MDC-SUPCTX/1','MDC-P2SETS/1#P2-JI','MDC-D3/1#L-10','MDC-P2SETS/1.2','CLM-01.2','ai-reviews','FD-V07A','W3-PURE-01-PATTERNS-19','RF-P1-01');
  const publicTextFields=['paragraphs','conditionVi','exclusionVi','cautionVi','sourceExplanationVi','relationNoticeVi','attributionVi','sourceDisclosureVi'];
  for(const privateText of privateTexts)for(const field of publicTextFields){
   const d=payload(),text=`Tham khảo ${privateText} trong hồ sơ.`;d.interpretations[0][field]=field==='paragraphs'?[text]:text;
   expect(normalizeV3PublicInterpretations(d,selection),`${field}: ${privateText}`).toEqual({status:'invalid_response'});
  }
- for(const bareToken of ['CSI-D-056','CSI-v','CSI-v1-','CSI-D-','P2S:foo:bar:1','CLM-01','CLM-01.2','DE-P2-01','B3-ADJ-v1-016','MDC-SUPCTX/1','MDC-P2SETS/1#P2-JI','MDC-D3/1#L-10','MDC-P2SETS/1.2','ai-reviews'])for(const field of publicTextFields){
+ for(const bareToken of ['CSI-D-056','CSI-v','CSI-v1-','CSI-D-','P2S:foo:bar:1','CLM-01','CLM-01.2','DE-P2-01','B3-ADJ-v1-016','MDC-SUPCTX/1','MDC-P2SETS/1#P2-JI','MDC-D3/1#L-10','MDC-P2SETS/1.2','ai-reviews','FD-V07A','W3-PURE-','RF-P1-'])for(const field of publicTextFields){
   const d=payload();d.interpretations[0][field]=field==='paragraphs'?[bareToken]:bareToken;
   expect(normalizeV3PublicInterpretations(d,selection),`bare ${field}: ${bareToken}`).toEqual({status:'invalid_response'});
  }
@@ -72,6 +72,42 @@ it('accepts optional typed regime (explicit_rule or derived_rule) and rejects in
   const bad=payload('released',[{...item(),regime:badRegime}]);
   expect(normalizeV3PublicInterpretations(bad,selection)).toEqual({status:'invalid_response'});
  }
+});
+it('accepts formation_peer with valid peerPolicy and optional valid lifecycle, rejecting invalid lifecycle enums or extra keys',()=>{
+ const peerPolicy={precedence:'NONE',netting:false,suppression:false,polarityRead:false};
+ const baseFormation={...item(),formationName:'Cự Nhật Đồng Cung',regime:'formation_peer',peerPolicy};
+ const withoutLifecycle=normalizeV3PublicInterpretations(payload('released',[baseFormation]),selection);
+ expect(withoutLifecycle.status).toBe('available');
+ expect(withoutLifecycle.interpretations[0].regime).toBe('formation_peer');
+ expect(withoutLifecycle.interpretations[0].formationName).toBe('Cự Nhật Đồng Cung');
+ expect(Object.isFrozen(withoutLifecycle.interpretations[0].peerPolicy)).toBe(true);
+ const validLifecycles=[
+  {thanhCach:'SOURCE_BACKED',phaCach:'UNRESOLVED',bienCach:'UNRESOLVED',cuuGiai:'UNRESOLVED'},
+  {thanhCach:'UNRESOLVED',phaCach:'QUALIFIER_HELD',bienCach:'UNRESOLVED',cuuGiai:'UNRESOLVED'},
+  {thanhCach:'SOURCE_BACKED',phaCach:'DISPUTED_HELD',bienCach:'UNRESOLVED',cuuGiai:'GATED_HELD'},
+ ];
+ for(const lifecycle of validLifecycles){
+  const res=normalizeV3PublicInterpretations(payload('released',[{...baseFormation,lifecycle}]),selection);
+  expect(res.status).toBe('available');
+  expect({...res.interpretations[0].lifecycle}).toEqual(lifecycle);
+  expect(Object.isFrozen(res.interpretations[0].lifecycle)).toBe(true);
+ }
+ const badLifecycles=[
+  null,
+  {},
+  {thanhCach:'SOURCE_BACKED',phaCach:'UNRESOLVED',bienCach:'UNRESOLVED'},
+  {thanhCach:'SOURCE_BACKED',phaCach:'UNRESOLVED',bienCach:'UNRESOLVED',cuuGiai:'UNRESOLVED',extra:'leak'},
+  {thanhCach:'FABRICATED',phaCach:'UNRESOLVED',bienCach:'UNRESOLVED',cuuGiai:'UNRESOLVED'},
+  {thanhCach:'SOURCE_BACKED',phaCach:'BROKEN',bienCach:'UNRESOLVED',cuuGiai:'UNRESOLVED'},
+  {thanhCach:'SOURCE_BACKED',phaCach:'UNRESOLVED',bienCach:'SOURCE_BACKED',cuuGiai:'UNRESOLVED'},
+  {thanhCach:'SOURCE_BACKED',phaCach:'UNRESOLVED',bienCach:'UNRESOLVED',cuuGiai:'RECOVERED'},
+ ];
+ for(const lifecycle of badLifecycles){
+  expect(normalizeV3PublicInterpretations(payload('released',[{...baseFormation,lifecycle}]),selection)).toEqual({status:'invalid_response'});
+ }
+ expect(normalizeV3PublicInterpretations(payload('released',[{...item(),lifecycle:validLifecycles[0]}]),selection)).toEqual({status:'invalid_response'});
+ expect(normalizeV3PublicInterpretations(payload('released',[{...baseFormation,peerPolicy:{...peerPolicy,netting:true}}]),selection)).toEqual({status:'invalid_response'});
+ expect(normalizeV3PublicInterpretations(payload('released',[{...baseFormation,formationName:'FD-V07A'}]),selection)).toEqual({status:'invalid_response'});
 });
 it('abort and fifteen-second deadline terminate public reads, with no raw response fallback',async()=>{
  const controller=new AbortController(),fetcher=vi.fn(()=>new Promise(()=>{}));const request=loadV3PublicInterpretations(birth,selection,{fetcher,signal:controller.signal});controller.abort();expect((await request).status).toBe('unavailable');

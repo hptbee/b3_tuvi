@@ -2349,8 +2349,18 @@ export function derivePreparedPalaceCohort(readRaw,cohort){
 }
 
 
-// Registered P3 formation interpretation units (governed under adopted MDC-D2/1 S1-S3 + MDC-D8A/1#D8A-SOLO and release policy V2).
+// Registered P3 formation interpretation units (governed under adopted MDC-D2/1 S1-S3 [+ MDC-D2P3/1#D2P-3 / MDC-D8A/1#D8A-SOLO] and release policy V2).
 // Registration grants zero automatic publication; each digest stays WITHHELD until an independent default-tier review approves it.
+const D2_ADOPTION_V2_PIN=Object.freeze({
+ d2AdoptionRecordPath:'docs/planning/adoption/v2/D2.ai-delegated.v2.json',
+ d2AdoptionRecordSha256:'4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c'
+});
+const D2P3_ADOPTION_V2_PIN=Object.freeze({
+ d2p3AdoptionRecordPath:'docs/planning/adoption/v2/D2P3.ai-delegated.v2.json',
+ d2p3AdoptionRecordSha256:'3f9a2ea21be496e0725c381168471a2a87304188d89f9dbcf805b55302a50bb2'
+});
+const D2_BASE_DECISIONS=Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT']);
+const D2P3_REQUIRED_DECISIONS=Object.freeze([...D2_BASE_DECISIONS,'MDC-D2P3/1#D2P-3']);
 export const V3_P3_FORMATION_REGISTRATIONS=Object.freeze([
  Object.freeze({
   cohortId:'p3-pilot-fd-p3-28',
@@ -2366,17 +2376,189 @@ export const V3_P3_FORMATION_REGISTRATIONS=Object.freeze([
   primarySourceId:'T1-PHU-GIAI-84',
   comparativeWitnessIds:Object.freeze([]),
   forbiddenSourceIds:Object.freeze(['J1:145','J2:278']),
-  d2AdoptionRecordPath:'docs/planning/adoption/v2/D2.ai-delegated.v2.json',
-  d2AdoptionRecordSha256:'4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c',
+  ...D2_ADOPTION_V2_PIN,
   d8aAdoptionRecordPath:'docs/planning/adoption/M3-D8A.adoption.json',
   d8aAdoptionRecordSha256:'b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21',
-  requiredDecisions:Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-D8A/1#D8A-SOLO'])
+  requiredDecisions:Object.freeze([...D2_BASE_DECISIONS,'MDC-D8A/1#D8A-SOLO'])
+ }),
+ Object.freeze({
+  cohortId:'p3-a2-cu-nhat-dong-cung',
+  cohort:'docs/engineering/release-preparation/p3-formations-a2/cu-nhat-dong-cung/candidate.authored.json',
+  cohortSha256:'a67b106bd5ec2bb2fa683eb05ac996408fce4375d0c5159eb2c7496021be0cbe',
+  unitId:'P3:formation:cu_nhat_dong_cung:1',
+  candidateId:'P3C-07-01',
+  definitionId:'FD-V07A',
+  formationId:'combo_07',
+  formationName:'Cự Nhật Đồng Cung',
+  definitionDigestV1:'8efc1e4d77394a4b83a29221a76565129db1a43a11737274cb1cf4041cbf967f',
+  passageDigest:'92f5e2400be292d5b760020719797ed802624e53327982e3f30d3d284958b550',
+  primarySourceId:'T1-PHU-GIAI-88',
+  comparativeWitnessIds:Object.freeze(['COMP-D2-MEMO-48','COMP-SCOPE005-ADV-69','COMP-DELTA-C07','COMP-W1-GUSUI-F-106-108','COMP-DELTA-C07-W1']),
+  forbiddenSourceIds:Object.freeze([]),
+  ...D2_ADOPTION_V2_PIN,
+  ...D2P3_ADOPTION_V2_PIN,
+  requiredDecisions:D2P3_REQUIRED_DECISIONS
+ }),
+ Object.freeze({
+  cohortId:'p3-a2-tham-vu-dong-hanh',
+  cohort:'docs/engineering/release-preparation/p3-formations-a2/tham-vu-dong-hanh/candidate.authored.json',
+  cohortSha256:'ae74ad1902cbafc75191c969a58fed6e4f562d40663344a08d33cf2e406b193a',
+  unitId:'P3:formation:tham_vu_dong_hanh:1',
+  candidateId:'P3C-12-01',
+  definitionId:'FD-V12A',
+  formationId:'combo_12',
+  formationName:'Tham Vũ Đồng Hành',
+  definitionDigestV1:'3f8bc2004c2dbfc3e42a16afdb3bbd9072e5c7c6269e8cfc54f717732b4c3f8d',
+  passageDigest:'d984566cbce8d7ed26acc141c078fc30557f1dc54b0aaa6ccd938fe1e1192786',
+  primarySourceId:'T1-PHU-GIAI-83',
+  comparativeWitnessIds:Object.freeze([]),
+  forbiddenSourceIds:Object.freeze([]),
+  ...D2_ADOPTION_V2_PIN,
+  ...D2P3_ADOPTION_V2_PIN,
+  requiredDecisions:D2P3_REQUIRED_DECISIONS
+ }),
+ Object.freeze({
+  cohortId:'p3-a2-nhat-le-trung-thien',
+  cohort:'docs/engineering/release-preparation/p3-formations-a2/nhat-le-trung-thien/candidate.authored.json',
+  cohortSha256:'2fc6f74d47d731a9fc76d406fde6e7cbca2f6f67e100c4f8f75dcb8c4514e4c2',
+  unitId:'P3:formation:nhat_le_trung_thien:1',
+  candidateId:'P3C-55-01',
+  definitionId:'FD-V55A',
+  formationId:'combo_55',
+  formationName:'Nhật Lệ Trung Thiên',
+  definitionDigestV1:'3d6aa31077f2a0d57d98af6b4bf862d84609b1511d8b115840f54df2bdeef9f5',
+  passageDigest:'54375e708b99f295a6700aca5548bff97fe8a558e4a0a04626353761e36cc265',
+  primarySourceId:'T1-PHU-GIAI-70',
+  comparativeWitnessIds:Object.freeze(['COMP-W1-DINGJU-C-31','COMP-W1-GUSUI-G-212-213','COMP-D2-MEMO-46','COMP-SCOPE005-ADV-68-76']),
+  forbiddenSourceIds:Object.freeze([]),
+  ...D2_ADOPTION_V2_PIN,
+  ...D2P3_ADOPTION_V2_PIN,
+  requiredDecisions:D2P3_REQUIRED_DECISIONS
+ }),
+ Object.freeze({
+  cohortId:'p3-a2-phu-bat-giap-menh',
+  cohort:'docs/engineering/release-preparation/p3-formations-a2/phu-bat-giap-menh/candidate.authored.json',
+  cohortSha256:'54b93c32c715605d172b838595871d1f686571bad0ffe00f8051e3d8042c4c7e',
+  unitId:'P3:formation:phu_bat_giap_menh:1',
+  candidateId:'RF-P1-W1-patterns-19',
+  definitionId:'W3-PURE-01-PATTERNS-19',
+  formationId:'patterns-19',
+  formationName:'Phụ Bật Giáp Mệnh',
+  definitionDigestV1:'5a88aaae8fe593f6239f137f1ae9ea26de61240287b3652a0b352229d2a3999a',
+  passageDigest:'9a07a9dc2b6364f0571672146f5a1aa8bc546c04ece251502867cd278c820f3e',
+  primarySourceId:'W1-TONGYUAN-E-168',
+  comparativeWitnessIds:Object.freeze([]),
+  forbiddenSourceIds:Object.freeze([]),
+  ...D2_ADOPTION_V2_PIN,
+  requiredDecisions:D2_BASE_DECISIONS
+ }),
+ Object.freeze({
+  cohortId:'p3-a2-xuong-khuc-giap-menh',
+  cohort:'docs/engineering/release-preparation/p3-formations-a2/xuong-khuc-giap-menh/candidate.authored.json',
+  cohortSha256:'2f1327768c673c6bc7c7711ea9d8f0cb3c88d17cdd929ef14b28c24779b124d8',
+  unitId:'P3:formation:xuong_khuc_giap_menh:1',
+  candidateId:'RF-P1-W1-patterns-20',
+  definitionId:'W3-PURE-02-PATTERNS-20',
+  formationId:'patterns-20',
+  formationName:'Xương Khúc Giáp Mệnh',
+  definitionDigestV1:'07fba04cf7bc6c5c5df13ecad2766265462d458c7f4467a9649c5bc9ae0adad5',
+  passageDigest:'1c6b127083dab4a43ce6869a149dad5275be5711fb4edba13b11713618ca41b7',
+  primarySourceId:'W1-SHISI-A-21-25',
+  comparativeWitnessIds:Object.freeze([]),
+  forbiddenSourceIds:Object.freeze([]),
+  ...D2_ADOPTION_V2_PIN,
+  requiredDecisions:D2_BASE_DECISIONS
+ }),
+ Object.freeze({
+  cohortId:'p3-a2-nguyet-sinh-thuong-hai',
+  cohort:'docs/engineering/release-preparation/p3-formations-a2/nguyet-sinh-thuong-hai/candidate.authored.json',
+  cohortSha256:'6ef11cec3df685912e819e2913fa4efb780da770bb33af89e397ab80efbe2f1f',
+  unitId:'P3:formation:nguyet_sinh_thuong_hai:1',
+  candidateId:'RF-P1-W1-dinggui-04',
+  definitionId:'W3-PURE-03-DINGGUI-04',
+  formationId:'dinggui-04',
+  formationName:'Nguyệt Sinh Thương Hải',
+  definitionDigestV1:'590606862784939e1766d93a0fbe899d4345646b6a3aa122a442efbb2beb8a34',
+  passageDigest:'8e96299af646837de5334c986ab827c8c40d3ee1cbe3720e0b5158aa801bf0e0',
+  primarySourceId:'W1-DINGJU-C-36',
+  comparativeWitnessIds:Object.freeze(['COMP-T1-MINH-CHAU-XUAT-HAI']),
+  forbiddenSourceIds:Object.freeze([]),
+  ...D2_ADOPTION_V2_PIN,
+  requiredDecisions:D2_BASE_DECISIONS
+ }),
+ Object.freeze({
+  cohortId:'p3-a2-phu-bat-cung-chu',
+  cohort:'docs/engineering/release-preparation/p3-formations-a2/phu-bat-cung-chu/candidate.authored.json',
+  cohortSha256:'a555eee26f510e474fe0cbee7cb23d91133da6ef45a78b22e9c3aa2cdd047d3e',
+  unitId:'P3:formation:phu_bat_cung_chu:1',
+  candidateId:'RF-P1-W1-dinggui-05',
+  definitionId:'W3-PURE-04-DINGGUI-05',
+  formationId:'dinggui-05',
+  formationName:'Phụ Bật Củng Chủ',
+  definitionDigestV1:'9df65f8d78a6d8ad8865b7962b3e34a96e92820cddc8b4a9fd1e25c2a29233d8',
+  passageDigest:'d2f827104a46afebf13cd3f60e63185e99a1d075ca252d62764d68de317ab5bc',
+  primarySourceId:'W1-DINGJU-C-37',
+  comparativeWitnessIds:Object.freeze(['COMP-T1-QUAN-THAN-KHANH-HOI']),
+  forbiddenSourceIds:Object.freeze([]),
+  ...D2_ADOPTION_V2_PIN,
+  requiredDecisions:D2_BASE_DECISIONS
+ }),
+ Object.freeze({
+  cohortId:'p3-a2-vu-khuc-thu-vien',
+  cohort:'docs/engineering/release-preparation/p3-formations-a2/vu-khuc-thu-vien/candidate.authored.json',
+  cohortSha256:'410fc664923d2d4edc6de767c3b03e53d09b266e17ed97275c966900a54359cb',
+  unitId:'P3:formation:vu_khuc_thu_vien:1',
+  candidateId:'RF-P1-W1-dinggui-18',
+  definitionId:'W3-PURE-05-DINGGUI-18',
+  formationId:'dinggui-18',
+  formationName:'Vũ Khúc Thủ Viên',
+  definitionDigestV1:'361545b24bd45b4c44449da776d1a1663d89fcb1fdb02b1c44c72b48196b1352',
+  passageDigest:'d78f4c8c9b5f3b5c03d6c16b0649c4928f8615ff0917b1203060025d4f41ae0c',
+  primarySourceId:'W1-DINGJU-C-43',
+  comparativeWitnessIds:Object.freeze([]),
+  forbiddenSourceIds:Object.freeze([]),
+  ...D2_ADOPTION_V2_PIN,
+  requiredDecisions:D2_BASE_DECISIONS
+ }),
+ Object.freeze({
+  cohortId:'p3-a2-tai-loc-giap-ma',
+  cohort:'docs/engineering/release-preparation/p3-formations-a2/tai-loc-giap-ma/candidate.authored.json',
+  cohortSha256:'620868a0ad91a5d07b79a7d5ae8556ac32ad5b0a4d445c41744ad97f17725450',
+  unitId:'P3:formation:tai_loc_giap_ma:1',
+  candidateId:'RF-P1-W1-dingfu-03',
+  definitionId:'W3-PURE-06-DINGFU-03',
+  formationId:'dingfu-03',
+  formationName:'Tài Lộc Giáp Mã',
+  definitionDigestV1:'838244b8092337f42eb37c62aaac8bea5e9112c13ff40155d7f67688a359d3f8',
+  passageDigest:'b6c4080478fe221c08497caa7393e3e2feecc6298d3a0c70ad7aa170380d045c',
+  primarySourceId:'W1-DINGJU-C-30',
+  comparativeWitnessIds:Object.freeze([]),
+  forbiddenSourceIds:Object.freeze([]),
+  ...D2_ADOPTION_V2_PIN,
+  requiredDecisions:D2_BASE_DECISIONS
+ }),
+ Object.freeze({
+  cohortId:'p3-a2-nhat-nguyet-chieu-bich',
+  cohort:'docs/engineering/release-preparation/p3-formations-a2/nhat-nguyet-chieu-bich/candidate.authored.json',
+  cohortSha256:'35f6d06d1dd9ea2fecda03793e9bc24a584bed70d83c9b33eaefa1c1ac7a5aea',
+  unitId:'P3:formation:nhat_nguyet_chieu_bich:1',
+  candidateId:'RF-P1-W1-dingfu-05',
+  definitionId:'W3-PURE-07-DINGFU-05',
+  formationId:'dingfu-05',
+  formationName:'Nhật Nguyệt Chiếu Bích',
+  definitionDigestV1:'26efa3afeb29ed6149edafabd17dda7b37c6ca720e67bedc5a99f88f263a5389',
+  passageDigest:'84c6335fe19185332e5e587997e92a8d6aae7e1d12db6512f65bdcc6a0d0d871',
+  primarySourceId:'W1-DINGJU-C-31',
+  comparativeWitnessIds:Object.freeze(['COMP-SOURCE-FINDINGS-18','COMP-SOURCE-FINDINGS-40','COMP-CROSS-SCHOOL-1391-1394']),
+  forbiddenSourceIds:Object.freeze([]),
+  ...D2_ADOPTION_V2_PIN,
+  requiredDecisions:D2_BASE_DECISIONS
  })
 ]);
 export function deriveP3FormationRecords(read){
  if(!equal(V3_P3_FORMATION_REGISTRATIONS.map(p=>p.unitId),P3_FORMATION_UNIT_IDS))throw Error('V3_P3_FORMATION_SCOPE');
- const d2Contract=CONTRACTS.find(x=>x.id==='MDC-D2/1'),d8aContract=CONTRACTS.find(x=>x.id==='MDC-D8A/1');
- if(!d2Contract||!d8aContract)throw Error('V3_P3_FORMATION_CONTRACT');
+ const d2Contract=CONTRACTS.find(x=>x.id==='MDC-D2/1'),d8aContract=CONTRACTS.find(x=>x.id==='MDC-D8A/1'),d2p3Contract=CONTRACTS.find(x=>x.id==='MDC-D2P3/1');
+ if(!d2Contract||!d8aContract||!d2p3Contract)throw Error('V3_P3_FORMATION_CONTRACT');
  return V3_P3_FORMATION_REGISTRATIONS.map(pin=>{
   const text=lfRead(read,pin.cohort);
   if(text===null||sha256Hex(text)!==pin.cohortSha256)throw Error('V3_P3_FORMATION_COHORT_PIN');
@@ -2392,16 +2574,24 @@ export function deriveP3FormationRecords(read){
   for(const m of c.sentenceMap){
    if(!exact(m,['field','sha256','sourceIds'])||!EDITORIAL_FIELDS.includes(m.field)||m.sha256!==digestOf(c.editorial[m.field])
     ||!Array.isArray(m.sourceIds)||!m.sourceIds.length||m.sourceIds.some(id=>!sources.has(id))
-    ||!m.sourceIds.includes(pin.primarySourceId)||m.sourceIds.some(id=>pin.comparativeWitnessIds.includes(id)||pin.forbiddenSourceIds.includes(id)))throw Error('V3_P3_FORMATION_CITATION_SCOPE');
+    ||!m.sourceIds.includes(pin.primarySourceId)||m.sourceIds.some(id=>pin.forbiddenSourceIds.includes(id)||(!['detailVi','relationNoticeVi'].includes(m.field)&&pin.comparativeWitnessIds.includes(id))))throw Error('V3_P3_FORMATION_CITATION_SCOPE');
   }
   if(!Array.isArray(c.comparativeWitnesses)||!equal(c.comparativeWitnesses,pin.comparativeWitnessIds)||c.comparativeWitnesses.some(id=>!sources.has(id)))throw Error('V3_P3_FORMATION_COMPARATIVE');
   const primary=sources.get(pin.primarySourceId);
   if(!primary||primary.sha256!==pin.passageDigest)throw Error('V3_P3_FORMATION_PASSAGE_PIN');
-  const d2Ref=sources.get('D2-ADOPTION-V2'),d8aRef=sources.get('D8A-ADOPTION');
+  const d2Ref=sources.get('D2-ADOPTION-V2');
   if(!d2Ref||d2Ref.path!==pin.d2AdoptionRecordPath||d2Ref.sha256!==pin.d2AdoptionRecordSha256
    ||citationLane(read,d2Contract,d2Ref,['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT'])!=='V2')throw Error('V3_P3_FORMATION_D2_AUTHORITY');
-  if(!d8aRef||d8aRef.path!==pin.d8aAdoptionRecordPath||d8aRef.sha256!==pin.d8aAdoptionRecordSha256
-   ||citationLane(read,d8aContract,d8aRef,['MDC-D8A/1#D8A-SOLO'])!=='V1')throw Error('V3_P3_FORMATION_D8A_AUTHORITY');
+  if(pin.d8aAdoptionRecordPath){
+   const d8aRef=sources.get('D8A-ADOPTION');
+   if(!d8aRef||d8aRef.path!==pin.d8aAdoptionRecordPath||d8aRef.sha256!==pin.d8aAdoptionRecordSha256
+    ||citationLane(read,d8aContract,d8aRef,['MDC-D8A/1#D8A-SOLO'])!=='V1')throw Error('V3_P3_FORMATION_D8A_AUTHORITY');
+  }
+  if(pin.d2p3AdoptionRecordPath){
+   const d2p3Ref=sources.get('D2P3-ADOPTION-V2');
+   if(!d2p3Ref||d2p3Ref.path!==pin.d2p3AdoptionRecordPath||d2p3Ref.sha256!==pin.d2p3AdoptionRecordSha256
+    ||citationLane(read,d2p3Contract,d2p3Ref,['MDC-D2P3/1#D2P-3'])!=='V2')throw Error('V3_P3_FORMATION_D2P3_AUTHORITY');
+  }
   const refs=[...new Set(c.sentenceMap.flatMap(m=>m.sourceIds))].sort().map(id=>sources.get(id));
   const comparativeWitnessRefs=pin.comparativeWitnessIds.map(id=>sources.get(id));
   const definition={schema:'b3.v3-publication-definition/1',unitId:c.unitId,scope:'FORMATION',definitionId:c.definitionId,formationId:c.formationId,
@@ -2409,7 +2599,12 @@ export function deriveP3FormationRecords(read){
    peerStarIds:[...(P3_FORMATION_PEER_STARS[c.unitId]??[c.anchors.hostStarId])],
    attributes:{valence:c.valence,polarity:c.polarity},sourceAuthentication:'UNRESOLVED',rights:'UNRESOLVED',
    lineage:{candidateId:c.candidateId,sourceRefs:refs,comparativeWitnessRefs}};
-  const servedUnder=Object.freeze({decisions:Object.freeze([...pin.requiredDecisions]),d2AdoptionRecordSha256:pin.d2AdoptionRecordSha256,d8aAdoptionRecordSha256:pin.d8aAdoptionRecordSha256});
+  const servedUnder=Object.freeze({
+   decisions:Object.freeze([...pin.requiredDecisions]),
+   d2AdoptionRecordSha256:pin.d2AdoptionRecordSha256,
+   ...(pin.d8aAdoptionRecordSha256?{d8aAdoptionRecordSha256:pin.d8aAdoptionRecordSha256}:{}),
+   ...(pin.d2p3AdoptionRecordSha256?{d2p3AdoptionRecordSha256:pin.d2p3AdoptionRecordSha256}:{})
+  });
   return recordOf(definition,{candidateVersion:c.editorialVersion,editorial:c.editorial,sentenceMap:c.sentenceMap,servedUnder});
  });
 }

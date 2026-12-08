@@ -311,8 +311,10 @@ try {
             // registers digest-pinned packets from palace-registry-pins.v1.json with the same cross-wave evaluator.
             "import {loadPublishedP2Palaces} from '../semantics/interpretationV3/p2Palaces.js';",
             "import {loadPublishedP2MajorCompletion} from '../semantics/interpretationV3/p2MajorCompletion.js';",
-            // Reviewed P3 formation evaluation under adopted MDC-D2/1 (D2-STRUCT, D2-DIGEST, D2-UNIT, D2-R6/R7 peer display).
+            // Reviewed P3 formation evaluation under adopted MDC-D2/1 (+ MDC-D2P3/1 Tier-1, W1 pure-geometry Tier-2, Phase E lifecycle metadata, D2-R6/R7 peer display).
             "import {TRUSTED_FORMATION_CONVENTIONS,TRUSTED_FORMATION_DEFINITIONS} from '../semantics/formationsV3/catalogV1.js';",
+            "import {FORMATION_DEFINITIONS_W1_PURE_7,loadW1FormationSources,evaluateW1Formation} from '../semantics/formationsV3/catalogW1.js';",
+            "import {publicFormationLifecycleFor} from '../semantics/formationsV3/formationLifecycleMetadata.js';",
             "import {prepareFormationChart} from '../semantics/formationsV3/chartFacts.js';",
             "import {evaluateFormation} from '../semantics/formationsV3/evaluate.js';",
             "import {loadFormationSources} from '../semantics/formationsV3/sources.js';",

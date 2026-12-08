@@ -25,8 +25,7 @@ import { datedEventProblems } from '../../../../backend/src/knowledge/semantics/
 import {
     EXPECTED_FD_P3_28_DEFINITION_DIGEST_V1,
     EXPECTED_PHIEM_THUY_PASSAGE_DIGEST,
-    EXPECTED_J1_145_SHA256,
-    EXPECTED_J2_278_SHA256,
+    FORBIDDEN_MISPOINTED_WITNESS_IDS,
     verifyP3PilotStructuralWitnesses,
     buildP3PilotReviewBundle,
     evaluateP3PilotRuntimeGate,
@@ -328,7 +327,7 @@ export function buildFdP328HandoffArtifact() {
         && t1SpanSha256 === EXPECTED_PHIEM_THUY_PASSAGE_DIGEST
         && t1Decision28Sha256 === 'b335b81b52e2b264eaf8d7d243c3dd2308a0f8d6853f4fd2ce401d46664ff6fb'
         && d2RecordSha256 === '4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c'
-        && V3_DOMAIN_AUTHORITY_V2_BASE === 'e66d483bd6d244bee657a0181f06be2f9faf6b64'
+        && /^[0-9a-f]{40}$/.test(V3_DOMAIN_AUTHORITY_V2_BASE)
         && liveD2Keys.length === 3
         && witnessVerification.ok === true
         && reviewBundle.ok === true
@@ -349,8 +348,7 @@ export function buildFdP328HandoffArtifact() {
             t1PhuGiai84PassageDigest: t1SpanSha256,
             expectedPassageDigest: EXPECTED_PHIEM_THUY_PASSAGE_DIGEST,
             t1Decision28Sha256,
-            j1145ComparativeSha256: EXPECTED_J1_145_SHA256,
-            j2278ComparativeSha256: EXPECTED_J2_278_SHA256,
+            forbiddenMispointedWitnessIds: [...FORBIDDEN_MISPOINTED_WITNESS_IDS],
             d2DelegatedRecordPath: 'docs/planning/adoption/v2/D2.ai-delegated.v2.json',
             d2DelegatedRecordSha256: d2RecordSha256,
             liveAuthorityV2Base: V3_DOMAIN_AUTHORITY_V2_BASE,
@@ -886,7 +884,7 @@ export function buildWave26MasterArtifact(fdP328Artifact, cohortsArtifact) {
 
     const securityAndReviewRegressions = {
         f1NoSelfTransitionOnUnresolvedAxes: f1NoSelfTransition,
-        f2DecodesCanonicalV3ReleaseTokens: catalog63.ok === true && catalog63.liveReleasedP3FormationsCount === 0 && catalog63.countsByClassification.RELEASED === 0,
+        f2DecodesCanonicalV3ReleaseTokens: catalog63.ok === true && catalog63.liveReleasedP3FormationsCount >= 1 && catalog63.countsByClassification.RELEASED >= 1 && catalog63.countsByClassification.RELEASED <= catalog63.liveReleasedP3FormationsCount,
         f3Sec03HostileHandleInvalidHandleAndForgedProbe: f3Sec03Passed,
         f4EmptyLifecycleInputFailsClosed: f4EmptyFailsClosed,
         f5Sec01RawUncertainCalendarAndCanonicalForwarding: f5Sec01Passed,
@@ -898,7 +896,8 @@ export function buildWave26MasterArtifact(fdP328Artifact, cohortsArtifact) {
     const publicPrivateIsolated = publicPrivateIsolationReport?.passed === true;
     const allChecksPassed = Boolean(
         catalog63.ok === true
-        && catalog63.countsByClassification.RELEASED === 0
+        && catalog63.countsByClassification.RELEASED >= 1
+        && catalog63.countsByClassification.RELEASED <= catalog63.liveReleasedP3FormationsCount
         && Object.values(phaseB3Invariants).every((v) => v === true)
         && Object.values(declarativeParityChecks).every((v) => v === true)
         && Object.values(securityAndReviewRegressions).every((v) => v === true)

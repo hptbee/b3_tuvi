@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session Conversation ID 1525ec9f-73af-40a3-94b8-6c3dd90c7a2a; profile carbon-high-editorial; model gemini-4-carbon-high; rubric b3-ai-editorial-rubric/1; bundle v3u-UDM6Zm9ybWF0aW9uOm5ndXlldF9zaW5oX3RodW9uZ19oYWk6MQ.json; reviewedDigest f09bd85a1961c2ff045c1397d3033f433a637e4d66c95230df154ddbdfc95bd4. Cross-checked against docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:33-36, docs/knowledge/passages/minh-chau-xuat-hai/span.txt:1-4, docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json:270-281, backend/src/knowledge/semantics/formationsV3/catalogW1.js:156-200, docs/planning/adoption/pending/D2/D2.decision-record.md, docs/planning/adoption/v2/D2.ai-delegated.v2.json, and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.",
+  "reviewedAt": "2026-12-07T17:13:00Z",
+  "reviewedDigest": "f09bd85a1961c2ff045c1397d3033f433a637e4d66c95230df154ddbdfc95bd4",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDM6Zm9ybWF0aW9uOm5ndXlldF9zaW5oX3RodW9uZ19oYWk6MQ",
+  "summary": "Approved P3:formation:nguyet_sinh_thuong_hai:1 (Nguyệt Sinh Thương Hải, W3-PURE-03-DINGGUI-04) across all 7 b3-ai-editorial-rubric/1 dimensions. Primary text w1_dingju_C.txt:36 (Định Quý Cục, quyển 2) matches the Dien Trach at Ty + Thai Am AST and anchors exactly; astronomical co-residence with Thien Dong is accurately disclosed; no breaking conditions are invented; cross-school divergence with Tan Bien §§19.2.12-19.2.13 (Menh/Quan Loc at Ty) is transparently disclosed using a pre-existing committed comparative witness without conflation or verbatim reproduction; polarity (favourable), Rule G caution, D2-R6 parallel relation notice, idiomatic Vietnamese, and UNRESOLVED authentication/rights disclosures all pass.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

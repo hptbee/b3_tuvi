@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [
+        {
+          "locator": "publicContent.attributionVi",
+          "severity": "LOW",
+          "text": "attributionVi accurately scopes 'quyển 2' to the primary 'mục Luận Giáp Quý Cách' before the semicolon and lists the companion spans after the semicolon; naming 'quyển 5' explicitly for 'phần giải cách Xương Khúc Giáp Mệnh' (w1_tongyuan_D.txt:166) and 'quyển 2' for 'Cốt Tủy Phú' (w1_gusui_F.txt:33-36) in any future revision would further tighten volume-level locator clarity."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent Antigravity review session Conversation ID 0f4c0a0d-e66e-4a10-a648-38d7a1cc5a4e, profile carbon-high-editorial, model gemini-4-carbon-high, rubric b3-ai-editorial-rubric/1; inspected bundle v3u-UDM6Zm9ybWF0aW9uOnh1b25nX2todWNfZ2lhcF9tZW5oOjE.json (reviewedDigest 0b6e9c97b0f2dac443054c87bbca36d567bd42d0fcc8d21920a998d4392c466b, definitionDigestV1 07fba04cf7bc6c5c5df13ecad2766265462d458c7f4467a9649c5bc9ae0adad5) and cross-checked repo-relative primary sources docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt:20-25, docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:160-166, docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt:33-36, docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json:257-268, backend/src/knowledge/semantics/formationsV3/catalogW1.js:94-154, docs/engineering/release-preparation/p3-formations-a2/xuong-khuc-giap-menh/candidate.authored.json, docs/planning/adoption/pending/D2/D2.decision-record.md, and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.",
+  "reviewedAt": "2026-12-07T16:50:00Z",
+  "reviewedDigest": "0b6e9c97b0f2dac443054c87bbca36d567bd42d0fcc8d21920a998d4392c466b",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDM6Zm9ybWF0aW9uOnh1b25nX2todWNfZ2lhcF9tZW5oOjE",
+  "summary": "Approved across all seven b3-ai-editorial-rubric/1 dimensions (zero HIGH/MEDIUM findings; one LOW advisory note on volume specificity in attributionVi). Every public statement is faithfully backed by the cited Ming Toàn Thư spans (w1_shisi_A.txt:21-25 primary, w1_tongyuan_D.txt:166, w1_gusui_F.txt:33-36) with zero uncited external claims and zero barred Tân Biên content. conditionVi and exclusionVi match the flank_split AST exactly and transparently disclose that the stricter companion qualifiers (吉多方論 and 不逢空劫羊鈴) are unencoded and that phá cách remains unresolved. Favourable polarity, idiomatic Vietnamese, D2-R6/D2-R7 peer independence, Rule G non-prediction caution, canonical unverified-source disclosure, and UNRESOLVED authentication/rights statuses are all cleanly satisfied.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

@@ -143,18 +143,52 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  "6605173b1a100a4110c0298e69b9bbc65871bfcd4ae6919fbf46460656b012a8",
  // Controlled Level-C derived supporting contextual cohorts (MDC-LEVELC/1#OD-SUP-DERIVED-01), table-driven via supportingLevelCCohorts.js.
  ...SUPPORTING_LEVELC_DEFINITIONS,
- // P3 formation pilot unit FD-P3-28 (P3:formation:phiem_thuy_dao_hoa:1, P3C-28-02), governed under MDC-D2/1 (D2-STRUCT, D2-DIGEST, D2-UNIT) + MDC-D8A/1#D8A-SOLO; WITHHELD until independently approved.
+ // P3 formation pilot unit FD-P3-28 (P3:formation:phiem_thuy_dao_hoa:1, P3C-28-02), governed under MDC-D2/1 (D2-STRUCT, D2-DIGEST, D2-UNIT) + MDC-D8A/1#D8A-SOLO; RELEASED.
  "e1b1e11c41e99b7aed769b95e43167a16a1ba112a00e77a3408a3e7597c1129b",
- // Phase C2 Wave EXP-1 explicit pure-J2 supporting contextual upgrade units unlocked under Scope-004 (9 registered atomic units / 5 cells; WITHHELD until independently approved).
+ // Phase A2 Tier-1 formations (FD-V07A, FD-V12A, FD-V55A under MDC-D2/1 + MDC-D2P3/1#D2P-3).
+ "2b029656cb362e57e6b1531cbb0970d754b3c4d1245b267e109b77091d87080f",
+ "6a22a513cac16b826baa3684c7821fdb50728139862a921a123be16bf1090407",
+ "ac8e8af6a6e34a2f767ad3b42ae731d65b4de0d425fc9079d85bc813b2b12979",
+ // Phase A2 Tier-2 Ming W1 pure-geometry formations (pureGeometrySpecs7 under MDC-D2/1; tai_loc_giap_ma:1 honestly WITHHELD).
+ "551077c355dd1cfd0199fccbbe8997bda4c737f8fcc4f08cedfe58dc283894d6",
+ "1a2cf370e12f500f6d13ec9e5f917cd7aebdaf4a9f4ce2afc8b5edcb424fe386",
+ "c27e09adabd2ebb050dad7d085578deca97d8e2dae651127346d1b9caa17d768",
+ "1b065b2a788868ffaf66b6df32dae957c3eb28f0a5a15be415aa771c2d669878",
+ "20d480d41969de13f22752ffcc0588c826a9b3fe793d1fad6979eaf21a853e6d",
+ "5ab7416607733e2fadb745e887da335c2b1311b0fff45faf0c8a80f1a0d19307",
+ "4b639613b874af09d98c96cb3b69eb42f7a675a27ba38d304b1f534fed78b569",
+ // Phase C2 Wave EXP-1 explicit pure-J2 supporting contextual upgrade units unlocked under Scope-004 (9 registered atomic units / 5 cells).
  "5d31b0ccd2bf4f8a4860f1b90c2991558ad5ca0a6141d37c52cecce599384404","5d0ec88007e103c905816ed0bc7e5cb457d486cfef15cf874a8066d13df50f6d","2a2338e0502c59c2674700e6f3ca7fd5b370aaea27c89762f6a0eadbf68a9302","f7cdff33364ac4f760da873ae00a6474e0633ad702d084c21e2c517c0290e8be","228f727630d0f0466c447f4e790e60e9265a0206494287f9d71f1298e0a5d10b","bd434dab4be02810fcaa5c994823c8c89424cb8deb55155158b7304b74ef9751","cf6ab3e2a393b3fbb5247e9833a9a0317daac1af7970c135734982fbbe2cfbb2","3ee36bd1a41bc3c99d7d8c9a0be3102439ad63245c314350361221137f7046bd","6b5689b005a00b465f2ca0569509d624ab5ff37ae243cc4d1a5badf85d080c79",
  // Phase B1-B2 Major-Star Completion cohorts (MDC-CT13/1 explicit + MDC-LEVELC-MAJOR/1 clean-room derived), table-driven via majorCompletionCohorts.js.
  ...MAJOR_COMPLETION_DEFINITIONS]);
 const P3_FORMATION_DEFINITION_DIGESTS=Object.freeze({
- 'P3:formation:phiem_thuy_dao_hoa:1':'3bfde274f0571f11f7dacf17f8fa0729f87b1abdcbd990ecdde49b3067a4e8cd'
+ 'P3:formation:phiem_thuy_dao_hoa:1':'3bfde274f0571f11f7dacf17f8fa0729f87b1abdcbd990ecdde49b3067a4e8cd',
+ 'P3:formation:cu_nhat_dong_cung:1':'8efc1e4d77394a4b83a29221a76565129db1a43a11737274cb1cf4041cbf967f',
+ 'P3:formation:tham_vu_dong_hanh:1':'3f8bc2004c2dbfc3e42a16afdb3bbd9072e5c7c6269e8cfc54f717732b4c3f8d',
+ 'P3:formation:nhat_le_trung_thien:1':'3d6aa31077f2a0d57d98af6b4bf862d84609b1511d8b115840f54df2bdeef9f5',
+ 'P3:formation:phu_bat_giap_menh:1':'5a88aaae8fe593f6239f137f1ae9ea26de61240287b3652a0b352229d2a3999a',
+ 'P3:formation:xuong_khuc_giap_menh:1':'07fba04cf7bc6c5c5df13ecad2766265462d458c7f4467a9649c5bc9ae0adad5',
+ 'P3:formation:nguyet_sinh_thuong_hai:1':'590606862784939e1766d93a0fbe899d4345646b6a3aa122a442efbb2beb8a34',
+ 'P3:formation:phu_bat_cung_chu:1':'9df65f8d78a6d8ad8865b7962b3e34a96e92820cddc8b4a9fd1e25c2a29233d8',
+ 'P3:formation:vu_khuc_thu_vien:1':'361545b24bd45b4c44449da776d1a1663d89fcb1fdb02b1c44c72b48196b1352',
+ 'P3:formation:tai_loc_giap_ma:1':'838244b8092337f42eb37c62aaac8bea5e9112c13ff40155d7f67688a359d3f8',
+ 'P3:formation:nhat_nguyet_chieu_bich:1':'26efa3afeb29ed6149edafabd17dda7b37c6ca720e67bedc5a99f88f263a5389'
 });
-const P3_FORMATION_REQUIRED_DECISIONS=Object.freeze([
- 'MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-D8A/1#D8A-SOLO'
-]);
+const P3_D2_BASE_DECISIONS=Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT']);
+const P3_D2P3_DECISIONS=Object.freeze([...P3_D2_BASE_DECISIONS,'MDC-D2P3/1#D2P-3']);
+const P3_FORMATION_REQUIRED_DECISIONS_BY_UNIT=Object.freeze({
+ 'P3:formation:phiem_thuy_dao_hoa:1':Object.freeze([...P3_D2_BASE_DECISIONS,'MDC-D8A/1#D8A-SOLO']),
+ 'P3:formation:cu_nhat_dong_cung:1':P3_D2P3_DECISIONS,
+ 'P3:formation:tham_vu_dong_hanh:1':P3_D2P3_DECISIONS,
+ 'P3:formation:nhat_le_trung_thien:1':P3_D2P3_DECISIONS,
+ 'P3:formation:phu_bat_giap_menh:1':P3_D2_BASE_DECISIONS,
+ 'P3:formation:xuong_khuc_giap_menh:1':P3_D2_BASE_DECISIONS,
+ 'P3:formation:nguyet_sinh_thuong_hai:1':P3_D2_BASE_DECISIONS,
+ 'P3:formation:phu_bat_cung_chu:1':P3_D2_BASE_DECISIONS,
+ 'P3:formation:vu_khuc_thu_vien:1':P3_D2_BASE_DECISIONS,
+ 'P3:formation:tai_loc_giap_ma:1':P3_D2_BASE_DECISIONS,
+ 'P3:formation:nhat_nguyet_chieu_bich:1':P3_D2_BASE_DECISIONS
+});
 const P3_FORMATION_UNIT_SET=new Set(P3_FORMATION_UNIT_IDS);
 const V3_RECORD_INDEX=new Map(V3_RECORD_IDS.map((id,i)=>[id,i]));
 export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS,
@@ -171,13 +205,15 @@ export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS
   try{
    const idx=V3_RECORD_INDEX.get(r.starId);
    const isFormation=P3_FORMATION_UNIT_SET.has(r.definition?.unitId);
+   const requiredFormationDecisions=isFormation?P3_FORMATION_REQUIRED_DECISIONS_BY_UNIT[r.definition.unitId]:null;
    if(idx===undefined||!exact(r,['recordId','starId','contentDigest','sourceRevision','editorialVersion','definition','editorialDefinition','publicContent'])
     ||r.definition.unitId!==V3_UNIT_IDS[idx]||r.definition.schema!=='b3.v3-publication-definition/1'
     ||r.sourceRevision!==DEFINITIONS[idx]
     ||r.definition.scope!==(isFormation?'FORMATION':'STAR_PLACEMENT')
     ||(isFormation&&(r.definition.definitionDigestV1!==P3_FORMATION_DEFINITION_DIGESTS[r.definition.unitId]
      ||!Array.isArray(r.editorialDefinition?.servedUnder?.decisions)
-     ||!P3_FORMATION_REQUIRED_DECISIONS.every(k=>r.editorialDefinition.servedUnder.decisions.includes(k))))
+     ||!Array.isArray(requiredFormationDecisions)
+     ||!requiredFormationDecisions.every(k=>r.editorialDefinition.servedUnder.decisions.includes(k))))
     ||!validPublicContent(r.publicContent,r.definition.unitId))return REASONS.RECORD_MALFORMED;
    // Quan Lộc pair gate: a unit read together with its other-entry partner may not be released without the reviewed relation.
    if(requiredRelationProblem(r.definition.unitId,r.definition.lineage?.relations))return REASONS.RECORD_MALFORMED;

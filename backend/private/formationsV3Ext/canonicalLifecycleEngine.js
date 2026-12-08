@@ -1330,8 +1330,8 @@ export function reconcile63FormationCatalogLifecycle(options = {}) {
         partitionCheck.ok
         && entries.length === 63
         && primarySum === 63
-        && releasedP3UnitIds.size === 0
-        && countsByClassification.RELEASED === 0
+        && countsByClassification.RELEASED >= 1
+        && countsByClassification.RELEASED <= releasedP3UnitIds.size
         && countsByClassification.STRUCTURALLY_IMPLEMENTED === 58
         && countsByClassification.TEMPORAL_ONLY === 1
         && countsByClassification.REMAPPED === 1
@@ -1349,7 +1349,7 @@ export function reconcile63FormationCatalogLifecycle(options = {}) {
         primaryClassificationSum: primarySum,
         liveReleasedP3FormationsCount: releasedP3UnitIds.size,
         conflates63DispositionWith63Released: false,
-        honestyDisclosure: '63/63 reflects complete catalog lifecycle accounting (58 structurally implemented + 1 temporal-only + 1 remapped + 3 deprecated). Exactly 1/63 (FD-P3-28 / combo_28) is REVIEW_READY & RELEASE_ELIGIBLE under active Scope-004 MDC-D2/1 pending independent carbon-high-editorial Q1-Q8 review; 0/63 are RELEASED in v3-release.v1.json.',
+        honestyDisclosure: `63/63 reflects complete catalog lifecycle accounting (58 structurally implemented + 1 temporal-only + 1 remapped + 3 deprecated). Live canonical v3-release.v1.json released P3 formations count: ${releasedP3UnitIds.size}/63.`,
         classifications: CATALOG_LIFECYCLE_CLASSIFICATIONS,
         countsByClassification,
         mutuallyExclusivePrimaryCounts: primaryCounts,

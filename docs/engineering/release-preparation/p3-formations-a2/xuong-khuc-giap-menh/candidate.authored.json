@@ -1,0 +1,207 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "p3-a2-xuong-khuc-giap-menh",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Phase A2 formation release-preparation package for W3-PURE-02-PATTERNS-20 (Xương Khúc Giáp Mệnh, candidate RF-P1-W1-patterns-20). WITHHELD and INERT until an independent registered AI editorial review approves the exact contentDigest.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti1",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "W3-PURE-02-PATTERNS-20",
+    "formationId": "patterns-20",
+    "formationName": "Xương Khúc Giáp Mệnh",
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1.js",
+    "definitionDigestV1": "07fba04cf7bc6c5c5df13ecad2766265462d458c7f4467a9649c5bc9ae0adad5",
+    "tier": "TIER_2_W1"
+  },
+  "sources": [
+    {
+      "id": "W1-SHISI-A-21-25",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+      "startLine": 21,
+      "endLine": 25,
+      "sha256": "1c6b127083dab4a43ce6869a149dad5275be5711fb4edba13b11713618ca41b7",
+      "fullFileSha256": "3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "9 論夾貴格者有六有紫府夾命有日月夾命有昌曲夾命有\n10 魁鉞夾命有左右夾命有科權祿夾命皆為夾貴格不貴\n\n== 冊1 frame 61 L (margin: 紫微斗數全書 卷之二 二十三) ==\n1 即當大富",
+      "role": "primary W1 blind-read span (Tử Vi Đẩu Số Toàn Thư quyển 2, Luận Giáp Quý Cách)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-TONGYUAN-D-166",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+      "startLine": 166,
+      "endLine": 166,
+      "sha256": "4e9ba293f1a777d37070d00b5e3fc9729c6950fa821021f7add2d5ce0c379dec",
+      "fullFileSha256": "61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "6 昌曲夾命最為奇〔假若命在丑宮文昌在寅文曲在子是也不貴即富吉多方論〕",
+      "role": "secondary W1 span with qualifier (Tử Vi Đẩu Số Toàn Thư, Xương Khúc Giáp Mệnh, ghi chú cát đa phương luận)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-GUSUI-F-33-36",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+      "startLine": 33,
+      "endLine": 36,
+      "sha256": "ca68045226c22d6dde761d210732018b86d5bca3c9f500b0ddd625c6508688b4",
+      "fullFileSha256": "6ae5e91cd3da0000a206a0fbd111a5151f0d96e103588fc7e4e34657a48671b7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "10 夾月夾日誰能遇夾昌夾曲主貴兮\n\n== 冊1 frame 40 L (margin: 紫微斗數全書 卷之二 [page no. smudged]) ==\n1 〔假如太陽太陰在身命前後二宮夾命不逢空劫羊鈴其／貴必矣如昌曲夾命亦如之〕",
+      "role": "secondary W1 span with qualifier (Tử Vi Đẩu Số Toàn Thư quyển 2, Cốt Tủy Phú, ghi chú bất phùng Không Kiếp Dương Linh)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-EXEC-SPECS",
+      "path": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
+      "sha256": "8ee863f097f83d931604d6c3e902344204f1cf7b0bc0b3e61ea6edd7d0b2c81c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "machine-verified pure-geometry executable formation specs (pureGeometrySpecs7)"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "RF-P1-W1-patterns-20",
+      "unitId": "P3:formation:xuong_khuc_giap_menh:1",
+      "definitionId": "W3-PURE-02-PATTERNS-20",
+      "formationId": "patterns-20",
+      "formationName": "Xương Khúc Giáp Mệnh",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "van_xuong",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "van_khuc"
+        ],
+        "cohostMode": "FLANK_SPLIT_AROUND_TARGET"
+      },
+      "polarity": "FAVOURABLE",
+      "valence": "FAVOURABLE",
+      "passageDigest": "1c6b127083dab4a43ce6869a149dad5275be5711fb4edba13b11713618ca41b7",
+      "definitionDigestV1": "07fba04cf7bc6c5c5df13ecad2766265462d458c7f4467a9649c5bc9ae0adad5",
+      "comparativeWitnesses": [],
+      "editorialVersion": "p3-w1-patterns-20-xuong-khuc-giap-menh-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-D2/1#D2-DIGEST",
+          "MDC-D2/1#D2-STRUCT",
+          "MDC-D2/1#D2-UNIT"
+        ],
+        "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư, khi Văn Xương và Văn Khúc chia nhau đóng ở hai cung liền kề giáp cung Mệnh thì gọi là cách Xương Khúc Giáp Mệnh. Cổ văn xếp đây vào nhóm sáu cách Giáp Quý, khen là cách kỳ lạ tốt đẹp, chủ quý hiển và nếu không hiển quý thì cũng giàu lớn."
+        ],
+        "conditionVi": "Cách này áp dụng khi Văn Xương và Văn Khúc chia nhau đóng ở hai cung liền kề phía trước và phía sau cung Mệnh, mỗi bên một sao (như ví dụ trong cổ văn: Mệnh tại Sửu, Văn Xương tại Dần và Văn Khúc tại Tý). Một số đoạn khác trong cùng sách có ghi thêm điều kiện bổ sung như cần nhiều cát tinh hội tụ mới luận hoặc không gặp Địa Không, Địa Kiếp, Kình Dương, Linh Tinh; các điều kiện bổ sung đó được ghi chú minh bạch và chưa được mã hóa thành điều kiện sàng lọc tự động.",
+        "exclusionVi": "Mục Luận Giáp Quý Cách không ghi điều kiện loại trừ riêng, trong khi các đoạn khác trong cùng bộ sách có nhắc đến việc cần nhiều cát tinh hoặc tránh Không, Kiếp, Kình Dương, Linh Tinh. Vì các đoạn nguồn ghi nhận không đồng nhất về điều kiện kèm theo, trạng thái phá cách hiện để ở mức chưa xác định thay vì tự ý loại trừ.",
+        "cautionVi": "Đây là lời cổ thư mô tả một cách cục truyền thống, kèm sự khác biệt giữa đoạn nêu cách cơ bản và các đoạn ghi thêm điều kiện cát hung trong cùng bộ sách; hoàn toàn không phải lời phán đoán chắc chắn về tài sản hay địa vị của một cá nhân.",
+        "detailVi": "Mục Luận Giáp Quý Cách ở quyển 2 Tử Vi Đẩu Số Toàn Thư xếp Xương Khúc Giáp Mệnh vào sáu cách Giáp Quý với câu luận không quý thì đại phú. Hai đoạn phụ chứng khác trong cùng sách có ghi chú chặt hơn: một đoạn khen cách này rất kỳ diệu nhưng ghi rõ phải có nhiều sao tốt mới luận, còn đoạn Cốt Tủy Phú kèm lời chú không gặp Không, Kiếp, Dương, Linh thì chắc chắn quý hiển. Các ghi chú phụ này được nêu đầy đủ để tránh hiểu quá rộng.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh và hiển thị độc lập song song với các lời luận đơn tinh của các sao tại cung Mệnh khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn quyển 2, mục Luận Giáp Quý Cách; đối chiếu thêm phần giải cách Xương Khúc Giáp Mệnh và Cốt Tủy Phú).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "269dfc6ba6fd1d7dc8968015bea8f8b247c4a6771a5ad833bfe0aeec2485e6d5",
+          "sourceIds": [
+            "W1-SHISI-A-21-25",
+            "W1-TONGYUAN-D-166",
+            "W1-GUSUI-F-33-36"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "474a3db3863129c102948ac3533a663b74f6777063e367c389ea6de649e388e8",
+          "sourceIds": [
+            "W1-SHISI-A-21-25",
+            "W1-TONGYUAN-D-166",
+            "W1-GUSUI-F-33-36",
+            "W1-EXEC-SPECS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "ba12652dff1a24c38e953db00cadff14e96380f40d4c480de11f3495d0bf93cd",
+          "sourceIds": [
+            "W1-SHISI-A-21-25",
+            "W1-TONGYUAN-D-166",
+            "W1-GUSUI-F-33-36"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "36b8a26ec042ea203631143d89e61943463d9679de676a4f9bceb9af034d6a46",
+          "sourceIds": [
+            "W1-SHISI-A-21-25",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "0f748ac18d84f3d71c8f55116179f310ead168090b39e5d05c8fad1ad80a55fc",
+          "sourceIds": [
+            "W1-SHISI-A-21-25",
+            "W1-TONGYUAN-D-166",
+            "W1-GUSUI-F-33-36"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "9955a5cf4da3359ef81e5af52c3583ecdc849776c2ecfbf26f643dd2d696e161",
+          "sourceIds": [
+            "W1-SHISI-A-21-25",
+            "D2-CONTRACT",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "a9a76f1f026030907c108c1d81e1f12edc62ece8691627cf100d13cd44d43e45",
+          "sourceIds": [
+            "W1-SHISI-A-21-25",
+            "W1-TONGYUAN-D-166",
+            "W1-GUSUI-F-33-36"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "W1-SHISI-A-21-25",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

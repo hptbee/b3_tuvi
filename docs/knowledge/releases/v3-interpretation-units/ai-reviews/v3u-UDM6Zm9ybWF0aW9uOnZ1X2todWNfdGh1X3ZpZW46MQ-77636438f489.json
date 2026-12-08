@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent Antigravity review session 76fa9131-5095-44a6-a200-8dff926c9e2f, profile carbon-high-editorial, model gemini-4-carbon-high, bundle v3u-UDM6Zm9ybWF0aW9uOnZ1X2todWNfdGh1X3ZpZW46MQ.json, reviewedDigest 77636438f4894f8a752c8755dc325a017b4112ef905c7a82646adf72e5b7fc88. Cross-checked against docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:34,43, docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json:296-307, docs/engineering/classical-source-research/classical-formations-predicates-v2/formation-predicate-specs.json:7816-7949, backend/src/knowledge/semantics/formationsV3/catalogW1.js:262-306, docs/planning/adoption/pending/D2/D2.decision-record.md, and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.",
+  "reviewedAt": "2026-12-07T16:50:00Z",
+  "reviewedDigest": "77636438f4894f8a752c8755dc325a017b4112ef905c7a82646adf72e5b7fc88",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDM6Zm9ybWF0aW9uOnZ1X2todWNfdGh1X3ZpZW46MQ",
+  "summary": "Approved P3:formation:vu_khuc_thu_vien:1 (W3-PURE-05-DINGGUI-18). All seven rubric dimensions pass: Vietnamese prose accurately reflects w1_dingju_C.txt:43 (Định Quý Cục, Vũ Khúc sitting in Mệnh strictly at Mão with other branches excluded), matches the encoded pure-geometry AST and anchors, transparently notes unavoidable co-residence with Thất Sát at Mão and absent breaking/mitigation rules, preserves favourable classification without overclaiming or deterministic predictions, uses clean idiomatic Vietnamese free of raw internal IDs or rights wording, and keeps sourceAuthentication and rights UNRESOLVED with canonical provenance disclosure.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

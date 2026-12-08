@@ -1,0 +1,273 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "p3-a2-cu-nhat-dong-cung",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Phase A2 formation release-preparation package for FD-V07A (Cự Nhật Đồng Cung, candidate P3C-07-01). WITHHELD and INERT until an independent registered AI editorial review approves the exact contentDigest.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti1",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "FD-V07A",
+    "formationId": "combo_07",
+    "formationName": "Cự Nhật Đồng Cung",
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV2.js",
+    "definitionDigestV1": "8efc1e4d77394a4b83a29221a76565129db1a43a11737274cb1cf4041cbf967f",
+    "tier": "TIER_1_D2P3"
+  },
+  "sources": [
+    {
+      "id": "T1-PHU-GIAI-88",
+      "path": "docs/knowledge/passages/cu-nhat-dong-cung/span.txt",
+      "startLine": 1,
+      "endLine": 2,
+      "sha256": "92f5e2400be292d5b760020719797ed802624e53327982e3f30d3d284958b550",
+      "fullFileSha256": "458967b6a09b7e777c1ddd060ff5ce67c01740f44d40117845902b780a42dd80",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "Cự, Nhật, đồng cung, quan phong tam đại\nCung Mệnh có Cự, Nhật tọa thủ đồng cung, tất từ đời ông đời cha đã vinh hiển và liên tục ba đời đều có danh giá.",
+      "role": "primary source-bound span (Tử Vi Đẩu Số Tân Biên, Phú giải p.88)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "T1-DECISION-07",
+      "path": "docs/knowledge/decisions/cu-nhat-dong-cung.json",
+      "sha256": "bea6e5c2ea406a75777e0588e1993ff3eecdcfbbef443594bbc06ae355739ab2",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "dual-AI source review record for combo_07 (tied-break via MDC-D2P3/1#D2P-3)"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    },
+    {
+      "id": "D2P3-CONTRACT",
+      "path": "docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_D2P3.md",
+      "sha256": "fee797cef854f82d677683cbca3d38d02812c3e735b2677874b1658e88c54b32",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "Scope-005 narrow Tier-1 formation tie-break contract (MDC-D2P3/1#D2P-3)"
+    },
+    {
+      "id": "D2P3-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2P3.ai-delegated.v2.json",
+      "sha256": "3f9a2ea21be496e0725c381168471a2a87304188d89f9dbcf805b55302a50bb2",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-005 AI-delegated adoption record for MDC-D2P3/1#D2P-3"
+    },
+    {
+      "id": "COMP-D2-MEMO-48",
+      "path": "docs/planning/adoption/pending/D2/DECISION_MEMO.md",
+      "startLine": 48,
+      "endLine": 48,
+      "sha256": "5f401e91cce34b74329ec6b842694ed0782a1f10e6c0986416787f0d586736f5",
+      "fullFileSha256": "cfd485895b750295b4a966a73f85d5ed76597d116e77907eef227c455ca550ec",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "| **`combo_07`** | `FD-V07A`, `FD-V07B` | *Cự Nhật Đồng Cung* | Both variants share the identical Mệnh AST (`7,200 / 518,400` at `Dần/Thân`; `4,320 / 518,400` `Dần`-only) and differ only in runtime comparison verdict (`PARTIAL` vs `MATCH`). | **Genuine `D-2` tie-break:** Mệnh vs Mệnh/Quan Lộc and `Dần/Thân` vs `Dần`-only. |",
+      "role": "comparative D-2 decision memo row documenting Cự Nhật Đồng Cung scope variants (Mệnh vs Mệnh/Quan Lộc, Dần/Thân vs Dần-only)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "COMP-SCOPE005-ADV-69",
+      "path": "docs/planning/adoption/records-2026-12-07/PHASE3-SCOPE005.adversarial-review.md",
+      "startLine": 69,
+      "endLine": 76,
+      "sha256": "fb437e2a1def851811330337d20b67f5f5f81f2e3715b671c8eb6199419326cd",
+      "fullFileSha256": "e408593f7d319960976273024080175960514906a3ee1a8c7c81889cb0563912",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "     - `D2/DECISION_MEMO.md` logs W1 `combo_07` (`Dần`-only / `Mệnh/Quan`) and `dingfu-06` (`sole_major`) divergences; these must remain visibly disclosed inside candidate `relationNoticeVi`/`sourceExplanationVi` without mutating `FD-V07A`'s predicate.\n  4. **Attack Vector — `OD-SRC-TB-01`:**\n     - `span.txt` files for all three passages predate `2026-11-14` (`RIGHTS_MATRIX.json` `releaseAuthorized: \"NO\"`). Zero new *Tân Biên* characters may be added; `tier1-d2p3-and-tier2-w1-cohorts.v1.json` drafts (`P3C-07/12/55-DRAFT-01`) remain `INERT` / `WITHHELD` until `D2-UNIT` authoring and `b3-release-policy/3` approval.\n- **Verdict:** **`UPHOLD_WITH_CONDITIONS`**\n  - **Conditions:**\n    1. Gate `CONFLICT_HOLD` & `DEFINITION_DISPUTE` lifting strictly on genuine combined `AUTHORITY_V2` (`scope-005`) capability keyed by exact `(definitionId, definitionDigestV1)` allowlist (`FD-V07A` `8efc1e4d...`, `FD-V12A` `3f8bc200...`, `FD-V55A` `3d6aa310...` ONLY); direct `authority = null` calls keep `CONFLICT_HOLD`.\n    2. Keep `FD-V07B`, `FD-V12B`, `FD-V55B`, impossible `combo_05/38/48`, blocked `combo_11/26/34`, `12` `FD-C*` `capture_bound` definitions, and `formulaComparison: CONFLICT` (`D2-R2`) permanently locked.\n    3. Keep `combo_55` stem tiers non-gating `OUTCOME` prose (`chuyên quyền` unsoftened per `OD-INTERP-02`) and preserve W1 `combo_07`/`dingfu-06` divergence disclosures; add zero new *Tân Biên* text (`OD-SRC-TB-01`); `0` auto-releases (`b3-release-policy/3` required).",
+      "role": "Scope-005 adversarial review condition requiring cross-source divergence disclosure for combo_07",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "COMP-DELTA-C07",
+      "path": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+      "startLine": 1198,
+      "endLine": 1228,
+      "sha256": "0ef8ddb10d85255d2f1ecc731635c4f552606124643de93f18fd304d19e2efc5",
+      "fullFileSha256": "e0f928d1c75869e444f5150bfb893e61c19068e65a78cd930631e34025fd4790",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "     \"witness\": \"WS3\",\n     \"family\": \"QING_QUANSHU\",\n     \"locator\": \"WS3:493 [巨門] = IZ3:425\",\n     \"excerpt\": \"巨日命宫寅位食禄驰名\",\n     \"noteExcerpt\": \"\",\n     \"reading\": \"Cự Nhật in Mệnh at Dần.\"\n    },\n    {\n     \"witness\": \"WS3\",\n     \"family\": \"QING_QUANSHU\",\n     \"locator\": \"WS3:496 = IZ3:428\",\n     \"excerpt\": \"巨日命立申宫亦妙\",\n     \"noteExcerpt\": \"\",\n     \"reading\": \"Mệnh at Thân with Cự Nhật is also good.\"\n    },\n    {\n     \"witness\": \"WS3\",\n     \"family\": \"QING_QUANSHU\",\n     \"locator\": \"WS3:492 = IZ3:424; WS3:494 = IZ3:426\",\n     \"excerpt\": \"巨日寅宫立命申先驰名而食禄\",\n     \"noteExcerpt\": \"\",\n     \"reading\": \"Cự Nhật at Dần with Mệnh at Thân (and the reverse, line 494): an opposite-palace reading.\"\n    },\n    {\n     \"witness\": \"WS3\",\n     \"family\": \"QING_QUANSHU\",\n     \"locator\": \"WS3:497–499 = IZ3:429–431\",\n     \"excerpt\": \"巨在亥宫日在巳食禄驰名\",\n     \"noteExcerpt\": \"（499）假如日午宫巨在戌宫是也，多方论日忌陷。\",\n     \"reading\": \"Cự at Hợi and Nhật at Tỵ (opposite) is good. The reverse (Cự Tỵ, Nhật Hợi) is bad. 巨日拱照 is also good if the Sun is not fallen.\"\n    }",
+      "role": "comparative research record of Toàn Thư Cự Nhật Đồng Cung Dần/Thân grading and opposite-palace variants",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "COMP-W1-GUSUI-F-106-108",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+      "startLine": 106,
+      "endLine": 108,
+      "sha256": "5503957020dff99a5a2010230a87c519989c2d0f82fb4be8604baf6849322fde",
+      "fullFileSha256": "6ae5e91cd3da0000a206a0fbd111a5151f0d96e103588fc7e4e34657a48671b7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "8 巨日同宮官封三代\n9 〔寅宮安命值此無劫空四殺上格申宮次之巳亥不爲美／如巳宮有日守命垣亥有巨者上格巳有巨守命亥有日〕\n10 〔者不美下格申有日守巨／來同垣無殺加平常之人〕",
+      "role": "comparative W1 Toàn Thư Cốt Tủy Phú commentary (Dần top grade without Không/Kiếp/Tứ Sát, Thân second, opposite-palace Tỵ/Hợi grades)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "COMP-DELTA-C07-W1",
+      "path": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+      "startLine": 1312,
+      "endLine": 1321,
+      "sha256": "a43f04df41cccb28f9ea272720b684f80a9a3248abdb92d839192228b336e43e",
+      "fullFileSha256": "e0f928d1c75869e444f5150bfb893e61c19068e65a78cd930631e34025fd4790",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "   \"w1CommentaryEvidence\": [\n    {\n     \"w1Locator\": \"w1_gusui_F.txt 冊1 frame 43 R col 9\",\n     \"excerpt\": \"〔寅宮安命值此無劫空四殺上格申宮次之巳亥不爲美／如巳宮有日守命垣亥有巨者上格巳有巨守命亥有日〕\",\n     \"reading\": \"Commentary to 巨日同宮: Mệnh at Dần without Không/Kiếp/四殺 is top; Thân second; Tỵ/Hợi not fine — but Sun in Mệnh at Tỵ with Cự at Hợi is top, while Cự at Tỵ with Sun at Hợi is low (col 10).\",\n     \"effect\": \"Grades 寅 above 申, which the runtime does not model. Adds an exclusion 無劫空四殺. Attests an opposite-palace variant: Sun at Tỵ Mệnh with Cự at Hợi is top, which the runtime does not model. Agrees with WS3:498 that Cự Tỵ/Nhật Hợi is bad. Col 10: Sun at Thân with Cự joining is ordinary.\",\n     \"qingCounterpart\": \"WS1:557 巨日同宫官封三代 — commentary absent in WS1 (WS1 has the verse only)\",\n     \"status\": \"AI single-pass visual transcription (W1), not human-verified; [?]/[A/B] marks are unresolved.\"\n    }\n   ],",
+      "role": "comparative research summary of W1 Cốt Tủy Phú commentary on Cự Nhật Đồng Cung (Dần vs Thân grading, no-sát caveat, opposite-palace variants)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "P3C-07-01",
+      "unitId": "P3:formation:cu_nhat_dong_cung:1",
+      "definitionId": "FD-V07A",
+      "formationId": "combo_07",
+      "formationName": "Cự Nhật Đồng Cung",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "cu_mon",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "thai_duong"
+        ],
+        "cohostMode": "ALL_IN_TARGET_PALACE"
+      },
+      "polarity": "FAVOURABLE",
+      "valence": "FAVOURABLE",
+      "passageDigest": "92f5e2400be292d5b760020719797ed802624e53327982e3f30d3d284958b550",
+      "definitionDigestV1": "8efc1e4d77394a4b83a29221a76565129db1a43a11737274cb1cf4041cbf967f",
+      "comparativeWitnesses": [
+        "COMP-D2-MEMO-48",
+        "COMP-SCOPE005-ADV-69",
+        "COMP-DELTA-C07",
+        "COMP-W1-GUSUI-F-106-108",
+        "COMP-DELTA-C07-W1"
+      ],
+      "editorialVersion": "p3-fd-v07a-cu-nhat-dong-cung-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-D2/1#D2-DIGEST",
+          "MDC-D2/1#D2-STRUCT",
+          "MDC-D2/1#D2-UNIT",
+          "MDC-D2P3/1#D2P-3"
+        ],
+        "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+        "d2p3AdoptionRecordSha256": "3f9a2ea21be496e0725c381168471a2a87304188d89f9dbcf805b55302a50bb2"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo sách ghi, cung Mệnh có Cự Môn và Thái Dương tọa thủ đồng cung gọi là cách Cự Nhật đồng cung, quan phong tam đại. Sách chép người có cách này từ đời ông, đời cha đã vinh hiển và liên tục ba đời đều có danh giá."
+        ],
+        "conditionVi": "Cách này áp dụng khi cung Mệnh có cả hai sao Cự Môn và Thái Dương đồng cung tọa thủ. Đoạn nguồn không đặt thêm điều kiện về chi cung, thiên can năm sinh hay sao phụ trợ đi kèm.",
+        "exclusionVi": "Đoạn Phú giải trang 88 không nêu điều kiện phá cách riêng hay ngoại lệ miễn trừ nào; các điều kiện phá cách hoặc biến cách ngoài đoạn nguồn hiện chưa được xác định và không tự động áp dụng.",
+        "cautionVi": "Đây là lời cổ thư mô tả một cách cục truyền thống về gia thế và danh vị, không phải lời khẳng định hay dự báo chắc chắn về hoàn cảnh gia đình hay địa vị của một cá nhân cụ thể.",
+        "detailVi": "Đoạn Phú giải trang 88 chép câu phú về cách Cự Nhật đồng cung với ý nghĩa danh giá nối tiếp ba đời, giải thích điều kiện là cung Mệnh có Cự Môn và Thái Dương đồng cung tọa thủ. Theo phép an sao trên lá số, Cự Môn và Thái Dương chỉ đồng cung tại hai cung Dần và Thân; đây là hệ quả tự nhiên của phép an sao chứ không phải điều kiện hạn chế do đoạn sách đặt thêm. Cần lưu ý phạm vi nguồn: diễn giải này chỉ phản ánh riêng đoạn Phú giải trang 88 của Tử Vi Đẩu Số Tân Biên (xét cung Mệnh có Cự Nhật đồng cung mà không phân bậc riêng giữa Dần và Thân), trong khi Tử Vi Đẩu Số Toàn Thư và một số truyền bản khác còn ghi nhận các biến thể khác nhau về phạm vi và mức độ (như phân bậc giữa cung Dần và cung Thân, mở rộng sang cung Quan Lộc, xét thế chiếu đối cung hoặc lưu ý tránh sát tinh) hiện được giữ tách biệt, không gộp lẫn vào lời luận đơn nguồn này.",
+        "relationNoticeVi": "Lời luận cách cục này chỉ theo riêng một nguồn là Tử Vi Đẩu Số Tân Biên (Phú giải trang 88), giữ tách biệt với các biến thể khác về cung Dần hay Thân, cung Quan Lộc hoặc thế chiếu đối cung trong Tử Vi Đẩu Số Toàn Thư và các truyền bản khác. Lời luận đứng độc lập bên cạnh các lời luận đơn tinh của Cự Môn và Thái Dương tại cung Mệnh khi có diễn giải đã phát hành; hệ thống hiển thị song song theo đúng nguồn, không cộng trừ điểm số và không làm mất hiệu lực các lời luận khác.",
+        "attributionVi": "Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang), phần Phú giải, trang 88.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "a0a1d2499bf2eacf1191a71309975971d43ccc07bd3d254d78693a2a596abb7b",
+          "sourceIds": [
+            "T1-PHU-GIAI-88"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "2f0690f177332826ce0181b731e09e1a9ced69a71c47be6d51a8e7463bb244e8",
+          "sourceIds": [
+            "T1-PHU-GIAI-88",
+            "T1-DECISION-07",
+            "D2P3-CONTRACT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "af832139f8b553051b57ccebca6c9668351c152fb7345f10b5d2aa78821f0c32",
+          "sourceIds": [
+            "T1-PHU-GIAI-88",
+            "T1-DECISION-07"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "19039a31b12e7b6c860a32e7922fdb4a4cc5a526a157a1dff19afd056a134873",
+          "sourceIds": [
+            "T1-PHU-GIAI-88",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "a464ed599e024c4786ecf2f7fd105cd07a1e2cc93c58f22cc9ab0be9b345f3c6",
+          "sourceIds": [
+            "T1-PHU-GIAI-88",
+            "T1-DECISION-07",
+            "D2P3-CONTRACT",
+            "COMP-D2-MEMO-48",
+            "COMP-SCOPE005-ADV-69",
+            "COMP-DELTA-C07",
+            "COMP-W1-GUSUI-F-106-108",
+            "COMP-DELTA-C07-W1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "e63c6887500e2022228b5e8bd19b443f7ac453d77d390823519a94dec6b87ac6",
+          "sourceIds": [
+            "T1-PHU-GIAI-88",
+            "D2-CONTRACT",
+            "D2P3-CONTRACT",
+            "EDITORIAL-POLICY",
+            "COMP-D2-MEMO-48",
+            "COMP-SCOPE005-ADV-69",
+            "COMP-DELTA-C07",
+            "COMP-W1-GUSUI-F-106-108"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "424db7852599c2023cfdd96dff33b4794f04f65c6e3e9dc20afa972bad4fa9c1",
+          "sourceIds": [
+            "T1-PHU-GIAI-88",
+            "T1-DECISION-07"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "T1-PHU-GIAI-88",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [
+        {
+          "locator": "publicContent.sourceExplanationVi",
+          "severity": "INFO",
+          "text": "Single-source scope (Tử Vi Đẩu Số Tân Biên, Phú giải trang 83), unencoded phá cách/biến cách/cứu giải gaps, and the FD-V12A Sửu/Mùi resolution of T1-DECISION-12 are properly disclosed in compliance with MDC-D2/1 and MDC-D2P3/1; a future comparative revision could optionally mention that Tử Vi Đẩu Số Toàn Thư also records a broader Tứ Mộ (Thìn/Tuất and Sửu/Mùi, thủ/chiếu) reading without altering this single-source predicate."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent Antigravity editorial review session Conversation ID 53d61db0-8827-481c-bbae-4c81277d0ee6, profile carbon-high-editorial, model gemini-4-carbon-high, rubric b3-ai-editorial-rubric/1; inspected bundle v3u-UDM6Zm9ybWF0aW9uOnRoYW1fdnVfZG9uZ19oYW5oOjE.json (reviewedDigest c77424f2e73028b4019bade55f25dc9d6d6436869462fca75a7fa2be32117ae1, definitionDigestV1 3f8bc2004c2dbfc3e42a16afdb3bbd9072e5c7c6269e8cfc54f717732b4c3f8d) and cross-checked docs/knowledge/passages/tham-vu-dong-hanh/span.txt (lines 1-2, T1-PHU-GIAI-83), docs/knowledge/decisions/tham-vu-dong-hanh.json (T1-DECISION-12), docs/knowledge/reviews/tham-vu-dong-hanh/review-a.json, docs/knowledge/reviews/tham-vu-dong-hanh/review-b.json, backend/src/knowledge/semantics/formationsV3/catalogV2.js (lines 87-94), docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_D2P3.md, docs/planning/adoption/records-2026-12-07/PHASE3-SCOPE005.adversarial-review.md (lines 56-77), docs/planning/adoption/pending/D2/D2.decision-record.md, and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.",
+  "reviewedAt": "2026-12-07T16:50:00Z",
+  "reviewedDigest": "c77424f2e73028b4019bade55f25dc9d6d6436869462fca75a7fa2be32117ae1",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDM6Zm9ybWF0aW9uOnRoYW1fdnVfZG9uZ19oYW5oOjE",
+  "summary": "Approved across all seven b3-ai-editorial-rubric/1 dimensions. P3:formation:tham_vu_dong_hanh:1 (FD-V12A, Tham Vũ Đồng Hành) faithfully reflects the pre-existing committed span T1-PHU-GIAI-83 (Tử Vi Đẩu Số Tân Biên, Phú giải trang 83) with zero new Tân Biên text under OD-SRC-TB-01. conditionVi and sourceExplanationVi match FD-V12A exactly (Mệnh at Sửu or Mùi with Tham Lang and Vũ Khúc co-resident, preserving both Sửu and Mùi per the source), exclusionVi honestly discloses undetermined phá cách/biến cách/cứu giải outside the source, polarity and late-life nuance (về già có uy quyền) are preserved faithfully, cautionVi upholds Rule G non-prediction framing, relationNoticeVi preserves D2-R6/D2-R7 parallel peer display with zero raw internal tokens or rights wording, and sourceAuthentication and rights remain UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

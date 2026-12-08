@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.sourceExplanationVi (editorialDefinition.editorial.detailVi)",
+          "severity": "INFO",
+          "text": "sourceExplanationVi accurately paraphrases the classical commentary in w1_tongyuan_E.txt:168 ('如安命在丑左輔在子右弼在寅宮九月十一月生者是也'). As a minor astronomical note, lunar month 9 places Tả Phù at Tý and Hữu Bật at Dần whereas month 11 swaps them (Tả Phù at Dần, Hữu Bật at Tý); both satisfy unordered flank_split around Sửu, and the Vietnamese text faithfully reports the classical gloss as written."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent Antigravity editorial review session Conversation ID cb918ae9-167b-4b0e-8807-2955dddbc351, profile carbon-high-editorial, model gemini-4-carbon-high, rubric b3-ai-editorial-rubric/1; inspected bundle v3u-UDM6Zm9ybWF0aW9uOnBodV9iYXRfZ2lhcF9tZW5oOjE.json (reviewedDigest ba2df78f16439ec94b16f7f2d1f8aed14017c50370d4864a9b9984d4a6e2517e, definitionDigestV1 5a88aaae8fe593f6239f137f1ae9ea26de61240287b3652a0b352229d2a3999a) and cross-checked repo-relative primary texts and governance docs: docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:164-168, docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt:20-25, docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_B.txt:16-21, docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json:243-255, backend/src/knowledge/semantics/formationsV3/catalogW1.js:33-93, docs/planning/adoption/pending/D2/D2.decision-record.md, docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, and docs/tuvi/RELEASE_GOVERNANCE_V2.md.",
+  "reviewedAt": "2026-12-07T17:13:00Z",
+  "reviewedDigest": "ba2df78f16439ec94b16f7f2d1f8aed14017c50370d4864a9b9984d4a6e2517e",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDM6Zm9ybWF0aW9uOnBodV9iYXRfZ2lhcF9tZW5oOjE",
+  "summary": "Independent default-tier editorial review of P3:formation:phu_bat_giap_menh:1 (W3-PURE-01-PATTERNS-19 / patterns-19, Phụ Bật Giáp Mệnh, candidate RF-P1-W1-patterns-19) PASSED all seven b3-ai-editorial-rubric/1 dimensions and is APPROVED. Every public statement and sentenceMap citation matches the Ming W1 Tử Vi Đẩu Số Toàn Thư primary witnesses: quyển 5 (w1_tongyuan_E.txt:168) and two independent blind reads of quyển 2 Luận Giáp Quý Cách (w1_shisi_A.txt:21-25, w1_shisi_B.txt:17-21). conditionVi matches the flank_split AST around Mệnh and accurately states the verified an-sao geometry (Sửu or Mùi only). Favourable polarity ('sáu cách Giáp Quý', 'không hiển quý thì cũng giàu lớn') is preserved faithfully alongside Rule G non-prediction caution, explicit disclosure of unspecified breaking/variant conditions, honest disclosure of single-pass/blind-read AI transcription status without expert woodblock collation, clean idiomatic Vietnamese, zero raw internal IDs or rights wording, canonical unverified-source disclosure, and UNRESOLVED authentication and rights statuses.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

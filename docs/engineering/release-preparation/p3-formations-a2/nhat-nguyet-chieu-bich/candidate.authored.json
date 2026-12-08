@@ -1,0 +1,233 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "p3-a2-nhat-nguyet-chieu-bich",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Phase A2 formation release-preparation package for W3-PURE-07-DINGFU-05 (Nhật Nguyệt Chiếu Bích, candidate RF-P1-W1-dingfu-05). WITHHELD and INERT until an independent registered AI editorial review approves the exact contentDigest.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti1",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "W3-PURE-07-DINGFU-05",
+    "formationId": "dingfu-05",
+    "formationName": "Nhật Nguyệt Chiếu Bích",
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1.js",
+    "definitionDigestV1": "26efa3afeb29ed6149edafabd17dda7b37c6ca720e67bedc5a99f88f263a5389",
+    "tier": "TIER_2_W1"
+  },
+  "sources": [
+    {
+      "id": "W1-DINGJU-C-31",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "startLine": 31,
+      "endLine": 31,
+      "sha256": "84c6335fe19185332e5e587997e92a8d6aae7e1d12db6512f65bdcc6a0d0d871",
+      "fullFileSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "10 日月照壁〔日月臨田宅宮是也喜居墓庫〕金燦光輝〔太陽單守命在午宮是也〕",
+      "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, Định Phú Cục, Nhật Nguyệt Chiếu Bích)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-EXEC-SPECS",
+      "path": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
+      "sha256": "8ee863f097f83d931604d6c3e902344204f1cf7b0bc0b3e61ea6edd7d0b2c81c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "machine-verified pure-geometry executable formation specs (pureGeometrySpecs7)"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    },
+    {
+      "id": "W1-DINGJU-C-79-82",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "startLine": 79,
+      "endLine": 82,
+      "sha256": "3a3abe998e1e53766b567e4826d2673c1d1ad5853bf0f5e15c575476b17c59c4",
+      "fullFileSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "7 〔假如水土生人墓庫在辰若與財帛同度為財庫與官祿同為官庫與祿存同為天庫耗殺同為空庫遷移同為破〕(note continues on L col1)\n\n== 冊1 frame 55 L (margin: 紫微斗數全書 卷之二, leaf 二十七?) ==\n1 〔庫凡辰戌丑未為四墓庫此亦屬納音而論〕",
+      "role": "companion W1 Toàn Thư quyển 2 Thái Vi Phú commentary recording four-branch Tứ Mộ and nạp-âm Mộ Khố readings",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "COMP-SOURCE-FINDINGS-18",
+      "path": "docs/knowledge/research/SOURCE_FINDINGS.md",
+      "startLine": 18,
+      "endLine": 18,
+      "sha256": "9d67a09a92b986dab27bec72805ea7fcc216c6d27774c8781941f61592ff74f5",
+      "fullFileSha256": "84724b1bef30a637cf24ae904c0b190c077da648675db671ee4f7bf92afc071a",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "Additional cross-check: same PDF §19.1.5, printed page **229** (zero-based index **228**) describes the symmetrical opposite-palace conjunction under Nhật Nguyệt Chiếu Bích. Link: https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf#page=229 .",
+      "role": "committed comparative source finding noting Tân Biên §19.1.5 opposite-palace Nhật Nguyệt Chiếu Bích",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "COMP-SOURCE-FINDINGS-40",
+      "path": "docs/knowledge/research/SOURCE_FINDINGS.md",
+      "startLine": 40,
+      "endLine": 40,
+      "sha256": "965fe321cbfc94de0cb757509e327616fc113086b1bd032c9b6144b6e1a734cc",
+      "fullFileSha256": "84724b1bef30a637cf24ae904c0b190c077da648675db671ee4f7bf92afc071a",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "| Same-PDF §19.1.5 page 229 | Sửu: both luminaries at Mùi; Mùi: both at Sửu | Source-internal cross-reference |",
+      "role": "committed comparative source finding noting Tân Biên §19.1.5 Sửu/Mùi opposite-palace symmetry",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "COMP-CROSS-SCHOOL-1391-1394",
+      "path": "docs/engineering/classical-source-research/cross-school-comparative-v1/cross-school-disputes.json",
+      "startLine": 1391,
+      "endLine": 1394,
+      "sha256": "381453e7768c945b9131a56456f3180e592590ab4473f6f21a98ae1a1964bafc",
+      "fullFileSha256": "01d966dfc4dd1766f4462b254a4a8a3b4e0b772ae01609d9c321b176422d66fa",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "              \"disputeId\": \"AX5-02-A\",\n              \"parties\": [\"nam_phai_quanshu (J2:602 Tử Tức only)\", \"trung_chau (universal 借星安宮)\", \"bac_phai (借星不借干)\", \"vn_tam_hop (V1/T1 Tam Không)\"],\n              \"summary\": \"Only Tử Tức J2:602 authorizes opposite-palace borrowing in Toàn Thư, whereas Trung Châu borrows all stars universally, Bắc Phái denies Phi Hóa borrowing, and VN Tam Hợp leans on V1 borrowing or T1 Tam Không / Nhật Nguyệt Chiếu Bích.\",\n              \"evidenceClass\": \"B3_VERIFIED_REPO_FACT\"",
+      "role": "committed cross-school dispute record documenting Vietnamese Tam Hợp opposite-palace Nhật Nguyệt Chiếu Bích",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "RF-P1-W1-dingfu-05",
+      "unitId": "P3:formation:nhat_nguyet_chieu_bich:1",
+      "definitionId": "W3-PURE-07-DINGFU-05",
+      "formationId": "dingfu-05",
+      "formationName": "Nhật Nguyệt Chiếu Bích",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "thai_duong",
+        "functionPalaceId": "dien_trach",
+        "cohostStarIds": [
+          "thai_am"
+        ],
+        "cohostMode": "ALL_IN_TARGET_PALACE"
+      },
+      "polarity": "FAVOURABLE",
+      "valence": "FAVOURABLE",
+      "passageDigest": "84c6335fe19185332e5e587997e92a8d6aae7e1d12db6512f65bdcc6a0d0d871",
+      "definitionDigestV1": "26efa3afeb29ed6149edafabd17dda7b37c6ca720e67bedc5a99f88f263a5389",
+      "comparativeWitnesses": [
+        "COMP-SOURCE-FINDINGS-18",
+        "COMP-SOURCE-FINDINGS-40",
+        "COMP-CROSS-SCHOOL-1391-1394"
+      ],
+      "editorialVersion": "p3-w1-dingfu-05-nhat-nguyet-chieu-bich-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-D2/1#D2-DIGEST",
+          "MDC-D2/1#D2-STRUCT",
+          "MDC-D2/1#D2-UNIT"
+        ],
+        "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo mục Định Phú Cục trong Tử Vi Đẩu Số Toàn Thư, khi Thái Dương và Thái Âm cùng đóng tại cung Điền Trạch thì thành cách Nhật Nguyệt Chiếu Bích, được xếp vào nhóm phú cách; cổ văn ghi chú thêm rằng cách này ưa đóng tại đất Mộ Khố."
+        ],
+        "conditionVi": "Cách này áp dụng theo Tử Vi Đẩu Số Toàn Thư khi cung Điền Trạch có cả hai sao Thái Dương và Thái Âm đồng cung tọa thủ. Theo cấu trúc an sao trên lá số, Thái Dương và Thái Âm chỉ đồng cung tại hai cung Sửu và Mùi. Nếu hiểu đất Mộ Khố theo bốn địa chi Tứ Mộ (Thìn, Tuất, Sửu, Mùi) thì mọi trường hợp đồng cung đều tự nhiên rơi vào đất Mộ Khố; còn cách hiểu Mộ Khố riêng theo ngũ hành nạp âm năm sinh (cũng được nhắc ở chú giải khác trong cùng quyển 2 Toàn Thư) hiện chưa được mã hóa thành điều kiện sàng lọc.",
+        "exclusionVi": "Đoạn nguồn mục Định Phú Cục không ghi điều kiện phá cách riêng hay ngoại lệ miễn trừ; các trạng thái phá cách, biến cách hoặc cứu giải hiện chưa được xác định từ đoạn nguồn này.",
+        "cautionVi": "Đây là lời phân loại phú cách theo mục Định Phú Cục của Tử Vi Đẩu Số Toàn Thư, hoàn toàn không phải lời khẳng định hay dự báo chắc chắn về điền sản, nhà đất hay tài sản của một cá nhân cụ thể.",
+        "detailVi": "Nguyên văn mục Định Phú Cục trong Tử Vi Đẩu Số Toàn Thư giải thích ngắn gọn Nhật Nguyệt Chiếu Bích là Thái Dương và Thái Âm cùng đóng tại cung Điền Trạch, kèm lời chú ưa đóng tại đất Mộ Khố. Về hình học an sao, Thái Dương và Thái Âm chỉ đồng cung tại Sửu hoặc Mùi; cách hiểu theo bốn cung Tứ Mộ (Thìn, Tuất, Sửu, Mùi) trùng khớp tự nhiên với hai cung này, trong khi chú giải Thái Vi Phú ở cùng quyển 2 còn ghi thêm cách xét Mộ Khố theo nạp âm hiện chưa được mã hóa. Cần lưu ý khác biệt lớn giữa các truyền phái: trong khi Tử Vi Đẩu Số Toàn Thư quy định Thái Dương và Thái Âm đồng cung tọa thủ ngay tại cung Điền Trạch, thì Tử Vi Đẩu Số Tân Biên và truyền thống Tam Hợp Việt Nam lại thường hiểu Nhật Nguyệt Chiếu Bích là cung Điền Trạch an tại Sửu hoặc Mùi đón Thái Dương và Thái Âm đồng cung từ cung đối diện chiếu về. Diễn giải này giữ nguyên định nghĩa đồng cung tại Điền Trạch của bản cổ văn Toàn Thư và nêu rõ khác biệt giữa các hệ sách mà không gộp lẫn.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cung Điền Trạch và đứng độc lập song song với các lời luận đơn tinh của Thái Dương và Thái Âm tại cung Điền Trạch khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn quyển 2, mục Định Phú Cục, cách Nhật Nguyệt Chiếu Bích).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "248a6377dc868368a5ae3d1d83504c65f3518a69d55e68fe38600c55c28676f4",
+          "sourceIds": [
+            "W1-DINGJU-C-31"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "780f3b8a54016255bdecc8d72c742c42719cfb934e3f88079fd60f7580773fb1",
+          "sourceIds": [
+            "W1-DINGJU-C-31",
+            "W1-DINGJU-C-79-82",
+            "W1-EXEC-SPECS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "767e4e1455c36574039c85f2a9a9e342aafd458318388e93ad1f663b232989fd",
+          "sourceIds": [
+            "W1-DINGJU-C-31"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "6f33ca03559d0c28b60719966b5f9e0d6bcaa1742f3ca44c1610d575715cefd4",
+          "sourceIds": [
+            "W1-DINGJU-C-31",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "743051cf8fb4b76cdf1cb70a6b7442b328c612c3bdd6d7a0aa0494989d589db3",
+          "sourceIds": [
+            "W1-DINGJU-C-31",
+            "W1-DINGJU-C-79-82",
+            "EDITORIAL-POLICY",
+            "COMP-SOURCE-FINDINGS-18",
+            "COMP-SOURCE-FINDINGS-40",
+            "COMP-CROSS-SCHOOL-1391-1394"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "badcdfc5e512818bb2d2f1a760fa9b1f9dc7a709f164703bba689d1f1f9dd41c",
+          "sourceIds": [
+            "W1-DINGJU-C-31",
+            "D2-CONTRACT",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "89547bd3f411cfa398cdacec3ff176ab9032af65d1c431566f532a02dd7294b4",
+          "sourceIds": [
+            "W1-DINGJU-C-31"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "W1-DINGJU-C-31",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "p3-a2-phu-bat-giap-menh",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Phase A2 formation release-preparation package for W3-PURE-01-PATTERNS-19 (Phụ Bật Giáp Mệnh, candidate RF-P1-W1-patterns-19). WITHHELD and INERT until an independent registered AI editorial review approves the exact contentDigest.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti1",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "W3-PURE-01-PATTERNS-19",
+    "formationId": "patterns-19",
+    "formationName": "Phụ Bật Giáp Mệnh",
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1.js",
+    "definitionDigestV1": "5a88aaae8fe593f6239f137f1ae9ea26de61240287b3652a0b352229d2a3999a",
+    "tier": "TIER_2_W1"
+  },
+  "sources": [
+    {
+      "id": "W1-TONGYUAN-E-168",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+      "startLine": 168,
+      "endLine": 168,
+      "sha256": "9a07a9dc2b6364f0571672146f5a1aa8bc546c04ece251502867cd278c820f3e",
+      "fullFileSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "2 左右夾命為貴格〔如安命在丑左輔在子右弼在寅宮九月十一月生者是也不貴則大富〕",
+      "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, Tả Hữu Giáp Mệnh)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-SHISI-A-21-25",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+      "startLine": 21,
+      "endLine": 25,
+      "sha256": "1c6b127083dab4a43ce6869a149dad5275be5711fb4edba13b11713618ca41b7",
+      "fullFileSha256": "3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "9 論夾貴格者有六有紫府夾命有日月夾命有昌曲夾命有\n10 魁鉞夾命有左右夾命有科權祿夾命皆為夾貴格不貴\n\n== 冊1 frame 61 L (margin: 紫微斗數全書 卷之二 二十三) ==\n1 即當大富",
+      "role": "primary W1 blind-read span (Tử Vi Đẩu Số Toàn Thư quyển 2, Luận Giáp Quý Cách)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-SHISI-B-17-21",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_B.txt",
+      "startLine": 17,
+      "endLine": 21,
+      "sha256": "7dba1a3a18d6437d28337e3cf7d4cf41d58d836c211af5ec3159e1a999f05a85",
+      "fullFileSha256": "5de1f92f894955a62680ccd6622f89ce5de7c881e8fb5250541a088542d486da",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "6 論夾貴格者有六有紫府夾命有日月夾命有昌曲夾命有\n7 魁鉞夾命有左右夾命有科權祿夾命皆為夾貴格不貴\n\n== 冊1 frame 61 L (margin: 紫微斗數全書 卷之二 二十[三?]) ==\n1 即當大富",
+      "role": "independent W1 blind-read confirmation span (Tử Vi Đẩu Số Toàn Thư quyển 2, Luận Giáp Quý Cách)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-EXEC-SPECS",
+      "path": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
+      "sha256": "8ee863f097f83d931604d6c3e902344204f1cf7b0bc0b3e61ea6edd7d0b2c81c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "machine-verified pure-geometry executable formation specs (pureGeometrySpecs7)"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "RF-P1-W1-patterns-19",
+      "unitId": "P3:formation:phu_bat_giap_menh:1",
+      "definitionId": "W3-PURE-01-PATTERNS-19",
+      "formationId": "patterns-19",
+      "formationName": "Phụ Bật Giáp Mệnh",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "ta_phu",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "huu_bat"
+        ],
+        "cohostMode": "FLANK_SPLIT_AROUND_TARGET"
+      },
+      "polarity": "FAVOURABLE",
+      "valence": "FAVOURABLE",
+      "passageDigest": "9a07a9dc2b6364f0571672146f5a1aa8bc546c04ece251502867cd278c820f3e",
+      "definitionDigestV1": "5a88aaae8fe593f6239f137f1ae9ea26de61240287b3652a0b352229d2a3999a",
+      "comparativeWitnesses": [],
+      "editorialVersion": "p3-w1-patterns-19-phu-bat-giap-menh-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-D2/1#D2-DIGEST",
+          "MDC-D2/1#D2-STRUCT",
+          "MDC-D2/1#D2-UNIT"
+        ],
+        "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư, khi Tả Phù và Hữu Bật chia nhau đóng ở hai cung liền kề giáp cung Mệnh thì gọi là cách Phụ Bật Giáp Mệnh (cũng gọi Tả Hữu Giáp Mệnh). Cổ văn xếp đây vào nhóm sáu cách Giáp Quý và ghi rằng người có cách này không hiển quý thì cũng giàu lớn."
+        ],
+        "conditionVi": "Cách này áp dụng khi Tả Phù và Hữu Bật nằm ở hai cung liền kề phía trước và phía sau cung Mệnh, mỗi bên một sao. Theo phép an sao, thế giáp này chỉ phát sinh khi cung Mệnh an tại Sửu hoặc Mùi.",
+        "exclusionVi": "Các đoạn nguồn trích dẫn trong Tử Vi Đẩu Số Toàn Thư không ghi điều kiện phá cách riêng; các trạng thái phá cách, biến cách hoặc cứu giải hiện chưa được xác định từ đoạn nguồn này.",
+        "cautionVi": "Đây là lời cổ thư chép về một cách cục truyền thống thuộc nhóm Giáp Quý, hoàn toàn không phải lời khẳng định chắc chắn về tài sản hay địa vị của một cá nhân cụ thể.",
+        "detailVi": "Trong Tử Vi Đẩu Số Toàn Thư, lời chú dẫn ví dụ cung Mệnh tại Sửu có Tả Phù tại Tý và Hữu Bật tại Dần (tương ứng người sinh tháng Chín hoặc tháng Mười Một âm lịch), đồng thời mục Luận Giáp Quý Cách ở quyển 2 cũng liệt kê Tả Hữu Giáp Mệnh trong sáu cách Giáp Quý với câu luận không quý thì đại phú. Một đoạn chép nguồn hiện dựa trên bản phiên âm cổ văn một lượt và hai bản đọc đối chiếu chưa qua hiệu đính chuyên gia trực tiếp trên bản khắc gốc.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh và đứng độc lập song song với các lời luận đơn tinh của các chính tinh hoặc phụ tinh tại cung Mệnh khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu tính chất cát hung của các sao khác.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn quyển 5, phần giải cách Tả Hữu Giáp Mệnh; đối chiếu quyển 2, mục Luận Giáp Quý Cách).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "a504e79e7040c32fa704a15e0e31027d2896a9349361446c76c32a0cd2c9aaa3",
+          "sourceIds": [
+            "W1-TONGYUAN-E-168",
+            "W1-SHISI-A-21-25",
+            "W1-SHISI-B-17-21"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "a8e3e7377862fc4f2530cc793e5531586edcaef0f3d475672ba91d06863fb7aa",
+          "sourceIds": [
+            "W1-TONGYUAN-E-168",
+            "W1-SHISI-A-21-25",
+            "W1-EXEC-SPECS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "9860534ae1230829152a04c97bdf3a2d0f3c3a0cac65e701a6cb2272b4ee412c",
+          "sourceIds": [
+            "W1-TONGYUAN-E-168",
+            "W1-SHISI-A-21-25"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "982306805cb4b1a1ff67a7cfb422ab1c3c914f398c218cc2424c3449eb40625b",
+          "sourceIds": [
+            "W1-TONGYUAN-E-168",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "39f67d620aab6330603f132dc058ad82827f5f930dec3e2b367300446ec970b4",
+          "sourceIds": [
+            "W1-TONGYUAN-E-168",
+            "W1-SHISI-A-21-25",
+            "W1-SHISI-B-17-21"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "c134abbd01ac098dfc3e4db33e9e82990b5a622309dc22bb049a30f167e67a85",
+          "sourceIds": [
+            "W1-TONGYUAN-E-168",
+            "D2-CONTRACT",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "8b717ba5bffe47565ad6041d9e53b6ed00f94d5c7d23f3e19619e032bcd11a80",
+          "sourceIds": [
+            "W1-TONGYUAN-E-168",
+            "W1-SHISI-A-21-25"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "W1-TONGYUAN-E-168",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}
