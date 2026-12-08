@@ -1,0 +1,78 @@
+{
+  "schema": "b3.formation-engine-cast-witnesses/1",
+  "formationId": "dinggui-01",
+  "definitionId": "W3-GATED-04-DINGGUI-01",
+  "candidateId": "RF-P1-W1-dinggui-01",
+  "unitId": "P3:formation:nhat_nguyet_giap_menh:1",
+  "eligibilityBucket": "BUCKET_B",
+  "provenanceKind": "ENGINE_CAST",
+  "calendarConvention": "b3-vietnamese-utc7/v1",
+  "calendarCertainty": "COMPUTED",
+  "publication": "WITHHELD",
+  "interpretationAllowed": false,
+  "witnesses": [
+    {
+      "witnessId": "DINGGUI-01-POS-1",
+      "kind": "POSITIVE",
+      "expectedMatch": true,
+      "birthInput": {
+        "day": 5,
+        "month": 4,
+        "year": 1970,
+        "hour": 4,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Sửu",
+        "flankLuminaries": true,
+        "khongVong": false,
+        "benefics": [
+          "thien_khoi"
+        ]
+      }
+    },
+    {
+      "witnessId": "DINGGUI-01-NEARMISS-1",
+      "kind": "NEAR_MISS",
+      "expectedMatch": false,
+      "birthInput": {
+        "day": 20,
+        "month": 5,
+        "year": 1970,
+        "hour": 20,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Mùi",
+        "flankLuminaries": true,
+        "khongVong": true,
+        "benefics": [
+          "ta_phu",
+          "huu_bat",
+          "thien_viet"
+        ]
+      }
+    },
+    {
+      "witnessId": "DINGGUI-01-NEG-1",
+      "kind": "NEGATIVE",
+      "expectedMatch": false,
+      "birthInput": {
+        "day": 5,
+        "month": 1,
+        "year": 1970,
+        "hour": 0,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Tí",
+        "flankLuminaries": false,
+        "khongVong": false,
+        "benefics": [
+          "huu_bat",
+          "thien_khoi"
+        ]
+      }
+    }
+  ]
+}

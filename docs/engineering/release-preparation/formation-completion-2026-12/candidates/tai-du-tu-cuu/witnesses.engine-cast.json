@@ -1,0 +1,75 @@
+{
+  "schema": "b3.formation-engine-cast-witnesses/1",
+  "formationId": "dingpin-05",
+  "definitionId": "W3-GATED-07-DINGPIN-05",
+  "candidateId": "RF-P1-W1-dingpin-05",
+  "unitId": "P3:formation:tai_du_tu_cuu:1",
+  "eligibilityBucket": "BUCKET_B",
+  "provenanceKind": "ENGINE_CAST",
+  "calendarConvention": "b3-vietnamese-utc7/v1",
+  "calendarCertainty": "COMPUTED",
+  "publication": "WITHHELD",
+  "interpretationAllowed": false,
+  "witnesses": [
+    {
+      "witnessId": "DINGPIN-05-POS-1",
+      "kind": "POSITIVE",
+      "expectedMatch": true,
+      "birthInput": {
+        "day": 5,
+        "month": 3,
+        "year": 1970,
+        "hour": 4,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Tí",
+        "thanBranch": "Thìn",
+        "menhVu": false,
+        "menhLiem": true,
+        "thanVu": true,
+        "thanLiem": false
+      }
+    },
+    {
+      "witnessId": "DINGPIN-05-NEARMISS-1",
+      "kind": "NEAR_MISS",
+      "expectedMatch": false,
+      "birthInput": {
+        "day": 12,
+        "month": 1,
+        "year": 1970,
+        "hour": 10,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Thân",
+        "thanBranch": "Ngọ",
+        "menhVu": true,
+        "menhLiem": false,
+        "thanVu": false,
+        "thanLiem": false
+      }
+    },
+    {
+      "witnessId": "DINGPIN-05-NEG-1",
+      "kind": "NEGATIVE",
+      "expectedMatch": false,
+      "birthInput": {
+        "day": 5,
+        "month": 1,
+        "year": 1970,
+        "hour": 0,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Tí",
+        "thanBranch": "Tí",
+        "menhVu": false,
+        "menhLiem": false,
+        "thanVu": false,
+        "thanLiem": false
+      }
+    }
+  ]
+}

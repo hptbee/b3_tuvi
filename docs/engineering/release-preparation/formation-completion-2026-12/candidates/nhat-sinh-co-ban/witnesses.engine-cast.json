@@ -1,0 +1,66 @@
+{
+  "schema": "b3.formation-engine-cast-witnesses/1",
+  "formationId": "dingpin-06",
+  "definitionId": "W3-GATED-08-DINGPIN-06",
+  "candidateId": "RF-P1-W1-dingpin-06",
+  "unitId": "P3:formation:nhat_sinh_co_ban:1",
+  "eligibilityBucket": "BUCKET_B",
+  "provenanceKind": "ENGINE_CAST",
+  "calendarConvention": "b3-vietnamese-utc7/v1",
+  "calendarCertainty": "COMPUTED",
+  "publication": "WITHHELD",
+  "interpretationAllowed": false,
+  "witnesses": [
+    {
+      "witnessId": "DINGPIN-06-POS-1",
+      "kind": "POSITIVE",
+      "expectedMatch": true,
+      "birthInput": {
+        "day": 20,
+        "month": 1,
+        "year": 1970,
+        "hour": 20,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Mão",
+        "phaQuan": true,
+        "brightness": "H"
+      }
+    },
+    {
+      "witnessId": "DINGPIN-06-NEARMISS-1",
+      "kind": "NEAR_MISS",
+      "expectedMatch": false,
+      "birthInput": {
+        "day": 26,
+        "month": 1,
+        "year": 1970,
+        "hour": 18,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Thìn",
+        "phaQuan": true,
+        "brightness": "Đ"
+      }
+    },
+    {
+      "witnessId": "DINGPIN-06-NEG-1",
+      "kind": "NEGATIVE",
+      "expectedMatch": false,
+      "birthInput": {
+        "day": 5,
+        "month": 1,
+        "year": 1970,
+        "hour": 0,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Tí",
+        "phaQuan": false,
+        "brightness": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "formation-completion-2026-12-nhat-nguyet-giap-menh",
+  "eligibilityBucket": "BUCKET_B",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Phase 3.1/3.2 formation release-preparation package for W3-GATED-04-DINGGUI-01 (Nhật Nguyệt Giáp Mệnh, candidate RF-P1-W1-dinggui-01, BUCKET_B). WITHHELD and INERT until applicable domain authority wiring and an independent registered AI editorial review (b3-release-policy/3 carbon-high-editorial) approve the exact contentDigest.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti2",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "W3-GATED-04-DINGGUI-01",
+    "formationId": "dinggui-01",
+    "formationName": "Nhật Nguyệt Giáp Mệnh",
+    "catalogPath": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
+    "definitionDigestV1": null,
+    "tier": "BUCKET_B_SCOPE_006"
+  },
+  "sources": [
+    {
+      "id": "W1-DINGJU-C-35",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "startLine": 35,
+      "endLine": 35,
+      "sha256": "af9caec2818b352fa23f4da4f274490c2ec2191872b4b908d67bb317ce35a69b",
+      "fullFileSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "2 日月夾命〔不坐空亡更遇本宮有吉星是也〕日出扶桑〔日在卯守命是也守官祿宮亦然〕",
+      "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, Định Quý Cục, Nhật Nguyệt Giáp Mệnh)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-EXEC-SPECS",
+      "path": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
+      "sha256": "8ee863f097f83d931604d6c3e902344204f1cf7b0bc0b3e61ea6edd7d0b2c81c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "machine-verified formation executable specs (ast-v3-ext-executable-specs.json)"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "RF-P1-W1-dinggui-01",
+      "unitId": "P3:formation:nhat_nguyet_giap_menh:1",
+      "definitionId": "W3-GATED-04-DINGGUI-01",
+      "formationId": "dinggui-01",
+      "formationName": "Nhật Nguyệt Giáp Mệnh",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "thai_duong",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "thai_am"
+        ],
+        "cohostMode": "FLANK_SPLIT_WITH_NO_KHONG_VONG_AND_BENEFIC"
+      },
+      "polarity": "FAVOURABLE",
+      "valence": "FAVOURABLE",
+      "passageDigest": "af9caec2818b352fa23f4da4f274490c2ec2191872b4b908d67bb317ce35a69b",
+      "definitionDigestV1": null,
+      "comparativeWitnesses": [],
+      "editorialVersion": "p3-w1-dinggui-01-nhat-nguyet-giap-menh-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-D2/1#D2-DIGEST",
+          "MDC-D2/1#D2-STRUCT",
+          "MDC-D2/1#D2-UNIT",
+          "SCOPE-006#SP-01-KHONG-VONG"
+        ],
+        "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo mục Định Quý Cục trong Tử Vi Đẩu Số Toàn Thư, khi Thái Dương và Thái Âm chia nhau giáp hai bên cung Mệnh, đồng thời bản cung Mệnh không đóng tại đất Không Vong và có cát tinh tọa thủ thì thành cách Nhật Nguyệt Giáp Mệnh, được xếp vào nhóm quý cách."
+        ],
+        "conditionVi": "Cách này áp dụng khi Thái Dương và Thái Âm chia nhau đóng ở hai cung liền kề phía trước và phía sau cung Mệnh, cung Mệnh không gặp Không Vong (Tuần, Triệt hoặc Địa Không) và có cát tinh tọa thủ tại bản cung (như Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt hoặc Lộc Tồn). Các đoạn cổ văn khác còn ghi thêm lưu ý tránh Không Kiếp, Kình, Linh và mở rộng sang cung Thân.",
+        "exclusionVi": "Cung Mệnh đóng tại đất Không Vong là điều kiện loại trừ được nêu trực tiếp trong nguyên văn mục Định Quý Cục; các trạng thái biến cách hoặc cứu giải khác hiện chưa được xác định từ đoạn nguồn này.",
+        "cautionVi": "Đây là lời phân loại quý cách theo mục Định Quý Cục trong Tử Vi Đẩu Số Toàn Thư, hoàn toàn không phải lời khẳng định hay dự báo chắc chắn về quyền quý hay tài lộc của một cá nhân cụ thể.",
+        "detailVi": "Nguyên văn mục Định Quý Cục định nghĩa ngắn gọn cách Nhật Nguyệt Giáp Mệnh với hai điều kiện đi kèm ngay tại bản cung Mệnh: không ngồi Không Vong và có cát tinh tọa thủ. Các đoạn Cốt Tủy Phú và Thông Huyền Phú trong cùng bộ sách cũng khen cách này chủ quý hiển hoặc giàu có nếu không gặp sát tinh xâm phạm.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh và đứng độc lập song song với các lời luận đơn tinh tại cung Mệnh khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, mục Định Quý Cục, mục Nhật Nguyệt Giáp Mệnh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "79f06ea4265f07cfbe7300e8f3cee22f78064a58bdb34ee810e41ba637fecb15",
+          "sourceIds": [
+            "W1-DINGJU-C-35"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "30baec97f905baee7c2c42810bc5ce2bdc7bc23c89a451ba7de71ba8cd8bf3ad",
+          "sourceIds": [
+            "W1-DINGJU-C-35",
+            "D2-CONTRACT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "fb145f86631d1bb8b9724b8479278f82e2ecdc705a0aefaebcd6079e166bfc9b",
+          "sourceIds": [
+            "W1-DINGJU-C-35"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "e3d965bbce30e9fff7a85a3fbf2bea49a6831cb16609d841da05dbe3a7f3219d",
+          "sourceIds": [
+            "W1-DINGJU-C-35",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "86b7e4eb33ee23f41a976311a3dbc068058ee16ddf0a7d4d04b91990b3d2c932",
+          "sourceIds": [
+            "W1-DINGJU-C-35"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "4675b7a98ecf8bbf2197ae3a948d46cb1aa3f6a9485f595f76a10afe0cb68fc3",
+          "sourceIds": [
+            "W1-DINGJU-C-35",
+            "D2-CONTRACT",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "9435ded47c6158f55bd3e0883871e5c4fa2018c751dad24b8d254d04b5074575",
+          "sourceIds": [
+            "W1-DINGJU-C-35"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "W1-DINGJU-C-35",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

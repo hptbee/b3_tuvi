@@ -1,0 +1,164 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "formation-completion-2026-12-nguyet-lang-thien-mon",
+  "eligibilityBucket": "BUCKET_B",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Phase 3.1/3.2 formation release-preparation package for FD-04 (Nguyệt Lãng Thiên Môn, candidate P3C-09-01, BUCKET_B). WITHHELD and INERT until applicable domain authority wiring and an independent registered AI editorial review (b3-release-policy/3 carbon-high-editorial) approve the exact contentDigest.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti2",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "FD-04",
+    "formationId": "combo_09",
+    "formationName": "Nguyệt Lãng Thiên Môn",
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+    "definitionDigestV1": "7dba51cab569f0e8d61bfc3680311bf80df91abf22ba10ac170ec26a669185de",
+    "tier": "BUCKET_B_SCOPE_006"
+  },
+  "sources": [
+    {
+      "id": "T1-19-2-11-19-5",
+      "path": "docs/knowledge/reviews/nguyet-lang-thien-mon/span.txt",
+      "startLine": 1,
+      "endLine": 5,
+      "sha256": "950bae3902afe40ca2d65daff0e20bab3fdd0e8fe9667a4804f84d45c276ee3e",
+      "fullFileSha256": "a6c82656bf92dbaf80efc9112d184cf35b732c5be3a939d3f0d1f243abb10db2",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "19.2.11. Nguyệt Lãng Thiên Môn\nCung Mệnh hay Quan Lộc an tại Hợi có Nguyệt tọa thủ (Hợi thuộc quẻ Kiền là biểu tượng của Trời nên gọi là Thiên Môn).\n19.5. Phụ luận\nPhú cục và Qúy cục trình bày sơ lược ở trên rất cần phải xa lánh Tuần, Triệt, Sát tinh và Bại tinh. Ngoại trừ Qúy cục 19.2.9 - 19.2.16 - 19.2.22 gặp Sát tinh cũng không bị chiết giảm mất sự tốt đẹp. Nếu Sát tinh sáng sủa, dĩ nhiên lại càng thêm rực rỡ.\nPhú cục và Qúy cục rất cần gặp Khoa, Quyền, Lộc hội hợp, như vậy mới được toàn mỹ.",
+      "role": "primary source-bound span (Tử Vi Đẩu Số Tân Biên, 19.2.11 + 19.5)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "P3C-09-01",
+      "unitId": "P3:formation:nguyet_lang_thien_mon:1",
+      "definitionId": "FD-04",
+      "formationId": "combo_09",
+      "formationName": "Nguyệt Lãng Thiên Môn",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "thai_am",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [],
+        "cohostMode": "BRANCH_HOI_MENH_OR_QUAN_LOC"
+      },
+      "polarity": "FAVOURABLE",
+      "valence": "FAVOURABLE",
+      "passageDigest": "950bae3902afe40ca2d65daff0e20bab3fdd0e8fe9667a4804f84d45c276ee3e",
+      "definitionDigestV1": "7dba51cab569f0e8d61bfc3680311bf80df91abf22ba10ac170ec26a669185de",
+      "comparativeWitnesses": [],
+      "editorialVersion": "p3-fd-04-nguyet-lang-thien-mon-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-D2/1#D2-DIGEST",
+          "MDC-D2/1#D2-STRUCT",
+          "MDC-D2/1#D2-UNIT",
+          "SCOPE-006#D2P-6-Q195-DIMINISHES"
+        ],
+        "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo sách ghi tại mục Quý cục trong Tử Vi Đẩu Số Tân Biên, cung Mệnh hoặc cung Quan Lộc an tại cung Hợi có Thái Âm tọa thủ gọi là cách Nguyệt Lãng Thiên Môn. Phần phụ luận kèm theo nhấn mạnh nhóm phú quý cục này rất cần xa lánh Tuần, Triệt, sát tinh, bại tinh và rất cần gặp Khoa, Quyền, Lộc hội hợp mới được toàn mỹ."
+        ],
+        "conditionVi": "Cách này áp dụng khi cung Mệnh hoặc cung Quan Lộc an tại cung Hợi và có Thái Âm tọa thủ. Đoạn nguồn Tân Biên không đặt điều kiện giới hạn theo giờ sinh ngày hay đêm; các lưu ý về giờ sinh ban đêm ở các truyền bản khác được giữ tách biệt.",
+        "exclusionVi": "Phần phụ luận mục 19.5 nêu rằng cách này cần xa lánh Tuần, Triệt, sát tinh và bại tinh để khỏi chiết giảm sự tốt đẹp; đây là yếu tố chiết giảm mức độ ở tầng vòng đời cách cục, không liệt kê danh sách sát tinh và bại tinh cố định trong đoạn nguồn nên được trình bày minh bạch thay vì loại trừ cứng. Biến cách và cứu giải chưa được xác định từ đoạn nguồn này.",
+        "cautionVi": "Đây là lời phân loại quý cục theo Tử Vi Đẩu Số Tân Biên, hoàn toàn không phải lời khẳng định hay dự báo chắc chắn về công danh, địa vị hay cuộc đời của một cá nhân cụ thể.",
+        "detailVi": "Mục 19.2.11 mô tả cung Mệnh hay cung Quan Lộc an tại Hợi có Thái Âm tọa thủ, giải thích Hợi thuộc quẻ Kiền tượng trưng cho Trời nên gọi là Thiên Môn. Phần phụ luận mục 19.5 đi kèm lưu ý cần tránh Tuần, Triệt, sát tinh, bại tinh và cần gặp Khoa, Quyền, Lộc hội hợp mới toàn mỹ. Các yếu tố chiết giảm và tăng cường này được trình bày rõ ràng như phần vòng đời đi kèm chứ không quy đổi thành điểm số.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh hoặc cung Quan Lộc và đứng độc lập song song với các lời luận đơn tinh của Thái Âm khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang), mục Quý cục 19.2.11 và Phụ luận 19.5.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "342345fa03e1f27da32617cf0245016df3d1e2eeb016b77a68160ffb12ec5268",
+          "sourceIds": [
+            "T1-19-2-11-19-5"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "41464d8e067c4b00129919e16a6eecb35eb0e58dd3d1309eb932c4834b2e9da9",
+          "sourceIds": [
+            "T1-19-2-11-19-5",
+            "D2-CONTRACT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "5f1bb80a81f83791f5f17f7f3f6c6ca901d50adddc8fe47118d702c0e3156a44",
+          "sourceIds": [
+            "T1-19-2-11-19-5"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "023be3b7af84dfa08b2324497a2fe639f43e929508da5837347e86d5fe000cb1",
+          "sourceIds": [
+            "T1-19-2-11-19-5",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "c8e6c1762a3aa11e592e921453d0db8c745816836d4c499028566e9e2ee7603b",
+          "sourceIds": [
+            "T1-19-2-11-19-5"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "eb9a9f15281fcab88d3c883075ccc27bce04a43e3a989f081701ef5148ba64de",
+          "sourceIds": [
+            "T1-19-2-11-19-5",
+            "D2-CONTRACT",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "6468a5a0f1bf892b56595ce4fc3b6b5202e44264d8b1907e56d6ad9defd0b970",
+          "sourceIds": [
+            "T1-19-2-11-19-5"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "T1-19-2-11-19-5",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

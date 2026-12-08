@@ -1,0 +1,171 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "formation-completion-2026-12-sinh-bat-phung-thoi",
+  "eligibilityBucket": "BUCKET_B",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Phase 3.1/3.2 formation release-preparation package for W3-GATED-06-DINGPIN-01 (Sinh Bất Phùng Thời, candidate RF-P1-W1-dingpin-01, BUCKET_B). WITHHELD and INERT until applicable domain authority wiring and an independent registered AI editorial review (b3-release-policy/3 carbon-high-editorial) approve the exact contentDigest.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti2",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "W3-GATED-06-DINGPIN-01",
+    "formationId": "dingpin-01",
+    "formationName": "Sinh Bất Phùng Thời",
+    "catalogPath": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
+    "definitionDigestV1": null,
+    "tier": "BUCKET_B_SCOPE_006"
+  },
+  "sources": [
+    {
+      "id": "W1-DINGJU-C-52",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "startLine": 52,
+      "endLine": 52,
+      "sha256": "479c80489176baf06f88d85f6dfb06e60eb772eeb541f0c299199a7d0005afc1",
+      "fullFileSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "7 生不逢時〔命坐空亡逢廉貞是也〕祿逢两殺〔祿坐空亡又逢空刼殺星是也〕",
+      "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, Định Bần Tiện Cục, Sinh Bất Phùng Thời)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-EXEC-SPECS",
+      "path": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
+      "sha256": "8ee863f097f83d931604d6c3e902344204f1cf7b0bc0b3e61ea6edd7d0b2c81c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "machine-verified formation executable specs (ast-v3-ext-executable-specs.json)"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "RF-P1-W1-dingpin-01",
+      "unitId": "P3:formation:sinh_bat_phung_thoi:1",
+      "definitionId": "W3-GATED-06-DINGPIN-01",
+      "formationId": "dingpin-01",
+      "formationName": "Sinh Bất Phùng Thời",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "liem_trinh",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [],
+        "cohostMode": "HOST_WITH_KHONG_VONG_AT_MENH"
+      },
+      "polarity": "ADVERSE",
+      "valence": "ADVERSE",
+      "passageDigest": "479c80489176baf06f88d85f6dfb06e60eb772eeb541f0c299199a7d0005afc1",
+      "definitionDigestV1": null,
+      "comparativeWitnesses": [],
+      "editorialVersion": "p3-w1-dingpin-01-sinh-bat-phung-thoi-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-D2/1#D2-DIGEST",
+          "MDC-D2/1#D2-STRUCT",
+          "MDC-D2/1#D2-UNIT",
+          "SCOPE-006#SP-01-KHONG-VONG"
+        ],
+        "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo mục Định Bần Tiện Cục trong Tử Vi Đẩu Số Toàn Thư, khi cung Mệnh đóng tại đất Không Vong và gặp Liêm Trinh tọa thủ thì thành cách Sinh Bất Phùng Thời, được xếp vào nhóm bần tiện cục theo phân loại cổ văn."
+        ],
+        "conditionVi": "Cách này áp dụng khi Liêm Trinh tọa thủ tại cung Mệnh và cung Mệnh đồng thời gặp Không Vong (Tuần, Triệt hoặc Địa Không tại cung Mệnh theo quy ước cấu trúc).",
+        "exclusionVi": "Đoạn nguồn mục Định Bần Tiện Cục không ghi điều kiện miễn trừ hay cứu giải riêng; các trạng thái biến cách hoặc cứu giải hiện chưa được xác định từ đoạn nguồn này.",
+        "cautionVi": "Đây là lời phân loại bần tiện cục theo mục Định Bần Tiện Cục trong Tử Vi Đẩu Số Toàn Thư, hoàn toàn không phải lời khẳng định hay dự báo chắc chắn về thời vận hay hoàn cảnh sống của một cá nhân cụ thể.",
+        "detailVi": "Nguyên văn mục Định Bần Tiện Cục định nghĩa ngắn gọn cách Sinh Bất Phùng Thời là cung Mệnh ngồi Không Vong gặp Liêm Trinh, mang hàm ý gặp nhiều trắc trở và kém thuận thời theo quan niệm cổ thư. Đoạn nguồn không kèm thêm ngoại lệ hay điều kiện phụ trợ nào khác.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh và đứng độc lập song song với các lời luận đơn tinh của Liêm Trinh tại cung Mệnh khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, mục Định Bần Tiện Cục, mục Sinh Bất Phùng Thời).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "dbf36537405f0415e652e5a794b384ca6b031f995e6e847779943a223f5a2451",
+          "sourceIds": [
+            "W1-DINGJU-C-52"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "7a2fc2e120e3997fb88d46dddf85d0b1514d78ae81b06090fcf3d8764014bb5b",
+          "sourceIds": [
+            "W1-DINGJU-C-52",
+            "D2-CONTRACT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "1e9691b924a25ceb7391cb67ac0be86f91520acbc43a6f68ccfc1faf18656f69",
+          "sourceIds": [
+            "W1-DINGJU-C-52"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "14dcac30c2cd5ede84d2de8e6b248609ad3634f267eda9245deb500e91199fce",
+          "sourceIds": [
+            "W1-DINGJU-C-52",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "1b0d6f754b8785e879812d541e5f4250fa4a168bbcfcd1c57301eeca72c63f15",
+          "sourceIds": [
+            "W1-DINGJU-C-52"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "67930ce6f22b5e42caa49b505b5f2e1d62cd907213bb7441472582ac8074d55e",
+          "sourceIds": [
+            "W1-DINGJU-C-52",
+            "D2-CONTRACT",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "536fb6dd4738b82d5f190b0af8bcf09818a3cedbe8009be6633a14a9b09c2158",
+          "sourceIds": [
+            "W1-DINGJU-C-52"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "W1-DINGJU-C-52",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

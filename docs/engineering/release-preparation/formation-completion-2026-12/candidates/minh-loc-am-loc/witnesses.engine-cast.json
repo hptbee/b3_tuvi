@@ -1,0 +1,75 @@
+{
+  "schema": "b3.formation-engine-cast-witnesses/1",
+  "formationId": "dinggui-25",
+  "definitionId": "SPEC-W3-DINGGUI-25",
+  "candidateId": "RF-P1-W1-dinggui-25",
+  "unitId": "P3:formation:minh_loc_am_loc:1",
+  "eligibilityBucket": "BUCKET_B",
+  "provenanceKind": "ENGINE_CAST",
+  "calendarConvention": "b3-vietnamese-utc7/v1",
+  "calendarCertainty": "COMPUTED",
+  "publication": "WITHHELD",
+  "interpretationAllowed": false,
+  "witnesses": [
+    {
+      "witnessId": "DINGGUI-25-POS-1",
+      "kind": "POSITIVE",
+      "expectedMatch": true,
+      "birthInput": {
+        "day": 20,
+        "month": 2,
+        "year": 1970,
+        "hour": 12,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Thân",
+        "nhiHopBranch": "Tị",
+        "menhLocTon": true,
+        "menhHoaLoc": false,
+        "nhLocTon": false,
+        "nhHoaLoc": true
+      }
+    },
+    {
+      "witnessId": "DINGGUI-25-NEARMISS-1",
+      "kind": "NEAR_MISS",
+      "expectedMatch": false,
+      "birthInput": {
+        "day": 12,
+        "month": 1,
+        "year": 1970,
+        "hour": 10,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Thân",
+        "nhiHopBranch": "Tị",
+        "menhLocTon": false,
+        "menhHoaLoc": true,
+        "nhLocTon": false,
+        "nhHoaLoc": false
+      }
+    },
+    {
+      "witnessId": "DINGGUI-25-NEG-1",
+      "kind": "NEGATIVE",
+      "expectedMatch": false,
+      "birthInput": {
+        "day": 5,
+        "month": 1,
+        "year": 1970,
+        "hour": 0,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Tí",
+        "nhiHopBranch": "Sửu",
+        "menhLocTon": false,
+        "menhHoaLoc": false,
+        "nhLocTon": false,
+        "nhHoaLoc": false
+      }
+    }
+  ]
+}

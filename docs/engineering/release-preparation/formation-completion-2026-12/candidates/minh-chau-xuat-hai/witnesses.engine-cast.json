@@ -1,0 +1,69 @@
+{
+  "schema": "b3.formation-engine-cast-witnesses/1",
+  "formationId": "combo_06",
+  "definitionId": "FD-P3-06",
+  "candidateId": "P3C-06-01",
+  "unitId": "P3:formation:minh_chau_xuat_hai:1",
+  "eligibilityBucket": "BUCKET_B",
+  "provenanceKind": "ENGINE_CAST",
+  "calendarConvention": "b3-vietnamese-utc7/v1",
+  "calendarCertainty": "COMPUTED",
+  "publication": "WITHHELD",
+  "interpretationAllowed": false,
+  "witnesses": [
+    {
+      "witnessId": "COMBO_06-POS-1",
+      "kind": "POSITIVE",
+      "expectedMatch": true,
+      "birthInput": {
+        "day": 26,
+        "month": 1,
+        "year": 1970,
+        "hour": 10,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Thân",
+        "menhThaiAm": false,
+        "quanLocBranch": "Tí",
+        "quanLocThaiAm": true
+      }
+    },
+    {
+      "witnessId": "COMBO_06-NEARMISS-1",
+      "kind": "NEAR_MISS",
+      "expectedMatch": false,
+      "birthInput": {
+        "day": 5,
+        "month": 1,
+        "year": 1970,
+        "hour": 0,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Tí",
+        "menhThaiAm": false,
+        "quanLocBranch": "Thìn",
+        "quanLocThaiAm": false
+      }
+    },
+    {
+      "witnessId": "COMBO_06-NEG-1",
+      "kind": "NEGATIVE",
+      "expectedMatch": false,
+      "birthInput": {
+        "day": 5,
+        "month": 1,
+        "year": 1970,
+        "hour": 2,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Hợi",
+        "menhThaiAm": false,
+        "quanLocBranch": "Mão",
+        "quanLocThaiAm": false
+      }
+    }
+  ]
+}

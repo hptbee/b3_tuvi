@@ -1,0 +1,168 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "formation-completion-2026-12-cu-hoa-kinh-duong",
+  "eligibilityBucket": "BUCKET_B",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Phase 3.1/3.2 formation release-preparation package for FD-P3-27 (Cự Hỏa Kình Dương, candidate P3C-27-01, BUCKET_B). WITHHELD and INERT until applicable domain authority wiring and an independent registered AI editorial review (b3-release-policy/3 carbon-high-editorial) approve the exact contentDigest.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti2",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "FD-P3-27",
+    "formationId": "combo_27",
+    "formationName": "Cự Hỏa Kình Dương",
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+    "definitionDigestV1": "a39e3b5bb621b6f1aba0df8c7deb5ebf7f5e890cfb69bc961a6ef869100e9170",
+    "tier": "BUCKET_B_SCOPE_006"
+  },
+  "sources": [
+    {
+      "id": "T1-PHU-GIAI-90",
+      "path": "docs/knowledge/passages/cu-hoa-kinh-duong/span.txt",
+      "startLine": 1,
+      "endLine": 2,
+      "sha256": "de4d59465bb2119539df09a1e64e1e8b788c90dcc67c70b38cc1f309c8aa13ad",
+      "fullFileSha256": "490f5139af30d04977e641fd6d2f49a0337690e6f025ebf86064861645e3787d",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "Cự, Hỏa, Kình, Dương, Đà La phùng ác diệu, ải tử đầu hà\nCung Mệnh có Cự tọa thủ, gặp Hỏa, Kình, Đà hội hợp, cùng với nhiều sao xấu xa ác độc, tất thắt cổ hay đâm đầu xuống sông mà chết.",
+      "role": "primary source-bound span (Tử Vi Đẩu Số Tân Biên, Phú giải p.90)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "P3C-27-01",
+      "unitId": "P3:formation:cu_hoa_kinh_duong:1",
+      "definitionId": "FD-P3-27",
+      "formationId": "combo_27",
+      "formationName": "Cự Hỏa Kình Dương",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "cu_mon",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "hoa_tinh",
+          "kinh_duong",
+          "da_la"
+        ],
+        "cohostMode": "HOST_AND_TPTC_MALEFICS"
+      },
+      "polarity": "ADVERSE",
+      "valence": "ADVERSE",
+      "passageDigest": "de4d59465bb2119539df09a1e64e1e8b788c90dcc67c70b38cc1f309c8aa13ad",
+      "definitionDigestV1": "a39e3b5bb621b6f1aba0df8c7deb5ebf7f5e890cfb69bc961a6ef869100e9170",
+      "comparativeWitnesses": [],
+      "editorialVersion": "p3-fd-p3-27-cu-hoa-kinh-duong-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-D2/1#D2-DIGEST",
+          "MDC-D2/1#D2-STRUCT",
+          "MDC-D2/1#D2-UNIT",
+          "SCOPE-006#D2P-5-HOI-HOP-TPTC"
+        ],
+        "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo sách ghi trong phần Phú giải của Tử Vi Đẩu Số Tân Biên, cung Mệnh có Cự Môn tọa thủ, gặp Hỏa Tinh, Kình Dương và Đà La hội hợp cùng nhiều sao xấu xa ác độc gọi là cách Cự Hỏa Kình Dương Đà La phùng ác diệu; cổ thư dùng lời cảnh báo rất nặng về nguy cơ tai nạn hiểm nghèo và bi kịch cực đoan."
+        ],
+        "conditionVi": "Cách này áp dụng khi Cự Môn tọa thủ tại cung Mệnh, đồng thời Hỏa Tinh, Kình Dương và Đà La cùng xuất hiện trong tam phương tứ chính của cung Mệnh. Vế gặp nhiều sao xấu xa ác độc trong đoạn nguồn không liệt kê danh sách sao cố định nên được trình bày minh bạch như ngữ cảnh tăng nặng không mã hóa thành danh sách cứng.",
+        "exclusionVi": "Đoạn Phú giải trang 90 không nêu điều kiện miễn trừ hay cứu giải riêng nào; các trạng thái biến cách hoặc cứu giải hiện chưa được xác định từ đoạn nguồn này.",
+        "cautionVi": "Đây là lời cảnh báo hung cách rất nặng theo cổ văn Tử Vi Đẩu Số Tân Biên, không phải lời kết luận hay dự báo thực tế về vận hạn của một cá nhân cụ thể.",
+        "detailVi": "Đoạn Phú giải trang 90 ghi nhận đây là một hung cách rất nặng khi Cự Môn ở cung Mệnh hội hợp đầy đủ bộ Hỏa Tinh, Kình Dương, Đà La và nhiều ác tinh khác, thể hiện mức độ xung khắc và rủi ro lớn theo quan niệm cổ thư. Quy ước hội hợp theo tam phương tứ chính và phạm vi chưa liệt kê của cụm nhiều sao xấu xa ác độc đều được công khai rõ ràng để bảo toàn tính trung thực với văn bản nguồn.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh và đứng độc lập song song với các lời luận đơn tinh của Cự Môn cũng như các sao hội hợp khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang), phần Phú giải, trang 90.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "40071d0753e4f61e705555cae2b454740622a85c714950d4dd33ef043a1c0046",
+          "sourceIds": [
+            "T1-PHU-GIAI-90"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "633d7c549912cb25de5327d72864793bd6a10eda4b0f1d4a5a1cbd140554e2a1",
+          "sourceIds": [
+            "T1-PHU-GIAI-90",
+            "D2-CONTRACT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "3568a4c1f3f08d3391681faf5daa8d32359e9d610053ae1b4fc671e5139b32ce",
+          "sourceIds": [
+            "T1-PHU-GIAI-90"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "4c60566112d3f2ed364ba75ddb83eb316770527ab6a219ea4b7eecfb8be607d1",
+          "sourceIds": [
+            "T1-PHU-GIAI-90",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "537f4dec58af0b8ac75c3bcbd6f2606be4415b24eecc2a1358c5b816a8d3594b",
+          "sourceIds": [
+            "T1-PHU-GIAI-90"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "2ee8210ddbabc94b8d613abec599360abb06dd7aef6c7820a0fde04f3efe731d",
+          "sourceIds": [
+            "T1-PHU-GIAI-90",
+            "D2-CONTRACT",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "826cdb7bc530da7087499b2a3b78a2dff4014ee5ba96f885065f1889e50246c5",
+          "sourceIds": [
+            "T1-PHU-GIAI-90"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "T1-PHU-GIAI-90",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "formation-completion-2026-12-quyen-loc-sinh-phung",
+  "eligibilityBucket": "BUCKET_B",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Phase 3.1/3.2 formation release-preparation package for W3-GATED-05-DINGGUI-22 (Quyền Lộc Sinh Phùng, candidate RF-P1-W1-dinggui-22, BUCKET_B). WITHHELD and INERT until applicable domain authority wiring and an independent registered AI editorial review (b3-release-policy/3 carbon-high-editorial) approve the exact contentDigest.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti2",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "W3-GATED-05-DINGGUI-22",
+    "formationId": "dinggui-22",
+    "formationName": "Quyền Lộc Sinh Phùng",
+    "catalogPath": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
+    "definitionDigestV1": null,
+    "tier": "BUCKET_B_SCOPE_006"
+  },
+  "sources": [
+    {
+      "id": "W1-DINGJU-C-47",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "startLine": 47,
+      "endLine": 47,
+      "sha256": "f34d9f899eeee38261a68a840b7e645966d6df1a542dc88a27804b10face1f44",
+      "fullFileSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "2 文星暗拱〔見前註解〕權祿生逢〔二星守命廟旺是也陷不是〕",
+      "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, Định Quý Cục, Quyền Lộc Sinh Phùng)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-EXEC-SPECS",
+      "path": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
+      "sha256": "8ee863f097f83d931604d6c3e902344204f1cf7b0bc0b3e61ea6edd7d0b2c81c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "machine-verified formation executable specs (ast-v3-ext-executable-specs.json)"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "RF-P1-W1-dinggui-22",
+      "unitId": "P3:formation:quyen_loc_sinh_phung:1",
+      "definitionId": "W3-GATED-05-DINGGUI-22",
+      "formationId": "dinggui-22",
+      "formationName": "Quyền Lộc Sinh Phùng",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "hoa_quyen",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "hoa_loc"
+        ],
+        "cohostMode": "BOTH_IN_MENH_MIEU_VUONG"
+      },
+      "polarity": "FAVOURABLE",
+      "valence": "FAVOURABLE",
+      "passageDigest": "f34d9f899eeee38261a68a840b7e645966d6df1a542dc88a27804b10face1f44",
+      "definitionDigestV1": null,
+      "comparativeWitnesses": [],
+      "editorialVersion": "p3-w1-dinggui-22-quyen-loc-sinh-phung-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-D2/1#D2-DIGEST",
+          "MDC-D2/1#D2-STRUCT",
+          "MDC-D2/1#D2-UNIT",
+          "SCOPE-006#D1-MENH-BRIGHTNESS-AND-D3"
+        ],
+        "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo mục Định Quý Cục trong Tử Vi Đẩu Số Toàn Thư, khi cả hai sao Hóa Quyền và Hóa Lộc cùng tọa thủ tại cung Mệnh ở thế miếu vượng thì thành cách Quyền Lộc Sinh Phùng, được xếp vào nhóm quý cách; cổ văn nhấn mạnh rõ rằng nếu rơi vào đất hãm thì không thành cách này."
+        ],
+        "conditionVi": "Cách này áp dụng khi cả Hóa Quyền và Hóa Lộc năm sinh cùng tọa thủ tại cung Mệnh và sao mang Hóa ở vị trí miếu hoặc vượng. Lưu ý rằng bảng an Hóa Quyền có sự khác biệt ở thiên can Tân giữa một số trường phái, cần đối chiếu theo đúng trường phái đang chọn.",
+        "exclusionVi": "Nguyên văn mục Định Quý Cục nêu rõ điều kiện loại trừ: nếu rơi vào đất hãm địa thì không phải cách Quyền Lộc Sinh Phùng. Các trạng thái biến cách và cứu giải chưa được xác định từ đoạn nguồn này.",
+        "cautionVi": "Đây là lời phân loại quý cách theo mục Định Quý Cục trong Tử Vi Đẩu Số Toàn Thư, hoàn toàn không phải lời khẳng định hay dự báo chắc chắn về quyền vị hay tài lộc của một cá nhân cụ thể.",
+        "detailVi": "Nguyên văn mục Định Quý Cục định nghĩa Quyền Lộc Sinh Phùng là hai sao Hóa Quyền và Hóa Lộc cùng thủ cung Mệnh ở đất miếu vượng, đồng thời gạch rõ ranh giới loại trừ khi gặp hãm địa. Cấu trúc này phụ thuộc đồng thời vào quy ước miếu vượng tại cung Mệnh và bảng an Tứ Hóa theo thiên can năm sinh.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh và đứng độc lập song song với các lời luận đơn tinh của chính tinh tại cung Mệnh khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, mục Định Quý Cục, mục Quyền Lộc Sinh Phùng).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "4bc6dcd62d73031df477e99ec8c55e333d98652bded05db7f60d47b931156a41",
+          "sourceIds": [
+            "W1-DINGJU-C-47"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "22808111a0725fa02fef52a10accfd079525269225fa49a0e6b8a62e9f5781b3",
+          "sourceIds": [
+            "W1-DINGJU-C-47",
+            "D2-CONTRACT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "2a61f3f17d8db39c36ecacdd1f8d1f4468a5f6497bea8c02318ab9ccd076e487",
+          "sourceIds": [
+            "W1-DINGJU-C-47"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "26b7f99fb198dff9ce8c8ba906de5596acc61913ca9888beaa6eed0a7452178e",
+          "sourceIds": [
+            "W1-DINGJU-C-47",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "ab3044b7c97258edebe5864611b5c9273eba56f030e35cbae8d8ea0b364da965",
+          "sourceIds": [
+            "W1-DINGJU-C-47"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "586dd9e363c7f844c593da6e42375e6208a4207918fcbab75be2a5fb7b1ec9b2",
+          "sourceIds": [
+            "W1-DINGJU-C-47",
+            "D2-CONTRACT",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "9e34a7a617a23cdaca7b66ef4b162e23e5252f7b293ff097609d8a555b49118c",
+          "sourceIds": [
+            "W1-DINGJU-C-47"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "W1-DINGJU-C-47",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

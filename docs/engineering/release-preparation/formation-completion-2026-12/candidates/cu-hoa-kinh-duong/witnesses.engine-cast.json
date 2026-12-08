@@ -1,0 +1,73 @@
+{
+  "schema": "b3.formation-engine-cast-witnesses/1",
+  "formationId": "combo_27",
+  "definitionId": "FD-P3-27",
+  "candidateId": "P3C-27-01",
+  "unitId": "P3:formation:cu_hoa_kinh_duong:1",
+  "eligibilityBucket": "BUCKET_B",
+  "provenanceKind": "ENGINE_CAST",
+  "calendarConvention": "b3-vietnamese-utc7/v1",
+  "calendarCertainty": "COMPUTED",
+  "publication": "WITHHELD",
+  "interpretationAllowed": false,
+  "witnesses": [
+    {
+      "witnessId": "COMBO_27-POS-1",
+      "kind": "POSITIVE",
+      "expectedMatch": true,
+      "birthInput": {
+        "day": 20,
+        "month": 5,
+        "year": 1970,
+        "hour": 8,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Sửu",
+        "menhCuMon": true,
+        "tptcMalefics": [
+          "hoa_tinh",
+          "kinh_duong",
+          "da_la"
+        ]
+      }
+    },
+    {
+      "witnessId": "COMBO_27-NEARMISS-1",
+      "kind": "NEAR_MISS",
+      "expectedMatch": false,
+      "birthInput": {
+        "day": 5,
+        "month": 1,
+        "year": 1970,
+        "hour": 2,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Hợi",
+        "menhCuMon": true,
+        "tptcMalefics": [
+          "kinh_duong",
+          "da_la"
+        ]
+      }
+    },
+    {
+      "witnessId": "COMBO_27-NEG-1",
+      "kind": "NEGATIVE",
+      "expectedMatch": false,
+      "birthInput": {
+        "day": 5,
+        "month": 1,
+        "year": 1970,
+        "hour": 0,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Tí",
+        "menhCuMon": false,
+        "tptcMalefics": []
+      }
+    }
+  ]
+}

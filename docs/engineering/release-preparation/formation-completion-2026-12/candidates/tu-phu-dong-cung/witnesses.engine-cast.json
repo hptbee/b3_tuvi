@@ -1,0 +1,66 @@
+{
+  "schema": "b3.formation-engine-cast-witnesses/1",
+  "formationId": "combo_01",
+  "definitionId": "FD-01",
+  "candidateId": "P3C-01-01",
+  "unitId": "P3:formation:tu_phu_dong_cung:1",
+  "eligibilityBucket": "BUCKET_B",
+  "provenanceKind": "ENGINE_CAST",
+  "calendarConvention": "b3-vietnamese-utc7/v1",
+  "calendarCertainty": "COMPUTED",
+  "publication": "WITHHELD",
+  "interpretationAllowed": false,
+  "witnesses": [
+    {
+      "witnessId": "COMBO_01-POS-1",
+      "kind": "POSITIVE",
+      "expectedMatch": true,
+      "birthInput": {
+        "day": 5,
+        "month": 1,
+        "year": 1970,
+        "hour": 8,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Thân",
+        "tuVi": true,
+        "thienPhu": true
+      }
+    },
+    {
+      "witnessId": "COMBO_01-NEARMISS-1",
+      "kind": "NEAR_MISS",
+      "expectedMatch": false,
+      "birthInput": {
+        "day": 5,
+        "month": 1,
+        "year": 1970,
+        "hour": 20,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Dần",
+        "tuVi": false,
+        "thienPhu": false
+      }
+    },
+    {
+      "witnessId": "COMBO_01-NEG-1",
+      "kind": "NEGATIVE",
+      "expectedMatch": false,
+      "birthInput": {
+        "day": 5,
+        "month": 1,
+        "year": 1970,
+        "hour": 0,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Tí",
+        "tuVi": false,
+        "thienPhu": false
+      }
+    }
+  ]
+}

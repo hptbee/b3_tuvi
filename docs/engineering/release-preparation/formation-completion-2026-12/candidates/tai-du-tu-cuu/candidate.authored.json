@@ -1,0 +1,173 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "formation-completion-2026-12-tai-du-tu-cuu",
+  "eligibilityBucket": "BUCKET_B",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Phase 3.1/3.2 formation release-preparation package for W3-GATED-07-DINGPIN-05 (Tài Dữ Tù Cừu, candidate RF-P1-W1-dingpin-05, BUCKET_B). WITHHELD and INERT until applicable domain authority wiring and an independent registered AI editorial review (b3-release-policy/3 carbon-high-editorial) approve the exact contentDigest.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti2",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "W3-GATED-07-DINGPIN-05",
+    "formationId": "dingpin-05",
+    "formationName": "Tài Dữ Tù Cừu",
+    "catalogPath": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
+    "definitionDigestV1": null,
+    "tier": "BUCKET_B_SCOPE_006"
+  },
+  "sources": [
+    {
+      "id": "W1-DINGJU-C-54",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "startLine": 54,
+      "endLine": 54,
+      "sha256": "169cfa8ef12d35ade1e62fab8593f39e5b36e66e335fc48ed7523267528b553d",
+      "fullFileSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "9 財與囚仇〔武貞同守身命是也〕一生孤貧〔謂破守命居陷地是也〕",
+      "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, Định Bần Tiện Cục, Tài Dữ Tù Cừu)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-EXEC-SPECS",
+      "path": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
+      "sha256": "8ee863f097f83d931604d6c3e902344204f1cf7b0bc0b3e61ea6edd7d0b2c81c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "machine-verified formation executable specs (ast-v3-ext-executable-specs.json)"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "RF-P1-W1-dingpin-05",
+      "unitId": "P3:formation:tai_du_tu_cuu:1",
+      "definitionId": "W3-GATED-07-DINGPIN-05",
+      "formationId": "dingpin-05",
+      "formationName": "Tài Dữ Tù Cừu",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "vu_khuc",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "liem_trinh"
+        ],
+        "cohostMode": "MENH_THAN_SPLIT_VU_LIEM"
+      },
+      "polarity": "ADVERSE",
+      "valence": "ADVERSE",
+      "passageDigest": "169cfa8ef12d35ade1e62fab8593f39e5b36e66e335fc48ed7523267528b553d",
+      "definitionDigestV1": null,
+      "comparativeWitnesses": [],
+      "editorialVersion": "p3-w1-dingpin-05-tai-du-tu-cuu-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-D2/1#D2-DIGEST",
+          "MDC-D2/1#D2-STRUCT",
+          "MDC-D2/1#D2-UNIT",
+          "SCOPE-006#EXT-01-THAN-ANCHOR"
+        ],
+        "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo mục Định Bần Tiện Cục trong Tử Vi Đẩu Số Toàn Thư, khi Vũ Khúc và Liêm Trinh chia nhau tọa thủ tại cung Mệnh và cung Thân thì thành cách Tài Dữ Tù Cừu, được xếp vào nhóm bần tiện cục theo phân loại cổ văn."
+        ],
+        "conditionVi": "Cách này áp dụng khi Vũ Khúc tọa thủ tại cung Mệnh và Liêm Trinh tọa thủ tại cung Thân, hoặc ngược lại Liêm Trinh tọa thủ tại cung Mệnh và Vũ Khúc tọa thủ tại cung Thân. Theo phép an sao trên lá số, Vũ Khúc và Liêm Trinh luôn cách nhau đúng bốn cung (nằm trong tam hợp) nên không bao giờ đồng cung trong một cung đơn lẻ, mà chỉ cùng thủ hai cung Thân và Mệnh.",
+        "exclusionVi": "Đoạn nguồn mục Định Bần Tiện Cục không ghi điều kiện miễn trừ hay cứu giải riêng; các trạng thái biến cách hoặc cứu giải hiện chưa được xác định từ đoạn nguồn này.",
+        "cautionVi": "Đây là lời phân loại bần tiện cục theo mục Định Bần Tiện Cục trong Tử Vi Đẩu Số Toàn Thư, hoàn toàn không phải lời khẳng định hay dự báo chắc chắn về tài chính hay biến cố của một cá nhân cụ thể.",
+        "detailVi": "Nguyên văn mục Định Bần Tiện Cục định nghĩa Tài Dữ Tù Cừu là thế Vũ Khúc (tài tinh) và Liêm Trinh (tù tinh) cùng thủ Thân và Mệnh. Vì khoảng cách hình học cố định giữa Vũ Khúc và Liêm Trinh là bốn cung, hai sao chỉ có thể tọa thủ tách biệt một sao ở Mệnh và một sao ở Thân, tạo nên sự tương khắc theo tên gọi cổ văn.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cặp cung Mệnh và Thân, đứng độc lập song song với các lời luận đơn tinh của Vũ Khúc và Liêm Trinh khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, mục Định Bần Tiện Cục, mục Tài Dữ Tù Cừu).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "653398171c9bd7ec4cc64afef1753ba8f9ded49b65bb2934b89c9d22165ca3b6",
+          "sourceIds": [
+            "W1-DINGJU-C-54"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "4fd35091099c52ae375fe8b1b21be38c708ea852721cc8b0352709b2eaedfff9",
+          "sourceIds": [
+            "W1-DINGJU-C-54",
+            "D2-CONTRACT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "1e9691b924a25ceb7391cb67ac0be86f91520acbc43a6f68ccfc1faf18656f69",
+          "sourceIds": [
+            "W1-DINGJU-C-54"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "006f100b76181e16c23fb4cabc78e89af4aa397f49071f68e92f9dd6882cb85c",
+          "sourceIds": [
+            "W1-DINGJU-C-54",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "be3c9bf004f0e39693f76e6357a39b4589c43616ca30d1c71db836dff97df741",
+          "sourceIds": [
+            "W1-DINGJU-C-54"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "e1c778f2bb1edad167ecb48f402f9dbaff68f0673923ee376ea66320c029cc73",
+          "sourceIds": [
+            "W1-DINGJU-C-54",
+            "D2-CONTRACT",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "ef0dff3558e202dd6e91b1569edac24c4e80f5cfbaf7043027dff637fc18f6ca",
+          "sourceIds": [
+            "W1-DINGJU-C-54"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "W1-DINGJU-C-54",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

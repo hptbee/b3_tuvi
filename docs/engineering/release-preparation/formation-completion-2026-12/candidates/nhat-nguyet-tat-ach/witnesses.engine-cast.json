@@ -1,0 +1,75 @@
+{
+  "schema": "b3.formation-engine-cast-witnesses/1",
+  "formationId": "combo_45",
+  "definitionId": "W3-GATED-03-COMBO_45",
+  "candidateId": "RF-P1-combo_45",
+  "unitId": "P3:formation:nhat_nguyet_tat_ach:1",
+  "eligibilityBucket": "BUCKET_B",
+  "provenanceKind": "ENGINE_CAST",
+  "calendarConvention": "b3-vietnamese-utc7/v1",
+  "calendarCertainty": "COMPUTED",
+  "publication": "WITHHELD",
+  "interpretationAllowed": false,
+  "witnesses": [
+    {
+      "witnessId": "COMBO_45-POS-1",
+      "kind": "POSITIVE",
+      "expectedMatch": true,
+      "birthInput": {
+        "day": 5,
+        "month": 1,
+        "year": 1970,
+        "hour": 20,
+        "gender": 1
+      },
+      "observed": {
+        "tatAchBranch": "Dậu",
+        "thaiDuong": false,
+        "thaiAm": true,
+        "khongVong": true,
+        "diaKhong": false,
+        "tuanTriet": true
+      }
+    },
+    {
+      "witnessId": "COMBO_45-NEARMISS-1",
+      "kind": "NEAR_MISS",
+      "expectedMatch": false,
+      "birthInput": {
+        "day": 5,
+        "month": 1,
+        "year": 1970,
+        "hour": 4,
+        "gender": 1
+      },
+      "observed": {
+        "tatAchBranch": "Tị",
+        "thaiDuong": true,
+        "thaiAm": false,
+        "khongVong": false,
+        "diaKhong": false,
+        "tuanTriet": false
+      }
+    },
+    {
+      "witnessId": "COMBO_45-NEG-1",
+      "kind": "NEGATIVE",
+      "expectedMatch": false,
+      "birthInput": {
+        "day": 5,
+        "month": 1,
+        "year": 1970,
+        "hour": 0,
+        "gender": 1
+      },
+      "observed": {
+        "tatAchBranch": "Mùi",
+        "thaiDuong": false,
+        "thaiAm": false,
+        "khongVong": false,
+        "diaKhong": false,
+        "tuanTriet": false
+      }
+    }
+  ]
+}

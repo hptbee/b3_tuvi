@@ -1,0 +1,66 @@
+{
+  "schema": "b3.formation-engine-cast-witnesses/1",
+  "formationId": "dinggui-22",
+  "definitionId": "W3-GATED-05-DINGGUI-22",
+  "candidateId": "RF-P1-W1-dinggui-22",
+  "unitId": "P3:formation:quyen_loc_sinh_phung:1",
+  "eligibilityBucket": "BUCKET_B",
+  "provenanceKind": "ENGINE_CAST",
+  "calendarConvention": "b3-vietnamese-utc7/v1",
+  "calendarCertainty": "COMPUTED",
+  "publication": "WITHHELD",
+  "interpretationAllowed": false,
+  "witnesses": [
+    {
+      "witnessId": "DINGGUI-22-POS-1",
+      "kind": "POSITIVE",
+      "expectedMatch": true,
+      "birthInput": {
+        "day": 26,
+        "month": 5,
+        "year": 1971,
+        "hour": 20,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Thân",
+        "hoaQuyen": true,
+        "hoaLoc": true
+      }
+    },
+    {
+      "witnessId": "DINGGUI-22-NEARMISS-1",
+      "kind": "NEAR_MISS",
+      "expectedMatch": false,
+      "birthInput": {
+        "day": 5,
+        "month": 1,
+        "year": 1970,
+        "hour": 4,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Tuất",
+        "hoaQuyen": true,
+        "hoaLoc": false
+      }
+    },
+    {
+      "witnessId": "DINGGUI-22-NEG-1",
+      "kind": "NEGATIVE",
+      "expectedMatch": false,
+      "birthInput": {
+        "day": 5,
+        "month": 1,
+        "year": 1970,
+        "hour": 0,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Tí",
+        "hoaQuyen": false,
+        "hoaLoc": false
+      }
+    }
+  ]
+}

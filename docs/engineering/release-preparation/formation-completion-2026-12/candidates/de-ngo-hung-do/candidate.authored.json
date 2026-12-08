@@ -1,0 +1,174 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "formation-completion-2026-12-de-ngo-hung-do",
+  "eligibilityBucket": "BUCKET_B",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Phase 3.1/3.2 formation release-preparation package for W3-GATED-02-COMBO_44 (Đế Ngộ Hung Đồ, candidate RF-P1-combo_44, BUCKET_B). WITHHELD and INERT until applicable domain authority wiring and an independent registered AI editorial review (b3-release-policy/3 carbon-high-editorial) approve the exact contentDigest.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti2",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "W3-GATED-02-COMBO_44",
+    "formationId": "combo_44",
+    "formationName": "Đế Ngộ Hung Đồ",
+    "catalogPath": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
+    "definitionDigestV1": null,
+    "tier": "BUCKET_B_SCOPE_006"
+  },
+  "sources": [
+    {
+      "id": "W1-TONGYUAN-D-40",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+      "startLine": 40,
+      "endLine": 40,
+      "sha256": "cbe4bd5021de1b5ee8a7e715d615a4f0c5d8ee8564a97d32e52bb74b15fc832b",
+      "fullFileSha256": "61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "6 紫微權祿遇羊陀雖獲吉而無道〔為人心術不正〕",
+      "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, Thông Huyền Phú, Đế Ngộ Hung Đồ)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-EXEC-SPECS",
+      "path": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
+      "sha256": "8ee863f097f83d931604d6c3e902344204f1cf7b0bc0b3e61ea6edd7d0b2c81c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "machine-verified formation executable specs (ast-v3-ext-executable-specs.json)"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "RF-P1-combo_44",
+      "unitId": "P3:formation:de_ngo_hung_do:1",
+      "definitionId": "W3-GATED-02-COMBO_44",
+      "formationId": "combo_44",
+      "formationName": "Đế Ngộ Hung Đồ",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "tu_vi",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "kinh_duong",
+          "da_la"
+        ],
+        "cohostMode": "HOST_TU_HOA_AND_TPTC_KINH_DA"
+      },
+      "polarity": "ADVERSE",
+      "valence": "ADVERSE",
+      "passageDigest": "cbe4bd5021de1b5ee8a7e715d615a4f0c5d8ee8564a97d32e52bb74b15fc832b",
+      "definitionDigestV1": null,
+      "comparativeWitnesses": [],
+      "editorialVersion": "p3-w1-combo-44-de-ngo-hung-do-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-D2/1#D2-DIGEST",
+          "MDC-D2/1#D2-STRUCT",
+          "MDC-D2/1#D2-UNIT",
+          "SCOPE-006#D3-TU-HOA-ON-STAR"
+        ],
+        "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo cổ văn Tử Vi Đẩu Số Toàn Thư, khi Tử Vi tọa thủ tại cung Mệnh có Quyền hoặc Lộc đi kèm nhưng lại gặp Kình Dương và Đà La hội chiếu thì gọi là cách Đế Ngộ Hung Đồ; sách chép tuy có thể thu được điều cát lợi nhưng thiếu đạo đức chính trực, tâm thuật bất chính."
+        ],
+        "conditionVi": "Cách này áp dụng khi Tử Vi tọa thủ tại cung Mệnh có Hóa Quyền hoặc Hóa Lộc tại cung Mệnh, đồng thời gặp cả Kình Dương và Đà La trong tam phương tứ chính của cung Mệnh. Các biến thể mở rộng thêm các sao khác ở truyền bản hiện đại được giữ tách biệt.",
+        "exclusionVi": "Đoạn nguồn cổ văn không nêu điều kiện miễn trừ hay cứu giải riêng nào; các trạng thái biến cách hoặc cứu giải hiện chưa được xác định từ đoạn nguồn này.",
+        "cautionVi": "Đây là lời phê bình về đạo đức và hành xử theo cổ văn Tử Vi Đẩu Số Toàn Thư, hoàn toàn không phải lời phán xét hay khẳng định chắc chắn về nhân cách của một cá nhân cụ thể.",
+        "detailVi": "Đoạn Thông Huyền Phú và Cốt Tủy Phú trong Tử Vi Đẩu Số Toàn Thư đều mô tả nghịch lý của cách Đế Ngộ Hung Đồ: Tử Vi vốn là đế tinh gặp Quyền Lộc có thể đạt thành quả cát lợi, nhưng khi bị Kình Dương và Đà La vây hội thì cổ văn phê rằng tuy đắc cát mà vô đạo, tâm thuật không ngay thẳng. Nguyên nghĩa sắc bén này được bảo toàn trung thực mà không làm nhẹ đi.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh và đứng độc lập song song với các lời luận đơn tinh của Tử Vi, Kình Dương, Đà La khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, mục Thông Huyền Phú và Cốt Tủy Phú, cách Đế Ngộ Hung Đồ).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "851b97c80f2e43daee012a41978a91d6322a9a3abce98165e3fa84cfe389df24",
+          "sourceIds": [
+            "W1-TONGYUAN-D-40"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "961a6134da8113c2cde4fcaf9cec6b1aa347c418f0e5b8b89a825af57063b506",
+          "sourceIds": [
+            "W1-TONGYUAN-D-40",
+            "D2-CONTRACT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "f9b29798cf6511ded583e5620185a160137dcabd3f50df6870ec422171af5dc2",
+          "sourceIds": [
+            "W1-TONGYUAN-D-40"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "6675f4a79fb04a085f20869ee220b4305c39581b6a4c00e329a7f1ad1c2c2058",
+          "sourceIds": [
+            "W1-TONGYUAN-D-40",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "86b9783429a81b490f03905a941bc3b9ae9175897f3917c6ce82a2a7d349698a",
+          "sourceIds": [
+            "W1-TONGYUAN-D-40"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "be8f81adf10501b8add8d191fd22aabf30d5dec6c48b0d564ece58e060e371f5",
+          "sourceIds": [
+            "W1-TONGYUAN-D-40",
+            "D2-CONTRACT",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "aaf9405182014565b630b97a1f580bb0559687d76715eec8801eb09435772f47",
+          "sourceIds": [
+            "W1-TONGYUAN-D-40"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "W1-TONGYUAN-D-40",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}
