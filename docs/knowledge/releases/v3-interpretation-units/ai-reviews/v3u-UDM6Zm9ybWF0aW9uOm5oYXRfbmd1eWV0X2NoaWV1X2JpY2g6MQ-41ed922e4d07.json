@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "publicContent.sourceExplanationVi / COMP-SOURCE-FINDINGS-18 & COMP-SOURCE-FINDINGS-40",
+          "severity": "INFO",
+          "text": "The comparative note attributing Tan Bien §19.1.5 opposite-palace Nhat Nguyet Chieu Bich to Dien Trach at Suu/Mui is historically accurate and respects OD-SRC-TB-01 by avoiding new verbatim Tan Bien text; note for traceability that SOURCE_FINDINGS.md lines 18 and 40 document the Suu/Mui opposite-palace symmetry of §19.1.5 while the Dien Trach palace anchor is supplied by the primary Toan Thu span (w1_dingju_C.txt:31) rather than repeated verbatim in those two summary lines."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent editorial review session Conversation ID 1525ec9f-73af-40a3-94b8-6c3dd90c7a2a; profile carbon-high-editorial; model gemini-4-carbon-high; rubric b3-ai-editorial-rubric/1; bundle v3u-UDM6Zm9ybWF0aW9uOm5oYXRfbmd1eWV0X2NoaWV1X2JpY2g6MQ.json; reviewedDigest 41ed922e4d07ee05399cfcd1a8afd4c481a4ce915c10257e8122eb723e070610. Cross-checked against docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:28-31,74-82, docs/knowledge/research/SOURCE_FINDINGS.md:18,40, docs/engineering/classical-source-research/cross-school-comparative-v1/cross-school-disputes.json:1391-1394, docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json:322-333, backend/src/knowledge/semantics/formationsV3/catalogW1.js:357-400, docs/planning/adoption/pending/D2/D2.decision-record.md, docs/planning/adoption/v2/D2.ai-delegated.v2.json, docs/planning/adoption/OD-SRC-TB-01.decision.md, and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.",
+  "reviewedAt": "2026-12-07T17:13:00Z",
+  "reviewedDigest": "41ed922e4d07ee05399cfcd1a8afd4c481a4ce915c10257e8122eb723e070610",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDM6Zm9ybWF0aW9uOm5oYXRfbmd1eWV0X2NoaWV1X2JpY2g6MQ",
+  "summary": "Approved P3:formation:nhat_nguyet_chieu_bich:1 (Nhật Nguyệt Chiếu Bích, W3-PURE-07-DINGFU-05) across all 7 b3-ai-editorial-rubric/1 dimensions. Primary span w1_dingju_C.txt:31 (Định Phú Cục, quyển 2) matches the Dien Trach Thai Duong + Thai Am co-residence AST and anchors accurately; astronomical co-residence at Suu/Mui and both four-branch Tu Mo and unencoded nap-am Mo Kho readings from w1_dingju_C.txt:79-82 (Thái Vi Phú commentary, quyển 2) are disclosed honestly; major cross-school divergence with Tan Bien §19.1.5 and Vietnamese Tam Hop opposite-palace illumination is transparently disclosed without violating OD-SRC-TB-01; polarity (favourable), Rule G caution, D2-R6 parallel relation notice, Vietnamese clarity, and UNRESOLVED statuses all pass.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

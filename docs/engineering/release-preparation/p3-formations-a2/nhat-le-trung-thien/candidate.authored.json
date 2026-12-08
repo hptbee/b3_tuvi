@@ -1,0 +1,261 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "p3-a2-nhat-le-trung-thien",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Phase A2 formation release-preparation package for FD-V55A (Nhật Lệ Trung Thiên, candidate P3C-55-01). WITHHELD and INERT until an independent registered AI editorial review approves the exact contentDigest.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti1",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "FD-V55A",
+    "formationId": "combo_55",
+    "formationName": "Nhật Lệ Trung Thiên",
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV2.js",
+    "definitionDigestV1": "3d6aa31077f2a0d57d98af6b4bf862d84609b1511d8b115840f54df2bdeef9f5",
+    "tier": "TIER_1_D2P3"
+  },
+  "sources": [
+    {
+      "id": "T1-PHU-GIAI-70",
+      "path": "docs/knowledge/passages/nhat-le-trung-thien/span.txt",
+      "startLine": 1,
+      "endLine": 2,
+      "sha256": "54375e708b99f295a6700aca5548bff97fe8a558e4a0a04626353761e36cc265",
+      "fullFileSha256": "6abaedfed99f393f8517ed027626a8f64f23a614ecbb7c6b2161f13cdad2707f",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "Thái Dương cư Ngọ, Nhật lệ trung thiên\nCung Mệnh an tại Ngọ, có Nhật tọa thủ nên rất sáng sủa tốt đẹp, Nhật ở đây ví như mặt trời rực rỡ trên từng cao. Tuổi Canh, Tân, Đinh, Kỷ có cách này tất hay chuyên quyền, nhưng được hưởng phú qúy đến tột bậc. Còn các tuổi khác có cách này, cũng được hưởng giàu sang trọn đời.",
+      "role": "primary source-bound span (Tử Vi Đẩu Số Tân Biên, Phú giải p.70)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "T1-DECISION-55",
+      "path": "docs/knowledge/decisions/nhat-le-trung-thien.json",
+      "sha256": "4d500a9f320d9839f46f9650f9aae9476dad3921e0b36be1462909f9e38c7c7e",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "dual-AI source review record for combo_55 (tied-break via MDC-D2P3/1#D2P-3)"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    },
+    {
+      "id": "D2P3-CONTRACT",
+      "path": "docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_D2P3.md",
+      "sha256": "fee797cef854f82d677683cbca3d38d02812c3e735b2677874b1658e88c54b32",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "Scope-005 narrow Tier-1 formation tie-break contract (MDC-D2P3/1#D2P-3)"
+    },
+    {
+      "id": "D2P3-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2P3.ai-delegated.v2.json",
+      "sha256": "3f9a2ea21be496e0725c381168471a2a87304188d89f9dbcf805b55302a50bb2",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-005 AI-delegated adoption record for MDC-D2P3/1#D2P-3"
+    },
+    {
+      "id": "COMP-W1-DINGJU-C-31",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "startLine": 31,
+      "endLine": 31,
+      "sha256": "84c6335fe19185332e5e587997e92a8d6aae7e1d12db6512f65bdcc6a0d0d871",
+      "fullFileSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "10 日月照壁〔日月臨田宅宮是也喜居墓庫〕金燦光輝〔太陽單守命在午宮是也〕",
+      "role": "comparative W1 Toàn Thư Định Phú Cục parallel (Kim Xán Quang Huy — Thái Dương đơn thủ Mệnh tại Ngọ)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "COMP-W1-GUSUI-G-212-213",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+      "startLine": 212,
+      "endLine": 213,
+      "sha256": "3c7e22900a4d942ee1696c90b7e27b6f33ff1be7648b810b9dc7ff62c8630d5f",
+      "fullFileSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "3 貴財居財位遇者富奢太陽居午謂之日麗中天有尊權之\n4 貴敵國之富太陰居子號曰水澄桂萼得清要之職忠諫之",
+      "role": "comparative W1 Toàn Thư Thái Vi Phú wording variant (tôn quyền vs chuyên quyền)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "COMP-D2-MEMO-46",
+      "path": "docs/planning/adoption/pending/D2/DECISION_MEMO.md",
+      "startLine": 46,
+      "endLine": 46,
+      "sha256": "254e1231663175d09bfc1d37182585490daac379006064a26d1297e7fc1223a6",
+      "fullFileSha256": "cfd485895b750295b4a966a73f85d5ed76597d116e77907eef227c455ca550ec",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "| **`combo_55`** | `FD-V55A`, `FD-V55B` | *Nhật Lệ Trung Thiên* | **Zero-Selectivity Redundancy:** In `starStatus.json`, `starStatus['Thái Dương']['7'] === 'M'` (`Ngọ`) is fixed across all charts (`2,880 / 518,400 = 0.5556%`). `FD-V55B`'s brightness leaf adds zero geometric selectivity beyond `FD-V55A` while triggering `BLOCKED_OPERAND:brightness`. | **Select `FD-V55A` (`REVIEW_A`)** (or bind `Ngọ = M` under `D2P-8`), noting `W1 dingfu-06` (*Kim Xán Quang Huy*) `sole_major` nuance. |",
+      "role": "comparative D-2 decision memo row documenting Kim Xán Quang Huy sole-major parallel for combo_55",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "COMP-SCOPE005-ADV-68-76",
+      "path": "docs/planning/adoption/records-2026-12-07/PHASE3-SCOPE005.adversarial-review.md",
+      "startLine": 68,
+      "endLine": 76,
+      "sha256": "dab25934bba6b2c620d81710c0a9e92f1e6af35e0bce5b89081c2b8f1675e920",
+      "fullFileSha256": "e408593f7d319960976273024080175960514906a3ee1a8c7c81889cb0563912",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "     - `catalogV2.js:130` explicitly logs `Canh, Tân, Đinh, Kỷ: chuyên quyền, phú quý; other stems: giàu sang` as non-gating `OUTCOME`. Under `OD-INTERP-02`, *chuyên quyền* must never be softened; simultaneously, *Canh/Tân/Đinh/Kỷ* must never be promoted into a hidden predicate gate (no `EXT-04-birth_stem`).\n     - `D2/DECISION_MEMO.md` logs W1 `combo_07` (`Dần`-only / `Mệnh/Quan`) and `dingfu-06` (`sole_major`) divergences; these must remain visibly disclosed inside candidate `relationNoticeVi`/`sourceExplanationVi` without mutating `FD-V07A`'s predicate.\n  4. **Attack Vector — `OD-SRC-TB-01`:**\n     - `span.txt` files for all three passages predate `2026-11-14` (`RIGHTS_MATRIX.json` `releaseAuthorized: \"NO\"`). Zero new *Tân Biên* characters may be added; `tier1-d2p3-and-tier2-w1-cohorts.v1.json` drafts (`P3C-07/12/55-DRAFT-01`) remain `INERT` / `WITHHELD` until `D2-UNIT` authoring and `b3-release-policy/3` approval.\n- **Verdict:** **`UPHOLD_WITH_CONDITIONS`**\n  - **Conditions:**\n    1. Gate `CONFLICT_HOLD` & `DEFINITION_DISPUTE` lifting strictly on genuine combined `AUTHORITY_V2` (`scope-005`) capability keyed by exact `(definitionId, definitionDigestV1)` allowlist (`FD-V07A` `8efc1e4d...`, `FD-V12A` `3f8bc200...`, `FD-V55A` `3d6aa310...` ONLY); direct `authority = null` calls keep `CONFLICT_HOLD`.\n    2. Keep `FD-V07B`, `FD-V12B`, `FD-V55B`, impossible `combo_05/38/48`, blocked `combo_11/26/34`, `12` `FD-C*` `capture_bound` definitions, and `formulaComparison: CONFLICT` (`D2-R2`) permanently locked.\n    3. Keep `combo_55` stem tiers non-gating `OUTCOME` prose (`chuyên quyền` unsoftened per `OD-INTERP-02`) and preserve W1 `combo_07`/`dingfu-06` divergence disclosures; add zero new *Tân Biên* text (`OD-SRC-TB-01`); `0` auto-releases (`b3-release-policy/3` required).",
+      "role": "Scope-005 adversarial review condition preserving unsoftened chuyên quyền and Kim Xán Quang Huy disclosure",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "P3C-55-01",
+      "unitId": "P3:formation:nhat_le_trung_thien:1",
+      "definitionId": "FD-V55A",
+      "formationId": "combo_55",
+      "formationName": "Nhật Lệ Trung Thiên",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "thai_duong",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [],
+        "cohostMode": "SOLO_IN_TARGET_PALACE",
+        "palaceBranches": [
+          "Ngọ"
+        ],
+        "palaceBranchIds": [
+          7
+        ]
+      },
+      "polarity": "MIXED_FAVOURABLE_WITH_CAUTION",
+      "valence": "MIXED",
+      "passageDigest": "54375e708b99f295a6700aca5548bff97fe8a558e4a0a04626353761e36cc265",
+      "definitionDigestV1": "3d6aa31077f2a0d57d98af6b4bf862d84609b1511d8b115840f54df2bdeef9f5",
+      "comparativeWitnesses": [
+        "COMP-W1-DINGJU-C-31",
+        "COMP-W1-GUSUI-G-212-213",
+        "COMP-D2-MEMO-46",
+        "COMP-SCOPE005-ADV-68-76"
+      ],
+      "editorialVersion": "p3-fd-v55a-nhat-le-trung-thien-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-D2/1#D2-DIGEST",
+          "MDC-D2/1#D2-STRUCT",
+          "MDC-D2/1#D2-UNIT",
+          "MDC-D2P3/1#D2P-3"
+        ],
+        "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+        "d2p3AdoptionRecordSha256": "3f9a2ea21be496e0725c381168471a2a87304188d89f9dbcf805b55302a50bb2"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo sách ghi, cung Mệnh an tại Ngọ có Thái Dương tọa thủ gọi là cách Nhật lệ trung thiên; Thái Dương tại đây rất sáng sủa tốt đẹp, ví như mặt trời rực rỡ trên tầng cao. Sách chép tuổi Canh, Tân, Đinh, Kỷ có cách này tất hay chuyên quyền, nhưng được hưởng phú quý đến tột bậc; còn các tuổi khác có cách này cũng được hưởng giàu sang trọn đời."
+        ],
+        "conditionVi": "Cách này áp dụng khi cung Mệnh an tại cung Ngọ và có Thái Dương tọa thủ. Đoạn nguồn ghi nhận thêm sự phân biệt sắc thái theo thiên can năm sinh (Canh, Tân, Đinh, Kỷ so với các tuổi khác) như phần mô tả đi kèm chứ không phải điều kiện loại trừ thành cách.",
+        "exclusionVi": "Đoạn Phú giải trang 70 không nêu điều kiện phá cách riêng hay ngoại lệ miễn trừ nào; các điều kiện phá cách, biến cách hoặc cứu giải ngoài phạm vi đoạn nguồn hiện chưa được xác định.",
+        "cautionVi": "Lời cổ thư giữ nguyên cả hai mặt: sắc thái phú quý rực rỡ lẫn khuynh hướng chuyên quyền đối với các tuổi Canh, Tân, Đinh, Kỷ; đây là lời mô tả theo cổ thư truyền thống, hoàn toàn không phải lời phán đoán chắc chắn về tài sản, địa vị hay tính cách của một cá nhân cụ thể.",
+        "detailVi": "Đoạn Phú giải trang 70 chép câu phú Thái Dương cư Ngọ, Nhật lệ trung thiên và giải thích Thái Dương tại cung Ngọ rất sáng sủa tốt đẹp như hệ quả tự nhiên của vị trí tọa thủ, đồng thời nêu rõ hai nhánh mô tả theo thiên can năm sinh: các tuổi Canh, Tân, Đinh, Kỷ hay chuyên quyền nhưng hưởng phú quý tột bậc, các tuổi khác hưởng giàu sang trọn đời. Cả nét cát lẫn nét lưu ý về tính chuyên quyền đều được giữ nguyên theo đúng nguyên văn Tử Vi Đẩu Số Tân Biên trang 70 (trong khi một bản cổ văn Thái Vi Phú trong Tử Vi Đẩu Số Toàn Thư lại chép dị bản chữ là tôn quyền). Ngoài ra, mục Định Phú Cục của Tử Vi Đẩu Số Toàn Thư còn ghi một cách tương ứng mang tên Kim Xán Quang Huy với cách diễn đạt nhấn mạnh Thái Dương đơn thủ cung Mệnh tại Ngọ; khác biệt về tên gọi, chữ nghĩa và phạm vi giữa các truyền bản được nêu rõ và giữ tách biệt, không gộp lẫn vào lời luận đơn nguồn này.",
+        "relationNoticeVi": "Lời luận cách cục này chỉ theo riêng Tử Vi Đẩu Số Tân Biên (Phú giải trang 70), giữ tách biệt với cách gọi Kim Xán Quang Huy nhấn mạnh thế đơn thủ tại cung Ngọ cũng như dị bản chữ nghĩa trong Tử Vi Đẩu Số Toàn Thư. Lời luận đứng độc lập bên cạnh các lời luận đơn tinh của Thái Dương tại cung Mệnh khi có diễn giải đã phát hành; hệ thống hiển thị song song theo đúng nguồn, không cộng trừ điểm số và không làm mờ khuynh hướng bất lợi được cổ thư nêu ra.",
+        "attributionVi": "Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang), phần Phú giải, trang 70.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "4ba59958ad09f75cc35345a052b254527ce3ccc2080ec40403c305286d8ca931",
+          "sourceIds": [
+            "T1-PHU-GIAI-70"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "8ba5a3bbb1422adda9ce0cab75b50315715c40f89ce881f7d362ebac33a84359",
+          "sourceIds": [
+            "T1-PHU-GIAI-70",
+            "T1-DECISION-55",
+            "D2P3-CONTRACT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "9b54fd6e16b1397d810de37eb09c055b07477b40a813b3fb963db82b4191e016",
+          "sourceIds": [
+            "T1-PHU-GIAI-70",
+            "T1-DECISION-55"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "8021952874a03c557df788dd6abe54441249f4b3e854969def2c02829d92353d",
+          "sourceIds": [
+            "T1-PHU-GIAI-70",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "ed96eac585225c9f051834935274374df2c5f9c28c4c160976be1227791a8c6f",
+          "sourceIds": [
+            "T1-PHU-GIAI-70",
+            "T1-DECISION-55",
+            "D2P3-CONTRACT",
+            "COMP-W1-DINGJU-C-31",
+            "COMP-W1-GUSUI-G-212-213",
+            "COMP-D2-MEMO-46",
+            "COMP-SCOPE005-ADV-68-76"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "bf4ad2c3b1a5e0be33ab828e2eb427063b27d6fa6aa9e5c3b2f22848f6f2d4a1",
+          "sourceIds": [
+            "T1-PHU-GIAI-70",
+            "D2-CONTRACT",
+            "D2P3-CONTRACT",
+            "EDITORIAL-POLICY",
+            "COMP-W1-DINGJU-C-31",
+            "COMP-D2-MEMO-46",
+            "COMP-SCOPE005-ADV-68-76"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "b88a62eebcd872ba16e569cb87e0891b2dfc6bf018c825912898d5ceaa0b8459",
+          "sourceIds": [
+            "T1-PHU-GIAI-70",
+            "T1-DECISION-55"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "T1-PHU-GIAI-70",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

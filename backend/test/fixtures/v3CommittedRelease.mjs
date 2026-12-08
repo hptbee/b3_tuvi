@@ -542,6 +542,16 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6dHJ1Y19waHU6aHV5bmhfZGU6MQ': '9beb01cd93904bb5bbbb7b8d19bccdaf42491d4698d1bd0990c0ef985e8e3cff', // P2:truc_phu:huynh_de:1
     // Phase A1 first public P3 formation release (FD-P3-28 / Phiếm Thủy Đào Hoa, MDC-D2/1 + MDC-D8A/1):
     'v3u-UDM6Zm9ybWF0aW9uOnBoaWVtX3RodXlfZGFvX2hvYTox': '4dd2aee1128ab63692db2c5475f915a1a3b9adfafbe83e4ac44e06c55022aae2',
+    // Phase A2 P3 formation releases (3 Tier-1 D2P-3 + 6 Tier-2 Ming W1; tai_loc_giap_ma:1 honestly WITHHELD):
+    'v3u-UDM6Zm9ybWF0aW9uOmN1X25oYXRfZG9uZ19jdW5nOjE': '8da5a236a61d1a8842442fad1b77a96f54a3cbe31cb48472fbf78de99ae8441b',
+    'v3u-UDM6Zm9ybWF0aW9uOnRoYW1fdnVfZG9uZ19oYW5oOjE': 'c77424f2e73028b4019bade55f25dc9d6d6436869462fca75a7fa2be32117ae1',
+    'v3u-UDM6Zm9ybWF0aW9uOm5oYXRfbGVfdHJ1bmdfdGhpZW46MQ': 'f270e699c8ec104502a4fe2a9613bbeb9c566beefc9d7d5e49df16924546e1bc',
+    'v3u-UDM6Zm9ybWF0aW9uOnBodV9iYXRfZ2lhcF9tZW5oOjE': 'ba2df78f16439ec94b16f7f2d1f8aed14017c50370d4864a9b9984d4a6e2517e',
+    'v3u-UDM6Zm9ybWF0aW9uOnh1b25nX2todWNfZ2lhcF9tZW5oOjE': '0b6e9c97b0f2dac443054c87bbca36d567bd42d0fcc8d21920a998d4392c466b',
+    'v3u-UDM6Zm9ybWF0aW9uOm5ndXlldF9zaW5oX3RodW9uZ19oYWk6MQ': 'f09bd85a1961c2ff045c1397d3033f433a637e4d66c95230df154ddbdfc95bd4',
+    'v3u-UDM6Zm9ybWF0aW9uOnBodV9iYXRfY3VuZ19jaHU6MQ': '2caddb72698301daa9939d4c1cd83ab3e5de9e2105367d7654be4e6009ca6959',
+    'v3u-UDM6Zm9ybWF0aW9uOnZ1X2todWNfdGh1X3ZpZW46MQ': '77636438f4894f8a752c8755dc325a017b4112ef905c7a82646adf72e5b7fc88',
+    'v3u-UDM6Zm9ybWF0aW9uOm5oYXRfbmd1eWV0X2NoaWV1X2JpY2g6MQ': '41ed922e4d07ee05399cfcd1a8afd4c481a4ce915c10257e8122eb723e070610',
     // Phase C2 Wave EXP-1 Scope-004 pure-J2 explicit supporting-star upgrade (9 units / 5 cells):
     'v3u-UDI6dGFfcGh1OnBodV90aGU6Mg': '994bf697b1f6ed9b1a53f92fe046f43aad0790686a1b2f20d1907a9f1b9ce480',
     'v3u-UDI6aHV1X2JhdDpwaHVfdGhlOjI': 'b2d7d013542f470c2c7db8e3f735ef8e891677dbf428e41d01a1bc5de95917b3',
@@ -586,6 +596,8 @@ export const V3_COMMITTED_V2_CITED = Object.freeze(["v3u-TTM6bWVuaDp0aGFpX2R1b25
     ...SUPPORTING_LEVELC_UNIT_IDS.map(tokenOf),
     // Phase A1 P3 formation release (MDC-D2/1 + MDC-D8A/1):
     'v3u-UDM6Zm9ybWF0aW9uOnBoaWVtX3RodXlfZGFvX2hvYTox',
+    // Phase A2 P3 formation releases (3 Tier-1 D2P-3 + 6 Tier-2 Ming W1):
+    'v3u-UDM6Zm9ybWF0aW9uOmN1X25oYXRfZG9uZ19jdW5nOjE', 'v3u-UDM6Zm9ybWF0aW9uOnRoYW1fdnVfZG9uZ19oYW5oOjE', 'v3u-UDM6Zm9ybWF0aW9uOm5oYXRfbGVfdHJ1bmdfdGhpZW46MQ', 'v3u-UDM6Zm9ybWF0aW9uOnBodV9iYXRfZ2lhcF9tZW5oOjE', 'v3u-UDM6Zm9ybWF0aW9uOnh1b25nX2todWNfZ2lhcF9tZW5oOjE', 'v3u-UDM6Zm9ybWF0aW9uOm5ndXlldF9zaW5oX3RodW9uZ19oYWk6MQ', 'v3u-UDM6Zm9ybWF0aW9uOnBodV9iYXRfY3VuZ19jaHU6MQ', 'v3u-UDM6Zm9ybWF0aW9uOnZ1X2todWNfdGh1X3ZpZW46MQ', 'v3u-UDM6Zm9ybWF0aW9uOm5oYXRfbmd1eWV0X2NoaWV1X2JpY2g6MQ',
     // Phase B3 Quan Lộc r2 successor (MDC-P2SETS/1#P2-HAO,P2-KIAN,P2-KONG):
     'v3u-UDI6dHVfdmk6cXVhbl9sb2M6MQ',
     // Phase C2 Wave EXP-1 explicit supporting-star upgrade (9 units / 5 cells):

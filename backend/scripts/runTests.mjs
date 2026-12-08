@@ -570,6 +570,7 @@ export const integrationTests = [
     'test/m6m7Wave14Remediation.test.mjs',
     'test/m6m7Wave15SharedIntegration.test.mjs',
     'test/p3FormationPilotFdP328.test.mjs',
+    'test/p3FormationsA2Pipeline.test.mjs',
     'test/trungChau58PipelineIntegration.test.mjs',
     'test/trungChauWave12Formations.test.mjs',
     'test/trungChauWave14FormationsHardening.test.mjs',

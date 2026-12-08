@@ -43,6 +43,22 @@ export function isD2P3Tier1Allowed(definition, authority = null, { usage = 'sour
     return definitionDigestV1(definition) === expected;
 }
 
+/** Binds an identity-level policy definition to an exact full frozen formation definition for D2P-3 without weakening SEC-01/SEC-02. */
+function isD2P3AllowedForPolicy(definition, fullDefinition, authority, usage) {
+    if (fullDefinition !== null && fullDefinition !== undefined) {
+        if (!isD2P3Tier1Allowed(fullDefinition, authority, { usage })) return false;
+        if (!definition || typeof definition !== 'object' || definition.formulaComparison === 'CONFLICT') return false;
+        return definition.formationId === fullDefinition.formationId
+            && definition.definitionId === fullDefinition.definitionId
+            && definition.sourceId === fullDefinition.source?.sourceId
+            && definition.editionId === fullDefinition.source?.editionId
+            && definition.locator === fullDefinition.source?.locator
+            && definition.passageDigest === fullDefinition.source?.passageDigest
+            && definition.definitionDigest === definitionDigestV1(fullDefinition);
+    }
+    return isD2P3Tier1Allowed(definition, authority, { usage });
+}
+
 /** Same definition only when all seven identity fields are equal. Never by name, alias or text. */
 export function sameDefinition(a, b) {
     const ia = definitionIdentity(a), ib = definitionIdentity(b);
@@ -85,7 +101,7 @@ export function d2ReadingStatus({ conditionStatus, exclusions = [], qualifiers =
 }
 
 // ---- D2-R2 / R4 / R8 policy -------------------------------------------------------------------------------------
-export function applyD2Policy({ definition, readings = [], readingRelation = null, conventions = [], evidenceState, usage = 'source_bound', authority = null } = {}) {
+export function applyD2Policy({ definition, fullDefinition = null, readings = [], readingRelation = null, conventions = [], evidenceState, usage = 'source_bound', authority = null } = {}) {
     // Inert until MDC-D2/1#D2-STRUCT is active in the AUTHORITY_V2 lane of a genuine capability (no record or scope exists today).
     const structAdopted = v2ActiveStagedKeys(authority).has(DK.D2_STRUCT);
     const reasonCodes = structAdopted ? [] : ['D2_NOT_ADOPTED'];
@@ -105,7 +121,7 @@ export function applyD2Policy({ definition, readings = [], readingRelation = nul
     for (const c of decisive) if (c.approved !== true) { reasonCodes.push(`CONVENTION_UNAPPROVED:${c.id}`); if (status !== 'CONTESTED') status = 'UNRESOLVED'; }
     if (status === 'APPLIES' && decisive.length && decisive.every((c) => c.approved === true)) status = 'APPLIES_UNDER_CONVENTION';
     // (c) source evidence (capBySource) and research decisions (D2-R8).
-    const d2p3Allowed = isD2P3Tier1Allowed(definition, authority, { usage });
+    const d2p3Allowed = isD2P3AllowedForPolicy(definition, fullDefinition, authority, usage);
     const effectiveEvidence = d2p3Allowed && evidenceState === 'CONFLICT' ? 'COMPLETE' : evidenceState;
     const capped = capBySource(status, effectiveEvidence, usage);
     status = capped.status; reasonCodes.push(...capped.reasonCodes);

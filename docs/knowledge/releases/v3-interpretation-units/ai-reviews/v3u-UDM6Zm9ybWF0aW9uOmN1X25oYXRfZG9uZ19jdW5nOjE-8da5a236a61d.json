@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent review session Conversation ID 358aff63-c94a-424b-b187-1a04bcd6fa8e; profile carbon-high-editorial; model gemini-4-carbon-high; rubric b3-ai-editorial-rubric/1; bundle v3u-UDM6Zm9ybWF0aW9uOmN1X25oYXRfZG9uZ19jdW5nOjE.json; reviewedDigest 8da5a236a61d1a8842442fad1b77a96f54a3cbe31cb48472fbf78de99ae8441b. Cross-checked against repo-relative sources: docs/knowledge/passages/cu-nhat-dong-cung/span.txt:1-2, docs/knowledge/decisions/cu-nhat-dong-cung.json, docs/knowledge/reviews/cu-nhat-dong-cung/review-a.json, docs/knowledge/reviews/cu-nhat-dong-cung/review-b.json, docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt:106-108, docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json:1198-1228,1312-1321, docs/planning/adoption/pending/D2/DECISION_MEMO.md:48, docs/planning/adoption/pending/D2/D2.decision-record.md, docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_D2P3.md, docs/planning/adoption/records-2026-12-07/PHASE3-SCOPE005.adversarial-review.md:69-76, docs/planning/adoption/OD-SRC-TB-01.decision.md, backend/src/knowledge/semantics/formationsV3/catalogV2.js:76-81, docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, and docs/tuvi/RELEASE_GOVERNANCE_V2.md.",
+  "reviewedAt": "2026-12-07T17:23:00Z",
+  "reviewedDigest": "8da5a236a61d1a8842442fad1b77a96f54a3cbe31cb48472fbf78de99ae8441b",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDM6Zm9ybWF0aW9uOmN1X25oYXRfZG9uZ19jdW5nOjE",
+  "summary": "Approved P3:formation:cu_nhat_dong_cung:1 (FD-V07A, Cự Nhật Đồng Cung) across all 7 b3-ai-editorial-rubric/1 dimensions. Public prose faithfully reflects the pre-2026-11-14 Tân Biên Phú giải p.88 span (docs/knowledge/passages/cu-nhat-dong-cung/span.txt:1-2) without adding new Tân Biên text (OD-SRC-TB-01), matches the branch-free Mệnh Cự Môn + Thái Dương co-residence AST and null exclusion in catalogV2.js:76-81, preserves the favourable polarity and traditional framing without deterministic personal predictions (Rule G), contains zero raw internal identifiers or rights wording, and transparently discloses Toàn Thư and W1 Cốt Tủy Phú comparative divergences (Dần vs Thân grading, Mệnh/Quan Lộc scope, opposite-palace variants, and malefic exclusion caveats) while keeping sourceAuthentication and rights UNRESOLVED.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}

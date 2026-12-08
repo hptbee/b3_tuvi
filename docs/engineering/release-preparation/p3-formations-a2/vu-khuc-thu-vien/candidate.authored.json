@@ -1,0 +1,175 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "p3-a2-vu-khuc-thu-vien",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Phase A2 formation release-preparation package for W3-PURE-05-DINGGUI-18 (Vũ Khúc Thủ Viên, candidate RF-P1-W1-dinggui-18). WITHHELD and INERT until an independent registered AI editorial review approves the exact contentDigest.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti1",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "W3-PURE-05-DINGGUI-18",
+    "formationId": "dinggui-18",
+    "formationName": "Vũ Khúc Thủ Viên",
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1.js",
+    "definitionDigestV1": "361545b24bd45b4c44449da776d1a1663d89fcb1fdb02b1c44c72b48196b1352",
+    "tier": "TIER_2_W1"
+  },
+  "sources": [
+    {
+      "id": "W1-DINGJU-C-43",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "startLine": 43,
+      "endLine": 43,
+      "sha256": "d78f4c8c9b5f3b5c03d6c16b0649c4928f8615ff0917b1203060025d4f41ae0c",
+      "fullFileSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "10 貪火相逢〔謂二星守命同[君/居]廟旺是也〕武曲守垣〔武守命卯宮是也餘不是〕",
+      "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, Định Quý Cục, Vũ Khúc Thủ Viên)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-EXEC-SPECS",
+      "path": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
+      "sha256": "8ee863f097f83d931604d6c3e902344204f1cf7b0bc0b3e61ea6edd7d0b2c81c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "machine-verified pure-geometry executable formation specs (pureGeometrySpecs7)"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "RF-P1-W1-dinggui-18",
+      "unitId": "P3:formation:vu_khuc_thu_vien:1",
+      "definitionId": "W3-PURE-05-DINGGUI-18",
+      "formationId": "dinggui-18",
+      "formationName": "Vũ Khúc Thủ Viên",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "vu_khuc",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [],
+        "cohostMode": "HOST_IN_TARGET_PALACE",
+        "palaceBranches": [
+          "Mão"
+        ],
+        "palaceBranchIds": [
+          4
+        ]
+      },
+      "polarity": "FAVOURABLE",
+      "valence": "FAVOURABLE",
+      "passageDigest": "d78f4c8c9b5f3b5c03d6c16b0649c4928f8615ff0917b1203060025d4f41ae0c",
+      "definitionDigestV1": "361545b24bd45b4c44449da776d1a1663d89fcb1fdb02b1c44c72b48196b1352",
+      "comparativeWitnesses": [],
+      "editorialVersion": "p3-w1-dinggui-18-vu-khuc-thu-vien-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-D2/1#D2-DIGEST",
+          "MDC-D2/1#D2-STRUCT",
+          "MDC-D2/1#D2-UNIT"
+        ],
+        "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo mục Định Quý Cục trong Tử Vi Đẩu Số Toàn Thư, khi Vũ Khúc tọa thủ cung Mệnh tại cung Mão thì thành cách Vũ Khúc Thủ Viên, được xếp vào nhóm quý cách trong mục phân cục này; cổ văn nhấn mạnh rõ chỉ riêng cung Mão mới đúng cách, các cung khác không phải."
+        ],
+        "conditionVi": "Cách này áp dụng duy nhất khi cung Mệnh an tại cung Mão và có Vũ Khúc tọa thủ; cổ văn khẳng định rõ các địa chi khác đều không thuộc cách này. Trên lá số, Vũ Khúc tại cung Mão luôn đồng cung với Thất Sát theo cấu trúc an sao tự nhiên.",
+        "exclusionVi": "Đoạn nguồn mục Định Quý Cục chỉ đặt giới hạn loại trừ theo địa chi (chỉ cung Mão, các cung khác không phải) và không ghi điều kiện phá cách riêng theo sao đi kèm; các trạng thái phá cách, biến cách hoặc cứu giải hiện chưa được xác định.",
+        "cautionVi": "Đây là lời phân loại quý cách rất ngắn gọn trong mục Định Quý Cục của Tử Vi Đẩu Số Toàn Thư, không phải lời dự báo chắc chắn về công danh, tài lộc hay số phận của một cá nhân cụ thể.",
+        "detailVi": "Nguyên văn mục Định Quý Cục chép cô đọng rằng Vũ Khúc Thủ Viên là Vũ Khúc thủ Mệnh tại cung Mão, ngoài ra đều không phải. Vì Vũ Khúc tại Mão luôn đi cùng Thất Sát trên lá số thực tế, người đọc nên xem cách cục này song song với các diễn giải đơn tinh của cả Vũ Khúc và Thất Sát tại cung Mệnh thay vì tách rời.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh và đứng độc lập song song với các lời luận đơn tinh của Vũ Khúc và Thất Sát tại cung Mệnh khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, mục Định Quý Cục, mục Vũ Khúc Thủ Viên).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "391312b5e198d5f694b814d972662bfd743fd454607ab7facd19e0066febeaae",
+          "sourceIds": [
+            "W1-DINGJU-C-43"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "0f1aab9f02f9d9ae73b615e5c5264940a72ae7569b0f4b511edf15ffbdaea6ee",
+          "sourceIds": [
+            "W1-DINGJU-C-43",
+            "W1-EXEC-SPECS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "8fe6b70cd42cbec06cfaea14a638c4ad79ccf5e3c41495838cdae36caf8e3ee3",
+          "sourceIds": [
+            "W1-DINGJU-C-43"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "403c66937fdc5e87b40d6e8ea530f84a1e47e2fcec5dda5a6d56711a5d61f2f9",
+          "sourceIds": [
+            "W1-DINGJU-C-43",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "e640b7a34e0da0b8ffd12d2416d9ac26a7fad37d1e853710a09dc2f4b212cda5",
+          "sourceIds": [
+            "W1-DINGJU-C-43"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "99ec28fd73f53ebbee268234b910b981772f9eff8e38d1aedcdade101458f350",
+          "sourceIds": [
+            "W1-DINGJU-C-43",
+            "D2-CONTRACT",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "a2778ba6aa2662bd84ec94105e95387b07f0f5926b00fbae417f0475b418c435",
+          "sourceIds": [
+            "W1-DINGJU-C-43"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "W1-DINGJU-C-43",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

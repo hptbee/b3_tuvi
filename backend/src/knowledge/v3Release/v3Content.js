@@ -307,10 +307,33 @@ export const SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS=Object.freeze([
  'P2:van_khuc:tai_bach:2',
  'P2:van_khuc:tat_ach:2','P2:van_khuc:tat_ach:3','P2:van_khuc:tat_ach:4'
 ]);
-// P3 formation interpretation units governed under MDC-D2/1 (D2-STRUCT, D2-DIGEST, D2-UNIT) and release policy V2; registered WITHHELD until independently approved.
-export const P3_FORMATION_UNIT_IDS=Object.freeze(['P3:formation:phiem_thuy_dao_hoa:1']);
+// P3 formation interpretation units governed under MDC-D2/1 (D2-STRUCT, D2-DIGEST, D2-UNIT) [+ MDC-D2P3/1#D2P-3 for Tier-1] and release policy V2; registered WITHHELD until independently approved.
+const P3_MAJOR_STAR_PEERS=Object.freeze(['tu_vi','thien_co','thai_duong','vu_khuc','thien_dong','liem_trinh','thien_phu','thai_am','tham_lang','cu_mon','thien_tuong','thien_luong','that_sat','pha_quan']);
+export const P3_FORMATION_UNIT_IDS=Object.freeze([
+ 'P3:formation:phiem_thuy_dao_hoa:1',
+ 'P3:formation:cu_nhat_dong_cung:1',
+ 'P3:formation:tham_vu_dong_hanh:1',
+ 'P3:formation:nhat_le_trung_thien:1',
+ 'P3:formation:phu_bat_giap_menh:1',
+ 'P3:formation:xuong_khuc_giap_menh:1',
+ 'P3:formation:nguyet_sinh_thuong_hai:1',
+ 'P3:formation:phu_bat_cung_chu:1',
+ 'P3:formation:vu_khuc_thu_vien:1',
+ 'P3:formation:tai_loc_giap_ma:1',
+ 'P3:formation:nhat_nguyet_chieu_bich:1'
+]);
 export const P3_FORMATION_PEER_STARS=Object.freeze({
- 'P3:formation:phiem_thuy_dao_hoa:1':Object.freeze(['tham_lang','liem_trinh'])
+ 'P3:formation:phiem_thuy_dao_hoa:1':Object.freeze(['tham_lang','liem_trinh']),
+ 'P3:formation:cu_nhat_dong_cung:1':Object.freeze(['cu_mon','thai_duong']),
+ 'P3:formation:tham_vu_dong_hanh:1':Object.freeze(['tham_lang','vu_khuc']),
+ 'P3:formation:nhat_le_trung_thien:1':Object.freeze(['thai_duong']),
+ 'P3:formation:phu_bat_giap_menh:1':Object.freeze(['ta_phu','huu_bat',...P3_MAJOR_STAR_PEERS]),
+ 'P3:formation:xuong_khuc_giap_menh:1':Object.freeze(['van_xuong','van_khuc',...P3_MAJOR_STAR_PEERS]),
+ 'P3:formation:nguyet_sinh_thuong_hai:1':Object.freeze(['thai_am','thien_dong']),
+ 'P3:formation:phu_bat_cung_chu:1':Object.freeze(['tu_vi','ta_phu','huu_bat']),
+ 'P3:formation:vu_khuc_thu_vien:1':Object.freeze(['vu_khuc','that_sat']),
+ 'P3:formation:tai_loc_giap_ma:1':Object.freeze(['thien_ma','loc_ton',...P3_MAJOR_STAR_PEERS]),
+ 'P3:formation:nhat_nguyet_chieu_bich:1':Object.freeze(['thai_duong','thai_am'])
 });
 export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS,...TAI_BACH_BATCH1_UNIT_IDS,...QUAN_LOC_BATCH1_UNIT_IDS,...TAI_BACH_BATCH2_UNIT_IDS,...TAI_BACH_BATCH4_UNIT_IDS,...TAI_BACH_BATCH5_UNIT_IDS,...THIEN_DI_BATCH1_UNIT_IDS,...NO_BOC_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH1_UNIT_IDS,...PHU_THE_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH1_UNIT_IDS,...TU_TUC_BATCH1_UNIT_IDS,...PHU_MAU_BATCH1_UNIT_IDS,...DIEN_TRACH_BATCH3_UNIT_IDS,...HUYNH_DE_BATCH1_UNIT_IDS,...THIEN_DI_BATCH2_UNIT_IDS,...QUAN_LOC_BATCH3_UNIT_IDS,...NO_BOC_BATCH2_UNIT_IDS,...TAT_ACH_BATCH1_UNIT_IDS,...PHU_THE_BATCH2_UNIT_IDS,...PHU_MAU_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH4_UNIT_IDS,...HUYNH_DE_BATCH2_UNIT_IDS,...DECISIONS2_UNIT_IDS,...BATCH_E_UNIT_IDS,...BATCH_F_UNIT_IDS,...BATCH_G_UNIT_IDS,...BATCH_H_UNIT_IDS,...TAT_ACH_G1_UNIT_IDS,...P2BR_G2_UNIT_IDS,...P2BR_G3_UNIT_IDS,...P2BR_BR1_UNIT_IDS,...P2BR_WHB_UNIT_IDS,...SUPPORTING_CONTEXT_UNIT_IDS,...SUPPORTING_KHONG_DAO_UNIT_IDS,...SUPPORTING_TUE_CAI_TUONG_UNIT_IDS,...SUPPORTING_LUU_PHA_UNIT_IDS,...SUPPORTING_KIEP_SAT_UNIT_IDS,...SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS,...P2BR_DISPUTED_COHORTS_UNIT_IDS,...NOD_WAVE_UNIT_IDS,...SUPPORTING_TOAN_THU_WAVE3_B_UNIT_IDS,...SUPPORTING_TOAN_THU_WAVE3_C_UNIT_IDS,...SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS,...SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS,...SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS,...TU_TUC_CM2_UNIT_IDS,...SUPPORTING_LEVELC_UNIT_IDS,...P3_FORMATION_UNIT_IDS,...SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS,...MAJOR_COMPLETION_UNIT_IDS]);
 export const V3_RECORD_IDS=Object.freeze(V3_UNIT_IDS.map(tokenOf));
@@ -464,7 +487,17 @@ const PUBLIC_IDENTITIES=Object.freeze({
  ...SUPPORTING_LEVELC_PUBLIC_IDENTITIES,
  ...MAJOR_COMPLETION_PUBLIC_IDENTITIES});
 const PUBLIC_FORMATION_IDENTITIES=Object.freeze({
- 'P3:formation:phiem_thuy_dao_hoa:1':['tham_lang','menh',['kinh_duong','da_la'],'unfavourable','Phiếm Thủy Đào Hoa']
+ 'P3:formation:phiem_thuy_dao_hoa:1':['tham_lang','menh',['kinh_duong','da_la'],'unfavourable','Phiếm Thủy Đào Hoa'],
+ 'P3:formation:cu_nhat_dong_cung:1':['cu_mon','menh',['thai_duong'],'favourable','Cự Nhật Đồng Cung'],
+ 'P3:formation:tham_vu_dong_hanh:1':['tham_lang','menh',['vu_khuc'],'favourable','Tham Vũ Đồng Hành'],
+ 'P3:formation:nhat_le_trung_thien:1':['thai_duong','menh',[],'mixed','Nhật Lệ Trung Thiên'],
+ 'P3:formation:phu_bat_giap_menh:1':['ta_phu','menh',['huu_bat'],'favourable','Phụ Bật Giáp Mệnh'],
+ 'P3:formation:xuong_khuc_giap_menh:1':['van_xuong','menh',['van_khuc'],'favourable','Xương Khúc Giáp Mệnh'],
+ 'P3:formation:nguyet_sinh_thuong_hai:1':['thai_am','dien_trach',[],'favourable','Nguyệt Sinh Thương Hải'],
+ 'P3:formation:phu_bat_cung_chu:1':['tu_vi','menh',['ta_phu','huu_bat'],'favourable','Phụ Bật Củng Chủ'],
+ 'P3:formation:vu_khuc_thu_vien:1':['vu_khuc','menh',[],'favourable','Vũ Khúc Thủ Viên'],
+ 'P3:formation:tai_loc_giap_ma:1':['thien_ma','menh',['vu_khuc','loc_ton'],'favourable','Tài Lộc Giáp Mã'],
+ 'P3:formation:nhat_nguyet_chieu_bich:1':['thai_duong','dien_trach',['thai_am'],'favourable','Nhật Nguyệt Chiếu Bích']
 });
 export const digestOf=value=>sha256Hex(canonicalJson(value));
 export const equal=(a,b)=>canonicalJson(a)===canonicalJson(b);
@@ -475,7 +508,7 @@ export const PUBLIC_FORMATION_FIELDS=Object.freeze([...PUBLIC_FIELDS,'formationN
 // Reject private identifiers, internal tokens, and filesystem syntax in public prose, while retaining ordinary cát/hung wording and the 3 adopted decision disclosures in released records.
 // LEGACY_EDITORIAL_TEXT preserves loading of immutable pre-revision historical packets (e.g. before V3-QA-10 / REVISIONS-32 removed CSI-D-056); validPublicContent and new revisions enforce PRIVATE_PUBLIC_TEXT.
 const LEGACY_EDITORIAL_TEXT=/(?:(?:P[1-7]:|P2M3:|M3:|P3-[IF]-|P5-[CG]-|REL-R-|CSI-v[0-9]+-|v3u-)|\bfile:|\b(?:backend|frontend|scripts|docs|src|test|tests|deploy|node_modules)[\\/]|(?:^|[\s("'“‘[{=:;])(?:\.(?:b3|git|github|agents|cursor)[\\/]|\.{1,2}[\\/]|~[\\/]|[A-Za-z]:[\\/]|[\\/]{1,2})[^\s"'“”‘’<>]+)/iu;
-export const PRIVATE_PUBLIC_TEXT=/(?:(?:P[1-7]:|P2M3:|P2S:|M3:|P3-[IF]-|P5-[CG]-|FD-P3-[A-Z0-9-]+|P3C-[A-Z0-9-]+|combo_[0-9]+|definitionDigestV1|passageDigest|REL-R-|CSI-(?:v[0-9]*|D-)[A-Za-z0-9_-]*|CLM-[A-Za-z0-9_.-]+|DE-P[0-9]+-[0-9]+|B3-[A-Z]+-v[0-9]+-[0-9]+|MDC-(?!(?:P2SETS|D3|P2BR)\/1(?![A-Za-z0-9_/#-]|[.:][0-9A-Za-z]))[A-Z0-9-]+\/[0-9]+|v3u-)|\bai-reviews\b|\bfile:|\b(?:backend|frontend|scripts|docs|src|test|tests|deploy|node_modules)[\\/]|(?:^|[\s("'“‘[{=:;])(?:\.(?:b3|git|github|agents|cursor)[\\/]|\.{1,2}[\\/]|~[\\/]|[A-Za-z]:[\\/]|[\\/]{1,2})[^\s"'“”‘’<>]+)/iu;
+export const PRIVATE_PUBLIC_TEXT=/(?:(?:P[1-7]:|P2M3:|P2S:|M3:|P3-[IF]-|P5-[CG]-|FD-P3-[A-Z0-9-]+|FD-V[0-9]+|W3-PURE-|RF-P1-|P3C-[A-Z0-9-]+|combo_[0-9]+|definitionDigestV1|passageDigest|REL-R-|CSI-(?:v[0-9]*|D-)[A-Za-z0-9_-]*|CLM-[A-Za-z0-9_.-]+|DE-P[0-9]+-[0-9]+|B3-[A-Z]+-v[0-9]+-[0-9]+|MDC-(?!(?:P2SETS|D3|P2BR)\/1(?![A-Za-z0-9_/#-]|[.:][0-9A-Za-z]))[A-Z0-9-]+\/[0-9]+|v3u-)|\bai-reviews\b|\bfile:|\b(?:backend|frontend|scripts|docs|src|test|tests|deploy|node_modules)[\\/]|(?:^|[\s("'“‘[{=:;])(?:\.(?:b3|git|github|agents|cursor)[\\/]|\.{1,2}[\\/]|~[\\/]|[A-Za-z]:[\\/]|[\\/]{1,2})[^\s"'“”‘’<>]+)/iu;
 export const PUBLIC_MARKUP_CONTROL=/[<>`]|\*\*|\]\(|[\p{Cf}\u2028\u2029\p{Cc}]/u;
 const boundedText=(v,re)=>typeof v==='string'&&v.trim().length>0&&v.length<=4000&&!re.test(v);
 const text=v=>boundedText(v,LEGACY_EDITORIAL_TEXT);

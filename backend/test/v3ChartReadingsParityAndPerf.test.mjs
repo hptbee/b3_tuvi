@@ -17,6 +17,7 @@ import { normalizedChartCastOf } from '../src/routes/contextualRoutes.js';
 import { loadPublishedDomainAuthority } from '../src/knowledge/v3Release/v3Runtime.js';
 import { createSimulatedAdoption } from '../src/knowledge/semantics/domainContracts/simulation.js';
 import { releasedChartReadings } from '../src/knowledge/v3Release/v3ChartReadings.js';
+import { FORMATION_LIFECYCLE_METADATA_23, FORMATION_LIFECYCLE_METADATA_W1_7 } from '../src/knowledge/semantics/formationsV3/formationLifecycleMetadata.js';
 import { normalizeV3PublicInterpretations } from '../../frontend/src/tuvi/v3PublicInterpretations.js';
 import { normalizeChartReadings } from '../../frontend/src/tuvi/chartReadings.js';
 
@@ -251,14 +252,27 @@ test('wave unitIds scoping isolates M3:menh:thai_am:02 and preserves whole Rule 
 });
 
 test('all committed released records pass strict frontend normalizeV3PublicInterpretations and live chart responses are deterministic', async () => {
+    const lifecycleByFormationName = new Map([
+        ...FORMATION_LIFECYCLE_METADATA_23,
+        ...FORMATION_LIFECYCLE_METADATA_W1_7,
+    ].map((e) => [e.nameVi, e.publicLifecycle]));
     for (const cand of released) {
         const pc = cand.publicContent;
+        const isFormation = typeof pc.formationName === 'string';
+        const lifecycle = isFormation ? lifecycleByFormationName.get(pc.formationName) : null;
+        const formationExtras = isFormation
+            ? {
+                regime: 'formation_peer',
+                peerPolicy: { precedence: 'NONE', netting: false, suppression: false, polarityRead: false },
+                ...(lifecycle ? { lifecycle } : {}),
+            }
+            : {};
         const norm = normalizeV3PublicInterpretations(
             {
                 schema: 'b3.v3-public-interpretations/2',
                 availability: 'released',
                 selection: { starId: pc.starId, palaceId: pc.palace },
-                interpretations: [{ ...pc, applicability: 'APPLIES', provenance: cand.provenance }],
+                interpretations: [{ ...pc, applicability: 'APPLIES', provenance: cand.provenance, ...formationExtras }],
                 undetermined: false,
             },
             { starId: pc.starId, palaceId: pc.palace },

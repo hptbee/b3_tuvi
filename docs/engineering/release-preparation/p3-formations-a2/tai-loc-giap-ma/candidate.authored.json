@@ -1,0 +1,172 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "p3-a2-tai-loc-giap-ma",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Phase A2 formation release-preparation package for W3-PURE-06-DINGFU-03 (Tài Lộc Giáp Mã, candidate RF-P1-W1-dingfu-03). WITHHELD and INERT until an independent registered AI editorial review approves the exact contentDigest.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti1",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "W3-PURE-06-DINGFU-03",
+    "formationId": "dingfu-03",
+    "formationName": "Tài Lộc Giáp Mã",
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1.js",
+    "definitionDigestV1": "838244b8092337f42eb37c62aaac8bea5e9112c13ff40155d7f67688a359d3f8",
+    "tier": "TIER_2_W1"
+  },
+  "sources": [
+    {
+      "id": "W1-DINGJU-C-30",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "startLine": 30,
+      "endLine": 30,
+      "sha256": "b6c4080478fe221c08497caa7393e3e2feecc6298d3a0c70ad7aa170380d045c",
+      "fullFileSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "9 財祿夾馬〔馬守命武祿來夾是也逢生旺尤妙〕蔭印拱身〔身臨田宅梁相拱沖是也勿坐空亡〕",
+      "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, Định Phú Cục, Tài Lộc Giáp Mã)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-EXEC-SPECS",
+      "path": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
+      "sha256": "8ee863f097f83d931604d6c3e902344204f1cf7b0bc0b3e61ea6edd7d0b2c81c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "machine-verified pure-geometry executable formation specs (pureGeometrySpecs7)"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "RF-P1-W1-dingfu-03",
+      "unitId": "P3:formation:tai_loc_giap_ma:1",
+      "definitionId": "W3-PURE-06-DINGFU-03",
+      "formationId": "dingfu-03",
+      "formationName": "Tài Lộc Giáp Mã",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "thien_ma",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "vu_khuc",
+          "loc_ton"
+        ],
+        "cohostMode": "HOST_AND_FLANK_SPLIT"
+      },
+      "polarity": "FAVOURABLE",
+      "valence": "FAVOURABLE",
+      "passageDigest": "b6c4080478fe221c08497caa7393e3e2feecc6298d3a0c70ad7aa170380d045c",
+      "definitionDigestV1": "838244b8092337f42eb37c62aaac8bea5e9112c13ff40155d7f67688a359d3f8",
+      "comparativeWitnesses": [],
+      "editorialVersion": "p3-w1-dingfu-03-tai-loc-giap-ma-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-D2/1#D2-DIGEST",
+          "MDC-D2/1#D2-STRUCT",
+          "MDC-D2/1#D2-UNIT"
+        ],
+        "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo mục Định Phú Cục trong Tử Vi Đẩu Số Toàn Thư, khi Thiên Mã tọa thủ tại cung Mệnh và có Vũ Khúc cùng Lộc Tồn chia nhau giáp ở hai cung liền kề thì thành cách Tài Lộc Giáp Mã, được xếp vào nhóm phú cách; cổ văn còn ghi thêm rằng gặp đất Sinh Vượng thì càng hay."
+        ],
+        "conditionVi": "Cách này áp dụng khi Thiên Mã tọa thủ tại cung Mệnh, đồng thời Vũ Khúc và Lộc Tồn chia nhau đóng ở hai cung liền kề phía trước và phía sau cung Mệnh, mỗi bên một sao. Lời khen gặp đất Sinh Vượng càng hay trong cổ văn là ghi chú về mức độ tốt đẹp, không phải điều kiện bắt buộc để thành cách và chưa được mã hóa thành điều kiện sàng lọc riêng.",
+        "exclusionVi": "Đoạn nguồn mục Định Phú Cục không ghi điều kiện phá cách riêng hay ngoại lệ miễn trừ; các trạng thái phá cách, biến cách hoặc cứu giải hiện chưa được xác định từ đoạn nguồn này.",
+        "cautionVi": "Đây là lời phân loại phú cách theo mục Định Phú Cục của Tử Vi Đẩu Số Toàn Thư, hoàn toàn không phải lời khẳng định hay dự báo chắc chắn về tài chính hay sự giàu có của một cá nhân cụ thể.",
+        "detailVi": "Nguyên văn mục Định Phú Cục định nghĩa Tài Lộc Giáp Mã là Thiên Mã thủ Mệnh có Vũ Khúc (tài tinh) và Lộc Tồn (lộc tinh) đến giáp hai bên cung Mệnh, kèm lời chú gặp đất Sinh Vượng càng diệu. Vì lời chú về Sinh Vượng chỉ mang tính tăng mức độ và chưa có bảng quy ước bắt buộc trong mã hóa cách cục, hệ thống chỉ kiểm tra cấu trúc Thiên Mã thủ Mệnh cùng thế Vũ Khúc và Lộc Tồn giáp hai bên, đồng thời ghi chú rõ phần chưa mã hóa này.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh và đứng độc lập song song với các lời luận đơn tinh của Thiên Mã cũng như chính tinh tọa thủ tại cung Mệnh khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, mục Định Phú Cục, mục Tài Lộc Giáp Mã).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "23c24bdb0d7c6ffb041a1dc06859372e1c93858662b8286a3deb86e3bedee0c4",
+          "sourceIds": [
+            "W1-DINGJU-C-30"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "f46c78a39a62327c2084aac10d076bb24cdf48b36033c1d9a7e869f4db50ecbb",
+          "sourceIds": [
+            "W1-DINGJU-C-30",
+            "W1-EXEC-SPECS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "767e4e1455c36574039c85f2a9a9e342aafd458318388e93ad1f663b232989fd",
+          "sourceIds": [
+            "W1-DINGJU-C-30"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "0210e29f9d7778ff7e70cb594fcd4bbf9d382dbb69bc0170cb55a0c67cfe9c4d",
+          "sourceIds": [
+            "W1-DINGJU-C-30",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "958870ed9cc48fa69cc67b199d7447846010973fcfcbcf3b1ae7fa9946ff5a71",
+          "sourceIds": [
+            "W1-DINGJU-C-30"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "523cbbdea44fea3d54a8757eb66a8b9cb0ce8cc450a8e627640f05db1cd6a440",
+          "sourceIds": [
+            "W1-DINGJU-C-30",
+            "D2-CONTRACT",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "d8af6397f5da955ae98aa5d304145dd236e83c1a293d6c82d5c451a57d9e311c",
+          "sourceIds": [
+            "W1-DINGJU-C-30"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "W1-DINGJU-C-30",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

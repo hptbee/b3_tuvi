@@ -758,6 +758,7 @@ These files were added by the 2026-11 registration and release-preparation PRs. 
 - `p2BatchGServed.integration.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Batch G palace cohorts (*-g-cohort, research packets docs/knowledge/research/v3-p2-batch-g-units): end to end on real en
 - `p2BatchHServed.integration.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Batch H palace cohorts (*-h-cohort, research packets docs/knowledge/research/v3-p2-batch-h-units): end to end on real en
 - `p3FormationPilotFdP328.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `p3FormationsA2Pipeline.test.mjs`: Engineering regression / source-comparative fixture covering Phase A2 (+10 formations: 9 released + 1 honestly withheld) real ENGINE_CAST HTTP/runtime controls, D2P-3 N1/SEC-01/SEC-02 bounds, and Phase E 23-formation lifecycle metadata invariants (not an expert-verified golden)
 - `palaceSourceSuccessors.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): General same-ID palace source successor mechanism (palaceSuccessors.js, sameIdSuccessors.js, v3Inputs V3_PALACE_SOURCE_S
 - `phiTinhCyclesAndRelations.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
 - `phiTinhGraph.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)

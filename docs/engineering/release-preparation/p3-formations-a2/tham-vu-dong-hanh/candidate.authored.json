@@ -1,0 +1,200 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "p3-a2-tham-vu-dong-hanh",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Phase A2 formation release-preparation package for FD-V12A (Tham Vũ Đồng Hành, candidate P3C-12-01). WITHHELD and INERT until an independent registered AI editorial review approves the exact contentDigest.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti1",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "FD-V12A",
+    "formationId": "combo_12",
+    "formationName": "Tham Vũ Đồng Hành",
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV2.js",
+    "definitionDigestV1": "3f8bc2004c2dbfc3e42a16afdb3bbd9072e5c7c6269e8cfc54f717732b4c3f8d",
+    "tier": "TIER_1_D2P3"
+  },
+  "sources": [
+    {
+      "id": "T1-PHU-GIAI-83",
+      "path": "docs/knowledge/passages/tham-vu-dong-hanh/span.txt",
+      "startLine": 1,
+      "endLine": 2,
+      "sha256": "d984566cbce8d7ed26acc141c078fc30557f1dc54b0aaa6ccd938fe1e1192786",
+      "fullFileSha256": "74c596c39a7d7b82dc22c22536b4cbed5d8541fafd3901b2c7296c3d2b394ebf",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "Tham, Vũ đồng hành, vãn cảnh biên di thần phục\nCung Mệnh an tại Sửu, Mùi có Tham Vũ tọa thủ đồng cung, về già có uy quyền, được nhiều người lui tới thần phục.",
+      "role": "primary source-bound span (Tử Vi Đẩu Số Tân Biên, Phú giải p.83)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "T1-DECISION-12",
+      "path": "docs/knowledge/decisions/tham-vu-dong-hanh.json",
+      "sha256": "ca712aae6cb949a44cd2f1ce07ee777d7fafafefe7f3e359e4a8eed4a8ea02c3",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "dual-AI source review record for combo_12 (tied-break via MDC-D2P3/1#D2P-3)"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    },
+    {
+      "id": "D2P3-CONTRACT",
+      "path": "docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_D2P3.md",
+      "sha256": "fee797cef854f82d677683cbca3d38d02812c3e735b2677874b1658e88c54b32",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "Scope-005 narrow Tier-1 formation tie-break contract (MDC-D2P3/1#D2P-3)"
+    },
+    {
+      "id": "D2P3-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2P3.ai-delegated.v2.json",
+      "sha256": "3f9a2ea21be496e0725c381168471a2a87304188d89f9dbcf805b55302a50bb2",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-005 AI-delegated adoption record for MDC-D2P3/1#D2P-3"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "P3C-12-01",
+      "unitId": "P3:formation:tham_vu_dong_hanh:1",
+      "definitionId": "FD-V12A",
+      "formationId": "combo_12",
+      "formationName": "Tham Vũ Đồng Hành",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "tham_lang",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "vu_khuc"
+        ],
+        "cohostMode": "ALL_IN_TARGET_PALACE",
+        "palaceBranches": [
+          "Sửu",
+          "Mùi"
+        ],
+        "palaceBranchIds": [
+          2,
+          8
+        ]
+      },
+      "polarity": "FAVOURABLE",
+      "valence": "FAVOURABLE",
+      "passageDigest": "d984566cbce8d7ed26acc141c078fc30557f1dc54b0aaa6ccd938fe1e1192786",
+      "definitionDigestV1": "3f8bc2004c2dbfc3e42a16afdb3bbd9072e5c7c6269e8cfc54f717732b4c3f8d",
+      "comparativeWitnesses": [],
+      "editorialVersion": "p3-fd-v12a-tham-vu-dong-hanh-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-D2/1#D2-DIGEST",
+          "MDC-D2/1#D2-STRUCT",
+          "MDC-D2/1#D2-UNIT",
+          "MDC-D2P3/1#D2P-3"
+        ],
+        "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+        "d2p3AdoptionRecordSha256": "3f9a2ea21be496e0725c381168471a2a87304188d89f9dbcf805b55302a50bb2"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo sách ghi, cung Mệnh an tại Sửu hoặc Mùi có Tham Lang và Vũ Khúc tọa thủ đồng cung gọi là cách Tham Vũ đồng hành, vãn cảnh biên di thần phục. Sách chép người có cách này về già có uy quyền, được nhiều người lui tới thần phục."
+        ],
+        "conditionVi": "Cách này áp dụng khi cung Mệnh an tại cung Sửu hoặc cung Mùi và có Tham Lang cùng Vũ Khúc đồng cung tọa thủ. Đoạn nguồn không đặt thêm điều kiện về thiên can năm sinh hay sao phụ trợ khác.",
+        "exclusionVi": "Đoạn Phú giải trang 83 không ghi điều kiện phá cách riêng hay ngoại lệ miễn trừ nào; các điều kiện phá cách, biến cách hoặc cứu giải ngoài phạm vi đoạn nguồn hiện chưa được xác định.",
+        "cautionVi": "Đây là lời cổ thư mô tả cách cục truyền thống có sắc thái phát đạt về hậu vận, hoàn toàn không phải lời cam kết hay dự báo chắc chắn về mốc thời gian, quyền lực hay kết quả cụ thể của một cá nhân.",
+        "detailVi": "Đoạn Phú giải trang 83 chép câu phú Tham Vũ đồng hành và giải nghĩa rõ cả hai vị trí Sửu và Mùi của cung Mệnh có Tham Lang và Vũ Khúc tọa thủ đồng cung, nhấn mạnh sắc thái uy quyền ở giai đoạn về già. Bản mã hóa giữ nguyên cả hai chi Sửu và Mùi đúng theo nguyên văn đoạn nguồn.",
+        "relationNoticeVi": "Lời luận cách cục này đứng độc lập bên cạnh các lời luận đơn tinh của Tham Lang và Vũ Khúc tại cung Mệnh khi có diễn giải đã phát hành; hệ thống hiển thị song song theo đúng nguồn mà không cộng trừ điểm số hay triệt tiêu tính chất cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang), phần Phú giải, trang 83.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "786ed570b4b13d8172c5dca9f5eea1e7f46b543b1f94fe514e89fcb2c473da96",
+          "sourceIds": [
+            "T1-PHU-GIAI-83"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "8ebc017d5a54637b0e16fcead91e19f026a232a8a4d72e43f15c48bf58f3688d",
+          "sourceIds": [
+            "T1-PHU-GIAI-83",
+            "T1-DECISION-12",
+            "D2P3-CONTRACT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "56c482999204bcf07fccbd9c8688ea56c50b6982e4c2caf698326e4e4a1ce880",
+          "sourceIds": [
+            "T1-PHU-GIAI-83",
+            "T1-DECISION-12"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "84f057275da6afdd56354e0c25018284041b0ea3fb7ee2d9442418c8cf964e90",
+          "sourceIds": [
+            "T1-PHU-GIAI-83",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "8f34bbfcb2487866b6c0bae828b9048b31d83ac59a52c0c78311207793003c9b",
+          "sourceIds": [
+            "T1-PHU-GIAI-83",
+            "T1-DECISION-12"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "9ccf36da860a494e850abcd46e4970185484cbcc87dd10db18210a101079621a",
+          "sourceIds": [
+            "T1-PHU-GIAI-83",
+            "D2-CONTRACT",
+            "D2P3-CONTRACT",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "a2f7ea0b63de60368cb36a1885ab7c93658935b9a2c0408e9a2610a3704113cc",
+          "sourceIds": [
+            "T1-PHU-GIAI-83",
+            "T1-DECISION-12"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "T1-PHU-GIAI-83",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

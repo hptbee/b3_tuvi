@@ -1,0 +1,53 @@
+{
+  "decision": "approved",
+  "dimensions": {
+    "conditional_applicability": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "disputes_and_gaps": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "polarity_preservation": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "provenance_and_rights_constraints": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "source_fidelity": {
+      "findings": [
+        {
+          "locator": "editorialDefinition.sentenceMap[5] (relationNoticeVi)",
+          "severity": "LOW",
+          "text": "relationNoticeVi briefly refers to 'dị bản chữ nghĩa trong Tử Vi Đẩu Số Toàn Thư'; while COMP-W1-GUSUI-G-212-213 is verified in bundle citations and mapped on detailVi (and COMP-W1-DINGJU-C-31 is mapped on relationNoticeVi), adding COMP-W1-GUSUI-G-212-213 to relationNoticeVi's sentenceMap would make field-level provenance mapping completely exhaustive."
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "unsupported_assertions": {
+      "findings": [],
+      "verdict": "PASS"
+    },
+    "vietnamese_accuracy": {
+      "findings": [],
+      "verdict": "PASS"
+    }
+  },
+  "libraryId": "v3-interpretation-units",
+  "model": "gemini-4-carbon-high",
+  "profileId": "carbon-high-editorial",
+  "provenanceEvidence": "Independent Antigravity editorial review session Conversation ID cb918ae9-167b-4b0e-8807-2955dddbc351, profile carbon-high-editorial, model gemini-4-carbon-high, rubric b3-ai-editorial-rubric/1; inspected bundle v3u-UDM6Zm9ybWF0aW9uOm5oYXRfbGVfdHJ1bmdfdGhpZW46MQ.json (reviewedDigest f270e699c8ec104502a4fe2a9613bbeb9c566beefc9d7d5e49df16924546e1bc, definitionDigestV1 3d6aa31077f2a0d57d98af6b4bf862d84609b1511d8b115840f54df2bdeef9f5) and cross-checked repo-relative primary texts and governance docs: docs/knowledge/passages/nhat-le-trung-thien/span.txt:1-2, docs/knowledge/decisions/nhat-le-trung-thien.json, docs/knowledge/reviews/nhat-le-trung-thien/review-a.json, docs/knowledge/reviews/nhat-le-trung-thien/review-b.json, docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:28-31, docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:190 and 212-213, docs/planning/adoption/pending/D2/DECISION_MEMO.md:46, docs/planning/adoption/records-2026-12-07/PHASE3-SCOPE005.adversarial-review.md:68-76, docs/planning/adoption/pending/D2/D2.decision-record.md, docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_D2P3.md, docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, docs/tuvi/RELEASE_GOVERNANCE_V2.md, and backend/src/knowledge/semantics/formationsV3/catalogV2.js:128-134.",
+  "reviewedAt": "2026-12-07T17:13:00Z",
+  "reviewedDigest": "f270e699c8ec104502a4fe2a9613bbeb9c566beefc9d7d5e49df16924546e1bc",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "schema": "b3.ai-review-report/1",
+  "starId": "v3u-UDM6Zm9ybWF0aW9uOm5oYXRfbGVfdHJ1bmdfdGhpZW46MQ",
+  "summary": "Independent default-tier editorial review of P3:formation:nhat_le_trung_thien:1 (FD-V55A / combo_55, Nhật Lệ Trung Thiên, candidate P3C-55-01) PASSED all seven b3-ai-editorial-rubric/1 dimensions and is APPROVED. Every public statement is faithfully backed by T1-PHU-GIAI-70 (Tử Vi Đẩu Số Tân Biên, Phú giải p.70) and the verified comparative Toàn Thư witnesses (w1_dingju_C.txt:31 for Kim Xán Quang Huy under Định Phú Cục, and w1_gusui_G.txt:212-213 for '尊權' under Thái Vi Phú). conditionVi accurately reflects the FD-V55A predicate (Mệnh at Ngọ with Thái Dương tọa thủ) and keeps the birth-year stem outcomes (Canh, Tân, Đinh, Kỷ vs other stems) as non-gating descriptive prose rather than hidden predicate gates. Mixed polarity preserves both supreme wealth/rank and the unsoftened classical caution 'tất hay chuyên quyền' per OD-INTERP-02, with Rule G non-prediction framing, transparent cross-source divergence disclosure, clean idiomatic Vietnamese, zero raw internal IDs or rights wording, OD-SRC-TB-01 compliance on the pre-existing span, canonical unverified-source disclosure, and UNRESOLVED authentication and rights statuses.",
+  "unresolved": {
+    "rights": "UNRESOLVED",
+    "sourceAuthentication": "UNRESOLVED"
+  }
+}
