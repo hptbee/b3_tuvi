@@ -1129,7 +1129,7 @@ const D4_DECLARED_DISPUTES = Object.freeze([
         topicVi: 'Quan hệ Mệnh–Thân: Toàn Thư xét song song, Tam Hợp Việt Nam mốc tuổi 30, Trung Châu Địa Bàn, Bắc Phái Lai Nhân Cung',
     }),
     Object.freeze({
-        disputeId: 'DISP-AX02-02-QUANSHU-TPTC-VS-NHIHOP-VS-PHITINH',
+        disputeId: 'DISP-AX02-02-QUANSHU-TPTC-VS-NHIHOP-VS-PHI-TINH',
         axisId: 'tai_quan',
         claimIds: Object.freeze(['claim:entail:SYNTH-AX-02:R-AX02-01', 'claim:entail:SYNTH-AX-02:R-AX02-02']),
         schools: Object.freeze(['nam_phai_quanshu', 'trung_chau', 'bac_phai_kham_thien']),
