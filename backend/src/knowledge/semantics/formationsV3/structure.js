@@ -36,7 +36,10 @@ export const FORMATION_EXCLUSIONS_V1 = freeze([
     { exclusionId: 'FX-01', left: 'FD-04', right: 'FD-P3-06', kind: 'STRUCTURALLY_EXCLUSIVE',
         basis: 'Thái Âm is placed once: FD-04 needs it at Hợi, FD-P3-06 at Tý (Mệnh or Quan Lộc in both)' },
     { exclusionId: 'FX-02', left: 'FD-P3-27', right: 'FD-P3-28', kind: 'STRUCTURALLY_EXCLUSIVE',
-        basis: 'Cự Môn and Tham Lang sit on adjacent branches of the Thiên Phủ series, so both are never seated in Mệnh' },
+        basis: 'Cự Môn and Tham Lang sit on adjacent branches of the Thiên Phủ series, so both are never seated in Mệnh' }
+]);
+
+export const FORMATION_EXCLUSIONS_EXT_V2 = freeze([
     { exclusionId: 'FX-03', left: 'FD-01', right: 'FD-V55A', kind: 'STRUCTURALLY_EXCLUSIVE',
         basis: 'Mệnh has a single branch: FD-01 needs Dần/Thân while FD-V55A needs Ngọ' },
     { exclusionId: 'FX-04', left: 'FD-P3-28', right: 'FD-V12A', kind: 'STRUCTURALLY_EXCLUSIVE',
@@ -63,17 +66,20 @@ const POSITIVE = new Set(['APPLIES', 'APPLIES_UNDER_CONVENTION']);
  * results: evaluateFormationBatch(...).results. Returns per-result cách state, exclusion checks and priority notes.
  * A violated exclusion marks both sides FACT_CONFLICT in `conflicts`; statuses are never rewritten here.
  */
-export function analyzeFormationSet(results, { exclusions = FORMATION_EXCLUSIONS_V1, priorities = FORMATION_PRIORITIES_V1, lifecycles = [] } = {}) {
+export function analyzeFormationSet(results, { exclusions = FORMATION_EXCLUSIONS_V1, extendedExclusions = FORMATION_EXCLUSIONS_EXT_V2, priorities = FORMATION_PRIORITIES_V1, lifecycles = [] } = {}) {
     const list = Array.isArray(results) ? results : [];
     const lifecycleList = Array.isArray(lifecycles) ? lifecycles : [];
     const byId = new Map(list.map(r => [r?.definitionId, r]));
-    const exclusionChecks = exclusions.map(rule => {
+    const checkRules = (rules) => rules.map(rule => {
         const left = byId.get(rule.left), right = byId.get(rule.right);
         if (!left || !right) return { exclusionId: rule.exclusionId, state: 'NOT_CHECKED', reason: 'MEMBER_NOT_IN_BATCH' };
         const both = POSITIVE.has(left.status) && POSITIVE.has(right.status);
         return { exclusionId: rule.exclusionId, state: both ? 'VIOLATED' : 'CONSISTENT', left: rule.left, right: rule.right };
     });
+    const exclusionChecks = checkRules(exclusions);
+    const extendedExclusionChecks = checkRules(Array.isArray(extendedExclusions) ? extendedExclusions : []);
     const conflicts = exclusionChecks.filter(c => c.state === 'VIOLATED').flatMap(c => [c.left, c.right]);
+    const extendedConflicts = extendedExclusionChecks.filter(c => c.state === 'VIOLATED').flatMap(c => [c.left, c.right]);
     const priorityNotes = (Array.isArray(priorities) ? priorities : []).map(p => ({
         priorityId: isStr(p?.priorityId) ? p.priorityId : null, effect: 'NOT_APPLIED',
         reason: isStr(p?.adoptedDecisionRef) ? 'PRIORITY_CONTRACT_NOT_WIRED' : 'PRIORITY_NOT_AUTHORIZED'
@@ -86,7 +92,7 @@ export function analyzeFormationSet(results, { exclusions = FORMATION_EXCLUSIONS
     const coexistingSupportAndDisruption = [];
     const partialMitigations = [];
     const competingTransformations = [];
-    const unresolvedConflicts = [...new Set(conflicts)];
+    const unresolvedConflicts = [...new Set([...conflicts, ...extendedConflicts])];
 
     for (const lc of lifecycleList) {
         const core = lc?.canonicalLifecycle ?? lc;
@@ -130,6 +136,7 @@ export function analyzeFormationSet(results, { exclusions = FORMATION_EXCLUSIONS
 
     const interactions = {
         simultaneousQualifying,
+        extendedExclusionChecks,
         coexistingSupportAndDisruption,
         partialMitigations,
         competingTransformations,

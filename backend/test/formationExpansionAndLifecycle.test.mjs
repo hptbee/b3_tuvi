@@ -18,6 +18,7 @@ import {
     CANONICAL_FORMATION_LIFECYCLE_STATES,
     SHARED_DECLARATIVE_PHASE_SPECS,
     FORMATION_EXCLUSIONS_V1,
+    FORMATION_EXCLUSIONS_EXT_V2,
     prepareFormationChart,
     evaluateExtAstTree,
     evaluateW1ExtFormation,
@@ -179,6 +180,19 @@ test('Shared AST evaluator handles extended operators, boundary policies, and st
     const calUnc = evaluateExtAstTree({ op: 'birth_stem', stems: ['Đinh'], mode: 'include' }, WITNESS_1977, { calendarBoundaryUncertain: true });
     assert.equal(calUnc.status, U);
     assert.equal(calUnc.reasonCode, 'LUNAR_YEAR_BOUNDARY_UNCERTAIN');
+
+    // F2: nhi_hop zone + { convention } zone handling (UNAPPROVED_CONVENTION, never INVALID_ZONE)
+    const nhiHopRes = evaluateExtAstTree({ op: 'stars_in_zone', target: 'menh', starIds: ['loc_ton'], at: 'nhi_hop', quantifier: 'all' }, WITNESS_1977);
+    assert.ok(nhiHopRes.status === M || nhiHopRes.status === N);
+    const convUnapproved = evaluateExtAstTree({ op: 'stars_in_zone', target: 'menh', starIds: ['thien_co'], at: { convention: 'CONV-HOI-HOP-ZONE' }, quantifier: 'all' }, WITNESS_1977);
+    assert.equal(convUnapproved.status, U);
+    assert.equal(convUnapproved.reasonCode, 'UNAPPROVED_CONVENTION');
+    const c33 = evaluateDynamicFormationLifecycle('combo_33', WITNESS_1977);
+    assert.notEqual(c33.canonicalLifecycle.reasonCodes[0], 'INVALID_ZONE');
+
+    // F3: flank_any uses both-flanks kleeneAnd semantics (matches leaves.js), while at:'flanking' quantifier:'any' matches single flank
+    const singleFlankOnly = evaluateExtAstTree({ op: 'flank_any', target: 'menh', starIds: ['tu_vi'] }, WITNESS_1977);
+    assert.equal(singleFlankOnly.status, N);
 });
 
 test('Shared 9-state lifecycleEngine covers all 23 TB + 7 W1 + 6 flagship specs and enforces all invariants', () => {
@@ -269,8 +283,9 @@ test('Shared 9-state lifecycleEngine covers all 23 TB + 7 W1 + 6 flagship specs 
     assert.ok(spoofed.reasonCodes.includes('AUTHORITY_SPOOF_REJECTED'));
 });
 
-test('structure.js analyzeFormationSet checks FX-01..FX-08 mutual exclusions and multi-formation interactions', () => {
-    assert.equal(FORMATION_EXCLUSIONS_V1.length, 8);
+test('structure.js analyzeFormationSet preserves V1 FX-01..FX-02 and checks FX-03..FX-08 in interactions.extendedExclusionChecks', () => {
+    assert.equal(FORMATION_EXCLUSIONS_V1.length, 2);
+    assert.equal(FORMATION_EXCLUSIONS_EXT_V2.length, 6);
     const lcBreakRescue = computeCanonicalLifecycleState({
         formationId: 'combo_01',
         definitionId: 'FD-01',
@@ -287,8 +302,10 @@ test('structure.js analyzeFormationSet checks FX-01..FX-08 mutual exclusions and
         ],
         { lifecycles: [lcBreakRescue] }
     );
-    assert.ok(setRes.conflicts.includes('FD-01') && setRes.conflicts.includes('FD-V55A'));
-    assert.equal(setRes.exclusionChecks.find((c) => c.exclusionId === 'FX-03').state, 'VIOLATED');
+    assert.equal(setRes.exclusionChecks.length, 2);
+    assert.equal(setRes.interactions.extendedExclusionChecks.length, 6);
+    assert.equal(setRes.interactions.extendedExclusionChecks.find((c) => c.exclusionId === 'FX-03').state, 'VIOLATED');
+    assert.ok(setRes.interactions.unresolvedConflicts.includes('FD-01') && setRes.interactions.unresolvedConflicts.includes('FD-V55A'));
     assert.deepEqual(setRes.interactions.simultaneousQualifying, ['FD-01', 'FD-V55A']);
     assert.equal(setRes.interactions.coexistingSupportAndDisruption.length, 1);
     assert.equal(setRes.interactions.partialMitigations.length, 1);

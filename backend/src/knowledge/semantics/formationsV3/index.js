@@ -43,4 +43,4 @@ export {
     getFormationLifecycleMetadata,
     publicFormationLifecycleFor,
 } from './formationLifecycleMetadata.js';
-export { CACH_STATES, cachStateOf, analyzeFormationSet, FORMATION_EXCLUSIONS_V1, FORMATION_PRIORITIES_V1 } from './structure.js';
+export { CACH_STATES, cachStateOf, analyzeFormationSet, FORMATION_EXCLUSIONS_V1, FORMATION_EXCLUSIONS_EXT_V2, FORMATION_PRIORITIES_V1 } from './structure.js';

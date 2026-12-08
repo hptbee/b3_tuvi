@@ -11,6 +11,7 @@ import { hourBranchIndex } from '../../../engine/hourBranch.js';
 import { PALACE_FUNCTION_ORDER } from '../../../engine/palaceCatalog.js';
 import { listCatalogStars } from '../../../engine/starCatalog.js';
 import { normalizeChi, wrapIndex } from '../../../engine/starNames.js';
+import { nhiHop } from '../../../engine/palaceRelation.js';
 import { D3_PROFILE_ORDER } from '../domainContracts/contracts.js';
 import { D3_CONTRACT, profilePinsProblem, carriersByProfile } from '../domainContracts/d3TuHoa.js';
 import { TU_HOA_SLOTS } from '../../tuHoa/tuHoaProfiles.js';
@@ -4217,13 +4218,29 @@ function evalStarsInBranches(branches, starIds, quantifier, ctx, options, pathSt
     };
 }
 
+function resolveZoneName(at, options) {
+    if (typeof at === 'string') return { ok: true, zone: at };
+    if (at && typeof at === 'object' && typeof at.convention === 'string') {
+        const assigned = options?.conventionAssignment?.[at.convention];
+        if (typeof assigned === 'string' && assigned.length > 0) return { ok: true, zone: assigned };
+        return { ok: false, operand: at.convention, reasonCode: 'UNAPPROVED_CONVENTION' };
+    }
+    return { ok: false, operand: String(at), reasonCode: 'INVALID_ZONE' };
+}
+
 function zoneBranchIds(palace, at) {
     const b = Number(palace.branchId);
     if (at === 'target') return [b];
     if (at === 'opposite') return [wrapIndex(b + 6)];
+    if (at === 'menh_or_opposite') return [b, wrapIndex(b + 6)];
     if (at === 'tam_hop') return [b, wrapIndex(b + 4), wrapIndex(b + 8)];
-    if (at === 'tam_phuong_tu_chinh') return [b, wrapIndex(b + 4), wrapIndex(b + 8), wrapIndex(b + 6)];
+    if (at === 'tam_hop_partners') return [wrapIndex(b + 4), wrapIndex(b + 8)];
+    if (at === 'tam_phuong_tu_chinh' || at === 'aspect') return [b, wrapIndex(b + 4), wrapIndex(b + 8), wrapIndex(b + 6)];
     if (at === 'flanking') return [wrapIndex(b - 1), wrapIndex(b + 1)];
+    if (at === 'nhi_hop') {
+        const partner = nhiHop(b);
+        return partner ? [partner] : [];
+    }
     return null;
 }
 
@@ -4286,8 +4303,10 @@ function evalNode(node, ctx, options, pathStr) {
     if (op === 'stars_in_zone') {
         const p = resolveTargetPalace(ctx.chart, node.target);
         if (!p) return { status: U, matched: [], missing: [{ leafPath: pathStr, operand: String(node.target), reasonCode: 'FUNCTION_PALACE_UNKNOWN' }], blocked: [], reasonCode: 'FUNCTION_PALACE_UNKNOWN' };
-        const branches = zoneBranchIds(p, node.at ?? 'target');
-        if (!branches) return { status: U, matched: [], missing: [], blocked: [{ leafPath: pathStr, operand: String(node.at), reasonCode: 'INVALID_ZONE' }], reasonCode: 'INVALID_ZONE' };
+        const zRes = resolveZoneName(node.at ?? 'target', options);
+        if (!zRes.ok) return { status: U, matched: [], missing: [], blocked: [{ leafPath: pathStr, operand: zRes.operand, reasonCode: zRes.reasonCode }], reasonCode: zRes.reasonCode };
+        const branches = zoneBranchIds(p, zRes.zone);
+        if (!branches) return { status: U, matched: [], missing: [], blocked: [{ leafPath: pathStr, operand: zRes.zone, reasonCode: 'INVALID_ZONE' }], reasonCode: 'INVALID_ZONE' };
         return evalStarsInBranches(branches, node.starIds ?? [], node.quantifier ?? 'all', ctx, options, pathStr);
     }
     if (op === 'no_major') {
@@ -4319,7 +4338,18 @@ function evalNode(node, ctx, options, pathStr) {
         const nextB = wrapIndex(b + 1);
         const sids = node.starIds ?? [];
         if (op === 'flank_any') {
-            return evalStarsInBranches([prevB, nextB], sids, 'any', ctx, options, pathStr);
+            const leftSide = evalStarsInBranches([prevB], sids, 'any', ctx, options, pathStr + ':prev');
+            const rightSide = evalStarsInBranches([nextB], sids, 'any', ctx, options, pathStr + ':next');
+            const status = kleeneAnd([leftSide.status, rightSide.status]);
+            const blocked = [...leftSide.blocked, ...rightSide.blocked];
+            const missing = [...leftSide.missing, ...rightSide.missing];
+            return {
+                status,
+                matched: status === M ? [...leftSide.matched, ...rightSide.matched] : [],
+                missing: status === U ? missing : [],
+                blocked: status === U ? blocked : [],
+                reasonCode: status === U ? (blocked[0]?.reasonCode ?? missing[0]?.reasonCode ?? 'UNRESOLVED') : null,
+            };
         }
         if (sids.length !== 2) return { status: U, matched: [], missing: [], blocked: [{ leafPath: pathStr, operand: 'flank_split', reasonCode: 'INVALID_STAR_LIST' }], reasonCode: 'INVALID_STAR_LIST' };
         const [a, c] = sids;

@@ -745,7 +745,7 @@ const FLAGSHIP_PHASE_SPECS = [
         school: 'W1_QUANSHU',
         anchors: ['menh'],
         phases: {
-            baseStructure: phaseSpec({ predicateId: 'patterns-19:base', ast: { op: 'flank_any', target: 'menh', starIds: ['ta_phu', 'huu_bat'] }, evidenceRefs: ['w1_tongyuan_E.txt:L168'] }),
+            baseStructure: phaseSpec({ predicateId: 'patterns-19:base', ast: { op: 'stars_in_zone', target: 'menh', starIds: ['ta_phu', 'huu_bat'], at: 'flanking', quantifier: 'any' }, evidenceRefs: ['w1_tongyuan_E.txt:L168'] }),
             establishment: phaseSpec({ predicateId: 'patterns-19:establishment', ast: { op: 'flank_split', target: 'menh', starIds: ['ta_phu', 'huu_bat'] }, evidenceRefs: ['w1_tongyuan_E.txt:L168', 'w1_shisi_A.txt:L21-25'] }),
             reinforcement: null, breaker: null, transformation: null, rescue: null,
         },
@@ -757,7 +757,7 @@ const FLAGSHIP_PHASE_SPECS = [
         school: 'W1_QUANSHU',
         anchors: ['menh'],
         phases: {
-            baseStructure: phaseSpec({ predicateId: 'patterns-20:base', ast: { op: 'flank_any', target: 'menh', starIds: ['van_xuong', 'van_khuc'] }, evidenceRefs: ['w1_shisi_A.txt:L21-25'] }),
+            baseStructure: phaseSpec({ predicateId: 'patterns-20:base', ast: { op: 'stars_in_zone', target: 'menh', starIds: ['van_xuong', 'van_khuc'], at: 'flanking', quantifier: 'any' }, evidenceRefs: ['w1_shisi_A.txt:L21-25'] }),
             establishment: phaseSpec({ predicateId: 'patterns-20:establishment', ast: { op: 'flank_split', target: 'menh', starIds: ['van_xuong', 'van_khuc'] }, evidenceRefs: ['w1_shisi_A.txt:L21-25'] }),
             reinforcement: null, breaker: null, transformation: null, rescue: null,
         },
