@@ -47,7 +47,10 @@ const client=()=>createStarKnowledgeClient({fetcher:fetchHttp,endpointForSupport
 beforeAll(async()=>{
  host=startSupportingHost();url=(await host.ready).url;
  const response=await fetchHttp(`${url}/api/charts/generate`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(birth)});
- expect(response.ok).toBe(true);chart=await response.json();exchanges.length=0;
+ expect(response.ok).toBe(true);chart=await response.json();
+ const {name:_name,...warmInput}=birth;
+ const warm=await fetchHttp(`${url}/api/released-interpretations/v3`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({input:warmInput,selection:{starId:'vu_khuc',palaceId:'thien_di'}})});
+ expect(warm.ok).toBe(true);exchanges.length=0;
 },60000);
 afterAll(async()=>{await host?.close();});
 afterEach(()=>{vi.unstubAllGlobals();exchanges.length=0;});
@@ -62,21 +65,29 @@ async function renderSelected(starId) {
  const {star,palace}=selected(chart,starId);const selection={starId,palaceId:functionPalaceId(palace)};
  expect(selection.palaceId).not.toBeNull();
  const view=render(<StarQuickView star={star} palace={palace} committedChart={chart} committedBirth={birth} client={client()}/>);
- await waitFor(()=>expect(exchanges.some(e=>e.path==='/api/released-interpretations/v3'&&e.request.selection.starId===starId)).toBe(true));
- await waitFor(()=>expect(screen.getByText(MISSING_CONTEXT)).toBeVisible());
+ await waitFor(()=>expect(exchanges.some(e=>e.path==='/api/released-interpretations/v3'&&e.request.selection.starId===starId)).toBe(true),{timeout:10000});
  const exchange=exchanges.find(e=>e.path==='/api/released-interpretations/v3');
  expect(exchange.request.selection).toEqual(selection);expect(exchange.request.input).not.toHaveProperty('name');
- expect(exchange.response).toEqual({schema:'b3.v3-public-interpretations/2',availability:'no_applicable',selection,interpretations:[],undetermined:false});
+ const isReleasedContext=exchange.response.availability==='released';
+ let context;
+ if(isReleasedContext){
+  expect(exchange.response.interpretations.length).toBeGreaterThan(0);
+  expect(exchange.response.interpretations.every(item=>item.starId===starId&&item.palace===selection.palaceId)).toBe(true);
+  context=await screen.findByRole('region',{name:new RegExp(`^${star.name} tại cung .* — diễn giải đã phát hành$`,'u')},{timeout:10000});
+ }else{
+  await waitFor(()=>expect(screen.getByText(MISSING_CONTEXT)).toBeVisible());
+  expect(exchange.response).toEqual({schema:'b3.v3-public-interpretations/2',availability:'no_applicable',selection,interpretations:[],undetermined:false});
+  context=screen.getByRole('region',{name:`${star.name} tại cung ${palaceTitle(palace)}`});
+ }
  // General knowledge is loaded only on request, never as a contextual substitute.
  expect(exchanges.some(e=>e.path.startsWith('/api/supporting-stars/'))).toBe(false);
- const context=screen.getByRole('region',{name:`${star.name} tại cung ${palaceTitle(palace)}`});
  expect(screen.getByRole('button',{name:/Kiến thức chung về sao/})).toHaveAttribute('aria-expanded','false');
  await userEvent.click(screen.getByRole('button',{name:/Kiến thức chung về sao/}));
- return {view,star,context};
+ return {view,star,context,isReleasedContext};
 }
-it.each(['thien_khong','dao_hoa'])('serves canonical %s general knowledge through real HTTP and React while its function-palace reading stays unavailable',async starId=>{
+it.each(['thien_khong','dao_hoa'])('serves canonical %s general knowledge through real HTTP and React separate from its function-palace reading',async starId=>{
  const record=RECORDS.get(starId);expect(record).toBeDefined();expect(record.publication).toBe('released');
- const {view,star,context}=await renderSelected(starId);
+ const {view,star,context,isReleasedContext}=await renderSelected(starId);
  const {sections}=record.publicContent;
  expect(await screen.findByText(sections.find(section=>section.key==='overview').paragraphs[0])).toBeVisible();
  const general=exchanges.filter(e=>e.path===`/api/supporting-stars/${starId}`);
@@ -91,14 +102,15 @@ it.each(['thien_khong','dao_hoa'])('serves canonical %s general knowledge throug
   expect(screen.getAllByText(theme.labelVi,{exact:false}).length).toBeGreaterThan(0);
   expect(within(context).queryByText(theme.labelVi,{exact:false})).not.toBeInTheDocument();
  }
- expect(within(context).getByText(MISSING_CONTEXT)).toBeVisible();
+ if(!isReleasedContext)expect(within(context).getByText(MISSING_CONTEXT)).toBeVisible();
  const text=view.container.textContent;
- if(record.provenance.sourceAuthentication==='unverified'){const notes=screen.getAllByText(record.provenance.noteVi);expect(notes).toHaveLength(1);expect(notes[0]).toBeVisible();}
- expect(text.split(record.provenance.noteVi??'\u0000').join('')).not.toMatch(STATUS_WORDING);
+ const generalSection=view.container.querySelector('.star-quick-general');
+ if(record.provenance.sourceAuthentication==='unverified'){const notes=within(generalSection).getAllByText(record.provenance.noteVi);expect(notes).toHaveLength(1);expect(notes[0]).toBeVisible();}
+ expect(generalSection.textContent.split(record.provenance.noteVi??'\u0000').join('')).not.toMatch(STATUS_WORDING);
  expect(screen.queryByText(PLACEHOLDER)).toBeNull();
  expect(general[0].body).not.toContain(record.contentDigest);expect(text).not.toContain(record.contentDigest);
  const publicText=JSON.stringify(record.publicContent);
- for(const probe of CONTENT_PROBES)if(!publicText.includes(probe))expect(text).not.toContain(probe);
+ for(const probe of CONTENT_PROBES)if(!publicText.includes(probe))expect(generalSection.textContent).not.toContain(probe);
  expectNoLeaks(view);view.unmount();
 });
 it('keeps a genuinely withheld artifact star withheld through real HTTP and React',async()=>{

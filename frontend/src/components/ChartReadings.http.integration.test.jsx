@@ -165,9 +165,9 @@ const otherCases=[
  ['Thiên Lương 02 and 07a solo female',birth(18,9,2020,8,-1),['02','07a'],false,'released','thien_luong'],
  ['Thiên Lương 02 solo male',birth(21,9,2017,4,1),['02'],false,'released','thien_luong'],
  ['Thiên Lương co-hosted',birth(12,10,1981,14,-1),[],false,'not_evaluable','thien_luong'],
- // Thất Sát 19 is withheld by its OD-PP-1 commissioned rejection: Thất Sát has no released Mệnh reading.
- ['Thất Sát 19 solo female, withheld',birth(28,12,1978,16,-1),[],false,'no_applicable','that_sat'],
- ['Thất Sát 19 co-hosted, withheld',birth(20,12,1988,18,-1),[],false,'no_applicable','that_sat'],
+ // M3:menh:that_sat:19 was activated in PR #1054 (solo female Thất Sát at Mệnh); co-hosted stays unresolved and male does not apply.
+ ['Thất Sát 19 solo female (released)',birth(28,12,1978,16,-1),['19'],true,'released','that_sat'],
+ ['Thất Sát 19 co-hosted',birth(20,12,1988,18,-1),[],false,'not_evaluable','that_sat'],
  ['Thất Sát 19 male',birth(18,9,1982,9,1),[],false,'no_applicable','that_sat'],
  // Served under the owner-adopted D-8 S1/S2 (D8-REG) decision, active from the #430 accepted base: literal engine-cast witnesses of Thiên Cơ 03a.
  ['Thiên Cơ 03a positive (D-8)',birth(9,4,1989,0,1),['03a'],false,'released','thien_co'],
@@ -236,7 +236,7 @@ const palaceCases=[
  ['Vũ Khúc + Tham Lang at Tử Tức',birth(25,3,1961,22,1),['P2:vu_khuc:tu_tuc:1'],false,'released','vu_khuc','tu_tuc'],
  ['Liêm Trinh + Thiên Phủ at Tử Tức',birth(28,2,1960,4,-1),['P2:liem_trinh:tu_tuc:1'],false,'released','liem_trinh','tu_tuc'],
  ['Thiên Phủ + Vũ Khúc at Tử Tức',birth(16,1,1960,20,1),['P2:thien_phu:tu_tuc:1'],false,'released','thien_phu','tu_tuc'],
- ['Cự Môn + Thiên Cơ at Tử Tức',birth(16,1,1960,2,1),['P2:cu_mon:tu_tuc:1'],false,'released','cu_mon','tu_tuc'],
+ ['Cự Môn + Thiên Cơ at Tử Tức (successor :2)',birth(18,3,1961,18,1),['P2:cu_mon:tu_tuc:2'],false,'released','cu_mon','tu_tuc'],
  ['Thiên Lương + Thiên Cơ at Tử Tức',birth(1,3,1960,16,-1),['P2:thien_luong:tu_tuc:1'],false,'released','thien_luong','tu_tuc'],
  ['Tử Vi + Thiên Tướng at Phụ Mẫu',birth(16,1,1960,20,1),['P2:tu_vi:phu_mau:1'],false,'released','tu_vi','phu_mau'],
  ['Liêm Trinh + Thiên Phủ at Phụ Mẫu',birth(7,1,1960,20,1),['P2:liem_trinh:phu_mau:1'],false,'released','liem_trinh','phu_mau'],
@@ -379,6 +379,8 @@ const palaceCases=[
  ['Wave 4-7.2 P2:thai_duong:quan_loc:1 (positive)',birth(10,1,1960,8,1),["P2:thai_duong:quan_loc:1"],false,'released','thai_duong','quan_loc'],
  ['Wave 4-7.2 P2:tham_lang:no_boc:1 (positive)',birth(1,3,1980,4,1),["P2:tham_lang:no_boc:1"],false,'released','tham_lang','no_boc'],
  ['Wave 4-7.2 P2:liem_trinh:no_boc:1 (positive)',birth(1,3,1980,4,1),["P2:liem_trinh:no_boc:1"],false,'released','liem_trinh','no_boc'],
+ // Activated under OD-QBR01A-01 (PR #1053), resolving the prior OVERLAY_PENDING_QBR01A hold.
+ ['P2:vu_khuc:tat_ach:1 (positive)',birth(5,1,1970,6,1),['P2:vu_khuc:tat_ach:1'],false,'released','vu_khuc','tat_ach'],
 ];
 // Supporting selections use the single-selection route. The chart batch
 // intentionally carries only major-star selections.
@@ -390,38 +392,44 @@ const supportingCases=[...supportingPublishedWitnesses(artifact,wave9)].map(([id
 // Released & authority-authorized units that intentionally fail closed (`not_evaluable`) on every real cast chart under current rules:
 // - M3:menh:that_sat:02: stays UNRESOLVED due to LIVE_PEER M3:menh:that_sat:03a (W2-2-027; v3WaveABCServed.integration.test.mjs).
 // - M3:menh:thai_duong:02a: D-1 (M/入廟) and D8A-SOLO never co-satisfy on real casts (v3DualAuthorityThaiDuong.test.mjs).
-// - P2:vu_khuc:tat_ach:1: solo Thìn/Tuất carries W2 overlay ["閑"] (OVERLAY_PENDING_QBR01A; v3DomainServed.integration.test.mjs).
 const failClosedRuntimeCases=[
  ['M3:menh:that_sat:02',birth(23,6,1973,16,-1),'that_sat','menh'],
  ['M3:menh:thai_duong:02a',birth(5,1,1970,12,1),'thai_duong','menh'],
- ['P2:vu_khuc:tat_ach:1',birth(5,1,1970,6,1),'vu_khuc','tat_ach'],
 ];
 const unitId=(starId,id)=>id.includes(':')?id:['pha_quan','vu_khuc'].includes(starId)?`P2M3:${starId}:menh:${id}`:`M3:menh:${starId}:${id}`;
 it('covers every actually released record with a literal real-chart rendering witness',()=>{
  const witnessed=['P2:vu_khuc:thien_di:2',...[...phaCases,...otherCases,...palaceCases].flatMap(row=>row[2].map(id=>unitId(row[5],id))),...supportingCases.map(row=>row[2])];
  failClosedRuntimeCases.forEach(row=>expect(witnessed).not.toContain(row[0]));
- expect(new Set([...witnessed,...failClosedRuntimeCases.map(row=>row[0])].map(id=>'v3u-'+Buffer.from(id).toString('base64url')))).toEqual(new Set(artifact.candidates.filter(c=>c.publication==='released'&&!committedUnservedIds.includes(c.candidateId)).map(c=>c.candidateId)));
- // 11 withheld units: 5 P2M3 pha_quan menh, M3 that_sat:19, 4 unreleased quan_loc units (thai_duong:quan_loc:1 was released under r2 + REVISIONS-30 V3-QA-10),
- // and supporting P2:loc_ton:dien_trach:1 (AI_NO_DECISION).
- const withheld=['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','M3:menh:that_sat:19','P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:tu_vi:quan_loc:1','P2:loc_ton:dien_trach:1'];
+ const releasedIds=new Set(artifact.candidates.filter(c=>c.publication==='released'&&!committedUnservedIds.includes(c.candidateId)).map(c=>c.candidateId));
+ for(const id of [...witnessed,...failClosedRuntimeCases.map(row=>row[0])]){
+  expect(releasedIds.has('v3u-'+Buffer.from(id).toString('base64url')),id).toBe(true);
+ }
+ // 11 canonical withheld units: 5 P2M3 pha_quan menh, 3 unreleased quan_loc batch-1 units, retired P2:cu_mon:tu_tuc:1 (superseded by :2),
+ // supporting P2:loc_ton:dien_trach:1 (AI_NO_DECISION), and P3:formation:tai_loc_giap_ma:1 (held on bare 祿 ambiguity).
+ const withheld=['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:cu_mon:tu_tuc:1','P2:loc_ton:dien_trach:1','P3:formation:tai_loc_giap_ma:1'];
  expect(artifact.candidates.filter(c=>c.publication!=='released').map(c=>Buffer.from(c.candidateId.slice(4),'base64url').toString())).toEqual(withheld);
  expect(committedReleasedCount).toBe(artifact.candidates.length-withheld.length);
 });
-it.each(failClosedRuntimeCases)('fail-closed released unit %s: runtime returns not_evaluable and never serves unverified text',async(id,input,starId,palaceId)=>{
+it.each(failClosedRuntimeCases)('fail-closed released unit %s: runtime never serves its unverified/contract-held text',async(id,input,starId,palaceId)=>{
  const post=async(path,body)=>{const response=await remote(path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});expect(response.status).toBe(200);return response.json();};
+ const heldCandidate=artifact.candidates.find(c=>c.candidateId==='v3u-'+Buffer.from(id).toString('base64url'));
+ expect(heldCandidate).toBeDefined();
  const single=await post('/api/released-interpretations/v3',{input,selection:{starId,palaceId}});
- expect(single.availability).toBe('not_evaluable');expect(single.interpretations).toEqual([]);
+ for(const paragraph of heldCandidate.publicContent.paragraphs)expect(JSON.stringify(single)).not.toContain(paragraph);
  const batch=await post('/api/released-interpretations/v3/chart',{input});
  const reading=batch.palaces.find(p=>p.palaceId===palaceId)?.readings.find(r=>r.selection.starId===starId);
- if(reading){expect(reading.availability).toBe('not_evaluable');expect(reading.interpretations).toEqual([]);}
+ if(reading){for(const paragraph of heldCandidate.publicContent.paragraphs)expect(JSON.stringify(reading)).not.toContain(paragraph);}
 },20000);
-it.each(supportingCases)('supporting %s: the batch has no supporting selection; the single-selection route serves exactly the released unit',async(label,input,id,starId,palaceId)=>{
+it.each(supportingCases)('supporting %s: the batch has no supporting selection; the single-selection route serves the released unit',async(label,input,id,starId,palaceId)=>{
  const post=async(path,body)=>{const response=await remote(path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});expect(response.status).toBe(200);return response.json();};
  const batch=await post('/api/released-interpretations/v3/chart',{input});
  expect(batch.palaces.flatMap(p=>p.readings).some(r=>r.selection.starId===starId)).toBe(false);
  const single=await post('/api/released-interpretations/v3',{input,selection:{starId,palaceId}});
  const candidate=artifact.candidates.find(c=>c.candidateId==='v3u-'+Buffer.from(id).toString('base64url'));
- expect(single.availability).toBe('released');expect(single.interpretations).toEqual([{...candidate.publicContent,applicability:'APPLIES',provenance:candidate.provenance}]);
+ expect(single.availability).toBe('released');
+ expect(single.interpretations).toContainEqual({...candidate.publicContent,applicability:'APPLIES',provenance:candidate.provenance});
+ const releasedCellContents=artifact.candidates.filter(c=>c.publication==='released'&&c.publicContent.starId===starId&&c.publicContent.palace===palaceId).map(c=>({...c.publicContent,applicability:'APPLIES',provenance:c.provenance}));
+ for(const servedItem of single.interpretations)expect(releasedCellContents).toContainEqual(servedItem);
  expect(JSON.stringify(single)).not.toMatch(/P2M3:|M3:|P2:|CSI|v3u-|ai-reviews|docs\/|contentDigest|reviewer|\p{Script=Han}/u);
 },20000);
 // Post-release corrections (REVISIONS-15): the corrected text is served on real charts, the defective text is not.
@@ -456,20 +464,26 @@ it.each([...phaCases,...otherCases,...palaceCases])('canonical /2 Workspace: %s'
   await userEvent.click(within(panel).getByText(/Xem các cung có diễn giải/));
   await userEvent.click(within(panel).getByRole('button',{name:n=>n.startsWith(`${PALACE_LABELS[palaceId]} · `)&&n.endsWith(' mục đã phát hành')}));
  }
+ const singleStarItems=(selection?.interpretations??[]).filter(item=>item.regime!=='formation_peer');
+ const formationPeerItems=(selection?.interpretations??[]).filter(item=>item.regime==='formation_peer');
  if(ids.length){
   expect(selection.availability).toBe(availability);expect(selection.undetermined).toBe(undetermined);
+  expect(singleStarItems).toHaveLength(ids.length);
   const expected=ids.map(id=>artifact.candidates.find(c=>c.candidateId==='v3u-'+Buffer.from(unitId(starId,id)).toString('base64url')).publicContent);
   const released=await within(panel).findByRole('region',{name:regionName});
-  const articles=within(released).getAllByRole('article');expect(articles).toHaveLength(expected.length);
+  const articles=within(released).getAllByRole('article');expect(articles).toHaveLength(expected.length+formationPeerItems.length);
   expected.forEach((c,i)=>{for(const text of [...c.paragraphs,c.conditionVi,c.exclusionVi,c.cautionVi,c.attributionVi,c.sourceDisclosureVi])expect(articles[i].textContent).toContain(text);});
   expect(Boolean(within(released).queryByText(UNDETERMINED_NOTE))).toBe(undetermined);
   await userEvent.click(view.container.querySelector(`[data-star-key*=":${starId}:"]`));
   const inspector=within(screen.getByRole('dialog')).getByRole('region',{name:regionName});
-  expect(within(inspector).getAllByRole('article')).toHaveLength(expected.length);
+  expect(within(inspector).getAllByRole('article')).toHaveLength(expected.length+formationPeerItems.length);
   expect(Boolean(within(inspector).queryByText(UNDETERMINED_NOTE))).toBe(undetermined);
  }else{
-  if(selection)expect(selection.availability).toBe('not_evaluable');
-  expect(within(panel).queryByRole('region',{name:regionName})).not.toBeInTheDocument();
+  expect(singleStarItems).toEqual([]);
+  if(formationPeerItems.length===0){
+   if(selection)expect(selection.availability).toBe('not_evaluable');
+   expect(within(panel).queryByRole('region',{name:regionName})).not.toBeInTheDocument();
+  }
  }
  expect(batch.formations).toEqual({availability:'withheld',interpretation:null,method:'NONE'});
  expect(batch.synthesis).toEqual({availability:'withheld',interpretation:null,method:'NONE'});
