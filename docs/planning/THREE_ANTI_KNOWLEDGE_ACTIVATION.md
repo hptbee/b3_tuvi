@@ -1,6 +1,16 @@
-# Three-Anti Architecture & Orchestration Protocol (`b3_tuvi`)
+# Orchestration Protocol (`b3_tuvi`) — Active Single-Orchestrator & Historical Three-Anti Architecture
 
-> **Canonical Reference:** This document is the single authoritative home for **Three-Anti orchestration roles, file ownership, PR naming, shared operating rules, and cross-Anti handoffs**. For live release/coverage numbers, read [`CURRENT_STATUS.md`](CURRENT_STATUS.md); for active milestone sequencing, read [`MASTER_ROADMAP.md`](MASTER_ROADMAP.md); for Antigravity Gemini model roles and editorial reviewer governance, read [`ANTIGRAVITY_AGENT_WORKFLOW.md`](../engineering/ANTIGRAVITY_AGENT_WORKFLOW.md).
+## Active Single-Orchestrator Operating Model (Effective 2026-12-07 — Phase 3)
+
+> **Superseding Operating Directive (Owner Directive 2026-12-07):** Effective with Phase 3 (`OD-DEL-CARBON-PHASE3-01`, PR `#1062`), B3 Tử Vi transitioned from three independent Main Orchestrators to **ONE Main Orchestrator (`[Anti1]`)** combining Release Commander, Knowledge Production, and Advanced Interpretation Engineering under a single central dependency graph and single canonical integration writer.
+> - **PR Naming & Worktrees:** All new PRs use the **`[Anti1]`** prefix and isolated branches/worktrees (`anti1/*`). Historical `[Anti2]` and `[Anti3]` PRs, commits, and handoff records remain **immutable** — never rename or erase historical ownership provenance.
+> - **Zero Cross-Anti Queues:** Do not park actionable work in artificial Anti-2 or Anti-3 handoff queues; execute end-to-end across specialized Antigravity sub-agents (research, implementation, independent code review, independent security review, and independent `carbon-high-editorial` editorial review).
+> - **Preserved Hard Separation Boundaries:** Consolidating orchestration does **not** weaken governance separation. Domain adoption (`AUTHORITY_V2`), independent `b3-release-policy/3` editorial review (`gemini-4-carbon-high`), independent code/security review (`NO_BLOCKING_FINDINGS`), and non-delegable Owner holds (`sourceAuthentication: UNRESOLVED`, `rights: UNRESOLVED`, `GATE-PLATE-NAJ-03`, `OD-RIGHTS-WIKISOURCE-02`, `OD-SRC-TB-01`, `Docker DEFERRED`, `M0/M1 DEFERRED`) remain strictly enforced.
+> - **Historical Reference Below:** The Three-Anti tables below are retained as historical provenance and architectural domain-boundary reference for earlier waves (`#722`–`#1061`).
+
+---
+
+> **Canonical Reference:** For live release/coverage numbers, read [`CURRENT_STATUS.md`](CURRENT_STATUS.md); for active milestone sequencing, read [`MASTER_ROADMAP.md`](MASTER_ROADMAP.md); for Antigravity Gemini model roles and editorial reviewer governance, read [`ANTIGRAVITY_AGENT_WORKFLOW.md`](../engineering/ANTIGRAVITY_AGENT_WORKFLOW.md).
 
 ---
 
