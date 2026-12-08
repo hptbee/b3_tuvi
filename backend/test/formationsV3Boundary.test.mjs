@@ -185,11 +185,15 @@ test('I3: evaluation is pure: input chart unchanged, results deep-frozen and rep
 
     const dir = fileURLToPath(new URL('../src/knowledge/semantics/formationsV3/', import.meta.url));
     const files = readdirSync(dir).filter(f => f.endsWith('.js'));
-    assert.deepEqual(files.sort(), ['catalogV1.js', 'catalogV2.js', 'chartFacts.js', 'definitions.js', 'evaluate.js', 'index.js', 'leaves.js', 'sources.js', 'status.js', 'structure.js']);
+    assert.deepEqual(files.sort(), [
+        'catalogV1.js', 'catalogV2.js', 'catalogW1.js', 'catalogW1Ext.js',
+        'chartFacts.js', 'definitions.js', 'evaluate.js', 'formationLifecycleMetadata.js',
+        'index.js', 'leaves.js', 'lifecycleEngine.js', 'sources.js', 'status.js', 'structure.js'
+    ]);
     for (const file of files) {
         const source = readFileSync(dir + file, 'utf8');
         const importsFs = /from\s+['"](node:)?fs(\/promises)?['"]/.test(source) || /require\(['"](node:)?fs/.test(source);
-        assert.equal(importsFs, file === 'sources.js', `${file} fs import`);
+        assert.equal(importsFs, file === 'sources.js' || file === 'catalogW1.js', `${file} fs import`);
         assert.ok(!/writeFile|appendFile|unlink|mkdir|rmSync|createWriteStream/.test(source), `${file} never writes`);
         assert.ok(!/PUBLIC_COMBINATION_TEXT|p3Runtime|combinationPublic/.test(source), `${file} does not touch P3 or public combination text`);
         assert.ok(!/express|http|app\.(get|post)/.test(source.replace(/\/\/.*$/gm, '')), `${file} has no route`);
