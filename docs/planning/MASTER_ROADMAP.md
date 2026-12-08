@@ -1,5 +1,17 @@
 # Tử Vi master roadmap
 
+## Stabilization & Advanced Formation Completion Checkpoint — 2026-12-09 (PRs `#1079`–`#1082` atop `origin/main` `a4168611`)
+
+> **Active Posture *(supersedes the 2026-12-08 Phase 3 completion banner below)*:** Completed all 4 Stabilization & Formation Completion objectives across PRs `#1079`–`#1082`:
+> - **P0 Stabilization (`#1079`):** `103/103` frontend Vitest files (`1,924/1,924` tests), `0` ESLint, Vite build `1.15s`, `p2Encoding.js` digest-shadowing fix (`+16` backend suites), `m6EvidenceBridge.js` sync/async authority parity fix (`+2` suites), `v3Wave74RuntimeReliability` (`5/5`), **`492/537` registered backend suites verified PASS** (`+1` in `#1081` -> `538` registered; `45` remaining: `2` `Docker DEFERRED`, `1` `m6TemporalObservation` V8 OOM, `1` `v3TrineDisclosure`, `41` stale pre-campaign snapshots/allowlists).
+> - **P1 Formation Evidence & Qualification (`#1080`):** Machine-verified **92-Formation Master Inventory** ([`FORMATION_MASTER_INVENTORY.md`](../engineering/release-preparation/formation-completion-2026-12/FORMATION_MASTER_INVENTORY.md)) + **`24` authored release candidates** (`3` Bucket A + `21` Bucket B) + **`72` real `ENGINE_CAST` witnesses** (strictly `WITHHELD`).
+> - **P1 Executable Formations & Thành–Phá–Biến–Cứu Giải (`#1081`, `#1082`):** Shared executable natal formations expanded **`43 -> 76`** (`catalogW1Ext.js`), 9-state non-netted multi-axis **`lifecycleEngine.js`** (`36` declarative phase specs), `structure.js` (`FX-01..FX-08` + multi-formation `interactions`), non-breaking `dynamicLifecycle` + 12-field `explainability` DTO in `v3Execution.js`, and refreshed M6/M7 live report (`93968c2b...`).
+> - **Immediate Next Actionable Horizon (when `gemini-4-carbon-high` quota resets):**
+>   1. Run independent `carbon-high-editorial` (`b3-release-policy/3`) review on the `3` Bucket A formations (`combo_36`, `combo_33`, `dingpin-08`) to lift live-served P3 formations from `10 -> 13`.
+>   2. Execute bounded `Scope-006` Carbon High adoption + independent editorial review for the `21` Bucket B formations (`13 -> 34` live-served P3 formations).
+>   3. Remediate the `4` PR `#1074` trine-disclosure findings (`v3TrineDisclosure.test.mjs`) via governed editorial revision and optimize `releasedSynthesisSections.js` `chartWideCountervailingPairs` (~198 MB envelope causing `m6TemporalObservation.test.mjs` V8 OOM).
+>   4. Genuine non-delegable external blockers remain unchanged: `sourceAuthentication: UNRESOLVED`, `rights: UNRESOLVED`, `GATE-PLATE-NAJ-03`, `OD-RIGHTS-WIKISOURCE-02`, `OD-SRC-TB-01`, Class D Trung Châu / Khâm Thiên print corpus, `Docker DEFERRED`, `M0/M1 DEFERRED`.
+
 ## Phase 3 Completion & Active Single-Orchestrator Execution Posture — 2026-12-08 (PRs `#1062`, `#1064`–`#1078` atop `origin/main` `c18cf9df`)
 
 > **Active Posture *(supersedes the 2026-12-07 Supporting-Star Ultimate Completion checkpoint and all older Three-Anti wave plans below)*:** Under the Owner's Single-Main-Orchestrator directive (`[Anti1]`, [Operating Protocol](THREE_ANTI_KNOWLEDGE_ACTIVATION.md)) and `OD-DEL-CARBON-PHASE3-01` ([Issue #1063 comment](https://github.com/hptbee/b3_tuvi/issues/1063#issuecomment-7484175814)), Phase 3 completed **all 13 phases (Phases A–M)** across **`16` merged PRs (`#1062`, `#1064`–`#1078`)**:
