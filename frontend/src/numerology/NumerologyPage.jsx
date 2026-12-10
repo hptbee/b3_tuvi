@@ -194,8 +194,8 @@ export default function NumerologyPage() {
       <p>Khám phá các chỉ số từ ngày sinh và họ tên. Bắt đầu với một phép tính, rồi mở từng bước để hiểu kết quả đến từ đâu.</p>
       <a className="primary-button" href="#tinh-chi-so">Tính chỉ số của bạn <span aria-hidden="true">→</span></a>
     </div><div className="number-art" aria-hidden="true"><span>3</span><span>9</span><span>6</span></div></section>
-    <section id="tinh-chi-so" className="num-start" aria-labelledby="num-form-heading">
-      <div className="num-start-copy"><div className="section-kicker">BẮT ĐẦU TỪ NGÀY SINH</div><h2>Một vài thông tin.<br />Bảy chỉ số để khám phá.</h2>
+    <section id="tinh-chi-so" className="num-start" aria-labelledby="num-start-heading">
+      <div className="num-start-copy"><div className="section-kicker">BẮT ĐẦU TỪ NGÀY SINH</div><h2 id="num-start-heading">Một vài thông tin.<br />Bảy chỉ số để khám phá.</h2>
         <p>Chỉ ngày sinh đã đủ để xem Đường đời, Ngày sinh và Thái độ. Thêm họ tên khai sinh nếu bạn muốn tính nhóm chỉ số từ tên.</p>
         <div className="num-method"><h3>Quy ước đang sử dụng</h3><p>Pythagorean · tổng tất cả chữ số ngày sinh · giữ 11/22/33 theo từng chỉ số.</p><p>Tên tiếng Việt được bỏ dấu và chuyển Đ thành D; Y luôn được tính là phụ âm. Các phương pháp khác có thể cho kết quả khác.</p></div>
         <p className="num-disclaimer">Bản thử nghiệm có con số, cách tính và lời luận gợi suy ngẫm. Nội dung biên tập tham khảo nguồn cộng đồng, chưa phải đánh giá khoa học hay lời luận được chuyên gia xác minh.</p>

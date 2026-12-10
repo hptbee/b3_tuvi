@@ -18,7 +18,7 @@ it('offers working calculator guidance with published conventions and limits', a
   await userEvent.click(screen.getByText('Mã quy ước để đối chiếu'));
   expect(profile).toBeVisible();
   expect(screen.getByText(/chưa được chuyên gia hoặc ấn bản sách xác minh/)).toBeVisible();
-  expect(screen.getByRole('complementary', { name: 'Dữ liệu riêng tư' })).toHaveTextContent('Đường dẫn chia sẻ lá số Tử Vi chứa thông tin sinh');
+  expect(screen.getByRole('region', { name: 'Dữ liệu riêng tư' })).toHaveTextContent('Đường dẫn chia sẻ lá số Tử Vi chứa thông tin sinh');
 });
 
 it('links actual primary resources and distinguishes their relevance from approval', () => {
@@ -29,7 +29,7 @@ it('links actual primary resources and distinguishes their relevance from approv
   expect(stems).toHaveAttribute('rel', 'noopener noreferrer');
   expect(screen.getByRole('link', { name: 'Cách tính theo Hans Decoz' })).toHaveAttribute('href', 'https://www.worldnumerology.com/do-your-own-reading/');
   expect(screen.getByText(/không mặc định bảng Hong Kong trùng/)).toBeVisible();
-  expect(screen.getByRole('complementary', { name: 'Trạng thái kiểm chứng' })).toHaveTextContent('chưa chứng minh đúng mọi trường phái');
+  expect(screen.getByRole('region', { name: 'Trạng thái kiểm chứng' })).toHaveTextContent('chưa chứng minh đúng mọi trường phái');
 });
 
 it('explains conditional availability of released Tu Vi readings', () => {

@@ -67,6 +67,7 @@ function TuViWorkspace({ chartData, userInfo }) {
         chartReadings={chartReadings}
         analysis={analysis}
         formations={formations}
+        formationsStatus={formationsStatus}
         selection={selectionContext?.chart === chartData ? selectionContext.selection : null}
         onNavigateAnchor={onNavigateAnchor}
       />

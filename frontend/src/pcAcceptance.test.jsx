@@ -97,9 +97,10 @@ async function tabTo(user, element) {
 }
 
 describe('PC-006: guidance destinations inside the real app shell', () => {
-  it.each(GUIDE_ROUTES)('%s renders usable guidance, not an empty or fallback page', (path, title) => {
+  it.each(GUIDE_ROUTES)('%s renders usable guidance, not an empty or fallback page', async (path, title) => {
     vi.stubGlobal('fetch', realBackendFetch());
     renderAt(path);
+    await screen.findByRole('heading', { level: 1 });
     const main = screen.getByRole('main');
     expect(within(main).getAllByRole('heading', { level: 1 }).map(h => h.textContent)).toEqual([title]);
     expect(main.textContent).not.toContain(NOT_FOUND);
@@ -113,14 +114,17 @@ describe('PC-006: guidance destinations inside the real app shell', () => {
     const visited = new Set();
     for (const [path] of GUIDE_ROUTES) {
       renderAt(path);
+      await screen.findByRole('heading', { level: 1 });
       const hrefs = [...screen.getByRole('main').querySelectorAll('a[href^="/"]')].map(a => a.getAttribute('href'));
       cleanup();
       for (const href of hrefs) {
         const user = userEvent.setup();
         renderAt(path);
+        await screen.findByRole('heading', { level: 1 });
         const link = [...screen.getByRole('main').querySelectorAll(`a[href="${href}"]`)][0];
         expect(await tabTo(user, link)).toBe(true);
         await user.keyboard('{Enter}');
+        await screen.findByRole('heading', { level: 1 });
         const main = screen.getByRole('main');
         expect(main.textContent, `${path} -> ${href}`).not.toContain(NOT_FOUND);
         if (href === '/la-so') {
@@ -142,8 +146,8 @@ describe('PC-006: guidance destinations inside the real app shell', () => {
     vi.stubGlobal('fetch', realBackendFetch());
     const user = userEvent.setup();
     renderAt('/luan-giai');
-    await user.click(screen.getByRole('link', { name: 'Mở báo cáo Thần số học' }));
-    await user.type(screen.getByRole('spinbutton', { name: 'Ngày', exact: true }), '15');
+    await user.click(await screen.findByRole('link', { name: 'Mở báo cáo Thần số học' }));
+    await user.type(await screen.findByRole('spinbutton', { name: 'Ngày', exact: true }), '15');
     await user.type(screen.getByRole('spinbutton', { name: 'Tháng', exact: true }), '6');
     await user.type(screen.getByRole('spinbutton', { name: 'Năm', exact: true }), '1990');
     await user.click(screen.getByRole('button', { name: 'Xem kết quả' }));
@@ -151,9 +155,10 @@ describe('PC-006: guidance destinations inside the real app shell', () => {
     expect(await screen.findByRole('status', { name: 'Đường đời', exact: true })).toHaveTextContent(String(expected));
   });
 
-  it('external source and feedback links are absolute https, open safely, and no email inbox is offered', () => {
+  it('external source and feedback links are absolute https, open safely, and no email inbox is offered', async () => {
     for (const [path] of GUIDE_ROUTES) {
       renderAt(path);
+      await screen.findByRole('heading', { level: 1 });
       const anchors = [...document.querySelectorAll('a[href]')];
       expect(anchors.some(a => a.getAttribute('href').startsWith('mailto:'))).toBe(false);
       expect(document.body.textContent).not.toMatch(/[\w.+-]+@[\w-]+\.[\w.]+/);
@@ -166,11 +171,13 @@ describe('PC-006: guidance destinations inside the real app shell', () => {
       cleanup();
     }
     renderAt('/tai-lieu');
+    await screen.findByRole('heading', { level: 1 });
     const sources = [...screen.getByRole('main').querySelectorAll('a[href^="https://"]')].map(a => new URL(a.href).hostname);
     expect(sources.length).toBeGreaterThanOrEqual(4);
     expect(new Set(sources)).toEqual(new Set(['www.hko.gov.hk', 'www.worldnumerology.com']));
     cleanup();
     renderAt('/lien-he');
+    await screen.findByRole('heading', { level: 1 });
     expect(screen.getByRole('link', { name: /góp ý trên GitHub/ }).getAttribute('href')).toMatch(/^https:\/\/github\.com\/hptbee\/b3_tuvi\/issues\/?$/);
   });
 
@@ -178,13 +185,14 @@ describe('PC-006: guidance destinations inside the real app shell', () => {
     vi.stubGlobal('fetch', realBackendFetch());
     const user = userEvent.setup();
     renderAt('/tai-lieu');
+    await screen.findByRole('heading', { level: 1 });
     await user.tab();
     expect(document.activeElement).toHaveTextContent('Đến nội dung chính');
     const nav = screen.getByRole('navigation', { name: 'Chọn lĩnh vực' });
     const knowledge = within(nav).getByRole('link', { name: 'Kiến thức' });
     expect(await tabTo(user, knowledge)).toBe(true);
     await user.keyboard('{Enter}');
-    expect(within(screen.getByRole('main')).getByRole('heading', { level: 1 })).toHaveTextContent('Hiểu cách đọc kết quả');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Hiểu cách đọc kết quả' })).toBeInTheDocument();
   });
 
   async function reachableFrom(start) {
@@ -193,6 +201,7 @@ describe('PC-006: guidance destinations inside the real app shell', () => {
     while (queue.length) {
       const path = queue.shift();
       renderAt(path);
+      await screen.findByRole('heading', { level: 1 });
       for (const a of document.querySelectorAll('a[href^="/"]')) {
         const href = a.getAttribute('href').split(/[?#]/)[0];
         if (!seen.has(href)) { seen.add(href); queue.push(href); }
@@ -215,9 +224,10 @@ describe('PC-006: guidance destinations inside the real app shell', () => {
     expect(reachable.has('/lien-he')).toBe(true);
   });
 
-  it('guidance wording matches the actual numerology profile and content evidence', () => {
+  it('guidance wording matches the actual numerology profile and content evidence', async () => {
     vi.stubGlobal('fetch', realBackendFetch());
     renderAt('/kien-thuc');
+    await screen.findByRole('heading', { level: 1 });
     const text = screen.getByRole('main').textContent;
     expect(text).toContain(`${PROFILE.id} ${PROFILE.version}`);
     // "Y luôn là phụ âm": a name made only of Y has no vowel under the real calculator.

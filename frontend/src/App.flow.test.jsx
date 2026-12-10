@@ -356,19 +356,19 @@ describe('page navigation focus', () => {
     const scroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
     render(<MemoryRouter initialEntries={['/kien-thuc']}><NavigationProbe /><App /></MemoryRouter>);
     try {
-      expect(screen.getByRole('heading', { name: 'Hiểu cách đọc kết quả' })).not.toHaveFocus();
+      expect(await screen.findByRole('heading', { name: 'Hiểu cách đọc kết quả' })).not.toHaveFocus();
       await userEvent.click(screen.getByRole('link', { name: /Xem nguồn để đối chiếu/ }));
-      expect(screen.getByRole('heading', { name: 'Nguồn để đối chiếu' })).toHaveFocus();
+      expect(await screen.findByRole('heading', { name: 'Nguồn để đối chiếu' })).toHaveFocus();
       expect(scroll).toHaveBeenCalledTimes(1);
       await userEvent.click(screen.getByRole('button', { name: 'Test query' }));
       expect(scroll).toHaveBeenCalledTimes(1);
       await userEvent.click(screen.getByRole('button', { name: 'Test back' }));
       await userEvent.click(screen.getByRole('button', { name: 'Test back' }));
-      expect(screen.getByRole('heading', { name: 'Hiểu cách đọc kết quả' })).toBeVisible();
+      expect(await screen.findByRole('heading', { name: 'Hiểu cách đọc kết quả' })).toBeVisible();
       expect(scroll).toHaveBeenCalledTimes(1);
       await userEvent.click(screen.getByRole('button', { name: 'Test hash destination' }));
       expect(scroll).toHaveBeenCalledTimes(1);
-      expect(screen.getByRole('heading', { name: 'Nguồn để đối chiếu' })).not.toHaveFocus();
+      expect(await screen.findByRole('heading', { name: 'Nguồn để đối chiếu' })).not.toHaveFocus();
     } finally { scroll.mockRestore(); }
   });
   it('scrolls an initial chart fragment after the route mounts without moving focus', () => {
@@ -387,6 +387,7 @@ describe('page navigation focus', () => {
     Element.prototype.scrollIntoView = scrollIntoView;
     try {
       render(<MemoryRouter initialEntries={['/kien-thuc']}><NavigationProbe /><App /></MemoryRouter>);
+      await screen.findByRole('heading', { name: 'Hiểu cách đọc kết quả' });
       await userEvent.click(screen.getByRole('button', { name: 'Test chart fragment' }));
       expect(scrollIntoView).toHaveBeenCalledOnce();
       await userEvent.click(screen.getByRole('button', { name: 'Test query' }));

@@ -28,6 +28,7 @@ it('keeps committed uncertainty in chart and reading while drafts and analysis c
   const user = userEvent.setup();
   const view = start();
   await screen.findByRole('heading', { name: 'Lá số đã sẵn sàng' });
+  await screen.findByRole('heading', { name: 'Không gian đọc lá số theo 11 tầng' });
   expect(view.container.querySelector('.birth-calendar-summary')).toBeNull();
   const notice = view.container.querySelector('.chart-view > .calendar-notice');
   const center = view.container.querySelector('.center-info .calendar-notice');

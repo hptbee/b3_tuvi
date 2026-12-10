@@ -3,7 +3,7 @@
 // - chart skip link target focus: components/ChartScroll.test.jsx
 // - disclosure Enter/Space: components/CachCucPanel.test.jsx; palace/star controls: PalaceBox.test.jsx
 // - modal dialog open/close/Escape/focus: components/TuViChart.test.jsx; print control by keyboard: e2e/chart.spec.js
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, useNavigate } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -32,16 +32,17 @@ describe('keyboard: app shell', () => {
         <button onClick={() => navigate(-1)}>History back</button><App /></>;
     }
     render(<MemoryRouter initialEntries={['/kien-thuc']}><Navigation /></MemoryRouter>);
+    await screen.findByRole('heading', { name: 'Hiểu cách đọc kết quả' });
     expect(document.title).toBe('Hiểu cách đọc kết quả · Chiêm nghiệm');
     await user.click(screen.getByRole('button', { name: 'Numbers route' }));
-    expect(document.title).toBe('Thần số học · Chiêm nghiệm');
+    await waitFor(() => expect(document.title).toBe('Thần số học · Chiêm nghiệm'));
     await user.click(screen.getByRole('button', { name: 'Chart route' }));
-    expect(document.title).toBe('Lá số Tử Vi · Chiêm nghiệm');
+    await waitFor(() => expect(document.title).toBe('Lá số Tử Vi · Chiêm nghiệm'));
     expect(document.title).not.toMatch(/Private|1990/);
     await user.click(screen.getByRole('button', { name: 'History back' }));
-    expect(document.title).toBe('Thần số học · Chiêm nghiệm');
+    await waitFor(() => expect(document.title).toBe('Thần số học · Chiêm nghiệm'));
     await user.click(screen.getByRole('button', { name: 'History back' }));
-    expect(document.title).toBe('Hiểu cách đọc kết quả · Chiêm nghiệm');
+    await waitFor(() => expect(document.title).toBe('Hiểu cách đọc kết quả · Chiêm nghiệm'));
     scrollTo.mockRestore();
   });
 
@@ -55,8 +56,9 @@ describe('keyboard: app shell', () => {
     ['/than-so-hoc/', 'Thần số học · Chiêm nghiệm'],
     ['/lien-he', 'Góp ý cho dự án · Chiêm nghiệm'],
     ['/unknown-secret', 'Trang chưa có nội dung · Chiêm nghiệm'],
-  ])('sets the title for %s', (path, title) => {
+  ])('sets the title for %s', async (path, title) => {
     start(path);
+    await screen.findByRole('heading', { level: 1 });
     expect(document.title).toBe(title);
   });
 
@@ -67,8 +69,9 @@ describe('keyboard: app shell', () => {
     expect(document.querySelector('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
   });
 
-  it.each(['/THAN-SO-HOC/', '/%74han-so-hoc'])('keeps the numerology theme on %s', path => {
+  it.each(['/THAN-SO-HOC/', '/%74han-so-hoc'])('keeps the numerology theme on %s', async path => {
     const numbers = start(path);
+    await screen.findByRole('heading', { level: 1 });
     expect(numbers.container.querySelector('.app-container')).toHaveClass('theme-numbers');
   });
 
@@ -110,8 +113,9 @@ describe('keyboard: app shell', () => {
     if (chartCurrent) expect(chart).toHaveAttribute('aria-current', 'page');
     else expect(chart).not.toHaveAttribute('aria-current');
   });
-  it('the skip link target is the focusable-by-fragment main landmark', () => {
+  it('the skip link target is the focusable-by-fragment main landmark', async () => {
     start('/tai-lieu');
+    await screen.findByRole('heading', { level: 1 });
     const skip = screen.getAllByRole('link', { name: 'Đến nội dung chính' })[0];
     expect(skip).toHaveAttribute('href', '#main-content');
     expect(screen.getByRole('main')).toHaveAttribute('id', 'main-content');

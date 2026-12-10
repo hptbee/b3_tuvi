@@ -23,8 +23,38 @@ import useV3PublicInterpretations from '../tuvi/useV3PublicInterpretations.js';
 import ReleasedV3Readings from './ReleasedV3Readings';
 import PublicProvenanceNote from './PublicProvenanceNote';
 import { ReleasedStarKnowledge } from './StarMeaningPanel';
-import { starKnowledgePresentation } from './starKnowledgePresentation';
+import { STATUS_TEXT, starKnowledgePresentation } from './starKnowledgePresentation';
 import './ElevenLayerReadingHub.css';
+
+const RETRYABLE_STAR_STATUSES = ['network_failure', 'server_error', 'rate_limited'];
+const ERROR_STAR_STATUSES = ['network_failure', 'server_error', 'rate_limited', 'invalid_response'];
+
+function ReadingsFetchState({ status, retry }) {
+  if (status === 'loading') {
+    return <p className="hub-neutral-box" role="status">Đang tải diễn giải đã phát hành...</p>;
+  }
+  if (status === 'invalid_response') {
+    return (
+      <div className="hub-neutral-box" role="alert">
+        <p>Không tải được diễn giải đã phát hành (dữ liệu phản hồi không hợp lệ).</p>
+        {typeof retry === 'function' && (
+          <button type="button" className="secondary-button" onClick={retry}>Thử lại</button>
+        )}
+      </div>
+    );
+  }
+  if (status === 'unavailable' || status === 'error') {
+    return (
+      <div className="hub-neutral-box" role="alert">
+        <p>Không tải được diễn giải đã phát hành.</p>
+        {typeof retry === 'function' && (
+          <button type="button" className="secondary-button" onClick={retry}>Thử lại</button>
+        )}
+      </div>
+    );
+  }
+  return null;
+}
 
 function EpistemicBadge({ badgeId }) {
   const badge = getEpistemicBadge(badgeId);
@@ -38,9 +68,11 @@ function EpistemicBadge({ badgeId }) {
 function GeneralStarDisclosure({ star }) {
   const [open, setOpen] = useState(false);
   const canLoad = Boolean(star && mapStarKnowledgeIdentity(star));
-  const { knowledge } = useStarKnowledge(star, Boolean(canLoad && open));
+  const { knowledge, retry } = useStarKnowledge(star, Boolean(canLoad && open));
   if (!star || !canLoad) return null;
   const { available, status } = starKnowledgePresentation(star, knowledge);
+  const isError = ERROR_STAR_STATUSES.includes(status);
+  const retryable = RETRYABLE_STAR_STATUSES.includes(status);
   return (
     <details
       className="hub-details hub-general-knowledge"
@@ -51,7 +83,16 @@ function GeneralStarDisclosure({ star }) {
       <p className="hub-muted">Tham khảo chung về sao, không thay thế diễn giải riêng tại cung đang xem.</p>
       {open && status === 'loading' && <p role="status">Đang tải kiến thức chung về sao…</p>}
       {open && !available && status !== 'loading' && (
-        <p role="status">Kiến thức chung về sao này hiện chưa khả dụng.</p>
+        isError ? (
+          <div className="hub-neutral-box" role="alert">
+            <p>{STATUS_TEXT[status] || 'Kiến thức chung về sao này hiện chưa khả dụng.'}</p>
+            {retryable && typeof retry === 'function' && (
+              <button type="button" className="secondary-button" onClick={retry}>Thử lại</button>
+            )}
+          </div>
+        ) : (
+          <p role="status">{STATUS_TEXT[status] || 'Kiến thức chung về sao này hiện chưa khả dụng.'}</p>
+        )
       )}
       {open && available && (
         <div className="hub-general-body">
@@ -161,6 +202,7 @@ function ElevenLayerReadingHub({
   chartReadings = null,
   analysis = null,
   formations = [],
+  formationsStatus = 'ready',
   selection = null,
   onNavigateAnchor = null,
 }) {
@@ -173,13 +215,14 @@ function ElevenLayerReadingHub({
   const [schoolView, setSchoolView] = useState('nam_phai');
   const [activeLayerId, setActiveLayerId] = useState('la_so');
   const selectionSig = `${selection?.palaceId ?? ''}:${selection?.star?.key ?? ''}`;
-  const [localPick, setLocalPick] = useState({ sig: '', palacePos: null, majorKey: null, supportingKey: null });
-  const [viewYearBranch, setViewYearBranch] = useState('');
+  const [localPick, setLocalPick] = useState({ chart: null, sig: '', palacePos: null, majorKey: null, supportingKey: null });
+  const [yearBranchPick, setYearBranchPick] = useState({ chart: null, branch: '' });
 
-  const pickMatchesSelection = localPick.sig === selectionSig;
+  const pickMatchesSelection = localPick.chart === chartData && localPick.sig === selectionSig;
   const pickedPalacePos = pickMatchesSelection ? localPick.palacePos : null;
   const pickedMajorKey = pickMatchesSelection ? localPick.majorKey : null;
   const pickedSupportingKey = pickMatchesSelection ? localPick.supportingKey : null;
+  const viewYearBranch = yearBranchPick.chart === chartData ? yearBranchPick.branch : '';
 
   const schoolTabRefs = useRef([]);
   const layerTabRefs = useRef([]);
@@ -295,6 +338,7 @@ function ElevenLayerReadingHub({
           value={activePalacePos ?? ''}
           onChange={(e) => {
             setLocalPick({
+              chart: chartData,
               sig: selectionSig,
               palacePos: Number(e.target.value),
               majorKey: null,
@@ -325,7 +369,9 @@ function ElevenLayerReadingHub({
   if (activeLayerId === 'chinh_tinh') layerBadgeId = activeMajorBadgeId;
   else if (activeLayerId === 'trung_chau_tinh_he' && starSystem) layerBadgeId = starSystem.regimeDBBadge;
   else if (activeLayerId === 'cach_cuc') {
-    layerBadgeId = formationModel.releasedPeers.length > 0 ? 'source_conditional' : 'structural_analysis';
+    layerBadgeId = readingsStatus === 'loading' || readingsStatus === 'error' || readingsStatus === 'unavailable' || readingsStatus === 'invalid_response'
+      ? 'unresolved'
+      : formationModel.releasedPeers.length > 0 ? 'source_conditional' : 'structural_analysis';
   } else if (activeLayerId === 'tu_hoa_phi_tinh') {
     layerBadgeId = tuHoaSummary.uncertainCalendar ? 'unresolved' : 'structural_analysis';
   } else if (activeLayerId === 'lai_nhan_cung') {
@@ -521,6 +567,7 @@ function ElevenLayerReadingHub({
                     <select
                       value={activeMajorStar?.key ?? ''}
                       onChange={(e) => setLocalPick({
+                        chart: chartData,
                         sig: selectionSig,
                         palacePos: activePalacePos,
                         majorKey: e.target.value,
@@ -540,22 +587,8 @@ function ElevenLayerReadingHub({
                 </p>
               ) : (
                 <div className="hub-star-reading-wrap">
-                  {readingsStatus === 'loading' ? (
-                    <p className="hub-neutral-box" role="status">Đang tải diễn giải đã phát hành...</p>
-                  ) : readingsStatus === 'invalid_response' ? (
-                    <div className="hub-neutral-box" role="alert">
-                      <p>Không tải được diễn giải đã phát hành (dữ liệu phản hồi không hợp lệ).</p>
-                      {typeof chartReadings?.retry === 'function' && (
-                        <button type="button" className="secondary-button" onClick={chartReadings.retry}>Thử lại</button>
-                      )}
-                    </div>
-                  ) : readingsStatus === 'unavailable' || readingsStatus === 'error' ? (
-                    <div className="hub-neutral-box" role="alert">
-                      <p>Không tải được diễn giải đã phát hành.</p>
-                      {typeof chartReadings?.retry === 'function' && (
-                        <button type="button" className="secondary-button" onClick={chartReadings.retry}>Thử lại</button>
-                      )}
-                    </div>
+                  {(readingsStatus === 'loading' || readingsStatus === 'invalid_response' || readingsStatus === 'unavailable' || readingsStatus === 'error') ? (
+                    <ReadingsFetchState status={readingsStatus} retry={chartReadings?.retry} />
                   ) : readingsStatus === 'idle' ? (
                     <p className="hub-neutral-box" role="status">Chọn hoặc lập lá số để xem diễn giải đã phát hành.</p>
                   ) : activeMajorItems.length > 0 ? (
@@ -588,6 +621,7 @@ function ElevenLayerReadingHub({
                     <select
                       value={activeSupportingStar?.key ?? ''}
                       onChange={(e) => setLocalPick({
+                        chart: chartData,
                         sig: selectionSig,
                         palacePos: activePalacePos,
                         majorKey: pickedMajorKey,
@@ -684,7 +718,9 @@ function ElevenLayerReadingHub({
               <p className="hub-lead">
                 Cách cục đã phát hành được hiển thị song song cùng đơn tinh (không triệt tiêu cát hung, không chấm điểm). Tổ hợp cấu trúc chưa phát hành luôn ghi rõ trạng thái vòng đời cách cục.
               </p>
-              {formationModel.releasedPeers.length > 0 ? (
+              {(readingsStatus === 'loading' || readingsStatus === 'invalid_response' || readingsStatus === 'unavailable' || readingsStatus === 'error') ? (
+                <ReadingsFetchState status={readingsStatus} retry={chartReadings?.retry} />
+              ) : formationModel.releasedPeers.length > 0 ? (
                 <div className="hub-released-formations">
                   <p className="hub-section-label">Cách cục đã phát hành trên lá số ({formationModel.releasedPeers.length})</p>
                   {formationModel.releasedPeers.map((entry, idx) => (
@@ -709,8 +745,14 @@ function ElevenLayerReadingHub({
                 </p>
               )}
 
-              <h4>Đối chiếu cấu trúc &amp; trạng thái Thành–Phá–Biến ({formationModel.structuralMatches.length})</h4>
-              {formationModel.structuralMatches.length > 0 ? (
+              <h4>Đối chiếu cấu trúc &amp; trạng thái Thành–Phá–Biến ({formationsStatus === 'ready' ? formationModel.structuralMatches.length : '…'})</h4>
+              {formationsStatus === 'loading' ? (
+                <p className="hub-neutral-box" role="status">Đang đối chiếu cách cục cấu trúc…</p>
+              ) : formationsStatus !== 'ready' ? (
+                <p className="hub-neutral-box" role="alert">
+                  Thông tin cách cục cấu trúc tạm chưa có sẵn. Dùng nút tải lại ở phần cách cục bên dưới lá số.
+                </p>
+              ) : formationModel.structuralMatches.length > 0 ? (
                 <ul className="hub-list">
                   {formationModel.structuralMatches.map((item) => (
                     <li key={item.id} className="hub-list-row">
@@ -867,7 +909,7 @@ function ElevenLayerReadingHub({
                   Địa chi năm xem (Lưu Thái Tuế)
                   <select
                     value={viewYearBranch}
-                    onChange={(e) => setViewYearBranch(e.target.value)}
+                    onChange={(e) => setYearBranchPick({ chart: chartData, branch: e.target.value })}
                   >
                     <option value="">Chưa chọn chi năm xem</option>
                     {YEAR_BRANCHES.map((branch) => (
@@ -943,9 +985,13 @@ function ElevenLayerReadingHub({
                 <article className="hub-card">
                   <h4>Truy vết diễn giải đã phát hành</h4>
                   <EpistemicBadge badgeId="unresolved" />
-                  <p>
-                    Hiện có <strong>{controlledSummary.traceableSummary.releasedUnitCount}</strong> mục diễn giải đơn lẻ trên <strong>{controlledSummary.traceableSummary.releasedPalaceCount}</strong> cung (Cát: {controlledSummary.traceableSummary.favourableCount} · Hung: {controlledSummary.traceableSummary.unfavourableCount} · Trung tính/Hỗn hợp: {controlledSummary.traceableSummary.mixedOrNeutralCount}). Không cộng trừ cát hung, không chấm điểm số, và chưa phát hành lời luận tổng hợp toàn lá số.
-                  </p>
+                  {(readingsStatus === 'loading' || readingsStatus === 'invalid_response' || readingsStatus === 'unavailable' || readingsStatus === 'error') ? (
+                    <ReadingsFetchState status={readingsStatus} retry={chartReadings?.retry} />
+                  ) : (
+                    <p>
+                      Hiện có <strong>{controlledSummary.traceableSummary.releasedUnitCount}</strong> mục diễn giải đơn lẻ trên <strong>{controlledSummary.traceableSummary.releasedPalaceCount}</strong> cung (Cát: {controlledSummary.traceableSummary.favourableCount} · Hung: {controlledSummary.traceableSummary.unfavourableCount} · Trung tính/Hỗn hợp: {controlledSummary.traceableSummary.mixedOrNeutralCount}). Không cộng trừ cát hung, không chấm điểm số, và chưa phát hành lời luận tổng hợp toàn lá số.
+                    </p>
+                  )}
                 </article>
               </div>
 
