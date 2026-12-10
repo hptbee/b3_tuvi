@@ -525,7 +525,7 @@ function evaluateChartSynthesisSync(chart, birth, { v3Runtime, supportingRuntime
     }));
     const menh = chart.palaces.find((p) => p.isMenh), than = chart.palaces.find((p) => p.isThan);
     const link = (fn) => ({ functionId: fn, evidenceIds: byFn[fn].evidence.map((e) => e.evidenceId), hasReleasedReading: byFn[fn].evidence.length > 0 });
-    const tamHopOfMenh = relationsOf(chart, menh)?.tamHop ?? [];
+    const tamHopOfMenh = byFn.menh?.structure?.relations?.tamHop ?? [];
     const menhThanCuc = buildMenhThanCuc(chart, byFn);
     const builtEvidenceIndex = buildEvidenceIndex(palaces, crossPalace, { menhThanCuc: [...menhThanCuc.menh.evidenceIds, ...menhThanCuc.than.evidenceIds],
         phucTaiQuan: ['menh', 'phuc_duc', 'tai_bach', 'quan_loc'].flatMap((fn) => byFn[fn].evidence.map((e) => e.evidenceId)) }, alsoSurfaced);
