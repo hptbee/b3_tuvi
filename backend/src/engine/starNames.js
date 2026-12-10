@@ -30,7 +30,7 @@ const CHI_ALIASES = {
 export function normalizeChi(chi) {
     if (typeof chi !== 'string' || !chi) return '';
     const trimmed = chi.trim();
-    return CHI_ALIASES[trimmed] || trimmed;
+    return Object.hasOwn(CHI_ALIASES, trimmed) ? CHI_ALIASES[trimmed] : trimmed;
 }
 
 export function brightnessOf(star) {

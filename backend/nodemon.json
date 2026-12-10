@@ -1,6 +1,6 @@
 {
   "watch": ["src", "server.js"],
   "ext": "js,mjs,json",
-  "ignore": ["node_modules", "test_user_chart.mjs"],
+  "ignore": ["node_modules"],
   "delay": "1000"
 }

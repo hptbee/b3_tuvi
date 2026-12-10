@@ -7,13 +7,173 @@ import { createHash } from 'node:crypto';
 const birth = Object.freeze({ day: 28, month: 3, year: 1970, hour: 14, gender: 1 });
 const viewDate = Object.freeze({ day: 15, month: 6, year: 2029 });
 const options = { multiPlateObservation: { viewDate } };
-const canonical = (x) => x && typeof x === 'object' ? Array.isArray(x) ? x.map(canonical) : Object.fromEntries(Object.keys(x).sort().map((k) => [k, canonical(x[k])])) : x;
-const digest = (x) => createHash('sha256').update(JSON.stringify(canonical(x))).digest('hex');
+const canonicalSortedKeys = (v) => {
+    const rawKeys = Object.keys(v);
+    let idxEnd = 0;
+    while (idxEnd < rawKeys.length) {
+        const k = rawKeys[idxEnd];
+        const n = k >>> 0;
+        if (String(n) === k && n !== 0xffffffff) idxEnd += 1;
+        else break;
+    }
+    if (idxEnd === 0) return rawKeys.sort();
+    if (idxEnd === rawKeys.length) return rawKeys;
+    return [...rawKeys.slice(0, idxEnd), ...rawKeys.slice(idxEnd).sort()];
+};
+
+// DAG-memoized streaming canonical SHA-256 avoids unfolding shared synthesis subtrees into ~198 MB JSON.
+const digest = (root) => {
+    const refCounts = new Map();
+    const countRefs = (v) => {
+        if (v === null || typeof v !== 'object') return;
+        const prev = refCounts.get(v) ?? 0;
+        refCounts.set(v, prev + 1);
+        if (prev > 0) return;
+        if (Array.isArray(v)) {
+            for (let i = 0; i < v.length; i += 1) countRefs(v[i]);
+        } else {
+            const keys = Object.keys(v);
+            for (let i = 0; i < keys.length; i += 1) countRefs(v[keys[i]]);
+        }
+    };
+    countRefs(root);
+
+    const sharedChunksCache = new Map();
+    const serializeToChunks = (obj) => {
+        const parts = [];
+        let chunk = '';
+        const push = (s) => {
+            chunk += s;
+            if (chunk.length >= 16384) {
+                parts.push(Buffer.from(chunk, 'utf8'));
+                chunk = '';
+            }
+        };
+        const emit = (v) => {
+            if (v === null) { push('null'); return; }
+            const t = typeof v;
+            if (t === 'string') { push(JSON.stringify(v)); return; }
+            if (t === 'number') { push(Number.isFinite(v) ? String(v) : 'null'); return; }
+            if (t === 'boolean') { push(v ? 'true' : 'false'); return; }
+            if (t !== 'object') return;
+            if (v !== obj && refCounts.get(v) > 1) {
+                let cached = sharedChunksCache.get(v);
+                if (!cached) {
+                    cached = serializeToChunks(v);
+                    sharedChunksCache.set(v, cached);
+                }
+                if (chunk.length > 0) {
+                    parts.push(Buffer.from(chunk, 'utf8'));
+                    chunk = '';
+                }
+                parts.push(cached);
+                return;
+            }
+            if (Array.isArray(v)) {
+                push('[');
+                for (let i = 0; i < v.length; i += 1) {
+                    if (i > 0) push(',');
+                    const el = v[i];
+                    if (el === undefined || typeof el === 'function' || typeof el === 'symbol') push('null');
+                    else emit(el);
+                }
+                push(']');
+                return;
+            }
+            const keys = canonicalSortedKeys(v);
+            push('{');
+            let first = true;
+            for (let i = 0; i < keys.length; i += 1) {
+                const k = keys[i];
+                const prop = v[k];
+                if (prop === undefined || typeof prop === 'function' || typeof prop === 'symbol') continue;
+                if (!first) push(',');
+                first = false;
+                push(`${JSON.stringify(k)}:`);
+                emit(prop);
+            }
+            push('}');
+        };
+        emit(obj);
+        if (chunk.length > 0) parts.push(Buffer.from(chunk, 'utf8'));
+        return parts;
+    };
+
+    const hash = createHash('sha256');
+    const feedChunks = (node) => {
+        for (let i = 0; i < node.length; i += 1) {
+            const item = node[i];
+            if (Buffer.isBuffer(item)) hash.update(item);
+            else feedChunks(item);
+        }
+    };
+    let buf = '';
+    const flushBuf = () => {
+        if (buf.length > 0) {
+            hash.update(buf, 'utf8');
+            buf = '';
+        }
+    };
+    const flush = (chunk) => {
+        buf += chunk;
+        if (buf.length >= 16384) {
+            hash.update(buf, 'utf8');
+            buf = '';
+        }
+    };
+    const write = (v) => {
+        if (v === null) { flush('null'); return; }
+        const t = typeof v;
+        if (t === 'string') { flush(JSON.stringify(v)); return; }
+        if (t === 'number') { flush(Number.isFinite(v) ? String(v) : 'null'); return; }
+        if (t === 'boolean') { flush(v ? 'true' : 'false'); return; }
+        if (t !== 'object') return;
+        if (v !== root && refCounts.get(v) > 1) {
+            let cached = sharedChunksCache.get(v);
+            if (!cached) {
+                cached = serializeToChunks(v);
+                sharedChunksCache.set(v, cached);
+            }
+            flushBuf();
+            feedChunks(cached);
+            return;
+        }
+        if (Array.isArray(v)) {
+            flush('[');
+            for (let i = 0; i < v.length; i += 1) {
+                if (i > 0) flush(',');
+                const el = v[i];
+                if (el === undefined || typeof el === 'function' || typeof el === 'symbol') flush('null');
+                else write(el);
+            }
+            flush(']');
+            return;
+        }
+        const keys = canonicalSortedKeys(v);
+        flush('{');
+        let first = true;
+        for (let i = 0; i < keys.length; i += 1) {
+            const k = keys[i];
+            const prop = v[k];
+            if (prop === undefined || typeof prop === 'function' || typeof prop === 'symbol') continue;
+            if (!first) flush(',');
+            first = false;
+            flush(`${JSON.stringify(k)}:`);
+            write(prop);
+        }
+        flush('}');
+    };
+    write(root);
+    flushBuf();
+    return hash.digest('hex');
+};
 
 test('opt-in M6 observation stays experimental, hash-bound and equivalent across sync and async', async () => {
-    const baseline = buildM6EvidenceBridgeSync(birth);
-    const baselineExplicit = buildM6EvidenceBridgeSync(birth, {});
-    assert.deepEqual(baseline, baselineExplicit);
+    let baseline = buildM6EvidenceBridgeSync(birth);
+    {
+        const baselineExplicit = buildM6EvidenceBridgeSync(birth, {});
+        assert.deepEqual(baseline, baselineExplicit);
+    }
     assert.equal(Object.hasOwn(baseline.experimentalStructuralEnvelope.phiTinh, 'multiPlateObservation'), false);
     let getterInvocations = 0;
     const hostileInput = { get ok() { getterInvocations += 1; throw new Error('must not execute'); } };
@@ -31,18 +191,23 @@ test('opt-in M6 observation stays experimental, hash-bound and equivalent across
         }
     }
     assert.equal(getterInvocations, 0);
-    const poisoned = structuredClone(baseline.releasedEditorialEnvelope.releasedSynthesis);
-    poisoned.palaces[0].multiPlateObservation = { marker: 'untrusted-marker' };
-    for (const blocked of [buildM6EvidenceBridgeSync(birth, { releasedSynthesis: poisoned }), await buildM6EvidenceBridge(birth, { releasedSynthesis: poisoned })]) {
-        assert.equal(blocked.ok, false);
-        assert.equal(blocked.reasonCode, 'RELEASED_SYNTHESIS_ISOLATION_FAILED');
-        assert.equal(JSON.stringify(blocked).includes('untrusted-marker'), false);
+    {
+        const poisoned = structuredClone(baseline.releasedEditorialEnvelope.releasedSynthesis);
+        poisoned.palaces[0].multiPlateObservation = { marker: 'untrusted-marker' };
+        for (const blocked of [buildM6EvidenceBridgeSync(birth, { releasedSynthesis: poisoned }), await buildM6EvidenceBridge(birth, { releasedSynthesis: poisoned })]) {
+            assert.equal(blocked.ok, false);
+            assert.equal(blocked.reasonCode, 'RELEASED_SYNTHESIS_ISOLATION_FAILED');
+            assert.equal(JSON.stringify(blocked).includes('untrusted-marker'), false);
+        }
     }
     const sync = buildM6EvidenceBridgeSync(birth, options);
-    const asyncResult = await buildM6EvidenceBridge(birth, options);
-    assert.deepEqual(asyncResult, sync);
+    {
+        const asyncResult = await buildM6EvidenceBridge(birth, options);
+        assert.deepEqual(asyncResult, sync);
+    }
     assert.deepEqual(sync.releasedEditorialEnvelope, baseline.releasedEditorialEnvelope);
     assert.deepEqual(sync.linkageDimensions, baseline.linkageDimensions);
+    baseline = null;
     assert.equal(sync.d7Adopted, false);
     assert.equal(sync.envelopeIsolation.valid, true);
     const observation = sync.experimentalStructuralEnvelope.phiTinh.multiPlateObservation;
@@ -60,24 +225,32 @@ test('opt-in M6 observation stays experimental, hash-bound and equivalent across
     assert.equal(envelopeDigest, digest(envelopeCore));
     const { bridgeDigest, ...bridgeCore } = sync;
     assert.equal(bridgeDigest, digest(bridgeCore));
-    const tampered = structuredClone(sync);
-    tampered.experimentalStructuralEnvelope.phiTinh.multiPlateObservation.diagnostic.publicExposure = true;
-    assert.equal(verifyM6EnvelopeIsolation(tampered).valid, false);
+    {
+        const tampered = structuredClone(sync);
+        tampered.experimentalStructuralEnvelope.phiTinh.multiPlateObservation.diagnostic.publicExposure = true;
+        assert.equal(verifyM6EnvelopeIsolation(tampered).valid, false);
+    }
     for (const [key, value] of [['score', 10], ['proseAllowed', true], ['sourceAuthentication', 'AUTHENTICATED'], ['rights', 'CLEARED'], ['winner', 'NAM_PHAI']]) {
         const bad = structuredClone(sync);
         bad.experimentalStructuralEnvelope.phiTinh.multiPlateObservation.diagnostic.plates.natal[key] = value;
         assert.equal(verifyM6EnvelopeIsolation(bad).valid, false, key);
     }
-    const leaked = structuredClone(sync);
-    leaked.releasedEditorialEnvelope.releasedSynthesis.palaces[0].multiPlateObservation = { leaked: true };
-    assert.ok(verifyM6EnvelopeIsolation(leaked).violations.includes('MULTI_PLATE_OBSERVATION_LEAKED_INTO_RELEASED_SYNTHESIS'));
-    const deep = structuredClone(sync);
-    let cursor = deep.releasedEditorialEnvelope.releasedSynthesis.palaces[0];
-    for (let i = 0; i < 80; i += 1) { cursor.nested = {}; cursor = cursor.nested; }
-    assert.equal(verifyM6EnvelopeIsolation(deep).valid, false);
-    const hostile = structuredClone(sync);
-    hostile.releasedEditorialEnvelope.releasedSynthesis.palaces[0].nested = new Proxy({}, {});
-    assert.equal(verifyM6EnvelopeIsolation(hostile).valid, false);
+    {
+        const leaked = structuredClone(sync);
+        leaked.releasedEditorialEnvelope.releasedSynthesis.palaces[0].multiPlateObservation = { leaked: true };
+        assert.ok(verifyM6EnvelopeIsolation(leaked).violations.includes('MULTI_PLATE_OBSERVATION_LEAKED_INTO_RELEASED_SYNTHESIS'));
+    }
+    {
+        const deep = structuredClone(sync);
+        let cursor = deep.releasedEditorialEnvelope.releasedSynthesis.palaces[0];
+        for (let i = 0; i < 80; i += 1) { cursor.nested = {}; cursor = cursor.nested; }
+        assert.equal(verifyM6EnvelopeIsolation(deep).valid, false);
+    }
+    {
+        const hostile = structuredClone(sync);
+        hostile.releasedEditorialEnvelope.releasedSynthesis.palaces[0].nested = new Proxy({}, {});
+        assert.equal(verifyM6EnvelopeIsolation(hostile).valid, false);
+    }
 });
 
 test('invalid and unresolved dates do not create a settled multi-plate observation', () => {

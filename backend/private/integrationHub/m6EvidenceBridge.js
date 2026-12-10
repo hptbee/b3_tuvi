@@ -271,9 +271,8 @@ function canonicalSortedKeys(v) {
     return [...rawKeys.slice(0, idxEnd), ...rawKeys.slice(idxEnd).sort()];
 }
 
-const MAX_CACHED_CANONICAL_BUF_BYTES = 64 * 1024;
-const MAX_TOTAL_CACHED_CANONICAL_BYTES = 16 * 1024 * 1024;
-
+// DAG-memoized streaming canonical SHA-256: matches releasedSynthesis.js without aborting on >64 KiB subtrees
+// and without copying nested buffers via Buffer.concat.
 function sha256Canonical(root) {
     const refCounts = new Map();
     const countRefs = (v) => {
@@ -290,66 +289,40 @@ function sha256Canonical(root) {
     };
     countRefs(root);
 
-    const sharedBufCache = new Map();
-    const uncacheable = new WeakSet();
-    let totalCachedBytes = 0;
-    const serializeToBuf = (obj) => {
+    const sharedChunksCache = new Map();
+    const serializeToChunks = (obj) => {
         const parts = [];
         let chunk = '';
-        let byteTotal = 0;
-        let aborted = false;
-        const flushPart = () => {
-            if (chunk.length > 0) {
-                const b = Buffer.from(chunk, 'utf8');
-                byteTotal += b.length;
-                if (byteTotal > MAX_CACHED_CANONICAL_BUF_BYTES || totalCachedBytes + byteTotal > MAX_TOTAL_CACHED_CANONICAL_BYTES) {
-                    aborted = true;
-                    return;
-                }
-                parts.push(b);
+        const push = (s) => {
+            chunk += s;
+            if (chunk.length >= 16384) {
+                parts.push(Buffer.from(chunk, 'utf8'));
                 chunk = '';
             }
         };
-        const push = (s) => {
-            if (aborted) return;
-            chunk += s;
-            if (chunk.length >= 4096) flushPart();
-        };
         const emit = (v) => {
-            if (aborted) return;
             if (v === null) { push('null'); return; }
             const t = typeof v;
             if (t === 'string') { push(JSON.stringify(v)); return; }
             if (t === 'number') { push(Number.isFinite(v) ? String(v) : 'null'); return; }
             if (t === 'boolean') { push(v ? 'true' : 'false'); return; }
             if (t !== 'object') return;
-            if (v !== obj && refCounts.get(v) > 1 && !uncacheable.has(v)) {
-                let cached = sharedBufCache.get(v);
-                if (cached === undefined) {
-                    cached = serializeToBuf(v);
-                    if (cached !== null) {
-                        sharedBufCache.set(v, cached);
-                        totalCachedBytes += cached.length;
-                    } else {
-                        uncacheable.add(v);
-                    }
+            if (v !== obj && refCounts.get(v) > 1) {
+                let cached = sharedChunksCache.get(v);
+                if (!cached) {
+                    cached = serializeToChunks(v);
+                    sharedChunksCache.set(v, cached);
                 }
-                if (cached !== null) {
-                    flushPart();
-                    if (aborted) return;
-                    byteTotal += cached.length;
-                    if (byteTotal > MAX_CACHED_CANONICAL_BUF_BYTES || totalCachedBytes + byteTotal > MAX_TOTAL_CACHED_CANONICAL_BYTES) {
-                        aborted = true;
-                        return;
-                    }
-                    parts.push(cached);
-                    return;
+                if (chunk.length > 0) {
+                    parts.push(Buffer.from(chunk, 'utf8'));
+                    chunk = '';
                 }
+                parts.push(cached);
+                return;
             }
             if (Array.isArray(v)) {
                 push('[');
                 for (let i = 0; i < v.length; i += 1) {
-                    if (aborted) return;
                     if (i > 0) push(',');
                     const el = v[i];
                     if (el === undefined || typeof el === 'function' || typeof el === 'symbol') push('null');
@@ -362,7 +335,6 @@ function sha256Canonical(root) {
             push('{');
             let first = true;
             for (let i = 0; i < keys.length; i += 1) {
-                if (aborted) return;
                 const k = keys[i];
                 const prop = v[k];
                 if (prop === undefined || typeof prop === 'function' || typeof prop === 'symbol') continue;
@@ -374,12 +346,18 @@ function sha256Canonical(root) {
             push('}');
         };
         emit(obj);
-        if (!aborted) flushPart();
-        if (aborted) return null;
-        return parts.length === 1 ? parts[0] : Buffer.concat(parts);
+        if (chunk.length > 0) parts.push(Buffer.from(chunk, 'utf8'));
+        return parts;
     };
 
     const hash = createHash('sha256');
+    const feedChunks = (node) => {
+        for (let i = 0; i < node.length; i += 1) {
+            const item = node[i];
+            if (Buffer.isBuffer(item)) hash.update(item);
+            else feedChunks(item);
+        }
+    };
     let buf = '';
     const flushBuf = () => {
         if (buf.length > 0) {
@@ -401,27 +379,15 @@ function sha256Canonical(root) {
         if (t === 'number') { flush(Number.isFinite(v) ? String(v) : 'null'); return; }
         if (t === 'boolean') { flush(v ? 'true' : 'false'); return; }
         if (t !== 'object') return;
-        if (v !== root && refCounts.get(v) > 1 && !uncacheable.has(v)) {
-            let cached = sharedBufCache.get(v);
-            if (cached === undefined) {
-                if (totalCachedBytes < MAX_TOTAL_CACHED_CANONICAL_BYTES) {
-                    cached = serializeToBuf(v);
-                    if (cached !== null) {
-                        sharedBufCache.set(v, cached);
-                        totalCachedBytes += cached.length;
-                    } else {
-                        uncacheable.add(v);
-                    }
-                } else {
-                    uncacheable.add(v);
-                    cached = null;
-                }
+        if (v !== root && refCounts.get(v) > 1) {
+            let cached = sharedChunksCache.get(v);
+            if (!cached) {
+                cached = serializeToChunks(v);
+                sharedChunksCache.set(v, cached);
             }
-            if (cached !== null) {
-                flushBuf();
-                hash.update(cached);
-                return;
-            }
+            flushBuf();
+            feedChunks(cached);
+            return;
         }
         if (Array.isArray(v)) {
             flush('[');

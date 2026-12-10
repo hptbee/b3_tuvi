@@ -17,6 +17,9 @@ import {
     synthesize as d4Synthesize,
     synthesisTextPrerequisites,
 } from '../knowledge/semantics/domainContracts/d4Synthesis.js';
+import { prepareFormationChart } from '../knowledge/semantics/formationsV3/chartFacts.js';
+import { loadFormationSources } from '../knowledge/semantics/formationsV3/sources.js';
+import { evaluateFormationBatch, FORMATION_DEFINITIONS_V1 } from '../knowledge/semantics/formationsV3/evaluate.js';
 
 export const GAP_TEXT_VI = 'Chưa có luận giải được phát hành.';
 
@@ -281,10 +284,7 @@ export function buildPhucTaiQuanLinkage(byFn) {
 }
 
 // ---- formationsV3 structural linkage ------------------------------------------------------------------------------
-import { prepareFormationChart } from '../knowledge/semantics/formationsV3/chartFacts.js';
-import { loadFormationSources } from '../knowledge/semantics/formationsV3/sources.js';
-import { evaluateFormationBatch, FORMATION_DEFINITIONS_V1 } from '../knowledge/semantics/formationsV3/evaluate.js';
-
+const FORMATION_DEFINITIONS_BY_ID = new Map(FORMATION_DEFINITIONS_V1.map((d) => [d.definitionId, d]));
 const LIVE = new Set(['APPLIES', 'APPLIES_UNDER_CONVENTION', 'UNRESOLVED', 'CONTESTED']);
 const D2_REQUIRED_KEYS = Object.freeze(['MDC-D2/1#D2-STRUCT', 'MDC-D2/1#D2-DIGEST', 'MDC-D2/1#D2-UNIT']);
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url));
@@ -298,7 +298,7 @@ const cached = (chart) => {
     return {
         status: 'EVALUATED', reasonCodes: [],
         results: batch.results.map((r) => {
-            const def = FORMATION_DEFINITIONS_V1.find((d) => d.definitionId === r.definitionId);
+            const def = FORMATION_DEFINITIONS_BY_ID.get(r.definitionId);
             return { definitionId: r.definitionId, formationId: r.formationId ?? null, name: def?.name ?? null, usage: r.usage ?? def?.usage ?? null, status: r.status,
                 anchors: [...(def?.anchors ?? [])], matchedAnchors: [...(r.matchedAnchors ?? [])], reasonCodes: [...(r.reasonCodes ?? [])] };
         }),
@@ -402,48 +402,54 @@ export function buildFormationLinkage(chart, evaluator, active = null) {
  * Surfaces every pair where a `favourable` unit coexists with an `unfavourable` or `mixed` unit, without netting or scoring.
  */
 export function buildSectionCountervailingPairs(sectionName, citedUnits) {
-    const dedup = [];
     const seen = new Set();
+    const byPolarity = {
+        favourable: [],
+        unfavourable: [],
+        mixed: [],
+        neutral: [],
+    };
+    const favSides = [];
+    const counterSides = [];
+    const toSide = (u) => ({
+        unitId: u.unitId,
+        evidenceId: u.evidenceId,
+        starId: u.starId,
+        palace: u.palace ?? u.palaceId,
+        sourcePolarity: u.sourcePolarity,
+        contentDigest: u.contentDigest,
+        sourceAttribution: u.sourceAttribution,
+    });
     for (const u of citedUnits ?? []) {
         if (!u?.unitId || seen.has(u.unitId)) continue;
         seen.add(u.unitId);
-        dedup.push(u);
+        const pol = u.sourcePolarity;
+        if (pol === 'favourable') {
+            byPolarity.favourable.push(u.unitId);
+            favSides.push(toSide(u));
+        } else if (pol === 'unfavourable') {
+            byPolarity.unfavourable.push(u.unitId);
+            counterSides.push(toSide(u));
+        } else if (pol === 'mixed') {
+            byPolarity.mixed.push(u.unitId);
+            counterSides.push(toSide(u));
+        } else if (pol === 'neutral') {
+            byPolarity.neutral.push(u.unitId);
+        }
     }
-    const byPolarity = {
-        favourable: dedup.filter((u) => u.sourcePolarity === 'favourable').map((u) => u.unitId),
-        unfavourable: dedup.filter((u) => u.sourcePolarity === 'unfavourable').map((u) => u.unitId),
-        mixed: dedup.filter((u) => u.sourcePolarity === 'mixed').map((u) => u.unitId),
-        neutral: dedup.filter((u) => u.sourcePolarity === 'neutral').map((u) => u.unitId),
-    };
-    const favs = dedup.filter((u) => u.sourcePolarity === 'favourable');
-    const counters = dedup.filter((u) => u.sourcePolarity === 'unfavourable' || u.sourcePolarity === 'mixed');
     const pairs = [];
-    for (const f of favs) {
-        for (const c of counters) {
+    for (let i = 0; i < favSides.length; i += 1) {
+        const f = favSides[i];
+        for (let j = 0; j < counterSides.length; j += 1) {
+            const c = counterSides[j];
             if (f.unitId === c.unitId) continue;
             pairs.push({
                 pairId: `cv:${sectionName}:${f.unitId}|${c.unitId}`,
                 section: sectionName,
-                favourable: {
-                    unitId: f.unitId,
-                    evidenceId: f.evidenceId,
-                    starId: f.starId,
-                    palace: f.palace ?? f.palaceId,
-                    sourcePolarity: f.sourcePolarity,
-                    contentDigest: f.contentDigest,
-                    sourceAttribution: f.sourceAttribution,
-                },
-                countervailing: {
-                    unitId: c.unitId,
-                    evidenceId: c.evidenceId,
-                    starId: c.starId,
-                    palace: c.palace ?? c.palaceId,
-                    sourcePolarity: c.sourcePolarity,
-                    contentDigest: c.contentDigest,
-                    sourceAttribution: c.sourceAttribution,
-                },
+                favourable: f,
+                countervailing: c,
                 polarities: [f.sourcePolarity, c.sourcePolarity],
-                crossPalace: (f.palace ?? f.palaceId) !== (c.palace ?? c.palaceId),
+                crossPalace: f.palace !== c.palace,
                 contradiction: false,
                 netted: false,
                 winner: null,
@@ -547,11 +553,15 @@ export function buildAttributionSummary(evidenceIndex) {
  * Explicitly binds `unitId`, `starId`, `palace`, `contentDigest`, `sourceAttribution`, and `decisionsServedUnder`.
  */
 export function buildEvidenceAttribution(evidenceIndex, sectionUnitIds = {}) {
+    const sectionSets = Object.entries(sectionUnitIds ?? {})
+        .filter(([, ids]) => Array.isArray(ids))
+        .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+        .map(([sec, ids]) => [sec, new Set(ids)]);
     const entries = (evidenceIndex ?? []).map((item) => {
-        const citedInSections = Object.entries(sectionUnitIds)
-            .filter(([, ids]) => Array.isArray(ids) && ids.includes(item.unitId))
-            .map(([sec]) => sec)
-            .sort();
+        const citedInSections = [];
+        for (let i = 0; i < sectionSets.length; i += 1) {
+            if (sectionSets[i][1].has(item.unitId)) citedInSections.push(sectionSets[i][0]);
+        }
         const decisionsServedUnder = Array.isArray(item.decisionsServedUnder)
             ? [...item.decisionsServedUnder]
             : (Array.isArray(item.servedUnder) ? [...item.servedUnder] : []);
@@ -636,7 +646,9 @@ export function buildUnresolvedAndCountervailing(palaces, menhThanCuc, phucTaiQu
     const mtcPairs = buildSectionCountervailingPairs('menhThanCuc', menhThanCuc?.citedUnits ?? []);
     const ptqFrameUnits = (phucTaiQuan?.palaces ?? []).flatMap((p) => p.citedUnits ?? []);
     const ptqPairs = buildSectionCountervailingPairs('phucTaiQuan', ptqFrameUnits);
-    const tptcPairs = buildSectionCountervailingPairs('tamPhuongTuChinh', tamPhuongTuChinh?.citedUnits ?? []);
+    const tptcPairs = (tamPhuongTuChinh?.countervailingPolarity?.section === 'tamPhuongTuChinh'
+        ? tamPhuongTuChinh.countervailingPolarity
+        : null) ?? buildSectionCountervailingPairs('tamPhuongTuChinh', tamPhuongTuChinh?.citedUnits ?? []);
     const bySection = {
         menhThanCuc: mtcPairs,
         phucTaiQuan: ptqPairs,
@@ -2328,7 +2340,7 @@ export function attachVerifiedStructuralDiagnostics(synthesis, structuralEnvelop
 export function buildWave5ControlledSynthesis({ chart, palaces = [], byFn = {}, formationLinkage = null, evidenceIndex = [], active = null, releasedFormations = [], authority = null } = {}) {
     const menhThanCuc = buildMenhThanCuc(chart, byFn);
     const phucTaiQuan = buildPhucTaiQuanLinkage(byFn);
-    const tamPhuongTuChinh = buildTamPhuongTuChinhLinkage(byFn, 'menh');
+    const tamPhuongTuChinh = byFn?.menh?.tamPhuongTuChinhLinkage ?? buildTamPhuongTuChinhLinkage(byFn, 'menh');
     const controlledFormationLinkage = buildControlledFormationLinkage(formationLinkage, active, evidenceIndex, releasedFormations);
     const evidenceAttribution = buildEvidenceAttribution(evidenceIndex, {
         menhThanCuc: menhThanCuc.citedUnitIds,

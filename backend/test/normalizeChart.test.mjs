@@ -1,6 +1,7 @@
 import assert from 'assert';
 import { calculateTuVi } from '../src/engine/tuviRules.mjs';
 import { normalizeChart, toLegacyBoxes } from '../src/engine/normalizeChart.js';
+import { normalizeChi } from '../src/engine/starNames.js';
 import { resolveStar, listCatalogStars } from '../src/engine/starCatalog.js';
 import { STAR_COLORS } from '../src/engine/constants.js';
 import {
@@ -184,11 +185,19 @@ function testRegressionSample() {
     console.log(`regression ${cases.length} charts passed`);
 }
 
+function testPrototypeKeyGuards() {
+    for (const key of ['toString', 'constructor', '__proto__', 'valueOf']) {
+        assert.strictEqual(normalizeChi(key), key);
+    }
+    console.log('prototype key guards passed');
+}
+
 testCatalog();
 testTaPhuAliasRoundTrip();
 testIdentity();
 testUnknownKept();
 testRelationsOnChart();
 testQuerySamePalace();
+testPrototypeKeyGuards();
 testRegressionSample();
 console.log('All normalize chart tests passed');
