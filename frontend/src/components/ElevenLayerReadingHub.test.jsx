@@ -551,4 +551,139 @@ describe('Phase K — ElevenLayerReadingHub (11 layers, 3 schools, a11y, isolati
     expect(screen.getByText('Chưa xác định do ranh giới lịch không chắc chắn')).toBeVisible();
     expect(screen.queryByText('Cung Lai Nhân')).not.toBeInTheDocument();
   });
+
+  it('A008: surfaces loading and error/retry states on Layer 7 (Cách Cục) and Layer 11 (Tổng hợp) instead of masking as empty', async () => {
+    const user = userEvent.setup();
+    const { birth, chartData } = realChartFixture();
+    const retryReadings = vi.fn();
+
+    const view = render(
+      <ElevenLayerReadingHub
+        chartData={chartData}
+        userInfo={birth}
+        chartReadings={{ status: 'loading' }}
+        formationsStatus="loading"
+      />,
+    );
+    const layerTablist = screen.getByRole('tablist', { name: '11 tầng đọc lá số' });
+
+    // Layer 7 loading state (both chartReadings and formationsStatus)
+    await user.click(within(layerTablist).getByRole('tab', { name: /Cách Cục/ }));
+    const layer7Statuses = within(view.container.querySelector('.hub-layer-panel')).getAllByRole('status');
+    expect(layer7Statuses.some((el) => el.textContent.includes('Đang tải diễn giải đã phát hành'))).toBe(true);
+    expect(layer7Statuses.some((el) => el.textContent.includes('Đang đối chiếu cách cục cấu trúc'))).toBe(true);
+    expect(screen.queryByText('Chưa có lời luận cách cục đã phát hành áp dụng trên lá số này.')).not.toBeInTheDocument();
+
+    // Layer 7 error states + retry callback
+    view.rerender(
+      <ElevenLayerReadingHub
+        chartData={chartData}
+        userInfo={birth}
+        chartReadings={{ status: 'unavailable', retry: retryReadings }}
+        formationsStatus="error"
+      />,
+    );
+    const layer7Alerts = within(view.container.querySelector('.hub-layer-panel')).getAllByRole('alert');
+    expect(layer7Alerts.some((el) => el.textContent.includes('Không tải được diễn giải đã phát hành.'))).toBe(true);
+    expect(layer7Alerts.some((el) => el.textContent.includes('Thông tin cách cục cấu trúc tạm chưa có sẵn'))).toBe(true);
+    await user.click(within(view.container.querySelector('.hub-layer-panel')).getByRole('button', { name: 'Thử lại' }));
+    expect(retryReadings).toHaveBeenCalledTimes(1);
+
+    // Layer 11 loading & error states
+    await user.click(within(layerTablist).getByRole('tab', { name: /Tổng hợp/ }));
+    view.rerender(
+      <ElevenLayerReadingHub
+        chartData={chartData}
+        userInfo={birth}
+        chartReadings={{ status: 'loading' }}
+      />,
+    );
+    expect(within(view.container.querySelector('.hub-layer-panel')).getByRole('status')).toHaveTextContent('Đang tải diễn giải đã phát hành...');
+    expect(screen.queryByText(/Hiện có 0 mục diễn giải đơn lẻ/)).not.toBeInTheDocument();
+
+    view.rerender(
+      <ElevenLayerReadingHub
+        chartData={chartData}
+        userInfo={birth}
+        chartReadings={{ status: 'error', retry: retryReadings }}
+      />,
+    );
+    expect(within(view.container.querySelector('.hub-layer-panel')).getByRole('alert')).toHaveTextContent('Không tải được diễn giải đã phát hành.');
+    await user.click(within(view.container.querySelector('.hub-layer-panel')).getByRole('button', { name: 'Thử lại' }));
+    expect(retryReadings).toHaveBeenCalledTimes(2);
+  });
+
+  it('A016: resets stale local palace and Lưu Thái Tuế dropdown selections when chartData changes', async () => {
+    const user = userEvent.setup();
+    const first = realChartFixture({ day: 15, month: 6, year: 1990, hour: 8, gender: 1, name: '' });
+    const second = realChartFixture({ day: 20, month: 10, year: 1985, hour: 20, gender: -1, name: '' });
+    const secondMenhId = String(mapChart(second.chartData).menhId);
+    const nonMenhPos = secondMenhId === '5' ? '6' : '5';
+
+    const view = render(<ElevenLayerReadingHub chartData={first.chartData} userInfo={first.birth} />);
+    const layerTablist = screen.getByRole('tablist', { name: '11 tầng đọc lá số' });
+
+    // Override palace dropdown on Layer 5 and year branch on Layer 10
+    await user.click(within(layerTablist).getByRole('tab', { name: /Tam Phương/ }));
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Cung đang đối chiếu (11 tầng)' }), nonMenhPos);
+    expect(screen.getByRole('combobox', { name: 'Cung đang đối chiếu (11 tầng)' })).toHaveValue(nonMenhPos);
+
+    await user.click(within(layerTablist).getByRole('tab', { name: /Vận Hạn/ }));
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Địa chi năm xem (Lưu Thái Tuế)' }), 'Ngọ');
+    expect(screen.getByRole('combobox', { name: 'Địa chi năm xem (Lưu Thái Tuế)' })).toHaveValue('Ngọ');
+
+    // Regenerating chart with a new chartData resets both dropdowns
+    view.rerender(<ElevenLayerReadingHub chartData={second.chartData} userInfo={second.birth} />);
+    expect(screen.getByRole('combobox', { name: 'Địa chi năm xem (Lưu Thái Tuế)' })).toHaveValue('');
+
+    await user.click(within(layerTablist).getByRole('tab', { name: /Tam Phương/ }));
+    expect(screen.getByRole('combobox', { name: 'Cung đang đối chiếu (11 tầng)' })).toHaveValue(secondMenhId);
+  });
+
+  it('A017: GeneralStarDisclosure uses role="alert" for error states and offers a working Thử lại button for retryable failures', async () => {
+    const user = userEvent.setup();
+    const { birth, chartData } = realChartFixture();
+    const chartReadings = makeReleasedResource(chartData);
+    const chart = mapChart(chartData);
+    const menhMajor = chart.palaces[chart.menhId].stars.find((s) => s.category === 'chinh_tinh' || s.list === 'major');
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce({ ok: false, status: 500, text: async () => '' })
+      .mockResolvedValueOnce({ ok: true, status: 200, text: async () => 'not-json' })
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        text: async () => JSON.stringify({
+          schema: 'b3.public-star-knowledge/1',
+          starId: menhMajor.starId,
+          displayName: menhMajor.name,
+          scope: 'general',
+          publication: { audience: 'public', state: 'withheld' },
+        }),
+      });
+    vi.stubGlobal('fetch', fetchMock);
+
+    render(<ElevenLayerReadingHub chartData={chartData} userInfo={birth} chartReadings={chartReadings} />);
+    const layerTablist = screen.getByRole('tablist', { name: '11 tầng đọc lá số' });
+    await user.click(within(layerTablist).getByRole('tab', { name: /Chính Tinh/ }));
+
+    const disclosure = document.querySelector('details.hub-general-knowledge');
+    expect(disclosure).toBeTruthy();
+    await user.click(within(disclosure).getByText(/Kiến thức chung về sao/));
+
+    const alert = await within(disclosure).findByRole('alert');
+    expect(alert).toHaveTextContent('Máy chủ chưa thể tải thông tin sao');
+    await user.click(within(alert).getByRole('button', { name: 'Thử lại' }));
+
+    // invalid_response also uses role="alert" (non-retryable)
+    const invalidAlert = await within(disclosure).findByRole('alert');
+    expect(invalidAlert).toHaveTextContent('Thông tin sao hiện chưa khả dụng.');
+    expect(within(disclosure).queryByRole('button', { name: 'Thử lại' })).not.toBeInTheDocument();
+
+    // Closing and reopening triggers a fresh fetch which resolves to withheld (role="status")
+    await user.click(within(disclosure).getByText(/Kiến thức chung về sao/));
+    await user.click(within(disclosure).getByText(/Kiến thức chung về sao/));
+    const status = await within(disclosure).findByRole('status');
+    expect(status).toHaveTextContent('Ý nghĩa tổng quan của sao này chưa được phát hành.');
+    expect(within(disclosure).queryByRole('button', { name: 'Thử lại' })).not.toBeInTheDocument();
+  });
 });

@@ -1,16 +1,20 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Routes, Route, Link, NavLink, useLocation, useMatch, useNavigate, useNavigationType, useSearchParams } from 'react-router-dom';
 import './App.css';
 import './Landing.css';
 import './TuViExperience.css';
-import TuViWorkspace from './components/TuViWorkspace';
-import { LuanGiai, KienThuc, TaiLieu, LienHe } from './pages/Pages';
 import { API_BASE } from './apiBase';
-import NumerologyPage from './numerology/NumerologyPage';
 import { STATE_TEXT } from './tuvi/vocabulary';
 import { publicApiFailure } from './utils/publicApiFailure';
 import BirthForm from './components/BirthForm';
 import { EMPTY_BIRTH_INPUT, readBirthInput as readInput, hasBirthQuery, legacyBirthDefaults, birthQueryIssue, validateBirthInput, birthQuery } from './tuvi/birthInput';
+
+const TuViWorkspace = lazy(() => import('./components/TuViWorkspace'));
+const NumerologyPage = lazy(() => import('./numerology/NumerologyPage'));
+const LuanGiai = lazy(() => import('./pages/Pages').then(m => ({ default: m.LuanGiai })));
+const KienThuc = lazy(() => import('./pages/Pages').then(m => ({ default: m.KienThuc })));
+const TaiLieu = lazy(() => import('./pages/Pages').then(m => ({ default: m.TaiLieu })));
+const LienHe = lazy(() => import('./pages/Pages').then(m => ({ default: m.LienHe })));
 
 function YinIcon() {
   return <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><circle cx="50" cy="50" r="48" /><path className="yin-light" d="M50 2a48 48 0 0 1 0 96 24 24 0 0 0 0-48 24 24 0 0 1 0-48" /><circle cx="50" cy="26" r="7" /><circle className="yin-light" cx="50" cy="74" r="7" /></svg>;
@@ -56,6 +60,39 @@ function honorBirthFragment(hash, submitted) {
 function canFocusResult(hash, submitted, routeHeading) {
   return !honorBirthFragment(hash, submitted) && (document.activeElement === document.body || document.activeElement === routeHeading || document.activeElement?.matches('button[type=submit]'));
 }
+function RouteFocusAndScroll({
+  location,
+  navigationType,
+  normalizedPath,
+  birthDetailsRef,
+  routeHeadingRef,
+  previousPathRef,
+  previousFragmentLocationRef,
+}) {
+  useLayoutEffect(() => {
+    const previous = previousFragmentLocationRef.current;
+    previousFragmentLocationRef.current = { pathname: location.pathname, hash: location.hash };
+    const changed = !previous || previous.pathname !== location.pathname || previous.hash !== location.hash;
+    if (!changed || !location.hash || (previous && navigationType !== 'PUSH')) return;
+    const id = fragmentId(location.hash);
+    if (!id) return;
+    if (normalizedPath === '/la-so' && id === 'birth-details' && birthDetailsRef.current) birthDetailsRef.current.open = true;
+    document.getElementById(id)?.scrollIntoView();
+  }, [location.pathname, location.hash, navigationType, normalizedPath, birthDetailsRef, previousFragmentLocationRef]);
+  useLayoutEffect(() => {
+    const changed = previousPathRef.current !== location.pathname;
+    previousPathRef.current = location.pathname;
+    if (!changed || navigationType !== 'PUSH' || location.hash) return;
+    const heading = document.querySelector('main h1');
+    if (!heading) return;
+    heading.setAttribute('tabindex', '-1');
+    routeHeadingRef.current = heading;
+    window.scrollTo(0, 0);
+    heading.focus({ preventScroll: true });
+  }, [location.pathname, location.hash, navigationType, previousPathRef, routeHeadingRef]);
+  return null;
+}
+
 const PAGE_TITLES = {
   '/': 'Chiêm nghiệm',
   '/la-so': 'Lá số Tử Vi · Chiêm nghiệm',
@@ -100,27 +137,6 @@ function App() {
   const navigationType = useNavigationType();
   const previousPath = useRef(location.pathname);
   const previousFragmentLocation = useRef(null);
-  useLayoutEffect(() => {
-    const previous = previousFragmentLocation.current;
-    previousFragmentLocation.current = { pathname: location.pathname, hash: location.hash };
-    const changed = !previous || previous.pathname !== location.pathname || previous.hash !== location.hash;
-    if (!changed || !location.hash || (previous && navigationType !== 'PUSH')) return;
-    const id = fragmentId(location.hash);
-    if (!id) return;
-    if (normalizedPath === '/la-so' && id === 'birth-details' && birthDetails.current) birthDetails.current.open = true;
-    document.getElementById(id)?.scrollIntoView();
-  }, [location.pathname, location.hash, navigationType, normalizedPath]);
-  useLayoutEffect(() => {
-    const changed = previousPath.current !== location.pathname;
-    previousPath.current = location.pathname;
-    if (!changed || navigationType !== 'PUSH' || location.hash) return;
-    const heading = document.querySelector('main h1');
-    if (!heading) return;
-    heading.setAttribute('tabindex', '-1');
-    routeHeading.current = heading;
-    window.scrollTo(0, 0);
-    heading.focus({ preventScroll: true });
-  }, [location.pathname, location.hash, navigationType]);
   const isNumerology = normalizedPath === '/than-so-hoc';
   const onChartPage = normalizedPath === '/la-so';
   useEffect(() => {
@@ -234,11 +250,19 @@ function App() {
       <NavLink className="nav-cta" to="/la-so" end>Lập lá số <span aria-hidden="true">→</span></NavLink>
     </header>
     <div className="app-workspace">
-      <main id="main-content" className="app-main"><Routes>
+      <main id="main-content" className="app-main"><Suspense fallback={<p role="status">Đang tải…</p>}><RouteFocusAndScroll
+        location={location}
+        navigationType={navigationType}
+        normalizedPath={normalizedPath}
+        birthDetailsRef={birthDetails}
+        routeHeadingRef={routeHeading}
+        previousPathRef={previousPath}
+        previousFragmentLocationRef={previousFragmentLocation}
+      /><Routes>
         <Route path="/" element={<Landing form={form} />} />
-        <Route path="/la-so" element={<><section className="results-heading"><div><div className="section-kicker">KHÔNG GIAN TỬ VI</div><h1>Lá số của bạn</h1><p>Chạm tên sao để xem ý nghĩa. Chạm tên cung để khám phá.</p></div><Link className="text-link" to="/">← Về trang bắt đầu</Link></section><nav className="tuvi-flow-nav" aria-label="Điều hướng lá số"><a href="#birth-details" onClick={() => { birthFragmentSubmitted.current = false; if (birthDetails.current) birthDetails.current.open = true; }}>Thông tin sinh</a><a href="#chart-results">Kết quả lá số</a>{current && <a href="#eleven-layer-hub">11 tầng đọc</a>}</nav><div className={`results-layout tuvi-results-layout${summary ? ' has-chart' : ''}`}><div className="input-column" id="birth-details"><details ref={birthDetails} className={summary ? "birth-edit" : undefined} open><summary hidden={!summary}>{summary && <><span>Thông tin sinh</span><strong>{summary.input.day}/{summary.input.month}/{summary.input.year} dương lịch · {String(summary.input.hour).padStart(2, '0')}:00 · {summary.input.gender === 1 ? 'Nam' : 'Nữ'}</strong><span className="birth-edit-action">Chỉnh sửa thông tin</span></>}</summary>{form}</details></div><section id="chart-results" className="result-column" aria-label="Kết quả lá số" aria-busy={status === 'loading'}>{current && <h2 className="tuvi-result-title" tabIndex={-1} ref={resultHeading}>Lá số đã sẵn sàng</h2>}{status === 'loading' && <div className="result-message" role="status"><span className="loading-orbit"><YinIcon /></span><h2>Đang lập lá số của bạn</h2><p>Chờ một chút, các cung và sao đang được sắp xếp.</p></div>}{status === 'error' && <div className="result-message error-message" role="alert" tabIndex={-1} ref={requestError}><h2>Chưa thể lập lá số</h2><p>{error}</p>{!queryError && <button className="primary-button" onClick={() => setRetry(value => value + 1)}>Thử lại</button>}</div>}{!hasQuery && <div className="result-message"><h2>Bắt đầu với thông tin sinh</h2><p>Điền biểu mẫu và chọn “Lập Lá Số” để xem kết quả.</p></div>}{current && <TuViWorkspace chartData={current.chart} userInfo={current.input} />}</section></div></>} />
+        <Route path="/la-so" element={<><section className="results-heading"><div><div className="section-kicker">KHÔNG GIAN TỬ VI</div><h1>Lá số của bạn</h1><p>Chạm tên sao để xem ý nghĩa. Chạm tên cung để khám phá.</p></div><Link className="text-link" to="/">← Về trang bắt đầu</Link></section><nav className="tuvi-flow-nav" aria-label="Điều hướng lá số"><a href="#birth-details" onClick={() => { birthFragmentSubmitted.current = false; if (birthDetails.current) birthDetails.current.open = true; }}>Thông tin sinh</a><a href="#chart-results">Kết quả lá số</a>{current && <a href="#eleven-layer-hub">11 tầng đọc</a>}</nav><div className={`results-layout tuvi-results-layout${summary ? ' has-chart' : ''}`}><div className="input-column" id="birth-details"><details ref={birthDetails} className={summary ? "birth-edit" : undefined} open><summary hidden={!summary}>{summary && <><span>Thông tin sinh</span><strong>{summary.input.day}/{summary.input.month}/{summary.input.year} dương lịch · {String(summary.input.hour).padStart(2, '0')}:00 · {summary.input.gender === 1 ? 'Nam' : 'Nữ'}</strong><span className="birth-edit-action">Chỉnh sửa thông tin</span></>}</summary>{form}</details></div><section id="chart-results" className="result-column" aria-label="Kết quả lá số" aria-busy={status === 'loading'}>{current && <h2 className="tuvi-result-title" tabIndex={-1} ref={resultHeading}>Lá số đã sẵn sàng</h2>}{status === 'loading' && <div className="result-message" role="status"><span className="loading-orbit"><YinIcon /></span><h2>Đang lập lá số của bạn</h2><p>Chờ một chút, các cung và sao đang được sắp xếp.</p></div>}{status === 'error' && <div className="result-message error-message" role="alert" tabIndex={-1} ref={requestError}><h2>Chưa thể lập lá số</h2><p>{error}</p>{!queryError && <button className="primary-button" onClick={() => setRetry(value => value + 1)}>Thử lại</button>}</div>}{!hasQuery && <div className="result-message"><h2>Bắt đầu với thông tin sinh</h2><p>Điền biểu mẫu và chọn “Lập Lá Số” để xem kết quả.</p></div>}{current && <Suspense fallback={<p role="status">Đang tải…</p>}><TuViWorkspace chartData={current.chart} userInfo={current.input} /></Suspense>}</section></div></>} />
         <Route path="/than-so-hoc" element={<NumerologyPage />} /><Route path="/luan-giai" element={<LuanGiai />} /><Route path="/kien-thuc" element={<KienThuc />} /><Route path="/tai-lieu" element={<TaiLieu />} /><Route path="/lien-he" element={<LienHe />} /><Route path="*" element={<div className="result-message"><h1>Trang chưa có nội dung</h1><Link className="text-link" to="/">Về trang bắt đầu →</Link></div>} />
-      </Routes></main><footer className="app-footer"><span>© {new Date().getFullYear()} Chiêm nghiệm</span><p>Nội dung mang tính tham khảo, không thay thế quyết định của bạn.</p><Link className="text-link" to="/lien-he">Góp ý cho dự án</Link></footer>
+      </Routes></Suspense></main><footer className="app-footer"><span>© {new Date().getFullYear()} Chiêm nghiệm</span><p>Nội dung mang tính tham khảo, không thay thế quyết định của bạn.</p><Link className="text-link" to="/lien-he">Góp ý cho dự án</Link></footer>
     </div>
   </div>;
 }
