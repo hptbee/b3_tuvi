@@ -32,6 +32,7 @@ const deepFreeze = (value, seen = new WeakSet()) => {
 };
 
 export const FORMATION_CATALOG_W1_EXT_SCHEMA = 'b3.formationsV3.catalog-w1-ext/1';
+export const TREE_LIMITS = Object.freeze({ maxDepth: 8, maxNodes: 64 });
 export const QUARANTINED_SCHOOL_PROFILES_W1_EXT = Object.freeze(['MODERN_HEURISTIC_DO_NOT_ADOPT']);
 export const CLASSICAL_SCHOOL_PROFILES_W1_EXT = Object.freeze(['W1_QUANSHU', 'T1_TAN_BIEN', 'TRUNG_CHAU']);
 
@@ -4245,43 +4246,164 @@ function zoneBranchIds(palace, at) {
     return null;
 }
 
-function evalNode(node, ctx, options, pathStr) {
-    if (!node || typeof node !== 'object' || typeof node.op !== 'string') {
+const VERIFIED_EXT_CONTEXTS = new WeakMap();
+
+/**
+ * Resolves chart facts and calendar certainty once per chart/options pair so callers
+ * evaluating multiple ASTs (e.g. condition/exclusion, multi-profile, lifecycle phases)
+ * do not repeatedly invoke convertB3 or chart preparation.
+ */
+export function resolveExtAstContext(chartOrHandle, options = {}) {
+    const calendarBoundaryUncertain = options?.calendarBoundaryUncertain === true;
+    const lunarYearUncertain = options?.lunarYearUncertain === true;
+    const ctx = resolveChartContext(chartOrHandle);
+    if (!ctx.ok) {
+        const token = Object.freeze({ ok: false, reasonCode: ctx.reasonCode, kind: 'chart' });
+        VERIFIED_EXT_CONTEXTS.set(token, {
+            ok: false,
+            reasonCode: ctx.reasonCode,
+            kind: 'chart',
+            calendarBoundaryUncertain,
+            lunarYearUncertain,
+        });
+        return token;
+    }
+    const cal = checkCalendarCertainty(ctx.chart, options);
+    if (!cal.evaluable) {
+        const token = Object.freeze({ ok: false, reasonCode: cal.reasonCode, kind: 'calendar' });
+        VERIFIED_EXT_CONTEXTS.set(token, {
+            ok: false,
+            reasonCode: cal.reasonCode,
+            kind: 'calendar',
+            calendarBoundaryUncertain,
+            lunarYearUncertain,
+        });
+        return token;
+    }
+    const token = Object.freeze({ ok: true });
+    VERIFIED_EXT_CONTEXTS.set(token, {
+        ok: true,
+        ctx,
+        cal,
+        calendarBoundaryUncertain,
+        lunarYearUncertain,
+    });
+    return token;
+}
+
+function astLimitExceeded(pathStr) {
+    return {
+        status: U,
+        matched: [],
+        missing: [],
+        blocked: [{ leafPath: pathStr, operand: 'ast', reasonCode: 'AST_LIMIT_EXCEEDED' }],
+        reasonCode: 'AST_LIMIT_EXCEEDED',
+    };
+}
+
+function evalNode(node, ctx, options, pathStr, state, depth) {
+    if (depth > TREE_LIMITS.maxDepth || ++state.nodes > TREE_LIMITS.maxNodes) {
+        return astLimitExceeded(pathStr);
+    }
+    if (!node || typeof node !== 'object' || Array.isArray(node) || typeof node.op !== 'string') {
         return { status: U, matched: [], missing: [], blocked: [{ leafPath: pathStr, operand: 'node', reasonCode: 'INVALID_NODE' }], reasonCode: 'INVALID_NODE' };
+    }
+    if (state.visiting.has(node)) {
+        return astLimitExceeded(pathStr);
     }
     const { op } = node;
     if (op === 'and') {
-        const subs = (node.items ?? []).map((child, i) => evalNode(child, ctx, options, pathStr + '.items[' + i + ']'));
-        const status = kleeneAnd(subs.map((s) => s.status));
-        return {
-            status,
-            matched: status === M ? subs.flatMap((s) => s.matched) : [],
-            missing: status === U ? subs.flatMap((s) => s.missing) : [],
-            blocked: status === U ? subs.flatMap((s) => s.blocked) : [],
-            reasonCode: status === U ? (subs.find((s) => s.status === U)?.reasonCode ?? 'UNRESOLVED') : null,
-        };
+        if (node.items !== undefined && !Array.isArray(node.items)) {
+            return { status: U, matched: [], missing: [], blocked: [{ leafPath: pathStr, operand: 'node', reasonCode: 'INVALID_NODE' }], reasonCode: 'INVALID_NODE' };
+        }
+        const items = node.items ?? [];
+        state.visiting.add(node);
+        try {
+            const subs = [];
+            let firstUnresolved = null;
+            for (let i = 0; i < items.length; i += 1) {
+                const sub = evalNode(items[i], ctx, options, pathStr + '.items[' + i + ']', state, depth + 1);
+                if (sub.reasonCode === 'AST_LIMIT_EXCEEDED') return sub;
+                if (sub.status === N) {
+                    return { status: N, matched: [], missing: [], blocked: [], reasonCode: null };
+                }
+                if (sub.status === U && !firstUnresolved) firstUnresolved = sub;
+                subs.push(sub);
+            }
+            if (firstUnresolved) {
+                return {
+                    status: U,
+                    matched: [],
+                    missing: subs.flatMap((s) => s.missing),
+                    blocked: subs.flatMap((s) => s.blocked),
+                    reasonCode: firstUnresolved.reasonCode ?? 'UNRESOLVED',
+                };
+            }
+            return {
+                status: M,
+                matched: subs.flatMap((s) => s.matched),
+                missing: [],
+                blocked: [],
+                reasonCode: null,
+            };
+        } finally {
+            state.visiting.delete(node);
+        }
     }
     if (op === 'or') {
-        const subs = (node.items ?? []).map((child, i) => evalNode(child, ctx, options, pathStr + '.items[' + i + ']'));
-        const status = kleeneOr(subs.map((s) => s.status));
-        return {
-            status,
-            matched: status === M ? subs.filter((s) => s.status === M).flatMap((s) => s.matched) : [],
-            missing: status === U ? subs.flatMap((s) => s.missing) : [],
-            blocked: status === U ? subs.flatMap((s) => s.blocked) : [],
-            reasonCode: status === U ? (subs.find((s) => s.status === U)?.reasonCode ?? 'UNRESOLVED') : null,
-        };
+        if (node.items !== undefined && !Array.isArray(node.items)) {
+            return { status: U, matched: [], missing: [], blocked: [{ leafPath: pathStr, operand: 'node', reasonCode: 'INVALID_NODE' }], reasonCode: 'INVALID_NODE' };
+        }
+        const items = node.items ?? [];
+        state.visiting.add(node);
+        try {
+            const subs = [];
+            let firstUnresolved = null;
+            for (let i = 0; i < items.length; i += 1) {
+                const sub = evalNode(items[i], ctx, options, pathStr + '.items[' + i + ']', state, depth + 1);
+                if (sub.reasonCode === 'AST_LIMIT_EXCEEDED') return sub;
+                if (sub.status === M) {
+                    return { status: M, matched: sub.matched, missing: [], blocked: [], reasonCode: null };
+                }
+                if (sub.status === U && !firstUnresolved) firstUnresolved = sub;
+                subs.push(sub);
+            }
+            if (firstUnresolved) {
+                return {
+                    status: U,
+                    matched: [],
+                    missing: subs.flatMap((s) => s.missing),
+                    blocked: subs.flatMap((s) => s.blocked),
+                    reasonCode: firstUnresolved.reasonCode ?? 'UNRESOLVED',
+                };
+            }
+            return {
+                status: N,
+                matched: [],
+                missing: [],
+                blocked: [],
+                reasonCode: null,
+            };
+        } finally {
+            state.visiting.delete(node);
+        }
     }
     if (op === 'not') {
-        const sub = evalNode(node.item, ctx, options, pathStr + '.item');
-        const status = kleeneNot(sub.status);
-        return {
-            status,
-            matched: status === M ? [{ leafPath: pathStr, op: 'not' }] : [],
-            missing: status === U ? sub.missing : [],
-            blocked: status === U ? sub.blocked : [],
-            reasonCode: status === U ? sub.reasonCode : null,
-        };
+        state.visiting.add(node);
+        try {
+            const sub = evalNode(node.item, ctx, options, pathStr + '.item', state, depth + 1);
+            if (sub.reasonCode === 'AST_LIMIT_EXCEEDED') return sub;
+            const status = kleeneNot(sub.status);
+            return {
+                status,
+                matched: status === M ? [{ leafPath: pathStr, op: 'not' }] : [],
+                missing: status === U ? sub.missing : [],
+                blocked: status === U ? sub.blocked : [],
+                reasonCode: status === U ? sub.reasonCode : null,
+            };
+        } finally {
+            state.visiting.delete(node);
+        }
     }
     if (op === 'brightness' || op === 'marker' || op === 'temporal_limit' || op === 'unresolved') {
         const rc = 'BLOCKED_OPERAND:' + op;
@@ -4545,30 +4667,34 @@ function evalNode(node, ctx, options, pathStr) {
  * Evaluates a shared extended formation AST tree against a chart or prepared handle.
  * Pure, deterministic, fail-closed on calendar uncertainty, missing facts, or unauthorized D-3/D-7/D-1 operands.
  */
-export function evaluateExtAstTree(node, chartOrHandle, options = {}) {
-    const ctx = resolveChartContext(chartOrHandle);
-    if (!ctx.ok) {
+export function evaluateExtAstTree(node, chartOrHandle, options = {}, precomputedContext = null) {
+    let resolved = precomputedContext && typeof precomputedContext === 'object'
+        ? VERIFIED_EXT_CONTEXTS.get(precomputedContext) ?? null
+        : null;
+    if (
+        resolved &&
+        (
+            resolved.calendarBoundaryUncertain !== (options?.calendarBoundaryUncertain === true) ||
+            resolved.lunarYearUncertain !== (options?.lunarYearUncertain === true)
+        )
+    ) {
+        resolved = null;
+    }
+    if (!resolved) {
+        const token = resolveExtAstContext(chartOrHandle, options);
+        resolved = VERIFIED_EXT_CONTEXTS.get(token);
+    }
+    if (!resolved.ok) {
         return deepFreeze({
             status: U,
             matched: [],
             missing: [],
-            blocked: [{ leafPath: '$', operand: 'chart', reasonCode: ctx.reasonCode }],
-            reasonCode: ctx.reasonCode,
+            blocked: [{ leafPath: '$', operand: resolved.kind, reasonCode: resolved.reasonCode }],
+            reasonCode: resolved.reasonCode,
             interpretationAllowed: false,
         });
     }
-    const cal = checkCalendarCertainty(ctx.chart, options);
-    if (!cal.evaluable) {
-        return deepFreeze({
-            status: U,
-            matched: [],
-            missing: [],
-            blocked: [{ leafPath: '$', operand: 'calendar', reasonCode: cal.reasonCode }],
-            reasonCode: cal.reasonCode,
-            interpretationAllowed: false,
-        });
-    }
-    const res = evalNode(node, ctx, options, '$');
+    const res = evalNode(node, resolved.ctx, options, '$', { nodes: 0, visiting: new Set() }, 1);
     return deepFreeze({ ...res, interpretationAllowed: false });
 }
 
@@ -4647,9 +4773,11 @@ export function evaluateW1ExtFormation(idOrFormationId, chartOrHandle, options =
         });
     }
 
+    const extCtx = resolveExtAstContext(chartOrHandle, options);
+
     if (def.cohort === 'SAFE_GATED_9') {
-        const condRes = evaluateExtAstTree(def.condition, chartOrHandle, options);
-        const exclRes = def.exclusion ? evaluateExtAstTree(def.exclusion, chartOrHandle, options) : null;
+        const condRes = evaluateExtAstTree(def.condition, chartOrHandle, options, extCtx);
+        const exclRes = def.exclusion ? evaluateExtAstTree(def.exclusion, chartOrHandle, options, extCtx) : null;
         const status = triToFormationStatus(condRes, exclRes);
         const reasonCodes = [...new Set([
             ...(condRes.reasonCode ? [condRes.reasonCode] : []),
@@ -4683,8 +4811,8 @@ export function evaluateW1ExtFormation(idOrFormationId, chartOrHandle, options =
     const reasonCodes = [];
 
     for (const [profileId, prof] of Object.entries(def.schoolProfiles)) {
-        const condRes = evaluateExtAstTree(prof.condition, chartOrHandle, options);
-        const exclRes = prof.exclusion ? evaluateExtAstTree(prof.exclusion, chartOrHandle, options) : null;
+        const condRes = evaluateExtAstTree(prof.condition, chartOrHandle, options, extCtx);
+        const exclRes = prof.exclusion ? evaluateExtAstTree(prof.exclusion, chartOrHandle, options, extCtx) : null;
         const pStatus = triToFormationStatus(condRes, exclRes);
         statuses.push(pStatus);
         profileResults[profileId] = {
