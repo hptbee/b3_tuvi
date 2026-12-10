@@ -27,6 +27,7 @@ import {
     analyzeFormationSet,
 } from '../src/knowledge/semantics/formationsV3/index.js';
 import { createPublishedP2Executor } from '../src/knowledge/v3Release/v3Execution.js';
+import { TREE_LIMITS, resolveExtAstContext } from '../src/knowledge/semantics/formationsV3/catalogW1Ext.js';
 import { loadPublishedDomainAuthority } from '../src/knowledge/v3Release/v3Runtime.js';
 import { castWitnessChart } from '../private/formationsV3Ext/index.js';
 import {
@@ -338,6 +339,66 @@ test('v3Execution.js runFormation wires non-breaking dynamicLifecycle + 12-field
     ]) {
         assert.ok(Object.hasOwn(exp, k), `explainability DTO missing ${k}`);
     }
+});
+
+test('A010: TREE_LIMITS (maxDepth: 8, maxNodes: 64), cycle guard, Kleene short-circuiting, hoisted context & forged-context guard', () => {
+    assert.deepEqual(TREE_LIMITS, { maxDepth: 8, maxNodes: 64 });
+
+    // Depth > 8 fails closed with U / AST_LIMIT_EXCEEDED
+    const matchingLeaf = { op: 'gender', allow: 'male' };
+    const nonMatchingLeaf = { op: 'gender', allow: 'female' };
+    let depth9 = matchingLeaf;
+    for (let i = 0; i < 8; i += 1) depth9 = { op: 'and', items: [depth9] };
+    const depthRes = evaluateExtAstTree(depth9, WITNESS_1977);
+    assert.equal(depthRes.status, U);
+    assert.equal(depthRes.reasonCode, 'AST_LIMIT_EXCEEDED');
+
+    // Depth === 8 stays within limit
+    let depth8 = matchingLeaf;
+    for (let i = 0; i < 7; i += 1) depth8 = { op: 'and', items: [depth8] };
+    assert.equal(evaluateExtAstTree(depth8, WITNESS_1977).status, M);
+
+    // Node count > 64 fails closed with U / AST_LIMIT_EXCEEDED
+    const wide65 = { op: 'and', items: Array.from({ length: 65 }, () => matchingLeaf) };
+    const wideRes = evaluateExtAstTree(wide65, WITNESS_1977);
+    assert.equal(wideRes.status, U);
+    assert.equal(wideRes.reasonCode, 'AST_LIMIT_EXCEEDED');
+
+    // Cyclic AST fails closed with U / AST_LIMIT_EXCEEDED even inside an `or` with a matching sibling
+    const cyclic = { op: 'and', items: [] };
+    cyclic.items.push(cyclic);
+    const cycRes = evaluateExtAstTree({ op: 'or', items: [cyclic, matchingLeaf] }, WITNESS_1977);
+    assert.equal(cycRes.status, U);
+    assert.equal(cycRes.reasonCode, 'AST_LIMIT_EXCEEDED');
+
+    // Kleene short-circuiting: `and` returns N immediately on first N before reaching cyclic/exceeded sibling
+    const andShort = evaluateExtAstTree({ op: 'and', items: [nonMatchingLeaf, cyclic] }, WITNESS_1977);
+    assert.equal(andShort.status, N);
+
+    // Kleene short-circuiting: `or` returns M immediately on first M before reaching cyclic/exceeded sibling
+    const orShort = evaluateExtAstTree({ op: 'or', items: [matchingLeaf, cyclic] }, WITNESS_1977);
+    assert.equal(orShort.status, M);
+
+    // Hoisted context parity + forged precomputed context cannot bypass calendarBoundaryUncertain
+    const extCtx = resolveExtAstContext(WITNESS_1977, {});
+    assert.equal(extCtx.ok, true);
+    assert.deepEqual(
+        evaluateExtAstTree(matchingLeaf, WITNESS_1977, {}, extCtx),
+        evaluateExtAstTree(matchingLeaf, WITNESS_1977, {})
+    );
+    const forgedBypass = evaluateExtAstTree(
+        matchingLeaf,
+        WITNESS_1977,
+        { calendarBoundaryUncertain: true },
+        { ok: true, ctx: { chart: WITNESS_1977, known: () => true } }
+    );
+    assert.equal(forgedBypass.status, U);
+    assert.equal(forgedBypass.reasonCode, 'LUNAR_YEAR_BOUNDARY_UNCERTAIN');
+
+    // DERIVED_TB_PHASE_SPECS (combo_07) reuses baseEval while preserving distinct predicateIds
+    const tbDyn = evaluateDynamicFormationLifecycle('combo_07', WITNESS_1977);
+    assert.equal(tbDyn.found, true);
+    assert.deepEqual(tbDyn.explainability.missingPredicates, ['FD-V07:base:NO_MATCH', 'FD-V07:establishment:NO_MATCH']);
 });
 
 test('Hygiene: zero CRLF and zero backend/private imports in new/modified backend/src modules', () => {

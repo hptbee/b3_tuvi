@@ -11,7 +11,7 @@ import { types } from 'node:util';
 import { PALACE_FUNCTION_ORDER } from '../../../engine/palaceCatalog.js';
 import { TRUSTED_FORMATION_DEFINITIONS } from './catalogV1.js';
 import { FORMATION_DEFINITIONS_W1_PURE_7 } from './catalogW1.js';
-import { evaluateExtAstTree, FORMATION_DEFINITIONS_W1_EXT_33 } from './catalogW1Ext.js';
+import { evaluateExtAstTree, resolveExtAstContext, FORMATION_DEFINITIONS_W1_EXT_33 } from './catalogW1Ext.js';
 import {
     FORMATION_LIFECYCLE_METADATA_23,
     FORMATION_LIFECYCLE_METADATA_W1_7,
@@ -1031,9 +1031,7 @@ const DISPUTED_EXT_BY_ID = new Map(
 
 const W1_PURE_BY_ID = new Map(FORMATION_DEFINITIONS_W1_PURE_7.map((d) => [d.formationId, d]));
 
-function evalOptionalPhase(phaseDef, chartOrHandle, options) {
-    if (!phaseDef) return null;
-    const res = evaluateExtAstTree(phaseDef.ast, chartOrHandle, options);
+function formatPhaseEval(phaseDef, res) {
     return {
         status: res.status,
         sourceSupported: phaseDef.sourceSupported,
@@ -1046,6 +1044,12 @@ function evalOptionalPhase(phaseDef, chartOrHandle, options) {
         blocked: res.blocked ?? [],
         blockingContracts: phaseDef.blockingContracts ?? [],
     };
+}
+
+function evalOptionalPhase(phaseDef, chartOrHandle, options, extCtx = null) {
+    if (!phaseDef) return null;
+    const res = evaluateExtAstTree(phaseDef.ast, chartOrHandle, options, extCtx);
+    return formatPhaseEval(phaseDef, res);
 }
 
 /**
@@ -1081,12 +1085,22 @@ export function evaluateDynamicFormationLifecycle(idOrFormationId, chartOrHandle
         });
     }
 
-    const baseEval = evalOptionalPhase(spec.phases.baseStructure, chartOrHandle, options);
-    const estEval = evalOptionalPhase(spec.phases.establishment, chartOrHandle, options);
-    const reinfEval = evalOptionalPhase(spec.phases.reinforcement, chartOrHandle, options);
-    const brkEval = evalOptionalPhase(spec.phases.breaker, chartOrHandle, options);
-    const transEval = evalOptionalPhase(spec.phases.transformation, chartOrHandle, options);
-    const rscEval = evalOptionalPhase(spec.phases.rescue, chartOrHandle, options);
+    const extCtx = resolveExtAstContext(chartOrHandle, options);
+    const baseEval = evalOptionalPhase(spec.phases.baseStructure, chartOrHandle, options, extCtx);
+    const estPhase = spec.phases.establishment;
+    const estEval = (estPhase && baseEval && estPhase.ast === spec.phases.baseStructure.ast)
+        ? {
+            ...baseEval,
+            sourceSupported: estPhase.sourceSupported,
+            predicateId: estPhase.predicateId,
+            evidenceRefs: estPhase.evidenceRefs,
+            blockingContracts: estPhase.blockingContracts ?? [],
+        }
+        : evalOptionalPhase(estPhase, chartOrHandle, options, extCtx);
+    const reinfEval = evalOptionalPhase(spec.phases.reinforcement, chartOrHandle, options, extCtx);
+    const brkEval = evalOptionalPhase(spec.phases.breaker, chartOrHandle, options, extCtx);
+    const transEval = evalOptionalPhase(spec.phases.transformation, chartOrHandle, options, extCtx);
+    const rscEval = evalOptionalPhase(spec.phases.rescue, chartOrHandle, options, extCtx);
 
     const toSignal = (ev) => (ev ? {
         status: ev.status,

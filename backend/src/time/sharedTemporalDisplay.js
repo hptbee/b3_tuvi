@@ -558,6 +558,48 @@ function buildAllowlistedNatalCitationOverlay(chart, allowedBranchEntries, natal
     };
 }
 
+function buildUnavailableDaiVanCandidates(reason) {
+    return {
+        dv1Candidate: {
+            pointerId: 'DV1_QUANSHU_CLASSICAL_CANDIDATE',
+            profileId: CLASSICAL_MAJOR_PROFILE,
+            adoption: 'NOT_ADOPTED',
+            resolution: 'UNRESOLVED',
+            status: 'NOT_APPLIED',
+            reason,
+            schoolMixing: 'none_no_modern_fallback',
+            branchId: null,
+            branchIndex: null,
+            branchName: null,
+            palaceId: null,
+            natalFunctionId: null,
+            periodIndex: null,
+            startAge: null,
+            endAge: null,
+            decadeStem: null,
+            decadeTuHoaStatus: 'WITHHELD_NON_NATAL_L10',
+        },
+        dv4Candidate: {
+            pointerId: 'DV4_IZTRO_MODERN_CANDIDATE',
+            profileId: MODERN_MAJOR_PROFILE,
+            adoption: 'NOT_ADOPTED',
+            resolution: 'UNRESOLVED',
+            status: 'NOT_APPLIED',
+            reason,
+            branchId: null,
+            branchIndex: null,
+            branchName: null,
+            palaceId: null,
+            natalFunctionId: null,
+            periodIndex: null,
+            startAge: null,
+            endAge: null,
+            decadeStem: null,
+            decadeTuHoaStatus: 'WITHHELD_NON_NATAL_L10',
+        },
+    };
+}
+
 /**
  * Evaluates the hardened Phase H2-H4 bounded multi-plate temporal structural display.
  * Requires raw birth input (rejects pre-cast client charts), a dated view request, and a genuine
@@ -888,82 +930,10 @@ export function evaluateSharedTemporalDisplay(rawBirthInput, rawViewRequest, opt
     let dv4Candidate;
     if (nominalAge < minAge) {
         daiVanBoundsStatus = 'BEFORE_FIRST_PERIOD_PRE_CUC';
-        dv1Candidate = {
-            pointerId: 'DV1_QUANSHU_CLASSICAL_CANDIDATE',
-            profileId: CLASSICAL_MAJOR_PROFILE,
-            adoption: 'NOT_ADOPTED',
-            resolution: 'UNRESOLVED',
-            status: 'NOT_APPLIED',
-            reason: 'BEFORE_FIRST_PERIOD_PRE_CUC',
-            schoolMixing: 'none_no_modern_fallback',
-            branchId: null,
-            branchIndex: null,
-            branchName: null,
-            palaceId: null,
-            natalFunctionId: null,
-            periodIndex: null,
-            startAge: null,
-            endAge: null,
-            decadeStem: null,
-            decadeTuHoaStatus: 'WITHHELD_NON_NATAL_L10',
-        };
-        dv4Candidate = {
-            pointerId: 'DV4_IZTRO_MODERN_CANDIDATE',
-            profileId: MODERN_MAJOR_PROFILE,
-            adoption: 'NOT_ADOPTED',
-            resolution: 'UNRESOLVED',
-            status: 'NOT_APPLIED',
-            reason: 'BEFORE_FIRST_PERIOD_PRE_CUC',
-            branchId: null,
-            branchIndex: null,
-            branchName: null,
-            palaceId: null,
-            natalFunctionId: null,
-            periodIndex: null,
-            startAge: null,
-            endAge: null,
-            decadeStem: null,
-            decadeTuHoaStatus: 'WITHHELD_NON_NATAL_L10',
-        };
+        ({ dv1Candidate, dv4Candidate } = buildUnavailableDaiVanCandidates(daiVanBoundsStatus));
     } else if (nominalAge > maxAge) {
         daiVanBoundsStatus = 'AFTER_LAST_PERIOD_POST_12TH_DECADE';
-        dv1Candidate = {
-            pointerId: 'DV1_QUANSHU_CLASSICAL_CANDIDATE',
-            profileId: CLASSICAL_MAJOR_PROFILE,
-            adoption: 'NOT_ADOPTED',
-            resolution: 'UNRESOLVED',
-            status: 'NOT_APPLIED',
-            reason: 'AFTER_LAST_PERIOD_POST_12TH_DECADE',
-            schoolMixing: 'none_no_modern_fallback',
-            branchId: null,
-            branchIndex: null,
-            branchName: null,
-            palaceId: null,
-            natalFunctionId: null,
-            periodIndex: null,
-            startAge: null,
-            endAge: null,
-            decadeStem: null,
-            decadeTuHoaStatus: 'WITHHELD_NON_NATAL_L10',
-        };
-        dv4Candidate = {
-            pointerId: 'DV4_IZTRO_MODERN_CANDIDATE',
-            profileId: MODERN_MAJOR_PROFILE,
-            adoption: 'NOT_ADOPTED',
-            resolution: 'UNRESOLVED',
-            status: 'NOT_APPLIED',
-            reason: 'AFTER_LAST_PERIOD_POST_12TH_DECADE',
-            branchId: null,
-            branchIndex: null,
-            branchName: null,
-            palaceId: null,
-            natalFunctionId: null,
-            periodIndex: null,
-            startAge: null,
-            endAge: null,
-            decadeStem: null,
-            decadeTuHoaStatus: 'WITHHELD_NON_NATAL_L10',
-        };
+        ({ dv1Candidate, dv4Candidate } = buildUnavailableDaiVanCandidates(daiVanBoundsStatus));
     } else {
         const dv1Raw = classicalMajorCapability(chart, {
             gender,
