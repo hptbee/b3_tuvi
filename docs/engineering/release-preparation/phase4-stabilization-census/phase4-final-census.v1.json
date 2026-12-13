@@ -1,0 +1,207 @@
+{
+  "schema": "b3.phase4-final-regression-census/1",
+  "campaign": "B3 Tu Vi - Phase 4: Deep Interpretation & Whole-Chart Intelligence",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "claimedReleasedDelta": 0,
+  "baselineCommitSha": "8756c358",
+  "verifiedCodeMainSha": "3340c6226231ef06fa4cd23516cdb9a028ee9c21",
+  "mergedPhase4PrsPriorToClosure": [
+    {
+      "pr": 1086,
+      "workstream": "WS-E",
+      "sha": "f5e4039d",
+      "focus": "Trung Chau 60 Tinh He deepening"
+    },
+    {
+      "pr": 1087,
+      "workstream": "WS-C",
+      "sha": "9b8cad1d",
+      "focus": "Complete Thanh-Pha-Bien-Cuu Giai (36 -> 86 specs)"
+    },
+    {
+      "pr": 1088,
+      "workstream": "WS-F",
+      "sha": "407fac23",
+      "focus": "Tu Hoa, Phi Tinh & bounded temporal intelligence"
+    },
+    {
+      "pr": 1089,
+      "workstream": "WS-A",
+      "sha": "a7a4b3c4",
+      "focus": "Full-system stabilization census & PR #1074 remediation prep"
+    },
+    {
+      "pr": 1090,
+      "workstream": "WS-G",
+      "sha": "48f980a7",
+      "focus": "Whole-chart controlled synthesis & 7 thematic modules"
+    },
+    {
+      "pr": 1091,
+      "workstream": "WS-B",
+      "sha": "744e364c",
+      "focus": "Scope-006 readiness, B2 proposal, B3 58-formation reassessment & 5 Wave-4 candidates"
+    },
+    {
+      "pr": 1092,
+      "workstream": "WS-I",
+      "sha": "ff050376",
+      "focus": "Eleven-Layer Reading Hub UX, 4-axis lifecycle fix & readability"
+    },
+    {
+      "pr": 1093,
+      "workstream": "WS-D",
+      "sha": "deef5550",
+      "focus": "9-dimension Deep Star x Palace interactions & 810 derived-cell reassessment"
+    },
+    {
+      "pr": 1094,
+      "workstream": "WS-H",
+      "sha": "8b340043",
+      "focus": "Phase 4 Golden-Chart & Adversarial suite, extractPhase4OptInFlag hardening & allowlists"
+    },
+    {
+      "pr": 1095,
+      "workstream": "WS-A/Fix",
+      "sha": "3340c622",
+      "focus": "Rename phiTinh tag in releasedSynthesisSections & sync Wave 12 report (037adfd9...)"
+    }
+  ],
+  "frontendCensus": {
+    "status": "PASS",
+    "totalTestFiles": 103,
+    "passedTestFiles": 103,
+    "failedTestFiles": 0,
+    "totalTests": 1932,
+    "passedTests": 1932,
+    "failedTests": 0,
+    "skippedTests": 0,
+    "eslintPassed": true,
+    "viteBuildPassed": true,
+    "viteModulesTransformed": 124,
+    "playwrightE2e": "NOT_RUN (TEST_STRATEGY.md / Docker deferred)"
+  },
+  "backendCensus": {
+    "totalRegistered": 545,
+    "uniqueFilesRun": 545,
+    "passedCount": 506,
+    "failedOrTimeoutCount": 39,
+    "phase4RegressionsRemaining": 0,
+    "taxonomyBreakdown": {
+      "genuineImplementationDefectIntroducedByPhase4": [],
+      "genuineEditorialDefectPreExisting": [
+        "test/v3TrineDisclosure.test.mjs"
+      ],
+      "explicitlyDeferredRequirementDocker": [
+        "test/starRuntimePackaging.test.mjs",
+        "test/v3PublicGateway.test.mjs"
+      ],
+      "environmentLimitation2VcpuTimeout": [
+        "test/domainContracts.integration.test.mjs",
+        "test/domainContractsD1Delegated.test.mjs",
+        "test/v3Publication.test.mjs"
+      ],
+      "obsoletePrePhase4TestExpectation": [
+        "test/anti1Wave25Baseline75Cohorts.test.mjs",
+        "test/anti1Wave25Revisions33Submission.test.mjs",
+        "test/anti2Wave24Editorial75Remediation.test.mjs",
+        "test/anti2Wave25DraftRepairAndWitnesses.test.mjs",
+        "test/anti2Wave25GatedAndEditorialAudit.test.mjs",
+        "test/anti3Wave15SecurityAdversarialQa.test.mjs",
+        "test/anti3Wave24ControlledSynthesis.test.mjs",
+        "test/anti3Wave24IntegrationAndQa.test.mjs",
+        "test/anti3Wave24PhiTinhTemporal.test.mjs",
+        "test/anti3Wave25IntegrationCacheAndReadiness.test.mjs",
+        "test/anti3Wave5HandoffsAndIntegration.test.mjs",
+        "test/anti3Wave6SupportingWitnesses.test.mjs",
+        "test/cluster94Contracts.test.mjs",
+        "test/controlledDerivedSupportingPilot.test.mjs",
+        "test/domainAuthorityHistoryRegression.test.mjs",
+        "test/m6m7Wave14Remediation.test.mjs",
+        "test/m6m7Wave15SharedIntegration.test.mjs",
+        "test/p2BatchGServed.integration.test.mjs",
+        "test/p2BrightnessCompilePath.test.mjs",
+        "test/p2DecisionHook.integration.test.mjs",
+        "test/quanLocBatch2CohortPreparation.test.mjs",
+        "test/quanLocCohortPreparation.test.mjs",
+        "test/supporting150PublicAcceptance.integration.test.mjs",
+        "test/supportingCampaignInventory.test.mjs",
+        "test/supportingCanonical948Successor.test.mjs",
+        "test/supportingQ1AndS4DecisionSpecs.test.mjs",
+        "test/supportingToanThuWave3V3Registration.test.mjs",
+        "test/supportingTueCaiTuongV3Registration.test.mjs",
+        "test/temporalStructure.test.mjs",
+        "test/v3WaveRelease.integration.test.mjs",
+        "test/wave16CalendarAndRuntimeIntegration.test.mjs",
+        "test/wave25CanonicalCensusSuccessorV2.test.mjs",
+        "test/wave25Tier1ActivationAndDelegation.test.mjs"
+      ]
+    }
+  },
+  "governanceChecks": {
+    "buildV3ReleaseCheck": "PASS (1247 candidates: 1236 released, 11 withheld; LF SHA-256 6d9e4da50a7534b42bf9c5f814a48f13d2013abc7bfcc6292fbe7a59f6e1c5fe)",
+    "buildStarReleaseCheck": "PASS (14/14 major general released)",
+    "buildContextualReleaseCheck": "PASS",
+    "verifyLocalTest": "PASS (34/34)",
+    "docsLinks": "PASS (1985 markdown files scanned, 0 broken)",
+    "migrateSyntaxCheck": "PASS",
+    "m6m7Wave12ConsistencyAndLiveSuccessor": "PASS (10/10, reportDigest 037adfd9b6752a694d6e543cd13458ded33ae46d8d22de0b4b0066d8fb240547)",
+    "dockerPackagingAndHostedCi": "NOT_RUN - Docker DEFERRED / M0/M1 DEFERRED"
+  },
+  "liveCanonicalMetrics": {
+    "generalMajorStarsReleased": "14/14",
+    "generalSupportingStarsReleased": "79/79",
+    "majorPalaceCellsReleased": "168/168 (160 explicit + 8 derived; 218 units)",
+    "supportingReachablePalaceCellsReleased": "926/926 (124 explicit [169 units] + 802 active derived [839 registered, 37 explicit-overridden] + 22 unreachable = 948 matrix)",
+    "formationsTracked": "92 (10 P3 RELEASED + 3 Bucket A unregistered + 21 Bucket B [1 tai_loc_giap_ma:1 WITHHELD, 20 unregistered] + 58 Bucket C; AST: 75 shared executable natal + 1 private executable + 9 D-7 temporal + 7 excluded)",
+    "declarativeLifecycleSpecs": 86,
+    "activeAuthorityKeys": 54,
+    "derivedCellsReassessed": "810 (8 major + 802 supporting: 2 promotion-ready, 689 retain-new-source, 119 enhanced-qualifiers-without-promotion)"
+  },
+  "maturityStageAccounting": [
+    {
+      "stage": "RESEARCHED",
+      "scope": "14 major + 79 supporting general; 168 major cells; 926/948 supporting cells; 92 formations; 60 Tinh He; 400-slot Cross-School Tu Hoa; 120-state Lai Nhan"
+    },
+    {
+      "stage": "AUTHORED",
+      "scope": "All Phase 3 V3 candidates + 24 Bucket A/B formation candidates + 5 Wave-4 candidates + 4 PR #1074 trine remediations + 810-cell reassessment + Phase 4 modules"
+    },
+    {
+      "stage": "REGISTERED",
+      "scope": "1,247 V3 candidates in v3Inputs/v3-release (14/14 major, 79/79 supporting, 10 released P3 + 1 withheld P3; 545 backend suites + 103 frontend suites)"
+    },
+    {
+      "stage": "REVIEWED",
+      "scope": "1,236 V3 units approved under b3-release-policy/3; 0 new Phase 4 approvals fabricated (Bucket A/B/PR #1074 remain unreviewed awaiting gemini-4-carbon-high)"
+    },
+    {
+      "stage": "RELEASED",
+      "scope": "1,236/1,247 V3 units released (168/168 major cells, 926/926 reachable supporting cells, 10 P3 formations, 11 withheld)"
+    },
+    {
+      "stage": "RUNTIME_AUTHORIZED",
+      "scope": "1,197 active servable units under 54 Scope-005 authority keys (39 released units held/superseded by explicit precedence or M3 gates; 0/11 withheld active)"
+    },
+    {
+      "stage": "SERVED",
+      "scope": "Public routes serve released general stars, released palace/formation V3 units, ElevenLayerReadingHub (11 layers / 3 schools / 7 traceable themes); private/WITHHELD isolated (0 leaks)"
+    },
+    {
+      "stage": "DEPLOYED",
+      "scope": "NOT_DEPLOYED (Docker packaging, staging, and M0/M1 hosted CI remain DEFERRED per Owner directives 2026-11-01/02)"
+    }
+  ],
+  "externalNonDelegableAndOwnerBlockers": [
+    "gemini-4-carbon-high (b3-release-policy/3) live review availability for 4 PR #1074 trine-disclosure remediations (V3-QA-348..351), plus clean re-authoring & v3Inputs.js registration + review for 2 promotion-ready supporting cells (huu_bat:menh, ta_phu:no_boc)",
+    "Scope-006 Owner domain decision for 7 non-delegable contract keys (unlocking both Scope-005-held Bucket A on D2P-7/D2P-8 and Bucket B) + V3_P3_FORMATION_REGISTRATIONS wiring + gemini-4-carbon-high editorial review for Bucket A (3), Bucket B (21), and Wave-4 candidates",
+    "GATE-PLATE-NAJ-03 (human woodblock paleographic verification)",
+    "OD-RIGHTS-WIKISOURCE-02 & unresolved sourceAuthentication/rights across external editions",
+    "OD-SRC-TB-01 (zero new Tan Bien text)",
+    "Class D Trung Chau / Kham Thien print corpus unavailable on disk",
+    "Docker DEFERRED & M0/M1 DEFERRED"
+  ],
+  "packageSha256": "0c23c653011472618bbb6f0ed709469cec4093a9cab0b580de8a8270a0df59b1"
+}
