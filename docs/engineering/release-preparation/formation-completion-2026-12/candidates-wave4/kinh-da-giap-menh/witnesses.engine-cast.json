@@ -1,0 +1,73 @@
+{
+  "schema": "b3.formation-engine-cast-witnesses/1",
+  "formationId": "combo_58",
+  "definitionId": "FD-P58",
+  "candidateId": "W4-W1-combo_58",
+  "unitId": "P3:formation:kinh-da-giap-menh:1",
+  "eligibilityBucket": "BUCKET_C_WAVE4_BEYOND_34",
+  "provenanceKind": "ENGINE_CAST",
+  "calendarConvention": "b3-vietnamese-utc7/v1",
+  "calendarCertainty": "COMPUTED",
+  "publication": "WITHHELD",
+  "interpretationAllowed": false,
+  "forensicNotes": "FD-P58 bare flank_split structural witness; note Lộc Tồn co-resides in Mệnh at Ngọ on POS-1 as mathematically forced.",
+  "witnesses": [
+    {
+      "witnessId": "COMBO_58-POS-1",
+      "kind": "POSITIVE",
+      "expectedMatch": true,
+      "birthInput": {
+        "year": 1970,
+        "month": 1,
+        "day": 3,
+        "hour": 12,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Ngọ",
+        "menhLocTon": true,
+        "prevBranch": "Tị",
+        "prevStar": "da_la",
+        "nextBranch": "Mùi",
+        "nextStar": "kinh_duong"
+      }
+    },
+    {
+      "witnessId": "COMBO_58-NEARMISS-1",
+      "kind": "NEAR_MISS",
+      "expectedMatch": false,
+      "birthInput": {
+        "year": 1970,
+        "month": 1,
+        "day": 3,
+        "hour": 10,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Mùi",
+        "menhKinhDuong": true,
+        "prevBranch": "Ngọ",
+        "nextBranch": "Thân",
+        "flankSplit": false
+      }
+    },
+    {
+      "witnessId": "COMBO_58-NEG-1",
+      "kind": "NEGATIVE",
+      "expectedMatch": false,
+      "birthInput": {
+        "year": 1970,
+        "month": 1,
+        "day": 3,
+        "hour": 0,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Tí",
+        "prevBranch": "Hợi",
+        "nextBranch": "Sửu",
+        "flankSplit": false
+      }
+    }
+  ]
+}

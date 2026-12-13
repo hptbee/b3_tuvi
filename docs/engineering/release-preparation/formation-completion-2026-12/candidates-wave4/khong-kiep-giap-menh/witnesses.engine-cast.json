@@ -1,0 +1,71 @@
+{
+  "schema": "b3.formation-engine-cast-witnesses/1",
+  "formationId": "combo_57",
+  "definitionId": "FD-P57",
+  "candidateId": "W4-W1-combo_57",
+  "unitId": "P3:formation:khong_kiep_giap_menh:1",
+  "eligibilityBucket": "BUCKET_C_WAVE4_BEYOND_34",
+  "provenanceKind": "ENGINE_CAST",
+  "calendarConvention": "b3-vietnamese-utc7/v1",
+  "calendarCertainty": "COMPUTED",
+  "publication": "WITHHELD",
+  "interpretationAllowed": false,
+  "witnesses": [
+    {
+      "witnessId": "COMBO_57-POS-1",
+      "kind": "POSITIVE",
+      "expectedMatch": true,
+      "birthInput": {
+        "year": 1970,
+        "month": 1,
+        "day": 3,
+        "hour": 2,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Hợi",
+        "prevBranch": "Tuất",
+        "prevStar": "dia_khong",
+        "nextBranch": "Tí",
+        "nextStar": "dia_kiep"
+      }
+    },
+    {
+      "witnessId": "COMBO_57-NEARMISS-1",
+      "kind": "NEAR_MISS",
+      "expectedMatch": false,
+      "birthInput": {
+        "year": 1970,
+        "month": 1,
+        "day": 3,
+        "hour": 4,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Tuất",
+        "prevBranch": "Dậu",
+        "prevStar": "dia_khong",
+        "nextBranch": "Hợi",
+        "nextDiaKiep": false
+      }
+    },
+    {
+      "witnessId": "COMBO_57-NEG-1",
+      "kind": "NEGATIVE",
+      "expectedMatch": false,
+      "birthInput": {
+        "year": 1970,
+        "month": 1,
+        "day": 3,
+        "hour": 0,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Tí",
+        "prevBranch": "Hợi",
+        "nextBranch": "Sửu",
+        "flankSplit": false
+      }
+    }
+  ]
+}

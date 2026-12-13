@@ -1,0 +1,186 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "formation-completion-2026-12-wave4-khong-kiep-giap-menh",
+  "eligibilityBucket": "BUCKET_C_WAVE4_BEYOND_34",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Beyond-34 Bucket C release-preparation package for combo_57 (Không Kiếp Giáp Mệnh) grounded strictly in verbatim Ming Toàn Thư w1_shisi_A.txt:30-34 (zero Tân Biên text per OD-SRC-TB-01). WITHHELD and INERT.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti1",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "FD-P57",
+    "formationId": "combo_57",
+    "formationName": "Không Kiếp Giáp Mệnh",
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+    "definitionDigestV1": "284e9ab5149198acc5f3e5abf33227d24bac4a780bfb6f6af7a0c994ecc48dcf",
+    "tier": "BUCKET_C_BEYOND_34_W1_MINGSOURCE",
+    "catalogUsageNote": "FD-P57 in catalogV1.js is unsourced_peer for Tân Biên (OD-SRC-TB-01); this candidate grounds strictly in Ming Toàn Thư W1 w1_shisi_A.txt:30-34 pending a dedicated W1 source_bound definition and D-3 Hóa Kỵ contract."
+  },
+  "sources": [
+    {
+      "id": "W1-SHISI-A-30-34",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+      "startLine": 30,
+      "endLine": 34,
+      "sha256": "5b60ded0d2f869654cec537b6b12257e69a851c425efa407a01ceec878cbdee3",
+      "fullFileSha256": "3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "6 論夾敗格者有三有劫空夾命有火鈴夾命有羊陀夾命如\n7 命嫌化忌又兼此三夾者為之夾敗惟祿存在命庙旺兼\n8 有吉星而羊陀夾者亦吉\n9 詩　夾敗羊陀尚可強　空劫鈴星火又傷\n10 曰　凶殺更兼逢化忌　孤寒刑尅受災殃",
+      "role": "primary verbatim Ming Toàn Thư span (Thập Tứ Đẳng Quyết, Luận Giáp Bại Cách, Không Kiếp Giáp Mệnh; zero Tân Biên text)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "COMP-W1-TONGYUAN-H-17-19",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+      "startLine": 17,
+      "endLine": 19,
+      "sha256": "4adf6288a698e2452e602fd512365be3754fdb884b4168e5839a6fe1aa4ef06e",
+      "fullFileSha256": "f9cc6f899e2f7d2d019e6deef9aae38e4671855f84bf9d6a2feb32582a1beb4b",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "8 ### 劫空\n9 劫空夾命為敗局〔如安命在亥宮劫在子宮空在亥宮是 / 也歲限行到亦凶夾忌尤凶孤貧刑尅〕\n10 劫空臨限楚王喪國綠珠亡",
+      "role": "comparative W1 Thông Huyền Phú Kiếp Không Giáp Mệnh verse & Ming print Hợi commentary anomaly note",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "W4-W1-combo_57",
+      "unitId": "P3:formation:khong_kiep_giap_menh:1",
+      "definitionId": "FD-P57",
+      "formationId": "combo_57",
+      "formationName": "Không Kiếp Giáp Mệnh",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "menh_anchor",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "dia_khong",
+          "dia_kiep"
+        ],
+        "cohostMode": "FLANK_SPLIT_AROUND_TARGET"
+      },
+      "polarity": "ADVERSE",
+      "valence": "ADVERSE",
+      "passageDigest": "5b60ded0d2f869654cec537b6b12257e69a851c425efa407a01ceec878cbdee3",
+      "definitionDigestV1": "284e9ab5149198acc5f3e5abf33227d24bac4a780bfb6f6af7a0c994ecc48dcf",
+      "comparativeWitnesses": [
+        "COMP-W1-TONGYUAN-H-17-19"
+      ],
+      "editorialVersion": "p3-w4-w1-combo-57-khong-kiep-giap-menh-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-D2/1#D2-DIGEST",
+          "MDC-D2/1#D2-STRUCT",
+          "MDC-D2/1#D2-UNIT",
+          "BEYOND_34#W1-SOURCE-BOUND-PROMOTION",
+          "BEYOND_34#D3-HOA-KY-GATING"
+        ],
+        "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo cổ văn Tử Vi Đẩu Số Toàn Thư bản Minh trong mục Luận Giáp Bại Cách, Giáp Bại có ba thế gồm Không Kiếp giáp Mệnh, Hỏa Linh giáp Mệnh và Kình Đà giáp Mệnh. Sách chép rằng khi cung Mệnh ngại gặp Hóa Kỵ lại kiêm ba thế giáp này thì thành Giáp Bại, ý phú ví trường hợp có hung sát hội cùng Hóa Kỵ thuộc nhóm cách bất lợi về cô đơn, hình khắc và tai ương."
+        ],
+        "conditionVi": "Bản ghi cổ văn Thập Tứ Đẳng Quyết mô tả thế Địa Không và Địa Kiếp chia nhau đóng ở hai cung liền kề phía trước và phía sau cung Mệnh, đồng thời gắn điều kiện cung Mệnh ngại gặp Hóa Kỵ. Trong mã hóa hình học hiện tại của hệ thống, FD-P57 mới dừng ở phép kiểm tra hai sao Địa Không và Địa Kiếp giáp hai bên cung Mệnh nên điều kiện Hóa Kỵ từ cổ văn hiện được giữ tách biệt làm phần chưa kích hoạt.",
+        "exclusionVi": "Bản văn Thập Tứ Đẳng Quyết dòng 30 đến 34 không tách riêng điều kiện cứu giải riêng cho Không Kiếp giáp Mệnh (câu ngoại lệ Lộc Tồn miếu vượng và cát tinh đặt riêng cho thế Kình Đà giáp); các ghi chú cứu giải ngoài đoạn nguồn như hội Quyền Lộc ở tam phương trong Cốt Tủy Phú chưa được mã hóa tự động.",
+        "cautionVi": "Đây là lời mô tả một thế cách bất lợi truyền thống theo bản Minh Tử Vi Đẩu Số Toàn Thư, giữ nguyên sắc thái cảnh báo của cổ thư nhưng hoàn toàn không phải lời khẳng định hay dự báo về tai họa, hình khắc hay vận hạn của một cá nhân cụ thể.",
+        "detailVi": "Đoạn Thập Tứ Đẳng Quyết (bản sao AI đơn lượt w1_shisi_A dòng 30 đến 34, đã đối chiếu cùng bản đọc độc lập w1_shisi_B) chép rõ ba thế Giáp Bại và nhấn mạnh vai trò của Hóa Kỵ tại Mệnh cùng hung sát. Ngoài ra, đoạn Thông Huyền Phú (w1_tongyuan_H dòng 17 đến 19) cũng chép Kiếp Không giáp Mệnh là bại cục, nhưng phần chú giải ví dụ trong bản khắc Minh lại ghi Không ở cung Hợi khi Mệnh ở Hợi (thay vì cung Tuất kề bên) — sai khác bản in cổ này được ghi nhận minh bạch và không tự động sửa ngầm. Toàn bộ phần diễn giải này tuân thủ quy định không dùng văn bản Tân Biên.",
+        "relationNoticeVi": "Lời luận cách cục này chỉ bám riêng nguồn Tử Vi Đẩu Số Toàn Thư bản Minh, tách biệt hoàn toàn với danh mục Tân Biên hiện đang khóa nguồn; lời luận đứng song song với các lời luận đơn tinh của Địa Không, Địa Kiếp hoặc chính tinh tại cung Mệnh khi có diễn giải đã phát hành, không cộng trừ điểm số và không triệt tiêu lẫn nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản khắc Minh, Nội Các Văn Khố, mục Thập Tứ Đẳng Quyết — Luận Giáp Bại Cách).",
+        "sourceDisclosureVi": "Diễn giải theo bản chép văn cổ Tử Vi bản Minh; bản đọc AI chưa có đối chiếu cổ văn học bởi chuyên gia người thật."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "fd7de143d5c7f55015804b5039ac2e2c5696300ab20d960ffdf315a6721626d9",
+          "sourceIds": [
+            "W1-SHISI-A-30-34"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "5dfee9f536767c51504e0710fc93e7c2c633c33a19be2acd6705d746e53b6354",
+          "sourceIds": [
+            "W1-SHISI-A-30-34",
+            "D2-CONTRACT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "b81d5080e66fdb53a0303d417382d9cc916a05b0e4cfb96be4b27218f4ccb9df",
+          "sourceIds": [
+            "W1-SHISI-A-30-34"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "c814f2814f2a93fd8d32e8b511900538147362add80acc98e64f2aea06017ba8",
+          "sourceIds": [
+            "W1-SHISI-A-30-34",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "11baecf97c0e1273a245ef297935cb542dc0c1fa343f00e5821c07a6a75be033",
+          "sourceIds": [
+            "W1-SHISI-A-30-34",
+            "COMP-W1-TONGYUAN-H-17-19"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "8b20364738bb1409f1bc4eb0db4c2e172d1fe3cea1b072b89d73c864d149ff67",
+          "sourceIds": [
+            "W1-SHISI-A-30-34",
+            "COMP-W1-TONGYUAN-H-17-19",
+            "D2-CONTRACT",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "4437b010fbbeecd674595907f2d87094a930af0346e396f39b4144a27453e302",
+          "sourceIds": [
+            "W1-SHISI-A-30-34"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "d14b28ccdce14641d80860c612fad5414205b3517b5c7659b947ae986322d705",
+          "sourceIds": [
+            "W1-SHISI-A-30-34",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -12,12 +12,13 @@
     "model": "gemini-4-argon-high"
   },
   "definitionRef": {
-    "definitionId": "SPEC-W3-DINGGUI-08",
+    "definitionId": "W3-DISP-22-DINGGUI_08",
     "formationId": "dinggui-08",
     "formationName": "Lộc Mã Bội Ấn",
-    "catalogPath": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
-    "definitionDigestV1": null,
-    "tier": "BUCKET_B_SCOPE_006"
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+    "definitionDigestV1": "3795f1378526ae760a65ec6fd2b168238cb9d596a28d00c66e8c8534db43373c",
+    "tier": "BUCKET_B_SCOPE_006",
+    "specId": "SPEC-W3-DINGGUI-08"
   },
   "sources": [
     {
@@ -66,7 +67,7 @@
     {
       "candidateId": "RF-P1-W1-dinggui-08",
       "unitId": "P3:formation:loc_ma_boi_an:1",
-      "definitionId": "SPEC-W3-DINGGUI-08",
+      "definitionId": "W3-DISP-22-DINGGUI_08",
       "formationId": "dinggui-08",
       "formationName": "Lộc Mã Bội Ấn",
       "scope": "FORMATION",
@@ -82,7 +83,7 @@
       "polarity": "FAVOURABLE",
       "valence": "FAVOURABLE",
       "passageDigest": "f54b2f35f4e9b150ef8d5941fd01c557e51fe22026d2cd227269d87dca975e20",
-      "definitionDigestV1": null,
+      "definitionDigestV1": "3795f1378526ae760a65ec6fd2b168238cb9d596a28d00c66e8c8534db43373c",
       "comparativeWitnesses": [],
       "editorialVersion": "p3-w1-dinggui-08-loc-ma-boi-an-vi/1",
       "servedUnder": {

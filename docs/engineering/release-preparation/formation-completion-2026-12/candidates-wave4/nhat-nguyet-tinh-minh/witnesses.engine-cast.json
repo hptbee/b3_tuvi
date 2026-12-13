@@ -1,0 +1,71 @@
+{
+  "schema": "b3.formation-engine-cast-witnesses/1",
+  "formationId": "combo_05",
+  "definitionId": "FD-V05A",
+  "candidateId": "W4-P3C-05-01",
+  "unitId": "P3:formation:nhat_nguyet_tinh_minh:1",
+  "eligibilityBucket": "BUCKET_C_WAVE4_BEYOND_34",
+  "provenanceKind": "ENGINE_CAST",
+  "calendarConvention": "b3-vietnamese-utc7/v1",
+  "calendarCertainty": "COMPUTED",
+  "publication": "WITHHELD",
+  "interpretationAllowed": false,
+  "forensicNotes": "POS-1 exercises the sole astronomically reachable Mùi disjunct (9,216/518,400); NEARMISS-1 proves PROOF-09 impossibility on Sửu+Sun@Tý (Moon is forced to Dần, never Hợi).",
+  "witnesses": [
+    {
+      "witnessId": "COMBO_05-POS-1",
+      "kind": "POSITIVE",
+      "expectedMatch": true,
+      "birthInput": {
+        "year": 1970,
+        "month": 3,
+        "day": 24,
+        "hour": 16,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Mùi",
+        "quanBranch": "Hợi",
+        "thaiDuongBranch": "Mão",
+        "thaiAmBranch": "Hợi",
+        "reachableDisjunct": "Mùi+Mão+Hợi"
+      }
+    },
+    {
+      "witnessId": "COMBO_05-NEARMISS-SUU-PROOF09",
+      "kind": "NEAR_MISS",
+      "expectedMatch": false,
+      "birthInput": {
+        "year": 1970,
+        "month": 1,
+        "day": 24,
+        "hour": 8,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Dậu",
+        "quanBranch": "Sửu",
+        "thaiDuongBranch": "Tí",
+        "thaiAmBranch": "Dần",
+        "note": "PROOF-09: Sun at Tí forces Moon to Dần, never Hợi"
+      }
+    },
+    {
+      "witnessId": "COMBO_05-NEG-1",
+      "kind": "NEGATIVE",
+      "expectedMatch": false,
+      "birthInput": {
+        "year": 1970,
+        "month": 1,
+        "day": 3,
+        "hour": 0,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Tí",
+        "quanBranch": "Thìn",
+        "suuOrMuiAnchor": false
+      }
+    }
+  ]
+}

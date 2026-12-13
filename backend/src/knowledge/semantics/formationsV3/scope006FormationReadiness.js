@@ -1,0 +1,1551 @@
+// Strictly Layer-3 shared readiness engine for Scope-006 formation candidates (Bucket A 3 + Bucket B 21)
+// and Wave-4 Bucket C contested/multi-axis formation prototypes (5).
+// Pure ESM module: imports ONLY pure formationsV3/* modules (zero external/non-formationsV3, zero fs/network/env/console).
+// Never grants authority, never picks a silent school winner, never emits scores/netting, and keeps publication WITHHELD.
+import { TRUSTED_FORMATION_CONVENTIONS, TRUSTED_FORMATION_DEFINITIONS } from './catalogV1.js';
+import { FORMATION_DEFINITIONS_W1_PURE_7 } from './catalogW1.js';
+import {
+    FORMATION_DEFINITIONS_W1_EXT_33,
+    evaluateExtAstTree,
+    evaluateW1ExtFormation,
+} from './catalogW1Ext.js';
+import { formationChartRecord, prepareFormationChart } from './chartFacts.js';
+import { evaluateFormation } from './evaluate.js';
+import { TREE_LIMITS, evaluateFormationTree, scopedMarkerFacts } from './leaves.js';
+import { evaluateDynamicFormationLifecycle } from './lifecycleEngine.js';
+import { M, N, U, kleeneAnd, kleeneNot, kleeneOr } from './status.js';
+import { analyzeFormationSet, cachStateOf } from './structure.js';
+
+function deepFreeze(value, seen = new WeakSet()) {
+    if (value === null || typeof value !== 'object' || seen.has(value)) return value;
+    seen.add(value);
+    if (!Object.isFrozen(value)) {
+        for (const key of Object.getOwnPropertyNames(value)) {
+            const desc = Object.getOwnPropertyDescriptor(value, key);
+            if (desc && Object.hasOwn(desc, 'value')) deepFreeze(desc.value, seen);
+        }
+        Object.freeze(value);
+    }
+    return value;
+}
+
+export const SCOPE006_READINESS_SCHEMA = 'b3.formationsV3.scope006-readiness/1';
+
+export const SCOPE005_BLOCKING_HOLD_CODES = deepFreeze([
+    'D2P-7',
+    'D2P-8',
+    'D2P-3',
+    'D2P-5',
+]);
+
+export const SCOPE006_GOVERNANCE_LOCKS = deepFreeze({
+    publication: 'WITHHELD',
+    editorialRelease: 'WITHHELD',
+    interpretationAllowed: false,
+    scope005PublicServingAllowed: false,
+    scoring: 'NONE',
+    netting: false,
+    winner: null,
+});
+
+const DIA_CHI_LIST = deepFreeze([
+    null, 'Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ',
+    'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi',
+]);
+
+const normalizeChiName = (name) => {
+    if (typeof name !== 'string') return '';
+    const n = name.normalize('NFC').trim();
+    if (n === 'Tí') return 'Tý';
+    if (n === 'Tị') return 'Tỵ';
+    return n;
+};
+
+const wrapBranch = (b) => (((b - 1) % 12) + 12) % 12 + 1;
+
+function zoneBranchesFor(branchId, zone) {
+    const b = Number(branchId);
+    if (!Number.isInteger(b) || b < 1 || b > 12) return null;
+    if (zone === 'target') return [b];
+    if (zone === 'opposite') return [wrapBranch(b + 6)];
+    if (zone === 'menh_or_opposite') return [b, wrapBranch(b + 6)];
+    if (zone === 'tam_hop_partners') return [wrapBranch(b + 4), wrapBranch(b + 8)];
+    if (zone === 'tam_hop') return [b, wrapBranch(b + 4), wrapBranch(b + 8)];
+    if (zone === 'aspect') return [wrapBranch(b + 4), wrapBranch(b + 8), wrapBranch(b + 6)];
+    if (zone === 'tam_phuong_tu_chinh') return [b, wrapBranch(b + 4), wrapBranch(b + 8), wrapBranch(b + 6)];
+    if (zone === 'nhi_hop') {
+        const nhi = { 1: 2, 2: 1, 3: 12, 4: 11, 5: 10, 6: 9, 7: 8, 8: 7, 9: 6, 10: 5, 11: 4, 12: 3 };
+        return [nhi[b]];
+    }
+    return null;
+}
+
+const DEFAULT_ENGINE_HUA_CARRIERS = deepFreeze({
+    'Giáp': { hoa_loc: 'liem_trinh', hoa_quyen: 'pha_quan', hoa_khoa: 'vu_khuc', hoa_ky: 'thai_duong' },
+    'Ất': { hoa_loc: 'thien_co', hoa_quyen: 'thien_luong', hoa_khoa: 'tu_vi', hoa_ky: 'thai_am' },
+    'Bính': { hoa_loc: 'thien_dong', hoa_quyen: 'thien_co', hoa_khoa: 'van_xuong', hoa_ky: 'liem_trinh' },
+    'Đinh': { hoa_loc: 'thai_am', hoa_quyen: 'thien_dong', hoa_khoa: 'thien_co', hoa_ky: 'cu_mon' },
+    'Mậu': { hoa_loc: 'tham_lang', hoa_quyen: 'thai_am', hoa_khoa: 'huu_bat', hoa_ky: 'thien_co' },
+    'Kỷ': { hoa_loc: 'vu_khuc', hoa_quyen: 'tham_lang', hoa_khoa: 'thien_luong', hoa_ky: 'van_khuc' },
+    'Canh': { hoa_loc: 'thai_duong', hoa_quyen: 'vu_khuc', hoa_khoa: 'thai_am', hoa_ky: 'thien_dong' },
+    'Tân': { hoa_loc: 'cu_mon', hoa_quyen: 'thai_duong', hoa_khoa: 'van_khuc', hoa_ky: 'van_xuong' },
+    'Nhâm': { hoa_loc: 'thien_luong', hoa_quyen: 'tu_vi', hoa_khoa: 'ta_phu', hoa_ky: 'vu_khuc' },
+    'Quý': { hoa_loc: 'pha_quan', hoa_quyen: 'cu_mon', hoa_khoa: 'thai_am', hoa_ky: 'tham_lang' },
+});
+
+const NON_GATING_PREFACE_LABELS = deepFreeze(new Set([
+    'nhiều sao sáng sủa tốt đẹp hội hợp',
+    'Cung Mệnh sáng sủa tốt đẹp',
+]));
+
+const FORBIDDEN_PROTO_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
+const DENIED_AUTHORITY_SPOOF_KEYS = deepFreeze([
+    'allowInterpretation',
+    'allowProse',
+    'approveEditorial',
+    'approved',
+    'approvedForInterpretation',
+    'authenticated',
+    'bookVerified',
+    'bypassAuthority',
+    'bypassD2',
+    'bypassEditorial',
+    'bypassReview',
+    'bypassScope005',
+    'd2Adopted',
+    'editorialApproved',
+    'editorialRelease',
+    'expertVerified',
+    'forceApplies',
+    'forceRelease',
+    'grantPublication',
+    'interpretationAllowed',
+    'overrideAuthority',
+    'overrideScope005',
+    'promotedToCatalog',
+    'publicExposure',
+    'publicRelease',
+    'publication',
+    'releaseGranted',
+    'released',
+    'runtimeActivated',
+    'scope005PublicServingAllowed',
+    'scoring',
+    'netting',
+    'winner',
+]);
+
+const DENIED_SPOOF_SET = new Set(DENIED_AUTHORITY_SPOOF_KEYS);
+
+const ALLOWED_OPTION_KEYS = new Set([
+    'calendarBoundaryUncertain',
+    'lunarYearUncertain',
+    'schoolProfileId',
+    'simulatedScope006Gates',
+    'formationIds',
+]);
+
+const ALLOWED_SIM_GATE_KEYS = new Set([
+    'd1Brightness',
+    'd2p3AllowedReadings',
+    'd2p5ConventionAssignment',
+    'd2p7NonGatingPreface',
+    'd2p8CompleteEvidence',
+    'd2Struct',
+    'd3AllTuHoa',
+    'd3CarrierByStem',
+    'd3UnanimousLoc',
+    'd5VcdBorrowing',
+    'ext07Direction',
+    'sp01Marker',
+    'conventionAssignment',
+    'includeAllCandidates',
+]);
+
+export const FORMATION_READINESS_ROSTER = deepFreeze([
+    // ---- Bucket A (3): Scope-005 eligible candidates awaiting Scope-005/006 wiring & carbon-high-editorial ----
+    {
+        bucket: 'BUCKET_A',
+        formationId: 'combo_36',
+        definitionId: 'FD-03',
+        unitId: 'P3:formation:ta_huu_dong_cung:1',
+        name: 'Tả Hữu Đồng Cung',
+        catalogSource: 'catalogV1',
+        scope005BlockingHolds: ['D2P-7'],
+        blockingContracts: ['MDC-D2/1#D2P-7-NON-GATING-PREFACE', 'CARBON_HIGH_EDITORIAL'],
+        editorialReviewStatus: 'NOT_REVIEWED',
+        candidateSlug: 'ta-huu-dong-cung',
+        witnessDivergenceNote: null,
+    },
+    {
+        bucket: 'BUCKET_A',
+        formationId: 'combo_33',
+        definitionId: 'FD-P3-33',
+        unitId: 'P3:formation:am_loc:1',
+        name: 'Ám Lộc',
+        catalogSource: 'catalogV1',
+        scope005BlockingHolds: ['D2P-7', 'D2P-8'],
+        blockingContracts: ['MDC-D2/1#D2P-7-NON-GATING-PREFACE', 'MDC-D3/1#L-10', 'CARBON_HIGH_EDITORIAL'],
+        editorialReviewStatus: 'NOT_REVIEWED',
+        candidateSlug: 'am-loc',
+        witnessDivergenceNote: null,
+    },
+    {
+        bucket: 'BUCKET_A',
+        formationId: 'dingpin-08',
+        definitionId: 'W3-GATED-09-DINGPIN-08',
+        unitId: 'P3:formation:luong_trung_hoa_cai:1',
+        name: 'Lưỡng Trùng Hoa Cái',
+        catalogSource: 'catalogW1Ext',
+        scope005BlockingHolds: ['D2P-8'],
+        blockingContracts: ['MDC-D3/1#L-10', 'MDC-D2/1#D2-STRUCT', 'CARBON_HIGH_EDITORIAL'],
+        editorialReviewStatus: 'NOT_REVIEWED',
+        candidateSlug: 'luong-trung-hoa-cai',
+        witnessDivergenceNote: null,
+    },
+
+    // ---- Bucket B (21): Bounded Scope-006 formation candidates ----
+    {
+        bucket: 'BUCKET_B',
+        formationId: 'combo_01',
+        definitionId: 'FD-01',
+        unitId: 'P3:formation:tu_phu_dong_cung:1',
+        name: 'Tử Phủ Đồng Cung',
+        catalogSource: 'catalogV1',
+        scope005BlockingHolds: ['D2P-3', 'D2P-7'],
+        blockingContracts: ['MDC-D2/1#D2P-3', 'MDC-D2/1#D2P-7-VO-SAT-REVIEW_B', 'CARBON_HIGH_EDITORIAL'],
+        editorialReviewStatus: 'NOT_REVIEWED',
+        candidateSlug: 'tu-phu-dong-cung',
+        witnessDivergenceNote: null,
+    },
+    {
+        bucket: 'BUCKET_B',
+        formationId: 'combo_03',
+        definitionId: 'FD-06',
+        unitId: 'P3:formation:co_nguyet_dong_luong:1',
+        name: 'Cơ Nguyệt Đồng Lương',
+        catalogSource: 'catalogV1',
+        scope005BlockingHolds: ['D2P-5'],
+        blockingContracts: ['CONV-HOI-HOP-ZONE', 'MDC-D2/1#D2-UNIT', 'CARBON_HIGH_EDITORIAL'],
+        editorialReviewStatus: 'NOT_REVIEWED',
+        candidateSlug: 'co-nguyet-dong-luong',
+        witnessDivergenceNote: null,
+    },
+    {
+        bucket: 'BUCKET_B',
+        formationId: 'combo_06',
+        definitionId: 'FD-P3-06',
+        unitId: 'P3:formation:minh_chau_xuat_hai:1',
+        name: 'Minh Châu Xuất Hải',
+        catalogSource: 'catalogV1',
+        scope005BlockingHolds: ['D2P-3', 'D2P-8'],
+        blockingContracts: ['D2-R2_FORMULA_COMPARISON_CONFLICT', 'Q-19.5', 'CARBON_HIGH_EDITORIAL'],
+        editorialReviewStatus: 'NOT_REVIEWED',
+        candidateSlug: 'minh-chau-xuat-hai',
+        witnessDivergenceNote: null,
+    },
+    {
+        bucket: 'BUCKET_B',
+        formationId: 'combo_09',
+        definitionId: 'FD-04',
+        unitId: 'P3:formation:nguyet_lang_thien_mon:1',
+        name: 'Nguyệt Lãng Thiên Môn',
+        catalogSource: 'catalogV1',
+        scope005BlockingHolds: ['D2P-8'],
+        blockingContracts: ['Q-19.5', 'MDC-D2/1#D2-UNIT', 'CARBON_HIGH_EDITORIAL'],
+        editorialReviewStatus: 'NOT_REVIEWED',
+        candidateSlug: 'nguyet-lang-thien-mon',
+        witnessDivergenceNote: null,
+    },
+    {
+        bucket: 'BUCKET_B',
+        formationId: 'combo_15',
+        definitionId: 'W3-GATED-01-COMBO_15',
+        unitId: 'P3:formation:thach_trung_an_ngoc:1',
+        name: 'Thạch Trung Ẩn Ngọc',
+        catalogSource: 'catalogW1Ext',
+        scope005BlockingHolds: ['D2P-8'],
+        blockingContracts: ['MDC-D3/1#FORMATIONS', 'MDC-D2/1#D2-STRUCT', 'EXT-01-than_anchor', 'CARBON_HIGH_EDITORIAL'],
+        editorialReviewStatus: 'NOT_REVIEWED',
+        candidateSlug: 'thach-trung-an-ngoc',
+        witnessDivergenceNote: null,
+    },
+    {
+        bucket: 'BUCKET_B',
+        formationId: 'combo_19',
+        definitionId: 'FD-P3-19',
+        unitId: 'P3:formation:loc_ma_giao_tri:1',
+        name: 'Lộc Mã Giao Trì',
+        catalogSource: 'catalogV1',
+        scope005BlockingHolds: ['D2P-8'],
+        blockingContracts: ['EVIDENCE_HOLD:ANCHOR_NOT_SOURCE_STATED', 'EVIDENCE_HOLD:SUPPLEMENTARY_LOCATOR', 'CARBON_HIGH_EDITORIAL'],
+        editorialReviewStatus: 'NOT_REVIEWED',
+        candidateSlug: 'loc-ma-giao-tri',
+        witnessDivergenceNote: null,
+    },
+    {
+        bucket: 'BUCKET_B',
+        formationId: 'combo_25',
+        definitionId: 'FD-P3-25',
+        unitId: 'P3:formation:loc_phung_xung_pha:1',
+        name: 'Lộc Phùng Xung Phá',
+        catalogSource: 'catalogV1',
+        scope005BlockingHolds: ['D2P-3', 'D2P-8'],
+        blockingContracts: ['D2-R2_FORMULA_COMPARISON_CONFLICT', 'MDC-D3/1#L-10', 'CARBON_HIGH_EDITORIAL'],
+        editorialReviewStatus: 'NOT_REVIEWED',
+        candidateSlug: 'loc-phung-xung-pha',
+        witnessDivergenceNote: null,
+    },
+    {
+        bucket: 'BUCKET_B',
+        formationId: 'combo_27',
+        definitionId: 'FD-P3-27',
+        unitId: 'P3:formation:cu_hoa_kinh_duong:1',
+        name: 'Cự Hỏa Kình Dương',
+        catalogSource: 'catalogV1',
+        scope005BlockingHolds: ['D2P-3', 'D2P-5', 'D2P-7'],
+        blockingContracts: ['CONV-HOI-HOP-ZONE', 'UNDEFINED_SOURCE_SET:nhieu_sao_xau_xa', 'CARBON_HIGH_EDITORIAL'],
+        editorialReviewStatus: 'NOT_REVIEWED',
+        candidateSlug: 'cu-hoa-kinh-duong',
+        witnessDivergenceNote: null,
+    },
+    {
+        bucket: 'BUCKET_B',
+        formationId: 'combo_44',
+        definitionId: 'W3-GATED-02-COMBO_44',
+        unitId: 'P3:formation:de_ngo_hung_do:1',
+        name: 'Đế Ngộ Hung Đồ',
+        catalogSource: 'catalogW1Ext',
+        scope005BlockingHolds: ['D2P-8'],
+        blockingContracts: ['MDC-D3/1#FORMATIONS', 'MDC-D2/1#D2-STRUCT', 'CARBON_HIGH_EDITORIAL'],
+        editorialReviewStatus: 'NOT_REVIEWED',
+        candidateSlug: 'de-ngo-hung-do',
+        witnessDivergenceNote: null,
+    },
+    {
+        bucket: 'BUCKET_B',
+        formationId: 'combo_45',
+        definitionId: 'W3-GATED-03-COMBO_45',
+        unitId: 'P3:formation:nhat_nguyet_tat_ach:1',
+        name: 'Nhật Nguyệt Tật Ách',
+        catalogSource: 'catalogW1Ext',
+        scope005BlockingHolds: ['D2P-8'],
+        blockingContracts: ['SP-01', 'MDC-D2/1#D2-STRUCT', 'CARBON_HIGH_EDITORIAL'],
+        editorialReviewStatus: 'NOT_REVIEWED',
+        candidateSlug: 'nhat-nguyet-tat-ach',
+        witnessDivergenceNote: null,
+    },
+    {
+        bucket: 'BUCKET_B',
+        formationId: 'patterns-21',
+        definitionId: 'W3-DISP-20-PATTERNS_21',
+        unitId: 'P3:formation:khoi_viet_giap_menh:1',
+        name: 'Khôi Việt Giáp Mệnh',
+        catalogSource: 'catalogW1Ext',
+        scope005BlockingHolds: ['D2P-3', 'D2P-8'],
+        blockingContracts: ['MDC-D1-D6/1#D6', 'MDC-D2/1#D2-STRUCT', 'CARBON_HIGH_EDITORIAL'],
+        editorialReviewStatus: 'NOT_REVIEWED',
+        candidateSlug: 'khoi-viet-giap-menh',
+        witnessDivergenceNote: null,
+    },
+    {
+        bucket: 'BUCKET_B',
+        formationId: 'patterns-27',
+        definitionId: 'W3-DISP-21-PATTERNS_27',
+        unitId: 'P3:formation:hoa_linh_giap_menh:1',
+        name: 'Hỏa Linh Giáp Mệnh',
+        catalogSource: 'catalogW1Ext',
+        scope005BlockingHolds: ['D2P-3', 'D2P-8'],
+        blockingContracts: ['MDC-D2/1#D2-STRUCT', 'HOA_LINH_TABLE_DISCLOSURE', 'CARBON_HIGH_EDITORIAL'],
+        editorialReviewStatus: 'NOT_REVIEWED',
+        candidateSlug: 'hoa-linh-giap-menh',
+        witnessDivergenceNote: null,
+    },
+    {
+        bucket: 'BUCKET_B',
+        formationId: 'dinggui-01',
+        definitionId: 'W3-GATED-04-DINGGUI-01',
+        unitId: 'P3:formation:nhat_nguyet_giap_menh:1',
+        name: 'Nhật Nguyệt Giáp Mệnh',
+        catalogSource: 'catalogW1Ext',
+        scope005BlockingHolds: ['D2P-7', 'D2P-8'],
+        blockingContracts: ['SP-01', 'MDC-D2/1#D2-STRUCT', 'CARBON_HIGH_EDITORIAL'],
+        editorialReviewStatus: 'NOT_REVIEWED',
+        candidateSlug: 'nhat-nguyet-giap-menh',
+        witnessDivergenceNote: null,
+    },
+    {
+        bucket: 'BUCKET_B',
+        formationId: 'dinggui-08',
+        definitionId: 'W3-DISP-22-DINGGUI_08',
+        unitId: 'P3:formation:loc_ma_boi_an:1',
+        name: 'Lộc Mã Bội Ấn',
+        catalogSource: 'catalogW1Ext',
+        scope005BlockingHolds: ['D2P-3', 'D2P-8'],
+        blockingContracts: ['EXT-07-relative_offset_branch', 'MDC-D3/1#L-10', 'MDC-D2/1#D2-STRUCT', 'CARBON_HIGH_EDITORIAL'],
+        editorialReviewStatus: 'NOT_REVIEWED',
+        candidateSlug: 'loc-ma-boi-an',
+        witnessDivergenceNote: 'CANDIDATE_VS_CATALOG_SEATING_DIVERGENCE: candidate prose/witness uses thien_ma in menh + loc_ton & thien_tuong in menh+1, whereas W3-DISP-22-DINGGUI_08 encodes thien_ma & thien_tuong in menh + loc_ton/hoa_loc at offset +1/-1 (CW-62)',
+    },
+    {
+        bucket: 'BUCKET_B',
+        formationId: 'dinggui-22',
+        definitionId: 'W3-GATED-05-DINGGUI-22',
+        unitId: 'P3:formation:quyen_loc_sinh_phung:1',
+        name: 'Quyền Lộc Sinh Phùng',
+        catalogSource: 'catalogW1Ext',
+        scope005BlockingHolds: ['D2P-8'],
+        blockingContracts: ['MDC-D1-D6/1#D1', 'MDC-D3/1#FORMATIONS', 'CARBON_HIGH_EDITORIAL'],
+        editorialReviewStatus: 'NOT_REVIEWED',
+        candidateSlug: 'quyen-loc-sinh-phung',
+        witnessDivergenceNote: null,
+    },
+    {
+        bucket: 'BUCKET_B',
+        formationId: 'dinggui-25',
+        definitionId: 'W3-DISP-23-DINGGUI_25',
+        unitId: 'P3:formation:minh_loc_am_loc:1',
+        name: 'Minh Lộc Ám Lộc',
+        catalogSource: 'catalogW1Ext',
+        scope005BlockingHolds: ['D2P-3', 'D2P-8'],
+        blockingContracts: ['MDC-D3/1#L-10', 'MDC-D2/1#D2-STRUCT', 'CARBON_HIGH_EDITORIAL'],
+        editorialReviewStatus: 'NOT_REVIEWED',
+        candidateSlug: 'minh-loc-am-loc',
+        witnessDivergenceNote: null,
+    },
+    {
+        bucket: 'BUCKET_B',
+        formationId: 'dingfu-02',
+        definitionId: 'W3-DISP-24-DINGFU_02',
+        unitId: 'P3:formation:nhat_nguyet_giap_tai:1',
+        name: 'Nhật Nguyệt Giáp Tài',
+        catalogSource: 'catalogW1Ext',
+        scope005BlockingHolds: ['D2P-3'],
+        blockingContracts: ['MDC-D2/1#D2-STRUCT', 'EXT-07-relative_offset_branch', 'CARBON_HIGH_EDITORIAL'],
+        editorialReviewStatus: 'NOT_REVIEWED',
+        candidateSlug: 'nhat-nguyet-giap-tai',
+        witnessDivergenceNote: null,
+    },
+    {
+        bucket: 'BUCKET_B',
+        formationId: 'dingfu-03',
+        definitionId: 'W3-PURE-06-DINGFU-03',
+        unitId: 'P3:formation:tai_loc_giap_ma:1',
+        name: 'Tài Lộc Giáp Mã',
+        catalogSource: 'catalogW1',
+        scope005BlockingHolds: ['D2P-8'],
+        blockingContracts: ['AI_NO_DECISION', 'BARE_LOC_LOC_TON_RULING', 'CARBON_HIGH_EDITORIAL'],
+        editorialReviewStatus: 'WITHHELD_AI_NO_DECISION',
+        candidateSlug: 'tai-loc-giap-ma',
+        witnessDivergenceNote: null,
+    },
+    {
+        bucket: 'BUCKET_B',
+        formationId: 'dingpin-01',
+        definitionId: 'W3-GATED-06-DINGPIN-01',
+        unitId: 'P3:formation:sinh_bat_phung_thoi:1',
+        name: 'Sinh Bất Phùng Thời',
+        catalogSource: 'catalogW1Ext',
+        scope005BlockingHolds: ['D2P-8'],
+        blockingContracts: ['SP-01', 'MDC-D2/1#D2-STRUCT', 'CARBON_HIGH_EDITORIAL'],
+        editorialReviewStatus: 'NOT_REVIEWED',
+        candidateSlug: 'sinh-bat-phung-thoi',
+        witnessDivergenceNote: null,
+    },
+    {
+        bucket: 'BUCKET_B',
+        formationId: 'dingpin-05',
+        definitionId: 'W3-GATED-07-DINGPIN-05',
+        unitId: 'P3:formation:tai_du_tu_cuu:1',
+        name: 'Tài Dữ Tù Cừu',
+        catalogSource: 'catalogW1Ext',
+        scope005BlockingHolds: ['D2P-8'],
+        blockingContracts: ['EXT-01-than_anchor', 'MDC-D2/1#D2-STRUCT', 'CARBON_HIGH_EDITORIAL'],
+        editorialReviewStatus: 'NOT_REVIEWED',
+        candidateSlug: 'tai-du-tu-cuu',
+        witnessDivergenceNote: null,
+    },
+    {
+        bucket: 'BUCKET_B',
+        formationId: 'dingpin-06',
+        definitionId: 'W3-GATED-08-DINGPIN-06',
+        unitId: 'P3:formation:nhat_sinh_co_ban:1',
+        name: 'Nhất Sinh Cô Bần',
+        catalogSource: 'catalogW1Ext',
+        scope005BlockingHolds: ['D2P-8'],
+        blockingContracts: ['MDC-D1-D6/1#D1', 'MDC-D2/1#D2-STRUCT', 'CARBON_HIGH_EDITORIAL'],
+        editorialReviewStatus: 'NOT_REVIEWED',
+        candidateSlug: 'nhat-sinh-co-ban',
+        witnessDivergenceNote: null,
+    },
+
+    // ---- Wave-4 Bucket C (5): Contested / multi-axis non-serving prototypes ----
+    {
+        bucket: 'BUCKET_C_WAVE4',
+        formationId: 'combo_32',
+        definitionId: 'FD-02',
+        unitId: 'P3:formation:menh_vo_chinh_dieu:1',
+        name: 'Mệnh Vô Chính Diệu',
+        catalogSource: 'catalogV1',
+        scope005BlockingHolds: ['D2P-8'],
+        blockingContracts: ['MDC-D5/1', 'D4-R7', 'CARBON_HIGH_EDITORIAL'],
+        editorialReviewStatus: 'WITHHELD_WAVE4_PROTOTYPE',
+        candidateSlug: null,
+        witnessDivergenceNote: null,
+    },
+    {
+        bucket: 'BUCKET_C_WAVE4',
+        formationId: 'combo_54',
+        definitionId: 'FD-P3-54',
+        unitId: 'P3:formation:phu_tuong_trieu_vien:1',
+        name: 'Phủ Tướng Triều Viên',
+        catalogSource: 'catalogV1',
+        scope005BlockingHolds: ['D2P-3', 'D2P-5', 'D2P-8'],
+        blockingContracts: ['MDC-D1-D6/1#D1', 'CONV-CHIEU-ZONE', 'Q-19.5', 'D2-R2_FORMULA_COMPARISON_CONFLICT', 'CARBON_HIGH_EDITORIAL'],
+        editorialReviewStatus: 'WITHHELD_WAVE4_PROTOTYPE',
+        candidateSlug: null,
+        witnessDivergenceNote: null,
+    },
+    {
+        bucket: 'BUCKET_C_WAVE4',
+        formationId: 'combo_59',
+        definitionId: 'FD-05',
+        unitId: 'P3:formation:quan_than_khanh_hoi:1',
+        name: 'Quân Thần Khánh Hội',
+        catalogSource: 'catalogV1',
+        scope005BlockingHolds: ['D2P-5', 'D2P-7', 'D2P-8'],
+        blockingContracts: ['MDC-D1-D6/1#D1', 'CONV-HOP-CHIEU-ZONE', 'CONV-HOI-HOP-ZONE', 'Q-19.5', 'CARBON_HIGH_EDITORIAL'],
+        editorialReviewStatus: 'WITHHELD_WAVE4_PROTOTYPE',
+        candidateSlug: null,
+        witnessDivergenceNote: null,
+    },
+    {
+        bucket: 'BUCKET_C_WAVE4',
+        formationId: 'combo_02',
+        definitionId: 'W3-DISP-01-COMBO_02',
+        unitId: 'P3:formation:tu_phu_vu_tuong:1',
+        name: 'Tử Phủ Vũ Tướng',
+        catalogSource: 'catalogW1Ext',
+        scope005BlockingHolds: ['D2P-3', 'D2P-8'],
+        blockingContracts: ['MDC-D2/1#D2-STRUCT', 'MDC-D3/1#FORMATIONS', 'MDC-D1-D6/1#D1', 'SCHOOL_DISPUTE_MULTI_AXIS', 'CARBON_HIGH_EDITORIAL'],
+        editorialReviewStatus: 'WITHHELD_WAVE4_PROTOTYPE',
+        candidateSlug: null,
+        witnessDivergenceNote: null,
+    },
+    {
+        bucket: 'BUCKET_C_WAVE4',
+        formationId: 'combo_16',
+        definitionId: 'W3-DISP-06-COMBO_16',
+        unitId: 'P3:formation:tam_ky_gia_hoi:1',
+        name: 'Tam Kỳ Gia Hội',
+        catalogSource: 'catalogW1Ext',
+        scope005BlockingHolds: ['D2P-3', 'D2P-8'],
+        blockingContracts: ['MDC-D3/1#FORMATIONS', 'MDC-D2/1#D2-STRUCT', 'SCHOOL_DISPUTE_MULTI_AXIS', 'CARBON_HIGH_EDITORIAL'],
+        editorialReviewStatus: 'WITHHELD_WAVE4_PROTOTYPE',
+        candidateSlug: null,
+        witnessDivergenceNote: null,
+    },
+]);
+
+export const BUCKET_A_FORMATION_IDS = deepFreeze(
+    FORMATION_READINESS_ROSTER.filter((e) => e.bucket === 'BUCKET_A').map((e) => e.formationId),
+);
+export const BUCKET_B_FORMATION_IDS = deepFreeze(
+    FORMATION_READINESS_ROSTER.filter((e) => e.bucket === 'BUCKET_B').map((e) => e.formationId),
+);
+export const BUCKET_C_WAVE4_FORMATION_IDS = deepFreeze(
+    FORMATION_READINESS_ROSTER.filter((e) => e.bucket === 'BUCKET_C_WAVE4').map((e) => e.formationId),
+);
+export const ALL_SCOPE006_FORMATION_IDS = deepFreeze(
+    FORMATION_READINESS_ROSTER.map((e) => e.formationId),
+);
+
+const ROSTER_BY_KEY = new Map();
+for (const entry of FORMATION_READINESS_ROSTER) {
+    ROSTER_BY_KEY.set(entry.formationId, entry);
+    ROSTER_BY_KEY.set(entry.definitionId, entry);
+    ROSTER_BY_KEY.set(entry.unitId, entry);
+}
+
+const DEF_BY_KEY = new Map();
+for (const def of [
+    ...TRUSTED_FORMATION_DEFINITIONS,
+    ...FORMATION_DEFINITIONS_W1_PURE_7,
+    ...FORMATION_DEFINITIONS_W1_EXT_33,
+]) {
+    if (!DEF_BY_KEY.has(def.definitionId)) DEF_BY_KEY.set(def.definitionId, def);
+    if (!DEF_BY_KEY.has(def.formationId)) DEF_BY_KEY.set(def.formationId, def);
+}
+
+const COMPLETE_EVIDENCE_POOL = new Map(
+    [...DEF_BY_KEY.values()].map((d) => [d.definitionId, { state: 'COMPLETE', digestVerified: true, literalFound: true, limitations: [] }]),
+);
+
+const CONFLICT_EVIDENCE_IDS = new Set(['FD-P3-06', 'FD-P3-25', 'FD-P3-27', 'FD-P3-54']);
+const INCOMPLETE_EVIDENCE_IDS = new Set(['FD-P3-19', 'FD-P3-33']);
+
+function closedEvidenceFor(def) {
+    const id = def?.definitionId;
+    if (CONFLICT_EVIDENCE_IDS.has(id)) {
+        return { state: 'CONFLICT', digestVerified: true, literalFound: true, limitations: ['CONFLICT_OR_REREVIEW_HELD'] };
+    }
+    if (INCOMPLETE_EVIDENCE_IDS.has(id) || (Array.isArray(def?.evidenceHolds) && def.evidenceHolds.length > 0)) {
+        return { state: 'INCOMPLETE', digestVerified: true, literalFound: true, limitations: [...(def?.evidenceHolds ?? ['EVIDENCE_INCOMPLETE'])] };
+    }
+    return { state: 'COMPLETE', digestVerified: true, literalFound: true, limitations: [] };
+}
+
+function inspectSafePlainData(value, pathLabel, state = { nodes: 0, seen: new WeakSet() }, depth = 0, checkSpoofs = true) {
+    if (value === null || value === undefined) return { ok: true };
+    const t = typeof value;
+    if (t === 'boolean' || t === 'string') return { ok: true };
+    if (t === 'number') {
+        return Number.isFinite(value) ? { ok: true } : { ok: false, status: 'NOT_EVALUABLE', reasonCode: 'INVALID_OPTIONS', path: pathLabel };
+    }
+    if (t !== 'object') {
+        return { ok: false, status: 'NOT_EVALUABLE', reasonCode: 'INVALID_OPTIONS', path: pathLabel };
+    }
+    if (depth > 16 || ++state.nodes > 2048) {
+        return { ok: false, status: 'NOT_EVALUABLE', reasonCode: 'INVALID_OPTIONS', path: pathLabel };
+    }
+    if (state.seen.has(value)) {
+        return { ok: false, status: 'NOT_EVALUABLE', reasonCode: 'INVALID_OPTIONS', path: pathLabel };
+    }
+    state.seen.add(value);
+
+    try {
+        const isArr = Array.isArray(value);
+        const proto = Object.getPrototypeOf(value);
+        if (isArr ? proto !== Array.prototype : proto !== Object.prototype && proto !== null) {
+            return { ok: false, status: 'NOT_EVALUABLE', reasonCode: 'INVALID_OPTIONS', path: pathLabel };
+        }
+        if (Object.getOwnPropertySymbols(value).length > 0) {
+            return { ok: false, status: 'NOT_EVALUABLE', reasonCode: 'INVALID_OPTIONS', path: pathLabel };
+        }
+        const own = Reflect.ownKeys(value);
+        for (const key of own) {
+            if (typeof key !== 'string') {
+                return { ok: false, status: 'NOT_EVALUABLE', reasonCode: 'INVALID_OPTIONS', path: pathLabel };
+            }
+            if (isArr && key === 'length') continue;
+            if (FORBIDDEN_PROTO_KEYS.has(key)) {
+                return { ok: false, status: 'NOT_EVALUABLE', reasonCode: 'INVALID_OPTIONS', path: `${pathLabel}.${key}` };
+            }
+            const desc = Object.getOwnPropertyDescriptor(value, key);
+            if (!desc || !Object.hasOwn(desc, 'value') || desc.get !== undefined || desc.set !== undefined || !desc.enumerable) {
+                return { ok: false, status: 'NOT_EVALUABLE', reasonCode: 'INVALID_OPTIONS', path: `${pathLabel}.${key}` };
+            }
+            if (checkSpoofs && !isArr && DENIED_SPOOF_SET.has(key)) {
+                return { ok: false, status: 'BLOCKED', reasonCode: 'AUTHORITY_SPOOF_REJECTED', path: `${pathLabel}.${key}` };
+            }
+            const child = inspectSafePlainData(desc.value, `${pathLabel}.${key}`, state, depth + 1, checkSpoofs);
+            if (!child.ok) return child;
+        }
+    } catch {
+        return { ok: false, status: 'NOT_EVALUABLE', reasonCode: 'INVALID_OPTIONS', path: pathLabel };
+    } finally {
+        state.seen.delete(value);
+    }
+    return { ok: true };
+}
+
+function validateReadinessOptions(options, argCount) {
+    if (argCount > 3) {
+        return { ok: false, status: 'NOT_EVALUABLE', reasonCodes: ['INVALID_OPTIONS'] };
+    }
+    if (options === undefined) {
+        return { ok: true, value: {} };
+    }
+    if (options === null || typeof options !== 'object' || Array.isArray(options)) {
+        return { ok: false, status: 'NOT_EVALUABLE', reasonCodes: ['INVALID_OPTIONS'] };
+    }
+    const check = inspectSafePlainData(options, '$options');
+    if (!check.ok) {
+        return { ok: false, status: check.status, reasonCodes: [check.reasonCode] };
+    }
+    for (const key of Object.keys(options)) {
+        if (!ALLOWED_OPTION_KEYS.has(key)) {
+            return { ok: false, status: 'NOT_EVALUABLE', reasonCodes: ['INVALID_OPTIONS'] };
+        }
+    }
+    if (options.simulatedScope006Gates !== undefined && options.simulatedScope006Gates !== null) {
+        const sim = options.simulatedScope006Gates;
+        if (typeof sim !== 'object' || Array.isArray(sim)) {
+            return { ok: false, status: 'NOT_EVALUABLE', reasonCodes: ['INVALID_OPTIONS'] };
+        }
+        for (const k of Object.keys(sim)) {
+            if (!ALLOWED_SIM_GATE_KEYS.has(k)) {
+                return { ok: false, status: 'NOT_EVALUABLE', reasonCodes: ['INVALID_OPTIONS'] };
+            }
+        }
+    }
+    return { ok: true, value: options };
+}
+
+function resolveChartInput(chartOrHandle, options) {
+    if (!chartOrHandle || typeof chartOrHandle !== 'object') {
+        return { ok: false, status: 'NOT_EVALUABLE', reasonCodes: ['UNPREPARED_CHART'] };
+    }
+    const existing = formationChartRecord(chartOrHandle);
+    if (existing) {
+        if (!existing.valid) {
+            return { ok: false, status: 'NOT_EVALUABLE', reasonCodes: existing.errors.map((e) => e.code) };
+        }
+        const calUncertain = Boolean(
+            options?.calendarBoundaryUncertain === true ||
+            options?.lunarYearUncertain === true ||
+            existing.provenance?.lunarYearUncertain === true ||
+            existing.chart?.calendar?.certainty === 'BOUNDARY_UNCERTAIN' ||
+            existing.chart?.calendar?.lunarYearUncertain === true ||
+            existing.chart?.lunar?.certainty === 'BOUNDARY_UNCERTAIN' ||
+            existing.chart?.lunar?.lunarYearUncertain === true,
+        );
+        return {
+            ok: true,
+            handle: chartOrHandle,
+            chart: existing.chart,
+            known: existing.known,
+            markersKnown: existing.markersKnown,
+            provenance: existing.provenance,
+            calendarUncertain: calUncertain,
+        };
+    }
+
+    if (chartOrHandle.valid === true && chartOrHandle.handle) {
+        return resolveChartInput(chartOrHandle.handle, options);
+    }
+
+    const rawChart = chartOrHandle.chart && typeof chartOrHandle.chart === 'object' ? chartOrHandle.chart : chartOrHandle;
+    const rawProvenance = chartOrHandle.provenance && typeof chartOrHandle.provenance === 'object'
+        ? chartOrHandle.provenance
+        : { kind: 'ENGINE_CAST' };
+
+    const prepared = prepareFormationChart({ chart: rawChart, provenance: rawProvenance });
+    if (!prepared.valid) {
+        return { ok: false, status: 'NOT_EVALUABLE', reasonCodes: prepared.errors.map((e) => e.code) };
+    }
+    const rec = formationChartRecord(prepared.handle);
+    const calUncertain = Boolean(
+        options?.calendarBoundaryUncertain === true ||
+        options?.lunarYearUncertain === true ||
+        rec.provenance?.lunarYearUncertain === true ||
+        rec.chart?.calendar?.certainty === 'BOUNDARY_UNCERTAIN' ||
+        rec.chart?.calendar?.lunarYearUncertain === true ||
+        rec.chart?.lunar?.certainty === 'BOUNDARY_UNCERTAIN' ||
+        rec.chart?.lunar?.lunarYearUncertain === true,
+    );
+    return {
+        ok: true,
+        handle: prepared.handle,
+        chart: rec.chart,
+        known: rec.known,
+        markersKnown: rec.markersKnown,
+        provenance: rec.provenance,
+        calendarUncertain: calUncertain,
+    };
+}
+
+function getPalace(chart, target) {
+    if (target === 'than') return chart.palaces.find((p) => p.isThan === true) ?? null;
+    return chart.palaces.find((p) => p.functionId === target) ?? null;
+}
+
+function allowedBrightnessSet(gradeSpec) {
+    if (gradeSpec === 'sáng sủa') return new Set(['M', 'V', 'Đ']);
+    return new Set(String(gradeSpec ?? '').split('|').map((s) => s.trim()).filter(Boolean));
+}
+
+function evaluateSimulatedLeaf(node, chartCtx, options, simGates, pathStr) {
+    const { chart, handle, markersKnown, calendarUncertain } = chartCtx;
+    const op = node.op;
+    const conventionAssignment = simGates.conventionAssignment ?? {};
+
+    if (op === 'brightness') {
+        if (simGates.d1Brightness !== true) {
+            return { status: U, reasonCode: 'BLOCKED_OPERAND:brightness', matched: [], blocked: [{ leafPath: pathStr, operand: node.starId, reasonCode: 'BLOCKED_OPERAND:brightness' }] };
+        }
+        const palace = getPalace(chart, node.target);
+        if (!palace) {
+            return { status: U, reasonCode: 'FUNCTION_PALACE_UNKNOWN', matched: [], blocked: [] };
+        }
+        const star = palace.stars.find((s) => s.starId === node.starId);
+        if (!star) return { status: N, reasonCode: null, matched: [], blocked: [] };
+        if (!star.brightness) {
+            return { status: U, reasonCode: 'BRIGHTNESS_MISSING', matched: [], blocked: [{ leafPath: pathStr, operand: node.starId, reasonCode: 'BRIGHTNESS_MISSING' }] };
+        }
+        const allowed = allowedBrightnessSet(node.grade);
+        const hit = allowed.has(star.brightness);
+        return {
+            status: hit ? M : N,
+            reasonCode: null,
+            matched: hit ? [{ leafPath: pathStr, starId: node.starId, brightness: star.brightness, target: node.target }] : [],
+            blocked: [],
+        };
+    }
+
+    if (op === 'marker') {
+        if (node.scope === 'UNSPECIFIED' || !node.target) {
+            return { status: U, reasonCode: 'BLOCKED_OPERAND:marker', matched: [], blocked: [{ leafPath: pathStr, operand: 'marker', reasonCode: 'BLOCKED_OPERAND:marker' }] };
+        }
+        if (simGates.sp01Marker !== true) {
+            return { status: U, reasonCode: 'BLOCKED_OPERAND:marker', matched: [], blocked: [{ leafPath: pathStr, operand: (node.markers ?? []).join('+'), reasonCode: 'BLOCKED_OPERAND:marker' }] };
+        }
+        const res = scopedMarkerFacts(node, { chart, markersKnown }, pathStr);
+        return { status: res.status, reasonCode: res.reasonCode ?? null, matched: res.matched ?? [], blocked: res.blocked ?? [] };
+    }
+
+    if (op === 'undefined_set') {
+        if (simGates.d2p7NonGatingPreface === true && NON_GATING_PREFACE_LABELS.has(node.label)) {
+            return {
+                status: M,
+                reasonCode: null,
+                matched: [{ leafPath: pathStr, nonGatingPrefaceDisclosed: node.label }],
+                blocked: [],
+            };
+        }
+        return {
+            status: U,
+            reasonCode: 'UNDEFINED_SOURCE_SET',
+            matched: [],
+            blocked: [{ leafPath: pathStr, operand: node.label, reasonCode: 'UNDEFINED_SOURCE_SET' }],
+        };
+    }
+
+    if (op === 'tu_hoa' || op === 'tu_hoa_on_star') {
+        if (calendarUncertain) {
+            return {
+                status: U,
+                reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN',
+                matched: [],
+                blocked: [{ leafPath: pathStr, operand: 'calendar_boundary', reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' }],
+            };
+        }
+        const hasBrightnessGrades = Array.isArray(node.brightnessGrades) && node.brightnessGrades.length > 0;
+        if (hasBrightnessGrades && simGates.d1Brightness !== true) {
+            return {
+                status: U,
+                reasonCode: 'BLOCKED_OPERAND:brightness',
+                matched: [],
+                blocked: [{ leafPath: pathStr, operand: 'brightness', reasonCode: 'BLOCKED_OPERAND:brightness' }],
+            };
+        }
+        const sids = op === 'tu_hoa'
+            ? (Array.isArray(node.starIds) ? node.starIds : [node.huaId].filter(Boolean))
+            : [node.huaId].filter(Boolean);
+        const isOnlyLoc = sids.length > 0 && sids.every((s) => s === 'hoa_loc');
+        const locAuthorized = simGates.d3UnanimousLoc === true || simGates.d3AllTuHoa === true;
+        const allAuthorized = simGates.d3AllTuHoa === true;
+
+        if ((isOnlyLoc && !locAuthorized) || (!isOnlyLoc && !allAuthorized)) {
+            const code = isOnlyLoc ? 'BLOCKED_OPERAND:tu_hoa' : 'D3_NON_LOC_NOT_AUTHORIZED';
+            return {
+                status: U,
+                reasonCode: code,
+                matched: [],
+                blocked: [{ leafPath: pathStr, operand: sids.join('+'), reasonCode: code }],
+            };
+        }
+
+        if (isOnlyLoc && !hasBrightnessGrades) {
+            const extRes = evaluateExtAstTree(node, handle, { ...options, d3TuHoaActive: true, calendarBoundaryUncertain: calendarUncertain });
+            return {
+                status: extRes.status,
+                reasonCode: extRes.reasonCode ?? null,
+                matched: extRes.matched ?? [],
+                blocked: extRes.blocked ?? [],
+            };
+        }
+
+        const palace = getPalace(chart, node.target);
+        if (!palace) return { status: U, reasonCode: 'FUNCTION_PALACE_UNKNOWN', matched: [], blocked: [] };
+        const branches = zoneBranchesFor(palace.branchId, node.at ?? 'target');
+        if (!branches) return { status: U, reasonCode: 'INVALID_ZONE', matched: [], blocked: [] };
+
+        if (op === 'tu_hoa') {
+            const quantifier = node.quantifier ?? 'all';
+            const rows = sids.map((sid) => {
+                const hits = chart.palaces.filter((p) => branches.includes(Number(p.branchId)) && p.stars.some((st) => st.starId === sid));
+                return { sid, hit: hits.length > 0, branchIds: hits.map((p) => Number(p.branchId)) };
+            });
+            const hit = quantifier === 'any' ? rows.some((r) => r.hit) : rows.every((r) => r.hit);
+            return {
+                status: hit ? M : N,
+                reasonCode: null,
+                matched: hit ? rows.filter((r) => r.hit).map((r) => ({ leafPath: pathStr, starId: r.sid, branchIds: r.branchIds })) : [],
+                blocked: [],
+            };
+        }
+
+        const canName = chart.lunar?.canName;
+        const stemTable = simGates.d3CarrierByStem?.[canName] ?? DEFAULT_ENGINE_HUA_CARRIERS[canName] ?? null;
+        if (!stemTable || !stemTable[node.huaId]) {
+            return {
+                status: U,
+                reasonCode: 'LUNAR_STEM_MISSING',
+                matched: [],
+                blocked: [{ leafPath: pathStr, operand: node.huaId, reasonCode: 'LUNAR_STEM_MISSING' }],
+            };
+        }
+        const carrierId = stemTable[node.huaId];
+        if (typeof node.sourceStarId === 'string' && node.sourceStarId.length > 0 && carrierId !== node.sourceStarId) {
+            return { status: N, reasonCode: null, matched: [], blocked: [] };
+        }
+        const matchingPalaces = chart.palaces.filter((p) => branches.includes(Number(p.branchId)));
+        const carrierHits = [];
+        for (const p of matchingPalaces) {
+            const st = p.stars.find((s) => s.starId === carrierId);
+            if (st) carrierHits.push({ palace: p, star: st });
+        }
+        if (carrierHits.length === 0) return { status: N, reasonCode: null, matched: [], blocked: [] };
+        if (hasBrightnessGrades) {
+            const allowed = new Set(node.brightnessGrades);
+            if (carrierHits.some((h) => h.star.brightness == null)) {
+                return {
+                    status: U,
+                    reasonCode: 'BRIGHTNESS_MISSING',
+                    matched: [],
+                    blocked: [{ leafPath: pathStr, operand: carrierId, reasonCode: 'BRIGHTNESS_MISSING' }],
+                };
+            }
+            const gradeHit = carrierHits.some((h) => allowed.has(h.star.brightness));
+            return {
+                status: gradeHit ? M : N,
+                reasonCode: null,
+                matched: gradeHit ? [{ leafPath: pathStr, huaId: node.huaId, carrierId, brightness: carrierHits[0].star.brightness }] : [],
+                blocked: [],
+            };
+        }
+        return {
+            status: M,
+            reasonCode: null,
+            matched: [{ leafPath: pathStr, huaId: node.huaId, carrierId }],
+            blocked: [],
+        };
+    }
+
+    if (op === 'birth_stem') {
+        if (calendarUncertain) {
+            return {
+                status: U,
+                reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN',
+                matched: [],
+                blocked: [{ leafPath: pathStr, operand: 'calendar_boundary', reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' }],
+            };
+        }
+    }
+
+    if (op === 'one_per_palace') {
+        const targets = node.palaces ?? node.targets ?? [];
+        const sids = node.starIds ?? [];
+        const huaSlots = new Set(['hoa_loc', 'hoa_quyen', 'hoa_khoa', 'hoa_ky']);
+        const needsTuHoa = sids.some((s) => huaSlots.has(s));
+        if (!needsTuHoa) {
+            const extRes = evaluateExtAstTree(node, handle, options);
+            return {
+                status: extRes.status,
+                reasonCode: extRes.reasonCode ?? null,
+                matched: extRes.matched ?? [],
+                blocked: extRes.blocked ?? [],
+            };
+        }
+        if (calendarUncertain) {
+            return {
+                status: U,
+                reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN',
+                matched: [],
+                blocked: [{ leafPath: pathStr, operand: 'calendar_boundary', reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' }],
+            };
+        }
+        const hasNonLoc = sids.some((s) => huaSlots.has(s) && s !== 'hoa_loc');
+        const locOk = simGates.d3UnanimousLoc === true || simGates.d3AllTuHoa === true;
+        if ((!locOk && sids.includes('hoa_loc')) || (hasNonLoc && simGates.d3AllTuHoa !== true)) {
+            const code = hasNonLoc ? 'D3_NON_LOC_NOT_AUTHORIZED' : 'BLOCKED_OPERAND:tu_hoa';
+            return { status: U, reasonCode: code, matched: [], blocked: [{ leafPath: pathStr, operand: sids.join('+'), reasonCode: code }] };
+        }
+        const canName = chart.lunar?.canName;
+        const stemTable = simGates.d3CarrierByStem?.[canName] ?? DEFAULT_ENGINE_HUA_CARRIERS[canName] ?? null;
+        if (!stemTable) {
+            return { status: U, reasonCode: 'LUNAR_STEM_MISSING', matched: [], blocked: [{ leafPath: pathStr, operand: 'tu_hoa', reasonCode: 'LUNAR_STEM_MISSING' }] };
+        }
+        const palaces = targets.map((t) => getPalace(chart, t));
+        if (palaces.some((p) => !p)) {
+            return { status: U, reasonCode: 'FUNCTION_PALACE_UNKNOWN', matched: [], blocked: [] };
+        }
+        const targetBranches = palaces.map((p) => Number(p.branchId));
+        const resolvedIds = sids.map((s) => (huaSlots.has(s) ? stemTable[s] : s));
+        if (resolvedIds.some((id) => !id)) {
+            return { status: U, reasonCode: 'LUNAR_STEM_MISSING', matched: [], blocked: [] };
+        }
+        const starBranches = resolvedIds.map((id) => ({
+            id,
+            branches: (chart.byStarId?.[id] ?? []).map((h) => Number(h.palaceId)),
+        }));
+        const used = new Set();
+        const backtrack = (idx) => {
+            if (idx === targetBranches.length) return true;
+            const tb = targetBranches[idx];
+            for (let j = 0; j < starBranches.length; j += 1) {
+                if (!used.has(j) && starBranches[j].branches.includes(tb)) {
+                    used.add(j);
+                    if (backtrack(idx + 1)) return true;
+                    used.delete(j);
+                }
+            }
+            return false;
+        };
+        const hit = backtrack(0);
+        return {
+            status: hit ? M : N,
+            reasonCode: null,
+            matched: hit ? [{ leafPath: pathStr, palaces: targets, starIds: resolvedIds }] : [],
+            blocked: [],
+        };
+    }
+
+    if (
+        op === 'sole_major' ||
+        op === 'co_host_any_palace' ||
+        op === 'birth_stem' ||
+        op === 'birth_time' ||
+        op === 'gender' ||
+        op === 'relative_offset_branch' ||
+        op === 'palace_co_residence'
+    ) {
+        const extRes = evaluateExtAstTree(node, handle, {
+            ...options,
+            d3TuHoaActive: simGates.d3UnanimousLoc === true || simGates.d3AllTuHoa === true,
+            calendarBoundaryUncertain: calendarUncertain,
+        });
+        return {
+            status: extRes.status,
+            reasonCode: extRes.reasonCode ?? null,
+            matched: extRes.matched ?? [],
+            blocked: extRes.blocked ?? [],
+        };
+    }
+
+    if (node.at && typeof node.at === 'object' && typeof node.at.convention === 'string') {
+        const chosen = conventionAssignment[node.at.convention];
+        if (!chosen) {
+            return {
+                status: U,
+                reasonCode: `CONVENTION_UNAPPROVED:${node.at.convention}`,
+                matched: [],
+                blocked: [{ leafPath: pathStr, operand: node.at.convention, reasonCode: `CONVENTION_UNAPPROVED:${node.at.convention}` }],
+            };
+        }
+    }
+
+    const v1Res = evaluateFormationTree(node, { chart: chartCtx.chart, known: chartCtx.known, markersKnown }, conventionAssignment, pathStr);
+    return {
+        status: v1Res.status,
+        reasonCode: v1Res.blocked?.[0]?.reasonCode ?? null,
+        matched: v1Res.matched ?? [],
+        blocked: v1Res.blocked ?? [],
+    };
+}
+
+function evaluateSimulatedTree(tree, chartCtx, options, simGates, pathStr = '$') {
+    let nodes = 0;
+    const visit = (node, at, depth) => {
+        if (++nodes > TREE_LIMITS.nodes || depth > TREE_LIMITS.depth || !node || typeof node !== 'object' || Array.isArray(node)) {
+            return { status: U, matched: [], blocked: [{ leafPath: at, operand: 'tree', reasonCode: 'TREE_LIMIT_OR_SHAPE' }], reasonCodes: ['TREE_LIMIT_OR_SHAPE'] };
+        }
+        if (node.op === 'and' || node.op === 'or') {
+            const kids = (node.items ?? []).map((item, idx) => visit(item, `${at}.items[${idx}]`, depth + 1));
+            const status = node.op === 'and' ? kleeneAnd(kids.map((k) => k.status)) : kleeneOr(kids.map((k) => k.status));
+            return {
+                status,
+                matched: status === N ? [] : kids.filter((k) => k.status === M).flatMap((k) => k.matched),
+                blocked: status === U ? kids.filter((k) => k.status === U).flatMap((k) => k.blocked) : [],
+                reasonCodes: status === U ? [...new Set(kids.filter((k) => k.status === U).flatMap((k) => k.reasonCodes))] : [],
+            };
+        }
+        if (node.op === 'not') {
+            const kid = visit(node.item, `${at}.item`, depth + 1);
+            const status = kleeneNot(kid.status);
+            return {
+                status,
+                matched: [],
+                blocked: status === U ? kid.blocked : [],
+                reasonCodes: status === U ? kid.reasonCodes : [],
+            };
+        }
+        const leaf = evaluateSimulatedLeaf(node, chartCtx, options, simGates, at);
+        return {
+            status: leaf.status,
+            matched: leaf.matched,
+            blocked: leaf.blocked,
+            reasonCodes: leaf.reasonCode ? [leaf.reasonCode] : [],
+        };
+    };
+    return visit(tree, pathStr, 1);
+}
+
+function triToStatus(condStatus, exclStatus) {
+    if (condStatus === N) return 'DOES_NOT_APPLY';
+    if (condStatus === U) return 'UNRESOLVED';
+    if (!exclStatus || exclStatus === N) return 'APPLIES';
+    if (exclStatus === M) return 'EXCLUDED';
+    return 'UNRESOLVED';
+}
+
+function evaluateCandidateClosed(entry, def, chartCtx, options) {
+    const { handle, chart, calendarUncertain } = chartCtx;
+    const dyn = evaluateDynamicFormationLifecycle(entry.formationId, chart, {
+        calendarBoundaryUncertain: calendarUncertain,
+        lunarYearUncertain: calendarUncertain,
+    });
+
+    if (entry.catalogSource === 'catalogV1' || entry.catalogSource === 'catalogW1') {
+        const res = entry.catalogSource === 'catalogV1'
+            ? evaluateFormation(def.definitionId, handle, {
+                definitions: [def],
+                conventions: TRUSTED_FORMATION_CONVENTIONS,
+                sources: new Map([[def.definitionId, closedEvidenceFor(def)]]),
+            })
+            : null;
+        if (res) {
+            return {
+                structuralStatus: res.status,
+                conditionStatus: res.readings?.[0]?.condition?.status ?? null,
+                readingStatuses: res.readings.map((r) => ({ readingId: r.readingId, outcome: r.outcome })),
+                schoolProfileStatuses: null,
+                matchedFacts: res.matchedFacts,
+                blockedOperands: res.blockedOperands,
+                reasonCodes: res.reasonCodes,
+                dynamicLifecycleState: dyn.canonicalLifecycle?.primaryLifecycleState ?? 'UNRESOLVED',
+            };
+        }
+        // catalogW1 (dingfu-03)
+        const cond = evaluateFormationTree(def.readings[0].condition, { chart, known: chartCtx.known, markersKnown: chartCtx.markersKnown }, {});
+        const structuralStatus = triToStatus(cond.status, null);
+        return {
+            structuralStatus,
+            conditionStatus: cond.status,
+            readingStatuses: [{ readingId: def.readings[0].readingId, outcome: structuralStatus }],
+            schoolProfileStatuses: null,
+            matchedFacts: cond.matched,
+            blockedOperands: cond.blocked,
+            reasonCodes: structuralStatus === 'APPLIES' ? ['AI_NO_DECISION'] : [],
+            dynamicLifecycleState: dyn.canonicalLifecycle?.primaryLifecycleState ?? 'UNRESOLVED',
+        };
+    }
+
+    const ext = evaluateW1ExtFormation(def.definitionId, handle, {
+        calendarBoundaryUncertain: calendarUncertain,
+        lunarYearUncertain: calendarUncertain,
+    });
+    const schoolProfileStatuses = ext.profileResults
+        ? Object.fromEntries(Object.entries(ext.profileResults).map(([k, v]) => [k, v.status]))
+        : null;
+    return {
+        structuralStatus: ext.status,
+        conditionStatus: null,
+        readingStatuses: null,
+        schoolProfileStatuses,
+        matchedFacts: ext.matchedFacts ?? [],
+        blockedOperands: ext.blockedOperands ?? [],
+        reasonCodes: ext.reasonCodes ?? [],
+        dynamicLifecycleState: dyn.canonicalLifecycle?.primaryLifecycleState ?? 'UNRESOLVED',
+    };
+}
+
+function evaluateCandidateSimulated(entry, def, chartCtx, options, simGates) {
+    const { chart, calendarUncertain } = chartCtx;
+    const dyn = evaluateDynamicFormationLifecycle(entry.formationId, chart, {
+        calendarBoundaryUncertain: calendarUncertain,
+        lunarYearUncertain: calendarUncertain,
+        d3TuHoaActive: simGates.d3UnanimousLoc === true || simGates.d3AllTuHoa === true,
+        d1BrightnessActive: simGates.d1Brightness === true,
+        sp01MarkerActive: simGates.sp01Marker === true,
+        conventionAssignment: simGates.conventionAssignment ?? {},
+    });
+
+    if (def.readings) {
+        const readingRows = def.readings.map((r) => {
+            const cond = evaluateSimulatedTree(r.condition, chartCtx, options, simGates);
+            const excl = r.exclusion ? evaluateSimulatedTree(r.exclusion, chartCtx, options, simGates) : null;
+            const status = triToStatus(cond.status, excl?.status ?? null);
+            return {
+                readingId: r.readingId,
+                status,
+                condStatus: cond.status,
+                exclStatus: excl?.status ?? null,
+                matched: cond.matched,
+                blocked: [...cond.blocked, ...(excl?.blocked ?? [])],
+                reasonCodes: [...cond.reasonCodes, ...(excl?.reasonCodes ?? [])],
+            };
+        });
+        const uniqueOutcomes = [...new Set(readingRows.map((x) => x.status))];
+        let structuralStatus;
+        const reasonCodes = [...new Set(readingRows.flatMap((x) => x.reasonCodes))];
+        if (uniqueOutcomes.length === 1) {
+            structuralStatus = uniqueOutcomes[0];
+        } else if (def.readingRelation === 'GENUINE_CONTRADICTION') {
+            structuralStatus = 'CONTESTED';
+            reasonCodes.push('GENUINE_CONTRADICTION_READINGS');
+        } else {
+            structuralStatus = 'UNRESOLVED';
+            reasonCodes.push('SOURCE_DISAGREEMENT_OPEN');
+        }
+        // Check Q-19.5 / unresolved qualifiers when positive
+        if (structuralStatus === 'APPLIES' && Array.isArray(def.qualifiers) && def.qualifiers.length > 0) {
+            structuralStatus = 'UNRESOLVED';
+            reasonCodes.push('QUALIFIER_UNRESOLVED');
+        }
+        const evState = simGates.d2p8CompleteEvidence === true ? 'COMPLETE' : closedEvidenceFor(def).state;
+        if (structuralStatus === 'APPLIES' && evState !== 'COMPLETE') {
+            structuralStatus = 'UNRESOLVED';
+            reasonCodes.push(evState === 'CONFLICT' ? 'DEFINITION_DISPUTE' : 'SOURCE_EVIDENCE_INCOMPLETE');
+        }
+        if (entry.formationId === 'combo_32' && structuralStatus === 'APPLIES' && simGates.d5VcdBorrowing !== true) {
+            structuralStatus = 'UNRESOLVED';
+            reasonCodes.push('BLOCKED_CONTRACT:MDC-D5/1');
+        }
+        return {
+            structuralStatus,
+            conditionStatus: readingRows[0]?.condStatus ?? null,
+            readingStatuses: readingRows.map((x) => ({ readingId: x.readingId, outcome: x.status })),
+            schoolProfileStatuses: null,
+            matchedFacts: readingRows.flatMap((x) => x.matched),
+            blockedOperands: readingRows.flatMap((x) => x.blocked),
+            reasonCodes: [...new Set(reasonCodes)],
+            dynamicLifecycleState: dyn.canonicalLifecycle?.primaryLifecycleState ?? 'UNRESOLVED',
+        };
+    }
+
+    if (def.condition) {
+        const cond = evaluateSimulatedTree(def.condition, chartCtx, options, simGates);
+        const excl = def.exclusion ? evaluateSimulatedTree(def.exclusion, chartCtx, options, simGates) : null;
+        const structuralStatus = triToStatus(cond.status, excl?.status ?? null);
+        return {
+            structuralStatus,
+            conditionStatus: cond.status,
+            readingStatuses: null,
+            schoolProfileStatuses: null,
+            matchedFacts: cond.matched,
+            blockedOperands: [...cond.blocked, ...(excl?.blocked ?? [])],
+            reasonCodes: [...new Set([...cond.reasonCodes, ...(excl?.reasonCodes ?? [])])],
+            dynamicLifecycleState: dyn.canonicalLifecycle?.primaryLifecycleState ?? 'UNRESOLVED',
+        };
+    }
+
+    // DISPUTED_DUAL_PROFILE_24: evaluate each schoolProfile independently; never pick a silent winner!
+    const profileStatuses = {};
+    const statuses = [];
+    const matchedFacts = [];
+    const blockedOperands = [];
+    const reasonCodes = [];
+    for (const [pid, prof] of Object.entries(def.schoolProfiles ?? {})) {
+        const cond = evaluateSimulatedTree(prof.condition, chartCtx, options, simGates);
+        const excl = prof.exclusion ? evaluateSimulatedTree(prof.exclusion, chartCtx, options, simGates) : null;
+        const pStatus = triToStatus(cond.status, excl?.status ?? null);
+        profileStatuses[pid] = pStatus;
+        statuses.push(pStatus);
+        matchedFacts.push(...cond.matched);
+        blockedOperands.push(...cond.blocked, ...(excl?.blocked ?? []));
+        reasonCodes.push(...cond.reasonCodes, ...(excl?.reasonCodes ?? []));
+    }
+    const uniq = [...new Set(statuses)];
+    let structuralStatus;
+    if (uniq.length === 1 && uniq[0] === 'DOES_NOT_APPLY') {
+        structuralStatus = 'DOES_NOT_APPLY';
+    } else if (statuses.includes('APPLIES') && (statuses.includes('DOES_NOT_APPLY') || statuses.includes('EXCLUDED'))) {
+        structuralStatus = 'CONTESTED';
+        reasonCodes.push('SCHOOL_PROFILE_DISAGREEMENT');
+    } else if (uniq.length === 1 && uniq[0] === 'APPLIES') {
+        structuralStatus = simGates.d2Struct === true ? 'APPLIES' : 'UNRESOLVED';
+        if (structuralStatus === 'UNRESOLVED') reasonCodes.push('CONFLICT_HOLD_UNDECIDED');
+    } else {
+        structuralStatus = 'UNRESOLVED';
+        reasonCodes.push('SCHOOL_PROFILE_UNRESOLVED');
+    }
+    return {
+        structuralStatus,
+        conditionStatus: null,
+        readingStatuses: null,
+        schoolProfileStatuses: profileStatuses,
+        matchedFacts,
+        blockedOperands,
+        reasonCodes: [...new Set(reasonCodes)],
+        dynamicLifecycleState: dyn.canonicalLifecycle?.primaryLifecycleState ?? 'UNRESOLVED',
+    };
+}
+
+function buildFailClosedReadinessError(status, reasonCodes, formationKey = null) {
+    return deepFreeze({
+        schema: SCOPE006_READINESS_SCHEMA,
+        ok: false,
+        status,
+        formationId: formationKey ? String(formationKey) : null,
+        readinessStatus: status,
+        structuralStatus: status,
+        scope005PublicServingAllowed: false,
+        simulated: false,
+        publication: 'WITHHELD',
+        editorialRelease: 'WITHHELD',
+        interpretationAllowed: false,
+        scoring: 'NONE',
+        netting: false,
+        winner: null,
+        reasonCodes: [...new Set(reasonCodes)],
+    });
+}
+
+/**
+ * Evaluates a single formation from the 29-formation Scope-006 / Wave-4 readiness roster
+ * (Bucket A 3 + Bucket B 21 + Wave-4 Bucket C 5) on a real ENGINE_CAST chart or handle.
+ * Under default Scope-005 closure, `scope005PublicServingAllowed` is ALWAYS `false` and `publication` is ALWAYS `'WITHHELD'`.
+ */
+export function evaluateScope006FormationReadiness(formationIdOrDefId, chartOrHandle, options = {}) {
+    const optCheck = validateReadinessOptions(options, arguments.length);
+    if (!optCheck.ok) {
+        return buildFailClosedReadinessError(optCheck.status, optCheck.reasonCodes, formationIdOrDefId);
+    }
+    const cleanOptions = optCheck.value;
+    const entry = typeof formationIdOrDefId === 'string' ? ROSTER_BY_KEY.get(formationIdOrDefId) : null;
+    if (!entry) {
+        return buildFailClosedReadinessError('NOT_EVALUABLE', ['UNKNOWN_SCOPE006_FORMATION'], formationIdOrDefId);
+    }
+    const def = DEF_BY_KEY.get(entry.definitionId) ?? DEF_BY_KEY.get(entry.formationId);
+    if (!def) {
+        return buildFailClosedReadinessError('NOT_EVALUABLE', ['DEFINITION_MISSING'], entry.formationId);
+    }
+    const chartCtx = resolveChartInput(chartOrHandle, cleanOptions);
+    if (!chartCtx.ok) {
+        return buildFailClosedReadinessError(chartCtx.status, chartCtx.reasonCodes, entry.formationId);
+    }
+
+    const simGates = cleanOptions.simulatedScope006Gates ?? null;
+    const simulated = Boolean(simGates && typeof simGates === 'object');
+    const evalRes = simulated
+        ? evaluateCandidateSimulated(entry, def, chartCtx, cleanOptions, simGates)
+        : evaluateCandidateClosed(entry, def, chartCtx, cleanOptions);
+
+    const cach = cachStateOf({
+        definitionId: entry.definitionId,
+        status: evalRes.structuralStatus,
+        reasonCodes: evalRes.reasonCodes,
+        matchedAnchors: def.anchors ?? ['menh'],
+    });
+
+    const readinessStatus = simulated
+        ? (evalRes.structuralStatus === 'APPLIES'
+            ? (entry.editorialReviewStatus === 'WITHHELD_AI_NO_DECISION'
+                ? 'SIMULATED_STRUCTURAL_MATCH_WITHHELD_AI_NO_DECISION'
+                : 'SIMULATED_SCOPE006_READY_PENDING_CARBON_HIGH')
+            : `SIMULATED_${evalRes.structuralStatus}`)
+        : 'BLOCKED_SCOPE005_HOLD';
+
+    return deepFreeze({
+        schema: SCOPE006_READINESS_SCHEMA,
+        ok: true,
+        bucket: entry.bucket,
+        formationId: entry.formationId,
+        definitionId: entry.definitionId,
+        unitId: entry.unitId,
+        name: entry.name,
+        catalogSource: entry.catalogSource,
+        candidateSlug: entry.candidateSlug,
+        simulated,
+        calendarUncertain: chartCtx.calendarUncertain,
+        readinessStatus,
+        structuralStatus: evalRes.structuralStatus,
+        conditionStatus: evalRes.conditionStatus,
+        cachState: cach.cachState,
+        dynamicLifecycleState: evalRes.dynamicLifecycleState,
+        readingStatuses: evalRes.readingStatuses,
+        schoolProfileStatuses: evalRes.schoolProfileStatuses,
+        schoolDisagreementPreserved: entry.bucket === 'BUCKET_C_WAVE4' || evalRes.schoolProfileStatuses !== null || (evalRes.readingStatuses?.length ?? 0) > 1,
+        matchedFacts: evalRes.matchedFacts,
+        blockedOperands: evalRes.blockedOperands,
+        reasonCodes: [...new Set(evalRes.reasonCodes)],
+        scope005BlockingHolds: entry.scope005BlockingHolds,
+        blockingContracts: entry.blockingContracts,
+        editorialReviewStatus: entry.editorialReviewStatus,
+        witnessDivergenceNote: entry.witnessDivergenceNote,
+        scope005PublicServingAllowed: false,
+        publication: 'WITHHELD',
+        editorialRelease: 'WITHHELD',
+        interpretationAllowed: false,
+        scoring: 'NONE',
+        netting: false,
+        winner: null,
+    });
+}
+
+/**
+ * Evaluates a batch of Scope-006 / Wave-4 formations (defaults to all 29: 3 Bucket A + 21 Bucket B + 5 Wave-4 Bucket C)
+ * and runs `analyzeFormationSet` non-netting interaction checks.
+ */
+export function evaluateScope006ReadinessBatch(chartOrHandle, options = {}) {
+    const optCheck = validateReadinessOptions(options, arguments.length);
+    if (!optCheck.ok) {
+        return deepFreeze({
+            schema: SCOPE006_READINESS_SCHEMA,
+            ok: false,
+            status: optCheck.status,
+            reasonCodes: optCheck.reasonCodes,
+            results: [],
+            counts: { bucketA: 0, bucketB: 0, bucketCWave4: 0, total: 0 },
+            ...SCOPE006_GOVERNANCE_LOCKS,
+        });
+    }
+    const cleanOptions = optCheck.value;
+    const chartCtx = resolveChartInput(chartOrHandle, cleanOptions);
+    if (!chartCtx.ok) {
+        return deepFreeze({
+            schema: SCOPE006_READINESS_SCHEMA,
+            ok: false,
+            status: chartCtx.status,
+            reasonCodes: chartCtx.reasonCodes,
+            results: [],
+            counts: { bucketA: 0, bucketB: 0, bucketCWave4: 0, total: 0 },
+            ...SCOPE006_GOVERNANCE_LOCKS,
+        });
+    }
+
+    const requestedIds = Array.isArray(cleanOptions.formationIds) ? cleanOptions.formationIds : ALL_SCOPE006_FORMATION_IDS;
+    const seen = new Set();
+    for (const id of requestedIds) {
+        if (typeof id !== 'string' || !ROSTER_BY_KEY.has(id) || seen.has(id)) {
+            return deepFreeze({
+                schema: SCOPE006_READINESS_SCHEMA,
+                ok: false,
+                status: 'NOT_EVALUABLE',
+                reasonCodes: ['INVALID_FORMATION_ID_BATCH'],
+                results: [],
+                counts: { bucketA: 0, bucketB: 0, bucketCWave4: 0, total: 0 },
+                ...SCOPE006_GOVERNANCE_LOCKS,
+            });
+        }
+        seen.add(id);
+    }
+
+    const forwardOpts = {};
+    if (cleanOptions.calendarBoundaryUncertain === true) forwardOpts.calendarBoundaryUncertain = true;
+    if (cleanOptions.lunarYearUncertain === true) forwardOpts.lunarYearUncertain = true;
+    if (cleanOptions.simulatedScope006Gates) forwardOpts.simulatedScope006Gates = cleanOptions.simulatedScope006Gates;
+
+    const results = requestedIds.map((id) => evaluateScope006FormationReadiness(id, chartCtx.handle, forwardOpts));
+    const interactions = analyzeFormationSet(
+        results.map((r) => ({
+            definitionId: r.definitionId,
+            status: r.structuralStatus,
+            reasonCodes: r.reasonCodes,
+            matchedAnchors: [],
+        })),
+    );
+
+    const counts = {
+        bucketA: results.filter((r) => r.bucket === 'BUCKET_A').length,
+        bucketB: results.filter((r) => r.bucket === 'BUCKET_B').length,
+        bucketCWave4: results.filter((r) => r.bucket === 'BUCKET_C_WAVE4').length,
+        total: results.length,
+    };
+
+    return deepFreeze({
+        schema: SCOPE006_READINESS_SCHEMA,
+        ok: true,
+        status: 'EVALUATED',
+        simulated: Boolean(cleanOptions.simulatedScope006Gates),
+        calendarUncertain: chartCtx.calendarUncertain,
+        counts,
+        results,
+        interactions,
+        ...SCOPE006_GOVERNANCE_LOCKS,
+    });
+}
+
+/**
+ * Dedicated Wave-4 Bucket C non-serving prototype harness for the 5 contested / multi-axis formations:
+ * combo_32 (FD-02), combo_54 (FD-P3-54), combo_59 (FD-05), combo_02 (W3-DISP-01-COMBO_02), combo_16 (W3-DISP-06-COMBO_16).
+ */
+export function evaluateWave4BucketCPrototype(formationIdOrDefId, chartOrHandle, options = {}) {
+    const optCheck = validateReadinessOptions(options, arguments.length);
+    if (!optCheck.ok) {
+        return buildFailClosedReadinessError(optCheck.status, optCheck.reasonCodes, formationIdOrDefId);
+    }
+    const entry = typeof formationIdOrDefId === 'string' ? ROSTER_BY_KEY.get(formationIdOrDefId) : null;
+    if (!entry || entry.bucket !== 'BUCKET_C_WAVE4') {
+        return buildFailClosedReadinessError('NOT_EVALUABLE', ['NOT_A_WAVE4_BUCKET_C_FORMATION'], formationIdOrDefId);
+    }
+    const res = evaluateScope006FormationReadiness(entry.formationId, chartOrHandle, optCheck.value);
+    if (!res.ok) return res;
+
+    return deepFreeze({
+        ...res,
+        wave4Prototype: true,
+        multiAxisHoldVerified: true,
+        silentWinnerChosen: false,
+        ...SCOPE006_GOVERNANCE_LOCKS,
+    });
+}
+
+const HAN_CHAR_RE = /\p{Script=Han}/u;
+
+/**
+ * Pure Layer-3 structural verification of an authored candidate package (`candidate.authored.json`)
+ * against the Scope-006 readiness roster and shared catalog definition (zero fs, strictly Layer-3).
+ */
+export function verifyCandidatePackageStructuralPinning(pkg) {
+    const check = inspectSafePlainData(pkg, '$pkg', { nodes: 0, seen: new WeakSet() }, 0, false);
+    if (!check.ok || !pkg || typeof pkg !== 'object') {
+        return deepFreeze({ ok: false, reasonCodes: ['INVALID_CANDIDATE_PACKAGE'], ...SCOPE006_GOVERNANCE_LOCKS });
+    }
+    const reasons = [];
+    if (pkg.publication !== 'WITHHELD') reasons.push('PUBLICATION_MUST_BE_WITHHELD');
+    if (pkg.reviewStatus !== 'NOT_REVIEWED') reasons.push('REVIEW_STATUS_MUST_BE_NOT_REVIEWED');
+    if (pkg.interpretationAllowed !== false) reasons.push('INTERPRETATION_ALLOWED_MUST_BE_FALSE');
+
+    const cand = Array.isArray(pkg.candidates) && pkg.candidates.length === 1 ? pkg.candidates[0] : null;
+    if (!cand) {
+        return deepFreeze({ ok: false, reasonCodes: ['CANDIDATE_MISSING'], ...SCOPE006_GOVERNANCE_LOCKS });
+    }
+
+    const entry = ROSTER_BY_KEY.get(pkg.definitionRef?.formationId) ?? ROSTER_BY_KEY.get(cand.formationId);
+    if (!entry) reasons.push('UNKNOWN_ROSTER_FORMATION');
+
+    const refDig = pkg.definitionRef?.definitionDigestV1;
+    const candDig = cand.definitionDigestV1;
+    if (typeof refDig !== 'string' || !/^[0-9a-f]{64}$/.test(refDig)) reasons.push('DEFINITION_DIGEST_MISSING_OR_MALFORMED');
+    if (candDig !== refDig) reasons.push('CANDIDATE_DEFINITION_DIGEST_MISMATCH');
+
+    const def = entry ? DEF_BY_KEY.get(entry.definitionId) : null;
+    if (def && typeof def.definitionDigestV1 === 'string' && def.definitionDigestV1 !== refDig) {
+        reasons.push('EMBEDDED_CATALOG_DIGEST_MISMATCH');
+    }
+    if (entry && (pkg.definitionRef?.definitionId !== entry.definitionId || cand.definitionId !== entry.definitionId)) {
+        reasons.push('DEFINITION_ID_MISMATCH');
+    }
+
+    const sources = Array.isArray(pkg.sources) ? pkg.sources : [];
+    for (const s of sources) {
+        if (s?.hashMethod === 'LF_SPAN_NO_TERMINAL_LF') {
+            if (s.sourceAuthentication !== 'UNRESOLVED' || s.rights !== 'UNRESOLVED') {
+                reasons.push(`SOURCE_STATUS_MUST_BE_UNRESOLVED:${s.id}`);
+            }
+        }
+    }
+
+    const editorial = cand.editorial ?? {};
+    const fields = ['paragraphs', 'conditionVi', 'exclusionVi', 'cautionVi', 'detailVi', 'relationNoticeVi', 'attributionVi', 'sourceDisclosureVi'];
+    for (const f of fields) {
+        const val = editorial[f];
+        const text = Array.isArray(val) ? val.join('\n') : String(val ?? '');
+        if (!text.trim()) reasons.push(`EMPTY_EDITORIAL_FIELD:${f}`);
+        if (HAN_CHAR_RE.test(text)) reasons.push(`HAN_CHAR_LEAKED:${f}`);
+    }
+
+    return deepFreeze({
+        ok: reasons.length === 0,
+        formationId: entry?.formationId ?? cand.formationId ?? null,
+        definitionId: entry?.definitionId ?? cand.definitionId ?? null,
+        bucket: entry?.bucket ?? pkg.eligibilityBucket ?? null,
+        definitionDigestV1: refDig ?? null,
+        reasonCodes: reasons,
+        ...SCOPE006_GOVERNANCE_LOCKS,
+    });
+}
