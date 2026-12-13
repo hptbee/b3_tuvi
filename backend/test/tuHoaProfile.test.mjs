@@ -158,6 +158,8 @@ test('T-12 module is not wired into src or scripts', () => {
             if (p.replaceAll('\\', '/').endsWith('/backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js')) {
                 const src = fs.readFileSync(p, 'utf8');
                 assert.equal(src.includes('RUNTIME_ENGINE'), false, 'catalogW1Ext.js must not reference RUNTIME_ENGINE');
+                assert.equal(src.includes('tuHoaCarrier'), false, 'catalogW1Ext.js must not import tuHoaCarrier');
+                assert.equal(src.includes('TU_HOA_PROFILE_IDS'), false, 'catalogW1Ext.js must not import TU_HOA_PROFILE_IDS');
                 continue;
             }
             // Authority-gated shared Tu Hoa / Phi Tinh structural runtime (MDC-D3-TUHOA/1) reads pinned profile helpers without activating public routes.
