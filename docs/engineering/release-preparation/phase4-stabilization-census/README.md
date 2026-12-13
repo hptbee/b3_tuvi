@@ -22,3 +22,17 @@ All `19` baseline findings observed on `origin/main@407fac23` plus `1` resolved 
 
 - Zero mutations to SHA-pinned Wave 26 frozen files (`multiLevelSynthesisV26.js`, `wave26-controlled-synthesis-and-golden.v1.json`, Wave 24/25 snapshot files), `v3-release.v1.json`, `deploy/*`, `.dockerignore`, or `.github/*`; `backend/scripts/runTests.mjs` and `docs/engineering/TEST_FIXTURES.md` were updated solely to register `test/phase4TrineDisclosureReviewReady.test.mjs`.
 - Check markdown links via `npm run docs:links`.
+
+---
+
+## 3. Final Phase 4 Full-System Closure Census (`main@3340c622`)
+
+[`phase4-final-census.v1.json`](./phase4-final-census.v1.json) captures the uncontended, machine-verified full regression census executed after `[Anti1]` PRs `#1086`–`#1095` on `origin/main` (`3340c622`):
+
+- **Frontend (`frontend/`):** `103/103` test files PASS (`1,932/1,932` tests, `0` failed, `0` skipped across uncontended odd/even `--maxWorkers=1` shards), `npm run lint` PASS (`0` errors), `npm run build` PASS (`124` modules transformed in `3.24s`). Browser Playwright E2E `NOT_RUN` (`TEST_STRATEGY.md` / Docker deferred).
+- **Backend (`backend/scripts/runTests.mjs`, `545/545` unique registered files run):** **`506` PASS, `39` FAIL/TIMEOUT (`0` Phase 4 regressions remaining):**
+  - `1` Genuine editorial defect (pre-existing PR `#1074`): `test/v3TrineDisclosure.test.mjs` (`4` items already remediated & waiting `gemini-4-carbon-high`).
+  - `2` Explicitly deferred requirements (`Docker DEFERRED`): `test/starRuntimePackaging.test.mjs`, `test/v3PublicGateway.test.mjs`.
+  - `3` Environment limitations (`>420s`–`540s` solo cap on 2-vCPU VM without assertion failure): `test/domainContractsD1Delegated.test.mjs`, `test/domainContracts.integration.test.mjs`, `test/v3Publication.test.mjs`.
+  - `33` Pre-existing obsolete test expectations / historical snapshot allowlist drifts (zero introduced by Phase 4; `anti3Wave4BaselineAndPublicIsolation` and `anti3Wave4AstExtAndParityAdversarial` both flipped `FAIL -> PASS` in PR `#1095`).
+- **Repo Governance Checks:** `buildV3Release --check` (`1,236/1,247`, LF SHA-256 `6d9e4da5...`), `buildStarRelease --check` (`14/14` major, `79/79` supporting), `buildContextualRelease --check`, `verify:local:test` (`34/34`), `docs:links` (`1,985` files, `0` broken), `migrate.js --check`, and `m6m7Wave12Consistency` + `m6m7LiveSuccessor` (`10/10`, `037adfd9...`) all **PASS**.

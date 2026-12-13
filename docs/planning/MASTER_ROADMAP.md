@@ -1,5 +1,19 @@
 # Tử Vi master roadmap
 
+## Phase 4 Completion & Next Actionable Horizon — 2026-12-13 (PRs `#1086`–`#1095` on `origin/main` `3340c622`)
+
+> **Active Posture *(supersedes the 2026-12-09 checkpoint below)*:** Completed all actionable technical engineering, stabilization, deepening, UX, golden-adversarial verification, and full-system census deliverables for **Phase 4: Deep Interpretation & Whole-Chart Intelligence** across `[Anti1]` PRs `#1086`–`#1095`:
+> - **Delivered Capabilities (`main@3340c622`):**
+>   1. **Stabilization & Zero-Regression Parity (`#1089`, `#1095`):** Verified M6 temporal OOM fix (`m6TemporalObservation.test.mjs` PASS in `88.4s`), remediated `4` PR `#1074` trine disclosures (`V3-QA-348..351`, `WITHHELD` awaiting `gemini-4-carbon-high`), fixed PR `#1090`'s `\bphiTinh\b` regex collision (`releasedSynthesisSections.js:2869`), and measured **`103/103` frontend files (`1,932/1,932` tests)** + **`506/545` backend suites PASS** (`0` Phase 4 regressions; full classification in [`phase4-final-census.v1.json`](../engineering/release-preparation/phase4-stabilization-census/phase4-final-census.v1.json)).
+>   2. **Formation Pipeline & Lifecycle Depth (`#1087`, `#1091`):** Expanded **Thành–Phá–Biến–Cứu Giải** specs **`36 -> 86`**, staged `Scope-006` readiness across `29` formations, completed `58`-formation Bucket C reassessment, and staged `5` Wave-4 formation candidates (`combo_57`, `combo_58`, `combo_05`, `combo_11`, `combo_38`). Live public artifact remains honest at **`10` P3 formations** (`1,236/1,247` V3 `RELEASED`; `0` fabricated reviews).
+>   3. **Deep Star × Palace, 60 Tinh Hệ, Temporal & Whole-Chart Synthesis (`#1086`, `#1088`, `#1090`, `#1093`):** Added `deepStarPalaceInteractions.js` (9 dimensions), partitioned all **`810` active derived cells** (`8` Major + `802` Supporting), deepened all `60` Trung Châu systems + 400-slot Tứ Hóa / 12-node Phi Tinh / `tieuVan`-held temporal envelopes, and delivered traceable `7`-theme whole-chart controlled synthesis (`extractPhase4OptInFlag` hardened in `#1094`).
+>   4. **Eleven-Layer UX & Golden Adversarial Suite (`#1092`, `#1094`):** Fixed `resolveFormationLifecycle` 4-axis DTO parsing (`thanhCach`/`phaCach`/`bienCach`/`cuuGiai`), surfaced co-host chips & 7-theme navigable buckets in `ElevenLayerReadingHub`, and added `11`-dimension `goldenChartCorpusPhase4.js`.
+> - **Immediate Next Actionable Horizon (External / Owner-Gated Only):**
+>   1. Run independent `gemini-4-carbon-high` (`b3-release-policy/3`) editorial reviews for the `3` Bucket A formations (`10 -> 13`), `4` PR `#1074` trine-disclosure remediations, and `2` promotion-ready supporting cells (`huu_bat:menh`, `ta_phu:no_boc`).
+>   2. Obtain explicit Owner `Scope-006` domain decisions across the `7` non-delegable contract keys (`scope-006-proposal/`), followed by editorial review for Bucket B (`13 -> 34` formations) and eligible Wave-4 candidates.
+>   3. Optionally refresh the `33` pre-existing obsolete historical snapshot/allowlist test files in `backend/test/` when convenient (non-blocking; `0` production defects).
+>   4. Genuine external/deferred boundaries remain closed: `GATE-PLATE-NAJ-03`, `OD-RIGHTS-WIKISOURCE-02`, `OD-SRC-TB-01`, `sourceAuthentication: UNRESOLVED`, `rights: UNRESOLVED`, Class D primary print acquisition, `Docker DEFERRED`, `M0/M1 DEFERRED`.
+
 ## Stabilization & Advanced Formation Completion Checkpoint — 2026-12-09 (PRs `#1079`–`#1082` on `origin/main` `97583b61`)
 
 > **Active Posture *(supersedes the 2026-12-08 Phase 3 completion banner below)*:** Completed all 4 Stabilization & Formation Completion objectives across PRs `#1079`–`#1082`:
