@@ -40,6 +40,39 @@ import {
     WAVE25_COMBO01_BREAKER_AST,
     evaluateWave25Combo01TuPhu,
 } from '../private/trungChau60/wave24FormationsReconciliation.js';
+import { prepSynthetic } from './fixtures/formationsV3Charts.mjs';
+import { listCatalogStars } from '../src/engine/starCatalog.js';
+
+const CATALOG_STAR_BY_ID = new Map(listCatalogStars().map((s) => [s.starId, s]));
+function perturbChart(baseChart, mutator) {
+    const copy = structuredClone(baseChart);
+    mutator(copy);
+    const byStarId = {};
+    for (const p of copy.palaces) {
+        p.id = String(p.branchId);
+        const normalizedStars = [];
+        for (const st of p.stars) {
+            const cat = CATALOG_STAR_BY_ID.get(st.starId);
+            const category = st.category ?? cat?.category ?? 'phu_tinh';
+            const cleanStar = {
+                ...st,
+                starId: st.starId,
+                displayName: st.displayName ?? cat?.displayName ?? st.starId,
+                category,
+                palaceId: p.id,
+                instanceId: `${st.starId}@${p.id}`,
+                brightness: st.brightness ?? null,
+                list: st.list ?? (category === 'chinh_tinh' ? 'major' : 'good'),
+            };
+            normalizedStars.push(cleanStar);
+            if (!byStarId[cleanStar.starId]) byStarId[cleanStar.starId] = [];
+            byStarId[cleanStar.starId].push(structuredClone(cleanStar));
+        }
+        p.stars = normalizedStars;
+    }
+    copy.byStarId = byStarId;
+    return copy;
+}
 
 const WITNESS_1977 = castWitnessChart({ year: 1977, month: 6, day: 23, hour: 8, gender: 1 }).chart;
 const WITNESS_1984 = castWitnessChart({ year: 1984, month: 4, day: 18, hour: 1, gender: 1 }).chart;
@@ -196,13 +229,26 @@ test('Shared AST evaluator handles extended operators, boundary policies, and st
     assert.equal(singleFlankOnly.status, N);
 });
 
-test('Shared 9-state lifecycleEngine covers all 23 TB + 7 W1 + 6 flagship specs and enforces all invariants', () => {
+test('Shared 9-state lifecycleEngine covers all 86 formations (75 shared + 2 split + 9 D-7) and enforces all invariants', () => {
     assert.equal(CANONICAL_FORMATION_LIFECYCLE_STATES.length, 9);
-    assert.equal(SHARED_DECLARATIVE_PHASE_SPECS.length, 36);
+    assert.equal(SHARED_DECLARATIVE_PHASE_SPECS.length, 86);
 
     const coveredIds = new Set(SHARED_DECLARATIVE_PHASE_SPECS.map((s) => s.formationId));
+    assert.equal(coveredIds.size, 86, 'all 86 declarative phase specs must have unique formationIds');
     for (const m of [...FORMATION_LIFECYCLE_METADATA_23, ...FORMATION_LIFECYCLE_METADATA_W1_7]) {
         assert.ok(coveredIds.has(m.combinationId), `missing declarative phase spec for ${m.combinationId}`);
+    }
+    for (const d of [
+        ...TRUSTED_FORMATION_DEFINITIONS,
+        ...FORMATION_DEFINITIONS_W1_PURE_7,
+        ...FORMATION_DEFINITIONS_W1_EXT_33,
+        ...TEMPORAL_D7_ISOLATED_FORMATIONS_9,
+    ]) {
+        assert.ok(coveredIds.has(d.formationId), `missing declarative phase spec for catalog entry ${d.formationId}`);
+    }
+    assert.ok(coveredIds.has('combo_41a') && coveredIds.has('combo_41b'), 'split combo_41a & combo_41b must both be covered');
+    for (const excl of EXCLUDED_DEPRECATED_UNREACHABLE_FORMATIONS_7) {
+        assert.equal(coveredIds.has(excl.formationId), false, `excluded formation ${excl.formationId} must not be in lifecycle specs`);
     }
     assert.ok(coveredIds.has('dingfu-03'), 'tai_loc_giap_ma:1 (dingfu-03) must be covered');
 
@@ -399,6 +445,228 @@ test('A010: TREE_LIMITS (maxDepth: 8, maxNodes: 64), cycle guard, Kleene short-c
     const tbDyn = evaluateDynamicFormationLifecycle('combo_07', WITNESS_1977);
     assert.equal(tbDyn.found, true);
     assert.deepEqual(tbDyn.explainability.missingPredicates, ['FD-V07:base:NO_MATCH', 'FD-V07:establishment:NO_MATCH']);
+});
+
+test('evalNode supports undefined_set (UNDEFINED_SOURCE_SET) and cluster (min starIds in zone)', () => {
+    const undefRes = evaluateExtAstTree(
+        { op: 'undefined_set', label: 'Sát tinh', evidenceRef: 'test:undef' },
+        WITNESS_1977
+    );
+    assert.equal(undefRes.status, U);
+    assert.equal(undefRes.reasonCode, 'UNDEFINED_SOURCE_SET');
+    assert.equal(undefRes.blocked[0]?.operand, 'Sát tinh');
+
+    const satSet = ['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh'];
+    const clusterAst = { op: 'cluster', target: 'menh', starIds: satSet, at: 'tam_phuong_tu_chinh', min: 2, setRef: 'synthetic' };
+
+    const hitHandle = prepSynthetic({ menh: 1, stars: { 5: { bad: ['Hỏa Tinh'] }, 7: { bad: ['Kình Dương'] } }, castStarIds: satSet }).prepared.handle;
+    const hitRes = evaluateExtAstTree(clusterAst, hitHandle);
+    assert.equal(hitRes.status, M);
+    assert.equal(hitRes.count, 2);
+
+    const missHandle = prepSynthetic({ menh: 1, stars: { 5: { bad: ['Hỏa Tinh'] }, 2: { bad: ['Kình Dương'] } }, castStarIds: satSet }).prepared.handle;
+    assert.equal(evaluateExtAstTree(clusterAst, missHandle).status, N);
+
+    const unknownHandle = prepSynthetic({ menh: 1, stars: { 5: { bad: ['Hỏa Tinh'] } } }).prepared.handle;
+    const unkRes = evaluateExtAstTree(clusterAst, unknownHandle);
+    assert.equal(unkRes.status, U);
+    assert.equal(unkRes.reasonCode, 'STAR_PLACEMENT_MISSING');
+
+    const convRes = evaluateExtAstTree({ ...clusterAst, at: { convention: 'CONV-HOI-HOP-ZONE' } }, hitHandle);
+    assert.equal(convRes.status, U);
+    assert.equal(convRes.reasonCode, 'UNAPPROVED_CONVENTION');
+
+    const convMatched = evaluateExtAstTree(
+        { ...clusterAst, at: { convention: 'CONV-HOI-HOP-ZONE' } },
+        hitHandle,
+        { conventionAssignment: { 'CONV-HOI-HOP-ZONE': 'tam_phuong_tu_chinh' } }
+    );
+    assert.equal(convMatched.status, M);
+
+    const invalidMin = evaluateExtAstTree({ ...clusterAst, min: 5 }, hitHandle);
+    assert.equal(invalidMin.status, U);
+    assert.equal(invalidMin.reasonCode, 'INVALID_LEAF');
+
+    const tuHoaCluster = evaluateExtAstTree(
+        { op: 'cluster', target: 'menh', starIds: ['hoa_loc', 'loc_ton'], at: 'tam_phuong_tu_chinh', min: 2, setRef: 'loc' },
+        WITNESS_1977
+    );
+    assert.equal(tuHoaCluster.status, U);
+    assert.equal(tuHoaCluster.reasonCode, 'BLOCKED_OPERAND:tu_hoa');
+});
+
+test('All 86 lifecycle specs evaluate deterministically across witness charts without UNKNOWN_OP, AST_LIMIT_EXCEEDED, or INVALID_LIFECYCLE_INPUT', () => {
+    for (const chart of [WITNESS_1977, WITNESS_1984, WITNESS_1988]) {
+        for (const spec of SHARED_DECLARATIVE_PHASE_SPECS) {
+            const res = evaluateDynamicFormationLifecycle(spec.formationId, chart);
+            assert.equal(res.found, true, spec.formationId);
+            assert.equal(res.scoring, 'NONE', spec.formationId);
+            assert.equal(res.netting, false, spec.formationId);
+            assert.equal(res.precedence, 'NONE', spec.formationId);
+            assert.equal(res.interpretationAllowed, false, spec.formationId);
+            assert.equal(res.canonicalLifecycle.reasonCodes.includes('UNKNOWN_OP'), false, spec.formationId);
+            assert.equal(res.canonicalLifecycle.reasonCodes.includes('AST_LIMIT_EXCEEDED'), false, spec.formationId);
+            assert.equal(res.canonicalLifecycle.reasonCodes.includes('INVALID_LIFECYCLE_INPUT'), false, spec.formationId);
+        }
+    }
+    for (const alias of ['FD-V05B', 'FD-V07B', 'FD-C60B', 'WF24-41A', 'WF24-41B']) {
+        assert.equal(evaluateDynamicFormationLifecycle(alias, WITNESS_1977).found, true, `alias ${alias}`);
+    }
+});
+
+test('Fixed flagship specs (combo_44, combo_41a, combo_46) and split combo_41b match canonical sources and real witness charts', () => {
+    // 1. combo_44 aligns with W3-GATED-02-COMBO_44 / w1_tongyuan_D.txt:L40 (zero A3-SPEC-WM22-11 drift)
+    const c44PosChart = castWitnessChart({ year: 1972, month: 6, day: 20, hour: 0, gender: 1 }).chart;
+    const c44Closed = evaluateDynamicFormationLifecycle('combo_44', c44PosChart);
+    assert.equal(c44Closed.canonicalLifecycle.axes.baseStructure.satisfied, true);
+    assert.equal(c44Closed.canonicalLifecycle.axes.fullSatisfaction.status, U);
+    assert.equal(c44Closed.canonicalLifecycle.primaryLifecycleState, 'EXPLICITLY_UNRESOLVED');
+    assert.ok(c44Closed.canonicalLifecycle.reasonCodes.includes('BLOCKED_OPERAND:tu_hoa'));
+    assert.ok(c44Closed.explainability.evidenceRefs.some((r) => r.includes('w1_tongyuan_D.txt:L40')));
+    assert.equal(c44Closed.explainability.evidenceRefs.some((r) => r.includes('A3-SPEC-WM22-11')), false);
+
+    const c44NearMiss = castWitnessChart({ year: 1970, month: 1, day: 5, hour: 8, gender: 1 }).chart;
+    assert.equal(evaluateDynamicFormationLifecycle('combo_44', c44NearMiss).canonicalLifecycle.primaryLifecycleState, 'NOT_APPLICABLE');
+
+    // 2. combo_41a (Tứ Mộ + host-scoped Không/Kiếp & Hóa Kỵ + transform_duong_hoa_tumo; zero A3-SPEC-WM22-10 drift)
+    const c41PosChart = castWitnessChart({ year: 1974, month: 1, day: 1, hour: 0, gender: 1 }).chart;
+    const c41aPosClosed = evaluateDynamicFormationLifecycle('combo_41a', c41PosChart);
+    assert.equal(c41aPosClosed.explainability.evidenceRefs.some((r) => r.includes('A3-SPEC-WM22-10')), false);
+    assert.equal(c41aPosClosed.canonicalLifecycle.axes.baseStructure.satisfied, true);
+    assert.equal(c41aPosClosed.canonicalLifecycle.axes.fullSatisfaction.satisfied, true);
+    assert.ok(c41aPosClosed.canonicalLifecycle.activeStates.includes('FULLY_SATISFIED_THANH_CACH'));
+    assert.equal(c41aPosClosed.canonicalLifecycle.axes.breaker.status, U); // D-3 inactive on hoa_ky
+    assert.equal(c41aPosClosed.canonicalLifecycle.primaryLifecycleState, 'EXPLICITLY_UNRESOLVED');
+
+    const c41aPosD3 = evaluateDynamicFormationLifecycle('combo_41a', c41PosChart, { d3TuHoaActive: true });
+    assert.ok(c41aPosD3.canonicalLifecycle.activeStates.includes('FULLY_SATISFIED_THANH_CACH'));
+    assert.ok(c41aPosD3.canonicalLifecycle.reasonCodes.includes('D3_NON_LOC_NOT_AUTHORIZED'));
+
+    const c41BrkChart = castWitnessChart({ year: 1975, month: 9, day: 10, hour: 10, gender: 1 }).chart;
+    const c41aBrk = evaluateDynamicFormationLifecycle('combo_41a', c41BrkChart);
+    assert.equal(c41aBrk.canonicalLifecycle.primaryLifecycleState, 'FORMATION_BROKEN_PHA_CACH');
+    assert.ok(c41aBrk.explainability.disruptingConditions.includes('combo_41a:breaker_host_scoped'));
+
+    const duongHoaHostClean = perturbChart(c41PosChart, (c) => {
+        for (const p of c.palaces) {
+            p.stars = p.stars.filter((s) => s.starId !== 'dia_khong' && s.starId !== 'dia_kiep' && s.starId !== 'hoa_tinh');
+            if (p.functionId === 'menh') p.stars.push({ starId: 'hoa_tinh', category: 'phu_tinh' });
+            if (p.functionId === 'thien_di') {
+                p.stars.push({ starId: 'dia_khong', category: 'phu_tinh' }, { starId: 'dia_kiep', category: 'phu_tinh' });
+            }
+        }
+    });
+    const c41aBien = evaluateDynamicFormationLifecycle('combo_41a', duongHoaHostClean);
+    assert.equal(c41aBien.canonicalLifecycle.primaryLifecycleState, 'FORMATION_TRANSFORMED_BIEN_CACH');
+    assert.ok(c41aBien.explainability.transformationConditions.includes('combo_41a:transform_duong_hoa_tumo'));
+
+    // 3. combo_41b (Mã Đầu Đới Tiễn Ngọ variant) cleanly separated from combo_41a
+    const c41bPosChart = castWitnessChart({ year: 1976, month: 5, day: 12, hour: 22, gender: 1 }).chart;
+    assert.equal(evaluateDynamicFormationLifecycle('combo_41a', c41bPosChart).canonicalLifecycle.primaryLifecycleState, 'NOT_APPLICABLE');
+    assert.equal(evaluateDynamicFormationLifecycle('combo_41b', c41PosChart).canonicalLifecycle.primaryLifecycleState, 'NOT_APPLICABLE');
+
+    const c41bPosD3 = evaluateDynamicFormationLifecycle('combo_41b', c41bPosChart, { d3TuHoaActive: true });
+    assert.ok(c41bPosD3.canonicalLifecycle.activeStates.includes('FULLY_SATISFIED_THANH_CACH'));
+    assert.ok(c41bPosD3.canonicalLifecycle.reasonCodes.includes('D3_NON_LOC_NOT_AUTHORIZED'));
+
+    const c41bBrkChart = castWitnessChart({ year: 1976, month: 5, day: 2, hour: 22, gender: 1 }).chart;
+    const c41bBrkClosed = evaluateDynamicFormationLifecycle('combo_41b', c41bBrkChart);
+    assert.ok(c41bBrkClosed.canonicalLifecycle.activeStates.includes('BASE_STRUCTURAL_PRESENT'));
+    assert.ok(c41bBrkClosed.canonicalLifecycle.activeStates.includes('PARTIALLY_SATISFIED'));
+    assert.equal(c41bBrkClosed.canonicalLifecycle.axes.breaker.status, U);
+
+    // 4. combo_46 (co_host_any_palace + 12-palace Ngọ/Tuất+Kình/Đà breaker; zero A3-SPEC-WM22-12 drift)
+    const c46Same = evaluateDynamicFormationLifecycle('combo_46', castWitnessChart({ year: 1971, month: 2, day: 15, hour: 12, gender: 1 }).chart);
+    assert.equal(c46Same.canonicalLifecycle.primaryLifecycleState, 'FORMATION_BROKEN_PHA_CACH');
+    assert.ok(c46Same.explainability.evidenceRefs.some((r) => r.includes('A3-W16-COMBO46-PARITY')));
+    assert.equal(c46Same.explainability.evidenceRefs.some((r) => r.includes('A3-SPEC-WM22-12')), false);
+
+    const c46Trine = evaluateDynamicFormationLifecycle('combo_46', castWitnessChart({ year: 1971, month: 8, day: 15, hour: 4, gender: 1 }).chart);
+    assert.equal(c46Trine.canonicalLifecycle.primaryLifecycleState, 'FORMATION_BROKEN_PHA_CACH');
+
+    const c46Outside = evaluateDynamicFormationLifecycle('combo_46', castWitnessChart({ year: 1970, month: 1, day: 5, hour: 12, gender: 1 }).chart);
+    assert.equal(c46Outside.canonicalLifecycle.primaryLifecycleState, 'FULLY_SATISFIED_THANH_CACH');
+});
+
+test('All 13 capture_bound/unsourced_peer formations never produce FULLY_SATISFIED_THANH_CACH, and all 9 D-7 temporal formations fail closed', () => {
+    const captureAndUnsourced = [
+        { id: 'combo_08', reason: 'CAPTURE_BOUND_NO_VERBATIM_SPAN', chart: prepSynthetic({ menh: 1, stars: { 1: { good: ['Thiên Lương'] }, 7: { major: ['Thái Dương'] } } }).prepared.handle },
+        { id: 'combo_20', reason: 'CAPTURE_BOUND_NO_VERBATIM_SPAN', chart: prepSynthetic({ menh: 9, stars: { 9: { major: ['Liêm Trinh'] } } }).prepared.handle },
+        { id: 'combo_24', reason: 'CAPTURE_BOUND_NO_VERBATIM_SPAN', chart: prepSynthetic({ menh: 2, stars: { 1: { bad: ['Kình Dương'] }, 3: { bad: ['Đà La'] } } }).prepared.handle },
+        { id: 'combo_29', reason: 'CAPTURE_BOUND_NO_VERBATIM_SPAN', chart: prepSynthetic({ menh: 3, stars: { 3: { major: ['Tham Lang'], bad: ['Đà La'] } } }).prepared.handle },
+        { id: 'combo_39', reason: 'CAPTURE_BOUND_NO_VERBATIM_SPAN', chart: prepSynthetic({ menh: 7, stars: { 7: { major: ['Thiên Lương'] } } }).prepared.handle },
+        { id: 'combo_40', reason: 'CAPTURE_BOUND_NO_VERBATIM_SPAN', chart: prepSynthetic({ menh: 1, stars: { 1: { major: ['Phá Quân'] } } }).prepared.handle },
+        { id: 'combo_43', reason: 'CAPTURE_BOUND_NO_VERBATIM_SPAN', chart: WITNESS_1977 },
+        { id: 'combo_49', reason: 'CAPTURE_BOUND_NO_VERBATIM_SPAN', chart: prepSynthetic({ menh: 1, stars: { 1: { major: ['Cự Môn'] } } }).prepared.handle },
+        { id: 'combo_57', reason: 'UNSOURCED_PEER_NO_PRIMARY_SPAN', chart: prepSynthetic({ menh: 2, stars: { 1: { bad: ['Địa Không'] }, 3: { bad: ['Địa Kiếp'] } } }).prepared.handle },
+        { id: 'combo_58', reason: 'UNSOURCED_PEER_NO_PRIMARY_SPAN', chart: prepSynthetic({ menh: 2, stars: { 1: { bad: ['Kình Dương'] }, 3: { bad: ['Đà La'] } } }).prepared.handle },
+        { id: 'combo_60', reason: 'CAPTURE_BOUND_NO_VERBATIM_SPAN', chart: prepSynthetic({ menh: 10, stars: { 10: { major: ['Cự Môn', 'Thiên Cơ'] } } }).prepared.handle },
+        { id: 'combo_61', reason: 'CAPTURE_BOUND_NO_VERBATIM_SPAN', chart: prepSynthetic({ menh: 1, stars: { 1: { major: ['Thái Âm'] } } }).prepared.handle },
+        { id: 'combo_63', reason: 'CAPTURE_BOUND_NO_VERBATIM_SPAN', chart: prepSynthetic({ menh: 1, stars: { 2: { major: ['Tử Vi'] } }, castStarIds: ['tu_vi', 'thien_co', 'thai_duong', 'vu_khuc', 'thien_dong', 'liem_trinh', 'thien_phu', 'thai_am', 'tham_lang', 'cu_mon', 'thien_tuong', 'thien_luong', 'that_sat', 'pha_quan'] }).prepared.handle },
+    ];
+    for (const item of captureAndUnsourced) {
+        const res = evaluateDynamicFormationLifecycle(item.id, item.chart);
+        assert.equal(res.found, true, item.id);
+        assert.equal(res.canonicalLifecycle.activeStates.includes('FULLY_SATISFIED_THANH_CACH'), false, `${item.id} must never reach THANH_CACH`);
+        assert.equal(res.canonicalLifecycle.primaryLifecycleState, 'EXPLICITLY_UNRESOLVED', item.id);
+        assert.ok(res.canonicalLifecycle.reasonCodes.includes(item.reason), `${item.id} missing ${item.reason}`);
+    }
+    const nonMatchingHandle = prepSynthetic({ menh: 6, stars: {} }).prepared.handle;
+    assert.equal(evaluateDynamicFormationLifecycle('combo_29', nonMatchingHandle).canonicalLifecycle.primaryLifecycleState, 'NOT_APPLICABLE');
+    assert.equal(evaluateDynamicFormationLifecycle('combo_40', nonMatchingHandle).canonicalLifecycle.primaryLifecycleState, 'NOT_APPLICABLE');
+
+    for (const t of TEMPORAL_D7_ISOLATED_FORMATIONS_9) {
+        const res = evaluateDynamicFormationLifecycle(t.formationId, WITNESS_1977);
+        assert.equal(res.found, true, t.formationId);
+        assert.equal(res.canonicalLifecycle.primaryLifecycleState, 'EXPLICITLY_UNRESOLVED', t.formationId);
+        assert.ok(res.canonicalLifecycle.reasonCodes.includes('BLOCKED_OPERAND:temporal_limit'), t.formationId);
+        assert.ok(res.canonicalLifecycle.axes.unresolved.blockingContracts.includes('MDC-D7/1'), t.formationId);
+        assert.equal(res.explainability.authorizationStatus, 'GATED_MDC_D7', t.formationId);
+    }
+});
+
+test('formation-master-inventory.v1.json reconciles 92 formations, 10 RELEASED, dingfu-03 WITHHELD, and valid locators/aliases', () => {
+    const invPath = fileURLToPath(new URL('../../docs/engineering/release-preparation/formation-completion-2026-12/formation-master-inventory.v1.json', import.meta.url));
+    const mdPath = fileURLToPath(new URL('../../docs/engineering/release-preparation/formation-completion-2026-12/FORMATION_MASTER_INVENTORY.md', import.meta.url));
+    const relPath = fileURLToPath(new URL('../src/knowledge/v3Release/v3-release.v1.json', import.meta.url));
+    const invRaw = readFileSync(invPath);
+    const mdRaw = readFileSync(mdPath);
+    assert.equal(invRaw.includes(0x0d), false, 'CRLF in formation-master-inventory.v1.json');
+    assert.equal(mdRaw.includes(0x0d), false, 'CRLF in FORMATION_MASTER_INVENTORY.md');
+
+    const inv = JSON.parse(invRaw.toString('utf8'));
+    const rel = JSON.parse(readFileSync(relPath, 'utf8'));
+    assert.equal(inv.formations.length, 92);
+    assert.equal(new Set(inv.formations.map((e) => e.canonicalId)).size, 92);
+
+    const releasedInInv = inv.formations.filter((e) => e.releaseStatus === 'RELEASED');
+    assert.equal(releasedInInv.length, 10);
+    const withheldInInv = inv.formations.filter((e) => e.releaseStatus === 'WITHHELD');
+    assert.deepEqual(withheldInInv.map((e) => e.canonicalId), ['dingfu-03']);
+
+    const v3P3 = rel.candidates
+        .map((c) => ({ unitId: Buffer.from(c.candidateId.replace(/^v3u-/, ''), 'base64').toString('utf8'), publication: c.publication }))
+        .filter((x) => x.unitId.startsWith('P3:'));
+    assert.equal(v3P3.filter((x) => x.publication === 'released').length, 10);
+    assert.deepEqual(v3P3.filter((x) => x.publication === 'withheld').map((x) => x.unitId), ['P3:formation:tai_loc_giap_ma:1']);
+
+    const c55 = inv.formations.find((e) => e.canonicalId === 'combo_55');
+    assert.equal(c55.releaseStatus, 'RELEASED');
+    assert.equal(c55.evidenceQuality, 'T1_VERBATIM_SPAN_PINNED');
+    assert.equal(c55.primarySourceLocator, 'docs/knowledge/passages/nhat-le-trung-thien/span.txt (phu-giai/70)');
+
+    const d22 = inv.formations.find((e) => e.canonicalId === 'dinggui-22');
+    assert.ok(d22.primarySourceLocator.includes('w1_tongyuan_E.txt:L198'));
+    assert.equal(d22.primarySourceLocator.includes('w1_tongyuan_D.txt:L160'), false);
+
+    for (const qId of ['combo_06', 'combo_09']) {
+        assert.equal(inv.formations.find((e) => e.canonicalId === qId).lifecycleStatus.pha, 'SUPPORTED');
+    }
+    for (const def of FORMATION_DEFINITIONS_W1_EXT_33) {
+        const e = inv.formations.find((x) => x.canonicalId === def.formationId);
+        assert.ok(e && e.aliases.includes(def.definitionId), `missing alias ${def.definitionId} on ${def.formationId}`);
+    }
+    assert.ok(inv.reconciliation.astStatusNote.includes('86 declarative phase specs'));
 });
 
 test('Hygiene: zero CRLF and zero backend/private imports in new/modified backend/src modules', () => {

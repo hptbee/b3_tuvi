@@ -1,8 +1,8 @@
 // Shared Canonical Formation Lifecycle Engine (`b3.formationsV3.lifecycle-engine/1`).
 // Promotes the 9-state non-netted multi-axis Thanh-Pha-Bien-Cuu Giai lifecycle state engine
-// and declarative phase specs covering all 23 source-backed Tan Bien formations, all 7 Ming W1
-// pure-geometry formations (including all 10+ released formations and tai_loc_giap_ma:1 / dingfu-03),
-// and 6 key promoted W1/Wave formations (36 declarative phase specs total).
+// and declarative phase specs covering all 86 non-excluded tracked formations:
+// 75 shared executable natal formations (36 catalogV1/V2 + 7 W1 pure + 32 non-temporal W1 ext),
+// 2 split combo_41 variants (combo_41a, combo_41b), and 9 D-7 temporal formations (combo_21 + dingza-01..08).
 //
 // Pure ESM module: zero node:fs I/O, zero private-layer imports, zero numeric scoring or polarity
 // netting, interpretationAllowed strictly false.
@@ -11,7 +11,12 @@ import { types } from 'node:util';
 import { PALACE_FUNCTION_ORDER } from '../../../engine/palaceCatalog.js';
 import { TRUSTED_FORMATION_DEFINITIONS } from './catalogV1.js';
 import { FORMATION_DEFINITIONS_W1_PURE_7 } from './catalogW1.js';
-import { evaluateExtAstTree, resolveExtAstContext, FORMATION_DEFINITIONS_W1_EXT_33 } from './catalogW1Ext.js';
+import {
+    evaluateExtAstTree,
+    resolveExtAstContext,
+    FORMATION_DEFINITIONS_W1_EXT_33,
+    TEMPORAL_D7_ISOLATED_FORMATIONS_9,
+} from './catalogW1Ext.js';
 import {
     FORMATION_LIFECYCLE_METADATA_23,
     FORMATION_LIFECYCLE_METADATA_W1_7,
@@ -104,11 +109,11 @@ function isPlainRecord(value) {
     return proto === Object.prototype || proto === null;
 }
 
-function hasHostileDescriptors(obj, seen = new WeakSet(), depth = 0) {
+function hasHostileDescriptors(obj, active = new WeakSet(), depth = 0, budget = { count: 0 }) {
     if (obj === null || typeof obj !== 'object') return false;
-    if (types.isProxy(obj) || depth > 12) return true;
-    if (seen.has(obj)) return true;
-    seen.add(obj);
+    if (types.isProxy(obj) || depth > 12 || ++budget.count > 2048) return true;
+    if (active.has(obj)) return true;
+    active.add(obj);
     try {
         if (!Array.isArray(obj)) {
             const proto = Object.getPrototypeOf(obj);
@@ -121,12 +126,14 @@ function hasHostileDescriptors(obj, seen = new WeakSet(), depth = 0) {
             if (!d || d.get !== undefined || d.set !== undefined) return true;
             if (!Array.isArray(obj) && !d.enumerable) return true;
             if (d.value !== null && typeof d.value === 'object') {
-                if (hasHostileDescriptors(d.value, seen, depth + 1)) return true;
+                if (hasHostileDescriptors(d.value, active, depth + 1, budget)) return true;
             }
         }
         return false;
     } catch {
         return true;
+    } finally {
+        active.delete(obj);
     }
 }
 
@@ -312,7 +319,7 @@ export function computeCanonicalLifecycleState(rawInput) {
     const baseUnresolved = baseStructure.specified && baseStructure.status === U;
     const baseNoMatch = baseStructure.specified && baseStructure.status === N;
 
-    const estMatch = establishment.specified && establishment.status === M;
+    const estMatch = establishment.specified && establishment.status === M && establishment.sourceSupported;
     const estNoMatch = establishment.specified && establishment.status === N;
     const estUnresolved = establishment.specified && establishment.status === U;
 
@@ -624,7 +631,7 @@ export function computeCanonicalLifecycleState(rawInput) {
 }
 
 // ============================================================================
-// Shared Declarative Phase Specs (36 formations: 23 Tan Bien + 7 W1 + 6 promoted)
+// Shared Declarative Phase Specs (86 formations: 75 shared executable + 2 split + 9 D-7)
 // ============================================================================
 
 function phaseSpec({ predicateId, ast, sourceSupported = true, evidenceRefs = [], blockingContracts = [] }) {
@@ -926,10 +933,133 @@ const FLAGSHIP_PHASE_SPECS = [
         school: 'TRUNG_CHAU',
         anchors: ['menh'],
         phases: {
-            baseStructure: phaseSpec({ predicateId: 'combo_41a:base', ast: { op: 'and', items: [{ op: 'branch', target: 'menh', branches: ['Thìn', 'Tuất', 'Sửu', 'Mùi'] }, { op: 'stars_in_zone', target: 'menh', starIds: ['kinh_duong'], at: 'target', quantifier: 'all' }] }, evidenceRefs: ['A3-SPEC-WM22-10#base'] }),
-            establishment: phaseSpec({ predicateId: 'combo_41a:establishment', ast: { op: 'and', items: [{ op: 'branch', target: 'menh', branches: ['Thìn', 'Tuất', 'Sửu', 'Mùi'] }, { op: 'stars_in_zone', target: 'menh', starIds: ['kinh_duong'], at: 'target', quantifier: 'all' }, { op: 'stars_in_zone', target: 'menh', starIds: ['tu_vi', 'thien_phu', 'loc_ton', 'ta_phu', 'huu_bat'], at: 'tam_phuong_tu_chinh', quantifier: 'any' }] }, evidenceRefs: ['A3-SPEC-WM22-10#establishment'] }),
+            baseStructure: phaseSpec({
+                predicateId: 'combo_41a:base',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'menh', branches: ['Sửu', 'Thìn', 'Mùi', 'Tuất'] },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['kinh_duong'], at: 'target', quantifier: 'all' },
+                    ],
+                },
+                evidenceRefs: [
+                    'A3-W16-COMBO41-SPLIT#combo_41a_establishment',
+                    'docs/knowledge/passages/kinh-duong-nhap-mieu/span.txt',
+                    'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L48',
+                ],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'combo_41a:establishment',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'menh', branches: ['Sửu', 'Thìn', 'Mùi', 'Tuất'] },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['kinh_duong'], at: 'target', quantifier: 'all' },
+                    ],
+                },
+                evidenceRefs: [
+                    'A3-W16-COMBO41-SPLIT#combo_41a_establishment',
+                    'docs/knowledge/passages/kinh-duong-nhap-mieu/span.txt',
+                    'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L48',
+                ],
+            }),
             reinforcement: null,
-            breaker: phaseSpec({ predicateId: 'combo_41a:breaker', ast: { op: 'and', items: [{ op: 'branch', target: 'menh', branches: ['Thìn', 'Tuất', 'Sửu', 'Mùi'] }, { op: 'stars_in_zone', target: 'menh', starIds: ['kinh_duong'], at: 'target', quantifier: 'all' }, { op: 'stars_in_zone', target: 'menh', starIds: ['hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep'], at: 'tam_phuong_tu_chinh', quantifier: 'any' }] }, evidenceRefs: ['A3-SPEC-WM22-10#breaker'] }),
+            breaker: phaseSpec({
+                predicateId: 'combo_41a:breaker_host_scoped',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'menh', branches: ['Sửu', 'Thìn', 'Mùi', 'Tuất'] },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['kinh_duong'], at: 'target', quantifier: 'all' },
+                        {
+                            op: 'or',
+                            items: [
+                                { op: 'stars_in_zone', target: 'menh', starIds: ['dia_khong', 'dia_kiep'], at: 'target', quantifier: 'any' },
+                                { op: 'tu_hoa_on_star', huaId: 'hoa_ky', target: 'menh', at: 'target' },
+                            ],
+                        },
+                    ],
+                },
+                evidenceRefs: [
+                    'A3-W16-COMBO41-SPLIT#combo_41a_breaker_host_scoped',
+                    'docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws1-7913704.txt:L32',
+                ],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            transformation: phaseSpec({
+                predicateId: 'combo_41a:transform_duong_hoa_tumo',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'menh', branches: ['Sửu', 'Thìn', 'Mùi', 'Tuất'] },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['kinh_duong', 'hoa_tinh'], at: 'target', quantifier: 'all' },
+                        { op: 'not', item: { op: 'stars_in_zone', target: 'menh', starIds: ['dia_khong', 'dia_kiep'], at: 'target', quantifier: 'any' } },
+                    ],
+                },
+                evidenceRefs: [
+                    'A3-W16-COMBO41-SPLIT#combo_41a_duong_hoa_tumo_transform',
+                    'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt:L163-164',
+                    'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:L128',
+                ],
+            }),
+            rescue: null,
+        },
+    },
+    {
+        formationId: 'combo_41b',
+        definitionId: 'WF24-41B',
+        name: 'Mã Đầu Đới Tiễn',
+        school: 'QUANSHU_MING_W1',
+        anchors: ['menh'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'combo_41b:base',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'menh', branches: ['Ngọ'] },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['kinh_duong'], at: 'target', quantifier: 'all' },
+                    ],
+                },
+                evidenceRefs: [
+                    'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L108-109',
+                    'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:L79-80',
+                ],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'combo_41b:establishment',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'menh', branches: ['Ngọ'] },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['kinh_duong'], at: 'target', quantifier: 'all' },
+                        { op: 'birth_stem', stems: ['Bính', 'Mậu'], mode: 'include' },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['thien_dong', 'tham_lang'], at: 'tam_phuong_tu_chinh', quantifier: 'any' },
+                    ],
+                },
+                evidenceRefs: [
+                    'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L108-109',
+                    'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:L88',
+                    'A3-SPEC-WM22-12#establishment',
+                ],
+            }),
+            reinforcement: null,
+            breaker: phaseSpec({
+                predicateId: 'combo_41b:breaker',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'menh', branches: ['Ngọ'] },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['kinh_duong'], at: 'target', quantifier: 'all' },
+                        { op: 'tu_hoa_on_star', huaId: 'hoa_ky', target: 'menh', at: 'target' },
+                    ],
+                },
+                evidenceRefs: [
+                    'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:L79-80',
+                    'A3-SPEC-WM22-12#breaker',
+                ],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
             transformation: null,
             rescue: null,
         },
@@ -941,12 +1071,48 @@ const FLAGSHIP_PHASE_SPECS = [
         school: 'W1_QUANSHU',
         anchors: ['menh'],
         phases: {
-            baseStructure: phaseSpec({ predicateId: 'combo_44:base', ast: { op: 'stars_in_zone', target: 'menh', starIds: ['tu_vi'], at: 'target', quantifier: 'all' }, evidenceRefs: ['A3-SPEC-WM22-11#base'] }),
-            establishment: phaseSpec({ predicateId: 'combo_44:establishment', ast: { op: 'and', items: [{ op: 'stars_in_zone', target: 'menh', starIds: ['tu_vi'], at: 'target', quantifier: 'all' }, { op: 'stars_in_zone', target: 'menh', starIds: ['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep'], at: 'tam_phuong_tu_chinh', quantifier: 'any' }] }, evidenceRefs: ['A3-SPEC-WM22-11#establishment'] }),
+            baseStructure: phaseSpec({
+                predicateId: 'combo_44:base',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['tu_vi'], at: 'target', quantifier: 'all' },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['kinh_duong', 'da_la'], at: 'tam_phuong_tu_chinh', quantifier: 'all' },
+                    ],
+                },
+                evidenceRefs: [
+                    'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:L40',
+                    'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:L217-218',
+                    'W3-GATED-02-COMBO_44',
+                ],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'combo_44:establishment',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['tu_vi'], at: 'target', quantifier: 'all' },
+                        {
+                            op: 'or',
+                            items: [
+                                { op: 'tu_hoa_on_star', huaId: 'hoa_quyen', sourceStarId: 'tu_vi', target: 'menh' },
+                                { op: 'tu_hoa_on_star', huaId: 'hoa_loc', sourceStarId: 'tu_vi', target: 'menh' },
+                            ],
+                        },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['kinh_duong', 'da_la'], at: 'tam_phuong_tu_chinh', quantifier: 'all' },
+                    ],
+                },
+                evidenceRefs: [
+                    'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:L40',
+                    'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:L217-218',
+                    'W3-GATED-02-COMBO_44',
+                ],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
             reinforcement: null,
             breaker: null,
-            transformation: phaseSpec({ predicateId: 'combo_44:transformation', ast: { op: 'and', items: [{ op: 'stars_in_zone', target: 'menh', starIds: ['tu_vi'], at: 'target', quantifier: 'all' }, { op: 'stars_in_zone', target: 'menh', starIds: ['ta_phu', 'huu_bat'], at: 'tam_phuong_tu_chinh', quantifier: 'all' }] }, evidenceRefs: ['A3-SPEC-WM22-11#transformation'] }),
-            rescue: phaseSpec({ predicateId: 'combo_44:rescue', ast: { op: 'and', items: [{ op: 'stars_in_zone', target: 'menh', starIds: ['tu_vi'], at: 'target', quantifier: 'all' }, { op: 'stars_in_zone', target: 'menh', starIds: ['ta_phu', 'huu_bat'], at: 'tam_phuong_tu_chinh', quantifier: 'all' }, { op: 'stars_in_zone', target: 'menh', starIds: ['loc_ton'], at: 'tam_phuong_tu_chinh', quantifier: 'all' }] }, evidenceRefs: ['A3-SPEC-WM22-11#rescue'] }),
+            transformation: null,
+            rescue: null,
         },
     },
     {
@@ -956,10 +1122,22 @@ const FLAGSHIP_PHASE_SPECS = [
         school: 'W1_QUANSHU',
         anchors: ['menh'],
         phases: {
-            baseStructure: phaseSpec({ predicateId: 'combo_46:base', ast: { op: 'co_host_any_palace', starIds: ['van_khuc', 'cu_mon'], quantifier: 'all' }, evidenceRefs: ['A3-SPEC-WM22-12#base'] }),
-            establishment: phaseSpec({ predicateId: 'combo_46:establishment', ast: { op: 'co_host_any_palace', starIds: ['van_khuc', 'cu_mon'], quantifier: 'all', branches: ['Ngọ', 'Tuất'] }, evidenceRefs: ['A3-SPEC-WM22-12#establishment'] }),
+            baseStructure: phaseSpec({
+                predicateId: 'combo_46:base',
+                ast: { op: 'co_host_any_palace', starIds: ['van_khuc', 'cu_mon'], quantifier: 'all' },
+                evidenceRefs: ['A3-W16-COMBO46-PARITY#establishment_any_palace', 'WS1:365,367'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'combo_46:establishment',
+                ast: { op: 'co_host_any_palace', starIds: ['van_khuc', 'cu_mon'], quantifier: 'all' },
+                evidenceRefs: ['A3-W16-COMBO46-PARITY#establishment_any_palace', 'WS1:365,367'],
+            }),
             reinforcement: null,
-            breaker: phaseSpec({ predicateId: 'combo_46:breaker', ast: buildCombo46Breaker12PalaceTptcAst(), evidenceRefs: ['A3-SPEC-WM22-12#breaker'] }),
+            breaker: phaseSpec({
+                predicateId: 'combo_46:breaker_12_palace_tptc',
+                ast: buildCombo46Breaker12PalaceTptcAst(),
+                evidenceRefs: ['A3-W16-COMBO46-PARITY#breaker_existing_12_palace_tptc_ast', 'WS1:365,367', 'IZ2:403'],
+            }),
             transformation: null,
             rescue: null,
         },
@@ -969,6 +1147,7 @@ const FLAGSHIP_PHASE_SPECS = [
 // Derive remaining source-backed Tan Bien formations from FORMATION_LIFECYCLE_METADATA_23 + TRUSTED_FORMATION_DEFINITIONS
 const FLAGSHIP_IDS = new Set(FLAGSHIP_PHASE_SPECS.map((s) => s.formationId));
 const DEF_BY_ID = new Map(TRUSTED_FORMATION_DEFINITIONS.map((d) => [d.definitionId, d]));
+const W1_EXT_BY_ID = new Map(FORMATION_DEFINITIONS_W1_EXT_33.map((d) => [d.formationId, d]));
 
 const DERIVED_TB_PHASE_SPECS = FORMATION_LIFECYCLE_METADATA_23
     .filter((meta) => !FLAGSHIP_IDS.has(meta.combinationId))
@@ -1012,15 +1191,1482 @@ const DERIVED_TB_PHASE_SPECS = FORMATION_LIFECYCLE_METADATA_23
         };
     });
 
+// Safe-Gated 7 remaining from FORMATION_DEFINITIONS_SAFE_GATED_9 (combo_15, combo_44 are in FLAGSHIP_PHASE_SPECS)
+const SAFE_GATED_REMAINING_SPECS = [
+    {
+        formationId: 'combo_45',
+        definitionId: 'W3-GATED-03-COMBO_45',
+        name: 'Nhật Nguyệt Tật Ách',
+        school: 'W1_QUANSHU',
+        anchors: ['tat_ach'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'combo_45:base',
+                ast: { op: 'stars_in_zone', target: 'tat_ach', starIds: ['thai_duong', 'thai_am'], at: 'target', quantifier: 'any' },
+                evidenceRefs: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:L152', 'W3-GATED-03-COMBO_45'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'combo_45:establishment',
+                ast: W1_EXT_BY_ID.get('combo_45').condition,
+                evidenceRefs: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:L152', 'W3-GATED-03-COMBO_45'],
+                blockingContracts: ['SP-01'],
+            }),
+            reinforcement: null,
+            breaker: null,
+            transformation: null,
+            rescue: null,
+        },
+    },
+    {
+        formationId: 'dinggui-01',
+        definitionId: 'W3-GATED-04-DINGGUI-01',
+        name: 'Nhật Nguyệt Giáp Mệnh',
+        school: 'W1_QUANSHU',
+        anchors: ['menh', 'than'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'dinggui-01:base',
+                ast: { op: 'flank_split', target: 'menh', starIds: ['thai_duong', 'thai_am'] },
+                evidenceRefs: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L35', 'w1_gusui_F.txt:L33-36'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'dinggui-01:establishment',
+                ast: W1_EXT_BY_ID.get('dinggui-01').condition,
+                evidenceRefs: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L35', 'w1_gusui_F.txt:L33-36', 'W3-GATED-04-DINGGUI-01'],
+                blockingContracts: ['SP-01'],
+            }),
+            reinforcement: null,
+            breaker: null,
+            transformation: null,
+            rescue: null,
+        },
+    },
+    {
+        formationId: 'dinggui-22',
+        definitionId: 'W3-GATED-05-DINGGUI-22',
+        name: 'Quyền Lộc Sinh Phùng',
+        school: 'W1_QUANSHU',
+        anchors: ['menh'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'dinggui-22:base',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'tu_hoa_on_star', huaId: 'hoa_quyen', sourceStarId: null, target: 'menh' },
+                        { op: 'tu_hoa_on_star', huaId: 'hoa_loc', sourceStarId: null, target: 'menh' },
+                    ],
+                },
+                evidenceRefs: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L47', 'W3-GATED-05-DINGGUI-22'],
+                blockingContracts: ['MDC-D3/1#L-10'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'dinggui-22:establishment',
+                ast: W1_EXT_BY_ID.get('dinggui-22').condition,
+                evidenceRefs: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L47', 'W3-GATED-05-DINGGUI-22'],
+                blockingContracts: ['MDC-D1-D6/1#D1', 'MDC-D3/1#L-10'],
+            }),
+            reinforcement: null,
+            breaker: null,
+            transformation: null,
+            rescue: null,
+        },
+    },
+    {
+        formationId: 'dingpin-01',
+        definitionId: 'W3-GATED-06-DINGPIN-01',
+        name: 'Sinh Bất Phùng Thời',
+        school: 'W1_QUANSHU',
+        anchors: ['menh'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'dingpin-01:base',
+                ast: { op: 'stars_in_zone', target: 'menh', starIds: ['liem_trinh'], at: 'target', quantifier: 'all' },
+                evidenceRefs: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L52', 'W3-GATED-06-DINGPIN-01'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'dingpin-01:establishment',
+                ast: W1_EXT_BY_ID.get('dingpin-01').condition,
+                evidenceRefs: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L52', 'W3-GATED-06-DINGPIN-01'],
+                blockingContracts: ['SP-01'],
+            }),
+            reinforcement: null,
+            breaker: null,
+            transformation: null,
+            rescue: null,
+        },
+    },
+    {
+        formationId: 'dingpin-05',
+        definitionId: 'W3-GATED-07-DINGPIN-05',
+        name: 'Tài Dữ Tù Cừu',
+        school: 'W1_QUANSHU',
+        anchors: ['menh', 'than'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'dingpin-05:base',
+                ast: { op: 'stars_in_zone', target: 'menh', starIds: ['vu_khuc', 'liem_trinh'], at: 'target', quantifier: 'any' },
+                evidenceRefs: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L54', 'W3-GATED-07-DINGPIN-05'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'dingpin-05:establishment',
+                ast: W1_EXT_BY_ID.get('dingpin-05').condition,
+                evidenceRefs: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L54', 'W3-GATED-07-DINGPIN-05'],
+            }),
+            reinforcement: null,
+            breaker: null,
+            transformation: null,
+            rescue: null,
+        },
+    },
+    {
+        formationId: 'dingpin-06',
+        definitionId: 'W3-GATED-08-DINGPIN-06',
+        name: 'Nhất Sinh Cô Bần',
+        school: 'W1_QUANSHU',
+        anchors: ['menh'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'dingpin-06:base',
+                ast: { op: 'stars_in_zone', target: 'menh', starIds: ['pha_quan'], at: 'target', quantifier: 'all' },
+                evidenceRefs: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L54', 'W3-GATED-08-DINGPIN-06'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'dingpin-06:establishment',
+                ast: W1_EXT_BY_ID.get('dingpin-06').condition,
+                evidenceRefs: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L54', 'W3-GATED-08-DINGPIN-06'],
+                blockingContracts: ['MDC-D1-D6/1#D1'],
+            }),
+            reinforcement: null,
+            breaker: null,
+            transformation: null,
+            rescue: null,
+        },
+    },
+    {
+        formationId: 'dingpin-08',
+        definitionId: 'W3-GATED-09-DINGPIN-08',
+        name: 'Lưỡng Trùng Hoa Cái',
+        school: 'W1_QUANSHU',
+        anchors: ['menh'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'dingpin-08:base',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['loc_ton'], at: 'target', quantifier: 'all' },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['dia_khong', 'dia_kiep'], at: 'target', quantifier: 'any' },
+                    ],
+                },
+                evidenceRefs: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L55', 'W3-GATED-09-DINGPIN-08'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'dingpin-08:establishment',
+                ast: W1_EXT_BY_ID.get('dingpin-08').condition,
+                evidenceRefs: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L55', 'W3-GATED-09-DINGPIN-08'],
+                blockingContracts: ['MDC-D3/1#L-10'],
+            }),
+            reinforcement: null,
+            breaker: null,
+            transformation: null,
+            rescue: null,
+        },
+    },
+];
+
+// Remaining 20 Disputed Natal Specs from FORMATION_DEFINITIONS_DISPUTED_24
+// (combo_10, combo_22, combo_46 are in FLAGSHIP_PHASE_SPECS; combo_21 is in TEMPORAL_D7_PHASE_SPECS_9)
+const DISPUTED_REMAINING_20_SPECS = [
+    {
+        formationId: 'combo_02',
+        definitionId: 'W3-DISP-01-COMBO_02',
+        name: 'Tử Phủ Vũ Tướng',
+        school: 'DUAL_SCHOOL_W1_AND_TRUNG_CHAU',
+        anchors: ['menh'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'combo_02:base',
+                ast: { op: 'stars_in_zone', target: 'menh', starIds: ['tu_vi', 'thien_phu', 'vu_khuc', 'thien_tuong'], at: 'tam_phuong_tu_chinh', quantifier: 'all' },
+                evidenceRefs: ['w1_tongyuan_D.txt:L29', 'w1_gusui_F.txt:L118-119', 'WF12-01'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'combo_02:establishment',
+                ast: W1_EXT_BY_ID.get('combo_02').schoolProfiles.W1_QUANSHU.condition,
+                evidenceRefs: ['w1_tongyuan_D.txt:L29', 'W3-DISP-01-COMBO_02#W1_QUANSHU'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            reinforcement: phaseSpec({
+                predicateId: 'combo_02:reinforcement',
+                ast: { op: 'stars_in_zone', target: 'menh', starIds: ['loc_ton'], at: 'tam_phuong_tu_chinh', quantifier: 'all' },
+                evidenceRefs: ['w1_tongyuan_D.txt:L29', 'WF12-01#SUPPORTING_WEALTH'],
+            }),
+            breaker: phaseSpec({
+                predicateId: 'combo_02:breaker',
+                ast: {
+                    op: 'or',
+                    items: [
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep'], at: 'target', quantifier: 'any' },
+                        { op: 'cluster', target: 'menh', starIds: ['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep'], at: 'tam_phuong_tu_chinh', min: 2, setRef: 'luc_sat' },
+                        { op: 'tu_hoa', starIds: ['hoa_ky'], target: 'menh', at: 'tam_phuong_tu_chinh' },
+                    ],
+                },
+                evidenceRefs: ['WF12-01#BRK_01_LUC_SAT_AND_BRK_02_HOA_KY'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            transformation: phaseSpec({
+                predicateId: 'combo_02:transformation_xuong_khuc_khoa',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['van_xuong', 'van_khuc'], at: 'tam_phuong_tu_chinh', quantifier: 'all' },
+                        { op: 'tu_hoa', starIds: ['hoa_khoa'], target: 'menh', at: 'tam_phuong_tu_chinh' },
+                        { op: 'not', item: { op: 'stars_in_zone', target: 'menh', starIds: ['ta_phu', 'huu_bat'], at: 'tam_phuong_tu_chinh', quantifier: 'all' } },
+                    ],
+                },
+                evidenceRefs: ['WF12-01#TRANS_SPECIALIST_XUONG_KHUC_KHOA_AUTONOMY'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            rescue: phaseSpec({
+                predicateId: 'combo_02:rescue_ta_huu_loc',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['ta_phu', 'huu_bat'], at: 'tam_phuong_tu_chinh', quantifier: 'all' },
+                        {
+                            op: 'or',
+                            items: [
+                                { op: 'stars_in_zone', target: 'menh', starIds: ['loc_ton'], at: 'tam_phuong_tu_chinh', quantifier: 'all' },
+                                { op: 'tu_hoa', starIds: ['hoa_loc'], target: 'menh', at: 'tam_phuong_tu_chinh' },
+                            ],
+                        },
+                        { op: 'not', item: { op: 'stars_in_zone', target: 'menh', starIds: ['dia_khong', 'dia_kiep'], at: 'target', quantifier: 'any' } },
+                    ],
+                },
+                evidenceRefs: ['WF12-01#RST_TA_HUU_LOC_CONTAINMENT'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+        },
+    },
+    {
+        formationId: 'combo_04',
+        definitionId: 'W3-DISP-02-COMBO_04',
+        name: 'Sát Phá Tham',
+        school: 'DUAL_SCHOOL_W1_AND_TRUNG_CHAU',
+        anchors: ['menh'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'combo_04:base',
+                ast: { op: 'stars_in_zone', target: 'menh', starIds: ['that_sat', 'pha_quan', 'tham_lang'], at: 'tam_hop', quantifier: 'all' },
+                evidenceRefs: ['w1_gusui_F.txt:L125-126', 'w1_gusui_G.txt:L157', 'WF12-02'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'combo_04:establishment',
+                ast: W1_EXT_BY_ID.get('combo_04').schoolProfiles.W1_QUANSHU.condition,
+                evidenceRefs: ['W3-DISP-02-COMBO_04#W1_QUANSHU'],
+                blockingContracts: ['MDC-D1-D6/1#D1', 'MDC-D7/1'],
+            }),
+            reinforcement: null,
+            breaker: phaseSpec({
+                predicateId: 'combo_04:breaker',
+                ast: {
+                    op: 'or',
+                    items: [
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh'], at: 'tam_phuong_tu_chinh', quantifier: 'any' },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['dia_khong', 'dia_kiep'], at: 'target', quantifier: 'any' },
+                        { op: 'cluster', target: 'menh', starIds: ['dia_khong', 'dia_kiep'], at: 'tam_phuong_tu_chinh', min: 2, setRef: 'khong_kiep' },
+                        { op: 'tu_hoa', starIds: ['hoa_ky'], target: 'menh', at: 'tam_phuong_tu_chinh' },
+                    ],
+                },
+                evidenceRefs: ['w1_gusui_F.txt:L71', 'WF12-02#BRK_01_02_03'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            transformation: null,
+            rescue: phaseSpec({
+                predicateId: 'combo_04:rescue_tu_tuong_loc_ton',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['that_sat'], at: 'target', quantifier: 'all' },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['tu_vi', 'thien_tuong'], at: 'tam_phuong_tu_chinh', quantifier: 'any' },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['loc_ton'], at: 'tam_phuong_tu_chinh', quantifier: 'all' },
+                        { op: 'not', item: { op: 'stars_in_zone', target: 'menh', starIds: ['dia_khong', 'dia_kiep'], at: 'target', quantifier: 'any' } },
+                    ],
+                },
+                evidenceRefs: ['w1_tongyuan_E.txt:L101', 'WF12-02#RST_01'],
+            }),
+        },
+    },
+    {
+        formationId: 'combo_13',
+        definitionId: 'W3-DISP-04-COMBO_13',
+        name: 'Hỏa Tham',
+        school: 'DUAL_SCHOOL_W1_AND_TRUNG_CHAU',
+        anchors: ['menh'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'combo_13:base',
+                ast: { op: 'stars_in_zone', target: 'menh', starIds: ['tham_lang', 'hoa_tinh'], at: 'tam_hop', quantifier: 'all' },
+                evidenceRefs: ['w1_tongyuan_E.txt:L29', 'w1_gusui_F.txt:L104-105', 'WF12-04'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'combo_13:establishment',
+                ast: W1_EXT_BY_ID.get('combo_13').schoolProfiles.W1_QUANSHU.condition,
+                evidenceRefs: ['w1_gusui_F.txt:L104-105', 'w1_dingju_C.txt:L43', 'W3-DISP-04-COMBO_13#W1_QUANSHU'],
+                blockingContracts: ['MDC-D1-D6/1#D1'],
+            }),
+            reinforcement: null,
+            breaker: phaseSpec({
+                predicateId: 'combo_13:breaker',
+                ast: {
+                    op: 'or',
+                    items: [
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['kinh_duong', 'da_la', 'dia_khong', 'dia_kiep'], at: 'tam_phuong_tu_chinh', quantifier: 'any' },
+                        { op: 'tu_hoa', starIds: ['hoa_ky'], target: 'menh', at: 'tam_phuong_tu_chinh' },
+                    ],
+                },
+                evidenceRefs: ['w1_gusui_F.txt:L105', 'WF12-04#BRK_01_COUNTER'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            transformation: phaseSpec({
+                predicateId: 'combo_13:transformation_tu_mo_clean',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'menh', branches: ['Sửu', 'Thìn', 'Mùi', 'Tuất'] },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['tham_lang', 'hoa_tinh'], at: 'target', quantifier: 'all' },
+                        { op: 'not', item: { op: 'stars_in_zone', target: 'menh', starIds: ['kinh_duong', 'da_la', 'dia_khong', 'dia_kiep'], at: 'tam_phuong_tu_chinh', quantifier: 'any' } },
+                    ],
+                },
+                evidenceRefs: ['w1_gusui_F.txt:L104-105', 'WF12-04#TRANS_02'],
+            }),
+            rescue: null,
+        },
+    },
+    {
+        formationId: 'combo_14',
+        definitionId: 'W3-DISP-05-COMBO_14',
+        name: 'Linh Tham',
+        school: 'DUAL_SCHOOL_W1_AND_TRUNG_CHAU',
+        anchors: ['menh'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'combo_14:base',
+                ast: { op: 'stars_in_zone', target: 'menh', starIds: ['tham_lang', 'linh_tinh'], at: 'target', quantifier: 'all' },
+                evidenceRefs: ['w1_gusui_F.txt:L94-95', 'w1_tongyuan_E.txt:L29', 'WF12-05'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'combo_14:establishment',
+                ast: W1_EXT_BY_ID.get('combo_14').schoolProfiles.W1_QUANSHU.condition,
+                evidenceRefs: ['w1_gusui_F.txt:L94-95', 'W3-DISP-05-COMBO_14#W1_QUANSHU'],
+                blockingContracts: ['MDC-D1-D6/1#D1'],
+            }),
+            reinforcement: null,
+            breaker: phaseSpec({
+                predicateId: 'combo_14:breaker',
+                ast: {
+                    op: 'or',
+                    items: [
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['kinh_duong', 'da_la', 'dia_khong', 'dia_kiep'], at: 'tam_phuong_tu_chinh', quantifier: 'any' },
+                        { op: 'tu_hoa', starIds: ['hoa_ky'], target: 'menh', at: 'tam_phuong_tu_chinh' },
+                    ],
+                },
+                evidenceRefs: ['w1_gusui_F.txt:L94-95', 'WF12-05#BRK_01_COUNTER'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            transformation: phaseSpec({
+                predicateId: 'combo_14:transformation_tu_mo_or_ty_clean',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'menh', branches: ['Tý', 'Sửu', 'Thìn', 'Mùi', 'Tuất'] },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['tham_lang', 'linh_tinh'], at: 'target', quantifier: 'all' },
+                        { op: 'not', item: { op: 'stars_in_zone', target: 'menh', starIds: ['kinh_duong', 'da_la', 'dia_khong', 'dia_kiep'], at: 'tam_phuong_tu_chinh', quantifier: 'any' } },
+                    ],
+                },
+                evidenceRefs: ['w1_gusui_F.txt:L94-95', 'WF12-05#TRANS_02'],
+            }),
+            rescue: null,
+        },
+    },
+    {
+        formationId: 'combo_16',
+        definitionId: 'W3-DISP-06-COMBO_16',
+        name: 'Tam Kỳ Gia Hội',
+        school: 'DUAL_SCHOOL_W1_AND_TRUNG_CHAU',
+        anchors: ['menh'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'combo_16:base',
+                ast: { op: 'tu_hoa', starIds: ['hoa_loc', 'hoa_quyen', 'hoa_khoa'], target: 'menh', at: 'tam_phuong_tu_chinh' },
+                evidenceRefs: ['w1_gusui_F.txt:L82-83', 'W3-DISP-06-COMBO_16'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'combo_16:establishment',
+                ast: W1_EXT_BY_ID.get('combo_16').schoolProfiles.W1_QUANSHU.condition,
+                evidenceRefs: ['w1_gusui_F.txt:L82-83', 'W3-DISP-06-COMBO_16#W1_QUANSHU'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            reinforcement: phaseSpec({
+                predicateId: 'combo_16:reinforcement',
+                ast: { op: 'stars_in_zone', target: 'menh', starIds: ['ta_phu', 'huu_bat'], at: 'tam_phuong_tu_chinh', quantifier: 'all' },
+                evidenceRefs: ['w1_gusui_F.txt:L83'],
+            }),
+            breaker: phaseSpec({
+                predicateId: 'combo_16:breaker',
+                ast: {
+                    op: 'or',
+                    items: [
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['dia_khong', 'dia_kiep', 'kinh_duong', 'da_la'], at: 'target', quantifier: 'any' },
+                        { op: 'tu_hoa', starIds: ['hoa_ky'], target: 'menh', at: 'tam_phuong_tu_chinh' },
+                    ],
+                },
+                evidenceRefs: ['w1_gusui_F.txt:L68', 'WF12-07#BRK'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            transformation: null,
+            rescue: null,
+        },
+    },
+    {
+        formationId: 'combo_17',
+        definitionId: 'W3-DISP-07-COMBO_17',
+        name: 'Song Lộc Triều Viên',
+        school: 'DUAL_SCHOOL_W1_AND_TRUNG_CHAU',
+        anchors: ['menh'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'combo_17:base',
+                ast: { op: 'stars_in_zone', target: 'menh', starIds: ['loc_ton'], at: 'tam_phuong_tu_chinh', quantifier: 'all' },
+                evidenceRefs: ['w1_tongyuan_E.txt:L184-186', 'w1_gusui_G.txt:L93-94', 'W3-DISP-07-COMBO_17'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'combo_17:establishment',
+                ast: W1_EXT_BY_ID.get('combo_17').schoolProfiles.W1_QUANSHU.condition,
+                evidenceRefs: ['w1_gusui_G.txt:L93-94', 'W3-DISP-07-COMBO_17#W1_QUANSHU'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            reinforcement: null,
+            breaker: phaseSpec({
+                predicateId: 'combo_17:breaker',
+                ast: {
+                    op: 'or',
+                    items: [
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['dia_khong', 'dia_kiep'], at: 'target', quantifier: 'any' },
+                        { op: 'tu_hoa', starIds: ['hoa_ky'], target: 'menh', at: 'menh_or_opposite' },
+                    ],
+                },
+                evidenceRefs: ['w1_dingju_C.txt:L55', 'w1_tongyuan_E.txt:L185', 'WF16-01'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            transformation: null,
+            rescue: null,
+        },
+    },
+    {
+        formationId: 'combo_23',
+        definitionId: 'W3-DISP-10-COMBO_23',
+        name: 'Mệnh Lý Phùng Không',
+        school: 'DUAL_SCHOOL_W1_AND_TRUNG_CHAU',
+        anchors: ['menh'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'combo_23:base',
+                ast: { op: 'no_major', target: 'menh' },
+                evidenceRefs: ['w1_gusui_G.txt:L77-78', 'W3-DISP-10-COMBO_23'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'combo_23:establishment',
+                ast: W1_EXT_BY_ID.get('combo_23').schoolProfiles.W1_QUANSHU.condition,
+                evidenceRefs: ['w1_gusui_G.txt:L77-78', 'W3-DISP-10-COMBO_23#W1_QUANSHU'],
+            }),
+            reinforcement: null,
+            breaker: phaseSpec({
+                predicateId: 'combo_23:breaker',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_kiep'], at: 'tam_hop', quantifier: 'any' },
+                        { op: 'tu_hoa', starIds: ['hoa_ky'], target: 'menh', at: 'tam_hop' },
+                    ],
+                },
+                evidenceRefs: ['w1_gusui_G.txt:L78', 'WF16-02'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            transformation: null,
+            rescue: phaseSpec({
+                predicateId: 'combo_23:rescue',
+                ast: { op: 'stars_in_zone', target: 'menh', starIds: ['ta_phu', 'huu_bat', 'van_xuong', 'van_khuc', 'thien_khoi', 'thien_viet'], at: 'target', quantifier: 'any' },
+                evidenceRefs: ['w1_gusui_G.txt:L78', 'WF16-02'],
+            }),
+        },
+    },
+    {
+        formationId: 'combo_30',
+        definitionId: 'W3-DISP-11-COMBO_30',
+        name: 'Nhật Nguyệt Tàng Huy',
+        school: 'DUAL_SCHOOL_W1_AND_TRUNG_CHAU',
+        anchors: ['menh'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'combo_30:base',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'star_on_branch', starIds: ['thai_duong'], branches: ['Dậu', 'Tuất', 'Hợi', 'Tý', 'Sửu'] },
+                        { op: 'star_on_branch', starIds: ['thai_am'], branches: ['Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi'] },
+                    ],
+                },
+                evidenceRefs: ['w1_dingju_C.txt:L53', 'w1_dingju_C.txt:L83', 'W3-DISP-11-COMBO_30'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'combo_30:establishment',
+                ast: W1_EXT_BY_ID.get('combo_30').schoolProfiles.W1_QUANSHU.condition,
+                evidenceRefs: ['w1_dingju_C.txt:L53', 'W3-DISP-11-COMBO_30#W1_QUANSHU'],
+            }),
+            reinforcement: null,
+            breaker: phaseSpec({
+                predicateId: 'combo_30:breaker',
+                ast: {
+                    op: 'or',
+                    items: [
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep'], at: 'tam_phuong_tu_chinh', quantifier: 'any' },
+                        { op: 'tu_hoa', starIds: ['hoa_ky'], target: 'menh', at: 'tam_phuong_tu_chinh' },
+                    ],
+                },
+                evidenceRefs: ['w1_gusui_G.txt:L136', 'WF12-09'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            transformation: phaseSpec({
+                predicateId: 'combo_30:transformation_cat_hoa_cong_chieu',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'not', item: { op: 'stars_in_zone', target: 'menh', starIds: ['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep'], at: 'tam_phuong_tu_chinh', quantifier: 'any' } },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['ta_phu', 'huu_bat', 'van_xuong', 'van_khuc', 'thien_khoi', 'thien_viet'], at: 'tam_phuong_tu_chinh', quantifier: 'any' },
+                        {
+                            op: 'or',
+                            items: [
+                                { op: 'tu_hoa', starIds: ['hoa_loc'], target: 'menh', at: 'tam_phuong_tu_chinh' },
+                                { op: 'tu_hoa', starIds: ['hoa_quyen'], target: 'menh', at: 'tam_phuong_tu_chinh' },
+                                { op: 'tu_hoa', starIds: ['hoa_khoa'], target: 'menh', at: 'tam_phuong_tu_chinh' },
+                            ],
+                        },
+                    ],
+                },
+                evidenceRefs: ['w1_gusui_G.txt:L136', 'WF12-09#TRANS_05'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            rescue: null,
+        },
+    },
+    {
+        formationId: 'combo_35',
+        definitionId: 'W3-DISP-12-COMBO_35',
+        name: 'Thiên Ất Củng Mệnh',
+        school: 'DUAL_SCHOOL_W1_AND_TRUNG_CHAU',
+        anchors: ['menh', 'than'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'combo_35:base',
+                ast: {
+                    op: 'or',
+                    items: [
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['thien_khoi', 'thien_viet'], at: 'tam_phuong_tu_chinh', quantifier: 'any' },
+                        { op: 'stars_in_zone', target: 'than', starIds: ['thien_khoi', 'thien_viet'], at: 'tam_phuong_tu_chinh', quantifier: 'any' },
+                    ],
+                },
+                evidenceRefs: ['w1_dingju_C.txt:L39', 'w1_gusui_F.txt:L99', 'W3-DISP-12-COMBO_35'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'combo_35:establishment',
+                ast: W1_EXT_BY_ID.get('combo_35').schoolProfiles.W1_QUANSHU.condition,
+                evidenceRefs: ['w1_dingju_C.txt:L39', 'w1_gusui_F.txt:L99', 'W3-DISP-12-COMBO_35#W1_QUANSHU'],
+            }),
+            reinforcement: null,
+            breaker: phaseSpec({
+                predicateId: 'combo_35:breaker',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['thien_hinh'], at: 'tam_phuong_tu_chinh', quantifier: 'any' },
+                        { op: 'tu_hoa', starIds: ['hoa_ky'], target: 'menh', at: 'menh_or_opposite' },
+                    ],
+                },
+                evidenceRefs: ['w1_dingju_C.txt:L107', 'WF16-03'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            transformation: null,
+            rescue: null,
+        },
+    },
+    {
+        formationId: 'combo_37',
+        definitionId: 'W3-DISP-13-COMBO_37',
+        name: 'Văn Tinh Củng Mệnh',
+        school: 'DUAL_SCHOOL_W1_AND_TRUNG_CHAU',
+        anchors: ['menh'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'combo_37:base',
+                ast: { op: 'stars_in_zone', target: 'menh', starIds: ['van_xuong', 'van_khuc'], at: 'tam_phuong_tu_chinh', quantifier: 'any' },
+                evidenceRefs: ['w1_gusui_F.txt:L158-159', 'W3-DISP-13-COMBO_37'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'combo_37:establishment',
+                ast: W1_EXT_BY_ID.get('combo_37').schoolProfiles.W1_QUANSHU.condition,
+                evidenceRefs: ['w1_gusui_F.txt:L158-159', 'W3-DISP-13-COMBO_37#W1_QUANSHU'],
+            }),
+            reinforcement: phaseSpec({
+                predicateId: 'combo_37:reinforcement_hoa_khoa',
+                ast: { op: 'tu_hoa', starIds: ['hoa_khoa'], target: 'menh', at: 'tam_phuong_tu_chinh' },
+                evidenceRefs: ['w1_tongyuan_D.txt:L156', 'WF16-04'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            breaker: phaseSpec({
+                predicateId: 'combo_37:breaker',
+                ast: { op: 'stars_in_zone', target: 'menh', starIds: ['kinh_duong', 'da_la', 'dia_khong', 'dia_kiep'], at: 'tam_phuong_tu_chinh', quantifier: 'any' },
+                evidenceRefs: ['w1_tongyuan_D.txt:L170', 'WF16-04'],
+            }),
+            transformation: null,
+            rescue: null,
+        },
+    },
+    {
+        formationId: 'combo_47',
+        definitionId: 'W3-DISP-15-COMBO_47',
+        name: 'Thiên Cơ Tỵ Hợi',
+        school: 'DUAL_SCHOOL_W1_AND_TRUNG_CHAU',
+        anchors: ['menh'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'combo_47:base',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'menh', branches: ['Tỵ', 'Dậu', 'Sửu', 'Hợi'] },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['thien_co'], at: 'target', quantifier: 'all' },
+                    ],
+                },
+                evidenceRefs: ['w1_tongyuan_D.txt:L104', 'derived-juan2.txt:L147', 'W3-DISP-15-COMBO_47'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'combo_47:establishment',
+                ast: W1_EXT_BY_ID.get('combo_47').schoolProfiles.W1_QUANSHU.condition,
+                evidenceRefs: ['w1_tongyuan_D.txt:L104', 'derived-juan2.txt:L147', 'W3-DISP-15-COMBO_47#W1_QUANSHU'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            reinforcement: null,
+            breaker: phaseSpec({
+                predicateId: 'combo_47:breaker',
+                ast: {
+                    op: 'or',
+                    items: [
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['cu_mon', 'kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh'], at: 'tam_phuong_tu_chinh', quantifier: 'any' },
+                        { op: 'tu_hoa', starIds: ['hoa_ky'], target: 'menh', at: 'tam_phuong_tu_chinh' },
+                    ],
+                },
+                evidenceRefs: ['derived-juan2.txt:L147', 'WF16-08'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            transformation: null,
+            rescue: null,
+        },
+    },
+    {
+        formationId: 'combo_50',
+        definitionId: 'W3-DISP-16-COMBO_50',
+        name: 'Lộ Bàng Mai Thi',
+        school: 'DUAL_SCHOOL_W1_AND_TRUNG_CHAU',
+        anchors: ['menh', 'thien_di'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'combo_50:base',
+                ast: W1_EXT_BY_ID.get('combo_50').schoolProfiles.W1_QUANSHU.condition,
+                evidenceRefs: ['w1_gusui_G.txt:L216-217', 'w1_tongyuan_E.txt:L100', 'W3-DISP-16-COMBO_50'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'combo_50:establishment',
+                ast: W1_EXT_BY_ID.get('combo_50').schoolProfiles.W1_QUANSHU.condition,
+                evidenceRefs: ['w1_gusui_G.txt:L216-217', 'w1_tongyuan_E.txt:L100', 'W3-DISP-16-COMBO_50#W1_QUANSHU'],
+            }),
+            reinforcement: null,
+            breaker: phaseSpec({
+                predicateId: 'combo_50:breaker',
+                ast: { op: 'tu_hoa', starIds: ['hoa_ky'], target: 'menh', at: 'tam_phuong_tu_chinh' },
+                evidenceRefs: ['w1_tongyuan_E.txt:L100', 'WF16-09'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            transformation: null,
+            rescue: null,
+        },
+    },
+    {
+        formationId: 'combo_53',
+        definitionId: 'W3-DISP-17-COMBO_53',
+        name: 'Cát Xứ Tàng Hung',
+        school: 'DUAL_SCHOOL_W1_AND_TRUNG_CHAU',
+        anchors: ['menh'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'combo_53:base',
+                ast: { op: 'stars_in_zone', target: 'menh', starIds: ['loc_ton', 'hoa_loc'], at: 'tam_hop', quantifier: 'any' },
+                evidenceRefs: ['w1_dingju_C.txt:L75', 'w1_tongyuan_E.txt:L185', 'W3-DISP-17-COMBO_53'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'combo_53:establishment',
+                ast: W1_EXT_BY_ID.get('combo_53').schoolProfiles.W1_QUANSHU.condition,
+                evidenceRefs: ['w1_dingju_C.txt:L75', 'W3-DISP-17-COMBO_53#W1_QUANSHU'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS', 'MDC-D7/1'],
+            }),
+            reinforcement: null,
+            breaker: phaseSpec({
+                predicateId: 'combo_53:breaker',
+                ast: {
+                    op: 'or',
+                    items: [
+                        { op: 'tu_hoa', starIds: ['hoa_ky'], target: 'menh', at: 'menh_or_opposite' },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['dia_khong'], at: 'tam_phuong_tu_chinh', quantifier: 'any' },
+                    ],
+                },
+                evidenceRefs: ['w1_dingju_C.txt:L75', 'WF12-11'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            transformation: null,
+            rescue: null,
+        },
+    },
+    {
+        formationId: 'combo_56',
+        definitionId: 'W3-DISP-18-COMBO_56',
+        name: 'Chúng Thủy Triều Đông',
+        school: 'DUAL_SCHOOL_W1_AND_TRUNG_CHAU',
+        anchors: ['menh'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'combo_56:base',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'menh', branches: ['Mão', 'Dậu'] },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['dai_hao', 'tieu_hao'], at: 'tam_phuong_tu_chinh', quantifier: 'any' },
+                    ],
+                },
+                evidenceRefs: ['w1_gusui_G.txt:L214', 'W3-DISP-18-COMBO_56#T1_TAN_BIEN'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'combo_56:establishment',
+                ast: W1_EXT_BY_ID.get('combo_56').schoolProfiles.T1_TAN_BIEN.condition,
+                evidenceRefs: ['W3-DISP-18-COMBO_56#T1_TAN_BIEN', 'WF12-12'],
+            }),
+            reinforcement: null,
+            breaker: phaseSpec({
+                predicateId: 'combo_56:breaker',
+                ast: {
+                    op: 'or',
+                    items: [
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep'], at: 'target', quantifier: 'any' },
+                        { op: 'tu_hoa', starIds: ['hoa_ky'], target: 'menh', at: 'tam_phuong_tu_chinh' },
+                    ],
+                },
+                evidenceRefs: ['WF12-12#BRK_01_02'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            transformation: null,
+            rescue: null,
+        },
+    },
+    {
+        formationId: 'combo_62',
+        definitionId: 'W3-DISP-19-COMBO_62',
+        name: 'Đồng Lương Tỵ Hợi',
+        school: 'DUAL_SCHOOL_W1_AND_TRUNG_CHAU',
+        anchors: ['menh'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'combo_62:base',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'menh', branches: ['Tỵ', 'Hợi'] },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['thien_dong', 'thien_luong'], at: 'target', quantifier: 'any' },
+                    ],
+                },
+                evidenceRefs: ['w1_tongyuan_D.txt:L76', 'w1_gusui_F.txt:L44', 'W3-DISP-19-COMBO_62'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'combo_62:establishment',
+                ast: W1_EXT_BY_ID.get('combo_62').schoolProfiles.W1_QUANSHU.condition,
+                evidenceRefs: ['w1_tongyuan_D.txt:L76', 'W3-DISP-19-COMBO_62#W1_QUANSHU'],
+            }),
+            reinforcement: null,
+            breaker: phaseSpec({
+                predicateId: 'combo_62:breaker',
+                ast: {
+                    op: 'or',
+                    items: [
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['thien_hinh', 'kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep'], at: 'tam_phuong_tu_chinh', quantifier: 'any' },
+                        { op: 'tu_hoa', starIds: ['hoa_ky'], target: 'menh', at: 'tam_phuong_tu_chinh' },
+                    ],
+                },
+                evidenceRefs: ['w1_tongyuan_D.txt:L76', 'WF16-10'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            transformation: null,
+            rescue: null,
+        },
+    },
+    {
+        formationId: 'patterns-21',
+        definitionId: 'W3-DISP-20-PATTERNS_21',
+        name: 'Khôi Việt Giáp Mệnh',
+        school: 'QUANSHU_MING_W1',
+        anchors: ['menh'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'patterns-21:base',
+                ast: { op: 'flank_any', target: 'menh', starIds: ['thien_khoi', 'thien_viet'] },
+                evidenceRefs: ['w1_tongyuan_E.txt:L159', 'w1_shisi_A.txt:L21-25', 'W3-DISP-20-PATTERNS_21'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'patterns-21:establishment',
+                ast: W1_EXT_BY_ID.get('patterns-21').schoolProfiles.W1_QUANSHU.condition,
+                evidenceRefs: ['w1_tongyuan_E.txt:L159', 'w1_shisi_A.txt:L21-25', 'W3-DISP-20-PATTERNS_21#W1_QUANSHU'],
+            }),
+            reinforcement: null,
+            breaker: null,
+            transformation: null,
+            rescue: null,
+        },
+    },
+    {
+        formationId: 'patterns-27',
+        definitionId: 'W3-DISP-21-PATTERNS_27',
+        name: 'Hỏa Linh Giáp Mệnh',
+        school: 'QUANSHU_MING_W1',
+        anchors: ['menh'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'patterns-27:base',
+                ast: { op: 'flank_any', target: 'menh', starIds: ['hoa_tinh', 'linh_tinh'] },
+                evidenceRefs: ['w1_tongyuan_E.txt:L151', 'w1_shisi_A.txt:L30-34', 'W3-DISP-21-PATTERNS_27'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'patterns-27:establishment',
+                ast: W1_EXT_BY_ID.get('patterns-27').schoolProfiles.W1_QUANSHU.condition,
+                evidenceRefs: ['w1_tongyuan_E.txt:L151', 'w1_shisi_A.txt:L30-34', 'W3-DISP-21-PATTERNS_27#W1_QUANSHU'],
+            }),
+            reinforcement: null,
+            breaker: phaseSpec({
+                predicateId: 'patterns-27:breaker_giap_ky',
+                ast: { op: 'tu_hoa', starIds: ['hoa_ky'], target: 'menh', at: 'target' },
+                evidenceRefs: ['w1_tongyuan_E.txt:L151', 'w1_shisi_A.txt:L30-34'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            transformation: null,
+            rescue: null,
+        },
+    },
+    {
+        formationId: 'dinggui-08',
+        definitionId: 'W3-DISP-22-DINGGUI_08',
+        name: 'Lộc Mã Bội Ấn',
+        school: 'QUANSHU_MING_W1',
+        anchors: ['menh'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'dinggui-08:base',
+                ast: { op: 'stars_in_zone', target: 'menh', starIds: ['thien_ma', 'thien_tuong'], at: 'target', quantifier: 'all' },
+                evidenceRefs: ['w1_dingju_C.txt:L38', 'W3-DISP-22-DINGGUI_08'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'dinggui-08:establishment',
+                ast: W1_EXT_BY_ID.get('dinggui-08').schoolProfiles.W1_QUANSHU.condition,
+                evidenceRefs: ['w1_dingju_C.txt:L38', 'W3-DISP-22-DINGGUI_08#W1_QUANSHU'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            reinforcement: null,
+            breaker: null,
+            transformation: null,
+            rescue: null,
+        },
+    },
+    {
+        formationId: 'dinggui-25',
+        definitionId: 'W3-DISP-23-DINGGUI_25',
+        name: 'Minh Lộc Ám Lộc',
+        school: 'QUANSHU_MING_W1',
+        anchors: ['menh'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'dinggui-25:base',
+                ast: {
+                    op: 'or',
+                    items: [
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['loc_ton'], at: 'target', quantifier: 'all' },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['loc_ton'], at: 'nhi_hop', quantifier: 'all' },
+                    ],
+                },
+                evidenceRefs: ['w1_dingju_C.txt:L49', 'w1_gusui_G.txt:L118-119', 'W3-DISP-23-DINGGUI_25'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'dinggui-25:establishment',
+                ast: W1_EXT_BY_ID.get('dinggui-25').schoolProfiles.W1_QUANSHU.condition,
+                evidenceRefs: ['w1_gusui_G.txt:L118-119', 'w1_shisi_A.txt:L13', 'W3-DISP-23-DINGGUI_25#W1_QUANSHU'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            reinforcement: null,
+            breaker: null,
+            transformation: null,
+            rescue: null,
+        },
+    },
+    {
+        formationId: 'dingfu-02',
+        definitionId: 'W3-DISP-24-DINGFU_02',
+        name: 'Nhật Nguyệt Giáp Tài',
+        school: 'QUANSHU_MING_W1',
+        anchors: ['menh', 'tai_bach'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'dingfu-02:base',
+                ast: {
+                    op: 'or',
+                    items: [
+                        { op: 'flank_split', target: 'menh', starIds: ['thai_duong', 'thai_am'] },
+                        { op: 'flank_split', target: 'tai_bach', starIds: ['thai_duong', 'thai_am'] },
+                    ],
+                },
+                evidenceRefs: ['w1_dingju_C.txt:L29', 'w1_tongyuan_H.txt:L53', 'W3-DISP-24-DINGFU_02'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'dingfu-02:establishment',
+                ast: W1_EXT_BY_ID.get('dingfu-02').schoolProfiles.W1_QUANSHU.condition,
+                evidenceRefs: ['w1_dingju_C.txt:L29', 'w1_tongyuan_H.txt:L53', 'W3-DISP-24-DINGFU_02#W1_QUANSHU'],
+            }),
+            reinforcement: null,
+            breaker: null,
+            transformation: null,
+            rescue: null,
+        },
+    },
+];
+
+// Capture-bound (11) & Unsourced-peer (2) formations: sourceSupported strictly false,
+// never emit FULLY_SATISFIED_THANH_CACH (held at EXPLICITLY_UNRESOLVED when geometry matches).
+const CAPTURE_AND_UNSOURCED_13_SPECS = [
+    {
+        formationId: 'combo_08',
+        definitionId: 'FD-C08',
+        name: 'Dương Lương Xương Lộc',
+        school: 'NAM_PHAI_TAN_BIEN_CAPTURE_ONLY',
+        anchors: ['menh'],
+        evidenceHoldReason: 'CAPTURE_BOUND_NO_VERBATIM_SPAN',
+        evidenceHoldContract: 'OD-SRC-TB-01',
+        authorizationStatus: 'CAPTURE_BOUND_UNVERIFIED',
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'FD-C08:base',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'menh', branches: ['Tý'] },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['thien_luong'], at: 'target', quantifier: 'all' },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['thai_duong'], at: 'opposite', quantifier: 'all' },
+                    ],
+                },
+                sourceSupported: false,
+                evidenceRefs: ['catalogV2.js#FD-C08'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'FD-C08:establishment',
+                ast: DEF_BY_ID.get('FD-C08').readings[0].condition,
+                sourceSupported: false,
+                evidenceRefs: ['catalogV2.js#FD-C08'],
+            }),
+            reinforcement: null, breaker: null, transformation: null, rescue: null,
+        },
+    },
+    {
+        formationId: 'combo_20',
+        definitionId: 'FD-C20',
+        name: 'Hùng Tú Triều Viên',
+        school: 'NAM_PHAI_TAN_BIEN_CAPTURE_ONLY',
+        anchors: ['menh'],
+        evidenceHoldReason: 'CAPTURE_BOUND_NO_VERBATIM_SPAN',
+        evidenceHoldContract: 'OD-SRC-TB-01',
+        authorizationStatus: 'CAPTURE_BOUND_UNVERIFIED',
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'FD-C20:base',
+                ast: DEF_BY_ID.get('FD-C20').readings[0].condition,
+                sourceSupported: false,
+                evidenceRefs: ['catalogV2.js#FD-C20'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'FD-C20:establishment',
+                ast: DEF_BY_ID.get('FD-C20').readings[0].condition,
+                sourceSupported: false,
+                evidenceRefs: ['catalogV2.js#FD-C20'],
+            }),
+            reinforcement: null,
+            breaker: phaseSpec({
+                predicateId: 'FD-C20:breaker',
+                ast: DEF_BY_ID.get('FD-C20').readings[0].exclusion,
+                sourceSupported: false,
+                evidenceRefs: ['catalogV2.js#FD-C20'],
+            }),
+            transformation: null, rescue: null,
+        },
+    },
+    {
+        formationId: 'combo_24',
+        definitionId: 'FD-C24',
+        name: 'Kình Đà Hiệp Kỵ',
+        school: 'NAM_PHAI_TAN_BIEN_CAPTURE_ONLY',
+        anchors: ['menh'],
+        evidenceHoldReason: 'CAPTURE_BOUND_NO_VERBATIM_SPAN',
+        evidenceHoldContract: 'OD-SRC-TB-01',
+        authorizationStatus: 'CAPTURE_BOUND_UNVERIFIED',
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'FD-C24:base',
+                ast: { op: 'flank_split', target: 'menh', starIds: ['kinh_duong', 'da_la'] },
+                sourceSupported: false,
+                evidenceRefs: ['catalogV2.js#FD-C24'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'FD-C24:establishment',
+                ast: DEF_BY_ID.get('FD-C24').readings[0].condition,
+                sourceSupported: false,
+                evidenceRefs: ['catalogV2.js#FD-C24'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            reinforcement: null, breaker: null, transformation: null, rescue: null,
+        },
+    },
+    {
+        formationId: 'combo_29',
+        definitionId: 'FD-C29',
+        name: 'Phong Lưu Thái Trượng',
+        school: 'NAM_PHAI_TAN_BIEN_CAPTURE_ONLY',
+        anchors: ['menh'],
+        evidenceHoldReason: 'CAPTURE_BOUND_NO_VERBATIM_SPAN',
+        evidenceHoldContract: 'OD-SRC-TB-01',
+        authorizationStatus: 'CAPTURE_BOUND_UNVERIFIED',
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'FD-C29:base',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'menh', branches: ['Dần'] },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['tham_lang'], at: 'target', quantifier: 'all' },
+                    ],
+                },
+                sourceSupported: false,
+                evidenceRefs: ['catalogV2.js#FD-C29'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'FD-C29:establishment',
+                ast: DEF_BY_ID.get('FD-C29').readings[0].condition,
+                sourceSupported: false,
+                evidenceRefs: ['catalogV2.js#FD-C29'],
+            }),
+            reinforcement: null, breaker: null, transformation: null, rescue: null,
+        },
+    },
+    {
+        formationId: 'combo_39',
+        definitionId: 'FD-C39',
+        name: 'Thọ Tinh Nhập Miếu',
+        school: 'NAM_PHAI_TAN_BIEN_CAPTURE_ONLY',
+        anchors: ['menh'],
+        evidenceHoldReason: 'CAPTURE_BOUND_NO_VERBATIM_SPAN',
+        evidenceHoldContract: 'OD-SRC-TB-01',
+        authorizationStatus: 'CAPTURE_BOUND_UNVERIFIED',
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'FD-C39:base',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'menh', branches: ['Ngọ'] },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['thien_luong'], at: 'target', quantifier: 'all' },
+                    ],
+                },
+                sourceSupported: false,
+                evidenceRefs: ['catalogV2.js#FD-C39'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'FD-C39:establishment',
+                ast: DEF_BY_ID.get('FD-C39').readings[0].condition,
+                sourceSupported: false,
+                evidenceRefs: ['catalogV2.js#FD-C39'],
+            }),
+            reinforcement: null, breaker: null, transformation: null, rescue: null,
+        },
+    },
+    {
+        formationId: 'combo_40',
+        definitionId: 'FD-C40',
+        name: 'Anh Tinh Nhập Miếu',
+        school: 'NAM_PHAI_TAN_BIEN_CAPTURE_ONLY',
+        anchors: ['menh'],
+        evidenceHoldReason: 'CAPTURE_BOUND_NO_VERBATIM_SPAN',
+        evidenceHoldContract: 'OD-SRC-TB-01',
+        authorizationStatus: 'CAPTURE_BOUND_UNVERIFIED',
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'FD-C40:base',
+                ast: DEF_BY_ID.get('FD-C40').readings[0].condition,
+                sourceSupported: false,
+                evidenceRefs: ['catalogV2.js#FD-C40'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'FD-C40:establishment',
+                ast: DEF_BY_ID.get('FD-C40').readings[0].condition,
+                sourceSupported: false,
+                evidenceRefs: ['catalogV2.js#FD-C40'],
+            }),
+            reinforcement: null, breaker: null, transformation: null, rescue: null,
+        },
+    },
+    {
+        formationId: 'combo_43',
+        definitionId: 'FD-C43',
+        name: 'Giáp Đệ Đăng Khoa',
+        school: 'NAM_PHAI_TAN_BIEN_CAPTURE_ONLY',
+        anchors: ['menh'],
+        evidenceHoldReason: 'CAPTURE_BOUND_NO_VERBATIM_SPAN',
+        evidenceHoldContract: 'OD-SRC-TB-01',
+        authorizationStatus: 'CAPTURE_BOUND_UNVERIFIED',
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'FD-C43:base',
+                ast: { op: 'tu_hoa', starIds: ['hoa_khoa'], target: 'menh', at: 'target' },
+                sourceSupported: false,
+                evidenceRefs: ['catalogV2.js#FD-C43'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'FD-C43:establishment',
+                ast: DEF_BY_ID.get('FD-C43').readings[0].condition,
+                sourceSupported: false,
+                evidenceRefs: ['catalogV2.js#FD-C43'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            reinforcement: null, breaker: null, transformation: null, rescue: null,
+        },
+    },
+    {
+        formationId: 'combo_49',
+        definitionId: 'FD-C49',
+        name: 'Cự Phùng Tứ Sát',
+        school: 'NAM_PHAI_TAN_BIEN_CAPTURE_ONLY',
+        anchors: ['menh'],
+        evidenceHoldReason: 'CAPTURE_BOUND_NO_VERBATIM_SPAN',
+        evidenceHoldContract: 'OD-SRC-TB-01',
+        authorizationStatus: 'CAPTURE_BOUND_UNVERIFIED',
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'FD-C49:base',
+                ast: { op: 'stars_in_zone', target: 'menh', starIds: ['cu_mon'], at: 'target', quantifier: 'all' },
+                sourceSupported: false,
+                evidenceRefs: ['catalogV2.js#FD-C49'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'FD-C49:establishment',
+                ast: DEF_BY_ID.get('FD-C49').readings[0].condition,
+                sourceSupported: false,
+                evidenceRefs: ['catalogV2.js#FD-C49'],
+            }),
+            reinforcement: null, breaker: null, transformation: null, rescue: null,
+        },
+    },
+    {
+        formationId: 'combo_57',
+        definitionId: 'FD-P57',
+        name: 'Không Kiếp Giáp Mệnh',
+        school: 'LEGACY_CATALOG_PEER',
+        anchors: ['menh'],
+        evidenceHoldReason: 'UNSOURCED_PEER_NO_PRIMARY_SPAN',
+        evidenceHoldContract: 'PRIMARY_SOURCE_REQUIRED',
+        authorizationStatus: 'UNSOURCED_PEER_UNVERIFIED',
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'FD-P57:base',
+                ast: { op: 'flank_any', target: 'menh', starIds: ['dia_khong', 'dia_kiep'] },
+                sourceSupported: false,
+                evidenceRefs: ['catalogV1.js#FD-P57'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'FD-P57:establishment',
+                ast: DEF_BY_ID.get('FD-P57').readings[0].condition,
+                sourceSupported: false,
+                evidenceRefs: ['catalogV1.js#FD-P57'],
+            }),
+            reinforcement: null, breaker: null, transformation: null, rescue: null,
+        },
+    },
+    {
+        formationId: 'combo_58',
+        definitionId: 'FD-P58',
+        name: 'Kình Đà Giáp Mệnh',
+        school: 'LEGACY_CATALOG_PEER',
+        anchors: ['menh'],
+        evidenceHoldReason: 'UNSOURCED_PEER_NO_PRIMARY_SPAN',
+        evidenceHoldContract: 'PRIMARY_SOURCE_REQUIRED',
+        authorizationStatus: 'UNSOURCED_PEER_UNVERIFIED',
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'FD-P58:base',
+                ast: { op: 'flank_any', target: 'menh', starIds: ['kinh_duong', 'da_la'] },
+                sourceSupported: false,
+                evidenceRefs: ['definitions.js#FD-P58'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'FD-P58:establishment',
+                ast: DEF_BY_ID.get('FD-P58').readings[0].condition,
+                sourceSupported: false,
+                evidenceRefs: ['definitions.js#FD-P58'],
+            }),
+            reinforcement: null, breaker: null, transformation: null, rescue: null,
+        },
+    },
+    {
+        formationId: 'combo_60',
+        definitionId: 'FD-C60A',
+        name: 'Cơ Cự Đồng Lâm',
+        school: 'NAM_PHAI_TAN_BIEN_CAPTURE_ONLY',
+        anchors: ['menh'],
+        evidenceHoldReason: 'CAPTURE_BOUND_NO_VERBATIM_SPAN',
+        evidenceHoldContract: 'OD-SRC-TB-01',
+        authorizationStatus: 'CAPTURE_BOUND_UNVERIFIED',
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'FD-C60:base',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'menh', branches: ['Mão', 'Dậu'] },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['cu_mon', 'thien_co'], at: 'target', quantifier: 'all' },
+                    ],
+                },
+                sourceSupported: false,
+                evidenceRefs: ['catalogV2.js#FD-C60A', 'catalogV2.js#FD-C60B'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'FD-C60:establishment',
+                ast: {
+                    op: 'or',
+                    items: [
+                        DEF_BY_ID.get('FD-C60A').readings[0].condition,
+                        DEF_BY_ID.get('FD-C60B').readings[0].condition,
+                    ],
+                },
+                sourceSupported: false,
+                evidenceRefs: ['catalogV2.js#FD-C60A', 'catalogV2.js#FD-C60B'],
+            }),
+            reinforcement: null, breaker: null, transformation: null, rescue: null,
+        },
+    },
+    {
+        formationId: 'combo_61',
+        definitionId: 'FD-C61',
+        name: 'Thủy Trừng Quế Ngạc',
+        school: 'NAM_PHAI_TAN_BIEN_CAPTURE_ONLY',
+        anchors: ['menh'],
+        evidenceHoldReason: 'CAPTURE_BOUND_NO_VERBATIM_SPAN',
+        evidenceHoldContract: 'OD-SRC-TB-01',
+        authorizationStatus: 'CAPTURE_BOUND_UNVERIFIED',
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'FD-C61:base',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'branch', target: 'menh', branches: ['Tý'] },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['thai_am'], at: 'target', quantifier: 'all' },
+                    ],
+                },
+                sourceSupported: false,
+                evidenceRefs: ['catalogV2.js#FD-C61'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'FD-C61:establishment',
+                ast: DEF_BY_ID.get('FD-C61').readings[0].condition,
+                sourceSupported: false,
+                evidenceRefs: ['catalogV2.js#FD-C61'],
+            }),
+            reinforcement: null, breaker: null, transformation: null, rescue: null,
+        },
+    },
+    {
+        formationId: 'combo_63',
+        definitionId: 'FD-C63',
+        name: 'Mệnh VCD Đắc Tam Không',
+        school: 'NAM_PHAI_TAN_BIEN_CAPTURE_ONLY',
+        anchors: ['menh'],
+        evidenceHoldReason: 'CAPTURE_BOUND_NO_VERBATIM_SPAN',
+        evidenceHoldContract: 'OD-SRC-TB-01',
+        authorizationStatus: 'CAPTURE_BOUND_UNVERIFIED',
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'FD-C63:base',
+                ast: { op: 'no_major', target: 'menh' },
+                sourceSupported: false,
+                evidenceRefs: ['catalogV2.js#FD-C63'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'FD-C63:establishment',
+                ast: DEF_BY_ID.get('FD-C63').readings[0].condition,
+                sourceSupported: false,
+                evidenceRefs: ['catalogV2.js#FD-C63'],
+            }),
+            reinforcement: null, breaker: null, transformation: null, rescue: null,
+        },
+    },
+];
+
+// 9 D-7 Temporal Formations (combo_21 + dingza-01..08), all fail-closed behind temporal_limit / MDC-D7/1.
+const TEMPORAL_D7_CONFIGS = {
+    combo_21: {
+        definitionId: 'W3-DISP-08-COMBO_21',
+        school: 'DUAL_SCHOOL_W1_AND_TRUNG_CHAU',
+        anchors: ['menh'],
+        evidenceRefs: ['w1_gusui_G.txt:L71-72', 'w1_tongyuan_D.txt:L174-175', 'W3-DISP-08-COMBO_21'],
+        baseAst: W1_EXT_BY_ID.get('combo_21').schoolProfiles.W1_QUANSHU.condition,
+        estAst: W1_EXT_BY_ID.get('combo_21').schoolProfiles.W1_QUANSHU.condition,
+    },
+    'dingza-01': {
+        definitionId: 'D7-TEMP-DINGZA-01',
+        school: 'QUANSHU_MING_W1',
+        anchors: ['menh', 'than'],
+        evidenceRefs: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L62'],
+        baseAst: { op: 'temporal_limit', scope: 'da_han|luu_nien', condition: 'weak_menh_than_AND_limit_meets(loc_ton, thien_ma)' },
+        estAst: { op: 'temporal_limit', scope: 'da_han|luu_nien', starIds: ['loc_ton', 'thien_ma'], at: 'target' },
+    },
+    'dingza-02': {
+        definitionId: 'D7-TEMP-DINGZA-02',
+        school: 'QUANSHU_MING_W1',
+        anchors: ['menh'],
+        evidenceRefs: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L62'],
+        baseAst: { op: 'temporal_limit', scope: 'da_han|luu_nien', condition: 'W1 限背惡星而行吉地 (vs Qing 限破惡星)' },
+        estAst: { op: 'temporal_limit', scope: 'da_han|luu_nien', condition: 'W1 限背惡星而行吉地 (vs Qing 限破惡星)' },
+    },
+    'dingza-03': {
+        definitionId: 'D7-TEMP-DINGZA-03',
+        school: 'QUANSHU_MING_W1',
+        anchors: ['menh'],
+        evidenceRefs: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L61'],
+        baseAst: { op: 'temporal_limit', scope: 'da_han|luu_nien', starIds: ['that_sat', 'loc_ton', 'thien_ma'], at: 'target' },
+        estAst: { op: 'temporal_limit', scope: 'da_han|luu_nien', starIds: ['that_sat', 'loc_ton', 'thien_ma'], at: 'target', condition: 'limit_meets(that_sat, loc_ton, thien_ma, kong_wang)' },
+    },
+    'dingza-04': {
+        definitionId: 'D7-TEMP-DINGZA-04',
+        school: 'QUANSHU_MING_W1',
+        anchors: ['menh'],
+        evidenceRefs: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L61'],
+        baseAst: { op: 'temporal_limit', scope: 'da_han', ageMin: 40, condition: 'early_life_unfulfilled AND tomb_branch(Thìn|Tuất|Sửu|Mùi)' },
+        estAst: { op: 'temporal_limit', scope: 'da_han', ageMin: 40, condition: 'early_life_unfulfilled AND tomb_branch(Thìn|Tuất|Sửu|Mùi)' },
+    },
+    'dingza-05': {
+        definitionId: 'D7-TEMP-DINGZA-05',
+        school: 'QUANSHU_MING_W1',
+        anchors: ['menh'],
+        evidenceRefs: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L60'],
+        baseAst: { op: 'temporal_limit', scope: 'da_han', sequence: 'consecutive', condition: '前限接後限連綿不分' },
+        estAst: { op: 'temporal_limit', scope: 'da_han', sequence: 'consecutive', condition: '前限接後限連綿不分' },
+    },
+    'dingza-06': {
+        definitionId: 'D7-TEMP-DINGZA-06',
+        school: 'QUANSHU_MING_W1',
+        anchors: ['menh'],
+        evidenceRefs: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L60'],
+        baseAst: { op: 'temporal_limit', scope: 'luu_nien', sequence: 'alternating', condition: 'W1 水上駕屋: 一年好一年不好' },
+        estAst: { op: 'temporal_limit', scope: 'luu_nien', sequence: 'alternating', condition: 'W1 水上駕屋: 一年好一年不好' },
+    },
+    'dingza-07': {
+        definitionId: 'D7-TEMP-DINGZA-07',
+        school: 'QUANSHU_MING_W1',
+        anchors: ['menh'],
+        evidenceRefs: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L59'],
+        baseAst: { op: 'temporal_limit', scope: 'da_han', condition: 'major_in_menh AND W1 限吉則發限衰不發' },
+        estAst: { op: 'temporal_limit', scope: 'da_han', condition: 'major_in_menh AND W1 限吉則發限衰不發' },
+    },
+    'dingza-08': {
+        definitionId: 'D7-TEMP-DINGZA-08',
+        school: 'QUANSHU_MING_W1',
+        anchors: ['menh'],
+        evidenceRefs: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L59'],
+        baseAst: { op: 'temporal_limit', scope: 'da_han', condition: 'weak_menh AND auspicious_limit' },
+        estAst: { op: 'temporal_limit', scope: 'da_han', condition: 'weak_menh AND auspicious_limit' },
+    },
+};
+
+const TEMPORAL_D7_PHASE_SPECS_9 = TEMPORAL_D7_ISOLATED_FORMATIONS_9.map((t) => {
+    const cfg = TEMPORAL_D7_CONFIGS[t.formationId];
+    return {
+        formationId: t.formationId,
+        definitionId: cfg.definitionId,
+        name: t.name,
+        school: cfg.school,
+        anchors: cfg.anchors,
+        authorizationStatus: 'GATED_MDC_D7',
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: `${t.formationId}:base`,
+                ast: cfg.baseAst,
+                evidenceRefs: cfg.evidenceRefs,
+                blockingContracts: ['MDC-D7/1'],
+            }),
+            establishment: phaseSpec({
+                predicateId: `${t.formationId}:establishment`,
+                ast: cfg.estAst,
+                evidenceRefs: cfg.evidenceRefs,
+                blockingContracts: ['MDC-D7/1'],
+            }),
+            reinforcement: null,
+            breaker: null,
+            transformation: null,
+            rescue: null,
+        },
+    };
+});
+
 export const SHARED_DECLARATIVE_PHASE_SPECS = deepFreeze([
     ...FLAGSHIP_PHASE_SPECS,
     ...DERIVED_TB_PHASE_SPECS,
+    ...SAFE_GATED_REMAINING_SPECS,
+    ...DISPUTED_REMAINING_20_SPECS,
+    ...CAPTURE_AND_UNSOURCED_13_SPECS,
+    ...TEMPORAL_D7_PHASE_SPECS_9,
 ]);
 
 const PHASE_SPEC_BY_KEY = new Map();
 for (const spec of SHARED_DECLARATIVE_PHASE_SPECS) {
     PHASE_SPEC_BY_KEY.set(spec.formationId, spec);
     PHASE_SPEC_BY_KEY.set(spec.definitionId, spec);
+}
+for (const meta of FORMATION_LIFECYCLE_METADATA_23) {
+    const spec = PHASE_SPEC_BY_KEY.get(meta.combinationId);
+    if (spec) {
+        for (const did of meta.definitionIds) {
+            if (!PHASE_SPEC_BY_KEY.has(did)) PHASE_SPEC_BY_KEY.set(did, spec);
+        }
+    }
+}
+for (const [alias, fid] of [
+    ['FD-C60B', 'combo_60'],
+    ['WF24-41A', 'combo_41a'],
+    ['WF16-05A', 'combo_41a'],
+    ['WF16-05B', 'combo_41b'],
+]) {
+    const spec = PHASE_SPEC_BY_KEY.get(fid);
+    if (spec && !PHASE_SPEC_BY_KEY.has(alias)) PHASE_SPEC_BY_KEY.set(alias, spec);
 }
 
 const DISPUTED_EXT_BY_ID = new Map(
@@ -1093,8 +2739,13 @@ export function evaluateDynamicFormationLifecycle(idOrFormationId, chartOrHandle
             ...baseEval,
             sourceSupported: estPhase.sourceSupported,
             predicateId: estPhase.predicateId,
-            evidenceRefs: estPhase.evidenceRefs,
-            blockingContracts: estPhase.blockingContracts ?? [],
+            evidenceRefs: [...estPhase.evidenceRefs],
+            reasonCodes: [...baseEval.reasonCodes],
+            blockedOperands: [...baseEval.blockedOperands],
+            matched: [...baseEval.matched],
+            missing: [...baseEval.missing],
+            blocked: [...baseEval.blocked],
+            blockingContracts: [...(estPhase.blockingContracts ?? [])],
         }
         : evalOptionalPhase(estPhase, chartOrHandle, options, extCtx);
     const reinfEval = evalOptionalPhase(spec.phases.reinforcement, chartOrHandle, options, extCtx);
@@ -1111,6 +2762,12 @@ export function evaluateDynamicFormationLifecycle(idOrFormationId, chartOrHandle
         blockedOperands: ev.blockedOperands,
     } : null);
 
+    const geometryActiveForHold = Boolean(
+        spec.evidenceHoldReason
+        && ((baseEval && baseEval.status !== N) || (estEval && estEval.status !== N))
+    );
+    const extraUnresolvedReasons = geometryActiveForHold ? [spec.evidenceHoldReason] : [];
+
     const blockingContracts = uniqueSorted([
         ...(baseEval?.status === U ? baseEval.blockingContracts : []),
         ...(estEval?.status === U ? estEval.blockingContracts : []),
@@ -1118,6 +2775,7 @@ export function evaluateDynamicFormationLifecycle(idOrFormationId, chartOrHandle
         ...(brkEval?.status === U ? brkEval.blockingContracts : []),
         ...(transEval?.status === U ? transEval.blockingContracts : []),
         ...(rscEval?.status === U ? rscEval.blockingContracts : []),
+        ...(geometryActiveForHold && spec.evidenceHoldContract ? [spec.evidenceHoldContract] : []),
     ]);
 
     const canonicalLifecycle = computeCanonicalLifecycleState({
@@ -1133,6 +2791,7 @@ export function evaluateDynamicFormationLifecycle(idOrFormationId, chartOrHandle
         rescue: toSignal(rscEval),
         adverseSignals: Array.isArray(options?.adverseSignals) ? options.adverseSignals : [],
         polarityContrastSignals: Array.isArray(options?.polarityContrastSignals) ? options.polarityContrastSignals : [],
+        unresolvedReasons: extraUnresolvedReasons,
         blockingContracts,
     });
 
@@ -1148,15 +2807,15 @@ export function evaluateDynamicFormationLifecycle(idOrFormationId, chartOrHandle
     const matchedPredicates = allPhases.filter(([, ev]) => ev.status === M).map(([, ev]) => ev.predicateId);
     const missingPredicates = allPhases.filter(([, ev]) => ev.status !== M).map(([, ev]) => `${ev.predicateId}:${ev.status}`);
     const supportingConditions = [
-        ...(estEval?.status === M ? [estEval.predicateId] : []),
-        ...(reinfEval?.status === M ? [reinfEval.predicateId] : []),
+        ...(estEval?.status === M && estEval.sourceSupported ? [estEval.predicateId] : []),
+        ...(reinfEval?.status === M && reinfEval.sourceSupported ? [reinfEval.predicateId] : []),
     ];
     const disruptingConditions = [
-        ...(brkEval?.status === M ? [brkEval.predicateId] : []),
+        ...(brkEval?.status === M && brkEval.sourceSupported ? [brkEval.predicateId] : []),
         ...canonicalLifecycle.preservedEvidence.adverseSignalsWithoutBreaker,
     ];
-    const transformationConditions = transEval?.status === M ? [transEval.predicateId] : [];
-    const mitigationConditions = rscEval?.status === M ? [rscEval.predicateId] : [];
+    const transformationConditions = (transEval?.status === M && transEval.sourceSupported) ? [transEval.predicateId] : [];
+    const mitigationConditions = (rscEval?.status === M && rscEval.sourceSupported) ? [rscEval.predicateId] : [];
     const evidenceRefs = uniqueOrdered(allPhases.flatMap(([, ev]) => ev.evidenceRefs));
 
     const disputedExt = DISPUTED_EXT_BY_ID.get(spec.formationId);
@@ -1178,6 +2837,7 @@ export function evaluateDynamicFormationLifecycle(idOrFormationId, chartOrHandle
         evidenceRefs,
         unresolvedDisagreements,
         authorizationStatus: options?.authorizationStatus
+            ?? spec.authorizationStatus
             ?? (W1_PURE_BY_ID.has(spec.formationId) ? 'TIER_2_W1_REGISTERED' : 'SOURCE_BOUND_STRUCTURAL'),
     };
 

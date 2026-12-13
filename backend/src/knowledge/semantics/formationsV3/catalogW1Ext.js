@@ -4405,6 +4405,16 @@ function evalNode(node, ctx, options, pathStr, state, depth) {
             state.visiting.delete(node);
         }
     }
+    if (op === 'undefined_set') {
+        const operand = typeof node.label === 'string' && node.label.length > 0 ? node.label : 'undefined_set';
+        return {
+            status: U,
+            matched: [],
+            missing: [],
+            blocked: [{ leafPath: pathStr, operand, reasonCode: 'UNDEFINED_SOURCE_SET' }],
+            reasonCode: 'UNDEFINED_SOURCE_SET',
+        };
+    }
     if (op === 'brightness' || op === 'marker' || op === 'temporal_limit' || op === 'unresolved') {
         const rc = 'BLOCKED_OPERAND:' + op;
         return {
@@ -4431,6 +4441,77 @@ function evalNode(node, ctx, options, pathStr, state, depth) {
         const branches = zoneBranchIds(p, zRes.zone);
         if (!branches) return { status: U, matched: [], missing: [], blocked: [{ leafPath: pathStr, operand: zRes.zone, reasonCode: 'INVALID_ZONE' }], reasonCode: 'INVALID_ZONE' };
         return evalStarsInBranches(branches, node.starIds ?? [], node.quantifier ?? 'all', ctx, options, pathStr);
+    }
+    if (op === 'cluster') {
+        const p = resolveTargetPalace(ctx.chart, node.target);
+        if (!p) return { status: U, matched: [], missing: [{ leafPath: pathStr, operand: String(node.target), reasonCode: 'FUNCTION_PALACE_UNKNOWN' }], blocked: [], reasonCode: 'FUNCTION_PALACE_UNKNOWN' };
+        const zRes = resolveZoneName(node.at ?? 'target', options);
+        if (!zRes.ok) return { status: U, matched: [], missing: [], blocked: [{ leafPath: pathStr, operand: zRes.operand, reasonCode: zRes.reasonCode }], reasonCode: zRes.reasonCode };
+        const branches = zoneBranchIds(p, zRes.zone);
+        if (!branches) return { status: U, matched: [], missing: [], blocked: [{ leafPath: pathStr, operand: zRes.zone, reasonCode: 'INVALID_ZONE' }], reasonCode: 'INVALID_ZONE' };
+        const rawSids = Array.isArray(node.starIds) ? node.starIds : [];
+        const sids = [...new Set(rawSids.filter((id) => typeof id === 'string' && id.length > 0))];
+        if (sids.length === 0 || !Number.isInteger(node.min) || node.min < 1 || node.min > sids.length) {
+            return {
+                status: U,
+                matched: [],
+                missing: [],
+                blocked: [{ leafPath: pathStr, operand: 'cluster', reasonCode: 'INVALID_LEAF' }],
+                reasonCode: 'INVALID_LEAF',
+            };
+        }
+        const rows = sids.map((starId) => {
+            if (TU_HOA_SLOT_SET.has(starId)) {
+                const res = resolveUnanimousNatalTuHoa(starId, ctx.chart, options, pathStr);
+                if (!res.ok) {
+                    return { starId, carrierId: null, hit: false, hitBranch: null, isKnown: false, blocked: res.blocked, missing: null };
+                }
+                const hits = placedAtBranches(ctx.chart, res.carrierId).filter((b) => branches.includes(b));
+                const k = ctx.known(res.carrierId);
+                return {
+                    starId,
+                    carrierId: res.carrierId,
+                    hit: hits.length > 0,
+                    hitBranch: hits[0] ?? null,
+                    isKnown: k,
+                    blocked: null,
+                    missing: !hits.length && !k ? { leafPath: pathStr, operand: res.carrierId, reasonCode: 'STAR_PLACEMENT_MISSING' } : null,
+                };
+            }
+            const hits = placedAtBranches(ctx.chart, starId).filter((b) => branches.includes(b));
+            const k = ctx.known(starId);
+            return {
+                starId,
+                carrierId: null,
+                hit: hits.length > 0,
+                hitBranch: hits[0] ?? null,
+                isKnown: k,
+                blocked: null,
+                missing: !hits.length && !k ? { leafPath: pathStr, operand: starId, reasonCode: 'STAR_PLACEMENT_MISSING' } : null,
+            };
+        });
+        const hitRows = rows.filter((r) => r.hit);
+        const unresolvedRows = rows.filter((r) => !r.hit && !r.isKnown);
+        const status = hitRows.length >= node.min
+            ? M
+            : (hitRows.length + unresolvedRows.length < node.min ? N : U);
+        const blocked = status === U ? unresolvedRows.map((r) => r.blocked).filter(Boolean) : [];
+        const missing = status === U ? unresolvedRows.map((r) => r.missing).filter(Boolean) : [];
+        return {
+            status,
+            matched: status === M
+                ? hitRows.map((r) => ({
+                    leafPath: pathStr,
+                    starId: r.carrierId ?? r.starId,
+                    ...(r.carrierId ? { huaId: r.starId, carrierId: r.carrierId } : {}),
+                    branchId: r.hitBranch,
+                }))
+                : [],
+            missing,
+            blocked,
+            count: hitRows.length,
+            reasonCode: status === U ? (blocked[0]?.reasonCode ?? missing[0]?.reasonCode ?? 'STAR_PLACEMENT_MISSING') : null,
+        };
     }
     if (op === 'no_major') {
         const p = resolveTargetPalace(ctx.chart, node.target);
