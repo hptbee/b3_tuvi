@@ -96,6 +96,12 @@ import {
     PHASE2_TWELVE_ORBIT_FIXTURES,
     evaluatePhase2GoldenCorpus,
 } from './goldenChartCorpusPhase2.js';
+import {
+    PHASE4_WHOLE_CHART_CONTROLLED_SYNTHESIS_SCHEMA,
+    PHASE4_WHOLE_CHART_GOVERNANCE_LOCKS,
+    buildPhase4WholeChartControlledSynthesis,
+    auditPhase4WholeChartControlledSynthesis,
+} from './phase4WholeChartIntelligence.js';
 
 // ---- Constants ----
 
@@ -2058,3 +2064,165 @@ export function buildM6EvidenceBridgeWithPhase2(birthInput, rawOptions = undefin
     }
     return combined;
 }
+
+export {
+    PHASE4_WHOLE_CHART_CONTROLLED_SYNTHESIS_SCHEMA,
+    PHASE4_WHOLE_CHART_GOVERNANCE_LOCKS,
+    buildPhase4WholeChartControlledSynthesis,
+    auditPhase4WholeChartControlledSynthesis,
+};
+
+function extractPhase4OptInFlag(rawOptions) {
+    if (rawOptions === undefined) {
+        return { ok: true, includePhase4WholeChartIntelligence: false, forwardedOptions: undefined };
+    }
+    if (rawOptions === null || typeof rawOptions !== 'object' || Array.isArray(rawOptions) || types.isProxy(rawOptions)) {
+        return { ok: false, reasonCode: 'INVALID_OPTIONS' };
+    }
+    const keys = Object.getOwnPropertyNames(rawOptions);
+    for (let i = 0; i < keys.length; i += 1) {
+        const d = Object.getOwnPropertyDescriptor(rawOptions, keys[i]);
+        if (!d || !Object.hasOwn(d, 'value') || d.get || d.set) {
+            return { ok: false, reasonCode: 'INVALID_OPTIONS' };
+        }
+    }
+    const hasFlag = Object.hasOwn(rawOptions, 'includePhase4WholeChartIntelligence');
+    if (!hasFlag) {
+        return { ok: true, includePhase4WholeChartIntelligence: false, forwardedOptions: rawOptions };
+    }
+    const flag = rawOptions.includePhase4WholeChartIntelligence;
+    if (flag !== undefined && typeof flag !== 'boolean') {
+        return { ok: false, reasonCode: 'INVALID_OPTIONS' };
+    }
+    const forwarded = {};
+    for (let i = 0; i < keys.length; i += 1) {
+        const k = keys[i];
+        if (k === 'includePhase4WholeChartIntelligence') continue;
+        forwarded[k] = rawOptions[k];
+    }
+    return {
+        ok: true,
+        includePhase4WholeChartIntelligence: flag === true,
+        forwardedOptions: Object.keys(forwarded).length > 0 ? forwarded : undefined,
+    };
+}
+
+/**
+ * Opt-in wrapper over evaluateWholeChartPipeline attaching Phase 4 Whole-Chart Intelligence
+ * only when `includePhase4WholeChartIntelligence: true`. Default-off returns bit-identical output.
+ */
+export function evaluateWholeChartPipelineWithPhase4(chartOrBirth, rawOptions = undefined) {
+    const ext = extractPhase4OptInFlag(rawOptions);
+    if (!ext.ok) {
+        return deepFreeze({
+            ok: false,
+            reasonCode: ext.reasonCode,
+            ...PHASE4_WHOLE_CHART_GOVERNANCE_LOCKS,
+        });
+    }
+    const base = ext.forwardedOptions === undefined
+        ? wholeChartPipelineMod.evaluateWholeChartPipeline(chartOrBirth)
+        : wholeChartPipelineMod.evaluateWholeChartPipeline(chartOrBirth, ext.forwardedOptions);
+    if (!ext.includePhase4WholeChartIntelligence || !base?.ok) {
+        return base;
+    }
+    const synOpts = {};
+    if (ext.forwardedOptions?.viewDate !== undefined) synOpts.viewDate = ext.forwardedOptions.viewDate;
+    const authCap = ext.forwardedOptions?.authorityCapability ?? ext.forwardedOptions?.authority ?? ext.forwardedOptions?.capability;
+    if (authCap !== undefined) synOpts.authority = authCap;
+    if (ext.forwardedOptions?.v3Runtime !== undefined) synOpts.v3Runtime = ext.forwardedOptions.v3Runtime;
+    const unwrappedTarget = unwrapPipelineInputForPhase2Synthesis(chartOrBirth);
+    const phase4WholeChartIntelligence = buildPhase4WholeChartControlledSynthesis(unwrappedTarget, synOpts);
+
+    const layer4 = deepFreeze({
+        ...base.layers.layer4,
+        phase4WholeChartIntelligence,
+    });
+    const layers = Object.freeze({
+        ...base.layers,
+        layer4,
+    });
+    return deepFreeze({
+        ...base,
+        ok: Boolean(base.ok && phase4WholeChartIntelligence.ok),
+        layers,
+        phase4SynthesisDigestSha256: phase4WholeChartIntelligence.synthesisDigestSha256 ?? null,
+    });
+}
+
+/**
+ * Opt-in wrapper over buildM6EvidenceBridgeSync attaching Phase 4 Whole-Chart Intelligence
+ * strictly inside `experimentalStructuralEnvelope` when `includePhase4WholeChartIntelligence: true`.
+ * Default-off returns bit-identical output and `verifyM6EnvelopeIsolation().isolated === true`.
+ */
+export function buildM6EvidenceBridgeWithPhase4(birthInput, rawOptions = undefined) {
+    const ext = extractPhase4OptInFlag(rawOptions);
+    if (!ext.ok) {
+        return deepFreeze({
+            ok: false,
+            reasonCode: ext.reasonCode,
+            ...PHASE4_WHOLE_CHART_GOVERNANCE_LOCKS,
+        });
+    }
+    const base = ext.forwardedOptions === undefined
+        ? m6EvidenceBridgeMod.buildM6EvidenceBridgeSync(birthInput)
+        : m6EvidenceBridgeMod.buildM6EvidenceBridgeSync(birthInput, ext.forwardedOptions);
+    if (!ext.includePhase4WholeChartIntelligence || !base?.ok) {
+        return base;
+    }
+    const synOpts = {};
+    if (ext.forwardedOptions?.multiPlateObservation?.viewDate !== undefined) {
+        synOpts.viewDate = ext.forwardedOptions.multiPlateObservation.viewDate;
+    }
+    if (ext.forwardedOptions?.v3Runtime !== undefined) {
+        synOpts.v3Runtime = ext.forwardedOptions.v3Runtime;
+    }
+    if (ext.forwardedOptions?.authority !== undefined) {
+        synOpts.authority = ext.forwardedOptions.authority;
+    }
+    const synRes = buildPhase4WholeChartControlledSynthesis(birthInput, synOpts);
+    const { envelopeDigest: _oldDigest, ...expRest } = base.experimentalStructuralEnvelope;
+    const nextExpCore = {
+        ...expRest,
+        phase4WholeChartIntelligence: {
+            schema: synRes.schema,
+            ok: synRes.ok,
+            status: synRes.status,
+            publication: 'WITHHELD',
+            editorialRelease: 'WITHHELD',
+            interpretationAllowed: false,
+            publicExposure: false,
+            promotedToApprovedClaim: false,
+            concatenationWithReleasedProse: 'FORBIDDEN',
+            scoring: 'NONE',
+            netting: false,
+            winner: null,
+            winnerProfileId: null,
+            synthesisDigestSha256: synRes.synthesisDigestSha256,
+            layer2TinhHe60: synRes.layer2TinhHe60,
+            layer3FormationsAndTuHoa: synRes.layer3FormationsAndTuHoa,
+            layer4ControlledSynthesisAndTemporal: synRes.layer4ControlledSynthesisAndTemporal,
+            selfAudit: synRes.selfAudit,
+        },
+    };
+    const experimentalStructuralEnvelope = deepFreeze({
+        ...nextExpCore,
+        envelopeDigest: sha256Canonical(nextExpCore),
+    });
+    const combined = deepFreeze({
+        ...base,
+        ok: Boolean(base.ok && synRes.ok),
+        experimentalStructuralEnvelope,
+    });
+    const iso = m6EvidenceBridgeMod.verifyM6EnvelopeIsolation(combined);
+    if (!iso.isolated) {
+        return deepFreeze({
+            ok: false,
+            reasonCode: 'ENVELOPE_ISOLATION_BREACH',
+            violations: iso.violations,
+            ...PHASE4_WHOLE_CHART_GOVERNANCE_LOCKS,
+        });
+    }
+    return combined;
+}
+

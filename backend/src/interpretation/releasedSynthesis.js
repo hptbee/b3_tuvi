@@ -27,11 +27,12 @@ import { publicAnalysis } from './publicAnalysis.js';
 import { GROUP_LABELS_VI, SECTION_LABELS_VI, POLARITY_LABELS_VI, PALACE_LABELS_VI, SUMMARY_SECTION_LABELS_VI, D4_GOVERNANCE_GUARD,
     TEMPORAL_BOUNDARY_DISCLOSURE_SCHEMA, FOUR_LAYER_ISOLATION_SCHEMA, VERIFIED_STRUCTURAL_DIAGNOSTICS_SCHEMA,
     SIX_PLUS_ONE_AXES_SCHEMA, D4_ENTAILMENT_BRIDGE_SCHEMA, D4_TRACEABLE_SUMMARY_SCHEMA,
+    PHASE4_WHOLE_CHART_INTELLIGENCE_SCHEMA,
     countervailingGroup, buildEvidenceIndex, buildAttributionSummary,
     buildMenhThanCuc, buildPhucTaiQuanLinkage, buildTamPhuongTuChinhLinkage, buildTemporalReadiness, buildFourLayerLimitations,
     buildFormationLinkage, buildControlledFormationLinkage, buildEvidenceAttribution, buildUnresolvedAndCountervailing,
     buildD4ContractBoundary, buildTemporalBoundaryDisclosure, buildFourLayerIsolationSummary, attachVerifiedStructuralDiagnostics,
-    buildSixPlusOneAxesGeometry, buildD4EntailmentBridge, buildD4TraceableSummary,
+    buildSixPlusOneAxesGeometry, buildD4EntailmentBridge, buildD4TraceableSummary, buildPhase4WholeChartIntelligence,
     buildWave5ControlledSynthesis, defaultFormationEvaluator, getCachedFormationEvaluator } from './releasedSynthesisSections.js';
 
 export const RELEASED_SYNTHESIS_SCHEMA = 'b3.private-released-synthesis/1';
@@ -41,10 +42,12 @@ export {
     GROUP_LABELS_VI, SECTION_LABELS_VI, POLARITY_LABELS_VI, PALACE_LABELS_VI, SUMMARY_SECTION_LABELS_VI, D4_GOVERNANCE_GUARD,
     TEMPORAL_BOUNDARY_DISCLOSURE_SCHEMA, FOUR_LAYER_ISOLATION_SCHEMA, VERIFIED_STRUCTURAL_DIAGNOSTICS_SCHEMA,
     SIX_PLUS_ONE_AXES_SCHEMA, D4_ENTAILMENT_BRIDGE_SCHEMA, D4_TRACEABLE_SUMMARY_SCHEMA,
+    PHASE4_WHOLE_CHART_INTELLIGENCE_SCHEMA,
     R_SECTION_CANDIDATE_ROSTER, evaluateSharedVcdD51A,
     buildControlledFormationLinkage, buildEvidenceAttribution, buildUnresolvedAndCountervailing,
     buildD4ContractBoundary, buildTemporalBoundaryDisclosure, buildFourLayerIsolationSummary,
     attachVerifiedStructuralDiagnostics, buildSixPlusOneAxesGeometry, buildD4EntailmentBridge, buildD4TraceableSummary,
+    buildPhase4WholeChartIntelligence,
     buildWave5ControlledSynthesis,
 };
 export const GROUPS = Object.freeze(['majorStarHosted', 'supporting', 'countervailing', 'conditional', 'unresolved', 'periodDependent']);
@@ -225,6 +228,7 @@ function refused(code) {
         schema: RELEASED_SYNTHESIS_SCHEMA, ok: false, code, audience: 'PRIVATE_INTERNAL', publication: PUBLICATION,
         palaces: [], wholeChart: null, wave5ControlledSynthesis: null,
         vcdStructuralEvidence: null, d4Entailment: null, d4TraceableSummary: null,
+        phase4WholeChartIntelligence: null,
         sections: null, evidenceUnits: [], temporalBoundary, fourLayerIsolation,
     });
 }
@@ -550,6 +554,17 @@ function evaluateChartSynthesisSync(chart, birth, { v3Runtime, supportingRuntime
         vcdStructuralEvidence,
         authority,
     });
+    const phase4WholeChartIntelligence = buildPhase4WholeChartIntelligence({
+        chart,
+        birth,
+        palaces,
+        evidenceIndex: builtEvidenceIndex,
+        formationLinkage,
+        vcdStructuralEvidence,
+        axes6Plus1,
+        d4Entailment,
+        authority,
+    });
     const d4TraceableSummary = buildD4TraceableSummary({
         palaces,
         evidenceIndex: builtEvidenceIndex,
@@ -557,6 +572,7 @@ function evaluateChartSynthesisSync(chart, birth, { v3Runtime, supportingRuntime
         d4Entailment,
         vcdStructuralEvidence,
         axes6Plus1,
+        phase4Intelligence: phase4WholeChartIntelligence,
         authority,
     });
     const wholeChart = {
@@ -596,6 +612,7 @@ function evaluateChartSynthesisSync(chart, birth, { v3Runtime, supportingRuntime
         axes6Plus1,
         d4Entailment,
         d4TraceableSummary,
+        phase4WholeChartIntelligence,
         sectionLabelsVi: SECTION_LABELS_VI,
         gaps: palaces.filter((p) => !p.evidence.length).map((p) => ({ functionId: p.functionId, textVi: GAP_TEXT_VI })),
         unresolvedDisclosed: palaces.flatMap((p) => p.groups.unresolved.map((u) => ({ functionId: p.functionId, ...u }))),
@@ -661,7 +678,7 @@ function evaluateChartSynthesisSync(chart, birth, { v3Runtime, supportingRuntime
     const body = {
         schema: RELEASED_SYNTHESIS_SCHEMA, ok: true, audience: 'PRIVATE_INTERNAL', publication: PUBLICATION,
         schoolId: chart.schoolId ?? null, palaces, wholeChart, wave5ControlledSynthesis,
-        vcdStructuralEvidence, d4Entailment, d4TraceableSummary,
+        vcdStructuralEvidence, d4Entailment, d4TraceableSummary, phase4WholeChartIntelligence,
         sections: wave5ControlledSynthesis.sections,
         evidenceUnits: wave5ControlledSynthesis.evidenceUnits,
         temporalBoundary: wave5ControlledSynthesis.temporalBoundary,

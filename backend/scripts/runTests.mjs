@@ -433,6 +433,7 @@ export const unitTests = [
     'test/phase4TemporalAndTuHoaIntelligence.test.mjs',
     'test/phaseFSharedVcdD5.test.mjs',
     'test/phaseIControlledSynthesisD4.test.mjs',
+    'test/phase4WholeChartIntelligence.test.mjs',
     'test/major168Completion.test.mjs',
     'test/phase4TrineDisclosureReviewReady.test.mjs',
 ];

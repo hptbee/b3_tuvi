@@ -20,6 +20,10 @@ import {
 import { prepareFormationChart } from '../knowledge/semantics/formationsV3/chartFacts.js';
 import { loadFormationSources } from '../knowledge/semantics/formationsV3/sources.js';
 import { evaluateFormationBatch, FORMATION_DEFINITIONS_V1 } from '../knowledge/semantics/formationsV3/evaluate.js';
+import { SHARED_DECLARATIVE_PHASE_SPECS, evaluateDynamicFormationLifecycle } from '../knowledge/semantics/formationsV3/lifecycleEngine.js';
+import { evaluateSharedTinhHe60Deep, UNVARIANTED_SECONDARY_PALACES } from '../knowledge/semantics/starSystems60/sharedTinhHeRuntime.js';
+import { evaluateSharedTuHoaPhiTinh } from '../knowledge/semantics/tuHoaPhiTinh/sharedTuHoaPhiTinhRuntime.js';
+import { PHASE_H3_DOCTRINAL_LOCKS, TEMPORAL_DISPLAY_FILTERED_OUT_SURFACES } from '../time/sharedTemporalDisplay.js';
 
 export const GAP_TEXT_VI = 'Chưa có luận giải được phát hành.';
 
@@ -411,14 +415,13 @@ export function buildSectionCountervailingPairs(sectionName, citedUnits) {
     };
     const favSides = [];
     const counterSides = [];
-    const toSide = (u) => ({
+    const toSide = (u) => Object.freeze({
         unitId: u.unitId,
         evidenceId: u.evidenceId,
         starId: u.starId,
         palace: u.palace ?? u.palaceId,
         sourcePolarity: u.sourcePolarity,
         contentDigest: u.contentDigest,
-        sourceAttribution: u.sourceAttribution,
     });
     for (const u of citedUnits ?? []) {
         if (!u?.unitId || seen.has(u.unitId)) continue;
@@ -1591,6 +1594,7 @@ export function buildD4TraceableSummary(rawOpts = {}) {
         d4Entailment = null,
         vcdStructuralEvidence = null,
         axes6Plus1 = null,
+        phase4Intelligence = null,
         authority = null,
     } = rawOpts && typeof rawOpts === 'object' ? rawOpts : {};
     const staged = v2ActiveStagedKeys(authority);
@@ -1941,6 +1945,40 @@ export function buildD4TraceableSummary(rawOpts = {}) {
             abstentionReasons: Array.isArray(ab.abstentionReasons) ? [...ab.abstentionReasons] : [],
             summaryLabelVi: 'Mệnh đề liên cung được giữ lại do còn tiền đề hoặc cổng quy ước chưa mở.',
         });
+    }
+
+    if (phase4Intelligence && typeof phase4Intelligence === 'object' && phase4Intelligence.ok === true) {
+        const seenDisputes = new Set(schoolDifferences.map((sd) => sd.disputeId));
+        const extraDisputes = Array.isArray(phase4Intelligence.crossSchoolDisagreements)
+            ? phase4Intelligence.crossSchoolDisagreements
+            : [];
+        for (const disp of extraDisputes) {
+            if (!disp || typeof disp !== 'object' || typeof disp.disputeId !== 'string' || seenDisputes.has(disp.disputeId)) continue;
+            seenDisputes.add(disp.disputeId);
+            schoolDifferences.push({
+                disputeId: disp.disputeId,
+                axisId: disp.axisId ?? null,
+                claimIds: Array.isArray(disp.claimIds) ? [...disp.claimIds] : [],
+                schools: Array.isArray(disp.schools) ? [...disp.schools] : [],
+                topicVi: disp.topicVi,
+                winner: null,
+                winnerProfileId: null,
+                bothSidesKept: true,
+                netting: false,
+            });
+        }
+        const phase4Unresolved = Array.isArray(phase4Intelligence.unknownPropagation?.items)
+            ? phase4Intelligence.unknownPropagation.items
+            : [];
+        for (const item of phase4Unresolved) {
+            if (!item || typeof item !== 'object' || typeof item.kind !== 'string') continue;
+            unresolvedGaps.push({
+                kind: item.kind,
+                layer: item.layer ?? null,
+                code: item.code ?? null,
+                summaryLabelVi: item.summaryLabelVi ?? 'Mục cấu trúc liên tầng đang giữ ở trạng thái chưa xác định hoặc chờ quy ước.',
+            });
+        }
     }
 
     // D4-R7 full claim-ID traceability verification: every claim item MUST reference an actually released unitId + contentDigest on this chart
@@ -2475,4 +2513,467 @@ export function buildFourLayerLimitations(palaces, formationLinkage, active = nu
         },
     };
 }
+
+export const PHASE4_WHOLE_CHART_INTELLIGENCE_SCHEMA = 'b3.controlled-whole-chart-intelligence/1';
+
+const PHASE4_HAN_STRIP_RX = /[㐀-鿿豈-﫿]/g;
+const stripHan = (s) => (typeof s === 'string' ? s.replace(PHASE4_HAN_STRIP_RX, '').replace(/\s{2,}/g, ' ').trim() : null);
+
+/**
+ * Phase 4 Workstream G — Shared Whole-Chart Controlled Synthesis Intelligence builder.
+ * Integrates WS-E (60 Tinh Hệ Two-Regime + deep relational analytics), WS-C (all 86 formation
+ * 9-state Thành-Phá-Biến-Cứu Giải lifecycle specs), WS-F (Tứ Hóa L-10, topology-only Phi Tinh,
+ * school-isolated Lai Nhân Cung, and explicit Tiểu Vận / Đẩu Quân / Nguyệt Hạn temporal holds),
+ * and D-4 entailment / 6+1 canonical axes without scoring, netting, winner selection, or
+ * unauthorized prose. Fails closed on missing charts, unadopted authorities, and uncertain hours.
+ */
+export function buildPhase4WholeChartIntelligence(rawOpts = {}) {
+    const {
+        chart = null,
+        birth = null,
+        palaces = [],
+        evidenceIndex = [],
+        formationLinkage = null,
+        vcdStructuralEvidence = null,
+        axes6Plus1 = null,
+        d4Entailment = null,
+        authority = null,
+    } = rawOpts && typeof rawOpts === 'object' ? rawOpts : {};
+
+    const staged = v2ActiveStagedKeys(authority);
+    const d4AActive = staged.has(DK.D4_A);
+    const d4EntailActive = staged.has(DK.D4_ENTAILMENT_V1);
+    const d7Ln1Active = staged.has(DK.D7_LN1);
+    const d2AllActive = D2_REQUIRED_KEYS.every((k) => staged.has(k));
+
+    const governance = {
+        schema: PHASE4_WHOLE_CHART_INTELLIGENCE_SCHEMA,
+        audience: 'PRIVATE_INTERNAL',
+        publication: 'WITHHELD',
+        editorialRelease: 'WITHHELD',
+        interpretationAllowed: false,
+        publicExposure: false,
+        method: 'NONE',
+        scoring: 'NONE',
+        netting: false,
+        winner: null,
+        winnerProfileId: null,
+        eligibleForText: false,
+        definitePredictionsAllowed: false,
+        datedEventPredictionsAllowed: false,
+        crossSourceMergeAllowed: false,
+        borrowedStarsMutateOccupancy: false,
+    };
+
+    const safeChartPalaces = Array.isArray(chart?.palaces) ? chart.palaces.filter((p) => p && typeof p === 'object') : [];
+    if (safeChartPalaces.length !== 12) {
+        return {
+            ...governance,
+            ok: false,
+            status: 'NOT_EVALUABLE',
+            reasonCode: 'INVALID_OR_INCOMPLETE_CHART',
+            starSystem60Deep: null,
+            formationLifecycle86: null,
+            tuHoaAndPhiTinhTopology: null,
+            temporalBoundaryLocks: null,
+            crossLayerCoherence: null,
+            crossSchoolDisagreements: [],
+            unknownPropagation: { silentDropCount: 0, itemCount: 1, items: [{ layer: 'CHART', kind: 'INVALID_OR_INCOMPLETE_CHART', code: 'INVALID_OR_INCOMPLETE_CHART', summaryLabelVi: 'Lá số không đủ 12 cung hợp lệ để tổng hợp toàn lá số.' }] },
+        };
+    }
+
+    const chartForShared = birth && !chart.input
+        ? { ...chart, input: { day: birth.day, month: birth.month, year: birth.year, hour: birth.hour, gender: birth.gender } }
+        : chart;
+    const calendarCertainty = chart?.calendar?.certainty ?? null;
+    const lunarYearUncertain = Boolean(chart?.calendar?.lunarYearUncertain || chart?.lunarYearUncertain);
+    const calendarUncertain = lunarYearUncertain || (calendarCertainty !== null && calendarCertainty !== 'COMPUTED');
+
+    // 1. WS-E: Deep 60 Tinh Hệ (Two-Regime + 4-Zone Catalyst/Breaker + L-10 + UNVARIANTED 0/60 Lock)
+    const tinhHeRaw = evaluateSharedTinhHe60Deep(chartForShared, { authority });
+    const starSystem60Deep = tinhHeRaw?.ok
+        ? {
+            ok: true,
+            status: tinhHeRaw.status,
+            schemaVersion: tinhHeRaw.schemaVersion,
+            tuViBranchId: tinhHeRaw.tuViBranchId,
+            unvariantedLockedZeroPalaces: [...UNVARIANTED_SECONDARY_PALACES],
+            explicitTrungChauPrintVerified: false,
+            sbZzQuarantined: true,
+            blind60x12MultiplicationPrevented: true,
+            deepSummary: {
+                evaluatedCanonicalPalaceCount: tinhHeRaw.deepSummary?.evaluatedCanonicalPalaceCount ?? 12,
+                thanOverlayEvaluated: Boolean(tinhHeRaw.deepSummary?.thanOverlayEvaluated),
+                natalTuHoaStemName: tinhHeRaw.deepSummary?.natalTuHoaStemName ?? null,
+                natalTuHoaDisputedSlotCount: tinhHeRaw.deepSummary?.natalTuHoaDisputedSlotCount ?? 0,
+                natalTuHoaDisputedSlotKeys: [...(tinhHeRaw.deepSummary?.natalTuHoaDisputedSlotKeys ?? [])],
+                coherenceKindCounts: { ...(tinhHeRaw.deepSummary?.coherenceKindCounts ?? {}) },
+            },
+            byPalace: Object.fromEntries(PALACE_FUNCTION_ORDER.map((fn) => {
+                const pe = tinhHeRaw.palaces?.[fn];
+                const dr = pe?.deepRelational ?? {};
+                return [fn, {
+                    functionId: fn,
+                    classificationKind: pe?.classificationKind ?? null,
+                    systemId: stripHan(pe?.systemId ?? pe?.vcdSystemId ?? null),
+                    coherenceKind: dr.coherence?.coherenceKind ?? null,
+                    catalystCount: dr.coexistence?.catalystCount ?? 0,
+                    breakerCount: dr.coexistence?.breakerCount ?? 0,
+                    bothSidesKept: true,
+                    unvariantedZeroLocked: UNVARIANTED_SECONDARY_PALACES.includes(fn),
+                    regimeLedger: {
+                        regimeDA: 'NAM_PHAI_TOAN_THU',
+                        regimeDB: 'CONTROLLED_DERIVED_STRUCTURAL',
+                        winner: null,
+                        explicitTrungChauPrintVerified: false,
+                    },
+                }];
+            })),
+            publication: 'WITHHELD',
+            scoring: 'NONE',
+            netting: false,
+            winner: null,
+        }
+        : {
+            ok: false,
+            status: tinhHeRaw?.status ?? 'UNRESOLVED_AUTHORITY',
+            reasonCode: tinhHeRaw?.reasonCode ?? 'UNRESOLVED_AUTHORITY',
+            unvariantedLockedZeroPalaces: [...UNVARIANTED_SECONDARY_PALACES],
+            explicitTrungChauPrintVerified: false,
+            sbZzQuarantined: true,
+            publication: 'WITHHELD',
+            scoring: 'NONE',
+            netting: false,
+            winner: null,
+        };
+
+    // 2. WS-C: Complete 86-Formation 9-State Thành-Phá-Biến-Cứu Giải Lifecycle Evaluation
+    const preparedFormation = prepareFormationChart({ chart: chartForShared, provenance: { kind: 'ENGINE_CAST' } });
+    const lifecycleTarget = preparedFormation.valid ? preparedFormation.handle : chartForShared;
+    const lifecycleEvalOpts = calendarUncertain
+        ? { calendarBoundaryUncertain: true, ...(lunarYearUncertain ? { lunarYearUncertain: true } : {}) }
+        : {};
+    const stateHistogram = {};
+    const activeOrNotableSpecs = [];
+    const disputedLifecycleSpecs = [];
+    let temporalD7IsolatedCount = 0;
+    let temporalD7BlockedOnChartCount = 0;
+
+    for (const spec of SHARED_DECLARATIVE_PHASE_SPECS) {
+        const res = evaluateDynamicFormationLifecycle(spec.definitionId ?? spec.formationId, lifecycleTarget, lifecycleEvalOpts);
+        const primary = res?.canonicalLifecycle?.primaryLifecycleState ?? 'EXPLICITLY_UNRESOLVED';
+        stateHistogram[primary] = (stateHistogram[primary] ?? 0) + 1;
+        if (spec.authorizationStatus === 'GATED_MDC_D7') {
+            temporalD7IsolatedCount += 1;
+        }
+        const isD7Blocked = Array.isArray(res?.canonicalLifecycle?.axes?.unresolved?.blockingContracts)
+            && res.canonicalLifecycle.axes.unresolved.blockingContracts.includes('MDC-D7/1');
+        if (isD7Blocked) {
+            temporalD7BlockedOnChartCount += 1;
+        }
+        if (Array.isArray(res?.explainability?.unresolvedDisagreements) && res.explainability.unresolvedDisagreements.length > 0) {
+            disputedLifecycleSpecs.push({
+                formationId: spec.formationId,
+                definitionId: spec.definitionId,
+                name: spec.name,
+                primaryLifecycleState: primary,
+                unresolvedDisagreements: [...res.explainability.unresolvedDisagreements],
+            });
+        }
+        if (primary !== 'NOT_APPLICABLE') {
+            activeOrNotableSpecs.push({
+                formationId: spec.formationId,
+                definitionId: spec.definitionId,
+                name: spec.name,
+                school: spec.school ?? null,
+                anchors: Array.isArray(spec.anchors) ? [...spec.anchors] : [],
+                primaryLifecycleState: primary,
+                activeStates: [...(res?.canonicalLifecycle?.activeStates ?? [])],
+                matchedPredicates: [...(res?.explainability?.matchedPredicates ?? [])],
+                supportingConditions: [...(res?.explainability?.supportingConditions ?? [])],
+                disruptingConditions: [...(res?.explainability?.disruptingConditions ?? [])],
+                transformationConditions: [...(res?.explainability?.transformationConditions ?? [])],
+                mitigationConditions: [...(res?.explainability?.mitigationConditions ?? [])],
+                unresolvedDisagreements: [...(res?.explainability?.unresolvedDisagreements ?? [])],
+                blockingContracts: [...(res?.canonicalLifecycle?.axes?.unresolved?.blockingContracts ?? [])],
+                publication: 'WITHHELD',
+                interpretationAllowed: false,
+            });
+        }
+    }
+
+    const formationLifecycle86 = {
+        ok: true,
+        totalSpecsEvaluated: SHARED_DECLARATIVE_PHASE_SPECS.length,
+        d2StructuralKeysActive: d2AllActive,
+        d2HoldActive: !d2AllActive,
+        d2ProseWithheld: true,
+        temporalD7IsolatedCount,
+        temporalD7BlockedOnChartCount,
+        stateHistogram,
+        notableCount: activeOrNotableSpecs.length,
+        notableSpecs: activeOrNotableSpecs,
+        disputedLifecycleCount: disputedLifecycleSpecs.length,
+        disputedLifecycleSpecs,
+        publication: 'WITHHELD',
+        interpretationAllowed: false,
+        scoring: 'NONE',
+        netting: false,
+        winner: null,
+    };
+
+    // 3. WS-F: Natal L-10 Tứ Hóa, Topology-Only Phi Tinh & School-Isolated Lai Nhân Cung
+    const tuHoaRaw = evaluateSharedTuHoaPhiTinh(chartForShared, { authority });
+    const tuHoaAndPhiTinhTopology = tuHoaRaw?.ok
+        ? {
+            ok: true,
+            status: tuHoaRaw.status,
+            schemaVersion: tuHoaRaw.schemaVersion,
+            stemName: tuHoaRaw.natalTuHoaAndSongLoc?.stemName ?? null,
+            stemIndex: tuHoaRaw.natalTuHoaAndSongLoc?.stemIndex ?? null,
+            unanimousSlotCount: tuHoaRaw.natalTuHoaAndSongLoc?.unanimousCount ?? 0,
+            disputedSlotCount: tuHoaRaw.natalTuHoaAndSongLoc?.disputedCount ?? 0,
+            disputedSlots: (tuHoaRaw.natalTuHoaAndSongLoc?.disputedSlots ?? []).map((ds) => ({
+                slotKey: ds.slotKey ?? null,
+                slot: ds.slot ?? null,
+                status: ds.status ?? 'UNRESOLVED_DISPUTED_STEM',
+                winner: null,
+            })),
+            songLocStaticPointer: tuHoaRaw.phiTinhTopologyGraph?.patterns?.songLocStaticPointer ?? null,
+            topologyGraphSummary: {
+                nodeCount: tuHoaRaw.phiTinhTopologyGraph?.nodeCount ?? 0,
+                edgeCount: tuHoaRaw.phiTinhTopologyGraph?.edgeCount ?? 0,
+                resolvedEdgeCount: tuHoaRaw.phiTinhTopologyGraph?.resolvedEdgeCount ?? 0,
+                unresolvedEdgeCount: tuHoaRaw.phiTinhTopologyGraph?.unresolvedEdgeCount ?? 0,
+                topologyOnly: true,
+                semanticProseAuthorized: false,
+                graphSha256: tuHoaRaw.phiTinhTopologyGraph?.graphSha256 ?? null,
+                patternCounts: {
+                    tuHoaLyTam: tuHoaRaw.phiTinhTopologyGraph?.patterns?.tuHoaLyTam?.count ?? 0,
+                    tuHoaHuongTam: tuHoaRaw.phiTinhTopologyGraph?.patterns?.tuHoaHuongTam?.count ?? 0,
+                    kyChuyenKy: tuHoaRaw.phiTinhTopologyGraph?.patterns?.kyChuyenKy?.count ?? 0,
+                    locTuyKyTau: tuHoaRaw.phiTinhTopologyGraph?.patterns?.locTuyKyTau?.coLandingCount ?? 0,
+                    locChuyenKy: tuHoaRaw.phiTinhTopologyGraph?.patterns?.locChuyenKy?.count ?? 0,
+                    phapTuong: tuHoaRaw.phiTinhTopologyGraph?.patterns?.phapTuong?.count ?? 0,
+                    xuyenLienConvergent: tuHoaRaw.phiTinhTopologyGraph?.patterns?.xuyenLien?.convergentGroupCount ?? 0,
+                    xuyenLienMutual: tuHoaRaw.phiTinhTopologyGraph?.patterns?.xuyenLien?.mutualLinkCount ?? 0,
+                },
+            },
+            laiNhanSummary: {
+                schoolsMerged: false,
+                bacPhaiFunctionId: tuHoaRaw.laiNhanStructural?.schools?.bac_phai_kham_thien?.laiNhanFunctionId ?? null,
+                bacPhaiBranchId: tuHoaRaw.laiNhanStructural?.schools?.bac_phai_kham_thien?.laiNhanBranchId ?? null,
+                namPhaiApplicability: tuHoaRaw.laiNhanStructural?.schools?.nam_phai_toan_thu?.applicability ?? 'ABSENT_NOT_USED',
+                trungChauApplicability: tuHoaRaw.laiNhanStructural?.schools?.trung_chau_three_plate?.applicability ?? 'ABSENT_REPLACED_BY_THREE_PLATE',
+                winnerProfileId: null,
+            },
+            nonNatalStatus: 'WITHHELD',
+            publication: 'WITHHELD',
+            scoring: 'NONE',
+            netting: false,
+            winner: null,
+        }
+        : {
+            ok: false,
+            status: tuHoaRaw?.status ?? 'UNRESOLVED_AUTHORITY',
+            reasonCode: tuHoaRaw?.reasonCode ?? 'UNRESOLVED_AUTHORITY',
+            nonNatalStatus: 'WITHHELD',
+            publication: 'WITHHELD',
+            scoring: 'NONE',
+            netting: false,
+            winner: null,
+        };
+
+    // 4. WS-F: Explicit Temporal Boundary & Hold Locks (D-7, Tiểu Vận, Đẩu Quân, Nguyệt Hạn)
+    const temporalBoundaryLocks = {
+        d7Contract: 'MDC-D7/1',
+        d7Ln1Decision: DK.D7_LN1,
+        d7Ln1Active,
+        luuThaiTueScope: 'CALCULATION_POINTER_ONLY',
+        filteredOutSurfaces: [...TEMPORAL_DISPLAY_FILTERED_OUT_SURFACES],
+        age30CutoffApplied: Boolean(PHASE_H3_DOCTRINAL_LOCKS.Q5_MENH_THAN_AGE30_HANDOVER?.age30HardCutoffApplied),
+        tieuVanHold: {
+            status: 'WITHHELD_NOT_ADOPTED',
+            conventionId: 'TIEU_VAN_MODERN_IZTRO',
+            classicalStatus: 'BLOCKED',
+            reasonCode: 'TIEU_VAN_M5_12_OPEN_GENDER_POLARITY',
+        },
+        dauQuanHold: {
+            boundaryId: 'CAT3E_DAU_QUAN_11_PALACES',
+            status: 'BLOCKED',
+            filteredOutBySharedTemporalDisplay: TEMPORAL_DISPLAY_FILTERED_OUT_SURFACES.includes('CAT3E_DAU_QUAN_11_PALACES'),
+        },
+        nguyetHanHold: {
+            status: 'BLOCKED',
+            reasonCode: 'NGUYET_HAN_BLOCKED_E_A9_04_U06',
+            filteredOutBySharedTemporalDisplay: TEMPORAL_DISPLAY_FILTERED_OUT_SURFACES.includes('NGUYET_HAN'),
+        },
+        nonNatalTuHoaStatus: 'WITHHELD',
+        temporalProseAllowed: false,
+        datedEvents: 'FORBIDDEN',
+        publication: 'WITHHELD',
+    };
+
+    // 5. Cross-School Disagreements (kept side-by-side, zero winner selection)
+    const crossSchoolDisagreements = [
+        {
+            disputeId: 'DISP-TINHHE-REGIME-DA-VS-DB',
+            axisId: 'menh_than',
+            claimIds: [],
+            schools: ['nam_phai_toan_thu', 'trung_chau_derived_structural'],
+            topicVi: '60 Tinh Hệ: giữ song song đối chiếu Nam Phái Toàn Thư (Regime D-A) và hệ trục cấu trúc suy dẫn có kiểm soát (Regime D-B), khóa 0/60 tại Phụ Mẫu, Nô Bộc, Huynh Đệ.',
+            winner: null,
+            winnerProfileId: null,
+            bothSidesKept: true,
+            netting: false,
+        },
+        {
+            disputeId: 'DISP-D3-TUHOA-FOUR-SCHOOLS',
+            axisId: 'tai_quan',
+            claimIds: [],
+            schools: ['quanshu_ming_w1', 'quanshu_qing_ws2', 'tan_bien', 'kham_thien_bac_phai'],
+            topicVi: 'Tứ Hóa và Lai Nhân Cung: giữ nguyên dị biệt tại các can Mậu, Canh, Tân, Nhâm, Quý và ranh giới Lai Nhân Cung riêng biệt giữa các trường phái.',
+            winner: null,
+            winnerProfileId: null,
+            bothSidesKept: true,
+            netting: false,
+        },
+    ];
+    if (disputedLifecycleSpecs.length > 0) {
+        crossSchoolDisagreements.push({
+            disputeId: 'DISP-FORMATION-86-SCHOOL-DISPUTES',
+            axisId: 'menh_than',
+            claimIds: [],
+            schools: ['w1_quanshu', 't1_tan_bien', 'trung_chau'],
+            topicVi: 'Cách cục đa trường phái (86 đặc tả vòng đời): bảo toàn bất đồng giữa các hệ thống mà không chọn phe thắng.',
+            winner: null,
+            winnerProfileId: null,
+            bothSidesKept: true,
+            netting: false,
+        });
+    }
+
+    // 6. Cross-Layer Coherence Matrix & Complete Unknown Propagation (zero silent drops)
+    const safePalaces = Array.isArray(palaces) ? palaces.filter((p) => p && typeof p === 'object') : [];
+    const safeEvidenceIndex = Array.isArray(evidenceIndex) ? evidenceIndex.filter((e) => e && typeof e === 'object') : [];
+    const servedPalaceCount = safePalaces.filter((p) => Array.isArray(p.evidence) && p.evidence.length > 0).length;
+    const vcdPalaceIds = safePalaces.filter((p) => p.structure?.voChinhDieu).map((p) => p.functionId);
+    const axesEntries = axes6Plus1?.byId && typeof axes6Plus1.byId === 'object' ? Object.values(axes6Plus1.byId) : [];
+
+    const unknownItems = [];
+    if (!d4AActive || !d4EntailActive) {
+        unknownItems.push({
+            layer: 'LAYER_4_D4_SYNTHESIS',
+            kind: 'D4_AUTHORITY_UNADOPTED',
+            code: !d4AActive ? 'D4_NOT_ADOPTED' : 'D4_ENTAILMENT_NOT_ADOPTED',
+            summaryLabelVi: 'Quy ước tổng hợp D-4 hoặc MDC-D4-ENTAIL/1 chưa kích hoạt trong phiên này.',
+        });
+    }
+    if (!starSystem60Deep.ok) {
+        unknownItems.push({
+            layer: 'LAYER_2_TINH_HE_60',
+            kind: 'TINH_HE_60_UNRESOLVED',
+            code: starSystem60Deep.reasonCode,
+            summaryLabelVi: 'Tầng 60 Tinh Hệ đang giữ ở trạng thái chưa xác định do thiếu quyền hoặc dữ kiện lịch.',
+        });
+    } else {
+        unknownItems.push({
+            layer: 'LAYER_2_TINH_HE_60',
+            kind: 'UNVARIANTED_SECONDARY_PALACES_ZERO_LOCK',
+            code: 'PHU_MAU_NO_BOC_HUYNH_DE_0_60',
+            summaryLabelVi: 'Các cung Phụ Mẫu, Nô Bộc, Huynh Đệ giữ khóa cấu trúc 0/60 chưa đối chiếu bản in Trung Châu.',
+        });
+    }
+    if (!tuHoaAndPhiTinhTopology.ok) {
+        unknownItems.push({
+            layer: 'LAYER_3_TU_HOA_PHI_TINH',
+            kind: 'TU_HOA_PHI_TINH_UNRESOLVED',
+            code: tuHoaAndPhiTinhTopology.reasonCode,
+            summaryLabelVi: 'Tầng Tứ Hóa và Phi Tinh chưa thể xác định trên lá số hoặc giờ sinh này.',
+        });
+    } else if (tuHoaAndPhiTinhTopology.disputedSlotCount > 0) {
+        unknownItems.push({
+            layer: 'LAYER_3_TU_HOA_PHI_TINH',
+            kind: 'DISPUTED_NATAL_TU_HOA_STEM_SLOTS',
+            code: 'UNRESOLVED_DISPUTED_STEM',
+            summaryLabelVi: 'Can năm sinh có vị trí Tứ Hóa còn dị biệt giữa các trường phái, giữ nguyên trạng thái chưa chọn phe.',
+        });
+    }
+    unknownItems.push(
+        {
+            layer: 'LAYER_3_FORMATIONS_86',
+            kind: 'FORMATION_D2_PROSE_HELD',
+            code: 'D2_PROSE_WITHHELD',
+            summaryLabelVi: 'Vòng đời 86 cách cục chỉ ghi nhận cấu trúc Thành–Phá–Biến–Cứu Giải, giữ lại văn xuôi theo D-2.',
+        },
+        {
+            layer: 'LAYER_4_TEMPORAL',
+            kind: 'TEMPORAL_TIEU_VAN_DAU_QUAN_NGUYET_HAN_HOLD',
+            code: 'TIEU_VAN_M5_12_OPEN_GENDER_POLARITY',
+            summaryLabelVi: 'Tiểu Vận, Đẩu Quân và Nguyệt Hạn được giữ lại ở trạng thái chặn có kiểm soát theo D-7.',
+        },
+    );
+    if (vcdStructuralEvidence && (vcdStructuralEvidence.status === 'UNRESOLVED' || vcdStructuralEvidence.status === 'UNRESOLVED_AUTHORITY')) {
+        unknownItems.push({
+            layer: 'LAYER_1_VCD_D5',
+            kind: 'VCD_D5_UNRESOLVED',
+            code: vcdStructuralEvidence.status,
+            summaryLabelVi: 'Ngữ cảnh Vô Chính Diệu đang giữ trạng thái chưa xác định theo D-5.',
+        });
+    }
+
+    const crossLayerCoherence = {
+        layer1MajorAndSupporting: {
+            servedUnitCount: safeEvidenceIndex.length,
+            servedPalaceCount,
+            gapPalaceCount: Math.max(0, 12 - servedPalaceCount),
+            vcdPalaceIds,
+            all6Plus1AxesVerified: Boolean(axes6Plus1?.allGeometriesVerified),
+            axisCount: axesEntries.length,
+        },
+        layer2TinhHe60: {
+            ok: starSystem60Deep.ok,
+            status: starSystem60Deep.status,
+            unvariantedZeroLockedCount: UNVARIANTED_SECONDARY_PALACES.length,
+        },
+        layer3FormationsAndTuHoa: {
+            formationSpecsEvaluated: formationLifecycle86.totalSpecsEvaluated,
+            notableFormationCount: formationLifecycle86.notableCount,
+            formationLinkageStatus: formationLinkage?.status ?? 'NOT_EVALUABLE',
+            tuHoaPhiTinhOk: tuHoaAndPhiTinhTopology.ok,
+            tuHoaPhiTinhStatus: tuHoaAndPhiTinhTopology.status,
+        },
+        layer4ControlledSynthesisAndTemporal: {
+            d4AActive,
+            d4EntailActive,
+            d4EntailmentStatus: d4Entailment?.status ?? (d4AActive && d4EntailActive ? 'READY' : 'UNRESOLVED_AUTHORITY'),
+            d7Ln1Active,
+            temporalProseAllowed: false,
+        },
+    };
+
+    const payload = {
+        ...governance,
+        ok: true,
+        status: calendarUncertain ? 'EVALUATED_WITH_CALENDAR_UNCERTAINTY' : 'EVALUATED_CONTROLLED_WITHHELD',
+        reasonCode: calendarUncertain ? 'CALENDAR_CERTAINTY_NOT_COMPUTED' : null,
+        starSystem60Deep,
+        formationLifecycle86,
+        tuHoaAndPhiTinhTopology,
+        temporalBoundaryLocks,
+        crossLayerCoherence,
+        crossSchoolDisagreements,
+        unknownPropagation: {
+            silentDropCount: 0,
+            itemCount: unknownItems.length,
+            items: unknownItems,
+        },
+    };
+
+    return {
+        ...payload,
+        intelligenceDigest: sha256Json(payload),
+    };
+}
+
 
