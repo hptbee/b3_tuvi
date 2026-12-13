@@ -208,9 +208,15 @@ test('import boundary: only the star route imports the runtime; the runtime read
         'interpretation/releasedSynthesis.js',
         'knowledge/semantics/autonomousAuthority/adapters.js',
         'knowledge/semantics/autonomousAuthority/executor.js',
+        'knowledge/v3Release/v3Inputs.js',
         'routes/starRoutes.js',
     ]);
-    // Only routes/starRoutes.js imports the V2 main-star release runtime; the other three are unrouted internal modules/protected-path constants.
+    // Verify v3Inputs.js imports ONLY starContent.js and starReleaseGates.js (never starReleaseV2.js).
+    const v3InputsSource = fs.readFileSync(path.join(src, 'knowledge/v3Release/v3Inputs.js'), 'utf8');
+    const v3InputsStarImports = [...v3InputsSource.matchAll(/^\s*import\s+[^;]*?from\s+['"]([^'"]*stars\/[^'"]+)['"]/gm)].map((m) => m[1]).sort();
+    assert.deepEqual(v3InputsStarImports, ['../stars/starContent.js', '../stars/starReleaseGates.js']);
+    assert.doesNotMatch(v3InputsSource, /starReleaseV2\.js/);
+    // Only routes/starRoutes.js imports the V2 main-star release runtime; the other four are unrouted internal/build modules or protected-path constants.
     const starReleaseV2Importers = files(src).filter((f) => !f.includes(`${path.sep}knowledge${path.sep}stars${path.sep}`) && /starReleaseV2\.js/.test(fs.readFileSync(f, 'utf8')));
     assert.deepEqual(starReleaseV2Importers.map((f) => path.relative(src, f).split(path.sep).join('/')), ['routes/starRoutes.js']);
     assert.match(fs.readFileSync(path.join(src, 'routes/starRoutes.js'), 'utf8'), /from '\.\.\/knowledge\/stars\/starReleaseV2\.js'/);

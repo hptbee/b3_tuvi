@@ -2072,39 +2072,49 @@ export {
     auditPhase4WholeChartControlledSynthesis,
 };
 
-function extractPhase4OptInFlag(rawOptions) {
+export function extractPhase4OptInFlag(rawOptions) {
     if (rawOptions === undefined) {
-        return { ok: true, includePhase4WholeChartIntelligence: false, forwardedOptions: undefined };
+        return Object.freeze({ ok: true, includePhase4WholeChartIntelligence: false, forwardedOptions: undefined });
     }
     if (rawOptions === null || typeof rawOptions !== 'object' || Array.isArray(rawOptions) || types.isProxy(rawOptions)) {
-        return { ok: false, reasonCode: 'INVALID_OPTIONS' };
+        return Object.freeze({ ok: false, reasonCode: 'INVALID_OPTIONS' });
     }
-    const keys = Object.getOwnPropertyNames(rawOptions);
-    for (let i = 0; i < keys.length; i += 1) {
-        const d = Object.getOwnPropertyDescriptor(rawOptions, keys[i]);
-        if (!d || !Object.hasOwn(d, 'value') || d.get || d.set) {
-            return { ok: false, reasonCode: 'INVALID_OPTIONS' };
-        }
+    const proto = Object.getPrototypeOf(rawOptions);
+    if (proto !== Object.prototype && proto !== null) {
+        return Object.freeze({ ok: false, reasonCode: 'INVALID_OPTIONS' });
     }
-    const hasFlag = Object.hasOwn(rawOptions, 'includePhase4WholeChartIntelligence');
-    if (!hasFlag) {
-        return { ok: true, includePhase4WholeChartIntelligence: false, forwardedOptions: rawOptions };
+    if (Object.getOwnPropertySymbols(rawOptions).length > 0) {
+        return Object.freeze({ ok: false, reasonCode: 'INVALID_OPTIONS' });
     }
-    const flag = rawOptions.includePhase4WholeChartIntelligence;
-    if (flag !== undefined && typeof flag !== 'boolean') {
-        return { ok: false, reasonCode: 'INVALID_OPTIONS' };
+    const ownKeys = Object.getOwnPropertyNames(rawOptions);
+    if (ownKeys.length > 64) {
+        return Object.freeze({ ok: false, reasonCode: 'INVALID_OPTIONS' });
     }
+    let includePhase4WholeChartIntelligence = false;
     const forwarded = {};
-    for (let i = 0; i < keys.length; i += 1) {
-        const k = keys[i];
-        if (k === 'includePhase4WholeChartIntelligence') continue;
-        forwarded[k] = rawOptions[k];
+    for (let i = 0; i < ownKeys.length; i += 1) {
+        const k = ownKeys[i];
+        if (PHASE2_FORBIDDEN_PROTO_KEYS.has(k)) {
+            return Object.freeze({ ok: false, reasonCode: 'INVALID_OPTIONS' });
+        }
+        const desc = Object.getOwnPropertyDescriptor(rawOptions, k);
+        if (!desc || !Object.hasOwn(desc, 'value') || desc.get !== undefined || desc.set !== undefined || !desc.enumerable) {
+            return Object.freeze({ ok: false, reasonCode: 'INVALID_OPTIONS' });
+        }
+        if (k === 'includePhase4WholeChartIntelligence') {
+            if (desc.value !== undefined && typeof desc.value !== 'boolean') {
+                return Object.freeze({ ok: false, reasonCode: 'INVALID_OPTIONS' });
+            }
+            includePhase4WholeChartIntelligence = desc.value === true;
+            continue;
+        }
+        forwarded[k] = desc.value;
     }
-    return {
+    return Object.freeze({
         ok: true,
-        includePhase4WholeChartIntelligence: flag === true,
-        forwardedOptions: Object.keys(forwarded).length > 0 ? forwarded : undefined,
-    };
+        includePhase4WholeChartIntelligence,
+        forwardedOptions: Object.keys(forwarded).length > 0 ? Object.freeze(forwarded) : undefined,
+    });
 }
 
 /**

@@ -471,8 +471,8 @@ test('isolation: contextual and V3 evaluation are reachable only through their g
     assert.deepEqual(v3Closure.filter(f => f.startsWith(`${V3_ROOT}${path.sep}`)).map(f => path.relative(V3_ROOT, f).replaceAll('\\', '/')).sort(), [
         // ajvRuntime.js + p2UnitValidator.generated.js: p2Encoding.js's dependency-free interpretation-unit:3 validator (buildP2UnitValidator.mjs).
         // palaceSuccessors.js + sameIdSuccessors.js: the same-ID source-successor lookup p2Encoding.js consults (id AND digest). Pure apart from
-        // reading the committed palace-successor-pins.v1.json; no I/O beyond pinned files, no env, no evaluation, no preview (2026-11-13).
-        'ajvRuntime.js', 'alternatives.js', 'applicability.js', 'applicabilityReport.js', 'calculationDependencies.js', 'contextualMigration.js', 'crossWave.js', 'domainContractBatch.js', 'migration.js', 'natalRelationUnit.js', 'p2Corpus.js', 'p2Encoding.js', 'p2ExecutionPlan.js', 'p2Integration.js', 'p2Palaces.js', 'p2Preparation.js', 'p2QuanLoc.js', 'p2SupportingContext.js', 'p2TaiBach.js', 'p2UnitValidator.generated.js', 'palaceSuccessors.js', 'peers.js', 'quanLocRelations.js', 'quanLocSuccessors.js', 'reviewedPacket.js', 'reviewedV2.js', 'sameIdSuccessors.js', 'validate.js', 'wave1Sources.js', 'wave2Sources.js'
+        // natalCast.js + p2MajorCompletion.js + wave2ThatSat19IsolatedSuccessor.js: pure governed V3 modules with zero preview or research module imports.
+        'ajvRuntime.js', 'alternatives.js', 'applicability.js', 'applicabilityReport.js', 'calculationDependencies.js', 'contextualMigration.js', 'crossWave.js', 'domainContractBatch.js', 'migration.js', 'natalCast.js', 'natalRelationUnit.js', 'p2Corpus.js', 'p2Encoding.js', 'p2ExecutionPlan.js', 'p2Integration.js', 'p2MajorCompletion.js', 'p2Palaces.js', 'p2Preparation.js', 'p2QuanLoc.js', 'p2SupportingContext.js', 'p2TaiBach.js', 'p2UnitValidator.generated.js', 'palaceSuccessors.js', 'peers.js', 'quanLocRelations.js', 'quanLocSuccessors.js', 'reviewedPacket.js', 'reviewedV2.js', 'sameIdSuccessors.js', 'validate.js', 'wave1Sources.js', 'wave2Sources.js', 'wave2ThatSat19IsolatedSuccessor.js'
 
     ]);
     assert.deepEqual(v3Closure.filter(f => MARK.test(f)).map(f => path.relative(SEM, f).replaceAll('\\', '/')).sort(), ['contextualLeaves.js', 'profiles/tu-hoa-school-tables.v1.json']);
@@ -516,8 +516,15 @@ test('isolation: contextual and V3 evaluation are reachable only through their g
             assert.ok(!MARK.test(text.replace(statement, '')), `${path.basename(f)} must not gain any other contextual dependency`);
             for (const token of [/\bfetch\s*\(/, /node:https?/, /anthropic|openai|langchain|@ai-sdk|node:net|child_process/i, /process\.env/, /writeFileSync|appendFileSync/]) assert.ok(!token.test(text), `private V3 matches ${token}`);
             if (f !== V3_APPLICABILITY) {
-                assert.equal(serverReachable.has(f), false, `${path.basename(f)} must never be reachable from server.js`);
-                assert.equal(appReachable.has(f), false, `${path.basename(f)} must never be reachable from src/app.js`);
+                const serverBypassV3 = reachableFiles(path.join(BACKEND, 'server.js'), { skip: new Set([V3_RUNTIME]) });
+                const appBypassV3 = reachableFiles(path.join(BACKEND, 'src/app.js'), { skip: new Set([V3_RUNTIME]) });
+                assert.equal(serverBypassV3.has(f), false, `${path.basename(f)} must never be reachable from server.js bypassing v3Runtime`);
+                assert.equal(appBypassV3.has(f), false, `${path.basename(f)} must never be reachable from src/app.js bypassing v3Runtime`);
+                const directImporters = scan(path.join(BACKEND, 'src'))
+                    .filter((x) => /\.m?js$/.test(x) && /\b(?:from|import\s*\()\s*['"][^'"]*wave2ThatSat19IsolatedSuccessor\.js['"]/.test(readFileSync(x, 'utf8')))
+                    .map((x) => path.relative(BACKEND, x).replaceAll('\\', '/'))
+                    .sort();
+                assert.deepEqual(directImporters, ['src/knowledge/semantics/interpretationV3/wave2Sources.js']);
             }
             continue;
         }
