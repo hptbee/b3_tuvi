@@ -308,7 +308,13 @@ test('1. Shared buildPhase4WholeChartIntelligence integrates WS-E/C/F/G and alig
             hostCategory: 'chinh_tinh',
             servedUnder: [OD_MAJ_DERIVED_01_KEY],
             content: { regime: 'explicit_rule' },
-        }).ruleBasis, 'classical_rule', `${derivedUnitId} explicit_rule must override derived_rule`);
+        }).ruleBasis, 'derived_rule', `${derivedUnitId} :1 unit must stay derived_rule even if tagged explicit_rule`);
+        assert.equal(classifyUnitRuleBasis({
+            unitId: derivedUnitId.replace(/:1$/, ':2'),
+            hostCategory: 'chinh_tinh',
+            servedUnder: [],
+            content: { regime: 'explicit_rule' },
+        }).ruleBasis, 'classical_rule', `${derivedUnitId} explicit :2 sibling upgrade classifies as classical_rule`);
     }
     assert.deepEqual(classifyUnitRuleBasis({
         unitId: 'P2:vu_khuc:thien_di:1',

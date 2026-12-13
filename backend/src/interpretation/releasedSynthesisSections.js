@@ -27,6 +27,11 @@ import { SHARED_DECLARATIVE_PHASE_SPECS, evaluateDynamicFormationLifecycle } fro
 import { evaluateSharedTinhHe60Deep, UNVARIANTED_SECONDARY_PALACES } from '../knowledge/semantics/starSystems60/sharedTinhHeRuntime.js';
 import { evaluateSharedTuHoaPhiTinh, findDatedEventProblems } from '../knowledge/semantics/tuHoaPhiTinh/sharedTuHoaPhiTinhRuntime.js';
 import { PHASE_H3_DOCTRINAL_LOCKS, TEMPORAL_DISPLAY_FILTERED_OUT_SURFACES } from '../time/sharedTemporalDisplay.js';
+import {
+    DERIVED_MAJOR_DECISION_KEY,
+    DERIVED_MAJOR_UNIT_IDS,
+    isDerivedMajorRecord,
+} from './derivedMajorBasis.js';
 
 /** Fixed headings for the evidence groups. They name a structural role; none states a conclusion or a weight. */
 export const GROUP_LABELS_VI = Object.freeze({
@@ -110,22 +115,12 @@ export function countervailingGroup(evidence, functionId) {
  */
 const unitFamilyOf = (unitId) => (typeof unitId === 'string' ? unitId.split(':')[0] || 'UNKNOWN' : 'UNKNOWN');
 
-export const OD_MAJ_DERIVED_01_KEY = 'MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01';
+export const OD_MAJ_DERIVED_01_KEY = DERIVED_MAJOR_DECISION_KEY;
 export const OD_SUP_DERIVED_01_KEY = 'MDC-LEVELC/1#OD-SUP-DERIVED-01';
-export const OD_MAJ_DERIVED_UNIT_IDS = Object.freeze([
-    'P2:that_sat:tai_bach:1',
-    'P2:thien_luong:phuc_duc:1',
-    'P2:that_sat:dien_trach:1',
-    'P2:tham_lang:tat_ach:1',
-    'P2:thien_luong:tat_ach:1',
-    'P2:thien_dong:quan_loc:1',
-    'P2:thien_phu:thien_di:1',
-    'P2:thien_phu:phu_the:1',
-]);
-const OD_MAJ_DERIVED_UNIT_ID_SET = new Set(OD_MAJ_DERIVED_UNIT_IDS);
+export const OD_MAJ_DERIVED_UNIT_IDS = DERIVED_MAJOR_UNIT_IDS;
 
 /**
- * Classifies a served V3 unit's rule basis with strict `explicit_rule > derived_rule` precedence.
+ * Classifies a served V3 unit's rule basis with strict `derivedMajorBasis.js` canonical identity.
  * Explicitly preserves `MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01` (and the 8 derived Major cells)
  * as `derived_rule` rather than collapsing all Major Stars into `classical_rule`.
  */
@@ -134,6 +129,21 @@ export function classifyUnitRuleBasis(entry) {
         ? entry.servedUnder
         : (Array.isArray(entry?.decisionsServedUnder) ? entry.decisionsServedUnder : []);
     const explicitRegime = entry?.content?.regime ?? entry?.regime ?? null;
+    if (
+        isDerivedMajorRecord({
+            unitId: entry?.unitId ?? null,
+            candidateId: entry?.candidateId ?? null,
+            servedUnder,
+        })
+        || (entry?.hostCategory === 'chinh_tinh' && explicitRegime === 'derived_rule')
+    ) {
+        return {
+            ruleBasis: 'derived_rule',
+            ruleBasisSource: 'OD_MAJ_DERIVED_01',
+            isDerivedMajorRule: true,
+            derivedDecisionKey: OD_MAJ_DERIVED_01_KEY,
+        };
+    }
     if (explicitRegime === 'explicit_rule') {
         return {
             ruleBasis: 'classical_rule',
@@ -148,18 +158,6 @@ export function classifyUnitRuleBasis(entry) {
             ruleBasisSource: 'FORMATION_PEER',
             isDerivedMajorRule: false,
             derivedDecisionKey: null,
-        };
-    }
-    if (
-        servedUnder.includes(OD_MAJ_DERIVED_01_KEY)
-        || OD_MAJ_DERIVED_UNIT_ID_SET.has(entry?.unitId)
-        || (entry?.hostCategory === 'chinh_tinh' && explicitRegime === 'derived_rule')
-    ) {
-        return {
-            ruleBasis: 'derived_rule',
-            ruleBasisSource: 'OD_MAJ_DERIVED_01',
-            isDerivedMajorRule: true,
-            derivedDecisionKey: OD_MAJ_DERIVED_01_KEY,
         };
     }
     if (servedUnder.includes(OD_SUP_DERIVED_01_KEY) || explicitRegime === 'derived_rule') {
