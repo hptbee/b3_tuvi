@@ -2866,7 +2866,7 @@ export function buildControlledSevenThemesSynthesis(rawOpts = {}) {
             ]),
             structSupport: [
                 ...(starSystem60Deep?.ok ? ['starSystem60:thien_di'] : []),
-                ...(tuHoaAndPhiTinhTopology?.ok ? ['phiTinh:topology_12_node_48_edge'] : []),
+                ...(tuHoaAndPhiTinhTopology?.ok ? ['tu_hoa_phi_tinh:topology_12_node_48_edge'] : []),
             ],
             structCounter: [
                 ...(starSystem60Deep?.byPalace?.thien_di?.breakerCount > 0 ? ['starSystem60:thien_di:4zone_breakers'] : []),
