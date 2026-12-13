@@ -430,6 +430,7 @@ export const unitTests = [
     'test/phase4TrungChau60Deepening.test.mjs',
     'test/phaseGSharedTuHoaPhiTinh.test.mjs',
     'test/phaseHTemporalDoctrinalDisplay.test.mjs',
+    'test/phase4TemporalAndTuHoaIntelligence.test.mjs',
     'test/phaseFSharedVcdD5.test.mjs',
     'test/phaseIControlledSynthesisD4.test.mjs',
     'test/major168Completion.test.mjs',
