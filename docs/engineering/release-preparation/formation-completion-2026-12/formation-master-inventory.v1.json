@@ -34,11 +34,11 @@
     },
     "byAstStatus": {
       "SHARED_EXECUTABLE": 75,
-      "PRIVATE_EXECUTABLE": 1,
       "TEMPORAL_GATED": 9,
-      "EXCLUDED": 7
+      "EXCLUDED": 7,
+      "PRIVATE_EXECUTABLE": 1
     },
-    "astStatusNote": "75 disjoint SHARED_EXECUTABLE (36 catalogV1 + 7 catalogW1 + 32 non-temporal catalogW1Ext; catalogW1Ext also includes D-7 temporal_limit entry W3-DISP-08-COMBO_21 for 76 shared catalog entries total) + 1 PRIVATE_EXECUTABLE (combo_41 split combo_41a/41b; combo_41a phase spec is shared in lifecycleEngine.js) + 9 TEMPORAL_GATED (dingza-01..08 + combo_21) + 7 EXCLUDED = 92"
+    "astStatusNote": "75 disjoint SHARED_EXECUTABLE (36 catalogV1 + 7 catalogW1 + 32 non-temporal catalogW1Ext; catalogW1Ext also includes D-7 temporal_limit entry W3-DISP-08-COMBO_21 for 76 shared catalog entries total) + 1 PRIVATE_EXECUTABLE (combo_41 split combo_41a/41b; both combo_41a & combo_41b plus all 75 shared executable and all 9 D-7 temporal formations = 86 declarative phase specs in lifecycleEngine.js) + 9 TEMPORAL_GATED (dingza-01..08 + combo_21) + 7 EXCLUDED = 92"
   },
   "formations": [
     {
@@ -69,6 +69,7 @@
       "chineseName": "紫府武相",
       "vietnameseName": "Tử Phủ Vũ Tướng",
       "aliases": [
+        "W3-DISP-01-COMBO_02",
         "SPEC-W3-COMBO_02",
         "WF12-01"
       ],
@@ -114,6 +115,7 @@
       "chineseName": "殺破狼",
       "vietnameseName": "Sát Phá Tham",
       "aliases": [
+        "W3-DISP-02-COMBO_04",
         "SPEC-W3-COMBO_04",
         "WF12-02"
       ],
@@ -249,6 +251,7 @@
       "chineseName": "日照雷門",
       "vietnameseName": "Nhật Chiếu Lôi Môn",
       "aliases": [
+        "W3-DISP-03-COMBO_10",
         "SPEC-W3-COMBO_10",
         "WF12-03"
       ],
@@ -318,6 +321,7 @@
       "chineseName": "火貪格",
       "vietnameseName": "Hỏa Tham",
       "aliases": [
+        "W3-DISP-04-COMBO_13",
         "SPEC-W3-COMBO_13",
         "WF12-04"
       ],
@@ -341,6 +345,7 @@
       "chineseName": "鈴貪格",
       "vietnameseName": "Linh Tham",
       "aliases": [
+        "W3-DISP-05-COMBO_14",
         "SPEC-W3-COMBO_14",
         "WF12-05"
       ],
@@ -387,6 +392,7 @@
       "chineseName": "三奇嘉會",
       "vietnameseName": "Tam Kỳ Gia Hội",
       "aliases": [
+        "W3-DISP-06-COMBO_16",
         "SPEC-W3-COMBO_16",
         "WF12-07"
       ],
@@ -410,6 +416,7 @@
       "chineseName": "雙祿朝垣",
       "vietnameseName": "Song Lộc Triều Viên",
       "aliases": [
+        "W3-DISP-07-COMBO_17",
         "SPEC-W3-COMBO_17",
         "WF16-01"
       ],
@@ -499,6 +506,7 @@
       "chineseName": "鈴昌陀武",
       "vietnameseName": "Linh Xương Đà Vũ",
       "aliases": [
+        "W3-DISP-08-COMBO_21",
         "SPEC-W3-COMBO_21"
       ],
       "school": "DUAL_SCHOOL_W1_AND_TRUNG_CHAU",
@@ -521,6 +529,7 @@
       "chineseName": "刑忌夾印",
       "vietnameseName": "Hình Kỵ Giáp Ấn",
       "aliases": [
+        "W3-DISP-09-COMBO_22",
         "SPEC-W3-COMBO_22",
         "WF12-08"
       ],
@@ -544,6 +553,7 @@
       "chineseName": "命裡逢空",
       "vietnameseName": "Mệnh Lý Phùng Không",
       "aliases": [
+        "W3-DISP-10-COMBO_23",
         "SPEC-W3-COMBO_23",
         "WF16-02"
       ],
@@ -700,6 +710,7 @@
       "chineseName": "日月藏輝",
       "vietnameseName": "Nhật Nguyệt Tàng Huy",
       "aliases": [
+        "W3-DISP-11-COMBO_30",
         "SPEC-W3-COMBO_30",
         "WF12-09"
       ],
@@ -810,6 +821,7 @@
       "chineseName": "天乙拱命",
       "vietnameseName": "Thiên Ất Củng Mệnh",
       "aliases": [
+        "W3-DISP-12-COMBO_35",
         "SPEC-W3-COMBO_35",
         "WF16-03"
       ],
@@ -855,6 +867,7 @@
       "chineseName": "文星拱命",
       "vietnameseName": "Văn Tinh Củng Mệnh",
       "aliases": [
+        "W3-DISP-13-COMBO_37",
         "SPEC-W3-COMBO_37",
         "WF16-04"
       ],
@@ -949,7 +962,8 @@
         "WF24-41A",
         "WF24-41B",
         "combo_41a",
-        "combo_41b"
+        "combo_41b",
+        "FD-41A"
       ],
       "school": "DUAL_SCHOOL_W1_AND_TRUNG_CHAU",
       "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:L210 (馬頭帶箭) + private WF24-41A/41B",
@@ -1059,6 +1073,7 @@
       "chineseName": "曲暗同宮",
       "vietnameseName": "Khúc Ám Đồng Cung",
       "aliases": [
+        "W3-DISP-14-COMBO_46",
         "SPEC-W3-COMBO_46",
         "WF16-07"
       ],
@@ -1082,6 +1097,7 @@
       "chineseName": "天機巳亥",
       "vietnameseName": "Thiên Cơ Tỵ Hợi",
       "aliases": [
+        "W3-DISP-15-COMBO_47",
         "SPEC-W3-COMBO_47",
         "WF16-08"
       ],
@@ -1150,6 +1166,7 @@
       "chineseName": "路傍埋屍",
       "vietnameseName": "Lộ Bàng Mai Thi",
       "aliases": [
+        "W3-DISP-16-COMBO_50",
         "SPEC-W3-COMBO_50",
         "WF16-09"
       ],
@@ -1213,6 +1230,7 @@
       "chineseName": "吉處藏凶",
       "vietnameseName": "Cát Xứ Tàng Hung",
       "aliases": [
+        "W3-DISP-17-COMBO_53",
         "SPEC-W3-COMBO_53",
         "WF12-11"
       ],
@@ -1281,6 +1299,7 @@
       "chineseName": "眾水朝東",
       "vietnameseName": "Chúng Thủy Triều Đông",
       "aliases": [
+        "W3-DISP-18-COMBO_56",
         "SPEC-W3-COMBO_56",
         "WF12-12"
       ],
@@ -1415,6 +1434,7 @@
       "chineseName": "同梁巳亥",
       "vietnameseName": "Đồng Lương Tỵ Hợi",
       "aliases": [
+        "W3-DISP-19-COMBO_62",
         "SPEC-W3-COMBO_62",
         "WF16-10"
       ],
@@ -1506,6 +1526,7 @@
       "chineseName": "魁鉞夾命",
       "vietnameseName": "Khôi Việt Giáp Mệnh",
       "aliases": [
+        "W3-DISP-20-PATTERNS_21",
         "SPEC-W3-PATTERNS-21",
         "RF-P1-W1-patterns-21"
       ],
@@ -1529,6 +1550,7 @@
       "chineseName": "火鈴夾命",
       "vietnameseName": "Hỏa Linh Giáp Mệnh",
       "aliases": [
+        "W3-DISP-21-PATTERNS_27",
         "SPEC-W3-PATTERNS-27",
         "RF-P1-W1-patterns-27"
       ],
@@ -1621,6 +1643,7 @@
       "chineseName": "祿馬佩印",
       "vietnameseName": "Lộc Mã Bội Ấn",
       "aliases": [
+        "W3-DISP-22-DINGGUI_08",
         "SPEC-W3-DINGGUI-08",
         "RF-P1-W1-dinggui-08"
       ],
@@ -1671,7 +1694,7 @@
         "RF-P1-W1-dinggui-22"
       ],
       "school": "QUANSHU_MING_W1",
-      "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L47 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:L160",
+      "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L47 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:L198",
       "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
       "astStatus": "SHARED_EXECUTABLE",
       "lifecycleStatus": {
@@ -1690,6 +1713,7 @@
       "chineseName": "明祿暗祿",
       "vietnameseName": "Minh Lộc Ám Lộc",
       "aliases": [
+        "W3-DISP-23-DINGGUI_25",
         "SPEC-W3-DINGGUI-25",
         "RF-P1-W1-dinggui-25"
       ],
@@ -1735,6 +1759,7 @@
       "chineseName": "日月夾財",
       "vietnameseName": "Nhật Nguyệt Giáp Tài",
       "aliases": [
+        "W3-DISP-24-DINGFU_02",
         "SPEC-W3-DINGFU-02",
         "RF-P1-W1-dingfu-02"
       ],
