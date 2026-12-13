@@ -22,6 +22,11 @@ import {
 } from '../src/interpretation/deepStarPalaceInteractions.js';
 import { DERIVED_MAJOR_DECISION_KEY } from '../src/interpretation/derivedMajorBasis.js';
 import {
+    MAJOR_LEVELC_DERIVED_UNIT_IDS,
+    SUPPORTING_LEVELC_UNIT_IDS,
+    unitIdOf,
+} from '../src/knowledge/v3Release/v3Content.js';
+import {
     DISPOSITION_ENHANCED_QUALIFIERS,
     DISPOSITION_PROMOTION_READY,
     DISPOSITION_RETAIN_NEW_SOURCE,
@@ -393,4 +398,46 @@ test('9. Phase 4 WS-D Derived-Cell Reassessment package parity, exact 8+802 coun
     const parsed = JSON.parse(cliOut);
     assert.equal(parsed.ok, true);
     assert.equal(parsed.packageSha256, res.packageSha256);
+});
+
+test('10. Cross-palace anti-repetition gate across 1,236 released readings and derived epistemic hygiene', () => {
+    const v3Path = path.join(REPO_ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json');
+    const v3 = JSON.parse(fs.readFileSync(v3Path, 'utf8'));
+    const derivedUnitSet = new Set([...MAJOR_LEVELC_DERIVED_UNIT_IDS, ...SUPPORTING_LEVELC_UNIT_IDS]);
+    const tokenRx = /\b(?:MDC-[A-Z0-9-]+|OD-[A-Z0-9-]+|GATE-[A-Z0-9-]+|P[23]:[a-z_]+:)/;
+
+    const seenByStarText = new Map();
+    const crossPalaceRepeats = [];
+    let releasedCount = 0;
+    let derivedVerifiedCount = 0;
+
+    for (const c of v3.candidates) {
+        if (c.publication !== 'released') continue;
+        releasedCount += 1;
+        const pc = c.publicContent || {};
+        if (pc.starId && pc.palace) {
+            const text = (pc.paragraphs || []).join('\n').trim();
+            const key = `${pc.starId}::${text}`;
+            if (seenByStarText.has(key) && seenByStarText.get(key) !== pc.palace) {
+                crossPalaceRepeats.push({ starId: pc.starId, p1: seenByStarText.get(key), p2: pc.palace, candidateId: c.candidateId });
+            } else {
+                seenByStarText.set(key, pc.palace);
+            }
+        }
+        const uid = unitIdOf(c.candidateId);
+        if (derivedUnitSet.has(uid)) {
+            derivedVerifiedCount += 1;
+            assert.equal(Array.isArray(pc.paragraphs) && pc.paragraphs.length > 0, true, `Empty paragraphs on ${uid}`);
+            assert.equal(typeof pc.attributionVi === 'string' && pc.attributionVi.length > 0, true, `Missing attributionVi on ${uid}`);
+            assert.equal(typeof pc.sourceDisclosureVi === 'string' && pc.sourceDisclosureVi.length > 0, true, `Missing sourceDisclosureVi on ${uid}`);
+            assert.equal(c.provenance?.sourceAuthentication, 'unverified', `Expected unverified sourceAuthentication on ${uid}`);
+            const blob = JSON.stringify(pc);
+            assert.equal(HAN_RX.test(blob), false, `Han character leaked in derived ${uid}`);
+            assert.equal(tokenRx.test(blob), false, `Internal policy token leaked in derived ${uid}`);
+        }
+    }
+
+    assert.equal(releasedCount, 1236);
+    assert.deepEqual(crossPalaceRepeats, []);
+    assert.equal(derivedVerifiedCount, 8 + 839);
 });
