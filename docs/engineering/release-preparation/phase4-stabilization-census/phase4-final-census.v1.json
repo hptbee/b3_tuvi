@@ -155,7 +155,7 @@
     "generalSupportingStarsReleased": "79/79",
     "majorPalaceCellsReleased": "168/168 (160 explicit + 8 derived; 218 units)",
     "supportingReachablePalaceCellsReleased": "926/926 (124 explicit [169 units] + 802 active derived [839 registered, 37 explicit-overridden] + 22 unreachable = 948 matrix)",
-    "formationsTracked": "92 (10 RELEASED + 3 Bucket A WITHHELD + 21 Bucket B WITHHELD + 58 Bucket C; 76 shared executable natal + 9 D-7 temporal + 7 deprecated)",
+    "formationsTracked": "92 (10 P3 RELEASED + 3 Bucket A unregistered + 21 Bucket B [1 tai_loc_giap_ma:1 WITHHELD, 20 unregistered] + 58 Bucket C; AST: 75 shared executable natal + 1 private executable + 9 D-7 temporal + 7 excluded)",
     "declarativeLifecycleSpecs": 86,
     "activeAuthorityKeys": 54,
     "derivedCellsReassessed": "810 (8 major + 802 supporting: 2 promotion-ready, 689 retain-new-source, 119 enhanced-qualifiers-without-promotion)"
@@ -195,13 +195,13 @@
     }
   ],
   "externalNonDelegableAndOwnerBlockers": [
-    "gemini-4-carbon-high (b3-release-policy/3) live review availability for 3 Bucket A formations (combo_36, combo_33, dingpin-08), 4 PR #1074 trine-disclosure remediations (V3-QA-348..351), and 2 promotion-ready supporting cells (huu_bat:menh, ta_phu:no_boc)",
-    "Scope-006 Owner domain decision for 7 non-delegable contract keys blocking full Bucket B (21) & Wave-4 formation activation",
+    "gemini-4-carbon-high (b3-release-policy/3) live review availability for 4 PR #1074 trine-disclosure remediations (V3-QA-348..351), plus clean re-authoring & v3Inputs.js registration + review for 2 promotion-ready supporting cells (huu_bat:menh, ta_phu:no_boc)",
+    "Scope-006 Owner domain decision for 7 non-delegable contract keys (unlocking both Scope-005-held Bucket A on D2P-7/D2P-8 and Bucket B) + V3_P3_FORMATION_REGISTRATIONS wiring + gemini-4-carbon-high editorial review for Bucket A (3), Bucket B (21), and Wave-4 candidates",
     "GATE-PLATE-NAJ-03 (human woodblock paleographic verification)",
     "OD-RIGHTS-WIKISOURCE-02 & unresolved sourceAuthentication/rights across external editions",
     "OD-SRC-TB-01 (zero new Tan Bien text)",
     "Class D Trung Chau / Kham Thien print corpus unavailable on disk",
     "Docker DEFERRED & M0/M1 DEFERRED"
   ],
-  "packageSha256": "0a2c83d4592919f76f0f16e2809238a0f047b91c81091fb5de9731bf5b7922b2"
+  "packageSha256": "0c23c653011472618bbb6f0ed709469cec4093a9cab0b580de8a8270a0df59b1"
 }
