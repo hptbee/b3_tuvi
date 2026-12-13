@@ -146,9 +146,9 @@
       "category": "Obsolete test expectation",
       "secondaryCategory": null,
       "resolutionState": "RESOLVED_IN_WS_A",
-      "observedBehavior": "Test 35 asserted flat readdirSync('backend/test/') equality with BACKEND_REGISTRY.",
-      "rootCause": "Pre-Wave-25 test did not reflect external ../docs runner entries, 44 intentionally excluded extended_research suites, or single-writer registration deferral of pre-integration workstream tests.",
-      "actionTakenOrRequired": "Updated Test 35 to enforce duplicate-free validateRegistry(), zero dropped Wave 25 baseline/live-v2 suites, and registration of every TEST_FIXTURES.md-classified suite; verified PASS (EXIT=0)."
+      "observedBehavior": "Test 24 (Test 35 in combined tooling runner) asserted flat readdirSync('backend/test/') equality with BACKEND_REGISTRY.",
+      "rootCause": "Pre-Wave-25 test did not reflect external ../docs runner entries, 102 intentionally excluded extended_research .test.mjs suites (72 active_research_verifier + 21 historical_snapshot + 9 pr_branch_scoped_guard, plus 71 helpers/fixtures = 173 total lane: null entries), or single-writer registration deferral of pre-integration workstream tests.",
+      "actionTakenOrRequired": "Updated canonical runner completeness test to enforce duplicate-free validateRegistry(), zero dropped Wave 25 baseline/live-v2 suites, strict non-excluded backend/test/**/*.test.mjs registration in runTests.mjs (excluding only the 102 Wave 25 extended_research suites — closing the unregistered+unclassified loophole), and verifyWave25LiveV2() parity; subtests 1-23 (and 1-33 in verify:local:test / 1-33,35 in tooling-tests) pass, and canonical runner subtest fails strictly ONLY on unregistered phase4TrineDisclosureReviewReady.test.mjs prior to single-writer registration (see CENSUS-20)."
     },
     {
       "id": "CENSUS-13",
@@ -222,13 +222,13 @@
     },
     {
       "id": "CENSUS-20",
-      "target": "backend/test/wave25TestCompleteness.test.mjs (on pre-merge WS-A worktree)",
+      "target": "backend/test/wave25TestCompleteness.test.mjs + backend/test/fixtureClasses.test.mjs + scripts/verification/local-gate.test.mjs (Test 35 / canonical runner test) (on pre-merge WS-A worktree)",
       "category": "Obsolete test expectation",
       "secondaryCategory": null,
       "resolutionState": "PENDING_SINGLE_WRITER_REGISTRATION",
-      "observedBehavior": "Passes 5/5 prior to adding phase4TrineDisclosureReviewReady.test.mjs; expects runTests.mjs and TEST_FIXTURES.md to register every new .test.mjs immediately.",
+      "observedBehavior": "All 3 pass prior to adding phase4TrineDisclosureReviewReady.test.mjs; expect runTests.mjs and TEST_FIXTURES.md to register and classify every new non-excluded .test.mjs immediately, and fail strictly ONLY on phase4TrineDisclosureReviewReady.test.mjs on the pre-merge WS-A worktree.",
       "rootCause": "Three-Anti single-writer governance leaves runTests.mjs and TEST_FIXTURES.md untouched on isolated Workstream PRs until merge integration.",
-      "actionTakenOrRequired": "Single integration writer registers backend/test/phase4TrineDisclosureReviewReady.test.mjs in runTests.mjs and TEST_FIXTURES.md upon merging WS-A."
+      "actionTakenOrRequired": "Single integration writer registers backend/test/phase4TrineDisclosureReviewReady.test.mjs in runTests.mjs and TEST_FIXTURES.md upon merging WS-A, resolving wave25TestCompleteness.test.mjs, fixtureClasses.test.mjs, and local-gate.test.mjs."
     }
   ]
 }

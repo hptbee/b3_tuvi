@@ -101,7 +101,7 @@ export function classifyMajorContextualRuleBasis({
     explicitBasisLabel = 'classical_rule',
 } = {}) {
     if (isDerivedMajorRecord({ unitId, candidateId, servedUnder })) {
-        return hasExplicitAuthorized ? explicitBasisLabel : 'derived_rule';
+        return 'derived_rule';
     }
     const resolvedId = resolveMajorUnitId({ unitId, candidateId });
     if (!resolvedId && isDerivedMajorCell(starId, palaceId)) {

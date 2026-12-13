@@ -164,6 +164,11 @@ test('T-12 module is not wired into src or scripts', () => {
             if (p.replaceAll('\\', '/').endsWith('/backend/src/knowledge/semantics/tuHoaPhiTinh/sharedTuHoaPhiTinhRuntime.js')) {
                 const src = fs.readFileSync(p, 'utf8');
                 assert.equal(src.includes('MDC-D3-TUHOA/1#OD-D3-TUHOA-AB'), true, 'sharedTuHoaPhiTinhRuntime.js must remain gated behind MDC-D3-TUHOA/1');
+                assert.equal(
+                    src.includes('DK.OD_D3_TUHOA_AB') && src.includes('inspectAuthority') && src.includes('activeDecisions'),
+                    true,
+                    'sharedTuHoaPhiTinhRuntime.js must enforce authority gate via DK.OD_D3_TUHOA_AB, inspectAuthority, and activeDecisions',
+                );
                 continue;
             }
             const t = fs.readFileSync(p, 'utf8');

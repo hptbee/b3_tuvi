@@ -232,6 +232,11 @@ test('2: derivedMajorBasis.js classifies all 8 MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED
             `${unitId} must never classify as classical_rule`,
         );
         assert.equal(
+            classifyMajorContextualRuleBasis({ unitId, hasExplicitAuthorized: true }),
+            'derived_rule',
+            `${unitId} must remain derived_rule even when hasExplicitAuthorized is true`,
+        );
+        assert.equal(
             classifyMajorContextualRuleBasis({ candidateId }),
             'derived_rule',
             `${candidateId} must resolve to derived_rule`,
@@ -240,6 +245,11 @@ test('2: derivedMajorBasis.js classifies all 8 MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED
             classifyMajorContextualRuleBasis({ starId, palaceId, hasExplicitAuthorized: false }),
             'derived_rule',
             `pre-eval ${starId}|${palaceId} must classify as derived_rule`,
+        );
+        assert.equal(
+            classifyMajorContextualRuleBasis({ starId, palaceId, hasExplicitAuthorized: true }),
+            'classical_rule',
+            `pre-eval ${starId}|${palaceId} cell fallback yields explicit label when hasExplicitAuthorized is true`,
         );
 
         // Explicit precedence suppresses derived fallback on the same cell
@@ -257,6 +267,12 @@ test('2: derivedMajorBasis.js classifies all 8 MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED
         assert.equal(derivedOnlyBasis.explicitRulePresent, false);
         assert.equal(derivedOnlyBasis.suppressedDerivedCount, 0);
     }
+
+    assert.equal(
+        classifyMajorContextualRuleBasis({ unitId: 'P2:that_sat:tai_bach:1', hasExplicitAuthorized: true }),
+        'derived_rule',
+        'Blocking #2 regression: OD-MAJ-DERIVED-01 unit must never relabel as classical_rule when hasExplicitAuthorized is true',
+    );
 
     for (const explicitUnitId of MAJOR_CT13_EXPLICIT_UNIT_IDS) {
         assert.equal(isDerivedMajorUnitId(explicitUnitId), false);
