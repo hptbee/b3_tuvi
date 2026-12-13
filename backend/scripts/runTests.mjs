@@ -427,6 +427,7 @@ export const unitTests = [
     'test/supportingLevelCQualityAudit.test.mjs',
     'test/supportingExplicitExp1.test.mjs',
     'test/phaseDSharedTinhHe60.test.mjs',
+    'test/phase4TrungChau60Deepening.test.mjs',
     'test/phaseGSharedTuHoaPhiTinh.test.mjs',
     'test/phaseHTemporalDoctrinalDisplay.test.mjs',
     'test/phaseFSharedVcdD5.test.mjs',
