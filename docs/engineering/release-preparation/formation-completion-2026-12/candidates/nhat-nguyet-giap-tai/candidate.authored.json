@@ -12,12 +12,13 @@
     "model": "gemini-4-argon-high"
   },
   "definitionRef": {
-    "definitionId": "SPEC-W3-DINGFU-02",
+    "definitionId": "W3-DISP-24-DINGFU_02",
     "formationId": "dingfu-02",
     "formationName": "Nhật Nguyệt Giáp Tài",
-    "catalogPath": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
-    "definitionDigestV1": null,
-    "tier": "BUCKET_B_SCOPE_006"
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+    "definitionDigestV1": "96c00f7a60eae54f3fed96cddd27619200e534891c6b2f657a450bf033953df1",
+    "tier": "BUCKET_B_SCOPE_006",
+    "specId": "SPEC-W3-DINGFU-02"
   },
   "sources": [
     {
@@ -66,7 +67,7 @@
     {
       "candidateId": "RF-P1-W1-dingfu-02",
       "unitId": "P3:formation:nhat_nguyet_giap_tai:1",
-      "definitionId": "SPEC-W3-DINGFU-02",
+      "definitionId": "W3-DISP-24-DINGFU_02",
       "formationId": "dingfu-02",
       "formationName": "Nhật Nguyệt Giáp Tài",
       "scope": "FORMATION",
@@ -82,7 +83,7 @@
       "polarity": "FAVOURABLE",
       "valence": "FAVOURABLE",
       "passageDigest": "16fa41e624fffd77ea0d2c926d86f45dec3cbc4214bfb72a6141417891925562",
-      "definitionDigestV1": null,
+      "definitionDigestV1": "96c00f7a60eae54f3fed96cddd27619200e534891c6b2f657a450bf033953df1",
       "comparativeWitnesses": [],
       "editorialVersion": "p3-w1-dingfu-02-nhat-nguyet-giap-tai-vi/1",
       "servedUnder": {

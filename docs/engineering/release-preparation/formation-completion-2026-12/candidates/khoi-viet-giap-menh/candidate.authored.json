@@ -12,12 +12,13 @@
     "model": "gemini-4-argon-high"
   },
   "definitionRef": {
-    "definitionId": "SPEC-W3-PATTERNS-21",
+    "definitionId": "W3-DISP-20-PATTERNS_21",
     "formationId": "patterns-21",
     "formationName": "Khôi Việt Giáp Mệnh",
-    "catalogPath": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
-    "definitionDigestV1": null,
-    "tier": "BUCKET_B_SCOPE_006"
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+    "definitionDigestV1": "50568125cc75946dc7ca0e6dc1a9cb8e54ca3dd8d128f0119acad3ef01fff533",
+    "tier": "BUCKET_B_SCOPE_006",
+    "specId": "SPEC-W3-PATTERNS-21"
   },
   "sources": [
     {
@@ -66,7 +67,7 @@
     {
       "candidateId": "RF-P1-W1-patterns-21",
       "unitId": "P3:formation:khoi_viet_giap_menh:1",
-      "definitionId": "SPEC-W3-PATTERNS-21",
+      "definitionId": "W3-DISP-20-PATTERNS_21",
       "formationId": "patterns-21",
       "formationName": "Khôi Việt Giáp Mệnh",
       "scope": "FORMATION",
@@ -81,7 +82,7 @@
       "polarity": "FAVOURABLE",
       "valence": "FAVOURABLE",
       "passageDigest": "8e0c966c37bc6314387875b724b7156b0f572cc8e66e209f4cd48ce3046cd9fc",
-      "definitionDigestV1": null,
+      "definitionDigestV1": "50568125cc75946dc7ca0e6dc1a9cb8e54ca3dd8d128f0119acad3ef01fff533",
       "comparativeWitnesses": [],
       "editorialVersion": "p3-w1-patterns-21-khoi-viet-giap-menh-vi/1",
       "servedUnder": {

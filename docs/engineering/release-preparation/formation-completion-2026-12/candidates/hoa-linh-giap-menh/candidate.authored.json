@@ -12,12 +12,13 @@
     "model": "gemini-4-argon-high"
   },
   "definitionRef": {
-    "definitionId": "SPEC-W3-PATTERNS-27",
+    "definitionId": "W3-DISP-21-PATTERNS_27",
     "formationId": "patterns-27",
     "formationName": "Hỏa Linh Giáp Mệnh",
-    "catalogPath": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
-    "definitionDigestV1": null,
-    "tier": "BUCKET_B_SCOPE_006"
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+    "definitionDigestV1": "a102942432fa022e5068b14f43dc8f4c7a6221774e18147b5b6a14faa779ad53",
+    "tier": "BUCKET_B_SCOPE_006",
+    "specId": "SPEC-W3-PATTERNS-27"
   },
   "sources": [
     {
@@ -66,7 +67,7 @@
     {
       "candidateId": "RF-P1-W1-patterns-27",
       "unitId": "P3:formation:hoa_linh_giap_menh:1",
-      "definitionId": "SPEC-W3-PATTERNS-27",
+      "definitionId": "W3-DISP-21-PATTERNS_27",
       "formationId": "patterns-27",
       "formationName": "Hỏa Linh Giáp Mệnh",
       "scope": "FORMATION",
@@ -81,7 +82,7 @@
       "polarity": "ADVERSE",
       "valence": "ADVERSE",
       "passageDigest": "fd854b7bebe94d9b2e281507e868d7d8bda0148b51e533585adb96ad7a85c155",
-      "definitionDigestV1": null,
+      "definitionDigestV1": "a102942432fa022e5068b14f43dc8f4c7a6221774e18147b5b6a14faa779ad53",
       "comparativeWitnesses": [],
       "editorialVersion": "p3-w1-patterns-27-hoa-linh-giap-menh-vi/1",
       "servedUnder": {

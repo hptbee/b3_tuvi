@@ -188,7 +188,8 @@ test('I3: evaluation is pure: input chart unchanged, results deep-frozen and rep
     assert.deepEqual(files.sort(), [
         'catalogV1.js', 'catalogV2.js', 'catalogW1.js', 'catalogW1Ext.js',
         'chartFacts.js', 'definitions.js', 'evaluate.js', 'formationLifecycleMetadata.js',
-        'index.js', 'leaves.js', 'lifecycleEngine.js', 'sources.js', 'status.js', 'structure.js'
+        'index.js', 'leaves.js', 'lifecycleEngine.js', 'scope006FormationReadiness.js',
+        'sources.js', 'status.js', 'structure.js'
     ]);
     for (const file of files) {
         const source = readFileSync(dir + file, 'utf8');

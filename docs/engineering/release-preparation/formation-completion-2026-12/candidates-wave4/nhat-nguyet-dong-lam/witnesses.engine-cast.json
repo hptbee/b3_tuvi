@@ -1,0 +1,90 @@
+{
+  "schema": "b3.formation-engine-cast-witnesses/1",
+  "formationId": "combo_38",
+  "definitionId": "FD-V38B",
+  "candidateId": "W4-P3C-38-01",
+  "unitId": "P3:formation:nhat_nguyet_dong_lam:1",
+  "eligibilityBucket": "BUCKET_C_WAVE4_BEYOND_34",
+  "provenanceKind": "ENGINE_CAST",
+  "calendarConvention": "b3-vietnamese-utc7/v1",
+  "calendarCertainty": "COMPUTED",
+  "publication": "WITHHELD",
+  "interpretationAllowed": false,
+  "forensicNotes": "POS-1 (Mùi + Sun&Moon@Sửu) matches BOTH FD-V38A 2nd disjunct and FD-V38B; POS-2 (Quan@Sửu + Sun&Moon@Mùi) matches FD-V38B only; NEARMISS-1 proves FD-V38A 1st disjunct (Sửu+Sun@Tý+Moon@Hợi) is 0/518,400 impossible.",
+  "witnesses": [
+    {
+      "witnessId": "COMBO_38-POS-MUI",
+      "kind": "POSITIVE",
+      "expectedMatch": true,
+      "birthInput": {
+        "year": 1970,
+        "month": 1,
+        "day": 10,
+        "hour": 12,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Mùi",
+        "oppositeBranch": "Sửu",
+        "thaiDuongAtSuu": true,
+        "thaiAmAtSuu": true,
+        "matchesBothV38AAndV38B": true
+      }
+    },
+    {
+      "witnessId": "COMBO_38-POS-SUU-V38B",
+      "kind": "POSITIVE",
+      "expectedMatch": true,
+      "birthInput": {
+        "year": 1970,
+        "month": 1,
+        "day": 3,
+        "hour": 6,
+        "gender": 1
+      },
+      "observed": {
+        "quanBranch": "Sửu",
+        "oppositeBranch": "Mùi",
+        "thaiDuongAtMui": true,
+        "thaiAmAtMui": true,
+        "matchesV38BOnly": true
+      }
+    },
+    {
+      "witnessId": "COMBO_38-NEARMISS-SUU-PROOF09",
+      "kind": "NEAR_MISS",
+      "expectedMatch": false,
+      "birthInput": {
+        "year": 1970,
+        "month": 1,
+        "day": 24,
+        "hour": 8,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Dậu",
+        "quanBranch": "Sửu",
+        "thaiDuongBranch": "Tí",
+        "thaiAmBranch": "Dần",
+        "note": "PROOF-09: Sun at Tí forces Moon to Dần, never Hợi"
+      }
+    },
+    {
+      "witnessId": "COMBO_38-NEG-1",
+      "kind": "NEGATIVE",
+      "expectedMatch": false,
+      "birthInput": {
+        "year": 1970,
+        "month": 1,
+        "day": 3,
+        "hour": 0,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Tí",
+        "quanBranch": "Thìn",
+        "suuOrMuiAnchor": false
+      }
+    }
+  ]
+}

@@ -749,6 +749,23 @@ export const FORMATION_DEFINITIONS_SAFE_GATED_9 = deepFreeze([
       "disputed": false,
       "reason": null
     },
+    "definitionDigestV1": "a7f2f96340842f05ad33f42e3271d88dcbb68f2f64a501377c28361c5294fad6",
+    "source": {
+      "researchId": "RF-P1-W1-dingpin-08",
+      "sourceId": "quanshu-ming-w1",
+      "editionId": "quanshu-ming-w1-transcriptions",
+      "locator": "w1_dingju_C.txt:L55",
+      "spanFile": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "startLine": 55,
+      "endLine": 55,
+      "fileLfSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+      "decisionFile": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
+      "passageDigest": "b7c9c537f662160e565ce5a8adc202d674190b181663385d86f4087e21e76a69",
+      "literal": [
+        "10 君子在野〔謂四殺守身命而吉臨陷地是也〕两重華蓋〔謂祿存化祿坐命遇空刼是也〕"
+      ],
+      "companionAnchors": []
+    },
     "governance": {
       "sourceAuthentication": "UNRESOLVED",
       "rights": "UNRESOLVED",

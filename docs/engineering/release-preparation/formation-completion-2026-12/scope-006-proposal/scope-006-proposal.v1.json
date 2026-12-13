@@ -1,0 +1,1991 @@
+{
+  "schema": "b3.scope-006-formation-proposal/1",
+  "proposalId": "SCOPE-006-FORMATION-PROPOSAL-V1",
+  "status": "PROPOSED_AWAITING_DELEGATION_AND_OWNER_ADOPTION",
+  "generatedAt": "2026-12-13",
+  "baseline": {
+    "branch": "anti1/p4-ws-b-formations-release-pipeline",
+    "inventoryPath": "docs/engineering/release-preparation/formation-completion-2026-12/formation-master-inventory.v1.json",
+    "inventorySha256": "3372b5ed1ba5e99cbc7a23ebe886c90fd22ae34d3d3927f98f2c1d91b23a13b4",
+    "readinessModulePath": "backend/src/knowledge/semantics/formationsV3/scope006FormationReadiness.js",
+    "readinessModuleSha256": "17960a36d00ed91daf97afd683d04478dd7aed5c6257d33f8320df827d6b5f12",
+    "v3DomainAuthorityV2Base": "fd6c5e1ad851531c5b3273fdcfc70be535bb4759"
+  },
+  "governance": {
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "interpretationAllowed": false,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "expertVerified": false,
+    "claimedReleasedDelta": 0,
+    "noNewTanBienTextPolicy": "OD-SRC-TB-01",
+    "delegationReference": "OD-DEL-CARBON-PHASE3-01",
+    "mechanismNote": "Under authorityV2.js:77 and AUTHORITY_V2.scope-005.json, the reusable scope-extension mechanism remains PROPOSED. Authorizing and pinning AUTHORITY_V2.scope-006.json into V2_SCOPE_EXTENSIONS and advancing V3_DOMAIN_AUTHORITY_V2_BASE ALWAYS require an Owner-merged GitHub PR + permalink. Zero AI editorial approvals or Owner adoptions are fabricated or claimed."
+  },
+  "reconciliation": {
+    "totalTrackedFormations": 92,
+    "alreadyReleased": 10,
+    "bucketACount": 3,
+    "bucketBCount": 21,
+    "bucketCCount": 58,
+    "proposedCandidateCount": 24,
+    "totalEngineCastWitnesses": 72,
+    "witnessBreakdown": {
+      "positive": 24,
+      "nearMiss": 24,
+      "negative": 24
+    },
+    "formula": "10 RELEASED + 3 BUCKET_A + 21 BUCKET_B + 58 BUCKET_C = 92"
+  },
+  "contractKeys": [
+    {
+      "key": "D2P-3",
+      "title": "Narrow Formation Reading Tie-Breaks & Hold Allowlist (Scope-006 Extension beyond FD-V07A/V12A/V55A)",
+      "classification": "DELEGABLE_UNDER_EXISTING_CHARTER",
+      "mechanismPrerequisite": "Pinning AUTHORITY_V2.scope-006.json into V2_SCOPE_EXTENSIONS (authorityV2.js) and advancing V3_DOMAIN_AUTHORITY_V2_BASE still require an Owner-merged GitHub PR + permalink because the reusable scope-extension mechanism stays PROPOSED (authorityV2.js:77).",
+      "charterEvidence": [
+        "docs/planning/adoption/OD-DEL-CARBON-PHASE3-01.decision.md (Permitted decision families #1: Formations & Lifecycle Phase A & E; bounded Carbon High selection via PRIMARY_ANALYSIS + INDEPENDENT_ADVERSARIAL_REVIEW)",
+        "docs/planning/adoption/v2/D2P3.ai-delegated.v2.json (Scope-005 precedent activating MDC-D2P3/1#D2P-3 for FD-V07A, FD-V12A, FD-V55A)",
+        "docs/planning/adoption/v2/D2.ai-delegated.v2.json (leftUnresolved: D2P-3 outside FD-V07A/V12A/V55A)",
+        "docs/planning/D2_FORMATION_AUTHORITY_CONTRACT.md §2 (choosing a silent school winner is NOT delegated)"
+      ],
+      "proposedRulingScope": "Evaluate narrow tie-breaks and non-silencing disclosures across Bucket B formations with verbatim T1/W1 spans (combo_01 REVIEW_A/B disclosure, combo_06 D2-R2 re-review + dinggui-04 disclosure, combo_15 W1 Mệnh/Thân + stem exclusion, combo_19 T1 3.30 Mệnh-anchored reading, combo_25 & dingfu-03 bare Lộc = Lộc Tồn with Hóa Lộc disclosure, dinggui-08 bare Lộc/Ấn + seating alignment, dinggui-25 nhị_hợp primary + shisi_A:13 co-residence disclosure, dingfu-02 dual-host Vũ Khúc/Thiên Phủ CONTESTED disclosure, patterns-21/27 table disclosures).",
+      "failClosedGuardrails": [
+        "Never silently erase a competing classical school reading (dingfu-02 remains CONTESTED where W1_QUANSHU and TRUNG_CHAU diverge; dinggui-25 preserves shisi_A:13 co-residence disclosure).",
+        "Keep formulaComparison: CONFLICT records locked until explicit D2-R2 re-review or exact (definitionId, definitionDigestV1) allowlist adoption.",
+        "Zero new Tân Biên text (OD-SRC-TB-01); dinggui-08 candidate-vs-catalog seating divergence (CW-62) must be resolved before any editorial submission."
+      ],
+      "affectedFormationIds": [
+        "combo_01",
+        "combo_06",
+        "combo_15",
+        "combo_19",
+        "combo_25",
+        "combo_27",
+        "patterns-21",
+        "patterns-27",
+        "dinggui-08",
+        "dinggui-25",
+        "dingfu-02",
+        "dingfu-03"
+      ]
+    },
+    {
+      "key": "D2P-5",
+      "title": "Formation Zone Convention Selection (CONV-HOI-HOP-ZONE for combo_03 & combo_27)",
+      "classification": "REQUIRES_OWNER_DECISION",
+      "mechanismPrerequisite": "Requires both Owner domain ruling on CONV-HOI-HOP-ZONE and Owner-merged AUTHORITY_V2.scope-006.json mechanism pin.",
+      "charterEvidence": [
+        "docs/planning/adoption/v2/D2.ai-delegated.v2.json (leftUnresolved: D2P-5 unapproved zone conventions CONV-HOI-HOP-ZONE, CONV-HOP-CHIEU-ZONE, CONV-CHIEU-ZONE)",
+        "docs/planning/adoption/OD-DEL-CARBON-PHASE3-01.decision.md (Permitted decision families #1 did NOT include D2P-5 cross-school convention selection)",
+        "docs/planning/D2_FORMATION_AUTHORITY_CONTRACT.md §2 & §4 D2-CX5 (choosing between satisfiable school zone conventions is not delegated)",
+        "backend/src/knowledge/semantics/formationsV3/definitions.js:40,156 (combo_03 tam_hop vs tam_phuong_tu_chinh; combo_27 tam_hop impossible 0/518,400 due to Kình/Đà ±2 spacing)"
+      ],
+      "proposedRulingScope": "Adopt CONV-HOI-HOP-ZONE = tam_phuong_tu_chinh for combo_27 (mathematically unique satisfiable zone since Kình Dương & Đà La never share tam hợp) and propose Owner ruling on combo_03 (tam_phuong_tu_chinh with explicit tam_hop-only school disclosure vs keeping CONV-HOI-HOP-ZONE UNAPPROVED). Keep CONV-CHIEU-ZONE and CONV-HOP-CHIEU-ZONE unapproved for Bucket C (combo_34, combo_54, combo_59).",
+      "failClosedGuardrails": [
+        "Do not auto-approve CONV-HOI-HOP-ZONE for combo_03 without Owner adoption (both tam_hop and tam_phuong_tu_chinh are geometrically satisfiable).",
+        "Keep CONV-CHIEU-ZONE and CONV-HOP-CHIEU-ZONE strictly UNAPPROVED."
+      ],
+      "affectedFormationIds": [
+        "combo_03",
+        "combo_27"
+      ]
+    },
+    {
+      "key": "D2P-7",
+      "title": "Undefined Source Sets & Non-Gating Preface Clauses (combo_36, combo_33, combo_01, combo_27, dinggui-01, Q-19.5)",
+      "classification": "REQUIRES_OWNER_DECISION",
+      "mechanismPrerequisite": "Requires Owner decision modifying D2-R4 / d2UnitEligibility undefined_set gate plus Owner-merged AUTHORITY_V2.scope-006.json.",
+      "charterEvidence": [
+        "docs/planning/adoption/v2/D2.ai-delegated.v2.json (leftUnresolved: D2P-7 undefined source sets Sát tinh, Bại tinh, Tứ Sát, Tam Không, nhiều sao sáng sủa tốt đẹp, nhiều sao xấu xa ác độc stay UNRESOLVED)",
+        "backend/src/knowledge/semantics/domainContracts/d2FormationAuthority.js:174 (d2UnitEligibility hard-blocks ops.has(\"undefined_set\"))",
+        "backend/src/knowledge/semantics/formationsV3/scope006FormationReadiness.js:175,188,216,307,372 (combo_36 and combo_33 remain BLOCKED_SCOPE005_HOLD on D2P-7 in live Scope-005 runtime)"
+      ],
+      "proposedRulingScope": "Distinguish (a) general non-enumerated palace-quality prefaces (combo_36 \"nhiều sao sáng sủa tốt đẹp hội hợp\", combo_33 \"Cung Mệnh sáng sủa tốt đẹp\") and non-enumerated aggravation/qualifier sets (combo_01 REVIEW_A \"vô Sát\", combo_27 \"nhiều sao xấu xa ác độc\", combo_06/09 Q-19.5 Sát tinh/Bại tinh, dinggui-01 benefic set) as explicitly disclosed non-gating context rather than invented closed star lists, subject to Owner adoption.",
+      "failClosedGuardrails": [
+        "Never invent an unattested closed star enumeration for an undefined source set.",
+        "Preserve D2-R4 fail-closed UNRESOLVED in live runtime until Owner adoption of D2P-7.",
+        "Retain full OD-INTERP-02 adverse wording where non-gating clauses carry warnings (combo_27, Q-19.5)."
+      ],
+      "affectedFormationIds": [
+        "combo_36",
+        "combo_33",
+        "combo_01",
+        "combo_06",
+        "combo_09",
+        "combo_27",
+        "dinggui-01"
+      ]
+    },
+    {
+      "key": "D2P-8",
+      "title": "Formation Operand Contracts Umbrella & Q-19.5 Qualifier Effects (D2P-6)",
+      "classification": "REQUIRES_OWNER_DECISION",
+      "mechanismPrerequisite": "Umbrella D2P-8 lift requires Owner Scope-006 authorization decomposing into per-operand sub-contracts (D-1, D-3, SP-01, EXT-01/04/07/08, Q-19.5 non-gating disclosure).",
+      "charterEvidence": [
+        "docs/planning/adoption/v2/D2.ai-delegated.v2.json (leftUnresolved: D2P-6 qualifier effects & D2P-8 formation operand contracts: brightness, Tứ Hóa, marker SP-01, birth stem, EXT-02..EXT-10)",
+        "docs/planning/adoption/v2/D2P3.ai-delegated.v2.json (leftUnresolved: D2P-6..D2P-8 remain unresolved after Scope-005)",
+        "backend/src/knowledge/semantics/formationsV3/scope006FormationReadiness.js:34-39 (D2P-8 holds 19/24 Bucket A+B candidates in live Scope-005 runtime)"
+      ],
+      "proposedRulingScope": "Decompose D2P-8 strictly into bounded per-operand rulings rather than blanket unlocking: route D-3 unanimous natal Hóa Lộc / L-10 carriers via existing charter; escalate D-1 (Mệnh brightness), SP-01 (Tuần/Triệt/Không Vong), EXT-07 (relative_offset_branch), EXT-01/04/08 wiring, and D2P-6 (Q-19.5 non-gating DIMINISHES disclosure) for explicit Scope-006 Owner approval.",
+      "failClosedGuardrails": [
+        "Never lift D2P-8 globally across Bucket C formations (combo_18, combo_34, combo_54, combo_59, etc. remain blocked).",
+        "Keep Q-19.5 qualifier effect NOT_AUTHORIZED for automatic scoring/netting; treat only as disclosed classical caveat if adopted."
+      ],
+      "affectedFormationIds": [
+        "combo_33",
+        "dingpin-08",
+        "combo_01",
+        "combo_06",
+        "combo_09",
+        "combo_15",
+        "combo_19",
+        "combo_25",
+        "combo_44",
+        "combo_45",
+        "patterns-21",
+        "patterns-27",
+        "dinggui-01",
+        "dinggui-08",
+        "dinggui-22",
+        "dinggui-25",
+        "dingfu-02",
+        "dingfu-03",
+        "dingpin-01",
+        "dingpin-05",
+        "dingpin-06"
+      ]
+    },
+    {
+      "key": "D-1",
+      "title": "Mệnh Star Brightness Profile Extended to Formation Brightness Leaves (MDC-D1-D6/1#D1)",
+      "classification": "REQUIRES_OWNER_DECISION",
+      "mechanismPrerequisite": "Requires Owner decision authorizing MDC-D1-D6/1#D1 (J2 w2-iztro-juan2 profile) inside formation brightness predicates (and D-6 Khôi/Việt table label disclosure).",
+      "charterEvidence": [
+        "docs/planning/adoption/v2/M3-D1-D6.ai-delegated.v2.json (D1 adopted strictly for J2 Mệnh major-star clauses; DK.D1 extension to other targets and D6 display labels left unresolved)",
+        "docs/planning/adoption/v2/D2.ai-delegated.v2.json (leftUnresolved: brightness MDC-P2BR/1 not adopted for formations)",
+        "backend/src/knowledge/semantics/domainContracts/d2FormationAuthority.js:154,173 (BLOCKED_OPERAND:brightness)"
+      ],
+      "proposedRulingScope": "Narrowly authorize MDC-D1-D6/1#D1 (w2-iztro-juan2) for Mệnh-anchored W1 formation brightness leaves on dinggui-22 (carrier M/V at Mệnh) and dingpin-06 (pha_quan H at Mệnh), while keeping BR-CONTEST cells fail-closed CONTESTED and noting cross-edition (W1 vs J2/T1) brightness table origin.",
+      "failClosedGuardrails": [
+        "Do not extend brightness unlocking to non-Mệnh palaces or Bucket C formations (combo_34, combo_54, combo_59 remain blocked).",
+        "Keep D-6 Khôi/Việt table divergence (patterns-21: Bính/Đinh Hợi/Dậu vs WS2 Hợi/Tuất) visibly disclosed."
+      ],
+      "affectedFormationIds": [
+        "dinggui-22",
+        "dingpin-06"
+      ]
+    },
+    {
+      "key": "D-3",
+      "title": "Natal Tứ Hóa Consensus Applied to Formation Leaves (MDC-D3/1#L-10)",
+      "classification": "DELEGABLE_UNDER_EXISTING_CHARTER",
+      "mechanismPrerequisite": "Substantive L-10 unanimous natal Tứ Hóa evaluation is covered by active MDC-D3/1#L-10 + OD-DEL-CARBON-PHASE3-01 §6, while wiring Scope-006 formation contracts in AUTHORITY_V2.scope-006.json still requires an Owner-merged PR.",
+      "charterEvidence": [
+        "docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json (MDC-D3/1#L-10 active: determinate only when all 5 pinned profiles agree; S3 / D3-HUA-AGREE and 4 disputed cells Canh Khoa/Ky, Tan Quyen, Nham Khoa stay UNRESOLVED)",
+        "docs/planning/adoption/v2/D3-TUHOA.ai-delegated.v2.json (Scope-005 natal-only L-10 consensus across 36/40 unanimous slots under OD-DEL-CARBON-PHASE3-01)",
+        "docs/planning/adoption/OD-DEL-CARBON-PHASE3-01.decision.md (Permitted decision families #6: Tứ Hóa natal consensus)"
+      ],
+      "proposedRulingScope": "Apply active MDC-D3/1#L-10 strictly on layer === NATAL: (a) 10/10 unanimous natal Hóa Lộc across all 5 B3 profiles for combo_33, dingpin-08, dinggui-25 (and combo_25 R-HOA-LOC if invoked); (b) unanimous (stem, slot) agreement for combo_15 (Khoa/Quyền/Lộc upgrade & Kỵ exclusion), combo_44 (tu_hoa_on_star on tu_vi, e.g. Nhâm Quyền), and dinggui-22 (Quyền+Lộc), failing closed UNRESOLVED on all 4 B3 disputed slots (Canh Khoa/Kỵ, Tân Quyền, Nhâm Khoa).",
+      "failClosedGuardrails": [
+        "Never enable D3-HUA-AGREE (S3) or break ties on Canh Khoa/Kỵ, Tân Quyền, or Nhâm Khoa.",
+        "Restrict strictly to layer === NATAL (zero annual/decadal Tứ Hóa).",
+        "Keep tuHoaMap.json unchanged."
+      ],
+      "affectedFormationIds": [
+        "combo_33",
+        "dingpin-08",
+        "combo_15",
+        "combo_25",
+        "combo_44",
+        "dinggui-22",
+        "dinggui-25"
+      ]
+    },
+    {
+      "key": "D-5",
+      "title": "Vô Chính Diệu Borrowing (MDC-D5/1 — Strictly Held / Out of Scope for Bucket A+B)",
+      "classification": "REQUIRES_OWNER_DECISION",
+      "mechanismPrerequisite": "D5-S2 (Mệnh VCD) and FD-02 P3 prose stay WITHHELD and require explicit Owner decision + D4-R7 contract; 0/24 Bucket A+B candidates use D-5.",
+      "charterEvidence": [
+        "docs/planning/adoption/v2/D5.ai-delegated.v2.json (MDC-D5/1#D5-1A strictly scoped to D5-S1 tu_tuc; leftUnresolved: D5-S2 menh, D5-S1b, D5-S3, FD-02 P3 prose)",
+        "docs/planning/D5_VO_CHINH_DIEU_CONTRACT.md §3 D5-S2 (Mệnh VCD borrowing WITHHELD)",
+        "docs/planning/adoption/OD-DEL-CARBON-PHASE3-01.decision.md §5 (restricts delegation to D5-1A tu_tuc only)"
+      ],
+      "proposedRulingScope": "OUT_OF_SCOPE_KEEP_WITHHELD for Scope-006 Bucket A+B formations (0/24 Bucket A+B depend on D-5). Keep combo_32 (FD-02 Mệnh Vô Chính Diệu) in Wave-4 Bucket C / blocker family multi_axis_or_d5_disputes until Owner rules on D5-S2 and D4-R7.",
+      "failClosedGuardrails": [
+        "0 Bucket A+B formations may invoke D-5 borrowing.",
+        "combo_32 remains WITHHELD prototype only (borrowedStarsMutateOccupancy: false)."
+      ],
+      "affectedFormationIds": []
+    },
+    {
+      "key": "SP-01",
+      "title": "Tuần / Triệt / Không Vong Marker Scope Contract (Formation & Q-19.5 Markers)",
+      "classification": "REQUIRES_OWNER_DECISION",
+      "mechanismPrerequisite": "Requires dedicated Owner SP-01 domain contract authorizing Tuần/Triệt/Địa Không marker evaluation and Owner-merged AUTHORITY_V2.scope-006.json.",
+      "charterEvidence": [
+        "docs/planning/adoption/v2/D2.ai-delegated.v2.json (leftUnresolved: Tuần/Triệt marker scope SP-01)",
+        "docs/planning/adoption/v2/D5.ai-delegated.v2.json (leftUnresolved: All 5,090 Tuan/Triet tu_tuc marker states D5_MARKER_READING_OPEN / SP-01)",
+        "docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json (MDC-P2SETS/1#P2-KONG explicitly left 截路空亡 and 旬空 refused markers UNRESOLVED)",
+        "backend/src/knowledge/semantics/domainContracts/d2FormationAuthority.js:154,173 (BLOCKED_OPERAND:marker)"
+      ],
+      "proposedRulingScope": "Define SP-01 Không Vong / Tuần-Triệt evaluation on normalized chart markers for W1 Không Vong formations (combo_45 Nhật Nguyệt Tật Ách, dinggui-01 Nhật Nguyệt Giáp Mệnh 不坐空亡, dingpin-01 Sinh Bất Phùng Thời) and clarify non-gating Q-19.5 marker handling (combo_06, combo_09) while keeping 截路空亡/旬空 nuances explicitly disclosed.",
+      "failClosedGuardrails": [
+        "Preserve UNRESOLVED whenever chart markersKnown !== true.",
+        "Keep Tuần/Triệt D5_MARKER_READING_OPEN states isolated unless SP-01 explicitly scopes them separately."
+      ],
+      "affectedFormationIds": [
+        "combo_06",
+        "combo_09",
+        "combo_45",
+        "dinggui-01",
+        "dingpin-01"
+      ]
+    },
+    {
+      "key": "EXT-07",
+      "title": "Directed Relative Branch Offset AST Operator (EXT-07-relative_offset_branch & Directional Semantics)",
+      "classification": "REQUIRES_OWNER_DECISION",
+      "mechanismPrerequisite": "Requires Owner decision adopting EXT-07 directional branch-offset semantics (and resolving dinggui-08 seating divergence) plus Owner-merged AUTHORITY_V2.scope-006.json.",
+      "charterEvidence": [
+        "docs/planning/adoption/v2/D2.ai-delegated.v2.json (leftUnresolved: remaining AST extensions EXT-02..EXT-10 stay blocked)",
+        "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/README.md (EXT-07 relative_offset_branch missing from formationsV3 LEAF_OPS)",
+        "backend/src/knowledge/semantics/formationsV3/scope006FormationReadiness.js:385-390,425 (dinggui-08 CANDIDATE_VS_CATALOG_SEATING_DIVERGENCE CW-62; dingfu-02 CONTESTED dual-host)"
+      ],
+      "proposedRulingScope": "Adjudicate directed branch-offset semantics (+1 clockwise vs -1 counterclockwise for \"馬前\" in dinggui-08 Lộc Mã Bội Ấn and flanking/adjacent checks in dingfu-02 Nhật Nguyệt Giáp Tài) and align dinggui-08 candidate prose/witnesses with the authoritative AST definition before any editorial submission.",
+      "failClosedGuardrails": [
+        "Refuse dinggui-08 editorial submission until CANDIDATE_VS_CATALOG_SEATING_DIVERGENCE (CW-62) is reconciled.",
+        "Preserve CONTESTED dual-host disclosure on dingfu-02 (Vũ Khúc vs Thiên Phủ)."
+      ],
+      "affectedFormationIds": [
+        "dinggui-08",
+        "dingfu-02"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "eligibilityBucket": "BUCKET_A",
+      "formationId": "combo_36",
+      "definitionId": "FD-03",
+      "unitId": "P3:formation:ta_huu_dong_cung:1",
+      "candidateId": "P3C-36-01",
+      "candidateSlug": "ta-huu-dong-cung",
+      "vietnameseName": "Tả Hữu Đồng Cung",
+      "chineseName": "左右同宮",
+      "school": "NAM_PHAI_TAN_BIEN",
+      "currentReleaseStatus": "UNREGISTERED",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+      "catalogSource": "catalogV1",
+      "definitionDigestV1": "ddb6ef350f536b8304349d445d5b6655b750c76cfa32a1f35ab026b47b4f8b52",
+      "passageDigest": "7a9bc916e869db67b39a963ffd8e1dc965b3bd4cadbbf3bbec1b6e35ce56ee2b",
+      "candidateDigest": "17ccb2cd5f511f73cbd547b84d08da38c19bd327990fcd947047c05db4480f5f",
+      "canonicalContentDigest": null,
+      "canonicalContentDigestStatus": "UNMINTED_PENDING_SCOPE006_ADOPTION_PIN_AND_V3INPUTS_WIRING",
+      "candidatePackagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/ta-huu-dong-cung/candidate.authored.json",
+      "candidatePackageSha256": "2ce4aff13f1d78854b49baac9b9e2615c8f3f2f59b1753a302f51bc4abd2d519",
+      "witnessesFilePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/ta-huu-dong-cung/witnesses.engine-cast.json",
+      "witnessesFileSha256": "a28284e771beec0a5102d3ed5d95d0d93d76c952c4d7afadbf75ca445920c01e",
+      "witnessCounts": {
+        "total": 3,
+        "positive": 1,
+        "nearMiss": 1,
+        "negative": 1
+      },
+      "primarySourceLocator": "docs/knowledge/passages/ta-huu-dong-cung/span.txt (phu-giai/109)",
+      "evidenceQuality": "T1_VERBATIM_SPAN_PINNED",
+      "astStatus": "SHARED_EXECUTABLE",
+      "scope005BlockingHolds": [
+        "D2P-7"
+      ],
+      "blockingContracts": [
+        "MDC-D2/1#D2P-7-NON-GATING-PREFACE",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "editorialReviewStatus": "NOT_REVIEWED",
+      "witnessDivergenceNote": null,
+      "servedUnderPlaceholders": [
+        "MDC-D2/1#D2-DIGEST",
+        "MDC-D2/1#D2-STRUCT",
+        "MDC-D2/1#D2-UNIT"
+      ],
+      "requiredScope006ContractKeys": [
+        "D2P-7"
+      ],
+      "additionalSecondaryGates": [
+        "V3_P3_FORMATION_REGISTRATIONS_WIRING",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "substantiveDelegationStatus": "REQUIRES_OWNER_DECISION",
+      "mechanismOwnerGateRequired": true,
+      "observedReadiness": {
+        "closedScope005": {
+          "POSITIVE": "UNRESOLVED",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        },
+        "simulatedScope006": {
+          "POSITIVE": "APPLIES",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        }
+      }
+    },
+    {
+      "eligibilityBucket": "BUCKET_A",
+      "formationId": "combo_33",
+      "definitionId": "FD-P3-33",
+      "unitId": "P3:formation:am_loc:1",
+      "candidateId": "P3C-33-01",
+      "candidateSlug": "am-loc",
+      "vietnameseName": "Ám Lộc",
+      "chineseName": "暗祿格",
+      "school": "NAM_PHAI_TAN_BIEN",
+      "currentReleaseStatus": "UNREGISTERED",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+      "catalogSource": "catalogV1",
+      "definitionDigestV1": "21c6f26c122365b4ea306871bd76958ee5236af111fdc9e299c882bc3d658ea6",
+      "passageDigest": "36f820279d7749885fea12f70fea6c3db8d6b87da57e66756b2509112eee7917",
+      "candidateDigest": "d018bebc70b3ea2f5b2923aea9abfc1a54460d2eaed78dec63a0e43b2c5ac633",
+      "canonicalContentDigest": null,
+      "canonicalContentDigestStatus": "UNMINTED_PENDING_SCOPE006_ADOPTION_PIN_AND_V3INPUTS_WIRING",
+      "candidatePackagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/am-loc/candidate.authored.json",
+      "candidatePackageSha256": "665825879eb6d9639ed8f041c90a3ef63753abafe8ed3867daeae659958c4ad6",
+      "witnessesFilePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/am-loc/witnesses.engine-cast.json",
+      "witnessesFileSha256": "c1accbd0973a390897cd2a6af3eb2eec62afc1ea3c1316574149ccc68915c2e7",
+      "witnessCounts": {
+        "total": 3,
+        "positive": 1,
+        "nearMiss": 1,
+        "negative": 1
+      },
+      "primarySourceLocator": "docs/knowledge/passages/am-loc/span.txt (phu-giai/108)",
+      "evidenceQuality": "T1_VERBATIM_SPAN_PINNED",
+      "astStatus": "SHARED_EXECUTABLE",
+      "scope005BlockingHolds": [
+        "D2P-7",
+        "D2P-8"
+      ],
+      "blockingContracts": [
+        "MDC-D2/1#D2P-7-NON-GATING-PREFACE",
+        "MDC-D3/1#L-10",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "editorialReviewStatus": "NOT_REVIEWED",
+      "witnessDivergenceNote": null,
+      "servedUnderPlaceholders": [
+        "MDC-D2/1#D2-DIGEST",
+        "MDC-D2/1#D2-STRUCT",
+        "MDC-D2/1#D2-UNIT",
+        "MDC-D3/1#L-10"
+      ],
+      "requiredScope006ContractKeys": [
+        "D2P-7",
+        "D2P-8",
+        "D-3"
+      ],
+      "additionalSecondaryGates": [
+        "V3_P3_FORMATION_REGISTRATIONS_WIRING",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "substantiveDelegationStatus": "REQUIRES_OWNER_DECISION",
+      "mechanismOwnerGateRequired": true,
+      "observedReadiness": {
+        "closedScope005": {
+          "POSITIVE": "UNRESOLVED",
+          "NEAR_MISS": "UNRESOLVED",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        },
+        "simulatedScope006": {
+          "POSITIVE": "APPLIES",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        }
+      }
+    },
+    {
+      "eligibilityBucket": "BUCKET_A",
+      "formationId": "dingpin-08",
+      "definitionId": "W3-GATED-09-DINGPIN-08",
+      "unitId": "P3:formation:luong_trung_hoa_cai:1",
+      "candidateId": "RF-P1-W1-dingpin-08",
+      "candidateSlug": "luong-trung-hoa-cai",
+      "vietnameseName": "Lưỡng Trùng Hoa Cái",
+      "chineseName": "兩重華蓋",
+      "school": "QUANSHU_MING_W1",
+      "currentReleaseStatus": "UNREGISTERED",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "catalogSource": "catalogW1Ext",
+      "definitionDigestV1": "a7f2f96340842f05ad33f42e3271d88dcbb68f2f64a501377c28361c5294fad6",
+      "passageDigest": "b7c9c537f662160e565ce5a8adc202d674190b181663385d86f4087e21e76a69",
+      "candidateDigest": "ea350a3de1d26fb13a187242650a181aac65cec2f8a29319176ec00ab6da37b7",
+      "canonicalContentDigest": null,
+      "canonicalContentDigestStatus": "UNMINTED_PENDING_SCOPE006_ADOPTION_PIN_AND_V3INPUTS_WIRING",
+      "candidatePackagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/luong-trung-hoa-cai/candidate.authored.json",
+      "candidatePackageSha256": "7bad2ae366f79c23b51cba542a431d0d79e53d393afb87975253f975d0459dc5",
+      "witnessesFilePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/luong-trung-hoa-cai/witnesses.engine-cast.json",
+      "witnessesFileSha256": "1536c2d632a3ed9c3f5f8d02aaa9c444d1a5acf6757e7e6c1ae188cba6229858",
+      "witnessCounts": {
+        "total": 3,
+        "positive": 1,
+        "nearMiss": 1,
+        "negative": 1
+      },
+      "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L55",
+      "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+      "astStatus": "SHARED_EXECUTABLE",
+      "scope005BlockingHolds": [
+        "D2P-8"
+      ],
+      "blockingContracts": [
+        "MDC-D3/1#L-10",
+        "MDC-D2/1#D2-STRUCT",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "editorialReviewStatus": "NOT_REVIEWED",
+      "witnessDivergenceNote": null,
+      "servedUnderPlaceholders": [
+        "MDC-D2/1#D2-DIGEST",
+        "MDC-D2/1#D2-STRUCT",
+        "MDC-D2/1#D2-UNIT",
+        "MDC-D3/1#L-10"
+      ],
+      "requiredScope006ContractKeys": [
+        "D2P-8",
+        "D-3"
+      ],
+      "additionalSecondaryGates": [
+        "V3_P3_FORMATION_REGISTRATIONS_WIRING",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "substantiveDelegationStatus": "REQUIRES_OWNER_DECISION",
+      "mechanismOwnerGateRequired": true,
+      "observedReadiness": {
+        "closedScope005": {
+          "POSITIVE": "UNRESOLVED",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        },
+        "simulatedScope006": {
+          "POSITIVE": "APPLIES",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        }
+      }
+    },
+    {
+      "eligibilityBucket": "BUCKET_B",
+      "formationId": "combo_01",
+      "definitionId": "FD-01",
+      "unitId": "P3:formation:tu_phu_dong_cung:1",
+      "candidateId": "P3C-01-01",
+      "candidateSlug": "tu-phu-dong-cung",
+      "vietnameseName": "Tử Phủ Đồng Cung",
+      "chineseName": "紫府同宮",
+      "school": "NAM_PHAI_TAN_BIEN",
+      "currentReleaseStatus": "UNREGISTERED",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+      "catalogSource": "catalogV1",
+      "definitionDigestV1": "4fba298ee31d1716faa584568f65b85de8f70ff48fcd8f627b64996fe8c9f688",
+      "passageDigest": "f58dc4692312e3b8e17dedf7ce2bc33b540716fdc4c72959d47be3572e80f384",
+      "candidateDigest": "d4ed1c9994af7a6dfe5cf7a1907b291556de6f66669f90fad8859a7f553bfac5",
+      "canonicalContentDigest": null,
+      "canonicalContentDigestStatus": "UNMINTED_PENDING_SCOPE006_ADOPTION_PIN_AND_V3INPUTS_WIRING",
+      "candidatePackagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/tu-phu-dong-cung/candidate.authored.json",
+      "candidatePackageSha256": "bc4cdc97c943537b7fa2ce6327818c7d85255689786c3f0bb85948daa08918be",
+      "witnessesFilePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/tu-phu-dong-cung/witnesses.engine-cast.json",
+      "witnessesFileSha256": "52d069ffe65eb0e6b93cd234b32c9ca8d2192fec2a5d6add45b14d43199c75bd",
+      "witnessCounts": {
+        "total": 3,
+        "positive": 1,
+        "nearMiss": 1,
+        "negative": 1
+      },
+      "primarySourceLocator": "docs/knowledge/passages/tu-phu-dong-cung/span.txt (phu-giai/57)",
+      "evidenceQuality": "T1_VERBATIM_SPAN_PINNED",
+      "astStatus": "SHARED_EXECUTABLE",
+      "scope005BlockingHolds": [
+        "D2P-3",
+        "D2P-7"
+      ],
+      "blockingContracts": [
+        "MDC-D2/1#D2P-3",
+        "MDC-D2/1#D2P-7-VO-SAT-REVIEW_B",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "editorialReviewStatus": "NOT_REVIEWED",
+      "witnessDivergenceNote": null,
+      "servedUnderPlaceholders": [
+        "MDC-D2/1#D2-DIGEST",
+        "MDC-D2/1#D2-STRUCT",
+        "MDC-D2/1#D2-UNIT",
+        "SCOPE-006#D2P-6-QUALIFIER-DISCLOSURE"
+      ],
+      "requiredScope006ContractKeys": [
+        "D2P-3",
+        "D2P-7",
+        "D2P-8"
+      ],
+      "additionalSecondaryGates": [
+        "REVIEW_A_VO_SAT_DISCLOSURE",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "substantiveDelegationStatus": "REQUIRES_OWNER_DECISION",
+      "mechanismOwnerGateRequired": true,
+      "observedReadiness": {
+        "closedScope005": {
+          "POSITIVE": "UNRESOLVED",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        },
+        "simulatedScope006": {
+          "POSITIVE": "UNRESOLVED",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        }
+      }
+    },
+    {
+      "eligibilityBucket": "BUCKET_B",
+      "formationId": "combo_03",
+      "definitionId": "FD-06",
+      "unitId": "P3:formation:co_nguyet_dong_luong:1",
+      "candidateId": "P3C-03-01",
+      "candidateSlug": "co-nguyet-dong-luong",
+      "vietnameseName": "Cơ Nguyệt Đồng Lương",
+      "chineseName": "機月同梁",
+      "school": "NAM_PHAI_TAN_BIEN",
+      "currentReleaseStatus": "UNREGISTERED",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+      "catalogSource": "catalogV1",
+      "definitionDigestV1": "c9714811b304290bb480d3ca90409b366ad02749f9b28c793b0411d4a9805672",
+      "passageDigest": "2bec18168b5c9ed8f3f2ce3603711ce298986b39f79266e0123cdb5c1cda2dee",
+      "candidateDigest": "5e47d1b8ccdba6b15adee172901aae8a3b2144ab321b6d3954be70f390195ab4",
+      "canonicalContentDigest": null,
+      "canonicalContentDigestStatus": "UNMINTED_PENDING_SCOPE006_ADOPTION_PIN_AND_V3INPUTS_WIRING",
+      "candidatePackagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/co-nguyet-dong-luong/candidate.authored.json",
+      "candidatePackageSha256": "aa3cca3f59514fdc99bd060f7ea214989c03fa3b16a73e9e6c8f3f47c02170f9",
+      "witnessesFilePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/co-nguyet-dong-luong/witnesses.engine-cast.json",
+      "witnessesFileSha256": "3e588f638d60731df08d3e23c9f000fa8ea3472652218a446d41fda7d6f8d76c",
+      "witnessCounts": {
+        "total": 3,
+        "positive": 1,
+        "nearMiss": 1,
+        "negative": 1
+      },
+      "primarySourceLocator": "docs/knowledge/passages/co-nguyet-dong-luong/span.txt (phu-giai/76)",
+      "evidenceQuality": "T1_VERBATIM_SPAN_PINNED",
+      "astStatus": "SHARED_EXECUTABLE",
+      "scope005BlockingHolds": [
+        "D2P-5"
+      ],
+      "blockingContracts": [
+        "CONV-HOI-HOP-ZONE",
+        "MDC-D2/1#D2-UNIT",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "editorialReviewStatus": "NOT_REVIEWED",
+      "witnessDivergenceNote": null,
+      "servedUnderPlaceholders": [
+        "MDC-D2/1#D2-DIGEST",
+        "MDC-D2/1#D2-STRUCT",
+        "MDC-D2/1#D2-UNIT",
+        "SCOPE-006#D2P-5-HOI-HOP-TPTC"
+      ],
+      "requiredScope006ContractKeys": [
+        "D2P-5"
+      ],
+      "additionalSecondaryGates": [
+        "TAM_HOP_SCHOOL_DISCLOSURE",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "substantiveDelegationStatus": "REQUIRES_OWNER_DECISION",
+      "mechanismOwnerGateRequired": true,
+      "observedReadiness": {
+        "closedScope005": {
+          "POSITIVE": "UNRESOLVED",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        },
+        "simulatedScope006": {
+          "POSITIVE": "APPLIES",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        }
+      }
+    },
+    {
+      "eligibilityBucket": "BUCKET_B",
+      "formationId": "combo_06",
+      "definitionId": "FD-P3-06",
+      "unitId": "P3:formation:minh_chau_xuat_hai:1",
+      "candidateId": "P3C-06-01",
+      "candidateSlug": "minh-chau-xuat-hai",
+      "vietnameseName": "Minh Châu Xuất Hải",
+      "chineseName": "明珠出海",
+      "school": "NAM_PHAI_TAN_BIEN",
+      "currentReleaseStatus": "UNREGISTERED",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+      "catalogSource": "catalogV1",
+      "definitionDigestV1": "b4ee569b68590cd9ded44d2236178226b09dbc87cee9e136afc9467c58f1421b",
+      "passageDigest": "80539f3dfae40951f28fbd662d63b2d0966d05a6eb1dcb4b07ad03af25d4c5e2",
+      "candidateDigest": "96b4c535523ad2047ab7cba60827b3cc0d17ada06df3e77e7ff9f56a31586b91",
+      "canonicalContentDigest": null,
+      "canonicalContentDigestStatus": "UNMINTED_PENDING_SCOPE006_ADOPTION_PIN_AND_V3INPUTS_WIRING",
+      "candidatePackagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/minh-chau-xuat-hai/candidate.authored.json",
+      "candidatePackageSha256": "cc850e6d2fd1b06bef5f96b7ad9961b6e2f2272c181c017004e8bcc345fa68e6",
+      "witnessesFilePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/minh-chau-xuat-hai/witnesses.engine-cast.json",
+      "witnessesFileSha256": "365c10f98e4706a63284e97247655db8eb30ff6f642fddf6ba0ade986b4b4f53",
+      "witnessCounts": {
+        "total": 3,
+        "positive": 1,
+        "nearMiss": 1,
+        "negative": 1
+      },
+      "primarySourceLocator": "docs/knowledge/passages/minh-chau-xuat-hai/span.txt (19.2.12+19.2.13+19.5)",
+      "evidenceQuality": "T1_VERBATIM_SPAN_PINNED",
+      "astStatus": "SHARED_EXECUTABLE",
+      "scope005BlockingHolds": [
+        "D2P-3",
+        "D2P-8"
+      ],
+      "blockingContracts": [
+        "D2-R2_FORMULA_COMPARISON_CONFLICT",
+        "Q-19.5",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "editorialReviewStatus": "NOT_REVIEWED",
+      "witnessDivergenceNote": null,
+      "servedUnderPlaceholders": [
+        "MDC-D2/1#D2-DIGEST",
+        "MDC-D2/1#D2-STRUCT",
+        "MDC-D2/1#D2-UNIT",
+        "SCOPE-006#D2P-6-Q195-DIMINISHES"
+      ],
+      "requiredScope006ContractKeys": [
+        "D2P-3",
+        "D2P-8",
+        "D2P-7",
+        "SP-01"
+      ],
+      "additionalSecondaryGates": [
+        "D2P-6:Q-19.5_NON_GATING_DIMINISHES",
+        "D2-R2_FORMULA_COMPARISON_REREVIEW",
+        "DINGGUI_04_DIEN_TRACH_DISCLOSURE",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "substantiveDelegationStatus": "REQUIRES_OWNER_DECISION",
+      "mechanismOwnerGateRequired": true,
+      "observedReadiness": {
+        "closedScope005": {
+          "POSITIVE": "UNRESOLVED",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        },
+        "simulatedScope006": {
+          "POSITIVE": "UNRESOLVED",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        }
+      }
+    },
+    {
+      "eligibilityBucket": "BUCKET_B",
+      "formationId": "combo_09",
+      "definitionId": "FD-04",
+      "unitId": "P3:formation:nguyet_lang_thien_mon:1",
+      "candidateId": "P3C-09-01",
+      "candidateSlug": "nguyet-lang-thien-mon",
+      "vietnameseName": "Nguyệt Lãng Thiên Môn",
+      "chineseName": "月朗天門",
+      "school": "NAM_PHAI_TAN_BIEN",
+      "currentReleaseStatus": "UNREGISTERED",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+      "catalogSource": "catalogV1",
+      "definitionDigestV1": "7dba51cab569f0e8d61bfc3680311bf80df91abf22ba10ac170ec26a669185de",
+      "passageDigest": "950bae3902afe40ca2d65daff0e20bab3fdd0e8fe9667a4804f84d45c276ee3e",
+      "candidateDigest": "59f7f5ba44c3a7a97403a41c8ed6fa568558f65a1bc3db138c878f5617fdc87c",
+      "canonicalContentDigest": null,
+      "canonicalContentDigestStatus": "UNMINTED_PENDING_SCOPE006_ADOPTION_PIN_AND_V3INPUTS_WIRING",
+      "candidatePackagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/nguyet-lang-thien-mon/candidate.authored.json",
+      "candidatePackageSha256": "3bc8c18b22b9f39b19a9702cc6a64bebdaee63e378176161e61b18ca2b1a82e5",
+      "witnessesFilePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/nguyet-lang-thien-mon/witnesses.engine-cast.json",
+      "witnessesFileSha256": "568b69c47ca1885900ad4375d9caceef2ac0fd782fb4d6548a098683efe4ce9a",
+      "witnessCounts": {
+        "total": 3,
+        "positive": 1,
+        "nearMiss": 1,
+        "negative": 1
+      },
+      "primarySourceLocator": "docs/knowledge/reviews/nguyet-lang-thien-mon/span.txt (19.2.11+19.5)",
+      "evidenceQuality": "T1_VERBATIM_SPAN_PINNED",
+      "astStatus": "SHARED_EXECUTABLE",
+      "scope005BlockingHolds": [
+        "D2P-8"
+      ],
+      "blockingContracts": [
+        "Q-19.5",
+        "MDC-D2/1#D2-UNIT",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "editorialReviewStatus": "NOT_REVIEWED",
+      "witnessDivergenceNote": null,
+      "servedUnderPlaceholders": [
+        "MDC-D2/1#D2-DIGEST",
+        "MDC-D2/1#D2-STRUCT",
+        "MDC-D2/1#D2-UNIT",
+        "SCOPE-006#D2P-6-Q195-DIMINISHES"
+      ],
+      "requiredScope006ContractKeys": [
+        "D2P-8",
+        "D2P-7",
+        "SP-01"
+      ],
+      "additionalSecondaryGates": [
+        "D2P-6:Q-19.5_NON_GATING_DIMINISHES",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "substantiveDelegationStatus": "REQUIRES_OWNER_DECISION",
+      "mechanismOwnerGateRequired": true,
+      "observedReadiness": {
+        "closedScope005": {
+          "POSITIVE": "UNRESOLVED",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        },
+        "simulatedScope006": {
+          "POSITIVE": "UNRESOLVED",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        }
+      }
+    },
+    {
+      "eligibilityBucket": "BUCKET_B",
+      "formationId": "combo_15",
+      "definitionId": "W3-GATED-01-COMBO_15",
+      "unitId": "P3:formation:thach_trung_an_ngoc:1",
+      "candidateId": "RF-P1-combo_15",
+      "candidateSlug": "thach-trung-an-ngoc",
+      "vietnameseName": "Thạch Trung Ẩn Ngọc",
+      "chineseName": "石中隱玉",
+      "school": "QUANSHU_MING_W1",
+      "currentReleaseStatus": "UNREGISTERED",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "catalogSource": "catalogW1Ext",
+      "definitionDigestV1": "b5fb92da3c702b088725e4b048e7c1b89b7157f3ab7a8d23e6f4ca52c7b7a61d",
+      "passageDigest": "26a631c3d11dd465a14ff3d6f69c6065013372952446154e721cb84444fb8aa2",
+      "candidateDigest": "9a018fd24d214f55e18959f601e51b94f225d61f7df53a3def7c87f18035cf85",
+      "canonicalContentDigest": null,
+      "canonicalContentDigestStatus": "UNMINTED_PENDING_SCOPE006_ADOPTION_PIN_AND_V3INPUTS_WIRING",
+      "candidatePackagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/thach-trung-an-ngoc/candidate.authored.json",
+      "candidatePackageSha256": "22f152fece712a9bdddf53defb0a6335fc7957006b822680b1c07a597334916e",
+      "witnessesFilePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/thach-trung-an-ngoc/witnesses.engine-cast.json",
+      "witnessesFileSha256": "7ca87fb8ec6fd0fc90c4054cee3ef01bbc2a356c1476dd93116fa741afd0162e",
+      "witnessCounts": {
+        "total": 3,
+        "positive": 1,
+        "nearMiss": 1,
+        "negative": 1
+      },
+      "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt:L90-92 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_B.txt:L86-88 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:L77",
+      "evidenceQuality": "W1_DUAL_AI_BLIND_TRANSCRIPTION",
+      "astStatus": "SHARED_EXECUTABLE",
+      "scope005BlockingHolds": [
+        "D2P-8"
+      ],
+      "blockingContracts": [
+        "MDC-D3/1#FORMATIONS",
+        "MDC-D2/1#D2-STRUCT",
+        "EXT-01-than_anchor",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "editorialReviewStatus": "NOT_REVIEWED",
+      "witnessDivergenceNote": null,
+      "servedUnderPlaceholders": [
+        "MDC-D2/1#D2-DIGEST",
+        "MDC-D2/1#D2-STRUCT",
+        "MDC-D2/1#D2-UNIT",
+        "SCOPE-006#EXT-01-THAN-AND-EXT-04-STEM"
+      ],
+      "requiredScope006ContractKeys": [
+        "D2P-3",
+        "D2P-8",
+        "D-3"
+      ],
+      "additionalSecondaryGates": [
+        "EXT-01-than_anchor",
+        "EXT-04-birth_stem",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "substantiveDelegationStatus": "REQUIRES_OWNER_DECISION",
+      "mechanismOwnerGateRequired": true,
+      "observedReadiness": {
+        "closedScope005": {
+          "POSITIVE": "UNRESOLVED",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        },
+        "simulatedScope006": {
+          "POSITIVE": "APPLIES",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        }
+      }
+    },
+    {
+      "eligibilityBucket": "BUCKET_B",
+      "formationId": "combo_19",
+      "definitionId": "FD-P3-19",
+      "unitId": "P3:formation:loc_ma_giao_tri:1",
+      "candidateId": "P3C-19-01",
+      "candidateSlug": "loc-ma-giao-tri",
+      "vietnameseName": "Lộc Mã Giao Trì",
+      "chineseName": "祿馬交馳",
+      "school": "NAM_PHAI_TAN_BIEN",
+      "currentReleaseStatus": "UNREGISTERED",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+      "catalogSource": "catalogV1",
+      "definitionDigestV1": "d41d3beeb94e4f0a4d9afbae682d91bf2a617a9dd5b42e578c2855ddf3a15212",
+      "passageDigest": "b9db6f04daeb0cc649911650b17e991665d7eb7659fb4942b9ea9ecd0c90a044",
+      "candidateDigest": "3559650abd50acf77e313d8f0e9eeae7457bea516e07a1d556a7fdb7e088de48",
+      "canonicalContentDigest": null,
+      "canonicalContentDigestStatus": "UNMINTED_PENDING_SCOPE006_ADOPTION_PIN_AND_V3INPUTS_WIRING",
+      "candidatePackagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/loc-ma-giao-tri/candidate.authored.json",
+      "candidatePackageSha256": "276e4529bb4256373ffcaea786fca71b736f6188b0de7e180915beb1667e088d",
+      "witnessesFilePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/loc-ma-giao-tri/witnesses.engine-cast.json",
+      "witnessesFileSha256": "dd61107bca73e314d69e7503942d6c6ec1c7ed287de12c4624fa9fef4143e274",
+      "witnessCounts": {
+        "total": 3,
+        "positive": 1,
+        "nearMiss": 1,
+        "negative": 1
+      },
+      "primarySourceLocator": "docs/knowledge/passages/loc-ma-giao-tri/span.txt (phu-giai/42)",
+      "evidenceQuality": "T1_VERBATIM_SPAN_PINNED",
+      "astStatus": "SHARED_EXECUTABLE",
+      "scope005BlockingHolds": [
+        "D2P-8"
+      ],
+      "blockingContracts": [
+        "EVIDENCE_HOLD:ANCHOR_NOT_SOURCE_STATED",
+        "EVIDENCE_HOLD:SUPPLEMENTARY_LOCATOR",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "editorialReviewStatus": "NOT_REVIEWED",
+      "witnessDivergenceNote": null,
+      "servedUnderPlaceholders": [
+        "MDC-D2/1#D2-DIGEST",
+        "MDC-D2/1#D2-STRUCT",
+        "MDC-D2/1#D2-UNIT",
+        "SCOPE-006#FD-P3-19-MENH-ANCHOR"
+      ],
+      "requiredScope006ContractKeys": [
+        "D2P-3",
+        "D2P-8"
+      ],
+      "additionalSecondaryGates": [
+        "EVIDENCE_HOLD:ANCHOR_NOT_SOURCE_STATED",
+        "T1_3_30_FRESH_REVIEW",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "substantiveDelegationStatus": "REQUIRES_OWNER_DECISION",
+      "mechanismOwnerGateRequired": true,
+      "observedReadiness": {
+        "closedScope005": {
+          "POSITIVE": "UNRESOLVED",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        },
+        "simulatedScope006": {
+          "POSITIVE": "APPLIES",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        }
+      }
+    },
+    {
+      "eligibilityBucket": "BUCKET_B",
+      "formationId": "combo_25",
+      "definitionId": "FD-P3-25",
+      "unitId": "P3:formation:loc_phung_xung_pha:1",
+      "candidateId": "P3C-25-01",
+      "candidateSlug": "loc-phung-xung-pha",
+      "vietnameseName": "Lộc Phùng Xung Phá",
+      "chineseName": "祿逢沖破",
+      "school": "NAM_PHAI_TAN_BIEN",
+      "currentReleaseStatus": "UNREGISTERED",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+      "catalogSource": "catalogV1",
+      "definitionDigestV1": "52d2880934f88ea43898294e74f4f9ced2a6ae1a74ec714ed02442c67a2a0c40",
+      "passageDigest": "dde88f71670dd942f697c658538818d54dbcd4117057e21bc4f963a94f803690",
+      "candidateDigest": "3dfa4f69b424be14b8cfcf192f2ab3f06756ba1a07fd6750a13d13850341683e",
+      "canonicalContentDigest": null,
+      "canonicalContentDigestStatus": "UNMINTED_PENDING_SCOPE006_ADOPTION_PIN_AND_V3INPUTS_WIRING",
+      "candidatePackagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/loc-phung-xung-pha/candidate.authored.json",
+      "candidatePackageSha256": "36571b0d3481ff3d54b3ae0b551c500ef3c117afb9903da8add89abe13ab83e6",
+      "witnessesFilePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/loc-phung-xung-pha/witnesses.engine-cast.json",
+      "witnessesFileSha256": "c0720d81c6e0e89331902ac1faad5b242470a69fd3ffc2b90b9f53179c93ae5d",
+      "witnessCounts": {
+        "total": 3,
+        "positive": 1,
+        "nearMiss": 1,
+        "negative": 1
+      },
+      "primarySourceLocator": "docs/knowledge/passages/loc-phung-xung-pha/span.txt (phu-giai/107)",
+      "evidenceQuality": "T1_VERBATIM_SPAN_PINNED",
+      "astStatus": "SHARED_EXECUTABLE",
+      "scope005BlockingHolds": [
+        "D2P-3",
+        "D2P-8"
+      ],
+      "blockingContracts": [
+        "D2-R2_FORMULA_COMPARISON_CONFLICT",
+        "MDC-D3/1#L-10",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "editorialReviewStatus": "NOT_REVIEWED",
+      "witnessDivergenceNote": null,
+      "servedUnderPlaceholders": [
+        "MDC-D2/1#D2-DIGEST",
+        "MDC-D2/1#D2-STRUCT",
+        "MDC-D2/1#D2-UNIT",
+        "SCOPE-006#BARE-LOC-LOC-TON"
+      ],
+      "requiredScope006ContractKeys": [
+        "D2P-3",
+        "D2P-8",
+        "D-3"
+      ],
+      "additionalSecondaryGates": [
+        "D2-R2_FORMULA_COMPARISON_REREVIEW",
+        "BARE_LOC_TIEBREAK_OR_DUAL_READING",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "substantiveDelegationStatus": "REQUIRES_OWNER_DECISION",
+      "mechanismOwnerGateRequired": true,
+      "observedReadiness": {
+        "closedScope005": {
+          "POSITIVE": "UNRESOLVED",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        },
+        "simulatedScope006": {
+          "POSITIVE": "UNRESOLVED",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        }
+      }
+    },
+    {
+      "eligibilityBucket": "BUCKET_B",
+      "formationId": "combo_27",
+      "definitionId": "FD-P3-27",
+      "unitId": "P3:formation:cu_hoa_kinh_duong:1",
+      "candidateId": "P3C-27-01",
+      "candidateSlug": "cu-hoa-kinh-duong",
+      "vietnameseName": "Cự Hỏa Kình Dương",
+      "chineseName": "巨火擎羊",
+      "school": "NAM_PHAI_TAN_BIEN",
+      "currentReleaseStatus": "UNREGISTERED",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+      "catalogSource": "catalogV1",
+      "definitionDigestV1": "a39e3b5bb621b6f1aba0df8c7deb5ebf7f5e890cfb69bc961a6ef869100e9170",
+      "passageDigest": "de4d59465bb2119539df09a1e64e1e8b788c90dcc67c70b38cc1f309c8aa13ad",
+      "candidateDigest": "09a5c347f33a13a0c6e8a1eeeb911ccddeee042535bd6871f35432fbd69b93a6",
+      "canonicalContentDigest": null,
+      "canonicalContentDigestStatus": "UNMINTED_PENDING_SCOPE006_ADOPTION_PIN_AND_V3INPUTS_WIRING",
+      "candidatePackagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/cu-hoa-kinh-duong/candidate.authored.json",
+      "candidatePackageSha256": "dd49c920ab4388a2d21b0be3b2fbb772a4f19dedc8ec1102a270d592e5df7492",
+      "witnessesFilePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/cu-hoa-kinh-duong/witnesses.engine-cast.json",
+      "witnessesFileSha256": "6b6c21979910f1d95264c5f8c819dedd5f0e133f1cf06914a6d5290add8bca2f",
+      "witnessCounts": {
+        "total": 3,
+        "positive": 1,
+        "nearMiss": 1,
+        "negative": 1
+      },
+      "primarySourceLocator": "docs/knowledge/passages/cu-hoa-kinh-duong/span.txt (phu-giai/90)",
+      "evidenceQuality": "T1_VERBATIM_SPAN_PINNED",
+      "astStatus": "SHARED_EXECUTABLE",
+      "scope005BlockingHolds": [
+        "D2P-3",
+        "D2P-5",
+        "D2P-7"
+      ],
+      "blockingContracts": [
+        "CONV-HOI-HOP-ZONE",
+        "UNDEFINED_SOURCE_SET:nhieu_sao_xau_xa",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "editorialReviewStatus": "NOT_REVIEWED",
+      "witnessDivergenceNote": null,
+      "servedUnderPlaceholders": [
+        "MDC-D2/1#D2-DIGEST",
+        "MDC-D2/1#D2-STRUCT",
+        "MDC-D2/1#D2-UNIT",
+        "SCOPE-006#D2P-5-HOI-HOP-TPTC"
+      ],
+      "requiredScope006ContractKeys": [
+        "D2P-3",
+        "D2P-5",
+        "D2P-7"
+      ],
+      "additionalSecondaryGates": [
+        "NON_GATING_DISCLOSURE:nhieu_sao_xau_xa",
+        "RULE_G_NON_DETERMINISTIC_FRAMING",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "substantiveDelegationStatus": "REQUIRES_OWNER_DECISION",
+      "mechanismOwnerGateRequired": true,
+      "observedReadiness": {
+        "closedScope005": {
+          "POSITIVE": "UNRESOLVED",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        },
+        "simulatedScope006": {
+          "POSITIVE": "UNRESOLVED",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        }
+      }
+    },
+    {
+      "eligibilityBucket": "BUCKET_B",
+      "formationId": "combo_44",
+      "definitionId": "W3-GATED-02-COMBO_44",
+      "unitId": "P3:formation:de_ngo_hung_do:1",
+      "candidateId": "RF-P1-combo_44",
+      "candidateSlug": "de-ngo-hung-do",
+      "vietnameseName": "Đế Ngộ Hung Đồ",
+      "chineseName": "帝遇凶徒",
+      "school": "QUANSHU_MING_W1",
+      "currentReleaseStatus": "UNREGISTERED",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "catalogSource": "catalogW1Ext",
+      "definitionDigestV1": "6fd0861b1c04743166cb6265e48bca501464c9e1ece89eaf1bb285efd1ef10be",
+      "passageDigest": "cbe4bd5021de1b5ee8a7e715d615a4f0c5d8ee8564a97d32e52bb74b15fc832b",
+      "candidateDigest": "baf3f4cb81bede16983fe69f27a06f0550345fb88a8fa88f5faaabf2dbeccbbd",
+      "canonicalContentDigest": null,
+      "canonicalContentDigestStatus": "UNMINTED_PENDING_SCOPE006_ADOPTION_PIN_AND_V3INPUTS_WIRING",
+      "candidatePackagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/de-ngo-hung-do/candidate.authored.json",
+      "candidatePackageSha256": "fa51bbbd42cc780c995021526b4de089fad8e2e71f08ebc8860d6d45ea8292e4",
+      "witnessesFilePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/de-ngo-hung-do/witnesses.engine-cast.json",
+      "witnessesFileSha256": "324dfb4261b335fb5b4a071e3cc34b9349134abbbbf581e22bed7f00fe2b58cf",
+      "witnessCounts": {
+        "total": 3,
+        "positive": 1,
+        "nearMiss": 1,
+        "negative": 1
+      },
+      "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:L217-218 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:L40 ; docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:L263",
+      "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+      "astStatus": "SHARED_EXECUTABLE",
+      "scope005BlockingHolds": [
+        "D2P-8"
+      ],
+      "blockingContracts": [
+        "MDC-D3/1#FORMATIONS",
+        "MDC-D2/1#D2-STRUCT",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "editorialReviewStatus": "NOT_REVIEWED",
+      "witnessDivergenceNote": null,
+      "servedUnderPlaceholders": [
+        "MDC-D2/1#D2-DIGEST",
+        "MDC-D2/1#D2-STRUCT",
+        "MDC-D2/1#D2-UNIT",
+        "SCOPE-006#D3-TU-HOA-ON-STAR"
+      ],
+      "requiredScope006ContractKeys": [
+        "D2P-8",
+        "D-3"
+      ],
+      "additionalSecondaryGates": [
+        "EXT-08-tu_hoa_on_star",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "substantiveDelegationStatus": "REQUIRES_OWNER_DECISION",
+      "mechanismOwnerGateRequired": true,
+      "observedReadiness": {
+        "closedScope005": {
+          "POSITIVE": "UNRESOLVED",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        },
+        "simulatedScope006": {
+          "POSITIVE": "APPLIES",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        }
+      }
+    },
+    {
+      "eligibilityBucket": "BUCKET_B",
+      "formationId": "combo_45",
+      "definitionId": "W3-GATED-03-COMBO_45",
+      "unitId": "P3:formation:nhat_nguyet_tat_ach:1",
+      "candidateId": "RF-P1-combo_45",
+      "candidateSlug": "nhat-nguyet-tat-ach",
+      "vietnameseName": "Nhật Nguyệt Tật Ách",
+      "chineseName": "日月疾厄",
+      "school": "QUANSHU_MING_W1",
+      "currentReleaseStatus": "UNREGISTERED",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "catalogSource": "catalogW1Ext",
+      "definitionDigestV1": "edaf1a9fcad124f0d1c03a6bb9d3724c9a362fe4b0a1ae62247e1a26edc7f27a",
+      "passageDigest": "2f89f00ee302d22689028c7d9c6916de11e3943af541cf36e67ed51a290fa4f9",
+      "candidateDigest": "9b2d1b089caf1267728c0c15ed5e5d541939cb3ec2bfeba66e597dd101b91286",
+      "canonicalContentDigest": null,
+      "canonicalContentDigestStatus": "UNMINTED_PENDING_SCOPE006_ADOPTION_PIN_AND_V3INPUTS_WIRING",
+      "candidatePackagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/nhat-nguyet-tat-ach/candidate.authored.json",
+      "candidatePackageSha256": "1f53a7440728418ec501e57601338659e0a7934e601a8c49df76d6b46c9a7e51",
+      "witnessesFilePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/nhat-nguyet-tat-ach/witnesses.engine-cast.json",
+      "witnessesFileSha256": "6eb560f822cd62c0e8edab00939ce44cef27171e7d1cba86273edebc414dfa4b",
+      "witnessCounts": {
+        "total": 3,
+        "positive": 1,
+        "nearMiss": 1,
+        "negative": 1
+      },
+      "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:L152 ; docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:L347",
+      "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+      "astStatus": "SHARED_EXECUTABLE",
+      "scope005BlockingHolds": [
+        "D2P-8"
+      ],
+      "blockingContracts": [
+        "SP-01",
+        "MDC-D2/1#D2-STRUCT",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "editorialReviewStatus": "NOT_REVIEWED",
+      "witnessDivergenceNote": null,
+      "servedUnderPlaceholders": [
+        "MDC-D2/1#D2-DIGEST",
+        "MDC-D2/1#D2-STRUCT",
+        "MDC-D2/1#D2-UNIT",
+        "SCOPE-006#SP-01-KHONG-VONG"
+      ],
+      "requiredScope006ContractKeys": [
+        "D2P-8",
+        "SP-01"
+      ],
+      "additionalSecondaryGates": [
+        "RULE_G_NON_DIAGNOSTIC_FRAMING",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "substantiveDelegationStatus": "REQUIRES_OWNER_DECISION",
+      "mechanismOwnerGateRequired": true,
+      "observedReadiness": {
+        "closedScope005": {
+          "POSITIVE": "UNRESOLVED",
+          "NEAR_MISS": "UNRESOLVED",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        },
+        "simulatedScope006": {
+          "POSITIVE": "APPLIES",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        }
+      }
+    },
+    {
+      "eligibilityBucket": "BUCKET_B",
+      "formationId": "patterns-21",
+      "definitionId": "W3-DISP-20-PATTERNS_21",
+      "unitId": "P3:formation:khoi_viet_giap_menh:1",
+      "candidateId": "RF-P1-W1-patterns-21",
+      "candidateSlug": "khoi-viet-giap-menh",
+      "vietnameseName": "Khôi Việt Giáp Mệnh",
+      "chineseName": "魁鉞夾命",
+      "school": "QUANSHU_MING_W1",
+      "currentReleaseStatus": "UNREGISTERED",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "catalogSource": "catalogW1Ext",
+      "definitionDigestV1": "50568125cc75946dc7ca0e6dc1a9cb8e54ca3dd8d128f0119acad3ef01fff533",
+      "passageDigest": "8e0c966c37bc6314387875b724b7156b0f572cc8e66e209f4cd48ce3046cd9fc",
+      "candidateDigest": "679740cc94cf5215f211aaf3c469e9fefcb9c01df0f3ed40db6b865889b39f37",
+      "canonicalContentDigest": null,
+      "canonicalContentDigestStatus": "UNMINTED_PENDING_SCOPE006_ADOPTION_PIN_AND_V3INPUTS_WIRING",
+      "candidatePackagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/khoi-viet-giap-menh/candidate.authored.json",
+      "candidatePackageSha256": "034f7250f5c050119f49cab3b1596b46c9fe30fe8b03230d87833b55c1a7ca37",
+      "witnessesFilePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/khoi-viet-giap-menh/witnesses.engine-cast.json",
+      "witnessesFileSha256": "40f895eb4c646f74235a9ff5b19cdc92a2eec4ab649d9e295ebdf4b206597764",
+      "witnessCounts": {
+        "total": 3,
+        "positive": 1,
+        "nearMiss": 1,
+        "negative": 1
+      },
+      "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:L159 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt:L29-30 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt:L21-25",
+      "evidenceQuality": "W1_DUAL_AI_BLIND_TRANSCRIPTION",
+      "astStatus": "SHARED_EXECUTABLE",
+      "scope005BlockingHolds": [
+        "D2P-3",
+        "D2P-8"
+      ],
+      "blockingContracts": [
+        "MDC-D1-D6/1#D6",
+        "MDC-D2/1#D2-STRUCT",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "editorialReviewStatus": "NOT_REVIEWED",
+      "witnessDivergenceNote": null,
+      "servedUnderPlaceholders": [
+        "MDC-D2/1#D2-DIGEST",
+        "MDC-D2/1#D2-STRUCT",
+        "MDC-D2/1#D2-UNIT",
+        "SCOPE-006#D6-KHOI-VIET-TABLE-DISCLOSURE"
+      ],
+      "requiredScope006ContractKeys": [
+        "D2P-3",
+        "D2P-8"
+      ],
+      "additionalSecondaryGates": [
+        "MDC-D1-D6/1#D6_KHOI_VIET_DISCLOSURE",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "substantiveDelegationStatus": "REQUIRES_OWNER_DECISION",
+      "mechanismOwnerGateRequired": true,
+      "observedReadiness": {
+        "closedScope005": {
+          "POSITIVE": "UNRESOLVED",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        },
+        "simulatedScope006": {
+          "POSITIVE": "APPLIES",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        }
+      }
+    },
+    {
+      "eligibilityBucket": "BUCKET_B",
+      "formationId": "patterns-27",
+      "definitionId": "W3-DISP-21-PATTERNS_27",
+      "unitId": "P3:formation:hoa_linh_giap_menh:1",
+      "candidateId": "RF-P1-W1-patterns-27",
+      "candidateSlug": "hoa-linh-giap-menh",
+      "vietnameseName": "Hỏa Linh Giáp Mệnh",
+      "chineseName": "火鈴夾命",
+      "school": "QUANSHU_MING_W1",
+      "currentReleaseStatus": "UNREGISTERED",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "catalogSource": "catalogW1Ext",
+      "definitionDigestV1": "a102942432fa022e5068b14f43dc8f4c7a6221774e18147b5b6a14faa779ad53",
+      "passageDigest": "fd854b7bebe94d9b2e281507e868d7d8bda0148b51e533585adb96ad7a85c155",
+      "candidateDigest": "287fb648f31ca720427fdb47081f0001b695bf7a3249631f8cb24434735a73bd",
+      "canonicalContentDigest": null,
+      "canonicalContentDigestStatus": "UNMINTED_PENDING_SCOPE006_ADOPTION_PIN_AND_V3INPUTS_WIRING",
+      "candidatePackagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/hoa-linh-giap-menh/candidate.authored.json",
+      "candidatePackageSha256": "a6a569f8577ec4009b426e9d6e1151d11d23f2c234ec08d9a683c178dd46c04b",
+      "witnessesFilePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/hoa-linh-giap-menh/witnesses.engine-cast.json",
+      "witnessesFileSha256": "dbff9ce5fcc68fd1cd07decf1bb5a98e46f2a4a00535fc0bf9b2b44b3f9a63fd",
+      "witnessCounts": {
+        "total": 3,
+        "positive": 1,
+        "nearMiss": 1,
+        "negative": 1
+      },
+      "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:L151 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt:L30-34 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_B.txt:L26-30",
+      "evidenceQuality": "W1_DUAL_AI_BLIND_TRANSCRIPTION",
+      "astStatus": "SHARED_EXECUTABLE",
+      "scope005BlockingHolds": [
+        "D2P-3",
+        "D2P-8"
+      ],
+      "blockingContracts": [
+        "MDC-D2/1#D2-STRUCT",
+        "HOA_LINH_TABLE_DISCLOSURE",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "editorialReviewStatus": "NOT_REVIEWED",
+      "witnessDivergenceNote": null,
+      "servedUnderPlaceholders": [
+        "MDC-D2/1#D2-DIGEST",
+        "MDC-D2/1#D2-STRUCT",
+        "MDC-D2/1#D2-UNIT",
+        "SCOPE-006#HOA-LINH-TABLE-DISCLOSURE"
+      ],
+      "requiredScope006ContractKeys": [
+        "D2P-3",
+        "D2P-8"
+      ],
+      "additionalSecondaryGates": [
+        "HOA_LINH_TABLE_DISCLOSURE",
+        "HOA_KY_AGGRAVATION_DISCLOSURE",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "substantiveDelegationStatus": "REQUIRES_OWNER_DECISION",
+      "mechanismOwnerGateRequired": true,
+      "observedReadiness": {
+        "closedScope005": {
+          "POSITIVE": "UNRESOLVED",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        },
+        "simulatedScope006": {
+          "POSITIVE": "APPLIES",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        }
+      }
+    },
+    {
+      "eligibilityBucket": "BUCKET_B",
+      "formationId": "dinggui-01",
+      "definitionId": "W3-GATED-04-DINGGUI-01",
+      "unitId": "P3:formation:nhat_nguyet_giap_menh:1",
+      "candidateId": "RF-P1-W1-dinggui-01",
+      "candidateSlug": "nhat-nguyet-giap-menh",
+      "vietnameseName": "Nhật Nguyệt Giáp Mệnh",
+      "chineseName": "日月夾命",
+      "school": "QUANSHU_MING_W1",
+      "currentReleaseStatus": "UNREGISTERED",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "catalogSource": "catalogW1Ext",
+      "definitionDigestV1": "57dac1c1756ac3c283a43909f3e113c72d38413f81056ec3a4af88add04fbc96",
+      "passageDigest": "af9caec2818b352fa23f4da4f274490c2ec2191872b4b908d67bb317ce35a69b",
+      "candidateDigest": "731b0c2a0ae55071294ee753d289a69f79edbf2b26cfa38be321e5df112b69f5",
+      "canonicalContentDigest": null,
+      "canonicalContentDigestStatus": "UNMINTED_PENDING_SCOPE006_ADOPTION_PIN_AND_V3INPUTS_WIRING",
+      "candidatePackagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/nhat-nguyet-giap-menh/candidate.authored.json",
+      "candidatePackageSha256": "8d35b4a9ef3e94222115d1625145118885e1a631f4ba2975623a947d389797bf",
+      "witnessesFilePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/nhat-nguyet-giap-menh/witnesses.engine-cast.json",
+      "witnessesFileSha256": "b363bda92f1d0a024b6ea55342198e71ad33d72cb9674f6aff1449e049e22bb2",
+      "witnessCounts": {
+        "total": 3,
+        "positive": 1,
+        "nearMiss": 1,
+        "negative": 1
+      },
+      "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L35 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt:L33-36 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:L137",
+      "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+      "astStatus": "SHARED_EXECUTABLE",
+      "scope005BlockingHolds": [
+        "D2P-7",
+        "D2P-8"
+      ],
+      "blockingContracts": [
+        "SP-01",
+        "MDC-D2/1#D2-STRUCT",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "editorialReviewStatus": "NOT_REVIEWED",
+      "witnessDivergenceNote": null,
+      "servedUnderPlaceholders": [
+        "MDC-D2/1#D2-DIGEST",
+        "MDC-D2/1#D2-STRUCT",
+        "MDC-D2/1#D2-UNIT",
+        "SCOPE-006#SP-01-KHONG-VONG"
+      ],
+      "requiredScope006ContractKeys": [
+        "D2P-7",
+        "D2P-8",
+        "SP-01"
+      ],
+      "additionalSecondaryGates": [
+        "BENEFIC_SET_DISCLOSURE",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "substantiveDelegationStatus": "REQUIRES_OWNER_DECISION",
+      "mechanismOwnerGateRequired": true,
+      "observedReadiness": {
+        "closedScope005": {
+          "POSITIVE": "UNRESOLVED",
+          "NEAR_MISS": "UNRESOLVED",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        },
+        "simulatedScope006": {
+          "POSITIVE": "APPLIES",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        }
+      }
+    },
+    {
+      "eligibilityBucket": "BUCKET_B",
+      "formationId": "dinggui-08",
+      "definitionId": "W3-DISP-22-DINGGUI_08",
+      "unitId": "P3:formation:loc_ma_boi_an:1",
+      "candidateId": "RF-P1-W1-dinggui-08",
+      "candidateSlug": "loc-ma-boi-an",
+      "vietnameseName": "Lộc Mã Bội Ấn",
+      "chineseName": "祿馬佩印",
+      "school": "QUANSHU_MING_W1",
+      "currentReleaseStatus": "UNREGISTERED",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "catalogSource": "catalogW1Ext",
+      "definitionDigestV1": "3795f1378526ae760a65ec6fd2b168238cb9d596a28d00c66e8c8534db43373c",
+      "passageDigest": "f54b2f35f4e9b150ef8d5941fd01c557e51fe22026d2cd227269d87dca975e20",
+      "candidateDigest": "05e4fe7ce0b52cc11cece249f0bb360efd554a32dffc2e79989f38dc07714e3a",
+      "canonicalContentDigest": null,
+      "canonicalContentDigestStatus": "UNMINTED_PENDING_SCOPE006_ADOPTION_PIN_AND_V3INPUTS_WIRING",
+      "candidatePackagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/loc-ma-boi-an/candidate.authored.json",
+      "candidatePackageSha256": "b429f68e460b3fe871eddd786529c93be4ed74f7d57ba2ba12efbbfeeedcf097",
+      "witnessesFilePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/loc-ma-boi-an/witnesses.engine-cast.json",
+      "witnessesFileSha256": "54c30e7a02147c94bb73692de4f8779f4794000e74cb2a4ef8dcb601bf4ea0d6",
+      "witnessCounts": {
+        "total": 3,
+        "positive": 1,
+        "nearMiss": 1,
+        "negative": 1
+      },
+      "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L38",
+      "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+      "astStatus": "SHARED_EXECUTABLE",
+      "scope005BlockingHolds": [
+        "D2P-3",
+        "D2P-8"
+      ],
+      "blockingContracts": [
+        "EXT-07-relative_offset_branch",
+        "MDC-D3/1#L-10",
+        "MDC-D2/1#D2-STRUCT",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "editorialReviewStatus": "NOT_REVIEWED",
+      "witnessDivergenceNote": "CANDIDATE_VS_CATALOG_SEATING_DIVERGENCE: candidate prose/witness uses thien_ma in menh + loc_ton & thien_tuong in menh+1, whereas W3-DISP-22-DINGGUI_08 encodes thien_ma & thien_tuong in menh + loc_ton/hoa_loc at offset +1/-1 (CW-62)",
+      "servedUnderPlaceholders": [
+        "MDC-D2/1#D2-DIGEST",
+        "MDC-D2/1#D2-STRUCT",
+        "MDC-D2/1#D2-UNIT",
+        "SCOPE-006#EXT-07-OFFSET-AND-BARE-LOC"
+      ],
+      "requiredScope006ContractKeys": [
+        "D2P-3",
+        "D2P-8",
+        "EXT-07"
+      ],
+      "additionalSecondaryGates": [
+        "CANDIDATE_VS_CATALOG_SEATING_ALIGNMENT",
+        "BARE_LOC_AND_AN_THIEN_TUONG",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "substantiveDelegationStatus": "REQUIRES_OWNER_DECISION",
+      "mechanismOwnerGateRequired": true,
+      "observedReadiness": {
+        "closedScope005": {
+          "POSITIVE": "DOES_NOT_APPLY",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        },
+        "simulatedScope006": {
+          "POSITIVE": "DOES_NOT_APPLY",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        }
+      }
+    },
+    {
+      "eligibilityBucket": "BUCKET_B",
+      "formationId": "dinggui-22",
+      "definitionId": "W3-GATED-05-DINGGUI-22",
+      "unitId": "P3:formation:quyen_loc_sinh_phung:1",
+      "candidateId": "RF-P1-W1-dinggui-22",
+      "candidateSlug": "quyen-loc-sinh-phung",
+      "vietnameseName": "Quyền Lộc Sinh Phùng",
+      "chineseName": "權祿生逢",
+      "school": "QUANSHU_MING_W1",
+      "currentReleaseStatus": "UNREGISTERED",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "catalogSource": "catalogW1Ext",
+      "definitionDigestV1": "cba82aac6c4faf416802c4be6b7417dcef3acd88e7b019f17224b71408df573b",
+      "passageDigest": "f34d9f899eeee38261a68a840b7e645966d6df1a542dc88a27804b10face1f44",
+      "candidateDigest": "6698258018efeca541f0274e0a1c923181abfb60e9fb36f453a9261d981a42e8",
+      "canonicalContentDigest": null,
+      "canonicalContentDigestStatus": "UNMINTED_PENDING_SCOPE006_ADOPTION_PIN_AND_V3INPUTS_WIRING",
+      "candidatePackagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/quyen-loc-sinh-phung/candidate.authored.json",
+      "candidatePackageSha256": "7ba234f54f1b9d89ced57e7cbe83b6655cea256e00ec5671a022ac7c9fbde023",
+      "witnessesFilePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/quyen-loc-sinh-phung/witnesses.engine-cast.json",
+      "witnessesFileSha256": "36c8711900ae784442852a1fd941a7a31157ee0a2225d57d2878cf6586bcbc95",
+      "witnessCounts": {
+        "total": 3,
+        "positive": 1,
+        "nearMiss": 1,
+        "negative": 1
+      },
+      "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L47 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:L198",
+      "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+      "astStatus": "SHARED_EXECUTABLE",
+      "scope005BlockingHolds": [
+        "D2P-8"
+      ],
+      "blockingContracts": [
+        "MDC-D1-D6/1#D1",
+        "MDC-D3/1#FORMATIONS",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "editorialReviewStatus": "NOT_REVIEWED",
+      "witnessDivergenceNote": null,
+      "servedUnderPlaceholders": [
+        "MDC-D2/1#D2-DIGEST",
+        "MDC-D2/1#D2-STRUCT",
+        "MDC-D2/1#D2-UNIT",
+        "SCOPE-006#D1-MENH-BRIGHTNESS-AND-D3"
+      ],
+      "requiredScope006ContractKeys": [
+        "D2P-8",
+        "D-1",
+        "D-3"
+      ],
+      "additionalSecondaryGates": [
+        "EXT-08-tu_hoa_on_star",
+        "D3_DISPUTED_STEMS_UNRESOLVED",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "substantiveDelegationStatus": "REQUIRES_OWNER_DECISION",
+      "mechanismOwnerGateRequired": true,
+      "observedReadiness": {
+        "closedScope005": {
+          "POSITIVE": "UNRESOLVED",
+          "NEAR_MISS": "UNRESOLVED",
+          "NEGATIVE": "UNRESOLVED"
+        },
+        "simulatedScope006": {
+          "POSITIVE": "APPLIES",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        }
+      }
+    },
+    {
+      "eligibilityBucket": "BUCKET_B",
+      "formationId": "dinggui-25",
+      "definitionId": "W3-DISP-23-DINGGUI_25",
+      "unitId": "P3:formation:minh_loc_am_loc:1",
+      "candidateId": "RF-P1-W1-dinggui-25",
+      "candidateSlug": "minh-loc-am-loc",
+      "vietnameseName": "Minh Lộc Ám Lộc",
+      "chineseName": "明祿暗祿",
+      "school": "QUANSHU_MING_W1",
+      "currentReleaseStatus": "UNREGISTERED",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "catalogSource": "catalogW1Ext",
+      "definitionDigestV1": "64053a2761c0f4b021bd1adc9202909b375ce89ba8060698611283b5cd5aa685",
+      "passageDigest": "2eef57d9869aa60d0fc77e37abfe947a1ff33df4ace9897b0249d16237cd0739",
+      "candidateDigest": "1bad87d6a4f614febfd7e305758e7ea4fbfe2888cd06ed593afb184a0e768b94",
+      "canonicalContentDigest": null,
+      "canonicalContentDigestStatus": "UNMINTED_PENDING_SCOPE006_ADOPTION_PIN_AND_V3INPUTS_WIRING",
+      "candidatePackagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/minh-loc-am-loc/candidate.authored.json",
+      "candidatePackageSha256": "017b6bdfdcbffa05c5deef72d172b720bf99883e44a37ef4e831439a854a97cf",
+      "witnessesFilePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/minh-loc-am-loc/witnesses.engine-cast.json",
+      "witnessesFileSha256": "585eeb9910b35fbaee7d56c8de4d473de5cb1f6ce048a7283060247a304d3b4a",
+      "witnessCounts": {
+        "total": 3,
+        "positive": 1,
+        "nearMiss": 1,
+        "negative": 1
+      },
+      "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L49 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:L118-119 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt:L13",
+      "evidenceQuality": "W1_DUAL_AI_BLIND_TRANSCRIPTION",
+      "astStatus": "SHARED_EXECUTABLE",
+      "scope005BlockingHolds": [
+        "D2P-3",
+        "D2P-8"
+      ],
+      "blockingContracts": [
+        "MDC-D3/1#L-10",
+        "MDC-D2/1#D2-STRUCT",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "editorialReviewStatus": "NOT_REVIEWED",
+      "witnessDivergenceNote": null,
+      "servedUnderPlaceholders": [
+        "MDC-D2/1#D2-DIGEST",
+        "MDC-D2/1#D2-STRUCT",
+        "MDC-D2/1#D2-UNIT",
+        "MDC-D3/1#L-10",
+        "SCOPE-006#W1-DUAL-READING-DISCLOSURE"
+      ],
+      "requiredScope006ContractKeys": [
+        "D2P-3",
+        "D2P-8",
+        "D-3"
+      ],
+      "additionalSecondaryGates": [
+        "W1_DUAL_READING_NHI_HOP_VS_CO_RESIDENCE",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "substantiveDelegationStatus": "REQUIRES_OWNER_DECISION",
+      "mechanismOwnerGateRequired": true,
+      "observedReadiness": {
+        "closedScope005": {
+          "POSITIVE": "UNRESOLVED",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        },
+        "simulatedScope006": {
+          "POSITIVE": "APPLIES",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        }
+      }
+    },
+    {
+      "eligibilityBucket": "BUCKET_B",
+      "formationId": "dingfu-02",
+      "definitionId": "W3-DISP-24-DINGFU_02",
+      "unitId": "P3:formation:nhat_nguyet_giap_tai:1",
+      "candidateId": "RF-P1-W1-dingfu-02",
+      "candidateSlug": "nhat-nguyet-giap-tai",
+      "vietnameseName": "Nhật Nguyệt Giáp Tài",
+      "chineseName": "日月夾財",
+      "school": "QUANSHU_MING_W1",
+      "currentReleaseStatus": "UNREGISTERED",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "catalogSource": "catalogW1Ext",
+      "definitionDigestV1": "96c00f7a60eae54f3fed96cddd27619200e534891c6b2f657a450bf033953df1",
+      "passageDigest": "16fa41e624fffd77ea0d2c926d86f45dec3cbc4214bfb72a6141417891925562",
+      "candidateDigest": "f155040155126e90dff71aba53bc97b0e8de94a6bccdf91b740588c56515fad0",
+      "canonicalContentDigest": null,
+      "canonicalContentDigestStatus": "UNMINTED_PENDING_SCOPE006_ADOPTION_PIN_AND_V3INPUTS_WIRING",
+      "candidatePackagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/nhat-nguyet-giap-tai/candidate.authored.json",
+      "candidatePackageSha256": "2b1aa0038b2ed4295533245b8a6fa3fa7955d6276d73965311cb3a2fd3fa0703",
+      "witnessesFilePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/nhat-nguyet-giap-tai/witnesses.engine-cast.json",
+      "witnessesFileSha256": "fb27dbb673b0e6e0d7e1e0fb5dc970c2a1c8587a49a70bab41f936e488e428a3",
+      "witnessCounts": {
+        "total": 3,
+        "positive": 1,
+        "nearMiss": 1,
+        "negative": 1
+      },
+      "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L29 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt:L53 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:L210",
+      "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+      "astStatus": "SHARED_EXECUTABLE",
+      "scope005BlockingHolds": [
+        "D2P-3"
+      ],
+      "blockingContracts": [
+        "MDC-D2/1#D2-STRUCT",
+        "EXT-07-relative_offset_branch",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "editorialReviewStatus": "NOT_REVIEWED",
+      "witnessDivergenceNote": null,
+      "servedUnderPlaceholders": [
+        "MDC-D2/1#D2-DIGEST",
+        "MDC-D2/1#D2-STRUCT",
+        "MDC-D2/1#D2-UNIT",
+        "SCOPE-006#W1-DUAL-HOST-DISCLOSURE"
+      ],
+      "requiredScope006ContractKeys": [
+        "D2P-3",
+        "D2P-8",
+        "EXT-07"
+      ],
+      "additionalSecondaryGates": [
+        "W1_DUAL_HOST_VU_KHUC_VS_THIEN_PHU_CONTESTED",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "substantiveDelegationStatus": "REQUIRES_OWNER_DECISION",
+      "mechanismOwnerGateRequired": true,
+      "observedReadiness": {
+        "closedScope005": {
+          "POSITIVE": "CONTESTED",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        },
+        "simulatedScope006": {
+          "POSITIVE": "CONTESTED",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        }
+      }
+    },
+    {
+      "eligibilityBucket": "BUCKET_B",
+      "formationId": "dingfu-03",
+      "definitionId": "W3-PURE-06-DINGFU-03",
+      "unitId": "P3:formation:tai_loc_giap_ma:1",
+      "candidateId": "RF-P1-W1-dingfu-03",
+      "candidateSlug": "tai-loc-giap-ma",
+      "vietnameseName": "Tài Lộc Giáp Mã",
+      "chineseName": "財祿夾馬",
+      "school": "QUANSHU_MING_W1",
+      "currentReleaseStatus": "WITHHELD",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1.js",
+      "catalogSource": "catalogW1",
+      "definitionDigestV1": "838244b8092337f42eb37c62aaac8bea5e9112c13ff40155d7f67688a359d3f8",
+      "passageDigest": "b6c4080478fe221c08497caa7393e3e2feecc6298d3a0c70ad7aa170380d045c",
+      "candidateDigest": "19c26aa3e77d2e6f1eacea0b46174a0a85074b1bf4cd42731e87a10601dc3c51",
+      "canonicalContentDigest": null,
+      "canonicalContentDigestStatus": "SUPERSEDED_DRAFT_V2_PENDING_SCOPE006_ADOPTION_PIN_AND_V3INPUTS_WIRING",
+      "existingRegisteredV3ReleaseEntry": {
+        "candidateId": "v3u-UDM6Zm9ybWF0aW9uOnRhaV9sb2NfZ2lhcF9tYTox",
+        "publication": "withheld",
+        "registeredV1ContentDigest": "04cdbb2649440892720b08fcdf54470faf98d643a3e374c98c6f1d11199a9293",
+        "sourceCohortPath": "docs/engineering/release-preparation/p3-formations-a2/tai-loc-giap-ma/candidate.authored.json"
+      },
+      "candidatePackagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/tai-loc-giap-ma/candidate.authored.json",
+      "candidatePackageSha256": "903f0c622faeb43958b900a56d4bd0952267747678becf20b3f7f774c2ffce0e",
+      "witnessesFilePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/tai-loc-giap-ma/witnesses.engine-cast.json",
+      "witnessesFileSha256": "a03f844214f7af1c8d4c7620ae10972b9fc8ae373e5e10ec4e1cf73f8677f114",
+      "witnessCounts": {
+        "total": 3,
+        "positive": 1,
+        "nearMiss": 1,
+        "negative": 1
+      },
+      "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L30",
+      "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+      "astStatus": "SHARED_EXECUTABLE",
+      "scope005BlockingHolds": [
+        "D2P-8"
+      ],
+      "blockingContracts": [
+        "AI_NO_DECISION",
+        "BARE_LOC_LOC_TON_RULING",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "editorialReviewStatus": "WITHHELD_AI_NO_DECISION",
+      "witnessDivergenceNote": null,
+      "servedUnderPlaceholders": [
+        "MDC-D2/1#D2-DIGEST",
+        "MDC-D2/1#D2-STRUCT",
+        "MDC-D2/1#D2-UNIT",
+        "SCOPE-006#BARE-LOC-LOC-TON"
+      ],
+      "requiredScope006ContractKeys": [
+        "D2P-3",
+        "D2P-8"
+      ],
+      "additionalSecondaryGates": [
+        "AI_NO_DECISION_BARE_LOC_RULING",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "substantiveDelegationStatus": "REQUIRES_OWNER_DECISION",
+      "mechanismOwnerGateRequired": true,
+      "observedReadiness": {
+        "closedScope005": {
+          "POSITIVE": "APPLIES",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        },
+        "simulatedScope006": {
+          "POSITIVE": "APPLIES",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        }
+      }
+    },
+    {
+      "eligibilityBucket": "BUCKET_B",
+      "formationId": "dingpin-01",
+      "definitionId": "W3-GATED-06-DINGPIN-01",
+      "unitId": "P3:formation:sinh_bat_phung_thoi:1",
+      "candidateId": "RF-P1-W1-dingpin-01",
+      "candidateSlug": "sinh-bat-phung-thoi",
+      "vietnameseName": "Sinh Bất Phùng Thời",
+      "chineseName": "生不逢時",
+      "school": "QUANSHU_MING_W1",
+      "currentReleaseStatus": "UNREGISTERED",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "catalogSource": "catalogW1Ext",
+      "definitionDigestV1": "4abe93d75d5792dca7014e48a30b2245f9fd078fc6f650770617e10354b709d5",
+      "passageDigest": "479c80489176baf06f88d85f6dfb06e60eb772eeb541f0c299199a7d0005afc1",
+      "candidateDigest": "4c75ebab7a7b3589173f454642521ad0f89b0905266ae127d8b2225b1607c4f2",
+      "canonicalContentDigest": null,
+      "canonicalContentDigestStatus": "UNMINTED_PENDING_SCOPE006_ADOPTION_PIN_AND_V3INPUTS_WIRING",
+      "candidatePackagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/sinh-bat-phung-thoi/candidate.authored.json",
+      "candidatePackageSha256": "c37767c03ac5c3492787b08fd240ca4de58ab6b765209fd23232b4a0268375fb",
+      "witnessesFilePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/sinh-bat-phung-thoi/witnesses.engine-cast.json",
+      "witnessesFileSha256": "1b68aa365f50c797594dbafd87e47eeec8c48180626b1aaf0575e4a12e7b6176",
+      "witnessCounts": {
+        "total": 3,
+        "positive": 1,
+        "nearMiss": 1,
+        "negative": 1
+      },
+      "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L52",
+      "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+      "astStatus": "SHARED_EXECUTABLE",
+      "scope005BlockingHolds": [
+        "D2P-8"
+      ],
+      "blockingContracts": [
+        "SP-01",
+        "MDC-D2/1#D2-STRUCT",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "editorialReviewStatus": "NOT_REVIEWED",
+      "witnessDivergenceNote": null,
+      "servedUnderPlaceholders": [
+        "MDC-D2/1#D2-DIGEST",
+        "MDC-D2/1#D2-STRUCT",
+        "MDC-D2/1#D2-UNIT",
+        "SCOPE-006#SP-01-KHONG-VONG"
+      ],
+      "requiredScope006ContractKeys": [
+        "D2P-8",
+        "SP-01"
+      ],
+      "additionalSecondaryGates": [
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "substantiveDelegationStatus": "REQUIRES_OWNER_DECISION",
+      "mechanismOwnerGateRequired": true,
+      "observedReadiness": {
+        "closedScope005": {
+          "POSITIVE": "UNRESOLVED",
+          "NEAR_MISS": "UNRESOLVED",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        },
+        "simulatedScope006": {
+          "POSITIVE": "APPLIES",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        }
+      }
+    },
+    {
+      "eligibilityBucket": "BUCKET_B",
+      "formationId": "dingpin-05",
+      "definitionId": "W3-GATED-07-DINGPIN-05",
+      "unitId": "P3:formation:tai_du_tu_cuu:1",
+      "candidateId": "RF-P1-W1-dingpin-05",
+      "candidateSlug": "tai-du-tu-cuu",
+      "vietnameseName": "Tài Dữ Tù Cừu",
+      "chineseName": "財與囚仇",
+      "school": "QUANSHU_MING_W1",
+      "currentReleaseStatus": "UNREGISTERED",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "catalogSource": "catalogW1Ext",
+      "definitionDigestV1": "337006f2a0baac340b65fd156f404c937a3b265fe6ce6fc3fe3513c472c4ba9c",
+      "passageDigest": "169cfa8ef12d35ade1e62fab8593f39e5b36e66e335fc48ed7523267528b553d",
+      "candidateDigest": "0b5818145c8e554bf5a7a9fdf9f3863457dd2e9d0fcd58a62e0354444460db4f",
+      "canonicalContentDigest": null,
+      "canonicalContentDigestStatus": "UNMINTED_PENDING_SCOPE006_ADOPTION_PIN_AND_V3INPUTS_WIRING",
+      "candidatePackagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/tai-du-tu-cuu/candidate.authored.json",
+      "candidatePackageSha256": "dbcff50dcae469c03adf0bc6e703204c09c5aaec680fb67c22f6282f82556c50",
+      "witnessesFilePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/tai-du-tu-cuu/witnesses.engine-cast.json",
+      "witnessesFileSha256": "a996be7e7a97d140b60c6f24e998ae2b71037e8f02b99569e720e1a831d9abef",
+      "witnessCounts": {
+        "total": 3,
+        "positive": 1,
+        "nearMiss": 1,
+        "negative": 1
+      },
+      "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L54",
+      "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+      "astStatus": "SHARED_EXECUTABLE",
+      "scope005BlockingHolds": [
+        "D2P-8"
+      ],
+      "blockingContracts": [
+        "EXT-01-than_anchor",
+        "MDC-D2/1#D2-STRUCT",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "editorialReviewStatus": "NOT_REVIEWED",
+      "witnessDivergenceNote": null,
+      "servedUnderPlaceholders": [
+        "MDC-D2/1#D2-DIGEST",
+        "MDC-D2/1#D2-STRUCT",
+        "MDC-D2/1#D2-UNIT",
+        "SCOPE-006#EXT-01-THAN-ANCHOR"
+      ],
+      "requiredScope006ContractKeys": [
+        "D2P-8"
+      ],
+      "additionalSecondaryGates": [
+        "EXT-01-than_anchor_AM_BODY",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "substantiveDelegationStatus": "REQUIRES_OWNER_DECISION",
+      "mechanismOwnerGateRequired": true,
+      "observedReadiness": {
+        "closedScope005": {
+          "POSITIVE": "APPLIES",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        },
+        "simulatedScope006": {
+          "POSITIVE": "APPLIES",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        }
+      }
+    },
+    {
+      "eligibilityBucket": "BUCKET_B",
+      "formationId": "dingpin-06",
+      "definitionId": "W3-GATED-08-DINGPIN-06",
+      "unitId": "P3:formation:nhat_sinh_co_ban:1",
+      "candidateId": "RF-P1-W1-dingpin-06",
+      "candidateSlug": "nhat-sinh-co-ban",
+      "vietnameseName": "Nhất Sinh Cô Bần",
+      "chineseName": "一生孤貧",
+      "school": "QUANSHU_MING_W1",
+      "currentReleaseStatus": "UNREGISTERED",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "catalogSource": "catalogW1Ext",
+      "definitionDigestV1": "194b8c0df144001b639f7e6e105e1a48247d908190f1e2413ef436cbeb90f0b9",
+      "passageDigest": "169cfa8ef12d35ade1e62fab8593f39e5b36e66e335fc48ed7523267528b553d",
+      "candidateDigest": "57049afa31e0a658729f3a3f02c4006725abcfb09ac22a199b386e07bc874107",
+      "canonicalContentDigest": null,
+      "canonicalContentDigestStatus": "UNMINTED_PENDING_SCOPE006_ADOPTION_PIN_AND_V3INPUTS_WIRING",
+      "candidatePackagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/nhat-sinh-co-ban/candidate.authored.json",
+      "candidatePackageSha256": "34dcf306736ac8bdea9515a32d11240ff19574c58c389901d2fc50a812211cd4",
+      "witnessesFilePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/nhat-sinh-co-ban/witnesses.engine-cast.json",
+      "witnessesFileSha256": "3f0ef936cceec48a28905839bf24e8a701218ff4dbbbcc69b15cea4a75e954b3",
+      "witnessCounts": {
+        "total": 3,
+        "positive": 1,
+        "nearMiss": 1,
+        "negative": 1
+      },
+      "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L54",
+      "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+      "astStatus": "SHARED_EXECUTABLE",
+      "scope005BlockingHolds": [
+        "D2P-8"
+      ],
+      "blockingContracts": [
+        "MDC-D1-D6/1#D1",
+        "MDC-D2/1#D2-STRUCT",
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "editorialReviewStatus": "NOT_REVIEWED",
+      "witnessDivergenceNote": null,
+      "servedUnderPlaceholders": [
+        "MDC-D2/1#D2-DIGEST",
+        "MDC-D2/1#D2-STRUCT",
+        "MDC-D2/1#D2-UNIT",
+        "SCOPE-006#D1-MENH-BRIGHTNESS"
+      ],
+      "requiredScope006ContractKeys": [
+        "D2P-8",
+        "D-1"
+      ],
+      "additionalSecondaryGates": [
+        "CARBON_HIGH_EDITORIAL"
+      ],
+      "substantiveDelegationStatus": "REQUIRES_OWNER_DECISION",
+      "mechanismOwnerGateRequired": true,
+      "observedReadiness": {
+        "closedScope005": {
+          "POSITIVE": "UNRESOLVED",
+          "NEAR_MISS": "UNRESOLVED",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        },
+        "simulatedScope006": {
+          "POSITIVE": "APPLIES",
+          "NEAR_MISS": "DOES_NOT_APPLY",
+          "NEGATIVE": "DOES_NOT_APPLY"
+        }
+      }
+    }
+  ],
+  "executionSequence": [
+    "Stage 1 (Live Scope-005 Boundary Check): Confirm D2P-7 and D2P-8 remain unresolved in live runtime (Bucket A combo_36/combo_33 hold D2P-7; combo_33/dingpin-08 hold D2P-8; dingpin-08 also lacks V3_P3_FORMATION_REGISTRATIONS wiring). Zero premature releases.",
+    "Stage 2 (Charter-Delegable Analysis — D2P-3 & D-3): Run paired gemini-4-carbon-high PRIMARY_ANALYSIS + INDEPENDENT_ADVERSARIAL_REVIEW under OD-DEL-CARBON-PHASE3-01 for bounded D2P-3 tie-breaks (without silently overriding competing schools) and MDC-D3/1#L-10 unanimous natal Tứ Hóa scope.",
+    "Stage 3 (Owner Decisions & AUTHORITY_V2.scope-006.json Mechanism): Obtain explicit Owner dispositions for REQUIRES_OWNER_DECISION contract keys (D2P-5, D2P-7, D2P-8, D-1, SP-01, EXT-07; keeping D-5 out of scope for Bucket A+B) and merge Adoption PR A (AUTHORITY_V2.scope-006.json + v2 records + pins) followed by Base-Move PR B.",
+    "Stage 4 (Catalog/V3 Registration & Editorial Review): Align dinggui-08 candidate vs catalog seating (CW-62), wire V3_P3_FORMATION_REGISTRATIONS in v3Inputs.js, mint final canonical contentDigest via recordOf(), and obtain independent b3-release-policy/3 carbon-high-editorial approvals before any unit transitions to RELEASED."
+  ]
+}

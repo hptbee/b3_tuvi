@@ -1,0 +1,899 @@
+{
+  "schema": "b3.bucket-c-reassessment/1",
+  "reassessmentId": "BUCKET-C-58-REASSESSMENT-V1",
+  "status": "LOCKED_REASSESSMENT_ANALYSIS",
+  "generatedAt": "2026-12-13",
+  "baseline": {
+    "branch": "anti1/p4-ws-b-formations-release-pipeline",
+    "inventoryPath": "docs/engineering/release-preparation/formation-completion-2026-12/formation-master-inventory.v1.json",
+    "inventorySha256": "3372b5ed1ba5e99cbc7a23ebe886c90fd22ae34d3d3927f98f2c1d91b23a13b4",
+    "blockerClosurePlanPath": "docs/engineering/release-preparation/formation-completion-2026-12/bucket-c-blocker-closure-plan/bucket-c-blocker-closure-plan.v1.json",
+    "blockerClosurePlanSha256": "1fab188aacc4e21c0420cd3eb2e9a718462bfdfe2013609ec459a4536ed31c44"
+  },
+  "governance": {
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "interpretationAllowed": false,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "expertVerified": false,
+    "claimedReleasedDelta": 0,
+    "noNewTanBienTextPolicy": "OD-SRC-TB-01"
+  },
+  "reconciliation": {
+    "totalTrackedFormations": 92,
+    "alreadyReleased": 10,
+    "bucketACount": 3,
+    "bucketBCount": 21,
+    "bucketCCount": 58,
+    "reassessedCount": 58,
+    "doubleCountCount": 0,
+    "omissionCount": 0,
+    "formula": "10 RELEASED + 3 BUCKET_A + 21 BUCKET_B + 58 BUCKET_C = 92",
+    "byCategory": {
+      "ACTIONABLE_WITH_COMMITTED_EVIDENCE": 5,
+      "REQUIRES_ADDITIONAL_IMPLEMENTATION": 11,
+      "REQUIRES_ADDITIONAL_DOMAIN_DECISIONS": 12,
+      "REQUIRES_TEMPORAL_AUTHORIZATION": 9,
+      "REQUIRES_EXTERNAL_PRIMARY_SOURCE_ACQUISITION": 14,
+      "GENUINELY_UNREACHABLE_OR_DEPRECATED": 7
+    },
+    "byBlockerClosureFamily": {
+      "missing_primary_corpus": 13,
+      "class_d_print_verification": 25,
+      "d7_temporal_gated": 9,
+      "multi_axis_or_d5_disputes": 4,
+      "deprecated_or_astronomically_unreachable": 7
+    },
+    "crossTaxonomyMatrix": {
+      "ACTIONABLE_WITH_COMMITTED_EVIDENCE": {
+        "total": 5,
+        "byBlockerFamily": {
+          "class_d_print_verification": 3,
+          "missing_primary_corpus": 2
+        }
+      },
+      "REQUIRES_ADDITIONAL_IMPLEMENTATION": {
+        "total": 11,
+        "byBlockerFamily": {
+          "class_d_print_verification": 11
+        }
+      },
+      "REQUIRES_ADDITIONAL_DOMAIN_DECISIONS": {
+        "total": 12,
+        "byBlockerFamily": {
+          "class_d_print_verification": 8,
+          "multi_axis_or_d5_disputes": 4
+        }
+      },
+      "REQUIRES_TEMPORAL_AUTHORIZATION": {
+        "total": 9,
+        "byBlockerFamily": {
+          "d7_temporal_gated": 9
+        }
+      },
+      "REQUIRES_EXTERNAL_PRIMARY_SOURCE_ACQUISITION": {
+        "total": 14,
+        "byBlockerFamily": {
+          "missing_primary_corpus": 11,
+          "class_d_print_verification": 3
+        }
+      },
+      "GENUINELY_UNREACHABLE_OR_DEPRECATED": {
+        "total": 7,
+        "byBlockerFamily": {
+          "deprecated_or_astronomically_unreachable": 7
+        }
+      }
+    }
+  },
+  "categories": [
+    {
+      "category": "ACTIONABLE_WITH_COMMITTED_EVIDENCE",
+      "title": "Actionable Today with Committed Evidence (`candidates-wave4` WITHHELD Packages)",
+      "count": 5,
+      "summary": "Bucket C formations whose verbatim primary source spans (Ming W1 w1_shisi_A/B for combo_57/58 preserving OD-SRC-TB-01; T1 spans for combo_05/11/38) and executable ASTs are already committed on disk, permitting immediate WITHHELD candidate & witness authoring while keeping publication WITHHELD pending D2P-3 / D-3 / D-1 / Q-19.5 / PROOF-09 domain rulings and b3-release-policy/3 review.",
+      "formations": [
+        {
+          "canonicalId": "combo_05",
+          "vietnameseName": "Nhật Nguyệt Tịnh Minh",
+          "chineseName": "日月並明",
+          "school": "NAM_PHAI_TAN_BIEN",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "T1_VERBATIM_SPAN_PINNED",
+          "primarySourceLocator": "docs/knowledge/passages/nhat-nguyet-tinh-minh/span.txt (19.2.15+19.5)",
+          "reassessmentCategory": "ACTIONABLE_WITH_COMMITTED_EVIDENCE",
+          "blockerClosureFamily": "class_d_print_verification",
+          "blockerClosureSubFamily": "catalog_v2_conflict_or_impossible_group",
+          "blockerOrUnlockPath": "BLOCKED catalogV2 conflict group (excluded from Scope-005 D2P-3 allowlist; impossible disjuncts, marker/brightness, or formulaComparison CONFLICT): FD-V05A: QUALIFIER_EFFECT_NOT_AUTHORIZED,CONFLICT_HOLD | FD-V05B: QUALIFIER_EFFECT_NOT_AUTHORIZED,CONFLICT_HOLD",
+          "wave4CandidatePackageDir": "docs/engineering/release-preparation/formation-completion-2026-12/candidates-wave4/nhat-nguyet-tinh-minh"
+        },
+        {
+          "canonicalId": "combo_11",
+          "vietnameseName": "Thất Sát Triều Đẩu",
+          "chineseName": "七殺朝斗",
+          "school": "NAM_PHAI_TAN_BIEN",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "T1_VERBATIM_SPAN_PINNED",
+          "primarySourceLocator": "docs/knowledge/passages/that-sat-trieu-dau/span.txt (19.2.8+19.5)",
+          "reassessmentCategory": "ACTIONABLE_WITH_COMMITTED_EVIDENCE",
+          "blockerClosureFamily": "class_d_print_verification",
+          "blockerClosureSubFamily": "catalog_v2_conflict_or_impossible_group",
+          "blockerOrUnlockPath": "BLOCKED catalogV2 conflict group (excluded from Scope-005 D2P-3 allowlist; impossible disjuncts, marker/brightness, or formulaComparison CONFLICT): FD-V11A: QUALIFIER_EFFECT_NOT_AUTHORIZED,CONFLICT_HOLD | FD-V11B: QUALIFIER_EFFECT_NOT_AUTHORIZED,CONFLICT_HOLD",
+          "wave4CandidatePackageDir": "docs/engineering/release-preparation/formation-completion-2026-12/candidates-wave4/that-sat-trieu-dau"
+        },
+        {
+          "canonicalId": "combo_38",
+          "vietnameseName": "Nhật Nguyệt Đồng Lâm",
+          "chineseName": "日月同臨",
+          "school": "NAM_PHAI_TAN_BIEN",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "T1_VERBATIM_SPAN_PINNED",
+          "primarySourceLocator": "docs/knowledge/passages/nhat-nguyet-dong-lam/span.txt (19.2.14+19.5)",
+          "reassessmentCategory": "ACTIONABLE_WITH_COMMITTED_EVIDENCE",
+          "blockerClosureFamily": "class_d_print_verification",
+          "blockerClosureSubFamily": "catalog_v2_conflict_or_impossible_group",
+          "blockerOrUnlockPath": "BLOCKED catalogV2 conflict group (excluded from Scope-005 D2P-3 allowlist; impossible disjuncts, marker/brightness, or formulaComparison CONFLICT): FD-V38A: QUALIFIER_EFFECT_NOT_AUTHORIZED,CONFLICT_HOLD | FD-V38B: QUALIFIER_EFFECT_NOT_AUTHORIZED,CONFLICT_HOLD",
+          "wave4CandidatePackageDir": "docs/engineering/release-preparation/formation-completion-2026-12/candidates-wave4/nhat-nguyet-dong-lam"
+        },
+        {
+          "canonicalId": "combo_57",
+          "vietnameseName": "Không Kiếp Giáp Mệnh",
+          "chineseName": "空劫夾命",
+          "school": "LEGACY_CATALOG_PEER",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "UNSOURCED_PEER",
+          "primarySourceLocator": "NONE_LOCATED_IN_REPO (unsourced_peer)",
+          "reassessmentCategory": "ACTIONABLE_WITH_COMMITTED_EVIDENCE",
+          "blockerClosureFamily": "missing_primary_corpus",
+          "blockerClosureSubFamily": "unsourced_peer_with_w1_cross_school_option",
+          "blockerOrUnlockPath": "BLOCKED unsourced_peer legacy catalog entry (superseded by W1 patterns-19/20 or lacks primary Tân Biên span under OD-SRC-TB-01).",
+          "wave4CandidatePackageDir": "docs/engineering/release-preparation/formation-completion-2026-12/candidates-wave4/khong-kiep-giap-menh"
+        },
+        {
+          "canonicalId": "combo_58",
+          "vietnameseName": "Kình Đà Giáp Mệnh",
+          "chineseName": "羊陀夾命",
+          "school": "LEGACY_CATALOG_PEER",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "UNSOURCED_PEER",
+          "primarySourceLocator": "NONE_LOCATED_IN_REPO (unsourced_peer)",
+          "reassessmentCategory": "ACTIONABLE_WITH_COMMITTED_EVIDENCE",
+          "blockerClosureFamily": "missing_primary_corpus",
+          "blockerClosureSubFamily": "unsourced_peer_with_w1_cross_school_option",
+          "blockerOrUnlockPath": "BLOCKED unsourced_peer legacy catalog entry (superseded by W1 patterns-19/20 or lacks primary Tân Biên span under OD-SRC-TB-01).",
+          "wave4CandidatePackageDir": "docs/engineering/release-preparation/formation-completion-2026-12/candidates-wave4/kinh-da-giap-menh"
+        }
+      ]
+    },
+    {
+      "category": "REQUIRES_ADDITIONAL_IMPLEMENTATION",
+      "title": "Requires Additional Shared Implementation (AST Extensions / Private-to-Shared Promotion)",
+      "count": 11,
+      "summary": "Dual-school W1/Trung Châu formations that already have committed W1 transcriptions but lack promoted shared AST operators in core formationsV3/definitions.js/leaves.js/scope006FormationReadiness.js (EXT-02 sole_major, EXT-03 co_host_any_palace incl. AST-GAP-COMBO46-COHOST-TARGET, EXT-04 birth_stem, EXT-05 birth_time, EXT-06 gender, or private-to-shared catalogW1Ext promotion for combo_41 WF24-41A/41B + review-b.json v2 split).",
+      "formations": [
+        {
+          "canonicalId": "combo_04",
+          "vietnameseName": "Sát Phá Tham",
+          "chineseName": "殺破狼",
+          "school": "DUAL_SCHOOL_W1_AND_TRUNG_CHAU",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+          "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt:L125-126 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:L157 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L95-96",
+          "reassessmentCategory": "REQUIRES_ADDITIONAL_IMPLEMENTATION",
+          "blockerClosureFamily": "class_d_print_verification",
+          "blockerClosureSubFamily": "class_d_multi_school_paleographic_dispute",
+          "blockerOrUnlockPath": "BLOCKED multi-school / Class D / paleographic dispute (NOT_A_QUY_CACH_CONDITIONAL_V3_EXT): axes=[not_a_classical_quy_cach, w2_376_miao_gender_vs_w2_145_tuvi_limit, t1_4star_liem_inclusion], requiredOps=[gender, temporal_limit (for W2:145 adverse Tử Vi limit)]."
+        },
+        {
+          "canonicalId": "combo_10",
+          "vietnameseName": "Nhật Chiếu Lôi Môn",
+          "chineseName": "日照雷門",
+          "school": "DUAL_SCHOOL_W1_AND_TRUNG_CHAU",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+          "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt:L141-142 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:L110 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L35",
+          "reassessmentCategory": "REQUIRES_ADDITIONAL_IMPLEMENTATION",
+          "blockerClosureFamily": "class_d_print_verification",
+          "blockerClosureSubFamily": "class_d_multi_school_paleographic_dispute",
+          "blockerOrUnlockPath": "BLOCKED multi-school / Class D / paleographic dispute (PROVISIONAL_REQUIRES_BIRTH_TIME): axes=[menh_only_vs_menh_or_quan_loc, day_birth_gate, ws3_377_ty_thin_mao_conflict], requiredOps=[birth_time (DAY), birth_stem (grade Giáp/Ất/Canh/Tân)]."
+        },
+        {
+          "canonicalId": "combo_13",
+          "vietnameseName": "Hỏa Tham",
+          "chineseName": "火貪格",
+          "school": "DUAL_SCHOOL_W1_AND_TRUNG_CHAU",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+          "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt:L104-105 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:L29 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L43",
+          "reassessmentCategory": "REQUIRES_ADDITIONAL_IMPLEMENTATION",
+          "blockerClosureFamily": "class_d_print_verification",
+          "blockerClosureSubFamily": "class_d_multi_school_paleographic_dispute",
+          "blockerOrUnlockPath": "BLOCKED multi-school / Class D / paleographic dispute (DUAL_CLASSICAL_ROUTES_V3_EXT): axes=[same_palace_vs_tam_hop_huo_gui, than_anchor, both_miao_vuong_vs_starStatus_missing_sat, sole_major_legacy_divergence], requiredOps=[than_anchor (Alt B), birth_stem (Mậu/Kỷ), sole_major (legacy parity only)]."
+        },
+        {
+          "canonicalId": "combo_14",
+          "vietnameseName": "Linh Tham",
+          "chineseName": "鈴貪格",
+          "school": "DUAL_SCHOOL_W1_AND_TRUNG_CHAU",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+          "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt:L94-95 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:L29 ; docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:L389",
+          "reassessmentCategory": "REQUIRES_ADDITIONAL_IMPLEMENTATION",
+          "blockerClosureFamily": "class_d_print_verification",
+          "blockerClosureSubFamily": "class_d_multi_school_paleographic_dispute",
+          "blockerOrUnlockPath": "BLOCKED multi-school / Class D / paleographic dispute (PROVISIONAL_BRIGHTNESS_BLOCKED_SAT): axes=[linh_miao_starStatus_gap, sole_major_vs_w2_485_vu_tham, same_palace_vs_aspect], requiredOps=[sole_major (only if retaining legacy formulaV1)]."
+        },
+        {
+          "canonicalId": "combo_35",
+          "vietnameseName": "Thiên Ất Củng Mệnh",
+          "chineseName": "天乙拱命",
+          "school": "DUAL_SCHOOL_W1_AND_TRUNG_CHAU",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+          "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L39 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:L159-160 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt:L30",
+          "reassessmentCategory": "REQUIRES_ADDITIONAL_IMPLEMENTATION",
+          "blockerClosureFamily": "class_d_print_verification",
+          "blockerClosureSubFamily": "class_d_multi_school_paleographic_dispute",
+          "blockerOrUnlockPath": "BLOCKED multi-school / Class D / paleographic dispute (PROVISIONAL_REQUIRES_THAN_AND_D6): axes=[opp_menh_than_ps27_vs_tptc_widened, khoi_viet_stem_selectivity_giap_mau_canh], requiredOps=[than_anchor, birth_stem (D-6 Khôi/Việt table awareness)]."
+        },
+        {
+          "canonicalId": "combo_41",
+          "vietnameseName": "Kình Dương Nhập Miếu (Mã Đầu Đới Tiễn)",
+          "chineseName": "擎羊入廟／馬頭帶箭",
+          "school": "DUAL_SCHOOL_W1_AND_TRUNG_CHAU",
+          "astStatus": "PRIVATE_EXECUTABLE",
+          "evidenceQuality": "W1_PARTIAL_PLUS_TRUNG_CHAU_CLASS_D_UNVERIFIED",
+          "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:L210 (馬頭帶箭) + private WF24-41A/41B",
+          "reassessmentCategory": "REQUIRES_ADDITIONAL_IMPLEMENTATION",
+          "blockerClosureFamily": "class_d_print_verification",
+          "blockerClosureSubFamily": "class_d_multi_school_paleographic_dispute",
+          "blockerOrUnlockPath": "BLOCKED on multi-school split & Class D verification: split into WF24-41A (Kình Dương Nhập Miếu) and WF24-41B (Mã Đầu Đới Tiễn) in private Wave 24; D-3 Hóa Kỵ breaker & Nam Phái/Trung Châu divergence open."
+        },
+        {
+          "canonicalId": "combo_46",
+          "vietnameseName": "Khúc Ám Đồng Cung",
+          "chineseName": "曲暗同宮",
+          "school": "DUAL_SCHOOL_W1_AND_TRUNG_CHAU",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+          "primarySourceLocator": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:L403 ; docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws1-7913704.txt:L4-6",
+          "reassessmentCategory": "REQUIRES_ADDITIONAL_IMPLEMENTATION",
+          "blockerClosureFamily": "class_d_print_verification",
+          "blockerClosureSubFamily": "class_d_multi_school_paleographic_dispute",
+          "blockerOrUnlockPath": "BLOCKED multi-school / Class D / paleographic dispute (PROVISIONAL_REQUIRES_COHOST_ANY_PALACE): axes=[co_host_any_palace_ws1_vs_menh_only, catalog_hoi_chieu_error, ws1_367_ngo_tuat_kinh_da], requiredOps=[co_host_any_palace]."
+        },
+        {
+          "canonicalId": "combo_47",
+          "vietnameseName": "Thiên Cơ Tỵ Hợi",
+          "chineseName": "天機巳亥",
+          "school": "DUAL_SCHOOL_W1_AND_TRUNG_CHAU",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+          "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:L104 ; docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:L316 ; docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:L147",
+          "reassessmentCategory": "REQUIRES_ADDITIONAL_IMPLEMENTATION",
+          "blockerClosureFamily": "class_d_print_verification",
+          "blockerClosureSubFamily": "class_d_multi_school_paleographic_dispute",
+          "blockerOrUnlockPath": "BLOCKED multi-school / Class D / paleographic dispute (UNRESOLVED_INTERNAL_BRANCH_AND_POLARITY_SPLIT): axes=[no_named_formation_title, polarity_reversal_ws1_auspicious_vs_w2_147_sat_adverse, ty_dau_suu_hoi_branches], requiredOps=[sole_major]."
+        },
+        {
+          "canonicalId": "combo_50",
+          "vietnameseName": "Lộ Bàng Mai Thi",
+          "chineseName": "路傍埋屍",
+          "school": "DUAL_SCHOOL_W1_AND_TRUNG_CHAU",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+          "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:L216-217 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:L100 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:L66",
+          "reassessmentCategory": "REQUIRES_ADDITIONAL_IMPLEMENTATION",
+          "blockerClosureFamily": "class_d_print_verification",
+          "blockerClosureSubFamily": "class_d_multi_school_paleographic_dispute",
+          "blockerOrUnlockPath": "BLOCKED multi-school / Class D / paleographic dispute (DUAL_ROUTE_CONFLICTS_WITH_COMBO20): axes=[combo20_mui_polarity_collision, ws3_515_thien_di_second_route, unattested_kinh_da_and_gating_ky], requiredOps=[than_anchor, co_host_any_palace]."
+        },
+        {
+          "canonicalId": "combo_53",
+          "vietnameseName": "Cát Xứ Tàng Hung",
+          "chineseName": "吉處藏凶",
+          "school": "DUAL_SCHOOL_W1_AND_TRUNG_CHAU",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+          "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L75 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:L185 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:L201",
+          "reassessmentCategory": "REQUIRES_ADDITIONAL_IMPLEMENTATION",
+          "blockerClosureFamily": "class_d_print_verification",
+          "blockerClosureSubFamily": "class_d_multi_school_paleographic_dispute",
+          "blockerOrUnlockPath": "BLOCKED multi-school / Class D / paleographic dispute (PROVISIONAL_NATAL_PROXY_PLUS_D7): axes=[w1_loc_xung_pha_vs_b3_bright_triet_kiep, t1_pha_quan_literal_vs_v1_generic, d7_temporal_han_phung], requiredOps=[temporal_limit (for W1 C:75 限逢), co_host_any_palace]."
+        },
+        {
+          "canonicalId": "combo_62",
+          "vietnameseName": "Đồng Lương Tỵ Hợi",
+          "chineseName": "同梁巳亥",
+          "school": "DUAL_SCHOOL_W1_AND_TRUNG_CHAU",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+          "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:L76 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt:L44 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt:L137-138",
+          "reassessmentCategory": "REQUIRES_ADDITIONAL_IMPLEMENTATION",
+          "blockerClosureFamily": "class_d_print_verification",
+          "blockerClosureSubFamily": "class_d_multi_school_paleographic_dispute",
+          "blockerOrUnlockPath": "BLOCKED multi-school / Class D / paleographic dispute (PALEOGRAPHIC_ANOMALY_AND_SAT_GRADE): axes=[t1_either_dong_or_luong_vs_formulaV1_dong_only, v1_luong_nguyet_reading, impossible_dong_cung_ty_hoi], requiredOps=[sole_major (legacy comparison only), gender (if female prose scoped)]."
+        }
+      ]
+    },
+    {
+      "category": "REQUIRES_ADDITIONAL_DOMAIN_DECISIONS",
+      "title": "Requires Additional Domain Decisions (D-5 VCD, Zone Conventions, Multi-Axis / Dual-Profile Adjudications)",
+      "count": 12,
+      "summary": "Formations with committed verbatim T1/W1 spans and shared executable ASTs (requiredNewOps: []) that stay blocked strictly on unresolved Owner or cross-school domain rulings: D-5 Mệnh VCD (combo_32), CONV-CHIEU-ZONE / CONV-HOP-CHIEU-ZONE / D-1 / Q-19.5 (combo_54, combo_59), D-3 + Q-19.5 (combo_18), SP-01 + D2P-3 (combo_26), D2P-5 + D-1 (combo_34), PROOF-10 impossible flank vs W1 PS-A-35 (combo_48), and dual-school W1/Trung Châu disputes (combo_02, combo_16, combo_17, combo_30, combo_37).",
+      "formations": [
+        {
+          "canonicalId": "combo_02",
+          "vietnameseName": "Tử Phủ Vũ Tướng",
+          "chineseName": "紫府武相",
+          "school": "DUAL_SCHOOL_W1_AND_TRUNG_CHAU",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+          "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:L29 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt:L61 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt:L118-119",
+          "reassessmentCategory": "REQUIRES_ADDITIONAL_DOMAIN_DECISIONS",
+          "blockerClosureFamily": "class_d_print_verification",
+          "blockerClosureSubFamily": "class_d_multi_school_paleographic_dispute",
+          "blockerOrUnlockPath": "BLOCKED multi-school / Class D / paleographic dispute (PROVISIONAL_SOURCE_BOUND_V3_EXT): axes=[menh_4star_modern_vs_tai_dien_3star_classical, tu_hoa_quyen_loc_gating, brightness_MVD]."
+        },
+        {
+          "canonicalId": "combo_16",
+          "vietnameseName": "Tam Kỳ Gia Hội",
+          "chineseName": "三奇嘉會",
+          "school": "DUAL_SCHOOL_W1_AND_TRUNG_CHAU",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+          "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt:L82-83 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt:L68 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt:L157",
+          "reassessmentCategory": "REQUIRES_ADDITIONAL_DOMAIN_DECISIONS",
+          "blockerClosureFamily": "class_d_print_verification",
+          "blockerClosureSubFamily": "class_d_multi_school_paleographic_dispute",
+          "blockerOrUnlockPath": "BLOCKED multi-school / Class D / paleographic dispute (PROVISIONAL_REQUIRES_D3_TU_HOA): axes=[strict_1_1_1_menh_trine_vs_tptc, loc_ton_substitution_ws3_607, ky_kinh_exclusions], requiredOps=[than_anchor (if Thân allowed)]."
+        },
+        {
+          "canonicalId": "combo_17",
+          "vietnameseName": "Song Lộc Triều Viên",
+          "chineseName": "雙祿朝垣",
+          "school": "DUAL_SCHOOL_W1_AND_TRUNG_CHAU",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+          "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:L184-186 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:L47-50 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:L93-94",
+          "reassessmentCategory": "REQUIRES_ADDITIONAL_DOMAIN_DECISIONS",
+          "blockerClosureFamily": "class_d_print_verification",
+          "blockerClosureSubFamily": "class_d_multi_school_paleographic_dispute",
+          "blockerOrUnlockPath": "BLOCKED multi-school / Class D / paleographic dispute (DUAL_PREDICATE_SPLIT_REQUIRED): axes=[ps14_both_in_menh_vs_ps15_hop_loc_cung_loc, inversion_in_formulaV1_modern_108s]."
+        },
+        {
+          "canonicalId": "combo_18",
+          "vietnameseName": "Khoa Minh Lộc Ám",
+          "chineseName": "科明祿暗",
+          "school": "NAM_PHAI_TAN_BIEN",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "T1_VERBATIM_SPAN_PINNED",
+          "primarySourceLocator": "docs/knowledge/passages/khoa-minh-loc-am/span.txt (19.2.25+19.5)",
+          "reassessmentCategory": "REQUIRES_ADDITIONAL_DOMAIN_DECISIONS",
+          "blockerClosureFamily": "multi_axis_or_d5_disputes",
+          "blockerClosureSubFamily": "tan_bien_multi_axis_d1_d3_conv_q195",
+          "blockerOrUnlockPath": "BLOCKED on unresolved multi-axis / D-5 / D-1 / D-3 contract gates (FD-P3-18): BLOCKED_OPERAND:tu_hoa, QUALIFIER_EFFECT_NOT_AUTHORIZED, DEFINITION_DISPUTE."
+        },
+        {
+          "canonicalId": "combo_26",
+          "vietnameseName": "Mã Lạc Không Vong",
+          "chineseName": "馬落空亡",
+          "school": "NAM_PHAI_TAN_BIEN",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "T1_VERBATIM_SPAN_PINNED",
+          "primarySourceLocator": "docs/knowledge/passages/ma-lac-khong-vong/span.txt (19.3.8+19.5)",
+          "reassessmentCategory": "REQUIRES_ADDITIONAL_DOMAIN_DECISIONS",
+          "blockerClosureFamily": "class_d_print_verification",
+          "blockerClosureSubFamily": "catalog_v2_conflict_or_impossible_group",
+          "blockerOrUnlockPath": "BLOCKED catalogV2 conflict group (excluded from Scope-005 D2P-3 allowlist; impossible disjuncts, marker/brightness, or formulaComparison CONFLICT): FD-V26A: BLOCKED_OPERAND:marker,CONFLICT_HOLD | FD-V26B: BLOCKED_OPERAND:marker,UNDEFINED_SOURCE_SET,CONFLICT_HOLD"
+        },
+        {
+          "canonicalId": "combo_30",
+          "vietnameseName": "Nhật Nguyệt Tàng Huy",
+          "chineseName": "日月藏輝",
+          "school": "DUAL_SCHOOL_W1_AND_TRUNG_CHAU",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+          "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L53 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L83 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:L138-139",
+          "reassessmentCategory": "REQUIRES_ADDITIONAL_DOMAIN_DECISIONS",
+          "blockerClosureFamily": "class_d_print_verification",
+          "blockerClosureSubFamily": "class_d_multi_school_paleographic_dispute",
+          "blockerOrUnlockPath": "BLOCKED multi-school / Class D / paleographic dispute (PROVISIONAL_BRANCH_LIST_CONFLICT): axes=[b3_default_impossible_0_of_518400, cu_mon_inclusion_vs_t1_tang_hung, brightness_fan_bei_lists]."
+        },
+        {
+          "canonicalId": "combo_32",
+          "vietnameseName": "Mệnh Vô Chính Diệu",
+          "chineseName": "命無正曜",
+          "school": "NAM_PHAI_TAN_BIEN",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "T1_VERBATIM_SPAN_PINNED",
+          "primarySourceLocator": "docs/knowledge/passages/menh-vo-chinh-dieu/span.txt (dai-cuong/31)",
+          "reassessmentCategory": "REQUIRES_ADDITIONAL_DOMAIN_DECISIONS",
+          "blockerClosureFamily": "multi_axis_or_d5_disputes",
+          "blockerClosureSubFamily": "d5_vcd_menh_gate",
+          "blockerOrUnlockPath": "BLOCKED on unresolved multi-axis / D-5 / D-1 / D-3 contract gates (FD-02): DEPENDS_ON_D5."
+        },
+        {
+          "canonicalId": "combo_34",
+          "vietnameseName": "Tử Phủ Triều Viên",
+          "chineseName": "紫府朝垣",
+          "school": "NAM_PHAI_TAN_BIEN",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "T1_VERBATIM_SPAN_PINNED",
+          "primarySourceLocator": "docs/knowledge/passages/tu-phu-trieu-vien/span.txt (19.2.2+19.5)",
+          "reassessmentCategory": "REQUIRES_ADDITIONAL_DOMAIN_DECISIONS",
+          "blockerClosureFamily": "class_d_print_verification",
+          "blockerClosureSubFamily": "catalog_v2_conflict_or_impossible_group",
+          "blockerOrUnlockPath": "BLOCKED catalogV2 conflict group (excluded from Scope-005 D2P-3 allowlist; impossible disjuncts, marker/brightness, or formulaComparison CONFLICT): FD-V34A: BLOCKED_OPERAND:brightness,CONVENTION_UNAPPROVED:CONV-CHIEU-ZONE,QUALIFIER_EFFECT_NOT_AUTHORIZED,CONFLICT_HOLD | FD-V34B: BLOCKED_OPERAND:brightness,UNDEFINED_SOURCE_SET,CONVENTION_UNAPPROVED:CONV-CHIEU-ZONE,QUALIFIER_EFFECT_NOT_AUTHORIZED,CONFLICT_HOLD"
+        },
+        {
+          "canonicalId": "combo_37",
+          "vietnameseName": "Văn Tinh Củng Mệnh",
+          "chineseName": "文星拱命",
+          "school": "DUAL_SCHOOL_W1_AND_TRUNG_CHAU",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "W1_DUAL_AI_BLIND_TRANSCRIPTION",
+          "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt:L158-159 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:L156 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt:L88-89",
+          "reassessmentCategory": "REQUIRES_ADDITIONAL_DOMAIN_DECISIONS",
+          "blockerClosureFamily": "class_d_print_verification",
+          "blockerClosureSubFamily": "class_d_multi_school_paleographic_dispute",
+          "blockerOrUnlockPath": "BLOCKED multi-school / Class D / paleographic dispute (PROVISIONAL_DUAL_EDITION_LAYER): axes=[xuong_khuc_only_ps44_vs_ws3_khoa_vs_t1_khoi_viet, catalog_tai_menh_error]."
+        },
+        {
+          "canonicalId": "combo_48",
+          "vietnameseName": "Hình Tù Giáp Ấn",
+          "chineseName": "刑囚夾印",
+          "school": "NAM_PHAI_TAN_BIEN",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "T1_VERBATIM_SPAN_PINNED",
+          "primarySourceLocator": "docs/knowledge/passages/hinh-tu-giap-an/span.txt (19.2.18+19.5)",
+          "reassessmentCategory": "REQUIRES_ADDITIONAL_DOMAIN_DECISIONS",
+          "blockerClosureFamily": "class_d_print_verification",
+          "blockerClosureSubFamily": "catalog_v2_conflict_or_impossible_group",
+          "blockerOrUnlockPath": "BLOCKED catalogV2 conflict group (excluded from Scope-005 D2P-3 allowlist; impossible disjuncts, marker/brightness, or formulaComparison CONFLICT): FD-V48A: UNRESOLVED_OPERAND,QUALIFIER_EFFECT_NOT_AUTHORIZED,CONFLICT_HOLD | FD-V48B: UNRESOLVED_OPERAND,QUALIFIER_EFFECT_NOT_AUTHORIZED,CONFLICT_HOLD"
+        },
+        {
+          "canonicalId": "combo_54",
+          "vietnameseName": "Phủ Tướng Triều Viên",
+          "chineseName": "府相朝垣",
+          "school": "NAM_PHAI_TAN_BIEN",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "T1_VERBATIM_SPAN_PINNED",
+          "primarySourceLocator": "docs/knowledge/passages/phu-tuong-trieu-vien/span.txt (19.2.5+19.5)",
+          "reassessmentCategory": "REQUIRES_ADDITIONAL_DOMAIN_DECISIONS",
+          "blockerClosureFamily": "multi_axis_or_d5_disputes",
+          "blockerClosureSubFamily": "tan_bien_multi_axis_d1_d3_conv_q195",
+          "blockerOrUnlockPath": "BLOCKED on unresolved multi-axis / D-5 / D-1 / D-3 contract gates (FD-P3-54): BLOCKED_OPERAND:brightness, CONVENTION_UNAPPROVED:CONV-CHIEU-ZONE, QUALIFIER_EFFECT_NOT_AUTHORIZED."
+        },
+        {
+          "canonicalId": "combo_59",
+          "vietnameseName": "Quân Thần Khánh Hội",
+          "chineseName": "君臣慶會",
+          "school": "NAM_PHAI_TAN_BIEN",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "T1_VERBATIM_SPAN_PINNED",
+          "primarySourceLocator": "docs/knowledge/passages/quan-than-khanh-hoi/span.txt (19.2.3+19.2.4+19.5)",
+          "reassessmentCategory": "REQUIRES_ADDITIONAL_DOMAIN_DECISIONS",
+          "blockerClosureFamily": "multi_axis_or_d5_disputes",
+          "blockerClosureSubFamily": "tan_bien_multi_axis_d1_d3_conv_q195",
+          "blockerOrUnlockPath": "BLOCKED on unresolved multi-axis / D-5 / D-1 / D-3 contract gates (FD-05): BLOCKED_OPERAND:brightness, CONVENTION_UNAPPROVED:CONV-HOI-HOP-ZONE, CONVENTION_UNAPPROVED:CONV-HOP-CHIEU-ZONE, QUALIFIER_EFFECT_NOT_AUTHORIZED."
+        }
+      ]
+    },
+    {
+      "category": "REQUIRES_TEMPORAL_AUTHORIZATION",
+      "title": "Requires Temporal Authorization (MDC-D7/1 & EXT-10-temporal_limit)",
+      "count": 9,
+      "summary": "Formations whose triggering conditions depend explicitly on decadal/annual limits (限至 / 限 / Định Tạp Cục) and therefore remain strictly fail-closed UNRESOLVED under D-7 hold with zero dated-event predictions.",
+      "formations": [
+        {
+          "canonicalId": "combo_21",
+          "vietnameseName": "Linh Xương Đà Vũ",
+          "chineseName": "鈴昌陀武",
+          "school": "DUAL_SCHOOL_W1_AND_TRUNG_CHAU",
+          "astStatus": "TEMPORAL_GATED",
+          "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+          "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:L174-175 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:L30 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:L72",
+          "reassessmentCategory": "REQUIRES_TEMPORAL_AUTHORIZATION",
+          "blockerClosureFamily": "d7_temporal_gated",
+          "blockerClosureSubFamily": "combo_21_linh_xuong_da_vu_temporal",
+          "blockerOrUnlockPath": "BLOCKED on MDC-D7/1 temporal limit contract (W1 G:72 / WS1:583 \"限至\" temporal trigger); isolated private prototype only."
+        },
+        {
+          "canonicalId": "dingza-01",
+          "vietnameseName": "Phong Vân Tế Hội",
+          "chineseName": "風雲際會",
+          "school": "QUANSHU_MING_W1",
+          "astStatus": "TEMPORAL_GATED",
+          "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+          "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L62",
+          "reassessmentCategory": "REQUIRES_TEMPORAL_AUTHORIZATION",
+          "blockerClosureFamily": "d7_temporal_gated",
+          "blockerClosureSubFamily": "dingza_temporal_8",
+          "blockerOrUnlockPath": "BLOCKED on MDC-D7/1 temporal contract (Định Tạp Cục temporal-limit formation dingza-01; 0 dated-event predictions)."
+        },
+        {
+          "canonicalId": "dingza-02",
+          "vietnameseName": "Cẩm Thượng Thiêm Hoa",
+          "chineseName": "錦上添花",
+          "school": "QUANSHU_MING_W1",
+          "astStatus": "TEMPORAL_GATED",
+          "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+          "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L62",
+          "reassessmentCategory": "REQUIRES_TEMPORAL_AUTHORIZATION",
+          "blockerClosureFamily": "d7_temporal_gated",
+          "blockerClosureSubFamily": "dingza_temporal_8",
+          "blockerOrUnlockPath": "BLOCKED on MDC-D7/1 temporal contract (Định Tạp Cục temporal-limit formation dingza-02; 0 dated-event predictions)."
+        },
+        {
+          "canonicalId": "dingza-03",
+          "vietnameseName": "Lộc Suy Mã Khốn",
+          "chineseName": "祿衰馬困",
+          "school": "QUANSHU_MING_W1",
+          "astStatus": "TEMPORAL_GATED",
+          "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+          "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L61",
+          "reassessmentCategory": "REQUIRES_TEMPORAL_AUTHORIZATION",
+          "blockerClosureFamily": "d7_temporal_gated",
+          "blockerClosureSubFamily": "dingza_temporal_8",
+          "blockerOrUnlockPath": "BLOCKED on MDC-D7/1 temporal contract (Định Tạp Cục temporal-limit formation dingza-03; 0 dated-event predictions)."
+        },
+        {
+          "canonicalId": "dingza-04",
+          "vietnameseName": "Y Cẩm Hoàn Hương",
+          "chineseName": "衣錦還鄉",
+          "school": "QUANSHU_MING_W1",
+          "astStatus": "TEMPORAL_GATED",
+          "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+          "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L61",
+          "reassessmentCategory": "REQUIRES_TEMPORAL_AUTHORIZATION",
+          "blockerClosureFamily": "d7_temporal_gated",
+          "blockerClosureSubFamily": "dingza_temporal_8",
+          "blockerOrUnlockPath": "BLOCKED on MDC-D7/1 temporal contract (Định Tạp Cục temporal-limit formation dingza-04; 0 dated-event predictions)."
+        },
+        {
+          "canonicalId": "dingza-05",
+          "vietnameseName": "Bộ Sổ Vô Y",
+          "chineseName": "步數無依",
+          "school": "QUANSHU_MING_W1",
+          "astStatus": "TEMPORAL_GATED",
+          "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+          "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L60",
+          "reassessmentCategory": "REQUIRES_TEMPORAL_AUTHORIZATION",
+          "blockerClosureFamily": "d7_temporal_gated",
+          "blockerClosureSubFamily": "dingza_temporal_8",
+          "blockerOrUnlockPath": "BLOCKED on MDC-D7/1 temporal contract (Định Tạp Cục temporal-limit formation dingza-05; 0 dated-event predictions)."
+        },
+        {
+          "canonicalId": "dingza-06",
+          "vietnameseName": "Thủy Thượng Giá Ốc",
+          "chineseName": "水上駕屋",
+          "school": "QUANSHU_MING_W1",
+          "astStatus": "TEMPORAL_GATED",
+          "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+          "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L60",
+          "reassessmentCategory": "REQUIRES_TEMPORAL_AUTHORIZATION",
+          "blockerClosureFamily": "d7_temporal_gated",
+          "blockerClosureSubFamily": "dingza_temporal_8",
+          "blockerOrUnlockPath": "BLOCKED on MDC-D7/1 temporal contract (Định Tạp Cục temporal-limit formation dingza-06; 0 dated-event predictions)."
+        },
+        {
+          "canonicalId": "dingza-07",
+          "vietnameseName": "Cát Hung Tương Bán",
+          "chineseName": "吉凶相半",
+          "school": "QUANSHU_MING_W1",
+          "astStatus": "TEMPORAL_GATED",
+          "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+          "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L59",
+          "reassessmentCategory": "REQUIRES_TEMPORAL_AUTHORIZATION",
+          "blockerClosureFamily": "d7_temporal_gated",
+          "blockerClosureSubFamily": "dingza_temporal_8",
+          "blockerOrUnlockPath": "BLOCKED on MDC-D7/1 temporal contract (Định Tạp Cục temporal-limit formation dingza-07; 0 dated-event predictions)."
+        },
+        {
+          "canonicalId": "dingza-08",
+          "vietnameseName": "Khô Mộc Phùng Xuân",
+          "chineseName": "枯木逢春",
+          "school": "QUANSHU_MING_W1",
+          "astStatus": "TEMPORAL_GATED",
+          "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+          "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L59",
+          "reassessmentCategory": "REQUIRES_TEMPORAL_AUTHORIZATION",
+          "blockerClosureFamily": "d7_temporal_gated",
+          "blockerClosureSubFamily": "dingza_temporal_8",
+          "blockerOrUnlockPath": "BLOCKED on MDC-D7/1 temporal contract (Định Tạp Cục temporal-limit formation dingza-08; 0 dated-event predictions)."
+        }
+      ]
+    },
+    {
+      "category": "REQUIRES_EXTERNAL_PRIMARY_SOURCE_ACQUISITION",
+      "title": "Requires External Primary Source Acquisition or Paleographic Verification (OD-SRC-TB-01 / Class D / HW3)",
+      "count": 14,
+      "summary": "Capture-bound Tân Biên entries with PASSAGE_NOT_LOCATED (11 formations locked by OD-SRC-TB-01: zero new Tân Biên text) plus 3 formations blocked on external primary texts or human paleographic identity resolution (combo_22 missing classical title / Class D Trung Châu; combo_23 HW3 天空 vs 地空; combo_56 unresolved 文耗 star identity).",
+      "formations": [
+        {
+          "canonicalId": "combo_08",
+          "vietnameseName": "Dương Lương Xương Lộc",
+          "chineseName": "陽梁昌祿",
+          "school": "NAM_PHAI_TAN_BIEN_CAPTURE_ONLY",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "CAPTURE_BOUND_NO_VERBATIM_SPAN",
+          "primarySourceLocator": "NONE_LOCATED_IN_REPO (capture_bound; OD-SRC-TB-01 lock)",
+          "reassessmentCategory": "REQUIRES_EXTERNAL_PRIMARY_SOURCE_ACQUISITION",
+          "blockerClosureFamily": "missing_primary_corpus",
+          "blockerClosureSubFamily": "capture_bound_od_src_tb_01",
+          "blockerOrUnlockPath": "BLOCKED on missing verbatim primary corpus (usage: capture_bound, PASSAGE_NOT_LOCATED; zero new Tân Biên text permitted under OD-SRC-TB-01)."
+        },
+        {
+          "canonicalId": "combo_20",
+          "vietnameseName": "Hùng Tú Triều Viên",
+          "chineseName": "雄宿朝垣",
+          "school": "NAM_PHAI_TAN_BIEN_CAPTURE_ONLY",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "CAPTURE_BOUND_NO_VERBATIM_SPAN",
+          "primarySourceLocator": "NONE_LOCATED_IN_REPO (capture_bound; OD-SRC-TB-01 lock)",
+          "reassessmentCategory": "REQUIRES_EXTERNAL_PRIMARY_SOURCE_ACQUISITION",
+          "blockerClosureFamily": "missing_primary_corpus",
+          "blockerClosureSubFamily": "capture_bound_od_src_tb_01",
+          "blockerOrUnlockPath": "BLOCKED on missing verbatim primary corpus (usage: capture_bound, PASSAGE_NOT_LOCATED; zero new Tân Biên text permitted under OD-SRC-TB-01)."
+        },
+        {
+          "canonicalId": "combo_22",
+          "vietnameseName": "Hình Kỵ Giáp Ấn",
+          "chineseName": "刑忌夾印",
+          "school": "DUAL_SCHOOL_W1_AND_TRUNG_CHAU",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+          "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L42 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L110-111 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:L18",
+          "reassessmentCategory": "REQUIRES_EXTERNAL_PRIMARY_SOURCE_ACQUISITION",
+          "blockerClosureFamily": "class_d_print_verification",
+          "blockerClosureSubFamily": "class_d_multi_school_paleographic_dispute",
+          "blockerOrUnlockPath": "BLOCKED multi-school / Class D / paleographic dispute (DISPUTED): axes=[no_classical_passage_for_title, t1_kinh_da_vs_trung_chau_hinh_cu_ky, impossible_tuong_hoa_ky]."
+        },
+        {
+          "canonicalId": "combo_23",
+          "vietnameseName": "Mệnh Lý Phùng Không",
+          "chineseName": "命裡逢空",
+          "school": "DUAL_SCHOOL_W1_AND_TRUNG_CHAU",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+          "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:L77-78 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:L39-42 ; docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws1-7913704.txt:L38-40",
+          "reassessmentCategory": "REQUIRES_EXTERNAL_PRIMARY_SOURCE_ACQUISITION",
+          "blockerClosureFamily": "class_d_print_verification",
+          "blockerClosureSubFamily": "class_d_multi_school_paleographic_dispute",
+          "blockerOrUnlockPath": "BLOCKED multi-school / Class D / paleographic dispute (PROVISIONAL_PENDING_HW3_TIANKONG): axes=[tiankong_hour_vs_sp01_tuan_triet, vcd_required_vs_both_khong_kiep, unattested_menh_than_split]."
+        },
+        {
+          "canonicalId": "combo_24",
+          "vietnameseName": "Kình Đà Hiệp Kỵ",
+          "chineseName": "羊陀夾忌",
+          "school": "NAM_PHAI_TAN_BIEN_CAPTURE_ONLY",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "CAPTURE_BOUND_NO_VERBATIM_SPAN",
+          "primarySourceLocator": "NONE_LOCATED_IN_REPO (capture_bound; OD-SRC-TB-01 lock)",
+          "reassessmentCategory": "REQUIRES_EXTERNAL_PRIMARY_SOURCE_ACQUISITION",
+          "blockerClosureFamily": "missing_primary_corpus",
+          "blockerClosureSubFamily": "capture_bound_od_src_tb_01",
+          "blockerOrUnlockPath": "BLOCKED on missing verbatim primary corpus (usage: capture_bound, PASSAGE_NOT_LOCATED; zero new Tân Biên text permitted under OD-SRC-TB-01)."
+        },
+        {
+          "canonicalId": "combo_29",
+          "vietnameseName": "Phong Lưu Thái Trượng",
+          "chineseName": "風流綵杖",
+          "school": "NAM_PHAI_TAN_BIEN_CAPTURE_ONLY",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "CAPTURE_BOUND_NO_VERBATIM_SPAN",
+          "primarySourceLocator": "NONE_LOCATED_IN_REPO (capture_bound; OD-SRC-TB-01 lock)",
+          "reassessmentCategory": "REQUIRES_EXTERNAL_PRIMARY_SOURCE_ACQUISITION",
+          "blockerClosureFamily": "missing_primary_corpus",
+          "blockerClosureSubFamily": "capture_bound_od_src_tb_01",
+          "blockerOrUnlockPath": "BLOCKED on missing verbatim primary corpus (usage: capture_bound, PASSAGE_NOT_LOCATED; zero new Tân Biên text permitted under OD-SRC-TB-01)."
+        },
+        {
+          "canonicalId": "combo_39",
+          "vietnameseName": "Thọ Tinh Nhập Miếu",
+          "chineseName": "壽星入廟",
+          "school": "NAM_PHAI_TAN_BIEN_CAPTURE_ONLY",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "CAPTURE_BOUND_NO_VERBATIM_SPAN",
+          "primarySourceLocator": "NONE_LOCATED_IN_REPO (capture_bound; OD-SRC-TB-01 lock)",
+          "reassessmentCategory": "REQUIRES_EXTERNAL_PRIMARY_SOURCE_ACQUISITION",
+          "blockerClosureFamily": "missing_primary_corpus",
+          "blockerClosureSubFamily": "capture_bound_od_src_tb_01",
+          "blockerOrUnlockPath": "BLOCKED on missing verbatim primary corpus (usage: capture_bound, PASSAGE_NOT_LOCATED; zero new Tân Biên text permitted under OD-SRC-TB-01)."
+        },
+        {
+          "canonicalId": "combo_40",
+          "vietnameseName": "Anh Tinh Nhập Miếu",
+          "chineseName": "英星入廟",
+          "school": "NAM_PHAI_TAN_BIEN_CAPTURE_ONLY",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "CAPTURE_BOUND_NO_VERBATIM_SPAN",
+          "primarySourceLocator": "NONE_LOCATED_IN_REPO (capture_bound; OD-SRC-TB-01 lock)",
+          "reassessmentCategory": "REQUIRES_EXTERNAL_PRIMARY_SOURCE_ACQUISITION",
+          "blockerClosureFamily": "missing_primary_corpus",
+          "blockerClosureSubFamily": "capture_bound_od_src_tb_01",
+          "blockerOrUnlockPath": "BLOCKED on missing verbatim primary corpus (usage: capture_bound, PASSAGE_NOT_LOCATED; zero new Tân Biên text permitted under OD-SRC-TB-01)."
+        },
+        {
+          "canonicalId": "combo_43",
+          "vietnameseName": "Giáp Đệ Đăng Khoa",
+          "chineseName": "甲第登科",
+          "school": "NAM_PHAI_TAN_BIEN_CAPTURE_ONLY",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "CAPTURE_BOUND_NO_VERBATIM_SPAN",
+          "primarySourceLocator": "NONE_LOCATED_IN_REPO (capture_bound; OD-SRC-TB-01 lock)",
+          "reassessmentCategory": "REQUIRES_EXTERNAL_PRIMARY_SOURCE_ACQUISITION",
+          "blockerClosureFamily": "missing_primary_corpus",
+          "blockerClosureSubFamily": "capture_bound_od_src_tb_01",
+          "blockerOrUnlockPath": "BLOCKED on missing verbatim primary corpus (usage: capture_bound, PASSAGE_NOT_LOCATED; zero new Tân Biên text permitted under OD-SRC-TB-01)."
+        },
+        {
+          "canonicalId": "combo_49",
+          "vietnameseName": "Cự Phùng Tứ Sát",
+          "chineseName": "巨逢四殺",
+          "school": "NAM_PHAI_TAN_BIEN_CAPTURE_ONLY",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "CAPTURE_BOUND_NO_VERBATIM_SPAN",
+          "primarySourceLocator": "NONE_LOCATED_IN_REPO (capture_bound; OD-SRC-TB-01 lock)",
+          "reassessmentCategory": "REQUIRES_EXTERNAL_PRIMARY_SOURCE_ACQUISITION",
+          "blockerClosureFamily": "missing_primary_corpus",
+          "blockerClosureSubFamily": "capture_bound_od_src_tb_01",
+          "blockerOrUnlockPath": "BLOCKED on missing verbatim primary corpus (usage: capture_bound, PASSAGE_NOT_LOCATED; zero new Tân Biên text permitted under OD-SRC-TB-01)."
+        },
+        {
+          "canonicalId": "combo_56",
+          "vietnameseName": "Chúng Thủy Triều Đông",
+          "chineseName": "眾水朝東",
+          "school": "DUAL_SCHOOL_W1_AND_TRUNG_CHAU",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+          "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:L214",
+          "reassessmentCategory": "REQUIRES_EXTERNAL_PRIMARY_SOURCE_ACQUISITION",
+          "blockerClosureFamily": "class_d_print_verification",
+          "blockerClosureSubFamily": "class_d_multi_school_paleographic_dispute",
+          "blockerOrUnlockPath": "BLOCKED multi-school / Class D / paleographic dispute (STAR_IDENTITY_UNRESOLVED_WEN_HAO): axes=[ws1_wen_hao_dan_mao_vs_t1_song_hao_mao_dau, b3_same_palace_impossible_0_of_518400]."
+        },
+        {
+          "canonicalId": "combo_60",
+          "vietnameseName": "Cơ Cự Đồng Lâm",
+          "chineseName": "機巨同臨",
+          "school": "NAM_PHAI_TAN_BIEN_CAPTURE_ONLY",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "CAPTURE_BOUND_NO_VERBATIM_SPAN",
+          "primarySourceLocator": "NONE_LOCATED_IN_REPO (capture_bound; OD-SRC-TB-01 lock)",
+          "reassessmentCategory": "REQUIRES_EXTERNAL_PRIMARY_SOURCE_ACQUISITION",
+          "blockerClosureFamily": "missing_primary_corpus",
+          "blockerClosureSubFamily": "capture_bound_od_src_tb_01",
+          "blockerOrUnlockPath": "BLOCKED on missing verbatim primary corpus (usage: capture_bound, PASSAGE_NOT_LOCATED; zero new Tân Biên text permitted under OD-SRC-TB-01)."
+        },
+        {
+          "canonicalId": "combo_61",
+          "vietnameseName": "Thủy Trừng Quế Ngạc",
+          "chineseName": "水澄桂萼",
+          "school": "NAM_PHAI_TAN_BIEN_CAPTURE_ONLY",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "CAPTURE_BOUND_NO_VERBATIM_SPAN",
+          "primarySourceLocator": "NONE_LOCATED_IN_REPO (capture_bound; OD-SRC-TB-01 lock)",
+          "reassessmentCategory": "REQUIRES_EXTERNAL_PRIMARY_SOURCE_ACQUISITION",
+          "blockerClosureFamily": "missing_primary_corpus",
+          "blockerClosureSubFamily": "capture_bound_od_src_tb_01",
+          "blockerOrUnlockPath": "BLOCKED on missing verbatim primary corpus (usage: capture_bound, PASSAGE_NOT_LOCATED; zero new Tân Biên text permitted under OD-SRC-TB-01)."
+        },
+        {
+          "canonicalId": "combo_63",
+          "vietnameseName": "Mệnh VCD Đắc Tam Không",
+          "chineseName": "命無正曜得三空",
+          "school": "NAM_PHAI_TAN_BIEN_CAPTURE_ONLY",
+          "astStatus": "SHARED_EXECUTABLE",
+          "evidenceQuality": "CAPTURE_BOUND_NO_VERBATIM_SPAN",
+          "primarySourceLocator": "NONE_LOCATED_IN_REPO (capture_bound; OD-SRC-TB-01 lock)",
+          "reassessmentCategory": "REQUIRES_EXTERNAL_PRIMARY_SOURCE_ACQUISITION",
+          "blockerClosureFamily": "missing_primary_corpus",
+          "blockerClosureSubFamily": "capture_bound_od_src_tb_01",
+          "blockerOrUnlockPath": "BLOCKED on missing verbatim primary corpus (usage: capture_bound, PASSAGE_NOT_LOCATED; zero new Tân Biên text permitted under OD-SRC-TB-01)."
+        }
+      ]
+    },
+    {
+      "category": "GENUINELY_UNREACHABLE_OR_DEPRECATED",
+      "title": "Genuinely Unreachable (0 / 518,400 States) or Deprecated / Remapped Catalog Entries",
+      "count": 7,
+      "summary": "Formations permanently excluded from release: 4 deprecated/corrupted/remapped catalog entries (combo_31, combo_42, combo_51, combo_52) and 3 astronomically unreachable W1 geometries (0 / 518,400 Sexagenary states: dinggui-27, dingfu-04, dingpin-07).",
+      "formations": [
+        {
+          "canonicalId": "combo_31",
+          "vietnameseName": "Bán Không Chiết Xỉ",
+          "chineseName": "半空折翅",
+          "school": "DUAL_SCHOOL_W1_AND_TRUNG_CHAU",
+          "astStatus": "EXCLUDED",
+          "evidenceQuality": "W1_DUAL_AI_BLIND_TRANSCRIPTION",
+          "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:L39-40 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt:L22 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt:L18-19",
+          "reassessmentCategory": "GENUINELY_UNREACHABLE_OR_DEPRECATED",
+          "blockerClosureFamily": "deprecated_or_astronomically_unreachable",
+          "blockerClosureSubFamily": "deprecated_or_remapped_catalog",
+          "blockerOrUnlockPath": "EXCLUDED (UNSUPPORTED_OR_DEPRECATE): CATALOG_REMAPPED_OR_DEPRECATED."
+        },
+        {
+          "canonicalId": "combo_42",
+          "vietnameseName": "Tài Ấn Giao Trì",
+          "chineseName": "財印交馳",
+          "school": "DUAL_SCHOOL_W1_AND_TRUNG_CHAU",
+          "astStatus": "EXCLUDED",
+          "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+          "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L38 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L29",
+          "reassessmentCategory": "GENUINELY_UNREACHABLE_OR_DEPRECATED",
+          "blockerClosureFamily": "deprecated_or_astronomically_unreachable",
+          "blockerClosureSubFamily": "deprecated_or_remapped_catalog",
+          "blockerOrUnlockPath": "EXCLUDED (UNSUPPORTED_OR_DEPRECATE): CATALOG_REMAPPED_OR_DEPRECATED."
+        },
+        {
+          "canonicalId": "combo_51",
+          "vietnameseName": "Hoa Cái Cư Phu Thê",
+          "chineseName": "華蓋居夫妻",
+          "school": "DUAL_SCHOOL_W1_AND_TRUNG_CHAU",
+          "astStatus": "EXCLUDED",
+          "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+          "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L55",
+          "reassessmentCategory": "GENUINELY_UNREACHABLE_OR_DEPRECATED",
+          "blockerClosureFamily": "deprecated_or_astronomically_unreachable",
+          "blockerClosureSubFamily": "deprecated_or_remapped_catalog",
+          "blockerOrUnlockPath": "EXCLUDED (UNSUPPORTED_OR_DEPRECATE): CATALOG_REMAPPED_OR_DEPRECATED."
+        },
+        {
+          "canonicalId": "combo_52",
+          "vietnameseName": "Lưỡng Trùng Thiên Mã",
+          "chineseName": "兩重天馬",
+          "school": "DUAL_SCHOOL_W1_AND_TRUNG_CHAU",
+          "astStatus": "EXCLUDED",
+          "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+          "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:L47-50 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:L186 ; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L55",
+          "reassessmentCategory": "GENUINELY_UNREACHABLE_OR_DEPRECATED",
+          "blockerClosureFamily": "deprecated_or_astronomically_unreachable",
+          "blockerClosureSubFamily": "deprecated_or_remapped_catalog",
+          "blockerOrUnlockPath": "EXCLUDED (UNSUPPORTED_OR_DEPRECATE): CATALOG_REMAPPED_OR_DEPRECATED."
+        },
+        {
+          "canonicalId": "dinggui-27",
+          "vietnameseName": "Kim Dư Phù Giá",
+          "chineseName": "金輿扶駕",
+          "school": "QUANSHU_MING_W1",
+          "astStatus": "EXCLUDED",
+          "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+          "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L50",
+          "reassessmentCategory": "GENUINELY_UNREACHABLE_OR_DEPRECATED",
+          "blockerClosureFamily": "deprecated_or_astronomically_unreachable",
+          "blockerClosureSubFamily": "astronomically_unreachable_0_of_518400",
+          "blockerOrUnlockPath": "EXCLUDED (ASTRONOMICALLY_UNREACHABLE, 0/518,400 states): mathematically impossible star geometry."
+        },
+        {
+          "canonicalId": "dingfu-04",
+          "vietnameseName": "Ấm Ấn Củng Thân",
+          "chineseName": "蔭印拱身",
+          "school": "QUANSHU_MING_W1",
+          "astStatus": "EXCLUDED",
+          "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+          "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L30",
+          "reassessmentCategory": "GENUINELY_UNREACHABLE_OR_DEPRECATED",
+          "blockerClosureFamily": "deprecated_or_astronomically_unreachable",
+          "blockerClosureSubFamily": "astronomically_unreachable_0_of_518400",
+          "blockerOrUnlockPath": "EXCLUDED (ASTRONOMICALLY_UNREACHABLE, 0/518,400 states): mathematically impossible star geometry."
+        },
+        {
+          "canonicalId": "dingpin-07",
+          "vietnameseName": "Quân Tử Tại Dã",
+          "chineseName": "君子在野",
+          "school": "QUANSHU_MING_W1",
+          "astStatus": "EXCLUDED",
+          "evidenceQuality": "W1_SINGLE_PASS_AI_TRANSCRIPTION",
+          "primarySourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L55",
+          "reassessmentCategory": "GENUINELY_UNREACHABLE_OR_DEPRECATED",
+          "blockerClosureFamily": "deprecated_or_astronomically_unreachable",
+          "blockerClosureSubFamily": "astronomically_unreachable_0_of_518400",
+          "blockerOrUnlockPath": "EXCLUDED (ASTRONOMICALLY_UNREACHABLE, 0/518,400 states): mathematically impossible star geometry."
+        }
+      ]
+    }
+  ]
+}

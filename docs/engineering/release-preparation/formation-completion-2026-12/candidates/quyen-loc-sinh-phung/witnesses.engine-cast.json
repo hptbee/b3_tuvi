@@ -16,16 +16,20 @@
       "kind": "POSITIVE",
       "expectedMatch": true,
       "birthInput": {
-        "day": 26,
-        "month": 5,
-        "year": 1971,
-        "hour": 20,
+        "day": 15,
+        "month": 2,
+        "year": 1985,
+        "hour": 8,
         "gender": 1
       },
       "observed": {
-        "menhBranch": "Thân",
+        "menhBranch": "Tuất",
         "hoaQuyen": true,
-        "hoaLoc": true
+        "hoaLoc": true,
+        "carrierStars": [
+          "thien_co(M)",
+          "thien_luong(M)"
+        ]
       }
     },
     {
