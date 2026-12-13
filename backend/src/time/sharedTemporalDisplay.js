@@ -13,9 +13,10 @@
 
 import { createHash } from 'node:crypto';
 import { convertB3, isB3LunarYearUncertain, b3LunarYearUncertainDates } from '../calendar/b3Calendar.js';
-import { DIA_CHI } from '../engine/constants.js';
+import { DIA_CHI, THIEN_CAN } from '../engine/constants.js';
 import { hourBranchIndex } from '../engine/hourBranch.js';
 import { normalizeChart } from '../engine/normalizeChart.js';
+import { branchIndexRelations } from '../engine/palaceRelation.js';
 import { calculateTuVi } from '../engine/tuviRules.mjs';
 import { isPlainRecord, snapshotData } from '../knowledge/semantics/plainSnapshot.js';
 import { COMBINED_AUTHORITY_MODE, DECISION_LANES, activeDecisions, decisionLanes, inspectAuthority } from '../knowledge/semantics/domainContracts/authority.js';
@@ -208,6 +209,18 @@ const DAU_QUAN_HOLD = deepFreeze({
     gatedPalaces: [...D7_DAU_QUAN_BOUNDARY_LOCK.gatedPalaces],
 });
 
+const TIEU_VAN_HOLD = deepFreeze({
+    status: 'WITHHELD_NOT_ADOPTED',
+    conventionId: 'TIEU_VAN_MODERN_IZTRO',
+    classicalStatus: 'BLOCKED',
+    reasonCode: 'TIEU_VAN_NOT_ADOPTED_UNDER_D7',
+});
+
+export const TEMPORAL_ASSESSMENT_SCHEMA = 'b3.temporal-assessment/1';
+const B3_D3_DISPUTED_CELLS = new Set(['Canh:hoa_khoa', 'Canh:hoa_ky', 'Tân:hoa_quyen', 'Nhâm:hoa_khoa']);
+const B3_EXTENDED_SECONDARY_SPLIT_CELLS = new Set(['Mậu:hoa_khoa', 'Quý:hoa_khoa']);
+const NATAL_HOA_SLOTS = Object.freeze(['hoa_loc', 'hoa_quyen', 'hoa_khoa', 'hoa_ky']);
+
 const ALLOWED_BIRTH_KEYS = new Set([
     'day',
     'month',
@@ -360,6 +373,7 @@ function failClosed(status, reasonCode, extra = {}) {
         allowedPointers: [...TEMPORAL_DISPLAY_ALLOWED_POINTERS],
         filteredOutSurfaces: [...TEMPORAL_DISPLAY_FILTERED_OUT_SURFACES],
         doctrinalLocks: PHASE_H3_DOCTRINAL_LOCKS,
+        tieuVanHold: TIEU_VAN_HOLD,
         dauQuanHold: DAU_QUAN_HOLD,
         nguyetHanHold: { status: 'BLOCKED', reasonCode: 'NGUYET_HAN_BLOCKED_E_A9_04_U06' },
         luuThaiTue: null,
@@ -600,17 +614,34 @@ function buildUnavailableDaiVanCandidates(reason) {
     };
 }
 
-/**
- * Evaluates the hardened Phase H2-H4 bounded multi-plate temporal structural display.
- * Requires raw birth input (rejects pre-cast client charts), a dated view request, and a genuine
- * server-owned combined AUTHORITY_V2 capability carrying MDC-D7/1#D7-LN1 + MDC-D3-TUHOA/1#OD-D3-TUHOA-AB.
- */
-export function evaluateSharedTemporalDisplay(rawBirthInput, rawViewRequest, options = {}) {
+function computeChartDigest(chart) {
+    const { calendar: _calendar, ...chartCore } = chart;
+    return sha256Canonical({ ...chartCore, input: { ...chart.input, name: '' } });
+}
+
+function hasD3TuHoaAbAuthority(authority) {
+    let report = null;
+    try { report = inspectAuthority(authority); } catch { report = null; }
+    if (!report || report.adopted !== true || report.simulated !== false) return false;
+    if (report.mode !== 'OWNER_ADOPTION' && report.mode !== COMBINED_AUTHORITY_MODE) return false;
+    try {
+        return activeDecisions(authority).has(DK.OD_D3_TUHOA_AB);
+    } catch {
+        return false;
+    }
+}
+
+function evaluateSharedTemporalDisplayInternal(rawBirthInput, rawViewRequest, options = {}) {
     const optCheck = checkKeys(options, ALLOWED_OPTIONS_KEYS, 'OPTIONS');
-    if (!optCheck.ok) return failClosed('BLOCKED', optCheck.reasonCode);
+    if (!optCheck.ok) {
+        return { display: failClosed('BLOCKED', optCheck.reasonCode), context: null };
+    }
 
     if (!hasValidTemporalDisplayAuthority(options.authority)) {
-        return failClosed('UNRESOLVED_AUTHORITY', 'UNRESOLVED_AUTHORITY');
+        return {
+            display: failClosed('UNRESOLVED_AUTHORITY', 'UNRESOLVED_AUTHORITY'),
+            context: { hasD3Authority: hasD3TuHoaAbAuthority(options.authority) },
+        };
     }
 
     if (
@@ -622,7 +653,7 @@ export function evaluateSharedTemporalDisplay(rawBirthInput, rawViewRequest, opt
             || Object.hasOwn(rawBirthInput, 'stars')
         )
     ) {
-        return failClosed('BLOCKED', 'BLOCKED_CLIENT_CHART_FORBIDDEN');
+        return { display: failClosed('BLOCKED', 'BLOCKED_CLIENT_CHART_FORBIDDEN'), context: null };
     }
     const birthSnap = snapshotData(rawBirthInput, {
         nodes: 64,
@@ -633,11 +664,13 @@ export function evaluateSharedTemporalDisplay(rawBirthInput, rawViewRequest, opt
         truncate: false,
     });
     if (!birthSnap.ok || !isPlainRecord(birthSnap.value)) {
-        return failClosed('BLOCKED', 'INVALID_BIRTH_INPUT');
+        return { display: failClosed('BLOCKED', 'INVALID_BIRTH_INPUT'), context: null };
     }
     const birthRaw = birthSnap.value;
     const birthKeyCheck = checkKeys(birthRaw, ALLOWED_BIRTH_KEYS, 'BIRTH_INPUT');
-    if (!birthKeyCheck.ok) return failClosed('BLOCKED', birthKeyCheck.reasonCode);
+    if (!birthKeyCheck.ok) {
+        return { display: failClosed('BLOCKED', birthKeyCheck.reasonCode), context: null };
+    }
 
     const viewSnap = snapshotData(rawViewRequest, {
         nodes: 64,
@@ -648,29 +681,34 @@ export function evaluateSharedTemporalDisplay(rawBirthInput, rawViewRequest, opt
         truncate: false,
     });
     if (!viewSnap.ok || !isPlainRecord(viewSnap.value)) {
-        return failClosed('BLOCKED', 'INVALID_VIEW_REQUEST');
+        return { display: failClosed('BLOCKED', 'INVALID_VIEW_REQUEST'), context: null };
     }
     const viewRaw = viewSnap.value;
     if (Object.hasOwn(viewRaw, 'year')) {
-        return failClosed('BLOCKED', 'CIVIL_YEAR_NOT_ACCEPTED');
+        return { display: failClosed('BLOCKED', 'CIVIL_YEAR_NOT_ACCEPTED'), context: null };
     }
     const viewKeyCheck = checkKeys(viewRaw, ALLOWED_VIEW_KEYS, 'VIEW_REQUEST');
-    if (!viewKeyCheck.ok) return failClosed('BLOCKED', viewKeyCheck.reasonCode);
+    if (!viewKeyCheck.ok) {
+        return { display: failClosed('BLOCKED', viewKeyCheck.reasonCode), context: null };
+    }
 
     if (viewRaw.timezone !== TIMEZONE) {
-        return failClosed('BLOCKED', viewRaw.timezone === undefined ? 'TIMEZONE_UNSPECIFIED' : 'UNSUPPORTED_TIMEZONE');
+        return {
+            display: failClosed('BLOCKED', viewRaw.timezone === undefined ? 'TIMEZONE_UNSPECIFIED' : 'UNSUPPORTED_TIMEZONE'),
+            context: null,
+        };
     }
     if (viewRaw.yearBoundary !== undefined && viewRaw.yearBoundary !== YEAR_BOUNDARY) {
-        return failClosed('BLOCKED', 'UNSUPPORTED_YEAR_BOUNDARY');
+        return { display: failClosed('BLOCKED', 'UNSUPPORTED_YEAR_BOUNDARY'), context: null };
     }
     if (!validateDateTuple(viewRaw.date)) {
-        return failClosed('BLOCKED', 'INVALID_VIEW_DATE');
+        return { display: failClosed('BLOCKED', 'INVALID_VIEW_DATE'), context: null };
     }
     if (
         viewRaw.nominalAge !== undefined
         && (!Number.isSafeInteger(viewRaw.nominalAge) || viewRaw.nominalAge < 1 || viewRaw.nominalAge > 160)
     ) {
-        return failClosed('BLOCKED', 'INVALID_NOMINAL_AGE');
+        return { display: failClosed('BLOCKED', 'INVALID_NOMINAL_AGE'), context: null };
     }
 
     const { day, month, year, hour, minute, gender, hourUnknown, canhGioBoundary, name } = birthRaw;
@@ -682,10 +720,10 @@ export function evaluateSharedTemporalDisplay(rawBirthInput, rawViewRequest, opt
         || (hourUnknown !== undefined && typeof hourUnknown !== 'boolean')
         || (canhGioBoundary !== undefined && typeof canhGioBoundary !== 'boolean')
     ) {
-        return failClosed('BLOCKED', 'INVALID_BIRTH_INPUT');
+        return { display: failClosed('BLOCKED', 'INVALID_BIRTH_INPUT'), context: null };
     }
     if (hour !== undefined && hour !== null && (!Number.isSafeInteger(hour) || hour < 0 || hour > 23)) {
-        return failClosed('BLOCKED', 'INVALID_BIRTH_INPUT');
+        return { display: failClosed('BLOCKED', 'INVALID_BIRTH_INPUT'), context: null };
     }
     const isHourUnknown = hourUnknown === true || hour === null || hour === undefined;
 
@@ -694,32 +732,41 @@ export function evaluateSharedTemporalDisplay(rawBirthInput, rawViewRequest, opt
 
     const birthConv = convertB3(birthDate);
     if (!birthConv.ok) {
-        return failClosed(
-            'BLOCKED',
-            birthConv.code === 'DATE_OUT_OF_SUPPORTED_RANGE' ? 'OUTSIDE_PRODUCT_RANGE' : 'INVALID_BIRTH_DATE',
-            { supportedRange: PRODUCT_RANGE_TUPLES },
-        );
+        return {
+            display: failClosed(
+                'BLOCKED',
+                birthConv.code === 'DATE_OUT_OF_SUPPORTED_RANGE' ? 'OUTSIDE_PRODUCT_RANGE' : 'INVALID_BIRTH_DATE',
+                { supportedRange: PRODUCT_RANGE_TUPLES },
+            ),
+            context: { viewDate, hasD3Authority: true },
+        };
     }
     const viewConv = convertB3(viewDate);
     if (!viewConv.ok) {
-        return failClosed(
-            'BLOCKED',
-            viewConv.code === 'DATE_OUT_OF_SUPPORTED_RANGE' ? 'OUTSIDE_PRODUCT_RANGE' : 'INVALID_VIEW_DATE',
-            { supportedRange: PRODUCT_RANGE_TUPLES },
-        );
+        return {
+            display: failClosed(
+                'BLOCKED',
+                viewConv.code === 'DATE_OUT_OF_SUPPORTED_RANGE' ? 'OUTSIDE_PRODUCT_RANGE' : 'INVALID_VIEW_DATE',
+                { supportedRange: PRODUCT_RANGE_TUPLES },
+            ),
+            context: { viewDate, hasD3Authority: true },
+        };
     }
 
     // F-03(c): consistent viewDate < birthDate fail-closed handling (even within the same lunar year).
     if (dateKey(viewDate) < dateKey(birthDate)) {
-        return failClosed('BLOCKED', 'VIEW_PRECEDES_BIRTH_DATE', {
-            calendarGuard: {
-                birthDate,
-                viewDate,
-                productConvention: 'CALENDAR_B3_VIETNAMESE_UTC7_V1',
-                timezone: TIMEZONE,
-                supportedRange: PRODUCT_RANGE_TUPLES,
-            },
-        });
+        return {
+            display: failClosed('BLOCKED', 'VIEW_PRECEDES_BIRTH_DATE', {
+                calendarGuard: {
+                    birthDate,
+                    viewDate,
+                    productConvention: 'CALENDAR_B3_VIETNAMESE_UTC7_V1',
+                    timezone: TIMEZONE,
+                    supportedRange: PRODUCT_RANGE_TUPLES,
+                },
+            }),
+            context: { viewDate, viewConv, hasD3Authority: true },
+        };
     }
 
     const birthYearUncertain = isB3LunarYearUncertain(birthDate);
@@ -771,96 +818,117 @@ export function evaluateSharedTemporalDisplay(rawBirthInput, rawViewRequest, opt
 
     // F-03: 4 lunar-year boundary-uncertain dates fail closed UNRESOLVED.
     if (birthYearUncertain || viewYearUncertain) {
-        return failClosed('UNRESOLVED', 'CALENDAR_LUNAR_YEAR_BOUNDARY_UNCERTAIN', {
-            calendarGuard: calendarGuardBase,
-            dynamicsState: 'UNCERTAIN_TEMPORAL_BOUNDARY',
-        });
+        return {
+            display: failClosed('UNRESOLVED', 'CALENDAR_LUNAR_YEAR_BOUNDARY_UNCERTAIN', {
+                calendarGuard: calendarGuardBase,
+                dynamicsState: 'UNCERTAIN_TEMPORAL_BOUNDARY',
+            }),
+            context: { viewDate, viewConv: null, hasD3Authority: true },
+        };
     }
 
     // F-03: Month/day BOUNDARY_UNCERTAIN fails closed on multi-plate display.
     if (birthConv.calendar.certainty !== 'COMPUTED' || viewConv.calendar.certainty !== 'COMPUTED') {
-        return failClosed('UNRESOLVED', 'CALENDAR_MONTH_OR_DAY_BOUNDARY_UNCERTAIN', {
-            calendarGuard: calendarGuardBase,
-            dynamicsState: 'UNCERTAIN_TEMPORAL_BOUNDARY',
-        });
+        return {
+            display: failClosed('UNRESOLVED', 'CALENDAR_MONTH_OR_DAY_BOUNDARY_UNCERTAIN', {
+                calendarGuard: calendarGuardBase,
+                dynamicsState: 'UNCERTAIN_TEMPORAL_BOUNDARY',
+            }),
+            context: { viewDate, viewConv: null, hasD3Authority: true },
+        };
     }
 
     // F-03: Natal leap month day === 15 split conflict fails closed UNRESOLVED.
     if (birthConv.lunar.isLeapMonth === true && birthConv.lunar.lunarDay === 15) {
-        return failClosed('UNRESOLVED', 'LEAP_MONTH_DAY15_SPLIT_CONFLICT', {
-            calendarGuard: {
-                ...calendarGuardBase,
-                leapMonthStatus: {
-                    ...calendarGuardBase.leapMonthStatus,
-                    day15Conflict: true,
-                    b3Rule: D7_WAVE2_BOUNDARY_LOCKS.calendarBoundarySensitivity.leapDay15.b3Rule,
-                    externalRule: D7_WAVE2_BOUNDARY_LOCKS.calendarBoundarySensitivity.leapDay15.externalRule,
+        return {
+            display: failClosed('UNRESOLVED', 'LEAP_MONTH_DAY15_SPLIT_CONFLICT', {
+                calendarGuard: {
+                    ...calendarGuardBase,
+                    leapMonthStatus: {
+                        ...calendarGuardBase.leapMonthStatus,
+                        day15Conflict: true,
+                        b3Rule: D7_WAVE2_BOUNDARY_LOCKS.calendarBoundarySensitivity.leapDay15.b3Rule,
+                        externalRule: D7_WAVE2_BOUNDARY_LOCKS.calendarBoundarySensitivity.leapDay15.externalRule,
+                    },
                 },
-            },
-        });
+            }),
+            context: { viewDate, viewConv: null, hasD3Authority: true },
+        };
     }
 
     // F-03: Hour uncertainty gates (HOUR_UNKNOWN, hour === 23 late-Ty, odd canh gio boundary).
     if (isHourUnknown) {
-        return failClosed('UNRESOLVED', 'HOUR_UNKNOWN', {
-            calendarGuard: calendarGuardBase,
-            hourUncertainty: {
-                status: 'HOUR_UNKNOWN',
-                canSelectSingleChart: false,
-                candidates: [],
-            },
-        });
+        return {
+            display: failClosed('UNRESOLVED', 'HOUR_UNKNOWN', {
+                calendarGuard: calendarGuardBase,
+                hourUncertainty: {
+                    status: 'HOUR_UNKNOWN',
+                    canSelectSingleChart: false,
+                    candidates: [],
+                },
+            }),
+            context: { viewDate, viewConv, hasD3Authority: true },
+        };
     }
     if (hour === 23) {
         const nextDate = nextSolarDateTuple(birthDate);
         const nextValid = convertB3(nextDate).ok;
-        return failClosed('UNRESOLVED', 'DUAL_CANDIDATE_LATE_TY_BOUNDARY', {
-            calendarGuard: calendarGuardBase,
-            hourUncertainty: {
-                status: 'DUAL_CANDIDATE_LATE_TY_BOUNDARY',
-                canSelectSingleChart: false,
-                lateTyOverrideSupported: false,
-                candidates: [
-                    { candidateId: 'LATE_TY_KEEP_SOLAR_DATE', solarDate: birthDate, hour: 23 },
-                    {
-                        candidateId: 'EARLY_TY_NEXT_SOLAR_DATE',
-                        solarDate: nextDate,
-                        hour: 0,
-                        withinSupportedRange: nextValid,
-                    },
-                ],
-            },
-        });
+        return {
+            display: failClosed('UNRESOLVED', 'DUAL_CANDIDATE_LATE_TY_BOUNDARY', {
+                calendarGuard: calendarGuardBase,
+                hourUncertainty: {
+                    status: 'DUAL_CANDIDATE_LATE_TY_BOUNDARY',
+                    canSelectSingleChart: false,
+                    lateTyOverrideSupported: false,
+                    candidates: [
+                        { candidateId: 'LATE_TY_KEEP_SOLAR_DATE', solarDate: birthDate, hour: 23 },
+                        {
+                            candidateId: 'EARLY_TY_NEXT_SOLAR_DATE',
+                            solarDate: nextDate,
+                            hour: 0,
+                            withinSupportedRange: nextValid,
+                        },
+                    ],
+                },
+            }),
+            context: { viewDate, viewConv, hasD3Authority: true },
+        };
     }
     if (canhGioBoundary === true && !ODD_CANH_GIO_BOUNDARY_HOURS.has(hour)) {
-        return failClosed('BLOCKED', 'INVALID_CANH_GIO_BOUNDARY_HOUR', {
-            calendarGuard: calendarGuardBase,
-        });
+        return {
+            display: failClosed('BLOCKED', 'INVALID_CANH_GIO_BOUNDARY_HOUR', {
+                calendarGuard: calendarGuardBase,
+            }),
+            context: { viewDate, viewConv, hasD3Authority: true },
+        };
     }
     const isCanhGioEdge = ODD_CANH_GIO_BOUNDARY_HOURS.has(hour) && (canhGioBoundary === true || minute === 0);
     if (isCanhGioEdge) {
         const lowerHour = hour - 1;
-        return failClosed('UNRESOLVED', 'DUAL_CANDIDATE_CANH_GIO_BOUNDARY', {
-            calendarGuard: calendarGuardBase,
-            hourUncertainty: {
-                status: 'DUAL_CANDIDATE_CANH_GIO_BOUNDARY',
-                canSelectSingleChart: false,
-                candidates: [
-                    {
-                        candidateId: 'LOWER_CANH_GIO_CANDIDATE',
-                        solarDate: birthDate,
-                        hour: lowerHour,
-                        hourBranchIndex: hourBranchIndex(lowerHour),
-                    },
-                    {
-                        candidateId: 'UPPER_CANH_GIO_CANDIDATE',
-                        solarDate: birthDate,
-                        hour,
-                        hourBranchIndex: hourBranchIndex(hour),
-                    },
-                ],
-            },
-        });
+        return {
+            display: failClosed('UNRESOLVED', 'DUAL_CANDIDATE_CANH_GIO_BOUNDARY', {
+                calendarGuard: calendarGuardBase,
+                hourUncertainty: {
+                    status: 'DUAL_CANDIDATE_CANH_GIO_BOUNDARY',
+                    canSelectSingleChart: false,
+                    candidates: [
+                        {
+                            candidateId: 'LOWER_CANH_GIO_CANDIDATE',
+                            solarDate: birthDate,
+                            hour: lowerHour,
+                            hourBranchIndex: hourBranchIndex(lowerHour),
+                        },
+                        {
+                            candidateId: 'UPPER_CANH_GIO_CANDIDATE',
+                            solarDate: birthDate,
+                            hour,
+                            hourBranchIndex: hourBranchIndex(hour),
+                        },
+                    ],
+                },
+            }),
+            context: { viewDate, viewConv, hasD3Authority: true },
+        };
     }
 
     // Server-side-only birth casting (never accepts pre-cast client charts).
@@ -880,7 +948,10 @@ export function evaluateSharedTemporalDisplay(rawBirthInput, rawViewRequest, opt
         input: { name: '', day, month, year, hour, gender },
     });
     if (!chart.ok) {
-        return failClosed('BLOCKED', 'CHART_CAST_FAILED', { calendarGuard: calendarGuardBase });
+        return {
+            display: failClosed('BLOCKED', 'CHART_CAST_FAILED', { calendarGuard: calendarGuardBase }),
+            context: { viewDate, viewConv, hasD3Authority: true },
+        };
     }
 
     // Surface 1: Adopted LUU_THAI_TUE_QUANSHU_YEAR_BRANCH (MDC-D7/1#D7-LN1), calculation pointer only.
@@ -889,11 +960,14 @@ export function evaluateSharedTemporalDisplay(rawBirthInput, rawViewRequest, opt
         conventions: { yearBoundary: YEAR_BOUNDARY },
     });
     if (thaiTueRes.status !== 'SUPPORTED') {
-        return failClosed(
-            thaiTueRes.evidenceStatus === 'UNRESOLVED' ? 'UNRESOLVED' : 'BLOCKED',
-            thaiTueRes.reason ?? 'LUU_THAI_TUE_UNAVAILABLE',
-            { calendarGuard: calendarGuardBase },
-        );
+        return {
+            display: failClosed(
+                thaiTueRes.evidenceStatus === 'UNRESOLVED' ? 'UNRESOLVED' : 'BLOCKED',
+                thaiTueRes.reason ?? 'LUU_THAI_TUE_UNAVAILABLE',
+                { calendarGuard: calendarGuardBase },
+            ),
+            context: { viewDate, viewConv, hasD3Authority: true },
+        };
     }
     const thaiTueBranchId = DIA_CHI.indexOf(thaiTueRes.branch);
     const luuThaiTue = {
@@ -1091,6 +1165,7 @@ export function evaluateSharedTemporalDisplay(rawBirthInput, rawViewRequest, opt
         dv5Parallel,
         natalCitationOverlay,
         doctrinalLocks: PHASE_H3_DOCTRINAL_LOCKS,
+        tieuVanHold: TIEU_VAN_HOLD,
         dauQuanHold: DAU_QUAN_HOLD,
         nguyetHanHold: { status: 'BLOCKED', reasonCode: 'NGUYET_HAN_BLOCKED_E_A9_04_U06' },
     };
@@ -1100,11 +1175,664 @@ export function evaluateSharedTemporalDisplay(rawBirthInput, rawViewRequest, opt
     }
     const serializedBytes = Buffer.byteLength(JSON.stringify(payload), 'utf8');
     if (serializedBytes > SHARED_TEMPORAL_DISPLAY_MAX_BYTES) {
-        return failClosed('BLOCKED', 'RESPONSE_LIMIT_EXCEEDED');
+        return { display: failClosed('BLOCKED', 'RESPONSE_LIMIT_EXCEEDED'), context: null };
     }
 
-    return deepFreeze({
+    const frozenDisplay = deepFreeze({
         ...payload,
         displayDigest: sha256Canonical(payload),
     });
+
+    return {
+        display: frozenDisplay,
+        context: {
+            chart,
+            lunar: ld,
+            birthDate,
+            viewDate,
+            viewConv,
+            menhPalace,
+            thanPalace,
+            hasD3Authority: true,
+        },
+    };
+}
+
+/**
+ * Evaluates the hardened Phase H2-H4 bounded multi-plate temporal structural display.
+ * Requires raw birth input (rejects pre-cast client charts), a dated view request, and a genuine
+ * server-owned combined AUTHORITY_V2 capability carrying MDC-D7/1#D7-LN1 + MDC-D3-TUHOA/1#OD-D3-TUHOA-AB.
+ */
+export function evaluateSharedTemporalDisplay(rawBirthInput, rawViewRequest, options = {}) {
+    return evaluateSharedTemporalDisplayInternal(rawBirthInput, rawViewRequest, options).display;
+}
+
+function buildNatalTuHoaSummaryForAssessment(chart, lunar, hasD3Authority) {
+    if (!hasD3Authority) {
+        return {
+            status: 'UNRESOLVED_AUTHORITY',
+            contractId: 'MDC-D3-TUHOA/1',
+            decisionKey: DK.OD_D3_TUHOA_AB,
+            timing: 'NATAL',
+            nonNatalStatus: 'WITHHELD',
+            unanimousSlotCount: 0,
+            disputedSlotCount: 0,
+            slots: [],
+        };
+    }
+    const stemIndex = lunar.canIndex;
+    const stemName = THIEN_CAN[stemIndex];
+    const hoaStarBySlot = new Map();
+    for (const p of chart.palaces) {
+        for (const s of p.stars ?? []) {
+            if (s && s.category === 'tu_hoa' && typeof s.starId === 'string') {
+                hoaStarBySlot.set(s.starId, { palace: p, star: s });
+            }
+        }
+    }
+
+    const slots = NATAL_HOA_SLOTS.map((hoaSlot) => {
+        const isB3Disputed = B3_D3_DISPUTED_CELLS.has(`${stemName}:${hoaSlot}`);
+        const isExtendedSplit = B3_EXTENDED_SECONDARY_SPLIT_CELLS.has(`${stemName}:${hoaSlot}`);
+        const found = hoaStarBySlot.get(hoaSlot) ?? null;
+        const carrierStarId = !isB3Disputed ? (found?.star?.association?.sourceStarId ?? null) : null;
+        return {
+            timing: 'NATAL',
+            stemIndex,
+            stemName,
+            hoaSlot,
+            b3Unanimous: !isB3Disputed,
+            extendedSecondaryDisputed: isExtendedSplit,
+            status: isB3Disputed ? 'UNRESOLVED_OR_GATED' : 'B3_UNANIMOUS_NATAL_DETERMINATE',
+            carrierStarId,
+            branchId: !isB3Disputed ? (found?.palace?.branchId ?? null) : null,
+            branchName: !isB3Disputed && found?.palace ? DIA_CHI[found.palace.branchId] : null,
+            natalFunctionId: !isB3Disputed ? (found?.palace?.functionId ?? null) : null,
+            gatingReason: isB3Disputed
+                ? 'B3_D3_DISPUTED_SLOT'
+                : (isExtendedSplit ? 'EXTENDED_SECONDARY_SPLIT_DISCLOSED' : null),
+        };
+    });
+
+    return {
+        status: 'AVAILABLE',
+        contractId: 'MDC-D3-TUHOA/1',
+        decisionKey: DK.OD_D3_TUHOA_AB,
+        timing: 'NATAL',
+        nonNatalStatus: 'WITHHELD',
+        unanimousSlotCount: slots.filter((s) => s.status === 'B3_UNANIMOUS_NATAL_DETERMINATE').length,
+        disputedSlotCount: slots.filter((s) => s.status === 'UNRESOLVED_OR_GATED').length,
+        slots,
+    };
+}
+
+/**
+ * Pure Phase 4 Shared Temporal Intelligence Envelope (`b3.temporal-assessment/1`).
+ * Composes `evaluateSharedTemporalDisplay` with structured, non-netted, non-scoring,
+ * zero-dated-event `temporalAssessment` across all 7 analytical fields + `governance`.
+ */
+export function buildSharedTemporalIntelligenceEnvelope(rawBirthInput, rawViewRequest, options = {}) {
+    const { display, context } = evaluateSharedTemporalDisplayInternal(rawBirthInput, rawViewRequest, options);
+    const viewDate = context?.viewDate ?? display.calendarGuard?.viewDate ?? null;
+    const viewConv = context?.viewConv ?? null;
+    const hasD3Authority = context?.hasD3Authority === true;
+
+    const viewLunarResolved = display.ok === true
+        && !display.calendarGuard?.viewLunarYearUncertain
+        && display.calendarGuard?.viewCalendarCertainty === 'COMPUTED';
+
+    const relevantPeriod = {
+        viewDate: viewDate ? { year: viewDate.year, month: viewDate.month, day: viewDate.day } : null,
+        timezone: TIMEZONE,
+        yearBoundary: YEAR_BOUNDARY,
+        viewingLunarYear: viewLunarResolved
+            ? (display.luuThaiTue?.viewingLunarYear ?? viewConv?.lunar?.lunarYear ?? null)
+            : null,
+        yearStem: viewLunarResolved ? (viewConv?.lunar?.canName ?? null) : null,
+        yearBranch: viewLunarResolved
+            ? (display.luuThaiTue?.yearBranch ?? viewConv?.lunar?.chiName ?? null)
+            : null,
+        nominalAge: display.dv5Parallel?.nominalAge ?? null,
+        ageOrigin: display.dv5Parallel?.ageOrigin ?? null,
+        activeLuuThaiTue: display.luuThaiTue
+            ? {
+                conventionId: display.luuThaiTue.conventionId,
+                adoption: display.luuThaiTue.adoption,
+                resolution: display.luuThaiTue.resolution,
+                branchId: display.luuThaiTue.branchId,
+                yearBranch: display.luuThaiTue.yearBranch,
+                palaceId: display.luuThaiTue.palaceId,
+                natalFunctionId: display.luuThaiTue.natalFunctionId,
+            }
+            : null,
+        daiVanCandidates: display.dv5Parallel
+            ? {
+                posture: display.dv5Parallel.posture,
+                winner: null,
+                winnerProfileId: null,
+                daiVanBoundsStatus: display.dv5Parallel.daiVanBoundsStatus,
+                dv1Candidate: display.dv5Parallel.dv1Candidate,
+                dv4Candidate: display.dv5Parallel.dv4Candidate,
+                dv1VsDv4AgreeOnBranch: display.dv5Parallel.dv1VsDv4AgreeOnBranch,
+            }
+            : null,
+        tieuVanHold: TIEU_VAN_HOLD,
+        nguyetHanHold: display.nguyetHanHold,
+        dauQuanHold: display.dauQuanHold,
+    };
+
+    const chart = context?.chart ?? null;
+    const lunar = context?.lunar ?? null;
+    const menhPalace = context?.menhPalace ?? null;
+    const thanPalace = context?.thanPalace ?? null;
+
+    const natalTuHoaSummary = chart && lunar
+        ? buildNatalTuHoaSummaryForAssessment(chart, lunar, hasD3Authority)
+        : {
+            status: display.status === 'UNRESOLVED_AUTHORITY' ? 'UNRESOLVED_AUTHORITY' : 'UNAVAILABLE',
+            contractId: 'MDC-D3-TUHOA/1',
+            decisionKey: DK.OD_D3_TUHOA_AB,
+            timing: 'NATAL',
+            nonNatalStatus: 'WITHHELD',
+            unanimousSlotCount: 0,
+            disputedSlotCount: 0,
+            slots: [],
+        };
+
+    const natalBaseline = display.ok && chart && lunar
+        ? {
+            status: 'AVAILABLE',
+            chartDigest: computeChartDigest(chart),
+            menhBranchId: menhPalace?.branchId ?? null,
+            menhBranchName: menhPalace ? DIA_CHI[menhPalace.branchId] : null,
+            menhFunctionId: 'menh',
+            thanBranchId: thanPalace?.branchId ?? null,
+            thanBranchName: thanPalace ? DIA_CHI[thanPalace.branchId] : null,
+            thanFunctionId: thanPalace?.functionId ?? null,
+            cucNumber: chart.cuc.number,
+            cucName: chart.cuc.name,
+            birthStemIndex: lunar.canIndex,
+            birthStemName: lunar.canName,
+            birthBranchName: lunar.chiName,
+            natalTuHoaSummary,
+        }
+        : {
+            status: 'UNAVAILABLE',
+            reasonCode: display.reasonCode,
+            chartDigest: null,
+            menhBranchId: null,
+            menhBranchName: null,
+            menhFunctionId: null,
+            thanBranchId: null,
+            thanBranchName: null,
+            thanFunctionId: null,
+            cucNumber: null,
+            cucName: null,
+            birthStemIndex: null,
+            birthStemName: null,
+            birthBranchName: null,
+            natalTuHoaSummary,
+        };
+
+    const changedStructuralConditions = [];
+    if (display.ok && menhPalace) {
+        const menhBranchId = menhPalace.branchId;
+        const menhRel = branchIndexRelations(menhBranchId);
+        const ltt = display.luuThaiTue;
+        if (ltt.branchId === menhBranchId) {
+            changedStructuralConditions.push({
+                conditionId: 'LTT_COINCIDES_NATAL_MENH',
+                layer: 'LUU_THAI_TUE',
+                pointerId: ltt.pointerId,
+                branchId: ltt.branchId,
+                natalFunctionId: ltt.natalFunctionId,
+                relation: 'same_palace',
+                relationScope: 'OCCUPANCY_POINTER_ONLY',
+                adoption: ltt.adoption,
+                resolution: ltt.resolution,
+            });
+        }
+        if (thanPalace && ltt.branchId === thanPalace.branchId) {
+            changedStructuralConditions.push({
+                conditionId: 'LTT_COINCIDES_NATAL_THAN',
+                layer: 'LUU_THAI_TUE',
+                pointerId: ltt.pointerId,
+                branchId: ltt.branchId,
+                natalFunctionId: ltt.natalFunctionId,
+                relation: 'same_palace',
+                relationScope: 'OCCUPANCY_POINTER_ONLY',
+                adoption: ltt.adoption,
+                resolution: ltt.resolution,
+            });
+        }
+
+        const pointerSpecs = [
+            {
+                pointerId: ltt.pointerId,
+                layer: 'LUU_THAI_TUE',
+                branchId: ltt.branchId,
+                natalFunctionId: ltt.natalFunctionId,
+                adoption: ltt.adoption,
+                resolution: ltt.resolution,
+            },
+            ...(display.dv5Parallel.dv1Candidate.branchId !== null
+                ? [{
+                    pointerId: display.dv5Parallel.dv1Candidate.pointerId,
+                    layer: 'DAI_VAN',
+                    branchId: display.dv5Parallel.dv1Candidate.branchId,
+                    natalFunctionId: display.dv5Parallel.dv1Candidate.natalFunctionId,
+                    adoption: display.dv5Parallel.dv1Candidate.adoption,
+                    resolution: display.dv5Parallel.dv1Candidate.resolution,
+                }]
+                : []),
+            ...(display.dv5Parallel.dv4Candidate.branchId !== null
+                ? [{
+                    pointerId: display.dv5Parallel.dv4Candidate.pointerId,
+                    layer: 'DAI_VAN',
+                    branchId: display.dv5Parallel.dv4Candidate.branchId,
+                    natalFunctionId: display.dv5Parallel.dv4Candidate.natalFunctionId,
+                    adoption: display.dv5Parallel.dv4Candidate.adoption,
+                    resolution: display.dv5Parallel.dv4Candidate.resolution,
+                }]
+                : []),
+        ];
+
+        for (const ptr of pointerSpecs) {
+            changedStructuralConditions.push({
+                conditionId: 'POINTER_REACHES_NATAL_PALACE',
+                layer: ptr.layer,
+                pointerId: ptr.pointerId,
+                branchId: ptr.branchId,
+                targetFunctionId: ptr.natalFunctionId,
+                relation: 'same_palace',
+                relationScope: 'OCCUPANCY_POINTER_ONLY',
+                adoption: ptr.adoption,
+                resolution: ptr.resolution,
+            });
+            if (menhRel && ptr.branchId === menhRel.xungChieu) {
+                changedStructuralConditions.push({
+                    conditionId: 'POINTER_REACHES_NATAL_PALACE',
+                    layer: ptr.layer,
+                    pointerId: ptr.pointerId,
+                    branchId: ptr.branchId,
+                    targetFunctionId: 'menh',
+                    targetBranchId: menhBranchId,
+                    relation: 'opposite_1_7',
+                    relationScope: 'GEOMETRY_NOT_OCCUPANCY',
+                    adoption: ptr.adoption,
+                    resolution: ptr.resolution,
+                });
+            } else if (menhRel && menhRel.tamHop.includes(ptr.branchId)) {
+                changedStructuralConditions.push({
+                    conditionId: 'POINTER_REACHES_NATAL_PALACE',
+                    layer: ptr.layer,
+                    pointerId: ptr.pointerId,
+                    branchId: ptr.branchId,
+                    targetFunctionId: 'menh',
+                    targetBranchId: menhBranchId,
+                    relation: 'tam_hop',
+                    relationScope: 'GEOMETRY_NOT_OCCUPANCY',
+                    adoption: ptr.adoption,
+                    resolution: ptr.resolution,
+                });
+            }
+        }
+
+        if (display.dv5Parallel.dv1VsDv4AgreeOnBranch === false) {
+            changedStructuralConditions.push({
+                conditionId: 'DV1_VS_DV4_BRANCH_DIVERGENCE',
+                layer: 'DAI_VAN',
+                dv1BranchId: display.dv5Parallel.dv1Candidate.branchId,
+                dv1FunctionId: display.dv5Parallel.dv1Candidate.natalFunctionId,
+                dv4BranchId: display.dv5Parallel.dv4Candidate.branchId,
+                dv4FunctionId: display.dv5Parallel.dv4Candidate.natalFunctionId,
+                resolution: 'UNRESOLVED',
+                winner: null,
+            });
+        }
+        if (display.dv5Parallel.daiVanBoundsStatus !== 'IN_RANGE') {
+            changedStructuralConditions.push({
+                conditionId: display.dv5Parallel.daiVanBoundsStatus,
+                layer: 'DAI_VAN',
+                nominalAge: display.dv5Parallel.nominalAge,
+                cucNumber: display.dv5Parallel.cucNumber,
+                resolution: 'UNRESOLVED',
+            });
+        }
+        if (display.calendarGuard?.e4bTetVsLapXuan?.view?.divergesOrUncertain) {
+            changedStructuralConditions.push({
+                conditionId: 'E4B_TET_VS_LAP_XUAN_SENSITIVITY',
+                layer: 'CALENDAR',
+                windowStatus: display.calendarGuard.e4bTetVsLapXuan.view.windowStatus,
+                resolution: 'DISCLOSED_TET_CONVENTION_ONLY',
+            });
+        }
+        if (display.calendarGuard?.year1984Disclosure?.withinDivergenceSpan) {
+            changedStructuralConditions.push({
+                conditionId: 'CALENDAR_1984_UTC7_VS_UTC8_SENSITIVITY',
+                layer: 'CALENDAR',
+                civilDaysDiverged: display.calendarGuard.year1984Disclosure.civilDaysDiverged,
+                resolution: 'DISCLOSED_UTC7_CONVENTION_ONLY',
+            });
+        }
+    } else {
+        changedStructuralConditions.push({
+            conditionId: 'TEMPORAL_EVALUATION_WITHHELD_OR_UNCERTAIN',
+            status: display.status,
+            reasonCode: display.reasonCode,
+            resolution: 'UNRESOLVED',
+        });
+    }
+
+    const supportingEvidence = [];
+    const countervailingEvidence = [];
+    if (display.ok) {
+        supportingEvidence.push(
+            {
+                evidenceKind: 'AUTHORITY_POINTER',
+                refId: DK.D7_LN1,
+                source: LUU_THAI_TUE_PROFILE,
+                sources: [...LUU_THAI_TUE_SOURCES],
+                layer: 'LUU_THAI_TUE',
+                status: 'OWNER_ADOPTED',
+                netting: false,
+            },
+            {
+                evidenceKind: 'AUTHORITY_NATAL_TU_HOA',
+                refId: DK.OD_D3_TUHOA_AB,
+                source: 'MDC-D3-TUHOA/1',
+                layer: 'NATAL',
+                status: 'OWNER_ADOPTED',
+                netting: false,
+            },
+            {
+                evidenceKind: 'CALCULATION_CANDIDATE_PROFILE',
+                refId: CLASSICAL_MAJOR_PROFILE,
+                source: 'Toan Thu classical DV-1',
+                layer: 'DAI_VAN',
+                status: 'NOT_ADOPTED',
+                netting: false,
+            },
+            {
+                evidenceKind: 'CALCULATION_CANDIDATE_PROFILE',
+                refId: MODERN_MAJOR_PROFILE,
+                source: 'iztro modern DV-4',
+                layer: 'DAI_VAN',
+                status: 'NOT_ADOPTED',
+                netting: false,
+            },
+        );
+        for (const ov of display.natalCitationOverlay?.overlays ?? []) {
+            for (const c of ov.natalCitations ?? []) {
+                const entry = {
+                    evidenceKind: 'RELEASED_NATAL_UNIT_CITATION',
+                    unitId: c.unitId,
+                    candidateId: c.candidateId,
+                    contentDigest: c.contentDigest,
+                    functionId: c.functionId,
+                    starId: c.starId,
+                    sourcePolarity: c.sourcePolarity,
+                    regime: c.regime,
+                    explicitRulePresent: c.explicitRulePresent,
+                    timing: c.timing,
+                    periodRelabel: c.periodRelabel,
+                    netting: false,
+                };
+                if (c.sourcePolarity === 'unfavourable' || c.sourcePolarity === 'mixed') {
+                    countervailingEvidence.push({
+                        disclosureId: `NATAL_UNIT_OPPOSING_OR_MIXED:${c.unitId}`,
+                        category: 'OPPOSING_POLARITY_NATAL_CITATION',
+                        bothSidesKept: true,
+                        winner: null,
+                        ...entry,
+                    });
+                } else {
+                    supportingEvidence.push(entry);
+                }
+            }
+        }
+    }
+
+    if (display.dv5Parallel?.dv1VsDv4AgreeOnBranch === false) {
+        countervailingEvidence.push({
+            disclosureId: 'DV1_VS_DV4_PARALLEL_DISAGREEMENT',
+            category: 'DISPUTED_SCHOOL_CONVENTION',
+            status: 'UNRESOLVED',
+            dv1BranchId: display.dv5Parallel.dv1Candidate.branchId,
+            dv4BranchId: display.dv5Parallel.dv4Candidate.branchId,
+            bothSidesKept: true,
+            netting: false,
+            winner: null,
+        });
+    }
+    if (display.ok) {
+        countervailingEvidence.push({
+            disclosureId: 'START_AGE_CUC_VS_CUC_MINUS_1_CONVENTION',
+            category: 'DISPUTED_START_AGE_CONVENTION',
+            status: 'UNRESOLVED',
+            cucNumber: display.dv5Parallel.cucNumber,
+            alternativeStartAge: display.dv5Parallel.cucNumber - 1,
+            bothSidesKept: true,
+            netting: false,
+            winner: null,
+        });
+    }
+    if (display.dv5Parallel?.dv1Candidate?.reason === 'CLASSICAL_DV1_LEAP_DAY_1_14_BLOCKED') {
+        countervailingEvidence.push({
+            disclosureId: 'LEAP_DAY_1_14_CLASSICAL_DV1_BLOCKED',
+            category: 'LEAP_MONTH_CONVENTION_CONFLICT',
+            status: 'BLOCKED',
+            bothSidesKept: true,
+            netting: false,
+            winner: null,
+        });
+    }
+    if (display.calendarGuard?.e4bTetVsLapXuan?.view?.divergesOrUncertain) {
+        countervailingEvidence.push({
+            disclosureId: 'E4B_TET_VS_LAP_XUAN_DIVERGENCE',
+            category: 'CALENDAR_YEAR_BOUNDARY_CONFLICT',
+            status: 'DISCLOSED_OPEN',
+            windowStatus: display.calendarGuard.e4bTetVsLapXuan.view.windowStatus,
+            bothSidesKept: true,
+            netting: false,
+            winner: null,
+        });
+    }
+    if (display.calendarGuard?.year1984Disclosure) {
+        countervailingEvidence.push({
+            disclosureId: 'CALENDAR_1984_UTC7_VS_UTC8_DISCLOSURE',
+            category: 'TIMEZONE_CONVERSION_DISCLOSURE',
+            status: 'DISCLOSED_OPEN',
+            civilDaysDiverged: display.calendarGuard.year1984Disclosure.civilDaysDiverged,
+            bothSidesKept: true,
+            netting: false,
+            winner: null,
+        });
+    }
+    if (natalTuHoaSummary.disputedSlotCount > 0) {
+        countervailingEvidence.push({
+            disclosureId: 'D3_DISPUTED_STEM_SLOTS_PRESERVED',
+            category: 'CROSS_SCHOOL_TU_HOA_DISPUTE',
+            status: 'UNRESOLVED_OR_GATED',
+            disputedSlotCount: natalTuHoaSummary.disputedSlotCount,
+            bothSidesKept: true,
+            netting: false,
+            winner: null,
+        });
+    }
+    if (!display.ok) {
+        countervailingEvidence.push({
+            disclosureId: display.reasonCode ?? 'FAIL_CLOSED_BOUNDARY',
+            category: 'FAIL_CLOSED_BOUNDARY',
+            status: display.status,
+            reasonCode: display.reasonCode,
+            bothSidesKept: true,
+            netting: false,
+            winner: null,
+        });
+    }
+
+    const applicableSchool = {
+        schoolsKeptSeparate: true,
+        winner: null,
+        winnerProfileId: null,
+        bySurface: {
+            calendar: {
+                conventionId: 'CALENDAR_B3_VIETNAMESE_UTC7_V1',
+                adoption: 'OWNER_ADOPTED',
+                timezone: TIMEZONE,
+                yearBoundary: 'YEAR_BOUNDARY_TET',
+            },
+            luuThaiTue: {
+                schoolId: 'QUANSHU_MING_QING',
+                profileId: LUU_THAI_TUE_PROFILE,
+                conventionId: 'LUU_THAI_TUE_QUANSHU_YEAR_BRANCH',
+                adoption: display.luuThaiTue?.adoption ?? 'NOT_ADOPTED',
+                flowYearMenhRotation: 'not_applied',
+            },
+            daiVanClassical: {
+                schoolId: 'NAM_PHAI_QUANSHU',
+                profileId: CLASSICAL_MAJOR_PROFILE,
+                conventionId: 'DAI_VAN_CLASSICAL_QUANSHU',
+                adoption: 'NOT_ADOPTED',
+                decadeTuHoaStatus: 'WITHHELD_NON_NATAL_L10',
+            },
+            daiVanModern: {
+                schoolId: 'IZTRO_MODERN',
+                profileId: MODERN_MAJOR_PROFILE,
+                conventionId: 'DAI_VAN_MODERN_IZTRO',
+                adoption: 'NOT_ADOPTED',
+                decadeTuHoaStatus: 'WITHHELD_NON_NATAL_L10',
+            },
+            tieuVan: {
+                schoolId: 'IZTRO_MODERN',
+                conventionId: 'TIEU_VAN_MODERN_IZTRO',
+                adoption: 'NOT_ADOPTED',
+                status: TIEU_VAN_HOLD.status,
+            },
+            natalTuHoa: {
+                contractId: 'MDC-D3-TUHOA/1',
+                decisionKey: DK.OD_D3_TUHOA_AB,
+                timing: 'NATAL',
+                nonNatalStatus: 'WITHHELD',
+            },
+        },
+    };
+
+    const unresolvedAssumptions = [
+        ...(display.ok === false
+            ? [{
+                assumptionId: `FAIL_CLOSED_GATE:${display.reasonCode}`,
+                category: 'CALENDAR_OR_HOUR_OR_AUTHORITY_GATE',
+                status: display.status,
+                reasonCode: display.reasonCode,
+            }]
+            : []),
+        ...(display.calendarGuard?.birthLunarYearUncertain || display.calendarGuard?.viewLunarYearUncertain
+            ? [{
+                assumptionId: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN',
+                category: 'CALENDAR_UNCERTAINTY',
+                status: 'UNRESOLVED',
+                reasonCode: 'CALENDAR_LUNAR_YEAR_BOUNDARY_UNCERTAIN',
+            }]
+            : []),
+        ...(display.hourUncertainty && display.hourUncertainty.canSelectSingleChart === false
+            ? [{
+                assumptionId: `HOUR_UNCERTAINTY:${display.hourUncertainty.status}`,
+                category: 'HOUR_UNCERTAINTY',
+                status: 'UNRESOLVED',
+                reasonCode: display.reasonCode ?? display.hourUncertainty.status,
+            }]
+            : []),
+        {
+            assumptionId: 'CUC_VS_CUC_MINUS_1_START_AGE',
+            category: 'DISPUTED_CONVENTION',
+            status: 'UNRESOLVED',
+            reasonCode: 'START_AGE_CUC_VS_CUC_MINUS_1_OPEN',
+        },
+        {
+            assumptionId: 'DV1_VS_DV4_DAI_VAN_ANCHOR',
+            category: 'DISPUTED_CONVENTION',
+            status: 'UNRESOLVED',
+            reasonCode: 'DV5_PARALLEL_NAMED_CANDIDATES',
+            pendingHumanChecks: [...D7_WAVE2_BOUNDARY_LOCKS.w1Juan6Audit.pendingHumanChecks],
+        },
+        {
+            assumptionId: 'TIEU_VAN_HOLD',
+            category: 'BLOCKED_OR_WITHHELD_TEMPORAL_LAYER',
+            status: TIEU_VAN_HOLD.status,
+            reasonCode: TIEU_VAN_HOLD.reasonCode,
+        },
+        {
+            assumptionId: 'DAU_QUAN_11_NON_MENH_HOLD',
+            category: 'BLOCKED_OR_WITHHELD_TEMPORAL_LAYER',
+            status: DAU_QUAN_HOLD.status,
+            reasonCode: DAU_QUAN_HOLD.boundaryId,
+        },
+        {
+            assumptionId: 'NGUYET_HAN_HOLD',
+            category: 'BLOCKED_OR_WITHHELD_TEMPORAL_LAYER',
+            status: 'BLOCKED',
+            reasonCode: 'NGUYET_HAN_BLOCKED_E_A9_04_U06',
+        },
+        {
+            assumptionId: 'DONG_HAN_CHILDHOOD',
+            category: 'BLOCKED_OR_WITHHELD_TEMPORAL_LAYER',
+            status: 'UNRESOLVED_NOT_APPLIED',
+            reasonCode: 'Q6_LUU_LOC_AND_DONG_HAN',
+        },
+        {
+            assumptionId: 'NON_NATAL_TU_HOA_DAI_VAN_AND_ANNUAL',
+            category: 'BLOCKED_NON_NATAL_GATE',
+            status: 'WITHHELD',
+            reasonCode: 'WITHHELD_NON_NATAL_L10',
+        },
+        {
+            assumptionId: 'MENH_THAN_AGE30_CUTOFF',
+            category: 'DISPUTED_CONVENTION',
+            status: 'UNRESOLVED',
+            reasonCode: 'AGE_30_HARD_CUTOFF_NOT_APPLIED',
+        },
+    ];
+
+    const temporalAssessment = {
+        schema: TEMPORAL_ASSESSMENT_SCHEMA,
+        relevantPeriod,
+        natalBaseline,
+        changedStructuralConditions,
+        supportingEvidence,
+        countervailingEvidence,
+        applicableSchool,
+        unresolvedAssumptions,
+        governance: {
+            publication: 'WITHHELD',
+            publicRelease: 'WITHHELD',
+            editorialRelease: 'WITHHELD',
+            scoring: 'NONE',
+            netting: false,
+            winner: null,
+            winnerProfileId: null,
+            periodRelabelOfNatalUnits: 'FORBIDDEN',
+            datedEvents: 'FORBIDDEN',
+            datedEventProblemsCount: 0,
+            sourceAuthentication: 'UNRESOLVED',
+            rights: 'UNRESOLVED',
+            expertVerified: false,
+        },
+    };
+
+    const envelope = {
+        ...display,
+        temporalAssessment,
+    };
+
+    if (findDatedEventProblems(envelope).length > 0) {
+        throw new Error('DATED_EVENT_CLAIM_REFUSED');
+    }
+    const serializedBytes = Buffer.byteLength(JSON.stringify(envelope), 'utf8');
+    if (serializedBytes > SHARED_TEMPORAL_DISPLAY_MAX_BYTES) {
+        return failClosed('BLOCKED', 'RESPONSE_LIMIT_EXCEEDED');
+    }
+
+    return deepFreeze(envelope);
 }

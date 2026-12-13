@@ -51,6 +51,12 @@ import {
 } from '../../src/knowledge/semantics/interpretationV3/temporalEvaluation.js';
 import { resolvePalaceStems, identifyLaiNhanCung, evaluateMultiPlatePhiTinhInteractions } from '../phiTinh/index.js';
 import {
+  MULTI_PLATE_SCHOOL_IDS,
+  evaluateMultiPlatePhiTinhInteractionsForOverlay,
+} from '../phiTinh/multiPlateInteractions.js';
+import { evaluateMultiPlateTemporalOverlay } from '../phiTinh/temporalMultiPlateOverlay.js';
+import { evaluateAllWpqTemporalPredicates } from '../phiTinh/temporalWpqContracts.js';
+import {
   TEMPORAL_THREE_PLATE_SCHEMA,
   TRUNG_CHAU_THREE_PLATE_SCHOOL_MODE,
   GOVERNANCE_LOCKS,
@@ -102,6 +108,13 @@ export const TEMPORAL_PILOT_GOVERNANCE_LOCKS = deepFreeze({
   publicExposure: false,
   httpRoutes: false,
   promotedToCatalog: false,
+});
+
+export const TIEU_VAN_HOLD = deepFreeze({
+  status: 'WITHHELD_NOT_ADOPTED',
+  conventionId: 'TIEU_VAN_MODERN_IZTRO',
+  classicalStatus: 'BLOCKED',
+  reasonCode: 'TIEU_VAN_NOT_ADOPTED_UNDER_D7',
 });
 
 export const CALENDAR_UNCERTAINTY_VOCABULARY_BRIDGE = deepFreeze({
@@ -255,6 +268,8 @@ function closedPilotFailure(status, reasonCode, extra = {}) {
     ...TEMPORAL_PILOT_GOVERNANCE_LOCKS,
     presentation: PRESENTATION_LOCK,
     d5BorrowingHold: D5_BORROWING_HOLD,
+    tieuVanHold: TIEU_VAN_HOLD,
+    contradictionPreservation: true,
     natalAnchor: null,
     daiVanPointer: null,
     luuNienPointer: null,
@@ -1626,9 +1641,10 @@ export function evaluateTemporalPilotOnChartWithContext(
     });
   }
 
+  const explicitNominalAge = optsRes.options.nominalAge ?? queryRes.nominalAge;
+  const ageOrigin = explicitNominalAge !== undefined ? 'EXPLICIT_OVERRIDE' : 'VIEW_DATE_DERIVED';
   const effectiveNominalAge =
-    optsRes.options.nominalAge ??
-    queryRes.nominalAge ??
+    explicitNominalAge ??
     (queryRes.yearUncertain ? chart.cuc.number : conversion.lunar.lunarYear - chart.lunar.lunarYear + 1);
 
   if (!Number.isSafeInteger(effectiveNominalAge) || effectiveNominalAge < 1 || effectiveNominalAge > 120) {
@@ -1656,6 +1672,7 @@ export function evaluateTemporalPilotOnChartWithContext(
   if (!stage2Res.ok) {
     return closedPilotFailure(stage2Res.status ?? 'BLOCKED', stage2Res.reasonCode);
   }
+  const stage2WithMeta = { ...stage2Res.stage, ageOrigin };
 
   // Stage 3: Lưu Niên & Tiểu Vận Structural Pointer
   const stage3Res = buildStage3LuuNienPointer(
@@ -1663,13 +1680,18 @@ export function evaluateTemporalPilotOnChartWithContext(
     chart,
     digest,
     viewDate,
-    optsRes.options.nominalAge ?? queryRes.nominalAge,
+    explicitNominalAge,
     optsRes,
     temporalCtx,
   );
   if (!stage3Res.ok) {
     return closedPilotFailure(stage3Res.status ?? 'BLOCKED', stage3Res.reasonCode);
   }
+  const stage3WithMeta = {
+    ...stage3Res.stage,
+    ageOrigin,
+    tieuVanHold: TIEU_VAN_HOLD,
+  };
 
   // Stage 4: Profile-Specific Transformations & Three-Plate Overlay
   const stage4Res = buildStage4ProfileTransformations(
@@ -1689,8 +1711,8 @@ export function evaluateTemporalPilotOnChartWithContext(
   // Stage 5: Unresolved Decision Boundaries
   const stage5 = buildStage5UnresolvedBoundaries(
     stage1,
-    stage2Res.stage,
-    stage3Res.stage,
+    stage2WithMeta,
+    stage3WithMeta,
     stage4Res.stage,
   );
 
@@ -1703,7 +1725,7 @@ export function evaluateTemporalPilotOnChartWithContext(
   // The shared output audit forbids scoring keys even when null.
   let multiPlateDiagnostic;
   if (optsRes.options.includeMultiPlateDiagnostic === true) {
-    const requestedAge = optsRes.options.nominalAge ?? queryRes.nominalAge;
+    const requestedAge = explicitNominalAge;
     const rawDiagnostic = evaluateMultiPlatePhiTinhInteractions(chart, {
       viewDate,
       ...(requestedAge !== undefined ? { nominalAge: requestedAge } : {}),
@@ -1720,6 +1742,81 @@ export function evaluateTemporalPilotOnChartWithContext(
       .map((key) => [key, rawDiagnostic[key]]));
   }
 
+  const diagSchools = multiPlateDiagnostic?.ok
+    ? (multiPlateDiagnostic.crossSchoolComparison?.bySchool ?? null)
+    : null;
+  const multiPlateSummary = optsRes.options.includeMultiPlateDiagnostic === true
+    ? {
+        diagnosticEnabled: true,
+        diagnosticOk: Boolean(multiPlateDiagnostic?.ok),
+        diagnosticStatus: multiPlateDiagnostic?.status ?? null,
+        diagnosticReasonCode: multiPlateDiagnostic?.reasonCode ?? null,
+        referenceSchool: multiPlateDiagnostic?.referenceSchool ?? null,
+        songKyOverlapsCount: Array.isArray(multiPlateDiagnostic?.songKyOverlaps)
+          ? multiPlateDiagnostic.songKyOverlaps.length
+          : 0,
+        songLocOverlapsCount: Array.isArray(multiPlateDiagnostic?.songLocOverlaps)
+          ? multiPlateDiagnostic.songLocOverlaps.length
+          : 0,
+        tuHoaTriggerChainsCount: Array.isArray(multiPlateDiagnostic?.tuHoaTriggerChains)
+          ? multiPlateDiagnostic.tuHoaTriggerChains.length
+          : 0,
+        locTuyKyTauCount: Array.isArray(
+          multiPlateDiagnostic?.crossSchoolComparison?.referenceLocTuyKyTauOverlaps,
+        )
+          ? multiPlateDiagnostic.crossSchoolComparison.referenceLocTuyKyTauOverlaps.length
+          : 0,
+        locChuyenKyCount: Array.isArray(
+          multiPlateDiagnostic?.crossSchoolComparison?.referenceLocChuyenKyChains,
+        )
+          ? multiPlateDiagnostic.crossSchoolComparison.referenceLocChuyenKyChains.length
+          : 0,
+        bySchoolCounts: diagSchools
+          ? Object.fromEntries(
+              Object.entries(diagSchools).map(([sid, s]) => [
+                sid,
+                {
+                  songKyOverlapsCount: Array.isArray(s.songKyOverlaps) ? s.songKyOverlaps.length : 0,
+                  songLocOverlapsCount: Array.isArray(s.songLocOverlaps) ? s.songLocOverlaps.length : 0,
+                  tuHoaTriggerChainsCount: Array.isArray(s.tuHoaTriggerChains) ? s.tuHoaTriggerChains.length : 0,
+                  locTuyKyTauCount: Array.isArray(s.locTuyKyTauOverlaps) ? s.locTuyKyTauOverlaps.length : 0,
+                  locChuyenKyCount: Array.isArray(s.locChuyenKyChains) ? s.locChuyenKyChains.length : 0,
+                },
+              ]),
+            )
+          : null,
+        allSchoolsAgreeSongKy: Boolean(multiPlateDiagnostic?.crossSchoolComparison?.allSchoolsAgreeSongKy),
+        allSchoolsAgreeSongLoc: Boolean(multiPlateDiagnostic?.crossSchoolComparison?.allSchoolsAgreeSongLoc),
+        allSchoolsAgreeLocTuyKyTau: Boolean(
+          multiPlateDiagnostic?.crossSchoolComparison?.allSchoolsAgreeLocTuyKyTau,
+        ),
+        allSchoolsAgreeLocChuyenKy: Boolean(
+          multiPlateDiagnostic?.crossSchoolComparison?.allSchoolsAgreeLocChuyenKy,
+        ),
+        contradictionPreservation: true,
+        winner: null,
+        netting: false,
+      }
+    : {
+        diagnosticEnabled: false,
+        contradictionPreservation: true,
+        winner: null,
+        netting: false,
+      };
+
+  const temporalIntelligenceSummary = {
+    schema: 'b3.private.temporal-intelligence-summary/1',
+    tieuVanHold: TIEU_VAN_HOLD,
+    ageOrigin,
+    evaluatedNominalAge: effectiveNominalAge,
+    contradictionPreservation: true,
+    netting: false,
+    winner: null,
+    publication: 'WITHHELD',
+    interpretationAllowed: false,
+    multiPlateSummary,
+  };
+
   const result = deepFreeze({
     ok: true,
     schemaVersion: TEMPORAL_PILOT_VERSION,
@@ -1727,10 +1824,14 @@ export function evaluateTemporalPilotOnChartWithContext(
     status: multiPlateDiagnostic?.ok === false ? 'UNRESOLVED' : overallStatus,
     reasonCode: multiPlateDiagnostic?.ok === false
       ? multiPlateDiagnostic.reasonCode
-      : queryRes.yearUncertain ? stage3Res.stage.reasonCode : null,
+      : queryRes.yearUncertain ? stage3WithMeta.reasonCode : null,
     ...TEMPORAL_PILOT_GOVERNANCE_LOCKS,
     presentation: PRESENTATION_LOCK,
     d5BorrowingHold: D5_BORROWING_HOLD,
+    tieuVanHold: TIEU_VAN_HOLD,
+    ageOrigin,
+    contradictionPreservation: true,
+    temporalIntelligenceSummary,
     chartDigest: digest,
     view: {
       date: viewDate,
@@ -1746,8 +1847,8 @@ export function evaluateTemporalPilotOnChartWithContext(
       'unresolvedBoundaries',
     ],
     natalAnchor: stage1,
-    daiVanPointer: stage2Res.stage,
-    luuNienPointer: stage3Res.stage,
+    daiVanPointer: stage2WithMeta,
+    luuNienPointer: stage3WithMeta,
     profileTransformations: stage4Res.stage,
     unresolvedBoundaries: stage5,
     ...(multiPlateDiagnostic !== undefined ? { multiPlateDiagnostic } : {}),
@@ -2031,6 +2132,8 @@ function closedM7VerificationFailure(status, reasonCode, rejectedRequests = [], 
     defaultSchool: 'vn-tam-hop-default',
     presentation: PRESENTATION_LOCK,
     d5BorrowingHold: D5_BORROWING_HOLD,
+    tieuVanHold: TIEU_VAN_HOLD,
+    contradictionPreservation: true,
     rejectedRequests,
     hardPredictionAndScoringLocks: {
       ...M7_HARD_PREDICTION_LOCKS,
@@ -2402,6 +2505,7 @@ export function verifyM7TemporalAuthorityWithPilot(
       direction: daiVanPointer.direction,
       directionLabel: daiVanPointer.direction === 1 ? 'CLOCKWISE' : 'COUNTER_CLOCKWISE',
       evaluatedNominalAge: evaluatedAge,
+      ageOrigin: pilotRes.ageOrigin ?? daiVanPointer.ageOrigin ?? 'VIEW_DATE_DERIVED',
       menhBranchId,
       cucNumber,
       decadalPalaceWalk: daiVanPointer.structuralComparison.periods,
@@ -2429,6 +2533,7 @@ export function verifyM7TemporalAuthorityWithPilot(
       layerNumber: 4,
       conventionId: 'TIEU_VAN_MODERN_IZTRO',
       adoption: luuNienPointer.contractStateLocks.TIEU_VAN_MODERN_IZTRO,
+      tieuVanHold: TIEU_VAN_HOLD,
       birthYearBranchId: birthYearChiIndex,
       birthYearBranchName: natalAnchor.lunar.chiName,
       triadGroup: birthYearTriadSpec.triadGroup,
@@ -2438,6 +2543,7 @@ export function verifyM7TemporalAuthorityWithPilot(
       genderDirection,
       genderDirectionLabel: genderDirection === 1 ? 'MALE_CLOCKWISE' : 'FEMALE_COUNTER_CLOCKWISE',
       nominalAge: luuNienPointer.nominalAge,
+      ageOrigin: pilotRes.ageOrigin ?? luuNienPointer.ageOrigin ?? 'VIEW_DATE_DERIVED',
       computedLunarNominalAge: luuNienPointer.computedLunarNominalAge,
       tv3BranchId: luuNienPointer.tv3BranchId,
       tv3BranchName: luuNienPointer.tv3BranchName,
@@ -2577,6 +2683,11 @@ export function verifyM7TemporalAuthorityWithPilot(
     defaultSchool: 'vn-tam-hop-default',
     presentation: PRESENTATION_LOCK,
     d5BorrowingHold: D5_BORROWING_HOLD,
+    tieuVanHold: TIEU_VAN_HOLD,
+    ageOrigin: pilotRes.ageOrigin ?? 'VIEW_DATE_DERIVED',
+    contradictionPreservation: true,
+    temporalIntelligenceSummary: pilotRes.temporalIntelligenceSummary,
+    ...(pilotRes.multiPlateDiagnostic !== undefined ? { multiPlateDiagnostic: pilotRes.multiPlateDiagnostic } : {}),
     chartDigest: pilotRes.chartDigest,
     view: pilotRes.view,
     rejectedRequests,
@@ -2601,3 +2712,132 @@ export function verifyM7TemporalAuthorityWithPilot(
 
 export const evaluateM7TemporalVerification = verifyM7TemporalAuthorityAndConventions;
 
+/**
+ * Pure Phase 4 composition over the untouched Wave-26 `evaluateMultiPlateTemporalOverlay`.
+ * Preserves `temporalMultiPlateOverlay.js` byte-identical to `origin/main` while evaluating
+ * `trungChauRes`, `multiPlateRes` (with `locTuyKyTauOverlaps` / `locChuyenKyChains`), and
+ * `wpqAllRes` for explicit `nominalAge` overrides inside the Đại Vận span and tagging `ageOrigin`.
+ */
+export function evaluatePhase4MultiPlateTemporalOverlay(rawChartOrBirth, rawViewDate, rawOptions = undefined) {
+  if (arguments.length > 3) {
+    return evaluateMultiPlateTemporalOverlay(null, null, null, null);
+  }
+  const base = evaluateMultiPlateTemporalOverlay(rawChartOrBirth, rawViewDate, rawOptions);
+  if (!base || base.ok !== true || base.outcome === 'UNRESOLVED' || !base.view || !base.layers) {
+    return base;
+  }
+
+  const hasExplicitNominalAge = Boolean(
+    isPlainRecord(rawOptions) && Object.hasOwn(rawOptions, 'nominalAge') && rawOptions.nominalAge !== undefined,
+  );
+  const ageOrigin = hasExplicitNominalAge ? 'EXPLICIT_OVERRIDE' : 'VIEW_DATE_DERIVED';
+
+  const rawBirthSource = isPlainRecord(rawChartOrBirth?.input) ? rawChartOrBirth.input : rawChartOrBirth;
+  const birthInput = {
+    year: rawBirthSource.year,
+    month: rawBirthSource.month,
+    day: rawBirthSource.day,
+    hour: rawBirthSource.hour,
+    gender: rawBirthSource.gender,
+  };
+  const viewDate = base.view.civilDate;
+  const effectiveNominalAge = base.layers.DAI_VAN.nominalAge;
+  const daiVanBoundsStatus = base.layers.DAI_VAN.boundsStatus;
+  const isNominalAgeInDaiVanSpan = daiVanBoundsStatus === 'IN_RANGE';
+
+  const cast = castLocalChart(birthInput);
+  const chart = cast.normalizedChart;
+  const { calendar: _cal, ...chartCore } = chart;
+  const digest = chartDigest(chartCore);
+  const evalCtx = createTemporalEvalContext({
+    input: birthInput,
+    chart,
+    digest,
+    viewDate,
+  });
+
+  const trungChauRes =
+    isNominalAgeInDaiVanSpan && hasExplicitNominalAge
+      ? evaluateTrungChauThreePlateOverlayWithContext(birthInput, viewDate, undefined, evalCtx)
+      : null;
+  const multiPlateRes = isNominalAgeInDaiVanSpan
+    ? evaluateMultiPlatePhiTinhInteractionsForOverlay(
+        chart,
+        { viewDate, nominalAge: effectiveNominalAge },
+        {},
+        evalCtx,
+      )
+    : null;
+  const wpqAllRes =
+    isNominalAgeInDaiVanSpan && hasExplicitNominalAge
+      ? evaluateAllWpqTemporalPredicates(birthInput, viewDate, {}, evalCtx)
+      : null;
+
+  const trungChauIsolated =
+    hasExplicitNominalAge
+      ? {
+          schoolId: 'TRUNG_CHAU',
+          overlayEvaluated: Boolean(trungChauRes?.ok && trungChauRes.status === 'EVALUATED_INERT_WITHHELD'),
+          overlayStatus: trungChauRes?.status ?? daiVanBoundsStatus,
+          adoption: 'NOT_ADOPTED_INERT',
+          d5BorrowingHeld: true,
+          threePlateAnchors: trungChauRes?.inertThreePlateOverlay
+            ? {
+                thienBanBranchId: trungChauRes.inertThreePlateOverlay.thienBan?.branchId ?? null,
+                diaBanBranchId: trungChauRes.inertThreePlateOverlay.diaBan?.branchId ?? null,
+                nhanBanBranchId: trungChauRes.inertThreePlateOverlay.nhanBan?.branchId ?? null,
+              }
+            : null,
+        }
+      : base.schoolIsolation.TRUNG_CHAU;
+
+  const bacPhaiIsolated = {
+    schoolId: 'BAC_PHAI',
+    multiPlateEvaluated: Boolean(multiPlateRes?.ok && multiPlateRes.status === 'EVALUATED_INERT_WITHHELD'),
+    multiPlateStatus: multiPlateRes?.status ?? daiVanBoundsStatus,
+    ageOrigin,
+    adoption: 'NOT_ADOPTED_INERT',
+    schoolsCompared: [...MULTI_PLATE_SCHOOL_IDS],
+    songKyOverlapCount: multiPlateRes?.ok ? multiPlateRes.songKyOverlaps.length : 0,
+    songLocOverlapCount: multiPlateRes?.ok ? multiPlateRes.songLocOverlaps.length : 0,
+    tuHoaTriggerChainCount: multiPlateRes?.ok ? multiPlateRes.tuHoaTriggerChains.length : 0,
+    locTuyKyTauCount: multiPlateRes?.ok
+      ? multiPlateRes.crossSchoolComparison.referenceLocTuyKyTauOverlaps.length
+      : 0,
+    locChuyenKyChainCount: multiPlateRes?.ok
+      ? multiPlateRes.crossSchoolComparison.referenceLocChuyenKyChains.length
+      : 0,
+    d3NonNatalRefused: true,
+  };
+
+  const composed = deepFreeze({
+    ...base,
+    view: {
+      ...base.view,
+      ageOrigin,
+    },
+    layers: {
+      ...base.layers,
+      DAI_VAN: {
+        ...base.layers.DAI_VAN,
+        ageOrigin,
+      },
+    },
+    schoolIsolation: {
+      ...base.schoolIsolation,
+      TRUNG_CHAU: trungChauIsolated,
+      BAC_PHAI: bacPhaiIsolated,
+    },
+    wpqContractSummary: {
+      ...base.wpqContractSummary,
+      allWpqEvaluated: isNominalAgeInDaiVanSpan
+        ? (hasExplicitNominalAge ? Boolean(wpqAllRes?.ok) : base.wpqContractSummary.allWpqEvaluated)
+        : false,
+    },
+  });
+
+  if (datedEventProblems(composed).length > 0 || !auditTemporalThreePlateOutput(composed).ok) {
+    return closedPilotFailure('BLOCKED', 'OUTPUT_AUDIT_FAILED');
+  }
+  return composed;
+}

@@ -487,6 +487,50 @@ const STEM_SLOT_BY_KEY = new Map(
 // 3. Authority & Input Validation Helpers (Fail-Closed)
 // ============================================================================
 
+const ODD_CANH_GIO_BOUNDARY_HOURS = new Set([1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21]);
+const EVENT_KEYS = new Set([
+    'eventDate',
+    'eventDates',
+    'eventDay',
+    'occursOn',
+    'occursAt',
+    'predictedDate',
+    'predictedEvent',
+    'datedEvent',
+    'happensOn',
+    'when',
+]);
+const FORBIDDEN_TEXT_PATTERNS = [
+    /\b\d{4}-\d{1,2}-\d{1,2}\b/u,
+    /\b\d{1,2}\/\d{1,2}\/\d{2,4}\b/u,
+    /(?:^|[\s,(])ngày\s+\d{1,2}/iu,
+    /(?:^|[\s,(])tháng\s+\d{1,2}(?:\s|$|,)/iu,
+    /(?:^|[\s,(])năm\s+\d{4}/iu,
+    /(?:^|[\s,(])(?:sẽ|chắc chắn)\s/iu,
+    /(?:作死限斷|mạng\s+vong|tất\s+phải|chắc\s+chắn\s+chết|\bwill\s+die\b|\bcertain(?:ly)?\s+(?:die|death|fatal)\b)/iu,
+];
+
+export function findDatedEventProblems(value, path = '$', depth = 0) {
+    if (depth > 24) return [path];
+    if (typeof value === 'string') return FORBIDDEN_TEXT_PATTERNS.some((re) => re.test(value)) ? [path] : [];
+    if (!value || typeof value !== 'object') return [];
+    const out = [];
+    for (const [k, v] of Object.entries(value)) {
+        if (EVENT_KEYS.has(k) && v !== null && v !== undefined) out.push(`${path}.${k}`);
+        out.push(...findDatedEventProblems(v, `${path}.${k}`, depth + 1));
+    }
+    return out;
+}
+
+export const datedEventProblems = findDatedEventProblems;
+
+function auditAndFreeze(payload) {
+    if (findDatedEventProblems(payload).length > 0) {
+        throw new Error('DATED_EVENT_CLAIM_REFUSED');
+    }
+    return deepFreeze(payload);
+}
+
 const SPOOF_OPTION_PATTERN = /adopted|approved|allow|mutat|bypass|override|grant|releas|verif|spoof|winner|activateTemporal/i;
 
 function hasValidTuHoaAuthority(authority) {
@@ -498,7 +542,7 @@ function hasValidTuHoaAuthority(authority) {
 }
 
 function failClosed(status, reasonCode, extra = {}) {
-    return deepFreeze({
+    return auditAndFreeze({
         ...SHARED_TU_HOA_GOVERNANCE_LOCKS,
         ok: false,
         status,
@@ -512,9 +556,103 @@ function checkAllowedOptions(options, allowedSet) {
         return { ok: false, reasonCode: 'INVALID_OPTIONS' };
     }
     for (const k of Object.keys(options)) {
+        if (k === 'allowLateTySingleChartOverride') {
+            return { ok: false, reasonCode: 'LATE_TY_OVERRIDE_FORBIDDEN' };
+        }
         if (!allowedSet.has(k)) {
             return { ok: false, reasonCode: SPOOF_OPTION_PATTERN.test(k) ? 'AUTHORITY_SPOOFING_FORBIDDEN' : 'UNKNOWN_OPTION_KEY' };
         }
+    }
+    return { ok: true };
+}
+
+function checkBirthHourUncertainty({
+    hour,
+    minute,
+    hourUnknown,
+    canhGioBoundary,
+    hourBoundaryUncertain,
+    canhGioBoundaryUncertainty,
+}) {
+    if (
+        (minute !== undefined && (!Number.isSafeInteger(minute) || minute < 0 || minute > 59))
+        || (hourUnknown !== undefined && typeof hourUnknown !== 'boolean')
+        || (canhGioBoundary !== undefined && typeof canhGioBoundary !== 'boolean')
+        || (hourBoundaryUncertain !== undefined && typeof hourBoundaryUncertain !== 'boolean')
+        || (canhGioBoundaryUncertainty !== undefined && typeof canhGioBoundaryUncertainty !== 'boolean')
+    ) {
+        return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_BIRTH_INPUT' };
+    }
+    if (hour !== undefined && hour !== null && (!Number.isSafeInteger(hour) || hour < 0 || hour > 23)) {
+        return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_BIRTH_INPUT' };
+    }
+    const isHourUnknown = hourUnknown === true || hour === null || hour === undefined;
+    if (isHourUnknown) {
+        return {
+            ok: false,
+            status: 'UNRESOLVED',
+            reasonCode: 'HOUR_UNKNOWN',
+            extra: {
+                hourUncertainty: {
+                    status: 'HOUR_UNKNOWN',
+                    canSelectSingleChart: false,
+                    candidates: [],
+                },
+            },
+        };
+    }
+    if (hour === 23) {
+        return {
+            ok: false,
+            status: 'UNRESOLVED',
+            reasonCode: 'DUAL_CANDIDATE_LATE_TY_BOUNDARY',
+            extra: {
+                hourUncertainty: {
+                    status: 'DUAL_CANDIDATE_LATE_TY_BOUNDARY',
+                    canSelectSingleChart: false,
+                    lateTyOverrideSupported: false,
+                    candidates: [
+                        { candidateId: 'LATE_TY_KEEP_SOLAR_DATE', hour: 23 },
+                        { candidateId: 'EARLY_TY_NEXT_SOLAR_DATE', hour: 0 },
+                    ],
+                },
+            },
+        };
+    }
+    if (canhGioBoundary === true && !ODD_CANH_GIO_BOUNDARY_HOURS.has(hour)) {
+        return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_CANH_GIO_BOUNDARY_HOUR' };
+    }
+    const explicitBoundary =
+        canhGioBoundary === true || hourBoundaryUncertain === true || canhGioBoundaryUncertainty === true;
+    const isCanhGioEdge =
+        (ODD_CANH_GIO_BOUNDARY_HOURS.has(hour) && (explicitBoundary || minute === 0))
+        || hourBoundaryUncertain === true
+        || canhGioBoundaryUncertainty === true;
+    if (isCanhGioEdge) {
+        const lowerHour = hour === 0 ? 23 : hour - 1;
+        return {
+            ok: false,
+            status: 'UNRESOLVED',
+            reasonCode: 'DUAL_CANDIDATE_CANH_GIO_BOUNDARY',
+            extra: {
+                hourUncertainty: {
+                    status: 'DUAL_CANDIDATE_CANH_GIO_BOUNDARY',
+                    canSelectSingleChart: false,
+                    candidates: [
+                        {
+                            candidateId: 'LOWER_CANH_GIO_CANDIDATE',
+                            hour: lowerHour,
+                            hourBranchIndex: hourBranchIndex(lowerHour),
+                        },
+                        {
+                            candidateId: 'UPPER_CANH_GIO_CANDIDATE',
+                            hour,
+                            hourBranchIndex: hourBranchIndex(hour),
+                        },
+                    ],
+                },
+            },
+        };
     }
     return { ok: true };
 }
@@ -535,6 +673,12 @@ function resolveChart(rawChartOrBirth) {
     }
     const val = snap.value;
     if (
+        Object.hasOwn(val, 'allowLateTySingleChartOverride')
+        || (isPlainRecord(val.input) && Object.hasOwn(val.input, 'allowLateTySingleChartOverride'))
+    ) {
+        return { ok: false, status: 'BLOCKED', reasonCode: 'LATE_TY_OVERRIDE_FORBIDDEN' };
+    }
+    if (
         val.lunarYearUncertain === true
         || val.calendarBoundaryUncertain === true
         || val.calendar?.certainty === 'BOUNDARY_UNCERTAIN'
@@ -546,19 +690,35 @@ function resolveChart(rawChartOrBirth) {
         Object.hasOwn(val, 'day')
         && Object.hasOwn(val, 'month')
         && Object.hasOwn(val, 'year')
-        && Object.hasOwn(val, 'hour')
         && Object.hasOwn(val, 'gender')
         && !Object.hasOwn(val, 'palaces');
 
     if (isBirthInput) {
-        const { day, month, year, hour, gender } = val;
-        if (
-            ![day, month, year, hour, gender].every(Number.isSafeInteger)
-            || ![1, -1].includes(gender)
-            || hour < 0
-            || hour > 23
-        ) {
+        const {
+            day,
+            month,
+            year,
+            hour,
+            minute,
+            gender,
+            hourUnknown,
+            canhGioBoundary,
+            hourBoundaryUncertain,
+            canhGioBoundaryUncertainty,
+        } = val;
+        if (![day, month, year, gender].every(Number.isSafeInteger) || ![1, -1].includes(gender)) {
             return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_BIRTH_INPUT' };
+        }
+        const hourPreCheck = checkBirthHourUncertainty({
+            hour,
+            minute,
+            hourUnknown,
+            canhGioBoundary,
+            hourBoundaryUncertain,
+            canhGioBoundaryUncertainty,
+        });
+        if (!hourPreCheck.ok && hourPreCheck.status === 'BLOCKED') {
+            return hourPreCheck;
         }
         if (isB3LunarYearUncertain({ day, month, year })) {
             return { ok: false, status: 'UNRESOLVED', reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
@@ -567,6 +727,9 @@ function resolveChart(rawChartOrBirth) {
         if (!b3.ok) return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_BIRTH_INPUT' };
         if (b3.calendar?.certainty !== 'COMPUTED') {
             return { ok: false, status: 'UNRESOLVED', reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
+        }
+        if (!hourPreCheck.ok) {
+            return hourPreCheck;
         }
         const ld = b3.lunar;
         const tv = calculateTuVi(ld.canIndex, ld.chiIndex, ld.lunarDay, ld.lunarMonth, hourBranchIndex(hour), gender, ld.isLeapMonth);
@@ -618,6 +781,13 @@ function resolveChart(rawChartOrBirth) {
     if (seenBranches.size !== 12 || seenFunctions.size !== 12) {
         return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_CHART_INPUT' };
     }
+    const topHourContext =
+        Object.hasOwn(val, 'hour')
+        || val.hourUnknown === true
+        || val.hour === 23
+        || val.canhGioBoundary === true
+        || val.hourBoundaryUncertain === true
+        || val.canhGioBoundaryUncertainty === true;
     if (isPlainRecord(val.input)) {
         const { day, month, year } = val.input;
         if (Number.isSafeInteger(day) && Number.isSafeInteger(month) && Number.isSafeInteger(year)) {
@@ -628,6 +798,38 @@ function resolveChart(rawChartOrBirth) {
             if (!b3.ok || b3.calendar?.certainty !== 'COMPUTED') {
                 return { ok: false, status: 'UNRESOLVED', reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
             }
+        }
+        const hasInputHourContext =
+            Object.hasOwn(val.input, 'hour')
+            || Object.hasOwn(val.input, 'hourUnknown')
+            || Object.hasOwn(val.input, 'canhGioBoundary')
+            || Object.hasOwn(val.input, 'hourBoundaryUncertain')
+            || Object.hasOwn(val.input, 'canhGioBoundaryUncertainty');
+        if (hasInputHourContext) {
+            const chartHourCheck = checkBirthHourUncertainty({
+                hour: Object.hasOwn(val.input, 'hour') ? val.input.hour : val.hour,
+                minute: Object.hasOwn(val.input, 'minute') ? val.input.minute : val.minute,
+                hourUnknown: Object.hasOwn(val.input, 'hourUnknown') ? val.input.hourUnknown : val.hourUnknown,
+                canhGioBoundary: Object.hasOwn(val.input, 'canhGioBoundary') ? val.input.canhGioBoundary : val.canhGioBoundary,
+                hourBoundaryUncertain: Object.hasOwn(val.input, 'hourBoundaryUncertain') ? val.input.hourBoundaryUncertain : val.hourBoundaryUncertain,
+                canhGioBoundaryUncertainty: Object.hasOwn(val.input, 'canhGioBoundaryUncertainty') ? val.input.canhGioBoundaryUncertainty : val.canhGioBoundaryUncertainty,
+            });
+            if (!chartHourCheck.ok) {
+                return chartHourCheck;
+            }
+        }
+    }
+    if (topHourContext) {
+        const topHourCheck = checkBirthHourUncertainty({
+            hour: val.hour,
+            minute: val.minute,
+            hourUnknown: val.hourUnknown,
+            canhGioBoundary: val.canhGioBoundary,
+            hourBoundaryUncertain: val.hourBoundaryUncertain,
+            canhGioBoundaryUncertainty: val.canhGioBoundaryUncertainty,
+        });
+        if (!topHourCheck.ok) {
+            return topHourCheck;
         }
     }
     return { ok: true, chart: val };
@@ -780,7 +982,7 @@ export function getGeneralTuHoaLibraryProfiles(options = {}) {
     if (!hasValidTuHoaAuthority(options.authority)) {
         return failClosed('UNRESOLVED_AUTHORITY', 'UNRESOLVED_AUTHORITY');
     }
-    return deepFreeze({
+    return auditAndFreeze({
         ...SHARED_TU_HOA_GOVERNANCE_LOCKS,
         ok: true,
         status: 'ACTIVE_NON_EVALUATIVE_LIBRARY_UNDER_OD_D3_TUHOA_AB',
@@ -797,7 +999,7 @@ export function inspectSharedTuHoaConsensusMatrix(options = {}) {
     if (!hasValidTuHoaAuthority(options.authority)) {
         return failClosed('UNRESOLVED_AUTHORITY', 'UNRESOLVED_AUTHORITY');
     }
-    return deepFreeze({
+    return auditAndFreeze({
         ...SHARED_TU_HOA_GOVERNANCE_LOCKS,
         ok: true,
         status: 'ACTIVE_UNDER_OD_D3_TUHOA_AB',
@@ -824,7 +1026,7 @@ export function evaluateNatalTuHoaAndSongLoc(rawChartOrBirth, options = {}) {
         const nonNatalVal = options.timing !== undefined && options.timing !== 'NATAL'
             ? options.timing
             : options.layer;
-        return deepFreeze({
+        return auditAndFreeze({
             ...SHARED_TU_HOA_GOVERNANCE_LOCKS,
             ok: false,
             status: 'WITHHELD',
@@ -835,7 +1037,7 @@ export function evaluateNatalTuHoaAndSongLoc(rawChartOrBirth, options = {}) {
     }
 
     const chartRes = resolveChart(rawChartOrBirth);
-    if (!chartRes.ok) return failClosed(chartRes.status, chartRes.reasonCode);
+    if (!chartRes.ok) return failClosed(chartRes.status, chartRes.reasonCode, chartRes.extra);
     const { chart } = chartRes;
 
     const stemIndex = chart.lunar.canIndex;
@@ -942,7 +1144,7 @@ export function evaluateNatalTuHoaAndSongLoc(rawChartOrBirth, options = {}) {
         };
     }
 
-    return deepFreeze({
+    return auditAndFreeze({
         ...SHARED_TU_HOA_GOVERNANCE_LOCKS,
         ok: true,
         status: 'EVALUATED_NATAL_ONLY_UNDER_OD_D3_TUHOA_AB',
@@ -973,7 +1175,7 @@ export function buildSharedPhiTinhTopologyGraph(rawChartOrBirth, options = {}) {
         const nonNatalVal = options.timing !== undefined && options.timing !== 'NATAL'
             ? options.timing
             : options.layer;
-        return deepFreeze({
+        return auditAndFreeze({
             ...SHARED_TU_HOA_GOVERNANCE_LOCKS,
             ok: false,
             status: 'WITHHELD',
@@ -988,7 +1190,7 @@ export function buildSharedPhiTinhTopologyGraph(rawChartOrBirth, options = {}) {
     }
 
     const chartRes = resolveChart(rawChartOrBirth);
-    if (!chartRes.ok) return failClosed(chartRes.status, chartRes.reasonCode);
+    if (!chartRes.ok) return failClosed(chartRes.status, chartRes.reasonCode, chartRes.extra);
     const { chart } = chartRes;
 
     const birthYearStemIndex = chart.lunar.canIndex;
@@ -1261,7 +1463,7 @@ export function buildSharedPhiTinhTopologyGraph(rawChartOrBirth, options = {}) {
         },
     };
 
-    return deepFreeze({
+    return auditAndFreeze({
         ...payload,
         graphSha256: sha256Canonical(payload),
     });
@@ -1285,7 +1487,7 @@ export function evaluateSharedLaiNhanStructural(rawChartOrBirth, options = {}) {
     }
 
     const chartRes = resolveChart(rawChartOrBirth);
-    if (!chartRes.ok) return failClosed(chartRes.status, chartRes.reasonCode);
+    if (!chartRes.ok) return failClosed(chartRes.status, chartRes.reasonCode, chartRes.extra);
     const { chart } = chartRes;
 
     const stemsByBranch = computePalaceStems(chart.lunar.canIndex);
@@ -1317,7 +1519,7 @@ export function evaluateSharedLaiNhanStructural(rawChartOrBirth, options = {}) {
         },
     };
 
-    return deepFreeze({
+    return auditAndFreeze({
         ...SHARED_TU_HOA_GOVERNANCE_LOCKS,
         ok: true,
         status: 'EVALUATED_SCHOOL_ISOLATED_UNDER_OD_D3_TUHOA_AB',
@@ -1348,7 +1550,7 @@ export function evaluateSharedTuHoaPhiTinh(rawChartOrBirth, options = {}) {
         const nonNatalVal = options.timing !== undefined && options.timing !== 'NATAL'
             ? options.timing
             : options.layer;
-        return deepFreeze({
+        return auditAndFreeze({
             ...SHARED_TU_HOA_GOVERNANCE_LOCKS,
             ok: false,
             status: 'WITHHELD',
@@ -1376,7 +1578,7 @@ export function evaluateSharedTuHoaPhiTinh(rawChartOrBirth, options = {}) {
 
     const library = getGeneralTuHoaLibraryProfiles({ authority: options.authority });
 
-    return deepFreeze({
+    return auditAndFreeze({
         ...SHARED_TU_HOA_GOVERNANCE_LOCKS,
         ok: true,
         status: 'EVALUATED_PHASE_G_UNDER_OD_D3_TUHOA_AB',

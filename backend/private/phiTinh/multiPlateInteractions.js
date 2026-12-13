@@ -10,6 +10,7 @@
 //   `temporalActivation: 'BLOCKED_UNADOPTED'`, `definitePersonalPredictionsAllowed: false`, `netting: false`, `numericScore: null`.
 
 import { types } from 'node:util';
+import { convertB3, isB3LunarYearUncertain } from '../../src/calendar/b3Calendar.js';
 import { DIA_CHI, THIEN_CAN } from '../../src/engine/constants.js';
 import { castLocalChart, chartDigestLocal as chartDigest } from './chartDigestLocal.js';
 import { isPlainRecord, snapshotData } from '../../src/knowledge/semantics/plainSnapshot.js';
@@ -350,7 +351,22 @@ function extractBirthInputAndChart(rawChart, ctxHandle = undefined) {
     return { ok: false, reasonCode: 'INVALID_CHART_INPUT' };
 }
 
-function validateTemporalInput(rawTemporalInput) {
+function isValidCivilDate({ year, month, day }) {
+    if (!Number.isSafeInteger(year) || !Number.isSafeInteger(month) || !Number.isSafeInteger(day)) {
+        return false;
+    }
+    if (month < 1 || month > 12 || day < 1 || day > 31) {
+        return false;
+    }
+    const utcDate = new Date(Date.UTC(year, month - 1, day));
+    return (
+        utcDate.getUTCFullYear() === year
+        && utcDate.getUTCMonth() === month - 1
+        && utcDate.getUTCDate() === day
+    );
+}
+
+function validateTemporalInput(rawTemporalInput, { maxNominalAge = 120 } = {}) {
     if (rawTemporalInput === null || rawTemporalInput === undefined || typeof rawTemporalInput !== 'object') {
         return { ok: false, reasonCode: 'INVALID_TEMPORAL_INPUT' };
     }
@@ -392,9 +408,33 @@ function validateTemporalInput(rawTemporalInput) {
     } else {
         return { ok: false, reasonCode: 'INVALID_VIEW_DATE' };
     }
+    if (!isValidCivilDate(parsedViewDate)) {
+        return { ok: false, reasonCode: 'INVALID_VIEW_DATE' };
+    }
+    const viewConv = convertB3(parsedViewDate);
+    if (!viewConv.ok) {
+        return {
+            ok: false,
+            reasonCode: viewConv.code === 'DATE_OUT_OF_SUPPORTED_RANGE' ? 'DATE_OUT_OF_SUPPORTED_RANGE' : 'INVALID_VIEW_DATE',
+        };
+    }
+    if (isB3LunarYearUncertain(parsedViewDate)) {
+        return {
+            ok: false,
+            status: 'UNRESOLVED',
+            reasonCode: 'CALENDAR_LUNAR_YEAR_BOUNDARY_UNCERTAIN',
+        };
+    }
+    if (viewConv.calendar?.certainty !== 'COMPUTED') {
+        return {
+            ok: false,
+            status: 'UNRESOLVED',
+            reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED',
+        };
+    }
     if (
         snap.value.nominalAge !== undefined
-        && (!Number.isSafeInteger(snap.value.nominalAge) || snap.value.nominalAge < 1 || snap.value.nominalAge > 120)
+        && (!Number.isSafeInteger(snap.value.nominalAge) || snap.value.nominalAge < 1 || snap.value.nominalAge > maxNominalAge)
     ) {
         return { ok: false, reasonCode: 'INVALID_NOMINAL_AGE' };
     }
@@ -826,6 +866,96 @@ function summarizeDistinctPeriods(stemsAndAnchors) {
     };
 }
 
+function computeLocTuyKyTauOverlaps(natalPlate, daiVanPlate, luuNienPlate) {
+    const overlaps = [];
+    const plates = [
+        ['NATAL', natalPlate],
+        ['DAI_VAN', daiVanPlate],
+        ['LUU_NIEN', luuNienPlate],
+    ];
+    for (const [pLoc, locPlate] of plates) {
+        const locEdge = locPlate.slots.hoa_loc;
+        if (locEdge.status !== 'RESOLVED' || locEdge.targetBranchId === null) continue;
+        for (const [pKy, kyPlate] of plates) {
+            const kyEdge = kyPlate.slots.hoa_ky;
+            if (kyEdge.status !== 'RESOLVED' || kyEdge.targetBranchId === null) continue;
+            if (locEdge.targetBranchId === kyEdge.targetBranchId) {
+                overlaps.push({
+                    overlapType: 'SAME_PALACE_HOA_LOC_PLUS_KY',
+                    detectorId: 'LOC_TUY_KY_TAU',
+                    periodKey: `${pLoc}+${pKy}`,
+                    locPlate: pLoc,
+                    kyPlate: pKy,
+                    plates: pLoc === pKy ? [pLoc] : [pLoc, pKy],
+                    locStem: locPlate.stemName,
+                    kyStem: kyPlate.stemName,
+                    locStarId: locEdge.starId,
+                    kyStarId: kyEdge.starId,
+                    branchId: locEdge.targetBranchId,
+                    branchName: locEdge.targetBranchName,
+                    natalFunctionId: locEdge.targetFunctionId,
+                    isSamePlate: pLoc === pKy,
+                    edgeOrientation: 'SAME_PALACE',
+                    sourceStratum: 'POST_MING_MULTI_PLATE_SCHOOL_TRANSMISSION',
+                    gatingContracts: ['D-3', 'D-7'],
+                    netting: false,
+                    winner: null,
+                });
+            }
+        }
+    }
+    return overlaps;
+}
+
+function computeLocChuyenKyChains(phiHoaGraph, natalPlate, daiVanPlate, luuNienPlate, anchors) {
+    const kyEdgeBySourceBranch = new Map();
+    if (phiHoaGraph?.ok && Array.isArray(phiHoaGraph.edges)) {
+        for (const edge of phiHoaGraph.edges) {
+            if (edge.edgeStatus === 'RESOLVED' && edge.hoaSlot === 'hoa_ky') {
+                kyEdgeBySourceBranch.set(edge.sourceBranchId, edge);
+            }
+        }
+    }
+
+    const chains = [];
+    const periodPlates = [
+        ['NATAL', natalPlate, anchors.natalMenhBranchId],
+        ['DAI_VAN', daiVanPlate, anchors.daiVanBranchId],
+        ['LUU_NIEN', luuNienPlate, anchors.luuNienBranchId],
+    ];
+    for (const [plateName, plateObj, originBranchId] of periodPlates) {
+        const locEdge = plateObj.slots.hoa_loc;
+        if (locEdge.status !== 'RESOLVED' || locEdge.targetBranchId === null) continue;
+        const viaBranchId = locEdge.targetBranchId;
+        const viaKyEdge = kyEdgeBySourceBranch.get(viaBranchId);
+        if (!viaKyEdge || viaKyEdge.targetBranchId === null) continue;
+        chains.push({
+            chainType: 'LOC_THEN_KY_CHAIN',
+            detectorId: 'LOC_CHUYEN_KY',
+            sourcePlate: plateName,
+            fromBranchId: originBranchId,
+            fromBranchName: DIA_CHI[originBranchId],
+            fromStem: plateObj.stemName,
+            locStarId: locEdge.starId,
+            viaBranchId,
+            viaBranchName: locEdge.targetBranchName,
+            viaFunctionId: locEdge.targetFunctionId,
+            viaStem: viaKyEdge.sourceStem,
+            kyStarId: viaKyEdge.starId,
+            toBranchId: viaKyEdge.targetBranchId,
+            toBranchName: DIA_CHI[viaKyEdge.targetBranchId],
+            toFunctionId: viaKyEdge.targetFunction,
+            closesBackToOrigin: viaKyEdge.targetBranchId === originBranchId,
+            returnsToViaPalace: viaKyEdge.targetBranchId === viaBranchId,
+            sourceStratum: 'POST_MING_MULTI_PLATE_SCHOOL_TRANSMISSION',
+            gatingContracts: ['D-3', 'D-7'],
+            netting: false,
+            winner: null,
+        });
+    }
+    return chains;
+}
+
 function evaluateForSchool(schoolId, chart, starIndex, stemsAndAnchors, modeOverride) {
     const cfg = SCHOOL_PROFILE_CONFIG[schoolId];
     const mode = modeOverride ?? cfg.graphMode;
@@ -869,6 +999,14 @@ function evaluateForSchool(schoolId, chart, starIndex, stemsAndAnchors, modeOver
         starIndex.palaceByBranch,
     );
     const tuHoaRes = computeTuHoaTriggerChains(phiHoaGraph, daiVanPlate, luuNienPlate, stemsAndAnchors);
+    const locTuyKyTauOverlaps = computeLocTuyKyTauOverlaps(natalPlate, daiVanPlate, luuNienPlate);
+    const locChuyenKyChains = computeLocChuyenKyChains(
+        phiHoaGraph,
+        natalPlate,
+        daiVanPlate,
+        luuNienPlate,
+        stemsAndAnchors,
+    );
     const unresolvedOutcomeSummary = summarizeUnresolvedPlateOutcomes(natalPlate, daiVanPlate, luuNienPlate);
     const distinctPeriodSummary = summarizeDistinctPeriods(stemsAndAnchors);
 
@@ -888,35 +1026,18 @@ function evaluateForSchool(schoolId, chart, starIndex, stemsAndAnchors, modeOver
         songKyOverlaps,
         songLocOverlaps,
         tuHoaTriggerChains: tuHoaRes.chains,
+        locTuyKyTauOverlaps,
+        locChuyenKyChains,
     };
 }
 
-/**
- * Computes structural multi-plate Cung Can Phi Hóa overlaps across
- * Natal (Bản Mệnh) <-> Đại Vận <-> Lưu Niên, with 4-school comparison
- * (`NAM_PHAI`, `TRUNG_CHAU`, `BAC_PHAI`, `KHAM_THIEN`) and strict WITHHELD/D-7 locks.
- */
-export function evaluateMultiPlatePhiTinhInteractions(rawChart, rawTemporalInput, rawOptions = {}) {
-    if (arguments.length > 3) {
-        return buildBlockedResult('EXTRA_ARGUMENTS_FORBIDDEN');
-    }
-    return evaluateMultiPlatePhiTinhInteractionsWithContext(rawChart, rawTemporalInput, rawOptions, undefined);
-}
-
-/**
- * Call-scoped context-reusing variant of `evaluateMultiPlatePhiTinhInteractions` (#983).
- * Shares validated natal cast and viewDate conversion via `TemporalEvalContext` with zero global mutable cache.
- */
-export function evaluateMultiPlatePhiTinhInteractionsWithContext(
+function evaluateMultiPlateCore(
     rawChart,
     rawTemporalInput,
     rawOptions = {},
     ctxHandle = undefined,
+    { allowExplicitAgeOverride = false } = {},
 ) {
-    if (arguments.length > 4) {
-        return buildBlockedResult('EXTRA_ARGUMENTS_FORBIDDEN');
-    }
-
     const optRes = validateOptions(rawOptions);
     if (!optRes.ok) {
         return buildBlockedResult(optRes.reasonCode, {
@@ -931,9 +1052,12 @@ export function evaluateMultiPlatePhiTinhInteractionsWithContext(
         });
     }
 
-    const tempRes = validateTemporalInput(rawTemporalInput);
+    const tempRes = validateTemporalInput(rawTemporalInput, {
+        maxNominalAge: allowExplicitAgeOverride ? 125 : 120,
+    });
     if (!tempRes.ok) {
         return buildBlockedResult(tempRes.reasonCode, {
+            ...(tempRes.status ? { status: tempRes.status } : {}),
             ...(tempRes.spoofKeys?.length ? { rejectedSpoofKeys: tempRes.spoofKeys } : {}),
         });
     }
@@ -975,30 +1099,44 @@ export function evaluateMultiPlatePhiTinhInteractionsWithContext(
         typeof luuNienRes.ln1NatalFunctionId !== 'string' || !luuNienRes.ln1NatalFunctionId) {
         return buildBlockedResult('LUU_NIEN_OVERLAY_INCOMPLETE');
     }
-    if (viewDate.year < birthInput.year ||
-        (viewDate.year === birthInput.year && (viewDate.month < birthInput.month ||
-            (viewDate.month === birthInput.month && viewDate.day < birthInput.day)))) {
+    const viewUtcMs = Date.UTC(viewDate.year, viewDate.month - 1, viewDate.day);
+    const birthUtcMs = Date.UTC(birthInput.year, birthInput.month - 1, birthInput.day);
+    if (viewUtcMs < birthUtcMs) {
         return buildBlockedResult('VIEW_DATE_BEFORE_BIRTH');
     }
 
-    const nominalAge = luuNienRes.nominalAge;
-    if (!Number.isSafeInteger(nominalAge) || nominalAge < 1 || nominalAge > 120) {
+    const derivedNominalAge = luuNienRes.nominalAge;
+    const effectiveNominalAge = allowExplicitAgeOverride && explicitNominalAge !== undefined
+        ? explicitNominalAge
+        : derivedNominalAge;
+
+    if (!allowExplicitAgeOverride) {
+        if (!Number.isSafeInteger(derivedNominalAge) || derivedNominalAge < 1 || derivedNominalAge > 120) {
+            return buildBlockedResult('INVALID_NOMINAL_AGE');
+        }
+        if (explicitNominalAge !== undefined && explicitNominalAge !== derivedNominalAge) {
+            return buildBlockedResult('NOMINAL_AGE_VIEW_DATE_MISMATCH');
+        }
+    } else if (!Number.isSafeInteger(effectiveNominalAge) || effectiveNominalAge < 1 || effectiveNominalAge > 125) {
         return buildBlockedResult('INVALID_NOMINAL_AGE');
     }
-    if (explicitNominalAge !== undefined && explicitNominalAge !== nominalAge) {
-        return buildBlockedResult('NOMINAL_AGE_VIEW_DATE_MISMATCH');
-    }
 
-    // 3. Resolve Đại Vận profile for `nominalAge` reusing the same call-scoped temporal context.
-    const daiVanRes = evaluateDaiVanAndTrangSinhProfileWithContext(birthInput, { nominalAge }, evalCtx);
+    // 3. Resolve Đại Vận profile for `effectiveNominalAge` reusing the same call-scoped temporal context.
+    const daiVanRes = evaluateDaiVanAndTrangSinhProfileWithContext(
+        birthInput,
+        effectiveNominalAge <= 120 ? { nominalAge: effectiveNominalAge } : undefined,
+        evalCtx,
+    );
     if (!daiVanRes.ok) {
         return buildBlockedResult(daiVanRes.reasonCode ?? 'DAI_VAN_PROFILE_FAILED');
     }
 
-    const dvAtAge = daiVanRes.requestedAgeComparison;
+    const dvAtAge = effectiveNominalAge <= 120
+        ? daiVanRes.requestedAgeComparison
+        : daiVanRes.periods.find((p) => effectiveNominalAge >= p.startAge && effectiveNominalAge <= p.endAge) ?? null;
     if (!dvAtAge || dvAtAge.dv4Status !== 'branch_placed' || !dvAtAge.dv4DecadeStem) {
         return buildBlockedResult(dvAtAge?.dv4Reason ?? 'DAI_VAN_BEFORE_FIRST_PERIOD_OR_UNPLACED', {
-            nominalAge,
+            nominalAge: effectiveNominalAge,
         });
     }
 
@@ -1017,7 +1155,7 @@ export function evaluateMultiPlatePhiTinhInteractionsWithContext(
         luuNienBranchId: luuNienRes.ln1BranchId,
         luuNienBranchName: luuNienRes.ln1BranchName,
         luuNienNatalFunctionId: luuNienRes.ln1NatalFunctionId,
-        nominalAge,
+        nominalAge: effectiveNominalAge,
         viewDate,
     };
 
@@ -1032,6 +1170,8 @@ export function evaluateMultiPlatePhiTinhInteractionsWithContext(
     const kySignatures = new Set(MULTI_PLATE_SCHOOL_IDS.map((s) => serialize(bySchool[s].songKyOverlaps)));
     const locSignatures = new Set(MULTI_PLATE_SCHOOL_IDS.map((s) => serialize(bySchool[s].songLocOverlaps)));
     const chainSignatures = new Set(MULTI_PLATE_SCHOOL_IDS.map((s) => serialize(bySchool[s].tuHoaTriggerChains)));
+    const locTuyKyTauSignatures = new Set(MULTI_PLATE_SCHOOL_IDS.map((s) => serialize(bySchool[s].locTuyKyTauOverlaps)));
+    const locChuyenKySignatures = new Set(MULTI_PLATE_SCHOOL_IDS.map((s) => serialize(bySchool[s].locChuyenKyChains)));
 
     const baseline = bySchool.NAM_PHAI;
 
@@ -1048,7 +1188,10 @@ export function evaluateMultiPlatePhiTinhInteractionsWithContext(
                 palaceStems: palaceStemsRes.palaces,
             },
             daiVan: {
-                nominalAge,
+                nominalAge: effectiveNominalAge,
+                ...(allowExplicitAgeOverride
+                    ? { ageOrigin: explicitNominalAge !== undefined ? 'EXPLICIT_OVERRIDE' : 'VIEW_DATE_DERIVED' }
+                    : {}),
                 branchId: stemsAndAnchors.daiVanBranchId,
                 branchName: stemsAndAnchors.daiVanBranchName,
                 natalFunctionId: stemsAndAnchors.daiVanNatalFunctionId,
@@ -1074,7 +1217,59 @@ export function evaluateMultiPlatePhiTinhInteractionsWithContext(
             allSchoolsAgreeSongKy: kySignatures.size === 1,
             allSchoolsAgreeSongLoc: locSignatures.size === 1,
             allSchoolsAgreeTuHoaTriggerChains: chainSignatures.size === 1,
+            allSchoolsAgreeLocTuyKyTau: locTuyKyTauSignatures.size === 1,
+            allSchoolsAgreeLocChuyenKy: locChuyenKySignatures.size === 1,
+            referenceLocTuyKyTauOverlaps: baseline.locTuyKyTauOverlaps,
+            referenceLocChuyenKyChains: baseline.locChuyenKyChains,
             bySchool,
         },
+    });
+}
+
+/**
+ * Computes structural multi-plate Cung Can Phi Hóa overlaps across
+ * Natal (Bản Mệnh) <-> Đại Vận <-> Lưu Niên, with 4-school comparison
+ * (`NAM_PHAI`, `TRUNG_CHAU`, `BAC_PHAI`, `KHAM_THIEN`) and strict WITHHELD/D-7 locks.
+ */
+export function evaluateMultiPlatePhiTinhInteractions(rawChart, rawTemporalInput, rawOptions = {}) {
+    if (arguments.length > 3) {
+        return buildBlockedResult('EXTRA_ARGUMENTS_FORBIDDEN');
+    }
+    return evaluateMultiPlatePhiTinhInteractionsWithContext(rawChart, rawTemporalInput, rawOptions, undefined);
+}
+
+/**
+ * Call-scoped context-reusing variant of `evaluateMultiPlatePhiTinhInteractions` (#983).
+ * Shares validated natal cast and viewDate conversion via `TemporalEvalContext` with zero global mutable cache.
+ */
+export function evaluateMultiPlatePhiTinhInteractionsWithContext(
+    rawChart,
+    rawTemporalInput,
+    rawOptions = {},
+    ctxHandle = undefined,
+) {
+    if (arguments.length > 4) {
+        return buildBlockedResult('EXTRA_ARGUMENTS_FORBIDDEN');
+    }
+    return evaluateMultiPlateCore(rawChart, rawTemporalInput, rawOptions, ctxHandle, {
+        allowExplicitAgeOverride: false,
+    });
+}
+
+/**
+ * Overlay-only variant supporting explicit Đại Vận span `nominalAge` override (up to `cucNumber + 119`).
+ * Strictly preserves `evaluateMultiPlatePhiTinhInteractions` mismatch/1..120 contract for direct callers.
+ */
+export function evaluateMultiPlatePhiTinhInteractionsForOverlay(
+    rawChart,
+    rawTemporalInput,
+    rawOptions = {},
+    ctxHandle = undefined,
+) {
+    if (arguments.length > 4) {
+        return buildBlockedResult('EXTRA_ARGUMENTS_FORBIDDEN');
+    }
+    return evaluateMultiPlateCore(rawChart, rawTemporalInput, rawOptions, ctxHandle, {
+        allowExplicitAgeOverride: true,
     });
 }
