@@ -550,6 +550,12 @@
       "why": "imports domainContracts/contracts.js to audit supporting-star owner decision path readiness"
     },
     {
+      "path": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "kind": "file",
+      "category": "authority",
+      "why": "imports domainContracts/contracts.js (D3_PROFILE_ORDER) and d3TuHoa.js for fail-closed Phase C/4 76-formation W1-extended catalog gating"
+    },
+    {
       "path": "backend/src/routes/starRoutes.js",
       "kind": "file",
       "category": "release",

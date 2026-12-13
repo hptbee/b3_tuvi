@@ -307,7 +307,9 @@ test('production reachability: exactly the reviewed edges reach the domain-contr
     const AUTH_EXEC = 'backend/src/knowledge/semantics/autonomousAuthority/executor.js';
     const AUTH_POLICY = 'backend/src/knowledge/semantics/autonomousAuthority/policyEngine.js';
     const AUTH_SCHEMA = 'backend/src/knowledge/semantics/autonomousAuthority/schema.js';
-    assert.deepEqual(importers.sort(), [APP, AUTH_ADAPTERS, AUTH_EXEC, AUTH_POLICY, AUTH_SCHEMA, BATCH, EXEC, INPUTS, P2ENC, P3PILOT, PSUCC, QSUCC, RUNTIME, SHARED_ADV_STRUCT, SHARED_TEMPORAL_DISPLAY, SHARED_TINH_HE, SHARED_TU_HOA, SYNTH, SYNTH_SEC, TEMPORAL, TEMPORAL_OVERLAY_PREVIEW, TEMPORAL_PREVIEW].sort());
+    // catalogW1Ext.js reads only pure D3_PROFILE_ORDER and read-only D3_CONTRACT/tuHoa pins (no authority loader/minter).
+    const CATALOG_W1_EXT = 'backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js';
+    assert.deepEqual(importers.sort(), [APP, AUTH_ADAPTERS, AUTH_EXEC, AUTH_POLICY, AUTH_SCHEMA, BATCH, CATALOG_W1_EXT, EXEC, INPUTS, P2ENC, P3PILOT, PSUCC, QSUCC, RUNTIME, SHARED_ADV_STRUCT, SHARED_TEMPORAL_DISPLAY, SHARED_TINH_HE, SHARED_TU_HOA, SYNTH, SYNTH_SEC, TEMPORAL, TEMPORAL_OVERLAY_PREVIEW, TEMPORAL_PREVIEW].sort());
     assert.deepEqual([...readFileSync(join(root, SHARED_TINH_HE), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]),
         ['../domainContracts/authority.js', '../domainContracts/contracts.js'], SHARED_TINH_HE);
     assert.deepEqual([...readFileSync(join(root, SHARED_TINH_HE), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/authority\.js['"]/g)].map((m) => m[1].split(',').map((s) => s.trim()).sort()),
@@ -380,11 +382,17 @@ test('production reachability: exactly the reviewed edges reach the domain-contr
         ['d245Authority'], P3PILOT);
     assert.deepEqual([...readFileSync(join(root, P3PILOT), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/d2FormationAuthority\.js['"]/g)].map((m) => m[1].trim()),
         ['applyD2Policy, d2UnitEligibility, definitionDigestV1'], P3PILOT);
+    assert.deepEqual([...readFileSync(join(root, CATALOG_W1_EXT), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]),
+        ['../domainContracts/contracts.js', '../domainContracts/d3TuHoa.js'], CATALOG_W1_EXT);
+    assert.deepEqual([...readFileSync(join(root, CATALOG_W1_EXT), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/contracts\.js['"]/g)].map((m) => m[1].trim()),
+        ['D3_PROFILE_ORDER'], CATALOG_W1_EXT);
+    assert.deepEqual([...readFileSync(join(root, CATALOG_W1_EXT), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/d3TuHoa\.js['"]/g)].map((m) => m[1].split(',').map((s) => s.trim()).sort()),
+        [['D3_CONTRACT', 'carriersByProfile', 'profilePinsProblem']], CATALOG_W1_EXT);
     assert.deepEqual([...readFileSync(join(root, AUTH_EXEC), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/authorityV2\.js['"]/g)].map((m) => m[1].trim()),
         ['V2_GENESIS_SHA256, V2_GENESIS_PATH, V2_PINS_PATH'], AUTH_EXEC);
     assert.deepEqual([...readFileSync(join(root, AUTH_POLICY), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/authorityV2\.js['"]/g)].map((m) => m[1].trim()),
         ['V2_GENESIS_SHA256, parseV2Genesis, parseV2ScopeExtension'], AUTH_POLICY);
-    for (const f of [INPUTS, P2ENC, P3PILOT, PSUCC, QSUCC, SYNTH, SYNTH_SEC, TEMPORAL, AUTH_ADAPTERS, AUTH_EXEC, AUTH_POLICY, AUTH_SCHEMA]) assert.ok(!/domainContracts\/(authority|loadAuthority|loadAuthorityV2|authorityCombined|simulation|delegatedDecision)\.js/.test(readFileSync(join(root, f), 'utf8')), `${f} takes no authority code`);
+    for (const f of [INPUTS, P2ENC, P3PILOT, PSUCC, QSUCC, SYNTH, SYNTH_SEC, TEMPORAL, AUTH_ADAPTERS, AUTH_EXEC, AUTH_POLICY, AUTH_SCHEMA, CATALOG_W1_EXT]) assert.ok(!/domainContracts\/(authority|loadAuthority|loadAuthorityV2|authorityCombined|simulation|delegatedDecision)\.js/.test(readFileSync(join(root, f), 'utf8')), `${f} takes no authority code`);
     // Neither routes, app.js, nor server.js may import autonomousAuthority/.
     for (const f of files) {
         const r = rel(f);

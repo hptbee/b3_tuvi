@@ -1,0 +1,234 @@
+{
+  "schema": "b3.phase4-stabilization-census/1",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "claimedReleasedDelta": 0,
+  "scoring": "NONE",
+  "netting": false,
+  "baselineBranchRef": "origin/main@407fac23",
+  "workstream": "Phase 4 WS-A Stabilization & Governance Audit",
+  "classificationTaxonomy": [
+    "Genuine implementation defect",
+    "Genuine editorial defect",
+    "Obsolete test expectation",
+    "Environment limitation",
+    "Explicitly deferred requirement"
+  ],
+  "summaryByCategory": {
+    "Genuine implementation defect": 10,
+    "Genuine editorial defect": 1,
+    "Obsolete test expectation": 7,
+    "Environment limitation": 0,
+    "Explicitly deferred requirement": 2
+  },
+  "summarySecondaryCategories": {
+    "Environment limitation": 1,
+    "Obsolete test expectation": 1
+  },
+  "totalFindings": 20,
+  "findings": [
+    {
+      "id": "CENSUS-01",
+      "target": "backend/test/p3FormationPilotFdP328.test.mjs",
+      "category": "Genuine implementation defect",
+      "secondaryCategory": null,
+      "resolutionState": "RESOLVED_IN_WS_A",
+      "observedBehavior": "Keep-alive HTTP connection reuse triggered TypeError: fetch failed (ECONNRESET) at Control 6 after synchronous createPublishedP2Executor calls.",
+      "rootCause": "Unclosed keep-alive sockets across sequential local HTTP server bursts inside controls 8 and 9.",
+      "actionTakenOrRequired": "Added connection: 'close' on local fetch helpers and server.closeAllConnections?.() in t.after; verified 9/9 PASS (EXIT=0)."
+    },
+    {
+      "id": "CENSUS-02",
+      "target": "backend/test/supportingIdentityPlacementAudit.test.mjs",
+      "category": "Genuine implementation defect",
+      "secondaryCategory": null,
+      "resolutionState": "RESOLVED_IN_WS_A",
+      "observedBehavior": "Brightness isolation regex matched explicit 'SB_ZZ quarantined' / 'SB_ZZ quarantine' disclosure comments in contracts.js and sharedTinhHeRuntime.js.",
+      "rootCause": "Regex \\bSB_ZZ\\b did not strip explicit quarantine disclosure phrases before scanning for leaked identifiers.",
+      "actionTakenOrRequired": "Stripped /\\bSB_ZZ\\s+quarantined?\\b/g in test audit without altering contracts.js or sharedTinhHeRuntime.js; verified 5/5 PASS (EXIT=0)."
+    },
+    {
+      "id": "CENSUS-03",
+      "target": "scripts/trust/trust-roots.json + docs/planning/OD_M1_FINAL_DECISIONS.md",
+      "category": "Genuine implementation defect",
+      "secondaryCategory": null,
+      "resolutionState": "RESOLVED_IN_WS_A",
+      "observedBehavior": "trust-roots.test.mjs and anti3P1RemediationAdversarial.test.mjs (WS-C) failed reporting backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js as an uncovered authority importer.",
+      "rootCause": "PR #1081 introduced catalogW1Ext.js importing domainContracts/{contracts.js, d3TuHoa.js} without registering it in trust-roots.json and OD_M1_FINAL_DECISIONS.md.",
+      "actionTakenOrRequired": "Registered catalogW1Ext.js (category: authority) in trust-roots.json and synced the OD_M1_FINAL_DECISIONS.md pathspec block; verified 11/11 and 24/24 PASS (EXIT=0)."
+    },
+    {
+      "id": "CENSUS-04",
+      "target": "backend/test/fixtures/m2-vu-khuc.engine-cast.json",
+      "category": "Genuine implementation defect",
+      "secondaryCategory": null,
+      "resolutionState": "RESOLVED_IN_WS_A",
+      "observedBehavior": "m2VuKhucFixtures.test.mjs failed deterministic fixture comparison on v3Execution.js input SHA-256.",
+      "rootCause": "PR #1081 updated v3Execution.js lifecycle wiring without regenerating backend/test/fixtures/m2-vu-khuc.engine-cast.json.",
+      "actionTakenOrRequired": "Regenerated m2-vu-khuc.engine-cast.json via buildM2VuKhucFixtures.mjs --write; verified 3/3 PASS (EXIT=0)."
+    },
+    {
+      "id": "CENSUS-05",
+      "target": "backend/test/backendHardening.test.mjs",
+      "category": "Genuine implementation defect",
+      "secondaryCategory": null,
+      "resolutionState": "RESOLVED_IN_WS_A",
+      "observedBehavior": "Static semanticsLines(SERVED_V3) assertion at line 297 failed on v3Execution.js:24 (evaluateDynamicFormationLifecycle).",
+      "rootCause": "PR #1081 added evaluateDynamicFormationLifecycle import from ../semantics/formationsV3/lifecycleEngine.js in v3Execution.js without updating the reviewed SERVED_V3 allowlist.",
+      "actionTakenOrRequired": "Audited lifecycleEngine.js (zero backend/private imports, zero unapproved prose) and added exact v3Execution.js:24 import line to SERVED_V3; verified 10/10 PASS (EXIT=0)."
+    },
+    {
+      "id": "CENSUS-06",
+      "target": "backend/test/domainContractsTrust.test.mjs",
+      "category": "Genuine implementation defect",
+      "secondaryCategory": null,
+      "resolutionState": "RESOLVED_IN_WS_A",
+      "observedBehavior": "Production domainContracts importer set assertion at line 310 failed on catalogW1Ext.js.",
+      "rootCause": "PR #1081 added read-only imports of contracts.js (D3_PROFILE_ORDER) and d3TuHoa.js (D3_CONTRACT, carriersByProfile, profilePinsProblem) in catalogW1Ext.js without updating the exact importer allowlist.",
+      "actionTakenOrRequired": "Audited zero authority loader/minter usage and added CATALOG_W1_EXT plus exact module/symbol assertions to domainContractsTrust.test.mjs; verified 9/9 PASS (EXIT=0)."
+    },
+    {
+      "id": "CENSUS-07",
+      "target": "backend/test/tuHoaProfile.test.mjs",
+      "category": "Genuine implementation defect",
+      "secondaryCategory": null,
+      "resolutionState": "RESOLVED_IN_WS_A",
+      "observedBehavior": "T-12 reported catalogW1Ext.js and sharedTuHoaPhiTinhRuntime.js as unexempted tuHoaProfiles consumers.",
+      "rootCause": "Shared read-only Tu Hoa consumers added after PR #935 were not listed alongside wave2ThatSat19IsolatedSuccessor.js in T-12.",
+      "actionTakenOrRequired": "Audited read-only usage (RUNTIME_ENGINE untouched, zero public route exposure) and added explicit guarded T-12 exemptions; verified 15/15 PASS (EXIT=0)."
+    },
+    {
+      "id": "CENSUS-08",
+      "target": "backend/src/interpretation/derivedMajorBasis.js",
+      "category": "Genuine implementation defect",
+      "secondaryCategory": null,
+      "resolutionState": "RESOLVED_IN_WS_A_ADDITIVE",
+      "observedBehavior": "Wave 26 frozen multiLevelSynthesisV26.js classified MAJOR_LEVELC_DERIVED_UNIT_IDS (MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01) under classical_rule instead of derived_rule.",
+      "rootCause": "Wave 26 synthesis module predated the 8 clean-room Major Level-C derived units and is SHA-pinned frozen.",
+      "actionTakenOrRequired": "Left multiLevelSynthesisV26.js and Wave 26 frozen artifacts completely untouched at origin/main; implemented pure non-private derivedMajorBasis.js classifying all 8 units as derived_rule with explicit_rule > derived_rule precedence, verified in phase4TrineDisclosureReviewReady.test.mjs."
+    },
+    {
+      "id": "CENSUS-09",
+      "target": "backend/test/m6TemporalObservation.test.mjs",
+      "category": "Genuine implementation defect",
+      "secondaryCategory": null,
+      "resolutionState": "RESOLVED_AT_55ABCB6D_VERIFIED",
+      "observedBehavior": "Previously failed with V8 heap exhaustion when canonical JSON unfolded shared synthesis subtrees (~198 MB).",
+      "rootCause": "Unmemoized recursive canonical stringification across DAG-shared bridge subtrees.",
+      "actionTakenOrRequired": "Commit 55abcb6d introduced DAG-memoized streaming canonical SHA-256; verified 2/2 PASS solo (EXIT=0)."
+    },
+    {
+      "id": "CENSUS-10",
+      "target": "scripts/planning/build-chinhtinh-coverage.mjs --check",
+      "category": "Genuine implementation defect",
+      "secondaryCategory": null,
+      "resolutionState": "OPEN_DEFERRED_TO_PLANNING_TOOLING",
+      "observedBehavior": "Exits 1 with COVERAGE CLASS VALIDATION FAILED: LEFT_UNMAPPED reports unmapped scope.leftUnresolved entries across Scope-005 .ai-delegated.v2.json records.",
+      "rootCause": "LEFT_RULES lookup table in build-chinhtinh-coverage.mjs was not updated when Scope-005 delegated decision records introduced new leftUnresolved text strings.",
+      "actionTakenOrRequired": "Left unmodified in WS-A (out of runtime/editorial scope); requires explicit LEFT_RULES mapping in a planning tooling maintenance pass."
+    },
+    {
+      "id": "CENSUS-11",
+      "target": "backend/test/v3TrineDisclosure.test.mjs",
+      "category": "Genuine editorial defect",
+      "secondaryCategory": null,
+      "resolutionState": "STAGED_INERT_PENDING_AI_QA_AND_REVIEW",
+      "observedBehavior": "Fails 2 of 9 tests (7/9 pass, 2 fail): 3 hard MDC-P2SETS/1#P2-SISHA defects (P2:thai_duong:huynh_de:1, P2:thai_duong:tu_tuc:1, P2:thai_am:phu_the:1) lacking tam hợp non-evaluation disclosure and 1 newOffender (P2:thai_duong:tat_ach:2) lacking opposite-palace and tam hợp non-evaluation disclosures.",
+      "rootCause": "PR #1074 authored those 4 major-b1-explicit-5.1 exclusionVi fields without complete trine/opposite non-evaluation disclosure sentences; all 4 currently hold approved carbon-high-editorial ledger entries.",
+      "actionTakenOrRequired": "Staged non-fabricating post_release_correction bundle (V3-QA-348..351 / REVISIONS-46) in docs/engineering/release-preparation/trine-disclosure-pr1074-remediation/ and verified prepared records via phase4TrineDisclosureReviewReady.test.mjs; live v3-release.v1.json stays untouched until Argon dispatches genuine gemini-4-carbon-high QA + editorial review sessions."
+    },
+    {
+      "id": "CENSUS-12",
+      "target": "scripts/verification/local-gate.test.mjs",
+      "category": "Obsolete test expectation",
+      "secondaryCategory": null,
+      "resolutionState": "RESOLVED_IN_WS_A",
+      "observedBehavior": "Test 24 (Test 35 in combined tooling runner) asserted flat readdirSync('backend/test/') equality with BACKEND_REGISTRY.",
+      "rootCause": "Pre-Wave-25 test did not reflect external ../docs runner entries, 102 intentionally excluded extended_research .test.mjs suites (72 active_research_verifier + 21 historical_snapshot + 9 pr_branch_scoped_guard, plus 71 helpers/fixtures = 173 total lane: null entries), or single-writer registration deferral of pre-integration workstream tests.",
+      "actionTakenOrRequired": "Updated canonical runner completeness test to enforce duplicate-free validateRegistry(), zero dropped Wave 25 baseline/live-v2 suites, strict non-excluded backend/test/**/*.test.mjs registration in runTests.mjs (excluding only the 102 Wave 25 extended_research suites — closing the unregistered+unclassified loophole), and verifyWave25LiveV2() parity; with phase4TrineDisclosureReviewReady.test.mjs registered (CENSUS-20 resolved), local-gate.test.mjs passes 24/24 and trust-roots.test.mjs passes 11/11."
+    },
+    {
+      "id": "CENSUS-13",
+      "target": "backend/test/anti3Wave25IntegrationCacheAndReadiness.test.mjs",
+      "category": "Obsolete test expectation",
+      "secondaryCategory": null,
+      "resolutionState": "OPEN_FROZEN_HISTORICAL_SNAPSHOT",
+      "observedBehavior": "Fails on runLiveHttpIsolationGuard (noGeneralStarSubstitution when unreleasedCell is null), domainHoldsD2D3NonNatalD4D5D7StrictlyInactive, and frozen Wave 25 artifact JSON parity.",
+      "rootCause": "Asserts pre-Scope-004/pre-168-completion Wave 25 world state (before D-2/D-4/D-7 decisions and 168/168 Major + 926/926 Supporting reachability closed).",
+      "actionTakenOrRequired": "Left Wave 25 snapshot untouched per plan; covered live via Scope-004/005 and Phase 4 suites."
+    },
+    {
+      "id": "CENSUS-14",
+      "target": "backend/test/m6m7Wave14Remediation.test.mjs",
+      "category": "Obsolete test expectation",
+      "secondaryCategory": null,
+      "resolutionState": "OPEN_FROZEN_HISTORICAL_SNAPSHOT",
+      "observedBehavior": "Fails 2 of 7 subtests: subtest 4 asserts chartWideCountervailingPairs.length === 7 and [] groups; subtest 7 runs verify-anti1-patch.mjs which fails git apply on releasedSynthesisWave5.test.mjs and wave6ProductIntegration.test.mjs.",
+      "rootCause": "Pinned to Wave 14 237-unit release counts and pre-Wave-16 test file line contexts; superseded by m6m7LiveSuccessor.test.mjs.",
+      "actionTakenOrRequired": "Left Wave 14 historical snapshot untouched; live M6/M7 parity verified by m6m7LiveSuccessor.test.mjs."
+    },
+    {
+      "id": "CENSUS-15",
+      "target": "backend/test/m6m7Wave15SharedIntegration.test.mjs",
+      "category": "Obsolete test expectation",
+      "secondaryCategory": null,
+      "resolutionState": "OPEN_FROZEN_HISTORICAL_SNAPSHOT",
+      "observedBehavior": "Fails 2 of 3 tests (1/3 pass, 2 fail): subtest 2 asserts Wave 15 237-unit chartWideCountervailingPairs.length === 7 and subtest 3 runs verifyAnti1HandoffPatch() failing git apply.",
+      "rootCause": "Pinned to pre-168-completion release counts and historical patch diff context; superseded by m6m7LiveSuccessor.test.mjs.",
+      "actionTakenOrRequired": "Left Wave 15 snapshot untouched; live M6/M7 parity verified by m6m7LiveSuccessor.test.mjs."
+    },
+    {
+      "id": "CENSUS-16",
+      "target": "backend/test/anti3Wave24IntegrationAndQa.test.mjs",
+      "category": "Obsolete test expectation",
+      "secondaryCategory": "Environment limitation",
+      "resolutionState": "OPEN_FROZEN_HISTORICAL_SNAPSHOT",
+      "observedBehavior": "Timed out at 600s (EXIT=-1) under concurrent VM load; structurally also asserts pre-Scope-004 d2D4D5D7StrictlyInactive, unreleasedCell !== null, and frozen Wave 24 JSON parity.",
+      "rootCause": "Heavy full-corpus + HTTP + M6 benchmark harness encounters 600s CPU contention on shared devbox AND asserts pre-Scope-004/pre-168-completion Wave 24 state.",
+      "actionTakenOrRequired": "Left Wave 24 snapshot untouched; Wave 26 live equivalents pass cleanly."
+    },
+    {
+      "id": "CENSUS-17",
+      "target": "backend/test/anti3Wave24PhiTinhTemporal.test.mjs",
+      "category": "Obsolete test expectation",
+      "secondaryCategory": null,
+      "resolutionState": "OPEN_FROZEN_HISTORICAL_SNAPSHOT",
+      "observedBehavior": "Passes 16/17 subtests (all D01-D05, E01-E07, F01-F09, and 17/17 #989 live witnesses); fails only subtest 4.4 (wave24-phitinh-temporal-audit.v1.json drifted from deterministic build).",
+      "rootCause": "Frozen Wave 24 audit JSON precedes Wave 25/26/Phase 4 updates to backend/private/phiTinh/.",
+      "actionTakenOrRequired": "Left frozen Wave 24 snapshot untouched; live Tứ Hóa/Phi Tinh/temporal invariants verified by wave26AdvancedPhase2Verifiers and phase4TemporalAndTuHoaIntelligence."
+    },
+    {
+      "id": "CENSUS-18",
+      "target": "scripts/research/validate-research.mjs",
+      "category": "Explicitly deferred requirement",
+      "secondaryCategory": "Obsolete test expectation",
+      "resolutionState": "DEFERRED_PER_OWNER_DIRECTIVE_2026_11_01",
+      "observedBehavior": "Exits 1 with 12 problems (10 post-freeze research files lacking M1 freeze hashes + 2 modified frozen research files: supporting-giai-than/engine-controls.json, supporting-luu-ha-pha-toai/build-pins.mjs).",
+      "rootCause": "M1 attestation/provenance freeze-ledger updates were explicitly deferred under Owner directive 2026-11-01 while Phase B/C/Tier-1 research files advanced.",
+      "actionTakenOrRequired": "Report as deferred M1 research-freeze gate; live V3 release and ledger checks (buildV3Release.mjs --check, check-star-ledger.mjs) remain green."
+    },
+    {
+      "id": "CENSUS-19",
+      "target": "backend/test/starRuntimePackaging.test.mjs (deploy/* & .dockerignore boundary)",
+      "category": "Explicitly deferred requirement",
+      "secondaryCategory": null,
+      "resolutionState": "DEFERRED_PER_OWNER_DIRECTIVE_2026_11_02",
+      "observedBehavior": "Inspects deploy/backend.Dockerfile COPY lists and .dockerignore boundaries for Docker container packaging.",
+      "rootCause": "Docker, container-image packaging, staging/deployment, and deploy/* edits are explicitly DEFERRED per Owner directive 2026-11-02.",
+      "actionTakenOrRequired": "NOT_RUN — Docker DEFERRED; deploy/* and .dockerignore preserved untouched."
+    },
+    {
+      "id": "CENSUS-20",
+      "target": "backend/test/wave25TestCompleteness.test.mjs + backend/test/fixtureClasses.test.mjs + scripts/verification/local-gate.test.mjs (intermediate pre-registration state on affb2ba7)",
+      "category": "Obsolete test expectation",
+      "secondaryCategory": null,
+      "resolutionState": "RESOLVED_IN_WS_A",
+      "observedBehavior": "All 3 passed on origin/main@407fac23 (this was an intermediate pre-registration state on commit affb2ba7, not a baseline failure on 407fac23); prior to registering the new WS-A suite, they failed strictly only on unregistered phase4TrineDisclosureReviewReady.test.mjs.",
+      "rootCause": "Three-Anti single-writer workflow deferred runTests.mjs and TEST_FIXTURES.md updates on affb2ba7 until PR-A integration registration.",
+      "actionTakenOrRequired": "Registered test/phase4TrineDisclosureReviewReady.test.mjs in backend/scripts/runTests.mjs:437 and docs/engineering/TEST_FIXTURES.md:926 on anti1/p4-ws-a-stabilization; wave25TestCompleteness.test.mjs (5/5), fixtureClasses.test.mjs (PASS), and scripts/verification/local-gate.test.mjs (24/24) all pass cleanly."
+    }
+  ]
+}

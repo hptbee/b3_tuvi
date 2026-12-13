@@ -315,6 +315,7 @@ try {
             "import {TRUSTED_FORMATION_CONVENTIONS,TRUSTED_FORMATION_DEFINITIONS} from '../semantics/formationsV3/catalogV1.js';",
             "import {FORMATION_DEFINITIONS_W1_PURE_7,loadW1FormationSources,evaluateW1Formation} from '../semantics/formationsV3/catalogW1.js';",
             "import {publicFormationLifecycleFor} from '../semantics/formationsV3/formationLifecycleMetadata.js';",
+            "import {evaluateDynamicFormationLifecycle} from '../semantics/formationsV3/lifecycleEngine.js';",
             "import {prepareFormationChart} from '../semantics/formationsV3/chartFacts.js';",
             "import {evaluateFormation} from '../semantics/formationsV3/evaluate.js';",
             "import {loadFormationSources} from '../semantics/formationsV3/sources.js';",

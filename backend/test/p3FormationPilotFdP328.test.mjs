@@ -435,12 +435,15 @@ test('real HTTP public gateway integration: LIVE RELEASED FD-P3-28 serves Phiế
     server.once('listening', resolve);
     server.once('error', reject);
   });
-  t.after(() => new Promise((resolve) => server.close(resolve)));
+  t.after(() => new Promise((resolve) => {
+    server.closeAllConnections?.();
+    server.close(resolve);
+  }));
 
   const post = async (route, body) => {
     const response = await fetch(`http://127.0.0.1:${server.address().port}${route}`, {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
+      headers: { 'content-type': 'application/json', connection: 'close' },
       body: JSON.stringify(body)
     });
     assert.equal(response.status, 200);
@@ -511,12 +514,15 @@ test('canonical v3Release P3:formation:phiem_thuy_dao_hoa:1 is legitimately RELE
     server.once('listening', resolve);
     server.once('error', reject);
   });
-  t.after(() => new Promise((resolve) => server.close(resolve)));
+  t.after(() => new Promise((resolve) => {
+    server.closeAllConnections?.();
+    server.close(resolve);
+  }));
 
   const postV3 = async (route, body) => {
     const response = await fetch(`http://127.0.0.1:${server.address().port}${route}`, {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
+      headers: { 'content-type': 'application/json', connection: 'close' },
       body: JSON.stringify(body)
     });
     assert.equal(response.status, 200);

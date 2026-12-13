@@ -3,10 +3,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { Writable } from 'node:stream';
 import { parseArgs, observeOutput, classify, runCommand, selectedExit, findNpmCli, commandEnvironment, validateCoverage, dirtyBackendBlocked, readinessFor } from './local-gate.mjs';
 import { buildPlan, BACKEND_REGISTRY, backendAreas } from './local-plan.mjs';
-import { unitTests, integrationTests, serialTests } from '../../backend/scripts/runTests.mjs';
+import { unitTests, integrationTests, serialTests, validateRegistry } from '../../backend/scripts/runTests.mjs';
+import { verifyWave25LiveV2 } from '../../docs/engineering/release-preparation/wave25-test-completeness/verify.mjs';
 import { EOL_FILES } from './eol-audit.mjs';
 import { aggregate } from './local-gate.mjs';
 
@@ -315,8 +317,41 @@ test('parent research base cannot contaminate disposable-repository regressions'
 });
 
 test('every backend test file is registered exactly once in the canonical runner',()=>{
-    const directory = new URL('../../backend/test/', import.meta.url);
-    const actual = fs.readdirSync(directory).filter(file=>file.endsWith('.mjs')).map(file=>`test/${file}`).sort();
     assert.equal(BACKEND_REGISTRY.length, new Set(BACKEND_REGISTRY).size, 'duplicate registrations repeat tests');
-    assert.deepEqual([...BACKEND_REGISTRY].sort(), actual, 'test files must not silently fall outside canonical coverage');
+    const reg = validateRegistry();
+    assert.equal(reg.totalRegistered, BACKEND_REGISTRY.length, 'canonical registry count must match validateRegistry');
+    const pkg = JSON.parse(fs.readFileSync(new URL('../../docs/engineering/release-preparation/wave25-test-completeness/wave25-test-completeness.v1.json', import.meta.url), 'utf8'));
+    const live = JSON.parse(fs.readFileSync(new URL('../../docs/engineering/release-preparation/wave25-test-completeness/wave25-test-completeness.live-v2.json', import.meta.url), 'utf8'));
+    const registered = new Set(BACKEND_REGISTRY);
+    for (const item of pkg.inventory) {
+        if (item.lane !== null) assert.ok(registered.has(item.runnerPath), `mandatory baseline suite dropped from runTests.mjs: ${item.runnerPath}`);
+    }
+    for (const item of live.additions) {
+        assert.ok(registered.has(item.runnerPath), `live-v2 suite dropped from runTests.mjs: ${item.runnerPath}`);
+    }
+    const backendTestDir = fileURLToPath(new URL('../../backend/test/', import.meta.url));
+    const walkTestFiles = (dir, prefix = 'test') => {
+        const out = [];
+        for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+            const rel = `${prefix}/${entry.name}`;
+            if (entry.isDirectory()) out.push(...walkTestFiles(path.join(dir, entry.name), rel));
+            else if (entry.name.endsWith('.test.mjs')) out.push(rel);
+        }
+        return out.sort();
+    };
+    const extendedExclusions = new Set(
+        pkg.inventory
+            .filter(item => item.disposition === 'extended_research' && typeof item.runnerPath === 'string')
+            .map(item => item.runnerPath)
+    );
+    assert.equal(extendedExclusions.size, pkg.afterCounts.extendedResearchSuites, 'extended_research exclusion count must match Wave 25 baseline');
+    const missingFromRegistry = walkTestFiles(backendTestDir).filter(
+        runnerPath => !extendedExclusions.has(runnerPath) && !registered.has(runnerPath)
+    );
+    assert.deepEqual(
+        missingFromRegistry,
+        [],
+        `non-excluded backend test files must not silently fall outside canonical coverage (missing from runTests.mjs: ${missingFromRegistry.join(', ')})`
+    );
+    assert.equal(verifyWave25LiveV2().ok, true, 'Wave 25 live-v2 completeness and TEST_FIXTURES.md parity must hold');
 });
