@@ -1,4 +1,4 @@
-import { memo, useId, useMemo, useRef, useState } from 'react';
+import { memo, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { YEAR_BRANCHES } from './structuredAnalysisContract.js';
 import { mapChart, palaceTitle } from '../tuvi/chartModel.js';
 import { contextualStarId, functionPalaceId } from '../tuvi/contextualInterpretations.js';
@@ -10,6 +10,7 @@ import {
   buildControlledSummaryModel,
   buildFormationLayerModel,
   buildLaiNhanModel,
+  buildPalaceInteractionSummary,
   buildStarSystemSummary,
   buildTemporalDisplayModel,
   buildTuHoaAndFlyingSummary,
@@ -17,6 +18,7 @@ import {
   majorStarsOf,
   supportingStarsOf,
 } from '../tuvi/readingLayers.js';
+import { certaintyLabel, gradeLabel } from '../tuvi/formationModel.js';
 import { mapStarKnowledgeIdentity } from '../tuvi/starKnowledge.js';
 import useStarKnowledge from '../tuvi/useStarKnowledge.js';
 import useV3PublicInterpretations from '../tuvi/useV3PublicInterpretations.js';
@@ -62,6 +64,122 @@ function EpistemicBadge({ badgeId }) {
     <span className={`epistemic-badge epistemic-badge--${badge.tone}`} data-epistemic={badge.id}>
       {badge.label}
     </span>
+  );
+}
+
+function FormationLifecycleBadges({ lifecycle }) {
+  const primary = lifecycle || FORMATION_LIFECYCLE_BADGES.unresolved;
+  const axes = Array.isArray(primary.activeAxes) ? primary.activeAxes : [];
+  const extraAxes = axes.filter((ax) => ax.badge?.id && ax.badge.id !== primary.id);
+  return (
+    <span className="hub-lifecycle-group">
+      <span className={`hub-lifecycle-badge hub-lifecycle--${primary.tone}`}>
+        {primary.label}
+      </span>
+      {extraAxes.map((ax) => (
+        <span key={ax.axis} className={`hub-lifecycle-badge hub-lifecycle--${ax.badge.tone}`}>
+          {ax.badge.label}
+        </span>
+      ))}
+      {primary.hasSimultaneousBreakAndRescue && (
+        <span className="hub-lifecycle-note-pill">
+          Phá Cách &amp; Cứu Giải đồng hiện — không cộng trừ
+        </span>
+      )}
+    </span>
+  );
+}
+
+function PalaceInteractionCard({ interaction, mode, onSwitchLayer }) {
+  if (!interaction) return null;
+  const { cohostingMajors, supportingStars, tamPhuongTuChinh, vcdBorrowing, epistemicBadges } = interaction;
+  const benNames = supportingStars.beneficial.map((s) => s.name);
+  const advNames = supportingStars.adverse.map((s) => s.name);
+  const otherNames = supportingStars.other.map((s) => s.name);
+  const doiCung = tamPhuongTuChinh.doiCung;
+  const tamHop = tamPhuongTuChinh.tamHop || [];
+
+  return (
+    <section
+      className="hub-interaction-summary"
+      aria-label={`Tương tác tại cung ${interaction.palaceTitle}`}
+    >
+      <div className="hub-inline-meta">
+        <p className="hub-section-label hub-interaction-title">
+          Tổng quan tương tác tại cung {interaction.palaceTitle} ({interaction.branchName})
+        </p>
+        <EpistemicBadge badgeId={epistemicBadges.occupancy} />
+      </div>
+      <dl className="hub-facts-grid hub-facts-grid--compact">
+        <div>
+          <dt>Chính tinh đồng cung</dt>
+          <dd>
+            {cohostingMajors.length > 0
+              ? cohostingMajors.map((s) => (s.brightnessLabel ? `${s.name} (${s.brightnessLabel})` : s.name)).join(', ')
+              : 'Vô Chính Diệu (không có chính tinh tọa thủ)'}
+          </dd>
+        </div>
+        <div>
+          <dt>Phụ tinh cùng cung</dt>
+          <dd>
+            {supportingStars.all.length === 0 ? (
+              'Chưa ghi nhận phụ tinh'
+            ) : (
+              <>
+                {benNames.length > 0 && <span>Cát/Phụ: {benNames.join(', ')}. </span>}
+                {advNames.length > 0 && <span>Sát/Bại: {advNames.join(', ')}. </span>}
+                {otherNames.length > 0 && <span>Khác: {otherNames.join(', ')}.</span>}
+              </>
+            )}
+          </dd>
+        </div>
+        <div>
+          <dt>Tam Phương Tứ Chính</dt>
+          <dd>
+            {doiCung
+              ? `Đối cung ${doiCung.title}: ${doiCung.majorStarNames.join(', ') || 'Vô Chính Diệu'}`
+              : 'Đối cung: chưa xác định'}
+            {tamHop.length > 0 && ` · Tam hợp: ${tamHop.map((item) => `${item.title} (${item.majorStarNames.join(', ') || 'VCD'})`).join(' / ')}`}
+          </dd>
+        </div>
+        <div>
+          <dt>Trạng thái Vô Chính Diệu / mượn sao</dt>
+          <dd>
+            <EpistemicBadge badgeId={vcdBorrowing.badgeId} />{' '}
+            <span>{vcdBorrowing.noteVi}</span>
+          </dd>
+        </div>
+      </dl>
+      {typeof onSwitchLayer === 'function' && (
+        <div className="hub-inline-actions">
+          {mode === 'major' && supportingStars.all.length > 0 && (
+            <button
+              type="button"
+              className="secondary-button hub-inline-switch-btn"
+              onClick={() => onSwitchLayer('phu_tinh')}
+            >
+              Xem {supportingStars.all.length} phụ tinh cùng cung →
+            </button>
+          )}
+          {mode === 'supporting' && cohostingMajors.length > 0 && (
+            <button
+              type="button"
+              className="secondary-button hub-inline-switch-btn"
+              onClick={() => onSwitchLayer('chinh_tinh')}
+            >
+              Xem {cohostingMajors.length} chính tinh đồng cung →
+            </button>
+          )}
+          <button
+            type="button"
+            className="secondary-button hub-inline-switch-btn"
+            onClick={() => onSwitchLayer('tam_phuong_tu_chinh')}
+          >
+            Xem chi tiết Tam Phương Tứ Chính
+          </button>
+        </div>
+      )}
+    </section>
   );
 }
 
@@ -131,6 +249,17 @@ function SupportingStarContextualPanel({ star, palace, committedChart, committed
   const uncertain = natalUncertain || batchEntry?.availability === 'not_evaluable' || single.status === 'uncertain';
   const retryFn = batchFailed || batchInvalid ? chartReadings?.retry : single.retry;
   const primaryBadge = interpretations.length > 0 ? badgeForV3Reading(interpretations[0]) : EPISTEMIC_BADGES.unresolved;
+  const distinctRegimeBadges = [];
+  const seenBadgeIds = new Set();
+  for (const item of interpretations) {
+    const b = badgeForV3Reading(item);
+    if (!seenBadgeIds.has(b.id)) {
+      seenBadgeIds.add(b.id);
+      distinctRegimeBadges.push(b);
+    }
+  }
+  const hasExplicit = interpretations.some((item) => item.regime !== 'derived_rule');
+  const hasDerived = interpretations.some((item) => item.regime === 'derived_rule');
 
   if (!star || !palace) {
     return <p className="hub-muted">Không có phụ tinh trong cung đang đối chiếu.</p>;
@@ -140,7 +269,18 @@ function SupportingStarContextualPanel({ star, palace, committedChart, committed
     <div className="hub-star-reading-wrap">
       <div className="hub-inline-meta">
         <strong>{star.name}</strong> tại cung <strong>{palaceTitle(palace)}</strong>
-        <EpistemicBadge badgeId={primaryBadge.id} />
+        {distinctRegimeBadges.length > 0
+          ? distinctRegimeBadges.map((b) => <EpistemicBadge key={b.id} badgeId={b.id} />)
+          : <EpistemicBadge badgeId={primaryBadge.id} />}
+        {interpretations.length > 0 && (
+          <span className="hub-regime-note">
+            {hasExplicit && hasDerived
+              ? 'Gồm cả luận giải theo sách cổ và suy dẫn có kiểm soát (tách biệt với kiến thức chung bên dưới).'
+              : hasDerived
+                ? 'Suy dẫn có kiểm soát — không thay thế nguyên văn sách cổ.'
+                : 'Luận giải theo sách cổ cho sao tại cung này (tách biệt với kiến thức chung bên dưới).'}
+          </span>
+        )}
       </div>
       {loading && <p className="hub-neutral-box" role="status">Đang tải diễn giải đã phát hành...</p>}
       {!loading && invalidResponse && (
@@ -226,6 +366,8 @@ function ElevenLayerReadingHub({
 
   const schoolTabRefs = useRef([]);
   const layerTabRefs = useRef([]);
+  const layerHeadingRef = useRef(null);
+  const pendingFocusHeadingRef = useRef(false);
 
   const activePalacePos = useMemo(() => {
     if (!chart?.palaces) return null;
@@ -273,6 +415,10 @@ function ElevenLayerReadingHub({
     () => getPalaceGeometry(chart, activePalacePos, analysis),
     [chart, activePalacePos, analysis],
   );
+  const palaceInteraction = useMemo(
+    () => buildPalaceInteractionSummary(chart, activePalacePos, analysis),
+    [chart, activePalacePos, analysis],
+  );
   const starSystem = useMemo(
     () => buildStarSystemSummary(chart, activePalacePos),
     [chart, activePalacePos],
@@ -290,18 +436,27 @@ function ElevenLayerReadingHub({
     [chart, chartData?.lunarInfo, schoolView, chartData?.calendar],
   );
   const temporalModel = useMemo(
-    () => buildTemporalDisplayModel(chart, viewYearBranch),
-    [chart, viewYearBranch],
+    () => buildTemporalDisplayModel(chart, viewYearBranch, chartData?.calendar, chartData?.lunarInfo, userInfo),
+    [chart, viewYearBranch, chartData?.calendar, chartData?.lunarInfo, userInfo],
   );
   const controlledSummary = useMemo(
-    () => buildControlledSummaryModel(chart, chartReadings),
-    [chart, chartReadings],
+    () => buildControlledSummaryModel(chart, chartReadings, schoolView, formations),
+    [chart, chartReadings, schoolView, formations],
   );
+
+  useEffect(() => {
+    if (!pendingFocusHeadingRef.current) return;
+    pendingFocusHeadingRef.current = false;
+    layerHeadingRef.current?.focus();
+  }, [activeLayerId, activePalacePos]);
 
   if (!chart || !Object.keys(chart.palaces).length) return null;
 
   const activeSchool = SCHOOL_VIEWS.find((s) => s.id === schoolView) || SCHOOL_VIEWS[0];
-  const activeLayer = READING_LAYERS.find((l) => l.id === activeLayerId) || READING_LAYERS[0];
+  const activeLayerIndex = Math.max(0, READING_LAYERS.findIndex((l) => l.id === activeLayerId));
+  const activeLayer = READING_LAYERS[activeLayerIndex] || READING_LAYERS[0];
+  const prevLayer = activeLayerIndex > 0 ? READING_LAYERS[activeLayerIndex - 1] : null;
+  const nextLayer = activeLayerIndex < READING_LAYERS.length - 1 ? READING_LAYERS[activeLayerIndex + 1] : null;
   const schoolPanelId = `${baseId}-school-panel`;
   const layerPanelId = `${baseId}-layer-panel`;
 
@@ -319,16 +474,47 @@ function ElevenLayerReadingHub({
   const chartWideUncertain = readingsStatus === 'available'
     && chartReadings.availability === 'not_evaluable'
     && !(chartReadings.palaces ?? []).some((p) => (p.readings ?? []).length > 0);
+  const activePalaceReadings = activeFnId && readingsStatus === 'available'
+    ? (chartReadings.palaces?.find((p) => p.palaceId === activeFnId)?.readings || [])
+    : [];
+  const activePalaceReleasedCount = activePalaceReadings.reduce(
+    (sum, r) => sum + (r.availability === 'released' ? (r.interpretations?.length || 0) : 0),
+    0,
+  );
   const activeMajorReading = activeMajorStar && activeFnId && readingsStatus === 'available'
-    ? chartReadings.palaces?.find((p) => p.palaceId === activeFnId)
-      ?.readings?.find((r) => r.selection?.starId === contextualStarId(activeMajorStar)) || null
+    ? activePalaceReadings.find((r) => r.selection?.starId === contextualStarId(activeMajorStar)) || null
     : null;
   const activeMajorItems = activeMajorReading?.availability === 'released' ? activeMajorReading.interpretations : [];
   const activeMajorBadgeId = activeMajorItems.length > 0
     ? badgeForV3Reading(activeMajorItems[0]).id
     : 'unresolved';
 
+  const releasedUnitsByFnId = new Map();
+  if (readingsStatus === 'available' && Array.isArray(chartReadings.palaces)) {
+    for (const p of chartReadings.palaces) {
+      const cnt = (p.readings || []).reduce(
+        (sum, r) => sum + (r.availability === 'released' ? (r.interpretations?.length || 0) : 0),
+        0,
+      );
+      releasedUnitsByFnId.set(p.palaceId, cnt);
+    }
+  }
+
   const palaceOptions = Object.values(chart.palaces).sort((a, b) => a.id - b.id);
+
+  const navigateToLayer = (layerId, palacePos = null) => {
+    pendingFocusHeadingRef.current = true;
+    setActiveLayerId(layerId);
+    if (palacePos && chart?.palaces?.[palacePos]) {
+      setLocalPick({
+        chart: chartData,
+        sig: selectionSig,
+        palacePos: Number(palacePos),
+        majorKey: null,
+        supportingKey: null,
+      });
+    }
+  };
 
   const renderPalacePicker = () => (
     <div className="hub-layer-controls">
@@ -346,13 +532,23 @@ function ElevenLayerReadingHub({
             });
           }}
         >
-          {palaceOptions.map((p) => (
-            <option key={p.id} value={p.id}>
-              {palaceTitle(p)} ({p.branchName || `vị trí ${p.id}`})
-            </option>
-          ))}
+          {palaceOptions.map((p) => {
+            const fnId = functionPalaceId(p);
+            const cnt = fnId ? (releasedUnitsByFnId.get(fnId) || 0) : 0;
+            return (
+              <option key={p.id} value={p.id}>
+                {palaceTitle(p)} ({p.branchName || `vị trí ${p.id}`}){readingsStatus === 'available' && cnt > 0 ? ` — ${cnt} mục` : ''}
+              </option>
+            );
+          })}
         </select>
       </label>
+      {readingsStatus === 'available' && activePalace && (
+        <span className="hub-palace-coverage-note">
+          Cung {palaceTitle(activePalace)}:{' '}
+          {activePalaceReleasedCount > 0 ? `${activePalaceReleasedCount} mục đã phát hành` : 'chưa có mục phát hành'}
+        </span>
+      )}
       {typeof onNavigateAnchor === 'function' && activePalace && (
         <button
           type="button"
@@ -480,12 +676,17 @@ function ElevenLayerReadingHub({
           className="hub-layer-panel"
         >
           <header className="hub-layer-panel-header">
-            <h3>
+            <h3 ref={layerHeadingRef} tabIndex={-1}>
               Tầng {activeLayer.number}: {activeLayer.title}
             </h3>
             <div className="hub-badges-row">
               <EpistemicBadge badgeId={layerBadgeId} />
               <span className="hub-school-pill">{activeSchool.shortLabel}</span>
+              {readingsStatus === 'available' && (
+                <span className="hub-coverage-pill">
+                  Phủ {controlledSummary.knowledgeCounts.palacesWithReadingsCount}/12 cung · {controlledSummary.knowledgeCounts.totalReleasedUnits} mục
+                </span>
+              )}
             </div>
           </header>
 
@@ -560,6 +761,45 @@ function ElevenLayerReadingHub({
           {activeLayerId === 'chinh_tinh' && (
             <div className="hub-layer-content">
               {renderPalacePicker()}
+              {palaceMajors.length > 0 && (
+                <div className="hub-cohost-bar" role="group" aria-label={`Chuyển nhanh chính tinh tại cung ${palaceTitle(activePalace)}`}>
+                  <span className="hub-cohost-label">
+                    Chính tinh {palaceMajors.length > 1 ? 'đồng cung' : 'tọa thủ'} ({palaceMajors.length}):
+                  </span>
+                  <div className="hub-chip-list">
+                    {palaceMajors.map((s) => {
+                      const isSelected = s.key === activeMajorStar?.key;
+                      const starReading = readingsStatus === 'available'
+                        ? activePalaceReadings.find((r) => r.selection?.starId === contextualStarId(s)) || null
+                        : null;
+                      const starItems = starReading?.availability === 'released' ? starReading.interpretations : [];
+                      const chipTag = readingsStatus !== 'available'
+                        ? null
+                        : starItems.length > 0
+                          ? (starItems.some((it) => it.regime !== 'derived_rule') ? 'Có luận giải' : 'Suy dẫn')
+                          : 'Chưa phát hành';
+                      return (
+                        <button
+                          key={s.key}
+                          type="button"
+                          aria-pressed={isSelected}
+                          className={`hub-star-chip${isSelected ? ' is-active' : ''}`}
+                          onClick={() => setLocalPick({
+                            chart: chartData,
+                            sig: selectionSig,
+                            palacePos: activePalacePos,
+                            majorKey: s.key,
+                            supportingKey: pickedSupportingKey,
+                          })}
+                        >
+                          <span>{s.name}{s.brightnessLabel ? ` (${s.brightnessLabel})` : ''}</span>
+                          {chipTag && <span className="hub-chip-meta">{chipTag}</span>}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
               {palaceMajors.length > 1 && (
                 <div className="hub-layer-controls">
                   <label className="hub-control-label">
@@ -587,6 +827,25 @@ function ElevenLayerReadingHub({
                 </p>
               ) : (
                 <div className="hub-star-reading-wrap">
+                  <div className="hub-inline-meta">
+                    <strong>{activeMajorStar.name}</strong> tại cung <strong>{palaceTitle(activePalace)}</strong>
+                    {activeMajorItems.length > 0 ? (
+                      <>
+                        {Array.from(new Set(activeMajorItems.map((it) => badgeForV3Reading(it).id))).map((bId) => (
+                          <EpistemicBadge key={bId} badgeId={bId} />
+                        ))}
+                        <span className="hub-regime-note">
+                          {activeMajorItems.some((it) => it.regime === 'derived_rule') && activeMajorItems.some((it) => it.regime !== 'derived_rule')
+                            ? 'Gồm luận giải sách cổ và suy dẫn có kiểm soát (tách biệt kiến thức chung).'
+                            : activeMajorItems.some((it) => it.regime === 'derived_rule')
+                              ? 'Suy dẫn có kiểm soát — không thay thế nguyên văn sách cổ.'
+                              : 'Luận giải theo sách cổ tại cung đang xem (khác với kiến thức chung bên dưới).'}
+                        </span>
+                      </>
+                    ) : (
+                      <EpistemicBadge badgeId={activeMajorBadgeId} />
+                    )}
+                  </div>
                   {(readingsStatus === 'loading' || readingsStatus === 'invalid_response' || readingsStatus === 'unavailable' || readingsStatus === 'error') ? (
                     <ReadingsFetchState status={readingsStatus} retry={chartReadings?.retry} />
                   ) : readingsStatus === 'idle' ? (
@@ -608,12 +867,48 @@ function ElevenLayerReadingHub({
                   <GeneralStarDisclosure key={`maj:${activePalace.id}:${activeMajorStar.key}`} star={activeMajorStar} />
                 </div>
               )}
+              <PalaceInteractionCard
+                interaction={palaceInteraction}
+                mode="major"
+                onSwitchLayer={(layerId) => navigateToLayer(layerId)}
+              />
             </div>
           )}
 
           {activeLayerId === 'phu_tinh' && (
             <div className="hub-layer-content">
               {renderPalacePicker()}
+              {palaceSupportings.length > 0 && (
+                <div className="hub-cohost-bar" role="group" aria-label={`Chuyển nhanh phụ tinh tại cung ${palaceTitle(activePalace)}`}>
+                  <span className="hub-cohost-label">
+                    Phụ tinh cùng cung ({palaceSupportings.length}):
+                  </span>
+                  <div className="hub-chip-list">
+                    {palaceSupportings.map((s) => {
+                      const isSelected = s.key === activeSupportingStar?.key;
+                      const toneTag = s.list === 'good' ? 'Cát/Phụ' : s.list === 'bad' ? 'Sát/Bại' : 'Phụ';
+                      return (
+                        <button
+                          key={s.key}
+                          type="button"
+                          aria-pressed={isSelected}
+                          className={`hub-star-chip${isSelected ? ' is-active' : ''}`}
+                          onClick={() => setLocalPick({
+                            chart: chartData,
+                            sig: selectionSig,
+                            palacePos: activePalacePos,
+                            majorKey: pickedMajorKey,
+                            supportingKey: s.key,
+                          })}
+                        >
+                          <span>{s.name}</span>
+                          <span className="hub-chip-meta">{toneTag}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
               {palaceSupportings.length > 0 && (
                 <div className="hub-layer-controls">
                   <label className="hub-control-label">
@@ -641,6 +936,11 @@ function ElevenLayerReadingHub({
                 committedChart={committedChart}
                 committedBirth={userInfo}
                 chartReadings={chartReadings}
+              />
+              <PalaceInteractionCard
+                interaction={palaceInteraction}
+                mode="supporting"
+                onSwitchLayer={(layerId) => navigateToLayer(layerId)}
               />
             </div>
           )}
@@ -716,19 +1016,17 @@ function ElevenLayerReadingHub({
           {activeLayerId === 'cach_cuc' && (
             <div className="hub-layer-content">
               <p className="hub-lead">
-                Cách cục đã phát hành được hiển thị song song cùng đơn tinh (không triệt tiêu cát hung, không chấm điểm). Tổ hợp cấu trúc chưa phát hành luôn ghi rõ trạng thái vòng đời cách cục.
+                Tách biệt rõ cách cục đã phát hành lời luận (hiển thị song song cùng đơn tinh, không triệt tiêu cát hung) và cách cục mới chỉ nhận diện cấu trúc sao trên lá số.
               </p>
               {(readingsStatus === 'loading' || readingsStatus === 'invalid_response' || readingsStatus === 'unavailable' || readingsStatus === 'error') ? (
                 <ReadingsFetchState status={readingsStatus} retry={chartReadings?.retry} />
               ) : formationModel.releasedPeers.length > 0 ? (
                 <div className="hub-released-formations">
-                  <p className="hub-section-label">Cách cục đã phát hành trên lá số ({formationModel.releasedPeers.length})</p>
+                  <p className="hub-section-label">Cách cục có luận giải đã phát hành ({formationModel.releasedPeers.length})</p>
                   {formationModel.releasedPeers.map((entry, idx) => (
                     <div key={`${entry.palaceId}:${entry.starId}:${idx}`} className="hub-formation-peer-block">
                       <div className="hub-inline-meta">
-                        <span className={`hub-lifecycle-badge hub-lifecycle--${entry.lifecycle.tone}`}>
-                          {entry.lifecycle.label}
-                        </span>
+                        <FormationLifecycleBadges lifecycle={entry.lifecycle} />
                         <EpistemicBadge badgeId="source_conditional" />
                       </div>
                       <ReleasedV3Readings
@@ -736,6 +1034,19 @@ function ElevenLayerReadingHub({
                         starName={entry.starName}
                         palaceName={entry.palaceName}
                       />
+                      {entry.lifecycle.activeAxes?.length > 0 && (
+                        <details className="hub-details hub-formation-evidence">
+                          <summary>Điều kiện &amp; đối chứng vòng đời 4 trục</summary>
+                          <ul className="hub-list">
+                            {entry.lifecycle.activeAxes.map((ax) => (
+                              <li key={ax.axis} className="hub-list-row">
+                                <span className={`hub-lifecycle-badge hub-lifecycle--${ax.badge.tone}`}>{ax.badge.label}</span>
+                                <span><strong>{ax.statusLabelVi}</strong> — {ax.noteVi}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </details>
+                      )}
                     </div>
                   ))}
                 </div>
@@ -745,7 +1056,7 @@ function ElevenLayerReadingHub({
                 </p>
               )}
 
-              <h4>Đối chiếu cấu trúc &amp; trạng thái Thành–Phá–Biến ({formationsStatus === 'ready' ? formationModel.structuralMatches.length : '…'})</h4>
+              <h4>Cách cục nhận diện cấu trúc (chưa phát hành luận giải) ({formationsStatus === 'ready' ? formationModel.structuralMatches.length : '…'})</h4>
               {formationsStatus === 'loading' ? (
                 <p className="hub-neutral-box" role="status">Đang đối chiếu cách cục cấu trúc…</p>
               ) : formationsStatus !== 'ready' ? (
@@ -754,15 +1065,52 @@ function ElevenLayerReadingHub({
                 </p>
               ) : formationModel.structuralMatches.length > 0 ? (
                 <ul className="hub-list">
-                  {formationModel.structuralMatches.map((item) => (
-                    <li key={item.id} className="hub-list-row">
-                      <span><strong>{item.name}</strong></span>
-                      <span className={`hub-lifecycle-badge hub-lifecycle--${item.lifecycle.tone}`}>
-                        {item.lifecycle.label}
-                      </span>
-                      <EpistemicBadge badgeId="structural_analysis" />
-                    </li>
-                  ))}
+                  {formationModel.structuralMatches.map((item) => {
+                    const palaceTextList = item.palaceIds
+                      .map((pid) => (chart.palaces[pid] ? `${palaceTitle(chart.palaces[pid])} (${chart.palaces[pid].branchName || pid})` : `vị trí ${pid}`));
+                    return (
+                      <li key={item.id} className="hub-list-row hub-list-row--stacked">
+                        <div className="hub-inline-meta">
+                          <span><strong>{item.name}</strong></span>
+                          <FormationLifecycleBadges lifecycle={item.lifecycle} />
+                          <EpistemicBadge badgeId="structural_analysis" />
+                        </div>
+                        <details key={`ev:${item.id}`} className="hub-details hub-formation-evidence">
+                          <summary>Điều kiện &amp; đối chứng cấu trúc ({item.name})</summary>
+                          <div className="hub-formation-evidence-body">
+                            {palaceTextList.length > 0 && (
+                              <p><strong>Cung tham gia:</strong> {palaceTextList.join(', ')}</p>
+                            )}
+                            {item.placements?.length > 0 && (
+                              <p>
+                                <strong>Sao cấu thành:</strong>{' '}
+                                {item.placements.map((pl) => pl.star).join(', ')}
+                              </p>
+                            )}
+                            {item.gradeStatus && (
+                              <p><strong>Phân hạng cấu trúc:</strong> {gradeLabel(item.gradeStatus)}</p>
+                            )}
+                            {item.certainty && (
+                              <p><strong>Độ chắc chắn đối chiếu:</strong> {certaintyLabel(item.certainty)}</p>
+                            )}
+                            {item.lifecycle.activeAxes?.length > 0 ? (
+                              <ul className="hub-list">
+                                {item.lifecycle.activeAxes.map((ax) => (
+                                  <li key={ax.axis} className="hub-list-row">
+                                    <span className={`hub-lifecycle-badge hub-lifecycle--${ax.badge.tone}`}>{ax.badge.label}</span>
+                                    <span><strong>{ax.statusLabelVi}</strong> — {ax.noteVi}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            ) : (
+                              <p className="hub-muted">Chưa có dữ liệu chi tiết 4 trục Thành–Phá–Biến–Cứu Giải từ nguồn cho tổ hợp này.</p>
+                            )}
+                            <p className="hub-muted">Chỉ ghi nhận đối chiếu cấu trúc sao — chưa phát hành lời luận cho cách cục này.</p>
+                          </div>
+                        </details>
+                      </li>
+                    );
+                  })}
                 </ul>
               ) : (
                 <p className="hub-muted">Chưa ghi nhận tổ hợp cấu trúc khớp trong bộ công thức đang hỗ trợ.</p>
@@ -904,6 +1252,30 @@ function ElevenLayerReadingHub({
               <p className="hub-lead">
                 Hiển thị vị trí tính toán cho Lưu Thái Tuế và đối chiếu song song hai quy ước Đại Vận mà không chọn phái thắng, không đưa ra dự đoán sự kiện hay ngày giờ cụ thể.
               </p>
+
+              <div
+                className={temporalModel.calendarUncertainty.hasUncertainty ? 'hub-uncertainty-guard' : 'hub-baseline-note'}
+                role={temporalModel.calendarUncertainty.hasUncertainty ? 'status' : undefined}
+              >
+                <EpistemicBadge badgeId={temporalModel.calendarUncertainty.hasUncertainty ? 'unresolved' : 'structural_analysis'} />
+                <span>
+                  <strong>Kiểm tra ranh giới lịch &amp; giờ sinh:</strong> {temporalModel.calendarUncertainty.noticeVi}
+                </span>
+              </div>
+
+              <h4>Phân biệt phạm vi các tầng vận hạn</h4>
+              <ul className="hub-period-status-grid">
+                {temporalModel.periodStatusLabels.map((row) => (
+                  <li key={row.id} className="hub-period-status-item">
+                    <div className="hub-inline-meta">
+                      <strong>{row.name}</strong>
+                      <EpistemicBadge badgeId={row.badgeId} />
+                    </div>
+                    <span>{row.statusLabel}</span>
+                  </li>
+                ))}
+              </ul>
+
               <div className="hub-layer-controls">
                 <label className="hub-control-label">
                   Địa chi năm xem (Lưu Thái Tuế)
@@ -939,6 +1311,15 @@ function ElevenLayerReadingHub({
                   <p>{temporalModel.daiVanParallel.modernLabel}.</p>
                 </article>
               </div>
+
+              <h4>Tiểu Vận — giữ trạng thái chưa mở</h4>
+              <article className="hub-card hub-hold-card">
+                <div className="hub-inline-meta">
+                  <strong>{temporalModel.tieuVan.label}</strong>
+                  <EpistemicBadge badgeId={temporalModel.tieuVan.badgeId} />
+                </div>
+                <p>{temporalModel.tieuVan.schoolDivergenceNoticeVi}</p>
+              </article>
 
               <h4>Hạng mục vận hạn giữ trạng thái chưa mở</h4>
               <ul className="hub-list">
@@ -988,9 +1369,33 @@ function ElevenLayerReadingHub({
                   {(readingsStatus === 'loading' || readingsStatus === 'invalid_response' || readingsStatus === 'unavailable' || readingsStatus === 'error') ? (
                     <ReadingsFetchState status={readingsStatus} retry={chartReadings?.retry} />
                   ) : (
-                    <p>
-                      Hiện có <strong>{controlledSummary.traceableSummary.releasedUnitCount}</strong> mục diễn giải đơn lẻ trên <strong>{controlledSummary.traceableSummary.releasedPalaceCount}</strong> cung (Cát: {controlledSummary.traceableSummary.favourableCount} · Hung: {controlledSummary.traceableSummary.unfavourableCount} · Trung tính/Hỗn hợp: {controlledSummary.traceableSummary.mixedOrNeutralCount}). Không cộng trừ cát hung, không chấm điểm số, và chưa phát hành lời luận tổng hợp toàn lá số.
-                    </p>
+                    <>
+                      <p>
+                        Hiện có <strong>{controlledSummary.traceableSummary.releasedUnitCount}</strong> mục diễn giải đơn lẻ trên <strong>{controlledSummary.traceableSummary.releasedPalaceCount}</strong> cung (Cát: {controlledSummary.traceableSummary.favourableCount} · Hung: {controlledSummary.traceableSummary.unfavourableCount} · Trung tính/Hỗn hợp: {controlledSummary.traceableSummary.mixedOrNeutralCount}). Không cộng trừ cát hung, không chấm điểm số, và chưa phát hành lời luận tổng hợp toàn lá số.
+                      </p>
+                      <dl className="hub-counts-grid">
+                        <div>
+                          <dt>Sách cổ / điều kiện</dt>
+                          <dd>{controlledSummary.knowledgeCounts.explicitCount}</dd>
+                        </div>
+                        <div>
+                          <dt>Suy dẫn có kiểm soát</dt>
+                          <dd>{controlledSummary.knowledgeCounts.derivedCount}</dd>
+                        </div>
+                        <div>
+                          <dt>Cách cục đã phát hành</dt>
+                          <dd>{controlledSummary.knowledgeCounts.releasedFormationCount}</dd>
+                        </div>
+                        <div>
+                          <dt>Cách cục cấu trúc</dt>
+                          <dd>{formationsStatus === 'ready' ? controlledSummary.knowledgeCounts.structuralFormationCount : '…'}</dd>
+                        </div>
+                        <div>
+                          <dt>Cung có diễn giải</dt>
+                          <dd>{controlledSummary.knowledgeCounts.palacesWithReadingsCount}/12</dd>
+                        </div>
+                      </dl>
+                    </>
                   )}
                 </article>
               </div>
@@ -1015,9 +1420,53 @@ function ElevenLayerReadingHub({
                       {controlledSummary.thanOverlay.branchName ? ` (${controlledSummary.thanOverlay.branchName})` : ''}
                       {' — không phải cung thứ 13'}
                     </span>
+                    {controlledSummary.analyticalOverlay?.schoolDivergenceNoteVi && (
+                      <span className="hub-muted">{controlledSummary.analyticalOverlay.schoolDivergenceNoteVi}</span>
+                    )}
                   </li>
                 )}
               </ul>
+
+              <h4>7 nhóm chủ đề đối chiếu toàn lá số</h4>
+              <div className="hub-themes-grid">
+                {controlledSummary.thematicBuckets.map((bucket) => (
+                  <article key={bucket.id} className="hub-card hub-theme-card">
+                    <div className="hub-theme-head">
+                      <h5>{bucket.title}</h5>
+                      <EpistemicBadge
+                        badgeId={
+                          bucket.hasReleasedEvidence
+                            ? 'source_conditional'
+                            : !bucket.readingsReady && (readingsStatus === 'error' || readingsStatus === 'unavailable' || readingsStatus === 'invalid_response')
+                              ? 'unresolved'
+                              : 'structural_analysis'
+                        }
+                      />
+                    </div>
+                    <ul className="hub-theme-facts">
+                      {bucket.groundedFacts.map((fact, idx) => (
+                        <li key={idx}>{fact}</li>
+                      ))}
+                    </ul>
+                    <p className="hub-muted">
+                      <strong>Nguồn căn cứ:</strong> {bucket.evidenceSources.join(' · ')}
+                    </p>
+                    <p className="hub-muted">
+                      <strong>Giới hạn &amp; phần chưa mở:</strong> {bucket.missingOrWithheldNoticeVi}
+                    </p>
+                    <div className="hub-theme-footer">
+                      <span className="hub-theme-guard">Không cộng trừ cát hung · Không chấm điểm số</span>
+                      <button
+                        type="button"
+                        className="secondary-button hub-theme-jump-btn"
+                        onClick={() => navigateToLayer(bucket.targetLayerId, bucket.targetPalaceId)}
+                      >
+                        Mở {bucket.targetLayerShortLabel}{bucket.targetPalaceTitle ? ` · cung ${bucket.targetPalaceTitle}` : ''}
+                      </button>
+                    </div>
+                  </article>
+                ))}
+              </div>
 
               <details className="hub-details">
                 <summary>Cam kết kiểm soát tổng hợp</summary>
@@ -1027,6 +1476,28 @@ function ElevenLayerReadingHub({
               </details>
             </div>
           )}
+
+          <nav className="hub-layer-footer-nav" aria-label="Điều hướng giữa các tầng">
+            <button
+              type="button"
+              className="secondary-button hub-layer-step-btn"
+              disabled={!prevLayer}
+              onClick={() => prevLayer && navigateToLayer(prevLayer.id)}
+            >
+              ← Tầng trước{prevLayer ? `: ${prevLayer.shortTitle}` : ''}
+            </button>
+            <span className="hub-layer-step-pos">
+              Tầng {activeLayer.number} / {READING_LAYERS.length}
+            </span>
+            <button
+              type="button"
+              className="secondary-button hub-layer-step-btn"
+              disabled={!nextLayer}
+              onClick={() => nextLayer && navigateToLayer(nextLayer.id)}
+            >
+              Tầng tiếp{nextLayer ? `: ${nextLayer.shortTitle}` : ''} →
+            </button>
+          </nav>
         </div>
       </div>
     </section>

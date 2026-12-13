@@ -247,16 +247,279 @@ export function buildStarSystemSummary(chart, palacePos) {
   };
 }
 
-function resolveFormationLifecycle(record) {
-  const lc = record?.lifecycle;
+const ACTIVE_THANH_CACH_VALUES = new Set([
+  'SOURCE_BACKED',
+  'SOURCE_BACKED_PRIMARY_SPAN',
+  'FULLY_SATISFIED_THANH_CACH',
+]);
+const ACTIVE_PHA_CACH_VALUES = new Set([
+  'QUALIFIER_HELD',
+  'DISPUTED_HELD',
+  'SOURCE_BACKED',
+  'QUALIFIER_Q195_DIMINISHES_NOT_HARD_BREAKER',
+  'DISPUTED_EXCLUSION_UNDEFINED_SET',
+  'FORMATION_BROKEN_PHA_CACH',
+]);
+const ACTIVE_BIEN_CACH_VALUES = new Set([
+  'SOURCE_BACKED',
+  'QUALIFIER_HELD',
+  'DISPUTED_HELD',
+  'GATED_HELD',
+  'FORMATION_TRANSFORMED_BIEN_CACH',
+]);
+const ACTIVE_CUU_GIAI_VALUES = new Set([
+  'GATED_HELD',
+  'SOURCE_BACKED',
+  'PRIMARY_RECOVERY_CLAUSE_UNDEFINED_SET',
+  'CUU_GIAI_RESTORED',
+]);
+
+const ENGINE_STATE_TO_BADGE_KEY = Object.freeze({
+  FULLY_SATISFIED_THANH_CACH: 'thanh_cach',
+  FORMATION_BROKEN_PHA_CACH: 'pha_cach',
+  FORMATION_TRANSFORMED_BIEN_CACH: 'bien_cach',
+  CUU_GIAI_RESTORED: 'cuu_giai',
+  EXPLICITLY_UNRESOLVED: 'unresolved',
+});
+
+function extractAxisStatus(val) {
+  if (typeof val === 'string') return val.trim().toUpperCase();
+  if (val && typeof val === 'object' && !Array.isArray(val)) {
+    const raw = val.state ?? val.status ?? val.id ?? '';
+    return typeof raw === 'string' ? raw.trim().toUpperCase() : '';
+  }
+  return '';
+}
+
+function describeLifecycleAxis(axisKey, rawStatus) {
+  if (axisKey === 'thanhCach') {
+    return Object.freeze({
+      axis: 'thanhCach',
+      badge: FORMATION_LIFECYCLE_BADGES.thanh_cach,
+      rawStatus,
+      statusLabelVi: 'Thành Cách (có căn cứ nguyên văn)',
+      noteVi: 'Có căn cứ thiết lập cách cục theo nguyên văn nguồn.',
+    });
+  }
+  if (axisKey === 'phaCach') {
+    const isQualifier = rawStatus === 'QUALIFIER_HELD' || rawStatus === 'QUALIFIER_Q195_DIMINISHES_NOT_HARD_BREAKER';
+    const isDisputed = rawStatus === 'DISPUTED_HELD' || rawStatus === 'DISPUTED_EXCLUSION_UNDEFINED_SET';
+    return Object.freeze({
+      axis: 'phaCach',
+      badge: FORMATION_LIFECYCLE_BADGES.pha_cach,
+      rawStatus,
+      statusLabelVi: isQualifier
+        ? 'Phá Cách (điều kiện làm giảm/phá đang giữ ranh giới nguồn)'
+        : isDisputed
+          ? 'Phá Cách (điều kiện loại trừ đang còn dị bản giữa nguồn)'
+          : 'Phá Cách (có yếu tố phá cách theo nguồn)',
+      noteVi: 'Yếu tố phá hoặc làm giảm cách cục luôn giữ song song, không tự triệt tiêu Thành Cách hay Cứu Giải.',
+    });
+  }
+  if (axisKey === 'bienCach') {
+    const isHeld = rawStatus === 'QUALIFIER_HELD' || rawStatus === 'DISPUTED_HELD' || rawStatus === 'GATED_HELD';
+    return Object.freeze({
+      axis: 'bienCach',
+      badge: FORMATION_LIFECYCLE_BADGES.bien_cach,
+      rawStatus,
+      statusLabelVi: isHeld
+        ? 'Biến Cách (đang giữ ranh giới điều kiện nguồn)'
+        : 'Biến Cách (biến đổi dạng thức có căn cứ nguồn)',
+      noteVi: 'Ghi nhận biến đổi dạng thức theo điều kiện nguồn mà không gộp điểm.',
+    });
+  }
+  const isGated = rawStatus === 'GATED_HELD' || rawStatus === 'PRIMARY_RECOVERY_CLAUSE_UNDEFINED_SET';
+  return Object.freeze({
+    axis: 'cuuGiai',
+    badge: FORMATION_LIFECYCLE_BADGES.cuu_giai,
+    rawStatus,
+    statusLabelVi: isGated
+      ? 'Cứu Giải (có mệnh đề giải cứu nhưng điều kiện sao còn giữ ranh giới nguồn)'
+      : 'Cứu Giải (có yếu tố cứu giải theo nguồn)',
+    noteVi: 'Yếu tố cứu giải hiển thị độc lập, không cộng trừ để xóa yếu tố phá cách.',
+  });
+}
+
+/**
+ * Resolves formation lifecycle from either explicit `{ state | status | id }` or
+ * the backend 4-axis public DTO `{ thanhCach, phaCach, bienCach, cuuGiai }` and
+ * metadata shapes, preserving simultaneous Phá Cách + Cứu Giải without netting.
+ * Fails closed to `unresolved` when lifecycle is absent, empty, or all-unresolved.
+ */
+export function resolveFormationLifecycle(record) {
+  const hasDirectAxes = Boolean(
+    record
+    && typeof record === 'object'
+    && !Array.isArray(record)
+    && (
+      Object.hasOwn(record, 'thanhCach')
+      || Object.hasOwn(record, 'phaCach')
+      || Object.hasOwn(record, 'bienCach')
+      || Object.hasOwn(record, 'cuuGiai')
+      || Object.hasOwn(record, 'primaryLifecycleState')
+    ),
+  );
+  const lc = (record && typeof record === 'object' && !Array.isArray(record))
+    ? (record.lifecycle ?? record.formationLifecycleMetadata ?? record.publicLifecycle ?? (hasDirectAxes ? record : null))
+    : null;
+
   if (!lc || typeof lc !== 'object' || Array.isArray(lc)) {
-    return FORMATION_LIFECYCLE_BADGES.unresolved;
+    return {
+      ...FORMATION_LIFECYCLE_BADGES.unresolved,
+      activeAxes: [],
+      hasSimultaneousBreakAndRescue: false,
+    };
   }
-  const rawState = String(lc.state || lc.status || lc.id || '').toLowerCase();
-  if (Object.hasOwn(FORMATION_LIFECYCLE_BADGES, rawState)) {
-    return FORMATION_LIFECYCLE_BADGES[rawState];
+
+  const thanhRaw = extractAxisStatus(lc.thanhCach);
+  const phaRaw = extractAxisStatus(lc.phaCach);
+  const bienRaw = extractAxisStatus(lc.bienCach);
+  const cuuRaw = extractAxisStatus(lc.cuuGiai);
+
+  const thanhActive = ACTIVE_THANH_CACH_VALUES.has(thanhRaw);
+  const phaActive = ACTIVE_PHA_CACH_VALUES.has(phaRaw);
+  const bienActive = ACTIVE_BIEN_CACH_VALUES.has(bienRaw);
+  const cuuActive = ACTIVE_CUU_GIAI_VALUES.has(cuuRaw);
+
+  const activeAxes = [];
+  if (thanhActive) activeAxes.push(describeLifecycleAxis('thanhCach', thanhRaw));
+  if (phaActive) activeAxes.push(describeLifecycleAxis('phaCach', phaRaw));
+  if (bienActive) activeAxes.push(describeLifecycleAxis('bienCach', bienRaw));
+  if (cuuActive) activeAxes.push(describeLifecycleAxis('cuuGiai', cuuRaw));
+
+  const hasSimultaneousBreakAndRescue = phaActive && cuuActive;
+
+  // 1. Check explicit state/status/id matching FORMATION_LIFECYCLE_BADGES (or engine state) first.
+  const rawExplicit = String(lc.state || lc.status || lc.id || lc.primaryLifecycleState || '').trim();
+  const rawLower = rawExplicit.toLowerCase();
+  const rawUpper = rawExplicit.toUpperCase();
+  let explicitBadge = null;
+  if (Object.hasOwn(FORMATION_LIFECYCLE_BADGES, rawLower)) {
+    explicitBadge = FORMATION_LIFECYCLE_BADGES[rawLower];
+  } else if (Object.hasOwn(ENGINE_STATE_TO_BADGE_KEY, rawUpper)) {
+    explicitBadge = FORMATION_LIFECYCLE_BADGES[ENGINE_STATE_TO_BADGE_KEY[rawUpper]];
   }
-  return FORMATION_LIFECYCLE_BADGES.unresolved;
+
+  if (explicitBadge) {
+    if (explicitBadge.id !== 'unresolved' && activeAxes.length === 0) {
+      const axisKey = explicitBadge.id === 'thanh_cach'
+        ? 'thanhCach'
+        : explicitBadge.id === 'pha_cach'
+          ? 'phaCach'
+          : explicitBadge.id === 'bien_cach'
+            ? 'bienCach'
+            : 'cuuGiai';
+      activeAxes.push(describeLifecycleAxis(axisKey, rawExplicit));
+    }
+    return {
+      ...explicitBadge,
+      activeAxes,
+      hasSimultaneousBreakAndRescue,
+    };
+  }
+
+  // 2. Derive primary badge from active 4-axis statuses (never netting break & rescue).
+  let primary = FORMATION_LIFECYCLE_BADGES.unresolved;
+  if (bienActive) primary = FORMATION_LIFECYCLE_BADGES.bien_cach;
+  else if (phaActive) primary = FORMATION_LIFECYCLE_BADGES.pha_cach;
+  else if (cuuActive) primary = FORMATION_LIFECYCLE_BADGES.cuu_giai;
+  else if (thanhActive) primary = FORMATION_LIFECYCLE_BADGES.thanh_cach;
+
+  return {
+    ...primary,
+    activeAxes,
+    hasSimultaneousBreakAndRescue,
+  };
+}
+
+/**
+ * Resolves a palace record from either physical position (1..12) or function palace ID ('menh', ...).
+ */
+function resolvePalaceRecord(chart, palaceIdOrPos) {
+  if (!chart?.palaces) return null;
+  const num = Number(palaceIdOrPos);
+  if (Number.isInteger(num) && num >= 1 && num <= 12 && chart.palaces[num]) {
+    return chart.palaces[num];
+  }
+  if (typeof palaceIdOrPos === 'string') {
+    return palaceByFunctionId(chart, palaceIdOrPos);
+  }
+  return null;
+}
+
+/**
+ * Summarizes palace-level structural interactions for Layers 3 & 4 without inventing prose
+ * or duplicating general star descriptions across palaces:
+ * - co-hosting major stars (chính tinh đồng cung)
+ * - co-hosting beneficial & adverse supporting stars
+ * - Tam Phương Tứ Chính (bản cung, 2 tam hợp, đối cung)
+ * - Vô Chính Diệu opposite-palace borrowing disclosure (borrowedStarsMutateOccupancy: false)
+ * - explicit epistemic classification badges
+ */
+export function buildPalaceInteractionSummary(chart, palaceId, analysis = null) {
+  const palace = resolvePalaceRecord(chart, palaceId);
+  if (!palace) return null;
+  const fnId = functionPalaceId(palace);
+  const majors = majorStarsOf(palace);
+  const supportings = supportingStarsOf(palace);
+  const geometry = getPalaceGeometry(chart, palace.id, analysis);
+  const doiCung = geometry?.xungChieu || null;
+  const isVoChinhDieu = majors.length === 0;
+
+  const beneficial = supportings.filter((s) => s.list === 'good');
+  const adverse = supportings.filter((s) => s.list === 'bad');
+  const other = supportings.filter((s) => s.list !== 'good' && s.list !== 'bad');
+  const toStarBrief = (s) => ({
+    key: s.key,
+    starId: s.starId || null,
+    name: s.name,
+    list: s.list,
+    brightnessLabel: s.brightnessLabel || null,
+  });
+
+  const oppMajors = doiCung?.majorStarNames || [];
+  const vcdNoteVi = isVoChinhDieu
+    ? (oppMajors.length > 0
+      ? `Cung ${palaceTitle(palace)} hiện Vô Chính Diệu. Chính tinh đối cung (${oppMajors.join(', ')}) chỉ tham chiếu hình học, không đổi sao tọa thủ và chưa mở quy tắc mượn sao phổ quát.`
+      : `Cung ${palaceTitle(palace)} hiện Vô Chính Diệu và đối cung cũng chưa có chính tinh tọa thủ. Không thay đổi sao tọa thủ nguyên cục.`)
+    : `Cung ${palaceTitle(palace)} có chính tinh tọa thủ nguyên cục nên không áp dụng tham chiếu mượn sao đối cung.`;
+
+  return {
+    palacePos: palace.id,
+    functionId: fnId,
+    palaceTitle: palaceTitle(palace),
+    branchName: palace.branchName || BRANCH_NAMES_1_12[palace.id],
+    majors: majors.map(toStarBrief),
+    cohostingMajors: majors.map(toStarBrief),
+    hasCohostingMajors: majors.length > 1,
+    isVoChinhDieu,
+    supportingStars: {
+      beneficial: beneficial.map(toStarBrief),
+      adverse: adverse.map(toStarBrief),
+      other: other.map(toStarBrief),
+      all: supportings.map(toStarBrief),
+    },
+    tamPhuongTuChinh: {
+      banCung: geometry?.self || null,
+      tamHop: geometry?.tamHop || [],
+      doiCung,
+      nhiGiap: geometry?.giap || [],
+    },
+    vcdBorrowing: {
+      isVoChinhDieu,
+      oppositePalaceTitle: doiCung?.title || null,
+      oppositeMajorNames: oppMajors,
+      borrowedStarsMutateOccupancy: false,
+      badgeId: isVoChinhDieu ? 'unresolved' : 'structural_analysis',
+      noteVi: vcdNoteVi,
+    },
+    epistemicBadges: {
+      occupancy: 'structural_analysis',
+      tamPhuongTuChinh: 'structural_analysis',
+      vcdBorrowing: isVoChinhDieu ? 'unresolved' : 'structural_analysis',
+      supportingCohost: supportings.length > 0 ? 'structural_analysis' : 'unresolved',
+    },
+  };
 }
 
 /**
@@ -292,6 +555,9 @@ export function buildFormationLayerModel(chartReadings, formations = []) {
     type: f.type,
     palaceIds: Array.isArray(f.palaceIds) ? f.palaceIds : [],
     anchorPalaceId: f.anchorPalaceId || null,
+    placements: Array.isArray(f.placements) ? f.placements : [],
+    gradeStatus: f.gradeStatus || null,
+    certainty: f.certainty || null,
     lifecycle: resolveFormationLifecycle(f),
     interpretationReleased: false,
   }));
@@ -525,12 +791,33 @@ export function buildLaiNhanModel(chart, lunarInfo, schoolView, calendar = null)
   };
 }
 
+function isBirthHourUncertain(birthInfo) {
+  if (!birthInfo || typeof birthInfo !== 'object') return false;
+  if (birthInfo.hourUnknown === true || birthInfo.hourBoundaryUncertain === true || birthInfo.canhGioBoundary === true || birthInfo.canhGioBoundaryUncertainty === true) {
+    return true;
+  }
+  const hour = birthInfo.hour;
+  if (hour === undefined || hour === null || hour === '') return true;
+  if (hour === 23) return true;
+  const oddBoundaryHours = new Set([1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21]);
+  return Number.isInteger(hour) && oddBoundaryHours.has(hour) && birthInfo.minute === 0;
+}
+
 /**
  * Layer 10: Đại Vận & Lưu Niên bounded structural display.
  * Adopted Lưu Thái Tuế positional pointer + parallel classical vs modern Đại Vận conventions (winner: null).
- * Explicitly keeps Đẩu Quân, Nguyệt Hạn, and non-natal Tứ Hóa held (unresolved).
+ * Includes structured Tiểu Vận hold disclosure, calendar/hour uncertainty guard, and explicit
+ * distinctions across Đại Vận / Lưu Niên / Đẩu Quân / Nguyệt Hạn / Tứ Hóa vận hạn.
  */
-export function buildTemporalDisplayModel(chart, viewYearBranch) {
+export function buildTemporalDisplayModel(chart, viewYearBranch, calendar = null, lunarInfo = null, birthInfo = null) {
+  const effectiveCalendar = calendar ?? chart?.calendar ?? null;
+  const effectiveLunar = lunarInfo ?? chart?.lunarInfo ?? null;
+  const effectiveBirth = birthInfo ?? chart?.input ?? null;
+
+  const calendarBoundaryUncertain = isCalendarYearUncertain(effectiveCalendar, effectiveLunar);
+  const hourUncertain = isBirthHourUncertain(effectiveBirth);
+  const hasUncertainty = calendarBoundaryUncertain || hourUncertain;
+
   const branchIndex = YEAR_BRANCHES.indexOf(viewYearBranch);
   const luuThaiTuePos = branchIndex >= 0 ? branchIndex + 1 : null;
   const luuThaiTuePalace = luuThaiTuePos && chart?.palaces?.[luuThaiTuePos] ? chart.palaces[luuThaiTuePos] : null;
@@ -550,6 +837,111 @@ export function buildTemporalDisplayModel(chart, viewYearBranch) {
       }))
     : [];
 
+  const tieuVan = Object.freeze({
+    held: true,
+    status: 'WITHHELD_NOT_ADOPTED',
+    label: 'Tiểu Vận (giữ trạng thái chưa mở)',
+    schoolDivergenceNoticeVi: 'Các trường phái khác nhau về chiều đếm thuận/nghịch theo âm dương nam nữ và cung khởi Tiểu Vận (tam hợp năm sinh so với quy ước phần mềm hiện đại). Hệ thống giữ trạng thái chưa áp dụng, không chọn phái thắng và không phát hành lời luận Tiểu Vận.',
+    badgeId: 'unresolved',
+  });
+
+  const dauQuan = Object.freeze({
+    held: true,
+    status: 'BLOCKED',
+    label: 'Đẩu Quân (giữ trạng thái chưa mở)',
+    noteVi: 'Chưa đủ chứng cứ nguồn đồng thuận cho quy tắc an cung Đẩu Quân theo năm xem; giữ trạng thái chưa xác định.',
+    badgeId: 'unresolved',
+  });
+
+  const nguyetHan = Object.freeze({
+    held: true,
+    status: 'BLOCKED',
+    label: 'Nguyệt Hạn (giữ trạng thái chưa mở)',
+    noteVi: 'Phụ thuộc điểm khởi Đẩu Quân và phép đếm tháng theo từng hệ phái nên chưa mở tính toán hay lời luận.',
+    badgeId: 'unresolved',
+  });
+
+  const tuHoaVanHan = Object.freeze({
+    held: true,
+    status: 'WITHHELD',
+    label: 'Tứ Hóa vận hạn (Đại Vận / Lưu Niên / Tiểu Hạn)',
+    noteVi: 'Chưa áp dụng Tứ Hóa động theo vận hạn; hiện chỉ hiển thị cấu trúc Tứ Hóa nguyên cục.',
+    badgeId: 'unresolved',
+  });
+
+  const hourMissingOrUnknown = Boolean(
+    effectiveBirth
+    && typeof effectiveBirth === 'object'
+    && (
+      effectiveBirth.hourUnknown === true
+      || effectiveBirth.hour === undefined
+      || effectiveBirth.hour === null
+      || effectiveBirth.hour === ''
+    ),
+  );
+  const calendarUncertainty = Object.freeze({
+    hasUncertainty,
+    calendarUncertain: calendarBoundaryUncertain,
+    hourUncertain,
+    reasonCode: effectiveCalendar?.reason || (hourUncertain ? (hourMissingOrUnknown ? 'HOUR_UNKNOWN' : 'HOUR_BOUNDARY_UNCERTAIN') : null),
+    noticeVi: calendarBoundaryUncertain && hourUncertain
+      ? 'Ngày âm lịch và giờ sinh đều nằm gần ranh giới chuyển đổi; mọi tọa độ Đại Vận, Lưu Niên và Tứ Hóa cần đọc ở trạng thái thận trọng và không suy đoán sự kiện.'
+      : calendarBoundaryUncertain
+        ? 'Ngày sinh gần ranh giới chuyển tháng âm lịch hoặc tiết khí (quanh nửa đêm UTC+7); kết quả có độ bất định lịch và không dùng để dự đoán vận hạn.'
+        : hourUncertain
+          ? 'Giờ sinh nằm gần ranh giới canh giờ hoặc chưa xác định rõ; cần đối chiếu lại giờ sinh trước khi xét mốc đại vận.'
+          : 'Lịch âm và giờ sinh nằm ngoài vùng ranh giới bất định theo quy ước UTC+7.',
+  });
+
+  const periodStatusLabels = Object.freeze([
+    {
+      id: 'dai_van',
+      name: 'Đại Vận (chu kỳ 10 năm)',
+      statusLabel: firstDaiHanAge !== null
+        ? `Khởi ${firstDaiHanAge} tuổi · đối chiếu song song 2 quy ước (chưa chọn phái thắng)`
+        : 'Đối chiếu song song 2 quy ước (chưa chọn phái thắng)',
+      badgeId: 'school_specific',
+      held: false,
+    },
+    {
+      id: 'luu_nien_luu_thai_tue',
+      name: 'Lưu Niên / Lưu Thái Tuế',
+      statusLabel: luuThaiTuePalace
+        ? `Tọa độ Lưu Thái Tuế tại cung ${palaceTitle(luuThaiTuePalace)} (chỉ vị trí địa chi năm xem)`
+        : 'Chọn địa chi năm xem để xem tọa độ Lưu Thái Tuế (chưa có lời luận Lưu Niên)',
+      badgeId: 'structural_analysis',
+      held: false,
+    },
+    {
+      id: 'tieu_van',
+      name: 'Tiểu Vận',
+      statusLabel: 'Chưa mở — giữ ranh giới khác biệt trường phái theo giới tính & âm dương',
+      badgeId: 'unresolved',
+      held: true,
+    },
+    {
+      id: 'dau_quan',
+      name: 'Đẩu Quân',
+      statusLabel: 'Chưa mở — giữ trạng thái chưa xác định',
+      badgeId: 'unresolved',
+      held: true,
+    },
+    {
+      id: 'nguyet_han',
+      name: 'Nguyệt Hạn',
+      statusLabel: 'Chưa mở — giữ trạng thái chưa xác định',
+      badgeId: 'unresolved',
+      held: true,
+    },
+    {
+      id: 'tu_hoa_van_han',
+      name: 'Tứ Hóa vận hạn',
+      statusLabel: 'Chưa mở — chỉ áp dụng cấu trúc Tứ Hóa nguyên cục',
+      badgeId: 'unresolved',
+      held: true,
+    },
+  ]);
+
   return {
     luuThaiTue: luuThaiTuePalace
       ? {
@@ -566,7 +958,14 @@ export function buildTemporalDisplayModel(chart, viewYearBranch) {
       modernLabel: 'Quy ước hiện đại đối chiếu (tính theo hồ sơ phần mềm khi nhập tuổi mụ ở công cụ đối chiếu)',
       decades: daiVanDecades,
     },
+    tieuVan,
+    dauQuan,
+    nguyetHan,
+    tuHoaVanHan,
+    calendarUncertainty,
+    periodStatusLabels,
     heldItems: Object.freeze([
+      { name: 'Tiểu Vận', status: tieuVan.schoolDivergenceNoticeVi },
       { name: 'Đẩu Quân', status: 'Chưa đủ chứng cứ / chưa xác định (chưa mở quy tắc vận hạn)' },
       { name: 'Nguyệt Hạn', status: 'Chưa đủ chứng cứ / chưa xác định (chưa mở quy tắc vận hạn)' },
       { name: 'Tứ Hóa vận hạn (Đại Vận / Lưu Niên / Tiểu Hạn)', status: 'Chưa đủ chứng cứ / chưa xác định (chỉ áp dụng Tứ Hóa nguyên cục)' },
@@ -578,9 +977,11 @@ export function buildTemporalDisplayModel(chart, viewYearBranch) {
 /**
  * Layer 11: Controlled whole-chart structural summary.
  * Narrow Tử Tức Vô Chính Diệu check (borrowedStarsMutateOccupancy: false), 6+1 canonical axes,
- * and traceable released-unit ledger summary — ZERO polarity netting, ZERO score, ZERO free-form prose!
+ * real knowledgeCounts, analyticalOverlay (+1 Lớp phủ Thân), and 7 traceable thematicBuckets
+ * — ZERO polarity netting, ZERO score, ZERO free-form prose, ZERO deterministic predictions!
  */
-export function buildControlledSummaryModel(chart, chartReadings) {
+export function buildControlledSummaryModel(chart, chartReadings, schoolViewId = 'nam_phai', formations = []) {
+  const activeSchool = SCHOOL_VIEWS.find((s) => s.id === schoolViewId) || SCHOOL_VIEWS[0];
   const tuTucPalace = palaceByFunctionId(chart, 'tu_tuc');
   const tuTucMajors = majorStarsOf(tuTucPalace);
   const tuTucOpp = tuTucPalace ? chart?.palaces?.[wrap12(tuTucPalace.id + 6)] : null;
@@ -592,36 +993,300 @@ export function buildControlledSummaryModel(chart, chartReadings) {
     return {
       id: axis.id,
       label: axis.label,
-      palaceA: pA ? { title: palaceTitle(pA), branchName: pA.branchName, majors: majorStarsOf(pA).map((s) => s.name) } : null,
-      palaceB: pB ? { title: palaceTitle(pB), branchName: pB.branchName, majors: majorStarsOf(pB).map((s) => s.name) } : null,
+      palaceA: pA ? { position: pA.id, functionId: axis.a, title: palaceTitle(pA), branchName: pA.branchName, majors: majorStarsOf(pA).map((s) => s.name) } : null,
+      palaceB: pB ? { position: pB.id, functionId: axis.b, title: palaceTitle(pB), branchName: pB.branchName, majors: majorStarsOf(pB).map((s) => s.name) } : null,
     };
   });
 
   const thanPalace = chart?.thanId ? chart.palaces?.[chart.thanId] : null;
+  const menhPalace = chart?.menhId ? chart.palaces?.[chart.menhId] : null;
   let releasedUnitCount = 0;
   let favourableCount = 0;
   let unfavourableCount = 0;
   let mixedOrNeutralCount = 0;
   let releasedPalaceCount = 0;
+  let explicitCount = 0;
+  let derivedCount = 0;
+  let releasedFormationCount = 0;
+  let notEvaluableCount = 0;
 
+  const byPalaceStats = new Map();
   if (chartReadings?.status === 'available' && Array.isArray(chartReadings.palaces)) {
     for (const p of chartReadings.palaces) {
       let palaceHasReleased = false;
+      const stats = {
+        releasedCount: 0,
+        explicitCount: 0,
+        derivedCount: 0,
+        formationCount: 0,
+        favourableCount: 0,
+        unfavourableCount: 0,
+        mixedOrNeutralCount: 0,
+      };
       for (const r of p.readings || []) {
+        if (r.availability === 'not_evaluable') {
+          notEvaluableCount += 1;
+          continue;
+        }
         if (r.availability !== 'released') continue;
         for (const item of r.interpretations || []) {
           palaceHasReleased = true;
           releasedUnitCount += 1;
-          if (item.polarity === 'favourable') favourableCount += 1;
-          else if (item.polarity === 'unfavourable') unfavourableCount += 1;
-          else mixedOrNeutralCount += 1;
+          stats.releasedCount += 1;
+          if (item.regime === 'derived_rule') {
+            derivedCount += 1;
+            stats.derivedCount += 1;
+          } else if (item.regime === 'formation_peer') {
+            releasedFormationCount += 1;
+            stats.formationCount += 1;
+          } else {
+            explicitCount += 1;
+            stats.explicitCount += 1;
+          }
+          if (item.polarity === 'favourable') {
+            favourableCount += 1;
+            stats.favourableCount += 1;
+          } else if (item.polarity === 'unfavourable') {
+            unfavourableCount += 1;
+            stats.unfavourableCount += 1;
+          } else {
+            mixedOrNeutralCount += 1;
+            stats.mixedOrNeutralCount += 1;
+          }
         }
       }
       if (palaceHasReleased) releasedPalaceCount += 1;
+      byPalaceStats.set(p.palaceId, stats);
     }
   }
 
+  const readingsStatus = chartReadings?.status ?? 'idle';
+  const readingsReady = readingsStatus === 'available';
+  const fetchPendingOrFailedNotice = readingsStatus === 'loading'
+    ? 'Đang tải diễn giải đã phát hành — chưa kết luận cung nào thiếu nội dung.'
+    : readingsStatus === 'idle'
+      ? 'Chưa tải dữ liệu diễn giải đã phát hành.'
+      : 'Không tải được diễn giải đã phát hành — không coi lỗi tải là vắng mặt nội dung.';
+
+  const safeFormations = Array.isArray(formations) ? formations : [];
+  const knowledgeCounts = {
+    explicitCount,
+    derivedCount,
+    releasedFormationCount,
+    structuralFormationCount: safeFormations.length,
+    palacesWithReadingsCount: releasedPalaceCount,
+    totalReleasedUnits: releasedUnitCount,
+    notEvaluableCount,
+  };
+
+  const layerTitleById = Object.fromEntries(READING_LAYERS.map((l) => [l.id, l]));
+  const summarizeScope = (fnIds) => fnIds.map((fnId) => {
+    const p = palaceByFunctionId(chart, fnId);
+    const label = PALACE_LABELS[fnId] || fnId;
+    if (!p) return `${label}: chưa xác định`;
+    const majors = majorStarsOf(p).map((s) => s.name);
+    return `${label}: ${majors.length ? majors.join(', ') : 'Vô Chính Diệu'}`;
+  });
+  const aggregateScopeStats = (fnIds) => fnIds.reduce((acc, fnId) => {
+    const s = byPalaceStats.get(fnId);
+    if (!s) return acc;
+    return {
+      releasedCount: acc.releasedCount + s.releasedCount,
+      explicitCount: acc.explicitCount + s.explicitCount,
+      derivedCount: acc.derivedCount + s.derivedCount,
+      formationCount: acc.formationCount + s.formationCount,
+      favourableCount: acc.favourableCount + s.favourableCount,
+      unfavourableCount: acc.unfavourableCount + s.unfavourableCount,
+      mixedOrNeutralCount: acc.mixedOrNeutralCount + s.mixedOrNeutralCount,
+    };
+  }, {
+    releasedCount: 0,
+    explicitCount: 0,
+    derivedCount: 0,
+    formationCount: 0,
+    favourableCount: 0,
+    unfavourableCount: 0,
+    mixedOrNeutralCount: 0,
+  });
+  const targetPosForFn = (fnId) => palaceByFunctionId(chart, fnId)?.id ?? chart?.menhId ?? null;
+  const thanFnId = thanPalace ? functionPalaceId(thanPalace) : null;
+  const firstDaiHanAge = Number.isInteger(menhPalace?.daiHan) ? menhPalace.daiHan : null;
+
+  const bucketSpecs = [
+    {
+      id: 'tinh_cach_hanh_vi',
+      title: 'Tính cách & xu hướng hành vi',
+      targetLayerId: 'menh_than_cuc',
+      targetFunctionId: 'menh',
+      scopeFnIds: [...new Set(['menh', ...(thanFnId ? [thanFnId] : []), 'phuc_duc'])],
+      extraFacts: [
+        thanPalace
+          ? `Lớp phủ Thân cư ${palaceTitle(thanPalace)} (${thanPalace.isMenh ? 'Mệnh–Thân đồng cung' : 'điểm nhấn song song, không phải cung thứ 13'}).`
+          : 'Chưa xác định vị trí lớp phủ Thân.',
+      ],
+      missingOrWithheldNoticeVi: `Góc nhìn ${activeSchool.shortLabel} không áp đặt mốc cứng 30 tuổi giữa Mệnh và Thân; chưa phát hành lời luận tổng hợp tính cách toàn lá số.`,
+    },
+    {
+      id: 'su_nghiep_cong_viec',
+      title: 'Sự nghiệp & công việc',
+      targetLayerId: 'chinh_tinh',
+      targetFunctionId: 'quan_loc',
+      scopeFnIds: ['quan_loc', 'menh', 'thien_di'],
+      extraFacts: safeFormations.length > 0
+        ? [`Có ${safeFormations.length} tổ hợp cấu trúc cách cục được đối chiếu trên lá số (xem riêng tại Tầng 7).`]
+        : ['Chưa ghi nhận tổ hợp cách cục cấu trúc gắn trực tiếp trong nhóm công thức hiện hành.'],
+      missingOrWithheldNoticeVi: 'Chưa phát hành lời luận tổng hợp nghề nghiệp hoặc luận giải Tứ Hóa công danh; giữ song song mọi nhận định cát và hung.',
+    },
+    {
+      id: 'tai_chinh',
+      title: 'Tài chính',
+      targetLayerId: 'chinh_tinh',
+      targetFunctionId: 'tai_bach',
+      scopeFnIds: ['tai_bach', 'dien_trach', 'phuc_duc'],
+      extraFacts: [],
+      missingOrWithheldNoticeVi: 'Không suy đoán mức giàu nghèo định lượng; các cung Tài bạch hoặc Điền trạch chưa có đơn vị phát hành sẽ giữ trạng thái chờ.',
+    },
+    {
+      id: 'tinh_cam_gia_dao',
+      title: 'Tình cảm & gia đạo',
+      targetLayerId: 'tam_phuong_tu_chinh',
+      targetFunctionId: 'phu_the',
+      scopeFnIds: ['phu_the', 'tu_tuc', 'phu_mau', 'huynh_de'],
+      extraFacts: [
+        tuTucPalace
+          ? (tuTucMajors.length === 0
+            ? 'Cung Tử tức hiện Vô Chính Diệu; sao đối cung chỉ tham chiếu hình học, không đổi sao tọa thủ.'
+            : `Cung Tử tức tọa thủ ${tuTucMajors.map((s) => s.name).join(', ')}.`)
+          : 'Chưa xác định cung Tử tức.',
+      ],
+      missingOrWithheldNoticeVi: 'Tuyệt đối không đưa ra dự đoán chắc chắn về hôn nhân hay sinh sản; các cung Phụ mẫu và Huynh đệ giữ nguyên trạng thái chưa tách biến thể tinh hệ.',
+    },
+    {
+      id: 'giao_tiep_xa_hoi',
+      title: 'Giao tiếp & xã hội',
+      targetLayerId: 'chinh_tinh',
+      targetFunctionId: 'thien_di',
+      scopeFnIds: ['thien_di', 'no_boc', 'huynh_de'],
+      extraFacts: [],
+      missingOrWithheldNoticeVi: 'Đồ thị Phi Tinh và Tứ Hóa liên quan chỉ hiển thị ở mức cấu trúc hình học; chưa phát hành lời luận cho Nô bộc nếu chưa có đơn vị nguồn.',
+    },
+    {
+      id: 'diem_manh_can_luu_y',
+      title: 'Điểm mạnh & điểm cần lưu ý',
+      targetLayerId: 'cach_cuc',
+      targetFunctionId: 'menh',
+      scopeFnIds: Object.keys(PALACE_LABELS),
+      extraFacts: readingsReady
+        ? [
+          `Đơn vị đã phát hành: ${favourableCount} mục Cát · ${unfavourableCount} mục Hung · ${mixedOrNeutralCount} mục Trung tính/Hỗn hợp (giữ song song, không triệt tiêu).`,
+          `Cách cục: ${releasedFormationCount} mục có luận giải song song · ${safeFormations.length} tổ hợp đối chiếu cấu trúc.`,
+        ]
+        : [
+          readingsStatus === 'loading'
+            ? 'Đơn vị đã phát hành: Đang tải diễn giải đã phát hành...'
+            : readingsStatus === 'idle'
+              ? 'Đơn vị đã phát hành: Chưa tải dữ liệu diễn giải theo cung và sao.'
+              : 'Đơn vị đã phát hành: Không tải được diễn giải đã phát hành (không coi lỗi tải là vắng mặt nội dung).',
+          `Cách cục cấu trúc: ${safeFormations.length} tổ hợp đối chiếu trên lá số (phần luận giải song song chờ dữ liệu phát hành).`,
+        ],
+      missingOrWithheldNoticeVi: 'Không cộng trừ cát hung, không chấm điểm số và không làm nhẹ các cảnh báo bất lợi từ sách cổ.',
+    },
+    {
+      id: 'xu_huong_van_han',
+      title: 'Xu hướng theo vận hạn',
+      targetLayerId: 'dai_van_luu_nien',
+      targetFunctionId: 'menh',
+      scopeFnIds: [...new Set(['menh', ...(thanFnId ? [thanFnId] : [])])],
+      extraFacts: [
+        firstDaiHanAge !== null
+          ? `Đại Vận khởi từ ${firstDaiHanAge} tuổi (hiển thị song song 2 quy ước, không chọn một phái thắng).`
+          : 'Mốc khởi Đại Vận phụ thuộc thông tin Cục từ máy chủ.',
+      ],
+      missingOrWithheldNoticeVi: 'Tiểu Vận, Đẩu Quân, Nguyệt Hạn, Tứ Hóa vận hạn và mọi dự đoán sự kiện theo năm/tháng/ngày đều đang giữ trạng thái chưa mở.',
+    },
+  ];
+
+  const thematicBuckets = bucketSpecs.map((spec) => {
+    const scopeStats = spec.id === 'diem_manh_can_luu_y'
+      ? {
+        releasedCount: releasedUnitCount,
+        explicitCount,
+        derivedCount,
+        formationCount: releasedFormationCount,
+        favourableCount,
+        unfavourableCount,
+        mixedOrNeutralCount,
+      }
+      : aggregateScopeStats(spec.scopeFnIds);
+    const targetPalaceId = targetPosForFn(spec.targetFunctionId);
+    const targetPalace = targetPalaceId ? chart?.palaces?.[targetPalaceId] : null;
+    const layerMeta = layerTitleById[spec.targetLayerId] || READING_LAYERS[0];
+
+    const scopeSummaryList = spec.id === 'diem_manh_can_luu_y'
+      ? [
+        readingsReady
+          ? `Toàn bàn 12 cung (${releasedPalaceCount}/12 cung có diễn giải đã phát hành)`
+          : `Toàn bàn 12 cung (${readingsStatus === 'loading' ? 'đang tải diễn giải đã phát hành' : readingsStatus === 'idle' ? 'chưa tải diễn giải' : 'chưa tải được diễn giải'})`,
+      ]
+      : summarizeScope(spec.scopeFnIds);
+
+    const evidenceSources = readingsReady
+      ? [
+        'Cấu trúc tọa thủ & hình học 12 cung từ máy chủ',
+        ...(scopeStats.explicitCount > 0 ? [`${scopeStats.explicitCount} diễn giải sách cổ trực tiếp/có điều kiện`] : []),
+        ...(scopeStats.derivedCount > 0 ? [`${scopeStats.derivedCount} diễn giải suy dẫn có kiểm soát`] : []),
+        ...(scopeStats.formationCount > 0 ? [`${scopeStats.formationCount} diễn giải cách cục song song`] : []),
+        `Hệ quy chiếu: ${activeSchool.label}`,
+      ]
+      : [
+        'Cấu trúc tọa thủ & hình học 12 cung từ máy chủ',
+        readingsStatus === 'loading'
+          ? 'Diễn giải V3: đang tải'
+          : readingsStatus === 'idle'
+            ? 'Diễn giải V3: chưa tải'
+            : 'Diễn giải V3: lỗi tải / tạm chưa khả dụng',
+        `Hệ quy chiếu: ${activeSchool.label}`,
+      ];
+
+    let missingDetail = spec.missingOrWithheldNoticeVi;
+    if (!readingsReady) {
+      missingDetail = `${fetchPendingOrFailedNotice} ${spec.missingOrWithheldNoticeVi}`;
+    } else if (spec.id !== 'diem_manh_can_luu_y') {
+      const missingPalaces = spec.scopeFnIds
+        .filter((fnId) => !(byPalaceStats.get(fnId)?.releasedCount > 0))
+        .map((fnId) => PALACE_LABELS[fnId] || fnId);
+      if (missingPalaces.length > 0) {
+        missingDetail = `Chưa có diễn giải phát hành tại: ${missingPalaces.join(', ')}. ${spec.missingOrWithheldNoticeVi}`;
+      }
+    }
+
+    return {
+      id: spec.id,
+      title: spec.title,
+      targetLayerId: spec.targetLayerId,
+      targetLayerLabel: layerMeta.title,
+      targetLayerShortLabel: layerMeta.shortTitle,
+      targetPalaceId,
+      targetFunctionId: spec.targetFunctionId,
+      targetPalaceTitle: targetPalace ? palaceTitle(targetPalace) : (PALACE_LABELS[spec.targetFunctionId] || null),
+      scopePalacesSummary: scopeSummaryList,
+      groundedFacts: [...scopeSummaryList.slice(0, 3), ...spec.extraFacts],
+      releasedStats: scopeStats,
+      evidenceSources,
+      missingOrWithheldNoticeVi: missingDetail,
+      readingsReady,
+      readingsStatus,
+      hasReleasedEvidence: readingsReady && scopeStats.releasedCount > 0,
+      polarityNetting: false,
+      numericScore: null,
+    };
+  });
+
   return {
+    schoolViewId: activeSchool.id,
+    schoolLabel: activeSchool.label,
+    readingsReady,
+    readingsStatus,
     vcdStatus: {
       tuTucIsVcd: Boolean(tuTucPalace) && tuTucMajors.length === 0,
       tuTucOppositeMajors: tuTucOppMajors.map((s) => s.name),
@@ -636,6 +1301,21 @@ export function buildControlledSummaryModel(chart, chartReadings) {
         isSameAsMenh: thanPalace.isMenh === true,
       }
       : null,
+    analyticalOverlay: thanPalace
+      ? {
+        label: '+1 Lớp phủ Thân',
+        palacePos: thanPalace.id,
+        functionId: functionPalaceId(thanPalace),
+        title: palaceTitle(thanPalace),
+        branchName: thanPalace.branchName || null,
+        isSameAsMenh: thanPalace.isMenh === true,
+        majorNames: majorStarsOf(thanPalace).map((s) => s.name),
+        isOverlayNot13thPalace: true,
+        schoolDivergenceNoteVi: 'Lớp phủ Thân là điểm nhấn phân tích trên 12 cung hiện có (không phải cung thứ 13). Hệ thống không áp đặt mốc cứng 30 tuổi.',
+      }
+      : null,
+    knowledgeCounts,
+    thematicBuckets,
     traceableSummary: {
       releasedUnitCount,
       releasedPalaceCount,
