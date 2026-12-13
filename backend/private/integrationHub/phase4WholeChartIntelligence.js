@@ -13,7 +13,7 @@ import { convertB3, isB3LunarYearUncertain } from '../../src/calendar/b3Calendar
 import { hourBranchIndex } from '../../src/engine/hourBranch.js';
 import { PALACE_FUNCTION_ORDER } from '../../src/engine/palaceCatalog.js';
 import { buildReleasedChartSynthesis, PHASE4_WHOLE_CHART_INTELLIGENCE_SCHEMA } from '../../src/interpretation/releasedSynthesis.js';
-import { loadPublishedDomainAuthority } from '../../src/knowledge/semantics/domainContracts/publishedAuthority.js';
+import { getCachedPublishedDomainAuthority } from '../../src/knowledge/semantics/domainContracts/publishedAuthority.js';
 import { castLocalChart } from '../../src/knowledge/semantics/interpretationV3/natalCast.js';
 import { isPlainRecord, snapshotData } from '../../src/knowledge/semantics/plainSnapshot.js';
 import { evaluateSharedTinhHe60Deep, UNVARIANTED_SECONDARY_PALACES } from '../../src/knowledge/semantics/starSystems60/sharedTinhHeRuntime.js';
@@ -361,7 +361,7 @@ export function buildPhase4WholeChartControlledSynthesis(birthInputOrChart, opti
     const hasExplicitAuthority = Object.hasOwn(safeOpts, 'authority') || Object.hasOwn(safeOpts, 'capability');
     const authority = hasExplicitAuthority
         ? (Object.hasOwn(safeOpts, 'authority') ? safeOpts.authority : safeOpts.capability)
-        : loadPublishedDomainAuthority();
+        : getCachedPublishedDomainAuthority();
     const v3Runtime = safeOpts.v3Runtime ?? defaultV3Release;
 
     // Layer 1: Shared M6 Released Synthesis + Phase 4 Whole-Chart Intelligence + D4-TRACEABLE-SUMMARY

@@ -1,11 +1,14 @@
 // Sections of the private released-unit synthesis (increment 2). Contract: docs/engineering/M6_RELEASED_SYNTHESIS.md.
 // Pure reference builders over the evidence releasedSynthesis.js already collected from the runtime-authorized loader:
 // they add no unit, no reading and no conclusion. Labels are fixed Vietnamese headings, never generated text.
-import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { PALACE_FUNCTION_ORDER } from '../engine/palaceCatalog.js';
-import { branchIndexRelations } from '../engine/palaceRelation.js';
 import { DK } from '../knowledge/semantics/domainContracts/contracts.js';
+
+export const GAP_TEXT_VI = 'Chưa có luận giải được phát hành.';
+
+import { createHash } from 'node:crypto';
+import { branchIndexRelations } from '../engine/palaceRelation.js';
 import { v2ActiveStagedKeys } from '../knowledge/semantics/domainContracts/d245Contracts.js';
 import {
     ATTRIBUTION_FIELDS,
@@ -22,10 +25,8 @@ import { loadFormationSources } from '../knowledge/semantics/formationsV3/source
 import { evaluateFormationBatch, FORMATION_DEFINITIONS_V1 } from '../knowledge/semantics/formationsV3/evaluate.js';
 import { SHARED_DECLARATIVE_PHASE_SPECS, evaluateDynamicFormationLifecycle } from '../knowledge/semantics/formationsV3/lifecycleEngine.js';
 import { evaluateSharedTinhHe60Deep, UNVARIANTED_SECONDARY_PALACES } from '../knowledge/semantics/starSystems60/sharedTinhHeRuntime.js';
-import { evaluateSharedTuHoaPhiTinh } from '../knowledge/semantics/tuHoaPhiTinh/sharedTuHoaPhiTinhRuntime.js';
+import { evaluateSharedTuHoaPhiTinh, findDatedEventProblems } from '../knowledge/semantics/tuHoaPhiTinh/sharedTuHoaPhiTinhRuntime.js';
 import { PHASE_H3_DOCTRINAL_LOCKS, TEMPORAL_DISPLAY_FILTERED_OUT_SURFACES } from '../time/sharedTemporalDisplay.js';
-
-export const GAP_TEXT_VI = 'Chưa có luận giải được phát hành.';
 
 /** Fixed headings for the evidence groups. They name a structural role; none states a conclusion or a weight. */
 export const GROUP_LABELS_VI = Object.freeze({
@@ -109,20 +110,95 @@ export function countervailingGroup(evidence, functionId) {
  */
 const unitFamilyOf = (unitId) => (typeof unitId === 'string' ? unitId.split(':')[0] || 'UNKNOWN' : 'UNKNOWN');
 
+export const OD_MAJ_DERIVED_01_KEY = 'MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01';
+export const OD_SUP_DERIVED_01_KEY = 'MDC-LEVELC/1#OD-SUP-DERIVED-01';
+export const OD_MAJ_DERIVED_UNIT_IDS = Object.freeze([
+    'P2:that_sat:tai_bach:1',
+    'P2:thien_luong:phuc_duc:1',
+    'P2:that_sat:dien_trach:1',
+    'P2:tham_lang:tat_ach:1',
+    'P2:thien_luong:tat_ach:1',
+    'P2:thien_dong:quan_loc:1',
+    'P2:thien_phu:thien_di:1',
+    'P2:thien_phu:phu_the:1',
+]);
+const OD_MAJ_DERIVED_UNIT_ID_SET = new Set(OD_MAJ_DERIVED_UNIT_IDS);
+
+/**
+ * Classifies a served V3 unit's rule basis with strict `explicit_rule > derived_rule` precedence.
+ * Explicitly preserves `MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01` (and the 8 derived Major cells)
+ * as `derived_rule` rather than collapsing all Major Stars into `classical_rule`.
+ */
+export function classifyUnitRuleBasis(entry) {
+    const servedUnder = Array.isArray(entry?.servedUnder)
+        ? entry.servedUnder
+        : (Array.isArray(entry?.decisionsServedUnder) ? entry.decisionsServedUnder : []);
+    const explicitRegime = entry?.content?.regime ?? entry?.regime ?? null;
+    if (explicitRegime === 'explicit_rule') {
+        return {
+            ruleBasis: 'classical_rule',
+            ruleBasisSource: 'EXPLICIT_CLASSICAL_RULE',
+            isDerivedMajorRule: false,
+            derivedDecisionKey: null,
+        };
+    }
+    if (explicitRegime === 'formation_peer') {
+        return {
+            ruleBasis: 'formation_peer',
+            ruleBasisSource: 'FORMATION_PEER',
+            isDerivedMajorRule: false,
+            derivedDecisionKey: null,
+        };
+    }
+    if (
+        servedUnder.includes(OD_MAJ_DERIVED_01_KEY)
+        || OD_MAJ_DERIVED_UNIT_ID_SET.has(entry?.unitId)
+        || (entry?.hostCategory === 'chinh_tinh' && explicitRegime === 'derived_rule')
+    ) {
+        return {
+            ruleBasis: 'derived_rule',
+            ruleBasisSource: 'OD_MAJ_DERIVED_01',
+            isDerivedMajorRule: true,
+            derivedDecisionKey: OD_MAJ_DERIVED_01_KEY,
+        };
+    }
+    if (servedUnder.includes(OD_SUP_DERIVED_01_KEY) || explicitRegime === 'derived_rule') {
+        return {
+            ruleBasis: 'derived_rule',
+            ruleBasisSource: 'OD_SUP_DERIVED_01',
+            isDerivedMajorRule: false,
+            derivedDecisionKey: servedUnder.includes(OD_SUP_DERIVED_01_KEY) ? OD_SUP_DERIVED_01_KEY : null,
+        };
+    }
+    return {
+        ruleBasis: 'classical_rule',
+        ruleBasisSource: 'CLASSICAL_RULE',
+        isDerivedMajorRule: false,
+        derivedDecisionKey: null,
+    };
+}
+
 export function buildEvidenceIndex(palaces, crossPalace, sectionCitations, alsoSurfaced) {
     const index = new Map();
-    for (const p of palaces) for (const e of p.evidence) index.set(e.evidenceId, {
-        evidenceId: e.evidenceId, unitId: e.unitId, candidateId: e.candidateId ?? null, contentDigest: e.contentDigest,
-        homeFunctionId: p.functionId, palace: p.functionId, palaceId: p.functionId,
-        starId: e.starId ?? null, hostCategory: e.hostCategory ?? null, sourcePolarity: e.sourcePolarity ?? 'UNKNOWN',
-        servedUnder: Array.isArray(e.servedUnder) ? [...e.servedUnder] : null,
-        decisionsServedUnder: Array.isArray(e.servedUnder) ? [...e.servedUnder] : [],
-        unitFamily: unitFamilyOf(e.unitId),
-        sourceAttribution: sourceAttributionOf(e),
-        attributionVi: typeof e.content?.attributionVi === 'string' ? e.content.attributionVi : (typeof e?.attributionVi === 'string' ? e.attributionVi : null),
-        sourceDisclosureVi: typeof e.content?.sourceDisclosureVi === 'string' ? e.content.sourceDisclosureVi : (typeof e?.sourceDisclosureVi === 'string' ? e.sourceDisclosureVi : null),
-        citedBy: [],
-    });
+    for (const p of palaces) for (const e of p.evidence) {
+        const basis = classifyUnitRuleBasis(e);
+        index.set(e.evidenceId, {
+            evidenceId: e.evidenceId, unitId: e.unitId, candidateId: e.candidateId ?? null, contentDigest: e.contentDigest,
+            homeFunctionId: p.functionId, palace: p.functionId, palaceId: p.functionId,
+            starId: e.starId ?? null, hostCategory: e.hostCategory ?? null, sourcePolarity: e.sourcePolarity ?? 'UNKNOWN',
+            servedUnder: Array.isArray(e.servedUnder) ? [...e.servedUnder] : null,
+            decisionsServedUnder: Array.isArray(e.servedUnder) ? [...e.servedUnder] : [],
+            ruleBasis: basis.ruleBasis,
+            ruleBasisSource: basis.ruleBasisSource,
+            isDerivedMajorRule: basis.isDerivedMajorRule,
+            derivedDecisionKey: basis.derivedDecisionKey,
+            unitFamily: unitFamilyOf(e.unitId),
+            sourceAttribution: sourceAttributionOf(e),
+            attributionVi: typeof e.content?.attributionVi === 'string' ? e.content.attributionVi : (typeof e?.attributionVi === 'string' ? e.attributionVi : null),
+            sourceDisclosureVi: typeof e.content?.sourceDisclosureVi === 'string' ? e.content.sourceDisclosureVi : (typeof e?.sourceDisclosureVi === 'string' ? e.sourceDisclosureVi : null),
+            citedBy: [],
+        });
+    }
     const cite = (evidenceId, ref) => {
         const entry = index.get(evidenceId);
         if (entry && !entry.citedBy.some((c) => c.functionId === ref.functionId && c.via === ref.via)) entry.citedBy.push(ref);
@@ -422,6 +498,7 @@ export function buildSectionCountervailingPairs(sectionName, citedUnits) {
         palace: u.palace ?? u.palaceId,
         sourcePolarity: u.sourcePolarity,
         contentDigest: u.contentDigest,
+        sourceAttribution: u.sourceAttribution,
     });
     for (const u of citedUnits ?? []) {
         if (!u?.unitId || seen.has(u.unitId)) continue;
@@ -530,6 +607,9 @@ export function buildTamPhuongTuChinhLinkage(byFn, functionId = 'menh') {
 export function buildAttributionSummary(evidenceIndex) {
     const byAttributionMap = new Map();
     const byDecisionMap = new Map();
+    const byRuleBasis = { classical_rule: [], derived_rule: [], formation_peer: [] };
+    const derivedMajorRuleUnitIds = [];
+    const derivedSupportingRuleUnitIds = [];
     for (const item of evidenceIndex) {
         const key = item.attributionVi ?? 'UNATTRIBUTED';
         if (!byAttributionMap.has(key)) {
@@ -540,12 +620,21 @@ export function buildAttributionSummary(evidenceIndex) {
             if (!byDecisionMap.has(dec)) byDecisionMap.set(dec, []);
             byDecisionMap.get(dec).push(item.evidenceId);
         }
+        const basis = item.ruleBasis ? item : { ...item, ...classifyUnitRuleBasis(item) };
+        const bucketKey = byRuleBasis[basis.ruleBasis] ? basis.ruleBasis : 'classical_rule';
+        byRuleBasis[bucketKey].push(item.evidenceId);
+        if (basis.isDerivedMajorRule) derivedMajorRuleUnitIds.push(item.unitId);
+        else if (basis.ruleBasis === 'derived_rule') derivedSupportingRuleUnitIds.push(item.unitId);
     }
     return {
         labelVi: SECTION_LABELS_VI.attributionSummary,
         totalReleasedUnits: evidenceIndex.length,
         byAttribution: [...byAttributionMap.values()],
         byDecisionKey: Object.fromEntries([...byDecisionMap.entries()].sort(([a], [b]) => a.localeCompare(b))),
+        byRuleBasis,
+        derivedMajorRuleUnitIds,
+        derivedSupportingRuleUnitIds,
+        precedencePolicy: 'EXPLICIT_RULE_OVERRIDES_DERIVED_RULE_NO_MAJOR_COLLAPSE',
         crossSourceMerge: 'FORBIDDEN',
         method: 'NONE',
     };
@@ -568,6 +657,7 @@ export function buildEvidenceAttribution(evidenceIndex, sectionUnitIds = {}) {
         const decisionsServedUnder = Array.isArray(item.decisionsServedUnder)
             ? [...item.decisionsServedUnder]
             : (Array.isArray(item.servedUnder) ? [...item.servedUnder] : []);
+        const basis = item.ruleBasis ? item : classifyUnitRuleBasis(item);
         return {
             unitId: item.unitId,
             evidenceId: item.evidenceId,
@@ -577,6 +667,10 @@ export function buildEvidenceAttribution(evidenceIndex, sectionUnitIds = {}) {
             palaceId: item.homeFunctionId ?? item.palaceId ?? null,
             homeFunctionId: item.homeFunctionId ?? null,
             hostCategory: item.hostCategory ?? null,
+            ruleBasis: basis.ruleBasis,
+            ruleBasisSource: basis.ruleBasisSource ?? null,
+            isDerivedMajorRule: Boolean(basis.isDerivedMajorRule),
+            derivedDecisionKey: basis.derivedDecisionKey ?? null,
             sourcePolarity: item.sourcePolarity ?? 'UNKNOWN',
             contentDigest: item.contentDigest ?? null,
             sourceAttribution: item.sourceAttribution ?? item.attributionVi ?? item.sourceDisclosureVi ?? 'UNSPECIFIED_SOURCE',
@@ -1743,6 +1837,7 @@ export function buildD4TraceableSummary(rawOpts = {}) {
         const palaceVi = PALACE_LABELS_VI[palaceId] ?? palaceId ?? 'Chưa rõ cung';
         const polLabel = POLARITY_LABELS_VI[item.sourcePolarity] ?? 'Chưa phân loại chiều hướng nguồn';
         const { claimId, claimDigest } = resolveClaimRef(item);
+        const basis = item.ruleBasis ? item : classifyUnitRuleBasis(item);
         const baseRef = {
             claimId,
             claimDigest,
@@ -1752,6 +1847,8 @@ export function buildD4TraceableSummary(rawOpts = {}) {
             palaceLabelVi: palaceVi,
             starId: item.starId ?? null,
             hostCategory: item.hostCategory ?? null,
+            ruleBasis: basis.ruleBasis,
+            derivedDecisionKey: basis.derivedDecisionKey ?? null,
             sourcePolarity: item.sourcePolarity ?? 'UNKNOWN',
             polarityLabelVi: polLabel,
             sourceAttribution: item.sourceAttribution ?? item.attributionVi ?? 'UNSPECIFIED_SOURCE',
@@ -2515,17 +2612,425 @@ export function buildFourLayerLimitations(palaces, formationLinkage, active = nu
 }
 
 export const PHASE4_WHOLE_CHART_INTELLIGENCE_SCHEMA = 'b3.controlled-whole-chart-intelligence/1';
+export const CONTROLLED_SEVEN_THEMES_SCHEMA = 'b3.controlled-seven-themes/1';
+
+export const SEVEN_THEME_IDS = Object.freeze([
+    'personality_behavior',
+    'career_development',
+    'financial_tendencies',
+    'relationships_family',
+    'social_interactions',
+    'strengths_vulnerabilities',
+    'life_period_tendencies',
+]);
+
+export const SEVEN_THEME_LABELS_VI = Object.freeze({
+    personality_behavior: 'Tính cách & khuynh hướng hành xử',
+    career_development: 'Sự nghiệp & phát triển công việc',
+    financial_tendencies: 'Khuynh hướng tài chính',
+    relationships_family: 'Quan hệ & gia đình',
+    social_interactions: 'Giao tiếp & quan hệ xã hội',
+    strengths_vulnerabilities: 'Điểm mạnh & điểm cần lưu ý',
+    life_period_tendencies: 'Khuynh hướng theo giai đoạn',
+});
+
+export const ELEVEN_SYNTHESIS_DOMAIN_IDS = Object.freeze([
+    'menh_than_cuc',
+    'major_stars',
+    'supporting_stars',
+    'star_systems_60',
+    'tam_phuong_tu_chinh',
+    'twelve_palace_relations',
+    'formation_lifecycle',
+    'tu_hoa_phi_tinh',
+    'vo_chinh_dieu',
+    'authorized_temporal',
+    'whole_chart_synthesis',
+]);
 
 const PHASE4_HAN_STRIP_RX = /[㐀-鿿豈-﫿]/g;
 const stripHan = (s) => (typeof s === 'string' ? s.replace(PHASE4_HAN_STRIP_RX, '').replace(/\s{2,}/g, ' ').trim() : null);
+
+/**
+ * Deterministic Seven-Theme Whole-Chart Synthesis (`b3.controlled-seven-themes/1`).
+ * Integrates signals across all 11 canonical domains into the 7 fixed life themes while enforcing
+ * `method: 'NONE'`, `scoring: 'NONE'`, `netting: false`, `numericScoring: 'FORBIDDEN'`, `winner: null`,
+ * `publication: 'WITHHELD'`, zero dated-event/mortality/disease/divorce/wealth predictions, and
+ * fail-closed calendar/hour uncertainty degradation.
+ */
+export function buildControlledSevenThemesSynthesis(rawOpts = {}) {
+    const {
+        chart = null,
+        birth = null,
+        palaces = [],
+        evidenceIndex = [],
+        starSystem60Deep = null,
+        formationLifecycle86 = null,
+        tuHoaAndPhiTinhTopology = null,
+        vcdStructuralEvidence = null,
+        axes6Plus1 = null,
+        crossSchoolDisagreements = [],
+        calendarUncertain: explicitCalendarUncertain = false,
+        hourUncertain: explicitHourUncertain = false,
+        hourUncertaintyReason: explicitHourUncertaintyReason = null,
+        incompleteTrace = false,
+    } = rawOpts && typeof rawOpts === 'object' ? rawOpts : {};
+
+    const inferredCalCertainty = chart?.calendar?.certainty ?? null;
+    const inferredLunarUncertain = Boolean(chart?.calendar?.lunarYearUncertain || chart?.lunarYearUncertain);
+    const calendarUncertain = Boolean(
+        explicitCalendarUncertain
+        || inferredLunarUncertain
+        || (inferredCalCertainty !== null && inferredCalCertainty !== 'COMPUTED')
+    );
+    const inferredHourInput = birth ?? chart?.input ?? null;
+    const inferredRawHour = inferredHourInput?.hour;
+    const inferredRawMin = inferredHourInput?.minute;
+    const inferredOddHour = Number.isInteger(inferredRawHour) && [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21].includes(inferredRawHour);
+    const inferredHourUncertain = Boolean(
+        inferredHourInput && (
+            inferredHourInput.hourUnknown === true
+            || inferredRawHour === null
+            || inferredRawHour === undefined
+            || inferredRawHour === 23
+            || inferredHourInput.hourBoundaryUncertain === true
+            || inferredHourInput.canhGioBoundaryUncertainty === true
+            || (inferredOddHour && (inferredHourInput.canhGioBoundary === true || inferredRawMin === 0))
+        )
+    );
+    const hourUncertain = Boolean(explicitHourUncertain || inferredHourUncertain);
+    const hourUncertaintyReason = explicitHourUncertaintyReason ?? (
+        !hourUncertain
+            ? null
+            : (inferredHourInput?.hourUnknown === true || inferredRawHour == null)
+                ? 'HOUR_UNKNOWN'
+                : inferredRawHour === 23
+                    ? 'DUAL_CANDIDATE_LATE_TY_BOUNDARY'
+                    : 'DUAL_CANDIDATE_CANH_GIO_BOUNDARY'
+    );
+
+    const uniqueStr = (arr) => [...new Set(arr.filter((x) => typeof x === 'string' && x.length > 0))];
+    const baseLocks = {
+        method: 'NONE',
+        scoring: 'NONE',
+        netting: false,
+        numericScoring: 'FORBIDDEN',
+        winner: null,
+        winnerProfileId: null,
+        publication: 'WITHHELD',
+        editorialRelease: 'WITHHELD',
+        interpretationAllowed: false,
+        publicExposure: false,
+        eligibleForText: false,
+        definitePredictionsAllowed: false,
+        datedEventPredictionsAllowed: false,
+    };
+
+    const safePalaces = Array.isArray(palaces) ? palaces.filter((p) => p && typeof p === 'object') : [];
+    const safeEvidenceIndex = Array.isArray(evidenceIndex) ? evidenceIndex.filter((e) => e && typeof e === 'object') : [];
+    const byPalaceFn = new Map(safePalaces.map((p) => [p.functionId, p]));
+    const thanPalace = Array.isArray(chart?.palaces) ? chart.palaces.find((p) => p?.isThan) : null;
+    const thanFnId = thanPalace?.functionId ?? null;
+    const vcdPalaceSet = new Set(safePalaces.filter((p) => p.structure?.voChinhDieu).map((p) => p.functionId));
+    const scopeHasVcd = (scope) => scope.some((fn) => vcdPalaceSet.has(fn));
+    const hasDisputedStem = Boolean(tuHoaAndPhiTinhTopology?.ok && tuHoaAndPhiTinhTopology.disputedSlotCount > 0);
+    const notableSpecs = Array.isArray(formationLifecycle86?.notableSpecs) ? formationLifecycle86.notableSpecs : [];
+    const scopedFormations = (scope) => {
+        const scopeSet = new Set(scope);
+        return notableSpecs.filter((s) => Array.isArray(s.anchors) && s.anchors.some((a) => scopeSet.has(a)));
+    };
+    const collectUnitIds = (scope, polarities) => {
+        const scopeSet = new Set(scope);
+        const polSet = new Set(polarities);
+        const out = [];
+        for (const item of safeEvidenceIndex) {
+            const fn = item.homeFunctionId ?? item.palace ?? null;
+            if (scopeSet.has(fn) && polSet.has(item.sourcePolarity)) {
+                out.push(item.unitId);
+            }
+        }
+        if (out.length === 0) {
+            for (const fn of scope) {
+                const p = byPalaceFn.get(fn);
+                for (const ev of p?.evidence ?? []) {
+                    if (polSet.has(ev.sourcePolarity) && ev.unitId) out.push(ev.unitId);
+                }
+            }
+        }
+        return uniqueStr(out);
+    };
+    const allDisputeIds = uniqueStr((crossSchoolDisagreements ?? []).map((d) => d?.disputeId));
+
+    const isUncertain = calendarUncertain || hourUncertain;
+    const themeSpecs = [
+        {
+            themeId: 'personality_behavior',
+            palaceScope: [...new Set(['menh', ...(thanFnId ? [thanFnId] : []), 'phuc_duc'])],
+            domainsReferenced: ['menh_than_cuc', 'major_stars', 'supporting_stars', 'star_systems_60', 'vo_chinh_dieu'],
+            schoolDisagreements: uniqueStr([
+                'DISP-AX01-02-AGE30-VS-DIABAN-VS-LAINHAN',
+                'DISP-TINHHE-REGIME-DA-VS-DB',
+                ...(scopeHasVcd(['menh', ...(thanFnId ? [thanFnId] : [])]) ? ['DISP-D5-VCD-FOUR-SCHOOLS'] : []),
+            ]),
+            unresolvedAssumptionIds: uniqueStr([
+                'D4_SYNTHESIS_METHOD',
+                'AM_BODY_OQ5',
+                ...(scopeHasVcd(['menh', ...(thanFnId ? [thanFnId] : [])]) ? ['D5_VCD_BORROWING'] : []),
+            ]),
+            structSupport: ['structural:menh_than_cuc', ...(starSystem60Deep?.ok ? ['starSystem60:menh'] : [])],
+            structCounter: [...(starSystem60Deep?.byPalace?.menh?.breakerCount > 0 ? ['starSystem60:menh:4zone_breakers'] : [])],
+            topicDescVi: 'cung Mệnh, Thân cư và Phúc Đức',
+        },
+        {
+            themeId: 'career_development',
+            palaceScope: ['quan_loc', 'menh', 'thien_di'],
+            domainsReferenced: ['major_stars', 'supporting_stars', 'star_systems_60', 'tam_phuong_tu_chinh', 'formation_lifecycle', 'tu_hoa_phi_tinh'],
+            schoolDisagreements: uniqueStr([
+                'DISP-AX02-02-QUANSHU-TPTC-VS-NHIHOP-VS-PHI-TINH',
+                'DISP-TINHHE-REGIME-DA-VS-DB',
+                'DISP-D3-TUHOA-FOUR-SCHOOLS',
+                ...(formationLifecycle86?.disputedLifecycleCount > 0 ? ['DISP-FORMATION-86-SCHOOL-DISPUTES'] : []),
+            ]),
+            unresolvedAssumptionIds: uniqueStr([
+                'D2_PROSE_WITHHELD',
+                'D4_SYNTHESIS_METHOD',
+                ...(hasDisputedStem ? ['UNRESOLVED_DISPUTED_STEM'] : []),
+            ]),
+            structSupport: [
+                ...(starSystem60Deep?.ok ? ['starSystem60:quan_loc'] : []),
+                ...scopedFormations(['quan_loc', 'menh']).filter((s) => s.primaryLifecycleState !== 'FORMATION_BROKEN_PHA_CACH').map((s) => `formation:${s.formationId}`),
+            ],
+            structCounter: [
+                ...(starSystem60Deep?.byPalace?.quan_loc?.breakerCount > 0 ? ['starSystem60:quan_loc:4zone_breakers'] : []),
+                ...scopedFormations(['quan_loc', 'menh']).filter((s) => s.primaryLifecycleState === 'FORMATION_BROKEN_PHA_CACH' || s.disruptingConditions.length > 0).map((s) => `formation_disruption:${s.formationId}`),
+            ],
+            topicDescVi: 'cung Quan Lộc, Mệnh và Thiên Di',
+        },
+        {
+            themeId: 'financial_tendencies',
+            palaceScope: ['tai_bach', 'dien_trach', 'phuc_duc'],
+            domainsReferenced: ['major_stars', 'supporting_stars', 'star_systems_60', 'tam_phuong_tu_chinh', 'tu_hoa_phi_tinh', 'vo_chinh_dieu'],
+            schoolDisagreements: uniqueStr([
+                'DISP-AX02-02-QUANSHU-TPTC-VS-NHIHOP-VS-PHI-TINH',
+                'DISP-D3-TUHOA-FOUR-SCHOOLS',
+                'DISP-TINHHE-REGIME-DA-VS-DB',
+            ]),
+            unresolvedAssumptionIds: uniqueStr([
+                'D4_SYNTHESIS_METHOD',
+                'DIEN_TRACH_STRUCTURAL_DISCIPLINE_ONLY_WITHHELD',
+                ...(scopeHasVcd(['tai_bach', 'dien_trach']) ? ['D5_VCD_BORROWING'] : []),
+                ...(hasDisputedStem ? ['UNRESOLVED_DISPUTED_STEM'] : []),
+            ]),
+            structSupport: [
+                ...(starSystem60Deep?.ok ? ['starSystem60:tai_bach'] : []),
+                ...(tuHoaAndPhiTinhTopology?.songLocStaticPointer?.present ? ['tuHoa:song_loc_static_pointer'] : []),
+            ],
+            structCounter: [
+                ...(starSystem60Deep?.byPalace?.tai_bach?.breakerCount > 0 ? ['starSystem60:tai_bach:4zone_breakers'] : []),
+                ...(starSystem60Deep?.byPalace?.dien_trach?.breakerCount > 0 ? ['starSystem60:dien_trach:4zone_breakers'] : []),
+            ],
+            topicDescVi: 'cung Tài Bạch, Điền Trạch và Phúc Đức',
+        },
+        {
+            themeId: 'relationships_family',
+            palaceScope: ['phu_the', 'tu_tuc', 'phu_mau', 'huynh_de'],
+            domainsReferenced: ['major_stars', 'supporting_stars', 'star_systems_60', 'twelve_palace_relations', 'vo_chinh_dieu'],
+            schoolDisagreements: uniqueStr([
+                'DISP-D5-VCD-FOUR-SCHOOLS',
+                'DISP-TINHHE-REGIME-DA-VS-DB',
+            ]),
+            unresolvedAssumptionIds: uniqueStr([
+                'PHU_MAU_NO_BOC_HUYNH_DE_0_60',
+                'D5_VCD_BORROWING',
+                'NO_CERTAIN_FERTILITY_OR_MARRIAGE_PREDICTION',
+            ]),
+            structSupport: [
+                ...(starSystem60Deep?.ok ? ['starSystem60:phu_the'] : []),
+                ...(vcdStructuralEvidence?.tuTucD51A?.status === 'MATCH' ? ['vcd:d5_1a_tu_tuc_borrowing_context'] : []),
+            ],
+            structCounter: [
+                ...(starSystem60Deep?.byPalace?.phu_the?.breakerCount > 0 ? ['starSystem60:phu_the:4zone_breakers'] : []),
+                ...(starSystem60Deep?.byPalace?.tu_tuc?.breakerCount > 0 ? ['starSystem60:tu_tuc:4zone_breakers'] : []),
+            ],
+            topicDescVi: 'cung Phu Thê, Tử Tức, Phụ Mẫu và Huynh Đệ',
+        },
+        {
+            themeId: 'social_interactions',
+            palaceScope: ['thien_di', 'no_boc', 'huynh_de'],
+            domainsReferenced: ['major_stars', 'supporting_stars', 'star_systems_60', 'twelve_palace_relations', 'tu_hoa_phi_tinh'],
+            schoolDisagreements: uniqueStr([
+                'DISP-TINHHE-REGIME-DA-VS-DB',
+                'DISP-D3-TUHOA-FOUR-SCHOOLS',
+            ]),
+            unresolvedAssumptionIds: uniqueStr([
+                'PHU_MAU_NO_BOC_HUYNH_DE_0_60',
+                'PHI_TINH_TOPOLOGY_ONLY_NO_SEMANTIC_RULE',
+            ]),
+            structSupport: [
+                ...(starSystem60Deep?.ok ? ['starSystem60:thien_di'] : []),
+                ...(tuHoaAndPhiTinhTopology?.ok ? ['phiTinh:topology_12_node_48_edge'] : []),
+            ],
+            structCounter: [
+                ...(starSystem60Deep?.byPalace?.thien_di?.breakerCount > 0 ? ['starSystem60:thien_di:4zone_breakers'] : []),
+            ],
+            topicDescVi: 'cung Thiên Di, Nô Bộc và Huynh Đệ',
+        },
+        {
+            themeId: 'strengths_vulnerabilities',
+            palaceScope: [...PALACE_FUNCTION_ORDER],
+            domainsReferenced: ['menh_than_cuc', 'major_stars', 'supporting_stars', 'star_systems_60', 'formation_lifecycle', 'vo_chinh_dieu', 'whole_chart_synthesis'],
+            schoolDisagreements: uniqueStr([
+                ...allDisputeIds,
+                'DISP-D5-VCD-FOUR-SCHOOLS',
+            ]),
+            unresolvedAssumptionIds: uniqueStr([
+                'D2_PROSE_WITHHELD',
+                'D4_SYNTHESIS_METHOD',
+                'D5_VCD_BORROWING',
+                'PHU_MAU_NO_BOC_HUYNH_DE_0_60',
+                'NO_SCORING_OR_NETTING',
+            ]),
+            structSupport: [
+                ...(axes6Plus1?.allGeometriesVerified ? ['axes:6_plus_1_canonical_verified'] : []),
+                ...notableSpecs.filter((s) => (s.supportingConditions?.length ?? 0) > 0 || (s.mitigationConditions?.length ?? 0) > 0).map((s) => `formation_support:${s.formationId}`),
+            ],
+            structCounter: [
+                ...notableSpecs.filter((s) => (s.disruptingConditions?.length ?? 0) > 0).map((s) => `formation_disruption:${s.formationId}`),
+            ],
+            topicDescVi: 'cân bằng cấu trúc 12 cung, cách cục và giải cứu',
+        },
+        {
+            themeId: 'life_period_tendencies',
+            palaceScope: [...new Set(['menh', ...(thanFnId ? [thanFnId] : [])])],
+            domainsReferenced: ['menh_than_cuc', 'formation_lifecycle', 'tu_hoa_phi_tinh', 'authorized_temporal', 'whole_chart_synthesis'],
+            schoolDisagreements: uniqueStr([
+                'DISP-AX01-02-AGE30-VS-DIABAN-VS-LAINHAN',
+                'DISP-D3-TUHOA-FOUR-SCHOOLS',
+            ]),
+            unresolvedAssumptionIds: uniqueStr([
+                'D7_TEMPORAL_HOLD',
+                'TIEU_VAN_M5_12_OPEN_GENDER_POLARITY',
+                'CAT3E_DAU_QUAN_11_PALACES',
+                'NGUYET_HAN_BLOCKED_E_A9_04_U06',
+                'NON_NATAL_TU_HOA_WITHHELD',
+            ]),
+            structSupport: [
+                'temporal:d7_ln1_pointer_only_lock',
+                `formation:${formationLifecycle86?.temporalD7IsolatedCount ?? 9}_d7_temporal_isolated_specs`,
+            ],
+            structCounter: [
+                'temporal:tieu_van_hold',
+                'temporal:dau_quan_hold',
+                'temporal:nguyet_han_hold',
+                'temporal:non_natal_tu_hoa_withheld',
+            ],
+            topicDescVi: 'ranh giới vận hạn theo D-7 (chỉ ghi nhận trục chuẩn không dự đoán sự kiện)',
+        },
+    ];
+
+    const themesById = {};
+    const themes = [];
+    for (const spec of themeSpecs) {
+        const labelVi = SEVEN_THEME_LABELS_VI[spec.themeId];
+        const scopedFavIds = collectUnitIds(spec.palaceScope, ['favourable', 'neutral']);
+        const scopedCounterIds = collectUnitIds(spec.palaceScope, ['unfavourable', 'mixed']);
+        const supportingEvidenceIds = incompleteTrace || isUncertain
+            ? []
+            : uniqueStr([...scopedFavIds, ...spec.structSupport]);
+        const countervailingEvidenceIds = incompleteTrace || isUncertain
+            ? []
+            : uniqueStr([...scopedCounterIds, ...spec.structCounter]);
+        const assumptions = uniqueStr([
+            ...spec.unresolvedAssumptionIds,
+            ...(calendarUncertain ? ['CALENDAR_CERTAINTY_NOT_COMPUTED'] : []),
+            ...(hourUncertain ? [hourUncertaintyReason ?? 'HOUR_UNCERTAINTY_UNRESOLVED'] : []),
+            ...(incompleteTrace ? ['SELECTION_TRACE_INCOMPLETE'] : []),
+        ]);
+        const status = incompleteTrace
+            ? 'INCOMPLETE_TRACE'
+            : isUncertain
+                ? 'UNRESOLVED_CALENDAR_OR_HOUR'
+                : 'STRUCTURAL_SUMMARY_ONLY';
+        const traceStatus = incompleteTrace ? 'INCOMPLETE_TRACE' : 'COMPLETE';
+        const summaryLinesVi = incompleteTrace
+            ? [`${labelVi}: tạm giữ do dấu vết lựa chọn trên lá số chưa hoàn tất.`]
+            : isUncertain
+                ? [`${labelVi}: chưa thể tổng hợp khuynh hướng do dữ kiện lịch âm hoặc giờ sinh chưa xác định.`]
+                : [
+                    `${labelVi}: tổng hợp chỉ dấu cấu trúc tại ${spec.topicDescVi}, giữ nguyên đồng thời ${supportingEvidenceIds.length} chỉ dấu thuận hoặc cấu trúc và ${countervailingEvidenceIds.length} chỉ dấu trái chiều hoặc lưu ý (không bù trừ, không chấm điểm).`,
+                    `${labelVi}: bảo toàn ${spec.schoolDisagreements.length} điểm dị biệt giữa các trường phái và ${assumptions.length} cổng quy ước đang mở.`,
+                ];
+        const entry = {
+            themeId: spec.themeId,
+            labelVi,
+            status,
+            traceStatus,
+            ...baseLocks,
+            palaceScope: spec.palaceScope,
+            domainsReferenced: spec.domainsReferenced,
+            supportingEvidenceIds,
+            countervailingEvidenceIds,
+            schoolDisagreements: spec.schoolDisagreements,
+            unresolvedAssumptionIds: assumptions,
+            summaryLinesVi,
+        };
+        themesById[spec.themeId] = entry;
+        themes.push(entry);
+    }
+
+    const coveredDomains = uniqueStr(themes.flatMap((t) => t.domainsReferenced));
+    const core = {
+        schema: CONTROLLED_SEVEN_THEMES_SCHEMA,
+        ok: !incompleteTrace,
+        status: incompleteTrace
+            ? 'INCOMPLETE_TRACE'
+            : isUncertain
+                ? 'UNRESOLVED_CALENDAR_OR_HOUR'
+                : 'EVALUATED_CONTROLLED_SEVEN_THEMES',
+        traceStatus: incompleteTrace ? 'INCOMPLETE_TRACE' : 'COMPLETE',
+        ...baseLocks,
+        themeOrder: [...SEVEN_THEME_IDS],
+        themeCount: themes.length,
+        domainCatalog: [...ELEVEN_SYNTHESIS_DOMAIN_IDS],
+        domainsCovered: coveredDomains,
+        all11DomainsCovered: ELEVEN_SYNTHESIS_DOMAIN_IDS.every((d) => coveredDomains.includes(d)),
+        themesById,
+        themes,
+    };
+    const datedProblems = findDatedEventProblems(core);
+    if (datedProblems.length > 0) {
+        return {
+            schema: CONTROLLED_SEVEN_THEMES_SCHEMA,
+            ok: false,
+            status: 'BLOCKED_DATED_EVENT_VIOLATION',
+            traceStatus: 'INCOMPLETE_TRACE',
+            ...baseLocks,
+            datedEventProblemsCount: datedProblems.length,
+            themeOrder: [...SEVEN_THEME_IDS],
+            themeCount: 0,
+            domainCatalog: [...ELEVEN_SYNTHESIS_DOMAIN_IDS],
+            domainsCovered: [],
+            all11DomainsCovered: false,
+            themesById: {},
+            themes: [],
+        };
+    }
+    return {
+        ...core,
+        datedEventProblemsCount: 0,
+        themesDigest: sha256Json(core),
+    };
+}
 
 /**
  * Phase 4 Workstream G — Shared Whole-Chart Controlled Synthesis Intelligence builder.
  * Integrates WS-E (60 Tinh Hệ Two-Regime + deep relational analytics), WS-C (all 86 formation
  * 9-state Thành-Phá-Biến-Cứu Giải lifecycle specs), WS-F (Tứ Hóa L-10, topology-only Phi Tinh,
  * school-isolated Lai Nhân Cung, and explicit Tiểu Vận / Đẩu Quân / Nguyệt Hạn temporal holds),
- * and D-4 entailment / 6+1 canonical axes without scoring, netting, winner selection, or
- * unauthorized prose. Fails closed on missing charts, unadopted authorities, and uncertain hours.
+ * OD-MAJ-DERIVED-01 rule-basis provenance, D-4 entailment / 6+1 canonical axes, and deterministic
+ * Seven-Theme Whole-Chart Synthesis (b3.controlled-seven-themes/1) without scoring, netting,
+ * winner selection, or unauthorized prose. Fails closed on missing charts, unadopted authorities,
+ * calendar uncertainty, and uncertain hours.
  */
 export function buildPhase4WholeChartIntelligence(rawOpts = {}) {
     const {
@@ -2556,6 +3061,7 @@ export function buildPhase4WholeChartIntelligence(rawOpts = {}) {
         method: 'NONE',
         scoring: 'NONE',
         netting: false,
+        numericScoring: 'FORBIDDEN',
         winner: null,
         winnerProfileId: null,
         eligibleForText: false,
@@ -2576,6 +3082,8 @@ export function buildPhase4WholeChartIntelligence(rawOpts = {}) {
             formationLifecycle86: null,
             tuHoaAndPhiTinhTopology: null,
             temporalBoundaryLocks: null,
+            ruleBasisSummary: null,
+            sevenThemes: null,
             crossLayerCoherence: null,
             crossSchoolDisagreements: [],
             unknownPropagation: { silentDropCount: 0, itemCount: 1, items: [{ layer: 'CHART', kind: 'INVALID_OR_INCOMPLETE_CHART', code: 'INVALID_OR_INCOMPLETE_CHART', summaryLabelVi: 'Lá số không đủ 12 cung hợp lệ để tổng hợp toàn lá số.' }] },
@@ -2588,6 +3096,29 @@ export function buildPhase4WholeChartIntelligence(rawOpts = {}) {
     const calendarCertainty = chart?.calendar?.certainty ?? null;
     const lunarYearUncertain = Boolean(chart?.calendar?.lunarYearUncertain || chart?.lunarYearUncertain);
     const calendarUncertain = lunarYearUncertain || (calendarCertainty !== null && calendarCertainty !== 'COMPUTED');
+
+    const hourInput = birth ?? chart?.input ?? null;
+    const rawHour = hourInput?.hour;
+    const rawMin = hourInput?.minute;
+    const isOddHour = Number.isInteger(rawHour) && [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21].includes(rawHour);
+    const hourUncertain = Boolean(
+        hourInput && (
+            hourInput.hourUnknown === true
+            || rawHour === null
+            || rawHour === undefined
+            || rawHour === 23
+            || hourInput.hourBoundaryUncertain === true
+            || hourInput.canhGioBoundaryUncertainty === true
+            || (isOddHour && (hourInput.canhGioBoundary === true || rawMin === 0))
+        )
+    );
+    const hourUncertaintyReason = hourInput?.hourUnknown === true || rawHour == null
+        ? 'HOUR_UNKNOWN'
+        : rawHour === 23
+            ? 'DUAL_CANDIDATE_LATE_TY_BOUNDARY'
+            : hourUncertain
+                ? 'DUAL_CANDIDATE_CANH_GIO_BOUNDARY'
+                : null;
 
     // 1. WS-E: Deep 60 Tinh Hệ (Two-Regime + 4-Zone Catalyst/Breaker + L-10 + UNVARIANTED 0/60 Lock)
     const tinhHeRaw = evaluateSharedTinhHe60Deep(chartForShared, { authority });
@@ -2853,12 +3384,44 @@ export function buildPhase4WholeChartIntelligence(rawOpts = {}) {
         });
     }
 
-    // 6. Cross-Layer Coherence Matrix & Complete Unknown Propagation (zero silent drops)
+    // 6. Cross-Layer Coherence Matrix, OD-MAJ-DERIVED-01 Rule-Basis Ledger & Unknown Propagation
     const safePalaces = Array.isArray(palaces) ? palaces.filter((p) => p && typeof p === 'object') : [];
     const safeEvidenceIndex = Array.isArray(evidenceIndex) ? evidenceIndex.filter((e) => e && typeof e === 'object') : [];
     const servedPalaceCount = safePalaces.filter((p) => Array.isArray(p.evidence) && p.evidence.length > 0).length;
     const vcdPalaceIds = safePalaces.filter((p) => p.structure?.voChinhDieu).map((p) => p.functionId);
     const axesEntries = axes6Plus1?.byId && typeof axes6Plus1.byId === 'object' ? Object.values(axes6Plus1.byId) : [];
+
+    let classicalRuleCount = 0;
+    let derivedRuleCount = 0;
+    let formationPeerCount = 0;
+    const derivedMajorUnitIds = [];
+    const derivedSupportingUnitIds = [];
+    const incompleteTrace = safePalaces.some((p) =>
+        Array.isArray(p?.groups?.unresolved) && p.groups.unresolved.some((u) => u?.kind === 'SELECTION_TRACE_INCOMPLETE')
+    );
+    for (const item of safeEvidenceIndex) {
+        const basis = item.ruleBasis ? item : classifyUnitRuleBasis(item);
+        if (basis.ruleBasis === 'formation_peer') formationPeerCount += 1;
+        else if (basis.ruleBasis === 'derived_rule') {
+            derivedRuleCount += 1;
+            if (basis.isDerivedMajorRule) derivedMajorUnitIds.push(item.unitId);
+            else derivedSupportingUnitIds.push(item.unitId);
+        } else {
+            classicalRuleCount += 1;
+        }
+    }
+    const ruleBasisSummary = {
+        totalUnits: safeEvidenceIndex.length,
+        classicalRuleCount,
+        derivedRuleCount,
+        formationPeerCount,
+        derivedMajorUnitIds,
+        derivedSupportingUnitIds,
+        derivedMajorDecisionKey: OD_MAJ_DERIVED_01_KEY,
+        derivedMajorCellsProtected: [...OD_MAJ_DERIVED_UNIT_IDS],
+        explicitPrecedenceOverDerived: true,
+        collapsesMajorToClassicalRule: false,
+    };
 
     const unknownItems = [];
     if (!d4AActive || !d4EntailActive) {
@@ -2921,6 +3484,41 @@ export function buildPhase4WholeChartIntelligence(rawOpts = {}) {
             summaryLabelVi: 'Ngữ cảnh Vô Chính Diệu đang giữ trạng thái chưa xác định theo D-5.',
         });
     }
+    if (hourUncertain) {
+        unknownItems.push({
+            layer: 'LAYER_1_HOUR_BOUNDARY',
+            kind: 'BIRTH_HOUR_UNCERTAIN',
+            code: hourUncertaintyReason,
+            summaryLabelVi: 'Giờ sinh thuộc ranh giới chưa xác định nên kết luận tổng hợp giữ ở trạng thái chờ xác nhận.',
+        });
+    }
+
+    const unknownPropagation = {
+        silentDropCount: 0,
+        itemCount: unknownItems.length,
+        items: unknownItems,
+    };
+
+    // 7. Deterministic Seven-Theme Whole-Chart Synthesis (b3.controlled-seven-themes/1)
+    const sevenThemes = buildControlledSevenThemesSynthesis({
+        chart: chartForShared,
+        birth,
+        palaces: safePalaces,
+        evidenceIndex: safeEvidenceIndex,
+        starSystem60Deep,
+        formationLifecycle86,
+        tuHoaAndPhiTinhTopology,
+        temporalBoundaryLocks,
+        vcdStructuralEvidence,
+        axes6Plus1,
+        crossSchoolDisagreements,
+        unknownPropagation,
+        calendarUncertain,
+        hourUncertain,
+        hourUncertaintyReason,
+        incompleteTrace,
+        authority,
+    });
 
     const crossLayerCoherence = {
         layer1MajorAndSupporting: {
@@ -2949,25 +3547,25 @@ export function buildPhase4WholeChartIntelligence(rawOpts = {}) {
             d4EntailmentStatus: d4Entailment?.status ?? (d4AActive && d4EntailActive ? 'READY' : 'UNRESOLVED_AUTHORITY'),
             d7Ln1Active,
             temporalProseAllowed: false,
+            sevenThemesCount: sevenThemes.themeCount,
+            all11DomainsCovered: sevenThemes.all11DomainsCovered,
         },
     };
 
     const payload = {
         ...governance,
         ok: true,
-        status: calendarUncertain ? 'EVALUATED_WITH_CALENDAR_UNCERTAINTY' : 'EVALUATED_CONTROLLED_WITHHELD',
-        reasonCode: calendarUncertain ? 'CALENDAR_CERTAINTY_NOT_COMPUTED' : null,
+        status: calendarUncertain || hourUncertain ? 'EVALUATED_WITH_CALENDAR_OR_HOUR_UNCERTAINTY' : 'EVALUATED_CONTROLLED_WITHHELD',
+        reasonCode: calendarUncertain ? 'CALENDAR_CERTAINTY_NOT_COMPUTED' : (hourUncertain ? hourUncertaintyReason : null),
         starSystem60Deep,
         formationLifecycle86,
         tuHoaAndPhiTinhTopology,
         temporalBoundaryLocks,
+        ruleBasisSummary,
+        sevenThemes,
         crossLayerCoherence,
         crossSchoolDisagreements,
-        unknownPropagation: {
-            silentDropCount: 0,
-            itemCount: unknownItems.length,
-            items: unknownItems,
-        },
+        unknownPropagation,
     };
 
     return {
@@ -2975,5 +3573,4 @@ export function buildPhase4WholeChartIntelligence(rawOpts = {}) {
         intelligenceDigest: sha256Json(payload),
     };
 }
-
 

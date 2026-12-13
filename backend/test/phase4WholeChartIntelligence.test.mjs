@@ -20,10 +20,18 @@ import { fileURLToPath } from 'node:url';
 
 import { PALACE_FUNCTION_ORDER } from '../src/engine/palaceCatalog.js';
 import {
+    CONTROLLED_SEVEN_THEMES_SCHEMA,
+    ELEVEN_SYNTHESIS_DOMAIN_IDS,
+    OD_MAJ_DERIVED_01_KEY,
+    OD_MAJ_DERIVED_UNIT_IDS,
     PHASE4_WHOLE_CHART_INTELLIGENCE_SCHEMA,
+    SEVEN_THEME_IDS,
+    SEVEN_THEME_LABELS_VI,
+    buildControlledSevenThemesSynthesis,
     buildPhase4WholeChartIntelligence,
     buildReleasedChartSynthesis,
     buildReleasedSynthesis,
+    classifyUnitRuleBasis,
 } from '../src/interpretation/releasedSynthesis.js';
 import {
     D4_TRACEABLE_SUMMARY_SCHEMA,
@@ -57,6 +65,7 @@ import {
     verifyM6EnvelopeIsolation,
 } from '../private/integrationHub/index.js';
 import { buildHostileJsPayloads, snapshotDeepClone } from './helpers/anti3AdversarialPayloads.mjs';
+import { verifyAnti1HandoffPatch } from '../../docs/engineering/research-wave14/anti1-m6m7-handoff/verify-anti1-patch.mjs';
 
 const REPO_ROOT = path.resolve(fileURLToPath(new URL('../../', import.meta.url)));
 const AUTHORITY = loadPublishedDomainAuthority();
@@ -187,6 +196,83 @@ test('1. Shared buildPhase4WholeChartIntelligence integrates WS-E/C/F/G and alig
         assert.equal(p4.temporalBoundaryLocks.datedEvents, 'FORBIDDEN');
         assert.equal(p4.temporalBoundaryLocks.temporalProseAllowed, false);
 
+        // WS-G Seven-Theme Whole-Chart Synthesis (b3.controlled-seven-themes/1) across all 11 domains
+        const st = p4.sevenThemes;
+        assert.ok(st && st.ok === true, `${label}: sevenThemes ok`);
+        assert.equal(st.schema, CONTROLLED_SEVEN_THEMES_SCHEMA);
+        assert.equal(st.schema, 'b3.controlled-seven-themes/1');
+        assert.equal(st.status, 'EVALUATED_CONTROLLED_SEVEN_THEMES');
+        assert.equal(st.traceStatus, 'COMPLETE');
+        assert.equal(st.method, 'NONE');
+        assert.equal(st.scoring, 'NONE');
+        assert.equal(st.netting, false);
+        assert.equal(st.numericScoring, 'FORBIDDEN');
+        assert.equal(st.winner, null);
+        assert.equal(st.winnerProfileId, null);
+        assert.equal(st.publication, 'WITHHELD');
+        assert.equal(st.datedEventProblemsCount, 0);
+        assert.deepEqual(st.themeOrder, [
+            'personality_behavior',
+            'career_development',
+            'financial_tendencies',
+            'relationships_family',
+            'social_interactions',
+            'strengths_vulnerabilities',
+            'life_period_tendencies',
+        ]);
+        assert.equal(st.themeCount, 7);
+        assert.equal(st.themes.length, 7);
+        assert.equal(st.all11DomainsCovered, true);
+        assert.deepEqual([...st.domainsCovered].sort(), [...ELEVEN_SYNTHESIS_DOMAIN_IDS].sort());
+        for (const tid of SEVEN_THEME_IDS) {
+            const theme = st.themesById[tid];
+            assert.ok(theme, `${label}: missing theme ${tid}`);
+            assert.equal(theme.themeId, tid);
+            assert.equal(theme.labelVi, SEVEN_THEME_LABELS_VI[tid]);
+            assert.equal(theme.status, 'STRUCTURAL_SUMMARY_ONLY');
+            assert.equal(theme.traceStatus, 'COMPLETE');
+            assert.equal(theme.method, 'NONE');
+            assert.equal(theme.scoring, 'NONE');
+            assert.equal(theme.netting, false);
+            assert.equal(theme.numericScoring, 'FORBIDDEN');
+            assert.equal(theme.winner, null);
+            assert.equal(theme.publication, 'WITHHELD');
+            assert.ok(Array.isArray(theme.supportingEvidenceIds));
+            assert.ok(Array.isArray(theme.countervailingEvidenceIds));
+            assert.ok(Array.isArray(theme.schoolDisagreements) && theme.schoolDisagreements.length > 0);
+            assert.ok(Array.isArray(theme.unresolvedAssumptionIds) && theme.unresolvedAssumptionIds.length > 0);
+            assert.ok(Array.isArray(theme.domainsReferenced) && theme.domainsReferenced.length > 0);
+            assert.ok(Array.isArray(theme.summaryLinesVi) && theme.summaryLinesVi.length > 0);
+            for (const line of theme.summaryLinesVi) {
+                assert.equal(HAN_RX.test(line), false, `${label}:${tid}: zero Han chars in summaryLinesVi`);
+                assert.equal(/tử vong|qua đời|chắc chắn chết|ly hôn chắc chắn|phát tài chắc chắn/i.test(line), false);
+            }
+        }
+        assert.ok(st.themesById.strengths_vulnerabilities.countervailingEvidenceIds.length > 0, `${label}: preserves adverse evidence without netting`);
+        assert.ok(st.themesById.life_period_tendencies.unresolvedAssumptionIds.includes('TIEU_VAN_M5_12_OPEN_GENDER_POLARITY'));
+
+        // OD-MAJ-DERIVED-01 vs classical_rule distinction in public synthesis classification
+        assert.equal(p4.ruleBasisSummary.derivedMajorDecisionKey, OD_MAJ_DERIVED_01_KEY);
+        assert.equal(p4.ruleBasisSummary.explicitPrecedenceOverDerived, true);
+        assert.equal(p4.ruleBasisSummary.collapsesMajorToClassicalRule, false);
+        assert.deepEqual(p4.ruleBasisSummary.derivedMajorCellsProtected, [...OD_MAJ_DERIVED_UNIT_IDS]);
+        if (label === 'Giap-1984') {
+            assert.ok(synSync.wholeChart.attributionSummary.derivedMajorRuleUnitIds.includes('P2:thien_luong:phuc_duc:1'));
+            assert.ok(synSync.wholeChart.attributionSummary.derivedMajorRuleUnitIds.includes('P2:that_sat:dien_trach:1'));
+            const thienLuongEntry = synSync.wholeChart.evidenceIndex.find((e) => e.unitId === 'P2:thien_luong:phuc_duc:1');
+            assert.equal(thienLuongEntry.hostCategory, 'chinh_tinh');
+            assert.equal(thienLuongEntry.ruleBasis, 'derived_rule');
+            assert.equal(thienLuongEntry.isDerivedMajorRule, true);
+            assert.equal(thienLuongEntry.derivedDecisionKey, OD_MAJ_DERIVED_01_KEY);
+            const sumEntry = synSync.d4TraceableSummary.primaryStructuralThemes.find((e) => e.unitId === 'P2:thien_luong:phuc_duc:1');
+            assert.equal(sumEntry.ruleBasis, 'derived_rule');
+            assert.equal(sumEntry.derivedDecisionKey, OD_MAJ_DERIVED_01_KEY);
+            const evUnitEntry = synSync.evidenceUnits.find((e) => e.unitId === 'P2:thien_luong:phuc_duc:1');
+            assert.equal(evUnitEntry.ruleBasis, 'derived_rule');
+            assert.equal(evUnitEntry.isDerivedMajorRule, true);
+            assert.equal(evUnitEntry.derivedDecisionKey, OD_MAJ_DERIVED_01_KEY);
+        }
+
         // D4-TRACEABLE-SUMMARY invariants & byte budget
         const sum = synSync.d4TraceableSummary;
         assert.equal(sum.schema, D4_TRACEABLE_SUMMARY_SCHEMA);
@@ -204,6 +290,37 @@ test('1. Shared buildPhase4WholeChartIntelligence integrates WS-E/C/F/G and alig
         assert.deepEqual(findDatedEventProblems(p4), []);
     }
 
+    // All 8 OD-MAJ-DERIVED-01 cells distinguish derived_rule vs classical_rule, with explicit_rule > derived_rule precedence
+    assert.equal(OD_MAJ_DERIVED_UNIT_IDS.length, 8);
+    for (const derivedUnitId of OD_MAJ_DERIVED_UNIT_IDS) {
+        assert.deepEqual(classifyUnitRuleBasis({
+            unitId: derivedUnitId,
+            hostCategory: 'chinh_tinh',
+            servedUnder: [OD_MAJ_DERIVED_01_KEY],
+        }), {
+            ruleBasis: 'derived_rule',
+            ruleBasisSource: 'OD_MAJ_DERIVED_01',
+            isDerivedMajorRule: true,
+            derivedDecisionKey: OD_MAJ_DERIVED_01_KEY,
+        }, `${derivedUnitId} must classify as derived_rule under OD-MAJ-DERIVED-01`);
+        assert.equal(classifyUnitRuleBasis({
+            unitId: derivedUnitId,
+            hostCategory: 'chinh_tinh',
+            servedUnder: [OD_MAJ_DERIVED_01_KEY],
+            content: { regime: 'explicit_rule' },
+        }).ruleBasis, 'classical_rule', `${derivedUnitId} explicit_rule must override derived_rule`);
+    }
+    assert.deepEqual(classifyUnitRuleBasis({
+        unitId: 'P2:vu_khuc:thien_di:1',
+        hostCategory: 'chinh_tinh',
+        servedUnder: [],
+    }), {
+        ruleBasis: 'classical_rule',
+        ruleBasisSource: 'CLASSICAL_RULE',
+        isDerivedMajorRule: false,
+        derivedDecisionKey: null,
+    });
+
     // Fail-closed authority: null / simulated authority cleanly reports UNRESOLVED_AUTHORITY and D-2 hold active
     const simAuth = createSimulatedAdoption({ decisions: [DK.OD_TINHHE_DERIVED_01, DK.OD_D3_TUHOA_AB] });
     const chartGiap = normalizedChartCastOf({ ...BIRTH_GIAP, name: '' }).chart;
@@ -220,8 +337,8 @@ test('1. Shared buildPhase4WholeChartIntelligence integrates WS-E/C/F/G and alig
     }
 });
 
-test('2. M6/D4 payload optimization: slimmed countervailing pair sides & compactPreviewSynthesis enforce bounded preview contract', async () => {
-    // 2a. buildSectionCountervailingPairs omits duplicated sourceAttribution inside pair elements while keeping full identities
+test('2. M6/D4 payload optimization: countervailing pair side reuse & compactPreviewSynthesis enforce bounded preview contract', async () => {
+    // 2a. buildSectionCountervailingPairs preserves sourceAttribution on pair sides while sharing frozen side refs
     const unitA = { unitId: 'U:1', evidenceId: 'unit:U:1', starId: 'tu_vi', palace: 'menh', sourcePolarity: 'favourable', contentDigest: 'a'.repeat(64), sourceAttribution: 'Nguồn A rất dài' };
     const unitB = { unitId: 'U:2', evidenceId: 'unit:U:2', starId: 'that_sat', palace: 'quan_loc', sourcePolarity: 'unfavourable', contentDigest: 'b'.repeat(64), sourceAttribution: 'Nguồn B rất dài' };
     const sectionPairs = buildSectionCountervailingPairs('testSection', [unitA, unitB]);
@@ -232,8 +349,9 @@ test('2. M6/D4 payload optimization: slimmed countervailing pair sides & compact
     assert.equal(pair.bothSidesPreserved, true);
     assert.equal(pair.favourable.unitId, 'U:1');
     assert.equal(pair.favourable.contentDigest, 'a'.repeat(64));
-    assert.equal(Object.hasOwn(pair.favourable, 'sourceAttribution'), false);
-    assert.equal(Object.hasOwn(pair.countervailing, 'sourceAttribution'), false);
+    assert.equal(pair.favourable.sourceAttribution, 'Nguồn A rất dài');
+    assert.equal(pair.countervailing.sourceAttribution, 'Nguồn B rất dài');
+    assert.equal(Object.isFrozen(pair.favourable), true);
 
     // 2b. compactPreviewSynthesis strips multi-MB synthesis DAG subtrees while preserving preview & temporalNatalOverlay contract
     const realSyn = await buildReleasedSynthesis(BIRTH_CANH, { authority: AUTHORITY });
@@ -357,6 +475,45 @@ test('4. Fail-closed calendar uncertainty, hour uncertainty, spoof flags, hostil
         assert.equal(res.winner, null);
     }
 
+    // Shared buildPhase4WholeChartIntelligence + buildControlledSevenThemesSynthesis fail closed on calendar/hour uncertainty
+    const chartBase = normalizedChartCastOf({ ...BIRTH_CANH, name: '' }).chart;
+    const p4CalUncertain = buildPhase4WholeChartIntelligence({
+        chart: { ...chartBase, calendar: { ...chartBase.calendar, certainty: 'BOUNDARY_UNCERTAIN', lunarYearUncertain: true } },
+        authority: AUTHORITY,
+    });
+    assert.equal(p4CalUncertain.sevenThemes.status, 'UNRESOLVED_CALENDAR_OR_HOUR');
+    assert.ok(p4CalUncertain.sevenThemes.themes.every((t) =>
+        t.status === 'UNRESOLVED_CALENDAR_OR_HOUR'
+        && t.supportingEvidenceIds.length === 0
+        && t.countervailingEvidenceIds.length === 0
+        && t.unresolvedAssumptionIds.includes('CALENDAR_CERTAINTY_NOT_COMPUTED')
+    ));
+    const p4LateTy = buildPhase4WholeChartIntelligence({
+        chart: chartBase,
+        birth: { ...BIRTH_CANH, hour: 23 },
+        authority: AUTHORITY,
+    });
+    assert.equal(p4LateTy.sevenThemes.status, 'UNRESOLVED_CALENDAR_OR_HOUR');
+    assert.ok(p4LateTy.sevenThemes.themes.every((t) =>
+        t.status === 'UNRESOLVED_CALENDAR_OR_HOUR'
+        && t.unresolvedAssumptionIds.includes('DUAL_CANDIDATE_LATE_TY_BOUNDARY')
+    ));
+    const themesIncomplete = buildControlledSevenThemesSynthesis({ chart: chartBase, incompleteTrace: true });
+    assert.equal(themesIncomplete.ok, false);
+    assert.equal(themesIncomplete.traceStatus, 'INCOMPLETE_TRACE');
+    assert.ok(themesIncomplete.themes.every((t) => t.status === 'INCOMPLETE_TRACE' && t.supportingEvidenceIds.length === 0));
+    const themesDirectCalUncertain = buildControlledSevenThemesSynthesis({
+        chart: { ...chartBase, calendar: { ...chartBase.calendar, certainty: 'BOUNDARY_UNCERTAIN', lunarYearUncertain: true } },
+    });
+    assert.equal(themesDirectCalUncertain.status, 'UNRESOLVED_CALENDAR_OR_HOUR');
+    assert.ok(themesDirectCalUncertain.themes.every((t) => t.status === 'UNRESOLVED_CALENDAR_OR_HOUR' && t.supportingEvidenceIds.length === 0));
+    const themesDirectLateTy = buildControlledSevenThemesSynthesis({
+        chart: chartBase,
+        birth: { ...BIRTH_CANH, hour: 23 },
+    });
+    assert.equal(themesDirectLateTy.status, 'UNRESOLVED_CALENDAR_OR_HOUR');
+    assert.ok(themesDirectLateTy.themes.every((t) => t.unresolvedAssumptionIds.includes('DUAL_CANDIDATE_LATE_TY_BOUNDARY')));
+
     // 4b. Birth hour uncertainty (HOUR_UNKNOWN, 23:00 late-Tý, odd canhGioBoundary, minute: 0, override refused)
     for (const [label, birth, expectedStatus, expectedReason] of [
         ['hourUnknown', { day: 15, month: 6, year: 1990, hour: null, hourUnknown: true, gender: 1 }, 'UNRESOLVED', 'HOUR_UNKNOWN'],
@@ -412,4 +569,7 @@ test('4. Fail-closed calendar uncertainty, hour uncertainty, spoof flags, hostil
     assert.equal(uc.netting, false);
     assert.equal(uc.winner, null);
     assert.equal(uc.bothSidesKept, true);
+    const m6m7Patch = verifyAnti1HandoffPatch();
+    assert.equal(m6m7Patch.ok, true);
+    assert.equal(m6m7Patch.patchState, 'ALREADY_APPLIED');
 });
