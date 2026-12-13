@@ -587,6 +587,7 @@ export const integrationTests = [
     // Wave 26 Phase 2 deterministic verifiers registered under Phase 3 single-orchestrator integration:
     'test/wave26AdvancedPhase2Verifiers.test.mjs',
     'test/phase4WholeChartIntelligence.test.mjs',
+    'test/phase4GoldenAdversarialSuite.test.mjs',
 ];
 
 // B3_TEST_PHASE selects which part of the registry one invocation runs. `all` (the default) is the original behaviour. The parallel QA
