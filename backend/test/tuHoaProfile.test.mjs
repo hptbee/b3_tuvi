@@ -154,6 +154,18 @@ test('T-12 module is not wired into src or scripts', () => {
             if (p.replaceAll('\\', '/').includes('/backend/src/knowledge/semantics/domainContracts/')) continue;
             // The isolated That Sat 19 successor seam (PR #935) uses tuHoaCarrier without activating public routes.
             if (p.replaceAll('\\', '/').includes('wave2ThatSat19IsolatedSuccessor.js')) continue;
+            // Shared W1 formation AST catalog reads only TU_HOA_SLOTS constants (no RUNTIME_ENGINE casting mutation).
+            if (p.replaceAll('\\', '/').endsWith('/backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js')) {
+                const src = fs.readFileSync(p, 'utf8');
+                assert.equal(src.includes('RUNTIME_ENGINE'), false, 'catalogW1Ext.js must not reference RUNTIME_ENGINE');
+                continue;
+            }
+            // Authority-gated shared Tu Hoa / Phi Tinh structural runtime (MDC-D3-TUHOA/1) reads pinned profile helpers without activating public routes.
+            if (p.replaceAll('\\', '/').endsWith('/backend/src/knowledge/semantics/tuHoaPhiTinh/sharedTuHoaPhiTinhRuntime.js')) {
+                const src = fs.readFileSync(p, 'utf8');
+                assert.equal(src.includes('MDC-D3-TUHOA/1#OD-D3-TUHOA-AB'), true, 'sharedTuHoaPhiTinhRuntime.js must remain gated behind MDC-D3-TUHOA/1');
+                continue;
+            }
             const t = fs.readFileSync(p, 'utf8');
             if (t.includes('knowledge/tuHoa/') || t.includes('tuHoaProfiles')) offenders.push(p);
         }

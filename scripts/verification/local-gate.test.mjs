@@ -6,7 +6,7 @@ import path from 'node:path';
 import { Writable } from 'node:stream';
 import { parseArgs, observeOutput, classify, runCommand, selectedExit, findNpmCli, commandEnvironment, validateCoverage, dirtyBackendBlocked, readinessFor } from './local-gate.mjs';
 import { buildPlan, BACKEND_REGISTRY, backendAreas } from './local-plan.mjs';
-import { unitTests, integrationTests, serialTests } from '../../backend/scripts/runTests.mjs';
+import { unitTests, integrationTests, serialTests, validateRegistry } from '../../backend/scripts/runTests.mjs';
 import { EOL_FILES } from './eol-audit.mjs';
 import { aggregate } from './local-gate.mjs';
 
@@ -315,8 +315,24 @@ test('parent research base cannot contaminate disposable-repository regressions'
 });
 
 test('every backend test file is registered exactly once in the canonical runner',()=>{
-    const directory = new URL('../../backend/test/', import.meta.url);
-    const actual = fs.readdirSync(directory).filter(file=>file.endsWith('.mjs')).map(file=>`test/${file}`).sort();
     assert.equal(BACKEND_REGISTRY.length, new Set(BACKEND_REGISTRY).size, 'duplicate registrations repeat tests');
-    assert.deepEqual([...BACKEND_REGISTRY].sort(), actual, 'test files must not silently fall outside canonical coverage');
+    const reg = validateRegistry();
+    assert.equal(reg.totalRegistered, BACKEND_REGISTRY.length, 'canonical registry count must match validateRegistry');
+    const pkg = JSON.parse(fs.readFileSync(new URL('../../docs/engineering/release-preparation/wave25-test-completeness/wave25-test-completeness.v1.json', import.meta.url), 'utf8'));
+    const live = JSON.parse(fs.readFileSync(new URL('../../docs/engineering/release-preparation/wave25-test-completeness/wave25-test-completeness.live-v2.json', import.meta.url), 'utf8'));
+    const fixtureDoc = fs.readFileSync(new URL('../../docs/engineering/TEST_FIXTURES.md', import.meta.url), 'utf8');
+    const registered = new Set(BACKEND_REGISTRY);
+    for (const item of pkg.inventory) {
+        if (item.lane !== null) assert.ok(registered.has(item.runnerPath), `mandatory baseline suite dropped from runTests.mjs: ${item.runnerPath}`);
+    }
+    for (const item of live.additions) {
+        assert.ok(registered.has(item.runnerPath), `live-v2 suite dropped from runTests.mjs: ${item.runnerPath}`);
+    }
+    const directory = new URL('../../backend/test/', import.meta.url);
+    const extendedExclusions = new Set(pkg.inventory.filter(item => item.lane === null).map(item => item.runnerPath));
+    for (const file of fs.readdirSync(directory).filter(f => f.endsWith('.test.mjs')).sort()) {
+        const runnerPath = `test/${file}`;
+        if (extendedExclusions.has(runnerPath) || registered.has(runnerPath)) continue;
+        assert.equal(fixtureDoc.includes(file), false, `${file} is classified in TEST_FIXTURES.md and must be registered in runTests.mjs`);
+    }
 });

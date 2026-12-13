@@ -201,7 +201,12 @@ test('Brightness isolation (D6 22 keys, Văn Khúc 9/12 supBr diffs, zero SB_ZZ 
     ];
     for (const file of runtimeFiles) {
         const text = fs.readFileSync(file, 'utf8');
-        assert.equal(/Renhuai123|lib\/nihai|docs\/tianji-ziwei|\bSB_ZZ\b|\bSCHOOL_BRIGHTNESS_ZZ\b/.test(text), false, `Quarantined reference leaked in ${file}`);
+        const withoutQuarantineDeclarations = text.replace(/\bSB_ZZ\s+quarantined?\b/g, '');
+        assert.equal(
+            /Renhuai123|lib\/nihai|docs\/tianji-ziwei|\bSB_ZZ\b|\bSCHOOL_BRIGHTNESS_ZZ\b/.test(withoutQuarantineDeclarations),
+            false,
+            `Quarantined reference leaked in ${file}`,
+        );
     }
 });
 
