@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzp0dV90dWM6MQ",
+  "reviewedDigest": "331d3c23f9f22d43523135743fe3e55d40dd2880beb348ab9e41d3b2333829b8",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-14T01:29:27Z",
+  "decision": "approved",
+  "summary": "Approved across all seven b3-ai-editorial-rubric/1 dimensions (zero HIGH/MEDIUM findings; two LOW editorial notes). publicContent faithfully reflects J2-608 (太陽...太陰同五人) and J2-615 reciprocal agreement (太陽同五人) under OD-CT13-01, P2-BR, and P2-SETS: Thái Dương + Thái Âm co-host at Sửu/Mùi only, Ngọ day hour at Mùi (W2 得地) applies, night Tý hour is excluded at both Mùi and Sửu, Sửu on Ngọ hour (W2 陷) and non-Tý/Ngọ hours stay UNRESOLVED, six-malefic host exclusion, opposite-palace six-malefic and five-auxiliary-star (J2-623..627) UNRESOLVED, and explicit disclosure that two tam hợp palaces are not evaluated or excluded. Verbatim OD-H5-SCOPE-01 (J2-601) and MDC-P2SETS/1#P2-J2-604 notices (preserving 必然 vs 恐 contrast), adverse clauses, Rule G framing, unverified-source disclosure, and UNRESOLVED authentication/rights statuses are all intact.",
+  "provenanceEvidence": "Independent Antigravity editorial review Conversation ID f70e72180488552bb884c7b962bbff50, profile carbon-high-editorial, model gemini-4-carbon-high, rubric b3-ai-editorial-rubric/1; inspected bundle .b3/ai-review/v3/v3u-UDI6dGhhaV9kdW9uZzp0dV90dWM6MQ.json (bundle sha256 b75b60c25050a2972238657901c7712bfae02caf52961d3510e27566adf054e2, reviewedDigest 331d3c23f9f22d43523135743fe3e55d40dd2880beb348ab9e41d3b2333829b8); cross-checked repo-relative primary sources docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:164,600-601,604,608,615,617,623-627, docs/knowledge/research/v3-p2-major-ct13-explicit/units.json, docs/planning/adoption/v2/CT13.ai-delegated.v2.json, docs/planning/adoption/v2/P2-BR.adoption.v2.json, docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json, and backend/src/data/brightness-profiles/w2-iztro-juan2.v1.json.",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "publicContent.relationNoticeVi",
+          "text": "Night Tý exclusion applies by occupancy under OD-CT13-01, while outside-palace 照 scope in J2-604 remains unevaluated; noting that outside-palace 照 boundary explicitly alongside the verbatim J2-604 notice would further clarify scope."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "publicContent.exclusionVi",
+          "text": "servedUnder includes MDC-P2SETS/1#P2-KONG via J2-608 空劫; although KONG-B (Tuần/Triệt) targets 空亡 rather than 空劫, adding an explicit KONG-B mention would match corpus parity. Also noting that chart UI brightness labels follow Tân Biên (showing Đ at Sửu where Toàn Thư W2 is H) would tighten BR-ATTRIBUTION/1 parity with huynh_de:1."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

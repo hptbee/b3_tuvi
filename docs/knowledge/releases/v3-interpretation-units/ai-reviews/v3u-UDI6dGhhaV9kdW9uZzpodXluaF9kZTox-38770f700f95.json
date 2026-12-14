@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpodXluaF9kZTox",
+  "reviewedDigest": "38770f700f95e3ecfb7c4c40abb7d29b5d5d1647bb5423cb62b6618ac0c5769b",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-14T01:29:27Z",
+  "decision": "approved",
+  "summary": "Approved across all seven b3-ai-editorial-rubric/1 dimensions (zero HIGH/MEDIUM findings; two LOW editorial observations). The revised unit faithfully encodes J2-556 (太陽廟旺三人) and J2-164 day/night brightness under OD-CT13-01 and P2-BR (Ngọ day hour with solo Thái Dương at Thìn, Tị, or Ngọ; 10 non-Tý/Ngọ hours UNRESOLVED; Sửu W2 vs Tân Biên discrepancy and Tân Biên chart-display reference disclosed). exclusionVi accurately reflects six-malefic host exclusion, opposite-palace six-malefic UNRESOLVED, five-auxiliary-star UNRESOLVED (J2-568..571), Thái Dương + Thiên Lương co-host guard, and now explicitly discloses that two tam hợp palaces are not evaluated or excluded by the application. Adverse clauses (hãm địa bất hòa khiếm lực; 6 malefics cánh khắc giảm bán), Cự Môn asymmetry (J2-563), Rule G caution, unverified-source disclosure, and UNRESOLVED authentication/rights statuses are cleanly preserved.",
+  "provenanceEvidence": "Independent Antigravity editorial review Conversation ID f70e72180488552bb884c7b962bbff50, profile carbon-high-editorial, model gemini-4-carbon-high, rubric b3-ai-editorial-rubric/1; inspected bundle .b3/ai-review/v3/v3u-UDI6dGhhaV9kdW9uZzpodXluaF9kZTox.json (bundle sha256 3aae4e40f1d50fbea432e40d270ba486b4652e27d638e81211bea2154b597b4d, reviewedDigest 38770f700f95e3ecfb7c4c40abb7d29b5d5d1647bb5423cb62b6618ac0c5769b); cross-checked repo-relative primary sources docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:164,553,556,563,568-571, docs/knowledge/research/v3-p2-major-ct13-explicit/units.json, docs/planning/adoption/v2/CT13.ai-delegated.v2.json, docs/planning/adoption/v2/P2-BR.adoption.v2.json, docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json, and backend/src/data/brightness-profiles/w2-iztro-juan2.v1.json.",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "publicContent.exclusionVi",
+          "text": "exclusionVi states that Thái Dương co-hosted with Thiên Lương stays UNRESOLVED; specifically, at Mão (W2 brightness Miếu) on a Ngọ hour the AST returns UNRESOLVED, whereas at Dậu (W2 brightness 平和) it returns DOES_NOT_APPLY because the M/V brightness leaf fails."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "publicContent.exclusionVi",
+          "text": "servedUnder lists MDC-P2SETS/1#P2-KONG because definition.exclusion encodes dia_khong/dia_kiep from J2-556 (空劫); although ID-HAO-KONG.md scopes KONG-B (Tuần/Triệt) to 空亡 outside 空劫, adding an explicit KONG-B note would align with other P2-KONG corpus units."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

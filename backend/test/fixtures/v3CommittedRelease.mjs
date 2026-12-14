@@ -564,6 +564,11 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6dmFuX2todWM6dGF0X2FjaDo0': '75a4684ab3e22320d0eafbb927eb4e88a3d3f1a73dcd45a287e307e4bf5d49de',
     // Phase B1-B2 Major-Star Completion (155 -> 168/168 = 100% Major coverage; 5 explicit MDC-CT13/1 + 8 clean-room MDC-LEVELC-MAJOR/1):
     ...Object.fromEntries(MAJOR_COMPLETION_UNIT_IDS.map((id) => [tokenOf(id), MAJOR_COMPLETION_CONTENT_DIGESTS[id]])),
+    // Phase 5A PR #1074 trine-disclosure post-release QA remediation overrides (V3-QA-348..351, REVISIONS-46..47):
+    'v3u-UDI6dGhhaV9kdW9uZzpodXluaF9kZTox': '38770f700f95e3ecfb7c4c40abb7d29b5d5d1647bb5423cb62b6618ac0c5769b', // P2:thai_duong:huynh_de:1 (+r1)
+    'v3u-UDI6dGhhaV9kdW9uZzp0dV90dWM6MQ': '331d3c23f9f22d43523135743fe3e55d40dd2880beb348ab9e41d3b2333829b8', // P2:thai_duong:tu_tuc:1 (+r1)
+    'v3u-UDI6dGhhaV9kdW9uZzp0YXRfYWNoOjI': '8f582f29439524e5f56a394287403088bc3379646cb5d41f65f830215b4557c0', // P2:thai_duong:tat_ach:2 (+r1)
+    'v3u-UDI6dGhhaV9hbTpwaHVfdGhlOjE': 'b7f8598ec69d4c267f0d1af7e748d5398c3d2d1658ef184543a29457548e6381', // P2:thai_am:phu_the:1 (+r2)
     // Phase C2 Wave EXP-2 & EXP-3 pure-J2 explicit supporting-star upgrade (52 units / 32 cells):
     'v3u-UDI6aG9hX3Rpbmg6bm9fYm9jOjI': 'f314bfada465a4a6507cd6e33ee9c100abc9ff276e0e86a8d64f054b7a7dd4f0', // P2:hoa_tinh:no_boc:2
     'v3u-UDI6aG9hX3Rpbmg6dGFpX2JhY2g6Mg': '044450af1c8077ea1f79c18c32173befa1d94a0a47c829481af39bc7444b289c', // P2:hoa_tinh:tai_bach:2

@@ -1,19 +1,11 @@
 #!/usr/bin/env node
 /**
- * Deterministic builder & verifier (`--write` / `--check`) for the 4 PR #1074
- * Trine-Disclosure Remediation Package (V3-QA-348..351 / REVISIONS-46 staged candidate):
- *   - P2:thai_duong:huynh_de:1 (hard)
- *   - P2:thai_duong:tu_tuc:1 (hard)
- *   - P2:thai_duong:tat_ach:2 (newOffender)
- *   - P2:thai_am:phu_the:1 (hard)
- *
- * Strictly INERT / WITHHELD / AWAITING_AUTHORIZED_GEMINI_4_CARBON_HIGH_REVIEW:
- *   - Zero mutations to v3-release.v1.json, v3Revisions.js, ai-release-ledger.json,
- *     ai-reviews/, qa-findings/, or v3TrineDisclosureBaseline.json.
- *   - Zero fabricated b3.v3-qa-finding/1 or b3.ai-review-report/1 approvals.
- *   - Re-derives every staged candidate digest via recordOf(...), checks Rule G,
- *     rightsWordingIn, validPublicEditorial, validPublicContent, and proves
- *     in-memory that trineDisclosureFindings drops from 4 failures to 0 hard / 0 newOffenders.
+ * Deterministic builder & verifier (`--write` / `--check`) for the activated
+ * PR #1074 Trine-Disclosure Remediation Package:
+ *   - V3-QA-348..351 (`b3.v3-qa-finding/1` verified by independent Carbon High QA)
+ *   - REVISIONS-46 (`+r1` for all 4 units; 3 approved, `P2:thai_am:phu_the:1` Round-1 genuinely rejected)
+ *   - REVISIONS-47 (`+r2` on `P2:thai_am:phu_the:1`, approved by fresh independent `carbon-high-editorial`)
+ *   - Activated live in `v3-release.v1.json` (`1,236/1,247` released; `trineDisclosureFindings`: 0 hard / 0 newOffenders)
  */
 
 import assert from 'node:assert/strict';
@@ -24,10 +16,10 @@ import { fileURLToPath } from 'node:url';
 
 import { canonicalJson, RELEASE_POLICY } from '../../../../backend/src/knowledge/stars/starContent.js';
 import { readV3Inputs, V3_LIBRARY, V3_PATHS, readV3Text } from '../../../../backend/scripts/buildV3Release.mjs';
+import { RECORDED_V3_QA_FINDINGS, qaFindingProblem } from '../../../../backend/src/knowledge/v3Release/v3Revisions.js';
 import {
   V3_LIBRARY_ID,
   digestOf,
-  recordOf,
   rightsWordingIn,
   validPublicContent,
   validPublicEditorial,
@@ -44,6 +36,8 @@ export const PACKAGE_JSON_PATH = path.join(PKG_DIR, 'trine-disclosure-pr1074-rem
 export const README_PATH = path.join(PKG_DIR, 'README.md');
 
 const BASELINE_PATH = path.join(REPO_ROOT, 'backend/test/fixtures/v3TrineDisclosureBaseline.json');
+const REVISIONS_46_REL = 'docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-46.json';
+const REVISIONS_47_REL = 'docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-47.json';
 const ADVERSE = new Set(['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep']);
 const HARD_DECISION = /^MDC-P2SETS\/1#P2-(KIAN|SISHA|SHA)$/;
 const OPPOSITE = /đối cung|xung chiếu|cung đối diện/iu;
@@ -136,39 +130,32 @@ function assertLfAndPathHygiene(filePath) {
 const REMEDIATION_SPECS = Object.freeze([
   {
     unitId: 'P2:thai_duong:huynh_de:1',
-    proposedQaFindingId: 'V3-QA-348',
+    qaFindingId: 'V3-QA-348',
     defectKind: 'HARD_FAILURE_MISSING_TRINE_DISCLOSURE',
-    appendSentenceVi:
-      'Khi sáu sát tinh này chỉ nằm ở hai cung tam hợp với cung Huynh Đệ (ngoài bản cung và cung đối diện), ứng dụng không tự động đánh giá hay loại trừ lời luận trên phần tam hợp.',
-    rationale:
-      'V3-QA-348 text-only post_release_correction (staged): disclose tam hợp non-evaluation for six-malefic presence rule at huynh_de without altering AST condition/exclusion or servedUnder.',
+    expectedRevisionNumber: 1,
+    revisionsApplied: ['REVISIONS-46.json'],
   },
   {
     unitId: 'P2:thai_duong:tu_tuc:1',
-    proposedQaFindingId: 'V3-QA-349',
+    qaFindingId: 'V3-QA-349',
     defectKind: 'HARD_FAILURE_MISSING_TRINE_DISCLOSURE',
-    appendSentenceVi:
-      'Khi sáu sát tinh này chỉ nằm ở hai cung tam hợp với cung Tử Tức (ngoài bản cung và cung đối diện), ứng dụng không tự động đánh giá hay loại trừ lời luận trên phần tam hợp.',
-    rationale:
-      'V3-QA-349 text-only post_release_correction (staged): disclose tam hợp non-evaluation for six-malefic presence rule at tu_tuc without altering AST condition/exclusion or servedUnder.',
+    expectedRevisionNumber: 1,
+    revisionsApplied: ['REVISIONS-46.json'],
   },
   {
     unitId: 'P2:thai_duong:tat_ach:2',
-    proposedQaFindingId: 'V3-QA-350',
+    qaFindingId: 'V3-QA-350',
     defectKind: 'NEW_OFFENDER_MISSING_OPPOSITE_AND_TRINE_DISCLOSURE',
-    appendSentenceVi:
-      'Khi Kình Dương hoặc Đà La (cũng như các phụ tinh nêu trên) chỉ nằm ở cung đối diện hoặc ở hai cung tam hợp với cung Tật Ách (ngoài bản cung), ứng dụng không tự động xét hay đánh giá trên cung đối diện và phần tam hợp.',
-    rationale:
-      'V3-QA-350 text-only post_release_correction (staged): disclose both opposite-palace (Phụ Mẫu) and tam hợp non-evaluation for co-located Kình/Đà and auxiliary star guards at tat_ach without altering AST condition/exclusion or servedUnder.',
+    expectedRevisionNumber: 1,
+    revisionsApplied: ['REVISIONS-46.json'],
   },
   {
     unitId: 'P2:thai_am:phu_the:1',
-    proposedQaFindingId: 'V3-QA-351',
+    qaFindingId: 'V3-QA-351',
     defectKind: 'HARD_FAILURE_MISSING_TRINE_DISCLOSURE',
-    appendSentenceVi:
-      'Khi sáu sát tinh trên (cũng như Đại Hao, Tiểu Hao hay Hóa Kỵ) chỉ nằm ở hai cung tam hợp với cung Phu Thê (ngoài bản cung và cung đối diện), ứng dụng không tự động đánh giá hay loại trừ lời luận trên phần tam hợp.',
-    rationale:
-      'V3-QA-351 text-only post_release_correction (staged): disclose tam hợp non-evaluation for six-malefic / Hao / Hóa Kỵ rule at phu_the without altering AST condition/exclusion or servedUnder.',
+    expectedRevisionNumber: 2,
+    revisionsApplied: ['REVISIONS-46.json', 'REVISIONS-47.json'],
+    expectedRound1RejectedDigest: 'b600cacbfdf2985e821509426333d99c2f08345605e447cf375a9be0f82199f6',
   },
 ]);
 
@@ -179,142 +166,129 @@ export function buildTrineRemediationPackage() {
   const byUnitId = new Map(packet.records.map((r) => [r.definition.unitId, r]));
   const byStarId = new Map(packet.records.map((r) => [r.starId, r]));
 
-  const artifact = JSON.parse(readV3Text(REPO_ROOT, V3_PATHS.artifact));
+  const rev46Text = readV3Text(REPO_ROOT, REVISIONS_46_REL);
+  const rev47Text = readV3Text(REPO_ROOT, REVISIONS_47_REL);
+  const rev46 = JSON.parse(rev46Text);
+  const rev47 = JSON.parse(rev47Text);
+
+  const artifactText = readV3Text(REPO_ROOT, V3_PATHS.artifact);
+  const artifact = JSON.parse(artifactText);
+  const artifactById = new Map(artifact.candidates.map((c) => [c.candidateId, c]));
   const ledger = JSON.parse(readV3Text(REPO_ROOT, V3_PATHS.aiLedger));
   const baseline = JSON.parse(fs.readFileSync(BASELINE_PATH, 'utf8'));
   const currentCandidates = artifact.candidates.map((c) => byStarId.get(c.candidateId));
 
   const currentFindings = trineDisclosureFindings(currentCandidates, baseline.unitIds);
   assert.deepEqual(currentFindings, {
-    hard: ['P2:thai_am:phu_the:1', 'P2:thai_duong:huynh_de:1', 'P2:thai_duong:tu_tuc:1'],
-    offenders: ['P2:cu_mon:tu_tuc:1', 'P2:thai_duong:tat_ach:2'],
-    newOffenders: ['P2:thai_duong:tat_ach:2'],
+    hard: [],
+    offenders: ['P2:cu_mon:tu_tuc:1'],
+    newOffenders: [],
   });
 
   const ledgerByStar = new Map((ledger.entries ?? []).map((r) => [r.starId, r]));
-  const stagedUnits = [];
-  const stagedRevisions = [];
-  const simulatedByStarId = new Map(byStarId);
+  const activatedUnits = [];
 
   for (const spec of REMEDIATION_SPECS) {
     const rec = byUnitId.get(spec.unitId);
     assert.ok(rec, `Missing packet record for ${spec.unitId}`);
+    assert.equal(rec.editorialDefinition.revision?.revision, spec.expectedRevisionNumber, `Unexpected revision on ${spec.unitId}`);
+
+    const r46Entry = rev46.revisions.find((r) => r.starId === rec.starId);
+    assert.ok(r46Entry, `Missing REVISIONS-46 entry for ${spec.unitId}`);
+    assert.deepEqual(r46Entry.motivatedBy, { kind: 'post_release_correction', findingId: spec.qaFindingId });
+
+    const qaReg = RECORDED_V3_QA_FINDINGS[spec.qaFindingId];
+    assert.ok(qaReg, `Unregistered QA finding ${spec.qaFindingId}`);
+    assert.equal(qaReg.starId, rec.starId);
+    assert.equal(qaReg.reviewedDigest, r46Entry.baseDigest);
+    const qaText = readV3Text(REPO_ROOT, qaReg.reportPath);
+    assert.equal(qaFindingProblem(spec.qaFindingId, { [qaReg.reportPath]: qaText }), null, `QA finding invalid for ${spec.qaFindingId}`);
+
     const ledgerRec = ledgerByStar.get(rec.starId);
-    const latestDecision = ledgerRec?.aiVerification?.at(-1) ?? null;
-    assert.equal(latestDecision?.decision, 'approved', `${spec.unitId} must currently have an approved ledger decision`);
-    assert.equal(latestDecision?.reviewedDigest, rec.contentDigest, `${spec.unitId} reviewedDigest must equal current contentDigest`);
+    assert.ok(ledgerRec, `Missing AI ledger entry for ${spec.unitId}`);
+    const latestDecision = ledgerRec.aiVerification?.at(-1) ?? null;
+    assert.equal(latestDecision?.decision, 'approved', `${spec.unitId} must currently hold an approved ledger decision`);
+    assert.equal(latestDecision?.profileId, 'carbon-high-editorial', `${spec.unitId} must be reviewed by carbon-high-editorial`);
+    assert.equal(latestDecision?.model, 'gemini-4-carbon-high', `${spec.unitId} must use gemini-4-carbon-high`);
+    assert.equal(latestDecision?.reviewedDigest, rec.contentDigest, `${spec.unitId} reviewedDigest must equal live contentDigest`);
+    const approvedReportText = readV3Text(REPO_ROOT, latestDecision.reportPath);
+    assert.equal(sha256Lf(approvedReportText), latestDecision.reportSha256, `${spec.unitId} reportSha256 mismatch`);
 
-    const nextEditorial = structuredClone(rec.editorialDefinition.editorial);
-    nextEditorial.exclusionVi = `${nextEditorial.exclusionVi} ${spec.appendSentenceVi}`;
-
-    assert.equal(validPublicEditorial(nextEditorial), true, `validPublicEditorial failed for ${spec.unitId}`);
-    for (const txt of [
-      ...(nextEditorial.paragraphs ?? []),
-      nextEditorial.conditionVi,
-      nextEditorial.exclusionVi,
-      nextEditorial.cautionVi,
-      nextEditorial.detailVi,
-      nextEditorial.relationNoticeVi,
-      nextEditorial.attributionVi,
-      nextEditorial.sourceDisclosureVi,
-    ]) {
-      assert.deepEqual(personalPredictionHits(txt), [], `Rule G personalPredictionHits non-empty for ${spec.unitId}`);
+    let r1RejectionReportPath = null;
+    if (spec.expectedRound1RejectedDigest) {
+      const r47Entry = rev47.revisions.find((r) => r.starId === rec.starId);
+      assert.ok(r47Entry, `Missing REVISIONS-47 entry for ${spec.unitId}`);
+      assert.equal(r47Entry.baseDigest, spec.expectedRound1RejectedDigest);
+      const r1Decision = ledgerRec.aiVerification.find(
+        (d) => d.reviewedDigest === spec.expectedRound1RejectedDigest && d.decision === 'rejected',
+      );
+      assert.ok(r1Decision, `${spec.unitId} must retain genuine Round-1 rejection record for ${spec.expectedRound1RejectedDigest}`);
+      assert.equal(r47Entry.motivatedBy, r1Decision.reportPath);
+      r1RejectionReportPath = r1Decision.reportPath;
+      const r1ReportText = readV3Text(REPO_ROOT, r1Decision.reportPath);
+      assert.equal(sha256Lf(r1ReportText), r1Decision.reportSha256, `Round-1 rejection reportSha256 mismatch for ${spec.unitId}`);
     }
 
-    const nextSentenceMap = rec.editorialDefinition.sentenceMap.map((m) => (
-      m.field === 'exclusionVi'
-        ? { ...m, sha256: digestOf(nextEditorial.exclusionVi) }
-        : { ...m, sourceIds: [...m.sourceIds] }
-    ));
+    const artCand = artifactById.get(rec.starId);
+    assert.equal(artCand?.publication, 'released', `${spec.unitId} must be released in v3-release.v1.json`);
+    assert.equal(artCand?.contentDigest, rec.contentDigest, `${spec.unitId} artifact contentDigest mismatch`);
 
-    const nextRevisionNumber = (rec.editorialDefinition.revision?.revision ?? 0) + 1;
-    const motivatedBy = {
-      kind: 'post_release_correction',
-      findingId: spec.proposedQaFindingId,
-    };
+    const ed = rec.editorialDefinition.editorial;
+    assert.equal(validPublicEditorial(ed), true, `validPublicEditorial failed for ${spec.unitId}`);
+    for (const txt of [
+      ...(ed.paragraphs ?? []),
+      ed.conditionVi,
+      ed.exclusionVi,
+      ed.cautionVi,
+      ed.detailVi,
+      ed.relationNoticeVi,
+      ed.attributionVi,
+      ed.sourceDisclosureVi,
+    ]) {
+      assert.deepEqual(personalPredictionHits(txt), [], `Rule G hit on ${spec.unitId}`);
+    }
+    assert.equal(validPublicContent(rec.publicContent, spec.unitId), true, `validPublicContent failed for ${spec.unitId}`);
+    assert.equal(rightsWordingIn(rec.publicContent), false, `rightsWordingIn detected for ${spec.unitId}`);
 
-    const nextRecord = recordOf(rec.definition, {
-      candidateVersion: `${rec.editorialDefinition.candidateVersion}+r${nextRevisionNumber}`,
-      editorial: nextEditorial,
-      sentenceMap: nextSentenceMap,
-      revision: {
-        revision: nextRevisionNumber,
-        baseDigest: rec.contentDigest,
-        motivatedBy,
-        rationale: spec.rationale,
-      },
-      ...(rec.editorialDefinition.servedUnder ? { servedUnder: rec.editorialDefinition.servedUnder } : {}),
-    });
+    const trineVerdict = trineDisclosureOf(rec);
+    assert.ok(trineVerdict && trineVerdict.opposite && trineVerdict.trine, `Live trineDisclosureOf failed for ${spec.unitId}`);
 
-    assert.equal(validPublicContent(nextRecord.publicContent, spec.unitId), true, `validPublicContent failed for ${spec.unitId}`);
-    assert.equal(rightsWordingIn(nextRecord.publicContent), false, `rightsWordingIn detected for ${spec.unitId}`);
-    assert.equal(nextRecord.sourceRevision, rec.sourceRevision, `sourceRevision drifted for ${spec.unitId}`);
-    assert.notEqual(nextRecord.contentDigest, rec.contentDigest, `contentDigest must advance for ${spec.unitId}`);
-
-    const trineVerdict = trineDisclosureOf(nextRecord);
-    assert.ok(trineVerdict && trineVerdict.opposite && trineVerdict.trine, `Staged fix failed trine check for ${spec.unitId}`);
-
-    simulatedByStarId.set(rec.starId, nextRecord);
-
-    stagedRevisions.push({
-      starId: rec.starId,
-      baseDigest: rec.contentDigest,
-      revision: nextRevisionNumber,
-      motivatedBy,
-      editorial: nextEditorial,
-      sentenceMap: nextSentenceMap,
-      rationale: spec.rationale,
-    });
-
-    stagedUnits.push({
+    activatedUnits.push({
       unitId: spec.unitId,
       starId: rec.starId,
       defectKind: spec.defectKind,
-      proposedQaFindingId: spec.proposedQaFindingId,
-      proposedQaReportPath: `docs/knowledge/releases/v3-interpretation-units/qa-findings/${rec.starId}-${rec.contentDigest.slice(0, 12)}-qa1.json`,
-      currentRevision: rec.editorialDefinition.revision?.revision ?? 0,
-      nextRevision: nextRevisionNumber,
-      predecessorDigest: rec.contentDigest,
-      predecessorApproval: {
+      qaFindingId: spec.qaFindingId,
+      qaReportPath: qaReg.reportPath,
+      qaReportSha256: qaReg.reportSha256,
+      originalPredecessorDigest: r46Entry.baseDigest,
+      revisionsApplied: spec.revisionsApplied,
+      r1RejectedDigest: spec.expectedRound1RejectedDigest ?? null,
+      r1RejectionReportPath,
+      releasedRevision: rec.editorialDefinition.revision.revision,
+      releasedContentDigest: rec.contentDigest,
+      releasedEditorialVersion: rec.editorialVersion,
+      sourceRevision: rec.sourceRevision,
+      servedUnderDecisions: [...(rec.editorialDefinition.servedUnder?.decisions ?? [])],
+      exclusionSha256: digestOf(ed.exclusionVi),
+      latestApproval: {
         decision: latestDecision.decision,
         profileId: latestDecision.profileId,
         model: latestDecision.model,
         reviewedAt: latestDecision.reviewedAt,
         reviewedDigest: latestDecision.reviewedDigest,
         reportPath: latestDecision.reportPath,
+        reportSha256: latestDecision.reportSha256,
       },
-      candidateContentDigest: nextRecord.contentDigest,
-      candidateEditorialVersion: nextRecord.editorialVersion,
-      sourceRevision: rec.sourceRevision,
-      servedUnderDecisions: [...(rec.editorialDefinition.servedUnder?.decisions ?? [])],
-      appendedSentenceVi: spec.appendSentenceVi,
-      proposedExclusionVi: nextEditorial.exclusionVi,
-      proposedExclusionSha256: digestOf(nextEditorial.exclusionVi),
-      proposedAiReviewReportPath: `docs/knowledge/releases/v3-interpretation-units/ai-reviews/${rec.starId}-${nextRecord.contentDigest.slice(0, 12)}.json`,
+      publication: artCand.publication,
     });
   }
 
-  const simulatedCandidates = artifact.candidates.map((c) => simulatedByStarId.get(c.candidateId));
-  const simulatedFindings = trineDisclosureFindings(simulatedCandidates, baseline.unitIds);
-  assert.deepEqual(simulatedFindings, {
-    hard: [],
-    offenders: ['P2:cu_mon:tu_tuc:1'],
-    newOffenders: [],
-  });
-
-  const stagedRevisions46Payload = {
-    schema: 'b3.v3-editorial-revisions/1',
-    libraryId: V3_LIBRARY_ID,
-    policy: RELEASE_POLICY,
-    revisions: stagedRevisions,
-  };
-
   const body = {
     schema: 'b3.trine-disclosure-pr1074-remediation/1',
-    status: 'INERT',
-    publication: 'WITHHELD',
-    editorialRelease: 'WITHHELD',
-    registeredInV3Release: false,
+    status: 'REMEDIATED_VIA_REVISIONS_46_47',
+    publication: 'AUDIT_EVIDENCE_ONLY',
+    editorialRelease: 'VERIFIED_IN_CANONICAL_V3_ARTIFACT',
+    registeredInV3Release: true,
     interpretationAllowed: false,
     publicExposure: false,
     promotedToCatalog: false,
@@ -327,8 +301,8 @@ export function buildTrineRemediationPackage() {
     rights: 'UNRESOLVED',
     expertVerified: false,
     winnerProfileId: null,
-    decisionOutcome: 'AI_NO_DECISION',
-    editorialReviewStatus: 'AWAITING_AUTHORIZED_GEMINI_4_CARBON_HIGH_REVIEW',
+    decisionOutcome: 'APPROVED',
+    editorialReviewStatus: 'APPROVED_BY_CARBON_HIGH_EDITORIAL',
     definiteFutureEventPredictionsAllowed: false,
     scoring: 'NONE',
     netting: false,
@@ -341,23 +315,22 @@ export function buildTrineRemediationPackage() {
       delegationBasis: 'OD-REV-DEFAULT-AGY-01',
       postReleaseBasis: 'AI-QA-POST-RELEASE-01',
       postReleaseMotivationKind: 'post_release_correction',
-      targetRevisionFile: 'docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-46.json',
-      targetQaFindingIds: REMEDIATION_SPECS.map((s) => s.proposedQaFindingId),
+      revisionsApplied: [
+        { path: REVISIONS_46_REL, sha256: sha256Lf(rev46Text) },
+        { path: REVISIONS_47_REL, sha256: sha256Lf(rev47Text) },
+      ],
+      recordedQaFindingIds: REMEDIATION_SPECS.map((s) => s.qaFindingId),
       zeroFabricatedReviewsVerified: true,
-      zeroCommittedReleaseMutationVerified: true,
     },
-    currentLiveBaseline: {
+    liveV3ArtifactLfSha256: sha256Lf(artifactText),
+    liveBaselineAfterRemediation: {
       totalCandidates: artifact.candidates.length,
       releasedCount: artifact.candidates.filter((c) => c.publication === 'released').length,
       withheldCount: artifact.candidates.filter((c) => c.publication !== 'released').length,
       trineDisclosureFindings: currentFindings,
-    },
-    simulatedPostRemediation: {
-      trineDisclosureFindings: simulatedFindings,
       remainingGrandfatheredBaselineCount: baseline.unitIds.length,
     },
-    stagedRevisions46Payload,
-    units: stagedUnits,
+    units: activatedUnits,
   };
 
   scanForbiddenKeys(body);
@@ -379,30 +352,28 @@ export function verifyTrineRemediationPackage() {
   assert.equal(recordedSha, sha256Lf(canonicalJson(withoutSha)), 'packageSha256 mismatch');
 
   const recomputed = buildTrineRemediationPackage();
-  assert.deepEqual(onDisk, recomputed, 'Staged remediation package drifted from recomputed output');
+  assert.deepEqual(onDisk, recomputed, 'Remediation package drifted from live REVISIONS-46..47 release state');
 
   const readmeText = fs.readFileSync(README_PATH, 'utf8');
   assert.equal(readmeText.includes(recordedSha), true, 'README.md must pin exact packageSha256');
 
-  // Verify zero staged REVISIONS-46 or V3-QA-348..351 fabrication in live tree
-  assert.equal(
-    fs.existsSync(path.join(REPO_ROOT, 'docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-46.json')),
-    false,
-    'REVISIONS-46.json must not be pre-committed without genuine V3-QA-348..351 reports',
-  );
+  for (const rev of onDisk.governance.revisionsApplied) {
+    assert.equal(fs.existsSync(path.join(REPO_ROOT, rev.path)), true, `Missing ${rev.path}`);
+  }
   for (const unit of onDisk.units) {
-    assert.equal(fs.existsSync(path.join(REPO_ROOT, unit.proposedQaReportPath)), false, `Must not fabricate ${unit.proposedQaReportPath}`);
-    assert.equal(fs.existsSync(path.join(REPO_ROOT, unit.proposedAiReviewReportPath)), false, `Must not fabricate ${unit.proposedAiReviewReportPath}`);
+    assert.equal(fs.existsSync(path.join(REPO_ROOT, unit.qaReportPath)), true, `Missing ${unit.qaReportPath}`);
+    assert.equal(fs.existsSync(path.join(REPO_ROOT, unit.latestApproval.reportPath)), true, `Missing ${unit.latestApproval.reportPath}`);
+    if (unit.r1RejectionReportPath) {
+      assert.equal(fs.existsSync(path.join(REPO_ROOT, unit.r1RejectionReportPath)), true, `Missing ${unit.r1RejectionReportPath}`);
+    }
   }
 
   return {
     ok: true,
     packageSha256: recordedSha,
     unitsCount: onDisk.units.length,
-    currentHardCount: onDisk.currentLiveBaseline.trineDisclosureFindings.hard.length,
-    currentNewOffendersCount: onDisk.currentLiveBaseline.trineDisclosureFindings.newOffenders.length,
-    simulatedHardCount: onDisk.simulatedPostRemediation.trineDisclosureFindings.hard.length,
-    simulatedNewOffendersCount: onDisk.simulatedPostRemediation.trineDisclosureFindings.newOffenders.length,
+    currentHardCount: onDisk.liveBaselineAfterRemediation.trineDisclosureFindings.hard.length,
+    currentNewOffendersCount: onDisk.liveBaselineAfterRemediation.trineDisclosureFindings.newOffenders.length,
     editorialReviewStatus: onDisk.editorialReviewStatus,
   };
 }

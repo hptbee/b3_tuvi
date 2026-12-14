@@ -1,0 +1,33 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thai_duong:tat_ach:2",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzp0YXRfYWNoOjI",
+  "reviewedDigest": "6efce112217ffda409836dccf615068db2113d39a120426b4ab3e5d4c8ad30d3",
+  "bundleSha256": "85283e37927d3dd857a9f712573831bae9d5335a5710d7d0b177510cf1072efa",
+  "allegedDefect": "P2:thai_duong:tat_ach:2 (digest 6efce112217ffda409836dccf615068db2113d39a120426b4ab3e5d4c8ad30d3, served under MDC-CT13/1#OD-CT13-01 and MDC-P2BR/1#P2-BR) checks da_la, kinh_duong, and five supporting stars by host star_present at tat_ach without opposite or tam_phuong_tu_chinh operators, and omits both opposite-palace (Phụ Mẫu) and tam hợp non-evaluation disclosures in publicContent.exclusionVi / conditionVi.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.exclusionVi and publicContent.conditionVi omit any opposite-palace (đối cung / xung chiếu / cung đối diện) non-evaluation disclosure explaining that Kình Dương, Đà La, and the five co-located supporting stars checked at tat_ach are not evaluated when present only in the opposite palace Phụ Mẫu, failing backend/test/v3TrineDisclosure.test.mjs as a newOffender and violating INTERPRETATION_EDITORIAL_POLICY.md Rules C and H.",
+      "evidence": "Inspected definition.condition (solo H-grade thai_duong at 'tat_ach'), definition.exclusion (and(or(star_present at 'tat_ach' over van_xuong, van_khuc, ta_phu, huu_bat, loc_ton, da_la, kinh_duong), unresolved('formation')), with zero opposite or tam_phuong_tu_chinh AST nodes), definition.anchors.functionPalaceId ('tat_ach'), and servedUnder.decisions (['MDC-CT13/1#OD-CT13-01','MDC-P2BR/1#P2-BR']). Verified primary source J2-667 (derived-juan2.txt:667, sha256 73a8d7dd43ac2755fe9f24b31abd8c54aee45b86fc770249a3e00c63ed13b7e0): '太陽頭風，太陰同加化忌，羊陀主眼目有傷，陷宮亦主目疾欠光明。' Neither publicContent.exclusionVi nor conditionVi mentions đối cung, xung chiếu, cung đối diện, or Phụ Mẫu; trineDisclosureOf returns { unitId: 'P2:thai_duong:tat_ach:2', hard: false, opposite: false, trine: false }.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    },
+    {
+      "defect": "publicContent.exclusionVi and publicContent.conditionVi omit any tam hợp / tam phương non-evaluation disclosure explaining that Kình Dương, Đà La, and the five co-located supporting stars checked at tat_ach are not evaluated when present only in the two tam hợp palaces (Huynh Đệ and Điền Trạch), failing backend/test/v3TrineDisclosure.test.mjs as a newOffender and violating INTERPRETATION_EDITORIAL_POLICY.md Rules C and H.",
+      "evidence": "definition.exclusion tests ADVERSE stars da_la and kinh_duong by star_present at 'tat_ach' with zero tam_phuong_tu_chinh operators; neither publicContent.exclusionVi nor conditionVi mentions tam hợp or tam phương (Huynh Đệ, Điền Trạch); trineDisclosureOf returns { unitId: 'P2:thai_duong:tat_ach:2', hard: false, opposite: false, trine: false } and v3TrineDisclosure.test.mjs fails newOffenders with ['P2:thai_duong:tat_ach:2'].",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction revision updating editorial.exclusionVi (keeping definition.condition, definition.exclusion, and servedUnder unchanged) to explicitly disclose that Kình Dương, Đà La, and the listed supporting stars (as well as other malefics) are only checked at cung Tật Ách and are not evaluated when present only in the opposite palace (đối cung Phụ Mẫu) or the two tam hợp palaces (Huynh Đệ and Điền Trạch).",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "f0132cfa27ebc935efe364880837c3a0"
+  },
+  "reviewedAt": "2026-12-14T01:04:32Z"
+}

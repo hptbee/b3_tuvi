@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzp0YXRfYWNoOjI",
+  "reviewedDigest": "8f582f29439524e5f56a394287403088bc3379646cb5d41f65f830215b4557c0",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-14T01:29:27Z",
+  "decision": "approved",
+  "summary": "Approved across all seven b3-ai-editorial-rubric/1 dimensions (zero HIGH/MEDIUM findings; one LOW BR-ATTRIBUTION/1 consistency note). publicContent faithfully encodes the third clause of J2-667 (太陽...陷宮亦主目疾欠光明) for solo Thái Dương at Tật Ách under OD-CT13-01 and P2-BR (Tý night hour at solo Hãm branches Tý, Tuất, Hợi; Ngọ day hour at vượng branches and co-hosted positions including Sửu do not apply; non-Tý/Ngọ hours and hour/table conflicts stay UNRESOLVED). exclusionVi accurately documents the seven-star host auxiliary/malefic guard (Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Kình Dương, Đà La matching J2-678..684) and now explicitly discloses that neither the opposite palace (Phụ Mẫu) nor the two tam hợp palaces are evaluated. Unfavourable polarity, Rule G non-medical-diagnosis framing, isolation from J2-667 Thái Âm/Hóa Kỵ punctuation variants, unverified-source disclosure, and UNRESOLVED authentication/rights statuses are cleanly preserved.",
+  "provenanceEvidence": "Independent Antigravity editorial review Conversation ID f70e72180488552bb884c7b962bbff50, profile carbon-high-editorial, model gemini-4-carbon-high, rubric b3-ai-editorial-rubric/1; inspected bundle .b3/ai-review/v3/v3u-UDI6dGhhaV9kdW9uZzp0YXRfYWNoOjI.json (bundle sha256 7bf0245e9293fffaaeffae241240164cb446848f058cf13394d70a0813afd057, reviewedDigest 8f582f29439524e5f56a394287403088bc3379646cb5d41f65f830215b4557c0); cross-checked repo-relative primary sources docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:164,663,667,678-684, docs/knowledge/research/v3-p2-major-ct13-explicit/units.json, docs/planning/adoption/v2/CT13.ai-delegated.v2.json, docs/planning/adoption/v2/P2-BR.adoption.v2.json, and backend/src/data/brightness-profiles/w2-iztro-juan2.v1.json.",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "publicContent.conditionVi",
+          "text": "Although Toàn Thư W2 and displayed Tân Biên agree on Hãm (H) at Tý, Tuất, and Hợi, explicitly stating that chart UI brightness labels follow Tân Biên for reference only (as in huynh_de:1) would further strengthen BR-ATTRIBUTION/1 consistency."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

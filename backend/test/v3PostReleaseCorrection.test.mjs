@@ -9,33 +9,43 @@ import {V3_LIBRARY_ID,EDITORIAL_FIELDS,digestOf} from '../src/knowledge/v3Releas
 import {applyV3Revisions,RECORDED_V3_CORRECTIONS,RECORDED_V3_QA_FINDINGS,DECISION_REQUIRED_SOURCE_REFS,reportBindsSourceRef,genesisListsDecision,AUTHORITY_V2_GENESIS_PATH,V3_POST_RELEASE_KIND,qaFindingProblem,qaFindingsFor,qaFindingReportPath} from '../src/knowledge/v3Release/v3Revisions.js';
 import {syncAiLedger,serialize} from '../scripts/buildStarRelease.mjs';
 import {QA_FINDING_OPEN} from '../src/knowledge/v3Release/v3Policy.js';
-import {revisionFileNumber} from '../src/knowledge/stars/recordRevisions.js';
+import {revisionFileNumber,REVISION_FILE} from '../src/knowledge/stars/recordRevisions.js';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 // The packet before any post-release correction: every committed revision file numbered below the first one that cites a
 // QA finding (revision files must stay numbered without a gap, so later files are left out too).
-const committedRevs=readV3Inputs(V3_LIBRARY,root).revisions;
+const revDir=path.join(root,V3_LIBRARY.revisionsDir);
+const committedRevs=Object.fromEntries(fs.readdirSync(revDir).filter(f=>REVISION_FILE.test(f))
+ .sort((a,b)=>revisionFileNumber(a)-revisionFileNumber(b))
+ .map(f=>[`${V3_LIBRARY.revisionsDir}/${f}`,fs.readFileSync(path.join(revDir,f),'utf8').replaceAll('\r\n','\n')]));
 const firstQa=Math.min(...Object.entries(committedRevs).filter(([,t])=>t.includes('"post_release_correction"')).map(([p])=>revisionFileNumber(p.split('/').pop())));
 const revsBelow=n=>Object.fromEntries(Object.entries(committedRevs).filter(([p])=>revisionFileNumber(p.split('/').pop())<n));
 const preQa=revsBelow(firstQa);
 // Same-ID source successors are skipped for pre-Wave-7.6 reads (n <= 30, as in v3Publication, #572): their ledger gate binds approvals
 // to the successor's text-revision chain, which does not exist without the later revision files (the gate is covered by palaceSourceSuccessors).
-const preInputsCache=new Map();
-function preInputsAt(n){
- if(!preInputsCache.has(n)){
-  const inp=readV3Inputs(V3_LIBRARY,root,{revisions:revsBelow(n),sourceSuccessors:[]});
-  assert.equal(inp.revisionProblem,null,`pre-QA revision files below REVISIONS-${n} are numbered without a gap`);
-  preInputsCache.set(n,{inputs:inp,packet:JSON.parse(inp.packet)});
- }
- return preInputsCache.get(n);
-}
 const qaRevNum=new Map();
 for(const [p,t] of Object.entries(committedRevs)){
  const n=revisionFileNumber(p.split('/').pop()),f=JSON.parse(t);
  for(const rev of f.revisions??[])if(rev?.motivatedBy?.kind===V3_POST_RELEASE_KIND)qaRevNum.set(rev.motivatedBy.findingId,n);
 }
-const preQaInputs=preInputsAt(firstQa).inputs;
-const base=preInputsAt(firstQa).packet;
+const firstQaRaw=readV3Inputs(V3_LIBRARY,root,{revisions:preQa,sourceSuccessors:[]});
+assert.equal(firstQaRaw.revisionProblem,null,`pre-QA revision files below REVISIONS-${firstQa} are numbered without a gap`);
+const base=JSON.parse(firstQaRaw.packet);
+const firstQaDigests=new Map(base.records.map(r=>[r.starId,r.contentDigest]));
+const preQaInputs={...firstQaRaw,derivation:undefined};
+// Keep at most one non-firstQa full checkpoint snapshot in memory at once so peak V8 heap stays well below 2 GiB.
+let rollingPre={n:-1,inputs:null,digestByStar:null};
+function preStateAt(n){
+ if(n===firstQa)return {inputs:preQaInputs,digestByStar:firstQaDigests};
+ if(rollingPre.n!==n){
+  rollingPre={n:-1,inputs:null,digestByStar:null};
+  const inp=readV3Inputs(V3_LIBRARY,root,{revisions:revsBelow(n),sourceSuccessors:[]});
+  assert.equal(inp.revisionProblem,null,`pre-QA revision files below REVISIONS-${n} are numbered without a gap`);
+  const digestByStar=new Map(JSON.parse(inp.packet).records.map(r=>[r.starId,r.contentDigest]));
+  rollingPre={n,inputs:{...inp,derivation:undefined},digestByStar};
+ }
+ return rollingPre;
+}
 const lf=p=>fs.readFileSync(path.join(root,p),'utf8').replaceAll('\r\n','\n');
 const reports=Object.fromEntries(Object.values(RECORDED_V3_QA_FINDINGS).map(e=>[e.reportPath,lf(e.reportPath)]));
 const DT='v3u-UDI6dGhpZW5fdHVvbmc6ZGllbl90cmFjaDox',dt=base.records.find(r=>r.starId===DT);
@@ -51,14 +61,16 @@ const apply=(revs,reps=reports,has=()=>true)=>applyV3Revisions(base,[fileOf(revs
 
 test('each listed QA finding binds its own record, digest, report path and committed report bytes',()=>{
  assert.ok(Object.isFrozen(RECORDED_V3_QA_FINDINGS));
- for(const [id,e] of Object.entries(RECORDED_V3_QA_FINDINGS)){
+ const entries=[...Object.entries(RECORDED_V3_QA_FINDINGS)].sort((a,b)=>(qaRevNum.get(a[0])??firstQa)-(qaRevNum.get(b[0])??firstQa));
+ for(const [id,e] of entries){
   assert.equal(e.reportPath,qaFindingReportPath(e.starId,e.reviewedDigest));
   const revN=qaRevNum.get(id)??firstQa;
-  assert.equal(preInputsAt(revN).packet.records.find(r=>r.starId===e.starId).contentDigest,e.reviewedDigest,`${id} binds the base digest`);
+  assert.equal(preStateAt(revN).digestByStar.get(e.starId),e.reviewedDigest,`${id} binds the base digest`);
   assert.equal(qaFindingProblem(id,reports),null,id);
   assert.equal(e.recordedBy.kind,'ai-agent');
   const r=JSON.parse(reports[e.reportPath]);assert.equal(r.verdict,'defect_confirmed');assert.equal(r.reviewer.kind,'ai-agent');
  }
+ rollingPre={n:-1,inputs:null,digestByStar:null};
 });
 
 test('a finding-motivated revision applies even though the base digest is approved, and changes the digest',()=>{
@@ -90,7 +102,7 @@ test('a listed finding withholds its digest (fail closed) and nothing else',()=>
   byRevN.get(n).push([id,e]);
  }
  for(const [n,items] of byRevN){
-  const pre=preInputsAt(n).inputs;
+  const pre=preStateAt(n).inputs;
   const synced=syncAiLedger(V3_LIBRARY,pre.packet,pre.aiLedger),found=new Map(items.map(([,e])=>[e.starId,e.reviewedDigest]));
   for(const entry of synced.entries)if(found.has(entry.starId)){const i=entry.aiVerification.findLastIndex(d=>d.reviewedDigest===found.get(entry.starId));entry.aiVerification=entry.aiVerification.slice(0,i+1);}
   const {evaluation}=deriveV3Release({...pre,aiLedger:serialize(synced)});
@@ -100,15 +112,19 @@ test('a listed finding withholds its digest (fail closed) and nothing else',()=>
   }
   if(n===firstQa)assert.deepEqual(evaluation.records.find(x=>x.starId===DT).reasons,[QA_FINDING_OPEN]);
  }
+ rollingPre={n:-1,inputs:null,digestByStar:null};
  assert.deepEqual(qaFindingsFor(DT,'0'.repeat(64)),[]);
 });
 
 test('no approval carries to a corrected digest: a committed release of it needs its own ledger decision',()=>{
  const inputs=readV3Inputs(V3_LIBRARY,root),{evaluation}=deriveV3Release(inputs);const ledger=JSON.parse(inputs.aiLedger);
+ const curByStar=new Map(JSON.parse(inputs.packet).records.map(r=>[r.starId,r]));
+ const ledgerByStar=new Map(ledger.entries.map(x=>[x.starId,x.aiVerification]));
+ const evalByStar=new Map(evaluation.records.map(x=>[x.starId,x]));
  for(const e of Object.values(RECORDED_V3_QA_FINDINGS)){
-  const cur=JSON.parse(inputs.packet).records.find(r=>r.starId===e.starId);assert.notEqual(cur.contentDigest,e.reviewedDigest);
-  const decisions=ledger.entries.find(x=>x.starId===e.starId).aiVerification;
-  const released=evaluation.records.find(x=>x.starId===e.starId).eligible;
+  const cur=curByStar.get(e.starId);assert.notEqual(cur.contentDigest,e.reviewedDigest);
+  const decisions=ledgerByStar.get(e.starId);
+  const released=evalByStar.get(e.starId).eligible;
   assert.equal(released,decisions.some(d=>d.decision==='approved'&&d.reviewedDigest===cur.contentDigest));
  }
 });
@@ -181,8 +197,11 @@ test('the sentence map may not cite a locator that neither the definition nor th
  assert.throws(()=>apply([r]),/V3_REVISION_SENTENCE_MAP_INVALID/);
 });
 
+let rawPacketCache=null;
+const getRawPacket=()=>(rawPacketCache??=readV3Inputs(V3_LIBRARY,root).derivation.packet);
+
 test('addedSourceRefs is refused on any other motivation',()=>{
- const raw=readV3Inputs(V3_LIBRARY,root).derivation.packet;
+ const raw=getRawPacket();
  const rec=raw.records.find(r=>r.starId===RECORDED_V3_CORRECTIONS['V3-CORR-02'].starId);
  const rev=withAdded(rec,[j2Ref(604)],{kind:'pre_publication_correction',correctionId:'V3-CORR-02'});
  assert.throws(()=>applyV3Revisions(raw,[fileOf([rev])],{},never,()=>true,()=>true,readSource),/V3_REVISION_SOURCE_ADDITION_NOT_ALLOWED/);
@@ -200,7 +219,7 @@ test('bounded polarityCorrection is refused outside declared Level-C post-releas
  const plain=apply([revisionOf(dt)]).packet.records.find(r=>r.starId===DT);
  assert.equal(Object.hasOwn(plain.editorialDefinition.revision,'polarityCorrection'),false);
  assert.throws(()=>apply([{...revisionOf(dt),polarityCorrection:'mixed'}]),/V3_REVISION_POLARITY_CORRECTION_INVALID/);
- const raw=readV3Inputs(V3_LIBRARY,root).derivation.packet;
+ const raw=getRawPacket();
  const rec=raw.records.find(r=>r.starId===RECORDED_V3_CORRECTIONS['V3-CORR-02'].starId);
  const rev={...revisionOf(rec,{motivatedBy:{kind:'pre_publication_correction',correctionId:'V3-CORR-02'}}),polarityCorrection:'mixed'};
  assert.throws(()=>applyV3Revisions(raw,[fileOf([rev])],{},never,()=>true,()=>true,readSource),/V3_REVISION_POLARITY_CORRECTION_NOT_ALLOWED/);

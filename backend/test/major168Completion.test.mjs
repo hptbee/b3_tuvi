@@ -175,14 +175,23 @@ test('all 13 Phase B1-B2 major units are RELEASED with digest-bound carbon-high-
   const reviewsDir = path.join(root, 'docs/knowledge/releases/v3-interpretation-units/ai-reviews');
   const LEAK_RE = /(?<![a-zA-Z0-9+.-])[A-Za-z]:[\\/]|[\\/](?:Users|home|root)[\\/]|file:\/\/|\\\\[A-Za-z0-9._-]+[\\/]/;
 
+  const remediatedReleasedDigests = {
+    'P2:thai_duong:huynh_de:1': '38770f700f95e3ecfb7c4c40abb7d29b5d5d1647bb5423cb62b6618ac0c5769b',
+    'P2:thai_duong:tu_tuc:1': '331d3c23f9f22d43523135743fe3e55d40dd2880beb348ab9e41d3b2333829b8',
+    'P2:thai_duong:tat_ach:2': '8f582f29439524e5f56a394287403088bc3379646cb5d41f65f830215b4557c0',
+    'P2:thai_am:phu_the:1': 'b7f8598ec69d4c267f0d1af7e748d5398c3d2d1658ef184543a29457548e6381',
+  };
+
   for (const unitId of MAJOR_COMPLETION_UNIT_IDS) {
     const tok = tokenOf(unitId);
-    const digest = MAJOR_COMPLETION_CONTENT_DIGESTS[unitId];
+    const digest = remediatedReleasedDigests[unitId] ?? MAJOR_COMPLETION_CONTENT_DIGESTS[unitId];
     const cand = byId.get(tok);
     assert.ok(cand, `${unitId} (${tok}) must exist in v3-release.v1.json`);
     assert.equal(cand.publication, 'released', `${unitId} must be RELEASED`);
     assert.equal(cand.contentDigest, digest, `${unitId} contentDigest must match pinned digest`);
-    assert.ok(PACKET_RECORDS.has(unitId), `${unitId} must exist in derived V3 packet`);
+    const pkt = PACKET_RECORDS.get(unitId);
+    assert.ok(pkt, `${unitId} must exist in derived V3 packet`);
+    assert.equal(pkt.contentDigest, digest, `${unitId} packet record digest must match released digest`);
 
     const reviewFile = path.join(reviewsDir, `${tok}-${digest.slice(0, 12)}.json`);
     assert.ok(fs.existsSync(reviewFile), `approved AI review report missing for ${unitId}`);

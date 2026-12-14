@@ -1,0 +1,27 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thai_am:phu_the:1",
+  "starId": "v3u-UDI6dGhhaV9hbTpwaHVfdGhlOjE",
+  "reviewedDigest": "ceab4b39de49cf207d758ef978bab26d0b55447d70f9a0d76d651fa960868060",
+  "bundleSha256": "e50c1232327338f4e46a3a136a54ceda068c38f28a18031abfb97ab607b0572f",
+  "allegedDefect": "P2:thai_am:phu_the:1 (digest ceab4b39de49cf207d758ef978bab26d0b55447d70f9a0d76d651fa960868060, served under MDC-P2SETS/1#P2-SISHA) checks the six adverse stars (plus dai_hao, tieu_hao, hoa_ky) by star_present at phu_the and opposite('phu_the') (for the six malefics) without a tam_phuong_tu_chinh operator, discloses opposite-palace handling, and omits required tam hợp non-evaluation disclosure in publicContent.exclusionVi / conditionVi.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.exclusionVi and publicContent.conditionVi omit any tam hợp / tam phương non-evaluation disclosure for a P2 palace unit served under MDC-P2SETS/1#P2-SISHA whose definition.exclusion tests the six adverse stars (plus dai_hao, tieu_hao, hoa_ky) at phu_the and opposite('phu_the') (six malefics) without a tam_phuong_tu_chinh operator, failing backend/test/v3TrineDisclosure.test.mjs and violating MDC-P2SETS/1 S2 and INTERPRETATION_EDITORIAL_POLICY.md Rules C and H.",
+      "evidence": "Inspected definition.condition (thai_am + thien_co co-located at 'phu_the'), definition.exclusion ($.items[0] star_present at 'phu_the' over the 6 malefics + dai_hao + tieu_hao + hoa_ky; $.items[1] opposite('phu_the') UNRESOLVED guard over the 6 malefics; $.items[2] star_present at 'phu_the' over van_xuong, van_khuc, loc_ton, ta_phu, huu_bat, thien_khoi, thien_viet; zero tam_phuong_tu_chinh nodes), definition.anchors.functionPalaceId ('phu_the'), and servedUnder.decisions (['MDC-CT13/1#OD-CT13-02','MDC-D3/1#L-10','MDC-P2SETS/1#P2-HAO','MDC-P2SETS/1#P2-KONG','MDC-P2SETS/1#P2-SISHA']). Verified primary source J2-585 (derived-juan2.txt:585, sha256 f4427862e74027897287be8ed3ada15f2129a852dbdd7aeb66ddca79297a3a41): '太陰入廟男女皆貴美夫婦，加昌曲極美，加羊陀火鈴空劫耗忌，不克主生離，太陽同諧老，夫同同內助，天機同美好宜少年。' publicContent.exclusionVi discloses opposite-palace ('cung đối diện') Quan Lộc handling for the 6 malefics, but neither exclusionVi nor conditionVi mentions tam hợp or tam phương (Phúc Đức, Thiên Di) non-evaluation; trineDisclosureOf returns { unitId: 'P2:thai_am:phu_the:1', hard: true, opposite: true, trine: false }.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction revision updating editorial.exclusionVi (keeping definition.condition, definition.exclusion, and servedUnder unchanged) to explicitly disclose that when the six malefics, Đại Hao, Tiểu Hao, Hóa Kỵ, or the listed supporting stars appear only in the two tam hợp palaces of Phu Thê (Phúc Đức and Thiên Di) they are not evaluated by the AST (and note opposite-palace non-evaluation for Hao/Kỵ and supporting stars as well).",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "f0132cfa27ebc935efe364880837c3a0"
+  },
+  "reviewedAt": "2026-12-14T01:04:32Z"
+}

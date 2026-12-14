@@ -1,7 +1,7 @@
-// Phase 4 WS-A Stabilization & Review-Ready Remediation Verification Suite:
-//   1. Verifies all 4 prepared PR #1074 r2 trine-disclosure records pass trineDisclosureOf()
-//      (opposite: true, trine: true) with zero Rule G / rights / Han / markup issues and reduce
-//      simulated trineDisclosureFindings to zero hard failures and zero new offenders.
+// Phase 5A C3 Batch 1 PR #1074 Trine-Disclosure Remediation Verification Suite:
+//   1. Verifies all 4 PR #1074 trine-disclosure records remediated via V3-QA-348..351 and
+//      REVISIONS-46..47 pass trineDisclosureOf() (opposite: true, trine: true) with zero Rule G /
+//      rights / Han / markup issues in canonical v3-release.v1.json (zero new offenders).
 //   2. Verifies additive backend/src/interpretation/derivedMajorBasis.js classifies all 8
 //      MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01 units as `derived_rule` (never `classical_rule`)
 //      and enforces strict `explicit_rule > derived_rule` precedence.
@@ -116,7 +116,7 @@ function walkJsFiles(absDir) {
     return out.sort();
 }
 
-test('1: all 4 prepared PR #1074 r2 trine-disclosure records pass trineDisclosureOf() and editorial/policy gates cleanly', () => {
+test('1: all 4 PR #1074 trine-disclosure records are remediated via V3-QA-348..351 and REVISIONS-46..47 and pass trineDisclosureOf() and editorial/policy gates cleanly', () => {
     const pkg = JSON.parse(fs.readFileSync(REMEDIATION_JSON_PATH, 'utf8'));
     const { packageSha256, ...body } = pkg;
     assert.equal(
@@ -124,11 +124,17 @@ test('1: all 4 prepared PR #1074 r2 trine-disclosure records pass trineDisclosur
         packageSha256,
         'Remediation manifest packageSha256 must verify deterministically',
     );
-    assert.equal(pkg.status, 'INERT');
-    assert.equal(pkg.publication, 'WITHHELD');
-    assert.equal(pkg.editorialRelease, 'WITHHELD');
-    assert.equal(pkg.editorialReviewStatus, 'AWAITING_AUTHORIZED_GEMINI_4_CARBON_HIGH_REVIEW');
-    assert.equal(pkg.stagedRevisions46Payload.policy, RELEASE_POLICY);
+    assert.equal(pkg.status, 'REMEDIATED_VIA_REVISIONS_46_47');
+    assert.equal(pkg.publication, 'AUDIT_EVIDENCE_ONLY');
+    assert.equal(pkg.editorialRelease, 'VERIFIED_IN_CANONICAL_V3_ARTIFACT');
+    assert.equal(pkg.ownerAuthorized, false);
+    assert.equal(pkg.releaseAuthorized, false);
+    assert.equal(pkg.isPermissionToPublish, false);
+    assert.equal(pkg.interpretationAllowed, false);
+    assert.equal(pkg.publicExposure, false);
+    assert.equal(pkg.runtimeActivated, false);
+    assert.equal(pkg.editorialReviewStatus, 'APPROVED_BY_CARBON_HIGH_EDITORIAL');
+    assert.equal(pkg.governance.policyId, RELEASE_POLICY);
     assert.equal(pkg.units.length, 4);
 
     const inputs = readV3Inputs(V3_LIBRARY, `${REPO_ROOT}/`);
@@ -136,9 +142,13 @@ test('1: all 4 prepared PR #1074 r2 trine-disclosure records pass trineDisclosur
     const packet = JSON.parse(inputs.packet);
     const byStarId = new Map(packet.records.map((r) => [r.starId, r]));
     const artifact = JSON.parse(fs.readFileSync(V3_ARTIFACT_PATH, 'utf8'));
+    const artifactById = new Map(artifact.candidates.map((c) => [c.candidateId, c]));
+    const ledger = JSON.parse(
+        fs.readFileSync(path.join(REPO_ROOT, 'docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json'), 'utf8'),
+    );
+    const ledgerByStar = new Map(ledger.entries.map((e) => [e.starId, e]));
     const baseline = JSON.parse(fs.readFileSync(BASELINE_PATH, 'utf8'));
 
-    const simulatedByStarId = new Map(byStarId);
     const expectedIds = [
         'P2:thai_duong:huynh_de:1',
         'P2:thai_duong:tu_tuc:1',
@@ -147,58 +157,54 @@ test('1: all 4 prepared PR #1074 r2 trine-disclosure records pass trineDisclosur
     ];
     assert.deepEqual(pkg.units.map((u) => u.unitId), expectedIds);
 
-    for (let i = 0; i < pkg.units.length; i += 1) {
-        const u = pkg.units[i];
-        const rev = pkg.stagedRevisions46Payload.revisions[i];
-        const baseRec = byStarId.get(u.starId);
-        assert.ok(baseRec, `Missing live record for ${u.unitId}`);
-        assert.equal(rev.starId, u.starId);
-        assert.equal(rev.baseDigest, baseRec.contentDigest);
-        assert.equal(HAN_RE.test(u.appendedSentenceVi), false, `Added disclosure sentence must contain no Han characters (${u.unitId})`);
+    for (const u of pkg.units) {
+        const liveRec = byStarId.get(u.starId);
+        assert.ok(liveRec, `Missing live record for ${u.unitId}`);
+        assert.equal(liveRec.contentDigest, u.releasedContentDigest);
+        assert.equal(liveRec.sourceRevision, u.sourceRevision);
 
-        assert.equal(validPublicEditorial(rev.editorial), true, `validPublicEditorial failed for ${u.unitId}`);
+        const artCand = artifactById.get(u.starId);
+        assert.equal(artCand?.publication, 'released', `${u.unitId} must be released in v3-release.v1.json`);
+        assert.equal(artCand?.contentDigest, liveRec.contentDigest);
+
+        const latestDecision = ledgerByStar.get(u.starId)?.aiVerification?.at(-1);
+        assert.equal(latestDecision?.decision, 'approved');
+        assert.equal(latestDecision?.profileId, 'carbon-high-editorial');
+        assert.equal(latestDecision?.model, 'gemini-4-carbon-high');
+        assert.equal(latestDecision?.reviewedDigest, liveRec.contentDigest);
+        assert.equal(fs.existsSync(path.join(REPO_ROOT, u.qaReportPath)), true);
+        assert.equal(fs.existsSync(path.join(REPO_ROOT, u.latestApproval.reportPath)), true);
+        if (u.r1RejectionReportPath) {
+            assert.equal(fs.existsSync(path.join(REPO_ROOT, u.r1RejectionReportPath)), true);
+        }
+
+        const ed = liveRec.editorialDefinition.editorial;
+        assert.equal(validPublicEditorial(ed), true, `validPublicEditorial failed for ${u.unitId}`);
         for (const txt of [
-            ...(rev.editorial.paragraphs ?? []),
-            rev.editorial.conditionVi,
-            rev.editorial.exclusionVi,
-            rev.editorial.cautionVi,
-            rev.editorial.detailVi,
-            rev.editorial.relationNoticeVi,
-            rev.editorial.attributionVi,
-            rev.editorial.sourceDisclosureVi,
+            ...(ed.paragraphs ?? []),
+            ed.conditionVi,
+            ed.exclusionVi,
+            ed.cautionVi,
+            ed.detailVi,
+            ed.relationNoticeVi,
+            ed.attributionVi,
+            ed.sourceDisclosureVi,
         ]) {
             assert.deepEqual(personalPredictionHits(txt), [], `Rule G hit in ${u.unitId}`);
         }
-        const exclMap = rev.sentenceMap.find((m) => m.field === 'exclusionVi');
-        assert.equal(exclMap?.sha256, digestOf(rev.editorial.exclusionVi));
+        assert.equal(HAN_RE.test(ed.exclusionVi), false, `Han character in exclusionVi for ${u.unitId}`);
+        assert.equal(HAN_RE.test(ed.sourceDisclosureVi), false, `Han character in sourceDisclosureVi for ${u.unitId}`);
+        assert.equal(validPublicContent(liveRec.publicContent, u.unitId), true);
+        assert.equal(rightsWordingIn(liveRec.publicContent), false);
 
-        const nextRecord = recordOf(baseRec.definition, {
-            candidateVersion: `${baseRec.editorialDefinition.candidateVersion}+r${rev.revision}`,
-            editorial: rev.editorial,
-            sentenceMap: rev.sentenceMap,
-            revision: {
-                revision: rev.revision,
-                baseDigest: rev.baseDigest,
-                motivatedBy: rev.motivatedBy,
-                rationale: rev.rationale,
-            },
-            ...(baseRec.editorialDefinition.servedUnder ? { servedUnder: baseRec.editorialDefinition.servedUnder } : {}),
-        });
-        assert.equal(nextRecord.contentDigest, u.candidateContentDigest);
-        assert.equal(nextRecord.sourceRevision, baseRec.sourceRevision);
-        assert.equal(validPublicContent(nextRecord.publicContent, u.unitId), true);
-        assert.equal(rightsWordingIn(nextRecord.publicContent), false);
-
-        const verdict = trineDisclosureOf(nextRecord);
+        const verdict = trineDisclosureOf(liveRec);
         assert.ok(verdict, `${u.unitId} must remain in trineDisclosureOf scope`);
         assert.equal(verdict.opposite, true, `${u.unitId} opposite disclosure must pass`);
         assert.equal(verdict.trine, true, `${u.unitId} trine non-evaluation disclosure must pass`);
-
-        simulatedByStarId.set(u.starId, nextRecord);
     }
 
-    const simulatedCandidates = artifact.candidates.map((c) => simulatedByStarId.get(c.candidateId));
-    assert.deepEqual(trineDisclosureFindings(simulatedCandidates, baseline.unitIds), {
+    const liveCandidates = artifact.candidates.map((c) => byStarId.get(c.candidateId));
+    assert.deepEqual(trineDisclosureFindings(liveCandidates, baseline.unitIds), {
         hard: [],
         offenders: ['P2:cu_mon:tu_tuc:1'],
         newOffenders: [],
@@ -316,7 +322,12 @@ test('3: enforces Four-Layer isolation (zero backend/private imports in backend/
     assert.equal(artifact.candidates.filter((c) => c.publication === 'released').length, 1236);
     assert.equal(
         fs.existsSync(path.join(REPO_ROOT, 'docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-46.json')),
-        false,
-        'REVISIONS-46.json must not be created without genuine V3-QA-348..351 reports',
+        true,
+        'REVISIONS-46.json must be committed alongside V3-QA-348..351',
+    );
+    assert.equal(
+        fs.existsSync(path.join(REPO_ROOT, 'docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-47.json')),
+        true,
+        'REVISIONS-47.json must be committed for P2:thai_am:phu_the:1 Round-2 remediation',
     );
 });

@@ -1,0 +1,719 @@
+{
+  "schema": "b3.v3-editorial-revisions/1",
+  "libraryId": "v3-interpretation-units",
+  "policy": "b3-release-policy/3",
+  "revisions": [
+    {
+      "starId": "v3u-UDI6dGhhaV9kdW9uZzpodXluaF9kZTox",
+      "baseDigest": "d26e84e84f04a0dca7dbedafd59c2d418d1c418e7380d68a3e0c67dd165ce4a6",
+      "revision": 1,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-348"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Huynh Đệ, mục sao Thái Dương mở đầu bằng câu “Thái Dương miếu vượng tam nhân”: khi Thái Dương ở vị trí miếu hoặc vượng tại cung Huynh Đệ, sách cổ luận là có ba người anh em."
+        ],
+        "conditionVi": "Áp dụng khi Thái Dương đứng một mình tại cung Huynh Đệ (không đồng cung chính tinh khác) và đạt mức độ sáng miếu hoặc vượng theo bảng độ sáng trong quyển 2 của Toàn Thư kết hợp quy ước ngày đêm theo giờ sinh. Vì phần cung Mệnh ghi Thái Dương sinh ban ngày thì miếu vượng, sinh ban đêm thì hãm, độ sáng ở đây chỉ được xét cho người sinh giờ Ngọ (ban ngày) hoặc giờ Tý (ban đêm) khi giờ sinh và bảng Toàn Thư cùng đồng thuận. Theo bảng ấy, Thái Dương đứng một mình đạt mức vượng tại các cung Thìn, Tị, Ngọ và hãm tại Tý, Tuất, Hợi; do đó lời luận chỉ có thể ứng với người sinh giờ Ngọ có Thái Dương đơn thủ ở Thìn, Tị hoặc Ngọ. Với mười giờ sinh còn lại, ranh giới ngày đêm để mở nên hệ thống không kết luận. Tại cung Sửu, Thái Dương đồng cung Thái Âm và có khác biệt độ sáng giữa Toàn Thư (hãm) với Tân Biên (đắc địa), nên vị trí Sửu không thuộc phạm vi áp dụng của câu đơn thủ này. Độ sáng hiển thị trên lá số là theo Tân Biên để tham khảo, không dùng để xét câu này.",
+        "exclusionVi": "Khi bất kỳ sao nào trong sáu sát tinh Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp tọa thủ ngay tại cung Huynh Đệ, vế bất lợi cuối mục (“gia Dương Đà Hỏa Linh Không Kiếp cánh khắc giảm bán”, tức khắc hại thêm và giảm một nửa) chi phối nên lời luận trên bị loại trừ. Khi một trong sáu sát tinh này chỉ ở cung đối diện, hoặc khi Văn Xương, Văn Khúc, Tả Phù, Hữu Bật hay Lộc Tồn tọa thủ ngay cung Huynh Đệ (vốn có mục riêng trong cùng chương), hệ thống giữ trạng thái chưa phân giải để tránh kết luận một chiều. Khi Thái Dương đồng cung Thiên Lương (không có vế riêng trong mục Thái Dương cung Huynh Đệ), hệ thống cũng giữ trạng thái chưa phân giải. Khi sáu sát tinh này chỉ nằm ở hai cung tam hợp với cung Huynh Đệ (ngoài bản cung và cung đối diện), ứng dụng không tự động đánh giá hay loại trừ lời luận trên phần tam hợp.",
+        "cautionVi": "Đây là con số truyền thống của sách cổ về cung Huynh Đệ, không phải lời khẳng định hay tiên đoán chắc chắn về số lượng anh chị em thực tế. Lời luận này không xóa bỏ các vế bất lợi khác của cùng mục hay các sao khác trên lá số.",
+        "detailVi": "Câu “Thái Dương miếu vượng tam nhân” là vế mở đầu của mục Thái Dương trong phần cung Huynh Đệ. Cùng một dòng sách còn có các vế riêng cho cặp đồng cung Cự Môn (cần lưu ý mục Cự Môn trong cùng chương lại đặt thêm điều kiện gặp Tả Hữu Xương Khúc, là khác biệt giữa hai mục đối xứng được nêu rõ chứ không gộp), cặp đồng cung Thái Âm, vế bất lợi ở đất hãm (“hãm địa, bất hòa khiếm lực”, tức không hòa hợp, kém trợ lực) và vế gặp sáu sát tinh bị khắc giảm nửa; mỗi vế giữ ngữ cảnh riêng và không cộng trừ với nhau.",
+        "relationNoticeVi": "Lời luận này chỉ áp cho vế mở đầu đơn thủ của mục Thái Dương tại cung Huynh Đệ; khi Thái Dương đồng cung Cự Môn hoặc Thái Âm thì xét các câu đồng cung riêng, còn khi ở đất hãm thì sắc thái bất lợi về sự thiếu hòa hợp, kém trợ lực không bị che giấu hay triệt tiêu. Các sao ở cung khác chiếu về không đồng nghĩa với việc sao tọa thủ trong cung Huynh Đệ.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Huynh Đệ, mục Thái Dương (đối chiếu phần Mệnh về quy tắc ngày đêm của Thái Dương, mục Cự Môn và các mục phụ tinh trong cùng chương).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, bản chép iztro); áp dụng quy ước độ sáng ngày đêm giới hạn theo giờ Tý và giờ Ngọ; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "e51eb798e71eaaee57ad443149896b2840be67db943863ef74c23714f5f1c06c",
+          "sourceIds": [
+            "J2-164",
+            "J2-553",
+            "J2-556",
+            "J2-563",
+            "J2-568",
+            "J2-569",
+            "J2-570",
+            "J2-571",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "c3e1c7cba402c5dab046c523fb33650d26be94df9777727a9157e724fbde2e26",
+          "sourceIds": [
+            "J2-164",
+            "J2-553",
+            "J2-556",
+            "J2-563",
+            "J2-568",
+            "J2-569",
+            "J2-570",
+            "J2-571",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "03069e8b96bf899e835e62b117f871eb4f235d29130fd8a595534d605f3cb3b2",
+          "sourceIds": [
+            "J2-164",
+            "J2-553",
+            "J2-556",
+            "J2-563",
+            "J2-568",
+            "J2-569",
+            "J2-570",
+            "J2-571",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "0e008941a61b3a1e0ee5409b1fbfb6dc18bf72d6d275ffaba68eaccd76e0556e",
+          "sourceIds": [
+            "J2-164",
+            "J2-553",
+            "J2-556",
+            "J2-563",
+            "J2-568",
+            "J2-569",
+            "J2-570",
+            "J2-571",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "b1d8de53a69d4e3d75c6a77c4f9d46d7718071ca7fb92c5f6bb8df8724d00364",
+          "sourceIds": [
+            "J2-164",
+            "J2-553",
+            "J2-556",
+            "J2-563",
+            "J2-568",
+            "J2-569",
+            "J2-570",
+            "J2-571",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "31a6488d3ed959d9153e0573b7de874a2dad761c270836112956db9738f47551",
+          "sourceIds": [
+            "J2-164",
+            "J2-553",
+            "J2-556",
+            "J2-563",
+            "J2-568",
+            "J2-569",
+            "J2-570",
+            "J2-571",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "09560b092e174decacbe2028ec334e72526b6d7f7ee803f58a92c7748698bfbc",
+          "sourceIds": [
+            "J2-164",
+            "J2-553",
+            "J2-556",
+            "J2-563",
+            "J2-568",
+            "J2-569",
+            "J2-570",
+            "J2-571",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "db2790cfc3233d3ea050a18f52a2e15c9b19af2ec080beca2ce813b80267fb03",
+          "sourceIds": [
+            "J2-164",
+            "J2-553",
+            "J2-556",
+            "J2-563",
+            "J2-568",
+            "J2-569",
+            "J2-570",
+            "J2-571",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        }
+      ],
+      "rationale": "V3-QA-348 text-only post_release_correction (staged): disclose tam hợp non-evaluation for six-malefic presence rule at huynh_de without altering AST condition/exclusion or servedUnder."
+    },
+    {
+      "starId": "v3u-UDI6dGhhaV9kdW9uZzp0dV90dWM6MQ",
+      "baseDigest": "a03042dff09bcb8bf392a0fedd4cd7430a0867a44db57dea24cc6979c12e795a",
+      "revision": 1,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-349"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tử Tức, mục sao Thái Dương ghi câu “Thái Âm đồng ngũ nhân”: khi Thái Dương đồng cung với Thái Âm tại cung Tử Tức, sách cổ luận là có năm người con."
+        ],
+        "conditionVi": "Áp dụng khi Thái Dương và Thái Âm cùng đồng cung tại cung Tử Tức (chỉ xảy ra ở hai cung Sửu và Mùi), không thuộc trường hợp sinh giờ Tý ban đêm và không rơi vào đất hãm. Theo quy ước ngày đêm giới hạn cho Thái Dương ở cung Tử Tức kết hợp bảng độ sáng trong quyển 2 của Toàn Thư, người sinh giờ Ngọ (ban ngày) khi cặp sao tọa tại cung Mùi (Thái Dương ở mức đắc địa, không thuộc hãm) thỏa điều kiện áp dụng. Người sinh giờ Tý (ban đêm) bị loại trừ dứt khoát theo câu tổng luận cung Tử Tức nói sinh ban đêm sợ nhất Thái Dương; trường hợp cặp sao đóng tại cung Sửu (nơi bảng Toàn Thư ghi Thái Dương ở đất hãm) khi sinh giờ Ngọ, hoặc mọi trường hợp sinh ngoài giờ Tý và giờ Ngọ, đều được giữ ở trạng thái chưa phân giải.",
+        "exclusionVi": "Khi giờ sinh thuộc giờ Tý (về đêm) hoặc khi bất kỳ sao nào trong sáu sát tinh Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp tọa thủ ngay tại cung Tử Tức, lời luận bị loại trừ theo vế cuối mục Thái Dương (“tái gia Dương Đà Hỏa Linh Không Kiếp chỉ lưu nhất tử tống chung”, sách cổ luận thêm sáu sát tinh thì chỉ còn một con lo hậu sự) và lưu ý về Thái Dương về đêm ở cung Tử Tức. Khi sáu sát tinh chỉ ở cung đối diện, hoặc khi Văn Xương, Văn Khúc, Tả Phù, Hữu Bật hay Lộc Tồn tọa thủ ngay tại cung Tử Tức (có mục riêng trong cùng chương), hệ thống giữ trạng thái chưa phân giải. Khi sáu sát tinh này chỉ nằm ở hai cung tam hợp với cung Tử Tức (ngoài bản cung và cung đối diện), ứng dụng không tự động đánh giá hay loại trừ lời luận trên phần tam hợp.",
+        "cautionVi": "Đây là con số truyền thống của sách cổ về cung Tử Tức, không phải lời tiên đoán hay sự bảo đảm về đường con cái thực tế. Cũng cần đọc kèm các vế bất lợi và lời cảnh báo chung của chương Tử Tức nêu ở phần lưu ý quan hệ.",
+        "detailVi": "Câu “Thái Âm đồng ngũ nhân” nằm trong mục Thái Dương phần cung Tử Tức và đồng thuận hoàn toàn về con số năm người con với vế đối xứng “Thái Dương đồng ngũ nhân” trong mục Thái Âm của cùng chương. Cùng dòng mục Thái Dương còn có câu mở đầu về Thái Dương nhập miếu (trai ba gái hai, con muộn quý), câu đồng cung Cự Môn (có bất đồng con số với mục Cự Môn nên không gộp vào đây), vế bất lợi ở đất hãm (có ba con nhưng không thành khí) và vế gặp sáu sát tinh chỉ còn một con lo hậu sự; các vế này đều được giữ nguyên ý nghĩa cổ điển và công bố minh bạch.",
+        "relationNoticeVi": "Mục Thái Âm trong cùng chương cung Tử Tức cũng ghi “Thái Dương đồng ngũ nhân”, đồng thuận với mục Thái Dương; mỗi mục giữ văn cảnh riêng và không cộng trừ với nhau. Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tử Tức (lời tổng luận đầu chương, lời cổ nhân về hình sát và nhật nguyệt, mục Thái Dương, mục Thái Âm và các mục phụ tinh trong cùng chương).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, bản chép iztro); áp dụng quy ước độ sáng ngày đêm giờ Tý, giờ Ngọ với loại trừ giờ Tý ban đêm và kèm đầy đủ lưu ý đầu chương Tử Tức; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "18fcf203821e44d25874cf4c6cad4fce919bde8cba97ad84d8e8d647c6215207",
+          "sourceIds": [
+            "J2-164",
+            "J2-600",
+            "J2-601",
+            "J2-604",
+            "J2-608",
+            "J2-615",
+            "J2-617",
+            "J2-623",
+            "J2-624",
+            "J2-625",
+            "J2-626",
+            "J2-627",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "715791afc7be75c2eff64f98335d2fab2650659f718aac13f1cd9b731a34f07e",
+          "sourceIds": [
+            "J2-164",
+            "J2-600",
+            "J2-601",
+            "J2-604",
+            "J2-608",
+            "J2-615",
+            "J2-617",
+            "J2-623",
+            "J2-624",
+            "J2-625",
+            "J2-626",
+            "J2-627",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "412d48ab1cb7cb10865bd1b89356e38cf01a227d732255155c943c8a46891881",
+          "sourceIds": [
+            "J2-164",
+            "J2-600",
+            "J2-601",
+            "J2-604",
+            "J2-608",
+            "J2-615",
+            "J2-617",
+            "J2-623",
+            "J2-624",
+            "J2-625",
+            "J2-626",
+            "J2-627",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "28e604db5dca3403b59c7ae96ef79d8e3f9d2a2848bee743dfc46fb3406e17e5",
+          "sourceIds": [
+            "J2-164",
+            "J2-600",
+            "J2-601",
+            "J2-604",
+            "J2-608",
+            "J2-615",
+            "J2-617",
+            "J2-623",
+            "J2-624",
+            "J2-625",
+            "J2-626",
+            "J2-627",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "35eb033d2545f241c0e238673d6054c0a80ae84ae1a6f229c3208f7e96e0ffbf",
+          "sourceIds": [
+            "J2-164",
+            "J2-600",
+            "J2-601",
+            "J2-604",
+            "J2-608",
+            "J2-615",
+            "J2-617",
+            "J2-623",
+            "J2-624",
+            "J2-625",
+            "J2-626",
+            "J2-627",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "ef0c59c405f696691dd104dda2e90c97518c30b7f74a110992c67e588b2240e6",
+          "sourceIds": [
+            "J2-164",
+            "J2-600",
+            "J2-601",
+            "J2-604",
+            "J2-608",
+            "J2-615",
+            "J2-617",
+            "J2-623",
+            "J2-624",
+            "J2-625",
+            "J2-626",
+            "J2-627",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "da8119d409705bd51897feda5e60b1079ac49ef8f3e68f97bd04eb8ab980a66c",
+          "sourceIds": [
+            "J2-164",
+            "J2-600",
+            "J2-601",
+            "J2-604",
+            "J2-608",
+            "J2-615",
+            "J2-617",
+            "J2-623",
+            "J2-624",
+            "J2-625",
+            "J2-626",
+            "J2-627",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "3aed526b97708d712772d5adedbebafccb2cc8e40610d3c95a42c42aa93d873d",
+          "sourceIds": [
+            "J2-164",
+            "J2-600",
+            "J2-601",
+            "J2-604",
+            "J2-608",
+            "J2-615",
+            "J2-617",
+            "J2-623",
+            "J2-624",
+            "J2-625",
+            "J2-626",
+            "J2-627",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        }
+      ],
+      "rationale": "V3-QA-349 text-only post_release_correction (staged): disclose tam hợp non-evaluation for six-malefic presence rule at tu_tuc without altering AST condition/exclusion or servedUnder."
+    },
+    {
+      "starId": "v3u-UDI6dGhhaV9kdW9uZzp0YXRfYWNoOjI",
+      "baseDigest": "6efce112217ffda409836dccf615068db2113d39a120426b4ab3e5d4c8ad30d3",
+      "revision": 1,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-350"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tật Ách, mục sao Thái Dương ghi câu “hãm cung diệc chủ mục tật khiếm quang minh”: khi Thái Dương ở cung hãm tại cung Tật Ách, sách cổ luận cũng chủ về chứng bệnh ở mắt, thị lực kém hoặc thiếu sáng."
+        ],
+        "conditionVi": "Áp dụng khi Thái Dương đứng một mình tại cung Tật Ách (không đồng cung chính tinh khác) và ở vị trí hãm theo bảng độ sáng trong quyển 2 của Toàn Thư kết hợp quy ước ngày đêm theo giờ sinh. Theo quy ước này, độ sáng Thái Dương chỉ được xác định khi giờ sinh và bảng Toàn Thư cùng đồng thuận ở mức hãm, tức người sinh giờ Tý (ban đêm) có Thái Dương đơn thủ tại các cung Tý, Tuất hoặc Hợi. Người sinh giờ Ngọ (ban ngày) ở các vị trí vượng không thuộc câu này; mọi trường hợp sinh ngoài giờ Tý và giờ Ngọ hoặc có xung đột giữa giờ sinh và bảng độ sáng đều được giữ ở trạng thái chưa phân giải. Phạm vi đơn thủ tách biệt hoàn toàn câu này khỏi trường hợp Thái Dương đồng cung Thái Âm (vốn liên quan đến Hóa Kỵ và dị biệt ngắt câu đang chờ kiểm định).",
+        "exclusionVi": "Câu gốc không nêu danh sách sát tinh loại trừ riêng cho vế cung hãm này. Tuy nhiên, khi các sao Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Kình Dương hoặc Đà La tọa thủ ngay tại cung Tật Ách (đều có mục luận riêng trong cùng chương), hệ thống giữ trạng thái chưa phân giải theo quy ước đồng hiện phụ tinh để không tự ý gộp hoặc bỏ sót lời luận của các mục khác. Khi Kình Dương hoặc Đà La (cũng như các phụ tinh nêu trên) chỉ nằm ở cung đối diện hoặc ở hai cung tam hợp với cung Tật Ách (ngoài bản cung), ứng dụng không tự động xét hay đánh giá trên cung đối diện và phần tam hợp.",
+        "cautionVi": "Đây là lời luận bất lợi truyền thống của sách cổ về cung Tật Ách, được giữ nguyên sắc thái gốc mà không làm nhẹ đi, nhưng hoàn toàn không phải chẩn đoán y khoa hay lời tiên đoán về tình trạng mắt, thị lực hoặc thể trạng thực tế của bất kỳ ai.",
+        "detailVi": "Mục Thái Dương trong phần cung Tật Ách gồm ba vế nối tiếp: câu mở đầu “Thái Dương đầu phong”, vế giữa nói khi đồng cung Thái Âm thêm Hóa Kỵ và Kình Đà thì chủ tổn thương mắt (hiện giữ lại do liên quan dị biệt bảng Tứ Hóa và cách ngắt câu trên bản khắc cổ), và vế cuối “hãm cung diệc chủ mục tật khiếm quang minh” được mã hóa ở đơn vị này cho trường hợp Thái Dương đơn thủ ở đất hãm. Các vế khác của mục được nêu rõ để giữ đủ ngữ cảnh mà không tự ý gộp chung.",
+        "relationNoticeVi": "Lời luận này chỉ áp cho trường hợp Thái Dương đứng một mình tại cung Tật Ách ở đất hãm vào giờ Tý. Các trường hợp Thái Dương đồng cung Thái Âm, Thiên Lương hoặc Cự Môn không thuộc đơn vị này; lời luận tại đây không cộng trừ với các sao cát hay hung khác trong lá số.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tật Ách, mục Thái Dương (đối chiếu phần Mệnh về quy tắc ngày đêm của Thái Dương và các mục phụ tinh trong cùng chương).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, bản chép iztro); áp dụng quy ước độ sáng ngày đêm giới hạn theo giờ Tý và giờ Ngọ; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "1607b37ad34e68603bed8ef6fec08f233a8981b5627f7d039a872baf56561cc0",
+          "sourceIds": [
+            "J2-164",
+            "J2-663",
+            "J2-667",
+            "J2-678",
+            "J2-679",
+            "J2-680",
+            "J2-681",
+            "J2-682",
+            "J2-683",
+            "J2-684",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "3d6ff97ee8371ae42e4534a94bd03b489b75422c5b01684d1555db1d7c55482e",
+          "sourceIds": [
+            "J2-164",
+            "J2-663",
+            "J2-667",
+            "J2-678",
+            "J2-679",
+            "J2-680",
+            "J2-681",
+            "J2-682",
+            "J2-683",
+            "J2-684",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "2da16f5b04d61668d4fc5d1123a43fe304c02b4d926eee2446c2891e7e696305",
+          "sourceIds": [
+            "J2-164",
+            "J2-663",
+            "J2-667",
+            "J2-678",
+            "J2-679",
+            "J2-680",
+            "J2-681",
+            "J2-682",
+            "J2-683",
+            "J2-684",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "b40c944d5fc739746c6c8704e73ed2d2f0893d7c46ff333c548fcf0f3912e085",
+          "sourceIds": [
+            "J2-164",
+            "J2-663",
+            "J2-667",
+            "J2-678",
+            "J2-679",
+            "J2-680",
+            "J2-681",
+            "J2-682",
+            "J2-683",
+            "J2-684",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "76a7e15749b31870a38a3383ab45695aa8577cc66c943999445b6d8f0368395f",
+          "sourceIds": [
+            "J2-164",
+            "J2-663",
+            "J2-667",
+            "J2-678",
+            "J2-679",
+            "J2-680",
+            "J2-681",
+            "J2-682",
+            "J2-683",
+            "J2-684",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "5afc3e60f7ea036e725b996d4968ab4b180a6e1bfb9fbe8d3f2212a9a6b06881",
+          "sourceIds": [
+            "J2-164",
+            "J2-663",
+            "J2-667",
+            "J2-678",
+            "J2-679",
+            "J2-680",
+            "J2-681",
+            "J2-682",
+            "J2-683",
+            "J2-684",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "b7d141d33337e85df4a8d81ab18b0960231fd21349ba620bd9c3defb41e43fd5",
+          "sourceIds": [
+            "J2-164",
+            "J2-663",
+            "J2-667",
+            "J2-678",
+            "J2-679",
+            "J2-680",
+            "J2-681",
+            "J2-682",
+            "J2-683",
+            "J2-684",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "db2790cfc3233d3ea050a18f52a2e15c9b19af2ec080beca2ce813b80267fb03",
+          "sourceIds": [
+            "J2-164",
+            "J2-663",
+            "J2-667",
+            "J2-678",
+            "J2-679",
+            "J2-680",
+            "J2-681",
+            "J2-682",
+            "J2-683",
+            "J2-684",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-BR"
+          ]
+        }
+      ],
+      "rationale": "V3-QA-350 text-only post_release_correction (staged): disclose both opposite-palace (Phụ Mẫu) and tam hợp non-evaluation for co-located Kình/Đà and auxiliary star guards at tat_ach without altering AST condition/exclusion or servedUnder."
+    },
+    {
+      "starId": "v3u-UDI6dGhhaV9hbTpwaHVfdGhlOjE",
+      "baseDigest": "ceab4b39de49cf207d758ef978bab26d0b55447d70f9a0d76d651fa960868060",
+      "revision": 1,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-351"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phu Thê, mục sao Thái Âm ghi câu “Thiên Cơ đồng mỹ hảo nghi thiếu niên”: khi Thái Âm đồng cung với Thiên Cơ tại cung Phu Thê, sách cổ luận vợ chồng tốt đẹp, xứng hợp với tuổi trẻ."
+        ],
+        "conditionVi": "Áp dụng khi Thái Âm và Thiên Cơ cùng đồng cung tại cung Phu Thê (hai sao này chỉ đồng cung tại hai cung Dần và Thân) và không bị các sao sát, hao, kỵ trong vế loại trừ tác động. Chỉ điều kiện đồng cung này được dùng ở vế áp dụng; không tự thêm điều kiện độ sáng hay tuổi tác vượt quá lời sách.",
+        "exclusionVi": "Trong cùng mục Thái Âm cung Phu Thê có vế bất lợi “gia Dương Đà Hỏa Linh Không Kiếp Hao Kỵ, bất khắc chủ sinh ly” (gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, Hao hoặc Kỵ thì không khắc cũng chủ chia lìa). Theo quy ước phân giải tổ hợp Hao Kỵ, bất kỳ sao nào trong sáu sát tinh trên, Đại Hao, Tiểu Hao hoặc Hóa Kỵ tọa thủ ngay tại cung Phu Thê đều loại trừ lời luận tốt đẹp này. Riêng với Hóa Kỵ, hệ thống đối chiếu đồng thời tất cả các bảng Tứ Hóa đã đăng ký theo thiên can năm sinh: nếu các bảng bất đồng về việc có Hóa Kỵ tại cung Phu Thê (ví dụ trường hợp thiên can gây tranh chấp giữa các bảng), hệ thống giữ trạng thái chưa phân giải thay vì chọn một bảng. Khi sáu sát tinh chỉ ở cung đối diện, hoặc khi Văn Xương, Văn Khúc, Lộc Tồn, Tả Phù, Hữu Bật, Thiên Khôi hay Thiên Việt tọa thủ ngay tại cung Phu Thê (có mục riêng trong cùng chương), hệ thống cũng giữ trạng thái chưa phân giải. Khi sáu sát tinh trên (cũng như Đại Hao, Tiểu Hao hay Hóa Kỵ) chỉ nằm ở hai cung tam hợp với cung Phu Thê (ngoài bản cung và cung đối diện), ứng dụng không tự động đánh giá hay loại trừ lời luận trên phần tam hợp (riêng Hóa Kỵ chỉ kiểm tra tại bản cung nên khi chỉ ở cung đối diện mà các bảng Tứ Hóa đồng thuận thì cũng không bị loại trừ hay giữ chưa phân giải).",
+        "cautionVi": "Đây là lời luận truyền thống có sắc thái cát lợi của sách cổ về cung Phu Thê, không phải lời bảo đảm hay tiên đoán chắc chắn về hôn nhân, tuổi kết hôn hay hạnh phúc vợ chồng thực tế. Cần lưu ý đầy đủ vế bất lợi về sinh ly khi gặp sát, hao, kỵ.",
+        "detailVi": "Câu “Thiên Cơ đồng mỹ hảo nghi thiếu niên” nằm ở cuối mục Thái Âm phần cung Phu Thê và hòa hợp về chiều thuận lợi với câu đối xứng trong mục Thiên Cơ cùng chương (“Thái Âm đồng nội trợ mỹ dung”, tức có vợ đẹp và giỏi nội trợ). Ngay trước vế Thiên Cơ trong bản chép còn có một cụm chữ khả nghi chưa rõ có phải do chép nhầm từ Thiên Đồng hay không; đơn vị này tuyệt đối không rút ra bất kỳ khẳng định nào từ cụm chữ nghi ngờ đó và giữ nguyên phần ấy chờ kiểm định bản khắc gốc. Với chữ “Hao”, phương án dùng cặp Đại Hao – Tiểu Hao được áp dụng đồng thời công bố tồn tại cách hiểu khác giữa các trường phái.",
+        "relationNoticeVi": "Mục Thiên Cơ trong cùng chương cung Phu Thê cũng có câu riêng cho cặp Thiên Cơ – Thái Âm (“Thái Âm đồng nội trợ mỹ dung”); hai mục được đối chiếu độc lập và không cộng trừ với nhau. Sắc thái bất lợi “bất khắc chủ sinh ly” khi gặp sát tinh, Hao, Kỵ được giữ nguyên ý cổ điển và luôn được nêu rõ bên cạnh lời luận thuận lợi.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phu Thê, mục Thái Âm (đối chiếu mục Thiên Cơ và các mục phụ tinh trong cùng chương).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, bản chép iztro); áp dụng quy ước phân giải Hao Kỵ và đối chiếu đa bảng Tứ Hóa theo thiên can đồng thuận; cụm chữ nghi lỗi chép khác trong cùng dòng không được mã hóa và bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "e6f3be27df0080489dbec0cfd8e8510a711c6e39eccda8a477e420f10ecae1cf",
+          "sourceIds": [
+            "J2-576",
+            "J2-578",
+            "J2-585",
+            "J2-592",
+            "J2-593",
+            "J2-594",
+            "J2-595",
+            "J2-598",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "9ee555a8ab8bb3ee00234c3738f755349864bc5713cf626afb9fd3700e5b257d",
+          "sourceIds": [
+            "J2-576",
+            "J2-578",
+            "J2-585",
+            "J2-592",
+            "J2-593",
+            "J2-594",
+            "J2-595",
+            "J2-598",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "19e691e2988ccba07a2bcfd038c450e4a5df0495b80453f0e84518e3fe784704",
+          "sourceIds": [
+            "J2-576",
+            "J2-578",
+            "J2-585",
+            "J2-592",
+            "J2-593",
+            "J2-594",
+            "J2-595",
+            "J2-598",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "9fe485daf746c735caddafc348cc201a09e978aee19802acfe64e442573b53ee",
+          "sourceIds": [
+            "J2-576",
+            "J2-578",
+            "J2-585",
+            "J2-592",
+            "J2-593",
+            "J2-594",
+            "J2-595",
+            "J2-598",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "571bc541b8f8a36a025b0924115c5161fd6c5b138ae448fcfb20e594e6db5f64",
+          "sourceIds": [
+            "J2-576",
+            "J2-578",
+            "J2-585",
+            "J2-592",
+            "J2-593",
+            "J2-594",
+            "J2-595",
+            "J2-598",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "e893842478509e6ae55f5e43e133980ff473d32d8690c6c9800a5296c662cb25",
+          "sourceIds": [
+            "J2-576",
+            "J2-578",
+            "J2-585",
+            "J2-592",
+            "J2-593",
+            "J2-594",
+            "J2-595",
+            "J2-598",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "15a3a618ab9fb96f44e43e4b05be08a59ef80d8f942144e5e9907f41f06ca526",
+          "sourceIds": [
+            "J2-576",
+            "J2-578",
+            "J2-585",
+            "J2-592",
+            "J2-593",
+            "J2-594",
+            "J2-595",
+            "J2-598",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "e1717fda36adfbb0fb499d20df1d94f82b5af4f932a18688b001b8b40c9444bd",
+          "sourceIds": [
+            "J2-576",
+            "J2-578",
+            "J2-585",
+            "J2-592",
+            "J2-593",
+            "J2-594",
+            "J2-595",
+            "J2-598",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        }
+      ],
+      "rationale": "V3-QA-351 text-only post_release_correction (staged): disclose tam hợp non-evaluation for six-malefic / Hao / Hóa Kỵ rule at phu_the without altering AST condition/exclusion or servedUnder."
+    }
+  ]
+}
