@@ -1,0 +1,14 @@
+{
+  "schema": "b3.p2-domain-decisions/1",
+  "id": "D7-ASSESS-DFR/1",
+  "contract": "MDC-D7-ASSESS/1",
+  "status": "PROPOSED_AWAITING_OWNER_ADOPTION",
+  "about": "Proposed Phase 5A bounded structural temporal assessment (b3.temporal-assessment/1, <= 128 KiB), downstream of active MDC-D7/1#D7-LN1 and MDC-D3-TUHOA/1#OD-D3-TUHOA-AB, closing temporalEvaluation authority defaults and Layer 10 fail-open uncertainty/label defects.",
+  "decisions": [
+    {
+      "id": "D7-ASSESS-V1",
+      "statement": "S1",
+      "title": "Bounded structural temporal assessment exposing only LUU_THAI_TUE_QUANSHU_YEAR_BRANCH, DV-5 parallel DV-1/DV-4 (winner null), and NATAL_NOT_PERIOD_BOUND L-10 Tu Hoa markers (datedEventProblemsCount === 0, <= 128 KiB), while locking 10 filtered surfaces, D7_DAU_QUAN_BOUNDARY_LOCK, Phi Tinh TOPOLOGY_ONLY_NO_SEMANTIC_RULE, and Layer 10 fail-closed calendar uncertainty."
+    }
+  ]
+}

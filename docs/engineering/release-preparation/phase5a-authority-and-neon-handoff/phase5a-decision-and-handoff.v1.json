@@ -1,0 +1,1577 @@
+{
+  "schema": "b3.phase5a-authority-and-neon-handoff/1",
+  "packageId": "PHASE5A-AUTHORITY-AND-NEON-HANDOFF-V1",
+  "campaign": "B3 Tu Vi - Phase 5A: Domain Authority, Doctrinal Resolution & Editorial Activation",
+  "generatedDate": "2026-12-13",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "ownerAuthorized": false,
+  "releaseAuthorized": false,
+  "isPermissionToPublish": false,
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "promotedToCatalog": false,
+  "runtimeActivated": false,
+  "alreadyReleasedInV3": false,
+  "expertVerified": false,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "claimedReleasedDelta": 0,
+  "scoring": "NONE",
+  "netting": false,
+  "winner": null,
+  "winnerProfileId": null,
+  "datedEventProblemsCount": 0,
+  "editorial": {
+    "automatedPrecheckIsNotApproval": true
+  },
+  "delegationProposalRef": "docs/planning/adoption/OD-DEL-CARBON-PHASE5A-01.decision.md",
+  "governancePolicy": {
+    "editorialPolicy": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+    "domainContract": "docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md",
+    "releasePolicy": "b3-release-policy/3",
+    "rubricVersion": "b3-ai-editorial-rubric/1",
+    "authorizedEditorialModels": [
+      "gemini-4-carbon-high",
+      "gemini-4-hydrogen-high",
+      "gemini-4-carbon-medium"
+    ],
+    "nonDelegableLocksPreserved": [
+      "GATE-PLATE-NAJ-03 (expertVerified: false)",
+      "OD-RIGHTS-WIKISOURCE-02 (rights: UNRESOLVED)",
+      "GATE-HIST-AUTH-04 (sourceAuthentication: UNRESOLVED)",
+      "OD-SRC-TB-01 (zero new Tan Bien text)",
+      "Class D Trung Chau / Kham Thien primary print corpus unavailable",
+      "Docker DEFERRED",
+      "M0/M1 DEFERRED"
+    ],
+    "methodNote": "Primary doctrinal synthesis and independent adversarial review ran on separate Antigravity inherit-model contexts atop PR #1097 (9a1f4c9d); dedicated gemini-4-carbon-high API header attestation remains mandatory prior to formal AUTHORITY_V2 delegated record registration and b3-release-policy/3 Batch 2-4 editorial approvals."
+  },
+  "baseline": {
+    "campaignStartCommit": "6363221bf42f44cab743ff8d253191d951b74db7",
+    "postPr1097Commit": "9a1f4c9d",
+    "v3DomainAuthorityBase": "57eee2073cd44fc8c19cfb8aad15f92f2804af3f",
+    "v3DomainAuthorityV2Base": "fd6c5e1ad851531c5b3273fdcfc70be535bb4759",
+    "v2KeysVerifiedInJsonCount": 53,
+    "activeAuthorityKeysReportedInCurrentStatus": 54,
+    "v3ReleasePath": "backend/src/knowledge/v3Release/v3-release.v1.json",
+    "v3ReleaseSha256": "2164e9a5058dac127b73be801241df2ca9e9795375b0f8d6af827ff032ddbec8",
+    "v3TotalCandidates": 1247,
+    "v3ReleasedCount": 1236,
+    "v3WithheldCount": 11,
+    "v3RuntimeAuthorizedServable": 1197,
+    "aiReleaseLedgerPath": "docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json",
+    "aiReleaseLedgerSha256": "ab3aad68d2aa9064c7ba656c458e5043a44aaa1cb6690e2c6ce10b64a86986c6",
+    "phase4ReassessmentPath": "docs/engineering/release-preparation/phase4-deep-star-palace-reassessment/phase4-derived-cell-reassessment.v1.json",
+    "phase4ReassessmentSha256": "0072d98c66cddf63a1d3e08d448b552dbc1f6f2bda956232fc5d4ce706ca7589",
+    "scope006ProposalPath": "docs/engineering/release-preparation/formation-completion-2026-12/scope-006-proposal/scope-006-proposal.v1.json",
+    "scope006ProposalSha256": "2a9c156583f9dd40c2d9aca47ab878524e8d51e7745ed0491c68016883914dc8",
+    "pr1097CensusEffect": {
+      "prePr1097FailingOrTimedOutSuites": 39,
+      "postPr1097ResolvedSuites": [
+        "backend/test/v3TrineDisclosure.test.mjs (9/9 PASS via V3-QA-348..351 and REVISIONS-46..47)"
+      ],
+      "remainingUnresolvedBaselineCensusSuites": 38,
+      "remainingBreakdown": {
+        "explicitlyDeferredRequirementDocker": 2,
+        "environmentLimitation2VcpuTimeout": 3,
+        "obsoletePrePhase4TestExpectation": 33
+      }
+    }
+  },
+  "pinnedDocuments": [
+    {
+      "id": "OD-DEL-CARBON-PHASE5A-01",
+      "path": "docs/planning/adoption/OD-DEL-CARBON-PHASE5A-01.decision.md",
+      "sha256": "3a3af330df1ea0686093fba0517d0ce0d24749a88282083a88d9e10c4ca9512a"
+    },
+    {
+      "id": "PHASE5A-PRIMARY-ANALYSIS",
+      "path": "docs/planning/adoption/records-2026-12-13/PHASE5A-DOCTRINAL.primary-analysis.md",
+      "sha256": "1de86d6de420fe81f9125f1fe00b36c10dc9b6ddebc7741154d6fc8832426f79"
+    },
+    {
+      "id": "PHASE5A-ADVERSARIAL-REVIEW",
+      "path": "docs/planning/adoption/records-2026-12-13/PHASE5A-DOCTRINAL.adversarial-review.md",
+      "sha256": "976e3dd2a6255b4860130ab8d9ae60a666e2aa40f960e3b6190beb030e5ef960"
+    },
+    {
+      "id": "CONTRACT-DOC-SCOPE006-FORM",
+      "path": "docs/planning/adoption/contracts-2026-12-13/DECISION_CONTRACT_SCOPE006_DELEGATED.md",
+      "sha256": "ac0d1e8a6acb1676f3e7c2df4962cf62b2fb7cfda7ededa0dc996880ede336e9"
+    },
+    {
+      "id": "CONTRACT-JSON-SCOPE006-FORM",
+      "path": "docs/planning/adoption/contracts-2026-12-13/scope006-formation-decisions.v1.json",
+      "sha256": "6ecce1f06be58d01bda2ef55ed33bfa8dc6ee46416ccddcefe0524fd419115eb"
+    },
+    {
+      "id": "CONTRACT-DOC-D4-SUMMARY",
+      "path": "docs/planning/adoption/contracts-2026-12-13/DECISION_CONTRACT_D4_SUMMARY.md",
+      "sha256": "2666390abc4002a0bfe3c5239db65788d2b6bdeb4ec8c5d7742a18c8cc482926"
+    },
+    {
+      "id": "CONTRACT-JSON-D4-SUMMARY",
+      "path": "docs/planning/adoption/contracts-2026-12-13/d4-summary-decisions.v1.json",
+      "sha256": "381f3e8085573b83c441acc7324ba2a2e59f591ba721b251d7202e4a4934333e"
+    },
+    {
+      "id": "CONTRACT-DOC-D5-MENH-STRUCT",
+      "path": "docs/planning/adoption/contracts-2026-12-13/DECISION_CONTRACT_D5_MENH_STRUCT.md",
+      "sha256": "95303f471083043eda47a58be1f909231329c6888b5ad79caf88c4e95e6ea11f"
+    },
+    {
+      "id": "CONTRACT-JSON-D5-MENH-STRUCT",
+      "path": "docs/planning/adoption/contracts-2026-12-13/d5-menh-struct-decisions.v1.json",
+      "sha256": "94d810696ab10a46fc9688877d4b449911fa5802ce3103f14aee13591e222e63"
+    },
+    {
+      "id": "CONTRACT-DOC-D7-ASSESS",
+      "path": "docs/planning/adoption/contracts-2026-12-13/DECISION_CONTRACT_D7_ASSESS.md",
+      "sha256": "1b2cef1a5da012375978e6c19514512057fd7457748a0a73936b60b8f8d78338"
+    },
+    {
+      "id": "CONTRACT-JSON-D7-ASSESS",
+      "path": "docs/planning/adoption/contracts-2026-12-13/d7-assess-decisions.v1.json",
+      "sha256": "537fa8ff173883c624ca30c061d97b15f6d3e554ad493901bf996c3785b4567f"
+    }
+  ],
+  "decisionHandoffs": [
+    {
+      "decisionId": "MDC-SCOPE006-FORM/1#S6-D2P3-EXT",
+      "selectedOptionOrStatus": "PROPOSED_S6_D2P3_EXT: Narrow (definitionId, definitionDigestV1) allowlist beyond {FD-V07A,FD-V12A,FD-V55A} for patterns-21, patterns-27, dinggui-25, dingfu-02 (CONTESTED winner: null), and dingfu-03 v2 (bare Loc = Loc Ton + Hoa Loc disclosure); keep combo_01, combo_06, combo_15, combo_19, combo_25, dinggui-08 held until fixes.",
+      "delegationAndAuthorityBasis": "PROPOSED_AWAITING_OWNER_ADOPTION under OD-DEL-CARBON-PHASE5A-01 (OWNER-DELEGATION-2026-12-13) + Owner-merged AUTHORITY_V2.scope-006.json; immutable MDC-D2P3/1#D2P-3 cannot be reused (authorityV2.js:68-96, contracts.js:531).",
+      "sourceReferences": [
+        "docs/knowledge/passages/tu-phu-dong-cung/span.txt:1-2",
+        "docs/knowledge/passages/minh-chau-xuat-hai/span.txt:1-4",
+        "docs/knowledge/passages/loc-ma-giao-tri/span.txt:1",
+        "docs/knowledge/research/v3-f01-source-closure/evidence/q3-t1-ma.txt:1,14-15",
+        "docs/knowledge/passages/loc-phung-xung-pha/span.txt:1-2",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:151,159",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt:13,21-29,30-34",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:118-119,210",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:29-30,38",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt:53"
+      ],
+      "independentAdversarialVerdict": "INITIAL_HOLD -> UPHOLD_WITH_CONDITIONS (reclassified dingfu-03 from ELIGIBLE_AFTER_ADOPTION to REQUIRES_OWNER_DECISION due to Scope-006 placeholder, v3Inputs.js v1 pin, scope006FormationReadiness.js:437 D2P-8 hold, and mandatory fresh Scope-006 key).",
+      "affectedFormationsAndDefinitions": [
+        "combo_01 (FD-01)",
+        "combo_06 (FD-P3-06)",
+        "combo_15 (W3-GATED-01-COMBO_15)",
+        "combo_19 (FD-P3-19)",
+        "combo_25 (FD-P3-25)",
+        "combo_27 (FD-P3-27)",
+        "patterns-21 (W3-DISP-20-PATTERNS_21)",
+        "patterns-27 (W3-DISP-21-PATTERNS_27)",
+        "dinggui-08 (W3-DISP-22-DINGGUI_08)",
+        "dinggui-25 (W3-DISP-23-DINGGUI_25)",
+        "dingfu-02 (W3-DISP-24-DINGFU_02)",
+        "dingfu-03 (W3-PURE-06-DINGFU-03)"
+      ],
+      "requiredAstAndRuntimeChanges": [
+        "Register MDC-SCOPE006-FORM/1#S6-D2P3-EXT in contracts.js and d2FormationAuthority.js keyed strictly by exact (definitionId, definitionDigestV1)",
+        "Update v3Inputs.js:2626 and v3Policy.js:191 to pin tai-loc-giap-ma v2 candidate after placeholder cleanup",
+        "Update v3Inputs.js:2683-2708 and v3Runtime.js:82 to validate candidate servedUnder.decisions consistently",
+        "Fix scope006FormationReadiness.js to read d2p3AllowedReadings and enforce evidenceHolds/conflictHold on def.condition and def.schoolProfiles",
+        "Resolve or remove s.category === 'chinh_tinh' filter at v3ChartReadings.js:26 so phu_tinh/tu_hoa-hosted peer formations serve on /readings"
+      ],
+      "requiredNegativeControls": [
+        "Call without S6-D2P3-EXT capability keeps all 12 Bucket B candidates UNRESOLVED/HOLD",
+        "dingfu-02 evaluated on W1_QUANSHU vs TRUNG_CHAU diverges cleanly as CONTESTED with winner: null",
+        "combo_19 stays blocked under SOURCE_BLOCKED without cross-reviewed q3-t1-ma.txt pin"
+      ],
+      "editorialReviewPrerequisites": [
+        "Owner Adoption PR A + Base-Move PR B active on main",
+        "Candidate servedUnder placeholders replaced with real Scope-006 decision keys",
+        "Missing W1/Thai Vi Phu source pins added and OD-INTERP-02 repairs verified",
+        "Fresh independent b3-release-policy/3 review per unit contentDigest"
+      ],
+      "exactImplementationSteps": [
+        "1. Obtain Owner Adoption PR A merging AUTHORITY_V2.scope-006.json + OWNER-DELEGATION-2026-12-13",
+        "2. Merge Base-Move PR B advancing V3_DOMAIN_AUTHORITY_V2_BASE",
+        "3. Land Neon AST, d2FormationAuthority.js, v3Inputs.js, and v3ChartReadings.js updates",
+        "4. Fix per-candidate editorial/pin issues (patterns-21/27, dinggui-25, dingfu-02, dingfu-03 v2) and submit to Batch 2 C3 review"
+      ],
+      "remainingOwnerOnlyBlockers": [
+        "AUTHORITY_V2.scope-006.json mechanism PR & OWNER-DELEGATION-2026-12-13 ratification",
+        "Owner policy approval for dingfu-03 bare Loc = Loc Ton + dingfu-02 CONTESTED serving"
+      ]
+    },
+    {
+      "decisionId": "MDC-SCOPE006-FORM/1#S6-D2P5-HOIHOP",
+      "selectedOptionOrStatus": "PROPOSED_S6_D2P5_HOIHOP: Authorize CONV-HOI-HOP-ZONE = tam_phuong_tu_chinh on combo_27 (tam_hop 0/518,400 impossible) and propose tam_phuong_tu_chinh on combo_03 with mandatory tam_hop school disclosure; CONV-CHIEU-ZONE & CONV-HOP-CHIEU-ZONE stay UNAPPROVED.",
+      "delegationAndAuthorityBasis": "PROPOSED_AWAITING_OWNER_ADOPTION (explicitly excluded from OD-DEL-CARBON-PHASE3-01 and D2.ai-delegated.v2.json leftUnresolved); requires OWNER-DELEGATION-2026-12-13 + AUTHORITY_V2.scope-006.json.",
+      "sourceReferences": [
+        "docs/knowledge/passages/cu-hoa-kinh-duong/span.txt:1-2",
+        "docs/knowledge/passages/co-nguyet-dong-luong/span.txt:1-2",
+        "backend/src/knowledge/semantics/formationsV3/definitions.js:39-42",
+        "backend/src/knowledge/semantics/formationsV3/catalogV1.js:156"
+      ],
+      "independentAdversarialVerdict": "UPHOLD_WITH_CONDITIONS (combo_27 mathematical forcing confirmed; combo_03 confirmed pure doctrinal Owner choice needing Thien Di witness).",
+      "affectedFormationsAndDefinitions": [
+        "combo_03 (FD-06)",
+        "combo_27 (FD-P3-27)"
+      ],
+      "requiredAstAndRuntimeChanges": [
+        "Wire S6-D2P5-HOIHOP capability lookup in d2FormationAuthority.js and scope006FormationReadiness.js (reading d2p5ConventionAssignment)",
+        "Keep CONV-CHIEU-ZONE and CONV-HOP-CHIEU-ZONE fail-closed blocked"
+      ],
+      "requiredNegativeControls": [
+        "Chart with Kinh Duong + Da La never matches tam_hop (0/518,400 invariant test)",
+        "combo_03 with Co/Nguyet/Dong/Luong in Thien Di separates tam_hop (NEAR_MISS) vs tam_phuong_tu_chinh (APPLIES)"
+      ],
+      "editorialReviewPrerequisites": [
+        "Owner decision on combo_03 convention",
+        "combo_27 mandatory OD-INTERP-02 euphemism repair before submission",
+        "combo_03 discriminative Thien Di witness added"
+      ],
+      "exactImplementationSteps": [
+        "1. Obtain Owner S6-D2P5-HOIHOP adoption",
+        "2. Fix scope006FormationReadiness.js d2p5ConventionAssignment and d2FormationAuthority.js zone allowlist",
+        "3. Add combo_03 Thien Di witness & fix combo_27 P0 euphemism + D2P-7 before C3 review"
+      ],
+      "remainingOwnerOnlyBlockers": [
+        "Owner selection on CONV-HOI-HOP-ZONE for combo_03 and AUTHORITY_V2.scope-006.json ratification"
+      ]
+    },
+    {
+      "decisionId": "MDC-SCOPE006-FORM/1#S6-D2P7-PREFACE",
+      "selectedOptionOrStatus": "PROPOSED_S6_D2P7_PREFACE: Narrowly allow non-gating laudatory prefaces on combo_36, combo_33, and optional dingfu-02 加吉曜 without inventing closed star sets; hold breaking/benefic undefined_sets fail-closed.",
+      "delegationAndAuthorityBasis": "PROPOSED_AWAITING_OWNER_ADOPTION under OWNER-DELEGATION-2026-12-13 + AUTHORITY_V2.scope-006.json (amends D2-R4 narrowly for allowlisted prefaces).",
+      "sourceReferences": [
+        "docs/knowledge/passages/ta-huu-dong-cung/span.txt:1-2",
+        "docs/knowledge/passages/am-loc/span.txt:1-2",
+        "docs/knowledge/passages/tu-phu-dong-cung/span.txt:1-2",
+        "docs/knowledge/passages/cu-hoa-kinh-duong/span.txt:1-2",
+        "docs/knowledge/reviews/nguyet-lang-thien-mon/span.txt:3-5",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:35",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt:53"
+      ],
+      "independentAdversarialVerdict": "UPHOLD_WITH_CONDITIONS (caught missed 加吉曜 undefined_set on dingfu-02 at w1_tongyuan_H.txt:53 and confirmed dinggui-01 hardcoded 7-star substitution conflict).",
+      "affectedFormationsAndDefinitions": [
+        "combo_36 (FD-03)",
+        "combo_33 (FD-P3-33)",
+        "combo_01 (FD-01)",
+        "combo_06 (FD-P3-06)",
+        "combo_09 (FD-04)",
+        "combo_27 (FD-P3-27)",
+        "dinggui-01 (W3-GATED-04-DINGGUI-01)",
+        "dingfu-02 (W3-DISP-24-DINGFU_02)"
+      ],
+      "requiredAstAndRuntimeChanges": [
+        "Replace narrow NON_GATING_PREFACE_LABELS (combo_36, combo_33) in scope006FormationReadiness.js and d2FormationAuthority.js with capability-gated S6-D2P7-PREFACE allowlist",
+        "Remove unapproved 7-star 吉星 substitution in catalogW1Ext.js:380-393 (dinggui-01) unless explicitly ratified",
+        "Track 加吉曜 caveat on dingfu-02 (w1_tongyuan_H:53)"
+      ],
+      "requiredNegativeControls": [
+        "combo_01 REVIEW_A undefined_set('Sat') and combo_27 MANY_BAD remain fail-closed without explicit breaking-set authorization",
+        "Direct evaluation without S6-D2P7-PREFACE holds combo_36 & combo_33 UNRESOLVED"
+      ],
+      "editorialReviewPrerequisites": [
+        "conditionVi explicitly discloses non-gating status of unencoded preface clauses",
+        "Owner PR ratification of S6-D2P7-PREFACE"
+      ],
+      "exactImplementationSteps": [
+        "1. Obtain Owner S6-D2P7-PREFACE adoption",
+        "2. Wire allowlisted non-gating preface clearance into d2FormationAuthority.js",
+        "3. Clean dinggui-01 AST/prose and dingfu-02 加吉曜 disclosure"
+      ],
+      "remainingOwnerOnlyBlockers": [
+        "Owner ruling on D2P-7 non-gating preface policy and Category B breaking/benefic undefined sets"
+      ]
+    },
+    {
+      "decisionId": "MDC-SCOPE006-FORM/1#S6-D2P8-OPS",
+      "selectedOptionOrStatus": "PROPOSED_S6_D2P8_OPS: Refuse global D2P-8 unlock; decompose into EXT-01 (than != Menh), EXT-04 (birth_stem), EXT-08 (tu_hoa_on_star w/ 5-profile unanimity), and non-gating D2P-6 Q-19.5 classical warning caveat.",
+      "delegationAndAuthorityBasis": "PROPOSED_AWAITING_OWNER_ADOPTION under OWNER-DELEGATION-2026-12-13 + AUTHORITY_V2.scope-006.json.",
+      "sourceReferences": [
+        "docs/knowledge/passages/minh-chau-xuat-hai/span.txt:4-7",
+        "docs/knowledge/reviews/nguyet-lang-thien-mon/span.txt:3-5",
+        "docs/planning/D2_FORMATION_AUTHORITY_CONTRACT.md:38",
+        "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json"
+      ],
+      "independentAdversarialVerdict": "UPHOLD_WITH_CONDITIONS (requires closing qualifiers/def.condition/schoolProfiles simulation skips in scope006FormationReadiness.js:1194-1274).",
+      "affectedFormationsAndDefinitions": [
+        "All 21 Bucket A/B D2P-8 candidates + Wave-4 Q-19.5 candidates (combo_05, combo_11, combo_38)"
+      ],
+      "requiredAstAndRuntimeChanges": [
+        "Extend ALLOWED_LEAF_KEYS in definitions.js:20-36 only for audited EXT-01/EXT-04/EXT-08 operands",
+        "Fix scope006FormationReadiness.js:1194-1274 so qualifiers and def.condition/schoolProfiles enforce authority gates rather than unconditional bypass or unconditional hold",
+        "Fix evaluateW1ExtFormation on dingpin-05 to hold 'than' closed when S6-D2P8-OPS is absent; fix combo_15 than/menh target alignment"
+      ],
+      "requiredNegativeControls": [
+        "Unlisted AST extension keys fail closed with BLOCKED_OPERAND",
+        "Q-19.5 non-gating caveat preserves Tuan/Triet/Sat/Bai warning and never emits scoring or netting"
+      ],
+      "editorialReviewPrerequisites": [
+        "Every D2P-6 Q-19.5 candidate preserves classical caveat prose verbatim in conditionVi/exclusionVi",
+        "Every EXT-01 'than' formation discloses Than != Menh"
+      ],
+      "exactImplementationSteps": [
+        "1. Obtain Owner S6-D2P8-OPS decomposition adoption",
+        "2. Promote EXT-01/EXT-04/EXT-08 and Q-19.5 qualifier handling in definitions.js, d2FormationAuthority.js, and catalogV1/W1Ext",
+        "3. Remediate combo_15 & dingpin-05 before C3 submission"
+      ],
+      "remainingOwnerOnlyBlockers": [
+        "Owner ratification of decomposed S6-D2P8-OPS and D2P-6 Q-19.5 non-gating policy"
+      ]
+    },
+    {
+      "decisionId": "MDC-SCOPE006-FORM/1#S6-D1-MENH",
+      "selectedOptionOrStatus": "PROPOSED_S6_D1_MENH: Extend w2-iztro-juan2 brightness strictly to Menh-anchored W1 formation leaves (dingpin-06, dinggui-22), failing closed CONTESTED on BR-CONTEST cells and holding non-Menh brightness BLOCKED.",
+      "delegationAndAuthorityBasis": "PROPOSED_AWAITING_OWNER_ADOPTION under OWNER-DELEGATION-2026-12-13 + AUTHORITY_V2.scope-006.json (MDC-D1-D6/1#D1 is P2-J2 Menh only).",
+      "sourceReferences": [
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:47,54",
+        "docs/planning/adoption/v2/M3-D1-D6.ai-delegated.v2.json",
+        "backend/src/knowledge/semantics/domainContracts/contracts.js:49-66"
+      ],
+      "independentAdversarialVerdict": "UPHOLD_WITH_CONDITIONS (verified deterministic on POS-1 Mao/Tuat while BR-CONTEST cells fail closed).",
+      "affectedFormationsAndDefinitions": [
+        "dingpin-06 (W3-GATED-08-DINGPIN-06)",
+        "dinggui-22 (W3-GATED-05-DINGGUI-22)",
+        "patterns-21 D-6 note only"
+      ],
+      "requiredAstAndRuntimeChanges": [
+        "Wire S6-D1-MENH brightness check for Menh-anchored W1 formations in d2FormationAuthority.js",
+        "Preserve BLOCKED_OPERAND:brightness on non-Menh palaces (combo_34, 54, 59) and CONTESTED on BR-CONTEST"
+      ],
+      "requiredNegativeControls": [
+        "Chart placing dinggui-22 on BR-CONTEST cell returns CONTESTED/UNRESOLVED",
+        "Non-Menh formation brightness test remains BLOCKED"
+      ],
+      "editorialReviewPrerequisites": [
+        "Disclose W1 vs w2-iztro-juan2 brightness provenance cleanly in conditionVi/detailVi"
+      ],
+      "exactImplementationSteps": [
+        "1. Obtain Owner S6-D1-MENH adoption",
+        "2. Implement Menh-only brightness gate in d2FormationAuthority.js & promote dingpin-06 / dinggui-22",
+        "3. Submit after 5-profile D-3 unanimity fix on dinggui-22"
+      ],
+      "remainingOwnerOnlyBlockers": [
+        "Owner adoption of S6-D1-MENH"
+      ]
+    },
+    {
+      "decisionId": "MDC-SCOPE006-FORM/1#S6-D3-NATAL",
+      "selectedOptionOrStatus": "PROPOSED_S6_D3_NATAL: Strict all-5-profile D3_PROFILE_ORDER unanimity (NATAL only) across every tu_hoa, tu_hoa_on_star, one_per_palace, and stars_in_zone ['hoa_*'] formation leaf; disputed slots fail closed UNRESOLVED.",
+      "delegationAndAuthorityBasis": "PROPOSED_AWAITING_OWNER_ADOPTION under OWNER-DELEGATION-2026-12-13 + AUTHORITY_V2.scope-006.json (cannot reuse MDC-D3/1#L-10 per authorityV2.js:68-96).",
+      "sourceReferences": [
+        "docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json",
+        "backend/src/knowledge/semantics/domainContracts/contracts.js:75-82",
+        "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js:3551,3565",
+        "backend/src/knowledge/semantics/formationsV3/leaves.js:53-58"
+      ],
+      "independentAdversarialVerdict": "UPHOLD_WITH_CONDITIONS (caught CRITICAL bypass at leaves.js:53-58 where stars_in_zone ['hoa_loc'] evaluates unfiltered palace.stars from starCatalog.js:30-33, plus single-table fallbacks at scope006FormationReadiness.js:865-967).",
+      "affectedFormationsAndDefinitions": [
+        "combo_33 (FD-P3-33)",
+        "dingpin-08 (W3-GATED-09-DINGPIN-08)",
+        "combo_15 (W3-GATED-01-COMBO_15)",
+        "combo_25 (FD-P3-25)",
+        "combo_44 (W3-GATED-02-COMBO_44)",
+        "dinggui-22 (W3-GATED-05-DINGGUI-22)",
+        "dinggui-25 (W3-DISP-23-DINGGUI_25)",
+        "Wave-4 combo_57 & combo_58 Hoa Ky extensions"
+      ],
+      "requiredAstAndRuntimeChanges": [
+        "Reject tu_hoa starIds inside stars_in_zone/flank_*/cluster unless routed through D-3 unanimous gate in leaves.js:53-58 and d2FormationAuthority.js",
+        "Enforce 5-profile D3_PROFILE_ORDER unanimity across all tu_hoa, tu_hoa_on_star, and one_per_palace in scope006FormationReadiness.js:865-967 and production evaluator",
+        "Add d3AdoptionRecordSha256 / S6-D3-NATAL pin to all 7 D-3 candidate.authored.json files"
+      ],
+      "requiredNegativeControls": [
+        "Canh (Khoa/Ky), Tan (Quyen), Nham (Khoa) fail closed UNRESOLVED whenever decisive",
+        "Direct leaves.js stars_in_zone ['hoa_loc'] without S6-D3-NATAL authority fails closed"
+      ],
+      "editorialReviewPrerequisites": [
+        "Owner Scope-006 ratification + 5-profile unanimity & stars_in_zone bypass closure before C3 Batch 2"
+      ],
+      "exactImplementationSteps": [
+        "1. Close leaves.js:53-58 & scope006FormationReadiness.js:865-967 bypasses immediately",
+        "2. Obtain Owner S6-D3-NATAL adoption",
+        "3. Pin S6-D3-NATAL across affected candidates and submit clean ones (dingpin-08, combo_33) to C3"
+      ],
+      "remainingOwnerOnlyBlockers": [
+        "Owner ratification of AUTHORITY_V2.scope-006.json carrying S6-D3-NATAL"
+      ]
+    },
+    {
+      "decisionId": "MDC-SCOPE006-FORM/1#S6-SP01-KONG",
+      "selectedOptionOrStatus": "PROPOSED_S6_SP01_KONG: Narrowly authorize target-palace (Tuan || Triet || Dia Khong) when markersKnown === true for combo_45, dinggui-01, dingpin-01 with Thien Khong disclosure; D5's 5,090 Tuan/Triet states stay UNRESOLVED.",
+      "delegationAndAuthorityBasis": "PROPOSED_AWAITING_OWNER_ADOPTION under OWNER-DELEGATION-2026-12-13 + AUTHORITY_V2.scope-006.json.",
+      "sourceReferences": [
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:152",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:35,52",
+        "docs/planning/adoption/v2/D5.ai-delegated.v2.json"
+      ],
+      "independentAdversarialVerdict": "UPHOLD_WITH_CONDITIONS (preserves D5 5,090 Tuan/Triet lock and separates Q-19.5 markers).",
+      "affectedFormationsAndDefinitions": [
+        "combo_45 (W3-GATED-03-COMBO_45)",
+        "dinggui-01 (W3-GATED-04-DINGGUI-01)",
+        "dingpin-01 (W3-GATED-06-DINGPIN-01)"
+      ],
+      "requiredAstAndRuntimeChanges": [
+        "Gate target-palace marker evaluation on markersKnown === true in d2FormationAuthority.js under S6-SP01-KONG",
+        "Keep D5 tu_tuc Tuan/Triet and scope:'UNSPECIFIED' Q-19.5 markers separate"
+      ],
+      "requiredNegativeControls": [
+        "Chart with markersKnown === false holds combo_45/dinggui-01/dingpin-01 UNRESOLVED",
+        "D5 evaluation on Tuan/Triet tu_tuc chart continues returning TUAN_TRIET_UNCERTAINTY"
+      ],
+      "editorialReviewPrerequisites": [
+        "Fix combo_45 OD-INTERP-02 softening + menh omission and dinggui-01 AST/prose before C3"
+      ],
+      "exactImplementationSteps": [
+        "1. Obtain Owner S6-SP01-KONG adoption",
+        "2. Wire target-palace marker gate into d2FormationAuthority.js",
+        "3. Fix combo_45 and dinggui-01 editorial/AST issues prior to C3 review"
+      ],
+      "remainingOwnerOnlyBlockers": [
+        "Owner ratification of S6-SP01-KONG"
+      ]
+    },
+    {
+      "decisionId": "MDC-SCOPE006-FORM/1#S6-EXT07-OFFSET",
+      "selectedOptionOrStatus": "PROPOSED_S6_EXT07_OFFSET: Authorize directional mod-12 relative_offset_branch per audited definition (unblocking dingfu-02 CONTESTED post-fix), while holding dinggui-08 CW-62 pending Owner syntactic & +1 vs -1 adjudication.",
+      "delegationAndAuthorityBasis": "PROPOSED_AWAITING_OWNER_ADOPTION under OWNER-DELEGATION-2026-12-13 + AUTHORITY_V2.scope-006.json.",
+      "sourceReferences": [
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:29,38",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt:53",
+        "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js:3417-3779"
+      ],
+      "independentAdversarialVerdict": "UPHOLD_WITH_CONDITIONS (verified both +1 1,512 and -1 864 reachability; enforces strict hold on CW-62 divergence until Owner adjudicates).",
+      "affectedFormationsAndDefinitions": [
+        "dinggui-08 (W3-DISP-22-DINGGUI_08 - CW-62 HELD)",
+        "dingfu-02 (W3-DISP-24-DINGFU_02)"
+      ],
+      "requiredAstAndRuntimeChanges": [
+        "Add relative_offset_branch to ALLOWED_LEAF_KEYS (definitions.js) and wire ext07Direction in scope006FormationReadiness.js & d2FormationAuthority.js",
+        "Fix dingfu-02 anchors to ['menh','tai_bach']",
+        "Align dinggui-08 AST, candidate.authored.json, and witnesses ONLY after Owner adjudicates [Ma+An]@Menh vs [Loc+An]@(Menh+1)"
+      ],
+      "requiredNegativeControls": [
+        "Offset 0 or un-audited offsets fail closed",
+        "dinggui-08 stays HELD until CW-62 syntactic & direction choice is pinned"
+      ],
+      "editorialReviewPrerequisites": [
+        "Owner CW-62 & +1/-1 decision on dinggui-08; Thai Vi Phu + w1_tongyuan_H:53 pins + 加吉曜 on dingfu-02"
+      ],
+      "exactImplementationSteps": [
+        "1. Obtain Owner S6-EXT07-OFFSET & dinggui-08 CW-62 ruling",
+        "2. Wire EXT-07 into definitions.js & d2FormationAuthority.js",
+        "3. Fix dingfu-02 pins/anchors and align dinggui-08 package & witnesses"
+      ],
+      "remainingOwnerOnlyBlockers": [
+        "Owner S6-EXT07-OFFSET approval and explicit dinggui-08 CW-62 syntax/direction selection"
+      ]
+    },
+    {
+      "decisionId": "MDC-D4-SUMMARY/1#D4-SUMMARY-V1",
+      "selectedOptionOrStatus": "PROPOSED_D4_SUMMARY_V1: Authorize bounded public traceable whole-chart structural evidence index across 6+1 axes (SYNTH-AX-01..07) and 7 themes over already-released units only (method: NONE, scoring: NONE, netting: false, winner: null, freeFormProseAllowed: false, <= 256 KiB).",
+      "delegationAndAuthorityBasis": "PROPOSED_AWAITING_OWNER_ADOPTION under OWNER-DELEGATION-2026-12-13 + AUTHORITY_V2.scope-006.json, strictly downstream of active MDC-D4/1#D4-A and MDC-D4-ENTAIL/1#D4-ENTAILMENT-V1.",
+      "sourceReferences": [
+        "docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md",
+        "docs/planning/D4_SYNTHESIS_METHOD_CONTRACT.md",
+        "backend/src/interpretation/releasedSynthesisSections.js:804-1670,1681-2178,2612-3573",
+        "backend/private/integrationHub/m6EvidenceBridge.js:649-657,745-780,817-820",
+        "backend/src/knowledge/v3Release/v3ChartReadings.js:7-37",
+        "frontend/src/tuvi/readingLayers.js:64-71,983-1330",
+        "frontend/src/components/ElevenLayerReadingHub.jsx:1403-1458"
+      ],
+      "independentAdversarialVerdict": "UPHOLD_WITH_CONDITIONS (6 critical adversarial hardening fixes mandated in contract & Neon handoff).",
+      "affectedFormationsAndDefinitions": [
+        "D4-TRACEABLE-SUMMARY/v1",
+        "b3.controlled-seven-themes/1",
+        "b3.controlled-whole-chart-intelligence/1",
+        "b3.v3-public-chart-readings/2"
+      ],
+      "requiredAstAndRuntimeChanges": [
+        "Require active D4_A + D4_ENTAILMENT_V1 + D4-SUMMARY-V1 in buildPhase4WholeChartIntelligence & buildControlledSevenThemesSynthesis (no ok: true when D4_AUTHORITY_UNADOPTED)",
+        "Scan palaces[].groups.unresolved & unknownPropagation directly for SELECTION_TRACE_INCOMPLETE; verify (unitId, contentDigest) & claimDigest across all 6 summary sections (including contradictions, schoolDifferences, unresolvedGaps) and 7 themes",
+        "Separate neutral/mixed tags from favourable/unfavourable arrays (releasedSynthesisSections.js:2933-2934); remove unreviewed count-interpolated summaryLinesVi (:2958-2959) and replace with fixed static templates audited under b3-release-policy/3",
+        "Align 7-theme mapping with backend SYNTH-AX-01..07 (preserve tat_ach axis rather than dropping it); clean stale NEVER_ACTIVATED_HOLD_PREFIXES in m6EvidenceBridge.js:649-657",
+        "Replace client heuristics, opposite-pair CANONICAL_SIX_AXES (frontend/src/tuvi/readingLayers.js:64-71), and targetPosForFn chart?.menhId silent fallback (:1111) in ElevenLayerReadingHub.jsx with backend-verified DTO"
+      ],
+      "requiredNegativeControls": [
+        "Missing D4-SUMMARY-V1 authority key or incomplete trace keeps public synthesis { availability: 'withheld', interpretation: null, method: 'NONE' }",
+        "Tampered contentDigest/claimDigest in any of 6 sections triggers WITHHELD_TRACEABILITY_ERROR",
+        "Dated-event token injection triggers BLOCKED_DATED_EVENT_VIOLATION",
+        "calendarUncertain or hourUncertain clears public evidence arrays"
+      ],
+      "editorialReviewPrerequisites": [
+        "Independent b3-release-policy/3 approval (gemini-4-carbon-high / gemini-4-hydrogen-high) of fixed static section/theme heading templates"
+      ],
+      "exactImplementationSteps": [
+        "1. Fix releasedSynthesisSections.js, m6EvidenceBridge.js, v3ChartReadings.js, and frontend readingLayers.js/ElevenLayerReadingHub.jsx per hardening list",
+        "2. Submit fixed static headings/templates to b3-release-policy/3 review",
+        "3. Merge Owner AUTHORITY_V2.scope-006.json + Base-Move PR to activate MDC-D4-SUMMARY/1#D4-SUMMARY-V1"
+      ],
+      "remainingOwnerOnlyBlockers": [
+        "Owner ratification of MDC-D4-SUMMARY/1 in AUTHORITY_V2.scope-006.json + public synthesis exposure gate"
+      ]
+    },
+    {
+      "decisionId": "MDC-D5-MENH-STRUCT/1#D5-MENH-STRUCT-V1",
+      "selectedOptionOrStatus": "PROPOSED_D5_MENH_STRUCT_V1 (WITH D5-S2 BORROWING KEPT BLOCKED/WITHHELD): Keep D5-S2 borrowing, brightnessAtEmptyBranch, occupancy mutation, D5-S1b, and D5-S3 BLOCKED/WITHHELD; optionally expose zero-borrowing geometry & 4-school dispute attribution only.",
+      "delegationAndAuthorityBasis": "PROPOSED_AWAITING_OWNER_ADOPTION under OWNER-DELEGATION-2026-12-13 + AUTHORITY_V2.scope-006.json (disjoint from live MDC-D5/1#D5-1A tu_tuc scope).",
+      "sourceReferences": [
+        "docs/planning/D5_VO_CHINH_DIEU_CONTRACT.md",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt:19",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt:15,18-20",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt:29",
+        "docs/knowledge/passages/menh-vo-chinh-dieu/span.txt:1",
+        "backend/src/knowledge/semantics/domainContracts/d5VoChinhDieu.js:1-387"
+      ],
+      "independentAdversarialVerdict": "UPHOLD_WITH_CONDITIONS (4-school classical conflict verified irreconcilable without Owner school ruling; zero-borrowing structural guard upheld).",
+      "affectedFormationsAndDefinitions": [
+        "Menh VCD D5-S2 structural gate (combo_32 FD-02 remains HELD/WITHHELD)"
+      ],
+      "requiredAstAndRuntimeChanges": [
+        "If activated, implement zero-borrowing Menh VCD geometry evaluator reusing d5VoChinhDieu.js dual Tuan/Triet check (s.category === 'marker' || palace.isTuan || palace.isTriet)",
+        "Keep borrowedStarsMutateOccupancy: false, oppositeStemBorrowed: false, brightnessAtEmptyBranch: 'NOT_EVALUATED', and proseAllowed: false"
+      ],
+      "requiredNegativeControls": [
+        "Non-VCD Menh chart returns NOT_APPLIED",
+        "Tuan/Triet in Menh or Thien Di returns TUAN_TRIET_UNCERTAINTY (UNRESOLVED)",
+        "Thien Di chinh_tinh never appear in Menh occupies[] or trigger Menh P2/M3 star lookups (OD-UX-01)"
+      ],
+      "editorialReviewPrerequisites": [
+        "No free-form VCD prose is authorized by this structural disclosure contract (D5-S2 prose stays WITHHELD)"
+      ],
+      "exactImplementationSteps": [
+        "1. Present D5-S2 stay-WITHHELD default + optional zero-borrowing D5-MENH-STRUCT-V1 to Owner",
+        "2. Only if Owner opts into structural disclosure, wire pure evaluator respecting dual Tuan/Triet & non-mutation invariants"
+      ],
+      "remainingOwnerOnlyBlockers": [
+        "Owner policy confirmation on keeping D5-S2 borrowing withheld vs optional zero-borrowing structural disclosure"
+      ]
+    },
+    {
+      "decisionId": "MDC-D7-ASSESS/1#D7-ASSESS-V1",
+      "selectedOptionOrStatus": "PROPOSED_D7_ASSESS_V1: Bounded structural b3.temporal-assessment/1 (<= 128 KiB, method: NONE, scoring: NONE, netting: false, winner: null, datedEventProblemsCount: 0) exposing ONLY LUU_THAI_TUE_QUANSHU_YEAR_BRANCH, DV-5 parallel DV-1/DV-4, and NATAL_NOT_PERIOD_BOUND L-10 Tu Hoa markers.",
+      "delegationAndAuthorityBasis": "PROPOSED_AWAITING_OWNER_ADOPTION under OWNER-DELEGATION-2026-12-13 + AUTHORITY_V2.scope-006.json, strictly downstream of active MDC-D7/1#D7-LN1 and MDC-D3-TUHOA/1#OD-D3-TUHOA-AB.",
+      "sourceReferences": [
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:51,77-80,83-88,96-99,106-110",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt:102,154-157,166-169",
+        "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:21,49,51-67,78-84",
+        "backend/src/time/sharedTemporalDisplay.js:64-184,219,304-364,774-932,1206-1838",
+        "backend/src/knowledge/semantics/domainContracts/d7Temporal.js:18-168",
+        "backend/src/time/classicalMajor.js:65-79",
+        "backend/src/knowledge/semantics/interpretationV3/temporalEvaluation.js:350,372",
+        "backend/src/knowledge/semantics/tuHoaPhiTinh/sharedTuHoaPhiTinhRuntime.js:69,1436-1464",
+        "frontend/src/tuvi/readingLayers.js:812-975",
+        "frontend/src/components/ElevenLayerReadingHub.jsx:1256-1345"
+      ],
+      "independentAdversarialVerdict": "UPHOLD_WITH_CONDITIONS (corrected symbol D7_DAU_QUAN_BOUNDARY_LOCK & file paths; exposed critical Layer 10 fail-open bug when calendarUncertainty.hasUncertainty === true and DV-1 false label at readingLayers.js:957).",
+      "affectedFormationsAndDefinitions": [
+        "b3.temporal-assessment/1",
+        "All 10 TEMPORAL_DISPLAY_FILTERED_OUT_SURFACES remain locked",
+        "11 CAT3E Dau Quan + 29 TEMPORAL_D7_GATED supporting cells remain INERT"
+      ],
+      "requiredAstAndRuntimeChanges": [
+        "Pass publishedAuthority explicitly in backend/src/knowledge/semantics/interpretationV3/temporalEvaluation.js:350,372 (no silent null downgrade)",
+        "Fix frontend/src/tuvi/readingLayers.js:812-975 & ElevenLayerReadingHub.jsx:1256-1345: (a) suppress luuThaiTue & daiVanParallel.decades when calendarUncertainty.hasUncertainty is true; (b) fix :957 false classicalLabel ('khởi từ số Cục tại cung Mệnh' -> adjacent palace per classicalMajor.js:65); (c) surface 1984 UTC+7/8, leapDay15, and E-4b notices",
+        "Confirm policy for sharedTemporalDisplay.js:842 viewConv leapDay15 & :304-341,787-792 E-4b fail-closed vs disclosure-only"
+      ],
+      "requiredNegativeControls": [
+        "Calendar uncertainty (leapDay <= 15, hour === 23, hourUnknown, 1984 UTC+7/8 boundary) suppresses public temporal periods (held: true)",
+        "Serialized envelope rejects any of the 10 TEMPORAL_DISPLAY_FILTERED_OUT_SURFACES or non-natal Tu Hoa",
+        "datedEventProblemsCount === 0 enforced in tests"
+      ],
+      "editorialReviewPrerequisites": [
+        "Owner policy sign-off on MDC-D7-ASSESS/1, viewConv leapDay15, and E-4b strictness",
+        "HW-06 / HW3-* human woodblock checks remain expertVerified: false"
+      ],
+      "exactImplementationSteps": [
+        "1. Fix temporalEvaluation.js:350,372 and frontend readingLayers.js:812-975 + ElevenLayerReadingHub.jsx immediately",
+        "2. Confirm E-4b / viewConv leapDay15 policy with Owner during AUTHORITY_V2.scope-006.json adoption",
+        "3. Activate MDC-D7-ASSESS/1#D7-ASSESS-V1 across Adoption PR A + Base-Move PR B"
+      ],
+      "remainingOwnerOnlyBlockers": [
+        "Owner ratification of MDC-D7-ASSESS/1 + E-4b/leapDay15 fail-closed confirmation",
+        "Non-delegable HW-06/HW3 woodblock verification & OD-SRC-TB-01 keeps DV-5 winner: null"
+      ]
+    },
+    {
+      "decisionId": "C6-PROMOTION-EXP4-BATCH3",
+      "selectedOptionOrStatus": "READY_FOR_NEON_EXP4_AUTHORING: Re-author huu_bat:menh (:2,:3 from J2:430-431) and ta_phu:no_boc (:2 from J2:729 limb 2) in a new additive EXP-4 cohort preserving frozen EXP23 pins (758cbe28...) and keeping :1 derived records untouched.",
+      "delegationAndAuthorityBasis": "All required domain keys ALREADY ACTIVE on V3_DOMAIN_AUTHORITY_V2_BASE (fd6c5e1ad851531c5b3273fdcfc70be535bb4759): PRE553-MENH, OD-COSTAR-PAIRING-01, OD-SUP-VERB-HAO-01, L-10, OD-P2-HAO-01, GATE-P2-HAO-IDENTITY-05, SUP-EX1, SUP-ZONE, SUP-JI.",
+      "sourceReferences": [
+        "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:430-431,729",
+        "docs/engineering/release-preparation/phase4-deep-star-palace-reassessment/phase4-derived-cell-reassessment.v1.json",
+        "docs/engineering/release-preparation/supporting-toan-thu-explicit-exp23-context-1/SOURCE_EVIDENCE.md:107-111"
+      ],
+      "independentAdversarialVerdict": "UPHOLD_WITH_CONDITIONS (verified J2:430-431 & J2:729 clean of OD-SRC-TB-01/WIKISOURCE/NAJ; mandatory additive EXP-4 starting at :2 so frozen EXP23 pins never break).",
+      "affectedFormationsAndDefinitions": [
+        "P2:huu_bat:menh:2 / :3 (existing derived :1 c3e0e389... auto-suppressed on release by explicit_rule > derived_rule)",
+        "P2:ta_phu:no_boc:2 (existing derived :1 b394b7a4... auto-suppressed on release)"
+      ],
+      "requiredAstAndRuntimeChanges": [
+        "Author additive EXP-4 files without modifying explicit-exp23-units.json or explicit-exp23.authored.json",
+        "Wire EXP-4 across p2SupportingContext.js, p2Encoding.js, v3Content.js (SPLIT_CELL_GROUPS if :2+:3 paired), v3Inputs.js, v3Policy.js, and v3Execution.js",
+        "ta_phu:no_boc:2 MUST disclose unencoded vuong tuong limb under FORBIDDEN_BRIGHTNESS_5_STARS"
+      ],
+      "requiredNegativeControls": [
+        "Assert EXP23 SHA pins stay byte-identical",
+        "Assert v3TrineDisclosure (0 new offenders), v3Publication, and explicit_rule > derived_rule precedence"
+      ],
+      "editorialReviewPrerequisites": [
+        "Independent b3-release-policy/3 C3 Batch 3 review by gemini-4-carbon-high on exact EXP-4 contentDigests"
+      ],
+      "exactImplementationSteps": [
+        "1. Neon authors additive EXP-4 packages (:2 starting index) and wires registration/execution/tests",
+        "2. Verify v3TrineDisclosure, v3Publication, and buildV3Release --check with 0 automatic releases",
+        "3. Submit to C3 Batch 3 independent editorial review"
+      ],
+      "remainingOwnerOnlyBlockers": [
+        "None for domain authority (already active in Scope-004/005); requires Neon implementation + C3 Batch 3 editorial approval"
+      ]
+    }
+  ],
+  "formationsDispositionSummary": {
+    "totalAudited": 29,
+    "bucketsCounted": {
+      "BUCKET_A": 3,
+      "BUCKET_B": 21,
+      "BUCKET_C_WAVE4": 5
+    },
+    "dispositionCounts": {
+      "ELIGIBLE_AFTER_ADOPTION": 0,
+      "REQUIRES_OWNER_DECISION": 17,
+      "REQUIRES_EDITORIAL_REVISION": 6,
+      "REQUIRES_IMPLEMENTATION_FIX": 5,
+      "SOURCE_BLOCKED": 1,
+      "UNRESOLVED": 0,
+      "REJECTED": 0
+    },
+    "bucketCExcludedOrNonWave4Count": 53,
+    "masterReconciliationFormula": "10 RELEASED + 3 BUCKET_A + 21 BUCKET_B + 58 BUCKET_C (5 Wave-4 + 53 non-Wave4) = 92"
+  },
+  "formations": [
+    {
+      "formationId": "combo_36",
+      "bucket": "BUCKET_A",
+      "definitionId": "FD-03",
+      "unitId": "P3:formation:ta_huu_dong_cung:1",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+      "definitionDigestV1": "ddb6ef350f536b8304349d445d5b6655b750c76cfa32a1f35ab026b47b4f8b52",
+      "passageDigest": "7a9bc916e869db67b39a963ffd8e1dc965b3bd4cadbbf3bbec1b6e35ce56ee2b",
+      "candidateDigest": "17ccb2cd5f511f73cbd547b84d08da38c19bd327990fcd947047c05db4480f5f",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "secondaryTags": [
+        "NEON_WIRING"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SCOPE006-FORM/1#S6-D2P7-PREFACE"
+      ],
+      "adversarialConditions": [
+        "Scope-005 holds non-gating preface nhieu sao sang sua tot dep; register S6-D2P7-PREFACE without inventing closed star set"
+      ],
+      "neonImplementationSteps": [
+        "Add S6-D2P7-PREFACE pin to servedUnder",
+        "Promote D2P-7 preface allowlist in d2FormationAuthority.js",
+        "Wire V3_P3_FORMATION_REGISTRATIONS"
+      ],
+      "ownerBlockers": [
+        "AUTHORITY_V2.scope-006.json mechanism + S6-D2P7-PREFACE adoption"
+      ]
+    },
+    {
+      "formationId": "combo_33",
+      "bucket": "BUCKET_A",
+      "definitionId": "FD-P3-33",
+      "unitId": "P3:formation:am_loc:1",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+      "definitionDigestV1": "21c6f26c122365b4ea306871bd76958ee5236af111fdc9e299c882bc3d658ea6",
+      "passageDigest": "36f820279d7749885fea12f70fea6c3db8d6b87da57e66756b2509112eee7917",
+      "candidateDigest": "d018bebc70b3ea2f5b2923aea9abfc1a54460d2eaed78dec63a0e43b2c5ac633",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "secondaryTags": [
+        "NEON_WIRING"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SCOPE006-FORM/1#S6-D2P7-PREFACE",
+        "MDC-SCOPE006-FORM/1#S6-D2P8-OPS",
+        "MDC-SCOPE006-FORM/1#S6-D3-NATAL"
+      ],
+      "adversarialConditions": [
+        "Add missing D3 adoption record SHA256 pin; enforce 5-profile hoa_loc unanimity; disclose Cung Menh sang sua tot dep non-gating preface"
+      ],
+      "neonImplementationSteps": [
+        "Add S6-D2P7-PREFACE & S6-D3-NATAL pins to candidate",
+        "Wire D2P-7 + D-3 natal formation gates in d2FormationAuthority.js",
+        "Wire V3_P3_FORMATION_REGISTRATIONS"
+      ],
+      "ownerBlockers": [
+        "AUTHORITY_V2.scope-006.json mechanism + S6-D2P7-PREFACE/D2P8-OPS/D3-NATAL"
+      ]
+    },
+    {
+      "formationId": "dingpin-08",
+      "bucket": "BUCKET_A",
+      "definitionId": "W3-GATED-09-DINGPIN-08",
+      "unitId": "P3:formation:luong_trung_hoa_cai:1",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "definitionDigestV1": "a7f2f96340842f05ad33f42e3271d88dcbb68f2f64a501377c28361c5294fad6",
+      "passageDigest": "b7c9c537f662160e565ce5a8adc202d674190b181663385d86f4087e21e76a69",
+      "candidateDigest": "ea350a3de1d26fb13a187242650a181aac65cec2f8a29319176ec00ab6da37b7",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "secondaryTags": [
+        "REQUIRES_IMPLEMENTATION_FIX",
+        "NEON_WIRING"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SCOPE006-FORM/1#S6-D2P8-OPS",
+        "MDC-SCOPE006-FORM/1#S6-D3-NATAL"
+      ],
+      "adversarialConditions": [
+        "Lives only in catalogW1Ext.js (missing in TRUSTED_FORMATION_DEFINITIONS & d2FormationAuthority.js); candidate omits d3AdoptionRecordSha256"
+      ],
+      "neonImplementationSteps": [
+        "Promote W3-GATED-09-DINGPIN-08 into d2FormationAuthority.js/catalogV1.js",
+        "Add S6-D3-NATAL pin",
+        "Wire V3_P3_FORMATION_REGISTRATIONS"
+      ],
+      "ownerBlockers": [
+        "AUTHORITY_V2.scope-006.json + S6-D2P8-OPS/D3-NATAL"
+      ]
+    },
+    {
+      "formationId": "combo_01",
+      "bucket": "BUCKET_B",
+      "definitionId": "FD-01",
+      "unitId": "P3:formation:tu_phu_dong_cung:1",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+      "definitionDigestV1": "4fba298ee31d1716faa584568f65b85de8f70ff48fcd8f627b64996fe8c9f688",
+      "passageDigest": "f58dc4692312e3b8e17dedf7ce2bc33b540716fdc4c72959d47be3572e80f384",
+      "candidateDigest": "d4ed1c9994af7a6dfe5cf7a1907b291556de6f66669f90fad8859a7f553bfac5",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "secondaryTags": [
+        "UNRESOLVED",
+        "NEON_WIRING"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SCOPE006-FORM/1#S6-D2P3-EXT",
+        "MDC-SCOPE006-FORM/1#S6-D2P7-PREFACE",
+        "MDC-SCOPE006-FORM/1#S6-D2P8-OPS"
+      ],
+      "adversarialConditions": [
+        "REVIEW_A vo Sat undefined_set vs REVIEW_B null keeps POS-1 UNRESOLVED even under SIM_ALL; mislabelled SCOPE-006#D2P-6 placeholder in servedUnder"
+      ],
+      "neonImplementationSteps": [
+        "Replace servedUnder placeholder",
+        "Wire Owner decision on REVIEW_A vo Sat & D2P-3 tie-break",
+        "Wire V3_P3_FORMATION_REGISTRATIONS"
+      ],
+      "ownerBlockers": [
+        "Owner adjudication of REVIEW_A undefined_set('Sat') vs REVIEW_B null"
+      ]
+    },
+    {
+      "formationId": "combo_03",
+      "bucket": "BUCKET_B",
+      "definitionId": "FD-06",
+      "unitId": "P3:formation:co_nguyet_dong_luong:1",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+      "definitionDigestV1": "c9714811b304290bb480d3ca90409b366ad02749f9b28c793b0411d4a9805672",
+      "passageDigest": "2bec18168b5c9ed8f3f2ce3603711ce298986b39f79266e0123cdb5c1cda2dee",
+      "candidateDigest": "5e47d1b8ccdba6b15adee172901aae8a3b2144ab321b6d3954be70f390195ab4",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "secondaryTags": [
+        "NEON_WIRING"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SCOPE006-FORM/1#S6-D2P5-HOIHOP"
+      ],
+      "adversarialConditions": [
+        "Add Thien Di split witness distinguishing tam_hop vs tam_phuong_tu_chinh; replace SCOPE-006 placeholder"
+      ],
+      "neonImplementationSteps": [
+        "Add Thien Di near-miss/positive witness",
+        "Wire CONV-HOI-HOP-ZONE reader in d2FormationAuthority.js & scope006FormationReadiness.js",
+        "Wire V3_P3_FORMATION_REGISTRATIONS"
+      ],
+      "ownerBlockers": [
+        "Owner S6-D2P5-HOIHOP decision on combo_03"
+      ]
+    },
+    {
+      "formationId": "combo_06",
+      "bucket": "BUCKET_B",
+      "definitionId": "FD-P3-06",
+      "unitId": "P3:formation:minh_chau_xuat_hai:1",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+      "definitionDigestV1": "b4ee569b68590cd9ded44d2236178226b09dbc87cee9e136afc9467c58f1421b",
+      "passageDigest": "80539f3dfae40951f28fbd662d63b2d0966d05a6eb1dcb4b07ad03af25d4c5e2",
+      "candidateDigest": "96b4c535523ad2047ab7cba60827b3cc0d17ada06df3e77e7ff9f56a31586b91",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "secondaryTags": [
+        "UNRESOLVED",
+        "REQUIRES_IMPLEMENTATION_FIX"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SCOPE006-FORM/1#S6-D2P3-EXT",
+        "MDC-SCOPE006-FORM/1#S6-D2P8-OPS",
+        "MDC-SCOPE006-FORM/1#S6-D2P7-PREFACE",
+        "MDC-SCOPE006-FORM/1#S6-SP01-KONG"
+      ],
+      "adversarialConditions": [
+        "formulaComparison CONFLICT (D2-R2) + Q-19.5 Sat/Bai/Tuan/Triet markers; scope006FormationReadiness.js:1194-1197 holds on def.qualifiers"
+      ],
+      "neonImplementationSteps": [
+        "Fix Q-19.5 qualifier handling post-adoption in d2FormationAuthority.js & scope006FormationReadiness.js",
+        "Run D2-R2 re-review",
+        "Replace placeholder & wire v3Inputs.js"
+      ],
+      "ownerBlockers": [
+        "Owner S6-D2P8-OPS Q-19.5 non-gating policy + D2-R2 CONFLICT allowlist"
+      ]
+    },
+    {
+      "formationId": "combo_09",
+      "bucket": "BUCKET_B",
+      "definitionId": "FD-04",
+      "unitId": "P3:formation:nguyet_lang_thien_mon:1",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+      "definitionDigestV1": "7dba51cab569f0e8d61bfc3680311bf80df91abf22ba10ac170ec26a669185de",
+      "passageDigest": "950bae3902afe40ca2d65daff0e20bab3fdd0e8fe9667a4804f84d45c276ee3e",
+      "candidateDigest": "59f7f5ba44c3a7a97403a41c8ed6fa568558f65a1bc3db138c878f5617fdc87c",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "secondaryTags": [
+        "UNRESOLVED",
+        "REQUIRES_IMPLEMENTATION_FIX"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SCOPE006-FORM/1#S6-D2P8-OPS",
+        "MDC-SCOPE006-FORM/1#S6-D2P7-PREFACE",
+        "MDC-SCOPE006-FORM/1#S6-SP01-KONG"
+      ],
+      "adversarialConditions": [
+        "formulaComparison PARTIAL + Q-19.5 markers; scope006FormationReadiness.js:1194-1197 qualifier hold"
+      ],
+      "neonImplementationSteps": [
+        "Implement Q-19.5 non-gating disclosure exemption post-adoption",
+        "Replace placeholder & wire v3Inputs.js"
+      ],
+      "ownerBlockers": [
+        "Owner S6-D2P8-OPS Q-19.5 non-gating policy"
+      ]
+    },
+    {
+      "formationId": "combo_15",
+      "bucket": "BUCKET_B",
+      "definitionId": "W3-GATED-01-COMBO_15",
+      "unitId": "P3:formation:thach_trung_an_ngoc:1",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "definitionDigestV1": "b5fb92da3c702b088725e4b048e7c1b89b7157f3ab7a8d23e6f4ca52c7b7a61d",
+      "passageDigest": "26a631c3d11dd465a14ff3d6f69c6065013372952446154e721cb84444fb8aa2",
+      "candidateDigest": "9a018fd24d214f55e18959f601e51b94f225d61f7df53a3def7c87f18035cf85",
+      "disposition": "REQUIRES_IMPLEMENTATION_FIX",
+      "secondaryTags": [
+        "REQUIRES_EDITORIAL_REVISION",
+        "REQUIRES_OWNER_DECISION"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SCOPE006-FORM/1#S6-D2P3-EXT",
+        "MDC-SCOPE006-FORM/1#S6-D2P8-OPS",
+        "MDC-SCOPE006-FORM/1#S6-D3-NATAL"
+      ],
+      "adversarialConditions": [
+        "AST catalogW1Ext.js:108-190 allows cu_mon at 'than' while tu_hoa/exclusion stay hardcoded at 'menh'; [Kinh,Da,Hoa,Linh]+HoaKy has 0 witness in w1_shisi_A:90-92 or w1_tongyuan_E:77; w1_shisi_A:92 omits Quyen; w1_tongyuan_E:77 not pinned in sources[] & Binh/Mau is outcome; scope006FormationReadiness.js:881 skips 5-profile unanimity"
+      ],
+      "neonImplementationSteps": [
+        "Fix than/menh target mismatch & unsourced exclusion in catalogW1Ext.js",
+        "Enforce 5-profile D-3 unanimity",
+        "Pin w1_tongyuan_E:77 & revise prose/sentenceMap",
+        "Replace servedUnder & wire v3Inputs.js"
+      ],
+      "ownerBlockers": [
+        "Owner S6-D2P8-OPS EXT-01/EXT-04 + S6-D3-NATAL + S6-D2P3-EXT"
+      ]
+    },
+    {
+      "formationId": "combo_19",
+      "bucket": "BUCKET_B",
+      "definitionId": "FD-P3-19",
+      "unitId": "P3:formation:loc_ma_giao_tri:1",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+      "definitionDigestV1": "d41d3beeb94e4f0a4d9afbae682d91bf2a617a9dd5b42e578c2855ddf3a15212",
+      "passageDigest": "b9db6f04daeb0cc649911650b17e991665d7eb7659fb4942b9ea9ecd0c90a044",
+      "candidateDigest": "3559650abd50acf77e313d8f0e9eeae7457bea516e07a1d556a7fdb7e088de48",
+      "disposition": "SOURCE_BLOCKED",
+      "secondaryTags": [
+        "REQUIRES_OWNER_DECISION",
+        "REQUIRES_EDITORIAL_REVISION"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SCOPE006-FORM/1#S6-D2P3-EXT",
+        "MDC-SCOPE006-FORM/1#S6-D2P8-OPS"
+      ],
+      "adversarialConditions": [
+        "Holds ANCHOR_NOT_SOURCE_STATED & SUPPLEMENTARY_LOCATOR_NEEDS_FRESH_REVIEW on loc-ma-giao-tri/span.txt:1 vs unpinned q3-t1-ma.txt:1-15 (3.30 Thien Ma)"
+      ],
+      "neonImplementationSteps": [
+        "Obtain fresh AI cross-review decision on q3-t1-ma.txt:1-15",
+        "Pin q3-t1-ma.txt in sources[]",
+        "Lift evidenceHolds post-adoption & wire v3Inputs.js"
+      ],
+      "ownerBlockers": [
+        "Owner S6-D2P3-EXT/D2P8-OPS lift of evidenceHolds after cross-review"
+      ]
+    },
+    {
+      "formationId": "combo_25",
+      "bucket": "BUCKET_B",
+      "definitionId": "FD-P3-25",
+      "unitId": "P3:formation:loc_phung_xung_pha:1",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+      "definitionDigestV1": "52d2880934f88ea43898294e74f4f9ced2a6ae1a74ec714ed02442c67a2a0c40",
+      "passageDigest": "dde88f71670dd942f697c658538818d54dbcd4117057e21bc4f963a94f803690",
+      "candidateDigest": "3dfa4f69b424be14b8cfcf192f2ab3f06756ba1a07fd6750a13d13850341683e",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "secondaryTags": [
+        "UNRESOLVED",
+        "NEON_WIRING"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SCOPE006-FORM/1#S6-D2P3-EXT",
+        "MDC-SCOPE006-FORM/1#S6-D2P8-OPS",
+        "MDC-SCOPE006-FORM/1#S6-D3-NATAL"
+      ],
+      "adversarialConditions": [
+        "Dual readings R-LOC-TON vs R-HOA-LOC + formulaComparison CONFLICT (D2-R2); both OFF and SIM_ALL return UNRESOLVED; candidate COND picks Loc Ton unilaterally"
+      ],
+      "neonImplementationSteps": [
+        "Wire Owner bare-Loc & CONFLICT allowlist selection",
+        "Add D3 pin if R-HOA-LOC kept & replace servedUnder",
+        "Wire v3Inputs.js"
+      ],
+      "ownerBlockers": [
+        "Owner ruling on R-LOC-TON vs R-HOA-LOC + D2-R2 CONFLICT"
+      ]
+    },
+    {
+      "formationId": "combo_27",
+      "bucket": "BUCKET_B",
+      "definitionId": "FD-P3-27",
+      "unitId": "P3:formation:cu_hoa_kinh_duong:1",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+      "definitionDigestV1": "a39e3b5bb621b6f1aba0df8c7deb5ebf7f5e890cfb69bc961a6ef869100e9170",
+      "passageDigest": "de4d59465bb2119539df09a1e64e1e8b788c90dcc67c70b38cc1f309c8aa13ad",
+      "candidateDigest": "09a5c347f33a13a0c6e8a1eeeb911ccddeee042535bd6871f35432fbd69b93a6",
+      "disposition": "REQUIRES_EDITORIAL_REVISION",
+      "secondaryTags": [
+        "REQUIRES_OWNER_DECISION",
+        "UNRESOLVED"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SCOPE006-FORM/1#S6-D2P3-EXT",
+        "MDC-SCOPE006-FORM/1#S6-D2P5-HOIHOP",
+        "MDC-SCOPE006-FORM/1#S6-D2P7-PREFACE"
+      ],
+      "adversarialConditions": [
+        "HARD OD-INTERP-02 EUPHEMISM: P0 softens 'tat that co hay dam dau xuong song ma chet'; tam_hop is 0/518,400 impossible leaving tam_phuong_tu_chinh forced; MANY_BAD undefined_set stays UNRESOLVED under SIM_ALL"
+      ],
+      "neonImplementationSteps": [
+        "Restore unsoftened classical wording per OD-INTERP-02 + cautionVi + re-hash sentenceMap",
+        "Wire S6-D2P5-HOIHOP & D2P-7 MANY_BAD handling",
+        "Replace servedUnder & wire v3Inputs.js"
+      ],
+      "ownerBlockers": [
+        "Owner S6-D2P5-HOIHOP + D2P-7 MANY_BAD authorization"
+      ]
+    },
+    {
+      "formationId": "combo_44",
+      "bucket": "BUCKET_B",
+      "definitionId": "W3-GATED-02-COMBO_44",
+      "unitId": "P3:formation:de_ngo_hung_do:1",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "definitionDigestV1": "6fd0861b1c04743166cb6265e48bca501464c9e1ece89eaf1bb285efd1ef10be",
+      "passageDigest": "cbe4bd5021de1b5ee8a7e715d615a4f0c5d8ee8564a97d32e52bb74b15fc832b",
+      "candidateDigest": "baf3f4cb81bede16983fe69f27a06f0550345fb88a8fa88f5faaabf2dbeccbbd",
+      "disposition": "REQUIRES_EDITORIAL_REVISION",
+      "secondaryTags": [
+        "REQUIRES_IMPLEMENTATION_FIX",
+        "REQUIRES_OWNER_DECISION"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SCOPE006-FORM/1#S6-D2P8-OPS",
+        "MDC-SCOPE006-FORM/1#S6-D3-NATAL"
+      ],
+      "adversarialConditions": [
+        "WRONG BOOK ATTRIBUTION: de-ngo-hung-do/candidate.authored.json:104,106 cite Cot Tuy Phu; verse is actually Thai Vi Phu (w1_gusui_G.txt:217-218 'De ngo hung do tuy hoach cat nhi vo dao'); only w1_tongyuan_D:40 is pinned in sources[]; scope006FormationReadiness.js:881 skips 5-profile unanimity"
+      ],
+      "neonImplementationSteps": [
+        "Fix Thai Vi Phu attribution & pin w1_gusui_G.txt:217-218 + re-hash sentenceMap",
+        "Enforce 5-profile unanimity on tu_hoa_on_star & promote EXT-08",
+        "Wire V3_P3_FORMATION_REGISTRATIONS"
+      ],
+      "ownerBlockers": [
+        "Owner S6-D2P8-OPS EXT-08 + S6-D3-NATAL"
+      ]
+    },
+    {
+      "formationId": "combo_45",
+      "bucket": "BUCKET_B",
+      "definitionId": "W3-GATED-03-COMBO_45",
+      "unitId": "P3:formation:nhat_nguyet_tat_ach:1",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "definitionDigestV1": "edaf1a9fcad124f0d1c03a6bb9d3724c9a362fe4b0a1ae62247e1a26edc7f27a",
+      "passageDigest": "2f89f00ee302d22689028c7d9c6916de11e3943af541cf36e67ed51a290fa4f9",
+      "candidateDigest": "9b2d1b089caf1267728c0c15ed5e5d541939cb3ec2bfeba66e597dd101b91286",
+      "disposition": "REQUIRES_EDITORIAL_REVISION",
+      "secondaryTags": [
+        "REQUIRES_IMPLEMENTATION_FIX",
+        "REQUIRES_OWNER_DECISION"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SCOPE006-FORM/1#S6-D2P8-OPS",
+        "MDC-SCOPE006-FORM/1#S6-SP01-KONG"
+      ],
+      "adversarialConditions": [
+        "OD-INTERP-02 defect: P0 softens 'yeu da muc co' (gu lung, mu mat) into 'van de ve lung va thi luc'; AST omits Menh from 'Menh cung diec nhien'"
+      ],
+      "neonImplementationSteps": [
+        "Restore 'gu lung, mu mat' in P0 with non-medical cautionVi & re-hash sentenceMap",
+        "Resolve Menh anchor inclusion vs disclosure",
+        "Wire SP-01 & catalogW1Ext.js into d2FormationAuthority.js & v3Inputs.js"
+      ],
+      "ownerBlockers": [
+        "Owner S6-SP01-KONG + S6-D2P8-OPS"
+      ]
+    },
+    {
+      "formationId": "patterns-21",
+      "bucket": "BUCKET_B",
+      "definitionId": "W3-DISP-20-PATTERNS_21",
+      "unitId": "P3:formation:khoi_viet_giap_menh:1",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "definitionDigestV1": "50568125cc75946dc7ca0e6dc1a9cb8e54ca3dd8d128f0119acad3ef01fff533",
+      "passageDigest": "8e0c966c37bc6314387875b724b7156b0f572cc8e66e209f4cd48ce3046cd9fc",
+      "candidateDigest": "679740cc94cf5215f211aaf3c469e9fefcb9c01df0f3ed40db6b865889b39f37",
+      "disposition": "REQUIRES_EDITORIAL_REVISION",
+      "secondaryTags": [
+        "REQUIRES_OWNER_DECISION",
+        "NEON_WIRING"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SCOPE006-FORM/1#S6-D2P3-EXT",
+        "MDC-SCOPE006-FORM/1#S6-D2P8-OPS"
+      ],
+      "adversarialConditions": [
+        "Unpinned Nhat Thap Tu Dang Quyet citation in ATTR/DET (actual contiguous span is w1_shisi_A.txt:21-25 or :21-29, NOT :20-23); D-6 Khoi/Viet table note stays display-only"
+      ],
+      "neonImplementationSteps": [
+        "Pin w1_shisi_A.txt:21-25 (or :21-29) in sources[] & sentenceMap",
+        "Replace servedUnder placeholder",
+        "Promote W3-DISP-20-PATTERNS_21 & wire v3Inputs.js"
+      ],
+      "ownerBlockers": [
+        "Owner S6-D2P3-EXT + S6-D2P8-OPS"
+      ]
+    },
+    {
+      "formationId": "patterns-27",
+      "bucket": "BUCKET_B",
+      "definitionId": "W3-DISP-21-PATTERNS_27",
+      "unitId": "P3:formation:hoa_linh_giap_menh:1",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "definitionDigestV1": "a102942432fa022e5068b14f43dc8f4c7a6221774e18147b5b6a14faa779ad53",
+      "passageDigest": "fd854b7bebe94d9b2e281507e868d7d8bda0148b51e533585adb96ad7a85c155",
+      "candidateDigest": "287fb648f31ca720427fdb47081f0001b695bf7a3249631f8cb24434735a73bd",
+      "disposition": "REQUIRES_EDITORIAL_REVISION",
+      "secondaryTags": [
+        "REQUIRES_OWNER_DECISION",
+        "NEON_WIRING"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SCOPE006-FORM/1#S6-D2P3-EXT",
+        "MDC-SCOPE006-FORM/1#S6-D2P8-OPS"
+      ],
+      "adversarialConditions": [
+        "Unpinned Nhat Thap Tu Dang Quyet citation in ATTR/P0/DET (w1_shisi_A.txt:30-34 missing from sources[])"
+      ],
+      "neonImplementationSteps": [
+        "Pin w1_shisi_A.txt:30-34 in sources[] & sentenceMap",
+        "Replace servedUnder placeholder",
+        "Promote W3-DISP-21-PATTERNS_27 & wire v3Inputs.js"
+      ],
+      "ownerBlockers": [
+        "Owner S6-D2P3-EXT + S6-D2P8-OPS"
+      ]
+    },
+    {
+      "formationId": "dinggui-01",
+      "bucket": "BUCKET_B",
+      "definitionId": "W3-GATED-04-DINGGUI-01",
+      "unitId": "P3:formation:nhat_nguyet_giap_menh:1",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "definitionDigestV1": "57dac1c1756ac3c283a43909f3e113c72d38413f81056ec3a4af88add04fbc96",
+      "passageDigest": "af9caec2818b352fa23f4da4f274490c2ec2191872b4b908d67bb317ce35a69b",
+      "candidateDigest": "731b0c2a0ae55071294ee753d289a69f79edbf2b26cfa38be321e5df112b69f5",
+      "disposition": "REQUIRES_IMPLEMENTATION_FIX",
+      "secondaryTags": [
+        "REQUIRES_EDITORIAL_REVISION",
+        "REQUIRES_OWNER_DECISION"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SCOPE006-FORM/1#S6-D2P7-PREFACE",
+        "MDC-SCOPE006-FORM/1#S6-D2P8-OPS",
+        "MDC-SCOPE006-FORM/1#S6-SP01-KONG"
+      ],
+      "adversarialConditions": [
+        "catalogW1Ext.js:357-360 declares anchors:['menh','than'] while condition evaluates 'menh' only; :380-393 hardcodes unapproved 7-star Cat Tinh substitution contradicting :366; DET cites unpinned Cot Tuy/Thong Huyen; POS-1 contains linh_tinh@Menh"
+      ],
+      "neonImplementationSteps": [
+        "Align anchors vs condition ('menh' vs 'than' via EXT-01)",
+        "Remove unapproved 7-star substitution unless explicitly adopted",
+        "Fix unpinned DET/COND & sentenceMap, wire d2FormationAuthority.js & v3Inputs.js"
+      ],
+      "ownerBlockers": [
+        "Owner S6-SP01-KONG + S6-D2P7-PREFACE Cat Tinh ruling + S6-D2P8-OPS"
+      ]
+    },
+    {
+      "formationId": "dinggui-08",
+      "bucket": "BUCKET_B",
+      "definitionId": "W3-DISP-22-DINGGUI_08",
+      "unitId": "P3:formation:loc_ma_boi_an:1",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "definitionDigestV1": "3795f1378526ae760a65ec6fd2b168238cb9d596a28d00c66e8c8534db43373c",
+      "passageDigest": "f54b2f35f4e9b150ef8d5941fd01c557e51fe22026d2cd227269d87dca975e20",
+      "candidateDigest": "05e4fe7ce0b52cc11cece249f0bb360efd554a32dffc2e79989f38dc07714e3a",
+      "disposition": "REQUIRES_IMPLEMENTATION_FIX",
+      "secondaryTags": [
+        "REQUIRES_OWNER_DECISION",
+        "REQUIRES_EDITORIAL_REVISION"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SCOPE006-FORM/1#S6-D2P3-EXT",
+        "MDC-SCOPE006-FORM/1#S6-D2P8-OPS",
+        "MDC-SCOPE006-FORM/1#S6-EXT07-OFFSET"
+      ],
+      "adversarialConditions": [
+        "CRITICAL CW-62 SEATING DIVERGENCE: catalog encodes [thien_ma+thien_tuong]@menh + loc@+-1 whereas candidate/POS-1 test thien_ma@menh + [thien_tuong+loc_ton]@menh+1 -> DOES_NOT_APPLY; both +1 (1,512) and -1 (864) reachable; scope006FormationReadiness.js ignores ext07Direction"
+      ],
+      "neonImplementationSteps": [
+        "Wait for Owner CW-62 syntactic & +1/-1 + bare Loc ruling",
+        "Align catalogW1Ext.js, candidate.authored.json, and POS-1 witness deterministically",
+        "Implement EXT-07 & ext07Direction check, wire v3Inputs.js"
+      ],
+      "ownerBlockers": [
+        "Owner CW-62 syntactic ruling ([Ma+An]@Menh vs [Loc+An]@+1), +1 vs -1 direction, & bare Loc"
+      ]
+    },
+    {
+      "formationId": "dinggui-22",
+      "bucket": "BUCKET_B",
+      "definitionId": "W3-GATED-05-DINGGUI-22",
+      "unitId": "P3:formation:quyen_loc_sinh_phung:1",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "definitionDigestV1": "cba82aac6c4faf416802c4be6b7417dcef3acd88e7b019f17224b71408df573b",
+      "passageDigest": "f34d9f899eeee38261a68a840b7e645966d6df1a542dc88a27804b10face1f44",
+      "candidateDigest": "6698258018efeca541f0274e0a1c923181abfb60e9fb36f453a9261d981a42e8",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "secondaryTags": [
+        "REQUIRES_IMPLEMENTATION_FIX"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SCOPE006-FORM/1#S6-D2P8-OPS",
+        "MDC-SCOPE006-FORM/1#S6-D1-MENH",
+        "MDC-SCOPE006-FORM/1#S6-D3-NATAL"
+      ],
+      "adversarialConditions": [
+        "scope006FormationReadiness.js:881 skips 5-profile unanimity on hoa_quyen (needed to block disputed Tan Quyen); omits d3AdoptionRecordSha256"
+      ],
+      "neonImplementationSteps": [
+        "Enforce 5-profile D3_PROFILE_ORDER unanimity on tu_hoa_on_star & EXT-08",
+        "Add D3 pin + replace placeholder",
+        "Promote W3-GATED-05-DINGGUI-22 & wire v3Inputs.js"
+      ],
+      "ownerBlockers": [
+        "Owner S6-D1-MENH + S6-D2P8-OPS EXT-08 + S6-D3-NATAL"
+      ]
+    },
+    {
+      "formationId": "dinggui-25",
+      "bucket": "BUCKET_B",
+      "definitionId": "W3-DISP-23-DINGGUI_25",
+      "unitId": "P3:formation:minh_loc_am_loc:1",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "definitionDigestV1": "64053a2761c0f4b021bd1adc9202909b375ce89ba8060698611283b5cd5aa685",
+      "passageDigest": "2eef57d9869aa60d0fc77e37abfe947a1ff33df4ace9897b0249d16237cd0739",
+      "candidateDigest": "1bad87d6a4f614febfd7e305758e7ea4fbfe2888cd06ed593afb184a0e768b94",
+      "disposition": "REQUIRES_EDITORIAL_REVISION",
+      "secondaryTags": [
+        "REQUIRES_IMPLEMENTATION_FIX",
+        "REQUIRES_OWNER_DECISION"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SCOPE006-FORM/1#S6-D2P3-EXT",
+        "MDC-SCOPE006-FORM/1#S6-D2P8-OPS",
+        "MDC-SCOPE006-FORM/1#S6-D3-NATAL"
+      ],
+      "adversarialConditions": [
+        "CRITICAL BYPASS: catalogW1Ext.js:3551,3565 uses stars_in_zone ['hoa_loc'] bypassing D-3 via leaves.js:53-58; COND/DET cite unpinned w1_shisi_A.txt:13 without reconciling 3rd AST disjunct; omits d3AdoptionRecordSha256"
+      ],
+      "neonImplementationSteps": [
+        "Close stars_in_zone ['hoa_loc'] bypass in leaves.js & d2FormationAuthority.js + convert/gate via D-3",
+        "Pin w1_shisi_A.txt:13 in sources[] & align COND",
+        "Add D3 pin, replace placeholder, wire v3Inputs.js"
+      ],
+      "ownerBlockers": [
+        "Owner S6-D2P3-EXT + S6-D2P8-OPS EXT-08 + S6-D3-NATAL"
+      ]
+    },
+    {
+      "formationId": "dingfu-02",
+      "bucket": "BUCKET_B",
+      "definitionId": "W3-DISP-24-DINGFU_02",
+      "unitId": "P3:formation:nhat_nguyet_giap_tai:1",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "definitionDigestV1": "96c00f7a60eae54f3fed96cddd27619200e534891c6b2f657a450bf033953df1",
+      "passageDigest": "16fa41e624fffd77ea0d2c926d86f45dec3cbc4214bfb72a6141417891925562",
+      "candidateDigest": "f155040155126e90dff71aba53bc97b0e8de94a6bccdf91b740588c56515fad0",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "secondaryTags": [
+        "REQUIRES_EDITORIAL_REVISION",
+        "REQUIRES_IMPLEMENTATION_FIX"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SCOPE006-FORM/1#S6-D2P3-EXT",
+        "MDC-SCOPE006-FORM/1#S6-D2P7-PREFACE",
+        "MDC-SCOPE006-FORM/1#S6-D2P8-OPS",
+        "MDC-SCOPE006-FORM/1#S6-EXT07-OFFSET"
+      ],
+      "adversarialConditions": [
+        "WRONG BOOK ATTRIBUTION ('khong quyen thi phu' is Thai Vi Phu w1_gusui_G.txt:210, NOT Cot Tuy Phu); MISSED undefined_set 加吉曜 in w1_tongyuan_H.txt:53; w1_tongyuan_H:53 unpinned in sources[]; catalogW1Ext.js anchors:['menh'] omits 'tai_bach'; preserves CONTESTED dual-host winner: null"
+      ],
+      "neonImplementationSteps": [
+        "Update anchors:['menh','tai_bach'] in catalogW1Ext.js (refreshing definitionDigestV1)",
+        "Pin w1_tongyuan_H.txt:53 & fix Thai Vi Phu attribution + 加吉曜 D2P-7 disclosure",
+        "Preserve CONTESTED (winner: null), replace servedUnder, promote EXT-07 & wire v3Inputs.js"
+      ],
+      "ownerBlockers": [
+        "Owner S6-D2P3-EXT (CONTESTED) + S6-EXT07-OFFSET + S6-D2P7-PREFACE (加吉曜)"
+      ]
+    },
+    {
+      "formationId": "dingfu-03",
+      "bucket": "BUCKET_B",
+      "definitionId": "W3-PURE-06-DINGFU-03",
+      "unitId": "P3:formation:tai_loc_giap_ma:1",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1.js",
+      "definitionDigestV1": "838244b8092337f42eb37c62aaac8bea5e9112c13ff40155d7f67688a359d3f8",
+      "passageDigest": "b6c4080478fe221c08497caa7393e3e2feecc6298d3a0c70ad7aa170380d045c",
+      "candidateDigest": "19c26aa3e77d2e6f1eacea0b46174a0a85074b1bf4cd42731e87a10601dc3c51",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "secondaryTags": [
+        "NEON_WIRING"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SCOPE006-FORM/1#S6-D2P3-EXT",
+        "MDC-SCOPE006-FORM/1#S6-D2P8-OPS"
+      ],
+      "adversarialConditions": [
+        "Adversarial reclassification from ELIGIBLE_AFTER_ADOPTION: v2 candidate has NOT_REVIEWED & SCOPE-006#BARE-LOC-LOC-TON placeholder; v3Inputs.js:2626 still pins v1 WITHHELD; scope006FormationReadiness.js:437 pins D2P-8; requires new Owner S6-D2P3-EXT key"
+      ],
+      "neonImplementationSteps": [
+        "Replace SCOPE-006#BARE-LOC-LOC-TON in v2 candidate after S6-D2P3-EXT adoption",
+        "Update v3Inputs.js:2626 & v3Policy.js:191 to v2 candidate + cohortSha256",
+        "Clean scope006FormationReadiness.js:437 & submit to fresh C3 review"
+      ],
+      "ownerBlockers": [
+        "Owner S6-D2P3-EXT bare-Loc = Loc Ton + S6-D2P8-OPS ratification"
+      ]
+    },
+    {
+      "formationId": "dingpin-01",
+      "bucket": "BUCKET_B",
+      "definitionId": "W3-GATED-06-DINGPIN-01",
+      "unitId": "P3:formation:sinh_bat_phung_thoi:1",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "definitionDigestV1": "4abe93d75d5792dca7014e48a30b2245f9fd078fc6f650770617e10354b709d5",
+      "passageDigest": "479c80489176baf06f88d85f6dfb06e60eb772eeb541f0c299199a7d0005afc1",
+      "candidateDigest": "4c75ebab7a7b3589173f454642521ad0f89b0905266ae127d8b2225b1607c4f2",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "secondaryTags": [
+        "REQUIRES_IMPLEMENTATION_FIX",
+        "NEON_WIRING"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SCOPE006-FORM/1#S6-D2P8-OPS",
+        "MDC-SCOPE006-FORM/1#S6-SP01-KONG"
+      ],
+      "adversarialConditions": [
+        "Uses SCOPE-006#SP-01-KHONG-VONG placeholder; lives in catalogW1Ext.js needing d2FormationAuthority.js promotion"
+      ],
+      "neonImplementationSteps": [
+        "Promote W3-GATED-06-DINGPIN-01 + SP-01 into d2FormationAuthority.js",
+        "Replace placeholder & wire v3Inputs.js"
+      ],
+      "ownerBlockers": [
+        "Owner S6-SP01-KONG + S6-D2P8-OPS"
+      ]
+    },
+    {
+      "formationId": "dingpin-05",
+      "bucket": "BUCKET_B",
+      "definitionId": "W3-GATED-07-DINGPIN-05",
+      "unitId": "P3:formation:tai_du_tu_cuu:1",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "definitionDigestV1": "337006f2a0baac340b65fd156f404c937a3b265fe6ce6fc3fe3513c472c4ba9c",
+      "passageDigest": "169cfa8ef12d35ade1e62fab8593f39e5b36e66e335fc48ed7523267528b553d",
+      "candidateDigest": "0b5818145c8e554bf5a7a9fdf9f3863457dd2e9d0fcd58a62e0354444460db4f",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "secondaryTags": [
+        "REQUIRES_IMPLEMENTATION_FIX"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SCOPE006-FORM/1#S6-D2P8-OPS"
+      ],
+      "adversarialConditions": [
+        "evaluateW1ExtFormation did NOT hold EXT-01 'than' closed under Scope-005; placeholder SCOPE-006#EXT-01-THAN-ANCHOR"
+      ],
+      "neonImplementationSteps": [
+        "Gate 'than' anchor closed on S6-D2P8-OPS EXT-01 in d2FormationAuthority.js & catalogW1Ext.js",
+        "Disclose Than != Menh, replace placeholder, wire v3Inputs.js"
+      ],
+      "ownerBlockers": [
+        "Owner S6-D2P8-OPS EXT-01 adoption"
+      ]
+    },
+    {
+      "formationId": "dingpin-06",
+      "bucket": "BUCKET_B",
+      "definitionId": "W3-GATED-08-DINGPIN-06",
+      "unitId": "P3:formation:nhat_sinh_co_ban:1",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "definitionDigestV1": "194b8c0df144001b639f7e6e105e1a48247d908190f1e2413ef436cbeb90f0b9",
+      "passageDigest": "169cfa8ef12d35ade1e62fab8593f39e5b36e66e335fc48ed7523267528b553d",
+      "candidateDigest": "57049afa31e0a658729f3a3f02c4006725abcfb09ac22a199b386e07bc874107",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "secondaryTags": [
+        "REQUIRES_IMPLEMENTATION_FIX",
+        "NEON_WIRING"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SCOPE006-FORM/1#S6-D2P8-OPS",
+        "MDC-SCOPE006-FORM/1#S6-D1-MENH"
+      ],
+      "adversarialConditions": [
+        "Placeholder SCOPE-006#D1-MENH-BRIGHTNESS; lives in catalogW1Ext.js needing d2FormationAuthority.js promotion"
+      ],
+      "neonImplementationSteps": [
+        "Promote W3-GATED-08-DINGPIN-06 + S6-D1-MENH into d2FormationAuthority.js",
+        "Replace placeholder & wire v3Inputs.js"
+      ],
+      "ownerBlockers": [
+        "Owner S6-D1-MENH + S6-D2P8-OPS"
+      ]
+    },
+    {
+      "formationId": "combo_05",
+      "bucket": "BUCKET_C_WAVE4",
+      "definitionId": "FD-V05A",
+      "unitId": "P3:formation:nhat_nguyet_tinh_minh:1",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV2.js",
+      "definitionDigestV1": "1426bc310accbdc34912eb4270187b99257ee333efa421c0a61f8792b3af8fed",
+      "passageDigest": "9a25d0c9264bdb03790256f8117f78975c9d56ca48e83a084b285ca049b0a519",
+      "candidateDigest": "7c1cab0c57cbf654238deac22ef8ca9db3760bcf612a06ab1ca8d7eb5003e280",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "secondaryTags": [
+        "REQUIRES_IMPLEMENTATION_FIX"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SCOPE006-FORM/1#S6-D2P3-EXT",
+        "MDC-SCOPE006-FORM/1#S6-D2P8-OPS",
+        "MDC-SCOPE006-FORM/1#S6-D2P7-PREFACE",
+        "MDC-SCOPE006-FORM/1#S6-SP01-KONG"
+      ],
+      "adversarialConditions": [
+        "Suu+Sun@Ty+Moon@Hoi disjunct is 0/518,400 impossible (PROOF-09); overlaps combo_06 at Mui; BEYOND_34#* placeholder; conflictHold; Q-19.5"
+      ],
+      "neonImplementationSteps": [
+        "Wait for D2P-3/PROOF-09/Q-19.5 Owner rulings",
+        "Replace BEYOND_34#* placeholder",
+        "Add FD-V05A to allowlist & wire v3Inputs.js"
+      ],
+      "ownerBlockers": [
+        "Owner PROOF-09 partial-impossibility + D2P-3 FD-V05A + Q-19.5 policy"
+      ]
+    },
+    {
+      "formationId": "combo_11",
+      "bucket": "BUCKET_C_WAVE4",
+      "definitionId": "FD-V11A",
+      "unitId": "P3:formation:that_sat_trieu_dau:1",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV2.js",
+      "definitionDigestV1": "b69defc831ef6cf5b6788b77fc392468f65c2f43dc05baf547aa546c81f0198e",
+      "passageDigest": "d12a6735c86037ff271cea98193769dbd9f405f398e459b281e126c8ef0f84ee",
+      "candidateDigest": "a182cba0822f28fe14531a62b537698d7fbaa82847904aec98adce312843b714",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "secondaryTags": [
+        "NEON_WIRING"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SCOPE006-FORM/1#S6-D2P3-EXT",
+        "MDC-SCOPE006-FORM/1#S6-D2P8-OPS",
+        "MDC-SCOPE006-FORM/1#S6-D2P7-PREFACE",
+        "MDC-SCOPE006-FORM/1#S6-SP01-KONG"
+      ],
+      "adversarialConditions": [
+        "14,976/518,400 reachable; identical AST between FD-V11A and FD-V11B; BEYOND_34#* placeholder; Q-19.5"
+      ],
+      "neonImplementationSteps": [
+        "Replace BEYOND_34#* placeholder after D2P-3 + Q-19.5 adoption",
+        "Allowlist FD-V11A & wire v3Inputs.js"
+      ],
+      "ownerBlockers": [
+        "Owner S6-D2P3-EXT FD-V11A tie-break + Q-19.5"
+      ]
+    },
+    {
+      "formationId": "combo_38",
+      "bucket": "BUCKET_C_WAVE4",
+      "definitionId": "FD-V38B",
+      "unitId": "P3:formation:nhat_nguyet_dong_lam:1",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV2.js",
+      "definitionDigestV1": "531814c1ffe276054d73d36086634d9d5348a225a520adea70f6cbbfefa4e17a",
+      "passageDigest": "772523f5fecb776b9c291b82447b1099ddbec216755396c9a054898a433010c4",
+      "candidateDigest": "a00049c4526af05b4f0b5375d60443861c5e1940037b85881d41aaa46ffa1969",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "secondaryTags": [
+        "NEON_WIRING"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SCOPE006-FORM/1#S6-D2P3-EXT",
+        "MDC-SCOPE006-FORM/1#S6-D2P8-OPS",
+        "MDC-SCOPE006-FORM/1#S6-D2P7-PREFACE",
+        "MDC-SCOPE006-FORM/1#S6-SP01-KONG"
+      ],
+      "adversarialConditions": [
+        "FD-V38A Suu disjunct is 0/518,400 impossible (PROOF-09); FD-V38B reaches both poles (14,976/518,400); BEYOND_34#* placeholder; Q-19.5"
+      ],
+      "neonImplementationSteps": [
+        "Replace BEYOND_34#* placeholder after D2P-3 FD-V38B + Q-19.5 adoption",
+        "Allowlist FD-V38B & wire v3Inputs.js"
+      ],
+      "ownerBlockers": [
+        "Owner S6-D2P3-EXT FD-V38B tie-break + Q-19.5"
+      ]
+    },
+    {
+      "formationId": "combo_57",
+      "bucket": "BUCKET_C_WAVE4",
+      "definitionId": "FD-P57",
+      "unitId": "P3:formation:khong_kiep_giap_menh:1",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+      "definitionDigestV1": "284e9ab5149198acc5f3e5abf33227d24bac4a780bfb6f6af7a0c994ecc48dcf",
+      "passageDigest": "5b60ded0d2f869654cec537b6b12257e69a851c425efa407a01ceec878cbdee3",
+      "candidateDigest": "1addfb182f69e2019bd3c364a69911ee6f29f28911f7d07f12ebbfc04aa373ef",
+      "disposition": "REQUIRES_IMPLEMENTATION_FIX",
+      "secondaryTags": [
+        "REQUIRES_OWNER_DECISION",
+        "REQUIRES_EDITORIAL_REVISION"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SCOPE006-FORM/1#S6-D2P8-OPS",
+        "MDC-SCOPE006-FORM/1#S6-D3-NATAL"
+      ],
+      "adversarialConditions": [
+        "FD-P57 is usage:'unsourced_peer' (source:null); omits 'Nhu Menh hiem Hoa Ky' (D-3 hoa_ky); COMBO_57-POS-1 puts hoa_ky in Thien Di(Ti) NOT Menh(Hoi); candidate sets unmatchable hostStarId:'menh_anchor' (fails v3Runtime.js:176); v3ChartReadings.js:26 filters chinh_tinh only"
+      ],
+      "neonImplementationSteps": [
+        "Leave FD-P57 untouched; author new source_bound Ming W1 definition in catalogW1Ext.js w/ tu_hoa(['hoa_ky'],'menh')",
+        "Replace hostStarId:'menh_anchor' & fix COMBO_57-POS-1 to Hoa Ky @ Menh",
+        "Address v3ChartReadings.js:26 filter & re-pin before C3"
+      ],
+      "ownerBlockers": [
+        "Owner Ming W1 cross-school definition separate from Tan Bien (OD-SRC-TB-01) + S6-D3-NATAL Hoa Ky"
+      ]
+    },
+    {
+      "formationId": "combo_58",
+      "bucket": "BUCKET_C_WAVE4",
+      "definitionId": "FD-P58",
+      "unitId": "P3:formation:kinh_da_giap_menh:1",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/definitions.js",
+      "definitionDigestV1": "46e7cd0b41b8b53da5115c700cc3a0598879fc82b19c9987dd089892b4b4c3d4",
+      "passageDigest": "f89951e7c107142f30daa6778836b2c64da6bdfeb3ba5e977234c8c380f94bad",
+      "candidateDigest": "00b4ebf7390e3cc8a0c325ff8e506dd73c0793995887b1d612d6398eb6ef1f68",
+      "disposition": "REQUIRES_IMPLEMENTATION_FIX",
+      "secondaryTags": [
+        "REQUIRES_OWNER_DECISION",
+        "REQUIRES_EDITORIAL_REVISION"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SCOPE006-FORM/1#S6-D2P8-OPS",
+        "MDC-SCOPE006-FORM/1#S6-D3-NATAL",
+        "MDC-SCOPE006-FORM/1#S6-D1-MENH",
+        "MDC-SCOPE006-FORM/1#S6-D2P7-PREFACE"
+      ],
+      "adversarialConditions": [
+        "FD-P58 is usage:'unsourced_peer' matching 100% of Loc Ton @ Menh charts; omits BOTH Menh hiem Hoa Ky AND Loc Ton M/V + Cat Tinh auspicious exception (w1_shisi_B:26-30); COMBO_58-POS-1 has loc_ton(M)@Menh & hoa_ky@QuanLoc (wrong clause!)"
+      ],
+      "neonImplementationSteps": [
+        "Leave FD-P58 untouched; author new source_bound Ming W1 definition w/ Hoa Ky + Loc Ton M/V + Cat Tinh exception",
+        "Create valid Hoa Ky @ Menh witness replacing COMBO_58-POS-1",
+        "Re-pin candidate & wire v3Inputs.js"
+      ],
+      "ownerBlockers": [
+        "Owner Ming W1 source_bound definition + S6-D3-NATAL Hoa Ky + S6-D1-MENH + D2P-7 Cat Tinh"
+      ]
+    }
+  ],
+  "editorialQueue": {
+    "batch1TrineDisclosure": {
+      "status": "CLOSED_IN_PR_1097",
+      "mergeSha": "9a1f4c9d",
+      "unitsClosed": [
+        "P2:thai_duong:huynh_de:1 (V3-QA-348, APPROVED R1: 38770f700f95e3ecfb7c4c40abb7d29b5d5d1647bb5423cb62b6618ac0c5769b)",
+        "P2:thai_duong:tu_tuc:1 (V3-QA-349, APPROVED R1: 331d3c23f9f22d43523135743fe3e55d40dd2880beb348ab9e41d3b2333829b8)",
+        "P2:thai_duong:tat_ach:2 (V3-QA-350, APPROVED R1: 8f582f29439524e5f56a394287403088bc3379646cb5d41f65f830215b4557c0)",
+        "P2:thai_am:phu_the:1 (V3-QA-351, REJECTED R1 b600cacb... -> APPROVED R2: b7f8598ec69d4c267f0d1af7e748d5398c3d2d1658ef184543a29457548e6381)"
+      ],
+      "remainingCount": 0
+    },
+    "batch2Formations": {
+      "status": "AWAITING_OWNER_ADOPTION_AND_NEON_REMEDIATION",
+      "totalCandidatesQueued": 29,
+      "readyForEditorialReviewToday": 0
+    },
+    "batch3ExplicitSupportingPromotions": {
+      "status": "AWAITING_NEON_EXP4_ADDITIVE_REGISTRATION",
+      "cells": [
+        "huu_bat:menh",
+        "ta_phu:no_boc"
+      ],
+      "frozenCohortProtected": "explicit-exp23 (exp23SourceEvidenceSha256: 758cbe28...)",
+      "readyForEditorialReviewToday": 0
+    },
+    "batch4QualifierEnhancedDerived": {
+      "status": "BLOCKED_BY_EXTERNAL_AND_SUBGATE_LOCKS",
+      "totalCells": 119,
+      "readyByNeonWiringAlone": 0,
+      "noteOnThatSat19": "M3:menh:that_sat:19 is already RELEASED and live-served via OD-THAT-SAT-19-ISOLATED-01 (fbcde21cba9928c4701e41e85889077dc4fe5297156273c81e62b885cba8445f); not queued in Batch 4."
+    }
+  },
+  "derivedCellReassessmentSummary": {
+    "totalDerivedCells": 810,
+    "majorDerivedCount": 8,
+    "supportingActiveDerivedCount": 802,
+    "dispositions": {
+      "promotionReadyWithExistingClassicalEvidence": 2,
+      "retainDerivedRequiresNewClassicalSource": 689,
+      "enhancedContextualQualifiersWithoutPromotion": 119
+    },
+    "hardExternalLocksInside119": {
+      "gatePlateNaj03": 37,
+      "gateRightsWikisource02": 39,
+      "mdcD7Total": 37,
+      "pureDomainClusterSubgates": 28,
+      "promotableWithoutNewDomainOrExternalGate": 0
+    }
+  },
+  "packageSha256": "f30103f5ea468ba2df70926f29905b3964685da04424c864b6a77147bbfca7bc"
+}

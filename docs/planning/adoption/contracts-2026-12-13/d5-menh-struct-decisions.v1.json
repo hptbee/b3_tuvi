@@ -1,0 +1,14 @@
+{
+  "schema": "b3.p2-domain-decisions/1",
+  "id": "D5-MENH-STRUCT-DFR/1",
+  "contract": "MDC-D5-MENH-STRUCT/1",
+  "status": "PROPOSED_AWAITING_OWNER_ADOPTION",
+  "about": "Proposed Phase 5A zero-borrowing Menh VCD structural geometry and 4-school dispute disclosure ONLY, keeping D5-S2 borrowing, brightnessAtEmptyBranch, occupancy mutation, D5-S1b, and D5-S3 BLOCKED/WITHHELD.",
+  "decisions": [
+    {
+      "id": "D5-MENH-STRUCT-V1",
+      "statement": "S1",
+      "title": "Zero-borrowing Menh VCD geometry pointers and explicit 4-school dispute attribution only (borrowedStarsMutateOccupancy false, oppositeStemBorrowed false, brightnessAtEmptyBranch NOT_EVALUATED, proseAllowed false, winner null), holding TUAN_TRIET_UNCERTAINTY UNRESOLVED whenever Menh or Thien Di carries Tuan/Triet."
+    }
+  ]
+}
