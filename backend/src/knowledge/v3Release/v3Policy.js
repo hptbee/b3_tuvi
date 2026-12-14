@@ -1,6 +1,6 @@
 // Additive family base; policy/3 remains the sole publication evaluator.
 import {createAiReleaseEvaluator,REASONS} from '../stars/aiReleasePolicy.js';
-import {parseStrictJson} from '../stars/starReleaseGates.js';
+import {parseStrictJson,splitStrictJsonTopLevelArray} from '../stars/starReleaseGates.js';
 import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,V3_RECORD_IDS,V3_UNIT_IDS,P3_FORMATION_UNIT_IDS,V3_LEVELC_POLARITY_CORRECTIONS,recordOf,equal,exact,validPublicContent,servedTexts,requiredRelationProblem,requiredPairPeerOf,splitCellSiblingsOf,tokenOf,unitIdOf,rightsWordingIn} from './v3Content.js';
 import {SUPPORTING_LEVELC_DEFINITIONS} from './supportingLevelCCohorts.js';
 import {MAJOR_COMPLETION_DEFINITIONS} from './majorCompletionCohorts.js';
@@ -192,11 +192,103 @@ const P3_FORMATION_REQUIRED_DECISIONS_BY_UNIT=Object.freeze({
  'P3:formation:nhat_nguyet_chieu_bich:1':P3_D2_BASE_DECISIONS
 });
 const P3_FORMATION_UNIT_SET=new Set(P3_FORMATION_UNIT_IDS);
+const FROZEN_RECORD_PROBLEM=new WeakMap();
+let LAST_VERIFIED_PACKET=null;
+function deepFreezeRecord(v){
+ if(v!==null&&typeof v==='object'&&!Object.isFrozen(v)){
+  if(Array.isArray(v)){for(let i=0;i<v.length;i+=1)deepFreezeRecord(v[i]);}
+  else{for(const k in v)if(Object.hasOwn(v,k))deepFreezeRecord(v[k]);}
+  Object.freeze(v);
+ }
+ return v;
+}
+function matchSingleRecordDiff(prev,source){
+ if(!prev||typeof source!=='string'||!prev.compactCommas)return null;
+ const {prefix,suffix,slices,entries}=prev;
+ const count=slices.length;
+ if(count===0||source.length<prefix.length+suffix.length||!source.startsWith(prefix)||!source.endsWith(suffix))return null;
+ let pos=prefix.length,rpos=source.length-suffix.length;
+ let i=0;
+ while(i<count){
+  const sl=slices[i];
+  if(pos+sl.length<=rpos&&source.startsWith(sl,pos)){
+   if(i<count-1){
+    if(pos+sl.length+1<=rpos&&source.charCodeAt(pos+sl.length)===44){pos+=sl.length+1;i+=1;}
+    else break;
+   }else if(pos+sl.length===rpos){
+    return new Map(entries);
+   }else break;
+  }else break;
+ }
+ let j=count-1;
+ while(j>i){
+  const sl=slices[j];
+  const s=rpos-sl.length;
+  if(s-1>=pos&&source.charCodeAt(s-1)===44&&source.startsWith(sl,s)){rpos=s-1;j-=1;}
+  else break;
+ }
+ if(i!==j)return null;
+ let rec;
+ try{rec=parseStrictJson(source.slice(pos,rpos));}catch{return null;}
+ if(rec?.starId!==V3_RECORD_IDS[i])return null;
+ deepFreezeRecord(rec);
+ const nextEntries=entries.slice();
+ nextEntries[i]=[rec.starId,rec];
+ return new Map(nextEntries);
+}
 const V3_RECORD_INDEX=new Map(V3_RECORD_IDS.map((id,i)=>[id,i]));
 export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS,
  readPacket(source){
   if(source==null)return {reason:REASONS.PACKET_MISSING};
-  try{const p=parseStrictJson(source);
+  try{
+   if(capturedPacket!==null){
+    const prev=LAST_VERIFIED_PACKET;
+    if(prev!==null&&source===prev.rawSource)return {value:new Map(prev.entries)};
+    const diffMap=matchSingleRecordDiff(prev,source);
+    if(diffMap!==null)return {value:diffMap};
+    const split=splitStrictJsonTopLevelArray(source,'records');
+    if(split){
+     const p=parseStrictJson(split.wrapper);
+     if(!exact(p,['schema','libraryId','records'])||p.schema!==V3_PACKET_SCHEMA||p.libraryId!==V3_LIBRARY_ID||!Array.isArray(p.records))throw Error();
+     const count=split.spans.length/2;
+     if(count!==V3_RECORD_IDS.length)throw Error();
+     const map=new Map();
+     const newSlices=new Array(count);
+     const newEntries=new Array(count);
+     let hits=0;
+     for(let i=0;i<count;i+=1){
+      const s=split.spans[i*2],e=split.spans[i*2+1];
+      if(prev&&prev.slices[i].length===(e-s)&&source.startsWith(prev.slices[i],s)){
+       const entry=prev.entries[i];
+       newSlices[i]=prev.slices[i];
+       newEntries[i]=entry;
+       map.set(entry[0],entry[1]);
+       hits+=1;
+      }else{
+       const elemStr=source.slice(s,e);
+       const rec=parseStrictJson(elemStr);
+       if(rec?.starId!==V3_RECORD_IDS[i])throw Error();
+       deepFreezeRecord(rec);
+       newSlices[i]=Buffer.from(elemStr,'utf8').toString('utf8');
+       const entry=[rec.starId,rec];
+       newEntries[i]=entry;
+       map.set(entry[0],entry[1]);
+      }
+     }
+     if(prev===null||hits<(count>>1)){
+      let compactCommas=count>0;
+      for(let k=0;k<count-1;k+=1){
+       if(split.spans[k*2+1]+1!==split.spans[(k+1)*2]||source.charCodeAt(split.spans[k*2+1])!==44){compactCommas=false;break;}
+      }
+      const prefix=count>0?Buffer.from(source.slice(0,split.spans[0]),'utf8').toString('utf8'):'';
+      const suffix=count>0?Buffer.from(source.slice(split.spans[split.spans.length-1]),'utf8').toString('utf8'):'';
+      const rawSource=Buffer.from(source,'utf8').toString('utf8');
+      LAST_VERIFIED_PACKET={rawSource,prefix,suffix,compactCommas,slices:newSlices,entries:newEntries};
+     }
+     return {value:map};
+    }
+   }
+   const p=parseStrictJson(source);
    if(!exact(p,['schema','libraryId','records'])||p.schema!==V3_PACKET_SCHEMA||p.libraryId!==V3_LIBRARY_ID||!Array.isArray(p.records)
     ||p.records.length!==V3_RECORD_IDS.length||!p.records.every((r,i)=>r?.starId===V3_RECORD_IDS[i]))throw Error();
    return {value:new Map(p.records.map(r=>[r.starId,r]))};
@@ -204,35 +296,40 @@ export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS
  },
  recordProblem(r){
   if(!r)return REASONS.RECORD_MISSING;
-  try{
-   const idx=V3_RECORD_INDEX.get(r.starId);
-   const isFormation=P3_FORMATION_UNIT_SET.has(r.definition?.unitId);
-   const requiredFormationDecisions=isFormation?P3_FORMATION_REQUIRED_DECISIONS_BY_UNIT[r.definition.unitId]:null;
-   if(idx===undefined||!exact(r,['recordId','starId','contentDigest','sourceRevision','editorialVersion','definition','editorialDefinition','publicContent'])
-    ||r.definition.unitId!==V3_UNIT_IDS[idx]||r.definition.schema!=='b3.v3-publication-definition/1'
-    ||r.sourceRevision!==DEFINITIONS[idx]
-    ||r.definition.scope!==(isFormation?'FORMATION':'STAR_PLACEMENT')
-    ||(isFormation&&(r.definition.definitionDigestV1!==P3_FORMATION_DEFINITION_DIGESTS[r.definition.unitId]
-     ||!Array.isArray(r.editorialDefinition?.servedUnder?.decisions)
-     ||!Array.isArray(requiredFormationDecisions)
-     ||!requiredFormationDecisions.every(k=>r.editorialDefinition.servedUnder.decisions.includes(k))))
-    ||!validPublicContent(r.publicContent,r.definition.unitId))return REASONS.RECORD_MALFORMED;
-   // Quan Lộc pair gate: a unit read together with its other-entry partner may not be released without the reviewed relation.
-   if(requiredRelationProblem(r.definition.unitId,r.definition.lineage?.relations))return REASONS.RECORD_MALFORMED;
-   // OD-H5-SCOPE-01: a Tử Tức / Phụ Mẫu record must show its palace's attributed section notice.
-   if(sectionNoticeProblem(r.publicContent))return REASONS.RECORD_MALFORMED;
-   // MDC-P2SETS/1 S8 (P2-J2-604): a Tử Tức record must also show the attributed J2:604 notice (digest-bound transitional
-   // exemption for the five pre-adoption batch-1 records, J2_604_PENDING_CORRECTION).
-   if(j2_604NoticeProblem(r))return REASONS.RECORD_MALFORMED;
-   // Bounded Level-C polarity reconciliation: polarityCorrection may appear only for declared SUPPORTING_LEVEL_C_DERIVED units.
-   const polCorr=r.editorialDefinition?.revision?.polarityCorrection;
-   if(polCorr!==undefined&&(r.definition.lineage?.unit?.source!=='SUPPORTING_LEVEL_C_DERIVED'||!Object.hasOwn(V3_LEVELC_POLARITY_CORRECTIONS,r.definition.unitId)||polCorr!==V3_LEVELC_POLARITY_CORRECTIONS[r.definition.unitId]||r.publicContent.polarity!==polCorr))return REASONS.RECORD_MALFORMED;
-   if(polCorr===undefined&&r.publicContent.polarity!==r.definition.attributes.valence.toLowerCase())return REASONS.RECORD_MALFORMED;
-   const computed=recordOf(r.definition,r.editorialDefinition);
-   return computed.recordId===r.recordId&&computed.starId===r.starId&&computed.contentDigest===r.contentDigest
-    &&computed.sourceRevision===r.sourceRevision&&computed.editorialVersion===r.editorialVersion
-    &&equal(computed.publicContent,r.publicContent)?null:REASONS.CONTENT_DIGEST_INVALID;
-  }catch{return REASONS.RECORD_MALFORMED;}
+  if(capturedPacket!==null&&typeof r==='object'&&FROZEN_RECORD_PROBLEM.has(r))return FROZEN_RECORD_PROBLEM.get(r);
+  const problem=(()=>{
+   try{
+    const idx=V3_RECORD_INDEX.get(r.starId);
+    const isFormation=P3_FORMATION_UNIT_SET.has(r.definition?.unitId);
+    const requiredFormationDecisions=isFormation?P3_FORMATION_REQUIRED_DECISIONS_BY_UNIT[r.definition.unitId]:null;
+    if(idx===undefined||!exact(r,['recordId','starId','contentDigest','sourceRevision','editorialVersion','definition','editorialDefinition','publicContent'])
+     ||r.definition.unitId!==V3_UNIT_IDS[idx]||r.definition.schema!=='b3.v3-publication-definition/1'
+     ||r.sourceRevision!==DEFINITIONS[idx]
+     ||r.definition.scope!==(isFormation?'FORMATION':'STAR_PLACEMENT')
+     ||(isFormation&&(r.definition.definitionDigestV1!==P3_FORMATION_DEFINITION_DIGESTS[r.definition.unitId]
+      ||!Array.isArray(r.editorialDefinition?.servedUnder?.decisions)
+      ||!Array.isArray(requiredFormationDecisions)
+      ||!requiredFormationDecisions.every(k=>r.editorialDefinition.servedUnder.decisions.includes(k))))
+     ||!validPublicContent(r.publicContent,r.definition.unitId))return REASONS.RECORD_MALFORMED;
+    // Quan Lộc pair gate: a unit read together with its other-entry partner may not be released without the reviewed relation.
+    if(requiredRelationProblem(r.definition.unitId,r.definition.lineage?.relations))return REASONS.RECORD_MALFORMED;
+    // OD-H5-SCOPE-01: a Tử Tức / Phụ Mẫu record must show its palace's attributed section notice.
+    if(sectionNoticeProblem(r.publicContent))return REASONS.RECORD_MALFORMED;
+    // MDC-P2SETS/1 S8 (P2-J2-604): a Tử Tức record must also show the attributed J2:604 notice (digest-bound transitional
+    // exemption for the five pre-adoption batch-1 records, J2_604_PENDING_CORRECTION).
+    if(j2_604NoticeProblem(r))return REASONS.RECORD_MALFORMED;
+    // Bounded Level-C polarity reconciliation: polarityCorrection may appear only for declared SUPPORTING_LEVEL_C_DERIVED units.
+    const polCorr=r.editorialDefinition?.revision?.polarityCorrection;
+    if(polCorr!==undefined&&(r.definition.lineage?.unit?.source!=='SUPPORTING_LEVEL_C_DERIVED'||!Object.hasOwn(V3_LEVELC_POLARITY_CORRECTIONS,r.definition.unitId)||polCorr!==V3_LEVELC_POLARITY_CORRECTIONS[r.definition.unitId]||r.publicContent.polarity!==polCorr))return REASONS.RECORD_MALFORMED;
+    if(polCorr===undefined&&r.publicContent.polarity!==r.definition.attributes.valence.toLowerCase())return REASONS.RECORD_MALFORMED;
+    const computed=recordOf(r.definition,r.editorialDefinition);
+    return computed.recordId===r.recordId&&computed.starId===r.starId&&computed.contentDigest===r.contentDigest
+     &&computed.sourceRevision===r.sourceRevision&&computed.editorialVersion===r.editorialVersion
+     &&equal(computed.publicContent,r.publicContent)?null:REASONS.CONTENT_DIGEST_INVALID;
+   }catch{return REASONS.RECORD_MALFORMED;}
+  })();
+  if(capturedPacket!==null&&typeof r==='object'&&Object.isFrozen(r))FROZEN_RECORD_PROBLEM.set(r,problem);
+  return problem;
  }
 });
 let capturedPacket=null;

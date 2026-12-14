@@ -97,11 +97,11 @@ export function requiresFullOriginalContext(record, citations) {
 }
 
 /** The review bundle of one record (pure apart from reading the cited source files under `root`). */
-export function buildBundle(libraryName, recordKey, { root = REPO_ROOT } = {}) {
+export function buildBundle(libraryName, recordKey, { root = REPO_ROOT, precomputed = null } = {}) {
     if (!Object.hasOwn(REVIEW_LIBRARIES, libraryName)) throw new Error(`Unknown library (${LIBRARY_USAGE})`);
     const library = REVIEW_LIBRARIES[libraryName];
     if (library === CONTEXTUAL_LIBRARY && library.starIds.includes(recordKey)) return buildContextualBundle(recordKey, { root });
-    if (library === V3_LIBRARY && library.starIds.includes(recordKey)) return buildV3Bundle(recordKey, { root });
+    if (library === V3_LIBRARY && library.starIds.includes(recordKey)) return buildV3Bundle(recordKey, { root, precomputed });
     // A general library accepts a starId (its primary record) or a declared secondary record key `<starId>.<scope>`.
     const recordKeys = library.evaluator?.recordKeys ?? library.starIds;
     if (!recordKeys.includes(recordKey)) throw new Error(`Unknown star for ${libraryName}`);
@@ -230,13 +230,13 @@ export function buildContextualBundle(candidateId, { root = REPO_ROOT } = {}) {
 }
 
 /** Current source-derived V3 bundle, never a registered review or release decision. */
-export function buildV3Bundle(token,{root=REPO_ROOT}={}){
-    const inputs=V3_LIBRARY.readInputs(V3_LIBRARY,root);
+export function buildV3Bundle(token,{root=REPO_ROOT,precomputed=null}={}){
+    const inputs=precomputed?.inputs??V3_LIBRARY.readInputs(V3_LIBRARY,root);
     if(inputs.revisionProblem)throw Error('V3 content not derivable; nothing to review');
-    const evaluation=V3_LIBRARY.evaluator.evaluate({...inputs,now:Date.now()});
-    const result=evaluation.records.find(r=>r.starId===token);
+    const evaluation=precomputed?.evaluation??V3_LIBRARY.evaluator.evaluate({...inputs,now:Date.now()});
+    const result=precomputed?.resultsByStarId?precomputed.resultsByStarId.get(token):evaluation.records.find(r=>r.starId===token);
     if(!result?.checks.integrity)throw Error('V3 record is not intact; nothing to review');
-    const record=parseStrictJson(inputs.packet).records.find(r=>r.starId===token);
+    const record=precomputed?.recordsByStarId?precomputed.recordsByStarId.get(token):parseStrictJson(inputs.packet).records.find(r=>r.starId===token);
     // A hash-only external citation (OD-SRC-TB-01) carries no committed text: the bundle is blocked until the exact text is supplied
     // from the Git-ignored private source context (--complete-source-context).
     const external=record.definition.lineage.sourceRefs.some(r=>r.hashMethod==='EXTERNAL_PDF_TEXT_SHA256');

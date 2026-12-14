@@ -1,3 +1,4 @@
+import { types } from 'node:util';
 import { evaluateCondition } from '../../engine/conditionEval.js';
 import { getStarById } from '../../engine/starCatalog.js';
 import { getPalaceById } from '../../engine/palaceCatalog.js';
@@ -36,14 +37,61 @@ function deepFreeze(value) {
     return value;
 }
 
+const RESOLVER_CACHE = new WeakMap(); // frozen plain ctx -> WeakMap(frozen plain resolvers -> Map(op -> fn))
+const CACHED_RESOLVER_MAPS = new WeakSet();
+const VERIFIED_FROZEN_LEAF = new WeakSet();
+const BUILTIN_LEAF_COMPILE_CACHE = new WeakMap();
+const RESOLVER_LEAF_COMPILE_CACHE = new WeakMap();
+function isPrimitiveLeafVal(v) {
+    return v === null || typeof v === 'boolean' || (typeof v === 'number' && Number.isFinite(v)) || (typeof v === 'string' && v.length <= 256);
+}
+function isVerifiedFrozenLeaf(node) {
+    if (node === null || typeof node !== 'object' || Array.isArray(node) || types.isProxy(node) || !Object.isFrozen(node)) return false;
+    if (VERIFIED_FROZEN_LEAF.has(node)) return true;
+    if (!plain(node)) return false;
+    const keys = Reflect.ownKeys(node);
+    if (keys.length > 16) return false;
+    for (let i = 0; i < keys.length; i += 1) {
+        const k = keys[i];
+        if (typeof k !== 'string' || k === 'items' || k === 'item') return false;
+        const d = Object.getOwnPropertyDescriptor(node, k);
+        if (!d || !d.enumerable || !Object.hasOwn(d, 'value')) return false;
+        const v = d.value;
+        if (isPrimitiveLeafVal(v)) continue;
+        if (Array.isArray(v)) {
+            if (types.isProxy(v) || !Object.isFrozen(v) || Object.getPrototypeOf(v) !== Array.prototype || v.length > 64 || Reflect.ownKeys(v).length !== v.length + 1) return false;
+            for (let j = 0; j < v.length; j += 1) {
+                const ed = Object.getOwnPropertyDescriptor(v, String(j));
+                if (!ed || !ed.enumerable || !Object.hasOwn(ed, 'value') || !isPrimitiveLeafVal(ed.value)) return false;
+            }
+            continue;
+        }
+        return false;
+    }
+    VERIFIED_FROZEN_LEAF.add(node);
+    return true;
+}
+
 /** Own data-property functions only; built-in operator names are ignored. Getters are never invoked. */
 function readResolvers(ctx) {
-    const out = new Map();
-    if (!plain(ctx)) return out;
+    if (!plain(ctx) || types.isProxy(ctx)) return new Map();
     const holder = Object.getOwnPropertyDescriptor(ctx, 'resolvers');
-    if (!holder || !Object.hasOwn(holder, 'value') || !plain(holder.value)) return out;
-    for (const [op, d] of Object.entries(Object.getOwnPropertyDescriptors(holder.value))) {
+    if (!holder || !Object.hasOwn(holder, 'value') || !plain(holder.value) || types.isProxy(holder.value)) return new Map();
+    const resolversObj = holder.value;
+    const canCache = Object.isFrozen(ctx) && Object.isFrozen(resolversObj);
+    if (canCache) {
+        const hit = RESOLVER_CACHE.get(ctx)?.get(resolversObj);
+        if (hit) return hit;
+    }
+    const out = new Map();
+    for (const [op, d] of Object.entries(Object.getOwnPropertyDescriptors(resolversObj))) {
         if (isId(op) && !BUILT_IN.has(op) && d.enumerable && Object.hasOwn(d, 'value') && typeof d.value === 'function') out.set(op, d.value);
+    }
+    if (canCache) {
+        CACHED_RESOLVER_MAPS.add(out);
+        let byResolvers = RESOLVER_CACHE.get(ctx);
+        if (!byResolvers) RESOLVER_CACHE.set(ctx, (byResolvers = new WeakMap()));
+        byResolvers.set(resolversObj, out);
     }
     return out;
 }
@@ -56,9 +104,15 @@ function validHostStars(node) {
     return node.stars.every(id => isId(id) && getStarById(id)?.category === MAIN_STAR_CATEGORY);
 }
 
+const VALIDATE_LEAF_CACHE = new Map();
+const VALIDATE_LEAF_MAX = 4096;
 function validateLeaf(node) {
+    const cacheKey = JSON.stringify(node);
+    if (VALIDATE_LEAF_CACHE.has(cacheKey)) return VALIDATE_LEAF_CACHE.get(cacheKey);
     const checked = validateInternalCondition({ schemaVersion: CONDITION_VERSION, conditionId: 'semantic-leaf', profile: LEAF_ENVELOPE, evidenceRefs: [], expression: node });
-    return checked.ok ? checked : null;
+    const res = checked.ok ? deepFreeze(checked) : null;
+    if (cacheKey.length <= 4096 && VALIDATE_LEAF_CACHE.size < VALIDATE_LEAF_MAX) VALIDATE_LEAF_CACHE.set(cacheKey, res);
+    return res;
 }
 
 /**
@@ -140,10 +194,37 @@ export function evaluateSemanticCondition(node, facts, ctx = {}) {
         version: SEMANTIC_CONDITION_VERSION, status, evaluated, unresolved,
         reasons: [...new Set(unresolved.map(u => u.reason))].sort()
     });
-    let tree;
-    try { tree = copyData(node, { nodes: 2048, depth: 40 }); } catch { return result(UNRESOLVED, [], [{ path: '$', op: null, reason: 'INVALID_INPUT' }]); }
-    const { compiled, problems } = compile(tree, resolvers);
-    if (problems.length) return result(UNRESOLVED, [], problems);
+    let compiledResult = null;
+    if (isVerifiedFrozenLeaf(node) && typeof node.op === 'string') {
+        if (!resolvers.has(node.op)) {
+            compiledResult = BUILTIN_LEAF_COMPILE_CACHE.get(node) ?? null;
+            if (!compiledResult) {
+                let tree;
+                try { tree = copyData(node, { nodes: 2048, depth: 40 }); } catch { return result(UNRESOLVED, [], [{ path: '$', op: null, reason: 'INVALID_INPUT' }]); }
+                compiledResult = compile(tree, resolvers);
+                deepFreeze(compiledResult.problems);
+                BUILTIN_LEAF_COMPILE_CACHE.set(node, compiledResult);
+            }
+        } else if (CACHED_RESOLVER_MAPS.has(resolvers)) {
+            let byNode = RESOLVER_LEAF_COMPILE_CACHE.get(resolvers);
+            compiledResult = byNode?.get(node) ?? null;
+            if (!compiledResult) {
+                let tree;
+                try { tree = copyData(node, { nodes: 2048, depth: 40 }); } catch { return result(UNRESOLVED, [], [{ path: '$', op: null, reason: 'INVALID_INPUT' }]); }
+                compiledResult = compile(tree, resolvers);
+                deepFreeze(compiledResult.problems);
+                if (!byNode) RESOLVER_LEAF_COMPILE_CACHE.set(resolvers, (byNode = new WeakMap()));
+                byNode.set(node, compiledResult);
+            }
+        }
+    }
+    if (!compiledResult) {
+        let tree;
+        try { tree = copyData(node, { nodes: 2048, depth: 40 }); } catch { return result(UNRESOLVED, [], [{ path: '$', op: null, reason: 'INVALID_INPUT' }]); }
+        compiledResult = compile(tree, resolvers);
+    }
+    const { compiled, problems } = compiledResult;
+    if (problems.length) return result(UNRESOLVED, [], problems.map((p) => ({ ...p })));
 
     const chart = normalizedFacts(facts);
     const evaluated = [];

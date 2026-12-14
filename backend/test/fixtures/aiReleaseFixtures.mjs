@@ -201,12 +201,24 @@ export function fixtureReview(libraryId, starId, digest, options = {}) {
  * `approve` gets one valid fixture approval. `edit({ ledger, entry, digestOf, reports, review })` may change the
  * in-memory ledger and the reports map before serialization.
  */
+let lastBase = null;
 export function aiFixtureTexts(library, packetText, { approve = [], profiles = [FIXTURE_PROFILE], humans = [], edit } = {}) {
-    const ledger = syncAiLedger(library, packetText, null);
+    let base = lastBase;
+    if (!base || base.library !== library || base.packetText !== packetText) {
+        const ledger = syncAiLedger(library, packetText, null);
+        const records = JSON.parse(packetText).records;
+        const recordsById = new Map();
+        for (const r of records) if (!recordsById.has(r.starId)) recordsById.set(r.starId, r);
+        base = { library, packetText, ledger, recordsById };
+        lastBase = base;
+    }
+    const ledger = structuredClone(base.ledger);
     const reports = {};
-    const records = JSON.parse(packetText).records;
-    const digestOf = (starId) => records.find((r) => r.starId === starId).contentDigest;
-    const entry = (starId) => ledger.entries.find((e) => e.starId === starId);
+    const recordsById = base.recordsById;
+    const entriesById = new Map();
+    for (const e of ledger.entries) if (!entriesById.has(e.starId)) entriesById.set(e.starId, e);
+    const digestOf = (starId) => recordsById.get(starId).contentDigest;
+    const entry = (starId) => entriesById.get(starId);
     const review = (starId, options = {}) => {
         const r = fixtureReview(library.libraryId, starId, options.digest ?? digestOf(starId), options);
         reports[r.path] = r.text;

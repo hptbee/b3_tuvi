@@ -39,11 +39,16 @@ const treeOf = (a) => {
     return Object.keys(tree).length ? tree : null;
 };
 
+const TRUSTED_M3_VIEWS = new WeakSet();
+const TRUSTED_M3_REGISTRIES = new WeakSet();
+export const isTrustedM3View = (v) => v !== null && typeof v === 'object' && TRUSTED_M3_VIEWS.has(v);
+export const isTrustedM3Registry = (r) => r !== null && typeof r === 'object' && TRUSTED_M3_REGISTRIES.has(r);
+
 export function m3UnitViewFromRaw(raw, packetTag = 'W2B') {
     const conventionEntries = (raw.conventions ?? []).map((c) => ({ id: c.id, side: c.side, path: c.path }));
     const treeIds = new Set([...conventionEntries.map((c) => c.id), ...(raw.nodes ?? []).flatMap((n) => [...(n.conventions ?? []), ...(n.withinConventions ?? [])])]);
     const usedIds = new Set([...conventionEntries.map((c) => c.id), ...(raw.nodes ?? []).flatMap((n) => n.conventions ?? [])]);
-    return deepFreeze({
+    const view = deepFreeze({
         unitId: raw.unitId, packet: packetTag, encodeStatus: raw.encodeStatus, blockers: [...(raw.blockers ?? [])],
         notComputable: [...(raw.notComputable ?? [])], conventions: conventionEntries, treeIds: [...treeIds].sort(), usedIds: [...usedIds].sort(),
         alternatives: (raw.alternatives ?? []).map((a) => ({ convention: a.convention, alternative: a.alternative, side: a.side ?? null, path: a.path ?? null, dropsRelations: a.dropsRelations === true, tree: treeOf(a) })),
@@ -53,6 +58,8 @@ export function m3UnitViewFromRaw(raw, packetTag = 'W2B') {
         seatLabel: typeof raw.seatLabel === 'string' ? raw.seatLabel : null, starId: raw.starId, locatorSource: raw.locator?.source ?? null,
         timing: raw.timing ?? null, condition: raw.condition ?? null, exclusion: raw.exclusion ?? null,
     });
+    TRUSTED_M3_VIEWS.add(view);
+    return view;
 }
 
 const cache = new Map();
@@ -80,8 +87,16 @@ export function loadM3Units(root = repositoryRoot()) {
     const p1Text = readLf(key, P1_REGISTRY.path);
     const p1Sha = sha(p1Text);
     const p1 = JSON.parse(p1Text);
-    const conventions = new Map(p1.conventions.map((c) => [c.id, { id: c.id, origin: c.origin, alternatives: (c.alternatives ?? []).map((a) => a.id) }]));
-    const loaded = deepFreeze({ units, registry: { ok: p1Sha === P1_REGISTRY.sha256 && pins.wave1[P1_REGISTRY.path] === p1Sha && pins.wave2[P1_REGISTRY.path] === p1Sha, sha256: p1Sha, conventions } });
+    const conventions = new Map(p1.conventions.map((c) => [c.id, deepFreeze({ id: c.id, origin: c.origin, alternatives: (c.alternatives ?? []).map((a) => a.id) })]));
+    const roThrow = () => { throw new TypeError('M3 conventions registry is read-only'); };
+    Object.defineProperties(conventions, {
+        set: { value: roThrow },
+        delete: { value: roThrow },
+        clear: { value: roThrow },
+    });
+    const registry = deepFreeze({ ok: p1Sha === P1_REGISTRY.sha256 && pins.wave1[P1_REGISTRY.path] === p1Sha && pins.wave2[P1_REGISTRY.path] === p1Sha, sha256: p1Sha, conventions });
+    TRUSTED_M3_REGISTRIES.add(registry);
+    const loaded = deepFreeze({ units, registry });
     cache.set(key, loaded);
     return loaded;
 }

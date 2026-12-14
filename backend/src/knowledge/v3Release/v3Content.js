@@ -1,4 +1,5 @@
 // Canonical publication identity. No applicability evaluation or publication decision lives here.
+import {types as _utilTypes} from 'node:util';
 import {canonicalJson,sha256Hex,PROVENANCE_NOTE_VI} from '../stars/starContent.js';
 import {SUPPORTING_LEVELC_COHORTS,SUPPORTING_LEVELC_UNIT_IDS,SUPPORTING_LEVELC_PUBLIC_IDENTITIES} from './supportingLevelCCohorts.js';
 import {MAJOR_COMPLETION_COHORTS,MAJOR_CT13_EXPLICIT_UNIT_IDS,MAJOR_LEVELC_DERIVED_UNIT_IDS,MAJOR_COMPLETION_UNIT_IDS,MAJOR_COMPLETION_PUBLIC_IDENTITIES} from './majorCompletionCohorts.js';
@@ -567,11 +568,66 @@ const LEGACY_EDITORIAL_TEXT=/(?:(?:P[1-7]:|P2M3:|M3:|P3-[IF]-|P5-[CG]-|REL-R-|CS
 export const PRIVATE_PUBLIC_TEXT=/(?:(?:P[1-7]:|P2M3:|P2S:|M3:|P3-[IF]-|P5-[CG]-|FD-P3-[A-Z0-9-]+|FD-V[0-9]+|W3-PURE-|RF-P1-|P3C-[A-Z0-9-]+|combo_[0-9]+|definitionDigestV1|passageDigest|REL-R-|CSI-(?:v[0-9]*|D-)[A-Za-z0-9_-]*|CLM-[A-Za-z0-9_.-]+|DE-P[0-9]+-[0-9]+|B3-[A-Z]+-v[0-9]+-[0-9]+|MDC-(?!(?:P2SETS|D3|P2BR)\/1(?![A-Za-z0-9_/#-]|[.:][0-9A-Za-z]))[A-Z0-9-]+\/[0-9]+|v3u-)|\bai-reviews\b|\bfile:|\b(?:backend|frontend|scripts|docs|src|test|tests|deploy|node_modules)[\\/]|(?:^|[\s("'“‘[{=:;])(?:\.(?:b3|git|github|agents|cursor)[\\/]|\.{1,2}[\\/]|~[\\/]|[A-Za-z]:[\\/]|[\\/]{1,2})[^\s"'“”‘’<>]+)/iu;
 export const PUBLIC_MARKUP_CONTROL=/[<>`]|\*\*|\]\(|[\p{Cf}\u2028\u2029\p{Cc}]/u;
 const boundedText=(v,re)=>typeof v==='string'&&v.trim().length>0&&v.length<=4000&&!re.test(v);
-const text=v=>boundedText(v,LEGACY_EDITORIAL_TEXT);
-const publicText=v=>boundedText(v,PRIVATE_PUBLIC_TEXT)&&!PUBLIC_MARKUP_CONTROL.test(v.replace(/[\t\n\r]/g,''));
+const TEXT_CACHE=new Map(),PUBLIC_TEXT_CACHE=new Map(),RIGHTS_TEXT_CACHE=new Map();
+const TEXT_CACHE_MAX=32768;
+const text=v=>{
+ if(typeof v!=='string')return false;
+ const hit=TEXT_CACHE.get(v);
+ if(hit!==undefined)return hit;
+ const ok=boundedText(v,LEGACY_EDITORIAL_TEXT);
+ if(v.length<=4000&&TEXT_CACHE.size<TEXT_CACHE_MAX)TEXT_CACHE.set(v,ok);
+ return ok;
+};
+const publicText=v=>{
+ if(typeof v!=='string')return false;
+ const hit=PUBLIC_TEXT_CACHE.get(v);
+ if(hit!==undefined)return hit;
+ const ok=boundedText(v,PRIVATE_PUBLIC_TEXT)&&!PUBLIC_MARKUP_CONTROL.test(v.replace(/[\t\n\r]/g,''));
+ if(v.length<=4000&&PUBLIC_TEXT_CACHE.size<TEXT_CACHE_MAX)PUBLIC_TEXT_CACHE.set(v,ok);
+ return ok;
+};
 // Rights status is internal (RELEASE_GOVERNANCE_V2 OD-REL-03, section 9.1): no served string may state or hint at it. The only public provenance wording is PROVENANCE_NOTE_VI.
 export const PUBLIC_RIGHTS_WORDING=/quyền sử dụng|bản quyền|quyền tác giả|giấy phép|\b(?:rights?|copyright|licen[cs]e)\b/iu;
-export const rightsWordingIn=c=>servedTexts(c).some(t=>typeof t==='string'&&PUBLIC_RIGHTS_WORDING.test(t.normalize('NFC')));
+const rightsWordingText=t=>{
+ if(typeof t!=='string')return false;
+ const hit=RIGHTS_TEXT_CACHE.get(t);
+ if(hit!==undefined)return hit;
+ const hitWording=PUBLIC_RIGHTS_WORDING.test(t.normalize('NFC'));
+ if(t.length<=4000&&RIGHTS_TEXT_CACHE.size<TEXT_CACHE_MAX)RIGHTS_TEXT_CACHE.set(t,hitWording);
+ return hitWording;
+};
+function isDeepFrozenPlain(root){
+ if(root===null||typeof root!=='object')return false;
+ const stack=[root],seen=new Set();
+ while(stack.length>0){
+  const cur=stack.pop();
+  if(seen.has(cur))continue;
+  if(_utilTypes.isProxy(cur)||!Object.isFrozen(cur))return false;
+  const proto=Object.getPrototypeOf(cur);
+  if(Array.isArray(cur)){if(proto!==Array.prototype)return false;}
+  else if(proto!==Object.prototype&&proto!==null)return false;
+  seen.add(cur);
+  const descs=Object.getOwnPropertyDescriptors(cur);
+  for(const k of Reflect.ownKeys(descs)){
+   const d=descs[k];
+   if(!Object.hasOwn(d,'value'))return false;
+   const v=d.value;
+   if(v!==null&&typeof v==='object')stack.push(v);
+  }
+ }
+ return true;
+}
+const FROZEN_RIGHTS_CACHE=new WeakMap();
+export const rightsWordingIn=c=>{
+ if(c!==null&&typeof c==='object'&&Object.isFrozen(c)){
+  const hit=FROZEN_RIGHTS_CACHE.get(c);
+  if(hit!==undefined)return hit;
+  const res=servedTexts(c).some(rightsWordingText);
+  if(isDeepFrozenPlain(c))FROZEN_RIGHTS_CACHE.set(c,res);
+  return res;
+ }
+ return servedTexts(c).some(rightsWordingText);
+};
 const editorialWith=(e,check)=>exact(e,EDITORIAL_FIELDS)&&Array.isArray(e.paragraphs)&&e.paragraphs.length>0&&e.paragraphs.length<=8&&e.paragraphs.every(check)&&EDITORIAL_FIELDS.filter(k=>k!=='paragraphs').every(k=>check(e[k]));
 export function validEditorial(e){return editorialWith(e,text);}
 export function validPublicEditorial(e){return editorialWith(e,publicText);}

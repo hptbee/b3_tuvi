@@ -51,10 +51,11 @@ test('the delegated D-1 record is inactive on this branch and becomes D1 + DN-CO
 // Witness charts (Wave 1 + stride-4 Wave 2 sample).
 const wave1 = loadP2Wave1(root), wave2 = loadP2Wave2(root, wave1);
 const BATCHES = [[...wave1.corpus.entries.map((e) => e.handle), ...wave1.handles], wave2.handles];
+const castKey = (c) => JSON.stringify(Object.entries(c).sort());
 const casts = new Map();
-for (const { packet } of wave1.sources.contexts) for (const u of packet.units) for (const w of u.witnesses) casts.set(JSON.stringify(w.cast), w.cast);
+for (const { packet } of wave1.sources.contexts) for (const u of packet.units) for (const w of u.witnesses) casts.set(castKey(w.cast), w.cast);
 let i = 0;
-for (const { packet } of wave2.sources.contexts) for (const u of packet.units) for (const w of wave2.sources.effectiveWitnesses.get(u.unitId)) if (w.kind === 'ENGINE_CAST' && (i++ % 4 === 0)) casts.set(JSON.stringify(w.cast), w.cast);
+for (const { packet } of wave2.sources.contexts) for (const u of packet.units) for (const w of wave2.sources.effectiveWitnesses.get(u.unitId)) if (w.kind === 'ENGINE_CAST' && (i++ % 4 === 0)) casts.set(castKey(w.cast), w.cast);
 const charts = [...casts.values()].map((cast) => ({ cast, local: castLocalChart(cast) }));
 
 test('displayed chart brightness (T1) is never interpretation authority: rewriting it changes no D-1 leaf', () => {

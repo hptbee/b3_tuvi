@@ -44,8 +44,33 @@ const denseEvery = (arr, pred) => {
 
 /** Canonical JSON: object keys sorted recursively, arrays in order. */
 export function canonicalJson(value) {
-    if (Array.isArray(value)) return `[${value.map(canonicalJson).join(',')}]`;
-    if (isObj(value)) return `{${Object.keys(value).sort().map((k) => `${JSON.stringify(k)}:${canonicalJson(value[k])}`).join(',')}}`;
+    if (Array.isArray(value)) {
+        const len = value.length;
+        if (len === 0) return '[]';
+        const first = canonicalJson(value[0]);
+        let out = '[' + (first === undefined ? '' : first);
+        for (let i = 1; i < len; i += 1) {
+            const elem = canonicalJson(value[i]);
+            out += ',' + (elem === undefined ? '' : elem);
+        }
+        return out + ']';
+    }
+    if (isObj(value)) {
+        const keys = Object.keys(value);
+        const len = keys.length;
+        if (len === 0) return '{}';
+        let sorted = true;
+        for (let i = 1; i < len; i += 1) {
+            if (keys[i - 1] > keys[i]) { sorted = false; break; }
+        }
+        if (!sorted) keys.sort();
+        let out = '{' + JSON.stringify(keys[0]) + ':' + canonicalJson(value[keys[0]]);
+        for (let i = 1; i < len; i += 1) {
+            const k = keys[i];
+            out += ',' + JSON.stringify(k) + ':' + canonicalJson(value[k]);
+        }
+        return out + '}';
+    }
     return JSON.stringify(value);
 }
 
@@ -205,6 +230,57 @@ function cleanExpected(expected) {
 }
 
 const MAX_PROFILE_LIST = 4096;
+const FROZEN_PROFILE_CACHE = new WeakMap();
+const MAX_FROZEN_NODES = PROFILE_LIMITS.nodes;
+const MAX_FROZEN_DEPTH = PROFILE_LIMITS.depth;
+const MAX_FROZEN_KEYS = PROFILE_LIMITS.keys;
+const MAX_FROZEN_STR = PROFILE_LIMITS.string;
+function deepFreezePlain(v) {
+    if (v === null || typeof v !== 'object' || Object.isFrozen(v)) return v;
+    if (Array.isArray(v)) {
+        for (let i = 0; i < v.length; i += 1) deepFreezePlain(v[i]);
+    } else {
+        for (const k of Object.keys(v)) deepFreezePlain(v[k]);
+    }
+    return Object.freeze(v);
+}
+function isDeeplyFrozenPlain(root) {
+    let nodes = 0;
+    const seen = new Set();
+    const check = (v, depth) => {
+        if (v === null || v === undefined || typeof v === 'boolean' || typeof v === 'number') return true;
+        if (typeof v === 'string') return v.length <= MAX_FROZEN_STR;
+        if (typeof v !== 'object') return false;
+        if (types.isProxy(v) || !Object.isFrozen(v)) return false;
+        if (depth > MAX_FROZEN_DEPTH || ++nodes > MAX_FROZEN_NODES) return false;
+        if (seen.has(v)) return false;
+        seen.add(v);
+        if (Array.isArray(v)) {
+            if (Object.getPrototypeOf(v) !== Array.prototype || v.length > MAX_FROZEN_KEYS) { seen.delete(v); return false; }
+            if (Reflect.ownKeys(v).length !== v.length + 1) { seen.delete(v); return false; }
+            for (let i = 0; i < v.length; i += 1) {
+                const d = Object.getOwnPropertyDescriptor(v, String(i));
+                if (!d || !d.enumerable || !Object.hasOwn(d, 'value') || !check(d.value, depth + 1)) { seen.delete(v); return false; }
+            }
+            seen.delete(v);
+            return true;
+        }
+        const proto = Object.getPrototypeOf(v);
+        if (proto !== Object.prototype && proto !== null) { seen.delete(v); return false; }
+        const own = Reflect.ownKeys(v);
+        if (own.length > MAX_FROZEN_KEYS) { seen.delete(v); return false; }
+        for (let i = 0; i < own.length; i += 1) {
+            const k = own[i];
+            if (typeof k !== 'string') { seen.delete(v); return false; }
+            const d = Object.getOwnPropertyDescriptor(v, k);
+            if (!d || !d.enumerable || !Object.hasOwn(d, 'value') || !check(d.value, depth + 1)) { seen.delete(v); return false; }
+        }
+        seen.delete(v);
+        return true;
+    };
+    return check(root, 0);
+}
+
 /**
  * Find the named profile and return it as a bounded plain-data snapshot. Containers and entries are read through own
  * data descriptors only (no getter, no Proxy trap, no array iterator). Result kinds: 'none' (no such profile),
@@ -237,6 +313,21 @@ function resolveProfile(profiles, profileId) {
         raw = e.value;
     }
     if (raw === undefined || raw === null) return none;
+    if (typeof raw === 'object' && !types.isProxy(raw) && Object.isFrozen(raw)) {
+        const cached = FROZEN_PROFILE_CACHE.get(raw);
+        if (cached) return cached;
+        if (isDeeplyFrozenPlain(raw)) {
+            const snap = snapshotProfile(raw);
+            if (snap.ok && !snap.truncated) {
+                deepFreezePlain(snap.value);
+                const usable = usableProfile(snap.value);
+                const blockers = usable ? Object.freeze(profileBlockers(snap.value)) : null;
+                const entry = Object.freeze({ kind: 'ok', p: snap.value, usable, blockers });
+                FROZEN_PROFILE_CACHE.set(raw, entry);
+                return entry;
+            }
+        }
+    }
     const snap = snapshotProfile(raw);
     return snap.ok ? { kind: 'ok', p: snap.value } : invalid;
 }
@@ -304,12 +395,13 @@ export function lookupBrightness(query, options) {
     const p = found.p;
     const unknown = (reason) => ({ status: 'UNRESOLVED', grade: null, profile: { id: profileId ?? null, version: null, kind: null, registered: null, approval: null }, reasons: [reason] });
     if (found.kind === 'none') return unknown('PROFILE_NOT_FOUND');
-    if (found.kind === 'invalid' || !usableProfile(p)) return unknown('PROFILE_INVALID');
-    return lookupInProfile(p, { starId, branch, version, expected, useRawLabel });
+    const usable = Object.hasOwn(found, 'usable') ? found.usable : usableProfile(p);
+    if (found.kind === 'invalid' || !usable) return unknown('PROFILE_INVALID');
+    return lookupInProfile(p, { starId, branch, version, expected, useRawLabel }, found.blockers ?? null);
 }
 
 // Lookup in an already-resolved bounded snapshot.
-function lookupInProfile(p, { starId, branch, version, expected, useRawLabel }) {
+function lookupInProfile(p, { starId, branch, version, expected, useRawLabel }, cachedBlockers = null) {
     const base = { profile: meta(p) };
     const fail = (reason) => ({ status: 'UNRESOLVED', grade: null, ...base, reasons: [reason] });
     if (version !== undefined && version !== p.version) return fail('PROFILE_VERSION_MISMATCH');
@@ -320,7 +412,7 @@ function lookupInProfile(p, { starId, branch, version, expected, useRawLabel }) 
     if (!row) return fail('STAR_NOT_IN_PROFILE');
     const cell = isObj(row) && Object.hasOwn(row, String(b)) ? row[String(b)] : undefined;
     if (!usableCell(cell)) return fail('PROFILE_INVALID');
-    const blocking = profileBlockers(p);
+    const blocking = cachedBlockers !== null ? [...cachedBlockers] : profileBlockers(p);
     const folded = cell.foldedGrade !== undefined;
     const diagnose = (out) => {
         if (cell.status !== 'UNRESOLVED') { out.diagnosticGrade = folded ? cell.foldedGrade : cell.grade; out.diagnosticStatus = cell.status; }
@@ -350,7 +442,8 @@ export function describeBrightnessCell(query, options) {
     const { profiles } = readFields(options, ['profiles']);
     const found = resolveProfile(profiles, profileId);
     const p = found.p;
-    if (found.kind !== 'ok' || !usableProfile(p)) return null;
+    const usable = found.kind === 'ok' && (Object.hasOwn(found, 'usable') ? found.usable : usableProfile(p));
+    if (found.kind !== 'ok' || !usable) return null;
     const b = typeof branch === 'string' && BRANCH_TEXT.test(branch) ? Number(branch) : branch;
     if (!Number.isInteger(b) || b < 1 || b > 12) return null;
     const row = typeof starId === 'string' && Object.hasOwn(p.cells, starId) ? p.cells[starId] : null;

@@ -1,6 +1,7 @@
 // M3-DFR-D8/1: D8-REG (11 registry entries, PVE not adopted), D8-L-AGREE/2 (packet-local rulings, unregistered alternatives under
 // registry ids and RU.READING_OPEN alternatives never decide) and CONVENTION-NOT-ADOPTED/1. Pure helpers.
 import { D8_REG_IDS, D8_WITHHELD, D8_INSTANTIATIONS, HUA_X_LEXICAL_ALTERNATIVES, HUA_AGREEMENT_ALTERNATIVES, DK } from './contracts.js';
+import { isTrustedM3View, isTrustedM3Registry } from './m3Units.js';
 
 export const PRODUCT_LIMIT = 64;
 const STR = Object.freeze({ UNCOMPUTABLE: 'UNCOMPUTABLE', NOT_EVALUABLE: 'NOT_EVALUABLE' });
@@ -61,7 +62,57 @@ export function notComputableFlags(view, { decisiveIds = new Set(), registryIds 
  *   huaAgree   the unit records HUA_AUSPICIOUS_ONLY / HOST_KY_NOT_COUNTED (needs D3-HUA-AGREE)
  *   disclosures notComputable entries no contract here can judge
  */
+const CLASSIFY_CACHE = new WeakMap(); // trusted view -> WeakMap(trusted registry -> Array(16) by active DK bitmask)
+function activeMask(active) {
+    return (active.has(DK.D8_REG) ? 1 : 0)
+        | (active.has(DK.D8A) ? 2 : 0)
+        | (active.has(DK.D1) ? 4 : 0)
+        | (active.has(DK.L10) ? 8 : 0);
+}
+const freezeDeep = (v) => {
+    if (v !== null && typeof v === 'object' && !Object.isFrozen(v)) {
+        if (Array.isArray(v)) { for (let i = 0; i < v.length; i += 1) freezeDeep(v[i]); }
+        else { for (const k in v) if (Object.hasOwn(v, k)) freezeDeep(v[k]); }
+        Object.freeze(v);
+    }
+    return v;
+};
 export function classifyUnitConventions(view, registry, active) {
+    if (isTrustedM3View(view) && isTrustedM3Registry(registry) && active && typeof active.has === 'function') {
+        let byRegistry = CLASSIFY_CACHE.get(view);
+        if (!byRegistry) CLASSIFY_CACHE.set(view, (byRegistry = new WeakMap()));
+        let slots = byRegistry.get(registry);
+        if (!slots) byRegistry.set(registry, (slots = new Array(16)));
+        const mask = activeMask(active);
+        let cached = slots[mask];
+        if (!cached) {
+            const res = classifyUnitConventionsUncached(view, registry, active);
+            cached = Object.freeze({
+                inputs: freezeDeep(res.inputs),
+                notAdopted: Object.freeze(res.notAdopted),
+                localIds: Object.freeze(res.localIds),
+                huaX: res.huaX,
+                huaAgree: res.huaAgree,
+                disclosures: freezeDeep(res.disclosures),
+                uncomputable: freezeDeep(res.uncomputable),
+                regIdsList: Object.freeze([...res.regIds]),
+            });
+            slots[mask] = cached;
+        }
+        return Object.freeze({
+            inputs: cached.inputs,
+            notAdopted: cached.notAdopted,
+            localIds: cached.localIds,
+            huaX: cached.huaX,
+            huaAgree: cached.huaAgree,
+            disclosures: cached.disclosures,
+            uncomputable: cached.uncomputable,
+            regIds: new Set(cached.regIdsList),
+        });
+    }
+    return classifyUnitConventionsUncached(view, registry, active);
+}
+function classifyUnitConventionsUncached(view, registry, active) {
     const regIds = activeRegistryIds(active);
     const inputs = [], notAdopted = new Set(), localIds = new Set(), disclosures = [];
     let huaX = false, huaAgree = false;

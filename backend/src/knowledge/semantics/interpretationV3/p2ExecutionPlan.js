@@ -1,6 +1,7 @@
 // Private /3 execution bindings derived only after p2Encoding's registry/source validation.
 // Full replacement experiments are applied once, never replayed at each same-convention node.
-import { getStarById } from '../../../engine/starCatalog.js';
+import { listCatalogStars } from '../../../engine/starCatalog.js';
+const TU_HOA_STAR_IDS = new Set(listCatalogStars().filter((s) => s.category === 'tu_hoa').map((s) => s.starId));
 import {wave1Family,wave2Family} from './p2Encoding.js';
 
 // Wave2 only. D-1 and D-3 record no adoption, and the runtime cannot drop a relation inside one experiment.
@@ -19,9 +20,35 @@ export function hoaCarrierDependency(node, identity) {
 }
 
 export function transformedDependency(node, identity) {
-    const ids = [node.starId, node.star, ...(node.starIds ?? []), ...(node.stars ?? [])].filter(Boolean);
-    const transformed = ids.filter(id => getStarById(id)?.category === 'tu_hoa');
-    if (!transformed.length) return null;
+    let transformed = null;
+    if (node.starId && TU_HOA_STAR_IDS.has(node.starId)) {
+        transformed = [node.starId];
+    }
+    if (node.star && TU_HOA_STAR_IDS.has(node.star)) {
+        if (transformed) transformed.push(node.star);
+        else transformed = [node.star];
+    }
+    const sIds = node.starIds;
+    if (Array.isArray(sIds)) {
+        for (let i = 0; i < sIds.length; i++) {
+            const id = sIds[i];
+            if (id && TU_HOA_STAR_IDS.has(id)) {
+                if (transformed) transformed.push(id);
+                else transformed = [id];
+            }
+        }
+    }
+    const stars = node.stars;
+    if (Array.isArray(stars)) {
+        for (let i = 0; i < stars.length; i++) {
+            const id = stars[i];
+            if (id && TU_HOA_STAR_IDS.has(id)) {
+                if (transformed) transformed.push(id);
+                else transformed = [id];
+            }
+        }
+    }
+    if (!transformed) return null;
     return { ...identity, originalOperand: { op: node.op, starId: node.starId ?? null, star: node.star ?? null,
         starIds: node.starIds ?? [], stars: node.stars ?? [] }, identities: transformed, catalogCategory: 'tu_hoa',
         schoolBindingStatus: 'UNSPECIFIED_IN_PACKET', carrier: null, reasonCode: 'TU_HOA_SCHOOL_VARIANT', blocker: 'TU_HOA_BINDING_UNRESOLVED' };

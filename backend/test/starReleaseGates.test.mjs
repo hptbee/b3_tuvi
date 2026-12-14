@@ -10,7 +10,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { STAR_IDS, buildPublicContent, contentDigestOf, sha256Hex } from '../src/knowledge/stars/starContent.js';
 import {
-    GATES, GATE_ROLES, REASONS, evaluateGate, evaluateStarRelease, isIsoTimestamp, parseStrictJson
+    GATES, GATE_ROLES, REASONS, evaluateGate, evaluateStarRelease, isIsoTimestamp, parseStrictJson, parseStrictJsonWithArraySlices, splitStrictJsonTopLevelArray
 } from '../src/knowledge/stars/starReleaseGates.js';
 import { deriveStarRelease, futureTimestamps, ledgerDrift, readInputs, serialize, syncLedger } from '../scripts/buildStarRelease.mjs';
 import { RELEASED_STAR_IDS, withoutApprovals } from './fixtures/aiReleaseFixtures.mjs';
@@ -252,8 +252,21 @@ test('build (policy V2): a complete V1 approval no longer releases anything; leg
 
 test('strict JSON and timestamp helpers', () => {
     assert.throws(() => parseStrictJson('{"a":1,"a":2}'), /duplicate key/);
+    assert.throws(() => parseStrictJson('{"\\u0061":1,"a":2}'), /duplicate key/);
+    assert.throws(() => parseStrictJson('{"\\u0061":1,"\\u0061":2}'), /duplicate key/);
     assert.throws(() => parseStrictJson('{"x":{"b":1,"c":[{"d":1,"d":1}]}}'), /duplicate key/);
     assert.deepEqual(parseStrictJson('{"a":"\\"a\\":1","b":[1,{"a":2}],"c":{"a":3}}'), { a: '"a":1', b: [1, { a: 2 }], c: { a: 3 } });
+    assert.deepEqual(parseStrictJson('{"a":"foo\\\\","b":"bar\\\\\\"baz","c":{"a":1}}'), { a: 'foo\\', b: 'bar\\"baz', c: { a: 1 } });
+    const sliced = parseStrictJsonWithArraySlices('{"meta":1,"records":[{"id":1,"s":"x\\"y"},{"id":2,"s":"ok\\\\"}]}', 'records');
+    assert.deepEqual(sliced.value, { meta: 1, records: [{ id: 1, s: 'x"y' }, { id: 2, s: 'ok\\' }] });
+    assert.deepEqual(sliced.slices, ['{"id":1,"s":"x\\"y"}', '{"id":2,"s":"ok\\\\"}']);
+    assert.deepEqual(parseStrictJsonWithArraySlices('{"records":[]}', 'records'), { value: { records: [] }, slices: [] });
+    const sp = splitStrictJsonTopLevelArray('{"schema":"s","libraryId":"l","records":[{"id":1,"t":"a\\"b\\\\"},{"id":2,"arr":[1,2]}]}', 'records');
+    assert.deepEqual(JSON.parse(sp.wrapper), { schema: 's', libraryId: 'l', records: [] });
+    assert.equal(sp.spans.length, 4);
+    assert.equal(sp.spans.map((_, idx, a) => idx % 2 === 0 ? '{"schema":"s","libraryId":"l","records":[{"id":1,"t":"a\\"b\\\\"},{"id":2,"arr":[1,2]}]}'.slice(a[idx], a[idx + 1]) : null).filter(Boolean).join('|'), '{"id":1,"t":"a\\"b\\\\"}|{"id":2,"arr":[1,2]}');
+    assert.equal(splitStrictJsonTopLevelArray('{"records":[{"a":1},]}', 'records'), null);
+    assert.throws(() => parseStrictJson(splitStrictJsonTopLevelArray('{"a":1,"a":2,"records":[]}', 'records').wrapper), /duplicate key/);
     assert.throws(() => parseStrictJson(null));
     assert.equal(isIsoTimestamp('2026-06-01T00:00:00Z'), true);
     assert.equal(isIsoTimestamp('2026-06-01T00:00:00.123Z'), true);

@@ -23,8 +23,9 @@ let defaultProfiles = null;
 const profilesOf = (profiles) => profiles ?? (defaultProfiles ??= loadSourceProfiles());
 
 /** A copy of the proposed bindings with the J2 binding adopted. The exported frozen array is never mutated. */
+let ADOPTED_BINDINGS = null; // deeply frozen, so one shared instance is safe
 export function adoptedBindings() {
-    return Object.freeze(PROPOSED_CLAUSE_BINDINGS.map((b) => Object.freeze({ ...b, adopted: b.clauseSource === D1_PROFILE_PIN.clauseSource })));
+    return (ADOPTED_BINDINGS ??= Object.freeze(PROPOSED_CLAUSE_BINDINGS.map((b) => Object.freeze({ ...b, adopted: b.clauseSource === D1_PROFILE_PIN.clauseSource }))));
 }
 
 /** Evaluator reason -> contract reason (the original reasons are always kept beside it). */

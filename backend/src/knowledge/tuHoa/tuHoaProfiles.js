@@ -224,9 +224,12 @@ export function tuHoaCarrier(profileId, stemIndex, slot) {
     return row[TU_HOA_SLOTS.indexOf(slot)].starId;
 }
 
+const IDENTITY_CACHE = new Map(); // frozen results keyed by a valid profileId (invalid ids throw before caching)
 export function tuHoaConventionIdentity(profileId) {
     const p = getTuHoaProfile(profileId);
-    return Object.freeze({
+    let id = typeof profileId === 'string' ? IDENTITY_CACHE.get(profileId) : undefined;
+    if (id && id.contentSha256 === p.contentSha256 && id.version === p.version) return id;
+    id = Object.freeze({
         profileId: p.profileId,
         version: p.version,
         contentSha256: p.contentSha256,
@@ -234,6 +237,8 @@ export function tuHoaConventionIdentity(profileId) {
         sourceId: p.sourceId,
         status: p.status
     });
+    if (typeof profileId === 'string') IDENTITY_CACHE.set(profileId, id);
+    return id;
 }
 
 function palaceEntries(palaceStars) {

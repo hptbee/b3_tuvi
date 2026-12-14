@@ -50,16 +50,41 @@ export const sha256Hex = (text) => crypto.createHash('sha256').update(text, 'utf
 
 /** Canonical JSON: object keys sorted by code unit, arrays in order, no whitespace. Rejects non-JSON values. */
 export function canonicalJson(value) {
-    if (value === null || typeof value === 'boolean' || typeof value === 'string') return JSON.stringify(value);
-    if (typeof value === 'number') {
+    if (value === null) return 'null';
+    const t = typeof value;
+    if (t === 'boolean') return value ? 'true' : 'false';
+    if (t === 'string') return JSON.stringify(value);
+    if (t === 'number') {
         if (!Number.isFinite(value)) throw new TypeError('canonicalJson: non-finite number');
-        return JSON.stringify(value);
+        return String(value);
     }
-    if (Array.isArray(value)) return `[${value.map(canonicalJson).join(',')}]`;
-    if (typeof value === 'object' && [Object.prototype, null].includes(Object.getPrototypeOf(value))) {
-        return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${canonicalJson(value[key])}`).join(',')}}`;
+    if (t === 'object') {
+        if (Array.isArray(value)) {
+            const len = value.length;
+            if (len === 0) return '[]';
+            let out = '[' + canonicalJson(value[0]);
+            for (let i = 1; i < len; i += 1) out += ',' + canonicalJson(value[i]);
+            return out + ']';
+        }
+        const proto = Object.getPrototypeOf(value);
+        if (proto === Object.prototype || proto === null) {
+            const keys = Object.keys(value);
+            const len = keys.length;
+            if (len === 0) return '{}';
+            let sorted = true;
+            for (let i = 1; i < len; i += 1) {
+                if (keys[i - 1] > keys[i]) { sorted = false; break; }
+            }
+            if (!sorted) keys.sort();
+            let out = '{' + JSON.stringify(keys[0]) + ':' + canonicalJson(value[keys[0]]);
+            for (let i = 1; i < len; i += 1) {
+                const k = keys[i];
+                out += ',' + JSON.stringify(k) + ':' + canonicalJson(value[k]);
+            }
+            return out + '}';
+        }
     }
-    throw new TypeError(`canonicalJson: unsupported value of type ${typeof value}`);
+    throw new TypeError(`canonicalJson: unsupported value of type ${t}`);
 }
 
 export const contentDigestOf = (publicContent) => sha256Hex(canonicalJson(publicContent));

@@ -20,7 +20,8 @@ import {syncAiLedger,serialize} from '../scripts/buildStarRelease.mjs';
 import {aiFixtureTexts,fixtureReview} from './fixtures/aiReleaseFixtures.mjs';
 import {V3_COMMITTED_RELEASED,V3_COMMITTED_RELEASED_DIGESTS} from './fixtures/v3CommittedRelease.mjs';
 const NOW=Date.parse('2026-10-27T00:00:00Z');
-const root=fileURLToPath(new URL('../../',import.meta.url)),read=p=>fs.readFileSync(path.join(root,p),'utf8').replaceAll('\r\n','\n');
+const root=fileURLToPath(new URL('../../',import.meta.url)),rawRead=p=>fs.readFileSync(path.join(root,p),'utf8').replaceAll('\r\n','\n');
+const readCache=new Map(),read=p=>{if(!readCache.has(p))readCache.set(p,rawRead(p));return readCache.get(p);};
 const real=readV3Inputs(V3_LIBRARY,root),record=JSON.parse(real.packet).records[0];
 const evaluate=x=>v3AiReleaseEvaluator.evaluate({...x,now:NOW}).records[0];
 const clone=x=>structuredClone(x);
@@ -60,7 +61,7 @@ const DECISIONS2_TOKENS=DECISIONS2_UNIT_IDS.map(tokenOf); // decisions-2 palace 
 test('current bundle/dry-run is complete and grants nothing; current exact digest changes with all meaningful definition/editorial changes',()=>{
  const bundle=buildBundle('v3',PILOT_TOKEN,{root});assert.equal(bundle.schema,'b3.ai-review-bundle/1');assert.equal(bundle.contentDigest,record.contentDigest);
  assert.equal(bundle.currentEvaluation.checks.aiVerification,true);assert.equal(bundle.citations.length,3);assert.ok(bundle.reportTemplate.provenanceEvidence.includes('<actual'));
- const before=read(V3_PATHS.aiLedger);const result=runPrepare(['--library','v3','--star',PILOT_TOKEN,'--dry-run'],{root});assert.equal(result.contentDigest,record.contentDigest);assert.equal(read(V3_PATHS.aiLedger),before);
+ const before=rawRead(V3_PATHS.aiLedger);const result=runPrepare(['--library','v3','--star',PILOT_TOKEN,'--dry-run'],{root});assert.equal(result.contentDigest,record.contentDigest);assert.equal(rawRead(V3_PATHS.aiLedger),before);
  assert.throws(()=>buildBundle('contextual',PILOT_TOKEN,{root}));assert.throws(()=>buildBundle('v3','CSI-v1-tu_vi-phuc_duc-08',{root}));
  const changes=[r=>r.definition.clause+='X',r=>r.definition.anchors.cohostStarIds=[],r=>r.definition.anchors.functionPalaceId='menh',r=>r.definition.condition={op:'true'},r=>r.definition.exclusion={op:'false'},r=>r.definition.attributes.valence='FAVOURABLE',r=>r.definition.conventions.push('invented'),r=>r.definition.lineage.relations.pop(),r=>r.definition.lineage.sourceRefs[0].editionId+='x',
   ...EDITORIAL_FIELDS.map(k=>r=>{if(k==='paragraphs')r.editorialDefinition.editorial[k].push('Lời khác.');else r.editorialDefinition.editorial[k]+=' Lời khác.';})];
@@ -100,7 +101,8 @@ test('existing report recorder and revision lifecycle work only in a scratch rep
  // successor's text-revision chain, which does not exist without revisions (the gate is covered by palaceSourceSuccessors.test.mjs).
 const unrevised=readV3Inputs(V3_LIBRARY,root,{revisions:{},sourceSuccessors:[]}).packet,rec0=JSON.parse(unrevised).records[0];
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'b3-v3-review-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
- const put=(p,text)=>{const file=path.join(dir,p);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,text);return file;};
+ const written=new Map();
+ const put=(p,text)=>{const file=path.join(dir,p);if(written.get(p)===text)return file;fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,text);written.set(p,text);return file;};
  const pilot=JSON.parse(read(V3_SOURCE_PATHS.pilot));for(const p of [...Object.values(V3_SOURCE_PATHS),...pilot.sourceRefs.map(s=>s.path),...['candidates','sources','identity-proposals','statement-map'].map(n=>`docs/knowledge/research/v3-p6-editorial-cohort/${n}.authored.json`)])put(p,read(p));
  for(const ref of JSON.parse(read('docs/knowledge/research/v3-p6-editorial-cohort/sources.authored.json')))put(ref.path,read(ref.path));
  // The Pha Quan x Menh wave records also read the files cited by the wave cohort's own source spans.
@@ -197,9 +199,10 @@ const hd1Cohort='docs/engineering/release-preparation/huynh-de-batch1-cohort/can
  const realLedger=JSON.parse(read(V3_PATHS.aiLedger));
  const successorHistory=({entry})=>{for(const pin of V3_PALACE_SOURCE_SUCCESSORS){const tok=realLedger.entries.find(e=>e.recordId.endsWith('.'+tokenOf(pin.unitId))).starId,
   history=realLedger.entries.find(e=>e.starId===tok).aiVerification.slice(0,pin.baseDecisions.length);entry(tok).aiVerification.push(...history);for(const d of history)put(d.reportPath,read(d.reportPath));}};
- const initial=aiFixtureTexts(V3_LIBRARY,readV3Inputs(V3_LIBRARY,root,{revisions:{},sourceSuccessors:[]}).packet,{edit:successorHistory});put(V3_PATHS.aiLedger,initial.aiLedger);put(V3_PATHS.aiReviewers,initial.aiReviewers);put(V3_PATHS.reviewers,initial.reviewers);
+ const initial=aiFixtureTexts(V3_LIBRARY,unrevised,{edit:successorHistory});put(V3_PATHS.aiLedger,initial.aiLedger);put(V3_PATHS.aiReviewers,initial.aiReviewers);put(V3_PATHS.reviewers,initial.reviewers);
  const rejected=fixtureReview(V3_LIBRARY_ID,PILOT_TOKEN,rec0.contentDigest,{decision:'rejected'}),reportFile=put('.b3/rejected.json',rejected.text);
  assert.equal(recordReview(V3_LIBRARY,reportFile,{root:dir,now:NOW}).status,'recorded');assert.equal(recordReview(V3_LIBRARY,reportFile,{root:dir,now:NOW}).status,'already-recorded');
+ written.delete(V3_PATHS.aiLedger);
  const before=fs.readFileSync(path.join(dir,V3_PATHS.aiLedger),'utf8');
  const editorial=clone(rec0.editorialDefinition.editorial);editorial.cautionVi+=' Lời luận cần được đọc cùng nguồn.';
  const revision={schema:'b3.v3-editorial-revisions/1',libraryId:V3_LIBRARY_ID,policy:'b3-release-policy/3',revisions:[{starId:PILOT_TOKEN,baseDigest:rec0.contentDigest,revision:1,motivatedBy:rejected.path,editorial,
@@ -213,17 +216,30 @@ const hd1Cohort='docs/engineering/release-preparation/huynh-de-batch1-cohort/can
  assert.deepEqual(compareAiLedgers(before,head,V3_PATHS.aiLedger,{libraryId:V3_LIBRARY_ID,records,registries,baseRegistries:registries,reports:{[rejected.path]:rejected.text},now:NOW,superseded:new Map([[PILOT_TOKEN,revised.superseded]])}),[]);
  assert.ok(compareRevisionFiles({[revisionPath]:serialize(revision)},{[revisionPath]:'{}'}).length);
  put(V3_PATHS.aiLedger,initial.aiLedger);assert.ok(readV3Inputs(V3_LIBRARY,dir).revisionProblem);
- assert.equal(read(V3_PATHS.aiLedger),real.aiLedger,'canonical decisions remain untouched');
+ assert.equal(rawRead(V3_PATHS.aiLedger),real.aiLedger,'canonical decisions remain untouched');
 });
 test('cohort identities bind frozen source, exact clauses, editorial and independent decisions',()=>{
- const records=JSON.parse(real.packet).records;
+ const parsedReal=JSON.parse(real.packet),records=parsedReal.records;
  assert.equal(records[0].contentDigest,'6fbd9be424704ea176ceb1ce7b16caa11bc18f9fddba860026ace95d9be89dcf');
  const ref001=[...records.slice(1,REF001_UNIT_IDS.length),...records.slice(REF001_UNIT_IDS.length+WAVE_UNIT_IDS.length,REF001_UNIT_IDS.length+WAVE_UNIT_IDS.length+REF001_COHORT_UNIT_IDS.length)],wave=records.slice(REF001_UNIT_IDS.length,REF001_UNIT_IDS.length+WAVE_UNIT_IDS.length);
  assert.equal(wave.length,WAVE_UNIT_IDS.length);
+ const packetPrefix=`{"schema":${JSON.stringify(parsedReal.schema)},"libraryId":${JSON.stringify(parsedReal.libraryId)},"records":[`;
+ const recordSpans=new Map();
+ {
+  let offset=packetPrefix.length;
+  for(let idx=0;idx<records.length;idx+=1){
+   const raw=JSON.stringify(records[idx]);
+   assert.equal(real.packet.startsWith(raw,offset),true);
+   recordSpans.set(records[idx].starId,[offset,offset+raw.length]);
+   offset+=raw.length+1;
+  }
+ }
+ const bundleEval=V3_LIBRARY.evaluator.evaluate({...real,now:Date.now()});
+ const precomputed={inputs:real,evaluation:bundleEval,resultsByStarId:new Map(bundleEval.records.map(r=>[r.starId,r])),recordsByStarId:new Map(records.map(r=>[r.starId,r]))};
  for(const r of [...ref001,...wave,...records.filter(r=>PREPARED_PALACE_UNIT_IDS.includes(r.definition.unitId))]){
   assert.equal(unitIdOf(r.starId),r.definition.unitId);
   if(ref001.includes(r))assert.equal(r.definition.exclusion,null);
-  assert.equal(buildBundle('v3',r.starId,{root}).contentDigest,r.contentDigest);
+  assert.equal(buildBundle('v3',r.starId,{root,precomputed}).contentDigest,r.contentDigest);
   // A P6 cohort record carries the authored statement map object; a wave record carries its field array; a revised record its per-field revision map.
   const sm=r.editorialDefinition.sentenceMap,map=r.editorialDefinition.revision||Array.isArray(sm)?sm:sm.fields;assert.equal(map.length,8);
   const x=aiFixtureTexts(V3_LIBRARY,real.packet,{approve:[r.starId]});const result=v3AiReleaseEvaluator.evaluate({...x,now:NOW}).records;
@@ -231,11 +247,14 @@ test('cohort identities bind frozen source, exact clauses, editorial and indepen
   const rights=rightsWordingIn(r.publicContent);
   assert.equal(result.find(v=>v.starId===r.starId).eligible,!rights);assert.ok(result.filter(v=>v.starId!==r.starId).every(v=>!v.eligible));
   let effective=0;
+  const [recStart,recEnd]=recordSpans.get(r.starId);
+  const beforeRec=real.packet.slice(0,recStart),afterRec=real.packet.slice(recEnd);
   for(const mutate of [d=>d.condition={op:'true'},d=>d.exclusion={op:'false'},d=>d.anchors.functionPalaceId=d.anchors.functionPalaceId==='menh'?'quan_loc':'menh',d=>d.anchors.cohostStarIds=d.anchors.cohostStarIds.length?[]:['thien_co'],d=>d.attributes.valence=d.attributes.valence==='FAVOURABLE'?'UNFAVOURABLE':'FAVOURABLE',d=>d.lineage.sourceRefs[0].editionId='wrong',d=>d.clause+='X']){
-   const p=JSON.parse(x.packet),item=p.records.find(v=>v.starId===r.starId),before=item.contentDigest;mutate(item.definition);Object.assign(item,recordOf(item.definition,item.editorialDefinition));
+   const item=clone(r),before=item.contentDigest;mutate(item.definition);Object.assign(item,recordOf(item.definition,item.editorialDefinition));
    // Every mutation is chosen to differ from the record's own value, so each one must change the digest.
    assert.notEqual(item.contentDigest,before);effective++;
-   assert.equal(v3AiReleaseEvaluator.evaluate({...x,packet:JSON.stringify(p),now:NOW}).records.find(v=>v.starId===r.starId).eligible,false);
+   const mutatedPacket=beforeRec+JSON.stringify(item)+afterRec;
+   assert.equal(v3AiReleaseEvaluator.evaluate({...x,packet:mutatedPacket,now:NOW}).records.find(v=>v.starId===r.starId).eligible,false);
   }
   assert.equal(effective,7,`${r.starId}: effective mutations`);
  }
