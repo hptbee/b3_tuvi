@@ -20,6 +20,7 @@
 import { evaluateV3Batch, evaluateV3Applicability, inspectPreparedP2Unit, inspectV3Chart, __registerDomainContractChannel } from './applicability.js';
 import { preparedP2Data } from './p2Preparation.js';
 import { reviewedDigest } from './reviewedPacket.js';
+import { missingCalculationDependencies } from './calculationDependencies.js';
 import { ISOLATED_THAT_SAT_09A_UNIT_DIGEST } from './p2Encoding.js';
 import { inspectAuthority, activeDecisions, authorityMode, simulationExtras, COMBINED_AUTHORITY_MODE } from '../domainContracts/authority.js';
 import { DK, AUTHORITY_MODES, D3_PROFILE_ORDER, DECISION_SPEC, DECISION_INFO, P2BR_DN_PALACES, CT13_DN_PALACES } from '../domainContracts/contracts.js';
@@ -33,6 +34,7 @@ import { checkSupSetGate, evalSupSetMatch, SUPSET_CONTRACT, SUPSET_DECISION_KEYS
 import { checkSupGrpGate, evalSupGrpCohost, SUPGRP_CONTRACT, SUPGRP_DECISION_KEY, VALID_FUNCTIONAL_PALACES } from '../domainContracts/supGrp.js';
 import { checkSupCtxGate, evalSupZoneTail, evalSupSolo, evalSupXiangSheng } from '../domainContracts/supCtx.js';
 import { evaluateScope1, mainStarInventory } from '../domainContracts/d8aScope.js';
+import { TU_HOA_SLOTS, tuHoaCarrier } from '../../tuHoa/tuHoaProfiles.js';
 
 // The ONLY holder of the capability-checked applicability primitives (one-shot registration; a second registration throws, so no other
 // module can obtain them). Every primitive also verifies the capability.
@@ -43,6 +45,34 @@ const POSITIVE = new Set(['APPLIES', 'APPLIES_UNDER_CONVENTION']);
 const freeze = (x) => { if (x && typeof x === 'object' && !Object.isFrozen(x)) { Object.values(x).forEach(freeze); Object.freeze(x); } return x; };
 const fault = (path, code) => ({ path, code });
 const failBatch = (code) => freeze({ valid: false, errors: [fault('/batch', code)], results: [] });
+
+function evalD3Profiles({ slots, natalStem, canDedupe, makeHook, evaluateHook }) {
+    if (!canDedupe || !Number.isInteger(natalStem) || natalStem < 0 || natalStem > 9 || !slots.length || !slots.every((s) => TU_HOA_SLOTS.includes(s))) {
+        const hookList = D3_PROFILE_ORDER.map((p) => makeHook(p));
+        const runs = hookList.map((h) => evaluateHook(h));
+        return { runs, uniqueRuns: runs, uniqueHooks: hookList };
+    }
+    const bySig = new Map();
+    const runs = [];
+    const uniqueRuns = [];
+    const uniqueHooks = [];
+    for (let i = 0; i < D3_PROFILE_ORDER.length; i += 1) {
+        const p = D3_PROFILE_ORDER[i];
+        const sig = slots.map((s) => tuHoaCarrier(p, natalStem, s)).join('|');
+        const cached = bySig.get(sig);
+        if (cached) {
+            runs.push(cached.run);
+        } else {
+            const h = makeHook(p);
+            const run = evaluateHook(h);
+            bySig.set(sig, { run, hook: h });
+            runs.push(run);
+            uniqueRuns.push(run);
+            uniqueHooks.push(h);
+        }
+    }
+    return { runs, uniqueRuns, uniqueHooks };
+}
 
 const hasOp = (tree, op) => !!tree && (tree.op === op || (tree.items ?? []).some((n) => hasOp(n, op)) || (tree.item ? hasOp(tree.item, op) : false));
 // Composition of leaf hooks; the subtree-override hooks (beginTree / forceNode) of any member are forwarded.
@@ -123,9 +153,21 @@ function m3Intrinsic(handle, view, info, ctx) {
     const extraVariants = classes.inputs.filter((i) => i.tree && !i.dropsRelations && i.side !== 'relation' && (i.side === 'condition' || i.side === 'exclusion'))
         .map((i) => ({ key: String(i.idx), tree: i.tree }));
     const overlay = (leafHook) => channel.evaluateWithOverlay(handle, chartHandle, { leafHook, deferAuthority: true, extraVariants: extraVariants.length ? extraVariants : null }, capability);
+    const slots = hoaSlotsUsed(unit.condition, unit.exclusion);
+    const brightness = hasOp(unit.condition, 'brightness') || hasOp(unit.exclusion, 'brightness');
+    const d1 = active.has(DK.D1) && brightness ? (view.locatorSource === 'J2' ? ctx.d1Hook : createProfileNotBoundHook()) : null;
+    const pinProblem = slots.length ? profilePinsProblem() : null;
+    const l10 = active.has(DK.L10) && slots.length > 0 && !pinProblem;
+    const p2Data = preparedP2Data(handle);
+    const canSkipRun0 = Boolean(l10 || d1)
+        && p2Data?.interpretationAllowed === false
+        && !ctx.inputMissing
+        && !(info.executionBlockers?.length)
+        && unit.provenance.migration?.disposition !== 'BLOCKED_SOURCE_OR_DOMAIN'
+        && missingCalculationDependencies(p2Data.dependencies, ctx.chartRef).length === 0;
     // 1. Baseline (no hooks). Allowlisted READY units, early returns and non-pending results stop here with the unchanged result.
-    const run0 = overlay(null);
-    if (run0.domainOverlay?.interpretationAllowed !== false) {
+    const run0 = canSkipRun0 ? null : overlay(null);
+    if (!canSkipRun0 && run0.domainOverlay?.interpretationAllowed !== false) {
         const meta = metaOf(ctx);
         if (active.has(DK.D8_REG)) {
             meta.flags = notComputableFlags(view, { decisiveIds: new Set(run0.conventions), registryIds: activeRegistryIds(active), registry: ctx.m3.registry });
@@ -134,11 +176,6 @@ function m3Intrinsic(handle, view, info, ctx) {
         return { ...strip(run0), domainContracts: meta };
     }
     // 2. Pending unit: evaluate with the hooks of the active decisions only.
-    const slots = hoaSlotsUsed(unit.condition, unit.exclusion);
-    const brightness = hasOp(unit.condition, 'brightness') || hasOp(unit.exclusion, 'brightness');
-    const d1 = active.has(DK.D1) && brightness ? (view.locatorSource === 'J2' ? ctx.d1Hook : createProfileNotBoundHook()) : null;
-    const pinProblem = slots.length ? profilePinsProblem() : null;
-    const l10 = active.has(DK.L10) && slots.length > 0 && !pinProblem;
     const used = new Set(); // decisions that shaped this unit's evaluation
     if (d1) used.add(DK.D1);
     if (d1 && view.starId === 'thai_duong' && active.has(DK.DN_COMBINED) && view.locatorSource === 'J2') used.add(DK.DN_COMBINED);
@@ -149,10 +186,26 @@ function m3Intrinsic(handle, view, info, ctx) {
         const lexical = lexicalGuardKinds(view.clause);
         const guards = { huaX: classes.huaX, generic: lexical.generic, temporal: lexical.temporal, temporalSlots: lexical.temporalSlots };
         hoaGuards = hoaGuardReasons(unit, guards);
-        hookList = D3_PROFILE_ORDER.map((p) => compose(createD3Hook(p, { layer: natalLayer ? 'NATAL' : 'DECADAL', guards }), d1));
-        const runs = hookList.map((h) => overlay(h));
-        merge = mergeProfiles(runs, ctx.natalStem, slots);
-        base = merge.merged; cores = runs; used.add(DK.L10);
+        const extraTrees = extraVariants.length
+            ? extraVariants.flatMap((v) => [v.tree?.condition, v.tree?.exclusion].filter(Boolean))
+            : [];
+        const planTrees = Array.isArray(p2Data?.plan)
+            ? p2Data.plan.flatMap((exp) => (exp?.generated?.variants ?? []).flatMap((v) => [v?.condition, v?.exclusion].filter(Boolean)))
+            : [];
+        const evalSlots = (extraTrees.length || planTrees.length)
+            ? hoaSlotsUsed(unit.condition, unit.exclusion, ...extraTrees, ...planTrees)
+            : slots;
+        const layerOpt = natalLayer ? 'NATAL' : 'DECADAL';
+        const res = evalD3Profiles({
+            slots: evalSlots,
+            natalStem: ctx.natalStem,
+            canDedupe: ctx.canDedupeD3 === true,
+            makeHook: (p) => compose(createD3Hook(p, { layer: layerOpt, guards }), d1),
+            evaluateHook: (h) => overlay(h),
+        });
+        hookList = res.uniqueHooks;
+        merge = mergeProfiles(res.runs, ctx.natalStem, slots);
+        base = merge.merged; cores = res.uniqueRuns; used.add(DK.L10);
     } else if (d1) { base = overlay(d1); cores = [base]; hookList = [d1]; }
     const meta = metaOf(ctx, { reasons: base.domainOverlay ? leafReasons(base) : [] });
     if (active.has(DK.D1)) meta.disputes = d1Disputes({ unitId: view.unitId, hostStar: view.starId, hostBranch: ctx.menhBranch });
@@ -757,7 +810,13 @@ export function p2PendingOutcome(info, ctx, { baseline, overlay }) {
         const lexical = lexicalGuardKinds(unit.statement.clause);
         const guards = { huaX: info.hoaLexicalAlternative === true, generic: lexical.generic, temporal: lexical.temporal, temporalSlots: lexical.temporalSlots };
         hoaGuards = hoaGuardReasons(unit, guards);
-        const runs = D3_PROFILE_ORDER.map((p) => overlay(compose(createD3Hook(p, { layer: 'NATAL', guards }), leafHook)));
+        const { runs } = evalD3Profiles({
+            slots,
+            natalStem: ctx.natalStem,
+            canDedupe: ctx.canDedupeD3 === true,
+            makeHook: (p) => compose(createD3Hook(p, { layer: 'NATAL', guards }), leafHook),
+            evaluateHook: (h) => overlay(h),
+        });
         merge = mergeProfiles(runs, ctx.natalStem, slots);
         base = merge.merged;
     } else base = overlay(leafHook);
@@ -829,7 +888,7 @@ function evaluateUnderCapability(handles, chartHandle, capability, options) {
     try { m3 = loadM3Units(); } catch (e) { return failBatch(`M3_SOURCE_INTEGRITY:${String(e?.message ?? e).split(':')[0]}`); }
     const extras = simulationExtras(capability);
     const ctx = {
-        chartHandle, capability, active, m3, extras, mode: authorityMode(capability), chart: chartInfo.chart, natalStem: chartInfo.natal.canIndex,
+        chartHandle, capability, active, m3, extras, mode: authorityMode(capability), chart: chartInfo.chart, chartRef: chartInfo.chartRef, natalStem: chartInfo.natal.canIndex, canDedupeD3: true,
         hourBranch: chartInfo.chartRef?.hourBranch ?? null, inputMissing: chartInfo.requiredInputMissing === true,
         menhBranch: chartInfo.chart?.palaces?.find((p) => p.functionId === 'menh')?.branchId ?? null,
         d1Hook: active.has(DK.D1) ? createD1Hook({ profiles: extras?.d1Profiles ?? null, dnCombined: active.has(DK.DN_COMBINED) }) : null,

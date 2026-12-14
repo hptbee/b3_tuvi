@@ -121,7 +121,9 @@ export function loadSourceProfiles(dir = DEFAULT_PROFILE_DIR) {
         if (Object.hasOwn(out, profile.profileId)) throw new SourceBrightnessError('SBP_DUPLICATE_PROFILE', `duplicate profile ${profile.profileId}`);
         out[profile.profileId] = structuredClone(profile);
     }
-    return deepFreeze(out);
+    const frozen = deepFreeze(out);
+    DEEP_FROZEN.add(frozen);
+    return frozen;
 }
 
 let defaultProfilesCache = null;
@@ -162,7 +164,50 @@ function validateBindings(list) {
 const identityOf = (p) => ({ profileId: p.profileId, version: p.version, contentSha256: p.contentSha256, sourceId: p.source.sourceId, editionId: p.source.editionId, approvalStatus: p.approval.status });
 const bindingCopy = (b) => ({ ...b });
 
+const DEEP_FROZEN = new WeakSet([PROPOSED_CLAUSE_BINDINGS]);
+function isDeepFrozenPlain(root) {
+    if (root === null || typeof root !== 'object') return false;
+    if (DEEP_FROZEN.has(root)) return true;
+    const stack = [root];
+    const seen = new Set();
+    while (stack.length > 0) {
+        const cur = stack.pop();
+        if (seen.has(cur) || DEEP_FROZEN.has(cur)) continue;
+        if (!Object.isFrozen(cur)) return false;
+        const proto = Object.getPrototypeOf(cur);
+        const isArr = Array.isArray(cur);
+        if (isArr) { if (proto !== Array.prototype) return false; }
+        else if (proto !== Object.prototype && proto !== null) return false;
+        seen.add(cur);
+        const descs = Object.getOwnPropertyDescriptors(cur);
+        for (const k of Reflect.ownKeys(descs)) {
+            if (typeof k === 'symbol') return false;
+            const d = descs[k];
+            if (!Object.hasOwn(d, 'value')) return false;
+            if (!d.enumerable && !(isArr && k === 'length')) return false;
+            const v = d.value;
+            if (v !== null && typeof v === 'object') stack.push(v);
+        }
+    }
+    try { structuredClone(root); } catch { return false; }
+    for (const node of seen) DEEP_FROZEN.add(node);
+    return true;
+}
+const CLAUSE_BINDING_CACHE = new WeakMap(); // bindings -> WeakMap(profiles -> Map(clauseSource -> resolved))
 export function resolveClauseBinding(clauseSource, { bindings = PROPOSED_CLAUSE_BINDINGS, profiles = defaultProfiles() } = {}) {
+    if (typeof clauseSource === 'string' && clauseSource.length <= 256 && isDeepFrozenPlain(bindings) && isDeepFrozenPlain(profiles)) {
+        let byProfiles = CLAUSE_BINDING_CACHE.get(bindings);
+        let byClause = byProfiles?.get(profiles);
+        if (byClause?.has(clauseSource)) return byClause.get(clauseSource);
+        const res = resolveClauseBindingUncached(clauseSource, bindings, profiles);
+        if (!byProfiles) CLAUSE_BINDING_CACHE.set(bindings, (byProfiles = new WeakMap()));
+        if (!byClause) byProfiles.set(profiles, (byClause = new Map()));
+        if (byClause.size < 256) byClause.set(clauseSource, res);
+        return res;
+    }
+    return resolveClauseBindingUncached(clauseSource, bindings, profiles);
+}
+function resolveClauseBindingUncached(clauseSource, bindings, profiles) {
     const fail = (reasons, binding = null, profile = null) => deepFreeze({ status: 'UNRESOLVED', reasons, binding: binding ? bindingCopy(binding) : null, profile });
     if (!validateBindings(bindings)) return fail(['BINDING_INVALID']);
     if (typeof clauseSource !== 'string' || clauseSource === '') return fail(['INVALID_CONDITION']);

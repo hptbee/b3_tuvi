@@ -1,4 +1,5 @@
 // Build/tool-only source derivation; never imported by a browser/public asset.
+import {types as _utilTypes} from 'node:util';
 import {parseStrictJson} from '../stars/starReleaseGates.js';
 import {sha256Hex,canonicalJson} from '../stars/starContent.js';
 import {compileP2Placement,quanLocRelationDigest} from '../semantics/interpretationV3/p2Encoding.js';
@@ -180,7 +181,7 @@ export function servedUnderOf(read,c,u,sources){
  records.forEach((rec,i)=>verifyPinned(rec,d.adoptionRecordSha256s[i]));
  return Object.freeze({decisions:Object.freeze([...d.decisions]),adoptionRecordSha256s:Object.freeze([...d.adoptionRecordSha256s])});
 }
-export function cohortRecords(read,pin){
+function cohortRecordsUncached(read,pin){
  const cohortText=lfRead(read,pin.cohort),unitsText=lfRead(read,pin.units);
  if(sha256Hex(cohortText)!==pin.cohortSha256||sha256Hex(unitsText)!==pin.unitsSha256)throw Error();
  const cohort=parseStrictJson(cohortText),units=parseStrictJson(unitsText),v2=cohort.schema===COHORT_SCHEMAS[1];
@@ -237,6 +238,67 @@ export function cohortRecords(read,pin){
   const servedUnder=v2?servedUnderOf(read,c,u,sources):null;
   return recordOf(definition,{candidateVersion:c.editorialVersion,editorial:c.editorial,sentenceMap:c.sentenceMap,...(servedUnder?{servedUnder}:{})});
  });
+}
+function isDeepFrozenPlain(root){
+ if(root===null||typeof root!=='object')return false;
+ const stack=[root],seen=new Set();
+ while(stack.length>0){
+  const cur=stack.pop();
+  if(seen.has(cur))continue;
+  if(_utilTypes.isProxy(cur)||!Object.isFrozen(cur))return false;
+  const proto=Object.getPrototypeOf(cur);
+  if(Array.isArray(cur)){if(proto!==Array.prototype)return false;}
+  else if(proto!==Object.prototype&&proto!==null)return false;
+  seen.add(cur);
+  const descs=Object.getOwnPropertyDescriptors(cur);
+  for(const k of Reflect.ownKeys(descs)){
+   const d=descs[k];
+   if(!Object.hasOwn(d,'value'))return false;
+   const v=d.value;
+   if(v!==null&&typeof v==='object')stack.push(v);
+  }
+ }
+ return true;
+}
+function deepFreezePlain(root){
+ if(root===null||typeof root!=='object')return root;
+ const stack=[root],seen=new Set();
+ while(stack.length>0){
+  const cur=stack.pop();
+  if(seen.has(cur))continue;
+  seen.add(cur);
+  if(Array.isArray(cur)){for(let i=0;i<cur.length;i+=1){const v=cur[i];if(v!==null&&typeof v==='object')stack.push(v);}}
+  else{for(const k in cur){if(Object.hasOwn(cur,k)){const v=cur[k];if(v!==null&&typeof v==='object')stack.push(v);}}}
+  if(!Object.isFrozen(cur))Object.freeze(cur);
+ }
+ return root;
+}
+const COHORT_RESULT_CACHE=new WeakMap();
+export function cohortRecords(read,pin){
+ const hit=typeof read==='function'&&pin!==null&&typeof pin==='object'?COHORT_RESULT_CACHE.get(pin):undefined;
+ if(hit!==undefined){
+  let valid=true;
+  for(let i=0;i<hit.deps.length;i+=1){
+   const [rel,expected]=hit.deps[i];
+   if(read(rel)!==expected){valid=false;break;}
+  }
+  if(valid)return hit.records.slice();
+ }
+ if(typeof read!=='function'||!isDeepFrozenPlain(pin))return cohortRecordsUncached(read,pin);
+ const deps=[],seen=new Map();
+ let nonDeterministic=false;
+ const trackedRead=rel=>{
+  const val=read(rel);
+  if(seen.has(rel)){if(seen.get(rel)!==val)nonDeterministic=true;}
+  else{seen.set(rel,val);deps.push([rel,val]);}
+  return val;
+ };
+ const records=cohortRecordsUncached(trackedRead,pin);
+ if(!nonDeterministic){
+  deepFreezePlain(records);
+  COHORT_RESULT_CACHE.set(pin,{deps,records});
+ }
+ return records.slice();
 }
 
 // Existing prepared cohorts, shared with the offline preparation tool. Not a public registration allowlist.
@@ -2712,12 +2774,30 @@ export function deriveP3FormationRecords(read){
 
 const ownPointer=(v,p)=>{if(typeof p!=='string'||!p.startsWith('/'))throw Error();for(const raw of p.slice(1).split('/')){const k=raw.replaceAll('~1','/').replaceAll('~0','~');if(/~(?![01])/u.test(raw)||['__proto__','constructor','prototype'].includes(k)||!v||!Object.hasOwn(v,k))throw Error();v=v[k];}return v;};
 /** All readers, including append-only CI, derive exactly the same current packet. Missing/tampered input fails closed. */
+let LAST_DERIVED_PACKET=null;
 export function deriveV3Packet(readRaw){
  const prevMemo=activeTextMemo;
  activeTextMemo=new Map();
  const readCache=new Map();
- const read=p=>{if(!readCache.has(p))readCache.set(p,readRaw(p));return readCache.get(p);};
+ const readOrder=[];
+ const read=p=>{
+  if(!readCache.has(p)){
+   const v=readRaw(p);
+   readCache.set(p,v);
+   readOrder.push([p,v]);
+  }
+  return readCache.get(p);
+ };
  try{
+  if(LAST_DERIVED_PACKET!==null&&typeof readRaw==='function'){
+   let hit=true;
+   const deps=LAST_DERIVED_PACKET.deps;
+   for(let i=0;i<deps.length;i+=1){
+    const [p,expected]=deps[i];
+    if(read(p)!==expected){hit=false;break;}
+   }
+   if(hit)return {packet:LAST_DERIVED_PACKET.packet,packetText:LAST_DERIVED_PACKET.packetText,problem:null};
+  }
   const pilotText=read(V3_SOURCE_PATHS.pilot)?.replaceAll('\r\n','\n');if(sha256Hex(pilotText)!=='45346973dd5bb14dc1c3b85ba9f04511fcbe6e23f8589b2895fa5c6677dc42f6')throw Error();
   const pilot=parseStrictJson(pilotText),p2=parseStrictJson(read(V3_SOURCE_PATHS.units)),relations=parseStrictJson(read(V3_SOURCE_PATHS.relations));
   if(pilot.schema!=='b3.p6-release-candidate-pilot/1'||pilot.candidate.unitId!==PILOT_UNIT_ID)throw Error();
@@ -2763,7 +2843,12 @@ export function deriveV3Packet(readRaw){
    return recordOf(definition,{candidateVersion:c.editorialVersion,editorial:c.editorial,statementMap:c.statementMap,sentenceMap:map,schoolLimitations:c.schoolLimitations});
   });
   const packet={schema:V3_PACKET_SCHEMA,libraryId:V3_LIBRARY_ID,records:applyPalaceSourceSuccessors(read,[record,...added,...deriveWaveRecords(read),...deriveRef001CohortRecords(read),...deriveRegisteredPalaceRecords(read),...deriveTaiBachBatch1Records(read),...deriveQuanLocBatch1Records(read),...deriveTaiBachBatch2Records(read),...deriveTaiBachBatch4Records(read),...deriveTaiBachBatch5Records(read),...deriveThienDiBatch1Records(read),...deriveNoBocBatch1Records(read),...derivePhucDucBatch1Records(read),...derivePhuTheBatch1Records(read),...derivePhucDucBatch2Records(read),...deriveDienTrachBatch1Records(read),...deriveTuTucBatch1Records(read),...derivePhuMauBatch1Records(read),...deriveDienTrachBatch3Records(read),...deriveHuynhDeBatch1Records(read),...deriveThienDiBatch2Records(read),...deriveQuanLocBatch3Records(read),...deriveNoBocBatch2Records(read),...deriveTatAchBatch1Records(read),...derivePhuTheBatch2Records(read),...derivePhuMauBatch2Records(read),...deriveDienTrachBatch4Records(read),...deriveHuynhDeBatch2Records(read),...deriveDienTrachD2Records(read),...deriveHuynhDeD2Records(read),...derivePhuTheD2Records(read),...derivePhucDucD2Records(read),...deriveTaiBachD2Records(read),...deriveTatAchD2Records(read),...deriveTuTucD2Records(read),...deriveTuTucERecords(read),...deriveNoBocERecords(read),...deriveDienTrachERecords(read),...deriveHuynhDeERecords(read),...derivePhuMauFRecords(read),...derivePhucDucFRecords(read),...deriveTaiBachFRecords(read),...derivePhuTheFRecords(read),...deriveTuTucFRecords(read),...deriveQuanLocGRecords(read),...deriveTuTucGRecords(read),...derivePhuMauHRecords(read),...deriveTuTucHRecords(read),...deriveTatAchG1Records(read),...deriveHuynhDeG2Records(read),...deriveTaiBachG2Records(read),...deriveTatAchG2Records(read),...deriveTuTucG2Records(read),...deriveDienTrachG2Records(read),...deriveNoBocG3Records(read),...deriveThienDiG3Records(read),...deriveTaiBachG3Records(read),...deriveHuynhDeG3Records(read),...derivePhucDucG3Records(read),...deriveHuynhDeBr1Records(read),...deriveNoBocBr1Records(read),...deriveTatAchBr1Records(read),...derivePhuMauWhbRecords(read),...deriveTuTucWhbRecords(read),...deriveTatAchWhbRecords(read),...deriveSupportingContextRecords(read),...deriveSupportingKhongDaoRecords(read),...deriveSupportingTueCaiTuongRecords(read),...deriveSupportingLuuPhaRecords(read),...deriveSupportingKiepSatRecords(read),...deriveSupportingToanThuWave3Records(read),...deriveDienTrachCm5Records(read),...deriveQuanLocG2Records(read),...deriveThienDiG2Records(read),...deriveQuanLocBr1Records(read),...deriveNoBocTdBr1Records(read),...deriveTaiBachTdBr1Records(read),...derivePhuMauNodRecords(read),...deriveQuanLocNodRecords(read),...deriveNoBocNodRecords(read),...deriveTaiBachNodRecords(read),...deriveNoBocThaiAmNodRecords(read),...deriveNoBocTlCmNodRecords(read),...deriveHuynhDeW6NodRecords(read),...deriveQuanLocW6NodRecords(read),...deriveTuTucW6NodRecords(read),...deriveDienTrachW6NodRecords(read),...deriveHuynhDeW7NodRecords(read),...derivePhuTheW7NodRecords(read),...derivePhuMauW7NodRecords(read),...deriveTatAchW7NodRecords(read),...deriveThienDiW7NodRecords(read),...derivePhuTheTdW72NodRecords(read),...derivePhuMauTdW72NodRecords(read),...deriveDienTrachTdW72NodRecords(read),...deriveSupportingToanThuWave3BRecords(read),...deriveSupportingToanThuWave3CRecords(read),...deriveSupportingToanThuSupCtxW7Records(read),...deriveSupportingToanThuTier1W26Records(read),...deriveSupportingToanThuExplicitS004Records(read),...deriveTuTucCm2Records(read),...deriveSupportingLevelCRecords(read),...deriveP3FormationRecords(read),...deriveSupportingToanThuExplicitExp1Records(read),...deriveMajorCompletionRecords(read),...deriveSupportingToanThuExplicitExp23Records(read)])};
-  return {packet,packetText:JSON.stringify(packet),problem:null};
+  const packetText=JSON.stringify(packet);
+  if(typeof readRaw==='function'){
+   deepFreezePlain(packet);
+   LAST_DERIVED_PACKET={deps:readOrder,packet,packetText};
+  }
+  return {packet,packetText,problem:null};
  }catch{return {packet:null,packetText:'{}',problem:'V3_SOURCE_OR_DEFINITION_INVALID'};}
  finally{activeTextMemo=prevMemo;}
 }

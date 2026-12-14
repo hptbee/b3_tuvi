@@ -80,11 +80,11 @@ export function isIsoTimestamp(value) {
     return Number.isFinite(ms) && new Date(ms).toISOString() === (value.length === 20 ? value.replace('Z', '.000Z') : value);
 }
 
-/** JSON.parse that also rejects duplicate object keys anywhere (JSON.parse silently keeps the last one). */
-export function parseStrictJson(source) {
+function scanStrictJson(source, collectArrayKey = null) {
     if (typeof source !== 'string') throw new TypeError('expected JSON text');
     const value = JSON.parse(source);
     const len = source.length;
+    const slices = collectArrayKey ? [] : null;
     let i = 0;
     const skip = () => {
         while (i < len) {
@@ -93,30 +93,32 @@ export function parseStrictJson(source) {
             else break;
         }
     };
-    const skipString = () => {
-        i += 1; // opening '"'
-        while (i < len) {
-            const code = source.charCodeAt(i);
-            if (code === 34) { i += 1; return; } // '"'
-            i += code === 92 ? 2 : 1; // '\\'
+    const scanString = () => {
+        let pos = i + 1;
+        for (;;) {
+            const q = source.indexOf('"', pos);
+            if (q === -1) { i = len; return; }
+            let bs = 0;
+            let k = q - 1;
+            while (k >= pos && source.charCodeAt(k) === 92) { bs += 1; k -= 1; }
+            if ((bs & 1) === 0) { i = q + 1; return; }
+            pos = q + 1;
         }
     };
     const readKeyString = () => {
         const start = i;
-        i += 1; // opening '"'
-        let hasEscape = false;
-        while (i < len) {
-            const code = source.charCodeAt(i);
-            if (code === 34) {
-                i += 1;
-                return hasEscape ? JSON.parse(source.slice(start, i)) : source.slice(start + 1, i - 1);
+        const q = source.indexOf('"', start + 1);
+        if (q !== -1 && source.charCodeAt(q - 1) !== 92) {
+            const raw = source.slice(start + 1, q);
+            if (raw.indexOf('\\') === -1) {
+                i = q + 1;
+                return raw;
             }
-            if (code === 92) { hasEscape = true; i += 2; }
-            else i += 1;
         }
+        scanString();
         return JSON.parse(source.slice(start, i));
     };
-    const readValue = () => {
+    const readValue = (depth) => {
         skip();
         const code = source.charCodeAt(i);
         if (code === 123) { // '{'
@@ -129,7 +131,29 @@ export function parseStrictJson(source) {
                 if (seen.has(key)) throw new SyntaxError('duplicate key in JSON object');
                 seen.add(key);
                 skip(); i += 1; // ':'
-                readValue(); skip();
+                if (depth === 0 && collectArrayKey !== null && key === collectArrayKey) {
+                    skip();
+                    if (source.charCodeAt(i) === 91) {
+                        i += 1; skip();
+                        if (source.charCodeAt(i) === 93) { i += 1; }
+                        else {
+                            for (;;) {
+                                skip();
+                                const elemStart = i;
+                                readValue(depth + 1);
+                                slices.push(source.slice(elemStart, i));
+                                skip();
+                                if (source.charCodeAt(i) === 44) { i += 1; continue; } // ','
+                                i += 1; break; // ']'
+                            }
+                        }
+                    } else {
+                        readValue(depth + 1);
+                    }
+                } else {
+                    readValue(depth + 1);
+                }
+                skip();
                 if (source.charCodeAt(i) === 44) { i += 1; continue; } // ','
                 i += 1; return; // '}'
             }
@@ -138,20 +162,152 @@ export function parseStrictJson(source) {
             i += 1; skip();
             if (source.charCodeAt(i) === 93) { i += 1; return; } // ']'
             for (;;) {
-                readValue(); skip();
+                readValue(depth + 1); skip();
                 if (source.charCodeAt(i) === 44) { i += 1; continue; } // ','
                 i += 1; return; // ']'
             }
         }
-        if (code === 34) { skipString(); return; } // '"'
+        if (code === 34) { scanString(); return; } // '"'
         while (i < len) {
             const c = source.charCodeAt(i);
             if (c === 44 || c === 93 || c === 125 || c === 32 || c === 9 || c === 10 || c === 13) break;
             i += 1;
         }
     };
-    readValue();
-    return value;
+    readValue(0);
+    return { value, slices };
+}
+
+/** JSON.parse that also rejects duplicate object keys anywhere (JSON.parse silently keeps the last one). */
+export function parseStrictJson(source) {
+    return scanStrictJson(source).value;
+}
+
+/** Strict JSON parse that also captures raw element substrings for one top-level array property. */
+export function parseStrictJsonWithArraySlices(source, arrayKey) {
+    return scanStrictJson(source, arrayKey);
+}
+
+/**
+ * Split a top-level JSON object around a single array property `arrayKey` using string-aware bracket balance tracking.
+ * Returns { wrapper, spans } where wrapper replaces `[...]` with `[]` (preserving all outer keys/tokens for strict parsing)
+ * and spans is a flat [start0, end0, ...] array of element byte/char ranges; returns null if structure is non-standard.
+ */
+export function splitStrictJsonTopLevelArray(source, arrayKey) {
+    if (typeof source !== 'string') throw new TypeError('expected JSON text');
+    if (typeof arrayKey !== 'string' || !arrayKey) return null;
+    const len = source.length;
+    const skipWs = (p) => {
+        while (p < len) {
+            const c = source.charCodeAt(p);
+            if (c === 32 || c === 9 || c === 10 || c === 13) p += 1;
+            else break;
+        }
+        return p;
+    };
+    const scanStringEnd = (p) => {
+        let pos = p + 1;
+        for (;;) {
+            const q = source.indexOf('"', pos);
+            if (q === -1) return -1;
+            let bs = 0;
+            let k = q - 1;
+            while (k >= pos && source.charCodeAt(k) === 92) { bs += 1; k -= 1; }
+            if ((bs & 1) === 0) return q + 1;
+            pos = q + 1;
+        }
+    };
+    const readKey = (p) => {
+        if (source.charCodeAt(p) !== 34) return null;
+        const q = source.indexOf('"', p + 1);
+        if (q !== -1 && source.charCodeAt(q - 1) !== 92) {
+            const raw = source.slice(p + 1, q);
+            if (raw.indexOf('\\') === -1) return { key: raw, next: q + 1 };
+        }
+        const end = scanStringEnd(p);
+        if (end === -1) return null;
+        try { return { key: JSON.parse(source.slice(p, end)), next: end }; } catch { return null; }
+    };
+    const scanElementEnd = (p) => {
+        if (p >= len) return -1;
+        const first = source.charCodeAt(p);
+        if (first === 34) return scanStringEnd(p);
+        if (first === 123 || first === 91) {
+            const stack = [first === 123 ? 125 : 93];
+            let j = p + 1;
+            while (j < len) {
+                const c = source.charCodeAt(j);
+                if (c === 34) {
+                    j = scanStringEnd(j);
+                    if (j === -1) return -1;
+                } else if (c === 123) {
+                    stack.push(125);
+                    j += 1;
+                } else if (c === 91) {
+                    stack.push(93);
+                    j += 1;
+                } else if (c === 125 || c === 93) {
+                    if (stack.pop() !== c) return -1;
+                    j += 1;
+                    if (stack.length === 0) return j;
+                } else {
+                    j += 1;
+                }
+            }
+            return -1;
+        }
+        let j = p;
+        while (j < len) {
+            const c = source.charCodeAt(j);
+            if (c === 44 || c === 93 || c === 125 || c === 32 || c === 9 || c === 10 || c === 13) break;
+            j += 1;
+        }
+        return j > p ? j : -1;
+    };
+    let i = skipWs(0);
+    if (i >= len || source.charCodeAt(i) !== 123) return null;
+    i = skipWs(i + 1);
+    if (i >= len || source.charCodeAt(i) === 125) return null;
+    for (;;) {
+        const kd = readKey(i);
+        if (!kd) return null;
+        i = skipWs(kd.next);
+        if (i >= len || source.charCodeAt(i) !== 58) return null;
+        i = skipWs(i + 1);
+        if (kd.key === arrayKey && i < len && source.charCodeAt(i) === 91) {
+            const arrStart = i;
+            let pos = skipWs(arrStart + 1);
+            const spans = [];
+            if (pos < len && source.charCodeAt(pos) === 93) {
+                const arrEnd = pos + 1;
+                return { wrapper: `${source.slice(0, arrStart)}[]${source.slice(arrEnd)}`, spans };
+            }
+            for (;;) {
+                if (pos >= len || source.charCodeAt(pos) === 93 || source.charCodeAt(pos) === 44) return null;
+                const elemEnd = scanElementEnd(pos);
+                if (elemEnd <= pos) return null;
+                spans.push(pos, elemEnd);
+                pos = skipWs(elemEnd);
+                if (pos < len && source.charCodeAt(pos) === 44) {
+                    pos = skipWs(pos + 1);
+                    continue;
+                }
+                if (pos < len && source.charCodeAt(pos) === 93) {
+                    const arrEnd = pos + 1;
+                    return { wrapper: `${source.slice(0, arrStart)}[]${source.slice(arrEnd)}`, spans };
+                }
+                return null;
+            }
+        }
+        const valEnd = scanElementEnd(i);
+        if (valEnd <= i) return null;
+        i = skipWs(valEnd);
+        if (i < len && source.charCodeAt(i) === 44) {
+            i = skipWs(i + 1);
+            continue;
+        }
+        return null;
+    }
 }
 
 function parseFile(source, missing, malformed) {

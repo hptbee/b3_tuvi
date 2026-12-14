@@ -30,11 +30,18 @@ for (const { packet } of wave2.sources.contexts) for (const u of packet.units) f
 const castsOf = (wave) => { const m = new Map(); for (const w of witnesses) if (w.wave === wave) m.set(castKey(w.cast), w.cast); return [...m.entries()].sort(([a], [b]) => (a < b ? -1 : 1)).map(([, c]) => c); };
 const CASTS = { w1: castsOf('w1'), w2: castsOf('w2') };
 
+const localCharts = new Map();
+const localChartFor = (cast) => {
+    const k = castKey(cast);
+    if (!localCharts.has(k)) localCharts.set(k, castLocalChart(cast));
+    return localCharts.get(k);
+};
+
 const charts = new Map();
 const chartFor = (cast) => {
     const k = castKey(cast);
     if (!charts.has(k)) {
-        const prepared = prepareV3Chart(castLocalChart(cast).normalizedChart, { ...LOCAL_PROFILE, hourBranch: hourBranchIndex(cast.hour) });
+        const prepared = prepareV3Chart(localChartFor(cast).normalizedChart, { ...LOCAL_PROFILE, hourBranch: hourBranchIndex(cast.hour) });
         assert.equal(prepared.valid, true);
         charts.set(k, prepared.handle);
     }
@@ -48,7 +55,7 @@ const POSITIVE = new Set(['APPLIES', 'APPLIES_UNDER_CONVENTION']);
 
 // The calendar certainty of each witness conversion (b3Calendar), passed to the open gate (unknown certainty => nothing determinate).
 const certainties = new Map();
-const certaintyFor = (cast) => { const k = castKey(cast); if (!certainties.has(k)) certainties.set(k, castLocalChart(cast).calendar.certainty); return certainties.get(k); };
+const certaintyFor = (cast) => { const k = castKey(cast); if (!certainties.has(k)) certainties.set(k, localChartFor(cast).calendar.certainty); return certainties.get(k); };
 const cache = new Map();
 const batchAt = (wave, cast, label, cap) => {
     const k = `${wave}|${castKey(cast)}|${label}`;
@@ -72,13 +79,15 @@ test('gate closed (real adoption authority): byte-identical to evaluateV3Batch o
     assert.equal(inspectAuthority(CLOSED).adopted, false);
     let compared = 0;
     for (const wave of ['w1', 'w2']) {
-        for (const cast of CASTS[wave]) {
+        for (let idx = 0; idx < CASTS[wave].length; idx += 1) {
+            const cast = CASTS[wave][idx];
             const chart = chartFor(cast);
             const base = evaluateV3Batch(HANDLES[wave], chart);
             const closed = evaluateV3BatchUnderDomainContracts(HANDLES[wave], chart, CLOSED); // production entry, owner capability
             assert.equal(base.valid, true);
             assert.equal(JSON.stringify(closed), JSON.stringify(base), `${wave} ${castKey(cast)}`);
             assert.ok(closed.results.every((r) => !('domainContracts' in r)), 'gate closed adds no field');
+            if (wave === 'w1' || idx % 3 === 0) cache.set(`${wave}|${castKey(cast)}|CLOSED`, closed);
             compared += 1;
         }
     }
@@ -286,6 +295,8 @@ test('simulated invariants over real charts: no plain APPLIES lift, labelled SIM
         }
     }
     assert.ok(rows > 10000 && lifted > 0 && legacy > 0 && legacyWithM3Peers > 0 && tallyWithheld > 0 && negativesFromHooks > 0 && exclusionRefused > 0, JSON.stringify({ rows, lifted, legacy, tallyWithheld, negativesFromHooks, exclusionChecked, unresolvedToExcluded, exclusionRefused }));
+    const keepW1Sim = new Set(CASTS.w1.slice(0, 40).map((c) => `w1|${castKey(c)}|SIM`));
+    for (const ck of [...cache.keys()]) if (!keepW1Sim.has(ck)) cache.delete(ck);
 });
 
 test('wrong-profile / source mismatch: a tampered chartRef is refused by prepareV3Chart (PROFILE_MISMATCH) and never evaluated', () => {

@@ -3,8 +3,10 @@
 // (never per-leaf mixing, never a chosen profile). The chart's own Hoa stars (RUNTIME_ENGINE casting), tuHoaMap.json and
 // chartRef.tuHoaTable are untouched.
 import { createHash } from 'node:crypto';
+import { types as _utilTypes } from 'node:util';
 import { TU_HOA_PROFILE_IDS, TU_HOA_SLOTS, TU_HOA_STEMS, tuHoaCarrier, tuHoaConventionIdentity } from '../../tuHoa/tuHoaProfiles.js';
-import { getStarById } from '../../../engine/starCatalog.js';
+import { listCatalogStars } from '../../../engine/starCatalog.js';
+const TU_HOA_STAR_IDS = new Set(listCatalogStars().filter((s) => s.category === 'tu_hoa').map((s) => s.starId));
 import { D3_PROFILE_PINS, D3_PROFILE_ORDER } from './contracts.js';
 
 export const D3_CONTRACT = 'MDC-D3/1';
@@ -20,10 +22,16 @@ export function profilePinsProblem() {
 }
 
 /** D3-AM1: profileSet = sorted [(profileId, contentSha256)] and its sha256 (RUNTIME_ENGINE and iztro share one content; unanimity, never a vote). */
+let CACHED_PROFILE_SET_IDENTITY = null;
 export function profileSetIdentity() {
+    if (CACHED_PROFILE_SET_IDENTITY) return CACHED_PROFILE_SET_IDENTITY;
     const set = D3_PROFILE_ORDER.map((id) => [id, D3_PROFILE_PINS[id].contentSha256]).sort((a, b) => (a[0] < b[0] ? -1 : 1));
-    return { profileSet: set.map(([profileId, contentSha256]) => ({ profileId, contentSha256 })), profileSetSha256: createHash('sha256').update(JSON.stringify(set), 'utf8').digest('hex'),
-        distinctContents: new Set(set.map((x) => x[1])).size };
+    CACHED_PROFILE_SET_IDENTITY = Object.freeze({
+        profileSet: Object.freeze(set.map(([profileId, contentSha256]) => Object.freeze({ profileId, contentSha256 }))),
+        profileSetSha256: createHash('sha256').update(JSON.stringify(set), 'utf8').digest('hex'),
+        distinctContents: new Set(set.map((x) => x[1])).size,
+    });
+    return CACHED_PROFILE_SET_IDENTITY;
 }
 
 /**
@@ -47,10 +55,79 @@ export function runtimeCastingProblem(natal) {
 
 const FIELDS = ['starId', 'star'];
 const LISTS = ['starIds', 'stars'];
+const EMPTY_IDS = Object.freeze([]);
+const HOA_MARKERS_CACHE = new WeakMap();
+function isCacheableHoaNode(node) {
+    if (node === null || typeof node !== 'object' || _utilTypes.isProxy(node) || !Object.isFrozen(node)) return false;
+    const proto = Object.getPrototypeOf(node);
+    if (proto !== Object.prototype && proto !== null) return false;
+    for (let i = 0; i < FIELDS.length; i += 1) {
+        const k = FIELDS[i];
+        const d = Object.getOwnPropertyDescriptor(node, k);
+        if (d !== undefined) {
+            if (!Object.hasOwn(d, 'value')) return false;
+        } else if (k in node) {
+            return false;
+        }
+    }
+    for (let i = 0; i < LISTS.length; i += 1) {
+        const k = LISTS[i];
+        const d = Object.getOwnPropertyDescriptor(node, k);
+        if (d !== undefined) {
+            if (!Object.hasOwn(d, 'value')) return false;
+            const v = d.value;
+            if (Array.isArray(v)) {
+                if (_utilTypes.isProxy(v) || !Object.isFrozen(v) || Object.getPrototypeOf(v) !== Array.prototype) return false;
+                for (let j = 0; j < v.length; j += 1) {
+                    const ed = Object.getOwnPropertyDescriptor(v, j);
+                    if (ed === undefined || !Object.hasOwn(ed, 'value')) return false;
+                }
+            }
+        } else if (k in node) {
+            return false;
+        }
+    }
+    return true;
+}
 /** Hoa marker ids (catalog category tu_hoa) named by a leaf operand. */
 export function hoaMarkerIds(node) {
-    const ids = [...FIELDS.map((k) => node[k]), ...LISTS.flatMap((k) => (Array.isArray(node[k]) ? node[k] : []))].filter(Boolean);
-    return ids.filter((id) => typeof id === 'string' && getStarById(id)?.category === 'tu_hoa');
+    if (node !== null && typeof node === 'object') {
+        const hit = HOA_MARKERS_CACHE.get(node);
+        if (hit !== undefined) return hit;
+    }
+    let out = null;
+    if (typeof node.starId === 'string' && TU_HOA_STAR_IDS.has(node.starId)) {
+        out = [node.starId];
+    }
+    if (typeof node.star === 'string' && TU_HOA_STAR_IDS.has(node.star)) {
+        if (out) out.push(node.star);
+        else out = [node.star];
+    }
+    const sIds = node.starIds;
+    if (Array.isArray(sIds)) {
+        for (let i = 0; i < sIds.length; i++) {
+            const id = sIds[i];
+            if (typeof id === 'string' && TU_HOA_STAR_IDS.has(id)) {
+                if (out) out.push(id);
+                else out = [id];
+            }
+        }
+    }
+    const stars = node.stars;
+    if (Array.isArray(stars)) {
+        for (let i = 0; i < stars.length; i++) {
+            const id = stars[i];
+            if (typeof id === 'string' && TU_HOA_STAR_IDS.has(id)) {
+                if (out) out.push(id);
+                else out = [id];
+            }
+        }
+    }
+    const res = out ? Object.freeze(out) : EMPTY_IDS;
+    if (isCacheableHoaNode(node)) {
+        HOA_MARKERS_CACHE.set(node, res);
+    }
+    return res;
 }
 /** Slots (hoa_loc...) a unit tree depends on, via carrier leaves and marker operands. */
 export function hoaSlotsUsed(...trees) {

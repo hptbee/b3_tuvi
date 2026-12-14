@@ -32,6 +32,7 @@
  * Dependency direction: stars -> semantics (only the pure text helper personalPredictionHits). Legacy public star
  * adapters use built artifacts; the governed V3 gateway reuses this evaluator without importing private profiles.
  */
+import { types as _utilTypes } from 'node:util';
 import { BOOTSTRAP_OWNER, isIsoTimestamp, parseStrictJson, readReviewers, starLibraryV2Evaluator, supportingStarEvaluator } from './starReleaseGates.js';
 import { RELEASE_POLICY, sha256Hex } from './starContent.js';
 import { personalPredictionHits } from '../semantics/personalPrediction.js';
@@ -478,6 +479,31 @@ export function releasePredictionFindings(value) {
     return findings;
 }
 
+const EVALUATE_REGRESSION_CACHE = new Map();
+const EVALUATE_REGRESSION_CACHE_MAX = 32768;
+function _isDeepFrozenPlain(root) {
+    if (root === null || typeof root !== 'object') return false;
+    const stack = [root];
+    const seen = new Set();
+    while (stack.length > 0) {
+        const cur = stack.pop();
+        if (seen.has(cur)) continue;
+        if (_utilTypes.isProxy(cur) || !Object.isFrozen(cur)) return false;
+        const proto = Object.getPrototypeOf(cur);
+        if (Array.isArray(cur)) { if (proto !== Array.prototype) return false; }
+        else if (proto !== Object.prototype && proto !== null) return false;
+        seen.add(cur);
+        const descs = Object.getOwnPropertyDescriptors(cur);
+        for (const k of Reflect.ownKeys(descs)) {
+            const d = descs[k];
+            if (!Object.hasOwn(d, 'value')) return false;
+            const v = d.value;
+            if (v !== null && typeof v === 'object') stack.push(v);
+        }
+    }
+    return true;
+}
+
 /** Regression reason codes of one served text (empty = clean). */
 export function textRegressionReasons(value) {
     if (typeof value !== 'string') return [];
@@ -742,6 +768,33 @@ export function createAiReleaseEvaluator({ base, servedTexts }) {
     const recordKeySet = new Set(recordKeys);
     const starIdOf = typeof base.starIdOf === 'function' ? base.starIdOf : (key) => (starIdSet.has(key) ? key : null);
     const keyOfEntry = (e) => (typeof e?.recordId === 'string' && e.recordId.startsWith(`${libraryId}.`) ? e.recordId.slice(libraryId.length + 1) : null);
+    const frozenContentRegression = new WeakMap();
+    let lastLedger = null;
+    const freezeLedgerValue = (root) => {
+        if (root === null || typeof root !== 'object') return root;
+        const stack = [root];
+        const seen = new Set();
+        while (stack.length > 0) {
+            const cur = stack.pop();
+            if (seen.has(cur)) continue;
+            seen.add(cur);
+            if (Array.isArray(cur)) {
+                for (let i = 0; i < cur.length; i += 1) {
+                    const v = cur[i];
+                    if (v !== null && typeof v === 'object') stack.push(v);
+                }
+            } else {
+                for (const k in cur) {
+                    if (Object.hasOwn(cur, k)) {
+                        const v = cur[k];
+                        if (v !== null && typeof v === 'object') stack.push(v);
+                    }
+                }
+            }
+            if (!Object.isFrozen(cur)) Object.freeze(cur);
+        }
+        return root;
+    };
 
     /** AI ledger entries keyed by record key (= starId for a star's primary record), or { reason } (--sync-ledger refuses on any reason). */
     function readLedger(source) {
@@ -749,7 +802,9 @@ export function createAiReleaseEvaluator({ base, servedTexts }) {
         if (parsed.reason) return parsed;
         const file = parsed.value;
         if (!keysWithin(file, ['schema', 'libraryId', 'policy', 'entries']) || file.schema !== AI_RELEASE_LEDGER_SCHEMA || file.libraryId !== libraryId
-            || !Array.isArray(file.entries) || (file.policy !== undefined && typeof file.policy !== 'string')) return { reason: REASONS.AI_LEDGER_MALFORMED };
+            || !Array.isArray(file.entries) || (file.policy !== undefined && typeof file.policy !== 'string')) {
+            return { reason: REASONS.AI_LEDGER_MALFORMED };
+        }
         const map = new Map();
         for (const e of file.entries) {
             const key = keyOfEntry(e);
@@ -761,6 +816,22 @@ export function createAiReleaseEvaluator({ base, servedTexts }) {
             map.set(key, e);
         }
         return { value: map };
+    }
+
+    function readLedgerCached(source) {
+        if (typeof source === 'string' && lastLedger !== null && lastLedger.source === source) {
+            return lastLedger.map !== null ? { value: lastLedger.map } : { ...lastLedger.err };
+        }
+        const res = readLedger(source);
+        if (typeof source === 'string') {
+            if (res.reason) {
+                if (res.reason !== REASONS.AI_LEDGER_MISSING) lastLedger = { source, map: null, err: { ...res } };
+            } else {
+                for (const entry of res.value.values()) freezeLedgerValue(entry);
+                lastLedger = { source, map: res.value, err: null };
+            }
+        }
+        return res;
     }
 
     /** Reviewer maps { humans, profiles } or { reason } (shared by the evaluator and the release tools). */
@@ -808,21 +879,22 @@ export function createAiReleaseEvaluator({ base, servedTexts }) {
      */
     function evaluate({ packet = null, aiLedger = null, aiReviewers = null, reviewers = null, reports = {}, now } = {}) {
         const lib = base.readPacket(packet);
-        const led = readLedger(aiLedger);
+        const led = readLedgerCached(aiLedger);
         const registries = readRegistries({ reviewers, aiReviewers, now });
         const reportsOk = isObject(reports) && Object.values(reports).every((value) => typeof value === 'string');
         const fileReasons = [lib.reason, led.reason, registries.reason, reportsOk ? null : REASONS.REPORTS_MALFORMED].filter(Boolean);
         // Every star is evaluated; a declared secondary record only when the packet carries it (absent = nothing to serve).
         const keys = fileReasons.length ? starIds : recordKeys.filter((key) => starIdSet.has(key) || lib.value.has(key));
-        const textRegressionCache = new Map();
         const cachedRegressionReasons = (texts) => {
             const set = new Set();
             for (let i = 0; i < texts.length; i += 1) {
                 const val = texts[i];
-                let hit = textRegressionCache.get(val);
+                let hit = typeof val === 'string' ? EVALUATE_REGRESSION_CACHE.get(val) : undefined;
                 if (hit === undefined) {
-                    hit = textRegressionReasons(val);
-                    textRegressionCache.set(val, hit);
+                    hit = Object.freeze(textRegressionReasons(val));
+                    if (typeof val === 'string' && val.length <= 4096 && EVALUATE_REGRESSION_CACHE.size < EVALUATE_REGRESSION_CACHE_MAX) {
+                        EVALUATE_REGRESSION_CACHE.set(val, hit);
+                    }
                 }
                 for (let j = 0; j < hit.length; j += 1) set.add(hit[j]);
             }
@@ -843,7 +915,19 @@ export function createAiReleaseEvaluator({ base, servedTexts }) {
                 reasons.push(REASONS.AI_LEDGER_ENTRY_STALE);
             }
             const integrity = reasons.length === 0;
-            const regression = problem ? [] : cachedRegressionReasons(servedTexts(record.publicContent));
+            let regression;
+            if (problem) {
+                regression = [];
+            } else {
+                const pc = record.publicContent;
+                const hit = pc !== null && typeof pc === 'object' && Object.isFrozen(pc) ? frozenContentRegression.get(pc) : undefined;
+                if (hit !== undefined) {
+                    regression = hit;
+                } else {
+                    regression = cachedRegressionReasons(servedTexts(pc));
+                    if (_isDeepFrozenPlain(pc)) frozenContentRegression.set(pc, Object.freeze(regression.slice()));
+                }
+            }
             reasons.push(...regression);
             const ai = entry && !problem
                 ? verify(entry, record.contentDigest, { libraryId, profiles: registries.profiles, reports, now })

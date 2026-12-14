@@ -17,14 +17,24 @@ import { resolveRuleE } from './peers.js';
 import { preparedP2Data } from './p2Preparation.js';
 import { transformedDependency, hoaCarrierDependency } from './p2ExecutionPlan.js';
 import {preparedNatalRelationData,evaluateNatalRelationLeaf} from './natalRelationUnit.js';
-import { inspectAuthority, activeDecisions } from '../domainContracts/authority.js';
+import { inspectAuthority } from '../domainContracts/authority.js';
 
 const units = new WeakMap(), charts = new WeakMap();
 // Keys are immutable prepared AST nodes, never charts or birth inputs. Collection follows the unit handle.
 const expressions = new WeakMap();
 const M = 'MATCH', N = 'NO_MATCH', U = 'UNRESOLVED';
 const mainStarIds = listCatalogStars().filter(star => star.category === 'chinh_tinh').map(star => star.starId);
-const freeze = x => { if (x && typeof x === 'object' && !Object.isFrozen(x)) { Object.values(x).forEach(freeze); Object.freeze(x); } return x; };
+const freeze = x => {
+    if (x && typeof x === 'object' && !Object.isFrozen(x)) {
+        if (Array.isArray(x)) {
+            for (let i = 0; i < x.length; i += 1) freeze(x[i]);
+        } else {
+            for (const k in x) if (Object.hasOwn(x, k)) freeze(x[k]);
+        }
+        Object.freeze(x);
+    }
+    return x;
+};
 const snapshot = value => snapshotData(value, { nodes: 65536, depth: 48, keys: 1024, string: 24000 });
 const fault = (path, code) => ({ path, code });
 const key = (side, path) => `${side}:${path}`;
@@ -74,22 +84,139 @@ export function classifyApplicability(condition, exclusion, requiredInputMissing
     return 'APPLIES';
 }
 
-/** Uncached leaf evaluation by the SAME evaluator (used only for domain-contract leaf hooks; the default path never calls it). */
-function evaluateLeafUncached(chart, node) {
-    const leaf = Object.fromEntries(Object.entries(node).filter(([k]) => !metadata.has(k)));
-    const context = makeLeafContext(chart.context), result = evaluateSemanticCondition(leaf, chart.facts, context.ctx);
-    return { status: result.status, reasonCode: context.details.at(-1)?.code ?? result.unresolved[0]?.reason ?? null,
-        invalid: result.unresolved.some(r => ['INVALID_INPUT', 'INVALID_LEAF', 'UNKNOWN_OPERATOR', 'BLOCKED_OPERATOR', 'MALFORMED_NODE'].includes(r.reason)) };
+const EMPTY_OBJ = Object.freeze({});
+const EMPTY_MAP = new Map();
+const EMPTY_TRACE = Object.freeze([]);
+const NULL_TREE_RES = Object.freeze({ status: N, trace: EMPTY_TRACE, invalid: false, requiredInputMissing: false });
+const ANCHOR_NO_MATCH_RES = Object.freeze({ result: 'DOES_NOT_APPLY', condition: NULL_TREE_RES, exclusion: NULL_TREE_RES });
+const EMPTY_ARR = Object.freeze([]);
+const SINGLE_DNA_OUTCOMES = Object.freeze(['DOES_NOT_APPLY']);
+const ANCHOR_NO_MATCH_CHECK_CACHE = new WeakMap();
+const EXPR_ID_BY_KEY = new Map();
+let nextExprId = 1;
+const STATIC_TREE_VALID = new WeakMap(); // frozen AST node -> bitmask of valid (constants, schoolGuard, hoaCarrierGuard) modes
+function isStaticValid(tree, staticBit) {
+    return tree === null || (Object.isFrozen(tree) && ((STATIC_TREE_VALID.get(tree) ?? 0) & staticBit) !== 0);
 }
-const hookEnvOf = chart => Object.freeze({ normalized: chart.normalized, natal: chart.natal, chartRef: chart.chartRef, inputMissing: chart.missing === true, evalLeaf: node => evaluateLeafUncached(chart, node) });
+const STRUCT_KEY_CACHE = new WeakMap();
+function stripMetadataDeep(node) {
+    if (node === null || typeof node !== 'object') return node;
+    if (Array.isArray(node)) {
+        const out = new Array(node.length);
+        for (let i = 0; i < node.length; i += 1) out[i] = stripMetadataDeep(node[i]);
+        return out;
+    }
+    const out = {};
+    for (const k in node) {
+        if (!Object.hasOwn(node, k) || metadata.has(k)) continue;
+        out[k] = k === 'items' && Array.isArray(node[k])
+            ? node[k].map(stripMetadataDeep)
+            : k === 'item'
+                ? stripMetadataDeep(node[k])
+                : node[k];
+    }
+    return out;
+}
+function getStructuralKey(tree) {
+    if (tree === null) return 'null';
+    if (typeof tree !== 'object') return JSON.stringify(tree);
+    if (Object.isFrozen(tree)) {
+        let k = STRUCT_KEY_CACHE.get(tree);
+        if (k === undefined) {
+            k = JSON.stringify(stripMetadataDeep(tree));
+            STRUCT_KEY_CACHE.set(tree, k);
+        }
+        return k;
+    }
+    return JSON.stringify(stripMetadataDeep(tree));
+}
+const TREE_FLAGS_CACHE = new WeakMap(); // frozen AST node -> 3-bit mask: 1=transformedDep, 2=hoaCarrierDep, 4=hasV3Constant
+function scanTreeFlags(node) {
+    if (!node || typeof node !== 'object' || Array.isArray(node)) return 0;
+    let flags = 0;
+    if (node.items) {
+        for (let i = 0; i < node.items.length; i++) flags |= scanTreeFlags(node.items[i]);
+    } else if (node.item) {
+        flags |= scanTreeFlags(node.item);
+    } else {
+        if (node.op === '__v3_constant') flags |= 4;
+        if (transformedDependency(node, EMPTY_OBJ)) flags |= 1;
+        if (hoaCarrierDependency(node, EMPTY_OBJ)) flags |= 2;
+    }
+    return flags;
+}
+function getTreeFlags(tree) {
+    if (!tree || typeof tree !== 'object') return 0;
+    if (Object.isFrozen(tree)) {
+        let f = TREE_FLAGS_CACHE.get(tree);
+        if (f === undefined) { f = scanTreeFlags(tree); TREE_FLAGS_CACHE.set(tree, f); }
+        return f;
+    }
+    return scanTreeFlags(tree);
+}
+function stripMetadata(node) {
+    const out = {};
+    for (const k in node) {
+        if (Object.hasOwn(node, k) && !metadata.has(k)) out[k] = node[k];
+    }
+    return out;
+}
+function evalChartLeaf(chart, node) {
+    let leaf, cacheKey;
+    if (node !== null && typeof node === 'object' && Object.isFrozen(node)) {
+        let expression = expressions.get(node);
+        if (!expression) {
+            leaf = freeze(stripMetadata(node));
+            const strKey = JSON.stringify(leaf);
+            let id = EXPR_ID_BY_KEY.get(strKey);
+            if (id === undefined) {
+                if (EXPR_ID_BY_KEY.size < 8192) {
+                    id = nextExprId++;
+                    EXPR_ID_BY_KEY.set(strKey, id);
+                } else {
+                    id = strKey;
+                }
+            }
+            expression = { leaf, key: id };
+            expressions.set(node, expression);
+        }
+        leaf = expression.leaf;
+        cacheKey = expression.key;
+    } else {
+        leaf = stripMetadata(node);
+        const strKey = JSON.stringify(leaf);
+        cacheKey = EXPR_ID_BY_KEY.get(strKey) ?? strKey;
+    }
+    let answer = chart.leafCache.get(cacheKey);
+    if (!answer) {
+        const leafCtx = chart.leafCtx;
+        leafCtx.details.length = 0;
+        const result = evaluateSemanticCondition(leaf, chart.facts, leafCtx.ctx);
+        answer = {
+            status: result.status,
+            reasonCode: leafCtx.details.at(-1)?.code ?? result.unresolved[0]?.reason ?? null,
+            invalid: result.unresolved.some(r => ['INVALID_INPUT', 'INVALID_LEAF', 'UNKNOWN_OPERATOR', 'BLOCKED_OPERATOR', 'MALFORMED_NODE'].includes(r.reason)),
+        };
+        if (chart.leafCache.size < 4096) chart.leafCache.set(cacheKey, answer);
+    }
+    return answer;
+}
+
+/** Leaf evaluation by the SAME evaluator using per-chart cache (used for domain-contract leaf hooks and evaluateLeafForDomainContracts). */
+function evaluateLeafUncached(chart, node) {
+    return evalChartLeaf(chart, node);
+}
 
 /** Bounded V3 logic over the SAME existing structural and school-aware leaf evaluators. */
-function runTree(tree, side, chart, { overrides = new Map(), constants = false, schoolGuard = false, hoaCarrierGuard = false, unitId = null, natalUnit = null, leafHook = null } = {}) {
-    if (tree === null) return { status: N, trace: [], invalid: false };
-    let count = 0, invalid = false, requiredInputMissing = false; const trace = [];
+function runTree(tree, side, chart, { overrides = EMPTY_MAP, constants = false, schoolGuard = false, hoaCarrierGuard = false, unitId = null, natalUnit = null, leafHook = null, collectTrace = true } = {}) {
+    if (tree === null) return NULL_TREE_RES;
+    let count = 0, invalid = false, requiredInputMissing = false;
+    const trace = collectTrace ? [] : EMPTY_TRACE;
     // Domain-contract leaf hook (internal; null on the default path, which is unchanged). It may answer LEAF ops only.
-    const hookEnv = leafHook ? hookEnvOf(chart) : null;
+    const hookEnv = leafHook ? chart.hookEnv : null;
     if (leafHook?.beginTree) leafHook.beginTree(tree, side);
+    const hasOverrides = overrides.size > 0;
+    const needPath = collectTrace || leafHook !== null || hasOverrides;
     const discloseUnresolved = (row, operand) => {
         row.unresolvedOperand = { ...operand, additionalReasons: [...(operand.additionalReasons ?? [])] };
         row.operand = row.unresolvedOperand.operand;
@@ -102,87 +229,109 @@ function runTree(tree, side, chart, { overrides = new Map(), constants = false, 
     const applyForce = (row, path, status) => {
         const force = leafHook?.forceNode ? leafHook.forceNode(side, path) : null;
         if (!force) return status;
-        const detail = force.detail ?? {}, reasons = Array.isArray(detail.reasons) ? detail.reasons : [];
-        row.contract = detail; row.reasonCode = reasons[0] ?? detail.state ?? null;
-        discloseUnresolved(row, { operand: row.op, reasonCode: row.reasonCode ?? 'CONTRACT_UNRESOLVED', blocker: row.reasonCode ?? 'CONTRACT_UNRESOLVED', additionalReasons: reasons.slice(1) });
+        if (row) {
+            const detail = force.detail ?? {}, reasons = Array.isArray(detail.reasons) ? detail.reasons : [];
+            row.contract = detail; row.reasonCode = reasons[0] ?? detail.state ?? null;
+            discloseUnresolved(row, { operand: row.op, reasonCode: row.reasonCode ?? 'CONTRACT_UNRESOLVED', blocker: row.reasonCode ?? 'CONTRACT_UNRESOLVED', additionalReasons: reasons.slice(1) });
+        }
         return U;
     };
     const visit = (node, path, depth) => {
         if (++count > REVIEWED_TREE_LIMITS.nodes || depth > REVIEWED_TREE_LIMITS.depth) { invalid = true; return U; }
         if (!node || typeof node !== 'object' || Array.isArray(node)) { invalid = true; return U; }
-        const row = { side, path, op: node.op, evidence: node.evidence ?? [], status: U, reasonCode: null };
-        trace.push(row);
+        const row = collectTrace ? { side, path, op: node.op, evidence: node.evidence ?? [], status: U, reasonCode: null } : null;
+        if (row) trace.push(row);
         let status, hooked = null;
         if (node.op === 'and' || node.op === 'or') {
             if (!Array.isArray(node.items) || !node.items.length || node.items.length > REVIEWED_TREE_LIMITS.children || Object.hasOwn(node, 'item')) { invalid = true; return U; }
-            const statuses = node.items.map((n, i) => visit(n, `${path}.items[${i}]`, depth + 1));
-            status = node.op === 'and' ? statuses.includes(N) ? N : statuses.includes(U) ? U : M : statuses.includes(M) ? M : statuses.includes(U) ? U : N;
+            const childPrefix = needPath ? `${path}.items[` : '';
+            if (node.op === 'and') {
+                status = M;
+                for (let i = 0; i < node.items.length; i++) {
+                    const s = visit(node.items[i], needPath ? `${childPrefix}${i}]` : '', depth + 1);
+                    if (s === N) status = N;
+                    else if (s === U && status !== N) status = U;
+                }
+            } else {
+                status = N;
+                for (let i = 0; i < node.items.length; i++) {
+                    const s = visit(node.items[i], needPath ? `${childPrefix}${i}]` : '', depth + 1);
+                    if (s === M) status = M;
+                    else if (s === U && status !== M) status = U;
+                }
+            }
         } else if (node.op === 'not') {
             if (!node.item || Object.hasOwn(node, 'items')) { invalid = true; return U; }
-            const status = visit(node.item, `${path}.item`, depth + 1); row.status = applyForce(row, path, status === M ? N : status === N ? M : U); return row.status;
+            const childStatus = visit(node.item, needPath ? `${path}.item` : '', depth + 1);
+            const notStatus = applyForce(row, path, childStatus === M ? N : childStatus === N ? M : U);
+            if (row) row.status = notStatus;
+            return notStatus;
         } else if (Object.hasOwn(node, 'items') || Object.hasOwn(node, 'item')) { invalid = true; return U; }
         else if (constants && node.op === '__v3_constant' && [M, N].includes(node.value)) status = node.value;
         else if (node.op === 'unresolved') {
             status = U;
-            discloseUnresolved(row, node.operand && typeof node.operand === 'object' ? node.operand
+            if (row) discloseUnresolved(row, node.operand && typeof node.operand === 'object' ? node.operand
                 : { operand: node.operand ?? 'unresolved', reasonCode: 'PREDICATE_UNSUPPORTED', blocker: 'PREDICATE_UNSUPPORTED', additionalReasons: [] });
         }
         else if (natalUnit && ['element_relation','source_branch_class_pair','none_stated'].includes(node.op)) {
             const answer=evaluateNatalRelationLeaf(node,chart,natalUnit);
             status=answer.status;requiredInputMissing ||= answer.requiredInputMissing;
-            Object.assign(row,{reasonCode:answer.reasonCode,origin:node.origin,originRef:node.originRef,
+            if (row) Object.assign(row,{reasonCode:answer.reasonCode,origin:node.origin,originRef:node.originRef,
                 ...(answer.operands?{operands:answer.operands}:{}),...(answer.relation?{relation:answer.relation}:{})});
         }
         else if (leafHook && node.op !== '__v3_constant' && (hooked = leafHook(node, side, path, hookEnv))) {
-            status = [M, N, U].includes(hooked.status) ? hooked.status : U;
-            const detail = hooked.detail ?? {}, reasons = Array.isArray(detail.reasons) ? detail.reasons : [];
-            row.contract = detail; row.reasonCode = reasons[0] ?? detail.state ?? null;
-            if (status === U) {
-                row.operandIdentity = Object.fromEntries(Object.entries(node).filter(([k]) => !metadata.has(k)));
-                discloseUnresolved(row, { operand: node.op, reasonCode: row.reasonCode ?? 'CONTRACT_UNRESOLVED', blocker: row.reasonCode ?? 'CONTRACT_UNRESOLVED', additionalReasons: reasons.slice(1) });
+            status = (hooked.status === M || hooked.status === N || hooked.status === U) ? hooked.status : U;
+            if (row) {
+                const detail = hooked.detail ?? {}, reasons = Array.isArray(detail.reasons) ? detail.reasons : [];
+                row.contract = detail; row.reasonCode = reasons[0] ?? detail.state ?? null;
+                if (status === U) {
+                    row.operandIdentity = stripMetadata(node);
+                    discloseUnresolved(row, { operand: node.op, reasonCode: row.reasonCode ?? 'CONTRACT_UNRESOLVED', blocker: row.reasonCode ?? 'CONTRACT_UNRESOLVED', additionalReasons: reasons.slice(1) });
+                }
             }
         }
-        else if (schoolGuard && (transformedDependency(node, {}) || hoaCarrierGuard && hoaCarrierDependency(node, {}))) {
+        else if (schoolGuard && (transformedDependency(node, EMPTY_OBJ) || hoaCarrierGuard && hoaCarrierDependency(node, EMPTY_OBJ))) {
             status = U;
-            const identity = { unitId, side, path, alternativeOrdinal: node.originRef?.alternativeOrdinal ?? null };
-            const dependency = transformedDependency(node, identity) ?? hoaCarrierDependency(node, identity);
-            row.dependency = dependency; row.operandIdentity = dependency.originalOperand;
-            discloseUnresolved(row, { operand: node.op, reasonCode: 'TU_HOA_BINDING_UNRESOLVED',
-                blocker: 'TU_HOA_BINDING_UNRESOLVED', additionalReasons: [] });
+            if (row) {
+                const identity = { unitId, side, path, alternativeOrdinal: node.originRef?.alternativeOrdinal ?? null };
+                const dependency = transformedDependency(node, identity) ?? hoaCarrierDependency(node, identity);
+                row.dependency = dependency; row.operandIdentity = dependency.originalOperand;
+                discloseUnresolved(row, { operand: node.op, reasonCode: 'TU_HOA_BINDING_UNRESOLVED',
+                    blocker: 'TU_HOA_BINDING_UNRESOLVED', additionalReasons: [] });
+            }
         }
         else if (DOMAIN_CONTRACT_PENDING_OPS.has(node.op)) {
             status = U;
-            row.operandIdentity = Object.fromEntries(Object.entries(node).filter(([k]) => !metadata.has(k)));
-            discloseUnresolved(row, { operand: node.op, reasonCode: 'P2_DECISION_PENDING',
-                blocker: 'P2_DECISION_PENDING', additionalReasons: [] });
+            if (row) {
+                row.operandIdentity = stripMetadata(node);
+                discloseUnresolved(row, { operand: node.op, reasonCode: 'P2_DECISION_PENDING',
+                    blocker: 'P2_DECISION_PENDING', additionalReasons: [] });
+            }
         }
         else {
-            let expression = expressions.get(node);
-            if (!expression) {
-                const leaf = Object.fromEntries(Object.entries(node).filter(([k]) => !metadata.has(k)));
-                expression = { leaf, key: JSON.stringify(leaf) }; expressions.set(node, expression);
-            }
-            const { leaf, key: cacheKey } = expression;
-            let answer = chart.leafCache.get(cacheKey);
-            if (!answer) {
-                const context = makeLeafContext(chart.context), result = evaluateSemanticCondition(leaf, chart.facts, context.ctx);
-                answer = { status: result.status, reasonCode: context.details.at(-1)?.code ?? result.unresolved[0]?.reason ?? null,
-                    invalid: result.unresolved.some(r => ['INVALID_INPUT', 'INVALID_LEAF', 'UNKNOWN_OPERATOR', 'BLOCKED_OPERATOR', 'MALFORMED_NODE'].includes(r.reason)) };
-                if (chart.leafCache.size < 2048) chart.leafCache.set(cacheKey, answer);
-            }
-            status = answer.status; row.reasonCode = answer.reasonCode; if (answer.invalid) invalid = true;
-            if (status === U) {
-                const school = [...(node.conventions ?? []), ...(node.withinConventions ?? [])].find(id => id.startsWith('SCH.'));
-                row.operandIdentity = leaf;
-                discloseUnresolved(row, { operand: node.op, reasonCode: answer.reasonCode ?? 'PREDICATE_UNSUPPORTED',
-                    blocker: school ?? answer.reasonCode ?? 'PREDICATE_UNSUPPORTED', additionalReasons: [] });
+            const answer = evalChartLeaf(chart, node);
+            status = answer.status;
+            if (answer.invalid) invalid = true;
+            if (row) {
+                row.reasonCode = answer.reasonCode;
+                if (status === U) {
+                    const school = [...(node.conventions ?? []), ...(node.withinConventions ?? [])].find(id => id.startsWith('SCH.'));
+                    row.operandIdentity = Object.isFrozen(node) ? expressions.get(node).leaf : stripMetadata(node);
+                    discloseUnresolved(row, { operand: node.op, reasonCode: answer.reasonCode ?? 'PREDICATE_UNSUPPORTED',
+                        blocker: school ?? answer.reasonCode ?? 'PREDICATE_UNSUPPORTED', additionalReasons: [] });
+                }
             }
         }
-        status = applyForce(row, path, status);
-        if (overrides.has(key(side, path))) status = overrides.get(key(side, path));
-        row.status = status; return status;
+        if (leafHook?.forceNode) status = applyForce(row, path, status);
+        if (hasOverrides && overrides.has(key(side, path))) status = overrides.get(key(side, path));
+        if (row) row.status = status;
+        return status;
     };
     const status = visit(tree, '$', 1);
+    if (!invalid && !natalUnit && leafHook === null && overrides.size === 0 && Object.isFrozen(tree)) {
+        const modeBit = 1 << ((constants ? 1 : 0) | (schoolGuard ? 2 : 0) | (hoaCarrierGuard ? 4 : 0));
+        STATIC_TREE_VALID.set(tree, (STATIC_TREE_VALID.get(tree) ?? 0) | modeBit);
+    }
     return { status: invalid ? U : status, trace, invalid, ...(natalUnit?{requiredInputMissing}:{}) };
 }
 
@@ -267,7 +416,10 @@ export function prepareV3Chart(input, ref) {
     natal.canIndex = chart.lunar?.canIndex ?? null; natal.chiIndex = chart.lunar?.chiIndex ?? null; natal.gender = chart.input?.gender ?? null;
     natal.carriers = chart.palaces.flatMap(p => p.stars.filter(s => s.category === 'tu_hoa').map(s => ({ starId: s.starId, palaceId: p.functionId,
         sourceStarId: s.association?.sourceStarId ?? null, status: s.association?.status ?? 'unresolved' })));
-    charts.set(handle, { contextId: randomUUID(), normalized, natal: freeze(natal), facts, context: chartContextOf(chart), chartRef: freeze(chartRef), missing, leafCache: new Map() });
+    const frozenNatal = freeze(natal), frozenChartRef = freeze(chartRef), context = chartContextOf(chart);
+    const chartData = { contextId: randomUUID(), normalized, natal: frozenNatal, facts, context, leafCtx: makeLeafContext(context), chartRef: frozenChartRef, missing, leafCache: new Map(), hookEnv: null, appCache: new WeakMap(), deferAppCache: new WeakMap() };
+    chartData.hookEnv = Object.freeze({ normalized, natal: frozenNatal, chartRef: frozenChartRef, inputMissing: missing === true, evalLeaf: node => evalChartLeaf(chartData, node) });
+    charts.set(handle, chartData);
     return freeze({ valid: true, errors: [], handle });
 }
 
@@ -290,27 +442,40 @@ export function inspectPreparedP2Unit(handle) {
         executionBlockers: [...(data.executionBlockers ?? data.unit.provenance.migration.blockers)]});
 }
 
-function intrinsic(unit, chart, trees = unit, overrides = new Map(), constants = false, schoolGuard = false, hoaCarrierGuard = false, leafHook = null) {
-    const natalUnit=unit.scope==='NATAL_RELATION'?unit:null;
-    const condition = runTree(trees.condition, 'condition', chart, { overrides, constants, schoolGuard, hoaCarrierGuard, unitId: unit.unitId, natalUnit, leafHook });
-    const exclusion = runTree(trees.exclusion, 'exclusion', chart, { overrides, constants, schoolGuard, hoaCarrierGuard, unitId: unit.unitId, natalUnit, leafHook });
-    if(natalUnit)return {result:condition.invalid||exclusion.invalid?'NOT_EVALUABLE':classifyApplicability(condition.status,exclusion.status,chart.missing||condition.requiredInputMissing||exclusion.requiredInputMissing),condition,exclusion};
+function anchorOf(unit, chart) {
     const target = unit.anchors.palace.functionPalaceId, starId = unit.anchors.stars.find(s => s.role === 'host').starId;
     const cacheKey = `anchor:${target}:${starId}`;
     let anchor = chart.leafCache.get(cacheKey);
     if (!anchor) { anchor = evaluateSemanticCondition({ op: 'star_present', target, starId }, chart.facts).status; chart.leafCache.set(cacheKey, anchor); }
+    return anchor;
+}
+
+function intrinsic(unit, chart, trees = unit, overrides = EMPTY_MAP, constants = false, schoolGuard = false, hoaCarrierGuard = false, leafHook = null, opts = null) {
+    const natalUnit=unit.scope==='NATAL_RELATION'?unit:null;
+    const collectTrace = opts?.collectTrace ?? true;
+    const condition = opts?.preCondition ?? runTree(trees.condition, 'condition', chart, { overrides, constants, schoolGuard, hoaCarrierGuard, unitId: unit.unitId, natalUnit, leafHook, collectTrace });
+    const exclusion = opts?.preExclusion ?? runTree(trees.exclusion, 'exclusion', chart, { overrides, constants, schoolGuard, hoaCarrierGuard, unitId: unit.unitId, natalUnit, leafHook, collectTrace });
+    if(natalUnit)return {result:condition.invalid||exclusion.invalid?'NOT_EVALUABLE':classifyApplicability(condition.status,exclusion.status,chart.missing||condition.requiredInputMissing||exclusion.requiredInputMissing),condition,exclusion};
+    const anchor = opts?.anchor ?? anchorOf(unit, chart);
     const c = anchor === N || condition.status === N ? N : anchor === U || condition.status === U ? U : M;
     return { result: condition.invalid || exclusion.invalid ? 'NOT_EVALUABLE' : classifyApplicability(c, trees.exclusion === null ? null : exclusion.status, chart.missing), condition, exclusion };
 }
 
-function supports(tree, side, trace, path = '$', out = []) {
+function supports(tree, side, trace, path = '$', out = [], byPath = null) {
     if (!tree) return out;
-    const row = trace.find(r => r.path === path); if (!row) return out; out.push(row);
-    if (tree.item) supports(tree.item, side, trace, `${path}.item`, out);
-    for (const [i, n] of (tree.items ?? []).entries()) {
-        const child = trace.find(r => r.path === `${path}.items[${i}]`);
-        if (tree.op === 'and' && row.status === N && child?.status !== N || tree.op === 'or' && row.status === M && child?.status !== M) continue;
-        supports(n, side, trace, `${path}.items[${i}]`, out);
+    if (!byPath) {
+        byPath = new Map();
+        for (let i = 0; i < trace.length; i += 1) byPath.set(trace[i].path, trace[i]);
+    }
+    const row = byPath.get(path); if (!row) return out; out.push(row);
+    if (tree.item) supports(tree.item, side, trace, `${path}.item`, out, byPath);
+    if (tree.items) {
+        for (let i = 0; i < tree.items.length; i += 1) {
+            const childPath = `${path}.items[${i}]`;
+            const child = byPath.get(childPath);
+            if (tree.op === 'and' && row.status === N && child?.status !== N || tree.op === 'or' && row.status === M && child?.status !== M) continue;
+            supports(tree.items[i], side, trace, childPath, out, byPath);
+        }
     }
     return out;
 }
@@ -324,29 +489,134 @@ function evaluateApplicability(unitHandle, chartHandle, overlay) {
     const base = { unitId: data?.unit.unitId ?? null, result: 'NOT_EVALUABLE', determiningNodes: [], unresolved: [], maskedUnresolved: [], conventions: [], nonDecisiveConventions: [], peers: [],
         chartRef: chart?.chartRef ?? null, alternativeChecks: [], uncomputableAlternatives: [], errors: [] };
     if (!data || !chart) return freeze({ ...base, errors: [fault('/', 'UNPREPARED_INPUT')] });
+    const cache = overlay === null ? chart.appCache
+        : (overlay.leafHook === null && overlay.deferAuthority === true && (overlay.extraVariants === null || overlay.extraVariants === undefined) ? chart.deferAppCache : null);
+    if (cache !== null && unitHandle !== null && typeof unitHandle === 'object') {
+        const cached = cache.get(unitHandle);
+        if (cached !== undefined) return cached;
+    }
+    const cacheResult = res => {
+        if (cache !== null && unitHandle !== null && typeof unitHandle === 'object') cache.set(unitHandle, res);
+        return res;
+    };
     const { unit } = data;
     const missingCalculation = missingCalculationDependencies(data.dependencies, chart.chartRef);
-    if (missingCalculation.length) return freeze({...base, errors: missingCalculation.map(d => fault(`/chartRef/${d.key}`, 'CALCULATION_IDENTITY_UNAVAILABLE'))});
+    if (missingCalculation.length) return cacheResult(freeze({...base, errors: missingCalculation.map(d => fault(`/chartRef/${d.key}`, 'CALCULATION_IDENTITY_UNAVAILABLE'))}));
     const blockers = data.executionBlockers ?? unit.provenance.migration.blockers;
-    if (blockers.length || unit.provenance.migration?.disposition === 'BLOCKED_SOURCE_OR_DOMAIN') return freeze({ ...base, errors: blockers.map(code => fault('/provenance/migration/blockers', code)) });
+    if (blockers.length || unit.provenance.migration?.disposition === 'BLOCKED_SOURCE_OR_DOMAIN') return cacheResult(freeze({ ...base, errors: blockers.map(code => fault('/provenance/migration/blockers', code)) }));
     const leafHook = overlay?.leafHook ?? null;
-    const execute = (trees = unit, overrides = new Map(), constants = false) => intrinsic(unit, chart, trees, overrides, constants, data.schoolGuard === true, data.hoaCarrierGuard === true, leafHook);
-    const current = execute(); base.result = current.result;
+    const natalUnit = unit.scope === 'NATAL_RELATION' ? unit : null;
+    const schoolGuard = data.schoolGuard === true, hoaCarrierGuard = data.hoaCarrierGuard === true;
+    const anchor = natalUnit ? null : anchorOf(unit, chart);
+    const current = intrinsic(unit, chart, unit, EMPTY_MAP, false, schoolGuard, hoaCarrierGuard, leafHook, { collectTrace: true, anchor });
+    base.result = current.result;
     if(data.natalRelation&&(current.condition.requiredInputMissing||current.exclusion.requiredInputMissing))base.errors.push(fault('/chart/facts','NATAL_REQUIRED_FACT_MISSING'));
-    if (chart.missing) return freeze({ ...base, errors: [fault('/chart/input', 'REQUIRED_INPUT_MISSING')] });
+    if (chart.missing) return cacheResult(freeze({ ...base, errors: [fault('/chart/input', 'REQUIRED_INPUT_MISSING')] }));
     const trace = [...current.condition.trace, ...current.exclusion.trace];
-    for (const row of trace.filter(r => r.status === U && !['and', 'or', 'not'].includes(r.op))) {
-        const outcomes = [M, N].map(status => execute(unit, new Map([[key(row.side, row.path), status]])).result);
-        (outcomes.some(r => r !== current.result) ? base.unresolved : base.maskedUnresolved).push(row);
+    const anchorNoMatchValid = !natalUnit && anchor === N && !current.condition.invalid && !current.exclusion.invalid;
+    for (let ti = 0; ti < trace.length; ti++) {
+        const row = trace[ti];
+        if (row.status !== U || row.op === 'and' || row.op === 'or' || row.op === 'not') continue;
+        if (anchorNoMatchValid) {
+            base.maskedUnresolved.push(row);
+            continue;
+        }
+        const k = key(row.side, row.path);
+        const ov = new Map();
+        const sideOpts = row.side === 'condition'
+            ? { collectTrace: false, preExclusion: current.exclusion, anchor }
+            : { collectTrace: false, preCondition: current.condition, anchor };
+        ov.set(k, M);
+        let changed = intrinsic(unit, chart, unit, ov, false, schoolGuard, hoaCarrierGuard, leafHook, sideOpts).result !== current.result;
+        if (!changed) {
+            ov.set(k, N);
+            changed = intrinsic(unit, chart, unit, ov, false, schoolGuard, hoaCarrierGuard, leafHook, sideOpts).result !== current.result;
+        }
+        (changed ? base.unresolved : base.maskedUnresolved).push(row);
     }
     const sides = current.result === 'DOES_NOT_APPLY' ? ['condition'] : current.result === 'EXCLUDED' ? ['exclusion'] : ['condition', 'exclusion'];
     for (const side of sides) supports(unit[side], side, current[side].trace, '$', base.determiningNodes);
+    const condByStruct = new Map(), exclByStruct = new Map();
+    const condByRef = new Map(), exclByRef = new Map();
+    if ((getTreeFlags(unit.condition) & 4) === 0) {
+        condByRef.set(unit.condition, current.condition);
+        if (Object.isFrozen(unit.condition)) condByStruct.set(getStructuralKey(unit.condition), current.condition);
+    }
+    if ((getTreeFlags(unit.exclusion) & 4) === 0) {
+        exclByRef.set(unit.exclusion, current.exclusion);
+        if (Object.isFrozen(unit.exclusion)) exclByStruct.set(getStructuralKey(unit.exclusion), current.exclusion);
+    }
+    const runSideCached = (side, tree, byStruct, byRef, wantTrace) => {
+        if (tree === null) return NULL_TREE_RES;
+        if (wantTrace) {
+            let res = byRef.get(tree);
+            if (!res || res.trace === EMPTY_TRACE) {
+                res = runTree(tree, side, chart, { overrides: EMPTY_MAP, constants: true, schoolGuard, hoaCarrierGuard, unitId: unit.unitId, natalUnit, leafHook, collectTrace: true });
+                byRef.set(tree, res);
+            }
+            return res;
+        }
+        const sk = Object.isFrozen(tree) ? getStructuralKey(tree) : null;
+        let res = sk !== null ? byStruct.get(sk) : byRef.get(tree);
+        if (!res) {
+            res = runTree(tree, side, chart, { overrides: EMPTY_MAP, constants: true, schoolGuard, hoaCarrierGuard, unitId: unit.unitId, natalUnit, leafHook, collectTrace: false });
+            byRef.set(tree, res);
+            if (sk !== null) byStruct.set(sk, res);
+        }
+        return res;
+    };
+    const depMask = hoaCarrierGuard ? 3 : 1;
+    const staticBit = 1 << (1 | (schoolGuard ? 2 : 0) | (hoaCarrierGuard ? 4 : 0));
+    const evalCachedTrees = (trees, collectPlanTrace) => {
+        const wantCondTrace = collectPlanTrace && (getTreeFlags(trees.condition) & depMask) !== 0;
+        const wantExclTrace = collectPlanTrace && (getTreeFlags(trees.exclusion) & depMask) !== 0;
+        if (anchorNoMatchValid && !wantCondTrace && !wantExclTrace
+            && isStaticValid(trees.condition, staticBit)
+            && isStaticValid(trees.exclusion, staticBit)) {
+            return ANCHOR_NO_MATCH_RES;
+        }
+        const cRes = runSideCached('condition', trees.condition, condByStruct, condByRef, wantCondTrace);
+        const eRes = runSideCached('exclusion', trees.exclusion, exclByStruct, exclByRef, wantExclTrace);
+        return intrinsic(unit, chart, trees, EMPTY_MAP, true, schoolGuard, hoaCarrierGuard, leafHook, { preCondition: cRes, preExclusion: eRes, anchor });
+    };
     const decisive = new Set(), nonDecisive = new Set(), unknown = new Set();
     for (const experiment of data.plan) {
                 const { id, generated } = experiment;
+                if (anchorNoMatchValid && generated.status === 'ADMISSIBLE' && Object.isFrozen(experiment)) {
+                    let allSimpleValid = true;
+                    const variants = generated.variants;
+                    for (let vi = 0; vi < variants.length; vi += 1) {
+                        const trees = variants[vi];
+                        if ((schoolGuard && ((getTreeFlags(trees.condition) & depMask) !== 0 || (getTreeFlags(trees.exclusion) & depMask) !== 0))
+                            || !isStaticValid(trees.condition, staticBit)
+                            || !isStaticValid(trees.exclusion, staticBit)) {
+                            allSimpleValid = false;
+                            break;
+                        }
+                    }
+                    if (allSimpleValid) {
+                        let pair = ANCHOR_NO_MATCH_CHECK_CACHE.get(experiment);
+                        if (!pair) { pair = [null, null]; ANCHOR_NO_MATCH_CHECK_CACHE.set(experiment, pair); }
+                        const slot = schoolGuard ? 1 : 0;
+                        let cachedCheck = pair[slot];
+                        if (!cachedCheck) {
+                            const outcomes = variants.length === 1 ? SINGLE_DNA_OUTCOMES : variants.map(() => 'DOES_NOT_APPLY');
+                            cachedCheck = freeze({
+                                convention: id, alternative: experiment.alternative, side: experiment.side, path: experiment.path, alternativeMissing: experiment.alternativeMissing,
+                                ...(schoolGuard ? { scopes: experiment.scopes, alternativeOrdinal: experiment.alternativeOrdinal } : {}),
+                                status: 'ADMISSIBLE', results: outcomes, decisive: false, reason: generated.reason,
+                                ...(schoolGuard ? { dependencyTraces: EMPTY_ARR } : {}),
+                            });
+                            pair[slot] = cachedCheck;
+                        }
+                        base.alternativeChecks.push(cachedCheck);
+                        if (experiment.origin === 'PROJECT_CONVENTION') nonDecisive.add(id);
+                        continue;
+                    }
+                }
                 const check = { convention: id, alternative: experiment.alternative, side: experiment.side, path: experiment.path, alternativeMissing: experiment.alternativeMissing,
                     ...(data.schoolGuard ? { scopes: experiment.scopes, alternativeOrdinal: experiment.alternativeOrdinal } : {}) };
-                const executions = generated.variants.map(trees => execute(trees, new Map(), true));
+                const executions = generated.variants.map(trees => evalCachedTrees(trees, schoolGuard));
                 const outcomes = executions.map(r => r.result);
                 const computable = generated.status === 'ADMISSIBLE' && !outcomes.includes('NOT_EVALUABLE');
                 const changed = computable && outcomes.some(result => result !== current.result);
@@ -359,9 +629,14 @@ function evaluateApplicability(unitHandle, chartHandle, overlay) {
     }
     // Domain-contract path only: full-replacement trees of recorded reading alternatives the plan above could not bind (D8-L-AGREE/2).
     if (overlay?.extraVariants) base.extraVariantResults = overlay.extraVariants.map(v => ({ key: v.key,
-        result: execute({ condition: Object.hasOwn(v.tree, 'condition') ? v.tree.condition : unit.condition, exclusion: Object.hasOwn(v.tree, 'exclusion') ? v.tree.exclusion : unit.exclusion }, new Map(), true).result }));
-    base.conventions = [...decisive].sort();
-    base.nonDecisiveConventions = [...nonDecisive].filter(id => !decisive.has(id) && !unknown.has(id)).sort();
+        result: evalCachedTrees({ condition: Object.hasOwn(v.tree, 'condition') ? v.tree.condition : unit.condition, exclusion: Object.hasOwn(v.tree, 'exclusion') ? v.tree.exclusion : unit.exclusion }, false).result }));
+    base.conventions = decisive.size ? [...decisive].sort() : EMPTY_ARR;
+    if (nonDecisive.size) {
+        const filtered = [...nonDecisive].filter(id => !decisive.has(id) && !unknown.has(id)).sort();
+        base.nonDecisiveConventions = filtered.length ? filtered : EMPTY_ARR;
+    } else {
+        base.nonDecisiveConventions = EMPTY_ARR;
+    }
     if (base.result === 'APPLIES' && decisive.size) base.result = 'APPLIES_UNDER_CONVENTION';
     if(data.interpretationAllowed===false && ['APPLIES','APPLIES_UNDER_CONVENTION'].includes(base.result)){
         if(overlay?.deferAuthority){
@@ -380,10 +655,20 @@ function evaluateApplicability(unitHandle, chartHandle, overlay) {
         else{base.result='UNRESOLVED';base.errors.push(pendingError);}
     }
     if(overlay?.deferAuthority&&!base.domainOverlay)base.domainOverlay={interpretationAllowed:data.interpretationAllowed!==false,downgradeWouldApply:false,wave:data.wave===2?2:1,encodeStatus:unit.provenance.encodeStatus,authorityError:null};
-    return freeze(base);
+    if (base.determiningNodes.length === 0) base.determiningNodes = EMPTY_ARR;
+    if (base.unresolved.length === 0) base.unresolved = EMPTY_ARR;
+    if (base.maskedUnresolved.length === 0) base.maskedUnresolved = EMPTY_ARR;
+    if (base.peers.length === 0) base.peers = EMPTY_ARR;
+    if (base.alternativeChecks.length === 0) base.alternativeChecks = EMPTY_ARR;
+    if (base.uncomputableAlternatives.length === 0) base.uncomputableAlternatives = EMPTY_ARR;
+    if (base.errors.length === 0) base.errors = EMPTY_ARR;
+    return cacheResult(freeze(base));
 }
 
-const authorised = capability => activeDecisions(capability).size > 0 && inspectAuthority(capability) !== null;
+const authorised = capability => {
+    const report = inspectAuthority(capability);
+    return report !== null && Array.isArray(report.decisions) && report.decisions.length > 0;
+};
 
 /**
  * Domain-contract evaluation of ONE unit. Internal: accepted only when domainContracts/authority.js recognises `capability`
@@ -458,6 +743,7 @@ function evaluateBatch(handles, chartHandle, intrinsicFor) {
         rows.push(row); byId.set(data.unit.unitId, row);
     }
     const results = [];
+    const absenceCache = new Map();
     for (const { data, intrinsic } of rows) {
         const peers = [];
         for (const relation of data.relations) {
@@ -473,7 +759,15 @@ function evaluateBatch(handles, chartHandle, intrinsicFor) {
             let absenceProof=null;
             const absenceGuard=relation.absenceGuards?.[peerId];
             if(!other&&absenceGuard&&!absenceCalculationBlocked(absenceGuard,charts.get(chartHandle).chartRef)){
-                const guard=runTree(absenceGuard.condition,'condition',charts.get(chartHandle),{schoolGuard:true,hoaCarrierGuard:absenceGuard.hoaCarrierGuard===true,unitId:peerId});
+                const hoaGuard = absenceGuard.hoaCarrierGuard === true;
+                const ak = `${peerId}|${hoaGuard ? 1 : 0}`;
+                let cached = absenceCache.get(ak);
+                if (!cached || cached.condition !== absenceGuard.condition) {
+                    const guard = runTree(absenceGuard.condition, 'condition', charts.get(chartHandle), { schoolGuard: true, hoaCarrierGuard: hoaGuard, unitId: peerId });
+                    cached = { condition: absenceGuard.condition, guard };
+                    absenceCache.set(ak, cached);
+                }
+                const guard = cached.guard;
                 absenceProof={source:absenceGuard.source,status:guard.status,trace:guard.trace};
                 if(!guard.invalid&&!guard.requiredInputMissing&&guard.status===N)result='DOES_NOT_APPLY';
             }
