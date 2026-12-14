@@ -1,0 +1,14 @@
+{
+  "schema": "b3.p2-domain-decisions/1",
+  "id": "D4-SUMMARY-DFR/1",
+  "contract": "MDC-D4-SUMMARY/1",
+  "status": "PROPOSED_AWAITING_OWNER_ADOPTION",
+  "about": "Proposed Phase 5A bounded public traceable whole-chart structural summary over already-released units only, enforcing active D4_A + D4_ENTAILMENT_V1 + D4-SUMMARY-V1, full 6-section verifyUnitClaim, static-template editorial audit, and 6+1 axis parity.",
+  "decisions": [
+    {
+      "id": "D4-SUMMARY-V1",
+      "statement": "S1",
+      "title": "Traceable public structural evidence index across 6+1 axes (SYNTH-AX-01..07) and 7 themes over released units only (method NONE, scoring NONE, netting false, winner null, <= 256 KiB), separating neutral/mixed tags, auditing static templates under b3-release-policy/3, verifying all 6 sections via verifyUnitClaim, and replacing frontend client heuristics."
+    }
+  ]
+}
