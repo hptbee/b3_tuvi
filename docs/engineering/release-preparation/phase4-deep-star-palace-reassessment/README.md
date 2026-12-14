@@ -3,7 +3,7 @@
 > **Governance Lock (`INERT` / `WITHHELD`):** `status: "INERT"` | `publication: "WITHHELD"` | `editorialRelease: "WITHHELD"` | `interpretationAllowed: false` | `publicExposure: false` | `claimedReleasedDelta: 0` | `scoring: "NONE"` | `netting: false` | `winner: null` | `sourceAuthentication: "UNRESOLVED"` | `rights: "UNRESOLVED"` | `expertVerified: false`.
 
 - **Schema:** `b3.phase4-derived-cell-reassessment/1`
-- **Canonical `packageSha256`:** `e2fb1c6893bd6d7371808f9d8b7c86e8297077816f9b226f6d4ba60fa8013730`
+- **Canonical `packageSha256`:** `0d11413d95f1ec855128c10eec4871a30475ca14477740aecd89f0ae79b17a87`
 - **Artifact:** [`phase4-derived-cell-reassessment.v1.json`](./phase4-derived-cell-reassessment.v1.json)
 - **Deterministic Verifier:** [`verify.mjs`](./verify.mjs) (`--check` / `--write`)
 - **Pure Layer-3 Engine Module:** [`deepStarPalaceInteractions.js`](../../../../backend/src/interpretation/deepStarPalaceInteractions.js) (`b3.interpretation.deep-star-palace-interactions/1`)

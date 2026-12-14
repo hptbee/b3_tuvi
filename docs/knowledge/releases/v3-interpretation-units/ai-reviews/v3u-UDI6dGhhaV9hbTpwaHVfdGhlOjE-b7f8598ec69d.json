@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9hbTpwaHVfdGhlOjE",
+  "reviewedDigest": "b7f8598ec69d4c267f0d1af7e748d5398c3d2d1658ef184543a29457548e6381",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-14T01:39:56Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "publicContent.exclusionVi",
+          "text": "exclusionVi and sourceDisclosureVi refer to five registered Tứ Hóa tables while parenthetically enumerating four source traditions (Ming Toàn Thư, Qing Toàn Thư, Tân Biên, and modern Nam phái); noting explicitly that the fifth registered profile is the default runtime engine table (identical in rows to modern Nam phái with no separate classical source) would further tighten attribution."
+        }
+      ]
+    }
+  },
+  "summary": "Approved across all seven b3-ai-editorial-rubric/1 dimensions (zero HIGH/MEDIUM findings; one LOW precision note on fifth Tứ Hóa engine-table attribution). Every statement in publicContent faithfully matches J2-576, J2-578, J2-585, and J2-592..595,598 in derived-juan2.txt without invention or uncited claims, encodes zero claim from the corrupt preceding token in J2-585, and preserves both favourable polarity (天機同美好宜少年) and unsoftened adverse sinh ly polarity (加羊陀火鈴空劫耗忌，不克主生離). conditionVi and exclusionVi match the AST and MDC-CT13/1#OD-CT13-02, MDC-D3/1#L-10, and MDC-P2SETS/1 (P2-HAO, P2-KONG, P2-SISHA) cleanly: Dần/Thân co-occupancy geometry and Canh Kỵ non-collision (Thiên Đồng at Thìn/Tuất, Thiên Tướng at Tỵ/Hợi) hold across all charts; Đại Hao, Tiểu Hao, Hóa Kỵ, and the 7 supporting stars are clearly scoped as host-only (distinct from opposite-palace Quan Lộc UNRESOLVED guards for the 6 malefics); tam hợp (Phúc Đức, Thiên Di) non-evaluation is explicitly stated; HAO-B (Đại Hao only, Phá Quân excluded), KONG-B (Tuần Không / Triệt Lộ Không Vong not auto-included), external Tứ Hóa tables, Canh Kỵ disagreement (Thiên Đồng vs Thiên Tướng), and the minority Đà La reading of bare 忌 are all disclosed. Rule G non-prediction caution, neutral unverified-source disclosure, and UNRESOLVED authentication/rights statuses are cleanly preserved.",
+  "provenanceEvidence": "Independent Antigravity editorial review Conversation ID f8d95f7e15087ad03df500476b7e7429, profile carbon-high-editorial, model gemini-4-carbon-high, rubric b3-ai-editorial-rubric/1; inspected bundle .b3/ai-review/v3/v3u-UDI6dGhhaV9hbTpwaHVfdGhlOjE.json (bundle sha256 c15f6682f16764b7cde18ce491cd767c9e3e50c5f11d569ca72756a4066768ef, reviewedDigest b7f8598ec69d4c267f0d1af7e748d5398c3d2d1658ef184543a29457548e6381); cross-checked repo-relative primary sources docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:576,578,585,592-595,598, docs/knowledge/research/v3-p2-major-ct13-explicit/units.json, docs/planning/adoption/v2/CT13.ai-delegated.v2.json, docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json, docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json, docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_CT13.md, docs/planning/M3_DECISION_CONTRACT_D3.md, backend/src/knowledge/semantics/domainContracts/P2_DECISION_CONTRACT_SETS.md, backend/src/knowledge/tuHoa/profiles.v1.json, backend/src/data/tuviRing.json, backend/src/data/phuRing.json, docs/tuvi/RELEASE_GOVERNANCE_V2.md, and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

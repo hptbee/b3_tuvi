@@ -1,0 +1,75 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9hbTpwaHVfdGhlOjE",
+  "reviewedDigest": "b600cacbfdf2985e821509426333d99c2f08345605e447cf375a9be0f82199f6",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-14T01:29:27Z",
+  "decision": "rejected",
+  "summary": "Rejected due to MEDIUM defects on conditional_applicability and disputes_and_gaps (with supporting LOW observations on P2-KONG and external Tứ Hóa school attribution). While source_fidelity, polarity_preservation, vietnamese_accuracy, and unsupported_assertions pass (correctly encoding J2-585 天機同美好宜少年, J2-578 symmetry, J2-585 adverse six-malefic/Hao/Kỵ caveat, zero claim from corrupt 夫同同, and tam hợp non-evaluation), three contract/scope defects block release: (1) the revised exclusionVi parenthetical claims 'riêng Hóa Kỵ chỉ kiểm tra tại bản cung nên khi chỉ ở cung đối diện mà các bảng Tứ Hóa đồng thuận...', falsely implying Đại Hao/Tiểu Hao are checked in the opposite palace and that opposite-palace Tứ Hóa disagreement triggers UNRESOLVED; (2) P2-HAO-required HAO-B alternative (bare 耗 as Đại Hao only, Phá Quân excluded) is hidden behind a vague reference to 'cách hiểu khác'; and (3) L-10-required disclosures for bare 忌 (tables external to Juan 2 Toàn Thư, named Canh Kỵ school disagreement Thiên Đồng vs Thiên Tướng, and minority Đà La reading) are omitted.",
+  "provenanceEvidence": "Independent Antigravity editorial review Conversation ID f70e72180488552bb884c7b962bbff50, profile carbon-high-editorial, model gemini-4-carbon-high, rubric b3-ai-editorial-rubric/1; inspected bundle .b3/ai-review/v3/v3u-UDI6dGhhaV9hbTpwaHVfdGhlOjE.json (bundle sha256 5a1eabdebe40b134e52a5f2ff8e51e1b81a4714103693039b2da5e3fe7800ec0, reviewedDigest b600cacbfdf2985e821509426333d99c2f08345605e447cf375a9be0f82199f6); cross-checked repo-relative primary sources docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:576,578,585,592-595,598, docs/knowledge/research/v3-p2-major-ct13-explicit/units.json, docs/planning/adoption/v2/CT13.ai-delegated.v2.json, docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json, docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json, backend/src/knowledge/semantics/domainContracts/P2_DECISION_CONTRACT_SETS.md, docs/planning/M3_DECISION_CONTRACT_D3.md, and docs/knowledge/research/chinhtinh-decisions-2/RECOMMENDED_DECISIONS.md.",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.exclusionVi",
+          "text": "The revised final parenthetical states '(riêng Hóa Kỵ chỉ kiểm tra tại bản cung nên khi chỉ ở cung đối diện mà các bảng Tứ Hóa đồng thuận thì cũng không bị loại trừ hay giữ chưa phân giải)'. First, writing 'riêng Hóa Kỵ' right after '(cũng như Đại Hao, Tiểu Hao hay Hóa Kỵ)' implies Đại Hao and Tiểu Hao are evaluated in the opposite palace, whereas definition.exclusion.items[1] (opposite) checks only the six malefics; dai_hao, tieu_hao, and hoa_ky are all host-only (star_present at phu_the). Second, adding 'mà các bảng Tứ Hóa đồng thuận' implies opposite-palace table disagreement yields UNRESOLVED; under L-10 whole-tree evaluation hoa_ky is never checked in opposite(phu_the), and on real charts neither Canh carrier (thien_dong, thien_tuong) can co-occupy Dần/Thân with thai_am + thien_co."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.sourceExplanationVi",
+          "text": "MDC-P2SETS/1#P2-HAO (P2_DECISION_CONTRACT_SETS.md S5 and RECOMMENDED_DECISIONS.md HAO-A) requires disclosing the HAO-B alternative (bare 耗 read as Đại Hao only, with Phá Quân excluded) for J2-585 耗. sourceExplanationVi says only 'tồn tại cách hiểu khác giữa các trường phái' without stating what the alternative reading is."
+        },
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.exclusionVi",
+          "text": "MDC-D3/1#L-10 (M3_DECISION_CONTRACT_D3.md, RECOMMENDED_DECISIONS.md D3-B, M3-D3.adversarial-review.md §§24,29) mandates three disclosures for bare 忌 in J2-585 (耗忌): (1) that the Tứ Hóa stem tables are external to Juan 2 Toàn Thư, (2) the specific disputed cell/school disagreement (Canh Kỵ: Thiên Đồng vs Thiên Tướng) rather than an unnamed 'thiên can gây tranh chấp', and (3) the minority Đà La reading of bare 忌. All three are omitted."
+        },
+        {
+          "severity": "LOW",
+          "locator": "publicContent.exclusionVi",
+          "text": "servedUnder includes MDC-P2SETS/1#P2-KONG via J2-585 空劫; although ID-HAO-KONG.md restricts KONG-B (Tuần/Triệt) to 空亡 outside 空劫, adding an explicit KONG-B note would align with P2-SETS.adversarial-review.md S6 and other P2-KONG corpus units."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "publicContent.sourceDisclosureVi",
+          "text": "sourceDisclosureVi properly leaves source authentication unresolved and makes no rights claim, but per M3-D3.adversarial-review.md §24 should explicitly state that the registered Tứ Hóa tables come from outside Juan 2 Toàn Thư and attribute them by school."
+        }
+      ]
+    }
+  },
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
