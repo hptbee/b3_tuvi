@@ -24,7 +24,7 @@ const units = new WeakMap(), charts = new WeakMap();
 const expressions = new WeakMap();
 const M = 'MATCH', N = 'NO_MATCH', U = 'UNRESOLVED';
 const mainStarIds = listCatalogStars().filter(star => star.category === 'chinh_tinh').map(star => star.starId);
-const freeze = x => { if (x && typeof x === 'object') { Object.values(x).forEach(freeze); Object.freeze(x); } return x; };
+const freeze = x => { if (x && typeof x === 'object' && !Object.isFrozen(x)) { Object.values(x).forEach(freeze); Object.freeze(x); } return x; };
 const snapshot = value => snapshotData(value, { nodes: 65536, depth: 48, keys: 1024, string: 24000 });
 const fault = (path, code) => ({ path, code });
 const key = (side, path) => `${side}:${path}`;

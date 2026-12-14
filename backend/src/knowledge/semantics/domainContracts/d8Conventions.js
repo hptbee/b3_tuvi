@@ -61,7 +61,18 @@ export function notComputableFlags(view, { decisiveIds = new Set(), registryIds 
  *   huaAgree   the unit records HUA_AUSPICIOUS_ONLY / HOST_KY_NOT_COUNTED (needs D3-HUA-AGREE)
  *   disclosures notComputable entries no contract here can judge
  */
+const CLASSIFY_CACHE = new WeakMap(); // view -> { registry, active, result }; identity-checked so a different registry/active set never reuses a result
 export function classifyUnitConventions(view, registry, active) {
+    if (view !== null && typeof view === 'object') {
+        const hit = CLASSIFY_CACHE.get(view);
+        if (hit && hit.registry === registry && hit.active === active && hit.size === active.size) return hit.result;
+        const result = classifyUnitConventionsUncached(view, registry, active);
+        CLASSIFY_CACHE.set(view, { registry, active, size: active.size, result });
+        return result;
+    }
+    return classifyUnitConventionsUncached(view, registry, active);
+}
+function classifyUnitConventionsUncached(view, registry, active) {
     const regIds = activeRegistryIds(active);
     const inputs = [], notAdopted = new Set(), localIds = new Set(), disclosures = [];
     let huaX = false, huaAgree = false;
