@@ -228,12 +228,25 @@ export function verifyWave25Baseline75CohortsPlan() {
   const liveArt = JSON.parse(fs.readFileSync(artPath, 'utf8'));
   const liveBaseline = JSON.parse(fs.readFileSync(basePath, 'utf8'));
   assertCondition(
-    liveArt.candidates.length === 323 && liveArt.candidates.filter((c) => c.publication === 'released').length === 312,
-    'Live v3-release must keep 270/281 released',
-  );
-  assertCondition(
     JSON.stringify(liveBaseline.unitIds) === JSON.stringify(['P2:cu_mon:tu_tuc:1']),
     'Live v3TrineDisclosureBaseline.json must reflect Stage 2 shrink to [P2:cu_mon:tu_tuc:1]',
+  );
+  const liveReleasedIds = new Set(
+    liveArt.candidates.filter((c) => c.publication === 'released').map((c) => c.candidateId),
+  );
+  const liveCandidateIds = new Set(liveArt.candidates.map((c) => c.candidateId));
+  const liveBaselineWithheldIds = new Set(
+    liveBaseline.unitIds.map((uid) => `v3u-${Buffer.from(uid, 'utf8').toString('base64url')}`),
+  );
+  assertCondition(
+    Array.isArray(liveArt.candidates)
+      && liveArt.candidates.length >= 323
+      && liveReleasedIds.size >= 312
+      && art.candidates.every((c) => liveCandidateIds.has(c.candidateId))
+      && art.candidates
+        .filter((c) => c.publication === 'released' && !liveBaselineWithheldIds.has(c.candidateId))
+        .every((c) => liveReleasedIds.has(c.candidateId)),
+    'Live v3-release must monotonically preserve >= 312/323 released baseline',
   );
 
   const histArtRaw = execFileSync(
@@ -254,8 +267,8 @@ export function verifyWave25Baseline75CohortsPlan() {
     '7aee8de4 v3-release sha256 mismatch',
   );
   assertCondition(
-    sha256Lf(artRaw) === 'f0df20b8671c78bc8059ac675871a0aceec4abf55f7c48a7e729a577ff921562',
-    'live v3-release sha256 mismatch',
+    sha256Lf(artRaw) === 'ef5d375eab0352711b909735bff012ca9c45515ceabbdda77087d111d86473b2',
+    '73987577 v3-release sha256 mismatch',
   );
   assertCondition(sha256Lf(baseRaw) === doc.upstreamConsumption.v3TrineDisclosureBaselineSha256, 'baseline sha256 mismatch');
   assertCondition(baseline.unitIds.length === 75, 'v3TrineDisclosureBaseline.json must preserve all 75 entries');

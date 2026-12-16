@@ -222,13 +222,14 @@ test('B1: Bucket A (combo_36, combo_33, dingpin-08) surfaces Scope-005 holds clo
         }
     }
 
-    // Exclusion witness (combo_15 with sat/ky in TPTC) and calendar-uncertain fail-closed witness (even under simulatedScope006Gates!)
+    // Disputed 1971 (Tan) witness for combo_15 fails closed UNRESOLVED under 5-profile D-3 unanimity (unsupported exclusion removed in Phase 5B).
     const exclChart = castLocalChart({ year: 1971, month: 11, day: 15, hour: 16, gender: 1 }).normalizedChart;
     const exclRes = evaluateScope006FormationReadiness('combo_15', exclChart, {
         simulatedScope006Gates: SIM_ALL_SCOPE006,
     });
     assertLockedResult(exclRes);
-    assert.equal(exclRes.structuralStatus, 'EXCLUDED');
+    assert.equal(exclRes.structuralStatus, 'UNRESOLVED');
+    assert.ok(exclRes.reasonCodes.includes('D3_PROFILE_DISAGREEMENT'));
 
     const dinggui01ExclChart = castLocalChart({ year: 1970, month: 11, day: 15, hour: 20, gender: 1 }).normalizedChart;
     const dg01Res = evaluateScope006FormationReadiness('dinggui-01', dinggui01ExclChart, {
@@ -273,6 +274,34 @@ test('B2: all 24 candidates (Bucket A 3 + Bucket B 21) verify definitionDigestV1
     const seenFormationIds = new Set();
     let totalWitnesses = 0;
 
+    // Phase 5A frozen proposal digests superseded by Phase 5B catalog remediations (keeping scope-006-proposal.v1.json immutable).
+    const PHASE5B_REMEDIATED_CATALOG_DIGESTS = {
+        'W3-GATED-01-COMBO_15': {
+            phase4Digest: 'b5fb92da3c702b088725e4b048e7c1b89b7157f3ab7a8d23e6f4ca52c7b7a61d',
+            phase5bDigest: 'eb92adc9429cab4db0aef929d0ce82464d8ce5c220bfc12ddbbc4eb7638a5235',
+        },
+        'W3-GATED-03-COMBO_45': {
+            phase4Digest: 'edaf1a9fcad124f0d1c03a6bb9d3724c9a362fe4b0a1ae62247e1a26edc7f27a',
+            phase5bDigest: '7b771e66a40c5c0d8805faf7ea12cbe9d133eb50b01e0f8f2129eb10d08f0de9',
+        },
+        'W3-GATED-04-DINGGUI-01': {
+            phase4Digest: '57dac1c1756ac3c283a43909f3e113c72d38413f81056ec3a4af88add04fbc96',
+            phase5bDigest: 'ad587feb923828bb098d7cf3517bb5d4963008272c6b6ef8dc2b6628e5b6f4ea',
+        },
+        'W3-DISP-22-DINGGUI_08': {
+            phase4Digest: '3795f1378526ae760a65ec6fd2b168238cb9d596a28d00c66e8c8534db43373c',
+            phase5bDigest: 'e3d9e112bff03d3f5ae3c3d999b38ed2d650c4a113b8e81ba996d6cd4c3466fd',
+        },
+        'W3-DISP-23-DINGGUI_25': {
+            phase4Digest: '64053a2761c0f4b021bd1adc9202909b375ce89ba8060698611283b5cd5aa685',
+            phase5bDigest: '3337c3f6835ac209326fa40181a9a5db59aef61ba5cd64a2b3870c6e1f28f674',
+        },
+        'W3-DISP-24-DINGFU_02': {
+            phase4Digest: '96c00f7a60eae54f3fed96cddd27619200e534891c6b2f657a450bf033953df1',
+            phase5bDigest: '923dd2c708917583a3ea3bcafb655c80c82463586b26d9755cca7cd7cce3a7c5',
+        },
+    };
+
     for (const slug of slugs) {
         const pkg = loadCandidatePkg(slug);
         const wit = loadCandidateWitnesses(slug);
@@ -290,8 +319,15 @@ test('B2: all 24 candidates (Bucket A 3 + Bucket B 21) verify definitionDigestV1
         const def = ALL_CATALOG_DEFS.get(pkg.definitionRef.definitionId);
         assert.ok(def, `${slug} missing catalog definition ${pkg.definitionRef.definitionId}`);
         const expectedDigest = canonicalCatalogDigest(def);
-        assert.equal(pkg.definitionRef.definitionDigestV1, expectedDigest, `${slug} definitionRef.definitionDigestV1 mismatch`);
-        assert.equal(pkg.candidates[0].definitionDigestV1, expectedDigest, `${slug} candidates[0].definitionDigestV1 mismatch`);
+        const rem = PHASE5B_REMEDIATED_CATALOG_DIGESTS[pkg.definitionRef.definitionId];
+        if (rem) {
+            assert.equal(pkg.definitionRef.definitionDigestV1, rem.phase4Digest, `${slug} Phase 4 frozen definitionRef.definitionDigestV1 mismatch`);
+            assert.equal(pkg.candidates[0].definitionDigestV1, rem.phase4Digest, `${slug} Phase 4 frozen candidates[0].definitionDigestV1 mismatch`);
+            assert.equal(expectedDigest, rem.phase5bDigest, `${slug} Phase 5B remediated catalog digest mismatch`);
+        } else {
+            assert.equal(pkg.definitionRef.definitionDigestV1, expectedDigest, `${slug} definitionRef.definitionDigestV1 mismatch`);
+            assert.equal(pkg.candidates[0].definitionDigestV1, expectedDigest, `${slug} candidates[0].definitionDigestV1 mismatch`);
+        }
 
         const sourceErrs = verifySourceHashes(pkg);
         assert.deepEqual(sourceErrs, [], `${slug} source hash errors: ${JSON.stringify(sourceErrs)}`);
@@ -330,9 +366,12 @@ test('B2: all 24 candidates (Bucket A 3 + Bucket B 21) verify definitionDigestV1
 
             // Check simulated positive/negative readiness behavior per formation category:
             if (pkg.definitionRef.formationId === 'dinggui-08') {
-                // DINGGUI-08 candidate witness divergence is explicitly disclosed rather than hidden
+                // DINGGUI-08 CW-62 seating & +1/-1 branches stay UNRESOLVED until Owner adjudication
                 assert.ok(sim.witnessDivergenceNote?.includes('CANDIDATE_VS_CATALOG_SEATING_DIVERGENCE'));
-                assert.equal(sim.structuralStatus, 'DOES_NOT_APPLY');
+                assert.equal(sim.structuralStatus, w.kind === 'POSITIVE' ? 'UNRESOLVED' : 'DOES_NOT_APPLY');
+            } else if (pkg.definitionRef.formationId === 'dinggui-01') {
+                // DINGGUI-01 keeps undefined_set 吉星 fail-closed UNRESOLVED (hardcoded 7-star substitution removed)
+                assert.equal(sim.structuralStatus, w.kind === 'POSITIVE' ? 'UNRESOLVED' : 'DOES_NOT_APPLY', `${slug}:${w.witnessId}`);
             } else if (pkg.definitionRef.formationId === 'dingfu-02') {
                 // Disputed dual-route formation: POSITIVE hits W1_QUANSHU (APPLIES) vs TRUNG_CHAU (DOES_NOT_APPLY) -> CONTESTED
                 assert.equal(sim.structuralStatus, w.kind === 'POSITIVE' ? 'CONTESTED' : 'DOES_NOT_APPLY');
@@ -359,12 +398,14 @@ test('B2: all 24 candidates (Bucket A 3 + Bucket B 21) verify definitionDigestV1
         assert.equal(seenFormationIds.has(id), true, `Missing candidate directory for ${id}`);
     }
 
-    // Verify dinggui-08 canonical catalog AST works deterministically on CW-62 (POS) and CW-63 (NEG)
+    // Verify dinggui-08 canonical catalog AST evaluates +1/-1 seating branches deterministically while holding CW-62 UNRESOLVED
     const cw62 = castLocalChart({ year: 1960, month: 1, day: 4, hour: 16, gender: 1 }).normalizedChart;
     const cw63 = castLocalChart({ year: 1994, month: 5, day: 15, hour: 18, gender: 1 }).normalizedChart;
     const dg08Pos = evaluateScope006FormationReadiness('dinggui-08', cw62, { simulatedScope006Gates: SIM_ALL_SCOPE006 });
     const dg08Neg = evaluateScope006FormationReadiness('dinggui-08', cw63, { simulatedScope006Gates: SIM_ALL_SCOPE006 });
-    assert.equal(dg08Pos.schoolProfileStatuses.W1_QUANSHU, 'APPLIES');
+    assert.equal(dg08Pos.schoolProfileStatuses.W1_QUANSHU_MA_AN_MENH_PLUS1, 'APPLIES');
+    assert.equal(dg08Pos.schoolProfileStatuses.W1_QUANSHU_MA_AN_MENH_MINUS1, 'DOES_NOT_APPLY');
+    assert.equal(dg08Pos.structuralStatus, 'UNRESOLVED');
     assert.equal(dg08Neg.structuralStatus, 'DOES_NOT_APPLY');
 
     // Keep tai_loc_giap_ma:1 (dingfu-03) strictly WITHHELD / AI_NO_DECISION
@@ -435,11 +476,13 @@ test('B3: Wave-4 Bucket C prototypes (combo_32, combo_54, combo_59, combo_02, co
     assert.equal(c16Closed.structuralStatus, 'UNRESOLVED');
     assert.ok(c16Closed.reasonCodes.includes('BLOCKED_OPERAND:tu_hoa'));
 
+    // c16Stacked (1971 Tan) has disputed Tan Hoa Quyen across the 5 D-3 profiles -> UNRESOLVED (D3_PROFILE_DISAGREEMENT)
     const c16SimStacked = evaluateWave4BucketCPrototype('combo_16', c16Stacked, { simulatedScope006Gates: SIM_ALL_SCOPE006 });
     assertLockedResult(c16SimStacked);
-    assert.equal(c16SimStacked.structuralStatus, 'CONTESTED');
+    assert.equal(c16SimStacked.structuralStatus, 'UNRESOLVED');
+    assert.ok(c16SimStacked.reasonCodes.includes('D3_PROFILE_DISAGREEMENT'));
     assert.equal(c16SimStacked.schoolProfileStatuses.W1_QUANSHU, 'DOES_NOT_APPLY');
-    assert.equal(c16SimStacked.schoolProfileStatuses.T1_TAN_BIEN, 'APPLIES');
+    assert.equal(c16SimStacked.schoolProfileStatuses.T1_TAN_BIEN, 'UNRESOLVED');
 
     const c16SimSplit = evaluateWave4BucketCPrototype('combo_16', c16Split, {
         simulatedScope006Gates: { ...SIM_ALL_SCOPE006, d2Struct: false },

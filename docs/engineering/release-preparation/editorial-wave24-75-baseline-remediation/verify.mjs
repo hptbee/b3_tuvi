@@ -367,14 +367,27 @@ export function verifyWave24Editorial75Remediation() {
   const liveInputs = readV3Inputs(V3_LIBRARY, REPO_ROOT + path.sep);
   assertCondition(!liveInputs.revisionProblem, `live readV3Inputs revisionProblem: ${liveInputs.revisionProblem}`);
   assertCondition(
-    liveArtifact.candidates.length === 323 && liveArtifact.candidates.filter((c) => c.publication === 'released').length === 312,
-    'Live v3-release must keep 270/281 released',
-  );
-  assertCondition(
     JSON.stringify(liveBaseline.unitIds) === JSON.stringify(['P2:cu_mon:tu_tuc:1']),
     'Live v3TrineDisclosureBaseline.json must reflect Stage 2 shrink to [P2:cu_mon:tu_tuc:1]',
   );
   const packet = JSON.parse(inputs.packet);
+  const liveReleasedIds = new Set(
+    liveArtifact.candidates.filter((c) => c.publication === 'released').map((c) => c.candidateId),
+  );
+  const liveCandidateIds = new Set(liveArtifact.candidates.map((c) => c.candidateId));
+  const liveBaselineWithheldIds = new Set(
+    liveBaseline.unitIds.map((uid) => packet.records.find((r) => r.definition.unitId === uid)?.starId).filter(Boolean),
+  );
+  assertCondition(
+    Array.isArray(liveArtifact.candidates)
+      && liveArtifact.candidates.length >= 323
+      && liveReleasedIds.size >= 312
+      && artifact.candidates.every((c) => liveCandidateIds.has(c.candidateId))
+      && artifact.candidates
+        .filter((c) => c.publication === 'released' && !liveBaselineWithheldIds.has(c.candidateId))
+        .every((c) => liveReleasedIds.has(c.candidateId)),
+    'Live v3-release must monotonically preserve >= 312/323 released baseline',
+  );
   const ledger = v3AiReleaseEvaluator.readLedger(inputs.aiLedger);
   const byStar = new Map(packet.records.map((r) => [r.starId, r]));
   const artByStar = new Map(artifact.candidates.map((c) => [c.candidateId, c]));

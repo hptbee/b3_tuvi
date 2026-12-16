@@ -129,17 +129,32 @@ export function buildSuccessorV2Payload() {
     let { text } = readLfStrict(pin.path);
     if (pin.path === 'backend/src/knowledge/v3Release/v3-release.v1.json' && sha256Text(text) !== pin.lfSha256) {
       const liveV3 = JSON.parse(text);
-      assert(
-        Array.isArray(liveV3.candidates)
-          && liveV3.candidates.length === 1162
-          && liveV3.candidates.filter((c) => c.publication === 'released').length === 1151,
-        'Live v3-release.v1.json baseline count drift',
-      );
       text = execFileSync(
         'git',
         ['show', '32dcfedfc845aaa59cbf80f62dce639d4ea840b9:backend/src/knowledge/v3Release/v3-release.v1.json'],
         { cwd: REPO_ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
       ).replace(/\r\n/g, '\n');
+      const histV3 = JSON.parse(text);
+      const liveBaseline = JSON.parse(
+        fs.readFileSync(path.join(REPO_ROOT, 'backend/test/fixtures/v3TrineDisclosureBaseline.json'), 'utf8'),
+      );
+      const liveReleasedIds = new Set(
+        liveV3.candidates.filter((c) => c.publication === 'released').map((c) => c.candidateId),
+      );
+      const liveCandidateIds = new Set(liveV3.candidates.map((c) => c.candidateId));
+      const liveBaselineWithheldIds = new Set(
+        liveBaseline.unitIds.map((uid) => `v3u-${Buffer.from(uid, 'utf8').toString('base64url')}`),
+      );
+      assert(
+        Array.isArray(liveV3.candidates)
+          && liveV3.candidates.length >= 1162
+          && liveReleasedIds.size >= 1151
+          && histV3.candidates.every((c) => liveCandidateIds.has(c.candidateId))
+          && histV3.candidates
+            .filter((c) => c.publication === 'released' && !liveBaselineWithheldIds.has(c.candidateId))
+            .every((c) => liveReleasedIds.has(c.candidateId)),
+        'Live v3-release.v1.json baseline count drift',
+      );
     }
     const actualLf = sha256Text(text);
     assert(actualLf === pin.lfSha256, `LF SHA mismatch for ${pin.path}: expected ${pin.lfSha256}, got ${actualLf}`);

@@ -113,6 +113,12 @@ export const MAJOR_LEVELC_BASIS_SOURCE=Object.freeze({sourceId:'b3-major-star-re
 const supportingPhaToaiR2Pins = JSON.parse(readFileSync(new URL('./supporting-pha-toai-r2-context-registry-pins.v1.json', import.meta.url), 'utf8'));
 freeze(supportingPhaToaiR2Pins);
 export function supportingSuccessorFamily(unitId,digest){return supportingPhaToaiR2Pins.families.find(f=>Object.hasOwn(f.units,unitId)&&f.units[unitId]===digest)??null;}
+// EXP-4 additive re-authored supporting encodings (supporting-toan-thu-explicit-exp4-context-registry-pins.v1.json):
+// matched by id AND digest so frozen EXP23 pins and digests stay completely untouched.
+const supportingExp4Pins = JSON.parse(readFileSync(new URL('./supporting-toan-thu-explicit-exp4-context-registry-pins.v1.json', import.meta.url), 'utf8'));
+freeze(supportingExp4Pins);
+if(supportingExp4Pins.families.some(f=>f.sourceKind!=='TOAN_THU_J2'))throw Error('SUPPORTING_TOAN_THU_FAMILY_INVALID');
+export function supportingExp4Family(unitId,digest){return supportingExp4Pins.families.find(f=>Object.hasOwn(f.units,unitId)&&f.units[unitId]===digest)??null;}
 export function wave1Blocked(raw){return ['MIGRATION_PENDING','BLOCKED_RESEARCH'].includes(raw.encodeStatus);}
 export function wave1RelationDigest(){return wave1Pins.relations;}
 // interpretation-unit:3 validator: Ajv standalone code generated from schemas/common.v2 + interpretation-unit.v3 with the same
@@ -277,7 +283,7 @@ function checkedContext(input) {
     const familyR2=raw&&!family?quanLocR2Family(raw.unitId,rawDigest):null;
     // A palace-family (wave 5) successor resolves the same way (palace-successor-pins.v1.json, palaceSuccessors.js): id AND digest.
     const family3=raw&&!family?(familyR2??quanLocFamily(raw.unitId)):null, family4=raw&&!family?taiBachFamily(raw.unitId):null, family5=raw&&!family&&!family3&&!family4?(palaceSuccessorFamily(raw.unitId,rawDigest)??palaceFamily(raw.unitId)):null;
-    const supportingFamily=raw&&!family&&!family3&&!family4&&!family5?(supportingSuccessorFamily(raw.unitId,rawDigest)??supportingContextFamily(raw.unitId)):null;
+    const supportingFamily=raw&&!family&&!family3&&!family4&&!family5?(supportingExp4Family(raw.unitId,rawDigest)??supportingSuccessorFamily(raw.unitId,rawDigest)??supportingContextFamily(raw.unitId)):null;
     const majorCompFamily=raw&&!family&&!family3&&!family4&&!family5&&!supportingFamily?majorCompletionFamily(raw.unitId,rawDigest):null;
     const registration=family??family3??family4??family5??supportingFamily??majorCompFamily??{...pins,packetRef};
     const expectedUnitDigest=c.isolatedThatSat19===true&&raw?.unitId==='M3:menh:that_sat:09a'?ISOLATED_THAT_SAT_09A_UNIT_DIGEST:registration.units[raw?.unitId];

@@ -647,12 +647,28 @@ function executeReleasedSynthesisSync(birthInput, { v3Runtime, supportingRuntime
 }
 
 const NEVER_ACTIVATED_HOLD_PREFIXES = Object.freeze([
-    'MDC-D2/',
     'D2-FORMATION-AUTHORITY/',
-    'MDC-D4/',
     'D4-SYNTHESIS-METHOD/',
-    'MDC-D5/',
     'D5-VCD-BORROWING/',
+    'MDC-D4-SUMMARY/',
+    'MDC-D5-MENH-STRUCT/',
+    'MDC-D7-ASSESS/',
+]);
+
+const UNADOPTED_PROSE_OR_LEGACY_KEYS = Object.freeze(new Set([
+    'MDC-D2/1',
+    'MDC-D4/1',
+    'MDC-D5/1',
+    'MDC-D5/1#D5-VCD',
+    'MDC-D7/1',
+    'MDC-D7/1#D7',
+    'mdc-d7/1#d7-ln1',
+]));
+
+const UNTRUSTED_RUNTIME_HOLD_PREFIXES = Object.freeze([
+    'MDC-D2/',
+    'MDC-D4/',
+    'MDC-D5/',
     'MDC-D7/',
 ]);
 
@@ -669,7 +685,13 @@ const P2SETS_DECISION_KEYS = Object.freeze([
 ]);
 
 function isForbiddenHoldDecisionKey(key) {
-    return typeof key === 'string' && NEVER_ACTIVATED_HOLD_PREFIXES.some((prefix) => key.startsWith(prefix));
+    if (typeof key !== 'string') return false;
+    return UNADOPTED_PROSE_OR_LEGACY_KEYS.has(key)
+        || NEVER_ACTIVATED_HOLD_PREFIXES.some((prefix) => key.startsWith(prefix));
+}
+
+function isUntrustedRuntimeHoldKey(key) {
+    return typeof key === 'string' && UNTRUSTED_RUNTIME_HOLD_PREFIXES.some((prefix) => key.startsWith(prefix));
 }
 
 let cachedVerifiedLiveAdoptedSet = null;
@@ -729,7 +751,10 @@ export function deriveVerifiedLiveV3AuthoritySync(
                         rejectedSet.add(String(key));
                         continue;
                     }
-                    if (!isForbiddenHoldDecisionKey(key) && verifiedMasterSet.has(key)) {
+                    const allowRuntimeKey = !isForbiddenHoldDecisionKey(key)
+                        && verifiedMasterSet.has(key)
+                        && (v3Runtime === defaultV3Release || !isUntrustedRuntimeHoldKey(key));
+                    if (allowRuntimeKey) {
                         verifiedSet.add(key);
                     } else if (v3Runtime !== defaultV3Release || !canonicalRawSet.has(key)) {
                         rejectedSet.add(key);

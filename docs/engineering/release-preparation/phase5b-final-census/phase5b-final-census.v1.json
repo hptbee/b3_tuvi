@@ -1,0 +1,200 @@
+{
+  "schema": "b3.phase5b-final-census/1",
+  "mission": "PHASE_5B_ENGINEERING_COMPLETION_REGRESSION_ELIMINATION_AND_E2E_INTEGRATION",
+  "orchestration": "Anti1",
+  "baseMainSha": "ed133c7df43ff848b26796511cb1325f362fd775",
+  "branches": {
+    "ws1TestDebtClosure": {
+      "branch": "anti1/p5b-test-debt-closure",
+      "commitSha": "41e6a3fb54ec5e165aad64d2df74d6b8a8d98f80",
+      "reviewStatus": "PASS_0_CODE_DEFECTS"
+    },
+    "ws2FormationEngineCorrectness": {
+      "branch": "anti1/p5b-formation-engine-correctness",
+      "commitSha": "c20ad4c86bb7b5fb6fc30204695d2fca5de4cad6",
+      "reviewStatus": "NO_BLOCKING_FINDINGS"
+    },
+    "ws3FormationLifecycle": {
+      "branch": "anti1/p5b-formation-lifecycle",
+      "commitSha": "4af7e4d7732a7d104d824c50f96b41460b9649c0",
+      "reviewStatus": "NO_BLOCKING_FINDINGS"
+    },
+    "ws4Exp4Supporting": {
+      "branch": "anti1/p5b-exp4-supporting",
+      "commitSha": "c5e96e9d189ec76cafb626e23610926b5ebcf285",
+      "reviewStatus": "NO_BLOCKING_FINDINGS"
+    },
+    "ws5SynthesisTemporalFrontend": {
+      "branch": "anti1/p5b-synthesis-temporal-frontend",
+      "commitSha": "498d784e07a4d7572af6f93a660426e91906e526",
+      "reviewStatus": "NO_BLOCKING_FINDINGS"
+    },
+    "ws6IntegratedE2ePerfAndCensus": {
+      "branch": "anti1/p5b-e2e-perf-and-census",
+      "baseMergeSha": "a795450182db79e55f98dd56835b26ff3ed8d897"
+    }
+  },
+  "parallelCarbonIsolation": {
+    "openPrNumber": 1100,
+    "openPrBranch": "anti1/phase5c-domain-editorial-remediation",
+    "pr1100FileCount": 29,
+    "pr1100OverlapCount": 0,
+    "dockerDeferredUntouched": [
+      "backend/test/starRuntimePackaging.test.mjs",
+      "backend/test/v3PublicGateway.test.mjs"
+    ]
+  },
+  "testCensus": {
+    "backend": {
+      "baselineOnMain": {
+        "totalSuites": 545,
+        "passed": 505,
+        "failed": 40,
+        "nonDeferredFailed": 38,
+        "dockerDeferredFailed": 2
+      },
+      "afterWs1": {
+        "totalSuites": 545,
+        "passed": 543,
+        "failed": 2,
+        "nonDeferredFailed": 0,
+        "dockerDeferredFailed": 2
+      },
+      "finalIntegratedWs6": {
+        "runner": "node backend/scripts/runTests.mjs (TEST_JOBS=2)",
+        "addedSuitesCount": 5,
+        "addedSuites": [
+          "test/phase5bFormationEngineCorrectness.test.mjs",
+          "test/phase5bFormationLifecycleCompleteness.test.mjs",
+          "test/supportingExp4AdditiveReadiness.test.mjs",
+          "test/phase5bSynthesisTemporalD5Hardening.test.mjs",
+          "test/phase5bPerformanceAndCacheIsolation.test.mjs"
+        ],
+        "totalSuites": 550,
+        "completed": 550,
+        "passed": 548,
+        "failed": 2,
+        "nonDeferredFailed": 0,
+        "dockerDeferredFailed": 2,
+        "remainingFailedSuites": [
+          {
+            "file": "test/starRuntimePackaging.test.mjs",
+            "classification": "Explicitly deferred packaging or environment work (Docker DEFERRED under AGENTS.md)"
+          },
+          {
+            "file": "test/v3PublicGateway.test.mjs",
+            "classification": "Explicitly deferred packaging or environment work (Docker DEFERRED under AGENTS.md)"
+          }
+        ]
+      }
+    },
+    "frontend": {
+      "testFilesTotal": 103,
+      "testFilesPassed": 103,
+      "testsTotal": 1933,
+      "testsPassed": 1933,
+      "eslint": "PASS",
+      "viteBuild": "PASS (982ms)"
+    },
+    "cliAndGovernanceGates": {
+      "verifyLocalTest": "PASS (34/34)",
+      "buildV3ReleaseCheck": "PASS",
+      "checkStarLedgerAll": "PASS",
+      "reportSupportingCampaignTest": "PASS",
+      "buildChinhtinhCoverageCheck": "PASS",
+      "docsLinks": "PASS",
+      "gitDiffCheck": "PASS"
+    }
+  },
+  "syncedAuditDigests": {
+    "wave12ReportDigest": "a8c89c348232c80a6ce1545112d769bd11e2551bb1ceb5a663cde17c3e4c8e52",
+    "wave12CohortAuditDigest": "cbff8b3af1bed4b8c18998e636770cd53c57b6e9c726b7d2d1e44c08eff61f7a",
+    "wave24IntegrationArtifactSha256": "540d366e12bf351a9c91fbf688d830f21a8215d93725986ca5e2ebe0795ce6e4",
+    "wave25ReadinessArtifactSha256": "5aae55853979e58b21b8a19f117fd6587e9244201cb64e3ce06d92770e4f170f"
+  },
+  "performanceMetrics": {
+    "phase5bPerformanceAndCacheIsolation": {
+      "testsPassed": 5,
+      "testsTotal": 5,
+      "coldMs": 2411,
+      "warmBootMs": 678,
+      "warmMs": 8,
+      "repeated20ChartsMs": 243,
+      "heapDeltaMiB": 15.38,
+      "concurrentJobs": 12
+    },
+    "v3ChartReadingsParityAndPerf": {
+      "testsPassed": 4,
+      "testsTotal": 4,
+      "bootMs": 0,
+      "firstChartMs": 2323,
+      "secondChartMs": 241,
+      "warmChartMs": 7,
+      "menhMs": 3,
+      "palaceMs": 2
+    }
+  },
+  "nonDockerLocalE2E": {
+    "httpApi": {
+      "baseUrl": "http://127.0.0.1:3105",
+      "healthStatus": 200,
+      "healthMs": 4,
+      "legacyMeaningsStatus": 403,
+      "starsStatus": 200,
+      "supportingStarsStatus": 200,
+      "scenarioCount": 9,
+      "generateMsRange": [2, 28],
+      "v3ReadingsMsRange": [19, 118],
+      "v3ReadingsBytesRange": [4429, 21529],
+      "p3FormationPeersCountOn2005Witness": 2,
+      "uncertainYear2117Availability": "not_evaluable",
+      "negativeControlStatus": 400,
+      "crossChartIsolationEqual": true
+    },
+    "browser": {
+      "hubWebviewSubagent": {
+        "status": "BLOCKED",
+        "reason": "WEBVIEW_NOT_OPEN_IN_HUB_WINDOW",
+        "visitedOrigins": "none"
+      },
+      "playwrightChromiumFallback": {
+        "browser": "playwright-chromium",
+        "frontendOrigin": "http://127.0.0.1:5175",
+        "backendOrigin": "http://127.0.0.1:3105",
+        "desktopViewportFits1440x900": true,
+        "mobileViewportFits390x844": true,
+        "chart1Palaces": 12,
+        "chart1V3Status": 200,
+        "chart2VcdV3Status": 200,
+        "starReadingCollapsedGeneralKnowledgeVerified": true,
+        "elevenLayerHubTextLen": 13467,
+        "consoleErrorsCount": 0,
+        "pageErrorsCount": 0,
+        "http4xxCount": 0,
+        "http5xxCount": 0
+      }
+    }
+  },
+  "exp4Readiness": {
+    "reviewPacket": "docs/engineering/release-preparation/supporting-toan-thu-explicit-exp4-context-1/exp4-review-packet.v1.json",
+    "unitIds": [
+      "P2:huu_bat:menh:2",
+      "P2:huu_bat:menh:3",
+      "P2:ta_phu:no_boc:2"
+    ],
+    "frozenExp23Preserved": true,
+    "status": "INERT",
+    "publication": "WITHHELD",
+    "claimedReleasedDelta": 0
+  },
+  "statusDistinction": {
+    "IMPLEMENTED": "WS1..WS6 engineering remediations, 9-dimension formation lifecycle, EXP-4 preparation, D4/D5/temporal/11-layer hardening, perf & cache isolation, test debt closure.",
+    "TESTED": "548/550 backend suites PASS (2 Docker-deferred failures), 103/103 frontend files (1933/1933 tests) PASS, eslint & build PASS, CLI release/ledger/coverage/docs gates PASS, local HTTP & Playwright Chromium E2E PASS.",
+    "INERT": "MDC-SCOPE006-FORM/1, D4-SUMMARY-V1, D5-MENH-STRUCT-V1, D7-ASSESS-V1, EXP-4 units (P2:huu_bat:menh:2, P2:huu_bat:menh:3, P2:ta_phu:no_boc:2), and all new Wave 25/26 lifecycle/synthesis evaluators.",
+    "WITHHELD": "All newly prepared EXP-4 candidates, formation lifecycle prose, D4 public summaries, D5 borrowing, and D7 public temporal assessments remain WITHHELD pending editorial/Owner gates.",
+    "RELEASED": "Unchanged canonical baseline (v3-release.v1.json untouched; claimedReleasedDelta: 0).",
+    "RUNTIME_AUTHORIZED": "Existing live Scope-004 decisions on V1_BASE/V2_BASE only; pending Scope-006/D4/D5/D7 contracts stay closed.",
+    "SERVED": "Existing canonically released star/palace readings & authorized P3 peer formations served over local HTTP/UI with Cache-Control: no-store and 0 leaks.",
+    "DEPLOYED": "NOT_RUN (Docker, staging, deployment, M0, and M1 DEFERRED per AGENTS.md)."
+  }
+}

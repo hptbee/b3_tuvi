@@ -1,6 +1,6 @@
 // Compile-path invariant for P2 palace brightness leaves (MDC-P2BR/1 handoff, section 8). A P2 placement unit is schema
-// b3.interpretation-v3/3: it is validated by the generated /3 validator plus compile equality (p2Encoding.validateP2EncodedUnit via
-// p2Preparation.prepareV3P2Unit), never by validate.js, whose INVALID_SCHOOL_PROFILE rule for brightness/tu_hoa leaves applies only to the
+// b3.interpretation-v3/3: it is validated by the generated /3 validator plus compile equality (p2Encoding.validateAndCompileP2Placement
+// via p2Preparation.prepareV3P2Unit), never by validate.js, whose INVALID_SCHOOL_PROFILE rule for brightness/tu_hoa leaves applies only to the
 // reviewed /2 units. The /3 contract fixes binding.school = null and leaves node.schoolRef optional; brightness is decided later, by a
 // domain-contract leaf hook (Menh: MDC-D1-D6/1#D1; palace: MDC-P2BR/1#P2-BR) that reads the W2 approval from the capability.
 // Static and pure: no unit, record, pin or approval is created.
@@ -25,7 +25,8 @@ test('the P2 /3 contract fixes binding.school = null and keeps schoolRef optiona
     assert.ok(validator.includes('"school":{"type":"null"},"schoolBindingStatus":{"const":"UNSPECIFIED_IN_PACKET"}'), 'the /3 schema requires a null school');
     assert.ok(validator.includes('{"if":{"properties":{"op":{"const":"brightness"}},"required":["op"]},"then":{"required":["target","star","grades"]'),
         'a /3 brightness leaf requires target, star and grades, not schoolRef');
-    // Preparation validates with the /3 encoder path, not with validate.js.
-    assert.match(prep, /validateP2EncodedUnit\(input, context\)/);
+    // Preparation validates and compiles with the /3 encoder path, not with validate.js.
+    assert.match(encoder, /export function validateAndCompileP2Placement\(input, context\)[\s\S]*?if \(!schema\(unit\)\) fail\('SCHEMA_VIOLATION'\)/);
+    assert.match(prep, /validateAndCompileP2Placement\(input, context\)/);
     assert.doesNotMatch(prep, /validateInterpretationUnit/);
 });

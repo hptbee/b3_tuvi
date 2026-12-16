@@ -29,18 +29,22 @@ export {
 } from './catalogW1Ext.js';
 export {
     SHARED_LIFECYCLE_ENGINE_SCHEMA,
+    SHARED_CHART_LIFECYCLE_SCHEMA,
     CANONICAL_FORMATION_LIFECYCLE_STATES,
     LIFECYCLE_GOVERNANCE_LOCKS,
     SHARED_DECLARATIVE_PHASE_SPECS,
     computeCanonicalLifecycleState,
     evaluateDynamicFormationLifecycle,
+    evaluateChartFormationLifecycles,
 } from './lifecycleEngine.js';
 export {
     FORMATION_LIFECYCLE_METADATA_SCHEMA,
     FORMATION_LIFECYCLE_METADATA_23,
     FORMATION_LIFECYCLE_METADATA_W1_7,
     FORMATION_LIFECYCLE_SUMMARY_23,
+    FORMATION_LIFECYCLE_SUMMARY_W1_7,
     getFormationLifecycleMetadata,
+    getFormationLifecycleMetadataByDefinitionId,
     publicFormationLifecycleFor,
 } from './formationLifecycleMetadata.js';
 export { CACH_STATES, cachStateOf, analyzeFormationSet, FORMATION_EXCLUSIONS_V1, FORMATION_EXCLUSIONS_EXT_V2, FORMATION_PRIORITIES_V1 } from './structure.js';

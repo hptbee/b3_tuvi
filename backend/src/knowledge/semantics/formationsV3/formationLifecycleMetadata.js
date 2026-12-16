@@ -667,13 +667,37 @@ export const FORMATION_LIFECYCLE_SUMMARY_23 = deepFreeze({
     reinforcementPresent: FORMATION_LIFECYCLE_METADATA_23.filter((e) => e.reinforcement.present === true).length,
 });
 
+export const FORMATION_LIFECYCLE_SUMMARY_W1_7 = deepFreeze({
+    totalW1Pure: FORMATION_LIFECYCLE_METADATA_W1_7.length,
+    thanhCachPrimarySpanBacked: FORMATION_LIFECYCLE_METADATA_W1_7.filter((e) => e.thanhCach.status === 'SOURCE_BACKED_PRIMARY_SPAN').length,
+    phaCachUnresolved: FORMATION_LIFECYCLE_METADATA_W1_7.filter((e) => e.phaCach.status === 'UNRESOLVED_NO_PRIMARY_CLAUSE').length,
+    bienCachUnresolved: FORMATION_LIFECYCLE_METADATA_W1_7.filter((e) => e.bienCach.status === 'UNRESOLVED_NO_PRIMARY_CLAUSE').length,
+    cuuGiaiUnresolved: FORMATION_LIFECYCLE_METADATA_W1_7.filter((e) => e.cuuGiai.status === 'UNRESOLVED_NO_PRIMARY_CLAUSE').length,
+    reinforcementPresent: FORMATION_LIFECYCLE_METADATA_W1_7.filter((e) => e.reinforcement.present === true).length,
+});
+
 const LIFECYCLE_BY_ID = new Map([
     ...FORMATION_LIFECYCLE_METADATA_23.map((e) => [e.combinationId, e]),
     ...FORMATION_LIFECYCLE_METADATA_W1_7.map((e) => [e.combinationId, e]),
 ]);
 
+const LIFECYCLE_BY_DEF_ID = new Map();
+for (const entry of [...FORMATION_LIFECYCLE_METADATA_23, ...FORMATION_LIFECYCLE_METADATA_W1_7]) {
+    for (const defId of entry.definitionIds ?? []) {
+        if (!LIFECYCLE_BY_DEF_ID.has(defId)) {
+            LIFECYCLE_BY_DEF_ID.set(defId, entry);
+        }
+    }
+}
+
 export function getFormationLifecycleMetadata(formationId) {
     return typeof formationId === 'string' ? (LIFECYCLE_BY_ID.get(formationId) ?? null) : null;
+}
+
+export function getFormationLifecycleMetadataByDefinitionId(definitionId) {
+    return typeof definitionId === 'string'
+        ? (LIFECYCLE_BY_DEF_ID.get(definitionId) ?? LIFECYCLE_BY_ID.get(definitionId) ?? null)
+        : null;
 }
 
 export function publicFormationLifecycleFor(formationId) {

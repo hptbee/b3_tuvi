@@ -436,7 +436,12 @@ export const unitTests = [
     'test/major168Completion.test.mjs',
     'test/phase4TrineDisclosureReviewReady.test.mjs',
     'test/phase4FormationReleasePipeline.test.mjs',
+    'test/phase5bFormationEngineCorrectness.test.mjs',
     'test/phase4DeepStarPalaceInteractions.test.mjs',
+    'test/phase5bFormationLifecycleCompleteness.test.mjs',
+    'test/supportingExp4AdditiveReadiness.test.mjs',
+    'test/phase5bSynthesisTemporalD5Hardening.test.mjs',
+    'test/phase5bPerformanceAndCacheIsolation.test.mjs',
 ];
 
 // Files that assert a wall-clock budget. Under TEST_JOBS>1 they run alone, after the concurrent phase, so CPU contention
@@ -458,6 +463,8 @@ export const serialTests = [
     'test/v3ChartReadingsParityAndPerf.test.mjs',
     // Asserts wall-clock latency bounds (< 5000ms avgDefaultMs / avgOptInMs); run alone to avoid CPU contention.
     'test/anti3Wave24IntegrationAndQa.test.mjs',
+    // Asserts cold/warm perf budgets and heap stability without sibling CPU contention.
+    'test/phase5bPerformanceAndCacheIsolation.test.mjs',
     // Runs all 5 Wave 26 Phase 2 deterministic --check verifiers sequentially with --v8-pool-size=1.
     'test/wave26AdvancedPhase2Verifiers.test.mjs',
 ];

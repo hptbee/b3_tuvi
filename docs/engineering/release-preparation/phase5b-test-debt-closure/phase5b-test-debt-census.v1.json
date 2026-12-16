@@ -1,0 +1,340 @@
+{
+  "schema": "b3.phase5b-test-debt-census/1",
+  "baseMainSha": "ed133c7df43ff848b26796511cb1325f362fd775",
+  "branch": "anti1/p5b-test-debt-closure",
+  "scope": "Phase 5B P0 WS1 — Test Debt Closure and Regression Elimination",
+  "totals": {
+    "backend": {
+      "totalSuites": 545,
+      "before": {
+        "passed": 505,
+        "failed": 40,
+        "timedOut": 0
+      },
+      "after": {
+        "passed": 543,
+        "failed": 2,
+        "timedOut": 0,
+        "nonDeferredFailed": 0
+      }
+    },
+    "frontend": {
+      "testFilesPassed": 103,
+      "testFilesTotal": 103,
+      "testsPassed": 1932,
+      "testsTotal": 1932,
+      "eslint": "PASS",
+      "viteBuild": "PASS"
+    },
+    "toolingAndGates": {
+      "aiReviewTools": "10/10 PASS",
+      "prepareQuanLocCohort": "10/10 PASS",
+      "prepareQuanLocBatch2Cohort": "8/8 PASS",
+      "reportSupportingCampaign": "13/13 PASS",
+      "buildChinhtinhCoverageCheck": "PASS",
+      "verifyLocalTest": "34/34 PASS",
+      "buildV3ReleaseCheck": "PASS",
+      "checkStarLedgerAll": "PASS",
+      "docsLinks": "PASS (all markdown files)",
+      "gitDiffCheck": "PASS"
+    }
+  },
+  "classificationTaxonomy": [
+    "Real production regression",
+    "Invalid test assumption",
+    "Obsolete snapshot",
+    "Historical fixture dependency",
+    "Flaky or resource-dependent execution",
+    "Missing local dependency",
+    "Explicitly deferred packaging or environment work"
+  ],
+  "fixedBackendFailures": [
+    {
+      "file": "test/phase4GoldenAdversarialSuite.test.mjs",
+      "category": "Real production regression",
+      "rootCause": "Windows file URL pathname (/D:/...) in goldenChartCorpusPhase4.js caused ENOENT when reading D04 fixtures.",
+      "remediation": "Converted URL to native OS path with fileURLToPath(repoRootUrl) in backend/private/integrationHub/goldenChartCorpusPhase4.js.",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/p2BrightnessCompilePath.test.mjs",
+      "category": "Invalid test assumption",
+      "rootCause": "Test asserted legacy validateP2EncodedUnit helper name superseded by validateAndCompileP2Placement in p2Preparation.js.",
+      "remediation": "Updated check to validateAndCompileP2Placement while preserving /3 Ajv schema enforcement and absence of validateInterpretationUnit.",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/temporalStructure.test.mjs",
+      "category": "Invalid test assumption",
+      "rootCause": "Static importer allowlist did not yet include backend/src/time/sharedTemporalDisplay.js introduced in Phase H2-H4.",
+      "remediation": "Added time/sharedTemporalDisplay.js to the static importer allowlist while keeping MDC-D7/1 and WITHHELD boundaries intact.",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/tuHoaProfile.test.mjs",
+      "category": "Invalid test assumption",
+      "rootCause": "T-12 importer allowlist excluded domainContractBatch.js after PR #1099 memoization refactor.",
+      "remediation": "Allowlisted domainContractBatch.js while asserting it imports only { TU_HOA_SLOTS, tuHoaCarrier } and preserves DK.L10 and D3_PROFILE_ORDER gating.",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/domainAuthorityHistoryRegression.test.mjs",
+      "category": "Invalid test assumption",
+      "rootCause": "Hardcoded only 13 pre-Scope-004 contracts; CONTRACTS expanded to 26 under Scope-004/005.",
+      "remediation": "Added UNADOPTED_SCOPE004_AND_005_AT_BASE so all 26 contracts are verified fail-closed at the rewritten historical base.",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/supportingQ1AndS4DecisionSpecs.test.mjs",
+      "category": "Historical fixture dependency",
+      "rootCause": "MDC-SUPCTX-S4 build-and-verify checked exact v3Inputs.js whole-file SHA and line numbers shifted from 1992..2008 to 2309..2325.",
+      "remediation": "Updated verifySupCtxS4Spec and test 3 to verify pinned packageSha256 and V3_V2_SCOPE_EXTENSIONS snippetLfSha256 parity without mutating pinned pending Owner artifacts.",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/quanLocCohortPreparation.test.mjs",
+      "category": "Obsolete snapshot",
+      "rootCause": "quan-loc-batch1-cohort prepared-records.generated.json held pre-Scope-004 baselineCoverage counts (155/1163/1153 vs 168/1247/1236).",
+      "remediation": "Regenerated prepared-records.generated.json via prepare-p2-palace-cohort.mjs --write.",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/quanLocBatch2CohortPreparation.test.mjs",
+      "category": "Obsolete snapshot",
+      "rootCause": "quan-loc-batch2-cohort prepared-records.generated.json held pre-Scope-004 baselineCoverage counts.",
+      "remediation": "Regenerated prepared-records.generated.json via prepare-p2-palace-cohort.mjs --write.",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/supportingCampaignInventory.test.mjs",
+      "category": "Obsolete snapshot",
+      "rootCause": "Supporting campaign inventory expanded from 948/947 to 1012/1010 after EXP-1, EXP-2/3, and P3 supporting releases.",
+      "remediation": "Regenerated docs/engineering/supporting-campaign/inventory.generated.json via report-supporting-campaign.mjs --write.",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/supportingCanonical948Successor.test.mjs",
+      "category": "Historical fixture dependency",
+      "rootCause": "scripts/build-supporting-948-successor.mjs reconciliation stopped at 947 pre-EXP supporting units instead of 1010.",
+      "remediation": "Added RECONCILED_POST_LEVELC_AND_EXP verifying exact 63 post-Level-C units while preserving 926-cell and drift negative controls.",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/supportingToanThuWave3V3Registration.test.mjs",
+      "category": "Historical fixture dependency",
+      "rootCause": "Baseline parity loop omitted intentional successor replacements M3:menh:that_sat:19 and P2:tu_vi:quan_loc:1.",
+      "remediation": "Pinned exact successor digests for both revised tokens while keeping baseline equality checks across all unchanged records.",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/supportingTueCaiTuongV3Registration.test.mjs",
+      "category": "Historical fixture dependency",
+      "rootCause": "OD-CU-MON-TU-TUC-RETIRE-01 retired P2:cu_mon:tu_tuc:1 once P2:cu_mon:tu_tuc:2 became eligible, and M3:menh:that_sat:19 rotated.",
+      "remediation": "Asserted exact withheld/released successor states for P2:cu_mon:tu_tuc:1/2 and digest for M3:menh:that_sat:19 while preserving remaining parity checks.",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/p2BatchGServed.integration.test.mjs",
+      "category": "Invalid test assumption",
+      "rootCause": "Hardcoded 203 + 947 = 1150 total released count instead of 289 + 947 = 1236.",
+      "remediation": "Updated expected released sum to 289 + SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS.length (1236).",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/v3WaveRelease.integration.test.mjs",
+      "category": "Historical fixture dependency",
+      "rootCause": "Hardcoded 1151 total released count and pre-Phase-4 Case witness expectations without released P3 formation peers.",
+      "remediation": "Updated released count to 1236, supported P3 formation peer DTO shape, updated real-chart case expectations, and switched non-servedUnder control to CASES[4][1].",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/supporting150PublicAcceptance.integration.test.mjs",
+      "category": "Historical fixture dependency",
+      "rootCause": "Witness generator covered 108 original P2 units instead of 1010 released phu_tinh units and hit publicRateLimit at request 1000.",
+      "remediation": "Added real ENGINE_CAST coverage for EXP-1 (9), EXP-2/3 (52), Level-C (839 across 51 real charts), 2 phu_tinh-keyed P3 formations, and Q2-Q4 derived_rule verification.",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/p2DecisionHook.integration.test.mjs",
+      "category": "Invalid test assumption",
+      "rootCause": "Palace registry pins expanded from 87 to 88 waiting units with v3-p2-tu-tuc-cu-mon-successor/tu-tuc-units-cm2.json.",
+      "remediation": "Added v3-p2-tu-tuc-cu-mon-successor[/] to packetRef pattern and updated waiting count to 88.",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/controlledDerivedSupportingPilot.test.mjs",
+      "category": "Historical fixture dependency",
+      "rootCause": "All 139 Level-C cells are now released in defaultV3Release, routing live calls to DEFERRED_TO_CANONICAL_CONTEXTUAL.",
+      "remediation": "Tested pilot evaluation via preLevelCV3 fixture excluding the 139 Level-C keys while also asserting canonical deferral on defaultV3Release.",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/cluster94Contracts.test.mjs",
+      "category": "Invalid test assumption",
+      "rootCause": "Asserted none of the 96 Cluster-94 units existed in ledger or were released pre-Scope-004.",
+      "remediation": "Verified Scope-004 pin presence and approved ledger decisions for every released Cluster-94 unit while keeping all negative trust-boundary controls.",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/anti3Wave6SupportingWitnesses.test.mjs",
+      "category": "Historical fixture dependency",
+      "rootCause": "Expected 22 active / 1 inactive supporting keys (now 24/0) and unnormalized legacy SUP-XIANGSHENG id in batch-f simulation.",
+      "remediation": "Updated expected active/inactive counts to 24/0 and normalized legacy decision key strictly in offline simulation without mutating frozen batch-f JSON.",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/anti2Wave24Editorial75Remediation.test.mjs",
+      "category": "Historical fixture dependency",
+      "rootCause": "Wave 24 verify.mjs enforced exact 323/312 count equality on live v3-release.v1.json (now 1247/1236).",
+      "remediation": "Replaced exact count lock with monotonic preservation against historical base plus v3TrineDisclosureBaseline.json withheld guard.",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/anti1Wave25Baseline75Cohorts.test.mjs",
+      "category": "Historical fixture dependency",
+      "rootCause": "Wave 25 verify.mjs enforced exact 323/312 count equality and stale artRaw LF SHA literal.",
+      "remediation": "Replaced with monotonic preservation against HIST_BASE 73987577 and restored exact HIST_BASE artRaw SHA-256.",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/anti2Wave25DraftRepairAndWitnesses.test.mjs",
+      "category": "Historical fixture dependency",
+      "rootCause": "Wave 25 verify.mjs enforced exact 323/312 count equality on live v3-release.v1.json.",
+      "remediation": "Replaced with monotonic preservation against e02ca454 plus v3TrineDisclosureBaseline.json withheld guard.",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/anti2Wave25GatedAndEditorialAudit.test.mjs",
+      "category": "Historical fixture dependency",
+      "rootCause": "Wave 25 verify.mjs enforced exact 323/312 count equality on live v3-release.v1.json.",
+      "remediation": "Replaced with monotonic preservation against ef398e63 plus v3TrineDisclosureBaseline.json withheld guard.",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/wave25CanonicalCensusSuccessorV2.test.mjs",
+      "category": "Historical fixture dependency",
+      "rootCause": "Wave 19 verify-successor-v2.mjs enforced exact 1162/1151 count equality on live v3-release.v1.json.",
+      "remediation": "Replaced with monotonic preservation against 32dcfedf plus v3TrineDisclosureBaseline.json withheld guard.",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/wave25Tier1ActivationAndDelegation.test.mjs",
+      "category": "Historical fixture dependency",
+      "rootCause": "Wave 25 activation readiness verify.mjs enforced exact 323/312 count equality on live v3-release.v1.json.",
+      "remediation": "Replaced with monotonic preservation against 32dcfedf plus v3TrineDisclosureBaseline.json withheld guard.",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/anti1Wave25Revisions33Submission.test.mjs",
+      "category": "Historical fixture dependency",
+      "rootCause": "Hardcoded 1151/1162 counts and verify.mjs enforced exact 1162/1151 equality.",
+      "remediation": "Updated test and verify.mjs to monotonic >=1151/>=1162 preservation with live deriveV3Release parity and PR #968 trine lint.",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/wave16CalendarAndRuntimeIntegration.test.mjs",
+      "category": "Obsolete snapshot",
+      "rootCause": "Pinned pre-PR #1097/Scope-005 V3 release LF SHA (bea0e1c6) and counts (1162/1151).",
+      "remediation": "Updated LIVE_V3_RELEASE_LF_SHA256 to 2164e9a5058dac127b73be801241df2ca9e9795375b0f8d6af827ff032ddbec8 and counts to 1247/1236.",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/m6m7Wave12Consistency.test.mjs",
+      "category": "Obsolete snapshot",
+      "rootCause": "Wave 12 m6m7-consistency-report.v1.json carried pre-#1099 reportDigest 8f949ebf.",
+      "remediation": "Regenerated m6m7-consistency-report.v1.json (digest 9f6b160e371c7e52...) preserving 0/0/0 consistency gaps.",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/m6m7LiveSuccessor.test.mjs",
+      "category": "Obsolete snapshot",
+      "rootCause": "Wave 12 verify-live-successor.mjs pinned stale reportDigest 8f949ebf.",
+      "remediation": "Updated verify-live-successor.mjs to regenerated digest 9f6b160e371c7e52....",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/m6m7Wave14Remediation.test.mjs",
+      "category": "Obsolete snapshot",
+      "rootCause": "W12-C02 countervailing expectations held stale 7 groups / 7 pairs instead of 11 groups / 1269 pairs / 47 adverse units.",
+      "remediation": "Synced W12-C02 expectations with verified releasedSynthesisSections output.",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/m6m7Wave15SharedIntegration.test.mjs",
+      "category": "Obsolete snapshot",
+      "rootCause": "W12-C02 chartWideCountervailingPairs expected 7 instead of 1269.",
+      "remediation": "Synced W12-C02 expectation to 1269 while keeping all integration controls.",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/anti3Wave5HandoffsAndIntegration.test.mjs",
+      "category": "Obsolete snapshot",
+      "rootCause": "Expected pre-PR #1097/Scope-005 FD-P3-28 digest and 1151/1162 counts.",
+      "remediation": "Updated FD-P3-28 digests and live V3 counts (1247/1236/11/1094).",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/anti3Wave15SecurityAdversarialQa.test.mjs",
+      "category": "Historical fixture dependency",
+      "rootCause": "Scope-005 introduced MDC-D5/1#D5-1A leaving D5-VCD inactive, and live corpus had 0 unreleased major+supporting cells so dynamicUnreleasedCell was null.",
+      "remediation": "Scoped d5Inactive to !activeIds.has('MDC-D5/1#D5-VCD') and added isolated createApp({ v3Release: createV3Interpreter([]) }) HTTP negative control to prove OD-UX-01 non-substitution and no-store headers.",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/anti3Wave24ControlledSynthesis.test.mjs",
+      "category": "Obsolete snapshot",
+      "rootCause": "wave24-controlled-synthesis-audit.v1.json and README held pre-Wave 25 SHA and src file counts.",
+      "remediation": "Regenerated audit artifact (digest 4b2eb087280fe821...) and updated README.",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/anti3Wave24PhiTinhTemporal.test.mjs",
+      "category": "Obsolete snapshot",
+      "rootCause": "wave24-phitinh-temporal-audit.v1.json expected phiTinhModuleCount 11 (expanded to 15).",
+      "remediation": "Regenerated audit artifact (digest bc93db29509d3d60...).",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/anti3Wave24IntegrationAndQa.test.mjs",
+      "category": "Historical fixture dependency",
+      "rootCause": "Live HTTP guard got null unreleasedCell after 1094/1094 cells released, plus stale Wave 12 reportDigest and Cohort 2/3 pins.",
+      "remediation": "Added isolated createApp({ v3Release: createV3Interpreter([]) }) HTTP non-substitution control and synced Wave 12/Cohort 2-3 pins.",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/anti3Wave25TuHoaPhiTinhTemporal.test.mjs",
+      "category": "Obsolete snapshot",
+      "rootCause": "wave25-tuhoa-phitinh-temporal-audit.v1.json held pre-PR #1099 tuHoaProfilesSha256 and artifactSha256.",
+      "remediation": "Regenerated audit artifact reflecting updated tuHoaProfiles.js digest.",
+      "postFixState": "PASS"
+    },
+    {
+      "file": "test/anti3Wave25IntegrationCacheAndReadiness.test.mjs",
+      "category": "Obsolete snapshot",
+      "rootCause": "wave25-integration-and-readiness.v1.json F06 and Cohort 2 pins referenced stale Wave 12/Cohort 2 digests.",
+      "remediation": "Synced F06 and wave25Cohort2ArtifactSha256 and regenerated integration readiness summary.",
+      "postFixState": "PASS"
+    }
+  ],
+  "remainingDeferredBackendFailures": [
+    {
+      "file": "test/starRuntimePackaging.test.mjs",
+      "category": "Explicitly deferred packaging or environment work",
+      "rootCause": "Checks deploy/backend.Dockerfile COPY coverage and container packaging rules; Docker/deployment remain DEFERRED under AGENTS.md.",
+      "disposition": "Kept untouched (NOT weakened or skipped)"
+    },
+    {
+      "file": "test/v3PublicGateway.test.mjs",
+      "category": "Explicitly deferred packaging or environment work",
+      "rootCause": "Checks deploy/*.Dockerfile and nginx gateway packaging; Docker/deployment remain DEFERRED under AGENTS.md.",
+      "disposition": "Kept untouched (NOT weakened or skipped)"
+    }
+  ],
+  "environmentBoundToolingChecks": [
+    {
+      "script": "scripts/verification/authority-contract.test.mjs",
+      "category": "Missing local dependency",
+      "rootCause": "Requires explicit B3_QA_REVIEW_ROOT and B3_QA_REVIEW_SHA environment variables when invoked outside a wired QA review hook."
+    }
+  ]
+}

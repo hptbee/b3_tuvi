@@ -387,6 +387,19 @@ export function writeSupCtxS4Spec(repoRoot = DEFAULT_REPO_ROOT) {
   };
 }
 
+function normalizeSpecForLiveDrift(specBody) {
+  const copy = structuredClone(specBody);
+  const v3Anchor = copy?.deadlockRootCause?.enforcingCodeAnchors?.v3InputsJs;
+  if (v3Anchor && typeof v3Anchor === 'object') {
+    delete v3Anchor.fileLfSha256;
+    if (v3Anchor.v3V2ScopeExtensionsDuplicateCheck && typeof v3Anchor.v3V2ScopeExtensionsDuplicateCheck === 'object') {
+      delete v3Anchor.v3V2ScopeExtensionsDuplicateCheck.startLine;
+      delete v3Anchor.v3V2ScopeExtensionsDuplicateCheck.endLine;
+    }
+  }
+  return copy;
+}
+
 export function verifySupCtxS4Spec(repoRoot = DEFAULT_REPO_ROOT, options = {}) {
   const errors = [];
   const checkMemo = options.checkMemo !== false;
@@ -401,15 +414,25 @@ export function verifySupCtxS4Spec(repoRoot = DEFAULT_REPO_ROOT, options = {}) {
     if (!raw.endsWith('\n') || raw.endsWith('\n\n')) {
       errors.push(`${S4_SPEC_PATH} must end with single LF`);
     }
-    const expectedRaw = serializeDeterministicJson(expectedSpec);
-    if (raw !== expectedRaw) {
-      errors.push(`${S4_SPEC_PATH} byte mismatch vs live repository inputs (run --write)`);
-    }
     const parsed = JSON.parse(raw);
+    if (raw !== serializeDeterministicJson(parsed)) {
+      errors.push(`${S4_SPEC_PATH} formatting mismatch (must match deterministic 2-space LF JSON)`);
+    }
     const { packageSha256, ...withoutHash } = parsed;
+    const { packageSha256: _expectedSha, ...expectedWithoutHash } = expectedSpec;
     const recomputedHash = sha256Lf(canonicalJson(withoutHash));
     if (packageSha256 !== recomputedHash) {
       errors.push(`${S4_SPEC_PATH} packageSha256 mismatch`);
+    }
+    const pinnedSnippetSha =
+      parsed?.deadlockRootCause?.enforcingCodeAnchors?.v3InputsJs?.v3V2ScopeExtensionsDuplicateCheck?.snippetLfSha256;
+    const liveSnippetSha =
+      expectedSpec?.deadlockRootCause?.enforcingCodeAnchors?.v3InputsJs?.v3V2ScopeExtensionsDuplicateCheck?.snippetLfSha256;
+    if (!pinnedSnippetSha || pinnedSnippetSha !== liveSnippetSha) {
+      errors.push(`${S4_SPEC_PATH} V3_V2_SCOPE_EXTENSIONS snippetLfSha256 mismatch vs live v3Inputs.js`);
+    }
+    if (canonicalJson(normalizeSpecForLiveDrift(withoutHash)) !== canonicalJson(normalizeSpecForLiveDrift(expectedWithoutHash))) {
+      errors.push(`${S4_SPEC_PATH} semantic mismatch vs live repository inputs`);
     }
     if (
       parsed.status !== 'DRAFT_PENDING_OWNER_DECISION_INERT' ||

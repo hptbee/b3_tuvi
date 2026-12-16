@@ -17,6 +17,11 @@ const digest=text=>createHash('sha256').update(text.replaceAll('\r\n','\n')).dig
 const HISTORICAL_REWRITTEN_AT_BASE=Object.freeze(['MDC-D8/1','MDC-D1-D6/1','MDC-D3/1','MDC-D8A/1','MDC-P2SETS/1']);
 const UNADOPTED_MAJOR_AND_TEMPORAL_AT_BASE=Object.freeze(['MDC-P2BR/1','MDC-D2/1','MDC-D4/1','MDC-D7/1']);
 const UNADOPTED_SUPPORTING_AT_BASE=Object.freeze(['MDC-SUPBR/1','MDC-SUPCTX/1','MDC-SUPGRP/1','MDC-SUPSET/1']);
+const UNADOPTED_SCOPE004_AND_005_AT_BASE=Object.freeze([
+ 'MDC-P2-HAO/1','MDC-COSTAR/1','MDC-SUPBR-EXT/1','MDC-SPEC-AUX-VAR/1','MDC-LEVELC/1',
+ 'MDC-D2P3/1','MDC-D5/1','MDC-SUPCTX-S4/1','MDC-CT13/1','MDC-LEVELC-MAJOR/1','MDC-D4-ENTAIL/1','MDC-D3-TUHOA/1','MDC-TINHHE-DERIVED/1',
+ 'MDC-SCOPE006-FORM/1'
+]);
 
 test('accepted ancestry with rewritten record and pin history grants no active public domain decision',()=>{
  const trustedBase=makeTrustedBase({repoRoot:root,revision:rewritten});
@@ -32,10 +37,10 @@ test('accepted ancestry with rewritten record and pin history grants no active p
  assert.equal(activeDecisions(loaded.capability).size,0);
  assert.deepEqual([...activeDecisions(loaded.capability)],[]);
  assert.deepEqual(inspectAuthority(loaded.capability).decisions,[]);
- const allExpectedAtBase=[...HISTORICAL_REWRITTEN_AT_BASE,...UNADOPTED_MAJOR_AND_TEMPORAL_AT_BASE,...UNADOPTED_SUPPORTING_AT_BASE];
+ const allExpectedAtBase=[...HISTORICAL_REWRITTEN_AT_BASE,...UNADOPTED_MAJOR_AND_TEMPORAL_AT_BASE,...UNADOPTED_SUPPORTING_AT_BASE,...UNADOPTED_SCOPE004_AND_005_AT_BASE];
  assert.deepEqual(Object.keys(loaded.report.contracts),CONTRACTS.map(c=>c.id),'loaded report contracts must match CONTRACTS registry order');
- assert.deepEqual(Object.keys(loaded.report.contracts).sort(),[...allExpectedAtBase].sort(),'all five historical rewritten contracts, four unadopted major/temporal contracts, and four unadopted supporting contracts must be present');
- const unadoptedAtBase=new Set([...UNADOPTED_MAJOR_AND_TEMPORAL_AT_BASE,...UNADOPTED_SUPPORTING_AT_BASE]);
+ assert.deepEqual(Object.keys(loaded.report.contracts).sort(),[...allExpectedAtBase].sort(),'all five historical rewritten contracts, four unadopted major/temporal contracts, four unadopted supporting contracts, and thirteen unadopted Scope-004/005 contracts must be present');
+ const unadoptedAtBase=new Set([...UNADOPTED_MAJOR_AND_TEMPORAL_AT_BASE,...UNADOPTED_SUPPORTING_AT_BASE,...UNADOPTED_SCOPE004_AND_005_AT_BASE]);
  for(const [id,contract] of Object.entries(loaded.report.contracts)){
   assert.equal(contract.adopted,false,`${id} must remain unadopted`);
   assert.deepEqual(contract.decisions,[],`${id} must grant zero decisions`);

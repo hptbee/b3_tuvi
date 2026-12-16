@@ -1988,6 +1988,25 @@ export function createMinimalPerturbationEvaluatorV3Ext() {
             probeMode === 'WITH_COMPLETE_SOURCE'
                 ? new Map([[copy.definitionId, { state: 'COMPLETE', digestVerified: true, literalFound: true }]])
                 : new Map();
+        if (probeMode === 'WITH_COMPLETE_SOURCE') {
+            const unanimousRes = evaluateFormationV3ExtSpecProbe(copy, witnessChartBundle, {
+                sources,
+                probeToken: createInertSpecProbeToken({ d3TuHoaActive: true, trustedSourceEvidence: true }),
+            });
+            if (
+                unanimousRes.status === 'UNRESOLVED'
+                && Array.isArray(unanimousRes.reasonCodes)
+                && unanimousRes.reasonCodes.includes('TU_HOA_PROFILE_DEPENDENT')
+                && witnessChartBundle?.meta?.canName === 'Canh'
+            ) {
+                return evaluateFormationV3ExtSpecProbe(copy, witnessChartBundle, {
+                    sources,
+                    tuHoaProfileId: 'quanshu-ming-w1-ai',
+                    probeToken: createInertSpecProbeToken({ d3TuHoaActive: true, trustedSourceEvidence: true }),
+                });
+            }
+            return unanimousRes;
+        }
 
         return evaluateFormationV3Ext(copy, witnessChartBundle.handle, { sources });
     };

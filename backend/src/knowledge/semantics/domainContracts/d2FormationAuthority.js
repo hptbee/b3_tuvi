@@ -32,6 +32,159 @@ export const D2P3_TIER1_ALLOWLIST = deepFreeze({
     'FD-V55A': '3d6aa31077f2a0d57d98af6b4bf862d84609b1511d8b115840f54df2bdeef9f5',
 });
 
+const canonicalDefDigest = (def) => {
+    if (!def || typeof def !== 'object') return null;
+    if (Object.hasOwn(def, 'definitionDigestV1')) {
+        const { definitionDigestV1: _omit, ...core } = def;
+        return definitionDigestV1(core);
+    }
+    return definitionDigestV1(def);
+};
+
+export const SCOPE006_DECISION_KEYS = Object.freeze([
+    DK.S6_D2P3_EXT,
+    DK.S6_D2P5_HOIHOP,
+    DK.S6_D2P7_PREFACE,
+    DK.S6_D2P8_OPS,
+    DK.S6_D1_MENH,
+    DK.S6_D3_NATAL,
+    DK.S6_SP01_KONG,
+    DK.S6_EXT07_OFFSET,
+]);
+
+export const SCOPE006_BANNED_CONVENTIONS = Object.freeze(['CONV-CHIEU-ZONE', 'CONV-HOP-CHIEU-ZONE']);
+
+/**
+ * Exact (definitionId, definitionDigestV1) allowlists per Scope-006 capability key.
+ * All 8 Scope-006 keys remain INERT unless active in AUTHORITY_V2 via a genuine pinned record.
+ * dinggui-08 (CW-62) is intentionally held out of S6-D2P3-EXT and S6-EXT07-OFFSET pending explicit Owner adjudication.
+ */
+export const SCOPE006_KEY_ALLOWLISTS = deepFreeze({
+    [DK.S6_D2P3_EXT]: {
+        'W3-DISP-20-PATTERNS_21': '50568125cc75946dc7ca0e6dc1a9cb8e54ca3dd8d128f0119acad3ef01fff533',
+        'W3-DISP-21-PATTERNS_27': 'a102942432fa022e5068b14f43dc8f4c7a6221774e18147b5b6a14faa779ad53',
+        'W3-DISP-23-DINGGUI_25': '3337c3f6835ac209326fa40181a9a5db59aef61ba5cd64a2b3870c6e1f28f674',
+        'W3-DISP-24-DINGFU_02': '923dd2c708917583a3ea3bcafb655c80c82463586b26d9755cca7cd7cce3a7c5',
+        'W3-PURE-06-DINGFU-03': '838244b8092337f42eb37c62aaac8bea5e9112c13ff40155d7f67688a359d3f8',
+    },
+    [DK.S6_D2P5_HOIHOP]: {
+        'FD-P3-27': 'a39e3b5bb621b6f1aba0df8c7deb5ebf7f5e890cfb69bc961a6ef869100e9170',
+        'FD-06': 'c9714811b304290bb480d3ca90409b366ad02749f9b28c793b0411d4a9805672',
+    },
+    [DK.S6_D2P7_PREFACE]: {
+        'FD-03': 'ddb6ef350f536b8304349d445d5b6655b750c76cfa32a1f35ab026b47b4f8b52',
+        'FD-P3-33': '21c6f26c122365b4ea306871bd76958ee5236af111fdc9e299c882bc3d658ea6',
+        'W3-DISP-24-DINGFU_02': '923dd2c708917583a3ea3bcafb655c80c82463586b26d9755cca7cd7cce3a7c5',
+        'W3-P5B-MINGW1-COMBO_58': 'f01978bf6a28471ae60b196884719956d0816eadfc2fc228fd57f2cc26333e0c',
+    },
+    [DK.S6_D2P8_OPS]: {
+        'W3-GATED-01-COMBO_15': 'eb92adc9429cab4db0aef929d0ce82464d8ce5c220bfc12ddbbc4eb7638a5235',
+        'W3-GATED-02-COMBO_44': '6fd0861b1c04743166cb6265e48bca501464c9e1ece89eaf1bb285efd1ef10be',
+        'W3-GATED-04-DINGGUI-01': 'ad587feb923828bb098d7cf3517bb5d4963008272c6b6ef8dc2b6628e5b6f4ea',
+        'W3-GATED-07-DINGPIN-05': '337006f2a0baac340b65fd156f404c937a3b265fe6ce6fc3fe3513c472c4ba9c',
+        'W3-GATED-09-DINGPIN-08': 'a7f2f96340842f05ad33f42e3271d88dcbb68f2f64a501377c28361c5294fad6',
+        'W3-P5B-MINGW1-COMBO_57': '28062df1caf0e409c74558c6d20c916fc09559281e48ebf7137056f3cca40a84',
+        'W3-P5B-MINGW1-COMBO_58': 'f01978bf6a28471ae60b196884719956d0816eadfc2fc228fd57f2cc26333e0c',
+    },
+    [DK.S6_D1_MENH]: {
+        'W3-GATED-05-DINGGUI-22': 'cba82aac6c4faf416802c4be6b7417dcef3acd88e7b019f17224b71408df573b',
+        'W3-GATED-08-DINGPIN-06': '194b8c0df144001b639f7e6e105e1a48247d908190f1e2413ef436cbeb90f0b9',
+        'W3-P5B-MINGW1-COMBO_58': 'f01978bf6a28471ae60b196884719956d0816eadfc2fc228fd57f2cc26333e0c',
+    },
+    [DK.S6_D3_NATAL]: {
+        'W3-GATED-01-COMBO_15': 'eb92adc9429cab4db0aef929d0ce82464d8ce5c220bfc12ddbbc4eb7638a5235',
+        'W3-GATED-02-COMBO_44': '6fd0861b1c04743166cb6265e48bca501464c9e1ece89eaf1bb285efd1ef10be',
+        'W3-GATED-05-DINGGUI-22': 'cba82aac6c4faf416802c4be6b7417dcef3acd88e7b019f17224b71408df573b',
+        'W3-GATED-09-DINGPIN-08': 'a7f2f96340842f05ad33f42e3271d88dcbb68f2f64a501377c28361c5294fad6',
+        'W3-DISP-23-DINGGUI_25': '3337c3f6835ac209326fa40181a9a5db59aef61ba5cd64a2b3870c6e1f28f674',
+        'W3-P5B-MINGW1-COMBO_57': '28062df1caf0e409c74558c6d20c916fc09559281e48ebf7137056f3cca40a84',
+        'W3-P5B-MINGW1-COMBO_58': 'f01978bf6a28471ae60b196884719956d0816eadfc2fc228fd57f2cc26333e0c',
+    },
+    [DK.S6_SP01_KONG]: {
+        'W3-GATED-03-COMBO_45': '7b771e66a40c5c0d8805faf7ea12cbe9d133eb50b01e0f8f2129eb10d08f0de9',
+        'W3-GATED-04-DINGGUI-01': 'ad587feb923828bb098d7cf3517bb5d4963008272c6b6ef8dc2b6628e5b6f4ea',
+        'W3-GATED-06-DINGPIN-01': '4abe93d75d5792dca7014e48a30b2245f9fd078fc6f650770617e10354b709d5',
+    },
+    [DK.S6_EXT07_OFFSET]: {
+        'W3-DISP-24-DINGFU_02': '923dd2c708917583a3ea3bcafb655c80c82463586b26d9755cca7cd7cce3a7c5',
+    },
+});
+
+export function isScope006CapabilityAuthorized(decisionKey, definition, authority = null, ctx = {}) {
+    if (!SCOPE006_DECISION_KEYS.includes(decisionKey)) return false;
+    if (!definition || typeof definition !== 'object' || !isStr(definition.definitionId)) return false;
+    if (ctx.usage !== undefined && ctx.usage !== 'source_bound') return false;
+    if (definition.usage !== undefined && definition.usage !== 'source_bound') return false;
+    if (ctx.isD5TuTuc === true || definition.formationId === 'combo_32' || definition.definitionId === 'FD-02') return false;
+    if (ctx.brContest === true || ctx.nonMenhBrightness === true || ctx.hasBreakingOrBeneficUndefinedSet === true) return false;
+    if (decisionKey === DK.S6_SP01_KONG && ctx.markersKnown !== true) return false;
+    const convs = Array.isArray(ctx.conventions) ? ctx.conventions : [];
+    if (convs.some((c) => SCOPE006_BANNED_CONVENTIONS.includes(c))) return false;
+    const ops = opsOf([definition.condition ?? null, definition.exclusion ?? null, definition.readings ?? [], definition.exclusions ?? [], definition.schoolProfiles ?? null]);
+    for (const banned of SCOPE006_BANNED_CONVENTIONS) if (ops.has(`convention:${banned}`)) return false;
+    if (!v2ActiveStagedKeys(authority).has(decisionKey)) return false;
+    const table = SCOPE006_KEY_ALLOWLISTS[decisionKey];
+    const expected = Object.hasOwn(table, definition.definitionId) ? table[definition.definitionId] : null;
+    if (!expected) return false;
+    return canonicalDefDigest(definition) === expected;
+}
+
+export function evaluateScope006AuthorityGates({
+    definition,
+    authority = null,
+    markersKnown = false,
+    brContest = false,
+    nonMenhBrightness = false,
+    hasBreakingOrBeneficUndefinedSet = false,
+    isD5TuTuc = false,
+    conventions = [],
+    usage = 'source_bound',
+} = {}) {
+    const activeKeys = v2ActiveStagedKeys(authority);
+    const ops = opsOf([definition?.condition ?? null, definition?.exclusion ?? null, definition?.readings ?? [], definition?.exclusions ?? [], definition?.schoolProfiles ?? null]);
+    const failClosedReasons = [];
+    for (const banned of SCOPE006_BANNED_CONVENTIONS) {
+        if (ops.has(`convention:${banned}`) || (Array.isArray(conventions) && conventions.includes(banned))) {
+            failClosedReasons.push(`CONVENTION_PERMANENTLY_UNAPPROVED:${banned}`);
+        }
+    }
+    if (hasBreakingOrBeneficUndefinedSet) failClosedReasons.push('UNDEFINED_SET_BREAKING_OR_BENEFIC_BLOCKED');
+    if (brContest) failClosedReasons.push('BR_CONTEST_UNRESOLVED');
+    if (nonMenhBrightness) failClosedReasons.push('NON_MENH_BRIGHTNESS_BLOCKED');
+    if (markersKnown !== true) failClosedReasons.push('MARKERS_KNOWN_FALSE');
+    if (isD5TuTuc || ops.has('no_major') || definition?.formationId === 'combo_32' || definition?.definitionId === 'FD-02') {
+        failClosedReasons.push('D5_TU_TUC_OUT_OF_SCOPE');
+    }
+    const perKey = {};
+    for (const k of SCOPE006_DECISION_KEYS) {
+        const allowlisted = isStr(definition?.definitionId)
+            && Object.hasOwn(SCOPE006_KEY_ALLOWLISTS[k], definition.definitionId)
+            && canonicalDefDigest(definition) === SCOPE006_KEY_ALLOWLISTS[k][definition.definitionId];
+        const keyActive = activeKeys.has(k);
+        const authorized = isScope006CapabilityAuthorized(k, definition, authority, {
+            markersKnown,
+            brContest,
+            nonMenhBrightness,
+            hasBreakingOrBeneficUndefinedSet,
+            isD5TuTuc,
+            conventions,
+            usage,
+        });
+        perKey[k] = { keyActive, allowlisted, authorized };
+    }
+    const anyAuthorized = Object.values(perKey).some((x) => x.authorized);
+    return deepFreeze({
+        definitionId: isStr(definition?.definitionId) ? definition.definitionId : null,
+        definitionDigestV1: definition ? canonicalDefDigest(definition) : null,
+        authorized: anyAuthorized && failClosedReasons.length === 0,
+        perKey,
+        failClosedReasons: uniq(failClosedReasons),
+        publication: PUBLICATION,
+        interpretation: INTERPRETATION_HOLD,
+        interpretationAllowed: false,
+    });
+}
+
 /** True iff usage is source_bound, MDC-D2P3/1#D2P-3 is active in AUTHORITY_V2, definition is a full frozen definition with readings whose definitionDigestV1 matches the exact allowlist, and formulaComparison is not CONFLICT. */
 export function isD2P3Tier1Allowed(definition, authority = null, { usage = 'source_bound' } = {}) {
     if (usage !== 'source_bound') return false;

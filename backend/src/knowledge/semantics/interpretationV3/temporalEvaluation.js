@@ -345,18 +345,24 @@ function releasedTemporalUnitIds() {
             .map(c => Buffer.from(c.candidateId.slice(4), 'base64url').toString('utf8')).filter(id => id.startsWith('temporal:')).sort();
     } catch { return null; }
 }
-function clauseReadiness(natal, request, candidateId) {
+function clauseReadiness(natal, request, candidateId, authority = null) {
+    const pointerAdoption = candidateId === 'P7-T01' && authority !== null
+        ? d7ConventionAdoption('LUU_THAI_TUE_QUANSHU_YEAR_BRANCH', 'NOT_ADOPTED', authority)
+        : 'NOT_ADOPTED';
+    const readinessOptions = pointerAdoption === 'OWNER_ADOPTED'
+        ? { pointerAuthorityAdoption: 'OWNER_ADOPTED' }
+        : null;
     try {
-        const x = buildTemporalClauseReadiness(natal.temporal, request, candidateId, null);
-        return { candidateId, contractReadiness: x.contractReadiness, calculationReadiness: x.calculationReadiness, predicateReadiness: x.predicateReadiness,
+        const x = buildTemporalClauseReadiness(natal.temporal, request, candidateId, null, readinessOptions);
+        return { candidateId, ...(x.pointerAuthorityAdoption === 'OWNER_ADOPTED' ? { pointerAuthorityAdoption: 'OWNER_ADOPTED' } : {}), contractReadiness: x.contractReadiness, calculationReadiness: x.calculationReadiness, predicateReadiness: x.predicateReadiness,
             executionReadiness: x.executionReadiness, publicationReadiness: x.publicationReadiness, reasons: [...x.reasons] };
     } catch { return { candidateId, contractReadiness: 'UNAVAILABLE', calculationReadiness: 'BLOCKED', predicateReadiness: 'BLOCKED',
         executionReadiness: 'DENIED', publicationReadiness: 'WITHHELD', reasons: ['TEMPORAL_CLAUSE_SOURCE_UNAVAILABLE'] }; }
 }
-function proseOf(natal, r, thaiTueRequest) {
+function proseOf(natal, r, thaiTueRequest, authority = null) {
     const released = releasedTemporalUnitIds();
     const gapCode = released === null ? 'RELEASE_ARTIFACT_UNAVAILABLE' : released.length ? 'RELEASED_CLAUSE_EVALUATOR_NOT_AUTHORIZED' : 'NO_RELEASED_TEMPORAL_CLAUSE';
-    const clauses = { LUU_THAI_TUE: [clauseReadiness(natal, thaiTueRequest, 'P7-T01')], ANNUAL_STARS: [clauseReadiness(natal, annualRequest(r), 'P7-T05')] };
+    const clauses = { LUU_THAI_TUE: [clauseReadiness(natal, thaiTueRequest, 'P7-T01', authority)], ANNUAL_STARS: [clauseReadiness(natal, annualRequest(r), 'P7-T05', authority)] };
     const targets = ['DAI_VAN', 'TIEU_VAN', 'LUU_THAI_TUE', 'LUU_NIEN', 'DAI_VAN_TU_HOA', 'ANNUAL_TU_HOA', 'ANNUAL_STARS', 'OVERLAYS', 'SIGNALS'];
     return { items: [], releasedTemporalClauseCount: released?.length ?? 0, eventDating: 'NO_EXACT_EVENT_DATES',
         gaps: targets.map(target => ({ target, gapCode, candidateClauses: clauses[target] ?? [] })) };
@@ -401,7 +407,7 @@ export function buildTemporalEvaluation(handle, rawRequest, options = {}) {
     ];
     const overlayList = overlays(natal, pointers);
     const signals = signalsOf(layers, decade, annual, overlayList, candidates);
-    const prose = proseOf(natal, r, thaiTue.request);
+    const prose = proseOf(natal, r, thaiTue.request, authority);
     const content = {
         schemaVersion: TEMPORAL_EVALUATION_VERSION,
         natal: { chartId: `natal:${natal.revision}`, revision: natal.revision },

@@ -7,6 +7,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { canonicalJson } from '../backend/src/knowledge/stars/starContent.js';
 import { SUPPORTING_LEVELC_COHORTS } from '../backend/src/knowledge/v3Release/supportingLevelCCohorts.js';
+import {
+  SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS,
+  SUPPORTING_TOAN_THU_EXPLICIT_EXP23_UNIT_IDS,
+  tokenOf,
+} from '../backend/src/knowledge/v3Release/v3Content.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const INPUT_PINS = Object.freeze({
@@ -94,14 +99,35 @@ export function reconcileLiveSupportingRelease(liveRelease, { wave19, wave20, gr
   const levelCSet = new Set(levelCCells);
   const levelCUnitsCount = SUPPORTING_LEVELC_COHORTS.reduce((sum, c) => sum + c.unitIds.length, 0);
   const expectedPostLevelCAddedCells = [...new Set([...expectedPostS004AddedCells, ...levelCCells])].sort();
-  requireThat(
+  if (
     liveSum.units === histSum.units + 33 + 41 + levelCUnitsCount
+      && liveSum.cells.length === histSum.cells.length + expectedPostLevelCAddedCells.length
+      && JSON.stringify(addedCells) === JSON.stringify(expectedPostLevelCAddedCells)
+      && liveSum.cells.filter((c) => !levelCSet.has(c)).every((c) => !wave20Cells.has(c))
+  ) {
+    return { mode: 'RECONCILED_POST_LEVELC', historical: histSum, live: liveSum, tier1AddedCells: expectedTier1Cells, explicitS004AddedCells: explicitS004Cells, levelCAddedCells: levelCCells };
+  }
+  const postLevelCSupportingUnits = [
+    ...SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS,
+    ...SUPPORTING_TOAN_THU_EXPLICIT_EXP23_UNIT_IDS,
+    'P3:formation:phu_bat_giap_menh:1',
+    'P3:formation:xuong_khuc_giap_menh:1',
+  ];
+  const liveReleasedGridCandidates = new Map(
+    (liveRelease?.candidates ?? [])
+      .filter((item) => item?.publication === 'released' && gridStars.has(item.publicContent?.starId))
+      .map((item) => [item.candidateId, item]),
+  );
+  const postLevelCPresent = postLevelCSupportingUnits.every((unitId) => liveReleasedGridCandidates.has(tokenOf(unitId)));
+  requireThat(
+    postLevelCPresent
+      && liveSum.units === histSum.units + 33 + 41 + levelCUnitsCount + postLevelCSupportingUnits.length
       && liveSum.cells.length === histSum.cells.length + expectedPostLevelCAddedCells.length
       && JSON.stringify(addedCells) === JSON.stringify(expectedPostLevelCAddedCells)
       && liveSum.cells.filter((c) => !levelCSet.has(c)).every((c) => !wave20Cells.has(c)),
     'current release differs from historical census; explicit reconciliation required',
   );
-  return { mode: 'RECONCILED_POST_LEVELC', historical: histSum, live: liveSum, tier1AddedCells: expectedTier1Cells, explicitS004AddedCells: explicitS004Cells, levelCAddedCells: levelCCells };
+  return { mode: 'RECONCILED_POST_LEVELC_AND_EXP', historical: histSum, live: liveSum, tier1AddedCells: expectedTier1Cells, explicitS004AddedCells: explicitS004Cells, levelCAddedCells: levelCCells, expAddedUnitsCount: postLevelCSupportingUnits.length };
 }
 export function readPinnedInputs(root = ROOT) {
   const docs = {};

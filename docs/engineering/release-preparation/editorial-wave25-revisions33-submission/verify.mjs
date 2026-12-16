@@ -212,16 +212,28 @@ export function verifyWave25Revisions33Submission() {
 
   // Live HEAD closure verification (0 hard failures, 0 new offenders under PR #968 lint)
   const liveArtifact = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8'));
+  const liveBaseline = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'backend/test/fixtures/v3TrineDisclosureBaseline.json'), 'utf8'));
+  const liveReleasedIds = new Set(
+    liveArtifact.candidates.filter((c) => c.publication === 'released').map((c) => c.candidateId),
+  );
+  const liveCandidateIds = new Set(liveArtifact.candidates.map((c) => c.candidateId));
+  const liveBaselineWithheldIds = new Set(
+    liveBaseline.unitIds.map((uid) => `v3u-${Buffer.from(uid, 'utf8').toString('base64url')}`),
+  );
   assertCondition(
-    liveArtifact.candidates.length === 1162
-      && liveArtifact.candidates.filter((c) => c.publication === 'released').length === 1151,
-    'Live v3-release 270/323 count drift',
+    Array.isArray(liveArtifact.candidates)
+      && liveArtifact.candidates.length >= 1162
+      && liveReleasedIds.size >= 1151
+      && artifact.candidates.every((c) => liveCandidateIds.has(c.candidateId))
+      && artifact.candidates
+        .filter((c) => c.publication === 'released' && !liveBaselineWithheldIds.has(c.candidateId))
+        .every((c) => liveReleasedIds.has(c.candidateId)),
+    'Live v3-release must monotonically preserve >= 1151/1162 released baseline',
   );
   const liveInputs = readV3Inputs(V3_LIBRARY, REPO_ROOT + path.sep);
   assertCondition(!liveInputs.revisionProblem, `live readV3Inputs revisionProblem: ${liveInputs.revisionProblem}`);
   const liveByStar = new Map(JSON.parse(liveInputs.packet).records.map((r) => [r.starId, r]));
   const liveCandidates = liveArtifact.candidates.map((c) => liveByStar.get(c.candidateId));
-  const liveBaseline = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'backend/test/fixtures/v3TrineDisclosureBaseline.json'), 'utf8'));
   const livePrF = trineFindingsWith(liveCandidates, liveBaseline.unitIds, pr968TrineDisclosureOf);
   assertCondition(livePrF.hard.length === 0 && livePrF.newOffenders.length === 0, 'Live PR #968 trine lint must yield 0 hard + 0 new');
   const candidates = artifact.candidates.map((c) => byStar.get(c.candidateId));

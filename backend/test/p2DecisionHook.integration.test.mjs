@@ -74,19 +74,19 @@ test('this branch: the real records at the pinned accepted base keep D8-REG and 
     for (const k of P2_REACHABLE_DECISION_KEYS) assert.equal(active.has(k), false, k);
 });
 
-test('registered palace units wait only in pending decision packets (decisions-2, batch E-H/G1/G2/G3/BR1/WHB, and NOD), each on P2-reachable keys; every other packet waits on none', () => {
+test('registered palace units wait only in pending decision packets (decisions-2, batch E-H/G1/G2/G3/BR1/WHB, CM2, and NOD), each on P2-reachable keys; every other packet waits on none', () => {
     const pins = JSON.parse(readRepo('backend/src/knowledge/semantics/interpretationV3/palace-registry-pins.v1.json'));
     let n = 0; const waiting = [];
     for (const f of pins.families) for (const u of JSON.parse(readRepo(f.packetRef)).units) {
         const keys = palacePendingDecisions(u); n++;
         if (keys.length) {
-            assert.match(f.packetRef, /-units-d2[/]|v3-p2-batch-[efgh]-units[/]|v3-p2-tat-ach-units-g1[/]|v3-p2-wave-g2-br-successor[/]|v3-p2-batch-(?:g3-br|br1)-units-r2[/]|v3-p2-wave-h-br-units[/]|nod-wave-units[/]/, u.unitId);
+            assert.match(f.packetRef, /-units-d2[/]|v3-p2-batch-[efgh]-units[/]|v3-p2-tat-ach-units-g1[/]|v3-p2-wave-g2-br-successor[/]|v3-p2-batch-(?:g3-br|br1)-units-r2[/]|v3-p2-wave-h-br-units[/]|v3-p2-tu-tuc-cu-mon-successor[/]|nod-wave-units[/]/, u.unitId);
             assert.ok(keys.every((k) => P2_REACHABLE_DECISION_KEYS.includes(k)), `${u.unitId}: unexpected decision key ${keys.join(',')}`);
             waiting.push(u.unitId);
         }
     }
     assert.ok(n > 0);
-    assert.equal(waiting.length, 87);
+    assert.equal(waiting.length, 88);
 });
 
 test('palacePendingDecisions: only READY_PENDING_DECISION with known, unique P2-reachable keys; everything else fails closed', () => {

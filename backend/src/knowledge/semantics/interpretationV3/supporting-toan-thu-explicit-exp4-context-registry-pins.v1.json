@@ -1,0 +1,41 @@
+{
+  "schema": "b3.supporting-p2-registration/1",
+  "p1Ref": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+  "p2Ref": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+  "relationsRef": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+  "files": {
+    "docs/knowledge/research/v3-p2-supporting-toan-thu-explicit-exp4/explicit-exp4-units.json": "b1fd22448d53ff5dd8a4d05e95b0bde200e5f03b11341c09371b586ba103fb99",
+    "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+    "docs/knowledge/research/v3-domain-rulings-p1/conventions.json": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+    "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+    "docs/knowledge/research/v3-domain-rulings-p1/relations.json": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362"
+  },
+  "families": [
+    {
+      "id": "supporting-toan-thu-j2-explicit-exp4",
+      "sourceKind": "TOAN_THU_J2",
+      "packetRef": "docs/knowledge/research/v3-p2-supporting-toan-thu-explicit-exp4/explicit-exp4-units.json",
+      "stars": [
+        "huu_bat",
+        "ta_phu"
+      ],
+      "palaces": [
+        "menh",
+        "no_boc"
+      ],
+      "cells": [
+        "huu_bat:menh",
+        "ta_phu:no_boc"
+      ],
+      "source": "321dce5cc38be85d326156ac6a439c2790ebec2c7f66d78f0a1bf78226a3f880",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "packet": "019b5c690ec76b15b21ffbbc2c37aaf4cb838ac21fbdd48d9c14cf2f5b4cfc21",
+      "units": {
+        "P2:huu_bat:menh:2": "f3a3068e1e89e42744830193e3a016b16256f3c10e224e88afaf22436c4102d7",
+        "P2:huu_bat:menh:3": "6f1d0c53bb75d7c6e1a0bb945726e45f49859a18396030c9045bd641021fff66",
+        "P2:ta_phu:no_boc:2": "bb7cdb485f5b0bd2899363d736d2198d7e594f132eb37a55a7c5e9164d3162e3"
+      }
+    }
+  ]
+}

@@ -43,7 +43,7 @@ const CLOSED = deepFreeze({ adopted: false, mechanism: 'NONE', holds: ['D2_NOT_A
  * can carry these keys. Adoption = a pinned scope extension (authorityV2.js V2_SCOPE_EXTENSIONS) + a pinned v2 owner record + a base move.
  */
 export const D2D4D7_KEYS = deepFreeze({ D2: [DK.D2_STRUCT, DK.D2_DIGEST, DK.D2_UNIT], D4: [DK.D4_A], D7: [DK.D7_LN1] });
-const STAGED_KEYS = Object.freeze([...Object.values(D2D4D7_KEYS).flat(), DK.D2P_3, DK.D5_1A, DK.D4_ENTAILMENT_V1]);
+const STAGED_KEYS = Object.freeze([...Object.values(D2D4D7_KEYS).flat(), DK.D2P_3, DK.D5_1A, DK.D4_ENTAILMENT_V1, DK.D4_SUMMARY_V1 ?? 'MDC-D4-SUMMARY/1#D4-SUMMARY-V1']);
 
 /**
  * The staged keys active through the AUTHORITY_V2 lane of a genuine owner or combined capability. A simulated, forged or null capability,

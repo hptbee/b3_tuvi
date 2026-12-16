@@ -38,6 +38,21 @@ import { CANONICAL_SUPPORTING_STAR_IDS } from '../src/knowledge/stars/supporting
 import { defaultSupportingStarRelease } from '../src/knowledge/stars/supportingStarRelease.js';
 import { castLocalChart } from '../src/knowledge/semantics/interpretationV3/natalCast.js';
 import { normalizedChartCastOf } from '../src/routes/contextualRoutes.js';
+import { defaultV3Release } from '../src/knowledge/v3Release/v3Runtime.js';
+
+const LEVEL_C_CELL_SET = new Set(LEVEL_C_139_CELLS);
+// Pre-Level-C view of defaultV3Release: retains real Major-star V3 readings while excluding the 139 Level-C cells
+// so the INERT_LEVEL_C_DERIVED_EVALUATED path and 139-cell derived batch remain exercised alongside live canonical precedence.
+const preLevelCV3 = {
+    releasedCount: () => defaultV3Release.releasedCount(),
+    authorizedSelections: () => defaultV3Release.authorizedSelections().filter((s) => !LEVEL_C_CELL_SET.has(`${s.starId}:${s.palaceId}`)),
+    prepareCast: (cast) => defaultV3Release.prepareCast(cast),
+    interpretCast: (cast, certainty, selection, preparedChart) => (
+        LEVEL_C_CELL_SET.has(`${selection.starId}:${selection.palaceId}`)
+            ? { availability: 'no_applicable', interpretations: [] }
+            : defaultV3Release.interpretCast(cast, certainty, selection, preparedChart)
+    ),
+};
 
 const BACKEND_DIR = fileURLToPath(new URL('..', import.meta.url));
 const REPO_ROOT = join(BACKEND_DIR, '..');
@@ -347,7 +362,7 @@ test('5: real server-cast chart Level-C evaluation checks general_released, pala
         chart: cast,
         starId: targetStarId,
         palaceId: targetPalaceId,
-    });
+    }, { v3Runtime: preLevelCV3 });
     assert.equal(deepFrozen(resFromCast), true);
     assert.equal(resFromCast.ok, true);
     assert.equal(resFromCast.blocked, false);
@@ -390,8 +405,17 @@ test('5: real server-cast chart Level-C evaluation checks general_released, pala
         chart: localCast,
         starId: targetStarId,
         palaceId: targetPalaceId,
-    });
+    }, { v3Runtime: preLevelCV3 });
     assert.equal(resFromLocalCast.outputDigest, resFromCast.outputDigest);
+
+    // Live defaultV3Release now serves canonical contextual readings for the 139 Level-C cells and takes precedence.
+    const livePrecedenceRes = await evaluateLevelCSupportingInference({
+        chart: cast,
+        starId: targetStarId,
+        palaceId: targetPalaceId,
+    });
+    assert.equal(livePrecedenceRes.evaluationStatus, 'DEFERRED_TO_CANONICAL_CONTEXTUAL');
+    assert.equal(livePrecedenceRes.canonicalPrecedenceApplied, true);
 
     // Also verify a real cast chart that triggers released Major-star V3 interpretations in target/tam_hop/doi_cung
     // Witness chart { day: 15, month: 1, year: 1975, hour: 16, gender: 1 } has released V3 major-star readings
@@ -399,7 +423,7 @@ test('5: real server-cast chart Level-C evaluation checks general_released, pala
         birthInput: { day: 15, month: 1, year: 1975, hour: 16, gender: 1 },
         starId: 'giai_than',
         palaceId: 'phuc_duc',
-    });
+    }, { v3Runtime: preLevelCV3 });
     assert.equal(majorCtxRes.ok, true);
     assert.equal(majorCtxRes.canonicalStatus, LEVEL_C_CANONICAL_STATUS);
     assert.equal(majorCtxRes.publicV3CountDelta, 0);
@@ -535,8 +559,8 @@ test('7: canonical contextual reading precedence overrides / prevents derived fa
 });
 
 test('8: 139-cell batch evaluation deterministic check across representative real charts', async () => {
-    const run1 = await evaluateLevelC139Batch();
-    const run2 = await evaluateLevelC139Batch();
+    const run1 = await evaluateLevelC139Batch({ v3Runtime: preLevelCV3 });
+    const run2 = await evaluateLevelC139Batch({ v3Runtime: preLevelCV3 });
 
     assert.equal(deepFrozen(run1), true);
     assert.equal(run1.schema, LEVEL_C_BATCH_SCHEMA);
