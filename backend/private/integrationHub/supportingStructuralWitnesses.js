@@ -734,11 +734,20 @@ export function verifySupportingWave5BatchesStructuralParity(options = {}) {
                 }
 
                 // 3. Verify simulated decision evaluation matches expected status
+                // Frozen batch-f/batch-i packets preserve legacy 'MDC-SUPCTX/1#SUP-XIANGSHENG' by Scope-005 pin spec;
+                // normalize that legacy key ONLY in the offline simulation copy while keeping live checks (1 & 2) unmodified.
+                const LEGACY_S4 = 'MDC-SUPCTX/1#SUP-XIANGSHENG';
+                const simUnit = Array.isArray(p2Unit?.requiredDecisions) && p2Unit.requiredDecisions.includes(LEGACY_S4)
+                    ? {
+                        ...p2Unit,
+                        requiredDecisions: p2Unit.requiredDecisions.map((k) => (k === LEGACY_S4 ? DK.SUP_XIANGSHENG : k)),
+                    }
+                    : p2Unit;
                 const reqSet = new Set([
                     ...SUPPORTING_REACHABLE_DECISION_KEYS,
-                    ...(p2Unit?.requiredDecisions ?? []),
+                    ...(simUnit?.requiredDecisions ?? []),
                 ]);
-                const simEval = evaluateSupportingPendingUnit({ chart, p2Unit, active: reqSet });
+                const simEval = evaluateSupportingPendingUnit({ chart, p2Unit: simUnit, active: reqSet });
                 const expectedMap = cand.witnesses?.expectedStatuses ?? cand.witnesses?.expectedStatusesUnderRequiredDecisions ?? {};
                 const expectedStatus = expectedMap[ctrlName]
                     ?? (ctrlName === 'positive'

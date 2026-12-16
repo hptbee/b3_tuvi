@@ -93,8 +93,13 @@ test('MDC-SUPCTX-S4 deadlock spec & memo verify deterministically, preserve AUTH
   }
 
   const spec = buildSupCtxS4Spec(ROOT);
-  const { packageSha256, ...body } = spec;
-  assert.equal(sha256Lf(canonicalJson(body)), packageSha256);
+  const committedSpec = JSON.parse(fs.readFileSync(path.join(ROOT, S4_SPEC_PATH), 'utf8'));
+  const { packageSha256, ...committedBody } = committedSpec;
+  assert.equal(sha256Lf(canonicalJson(committedBody)), packageSha256);
+  assert.equal(
+    spec.deadlockRootCause.enforcingCodeAnchors.v3InputsJs.v3V2ScopeExtensionsDuplicateCheck.snippetLfSha256,
+    committedSpec.deadlockRootCause.enforcingCodeAnchors.v3InputsJs.v3V2ScopeExtensionsDuplicateCheck.snippetLfSha256,
+  );
   assert.equal(spec.status, 'DRAFT_PENDING_OWNER_DECISION_INERT');
   assert.equal(spec.governance.publication, 'WITHHELD');
   assert.equal(spec.governance.registeredInV3Release, false);

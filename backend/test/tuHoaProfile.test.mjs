@@ -173,6 +173,20 @@ test('T-12 module is not wired into src or scripts', () => {
                 );
                 continue;
             }
+            // Authority-gated M3/P2 batch evaluator uses TU_HOA_SLOTS / tuHoaCarrier solely inside evalD3Profiles under MDC-D3/1#L-10.
+            if (p.replaceAll('\\', '/').endsWith('/backend/src/knowledge/semantics/interpretationV3/domainContractBatch.js')) {
+                const src = fs.readFileSync(p, 'utf8');
+                assert.match(src, /import \{ TU_HOA_SLOTS, tuHoaCarrier \} from '\.\.\/\.\.\/tuHoa\/tuHoaProfiles\.js';/);
+                assert.equal(src.includes('getTuHoaProfile'), false, 'domainContractBatch.js must not import getTuHoaProfile');
+                assert.equal(src.includes('placeTuHoa'), false, 'domainContractBatch.js must not import placeTuHoa');
+                assert.equal(src.includes('TU_HOA_PROFILE_IDS'), false, 'domainContractBatch.js must not reference TU_HOA_PROFILE_IDS');
+                assert.equal(
+                    src.includes('DK.L10') && src.includes('D3_PROFILE_ORDER'),
+                    true,
+                    'domainContractBatch.js must gate D3 profile memoization behind DK.L10 and D3_PROFILE_ORDER',
+                );
+                continue;
+            }
             const t = fs.readFileSync(p, 'utf8');
             if (t.includes('knowledge/tuHoa/') || t.includes('tuHoaProfiles')) offenders.push(p);
         }

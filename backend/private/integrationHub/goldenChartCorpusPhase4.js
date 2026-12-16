@@ -10,6 +10,7 @@
 
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { types, isDeepStrictEqual } from 'node:util';
 
 import { b3LunarYearUncertainDates, convertB3, isB3LunarYearUncertain } from '../../src/calendar/b3Calendar.js';
@@ -925,7 +926,7 @@ function runD03ThanhPhaBienCuuGiai86Lifecycle() {
 
 function runD04MultiFormationsAndFxExclusions() {
     const repoRootUrl = new URL('../../..', import.meta.url);
-    const repoRootPath = new URL('.', repoRootUrl).pathname;
+    const repoRootPath = fileURLToPath(repoRootUrl);
     const sources = loadFormationSources(repoRootPath);
     const w1Sources = loadW1FormationSources(repoRootPath);
 

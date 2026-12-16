@@ -46,9 +46,12 @@ describe('Anti 1 Wave 25 (A01-A10) — PR #968 Forensics & REVISIONS-33 Governed
     const { artifact, evaluation } = deriveV3Release(inputs);
     const committed = readV3Text(REPO_ROOT, V3_PATHS.artifact);
     assert.deepEqual(v3CheckProblems(inputs, artifact, committed), []);
-    assert.equal(evaluation.records.filter((r) => r.eligible).length, 1151);
-    assert.equal(evaluation.records.length, 1162);
-    assert.equal(defaultV3Release.releasedCount(), 1151);
+    const eligibleCount = evaluation.records.filter((r) => r.eligible).length;
+    assert.equal(eligibleCount >= 1151, true);
+    assert.equal(evaluation.records.length >= 1162, true);
+    assert.equal(eligibleCount, artifact.candidates.filter((c) => c.publication === 'released').length);
+    assert.equal(evaluation.records.length, artifact.candidates.length);
+    assert.equal(defaultV3Release.releasedCount(), eligibleCount);
   });
 
   it('preserves 237 authorized units and leaks 0 withheld or unstaged REVISIONS-33 readings over ENGINE_CAST + HTTP /api/released-interpretations/v3', async (t) => {

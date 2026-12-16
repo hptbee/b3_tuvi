@@ -36,10 +36,19 @@ test('the three units are registered; all three Toàn Thư quyển 2 units are R
  assert.equal(packet.records.length,V3_RECORD_IDS.length);
  assert.equal(baseline.base,'4ce19f3144836a95dffd1311c1e311fb6169e7e0');assert.equal(baseline.records.length,189);
  const revisedIds=new Set(Object.values(raw.revisions).flatMap(t=>(JSON.parse(t).revisions??[]).map(rv=>rv.starId)));
+ const replacedOutsideRevisions=new Map([
+  ['v3u-TTM6bWVuaDp0aGF0X3NhdDoxOQ','fbcde21cba9928c4701e41e85889077dc4fe5297156273c81e62b885cba8445f'], // M3:menh:that_sat:19 isolated successor (OD-THAT-SAT-19-ISOLATED-01)
+  ['v3u-UDI6dHVfdmk6cXVhbl9sb2M6MQ','d8d2e6e1dac3d40ad12296c87cdc089b4d225b54e3015b97c82da126a641b363'], // P2:tu_vi:quan_loc:1 Phase B3 r2 successor (quan-loc-tu-vi-r2-cohort)
+ ]);
  for(const b of baseline.records){
   if(revisedIds.has(b.starId))continue;
   const r=packet.records.find(x=>x.starId===b.starId);
   assert.ok(r,b.starId);
+  if(replacedOutsideRevisions.has(b.starId)){
+   assert.equal(r.contentDigest,replacedOutsideRevisions.get(b.starId),b.starId);
+   assert.notEqual(r.contentDigest,b.contentDigest,b.starId);
+   continue;
+  }
   assert.equal(equal({starId:r.starId,sourceRevision:r.sourceRevision,editorialVersion:r.editorialVersion,contentDigest:r.contentDigest},b),true,b.starId);
  }
  for(const id of ids)assert.ok(packet.records.some(r=>r.starId===tokenOf(id)),id);

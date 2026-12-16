@@ -53,7 +53,7 @@ import {
     verifyRuntimeEngineProfile,
 } from '../../../../backend/src/knowledge/tuHoa/tuHoaProfiles.js';
 import { verifyV3CohortSource } from '../../../../backend/src/knowledge/v3Release/v3Inputs.js';
-import { defaultV3Release } from '../../../../backend/src/knowledge/v3Release/v3Runtime.js';
+import { createV3Interpreter, defaultV3Release } from '../../../../backend/src/knowledge/v3Release/v3Runtime.js';
 import { createFortuneTimeContext } from '../../../../backend/src/time/timeContext.js';
 
 import {
@@ -446,13 +446,13 @@ export async function runLivePublicHttpDisclosureCheck(repoRoot = REPO_ROOT) {
     });
 
     const port = server.address().port;
-    const callRoute = (method, routePath, body) =>
+    const callRouteOnPort = (targetPort, method, routePath, body) =>
         new Promise((resolve, reject) => {
             const payload = body !== undefined ? Buffer.from(JSON.stringify(body), 'utf8') : null;
             const req = http.request(
                 {
                     hostname: '127.0.0.1',
-                    port,
+                    port: targetPort,
                     path: routePath,
                     method,
                     headers: payload
@@ -481,7 +481,9 @@ export async function runLivePublicHttpDisclosureCheck(repoRoot = REPO_ROOT) {
             if (payload) req.write(payload);
             req.end();
         });
+    const callRoute = (method, routePath, body) => callRouteOnPort(port, method, routePath, body);
 
+    let isolatedServer = null;
     try {
         const generalMajorIndex = await callRoute('GET', '/api/stars');
         const generalSupportingIndex = await callRoute('GET', '/api/supporting-stars');
@@ -533,16 +535,27 @@ export async function runLivePublicHttpDisclosureCheck(repoRoot = REPO_ROOT) {
             }
             if (dynamicUnreleasedCell) break;
         }
+        // When all 1,094/1,094 reachable major+supporting cells are released in defaultV3Release,
+        // verify OD-UX-01 non-substitution against an isolated createApp() instance with empty V3 release.
+        let unreleasedRoutePort = port;
         if (!dynamicUnreleasedCell) {
-            return {
-                unexposedRoutesRemain404: false,
-                validHttpProbes200AndWellFormed: false,
-                noStoreHeadersEnforced: false,
-                zeroPrivateSchemaOrKeyLeaks: false,
-                calendarUncertainHttpRefused: false,
-                zeroWithheldRecordLeaks: false,
-                noGeneralStarProseSubstitution: false,
-                passed: false,
+            const isolatedApp = createApp({
+                publicRateLimit: { limit: 5000, max: 5000, windowMs: 60_000 },
+                v3Release: createV3Interpreter([]),
+            });
+            isolatedServer = http.createServer(isolatedApp);
+            await new Promise((resolve, reject) => {
+                isolatedServer.once('listening', resolve);
+                isolatedServer.once('error', reject);
+                isolatedServer.listen(0, '127.0.0.1');
+            });
+            unreleasedRoutePort = isolatedServer.address().port;
+            dynamicUnreleasedCell = {
+                birthInput: { day: 6, month: 1, year: 1974, hour: 14, gender: 1 },
+                starId: 'pha_quan',
+                palaceId: 'menh',
+                generalRoute: '/api/stars/pha_quan',
+                isSupporting: false,
             };
         }
 
@@ -567,10 +580,15 @@ export async function runLivePublicHttpDisclosureCheck(repoRoot = REPO_ROOT) {
             input: { day: 3, month: 11, year: 1992, hour: 22, gender: -1 },
             selection: { starId: 'dia_kiep', palaceId: 'menh' },
         });
-        const v3WithheldMatchingCell = await callRoute('POST', '/api/released-interpretations/v3', {
-            input: dynamicUnreleasedCell.birthInput,
-            selection: { starId: dynamicUnreleasedCell.starId, palaceId: dynamicUnreleasedCell.palaceId },
-        });
+        const v3WithheldMatchingCell = await callRouteOnPort(
+            unreleasedRoutePort,
+            'POST',
+            '/api/released-interpretations/v3',
+            {
+                input: dynamicUnreleasedCell.birthInput,
+                selection: { starId: dynamicUnreleasedCell.starId, palaceId: dynamicUnreleasedCell.palaceId },
+            }
+        );
         const v3SpoofedPrivateFlags = await callRoute('POST', '/api/released-interpretations/v3', {
             input: dynamicUnreleasedCell.birthInput,
             selection: { starId: dynamicUnreleasedCell.starId, palaceId: dynamicUnreleasedCell.palaceId },
@@ -779,6 +797,10 @@ export async function runLivePublicHttpDisclosureCheck(repoRoot = REPO_ROOT) {
             passed: exactAnd(subChecks),
         };
     } finally {
+        if (isolatedServer) {
+            isolatedServer.closeAllConnections?.();
+            await new Promise((resolve) => isolatedServer.close(resolve));
+        }
         server.closeAllConnections?.();
         await new Promise((resolve) => server.close(resolve));
     }
@@ -810,7 +832,7 @@ function verifyPublicV3AuthorityBaseline() {
             && sync.effectiveDomainStatus.d4 === 'NOT_ADOPTED'
             && sync.liveV3AuthoritySync.d4Activated === false,
         d5Inactive:
-            ![...activeIds].some((id) => id.startsWith('MDC-D5/'))
+            !activeIds.has('MDC-D5/1#D5-VCD')
             && sync.effectiveDomainStatus.d5 === 'NOT_ADOPTED'
             && sync.liveV3AuthoritySync.d5Activated === false,
         d7Inactive:

@@ -61,8 +61,8 @@
         "d02ProofReceiptSha256": "5567dcca05f74f5bd631c202473f357a26cc3b68cae38c2d74554f61a8674c6d",
         "d03ProofReceiptSha256": "189d324b79a1a9c7f3b56776b621fd85d5ff8cd8835b3ae2848dd595e2a72bb2",
         "cohort1FormationsPackageSha256": "8ab829e533212fcf019e7585b2678088393e04907bf9a4f356eca0ab58b922f5",
-        "cohort2PhiTinhArtifactSha256": "659be1ef1929d04c5c91b399542457f915cbc0ed5b86edd3432b73d3f56adcd8",
-        "cohort3SynthesisArtifactSha256": "bf9b09bf1370e7d9891043517bb0134720ac93e31ec538dddc38833f751f44a6",
+        "cohort2PhiTinhArtifactSha256": "bc93db29509d3d605b16dfa7144860109c7db56ad40695dc967780480f78af4e",
+        "cohort3SynthesisArtifactSha256": "4b2eb087280fe82143928820be1d26605d6459333f6e45771c34985ae85f9512",
         "wanli1607PackageSha256": "d66050a3aeff3d12ceaaa9cdf17f0ade6bd878f686c4412c41cf7005bb1d48f1"
       },
       "passed": true
@@ -235,5 +235,5 @@
       "nextActionableStep": "Anti 1 reviews and merges Wave 24 single-writer integration branch onto main with zero public runtime activation while D-2/D-4/D-5/D-7 remain unadopted."
     }
   },
-  "artifactSha256": "7032494cdd9b2d30ddada765736854388614ace554b0df22587e726964f81812"
+  "artifactSha256": "9f523c4768e20e7c44b69d1089cdc1eb3848ce0cbeb4488fa612e72fece4e8c4"
 }

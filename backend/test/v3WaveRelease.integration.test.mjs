@@ -25,11 +25,11 @@ import {V3_COMMITTED_RELEASED, V3_COMMITTED_RELEASED_DIGESTS, V3_COMMITTED_RUNTI
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const artifact = JSON.parse(fs.readFileSync(new URL('../src/knowledge/v3Release/v3-release.v1.json', import.meta.url), 'utf8'));
 const SELECTION = Object.freeze({starId: 'pha_quan', palaceId: 'menh'});
-const unit = n => `P2M3:pha_quan:menh:${n}`;
+const unit = n => n.startsWith('P3:') ? n : `P2M3:pha_quan:menh:${n}`;
 const sourceRecords = JSON.parse(readV3Inputs().packet).records;
-const candidate = id => {const token=tokenOf(/^(?:P2M3|M3):/u.test(id)?id:unit(id)),row=artifact.candidates.find(c=>c.candidateId===token);return {...row,publicContent:sourceRecords.find(r=>r.starId===token)?.publicContent};};
+const candidate = id => {const token=tokenOf(/^(?:P2M3|M3|P3):/u.test(id)?id:unit(id)),row=artifact.candidates.find(c=>c.candidateId===token);return {...row,publicContent:sourceRecords.find(r=>r.starId===token)?.publicContent};};
 const VU_SELECTION = Object.freeze({starId: 'vu_khuc', palaceId: 'menh'});
-const vuUnit = n => `P2M3:vu_khuc:menh:${n}`;
+const vuUnit = n => n.startsWith('P3:') ? n : `P2M3:vu_khuc:menh:${n}`;
 const CU_SELECTION = Object.freeze({starId: 'cu_mon', palaceId: 'menh'});
 const TT_SELECTION = Object.freeze({starId: 'thien_tuong', palaceId: 'menh'});
 const cuUnit = n => `M3:menh:cu_mon:${n}`;
@@ -43,8 +43,8 @@ const input = (day, month, year, hour, gender) => ({day, month, year, hour, gend
 const CASES = Object.freeze([
     // 04a, 05, 07, 12 and 14 are withheld by their OD-PP-1 commissioned rejections: they are never served, and a chart
     // where only they would apply is undetermined (never a settled negative).
-    ['04a only (withheld, OD-PP-1)', input(17, 11, 1995, 18, -1), 'not_evaluable', false, []],
-    ['04a then 07 (both withheld, OD-PP-1)', input(22, 11, 1996, 20, -1), 'not_evaluable', false, []],
+    ['04a only (withheld, OD-PP-1) + Phụ Bật Giáp Mệnh (P3)', input(17, 11, 1995, 18, -1), 'released', true, ['P3:formation:phu_bat_giap_menh:1']],
+    ['04a then 07 (both withheld, OD-PP-1) + Xương Khúc Giáp Mệnh (P3)', input(22, 11, 1996, 20, -1), 'released', true, ['P3:formation:xuong_khuc_giap_menh:1']],
     ['05 (withheld, OD-PP-1) then 10a', input(6, 1, 1974, 14, 1), 'released', false, ['10a', '02', '03']],
     ['10a then 12 (withheld, OD-PP-1)', input(27, 3, 1996, 6, 1), 'released', false, ['10a', '02', '03']],
     ['14 (withheld, OD-PP-1) with convention-dependent 04a', input(26, 8, 1964, 21, 1), 'not_evaluable', false, []],
@@ -55,12 +55,12 @@ const CASES = Object.freeze([
 ]);
 // Vu Khuc / Menh: verified real-chart outcomes. [label, input, availability, undetermined, served unit suffixes in artifact order]
 const VU_CASES = Object.freeze([
-    ['03a then 04a', input(19, 3, 1969, 16, 1), 'released', true, ['03a', '04a']],
+    ['03a then 04a + Tham Vũ Đồng Hành (P3)', input(19, 3, 1969, 16, 1), 'released', true, ['03a', '04a', 'P3:formation:tham_vu_dong_hanh:1']],
     ['03a with convention-dependent 04a', input(10, 1, 1960, 4, 1), 'released', true, ['03a']],
-    ['04a only', input(24, 3, 1965, 16, 1), 'released', true, ['04a']],
+    ['04a only + Tham Vũ Đồng Hành (P3)', input(24, 3, 1965, 16, 1), 'released', true, ['04a', 'P3:formation:tham_vu_dong_hanh:1']],
     ['female chart: 03a contested by a live peer; only the D-8a 02 is served, the chart stays undetermined', input(24, 5, 2004, 14, -1), 'released', true, ['02']],
-    ['04a excluded only under EX-1: undetermined, never a settled negative', input(17, 9, 2011, 16, 1), 'not_evaluable', false, []],
-    ['Vu Khuc in Menh, no settled unit: the D-8a 02 is undecided (SCOPE-1), so never a settled negative', input(17, 3, 1998, 4, -1), 'not_evaluable', false, []],
+    ['04a excluded only under EX-1 + Tham Vũ Đồng Hành & Xương Khúc Giáp Mệnh (P3)', input(17, 9, 2011, 16, 1), 'released', true, ['P3:formation:tham_vu_dong_hanh:1', 'P3:formation:xuong_khuc_giap_menh:1']],
+    ['Vu Khuc in Menh, no settled single-star unit + Tham Vũ Đồng Hành (P3)', input(17, 3, 1998, 4, -1), 'released', true, ['P3:formation:tham_vu_dong_hanh:1']],
     ['Vu Khuc not in Menh', input(17, 6, 1984, 6, -1), 'no_applicable', false, []],
     ['uncertain calendar boundary', input(7, 7, 1967, 18, 1), 'not_evaluable', false, []]
 ]);
@@ -100,8 +100,8 @@ const TA_CASES = Object.freeze([
 ]);
 const TV_SELECTION = Object.freeze({starId: 'tu_vi', palaceId: 'menh'});
 const TP_SELECTION = Object.freeze({starId: 'thien_phu', palaceId: 'menh'});
-const tvUnit = n => `M3:menh:tu_vi:${n}`;
-const tpUnit = n => `M3:menh:thien_phu:${n}`;
+const tvUnit = n => n.startsWith('P3:') ? n : `M3:menh:tu_vi:${n}`;
+const tpUnit = n => n.startsWith('P3:') ? n : `M3:menh:thien_phu:${n}`;
 // Tu Vi / Menh and Thien Phu / Menh (Wave 2f): engine-verified real-chart outcomes. gender: 1 male, -1 female.
 const TV_CASES = Object.freeze([
     ['09 only', input(5, 2, 2013, 2, -1), 'released', false, ['09']],
@@ -109,14 +109,14 @@ const TV_CASES = Object.freeze([
     ['male chart: 09 contested by the 17a/17b peers', input(3, 8, 2002, 14, 1), 'not_evaluable', false, []],
     ['Tu Vi in Menh, conditions not met', input(24, 3, 2000, 6, -1), 'no_applicable', false, []],
     ['19b (male)', input(3, 3, 1973, 22, 1), 'released', false, ['19b']],
-    ['19b (male), second witness', input(14, 12, 1998, 4, 1), 'released', false, ['19b']],
-    ['19b is male-only: a female chart does not apply', input(16, 5, 1990, 4, -1), 'no_applicable', false, []],
+    ['19b (male), second witness + Phụ Bật Củng Chủ (P3)', input(14, 12, 1998, 4, 1), 'released', false, ['19b', 'P3:formation:phu_bat_cung_chu:1']],
+    ['19b is male-only: female chart serves only Phụ Bật Củng Chủ (P3)', input(16, 5, 1990, 4, -1), 'released', false, ['P3:formation:phu_bat_cung_chu:1']],
     ['Tu Vi not in Menh', input(17, 11, 1993, 22, -1), 'no_applicable', false, []],
     ['uncertain calendar boundary', input(7, 7, 1967, 18, 1), 'not_evaluable', false, []]
 ]);
 const TP_CASES = Object.freeze([
     ['05 (female, served at Dan with Ta/Huu or at Tuat)', input(23, 12, 1999, 4, -1), 'released', false, ['05']],
-    ['06a', input(17, 10, 1986, 18, 1), 'released', false, ['06a']],
+    ['06a + Phụ Bật Giáp Mệnh (P3)', input(17, 10, 1986, 18, 1), 'released', false, ['06a', 'P3:formation:phu_bat_giap_menh:1']],
     ['06a, second witness (female)', input(10, 1, 2007, 6, -1), 'released', false, ['06a']],
     ['06b', input(3, 9, 1980, 18, 1), 'released', false, ['06b']],
     ['06b, second witness', input(21, 8, 1994, 10, 1), 'released', false, ['06b']],
@@ -135,7 +135,23 @@ const TP_CASES = Object.freeze([
     ['Thien Phu in Menh, conditions not met (1989)', input(7, 6, 1989, 0, -1), 'no_applicable', false, []],
     ['uncertain calendar boundary', input(7, 7, 1967, 18, 1), 'not_evaluable', false, []]
 ]);
-const servedItem = id => {const c = candidate(id); return {...c.publicContent, applicability: 'APPLIES', provenance: c.provenance};};
+const servedItem = (id, selection) => {
+    const c = candidate(id);
+    if (id.startsWith('P3:')) {
+        const peerCohosts = [...new Set([c.publicContent.starId, ...(c.publicContent.cohostStarIds || [])])].filter(s => s && s !== selection.starId);
+        return {
+            ...c.publicContent,
+            starId: selection.starId,
+            cohostStarIds: peerCohosts,
+            applicability: 'APPLIES',
+            provenance: c.provenance,
+            regime: 'formation_peer',
+            peerPolicy: {precedence: 'NONE', netting: false, suppression: false, polarityRead: false},
+            lifecycle: {thanhCach: 'SOURCE_BACKED', phaCach: 'UNRESOLVED', bienCach: 'UNRESOLVED', cuuGiai: 'UNRESOLVED'},
+        };
+    }
+    return {...c.publicContent, applicability: 'APPLIES', provenance: c.provenance};
+};
 const digests = [...Object.values(V3_COMMITTED_RELEASED_DIGESTS), ...artifact.candidates.map(c => c.contentDigest).filter(Boolean)];
 const PRIVATE = /P2M3|\bM3:|P2:|v3u-|docs\/|ai-reviews|claude|opus|reviewer|rights|contentDigest|sourceRevision|reportPath|aiVerification/iu;
 const BIRTH_FIELDS = /"(?:day|month|year|hour|gender|input|name)"\s*:/u;
@@ -172,7 +188,7 @@ test('committed artifact: every earlier release preserved except the six OD-PP-1
     // 35 once Thien Phu / Tai Bach 1 is released at its REVISIONS-9 successor digest after a fresh review.
     // 42 with the seven D-8a Menh cohort-2 records served under decision; 36 once the six commissioned post-publication
     // rejections (OD-PP-1: Pha Quan 04a, 05, 07, 12, 14 and That Sat 19) withhold their records (AI_REJECTED).
-    assert.equal(V3_COMMITTED_RELEASED.length, 204 + SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS.length, 'plus Wave A/B/C, Wave 5-7.2, isolated M3:menh:that_sat:19, P2:cu_mon:tu_tuc:2 replacing :1, and all released supporting contextual units');
+    assert.equal(V3_COMMITTED_RELEASED.length, 289 + SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS.length, 'plus Wave A/B/C, Wave 5-7.2, isolated M3:menh:that_sat:19, P2:cu_mon:tu_tuc:2 replacing :1, Phase B1-B3, Phase 4 P3/EXP-1/EXP-23, and all committed supporting contextual units');
     const PP1_WITHHELD = ['P2M3:pha_quan:menh:04a', 'P2M3:pha_quan:menh:05', 'P2M3:pha_quan:menh:07', 'P2M3:pha_quan:menh:12', 'P2M3:pha_quan:menh:14'];
     for (const id of PP1_WITHHELD) assert.equal(candidate(id).publication, 'withheld', id);
     for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, PP1_WITHHELD.includes(id) ? 'withheld' : 'released', id);
@@ -188,7 +204,7 @@ test('real HTTP: Pha Quan / Menh serves each applicable released unit in artifac
         assert.equal(body.undetermined, undetermined, label);
         assert.deepEqual(body.selection, SELECTION, label);
         assert.equal(body.interpretations.length, served.length, label);
-        body.interpretations.forEach((item, i) => assert.deepEqual(item, servedItem(served[i]), `${label}: item ${i}`));
+        body.interpretations.forEach((item, i) => assert.deepEqual(item, servedItem(served[i], SELECTION), `${label}: item ${i}`));
         privacy(text, label);
     }
 });
@@ -203,7 +219,7 @@ test('real HTTP: Vu Khuc / Menh serves each applicable released unit; contested,
         assert.equal(body.undetermined, undetermined, label);
         assert.deepEqual(body.selection, VU_SELECTION, label);
         assert.equal(body.interpretations.length, served.length, label);
-        body.interpretations.forEach((item, i) => assert.deepEqual(item, servedItem(vuUnit(served[i])), `${label}: item ${i}`));
+        body.interpretations.forEach((item, i) => assert.deepEqual(item, servedItem(vuUnit(served[i]), VU_SELECTION), `${label}: item ${i}`));
         privacy(text, label);
     }
 });
@@ -257,7 +273,7 @@ test('real HTTP: Tu Vi and Thien Phu / Menh (Wave 2f) serve each applicable rele
             assert.equal(body.undetermined, undetermined, label);
             assert.deepEqual(body.selection, selection, label);
             assert.equal(body.interpretations.length, served.length, label);
-            body.interpretations.forEach((item, i) => assert.deepEqual(item, servedItem(unitOf(served[i])), label + ': item ' + i));
+            body.interpretations.forEach((item, i) => assert.deepEqual(item, servedItem(unitOf(served[i]), selection), label + ': item ' + i));
             privacy(text, label);
         }
     }
@@ -331,8 +347,8 @@ test('real HTTP rejects unit/chart injection; an uncertain calendar never reache
     assert.equal(uncertain.availability, 'not_evaluable'); assert.equal(uncertain.undetermined, false); assert.deepEqual(uncertain.interpretations, []);
     assert.deepEqual([prepared, executed], [0, 0]);
     // Parity: the same committed records served through the spy equal the default runtime on a certain chart.
-    // (CASES[1]: no D-8a record is served there, so the spy without the owner capability is comparable.)
-    const certain = CASES[1][1];
+    // (CASES[4]: no D-8a or P3 servedUnder record applies there, so the spy without the owner capability is comparable.)
+    const certain = CASES[4][1];
     assert.deepEqual(spy.interpret({...certain, name: ''}, SELECTION), defaultV3Release.interpret({...certain, name: ''}, SELECTION));
     assert.ok(executed >= 1);
 });

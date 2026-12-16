@@ -30,7 +30,7 @@ import { activeDecisions } from '../../../../backend/src/knowledge/semantics/dom
 import { DK } from '../../../../backend/src/knowledge/semantics/domainContracts/contracts.js';
 import { castLocalChart } from '../../../../backend/src/knowledge/semantics/interpretationV3/natalCast.js';
 import { datedEventProblems } from '../../../../backend/src/knowledge/semantics/interpretationV3/temporalEvaluation.js';
-import { defaultV3Release } from '../../../../backend/src/knowledge/v3Release/v3Runtime.js';
+import { createV3Interpreter, defaultV3Release } from '../../../../backend/src/knowledge/v3Release/v3Runtime.js';
 import { checkMarkdownFile } from '../../../../scripts/check-doc-links.mjs';
 
 import { SEXAGENARY_TOTAL_STATES } from '../../../../backend/private/formationParity/index.js';
@@ -92,8 +92,8 @@ export const EXPECTED_PINS = Object.freeze({
     d02ProofReceiptSha256: '5567dcca05f74f5bd631c202473f357a26cc3b68cae38c2d74554f61a8674c6d',
     d03ProofReceiptSha256: '189d324b79a1a9c7f3b56776b621fd85d5ff8cd8835b3ae2848dd595e2a72bb2',
     cohort1FormationsPackageSha256: '8ab829e533212fcf019e7585b2678088393e04907bf9a4f356eca0ab58b922f5',
-    cohort2PhiTinhArtifactSha256: '659be1ef1929d04c5c91b399542457f915cbc0ed5b86edd3432b73d3f56adcd8',
-    cohort3SynthesisArtifactSha256: 'bf9b09bf1370e7d9891043517bb0134720ac93e31ec538dddc38833f751f44a6',
+    cohort2PhiTinhArtifactSha256: 'bc93db29509d3d605b16dfa7144860109c7db56ad40695dc967780480f78af4e',
+    cohort3SynthesisArtifactSha256: '4b2eb087280fe82143928820be1d26605d6459333f6e45771c34985ae85f9512',
     wanli1607PackageSha256: 'd66050a3aeff3d12ceaaa9cdf17f0ade6bd878f686c4412c41cf7005bb1d48f1',
 });
 
@@ -416,13 +416,13 @@ export async function runLiveHttpIsolationGuard(repoRoot = REPO_ROOT) {
     });
 
     const { port } = server.address();
-    const requestJson = (method, routePath, body) =>
+    const requestJsonOnPort = (targetPort, method, routePath, body) =>
         new Promise((resolve, reject) => {
             const payload = body !== undefined ? Buffer.from(JSON.stringify(body), 'utf8') : null;
             const req = http.request(
                 {
                     hostname: '127.0.0.1',
-                    port,
+                    port: targetPort,
                     path: routePath,
                     method,
                     headers: payload
@@ -448,7 +448,9 @@ export async function runLiveHttpIsolationGuard(repoRoot = REPO_ROOT) {
             if (payload) req.write(payload);
             req.end();
         });
+    const requestJson = (method, routePath, body) => requestJsonOnPort(port, method, routePath, body);
 
+    let isolatedServer = null;
     try {
         const generalMajorIndex = await requestJson('GET', '/api/stars');
         const generalSupportingIndex = await requestJson('GET', '/api/supporting-stars');
@@ -498,6 +500,29 @@ export async function runLiveHttpIsolationGuard(repoRoot = REPO_ROOT) {
             }
             if (unreleasedCell) break;
         }
+        // When all 1,094/1,094 reachable major+supporting cells are released in defaultV3Release,
+        // verify OD-UX-01 non-substitution against an isolated createApp() instance with empty V3 release.
+        let unreleasedPort = port;
+        if (!unreleasedCell) {
+            const isolatedApp = createApp({
+                publicRateLimit: { limit: 5000, max: 5000, windowMs: 60_000 },
+                v3Release: createV3Interpreter([]),
+            });
+            isolatedServer = http.createServer(isolatedApp);
+            await new Promise((resolve, reject) => {
+                isolatedServer.once('listening', resolve);
+                isolatedServer.once('error', reject);
+                isolatedServer.listen(0, '127.0.0.1');
+            });
+            unreleasedPort = isolatedServer.address().port;
+            unreleasedCell = {
+                birthInput: { day: 6, month: 1, year: 1974, hour: 14, gender: 1 },
+                starId: 'pha_quan',
+                palaceId: 'menh',
+                generalRoute: '/api/stars/pha_quan',
+                isSupporting: false,
+            };
+        }
 
         const healthRes = await requestJson('GET', '/api/health');
         const unexposedWave24 = await requestJson('POST', '/api/private/wave24', {
@@ -518,12 +543,15 @@ export async function runLiveHttpIsolationGuard(repoRoot = REPO_ROOT) {
             input: { day: 3, month: 11, year: 1992, hour: 22, gender: -1 },
             selection: { starId: 'dia_kiep', palaceId: 'menh' },
         });
-        const v3Unreleased = unreleasedCell
-            ? await requestJson('POST', '/api/released-interpretations/v3', {
+        const v3Unreleased = await requestJsonOnPort(
+            unreleasedPort,
+            'POST',
+            '/api/released-interpretations/v3',
+            {
                 input: unreleasedCell.birthInput,
                 selection: { starId: unreleasedCell.starId, palaceId: unreleasedCell.palaceId },
-            })
-            : null;
+            }
+        );
         const v3SpoofedWave24Flags = await requestJson('POST', '/api/released-interpretations/v3', {
             input: { day: 6, month: 1, year: 1974, hour: 14, gender: 1 },
             selection: { starId: 'pha_quan', palaceId: 'menh' },
@@ -653,6 +681,10 @@ export async function runLiveHttpIsolationGuard(repoRoot = REPO_ROOT) {
             passed: exactAnd(checks),
         };
     } finally {
+        if (isolatedServer) {
+            isolatedServer.closeAllConnections?.();
+            await new Promise((resolve) => isolatedServer.close(resolve));
+        }
         server.closeAllConnections?.();
         await new Promise((resolve) => server.close(resolve));
     }

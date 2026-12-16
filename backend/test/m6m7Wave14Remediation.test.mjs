@@ -214,14 +214,18 @@ test('4: private GAP_COUNTERVAILING_SCOPE_ASYMMETRY remediated — 12-palace TPT
     assert.equal(bridge.ok, true);
 
     const cv = bridge.linkageDimensions.countervailingEvidence;
-    // Backward-compatible same-palace field preserved
-    assert.deepEqual(cv.chartWideReleasedCountervailingGroups, []);
+    // Backward-compatible same-palace field preserved (synced to canonical 1,236-unit release)
+    assert.equal(cv.chartWideReleasedCountervailingGroups.length, 11);
+    assert.deepEqual(
+        cv.chartWideReleasedCountervailingGroups.map((g) => g.functionId),
+        ['menh', 'phu_mau', 'phuc_duc', 'dien_trach', 'quan_loc', 'no_boc', 'thien_di', 'tat_ach', 'tai_bach', 'phu_the', 'huynh_de'],
+    );
 
     // Full 12-palace Tam Phuong Tu Chinh countervailing map + chart-wide pairs
     assert.deepEqual(Object.keys(cv.tamPhuongTuChinhCountervailingByPalace).sort(), [...PALACE_FUNCTION_ORDER].sort());
     assert.ok(cv.nonMenhTptcCountervailingPalaces.length > 0);
-    assert.equal(cv.chartWideCountervailingPairs.length, 7);
-    assert.equal(cv.adverseUnitPreservation.totalAdverseUnits, 7);
+    assert.equal(cv.chartWideCountervailingPairs.length, 1269);
+    assert.equal(cv.adverseUnitPreservation.totalAdverseUnits, 47);
     assert.equal(cv.adverseUnitPreservation.droppedAdverseUnitIds.length, 0);
     assert.equal(cv.adverseUnitPreservation.zeroDroppedAdverseUnits, true);
 
