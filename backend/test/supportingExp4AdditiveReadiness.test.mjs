@@ -19,6 +19,7 @@ import {
 } from '../src/knowledge/semantics/interpretationV3/supportingExp4Prepared.js';
 import { supportingContextFamily, supportingExp4Family } from '../src/knowledge/semantics/interpretationV3/p2Encoding.js';
 import { reviewedDigest } from '../src/knowledge/semantics/interpretationV3/reviewedPacket.js';
+import { evaluateV3BatchUnderDomainContracts } from '../src/knowledge/semantics/interpretationV3/domainContractBatch.js';
 import { PRIVATE_PUBLIC_TEXT, PUBLIC_MARKUP_CONTROL, rightsWordingIn, validPublicEditorial, recordOf } from '../src/knowledge/v3Release/v3Content.js';
 import { sha256Hex } from '../src/knowledge/stars/starContent.js';
 import { defaultV3Release } from '../src/knowledge/v3Release/v3Runtime.js';
@@ -184,7 +185,7 @@ test('EXP-4 predicates evaluate real ENGINE_CAST positive, negative, near-miss, 
       ...calculationIdentityFromProducer(calculationIdentity)
     });
     assert.equal(ch.valid, true);
-    return prepared.evaluateHandles(ch.handle, capArg, {
+    return evaluateV3BatchUnderDomainContracts(prepared.handles, ch.handle, capArg, {
       calendarCertainty: certaintyOverride ?? calendar.certainty
     });
   };

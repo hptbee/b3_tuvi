@@ -9,13 +9,6 @@ export const GAP_TEXT_VI = 'Chưa có luận giải được phát hành.';
 
 import { createHash } from 'node:crypto';
 import { branchIndexRelations } from '../engine/palaceRelation.js';
-import {
-    COMBINED_AUTHORITY_MODE,
-    DECISION_LANES,
-    activeDecisions,
-    decisionLanes,
-    inspectAuthority,
-} from '../knowledge/semantics/domainContracts/authority.js';
 import { v2ActiveStagedKeys } from '../knowledge/semantics/domainContracts/d245Contracts.js';
 import {
     ATTRIBUTION_FIELDS,
@@ -812,26 +805,12 @@ export const D4_SUMMARY_V1_KEY = DK.D4_SUMMARY_V1 ?? 'MDC-D4-SUMMARY/1#D4-SUMMAR
 const SHA256_HEX_RX = /^[a-f0-9]{64}$/;
 const PUBLIC_SUMMARY_WITHHELD = Object.freeze({ availability: 'withheld', interpretation: null, method: 'NONE' });
 
-function hasV2DecisionKey(authority, decisionKey) {
-    let report = null;
-    try { report = inspectAuthority(authority); } catch { report = null; }
-    if (!report || report.adopted !== true || report.simulated !== false) return false;
-    if (report.mode !== 'OWNER_ADOPTION' && report.mode !== COMBINED_AUTHORITY_MODE) return false;
-    try {
-        const lanes = decisionLanes(authority);
-        const active = activeDecisions(authority);
-        return Boolean(lanes && active && active.has(decisionKey) && lanes[decisionKey] === DECISION_LANES.V2);
-    } catch {
-        return false;
-    }
-}
-
 export function buildD4ContractBoundary(active = null, authority = null) {
     const known = Array.isArray(active);
     const staged = v2ActiveStagedKeys(authority);
     const d4Active = Boolean((known && (active.includes('MDC-D4/1#D4-A') || active.some((k) => k.startsWith('D4-SYNTHESIS-METHOD/')))) || staged.has(DK.D4_A));
     const entailmentActive = Boolean((known && active.includes(DK.D4_ENTAILMENT_V1)) || staged.has(DK.D4_ENTAILMENT_V1));
-    const summaryActive = hasV2DecisionKey(authority, D4_SUMMARY_V1_KEY);
+    const summaryActive = staged.has(D4_SUMMARY_V1_KEY);
     return {
         contract: 'D4-SYNTHESIS-METHOD/v1',
         decision: 'MDC-D4/1#D4-A',
@@ -1745,7 +1724,7 @@ export function authorizePublicD4Summary({
     const staged = v2ActiveStagedKeys(authority);
     const d4AActive = staged.has(DK.D4_A);
     const d4EntailActive = staged.has(DK.D4_ENTAILMENT_V1);
-    const d4SummaryActive = hasV2DecisionKey(authority, D4_SUMMARY_V1_KEY);
+    const d4SummaryActive = staged.has(D4_SUMMARY_V1_KEY);
     if (!d4AActive || !d4EntailActive || !d4SummaryActive) {
         return PUBLIC_SUMMARY_WITHHELD;
     }
@@ -1806,7 +1785,7 @@ export function buildD4TraceableSummary(rawOpts = {}) {
     const staged = v2ActiveStagedKeys(authority);
     const d4AActive = staged.has(DK.D4_A);
     const d4EntailActive = staged.has(DK.D4_ENTAILMENT_V1);
-    const d4SummaryActive = hasV2DecisionKey(authority, D4_SUMMARY_V1_KEY);
+    const d4SummaryActive = staged.has(D4_SUMMARY_V1_KEY);
     const authorityActive = d4AActive && d4EntailActive;
     const holds = [];
     if (!d4AActive) holds.push('D4_NOT_ADOPTED');
@@ -3150,7 +3129,7 @@ export function buildControlledSevenThemesSynthesis(rawOpts = {}) {
     const safePalaces = Array.isArray(palaces) ? palaces.filter((p) => p && typeof p === 'object') : [];
     const safeEvidenceIndex = Array.isArray(evidenceIndex) ? evidenceIndex.filter((e) => e && typeof e === 'object') : [];
     const staged = v2ActiveStagedKeys(authority);
-    const d4SummaryActive = hasV2DecisionKey(authority, D4_SUMMARY_V1_KEY);
+    const d4SummaryActive = staged.has(D4_SUMMARY_V1_KEY);
     const detectedIncompleteTrace = safePalaces.some((p) =>
         Array.isArray(p?.groups?.unresolved)
         && p.groups.unresolved.some((u) => u?.kind === 'SELECTION_TRACE_INCOMPLETE' || u?.code === 'SELECTION_TRACE_INCOMPLETE')
@@ -3634,7 +3613,7 @@ export function buildPhase4WholeChartIntelligence(rawOpts = {}) {
     const staged = v2ActiveStagedKeys(authority);
     const d4AActive = staged.has(DK.D4_A);
     const d4EntailActive = staged.has(DK.D4_ENTAILMENT_V1);
-    const d4SummaryActive = hasV2DecisionKey(authority, D4_SUMMARY_V1_KEY);
+    const d4SummaryActive = staged.has(D4_SUMMARY_V1_KEY);
     const d7Ln1Active = staged.has(DK.D7_LN1);
     const d2AllActive = D2_REQUIRED_KEYS.every((k) => staged.has(k));
 

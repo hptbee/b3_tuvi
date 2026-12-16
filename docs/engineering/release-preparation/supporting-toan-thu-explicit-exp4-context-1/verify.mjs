@@ -14,6 +14,7 @@ import {
   verifyExp4ExplicitOverDerivedPrecedence
 } from '../../../../backend/src/knowledge/semantics/interpretationV3/supportingExp4Prepared.js';
 import { loadDomainContractAuthority } from '../../../../backend/src/knowledge/semantics/domainContracts/loadAuthority.js';
+import { evaluateV3BatchUnderDomainContracts } from '../../../../backend/src/knowledge/semantics/interpretationV3/domainContractBatch.js';
 import { loadDomainContractAuthorityV2 } from '../../../../backend/src/knowledge/semantics/domainContracts/loadAuthorityV2.js';
 import { combineDomainAuthority } from '../../../../backend/src/knowledge/semantics/domainContracts/authorityCombined.js';
 import { makeTrustedBase } from '../../../../scripts/trust/oa1-adapter.mjs';
@@ -143,7 +144,7 @@ export function runExp4Verification() {
       ...calculationIdentityFromProducer(calculationIdentity)
     });
     assert(ch.valid, 'prepared chart valid');
-    return prepared.evaluateHandles(ch.handle, capArg, {
+    return evaluateV3BatchUnderDomainContracts(prepared.handles, ch.handle, capArg, {
       calendarCertainty: certaintyOverride ?? calendar.certainty
     });
   };

@@ -7,7 +7,6 @@ import { createHash } from 'node:crypto';
 import { compileP2Placement, TOAN_THU_J2_SOURCE, supportingExp4Family } from './p2Encoding.js';
 import { prepareV3P2Unit } from './p2Preparation.js';
 import { reviewedDigest } from './reviewedPacket.js';
-import { evaluateV3BatchUnderDomainContracts } from './domainContractBatch.js';
 import { prepareV3Chart } from './applicability.js';
 import { canonicalJson, sha256Hex, PROVENANCE_NOTE_VI } from '../../stars/starContent.js';
 import { personalPredictionHits } from '../personalPrediction.js';
@@ -422,9 +421,7 @@ export function deriveExp4PreparedRecords(repoRoot) {
     records: Object.freeze(records),
     preparedUnits: Object.freeze(preparedUnits),
     handles: Object.freeze(handles),
-    prepareChart: (chart, chartRef) => prepareV3Chart(chart, chartRef),
-    evaluateHandles: (chartHandle, capability, options = {}) =>
-      evaluateV3BatchUnderDomainContracts(handles, chartHandle, capability, options)
+    prepareChart: (chart, chartRef) => prepareV3Chart(chart, chartRef)
   });
 }
 

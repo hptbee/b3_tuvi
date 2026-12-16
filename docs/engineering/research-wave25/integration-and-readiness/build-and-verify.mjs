@@ -103,7 +103,7 @@ export const EXPECTED_WAVE25_PINS = Object.freeze({
     wave23HandoffPackageSha256: '4da592ca31a75c132b19472c050a662aa0f4c1e3de631d83f951a2a306638545',
     wave24Evidence1001PackageSha256: 'd00c9191e8dd5ebb64a5e903f8b4f00790377d795bf5f09e6954d6f88a6bb17b',
     wave25Anti2ValidationPackageSha256: 'ec57484d6d50297ed74cd6f23a9bc9af29b44de48250fc950282f4ab1270165e',
-    wave25Cohort1PackageSha256: '49ae3195dcfb81720280259a7f27f321d19220be239e3bc44cac4ae07657ed39',
+    wave25Cohort1PackageSha256: '510f85197410af64928ed97335673eb2513619f2e10e9a549eb827d6d308e00c',
     wave25Cohort2ArtifactSha256: 'd871aac35733a5a35cf8f04339079b5fea5269aa75a09320079ec5a64ec3a650',
     wave25Cohort3ArtifactSha256: 'ecde4b67b913fc661d5155df6c6c825a55208cede87f02062cc3a827888a6abc',
     wanli1607PackageSha256: 'd66050a3aeff3d12ceaaa9cdf17f0ade6bd878f686c4412c41cf7005bb1d48f1',

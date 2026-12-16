@@ -787,7 +787,9 @@ function runD02P3FormationsAndScope006(v3Runtime, v3Info) {
             && c32Closed.winner === null
             && c02Sim.structuralStatus === 'CONTESTED'
             && c02Sim.winner === null
-            && c16Sim.structuralStatus === 'CONTESTED'
+            && c16Sim.structuralStatus === 'UNRESOLVED'
+            && Array.isArray(c16Sim.reasonCodes)
+            && c16Sim.reasonCodes.includes('D3_PROFILE_DISAGREEMENT')
             && c16Sim.winner === null
         ),
     };

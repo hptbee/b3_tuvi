@@ -461,10 +461,14 @@ test('Phase 5B 4: temporalEvaluation passes authority to buildTemporalClauseRead
         conventions: { yearBoundary: 'lunar_new_year', ageConvention: 'lunar_year_difference_plus_one' },
     };
     const withoutAuth = buildTemporalEvaluation(evalNatal.handle, evalReq);
+    const withFakeAuth = buildTemporalEvaluation(evalNatal.handle, evalReq, { authority: createSimulatedAdoption() });
     const withAuth = buildTemporalEvaluation(evalNatal.handle, evalReq, { authority: liveAuthority });
     const clauseWithout = withoutAuth.prose.gaps.find((g) => g.target === 'LUU_THAI_TUE').candidateClauses[0];
+    const clauseFakeAuth = withFakeAuth.prose.gaps.find((g) => g.target === 'LUU_THAI_TUE').candidateClauses[0];
     const clauseWith = withAuth.prose.gaps.find((g) => g.target === 'LUU_THAI_TUE').candidateClauses[0];
-    assert.equal(clauseWithout.pointerAuthorityAdoption, 'NOT_ADOPTED');
+    assert.equal(clauseWithout.pointerAuthorityAdoption, undefined);
+    assert.equal(clauseFakeAuth.pointerAuthorityAdoption, undefined);
+    assert.equal(withFakeAuth.evaluationId, withoutAuth.evaluationId);
     assert.equal(clauseWith.pointerAuthorityAdoption, 'OWNER_ADOPTED');
     assert.equal(clauseWith.predicateReadiness, 'BLOCKED');
     assert.equal(clauseWith.executionReadiness, 'DENIED');
@@ -476,7 +480,7 @@ test('Phase 5B 4: temporalEvaluation passes authority to buildTemporalClauseRead
         sourceProfileId: 'P7-C-TAISUI',
         view: BASE_VIEW,
         conventions: { yearBoundary: 'lunar_new_year' },
-    }, 'P7-T01', null, liveAuthority);
+    }, 'P7-T01', null, { pointerAuthorityAdoption: clauseWith.pointerAuthorityAdoption });
     assert.equal(directReadiness.pointerAuthorityAdoption, 'OWNER_ADOPTED');
     const ctxCheck = buildTemporalContext(ctxNatal.handle, {
         schemaVersion: 'b3.temporal-context-request/1',
