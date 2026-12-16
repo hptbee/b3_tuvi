@@ -1,5 +1,14 @@
 {
   "schema": "b3.phase5c-neon-handoff-and-prereview/1",
+  "ownerAuthorized": false,
+  "releaseAuthorized": false,
+  "isPermissionToPublish": false,
+  "interpretationAllowed": false,
+  "publication": "WITHHELD",
+  "editorial": {
+    "automatedPrecheckIsNotApproval": true,
+    "actualEditorialApproval": "WITHHELD_NOT_REVIEWED"
+  },
   "governance": {
     "status": "INERT_HANDOFF_AND_PRE_REVIEW",
     "publication": "WITHHELD",
@@ -137,7 +146,7 @@
   },
   "lifecycle12SummaryRef": {
     "path": "docs/engineering/release-preparation/phase5c-domain-editorial-and-lifecycle/lifecycle-deep-semantics.v1.json",
-    "sha256": "794d29279b17fc192c545a189d0af8e19187376a48fd53eabe5a417860f2c2da",
+    "sha256": "07e160aac3dde38bcaf5546864676593648962514d728cffd3055e64b956201b",
     "formationsCovered": 12
   },
   "stagedScope006Dir": "docs/planning/adoption/staged-scope-006",

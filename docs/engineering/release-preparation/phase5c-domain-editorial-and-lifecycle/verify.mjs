@@ -2,11 +2,13 @@
 /**
  * Deterministic verifier (--check) for Phase 5C Domain & Editorial Remediation Package:
  *   - Pure LF, zero trailing whitespace, single trailing LF, zero local path leaks, valid markdown links
- *   - 8 remediated formation candidates (sources LF hashes, 8-field sentenceMap digests, zero Han, Rule G, rightsWordingIn)
+ *   - Hygiene across all Phase 5C, staged Scope-006, synchronized Phase 5A / Scope-006 proposal, and CURRENT_STATUS files
+ *   - 8 remediated formation candidates (sources LF hashes, 8 unique sentenceMap digests, zero Han, Rule G, rightsWordingIn incl. detailVi)
  *   - Parity against scope-006-proposal.v1.json & phase5a-decision-and-handoff.v1.json
  *   - All 5 staged Scope-006 files match contracts-2026-12-13 digests & preserve unapproved placeholders; v2/ untouched
- *   - 11 V3 WITHHELD units covered 1-to-1 + 8 r2 editorial drafts verified clean
- *   - 12 lifecycle deep-semantic entries verified against source LF spans & live ENGINE_CAST charts
+ *   - 11 unique V3 WITHHELD units covered 1-to-1 + 8 r2 editorial drafts verified clean
+ *   - 12 unique lifecycle deep-semantic entries verified against source LF spans & live ENGINE_CAST observedChartFacts
+ *   - Real object checkAntiImpersonationGuards enforcement + withheld11SummaryRef / lifecycle12SummaryRef SHA-256 verification
  */
 
 import crypto from 'node:crypto';
@@ -79,7 +81,10 @@ function assertSourcePins(pkg, slug) {
 }
 
 function assertEditorialMapClean(label, ed) {
-    if (rightsWordingIn(ed)) throw new Error(`rightsWordingIn hit on ${label}`);
+    // SEC-02 / P5C-REV-02: rightsWordingIn inspects sourceExplanationVi; pass detailVi too so detailVi cannot bypass it.
+    if (rightsWordingIn({ ...ed, sourceExplanationVi: [ed.sourceExplanationVi, ed.detailVi].filter(Boolean).join('\n') })) {
+        throw new Error(`rightsWordingIn hit on ${label}`);
+    }
     for (const [k, val] of Object.entries(ed)) {
         const text = Array.isArray(val) ? val.join('\n') : String(val ?? '');
         if (!text.trim()) throw new Error(`Empty field ${label}.${k}`);
@@ -107,12 +112,27 @@ export function verifyPhase5cPackage() {
         'docs/planning/adoption/staged-scope-006/D5_MENH.adoption.v2.staged.json',
         'docs/planning/adoption/staged-scope-006/D7_ASSESS.adoption.v2.staged.json',
         'docs/planning/adoption/staged-scope-006/AUTHORITY_V2.scope-006.staged.json',
+        'docs/planning/CURRENT_STATUS.md',
+        'docs/engineering/release-preparation/formation-completion-2026-12/scope-006-proposal/scope-006-proposal.v1.json',
+        'docs/engineering/release-preparation/formation-completion-2026-12/scope-006-proposal/README.md',
+        'docs/engineering/release-preparation/phase5a-authority-and-neon-handoff/phase5a-decision-and-handoff.v1.json',
+        'docs/engineering/release-preparation/phase5a-authority-and-neon-handoff/README.md',
     ];
     for (const rel of p5cFiles) assertFileHygiene(rel);
 
     const handoff = readJson('docs/engineering/release-preparation/phase5c-domain-editorial-and-lifecycle/phase5c-neon-handoff-and-prereview.v1.json');
     if (handoff.governance.publication !== 'WITHHELD' || handoff.governance.officialReleaseApproval !== false) {
         throw new Error('Governance lock broken on phase5c handoff');
+    }
+    const guard = checkAntiImpersonationGuards(handoff);
+    if (!guard.ok) {
+        throw new Error(`checkAntiImpersonationGuards failed on handoff JSON: ${guard.violations.join(', ')}`);
+    }
+    if (handoff.withheld11SummaryRef.sha256 !== shaLfFile(handoff.withheld11SummaryRef.path)) {
+        throw new Error('withheld11SummaryRef sha256 mismatch');
+    }
+    if (handoff.lifecycle12SummaryRef.sha256 !== shaLfFile(handoff.lifecycle12SummaryRef.path)) {
+        throw new Error('lifecycle12SummaryRef sha256 mismatch');
     }
 
     const prop = readJson('docs/engineering/release-preparation/formation-completion-2026-12/scope-006-proposal/scope-006-proposal.v1.json');
@@ -121,12 +141,17 @@ export function verifyPhase5cPackage() {
         throw new Error('Phase 5A disposition counts must reflect 0 editorial/source blockers');
     }
 
+    const seenRemediated = new Set();
     for (const rc of handoff.remediatedCandidates) {
+        if (seenRemediated.has(rc.formationId)) throw new Error(`Duplicate remediated formationId ${rc.formationId}`);
+        seenRemediated.add(rc.formationId);
         assertFileHygiene(rc.packagePath);
         const pkg = readJson(rc.packagePath);
         assertSourcePins(pkg, rc.formationId);
         const cand = pkg.candidates[0];
         if (cand.sentenceMap.length !== 8) throw new Error(`${rc.formationId} sentenceMap length !== 8`);
+        const smFields = new Set(cand.sentenceMap.map((s) => s.field));
+        if (smFields.size !== 8) throw new Error(`${rc.formationId} duplicate sentenceMap fields`);
         assertEditorialMapClean(rc.formationId, cand.editorial);
         for (const sm of cand.sentenceMap) {
             if (digestOf(cand.editorial[sm.field]) !== sm.sha256) throw new Error(`${rc.formationId}.${sm.field} digest mismatch`);
@@ -168,11 +193,15 @@ export function verifyPhase5cPackage() {
         }
     }
 
-    // 11 V3 WITHHELD check
+    // 11 unique V3 WITHHELD check
     const v3Rel = readJson('backend/src/knowledge/v3Release/v3-release.v1.json');
     const withheldSet = new Set(v3Rel.candidates.filter((c) => c.publication === 'withheld').map((c) => c.candidateId));
     const w11 = readJson('docs/engineering/release-preparation/phase5c-domain-editorial-and-lifecycle/v3-withheld-11-reassessment.v1.json');
-    if (withheldSet.size !== 11 || w11.units.length !== 11) throw new Error('11 V3 WITHHELD count mismatch');
+    const seenWithheldCids = new Set(w11.units.map((u) => u.candidateId));
+    const seenWithheldUids = new Set(w11.units.map((u) => u.unitId));
+    if (withheldSet.size !== 11 || w11.units.length !== 11 || seenWithheldCids.size !== 11 || seenWithheldUids.size !== 11) {
+        throw new Error('11 unique V3 WITHHELD count mismatch');
+    }
     let r2Checked = 0;
     for (const u of w11.units) {
         if (!withheldSet.has(u.candidateId)) throw new Error(`Unknown withheld candidateId ${u.candidateId}`);
@@ -191,10 +220,13 @@ export function verifyPhase5cPackage() {
     }
     if (r2Checked !== 8) throw new Error(`Expected 8 r2 drafts verified, got ${r2Checked}`);
 
-    // 12 Lifecycle Deep Semantics & ENGINE_CAST witnesses check
+    // 12 unique Lifecycle Deep Semantics & ENGINE_CAST observedChartFacts verification
     const lc = readJson('docs/engineering/release-preparation/phase5c-domain-editorial-and-lifecycle/lifecycle-deep-semantics.v1.json');
-    if (lc.entries.length !== 12) throw new Error(`Expected 12 lifecycle entries, got ${lc.entries.length}`);
+    const seenLc = new Set(lc.entries.map((e) => e.formationId));
+    if (lc.entries.length !== 12 || seenLc.size !== 12) throw new Error(`Expected 12 unique lifecycle entries, got ${lc.entries.length}/${seenLc.size}`);
     let witnessesChecked = 0;
+    const palaceOf = (ch, fid) => ch.palaces.find((p) => p.functionId === fid);
+    const hasStar = (p, sid) => (p?.stars || []).some((s) => s.starId === sid);
     for (const e of lc.entries) {
         for (const s of e.sources) {
             const raw = lf(fs.readFileSync(path.join(REPO_ROOT, s.path), 'utf8'));
@@ -205,18 +237,33 @@ export function verifyPhase5cPackage() {
             const { normalizedChart } = castLocalChart(w.birthInput);
             const prep = prepareFormationChart({ chart: normalizedChart, provenance: { kind: 'ENGINE_CAST' } });
             if (!prep.valid) throw new Error(`Invalid ENGINE_CAST witness ${w.id}`);
+            const f = w.observedChartFacts ?? {};
+            if ('menhBranch' in f && palaceOf(normalizedChart, 'menh').branchName !== f.menhBranch) {
+                throw new Error(`Witness ${w.id} menhBranch mismatch`);
+            }
+            if ('thienMaAtMenh' in f && hasStar(palaceOf(normalizedChart, 'menh'), 'thien_ma') !== f.thienMaAtMenh) {
+                throw new Error(`Witness ${w.id} thienMaAtMenh mismatch`);
+            }
+            if ('locTonAtThienDi' in f && hasStar(palaceOf(normalizedChart, 'thien_di'), 'loc_ton') !== f.locTonAtThienDi) {
+                throw new Error(`Witness ${w.id} locTonAtThienDi mismatch`);
+            }
+            if ('tuMaMarkerAtMenh' in f) {
+                const m = palaceOf(normalizedChart, 'menh');
+                if (Boolean(m.isTuan || m.isTriet) !== f.tuMaMarkerAtMenh) {
+                    throw new Error(`Witness ${w.id} tuMaMarkerAtMenh mismatch`);
+                }
+            }
+            if ('phuThiMaHinhAtMenh' in f && hasStar(palaceOf(normalizedChart, 'menh'), 'thien_hinh') !== f.phuThiMaHinhAtMenh) {
+                throw new Error(`Witness ${w.id} phuThiMaHinhAtMenh mismatch`);
+            }
             witnessesChecked += 1;
         }
     }
 
-    const antiImp = checkAntiImpersonationGuards(
-        fs.readFileSync(path.join(REPO_ROOT, 'docs/engineering/release-preparation/phase5c-domain-editorial-and-lifecycle/OWNER_DECISION_DELTA_PHASE5C.md'), 'utf8'),
-    );
-    if (antiImp.length > 0) throw new Error(`Anti-impersonation guard failures: ${JSON.stringify(antiImp)}`);
-
     return {
         ok: true,
-        remediatedCandidatesVerified: handoff.remediatedCandidates.length,
+        antiImpersonationGuard: 'PASS',
+        remediatedCandidatesVerified: seenRemediated.size,
         stagedContractsVerified: stagedScope.contracts.length,
         withheldUnitsVerified: w11.units.length,
         r2EditorialDraftsVerified: r2Checked,

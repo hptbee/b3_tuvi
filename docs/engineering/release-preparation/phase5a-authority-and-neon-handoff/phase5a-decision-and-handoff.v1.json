@@ -906,13 +906,10 @@
         "MDC-SCOPE006-FORM/1#S6-D2P8-OPS"
       ],
       "adversarialConditions": [
-        "PHASE 5C REMEDIATED: q3-t1-ma.txt cross-reviewed & pinned as T1-Q3-MA-1-27 confirming Loc Ton xung chieu vs anchor omission; awaits OD-S6-COMBO19-ANCHOR-01",
-        "Holds ANCHOR_NOT_SOURCE_STATED & SUPPLEMENTARY_LOCATOR_NEEDS_FRESH_REVIEW on loc-ma-giao-tri/span.txt:1 vs unpinned q3-t1-ma.txt:1-15 (3.30 Thien Ma)"
+        "PHASE 5C REMEDIATED: q3-t1-ma.txt (3.30 Thien Ma) cross-reviewed & pinned as T1-Q3-MA-1-27; AST anchors Menh awaiting Owner OD-S6-COMBO19-ANCHOR-01 convention ratification"
       ],
       "neonImplementationSteps": [
-        "Obtain fresh AI cross-review decision on q3-t1-ma.txt:1-15",
-        "Pin q3-t1-ma.txt in sources[]",
-        "Lift evidenceHolds post-adoption & wire v3Inputs.js"
+        "Lift evidenceHolds post-adoption under OD-S6-COMBO19-ANCHOR-01 & wire v3Inputs.js"
       ],
       "ownerBlockers": [
         "Owner S6-D2P3-EXT/D2P8-OPS lift of evidenceHolds after cross-review"
@@ -968,13 +965,11 @@
         "MDC-SCOPE006-FORM/1#S6-D2P7-PREFACE"
       ],
       "adversarialConditions": [
-        "PHASE 5C REMEDIATED: OD-INTERP-02 wording restored; tam_hop is 0/518,400 impossible leaving tam_phuong_tu_chinh forced; MANY_BAD undefined_set stays UNRESOLVED under SIM_ALL pending S6-D2P7-PREFACE",
-        "HARD OD-INTERP-02 EUPHEMISM: P0 softens 'tat that co hay dam dau xuong song ma chet'; tam_hop is 0/518,400 impossible leaving tam_phuong_tu_chinh forced; MANY_BAD undefined_set stays UNRESOLVED under SIM_ALL"
+        "PHASE 5C REMEDIATED: OD-INTERP-02 wording restored; tam_hop is 0/518,400 impossible leaving tam_phuong_tu_chinh forced; MANY_BAD undefined_set stays UNRESOLVED under SIM_ALL pending S6-D2P7-PREFACE"
       ],
       "neonImplementationSteps": [
-        "Restore unsoftened classical wording per OD-INTERP-02 + cautionVi + re-hash sentenceMap",
         "Wire S6-D2P5-HOIHOP & D2P-7 MANY_BAD handling",
-        "Replace servedUnder & wire v3Inputs.js"
+        "Replace servedUnder placeholder post-adoption & wire v3Inputs.js"
       ],
       "ownerBlockers": [
         "Owner S6-D2P5-HOIHOP + D2P-7 MANY_BAD authorization"
@@ -998,13 +993,11 @@
         "MDC-SCOPE006-FORM/1#S6-D3-NATAL"
       ],
       "adversarialConditions": [
-        "PHASE 5C REMEDIATED: Thai Vi Phu (w1_gusui_G:217-218) pinned & attribution fixed; 5-profile D-3 unanimity disclosed; blocked on Neon EXT-08 5-profile check & S6-D3-NATAL",
-        "WRONG BOOK ATTRIBUTION: de-ngo-hung-do/candidate.authored.json:104,106 cite Cot Tuy Phu; verse is actually Thai Vi Phu (w1_gusui_G.txt:217-218 'De ngo hung do tuy hoach cat nhi vo dao'); only w1_tongyuan_D:40 is pinned in sources[]; scope006FormationReadiness.js:881 skips 5-profile unanimity"
+        "PHASE 5C REMEDIATED: Quyen 1 Thai Vi Phu (w1_gusui_G:217-218) & quyen 5 Luan chu tinh dong vi vien (w1_tongyuan_D:40) pinned & attributed; 5-profile D-3 unanimity disclosed; scope006FormationReadiness.js still skips 5-profile unanimity check"
       ],
       "neonImplementationSteps": [
-        "Fix Thai Vi Phu attribution & pin w1_gusui_G.txt:217-218 + re-hash sentenceMap",
         "Enforce 5-profile unanimity on tu_hoa_on_star & promote EXT-08",
-        "Wire V3_P3_FORMATION_REGISTRATIONS"
+        "Wire V3_P3_FORMATION_REGISTRATIONS post-adoption"
       ],
       "ownerBlockers": [
         "Owner S6-D2P8-OPS EXT-08 + S6-D3-NATAL"
@@ -1028,12 +1021,10 @@
         "MDC-SCOPE006-FORM/1#S6-SP01-KONG"
       ],
       "adversarialConditions": [
-        "PHASE 5C REMEDIATED: OD-INTERP-02 yeu da muc co restored & tat_ach-branch scope disclosed; awaits S6-SP01-KONG + optional Menh sibling AST",
-        "OD-INTERP-02 defect: P0 softens 'yeu da muc co' (gu lung, mu mat) into 'van de ve lung va thi luc'; AST omits Menh from 'Menh cung diec nhien'"
+        "PHASE 5C REMEDIATED: OD-INTERP-02 yeu da muc co restored & tat_ach vs Menh cung diec nhien anchor scope disclosed; AST currently covers tat_ach branch only"
       ],
       "neonImplementationSteps": [
-        "Restore 'gu lung, mu mat' in P0 with non-medical cautionVi & re-hash sentenceMap",
-        "Resolve Menh anchor inclusion vs disclosure",
+        "Optionally author Menh sibling unit/branch for \"Menh cung diec nhien\"",
         "Wire SP-01 & catalogW1Ext.js into d2FormationAuthority.js & v3Inputs.js"
       ],
       "ownerBlockers": [
@@ -1058,12 +1049,10 @@
         "MDC-SCOPE006-FORM/1#S6-D2P8-OPS"
       ],
       "adversarialConditions": [
-        "PHASE 5C REMEDIATED: W1-SHISI-A-21-27 (w1_shisi_A.txt:21-27) pinned in sources[] & sentenceMap; awaits S6-D2P3-EXT + S6-D2P8-OPS",
-        "Unpinned Nhat Thap Tu Dang Quyet citation in ATTR/DET (actual contiguous span is w1_shisi_A.txt:21-25 or :21-29, NOT :20-23); D-6 Khoi/Viet table note stays display-only"
+        "PHASE 5C REMEDIATED: W1-SHISI-A-21-27 (w1_shisi_A.txt:21-27) pinned in sources[] & sentenceMap & quyen 5 attribution fixed; D-6 Khoi/Viet table note stays display-only"
       ],
       "neonImplementationSteps": [
-        "Pin w1_shisi_A.txt:21-25 (or :21-29) in sources[] & sentenceMap",
-        "Replace servedUnder placeholder",
+        "Replace servedUnder placeholder post-adoption",
         "Promote W3-DISP-20-PATTERNS_21 & wire v3Inputs.js"
       ],
       "ownerBlockers": [
@@ -1088,12 +1077,10 @@
         "MDC-SCOPE006-FORM/1#S6-D2P8-OPS"
       ],
       "adversarialConditions": [
-        "PHASE 5C REMEDIATED: W1-SHISI-A-30-34 (w1_shisi_A.txt:30-34) pinned, bidirectional Hỏa/Linh & D-7 transit scope disclosed; awaits S6-D2P3-EXT + S6-D2P8-OPS",
-        "Unpinned Nhat Thap Tu Dang Quyet citation in ATTR/P0/DET (w1_shisi_A.txt:30-34 missing from sources[])"
+        "PHASE 5C REMEDIATED: W1-SHISI-A-30-34 (w1_shisi_A.txt:30-34) pinned, quyen 5 attribution fixed, bidirectional Hoa/Linh & D-7 transit boundaries disclosed"
       ],
       "neonImplementationSteps": [
-        "Pin w1_shisi_A.txt:30-34 in sources[] & sentenceMap",
-        "Replace servedUnder placeholder",
+        "Replace servedUnder placeholder post-adoption",
         "Promote W3-DISP-21-PATTERNS_27 & wire v3Inputs.js"
       ],
       "ownerBlockers": [
@@ -1211,13 +1198,11 @@
         "MDC-SCOPE006-FORM/1#S6-D3-NATAL"
       ],
       "adversarialConditions": [
-        "PHASE 5C REMEDIATED: W1-DINGJU-C-49 & W1-SHISI-A-13 pinned & 3-disjunct W1 AST reconciled; blocked on Neon closing stars_in_zone hoa_loc D-3 bypass + S6-D3-NATAL",
-        "CRITICAL BYPASS: catalogW1Ext.js:3551,3565 uses stars_in_zone ['hoa_loc'] bypassing D-3 via leaves.js:53-58; COND/DET cite unpinned w1_shisi_A.txt:13 without reconciling 3rd AST disjunct; omits d3AdoptionRecordSha256"
+        "PHASE 5C REMEDIATED: W1-DINGJU-C-49/55 & W1-SHISI-A-13 pinned & 3-disjunct W1 AST reconciled; CRITICAL BYPASS: catalogW1Ext.js:3551,3565 still uses stars_in_zone [\"hoa_loc\"] bypassing D-3 via leaves.js:53-58 and candidate omits d3AdoptionRecordSha256"
       ],
       "neonImplementationSteps": [
-        "Close stars_in_zone ['hoa_loc'] bypass in leaves.js & d2FormationAuthority.js + convert/gate via D-3",
-        "Pin w1_shisi_A.txt:13 in sources[] & align COND",
-        "Add D3 pin, replace placeholder, wire v3Inputs.js"
+        "Close stars_in_zone [\"hoa_loc\"] bypass in leaves.js & d2FormationAuthority.js + convert/gate via D-3",
+        "Add D3 pin, replace servedUnder placeholder post-adoption, and wire v3Inputs.js"
       ],
       "ownerBlockers": [
         "Owner S6-D2P3-EXT + S6-D2P8-OPS EXT-08 + S6-D3-NATAL"
@@ -1243,13 +1228,11 @@
         "MDC-SCOPE006-FORM/1#S6-EXT07-OFFSET"
       ],
       "adversarialConditions": [
-        "PHASE 5C REMEDIATED: Thai Vi Phu (w1_gusui_G:210) & w1_tongyuan_H:53 pinned, gia cat dieu D2P-7 disclosed; awaits Neon anchors:[menh,tai_bach] + EXT-07 CONTESTED adoption",
-        "WRONG BOOK ATTRIBUTION ('khong quyen thi phu' is Thai Vi Phu w1_gusui_G.txt:210, NOT Cot Tuy Phu); MISSED undefined_set 加吉曜 in w1_tongyuan_H.txt:53; w1_tongyuan_H:53 unpinned in sources[]; catalogW1Ext.js anchors:['menh'] omits 'tai_bach'; preserves CONTESTED dual-host winner: null"
+        "PHASE 5C REMEDIATED: Quyen 1 Thai Vi Phu (w1_gusui_G:210) & quyen 5 w1_tongyuan_H:53 pinned, gia cat dieu D2P-7 disclosed; catalogW1Ext.js anchors:[\"menh\"] omits \"tai_bach\" while preserving CONTESTED winner: null"
       ],
       "neonImplementationSteps": [
-        "Update anchors:['menh','tai_bach'] in catalogW1Ext.js (refreshing definitionDigestV1)",
-        "Pin w1_tongyuan_H.txt:53 & fix Thai Vi Phu attribution + 加吉曜 D2P-7 disclosure",
-        "Preserve CONTESTED (winner: null), replace servedUnder, promote EXT-07 & wire v3Inputs.js"
+        "Update anchors:[\"menh\",\"tai_bach\"] in catalogW1Ext.js (refreshing definitionDigestV1) & re-sync candidate digest after AST update",
+        "Preserve CONTESTED (winner: null), replace servedUnder placeholder post-adoption, promote EXT-07 & wire v3Inputs.js"
       ],
       "ownerBlockers": [
         "Owner S6-D2P3-EXT (CONTESTED) + S6-EXT07-OFFSET + S6-D2P7-PREFACE (加吉曜)"
@@ -1573,5 +1556,5 @@
       "promotableWithoutNewDomainOrExternalGate": 0
     }
   },
-  "packageSha256": "e81f4fc9392678e1423a656a6a8878cd6c5d3942532d6996bacaa4ff1d276373"
+  "packageSha256": "d57870204d4fcbc52220aef7bb8dbf2a70522ecfd947daa51058bd89654dc3b2"
 }
