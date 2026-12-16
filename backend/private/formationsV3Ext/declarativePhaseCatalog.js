@@ -84,11 +84,11 @@ function isPlainRecord(value) {
     return proto === Object.prototype || proto === null;
 }
 
-function hasHostileDescriptors(obj, seen = new WeakSet(), depth = 0) {
+function hasHostileDescriptors(obj, active = new WeakSet(), depth = 0, budget = { count: 0 }, maxNodes = 2048, maxDepth = 12) {
     if (obj === null || typeof obj !== 'object') return false;
-    if (types.isProxy(obj) || depth > 12) return true;
-    if (seen.has(obj)) return true;
-    seen.add(obj);
+    if (types.isProxy(obj) || depth > maxDepth || ++budget.count > maxNodes) return true;
+    if (active.has(obj)) return true;
+    active.add(obj);
     try {
         if (!Array.isArray(obj)) {
             const proto = Object.getPrototypeOf(obj);
@@ -101,22 +101,25 @@ function hasHostileDescriptors(obj, seen = new WeakSet(), depth = 0) {
             if (!d || d.get !== undefined || d.set !== undefined) return true;
             if (!Array.isArray(obj) && !d.enumerable) return true;
             if (d.value !== null && typeof d.value === 'object') {
-                if (hasHostileDescriptors(d.value, seen, depth + 1)) return true;
+                if (hasHostileDescriptors(d.value, active, depth + 1, budget, maxNodes, maxDepth)) return true;
             }
         }
         return false;
     } catch {
         return true;
+    } finally {
+        active.delete(obj);
     }
 }
 
-function phaseSpec({ predicateId, ast, sourceSupported = true, evidenceRefs = [], blockingContracts = [] }) {
+function phaseSpec({ predicateId, ast, sourceSupported = true, evidenceRefs = [], blockingContracts = [], targetBreakerIds = null }) {
     return {
         predicateId,
         ast,
         sourceSupported,
         evidenceRefs,
         blockingContracts,
+        ...(Array.isArray(targetBreakerIds) ? { targetBreakerIds } : {}),
     };
 }
 
@@ -600,6 +603,7 @@ const RAW_DECLARATIVE_PHASE_SPECS = [
                 sourceSupported: true,
                 evidenceRefs: ['A3-SPEC-WM22-01#transformation_or_restoration'],
                 blockingContracts: ['MDC-D3/1#FORMATIONS'],
+                targetBreakerIds: ['combo_01:breaker_wave25_6sat'],
             }),
         },
     },
@@ -1180,6 +1184,7 @@ function evaluateSinglePhaseAst(phase, handle, treeOptions) {
             matchedPalaces: uniqueSorted(res.anchors?.matched ?? []),
             reasonCodes,
             blockedOperands,
+            ...(Array.isArray(phase.targetBreakerIds) ? { targetBreakerIds: phase.targetBreakerIds } : {}),
         },
         rawTreeResult: {
             predicateId: phase.predicateId,
@@ -1264,6 +1269,20 @@ export function evaluateFormationLifecycleDeclarative(chart, formationId, option
                 ...CANONICAL_LIFECYCLE_GOVERNANCE_LOCKS,
             });
         }
+    }
+
+    if (options?.schoolProfileId === 'MODERN_HEURISTIC_DO_NOT_ADOPT') {
+        return deepFreeze({
+            schema: DECLARATIVE_PHASE_CATALOG_SCHEMA,
+            ok: false,
+            formationId: typeof formationId === 'string' ? formationId : null,
+            primaryLifecycleState: 'EXPLICITLY_UNRESOLVED',
+            activeStates: ['EXPLICITLY_UNRESOLVED'],
+            reasonCodes: ['QUARANTINED_SCHOOL_PROFILE_REJECTED'],
+            bothBreakAndRescuePreserved: true,
+            contradictoryEvidencePreserved: true,
+            ...CANONICAL_LIFECYCLE_GOVERNANCE_LOCKS,
+        });
     }
 
     const spec = getDeclarativePhaseSpec(formationId);
@@ -1401,7 +1420,8 @@ export function evaluateFormationLifecycleDeclarative(chart, formationId, option
 }
 
 /**
- * Evaluates all 18 declarative AST phase specs on a chart in one deterministic pass.
+ * Evaluates all 18 declarative AST phase specs on a chart in one deterministic pass
+ * with deduplication by `(formationId, definitionId)` and non-netted cross-formation surfacing.
  */
 export function evaluateAllDeclarativeLifecycles(chart, options = {}) {
     if (arguments.length < 1 || arguments.length > 2) {
@@ -1409,9 +1429,38 @@ export function evaluateAllDeclarativeLifecycles(chart, options = {}) {
             schema: DECLARATIVE_PHASE_CATALOG_SCHEMA,
             ok: false,
             totalSpecs: DECLARATIVE_PHASE_CATALOG.length,
+            deduplicatedCount: 0,
             results: [],
             byFormationId: {},
+            stateHistogram: {},
+            coOccurringFormations: [],
+            contradictions: [],
+            blockedOperands: [],
+            zeroDuplicateInterpretations: true,
+            zeroNumericScoreAggregation: true,
+            zeroPolarityNetting: true,
             reasonCodes: ['INVALID_ARGUMENT_COUNT'],
+            bothBreakAndRescuePreserved: true,
+            contradictoryEvidencePreserved: true,
+            ...CANONICAL_LIFECYCLE_GOVERNANCE_LOCKS,
+        });
+    }
+    if (options !== undefined && (!isPlainRecord(options) || hasHostileDescriptors(options))) {
+        return deepFreeze({
+            schema: DECLARATIVE_PHASE_CATALOG_SCHEMA,
+            ok: false,
+            totalSpecs: DECLARATIVE_PHASE_CATALOG.length,
+            deduplicatedCount: 0,
+            results: [],
+            byFormationId: {},
+            stateHistogram: {},
+            coOccurringFormations: [],
+            contradictions: [],
+            blockedOperands: [],
+            zeroDuplicateInterpretations: true,
+            zeroNumericScoreAggregation: true,
+            zeroPolarityNetting: true,
+            reasonCodes: ['INVALID_EVALUATION_OPTIONS'],
             bothBreakAndRescuePreserved: true,
             contradictoryEvidencePreserved: true,
             ...CANONICAL_LIFECYCLE_GOVERNANCE_LOCKS,
@@ -1419,19 +1468,64 @@ export function evaluateAllDeclarativeLifecycles(chart, options = {}) {
     }
     const results = [];
     const byFormationId = {};
+    const seenKeys = new Set();
+    const stateHistogram = {};
+    const activeEntries = [];
+    const contradictions = [];
+    const blockedOperands = [];
     let allOk = true;
     for (const spec of DECLARATIVE_PHASE_CATALOG) {
+        const dedupKey = `${spec.formationId}::${spec.definitionId}`;
+        if (seenKeys.has(dedupKey)) continue;
+        seenKeys.add(dedupKey);
         const r = evaluateFormationLifecycleDeclarative(chart, spec.formationId, options);
         results.push(r);
         byFormationId[spec.formationId] = r;
         if (!r.ok) allOk = false;
+        const st = r.primaryLifecycleState ?? 'EXPLICITLY_UNRESOLVED';
+        stateHistogram[st] = (stateHistogram[st] ?? 0) + 1;
+        if (st !== 'NOT_APPLICABLE') activeEntries.push(r);
+        if (r.lifecycle?.preservedEvidence?.bothBreakAndRescueActive || r.lifecycle?.preservedEvidence?.contradictorySignalsCoexisting) {
+            contradictions.push({
+                kind: 'INTRA_FORMATION_COUNTERVAILING',
+                formationId: spec.formationId,
+                definitionId: spec.definitionId,
+                primaryLifecycleState: st,
+                activeStates: [...(r.activeStates ?? [])],
+                winner: null,
+                netting: false,
+            });
+        }
+        blockedOperands.push(...(r.lifecycle?.axes?.unresolved?.blockedOperands ?? []));
+    }
+    const coOccurringFormations = [];
+    for (let i = 0; i < activeEntries.length; i += 1) {
+        for (let j = i + 1; j < activeEntries.length; j += 1) {
+            coOccurringFormations.push({
+                pair: [activeEntries[i].formationId, activeEntries[j].formationId],
+                states: {
+                    [activeEntries[i].formationId]: activeEntries[i].primaryLifecycleState,
+                    [activeEntries[j].formationId]: activeEntries[j].primaryLifecycleState,
+                },
+                netting: false,
+                winner: null,
+            });
+        }
     }
     return deepFreeze({
         schema: DECLARATIVE_PHASE_CATALOG_SCHEMA,
         ok: allOk,
         totalSpecs: DECLARATIVE_PHASE_CATALOG.length,
+        deduplicatedCount: results.length,
         results,
         byFormationId,
+        stateHistogram,
+        coOccurringFormations,
+        contradictions,
+        blockedOperands: uniqueSorted(blockedOperands),
+        zeroDuplicateInterpretations: true,
+        zeroNumericScoreAggregation: true,
+        zeroPolarityNetting: true,
         bothBreakAndRescuePreserved: true,
         contradictoryEvidencePreserved: true,
         ...CANONICAL_LIFECYCLE_GOVERNANCE_LOCKS,
