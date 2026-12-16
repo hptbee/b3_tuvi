@@ -1,0 +1,249 @@
+{
+  "schema": "b3.exp4-editorial-review-packet/1",
+  "cohortId": "supporting-toan-thu-explicit-exp4-context-1",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "readyForCarbonEditorialReview": true,
+  "ownerAuthorized": false,
+  "releaseAuthorized": false,
+  "claimedReleasedDelta": 0,
+  "handoffReference": "C6-PROMOTION-EXP4-BATCH3",
+  "authorityBaseline": {
+    "v1Base": "57eee2073cd44fc8c19cfb8aad15f92f2804af3f",
+    "v2Base": "fd6c5e1ad851531c5b3273fdcfc70be535bb4759",
+    "activeDecisionKeys": [
+      "MDC-SUPCTX-S4/1#PRE553-MENH",
+      "MDC-COSTAR/1#OD-COSTAR-PAIRING-01",
+      "MDC-COSTAR/1#OD-SUP-VERB-HAO-01",
+      "MDC-D3/1#L-10",
+      "MDC-P2-HAO/1#OD-P2-HAO-01",
+      "MDC-P2-HAO/1#GATE-P2-HAO-IDENTITY-05",
+      "MDC-SUPCTX/1#SUP-EX1",
+      "MDC-SUPCTX/1#SUP-ZONE",
+      "MDC-SUPSET/1#SUP-JI"
+    ]
+  },
+  "provenancePins": {
+    "cohortPath": "docs/engineering/release-preparation/supporting-toan-thu-explicit-exp4-context-1/explicit-exp4.authored.json",
+    "cohortSha256": "7d0dc7b5102ef7adedfeccbaddc8d554db734aefe32d345a35578da9e84b34de",
+    "unitsPath": "docs/knowledge/research/v3-p2-supporting-toan-thu-explicit-exp4/explicit-exp4-units.json",
+    "unitsSha256": "b1fd22448d53ff5dd8a4d05e95b0bde200e5f03b11341c09371b586ba103fb99",
+    "registryPinsPath": "backend/src/knowledge/semantics/interpretationV3/supporting-toan-thu-explicit-exp4-context-registry-pins.v1.json",
+    "registryPinsSha256": "f09ada063c64aab24de81eeaab57527fdb21fcc4cf1dcfe884055a9113b0b9af",
+    "j2SourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "j2SourceLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+    "cleanSources": {
+      "odSrcTb01": "CLEAN",
+      "wikisource": "CLEAN",
+      "naj": "CLEAN"
+    },
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "frozenExp23Pins": {
+      "sourceEvidenceSha256": "758cbe28b43270191d0d040b5487719b54e64c94a75a97918543f07292cb8799",
+      "authoredSha256": "a6c121bb832e7063cd4a62cd22a60b2b00e02a3a95a2e643a7c00667d211d57e",
+      "registryPinsSha256": "0720ad5b8768511c262c8c011f89f5841c1fc55027cf4594f4b69142b87cd45d",
+      "unitsSha256": "3da67ef4ae0dc390effcab7f3c2d97e286ee5035f9444cc7772aa90661fbacda"
+    },
+    "immutableLiveReleasePins": {
+      "v3ReleasePath": "backend/src/knowledge/v3Release/v3-release.v1.json",
+      "v3ReleaseSha256": "2164e9a5058dac127b73be801241df2ca9e9795375b0f8d6af827ff032ddbec8",
+      "aiReleaseLedgerPath": "docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json",
+      "aiReleaseLedgerSha256": "ab3aad68d2aa9064c7ba656c458e5043a44aaa1cb6690e2c6ce10b64a86986c6"
+    }
+  },
+  "splitCellGroups": [
+    [
+      "P2:huu_bat:menh:2",
+      "P2:huu_bat:menh:3"
+    ]
+  ],
+  "candidates": [
+    {
+      "unitId": "P2:huu_bat:menh:2",
+      "recordId": "v3-interpretation-units.v3u-UDI6aHV1X2JhdDptZW5oOjI",
+      "starId": "huu_bat",
+      "palaceId": "menh",
+      "valence": "FAVOURABLE",
+      "sourceSpan": {
+        "line": 430,
+        "endLine": 430,
+        "lfSpanSha256": "ec8e50bb5ebbe10e308c43e7ad28287107c30bf1b1142543b4be01d702322472",
+        "contextLines": [427, 434],
+        "contextLfSpanSha256": "cea45f031edbd6fcc1d095a6e942d7db95998cda0cb39bcc30dc6859477f4a8c"
+      },
+      "contentDigest": "f0f2629e23923d8cbbb2764bc56621cbc8e710daa5989b4e41d18443cec147a3",
+      "sourceRevision": "7e52bee10fab9329b76fafe3d2639cef3791ddf0ec809702349e93069380f15f",
+      "editorialVersion": "f7a746a0c8e0ce2a0e4371db1132dfd329727ae4b529416c1351b7726af1e88d",
+      "unitDigest": "f3a3068e1e89e42744830193e3a016b16256f3c10e224e88afaf22436c4102d7",
+      "servedUnderDecisions": [
+        "MDC-D3/1#L-10",
+        "MDC-SUPCTX-S4/1#PRE553-MENH",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "supersedesOnRelease": {
+        "unitId": "P2:huu_bat:menh:1",
+        "contentDigest": "c3e0e389fdf140117b8c87c8a4bfba0e8bb73d7f20bcf71d99737cfc6901e92e"
+      },
+      "disclosures": [
+        "Exclusion tracks hoa_tinh, kinh_duong, da_la (supctx_zone_tail verb=hoi) plus hoa_ky across 5 D3 Tứ Hóa profiles (host EXCLUDED, tam_phuong_tu_chinh or L-10 disputed UNRESOLVED)."
+      ],
+      "witnesses": {
+        "positive": {
+          "birth": { "day": 20, "month": 11, "year": 1971, "hour": 20, "gender": 1 },
+          "expectedDecision": "APPLIES_UNDER_CONVENTION",
+          "lifted": true
+        },
+        "negative": {
+          "birth": { "day": 20, "month": 11, "year": 1971, "hour": 20, "gender": -1 },
+          "expectedDecision": "DOES_NOT_APPLY",
+          "lifted": true
+        },
+        "excludedHostKy": {
+          "birth": { "day": 20, "month": 10, "year": 1971, "hour": 16, "gender": 1 },
+          "expectedDecision": "EXCLUDED",
+          "lifted": true
+        },
+        "excludedHostSat": {
+          "birth": { "day": 5, "month": 5, "year": 1970, "hour": 20, "gender": 1 },
+          "expectedDecision": "EXCLUDED",
+          "lifted": true
+        },
+        "unresolvedZoneKy": {
+          "birth": { "day": 2, "month": 1, "year": 1970, "hour": 0, "gender": 1 },
+          "expectedDecision": "UNRESOLVED",
+          "lifted": false
+        },
+        "unresolvedL10": {
+          "birth": { "day": 12, "month": 4, "year": 1970, "hour": 16, "gender": 1 },
+          "expectedDecision": "UNRESOLVED",
+          "lifted": false
+        }
+      }
+    },
+    {
+      "unitId": "P2:huu_bat:menh:3",
+      "recordId": "v3-interpretation-units.v3u-UDI6aHV1X2JhdDptZW5oOjM",
+      "starId": "huu_bat",
+      "palaceId": "menh",
+      "valence": "MIXED",
+      "sourceSpan": {
+        "line": 431,
+        "endLine": 431,
+        "lfSpanSha256": "c42a6bbf6dc88d722f1920cfbd61ee7c2b51d4a49061fcf1c24d74af40f160ef",
+        "contextLines": [427, 434],
+        "contextLfSpanSha256": "cea45f031edbd6fcc1d095a6e942d7db95998cda0cb39bcc30dc6859477f4a8c"
+      },
+      "contentDigest": "1e4ac935fa4bc383bf8855018f72037a48fd6a9e9ba0d3d4a68380962928bd88",
+      "sourceRevision": "5c1794e7a4a8c5b27ec98312b738ea3aa1eba14dc8908e213b4ba2a1581db0ed",
+      "editorialVersion": "9c4054ccee1bc75cbe64e3dcd7cbf87ec3e35eb8986de9b7848dfd8f62ef7ef7",
+      "unitDigest": "6f1d0c53bb75d7c6e1a0bb945726e45f49859a18396030c9045bd641021fff66",
+      "servedUnderDecisions": [
+        "MDC-SUPCTX-S4/1#PRE553-MENH",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "supersedesOnRelease": {
+        "unitId": "P2:huu_bat:menh:1",
+        "contentDigest": "c3e0e389fdf140117b8c87c8a4bfba0e8bb73d7f20bcf71d99737cfc6901e92e"
+      },
+      "disclosures": [
+        "Encodes Limb 2 (羊陀空劫三方湊，須知帶疾免災兇) via named-zone tam_hop quorum (>=2 of 4 APPLIES, 1 UNRESOLVED, 0 DOES_NOT_APPLY); Limb 1 (若還殺湊主常庸) stays unencoded/UNRESOLVED under SUP-ZONE."
+      ],
+      "witnesses": {
+        "positive": {
+          "birth": { "day": 8, "month": 3, "year": 1970, "hour": 12, "gender": 1 },
+          "expectedDecision": "APPLIES_UNDER_CONVENTION",
+          "lifted": true
+        },
+        "negativeZero": {
+          "birth": { "day": 2, "month": 1, "year": 1970, "hour": 0, "gender": 1 },
+          "expectedDecision": "DOES_NOT_APPLY",
+          "lifted": true
+        },
+        "nearMissOpposite": {
+          "birth": { "day": 25, "month": 4, "year": 1971, "hour": 20, "gender": 1 },
+          "expectedDecision": "DOES_NOT_APPLY",
+          "lifted": true
+        },
+        "unresolvedSingle": {
+          "birth": { "day": 8, "month": 1, "year": 1970, "hour": 4, "gender": 1 },
+          "expectedDecision": "UNRESOLVED",
+          "lifted": false
+        }
+      }
+    },
+    {
+      "unitId": "P2:ta_phu:no_boc:2",
+      "recordId": "v3-interpretation-units.v3u-UDI6dGFfcGh1Om5vX2JvYzoy",
+      "starId": "ta_phu",
+      "palaceId": "no_boc",
+      "valence": "UNFAVOURABLE",
+      "sourceSpan": {
+        "line": 729,
+        "endLine": 729,
+        "lfSpanSha256": "af43c364ee2709702478f918ae9da375d53d94b13acce8c08d81d9acc3dfe307",
+        "contextLines": [712, 736],
+        "contextLfSpanSha256": "efe76b53589501d504df967b87a6ba97cc845756e62ded80f41a10ee80993647"
+      },
+      "contentDigest": "b325cb467a94501c298dd7665ff5b40c1c90bcf4b2ed7b0814db255401d265a4",
+      "sourceRevision": "5759ad9a9831a0ed5b8a0b3ae0c5b3e9358d2fcb90a41e0b10277558aeb16f71",
+      "editorialVersion": "d7519a9a240c163595758f80bc50ca75bc78fb41c6003f8b1a96384dfdb906aa",
+      "unitDigest": "bb7cdb485f5b0bd2899363d736d2198d7e594f132eb37a55a7c5e9164d3162e3",
+      "servedUnderDecisions": [
+        "MDC-COSTAR/1#OD-COSTAR-PAIRING-01",
+        "MDC-COSTAR/1#OD-SUP-VERB-HAO-01",
+        "MDC-D3/1#L-10",
+        "MDC-P2-HAO/1#GATE-P2-HAO-IDENTITY-05",
+        "MDC-P2-HAO/1#OD-P2-HAO-01",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "supersedesOnRelease": {
+        "unitId": "P2:ta_phu:no_boc:1",
+        "contentDigest": "b394b7a49aa0167233e4d8464688e3ec3fbc141f97c821b030d1efd297ee57b5"
+      },
+      "disclosures": [
+        "FORBIDDEN_BRIGHTNESS_5_STARS: Limb 1 (左輔獨守旺相一呼百諾) carries ta_phu brightness 旺相 and remains unencoded/UNRESOLVED.",
+        "SUP-ZONE verb=gia + L-10: host tail/hoa_ky triggers APPLIES_UNDER_CONVENTION; opposite-only tail/hoa_ky triggers UNRESOLVED; trine-only yields DOES_NOT_APPLY."
+      ],
+      "witnesses": {
+        "positiveTail": {
+          "birth": { "day": 2, "month": 1, "year": 1970, "hour": 6, "gender": 1 },
+          "expectedDecision": "APPLIES_UNDER_CONVENTION",
+          "lifted": true
+        },
+        "positiveKy": {
+          "birth": { "day": 25, "month": 4, "year": 1971, "hour": 6, "gender": 1 },
+          "expectedDecision": "APPLIES_UNDER_CONVENTION",
+          "lifted": true
+        },
+        "negativeClean": {
+          "birth": { "day": 25, "month": 2, "year": 1971, "hour": 6, "gender": -1 },
+          "expectedDecision": "DOES_NOT_APPLY",
+          "lifted": true
+        },
+        "nearMissTrine": {
+          "birth": { "day": 25, "month": 2, "year": 1971, "hour": 6, "gender": 1 },
+          "expectedDecision": "DOES_NOT_APPLY",
+          "lifted": true
+        },
+        "unresolvedOppositeTail": {
+          "birth": { "day": 2, "month": 3, "year": 1970, "hour": 6, "gender": -1 },
+          "expectedDecision": "UNRESOLVED",
+          "lifted": false
+        },
+        "unresolvedOppositeKy": {
+          "birth": { "day": 12, "month": 1, "year": 1973, "hour": 6, "gender": 1 },
+          "expectedDecision": "UNRESOLVED",
+          "lifted": false
+        },
+        "unresolvedL10": {
+          "birth": { "day": 2, "month": 3, "year": 1980, "hour": 6, "gender": 1 },
+          "expectedDecision": "UNRESOLVED",
+          "lifted": false
+        }
+      }
+    }
+  ]
+}
