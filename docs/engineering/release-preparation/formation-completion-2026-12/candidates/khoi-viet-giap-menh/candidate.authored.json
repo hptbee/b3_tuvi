@@ -8,8 +8,8 @@
   "about": "Phase 3.1/3.2 formation release-preparation package for SPEC-W3-PATTERNS-21 (Khôi Việt Giáp Mệnh, candidate RF-P1-W1-patterns-21, BUCKET_B). WITHHELD and INERT until applicable domain authority wiring and an independent registered AI editorial review (b3-release-policy/3 carbon-high-editorial) approve the exact contentDigest.",
   "author": {
     "kind": "ai-agent",
-    "agent": "antigravity-anti2",
-    "model": "gemini-4-argon-high"
+    "agent": "antigravity-anti1-carbon",
+    "model": "gemini-4-carbon-high"
   },
   "definitionRef": {
     "definitionId": "W3-DISP-20-PATTERNS_21",
@@ -30,7 +30,20 @@
       "fullFileSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
       "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
       "original": "5 魁鉞夾命為奇格〔如命安在辰宮魁在卯鉞在巳宮是也〕",
-      "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, Thông Huyền Phú, Khôi Việt Giáp Mệnh)",
+      "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, quyển 5, mục Luận chư tinh đồng vị viên: Khôi Việt Giáp Mệnh)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-SHISI-A-21-27",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+      "startLine": 21,
+      "endLine": 27,
+      "sha256": "371803b3f58f14efd75f34f4bc4606d5dbfa9fa8d7378b0d3525610e68ec8984",
+      "fullFileSha256": "3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "9 論夾貴格者有六有紫府夾命有日月夾命有昌曲夾命有\n10 魁鉞夾命有左右夾命有科權祿夾命皆為夾貴格不貴\n\n== 冊1 frame 61 L (margin: 紫微斗數全書 卷之二 二十三) ==\n1 即當大富\n2 詩　夾名有六少人知　紫府科權昌曲宜\n3 曰　夾月夾日誰能遇　魁鉞左右主貴奇",
+      "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, quyển 2, Định Phú Quý Bần Tiện Nhất Thập Tứ Đẳng Quyết: Giáp Quý cách — Khôi Việt giáp Mệnh)",
       "sourceAuthentication": "UNRESOLVED",
       "rights": "UNRESOLVED"
     },
@@ -84,7 +97,7 @@
       "passageDigest": "8e0c966c37bc6314387875b724b7156b0f572cc8e66e209f4cd48ce3046cd9fc",
       "definitionDigestV1": "50568125cc75946dc7ca0e6dc1a9cb8e54ca3dd8d128f0119acad3ef01fff533",
       "comparativeWitnesses": [],
-      "editorialVersion": "p3-w1-patterns-21-khoi-viet-giap-menh-vi/1",
+      "editorialVersion": "p3-w1-patterns-21-khoi-viet-giap-menh-vi/2",
       "servedUnder": {
         "decisions": [
           "MDC-D2/1#D2-DIGEST",
@@ -101,9 +114,9 @@
         "conditionVi": "Cách này áp dụng khi Thiên Khôi và Thiên Việt chia nhau đóng ở hai cung liền kề phía trước và phía sau cung Mệnh, mỗi bên một sao (như ví dụ cổ văn nêu cung Mệnh ở Thìn, Khôi ở Mão và Việt ở Tỵ). Lưu ý rằng bảng an Khôi Việt ở hai năm Bính, Đinh có sự khác biệt giữa quy ước Hợi Dậu và Hợi Tuất ở một số truyền bản, nên kết quả gắn chặt với bảng an sao hiện hành của lá số.",
         "exclusionVi": "Đoạn nguồn cổ văn không nêu điều kiện phá cách riêng hay ngoại lệ miễn trừ nào; các trạng thái phá cách, biến cách hoặc cứu giải hiện chưa được xác định từ đoạn nguồn này.",
         "cautionVi": "Đây là lời cổ thư mô tả một giáp quý cách truyền thống trong Tử Vi Đẩu Số Toàn Thư, hoàn toàn không phải lời khẳng định hay dự báo chắc chắn về địa vị hay tài sản của một cá nhân cụ thể.",
-        "detailVi": "Mục Thông Huyền Phú gọi Khôi Việt Giáp Mệnh là kỳ cách và đưa ví dụ cụ thể cung Mệnh tại Thìn có Khôi ở Mão, Việt ở Tỵ; mục Nhất Thập Tứ Đẳng Quyết xếp Khôi Việt Giáp Mệnh vào sáu cách giáp quý chủ quý hiển hoặc giàu lớn. Cách cục này được giữ tách biệt hoàn toàn với cách tọa quý hướng quý ở thế chiếu.",
+        "detailVi": "Quyển năm mục Luận chư tinh đồng vị viên gọi Khôi Việt Giáp Mệnh là kỳ cách và đưa ví dụ cụ thể cung Mệnh tại Thìn có Khôi ở Mão, Việt ở Tỵ; mục Nhất Thập Tứ Đẳng Quyết ở quyển hai xếp Khôi Việt Giáp Mệnh vào sáu cách giáp quý chủ quý hiển hoặc giàu lớn. Cách cục này được giữ tách biệt hoàn toàn với cách tọa quý hướng quý ở thế chiếu.",
         "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh và đứng độc lập song song với các lời luận đơn tinh tại cung Mệnh khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
-        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, mục Thông Huyền Phú và Nhất Thập Tứ Đẳng Quyết, cách Khôi Việt Giáp Mệnh).",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, quyển 5 mục Luận chư tinh đồng vị viên và quyển 2 mục Nhất Thập Tứ Đẳng Quyết, cách Khôi Việt Giáp Mệnh).",
         "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
       },
       "sentenceMap": [
@@ -111,7 +124,8 @@
           "field": "paragraphs",
           "sha256": "3a2df33cb9a895a785ceab51d6f5d8d59095d88d0c27fe9f9fbe8003ddb1781d",
           "sourceIds": [
-            "W1-TONGYUAN-E-159"
+            "W1-TONGYUAN-E-159",
+            "W1-SHISI-A-21-27"
           ]
         },
         {
@@ -126,7 +140,8 @@
           "field": "exclusionVi",
           "sha256": "1f77ea97f18cca003dfc334708ca087643bda1e7c953c09bf9c07019909f3e4c",
           "sourceIds": [
-            "W1-TONGYUAN-E-159"
+            "W1-TONGYUAN-E-159",
+            "W1-SHISI-A-21-27"
           ]
         },
         {
@@ -139,9 +154,10 @@
         },
         {
           "field": "detailVi",
-          "sha256": "18edd35f4fe63d93ae1cf55e0d1b083d530acea0da390646bc7e63b160f33d3e",
+          "sha256": "be08a464d7179c83de1b32a29c5159ee00cebe4269509cbcea70728c714eeacc",
           "sourceIds": [
-            "W1-TONGYUAN-E-159"
+            "W1-TONGYUAN-E-159",
+            "W1-SHISI-A-21-27"
           ]
         },
         {
@@ -155,9 +171,10 @@
         },
         {
           "field": "attributionVi",
-          "sha256": "20340d407e53809cda6b1d5cd11d83902cf49a3a896a29b2d614694c7fde3592",
+          "sha256": "224c6f8f47c2d249ca433b989ba33b81d6bea983e0c3c2bb3d306f08cf345cbe",
           "sourceIds": [
-            "W1-TONGYUAN-E-159"
+            "W1-TONGYUAN-E-159",
+            "W1-SHISI-A-21-27"
           ]
         },
         {

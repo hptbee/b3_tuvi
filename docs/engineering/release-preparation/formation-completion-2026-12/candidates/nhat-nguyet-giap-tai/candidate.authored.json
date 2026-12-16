@@ -8,8 +8,8 @@
   "about": "Phase 3.1/3.2 formation release-preparation package for SPEC-W3-DINGFU-02 (Nhật Nguyệt Giáp Tài, candidate RF-P1-W1-dingfu-02, BUCKET_B). WITHHELD and INERT until applicable domain authority wiring and an independent registered AI editorial review (b3-release-policy/3 carbon-high-editorial) approve the exact contentDigest.",
   "author": {
     "kind": "ai-agent",
-    "agent": "antigravity-anti2",
-    "model": "gemini-4-argon-high"
+    "agent": "antigravity-anti1-carbon",
+    "model": "gemini-4-carbon-high"
   },
   "definitionRef": {
     "definitionId": "W3-DISP-24-DINGFU_02",
@@ -31,6 +31,32 @@
       "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
       "original": "8 財蔭夾印〔相守命武梁來夾是也田宅宮亦然〕日月夾財〔武守命日月來夾是也財帛宮亦然〕",
       "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, Định Phú Cục, Nhật Nguyệt Giáp Tài)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-TAIWEI-G-210",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+      "startLine": 210,
+      "endLine": 210,
+      "sha256": "905876de8de7c7d3922a4ae06eeb2d167f924081432be268926ee7029c7917d5",
+      "fullFileSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "1 文拱命貴而且賢日月夾財不權則富馬頭帶箭鎮衛邊疆",
+      "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, quyển 1, Thái Vi Phú: Nhật Nguyệt giáp Tài bất quyền tắc phú)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-TONGYUAN-H-53",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+      "startLine": 53,
+      "endLine": 53,
+      "sha256": "e6d1d64054128137fbe4ef28155a1b3a6a284902c664f453ee23e57e1c44313b",
+      "fullFileSha256": "f9cc6f899e2f7d2d019e6deef9aae38e4671855f84bf9d6a2feb32582a1beb4b",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "8 日月夾財加吉曜不權則富〔如財帛宮在未天府星守日 / 在午月在申夾財是也〕",
+      "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, quyển 5 bản Minh khắc, mục Luận chư tinh đồng vị viên — tiểu mục Tài Bạch: Nhật Nguyệt giáp Tài gia cát diệu bất quyền tắc phú và biến thể Thiên Phủ thủ Tài Bạch tại Mùi)",
       "sourceAuthentication": "UNRESOLVED",
       "rights": "UNRESOLVED"
     },
@@ -85,7 +111,7 @@
       "passageDigest": "16fa41e624fffd77ea0d2c926d86f45dec3cbc4214bfb72a6141417891925562",
       "definitionDigestV1": "96c00f7a60eae54f3fed96cddd27619200e534891c6b2f657a450bf033953df1",
       "comparativeWitnesses": [],
-      "editorialVersion": "p3-w1-dingfu-02-nhat-nguyet-giap-tai-vi/1",
+      "editorialVersion": "p3-w1-dingfu-02-nhat-nguyet-giap-tai-vi/2",
       "servedUnder": {
         "decisions": [
           "MDC-D2/1#D2-DIGEST",
@@ -97,37 +123,41 @@
       },
       "editorial": {
         "paragraphs": [
-          "Theo mục Định Phú Cục trong Tử Vi Đẩu Số Toàn Thư, khi Vũ Khúc tọa thủ tại cung Mệnh hoặc cung Tài Bạch và có Thái Dương cùng Thái Âm chia nhau giáp ở hai cung liền kề thì thành cách Nhật Nguyệt Giáp Tài, được xếp vào nhóm phú cách; các bài phú cùng bộ sách chép thêm rằng không nắm quyền thì cũng giàu có."
+          "Theo mục Định Phú Cục, quyển một Thái Vi Phú và quyển năm mục Luận chư tinh đồng vị viên (tiểu mục Tài Bạch) trong Tử Vi Đẩu Số Toàn Thư, khi Vũ Khúc tọa thủ tại cung Mệnh hoặc cung Tài Bạch và có Thái Dương cùng Thái Âm chia nhau giáp ở hai cung liền kề thì thành cách Nhật Nguyệt Giáp Tài, được xếp vào nhóm phú cách; Thái Vi Phú và tiểu mục Tài Bạch đều ghi không nắm quyền thì cũng giàu có (với chú thích gia tăng cát diệu ở quyển năm)."
         ],
-        "conditionVi": "Cách này áp dụng theo nguyên văn mục Định Phú Cục khi Vũ Khúc tọa thủ tại cung Mệnh hoặc cung Tài Bạch, đồng thời Thái Dương và Thái Âm chia nhau đóng ở hai cung liền kề phía trước và phía sau cung đó. Lưu ý rằng mục Thông Huyền Phú trong cùng bộ sách còn ghi nhận một biến thể khác với Thiên Phủ thủ cung Tài Bạch tại Mùi có Thái Dương ở Ngọ và Thái Âm ở Thân giáp hai bên; biến thể này được ghi rõ để người đọc đối chiếu.",
-        "exclusionVi": "Đoạn nguồn mục Định Phú Cục không ghi điều kiện phá cách riêng hay ngoại lệ miễn trừ nào; các trạng thái phá cách, biến cách hoặc cứu giải hiện chưa được xác định từ đoạn nguồn này.",
+        "conditionVi": "Cách này áp dụng theo nhánh Toàn Thư đa tuyến (W1_QUANSHU) với hai lộ trình giữ song song và không tự chọn một bên thắng: tuyến Định Phú Cục khi Vũ Khúc tọa thủ tại cung Mệnh hoặc cung Tài Bạch được Thái Dương và Thái Âm chia nhau giáp hai bên, và tuyến quyển năm mục Luận chư tinh đồng vị viên (tiểu mục Tài Bạch) khi Thiên Phủ thủ cung Tài Bạch tại Mùi được Thái Dương ở Ngọ và Thái Âm ở Thân giáp hai bên. Lưu ý hai điểm kỹ thuật còn mở: chữ gia cát diệu ở quyển năm là tập sao chưa đóng danh sách (S6-D2P7-PREFACE) và hồ sơ cấu trúc hiện mới khai báo cung Mệnh ở danh sách neo ngoài dù biểu thức kiểm cả hai cung Mệnh và Tài Bạch.",
+        "exclusionVi": "Các đoạn nguồn Định Phú Cục, Thái Vi Phú và quyển năm mục Luận chư tinh đồng vị viên (tiểu mục Tài Bạch) không ghi điều kiện phá cách riêng hay ngoại lệ miễn trừ; cụm gia cát diệu ở quyển năm giữ nguyên là ngữ cảnh gia tăng cát lợi chưa đóng thành tập sao cố định.",
         "cautionVi": "Đây là lời phân loại phú cách theo mục Định Phú Cục trong Tử Vi Đẩu Số Toàn Thư, hoàn toàn không phải lời khẳng định hay dự báo chắc chắn về tài sản hay quyền lực của một cá nhân cụ thể.",
-        "detailVi": "Nguyên văn mục Định Phú Cục định nghĩa Nhật Nguyệt Giáp Tài là Vũ Khúc (tài tinh) thủ cung Mệnh có Thái Dương và Thái Âm giáp hai bên, và ghi rõ đóng tại cung Tài Bạch cũng luận như vậy. Cùng bộ sách, Cốt Tủy Phú khen cách này không quyền thì phú, còn Thông Huyền Phú nêu thêm ví dụ Thiên Phủ ở Tài Bạch tại Mùi. Việc công khai biến thể Thiên Phủ giữ trung thực tuyệt đối với văn bản nguồn.",
+        "detailVi": "Nguyên văn mục Định Phú Cục định nghĩa Nhật Nguyệt Giáp Tài là Vũ Khúc (tài tinh) thủ cung Mệnh có Thái Dương và Thái Âm giáp hai bên, và ghi rõ đóng tại cung Tài Bạch cũng luận như vậy. Cùng bộ Toàn Thư bản Minh khắc, quyển một Thái Vi Phú khen không quyền thì phú, còn quyển năm mục Luận chư tinh đồng vị viên ở tiểu mục Tài Bạch (tương ứng quyển ba bản Thanh) thêm vế gia cát diệu và nêu ví dụ Thiên Phủ ở Tài Bạch tại Mùi. Việc sửa chính xác xuất xứ quyển năm và Thái Vi Phú cùng cụm cát diệu mở giữ trung thực tuyệt đối với văn bản nguồn.",
         "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh hoặc cung Tài Bạch và đứng độc lập song song với các lời luận đơn tinh của Vũ Khúc khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
-        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, mục Định Phú Cục, mục Nhật Nguyệt Giáp Tài).",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn Minh khắc, quyển 1 Thái Vi Phú, quyển 2 Định Phú Cục và quyển 5 mục Luận chư tinh đồng vị viên — tiểu mục Tài Bạch, cách Nhật Nguyệt Giáp Tài).",
         "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
       },
       "sentenceMap": [
         {
           "field": "paragraphs",
-          "sha256": "3c2993f8672f1df2b95c0de78bd603c6b899fae13b47987bb81775213f71a817",
+          "sha256": "1286100aba502d86ea1d3355dc801991bb4bab327965222228b0f6d330a76e7a",
           "sourceIds": [
-            "W1-DINGJU-C-29"
+            "W1-DINGJU-C-29",
+            "W1-TAIWEI-G-210",
+            "W1-TONGYUAN-H-53"
           ]
         },
         {
           "field": "conditionVi",
-          "sha256": "16e000e656d497eecb3d4ad629cfbba1abc19a215f9243c69c2976287db5610d",
+          "sha256": "207067507a0356349da64370fdc8856c074378aaff54eb911ff50579bad7bdd6",
           "sourceIds": [
             "W1-DINGJU-C-29",
+            "W1-TONGYUAN-H-53",
             "D2-CONTRACT"
           ]
         },
         {
           "field": "exclusionVi",
-          "sha256": "a8ed678c44cf0c7905a60f19fb3cbc73ff7f3966d955914150974b70e4996d79",
+          "sha256": "fec5fb5e3f32cd845e8dcf74ef23d238d35ab1685680e8ec6b6d9ca8591d5f4b",
           "sourceIds": [
-            "W1-DINGJU-C-29"
+            "W1-DINGJU-C-29",
+            "W1-TONGYUAN-H-53"
           ]
         },
         {
@@ -140,9 +170,11 @@
         },
         {
           "field": "detailVi",
-          "sha256": "6a3c1c5c59d6bd5970e4e43d4e5609a72f4c8492ddd7c807505dbfe056417ddf",
+          "sha256": "e4acb482190745971659e6473d62f32a0eb8ed4ce12cecd12b1db06490c44813",
           "sourceIds": [
-            "W1-DINGJU-C-29"
+            "W1-DINGJU-C-29",
+            "W1-TAIWEI-G-210",
+            "W1-TONGYUAN-H-53"
           ]
         },
         {
@@ -156,9 +188,11 @@
         },
         {
           "field": "attributionVi",
-          "sha256": "1828f7aeacf54cc326589111e2229b4d5162d37f2b0b2f2a666351081d288ddb",
+          "sha256": "da2be64a190e99606f4a73d2224838e31df56b0f4c81736c6616ea1632e1db1d",
           "sourceIds": [
-            "W1-DINGJU-C-29"
+            "W1-DINGJU-C-29",
+            "W1-TAIWEI-G-210",
+            "W1-TONGYUAN-H-53"
           ]
         },
         {

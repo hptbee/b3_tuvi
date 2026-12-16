@@ -8,8 +8,8 @@
   "about": "Phase 3.1/3.2 formation release-preparation package for SPEC-W3-PATTERNS-27 (Hỏa Linh Giáp Mệnh, candidate RF-P1-W1-patterns-27, BUCKET_B). WITHHELD and INERT until applicable domain authority wiring and an independent registered AI editorial review (b3-release-policy/3 carbon-high-editorial) approve the exact contentDigest.",
   "author": {
     "kind": "ai-agent",
-    "agent": "antigravity-anti2",
-    "model": "gemini-4-argon-high"
+    "agent": "antigravity-anti1-carbon",
+    "model": "gemini-4-carbon-high"
   },
   "definitionRef": {
     "definitionId": "W3-DISP-21-PATTERNS_27",
@@ -30,7 +30,20 @@
       "fullFileSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
       "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
       "original": "9 火鈴夾命為敗局〔如命安寅宮火星在丑鈴星在卯吉多尚可惟夾忌尤凶歲限[廻/迎]逰到此亦吉〕",
-      "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, Thông Huyền Phú, Hỏa Linh Giáp Mệnh)",
+      "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, quyển 5, mục Luận chư tinh đồng vị viên: Hỏa Linh Giáp Mệnh)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-SHISI-A-30-34",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+      "startLine": 30,
+      "endLine": 34,
+      "sha256": "5b60ded0d2f869654cec537b6b12257e69a851c425efa407a01ceec878cbdee3",
+      "fullFileSha256": "3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "6 論夾敗格者有三有劫空夾命有火鈴夾命有羊陀夾命如\n7 命嫌化忌又兼此三夾者為之夾敗惟祿存在命庙旺兼\n8 有吉星而羊陀夾者亦吉\n9 詩　夾敗羊陀尚可強　空劫鈴星火又傷\n10 曰　凶殺更兼逢化忌　孤寒刑尅受災殃",
+      "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, quyển 2, Định Phú Quý Bần Tiện Nhất Thập Tứ Đẳng Quyết: Giáp Bại cách — Hỏa Linh giáp Mệnh)",
       "sourceAuthentication": "UNRESOLVED",
       "rights": "UNRESOLVED"
     },
@@ -84,7 +97,7 @@
       "passageDigest": "fd854b7bebe94d9b2e281507e868d7d8bda0148b51e533585adb96ad7a85c155",
       "definitionDigestV1": "a102942432fa022e5068b14f43dc8f4c7a6221774e18147b5b6a14faa779ad53",
       "comparativeWitnesses": [],
-      "editorialVersion": "p3-w1-patterns-27-hoa-linh-giap-menh-vi/1",
+      "editorialVersion": "p3-w1-patterns-27-hoa-linh-giap-menh-vi/2",
       "servedUnder": {
         "decisions": [
           "MDC-D2/1#D2-DIGEST",
@@ -98,12 +111,12 @@
         "paragraphs": [
           "Theo cổ văn Tử Vi Đẩu Số Toàn Thư, khi Hỏa Tinh và Linh Tinh chia nhau giáp hai bên cung Mệnh thì thành cách Hỏa Linh Giáp Mệnh, được xếp vào nhóm bại cục (giáp bại cách). Cổ văn ghi rằng nếu gặp nhiều cát tinh còn tạm đỡ, nhưng nếu cung Mệnh kiêm Hóa Kỵ bị giáp thì càng thêm hung hiểm, chủ về cô hàn, hình khắc và dễ gặp tai ương."
         ],
-        "conditionVi": "Cách này áp dụng khi Hỏa Tinh và Linh Tinh chia nhau đóng ở hai cung liền kề phía trước và phía sau cung Mệnh, mỗi bên một sao (như ví dụ cổ văn nêu cung Mệnh ở Dần, Hỏa Tinh ở Sửu và Linh Tinh ở Mão). Các lưu ý về nhiều cát tinh làm dịu hoặc Hóa Kỵ làm nặng thêm được trình bày minh bạch như ngữ cảnh mức độ chứ không mã hóa thành điều kiện loại trừ cứng.",
+        "conditionVi": "Cách này áp dụng cho bản mệnh khi Hỏa Tinh và Linh Tinh chia nhau đóng ở hai cung liền kề phía trước và phía sau cung Mệnh, mỗi bên một sao (như ví dụ cổ văn nêu cung Mệnh ở Dần, Hỏa Tinh ở Sửu và Linh Tinh ở Mão) theo quy ước an Hỏa Tinh và Linh Tinh hai chiều Âm Dương nhất quán của Toàn Thư và Tân Biên. Các lưu ý về nhiều cát tinh còn tạm đỡ hoặc Hóa Kỵ làm nặng thêm được giữ làm thông tin mức độ, không đóng thành danh sách sao cứng; ngoài ra vế tuế hạn du đáo thử diệc cát thuộc phạm vi vận hạn (D-7) nên không đánh giá trên lá số bản mệnh.",
         "exclusionVi": "Cổ văn có nêu ý gặp nhiều cát tinh thì còn tạm khả quan nhưng không liệt kê bộ cát tinh cụ thể; do đó điều kiện giảm nhẹ hoặc cứu giải hiện chưa được xác định thành quy tắc cố định từ đoạn nguồn này.",
         "cautionVi": "Đây là lời cổ thư mô tả một giáp bại cách bất lợi theo Tử Vi Đẩu Số Toàn Thư, hoàn toàn không phải lời khẳng định hay dự báo chắc chắn về tai ương hay hoàn cảnh sống của một cá nhân cụ thể.",
-        "detailVi": "Mục Thông Huyền Phú định nghĩa Hỏa Linh Giáp Mệnh là bại cục và nhấn mạnh riêng trường hợp giáp Hóa Kỵ là đặc biệt hung; mục Nhất Thập Tứ Đẳng Quyết xếp Hỏa Linh Giáp Mệnh vào ba cách giáp bại cùng Không Kiếp và Kình Đà, kèm bài thơ diễn tả sự cô hàn, hình khắc và tai họa khi kiêm thêm Hóa Kỵ. Kết quả phụ thuộc trực tiếp vào bảng an Hỏa Tinh và Linh Tinh của lá số.",
+        "detailVi": "Quyển năm mục Luận chư tinh đồng vị viên định nghĩa Hỏa Linh Giáp Mệnh là bại cục và nhấn mạnh riêng trường hợp giáp Hóa Kỵ là đặc biệt hung (đồng thời có câu nối về tuế hạn nằm ngoài phạm vi bản mệnh); mục Nhất Thập Tứ Đẳng Quyết ở quyển hai xếp Hỏa Linh Giáp Mệnh vào ba cách giáp bại cùng Không Kiếp và Kình Đà, kèm bài thơ diễn tả sự cô hàn, hình khắc và tai họa khi kiêm thêm Hóa Kỵ. Kết quả phụ thuộc trực tiếp vào bảng an Hỏa Tinh và Linh Tinh hai chiều Âm Dương của lá số.",
         "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh và đứng độc lập song song với các lời luận đơn tinh tại cung Mệnh khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
-        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, mục Thông Huyền Phú và Nhất Thập Tứ Đẳng Quyết, cách Hỏa Linh Giáp Mệnh).",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, quyển 5 mục Luận chư tinh đồng vị viên và quyển 2 mục Nhất Thập Tứ Đẳng Quyết, cách Hỏa Linh Giáp Mệnh).",
         "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
       },
       "sentenceMap": [
@@ -111,14 +124,16 @@
           "field": "paragraphs",
           "sha256": "8572b1d2138cbd4c28e4050902eef7953e52c3e617ae2d320432cce90bb051b4",
           "sourceIds": [
-            "W1-TONGYUAN-E-151"
+            "W1-TONGYUAN-E-151",
+            "W1-SHISI-A-30-34"
           ]
         },
         {
           "field": "conditionVi",
-          "sha256": "177bc565cc3358d549a9825e1c83b6b9e62281831653ec3efbdd6f1668307dae",
+          "sha256": "c7d2ff954611e0652e44416181d304a166a0ca1ff82a8a9437784046960510cb",
           "sourceIds": [
             "W1-TONGYUAN-E-151",
+            "W1-SHISI-A-30-34",
             "D2-CONTRACT"
           ]
         },
@@ -126,7 +141,8 @@
           "field": "exclusionVi",
           "sha256": "014ddd777db51714057c82efe073bb21e1b513ee12fc96d308e3087a80ee1459",
           "sourceIds": [
-            "W1-TONGYUAN-E-151"
+            "W1-TONGYUAN-E-151",
+            "W1-SHISI-A-30-34"
           ]
         },
         {
@@ -139,9 +155,10 @@
         },
         {
           "field": "detailVi",
-          "sha256": "0ced2e6a8168ffb0aba0df3ea8921f0c0d022c66f83c221b0f01dee2e3fb3489",
+          "sha256": "df47d0429225374b63a056f71da6d68edd4193e178be062169ca860545bed71a",
           "sourceIds": [
-            "W1-TONGYUAN-E-151"
+            "W1-TONGYUAN-E-151",
+            "W1-SHISI-A-30-34"
           ]
         },
         {
@@ -155,9 +172,10 @@
         },
         {
           "field": "attributionVi",
-          "sha256": "60519d953964d4debd0b2d25ba10ef9262e95d11330cdc0d57aa2388ab65d516",
+          "sha256": "250da90a721406e99b303d90431cb5353ed61eaccb6d4974901d79f70ba64a89",
           "sourceIds": [
-            "W1-TONGYUAN-E-151"
+            "W1-TONGYUAN-E-151",
+            "W1-SHISI-A-30-34"
           ]
         },
         {

@@ -1,0 +1,341 @@
+{
+  "schema": "b3.phase5c-neon-handoff-and-prereview/1",
+  "governance": {
+    "status": "INERT_HANDOFF_AND_PRE_REVIEW",
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "interpretationAllowed": false,
+    "officialReleaseApproval": false,
+    "officialReleaseReason": "Zero Scope-006 formations or V3 WITHHELD r2 successors are currently Owner-adopted in docs/planning/adoption/v2/ AND runtime-registered in v3Inputs.js; zero EXP-4 or D4-TRACEABLE-SUMMARY templates exist on origin/main.",
+    "claimedReleasedDelta": 0,
+    "claimedRuntimeAuthorizedDelta": 0,
+    "claimedServedDelta": 0
+  },
+  "remediatedCandidates": [
+    {
+      "formationId": "combo_27",
+      "definitionId": "FD-P3-27",
+      "unitId": "P3:formation:cu_hoa_kinh_duong:1",
+      "candidateId": "P3C-27-01",
+      "packagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/cu-hoa-kinh-duong/candidate.authored.json",
+      "candidatePackageSha256": "66a2fcf22eb2d70088d711cc8427b77ad235d58028266170e5bbd07dbe131c9e",
+      "definitionDigestV1": "a39e3b5bb621b6f1aba0df8c7deb5ebf7f5e890cfb69bc961a6ef869100e9170",
+      "beforeCandidateDigest": "09a5c347f33a13a0c6e8a1eeeb911ccddeee042535bd6871f35432fbd69b93a6",
+      "afterCandidateDigest": "75fb9804479f4120531a6983162c8c6687267fe02716fc22429a745ee5fd779b",
+      "editorialVersion": "p3-fd-p3-27-cu-hoa-kinh-duong-vi/2",
+      "newPhase5CDisposition": "REQUIRES_OWNER_DECISION",
+      "defectFixed": "Restored unsoftened OD-INTERP-02 wording (ai tu dau ha / that co hay dam dau xuong song) with non-predictive cautionVi and geometric/D2P-7 disclosures."
+    },
+    {
+      "formationId": "combo_44",
+      "definitionId": "W3-GATED-02-COMBO_44",
+      "unitId": "P3:formation:de_ngo_hung_do:1",
+      "candidateId": "RF-P1-combo_44",
+      "packagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/de-ngo-hung-do/candidate.authored.json",
+      "candidatePackageSha256": "a72a7a45dadfa9442d39923886fdfee30e88d199e2309822eae8cfa6c48433d2",
+      "definitionDigestV1": "6fd0861b1c04743166cb6265e48bca501464c9e1ece89eaf1bb285efd1ef10be",
+      "beforeCandidateDigest": "baf3f4cb81bede16983fe69f27a06f0550345fb88a8fa88f5faaabf2dbeccbbd",
+      "afterCandidateDigest": "4797f2b58ae560b17fbcca5e3a4151a1621ca00b7d583e536629636b42ceaa06",
+      "editorialVersion": "p3-w1-combo-44-de-ngo-hung-do-vi/2",
+      "newPhase5CDisposition": "REQUIRES_IMPLEMENTATION_FIX",
+      "defectFixed": "Fixed Cot Tuy Phu -> Thai Vi Phu attribution, pinned w1_gusui_G.txt:217-218 (W1-TAIWEI-G-217-218), disclosed 5-profile D-3 unanimity."
+    },
+    {
+      "formationId": "combo_45",
+      "definitionId": "W3-GATED-03-COMBO_45",
+      "unitId": "P3:formation:nhat_nguyet_tat_ach:1",
+      "candidateId": "RF-P1-combo_45",
+      "packagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/nhat-nguyet-tat-ach/candidate.authored.json",
+      "candidatePackageSha256": "e5c9986c9d8ae22d3ef0efeab10c8c0171a9b34c667fa2422d9eccb0a4bf10d7",
+      "definitionDigestV1": "edaf1a9fcad124f0d1c03a6bb9d3724c9a362fe4b0a1ae62247e1a26edc7f27a",
+      "beforeCandidateDigest": "9b2d1b089caf1267728c0c15ed5e5d541939cb3ec2bfeba66e597dd101b91286",
+      "afterCandidateDigest": "1796ea9400e0e8768ac53cf1cef931b20a8db6202df425c77e5f15213b72f2ac",
+      "editorialVersion": "p3-w1-combo-45-nhat-nguyet-tat-ach-vi/2",
+      "newPhase5CDisposition": "REQUIRES_OWNER_DECISION",
+      "defectFixed": "Restored yeu da muc co (gu lung, mu mat) per OD-INTERP-02 with non-medical cautionVi and disclosed tat_ach vs Menh cung diec nhien anchor scope."
+    },
+    {
+      "formationId": "patterns-21",
+      "definitionId": "W3-DISP-20-PATTERNS_21",
+      "unitId": "P3:formation:khoi_viet_giap_menh:1",
+      "candidateId": "RF-P1-W1-patterns-21",
+      "packagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/khoi-viet-giap-menh/candidate.authored.json",
+      "candidatePackageSha256": "21bdae95507bde20a947572c3cd291ecd4d39bca2f46555edbecdda13069637b",
+      "definitionDigestV1": "50568125cc75946dc7ca0e6dc1a9cb8e54ca3dd8d128f0119acad3ef01fff533",
+      "beforeCandidateDigest": "679740cc94cf5215f211aaf3c469e9fefcb9c01df0f3ed40db6b865889b39f37",
+      "afterCandidateDigest": "f3442fcd630b2054f0be6be2e10d02a35cb4c6491a2e99379c4cb0dc1451abcd",
+      "editorialVersion": "p3-w1-patterns-21-khoi-viet-giap-menh-vi/2",
+      "newPhase5CDisposition": "REQUIRES_OWNER_DECISION",
+      "defectFixed": "Pinned w1_shisi_A.txt:21-27 (W1-SHISI-A-21-27) in sources[] & sentenceMap."
+    },
+    {
+      "formationId": "patterns-27",
+      "definitionId": "W3-DISP-21-PATTERNS_27",
+      "unitId": "P3:formation:hoa_linh_giap_menh:1",
+      "candidateId": "RF-P1-W1-patterns-27",
+      "packagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/hoa-linh-giap-menh/candidate.authored.json",
+      "candidatePackageSha256": "61a2758468584e272135ab5e528581c86b84c93b26518bbd99c9aeec90c36f1b",
+      "definitionDigestV1": "a102942432fa022e5068b14f43dc8f4c7a6221774e18147b5b6a14faa779ad53",
+      "beforeCandidateDigest": "287fb648f31ca720427fdb47081f0001b695bf7a3249631f8cb24434735a73bd",
+      "afterCandidateDigest": "824d32b0650c43386f9469c84dbadd098b572ed69a1699c326fbefb6df5f21df",
+      "editorialVersion": "p3-w1-patterns-27-hoa-linh-giap-menh-vi/2",
+      "newPhase5CDisposition": "REQUIRES_OWNER_DECISION",
+      "defectFixed": "Pinned w1_shisi_A.txt:30-34 (W1-SHISI-A-30-34), disclosed bidirectional Hoa/Linh table & natal-only D-7 exclusion of tue han du dao."
+    },
+    {
+      "formationId": "dinggui-25",
+      "definitionId": "W3-DISP-23-DINGGUI_25",
+      "unitId": "P3:formation:minh_loc_am_loc:1",
+      "candidateId": "RF-P1-W1-dinggui-25",
+      "packagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/minh-loc-am-loc/candidate.authored.json",
+      "candidatePackageSha256": "b8a2c01f5eb16328a18a92b46ee207a30d18dd96f88c4fb8698042e1521433e1",
+      "definitionDigestV1": "64053a2761c0f4b021bd1adc9202909b375ce89ba8060698611283b5cd5aa685",
+      "beforeCandidateDigest": "1bad87d6a4f614febfd7e305758e7ea4fbfe2888cd06ed593afb184a0e768b94",
+      "afterCandidateDigest": "ccd1a7518c13ca9c5ff9a2d0d50d521afe65d668f6e0ec1a56112d34fc4d9050",
+      "editorialVersion": "p3-w1-dinggui-25-minh-loc-am-loc-vi/2",
+      "newPhase5CDisposition": "REQUIRES_IMPLEMENTATION_FIX",
+      "defectFixed": "Pinned W1-DINGJU-C-49 & W1-SHISI-A-13 and reconciled conditionVi with W3-DISP-23-DINGGUI_25 3-disjunct W1_QUANSHU AST."
+    },
+    {
+      "formationId": "dingfu-02",
+      "definitionId": "W3-DISP-24-DINGFU_02",
+      "unitId": "P3:formation:nhat_nguyet_giap_tai:1",
+      "candidateId": "RF-P1-W1-dingfu-02",
+      "packagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/nhat-nguyet-giap-tai/candidate.authored.json",
+      "candidatePackageSha256": "cf4eb29dc1d572f9e9228c3a371e86bedf298e134b481d7389b49a8a8188aca2",
+      "definitionDigestV1": "96c00f7a60eae54f3fed96cddd27619200e534891c6b2f657a450bf033953df1",
+      "beforeCandidateDigest": "f155040155126e90dff71aba53bc97b0e8de94a6bccdf91b740588c56515fad0",
+      "afterCandidateDigest": "c56690dd2eb045b305cb620eb0ff2522cd8e878487143ce963cb90c5417e3fb9",
+      "editorialVersion": "p3-w1-dingfu-02-nhat-nguyet-giap-tai-vi/2",
+      "newPhase5CDisposition": "REQUIRES_OWNER_DECISION",
+      "defectFixed": "Fixed Cot Tuy Phu -> Thai Vi Phu attribution, pinned W1-TAIWEI-G-210 & W1-TONGYUAN-H-53, disclosed open gia cat dieu & anchors mismatch."
+    },
+    {
+      "formationId": "combo_19",
+      "definitionId": "FD-P3-19",
+      "unitId": "P3:formation:loc_ma_giao_tri:1",
+      "candidateId": "P3C-19-01",
+      "packagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/loc-ma-giao-tri/candidate.authored.json",
+      "candidatePackageSha256": "e089194574f188df24bd8c7571009a04435a459db7e01f35d3e0fdc3fa8b21a4",
+      "definitionDigestV1": "d41d3beeb94e4f0a4d9afbae682d91bf2a617a9dd5b42e578c2855ddf3a15212",
+      "beforeCandidateDigest": "3559650abd50acf77e313d8f0e9eeae7457bea516e07a1d556a7fdb7e088de48",
+      "afterCandidateDigest": "3a863af6b3da08b5658ffe2c46e88d89a4b26cd61db0d1b8080ada2c749daf86",
+      "editorialVersion": "p3-fd-p3-19-loc-ma-giao-tri-vi/2",
+      "newPhase5CDisposition": "REQUIRES_OWNER_DECISION",
+      "defectFixed": "Cross-reviewed q3-t1-ma.txt (3.30 Thien Ma), pinned T1-Q3-MA-1-27, proved Loc Ton xung chieu vs Chiet Tien Ma & companion breakers."
+    }
+  ],
+  "withheld11SummaryRef": {
+    "path": "docs/engineering/release-preparation/phase5c-domain-editorial-and-lifecycle/v3-withheld-11-reassessment.v1.json",
+    "sha256": "5f52d5905e7f2d69886bfc9ba15d39a5022319293790b705a4c035bbd2a7c07c",
+    "counts": {
+      "totalWithheldUnits": 11,
+      "keepClosedPermanentlySuperseded": 2,
+      "formationCleanAwaitingOwnerAndNeon": 1,
+      "actionableR2EditorialAndSuccessorSpecsAuthored": 8
+    }
+  },
+  "lifecycle12SummaryRef": {
+    "path": "docs/engineering/release-preparation/phase5c-domain-editorial-and-lifecycle/lifecycle-deep-semantics.v1.json",
+    "sha256": "794d29279b17fc192c545a189d0af8e19187376a48fd53eabe5a417860f2c2da",
+    "formationsCovered": 12
+  },
+  "stagedScope006Dir": "docs/planning/adoption/staged-scope-006",
+  "neonRequiredTasks": [
+    {
+      "id": "NEON-P5C-01",
+      "priority": "P0",
+      "formationOrUnitIds": [
+        "dinggui-25"
+      ],
+      "targetFiles": [
+        "backend/src/knowledge/semantics/formationsV3/leaves.js",
+        "backend/src/knowledge/semantics/domainContracts/d2FormationAuthority.js",
+        "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js"
+      ],
+      "requirement": "Close stars_in_zone [\"hoa_loc\"] D-3 bypass (catalogW1Ext.js:3551,3565 via leaves.js:53-58); gate every hoa_* leaf through 5-profile D-3 unanimity and attach d3AdoptionRecordSha256.",
+      "requiredNegativeControls": [
+        "Canh/Tan/Nham disputed Tu Hoa slot fails closed UNRESOLVED when decisive"
+      ]
+    },
+    {
+      "id": "NEON-P5C-02",
+      "priority": "P0",
+      "formationOrUnitIds": [
+        "combo_44",
+        "dingpin-08",
+        "combo_33",
+        "dinggui-22"
+      ],
+      "targetFiles": [
+        "backend/src/knowledge/semantics/formationsV3/scope006FormationReadiness.js",
+        "backend/src/knowledge/semantics/formationsV3/catalogV1.js"
+      ],
+      "requirement": "Enforce 5-profile D3_PROFILE_ORDER unanimity on tu_hoa_on_star (combo_44) & dingpin-08 TRUSTED_FORMATION_DEFINITIONS promotion + d3AdoptionRecordSha256 pins; EXT-08 promotion.",
+      "requiredNegativeControls": [
+        "Simulated spoof flags fail closed; non-Nham Tu Vi without Quyen/Loc returns DOES_NOT_APPLY"
+      ]
+    },
+    {
+      "id": "NEON-P5C-03",
+      "priority": "P0",
+      "formationOrUnitIds": [
+        "dingfu-02",
+        "dinggui-08"
+      ],
+      "targetFiles": [
+        "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+        "backend/src/knowledge/semantics/formationsV3/scope006FormationReadiness.js"
+      ],
+      "requirement": "Update dingfu-02 anchors from [\"menh\"] to [\"menh\",\"tai_bach\"] (preserving CONTESTED winner:null & EXT-07); honor ext07Direction and align dinggui-08 CW-62 AST/witnesses ONLY after Owner OD-S6-DINGGUI08-01 ruling.",
+      "requiredNegativeControls": [
+        "dinggui-08 CW-62 vs POS-1 conflict remains explicitly blocked until Owner ruling"
+      ]
+    },
+    {
+      "id": "NEON-P5C-04",
+      "priority": "P1",
+      "formationOrUnitIds": [
+        "combo_15",
+        "dinggui-01",
+        "combo_45"
+      ],
+      "targetFiles": [
+        "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js"
+      ],
+      "requirement": "combo_15: split or unify Menh vs Than AST cleanly and strip unsupported [Kinh,Da,Hoa,Linh]+HoaKy exclusion; dinggui-01: fix than mismatch and remove hardcoded 7-star Cat Tinh substitution; combo_45: optionally author sibling Menh unit/branch for \"Menh cung diec nhien\".",
+      "requiredNegativeControls": [
+        "Thien Khong excluded from Tuan/Triet/Dia Khong S6-SP01-KONG leaf; markersKnown:false -> UNRESOLVED"
+      ]
+    },
+    {
+      "id": "NEON-P5C-05",
+      "priority": "P1",
+      "formationOrUnitIds": [
+        "combo_57",
+        "combo_58",
+        "combo_05",
+        "combo_11",
+        "combo_38"
+      ],
+      "targetFiles": [
+        "backend/src/knowledge/semantics/formationsV3/catalogV2.js",
+        "backend/src/knowledge/v3Release/v3Runtime.js"
+      ],
+      "requirement": "Replace unsourced FD-P57/FD-P58 definitions with source_bound Ming W1 ASTs (hoa_ky @ Menh & Loc Ton M/V + Cat Tinh held note), fix hostStarId menh_anchor (combo_57) & COMBO_57/58 witnesses, preserve PROOF-09 0/12 impossibility.",
+      "requiredNegativeControls": [
+        "OD-SRC-TB-01 zero Tan Bien citation on combo_57/combo_58; D2-R2 winner:null on combo_05/11/38"
+      ]
+    },
+    {
+      "id": "NEON-P5C-06",
+      "priority": "P1",
+      "formationOrUnitIds": [
+        "P2M3:pha_quan:menh:04a",
+        "P2M3:pha_quan:menh:05",
+        "P2M3:pha_quan:menh:07",
+        "P2M3:pha_quan:menh:12",
+        "P2M3:pha_quan:menh:14",
+        "P2:that_sat:quan_loc:1",
+        "P2:liem_trinh:quan_loc:1",
+        "P2:thai_am:quan_loc:1"
+      ],
+      "targetFiles": [
+        "backend/src/knowledge/v3Release/v3Inputs.js",
+        "backend/src/knowledge/semantics/interpretationV3/quanLocSuccessors.js"
+      ],
+      "requirement": "Consume the 8 r2 editorial drafts + lineage relation / CO-1 exclusion specs in v3-withheld-11-reassessment.v1.json (reusing implemented body_palace predicate for Pha Quan :22); never reopen permanently retired cu_mon:tu_tuc:1 or loc_ton:dien_trach:1.",
+      "requiredNegativeControls": [
+        "Keep P2:liem_trinh:quan_loc:2 + P2:that_sat:quan_loc:2 released pair untouched during r2 preparation"
+      ]
+    },
+    {
+      "id": "NEON-P5C-07",
+      "priority": "P1",
+      "formationOrUnitIds": [
+        "combo_19",
+        "patterns-27",
+        "combo_58",
+        "combo_44",
+        "combo_26",
+        "combo_27",
+        "combo_45",
+        "combo_01",
+        "combo_15",
+        "dinggui-25",
+        "dingfu-02",
+        "combo_05"
+      ],
+      "targetFiles": [
+        "backend/src/knowledge/semantics/formationsV3/formationLifecycleMetadata.js",
+        "backend/private/formationsV3Ext/declarativePhaseCatalog.js"
+      ],
+      "requirement": "Synchronize declarative lifecycle AST phase specs and Layer-1 metadata from lifecycle-deep-semantics.v1.json across the 12 high-value formations (including q3-t1-ma.txt companion breakers & cross-school combo_26/combo_05 notes).",
+      "requiredNegativeControls": [
+        "netting === false, scoring === \"NONE\", zero fabricated rescue rules or closed star sets"
+      ]
+    },
+    {
+      "id": "NEON-P5C-08",
+      "priority": "P2",
+      "formationOrUnitIds": [
+        "D4-SUMMARY-V1",
+        "D5-MENH-STRUCT-V1",
+        "D7-ASSESS-V1",
+        "EXP-4"
+      ],
+      "targetFiles": [
+        "backend/src/knowledge/semantics/interpretationV3/temporalEvaluation.js",
+        "backend/src/time/sharedTemporalDisplay.js",
+        "frontend/src/tuvi/readingLayers.js"
+      ],
+      "requirement": "Post-Owner-adoption: wire publishedAuthority in temporalEvaluation.js:350,372, enforce viewConv leapDay15 & E-4b fail-closed policy if ruled, fix readingLayers.js:957 classicalLabel bug, and author EXP-4 cohort per C6-PROMOTION-EXP4-BATCH3 when scheduled.",
+      "requiredNegativeControls": [
+        "D5-S2 empty-branch borrowing stays BLOCKED/WITHHELD; datedEventProblemsCount === 0"
+      ]
+    }
+  ],
+  "editorialPreReview": {
+    "reviewKind": "PRE_REVIEW_NON_PUBLICATION",
+    "policy": "b3-release-policy/3 (official approval strictly deferred until Owner Adoption PR A + Base-Move PR B + Neon v3Inputs.js registration)",
+    "scopeAudited": {
+      "remediatedFormationCandidates": 8,
+      "bucketACandidatesVerifiedForEditorialHygiene": [
+        "combo_36",
+        "combo_33",
+        "dingpin-08"
+      ],
+      "registeredFormationCandidateClean": [
+        "dingfu-03"
+      ],
+      "v3WithheldR2Drafts": 8,
+      "officialPublicationApprovalsGranted": 0
+    },
+    "independentPreReviewerResult": {
+      "status": "COMPLETED",
+      "verdict": "PRE_REVIEW_PASS",
+      "blockingFindingsRemaining": 0,
+      "officialReleaseApproval": false,
+      "reviewerConversationId": "e1857dc9-2489-4daa-84c7-b6eb32aa6edf",
+      "round1FindingsRemediated": [
+        "PR-Q2-01",
+        "PR-Q2-02",
+        "PR-ADV-01",
+        "PR-ADV-02",
+        "PR-ADV-03",
+        "PR-ADV-04"
+      ],
+      "q1ToQ8FinalMatrix": {
+        "Q1_sourceFidelity_OD_INTERP_02": "PASS",
+        "Q2_attribution_and_pins": "PASS",
+        "Q3_condition_and_anchor_alignment": "PASS",
+        "Q4_polarity_and_no_scoring_netting": "PASS",
+        "Q5_rule_g_non_prediction": "PASS",
+        "Q6_clean_prose_rights_and_unverified_claims": "PASS",
+        "Q7_disputes_and_open_sets": "PASS",
+        "Q8_pre_review_readiness": "PRE_REVIEW_PASS"
+      },
+      "notes": "Independent Q1-Q8 pre-review caught 2 HIGH attribution defects (PR-Q2-01 w1_tongyuan \"Thong Huyen Phu\" -> quyen 5 \"Luan chu tinh dong vi vien\"; PR-Q2-02 quyen 3 -> quyen 5 on nhat-nguyet-giap-tai) + 4 LOW advisory notes; all remediated and re-verified PASS with 0 official b3-release-policy/3 approvals granted."
+    }
+  }
+}

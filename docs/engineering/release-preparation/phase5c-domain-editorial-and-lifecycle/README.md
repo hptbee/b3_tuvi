@@ -1,0 +1,24 @@
+# Phase 5C — Deep Domain Resolution, Editorial Remediation, Lifecycle Semantics & Release Readiness (`[Anti1]`)
+
+> **Governance Lock (`INERT` / `WITHHELD`):** `publication: "WITHHELD"` | `editorialRelease: "WITHHELD"` | `interpretationAllowed: false` | `officialReleaseApproval: false` | `claimedReleasedDelta: 0` | `claimedRuntimeAuthorizedDelta: 0` | `claimedServedDelta: 0` | `sourceAuthentication: "UNRESOLVED"` | `rights: "UNRESOLVED"` | `expertVerified: false`.
+
+---
+
+## 1. Deliverables in This Directory
+
+- **Deterministic Verifier:** [`verify.mjs`](./verify.mjs) (`--check`)
+- **Owner Decision Bottleneck Delta (`A/B/C/D` & Approval Text):** [`OWNER_DECISION_DELTA_PHASE5C.md`](./OWNER_DECISION_DELTA_PHASE5C.md)
+- **V3 `11` `WITHHELD` Reassessment & `8` `r2` Successor Drafts:** [`v3-withheld-11-reassessment.v1.json`](./v3-withheld-11-reassessment.v1.json)
+- **Deep `Thành–Phá–Biến–Cứu Giải` Lifecycle Specifications (`12` Formations):** [`LIFECYCLE_DEEP_SEMANTICS.md`](./LIFECYCLE_DEEP_SEMANTICS.md) | [`lifecycle-deep-semantics.v1.json`](./lifecycle-deep-semantics.v1.json)
+- **Neon Engineering Handoff & `b3-release-policy/3` Pre-Review:** [`phase5c-neon-handoff-and-prereview.v1.json`](./phase5c-neon-handoff-and-prereview.v1.json)
+- **Staged Scope-006 Adoption Templates (`docs/planning/adoption/staged-scope-006/`):** [`README.md`](../../../planning/adoption/staged-scope-006/README.md) (`docs/planning/adoption/v2/` untouched)
+- **Synchronized Phase 5A Manifest:** [`phase5a-decision-and-handoff.v1.json`](../phase5a-authority-and-neon-handoff/phase5a-decision-and-handoff.v1.json) & [`scope-006-proposal.v1.json`](../formation-completion-2026-12/scope-006-proposal/scope-006-proposal.v1.json)
+
+---
+
+## 2. Verification Commands
+
+```bash
+node docs/engineering/release-preparation/phase5c-domain-editorial-and-lifecycle/verify.mjs --check
+node docs/engineering/release-preparation/phase5a-authority-and-neon-handoff/verify.mjs --check
+```

@@ -66,7 +66,7 @@
     "phase4ReassessmentPath": "docs/engineering/release-preparation/phase4-deep-star-palace-reassessment/phase4-derived-cell-reassessment.v1.json",
     "phase4ReassessmentSha256": "0072d98c66cddf63a1d3e08d448b552dbc1f6f2bda956232fc5d4ce706ca7589",
     "scope006ProposalPath": "docs/engineering/release-preparation/formation-completion-2026-12/scope-006-proposal/scope-006-proposal.v1.json",
-    "scope006ProposalSha256": "2a9c156583f9dd40c2d9aca47ab878524e8d51e7745ed0491c68016883914dc8",
+    "scope006ProposalSha256": "3c03f7603f5b32a044b1bf65768874a3071f44721a545c709da1b751fe579edb",
     "pr1097CensusEffect": {
       "prePr1097FailingOrTimedOutSuites": 39,
       "postPr1097ResolvedSuites": [
@@ -636,10 +636,10 @@
     },
     "dispositionCounts": {
       "ELIGIBLE_AFTER_ADOPTION": 0,
-      "REQUIRES_OWNER_DECISION": 17,
-      "REQUIRES_EDITORIAL_REVISION": 6,
-      "REQUIRES_IMPLEMENTATION_FIX": 5,
-      "SOURCE_BLOCKED": 1,
+      "REQUIRES_OWNER_DECISION": 22,
+      "REQUIRES_EDITORIAL_REVISION": 0,
+      "REQUIRES_IMPLEMENTATION_FIX": 7,
+      "SOURCE_BLOCKED": 0,
       "UNRESOLVED": 0,
       "REJECTED": 0
     },
@@ -896,17 +896,17 @@
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
       "definitionDigestV1": "d41d3beeb94e4f0a4d9afbae682d91bf2a617a9dd5b42e578c2855ddf3a15212",
       "passageDigest": "b9db6f04daeb0cc649911650b17e991665d7eb7659fb4942b9ea9ecd0c90a044",
-      "candidateDigest": "3559650abd50acf77e313d8f0e9eeae7457bea516e07a1d556a7fdb7e088de48",
-      "disposition": "SOURCE_BLOCKED",
+      "candidateDigest": "3a863af6b3da08b5658ffe2c46e88d89a4b26cd61db0d1b8080ada2c749daf86",
+      "disposition": "REQUIRES_OWNER_DECISION",
       "secondaryTags": [
-        "REQUIRES_OWNER_DECISION",
-        "REQUIRES_EDITORIAL_REVISION"
+        "NEON_WIRING"
       ],
       "requiredDecisionKeys": [
         "MDC-SCOPE006-FORM/1#S6-D2P3-EXT",
         "MDC-SCOPE006-FORM/1#S6-D2P8-OPS"
       ],
       "adversarialConditions": [
+        "PHASE 5C REMEDIATED: q3-t1-ma.txt cross-reviewed & pinned as T1-Q3-MA-1-27 confirming Loc Ton xung chieu vs anchor omission; awaits OD-S6-COMBO19-ANCHOR-01",
         "Holds ANCHOR_NOT_SOURCE_STATED & SUPPLEMENTARY_LOCATOR_NEEDS_FRESH_REVIEW on loc-ma-giao-tri/span.txt:1 vs unpinned q3-t1-ma.txt:1-15 (3.30 Thien Ma)"
       ],
       "neonImplementationSteps": [
@@ -957,10 +957,9 @@
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
       "definitionDigestV1": "a39e3b5bb621b6f1aba0df8c7deb5ebf7f5e890cfb69bc961a6ef869100e9170",
       "passageDigest": "de4d59465bb2119539df09a1e64e1e8b788c90dcc67c70b38cc1f309c8aa13ad",
-      "candidateDigest": "09a5c347f33a13a0c6e8a1eeeb911ccddeee042535bd6871f35432fbd69b93a6",
-      "disposition": "REQUIRES_EDITORIAL_REVISION",
+      "candidateDigest": "75fb9804479f4120531a6983162c8c6687267fe02716fc22429a745ee5fd779b",
+      "disposition": "REQUIRES_OWNER_DECISION",
       "secondaryTags": [
-        "REQUIRES_OWNER_DECISION",
         "UNRESOLVED"
       ],
       "requiredDecisionKeys": [
@@ -969,6 +968,7 @@
         "MDC-SCOPE006-FORM/1#S6-D2P7-PREFACE"
       ],
       "adversarialConditions": [
+        "PHASE 5C REMEDIATED: OD-INTERP-02 wording restored; tam_hop is 0/518,400 impossible leaving tam_phuong_tu_chinh forced; MANY_BAD undefined_set stays UNRESOLVED under SIM_ALL pending S6-D2P7-PREFACE",
         "HARD OD-INTERP-02 EUPHEMISM: P0 softens 'tat that co hay dam dau xuong song ma chet'; tam_hop is 0/518,400 impossible leaving tam_phuong_tu_chinh forced; MANY_BAD undefined_set stays UNRESOLVED under SIM_ALL"
       ],
       "neonImplementationSteps": [
@@ -988,10 +988,9 @@
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
       "definitionDigestV1": "6fd0861b1c04743166cb6265e48bca501464c9e1ece89eaf1bb285efd1ef10be",
       "passageDigest": "cbe4bd5021de1b5ee8a7e715d615a4f0c5d8ee8564a97d32e52bb74b15fc832b",
-      "candidateDigest": "baf3f4cb81bede16983fe69f27a06f0550345fb88a8fa88f5faaabf2dbeccbbd",
-      "disposition": "REQUIRES_EDITORIAL_REVISION",
+      "candidateDigest": "4797f2b58ae560b17fbcca5e3a4151a1621ca00b7d583e536629636b42ceaa06",
+      "disposition": "REQUIRES_IMPLEMENTATION_FIX",
       "secondaryTags": [
-        "REQUIRES_IMPLEMENTATION_FIX",
         "REQUIRES_OWNER_DECISION"
       ],
       "requiredDecisionKeys": [
@@ -999,6 +998,7 @@
         "MDC-SCOPE006-FORM/1#S6-D3-NATAL"
       ],
       "adversarialConditions": [
+        "PHASE 5C REMEDIATED: Thai Vi Phu (w1_gusui_G:217-218) pinned & attribution fixed; 5-profile D-3 unanimity disclosed; blocked on Neon EXT-08 5-profile check & S6-D3-NATAL",
         "WRONG BOOK ATTRIBUTION: de-ngo-hung-do/candidate.authored.json:104,106 cite Cot Tuy Phu; verse is actually Thai Vi Phu (w1_gusui_G.txt:217-218 'De ngo hung do tuy hoach cat nhi vo dao'); only w1_tongyuan_D:40 is pinned in sources[]; scope006FormationReadiness.js:881 skips 5-profile unanimity"
       ],
       "neonImplementationSteps": [
@@ -1018,17 +1018,17 @@
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
       "definitionDigestV1": "edaf1a9fcad124f0d1c03a6bb9d3724c9a362fe4b0a1ae62247e1a26edc7f27a",
       "passageDigest": "2f89f00ee302d22689028c7d9c6916de11e3943af541cf36e67ed51a290fa4f9",
-      "candidateDigest": "9b2d1b089caf1267728c0c15ed5e5d541939cb3ec2bfeba66e597dd101b91286",
-      "disposition": "REQUIRES_EDITORIAL_REVISION",
+      "candidateDigest": "1796ea9400e0e8768ac53cf1cef931b20a8db6202df425c77e5f15213b72f2ac",
+      "disposition": "REQUIRES_OWNER_DECISION",
       "secondaryTags": [
-        "REQUIRES_IMPLEMENTATION_FIX",
-        "REQUIRES_OWNER_DECISION"
+        "REQUIRES_IMPLEMENTATION_FIX"
       ],
       "requiredDecisionKeys": [
         "MDC-SCOPE006-FORM/1#S6-D2P8-OPS",
         "MDC-SCOPE006-FORM/1#S6-SP01-KONG"
       ],
       "adversarialConditions": [
+        "PHASE 5C REMEDIATED: OD-INTERP-02 yeu da muc co restored & tat_ach-branch scope disclosed; awaits S6-SP01-KONG + optional Menh sibling AST",
         "OD-INTERP-02 defect: P0 softens 'yeu da muc co' (gu lung, mu mat) into 'van de ve lung va thi luc'; AST omits Menh from 'Menh cung diec nhien'"
       ],
       "neonImplementationSteps": [
@@ -1048,10 +1048,9 @@
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
       "definitionDigestV1": "50568125cc75946dc7ca0e6dc1a9cb8e54ca3dd8d128f0119acad3ef01fff533",
       "passageDigest": "8e0c966c37bc6314387875b724b7156b0f572cc8e66e209f4cd48ce3046cd9fc",
-      "candidateDigest": "679740cc94cf5215f211aaf3c469e9fefcb9c01df0f3ed40db6b865889b39f37",
-      "disposition": "REQUIRES_EDITORIAL_REVISION",
+      "candidateDigest": "f3442fcd630b2054f0be6be2e10d02a35cb4c6491a2e99379c4cb0dc1451abcd",
+      "disposition": "REQUIRES_OWNER_DECISION",
       "secondaryTags": [
-        "REQUIRES_OWNER_DECISION",
         "NEON_WIRING"
       ],
       "requiredDecisionKeys": [
@@ -1059,6 +1058,7 @@
         "MDC-SCOPE006-FORM/1#S6-D2P8-OPS"
       ],
       "adversarialConditions": [
+        "PHASE 5C REMEDIATED: W1-SHISI-A-21-27 (w1_shisi_A.txt:21-27) pinned in sources[] & sentenceMap; awaits S6-D2P3-EXT + S6-D2P8-OPS",
         "Unpinned Nhat Thap Tu Dang Quyet citation in ATTR/DET (actual contiguous span is w1_shisi_A.txt:21-25 or :21-29, NOT :20-23); D-6 Khoi/Viet table note stays display-only"
       ],
       "neonImplementationSteps": [
@@ -1078,10 +1078,9 @@
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
       "definitionDigestV1": "a102942432fa022e5068b14f43dc8f4c7a6221774e18147b5b6a14faa779ad53",
       "passageDigest": "fd854b7bebe94d9b2e281507e868d7d8bda0148b51e533585adb96ad7a85c155",
-      "candidateDigest": "287fb648f31ca720427fdb47081f0001b695bf7a3249631f8cb24434735a73bd",
-      "disposition": "REQUIRES_EDITORIAL_REVISION",
+      "candidateDigest": "824d32b0650c43386f9469c84dbadd098b572ed69a1699c326fbefb6df5f21df",
+      "disposition": "REQUIRES_OWNER_DECISION",
       "secondaryTags": [
-        "REQUIRES_OWNER_DECISION",
         "NEON_WIRING"
       ],
       "requiredDecisionKeys": [
@@ -1089,6 +1088,7 @@
         "MDC-SCOPE006-FORM/1#S6-D2P8-OPS"
       ],
       "adversarialConditions": [
+        "PHASE 5C REMEDIATED: W1-SHISI-A-30-34 (w1_shisi_A.txt:30-34) pinned, bidirectional Hỏa/Linh & D-7 transit scope disclosed; awaits S6-D2P3-EXT + S6-D2P8-OPS",
         "Unpinned Nhat Thap Tu Dang Quyet citation in ATTR/P0/DET (w1_shisi_A.txt:30-34 missing from sources[])"
       ],
       "neonImplementationSteps": [
@@ -1200,10 +1200,9 @@
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
       "definitionDigestV1": "64053a2761c0f4b021bd1adc9202909b375ce89ba8060698611283b5cd5aa685",
       "passageDigest": "2eef57d9869aa60d0fc77e37abfe947a1ff33df4ace9897b0249d16237cd0739",
-      "candidateDigest": "1bad87d6a4f614febfd7e305758e7ea4fbfe2888cd06ed593afb184a0e768b94",
-      "disposition": "REQUIRES_EDITORIAL_REVISION",
+      "candidateDigest": "ccd1a7518c13ca9c5ff9a2d0d50d521afe65d668f6e0ec1a56112d34fc4d9050",
+      "disposition": "REQUIRES_IMPLEMENTATION_FIX",
       "secondaryTags": [
-        "REQUIRES_IMPLEMENTATION_FIX",
         "REQUIRES_OWNER_DECISION"
       ],
       "requiredDecisionKeys": [
@@ -1212,6 +1211,7 @@
         "MDC-SCOPE006-FORM/1#S6-D3-NATAL"
       ],
       "adversarialConditions": [
+        "PHASE 5C REMEDIATED: W1-DINGJU-C-49 & W1-SHISI-A-13 pinned & 3-disjunct W1 AST reconciled; blocked on Neon closing stars_in_zone hoa_loc D-3 bypass + S6-D3-NATAL",
         "CRITICAL BYPASS: catalogW1Ext.js:3551,3565 uses stars_in_zone ['hoa_loc'] bypassing D-3 via leaves.js:53-58; COND/DET cite unpinned w1_shisi_A.txt:13 without reconciling 3rd AST disjunct; omits d3AdoptionRecordSha256"
       ],
       "neonImplementationSteps": [
@@ -1231,10 +1231,9 @@
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
       "definitionDigestV1": "96c00f7a60eae54f3fed96cddd27619200e534891c6b2f657a450bf033953df1",
       "passageDigest": "16fa41e624fffd77ea0d2c926d86f45dec3cbc4214bfb72a6141417891925562",
-      "candidateDigest": "f155040155126e90dff71aba53bc97b0e8de94a6bccdf91b740588c56515fad0",
+      "candidateDigest": "c56690dd2eb045b305cb620eb0ff2522cd8e878487143ce963cb90c5417e3fb9",
       "disposition": "REQUIRES_OWNER_DECISION",
       "secondaryTags": [
-        "REQUIRES_EDITORIAL_REVISION",
         "REQUIRES_IMPLEMENTATION_FIX"
       ],
       "requiredDecisionKeys": [
@@ -1244,6 +1243,7 @@
         "MDC-SCOPE006-FORM/1#S6-EXT07-OFFSET"
       ],
       "adversarialConditions": [
+        "PHASE 5C REMEDIATED: Thai Vi Phu (w1_gusui_G:210) & w1_tongyuan_H:53 pinned, gia cat dieu D2P-7 disclosed; awaits Neon anchors:[menh,tai_bach] + EXT-07 CONTESTED adoption",
         "WRONG BOOK ATTRIBUTION ('khong quyen thi phu' is Thai Vi Phu w1_gusui_G.txt:210, NOT Cot Tuy Phu); MISSED undefined_set 加吉曜 in w1_tongyuan_H.txt:53; w1_tongyuan_H:53 unpinned in sources[]; catalogW1Ext.js anchors:['menh'] omits 'tai_bach'; preserves CONTESTED dual-host winner: null"
       ],
       "neonImplementationSteps": [
@@ -1573,5 +1573,5 @@
       "promotableWithoutNewDomainOrExternalGate": 0
     }
   },
-  "packageSha256": "f30103f5ea468ba2df70926f29905b3964685da04424c864b6a77147bbfca7bc"
+  "packageSha256": "e81f4fc9392678e1423a656a6a8878cd6c5d3942532d6996bacaa4ff1d276373"
 }

@@ -7,7 +7,7 @@
 ## 1. Package Deliverables & Pinned Hash
 
 - **Decision & Handoff JSON:** [`phase5a-decision-and-handoff.v1.json`](./phase5a-decision-and-handoff.v1.json)
-- **Pinned `packageSha256`:** `f30103f5ea468ba2df70926f29905b3964685da04424c864b6a77147bbfca7bc`
+- **Pinned `packageSha256`:** `e81f4fc9392678e1423a656a6a8878cd6c5d3942532d6996bacaa4ff1d276373`
 - **Deterministic Verifier:** [`verify.mjs`](./verify.mjs) (`--write` / `--check`)
 - **Owner Adoption Brief:** [`OWNER_DECISION_PACKAGE_PHASE5A.md`](./OWNER_DECISION_PACKAGE_PHASE5A.md)
 - **Proposed Delegation Record:** [`OD-DEL-CARBON-PHASE5A-01.decision.md`](../../../planning/adoption/OD-DEL-CARBON-PHASE5A-01.decision.md) (`OWNER-DELEGATION-2026-12-13`, `PROPOSED_AWAITING_OWNER_MERGE`)
@@ -21,7 +21,7 @@
 - **`origin/main` Commit:** `9a1f4c9d` (PR `#1097` closed all `4` PR `#1074` trine-disclosure findings via `V3-QA-348..351` and `REVISIONS-46..47`; `v3TrineDisclosure.test.mjs` `9/9` PASS, `0` new offenders).
 - **Canonical Release Artifact (`v3-release.v1.json`):** `1,247` registered = `1,236` `released` + `11` `withheld` (`1,197` runtime-authorized servable; LF SHA-256 `2164e9a5058dac127b73be801241df2ca9e9795375b0f8d6af827ff032ddbec8`).
 - **Active `AUTHORITY_V2` Lane:** `V3_DOMAIN_AUTHORITY_V2_BASE = fd6c5e1ad851531c5b3273fdcfc70be535bb4759` (`53` unique V2 keys verified across `AUTHORITY_V2.genesis.json` + `scope-001..005`; `54` combined active keys noted in [`CURRENT_STATUS.md`](../../../planning/CURRENT_STATUS.md)).
-- **`29`-Formation Disposition Census (`24` Bucket A/B + `5` Wave-4 Bucket C):** `0` `ELIGIBLE_AFTER_ADOPTION` under current unamended bytes, `17` `REQUIRES_OWNER_DECISION` (incl. all `3` Bucket A + `dingfu-03` nearest-ready + `3` Wave-4), `6` `REQUIRES_EDITORIAL_REVISION` (incl. `combo_27` & `combo_45` `OD-INTERP-02`, `combo_44` *Thái Vi Phú*, `patterns-21/27`, `dinggui-25`), `5` `REQUIRES_IMPLEMENTATION_FIX` (`combo_15`, `dinggui-01`, `dinggui-08` `CW-62`, Wave-4 `combo_57` & `combo_58`), `1` `SOURCE_BLOCKED` (`combo_19`), `0` `REJECTED`.
+- **`29`-Formation Disposition Census (`24` Bucket A/B + `5` Wave-4 Bucket C — Synchronized After Phase 5C Remediation):** `0` `ELIGIBLE_AFTER_ADOPTION`, `22` `REQUIRES_OWNER_DECISION` (incl. `3` Bucket A, `dingfu-03`, `3` Wave-4, plus newly unblocked `combo_19`, `combo_27`, `combo_45`, `patterns-21`, `patterns-27`), `0` `REQUIRES_EDITORIAL_REVISION` (down from `6`), `7` `REQUIRES_IMPLEMENTATION_FIX` (`combo_15`, `dinggui-01`, `dinggui-08`, `combo_57`, `combo_58`, plus newly editorial-clean `combo_44` and `dinggui-25`), `0` `SOURCE_BLOCKED` (down from `1`), `0` `REJECTED`. See [Phase 5C Delta](../phase5c-domain-editorial-and-lifecycle/OWNER_DECISION_DELTA_PHASE5C.md).
 
 ---
 
