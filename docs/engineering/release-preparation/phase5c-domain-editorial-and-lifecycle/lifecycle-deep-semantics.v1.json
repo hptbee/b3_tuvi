@@ -250,7 +250,7 @@
         }
       ],
       "thanhCach": {
-        "summary": "Kình Dương (Lộc Tồn + 1) và Đà La (Lộc Tồn - 1) giáp cung Mệnh tương đương toán học tuyệt đối với Lộc Tồn tọa thủ tại cung Mệnh (cần W1 source_bound định nghĩa lại thay FD-P58 unsourced_peer).",
+        "summary": "Kình Dương (Lộc Tồn + 1) và Đà La (Lộc Tồn - 1) giáp cung Mệnh tương đương toán học tuyệt đối với Lộc Tồn tọa thủ tại cung Mệnh; giữ nguyên định nghĩa lịch sử FD-P58 (cùng quan hệ FREL-01 LIVE_PEER với FD-01) và bổ sung định nghĩa W1 source_bound mới với ID riêng W3-W1-COMBO_58.",
         "predicateRequirements": [
           "and(flank_split(menh, [kinh_duong, da_la]), stars_in_zone(loc_ton @ menh))"
         ]
@@ -308,7 +308,14 @@
             "locTonAtMenh": false
           }
         }
-      ]
+      ],
+      "historicalDefinitionPreserved": {
+        "definitionId": "FD-P58",
+        "catalogFile": "backend/src/knowledge/semantics/formationsV3/definitions.js",
+        "definitionDigestV1": "46e7cd0b41b8b53da5115c700cc3a0598879fc82b19c9987dd089892b4b4c3d4",
+        "relationPreserved": "FREL-01 (LIVE_PEER of FD-01, UNRESOLVED_SOURCE_DISAGREEMENT)"
+      },
+      "proposedAdditiveSourceBoundDefinitionId": "W3-W1-COMBO_58"
     },
     {
       "formationId": "combo_44",

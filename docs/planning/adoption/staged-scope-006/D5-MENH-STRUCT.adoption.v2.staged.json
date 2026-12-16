@@ -1,5 +1,5 @@
 {
-  "id": "D5_MENH.adoption",
+  "id": "D5-MENH-STRUCT.adoption",
   "schema": "b3.owner-adoption/1",
   "status": "STAGED_AWAITING_OWNER_ADOPTION",
   "decisionRef": {
@@ -10,7 +10,7 @@
   },
   "decision": "STAGED_PROPOSED_ADOPT",
   "statementsAdopted": [
-    "D5-MENH-STRUCT-V1"
+    "S1"
   ],
   "owner": {
     "kind": "owner",

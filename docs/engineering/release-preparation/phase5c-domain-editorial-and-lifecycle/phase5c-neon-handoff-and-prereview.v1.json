@@ -146,7 +146,7 @@
   },
   "lifecycle12SummaryRef": {
     "path": "docs/engineering/release-preparation/phase5c-domain-editorial-and-lifecycle/lifecycle-deep-semantics.v1.json",
-    "sha256": "07e160aac3dde38bcaf5546864676593648962514d728cffd3055e64b956201b",
+    "sha256": "d3cfad5220977a88a2e68c677e87f863fc66744e9658aa282927e44ef5fdb4f3",
     "formationsCovered": 12
   },
   "stagedScope006Dir": "docs/planning/adoption/staged-scope-006",
@@ -165,7 +165,9 @@
       "requirement": "Close stars_in_zone [\"hoa_loc\"] D-3 bypass (catalogW1Ext.js:3551,3565 via leaves.js:53-58); gate every hoa_* leaf through 5-profile D-3 unanimity and attach d3AdoptionRecordSha256.",
       "requiredNegativeControls": [
         "Canh/Tan/Nham disputed Tu Hoa slot fails closed UNRESOLVED when decisive"
-      ]
+      ],
+      "executionReadiness": "IMMEDIATELY_EXECUTABLE_CODE_PREP",
+      "ownerDecisionRequired": false
     },
     {
       "id": "NEON-P5C-02",
@@ -201,7 +203,9 @@
       "requirement": "Enforce 5-profile D3_PROFILE_ORDER unanimity on tu_hoa_on_star (combo_44 EXT-08) & dingpin-08 TRUSTED_FORMATION_DEFINITIONS promotion; wire shared Scope-006 readiness/evaluator gates (S6-D2P3-EXT, S6-D2P5-HOIHOP, S6-D2P7-PREFACE, S6-D2P8-OPS incl. Q-19.5 on combo_06/09, S6-D1-MENH, S6-SP01-KONG), resolve v3ChartReadings.js:26 chinh_tinh peer filter, and register Bucket A/B formation candidates in v3Inputs.js post-adoption.",
       "requiredNegativeControls": [
         "Simulated spoof flags fail closed; non-Nham Tu Vi without Quyen/Loc returns DOES_NOT_APPLY"
-      ]
+      ],
+      "executionReadiness": "OWNER_ADOPTION_GATED_POST_PR_A_B",
+      "ownerDecisionRequired": true
     },
     {
       "id": "NEON-P5C-03",
@@ -218,7 +222,9 @@
       "requiredNegativeControls": [
         "CW-62 -> APPLIES; CW-64 (-1 Hóa Lộc) -> DOES_NOT_APPLY; Parse-S2 POS-1 -> DOES_NOT_APPLY under OD-S6-DINGGUI08-01 Option A",
         "dinggui-08 remains BLOCKED until Owner OD-S6-DINGGUI08-01 ruling"
-      ]
+      ],
+      "executionReadiness": "MIXED_DINGFU02_ANCHOR_READY_DINGGUI08_OWNER_GATED",
+      "ownerDecisionRequired": true
     },
     {
       "id": "NEON-P5C-04",
@@ -234,7 +240,9 @@
       "requirement": "combo_15: split or unify Menh vs Than AST cleanly and strip unsupported [Kinh,Da,Hoa,Linh]+HoaKy exclusion; dinggui-01: fix than mismatch and remove hardcoded 7-star Cat Tinh substitution; combo_45: optionally author sibling Menh unit/branch for \"Menh cung diec nhien\".",
       "requiredNegativeControls": [
         "Thien Khong excluded from Tuan/Triet/Dia Khong S6-SP01-KONG leaf; markersKnown:false -> UNRESOLVED"
-      ]
+      ],
+      "executionReadiness": "IMMEDIATELY_EXECUTABLE_AST_CLEANUP_RELEASE_OWNER_GATED",
+      "ownerDecisionRequired": true
     },
     {
       "id": "NEON-P5C-05",
@@ -248,14 +256,38 @@
         "dingfu-03"
       ],
       "targetFiles": [
-        "backend/src/knowledge/semantics/formationsV3/catalogV2.js",
+        "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
         "backend/src/knowledge/v3Release/v3Inputs.js",
         "backend/src/knowledge/v3Release/v3Policy.js",
         "backend/src/knowledge/v3Release/v3Runtime.js"
       ],
-      "requirement": "Replace unsourced FD-P57/FD-P58 definitions with source_bound Ming W1 ASTs (hoa_ky @ Menh & Loc Ton M/V + Cat Tinh held note), fix hostStarId menh_anchor (combo_57) & COMBO_57/58 witnesses, preserve PROOF-09 0/12 impossibility, replace BEYOND_34#* placeholders on FD-V05A/V11A/V38B, and re-pin dingfu-03 (tai_loc_giap_ma) v2 at v3Inputs.js:2686-2702 & v3Policy.js:191 after OD-S6-BARE-LOC-01.",
+      "requirement": "Preserve historical unsourced FD-P57 (catalogV1.js, 284e9ab5...) and FD-P58 (definitions.js, 46e7cd0b..., including FREL-01 LIVE_PEER of FD-01) byte-identical with immutable digests and existing relation semantics; author SEPARATE additive source_bound Ming W1 definitions with new IDs (W3-W1-COMBO_57, W3-W1-COMBO_58) in catalogW1Ext.js (hoa_ky @ Menh & Loc Ton M/V + Cat Tinh held note; fix hostStarId menh_anchor on combo_57 & COMBO_57/58 witnesses, preserve PROOF-09 0/12 impossibility); strip BEYOND_34#* placeholders on FD-V05A/V11A/V38B; re-pin dingfu-03 (tai_loc_giap_ma) v2 at v3Inputs.js:2686-2702 & v3Policy.js:191 after OD-S6-BARE-LOC-01; and add Neon regression tests proving FD-01/FREL-01 and unaffected existing formations stay invariant.",
       "requiredNegativeControls": [
-        "OD-SRC-TB-01 zero Tan Bien citation on combo_57/combo_58; D2-R2 winner:null on combo_05/11/38"
+        "OD-SRC-TB-01 zero Tan Bien citation on combo_57/combo_58; D2-R2 winner:null on combo_05/11/38",
+        "Neon regression test verifies FD-P57 (284e9ab5...), FD-P58 (46e7cd0b...), FD-01/FREL-01 LIVE_PEER semantics, and unaffected existing formation evaluations remain unchanged"
+      ],
+      "executionReadiness": "MIXED_ADDITIVE_AST_AND_PLACEHOLDER_CLEANUP_READY_RELEASE_OWNER_GATED",
+      "ownerDecisionRequired": true,
+      "preservedImmutableDefinitions": [
+        {
+          "definitionId": "FD-P57",
+          "formationId": "combo_57",
+          "file": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+          "digestV1": "284e9ab5149198acc5f3e5abf33227d24bac4a780bfb6f6af7a0c994ecc48dcf",
+          "preservationRule": "Keep historical unsourced FD-P57 byte-identical and digest-invariant."
+        },
+        {
+          "definitionId": "FD-P58",
+          "formationId": "combo_58",
+          "file": "backend/src/knowledge/semantics/formationsV3/definitions.js",
+          "digestV1": "46e7cd0b41b8b53da5115c700cc3a0598879fc82b19c9987dd089892b4b4c3d4",
+          "relationPreserved": "FREL-01 (LIVE_PEER of FD-01, UNRESOLVED_SOURCE_DISAGREEMENT)",
+          "preservationRule": "Keep historical FD-P58 and FREL-01 relation semantics/digests untouched in FORMATION_DEFINITIONS_V1 / FORMATION_RELATIONS_V1."
+        }
+      ],
+      "proposedAdditiveDefinitionIds": [
+        "W3-W1-COMBO_57",
+        "W3-W1-COMBO_58"
       ]
     },
     {
@@ -278,7 +310,9 @@
       "requirement": "Consume the 8 r2 editorial drafts + lineage relation / CO-1 exclusion specs in v3-withheld-11-reassessment.v1.json (reusing implemented body_palace predicate for Pha Quan :22); for P2:liem_trinh:quan_loc:1, ONLY after Owner OD-P2-LIEM-THAM-QUAN-LOC-01 Option A ruling: wire non-vacuous Tỵ/Hợi co-host with CO-1 (J2:755-763) + J2:747 malefic exclusions (never J2:747 Hãm seat-grade exclusion and never quanLocRelations.js COMPATIBLE_NO_RELATION with ownerDecision: null); never reopen permanently retired cu_mon:tu_tuc:1 or loc_ton:dien_trach:1.",
       "requiredNegativeControls": [
         "Keep P2:liem_trinh:quan_loc:2 + P2:that_sat:quan_loc:2 released pair untouched during r2 preparation"
-      ]
+      ],
+      "executionReadiness": "MIXED_7_R2_READY_FOR_PREP_LIEM_TRINH_OWNER_GATED",
+      "ownerDecisionRequired": true
     },
     {
       "id": "NEON-P5C-07",
@@ -304,33 +338,40 @@
       "requirement": "Synchronize declarative lifecycle AST phase specs and Layer-1 metadata from lifecycle-deep-semantics.v1.json across the 12 high-value formations (including q3-t1-ma.txt companion breakers & cross-school combo_26/combo_05 notes).",
       "requiredNegativeControls": [
         "netting === false, scoring === \"NONE\", zero fabricated rescue rules or closed star sets"
-      ]
+      ],
+      "executionReadiness": "IMMEDIATELY_EXECUTABLE_METADATA_SYNC",
+      "ownerDecisionRequired": false
     },
     {
       "id": "NEON-P5C-08",
       "priority": "P2",
+      "executionReadiness": "OWNER_ADOPTION_GATED_POST_PR_A_B",
+      "ownerDecisionRequired": true,
       "formationOrUnitIds": [
         "D4-SUMMARY-V1",
         "D5-MENH-STRUCT-V1",
-        "D7-ASSESS-V1",
-        "EXP-4"
+        "D7-ASSESS-V1"
       ],
       "targetFiles": [
+        "backend/src/interpretation/releasedSynthesisSections.js",
+        "backend/src/interpretation/releasedSynthesis.js",
+        "backend/src/knowledge/semantics/domainContracts/d4Synthesis.js",
+        "backend/src/knowledge/semantics/domainContracts/d5VoChinhDieu.js",
+        "backend/src/knowledge/semantics/domainContracts/d7Temporal.js",
+        "backend/private/integrationHub/m6EvidenceBridge.js",
+        "backend/src/knowledge/v3Release/v3ChartReadings.js",
         "backend/src/knowledge/semantics/interpretationV3/temporalEvaluation.js",
         "backend/src/time/sharedTemporalDisplay.js",
+        "backend/src/time/classicalMajor.js",
         "frontend/src/tuvi/readingLayers.js",
-        "frontend/src/components/ElevenLayerReadingHub.jsx",
-        "backend/src/knowledge/semantics/interpretationV3/p2SupportingContext.js",
-        "backend/src/knowledge/semantics/interpretationV3/p2Encoding.js",
-        "backend/src/knowledge/v3Release/v3Content.js",
-        "backend/src/knowledge/v3Release/v3Inputs.js",
-        "backend/src/knowledge/v3Release/v3Policy.js",
-        "backend/src/knowledge/v3Release/v3Execution.js",
-        "backend/src/knowledge/v3Release/v3Synthesis.js"
+        "frontend/src/components/ElevenLayerReadingHub.jsx"
       ],
-      "requirement": "Post-Owner-adoption: wire publishedAuthority in temporalEvaluation.js:350,372, enforce viewConv leapDay15 & E-4b fail-closed policy if ruled, fix readingLayers.js:957 classicalLabel bug, and author EXP-4 cohort per C6-PROMOTION-EXP4-BATCH3 (also pin BEYOND_34#* placeholder cleanup for Wave-4 FD-V05A/V11A/V38B under NEON-P5C-05).",
+      "removedNonexistentTarget": "backend/src/knowledge/v3Release/v3Synthesis.js (does not exist; replaced with verified releasedSynthesisSections.js, releasedSynthesis.js, d4Synthesis.js, m6EvidenceBridge.js, and v3ChartReadings.js targets)",
+      "requirement": "Post-Owner-adoption D4/D5/D7 public DTO hardening & activation (EXP-4 strictly separated into immediately executable NEON-P5C-10): (1) D4-SUMMARY-V1: enforce active D4-A + D4_ENTAILMENT_V1 + D4-SUMMARY-V1 in buildPhase4WholeChartIntelligence & buildControlledSevenThemesSynthesis (no ok:true when D4_AUTHORITY_UNADOPTED), scan palaces[].groups.unresolved & unknownPropagation directly for SELECTION_TRACE_INCOMPLETE, verify (unitId, contentDigest) & claimDigest across all 6 summary sections and 7 themes, separate neutral/mixed tags from favourable/unfavourable arrays (releasedSynthesisSections.js:2933-2934), remove unreviewed count-interpolated summaryLinesVi (:2958-2959) in favor of b3-release-policy/3 audited static templates, preserve tat_ach in 7-theme SYNTH-AX-01..07 mapping, clean stale NEVER_ACTIVATED_HOLD_PREFIXES in m6EvidenceBridge.js:649-657, and replace frontend CANONICAL_SIX_AXES heuristics & chart.menhId fallback (readingLayers.js:64-71,:1111) with backend-verified DTO; (2) D7-ASSESS-V1: wire publishedAuthority in temporalEvaluation.js:350,372, enforce viewConv leapDay15 & E-4b fail-closed policy if ruled (sharedTemporalDisplay.js), fix readingLayers.js:957 classicalLabel against classicalMajor.js, and suppress periods under calendarUncertainty.hasUncertainty.",
       "requiredNegativeControls": [
-        "D5-S2 empty-branch borrowing stays BLOCKED/WITHHELD; datedEventProblemsCount === 0"
+        "Missing D4-SUMMARY-V1 / D5-MENH-STRUCT-V1 / D7-ASSESS-V1 authority key preserves { availability: \"withheld\", method: \"NONE\" }",
+        "D5-S2 empty-branch borrowing stays BLOCKED/WITHHELD; datedEventProblemsCount === 0",
+        "Tampered contentDigest/claimDigest in any of 6 D4 sections fails closed WITHHELD_TRACEABILITY_ERROR"
       ]
     },
     {
@@ -346,6 +387,48 @@
       "requirement": "Resolve pre-existing Subtest 2 SHA mismatch on clean main without altering frozen Wave 5 docs or adding skip guards: split historical assertion (assert OWNER_WAVE5_DECISION_PACKAGE.md & OWNER_DECISION_MASTER_INDEX.md retain pre-release Wave 5 digest cb6ba49c2770894c79aa6344ab437f33a201eca9c0324d83dda09609972ce00d) from live assertion (assert live p3-pilot-fd-p3-28/candidate.authored.json equals released digest 2ff8eb32f1455bbd89b8d347138b8dc2a85588886465efea585700d3c5e02b8d / v3Inputs.js).",
       "requiredNegativeControls": [
         "Frozen OWNER_WAVE5_DECISION_PACKAGE.md and OWNER_DECISION_MASTER_INDEX.md remain byte-identical (0 historical doc edits)"
+      ],
+      "executionReadiness": "IMMEDIATELY_EXECUTABLE_TEST_FIX",
+      "ownerDecisionRequired": false
+    },
+    {
+      "id": "NEON-P5C-10",
+      "priority": "P1",
+      "executionReadiness": "IMMEDIATELY_EXECUTABLE_UNDER_ACTIVE_SCOPE_005",
+      "ownerDecisionRequired": false,
+      "formationOrUnitIds": [
+        "EXP-4",
+        "P2:huu_bat:menh:2",
+        "P2:huu_bat:menh:3",
+        "P2:ta_phu:no_boc:2"
+      ],
+      "targetFiles": [
+        "backend/src/knowledge/semantics/interpretationV3/p2SupportingContext.js",
+        "backend/src/knowledge/semantics/interpretationV3/p2Encoding.js",
+        "backend/src/knowledge/v3Release/v3Content.js",
+        "backend/src/knowledge/v3Release/v3Inputs.js",
+        "backend/src/knowledge/v3Release/v3Policy.js",
+        "backend/src/knowledge/v3Release/v3Execution.js"
+      ],
+      "proposedNewArtifacts": [
+        {
+          "path": "docs/engineering/release-preparation/supporting-toan-thu-explicit-exp4-context-1/explicit-exp4-units.json",
+          "justification": "New additive EXP-4 release-prep unit manifest starting at revision :2 so frozen EXP23 pins remain untouched."
+        },
+        {
+          "path": "docs/engineering/release-preparation/supporting-toan-thu-explicit-exp4-context-1/explicit-exp4.authored.json",
+          "justification": "New additive EXP-4 authored interpretations starting at :2 under active Scope-005 decision C6-PROMOTION-EXP4-BATCH3."
+        }
+      ],
+      "preservedFrozenArtifacts": [
+        "docs/knowledge/research/v3-p2-supporting-toan-thu-explicit-exp23/explicit-exp23-units.json",
+        "docs/engineering/release-preparation/supporting-toan-thu-explicit-exp23-context-1/explicit-exp23.authored.json",
+        "backend/src/knowledge/semantics/interpretationV3/supporting-toan-thu-explicit-exp23-context-registry-pins.v1.json"
+      ],
+      "requirement": "Immediately executable under ALREADY ACTIVE V3_DOMAIN_AUTHORITY_V2_BASE (Scope-005 fd6c5e1ad851531c5b3273fdcfc70be535bb4759: PRE553-MENH, OD-COSTAR-PAIRING-01, OD-SUP-VERB-HAO-01, L-10, OD-P2-HAO-01, GATE-P2-HAO-IDENTITY-05, SUP-EX1, SUP-ZONE, SUP-JI; zero Owner domain adoption required): author additive EXP-4 package (P2:huu_bat:menh:2,:3 from J2:430-431 paired in SPLIT_CELL_GROUPS, and P2:ta_phu:no_boc:2 from J2:729 limb 2 disclosing unencoded vuong tuong limb under FORBIDDEN_BRIGHTNESS_5_STARS), keep frozen EXP23 pins byte-identical and :1 derived rules untouched until explicit_rule > derived_rule auto-suppression upon C3 Batch 3 carbon-high-editorial release.",
+      "requiredNegativeControls": [
+        "Frozen EXP23 registry pins and explicit-exp23 files stay byte-identical (758cbe28... invariant)",
+        "v3TrineDisclosure (0 new offenders), v3Publication, and buildV3Release --check pass with 0 automatic releases"
       ]
     }
   ],
@@ -413,7 +496,7 @@
         "combo_57",
         "combo_58"
       ],
-      "recommendedOption": "Option A: Ratify OD-DEL-CARBON-PHASE5A-01 authorizing V2_SCOPE_EXTENSIONS/AUTHORITY_V2.scope-006.json under MDC-SCOPE006-FORM/1 for the 15 Category-B formations (and supplying the underlying Scope-006 mechanism prerequisite for Category-C formations: S6-D2P3-EXT, S6-D2P5-HOIHOP, S6-D2P7-PREFACE [including Bucket-A laudatory prefaces combo_36/combo_33], S6-D2P8-OPS, S6-D1-MENH, S6-D3-NATAL, S6-SP01-KONG, S6-EXT07-OFFSET), keeping D-5 OUT_OF_SCOPE_KEEP_WITHHELD and 0 automatic editorial releases.",
+      "recommendedOption": "Option A: Ratify OD-DEL-CARBON-PHASE5A-01 authorizing V2_SCOPE_EXTENSIONS/AUTHORITY_V2.scope-006.json under MDC-SCOPE006-FORM/2 for the 15 Category-B formations (and supplying the underlying Scope-006 mechanism prerequisite for Category-C formations: S6-D2P3-EXT, S6-D2P5-HOIHOP, S6-D2P7-PREFACE [including Bucket-A laudatory prefaces combo_36/combo_33], S6-D2P8-OPS, S6-D1-MENH, S6-D3-NATAL, S6-SP01-KONG, S6-EXT07-OFFSET), keeping D-5 OUT_OF_SCOPE_KEEP_WITHHELD and 0 automatic editorial releases.",
       "alternatives": [
         "Option B: Restrict AUTHORITY_V2.scope-006.json strictly to Bucket A (combo_36, combo_33, dingpin-08) and defer Bucket B/C."
       ],
@@ -423,12 +506,12 @@
           "sha256": "3a3af330df1ea0686093fba0517d0ce0d24749a88282083a88d9e10c4ca9512a"
         },
         {
-          "path": "docs/planning/adoption/contracts-2026-12-13/DECISION_CONTRACT_SCOPE006_DELEGATED.md",
-          "sha256": "ac0d1e8a6acb1676f3e7c2df4962cf62b2fb7cfda7ededa0dc996880ede336e9"
+          "path": "docs/planning/adoption/contracts-2026-12-16/DECISION_CONTRACT_SCOPE006_FORM_V2.md",
+          "sha256": "f319e5a4431c7838dafaca38422d847cf9e21d83ee5e178f12b2d0e49055c55d"
         },
         {
-          "path": "docs/planning/adoption/contracts-2026-12-13/scope006-formation-decisions.v1.json",
-          "sha256": "6ecce1f06be58d01bda2ef55ed33bfa8dc6ee46416ccddcefe0524fd419115eb"
+          "path": "docs/planning/adoption/contracts-2026-12-16/scope006-formation-decisions.v2.json",
+          "sha256": "2329fdf64cb78963acafde902b027c2e47df20f130676603829575f521f46449"
         }
       ],
       "acceptanceCriteria": [
@@ -440,7 +523,7 @@
         "Neon NEON-P5C-01..05 readiness/v3Inputs wiring",
         "Independent b3-release-policy/3 reviews"
       ],
-      "proposedOwnerApprovalWording": "APPROVE OD-DEL-CARBON-PHASE5A-01 Option A: Authorize Scope-006 mechanism (AUTHORITY_V2.scope-006.json) under MDC-SCOPE006-FORM/1 for delegable Scope-006 formation contracts (D5 borrowing withheld; zero auto-releases)."
+      "proposedOwnerApprovalWording": "APPROVE OD-DEL-CARBON-PHASE5A-01 Option A: Authorize Scope-006 mechanism (AUTHORITY_V2.scope-006.json) under MDC-SCOPE006-FORM/2 for delegable Scope-006 formation contracts (D5 borrowing withheld; zero auto-releases)."
     },
     {
       "decisionId": "OD-S6-HOIHOP-01",
@@ -1128,7 +1211,7 @@
       "blockingNeonTaskIds": [
         "NEON-P5C-05"
       ],
-      "postGateReleaseStep": "NEON-P5C-05 (Ming W1 source_bound AST + menh_anchor fix) + /2 prose alignment + Adoption PR A/B -> b3-release-policy/3 review"
+      "postGateReleaseStep": "NEON-P5C-05 (preserve historical FD-P57; add separate Ming W1 source_bound W3-W1-COMBO_57 + menh_anchor fix) + /2 prose alignment + Adoption PR A/B -> b3-release-policy/3 review"
     },
     {
       "targetId": "combo_58",
@@ -1142,7 +1225,7 @@
       "blockingNeonTaskIds": [
         "NEON-P5C-05"
       ],
-      "postGateReleaseStep": "NEON-P5C-05 (Ming W1 source_bound AST + Lộc Tồn M/V Cát held note) + /2 prose alignment + Adoption PR A/B -> b3-release-policy/3 review"
+      "postGateReleaseStep": "NEON-P5C-05 (preserve historical FD-P58 & FREL-01 LIVE_PEER; add separate Ming W1 source_bound W3-W1-COMBO_58 + Loc Ton M/V Cat held note) + /2 prose alignment + Adoption PR A/B -> b3-release-policy/3 review"
     },
     {
       "targetId": "P2:cu_mon:tu_tuc:1",
@@ -1312,9 +1395,9 @@
       "nextGateOwner": "NEON_ENGINEERING",
       "blockingDecisionIds": [],
       "blockingNeonTaskIds": [
-        "NEON-P5C-08"
+        "NEON-P5C-10"
       ],
-      "postGateReleaseStep": "Neon authors additive EXP-4 package preserving frozen EXP23 pins -> independent b3-release-policy/3 Batch 3 review"
+      "postGateReleaseStep": "Immediately executable (NEON-P5C-10 under active Scope-005): Neon authors additive EXP-4 package preserving frozen EXP23 pins -> independent b3-release-policy/3 Batch 3 review"
     }
   ],
   "wave5HistoricalShaAudit": {

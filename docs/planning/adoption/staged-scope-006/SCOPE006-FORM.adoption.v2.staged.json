@@ -1,23 +1,23 @@
 {
-  "id": "SCOPE006.adoption",
+  "id": "SCOPE006-FORM.adoption",
   "schema": "b3.owner-adoption/1",
   "status": "STAGED_AWAITING_OWNER_ADOPTION",
   "decisionRef": {
-    "spec": "docs/planning/adoption/contracts-2026-12-13/scope006-formation-decisions.v1.json",
-    "specSha256": "6ecce1f06be58d01bda2ef55ed33bfa8dc6ee46416ccddcefe0524fd419115eb",
-    "decisionId": "SCOPE006-FORM-DFR/1",
-    "reviewedContract": "docs/planning/adoption/contracts-2026-12-13/DECISION_CONTRACT_SCOPE006_DELEGATED.md"
+    "spec": "docs/planning/adoption/contracts-2026-12-16/scope006-formation-decisions.v2.json",
+    "specSha256": "2329fdf64cb78963acafde902b027c2e47df20f130676603829575f521f46449",
+    "decisionId": "SCOPE006-FORM-DFR/2",
+    "reviewedContract": "docs/planning/adoption/contracts-2026-12-16/DECISION_CONTRACT_SCOPE006_FORM_V2.md"
   },
   "decision": "STAGED_PROPOSED_ADOPT",
   "statementsAdopted": [
-    "S6-D2P3-EXT",
-    "S6-D2P5-HOIHOP",
-    "S6-D2P7-PREFACE",
-    "S6-D2P8-OPS",
-    "S6-D1-MENH",
-    "S6-D3-NATAL",
-    "S6-SP01-KONG",
-    "S6-EXT07-OFFSET"
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8"
   ],
   "owner": {
     "kind": "owner",
@@ -34,8 +34,8 @@
     "delegationProposal": "docs/planning/adoption/OD-DEL-CARBON-PHASE5A-01.decision.md",
     "deltaPackage": "docs/engineering/release-preparation/phase5c-domain-editorial-and-lifecycle/OWNER_DECISION_DELTA_PHASE5C.md",
     "scopeExtensionTarget": "docs/planning/adoption/v2/AUTHORITY_V2.scope-006.json (one-off, copy only in Adoption PR A)",
-    "keptWithheldUnlessExplicitlyRuled": "D5-S2 Mệnh VCD borrowing, OD-S6-DINGGUI08-01 CW-62 (until Option A +1 loc_ton activation AST ruling), OD-S6-COMBO19-ANCHOR-01 (combo_19 Mệnh anchor), OD-S6-PREFACE-BREAKERS-01 breaking sets (combo_01 REVIEW_A, combo_27, dinggui-01 Cát Tinh, Q-19.5), OD-S6-BARE-LOC-01 (dingfu-03 v2 / combo_25), OD-S6-MULTI-SCHOOL-CONTESTED-01 (dingfu-02, dinggui-25, combo_15, FD-V05A, FD-V11A, FD-V38B), and OD-P2-LIEM-THAM-QUAN-LOC-01 (P2:liem_trinh:quan_loc:1 Tỵ/Hợi collision)",
-    "contractId": "MDC-SCOPE006-FORM/1",
-    "reviewedContractSha256": "ac0d1e8a6acb1676f3e7c2df4962cf62b2fb7cfda7ededa0dc996880ede336e9"
+    "keptWithheldUnlessExplicitlyRuled": "D5-S2 Menh VCD borrowing, OD-S6-DINGGUI08-01 CW-62 (until Option A +1 loc_ton activation AST ruling), OD-S6-COMBO19-ANCHOR-01 (combo_19 Menh anchor), OD-S6-PREFACE-BREAKERS-01 breaking sets (combo_01 REVIEW_A, combo_27, dinggui-01 Cat Tinh, Q-19.5), OD-S6-BARE-LOC-01 (dingfu-03 v2 / combo_25), OD-S6-MULTI-SCHOOL-CONTESTED-01 (dingfu-02, dinggui-25, combo_15, combo_05/FD-V05A, combo_11/FD-V11A, combo_38/FD-V38B), and OD-P2-LIEM-THAM-QUAN-LOC-01 (P2:liem_trinh:quan_loc:1 Ty/Hoi collision); FD-P57, FD-P58, and FREL-01 preserved immutable",
+    "contractId": "MDC-SCOPE006-FORM/2",
+    "reviewedContractSha256": "f319e5a4431c7838dafaca38422d847cf9e21d83ee5e178f12b2d0e49055c55d"
   }
 }
