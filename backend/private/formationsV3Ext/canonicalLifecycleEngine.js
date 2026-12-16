@@ -714,8 +714,12 @@ export function computeCanonicalLifecycleState(rawInput) {
 
     // Step 3: Breaker axis — Invariant B3-2 (single adverse star NEVER auto-breaks without source-supported predicate)
     let breakerMatched = false;
+    const breakerIncompleteHeld = breaker.specified
+        && breaker.status === M
+        && breaker.sourceSupported
+        && (breaker.partial || !breaker.evidenceComplete || breaker.blockedOperands.length > 0);
     if (structurallyActive && breaker.specified) {
-        if (breaker.status === M && breaker.sourceSupported) {
+        if (breaker.status === M && breaker.sourceSupported && !breakerIncompleteHeld) {
             breakerMatched = true;
             activeStates.push('FORMATION_BROKEN_PHA_CACH');
             reasonCodes.push('SOURCE_SUPPORTED_BREAKER_MATCHED');
@@ -728,6 +732,27 @@ export function computeCanonicalLifecycleState(rawInput) {
                 evidenceRefs: uniqueOrdered(breaker.evidenceRefs),
                 reasonCodes: uniqueOrdered([...breaker.reasonCodes, 'SOURCE_SUPPORTED_BREAKER_MATCHED']),
             });
+        } else if (breakerIncompleteHeld) {
+            const uReasons = uniqueOrdered([
+                ...breaker.reasonCodes,
+                ...breaker.blockedOperands,
+                'BREAKER_INCOMPLETE_EVIDENCE_HELD',
+            ]);
+            reasonCodes.push(...uReasons);
+            if (!activeStates.includes('EXPLICITLY_UNRESOLVED')) {
+                const prevState = activeStates[activeStates.length - 1] ?? 'BASE_STRUCTURAL_PRESENT';
+                activeStates.push('EXPLICITLY_UNRESOLVED');
+                transitions.push({
+                    fromState: prevState,
+                    toState: 'EXPLICITLY_UNRESOLVED',
+                    trigger: 'BREAKER_INCOMPLETE_EVIDENCE_HELD',
+                    evidenceRefs: uniqueOrdered([
+                        ...breaker.evidenceRefs,
+                        `predicate:${breaker.predicateId}`,
+                    ]),
+                    reasonCodes: uReasons,
+                });
+            }
         } else if (breaker.status === M && !breaker.sourceSupported) {
             // Invariant B3-2 enforcement: matched signal lacks source support -> cannot emit FORMATION_BROKEN_PHA_CACH
             reasonCodes.push('UNSUPPORTED_BREAKER_IGNORED_FOR_PHA_CACH');
@@ -808,7 +833,7 @@ export function computeCanonicalLifecycleState(rawInput) {
     const rejectedRescueReasons = [];
     if (structurallyActive && rescue.specified) {
         if (rescue.status === M) {
-            if (breaker.specified && breaker.status === U) {
+            if (breaker.specified && (breaker.status === U || breakerIncompleteHeld)) {
                 rejectedRescueReasons.push('RESCUE_BLOCKED_BY_UNRESOLVED_BREAKER');
                 reasonCodes.push('RESCUE_BLOCKED_BY_UNRESOLVED_BREAKER');
                 if (!activeStates.includes('EXPLICITLY_UNRESOLVED')) {

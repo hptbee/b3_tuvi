@@ -137,16 +137,21 @@ test('Dim 1-4 & 6: Detection, Fulfillment (Thanh Cach), Breaking (Pha Cach), Tra
     assertGovernanceLocks(c28Thanh);
     assert.equal(c28Thanh.canonicalLifecycle.primaryLifecycleState, 'FULLY_SATISFIED_THANH_CACH');
 
-    // Primary stars alone or unsourced establishment NEVER yield FULLY_SATISFIED_THANH_CACH
-    const unsourcedEst = computePrivateCanonicalLifecycleState({
-        formationId: 'combo_01',
-        baseStructure: { status: M, sourceSupported: true, evidenceRefs: ['ref:base'] },
-        establishment: { status: M, sourceSupported: false, evidenceRefs: [] },
-    });
-    assertGovernanceLocks(unsourcedEst);
-    assert.equal(unsourcedEst.activeStates.includes('FULLY_SATISFIED_THANH_CACH'), false);
-    assert.equal(unsourcedEst.primaryLifecycleState, 'EXPLICITLY_UNRESOLVED');
-    assert.ok(unsourcedEst.reasonCodes.includes('ESTABLISHMENT_NOT_SOURCE_SUPPORTED'));
+    // Primary stars alone or unsourced establishment NEVER yield FULLY_SATISFIED_THANH_CACH (shared + private parity)
+    for (const [label, fn] of [
+        ['shared', computeCanonicalLifecycleState],
+        ['private', computePrivateCanonicalLifecycleState],
+    ]) {
+        const unsourcedEst = fn({
+            formationId: 'combo_01',
+            baseStructure: { status: M, sourceSupported: true, evidenceRefs: ['ref:base'] },
+            establishment: { status: M, sourceSupported: false, evidenceRefs: [] },
+        });
+        assertGovernanceLocks(unsourcedEst);
+        assert.equal(unsourcedEst.activeStates.includes('FULLY_SATISFIED_THANH_CACH'), false, label);
+        assert.equal(unsourcedEst.primaryLifecycleState, 'EXPLICITLY_UNRESOLVED', label);
+        assert.ok(unsourcedEst.reasonCodes.includes('ESTABLISHMENT_NOT_SOURCE_SUPPORTED'), label);
+    }
 
     // 3. Breaking conditions (FORMATION_BROKEN_PHA_CACH)
     const c01Broken = evaluateDynamicFormationLifecycle('combo_01', CHART_C01_BROKEN);
@@ -295,6 +300,29 @@ test('Dim 5: Rescue conditions (CUU_GIAI_RESTORED) and strict false-rescue preve
         });
         assert.equal(incompleteEvidenceRescue.activeStates.includes('CUU_GIAI_RESTORED'), false, `${fnLabel}: evidenceComplete=false`);
 
+        // 4b. Partial / incomplete-evidence / blocked-operand breaker -> fails closed, never yields PHA_CACH or CUU_GIAI_RESTORED (F1)
+        for (const [bLabel, breakerPatch] of [
+            ['partialBreaker', { partial: true }],
+            ['incompleteBreaker', { evidenceComplete: false }],
+            ['blockedBreaker', { blockedOperands: ['BLOCKED_OPERAND:tu_hoa'] }],
+        ]) {
+            const heldBreaker = evalFn({
+                formationId: 'combo_01',
+                baseStructure: { status: M, sourceSupported: true, evidenceRefs: ['ref:base'] },
+                establishment: { status: M, sourceSupported: true, evidenceRefs: ['ref:est'] },
+                breaker: { status: M, sourceSupported: true, evidenceRefs: ['ref:brk'], predicateId: 'brk:1', ...breakerPatch },
+                rescue: { status: M, sourceSupported: true, evidenceRefs: ['ref:rsc'], targetBreakerIds: ['brk:1'] },
+            });
+            assertGovernanceLocks(heldBreaker);
+            assert.equal(heldBreaker.axes.breaker.matched, false, `${fnLabel}:${bLabel}`);
+            assert.equal(heldBreaker.axes.rescue.matched, false, `${fnLabel}:${bLabel}`);
+            assert.equal(heldBreaker.activeStates.includes('FORMATION_BROKEN_PHA_CACH'), false, `${fnLabel}:${bLabel}`);
+            assert.equal(heldBreaker.activeStates.includes('CUU_GIAI_RESTORED'), false, `${fnLabel}:${bLabel}`);
+            assert.equal(heldBreaker.primaryLifecycleState, 'EXPLICITLY_UNRESOLVED', `${fnLabel}:${bLabel}`);
+            assert.ok(heldBreaker.reasonCodes.includes('BREAKER_INCOMPLETE_EVIDENCE_HELD'), `${fnLabel}:${bLabel}`);
+            assert.ok(heldBreaker.reasonCodes.includes('RESCUE_BLOCKED_BY_UNRESOLVED_BREAKER'), `${fnLabel}:${bLabel}`);
+        }
+
         // 5. Rescue targeting wrong breaker -> rejected
         const wrongTargetRescue = evalFn({
             formationId: 'combo_01',
@@ -382,26 +410,53 @@ test('Dim 7: Multi-formation chart evaluator evaluateChartFormationLifecycles en
     }
     assert.ok(coOccurRes.crossFormationAnalysis.contradictions.some((c) => c.kind === 'INTRA_FORMATION_CONTESTED'));
 
-    // Mutually exclusive FX-03 (FD-01 Tử Phủ at Dần vs FD-V55A Thái Dương at Ngọ with Mệnh at Dần) -> impossible on real cast, tested via synthetic perturbation
+    // Mutually exclusive FX-03 (FD-01 Tử Phủ at Dần vs FD-V55A Thái Dương in Mệnh when Mệnh is Dần) -> impossible on real cast, tested via synthetic perturbation
     const fx03ConflictChart = perturbChart(CHART_C01_CLEAN, (c) => {
-        // Place Thái Dương in Mệnh (Dần) while keeping combo_01 active, and check FX-05 (VCD + Tử Phủ) cannot happen unless Mệnh has majors;
-        // FX-08 tests Thái Âm at Tý (điền trạch = Tý) vs Hợi: let's inject a second Thái Âm in Hợi? No, duplicate starId fails factConflicts!
-        // Instead test co-occurring opposing outcomes on Mệnh: combo_01 (Thanh Cách) + combo_46 (Broken) or combo_01 + combo_44 (Unresolved/Broken)
+        for (const p of c.palaces) {
+            p.stars = p.stars.filter((s) => s.starId !== 'thai_duong');
+        }
         const menh = c.palaces.find((p) => p.functionId === 'menh');
-        if (!menh.stars.some((s) => s.starId === 'van_khuc')) {
-            menh.stars.push({ starId: 'van_khuc', category: 'phu_tinh' });
-        }
-        if (!menh.stars.some((s) => s.starId === 'cu_mon')) {
-            menh.stars.push({ starId: 'cu_mon', category: 'chinh_tinh' });
-        }
+        menh.stars.push({ starId: 'thai_duong', category: 'chinh_tinh' });
     });
-    // Also verify FX-01..FX-08 cross-formation structural exclusion surfacing when both definitions are triggered on a synthetic multi-branch fixture
-    const synthFx01 = prepSynthetic({
+    const fx03Res = evaluateChartFormationLifecycles(fx03ConflictChart, {
+        formationIds: ['combo_01', 'combo_55'],
+    });
+    assertGovernanceLocks(fx03Res);
+    assert.ok(fx03Res.crossFormationAnalysis.exclusionConflicts.some((c) => (
+        c.exclusionId === 'FX-03'
+        && c.state === 'VIOLATED'
+        && c.left === 'FD-01'
+        && c.right === 'FD-V55A'
+        && c.winner === null
+        && c.netting === false
+    )));
+    assert.ok(fx03Res.crossFormationAnalysis.contradictions.some((c) => (
+        c.kind === 'CROSS_FORMATION_STRUCTURAL_EXCLUSION'
+        && c.exclusionId === 'FX-03'
+    )));
+
+    // Also verify FX-04 (FD-P3-28 vs FD-V12A) cross-formation structural exclusion surfacing on a synthetic multi-branch fixture
+    const synthFx04 = prepSynthetic({
         menh: 12,
         quan_loc: 1,
-        stars: { 12: { major: ['Thái Âm'] } },
+        stars: { 12: { major: ['Tham Lang', 'Vũ Khúc'], misc: ['Đà La'] } },
     }).prepared.handle;
-    assert.ok(synthFx01);
+    const fx04Res = evaluateChartFormationLifecycles(synthFx04, {
+        formationIds: ['combo_28', 'combo_12'],
+    });
+    assertGovernanceLocks(fx04Res);
+    assert.ok(fx04Res.crossFormationAnalysis.exclusionConflicts.some((c) => (
+        c.exclusionId === 'FX-04'
+        && c.state === 'VIOLATED'
+        && c.left === 'FD-P3-28'
+        && c.right === 'FD-V12A'
+        && c.winner === null
+        && c.netting === false
+    )));
+    assert.ok(fx04Res.crossFormationAnalysis.contradictions.some((c) => (
+        c.kind === 'CROSS_FORMATION_STRUCTURAL_EXCLUSION'
+        && c.exclusionId === 'FX-04'
+    )));
     const multiReal = evaluateChartFormationLifecycles(CHART_C46_BROKEN, {
         formationIds: ['combo_46', 'combo_01'],
         includeNotApplicable: false,
@@ -548,6 +603,23 @@ test('Security, Hostile Inputs, Metadata Helpers & Hygiene: Proxy/getter/spoof t
         assert.equal(cChartRes.ok, false);
     }
     assert.equal(trapHits, 0);
+
+    // Prototype-pollution keys in formationIds MUST fail closed and lookup maps use null prototypes (F2)
+    for (const badIds of [['__proto__', 'constructor'], ['combo_01', '__proto__'], ['prototype']]) {
+        const protoChartRes = evaluateChartFormationLifecycles(CHART_C01_CLEAN, { formationIds: badIds });
+        assertGovernanceLocks(protoChartRes);
+        assert.equal(protoChartRes.ok, false);
+        assert.ok(protoChartRes.reasonCodes.includes('INVALID_FORMATION_IDS'));
+        assert.equal(Object.getPrototypeOf(protoChartRes.byFormationId), null);
+        assert.equal(Object.getPrototypeOf(protoChartRes.byDefinitionId), null);
+
+        const protoDynRes = evaluateDynamicFormationLifecycle('combo_01', CHART_C01_CLEAN, { formationIds: badIds });
+        assertGovernanceLocks(protoDynRes);
+        assert.equal(protoDynRes.ok, false);
+    }
+    const cleanChartCheck = evaluateChartFormationLifecycles(CHART_C01_CLEAN, { formationIds: ['combo_01'] });
+    assert.equal(Object.getPrototypeOf(cleanChartCheck.byFormationId), null);
+    assert.equal(Object.getPrototypeOf(cleanChartCheck.byDefinitionId), null);
     assert.equal(({}).p5bPolluted, undefined);
     assert.equal(Object.hasOwn(Object.prototype, 'p5bPolluted'), false);
 

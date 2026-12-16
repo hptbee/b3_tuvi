@@ -84,11 +84,11 @@ function isPlainRecord(value) {
     return proto === Object.prototype || proto === null;
 }
 
-function hasHostileDescriptors(obj, seen = new WeakSet(), depth = 0) {
+function hasHostileDescriptors(obj, active = new WeakSet(), depth = 0, budget = { count: 0 }, maxNodes = 2048, maxDepth = 12) {
     if (obj === null || typeof obj !== 'object') return false;
-    if (types.isProxy(obj) || depth > 12) return true;
-    if (seen.has(obj)) return true;
-    seen.add(obj);
+    if (types.isProxy(obj) || depth > maxDepth || ++budget.count > maxNodes) return true;
+    if (active.has(obj)) return true;
+    active.add(obj);
     try {
         if (!Array.isArray(obj)) {
             const proto = Object.getPrototypeOf(obj);
@@ -101,12 +101,14 @@ function hasHostileDescriptors(obj, seen = new WeakSet(), depth = 0) {
             if (!d || d.get !== undefined || d.set !== undefined) return true;
             if (!Array.isArray(obj) && !d.enumerable) return true;
             if (d.value !== null && typeof d.value === 'object') {
-                if (hasHostileDescriptors(d.value, seen, depth + 1)) return true;
+                if (hasHostileDescriptors(d.value, active, depth + 1, budget, maxNodes, maxDepth)) return true;
             }
         }
         return false;
     } catch {
         return true;
+    } finally {
+        active.delete(obj);
     }
 }
 
