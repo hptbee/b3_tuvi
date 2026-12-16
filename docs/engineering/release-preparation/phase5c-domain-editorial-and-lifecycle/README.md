@@ -7,10 +7,10 @@
 ## 1. Deliverables in This Directory
 
 - **Deterministic Verifier:** [`verify.mjs`](./verify.mjs) (`--check`)
-- **Owner Decision Bottleneck Delta (`A/B/C/D` & Approval Text):** [`OWNER_DECISION_DELTA_PHASE5C.md`](./OWNER_DECISION_DELTA_PHASE5C.md)
-- **V3 `11` `WITHHELD` Reassessment & `8` `r2` Successor Drafts:** [`v3-withheld-11-reassessment.v1.json`](./v3-withheld-11-reassessment.v1.json)
+- **Consolidated Owner Decision & Next-Gate Package (`9` Decisions, Complete Next-Gate & Clean-Main Wave 5 Audit):** [`OWNER_DECISION_DELTA_PHASE5C.md`](./OWNER_DECISION_DELTA_PHASE5C.md)
+- **V3 `11` `WITHHELD` Reassessment, `OD-P2-LIEM-THAM-QUAN-LOC-01` & `8` `r2` Successor Drafts:** [`v3-withheld-11-reassessment.v1.json`](./v3-withheld-11-reassessment.v1.json)
 - **Deep `Thành–Phá–Biến–Cứu Giải` Lifecycle Specifications (`12` Formations):** [`LIFECYCLE_DEEP_SEMANTICS.md`](./LIFECYCLE_DEEP_SEMANTICS.md) | [`lifecycle-deep-semantics.v1.json`](./lifecycle-deep-semantics.v1.json)
-- **Neon Engineering Handoff & `b3-release-policy/3` Pre-Review:** [`phase5c-neon-handoff-and-prereview.v1.json`](./phase5c-neon-handoff-and-prereview.v1.json)
+- **Neon Engineering Handoff (`NEON-P5C-01..09`), Consolidated Decisions & `b3-release-policy/3` Pre-Review:** [`phase5c-neon-handoff-and-prereview.v1.json`](./phase5c-neon-handoff-and-prereview.v1.json)
 - **Staged Scope-006 Adoption Templates (`docs/planning/adoption/staged-scope-006/`):** [`README.md`](../../../planning/adoption/staged-scope-006/README.md) (`docs/planning/adoption/v2/` untouched)
 - **Synchronized Phase 5A Manifest:** [`phase5a-decision-and-handoff.v1.json`](../phase5a-authority-and-neon-handoff/phase5a-decision-and-handoff.v1.json) & [`scope-006-proposal.v1.json`](../formation-completion-2026-12/scope-006-proposal/scope-006-proposal.v1.json)
 

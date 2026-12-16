@@ -36,7 +36,13 @@
       "exactCurrentBlocker": "Retired atomically by OD-CU-MON-TU-TUC-RETIRE-01 (CU_MON_TU_TUC_RETIRED = SUPERSEDED_BY_CU_MON_TU_TUC_2 in v3Policy.js:244) because historical :1 contained J2-604 omission and undefined 吉星 defects.",
       "actionableNowByCarbon": false,
       "actionableByNeon": false,
-      "notes": "Historical QA and editorial rejection evidence remain immutable. Do NOT reopen or re-release."
+      "notes": "Historical QA and editorial rejection evidence remain immutable. Do NOT reopen or re-release.",
+      "nextGate": {
+        "nextGateOwner": "KEEP_CLOSED_SUPERSEDED",
+        "blockingDecisionIds": [],
+        "blockingNeonTaskIds": [],
+        "postGateReleaseStep": "NONE_PERMANENTLY_SUPERSEDED"
+      }
     },
     {
       "unitId": "P2:loc_ton:dien_trach:1",
@@ -52,7 +58,13 @@
       "exactCurrentBlocker": "Held under HOLD_DO_NOT_SUBMIT (AI_NO_DECISION); base definition.exclusion === null omits adverse J2:783 limb 加羊陀火鈴空劫田宅少; cell is already released via successors :2/:3/:4.",
       "actionableNowByCarbon": false,
       "actionableByNeon": false,
-      "notes": "Do NOT reopen or submit :1."
+      "notes": "Do NOT reopen or submit :1.",
+      "nextGate": {
+        "nextGateOwner": "KEEP_CLOSED_SUPERSEDED",
+        "blockingDecisionIds": [],
+        "blockingNeonTaskIds": [],
+        "postGateReleaseStep": "NONE_PERMANENTLY_SUPERSEDED"
+      }
     },
     {
       "unitId": "P3:formation:tai_loc_giap_ma:1",
@@ -61,11 +73,22 @@
       "currentPublication": "withheld",
       "dispositionPhase5C": "EDITORIAL_CLEAN_AWAITING_OWNER_AND_NEON",
       "cellCoveredByReleased": [],
-      "exactCurrentBlocker": "Wait-gated in phase4FormationReleasePipeline.test.mjs:374 (WITHHELD_AI_NO_DECISION) + Scope-006 OD-S6-BARE-LOC-01 Owner adoption + Neon v3Inputs.js v2 re-pin + independent b3-release-policy/3 carbon-high-editorial review.",
+      "exactCurrentBlocker": "Wait-gated in phase4FormationReleasePipeline.test.mjs:374 (WITHHELD_AI_NO_DECISION) + Scope-006 OD-S6-BARE-LOC-01 Owner adoption + Neon v3Inputs.js:2686-2702 v2 re-pin + independent b3-release-policy/3 carbon-high-editorial review.",
       "sourceCandidatePackage": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/tai-loc-giap-ma/candidate.authored.json",
       "actionableNowByCarbon": false,
       "actionableByNeon": true,
-      "notes": "Editorial prose already clean (no Han, no prediction hits); prioritized Tier-0 closure item after OD-S6-BARE-LOC-01 approval."
+      "notes": "Editorial prose already clean (no Han, no prediction hits); prioritized Tier-0 closure item after OD-S6-BARE-LOC-01 approval.",
+      "nextGate": {
+        "nextGateOwner": "OWNER_DECISION_THEN_NEON",
+        "blockingDecisionIds": [
+          "OD-DEL-CARBON-PHASE5A-01",
+          "OD-S6-BARE-LOC-01"
+        ],
+        "blockingNeonTaskIds": [
+          "NEON-P5C-05"
+        ],
+        "postGateReleaseStep": "Owner Adoption PR A -> Base-Move PR B -> Neon v3Inputs.js:2686-2702 dingfu-03 v2 re-pin & readiness fix -> independent b3-release-policy/3 carbon-high-editorial review"
+      }
     },
     {
       "unitId": "P2M3:pha_quan:menh:04a",
@@ -161,7 +184,15 @@
         ]
       },
       "actionableNowByCarbon": true,
-      "actionableByNeon": true
+      "actionableByNeon": true,
+      "nextGate": {
+        "nextGateOwner": "NEON_ENGINEERING",
+        "blockingDecisionIds": [],
+        "blockingNeonTaskIds": [
+          "NEON-P5C-06"
+        ],
+        "postGateReleaseStep": "Neon r2 packet, relation/predicate & exclusion binding -> independent b3-release-policy/3 review"
+      }
     },
     {
       "unitId": "P2M3:pha_quan:menh:05",
@@ -285,7 +316,15 @@
         ]
       },
       "actionableNowByCarbon": true,
-      "actionableByNeon": true
+      "actionableByNeon": true,
+      "nextGate": {
+        "nextGateOwner": "NEON_ENGINEERING",
+        "blockingDecisionIds": [],
+        "blockingNeonTaskIds": [
+          "NEON-P5C-06"
+        ],
+        "postGateReleaseStep": "Neon r2 packet, relation/predicate & exclusion binding -> independent b3-release-policy/3 review"
+      }
     },
     {
       "unitId": "P2M3:pha_quan:menh:07",
@@ -395,7 +434,15 @@
         ]
       },
       "actionableNowByCarbon": true,
-      "actionableByNeon": true
+      "actionableByNeon": true,
+      "nextGate": {
+        "nextGateOwner": "NEON_ENGINEERING",
+        "blockingDecisionIds": [],
+        "blockingNeonTaskIds": [
+          "NEON-P5C-06"
+        ],
+        "postGateReleaseStep": "Neon r2 packet, relation/predicate & exclusion binding -> independent b3-release-policy/3 review"
+      }
     },
     {
       "unitId": "P2M3:pha_quan:menh:12",
@@ -509,7 +556,15 @@
         ]
       },
       "actionableNowByCarbon": true,
-      "actionableByNeon": true
+      "actionableByNeon": true,
+      "nextGate": {
+        "nextGateOwner": "NEON_ENGINEERING",
+        "blockingDecisionIds": [],
+        "blockingNeonTaskIds": [
+          "NEON-P5C-06"
+        ],
+        "postGateReleaseStep": "Neon r2 packet, relation/predicate & exclusion binding -> independent b3-release-policy/3 review"
+      }
     },
     {
       "unitId": "P2M3:pha_quan:menh:14",
@@ -629,7 +684,15 @@
         ]
       },
       "actionableNowByCarbon": true,
-      "actionableByNeon": true
+      "actionableByNeon": true,
+      "nextGate": {
+        "nextGateOwner": "NEON_ENGINEERING",
+        "blockingDecisionIds": [],
+        "blockingNeonTaskIds": [
+          "NEON-P5C-06"
+        ],
+        "postGateReleaseStep": "Neon r2 packet, relation/predicate & exclusion binding -> independent b3-release-policy/3 review"
+      }
     },
     {
       "unitId": "P2:that_sat:quan_loc:1",
@@ -712,7 +775,15 @@
         ]
       },
       "actionableNowByCarbon": true,
-      "actionableByNeon": true
+      "actionableByNeon": true,
+      "nextGate": {
+        "nextGateOwner": "NEON_ENGINEERING",
+        "blockingDecisionIds": [],
+        "blockingNeonTaskIds": [
+          "NEON-P5C-06"
+        ],
+        "postGateReleaseStep": "Neon r2 packet, relation/predicate & exclusion binding -> independent b3-release-policy/3 review"
+      }
     },
     {
       "unitId": "P2:liem_trinh:quan_loc:1",
@@ -765,7 +836,7 @@
         }
       ],
       "requiredAstAndRuntimeFixesForNeon": [
-        "Pair with P2:tham_lang:quan_loc:1 or register J2:747 (Tỵ/Hợi Tham Lang hãm địa tham ô chi quan) via SHOWN_TOGETHER / contradicts disclosure + J2:755-763 CO-1 arms so r2 matches are non-vacuous.",
+        "Wire non-vacuous Tỵ/Hợi co-host for P2:liem_trinh:quan_loc:1 r2 per OD-P2-LIEM-THAM-QUAN-LOC-01 Option A (CO-1 J2:755-763 + J2:747 malefic 羊陀空劫 exclusions + unsoftened J2:747 parallel disclosure, never seat-grade Hãm exclusion and never COMPATIBLE_NO_RELATION with ownerDecision: null; attach Owner-attributed SHOWN_TOGETHER row only when P2:tham_lang:quan_loc:2 is later registered).",
         "Preserve P2:liem_trinh:quan_loc:2 + P2:that_sat:quan_loc:2 released pair intact; submit r2 contentDigest to independent b3-release-policy/3 review."
       ],
       "r2EditorialDraft": {
@@ -794,7 +865,44 @@
         ]
       },
       "actionableNowByCarbon": true,
-      "actionableByNeon": true
+      "actionableByNeon": true,
+      "requiredOwnerDecision": {
+        "decisionId": "OD-P2-LIEM-THAM-QUAN-LOC-01",
+        "title": "Liêm Trinh – Tham Lang Quan Lộc (Tỵ/Hợi Geometric Collision & Cross-Star Parallel Disclosure Policy)",
+        "collisionAndCodeConstraint": "Across all 518,400 natal states, Liêm Trinh and Tham Lang co-host Quan Lộc exclusively at Tỵ (branchId=6) and Hợi (branchId=12) (confirmed in quan-loc-units.json engineObservedQuanLocBranchIds=[6,12]), where w2-iztro-juan2 grades both Liêm Trinh and Tham Lang Hãm (陷) on 100% of co-host charts. Therefore J2:744 (貪狼同鬧中權貴, favourable, lfSha256 55fa70a25dd0d6c7878e411434fb125f1f9526dd6d4bcdd79b431ab39b546a6c) and J2:747 (陷宮貪汙之官，加羊陀空劫平常, adverse conduct warning, lfSha256 3bd9d451129375f6f17f9503b042a78c1301ac8e8e30fbd47be4b73fa8f1aecf) apply to the exact same 100% Tỵ/Hợi placement domain with opposite valence. Coding J2:747 seat-grade (Hãm) as a hard exclusion on P2:liem_trinh:quan_loc:1 would make r2 match 0/518,400 charts (vacuous dead code). Separately, backend/src/knowledge/semantics/interpretationV3/quanLocRelations.js:17-20 restricts additive SHOWN_TOGETHER rows strictly to two registered P2:*:quan_loc:* units with type===null, status===\"COMPATIBLE_NO_RELATION\", and ownerDecision===null (used for QL1-REL-001 Thất Sát + Liêm Trinh), and P2:tham_lang:quan_loc:1 currently covers only Tử Vi đồng (no P2:tham_lang:quan_loc:2 Hãm-cung unit is registered yet).",
+        "alternatives": [
+          {
+            "option": "Option A (Recommended)",
+            "summary": "Authorize non-vacuous co-host evaluation for P2:liem_trinh:quan_loc:1 r2 at Tỵ/Hợi with CO-1 (J2:755-763) + J2:747 malefic (羊陀空劫) exclusions in definition.exclusion, mandatory unsoftened OD-INTERP-02 parallel disclosure of J2:747 (hãm cung tham ô chi quan) inside exclusionVi and relationNoticeVi (netting: false, scoring: \"NONE\"), and an explicit Owner-attributed SHOWN_TOGETHER cross-star relation requirement whenever P2:tham_lang:quan_loc:2 is later registered (never misusing COMPATIBLE_NO_RELATION with ownerDecision: null)."
+          },
+          {
+            "option": "Option B",
+            "summary": "Paired dual-unit lock: keep P2:liem_trinh:quan_loc:1 r2 WITHHELD until P2:tham_lang:quan_loc:2 (J2:747 陷宮貪汙之官) is authored, registered, and approved in the same b3-release-policy/3 release batch as an atomic SHOWN_TOGETHER pair."
+          },
+          {
+            "option": "Option C",
+            "summary": "Fail-closed hold: keep P2:liem_trinh:quan_loc:1 permanently WITHHELD due to unmediated opposite-valence intra-source collision at Tỵ/Hợi (cell liem_trinh:quan_loc stays served by released P2:liem_trinh:quan_loc:2)."
+          }
+        ],
+        "recommendedOption": "Option A",
+        "acceptanceCriteria": [
+          "Positive witnesses: clean Tỵ (branchId=6) and Hợi (branchId=12) Liêm-Tham Quan Lộc ENGINE_CAST charts evaluate APPLIES (non-vacuous match).",
+          "Negative witnesses: charts missing Liêm-Tham co-host at Tỵ/Hợi, or triggering J2:747 Kình/Đà/Không/Kiếp or J2:755-763 CO-1 exclusions, evaluate DOES_NOT_APPLY; calendar-uncertain charts return NOT_EVALUABLE.",
+          "Governance & relation hygiene: quanLocRelations.js COMPATIBLE_NO_RELATION (ownerDecision: null) is NOT misused for J2:744 vs J2:747; P2:liem_trinh:quan_loc:2 + P2:that_sat:quan_loc:2 released pair stays untouched.",
+          "Editorial & release gates: unsoftened OD-INTERP-02 tham ô chi quan text preserved with non-predictive cautionVi and netting: false; compiled r2 contentDigest passes fresh independent b3-release-policy/3 review before release."
+        ],
+        "proposedOwnerApprovalWording": "APPROVE OD-P2-LIEM-THAM-QUAN-LOC-01 Option A: Authorize non-vacuous co-host evaluation for P2:liem_trinh:quan_loc:1 r2 at Ty/Hoi with CO-1 + J2:747 malefic exclusions, mandatory unsoftened J2:747 (ham cung tham o chi quan) parallel disclosure (netting: false), and Owner-attributed SHOWN_TOGETHER co-display (never COMPATIBLE_NO_RELATION with ownerDecision: null) when P2:tham_lang:quan_loc:2 is registered."
+      },
+      "nextGate": {
+        "nextGateOwner": "OWNER_DECISION_THEN_NEON",
+        "blockingDecisionIds": [
+          "OD-P2-LIEM-THAM-QUAN-LOC-01"
+        ],
+        "blockingNeonTaskIds": [
+          "NEON-P5C-06"
+        ],
+        "postGateReleaseStep": "Owner OD-P2-LIEM-THAM-QUAN-LOC-01 -> Neon r2 packet/exclusion binding -> independent b3-release-policy/3 review"
+      }
     },
     {
       "unitId": "P2:thai_am:quan_loc:1",
@@ -876,7 +984,15 @@
         ]
       },
       "actionableNowByCarbon": true,
-      "actionableByNeon": true
+      "actionableByNeon": true,
+      "nextGate": {
+        "nextGateOwner": "NEON_ENGINEERING",
+        "blockingDecisionIds": [],
+        "blockingNeonTaskIds": [
+          "NEON-P5C-06"
+        ],
+        "postGateReleaseStep": "Neon r2 packet, relation/predicate & exclusion binding -> independent b3-release-policy/3 review"
+      }
     }
   ]
 }

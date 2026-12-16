@@ -6,9 +6,7 @@
     "spec": "docs/planning/adoption/contracts-2026-12-13/d5-menh-struct-decisions.v1.json",
     "specSha256": "94d810696ab10a46fc9688877d4b449911fa5802ce3103f14aee13591e222e63",
     "decisionId": "D5-MENH-STRUCT-DFR/1",
-    "contractId": "MDC-D5-MENH-STRUCT/1",
-    "reviewedContract": "docs/planning/adoption/contracts-2026-12-13/DECISION_CONTRACT_D5_MENH_STRUCT.md",
-    "reviewedContractSha256": "95303f471083043eda47a58be1f909231329c6888b5ad79caf88c4e95e6ea11f"
+    "reviewedContract": "docs/planning/adoption/contracts-2026-12-13/DECISION_CONTRACT_D5_MENH_STRUCT.md"
   },
   "decision": "STAGED_PROPOSED_ADOPT",
   "statementsAdopted": [
@@ -26,6 +24,8 @@
   },
   "answers": {
     "recordedBy": "Agent-prepared staged adoption template (Gemini 4 Carbon High, Anti1 Phase 5C). Inactive and NOT Owner-approved until ownerStatement.url and Adoption PR A merge onto main.",
-    "invariants": "D5-S2 borrowing, brightnessAtEmptyBranch, borrowedStarsMutateOccupancy, D5-S1b, D5-S3, and GATE-PLATE-NAJ-03 remain BLOCKED / WITHHELD; exposes zero-borrowing geometry & 4-school dispute attribution only when Mệnh is VCD"
+    "invariants": "D5-S2 borrowing, brightnessAtEmptyBranch, borrowedStarsMutateOccupancy, D5-S1b, D5-S3, and GATE-PLATE-NAJ-03 remain BLOCKED / WITHHELD; exposes zero-borrowing geometry & 4-school dispute attribution only when Mệnh is VCD",
+    "contractId": "MDC-D5-MENH-STRUCT/1",
+    "reviewedContractSha256": "95303f471083043eda47a58be1f909231329c6888b5ad79caf88c4e95e6ea11f"
   }
 }

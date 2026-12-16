@@ -171,25 +171,67 @@ export function verifyPhase5cPackage() {
         }
     }
 
-    // Staged Scope-006 checks & v2/ separation
+    // Staged Scope-006 checks & v2/ separation (exact parseV2ScopeExtension & shapeProblem key parity)
     if (fs.existsSync(path.join(REPO_ROOT, 'docs/planning/adoption/v2/AUTHORITY_V2.scope-006.json'))) {
         throw new Error('Unauthorized AUTHORITY_V2.scope-006.json exists in v2/');
     }
-    const scope005Sha = shaLfFile('docs/planning/adoption/v2/AUTHORITY_V2.scope-005.json');
+    const genesisSha = shaLfFile('docs/planning/adoption/v2/AUTHORITY_V2.genesis.json');
     const stagedScope = readJson('docs/planning/adoption/staged-scope-006/AUTHORITY_V2.scope-006.staged.json');
-    if (stagedScope.status !== 'STAGED_AWAITING_OWNER_ADOPTION' || stagedScope.extendsScopeSha256 !== scope005Sha) {
-        throw new Error('Staged scope-006 lock or scope-005 chain mismatch');
+    const exactKeySet = (obj, keys) => {
+        const actual = Object.keys(obj);
+        return actual.length === keys.length && keys.every((k) => Object.hasOwn(obj, k));
+    };
+    if (!exactKeySet(stagedScope, ['schema', 'lane', 'purpose', 'extendsGenesisSha256', 'ownerInstruction', 'contracts'])) {
+        throw new Error('AUTHORITY_V2.scope-006.staged.json key set violates parseV2ScopeExtension');
     }
+    if (stagedScope.extendsGenesisSha256 !== genesisSha) {
+        throw new Error('AUTHORITY_V2.scope-006.staged.json extendsGenesisSha256 mismatch');
+    }
+    if (!exactKeySet(stagedScope.ownerInstruction, ['decisionId', 'url', 'verbatim', 'recordedBy'])
+        || !stagedScope.ownerInstruction.url.includes('<OWNER_COMMENT_URL')
+        || !stagedScope.ownerInstruction.verbatim.includes('<OWNER_VERBATIM_PLACEHOLDER')) {
+        throw new Error('AUTHORITY_V2.scope-006.staged.json ownerInstruction keys or unapproved placeholders invalid');
+    }
+    const stagedContractsMeta = {
+        'MDC-SCOPE006-FORM/1': {
+            contractDoc: 'docs/planning/adoption/contracts-2026-12-13/DECISION_CONTRACT_SCOPE006_DELEGATED.md',
+            spec: 'docs/planning/adoption/contracts-2026-12-13/scope006-formation-decisions.v1.json',
+            stagedAdoptionRecord: 'docs/planning/adoption/staged-scope-006/SCOPE006.adoption.v2.staged.json',
+        },
+        'MDC-D4-SUMMARY/1': {
+            contractDoc: 'docs/planning/adoption/contracts-2026-12-13/DECISION_CONTRACT_D4_SUMMARY.md',
+            spec: 'docs/planning/adoption/contracts-2026-12-13/d4-summary-decisions.v1.json',
+            stagedAdoptionRecord: 'docs/planning/adoption/staged-scope-006/D4_SUMMARY.adoption.v2.staged.json',
+        },
+        'MDC-D5-MENH-STRUCT/1': {
+            contractDoc: 'docs/planning/adoption/contracts-2026-12-13/DECISION_CONTRACT_D5_MENH_STRUCT.md',
+            spec: 'docs/planning/adoption/contracts-2026-12-13/d5-menh-struct-decisions.v1.json',
+            stagedAdoptionRecord: 'docs/planning/adoption/staged-scope-006/D5_MENH.adoption.v2.staged.json',
+        },
+        'MDC-D7-ASSESS/1': {
+            contractDoc: 'docs/planning/adoption/contracts-2026-12-13/DECISION_CONTRACT_D7_ASSESS.md',
+            spec: 'docs/planning/adoption/contracts-2026-12-13/d7-assess-decisions.v1.json',
+            stagedAdoptionRecord: 'docs/planning/adoption/staged-scope-006/D7_ASSESS.adoption.v2.staged.json',
+        },
+    };
     for (const c of stagedScope.contracts) {
-        if (c.contractDocSha256 !== shaLfFile(c.contractDoc) || c.specSha256 !== shaLfFile(c.spec)) {
-            throw new Error(`Contract digest mismatch on ${c.contractId}`);
+        if (!exactKeySet(c, ['contractId', 'decisions'])) {
+            throw new Error(`Staged contract entry ${c.contractId} violates parseV2ScopeExtension exactKeys`);
         }
-        const adopt = readJson(c.stagedAdoptionRecord);
+        const meta = stagedContractsMeta[c.contractId];
+        if (!meta) throw new Error(`Unknown staged contractId ${c.contractId}`);
+        const adopt = readJson(meta.stagedAdoptionRecord);
+        if (!exactKeySet(adopt, ['id', 'schema', 'status', 'decisionRef', 'decision', 'statementsAdopted', 'owner', 'adoptedAt', 'reviewedCommit', 'ownerStatement', 'answers'])) {
+            throw new Error(`Staged adoption keys mismatch on ${meta.stagedAdoptionRecord}`);
+        }
+        if (!exactKeySet(adopt.decisionRef, ['spec', 'specSha256', 'decisionId', 'reviewedContract'])) {
+            throw new Error(`Staged decisionRef keys mismatch on ${meta.stagedAdoptionRecord}`);
+        }
         if (adopt.status !== 'STAGED_AWAITING_OWNER_ADOPTION' || !adopt.ownerStatement.url.includes('<OWNER_COMMENT_URL')) {
-            throw new Error(`Staged adoption record ${c.stagedAdoptionRecord} missing unapproved placeholder`);
+            throw new Error(`Staged adoption record ${meta.stagedAdoptionRecord} missing unapproved placeholder`);
         }
-        if (adopt.decisionRef.specSha256 !== c.specSha256 || adopt.decisionRef.reviewedContractSha256 !== c.contractDocSha256) {
-            throw new Error(`Adoption spec digest mismatch on ${c.contractId}`);
+        if (adopt.decisionRef.specSha256 !== shaLfFile(meta.spec) || adopt.answers.reviewedContractSha256 !== shaLfFile(meta.contractDoc)) {
+            throw new Error(`Adoption spec/contract digest mismatch on ${c.contractId}`);
         }
     }
 
@@ -260,6 +302,85 @@ export function verifyPhase5cPackage() {
         }
     }
 
+    // Findings 1-5 validations: consolidatedOwnerDecisions (9), LIEM-THAM decision, DINGGUI08 separation, MULTI-SCHOOL 6-candidate scope, Next-Gate 100% coverage, Wave 5 clean-main SHA proof
+    const requiredDecisionIds = [
+        'OD-DEL-CARBON-PHASE5A-01',
+        'OD-S6-HOIHOP-01',
+        'OD-S6-PREFACE-BREAKERS-01',
+        'OD-S6-BARE-LOC-01',
+        'OD-S6-DINGGUI08-01',
+        'OD-S6-MULTI-SCHOOL-CONTESTED-01',
+        'OD-S6-COMBO19-ANCHOR-01',
+        'OD-P2-LIEM-THAM-QUAN-LOC-01',
+        'OD-D4-D5-D7-PUBLIC-SURFACE-01',
+    ];
+    const decs = handoff.consolidatedOwnerDecisions ?? [];
+    if (decs.length !== 9) throw new Error(`Expected 9 consolidatedOwnerDecisions, got ${decs.length}`);
+    const deltaMd = fs.readFileSync(path.join(REPO_ROOT, 'docs/engineering/release-preparation/phase5c-domain-editorial-and-lifecycle/OWNER_DECISION_DELTA_PHASE5C.md'), 'utf8');
+    for (const did of requiredDecisionIds) {
+        const d = decs.find((x) => x.decisionId === did);
+        if (!d) throw new Error(`Missing consolidatedOwnerDecision ${did}`);
+        if (!d.recommendedOption || !Array.isArray(d.alternatives) || !d.alternatives.length || !Array.isArray(d.acceptanceCriteria) || !d.acceptanceCriteria.length || !d.proposedOwnerApprovalWording) {
+            throw new Error(`Incomplete consolidatedOwnerDecision fields on ${did}`);
+        }
+        if (!deltaMd.includes(did)) throw new Error(`OWNER_DECISION_DELTA_PHASE5C.md missing ${did}`);
+    }
+    const dg08 = decs.find((x) => x.decisionId === 'OD-S6-DINGGUI08-01');
+    if (!dg08.activationPredicate || !dg08.alternativeInterpretations || !dg08.informationalDisclosures || !dg08.activationPredicate.includes('offset: +1') || !dg08.activationPredicate.includes('DOES_NOT_APPLY')) {
+        throw new Error('OD-S6-DINGGUI08-01 missing clear activationPredicate / alternativeInterpretations / informationalDisclosures separation');
+    }
+    const ms = decs.find((x) => x.decisionId === 'OD-S6-MULTI-SCHOOL-CONTESTED-01');
+    for (const reqCand of ['dingfu-02', 'dinggui-25', 'combo_15', 'combo_05', 'combo_11', 'combo_38']) {
+        if (!ms.affectedCandidates.includes(reqCand)) throw new Error(`OD-S6-MULTI-SCHOOL-CONTESTED-01 missing ${reqCand}`);
+    }
+    for (const token of ['dingfu-02', 'dinggui-25', 'combo_15', 'FD-V05A', 'FD-V11A', 'FD-V38B', 'winner: null']) {
+        if (!ms.proposedOwnerApprovalWording.includes(token)) throw new Error(`OD-S6-MULTI-SCHOOL-CONTESTED-01 wording missing ${token}`);
+    }
+    const lt = w11.units.find((u) => u.unitId === 'P2:liem_trinh:quan_loc:1');
+    if (!lt?.requiredOwnerDecision || lt.requiredOwnerDecision.decisionId !== 'OD-P2-LIEM-THAM-QUAN-LOC-01' || lt.requiredOwnerDecision.recommendedOption !== 'Option A') {
+        throw new Error('P2:liem_trinh:quan_loc:1 missing OD-P2-LIEM-THAM-QUAN-LOC-01');
+    }
+    for (const u of w11.units) {
+        if (!u.nextGate || !u.nextGate.nextGateOwner || !u.nextGate.postGateReleaseStep) {
+            throw new Error(`Missing nextGate on withheld unit ${u.unitId}`);
+        }
+    }
+    const gates = handoff.unresolvedCandidateNextGates ?? [];
+    const gateIds = new Set(gates.map((g) => g.targetId));
+    const gateUnits = new Set(gates.map((g) => g.unitId));
+    for (const f of p5a.formations) {
+        if (!gateIds.has(f.formationId)) throw new Error(`Missing nextGate for formation ${f.formationId}`);
+    }
+    for (const u of w11.units) {
+        if (!gateUnits.has(u.unitId)) throw new Error(`Missing nextGate for withheld unit ${u.unitId}`);
+    }
+    for (const d of decs) {
+        for (const ev of d.evidenceAndDigests ?? []) {
+            if (ev.sha256 !== shaLfFile(ev.path)) throw new Error(`Decision ${d.decisionId} evidence digest mismatch for ${ev.path}`);
+        }
+    }
+    const taskIds = new Set((handoff.neonRequiredTasks ?? []).map((t) => t.id));
+    if ((handoff.neonRequiredTasks ?? []).length !== 9 || taskIds.size !== 9) {
+        throw new Error(`Expected 9 unique neonRequiredTasks (NEON-P5C-01..09), got ${(handoff.neonRequiredTasks ?? []).length}`);
+    }
+    for (const g of gates) {
+        for (const tid of g.blockingNeonTaskIds ?? []) {
+            if (!taskIds.has(tid)) throw new Error(`Next-gate ${g.targetId} references unknown Neon task ID ${tid}`);
+        }
+        if (!deltaMd.includes(g.targetId)) {
+            throw new Error(`OWNER_DECISION_DELTA_PHASE5C.md §5 missing targetId ${g.targetId}`);
+        }
+    }
+    const w5a = handoff.wave5HistoricalShaAudit;
+    if (!w5a || w5a.liveDiskSha256 !== shaLfFile(w5a.driftedAssetPath)) {
+        throw new Error('wave5HistoricalShaAudit.liveDiskSha256 mismatch against disk');
+    }
+    const wave5PkgText = fs.readFileSync(path.join(REPO_ROOT, 'docs/planning/adoption/pending/OWNER_WAVE5_DECISION_PACKAGE.md'), 'utf8');
+    const wave5IdxText = fs.readFileSync(path.join(REPO_ROOT, 'docs/planning/adoption/pending/OWNER_DECISION_MASTER_INDEX.md'), 'utf8');
+    if (!wave5PkgText.includes(w5a.historicalWave5Sha256) || !wave5IdxText.includes(w5a.historicalWave5Sha256)) {
+        throw new Error('wave5HistoricalShaAudit.historicalWave5Sha256 not found in frozen Wave 5 docs');
+    }
+
     return {
         ok: true,
         antiImpersonationGuard: 'PASS',
@@ -270,6 +391,9 @@ export function verifyPhase5cPackage() {
         lifecycleFormationsVerified: lc.entries.length,
         lifecycleWitnessesVerified: witnessesChecked,
         officialPublicationApprovalsGranted: handoff.editorialPreReview.scopeAudited.officialPublicationApprovalsGranted,
+        consolidatedOwnerDecisionsVerified: decs.length,
+        unresolvedNextGatesVerified: gates.length,
+        neonTasksVerified: handoff.neonRequiredTasks.length,
     };
 }
 

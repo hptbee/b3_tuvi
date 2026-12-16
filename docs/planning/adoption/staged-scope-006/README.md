@@ -4,7 +4,7 @@
 
 ## Mandatory Two-PR Activation Sequence
 
-1. **Pre-condition:** Explicit written Owner instruction on GitHub (e.g., Issue [#1048](https://github.com/hptbee/b3_tuvi/issues/1048) or dedicated Phase 5C/Scope-006 PR) choosing/authorizing the Phase 5C delta items described in [OWNER_DECISION_DELTA_PHASE5C.md](../../../engineering/release-preparation/phase5c-domain-editorial-and-lifecycle/OWNER_DECISION_DELTA_PHASE5C.md) and [OWNER_DECISION_PACKAGE_PHASE5A.md](../../../engineering/release-preparation/phase5a-authority-and-neon-handoff/OWNER_DECISION_PACKAGE_PHASE5A.md).
+1. **Pre-condition:** Explicit written Owner instruction on GitHub (e.g., Issue [#1048](https://github.com/hptbee/b3_tuvi/issues/1048) or dedicated Phase 5C/Scope-006 PR) authorizing the `9` consolidated decisions in [OWNER_DECISION_DELTA_PHASE5C.md](../../../engineering/release-preparation/phase5c-domain-editorial-and-lifecycle/OWNER_DECISION_DELTA_PHASE5C.md) and [OWNER_DECISION_PACKAGE_PHASE5A.md](../../../engineering/release-preparation/phase5a-authority-and-neon-handoff/OWNER_DECISION_PACKAGE_PHASE5A.md).
 2. **Adoption PR A (`docs/planning/adoption/v2/` + `contracts.js` / `authorityV2.js` / `adoptionPins.v2.json`):**
    - Populate `ownerStatement.url`, `adoptedAt`, `reviewedCommit`, and `status: "ADOPTED"` strictly for the explicitly authorized subset of decisions.
    - Materialize validated records into `docs/planning/adoption/v2/` and pin `AUTHORITY_V2.scope-006.json` in `V2_SCOPE_EXTENSIONS` and `adoptionPins.v2.json` (`V3_DOMAIN_AUTHORITY_V2_BASE` stays at `Scope-005` `fd6c5e1ad851531c5b3273fdcfc70be535bb4759` until PR A merges to `main`).

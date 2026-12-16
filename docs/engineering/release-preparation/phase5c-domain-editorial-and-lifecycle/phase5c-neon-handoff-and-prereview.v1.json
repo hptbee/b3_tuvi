@@ -136,7 +136,7 @@
   ],
   "withheld11SummaryRef": {
     "path": "docs/engineering/release-preparation/phase5c-domain-editorial-and-lifecycle/v3-withheld-11-reassessment.v1.json",
-    "sha256": "5f52d5905e7f2d69886bfc9ba15d39a5022319293790b705a4c035bbd2a7c07c",
+    "sha256": "43ce56d0abdd6a273adeadf4eced53b3953b6e97a3a9374597f0e9f78ac0a542",
     "counts": {
       "totalWithheldUnits": 11,
       "keepClosedPermanentlySuperseded": 2,
@@ -174,13 +174,30 @@
         "combo_44",
         "dingpin-08",
         "combo_33",
-        "dinggui-22"
+        "dinggui-22",
+        "combo_36",
+        "combo_01",
+        "combo_03",
+        "combo_06",
+        "combo_09",
+        "combo_19",
+        "combo_25",
+        "combo_27",
+        "patterns-21",
+        "patterns-27",
+        "dingpin-01",
+        "dingpin-05",
+        "dingpin-06"
       ],
       "targetFiles": [
         "backend/src/knowledge/semantics/formationsV3/scope006FormationReadiness.js",
-        "backend/src/knowledge/semantics/formationsV3/catalogV1.js"
+        "backend/src/knowledge/semantics/domainContracts/d2FormationAuthority.js",
+        "backend/src/knowledge/semantics/formationsV3/definitions.js",
+        "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+        "backend/src/knowledge/v3Release/v3Inputs.js",
+        "backend/src/knowledge/v3Release/v3ChartReadings.js"
       ],
-      "requirement": "Enforce 5-profile D3_PROFILE_ORDER unanimity on tu_hoa_on_star (combo_44) & dingpin-08 TRUSTED_FORMATION_DEFINITIONS promotion + d3AdoptionRecordSha256 pins; EXT-08 promotion.",
+      "requirement": "Enforce 5-profile D3_PROFILE_ORDER unanimity on tu_hoa_on_star (combo_44 EXT-08) & dingpin-08 TRUSTED_FORMATION_DEFINITIONS promotion; wire shared Scope-006 readiness/evaluator gates (S6-D2P3-EXT, S6-D2P5-HOIHOP, S6-D2P7-PREFACE, S6-D2P8-OPS incl. Q-19.5 on combo_06/09, S6-D1-MENH, S6-SP01-KONG), resolve v3ChartReadings.js:26 chinh_tinh peer filter, and register Bucket A/B formation candidates in v3Inputs.js post-adoption.",
       "requiredNegativeControls": [
         "Simulated spoof flags fail closed; non-Nham Tu Vi without Quyen/Loc returns DOES_NOT_APPLY"
       ]
@@ -196,9 +213,10 @@
         "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
         "backend/src/knowledge/semantics/formationsV3/scope006FormationReadiness.js"
       ],
-      "requirement": "Update dingfu-02 anchors from [\"menh\"] to [\"menh\",\"tai_bach\"] (preserving CONTESTED winner:null & EXT-07); honor ext07Direction and align dinggui-08 CW-62 AST/witnesses ONLY after Owner OD-S6-DINGGUI08-01 ruling.",
+      "requirement": "Update dingfu-02 anchors from [\"menh\"] to [\"menh\",\"tai_bach\"] (preserving CONTESTED winner:null & EXT-07). On dinggui-08 (W3-DISP-22-DINGGUI_08), ONLY after Owner OD-S6-DINGGUI08-01 Option A ruling: set runtime activation AST strictly to [thien_ma, thien_tuong]@menh AND loc_ton@(menh+1) clockwise (removing offset: -1 and unguarded hoa_loc from AST), honor ext07Direction in scope006FormationReadiness.js, and replace Parse-S2 DINGGUI-08-POS-1 positive witness with CW-62 (adding CW-64 -1 Hóa Lộc and Parse-S2 POS-1 as DOES_NOT_APPLY negative controls).",
       "requiredNegativeControls": [
-        "dinggui-08 CW-62 vs POS-1 conflict remains explicitly blocked until Owner ruling"
+        "CW-62 -> APPLIES; CW-64 (-1 Hóa Lộc) -> DOES_NOT_APPLY; Parse-S2 POS-1 -> DOES_NOT_APPLY under OD-S6-DINGGUI08-01 Option A",
+        "dinggui-08 remains BLOCKED until Owner OD-S6-DINGGUI08-01 ruling"
       ]
     },
     {
@@ -225,13 +243,16 @@
         "combo_58",
         "combo_05",
         "combo_11",
-        "combo_38"
+        "combo_38",
+        "dingfu-03"
       ],
       "targetFiles": [
         "backend/src/knowledge/semantics/formationsV3/catalogV2.js",
+        "backend/src/knowledge/v3Release/v3Inputs.js",
+        "backend/src/knowledge/v3Release/v3Policy.js",
         "backend/src/knowledge/v3Release/v3Runtime.js"
       ],
-      "requirement": "Replace unsourced FD-P57/FD-P58 definitions with source_bound Ming W1 ASTs (hoa_ky @ Menh & Loc Ton M/V + Cat Tinh held note), fix hostStarId menh_anchor (combo_57) & COMBO_57/58 witnesses, preserve PROOF-09 0/12 impossibility.",
+      "requirement": "Replace unsourced FD-P57/FD-P58 definitions with source_bound Ming W1 ASTs (hoa_ky @ Menh & Loc Ton M/V + Cat Tinh held note), fix hostStarId menh_anchor (combo_57) & COMBO_57/58 witnesses, preserve PROOF-09 0/12 impossibility, replace BEYOND_34#* placeholders on FD-V05A/V11A/V38B, and re-pin dingfu-03 (tai_loc_giap_ma) v2 at v3Inputs.js:2686-2702 & v3Policy.js:191 after OD-S6-BARE-LOC-01.",
       "requiredNegativeControls": [
         "OD-SRC-TB-01 zero Tan Bien citation on combo_57/combo_58; D2-R2 winner:null on combo_05/11/38"
       ]
@@ -253,7 +274,7 @@
         "backend/src/knowledge/v3Release/v3Inputs.js",
         "backend/src/knowledge/semantics/interpretationV3/quanLocSuccessors.js"
       ],
-      "requirement": "Consume the 8 r2 editorial drafts + lineage relation / CO-1 exclusion specs in v3-withheld-11-reassessment.v1.json (reusing implemented body_palace predicate for Pha Quan :22); never reopen permanently retired cu_mon:tu_tuc:1 or loc_ton:dien_trach:1.",
+      "requirement": "Consume the 8 r2 editorial drafts + lineage relation / CO-1 exclusion specs in v3-withheld-11-reassessment.v1.json (reusing implemented body_palace predicate for Pha Quan :22); for P2:liem_trinh:quan_loc:1, ONLY after Owner OD-P2-LIEM-THAM-QUAN-LOC-01 Option A ruling: wire non-vacuous Tỵ/Hợi co-host with CO-1 (J2:755-763) + J2:747 malefic exclusions (never J2:747 Hãm seat-grade exclusion and never quanLocRelations.js COMPATIBLE_NO_RELATION with ownerDecision: null); never reopen permanently retired cu_mon:tu_tuc:1 or loc_ton:dien_trach:1.",
       "requiredNegativeControls": [
         "Keep P2:liem_trinh:quan_loc:2 + P2:that_sat:quan_loc:2 released pair untouched during r2 preparation"
       ]
@@ -296,11 +317,34 @@
       "targetFiles": [
         "backend/src/knowledge/semantics/interpretationV3/temporalEvaluation.js",
         "backend/src/time/sharedTemporalDisplay.js",
-        "frontend/src/tuvi/readingLayers.js"
+        "frontend/src/tuvi/readingLayers.js",
+        "frontend/src/components/ElevenLayerReadingHub.jsx",
+        "backend/src/knowledge/semantics/interpretationV3/p2SupportingContext.js",
+        "backend/src/knowledge/semantics/interpretationV3/p2Encoding.js",
+        "backend/src/knowledge/v3Release/v3Content.js",
+        "backend/src/knowledge/v3Release/v3Inputs.js",
+        "backend/src/knowledge/v3Release/v3Policy.js",
+        "backend/src/knowledge/v3Release/v3Execution.js",
+        "backend/src/knowledge/v3Release/v3Synthesis.js"
       ],
-      "requirement": "Post-Owner-adoption: wire publishedAuthority in temporalEvaluation.js:350,372, enforce viewConv leapDay15 & E-4b fail-closed policy if ruled, fix readingLayers.js:957 classicalLabel bug, and author EXP-4 cohort per C6-PROMOTION-EXP4-BATCH3 when scheduled.",
+      "requirement": "Post-Owner-adoption: wire publishedAuthority in temporalEvaluation.js:350,372, enforce viewConv leapDay15 & E-4b fail-closed policy if ruled, fix readingLayers.js:957 classicalLabel bug, and author EXP-4 cohort per C6-PROMOTION-EXP4-BATCH3 (also pin BEYOND_34#* placeholder cleanup for Wave-4 FD-V05A/V11A/V38B under NEON-P5C-05).",
       "requiredNegativeControls": [
         "D5-S2 empty-branch borrowing stays BLOCKED/WITHHELD; datedEventProblemsCount === 0"
+      ]
+    },
+    {
+      "id": "NEON-P5C-09",
+      "priority": "P1",
+      "formationOrUnitIds": [
+        "FD-P3-28",
+        "ownerWave5DecisionPackage.test.mjs"
+      ],
+      "targetFiles": [
+        "backend/test/ownerWave5DecisionPackage.test.mjs"
+      ],
+      "requirement": "Resolve pre-existing Subtest 2 SHA mismatch on clean main without altering frozen Wave 5 docs or adding skip guards: split historical assertion (assert OWNER_WAVE5_DECISION_PACKAGE.md & OWNER_DECISION_MASTER_INDEX.md retain pre-release Wave 5 digest cb6ba49c2770894c79aa6344ab437f33a201eca9c0324d83dda09609972ce00d) from live assertion (assert live p3-pilot-fd-p3-28/candidate.authored.json equals released digest 2ff8eb32f1455bbd89b8d347138b8dc2a85588886465efea585700d3c5e02b8d / v3Inputs.js).",
+      "requiredNegativeControls": [
+        "Frozen OWNER_WAVE5_DECISION_PACKAGE.md and OWNER_DECISION_MASTER_INDEX.md remain byte-identical (0 historical doc edits)"
       ]
     }
   ],
@@ -346,5 +390,943 @@
       },
       "notes": "Independent Q1-Q8 pre-review caught 2 HIGH attribution defects (PR-Q2-01 w1_tongyuan \"Thong Huyen Phu\" -> quyen 5 \"Luan chu tinh dong vi vien\"; PR-Q2-02 quyen 3 -> quyen 5 on nhat-nguyet-giap-tai) + 4 LOW advisory notes; all remediated and re-verified PASS with 0 official b3-release-policy/3 approvals granted."
     }
+  },
+  "consolidatedOwnerDecisions": [
+    {
+      "decisionId": "OD-DEL-CARBON-PHASE5A-01",
+      "title": "Scope-006 Authority Mechanism & Category-B Delegated Formation Contracts",
+      "affectedCandidates": [
+        "combo_36",
+        "combo_33",
+        "dingpin-08",
+        "combo_06",
+        "combo_09",
+        "combo_45",
+        "dinggui-22",
+        "dingpin-01",
+        "dingpin-05",
+        "dingpin-06",
+        "patterns-21",
+        "patterns-27",
+        "combo_44",
+        "combo_57",
+        "combo_58"
+      ],
+      "recommendedOption": "Option A: Ratify OD-DEL-CARBON-PHASE5A-01 authorizing V2_SCOPE_EXTENSIONS/AUTHORITY_V2.scope-006.json under MDC-SCOPE006-FORM/1 for the 15 Category-B formations (and supplying the underlying Scope-006 mechanism prerequisite for Category-C formations: S6-D2P3-EXT, S6-D2P5-HOIHOP, S6-D2P7-PREFACE [including Bucket-A laudatory prefaces combo_36/combo_33], S6-D2P8-OPS, S6-D1-MENH, S6-D3-NATAL, S6-SP01-KONG, S6-EXT07-OFFSET), keeping D-5 OUT_OF_SCOPE_KEEP_WITHHELD and 0 automatic editorial releases.",
+      "alternatives": [
+        "Option B: Restrict AUTHORITY_V2.scope-006.json strictly to Bucket A (combo_36, combo_33, dingpin-08) and defer Bucket B/C."
+      ],
+      "evidenceAndDigests": [
+        {
+          "path": "docs/planning/adoption/OD-DEL-CARBON-PHASE5A-01.decision.md",
+          "sha256": "3a3af330df1ea0686093fba0517d0ce0d24749a88282083a88d9e10c4ca9512a"
+        },
+        {
+          "path": "docs/planning/adoption/contracts-2026-12-13/DECISION_CONTRACT_SCOPE006_DELEGATED.md",
+          "sha256": "ac0d1e8a6acb1676f3e7c2df4962cf62b2fb7cfda7ededa0dc996880ede336e9"
+        },
+        {
+          "path": "docs/planning/adoption/contracts-2026-12-13/scope006-formation-decisions.v1.json",
+          "sha256": "6ecce1f06be58d01bda2ef55ed33bfa8dc6ee46416ccddcefe0524fd419115eb"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Immutable AUTHORITY_V2.genesis..scope-005 unchanged; Two-PR sequence (Adoption PR A -> Base-Move PR B) enforced.",
+        "D-5 borrowing stays BLOCKED/WITHHELD and claimsReleasedDelta remains 0 until digest-bound b3-release-policy/3 reviews pass."
+      ],
+      "remainingDependencies": [
+        "Owner PR A merge + Base-Move PR B",
+        "Neon NEON-P5C-01..05 readiness/v3Inputs wiring",
+        "Independent b3-release-policy/3 reviews"
+      ],
+      "proposedOwnerApprovalWording": "APPROVE OD-DEL-CARBON-PHASE5A-01 Option A: Authorize Scope-006 mechanism (AUTHORITY_V2.scope-006.json) under MDC-SCOPE006-FORM/1 for delegable Scope-006 formation contracts (D5 borrowing withheld; zero auto-releases)."
+    },
+    {
+      "decisionId": "OD-S6-HOIHOP-01",
+      "title": "CONV-HOI-HOP-ZONE Convention on combo_27 and combo_03",
+      "affectedCandidates": [
+        "combo_27",
+        "combo_03"
+      ],
+      "recommendedOption": "Option A: Adopt CONV-HOI-HOP-ZONE = tam_phuong_tu_chinh on combo_27 (tam_hop = 0/518,400 impossible) and combo_03 with mandatory tam_hop school disclosure and Thiên Di near-miss witness.",
+      "alternatives": [
+        "Option B: Authorize tam_phuong_tu_chinh on combo_27 only and leave combo_03 WITHHELD as a tam_hop vs tam_phuong_tu_chinh dispute."
+      ],
+      "evidenceAndDigests": [
+        {
+          "path": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/cu-hoa-kinh-duong/candidate.authored.json",
+          "sha256": "66a2fcf22eb2d70088d711cc8427b77ad235d58028266170e5bbd07dbe131c9e"
+        }
+      ],
+      "acceptanceCriteria": [
+        "CONV-CHIEU-ZONE and CONV-HOP-CHIEU-ZONE stay UNAPPROVED.",
+        "combo_03 negative witness with target star only in Thiên Di verified."
+      ],
+      "remainingDependencies": [
+        "Scope-006 Adoption PR A + Base-Move PR B",
+        "OD-S6-PREFACE-BREAKERS-01 on combo_27",
+        "Neon v3Inputs + b3-release-policy/3 review"
+      ],
+      "proposedOwnerApprovalWording": "APPROVE OD-S6-HOIHOP-01 Option A: Adopt CONV-HOI-HOP-ZONE = tam_phuong_tu_chinh for combo_27 and combo_03 with mandatory tam_hop school disclosure and Thien Di near-miss witness."
+    },
+    {
+      "decisionId": "OD-S6-PREFACE-BREAKERS-01",
+      "title": "Undefined-Set Clauses & Non-Gating Laudatory Prefaces (D2P-7)",
+      "affectedCandidates": [
+        "dingfu-02",
+        "combo_01",
+        "combo_27",
+        "dinggui-01"
+      ],
+      "recommendedOption": "Option A: Ratify strict breaking-set fail-closed boundaries (combo_01 vô Sát, combo_27 nhiều sao xấu xa ác độc, dinggui-01 吉星 — forbidding fabricated 7-star sets — plus optional non-gating dingfu-02 加吉曜 caveat), complementing the Bucket-A laudatory preface exemption on combo_36 and combo_33 governed under OD-DEL-CARBON-PHASE5A-01.",
+      "alternatives": [
+        "Option B: Hold every formation mentioning any undefined star qualifier WITHHELD rather than publishing honest UNRESOLVED caveats."
+      ],
+      "evidenceAndDigests": [
+        {
+          "path": "docs/planning/adoption/contracts-2026-12-13/DECISION_CONTRACT_SCOPE006_DELEGATED.md",
+          "sha256": "ac0d1e8a6acb1676f3e7c2df4962cf62b2fb7cfda7ededa0dc996880ede336e9"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Zero fabricated closed star sets (including removing hardcoded 7-star Cát Tinh substitution on dinggui-01).",
+        "combo_01 REVIEW_A and combo_27 fail closed to UNRESOLVED rather than silently waiving classical breaking conditions."
+      ],
+      "remainingDependencies": [
+        "Scope-006 Adoption PR A + Base-Move PR B",
+        "NEON-P5C-04 on dinggui-01",
+        "b3-release-policy/3 reviews"
+      ],
+      "proposedOwnerApprovalWording": "APPROVE OD-S6-PREFACE-BREAKERS-01 Option A: Ratify S6-D2P7-PREFACE breaking/caveat boundaries keeping combo_01, combo_27, and dinggui-01 undefined_sets fail-closed (forbidding fabricated 7-star sets) while exempting non-gating laudatory prefaces on dingfu-02 加吉曜 (complementing Bucket-A combo_36 and combo_33 under OD-DEL-CARBON-PHASE5A-01)."
+    },
+    {
+      "decisionId": "OD-S6-BARE-LOC-01",
+      "title": "Bare \"Lộc\" Disambiguation Across dingfu-03 and combo_25",
+      "affectedCandidates": [
+        "dingfu-03",
+        "P3:formation:tai_loc_giap_ma:1",
+        "combo_25"
+      ],
+      "recommendedOption": "Option A: Authorize bare Lộc = Lộc Tồn with mandatory competing Hóa Lộc disclosure on dingfu-03 (P3:formation:tai_loc_giap_ma:1) v2; keep combo_25 school dispute as CONTESTED/UNRESOLVED (D2-R2).",
+      "alternatives": [
+        "Option B: Resolve bare Lộc = Lộc Tồn primary with Hóa Lộc secondary disclosure on both dingfu-03 and combo_25.",
+        "Option C: Keep both dingfu-03 and combo_25 WITHHELD pending historical consensus."
+      ],
+      "evidenceAndDigests": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "sha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a"
+        },
+        {
+          "path": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/tai-loc-giap-ma/candidate.authored.json",
+          "sha256": "903f0c622faeb43958b900a56d4bd0952267747678becf20b3f7f774c2ffce0e"
+        }
+      ],
+      "acceptanceCriteria": [
+        "dingfu-03 v2 removes placeholder servedUnder strings and pins actual Scope-006 decision key before v3Inputs.js:2626 update.",
+        "combo_25 preserves explicit CONTESTED/UNRESOLVED handling and never drops R-HOA-LOC silently."
+      ],
+      "remainingDependencies": [
+        "Scope-006 Adoption PR A + Base-Move PR B",
+        "Neon v3Inputs.js:2686-2702 re-pin & scope006FormationReadiness.js:437 cleanup",
+        "Fresh b3-release-policy/3 review"
+      ],
+      "proposedOwnerApprovalWording": "APPROVE OD-S6-BARE-LOC-01 Option A: Authorize bare Loc = Loc Ton with mandatory Hoa Loc disclosure on dingfu-03 v2; retain combo_25 school dispute as CONTESTED/UNRESOLVED."
+    },
+    {
+      "decisionId": "OD-S6-DINGGUI08-01",
+      "title": "dinggui-08 (CW-62) Clear Separation of Runtime Activation Predicate, Alternative Schools, and Disclosures",
+      "affectedCandidates": [
+        "dinggui-08"
+      ],
+      "activationPredicate": "Option A runtime AST (ONLY trigger of APPLIES): [thien_ma, thien_tuong] co-resident in Mệnh (quantifier: \"all\") AND relative_offset_branch(target: \"menh\", starIds: [\"loc_ton\"], offset: +1) clockwise. Under Option A, BOTH offset: -1 and unguarded hoa_loc MUST be removed from the runtime AST so CW-64 (Mệnh=Hợi [Mã,Tướng], -1 Tuất [Hóa Lộc]) and Parse-S2 POS-1 (Mệnh=Hợi [Mã], +1 Tí [Lộc Tồn,Tướng]) evaluate DOES_NOT_APPLY, while CW-62 (1960-01-04 h=16, gender=1: Mệnh=Tỵ [Mã,Tướng], +1 Phụ Mẫu=Ngọ [Lộc Tồn]) evaluates APPLIES.",
+      "alternativeInterpretations": "Option B allows dual CONTESTED classical readings (winner: null): Parse S1 ([Mã,Tướng]@Mệnh + Lộc Tồn@(Mệnh+1), CW-62) and Parse S2 (Mã@Mệnh + [Lộc Tồn,Tướng]@(Mệnh+1), POS-1), still keeping offset: -1 non-activating. The modern heuristic offset: -1 (馬後一宮) is permanently quarantined (MODERN_HEURISTIC_DO_NOT_ADOPT) because CW-62 refutes the upstream claim that +1 馬前 is unreachable.",
+      "informationalDisclosures": "Strictly non-activating prose disclosures to be authored in the /2 candidate revision (once AST digest settles): (1) explanation of syntactic alternative S2 (Mã@Mệnh + [Lộc,Ấn]@(Mệnh+1)), (2) competing Hóa Lộc gloss vs Lộc Tồn primary binding, and (3) explicit note that -1 (Mã hậu) does not activate this formation.",
+      "recommendedOption": "Option A: Set runtime activation strictly to [thien_ma, thien_tuong]@menh AND loc_ton@(menh+1) clockwise (CW-62), removing offset -1 and unguarded hoa_loc from the activation AST, and restricting Parse S2 / Hóa Lộc / non-activating -1 to informational editorial disclosures in /2.",
+      "alternatives": [
+        "Option B: Dual CONTESTED Parse S1 vs Parse S2 readings (winner: null, still excluding offset: -1 from activation).",
+        "Option C: Hold dinggui-08 WITHHELD pending additional Ming/Qing commentary witnesses."
+      ],
+      "evidenceAndDigests": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "sha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a"
+        },
+        {
+          "path": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
+          "sha256": "8ee863f097f83d931604d6c3e902344204f1cf7b0bc0b3e61ea6edd7d0b2c81c"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Runtime AST contains offset: +1 and loc_ton ONLY (no offset: -1 branch, no unguarded hoa_loc).",
+        "CW-62 -> APPLIES; CW-64 (-1 Hóa Lộc) -> DOES_NOT_APPLY; Parse-S2 chart -> DOES_NOT_APPLY; 1970-01-05 h=0 -> DOES_NOT_APPLY.",
+        "Re-authored /2 candidate binds the updated definitionDigestV1, separates disclosure from activation clearly, and passes fresh b3-release-policy/3 review."
+      ],
+      "remainingDependencies": [
+        "Owner OD-S6-DINGGUI08-01 ruling",
+        "NEON-P5C-03 catalogW1Ext.js + witness realignment",
+        "/2 editorial refresh + b3-release-policy/3 review"
+      ],
+      "proposedOwnerApprovalWording": "APPROVE OD-S6-DINGGUI08-01 Option A: Set dinggui-08 (W3-DISP-22-DINGGUI_08) runtime activation predicate strictly to [thien_ma, thien_tuong]@Menh AND loc_ton@(Menh+1) clockwise (CW-62; removing offset -1 and unguarded hoa_loc from activation AST so -1 and Parse-S2 charts return DOES_NOT_APPLY), while recording Parse S2, Hoa Loc, and non-activating -1 Ma-hau solely as informational editorial disclosures in the /2 candidate after Neon AST/witness realignment."
+    },
+    {
+      "decisionId": "OD-S6-MULTI-SCHOOL-CONTESTED-01",
+      "title": "Multi-School & Intra-Corpus CONTESTED Display and S6-D2P3-EXT Reading Tie-Breaks (Full 6-Candidate Scope)",
+      "affectedCandidates": [
+        "dingfu-02",
+        "dinggui-25",
+        "combo_15",
+        "combo_05",
+        "combo_11",
+        "combo_38"
+      ],
+      "recommendedOption": "Option A: Authorize CONTESTED peer serving (strictly winner: null, netting: false, and explicit UNRESOLVED boundaries) and S6-D2P3-EXT tie-breaks across all 6 candidates: dingfu-02 (W1 vs Trung Châu), dinggui-25 (W1 3-disjunct vs T1 nhị hợp), combo_15 (intra-W1 w1_shisi_A:90-92 vs w1_tongyuan_E:77 post AST split), combo_05 (FD-V05A with PROOF-09 & Q-19.5), combo_11 (FD-V11A with Q-19.5), and combo_38 (FD-V38B with PROOF-09 Sửu impossibility disclosure).",
+      "alternatives": [
+        "Option B: Hold all 6 contested / tie-broken formations WITHHELD rather than displaying side-by-side school disagreement."
+      ],
+      "evidenceAndDigests": [
+        {
+          "path": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/nhat-nguyet-giap-tai/candidate.authored.json",
+          "sha256": "cf4eb29dc1d572f9e9228c3a371e86bedf298e134b481d7389b49a8a8188aca2"
+        },
+        {
+          "path": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/minh-loc-am-loc/candidate.authored.json",
+          "sha256": "b8a2c01f5eb16328a18a92b46ee207a30d18dd96f88c4fb8698042e1521433e1"
+        },
+        {
+          "path": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/thach-trung-an-ngoc/candidate.authored.json",
+          "sha256": "22f152fece712a9bdddf53defb0a6335fc7957006b822680b1c07a597334916e"
+        },
+        {
+          "path": "docs/engineering/release-preparation/formation-completion-2026-12/candidates-wave4/nhat-nguyet-tinh-minh/candidate.authored.json",
+          "sha256": "02df071eb34b839432caf5cee21c3f7498770b714820656440cefb958c18f5fc"
+        },
+        {
+          "path": "docs/engineering/release-preparation/formation-completion-2026-12/candidates-wave4/that-sat-trieu-dau/candidate.authored.json",
+          "sha256": "872724e658a3bb98ca5a81c8e6e393fad0d224b111980cc4a556b40b7888cbfe"
+        },
+        {
+          "path": "docs/engineering/release-preparation/formation-completion-2026-12/candidates-wave4/nhat-nguyet-dong-lam/candidate.authored.json",
+          "sha256": "312ce582b1f43fb9c1d3d253936ff38586dbc5f1eaab0d1b67bd824ecba52ddf"
+        }
+      ],
+      "acceptanceCriteria": [
+        "winner === null, netting === false, scoring === \"NONE\" enforced across all 6 candidates at runtime and UI.",
+        "NEON-P5C-01 (dinggui-25 D-3), NEON-P5C-03 (dingfu-02 anchors), NEON-P5C-04 (combo_15 Mệnh/Thân + /2 re-pin), and NEON-P5C-05 (PROOF-09 disclosures + BEYOND_34#* placeholder replacement on combo_05/11/38) closed before review."
+      ],
+      "remainingDependencies": [
+        "Scope-006 Adoption PR A + Base-Move PR B",
+        "NEON-P5C-01/03/04/05",
+        "combo_15 /2 candidate update + b3-release-policy/3 reviews"
+      ],
+      "proposedOwnerApprovalWording": "APPROVE OD-S6-MULTI-SCHOOL-CONTESTED-01 Option A: Authorize CONTESTED multi-school / intra-corpus peer display and S6-D2P3-EXT reading tie-breaks (strictly preserving winner: null, netting: false, and explicit UNRESOLVED boundaries) across all 6 candidates: dingfu-02 (W3-DISP-24-DINGFU_02), dinggui-25 (W3-DISP-23-DINGGUI_25), combo_15 (W3-GATED-01-COMBO_15, after Menh/Than AST & w1_tongyuan_E:77 remediation), combo_05 (FD-V05A, with PROOF-09 partial-impossibility notice), combo_11 (FD-V11A), and combo_38 (FD-V38B, with PROOF-09 FD-V38A Suu impossibility notice)."
+    },
+    {
+      "decisionId": "OD-S6-COMBO19-ANCHOR-01",
+      "title": "combo_19 (Lộc Mã Giao Trì) Bounded Mệnh Anchor Convention Under T1 3.30 Thiên Mã",
+      "affectedCandidates": [
+        "combo_19"
+      ],
+      "recommendedOption": "Option A: Authorize bounded target: \"menh\" anchor convention for FD-P3-19 with mandatory 3.30. Thiên Mã palace-omission disclosure (T1-Q3-MA-1-27), preserving OD-SRC-TB-01 (0 new Tân Biên text).",
+      "alternatives": [
+        "Option B: Keep combo_19 WITHHELD until an independent palace-naming edition clears provenance gates."
+      ],
+      "evidenceAndDigests": [
+        {
+          "path": "docs/knowledge/research/v3-f01-source-closure/evidence/q3-t1-ma.txt",
+          "sha256": "0c12cce3095a168f98d33040d33dabae6b41502b32c3f3fd4e2592e88d483ac1"
+        },
+        {
+          "path": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/loc-ma-giao-tri/candidate.authored.json",
+          "sha256": "e089194574f188df24bd8c7571009a04435a459db7e01f35d3e0fdc3fa8b21a4"
+        }
+      ],
+      "acceptanceCriteria": [
+        "T1-Q3-MA-1-27 stays pinned and companion breakers (*Tử Mã* on 1974-02-15 h=12 vs clean 1980-02-20 h=0) preserved as non-netting warnings."
+      ],
+      "remainingDependencies": [
+        "Scope-006 Adoption PR A + Base-Move PR B",
+        "Placeholder cleanup + v3Inputs.js wiring + b3-release-policy/3 review"
+      ],
+      "proposedOwnerApprovalWording": "APPROVE OD-S6-COMBO19-ANCHOR-01 Option A: Authorize menh anchor convention for FD-P3-19 with mandatory 3.30 Thien Ma omission disclosure; lift combo_19 evidence hold."
+    },
+    {
+      "decisionId": "OD-P2-LIEM-THAM-QUAN-LOC-01",
+      "title": "Liêm Trinh – Tham Lang Quan Lộc (Tỵ/Hợi Geometric Collision & Cross-Star Parallel Disclosure Policy)",
+      "affectedCandidates": [
+        "P2:liem_trinh:quan_loc:1"
+      ],
+      "recommendedOption": "Option A: Authorize non-vacuous co-host evaluation for P2:liem_trinh:quan_loc:1 r2 at Tỵ/Hợi with CO-1 (J2:755-763) + J2:747 malefic (羊陀空劫) exclusions in definition.exclusion, mandatory unsoftened J2:747 (hãm cung tham ô chi quan) parallel disclosure (netting: false), and Owner-attributed SHOWN_TOGETHER cross-star relation when P2:tham_lang:quan_loc:2 is later registered (never misusing COMPATIBLE_NO_RELATION with ownerDecision: null).",
+      "alternatives": [
+        "Option B: Paired dual-unit lock holding P2:liem_trinh:quan_loc:1 r2 until P2:tham_lang:quan_loc:2 is authored and reviewed together.",
+        "Option C: Fail-closed hold keeping P2:liem_trinh:quan_loc:1 permanently WITHHELD."
+      ],
+      "evidenceAndDigests": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "sha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+        },
+        {
+          "path": "docs/engineering/release-preparation/phase5c-domain-editorial-and-lifecycle/v3-withheld-11-reassessment.v1.json",
+          "sha256": "43ce56d0abdd6a273adeadf4eced53b3953b6e97a3a9374597f0e9f78ac0a542"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Non-vacuous APPLIES on clean Tỵ/Hợi Liêm-Tham ENGINE_CAST charts; DOES_NOT_APPLY on CO-1/羊陀空劫 or non-cohost charts; NOT_EVALUABLE on calendar-uncertain charts.",
+        "Zero misuse of quanLocRelations.js COMPATIBLE_NO_RELATION (ownerDecision: null); P2:liem_trinh:quan_loc:2 + P2:that_sat:quan_loc:2 pair untouched."
+      ],
+      "remainingDependencies": [
+        "Owner OD-P2-LIEM-THAM-QUAN-LOC-01 ruling",
+        "NEON-P5C-06 r2 packet & exclusion binding",
+        "Fresh independent b3-release-policy/3 review"
+      ],
+      "proposedOwnerApprovalWording": "APPROVE OD-P2-LIEM-THAM-QUAN-LOC-01 Option A: Authorize non-vacuous co-host evaluation for P2:liem_trinh:quan_loc:1 r2 at Ty/Hoi with CO-1 + J2:747 malefic exclusions, mandatory unsoftened J2:747 (ham cung tham o chi quan) parallel disclosure (netting: false), and Owner-attributed SHOWN_TOGETHER co-display (never COMPATIBLE_NO_RELATION with ownerDecision: null) when P2:tham_lang:quan_loc:2 is registered."
+    },
+    {
+      "decisionId": "OD-D4-D5-D7-PUBLIC-SURFACE-01",
+      "title": "Public Structural DTO Surface Adoption (OD-D4-SUMMARY-01 / OD-D5-MENH-STRUCT-01 / OD-D7-ASSESS-01)",
+      "affectedCandidates": [
+        "D4-SUMMARY-V1",
+        "D5-MENH-STRUCT-V1",
+        "D7-ASSESS-V1"
+      ],
+      "recommendedOption": "Option A: Adopt all three DTO contracts strictly as bounded structural/index surfaces over released units (zero scoring/netting, D5-S2 borrowing kept BLOCKED/WITHHELD, and fail-closed viewConv leapDay15 & E-4b confirmed on D7).",
+      "alternatives": [
+        "Option B: Keep all three Phase 4 DTO surfaces internal/private only."
+      ],
+      "evidenceAndDigests": [
+        {
+          "path": "docs/planning/adoption/contracts-2026-12-13/DECISION_CONTRACT_D4_SUMMARY.md",
+          "sha256": "2666390abc4002a0bfe3c5239db65788d2b6bdeb4ec8c5d7742a18c8cc482926"
+        },
+        {
+          "path": "docs/planning/adoption/contracts-2026-12-13/DECISION_CONTRACT_D5_MENH_STRUCT.md",
+          "sha256": "95303f471083043eda47a58be1f909231329c6888b5ad79caf88c4e95e6ea11f"
+        },
+        {
+          "path": "docs/planning/adoption/contracts-2026-12-13/DECISION_CONTRACT_D7_ASSESS.md",
+          "sha256": "1b2cef1a5da012375978e6c19514512057fd7457748a0a73936b60b8f8d78338"
+        }
+      ],
+      "acceptanceCriteria": [
+        "D5-S2 star borrowing remains BLOCKED/WITHHELD; datedEventProblemsCount === 0.",
+        "NEON-P5C-08 fixes temporalEvaluation.js:350,372 and readingLayers.js:957 prior to public activation."
+      ],
+      "remainingDependencies": [
+        "Scope-006 Adoption PR A + Base-Move PR B",
+        "NEON-P5C-08 runtime/UI fixes & reviewed static D4 templates"
+      ],
+      "proposedOwnerApprovalWording": "APPROVE OD-D4-SUMMARY-01, OD-D5-MENH-STRUCT-01 (with D5-S2 HELD), and OD-D7-ASSESS-01 (confirming fail-closed viewConv leapDay15 & E-4b policy)."
+    }
+  ],
+  "unresolvedCandidateNextGates": [
+    {
+      "targetId": "combo_36",
+      "unitId": "P3:formation:ta_huu_dong_cung:1",
+      "targetKind": "FORMATION_29",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "nextGateOwner": "OWNER_DECISION_THEN_NEON",
+      "blockingDecisionIds": [
+        "OD-DEL-CARBON-PHASE5A-01"
+      ],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-02"
+      ],
+      "postGateReleaseStep": "Adoption PR A -> Base-Move PR B -> NEON-P5C-02 readiness/v3Inputs wiring -> b3-release-policy/3 review"
+    },
+    {
+      "targetId": "combo_33",
+      "unitId": "P3:formation:am_loc:1",
+      "targetKind": "FORMATION_29",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "nextGateOwner": "OWNER_DECISION_THEN_NEON",
+      "blockingDecisionIds": [
+        "OD-DEL-CARBON-PHASE5A-01"
+      ],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-02"
+      ],
+      "postGateReleaseStep": "Adoption PR A -> Base-Move PR B -> NEON-P5C-02 5-profile/v3Inputs wiring -> b3-release-policy/3 review"
+    },
+    {
+      "targetId": "dingpin-08",
+      "unitId": "P3:formation:luong_trung_hoa_cai:1",
+      "targetKind": "FORMATION_29",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "nextGateOwner": "OWNER_DECISION_THEN_NEON",
+      "blockingDecisionIds": [
+        "OD-DEL-CARBON-PHASE5A-01"
+      ],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-02"
+      ],
+      "postGateReleaseStep": "Adoption PR A -> Base-Move PR B -> NEON-P5C-02 TRUSTED_FORMATION_DEFINITIONS promotion -> b3-release-policy/3 review"
+    },
+    {
+      "targetId": "combo_01",
+      "unitId": "P3:formation:tu_phu_dong_cung:1",
+      "targetKind": "FORMATION_29",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "nextGateOwner": "OWNER_DECISION_THEN_NEON",
+      "blockingDecisionIds": [
+        "OD-DEL-CARBON-PHASE5A-01",
+        "OD-S6-PREFACE-BREAKERS-01"
+      ],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-02"
+      ],
+      "postGateReleaseStep": "Owner OD-S6-PREFACE-BREAKERS-01 -> Adoption PR A -> Base-Move PR B -> NEON-P5C-02 wiring -> b3-release-policy/3 review (REVIEW_A keeps UNRESOLVED fail-closed)"
+    },
+    {
+      "targetId": "combo_03",
+      "unitId": "P3:formation:co_nguyet_dong_luong:1",
+      "targetKind": "FORMATION_29",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "nextGateOwner": "OWNER_DECISION_THEN_NEON",
+      "blockingDecisionIds": [
+        "OD-DEL-CARBON-PHASE5A-01",
+        "OD-S6-HOIHOP-01"
+      ],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-02"
+      ],
+      "postGateReleaseStep": "Owner OD-S6-HOIHOP-01 -> Adoption PR A -> Base-Move PR B -> NEON-P5C-02 Thiên Di witness/v3Inputs wiring -> b3-release-policy/3 review"
+    },
+    {
+      "targetId": "combo_06",
+      "unitId": "P3:formation:minh_chau_xuat_hai:1",
+      "targetKind": "FORMATION_29",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "nextGateOwner": "OWNER_DECISION_THEN_NEON",
+      "blockingDecisionIds": [
+        "OD-DEL-CARBON-PHASE5A-01"
+      ],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-02"
+      ],
+      "postGateReleaseStep": "Adoption PR A -> Base-Move PR B -> NEON-P5C-02 (S6-SP01-KONG + Q-19.5 wiring) -> b3-release-policy/3 review"
+    },
+    {
+      "targetId": "combo_09",
+      "unitId": "P3:formation:nguyet_lang_thien_mon:1",
+      "targetKind": "FORMATION_29",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "nextGateOwner": "OWNER_DECISION_THEN_NEON",
+      "blockingDecisionIds": [
+        "OD-DEL-CARBON-PHASE5A-01"
+      ],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-02"
+      ],
+      "postGateReleaseStep": "Adoption PR A -> Base-Move PR B -> NEON-P5C-02 (S6-D1-MENH + Q-19.5 wiring) -> b3-release-policy/3 review"
+    },
+    {
+      "targetId": "combo_15",
+      "unitId": "P3:formation:thach_trung_an_ngoc:1",
+      "targetKind": "FORMATION_29",
+      "disposition": "REQUIRES_IMPLEMENTATION_FIX",
+      "nextGateOwner": "NEON_AND_OWNER_PARALLEL",
+      "blockingDecisionIds": [
+        "OD-DEL-CARBON-PHASE5A-01",
+        "OD-S6-MULTI-SCHOOL-CONTESTED-01"
+      ],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-04"
+      ],
+      "postGateReleaseStep": "NEON-P5C-04 (Mệnh/Thân AST + strip unsourced exclusion) + Owner S6-D3-NATAL/MULTI-SCHOOL + /2 prose refresh -> b3-release-policy/3 review"
+    },
+    {
+      "targetId": "combo_19",
+      "unitId": "P3:formation:loc_ma_giao_tri:1",
+      "targetKind": "FORMATION_29",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "nextGateOwner": "OWNER_DECISION_THEN_NEON",
+      "blockingDecisionIds": [
+        "OD-DEL-CARBON-PHASE5A-01",
+        "OD-S6-COMBO19-ANCHOR-01"
+      ],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-02"
+      ],
+      "postGateReleaseStep": "Owner OD-S6-COMBO19-ANCHOR-01 -> Adoption PR A -> Base-Move PR B -> NEON-P5C-02 v3Inputs wiring -> b3-release-policy/3 review"
+    },
+    {
+      "targetId": "combo_25",
+      "unitId": "P3:formation:loc_phung_xung_pha:1",
+      "targetKind": "FORMATION_29",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "nextGateOwner": "OWNER_DECISION_THEN_NEON",
+      "blockingDecisionIds": [
+        "OD-DEL-CARBON-PHASE5A-01",
+        "OD-S6-BARE-LOC-01"
+      ],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-02"
+      ],
+      "postGateReleaseStep": "Owner OD-S6-BARE-LOC-01 (retains CONTESTED/UNRESOLVED) -> Adoption PR A -> Base-Move PR B -> NEON-P5C-02 wiring -> b3-release-policy/3 review"
+    },
+    {
+      "targetId": "combo_27",
+      "unitId": "P3:formation:cu_hoa_kinh_duong:1",
+      "targetKind": "FORMATION_29",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "nextGateOwner": "OWNER_DECISION_THEN_NEON",
+      "blockingDecisionIds": [
+        "OD-DEL-CARBON-PHASE5A-01",
+        "OD-S6-HOIHOP-01",
+        "OD-S6-PREFACE-BREAKERS-01"
+      ],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-02"
+      ],
+      "postGateReleaseStep": "Owner HOIHOP + PREFACE -> Adoption PR A -> Base-Move PR B -> NEON-P5C-02 wiring -> b3-release-policy/3 review"
+    },
+    {
+      "targetId": "combo_44",
+      "unitId": "P3:formation:de_ngo_hung_do:1",
+      "targetKind": "FORMATION_29",
+      "disposition": "REQUIRES_IMPLEMENTATION_FIX",
+      "nextGateOwner": "NEON_AND_OWNER_PARALLEL",
+      "blockingDecisionIds": [
+        "OD-DEL-CARBON-PHASE5A-01"
+      ],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-02"
+      ],
+      "postGateReleaseStep": "NEON-P5C-02 (5-profile D-3 unanimity on tu_hoa_on_star) + Adoption PR A/B -> b3-release-policy/3 review"
+    },
+    {
+      "targetId": "combo_45",
+      "unitId": "P3:formation:nhat_nguyet_tat_ach:1",
+      "targetKind": "FORMATION_29",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "nextGateOwner": "OWNER_DECISION_THEN_NEON",
+      "blockingDecisionIds": [
+        "OD-DEL-CARBON-PHASE5A-01"
+      ],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-04"
+      ],
+      "postGateReleaseStep": "Adoption PR A -> Base-Move PR B -> v3Inputs wiring (Tật Ách unit; optional NEON-P5C-04 Mệnh sibling) -> b3-release-policy/3 review"
+    },
+    {
+      "targetId": "patterns-21",
+      "unitId": "P3:formation:khoi_viet_giap_menh:1",
+      "targetKind": "FORMATION_29",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "nextGateOwner": "OWNER_DECISION_THEN_NEON",
+      "blockingDecisionIds": [
+        "OD-DEL-CARBON-PHASE5A-01"
+      ],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-02"
+      ],
+      "postGateReleaseStep": "Adoption PR A -> Base-Move PR B -> NEON-P5C-02 v3Inputs wiring -> b3-release-policy/3 review"
+    },
+    {
+      "targetId": "patterns-27",
+      "unitId": "P3:formation:hoa_linh_giap_menh:1",
+      "targetKind": "FORMATION_29",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "nextGateOwner": "OWNER_DECISION_THEN_NEON",
+      "blockingDecisionIds": [
+        "OD-DEL-CARBON-PHASE5A-01"
+      ],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-02"
+      ],
+      "postGateReleaseStep": "Adoption PR A -> Base-Move PR B -> NEON-P5C-02 v3Inputs wiring -> b3-release-policy/3 review"
+    },
+    {
+      "targetId": "dinggui-01",
+      "unitId": "P3:formation:nhat_nguyet_giap_menh:1",
+      "targetKind": "FORMATION_29",
+      "disposition": "REQUIRES_IMPLEMENTATION_FIX",
+      "nextGateOwner": "NEON_AND_OWNER_PARALLEL",
+      "blockingDecisionIds": [
+        "OD-DEL-CARBON-PHASE5A-01",
+        "OD-S6-PREFACE-BREAKERS-01"
+      ],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-04"
+      ],
+      "postGateReleaseStep": "NEON-P5C-04 (remove hardcoded 7-star Cát Tinh & fix than) + Owner S6-SP01-KONG/PREFACE -> b3-release-policy/3 review"
+    },
+    {
+      "targetId": "dinggui-08",
+      "unitId": "P3:formation:loc_ma_boi_an:1",
+      "targetKind": "FORMATION_29",
+      "disposition": "REQUIRES_IMPLEMENTATION_FIX",
+      "nextGateOwner": "OWNER_DECISION_THEN_NEON",
+      "blockingDecisionIds": [
+        "OD-DEL-CARBON-PHASE5A-01",
+        "OD-S6-DINGGUI08-01"
+      ],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-03"
+      ],
+      "postGateReleaseStep": "Owner OD-S6-DINGGUI08-01 Option A -> NEON-P5C-03 AST (-1 removed, loc_ton +1) & CW-62 witness alignment -> /2 prose refresh -> b3-release-policy/3 review"
+    },
+    {
+      "targetId": "dinggui-22",
+      "unitId": "P3:formation:quyen_loc_sinh_phung:1",
+      "targetKind": "FORMATION_29",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "nextGateOwner": "OWNER_DECISION_THEN_NEON",
+      "blockingDecisionIds": [
+        "OD-DEL-CARBON-PHASE5A-01"
+      ],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-02"
+      ],
+      "postGateReleaseStep": "Adoption PR A -> Base-Move PR B -> NEON-P5C-02 S6-D1-MENH wiring -> b3-release-policy/3 review"
+    },
+    {
+      "targetId": "dinggui-25",
+      "unitId": "P3:formation:minh_loc_am_loc:1",
+      "targetKind": "FORMATION_29",
+      "disposition": "REQUIRES_IMPLEMENTATION_FIX",
+      "nextGateOwner": "NEON_AND_OWNER_PARALLEL",
+      "blockingDecisionIds": [
+        "OD-DEL-CARBON-PHASE5A-01",
+        "OD-S6-MULTI-SCHOOL-CONTESTED-01"
+      ],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-01"
+      ],
+      "postGateReleaseStep": "NEON-P5C-01 (close stars_in_zone hoa_loc D-3 bypass) + Owner S6-D3-NATAL/MULTI-SCHOOL -> b3-release-policy/3 review"
+    },
+    {
+      "targetId": "dingfu-02",
+      "unitId": "P3:formation:nhat_nguyet_giap_tai:1",
+      "targetKind": "FORMATION_29",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "nextGateOwner": "NEON_AND_OWNER_PARALLEL",
+      "blockingDecisionIds": [
+        "OD-DEL-CARBON-PHASE5A-01",
+        "OD-S6-PREFACE-BREAKERS-01",
+        "OD-S6-MULTI-SCHOOL-CONTESTED-01"
+      ],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-03"
+      ],
+      "postGateReleaseStep": "NEON-P5C-03 (anchors: [menh,tai_bach]) + Owner MULTI-SCHOOL/PREFACE/EXT07 + /2 digest re-sync -> b3-release-policy/3 review"
+    },
+    {
+      "targetId": "dingfu-03",
+      "unitId": "P3:formation:tai_loc_giap_ma:1",
+      "targetKind": "FORMATION_AND_V3_WITHHELD",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "nextGateOwner": "OWNER_DECISION_THEN_NEON",
+      "blockingDecisionIds": [
+        "OD-DEL-CARBON-PHASE5A-01",
+        "OD-S6-BARE-LOC-01"
+      ],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-05"
+      ],
+      "postGateReleaseStep": "Owner OD-S6-BARE-LOC-01 -> Adoption PR A/B -> NEON-P5C-05 v3Inputs.js:2686-2702 dingfu-03 v2 re-pin -> b3-release-policy/3 review (same unit as P3:formation:tai_loc_giap_ma:1)"
+    },
+    {
+      "targetId": "dingpin-01",
+      "unitId": "P3:formation:sinh_bat_phung_thoi:1",
+      "targetKind": "FORMATION_29",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "nextGateOwner": "OWNER_DECISION_THEN_NEON",
+      "blockingDecisionIds": [
+        "OD-DEL-CARBON-PHASE5A-01"
+      ],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-02"
+      ],
+      "postGateReleaseStep": "Adoption PR A -> Base-Move PR B -> NEON-P5C-02 S6-SP01-KONG wiring -> b3-release-policy/3 review"
+    },
+    {
+      "targetId": "dingpin-05",
+      "unitId": "P3:formation:tai_du_tu_cuu:1",
+      "targetKind": "FORMATION_29",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "nextGateOwner": "OWNER_DECISION_THEN_NEON",
+      "blockingDecisionIds": [
+        "OD-DEL-CARBON-PHASE5A-01"
+      ],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-02"
+      ],
+      "postGateReleaseStep": "Adoption PR A -> Base-Move PR B -> NEON-P5C-02 S6-D2P8-OPS EXT-01/EXT-09 wiring -> b3-release-policy/3 review"
+    },
+    {
+      "targetId": "dingpin-06",
+      "unitId": "P3:formation:nhat_sinh_co_ban:1",
+      "targetKind": "FORMATION_29",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "nextGateOwner": "OWNER_DECISION_THEN_NEON",
+      "blockingDecisionIds": [
+        "OD-DEL-CARBON-PHASE5A-01"
+      ],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-02"
+      ],
+      "postGateReleaseStep": "Adoption PR A -> Base-Move PR B -> NEON-P5C-02 S6-D1-MENH wiring -> b3-release-policy/3 review"
+    },
+    {
+      "targetId": "combo_05",
+      "unitId": "P3:formation:nhat_nguyet_tinh_minh:1",
+      "targetKind": "FORMATION_29",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "nextGateOwner": "NEON_AND_OWNER_PARALLEL",
+      "blockingDecisionIds": [
+        "OD-DEL-CARBON-PHASE5A-01",
+        "OD-S6-MULTI-SCHOOL-CONTESTED-01"
+      ],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-05"
+      ],
+      "postGateReleaseStep": "Owner MULTI-SCHOOL (FD-V05A + PROOF-09) + NEON-P5C-05 BEYOND_34#* placeholder cleanup -> b3-release-policy/3 review"
+    },
+    {
+      "targetId": "combo_11",
+      "unitId": "P3:formation:that_sat_trieu_dau:1",
+      "targetKind": "FORMATION_29",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "nextGateOwner": "NEON_AND_OWNER_PARALLEL",
+      "blockingDecisionIds": [
+        "OD-DEL-CARBON-PHASE5A-01",
+        "OD-S6-MULTI-SCHOOL-CONTESTED-01"
+      ],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-05"
+      ],
+      "postGateReleaseStep": "Owner MULTI-SCHOOL (FD-V11A) + NEON-P5C-05 BEYOND_34#* placeholder cleanup -> b3-release-policy/3 review"
+    },
+    {
+      "targetId": "combo_38",
+      "unitId": "P3:formation:nhat_nguyet_dong_lam:1",
+      "targetKind": "FORMATION_29",
+      "disposition": "REQUIRES_OWNER_DECISION",
+      "nextGateOwner": "NEON_AND_OWNER_PARALLEL",
+      "blockingDecisionIds": [
+        "OD-DEL-CARBON-PHASE5A-01",
+        "OD-S6-MULTI-SCHOOL-CONTESTED-01"
+      ],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-05"
+      ],
+      "postGateReleaseStep": "Owner MULTI-SCHOOL (FD-V38B + PROOF-09) + NEON-P5C-05 BEYOND_34#* placeholder cleanup -> b3-release-policy/3 review"
+    },
+    {
+      "targetId": "combo_57",
+      "unitId": "P3:formation:khong_kiep_giap_menh:1",
+      "targetKind": "FORMATION_29",
+      "disposition": "REQUIRES_IMPLEMENTATION_FIX",
+      "nextGateOwner": "NEON_AND_OWNER_PARALLEL",
+      "blockingDecisionIds": [
+        "OD-DEL-CARBON-PHASE5A-01"
+      ],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-05"
+      ],
+      "postGateReleaseStep": "NEON-P5C-05 (Ming W1 source_bound AST + menh_anchor fix) + /2 prose alignment + Adoption PR A/B -> b3-release-policy/3 review"
+    },
+    {
+      "targetId": "combo_58",
+      "unitId": "P3:formation:kinh_da_giap_menh:1",
+      "targetKind": "FORMATION_29",
+      "disposition": "REQUIRES_IMPLEMENTATION_FIX",
+      "nextGateOwner": "NEON_AND_OWNER_PARALLEL",
+      "blockingDecisionIds": [
+        "OD-DEL-CARBON-PHASE5A-01"
+      ],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-05"
+      ],
+      "postGateReleaseStep": "NEON-P5C-05 (Ming W1 source_bound AST + Lộc Tồn M/V Cát held note) + /2 prose alignment + Adoption PR A/B -> b3-release-policy/3 review"
+    },
+    {
+      "targetId": "P2:cu_mon:tu_tuc:1",
+      "unitId": "P2:cu_mon:tu_tuc:1",
+      "targetKind": "V3_WITHHELD_11",
+      "disposition": "KEEP_CLOSED_PERMANENTLY_SUPERSEDED",
+      "nextGateOwner": "KEEP_CLOSED_SUPERSEDED",
+      "blockingDecisionIds": [],
+      "blockingNeonTaskIds": [],
+      "postGateReleaseStep": "NONE_PERMANENTLY_SUPERSEDED"
+    },
+    {
+      "targetId": "P2:loc_ton:dien_trach:1",
+      "unitId": "P2:loc_ton:dien_trach:1",
+      "targetKind": "V3_WITHHELD_11",
+      "disposition": "KEEP_CLOSED_PERMANENTLY_SUPERSEDED",
+      "nextGateOwner": "KEEP_CLOSED_SUPERSEDED",
+      "blockingDecisionIds": [],
+      "blockingNeonTaskIds": [],
+      "postGateReleaseStep": "NONE_PERMANENTLY_SUPERSEDED"
+    },
+    {
+      "targetId": "P2M3:pha_quan:menh:04a",
+      "unitId": "P2M3:pha_quan:menh:04a",
+      "targetKind": "V3_WITHHELD_11",
+      "disposition": "ACTIONABLE_SUCCESSOR_NEEDS_NEON_BINDING",
+      "nextGateOwner": "NEON_ENGINEERING",
+      "blockingDecisionIds": [],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-06"
+      ],
+      "postGateReleaseStep": "Neon r2 packet, relation/predicate & exclusion binding -> independent b3-release-policy/3 review"
+    },
+    {
+      "targetId": "P2M3:pha_quan:menh:05",
+      "unitId": "P2M3:pha_quan:menh:05",
+      "targetKind": "V3_WITHHELD_11",
+      "disposition": "ACTIONABLE_SUCCESSOR_NEEDS_NEON_BINDING",
+      "nextGateOwner": "NEON_ENGINEERING",
+      "blockingDecisionIds": [],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-06"
+      ],
+      "postGateReleaseStep": "Neon r2 packet, relation/predicate & exclusion binding -> independent b3-release-policy/3 review"
+    },
+    {
+      "targetId": "P2M3:pha_quan:menh:07",
+      "unitId": "P2M3:pha_quan:menh:07",
+      "targetKind": "V3_WITHHELD_11",
+      "disposition": "ACTIONABLE_SUCCESSOR_NEEDS_NEON_BINDING",
+      "nextGateOwner": "NEON_ENGINEERING",
+      "blockingDecisionIds": [],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-06"
+      ],
+      "postGateReleaseStep": "Neon r2 packet, relation/predicate & exclusion binding -> independent b3-release-policy/3 review"
+    },
+    {
+      "targetId": "P2M3:pha_quan:menh:12",
+      "unitId": "P2M3:pha_quan:menh:12",
+      "targetKind": "V3_WITHHELD_11",
+      "disposition": "ACTIONABLE_SUCCESSOR_NEEDS_NEON_BINDING",
+      "nextGateOwner": "NEON_ENGINEERING",
+      "blockingDecisionIds": [],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-06"
+      ],
+      "postGateReleaseStep": "Neon r2 packet, relation/predicate & exclusion binding -> independent b3-release-policy/3 review"
+    },
+    {
+      "targetId": "P2M3:pha_quan:menh:14",
+      "unitId": "P2M3:pha_quan:menh:14",
+      "targetKind": "V3_WITHHELD_11",
+      "disposition": "ACTIONABLE_SUCCESSOR_NEEDS_NEON_BINDING",
+      "nextGateOwner": "NEON_ENGINEERING",
+      "blockingDecisionIds": [],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-06"
+      ],
+      "postGateReleaseStep": "Neon r2 packet, relation/predicate & exclusion binding -> independent b3-release-policy/3 review"
+    },
+    {
+      "targetId": "P2:that_sat:quan_loc:1",
+      "unitId": "P2:that_sat:quan_loc:1",
+      "targetKind": "V3_WITHHELD_11",
+      "disposition": "ACTIONABLE_SUCCESSOR_NEEDS_NEON_BINDING",
+      "nextGateOwner": "NEON_ENGINEERING",
+      "blockingDecisionIds": [],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-06"
+      ],
+      "postGateReleaseStep": "Neon r2 packet, relation/predicate & exclusion binding -> independent b3-release-policy/3 review"
+    },
+    {
+      "targetId": "P2:liem_trinh:quan_loc:1",
+      "unitId": "P2:liem_trinh:quan_loc:1",
+      "targetKind": "V3_WITHHELD_11",
+      "disposition": "ACTIONABLE_SUCCESSOR_NEEDS_NEON_AND_DOMAIN_RULING",
+      "nextGateOwner": "OWNER_DECISION_THEN_NEON",
+      "blockingDecisionIds": [
+        "OD-P2-LIEM-THAM-QUAN-LOC-01"
+      ],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-06"
+      ],
+      "postGateReleaseStep": "Owner OD-P2-LIEM-THAM-QUAN-LOC-01 -> Neon r2 packet/exclusion binding -> independent b3-release-policy/3 review"
+    },
+    {
+      "targetId": "P2:thai_am:quan_loc:1",
+      "unitId": "P2:thai_am:quan_loc:1",
+      "targetKind": "V3_WITHHELD_11",
+      "disposition": "ACTIONABLE_SUCCESSOR_NEEDS_NEON_BINDING",
+      "nextGateOwner": "NEON_ENGINEERING",
+      "blockingDecisionIds": [],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-06"
+      ],
+      "postGateReleaseStep": "Neon r2 packet, relation/predicate & exclusion binding -> independent b3-release-policy/3 review"
+    },
+    {
+      "targetId": "D4-SUMMARY-V1",
+      "unitId": "D4-SUMMARY-V1",
+      "targetKind": "PUBLIC_DTO",
+      "disposition": "REQUIRES_OWNER_DECISION_AND_NEON",
+      "nextGateOwner": "OWNER_DECISION_THEN_NEON",
+      "blockingDecisionIds": [
+        "OD-D4-D5-D7-PUBLIC-SURFACE-01"
+      ],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-08"
+      ],
+      "postGateReleaseStep": "Owner OD-D4-SUMMARY-01 -> Adoption PR A/B -> NEON-P5C-08 static templates + DTO wiring -> b3-release-policy/3 review"
+    },
+    {
+      "targetId": "D5-MENH-STRUCT-V1",
+      "unitId": "D5-MENH-STRUCT-V1",
+      "targetKind": "PUBLIC_DTO",
+      "disposition": "REQUIRES_OWNER_DECISION_AND_NEON",
+      "nextGateOwner": "OWNER_DECISION_THEN_NEON",
+      "blockingDecisionIds": [
+        "OD-D4-D5-D7-PUBLIC-SURFACE-01"
+      ],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-08"
+      ],
+      "postGateReleaseStep": "Owner OD-D5-MENH-STRUCT-01 (D5-S2 HELD) -> Adoption PR A/B -> NEON-P5C-08 DTO wiring"
+    },
+    {
+      "targetId": "D7-ASSESS-V1",
+      "unitId": "D7-ASSESS-V1",
+      "targetKind": "PUBLIC_DTO",
+      "disposition": "REQUIRES_OWNER_DECISION_AND_NEON",
+      "nextGateOwner": "OWNER_DECISION_THEN_NEON",
+      "blockingDecisionIds": [
+        "OD-D4-D5-D7-PUBLIC-SURFACE-01"
+      ],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-08"
+      ],
+      "postGateReleaseStep": "Owner OD-D7-ASSESS-01 -> Adoption PR A/B -> NEON-P5C-08 temporalEvaluation.js:350,372 + readingLayers.js:957 fixes"
+    },
+    {
+      "targetId": "EXP-4",
+      "unitId": "P2:huu_bat:menh:2,:3;P2:ta_phu:no_boc:2",
+      "targetKind": "EXP4_COHORT",
+      "disposition": "READY_FOR_NEON_AUTHORING",
+      "nextGateOwner": "NEON_ENGINEERING",
+      "blockingDecisionIds": [],
+      "blockingNeonTaskIds": [
+        "NEON-P5C-08"
+      ],
+      "postGateReleaseStep": "Neon authors additive EXP-4 package preserving frozen EXP23 pins -> independent b3-release-policy/3 Batch 3 review"
+    }
+  ],
+  "wave5HistoricalShaAudit": {
+    "verifiedAgainstCleanMainSha": "ed133c7df43ff848b26796511cb1325f362fd775",
+    "testFilePath": "backend/test/ownerWave5DecisionPackage.test.mjs",
+    "failingSubtestName": "every contract file, spec file, and pending .adoption.v2.json template SHA-256 recorded in OWNER_WAVE5_DECISION_PACKAGE.md matches actual LF bytes on disk",
+    "passingSubtestsCount": 2,
+    "failingSubtestsCount": 1,
+    "driftedAssetPath": "docs/engineering/release-preparation/p3-pilot-fd-p3-28/candidate.authored.json",
+    "historicalParentCommit": "c14410b9b75b9e4cbe89e2be8099431ea4049a59",
+    "historicalWave5Sha256": "cb6ba49c2770894c79aa6344ab437f33a201eca9c0324d83dda09609972ce00d",
+    "releasingCommit": "3949fd9bfd20ec2a9e6d3e3f1338dadc7f809aba",
+    "liveDiskSha256": "2ff8eb32f1455bbd89b8d347138b8dc2a85588886465efea585700d3c5e02b8d",
+    "rootCause": "FD-P3-28 release commit 3949fd9bfd20ec2a9e6d3e3f1338dadc7f809aba legitimately updated p3-pilot-fd-p3-28/candidate.authored.json from its pre-release Wave 5 SHA (cb6ba49c...) to its released SHA (2ff8eb32..., matching backend/src/knowledge/v3Release/v3Inputs.js), while frozen historical documents OWNER_WAVE5_DECISION_PACKAGE.md and OWNER_DECISION_MASTER_INDEX.md preserve cb6ba49c... and ownerWave5DecisionPackage.test.mjs asserts live disk SHA === historical document string.",
+    "recommendedNeonFix": "Update backend/test/ownerWave5DecisionPackage.test.mjs (lines 196, 209-212, 223, 227-230) to assert BOTH that historical Wave 5 docs retain the frozen pre-release digest cb6ba49c2770894c79aa6344ab437f33a201eca9c0324d83dda09609972ce00d AND that live p3-pilot-fd-p3-28/candidate.authored.json matches 2ff8eb32f1455bbd89b8d347138b8dc2a85588886465efea585700d3c5e02b8d / v3Inputs.js — without rewriting frozen historical markdown or adding skip guards."
   }
 }

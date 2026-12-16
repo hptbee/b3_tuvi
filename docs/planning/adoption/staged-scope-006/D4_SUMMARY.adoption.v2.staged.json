@@ -6,9 +6,7 @@
     "spec": "docs/planning/adoption/contracts-2026-12-13/d4-summary-decisions.v1.json",
     "specSha256": "381f3e8085573b83c441acc7324ba2a2e59f591ba721b251d7202e4a4934333e",
     "decisionId": "D4-SUMMARY-DFR/1",
-    "contractId": "MDC-D4-SUMMARY/1",
-    "reviewedContract": "docs/planning/adoption/contracts-2026-12-13/DECISION_CONTRACT_D4_SUMMARY.md",
-    "reviewedContractSha256": "2666390abc4002a0bfe3c5239db65788d2b6bdeb4ec8c5d7742a18c8cc482926"
+    "reviewedContract": "docs/planning/adoption/contracts-2026-12-13/DECISION_CONTRACT_D4_SUMMARY.md"
   },
   "decision": "STAGED_PROPOSED_ADOPT",
   "statementsAdopted": [
@@ -27,6 +25,8 @@
   "answers": {
     "recordedBy": "Agent-prepared staged adoption template (Gemini 4 Carbon High, Anti1 Phase 5C). Inactive and NOT Owner-approved until ownerStatement.url and Adoption PR A merge onto main.",
     "invariants": "method: NONE, scoring: NONE, netting: false, winner: null, freeFormProseAllowed: false, byteBudgetMax: 262144, over already-RELEASED units only",
-    "prerequisite": "Independent Neon implementation of D4-TRACEABLE-SUMMARY/v1 builder and adversarial verification"
+    "prerequisite": "Independent Neon implementation of D4-TRACEABLE-SUMMARY/v1 builder and adversarial verification",
+    "contractId": "MDC-D4-SUMMARY/1",
+    "reviewedContractSha256": "2666390abc4002a0bfe3c5239db65788d2b6bdeb4ec8c5d7742a18c8cc482926"
   }
 }

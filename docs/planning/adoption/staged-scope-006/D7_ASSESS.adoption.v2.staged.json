@@ -6,9 +6,7 @@
     "spec": "docs/planning/adoption/contracts-2026-12-13/d7-assess-decisions.v1.json",
     "specSha256": "537fa8ff173883c624ca30c061d97b15f6d3e554ad493901bf996c3785b4567f",
     "decisionId": "D7-ASSESS-DFR/1",
-    "contractId": "MDC-D7-ASSESS/1",
-    "reviewedContract": "docs/planning/adoption/contracts-2026-12-13/DECISION_CONTRACT_D7_ASSESS.md",
-    "reviewedContractSha256": "1b2cef1a5da012375978e6c19514512057fd7457748a0a73936b60b8f8d78338"
+    "reviewedContract": "docs/planning/adoption/contracts-2026-12-13/DECISION_CONTRACT_D7_ASSESS.md"
   },
   "decision": "STAGED_PROPOSED_ADOPT",
   "statementsAdopted": [
@@ -27,6 +25,8 @@
   "answers": {
     "recordedBy": "Agent-prepared staged adoption template (Gemini 4 Carbon High, Anti1 Phase 5C). Inactive and NOT Owner-approved until ownerStatement.url and Adoption PR A merge onto main.",
     "invariants": "datedEventProblemsCount: 0, method: NONE, scoring: NONE, netting: false, winner: null, byteBudgetMax: 131072; all 10 filtered surfaces, D7 Đẩu Quân 132/144 boundary, 29 D7-gated supporting cells, and Phi Tinh semantics stay WITHHELD",
-    "policyConfirmationPending": "Confirm viewConv leapDay15 fail-closed propagation and E-4b Tết vs Lập Xuân blocking behavior; fix readingLayers.js:957 classicalLabel defect"
+    "policyConfirmationPending": "Confirm viewConv leapDay15 fail-closed propagation and E-4b Tết vs Lập Xuân blocking behavior; fix readingLayers.js:957 classicalLabel defect",
+    "contractId": "MDC-D7-ASSESS/1",
+    "reviewedContractSha256": "1b2cef1a5da012375978e6c19514512057fd7457748a0a73936b60b8f8d78338"
   }
 }

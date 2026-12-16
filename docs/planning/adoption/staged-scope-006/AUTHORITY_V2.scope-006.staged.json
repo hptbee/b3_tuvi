@@ -1,24 +1,17 @@
 {
   "schema": "b3.domain-authority-v2-scope-extension/1",
   "lane": "AUTHORITY_V2",
-  "status": "STAGED_AWAITING_OWNER_ADOPTION",
-  "purpose": "STAGED pre-adoption Scope-006 extension template atop AUTHORITY_V2.scope-005.json (sha256 7250ac801a3287b660cc5080c5c94d1340ba3190f262f30df81b73c92a271577). Strictly INERT under ownerWave5DecisionPackage.test.mjs until explicit Owner instruction, Two-PR Adoption PR A materialization to docs/planning/adoption/v2/AUTHORITY_V2.scope-006.json, and Base-Move PR B advance.",
-  "extendsScopePath": "docs/planning/adoption/v2/AUTHORITY_V2.scope-005.json",
-  "extendsScopeSha256": "7250ac801a3287b660cc5080c5c94d1340ba3190f262f30df81b73c92a271577",
+  "purpose": "STAGED pre-adoption Scope-006 extension template atop AUTHORITY_V2.scope-005.json (sha256 7250ac801a3287b660cc5080c5c94d1340ba3190f262f30df81b73c92a271577); matches parseV2ScopeExtension exact keys and stays INERT until explicit Owner instruction, Adoption PR A copy to docs/planning/adoption/v2/AUTHORITY_V2.scope-006.json, and Base-Move PR B advance.",
+  "extendsGenesisSha256": "a5509d0bb6e794a1ee69f8691966c04a4036936c543c29a3e5c79bbe72427b2e",
   "ownerInstruction": {
     "decisionId": "OD-DOM-PHASE5-SCOPE006-01",
     "url": "<OWNER_COMMENT_URL_OR_DECISION_PR_PLACEHOLDER: awaiting explicit Owner comment / merge>",
-    "reviewedCommit": "<REVIEWED_COMMIT: 40-hex commit on main of Adoption PR A>",
-    "recordedAt": "<OWNER_COMMENT_CREATED_AT: ISO-8601 UTC timestamp>"
+    "verbatim": "<OWNER_VERBATIM_PLACEHOLDER: paste exact Owner approval comment or review body before copying to v2/AUTHORITY_V2.scope-006.json>",
+    "recordedBy": "STAGED_AWAITING_OWNER_ADOPTION (template prepared by Antigravity Gemini 4 Carbon High under Anti1 Phase 5C)"
   },
   "contracts": [
     {
       "contractId": "MDC-SCOPE006-FORM/1",
-      "contractDoc": "docs/planning/adoption/contracts-2026-12-13/DECISION_CONTRACT_SCOPE006_DELEGATED.md",
-      "contractDocSha256": "ac0d1e8a6acb1676f3e7c2df4962cf62b2fb7cfda7ededa0dc996880ede336e9",
-      "spec": "docs/planning/adoption/contracts-2026-12-13/scope006-formation-decisions.v1.json",
-      "specSha256": "6ecce1f06be58d01bda2ef55ed33bfa8dc6ee46416ccddcefe0524fd419115eb",
-      "stagedAdoptionRecord": "docs/planning/adoption/staged-scope-006/SCOPE006.adoption.v2.staged.json",
       "decisions": [
         "S6-D2P3-EXT",
         "S6-D2P5-HOIHOP",
@@ -32,33 +25,18 @@
     },
     {
       "contractId": "MDC-D4-SUMMARY/1",
-      "contractDoc": "docs/planning/adoption/contracts-2026-12-13/DECISION_CONTRACT_D4_SUMMARY.md",
-      "contractDocSha256": "2666390abc4002a0bfe3c5239db65788d2b6bdeb4ec8c5d7742a18c8cc482926",
-      "spec": "docs/planning/adoption/contracts-2026-12-13/d4-summary-decisions.v1.json",
-      "specSha256": "381f3e8085573b83c441acc7324ba2a2e59f591ba721b251d7202e4a4934333e",
-      "stagedAdoptionRecord": "docs/planning/adoption/staged-scope-006/D4_SUMMARY.adoption.v2.staged.json",
       "decisions": [
         "D4-SUMMARY-V1"
       ]
     },
     {
       "contractId": "MDC-D5-MENH-STRUCT/1",
-      "contractDoc": "docs/planning/adoption/contracts-2026-12-13/DECISION_CONTRACT_D5_MENH_STRUCT.md",
-      "contractDocSha256": "95303f471083043eda47a58be1f909231329c6888b5ad79caf88c4e95e6ea11f",
-      "spec": "docs/planning/adoption/contracts-2026-12-13/d5-menh-struct-decisions.v1.json",
-      "specSha256": "94d810696ab10a46fc9688877d4b449911fa5802ce3103f14aee13591e222e63",
-      "stagedAdoptionRecord": "docs/planning/adoption/staged-scope-006/D5_MENH.adoption.v2.staged.json",
       "decisions": [
         "D5-MENH-STRUCT-V1"
       ]
     },
     {
       "contractId": "MDC-D7-ASSESS/1",
-      "contractDoc": "docs/planning/adoption/contracts-2026-12-13/DECISION_CONTRACT_D7_ASSESS.md",
-      "contractDocSha256": "1b2cef1a5da012375978e6c19514512057fd7457748a0a73936b60b8f8d78338",
-      "spec": "docs/planning/adoption/contracts-2026-12-13/d7-assess-decisions.v1.json",
-      "specSha256": "537fa8ff173883c624ca30c061d97b15f6d3e554ad493901bf996c3785b4567f",
-      "stagedAdoptionRecord": "docs/planning/adoption/staged-scope-006/D7_ASSESS.adoption.v2.staged.json",
       "decisions": [
         "D7-ASSESS-V1"
       ]

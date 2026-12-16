@@ -140,7 +140,7 @@
   "decisionHandoffs": [
     {
       "decisionId": "MDC-SCOPE006-FORM/1#S6-D2P3-EXT",
-      "selectedOptionOrStatus": "PROPOSED_S6_D2P3_EXT: Narrow (definitionId, definitionDigestV1) allowlist beyond {FD-V07A,FD-V12A,FD-V55A} for patterns-21, patterns-27, dinggui-25, dingfu-02 (CONTESTED winner: null), and dingfu-03 v2 (bare Loc = Loc Ton + Hoa Loc disclosure); keep combo_01, combo_06, combo_15, combo_19, combo_25, dinggui-08 held until fixes.",
+      "selectedOptionOrStatus": "PROPOSED_S6_D2P3_EXT: Narrow (definitionId, definitionDigestV1) allowlist beyond {FD-V07A,FD-V12A,FD-V55A} covering CONTESTED / reading tie-break candidates dingfu-02, dinggui-25 (post D-3 fix), combo_15 (post Menh/Than AST fix), combo_05 (FD-V05A + PROOF-09), combo_11 (FD-V11A), combo_38 (FD-V38B + PROOF-09), identical-AST patterns-21/27, and dingfu-03 v2 (bare Loc = Loc Ton + Hoa Loc disclosure); strictly preserves winner: null and keeps dinggui-08, combo_19, combo_01, combo_06, combo_25 gated on their explicit Owner rulings.",
       "delegationAndAuthorityBasis": "PROPOSED_AWAITING_OWNER_ADOPTION under OD-DEL-CARBON-PHASE5A-01 (OWNER-DELEGATION-2026-12-13) + Owner-merged AUTHORITY_V2.scope-006.json; immutable MDC-D2P3/1#D2P-3 cannot be reused (authorityV2.js:68-96, contracts.js:531).",
       "sourceReferences": [
         "docs/knowledge/passages/tu-phu-dong-cung/span.txt:1-2",
@@ -171,7 +171,7 @@
       ],
       "requiredAstAndRuntimeChanges": [
         "Register MDC-SCOPE006-FORM/1#S6-D2P3-EXT in contracts.js and d2FormationAuthority.js keyed strictly by exact (definitionId, definitionDigestV1)",
-        "Update v3Inputs.js:2626 and v3Policy.js:191 to pin tai-loc-giap-ma v2 candidate after placeholder cleanup",
+        "Update v3Inputs.js:2686-2702 and v3Policy.js:191 to pin tai-loc-giap-ma v2 candidate after placeholder cleanup",
         "Update v3Inputs.js:2683-2708 and v3Runtime.js:82 to validate candidate servedUnder.decisions consistently",
         "Fix scope006FormationReadiness.js to read d2p3AllowedReadings and enforce evidenceHolds/conflictHold on def.condition and def.schoolProfiles",
         "Resolve or remove s.category === 'chinh_tinh' filter at v3ChartReadings.js:26 so phu_tinh/tu_hoa-hosted peer formations serve on /readings"
@@ -431,7 +431,7 @@
     },
     {
       "decisionId": "MDC-SCOPE006-FORM/1#S6-EXT07-OFFSET",
-      "selectedOptionOrStatus": "PROPOSED_S6_EXT07_OFFSET: Authorize directional mod-12 relative_offset_branch per audited definition (unblocking dingfu-02 CONTESTED post-fix), while holding dinggui-08 CW-62 pending Owner syntactic & +1 vs -1 adjudication.",
+      "selectedOptionOrStatus": "PROPOSED_S6_EXT07_OFFSET: Authorize EXT-07 non-zero mod-12 relative_offset_branch cleanly for dingfu-02 (CONTESTED, winner: null) while keeping dinggui-08 (CW-62) held pending Owner OD-S6-DINGGUI08-01 Option A ([thien_ma, thien_tuong]@Menh AND loc_ton@(Menh+1) clockwise activation ONLY; removing offset -1 and unguarded hoa_loc from runtime AST so -1 and Parse-S2 charts return DOES_NOT_APPLY, keeping Parse S2/Hoa Loc/-1 Ma-hau purely as informational disclosures).",
       "delegationAndAuthorityBasis": "PROPOSED_AWAITING_OWNER_ADOPTION under OWNER-DELEGATION-2026-12-13 + AUTHORITY_V2.scope-006.json.",
       "sourceReferences": [
         "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:29,38",
@@ -446,11 +446,11 @@
       "requiredAstAndRuntimeChanges": [
         "Add relative_offset_branch to ALLOWED_LEAF_KEYS (definitions.js) and wire ext07Direction in scope006FormationReadiness.js & d2FormationAuthority.js",
         "Fix dingfu-02 anchors to ['menh','tai_bach']",
-        "Align dinggui-08 AST, candidate.authored.json, and witnesses ONLY after Owner adjudicates [Ma+An]@Menh vs [Loc+An]@(Menh+1)"
+        "Align dinggui-08 AST ([thien_ma, thien_tuong]@menh AND loc_ton@(menh+1), removing offset -1 & unguarded hoa_loc), /2 candidate prose/disclosures, and CW-62/CW-64/Parse-S2 witnesses ONLY after Owner OD-S6-DINGGUI08-01 ruling"
       ],
       "requiredNegativeControls": [
-        "Offset 0 or un-audited offsets fail closed",
-        "dinggui-08 stays HELD until CW-62 syntactic & direction choice is pinned"
+        "EXT-07 call without S6-EXT07-OFFSET fails closed UNRESOLVED (BLOCKED_OPERAND:relative_offset_branch)",
+        "Under OD-S6-DINGGUI08-01 Option A, CW-62 evaluates MATCH while CW-64 (-1 Hoa Loc) and Parse-S2 POS-1 evaluate DOES_NOT_APPLY; modern heuristic -1 substitution remains strictly blocked from activation AST"
       ],
       "editorialReviewPrerequisites": [
         "Owner CW-62 & +1/-1 decision on dinggui-08; Thai Vi Phu + w1_tongyuan_H:53 pins + 加吉曜 on dingfu-02"
@@ -461,7 +461,7 @@
         "3. Fix dingfu-02 pins/anchors and align dinggui-08 package & witnesses"
       ],
       "remainingOwnerOnlyBlockers": [
-        "Owner S6-EXT07-OFFSET approval and explicit dinggui-08 CW-62 syntax/direction selection"
+        "Owner ruling OD-S6-DINGGUI08-01 on CW-62 (Option A: strictly +1 loc_ton activation AST vs Option B CONTESTED S1/S2; -1 heuristic permanently non-activating)"
       ]
     },
     {
@@ -885,7 +885,7 @@
         "Replace servedUnder & wire v3Inputs.js"
       ],
       "ownerBlockers": [
-        "Owner S6-D2P8-OPS EXT-01/EXT-04 + S6-D3-NATAL + S6-D2P3-EXT"
+        "Owner S6-D2P8-OPS EXT-01/EXT-04 + S6-D3-NATAL + OD-S6-MULTI-SCHOOL-CONTESTED-01 (intra-W1 shisi_A vs tongyuan_E CONTESTED split)"
       ]
     },
     {
@@ -1138,15 +1138,15 @@
         "MDC-SCOPE006-FORM/1#S6-EXT07-OFFSET"
       ],
       "adversarialConditions": [
-        "CRITICAL CW-62 SEATING DIVERGENCE: catalog encodes [thien_ma+thien_tuong]@menh + loc@+-1 whereas candidate/POS-1 test thien_ma@menh + [thien_tuong+loc_ton]@menh+1 -> DOES_NOT_APPLY; both +1 (1,512) and -1 (864) reachable; scope006FormationReadiness.js ignores ext07Direction"
+        "CW-62 RUNTIME VS PROSE ALIGNMENT: catalog encodes [thien_ma+thien_tuong]@menh + (loc_ton|hoa_loc)@+-1 whereas candidate/POS-1 test thien_ma@menh + [thien_tuong+loc_ton]@menh+1; OD-S6-DINGGUI08-01 Option A sets activation AST strictly to [thien_ma, thien_tuong]@menh AND loc_ton@(menh+1) clockwise (removing -1 & unguarded hoa_loc so CW-64 and Parse-S2 return DOES_NOT_APPLY) and restricts Parse S2/Hoa Loc/-1 Ma-hau to informational editorial disclosure."
       ],
       "neonImplementationSteps": [
-        "Wait for Owner CW-62 syntactic & +1/-1 + bare Loc ruling",
-        "Align catalogW1Ext.js, candidate.authored.json, and POS-1 witness deterministically",
-        "Implement EXT-07 & ext07Direction check, wire v3Inputs.js"
+        "Wait for Owner OD-S6-DINGGUI08-01 ruling (Option A recommended: strict +1 clockwise loc_ton activation predicate)",
+        "Remove offset: -1 and unguarded hoa_loc from W3-DISP-22-DINGGUI_08 runtime AST, switch POS-1 witness to CW-62 (adding CW-64 & S2 negative controls), and check ext07Direction in scope006FormationReadiness.js",
+        "Refresh /2 candidate prose & digest separating activation predicate, Parse S2 alternative context, and non-activating -1 disclosure, then wire v3Inputs.js"
       ],
       "ownerBlockers": [
-        "Owner CW-62 syntactic ruling ([Ma+An]@Menh vs [Loc+An]@+1), +1 vs -1 direction, & bare Loc"
+        "Owner OD-S6-DINGGUI08-01 (activation predicate +1 loc_ton vs Parse S2 alternative vs non-activating -1 disclosure)"
       ]
     },
     {
@@ -1256,11 +1256,11 @@
         "MDC-SCOPE006-FORM/1#S6-D2P8-OPS"
       ],
       "adversarialConditions": [
-        "Adversarial reclassification from ELIGIBLE_AFTER_ADOPTION: v2 candidate has NOT_REVIEWED & SCOPE-006#BARE-LOC-LOC-TON placeholder; v3Inputs.js:2626 still pins v1 WITHHELD; scope006FormationReadiness.js:437 pins D2P-8; requires new Owner S6-D2P3-EXT key"
+        "Adversarial reclassification from ELIGIBLE_AFTER_ADOPTION: v2 candidate has NOT_REVIEWED & SCOPE-006#BARE-LOC-LOC-TON placeholder; v3Inputs.js:2686-2702 still pins v1 WITHHELD; scope006FormationReadiness.js:437 pins D2P-8; requires new Owner S6-D2P3-EXT key"
       ],
       "neonImplementationSteps": [
         "Replace SCOPE-006#BARE-LOC-LOC-TON in v2 candidate after S6-D2P3-EXT adoption",
-        "Update v3Inputs.js:2626 & v3Policy.js:191 to v2 candidate + cohortSha256",
+        "Update v3Inputs.js:2686-2702 & v3Policy.js:191 to v2 candidate + cohortSha256",
         "Clean scope006FormationReadiness.js:437 & submit to fresh C3 review"
       ],
       "ownerBlockers": [
@@ -1556,5 +1556,5 @@
       "promotableWithoutNewDomainOrExternalGate": 0
     }
   },
-  "packageSha256": "d57870204d4fcbc52220aef7bb8dbf2a70522ecfd947daa51058bd89654dc3b2"
+  "packageSha256": "f7427b84c5315fcdff2dc3525e5db3174271eff9236edd58f5f6f0d0f6e6d3e6"
 }
