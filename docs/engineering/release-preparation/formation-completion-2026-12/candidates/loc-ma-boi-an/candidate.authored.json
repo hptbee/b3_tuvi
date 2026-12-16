@@ -16,7 +16,7 @@
     "formationId": "dinggui-08",
     "formationName": "Lộc Mã Bội Ấn",
     "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
-    "definitionDigestV1": "3795f1378526ae760a65ec6fd2b168238cb9d596a28d00c66e8c8534db43373c",
+    "definitionDigestV1": "e3d9e112bff03d3f5ae3c3d999b38ed2d650c4a113b8e81ba996d6cd4c3466fd",
     "tier": "BUCKET_B_SCOPE_006",
     "specId": "SPEC-W3-DINGGUI-08"
   },
@@ -83,15 +83,17 @@
       "polarity": "FAVOURABLE",
       "valence": "FAVOURABLE",
       "passageDigest": "f54b2f35f4e9b150ef8d5941fd01c557e51fe22026d2cd227269d87dca975e20",
-      "definitionDigestV1": "3795f1378526ae760a65ec6fd2b168238cb9d596a28d00c66e8c8534db43373c",
+      "definitionDigestV1": "e3d9e112bff03d3f5ae3c3d999b38ed2d650c4a113b8e81ba996d6cd4c3466fd",
       "comparativeWitnesses": [],
-      "editorialVersion": "p3-w1-dinggui-08-loc-ma-boi-an-vi/1",
+      "editorialVersion": "p3-w1-dinggui-08-loc-ma-boi-an-vi/2",
       "servedUnder": {
         "decisions": [
           "MDC-D2/1#D2-DIGEST",
           "MDC-D2/1#D2-STRUCT",
           "MDC-D2/1#D2-UNIT",
-          "SCOPE-006#EXT-07-OFFSET-AND-BARE-LOC"
+          "MDC-SCOPE006-FORM/2#S6-D2P3-EXT",
+          "MDC-SCOPE006-FORM/2#S6-D2P8-OPS",
+          "MDC-SCOPE006-FORM/2#S6-EXT07-OFFSET"
         ],
         "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c"
       },
@@ -99,10 +101,10 @@
         "paragraphs": [
           "Theo mục Định Quý Cục trong Tử Vi Đẩu Số Toàn Thư, khi Thiên Mã tọa thủ tại cung Mệnh và cung liền trước có Lộc Tồn cùng Thiên Tướng (ấn tinh) đồng cung thì thành cách Lộc Mã Bội Ấn, được xếp vào nhóm quý cách."
         ],
-        "conditionVi": "Cách này áp dụng khi Thiên Mã tọa thủ tại cung Mệnh, đồng thời cung liền kề kế tiếp theo chiều thuận địa chi (phía trước Thiên Mã) có cả Lộc Tồn và Thiên Tướng đồng cung. Quy ước này xác định chữ Lộc là Lộc Tồn và ấn tinh là Thiên Tướng theo ngữ cảnh mục Định Quý Cục.",
+        "conditionVi": "Hồ sơ cấu trúc hiện hành (W3-DISP-22-DINGGUI_08) giữ nguyên trạng thái tranh chấp chưa quyết định (CW-62) gồm bốn nhánh đọc song song: Thiên Mã cùng Thiên Tướng tại Mệnh với Lộc Tồn hoặc Hóa Lộc ở cung kế thuận (cộng 1) hay kế nghịch (trừ 1), và Thiên Mã tại Mệnh với Thiên Tướng cùng Lộc Tồn hoặc Hóa Lộc đồng cung ở cung kế thuận (cộng 1) hay kế nghịch (trừ 1). Hướng đề xuất chờ quyết định chủ sở hữu (OD-S6-DINGGUI08-01 Option A) chỉ kích hoạt thế Thiên Mã và Thiên Tướng tại Mệnh cùng Lộc Tồn ở cung kế thuận (cộng 1); cho tới khi có phê chuẩn chính thức, toàn bộ đơn vị giữ trạng thái bị khóa an toàn và chưa phát hành.",
         "exclusionVi": "Đoạn nguồn mục Định Quý Cục không ghi điều kiện phá cách riêng hay ngoại lệ miễn trừ nào; các trạng thái phá cách, biến cách hoặc cứu giải hiện chưa được xác định từ đoạn nguồn này.",
         "cautionVi": "Đây là lời phân loại quý cách theo mục Định Quý Cục trong Tử Vi Đẩu Số Toàn Thư, hoàn toàn không phải lời khẳng định hay dự báo chắc chắn về chức vị hay tài lộc của một cá nhân cụ thể.",
-        "detailVi": "Nguyên văn mục Định Quý Cục ghi vắn tắt Lộc Mã Bội Ấn là thế phía trước Thiên Mã có Lộc và ấn tinh đồng cung. Trong cấu trúc này, Thiên Mã đặt tại cung Mệnh và cung liền trước có Lộc Tồn cùng Thiên Tướng đồng cung, giữ minh bạch quy ước hướng địa chi và cách định danh Lộc Tồn, Thiên Tướng.",
+        "detailVi": "Nguyên văn mục Định Quý Cục ghi vắn tắt Lộc Mã Bội Ấn là thế phía trước Thiên Mã có Lộc và ấn tinh đồng cung. Do còn tồn tại khác biệt về cú pháp đồng cung của ấn tinh cũng như quy ước chiều thuận (+1) hay nghịch (-1) của chữ Mã tiền và quy ước dùng Lộc Tồn thuần hay Hóa Lộc (S6-D3-NATAL), đặc tả kỹ thuật tách rõ bốn nhánh hồ sơ dưới cơ chế CW-62 không tự chọn bên thắng trước khi chủ sở hữu phê chuẩn OD-S6-DINGGUI08-01.",
         "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh và đứng độc lập song song với các lời luận đơn tinh của Thiên Mã cũng như chính tinh tại cung Mệnh khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
         "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, mục Định Quý Cục, mục Lộc Mã Bội Ấn).",
         "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
@@ -117,7 +119,7 @@
         },
         {
           "field": "conditionVi",
-          "sha256": "42634596e67becc9fb813373844c963dbe84c5561e6d1117340e753a3c90505a",
+          "sha256": "40dcb24d2322dbf62c88dcb18e553f7abddba6780f85435ba302cf3d94ec2c51",
           "sourceIds": [
             "W1-DINGJU-C-38",
             "D2-CONTRACT"
@@ -140,7 +142,7 @@
         },
         {
           "field": "detailVi",
-          "sha256": "318169c75b8f29c11429ac6d81efc9ea3292453d64afaa29a5d3425356d08d75",
+          "sha256": "ea7e65934e068a1a566ef99138ff3550f702f9bc39578d4f22d98706fd8fe9bd",
           "sourceIds": [
             "W1-DINGJU-C-38"
           ]

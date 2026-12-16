@@ -4,7 +4,14 @@
 import { classifyApplicability } from '../interpretationV3/applicability.js';
 import { mergeReadings, capBySource, isPositive, kleeneOr } from '../formationsV3/status.js';
 import { createHash } from 'node:crypto';
-import { INTERPRETATION_HOLD, PUBLICATION, v2ActiveStagedKeys } from './d245Contracts.js';
+import {
+    INTERPRETATION_HOLD,
+    PUBLICATION,
+    SCOPE006_KEY_SUFFIXES,
+    SCOPE006_V1_KEYS,
+    SCOPE006_V2_KEYS,
+    v2ActiveStagedKeys,
+} from './d245Contracts.js';
 import { DK } from './contracts.js';
 
 const deepFreeze = (v) => { if (v !== null && typeof v === 'object' && !Object.isFrozen(v)) { Object.values(v).forEach(deepFreeze); Object.freeze(v); } return v; };
@@ -41,92 +48,337 @@ const canonicalDefDigest = (def) => {
     return definitionDigestV1(def);
 };
 
-export const SCOPE006_DECISION_KEYS = Object.freeze([
-    DK.S6_D2P3_EXT,
-    DK.S6_D2P5_HOIHOP,
-    DK.S6_D2P7_PREFACE,
-    DK.S6_D2P8_OPS,
-    DK.S6_D1_MENH,
-    DK.S6_D3_NATAL,
-    DK.S6_SP01_KONG,
-    DK.S6_EXT07_OFFSET,
-]);
+export const SCOPE006_V1_DECISION_KEYS = SCOPE006_V1_KEYS;
+export const SCOPE006_V2_DECISION_KEYS = SCOPE006_V2_KEYS;
+export const SCOPE006_DECISION_KEYS = SCOPE006_V2_KEYS;
+export const SCOPE006_SUPPORTED_CONTRACT_VERSIONS = Object.freeze([1, 2]);
+const SCOPE006_SUFFIX_SET = new Set(SCOPE006_KEY_SUFFIXES);
+const SCOPE006_CONTRACT_PREFIX = 'MDC-SCOPE006-FORM/';
+
+export function resolveScope006DecisionKey(suffix, contractVersion = 2) {
+    if (!isStr(suffix) || !SCOPE006_SUFFIX_SET.has(suffix)) return null;
+    if (!Number.isInteger(contractVersion) || !SCOPE006_SUPPORTED_CONTRACT_VERSIONS.includes(contractVersion)) return null;
+    return `${SCOPE006_CONTRACT_PREFIX}${contractVersion}#${suffix}`;
+}
+
+export function parseScope006DecisionKey(decisionKey) {
+    if (!isStr(decisionKey) || !decisionKey.startsWith(SCOPE006_CONTRACT_PREFIX)) return null;
+    const rest = decisionKey.slice(SCOPE006_CONTRACT_PREFIX.length);
+    const hashIdx = rest.indexOf('#');
+    if (hashIdx <= 0) return null;
+    const verStr = rest.slice(0, hashIdx);
+    const suffix = rest.slice(hashIdx + 1);
+    if (!/^[1-9]\d*$/.test(verStr)) return null;
+    const contractVersion = Number(verStr);
+    if (!SCOPE006_SUPPORTED_CONTRACT_VERSIONS.includes(contractVersion)) return null;
+    if (!SCOPE006_SUFFIX_SET.has(suffix)) return null;
+    return Object.freeze({ contractVersion, suffix });
+}
 
 export const SCOPE006_BANNED_CONVENTIONS = Object.freeze(['CONV-CHIEU-ZONE', 'CONV-HOP-CHIEU-ZONE']);
 
-/**
- * Exact (definitionId, definitionDigestV1) allowlists per Scope-006 capability key.
- * All 8 Scope-006 keys remain INERT unless active in AUTHORITY_V2 via a genuine pinned record.
- * dinggui-08 (CW-62) is intentionally held out of S6-D2P3-EXT and S6-EXT07-OFFSET pending explicit Owner adjudication.
- */
-export const SCOPE006_KEY_ALLOWLISTS = deepFreeze({
-    [DK.S6_D2P3_EXT]: {
-        'W3-DISP-20-PATTERNS_21': '50568125cc75946dc7ca0e6dc1a9cb8e54ca3dd8d128f0119acad3ef01fff533',
-        'W3-DISP-21-PATTERNS_27': 'a102942432fa022e5068b14f43dc8f4c7a6221774e18147b5b6a14faa779ad53',
-        'W3-DISP-23-DINGGUI_25': '3337c3f6835ac209326fa40181a9a5db59aef61ba5cd64a2b3870c6e1f28f674',
-        'W3-DISP-24-DINGFU_02': '923dd2c708917583a3ea3bcafb655c80c82463586b26d9755cca7cd7cce3a7c5',
-        'W3-PURE-06-DINGFU-03': '838244b8092337f42eb37c62aaac8bea5e9112c13ff40155d7f67688a359d3f8',
-    },
-    [DK.S6_D2P5_HOIHOP]: {
-        'FD-P3-27': 'a39e3b5bb621b6f1aba0df8c7deb5ebf7f5e890cfb69bc961a6ef869100e9170',
-        'FD-06': 'c9714811b304290bb480d3ca90409b366ad02749f9b28c793b0411d4a9805672',
-    },
-    [DK.S6_D2P7_PREFACE]: {
-        'FD-03': 'ddb6ef350f536b8304349d445d5b6655b750c76cfa32a1f35ab026b47b4f8b52',
-        'FD-P3-33': '21c6f26c122365b4ea306871bd76958ee5236af111fdc9e299c882bc3d658ea6',
-        'W3-DISP-24-DINGFU_02': '923dd2c708917583a3ea3bcafb655c80c82463586b26d9755cca7cd7cce3a7c5',
-        'W3-P5B-MINGW1-COMBO_58': 'f01978bf6a28471ae60b196884719956d0816eadfc2fc228fd57f2cc26333e0c',
-    },
-    [DK.S6_D2P8_OPS]: {
-        'W3-GATED-01-COMBO_15': 'eb92adc9429cab4db0aef929d0ce82464d8ce5c220bfc12ddbbc4eb7638a5235',
-        'W3-GATED-02-COMBO_44': '6fd0861b1c04743166cb6265e48bca501464c9e1ece89eaf1bb285efd1ef10be',
-        'W3-GATED-04-DINGGUI-01': 'ad587feb923828bb098d7cf3517bb5d4963008272c6b6ef8dc2b6628e5b6f4ea',
-        'W3-GATED-07-DINGPIN-05': '337006f2a0baac340b65fd156f404c937a3b265fe6ce6fc3fe3513c472c4ba9c',
-        'W3-GATED-09-DINGPIN-08': 'a7f2f96340842f05ad33f42e3271d88dcbb68f2f64a501377c28361c5294fad6',
-        'W3-P5B-MINGW1-COMBO_57': '28062df1caf0e409c74558c6d20c916fc09559281e48ebf7137056f3cca40a84',
-        'W3-P5B-MINGW1-COMBO_58': 'f01978bf6a28471ae60b196884719956d0816eadfc2fc228fd57f2cc26333e0c',
-    },
-    [DK.S6_D1_MENH]: {
-        'W3-GATED-05-DINGGUI-22': 'cba82aac6c4faf416802c4be6b7417dcef3acd88e7b019f17224b71408df573b',
-        'W3-GATED-08-DINGPIN-06': '194b8c0df144001b639f7e6e105e1a48247d908190f1e2413ef436cbeb90f0b9',
-        'W3-P5B-MINGW1-COMBO_58': 'f01978bf6a28471ae60b196884719956d0816eadfc2fc228fd57f2cc26333e0c',
-    },
-    [DK.S6_D3_NATAL]: {
-        'W3-GATED-01-COMBO_15': 'eb92adc9429cab4db0aef929d0ce82464d8ce5c220bfc12ddbbc4eb7638a5235',
-        'W3-GATED-02-COMBO_44': '6fd0861b1c04743166cb6265e48bca501464c9e1ece89eaf1bb285efd1ef10be',
-        'W3-GATED-05-DINGGUI-22': 'cba82aac6c4faf416802c4be6b7417dcef3acd88e7b019f17224b71408df573b',
-        'W3-GATED-09-DINGPIN-08': 'a7f2f96340842f05ad33f42e3271d88dcbb68f2f64a501377c28361c5294fad6',
-        'W3-DISP-23-DINGGUI_25': '3337c3f6835ac209326fa40181a9a5db59aef61ba5cd64a2b3870c6e1f28f674',
-        'W3-P5B-MINGW1-COMBO_57': '28062df1caf0e409c74558c6d20c916fc09559281e48ebf7137056f3cca40a84',
-        'W3-P5B-MINGW1-COMBO_58': 'f01978bf6a28471ae60b196884719956d0816eadfc2fc228fd57f2cc26333e0c',
-    },
-    [DK.S6_SP01_KONG]: {
-        'W3-GATED-03-COMBO_45': '7b771e66a40c5c0d8805faf7ea12cbe9d133eb50b01e0f8f2129eb10d08f0de9',
-        'W3-GATED-04-DINGGUI-01': 'ad587feb923828bb098d7cf3517bb5d4963008272c6b6ef8dc2b6628e5b6f4ea',
-        'W3-GATED-06-DINGPIN-01': '4abe93d75d5792dca7014e48a30b2245f9fd078fc6f650770617e10354b709d5',
-    },
-    [DK.S6_EXT07_OFFSET]: {
-        'W3-DISP-24-DINGFU_02': '923dd2c708917583a3ea3bcafb655c80c82463586b26d9755cca7cd7cce3a7c5',
-    },
+const SCOPE006_CATEGORY_B = 'CATEGORY_B_DELEGATED';
+const SCOPE006_CATEGORY_C = 'CATEGORY_C_SUBSTANTIVE_OWNER';
+
+const scope006Profile = (definitionId, formationId, definitionDigestV1Value, category, requiredSuffixes, requiredSubstantiveOwnerDecisions = [], allowlisted = true) => ({
+    definitionId,
+    formationId,
+    definitionDigestV1: definitionDigestV1Value,
+    category,
+    allowlisted,
+    requiredSuffixes,
+    requiredSubstantiveOwnerDecisions,
 });
 
+/**
+ * Exact 29 Scope-006 definition profiles synchronized 1-to-1 with MDC-SCOPE006-FORM/2:
+ * - Category-B Delegated (15): allowlisted in SCOPE006_V2_KEY_ALLOWLISTS (0 substantive Owner decisions beyond OD-DEL-CARBON-PHASE5A-01).
+ * - Category-C Substantive Owner-Gated (14): held in SCOPE006_V2_SUBSTANTIVE_OWNER_GATED (NEVER in delegated allowlists).
+ * dinggui-08 (W3-DISP-22-DINGGUI_08 / CW-62) stays allowlisted: false pending explicit Owner adjudication (OD-S6-DINGGUI08-01).
+ */
+export const SCOPE006_DEFINITION_PROFILES = deepFreeze({
+    // ---- Category-B Delegated (15) ------------------------------------------------------------------------
+    'FD-03': scope006Profile('FD-03', 'combo_36', 'ddb6ef350f536b8304349d445d5b6655b750c76cfa32a1f35ab026b47b4f8b52', SCOPE006_CATEGORY_B, ['S6-D2P7-PREFACE']),
+    'FD-P3-33': scope006Profile('FD-P3-33', 'combo_33', '21c6f26c122365b4ea306871bd76958ee5236af111fdc9e299c882bc3d658ea6', SCOPE006_CATEGORY_B, ['S6-D2P7-PREFACE', 'S6-D2P8-OPS', 'S6-D3-NATAL']),
+    'W3-GATED-09-DINGPIN-08': scope006Profile('W3-GATED-09-DINGPIN-08', 'dingpin-08', 'a7f2f96340842f05ad33f42e3271d88dcbb68f2f64a501377c28361c5294fad6', SCOPE006_CATEGORY_B, ['S6-D2P8-OPS', 'S6-D3-NATAL']),
+    'FD-P3-06': scope006Profile('FD-P3-06', 'combo_06', 'b4ee569b68590cd9ded44d2236178226b09dbc87cee9e136afc9467c58f1421b', SCOPE006_CATEGORY_B, ['S6-D2P3-EXT', 'S6-D2P7-PREFACE', 'S6-D2P8-OPS', 'S6-SP01-KONG']),
+    'FD-04': scope006Profile('FD-04', 'combo_09', '7dba51cab569f0e8d61bfc3680311bf80df91abf22ba10ac170ec26a669185de', SCOPE006_CATEGORY_B, ['S6-D2P7-PREFACE', 'S6-D2P8-OPS', 'S6-SP01-KONG']),
+    'W3-GATED-03-COMBO_45': scope006Profile('W3-GATED-03-COMBO_45', 'combo_45', '55704730bccb9da05ed58a1d9c2ec40a66a1edbf30e3076ba37b5193b6d9422a', SCOPE006_CATEGORY_B, ['S6-D2P8-OPS', 'S6-SP01-KONG']),
+    'W3-GATED-05-DINGGUI-22': scope006Profile('W3-GATED-05-DINGGUI-22', 'dinggui-22', 'cba82aac6c4faf416802c4be6b7417dcef3acd88e7b019f17224b71408df573b', SCOPE006_CATEGORY_B, ['S6-D2P8-OPS', 'S6-D1-MENH', 'S6-D3-NATAL']),
+    'W3-GATED-06-DINGPIN-01': scope006Profile('W3-GATED-06-DINGPIN-01', 'dingpin-01', '4abe93d75d5792dca7014e48a30b2245f9fd078fc6f650770617e10354b709d5', SCOPE006_CATEGORY_B, ['S6-D2P8-OPS', 'S6-SP01-KONG']),
+    'W3-GATED-07-DINGPIN-05': scope006Profile('W3-GATED-07-DINGPIN-05', 'dingpin-05', '337006f2a0baac340b65fd156f404c937a3b265fe6ce6fc3fe3513c472c4ba9c', SCOPE006_CATEGORY_B, ['S6-D2P8-OPS']),
+    'W3-GATED-08-DINGPIN-06': scope006Profile('W3-GATED-08-DINGPIN-06', 'dingpin-06', '194b8c0df144001b639f7e6e105e1a48247d908190f1e2413ef436cbeb90f0b9', SCOPE006_CATEGORY_B, ['S6-D2P8-OPS', 'S6-D1-MENH']),
+    'W3-DISP-20-PATTERNS_21': scope006Profile('W3-DISP-20-PATTERNS_21', 'patterns-21', '50568125cc75946dc7ca0e6dc1a9cb8e54ca3dd8d128f0119acad3ef01fff533', SCOPE006_CATEGORY_B, ['S6-D2P3-EXT', 'S6-D2P8-OPS']),
+    'W3-DISP-21-PATTERNS_27': scope006Profile('W3-DISP-21-PATTERNS_27', 'patterns-27', 'a102942432fa022e5068b14f43dc8f4c7a6221774e18147b5b6a14faa779ad53', SCOPE006_CATEGORY_B, ['S6-D2P3-EXT', 'S6-D2P8-OPS']),
+    'W3-GATED-02-COMBO_44': scope006Profile('W3-GATED-02-COMBO_44', 'combo_44', '6fd0861b1c04743166cb6265e48bca501464c9e1ece89eaf1bb285efd1ef10be', SCOPE006_CATEGORY_B, ['S6-D2P8-OPS', 'S6-D3-NATAL']),
+    'W3-W1-COMBO_57': scope006Profile('W3-W1-COMBO_57', 'combo_57', '4739e1f3d6906238948d11a3368ad71cba51696c19774d9c8850b61d288f26f3', SCOPE006_CATEGORY_B, ['S6-D2P8-OPS', 'S6-D3-NATAL']),
+    'W3-W1-COMBO_58': scope006Profile('W3-W1-COMBO_58', 'combo_58', 'fcdcabad9fd33a0fbd89d8e90dc1ee22c929fff001ec6e39417e4bb05dd78a5a', SCOPE006_CATEGORY_B, ['S6-D2P7-PREFACE', 'S6-D2P8-OPS', 'S6-D1-MENH', 'S6-D3-NATAL']),
+
+    // ---- Category-C Substantive Owner-Gated (14) ---------------------------------------------------------
+    'FD-01': scope006Profile('FD-01', 'combo_01', '4fba298ee31d1716faa584568f65b85de8f70ff48fcd8f627b64996fe8c9f688', SCOPE006_CATEGORY_C, ['S6-D2P3-EXT', 'S6-D2P7-PREFACE', 'S6-D2P8-OPS'], ['OD-S6-PREFACE-BREAKERS-01']),
+    'FD-06': scope006Profile('FD-06', 'combo_03', 'c9714811b304290bb480d3ca90409b366ad02749f9b28c793b0411d4a9805672', SCOPE006_CATEGORY_C, ['S6-D2P5-HOIHOP'], ['OD-S6-HOIHOP-01']),
+    'W3-GATED-01-COMBO_15': scope006Profile('W3-GATED-01-COMBO_15', 'combo_15', '177824e88fa6a2cdda0eb4faf9a56f504e7cc9a7d07efbb14e18afd9c378cd98', SCOPE006_CATEGORY_C, ['S6-D2P3-EXT', 'S6-D2P8-OPS', 'S6-D3-NATAL'], ['OD-S6-MULTI-SCHOOL-CONTESTED-01']),
+    'FD-P3-19': scope006Profile('FD-P3-19', 'combo_19', 'd41d3beeb94e4f0a4d9afbae682d91bf2a617a9dd5b42e578c2855ddf3a15212', SCOPE006_CATEGORY_C, ['S6-D2P3-EXT', 'S6-D2P8-OPS'], ['OD-S6-COMBO19-ANCHOR-01']),
+    'FD-P3-25': scope006Profile('FD-P3-25', 'combo_25', '52d2880934f88ea43898294e74f4f9ced2a6ae1a74ec714ed02442c67a2a0c40', SCOPE006_CATEGORY_C, ['S6-D2P3-EXT', 'S6-D2P8-OPS', 'S6-D3-NATAL'], ['OD-S6-BARE-LOC-01']),
+    'FD-P3-27': scope006Profile('FD-P3-27', 'combo_27', 'a39e3b5bb621b6f1aba0df8c7deb5ebf7f5e890cfb69bc961a6ef869100e9170', SCOPE006_CATEGORY_C, ['S6-D2P3-EXT', 'S6-D2P5-HOIHOP', 'S6-D2P7-PREFACE'], ['OD-S6-HOIHOP-01', 'OD-S6-PREFACE-BREAKERS-01']),
+    'W3-GATED-04-DINGGUI-01': scope006Profile('W3-GATED-04-DINGGUI-01', 'dinggui-01', '7ea6932d27030915498f5b8f23c040cb7932e9ca157d13263d073c96b20644c0', SCOPE006_CATEGORY_C, ['S6-D2P7-PREFACE', 'S6-D2P8-OPS', 'S6-SP01-KONG'], ['OD-S6-PREFACE-BREAKERS-01']),
+    'W3-DISP-22-DINGGUI_08': scope006Profile('W3-DISP-22-DINGGUI_08', 'dinggui-08', 'e3d9e112bff03d3f5ae3c3d999b38ed2d650c4a113b8e81ba996d6cd4c3466fd', SCOPE006_CATEGORY_C, ['S6-D2P3-EXT', 'S6-D2P8-OPS', 'S6-EXT07-OFFSET'], ['OD-S6-DINGGUI08-01'], false),
+    'W3-DISP-23-DINGGUI_25': scope006Profile('W3-DISP-23-DINGGUI_25', 'dinggui-25', '3337c3f6835ac209326fa40181a9a5db59aef61ba5cd64a2b3870c6e1f28f674', SCOPE006_CATEGORY_C, ['S6-D2P3-EXT', 'S6-D2P8-OPS', 'S6-D3-NATAL'], ['OD-S6-MULTI-SCHOOL-CONTESTED-01']),
+    'W3-DISP-24-DINGFU_02': scope006Profile('W3-DISP-24-DINGFU_02', 'dingfu-02', '923dd2c708917583a3ea3bcafb655c80c82463586b26d9755cca7cd7cce3a7c5', SCOPE006_CATEGORY_C, ['S6-D2P3-EXT', 'S6-D2P7-PREFACE', 'S6-D2P8-OPS', 'S6-EXT07-OFFSET'], ['OD-S6-MULTI-SCHOOL-CONTESTED-01', 'OD-S6-PREFACE-BREAKERS-01']),
+    'W3-PURE-06-DINGFU-03': scope006Profile('W3-PURE-06-DINGFU-03', 'dingfu-03', '838244b8092337f42eb37c62aaac8bea5e9112c13ff40155d7f67688a359d3f8', SCOPE006_CATEGORY_C, ['S6-D2P3-EXT', 'S6-D2P8-OPS'], ['OD-S6-BARE-LOC-01']),
+    'FD-V05A': scope006Profile('FD-V05A', 'combo_05', '1426bc310accbdc34912eb4270187b99257ee333efa421c0a61f8792b3af8fed', SCOPE006_CATEGORY_C, ['S6-D2P3-EXT', 'S6-D2P7-PREFACE', 'S6-D2P8-OPS', 'S6-SP01-KONG'], ['OD-S6-MULTI-SCHOOL-CONTESTED-01']),
+    'FD-V11A': scope006Profile('FD-V11A', 'combo_11', 'b69defc831ef6cf5b6788b77fc392468f65c2f43dc05baf547aa546c81f0198e', SCOPE006_CATEGORY_C, ['S6-D2P3-EXT', 'S6-D2P7-PREFACE', 'S6-D2P8-OPS', 'S6-SP01-KONG'], ['OD-S6-MULTI-SCHOOL-CONTESTED-01']),
+    'FD-V38B': scope006Profile('FD-V38B', 'combo_38', '531814c1ffe276054d73d36086634d9d5348a225a520adea70f6cbbfefa4e17a', SCOPE006_CATEGORY_C, ['S6-D2P3-EXT', 'S6-D2P7-PREFACE', 'S6-D2P8-OPS', 'S6-SP01-KONG'], ['OD-S6-MULTI-SCHOOL-CONTESTED-01']),
+});
+
+function buildScope006DelegatedAllowlists(contractVersion) {
+    const out = {};
+    for (const suffix of SCOPE006_KEY_SUFFIXES) {
+        const key = resolveScope006DecisionKey(suffix, contractVersion);
+        const entries = {};
+        for (const profile of Object.values(SCOPE006_DEFINITION_PROFILES)) {
+            if (
+                profile.category === SCOPE006_CATEGORY_B
+                && profile.allowlisted !== false
+                && profile.requiredSuffixes.includes(suffix)
+            ) {
+                entries[profile.definitionId] = profile.definitionDigestV1;
+            }
+        }
+        out[key] = entries;
+    }
+    return deepFreeze(out);
+}
+
+function buildScope006SubstantiveOwnerGated(contractVersion) {
+    const out = {};
+    for (const suffix of SCOPE006_KEY_SUFFIXES) {
+        const key = resolveScope006DecisionKey(suffix, contractVersion);
+        const entries = {};
+        for (const profile of Object.values(SCOPE006_DEFINITION_PROFILES)) {
+            if (profile.category === SCOPE006_CATEGORY_C && profile.requiredSuffixes.includes(suffix)) {
+                entries[profile.definitionId] = {
+                    formationId: profile.formationId,
+                    definitionDigestV1: profile.definitionDigestV1,
+                    allowlisted: profile.allowlisted,
+                    requiredSubstantiveOwnerDecisions: [...profile.requiredSubstantiveOwnerDecisions],
+                };
+            }
+        }
+        out[key] = entries;
+    }
+    return deepFreeze(out);
+}
+
+/**
+ * Exact (definitionId, definitionDigestV1) allowlists per Scope-006 capability key strictly for the 15 Category-B delegated
+ * formations (zero Category-C entries mixed into delegated allowlists). All 8 keys remain INERT until genuine AUTHORITY_V2 adoption.
+ */
+export const SCOPE006_V1_KEY_ALLOWLISTS = buildScope006DelegatedAllowlists(1);
+export const SCOPE006_V2_KEY_ALLOWLISTS = buildScope006DelegatedAllowlists(2);
+export const SCOPE006_KEY_ALLOWLISTS = SCOPE006_V2_KEY_ALLOWLISTS;
+
+/**
+ * Separate table holding the 14 Category-C substantive Owner-gated Scope-006 definitions per capability key.
+ * None of these can authorize under MDC-SCOPE006-FORM/2 alone without their named requiredSubstantiveOwnerDecisions (OD-S6-*).
+ */
+export const SCOPE006_V1_SUBSTANTIVE_OWNER_GATED = buildScope006SubstantiveOwnerGated(1);
+export const SCOPE006_V2_SUBSTANTIVE_OWNER_GATED = buildScope006SubstantiveOwnerGated(2);
+export const SCOPE006_SUBSTANTIVE_OWNER_GATED = SCOPE006_V2_SUBSTANTIVE_OWNER_GATED;
+
+const toStringSet = (val) => {
+    if (val instanceof Set) return new Set([...val].filter(isStr));
+    if (Array.isArray(val)) return new Set(val.filter(isStr));
+    return new Set();
+};
+
+function collectScope006InvariantReasons({
+    definition,
+    ops,
+    conventions,
+    usage,
+    markersKnown,
+    brContest,
+    nonMenhBrightness,
+    hasBreakingOrBeneficUndefinedSet,
+    isD5TuTuc,
+}) {
+    const reasons = [];
+    for (const banned of SCOPE006_BANNED_CONVENTIONS) {
+        if (ops.has(`convention:${banned}`) || (Array.isArray(conventions) && conventions.includes(banned))) {
+            reasons.push(`CONVENTION_PERMANENTLY_UNAPPROVED:${banned}`);
+        }
+    }
+    if (hasBreakingOrBeneficUndefinedSet) reasons.push('UNDEFINED_SET_BREAKING_OR_BENEFIC_BLOCKED');
+    if (brContest) reasons.push('BR_CONTEST_UNRESOLVED');
+    if (nonMenhBrightness) reasons.push('NON_MENH_BRIGHTNESS_BLOCKED');
+    if (markersKnown !== true) reasons.push('MARKERS_KNOWN_FALSE');
+    if (isD5TuTuc || ops.has('no_major') || definition?.formationId === 'combo_32' || definition?.definitionId === 'FD-02') {
+        reasons.push('D5_TU_TUC_OUT_OF_SCOPE');
+    }
+    if (usage !== 'source_bound' || (definition?.usage !== undefined && definition.usage !== 'source_bound')) {
+        reasons.push('USAGE_NOT_SOURCE_BOUND');
+    }
+    return reasons;
+}
+
+/**
+ * Pure policy evaluator for Scope-006 gate requirements. Does NOT verify a live authority capability
+ * (`inertEvaluationOnly: true`, `authorityCapabilityVerified: false`). Enforces digest match, single-version
+ * conjunction over ALL requiredSuffixes, Category-B vs Category-C substantive Owner gates, and fail-closed invariants.
+ */
+export function evaluateScope006GatePolicy({
+    definition,
+    activeV2Keys = new Set(),
+    activeSubstantiveOwnerDecisions = new Set(),
+    contractVersion = 2,
+    markersKnown = false,
+    brContest = false,
+    nonMenhBrightness = false,
+    hasBreakingOrBeneficUndefinedSet = false,
+    isD5TuTuc = false,
+    conventions = [],
+    usage = 'source_bound',
+} = {}) {
+    const keySet = toStringSet(activeV2Keys);
+    const ownerDecisionSet = toStringSet(activeSubstantiveOwnerDecisions);
+    const ops = opsOf([
+        definition?.condition ?? null,
+        definition?.exclusion ?? null,
+        definition?.readings ?? [],
+        definition?.exclusions ?? [],
+        definition?.schoolProfiles ?? null,
+    ]);
+    const failClosedReasons = collectScope006InvariantReasons({
+        definition,
+        ops,
+        conventions,
+        usage,
+        markersKnown,
+        brContest,
+        nonMenhBrightness,
+        hasBreakingOrBeneficUndefinedSet,
+        isD5TuTuc,
+    });
+
+    const validVersion = Number.isInteger(contractVersion) && SCOPE006_SUPPORTED_CONTRACT_VERSIONS.includes(contractVersion);
+    if (!validVersion) {
+        failClosedReasons.push('UNSUPPORTED_SCOPE006_CONTRACT_VERSION');
+    }
+
+    const activeScope006Versions = new Set();
+    for (const k of keySet) {
+        const parsed = parseScope006DecisionKey(k);
+        if (parsed) activeScope006Versions.add(parsed.contractVersion);
+    }
+    const crossVersionMixed = activeScope006Versions.size > 1;
+    if (crossVersionMixed) {
+        failClosedReasons.push('SCOPE006_CROSS_VERSION_MIXING');
+    }
+
+    const defId = isStr(definition?.definitionId) ? definition.definitionId : null;
+    const defDigest = definition && typeof definition === 'object' ? canonicalDefDigest(definition) : null;
+    const profile = defId && Object.hasOwn(SCOPE006_DEFINITION_PROFILES, defId)
+        ? SCOPE006_DEFINITION_PROFILES[defId]
+        : null;
+
+    if (!definition || typeof definition !== 'object' || !defId) {
+        failClosedReasons.push('DEFINITION_INVALID');
+    } else if (!profile) {
+        failClosedReasons.push('DEFINITION_NOT_IN_SCOPE006_PROFILES');
+    }
+
+    const allowlisted = profile ? profile.allowlisted !== false : false;
+    if (profile && !allowlisted) {
+        failClosedReasons.push('DEFINITION_NOT_ALLOWLISTED');
+    }
+
+    const digestMatched = Boolean(profile && defDigest && defDigest === profile.definitionDigestV1);
+    if (profile && !digestMatched) {
+        failClosedReasons.push('DEFINITION_DIGEST_MISMATCH');
+    }
+
+    const requiredSuffixes = profile ? [...profile.requiredSuffixes] : [];
+    const requiredKeys = profile && validVersion
+        ? requiredSuffixes.map((s) => resolveScope006DecisionKey(s, contractVersion))
+        : [];
+    const missingRequiredKeys = profile
+        ? (validVersion
+            ? requiredKeys.filter((k) => !keySet.has(k))
+            : requiredSuffixes.map((s) => `${SCOPE006_CONTRACT_PREFIX}${String(contractVersion)}#${s}`))
+        : [];
+    if (missingRequiredKeys.length > 0) {
+        failClosedReasons.push('REQUIRED_SCOPE006_KEYS_MISSING');
+    }
+
+    const requiredSubstantiveOwnerDecisions = profile ? [...profile.requiredSubstantiveOwnerDecisions] : [];
+    const missingSubstantiveOwnerDecisions = requiredSubstantiveOwnerDecisions.filter((d) => !ownerDecisionSet.has(d));
+    if (missingSubstantiveOwnerDecisions.length > 0) {
+        failClosedReasons.push('SUBSTANTIVE_OWNER_DECISIONS_MISSING');
+    }
+
+    const authorized = Boolean(
+        profile
+        && validVersion
+        && !crossVersionMixed
+        && allowlisted
+        && digestMatched
+        && missingRequiredKeys.length === 0
+        && missingSubstantiveOwnerDecisions.length === 0
+        && failClosedReasons.length === 0,
+    );
+
+    return deepFreeze({
+        inertEvaluationOnly: true,
+        authorityCapabilityVerified: false,
+        contractVersion,
+        definitionId: defId,
+        formationId: isStr(definition?.formationId) ? definition.formationId : null,
+        definitionDigestV1: defDigest,
+        expectedDigestV1: profile?.definitionDigestV1 ?? null,
+        digestMatched,
+        category: profile?.category ?? null,
+        allowlisted,
+        crossVersionMixed,
+        requiredSuffixes,
+        requiredKeys,
+        missingRequiredKeys,
+        requiredSubstantiveOwnerDecisions,
+        missingSubstantiveOwnerDecisions,
+        authorized,
+        failClosedReasons: uniq(failClosedReasons),
+        publication: PUBLICATION,
+        interpretation: INTERPRETATION_HOLD,
+        interpretationAllowed: false,
+    });
+}
+
 export function isScope006CapabilityAuthorized(decisionKey, definition, authority = null, ctx = {}) {
-    if (!SCOPE006_DECISION_KEYS.includes(decisionKey)) return false;
+    const parsed = parseScope006DecisionKey(decisionKey);
+    if (!parsed) return false;
     if (!definition || typeof definition !== 'object' || !isStr(definition.definitionId)) return false;
-    if (ctx.usage !== undefined && ctx.usage !== 'source_bound') return false;
-    if (definition.usage !== undefined && definition.usage !== 'source_bound') return false;
-    if (ctx.isD5TuTuc === true || definition.formationId === 'combo_32' || definition.definitionId === 'FD-02') return false;
-    if (ctx.brContest === true || ctx.nonMenhBrightness === true || ctx.hasBreakingOrBeneficUndefinedSet === true) return false;
-    if (decisionKey === DK.S6_SP01_KONG && ctx.markersKnown !== true) return false;
-    const convs = Array.isArray(ctx.conventions) ? ctx.conventions : [];
-    if (convs.some((c) => SCOPE006_BANNED_CONVENTIONS.includes(c))) return false;
-    const ops = opsOf([definition.condition ?? null, definition.exclusion ?? null, definition.readings ?? [], definition.exclusions ?? [], definition.schoolProfiles ?? null]);
-    for (const banned of SCOPE006_BANNED_CONVENTIONS) if (ops.has(`convention:${banned}`)) return false;
-    if (!v2ActiveStagedKeys(authority).has(decisionKey)) return false;
-    const table = SCOPE006_KEY_ALLOWLISTS[decisionKey];
-    const expected = Object.hasOwn(table, definition.definitionId) ? table[definition.definitionId] : null;
-    if (!expected) return false;
-    return canonicalDefDigest(definition) === expected;
+    const profile = Object.hasOwn(SCOPE006_DEFINITION_PROFILES, definition.definitionId)
+        ? SCOPE006_DEFINITION_PROFILES[definition.definitionId]
+        : null;
+    if (!profile || profile.category !== SCOPE006_CATEGORY_B || profile.allowlisted === false) return false;
+    if (!profile.requiredSuffixes.includes(parsed.suffix)) return false;
+
+    const safeCtx = ctx && typeof ctx === 'object' ? ctx : {};
+    const activeKeys = v2ActiveStagedKeys(authority);
+    const policy = evaluateScope006GatePolicy({
+        definition,
+        activeV2Keys: activeKeys,
+        activeSubstantiveOwnerDecisions: activeKeys,
+        contractVersion: parsed.contractVersion,
+        markersKnown: safeCtx.markersKnown === true,
+        brContest: safeCtx.brContest === true,
+        nonMenhBrightness: safeCtx.nonMenhBrightness === true,
+        hasBreakingOrBeneficUndefinedSet: safeCtx.hasBreakingOrBeneficUndefinedSet === true,
+        isD5TuTuc: safeCtx.isD5TuTuc === true,
+        conventions: Array.isArray(safeCtx.conventions) ? safeCtx.conventions : [],
+        usage: safeCtx.usage === undefined ? 'source_bound' : safeCtx.usage,
+    });
+    return policy.authorized === true;
 }
 
 export function evaluateScope006AuthorityGates({
@@ -142,24 +394,36 @@ export function evaluateScope006AuthorityGates({
 } = {}) {
     const activeKeys = v2ActiveStagedKeys(authority);
     const ops = opsOf([definition?.condition ?? null, definition?.exclusion ?? null, definition?.readings ?? [], definition?.exclusions ?? [], definition?.schoolProfiles ?? null]);
-    const failClosedReasons = [];
-    for (const banned of SCOPE006_BANNED_CONVENTIONS) {
-        if (ops.has(`convention:${banned}`) || (Array.isArray(conventions) && conventions.includes(banned))) {
-            failClosedReasons.push(`CONVENTION_PERMANENTLY_UNAPPROVED:${banned}`);
+    const failClosedReasons = collectScope006InvariantReasons({
+        definition,
+        ops,
+        conventions,
+        usage,
+        markersKnown,
+        brContest,
+        nonMenhBrightness,
+        hasBreakingOrBeneficUndefinedSet,
+        isD5TuTuc,
+    });
+    const defId = isStr(definition?.definitionId) ? definition.definitionId : null;
+    const defDigest = definition ? canonicalDefDigest(definition) : null;
+    const profile = defId && Object.hasOwn(SCOPE006_DEFINITION_PROFILES, defId)
+        ? SCOPE006_DEFINITION_PROFILES[defId]
+        : null;
+    if (profile?.category === SCOPE006_CATEGORY_C) {
+        for (const od of profile.requiredSubstantiveOwnerDecisions) {
+            failClosedReasons.push(`CATEGORY_C_OWNER_DECISION_REQUIRED:${od}`);
         }
     }
-    if (hasBreakingOrBeneficUndefinedSet) failClosedReasons.push('UNDEFINED_SET_BREAKING_OR_BENEFIC_BLOCKED');
-    if (brContest) failClosedReasons.push('BR_CONTEST_UNRESOLVED');
-    if (nonMenhBrightness) failClosedReasons.push('NON_MENH_BRIGHTNESS_BLOCKED');
-    if (markersKnown !== true) failClosedReasons.push('MARKERS_KNOWN_FALSE');
-    if (isD5TuTuc || ops.has('no_major') || definition?.formationId === 'combo_32' || definition?.definitionId === 'FD-02') {
-        failClosedReasons.push('D5_TU_TUC_OUT_OF_SCOPE');
-    }
     const perKey = {};
-    for (const k of SCOPE006_DECISION_KEYS) {
-        const allowlisted = isStr(definition?.definitionId)
-            && Object.hasOwn(SCOPE006_KEY_ALLOWLISTS[k], definition.definitionId)
-            && canonicalDefDigest(definition) === SCOPE006_KEY_ALLOWLISTS[k][definition.definitionId];
+    for (const k of [...SCOPE006_V1_KEYS, ...SCOPE006_V2_KEYS]) {
+        const parsed = parseScope006DecisionKey(k);
+        const table = parsed.contractVersion === 1 ? SCOPE006_V1_KEY_ALLOWLISTS[k] : SCOPE006_V2_KEY_ALLOWLISTS[k];
+        const allowlisted = Boolean(
+            defId
+            && Object.hasOwn(table, defId)
+            && defDigest === table[defId],
+        );
         const keyActive = activeKeys.has(k);
         const authorized = isScope006CapabilityAuthorized(k, definition, authority, {
             markersKnown,
@@ -172,13 +436,26 @@ export function evaluateScope006AuthorityGates({
         });
         perKey[k] = { keyActive, allowlisted, authorized };
     }
-    const anyAuthorized = Object.values(perKey).some((x) => x.authorized);
+    const policyV2 = evaluateScope006GatePolicy({
+        definition,
+        activeV2Keys: activeKeys,
+        activeSubstantiveOwnerDecisions: activeKeys,
+        contractVersion: 2,
+        markersKnown,
+        brContest,
+        nonMenhBrightness,
+        hasBreakingOrBeneficUndefinedSet,
+        isD5TuTuc,
+        conventions,
+        usage,
+    });
     return deepFreeze({
-        definitionId: isStr(definition?.definitionId) ? definition.definitionId : null,
-        definitionDigestV1: definition ? canonicalDefDigest(definition) : null,
-        authorized: anyAuthorized && failClosedReasons.length === 0,
+        definitionId: defId,
+        definitionDigestV1: defDigest,
+        category: profile?.category ?? null,
+        authorized: policyV2.authorized === true && failClosedReasons.length === 0,
         perKey,
-        failClosedReasons: uniq(failClosedReasons),
+        failClosedReasons: uniq([...failClosedReasons, ...policyV2.failClosedReasons]),
         publication: PUBLICATION,
         interpretation: INTERPRETATION_HOLD,
         interpretationAllowed: false,

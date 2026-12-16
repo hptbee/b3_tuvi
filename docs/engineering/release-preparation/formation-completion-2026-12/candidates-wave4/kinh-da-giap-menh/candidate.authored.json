@@ -12,13 +12,16 @@
     "model": "gemini-4-argon-high"
   },
   "definitionRef": {
-    "definitionId": "FD-P58",
+    "definitionId": "W3-W1-COMBO_58",
     "formationId": "combo_58",
     "formationName": "Kình Đà Giáp Mệnh",
-    "catalogPath": "backend/src/knowledge/semantics/formationsV3/definitions.js",
-    "definitionDigestV1": "46e7cd0b41b8b53da5115c700cc3a0598879fc82b19c9987dd089892b4b4c3d4",
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+    "definitionDigestV1": "fcdcabad9fd33a0fbd89d8e90dc1ee22c929fff001ec6e39417e4bb05dd78a5a",
     "tier": "BUCKET_C_BEYOND_34_W1_MINGSOURCE",
-    "catalogUsageNote": "FD-P58 in definitions.js is unsourced_peer for Tân Biên (OD-SRC-TB-01); this candidate grounds strictly in Ming Toàn Thư W1 w1_shisi_B.txt:26-30 pending dedicated W1 source_bound definition and D-3 Hóa Kỵ + D-1/D2P-7 Lộc Tồn rescue rulings."
+    "catalogUsageNote": "Historical unsourced peer FD-P58 and FREL-01 in definitions.js remain byte-identical per OD-SRC-TB-01; this candidate binds the additive Ming W1 source_bound definition W3-W1-COMBO_58 in catalogW1Ext.js (Hoa Ky @ Menh + held Loc Ton M/V and Cat Tinh exception).",
+    "historicalDefinitionPreserved": "FD-P58",
+    "historicalDefinitionDigestV1": "46e7cd0b41b8b53da5115c700cc3a0598879fc82b19c9987dd089892b4b4c3d4",
+    "relationPreserved": "FREL-01 (LIVE_PEER of FD-01, UNRESOLVED_SOURCE_DISAGREEMENT)"
   },
   "sources": [
     {
@@ -73,7 +76,7 @@
     {
       "candidateId": "W4-W1-combo_58",
       "unitId": "P3:formation:kinh_da_giap_menh:1",
-      "definitionId": "FD-P58",
+      "definitionId": "W3-W1-COMBO_58",
       "formationId": "combo_58",
       "formationName": "Kình Đà Giáp Mệnh",
       "scope": "FORMATION",
@@ -89,18 +92,20 @@
       "polarity": "MIXED_CONDITIONAL",
       "valence": "ADVERSE",
       "passageDigest": "f89951e7c107142f30daa6778836b2c64da6bdfeb3ba5e977234c8c380f94bad",
-      "definitionDigestV1": "46e7cd0b41b8b53da5115c700cc3a0598879fc82b19c9987dd089892b4b4c3d4",
+      "definitionDigestV1": "fcdcabad9fd33a0fbd89d8e90dc1ee22c929fff001ec6e39417e4bb05dd78a5a",
       "comparativeWitnesses": [
         "COMP-W1-TONGYUAN-E-138"
       ],
-      "editorialVersion": "p3-w4-w1-combo-58-kinh-da-giap-menh-vi/1",
+      "editorialVersion": "p3-w4-w1-combo-58-kinh-da-giap-menh-vi/2",
       "servedUnder": {
         "decisions": [
           "MDC-D2/1#D2-DIGEST",
           "MDC-D2/1#D2-STRUCT",
           "MDC-D2/1#D2-UNIT",
-          "BEYOND_34#W1-SOURCE-BOUND-PROMOTION",
-          "BEYOND_34#D3-HOA-KY-AND-D1-LOC-TON-RESCUE"
+          "MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE",
+          "MDC-SCOPE006-FORM/2#S6-D2P8-OPS",
+          "MDC-SCOPE006-FORM/2#S6-D1-MENH",
+          "MDC-SCOPE006-FORM/2#S6-D3-NATAL"
         ],
         "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c"
       },
@@ -108,7 +113,7 @@
         "paragraphs": [
           "Theo cổ văn Tử Vi Đẩu Số Toàn Thư bản Minh trong mục Luận Giáp Bại Cách, Kình Đà giáp Mệnh là một trong ba thế Giáp Bại khi cung Mệnh gặp Hóa Kỵ đồng thời bị Kình Dương và Đà La kẹp hai bên. Tuy vậy, đoạn văn nguồn cũng nêu rõ ngoại lệ: nếu Lộc Tồn thủ cung Mệnh ở thế miếu vượng lại có thêm cát tinh hội hợp thì dù có Kình Đà giáp vẫn được luận là cát."
         ],
-        "conditionVi": "Theo phép an sao chuẩn, Kình Dương luôn đứng liền trước Lộc Tồn một cung và Đà La luôn đứng liền sau Lộc Tồn một cung, nên bất kỳ lá số nào có Kình Dương và Đà La giáp hai bên cung Mệnh đều đồng thời có Lộc Tồn tọa thủ tại Mệnh. Bản ghi hình học FD-P58 hiện chỉ mới kiểm tra thế Kình Đà chia đôi hai cung kề Mệnh mà chưa kích hoạt điều kiện Hóa Kỵ hay miếu vượng của Lộc Tồn trong cổ văn.",
+        "conditionVi": "Theo phép an sao chuẩn, Kình Dương luôn đứng liền trước Lộc Tồn một cung và Đà La luôn đứng liền sau Lộc Tồn một cung, nên bất kỳ lá số nào có Kình Dương và Đà La giáp hai bên cung Mệnh đều đồng thời có Lộc Tồn tọa thủ tại Mệnh. Định nghĩa nguồn Minh bản mới W3-W1-COMBO_58 bổ sung phép kiểm Hóa Kỵ tại cung Mệnh qua cổng đồng thuận năm bảng S6-D3-NATAL và tách điều kiện ngoại lệ Lộc Tồn miếu vượng kèm cát tinh, trong khi vẫn giữ nguyên bản lịch sử FD-P58 cùng quan hệ FREL-01.",
         "exclusionVi": "Đoạn Thập Tứ Đẳng Quyết ghi nhận rõ trường hợp miễn luận Giáp Bại khi Lộc Tồn đóng tại cung Mệnh ở vị trí miếu vượng kèm nhiều cát tinh, đồng thời bài thơ kèm theo cũng cho rằng thế giáp Kình Đà còn có thể chống đỡ hơn so với thế Không Kiếp hay Hỏa Linh; tuy nhiên các điều kiện Hóa Kỵ (D-3), miếu vượng (D-1) và tập cát tinh (D2P-7) hiện chưa được phép tự động sàng lọc.",
         "cautionVi": "Đây là lời cổ thư ghi nhận cả chiều bất lợi lẫn ngoại lệ cát lợi của thế Kình Đà giáp Mệnh theo Tử Vi Đẩu Số Toàn Thư bản Minh, hoàn toàn không phải lời khẳng định hay dự báo về tài lộc hay tai ương của một cá nhân cụ thể.",
         "detailVi": "Bản chép độc lập thứ hai của mục Thập Tứ Đẳng Quyết (w1_shisi_B dòng 26 đến 30) xác nhận cả vế Giáp Bại khi đi cùng Hóa Kỵ lẫn vế ngoại lệ khi Lộc Tồn miếu vượng gặp cát tinh. Bản Thông Huyền Phú (w1_tongyuan_E dòng 138) cũng nhấn mạnh thế Kình Đà kẹp Mệnh có sao Kỵ là bại cục. Vì lý do cấu trúc mọi cung có Kình Đà kẹp đều chứa Lộc Tồn ở giữa, việc tách riêng vế Hóa Kỵ và vế Lộc Tồn miếu vượng gặp cát tinh là bắt buộc để không đánh đồng mọi lá số Lộc Tồn thủ Mệnh. Nội dung này sử dụng thuần nguồn bản Minh và không trích bất kỳ câu chữ nào từ Tân Biên.",
@@ -126,7 +131,7 @@
         },
         {
           "field": "conditionVi",
-          "sha256": "7b16da47bc10b4da37c7e92fe21138881872658ce307464a849f4628895fa88d",
+          "sha256": "c11dbf5ef03312493b0774c78aa887b0d6fe4f18750440c422776a60f88d6246",
           "sourceIds": [
             "W1-SHISI-B-26-30",
             "D2-CONTRACT"

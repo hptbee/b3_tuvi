@@ -3,13 +3,13 @@
 > **Governance Lock (`INERT` / `WITHHELD`):** `publication: "WITHHELD"` | `ownerAuthorized: false` | `runtimeActivated: false` | `claimedReleasedDelta: 0` | `expertVerified: false` | `sourceAuthentication: "UNRESOLVED"` | `rights: "UNRESOLVED"`.
 > **Staged `AUTHORITY_V2` Instruction ID (`DC-03`):** `OD-DOM-PHASE5-SCOPE006-01` in `AUTHORITY_V2.scope-006.staged.json` is the placeholder umbrella adoption instruction ID binding ratified `OD-DEL-CARBON-PHASE5A-01` (`MDC-SCOPE006-FORM/2`) plus any explicitly approved `OD-S6-*` / `OD-D4-D5-D7-PUBLIC-SURFACE-01` rulings at Adoption PR A.
 >
-> **Baseline Reference:** Extends [`OWNER_DECISION_PACKAGE_PHASE5A.md`](../phase5a-authority-and-neon-handoff/OWNER_DECISION_PACKAGE_PHASE5A.md) (`origin/main` `ed133c7d`, PR `#1099` merged). Staged adoption templates sit in [`docs/planning/adoption/staged-scope-006/`](../../../planning/adoption/staged-scope-006/README.md) (`docs/planning/adoption/v2/` remains untouched).
+> **Baseline & `#1106` Integration Dependency:** Extends [`OWNER_DECISION_PACKAGE_PHASE5A.md`](../phase5a-authority-and-neon-handoff/OWNER_DECISION_PACKAGE_PHASE5A.md) (`origin/main` `ed133c7d`, PR `#1099` merged) and incorporates PR `#1106` (`50b009e67e1d8ca7e4c28bfe5a459a2d762d98e6`, closing/incorporating PRs `#1101`–`#1105`) via non-rewriting `--no-ff` merge onto PR `#1100` (both `#1100` and `#1106` remain open/unmerged pending final review). Staged adoption templates sit in [`docs/planning/adoption/staged-scope-006/`](../../../planning/adoption/staged-scope-006/README.md) (`docs/planning/adoption/v2/` remains untouched).
 
 ---
 
 ## 1. Phase 5C Disposition Shift Summary (`29` Formations: `24` Bucket A/B + `5` Wave-4)
 
-Following Phase 5C candidate remediation across `8` formation packages (`combo_27`, `combo_44`, `combo_45`, `patterns-21`, `patterns-27`, `dinggui-25`, `dingfu-02`, `combo_19`), `0` formations remain blocked by editorial defects or source ambiguity:
+Following Phase 5C candidate remediation across `11` Bucket A/B formation packages (`combo_27`, `combo_44`, `combo_45`, `patterns-21`, `patterns-27`, `dinggui-25`, `dingfu-02`, `combo_19`, `combo_15`, `dinggui-01`, `dinggui-08`) plus additive Wave-4 `W3-W1-COMBO_57` / `W3-W1-COMBO_58`, `0` formations remain blocked by editorial defects or source ambiguity:
 
 | Disposition | Phase 5A (`ed133c7d`) | Phase 5C (Current) | Formations |
 | :--- | :---: | :---: | :--- |

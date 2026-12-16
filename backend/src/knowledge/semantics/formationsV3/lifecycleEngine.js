@@ -810,6 +810,8 @@ function buildCombo46Breaker12PalaceTptcAst() {
     };
 }
 
+const W1_EXT_BY_ID = new Map(FORMATION_DEFINITIONS_W1_EXT_33.map((d) => [d.formationId, d]));
+
 const FLAGSHIP_PHASE_SPECS = [
     {
         formationId: 'combo_28',
@@ -1055,17 +1057,56 @@ const FLAGSHIP_PHASE_SPECS = [
         definitionId: 'W3-GATED-01-COMBO_15',
         name: 'Thạch Trung Ẩn Ngọc',
         school: 'W1_QUANSHU',
-        anchors: ['menh'],
+        anchors: ['menh', 'than'],
         phases: {
-            baseStructure: phaseSpec({ predicateId: 'combo_15:base', ast: { op: 'and', items: [{ op: 'branch', target: 'menh', branches: ['Tý', 'Ngọ'] }, { op: 'sole_major', target: 'menh', starId: 'cu_mon' }] }, evidenceRefs: ['A3-SPEC-WM22-06#base'] }),
+            baseStructure: phaseSpec({
+                predicateId: 'combo_15:base',
+                ast: {
+                    op: 'or',
+                    items: [
+                        { op: 'and', items: [{ op: 'branch', target: 'menh', branches: ['Tý', 'Ngọ'] }, { op: 'stars_in_zone', target: 'menh', starIds: ['cu_mon'], at: 'target', quantifier: 'all' }] },
+                        { op: 'and', items: [{ op: 'branch', target: 'than', branches: ['Tý', 'Ngọ'] }, { op: 'stars_in_zone', target: 'than', starIds: ['cu_mon'], at: 'target', quantifier: 'all' }] },
+                    ],
+                },
+                evidenceRefs: ['W1-SHISI-A-90-92', 'W1-TONGYUAN-E-77', 'W3-GATED-01-COMBO_15'],
+                blockingContracts: ['MDC-SCOPE006-FORM/2#S6-D2P8-OPS'],
+            }),
             establishment: phaseSpec({
                 predicateId: 'combo_15:establishment',
-                ast: { op: 'and', items: [{ op: 'branch', target: 'menh', branches: ['Tý', 'Ngọ'] }, { op: 'sole_major', target: 'menh', starId: 'cu_mon' }, { op: 'birth_stem', stems: ['Tân', 'Quý', 'Đinh', 'Kỷ'], mode: 'include' }, { op: 'or', items: [{ op: 'tu_hoa_on_star', huaId: 'hoa_loc', target: 'menh', at: 'tam_phuong_tu_chinh' }, { op: 'tu_hoa_on_star', huaId: 'hoa_quyen', target: 'menh', at: 'tam_phuong_tu_chinh' }, { op: 'tu_hoa_on_star', huaId: 'hoa_khoa', target: 'menh', at: 'tam_phuong_tu_chinh' }] }] },
-                evidenceRefs: ['A3-SPEC-WM22-06#establishment'],
-                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+                ast: W1_EXT_BY_ID.get('combo_15').condition,
+                evidenceRefs: ['W1-SHISI-A-90-92', 'W1-TONGYUAN-E-77', 'W3-GATED-01-COMBO_15'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS', 'MDC-SCOPE006-FORM/2#S6-D2P8-OPS', 'MDC-SCOPE006-FORM/2#S6-D3-NATAL'],
             }),
-            reinforcement: phaseSpec({ predicateId: 'combo_15:reinforcement', ast: { op: 'and', items: [{ op: 'branch', target: 'menh', branches: ['Tý', 'Ngọ'] }, { op: 'sole_major', target: 'menh', starId: 'cu_mon' }, { op: 'stars_in_zone', target: 'menh', starIds: ['loc_ton'], at: 'tam_phuong_tu_chinh', quantifier: 'all' }] }, evidenceRefs: ['A3-SPEC-WM22-06#reinforcement'] }),
-            breaker: phaseSpec({ predicateId: 'combo_15:breaker', ast: { op: 'and', items: [{ op: 'branch', target: 'menh', branches: ['Tý', 'Ngọ'] }, { op: 'sole_major', target: 'menh', starId: 'cu_mon' }, { op: 'or', items: [{ op: 'birth_stem', stems: ['Bính', 'Mậu'], mode: 'include' }, { op: 'tu_hoa_on_star', huaId: 'hoa_ky', sourceStarId: 'cu_mon', target: 'menh', at: 'target' }] }] }, evidenceRefs: ['A3-SPEC-WM22-06#breaker'], blockingContracts: ['MDC-D3/1#FORMATIONS'] }),
+            reinforcement: phaseSpec({
+                predicateId: 'combo_15:reinforcement',
+                ast: {
+                    op: 'or',
+                    items: [
+                        { op: 'and', items: [{ op: 'branch', target: 'menh', branches: ['Tý', 'Ngọ'] }, { op: 'stars_in_zone', target: 'menh', starIds: ['cu_mon'], at: 'target', quantifier: 'all' }, { op: 'stars_in_zone', target: 'menh', starIds: ['loc_ton'], at: 'tam_phuong_tu_chinh', quantifier: 'all' }] },
+                        { op: 'and', items: [{ op: 'branch', target: 'than', branches: ['Tý', 'Ngọ'] }, { op: 'stars_in_zone', target: 'than', starIds: ['cu_mon'], at: 'target', quantifier: 'all' }, { op: 'stars_in_zone', target: 'than', starIds: ['loc_ton'], at: 'tam_phuong_tu_chinh', quantifier: 'all' }] },
+                    ],
+                },
+                evidenceRefs: ['W1-SHISI-A-90-92', 'W1-TONGYUAN-E-77'],
+                blockingContracts: ['MDC-SCOPE006-FORM/2#S6-D2P8-OPS'],
+            }),
+            breaker: phaseSpec({
+                predicateId: 'combo_15:breaker',
+                ast: {
+                    op: 'and',
+                    items: [
+                        {
+                            op: 'or',
+                            items: [
+                                { op: 'and', items: [{ op: 'branch', target: 'menh', branches: ['Tý', 'Ngọ'] }, { op: 'stars_in_zone', target: 'menh', starIds: ['cu_mon'], at: 'target', quantifier: 'all' }] },
+                                { op: 'and', items: [{ op: 'branch', target: 'than', branches: ['Tý', 'Ngọ'] }, { op: 'stars_in_zone', target: 'than', starIds: ['cu_mon'], at: 'target', quantifier: 'all' }] },
+                            ],
+                        },
+                        { op: 'birth_stem', stems: ['Bính', 'Mậu'], mode: 'include' },
+                    ],
+                },
+                evidenceRefs: ['W1-TONGYUAN-E-77'],
+                blockingContracts: ['MDC-SCOPE006-FORM/2#S6-D2P8-OPS'],
+            }),
             transformation: null,
             rescue: null,
         },
@@ -1329,7 +1370,6 @@ const FLAGSHIP_PHASE_SPECS = [
 // Derive remaining source-backed Tan Bien formations from FORMATION_LIFECYCLE_METADATA_23 + TRUSTED_FORMATION_DEFINITIONS
 const FLAGSHIP_IDS = new Set(FLAGSHIP_PHASE_SPECS.map((s) => s.formationId));
 const DEF_BY_ID = new Map(TRUSTED_FORMATION_DEFINITIONS.map((d) => [d.definitionId, d]));
-const W1_EXT_BY_ID = new Map(FORMATION_DEFINITIONS_W1_EXT_33.map((d) => [d.formationId, d]));
 
 const DERIVED_TB_PHASE_SPECS = FORMATION_LIFECYCLE_METADATA_23
     .filter((meta) => !FLAGSHIP_IDS.has(meta.combinationId))
@@ -1380,11 +1420,17 @@ const SAFE_GATED_REMAINING_SPECS = [
         definitionId: 'W3-GATED-03-COMBO_45',
         name: 'Nhật Nguyệt Tật Ách',
         school: 'W1_QUANSHU',
-        anchors: ['tat_ach'],
+        anchors: ['tat_ach', 'menh'],
         phases: {
             baseStructure: phaseSpec({
                 predicateId: 'combo_45:base',
-                ast: { op: 'stars_in_zone', target: 'tat_ach', starIds: ['thai_duong', 'thai_am'], at: 'target', quantifier: 'any' },
+                ast: {
+                    op: 'or',
+                    items: [
+                        { op: 'stars_in_zone', target: 'tat_ach', starIds: ['thai_duong', 'thai_am'], at: 'target', quantifier: 'any' },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['thai_duong', 'thai_am'], at: 'target', quantifier: 'any' },
+                    ],
+                },
                 evidenceRefs: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:L152', 'W3-GATED-03-COMBO_45'],
             }),
             establishment: phaseSpec({

@@ -16,7 +16,7 @@
     "formationId": "combo_45",
     "formationName": "Nhật Nguyệt Tật Ách",
     "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
-    "definitionDigestV1": "edaf1a9fcad124f0d1c03a6bb9d3724c9a362fe4b0a1ae62247e1a26edc7f27a",
+    "definitionDigestV1": "55704730bccb9da05ed58a1d9c2ec40a66a1edbf30e3076ba37b5193b6d9422a",
     "tier": "BUCKET_B_SCOPE_006"
   },
   "sources": [
@@ -76,20 +76,21 @@
         "cohostStarIds": [
           "thai_am"
         ],
-        "cohostMode": "ANY_LUMINARY_WITH_KHONG_VONG_AT_TAT_ACH"
+        "cohostMode": "ANY_LUMINARY_WITH_KHONG_VONG_AT_TAT_ACH_OR_MENH"
       },
       "polarity": "ADVERSE",
       "valence": "ADVERSE",
       "passageDigest": "2f89f00ee302d22689028c7d9c6916de11e3943af541cf36e67ed51a290fa4f9",
-      "definitionDigestV1": "edaf1a9fcad124f0d1c03a6bb9d3724c9a362fe4b0a1ae62247e1a26edc7f27a",
+      "definitionDigestV1": "55704730bccb9da05ed58a1d9c2ec40a66a1edbf30e3076ba37b5193b6d9422a",
       "comparativeWitnesses": [],
-      "editorialVersion": "p3-w1-combo-45-nhat-nguyet-tat-ach-vi/2",
+      "editorialVersion": "p3-w1-combo-45-nhat-nguyet-tat-ach-vi/3",
       "servedUnder": {
         "decisions": [
           "MDC-D2/1#D2-DIGEST",
           "MDC-D2/1#D2-STRUCT",
           "MDC-D2/1#D2-UNIT",
-          "SCOPE-006#SP-01-KHONG-VONG"
+          "MDC-SCOPE006-FORM/2#S6-D2P8-OPS",
+          "MDC-SCOPE006-FORM/2#S6-SP01-KONG"
         ],
         "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c"
       },
@@ -97,10 +98,10 @@
         "paragraphs": [
           "Theo quyển năm mục Luận chư tinh đồng vị viên trong Tử Vi Đẩu Số Toàn Thư, khi Thái Dương hoặc Thái Âm đóng tại cung Tật Ách mà gặp Không Vong đồng cung thì phạm hung cách Nhật Nguyệt Tật Ách, nguyên văn câu phú và lời chú cổ thư ghi chủ về tật gù lưng, mù mắt (yêu đà mục cổ)."
         ],
-        "conditionVi": "Đơn vị diễn giải này áp dụng cho nhánh cung Tật Ách khi có Thái Dương hoặc Thái Âm tọa thủ tại cung Tật Ách, đồng thời tại chính cung Tật Ách có mặt Tuần Không, Triệt Không hoặc Địa Không (khi trạng thái an Tuần Triệt đã xác định đầy đủ theo quy ước S6-SP01-KONG; sao Thiên Không được tách riêng không gộp vào Không Vong này). Tiểu chú gốc còn ghi thêm cung Mệnh gặp thế ấy cũng luận tương tự, nhưng nhánh cung Mệnh chưa nằm trong biểu thức neo tại Tật Ách của đơn vị này và cần được tách thành đơn vị riêng hoặc mở rộng neo trước khi phục vụ cho cung Mệnh.",
+        "conditionVi": "Đơn vị diễn giải này áp dụng cho biểu thức hai nhánh của W3-GATED-03-COMBO_45 theo nguyên văn quyển năm: khi Thái Dương hoặc Thái Âm tọa thủ tại cung Tật Ách (nhánh chính) hoặc tại cung Mệnh (nhánh Mệnh cung diệc nhiên), đồng thời ngay tại cung đó gặp Tuần Không, Triệt Không hoặc Địa Không (theo quy ước S6-SP01-KONG khi trạng thái Tuần Triệt đã xác định đầy đủ; sao Thiên Không được tách riêng không gộp vào Không Vong này). Khi một cung chưa có Địa Không mà trạng thái Tuần Triệt chưa xác định (markersKnown bằng false), nhánh tương ứng giữ trạng thái chưa xác định.",
         "exclusionVi": "Đoạn nguồn quyển năm mục Luận chư tinh đồng vị viên không nêu điều kiện cứu giải hay ngoại lệ miễn trừ; khi lá số thiếu dữ kiện xác định Tuần Triệt và không có Địa Không tại Tật Ách, bộ kiểm phải trả về trạng thái chưa xác định thay vì kết luận không phạm cách.",
         "cautionVi": "Đây là hình ảnh cảnh báo tật bệnh trong phú cổ Tử Vi được bảo toàn nguyên nghĩa văn bản theo quy tắc biên tập, tuyệt đối không phải lời chẩn đoán y khoa, kết luận bệnh lý hay nhận định sức khỏe, thị lực cho bất kỳ cá nhân nào.",
-        "detailVi": "Nguyên văn câu phú Nhật Nguyệt Tật Ách Mệnh cung không, yêu đà mục cổ và tiểu chú Như Nhật Nguyệt tại Tật Ách cung phùng Không Vong tất chủ yêu đà mục cổ, Mệnh cung diệc nhiên gắn hình tượng hai vầng Nhật Nguyệt bị Không Vong che lấp với chứng gù lưng và mù mắt. Bản diễn giải khôi phục đúng chữ yêu đà mục cổ không nói giảm nói tránh, đồng thời công khai rõ giới hạn kỹ thuật rằng biểu thức hiện hành mới kiểm nhánh cung Tật Ách.",
+        "detailVi": "Nguyên văn câu phú Nhật Nguyệt Tật Ách Mệnh cung không, yêu đà mục cổ và tiểu chú Như Nhật Nguyệt tại Tật Ách cung phùng Không Vong tất chủ yêu đà mục cổ, Mệnh cung diệc nhiên gắn hình tượng hai vầng Nhật Nguyệt bị Không Vong che lấp với chứng gù lưng và mù mắt. Bản diễn giải khôi phục đúng chữ yêu đà mục cổ không nói giảm nói tránh, đồng thời đồng bộ cả hai neo cung Tật Ách và cung Mệnh đúng theo tiểu chú cổ văn và biểu thức cấu trúc hiện hành.",
         "relationNoticeVi": "Lời luận cách cục này gắn với cung Tật Ách và đứng độc lập song song với các lời luận đơn tinh của Thái Dương và Thái Âm tại cung Tật Ách khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
         "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, quyển 5, mục Luận chư tinh đồng vị viên, cách Nhật Nguyệt Tật Ách).",
         "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
@@ -115,7 +116,7 @@
         },
         {
           "field": "conditionVi",
-          "sha256": "7e63f080b8d5a18a1645810c62a082b16933d1c599a698ab8d87ee6ec586cad9",
+          "sha256": "47bbe4ce59b483472819b184afcb4bd19160dd74dae7cd110c67de8e35105006",
           "sourceIds": [
             "W1-TONGYUAN-D-152",
             "D2-CONTRACT"
@@ -138,7 +139,7 @@
         },
         {
           "field": "detailVi",
-          "sha256": "cc8dbb4813715b4a87ac0d56774479fd08b5b8b0f6f50578a8c5b70a7127bb07",
+          "sha256": "486bff4fdd33abe40fad92e7f30973c0c781eab49aa00d04e19080dffef994ea",
           "sourceIds": [
             "W1-TONGYUAN-D-152"
           ]

@@ -43,14 +43,20 @@ export function verifyPhase5bRemediationPacket() {
     const propSha = crypto.createHash('sha256').update(propRaw, 'utf8').digest('hex');
     assert.equal(propSha, pkt.phase5aImmutableReference.scope006ProposalSha256);
 
-    // Check INERT MDC-SCOPE006-FORM/1 contract and 8 keys
-    const contract = CONTRACTS.find((c) => c.id === 'MDC-SCOPE006-FORM/1');
-    assert.ok(contract, 'MDC-SCOPE006-FORM/1 registered');
+    // Check INERT MDC-SCOPE006-FORM/2 contract and 8 keys
+    const contract = CONTRACTS.find((c) => c.id === 'MDC-SCOPE006-FORM/2');
+    assert.ok(contract, 'MDC-SCOPE006-FORM/2 registered');
     assert.deepEqual(pkt.inertContractRegistration.decisionKeys, SCOPE006_DECISION_KEYS);
     assert.equal(SCOPE006_DECISION_KEYS.length, 8);
     assert.equal(pkt.inertContractRegistration.pinnedInAdoptionV2, false);
     const pinsV2 = JSON.parse(fs.readFileSync(path.join(ROOT, 'backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json'), 'utf8'));
     assert.equal(JSON.stringify(pinsV2).includes('SCOPE006'), false);
+    // Preserve immutable historical v1 contract files
+    const hist = pkt.immutableHistoricalV1ContractReference;
+    const histSpecSha = crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, hist.specPath), 'utf8').replaceAll('\r\n', '\n'), 'utf8').digest('hex');
+    const histDocSha = crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, hist.docPath), 'utf8').replaceAll('\r\n', '\n'), 'utf8').digest('hex');
+    assert.equal(histSpecSha, hist.specLfSha256);
+    assert.equal(histDocSha, hist.docLfSha256);
 
     // Check all catalog digests against remediated definitions & allowlists
     const defs = new Map();
@@ -85,15 +91,15 @@ export function verifyPhase5bRemediationPacket() {
 
     // Verify real ENGINE_CAST witnesses for Ming W1 combo_57 / combo_58 and dinggui-08 directions
     const opts = { d3AllTuHoaUnanimousActive: true, d3TuHoaActive: true, ext01ThanActive: true };
-    const c57Pos = castLocalChart(pkt.verifiedEngineCastWitnesses['W3-P5B-MINGW1-COMBO_57'][0].birthInput).normalizedChart;
-    const c57Near = castLocalChart(pkt.verifiedEngineCastWitnesses['W3-P5B-MINGW1-COMBO_57'][1].birthInput).normalizedChart;
-    assert.equal(evaluateW1ExtFormation('W3-P5B-MINGW1-COMBO_57', c57Pos, opts).status, 'APPLIES');
-    assert.equal(evaluateW1ExtFormation('W3-P5B-MINGW1-COMBO_57', c57Near, opts).status, 'DOES_NOT_APPLY');
+    const c57Pos = castLocalChart(pkt.verifiedEngineCastWitnesses['W3-W1-COMBO_57'][0].birthInput).normalizedChart;
+    const c57Near = castLocalChart(pkt.verifiedEngineCastWitnesses['W3-W1-COMBO_57'][1].birthInput).normalizedChart;
+    assert.equal(evaluateW1ExtFormation('W3-W1-COMBO_57', c57Pos, opts).status, 'APPLIES');
+    assert.equal(evaluateW1ExtFormation('W3-W1-COMBO_57', c57Near, opts).status, 'DOES_NOT_APPLY');
 
-    const c58Exc = castLocalChart(pkt.verifiedEngineCastWitnesses['W3-P5B-MINGW1-COMBO_58'][0].birthInput).normalizedChart;
-    const c58Neg = castLocalChart(pkt.verifiedEngineCastWitnesses['W3-P5B-MINGW1-COMBO_58'][1].birthInput).normalizedChart;
-    assert.equal(evaluateW1ExtFormation('W3-P5B-MINGW1-COMBO_58', c58Exc, opts).status, 'UNRESOLVED');
-    assert.equal(evaluateW1ExtFormation('W3-P5B-MINGW1-COMBO_58', c58Neg, opts).status, 'DOES_NOT_APPLY');
+    const c58Exc = castLocalChart(pkt.verifiedEngineCastWitnesses['W3-W1-COMBO_58'][0].birthInput).normalizedChart;
+    const c58Neg = castLocalChart(pkt.verifiedEngineCastWitnesses['W3-W1-COMBO_58'][1].birthInput).normalizedChart;
+    assert.equal(evaluateW1ExtFormation('W3-W1-COMBO_58', c58Exc, opts).status, 'UNRESOLVED');
+    assert.equal(evaluateW1ExtFormation('W3-W1-COMBO_58', c58Neg, opts).status, 'DOES_NOT_APPLY');
 
     const dgPlus = castLocalChart(pkt.verifiedEngineCastWitnesses['W3-DISP-22-DINGGUI_08'][0].birthInput).normalizedChart;
     const dgMinus = castLocalChart(pkt.verifiedEngineCastWitnesses['W3-DISP-22-DINGGUI_08'][1].birthInput).normalizedChart;

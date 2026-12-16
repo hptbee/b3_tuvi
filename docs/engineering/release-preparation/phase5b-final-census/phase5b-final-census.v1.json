@@ -107,10 +107,10 @@
     }
   },
   "syncedAuditDigests": {
-    "wave12ReportDigest": "a8c89c348232c80a6ce1545112d769bd11e2551bb1ceb5a663cde17c3e4c8e52",
-    "wave12CohortAuditDigest": "cbff8b3af1bed4b8c18998e636770cd53c57b6e9c726b7d2d1e44c08eff61f7a",
+    "wave12ReportDigest": "a1dbb10d942dd2d61c8ff14d83890c774f7acf37697edc14c6ac3bb662727b82",
+    "wave12CohortAuditDigest": "94a171f869c9365f4cb3d8d8041e9e55b89c450c18705186f779b7c1998a3670",
     "wave24IntegrationArtifactSha256": "540d366e12bf351a9c91fbf688d830f21a8215d93725986ca5e2ebe0795ce6e4",
-    "wave25ReadinessArtifactSha256": "5aae55853979e58b21b8a19f117fd6587e9244201cb64e3ce06d92770e4f170f"
+    "wave25ReadinessArtifactSha256": "c1f0c10b752eab4e58140e602447585f4b857235bf405da044a9d26b9b44f35e"
   },
   "performanceMetrics": {
     "phase5bPerformanceAndCacheIsolation": {
@@ -190,7 +190,7 @@
   "statusDistinction": {
     "IMPLEMENTED": "WS1..WS6 engineering remediations, 9-dimension formation lifecycle, EXP-4 preparation, D4/D5/temporal/11-layer hardening, perf & cache isolation, test debt closure.",
     "TESTED": "548/550 backend suites PASS (2 Docker-deferred failures), 103/103 frontend files (1933/1933 tests) PASS, eslint & build PASS, CLI release/ledger/coverage/docs gates PASS, local HTTP & Playwright Chromium E2E PASS.",
-    "INERT": "MDC-SCOPE006-FORM/1, D4-SUMMARY-V1, D5-MENH-STRUCT-V1, D7-ASSESS-V1, EXP-4 units (P2:huu_bat:menh:2, P2:huu_bat:menh:3, P2:ta_phu:no_boc:2), and all new Wave 25/26 lifecycle/synthesis evaluators.",
+    "INERT": "MDC-SCOPE006-FORM/2 (30 CONTRACTS / 71 decision keys across contracts.js), D4-SUMMARY-V1, D5-MENH-STRUCT-V1, D7-ASSESS-V1, EXP-4 units (P2:huu_bat:menh:2, P2:huu_bat:menh:3, P2:ta_phu:no_boc:2), W3-W1-COMBO_57/58, and all new Wave 25/26 lifecycle/synthesis evaluators.",
     "WITHHELD": "All newly prepared EXP-4 candidates, formation lifecycle prose, D4 public summaries, D5 borrowing, and D7 public temporal assessments remain WITHHELD pending editorial/Owner gates.",
     "RELEASED": "Unchanged canonical baseline (v3-release.v1.json untouched; claimedReleasedDelta: 0).",
     "RUNTIME_AUTHORIZED": "Existing live Scope-004 decisions on V1_BASE/V2_BASE only; pending Scope-006/D4/D5/D7 contracts stay closed.",

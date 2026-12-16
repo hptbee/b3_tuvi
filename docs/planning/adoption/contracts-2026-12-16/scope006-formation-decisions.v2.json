@@ -21,7 +21,8 @@
       "formationId": "combo_57",
       "file": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
       "definitionDigestV1": "284e9ab5149198acc5f3e5abf33227d24bac4a780bfb6f6af7a0c994ecc48dcf",
-      "proposedAdditiveSourceBoundDefinitionId": "W3-W1-COMBO_57"
+      "proposedAdditiveSourceBoundDefinitionId": "W3-W1-COMBO_57",
+      "proposedAdditiveSourceBoundDefinitionDigestV1": "4739e1f3d6906238948d11a3368ad71cba51696c19774d9c8850b61d288f26f3"
     },
     {
       "definitionId": "FD-P58",
@@ -29,7 +30,8 @@
       "file": "backend/src/knowledge/semantics/formationsV3/definitions.js",
       "definitionDigestV1": "46e7cd0b41b8b53da5115c700cc3a0598879fc82b19c9987dd089892b4b4c3d4",
       "relationPreserved": "FREL-01 (LIVE_PEER of FD-01, UNRESOLVED_SOURCE_DISAGREEMENT)",
-      "proposedAdditiveSourceBoundDefinitionId": "W3-W1-COMBO_58"
+      "proposedAdditiveSourceBoundDefinitionId": "W3-W1-COMBO_58",
+      "proposedAdditiveSourceBoundDefinitionDigestV1": "fcdcabad9fd33a0fbd89d8e90dc1ee22c929fff001ec6e39417e4bb05dd78a5a"
     }
   ],
   "decisions": [
@@ -87,7 +89,7 @@
         {
           "formationId": "combo_15",
           "definitionId": "W3-GATED-01-COMBO_15",
-          "definitionDigestV1": "b5fb92da3c702b088725e4b048e7c1b89b7157f3ab7a8d23e6f4ca52c7b7a61d",
+          "definitionDigestV1": "177824e88fa6a2cdda0eb4faf9a56f504e7cc9a7d07efbb14e18afd9c378cd98",
           "requiredOwnerDecisions": [
             "OD-S6-MULTI-SCHOOL-CONTESTED-01"
           ]
@@ -120,7 +122,7 @@
         {
           "formationId": "dinggui-08",
           "definitionId": "W3-DISP-22-DINGGUI_08",
-          "definitionDigestV1": "3795f1378526ae760a65ec6fd2b168238cb9d596a28d00c66e8c8534db43373c",
+          "definitionDigestV1": "e3d9e112bff03d3f5ae3c3d999b38ed2d650c4a113b8e81ba996d6cd4c3466fd",
           "requiredOwnerDecisions": [
             "OD-S6-DINGGUI08-01"
           ]
@@ -128,7 +130,7 @@
         {
           "formationId": "dinggui-25",
           "definitionId": "W3-DISP-23-DINGGUI_25",
-          "definitionDigestV1": "64053a2761c0f4b021bd1adc9202909b375ce89ba8060698611283b5cd5aa685",
+          "definitionDigestV1": "3337c3f6835ac209326fa40181a9a5db59aef61ba5cd64a2b3870c6e1f28f674",
           "requiredOwnerDecisions": [
             "OD-S6-MULTI-SCHOOL-CONTESTED-01"
           ]
@@ -136,7 +138,7 @@
         {
           "formationId": "dingfu-02",
           "definitionId": "W3-DISP-24-DINGFU_02",
-          "definitionDigestV1": "96c00f7a60eae54f3fed96cddd27619200e534891c6b2f657a450bf033953df1",
+          "definitionDigestV1": "923dd2c708917583a3ea3bcafb655c80c82463586b26d9755cca7cd7cce3a7c5",
           "requiredOwnerDecisions": [
             "OD-S6-MULTI-SCHOOL-CONTESTED-01",
             "OD-S6-PREFACE-BREAKERS-01"
@@ -243,7 +245,7 @@
         "combo_05 (FD-V05A)",
         "combo_11 (FD-V11A)",
         "combo_38 (FD-V38B)",
-        "combo_58 (FD-P58)"
+        "combo_58 (W3-W1-COMBO_58)"
       ],
       "delegatedAllowlist": [
         {
@@ -268,10 +270,10 @@
         },
         {
           "formationId": "combo_58",
-          "definitionId": "FD-P58",
-          "definitionDigestV1": "46e7cd0b41b8b53da5115c700cc3a0598879fc82b19c9987dd089892b4b4c3d4",
+          "definitionId": "W3-W1-COMBO_58",
+          "definitionDigestV1": "fcdcabad9fd33a0fbd89d8e90dc1ee22c929fff001ec6e39417e4bb05dd78a5a",
           "historicalDefinitionPreserved": "FD-P58",
-          "proposedAdditiveSourceBoundDefinitionId": "W3-W1-COMBO_58"
+          "historicalDefinitionDigestV1": "46e7cd0b41b8b53da5115c700cc3a0598879fc82b19c9987dd089892b4b4c3d4"
         }
       ],
       "substantiveOwnerGated": [
@@ -295,7 +297,7 @@
         {
           "formationId": "dinggui-01",
           "definitionId": "W3-GATED-04-DINGGUI-01",
-          "definitionDigestV1": "57dac1c1756ac3c283a43909f3e113c72d38413f81056ec3a4af88add04fbc96",
+          "definitionDigestV1": "7ea6932d27030915498f5b8f23c040cb7932e9ca157d13263d073c96b20644c0",
           "requiredOwnerDecisions": [
             "OD-S6-PREFACE-BREAKERS-01"
           ]
@@ -303,7 +305,7 @@
         {
           "formationId": "dingfu-02",
           "definitionId": "W3-DISP-24-DINGFU_02",
-          "definitionDigestV1": "96c00f7a60eae54f3fed96cddd27619200e534891c6b2f657a450bf033953df1",
+          "definitionDigestV1": "923dd2c708917583a3ea3bcafb655c80c82463586b26d9755cca7cd7cce3a7c5",
           "requiredOwnerDecisions": [
             "OD-S6-MULTI-SCHOOL-CONTESTED-01",
             "OD-S6-PREFACE-BREAKERS-01"
@@ -372,8 +374,8 @@
         "combo_05 (FD-V05A)",
         "combo_11 (FD-V11A)",
         "combo_38 (FD-V38B)",
-        "combo_57 (FD-P57)",
-        "combo_58 (FD-P58)"
+        "combo_57 (W3-W1-COMBO_57)",
+        "combo_58 (W3-W1-COMBO_58)"
       ],
       "delegatedAllowlist": [
         {
@@ -404,7 +406,7 @@
         {
           "formationId": "combo_45",
           "definitionId": "W3-GATED-03-COMBO_45",
-          "definitionDigestV1": "edaf1a9fcad124f0d1c03a6bb9d3724c9a362fe4b0a1ae62247e1a26edc7f27a"
+          "definitionDigestV1": "55704730bccb9da05ed58a1d9c2ec40a66a1edbf30e3076ba37b5193b6d9422a"
         },
         {
           "formationId": "patterns-21",
@@ -438,17 +440,17 @@
         },
         {
           "formationId": "combo_57",
-          "definitionId": "FD-P57",
-          "definitionDigestV1": "284e9ab5149198acc5f3e5abf33227d24bac4a780bfb6f6af7a0c994ecc48dcf",
+          "definitionId": "W3-W1-COMBO_57",
+          "definitionDigestV1": "4739e1f3d6906238948d11a3368ad71cba51696c19774d9c8850b61d288f26f3",
           "historicalDefinitionPreserved": "FD-P57",
-          "proposedAdditiveSourceBoundDefinitionId": "W3-W1-COMBO_57"
+          "historicalDefinitionDigestV1": "284e9ab5149198acc5f3e5abf33227d24bac4a780bfb6f6af7a0c994ecc48dcf"
         },
         {
           "formationId": "combo_58",
-          "definitionId": "FD-P58",
-          "definitionDigestV1": "46e7cd0b41b8b53da5115c700cc3a0598879fc82b19c9987dd089892b4b4c3d4",
+          "definitionId": "W3-W1-COMBO_58",
+          "definitionDigestV1": "fcdcabad9fd33a0fbd89d8e90dc1ee22c929fff001ec6e39417e4bb05dd78a5a",
           "historicalDefinitionPreserved": "FD-P58",
-          "proposedAdditiveSourceBoundDefinitionId": "W3-W1-COMBO_58"
+          "historicalDefinitionDigestV1": "46e7cd0b41b8b53da5115c700cc3a0598879fc82b19c9987dd089892b4b4c3d4"
         }
       ],
       "substantiveOwnerGated": [
@@ -463,7 +465,7 @@
         {
           "formationId": "combo_15",
           "definitionId": "W3-GATED-01-COMBO_15",
-          "definitionDigestV1": "b5fb92da3c702b088725e4b048e7c1b89b7157f3ab7a8d23e6f4ca52c7b7a61d",
+          "definitionDigestV1": "177824e88fa6a2cdda0eb4faf9a56f504e7cc9a7d07efbb14e18afd9c378cd98",
           "requiredOwnerDecisions": [
             "OD-S6-MULTI-SCHOOL-CONTESTED-01"
           ]
@@ -487,7 +489,7 @@
         {
           "formationId": "dinggui-01",
           "definitionId": "W3-GATED-04-DINGGUI-01",
-          "definitionDigestV1": "57dac1c1756ac3c283a43909f3e113c72d38413f81056ec3a4af88add04fbc96",
+          "definitionDigestV1": "7ea6932d27030915498f5b8f23c040cb7932e9ca157d13263d073c96b20644c0",
           "requiredOwnerDecisions": [
             "OD-S6-PREFACE-BREAKERS-01"
           ]
@@ -495,7 +497,7 @@
         {
           "formationId": "dinggui-08",
           "definitionId": "W3-DISP-22-DINGGUI_08",
-          "definitionDigestV1": "3795f1378526ae760a65ec6fd2b168238cb9d596a28d00c66e8c8534db43373c",
+          "definitionDigestV1": "e3d9e112bff03d3f5ae3c3d999b38ed2d650c4a113b8e81ba996d6cd4c3466fd",
           "requiredOwnerDecisions": [
             "OD-S6-DINGGUI08-01"
           ]
@@ -503,7 +505,7 @@
         {
           "formationId": "dinggui-25",
           "definitionId": "W3-DISP-23-DINGGUI_25",
-          "definitionDigestV1": "64053a2761c0f4b021bd1adc9202909b375ce89ba8060698611283b5cd5aa685",
+          "definitionDigestV1": "3337c3f6835ac209326fa40181a9a5db59aef61ba5cd64a2b3870c6e1f28f674",
           "requiredOwnerDecisions": [
             "OD-S6-MULTI-SCHOOL-CONTESTED-01"
           ]
@@ -511,7 +513,7 @@
         {
           "formationId": "dingfu-02",
           "definitionId": "W3-DISP-24-DINGFU_02",
-          "definitionDigestV1": "96c00f7a60eae54f3fed96cddd27619200e534891c6b2f657a450bf033953df1",
+          "definitionDigestV1": "923dd2c708917583a3ea3bcafb655c80c82463586b26d9755cca7cd7cce3a7c5",
           "requiredOwnerDecisions": [
             "OD-S6-MULTI-SCHOOL-CONTESTED-01",
             "OD-S6-PREFACE-BREAKERS-01"
@@ -566,7 +568,7 @@
       "affectedFormationsAndDefinitions": [
         "dinggui-22 (W3-GATED-05-DINGGUI-22)",
         "dingpin-06 (W3-GATED-08-DINGPIN-06)",
-        "combo_58 (FD-P58)"
+        "combo_58 (W3-W1-COMBO_58)"
       ],
       "delegatedAllowlist": [
         {
@@ -581,10 +583,10 @@
         },
         {
           "formationId": "combo_58",
-          "definitionId": "FD-P58",
-          "definitionDigestV1": "46e7cd0b41b8b53da5115c700cc3a0598879fc82b19c9987dd089892b4b4c3d4",
+          "definitionId": "W3-W1-COMBO_58",
+          "definitionDigestV1": "fcdcabad9fd33a0fbd89d8e90dc1ee22c929fff001ec6e39417e4bb05dd78a5a",
           "historicalDefinitionPreserved": "FD-P58",
-          "proposedAdditiveSourceBoundDefinitionId": "W3-W1-COMBO_58"
+          "historicalDefinitionDigestV1": "46e7cd0b41b8b53da5115c700cc3a0598879fc82b19c9987dd089892b4b4c3d4"
         }
       ],
       "substantiveOwnerGated": [],
@@ -611,8 +613,8 @@
         "combo_44 (W3-GATED-02-COMBO_44)",
         "dinggui-22 (W3-GATED-05-DINGGUI-22)",
         "dinggui-25 (W3-DISP-23-DINGGUI_25)",
-        "combo_57 (FD-P57)",
-        "combo_58 (FD-P58)"
+        "combo_57 (W3-W1-COMBO_57)",
+        "combo_58 (W3-W1-COMBO_58)"
       ],
       "delegatedAllowlist": [
         {
@@ -637,24 +639,24 @@
         },
         {
           "formationId": "combo_57",
-          "definitionId": "FD-P57",
-          "definitionDigestV1": "284e9ab5149198acc5f3e5abf33227d24bac4a780bfb6f6af7a0c994ecc48dcf",
+          "definitionId": "W3-W1-COMBO_57",
+          "definitionDigestV1": "4739e1f3d6906238948d11a3368ad71cba51696c19774d9c8850b61d288f26f3",
           "historicalDefinitionPreserved": "FD-P57",
-          "proposedAdditiveSourceBoundDefinitionId": "W3-W1-COMBO_57"
+          "historicalDefinitionDigestV1": "284e9ab5149198acc5f3e5abf33227d24bac4a780bfb6f6af7a0c994ecc48dcf"
         },
         {
           "formationId": "combo_58",
-          "definitionId": "FD-P58",
-          "definitionDigestV1": "46e7cd0b41b8b53da5115c700cc3a0598879fc82b19c9987dd089892b4b4c3d4",
+          "definitionId": "W3-W1-COMBO_58",
+          "definitionDigestV1": "fcdcabad9fd33a0fbd89d8e90dc1ee22c929fff001ec6e39417e4bb05dd78a5a",
           "historicalDefinitionPreserved": "FD-P58",
-          "proposedAdditiveSourceBoundDefinitionId": "W3-W1-COMBO_58"
+          "historicalDefinitionDigestV1": "46e7cd0b41b8b53da5115c700cc3a0598879fc82b19c9987dd089892b4b4c3d4"
         }
       ],
       "substantiveOwnerGated": [
         {
           "formationId": "combo_15",
           "definitionId": "W3-GATED-01-COMBO_15",
-          "definitionDigestV1": "b5fb92da3c702b088725e4b048e7c1b89b7157f3ab7a8d23e6f4ca52c7b7a61d",
+          "definitionDigestV1": "177824e88fa6a2cdda0eb4faf9a56f504e7cc9a7d07efbb14e18afd9c378cd98",
           "requiredOwnerDecisions": [
             "OD-S6-MULTI-SCHOOL-CONTESTED-01"
           ]
@@ -670,7 +672,7 @@
         {
           "formationId": "dinggui-25",
           "definitionId": "W3-DISP-23-DINGGUI_25",
-          "definitionDigestV1": "64053a2761c0f4b021bd1adc9202909b375ce89ba8060698611283b5cd5aa685",
+          "definitionDigestV1": "3337c3f6835ac209326fa40181a9a5db59aef61ba5cd64a2b3870c6e1f28f674",
           "requiredOwnerDecisions": [
             "OD-S6-MULTI-SCHOOL-CONTESTED-01"
           ]
@@ -713,7 +715,7 @@
         {
           "formationId": "combo_45",
           "definitionId": "W3-GATED-03-COMBO_45",
-          "definitionDigestV1": "edaf1a9fcad124f0d1c03a6bb9d3724c9a362fe4b0a1ae62247e1a26edc7f27a"
+          "definitionDigestV1": "55704730bccb9da05ed58a1d9c2ec40a66a1edbf30e3076ba37b5193b6d9422a"
         },
         {
           "formationId": "dingpin-01",
@@ -725,7 +727,7 @@
         {
           "formationId": "dinggui-01",
           "definitionId": "W3-GATED-04-DINGGUI-01",
-          "definitionDigestV1": "57dac1c1756ac3c283a43909f3e113c72d38413f81056ec3a4af88add04fbc96",
+          "definitionDigestV1": "7ea6932d27030915498f5b8f23c040cb7932e9ca157d13263d073c96b20644c0",
           "requiredOwnerDecisions": [
             "OD-S6-PREFACE-BREAKERS-01"
           ]
@@ -776,7 +778,7 @@
         {
           "formationId": "dinggui-08",
           "definitionId": "W3-DISP-22-DINGGUI_08",
-          "definitionDigestV1": "3795f1378526ae760a65ec6fd2b168238cb9d596a28d00c66e8c8534db43373c",
+          "definitionDigestV1": "e3d9e112bff03d3f5ae3c3d999b38ed2d650c4a113b8e81ba996d6cd4c3466fd",
           "requiredOwnerDecisions": [
             "OD-S6-DINGGUI08-01"
           ]
@@ -784,7 +786,7 @@
         {
           "formationId": "dingfu-02",
           "definitionId": "W3-DISP-24-DINGFU_02",
-          "definitionDigestV1": "96c00f7a60eae54f3fed96cddd27619200e534891c6b2f657a450bf033953df1",
+          "definitionDigestV1": "923dd2c708917583a3ea3bcafb655c80c82463586b26d9755cca7cd7cce3a7c5",
           "requiredOwnerDecisions": [
             "OD-S6-MULTI-SCHOOL-CONTESTED-01",
             "OD-S6-PREFACE-BREAKERS-01"

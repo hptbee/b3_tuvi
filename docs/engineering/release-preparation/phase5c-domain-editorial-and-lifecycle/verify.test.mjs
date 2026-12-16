@@ -56,19 +56,20 @@ function syncLifecycleOverride(mutator) {
     };
 }
 
-test('verifyPhase5cPackage passes cleanly with 46/46 facts, 25/25 eval statuses, 11 simulated keys, and 10 NEON tasks', () => {
+test('verifyPhase5cPackage passes cleanly with 76/76 facts, 33/33 eval statuses, 11 simulated keys, and 10 NEON tasks', () => {
     const res = verifyPhase5cPackage();
     assert.equal(res.ok, true);
     assert.equal(res.antiImpersonationGuard, 'PASS');
-    assert.equal(res.remediatedCandidatesVerified, 8);
+    assert.equal(res.remediatedCandidatesVerified, 11);
+    assert.equal(res.remediatedWave4AdditiveVerified, 2);
     assert.equal(res.stagedContractsVerified, 4);
     assert.equal(res.simulatedDecisionKeysResolved, 11);
     assert.equal(res.withheldUnitsVerified, 11);
     assert.equal(res.r2EditorialDraftsVerified, 8);
     assert.equal(res.lifecycleFormationsVerified, 12);
-    assert.equal(res.lifecycleWitnessesVerified, 25);
-    assert.equal(res.lifecycleFactsVerified, 46);
-    assert.equal(res.lifecycleEvalStatusesVerified, 25);
+    assert.equal(res.lifecycleWitnessesVerified, 33);
+    assert.equal(res.lifecycleFactsVerified, 76);
+    assert.equal(res.lifecycleEvalStatusesVerified, 33);
     assert.equal(res.officialPublicationApprovalsGranted, 0);
     assert.equal(res.neonTasksVerified, 10);
 });

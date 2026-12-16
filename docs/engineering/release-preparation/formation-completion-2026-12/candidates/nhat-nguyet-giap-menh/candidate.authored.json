@@ -16,7 +16,7 @@
     "formationId": "dinggui-01",
     "formationName": "Nhật Nguyệt Giáp Mệnh",
     "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
-    "definitionDigestV1": "57dac1c1756ac3c283a43909f3e113c72d38413f81056ec3a4af88add04fbc96",
+    "definitionDigestV1": "7ea6932d27030915498f5b8f23c040cb7932e9ca157d13263d073c96b20644c0",
     "tier": "BUCKET_B_SCOPE_006"
   },
   "sources": [
@@ -30,6 +30,32 @@
       "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
       "original": "2 日月夾命〔不坐空亡更遇本宮有吉星是也〕日出扶桑〔日在卯守命是也守官祿宮亦然〕",
       "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, Định Quý Cục, Nhật Nguyệt Giáp Mệnh)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-GUSUI-F-33-36",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+      "startLine": 33,
+      "endLine": 36,
+      "sha256": "ca68045226c22d6dde761d210732018b86d5bca3c9f500b0ddd625c6508688b4",
+      "fullFileSha256": "6ae5e91cd3da0000a206a0fbd111a5151f0d96e103588fc7e4e34657a48671b7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "10 夾月夾日誰能遇夾昌夾曲主貴兮\n\n== 冊1 frame 40 L (margin: 紫微斗數全書 卷之二 [page no. smudged]) ==\n1 〔假如太陽太陰在身命前後二宮夾命不逢空劫羊鈴其／貴必矣如昌曲夾命亦如之〕",
+      "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, quyển 2: Thái Dương Thái Âm tại Thân Mệnh tiền hậu nhị cung giáp Mệnh bất phùng Không Kiếp Kình Linh)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-TONGYUAN-D-137",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+      "startLine": 137,
+      "endLine": 137,
+      "sha256": "9b0eedadd0dbe194893252956c212996b70e09f636599b4a417eea2dc0b78245",
+      "fullFileSha256": "61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "7 日月夾命夾財加吉曜不權則富〔加羊陀沖守宜僧道〕",
+      "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, quyển 5: Nhật Nguyệt giáp Mệnh giáp Tài gia cát diệu bất quyền tắc phú)",
       "sourceAuthentication": "UNRESOLVED",
       "rights": "UNRESOLVED"
     },
@@ -81,15 +107,17 @@
       "polarity": "FAVOURABLE",
       "valence": "FAVOURABLE",
       "passageDigest": "af9caec2818b352fa23f4da4f274490c2ec2191872b4b908d67bb317ce35a69b",
-      "definitionDigestV1": "57dac1c1756ac3c283a43909f3e113c72d38413f81056ec3a4af88add04fbc96",
+      "definitionDigestV1": "7ea6932d27030915498f5b8f23c040cb7932e9ca157d13263d073c96b20644c0",
       "comparativeWitnesses": [],
-      "editorialVersion": "p3-w1-dinggui-01-nhat-nguyet-giap-menh-vi/1",
+      "editorialVersion": "p3-w1-dinggui-01-nhat-nguyet-giap-menh-vi/2",
       "servedUnder": {
         "decisions": [
           "MDC-D2/1#D2-DIGEST",
           "MDC-D2/1#D2-STRUCT",
           "MDC-D2/1#D2-UNIT",
-          "SCOPE-006#SP-01-KHONG-VONG"
+          "MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE",
+          "MDC-SCOPE006-FORM/2#S6-D2P8-OPS",
+          "MDC-SCOPE006-FORM/2#S6-SP01-KONG"
         ],
         "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c"
       },
@@ -97,10 +125,10 @@
         "paragraphs": [
           "Theo mục Định Quý Cục trong Tử Vi Đẩu Số Toàn Thư, khi Thái Dương và Thái Âm chia nhau giáp hai bên cung Mệnh, đồng thời bản cung Mệnh không đóng tại đất Không Vong và có cát tinh tọa thủ thì thành cách Nhật Nguyệt Giáp Mệnh, được xếp vào nhóm quý cách."
         ],
-        "conditionVi": "Cách này áp dụng khi Thái Dương và Thái Âm chia nhau đóng ở hai cung liền kề phía trước và phía sau cung Mệnh, cung Mệnh không gặp Không Vong (Tuần, Triệt hoặc Địa Không) và có cát tinh tọa thủ tại bản cung (như Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt hoặc Lộc Tồn). Các đoạn cổ văn khác còn ghi thêm lưu ý tránh Không Kiếp, Kình, Linh và mở rộng sang cung Thân.",
+        "conditionVi": "Biểu thức cấu trúc hiện hành (W3-GATED-04-DINGGUI-01) xét đối xứng hai nhánh cung Mệnh hoặc cung Thân: tại cung Mệnh (hoặc cung Thân qua cổng EXT-01) có Thái Dương và Thái Âm chia nhau đóng ở hai cung kề trước và sau, đồng thời bản cung không gặp Tuần, Triệt hoặc Địa Không (S6-SP01-KONG) và cần có cát tinh tại bản cung. Vì chữ cát tinh trong Định Quý Cục và chữ gia cát diệu là tập sao mở không liệt kê danh sách đóng trong văn bản gốc, điều kiện cát tinh được giữ đóng ở trạng thái chưa tự động xác định (undefined_set) thay vì tự ý thay thế bằng một tập sao cố định.",
         "exclusionVi": "Cung Mệnh đóng tại đất Không Vong là điều kiện loại trừ được nêu trực tiếp trong nguyên văn mục Định Quý Cục; các trạng thái biến cách hoặc cứu giải khác hiện chưa được xác định từ đoạn nguồn này.",
         "cautionVi": "Đây là lời phân loại quý cách theo mục Định Quý Cục trong Tử Vi Đẩu Số Toàn Thư, hoàn toàn không phải lời khẳng định hay dự báo chắc chắn về quyền quý hay tài lộc của một cá nhân cụ thể.",
-        "detailVi": "Nguyên văn mục Định Quý Cục định nghĩa ngắn gọn cách Nhật Nguyệt Giáp Mệnh với hai điều kiện đi kèm ngay tại bản cung Mệnh: không ngồi Không Vong và có cát tinh tọa thủ. Các đoạn Cốt Tủy Phú và Thông Huyền Phú trong cùng bộ sách cũng khen cách này chủ quý hiển hoặc giàu có nếu không gặp sát tinh xâm phạm.",
+        "detailVi": "Nguyên văn mục Định Quý Cục định nghĩa ngắn gọn cách Nhật Nguyệt Giáp Mệnh với hai điều kiện đi kèm ngay tại bản cung là không ngồi Không Vong và có cát tinh tọa thủ. Cốt Tủy Phú cũng chép thế Thái Dương và Thái Âm ở hai cung trước sau giáp Thân Mệnh không gặp Không Kiếp Kình Linh, còn mục Thông Huyền Phú quyển năm nêu Nhật Nguyệt giáp Mệnh giáp Tài gia cát diệu bất quyền tắc phú. Toàn bộ định vị tham chiếu trong đặc tả đã được hiệu đính về đúng các đoạn cổ văn trên thay cho các tham chiếu nhầm trước đây.",
         "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh và đứng độc lập song song với các lời luận đơn tinh tại cung Mệnh khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
         "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, mục Định Quý Cục, mục Nhật Nguyệt Giáp Mệnh).",
         "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
@@ -115,9 +143,11 @@
         },
         {
           "field": "conditionVi",
-          "sha256": "30baec97f905baee7c2c42810bc5ce2bdc7bc23c89a451ba7de71ba8cd8bf3ad",
+          "sha256": "44838e91cb7d5bd82a3a49fad9334247debfc197d926494b40067f9d92bf4c24",
           "sourceIds": [
             "W1-DINGJU-C-35",
+            "W1-GUSUI-F-33-36",
+            "W1-TONGYUAN-D-137",
             "D2-CONTRACT"
           ]
         },
@@ -138,9 +168,11 @@
         },
         {
           "field": "detailVi",
-          "sha256": "86b7e4eb33ee23f41a976311a3dbc068058ee16ddf0a7d4d04b91990b3d2c932",
+          "sha256": "bbfa3cc48ff1853c720e846ae60316893381ae6f72bb1280c8d8ebfe6d3695e6",
           "sourceIds": [
-            "W1-DINGJU-C-35"
+            "W1-DINGJU-C-35",
+            "W1-GUSUI-F-33-36",
+            "W1-TONGYUAN-D-137"
           ]
         },
         {

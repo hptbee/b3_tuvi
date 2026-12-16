@@ -1,7 +1,7 @@
 {
   "schema": "b3.formation-engine-cast-witnesses/1",
   "formationId": "combo_57",
-  "definitionId": "FD-P57",
+  "definitionId": "W3-W1-COMBO_57",
   "candidateId": "W4-W1-combo_57",
   "unitId": "P3:formation:khong_kiep_giap_menh:1",
   "eligibilityBucket": "BUCKET_C_WAVE4_BEYOND_34",
@@ -16,18 +16,18 @@
       "kind": "POSITIVE",
       "expectedMatch": true,
       "birthInput": {
-        "year": 1970,
-        "month": 1,
-        "day": 3,
-        "hour": 2,
+        "year": 1971,
+        "month": 10,
+        "day": 19,
+        "hour": 10,
         "gender": 1
       },
       "observed": {
-        "menhBranch": "Hợi",
-        "prevBranch": "Tuất",
-        "prevStar": "dia_khong",
-        "nextBranch": "Tí",
-        "nextStar": "dia_kiep"
+        "menhBranch": "Tị",
+        "hoaKyAtMenh": true,
+        "flankSplitDiaKhongKiep": true,
+        "closedD3Status": "UNRESOLVED",
+        "open5ProfileD3Status": "APPLIES"
       }
     },
     {
@@ -37,16 +37,14 @@
       "birthInput": {
         "year": 1970,
         "month": 1,
-        "day": 3,
-        "hour": 4,
+        "day": 1,
+        "hour": 2,
         "gender": 1
       },
       "observed": {
-        "menhBranch": "Tuất",
-        "prevBranch": "Dậu",
-        "prevStar": "dia_khong",
-        "nextBranch": "Hợi",
-        "nextDiaKiep": false
+        "menhBranch": "Hợi",
+        "hoaKyAtMenh": false,
+        "flankSplitDiaKhongKiep": true
       }
     },
     {
@@ -67,5 +65,7 @@
         "flankSplit": false
       }
     }
-  ]
+  ],
+  "historicalDefinitionPreserved": "FD-P57",
+  "forensicNotes": "COMBO_57-POS-1 (1971-10-19 h=10 g=1, Tan Hoi) puts Menh at Ti with unanimous Hoa Ky at Menh, flanked by Dia Khong/Dia Kiep; NEARMISS-1 lacks Hoa Ky at Menh; NEG-1 lacks flank_split."
 }

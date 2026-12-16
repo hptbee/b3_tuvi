@@ -32,6 +32,17 @@ import {
     LIFECYCLE_GOVERNANCE_LOCKS,
 } from '../../../../backend/src/knowledge/semantics/formationsV3/index.js';
 import {
+    FORMATION_DEFINITIONS_PHASE5B_MING_W1,
+    evaluateW1ExtFormation,
+} from '../../../../backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js';
+import { CONTRACTS } from '../../../../backend/src/knowledge/semantics/domainContracts/contracts.js';
+import {
+    SCOPE006_DEFINITION_PROFILES,
+    SCOPE006_V2_KEY_ALLOWLISTS,
+    SCOPE006_V2_SUBSTANTIVE_OWNER_GATED,
+    definitionDigestV1,
+} from '../../../../backend/src/knowledge/semantics/domainContracts/d2FormationAuthority.js';
+import {
     ADOPTION_KEYS,
     DECISION_REF_KEYS,
     adoptionRecordProblems,
@@ -129,23 +140,35 @@ function assertEditorialMapClean(label, ed) {
 }
 
 const palaceOf = (ch, fid) => ch.palaces.find((p) => p.functionId === fid);
+const thanPalaceOf = (ch) => ch.palaces.find((p) => p.isThan || (ch.thanPalaceId != null && String(p.branchId) === String(ch.thanPalaceId)));
 const hasStar = (p, sid) => (p?.stars || []).some((s) => s.starId === sid);
+const canonicalCatalogDigest = (def) => {
+    const { definitionDigestV1: _omit, ...core } = def;
+    return definitionDigestV1(core);
+};
 
 const FACT_VERIFIERS = Object.freeze({
     menhBranch: (ch, expected) => palaceOf(ch, 'menh')?.branchName === expected,
     menhId: (ch, expected) => Number(ch.menhPalaceId) === expected && palaceOf(ch, 'menh')?.branchId === expected,
     tatAchBranch: (ch, expected) => palaceOf(ch, 'tat_ach')?.branchName === expected,
     taiBachBranch: (ch, expected) => palaceOf(ch, 'tai_bach')?.branchName === expected,
+    thanBranch: (ch, expected) => thanPalaceOf(ch)?.branchName === expected,
     thienMaAtMenh: (ch, expected) => hasStar(palaceOf(ch, 'menh'), 'thien_ma') === expected,
     locTonAtThienDi: (ch, expected) => hasStar(palaceOf(ch, 'thien_di'), 'loc_ton') === expected,
     locTonAtMenh: (ch, expected) => hasStar(palaceOf(ch, 'menh'), 'loc_ton') === expected,
     tuViAtMenh: (ch, expected) => hasStar(palaceOf(ch, 'menh'), 'tu_vi') === expected,
     cuMonAtMenh: (ch, expected) => hasStar(palaceOf(ch, 'menh'), 'cu_mon') === expected,
+    cuMonAtThan: (ch, expected) => hasStar(thanPalaceOf(ch), 'cu_mon') === expected,
     thienPhuAtMenh: (ch, expected) => hasStar(palaceOf(ch, 'menh'), 'thien_phu') === expected,
     vuKhucAtMenh: (ch, expected) => hasStar(palaceOf(ch, 'menh'), 'vu_khuc') === expected,
+    thienCoAtMenh: (ch, expected) => hasStar(palaceOf(ch, 'menh'), 'thien_co') === expected,
     phuThiMaHinhAtMenh: (ch, expected) => hasStar(palaceOf(ch, 'menh'), 'thien_hinh') === expected,
+    diaKhongAtMenh: (ch, expected) => hasStar(palaceOf(ch, 'menh'), 'dia_khong') === expected,
+    diaKhongAtTatAch: (ch, expected) => hasStar(palaceOf(ch, 'tat_ach'), 'dia_khong') === expected,
     hasSunOrMoonAtTatAch: (ch, expected) =>
         (hasStar(palaceOf(ch, 'tat_ach'), 'thai_duong') || hasStar(palaceOf(ch, 'tat_ach'), 'thai_am')) === expected,
+    hasSunOrMoonAtMenh: (ch, expected) =>
+        (hasStar(palaceOf(ch, 'menh'), 'thai_duong') || hasStar(palaceOf(ch, 'menh'), 'thai_am')) === expected,
     tuMaMarkerAtMenh: (ch, expected) => {
         const m = palaceOf(ch, 'menh');
         return Boolean(m?.isTuan || m?.isTriet) === expected;
@@ -160,6 +183,7 @@ const ALL_FORMATION_DEFS = new Map([
     ...FORMATION_DEFINITIONS_CATALOG_V1.map((d) => [d.definitionId, d]),
     ...FORMATION_DEFINITIONS_CATALOG_V2.map((d) => [d.definitionId, d]),
     ...FORMATION_DEFINITIONS_W1_EXT_33.map((d) => [d.definitionId, d]),
+    ...FORMATION_DEFINITIONS_PHASE5B_MING_W1.map((d) => [d.definitionId, d]),
 ]);
 
 export function verifyPhase5cPackage({ overrides = {} } = {}) {
@@ -227,6 +251,9 @@ export function verifyPhase5cPackage({ overrides = {} } = {}) {
     }
 
     const seenRemediated = new Set();
+    if (handoff.remediatedCandidates.length !== 11) {
+        throw new Error(`Expected 11 remediatedCandidates, got ${handoff.remediatedCandidates.length}`);
+    }
     for (const rc of handoff.remediatedCandidates) {
         if (seenRemediated.has(rc.formationId)) throw new Error(`Duplicate remediated formationId ${rc.formationId}`);
         seenRemediated.add(rc.formationId);
@@ -241,6 +268,10 @@ export function verifyPhase5cPackage({ overrides = {} } = {}) {
         for (const sm of cand.sentenceMap) {
             if (digestOf(cand.editorial[sm.field]) !== sm.sha256) throw new Error(`${rc.formationId}.${sm.field} digest mismatch`);
         }
+        const liveDef = ALL_FORMATION_DEFS.get(rc.definitionId);
+        if (!liveDef || canonicalCatalogDigest(liveDef) !== rc.definitionDigestV1) {
+            throw new Error(`Live catalog definitionDigestV1 mismatch for ${rc.formationId} (${rc.definitionId})`);
+        }
         const computedCandDigest = digestOf(cand);
         const computedPkgSha = shaLfFile(rc.packagePath);
         if (computedCandDigest !== rc.afterCandidateDigest || computedPkgSha !== rc.candidatePackageSha256) {
@@ -253,6 +284,34 @@ export function verifyPhase5cPackage({ overrides = {} } = {}) {
         const fEntry = p5a.formations.find((x) => x.formationId === rc.formationId);
         if (!fEntry || fEntry.candidateDigest !== computedCandDigest || fEntry.disposition !== rc.newPhase5CDisposition) {
             throw new Error(`phase5a-decision-and-handoff out of sync for ${rc.formationId}`);
+        }
+    }
+    const wave4Additive = handoff.remediatedWave4AdditiveCandidates ?? [];
+    if (wave4Additive.length !== 2) {
+        throw new Error(`Expected 2 remediatedWave4AdditiveCandidates, got ${wave4Additive.length}`);
+    }
+    for (const rc of wave4Additive) {
+        assertFileHygiene(rc.packagePath);
+        const pkg = readJson(rc.packagePath);
+        assertSourcePins(pkg, rc.formationId);
+        const cand = pkg.candidates[0];
+        if (cand.sentenceMap.length !== 8 || new Set(cand.sentenceMap.map((s) => s.field)).size !== 8) {
+            throw new Error(`Wave-4 ${rc.formationId} invalid sentenceMap`);
+        }
+        assertEditorialMapClean(rc.formationId, cand.editorial);
+        for (const sm of cand.sentenceMap) {
+            if (digestOf(cand.editorial[sm.field]) !== sm.sha256) throw new Error(`${rc.formationId}.${sm.field} digest mismatch`);
+        }
+        const liveDef = ALL_FORMATION_DEFS.get(rc.definitionId);
+        if (!liveDef || canonicalCatalogDigest(liveDef) !== rc.definitionDigestV1) {
+            throw new Error(`Wave-4 definitionDigestV1 mismatch for ${rc.definitionId}`);
+        }
+        if (digestOf(cand) !== rc.afterCandidateDigest || shaLfFile(rc.packagePath) !== rc.candidatePackageSha256) {
+            throw new Error(`Wave-4 handoff digest mismatch for ${rc.formationId}`);
+        }
+        const fEntry = p5a.formations.find((x) => x.formationId === rc.formationId);
+        if (!fEntry || fEntry.definitionId !== rc.definitionId || fEntry.candidateDigest !== rc.afterCandidateDigest) {
+            throw new Error(`Wave-4 phase5a-decision-and-handoff out of sync for ${rc.formationId}`);
         }
     }
 
@@ -496,6 +555,30 @@ export function verifyPhase5cPackage({ overrides = {} } = {}) {
         if (!setsEqual(unionLabels, fromV2)) {
             throw new Error(`F02 delegatedAllowlist + substantiveOwnerGated union mismatch on ${key}`);
         }
+        // 1-to-1 parity between specV2, contracts.js (MDC-SCOPE006-FORM/2), and d2FormationAuthority.js
+        const authCatB = SCOPE006_V2_KEY_ALLOWLISTS[key] ?? {};
+        const authCatC = SCOPE006_V2_SUBSTANTIVE_OWNER_GATED[key] ?? {};
+        for (const m of dec.delegatedAllowlist ?? []) {
+            if (authCatB[m.definitionId] !== m.definitionDigestV1) {
+                throw new Error(`F02 d2FormationAuthority Cat-B parity mismatch on ${key}:${m.definitionId}`);
+            }
+            if (Object.hasOwn(authCatC, m.definitionId)) {
+                throw new Error(`F02 Cat-B definition ${m.definitionId} leaked into SCOPE006_V2_SUBSTANTIVE_OWNER_GATED[${key}]`);
+            }
+        }
+        for (const m of dec.substantiveOwnerGated ?? []) {
+            const entryC = authCatC[m.definitionId];
+            if (!entryC || entryC.definitionDigestV1 !== m.definitionDigestV1 || entryC.formationId !== m.formationId) {
+                throw new Error(`F02 d2FormationAuthority Cat-C parity mismatch on ${key}:${m.definitionId}`);
+            }
+            if (Object.hasOwn(authCatB, m.definitionId)) {
+                throw new Error(`F02 Cat-C definition ${m.definitionId} leaked into SCOPE006_V2_KEY_ALLOWLISTS[${key}]`);
+            }
+        }
+    }
+    const cScope006V2 = CONTRACTS.find((c) => c.id === 'MDC-SCOPE006-FORM/2');
+    if (!cScope006V2 || CONTRACTS.some((c) => c.id === 'MDC-SCOPE006-FORM/1') || Object.keys(SCOPE006_DEFINITION_PROFILES).length !== 29) {
+        throw new Error('F01 contracts.js MDC-SCOPE006-FORM/2 registration or 29-profile parity broken');
     }
 
     // -----------------------------------------------------------------------
@@ -577,6 +660,17 @@ export function verifyPhase5cPackage({ overrides = {} } = {}) {
             if (evalOut.status !== w.baseEvalStatusUnderClosedScope005) {
                 throw new Error(`Witness ${w.id} (${e.definitionId}) status mismatch: expected ${w.baseEvalStatusUnderClosedScope005}, got ${evalOut.status}`);
             }
+            if (w.openAuthorityEval && (typeof def.condition === 'object' || typeof def.schoolProfiles === 'object')) {
+                const extOut = evaluateW1ExtFormation(e.definitionId, normalizedChart, w.openAuthorityEval);
+                if (w.openAuthorityEval.expectedTopStatus && extOut.status !== w.openAuthorityEval.expectedTopStatus) {
+                    throw new Error(`Witness ${w.id} openAuthorityEval status mismatch: expected ${w.openAuthorityEval.expectedTopStatus}, got ${extOut.status}`);
+                }
+                for (const [pid, expPStatus] of Object.entries(w.openAuthorityEval.expectedProfileStatuses ?? {})) {
+                    if (extOut.profileResults?.[pid]?.status !== expPStatus) {
+                        throw new Error(`Witness ${w.id} openAuthorityEval profile ${pid} mismatch`);
+                    }
+                }
+            }
             const dynOut = evaluateDynamicFormationLifecycle(e.definitionId, normalizedChart);
             if (!dynOut?.found) {
                 throw new Error(`evaluateDynamicFormationLifecycle missing ${e.definitionId} on witness ${w.id}`);
@@ -584,8 +678,36 @@ export function verifyPhase5cPackage({ overrides = {} } = {}) {
             evalStatusesChecked += 1;
             witnessesChecked += 1;
         }
+        for (const aw of e.additiveSourceBoundWitnesses ?? []) {
+            const awDef = ALL_FORMATION_DEFS.get(aw.definitionId);
+            if (!awDef) throw new Error(`Missing additive witness definition ${aw.definitionId}`);
+            const awTree = awDef.condition;
+            const { normalizedChart } = castLocalChart(aw.birthInput);
+            const prep = prepareFormationChart({ chart: normalizedChart, provenance: { kind: 'ENGINE_CAST' } });
+            if (!prep.valid) throw new Error(`Invalid additive ENGINE_CAST witness ${aw.id}`);
+            const rec = formationChartRecord(prep.handle);
+            for (const [key, expected] of Object.entries(aw.observedChartFacts ?? {})) {
+                const verifier = FACT_VERIFIERS[key];
+                if (!verifier || !verifier(rec.chart, expected)) {
+                    throw new Error(`Additive witness ${aw.id} fact mismatch on ${key}`);
+                }
+                factsChecked += 1;
+            }
+            const evalOut = evaluateFormationTree(awTree, { chart: rec.chart, known: rec.known, markersKnown: rec.markersKnown === true }, {});
+            if (evalOut.status !== aw.baseEvalStatusUnderClosedScope005) {
+                throw new Error(`Additive witness ${aw.id} closed status mismatch: expected ${aw.baseEvalStatusUnderClosedScope005}, got ${evalOut.status}`);
+            }
+            if (aw.openAuthorityEval) {
+                const extOut = evaluateW1ExtFormation(aw.definitionId, normalizedChart, aw.openAuthorityEval);
+                if (extOut.status !== aw.openAuthorityEval.expectedTopStatus) {
+                    throw new Error(`Additive witness ${aw.id} open status mismatch: expected ${aw.openAuthorityEval.expectedTopStatus}, got ${extOut.status}`);
+                }
+            }
+            evalStatusesChecked += 1;
+            witnessesChecked += 1;
+        }
     }
-    if (witnessesChecked !== 25 || factsChecked !== 46 || evalStatusesChecked !== 25) {
+    if (witnessesChecked !== 33 || factsChecked !== 76 || evalStatusesChecked !== 33) {
         throw new Error(`F03 coverage mismatch: witnesses=${witnessesChecked}, facts=${factsChecked}, statuses=${evalStatusesChecked}`);
     }
 
@@ -722,6 +844,7 @@ export function verifyPhase5cPackage({ overrides = {} } = {}) {
         ok: true,
         antiImpersonationGuard: 'PASS',
         remediatedCandidatesVerified: seenRemediated.size,
+        remediatedWave4AdditiveVerified: wave4Additive.length,
         stagedContractsVerified: stagedScope.contracts.length,
         simulatedDecisionKeysResolved: simulatedDecisionKeys.size,
         withheldUnitsVerified: w11.units.length,

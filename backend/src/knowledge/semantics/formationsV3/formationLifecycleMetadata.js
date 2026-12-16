@@ -277,7 +277,8 @@ export const FORMATION_LIFECYCLE_METADATA_23 = deepFreeze([
         bienCach: UNRESOLVED_NO_PRIMARY,
         cuuGiai: UNRESOLVED_NO_PRIMARY,
         reinforcement: NO_REINFORCEMENT,
-        geometricImpossibleNote: null,
+        geometricImpossibleNote: 'Chiết Túc Mã (Đà La đồng cung/xung chiếu Thiên Mã, q3-t1-ma.txt:23-24) is 0/518,400 impossible when Lộc Tồn opposes Thiên Mã.',
+        companionBreakersNote: 'q3-t1-ma.txt distinguishes Chiết Tiễn Mã (co-resident Lộc Tồn) and tracks companion breakers Tử Mã (:27 Tuần/Triệt), Phù Thi Mã (:21-22 Thiên Hình), Cùng Đồ Mã (:25-26 Tuyệt/Hợi).',
         publicLifecycle: PUBLIC_LIFECYCLE_CLEAN,
     },
     {

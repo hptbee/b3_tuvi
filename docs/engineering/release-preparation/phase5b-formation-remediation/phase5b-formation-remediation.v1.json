@@ -9,25 +9,32 @@
   "phase5aImmutableReference": {
     "handoffJsonPath": "docs/engineering/release-preparation/phase5a-authority-and-neon-handoff/phase5a-decision-and-handoff.v1.json",
     "scope006ProposalPath": "docs/engineering/release-preparation/formation-completion-2026-12/scope-006-proposal/scope-006-proposal.v1.json",
-    "scope006ProposalSha256": "2a9c156583f9dd40c2d9aca47ab878524e8d51e7745ed0491c68016883914dc8"
+    "scope006ProposalSha256": "8103ab1ce77457b7c6d9fcf24e16075a88fef4ceb80c4326b0ed874b3195bf4e"
   },
-  "inertContractRegistration": {
+  "immutableHistoricalV1ContractReference": {
     "contractId": "MDC-SCOPE006-FORM/1",
-    "decisionSpecId": "SCOPE006-FORM-DFR/1",
     "specPath": "docs/planning/adoption/contracts-2026-12-13/scope006-formation-decisions.v1.json",
     "specLfSha256": "6ecce1f06be58d01bda2ef55ed33bfa8dc6ee46416ccddcefe0524fd419115eb",
     "docPath": "docs/planning/adoption/contracts-2026-12-13/DECISION_CONTRACT_SCOPE006_DELEGATED.md",
-    "docLfSha256": "ac0d1e8a6acb1676f3e7c2df4962cf62b2fb7cfda7ededa0dc996880ede336e9",
+    "docLfSha256": "ac0d1e8a6acb1676f3e7c2df4962cf62b2fb7cfda7ededa0dc996880ede336e9"
+  },
+  "inertContractRegistration": {
+    "contractId": "MDC-SCOPE006-FORM/2",
+    "decisionSpecId": "SCOPE006-FORM-DFR/2",
+    "specPath": "docs/planning/adoption/contracts-2026-12-16/scope006-formation-decisions.v2.json",
+    "specLfSha256": "cce01a6fd020122075f06984544d1a746deb62bef7ebe86d0d91eb394ccd5aba",
+    "docPath": "docs/planning/adoption/contracts-2026-12-16/DECISION_CONTRACT_SCOPE006_FORM_V2.md",
+    "docLfSha256": "18746265917af831da157b3ed1dbb6795b3b0787b46b5bc113844100d9c86d77",
     "pinnedInAdoptionV2": false,
     "decisionKeys": [
-      "MDC-SCOPE006-FORM/1#S6-D2P3-EXT",
-      "MDC-SCOPE006-FORM/1#S6-D2P5-HOIHOP",
-      "MDC-SCOPE006-FORM/1#S6-D2P7-PREFACE",
-      "MDC-SCOPE006-FORM/1#S6-D2P8-OPS",
-      "MDC-SCOPE006-FORM/1#S6-D1-MENH",
-      "MDC-SCOPE006-FORM/1#S6-D3-NATAL",
-      "MDC-SCOPE006-FORM/1#S6-SP01-KONG",
-      "MDC-SCOPE006-FORM/1#S6-EXT07-OFFSET"
+      "MDC-SCOPE006-FORM/2#S6-D2P3-EXT",
+      "MDC-SCOPE006-FORM/2#S6-D2P5-HOIHOP",
+      "MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE",
+      "MDC-SCOPE006-FORM/2#S6-D2P8-OPS",
+      "MDC-SCOPE006-FORM/2#S6-D1-MENH",
+      "MDC-SCOPE006-FORM/2#S6-D3-NATAL",
+      "MDC-SCOPE006-FORM/2#S6-SP01-KONG",
+      "MDC-SCOPE006-FORM/2#S6-EXT07-OFFSET"
     ]
   },
   "remediatedDefinitions": [
@@ -36,7 +43,7 @@
       "definitionId": "W3-GATED-01-COMBO_15",
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
       "phase4DigestV1": "b5fb92da3c702b088725e4b048e7c1b89b7157f3ab7a8d23e6f4ca52c7b7a61d",
-      "phase5bDigestV1": "eb92adc9429cab4db0aef929d0ce82464d8ce5c220bfc12ddbbc4eb7638a5235",
+      "phase5bDigestV1": "177824e88fa6a2cdda0eb4faf9a56f504e7cc9a7d07efbb14e18afd9c378cd98",
       "changes": [
         "Aligned branch+stars_in_zone+tu_hoa per disjunct (menh with menh, than with than) removing than/menh mismatch",
         "Removed unsupported [Kinh,Da,Hoa,Linh]+HoaKy exclusion",
@@ -48,7 +55,7 @@
       "definitionId": "W3-GATED-04-DINGGUI-01",
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
       "phase4DigestV1": "57dac1c1756ac3c283a43909f3e113c72d38413f81056ec3a4af88add04fbc96",
-      "phase5bDigestV1": "ad587feb923828bb098d7cf3517bb5d4963008272c6b6ef8dc2b6628e5b6f4ea",
+      "phase5bDigestV1": "7ea6932d27030915498f5b8f23c040cb7932e9ca157d13263d073c96b20644c0",
       "changes": [
         "Aligned anchors:['menh','than'] with condition branches for menh and than (gated on S6-D2P8-OPS EXT-01)",
         "Removed unapproved 7-star auspicious substitution and restored fail-closed undefined_set('cát tinh (吉星)')"
@@ -91,7 +98,7 @@
       "definitionId": "W3-GATED-03-COMBO_45",
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
       "phase4DigestV1": "edaf1a9fcad124f0d1c03a6bb9d3724c9a362fe4b0a1ae62247e1a26edc7f27a",
-      "phase5bDigestV1": "7b771e66a40c5c0d8805faf7ea12cbe9d133eb50b01e0f8f2129eb10d08f0de9",
+      "phase5bDigestV1": "55704730bccb9da05ed58a1d9c2ec40a66a1edbf30e3076ba37b5193b6d9422a",
       "changes": [
         "Added menh anchor alongside tat_ach encoding 'Mệnh cung diệc nhiên'",
         "Enforced SP-01 markersKnown === false fail-closed behavior"
@@ -110,24 +117,24 @@
     },
     {
       "formationId": "combo_57",
-      "definitionId": "W3-P5B-MINGW1-COMBO_57",
+      "definitionId": "W3-W1-COMBO_57",
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
       "legacyUntouchedDefinitionId": "FD-P57",
-      "phase5bDigestV1": "28062df1caf0e409c74558c6d20c916fc09559281e48ebf7137056f3cca40a84",
+      "phase5bDigestV1": "4739e1f3d6906238948d11a3368ad71cba51696c19774d9c8850b61d288f26f3",
       "changes": [
         "Preserved FD-P57 untouched in catalogV1.js",
-        "Added source_bound Ming W1 definition W3-P5B-MINGW1-COMBO_57 with tu_hoa(['hoa_ky'], 'menh', 'target') and valid hostStarId witnesses"
+        "Added source_bound Ming W1 definition W3-W1-COMBO_57 with tu_hoa(['hoa_ky'], 'menh', 'target') and valid hostStarId witnesses"
       ]
     },
     {
       "formationId": "combo_58",
-      "definitionId": "W3-P5B-MINGW1-COMBO_58",
+      "definitionId": "W3-W1-COMBO_58",
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
       "legacyUntouchedDefinitionId": "FD-P58",
-      "phase5bDigestV1": "f01978bf6a28471ae60b196884719956d0816eadfc2fc228fd57f2cc26333e0c",
+      "phase5bDigestV1": "fcdcabad9fd33a0fbd89d8e90dc1ee22c929fff001ec6e39417e4bb05dd78a5a",
       "changes": [
         "Preserved FD-P58 untouched in definitions.js",
-        "Added source_bound Ming W1 definition W3-P5B-MINGW1-COMBO_58 with Hoa Ky @ Menh and Loc Ton M/V + Cat Tinh auspicious exception"
+        "Added source_bound Ming W1 definition W3-W1-COMBO_58 with Hoa Ky @ Menh and Loc Ton M/V + Cat Tinh auspicious exception"
       ]
     }
   ],
@@ -144,15 +151,15 @@
       "MDC-D2/1#D2-DIGEST",
       "MDC-D2/1#D2-STRUCT",
       "MDC-D2/1#D2-UNIT",
-      "MDC-SCOPE006-FORM/1#S6-D2P3-EXT"
+      "MDC-SCOPE006-FORM/2#S6-D2P3-EXT"
     ],
     "readinessRosterBlockingHolds": [
       "D2P-3"
     ],
     "readinessRosterBlockingContracts": [
       "AI_NO_DECISION",
-      "MDC-SCOPE006-FORM/1#S6-D2P3-EXT",
-      "MDC-SCOPE006-FORM/1#S6-D2P8-OPS",
+      "MDC-SCOPE006-FORM/2#S6-D2P3-EXT",
+      "MDC-SCOPE006-FORM/2#S6-D2P8-OPS",
       "CARBON_HIGH_EDITORIAL"
     ],
     "publication": "WITHHELD",
@@ -162,7 +169,7 @@
     "releaseAuthorized": false
   },
   "verifiedEngineCastWitnesses": {
-    "W3-P5B-MINGW1-COMBO_57": [
+    "W3-W1-COMBO_57": [
       {
         "witnessId": "COMBO_57-MINGW1-POS-1",
         "kind": "POSITIVE",
@@ -178,7 +185,7 @@
         "birthInput": { "year": 1962, "month": 1, "day": 4, "hour": 2, "gender": 1 }
       }
     ],
-    "W3-P5B-MINGW1-COMBO_58": [
+    "W3-W1-COMBO_58": [
       {
         "witnessId": "COMBO_58-MINGW1-COND-MATCH-EXC-UNRESOLVED-1",
         "kind": "CONDITION_MATCH_EXCEPTION_UNRESOLVED",

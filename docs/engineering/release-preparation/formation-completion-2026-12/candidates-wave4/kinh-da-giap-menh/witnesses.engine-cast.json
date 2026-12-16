@@ -1,7 +1,7 @@
 {
   "schema": "b3.formation-engine-cast-witnesses/1",
   "formationId": "combo_58",
-  "definitionId": "FD-P58",
+  "definitionId": "W3-W1-COMBO_58",
   "candidateId": "W4-W1-combo_58",
   "unitId": "P3:formation:kinh-da-giap-menh:1",
   "eligibilityBucket": "BUCKET_C_WAVE4_BEYOND_34",
@@ -10,26 +10,25 @@
   "calendarCertainty": "COMPUTED",
   "publication": "WITHHELD",
   "interpretationAllowed": false,
-  "forensicNotes": "FD-P58 bare flank_split structural witness; note Lộc Tồn co-resides in Mệnh at Ngọ on POS-1 as mathematically forced.",
+  "forensicNotes": "Replaced old POS-1 where Hoa Ky sat in Quan Loc; COMBO_58-POS-1 (1971-10-19 h=2 g=1) has Loc Ton + Hoa Ky both at Menh (Dau), NEARMISS-1 (1970-01-01 h=12 g=1) has Loc Ton @ Menh without Hoa Ky @ Menh, and NEG-1 lacks Loc Ton @ Menh.",
   "witnesses": [
     {
       "witnessId": "COMBO_58-POS-1",
       "kind": "POSITIVE",
       "expectedMatch": true,
       "birthInput": {
-        "year": 1970,
-        "month": 1,
-        "day": 3,
-        "hour": 12,
+        "year": 1971,
+        "month": 10,
+        "day": 19,
+        "hour": 2,
         "gender": 1
       },
       "observed": {
-        "menhBranch": "Ngọ",
+        "menhBranch": "Dậu",
         "menhLocTon": true,
-        "prevBranch": "Tị",
-        "prevStar": "da_la",
-        "nextBranch": "Mùi",
-        "nextStar": "kinh_duong"
+        "hoaKyAtMenh": true,
+        "closedD3Status": "UNRESOLVED",
+        "open5ProfileD3ConditionStatus": "MATCH"
       }
     },
     {
@@ -39,16 +38,15 @@
       "birthInput": {
         "year": 1970,
         "month": 1,
-        "day": 3,
-        "hour": 10,
+        "day": 1,
+        "hour": 12,
         "gender": 1
       },
       "observed": {
-        "menhBranch": "Mùi",
-        "menhKinhDuong": true,
-        "prevBranch": "Ngọ",
-        "nextBranch": "Thân",
-        "flankSplit": false
+        "menhBranch": "Ngọ",
+        "menhLocTon": true,
+        "hoaKyAtMenh": false,
+        "open5ProfileD3Status": "DOES_NOT_APPLY"
       }
     },
     {
@@ -69,5 +67,6 @@
         "flankSplit": false
       }
     }
-  ]
+  ],
+  "historicalDefinitionPreserved": "FD-P58"
 }

@@ -24,7 +24,7 @@
   - Integrated WS6: **`548 / 550` PASS** (`0` non-deferred failures; only `test/starRuntimePackaging.test.mjs` and `test/v3PublicGateway.test.mjs` remain failing as `Docker DEFERRED`).
 - **Frontend:** `103 / 103` files (`1,933 / 1,933` tests PASS), `npm run lint` PASS, `npm run build` PASS (`982ms`).
 - **CLI & governance gates:** `verify:local:test` (`34/34` PASS), `buildV3Release --check` PASS, `check-star-ledger --all` PASS, `report-supporting-campaign.test.mjs` PASS, `build-chinhtinh-coverage --check` PASS, `docs:links` PASS, `git diff --check` PASS.
-- **Wave 12 / 24 / 25 sync digests:** Wave 12 `a8c89c348232c80a6ce1545112d769bd11e2551bb1ceb5a663cde17c3e4c8e52` (`cohortAuditDigest`: `cbff8b3af1bed4b8c18998e636770cd53c57b6e9c726b7d2d1e44c08eff61f7a`), Wave 24 integration `540d366e12bf351a9c91fbf688d830f21a8215d93725986ca5e2ebe0795ce6e4`, Wave 25 readiness `5aae55853979e58b21b8a19f117fd6587e9244201cb64e3ce06d92770e4f170f`.
+- **Wave 12 / 24 / 25 sync digests:** Wave 12 `a1dbb10d942dd2d61c8ff14d83890c774f7acf37697edc14c6ac3bb662727b82` (`cohortAuditDigest`: `94a171f869c9365f4cb3d8d8041e9e55b89c450c18705186f779b7c1998a3670`), Wave 24 integration `540d366e12bf351a9c91fbf688d830f21a8215d93725986ca5e2ebe0795ce6e4`, Wave 25 readiness `c1f0c10b752eab4e58140e602447585f4b857235bf405da044a9d26b9b44f35e`.
 
 ## Performance & Local Non-Docker E2E
 

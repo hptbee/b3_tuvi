@@ -1,6 +1,7 @@
 # Phase 5C — Deep Domain Resolution, Editorial Remediation, Lifecycle Semantics & Release Readiness (`[Anti1]`)
 
 > **Governance Lock (`INERT` / `WITHHELD`):** `publication: "WITHHELD"` | `editorialRelease: "WITHHELD"` | `interpretationAllowed: false` | `officialReleaseApproval: false` | `claimedReleasedDelta: 0` | `claimedRuntimeAuthorizedDelta: 0` | `claimedServedDelta: 0` | `sourceAuthentication: "UNRESOLVED"` | `rights: "UNRESOLVED"` | `expertVerified: false`.
+> **PR Dependency & Scope-006 `/2` Reconciliation:** Incorporates PR `#1106` (`50b009e67e1d8ca7e4c28bfe5a459a2d762d98e6`, PRs `#1101`–`#1105`) onto PR `#1100` (`--no-ff`, keeping `#1100` & `#1106` OPEN/unmerged); reconciles all `6` `/2` formation digests (`combo_15`: `177824e8...`, `combo_45`: `55704730...`, `dinggui-01`: `7ea6932d...`, `dinggui-08`: `e3d9e112...`, `dinggui-25`: `3337c3f6...`, `dingfu-02`: `923dd2c7...`) plus additive `W3-W1-COMBO_57` (`4739e1f3...`) and `W3-W1-COMBO_58` (`fcdcabad...`) while preserving `FD-P57`/`FD-P58`/`FREL-01` and immutable `contracts-2026-12-13/*`.
 
 ---
 

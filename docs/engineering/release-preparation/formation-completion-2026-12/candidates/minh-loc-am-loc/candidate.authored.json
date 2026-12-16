@@ -16,7 +16,7 @@
     "formationId": "dinggui-25",
     "formationName": "Minh Lộc Ám Lộc (Toàn Thư)",
     "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
-    "definitionDigestV1": "64053a2761c0f4b021bd1adc9202909b375ce89ba8060698611283b5cd5aa685",
+    "definitionDigestV1": "3337c3f6835ac209326fa40181a9a5db59aef61ba5cd64a2b3870c6e1f28f674",
     "tier": "BUCKET_B_SCOPE_006",
     "specId": "SPEC-W3-DINGGUI-25"
   },
@@ -121,16 +121,18 @@
       "polarity": "FAVOURABLE",
       "valence": "FAVOURABLE",
       "passageDigest": "2eef57d9869aa60d0fc77e37abfe947a1ff33df4ace9897b0249d16237cd0739",
-      "definitionDigestV1": "64053a2761c0f4b021bd1adc9202909b375ce89ba8060698611283b5cd5aa685",
+      "definitionDigestV1": "3337c3f6835ac209326fa40181a9a5db59aef61ba5cd64a2b3870c6e1f28f674",
       "comparativeWitnesses": [],
-      "editorialVersion": "p3-w1-dinggui-25-minh-loc-am-loc-vi/2",
+      "editorialVersion": "p3-w1-dinggui-25-minh-loc-am-loc-vi/3",
       "servedUnder": {
         "decisions": [
           "MDC-D2/1#D2-DIGEST",
           "MDC-D2/1#D2-STRUCT",
           "MDC-D2/1#D2-UNIT",
           "MDC-D3/1#L-10",
-          "SCOPE-006#W1-DUAL-READING-DISCLOSURE"
+          "MDC-SCOPE006-FORM/2#S6-D2P3-EXT",
+          "MDC-SCOPE006-FORM/2#S6-D2P8-OPS",
+          "MDC-SCOPE006-FORM/2#S6-D3-NATAL"
         ],
         "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c"
       },
@@ -138,7 +140,7 @@
         "paragraphs": [
           "Theo cổ văn Tử Vi Đẩu Số Toàn Thư trong Cốt Tủy Phú, Định Quý Cục và tiểu chú quyển hai trước mục Nhất Thập Tứ Đẳng Quyết, cách Minh Lộc Ám Lộc ví như gấm thêu thêm hoa, chỉ trường hợp cung Mệnh có Hóa Lộc và cung nhị hợp có Lộc Tồn (hoặc ngược lại) trong Cốt Tủy Phú, cùng trường hợp đồng cung tại Mão của người tuổi Ất có Lộc Tồn đồng cung Thiên Cơ Hóa Lộc theo tiểu chú quyển hai."
         ],
-        "conditionVi": "Trong hồ sơ cấu trúc đa lưu phái hiện hành (W3-DISP-23-DINGGUI_25), nhánh Toàn Thư (W1_QUANSHU) bao gồm cả thế nhị hợp theo Cốt Tủy Phú (cung Mệnh có Hóa Lộc tọa thủ và cung nhị hợp có Lộc Tồn, hoặc cung Mệnh có Lộc Tồn tọa thủ và cung nhị hợp có Hóa Lộc) lẫn biến thể đồng cung theo tiểu chú quyển hai trước mục Nhất Thập Tứ Đẳng Quyết (người tuổi Ất lập Mệnh tại Mão có Lộc Tồn đồng cung Thiên Cơ Hóa Lộc); trong khi đó nhánh Tân Biên (T1_TAN_BIEN) chỉ xét thế nhị hợp giữa Lộc Tồn và Hóa Lộc. Toàn bộ mười can năm sinh đều đồng thuận vị trí Hóa Lộc trên năm bảng Tứ Hóa của hệ thống, song đơn vị này tiếp tục giữ trạng thái chờ hoàn thiện kỹ thuật cho đến khi nhánh kiểm Hóa Lộc theo vùng được chuẩn hóa hoàn toàn qua cổng S6-D3-NATAL.",
+        "conditionVi": "Trong hồ sơ cấu trúc đa lưu phái hiện hành (W3-DISP-23-DINGGUI_25), nhánh Toàn Thư (W1_QUANSHU) bao gồm cả thế nhị hợp theo Cốt Tủy Phú (cung Mệnh có Hóa Lộc tọa thủ và cung nhị hợp có Lộc Tồn, hoặc cung Mệnh có Lộc Tồn tọa thủ và cung nhị hợp có Hóa Lộc) lẫn biến thể đồng cung theo tiểu chú quyển hai trước mục Nhất Thập Tứ Đẳng Quyết (người tuổi Ất lập Mệnh tại Mão có Lộc Tồn đồng cung Thiên Cơ Hóa Lộc); trong khi đó nhánh Tân Biên (T1_TAN_BIEN) chỉ xét thế nhị hợp giữa Lộc Tồn và Hóa Lộc. Lỗ hổng kiểm Hóa Lộc không qua cổng D-3 trước đây đã được đóng hoàn toàn bằng phép kiểm tu_hoa và tu_hoa_on_star đồng thuận năm bảng Tứ Hóa (S6-D3-NATAL); đơn vị tiếp tục chờ phê chuẩn đa lưu phái của chủ sở hữu (OD-S6-MULTI-SCHOOL-CONTESTED-01) với nguyên tắc không chọn bên thắng ngầm.",
         "exclusionVi": "Các đoạn nguồn Cốt Tủy Phú, Định Quý Cục và tiểu chú quyển hai không nêu điều kiện phá cách riêng hay ngoại lệ miễn trừ trong phạm vi văn bản này; tương tác bất lợi với Không Kiếp (như Lưỡng Trùng Hoa Cái ở Định Bần Tiện Cục) được ghi tách riêng và chưa mã hóa thành quy tắc loại trừ tự động.",
         "cautionVi": "Đây là lời cổ thư mô tả một quý cách truyền thống trong Tử Vi Đẩu Số Toàn Thư, hoàn toàn không phải lời khẳng định hay dự báo chắc chắn về tài lộc hay danh vị của một cá nhân cụ thể.",
         "detailVi": "Chú giải Cốt Tủy Phú đưa ví dụ người tuổi Giáp lập Mệnh tại Hợi có Hóa Lộc tọa thủ lại được Lộc Tồn tại Dần hợp về theo quan hệ Dần-Hợi lục hợp (nhị hợp); tiểu chú quyển hai trước mục Nhất Thập Tứ Đẳng Quyết ghi thêm lệ người tuổi Ất lập Mệnh tại Mão gặp Thiên Cơ Hóa Lộc đồng cung Lộc Tồn cũng gọi là Minh Lộc Ám Lộc. Bản diễn giải phản ánh trung thực cả ba cứ liệu văn bản và sự đồng bộ với cây điều kiện đa nhánh của Toàn Thư, đồng thời tách biệt rạch ròi với thế nhị hợp đơn tuyến bên Tân Biên.",
@@ -158,7 +160,7 @@
         },
         {
           "field": "conditionVi",
-          "sha256": "807535b1744fea51df4da3e898b32a67f19ce94cfaa224cd22ace3fbc41a4ff0",
+          "sha256": "a4028cebc9bdbd6b93b708481a18e09af565b7b1ac0c7e3058cd8478337157d3",
           "sourceIds": [
             "W1-GUSUI-G-118-119",
             "W1-SHISI-A-13",

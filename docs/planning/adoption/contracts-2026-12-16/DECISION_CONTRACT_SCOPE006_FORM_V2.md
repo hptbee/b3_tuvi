@@ -1,7 +1,7 @@
 # Phase 5C Reconciled Decision Contract `MDC-SCOPE006-FORM/2` (`SCOPE006-FORM-DFR/2`) — Bounded Scope-006 Formation Gate Extensions
 
 - **Contract ID:** `MDC-SCOPE006-FORM/2` (`adoptionName: "SCOPE006-FORM"`, supersedes draft `MDC-SCOPE006-FORM/1` while preserving immutable `contracts-2026-12-13/*` untouched)
-- **Decision Spec:** [`scope006-formation-decisions.v2.json`](./scope006-formation-decisions.v2.json) (LF SHA-256 `d9d99725d6d6c8758411d6734657367b180c62778f617f382ae7077cff37ab4d`)
+- **Decision Spec:** [`scope006-formation-decisions.v2.json`](./scope006-formation-decisions.v2.json) (LF SHA-256 `cce01a6fd020122075f06984544d1a746deb62bef7ebe86d0d91eb394ccd5aba`)
 - **Immutable Baseline Records Preserved:** [`DECISION_CONTRACT_SCOPE006_DELEGATED.md`](../contracts-2026-12-13/DECISION_CONTRACT_SCOPE006_DELEGATED.md) (`ac0d1e8a...`), [`scope006-formation-decisions.v1.json`](../contracts-2026-12-13/scope006-formation-decisions.v1.json) (`6ecce1f0...`)
 - **Baseline Contract:** [`D2_FORMATION_AUTHORITY_CONTRACT.md`](../../D2_FORMATION_AUTHORITY_CONTRACT.md)
 - **Campaign Delegation & Delta:** [`OD-DEL-CARBON-PHASE5A-01`](../OD-DEL-CARBON-PHASE5A-01.decision.md), [`OWNER_DECISION_DELTA_PHASE5C.md`](../../../engineering/release-preparation/phase5c-domain-editorial-and-lifecycle/OWNER_DECISION_DELTA_PHASE5C.md)

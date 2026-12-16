@@ -67,9 +67,9 @@ export const FORMATION_DEFINITIONS_SAFE_GATED_9 = deepFreeze([
       "EXT-04-birth_stem"
     ],
     "contractPrerequisites": [
-      "MDC-SCOPE006-FORM/1#S6-D2P8-OPS (EXT-01 than_anchor, EXT-04 birth_stem)",
-      "MDC-SCOPE006-FORM/1#S6-D3-NATAL (5-profile D3 unanimity for Khoa/Quyền/Lộc)",
-      "MDC-SCOPE006-FORM/1#S6-D2P3-EXT (Mệnh vs Thân tie-break; base vs Khoa/Quyền/Lộc; unsourced [Kình,Đà,Hỏa,Linh]+Kỵ exclusion removed)"
+      "MDC-SCOPE006-FORM/2#S6-D2P8-OPS (EXT-01 than_anchor, EXT-04 birth_stem)",
+      "MDC-SCOPE006-FORM/2#S6-D3-NATAL (5-profile D3 unanimity for Khoa/Quyền/Lộc)",
+      "MDC-SCOPE006-FORM/2#S6-D2P3-EXT (Mệnh vs Thân tie-break; base vs Khoa/Quyền/Lộc; unsourced [Kình,Đà,Hỏa,Linh]+Kỵ exclusion removed)"
     ],
     "condition": {
       "op": "and",
@@ -294,7 +294,7 @@ export const FORMATION_DEFINITIONS_SAFE_GATED_9 = deepFreeze([
     ],
     "requiredNewExtensions": [],
     "contractPrerequisites": [
-      "MDC-SCOPE006-FORM/1#S6-SP01-KONG (Tuần/Triệt/Địa Không when markersKnown === true)",
+      "MDC-SCOPE006-FORM/2#S6-SP01-KONG (Tuần/Triệt/Địa Không when markersKnown === true)",
       "MDC-D2/1#D2-STRUCT (W1 either-luminary at Tật Ách or Mệnh: w1_tongyuan_D:152 命宮亦然)"
     ],
     "condition": {
@@ -409,9 +409,9 @@ export const FORMATION_DEFINITIONS_SAFE_GATED_9 = deepFreeze([
       "EXT-01-than_anchor"
     ],
     "contractPrerequisites": [
-      "MDC-SCOPE006-FORM/1#S6-SP01-KONG (不坐空亡 marker contract)",
-      "MDC-SCOPE006-FORM/1#S6-D2P8-OPS (EXT-01 Thân anchor split)",
-      "MDC-SCOPE006-FORM/1#S6-D2P7-PREFACE (undefined_set 吉星; hardcoded 7-star substitution forbidden)"
+      "MDC-SCOPE006-FORM/2#S6-SP01-KONG (不坐空亡 marker contract)",
+      "MDC-SCOPE006-FORM/2#S6-D2P8-OPS (EXT-01 Thân anchor split)",
+      "MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE (undefined_set 吉星; hardcoded 7-star substitution forbidden)"
     ],
     "condition": {
       "op": "or",
@@ -430,7 +430,7 @@ export const FORMATION_DEFINITIONS_SAFE_GATED_9 = deepFreeze([
             {
               "op": "undefined_set",
               "label": "cát tinh (吉星)",
-              "evidenceRef": "w1_dingju_C:48 / w1_tongyuan_E:168 (hardcoded 7-star substitution removed under S6-D2P7-PREFACE)"
+              "evidenceRef": "w1_dingju_C:35 / w1_gusui_F:33-36 / w1_tongyuan_D:137 (hardcoded 7-star substitution removed under S6-D2P7-PREFACE)"
             },
             {
               "op": "not",
@@ -472,7 +472,7 @@ export const FORMATION_DEFINITIONS_SAFE_GATED_9 = deepFreeze([
             {
               "op": "undefined_set",
               "label": "cát tinh (吉星)",
-              "evidenceRef": "w1_dingju_C:48 / w1_tongyuan_E:168 (hardcoded 7-star substitution removed under S6-D2P7-PREFACE)"
+              "evidenceRef": "w1_dingju_C:35 / w1_gusui_F:33-36 / w1_tongyuan_D:137 (hardcoded 7-star substitution removed under S6-D2P7-PREFACE)"
             },
             {
               "op": "not",
@@ -4142,9 +4142,9 @@ export const SHARED_REACHABLE_NATAL_FORMATION_SUMMARY = deepFreeze({
 
 export const FORMATION_DEFINITIONS_PHASE5B_MING_W1 = deepFreeze([
   {
-    "definitionId": "W3-P5B-MINGW1-COMBO_57",
+    "definitionId": "W3-W1-COMBO_57",
     "formationId": "combo_57",
-    "candidateId": "RF-P5B-W1-combo_57",
+    "candidateId": "W4-W1-combo_57",
     "researchSpecId": "RESEARCH-SPEC-combo_57",
     "name": "Không Kiếp Giáp Mệnh (Minh W1)",
     "classicalTitleZh": "劫空夾命（夾敗格）",
@@ -4160,7 +4160,7 @@ export const FORMATION_DEFINITIONS_PHASE5B_MING_W1 = deepFreeze([
       "locator": "w1_shisi_A.txt:L30-34",
       "spanFile": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
       "passageDigest": "5b60ded0d2f869654cec537b6b12257e69a851c425efa407a01ceec878cbdee3",
-      "decisionFile": "docs/planning/adoption/contracts-2026-12-13/DECISION_CONTRACT_SCOPE006_DELEGATED.md",
+      "decisionFile": "docs/planning/adoption/contracts-2026-12-16/DECISION_CONTRACT_SCOPE006_FORM_V2.md",
       "literal": [
         "論夾敗格者有三有劫空夾命有火鈴夾命有羊陀夾命如命嫌化忌又兼此三夾者為之夾敗"
       ]
@@ -4169,8 +4169,8 @@ export const FORMATION_DEFINITIONS_PHASE5B_MING_W1 = deepFreeze([
       "EXT-08-tu_hoa_on_star"
     ],
     "contractPrerequisites": [
-      "MDC-SCOPE006-FORM/1#S6-D3-NATAL (5-profile unanimous natal Hoa Ky @ Menh)",
-      "MDC-SCOPE006-FORM/1#S6-D2P8-OPS",
+      "MDC-SCOPE006-FORM/2#S6-D3-NATAL (5-profile unanimous natal Hoa Ky @ Menh)",
+      "MDC-SCOPE006-FORM/2#S6-D2P8-OPS",
       "Ming W1 cross-school source-bound definition separate from Tan Bien (FD-P57)"
     ],
     "condition": {
@@ -4210,9 +4210,9 @@ export const FORMATION_DEFINITIONS_PHASE5B_MING_W1 = deepFreeze([
     }
   },
   {
-    "definitionId": "W3-P5B-MINGW1-COMBO_58",
+    "definitionId": "W3-W1-COMBO_58",
     "formationId": "combo_58",
-    "candidateId": "RF-P5B-W1-combo_58",
+    "candidateId": "W4-W1-combo_58",
     "researchSpecId": "RESEARCH-SPEC-combo_58",
     "name": "Kình Đà Giáp Mệnh (Minh W1)",
     "classicalTitleZh": "羊陀夾命（夾敗格）",
@@ -4228,7 +4228,7 @@ export const FORMATION_DEFINITIONS_PHASE5B_MING_W1 = deepFreeze([
       "locator": "w1_shisi_B.txt:L26-30",
       "spanFile": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_B.txt",
       "passageDigest": "f89951e7c107142f30daa6778836b2c64da6bdfeb3ba5e977234c8c380f94bad",
-      "decisionFile": "docs/planning/adoption/contracts-2026-12-13/DECISION_CONTRACT_SCOPE006_DELEGATED.md",
+      "decisionFile": "docs/planning/adoption/contracts-2026-12-16/DECISION_CONTRACT_SCOPE006_FORM_V2.md",
       "literal": [
         "論夾敗格者有三有劫空夾命有火鈴夾命有羊陀夾命如命嫌化忌又兼此三夾者為之夾敗惟祿存在命廟旺兼有吉星而羊陀夾者亦吉"
       ]
@@ -4237,9 +4237,9 @@ export const FORMATION_DEFINITIONS_PHASE5B_MING_W1 = deepFreeze([
       "EXT-08-tu_hoa_on_star"
     ],
     "contractPrerequisites": [
-      "MDC-SCOPE006-FORM/1#S6-D3-NATAL (5-profile unanimous natal Hoa Ky @ Menh)",
-      "MDC-SCOPE006-FORM/1#S6-D1-MENH (Loc Ton M/V brightness exception)",
-      "MDC-SCOPE006-FORM/1#S6-D2P7-PREFACE (undefined_set 吉星)",
+      "MDC-SCOPE006-FORM/2#S6-D3-NATAL (5-profile unanimous natal Hoa Ky @ Menh)",
+      "MDC-SCOPE006-FORM/2#S6-D1-MENH (Loc Ton M/V brightness exception)",
+      "MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE (undefined_set 吉星)",
       "Ming W1 source-bound definition separate from FD-P58"
     ],
     "condition": {
@@ -4303,6 +4303,7 @@ export const FORMATION_DEFINITIONS_PHASE5B_MING_W1 = deepFreeze([
     }
   }
 ]);
+export const FORMATION_DEFINITIONS_MING_W1_ADDITIVE = FORMATION_DEFINITIONS_PHASE5B_MING_W1;
 
 const DEF_BY_KEY = new Map();
 for (const def of FORMATION_DEFINITIONS_W1_EXT_33) {
@@ -4710,7 +4711,7 @@ function evalNode(node, ctx, options, pathStr, state, depth) {
             status: U,
             matched: [],
             missing: [],
-            blocked: [{ leafPath: pathStr, operand: 'than', reasonCode: 'BLOCKED_OPERAND:than', contractId: 'MDC-SCOPE006-FORM/1#S6-D2P8-OPS' }],
+            blocked: [{ leafPath: pathStr, operand: 'than', reasonCode: 'BLOCKED_OPERAND:than', contractId: 'MDC-SCOPE006-FORM/2#S6-D2P8-OPS' }],
             reasonCode: 'BLOCKED_OPERAND:than',
         };
     }

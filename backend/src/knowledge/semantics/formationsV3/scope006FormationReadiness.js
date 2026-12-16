@@ -436,7 +436,7 @@ export const FORMATION_READINESS_ROSTER = deepFreeze([
         name: 'Tài Lộc Giáp Mã',
         catalogSource: 'catalogW1',
         scope005BlockingHolds: ['D2P-3'],
-        blockingContracts: ['AI_NO_DECISION', 'MDC-SCOPE006-FORM/1#S6-D2P3-EXT', 'MDC-SCOPE006-FORM/1#S6-D2P8-OPS', 'CARBON_HIGH_EDITORIAL'],
+        blockingContracts: ['AI_NO_DECISION', 'MDC-SCOPE006-FORM/2#S6-D2P3-EXT', 'MDC-SCOPE006-FORM/2#S6-D2P8-OPS', 'CARBON_HIGH_EDITORIAL'],
         editorialReviewStatus: 'WITHHELD_AI_NO_DECISION',
         candidateSlug: 'tai-loc-giap-ma',
         witnessDivergenceNote: null,
@@ -874,7 +874,7 @@ function evaluateSimulatedLeaf(node, chartCtx, options, simGates, pathStr) {
             const extRes = evaluateExtAstTree(node, handle, {
                 ...options,
                 d3TuHoaActive: true,
-                ext01ThanActive: Boolean(simGates.ext01Than),
+                ext01ThanActive,
                 calendarBoundaryUncertain: calendarUncertain,
             });
             return {

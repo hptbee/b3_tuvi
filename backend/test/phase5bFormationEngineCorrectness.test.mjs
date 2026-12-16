@@ -30,9 +30,13 @@ import { ALL_DECISION_KEYS, CONTRACTS, DK } from '../src/knowledge/semantics/dom
 import { V2_SCOPE_EXTENSIONS } from '../src/knowledge/semantics/domainContracts/authorityV2.js';
 import {
     SCOPE006_DECISION_KEYS,
+    SCOPE006_DEFINITION_PROFILES,
     SCOPE006_KEY_ALLOWLISTS,
+    SCOPE006_V2_KEY_ALLOWLISTS,
+    SCOPE006_V2_SUBSTANTIVE_OWNER_GATED,
     definitionDigestV1,
     evaluateScope006AuthorityGates,
+    evaluateScope006GatePolicy,
     isScope006CapabilityAuthorized,
 } from '../src/knowledge/semantics/domainContracts/d2FormationAuthority.js';
 import { createV3Interpreter, defaultV3Release } from '../src/knowledge/v3Release/v3Runtime.js';
@@ -40,6 +44,7 @@ import { releasedChartReadings } from '../src/knowledge/v3Release/v3ChartReading
 import { normalizeChartReadings } from '../../frontend/src/tuvi/chartReadings.js';
 import { UNVERIFIED_SOURCE_NOTE } from '../../frontend/src/tuvi/publicProvenance.js';
 import { verifyPhase5bRemediationPacket } from '../../docs/engineering/release-preparation/phase5b-formation-remediation/verify.mjs';
+import { verifyPhase5cPackage } from '../../docs/engineering/release-preparation/phase5c-domain-editorial-and-lifecycle/verify.mjs';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const ENGINE_PROVENANCE = Object.freeze({ kind: 'ENGINE_CAST' });
@@ -164,8 +169,8 @@ test('Req 3: scope006FormationReadiness enforces d2p3AllowedReadings, d2p5Conven
     // 1. dingfu-03 roster entry is aligned to D2P-3 and Scope-006 keys (no bare-Loc placeholder)
     const df3 = FORMATION_READINESS_ROSTER.find((r) => r.formationId === 'dingfu-03');
     assert.deepEqual(df3.scope005BlockingHolds, ['D2P-3']);
-    assert.ok(df3.blockingContracts.includes('MDC-SCOPE006-FORM/1#S6-D2P3-EXT'));
-    assert.ok(df3.blockingContracts.includes('MDC-SCOPE006-FORM/1#S6-D2P8-OPS'));
+    assert.ok(df3.blockingContracts.includes('MDC-SCOPE006-FORM/2#S6-D2P3-EXT'));
+    assert.ok(df3.blockingContracts.includes('MDC-SCOPE006-FORM/2#S6-D2P8-OPS'));
     assert.equal(df3.editorialReviewStatus, 'WITHHELD_AI_NO_DECISION');
 
     // 2. CONV-CHIEU-ZONE (combo_54) & CONV-HOP-CHIEU-ZONE (combo_59) stay fail-closed even if injected into conventionAssignment / d2p5ConventionAssignment
@@ -215,9 +220,11 @@ test('Req 3: scope006FormationReadiness enforces d2p3AllowedReadings, d2p5Conven
     assert.ok(c16Incomplete.reasonCodes.includes('STAR_PLACEMENT_MISSING'));
 });
 
-test('Req 4: MDC-SCOPE006-FORM/1 INERT registration in contracts.js and exact (definitionId, definitionDigestV1) allowlists in d2FormationAuthority.js', () => {
-    const scope006Contract = CONTRACTS.find((c) => c.id === 'MDC-SCOPE006-FORM/1');
+test('Req 4: MDC-SCOPE006-FORM/2 INERT registration in contracts.js and exact (definitionId, definitionDigestV1) Cat-B/Cat-C allowlists in d2FormationAuthority.js', () => {
+    const scope006Contract = CONTRACTS.find((c) => c.id === 'MDC-SCOPE006-FORM/2');
     assert.ok(scope006Contract);
+    assert.equal(CONTRACTS.some((c) => c.id === 'MDC-SCOPE006-FORM/1'), false);
+    assert.equal(Object.keys(SCOPE006_DEFINITION_PROFILES).length, 29);
     assert.equal(SCOPE006_DECISION_KEYS.length, 8);
     for (const k of SCOPE006_DECISION_KEYS) {
         assert.ok(ALL_DECISION_KEYS.includes(k), `Missing ${k}`);
@@ -227,11 +234,30 @@ test('Req 4: MDC-SCOPE006-FORM/1 INERT registration in contracts.js and exact (d
     assert.equal(V2_SCOPE_EXTENSIONS.some((s) => String(s?.path ?? s).includes('scope-006') || String(s?.path ?? s).includes('SCOPE006')), false);
 
     // Every Scope-006 key remains unauthorized under null/spoofed authority
-    const def57 = FORMATION_DEFINITIONS_PHASE5B_MING_W1.find((d) => d.definitionId === 'W3-P5B-MINGW1-COMBO_57');
+    const def57 = FORMATION_DEFINITIONS_PHASE5B_MING_W1.find((d) => d.definitionId === 'W3-W1-COMBO_57');
     for (const k of SCOPE006_DECISION_KEYS) {
         assert.equal(isScope006CapabilityAuthorized(k, def57, null, { markersKnown: true }), false);
         assert.equal(isScope006CapabilityAuthorized(k, def57, { decisions: new Set([k]), adopted: true }, { markersKnown: true }), false);
     }
+
+    // Strict Category-B (15) vs Category-C (14) separation in v2 allowlists and evaluateScope006GatePolicy
+    const def15 = FORMATION_DEFINITIONS_W1_EXT_33.find((d) => d.definitionId === 'W3-GATED-01-COMBO_15');
+    assert.equal(Object.hasOwn(SCOPE006_V2_KEY_ALLOWLISTS[DK.S6_D3_NATAL], 'W3-GATED-01-COMBO_15'), false);
+    assert.ok(Object.hasOwn(SCOPE006_V2_SUBSTANTIVE_OWNER_GATED[DK.S6_D3_NATAL], 'W3-GATED-01-COMBO_15'));
+    const catCPolicyNoOwner = evaluateScope006GatePolicy({
+        definition: def15,
+        activeV2Keys: [DK.S6_D2P3_EXT, DK.S6_D2P8_OPS, DK.S6_D3_NATAL],
+        activeSubstantiveOwnerDecisions: [],
+        markersKnown: true,
+    });
+    assert.equal(catCPolicyNoOwner.authorized, false);
+    const catCPolicyWithOwner = evaluateScope006GatePolicy({
+        definition: def15,
+        activeV2Keys: [DK.S6_D2P3_EXT, DK.S6_D2P8_OPS, DK.S6_D3_NATAL],
+        activeSubstantiveOwnerDecisions: ['OD-S6-MULTI-SCHOOL-CONTESTED-01'],
+        markersKnown: true,
+    });
+    assert.equal(catCPolicyWithOwner.authorized, true);
 
     // Hard fail-closed invariants in evaluateScope006AuthorityGates
     const gatesCheck = evaluateScope006AuthorityGates({
@@ -257,7 +283,7 @@ test('Req 4: MDC-SCOPE006-FORM/1 INERT registration in contracts.js and exact (d
 
     // Tampering a definition changes its digest and fails exact allowlist match
     const tampered = { ...def57, anchors: ['menh', 'tai_bach'] };
-    assert.notEqual(definitionDigestV1(tampered), SCOPE006_KEY_ALLOWLISTS[DK.S6_D3_NATAL]['W3-P5B-MINGW1-COMBO_57']);
+    assert.notEqual(definitionDigestV1(tampered), SCOPE006_KEY_ALLOWLISTS[DK.S6_D3_NATAL]['W3-W1-COMBO_57']);
 });
 
 test('Req 5: definitions.js and catalogW1Ext.js enforce audited EXT-01/04/07/08, reject offset 0, and fail closed BLOCKED_OPERAND on unlisted ops/extensions', () => {
@@ -417,7 +443,9 @@ test('Req 7: 5+5 formation fixes, preserved FD-P57/FD-P58, Ming W1 combo_57/comb
     const df2Def = FORMATION_DEFINITIONS_W1_EXT_33.find((d) => d.definitionId === 'W3-DISP-24-DINGFU_02');
     assert.deepEqual(df2Def.anchors, ['menh', 'tai_bach']);
 
-    // 5. Phase 5B handoff packet --check verifier passes
+    // 5. Phase 5B & Phase 5C handoff packet verifiers pass
     const pktRes = verifyPhase5bRemediationPacket();
     assert.equal(pktRes.ok, true);
+    const p5cRes = verifyPhase5cPackage();
+    assert.equal(p5cRes.ok, true);
 });

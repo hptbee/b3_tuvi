@@ -16,7 +16,7 @@
     "formationId": "dingfu-02",
     "formationName": "Nhật Nguyệt Giáp Tài",
     "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
-    "definitionDigestV1": "96c00f7a60eae54f3fed96cddd27619200e534891c6b2f657a450bf033953df1",
+    "definitionDigestV1": "923dd2c708917583a3ea3bcafb655c80c82463586b26d9755cca7cd7cce3a7c5",
     "tier": "BUCKET_B_SCOPE_006",
     "specId": "SPEC-W3-DINGFU-02"
   },
@@ -109,15 +109,18 @@
       "polarity": "FAVOURABLE",
       "valence": "FAVOURABLE",
       "passageDigest": "16fa41e624fffd77ea0d2c926d86f45dec3cbc4214bfb72a6141417891925562",
-      "definitionDigestV1": "96c00f7a60eae54f3fed96cddd27619200e534891c6b2f657a450bf033953df1",
+      "definitionDigestV1": "923dd2c708917583a3ea3bcafb655c80c82463586b26d9755cca7cd7cce3a7c5",
       "comparativeWitnesses": [],
-      "editorialVersion": "p3-w1-dingfu-02-nhat-nguyet-giap-tai-vi/2",
+      "editorialVersion": "p3-w1-dingfu-02-nhat-nguyet-giap-tai-vi/3",
       "servedUnder": {
         "decisions": [
           "MDC-D2/1#D2-DIGEST",
           "MDC-D2/1#D2-STRUCT",
           "MDC-D2/1#D2-UNIT",
-          "SCOPE-006#W1-DUAL-HOST-DISCLOSURE"
+          "MDC-SCOPE006-FORM/2#S6-D2P3-EXT",
+          "MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE",
+          "MDC-SCOPE006-FORM/2#S6-D2P8-OPS",
+          "MDC-SCOPE006-FORM/2#S6-EXT07-OFFSET"
         ],
         "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c"
       },
@@ -125,7 +128,7 @@
         "paragraphs": [
           "Theo mục Định Phú Cục, quyển một Thái Vi Phú và quyển năm mục Luận chư tinh đồng vị viên (tiểu mục Tài Bạch) trong Tử Vi Đẩu Số Toàn Thư, khi Vũ Khúc tọa thủ tại cung Mệnh hoặc cung Tài Bạch và có Thái Dương cùng Thái Âm chia nhau giáp ở hai cung liền kề thì thành cách Nhật Nguyệt Giáp Tài, được xếp vào nhóm phú cách; Thái Vi Phú và tiểu mục Tài Bạch đều ghi không nắm quyền thì cũng giàu có (với chú thích gia tăng cát diệu ở quyển năm)."
         ],
-        "conditionVi": "Cách này áp dụng theo nhánh Toàn Thư đa tuyến (W1_QUANSHU) với hai lộ trình giữ song song và không tự chọn một bên thắng: tuyến Định Phú Cục khi Vũ Khúc tọa thủ tại cung Mệnh hoặc cung Tài Bạch được Thái Dương và Thái Âm chia nhau giáp hai bên, và tuyến quyển năm mục Luận chư tinh đồng vị viên (tiểu mục Tài Bạch) khi Thiên Phủ thủ cung Tài Bạch tại Mùi được Thái Dương ở Ngọ và Thái Âm ở Thân giáp hai bên. Lưu ý hai điểm kỹ thuật còn mở: chữ gia cát diệu ở quyển năm là tập sao chưa đóng danh sách (S6-D2P7-PREFACE) và hồ sơ cấu trúc hiện mới khai báo cung Mệnh ở danh sách neo ngoài dù biểu thức kiểm cả hai cung Mệnh và Tài Bạch.",
+        "conditionVi": "Cách này áp dụng theo nhánh Toàn Thư đa tuyến (W1_QUANSHU) với hai lộ trình giữ song song và không tự chọn một bên thắng: tuyến Định Phú Cục khi Vũ Khúc tọa thủ tại cung Mệnh hoặc cung Tài Bạch được Thái Dương và Thái Âm chia nhau giáp hai bên, và tuyến quyển năm mục Luận chư tinh đồng vị viên (tiểu mục Tài Bạch) khi Thiên Phủ thủ cung Tài Bạch tại Mùi được Thái Dương ở Ngọ và Thái Âm ở Thân giáp hai bên. Danh sách neo cấu trúc ngoài đã được đồng bộ đầy đủ gồm cả cung Mệnh và cung Tài Bạch; chữ gia cát diệu ở quyển năm vẫn được giữ ở dạng tập sao mở chưa đóng danh sách theo quy ước S6-D2P7-PREFACE trong khi trạng thái tranh chấp đối chiếu với Trung Châu được bảo toàn.",
         "exclusionVi": "Các đoạn nguồn Định Phú Cục, Thái Vi Phú và quyển năm mục Luận chư tinh đồng vị viên (tiểu mục Tài Bạch) không ghi điều kiện phá cách riêng hay ngoại lệ miễn trừ; cụm gia cát diệu ở quyển năm giữ nguyên là ngữ cảnh gia tăng cát lợi chưa đóng thành tập sao cố định.",
         "cautionVi": "Đây là lời phân loại phú cách theo mục Định Phú Cục trong Tử Vi Đẩu Số Toàn Thư, hoàn toàn không phải lời khẳng định hay dự báo chắc chắn về tài sản hay quyền lực của một cá nhân cụ thể.",
         "detailVi": "Nguyên văn mục Định Phú Cục định nghĩa Nhật Nguyệt Giáp Tài là Vũ Khúc (tài tinh) thủ cung Mệnh có Thái Dương và Thái Âm giáp hai bên, và ghi rõ đóng tại cung Tài Bạch cũng luận như vậy. Cùng bộ Toàn Thư bản Minh khắc, quyển một Thái Vi Phú khen không quyền thì phú, còn quyển năm mục Luận chư tinh đồng vị viên ở tiểu mục Tài Bạch (tương ứng quyển ba bản Thanh) thêm vế gia cát diệu và nêu ví dụ Thiên Phủ ở Tài Bạch tại Mùi. Việc sửa chính xác xuất xứ quyển năm và Thái Vi Phú cùng cụm cát diệu mở giữ trung thực tuyệt đối với văn bản nguồn.",
@@ -145,7 +148,7 @@
         },
         {
           "field": "conditionVi",
-          "sha256": "207067507a0356349da64370fdc8856c074378aaff54eb911ff50579bad7bdd6",
+          "sha256": "9e1c5106568c47d8dcda95f9fa865435c3e560c2084379cfdcede579f22ea28f",
           "sourceIds": [
             "W1-DINGJU-C-29",
             "W1-TONGYUAN-H-53",

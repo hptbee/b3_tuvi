@@ -66,7 +66,7 @@
     "phase4ReassessmentPath": "docs/engineering/release-preparation/phase4-deep-star-palace-reassessment/phase4-derived-cell-reassessment.v1.json",
     "phase4ReassessmentSha256": "0072d98c66cddf63a1d3e08d448b552dbc1f6f2bda956232fc5d4ce706ca7589",
     "scope006ProposalPath": "docs/engineering/release-preparation/formation-completion-2026-12/scope-006-proposal/scope-006-proposal.v1.json",
-    "scope006ProposalSha256": "3c03f7603f5b32a044b1bf65768874a3071f44721a545c709da1b751fe579edb",
+    "scope006ProposalSha256": "8103ab1ce77457b7c6d9fcf24e16075a88fef4ceb80c4326b0ed874b3195bf4e",
     "pr1097CensusEffect": {
       "prePr1097FailingOrTimedOutSuites": 39,
       "postPr1097ResolvedSuites": [
@@ -109,12 +109,12 @@
     {
       "id": "CONTRACT-DOC-SCOPE006-FORM-V2",
       "path": "docs/planning/adoption/contracts-2026-12-16/DECISION_CONTRACT_SCOPE006_FORM_V2.md",
-      "sha256": "3ae510e25bed9cd3280e0feebe4c0a325bf3e08510c21da62064ac631ffc4504"
+      "sha256": "18746265917af831da157b3ed1dbb6795b3b0787b46b5bc113844100d9c86d77"
     },
     {
       "id": "CONTRACT-JSON-SCOPE006-FORM-V2",
       "path": "docs/planning/adoption/contracts-2026-12-16/scope006-formation-decisions.v2.json",
-      "sha256": "d9d99725d6d6c8758411d6734657367b180c62778f617f382ae7077cff37ab4d"
+      "sha256": "cce01a6fd020122075f06984544d1a746deb62bef7ebe86d0d91eb394ccd5aba"
     },
     {
       "id": "CONTRACT-DOC-D4-SUMMARY",
@@ -276,7 +276,7 @@
         "combo_05 (FD-V05A)",
         "combo_11 (FD-V11A)",
         "combo_38 (FD-V38B)",
-        "combo_58 (FD-P58)"
+        "combo_58 (W3-W1-COMBO_58)"
       ],
       "requiredAstAndRuntimeChanges": [
         "Replace narrow NON_GATING_PREFACE_LABELS (combo_36, combo_33) in scope006FormationReadiness.js and d2FormationAuthority.js with capability-gated S6-D2P7-PREFACE allowlist",
@@ -336,8 +336,8 @@
         "combo_05 (FD-V05A)",
         "combo_11 (FD-V11A)",
         "combo_38 (FD-V38B)",
-        "combo_57 (FD-P57)",
-        "combo_58 (FD-P58)"
+        "combo_57 (W3-W1-COMBO_57)",
+        "combo_58 (W3-W1-COMBO_58)"
       ],
       "requiredAstAndRuntimeChanges": [
         "Extend ALLOWED_LEAF_KEYS in definitions.js:20-36 only for audited EXT-01/EXT-04/EXT-08 operands",
@@ -374,7 +374,7 @@
       "affectedFormationsAndDefinitions": [
         "dinggui-22 (W3-GATED-05-DINGGUI-22)",
         "dingpin-06 (W3-GATED-08-DINGPIN-06)",
-        "combo_58 (FD-P58)"
+        "combo_58 (W3-W1-COMBO_58)"
       ],
       "requiredAstAndRuntimeChanges": [
         "Wire S6-D1-MENH brightness check for Menh-anchored W1 formations in d2FormationAuthority.js",
@@ -415,8 +415,8 @@
         "combo_44 (W3-GATED-02-COMBO_44)",
         "dinggui-22 (W3-GATED-05-DINGGUI-22)",
         "dinggui-25 (W3-DISP-23-DINGGUI_25)",
-        "combo_57 (FD-P57)",
-        "combo_58 (FD-P58)"
+        "combo_57 (W3-W1-COMBO_57)",
+        "combo_58 (W3-W1-COMBO_58)"
       ],
       "requiredAstAndRuntimeChanges": [
         "Reject tu_hoa starIds inside stars_in_zone/flank_*/cluster unless routed through D-3 unanimous gate in leaves.js:53-58 and d2FormationAuthority.js",
@@ -707,7 +707,7 @@
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
       "definitionDigestV1": "ddb6ef350f536b8304349d445d5b6655b750c76cfa32a1f35ab026b47b4f8b52",
       "passageDigest": "7a9bc916e869db67b39a963ffd8e1dc965b3bd4cadbbf3bbec1b6e35ce56ee2b",
-      "candidateDigest": "17ccb2cd5f511f73cbd547b84d08da38c19bd327990fcd947047c05db4480f5f",
+      "candidateDigest": "3488b73cacdc51993edbc29f13126ca27dbd3f471461f6620c36864f460a533e",
       "disposition": "REQUIRES_OWNER_DECISION",
       "secondaryTags": [
         "NEON_WIRING"
@@ -735,7 +735,7 @@
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
       "definitionDigestV1": "21c6f26c122365b4ea306871bd76958ee5236af111fdc9e299c882bc3d658ea6",
       "passageDigest": "36f820279d7749885fea12f70fea6c3db8d6b87da57e66756b2509112eee7917",
-      "candidateDigest": "d018bebc70b3ea2f5b2923aea9abfc1a54460d2eaed78dec63a0e43b2c5ac633",
+      "candidateDigest": "75a88b5f87b6ffa6be29ada830260f5bf47f2a910b331d325b6b2904ff672414",
       "disposition": "REQUIRES_OWNER_DECISION",
       "secondaryTags": [
         "NEON_WIRING"
@@ -765,7 +765,7 @@
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
       "definitionDigestV1": "a7f2f96340842f05ad33f42e3271d88dcbb68f2f64a501377c28361c5294fad6",
       "passageDigest": "b7c9c537f662160e565ce5a8adc202d674190b181663385d86f4087e21e76a69",
-      "candidateDigest": "ea350a3de1d26fb13a187242650a181aac65cec2f8a29319176ec00ab6da37b7",
+      "candidateDigest": "d74852907848c0b4ba19abef2c4272c57b81c02befd74294491d97c7c84f6508",
       "disposition": "REQUIRES_OWNER_DECISION",
       "secondaryTags": [
         "REQUIRES_IMPLEMENTATION_FIX",
@@ -795,7 +795,7 @@
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
       "definitionDigestV1": "4fba298ee31d1716faa584568f65b85de8f70ff48fcd8f627b64996fe8c9f688",
       "passageDigest": "f58dc4692312e3b8e17dedf7ce2bc33b540716fdc4c72959d47be3572e80f384",
-      "candidateDigest": "d4ed1c9994af7a6dfe5cf7a1907b291556de6f66669f90fad8859a7f553bfac5",
+      "candidateDigest": "2b27f0a083cc854c085c1bd039e855f44150eee2d5e6fa2965dd8c62b856c741",
       "disposition": "REQUIRES_OWNER_DECISION",
       "secondaryTags": [
         "UNRESOLVED",
@@ -826,7 +826,7 @@
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
       "definitionDigestV1": "c9714811b304290bb480d3ca90409b366ad02749f9b28c793b0411d4a9805672",
       "passageDigest": "2bec18168b5c9ed8f3f2ce3603711ce298986b39f79266e0123cdb5c1cda2dee",
-      "candidateDigest": "5e47d1b8ccdba6b15adee172901aae8a3b2144ab321b6d3954be70f390195ab4",
+      "candidateDigest": "1eb6fbb3be87c65ab2e81fb91723409981711f0d9db5d5cf88f6a1145f156235",
       "disposition": "REQUIRES_OWNER_DECISION",
       "secondaryTags": [
         "NEON_WIRING"
@@ -854,7 +854,7 @@
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
       "definitionDigestV1": "b4ee569b68590cd9ded44d2236178226b09dbc87cee9e136afc9467c58f1421b",
       "passageDigest": "80539f3dfae40951f28fbd662d63b2d0966d05a6eb1dcb4b07ad03af25d4c5e2",
-      "candidateDigest": "96b4c535523ad2047ab7cba60827b3cc0d17ada06df3e77e7ff9f56a31586b91",
+      "candidateDigest": "e26ee9dcea2664dcfc2ec6208e25af0e5af47bbc12093d2cf30f4301bb52503a",
       "disposition": "REQUIRES_OWNER_DECISION",
       "secondaryTags": [
         "UNRESOLVED",
@@ -886,7 +886,7 @@
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
       "definitionDigestV1": "7dba51cab569f0e8d61bfc3680311bf80df91abf22ba10ac170ec26a669185de",
       "passageDigest": "950bae3902afe40ca2d65daff0e20bab3fdd0e8fe9667a4804f84d45c276ee3e",
-      "candidateDigest": "59f7f5ba44c3a7a97403a41c8ed6fa568558f65a1bc3db138c878f5617fdc87c",
+      "candidateDigest": "aa19cf9b6b328b062edd02d7ece0281e905beca9c977d56928542a1d55787ee5",
       "disposition": "REQUIRES_OWNER_DECISION",
       "secondaryTags": [
         "UNRESOLVED",
@@ -914,9 +914,9 @@
       "definitionId": "W3-GATED-01-COMBO_15",
       "unitId": "P3:formation:thach_trung_an_ngoc:1",
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
-      "definitionDigestV1": "b5fb92da3c702b088725e4b048e7c1b89b7157f3ab7a8d23e6f4ca52c7b7a61d",
+      "definitionDigestV1": "177824e88fa6a2cdda0eb4faf9a56f504e7cc9a7d07efbb14e18afd9c378cd98",
       "passageDigest": "26a631c3d11dd465a14ff3d6f69c6065013372952446154e721cb84444fb8aa2",
-      "candidateDigest": "9a018fd24d214f55e18959f601e51b94f225d61f7df53a3def7c87f18035cf85",
+      "candidateDigest": "c49207d0a25d96d395b109e1f90f299406ea624eb75a043f9fd5c99a09efd691",
       "disposition": "REQUIRES_IMPLEMENTATION_FIX",
       "secondaryTags": [
         "REQUIRES_EDITORIAL_REVISION",
@@ -948,7 +948,7 @@
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
       "definitionDigestV1": "d41d3beeb94e4f0a4d9afbae682d91bf2a617a9dd5b42e578c2855ddf3a15212",
       "passageDigest": "b9db6f04daeb0cc649911650b17e991665d7eb7659fb4942b9ea9ecd0c90a044",
-      "candidateDigest": "3a863af6b3da08b5658ffe2c46e88d89a4b26cd61db0d1b8080ada2c749daf86",
+      "candidateDigest": "3167f1d96e714672cad8d92e72a3d0de7e4089b979a3425fbc2b01095326460f",
       "disposition": "REQUIRES_OWNER_DECISION",
       "secondaryTags": [
         "NEON_WIRING"
@@ -975,7 +975,7 @@
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
       "definitionDigestV1": "52d2880934f88ea43898294e74f4f9ced2a6ae1a74ec714ed02442c67a2a0c40",
       "passageDigest": "dde88f71670dd942f697c658538818d54dbcd4117057e21bc4f963a94f803690",
-      "candidateDigest": "3dfa4f69b424be14b8cfcf192f2ab3f06756ba1a07fd6750a13d13850341683e",
+      "candidateDigest": "9a96b1ea7e8f981f6d180b2cf3cbcd3b7db253a07ff8a0ac67006267a650d6f6",
       "disposition": "REQUIRES_OWNER_DECISION",
       "secondaryTags": [
         "UNRESOLVED",
@@ -1006,7 +1006,7 @@
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
       "definitionDigestV1": "a39e3b5bb621b6f1aba0df8c7deb5ebf7f5e890cfb69bc961a6ef869100e9170",
       "passageDigest": "de4d59465bb2119539df09a1e64e1e8b788c90dcc67c70b38cc1f309c8aa13ad",
-      "candidateDigest": "75fb9804479f4120531a6983162c8c6687267fe02716fc22429a745ee5fd779b",
+      "candidateDigest": "4c20c7eacfea39de93a1588d9d53142bb54e156be5954775af6d03bb62fe2ff7",
       "disposition": "REQUIRES_OWNER_DECISION",
       "secondaryTags": [
         "UNRESOLVED"
@@ -1035,7 +1035,7 @@
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
       "definitionDigestV1": "6fd0861b1c04743166cb6265e48bca501464c9e1ece89eaf1bb285efd1ef10be",
       "passageDigest": "cbe4bd5021de1b5ee8a7e715d615a4f0c5d8ee8564a97d32e52bb74b15fc832b",
-      "candidateDigest": "4797f2b58ae560b17fbcca5e3a4151a1621ca00b7d583e536629636b42ceaa06",
+      "candidateDigest": "57300f86658c3bff8ebb4e8d67f68944a08ba1f9ca031f2ed60149f5f2fc8c48",
       "disposition": "REQUIRES_IMPLEMENTATION_FIX",
       "secondaryTags": [
         "REQUIRES_OWNER_DECISION"
@@ -1061,9 +1061,9 @@
       "definitionId": "W3-GATED-03-COMBO_45",
       "unitId": "P3:formation:nhat_nguyet_tat_ach:1",
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
-      "definitionDigestV1": "edaf1a9fcad124f0d1c03a6bb9d3724c9a362fe4b0a1ae62247e1a26edc7f27a",
+      "definitionDigestV1": "55704730bccb9da05ed58a1d9c2ec40a66a1edbf30e3076ba37b5193b6d9422a",
       "passageDigest": "2f89f00ee302d22689028c7d9c6916de11e3943af541cf36e67ed51a290fa4f9",
-      "candidateDigest": "1796ea9400e0e8768ac53cf1cef931b20a8db6202df425c77e5f15213b72f2ac",
+      "candidateDigest": "09bcffb4a74de1d0f3cbcfb523bd591f0e09cbbd282c0572d820efce9c6a2546",
       "disposition": "REQUIRES_OWNER_DECISION",
       "secondaryTags": [
         "REQUIRES_IMPLEMENTATION_FIX"
@@ -1091,7 +1091,7 @@
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
       "definitionDigestV1": "50568125cc75946dc7ca0e6dc1a9cb8e54ca3dd8d128f0119acad3ef01fff533",
       "passageDigest": "8e0c966c37bc6314387875b724b7156b0f572cc8e66e209f4cd48ce3046cd9fc",
-      "candidateDigest": "f3442fcd630b2054f0be6be2e10d02a35cb4c6491a2e99379c4cb0dc1451abcd",
+      "candidateDigest": "bbf631ba0a85634b1bb937c389d6ee1e81d3f246f6b5fc5456954176d6c82f09",
       "disposition": "REQUIRES_OWNER_DECISION",
       "secondaryTags": [
         "NEON_WIRING"
@@ -1119,7 +1119,7 @@
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
       "definitionDigestV1": "a102942432fa022e5068b14f43dc8f4c7a6221774e18147b5b6a14faa779ad53",
       "passageDigest": "fd854b7bebe94d9b2e281507e868d7d8bda0148b51e533585adb96ad7a85c155",
-      "candidateDigest": "824d32b0650c43386f9469c84dbadd098b572ed69a1699c326fbefb6df5f21df",
+      "candidateDigest": "939fedc3dbaf2023d271f10a25e0ef9ec74f09b8c6e37151e6a1450a2bf8a66c",
       "disposition": "REQUIRES_OWNER_DECISION",
       "secondaryTags": [
         "NEON_WIRING"
@@ -1145,9 +1145,9 @@
       "definitionId": "W3-GATED-04-DINGGUI-01",
       "unitId": "P3:formation:nhat_nguyet_giap_menh:1",
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
-      "definitionDigestV1": "57dac1c1756ac3c283a43909f3e113c72d38413f81056ec3a4af88add04fbc96",
+      "definitionDigestV1": "7ea6932d27030915498f5b8f23c040cb7932e9ca157d13263d073c96b20644c0",
       "passageDigest": "af9caec2818b352fa23f4da4f274490c2ec2191872b4b908d67bb317ce35a69b",
-      "candidateDigest": "731b0c2a0ae55071294ee753d289a69f79edbf2b26cfa38be321e5df112b69f5",
+      "candidateDigest": "fe95ba94659877e407ad44ba84238fd3d2b4713bc4d07bd8185f4a11030a47e1",
       "disposition": "REQUIRES_IMPLEMENTATION_FIX",
       "secondaryTags": [
         "REQUIRES_EDITORIAL_REVISION",
@@ -1176,9 +1176,9 @@
       "definitionId": "W3-DISP-22-DINGGUI_08",
       "unitId": "P3:formation:loc_ma_boi_an:1",
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
-      "definitionDigestV1": "3795f1378526ae760a65ec6fd2b168238cb9d596a28d00c66e8c8534db43373c",
+      "definitionDigestV1": "e3d9e112bff03d3f5ae3c3d999b38ed2d650c4a113b8e81ba996d6cd4c3466fd",
       "passageDigest": "f54b2f35f4e9b150ef8d5941fd01c557e51fe22026d2cd227269d87dca975e20",
-      "candidateDigest": "05e4fe7ce0b52cc11cece249f0bb360efd554a32dffc2e79989f38dc07714e3a",
+      "candidateDigest": "ba93271baf85514948930f41f4e5ad74035386a8cfafe7e531a8d1c5feeaa395",
       "disposition": "REQUIRES_IMPLEMENTATION_FIX",
       "secondaryTags": [
         "REQUIRES_OWNER_DECISION",
@@ -1209,7 +1209,7 @@
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
       "definitionDigestV1": "cba82aac6c4faf416802c4be6b7417dcef3acd88e7b019f17224b71408df573b",
       "passageDigest": "f34d9f899eeee38261a68a840b7e645966d6df1a542dc88a27804b10face1f44",
-      "candidateDigest": "6698258018efeca541f0274e0a1c923181abfb60e9fb36f453a9261d981a42e8",
+      "candidateDigest": "3e009b4be8875eaf3615e1b1de1171eb96fd95642da4d948fa9f8af1b60fc470",
       "disposition": "REQUIRES_OWNER_DECISION",
       "secondaryTags": [
         "REQUIRES_IMPLEMENTATION_FIX"
@@ -1237,9 +1237,9 @@
       "definitionId": "W3-DISP-23-DINGGUI_25",
       "unitId": "P3:formation:minh_loc_am_loc:1",
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
-      "definitionDigestV1": "64053a2761c0f4b021bd1adc9202909b375ce89ba8060698611283b5cd5aa685",
+      "definitionDigestV1": "3337c3f6835ac209326fa40181a9a5db59aef61ba5cd64a2b3870c6e1f28f674",
       "passageDigest": "2eef57d9869aa60d0fc77e37abfe947a1ff33df4ace9897b0249d16237cd0739",
-      "candidateDigest": "ccd1a7518c13ca9c5ff9a2d0d50d521afe65d668f6e0ec1a56112d34fc4d9050",
+      "candidateDigest": "5a975f917ede3d0c814fcb9c213fddc15782e3f580931de7fd2ed1e9b7fdee4a",
       "disposition": "REQUIRES_IMPLEMENTATION_FIX",
       "secondaryTags": [
         "REQUIRES_OWNER_DECISION"
@@ -1266,9 +1266,9 @@
       "definitionId": "W3-DISP-24-DINGFU_02",
       "unitId": "P3:formation:nhat_nguyet_giap_tai:1",
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
-      "definitionDigestV1": "96c00f7a60eae54f3fed96cddd27619200e534891c6b2f657a450bf033953df1",
+      "definitionDigestV1": "923dd2c708917583a3ea3bcafb655c80c82463586b26d9755cca7cd7cce3a7c5",
       "passageDigest": "16fa41e624fffd77ea0d2c926d86f45dec3cbc4214bfb72a6141417891925562",
-      "candidateDigest": "c56690dd2eb045b305cb620eb0ff2522cd8e878487143ce963cb90c5417e3fb9",
+      "candidateDigest": "ed49bb542e42fe1e792283a1feb72692c1c20444ed7b7af78fe4cb9f92329049",
       "disposition": "REQUIRES_OWNER_DECISION",
       "secondaryTags": [
         "REQUIRES_IMPLEMENTATION_FIX"
@@ -1298,7 +1298,7 @@
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1.js",
       "definitionDigestV1": "838244b8092337f42eb37c62aaac8bea5e9112c13ff40155d7f67688a359d3f8",
       "passageDigest": "b6c4080478fe221c08497caa7393e3e2feecc6298d3a0c70ad7aa170380d045c",
-      "candidateDigest": "19c26aa3e77d2e6f1eacea0b46174a0a85074b1bf4cd42731e87a10601dc3c51",
+      "candidateDigest": "d0994bf0bae02a0b2eccd66f9e9685917bb5d0fa3d24453eaa2fce353623c293",
       "disposition": "REQUIRES_OWNER_DECISION",
       "secondaryTags": [
         "NEON_WIRING"
@@ -1327,7 +1327,7 @@
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
       "definitionDigestV1": "4abe93d75d5792dca7014e48a30b2245f9fd078fc6f650770617e10354b709d5",
       "passageDigest": "479c80489176baf06f88d85f6dfb06e60eb772eeb541f0c299199a7d0005afc1",
-      "candidateDigest": "4c75ebab7a7b3589173f454642521ad0f89b0905266ae127d8b2225b1607c4f2",
+      "candidateDigest": "a6a1ffb24c57fb4414636da60b6dffae05d3311c36c4a5e916062ddc4d687a85",
       "disposition": "REQUIRES_OWNER_DECISION",
       "secondaryTags": [
         "REQUIRES_IMPLEMENTATION_FIX",
@@ -1356,7 +1356,7 @@
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
       "definitionDigestV1": "337006f2a0baac340b65fd156f404c937a3b265fe6ce6fc3fe3513c472c4ba9c",
       "passageDigest": "169cfa8ef12d35ade1e62fab8593f39e5b36e66e335fc48ed7523267528b553d",
-      "candidateDigest": "0b5818145c8e554bf5a7a9fdf9f3863457dd2e9d0fcd58a62e0354444460db4f",
+      "candidateDigest": "0022dc529574f66ae53a55f41dc124d51ad5d628676bff4de751a43146d05d1b",
       "disposition": "REQUIRES_OWNER_DECISION",
       "secondaryTags": [
         "REQUIRES_IMPLEMENTATION_FIX"
@@ -1383,7 +1383,7 @@
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
       "definitionDigestV1": "194b8c0df144001b639f7e6e105e1a48247d908190f1e2413ef436cbeb90f0b9",
       "passageDigest": "169cfa8ef12d35ade1e62fab8593f39e5b36e66e335fc48ed7523267528b553d",
-      "candidateDigest": "57049afa31e0a658729f3a3f02c4006725abcfb09ac22a199b386e07bc874107",
+      "candidateDigest": "6b52e70d0a86d84ad3f581e33eecab64e79a908ce656a7f2c7929b79dcfb38d2",
       "disposition": "REQUIRES_OWNER_DECISION",
       "secondaryTags": [
         "REQUIRES_IMPLEMENTATION_FIX",
@@ -1412,7 +1412,7 @@
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV2.js",
       "definitionDigestV1": "1426bc310accbdc34912eb4270187b99257ee333efa421c0a61f8792b3af8fed",
       "passageDigest": "9a25d0c9264bdb03790256f8117f78975c9d56ca48e83a084b285ca049b0a519",
-      "candidateDigest": "7c1cab0c57cbf654238deac22ef8ca9db3760bcf612a06ab1ca8d7eb5003e280",
+      "candidateDigest": "dfa4d6b54941178d81e5a0f8277c9de2048a66fba3ad4251fb78f491f850a178",
       "disposition": "REQUIRES_OWNER_DECISION",
       "secondaryTags": [
         "REQUIRES_IMPLEMENTATION_FIX"
@@ -1443,7 +1443,7 @@
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV2.js",
       "definitionDigestV1": "b69defc831ef6cf5b6788b77fc392468f65c2f43dc05baf547aa546c81f0198e",
       "passageDigest": "d12a6735c86037ff271cea98193769dbd9f405f398e459b281e126c8ef0f84ee",
-      "candidateDigest": "a182cba0822f28fe14531a62b537698d7fbaa82847904aec98adce312843b714",
+      "candidateDigest": "535fe32afa487d95ce19c31fd4eb9e2befc790f79e63f6ddff359a54781cf6ad",
       "disposition": "REQUIRES_OWNER_DECISION",
       "secondaryTags": [
         "NEON_WIRING"
@@ -1473,7 +1473,7 @@
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV2.js",
       "definitionDigestV1": "531814c1ffe276054d73d36086634d9d5348a225a520adea70f6cbbfefa4e17a",
       "passageDigest": "772523f5fecb776b9c291b82447b1099ddbec216755396c9a054898a433010c4",
-      "candidateDigest": "a00049c4526af05b4f0b5375d60443861c5e1940037b85881d41aaa46ffa1969",
+      "candidateDigest": "bdd31e97cfaf0e41a012440e9df13c5ae6e40358dd8f51a964efebf740fa3300",
       "disposition": "REQUIRES_OWNER_DECISION",
       "secondaryTags": [
         "NEON_WIRING"
@@ -1498,12 +1498,12 @@
     {
       "formationId": "combo_57",
       "bucket": "BUCKET_C_WAVE4",
-      "definitionId": "FD-P57",
+      "definitionId": "W3-W1-COMBO_57",
       "unitId": "P3:formation:khong_kiep_giap_menh:1",
-      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
-      "definitionDigestV1": "284e9ab5149198acc5f3e5abf33227d24bac4a780bfb6f6af7a0c994ecc48dcf",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "definitionDigestV1": "4739e1f3d6906238948d11a3368ad71cba51696c19774d9c8850b61d288f26f3",
       "passageDigest": "5b60ded0d2f869654cec537b6b12257e69a851c425efa407a01ceec878cbdee3",
-      "candidateDigest": "1addfb182f69e2019bd3c364a69911ee6f29f28911f7d07f12ebbfc04aa373ef",
+      "candidateDigest": "4e28784c0b9747ba7dd2a1c5b6c2e7ee5274ec321b71d0880f27107972a598d0",
       "disposition": "REQUIRES_IMPLEMENTATION_FIX",
       "secondaryTags": [
         "REQUIRES_OWNER_DECISION",
@@ -1528,12 +1528,12 @@
     {
       "formationId": "combo_58",
       "bucket": "BUCKET_C_WAVE4",
-      "definitionId": "FD-P58",
+      "definitionId": "W3-W1-COMBO_58",
       "unitId": "P3:formation:kinh_da_giap_menh:1",
-      "catalogPath": "backend/src/knowledge/semantics/formationsV3/definitions.js",
-      "definitionDigestV1": "46e7cd0b41b8b53da5115c700cc3a0598879fc82b19c9987dd089892b4b4c3d4",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "definitionDigestV1": "fcdcabad9fd33a0fbd89d8e90dc1ee22c929fff001ec6e39417e4bb05dd78a5a",
       "passageDigest": "f89951e7c107142f30daa6778836b2c64da6bdfeb3ba5e977234c8c380f94bad",
-      "candidateDigest": "00b4ebf7390e3cc8a0c325ff8e506dd73c0793995887b1d612d6398eb6ef1f68",
+      "candidateDigest": "d1cebb6d2bad0ce8c8e6505a0419b659f5adb352ca740c21b1e6b2a5857615a7",
       "disposition": "REQUIRES_IMPLEMENTATION_FIX",
       "secondaryTags": [
         "REQUIRES_OWNER_DECISION",
@@ -1608,5 +1608,5 @@
       "promotableWithoutNewDomainOrExternalGate": 0
     }
   },
-  "packageSha256": "67981103997fd9dafb3fa115c8bf98ba1de82250158ddf418a0be6fe72be96ae"
+  "packageSha256": "25b27631290cbf9d0a03f0b99fe0b17a0ed7dba4390addc82631eecd74f51629"
 }

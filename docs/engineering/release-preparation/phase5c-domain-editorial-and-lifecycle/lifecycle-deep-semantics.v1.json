@@ -315,7 +315,55 @@
         "definitionDigestV1": "46e7cd0b41b8b53da5115c700cc3a0598879fc82b19c9987dd089892b4b4c3d4",
         "relationPreserved": "FREL-01 (LIVE_PEER of FD-01, UNRESOLVED_SOURCE_DISAGREEMENT)"
       },
-      "proposedAdditiveSourceBoundDefinitionId": "W3-W1-COMBO_58"
+      "proposedAdditiveSourceBoundDefinitionId": "W3-W1-COMBO_58",
+      "additiveSourceBoundWitnesses": [
+        {
+          "id": "LC-W1-C58-COND-MATCH-EXC-UNRESOLVED",
+          "definitionId": "W3-W1-COMBO_58",
+          "kind": "CONDITION_MATCH_EXCEPTION_UNRESOLVED",
+          "birthInput": {
+            "year": 1971,
+            "month": 10,
+            "day": 19,
+            "hour": 2,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "UNRESOLVED",
+          "observedChartFacts": {
+            "menhBranch": "Dậu",
+            "locTonAtMenh": true
+          },
+          "openAuthorityEval": {
+            "d3AllTuHoaUnanimousActive": true,
+            "d3TuHoaActive": true,
+            "expectedTopStatus": "UNRESOLVED",
+            "note": "Hoa Ky @ Menh + flank_split(kinh_duong, da_la) match, while Loc Ton M/V (D-1) + Cat Tinh (undefined_set) auspicious exception holds UNRESOLVED."
+          }
+        },
+        {
+          "id": "LC-W1-C58-NEARMISS-NO-HOA-KY",
+          "definitionId": "W3-W1-COMBO_58",
+          "kind": "NEAR_MISS",
+          "birthInput": {
+            "year": 1970,
+            "month": 1,
+            "day": 1,
+            "hour": 12,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "UNRESOLVED",
+          "observedChartFacts": {
+            "menhBranch": "Ngọ",
+            "locTonAtMenh": true
+          },
+          "openAuthorityEval": {
+            "d3AllTuHoaUnanimousActive": true,
+            "d3TuHoaActive": true,
+            "expectedTopStatus": "DOES_NOT_APPLY",
+            "note": "Loc Ton @ Menh present without unanimous Hoa Ky @ Menh."
+          }
+        }
+      ]
     },
     {
       "formationId": "combo_44",
@@ -363,7 +411,7 @@
         "Sửa xuất xứ từ Cốt Tủy Phú thành Thái Vi Phú (w1_gusui_G:217-218) + mục Luận chư tinh đồng vị viên quyển 5 (w1_tongyuan_D:40); giữ tách biến thể cổ thư với các biến thể hiện đại thêm Không Kiếp/Kỵ."
       ],
       "counterexamplesAndUnresolved": [
-        "Cần Neon kiểm tra đồng thuận 5 bảng D-3 cho tu_hoa_on_star trong scope006FormationReadiness.js."
+        "Đã chuẩn hóa đồng thuận 5 bảng D-3 (D3_PROFILE_ORDER) cho tu_hoa_on_star trong catalogW1Ext.js và scope006FormationReadiness.js."
       ],
       "witnesses": [
         {
@@ -379,6 +427,10 @@
           "baseEvalStatusUnderClosedScope005": "UNRESOLVED",
           "observedChartFacts": {
             "tuViAtMenh": true
+          },
+          "openAuthorityEval": {
+            "d3AllTuHoaUnanimousActive": true,
+            "expectedTopStatus": "APPLIES"
           }
         },
         {
@@ -572,9 +624,9 @@
         }
       ],
       "thanhCach": {
-        "summary": "Nhật hoặc Nguyệt tại cung Tật Ách (nhánh 1 đã có AST) hoặc tại cung Mệnh (nhánh 2 Mệnh cung diệc nhiên cần Neon AST phụ hoặc đơn vị tách biệt) gặp Tuần/Triệt/Địa Không đồng cung.",
+        "summary": "Nhật hoặc Nguyệt tại cung Tật Ách hoặc cung Mệnh (Mệnh cung diệc nhiên theo w1_tongyuan_D:152) gặp Tuần/Triệt/Địa Không đồng cung; Thiên Không vẫn tách riêng (S6-SP01-KONG).",
         "predicateRequirements": [
-          "and(stars_in_zone([thai_duong, thai_am], quantifier:any @ tat_ach), or(marker([tuan, triet] @ tat_ach), stars_in_zone(dia_khong @ tat_ach)))"
+          "or(and(stars_in_zone([thai_duong, thai_am], quantifier:any @ tat_ach), or(marker([tuan, triet] @ tat_ach), stars_in_zone(dia_khong @ tat_ach))), and(stars_in_zone([thai_duong, thai_am], quantifier:any @ menh), or(marker([tuan, triet] @ menh), stars_in_zone(dia_khong @ menh))))"
         ]
       },
       "phaCach": {
@@ -620,13 +672,72 @@
           "birthInput": {
             "year": 1970,
             "month": 1,
-            "day": 5,
+            "day": 7,
             "hour": 0,
             "gender": 1
           },
           "baseEvalStatusUnderClosedScope005": "NO_MATCH",
           "observedChartFacts": {
+            "menhBranch": "Tí",
+            "tatAchBranch": "Mùi",
+            "hasSunOrMoonAtMenh": false,
             "hasSunOrMoonAtTatAch": false
+          }
+        },
+        {
+          "id": "LC-C45-ADV-MENH-MARKER-BLOCKED",
+          "kind": "ADVERSARIAL_UNRESOLVED",
+          "birthInput": {
+            "year": 1970,
+            "month": 1,
+            "day": 5,
+            "hour": 0,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "UNRESOLVED",
+          "observedChartFacts": {
+            "menhBranch": "Tí",
+            "tatAchBranch": "Mùi",
+            "hasSunOrMoonAtMenh": true,
+            "hasSunOrMoonAtTatAch": false,
+            "tuanAtMenh": false,
+            "trietAtMenh": false
+          }
+        },
+        {
+          "id": "LC-C45-POS-DIA-KHONG-TAT-ACH",
+          "kind": "POSITIVE",
+          "birthInput": {
+            "year": 1970,
+            "month": 4,
+            "day": 7,
+            "hour": 10,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "MATCH",
+          "observedChartFacts": {
+            "tatAchBranch": "Ngọ",
+            "hasSunOrMoonAtTatAch": true,
+            "diaKhongAtTatAch": true
+          }
+        },
+        {
+          "id": "LC-C45-POS-DIA-KHONG-MENH",
+          "kind": "POSITIVE",
+          "birthInput": {
+            "year": 1970,
+            "month": 11,
+            "day": 1,
+            "hour": 14,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "MATCH",
+          "observedChartFacts": {
+            "menhBranch": "Thìn",
+            "tatAchBranch": "Hợi",
+            "hasSunOrMoonAtMenh": true,
+            "hasSunOrMoonAtTatAch": false,
+            "diaKhongAtMenh": true
           }
         }
       ]
@@ -769,6 +880,11 @@
           "observedChartFacts": {
             "menhBranch": "Ngọ",
             "cuMonAtMenh": true
+          },
+          "openAuthorityEval": {
+            "d3AllTuHoaUnanimousActive": true,
+            "ext01ThanActive": true,
+            "expectedTopStatus": "APPLIES"
           }
         },
         {
@@ -784,6 +900,50 @@
           "baseEvalStatusUnderClosedScope005": "NO_MATCH",
           "observedChartFacts": {
             "cuMonAtMenh": false
+          }
+        },
+        {
+          "id": "LC-C15-POS-THAN-ONLY",
+          "kind": "POSITIVE_THAN_BRANCH",
+          "birthInput": {
+            "year": 1970,
+            "month": 2,
+            "day": 9,
+            "hour": 8,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "UNRESOLVED",
+          "observedChartFacts": {
+            "menhBranch": "Tuất",
+            "thanBranch": "Ngọ",
+            "cuMonAtMenh": false,
+            "cuMonAtThan": true
+          },
+          "openAuthorityEval": {
+            "d3AllTuHoaUnanimousActive": true,
+            "ext01ThanActive": true,
+            "expectedTopStatus": "APPLIES"
+          }
+        },
+        {
+          "id": "LC-C15-ADV-BINH-STEM-EXCLUDED",
+          "kind": "ADVERSARIAL_EXCLUSION",
+          "birthInput": {
+            "year": 1976,
+            "month": 6,
+            "day": 3,
+            "hour": 12,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "UNRESOLVED",
+          "observedChartFacts": {
+            "menhBranch": "Tí",
+            "cuMonAtMenh": true
+          },
+          "openAuthorityEval": {
+            "d3AllTuHoaUnanimousActive": true,
+            "ext01ThanActive": true,
+            "expectedTopStatus": "DOES_NOT_APPLY"
           }
         }
       ]
@@ -833,7 +993,7 @@
       "thanhCach": {
         "summary": "W1_QUANSHU gồm nhánh nhị hợp (Lộc Tồn @ Mệnh + Hóa Lộc @ nhị hợp hoặc ngược lại) VÀ nhánh đồng cung tuổi Ất tại Mão (Thiên Cơ Hóa Lộc + Lộc Tồn @ Mệnh), còn T1_TAN_BIEN chỉ xét thế nhị hợp.",
         "predicateRequirements": [
-          "3-way OR in W1_QUANSHU; Neon MUST replace stars_in_zone:[hoa_loc] at catalogW1Ext.js:3551,3565 with tu_hoa_in_zone gated by S6-D3-NATAL"
+          "3-way OR in W1_QUANSHU using 5-profile D3_PROFILE_ORDER unanimous tu_hoa(['hoa_loc']) (stars_in_zone hoa_loc D-3 bypass closed in leaves.js and catalogW1Ext.js)"
         ]
       },
       "phaCach": {
@@ -852,7 +1012,7 @@
         "W1 3 nhánh (bao gồm Ất-Mão đồng cung) vs T1 2 nhánh (chỉ nhị hợp); tách biệt với combo_33 Ám Lộc của Tân Biên."
       ],
       "counterexamplesAndUnresolved": [
-        "Không được phát hành chừng nào lỗ hổng stars_in_zone:[hoa_loc] vượt cổng D-3 chưa được Neon vá."
+        "Đã vá lỗ hổng stars_in_zone:['hoa_loc'] vượt cổng D-3: trạng thái đóng Scope-005 trả về UNRESOLVED (BLOCKED_OPERAND:tu_hoa); khi mở D-3 đồng thuận 5 bảng thì W1_QUANSHU đạt APPLIES còn top-level giữ UNRESOLVED (mâu thuẫn W1 vs T1)."
       ],
       "witnesses": [
         {
@@ -865,10 +1025,41 @@
             "hour": 12,
             "gender": 1
           },
-          "baseEvalStatusUnderClosedScope005": "MATCH",
+          "baseEvalStatusUnderClosedScope005": "UNRESOLVED",
           "observedChartFacts": {
             "menhBranch": "Thân",
             "locTonAtMenh": true
+          },
+          "openAuthorityEval": {
+            "d3AllTuHoaUnanimousActive": true,
+            "expectedTopStatus": "UNRESOLVED",
+            "expectedProfileStatuses": {
+              "W1_QUANSHU": "APPLIES"
+            }
+          }
+        },
+        {
+          "id": "LC-DG25-POS-AT-MAO-COHOST",
+          "kind": "POSITIVE_AT_MAO_COHOST",
+          "birthInput": {
+            "year": 1975,
+            "month": 2,
+            "day": 13,
+            "hour": 22,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "UNRESOLVED",
+          "observedChartFacts": {
+            "menhBranch": "Mão",
+            "locTonAtMenh": true,
+            "thienCoAtMenh": true
+          },
+          "openAuthorityEval": {
+            "d3AllTuHoaUnanimousActive": true,
+            "expectedTopStatus": "UNRESOLVED",
+            "expectedProfileStatuses": {
+              "W1_QUANSHU": "APPLIES"
+            }
           }
         },
         {

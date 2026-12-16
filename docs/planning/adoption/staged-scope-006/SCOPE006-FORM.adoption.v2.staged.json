@@ -4,7 +4,7 @@
   "status": "STAGED_AWAITING_OWNER_ADOPTION",
   "decisionRef": {
     "spec": "docs/planning/adoption/contracts-2026-12-16/scope006-formation-decisions.v2.json",
-    "specSha256": "d9d99725d6d6c8758411d6734657367b180c62778f617f382ae7077cff37ab4d",
+    "specSha256": "cce01a6fd020122075f06984544d1a746deb62bef7ebe86d0d91eb394ccd5aba",
     "decisionId": "SCOPE006-FORM-DFR/2",
     "reviewedContract": "docs/planning/adoption/contracts-2026-12-16/DECISION_CONTRACT_SCOPE006_FORM_V2.md"
   },
@@ -36,6 +36,6 @@
     "scopeExtensionTarget": "docs/planning/adoption/v2/AUTHORITY_V2.scope-006.json (one-off, copy only in Adoption PR A)",
     "keptWithheldUnlessExplicitlyRuled": "D5-S2 Menh VCD borrowing, OD-S6-DINGGUI08-01 CW-62 (until Option A +1 loc_ton activation AST ruling), OD-S6-COMBO19-ANCHOR-01 (combo_19 Menh anchor), OD-S6-PREFACE-BREAKERS-01 breaking sets (combo_01 REVIEW_A, combo_27, dinggui-01 Cat Tinh, Q-19.5), OD-S6-BARE-LOC-01 (dingfu-03 v2 / combo_25), OD-S6-MULTI-SCHOOL-CONTESTED-01 (dingfu-02, dinggui-25, combo_15, combo_05/FD-V05A, combo_11/FD-V11A, combo_38/FD-V38B), and OD-P2-LIEM-THAM-QUAN-LOC-01 (P2:liem_trinh:quan_loc:1 Ty/Hoi collision); FD-P57, FD-P58, and FREL-01 preserved immutable",
     "contractId": "MDC-SCOPE006-FORM/2",
-    "reviewedContractSha256": "3ae510e25bed9cd3280e0feebe4c0a325bf3e08510c21da62064ac631ffc4504"
+    "reviewedContractSha256": "18746265917af831da157b3ed1dbb6795b3b0787b46b5bc113844100d9c86d77"
   }
 }

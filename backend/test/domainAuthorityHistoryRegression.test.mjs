@@ -20,7 +20,7 @@ const UNADOPTED_SUPPORTING_AT_BASE=Object.freeze(['MDC-SUPBR/1','MDC-SUPCTX/1','
 const UNADOPTED_SCOPE004_AND_005_AT_BASE=Object.freeze([
  'MDC-P2-HAO/1','MDC-COSTAR/1','MDC-SUPBR-EXT/1','MDC-SPEC-AUX-VAR/1','MDC-LEVELC/1',
  'MDC-D2P3/1','MDC-D5/1','MDC-SUPCTX-S4/1','MDC-CT13/1','MDC-LEVELC-MAJOR/1','MDC-D4-ENTAIL/1','MDC-D3-TUHOA/1','MDC-TINHHE-DERIVED/1',
- 'MDC-SCOPE006-FORM/1'
+ 'MDC-SCOPE006-FORM/2','MDC-D4-SUMMARY/1','MDC-D5-MENH-STRUCT/1','MDC-D7-ASSESS/1'
 ]);
 
 test('accepted ancestry with rewritten record and pin history grants no active public domain decision',()=>{
