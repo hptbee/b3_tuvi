@@ -232,6 +232,95 @@ test('Phase 5B 1: D4 public summary strictly WITHHELD without MDC-D4-SUMMARY/1#D
     assert.equal(bridgeTamperedThemes.ok, false);
     assert.equal(bridgeTamperedThemes.status, 'WITHHELD_TRACEABILITY_ERROR');
 
+    // 1e-F01: Forged 64-hex claimDigest in bridgeC.claims or malformed item.claimDigest in evidenceIndex must fail closed
+    const forgedBridgeCClaimDigest = structuredClone(syn.wholeChart.d4Entailment);
+    forgedBridgeCClaimDigest.bridgeC_releasedIdentityLinkage.claims[0].claimDigest = '0'.repeat(64);
+    const f01BridgeSum = buildD4TraceableSummary({
+        palaces: syn.palaces,
+        evidenceIndex: syn.wholeChart.evidenceIndex,
+        unresolvedAndCountervailing: syn.wholeChart.unresolvedAndCountervailing,
+        d4Entailment: forgedBridgeCClaimDigest,
+        axes6Plus1: syn.wholeChart.axes6Plus1,
+        authority: liveAuthority,
+    });
+    assert.equal(f01BridgeSum.status, 'WITHHELD_TRACEABILITY_ERROR');
+    assert.equal(f01BridgeSum.traceStatus, 'INCOMPLETE_CLAIM_TRACE');
+
+    const badItemClaimEvidence = structuredClone(mixedEvidence);
+    badItemClaimEvidence[0].claimDigest = 'not-valid-hex';
+    const f01ItemClaimSum = buildD4TraceableSummary({
+        evidenceIndex: badItemClaimEvidence,
+        authority: liveAuthority,
+    });
+    assert.equal(f01ItemClaimSum.status, 'WITHHELD_TRACEABILITY_ERROR');
+    assert.equal(f01ItemClaimSum.traceStatus, 'INCOMPLETE_CLAIM_TRACE');
+
+    // 1e-F02: Empty/null unitId or contentDigest in palaceCountervailingGroups or chartWideCountervailingPairs must fail closed (never silently dropped)
+    const f02GroupSum = buildD4TraceableSummary({
+        authority: liveAuthority,
+        evidenceIndex: mixedEvidence.slice(0, 2),
+        unresolvedAndCountervailing: {
+            palaceCountervailingGroups: [{
+                groupId: 'grp:menh',
+                functionId: 'menh',
+                sides: {
+                    favourable: [{ unitId: 'P2:tu_vi:menh:1', contentDigest: digestA }, { unitId: '', contentDigest: null }],
+                    unfavourable: [{ unitId: 'P2:kinh_duong:menh:1', contentDigest: digestB }],
+                },
+            }],
+        },
+    });
+    assert.equal(f02GroupSum.status, 'WITHHELD_TRACEABILITY_ERROR');
+    assert.equal(f02GroupSum.traceStatus, 'INCOMPLETE_CLAIM_TRACE');
+
+    const f02WideSum = buildD4TraceableSummary({
+        authority: liveAuthority,
+        evidenceIndex: mixedEvidence.slice(0, 2),
+        unresolvedAndCountervailing: {
+            palaceCountervailingGroups: [],
+            chartWideCountervailingPairs: [{
+                pairId: 'pair:tampered',
+                favourable: { unitId: '', contentDigest: digestA },
+                countervailing: { unitId: 'P2:kinh_duong:menh:1', contentDigest: digestB },
+            }],
+        },
+    });
+    assert.equal(f02WideSum.status, 'WITHHELD_TRACEABILITY_ERROR');
+    assert.equal(f02WideSum.traceStatus, 'INCOMPLETE_CLAIM_TRACE');
+
+    // 1e-F03: Orphan unitId in palaces[].evidence or bridgeC.claims absent from evidenceIndex must fail closed
+    const orphanPalaceEvidence = [{
+        functionId: 'menh',
+        evidence: [{ unitId: 'P2:orphan_absent:menh:1', contentDigest: digestA }],
+        groups: { unresolved: [] },
+    }];
+    const f03OrphanPalaceThemes = buildControlledSevenThemesSynthesis({
+        chart: castChart,
+        palaces: orphanPalaceEvidence,
+        evidenceIndex: mixedEvidence,
+        authority: liveAuthority,
+    });
+    assert.equal(f03OrphanPalaceThemes.ok, false);
+    assert.equal(f03OrphanPalaceThemes.status, 'WITHHELD_TRACEABILITY_ERROR');
+    assert.equal(f03OrphanPalaceThemes.traceStatus, 'INCOMPLETE_CLAIM_TRACE');
+
+    const orphanBridgeC = structuredClone(bridgeC);
+    orphanBridgeC.bridgeC_releasedIdentityLinkage.claims.push({
+        claimId: 'claim:released:P2:orphan_bridge:menh:1',
+        claimDigest: 'f'.repeat(64),
+        unitId: 'P2:orphan_bridge:menh:1',
+        contentDigest: digestA,
+    });
+    const f03OrphanBridgeThemes = buildControlledSevenThemesSynthesis({
+        chart: castChart,
+        evidenceIndex: mixedEvidence,
+        d4Entailment: orphanBridgeC,
+        authority: liveAuthority,
+    });
+    assert.equal(f03OrphanBridgeThemes.ok, false);
+    assert.equal(f03OrphanBridgeThemes.status, 'WITHHELD_TRACEABILITY_ERROR');
+    assert.equal(f03OrphanBridgeThemes.traceStatus, 'INCOMPLETE_CLAIM_TRACE');
+
     // 1f. calendarUncertain || hourUncertain clears public evidence arrays cleanly
     const uncertainThemes = buildControlledSevenThemesSynthesis({
         chart: castChart,

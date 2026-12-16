@@ -1306,6 +1306,30 @@ function projectD4SynthesizeSafe(rawSynth) {
     };
 }
 
+function computeReleasedUnitClaim(item, { chartRevision = null, sourceRevision = 'MDC-D4-ENTAIL/1#D4-ENTAILMENT-V1' } = {}) {
+    const claimId = `claim:released:${item.unitId}`;
+    const rawUnitClaim = makeClaim({
+        claimId,
+        evidence: [{
+            id: item.unitId,
+            kind: 'UNIT_RESULT',
+            status: Array.isArray(item.servedUnder) && item.servedUnder.length > 0 ? 'APPLIES_UNDER_CONVENTION' : 'APPLIES',
+            attribution: {
+                sourceId: item.sourceAttribution ?? item.attributionVi ?? 'RELEASED_V3_UNIT',
+                editionId: 'b3-v3-release-v1',
+                locator: `${item.homeFunctionId ?? item.palace ?? 'chart'}:${item.starId ?? 'star'}`,
+                passageDigest: item.contentDigest,
+                chartRevision,
+                sourceRevision,
+                unitId: item.unitId,
+                conventions: Array.isArray(item.servedUnder) ? [...item.servedUnder] : [],
+                disputes: [],
+            },
+        }],
+    });
+    return { claimId, claimDigest: rawUnitClaim.claimDigest, state: rawUnitClaim.state };
+}
+
 /**
  * Phase I — Active MDC-D4-ENTAIL/1#D4-ENTAILMENT-V1 Bridge (Bridges A, B, C).
  * - Fail-closed (`status: 'UNRESOLVED_AUTHORITY'`) when genuine authority lacks MDC-D4/1#D4-A or MDC-D4-ENTAIL/1#D4-ENTAILMENT-V1.
@@ -1551,8 +1575,8 @@ export function buildD4EntailmentBridge(rawOpts = {}) {
     const releasedClaims = [];
     for (const item of safeEvidenceIndex) {
         if (typeof item.unitId !== 'string' || !item.unitId.length || typeof item.contentDigest !== 'string' || !item.contentDigest.length) continue;
-        const claimId = `claim:released:${item.unitId}`;
-        const rawUnitClaim = makeClaim({
+        const { claimId, claimDigest, state } = computeReleasedUnitClaim(item, { chartRevision, sourceRevision });
+        d4RawClaims.push(makeClaim({
             claimId,
             evidence: [{
                 id: item.unitId,
@@ -1570,11 +1594,10 @@ export function buildD4EntailmentBridge(rawOpts = {}) {
                     disputes: [],
                 },
             }],
-        });
-        d4RawClaims.push(rawUnitClaim);
+        }));
         releasedClaims.push({
             claimId,
-            claimDigest: rawUnitClaim.claimDigest,
+            claimDigest,
             unitId: item.unitId,
             candidateId: item.candidateId ?? null,
             contentDigest: item.contentDigest,
@@ -1584,7 +1607,7 @@ export function buildD4EntailmentBridge(rawOpts = {}) {
             sourcePolarity: item.sourcePolarity ?? 'UNKNOWN',
             servedUnder: Array.isArray(item.servedUnder) ? [...item.servedUnder] : [],
             sourceAttribution: item.sourceAttribution ?? item.attributionVi ?? 'UNSPECIFIED_SOURCE',
-            state: rawUnitClaim.state,
+            state,
             eligibleForText: false,
             publication: 'WITHHELD',
         });
@@ -1686,6 +1709,8 @@ export function buildD4EntailmentBridge(rawOpts = {}) {
             identityOnlyBinding: true,
             withheldExcluded: true,
             zeroProseConcatenation: true,
+            chartRevision,
+            sourceRevision,
             linkedUnitCount: releasedClaims.length,
             claims: releasedClaims,
         },
@@ -1916,21 +1941,65 @@ export function buildD4TraceableSummary(rawOpts = {}) {
     let hasMalformedEvidenceIndexEntry = false;
     for (const item of safeEvidenceIndex) {
         if (typeof item.unitId === 'string' && item.unitId.length > 0 && typeof item.contentDigest === 'string' && SHA256_HEX_RX.test(item.contentDigest)) {
+            if (item.claimDigest !== undefined && (typeof item.claimDigest !== 'string' || !SHA256_HEX_RX.test(item.claimDigest))) {
+                hasMalformedEvidenceIndexEntry = true;
+            }
             servedUnitMap.set(item.unitId, item);
         } else {
             hasMalformedEvidenceIndexEntry = true;
         }
     }
+    const bridgeCLinkage = d4Entailment?.bridgeC_releasedIdentityLinkage ?? null;
+    const bridgeCChartRevision = typeof bridgeCLinkage?.chartRevision === 'string' && SHA256_HEX_RX.test(bridgeCLinkage.chartRevision)
+        ? bridgeCLinkage.chartRevision
+        : null;
+    const bridgeCSourceRevision = typeof bridgeCLinkage?.sourceRevision === 'string' && bridgeCLinkage.sourceRevision.length > 0
+        ? bridgeCLinkage.sourceRevision
+        : 'MDC-D4-ENTAIL/1#D4-ENTAILMENT-V1';
+    const expectedClaimDigestByUnitId = new Map();
     const bridgeCByUnitId = new Map();
     const bridgeCByClaimId = new Map();
-    const bridgeCClaims = Array.isArray(d4Entailment?.bridgeC_releasedIdentityLinkage?.claims)
-        ? d4Entailment.bridgeC_releasedIdentityLinkage.claims
+    const bridgeCClaims = Array.isArray(bridgeCLinkage?.claims)
+        ? bridgeCLinkage.claims
         : [];
+    let hasMalformedBridgeCClaim = false;
     for (const c of bridgeCClaims) {
-        if (c && typeof c === 'object' && typeof c.unitId === 'string' && c.unitId.length > 0) {
-            bridgeCByUnitId.set(c.unitId, c);
-            if (typeof c.claimId === 'string' && c.claimId.length > 0) bridgeCByClaimId.set(c.claimId, c);
+        if (
+            !c
+            || typeof c !== 'object'
+            || typeof c.unitId !== 'string'
+            || !c.unitId.length
+            || typeof c.contentDigest !== 'string'
+            || !SHA256_HEX_RX.test(c.contentDigest)
+            || typeof c.claimDigest !== 'string'
+            || !SHA256_HEX_RX.test(c.claimDigest)
+            || typeof c.claimId !== 'string'
+            || c.claimId !== `claim:released:${c.unitId}`
+        ) {
+            hasMalformedBridgeCClaim = true;
+            continue;
         }
+        const served = servedUnitMap.get(c.unitId);
+        if (!served || served.contentDigest !== c.contentDigest) {
+            hasMalformedBridgeCClaim = true;
+            continue;
+        }
+        if (typeof served.claimDigest === 'string' && served.claimDigest !== c.claimDigest) {
+            hasMalformedBridgeCClaim = true;
+            continue;
+        }
+        const authoritativeClaimDigest = bridgeCChartRevision
+            ? computeReleasedUnitClaim(served, { chartRevision: bridgeCChartRevision, sourceRevision: bridgeCSourceRevision }).claimDigest
+            : (typeof served.claimDigest === 'string'
+                ? served.claimDigest
+                : sha256Json({ claimId: c.claimId, unitId: c.unitId, contentDigest: c.contentDigest }));
+        if (c.claimDigest !== authoritativeClaimDigest) {
+            hasMalformedBridgeCClaim = true;
+            continue;
+        }
+        expectedClaimDigestByUnitId.set(c.unitId, authoritativeClaimDigest);
+        bridgeCByUnitId.set(c.unitId, c);
+        bridgeCByClaimId.set(c.claimId, c);
     }
     const axisClaimMap = new Map();
     const bridgeBAxisClaims = Array.isArray(d4Entailment?.bridgeB_axisEntailment?.axisClaims)
@@ -1953,10 +2022,21 @@ export function buildD4TraceableSummary(rawOpts = {}) {
         }
     }
 
+    const computeExpectedClaimDigest = (item, claimId) => {
+        const served = servedUnitMap.get(item.unitId);
+        if (typeof served?.claimDigest === 'string') return served.claimDigest;
+        if (expectedClaimDigestByUnitId.has(item.unitId)) return expectedClaimDigestByUnitId.get(item.unitId);
+        if (bridgeCChartRevision && served) {
+            const computed = computeReleasedUnitClaim(served, { chartRevision: bridgeCChartRevision, sourceRevision: bridgeCSourceRevision }).claimDigest;
+            expectedClaimDigestByUnitId.set(item.unitId, computed);
+            return computed;
+        }
+        return sha256Json({ claimId, unitId: item.unitId, contentDigest: item.contentDigest });
+    };
+
     const resolveClaimRef = (item) => {
-        const bc = bridgeCByUnitId.get(item.unitId);
-        const claimId = bc?.claimId ?? `claim:released:${item.unitId}`;
-        const claimDigest = bc?.claimDigest ?? sha256Json({ claimId, unitId: item.unitId, contentDigest: item.contentDigest });
+        const claimId = `claim:released:${item.unitId}`;
+        const claimDigest = computeExpectedClaimDigest(item, claimId);
         return { claimId, claimDigest };
     };
 
@@ -2015,14 +2095,33 @@ export function buildD4TraceableSummary(rawOpts = {}) {
         }
     }
 
+    let hasMalformedCountervailingRef = false;
+    const isValidCountervailingSideItem = (x) => Boolean(
+        x
+        && typeof x === 'object'
+        && typeof x.unitId === 'string'
+        && x.unitId.length > 0
+        && typeof x.contentDigest === 'string'
+        && SHA256_HEX_RX.test(x.contentDigest),
+    );
     const palaceCountervailingGroups = Array.isArray(unresolvedAndCountervailing?.palaceCountervailingGroups)
         ? unresolvedAndCountervailing.palaceCountervailingGroups.filter((g) => g && typeof g === 'object')
         : [];
     for (const group of palaceCountervailingGroups) {
-        const favItems = (Array.isArray(group.sides?.favourable) ? group.sides.favourable : [])
-            .filter((x) => x && typeof x === 'object' && x.unitId && x.contentDigest);
-        const unfavItems = (Array.isArray(group.sides?.unfavourable) ? group.sides.unfavourable : [])
-            .filter((x) => x && typeof x === 'object' && x.unitId && x.contentDigest);
+        const hasRawFav = group.sides?.favourable !== undefined;
+        const hasRawUnfav = group.sides?.unfavourable !== undefined;
+        const rawFav = Array.isArray(group.sides?.favourable) ? group.sides.favourable : [];
+        const rawUnfav = Array.isArray(group.sides?.unfavourable) ? group.sides.unfavourable : [];
+        if ((hasRawFav && !Array.isArray(group.sides?.favourable)) || (hasRawUnfav && !Array.isArray(group.sides?.unfavourable))) {
+            hasMalformedCountervailingRef = true;
+            continue;
+        }
+        if (rawFav.some((x) => !isValidCountervailingSideItem(x)) || rawUnfav.some((x) => !isValidCountervailingSideItem(x))) {
+            hasMalformedCountervailingRef = true;
+            continue;
+        }
+        const favItems = rawFav;
+        const unfavItems = rawUnfav;
         if (!favItems.length || !unfavItems.length) continue;
         const pVi = PALACE_LABELS_VI[group.functionId] ?? group.functionId;
         const favLead = favItems[0];
@@ -2055,7 +2154,14 @@ export function buildD4TraceableSummary(rawOpts = {}) {
         : [];
     if (palaceCountervailingGroups.length === 0 && chartWidePairs.length > 0) {
         const lead = chartWidePairs[0];
-        if (lead && typeof lead === 'object' && lead?.favourable?.unitId && lead?.countervailing?.unitId) {
+        if (
+            !lead
+            || typeof lead !== 'object'
+            || !isValidCountervailingSideItem(lead.favourable)
+            || !isValidCountervailingSideItem(lead.countervailing)
+        ) {
+            hasMalformedCountervailingRef = true;
+        } else {
             const favRef = resolveClaimRef(lead.favourable);
             const ctrRef = resolveClaimRef(lead.countervailing);
             mitigatingAggravatingConditions.push({
@@ -2241,8 +2347,11 @@ export function buildD4TraceableSummary(rawOpts = {}) {
         if (typeof contentDigest !== 'string' || !SHA256_HEX_RX.test(contentDigest)) return false;
         const served = servedUnitMap.get(unitId);
         if (!served || served.contentDigest !== contentDigest) return false;
+        if (typeof served.claimDigest === 'string' && served.claimDigest !== claimDigest) return false;
+        const expectedDigest = computeExpectedClaimDigest({ unitId, contentDigest }, claimId);
+        if (claimDigest !== expectedDigest) return false;
         const bc = bridgeCByUnitId.get(unitId);
-        if (bc && (bc.contentDigest !== contentDigest || (bc.claimDigest && bc.claimDigest !== claimDigest))) return false;
+        if (bc && (bc.claimId !== claimId || bc.contentDigest !== contentDigest || bc.claimDigest !== claimDigest)) return false;
         return true;
     };
     const verifyUnitClaim = (entry) => {
@@ -2322,6 +2431,8 @@ export function buildD4TraceableSummary(rawOpts = {}) {
         ...mitigatingAggravatingConditions,
     ];
     const allSectionClaimsVerified = !hasMalformedEvidenceIndexEntry
+        && !hasMalformedBridgeCClaim
+        && !hasMalformedCountervailingRef
         && allClaimEntries.every(verifyUnitClaim)
         && contradictions.every(verifyClaimRefEntry)
         && schoolDifferences.every(verifyClaimRefEntry)
@@ -3073,16 +3184,26 @@ export function buildControlledSevenThemesSynthesis(rawOpts = {}) {
                 continue;
             }
             const indexed = servedUnitMap.get(ev.unitId);
-            if (indexed && indexed.contentDigest !== ev.contentDigest) {
+            if (!indexed || indexed.contentDigest !== ev.contentDigest) {
                 traceabilityError = true;
+                continue;
             }
-            if (typeof ev.claimDigest === 'string' && !SHA256_HEX_RX.test(ev.claimDigest)) {
-                traceabilityError = true;
+            if (typeof ev.claimDigest === 'string') {
+                if (!SHA256_HEX_RX.test(ev.claimDigest) || (typeof indexed.claimDigest === 'string' && indexed.claimDigest !== ev.claimDigest)) {
+                    traceabilityError = true;
+                }
             }
         }
     }
-    const bridgeCClaims = Array.isArray(d4Entailment?.bridgeC_releasedIdentityLinkage?.claims)
-        ? d4Entailment.bridgeC_releasedIdentityLinkage.claims
+    const bridgeCLinkage = d4Entailment?.bridgeC_releasedIdentityLinkage ?? null;
+    const bridgeCChartRevision = typeof bridgeCLinkage?.chartRevision === 'string' && SHA256_HEX_RX.test(bridgeCLinkage.chartRevision)
+        ? bridgeCLinkage.chartRevision
+        : null;
+    const bridgeCSourceRevision = typeof bridgeCLinkage?.sourceRevision === 'string' && bridgeCLinkage.sourceRevision.length > 0
+        ? bridgeCLinkage.sourceRevision
+        : 'MDC-D4-ENTAIL/1#D4-ENTAILMENT-V1';
+    const bridgeCClaims = Array.isArray(bridgeCLinkage?.claims)
+        ? bridgeCLinkage.claims
         : [];
     for (const c of bridgeCClaims) {
         if (!c || typeof c !== 'object' || typeof c.unitId !== 'string' || !c.unitId.length || typeof c.contentDigest !== 'string' || !SHA256_HEX_RX.test(c.contentDigest)) {
@@ -3090,13 +3211,19 @@ export function buildControlledSevenThemesSynthesis(rawOpts = {}) {
             continue;
         }
         const indexed = servedUnitMap.get(c.unitId);
-        if (indexed && indexed.contentDigest !== c.contentDigest) {
+        if (!indexed || indexed.contentDigest !== c.contentDigest) {
             traceabilityError = true;
+            continue;
         }
         if (typeof c.claimDigest !== 'string' || !SHA256_HEX_RX.test(c.claimDigest)) {
             traceabilityError = true;
-        } else if (indexed && typeof indexed.claimDigest === 'string' && indexed.claimDigest !== c.claimDigest) {
+        } else if (typeof indexed.claimDigest === 'string' && indexed.claimDigest !== c.claimDigest) {
             traceabilityError = true;
+        } else if (bridgeCChartRevision) {
+            const expectedDigest = computeReleasedUnitClaim(indexed, { chartRevision: bridgeCChartRevision, sourceRevision: bridgeCSourceRevision }).claimDigest;
+            if (c.claimDigest !== expectedDigest) {
+                traceabilityError = true;
+            }
         }
     }
     if (traceabilityError) {
