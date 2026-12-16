@@ -454,6 +454,12 @@
       "why": "imports domainContracts/d7Temporal.js (d7ConventionAdoption) for Layer-3 temporal convention status"
     },
     {
+      "path": "backend/src/knowledge/semantics/interpretationV3/temporalClauseReadiness.js",
+      "kind": "file",
+      "category": "authority",
+      "why": "imports domainContracts/d7Temporal.js (d7ConventionAdoption) to derive P7-T01 pointer adoption exclusively from verified authority capabilities"
+    },
+    {
       "path": "backend/src/knowledge/semantics/interpretationV3/preview/temporalEvaluation.js",
       "kind": "file",
       "category": "authority",

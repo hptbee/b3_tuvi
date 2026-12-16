@@ -15,6 +15,7 @@ import {
     validateFormationDefinition,
 } from '../src/knowledge/semantics/formationsV3/definitions.js';
 import { TRUSTED_FORMATION_DEFINITIONS } from '../src/knowledge/semantics/formationsV3/catalogV1.js';
+import { FORMATION_DEFINITIONS_W1_PURE_7 } from '../src/knowledge/semantics/formationsV3/catalogW1.js';
 import {
     FORMATION_DEFINITIONS_PHASE5B_MING_W1,
     FORMATION_DEFINITIONS_W1_EXT_33,
@@ -28,12 +29,28 @@ import {
 } from '../src/knowledge/semantics/formationsV3/scope006FormationReadiness.js';
 import { ALL_DECISION_KEYS, CONTRACTS, DK } from '../src/knowledge/semantics/domainContracts/contracts.js';
 import { V2_SCOPE_EXTENSIONS } from '../src/knowledge/semantics/domainContracts/authorityV2.js';
+import { DECISION_LANES } from '../src/knowledge/semantics/domainContracts/authority.js';
+import {
+    SCOPE006_KEY_SUFFIXES,
+    SCOPE006_STAGED_KEYS,
+    SCOPE006_V1_KEYS,
+    SCOPE006_V2_KEYS,
+    filterV2StagedKeys,
+    v2ActiveStagedKeys,
+} from '../src/knowledge/semantics/domainContracts/d245Contracts.js';
 import {
     SCOPE006_DECISION_KEYS,
+    SCOPE006_DEFINITION_PROFILES,
     SCOPE006_KEY_ALLOWLISTS,
+    SCOPE006_SUPPORTED_CONTRACT_VERSIONS,
+    SCOPE006_V2_DECISION_KEYS,
+    SCOPE006_V2_KEY_ALLOWLISTS,
     definitionDigestV1,
     evaluateScope006AuthorityGates,
+    evaluateScope006GatePolicy,
     isScope006CapabilityAuthorized,
+    parseScope006DecisionKey,
+    resolveScope006DecisionKey,
 } from '../src/knowledge/semantics/domainContracts/d2FormationAuthority.js';
 import { createV3Interpreter, defaultV3Release } from '../src/knowledge/v3Release/v3Runtime.js';
 import { releasedChartReadings } from '../src/knowledge/v3Release/v3ChartReadings.js';
@@ -420,4 +437,195 @@ test('Req 7: 5+5 formation fixes, preserved FD-P57/FD-P58, Ming W1 combo_57/comb
     // 5. Phase 5B handoff packet --check verifier passes
     const pktRes = verifyPhase5bRemediationPacket();
     assert.equal(pktRes.ok, true);
+});
+
+test('Req 8 (F03): Scope-006 v1/v2 contract key wiring, 29-definition profiles, pure evaluateScope006GatePolicy, and fail-closed authority gates', () => {
+    // 1. d245Contracts Scope-006 key lists and pure filterV2StagedKeys
+    assert.deepEqual(SCOPE006_KEY_SUFFIXES, [
+        'S6-D2P3-EXT', 'S6-D2P5-HOIHOP', 'S6-D2P7-PREFACE', 'S6-D2P8-OPS',
+        'S6-D1-MENH', 'S6-D3-NATAL', 'S6-SP01-KONG', 'S6-EXT07-OFFSET',
+    ]);
+    assert.equal(SCOPE006_V1_KEYS.length, 8);
+    assert.equal(SCOPE006_V2_KEYS.length, 8);
+    assert.equal(SCOPE006_STAGED_KEYS.length, 16);
+    assert.deepEqual(SCOPE006_DECISION_KEYS, SCOPE006_V1_KEYS);
+    assert.deepEqual(SCOPE006_V2_DECISION_KEYS, SCOPE006_V2_KEYS);
+    assert.deepEqual(SCOPE006_SUPPORTED_CONTRACT_VERSIONS, [1, 2]);
+
+    for (const s of SCOPE006_KEY_SUFFIXES) {
+        const k1 = resolveScope006DecisionKey(s, 1);
+        const k2 = resolveScope006DecisionKey(s, 2);
+        assert.equal(resolveScope006DecisionKey(s), k1);
+        assert.equal(k1, `MDC-SCOPE006-FORM/1#${s}`);
+        assert.equal(k2, `MDC-SCOPE006-FORM/2#${s}`);
+        assert.deepEqual(parseScope006DecisionKey(k1), { contractVersion: 1, suffix: s });
+        assert.deepEqual(parseScope006DecisionKey(k2), { contractVersion: 2, suffix: s });
+    }
+    assert.equal(resolveScope006DecisionKey('S6-UNKNOWN', 1), null);
+    assert.equal(resolveScope006DecisionKey('S6-D2P3-EXT', 3), null);
+    assert.equal(resolveScope006DecisionKey('S6-D2P3-EXT', '1'), null);
+    assert.equal(parseScope006DecisionKey('MDC-SCOPE006-FORM/3#S6-D2P3-EXT'), null);
+    assert.equal(parseScope006DecisionKey('MDC-SCOPE006-FORM/01#S6-D2P3-EXT'), null);
+    assert.equal(parseScope006DecisionKey('MDC-D2/1#D2-STRUCT'), null);
+
+    // filterV2StagedKeys rejects non-Set, inherited properties, and non-V2 lanes; accepts V2 Scope-006 /1 and /2 keys
+    const protoLanes = Object.create({ [SCOPE006_V2_KEYS[0]]: DECISION_LANES.V2 });
+    assert.equal(filterV2StagedKeys(new Set([SCOPE006_V2_KEYS[0]]), protoLanes).size, 0);
+    assert.equal(filterV2StagedKeys([SCOPE006_V2_KEYS[0]], { [SCOPE006_V2_KEYS[0]]: DECISION_LANES.V2 }).size, 0);
+    assert.equal(filterV2StagedKeys(new Set([SCOPE006_V2_KEYS[0]]), null).size, 0);
+    const mixedLanes = {
+        [SCOPE006_V1_KEYS[0]]: DECISION_LANES.V1,
+        [SCOPE006_V2_KEYS[0]]: DECISION_LANES.V2,
+        [SCOPE006_V2_KEYS[3]]: DECISION_LANES.V2,
+    };
+    const filtered = filterV2StagedKeys(new Set([SCOPE006_V1_KEYS[0], SCOPE006_V2_KEYS[0], SCOPE006_V2_KEYS[3]]), mixedLanes);
+    assert.deepEqual([...filtered].sort(), [SCOPE006_V2_KEYS[0], SCOPE006_V2_KEYS[3]].sort());
+    assert.equal(v2ActiveStagedKeys(null).size, 0);
+
+    // 2. All 29 Scope-006 profiles match live catalog definitions & digests
+    const defsById = new Map();
+    for (const d of [
+        ...TRUSTED_FORMATION_DEFINITIONS,
+        ...FORMATION_DEFINITIONS_W1_PURE_7,
+        ...FORMATION_DEFINITIONS_W1_EXT_33,
+        ...FORMATION_DEFINITIONS_PHASE5B_MING_W1,
+    ]) {
+        defsById.set(d.definitionId, d);
+    }
+    const profiles = Object.values(SCOPE006_DEFINITION_PROFILES);
+    assert.equal(profiles.length, 29);
+    const catB = profiles.filter((p) => p.category === 'CATEGORY_B_DELEGATED');
+    const catC = profiles.filter((p) => p.category === 'CATEGORY_C_SUBSTANTIVE_OWNER');
+    assert.equal(catB.length, 15);
+    assert.equal(catC.length, 14);
+    assert.ok(catB.every((p) => p.requiredSubstantiveOwnerDecisions.length === 0 && p.allowlisted === true));
+    assert.ok(catC.every((p) => p.requiredSubstantiveOwnerDecisions.length > 0));
+    assert.deepEqual(profiles.filter((p) => p.allowlisted === false).map((p) => p.definitionId), ['W3-DISP-22-DINGGUI_08']);
+
+    for (const p of profiles) {
+        const def = defsById.get(p.definitionId);
+        assert.ok(def, `Missing live definition ${p.definitionId}`);
+        assert.equal(def.formationId, p.formationId, p.definitionId);
+        const { definitionDigestV1: _omit, ...core } = def;
+        assert.equal(definitionDigestV1(core), p.definitionDigestV1, p.definitionId);
+    }
+
+    // Allowlists (/1 and /2) derived from profiles where allowlisted !== false
+    for (const s of SCOPE006_KEY_SUFFIXES) {
+        const k1 = resolveScope006DecisionKey(s, 1);
+        const k2 = resolveScope006DecisionKey(s, 2);
+        assert.equal(Object.hasOwn(SCOPE006_KEY_ALLOWLISTS[k1], 'W3-DISP-22-DINGGUI_08'), false);
+        assert.equal(Object.hasOwn(SCOPE006_V2_KEY_ALLOWLISTS[k2], 'W3-DISP-22-DINGGUI_08'), false);
+        assert.deepEqual(SCOPE006_KEY_ALLOWLISTS[k1], SCOPE006_V2_KEY_ALLOWLISTS[k2]);
+    }
+
+    // 3. Pure evaluateScope006GatePolicy enforcement
+    const def57 = defsById.get('W3-P5B-MINGW1-COMBO_57');
+    const c57V2Keys = new Set([resolveScope006DecisionKey('S6-D2P8-OPS', 2), resolveScope006DecisionKey('S6-D3-NATAL', 2)]);
+    const c57V1Keys = new Set([resolveScope006DecisionKey('S6-D2P8-OPS', 1), resolveScope006DecisionKey('S6-D3-NATAL', 1)]);
+
+    const polV2Ok = evaluateScope006GatePolicy({
+        definition: def57,
+        activeV2Keys: c57V2Keys,
+        contractVersion: 2,
+        markersKnown: true,
+    });
+    assert.equal(polV2Ok.inertEvaluationOnly, true);
+    assert.equal(polV2Ok.authorityCapabilityVerified, false);
+    assert.equal(polV2Ok.authorized, true);
+    assert.equal(polV2Ok.publication, 'WITHHELD');
+    assert.equal(polV2Ok.interpretationAllowed, false);
+
+    const polV1Ok = evaluateScope006GatePolicy({
+        definition: def57,
+        activeV2Keys: c57V1Keys,
+        contractVersion: 1,
+        markersKnown: true,
+    });
+    assert.equal(polV1Ok.authorized, true);
+
+    // Partial unlock fails closed
+    const polPartial = evaluateScope006GatePolicy({
+        definition: def57,
+        activeV2Keys: new Set([resolveScope006DecisionKey('S6-D2P8-OPS', 2)]),
+        contractVersion: 2,
+        markersKnown: true,
+    });
+    assert.equal(polPartial.authorized, false);
+    assert.deepEqual(polPartial.missingRequiredKeys, [resolveScope006DecisionKey('S6-D3-NATAL', 2)]);
+
+    // Cross-version mixing fails closed under both v1 and v2
+    const mixedKeys = new Set([resolveScope006DecisionKey('S6-D2P8-OPS', 1), resolveScope006DecisionKey('S6-D3-NATAL', 2)]);
+    assert.equal(evaluateScope006GatePolicy({ definition: def57, activeV2Keys: mixedKeys, contractVersion: 1, markersKnown: true }).authorized, false);
+    assert.equal(evaluateScope006GatePolicy({ definition: def57, activeV2Keys: mixedKeys, contractVersion: 2, markersKnown: true }).authorized, false);
+    const mixedWithExtra = new Set([...c57V2Keys, resolveScope006DecisionKey('S6-D2P8-OPS', 1)]);
+    const polExtraMix = evaluateScope006GatePolicy({ definition: def57, activeV2Keys: mixedWithExtra, contractVersion: 2, markersKnown: true });
+    assert.equal(polExtraMix.authorized, false);
+    assert.equal(polExtraMix.crossVersionMixed, true);
+    assert.ok(polExtraMix.failClosedReasons.includes('SCOPE006_CROSS_VERSION_MIXING'));
+
+    // Category C requires substantive Owner decisions
+    const defFd01 = defsById.get('FD-01');
+    const fd01V2Keys = new Set(['S6-D2P3-EXT', 'S6-D2P7-PREFACE', 'S6-D2P8-OPS'].map((s) => resolveScope006DecisionKey(s, 2)));
+    const fd01NoOwner = evaluateScope006GatePolicy({
+        definition: defFd01,
+        activeV2Keys: fd01V2Keys,
+        contractVersion: 2,
+        markersKnown: true,
+    });
+    assert.equal(fd01NoOwner.authorized, false);
+    assert.deepEqual(fd01NoOwner.missingSubstantiveOwnerDecisions, ['OD-S6-PREFACE-BREAKERS-01']);
+
+    const fd01WithOwner = evaluateScope006GatePolicy({
+        definition: defFd01,
+        activeV2Keys: fd01V2Keys,
+        activeSubstantiveOwnerDecisions: new Set(['OD-S6-PREFACE-BREAKERS-01']),
+        contractVersion: 2,
+        markersKnown: true,
+    });
+    assert.equal(fd01WithOwner.authorized, true);
+    assert.equal(fd01WithOwner.inertEvaluationOnly, true);
+    assert.equal(fd01WithOwner.authorityCapabilityVerified, false);
+
+    // dinggui-08 stays excluded even with all keys + OD-S6-DINGGUI08-01
+    const defDg08 = defsById.get('W3-DISP-22-DINGGUI_08');
+    const dg08Keys = new Set(['S6-D2P3-EXT', 'S6-D2P8-OPS', 'S6-EXT07-OFFSET'].map((s) => resolveScope006DecisionKey(s, 2)));
+    const dg08Pol = evaluateScope006GatePolicy({
+        definition: defDg08,
+        activeV2Keys: dg08Keys,
+        activeSubstantiveOwnerDecisions: new Set(['OD-S6-DINGGUI08-01']),
+        contractVersion: 2,
+        markersKnown: true,
+    });
+    assert.equal(dg08Pol.authorized, false);
+    assert.equal(dg08Pol.allowlisted, false);
+    assert.ok(dg08Pol.failClosedReasons.includes('DEFINITION_NOT_ALLOWLISTED'));
+
+    // Fail-closed invariants in evaluateScope006GatePolicy
+    assert.equal(evaluateScope006GatePolicy({ definition: def57, activeV2Keys: c57V2Keys, contractVersion: 2, markersKnown: false }).authorized, false);
+    assert.equal(evaluateScope006GatePolicy({ definition: def57, activeV2Keys: c57V2Keys, contractVersion: 2, markersKnown: true, brContest: true }).authorized, false);
+    assert.equal(evaluateScope006GatePolicy({ definition: def57, activeV2Keys: c57V2Keys, contractVersion: 2, markersKnown: true, nonMenhBrightness: true }).authorized, false);
+    assert.equal(evaluateScope006GatePolicy({ definition: def57, activeV2Keys: c57V2Keys, contractVersion: 2, markersKnown: true, hasBreakingOrBeneficUndefinedSet: true }).authorized, false);
+    assert.equal(evaluateScope006GatePolicy({ definition: def57, activeV2Keys: c57V2Keys, contractVersion: 2, markersKnown: true, isD5TuTuc: true }).authorized, false);
+    assert.equal(evaluateScope006GatePolicy({ definition: def57, activeV2Keys: c57V2Keys, contractVersion: 2, markersKnown: true, conventions: ['CONV-CHIEU-ZONE'] }).authorized, false);
+    assert.equal(evaluateScope006GatePolicy({ definition: def57, activeV2Keys: c57V2Keys, contractVersion: 2, markersKnown: true, usage: 'unsourced_peer' }).authorized, false);
+    assert.equal(evaluateScope006GatePolicy({ definition: { ...def57, usage: 'capture_bound' }, activeV2Keys: c57V2Keys, contractVersion: 2, markersKnown: true }).authorized, false);
+    assert.equal(evaluateScope006GatePolicy({ definition: { ...def57, anchors: ['menh', 'tai_bach'] }, activeV2Keys: c57V2Keys, contractVersion: 2, markersKnown: true }).authorized, false);
+
+    // 4. Authority-backed gates reject caller bypass options, /1 and /2 spoofed/null capabilities, and all Category C definitions
+    for (const k of [...SCOPE006_DECISION_KEYS, ...SCOPE006_V2_DECISION_KEYS]) {
+        assert.equal(isScope006CapabilityAuthorized(k, def57, null, { markersKnown: true, activeV2Keys: new Set([k]) }), false);
+        assert.equal(isScope006CapabilityAuthorized(k, defFd01, null, { markersKnown: true, activeV2Keys: fd01V2Keys, activeSubstantiveOwnerDecisions: new Set(['OD-S6-PREFACE-BREAKERS-01']) }), false);
+    }
+    const bypassCheck = evaluateScope006AuthorityGates({
+        definition: defFd01,
+        authority: null,
+        markersKnown: true,
+        activeV2Keys: fd01V2Keys,
+        activeSubstantiveOwnerDecisions: new Set(['OD-S6-PREFACE-BREAKERS-01']),
+    });
+    assert.equal(bypassCheck.authorized, false);
+    assert.equal(bypassCheck.publication, 'WITHHELD');
+    assert.equal(bypassCheck.interpretationAllowed, false);
+    assert.equal(Object.keys(bypassCheck.perKey).length, 16);
 });

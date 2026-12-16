@@ -11,8 +11,27 @@ import { CONTRACTS, DK, D2D4D7_DECISION_SPEC, ALL_DECISION_KEYS, specOf, contrac
 import { adoptionRecordProblems } from '../src/knowledge/semantics/domainContracts/authority.js';
 import { V2_SCOPE_EXTENSIONS, parseV2ScopeExtension, v2AdoptionPathFor, v2DelegatedPathFor } from '../src/knowledge/semantics/domainContracts/authorityV2.js';
 import { createSimulatedAdoption } from '../src/knowledge/semantics/domainContracts/simulation.js';
-import { d245Authority, v2ActiveStagedKeys, D2D4D7_KEYS } from '../src/knowledge/semantics/domainContracts/d245Contracts.js';
-import { applyD2Policy, d2UnitEligibility, definitionDigestV1 } from '../src/knowledge/semantics/domainContracts/d2FormationAuthority.js';
+import { DECISION_LANES } from '../src/knowledge/semantics/domainContracts/authority.js';
+import {
+    d245Authority,
+    v2ActiveStagedKeys,
+    D2D4D7_KEYS,
+    SCOPE006_KEY_SUFFIXES,
+    SCOPE006_V1_KEYS,
+    SCOPE006_V2_KEYS,
+    SCOPE006_STAGED_KEYS,
+    filterV2StagedKeys,
+} from '../src/knowledge/semantics/domainContracts/d245Contracts.js';
+import {
+    applyD2Policy,
+    d2UnitEligibility,
+    definitionDigestV1,
+    SCOPE006_DECISION_KEYS,
+    SCOPE006_V2_DECISION_KEYS,
+    evaluateScope006AuthorityGates,
+    evaluateScope006GatePolicy,
+    isScope006CapabilityAuthorized,
+} from '../src/knowledge/semantics/domainContracts/d2FormationAuthority.js';
 import { synthesize } from '../src/knowledge/semantics/domainContracts/d4Synthesis.js';
 import { d7ConventionAdoption, D7_CONVENTION_DECISIONS } from '../src/knowledge/semantics/domainContracts/d7Temporal.js';
 import { buildTemporalEvaluation, prepareTemporalEvaluationNatal } from '../src/knowledge/semantics/interpretationV3/temporalEvaluation.js';
@@ -186,4 +205,42 @@ test('FD-P3-28 candidate P3C-28-02: WITHHELD, bound to the pinned span, adverse 
     assert.equal(c.polarity, 'ADVERSE');
     assert.doesNotMatch(c.text + c.scope, /[㐀-鿿豈-﫿]/u);
     assert.doesNotMatch(c.text + c.scope, /phê duyệt|kiểm duyệt|đã duyệt|bản quyền|xác thực|review|approved|released/iu);
+});
+
+test('Scope-006 F03 readiness: staged /1 and /2 keys remain inert on all non-genuine capabilities and enforce pure policy checks', () => {
+    assert.equal(SCOPE006_KEY_SUFFIXES.length, 8);
+    assert.equal(SCOPE006_V1_KEYS.length, 8);
+    assert.equal(SCOPE006_V2_KEYS.length, 8);
+    assert.equal(SCOPE006_STAGED_KEYS.length, 16);
+
+    const fd03 = TRUSTED_FORMATION_DEFINITIONS.find((d) => d.definitionId === 'FD-03');
+    const fd01 = TRUSTED_FORMATION_DEFINITIONS.find((d) => d.definitionId === 'FD-01');
+    for (const cap of CAPS) {
+        assert.deepEqual(d245Authority(cap), CLOSED);
+        assert.equal(v2ActiveStagedKeys(cap).size, 0);
+        for (const k of [...SCOPE006_DECISION_KEYS, ...SCOPE006_V2_DECISION_KEYS]) {
+            assert.equal(isScope006CapabilityAuthorized(k, fd03, cap, { markersKnown: true }), false);
+            assert.equal(isScope006CapabilityAuthorized(k, fd01, cap, { markersKnown: true }), false);
+        }
+        const gate = evaluateScope006AuthorityGates({ definition: fd03, authority: cap, markersKnown: true });
+        assert.equal(gate.authorized, false);
+        assert.equal(gate.publication, 'WITHHELD');
+        assert.equal(gate.interpretationAllowed, false);
+    }
+
+    const v2KeySet = new Set([SCOPE006_V2_KEYS[2]]);
+    const filtered = filterV2StagedKeys(v2KeySet, { [SCOPE006_V2_KEYS[2]]: DECISION_LANES.V2 });
+    assert.deepEqual([...filtered], [SCOPE006_V2_KEYS[2]]);
+
+    const policy = evaluateScope006GatePolicy({
+        definition: fd03,
+        activeV2Keys: filtered,
+        contractVersion: 2,
+        markersKnown: true,
+    });
+    assert.equal(policy.inertEvaluationOnly, true);
+    assert.equal(policy.authorityCapabilityVerified, false);
+    assert.equal(policy.authorized, true);
+    assert.equal(policy.publication, 'WITHHELD');
+    assert.equal(policy.interpretationAllowed, false);
 });

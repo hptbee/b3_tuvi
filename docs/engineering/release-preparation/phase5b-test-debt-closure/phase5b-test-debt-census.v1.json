@@ -336,5 +336,890 @@
       "category": "Missing local dependency",
       "rootCause": "Requires explicit B3_QA_REVIEW_ROOT and B3_QA_REVIEW_SHA environment variables when invoked outside a wired QA review hook."
     }
-  ]
+  ],
+  "f04Closure": {
+    "scope": "Phase 5B F04 — Remaining Test Debt Closure (NEON-P5C-09) & Unregistered Suite Audit",
+    "neonP5c09Resolution": {
+      "file": "test/ownerWave5DecisionPackage.test.mjs",
+      "previousState": "Unregistered in runTests.mjs (Wave 25 lane=null) and failing Subtest 2 due to frozen Wave 5 pre-release candidate.authored.json digest cb6ba49c... vs released digest 2ff8eb32...",
+      "remediation": "Separated frozen Wave 5 doc-pin checks (OWNER_WAVE5_DECISION_PACKAGE.md and OWNER_DECISION_MASTER_INDEX.md retaining cb6ba49c...) from live released disk LF SHA-256 (2ff8eb32...) and canonical v3-release.v1.json verification (P3:formation:phiem_thuy_dao_hoa:1 / v3u-UDM6Zm9ybWF0aW9uOnBoaWVtX3RodXlfZGFvX2hvYTox, publication=released, contentDigest=4dd2aee1...). Promoted test/ownerWave5DecisionPackage.test.mjs into unitTests in backend/scripts/runTests.mjs and added explicit historical lane=null promotion validation to wave25-test-completeness/verify.mjs.",
+      "postFixState": "PASS (3/3 subtests) and registered in runTests.mjs unitTests"
+    },
+    "registryCountsAfterF04": {
+      "diskBackendTestExecutableSuites": 649,
+      "externalDocsRegisteredSuites": 3,
+      "runTestsUnit": 428,
+      "runTestsIntegration": 123,
+      "runTestsSerial": 13,
+      "runTestsTotalRegistered": 551,
+      "promotedFromHistoricalLaneNull": [
+        "test/ownerWave5DecisionPackage.test.mjs"
+      ],
+      "remainingUnregisteredBackendSuites": 101
+    },
+    "unregisteredBackendSuitesAudit": {
+      "totalAudited": 101,
+      "actionableOmissionsFound": 0,
+      "executedCounts": {
+        "PASS": 40,
+        "FAIL": 50,
+        "TIMEOUT_60S": 11
+      },
+      "byWave25Subcategory": {
+        "active_research_verifier": {
+          "total": 71,
+          "PASS": 36,
+          "FAIL": 32,
+          "TIMEOUT_60S": 3
+        },
+        "historical_snapshot": {
+          "total": 21,
+          "PASS": 2,
+          "FAIL": 15,
+          "TIMEOUT_60S": 4
+        },
+        "pr_branch_scoped_guard": {
+          "total": 9,
+          "PASS": 2,
+          "FAIL": 3,
+          "TIMEOUT_60S": 4
+        }
+      },
+      "spotCheckDetails": [
+        {
+          "file": "test/ownerDecisionQueue.test.mjs",
+          "executedStatus": "FAIL",
+          "summary": "2/3 subtests pass; subtest 1 fails on frozen Wave 18 pin mismatch for wave16-that-sat-19-isolated-handoff.v1.json (expected b5e930e4..., got c32aaa4a...) and companion doc asserts historical 14/14 and 16/79 counts.",
+          "disposition": "Remain excluded (frozen Wave 18 pending queue snapshot)"
+        },
+        {
+          "file": "test/supportingCensusWave3.test.mjs",
+          "executedStatus": "PASS",
+          "summary": "2/2 subtests pass; validates frozen Wave 2/3 948-cell census snapshots (RELEASED=11).",
+          "disposition": "Remain excluded (inert Wave 2/3 historical campaign census verifier)"
+        }
+      ],
+      "suites": [
+        {
+          "file": "test/advancedWave15FormationsAndTuHoa.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 23393,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/advancedWave16RightsAndFormations.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "FAIL",
+          "durationMs": 551,
+          "actionableOmission": false,
+          "observedSummary": "not ok 1 - passes deterministic LF, link, path-hygiene, 4+22 receipt, 63-catalog, 44 COMPUTED witness, AST, and PR \\#933 parity checks | error: 'Documentary anchor SHA-256 drift on backend/src/knowledge/v3Release/v3-rele"
+        },
+        {
+          "file": "test/anti2Wave21AdvancedDossiers.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 174,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/anti2Wave21DomainAndMajorStars.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 1038,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/anti2Wave21ShibaFeixingCompatibility.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 317,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/anti2Wave21SupportingAcquisition.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 223,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/anti2Wave22AccountingAndSchool44.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 322,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/anti2Wave22ArchivesPaleography.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 73,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/anti2Wave22BacPhaiTuHoaTemporal.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 235,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/anti2Wave22Ct13SynthesisHandoffs.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 2891,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/anti2Wave22SupportingFamiliesAndRings.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 1213,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/anti2Wave22TrungChauNamPhaiFormations.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 162,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/anti2Wave23AdvancedAnti3Handoffs.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 590,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/anti2Wave23ConsolidationIndex.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "FAIL",
+          "durationMs": 1199,
+          "actionableOmission": false,
+          "observedSummary": "Error: verifyWave23ConsolidationIndex: Stale pins found: [{\"sourceRel\":\"docs/engineering/release-preparation/supporting-wave19-canonical-948-census/supporting-948-canonical-classification.v1.json\",\"target\":\"backend/src/k"
+        },
+        {
+          "file": "test/anti2Wave23EditionsAndPaleography.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 72,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/anti2Wave23EditorialTrineRemediation.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "FAIL",
+          "durationMs": 27512,
+          "actionableOmission": false,
+          "observedSummary": "not ok 1 - passes deterministic LF, link, path-hygiene, SHA-256, v3Content, Rule G, source-span, and 64 ENGINE_CAST witness checks | error: 'Live v3-release.v1.json must retain 270/281 released'"
+        },
+        {
+          "file": "test/anti2Wave23MingQuanshuExpansion.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 94,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/anti2Wave23SupportingActivationReadiness.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "FAIL",
+          "durationMs": 212,
+          "actionableOmission": false,
+          "observedSummary": "not ok 1 - passes dynamic 948/334 readiness audit, 0-eligible B02 check, 25 drafts, 75 live witnesses, and protected-path checks | error: 'verifyWave23SupportingActivationReadiness: Input lfSha256 mismatch for backend/sr"
+        },
+        {
+          "file": "test/anti2Wave24AdvancedEvidence.test.mjs",
+          "wave25Subcategory": "historical_snapshot",
+          "executedStatus": "FAIL",
+          "durationMs": 24914,
+          "actionableOmission": false,
+          "observedSummary": "not ok 1 - Wave 24 Workstream D advanced evidence, 7-axis witnesses, and golden corpus verify cleanly and remain INERT/WITHHELD | error: 'Scope violation in git diff origin/main...HEAD: backend/private/formationParity/wi"
+        },
+        {
+          "file": "test/anti2Wave24ArchivesAndReconciliation.test.mjs",
+          "wave25Subcategory": "pr_branch_scoped_guard",
+          "executedStatus": "FAIL",
+          "durationMs": 259,
+          "actionableOmission": false,
+          "observedSummary": "Error: Unexpected committed path outside Wave 24 WS-E/F scope: backend/private/formationParity/witnessPerturbationAndHistograms.js"
+        },
+        {
+          "file": "test/anti2Wave24SupportingQuality.test.mjs",
+          "wave25Subcategory": "pr_branch_scoped_guard",
+          "executedStatus": "FAIL",
+          "durationMs": 213,
+          "actionableOmission": false,
+          "observedSummary": "not ok 1 - passes B01-B12 pin integrity, 25-draft audit, 75+8 live witness checks, 184 partition, W18/W20-21/B11 audits, and 301 queue | error: 'verifyWave24SupportingQuality: lfSha256 mismatch for backend/src/knowledge/"
+        },
+        {
+          "file": "test/anti2Wave24Tier1AndDecisions.test.mjs",
+          "wave25Subcategory": "historical_snapshot",
+          "executedStatus": "TIMEOUT",
+          "durationMs": 60004,
+          "actionableOmission": false,
+          "observedSummary": "Timed out at 60s under 4-way concurrent audit execution"
+        },
+        {
+          "file": "test/anti2Wave25Anti3Validation.test.mjs",
+          "wave25Subcategory": "historical_snapshot",
+          "executedStatus": "PASS",
+          "durationMs": 30112,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/anti3Supporting150BatchesQ1Q2.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "FAIL",
+          "durationMs": 40110,
+          "actionableOmission": false,
+          "observedSummary": "not ok 1 - uses LF-only endings with single trailing newline and zero broken markdown links | error: 'test did not finish before its parent and was cancelled'"
+        },
+        {
+          "file": "test/anti3Supporting150BatchesQ3Q4AndHandoff.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "FAIL",
+          "durationMs": 40004,
+          "actionableOmission": false,
+          "observedSummary": "not ok 1 - uses LF-only endings with single trailing newline and zero broken markdown links | error: 'test did not finish before its parent and was cancelled'"
+        },
+        {
+          "file": "test/anti3Supporting150PartitionAndWitnesses.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "FAIL",
+          "durationMs": 43236,
+          "actionableOmission": false,
+          "observedSummary": "not ok 1 - uses LF-only endings with single trailing newline and zero broken markdown links | error: 'test did not finish before its parent and was cancelled'"
+        },
+        {
+          "file": "test/anti3Wave15FormationsCrossSchool.test.mjs",
+          "wave25Subcategory": "historical_snapshot",
+          "executedStatus": "TIMEOUT",
+          "durationMs": 60010,
+          "actionableOmission": false,
+          "observedSummary": "Timed out at 60s under 4-way concurrent audit execution"
+        },
+        {
+          "file": "test/chinhTinhWave12Remediation.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "FAIL",
+          "durationMs": 39841,
+          "actionableOmission": false,
+          "observedSummary": "throw new Error('PP1-THAT-SAT-MENH-19 commission entry mismatch'); | Error: PP1-THAT-SAT-MENH-19 commission entry mismatch"
+        },
+        {
+          "file": "test/chinhTinhWave14Remediation.test.mjs",
+          "wave25Subcategory": "historical_snapshot",
+          "executedStatus": "PASS",
+          "durationMs": 40015,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/chinhTinhWave15ThatSat19Successor.test.mjs",
+          "wave25Subcategory": "historical_snapshot",
+          "executedStatus": "TIMEOUT",
+          "durationMs": 60005,
+          "actionableOmission": false,
+          "observedSummary": "Timed out at 60s under 4-way concurrent audit execution"
+        },
+        {
+          "file": "test/chinhtinhWave5BlockersAndReadiness.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "FAIL",
+          "durationMs": 235,
+          "actionableOmission": false,
+          "observedSummary": "not ok 1 - Wave 5 remediation matrix accounts for all pre-Tier-1 WITHHELD V3 candidates while live V3 advances to 1163 candidates (1153 RELEASED, 10 WITHHELD) | error: |-"
+        },
+        {
+          "file": "test/ownerDecisionQueue.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "FAIL",
+          "durationMs": 66,
+          "actionableOmission": false,
+          "observedSummary": "not ok 1 - passes deterministic LF, path-hygiene, link, 9-pin, zero-double-count, and queue target checks | error: 'verifyOwnerDecisionQueue: Pin fileLfSha256 mismatch for docs/engineering/release-preparation/chinhtinh-w"
+        },
+        {
+          "file": "test/supportingCensusWave3.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 60,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/supportingKiepSatP2.test.mjs",
+          "wave25Subcategory": "historical_snapshot",
+          "executedStatus": "FAIL",
+          "durationMs": 5968,
+          "actionableOmission": false,
+          "observedSummary": "not ok 5 - all prior supporting descriptors remain exact and compileP2Placement preserves 1ad9754b parity | error: |-"
+        },
+        {
+          "file": "test/supportingKiepSatV3Registration.test.mjs",
+          "wave25Subcategory": "historical_snapshot",
+          "executedStatus": "FAIL",
+          "durationMs": 43626,
+          "actionableOmission": false,
+          "observedSummary": "Historical or scope-pinned assertion mismatch"
+        },
+        {
+          "file": "test/supportingPreparedWitnesses.test.mjs",
+          "wave25Subcategory": "historical_snapshot",
+          "executedStatus": "FAIL",
+          "durationMs": 217,
+          "actionableOmission": false,
+          "observedSummary": "not ok 1 - 13 MDC-SUPCTX/1 prepared cohorts across 12 cells remain unregistered and pass real ENGINE_CAST host controls | error: |-"
+        },
+        {
+          "file": "test/supportingWave10.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 57,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/supportingWave11.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 107,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/supportingWave12.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 270,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/supportingWave12Candidates.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "FAIL",
+          "durationMs": 34685,
+          "actionableOmission": false,
+          "observedSummary": "not ok 1 - uses LF-only endings with single trailing newline and zero broken markdown links | error: 'test did not finish before its parent and was cancelled'"
+        },
+        {
+          "file": "test/supportingWave12Tier1Remediation.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 21684,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/supportingWave13.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 257,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/supportingWave13Candidates.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "FAIL",
+          "durationMs": 34413,
+          "actionableOmission": false,
+          "observedSummary": "not ok 1 - enforces LF-only endings with single trailing newline and zero broken markdown links | error: 'test did not finish before its parent and was cancelled'"
+        },
+        {
+          "file": "test/supportingWave13CarbonDecisionReview.test.mjs",
+          "wave25Subcategory": "pr_branch_scoped_guard",
+          "executedStatus": "PASS",
+          "durationMs": 21165,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/supportingWave13Cohorts.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "FAIL",
+          "durationMs": 35643,
+          "actionableOmission": false,
+          "observedSummary": "not ok 1 - Wave 13 cohorts are NOT_REGISTERED, bind exact J2 hashes, have clean 8-field editorial + OD-H5 phu_mau notice, and fail closed under AUTHORITY_V2 | error: |-"
+        },
+        {
+          "file": "test/supportingWave13SourceExpansion.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 21271,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/supportingWave14.test.mjs",
+          "wave25Subcategory": "historical_snapshot",
+          "executedStatus": "FAIL",
+          "durationMs": 365,
+          "actionableOmission": false,
+          "observedSummary": "not ok 1 - Supporting Wave 14 census confirms 473/948 researched, 475/475 exhausted NO_SOURCE, -2 P0 retractions, and live post-\\#728 15/16 supporting V3 totals | error: |-"
+        },
+        {
+          "file": "test/supportingWave14AuthorityReadiness.test.mjs",
+          "wave25Subcategory": "pr_branch_scoped_guard",
+          "executedStatus": "PASS",
+          "durationMs": 23339,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/supportingWave14Cohorts.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "FAIL",
+          "durationMs": 55154,
+          "actionableOmission": false,
+          "observedSummary": "not ok 1 - Wave 14 38 cohorts are NOT_REGISTERED, bind exact J2/W1 hashes, clean across 8 editorial fields + OD-H5, and free of duplicate unitIds | error: |-"
+        },
+        {
+          "file": "test/supportingWave14RemediationAndQueue.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "FAIL",
+          "durationMs": 24289,
+          "actionableOmission": false,
+          "observedSummary": "not ok 1 - verifies LF endings, zero broken links, SHA-256 digests, all 49 live ENGINE_CAST witnesses, and 241-cell disjointness | error: 'WS-D SHA-256 mismatch on backend/src/knowledge/v3Release/v3-release.v1.json'"
+        },
+        {
+          "file": "test/supportingWave14RightsAndTier1Closure.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "FAIL",
+          "durationMs": 143,
+          "actionableOmission": false,
+          "observedSummary": "not ok 1 - passes deterministic LF, link, SHA-256, governance-lock, and 24+4 Tier-1 closure checks | error: 'WS-A verifiedRepoBaseline.v3ReleaseArtifact.lfSha256 mismatch'"
+        },
+        {
+          "file": "test/supportingWave14Tier1Prereqs.test.mjs",
+          "wave25Subcategory": "pr_branch_scoped_guard",
+          "executedStatus": "TIMEOUT",
+          "durationMs": 60015,
+          "actionableOmission": false,
+          "observedSummary": "Timed out at 60s under 4-way concurrent audit execution"
+        },
+        {
+          "file": "test/supportingWave15.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "TIMEOUT",
+          "durationMs": 60013,
+          "actionableOmission": false,
+          "observedSummary": "Timed out at 60s under 4-way concurrent audit execution"
+        },
+        {
+          "file": "test/supportingWave15AuthorityReadiness.test.mjs",
+          "wave25Subcategory": "pr_branch_scoped_guard",
+          "executedStatus": "TIMEOUT",
+          "durationMs": 60018,
+          "actionableOmission": false,
+          "observedSummary": "Timed out at 60s under 4-way concurrent audit execution"
+        },
+        {
+          "file": "test/supportingWave15RightsAndBlockers.test.mjs",
+          "wave25Subcategory": "historical_snapshot",
+          "executedStatus": "FAIL",
+          "durationMs": 59956,
+          "actionableOmission": false,
+          "observedSummary": "not ok 1 - passes deterministic LF, link, path-hygiene, SHA-256, PR \\#920 patch parity, and live witness checks | error: 'WS-A v3-release.v1.json SHA-256 mismatch'"
+        },
+        {
+          "file": "test/supportingWave15Tier1Remediation.test.mjs",
+          "wave25Subcategory": "pr_branch_scoped_guard",
+          "executedStatus": "TIMEOUT",
+          "durationMs": 60004,
+          "actionableOmission": false,
+          "observedSummary": "Timed out at 60s under 4-way concurrent audit execution"
+        },
+        {
+          "file": "test/supportingWave16AutonomousPilot.test.mjs",
+          "wave25Subcategory": "pr_branch_scoped_guard",
+          "executedStatus": "TIMEOUT",
+          "durationMs": 60014,
+          "actionableOmission": false,
+          "observedSummary": "Timed out at 60s under 4-way concurrent audit execution"
+        },
+        {
+          "file": "test/supportingWave16EvidenceContracts.test.mjs",
+          "wave25Subcategory": "historical_snapshot",
+          "executedStatus": "FAIL",
+          "durationMs": 259,
+          "actionableOmission": false,
+          "observedSummary": "not ok 1 - passes deterministic LF, link, path-hygiene, 42+20 pin, 276 receipt, anti-impersonation, and 241-cell accounting checks | error: 'WS-A pin SHA-256 mismatch on backend/src/knowledge/v3Release/v3-release.v1.json"
+        },
+        {
+          "file": "test/supportingWave17DomainClusters.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "FAIL",
+          "durationMs": 224,
+          "actionableOmission": false,
+          "observedSummary": "not ok 1 - passes deterministic LF, path-hygiene, link, 5-pin, anti-impersonation, and 118-cell accounting checks | error: 'verifyWave17DomainClusters: Pin fileLfSha256 mismatch for backend/src/knowledge/v3Release/v3-rel"
+        },
+        {
+          "file": "test/supportingWave18Expansion.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 692,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/supportingWave19Canonical948Census.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "FAIL",
+          "durationMs": 703,
+          "actionableOmission": false,
+          "observedSummary": "not ok 1 - passes deterministic LF, path-hygiene, packageSha256, 948/948 disjoint partition, D2 audit, and fail-closed governance checks | error: 'verifyWave19Canonical948Census: Artifact drifted from deterministic gener"
+        },
+        {
+          "file": "test/supportingWave20ExternalAcquisition.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 573,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/supportingWave4.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 211,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/supportingWave5.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 241,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/supportingWave5Adversarial.test.mjs",
+          "wave25Subcategory": "historical_snapshot",
+          "executedStatus": "TIMEOUT",
+          "durationMs": 60027,
+          "actionableOmission": false,
+          "observedSummary": "Timed out at 60s under 4-way concurrent audit execution"
+        },
+        {
+          "file": "test/supportingWave5Anti3Bridge.test.mjs",
+          "wave25Subcategory": "historical_snapshot",
+          "executedStatus": "FAIL",
+          "durationMs": 39248,
+          "actionableOmission": false,
+          "observedSummary": "not ok 1 - 1. resolveBridgeAuthority enforces live Owner AUTHORITY_V2, keeps SUP-XIANGSHENG/D-5/SP-01 UNRESOLVED while reflecting Scope-004 gates, and rejects all spoof attempts | error: |-"
+        },
+        {
+          "file": "test/supportingWave5BatchesBlockedOverlap.test.mjs",
+          "wave25Subcategory": "historical_snapshot",
+          "executedStatus": "FAIL",
+          "durationMs": 34349,
+          "actionableOmission": false,
+          "observedSummary": "not ok 1 - Batches K–M satisfy unified schema b3.supporting-wave5-release-batch/1, LF formatting, WITHHELD/INERT gates, and 17-cohort / 13-cell disjoint inventory | error: |-"
+        },
+        {
+          "file": "test/supportingWave5BatchesExtGated.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "FAIL",
+          "durationMs": 31870,
+          "actionableOmission": false,
+          "observedSummary": "not ok 1 - Wave 5 Tier-2 Batches F–J (40 cohorts / 40 SOURCE_READY cells) obey schema, LF formatting, J2 span hashes, 8-field editorial policy, OD-H5/J2:604 notices, and zero V3 overlap | error: |-"
+        },
+        {
+          "file": "test/supportingWave5BatchesReady.test.mjs",
+          "wave25Subcategory": "historical_snapshot",
+          "executedStatus": "FAIL",
+          "durationMs": 50848,
+          "actionableOmission": false,
+          "observedSummary": "not ok 1 - Wave 5 Tier-1 Batches A–E (42 cohorts / 41 SOURCE_READY cells) satisfy unified schema, LF provenance digests, 8-field editorial gates, and zero V3 overlap | error: |-"
+        },
+        {
+          "file": "test/supportingWave5ExtBlockers.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "FAIL",
+          "durationMs": 49376,
+          "actionableOmission": false,
+          "observedSummary": "not ok 1 - Wave 5 extended Menh cohorts (6 units / 18 controls + Batch N -> 105/100 total) and SUP-EXT-BLOCKERS matrices pass full validation | error: |-"
+        },
+        {
+          "file": "test/supportingWave5Queue.test.mjs",
+          "wave25Subcategory": "historical_snapshot",
+          "executedStatus": "FAIL",
+          "durationMs": 44306,
+          "actionableOmission": false,
+          "observedSummary": "not ok 1 - dependency-queue.v1.json covers all 99 cohorts / 94 cells across the canonical 13 batches and reconciles with census, V3, and general star release | error: |-"
+        },
+        {
+          "file": "test/supportingWave5Semantics.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 43602,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/supportingWave6.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 61,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/supportingWave6Cohorts.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "FAIL",
+          "durationMs": 35699,
+          "actionableOmission": false,
+          "observedSummary": "not ok 1 - All 13 SUPCTX + 7 SUPBR prepared cohorts are NOT_REGISTERED, clean across all 8 editorial fields, and fail closed under AUTHORITY_V2 | error: |-"
+        },
+        {
+          "file": "test/supportingWave6Sa01SupctxAb.test.mjs",
+          "wave25Subcategory": "historical_snapshot",
+          "executedStatus": "FAIL",
+          "durationMs": 35599,
+          "actionableOmission": false,
+          "observedSummary": "not ok 1 - SA-01 Turnkey Handoff JSON satisfies schema, governance locks, J2 LF SHA-256 digests, and exact bijection with Batch A & Batch B | error: |-"
+        },
+        {
+          "file": "test/supportingWave6Sa02SupbrC.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "FAIL",
+          "durationMs": 48776,
+          "actionableOmission": false,
+          "observedSummary": "not ok 3 - SA-02-03: Sub-Wave C1 unlocks 4/8 cohorts under MDC-SUPBR/1 alone, while Sub-Wave C1+C2 unlocks 8/8 under MDC-SUPBR/1 + MDC-SUPCTX/1 | error: |-"
+        },
+        {
+          "file": "test/supportingWave6Sa03SupsetDe.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "FAIL",
+          "durationMs": 48718,
+          "actionableOmission": false,
+          "observedSummary": "not ok 4 - SA-03: runSupportingBatchPreflight (preflightSupportingBatches) and checkMarkdownFile pass with 0 errors and 0 conflicts on Batch D, Batch E, and HANDOFF_ANTI_1_BATCH_DE.md | error: |-"
+        },
+        {
+          "file": "test/supportingWave6Sa04SupgrpK.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "FAIL",
+          "durationMs": 35008,
+          "actionableOmission": false,
+          "observedSummary": "not ok 2 - Wave 6 SA-04: all 7 Batch K candidates pass runSupportingBatchPreflight, 8-field editorial rules, and fail-closed live authority checks | error: |-"
+        },
+        {
+          "file": "test/supportingWave6Sa05ExtBatchFg.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "FAIL",
+          "durationMs": 48189,
+          "actionableOmission": false,
+          "observedSummary": "not ok 4 - All 3 or-branching partial-match cohorts evaluate to MATCH on their clean limb and UNRESOLVED on their contested limb while preserving their fail-closed unresolved leaf | error: |-"
+        },
+        {
+          "file": "test/supportingWave6Sa06ExtBatchHij.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "FAIL",
+          "durationMs": 48333,
+          "actionableOmission": false,
+          "observedSummary": "not ok 5 - SA-06 Batch H/I/J pass runSupportingBatchPreflight with zero validation or conflict errors and remain promotionAuthorized: false under live AUTHORITY_V2 | error: |-"
+        },
+        {
+          "file": "test/supportingWave6Sa07BatchLm.test.mjs",
+          "wave25Subcategory": "historical_snapshot",
+          "executedStatus": "FAIL",
+          "durationMs": 35218,
+          "actionableOmission": false,
+          "observedSummary": "not ok 1 - SA-07 audit artifact and handoff markdown satisfy schema b3.wave6-sa07-batch-lm-audit/1, LF formatting, and checkMarkdownFile with 0 broken links | error: |-"
+        },
+        {
+          "file": "test/supportingWave6Sa08BatchNMenh6.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "FAIL",
+          "durationMs": 35149,
+          "actionableOmission": false,
+          "observedSummary": "not ok 5 - runSupportingBatchPreflight on batch-n-pre553-menh-ext-6/batch.v1.json passes with preflightValid === true and validateSupExtBlockers passes | error: |-"
+        },
+        {
+          "file": "test/supportingWave6Sa09Remaining12.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 34951,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/supportingWave6Sa10ClassicalSourceExpansion.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 111,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/supportingWave6Sa11BrightnessPlacement.test.mjs",
+          "wave25Subcategory": "historical_snapshot",
+          "executedStatus": "FAIL",
+          "durationMs": 14058,
+          "actionableOmission": false,
+          "observedSummary": "not ok 4 - SA-11 real ENGINE_CAST charts evaluate through supportingBridge and supBr fail-closed | error: |-"
+        },
+        {
+          "file": "test/supportingWave6Sa12SemanticPredicates.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "FAIL",
+          "durationMs": 34682,
+          "actionableOmission": false,
+          "observedSummary": "not ok 2 - SA-12 Wave 6 semantic predicates: validateSupportingPredicateAst passes all 105 prepared cohorts across Batches A-N | error: |-"
+        },
+        {
+          "file": "test/supportingWave6Sa13SourceRights.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 2114,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/supportingWave6Sa14ReleaseOptimizer.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "FAIL",
+          "durationMs": 35288,
+          "actionableOmission": false,
+          "observedSummary": "not ok 1 - computeSupportingReleaseOptimization deterministically evaluates all 14 batches (105 cohorts / 100 cells) and matches committed JSON artifact byte-for-byte | error: |-"
+        },
+        {
+          "file": "test/supportingWave6Sa15AdversarialWitnessQa.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "FAIL",
+          "durationMs": 51250,
+          "actionableOmission": false,
+          "observedSummary": "not ok 1 - SA-15 Test 1: All 105 Batches A-N candidates x live AUTHORITY_V2 verification (post-\\#1027 active keys; SUP-XIANGSHENG and unresolved gates fail closed) across 379 origin & 389 batch controls | error: |-"
+        },
+        {
+          "file": "test/supportingWave6Sa16CoverageAccounting.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 122,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/supportingWave7.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 57,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/supportingWave7Next6Cohorts.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 34755,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/supportingWave8.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 59,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/supportingWave8BatchesP1P4Validation.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "FAIL",
+          "durationMs": 37083,
+          "actionableOmission": false,
+          "observedSummary": "# Subtest: All 66 ENGINE_CAST witnesses match branch notes, fail closed live, and match expected status under both exact requiredDecisions and OFFLINE_ALL_SUP | ok 2 - All 66 ENGINE_CAST witnesses match branch notes, fai"
+        },
+        {
+          "file": "test/supportingWave8BlockerBoundaries.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 49604,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/supportingWave8Handoff.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "TIMEOUT",
+          "durationMs": 60016,
+          "actionableOmission": false,
+          "observedSummary": "Timed out at 60s under 4-way concurrent audit execution"
+        },
+        {
+          "file": "test/supportingWave8SupSetCohorts.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "FAIL",
+          "durationMs": 34757,
+          "actionableOmission": false,
+          "observedSummary": "not ok 1 - All 17 MDC-SUPSET/1 prepared cohorts are NOT_REGISTERED, clean across all 8 editorial fields, fail closed without SUPSET, and evaluate accurately under live AUTHORITY_V2 | error: |-"
+        },
+        {
+          "file": "test/supportingWave9.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "PASS",
+          "durationMs": 56,
+          "actionableOmission": false
+        },
+        {
+          "file": "test/supportingWave9SupctxEvidence.test.mjs",
+          "wave25Subcategory": "active_research_verifier",
+          "executedStatus": "TIMEOUT",
+          "durationMs": 60014,
+          "actionableOmission": false,
+          "observedSummary": "Timed out at 60s under 4-way concurrent audit execution"
+        },
+        {
+          "file": "test/wave14MergeAuditAndDocs.test.mjs",
+          "wave25Subcategory": "pr_branch_scoped_guard",
+          "executedStatus": "FAIL",
+          "durationMs": 29670,
+          "actionableOmission": false,
+          "observedSummary": "not ok 2 - Forensic audit of \\#909-\\#914 proves exact branch topology, 0 clobbered \\#909 bytes, 0 conflicts, and historical vs live v3-release integrity | error: |-"
+        },
+        {
+          "file": "test/wave25Wave24IntegrationAudit.test.mjs",
+          "wave25Subcategory": "historical_snapshot",
+          "executedStatus": "FAIL",
+          "durationMs": 652,
+          "actionableOmission": false,
+          "observedSummary": "not ok 1 - Wave 25 integration audit package verifies cleanly and reproduces combo_22 D-3 bypass witness cleanly without mutating private code | error: |-"
+        }
+      ]
+    },
+    "scriptsAndDocsTestsAudit": {
+      "scriptsTestFilesTotal": 98,
+      "scriptsByDirectory": {
+        "scripts/check-doc-links.test.mjs": 1,
+        "scripts/planning": 2,
+        "scripts/qa": 3,
+        "scripts/release": 53,
+        "scripts/research": 26,
+        "scripts/review": 2,
+        "scripts/trust": 5,
+        "scripts/verification": 6
+      },
+      "scriptsObservedFindings": [
+        {
+          "file": "scripts/trust/trust-roots.test.mjs",
+          "status": "PASS (68/68)",
+          "finding": "Previously flagged temporalClauseReadiness.js -> d7Temporal.js as uncovered; resolved by registering temporalClauseReadiness.js in scripts/trust/trust-roots.json and docs/planning/OD_M1_FINAL_DECISIONS.md."
+        },
+        {
+          "file": "scripts/qa/audit-supporting-150-inventory.test.mjs & scripts/qa/supporting-150-owner-path.test.mjs",
+          "status": "FAIL",
+          "finding": "Pre-Scope-004/005 snapshot assertions (1247 !== 1162 and pre-Scope-005 active decision set without MDC-SUPCTX-S4/1)."
+        },
+        {
+          "file": "scripts/verification/authority-contract.test.mjs & scripts/verification/policy-history-contract.test.mjs",
+          "status": "ENV_BOUND",
+          "finding": "Require explicit B3_QA_REVIEW_ROOT and B3_QA_REVIEW_SHA environment variables."
+        },
+        {
+          "file": "scripts/release/*.test.mjs (53 suites)",
+          "status": "24 PASS, 19 FAIL, 10 TIMEOUT_30S (under 4-way concurrency)",
+          "finding": "Failures assert pre-Scope-004/005 batch-preparation counts/withheld states or pre-revision contentDigests (e.g. cohort-a-tai-giai-registration.test.mjs, prepare-phu-the-batch1.test.mjs); prepare-quan-loc-cohort.test.mjs passes 10/10 standalone."
+        }
+      ],
+      "docsTestFilesTotal": 227,
+      "docsRegisteredInRunTests": 3,
+      "docsByDirectory": {
+        "docs/engineering/major-remaining": 2,
+        "docs/engineering/release-preparation": 19,
+        "docs/engineering/supporting-campaign": 6,
+        "docs/knowledge/research": 198,
+        "docs/planning/adoption": 2
+      },
+      "docsObservedFindings": [
+        {
+          "file": "docs/planning/adoption/pending/CHINHTINH-FINAL-13/chinh-tinh-final-13.test.mjs & docs/planning/adoption/pending/OD-DOM-CLUSTERS-94-01/cluster94AndGated184.test.mjs",
+          "status": "FAIL (1 subtest each)",
+          "finding": "Frozen pending-adoption baseline checks asserting huynh_de:thai_duong unreleased and pre-Scope-004 v3-release baseline counts."
+        }
+      ]
+    }
+  }
 }

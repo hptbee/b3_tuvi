@@ -32,6 +32,14 @@ export const PKG_DIR = __dirname;
 export const PKG_JSON_PATH = path.join(PKG_DIR, 'wave25-test-completeness.v1.json');
 export const LIVE_PKG_PATH = path.join(PKG_DIR, 'wave25-test-completeness.live-v2.json');
 export const LIVE_PKG_SHA256 = '26c0892151ce57b965a8c48b9bec5dadc6e099805c56bb3afa1579301357a22b';
+export const POST_OVERLAY_PROMOTIONS = Object.freeze([
+  Object.freeze({
+    repoPath: 'backend/test/ownerWave5DecisionPackage.test.mjs',
+    runnerPath: 'test/ownerWave5DecisionPackage.test.mjs',
+    lane: 'unitTests',
+    serial: false,
+  }),
+]);
 export const README_PATH = path.join(PKG_DIR, 'README.md');
 export const TEST_PATH = path.join(REPO_ROOT, 'backend/test/wave25TestCompleteness.test.mjs');
 export const TEST_FIXTURES_PATH = path.join(REPO_ROOT, 'docs/engineering/TEST_FIXTURES.md');
@@ -442,27 +450,56 @@ export function verifyLiveOverlay(overlay, historicalSha, readmeText) {
 
 // A historical inventory is never rewritten to impersonate a live scan. The reviewed
 // overlay enumerates additions, and both the full live tree and registry must match exactly.
-export function verifyLiveInventory({ historical, additions, diskPaths, unit, integration, serial, fixtureDoc }) {
+export function verifyLiveInventory({ historical, additions, promotions = [], diskPaths, unit, integration, serial, fixtureDoc }) {
   assertCondition(Array.isArray(additions), 'Live additions must be an array');
+  assertCondition(Array.isArray(promotions), 'Live promotions must be an array');
   const base = historical.inventory;
   const sameSet = (actual, expected, message) => {
     assertCondition(new Set(actual).size === actual.length && new Set(expected).size === expected.length, `Duplicate ${message}`);
     assertCondition(JSON.stringify([...actual].sort()) === JSON.stringify([...expected].sort()), `${message} mismatch`);
   };
   const historicalPaths = base.filter(item => item.repoPath.startsWith('backend/test/')).map(item => item.repoPath);
-  for (const item of additions) {
-    assertCondition(Object.keys(item).sort().join(',') === 'lane,repoPath,runnerPath,serial', 'Unexpected live addition fields');
-    assertCondition(/^backend\/test\/[A-Za-z0-9._-]+\.test\.mjs$/.test(item.repoPath) && item.runnerPath === item.repoPath.slice('backend/'.length), 'Invalid live addition path');
-    assertCondition(item.lane === 'unitTests' || item.lane === 'integrationTests', 'Invalid live addition lane');
-    assertCondition(typeof item.serial === 'boolean', 'Invalid live addition serial flag');
+  const histByRepoPath = new Map();
+  for (const item of base) {
+    if (!histByRepoPath.has(item.repoPath)) histByRepoPath.set(item.repoPath, item);
+  }
+  const validateLiveEntry = (item, label) => {
+    assertCondition(
+      item && typeof item === 'object' && Object.keys(item).sort().join(',') === 'lane,repoPath,runnerPath,serial',
+      `Unexpected live ${label} fields`,
+    );
+    assertCondition(
+      /^backend\/test\/[A-Za-z0-9._-]+\.test\.mjs$/.test(item.repoPath) && item.runnerPath === item.repoPath.slice('backend/'.length),
+      `Invalid live ${label} path`,
+    );
+    assertCondition(item.lane === 'unitTests' || item.lane === 'integrationTests', `Invalid live ${label} lane`);
+    assertCondition(typeof item.serial === 'boolean', `Invalid live ${label} serial flag`);
+  };
+  for (const item of additions) validateLiveEntry(item, 'addition');
+  const seenPromotions = new Set();
+  for (const item of promotions) {
+    validateLiveEntry(item, 'promotion');
+    assertCondition(!seenPromotions.has(item.repoPath), `Duplicate live promotion: ${item.repoPath}`);
+    seenPromotions.add(item.repoPath);
+    const histItem = histByRepoPath.get(item.repoPath);
+    assertCondition(Boolean(histItem), `Live promotion target not in historical inventory: ${item.repoPath}`);
+    assertCondition(histItem.kind === 'executable_test_suite', `Live promotion target is not executable_test_suite: ${item.repoPath}`);
+    assertCondition(histItem.lane === null, `Live promotion target already has mandatory lane in historical inventory: ${item.repoPath}`);
+    assertCondition(histItem.runnerPath === item.runnerPath, `Live promotion runnerPath mismatch: ${item.repoPath}`);
   }
   sameSet(diskPaths, [...historicalPaths, ...additions.map(item => item.repoPath)], 'backend/test inventory');
   for (const [lane, actual] of [['unitTests', unit], ['integrationTests', integration]]) {
-    sameSet(actual, [...base.filter(item => item.lane === lane).map(item => item.runnerPath),
-      ...additions.filter(item => item.lane === lane).map(item => item.runnerPath)], lane);
+    sameSet(actual, [
+      ...base.filter(item => item.lane === lane).map(item => item.runnerPath),
+      ...additions.filter(item => item.lane === lane).map(item => item.runnerPath),
+      ...promotions.filter(item => item.lane === lane).map(item => item.runnerPath),
+    ], lane);
   }
-  sameSet(serial, [...base.filter(item => item.serial).map(item => item.runnerPath),
-    ...additions.filter(item => item.serial).map(item => item.runnerPath)], 'serialTests');
+  sameSet(serial, [
+    ...base.filter(item => item.serial).map(item => item.runnerPath),
+    ...additions.filter(item => item.serial).map(item => item.runnerPath),
+    ...promotions.filter(item => item.serial).map(item => item.runnerPath),
+  ], 'serialTests');
   for (const repoPath of diskPaths.filter(p => /^backend\/test\/[^/]+\.mjs$/.test(p))) {
     const name = repoPath.slice('backend/test/'.length);
     assertCondition(fixtureDoc.split(name).length - 1 === 1, `TEST_FIXTURES.md missing or duplicate classification: ${name}`);
@@ -606,7 +643,23 @@ export function verifyWave25LiveV2() {
       postOverlayAdditions.push({ repoPath: diskPath, runnerPath, lane, serial: serialSet.has(runnerPath) });
     }
   }
-  verifyLiveInventory({ historical: pkg, additions: [...overlay.additions, ...postOverlayAdditions], diskPaths: diskBackendTestFiles,
+  const promotions = POST_OVERLAY_PROMOTIONS.map((item) => ({ ...item }));
+  for (const promo of promotions) {
+    const actualLane = unitSet.has(promo.runnerPath)
+      ? 'unitTests'
+      : integrationSet.has(promo.runnerPath)
+        ? 'integrationTests'
+        : null;
+    assertCondition(
+      actualLane === promo.lane,
+      `Promoted suite ${promo.runnerPath} lane mismatch against runTests.mjs (expected ${promo.lane}, got ${actualLane})`,
+    );
+    assertCondition(
+      serialSet.has(promo.runnerPath) === promo.serial,
+      `Promoted suite ${promo.runnerPath} serial mismatch against runTests.mjs`,
+    );
+  }
+  verifyLiveInventory({ historical: pkg, additions: [...overlay.additions, ...postOverlayAdditions], promotions, diskPaths: diskBackendTestFiles,
     unit: unitTests, integration: integrationTests, serial: serialTests, fixtureDoc: tfDoc });
 
   return {
@@ -622,6 +675,7 @@ export function verifyWave25LiveV2() {
     runTestsSerial: regSummary.serialCount,
     runTestsTotalRegistered: regSummary.totalRegistered,
     newlyRegisteredTotal: pkg.afterCounts.newlyRegisteredTotal,
+    promotedFromHistoricalCount: promotions.length,
     extendedResearchSuites: pkg.afterCounts.extendedResearchSuites,
   };
 }

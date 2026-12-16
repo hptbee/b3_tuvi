@@ -14,17 +14,18 @@
 | WS3: 9-dimension formation lifecycle | `anti1/p5b-formation-lifecycle` | `4af7e4d7732a7d104d824c50f96b41460b9649c0` | `NO_BLOCKING_FINDINGS` |
 | WS4: EXP-4 supporting knowledge | `anti1/p5b-exp4-supporting` | `c5e96e9d189ec76cafb626e23610926b5ebcf285` | `NO_BLOCKING_FINDINGS` |
 | WS5: Synthesis, temporal, D5, frontend | `anti1/p5b-synthesis-temporal-frontend` | `498d784e07a4d7572af6f93a660426e91906e526` | `NO_BLOCKING_FINDINGS` |
-| WS6: Integration, perf, E2E & census | `anti1/p5b-e2e-perf-and-census` | Merges WS1..WS5 (`a7954501`) + WS6 fixes | Pending final WS6 review |
+| WS6 + F03–F05 Remediation: Integration, perf, E2E & census | `anti1/p5b-e2e-perf-and-census` | Merges WS1..WS5 (`a7954501`) + WS6 + F03/F04/F05 + `trust-roots` fix | Independent review & verification |
 
 ## Test Census Summary
 
 - **Backend (`node backend/scripts/runTests.mjs`, `TEST_JOBS=2`):**
   - Baseline (`ed133c7d`): `505 / 545` PASS (`38` non-deferred failures, `2` Docker-deferred).
   - After WS1: `543 / 545` PASS (`0` non-deferred failures, `2` Docker-deferred).
-  - Integrated WS6: **`548 / 550` PASS** (`0` non-deferred failures; only `test/starRuntimePackaging.test.mjs` and `test/v3PublicGateway.test.mjs` remain failing as `Docker DEFERRED`).
-- **Frontend:** `103 / 103` files (`1,933 / 1,933` tests PASS), `npm run lint` PASS, `npm run build` PASS (`982ms`).
-- **CLI & governance gates:** `verify:local:test` (`34/34` PASS), `buildV3Release --check` PASS, `check-star-ledger --all` PASS, `report-supporting-campaign.test.mjs` PASS, `build-chinhtinh-coverage --check` PASS, `docs:links` PASS, `git diff --check` PASS.
-- **Wave 12 / 24 / 25 sync digests:** Wave 12 `a8c89c348232c80a6ce1545112d769bd11e2551bb1ceb5a663cde17c3e4c8e52` (`cohortAuditDigest`: `cbff8b3af1bed4b8c18998e636770cd53c57b6e9c726b7d2d1e44c08eff61f7a`), Wave 24 integration `540d366e12bf351a9c91fbf688d830f21a8215d93725986ca5e2ebe0795ce6e4`, Wave 25 readiness `5aae55853979e58b21b8a19f117fd6587e9244201cb64e3ce06d92770e4f170f`.
+  - Integrated WS6 + F04 (`test/ownerWave5DecisionPackage.test.mjs` registered): **`549 / 551` PASS** (`0` non-deferred failures; only `test/starRuntimePackaging.test.mjs` and `test/v3PublicGateway.test.mjs` remain failing as `Docker DEFERRED`).
+- **Frontend:** `103 / 103` files (`1,933 / 1,933` tests PASS), `npm run lint` PASS, `npm run build` PASS.
+- **CLI & governance gates:** `verify:local:test` PASS, `scripts/trust/trust-roots.test.mjs` (`68/68` PASS after registering `temporalClauseReadiness.js`), `buildV3Release --check` PASS, `check-star-ledger --all` PASS, `report-supporting-campaign.test.mjs` (`13/13` PASS), `build-chinhtinh-coverage --check` PASS, `phase5b-formation-remediation/verify.mjs --check` (`9/9` PASS), `wave25-test-completeness/verify.mjs --check` & `--check-live` PASS (`551` registered = `428` unit + `123` integration, `13` serial), `docs:links` (`1998` markdown files) PASS, `git diff --check` PASS.
+- **Live Authority Baseline (`RUNTIME_AUTHORIZED`):** Scope-005 active (`V1_BASE` `57eee207...` + `V2_BASE` `fd6c5e1a...`, `54` active keys = `52` V2 + `2` V1 across `24` V2 + `2` V1 active contracts); pending `MDC-SCOPE006-FORM/1`, version-ready `/2` preparation, `D4-SUMMARY-V1`, `D5-MENH-STRUCT-V1`, and `D7-ASSESS-V1` stay closed/`INERT`.
+- **Wave 12 / 24 / 25 sync digests:** Wave 12 `2459aeb3f12fcef981390d823909c4a0f2de35c4837d53a6df8cada17aa61eda` (`cohortAuditDigest`: `e16193bd9ac3fab175a6a07ef2cdfaa64ce58761d4aa534689eebc0522cd9c08`), Wave 24 integration `540d366e12bf351a9c91fbf688d830f21a8215d93725986ca5e2ebe0795ce6e4`, Wave 25 readiness `837b431313117e3805651c37d01937b2782df5eaf4e0317d625840d9b2c1a01e`.
 
 ## Performance & Local Non-Docker E2E
 

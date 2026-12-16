@@ -346,14 +346,8 @@ function releasedTemporalUnitIds() {
     } catch { return null; }
 }
 function clauseReadiness(natal, request, candidateId, authority = null) {
-    const pointerAdoption = candidateId === 'P7-T01' && authority !== null
-        ? d7ConventionAdoption('LUU_THAI_TUE_QUANSHU_YEAR_BRANCH', 'NOT_ADOPTED', authority)
-        : 'NOT_ADOPTED';
-    const readinessOptions = pointerAdoption === 'OWNER_ADOPTED'
-        ? { pointerAuthorityAdoption: 'OWNER_ADOPTED' }
-        : null;
     try {
-        const x = buildTemporalClauseReadiness(natal.temporal, request, candidateId, null, readinessOptions);
+        const x = buildTemporalClauseReadiness(natal.temporal, request, candidateId, null, authority !== null ? { authority } : null);
         return { candidateId, ...(x.pointerAuthorityAdoption === 'OWNER_ADOPTED' ? { pointerAuthorityAdoption: 'OWNER_ADOPTED' } : {}), contractReadiness: x.contractReadiness, calculationReadiness: x.calculationReadiness, predicateReadiness: x.predicateReadiness,
             executionReadiness: x.executionReadiness, publicationReadiness: x.publicationReadiness, reasons: [...x.reasons] };
     } catch { return { candidateId, contractReadiness: 'UNAVAILABLE', calculationReadiness: 'BLOCKED', predicateReadiness: 'BLOCKED',
