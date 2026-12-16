@@ -90,8 +90,8 @@ describe('Workstream E/F/H/I — OD-DOM-CLUSTERS-94-01 Contracts, Staged Scope-0
     assert.equal(/import\s*\(\s*[^'"\s)]/.test(stripped), false);
     assert.equal(/domainContracts|attestation/.test(stripped), false);
 
-    assert.equal(CONTRACTS.length, 26);
-    assert.equal(ALL_DECISION_KEYS.length, 60);
+    assert.equal(CONTRACTS.length, 27);
+    assert.equal(ALL_DECISION_KEYS.length, 68);
   });
 
   it('matches od-dom-clusters-94-and-gated-184.v1.json 1:1 across 94 cells, 96 units, 4 clusters, 11 Hao, and grounded non-192 cells', () => {

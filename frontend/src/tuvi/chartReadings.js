@@ -10,10 +10,10 @@ export function normalizeChartReadings(value){
   for(const hold of [value.formations,value.synthesis])if(!exact(hold,['availability','interpretation','method'])||hold.availability!=='withheld'||hold.interpretation!==null||hold.method!=='NONE')throw Error();
   let count=0,released=0,unknown=0;const stars=new Set();
   const palaces=value.palaces.map((p,i)=>{
-   if(!exact(p,['palaceId','readings'])||p.palaceId!==PALACES[i]||!Array.isArray(p.readings)||p.readings.length>14)throw Error();
+   if(!exact(p,['palaceId','readings'])||p.palaceId!==PALACES[i]||!Array.isArray(p.readings)||p.readings.length>64)throw Error();
    const readings=p.readings.map(item=>{
     const selection=item?.selection;
-    if(selection?.palaceId!==p.palaceId||stars.has(selection.starId)||++count>14)throw Error();
+    if(selection?.palaceId!==p.palaceId||stars.has(selection.starId)||++count>64)throw Error();
     const normalized=normalizeV3PublicInterpretations(item,selection);
     if(normalized.status!=='available'||!['released','not_evaluable'].includes(normalized.availability))throw Error();
     if(normalized.availability==='released')released++;else unknown++;

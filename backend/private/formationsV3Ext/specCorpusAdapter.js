@@ -20,7 +20,8 @@ import { prepareFormationChart } from '../../src/knowledge/semantics/formationsV
 import { validateFormationDefinition } from '../../src/knowledge/semantics/formationsV3/definitions.js';
 import { evaluateFormation } from '../../src/knowledge/semantics/formationsV3/evaluate.js';
 import { isPlainRecord, snapshotData } from '../../src/knowledge/semantics/plainSnapshot.js';
-import { SCHEMA_ID_V3_EXT, EXT_EXTENSION_IDS } from './schemaAndAuthority.js';
+import { SCHEMA_ID_V3_EXT, EXT_EXTENSION_IDS, createInertSpecProbeToken } from './schemaAndAuthority.js';
+import { evaluateFormationV3ExtSpecProbe } from './evaluateExt.js';
 
 function deepFreeze(value, seen = new WeakSet()) {
     if (value === null || typeof value !== 'object' || seen.has(value)) return value;
@@ -972,10 +973,34 @@ function defaultMinimalPerturbationEvaluator(def, witnessChartBundle, probeMode)
     const sources = probeMode === 'WITH_COMPLETE_SOURCE'
         ? new Map([[v1Def.definitionId, { state: 'COMPLETE', digestVerified: true, literalFound: true }]])
         : [];
-    return evaluateFormation(v1Def.definitionId, witnessChartBundle.handle, {
+    const v1Res = evaluateFormation(v1Def.definitionId, witnessChartBundle.handle, {
         definitions: [v1Def],
         sources
     });
+    if (
+        probeMode === 'WITH_COMPLETE_SOURCE'
+        && Array.isArray(v1Res.blockedOperands)
+        && v1Res.blockedOperands.some((b) => b.reasonCode === 'BLOCKED_OPERAND:tu_hoa')
+    ) {
+        const probeRes = evaluateFormationV3ExtSpecProbe(v1Def, witnessChartBundle, {
+            sources,
+            probeToken: createInertSpecProbeToken({ d3TuHoaActive: true, trustedSourceEvidence: true }),
+        });
+        if (
+            probeRes.status === 'UNRESOLVED'
+            && Array.isArray(probeRes.reasonCodes)
+            && probeRes.reasonCodes.includes('TU_HOA_PROFILE_DEPENDENT')
+            && witnessChartBundle?.meta?.canName === 'Canh'
+        ) {
+            return evaluateFormationV3ExtSpecProbe(v1Def, witnessChartBundle, {
+                sources,
+                tuHoaProfileId: 'quanshu-ming-w1-ai',
+                probeToken: createInertSpecProbeToken({ d3TuHoaActive: true, trustedSourceEvidence: true }),
+            });
+        }
+        return probeRes;
+    }
+    return v1Res;
 }
 
 function assertEvaluatorOutputSafe(rawResult, contextLabel) {

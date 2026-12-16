@@ -270,6 +270,13 @@ export const TINHHE_DERIVED_DECISION_SPEC = deepFreeze({
 });
 export const TINHHE_DERIVED_STATEMENT_IDS = Object.freeze(['S1']);
 
+export const SCOPE006_FORM_DECISION_SPEC = deepFreeze({
+    id: 'SCOPE006-FORM-DFR/1',
+    path: 'docs/planning/adoption/contracts-2026-12-13/scope006-formation-decisions.v1.json',
+    sha256: '6ecce1f06be58d01bda2ef55ed33bfa8dc6ee46416ccddcefe0524fd419115eb',
+});
+export const SCOPE006_FORM_STATEMENT_IDS = Object.freeze(['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8']);
+
 export const CONTRACTS = deepFreeze([
     contract('MDC-D8', 1, 'M3-DFR-D8/1', 'M3-D8', 'docs/planning/M3_DECISION_CONTRACT_D8.md', '52340f3c030bf1875eff8b14625ca91190606f2377aae05d3c08fc7bcc5560f0', [
         { id: 'D8-REG', statements: ['S1', 'S2'], requires: [], title: 'D8-A for the 11 named p1 registry entries (PVE not adopted)', ids: D8_REG_IDS },
@@ -397,6 +404,17 @@ export const CONTRACTS = deepFreeze([
     contract('MDC-TINHHE-DERIVED', 1, 'TINHHE-DERIVED-DFR/1', 'TINHHE-DERIVED', 'docs/planning/adoption/contracts-2026-12-07/DECISION_CONTRACT_TINHHE_DERIVED.md', '037ca1d9bcc045cd9a2231173c36d2b781f9c18d78f53b35bd9dc145fb8ba5cf', [
         { id: 'OD-TINHHE-DERIVED-01', statements: ['S1'], requires: [], title: 'Two-regime 60 Tinh He separation: Regime D-A explicit machine-verified non-falsified (systemId, lineSpan) allowlist plus Regime D-B clean-room derived with explicitTrungChauPrintVerified false, SB_ZZ quarantined, phu_mau/no_boc/huynh_de locked at 0/60, and SYS_09_thai_am_巳亥 geometry fix.' },
     ], { spec: TINHHE_DERIVED_DECISION_SPEC, statementIds: TINHHE_DERIVED_STATEMENT_IDS }),
+    // Phase 5A/5B Scope-006 formation extensions (INERT: PROPOSED_AWAITING_OWNER_ADOPTION; NOT in adoptionPins.v2.json).
+    contract('MDC-SCOPE006-FORM', 1, 'SCOPE006-FORM-DFR/1', 'SCOPE006-FORM', 'docs/planning/adoption/contracts-2026-12-13/DECISION_CONTRACT_SCOPE006_DELEGATED.md', 'ac0d1e8a6acb1676f3e7c2df4962cf62b2fb7cfda7ededa0dc996880ede336e9', [
+        { id: 'S6-D2P3-EXT', statements: ['S1'], requires: [], title: 'Bounded (definitionId, definitionDigestV1) allowlist beyond FD-V07A/V12A/V55A: patterns-21, patterns-27, dinggui-25, dingfu-02 strictly CONTESTED (winner: null), and dingfu-03 v2 bare Loc = Loc Ton + Hoa Loc disclosure.' },
+        { id: 'S6-D2P5-HOIHOP', statements: ['S2'], requires: [], title: 'CONV-HOI-HOP-ZONE = tam_phuong_tu_chinh on combo_27 and proposed on combo_03 with mandatory tam_hop disclosure; CONV-CHIEU-ZONE and CONV-HOP-CHIEU-ZONE stay UNAPPROVED.' },
+        { id: 'S6-D2P7-PREFACE', statements: ['S3'], requires: [], title: 'Allowlisted non-gating laudatory prefaces on combo_36, combo_33, and optional dingfu-02; breaking/benefic undefined_sets stay fail-closed.' },
+        { id: 'S6-D2P8-OPS', statements: ['S4'], requires: [], title: 'Decomposed AST operand allowlist rejecting global D2P-8 unlock: EXT-01 (than != Menh), EXT-04 (birth_stem), EXT-08 (tu_hoa_on_star 5-profile unanimous), and non-gating Q-19.5 warning.' },
+        { id: 'S6-D1-MENH', statements: ['S5'], requires: [], title: 'Apply w2-iztro-juan2 brightness strictly to Menh-anchored W1 formation leaves (dingpin-06, dinggui-22), failing closed CONTESTED on BR-CONTEST cells and keeping non-Menh brightness BLOCKED.' },
+        { id: 'S6-D3-NATAL', statements: ['S6'], requires: [], title: 'All-5-profile D3_PROFILE_ORDER unanimity across every tu_hoa, tu_hoa_on_star, one_per_palace, and stars_in_zone hoa_* formation leaf (NATAL only).' },
+        { id: 'S6-SP01-KONG', statements: ['S7'], requires: [], title: 'Target-palace (Tuan || Triet || Dia Khong) when markersKnown === true for combo_45, dinggui-01, dingpin-01; D5 Tuan/Triet states stay UNRESOLVED.' },
+        { id: 'S6-EXT07-OFFSET', statements: ['S8'], requires: [], title: 'Non-zero mod-12 relative_offset_branch per audited definition; preserve dingfu-02 CONTESTED; hold dinggui-08 CW-62 pending explicit Owner adjudication.' },
+    ], { spec: SCOPE006_FORM_DECISION_SPEC, statementIds: SCOPE006_FORM_STATEMENT_IDS }),
 ]);
 export const CONTRACT_IDS = Object.freeze(CONTRACTS.map((c) => c.id));
 export const contractById = (id) => CONTRACTS.find((c) => c.id === id) ?? null;
@@ -465,6 +483,14 @@ export const DK = Object.freeze({
     D4_ENTAILMENT_V1: 'MDC-D4-ENTAIL/1#D4-ENTAILMENT-V1',
     OD_D3_TUHOA_AB: 'MDC-D3-TUHOA/1#OD-D3-TUHOA-AB',
     OD_TINHHE_DERIVED_01: 'MDC-TINHHE-DERIVED/1#OD-TINHHE-DERIVED-01',
+    S6_D2P3_EXT: 'MDC-SCOPE006-FORM/1#S6-D2P3-EXT',
+    S6_D2P5_HOIHOP: 'MDC-SCOPE006-FORM/1#S6-D2P5-HOIHOP',
+    S6_D2P7_PREFACE: 'MDC-SCOPE006-FORM/1#S6-D2P7-PREFACE',
+    S6_D2P8_OPS: 'MDC-SCOPE006-FORM/1#S6-D2P8-OPS',
+    S6_D1_MENH: 'MDC-SCOPE006-FORM/1#S6-D1-MENH',
+    S6_D3_NATAL: 'MDC-SCOPE006-FORM/1#S6-D3-NATAL',
+    S6_SP01_KONG: 'MDC-SCOPE006-FORM/1#S6-SP01-KONG',
+    S6_EXT07_OFFSET: 'MDC-SCOPE006-FORM/1#S6-EXT07-OFFSET',
 });
 
 export const SUPPORTING_REACHABLE_DECISION_KEYS = Object.freeze([

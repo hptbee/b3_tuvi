@@ -1513,6 +1513,124 @@ function evaluateProbeTuHoaLeaf(cleanNode, normChart, assignmentMap, resolvedGat
     });
 }
 
+function evaluateProbeSetStarInBranches(starId, branches, normChart, resolvedGates, target, op, safePath) {
+    if (TU_HOA_SLOTS.includes(starId)) {
+        return evaluateSingleHuaSlotD3({
+            huaSlot: starId,
+            sourceStarId: null,
+            branches,
+            brightnessGrades: null,
+            normChart,
+            resolvedGates,
+            target,
+            op,
+            safePath,
+        });
+    }
+    return evalStarsQuantifiedInBranches(branches, [starId], 'all', normChart, target, op, safePath);
+}
+
+function combineProbeLeafOutcomes(op, target, safePath, status, parts, resolvedGates, extra = {}) {
+    return buildLeafResult(status, target, op, safePath, {
+        matched: status === M ? parts.flatMap((p) => p.matched ?? []) : [],
+        missing: status === U ? parts.filter((p) => p.status === U).flatMap((p) => p.missing ?? []) : [],
+        blocked: status === U ? parts.filter((p) => p.status === U).flatMap((p) => p.blocked ?? []) : [],
+        reasonCode: status === U
+            ? (parts.find((p) => p.status === U && p.reasonCode)?.reasonCode ?? 'STAR_PLACEMENT_MISSING')
+            : null,
+        reasonCodes: status === U ? uniq(parts.filter((p) => p.status === U).flatMap((p) => p.reasonCodes ?? (p.reasonCode ? [p.reasonCode] : []))) : [],
+        profileScoped: resolvedGates.tuHoaProfileId !== null,
+        ...(resolvedGates.tuHoaProfileId !== null ? { tuHoaProfileId: resolvedGates.tuHoaProfileId } : {}),
+        contractId: D3_CONTRACT,
+        ...extra,
+    });
+}
+
+function evaluateProbeTuHoaSetLeaf(op, cleanNode, normChart, assignmentMap, resolvedGates, safePath) {
+    const target = typeof cleanNode.target === 'string' ? cleanNode.target : null;
+    const starIds = Array.isArray(cleanNode.starIds) ? cleanNode.starIds : [];
+    const wrapBranchId = (id) => (((id - 1) % 12) + 12) % 12 + 1;
+
+    if (op === 'star_on_branch') {
+        const wantedChi = Array.isArray(cleanNode.branches) ? cleanNode.branches.map((b) => normalizeChi(b)) : [];
+        const branches = DIA_CHI.slice(1)
+            .map((chi, idx) => (wantedChi.includes(normalizeChi(chi)) ? idx + 1 : null))
+            .filter((b) => b !== null);
+        const parts = starIds.map((sid) => evaluateProbeSetStarInBranches(sid, branches, normChart, resolvedGates, null, op, safePath));
+        const status = kleeneAnd(parts.map((p) => p.status));
+        return combineProbeLeafOutcomes(op, null, safePath, status, parts, resolvedGates);
+    }
+
+    const palace = resolveTargetPalaceExt(normChart.chart, target);
+    if (!palace) {
+        return buildLeafResult(U, target, op, safePath, {
+            missing: [{ leafPath: safePath, operand: String(target ?? 'target'), reasonCode: 'FUNCTION_PALACE_UNKNOWN' }],
+            reasonCode: 'FUNCTION_PALACE_UNKNOWN',
+            contractId: D3_CONTRACT,
+        });
+    }
+
+    if (op === 'flank_split') {
+        if (starIds.length !== 2) {
+            return buildLeafResult(U, target, op, safePath, {
+                blocked: [{ leafPath: safePath, operand: 'flank_split', reasonCode: 'INVALID_LEAF' }],
+                reasonCode: 'INVALID_LEAF',
+                contractId: D3_CONTRACT,
+            });
+        }
+        const left = [wrapBranchId(Number(palace.branchId) - 1)];
+        const right = [wrapBranchId(Number(palace.branchId) + 1)];
+        const [a, b] = starIds;
+        const aL = evaluateProbeSetStarInBranches(a, left, normChart, resolvedGates, target, op, safePath);
+        const bR = evaluateProbeSetStarInBranches(b, right, normChart, resolvedGates, target, op, safePath);
+        const aR = evaluateProbeSetStarInBranches(a, right, normChart, resolvedGates, target, op, safePath);
+        const bL = evaluateProbeSetStarInBranches(b, left, normChart, resolvedGates, target, op, safePath);
+        const ord1 = kleeneAnd([aL.status, bR.status]);
+        const ord2 = kleeneAnd([aR.status, bL.status]);
+        const status = kleeneOr([ord1, ord2]);
+        const parts = ord1 === M ? [aL, bR] : ord2 === M ? [aR, bL] : [aL, bR, aR, bL];
+        return combineProbeLeafOutcomes(op, target, safePath, status, parts, resolvedGates);
+    }
+
+    if (op === 'flank_any') {
+        const sides = [[wrapBranchId(Number(palace.branchId) - 1)], [wrapBranchId(Number(palace.branchId) + 1)]];
+        const sideResults = sides.map((sideBranches) => {
+            const perStar = starIds.map((sid) => evaluateProbeSetStarInBranches(sid, sideBranches, normChart, resolvedGates, target, op, safePath));
+            return { status: kleeneOr(perStar.map((p) => p.status)), perStar };
+        });
+        const status = kleeneAnd(sideResults.map((s) => s.status));
+        const parts = sideResults.flatMap((s) => (status === M ? s.perStar.filter((p) => p.status === M) : s.status === U ? s.perStar : []));
+        return combineProbeLeafOutcomes(op, target, safePath, status, parts, resolvedGates);
+    }
+
+    const atSpec = cleanNode.at ?? 'target';
+    const zone = resolveZoneSafe(atSpec, assignmentMap);
+    if (!ZONES.includes(zone)) {
+        const convOperand = typeof atSpec === 'object' && atSpec !== null ? String(atSpec.convention ?? 'at') : String(atSpec);
+        return buildLeafResult(U, target, op, safePath, {
+            blocked: [{ leafPath: safePath, operand: convOperand, reasonCode: 'CONVENTION_UNASSIGNED' }],
+            reasonCode: 'CONVENTION_UNASSIGNED',
+            contractId: D3_CONTRACT,
+        });
+    }
+    const branches = zoneIds(palace, zone);
+    const parts = starIds.map((sid) => evaluateProbeSetStarInBranches(sid, branches, normChart, resolvedGates, target, op, safePath));
+
+    if (op === 'cluster') {
+        const minCount = Number.isInteger(cleanNode.min) ? cleanNode.min : 1;
+        const hits = parts.filter((p) => p.status === M);
+        const unknowns = parts.filter((p) => p.status === U);
+        const status = hits.length >= minCount ? M : hits.length + unknowns.length < minCount ? N : U;
+        return combineProbeLeafOutcomes(op, target, safePath, status, status === M ? hits : unknowns, resolvedGates, { count: hits.length });
+    }
+
+    // stars_in_zone
+    const status = cleanNode.quantifier === 'any'
+        ? kleeneOr(parts.map((p) => p.status))
+        : kleeneAnd(parts.map((p) => p.status));
+    return combineProbeLeafOutcomes(op, target, safePath, status, parts, resolvedGates);
+}
+
 /**
  * Evaluates all 12 V1 leaf operators (`branch`, `stars_in_zone`, `no_major`, `flank_split`, `flank_any`,
  * `cluster`, `star_on_branch`, `brightness`, `marker`, `tu_hoa`, `undefined_set`, `unresolved`).
@@ -1558,10 +1676,13 @@ export function evaluateV1LeafInExtContext(node, extChartData, assignment, gates
     const calCertV1 = checkChartCalendarCertainty(normChart.chart, normChart.provenance);
     if (!calCertV1.ok && op !== 'undefined_set' && op !== 'unresolved') {
         const resolvedForCal = resolveExtGates(gates);
+        const hasTuHoaOperand = ['stars_in_zone', 'flank_split', 'flank_any', 'cluster', 'star_on_branch'].includes(op)
+            && Array.isArray(cleanNode.starIds)
+            && cleanNode.starIds.some((sid) => TU_HOA_SLOTS.includes(sid));
         const gateBlockedFirst =
             (op === 'brightness' && !(resolvedForCal.probeVerified === true && resolvedForCal.d1BrightnessActive === true)) ||
             (op === 'marker' && !(resolvedForCal.probeVerified === true && resolvedForCal.sp01MarkerActive === true)) ||
-            (op === 'tu_hoa' && !(resolvedForCal.probeVerified === true && resolvedForCal.d3TuHoaActive === true));
+            ((op === 'tu_hoa' || hasTuHoaOperand) && !(resolvedForCal.probeVerified === true && resolvedForCal.d3TuHoaActive === true));
         if (!gateBlockedFirst) {
             return buildLeafResult(U, target, op, safePath, {
                 blocked: [{ leafPath: safePath, operand: 'calendar', reasonCode: calCertV1.reasonCode }],
@@ -1610,6 +1731,14 @@ export function evaluateV1LeafInExtContext(node, extChartData, assignment, gates
         }
         if (op === 'tu_hoa' && resolvedGates.d3TuHoaActive === true) {
             return evaluateProbeTuHoaLeaf(cleanNode, normChart, assignRes.map, resolvedGates, safePath);
+        }
+        if (
+            resolvedGates.d3TuHoaActive === true
+            && ['stars_in_zone', 'flank_split', 'flank_any', 'cluster', 'star_on_branch'].includes(op)
+            && Array.isArray(cleanNode.starIds)
+            && cleanNode.starIds.some((sid) => TU_HOA_SLOTS.includes(sid))
+        ) {
+            return evaluateProbeTuHoaSetLeaf(op, cleanNode, normChart, assignRes.map, resolvedGates, safePath);
         }
     }
 

@@ -205,8 +205,8 @@ test('simulated capability is labelled SIMULATED_ADOPTION_TEST_ONLY, adopted:fal
     assert.equal(rep.simulated, true);
     assert.equal(authorityMode(sim), 'SIMULATED_ADOPTION_TEST_ONLY');
     assert.deepEqual([...activeDecisions(sim)].sort(), [...ALL_DECISION_KEYS].sort());
-    // 8 M3 decision keys plus 9 MDC-P2SETS/1, 3 MDC-P2BR/1, 5 MDC-D2/D4/D7, 8 MDC-SUP* keys, 14 Scope-004 Cluster-94/Level-C keys, and 13 Scope-005 Phase 3 keys (with SUP-XIANGSHENG re-homed into MDC-SUPCTX-S4/1), each additive
-    assert.equal(ALL_DECISION_KEYS.length, 60);
+    // 8 M3 decision keys plus 9 MDC-P2SETS/1, 3 MDC-P2BR/1, 5 MDC-D2/D4/D7, 8 MDC-SUP* keys, 14 Scope-004 Cluster-94/Level-C keys, 13 Scope-005 Phase 3 keys, and 8 Scope-006 Phase 5A/5B formation keys (each additive)
+    assert.equal(ALL_DECISION_KEYS.length, 68);
     for (const c of CONTRACTS) { assert.equal(rep.contracts[c.id].adopted, false); assert.ok(rep.contracts[c.id].problems.some((p) => p.code === 'SIMULATED_ADOPTION_TEST_ONLY')); }
     // dependencies close: DN-COMBINED needs D1, D3-HUA-AGREE needs L-10 and D8-L-AGREE/2
     assert.equal(activeDecisions(createSimulatedAdoption({ decisions: [DK.DN_COMBINED] })).size, 0);

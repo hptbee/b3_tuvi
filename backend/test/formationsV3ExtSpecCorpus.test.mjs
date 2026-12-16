@@ -28,6 +28,7 @@ import {
     verifyMinimalPerturbationPairs,
     verifySexagenaryHistogramMetadata
 } from '../private/formationsV3Ext/specCorpusAdapter.js';
+import { createInertSpecProbeToken, evaluateFormationV3ExtSpecProbe } from '../private/formationsV3Ext/index.js';
 
 const BACKEND_DIR = fileURLToPath(new URL('..', import.meta.url));
 const REPO_ROOT = fileURLToPath(new URL('../..', import.meta.url));
@@ -433,7 +434,31 @@ test('verifyMinimalPerturbationPairs verifies all 44 pairs (28 DNA + 16 EXCL) wi
         const sources = probeMode === 'WITH_COMPLETE_SOURCE'
             ? new Map([[v1Def.definitionId, { state: 'COMPLETE', digestVerified: true, literalFound: true }]])
             : [];
-        return evaluateFormation(v1Def.definitionId, witnessBundle.handle, { definitions: [v1Def], sources });
+        const v1Res = evaluateFormation(v1Def.definitionId, witnessBundle.handle, { definitions: [v1Def], sources });
+        if (
+            probeMode === 'WITH_COMPLETE_SOURCE'
+            && Array.isArray(v1Res.blockedOperands)
+            && v1Res.blockedOperands.some((b) => b.reasonCode === 'BLOCKED_OPERAND:tu_hoa')
+        ) {
+            const probeRes = evaluateFormationV3ExtSpecProbe(v1Def, witnessBundle, {
+                sources,
+                probeToken: createInertSpecProbeToken({ d3TuHoaActive: true, trustedSourceEvidence: true }),
+            });
+            if (
+                probeRes.status === 'UNRESOLVED'
+                && Array.isArray(probeRes.reasonCodes)
+                && probeRes.reasonCodes.includes('TU_HOA_PROFILE_DEPENDENT')
+                && witnessBundle?.meta?.canName === 'Canh'
+            ) {
+                return evaluateFormationV3ExtSpecProbe(v1Def, witnessBundle, {
+                    sources,
+                    tuHoaProfileId: 'quanshu-ming-w1-ai',
+                    probeToken: createInertSpecProbeToken({ d3TuHoaActive: true, trustedSourceEvidence: true }),
+                });
+            }
+            return probeRes;
+        }
+        return v1Res;
     });
     assert.equal(callCount, 44 * 3);
     assert.deepEqual(customReport, report);
