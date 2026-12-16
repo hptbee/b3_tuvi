@@ -19,4 +19,4 @@
 - [`D4_SUMMARY.adoption.v2.staged.json`](./D4_SUMMARY.adoption.v2.staged.json) — `MDC-D4-SUMMARY/1` (`D4-SUMMARY-V1`)
 - [`D5_MENH.adoption.v2.staged.json`](./D5_MENH.adoption.v2.staged.json) — `MDC-D5-MENH-STRUCT/1` (`D5-MENH-STRUCT-V1`, preserving `D5-S2` borrowing `BLOCKED`)
 - [`D7_ASSESS.adoption.v2.staged.json`](./D7_ASSESS.adoption.v2.staged.json) — `MDC-D7-ASSESS/1` (`D7-ASSESS-V1`)
-- [`AUTHORITY_V2.scope-006.staged.json`](./AUTHORITY_V2.scope-006.staged.json) — Staged `AUTHORITY_V2.scope-006.json` chained from `AUTHORITY_V2.scope-005.json` (`7250ac801a3287b660cc5080c5c94d1340ba3190f262f30df81b73c92a271577`)
+- [`AUTHORITY_V2.scope-006.staged.json`](./AUTHORITY_V2.scope-006.staged.json) — Staged `AUTHORITY_V2.scope-006.json` (`extendsGenesisSha256: a5509d0b...` per `parseV2ScopeExtension`, extending after `AUTHORITY_V2.scope-005.json` `7250ac801a3287b660cc5080c5c94d1340ba3190f262f30df81b73c92a271577`)

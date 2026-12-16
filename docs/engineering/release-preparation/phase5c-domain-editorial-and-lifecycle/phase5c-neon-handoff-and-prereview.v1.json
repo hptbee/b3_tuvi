@@ -185,6 +185,7 @@
         "combo_27",
         "patterns-21",
         "patterns-27",
+        "combo_45",
         "dingpin-01",
         "dingpin-05",
         "dingpin-06"
@@ -523,7 +524,7 @@
         }
       ],
       "acceptanceCriteria": [
-        "dingfu-03 v2 removes placeholder servedUnder strings and pins actual Scope-006 decision key before v3Inputs.js:2626 update.",
+        "dingfu-03 v2 removes placeholder servedUnder strings and pins actual Scope-006 decision key before v3Inputs.js:2686-2702 update.",
         "combo_25 preserves explicit CONTESTED/UNRESOLVED handling and never drops R-HOA-LOC silently."
       ],
       "remainingDependencies": [
@@ -905,6 +906,7 @@
         "OD-DEL-CARBON-PHASE5A-01"
       ],
       "blockingNeonTaskIds": [
+        "NEON-P5C-02",
         "NEON-P5C-04"
       ],
       "postGateReleaseStep": "Adoption PR A -> Base-Move PR B -> v3Inputs wiring (Tật Ách unit; optional NEON-P5C-04 Mệnh sibling) -> b3-release-policy/3 review"
