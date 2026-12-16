@@ -93,10 +93,13 @@ const EXP4_EDITORIAL_FIELDS = Object.freeze([
 const HAN_RE = /\p{Script=Han}/u;
 const INTERNAL_ID_RE = /\b(?:MDC-[A-Z0-9-]+|SUP-[A-Z0-9-]+|P2-[A-Z0-9-]+|OD-[A-Z0-9-]+|PRE553|J2:|L-10|HAO-B|JI-B|SZ-[AB])\b/;
 const PUBLIC_MARKUP_CONTROL = /[<>`]|\*\*|\]\(|[\p{Cf}\u2028\u2029\p{Cc}]/u;
-const PRIVATE_PUBLIC_TEXT = /\b(?:P[1-7]:|M3:|MDC-(?!P2SETS\/1\b|D3\/1\b|P2BR\/1\b)[A-Z0-9-]+|OD-(?:D[1-9]|REL|CALC|H5)|D-8a?|DSP-(?:11|64)|sourceAuthentication|UNRESOLVED|INCOMPLETE|UNKNOWN|NOT_COMPUTABLE|authoritative|verified|authenticated|owner-adopted|delegated-adoption|backend\/|docs\/|scripts\/|private\/)\b/iu;
+const PRIVATE_PUBLIC_TEXT = /(?:(?:P[1-7]:|P2M3:|P2S:|M3:|P3-[IF]-|P5-[CG]-|FD-P3-[A-Z0-9-]+|FD-V[0-9]+|W3-PURE-|RF-P1-|P3C-[A-Z0-9-]+|combo_[0-9]+|definitionDigestV1|passageDigest|REL-R-|CSI-(?:v[0-9]*|D-)[A-Za-z0-9_-]*|CLM-[A-Za-z0-9_.-]+|DE-P[0-9]+-[0-9]+|B3-[A-Z]+-v[0-9]+-[0-9]+|MDC-(?!(?:P2SETS|D3|P2BR)\/1(?![A-Za-z0-9_/#-]|[.:][0-9A-Za-z]))[A-Z0-9-]+\/[0-9]+|v3u-)|\bai-reviews\b|\bfile:|\b(?:backend|frontend|scripts|docs|src|test|tests|deploy|node_modules)[\\/]|(?:^|[\s("'“‘[{=:;])(?:\.(?:b3|git|github|agents|cursor)[\\/]|\.{1,2}[\\/]|~[\\/]|[A-Za-z]:[\\/]|[\\/]{1,2})[^\s"'“”‘’<>]+)/iu;
 const PUBLIC_RIGHTS_WORDING = /quyền sử dụng|bản quyền|quyền tác giả|giấy phép|\b(?:rights?|copyright|licen[cs]e)\b/iu;
 const ADVERSE_TRINE_STARS = new Set(['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep']);
 const DERIVED_DECISION_KEYS = new Set(['MDC-LEVELC/1#OD-SUP-DERIVED-01', 'MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01']);
+
+const semanticUnit = (u) =>
+  Object.fromEntries(Object.entries(u).filter(([k]) => !['expected', 'witnesses', 'coverage'].includes(k)));
 
 const lfText = (absPath) => fs.readFileSync(absPath, 'utf8').replace(/\r\n/g, '\n');
 const shaUtf8 = (text) => createHash('sha256').update(text, 'utf8').digest('hex');
@@ -176,7 +179,7 @@ export function verifyExp4EditorialHygiene(candidate, record) {
     ed.sourceDisclosureVi
   ];
   for (const s of allTexts) {
-    if (typeof s !== 'string' || !s.trim()) throw new Error(`EXP4_PUBLIC_EDITORIAL_EMPTY:${candidate.unitId}`);
+    if (typeof s !== 'string' || !s.trim() || s.length > 4000) throw new Error(`EXP4_PUBLIC_EDITORIAL_BOUNDS:${candidate.unitId}`);
     if (HAN_RE.test(s)) throw new Error(`EXP4_PUBLIC_HAN_LEAK:${candidate.unitId}`);
     if (INTERNAL_ID_RE.test(s)) throw new Error(`EXP4_PUBLIC_INTERNAL_ID_LEAK:${candidate.unitId}`);
     if (PRIVATE_PUBLIC_TEXT.test(s)) throw new Error(`EXP4_PRIVATE_PUBLIC_TEXT:${candidate.unitId}`);
@@ -187,7 +190,8 @@ export function verifyExp4EditorialHygiene(candidate, record) {
   if (record) {
     const pub = record.publicContent;
     const expectedId = EXP4_PUBLIC_IDENTITIES[candidate.unitId];
-    if (!expectedId || pub.starId !== expectedId[0] || pub.palace !== expectedId[1] || pub.polarity !== expectedId[3]) {
+    if (!expectedId || pub.starId !== expectedId[0] || pub.palace !== expectedId[1] ||
+        JSON.stringify(pub.cohostStarIds) !== JSON.stringify([...expectedId[2]]) || pub.polarity !== expectedId[3]) {
       throw new Error(`EXP4_PUBLIC_IDENTITY_MISMATCH:${candidate.unitId}`);
     }
   }
@@ -217,6 +221,9 @@ export function deriveExp4PreparedRecords(repoRoot) {
   }
   if (cohort.unitsRef?.path !== EXP4_UNITS_PATH || cohort.unitsRef?.sha256 !== unitsFileSha256) {
     throw new Error('EXP4_COHORT_UNITS_REF_MISMATCH');
+  }
+  if (!Array.isArray(cohort.candidates) || cohort.candidates.length !== EXP4_UNIT_IDS.length) {
+    throw new Error('EXP4_COHORT_CANDIDATE_COUNT_MISMATCH');
   }
 
   const sourceText = readRel(TOAN_THU_J2_SOURCE.path);
@@ -290,11 +297,15 @@ export function deriveExp4PreparedRecords(repoRoot) {
       throw new Error(`EXP4_PREPARE_FAILED:${unitId}:${prepared.errors?.map((e) => e.code).join(',')}`);
     }
 
+    if (!Array.isArray(cand.sentenceMap) || cand.sentenceMap.length !== EXP4_EDITORIAL_FIELDS.length ||
+        new Set(cand.sentenceMap.map((m) => m?.field)).size !== EXP4_EDITORIAL_FIELDS.length) {
+      throw new Error(`EXP4_SENTENCE_MAP_COVERAGE_MISMATCH:${unitId}`);
+    }
     for (const m of cand.sentenceMap) {
       if (!EXP4_EDITORIAL_FIELDS.includes(m.field) || m.sha256 !== digestOf(cand.editorial[m.field])) {
         throw new Error(`EXP4_SENTENCE_MAP_DIGEST_MISMATCH:${unitId}:${m.field}`);
       }
-      if (!m.sourceIds.every((sid) => sourcesById.has(sid))) {
+      if (!Array.isArray(m.sourceIds) || !m.sourceIds.length || !m.sourceIds.every((sid) => sourcesById.has(sid))) {
         throw new Error(`EXP4_SENTENCE_MAP_SOURCE_MISSING:${unitId}:${m.field}`);
       }
     }
@@ -329,7 +340,7 @@ export function deriveExp4PreparedRecords(repoRoot) {
       sourceAuthentication: 'UNRESOLVED',
       rights: 'UNRESOLVED',
       lineage: {
-        unit: compiled.sourceArchive,
+        unit: semanticUnit(raw),
         sourceRefs: refs,
         relations: relations.relations.filter((r) => r.left === unitId || r.right === unitId)
       }

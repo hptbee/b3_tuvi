@@ -27,6 +27,22 @@ import { calculationIdentityFromProducer } from '../../../../backend/src/engine/
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
 const LOCAL_PATH_LEAK_RE = /(?:[A-Za-z]:\\|\/Users\/|\/home\/)/;
 
+// Hardcoded immutable baseline pins (independent of packet self-declaration; ADVISORY-3).
+const EXPECTED_V1_BASE = '57eee2073cd44fc8c19cfb8aad15f92f2804af3f';
+const EXPECTED_V2_BASE = 'fd6c5e1ad851531c5b3273fdcfc70be535bb4759';
+const EXPECTED_EXP23_PINS = Object.freeze({
+  sourceEvidenceSha256: '758cbe28b43270191d0d040b5487719b54e64c94a75a97918543f07292cb8799',
+  authoredSha256: 'a6c121bb832e7063cd4a62cd22a60b2b00e02a3a95a2e643a7c00667d211d57e',
+  registryPinsSha256: '0720ad5b8768511c262c8c011f89f5841c1fc55027cf4594f4b69142b87cd45d',
+  unitsSha256: '3da67ef4ae0dc390effcab7f3c2d97e286ee5035f9444cc7772aa90661fbacda'
+});
+const EXPECTED_LIVE_PINS = Object.freeze({
+  v3ReleasePath: 'backend/src/knowledge/v3Release/v3-release.v1.json',
+  v3ReleaseSha256: '2164e9a5058dac127b73be801241df2ca9e9795375b0f8d6af827ff032ddbec8',
+  aiReleaseLedgerPath: 'docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json',
+  aiReleaseLedgerSha256: 'ab3aad68d2aa9064c7ba656c458e5043a44aaa1cb6690e2c6ce10b64a86986c6'
+});
+
 const lfSha = (relPath) => {
   const abs = path.join(REPO_ROOT, relPath);
   const raw = fs.readFileSync(abs);
@@ -55,18 +71,22 @@ export function runExp4Verification() {
   assert(packet.claimedReleasedDelta === 0 && packet.ownerAuthorized === false && packet.releaseAuthorized === false, '0-delta guard');
   assert(packet.readyForCarbonEditorialReview === true, 'readyForCarbonEditorialReview');
 
-  // 1. Frozen EXP23 immutability + live v3-release immutability
+  // 1. Frozen EXP23 immutability + live v3-release immutability + authority baseline checks (independent constants)
+  assert(packet.authorityBaseline?.v1Base === EXPECTED_V1_BASE, 'packet v1Base matches EXPECTED_V1_BASE');
+  assert(packet.authorityBaseline?.v2Base === EXPECTED_V2_BASE, 'packet v2Base matches EXPECTED_V2_BASE');
   const exp23Pins = packet.provenancePins.frozenExp23Pins;
-  assert(lfSha('docs/engineering/release-preparation/supporting-toan-thu-explicit-exp23-context-1/SOURCE_EVIDENCE.md').sha256 === exp23Pins.sourceEvidenceSha256, 'EXP23 SOURCE_EVIDENCE immutable');
-  assert(lfSha('docs/engineering/release-preparation/supporting-toan-thu-explicit-exp23-context-1/explicit-exp23.authored.json').sha256 === exp23Pins.authoredSha256, 'EXP23 authored immutable');
-  assert(lfSha('backend/src/knowledge/semantics/interpretationV3/supporting-toan-thu-explicit-exp23-context-registry-pins.v1.json').sha256 === exp23Pins.registryPinsSha256, 'EXP23 registry pins immutable');
-  assert(lfSha('docs/knowledge/research/v3-p2-supporting-toan-thu-explicit-exp23/explicit-exp23-units.json').sha256 === exp23Pins.unitsSha256, 'EXP23 units immutable');
+  assert(JSON.stringify(exp23Pins) === JSON.stringify(EXPECTED_EXP23_PINS), 'packet frozenExp23Pins match hardcoded pins');
+  assert(lfSha('docs/engineering/release-preparation/supporting-toan-thu-explicit-exp23-context-1/SOURCE_EVIDENCE.md').sha256 === EXPECTED_EXP23_PINS.sourceEvidenceSha256, 'EXP23 SOURCE_EVIDENCE immutable');
+  assert(lfSha('docs/engineering/release-preparation/supporting-toan-thu-explicit-exp23-context-1/explicit-exp23.authored.json').sha256 === EXPECTED_EXP23_PINS.authoredSha256, 'EXP23 authored immutable');
+  assert(lfSha('backend/src/knowledge/semantics/interpretationV3/supporting-toan-thu-explicit-exp23-context-registry-pins.v1.json').sha256 === EXPECTED_EXP23_PINS.registryPinsSha256, 'EXP23 registry pins immutable');
+  assert(lfSha('docs/knowledge/research/v3-p2-supporting-toan-thu-explicit-exp23/explicit-exp23-units.json').sha256 === EXPECTED_EXP23_PINS.unitsSha256, 'EXP23 units immutable');
 
   const livePins = packet.provenancePins.immutableLiveReleasePins;
-  const v3Rel = lfSha(livePins.v3ReleasePath);
-  assert(v3Rel.sha256 === livePins.v3ReleaseSha256, 'v3-release.v1.json must stay 0-delta');
-  const ledger = lfSha(livePins.aiReleaseLedgerPath);
-  assert(ledger.sha256 === livePins.aiReleaseLedgerSha256, 'ai-release-ledger.json must stay 0-delta');
+  assert(JSON.stringify(livePins) === JSON.stringify(EXPECTED_LIVE_PINS), 'packet immutableLiveReleasePins match hardcoded pins');
+  const v3Rel = lfSha(EXPECTED_LIVE_PINS.v3ReleasePath);
+  assert(v3Rel.sha256 === EXPECTED_LIVE_PINS.v3ReleaseSha256, 'v3-release.v1.json must stay 0-delta');
+  const ledger = lfSha(EXPECTED_LIVE_PINS.aiReleaseLedgerPath);
+  assert(ledger.sha256 === EXPECTED_LIVE_PINS.aiReleaseLedgerSha256, 'ai-release-ledger.json must stay 0-delta');
 
   const v3RelJson = JSON.parse(v3Rel.text);
   const exp4Tokens = new Set(packet.candidates.map((c) => c.recordId));
@@ -99,14 +119,14 @@ export function runExp4Verification() {
 
   // 4. Real ENGINE_CAST witness evaluation under live V2 authority & fail-closed checks
   const v1 = loadDomainContractAuthority(REPO_ROOT, Date.now(), {
-    trustedBase: makeTrustedBase({ repoRoot: REPO_ROOT, revision: packet.authorityBaseline.v1Base })
+    trustedBase: makeTrustedBase({ repoRoot: REPO_ROOT, revision: EXPECTED_V1_BASE })
   });
   const v2 = loadDomainContractAuthorityV2(REPO_ROOT, Date.now(), {
-    trustedBase: makeTrustedBaseV2({ repoRoot: REPO_ROOT, revision: packet.authorityBaseline.v2Base }),
+    trustedBase: makeTrustedBaseV2({ repoRoot: REPO_ROOT, revision: EXPECTED_V2_BASE }),
     v1Capability: v1.capability
   });
   const capability = combineDomainAuthority(v1.capability, v2.capability, {
-    expectedRevisionV2: packet.authorityBaseline.v2Base
+    expectedRevisionV2: EXPECTED_V2_BASE
   });
 
   const evalWitness = (birth, capArg = capability, certaintyOverride = null) => {

@@ -19,7 +19,8 @@ import {
 } from '../src/knowledge/semantics/interpretationV3/supportingExp4Prepared.js';
 import { supportingContextFamily, supportingExp4Family } from '../src/knowledge/semantics/interpretationV3/p2Encoding.js';
 import { reviewedDigest } from '../src/knowledge/semantics/interpretationV3/reviewedPacket.js';
-import { PRIVATE_PUBLIC_TEXT, PUBLIC_MARKUP_CONTROL, rightsWordingIn, validPublicEditorial } from '../src/knowledge/v3Release/v3Content.js';
+import { PRIVATE_PUBLIC_TEXT, PUBLIC_MARKUP_CONTROL, rightsWordingIn, validPublicEditorial, recordOf } from '../src/knowledge/v3Release/v3Content.js';
+import { sha256Hex } from '../src/knowledge/stars/starContent.js';
 import { defaultV3Release } from '../src/knowledge/v3Release/v3Runtime.js';
 import { personalPredictionHits } from '../src/knowledge/semantics/personalPrediction.js';
 import { loadDomainContractAuthority } from '../src/knowledge/semantics/domainContracts/loadAuthority.js';
@@ -99,6 +100,60 @@ test('EXP-4 additive preparation compiles cleanly without colliding with EXP23 f
 
   const unionDecisions = new Set(exp4Units.flatMap((u) => u.blockers));
   assert.deepEqual([...unionDecisions].sort(), [...EXP4_REQUIRED_DECISION_KEYS].sort());
+
+  // ADVISORY-1 parity check: prepared records must produce exact same sourceRevision, editorialVersion,
+  // and contentDigest as v3Content.recordOf + v3Inputs.semanticUnit (stripping expected/witnesses/coverage).
+  const cohort = readJson(EXP4_COHORT_PATH);
+  const packet = readJson(EXP4_PACKET_PATH);
+  const relations = readJson('docs/knowledge/research/v3-domain-rulings-p1/relations.json').relations;
+  const sourcesMap = new Map(cohort.sources.map((s) => [s.id, s]));
+  const semanticUnit = (u) =>
+    Object.fromEntries(Object.entries(u).filter(([k]) => !['expected', 'witnesses', 'coverage'].includes(k)));
+  for (let i = 0; i < prepared.records.length; i++) {
+    const rec = prepared.records[i];
+    const cand = cohort.candidates[i];
+    const rawUnit = exp4Units.find((u) => u.unitId === cand.unitId);
+    const pktCand = packet.candidates.find((c) => c.unitId === cand.unitId);
+    const refs = [...new Set(cand.sentenceMap.flatMap((m) => m.sourceIds))].sort().map((id) => sourcesMap.get(id));
+    const v3Def = {
+      schema: 'b3.v3-publication-definition/1',
+      unitId: cand.unitId,
+      scope: cand.scope,
+      clause: rawUnit.clause,
+      clauseSha256: sha256Hex(rawUnit.clause),
+      anchors: cand.anchors,
+      condition: rawUnit.condition,
+      exclusion: rawUnit.exclusion,
+      conventions: rawUnit.conventions,
+      alternatives: rawUnit.alternatives,
+      attributes: {
+        valence: rawUnit.valence,
+        domains: rawUnit.domains,
+        sourceTiming: rawUnit.timing,
+        nature: rawUnit.nature ?? null
+      },
+      sourceAuthentication: 'UNRESOLVED',
+      rights: 'UNRESOLVED',
+      lineage: {
+        unit: semanticUnit(rawUnit),
+        sourceRefs: refs,
+        relations: relations.filter((rel) => rel.left === cand.unitId || rel.right === cand.unitId)
+      }
+    };
+    const canonicalRec = recordOf(v3Def, {
+      candidateVersion: cand.editorialVersion,
+      editorial: cand.editorial,
+      sentenceMap: cand.sentenceMap,
+      servedUnder: cand.servedUnder
+    });
+    assert.equal(Object.hasOwn(rec.definition.lineage.unit, 'coverage'), false);
+    assert.equal(rec.sourceRevision, canonicalRec.sourceRevision);
+    assert.equal(rec.editorialVersion, canonicalRec.editorialVersion);
+    assert.equal(rec.contentDigest, canonicalRec.contentDigest);
+    assert.equal(pktCand.sourceRevision, canonicalRec.sourceRevision);
+    assert.equal(pktCand.editorialVersion, canonicalRec.editorialVersion);
+    assert.equal(pktCand.contentDigest, canonicalRec.contentDigest);
+  }
 });
 
 test('EXP-4 predicates evaluate real ENGINE_CAST positive, negative, near-miss, excluded & L-10 unresolved witnesses', () => {
