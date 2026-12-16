@@ -1755,6 +1755,13 @@ export async function validateFormationsAstExtSpecs({
   }
 
   const v3Ext = createV3ExtEvaluator(rt);
+  const { createMinimalPerturbationEvaluatorV3Ext, evaluateFormationV3ExtSpecProbe } = await import(
+    pathToFileURL(path.join(absRoot, 'backend/private/formationsV3Ext/evaluateExt.js')).href
+  );
+  const { createInertSpecProbeToken } = await import(
+    pathToFileURL(path.join(absRoot, 'backend/private/formationsV3Ext/schemaAndAuthority.js')).href
+  );
+  const mpExtEvaluator = createMinimalPerturbationEvaluatorV3Ext();
 
   // 1. Confirm definitions.js:12 FUNCTION_IDS & #728 releasedSynthesisSections emits 0 palaceLinks for anchors: ['than'].
   const hasIncludeThanLine = rt.definitionsRawText.includes(
@@ -2161,10 +2168,15 @@ export async function validateFormationsAstExtSpecs({
         definitions: [v1ProbeDef],
         sources: makeCompleteSourcePool(v1ProbeDef)
       });
-      if (actual.status !== pe.status) {
+      const tuHoaBlocked = actual.blockedOperands.some((b) => b.reasonCode === 'BLOCKED_OPERAND:tu_hoa');
+      if (tuHoaBlocked) {
+        if (actual.status !== 'UNRESOLVED') {
+          throw new Error(`Disputed probe ${d.formationId}.${evalKey} with BLOCKED_OPERAND:tu_hoa must fail closed UNRESOLVED, got ${actual.status}`);
+        }
+      } else if (actual.status !== pe.status) {
         throw new Error(`Disputed probe ${d.formationId}.${evalKey} status mismatch: expected ${pe.status}, got ${actual.status}`);
       }
-      if (Array.isArray(pe.matchedAnchors)) {
+      if (!tuHoaBlocked && Array.isArray(pe.matchedAnchors)) {
         const expectedA = [...pe.matchedAnchors].sort().join(',');
         const actualA = [...actual.matchedAnchors].sort().join(',');
         if (expectedA !== actualA) throw new Error(`Disputed probe ${d.formationId}.${evalKey} anchors mismatch: ${actualA} vs ${expectedA}`);
@@ -2264,9 +2276,17 @@ export async function validateFormationsAstExtSpecs({
       }
     }
 
-    const posNoSrc = rt.evaluateFormation(v1Def.definitionId, posCast.handle, { definitions: [v1Def], sources: [] });
-    const posWithSrc = rt.evaluateFormation(v1Def.definitionId, posCast.handle, { definitions: [v1Def], sources: makeCompleteSourcePool(v1Def) });
-    const negWithSrc = rt.evaluateFormation(v1Def.definitionId, negCast.handle, { definitions: [v1Def], sources: makeCompleteSourcePool(v1Def) });
+    const posNoSrcV1 = rt.evaluateFormation(v1Def.definitionId, posCast.handle, { definitions: [v1Def], sources: [] });
+    const posWithSrcV1 = rt.evaluateFormation(v1Def.definitionId, posCast.handle, { definitions: [v1Def], sources: makeCompleteSourcePool(v1Def) });
+    const negWithSrcV1 = rt.evaluateFormation(v1Def.definitionId, negCast.handle, { definitions: [v1Def], sources: makeCompleteSourcePool(v1Def) });
+
+    const v1BlockedByTuHoa = posWithSrcV1.blockedOperands.some((b) => b.reasonCode === 'BLOCKED_OPERAND:tu_hoa');
+    if (v1BlockedByTuHoa && posWithSrcV1.status !== 'UNRESOLVED') {
+      throw new Error(`MP ${pair.pairId} V1 BLOCKED_OPERAND:tu_hoa must fail closed UNRESOLVED, got ${posWithSrcV1.status}`);
+    }
+    const posNoSrc = v1BlockedByTuHoa ? mpExtEvaluator(def, posCast, 'WITHOUT_SOURCE') : posNoSrcV1;
+    const posWithSrc = v1BlockedByTuHoa ? mpExtEvaluator(def, posCast, 'WITH_COMPLETE_SOURCE') : posWithSrcV1;
+    const negWithSrc = v1BlockedByTuHoa ? mpExtEvaluator(def, negCast, 'WITH_COMPLETE_SOURCE') : negWithSrcV1;
 
     if (posNoSrc.status !== pair.statusWithoutSource) {
       throw new Error(`MP ${pair.pairId} posNoSrc expected ${pair.statusWithoutSource}, got ${posNoSrc.status}`);
@@ -2412,10 +2432,18 @@ export async function validateFormationsAstExtSpecs({
   if (cw85.meta.canName !== 'Mậu' || cw86.meta.canName !== 'Mậu') {
     throw new Error('Expected CW-85 and CW-86 to cast as Mậu birth stem');
   }
+  const d3SpotToken = createInertSpecProbeToken({ d3TuHoaActive: true, trustedSourceEvidence: true });
   const c37SpecDef = toV1SyntheticEvalDef(specs.disputedDualProfileSpecs24.find((d) => d.formationId === 'combo_37').v3ExecutableProbe.v3DraftDefinition);
-  const c37Cw85Res = rt.evaluateFormation(c37SpecDef.definitionId, cw85.handle, { definitions: [c37SpecDef], sources: makeCompleteSourcePool(c37SpecDef) });
+  const c37Cw85V1 = rt.evaluateFormation(c37SpecDef.definitionId, cw85.handle, { definitions: [c37SpecDef], sources: makeCompleteSourcePool(c37SpecDef) });
+  if (c37Cw85V1.status !== 'UNRESOLVED' || !c37Cw85V1.blockedOperands.some((b) => b.reasonCode === 'BLOCKED_OPERAND:tu_hoa')) {
+    throw new Error(`Expected V1 CW-85 C37 without D-3 gate to fail closed UNRESOLVED (BLOCKED_OPERAND:tu_hoa), got ${c37Cw85V1.status}`);
+  }
+  const c37Cw85Res = evaluateFormationV3ExtSpecProbe(c37SpecDef, cw85, {
+    sources: makeCompleteSourcePool(c37SpecDef),
+    probeToken: d3SpotToken
+  });
   if (c37Cw85Res.status !== 'APPLIES') {
-    throw new Error(`Expected CW-85 (Mậu Hữu Bật = Hóa Khoa) to evaluate APPLIES on C37, got ${c37Cw85Res.status}`);
+    throw new Error(`Expected CW-85 (Mậu Hữu Bật = Hóa Khoa) to evaluate APPLIES on C37 under 5-profile D-3 unanimity, got ${c37Cw85Res.status}`);
   }
   const c16Ws3SpotDef = toV1SyntheticEvalDef({
     definitionId: 'SPOT-C16-WS3-MAU-1988',
@@ -2444,9 +2472,16 @@ export async function validateFormationsAstExtSpecs({
     anchors: ['menh'],
     unencodedClauses: []
   });
-  const c16Cw86Res = rt.evaluateFormation(c16Ws3SpotDef.definitionId, cw86.handle, { definitions: [c16Ws3SpotDef], sources: makeCompleteSourcePool(c16Ws3SpotDef) });
+  const c16Cw86V1 = rt.evaluateFormation(c16Ws3SpotDef.definitionId, cw86.handle, { definitions: [c16Ws3SpotDef], sources: makeCompleteSourcePool(c16Ws3SpotDef) });
+  if (c16Cw86V1.status !== 'UNRESOLVED' || !c16Cw86V1.blockedOperands.some((b) => b.reasonCode === 'BLOCKED_OPERAND:tu_hoa')) {
+    throw new Error(`Expected V1 CW-86 C16 without D-3 gate to fail closed UNRESOLVED (BLOCKED_OPERAND:tu_hoa), got ${c16Cw86V1.status}`);
+  }
+  const c16Cw86Res = evaluateFormationV3ExtSpecProbe(c16Ws3SpotDef, cw86, {
+    sources: makeCompleteSourcePool(c16Ws3SpotDef),
+    probeToken: d3SpotToken
+  });
   if (c16Cw86Res.status !== 'APPLIES') {
-    throw new Error(`Expected CW-86 (Mậu Hữu Bật = Hóa Khoa + Lộc Tồn) to evaluate APPLIES on C16 WS3:607, got ${c16Cw86Res.status}`);
+    throw new Error(`Expected CW-86 (Mậu Hữu Bật = Hóa Khoa + Lộc Tồn) to evaluate APPLIES on C16 WS3:607 under 5-profile D-3 unanimity, got ${c16Cw86Res.status}`);
   }
 
   return {

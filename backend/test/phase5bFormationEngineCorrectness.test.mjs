@@ -1,0 +1,404 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+
+import { castLocalChart } from '../src/knowledge/semantics/interpretationV3/natalCast.js';
+import { prepareFormationChart } from '../src/knowledge/semantics/formationsV3/chartFacts.js';
+import { evaluateFormationTree, TU_HOA_STAR_IDS } from '../src/knowledge/semantics/formationsV3/leaves.js';
+import { evaluateFormation } from '../src/knowledge/semantics/formationsV3/evaluate.js';
+import {
+    AUDITED_EXTENSION_KEYS,
+    AUDITED_EXT_OPS,
+    validateFormationDefinition,
+} from '../src/knowledge/semantics/formationsV3/definitions.js';
+import { TRUSTED_FORMATION_DEFINITIONS } from '../src/knowledge/semantics/formationsV3/catalogV1.js';
+import {
+    FORMATION_DEFINITIONS_PHASE5B_MING_W1,
+    FORMATION_DEFINITIONS_W1_EXT_33,
+    evaluateExtAstTree,
+    evaluateW1ExtFormation,
+    resolveD3FiveProfileUnanimousCarrier,
+} from '../src/knowledge/semantics/formationsV3/catalogW1Ext.js';
+import {
+    FORMATION_READINESS_ROSTER,
+    evaluateScope006FormationReadiness,
+} from '../src/knowledge/semantics/formationsV3/scope006FormationReadiness.js';
+import { ALL_DECISION_KEYS, CONTRACTS, DK } from '../src/knowledge/semantics/domainContracts/contracts.js';
+import { V2_SCOPE_EXTENSIONS } from '../src/knowledge/semantics/domainContracts/authorityV2.js';
+import {
+    SCOPE006_DECISION_KEYS,
+    SCOPE006_KEY_ALLOWLISTS,
+    definitionDigestV1,
+    evaluateScope006AuthorityGates,
+    isScope006CapabilityAuthorized,
+} from '../src/knowledge/semantics/domainContracts/d2FormationAuthority.js';
+import { createV3Interpreter, defaultV3Release } from '../src/knowledge/v3Release/v3Runtime.js';
+import { releasedChartReadings } from '../src/knowledge/v3Release/v3ChartReadings.js';
+import { normalizeChartReadings } from '../../frontend/src/tuvi/chartReadings.js';
+import { UNVERIFIED_SOURCE_NOTE } from '../../frontend/src/tuvi/publicProvenance.js';
+import { verifyPhase5bRemediationPacket } from '../../docs/engineering/release-preparation/phase5b-formation-remediation/verify.mjs';
+
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const ENGINE_PROVENANCE = Object.freeze({ kind: 'ENGINE_CAST' });
+
+const SIM_ALL_SCOPE006 = Object.freeze({
+    d1Brightness: true,
+    d3UnanimousLoc: true,
+    d3AllTuHoa: true,
+    sp01Marker: true,
+    d2p7NonGatingPreface: true,
+    d2p8CompleteEvidence: true,
+    d2p3AllowedReadings: true,
+    d2Struct: true,
+    d5VcdBorrowing: true,
+    ext01Than: true,
+    ext07Direction: true,
+    d2p5ConventionAssignment: Object.freeze({
+        'CONV-HOI-HOP-ZONE': 'tam_phuong_tu_chinh',
+    }),
+});
+
+function prepChart(birthInput, provenance = ENGINE_PROVENANCE) {
+    const { normalizedChart } = castLocalChart(birthInput);
+    const prep = prepareFormationChart({ chart: normalizedChart, provenance });
+    assert.equal(prep.valid, true, JSON.stringify(prep.errors));
+    return { chart: normalizedChart, handle: prep.handle };
+}
+
+test('Req 1: leaves.js closes stars_in_zone, flank_split, flank_any, cluster, and star_on_branch D-3 bypass for all tu_hoa starIds', () => {
+    assert.deepEqual([...TU_HOA_STAR_IDS].sort(), ['hoa_khoa', 'hoa_ky', 'hoa_loc', 'hoa_quyen']);
+    const { handle, chart } = prepChart({ year: 1970, month: 1, day: 15, hour: 8, gender: 1 });
+    const prepRec = { chart, known: () => true, markersKnown: true };
+
+    for (const hua of TU_HOA_STAR_IDS) {
+        for (const tree of [
+            { op: 'stars_in_zone', target: 'menh', starIds: [hua], at: 'tam_phuong_tu_chinh', quantifier: 'any' },
+            { op: 'flank_split', target: 'menh', starIds: [hua, 'loc_ton'] },
+            { op: 'flank_any', target: 'menh', starIds: [hua] },
+            { op: 'cluster', target: 'menh', starIds: [hua], at: 'target', min: 1, setRef: 'test' },
+            { op: 'star_on_branch', starIds: [hua], branches: ['Tý'] },
+        ]) {
+            const res = evaluateFormationTree(tree, prepRec, {});
+            assert.equal(res.status, 'UNRESOLVED', `${tree.op}:${hua}`);
+            assert.ok(res.blocked.some((b) => b.reasonCode === 'BLOCKED_OPERAND:tu_hoa'), `${tree.op}:${hua}`);
+        }
+    }
+
+    // Non-tu_hoa stars_in_zone continues evaluating normally
+    const tvPos = evaluateFormationTree(
+        { op: 'stars_in_zone', target: 'menh', starIds: ['tu_vi'], at: 'tam_phuong_tu_chinh', quantifier: 'any' },
+        prepRec,
+        {},
+    );
+    assert.ok(tvPos.status === 'MATCH' || tvPos.status === 'NO_MATCH');
+
+    // Core evaluateFormation fails closed on synthetic definition attempting stars_in_zone(['hoa_loc'])
+    const synDef = {
+        definitionId: 'SYN-BYPASS-01',
+        formationId: 'synthetic_bypass',
+        name: 'synthetic_bypass',
+        usage: 'synthetic_test_fixture',
+        anchors: ['menh'],
+        qualifiers: [],
+        grades: [],
+        unencodedClauses: [],
+        readings: [{
+            readingId: 'R1',
+            origin: 'SYNTHETIC',
+            evidenceRef: 'synthetic',
+            condition: { op: 'stars_in_zone', target: 'menh', starIds: ['hoa_loc'], at: 'tam_phuong_tu_chinh', quantifier: 'all' },
+            exclusion: null,
+        }],
+    };
+    const r = evaluateFormation('SYN-BYPASS-01', handle, { definitions: [synDef], sources: new Map() });
+    assert.equal(r.status, 'UNRESOLVED');
+    assert.ok(r.reasonCodes.includes('BLOCKED_OPERAND:tu_hoa'));
+});
+
+test('Req 2: 5-profile D3_PROFILE_ORDER unanimity enforced across tu_hoa, tu_hoa_on_star, one_per_palace, and stars_in_zone hoa_* (disputed Canh/Tan/Nham fail closed)', () => {
+    const readinessSrc = fs.readFileSync(
+        path.join(REPO_ROOT, 'backend/src/knowledge/semantics/formationsV3/scope006FormationReadiness.js'),
+        'utf8',
+    );
+    assert.equal(readinessSrc.includes('DEFAULT_ENGINE_HUA_CARRIERS'), false);
+
+    // Disputed cells: Canh (1970) Khoa & Ky, Tan (1971) Quyen, Nham (1972) Khoa
+    const cCanh = prepChart({ year: 1970, month: 6, day: 15, hour: 8, gender: 1 });
+    const cTan = prepChart({ year: 1971, month: 6, day: 15, hour: 8, gender: 1 });
+    const cNham = prepChart({ year: 1972, month: 6, day: 15, hour: 8, gender: 1 });
+    const optsAllD3 = { d3AllTuHoaUnanimousActive: true, d3TuHoaActive: true };
+
+    for (const [label, ch, slot] of [
+        ['Canh Khoa', cCanh, 'hoa_khoa'],
+        ['Canh Ky', cCanh, 'hoa_ky'],
+        ['Tan Quyen', cTan, 'hoa_quyen'],
+        ['Nham Khoa', cNham, 'hoa_khoa'],
+    ]) {
+        const carrierRes = resolveD3FiveProfileUnanimousCarrier(slot, ch.chart, optsAllD3, '$');
+        assert.equal(carrierRes.ok, false, label);
+        assert.equal(carrierRes.reasonCode, 'D3_PROFILE_DISAGREEMENT', label);
+
+        for (const node of [
+            { op: 'tu_hoa', starIds: [slot], target: 'menh', at: 'tam_phuong_tu_chinh' },
+            { op: 'tu_hoa_on_star', huaId: slot, target: 'menh', at: 'tam_phuong_tu_chinh' },
+            { op: 'one_per_palace', palaces: ['menh', 'tai_bach'], starIds: [slot, 'loc_ton'] },
+            { op: 'stars_in_zone', target: 'menh', starIds: [slot], at: 'tam_phuong_tu_chinh', quantifier: 'all' },
+        ]) {
+            const evalRes = evaluateExtAstTree(node, ch.handle, optsAllD3);
+            assert.equal(evalRes.status, 'UNRESOLVED', `${label}:${node.op}`);
+            assert.equal(evalRes.reasonCode, 'D3_PROFILE_DISAGREEMENT', `${label}:${node.op}`);
+        }
+    }
+
+    // Without S6-D3-NATAL (closed default), tu_hoa_on_star and non-loc fail closed
+    assert.equal(
+        evaluateExtAstTree({ op: 'tu_hoa_on_star', huaId: 'hoa_quyen', target: 'menh' }, cNham.handle).reasonCode,
+        'BLOCKED_OPERAND:tu_hoa',
+    );
+});
+
+test('Req 3: scope006FormationReadiness enforces d2p3AllowedReadings, d2p5ConventionAssignment, ext07Direction, holds, and dingfu-03 roster alignment', () => {
+    // 1. dingfu-03 roster entry is aligned to D2P-3 and Scope-006 keys (no bare-Loc placeholder)
+    const df3 = FORMATION_READINESS_ROSTER.find((r) => r.formationId === 'dingfu-03');
+    assert.deepEqual(df3.scope005BlockingHolds, ['D2P-3']);
+    assert.ok(df3.blockingContracts.includes('MDC-SCOPE006-FORM/1#S6-D2P3-EXT'));
+    assert.ok(df3.blockingContracts.includes('MDC-SCOPE006-FORM/1#S6-D2P8-OPS'));
+    assert.equal(df3.editorialReviewStatus, 'WITHHELD_AI_NO_DECISION');
+
+    // 2. CONV-CHIEU-ZONE (combo_54) & CONV-HOP-CHIEU-ZONE (combo_59) stay fail-closed even if injected into conventionAssignment / d2p5ConventionAssignment
+    // 1970-01-01 h=2 -> thien_phu @ menh/quan_loc with bright match so CONV-CHIEU-ZONE is decisive.
+    const c54Chart = prepChart({ year: 1970, month: 1, day: 1, hour: 2, gender: 1 }).handle;
+    const c54Sim = evaluateScope006FormationReadiness('combo_54', c54Chart, {
+        simulatedScope006Gates: {
+            ...SIM_ALL_SCOPE006,
+            d2p5ConventionAssignment: { 'CONV-CHIEU-ZONE': 'aspect', 'CONV-HOP-CHIEU-ZONE': 'tam_phuong_tu_chinh' },
+            conventionAssignment: { 'CONV-CHIEU-ZONE': 'aspect', 'CONV-HOP-CHIEU-ZONE': 'tam_phuong_tu_chinh' },
+        },
+    });
+    assert.equal(c54Sim.structuralStatus, 'UNRESOLVED');
+    assert.ok(c54Sim.reasonCodes.includes('CONVENTION_UNAPPROVED:CONV-CHIEU-ZONE'));
+
+    // 3. ext07Direction: false keeps dingfu-02 EXT-07 route blocked
+    const df2Pos = prepChart({ year: 1970, month: 3, day: 15, hour: 8, gender: 1 }).handle;
+    const df2NoExt07 = evaluateScope006FormationReadiness('dingfu-02', df2Pos, {
+        simulatedScope006Gates: { ...SIM_ALL_SCOPE006, ext07Direction: false },
+    });
+    assert.notEqual(df2NoExt07.structuralStatus, 'APPLIES');
+
+    // 4. d2p3AllowedReadings: false prevents silent APPLIES on disputed dual-profile dinggui-25
+    const dg25Pos = prepChart({ year: 1970, month: 1, day: 15, hour: 8, gender: 1 }).handle;
+    const dg25Held = evaluateScope006FormationReadiness('dinggui-25', dg25Pos, {
+        simulatedScope006Gates: { ...SIM_ALL_SCOPE006, d2p3AllowedReadings: false },
+    });
+    assert.notEqual(dg25Held.structuralStatus, 'APPLIES');
+});
+
+test('Req 4: MDC-SCOPE006-FORM/1 INERT registration in contracts.js and exact (definitionId, definitionDigestV1) allowlists in d2FormationAuthority.js', () => {
+    const scope006Contract = CONTRACTS.find((c) => c.id === 'MDC-SCOPE006-FORM/1');
+    assert.ok(scope006Contract);
+    assert.equal(SCOPE006_DECISION_KEYS.length, 8);
+    for (const k of SCOPE006_DECISION_KEYS) {
+        assert.ok(ALL_DECISION_KEYS.includes(k), `Missing ${k}`);
+    }
+    const pinsV2Raw = fs.readFileSync(path.join(REPO_ROOT, 'backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json'), 'utf8');
+    assert.equal(pinsV2Raw.includes('MDC-SCOPE006-FORM'), false);
+    assert.equal(V2_SCOPE_EXTENSIONS.some((s) => String(s?.path ?? s).includes('scope-006') || String(s?.path ?? s).includes('SCOPE006')), false);
+
+    // Every Scope-006 key remains unauthorized under null/spoofed authority
+    const def57 = FORMATION_DEFINITIONS_PHASE5B_MING_W1.find((d) => d.definitionId === 'W3-P5B-MINGW1-COMBO_57');
+    for (const k of SCOPE006_DECISION_KEYS) {
+        assert.equal(isScope006CapabilityAuthorized(k, def57, null, { markersKnown: true }), false);
+        assert.equal(isScope006CapabilityAuthorized(k, def57, { decisions: new Set([k]), adopted: true }, { markersKnown: true }), false);
+    }
+
+    // Hard fail-closed invariants in evaluateScope006AuthorityGates
+    const gatesCheck = evaluateScope006AuthorityGates({
+        definition: def57,
+        authority: null,
+        markersKnown: false,
+        brContest: true,
+        nonMenhBrightness: true,
+        hasBreakingOrBeneficUndefinedSet: true,
+        isD5TuTuc: true,
+        conventions: ['CONV-CHIEU-ZONE', 'CONV-HOP-CHIEU-ZONE'],
+    });
+    assert.equal(gatesCheck.authorized, false);
+    assert.equal(gatesCheck.publication, 'WITHHELD');
+    assert.equal(gatesCheck.interpretationAllowed, false);
+    assert.ok(gatesCheck.failClosedReasons.includes('CONVENTION_PERMANENTLY_UNAPPROVED:CONV-CHIEU-ZONE'));
+    assert.ok(gatesCheck.failClosedReasons.includes('CONVENTION_PERMANENTLY_UNAPPROVED:CONV-HOP-CHIEU-ZONE'));
+    assert.ok(gatesCheck.failClosedReasons.includes('UNDEFINED_SET_BREAKING_OR_BENEFIC_BLOCKED'));
+    assert.ok(gatesCheck.failClosedReasons.includes('BR_CONTEST_UNRESOLVED'));
+    assert.ok(gatesCheck.failClosedReasons.includes('NON_MENH_BRIGHTNESS_BLOCKED'));
+    assert.ok(gatesCheck.failClosedReasons.includes('MARKERS_KNOWN_FALSE'));
+    assert.ok(gatesCheck.failClosedReasons.includes('D5_TU_TUC_OUT_OF_SCOPE'));
+
+    // Tampering a definition changes its digest and fails exact allowlist match
+    const tampered = { ...def57, anchors: ['menh', 'tai_bach'] };
+    assert.notEqual(definitionDigestV1(tampered), SCOPE006_KEY_ALLOWLISTS[DK.S6_D3_NATAL]['W3-P5B-MINGW1-COMBO_57']);
+});
+
+test('Req 5: definitions.js and catalogW1Ext.js enforce audited EXT-01/04/07/08, reject offset 0, and fail closed BLOCKED_OPERAND on unlisted ops/extensions', () => {
+    assert.deepEqual([...AUDITED_EXTENSION_KEYS], ['EXT-01', 'EXT-04', 'EXT-07', 'EXT-08']);
+    assert.deepEqual([...AUDITED_EXT_OPS], ['birth_stem', 'relative_offset_branch', 'tu_hoa_on_star']);
+
+    const makeSyn = (cond, anchors = ['menh']) => ({
+        definitionId: 'SYN-EXT-CHECK',
+        formationId: 'synthetic_ext_check',
+        name: 'synthetic_ext_check',
+        usage: 'synthetic_test_fixture',
+        anchors,
+        qualifiers: [],
+        grades: [],
+        unencodedClauses: [],
+        readings: [{ readingId: 'R1', origin: 'SYNTHETIC', evidenceRef: 'syn', condition: cond, exclusion: null }],
+    });
+
+    // Audited ops validate
+    assert.equal(validateFormationDefinition(makeSyn({ op: 'birth_stem', stems: ['Bính', 'Mậu'], mode: 'exclude' })).valid, true);
+    assert.equal(validateFormationDefinition(makeSyn({ op: 'relative_offset_branch', target: 'than', starIds: ['loc_ton'], offset: 1, quantifier: 'all' }, ['than'])).valid, true);
+    assert.equal(validateFormationDefinition(makeSyn({ op: 'tu_hoa_on_star', huaId: 'hoa_quyen', sourceStarId: 'tu_vi', target: 'menh', at: 'tam_phuong_tu_chinh' })).valid, true);
+
+    // Offset 0, out-of-range, and unlisted extension ops fail schema validation
+    assert.equal(validateFormationDefinition(makeSyn({ op: 'relative_offset_branch', target: 'menh', starIds: ['loc_ton'], offset: 0 })).valid, false);
+    assert.equal(validateFormationDefinition(makeSyn({ op: 'relative_offset_branch', target: 'menh', starIds: ['loc_ton'], offset: 12 })).valid, false);
+    assert.equal(validateFormationDefinition(makeSyn({ op: 'sole_major', target: 'menh', starId: 'tu_vi' })).valid, false);
+    assert.equal(validateFormationDefinition(makeSyn({ op: 'unlisted_ext_op', target: 'menh' })).valid, false);
+
+    // catalogW1Ext.js runtime enforcement: than gated closed on S6-D2P8-OPS, offset 0 rejected, unlisted op/ext -> BLOCKED_OPERAND
+    // 1970-03-05 h=4 is DINGPIN-05-POS-1 (Liem Trinh at Menh, Vu Khuc at Than)
+    const ch = prepChart({ year: 1970, month: 3, day: 5, hour: 4, gender: 1 }).handle;
+    const thanDirect = evaluateExtAstTree({ op: 'stars_in_zone', target: 'than', starIds: ['tu_vi'], at: 'tam_phuong_tu_chinh', quantifier: 'any' }, ch);
+    assert.equal(thanDirect.status, 'UNRESOLVED');
+    assert.equal(thanDirect.reasonCode, 'BLOCKED_OPERAND:than');
+    const thanClosed = evaluateW1ExtFormation('dingpin-05', ch);
+    assert.equal(thanClosed.status, 'UNRESOLVED');
+    assert.ok(thanClosed.reasonCodes.includes('BLOCKED_OPERAND:than'));
+    const thanOpen = evaluateW1ExtFormation('dingpin-05', ch, { ext01ThanActive: true });
+    assert.equal(thanOpen.status, 'APPLIES');
+
+    const offsetZero = evaluateExtAstTree({ op: 'relative_offset_branch', target: 'menh', starIds: ['tu_vi'], offset: 0 }, ch);
+    assert.equal(offsetZero.status, 'UNRESOLVED');
+    assert.equal(offsetZero.reasonCode, 'INVALID_OFFSET');
+
+    const unlistedOp = evaluateExtAstTree({ op: 'unlisted_ext_op', target: 'menh' }, ch);
+    assert.equal(unlistedOp.status, 'UNRESOLVED');
+    assert.equal(unlistedOp.reasonCode, 'BLOCKED_OPERAND:unlisted_ext_op');
+
+    const unlistedExtKey = evaluateW1ExtFormation('dingpin-05', ch, { extensionKey: 'EXT-99-unlisted' });
+    assert.equal(unlistedExtKey.status, 'UNRESOLVED');
+    assert.ok(unlistedExtKey.reasonCodes.includes('BLOCKED_OPERAND:EXT-99-unlisted'));
+});
+
+test('Req 6: v3ChartReadings includes legitimately released & authorized phu_tinh/tu_hoa peer formations while keeping formations/synthesis withheld and parity intact', () => {
+    // 1. Default runtime parity on 1993-03-10 h=12
+    const baselineInput = { day: 10, month: 3, year: 1993, hour: 12, gender: 1 };
+    const baseOut = releasedChartReadings(baselineInput, defaultV3Release);
+    assert.equal(baseOut.availability, 'released');
+    assert.deepEqual(baseOut.formations, { availability: 'withheld', interpretation: null, method: 'NONE' });
+    assert.deepEqual(baseOut.synthesis, { availability: 'withheld', interpretation: null, method: 'NONE' });
+    assert.equal(normalizeChartReadings(baseOut).status, 'available');
+
+    // 2. Controlled runtime with an authorized phu_tinh + tu_hoa formation_peer record
+    // Real W3-PURE-02-XUONG_KHUC_GIAP_MENH positive chart: 1984-11-15 h=8 (menh='5', van_xuong='4', van_khuc='6')
+    const peerInput = { day: 15, month: 11, year: 1984, hour: 8, gender: 1 };
+    const peerBody = {
+        schema: 'b3.v3-public-interpretations/2',
+        availability: 'released',
+        undetermined: false,
+        interpretations: [{
+            starId: 'van_xuong',
+            palace: 'menh',
+            cohostStarIds: ['van_khuc'],
+            polarity: 'favourable',
+            paragraphs: ['SYNTHETIC phu_tinh peer formation test paragraph.'],
+            conditionVi: 'SYNTHETIC điều kiện.',
+            exclusionVi: 'SYNTHETIC loại trừ.',
+            cautionVi: 'SYNTHETIC lưu ý.',
+            sourceExplanationVi: 'SYNTHETIC diễn giải nguồn.',
+            relationNoticeVi: 'SYNTHETIC quan hệ.',
+            attributionVi: 'SYNTHETIC trích dẫn.',
+            sourceDisclosureVi: 'Diễn giải theo sách cổ Tử Vi.',
+            applicability: 'APPLIES',
+            provenance: { sourceAuthentication: 'unverified', noteVi: UNVERIFIED_SOURCE_NOTE },
+            regime: 'formation_peer',
+            formationName: 'SYNTHETIC Xương Khúc Giáp Mệnh',
+            peerPolicy: { precedence: 'NONE', netting: false, suppression: false, polarityRead: false },
+        }],
+    };
+    const { normalizedChart } = castLocalChart({ year: 1984, month: 11, day: 15, hour: 8, gender: 1 });
+    const xuongPalace = normalizedChart.palaces.find((p) => p.stars.some((s) => s.starId === 'van_xuong')).functionId;
+    const hoaQuyenPalace = normalizedChart.palaces.find((p) => p.stars.some((s) => s.starId === 'hoa_quyen')).functionId;
+    const runtimeWithExactPalaces = Object.freeze({
+        releasedCount: () => 2,
+        authorizedFormationSelections: () => Object.freeze([
+            Object.freeze({ starId: 'van_xuong', palaceId: xuongPalace }),
+            Object.freeze({ starId: 'hoa_quyen', palaceId: hoaQuyenPalace }),
+        ]),
+        interpretCast: (_cast, _cert, sel) => {
+            if ((sel.starId === 'van_xuong' && sel.palaceId === xuongPalace) || (sel.starId === 'hoa_quyen' && sel.palaceId === hoaQuyenPalace)) {
+                return { ...peerBody, selection: sel, interpretations: [{ ...peerBody.interpretations[0], starId: sel.starId, palace: sel.palaceId }] };
+            }
+            return { schema: 'b3.v3-public-interpretations/2', availability: 'no_applicable', selection: sel, interpretations: [], undetermined: false };
+        },
+        interpret: (_inp, sel) => ({ schema: 'b3.v3-public-interpretations/2', availability: 'no_applicable', selection: sel, interpretations: [], undetermined: false }),
+    });
+    const matchedPeerOut = releasedChartReadings(peerInput, runtimeWithExactPalaces);
+    assert.equal(matchedPeerOut.availability, 'released');
+    assert.deepEqual(matchedPeerOut.formations, { availability: 'withheld', interpretation: null, method: 'NONE' });
+    assert.deepEqual(matchedPeerOut.synthesis, { availability: 'withheld', interpretation: null, method: 'NONE' });
+    assert.ok(Buffer.byteLength(JSON.stringify(matchedPeerOut)) <= 256 * 1024);
+    const allReadings = matchedPeerOut.palaces.flatMap((p) => p.readings);
+    assert.ok(allReadings.some((r) => r.selection.starId === 'van_xuong' && r.availability === 'released'));
+    assert.ok(allReadings.some((r) => r.selection.starId === 'hoa_quyen' && r.availability === 'released'));
+    assert.equal(normalizeChartReadings(matchedPeerOut).status, 'available');
+
+    // Verify createV3Interpreter exposes authorizedFormationSelections ONLY for formation records
+    const synthInterp = createV3Interpreter([]);
+    assert.deepEqual(synthInterp.authorizedFormationSelections(), []);
+});
+
+test('Req 7: 5+5 formation fixes, preserved FD-P57/FD-P58, Ming W1 combo_57/combo_58, directional dinggui-08, combo_45 markersKnown, and Phase 5B packet verify', () => {
+    // 1. FD-P57 untouched as unsourced_peer
+    const fd57 = TRUSTED_FORMATION_DEFINITIONS.find((d) => d.definitionId === 'FD-P57');
+    assert.equal(fd57.usage, 'unsourced_peer');
+
+    // 2. dinggui-08 +1 and -1 directional EXT-07 proven on real ENGINE_CAST charts while CW-62 holds UNRESOLVED
+    const optsExt = { d3AllTuHoaUnanimousActive: true, d3TuHoaActive: true, ext01ThanActive: true };
+    const cw62 = prepChart({ year: 1960, month: 1, day: 4, hour: 16, gender: 1 }).handle;
+    const ccwMinus1 = prepChart({ year: 1961, month: 11, day: 4, hour: 22, gender: 1 }).handle;
+    const dgPlus = evaluateW1ExtFormation('W3-DISP-22-DINGGUI_08', cw62, optsExt);
+    const dgMinus = evaluateW1ExtFormation('W3-DISP-22-DINGGUI_08', ccwMinus1, optsExt);
+    assert.equal(dgPlus.profileResults.W1_QUANSHU_MA_AN_MENH_PLUS1.status, 'APPLIES');
+    assert.equal(dgPlus.profileResults.W1_QUANSHU_MA_AN_MENH_MINUS1.status, 'DOES_NOT_APPLY');
+    assert.equal(dgPlus.status, 'UNRESOLVED');
+    assert.ok(dgPlus.reasonCodes.includes('CW62_OWNER_ADJUDICATION_REQUIRED'));
+    assert.equal(dgMinus.profileResults.W1_QUANSHU_MA_AN_MENH_MINUS1.status, 'APPLIES');
+    assert.equal(dgMinus.profileResults.W1_QUANSHU_MA_AN_MENH_PLUS1.status, 'DOES_NOT_APPLY');
+    assert.equal(dgMinus.status, 'UNRESOLVED');
+
+    // 3. combo_45 includes menh anchor and fails closed when markersKnown === false
+    const c45Def = FORMATION_DEFINITIONS_W1_EXT_33.find((d) => d.definitionId === 'W3-GATED-03-COMBO_45');
+    assert.deepEqual(c45Def.anchors, ['tat_ach', 'menh']);
+    const { chart: c45Chart } = prepChart({ year: 1984, month: 6, day: 7, hour: 1, gender: 1 });
+    const partialNoMarkers = prepareFormationChart({
+        chart: c45Chart,
+        provenance: { kind: 'SYNTHETIC_PARTIAL', castStarIds: ['thai_duong', 'thai_am', 'dia_khong'], markersCast: false },
+    });
+    assert.equal(partialNoMarkers.valid, true);
+    const c45NoMarkers = evaluateScope006FormationReadiness('combo_45', partialNoMarkers.handle, { simulatedScope006Gates: SIM_ALL_SCOPE006 });
+    if (c45NoMarkers.structuralStatus !== 'DOES_NOT_APPLY') {
+        assert.equal(c45NoMarkers.structuralStatus, 'UNRESOLVED');
+    }
+
+    // 4. dingfu-02 anchors: ['menh', 'tai_bach'] & CONTESTED winner: null
+    const df2Def = FORMATION_DEFINITIONS_W1_EXT_33.find((d) => d.definitionId === 'W3-DISP-24-DINGFU_02');
+    assert.deepEqual(df2Def.anchors, ['menh', 'tai_bach']);
+
+    // 5. Phase 5B handoff packet --check verifier passes
+    const pktRes = verifyPhase5bRemediationPacket();
+    assert.equal(pktRes.ok, true);
+});

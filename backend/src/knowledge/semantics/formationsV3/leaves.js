@@ -9,6 +9,16 @@ import { M, N, U, kleeneAnd, kleeneOr, kleeneNot } from './status.js';
 
 export const ZONES = Object.freeze(['target', 'tam_hop', 'tam_hop_partners', 'tam_phuong_tu_chinh', 'opposite', 'menh_or_opposite', 'aspect', 'nhi_hop']);
 export const LEAF_OPS = Object.freeze(['branch', 'stars_in_zone', 'no_major', 'flank_split', 'flank_any', 'cluster', 'star_on_branch', 'brightness', 'marker', 'tu_hoa', 'undefined_set', 'unresolved']);
+export const TU_HOA_STAR_IDS = Object.freeze(listCatalogStars().filter(star => star.category === 'tu_hoa').map(star => star.starId));
+const TU_HOA_STAR_SET = new Set(TU_HOA_STAR_IDS);
+const tuHoaBypassBlocked = (ids, target, path) => {
+    const blockedIds = (Array.isArray(ids) ? ids : []).filter(id => TU_HOA_STAR_SET.has(id));
+    if (!blockedIds.length) return null;
+    return leafResult(U, target, {
+        blocked: [{ leafPath: path, operand: blockedIds.join('+'), reasonCode: 'BLOCKED_OPERAND:tu_hoa' }],
+        reasonCode: 'BLOCKED_OPERAND:tu_hoa'
+    });
+};
 /** Marker scope that names no palace: the leaf stays blocked (Q-19.5 "xa lánh Tuần, Triệt" does not say where). */
 export const MARKER_SCOPE_UNSPECIFIED = 'UNSPECIFIED';
 /**
@@ -45,6 +55,8 @@ function branchLeaf(node, chartData, path) {
 }
 
 function starsInZoneLeaf(node, chartData, assignment, path) {
+    const tuHoaGuard = tuHoaBypassBlocked(node.starIds, node.target, path);
+    if (tuHoaGuard) return tuHoaGuard;
     const { chart, known } = chartData;
     const palace = getPalaceByFunction(chart, node.target);
     if (!palace) return leafResult(U, node.target, { missing: [{ leafPath: path, operand: node.target, reasonCode: 'FUNCTION_PALACE_UNKNOWN' }], reasonCode: 'FUNCTION_PALACE_UNKNOWN' });
@@ -77,6 +89,8 @@ function noMajorLeaf(node, chartData, path) {
 }
 
 function flankSplitLeaf(node, chartData, path) {
+    const tuHoaGuard = tuHoaBypassBlocked(node.starIds, node.target, path);
+    if (tuHoaGuard) return tuHoaGuard;
     const { chart, known } = chartData;
     const palace = getPalaceByFunction(chart, node.target);
     if (!palace) return leafResult(U, node.target, { missing: [{ leafPath: path, operand: node.target, reasonCode: 'FUNCTION_PALACE_UNKNOWN' }], reasonCode: 'FUNCTION_PALACE_UNKNOWN' });
@@ -93,6 +107,8 @@ const placedAt = (chart, starId) => (chart.byStarId[starId] ?? []).map(hit => Nu
 
 /** Giáp over a star set: each flank of the target holds at least one star of the set (the target itself does not count). */
 function flankAnyLeaf(node, chartData, path) {
+    const tuHoaGuard = tuHoaBypassBlocked(node.starIds, node.target, path);
+    if (tuHoaGuard) return tuHoaGuard;
     const { chart, known } = chartData;
     const palace = getPalaceByFunction(chart, node.target);
     if (!palace) return leafResult(U, node.target, { missing: [{ leafPath: path, operand: node.target, reasonCode: 'FUNCTION_PALACE_UNKNOWN' }], reasonCode: 'FUNCTION_PALACE_UNKNOWN' });
@@ -115,6 +131,8 @@ function flankAnyLeaf(node, chartData, path) {
  * a set the source names but does not enumerate ("Sát tinh", "nhiều sao xấu") is an undefined_set leaf, never a cluster.
  */
 function clusterLeaf(node, chartData, assignment, path) {
+    const tuHoaGuard = tuHoaBypassBlocked(node.starIds, node.target, path);
+    if (tuHoaGuard) return tuHoaGuard;
     const { chart, known } = chartData;
     const palace = getPalaceByFunction(chart, node.target);
     if (!palace) return leafResult(U, node.target, { missing: [{ leafPath: path, operand: node.target, reasonCode: 'FUNCTION_PALACE_UNKNOWN' }], reasonCode: 'FUNCTION_PALACE_UNKNOWN' });
@@ -152,6 +170,8 @@ export function scopedMarkerFacts(node, chartData, path = '$') {
 
 /** Absolute placement: every listed star sits on one of the listed branches (source text that seats a star "tại Tý"). */
 function starOnBranchLeaf(node, chartData, path) {
+    const tuHoaGuard = tuHoaBypassBlocked(node.starIds, null, path);
+    if (tuHoaGuard) return tuHoaGuard;
     const { chart, known } = chartData;
     const wanted = node.branches.map(normalizeChi);
     const rows = node.starIds.map(starId => {
@@ -174,6 +194,9 @@ const blockedLeaves = {
     brightness: blockedLeaf('BLOCKED_OPERAND:brightness', node => node.starId),
     marker: blockedLeaf('BLOCKED_OPERAND:marker', node => (node.markers ?? []).join('+') || 'marker'),
     tu_hoa: blockedLeaf('BLOCKED_OPERAND:tu_hoa', node => (node.starIds ?? []).join('+') || 'tu_hoa'),
+    birth_stem: blockedLeaf('BLOCKED_OPERAND:birth_stem', () => 'birth_stem'),
+    relative_offset_branch: blockedLeaf('BLOCKED_OPERAND:relative_offset_branch', node => `relative_offset_branch:${String(node.offset)}`),
+    tu_hoa_on_star: blockedLeaf('BLOCKED_OPERAND:tu_hoa_on_star', node => node.huaId || 'tu_hoa_on_star'),
     undefined_set: blockedLeaf('UNDEFINED_SOURCE_SET', node => node.label),
     unresolved: (node, path) => leafResult(U, node.target, { blocked: [{ leafPath: path, operand: 'unresolved', reasonCode: node.reasonCode }], reasonCode: node.reasonCode })
 };

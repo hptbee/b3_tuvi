@@ -18,6 +18,7 @@ import {
   validateFormationDefinition
 } from '../../src/knowledge/semantics/formationsV3/index.js';
 import { canonicalJson, sha256Hex } from '../../src/knowledge/stars/starContent.js';
+import { createInertSpecProbeToken, evaluateFormationV3ExtSpecProbe } from '../formationsV3Ext/index.js';
 
 import committedWitnessesAndHistograms from '../../../docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/boundary-negative-witnesses-and-histograms.json' with { type: 'json' };
 import committedAstExtSpecs from '../../../docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json' with { type: 'json' };
@@ -825,10 +826,48 @@ export function verifyAll44MinimalPerturbationPairs(rawOptions) {
     }
 
     const completeSources = makeCompleteSyntheticSourceMap(def.definitionId);
-    const posNoSrc = evaluateFormation(def.definitionId, posCast.handle, { definitions: [def], sources: new Map() });
-    const posWithSrc = evaluateFormation(def.definitionId, posCast.handle, { definitions: [def], sources: completeSources });
-    const negNoSrc = evaluateFormation(def.definitionId, negCast.handle, { definitions: [def], sources: new Map() });
-    const negWithSrc = evaluateFormation(def.definitionId, negCast.handle, { definitions: [def], sources: completeSources });
+    const posNoSrcV1 = evaluateFormation(def.definitionId, posCast.handle, { definitions: [def], sources: new Map() });
+    const posWithSrcV1 = evaluateFormation(def.definitionId, posCast.handle, { definitions: [def], sources: completeSources });
+    const negNoSrcV1 = evaluateFormation(def.definitionId, negCast.handle, { definitions: [def], sources: new Map() });
+    const negWithSrcV1 = evaluateFormation(def.definitionId, negCast.handle, { definitions: [def], sources: completeSources });
+
+    const blockedByTuHoa = Array.isArray(posWithSrcV1.blockedOperands)
+      && posWithSrcV1.blockedOperands.some((b) => b.reasonCode === 'BLOCKED_OPERAND:tu_hoa');
+    let posNoSrc = posNoSrcV1;
+    let posWithSrc = posWithSrcV1;
+    let negNoSrc = negNoSrcV1;
+    let negWithSrc = negWithSrcV1;
+    if (blockedByTuHoa) {
+      if (posWithSrcV1.status !== 'UNRESOLVED') {
+        pairClean = false;
+        reasonCodes.push('MP_V1_TUHOA_BYPASS_NOT_CLOSED');
+        problems.push(`${label}: expected V1 BLOCKED_OPERAND:tu_hoa to fail closed UNRESOLVED`);
+      }
+      const noSrcToken = createInertSpecProbeToken({ d3TuHoaActive: true });
+      const withSrcToken = createInertSpecProbeToken({ d3TuHoaActive: true, trustedSourceEvidence: true });
+      const posBundle = { handle: posCast.handle };
+      const negBundle = { handle: negCast.handle };
+      const evalMpSide = (bundle, sourcesMap, token, canYear) => {
+        const unanimous = evaluateFormationV3ExtSpecProbe(def, bundle, { sources: sourcesMap, probeToken: token });
+        if (
+          unanimous.status === 'UNRESOLVED'
+          && Array.isArray(unanimous.reasonCodes)
+          && unanimous.reasonCodes.includes('TU_HOA_PROFILE_DEPENDENT')
+          && canYear === 'Canh'
+        ) {
+          return evaluateFormationV3ExtSpecProbe(def, bundle, {
+            sources: sourcesMap,
+            tuHoaProfileId: 'quanshu-ming-w1-ai',
+            probeToken: token
+          });
+        }
+        return unanimous;
+      };
+      posNoSrc = evalMpSide(posBundle, new Map(), noSrcToken, posCast.provenance?.canYear);
+      posWithSrc = evalMpSide(posBundle, completeSources, withSrcToken, posCast.provenance?.canYear);
+      negNoSrc = evalMpSide(negBundle, new Map(), noSrcToken, negCast.provenance?.canYear);
+      negWithSrc = evalMpSide(negBundle, completeSources, withSrcToken, negCast.provenance?.canYear);
+    }
 
     const expectedNegStatus = pair.perturbationType === 'PHA_CACH_BREAKER_EXCL' ? 'EXCLUDED' : 'DOES_NOT_APPLY';
 
@@ -1101,10 +1140,44 @@ export function verify30ClassicalAstFixtures(rawOptions) {
     }
 
     const completeSources = makeCompleteSyntheticSourceMap(def.definitionId);
-    const posNoSrc = evaluateFormation(def.definitionId, posCast.handle, { definitions: [def], sources: new Map() });
-    const posWithSrc = evaluateFormation(def.definitionId, posCast.handle, { definitions: [def], sources: completeSources });
-    const negNoSrc = evaluateFormation(def.definitionId, negCast.handle, { definitions: [def], sources: new Map() });
-    const negWithSrc = evaluateFormation(def.definitionId, negCast.handle, { definitions: [def], sources: completeSources });
+    const posNoSrcV1 = evaluateFormation(def.definitionId, posCast.handle, { definitions: [def], sources: new Map() });
+    const posWithSrcV1 = evaluateFormation(def.definitionId, posCast.handle, { definitions: [def], sources: completeSources });
+    const negNoSrcV1 = evaluateFormation(def.definitionId, negCast.handle, { definitions: [def], sources: new Map() });
+    const negWithSrcV1 = evaluateFormation(def.definitionId, negCast.handle, { definitions: [def], sources: completeSources });
+
+    const usesExplicitTuHoaOp = JSON.stringify(def.readings ?? []).includes('"op":"tu_hoa"');
+    const v1TuHoaBlocked = Array.isArray(posWithSrcV1.blockedOperands)
+      && posWithSrcV1.blockedOperands.some((b) => b.reasonCode === 'BLOCKED_OPERAND:tu_hoa');
+    let posNoSrc = posNoSrcV1;
+    let posWithSrc = posWithSrcV1;
+    let negNoSrc = negNoSrcV1;
+    let negWithSrc = negWithSrcV1;
+    if (!usesExplicitTuHoaOp && v1TuHoaBlocked && fx.expectedPositiveTopStatusWithCompleteSource === 'APPLIES') {
+      const noSrcToken = createInertSpecProbeToken({ d3TuHoaActive: true });
+      const withSrcToken = createInertSpecProbeToken({ d3TuHoaActive: true, trustedSourceEvidence: true });
+      const posBundle = { handle: posCast.handle };
+      const negBundle = { handle: negCast.handle };
+      const evalFxSide = (bundle, sourcesMap, token, canYear) => {
+        const unanimous = evaluateFormationV3ExtSpecProbe(def, bundle, { sources: sourcesMap, probeToken: token });
+        if (
+          unanimous.status === 'UNRESOLVED'
+          && Array.isArray(unanimous.reasonCodes)
+          && unanimous.reasonCodes.includes('TU_HOA_PROFILE_DEPENDENT')
+          && canYear === 'Canh'
+        ) {
+          return evaluateFormationV3ExtSpecProbe(def, bundle, {
+            sources: sourcesMap,
+            tuHoaProfileId: 'quanshu-ming-w1-ai',
+            probeToken: token
+          });
+        }
+        return unanimous;
+      };
+      posNoSrc = evalFxSide(posBundle, new Map(), noSrcToken, posCast.provenance?.canYear);
+      posWithSrc = evalFxSide(posBundle, completeSources, withSrcToken, posCast.provenance?.canYear);
+      negNoSrc = evalFxSide(negBundle, new Map(), noSrcToken, negCast.provenance?.canYear);
+      negWithSrc = evalFxSide(negBundle, completeSources, withSrcToken, negCast.provenance?.canYear);
+    }
 
     const actualPosReading = posNoSrc.readings?.[0]?.outcome ?? null;
     const actualNegReading = negNoSrc.readings?.[0]?.outcome ?? null;
@@ -2700,17 +2773,32 @@ export function verify85HistogramInvariantsAndWitnesses(rawOptions) {
       unencodedClauses: []
     };
 
-    const c37Res = evaluateFormation(c37SpotDef.definitionId, cw85Rec.cast.handle, {
+    const c37V1 = evaluateFormation(c37SpotDef.definitionId, cw85Rec.cast.handle, {
       definitions: [c37SpotDef],
       sources: makeCompleteSyntheticSourceMap(c37SpotDef.definitionId)
     });
-    const c16Res = evaluateFormation(c16SpotDef.definitionId, cw86Rec.cast.handle, {
+    const c16V1 = evaluateFormation(c16SpotDef.definitionId, cw86Rec.cast.handle, {
       definitions: [c16SpotDef],
       sources: makeCompleteSyntheticSourceMap(c16SpotDef.definitionId)
     });
+    const d3SpotToken = createInertSpecProbeToken({ d3TuHoaActive: true, trustedSourceEvidence: true });
+    const c37Res = evaluateFormationV3ExtSpecProbe(c37SpotDef, { handle: cw85Rec.cast.handle }, {
+      sources: makeCompleteSyntheticSourceMap(c37SpotDef.definitionId),
+      probeToken: d3SpotToken
+    });
+    const c16Res = evaluateFormationV3ExtSpecProbe(c16SpotDef, { handle: cw86Rec.cast.handle }, {
+      sources: makeCompleteSyntheticSourceMap(c16SpotDef.definitionId),
+      probeToken: d3SpotToken
+    });
 
-    cw85MauApplies = c37Res.status === 'APPLIES' && cw85Rec.singleEval.C37_ws3_with_khoa_tptc === true;
+    const v1ClosedD3 =
+      c37V1.status === 'UNRESOLVED' &&
+      c37V1.blockedOperands.some((b) => b.reasonCode === 'BLOCKED_OPERAND:tu_hoa') &&
+      c16V1.status === 'UNRESOLVED' &&
+      c16V1.blockedOperands.some((b) => b.reasonCode === 'BLOCKED_OPERAND:tu_hoa');
+    cw85MauApplies = v1ClosedD3 && c37Res.status === 'APPLIES' && cw85Rec.singleEval.C37_ws3_with_khoa_tptc === true;
     cw86MauApplies =
+      v1ClosedD3 &&
       c16Res.status === 'APPLIES' &&
       cw86Rec.singleEval.C16_ws3_loc_ton_sub === true &&
       cw86Rec.singleEval.C16_tptc_3hoa_all === false;

@@ -2,7 +2,7 @@
 // A formation `name` is a label, never a lookup key. Conventions start UNAPPROVED; approvals are data in pinned files only.
 import { getStarById } from '../../../engine/starCatalog.js';
 import { normalizeChi } from '../../../engine/starNames.js';
-import { DIA_CHI } from '../../../engine/constants.js';
+import { DIA_CHI, THIEN_CAN } from '../../../engine/constants.js';
 import { FUNCTION_ID_BY_CHART_LABEL } from '../../../engine/palaceCatalog.js';
 import { formulaByName } from '../../../data/formulaV1.mjs';
 import { ZONES, TREE_LIMITS } from './leaves.js';
@@ -17,6 +17,10 @@ const DISPOSITIONS = ['ENCODED', 'QUALIFIER', 'NON_GATING'];
 const ORIGINS = ['SOURCE_STATED', 'REVIEW_A', 'REVIEW_B', 'FORMULA_V1_GEOMETRY', 'RESEARCH_ENUMERATED', 'SYNTHETIC'];
 const RELATIONS = ['UNRESOLVED_SOURCE_DISAGREEMENT', 'GENUINE_CONTRADICTION'];
 const FORBIDDEN_KEYS = new Set(['meaning', 'text', 'polarity', 'valence', 'score', 'fortune', 'good', 'bad', 'prose', 'summary', 'advice']);
+const CANONICAL_STEMS = new Set(THIEN_CAN.map(s => s.normalize('NFC')));
+const TU_HOA_SLOTS = new Set(['hoa_loc', 'hoa_quyen', 'hoa_khoa', 'hoa_ky']);
+export const AUDITED_EXTENSION_KEYS = Object.freeze(['EXT-01', 'EXT-04', 'EXT-07', 'EXT-08']);
+export const AUDITED_EXT_OPS = Object.freeze(['birth_stem', 'relative_offset_branch', 'tu_hoa_on_star']);
 const ALLOWED_LEAF_KEYS = {
     branch: ['op', 'target', 'branches'],
     stars_in_zone: ['op', 'target', 'starIds', 'at', 'quantifier'],
@@ -28,6 +32,9 @@ const ALLOWED_LEAF_KEYS = {
     brightness: ['op', 'target', 'starId', 'grade'],
     marker: ['op', 'markers', 'scope', 'target'],
     tu_hoa: ['op', 'starIds', 'target', 'at'],
+    birth_stem: ['op', 'stems', 'mode'],
+    relative_offset_branch: ['op', 'target', 'starIds', 'offset', 'quantifier'],
+    tu_hoa_on_star: ['op', 'huaId', 'sourceStarId', 'target', 'at'],
     undefined_set: ['op', 'label', 'evidenceRef'],
     unresolved: ['op', 'reasonCode', 'evidenceRef'],
     and: ['op', 'items'],
@@ -273,6 +280,28 @@ function validateTree(tree, path, conventions, state, errors, depth = 1) {
             // target/at only record where the source seats the Hóa; the operand itself stays blocked (BLOCKED_OPERAND:tu_hoa).
             starIds(tree.starIds, 1);
             if (tree.target !== undefined) target();
+            if (tree.at !== undefined && !ZONES.includes(tree.at)) errors.push(err(`${path}.at`, 'unknown zone'));
+            return;
+        case 'birth_stem': {
+            const norm = Array.isArray(tree.stems) ? tree.stems.map(s => (typeof s === 'string' ? s.trim().normalize('NFC') : null)) : [];
+            if (!Array.isArray(tree.stems) || tree.stems.length < 1 || tree.stems.length > THIEN_CAN.length
+                || norm.some(s => !s || !CANONICAL_STEMS.has(s)) || new Set(norm).size !== norm.length) {
+                errors.push(err(`${path}.stems`, 'stems must be unique canonical THIEN_CAN names'));
+            }
+            if (!['include', 'exclude'].includes(tree.mode)) errors.push(err(`${path}.mode`, 'mode must be include|exclude'));
+            return;
+        }
+        case 'relative_offset_branch':
+            target(); starIds(tree.starIds, 1);
+            if (!Number.isInteger(tree.offset) || tree.offset < -11 || tree.offset > 11 || tree.offset === 0) {
+                errors.push(err(`${path}.offset`, 'offset must be a non-zero integer in -11..11'));
+            }
+            if (tree.quantifier !== undefined && !['all', 'any'].includes(tree.quantifier)) errors.push(err(`${path}.quantifier`, 'quantifier'));
+            return;
+        case 'tu_hoa_on_star':
+            target();
+            if (!TU_HOA_SLOTS.has(tree.huaId)) errors.push(err(`${path}.huaId`, 'unknown huaId'));
+            if (tree.sourceStarId !== undefined && tree.sourceStarId !== null && !getStarById(tree.sourceStarId)) errors.push(err(`${path}.sourceStarId`, 'unknown sourceStarId'));
             if (tree.at !== undefined && !ZONES.includes(tree.at)) errors.push(err(`${path}.at`, 'unknown zone'));
             return;
         case 'undefined_set':

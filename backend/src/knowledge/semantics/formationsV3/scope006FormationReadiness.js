@@ -8,6 +8,7 @@ import {
     FORMATION_DEFINITIONS_W1_EXT_33,
     evaluateExtAstTree,
     evaluateW1ExtFormation,
+    resolveD3FiveProfileUnanimousCarrier,
 } from './catalogW1Ext.js';
 import { formationChartRecord, prepareFormationChart } from './chartFacts.js';
 import { evaluateFormation } from './evaluate.js';
@@ -80,22 +81,21 @@ function zoneBranchesFor(branchId, zone) {
     return null;
 }
 
-const DEFAULT_ENGINE_HUA_CARRIERS = deepFreeze({
-    'Giáp': { hoa_loc: 'liem_trinh', hoa_quyen: 'pha_quan', hoa_khoa: 'vu_khuc', hoa_ky: 'thai_duong' },
-    'Ất': { hoa_loc: 'thien_co', hoa_quyen: 'thien_luong', hoa_khoa: 'tu_vi', hoa_ky: 'thai_am' },
-    'Bính': { hoa_loc: 'thien_dong', hoa_quyen: 'thien_co', hoa_khoa: 'van_xuong', hoa_ky: 'liem_trinh' },
-    'Đinh': { hoa_loc: 'thai_am', hoa_quyen: 'thien_dong', hoa_khoa: 'thien_co', hoa_ky: 'cu_mon' },
-    'Mậu': { hoa_loc: 'tham_lang', hoa_quyen: 'thai_am', hoa_khoa: 'huu_bat', hoa_ky: 'thien_co' },
-    'Kỷ': { hoa_loc: 'vu_khuc', hoa_quyen: 'tham_lang', hoa_khoa: 'thien_luong', hoa_ky: 'van_khuc' },
-    'Canh': { hoa_loc: 'thai_duong', hoa_quyen: 'vu_khuc', hoa_khoa: 'thai_am', hoa_ky: 'thien_dong' },
-    'Tân': { hoa_loc: 'cu_mon', hoa_quyen: 'thai_duong', hoa_khoa: 'van_khuc', hoa_ky: 'van_xuong' },
-    'Nhâm': { hoa_loc: 'thien_luong', hoa_quyen: 'tu_vi', hoa_khoa: 'ta_phu', hoa_ky: 'vu_khuc' },
-    'Quý': { hoa_loc: 'pha_quan', hoa_quyen: 'cu_mon', hoa_khoa: 'thai_am', hoa_ky: 'tham_lang' },
-});
-
 const NON_GATING_PREFACE_LABELS = deepFreeze(new Set([
     'nhiều sao sáng sủa tốt đẹp hội hợp',
     'Cung Mệnh sáng sủa tốt đẹp',
+]));
+
+const BANNED_CONVENTIONS = deepFreeze(new Set([
+    'CONV-CHIEU-ZONE',
+    'CONV-HOP-CHIEU-ZONE',
+]));
+
+const TU_HOA_SLOTS = deepFreeze(new Set([
+    'hoa_loc',
+    'hoa_quyen',
+    'hoa_khoa',
+    'hoa_ky',
 ]));
 
 const FORBIDDEN_PROTO_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
@@ -157,6 +157,7 @@ const ALLOWED_SIM_GATE_KEYS = new Set([
     'd3CarrierByStem',
     'd3UnanimousLoc',
     'd5VcdBorrowing',
+    'ext01Than',
     'ext07Direction',
     'sp01Marker',
     'conventionAssignment',
@@ -434,8 +435,8 @@ export const FORMATION_READINESS_ROSTER = deepFreeze([
         unitId: 'P3:formation:tai_loc_giap_ma:1',
         name: 'Tài Lộc Giáp Mã',
         catalogSource: 'catalogW1',
-        scope005BlockingHolds: ['D2P-8'],
-        blockingContracts: ['AI_NO_DECISION', 'BARE_LOC_LOC_TON_RULING', 'CARBON_HIGH_EDITORIAL'],
+        scope005BlockingHolds: ['D2P-3'],
+        blockingContracts: ['AI_NO_DECISION', 'MDC-SCOPE006-FORM/1#S6-D2P3-EXT', 'MDC-SCOPE006-FORM/1#S6-D2P8-OPS', 'CARBON_HIGH_EDITORIAL'],
         editorialReviewStatus: 'WITHHELD_AI_NO_DECISION',
         candidateSlug: 'tai-loc-giap-ma',
         witnessDivergenceNote: null,
@@ -759,7 +760,29 @@ function allowedBrightnessSet(gradeSpec) {
 function evaluateSimulatedLeaf(node, chartCtx, options, simGates, pathStr) {
     const { chart, handle, markersKnown, calendarUncertain } = chartCtx;
     const op = node.op;
-    const conventionAssignment = simGates.conventionAssignment ?? {};
+    const rawConventionAssignment = simGates.d2p5ConventionAssignment ?? simGates.conventionAssignment ?? {};
+    const conventionAssignment = Object.fromEntries(
+        Object.entries(rawConventionAssignment).filter(([k]) => !BANNED_CONVENTIONS.has(k)),
+    );
+    const ext01ThanActive = simGates.d2p8CompleteEvidence === true || simGates.ext01Than === true;
+    const usesThanTarget = node.target === 'than'
+        || node.palaceA === 'than'
+        || node.palaceB === 'than'
+        || (Array.isArray(node.targets) && node.targets.includes('than'))
+        || (Array.isArray(node.palaces) && node.palaces.includes('than'));
+    if (usesThanTarget && !ext01ThanActive) {
+        return {
+            status: U,
+            reasonCode: 'BLOCKED_OPERAND:than',
+            matched: [],
+            blocked: [{ leafPath: pathStr, operand: 'than', reasonCode: 'BLOCKED_OPERAND:than' }],
+        };
+    }
+
+    if (op === 'unresolved') {
+        const rc = node.reasonCode ?? 'UNRESOLVED_OPERAND';
+        return { status: U, reasonCode: rc, matched: [], blocked: [{ leafPath: pathStr, operand: 'unresolved', reasonCode: rc }] };
+    }
 
     if (op === 'brightness') {
         if (simGates.d1Brightness !== true) {
@@ -862,32 +885,59 @@ function evaluateSimulatedLeaf(node, chartCtx, options, simGates, pathStr) {
         const branches = zoneBranchesFor(palace.branchId, node.at ?? 'target');
         if (!branches) return { status: U, reasonCode: 'INVALID_ZONE', matched: [], blocked: [] };
 
+        const d3Opts = {
+            ...options,
+            d3TuHoaActive: simGates.d3UnanimousLoc === true || simGates.d3AllTuHoa === true,
+            d3AllTuHoaUnanimousActive: simGates.d3AllTuHoa === true,
+            ext01ThanActive,
+            calendarBoundaryUncertain: calendarUncertain,
+        };
+
         if (op === 'tu_hoa') {
             const quantifier = node.quantifier ?? 'all';
             const rows = sids.map((sid) => {
-                const hits = chart.palaces.filter((p) => branches.includes(Number(p.branchId)) && p.stars.some((st) => st.starId === sid));
-                return { sid, hit: hits.length > 0, branchIds: hits.map((p) => Number(p.branchId)) };
+                const res = resolveD3FiveProfileUnanimousCarrier(sid, chart, d3Opts, pathStr);
+                if (!res.ok) {
+                    return { sid, carrierId: null, hit: false, branchIds: [], isKnown: false, blocked: res.blocked, reasonCode: res.reasonCode };
+                }
+                const hits = chart.palaces.filter((p) => branches.includes(Number(p.branchId)) && p.stars.some((st) => st.starId === res.carrierId));
+                return {
+                    sid,
+                    carrierId: res.carrierId,
+                    hit: hits.length > 0,
+                    branchIds: hits.map((p) => Number(p.branchId)),
+                    isKnown: chartCtx.known(res.carrierId),
+                    blocked: null,
+                    reasonCode: null,
+                };
             });
-            const hit = quantifier === 'any' ? rows.some((r) => r.hit) : rows.every((r) => r.hit);
+            const unresolvedRows = rows.filter((r) => !r.hit && (r.blocked || !r.isKnown));
+            let status;
+            if (quantifier === 'any') {
+                status = rows.some((r) => r.hit) ? M : (unresolvedRows.length > 0 ? U : N);
+            } else {
+                status = rows.some((r) => !r.hit && !r.blocked && r.isKnown) ? N : (unresolvedRows.length > 0 ? U : M);
+            }
+            const blocked = status === U ? unresolvedRows.map((r) => r.blocked).filter(Boolean) : [];
+            const reasonCode = status === U ? (blocked[0]?.reasonCode ?? 'STAR_PLACEMENT_MISSING') : null;
             return {
-                status: hit ? M : N,
-                reasonCode: null,
-                matched: hit ? rows.filter((r) => r.hit).map((r) => ({ leafPath: pathStr, starId: r.sid, branchIds: r.branchIds })) : [],
-                blocked: [],
+                status,
+                reasonCode,
+                matched: status === M ? rows.filter((r) => r.hit).map((r) => ({ leafPath: pathStr, huaId: r.sid, starId: r.carrierId, branchIds: r.branchIds })) : [],
+                blocked,
             };
         }
 
-        const canName = chart.lunar?.canName;
-        const stemTable = simGates.d3CarrierByStem?.[canName] ?? DEFAULT_ENGINE_HUA_CARRIERS[canName] ?? null;
-        if (!stemTable || !stemTable[node.huaId]) {
+        const resolved = resolveD3FiveProfileUnanimousCarrier(node.huaId, chart, d3Opts, pathStr);
+        if (!resolved.ok) {
             return {
                 status: U,
-                reasonCode: 'LUNAR_STEM_MISSING',
+                reasonCode: resolved.reasonCode,
                 matched: [],
-                blocked: [{ leafPath: pathStr, operand: node.huaId, reasonCode: 'LUNAR_STEM_MISSING' }],
+                blocked: [resolved.blocked],
             };
         }
-        const carrierId = stemTable[node.huaId];
+        const carrierId = resolved.carrierId;
         if (typeof node.sourceStarId === 'string' && node.sourceStarId.length > 0 && carrierId !== node.sourceStarId) {
             return { status: N, reasonCode: null, matched: [], blocked: [] };
         }
@@ -938,10 +988,9 @@ function evaluateSimulatedLeaf(node, chartCtx, options, simGates, pathStr) {
     if (op === 'one_per_palace') {
         const targets = node.palaces ?? node.targets ?? [];
         const sids = node.starIds ?? [];
-        const huaSlots = new Set(['hoa_loc', 'hoa_quyen', 'hoa_khoa', 'hoa_ky']);
-        const needsTuHoa = sids.some((s) => huaSlots.has(s));
+        const needsTuHoa = sids.some((s) => TU_HOA_SLOTS.has(s));
         if (!needsTuHoa) {
-            const extRes = evaluateExtAstTree(node, handle, options);
+            const extRes = evaluateExtAstTree(node, handle, { ...options, ext01ThanActive, calendarBoundaryUncertain: calendarUncertain });
             return {
                 status: extRes.status,
                 reasonCode: extRes.reasonCode ?? null,
@@ -957,23 +1006,30 @@ function evaluateSimulatedLeaf(node, chartCtx, options, simGates, pathStr) {
                 blocked: [{ leafPath: pathStr, operand: 'calendar_boundary', reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' }],
             };
         }
-        const hasNonLoc = sids.some((s) => huaSlots.has(s) && s !== 'hoa_loc');
-        const locOk = simGates.d3UnanimousLoc === true || simGates.d3AllTuHoa === true;
-        if ((!locOk && sids.includes('hoa_loc')) || (hasNonLoc && simGates.d3AllTuHoa !== true)) {
-            const code = hasNonLoc ? 'D3_NON_LOC_NOT_AUTHORIZED' : 'BLOCKED_OPERAND:tu_hoa';
-            return { status: U, reasonCode: code, matched: [], blocked: [{ leafPath: pathStr, operand: sids.join('+'), reasonCode: code }] };
-        }
-        const canName = chart.lunar?.canName;
-        const stemTable = simGates.d3CarrierByStem?.[canName] ?? DEFAULT_ENGINE_HUA_CARRIERS[canName] ?? null;
-        if (!stemTable) {
-            return { status: U, reasonCode: 'LUNAR_STEM_MISSING', matched: [], blocked: [{ leafPath: pathStr, operand: 'tu_hoa', reasonCode: 'LUNAR_STEM_MISSING' }] };
-        }
+        const d3Opts = {
+            ...options,
+            d3TuHoaActive: simGates.d3UnanimousLoc === true || simGates.d3AllTuHoa === true,
+            d3AllTuHoaUnanimousActive: simGates.d3AllTuHoa === true,
+            ext01ThanActive,
+            calendarBoundaryUncertain: calendarUncertain,
+        };
         const palaces = targets.map((t) => getPalace(chart, t));
         if (palaces.some((p) => !p)) {
             return { status: U, reasonCode: 'FUNCTION_PALACE_UNKNOWN', matched: [], blocked: [] };
         }
         const targetBranches = palaces.map((p) => Number(p.branchId));
-        const resolvedIds = sids.map((s) => (huaSlots.has(s) ? stemTable[s] : s));
+        const resolvedIds = [];
+        for (const s of sids) {
+            if (TU_HOA_SLOTS.has(s)) {
+                const r = resolveD3FiveProfileUnanimousCarrier(s, chart, d3Opts, pathStr);
+                if (!r.ok) {
+                    return { status: U, reasonCode: r.reasonCode, matched: [], blocked: [r.blocked] };
+                }
+                resolvedIds.push(r.carrierId);
+            } else {
+                resolvedIds.push(s);
+            }
+        }
         if (resolvedIds.some((id) => !id)) {
             return { status: U, reasonCode: 'LUNAR_STEM_MISSING', matched: [], blocked: [] };
         }
@@ -1003,6 +1059,25 @@ function evaluateSimulatedLeaf(node, chartCtx, options, simGates, pathStr) {
         };
     }
 
+    if (op === 'relative_offset_branch') {
+        if (simGates.ext07Direction !== true) {
+            return {
+                status: U,
+                reasonCode: 'BLOCKED_OPERAND:relative_offset_branch',
+                matched: [],
+                blocked: [{ leafPath: pathStr, operand: 'relative_offset_branch', reasonCode: 'BLOCKED_OPERAND:relative_offset_branch' }],
+            };
+        }
+        if (!Number.isInteger(node.offset) || node.offset < -11 || node.offset > 11 || node.offset === 0) {
+            return {
+                status: U,
+                reasonCode: 'INVALID_OFFSET',
+                matched: [],
+                blocked: [{ leafPath: pathStr, operand: String(node.offset), reasonCode: 'INVALID_OFFSET' }],
+            };
+        }
+    }
+
     if (
         op === 'sole_major' ||
         op === 'co_host_any_palace' ||
@@ -1015,6 +1090,8 @@ function evaluateSimulatedLeaf(node, chartCtx, options, simGates, pathStr) {
         const extRes = evaluateExtAstTree(node, handle, {
             ...options,
             d3TuHoaActive: simGates.d3UnanimousLoc === true || simGates.d3AllTuHoa === true,
+            d3AllTuHoaUnanimousActive: simGates.d3AllTuHoa === true,
+            ext01ThanActive,
             calendarBoundaryUncertain: calendarUncertain,
         });
         return {
@@ -1026,6 +1103,14 @@ function evaluateSimulatedLeaf(node, chartCtx, options, simGates, pathStr) {
     }
 
     if (node.at && typeof node.at === 'object' && typeof node.at.convention === 'string') {
+        if (BANNED_CONVENTIONS.has(node.at.convention)) {
+            return {
+                status: U,
+                reasonCode: `CONVENTION_UNAPPROVED:${node.at.convention}`,
+                matched: [],
+                blocked: [{ leafPath: pathStr, operand: node.at.convention, reasonCode: `CONVENTION_UNAPPROVED:${node.at.convention}` }],
+            };
+        }
         const chosen = conventionAssignment[node.at.convention];
         if (!chosen) {
             return {
@@ -1037,10 +1122,40 @@ function evaluateSimulatedLeaf(node, chartCtx, options, simGates, pathStr) {
         }
     }
 
+    if (
+        (op === 'stars_in_zone' || op === 'flank_split' || op === 'flank_any' || op === 'cluster' || op === 'star_on_branch') &&
+        Array.isArray(node.starIds) &&
+        node.starIds.some((sid) => TU_HOA_SLOTS.has(sid))
+    ) {
+        const extRes = evaluateExtAstTree(node, handle, {
+            ...options,
+            d3TuHoaActive: simGates.d3UnanimousLoc === true || simGates.d3AllTuHoa === true,
+            d3AllTuHoaUnanimousActive: simGates.d3AllTuHoa === true,
+            ext01ThanActive,
+            conventionAssignment,
+            calendarBoundaryUncertain: calendarUncertain,
+        });
+        return {
+            status: extRes.status,
+            reasonCode: extRes.reasonCode ?? null,
+            matched: extRes.matched ?? [],
+            blocked: extRes.blocked ?? [],
+        };
+    }
+
+    if (!['branch', 'stars_in_zone', 'no_major', 'flank_split', 'flank_any', 'cluster', 'star_on_branch'].includes(op)) {
+        return {
+            status: U,
+            reasonCode: `BLOCKED_OPERAND:${op}`,
+            matched: [],
+            blocked: [{ leafPath: pathStr, operand: op, reasonCode: `BLOCKED_OPERAND:${op}` }],
+        };
+    }
+
     const v1Res = evaluateFormationTree(node, { chart: chartCtx.chart, known: chartCtx.known, markersKnown }, conventionAssignment, pathStr);
     return {
         status: v1Res.status,
-        reasonCode: v1Res.blocked?.[0]?.reasonCode ?? null,
+        reasonCode: v1Res.blocked?.[0]?.reasonCode ?? v1Res.missing?.[0]?.reasonCode ?? null,
         matched: v1Res.matched ?? [],
         blocked: v1Res.blocked ?? [],
     };
@@ -1152,6 +1267,43 @@ function evaluateCandidateClosed(entry, def, chartCtx, options) {
     };
 }
 
+function applyCandidateSimulatedGates({ entry, def, structuralStatus, reasonCodes, simGates }) {
+    let status = structuralStatus;
+    const codes = [...reasonCodes];
+    // Validate Q-19.5 / unresolved qualifiers uniformly across readings, condition, and schoolProfiles
+    if (status === 'APPLIES' && Array.isArray(def.qualifiers) && def.qualifiers.length > 0) {
+        status = 'UNRESOLVED';
+        codes.push('QUALIFIER_UNRESOLVED');
+    }
+    const evState = simGates.d2p8CompleteEvidence === true ? 'COMPLETE' : closedEvidenceFor(def).state;
+    if (status === 'APPLIES' && evState !== 'COMPLETE') {
+        status = 'UNRESOLVED';
+        codes.push(evState === 'CONFLICT' ? 'DEFINITION_DISPUTE' : 'SOURCE_EVIDENCE_INCOMPLETE');
+    }
+    if (status === 'APPLIES' && Array.isArray(def.evidenceHolds) && def.evidenceHolds.length > 0 && simGates.d2p8CompleteEvidence !== true) {
+        status = 'UNRESOLVED';
+        codes.push('EVIDENCE_HOLD');
+    }
+    if (status === 'APPLIES' && def.conflictHold?.disputed === true && def.conflictHold?.decided !== true && simGates.d2Struct !== true) {
+        status = 'UNRESOLVED';
+        codes.push('CONFLICT_HOLD_UNDECIDED');
+    }
+    const needsD2p3Allowlist = (Array.isArray(def.readings) && def.readings.length > 1)
+        || CONFLICT_EVIDENCE_IDS.has(def.definitionId)
+        || def.cohort === 'DISPUTED_DUAL_PROFILE_24';
+    const d2p3Allowed = simGates.d2p3AllowedReadings === true
+        || (Array.isArray(simGates.d2p3AllowedReadings) && simGates.d2p3AllowedReadings.includes(def.definitionId));
+    if (status === 'APPLIES' && needsD2p3Allowlist && !d2p3Allowed) {
+        status = 'UNRESOLVED';
+        codes.push('D2P3_READING_NOT_ALLOWED');
+    }
+    if (entry.formationId === 'combo_32' && status === 'APPLIES' && simGates.d5VcdBorrowing !== true) {
+        status = 'UNRESOLVED';
+        codes.push('BLOCKED_CONTRACT:MDC-D5/1');
+    }
+    return { structuralStatus: status, reasonCodes: [...new Set(codes)] };
+}
+
 function evaluateCandidateSimulated(entry, def, chartCtx, options, simGates) {
     const { chart, calendarUncertain } = chartCtx;
     const dyn = evaluateDynamicFormationLifecycle(entry.formationId, chart, {
@@ -1160,7 +1312,7 @@ function evaluateCandidateSimulated(entry, def, chartCtx, options, simGates) {
         d3TuHoaActive: simGates.d3UnanimousLoc === true || simGates.d3AllTuHoa === true,
         d1BrightnessActive: simGates.d1Brightness === true,
         sp01MarkerActive: simGates.sp01Marker === true,
-        conventionAssignment: simGates.conventionAssignment ?? {},
+        conventionAssignment: simGates.d2p5ConventionAssignment ?? simGates.conventionAssignment ?? {},
     });
 
     if (def.readings) {
@@ -1190,28 +1342,15 @@ function evaluateCandidateSimulated(entry, def, chartCtx, options, simGates) {
             structuralStatus = 'UNRESOLVED';
             reasonCodes.push('SOURCE_DISAGREEMENT_OPEN');
         }
-        // Check Q-19.5 / unresolved qualifiers when positive
-        if (structuralStatus === 'APPLIES' && Array.isArray(def.qualifiers) && def.qualifiers.length > 0) {
-            structuralStatus = 'UNRESOLVED';
-            reasonCodes.push('QUALIFIER_UNRESOLVED');
-        }
-        const evState = simGates.d2p8CompleteEvidence === true ? 'COMPLETE' : closedEvidenceFor(def).state;
-        if (structuralStatus === 'APPLIES' && evState !== 'COMPLETE') {
-            structuralStatus = 'UNRESOLVED';
-            reasonCodes.push(evState === 'CONFLICT' ? 'DEFINITION_DISPUTE' : 'SOURCE_EVIDENCE_INCOMPLETE');
-        }
-        if (entry.formationId === 'combo_32' && structuralStatus === 'APPLIES' && simGates.d5VcdBorrowing !== true) {
-            structuralStatus = 'UNRESOLVED';
-            reasonCodes.push('BLOCKED_CONTRACT:MDC-D5/1');
-        }
+        const gated = applyCandidateSimulatedGates({ entry, def, structuralStatus, reasonCodes, simGates });
         return {
-            structuralStatus,
+            structuralStatus: gated.structuralStatus,
             conditionStatus: readingRows[0]?.condStatus ?? null,
             readingStatuses: readingRows.map((x) => ({ readingId: x.readingId, outcome: x.status })),
             schoolProfileStatuses: null,
             matchedFacts: readingRows.flatMap((x) => x.matched),
             blockedOperands: readingRows.flatMap((x) => x.blocked),
-            reasonCodes: [...new Set(reasonCodes)],
+            reasonCodes: gated.reasonCodes,
             dynamicLifecycleState: dyn.canonicalLifecycle?.primaryLifecycleState ?? 'UNRESOLVED',
         };
     }
@@ -1219,15 +1358,22 @@ function evaluateCandidateSimulated(entry, def, chartCtx, options, simGates) {
     if (def.condition) {
         const cond = evaluateSimulatedTree(def.condition, chartCtx, options, simGates);
         const excl = def.exclusion ? evaluateSimulatedTree(def.exclusion, chartCtx, options, simGates) : null;
-        const structuralStatus = triToStatus(cond.status, excl?.status ?? null);
+        const rawStatus = triToStatus(cond.status, excl?.status ?? null);
+        const gated = applyCandidateSimulatedGates({
+            entry,
+            def,
+            structuralStatus: rawStatus,
+            reasonCodes: [...cond.reasonCodes, ...(excl?.reasonCodes ?? [])],
+            simGates,
+        });
         return {
-            structuralStatus,
+            structuralStatus: gated.structuralStatus,
             conditionStatus: cond.status,
             readingStatuses: null,
             schoolProfileStatuses: null,
             matchedFacts: cond.matched,
             blockedOperands: [...cond.blocked, ...(excl?.blocked ?? [])],
-            reasonCodes: [...new Set([...cond.reasonCodes, ...(excl?.reasonCodes ?? [])])],
+            reasonCodes: gated.reasonCodes,
             dynamicLifecycleState: dyn.canonicalLifecycle?.primaryLifecycleState ?? 'UNRESOLVED',
         };
     }
@@ -1250,7 +1396,10 @@ function evaluateCandidateSimulated(entry, def, chartCtx, options, simGates) {
     }
     const uniq = [...new Set(statuses)];
     let structuralStatus;
-    if (uniq.length === 1 && uniq[0] === 'DOES_NOT_APPLY') {
+    if (entry.formationId === 'dinggui-08') {
+        structuralStatus = uniq.length === 1 && uniq[0] === 'DOES_NOT_APPLY' ? 'DOES_NOT_APPLY' : 'UNRESOLVED';
+        if (structuralStatus === 'UNRESOLVED') reasonCodes.push('CW62_OWNER_ADJUDICATION_REQUIRED');
+    } else if (uniq.length === 1 && uniq[0] === 'DOES_NOT_APPLY') {
         structuralStatus = 'DOES_NOT_APPLY';
     } else if (statuses.includes('APPLIES') && (statuses.includes('DOES_NOT_APPLY') || statuses.includes('EXCLUDED'))) {
         structuralStatus = 'CONTESTED';
@@ -1262,14 +1411,15 @@ function evaluateCandidateSimulated(entry, def, chartCtx, options, simGates) {
         structuralStatus = 'UNRESOLVED';
         reasonCodes.push('SCHOOL_PROFILE_UNRESOLVED');
     }
+    const gated = applyCandidateSimulatedGates({ entry, def, structuralStatus, reasonCodes, simGates });
     return {
-        structuralStatus,
+        structuralStatus: gated.structuralStatus,
         conditionStatus: null,
         readingStatuses: null,
         schoolProfileStatuses: profileStatuses,
         matchedFacts,
         blockedOperands,
-        reasonCodes: [...new Set(reasonCodes)],
+        reasonCodes: gated.reasonCodes,
         dynamicLifecycleState: dyn.canonicalLifecycle?.primaryLifecycleState ?? 'UNRESOLVED',
     };
 }

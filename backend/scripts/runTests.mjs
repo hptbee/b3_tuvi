@@ -436,6 +436,7 @@ export const unitTests = [
     'test/major168Completion.test.mjs',
     'test/phase4TrineDisclosureReviewReady.test.mjs',
     'test/phase4FormationReleasePipeline.test.mjs',
+    'test/phase5bFormationEngineCorrectness.test.mjs',
     'test/phase4DeepStarPalaceInteractions.test.mjs',
 ];
 

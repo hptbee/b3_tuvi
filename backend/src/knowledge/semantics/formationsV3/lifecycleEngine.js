@@ -2083,8 +2083,11 @@ const DISPUTED_REMAINING_20_SPECS = [
             }),
             establishment: phaseSpec({
                 predicateId: 'dinggui-08:establishment',
-                ast: W1_EXT_BY_ID.get('dinggui-08').schoolProfiles.W1_QUANSHU.condition,
-                evidenceRefs: ['w1_dingju_C.txt:L38', 'W3-DISP-22-DINGGUI_08#W1_QUANSHU'],
+                ast: {
+                    op: 'or',
+                    items: Object.values(W1_EXT_BY_ID.get('dinggui-08').schoolProfiles).map((p) => p.condition),
+                },
+                evidenceRefs: ['w1_dingju_C.txt:L38', 'W3-DISP-22-DINGGUI_08'],
                 blockingContracts: ['MDC-D3/1#FORMATIONS'],
             }),
             reinforcement: null,

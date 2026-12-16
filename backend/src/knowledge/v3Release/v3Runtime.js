@@ -144,18 +144,23 @@ export function createV3Interpreter(records,options={}){
  const authorized=Object.freeze(all.filter(r=>{const peer=peerOf(r);return peer===null||ids.has(tokenOf(peer));}));
  const bySelection=new Map();
  const selectionPairs=[];
+ const formationSelectionPairs=[];
+ const formationSelectionSet=new Set();
  for(const r of authorized){
-  const stars=isFormationRecord(r)?formationPeerStarsOf(r):[r.publicContent.starId];
+  const isForm=isFormationRecord(r);
+  const stars=isForm?formationPeerStarsOf(r):[r.publicContent.starId];
   const seenStars=stars.length>1?new Set(stars):stars;
   for(const starId of seenStars){
    const key=`${starId}|${r.publicContent.palace}`;
    let bucket=bySelection.get(key);
    if(!bucket){bucket=[];bySelection.set(key,bucket);selectionPairs.push({starId,palaceId:r.publicContent.palace});}
    bucket.push(r);
+   if(isForm&&!formationSelectionSet.has(key)){formationSelectionSet.add(key);formationSelectionPairs.push({starId,palaceId:r.publicContent.palace});}
   }
  }
  for(const [key,bucket] of bySelection)bySelection.set(key,Object.freeze(bucket));
  const cachedAuthorizedSelections=freeze(selectionPairs);
+ const cachedAuthorizedFormationSelections=freeze(formationSelectionPairs);
  const cachedActiveDecisionIds=capability?freeze([...activeDecisions(capability)].sort()):null;
  let executor=null,executorReady=false,warmed=false;
  // Built once per process. A failed build is cached as an executor that determines nothing (fail closed, logged
@@ -260,6 +265,8 @@ export function createV3Interpreter(records,options={}){
   },
   /** Star × function-palace pairs that have at least one authorized record (no content). */
   authorizedSelections:()=>cachedAuthorizedSelections,
+  /** Star × function-palace pairs for legitimately released & runtime-authorized peer formations (including phu_tinh / tu_hoa hosts). */
+  authorizedFormationSelections:()=>cachedAuthorizedFormationSelections,
   /**
    * Decision keys active under the capability this interpreter was built with, or null when no capability was loaded (the
    * runtime loads one only when an authorized record declares servedUnder). null means UNKNOWN, never "not adopted".
