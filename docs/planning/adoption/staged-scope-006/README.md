@@ -19,4 +19,5 @@
 - [`D4-SUMMARY.adoption.v2.staged.json`](./D4-SUMMARY.adoption.v2.staged.json) — `MDC-D4-SUMMARY/1` (`D4-SUMMARY-V1`)
 - [`D5-MENH-STRUCT.adoption.v2.staged.json`](./D5-MENH-STRUCT.adoption.v2.staged.json) — `MDC-D5-MENH-STRUCT/1` (`D5-MENH-STRUCT-V1`, preserving `D5-S2` borrowing `BLOCKED`)
 - [`D7-ASSESS.adoption.v2.staged.json`](./D7-ASSESS.adoption.v2.staged.json) — `MDC-D7-ASSESS/1` (`D7-ASSESS-V1`)
+- **Umbrella Staged `ownerInstruction.decisionId`:** `OD-DOM-PHASE5-SCOPE006-01` (binds `OD-DEL-CARBON-PHASE5A-01` + approved `OD-S6-*` / `OD-D4-D5-D7-PUBLIC-SURFACE-01`; covers all `11` decisions [`8 + 1 + 1 + 1`] across the `4` staged adoption templates using normative `statementsAdopted` IDs `S1..S8` / `S1`).
 - [`AUTHORITY_V2.scope-006.staged.json`](./AUTHORITY_V2.scope-006.staged.json) — Staged `AUTHORITY_V2.scope-006.json` (`extendsGenesisSha256: a5509d0b...` per `parseV2ScopeExtension`, extending after `AUTHORITY_V2.scope-005.json` `7250ac801a3287b660cc5080c5c94d1340ba3190f262f30df81b73c92a271577`)

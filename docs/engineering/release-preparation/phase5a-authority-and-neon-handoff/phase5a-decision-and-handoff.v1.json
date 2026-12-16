@@ -109,12 +109,12 @@
     {
       "id": "CONTRACT-DOC-SCOPE006-FORM-V2",
       "path": "docs/planning/adoption/contracts-2026-12-16/DECISION_CONTRACT_SCOPE006_FORM_V2.md",
-      "sha256": "f319e5a4431c7838dafaca38422d847cf9e21d83ee5e178f12b2d0e49055c55d"
+      "sha256": "3ae510e25bed9cd3280e0feebe4c0a325bf3e08510c21da62064ac631ffc4504"
     },
     {
       "id": "CONTRACT-JSON-SCOPE006-FORM-V2",
       "path": "docs/planning/adoption/contracts-2026-12-16/scope006-formation-decisions.v2.json",
-      "sha256": "2329fdf64cb78963acafde902b027c2e47df20f130676603829575f521f46449"
+      "sha256": "d9d99725d6d6c8758411d6734657367b180c62778f617f382ae7077cff37ab4d"
     },
     {
       "id": "CONTRACT-DOC-D4-SUMMARY",
@@ -150,7 +150,7 @@
   "decisionHandoffs": [
     {
       "decisionId": "MDC-SCOPE006-FORM/2#S6-D2P3-EXT",
-      "selectedOptionOrStatus": "PROPOSED_S6_D2P3_EXT: Narrow (definitionId, definitionDigestV1) allowlist beyond {FD-V07A,FD-V12A,FD-V55A} covering CONTESTED / reading tie-break candidates dingfu-02, dinggui-25 (post D-3 fix), combo_15 (post Menh/Than AST fix), combo_05 (FD-V05A + PROOF-09), combo_11 (FD-V11A), combo_38 (FD-V38B + PROOF-09), identical-AST patterns-21/27, and dingfu-03 v2 (bare Loc = Loc Ton + Hoa Loc disclosure); strictly preserves winner: null and keeps dinggui-08, combo_19, combo_01, combo_06, combo_25 gated on their explicit Owner rulings.",
+      "selectedOptionOrStatus": "PROPOSED_S6_D2P3_EXT (MDC-SCOPE006-FORM/2#S6-D2P3-EXT, 15 formations): Narrow (definitionId, definitionDigestV1) allowlist beyond {FD-V07A,FD-V12A,FD-V55A}: Category-B delegated scope (3) covers identical-AST combo_06 (FD-P3-06), patterns-21 (W3-DISP-20-PATTERNS_21), and patterns-27 (W3-DISP-21-PATTERNS_27); Category-C substantive Owner-gated scope (12) covers combo_01 (FD-01), combo_15 (W3-GATED-01-COMBO_15), combo_19 (FD-P3-19), combo_25 (FD-P3-25), combo_27 (FD-P3-27), dinggui-08 (W3-DISP-22-DINGGUI_08), dinggui-25 (W3-DISP-23-DINGGUI_25), dingfu-02 (W3-DISP-24-DINGFU_02), dingfu-03 (W3-PURE-06-DINGFU-03), combo_05 (FD-V05A + PROOF-09), combo_11 (FD-V11A), and combo_38 (FD-V38B + PROOF-09), strictly preserving winner: null and individual OD-S6-* preconditions.",
       "delegationAndAuthorityBasis": "PROPOSED_AWAITING_OWNER_ADOPTION under OD-DEL-CARBON-PHASE5A-01 (OWNER-DELEGATION-2026-12-13) + Owner-merged AUTHORITY_V2.scope-006.json; immutable MDC-D2P3/1#D2P-3 cannot be reused (authorityV2.js:68-96, contracts.js:531).",
       "sourceReferences": [
         "docs/knowledge/passages/tu-phu-dong-cung/span.txt:1-2",
@@ -185,14 +185,14 @@
         "combo_38 (FD-V38B)"
       ],
       "requiredAstAndRuntimeChanges": [
-        "Register MDC-SCOPE006-FORM/1#S6-D2P3-EXT in contracts.js and d2FormationAuthority.js keyed strictly by exact (definitionId, definitionDigestV1)",
+        "Register MDC-SCOPE006-FORM/2#S6-D2P3-EXT in contracts.js and d2FormationAuthority.js keyed strictly by exact (definitionId, definitionDigestV1)",
         "Update v3Inputs.js:2686-2702 and v3Policy.js:191 to pin tai-loc-giap-ma v2 candidate after placeholder cleanup",
         "Update v3Inputs.js:2683-2708 and v3Runtime.js:82 to validate candidate servedUnder.decisions consistently",
         "Fix scope006FormationReadiness.js to read d2p3AllowedReadings and enforce evidenceHolds/conflictHold on def.condition and def.schoolProfiles",
         "Resolve or remove s.category === 'chinh_tinh' filter at v3ChartReadings.js:26 so phu_tinh/tu_hoa-hosted peer formations serve on /readings"
       ],
       "requiredNegativeControls": [
-        "Call without S6-D2P3-EXT capability keeps all 12 Bucket B candidates UNRESOLVED/HOLD",
+        "Call without S6-D2P3-EXT capability keeps all 15 affected candidates (3 Category-B + 12 Category-C) UNRESOLVED/HOLD",
         "dingfu-02 evaluated on W1_QUANSHU vs TRUNG_CHAU diverges cleanly as CONTESTED with winner: null",
         "combo_19 stays blocked under SOURCE_BLOCKED without cross-reviewed q3-t1-ma.txt pin"
       ],
@@ -206,7 +206,7 @@
         "1. Obtain Owner Adoption PR A merging AUTHORITY_V2.scope-006.json + OWNER-DELEGATION-2026-12-13",
         "2. Merge Base-Move PR B advancing V3_DOMAIN_AUTHORITY_V2_BASE",
         "3. Land Neon AST, d2FormationAuthority.js, v3Inputs.js, and v3ChartReadings.js updates",
-        "4. Fix per-candidate editorial/pin issues (patterns-21/27, dinggui-25, dingfu-02, dingfu-03 v2) and submit to Batch 2 C3 review"
+        "4. Complete per-candidate NEON-P5C-01..05 readiness/AST fixes and Category-C OD-S6-* preconditions before Batch 2 C3 review"
       ],
       "remainingOwnerOnlyBlockers": [
         "AUTHORITY_V2.scope-006.json mechanism PR & OWNER-DELEGATION-2026-12-13 ratification",
@@ -252,7 +252,7 @@
     },
     {
       "decisionId": "MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE",
-      "selectedOptionOrStatus": "PROPOSED_S6_D2P7_PREFACE: Narrowly allow non-gating laudatory prefaces on combo_36, combo_33, and optional dingfu-02 加吉曜 without inventing closed star sets; hold breaking/benefic undefined_sets fail-closed.",
+      "selectedOptionOrStatus": "PROPOSED_S6_D2P7_PREFACE (MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE, 12 formations): Reconciles non-gating prefaces and caveats without inventing closed star sets: Category-B delegated scope (5) covers laudatory prefaces on combo_36 and combo_33, non-gating Q-19.5 / formulaComparison caveats on combo_06 and combo_09, and additive Ming W1 Cat Tinh caveat on combo_58 (W3-W1-COMBO_58 keeping FD-P58 + FREL-01 immutable); Category-C Owner-gated scope (7) keeps breaking/benefic undefined_sets fail-closed (combo_01, combo_27, dinggui-01) and governs non-gating caveats on dingfu-02 (加吉曜), combo_05 (FD-V05A), combo_11 (FD-V11A), and combo_38 (FD-V38B).",
       "delegationAndAuthorityBasis": "PROPOSED_AWAITING_OWNER_ADOPTION under OWNER-DELEGATION-2026-12-13 + AUTHORITY_V2.scope-006.json (amends D2-R4 narrowly for allowlisted prefaces).",
       "sourceReferences": [
         "docs/knowledge/passages/ta-huu-dong-cung/span.txt:1-2",
@@ -363,7 +363,7 @@
     },
     {
       "decisionId": "MDC-SCOPE006-FORM/2#S6-D1-MENH",
-      "selectedOptionOrStatus": "PROPOSED_S6_D1_MENH: Extend w2-iztro-juan2 brightness strictly to Menh-anchored W1 formation leaves (dingpin-06, dinggui-22), failing closed CONTESTED on BR-CONTEST cells and holding non-Menh brightness BLOCKED.",
+      "selectedOptionOrStatus": "PROPOSED_S6_D1_MENH (MDC-SCOPE006-FORM/2#S6-D1-MENH, 3 formations): Extend w2-iztro-juan2 brightness strictly to Menh-anchored W1 formation leaves for Category-B dingpin-06, dinggui-22, and additive Ming W1 combo_58 (W3-W1-COMBO_58 keeping FD-P58 + FREL-01 immutable), failing closed CONTESTED on BR-CONTEST cells and holding non-Menh brightness BLOCKED (patterns-21 D-6 label note stays non-gating display-only).",
       "delegationAndAuthorityBasis": "PROPOSED_AWAITING_OWNER_ADOPTION under OWNER-DELEGATION-2026-12-13 + AUTHORITY_V2.scope-006.json (MDC-D1-D6/1#D1 is P2-J2 Menh only).",
       "sourceReferences": [
         "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:47,54",
@@ -389,7 +389,7 @@
       ],
       "exactImplementationSteps": [
         "1. Obtain Owner S6-D1-MENH adoption",
-        "2. Implement Menh-only brightness gate in d2FormationAuthority.js & promote dingpin-06 / dinggui-22",
+        "2. Implement Menh-only brightness gate in d2FormationAuthority.js for dingpin-06, dinggui-22, and additive W3-W1-COMBO_58 (while preserving FD-P58 + FREL-01)",
         "3. Submit after 5-profile D-3 unanimity fix on dinggui-22"
       ],
       "remainingOwnerOnlyBlockers": [
@@ -398,7 +398,7 @@
     },
     {
       "decisionId": "MDC-SCOPE006-FORM/2#S6-D3-NATAL",
-      "selectedOptionOrStatus": "PROPOSED_S6_D3_NATAL: Strict all-5-profile D3_PROFILE_ORDER unanimity (NATAL only) across every tu_hoa, tu_hoa_on_star, one_per_palace, and stars_in_zone ['hoa_*'] formation leaf; disputed slots fail closed UNRESOLVED.",
+      "selectedOptionOrStatus": "PROPOSED_S6_D3_NATAL (MDC-SCOPE006-FORM/2#S6-D3-NATAL, 9 formations): Strict all-5-profile D3_PROFILE_ORDER unanimity (NATAL only) across all 9 affected formations: Category-B 6 (combo_33, dingpin-08, combo_44, dinggui-22, and additive combo_57 W3-W1-COMBO_57 + combo_58 W3-W1-COMBO_58 preserving historical FD-P57/FD-P58/FREL-01) and Category-C 3 (combo_15, combo_25, dinggui-25); disputed slots fail closed UNRESOLVED.",
       "delegationAndAuthorityBasis": "PROPOSED_AWAITING_OWNER_ADOPTION under OWNER-DELEGATION-2026-12-13 + AUTHORITY_V2.scope-006.json (cannot reuse MDC-D3/1#L-10 per authorityV2.js:68-96).",
       "sourceReferences": [
         "docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json",
@@ -421,7 +421,7 @@
       "requiredAstAndRuntimeChanges": [
         "Reject tu_hoa starIds inside stars_in_zone/flank_*/cluster unless routed through D-3 unanimous gate in leaves.js:53-58 and d2FormationAuthority.js",
         "Enforce 5-profile D3_PROFILE_ORDER unanimity across all tu_hoa, tu_hoa_on_star, and one_per_palace in scope006FormationReadiness.js:865-967 and production evaluator",
-        "Add d3AdoptionRecordSha256 / S6-D3-NATAL pin to all 7 D-3 candidate.authored.json files"
+        "Add d3AdoptionRecordSha256 / S6-D3-NATAL pin across all 9 D-3 candidates (including additive W3-W1-COMBO_57 / W3-W1-COMBO_58 under NEON-P5C-05 preserving FD-P57/FD-P58/FREL-01)"
       ],
       "requiredNegativeControls": [
         "Canh (Khoa/Ky), Tan (Quyen), Nham (Khoa) fail closed UNRESOLVED whenever decisive",
@@ -441,7 +441,7 @@
     },
     {
       "decisionId": "MDC-SCOPE006-FORM/2#S6-SP01-KONG",
-      "selectedOptionOrStatus": "PROPOSED_S6_SP01_KONG: Narrowly authorize target-palace (Tuan || Triet || Dia Khong) when markersKnown === true for combo_45, dinggui-01, dingpin-01 with Thien Khong disclosure; D5's 5,090 Tuan/Triet states stay UNRESOLVED.",
+      "selectedOptionOrStatus": "PROPOSED_S6_SP01_KONG (MDC-SCOPE006-FORM/2#S6-SP01-KONG, 8 formations): Narrowly authorize target-palace (Tuan || Triet || Dia Khong) when markersKnown === true across Category-B 4 (combo_06, combo_09, combo_45, dingpin-01) and Category-C 4 (dinggui-01, combo_05/FD-V05A, combo_11/FD-V11A, combo_38/FD-V38B) with Thien Khong disclosure; D5 5,090 Tuan/Triet states stay UNRESOLVED.",
       "delegationAndAuthorityBasis": "PROPOSED_AWAITING_OWNER_ADOPTION under OWNER-DELEGATION-2026-12-13 + AUTHORITY_V2.scope-006.json.",
       "sourceReferences": [
         "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:152",
@@ -1608,5 +1608,5 @@
       "promotableWithoutNewDomainOrExternalGate": 0
     }
   },
-  "packageSha256": "800da95568b5d52f2dc4766f2f260889ab205f6a9f5ca91d351632615f40a264"
+  "packageSha256": "67981103997fd9dafb3fa115c8bf98ba1de82250158ddf418a0be6fe72be96ae"
 }

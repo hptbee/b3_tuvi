@@ -452,6 +452,14 @@ export function verifyPhase5cPackage({ overrides = {} } = {}) {
         if (!setsEqual(fromV2, fromP5aFormations) || !setsEqual(fromV2, fromP5aHandoffs)) {
             throw new Error(`F02 cross-artifact parity mismatch on ${key}: spec=${fromV2.size}, p5aFormations=${fromP5aFormations.size}, p5aHandoff=${fromP5aHandoffs.size}`);
         }
+        const staleV1Ref = JSON.stringify({
+            selectedOptionOrStatus: handoffEntry.selectedOptionOrStatus,
+            requiredAstAndRuntimeChanges: handoffEntry.requiredAstAndRuntimeChanges,
+            requiredNegativeControls: handoffEntry.requiredNegativeControls,
+        }).includes('MDC-SCOPE006-FORM/1#');
+        if (staleV1Ref) {
+            throw new Error(`F02 stale MDC-SCOPE006-FORM/1# reference inside phase5a.decisionHandoffs for ${key}`);
+        }
         if (dec.affectedCount !== fromV2.size) {
             throw new Error(`F02 affectedCount mismatch on ${key}`);
         }
@@ -598,6 +606,11 @@ export function verifyPhase5cPackage({ overrides = {} } = {}) {
     const decs = handoff.consolidatedOwnerDecisions ?? [];
     if (decs.length !== 9) throw new Error(`Expected 9 consolidatedOwnerDecisions, got ${decs.length}`);
     const deltaMd = readText('docs/engineering/release-preparation/phase5c-domain-editorial-and-lifecycle/OWNER_DECISION_DELTA_PHASE5C.md');
+    for (const reqDeltaToken of [stagedScope.ownerInstruction.decisionId, 'FD-P57', 'FD-P58', 'FREL-01', 'W3-W1-COMBO_57', 'W3-W1-COMBO_58']) {
+        if (!deltaMd.includes(reqDeltaToken)) {
+            throw new Error(`OWNER_DECISION_DELTA_PHASE5C.md missing required governance/backward-compat token ${reqDeltaToken}`);
+        }
+    }
     for (const did of requiredDecisionIds) {
         const d = decs.find((x) => x.decisionId === did);
         if (!d) throw new Error(`Missing consolidatedOwnerDecision ${did}`);
