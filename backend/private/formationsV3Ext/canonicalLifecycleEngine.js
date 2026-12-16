@@ -293,6 +293,10 @@ const ALLOWED_PHASE_SIGNAL_KEYS = new Set([
     'matchedPalaces',
     'reasonCodes',
     'blockedOperands',
+    'targetBreakerIds',
+    'targetsBreaker',
+    'partial',
+    'evidenceComplete',
     'detail',
 ]);
 
@@ -302,9 +306,9 @@ function isPlainRecord(value) {
     return proto === Object.prototype || proto === null;
 }
 
-function hasHostileDescriptors(obj, seen = new WeakSet(), depth = 0) {
+function hasHostileDescriptors(obj, seen = new WeakSet(), depth = 0, budget = { count: 0 }, maxNodes = 4096) {
     if (obj === null || typeof obj !== 'object') return false;
-    if (types.isProxy(obj) || depth > 12) return true;
+    if (types.isProxy(obj) || depth > 12 || ++budget.count > maxNodes) return true;
     if (seen.has(obj)) return true;
     seen.add(obj);
     try {
@@ -319,12 +323,14 @@ function hasHostileDescriptors(obj, seen = new WeakSet(), depth = 0) {
             if (!d || d.get !== undefined || d.set !== undefined) return true;
             if (!Array.isArray(obj) && !d.enumerable) return true;
             if (d.value !== null && typeof d.value === 'object') {
-                if (hasHostileDescriptors(d.value, seen, depth + 1)) return true;
+                if (hasHostileDescriptors(d.value, seen, depth + 1, budget, maxNodes)) return true;
             }
         }
         return false;
     } catch {
         return true;
+    } finally {
+        seen.delete(obj);
     }
 }
 
@@ -347,6 +353,10 @@ function normalizePhaseSignal(raw, defaultPredicateId) {
             matchedPalaces: [],
             reasonCodes: [],
             blockedOperands: [],
+            targetBreakerIds: [],
+            hasExplicitTargets: false,
+            partial: false,
+            evidenceComplete: true,
         };
     }
     if (!isPlainRecord(raw)) {
@@ -355,6 +365,28 @@ function normalizePhaseSignal(raw, defaultPredicateId) {
     for (const k of Object.keys(raw)) {
         if (SPOOF_KEYS.has(k)) return { ok: false, reasonCode: 'AUTHORITY_SPOOF_REJECTED' };
         if (!ALLOWED_PHASE_SIGNAL_KEYS.has(k)) return { ok: false, reasonCode: `UNKNOWN_PHASE_SIGNAL_KEY:${k}` };
+    }
+    if (raw.partial !== undefined && typeof raw.partial !== 'boolean') {
+        return { ok: false, reasonCode: 'PHASE_SIGNAL_MALFORMED' };
+    }
+    if (raw.evidenceComplete !== undefined && typeof raw.evidenceComplete !== 'boolean') {
+        return { ok: false, reasonCode: 'PHASE_SIGNAL_MALFORMED' };
+    }
+    let hasExplicitTargets = false;
+    const rawTargets = [];
+    if (raw.targetBreakerIds !== undefined && raw.targetBreakerIds !== null) {
+        if (!Array.isArray(raw.targetBreakerIds) || raw.targetBreakerIds.some((id) => typeof id !== 'string' || id.length === 0)) {
+            return { ok: false, reasonCode: 'PHASE_SIGNAL_MALFORMED' };
+        }
+        hasExplicitTargets = true;
+        rawTargets.push(...raw.targetBreakerIds);
+    }
+    if (raw.targetsBreaker !== undefined && raw.targetsBreaker !== null) {
+        if (typeof raw.targetsBreaker !== 'string' || raw.targetsBreaker.length === 0) {
+            return { ok: false, reasonCode: 'PHASE_SIGNAL_MALFORMED' };
+        }
+        hasExplicitTargets = true;
+        rawTargets.push(raw.targetsBreaker);
     }
     const status = normalizeTriStatus(raw.status);
     const evidenceRefs = Array.isArray(raw.evidenceRefs) ? uniqueOrdered(raw.evidenceRefs) : [];
@@ -370,6 +402,10 @@ function normalizePhaseSignal(raw, defaultPredicateId) {
         matchedPalaces: Array.isArray(raw.matchedPalaces) ? uniqueSorted(raw.matchedPalaces) : [],
         reasonCodes: Array.isArray(raw.reasonCodes) ? uniqueOrdered(raw.reasonCodes) : [],
         blockedOperands: Array.isArray(raw.blockedOperands) ? uniqueSorted(raw.blockedOperands) : [],
+        targetBreakerIds: uniqueOrdered(rawTargets),
+        hasExplicitTargets,
+        partial: raw.partial === true,
+        evidenceComplete: raw.evidenceComplete !== false,
     };
 }
 
@@ -394,7 +430,7 @@ function failClosedLifecycleResult({
             breaker: { status: 'NOT_SPECIFIED', matched: false, sourceSupported: false, evidenceRefs: [] },
             transformation: { status: 'NOT_SPECIFIED', matched: false, sourceSupported: false, evidenceRefs: [] },
             rescue: { status: 'NOT_SPECIFIED', matched: false, sourceSupported: false, evidenceRefs: [] },
-            unresolved: { present: true, reasonCodes: uniqueOrdered(reasonCodes), blockingContracts: [] },
+            unresolved: { present: true, reasonCodes: uniqueOrdered(reasonCodes), blockedOperands: [], blockingContracts: [] },
         },
         transitions: [
             {
@@ -408,6 +444,7 @@ function failClosedLifecycleResult({
         preservedEvidence: {
             adverseSignalsWithoutBreaker: [],
             polarityContrastsWithoutTransformation: [],
+            rejectedRescueReasons: [],
             bothBreakAndRescueActive: false,
             contradictorySignalsCoexisting: false,
         },
@@ -415,6 +452,7 @@ function failClosedLifecycleResult({
             primaryStarsAloneNeverThanhCach: true,
             singleAdverseStarNeverAutoPhaCach: true,
             polarityContrastNeverAutoBienCach: true,
+            noFalseRescueWithoutSourceSupportedTargetedBreaker: true,
             allTransitionsCarryEvidenceRefs: true,
         },
         bothBreakAndRescuePreserved: true,
@@ -526,9 +564,9 @@ export function computeCanonicalLifecycleState(rawInput) {
     const baseUnresolved = baseStructure.specified && baseStructure.status === U;
     const baseNoMatch = baseStructure.specified && baseStructure.status === N;
 
-    const estMatch = establishment.specified && establishment.status === M;
+    const estMatch = establishment.specified && establishment.status === M && establishment.sourceSupported;
     const estNoMatch = establishment.specified && establishment.status === N;
-    const estUnresolved = establishment.specified && establishment.status === U;
+    const estUnresolved = establishment.specified && (establishment.status === U || (establishment.status === M && !establishment.sourceSupported));
 
     if (baseNoMatch || (!baseStructure.specified && estNoMatch)) {
         activeStates.push('NOT_APPLICABLE');
@@ -612,7 +650,11 @@ export function computeCanonicalLifecycleState(rawInput) {
                 ...establishment.reasonCodes,
                 ...establishment.blockedOperands,
                 ...extraUnresolvedReasons,
-                ...(!establishment.specified ? ['FULL_CONDITION_PREDICATE_NOT_SPECIFIED'] : ['ESTABLISHMENT_GATED_UNRESOLVED']),
+                ...(!establishment.specified
+                    ? ['FULL_CONDITION_PREDICATE_NOT_SPECIFIED']
+                    : (establishment.status === M && !establishment.sourceSupported
+                        ? ['ESTABLISHMENT_NOT_SOURCE_SUPPORTED']
+                        : ['ESTABLISHMENT_GATED_UNRESOLVED'])),
             ]);
             reasonCodes.push(...uReasons);
             transitions.push({
@@ -757,25 +799,82 @@ export function computeCanonicalLifecycleState(rawInput) {
     }
 
     // Step 5: Cuu Giai Rescue axis (never erases FORMATION_BROKEN_PHA_CACH — both preserved!)
+    // Strict false-rescue prevention:
+    //   1. Unresolved breaker fails closed (never rescues).
+    //   2. Missing/unsourced breaker never activates rescue.
+    //   3. Unsourced, partial, or incomplete-evidence rescue fails closed.
+    //   4. Explicit targetBreakerIds must target the active breaker.
     let rescueMatched = false;
+    const rejectedRescueReasons = [];
     if (structurallyActive && rescue.specified) {
-        if (rescue.status === M && rescue.sourceSupported && breakerMatched) {
-            rescueMatched = true;
-            activeStates.push('CUU_GIAI_RESTORED');
-            reasonCodes.push('SOURCE_SUPPORTED_CUU_GIAI_RESCUE_MATCHED');
-            transitions.push({
-                fromState: 'FORMATION_BROKEN_PHA_CACH',
-                toState: 'CUU_GIAI_RESTORED',
-                trigger: 'SOURCE_SUPPORTED_RESCUE_PREDICATE',
-                evidenceRefs: uniqueOrdered(rescue.evidenceRefs),
-                reasonCodes: uniqueOrdered([...rescue.reasonCodes, 'SOURCE_SUPPORTED_CUU_GIAI_RESCUE_MATCHED']),
-            });
-        } else if (rescue.status === U && breakerMatched) {
+        if (rescue.status === M) {
+            if (breaker.specified && breaker.status === U) {
+                rejectedRescueReasons.push('RESCUE_BLOCKED_BY_UNRESOLVED_BREAKER');
+                reasonCodes.push('RESCUE_BLOCKED_BY_UNRESOLVED_BREAKER');
+                if (!activeStates.includes('EXPLICITLY_UNRESOLVED')) {
+                    activeStates.push('EXPLICITLY_UNRESOLVED');
+                    transitions.push({
+                        fromState: 'BASE_STRUCTURAL_PRESENT',
+                        toState: 'EXPLICITLY_UNRESOLVED',
+                        trigger: 'RESCUE_BLOCKED_BY_UNRESOLVED_BREAKER',
+                        evidenceRefs: uniqueOrdered([
+                            ...rescue.evidenceRefs,
+                            ...breaker.evidenceRefs,
+                            `predicate:${rescue.predicateId}`,
+                        ]),
+                        reasonCodes: ['RESCUE_BLOCKED_BY_UNRESOLVED_BREAKER'],
+                    });
+                }
+            } else if (!breakerMatched) {
+                rejectedRescueReasons.push('RESCUE_WITHOUT_SOURCE_SUPPORTED_BREAKER_IGNORED');
+                reasonCodes.push('RESCUE_WITHOUT_SOURCE_SUPPORTED_BREAKER_IGNORED');
+            } else if (!rescue.sourceSupported) {
+                rejectedRescueReasons.push('UNSOURCED_RESCUE_IGNORED');
+                reasonCodes.push('UNSOURCED_RESCUE_IGNORED');
+            } else if (rescue.partial || !rescue.evidenceComplete || rescue.blockedOperands.length > 0 || extraUnresolvedReasons.length > 0) {
+                const incReasons = uniqueOrdered([
+                    ...rescue.reasonCodes,
+                    ...rescue.blockedOperands,
+                    ...extraUnresolvedReasons,
+                    'RESCUE_INCOMPLETE_EVIDENCE_HELD',
+                ]);
+                rejectedRescueReasons.push('RESCUE_INCOMPLETE_EVIDENCE_HELD');
+                reasonCodes.push(...incReasons);
+                if (!activeStates.includes('EXPLICITLY_UNRESOLVED')) {
+                    activeStates.push('EXPLICITLY_UNRESOLVED');
+                    transitions.push({
+                        fromState: 'FORMATION_BROKEN_PHA_CACH',
+                        toState: 'EXPLICITLY_UNRESOLVED',
+                        trigger: 'RESCUE_INCOMPLETE_EVIDENCE_HELD',
+                        evidenceRefs: uniqueOrdered([...rescue.evidenceRefs, `predicate:${rescue.predicateId}`]),
+                        reasonCodes: incReasons,
+                    });
+                }
+            } else if (rescue.hasExplicitTargets && !rescue.targetBreakerIds.includes(breaker.predicateId)) {
+                rejectedRescueReasons.push('RESCUE_DOES_NOT_TARGET_ACTIVE_BREAKER');
+                reasonCodes.push('RESCUE_DOES_NOT_TARGET_ACTIVE_BREAKER');
+            } else {
+                rescueMatched = true;
+                activeStates.push('CUU_GIAI_RESTORED');
+                reasonCodes.push('SOURCE_SUPPORTED_CUU_GIAI_RESCUE_MATCHED');
+                transitions.push({
+                    fromState: 'FORMATION_BROKEN_PHA_CACH',
+                    toState: 'CUU_GIAI_RESTORED',
+                    trigger: 'SOURCE_SUPPORTED_RESCUE_PREDICATE',
+                    evidenceRefs: uniqueOrdered(rescue.evidenceRefs),
+                    reasonCodes: uniqueOrdered([
+                        ...rescue.reasonCodes,
+                        'SOURCE_SUPPORTED_CUU_GIAI_RESCUE_MATCHED',
+                        'COUNTERVAILING_BREAKER_AND_RESCUE_COEXIST',
+                    ]),
+                });
+            }
+        } else if (rescue.status === U) {
             reasonCodes.push(...rescue.reasonCodes, ...rescue.blockedOperands, 'RESCUE_EVALUATION_UNRESOLVED');
             if (!activeStates.includes('EXPLICITLY_UNRESOLVED')) {
                 activeStates.push('EXPLICITLY_UNRESOLVED');
                 transitions.push({
-                    fromState: 'FORMATION_BROKEN_PHA_CACH',
+                    fromState: breakerMatched ? 'FORMATION_BROKEN_PHA_CACH' : 'BASE_STRUCTURAL_PRESENT',
                     toState: 'EXPLICITLY_UNRESOLVED',
                     trigger: 'RESCUE_GATED_UNRESOLVED',
                     evidenceRefs: uniqueOrdered([
@@ -872,6 +971,14 @@ export function computeCanonicalLifecycleState(rawInput) {
             unresolved: {
                 present: unresolvedPresent,
                 reasonCodes: uniqueOrdered(reasonCodes),
+                blockedOperands: uniqueSorted([
+                    ...baseStructure.blockedOperands,
+                    ...establishment.blockedOperands,
+                    ...reinforcement.blockedOperands,
+                    ...breaker.blockedOperands,
+                    ...transformation.blockedOperands,
+                    ...rescue.blockedOperands,
+                ]),
                 blockingContracts,
             },
         },
@@ -879,6 +986,7 @@ export function computeCanonicalLifecycleState(rawInput) {
         preservedEvidence: {
             adverseSignalsWithoutBreaker: breakerMatched ? [] : uniqueOrdered(adverseSignals),
             polarityContrastsWithoutTransformation: transformationMatched ? [] : uniqueOrdered(polarityContrastSignals),
+            rejectedRescueReasons: uniqueOrdered(rejectedRescueReasons),
             bothBreakAndRescueActive,
             contradictorySignalsCoexisting,
         },
@@ -891,6 +999,15 @@ export function computeCanonicalLifecycleState(rawInput) {
             ),
             polarityContrastNeverAutoBienCach: !(
                 (!transformation.sourceSupported) && dedupedActiveStates.includes('FORMATION_TRANSFORMED_BIEN_CACH')
+            ),
+            noFalseRescueWithoutSourceSupportedTargetedBreaker: !rescueMatched || (
+                breakerMatched
+                && rescue.sourceSupported
+                && !rescue.partial
+                && rescue.evidenceComplete
+                && rescue.blockedOperands.length === 0
+                && extraUnresolvedReasons.length === 0
+                && (!rescue.hasExplicitTargets || rescue.targetBreakerIds.includes(breaker.predicateId))
             ),
             allTransitionsCarryEvidenceRefs,
         },
