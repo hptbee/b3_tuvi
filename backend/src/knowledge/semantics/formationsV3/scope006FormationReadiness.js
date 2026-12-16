@@ -871,7 +871,12 @@ function evaluateSimulatedLeaf(node, chartCtx, options, simGates, pathStr) {
         }
 
         if (isOnlyLoc && !hasBrightnessGrades) {
-            const extRes = evaluateExtAstTree(node, handle, { ...options, d3TuHoaActive: true, calendarBoundaryUncertain: calendarUncertain });
+            const extRes = evaluateExtAstTree(node, handle, {
+                ...options,
+                d3TuHoaActive: true,
+                ext01ThanActive: Boolean(simGates.ext01Than),
+                calendarBoundaryUncertain: calendarUncertain,
+            });
             return {
                 status: extRes.status,
                 reasonCode: extRes.reasonCode ?? null,
@@ -1035,8 +1040,18 @@ function evaluateSimulatedLeaf(node, chartCtx, options, simGates, pathStr) {
         }
         const starBranches = resolvedIds.map((id) => ({
             id,
+            known: chartCtx.known(id),
             branches: (chart.byStarId?.[id] ?? []).map((h) => Number(h.palaceId)),
         }));
+        if (starBranches.some((sb) => !sb.known && sb.branches.length === 0)) {
+            const miss = starBranches
+                .filter((sb) => !sb.known && sb.branches.length === 0)
+                .map((sb) => ({ leafPath: pathStr, operand: sb.id, reasonCode: 'STAR_PLACEMENT_MISSING' }));
+            return { status: U, reasonCode: 'STAR_PLACEMENT_MISSING', matched: [], blocked: miss };
+        }
+        if (new Set(targetBranches).size !== targetBranches.length && resolvedIds.length >= 2) {
+            return { status: N, reasonCode: null, matched: [], blocked: [] };
+        }
         const used = new Set();
         const backtrack = (idx) => {
             if (idx === targetBranches.length) return true;

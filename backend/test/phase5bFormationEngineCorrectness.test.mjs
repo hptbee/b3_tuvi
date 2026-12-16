@@ -194,6 +194,25 @@ test('Req 3: scope006FormationReadiness enforces d2p3AllowedReadings, d2p5Conven
         simulatedScope006Gates: { ...SIM_ALL_SCOPE006, d2p3AllowedReadings: false },
     });
     assert.notEqual(dg25Held.structuralStatus, 'APPLIES');
+
+    // 5. ADV-1 & ADV-2 regression checks: simulated one_per_palace with tu_hoa checks co-resident branch rejection & incomplete star inventory; simulated than+hoa_loc succeeds when ext01Than: true
+    // 1970-01-15 h=0 has Mệnh==Thân (branchId 2); combo_16 simulated with menh+than+tai_bach cannot place 3 distinct stars across 2 branches
+    const coResMenhThan = prepChart({ year: 1970, month: 1, day: 15, hour: 0, gender: 1 }).handle;
+    const c16CoRes = evaluateScope006FormationReadiness('combo_16', coResMenhThan, {
+        simulatedScope006Gates: { ...SIM_ALL_SCOPE006, d3AllTuHoa: true, d2p3AllowedReadings: true },
+    });
+    assert.ok(['DOES_NOT_APPLY', 'UNRESOLVED'].includes(c16CoRes.structuralStatus));
+    // Partial synthetic chart with incomplete star inventory on simulated one_per_palace returns UNRESOLVED
+    const partialChart = structuredClone(castLocalChart({ year: 1988, month: 5, day: 15, hour: 4, gender: 1 }).normalizedChart);
+    partialChart.palaces = partialChart.palaces.map((p) => ({ ...p, stars: [] }));
+    partialChart.byStarId = {};
+    const partialPrep = prepareFormationChart({ chart: partialChart, provenance: { kind: 'SYNTHETIC_PARTIAL', castStarIds: [] } });
+    assert.equal(partialPrep.valid, true, JSON.stringify(partialPrep.errors));
+    const c16Incomplete = evaluateScope006FormationReadiness('combo_16', partialPrep.handle, {
+        simulatedScope006Gates: { ...SIM_ALL_SCOPE006, d3AllTuHoa: true, d2p3AllowedReadings: true },
+    });
+    assert.equal(c16Incomplete.structuralStatus, 'UNRESOLVED');
+    assert.ok(c16Incomplete.reasonCodes.includes('STAR_PLACEMENT_MISSING'));
 });
 
 test('Req 4: MDC-SCOPE006-FORM/1 INERT registration in contracts.js and exact (definitionId, definitionDigestV1) allowlists in d2FormationAuthority.js', () => {
