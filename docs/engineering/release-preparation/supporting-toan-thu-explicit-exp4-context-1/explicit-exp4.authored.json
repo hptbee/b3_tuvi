@@ -1,0 +1,558 @@
+{
+  "schema": "b3.v3-wave-editorial-candidates/2",
+  "cohortId": "supporting-toan-thu-explicit-exp4-context-1",
+  "about": "EXP-4 pure-J2 additive explicit Supporting-Star cohort (3 atomic units across 2 cells starting at :2: P2:huu_bat:menh:2, P2:huu_bat:menh:3, P2:ta_phu:no_boc:2), re-authored from EXP23 Pass-1 drops without mutating frozen EXP23 pins or :1 derived units; INERT/WITHHELD (claimedReleasedDelta: 0); sourceAuthentication and rights remain UNRESOLVED.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "explicit-supporting-exp4-author",
+    "role": "editorial-preparation",
+    "registeredEditorialReview": false
+  },
+  "unitsRef": {
+    "path": "docs/knowledge/research/v3-p2-supporting-toan-thu-explicit-exp4/explicit-exp4-units.json",
+    "sha256": "b1fd22448d53ff5dd8a4d05e95b0bde200e5f03b11341c09371b586ba103fb99"
+  },
+  "sources": [
+    {
+      "id": "DECISION-RECORD:M3-D3",
+      "path": "docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json",
+      "sha256": "8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "AI-delegated decision record"
+    },
+    {
+      "id": "DECISION-RECORD:P2-HAO",
+      "path": "docs/planning/adoption/v2/P2-HAO.ai-delegated.v2.json",
+      "sha256": "3efd7af1e193ec381f01a53957c5181a870a09709a3a4e8454ccb2408ff27e63",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "AI-delegated decision record"
+    },
+    {
+      "id": "DECISION-RECORD:SUP-COSTAR",
+      "path": "docs/planning/adoption/v2/SUP-COSTAR.ai-delegated.v2.json",
+      "sha256": "2b2f14c948a3b69afccbcf0298a690c0afaffc1b5ebb1e32b431a4d22006f854",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "AI-delegated decision record"
+    },
+    {
+      "id": "DECISION-RECORD:SUPCTX",
+      "path": "docs/planning/adoption/v2/SUPCTX.adoption.v2.json",
+      "sha256": "a024d1674c5013f733ef1f7d2d2e190a9f0712d952371485c3ae3c8977447da8",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "owner_adoption_record"
+    },
+    {
+      "id": "DECISION-RECORD:SUPCTX-S4",
+      "path": "docs/planning/adoption/v2/SUPCTX-S4.ai-delegated.v2.json",
+      "sha256": "cfe660474fdc399cc780d4d5829b7647deff662015646a7c694380ae5d461805",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "AI-delegated decision record"
+    },
+    {
+      "id": "DECISION-RECORD:SUPSET",
+      "path": "docs/planning/adoption/v2/SUPSET.adoption.v2.json",
+      "sha256": "27309c9b2aaeaaa77b09475a5167cf33d0a5eabe41ade6f27cd13a78c41cfaa4",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "owner_adoption_record"
+    },
+    {
+      "id": "EXPLICIT-EXP4-UNITS",
+      "path": "docs/knowledge/research/v3-p2-supporting-toan-thu-explicit-exp4/explicit-exp4-units.json",
+      "sha256": "b1fd22448d53ff5dd8a4d05e95b0bde200e5f03b11341c09371b586ba103fb99",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "source_units"
+    },
+    {
+      "id": "TT3-HUU_BAT-MENH-CONTEXT",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 427,
+      "endLine": 434,
+      "sha256": "cea45f031edbd6fcc1d095a6e942d7db95998cda0cb39bcc30dc6859477f4a8c",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "右弼\n右弼水，南北鬥善星，佐帝令。入廟厚重清秀耿直，心懷寬恕好施濟，有機謀。 諸宮 降福，居四墓尤佳，若會紫微天府天相昌曲，終身福厚。 若與諸殺同纏及羊陀火鈴忌沖合者僅主福薄亦不為兇，惟有斑痕暗痣或傷殘帶疾。 女命會吉星旺夫益子，僧道清潔。\n右弼入男命吉兇訣\n右弼天機上宰星，命逢重厚最聰明，若無火忌羊陀會，加吉財官冠世英。\n右弼尊星入命宮，若還殺湊主常庸，羊陀空劫三方湊，須知帶疾免災兇。\n右弼入限吉兇訣\n右弼入限最為榮，入財興旺必多能，官員遷擢僧道喜，士子攻書必顯名。\n右弼主限遇兇星，掃盡家資百不成，士遭傷敗奴欺主，更教家破主伶仃。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-HUU_BAT-MENH-L430-CLAUSE",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 430,
+      "endLine": 430,
+      "sha256": "ec8e50bb5ebbe10e308c43e7ad28287107c30bf1b1142543b4be01d702322472",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "右弼天機上宰星，命逢重厚最聰明，若無火忌羊陀會，加吉財官冠世英。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-HUU_BAT-MENH-L431-CLAUSE",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 431,
+      "endLine": 431,
+      "sha256": "c42a6bbf6dc88d722f1920cfbd61ee7c2b51d4a49061fcf1c24d74af40f160ef",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "右弼尊星入命宮，若還殺湊主常庸，羊陀空劫三方湊，須知帶疾免災兇。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-TA_PHU-NO_BOC-CONTEXT",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 712,
+      "endLine": 736,
+      "sha256": "efe76b53589501d504df967b87a6ba97cc845756e62ded80f41a10ee80993647",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "奴仆宮 ​\n紫微成行得力，旺主生財，加擎羊火鈴陀羅欠力，破軍同先難後有招，天相同得力，加空劫招怨逃走。\n天機入廟得力，陷空怨主，天梁同晚招，太陰同欠力，巨門加吉星有奴婢，加擎陀火鈴空劫全難。\n太陽入廟旺主發，陷宮無分，有也怨主，會走，太陰同多招，巨門同有多招怨，加羊陀火鈴奴則背主。\n武曲旺宮不少，一呼百諾，天府同多奴多婢，破軍同招怨，會走，末年有招，天相同得力，七殺同，背主，貪狼同欠力。\n天同得力旺相，巨門先難後易，太陰同得力，天梁同助主，加羊陀火鈴有背主之奴，若見空劫怨主會走。\n廉貞陷地奴背主，晚年方招得，入廟一呼百諾，貪狼同欠力，七殺同背主，天同同多奴多婢，加羊陀火鈴不旺，會走。\n天府得力一呼百諾，紫微同助主天家，武曲同奴仆有，加陀羊火鈴空劫多背主，逃走。\n太陰廟地得力成行，太陽同多奴多婢，天機同欠力，天同同旺主，加羊陀火鈴空劫，雖有而走，陷地全無。\n貪狼初難招敗主之奴，陷地全無，廉貞同亦少，紫微同之奴婢加羊陀火鈴空劫雖有難育。\n巨門入廟早年不得力，招是非，不能久居，太陽同助主衛家，天同天一心，天同同末年招得。\n天相末年招得，紫微同多奴多婢，武曲同怨主，廉貞同末年可招加羊陀火鈴空劫欠力逃走。\n天梁奴多旺主，天同同有衛家之奴，天機同不一心。\n七殺欺主有剛強之仆，多盜家財，武曲同背主廉貞欠力，加羊陀火鈴空劫全，難招。\n破軍入廟得力，陷宮招怨背主，武曲同違背，紫微同得力，廉貞同欠力，加羊陀火鈴空劫難招。\n文昌入廟獨守得力助主，加羊陀火鈴空劫雖有背主。\n文曲入廟得力，陷宮無分，加羊陀火鈴空劫怨主逃走。\n左輔獨守旺相一呼百諾，加羊陀火鈴空劫耗忌背主難招。\n右弼獨守成行，加羊陀火鈴空劫耗忌，背主盜財而走。\n祿存奴仆多，加吉星衛主起家，見羊陀火鈴耗忌欠力。\n擎羊背主招怨不得力，有也不長久入廟晚年方可招。\n陀羅奴仆欠力怨主，入廟加吉星有分。\n火星獨守怨主不得力，加吉星入廟可招一二。\n鈴星獨守不得力，恨主，會吉星入廟，助主衛家，加空劫耗忌全欠力。\n鬥君過度逢吉星則奴仆歸順。逢兇忌耗殺或恨主而走，或兇奴仆而招是非。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-TA_PHU-NO_BOC-L729-CLAUSE",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 729,
+      "endLine": 729,
+      "sha256": "af43c364ee2709702478f918ae9da375d53d94b13acce8c08d81d9acc3dfe307",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "左輔獨守旺相一呼百諾，加羊陀火鈴空劫耗忌背主難招。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    }
+  ],
+  "candidates": [
+    {
+      "unitId": "P2:huu_bat:menh:2",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "huu_bat",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-toan-thu-explicit-exp4.1",
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, ca quyết Hữu Bật nhập nam mệnh), khi Hữu Bật thủ cung Mệnh ở nam mệnh, có cát tinh gia hội và không bị Hỏa Tinh, Hóa Kỵ, Kình Dương hay Đà La hội chiếu thì sách cổ luận người có tính trọng hậu, rất thông minh, đường tài lộc và quan lộc xuất chúng.",
+          "Quy ước loại trừ áp dụng cho cả bộ Hỏa Tinh, Kình Dương, Đà La và Hóa Kỵ: nếu xuất hiện ngay tại bản cung Mệnh thì loại trừ; nếu xuất hiện ở tam phương hay đối cung (bao gồm vị trí Hóa Kỵ khi xét thống nhất trên các bảng Tứ Hóa) thì giữ ở trạng thái chưa xác định."
+        ],
+        "conditionVi": "Hữu Bật tọa thủ tại cung Mệnh trên lá số nam mệnh và có cát tinh gia hội tại bản cung theo quy ước nhóm cát tinh; câu luận gắn chặt với cung Mệnh gốc trên lá số nguyên cục.",
+        "exclusionVi": "Loại trừ khi cung Mệnh có Hỏa Tinh, Kình Dương, Đà La hoặc Hóa Kỵ đồng cung; nếu bất kỳ sao nào trong nhóm này (hoặc vị trí Hóa Kỵ có bất đồng bảng Tứ Hóa) xuất hiện trong tam phương tứ chính của cung Mệnh thì giữ ở trạng thái chưa xác định.",
+        "cautionVi": "Đây là lời ca quyết truyền thống trong sách cổ dành cho nam mệnh, chỉ mang tính tham khảo biểu trưng về tính cách, tài lộc và sự nghiệp.",
+        "detailVi": "Câu sách cổ nêu điều kiện không gặp Hỏa Tinh, Hóa Kỵ, Kình Dương, Đà La hội chiếu và có cát tinh gia hội. Khi cát tinh hoặc sao loại trừ chỉ ở đối cung hay tam phương, hoặc khi Hóa Kỵ có khác biệt giữa các bảng Tứ Hóa trên thiên can sinh, ứng dụng giữ ở trạng thái chưa xác định thay vì tự suy diễn.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng cho lá số nam mệnh khi Hữu Bật tọa thủ tại cung Mệnh có cát tinh gia hội và không có Hỏa Tinh, Hóa Kỵ, Kình Dương, Đà La trong tam phương tứ chính. Ý nghĩa chung của sao Hữu Bật xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, mục Hữu Bật (ca quyết nhập nam mệnh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "ee933c55c608585f763f81dcd011038f6aa9a199ff7bddb46195eaec5edf799f",
+          "sourceIds": [
+            "TT3-HUU_BAT-MENH-L430-CLAUSE",
+            "TT3-HUU_BAT-MENH-CONTEXT",
+            "EXPLICIT-EXP4-UNITS",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:SUPCTX-S4",
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "3f1261f00e3fd6ac4d0aab32a722d4fb236bf56dc8af96bc06588dc92715c548",
+          "sourceIds": [
+            "TT3-HUU_BAT-MENH-L430-CLAUSE",
+            "TT3-HUU_BAT-MENH-CONTEXT",
+            "EXPLICIT-EXP4-UNITS",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:SUPCTX-S4",
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "2f0b5ec8ceb9c099bcc96705bef3defd772b058bf2a849872068bbddbb90fd02",
+          "sourceIds": [
+            "TT3-HUU_BAT-MENH-L430-CLAUSE",
+            "TT3-HUU_BAT-MENH-CONTEXT",
+            "EXPLICIT-EXP4-UNITS",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:SUPCTX-S4",
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "bc66072988afa40eec4a567600aabd435903f3f572169d6a387de01a7b7ccf4d",
+          "sourceIds": [
+            "TT3-HUU_BAT-MENH-L430-CLAUSE",
+            "TT3-HUU_BAT-MENH-CONTEXT",
+            "EXPLICIT-EXP4-UNITS",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:SUPCTX-S4",
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "ecc19da4f6ae8894fb48c9b0e9b84309f06b2a7adeb45201e3f7f27fdfeb7a85",
+          "sourceIds": [
+            "TT3-HUU_BAT-MENH-L430-CLAUSE",
+            "TT3-HUU_BAT-MENH-CONTEXT",
+            "EXPLICIT-EXP4-UNITS",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:SUPCTX-S4",
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "184718454fccf1cab816633ce10fad0d9291224072fe2996e080e7de44b1995c",
+          "sourceIds": [
+            "TT3-HUU_BAT-MENH-L430-CLAUSE",
+            "TT3-HUU_BAT-MENH-CONTEXT",
+            "EXPLICIT-EXP4-UNITS",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:SUPCTX-S4",
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "2e1e11c5b983b7dbbf121454ae18a0d09c22b90dc14d0424f99ea59556b5521f",
+          "sourceIds": [
+            "TT3-HUU_BAT-MENH-L430-CLAUSE",
+            "TT3-HUU_BAT-MENH-CONTEXT",
+            "EXPLICIT-EXP4-UNITS",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:SUPCTX-S4",
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "TT3-HUU_BAT-MENH-L430-CLAUSE",
+            "TT3-HUU_BAT-MENH-CONTEXT",
+            "EXPLICIT-EXP4-UNITS",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:SUPCTX-S4",
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-D3/1#L-10",
+          "MDC-SUPCTX-S4/1#PRE553-MENH",
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "adoptionRecordSha256s": [
+          "8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc",
+          "cfe660474fdc399cc780d4d5829b7647deff662015646a7c694380ae5d461805",
+          "a024d1674c5013f733ef1f7d2d2e190a9f0712d952371485c3ae3c8977447da8",
+          "27309c9b2aaeaaa77b09475a5167cf33d0a5eabe41ade6f27cd13a78c41cfaa4"
+        ]
+      }
+    },
+    {
+      "unitId": "P2:huu_bat:menh:3",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "huu_bat",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-toan-thu-explicit-exp4.1",
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, ca quyết Hữu Bật nhập nam mệnh), khi Hữu Bật thủ cung Mệnh ở nam mệnh và tam phương tụ hội từ hai sao trở lên trong nhóm Kình Dương, Đà La, Địa Không, Địa Kiếp thì sách cổ luận tuy mang bệnh tật hoặc thương tật nhẹ nhưng nhờ đó tránh được tai họa hung hiểm.",
+          "Vế đầu trong cùng câu thơ nói về sát tinh tụ hội khiến công danh tầm thường hiện chưa được mã hóa tự động do không xác định rõ tập hợp sát tinh và thiếu phạm vi cung tường minh."
+        ],
+        "conditionVi": "Hữu Bật tọa thủ tại cung Mệnh trên lá số nam mệnh, đồng thời có từ hai sao trở lên thuộc nhóm Kình Dương, Đà La, Địa Không, Địa Kiếp nằm trong tam hợp cung Mệnh (bản cung Mệnh và hai cung tam hợp). Nếu chỉ có đúng một sao trong bốn sao này ở tam hợp thì giữ ở trạng thái chưa xác định.",
+        "exclusionVi": "Không kích hoạt nếu không có sao nào trong bộ Kình Dương, Đà La, Địa Không, Địa Kiếp ở tam hợp cung Mệnh (kể cả khi chỉ xuất hiện ở đối cung); vế trước về sát tinh tụ hội chung trong cùng câu thơ được giữ ở trạng thái chưa xác định.",
+        "cautionVi": "Đây là lời ca quyết truyền thống trong sách cổ dành cho nam mệnh, mang tính tham khảo biểu trưng và tuyệt đối không phải chẩn đoán hay dự báo y khoa.",
+        "detailVi": "Ứng dụng tách riêng vế sau có phạm vi tam phương tường minh (Kình Dương, Đà La, Địa Không, Địa Kiếp tụ hội ở tam hợp) khỏi vế đầu sát tinh tụ hội không nêu tên sao hay phạm vi cung cụ thể. Khi có ít nhất hai sao trong bốn sao này ở tam hợp thì vế luận mang tật nhẹ để giải trừ tai họa kích hoạt.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng cho lá số nam mệnh khi Hữu Bật thủ cung Mệnh và tam hợp hội đủ từ hai sao trở lên trong nhóm Kình Dương, Đà La, Địa Không, Địa Kiếp. Ý nghĩa chung của sao Hữu Bật xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, mục Hữu Bật (ca quyết nhập nam mệnh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "9e717e964f8d56a2d904028a1ef907a49d202390364b9a9927cc23ae142d1783",
+          "sourceIds": [
+            "TT3-HUU_BAT-MENH-L431-CLAUSE",
+            "TT3-HUU_BAT-MENH-CONTEXT",
+            "EXPLICIT-EXP4-UNITS",
+            "DECISION-RECORD:SUPCTX-S4",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "a5b4b49f19ebbd82301408ba8bd3f8d0a09621a0e6ba9435774c2f3f39a51df7",
+          "sourceIds": [
+            "TT3-HUU_BAT-MENH-L431-CLAUSE",
+            "TT3-HUU_BAT-MENH-CONTEXT",
+            "EXPLICIT-EXP4-UNITS",
+            "DECISION-RECORD:SUPCTX-S4",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "f599355c1c2803fac9337cf9cd4296a792ad4dca9b650047e86e550c4fb5f1db",
+          "sourceIds": [
+            "TT3-HUU_BAT-MENH-L431-CLAUSE",
+            "TT3-HUU_BAT-MENH-CONTEXT",
+            "EXPLICIT-EXP4-UNITS",
+            "DECISION-RECORD:SUPCTX-S4",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "20d85b46cb13d9dd7ca4a682c64ed2c35643501b9b07db9592994f7d3bb193b2",
+          "sourceIds": [
+            "TT3-HUU_BAT-MENH-L431-CLAUSE",
+            "TT3-HUU_BAT-MENH-CONTEXT",
+            "EXPLICIT-EXP4-UNITS",
+            "DECISION-RECORD:SUPCTX-S4",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "59d7cd4995d648bca1bda16b978aea37e81b58bdd32999c8c35f6ada50324d0c",
+          "sourceIds": [
+            "TT3-HUU_BAT-MENH-L431-CLAUSE",
+            "TT3-HUU_BAT-MENH-CONTEXT",
+            "EXPLICIT-EXP4-UNITS",
+            "DECISION-RECORD:SUPCTX-S4",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "d26ffa36ae68783ab81d8aec0432f78849ffa484713eea563893ca4e3e2f73af",
+          "sourceIds": [
+            "TT3-HUU_BAT-MENH-L431-CLAUSE",
+            "TT3-HUU_BAT-MENH-CONTEXT",
+            "EXPLICIT-EXP4-UNITS",
+            "DECISION-RECORD:SUPCTX-S4",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "2e1e11c5b983b7dbbf121454ae18a0d09c22b90dc14d0424f99ea59556b5521f",
+          "sourceIds": [
+            "TT3-HUU_BAT-MENH-L431-CLAUSE",
+            "TT3-HUU_BAT-MENH-CONTEXT",
+            "EXPLICIT-EXP4-UNITS",
+            "DECISION-RECORD:SUPCTX-S4",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "TT3-HUU_BAT-MENH-L431-CLAUSE",
+            "TT3-HUU_BAT-MENH-CONTEXT",
+            "EXPLICIT-EXP4-UNITS",
+            "DECISION-RECORD:SUPCTX-S4",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-SUPCTX-S4/1#PRE553-MENH",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "adoptionRecordSha256s": [
+          "cfe660474fdc399cc780d4d5829b7647deff662015646a7c694380ae5d461805",
+          "a024d1674c5013f733ef1f7d2d2e190a9f0712d952371485c3ae3c8977447da8"
+        ]
+      }
+    },
+    {
+      "unitId": "P2:ta_phu:no_boc:2",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "ta_phu",
+        "functionPalaceId": "no_boc",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-toan-thu-explicit-exp4.1",
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Nô Bộc), khi Tả Phù tại cung Nô Bộc gia thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, Đại Hao, Tiểu Hao hoặc Hóa Kỵ thì sách cổ luận người giúp việc, thuộc cấp hay cộng sự dễ quay lưng phản chủ và khó chiêu mộ.",
+          "Vế đầu trong cùng dòng sách cổ nói về Tả Phù độc thủ ở trạng thái vượng tướng được nhiều người ủng hộ hiện chưa được mã hóa vào điều kiện tự động do chưa áp dụng bảng phân bậc miếu vượng cho sao Tả Phù."
+        ],
+        "conditionVi": "Tả Phù tọa thủ tại cung Nô Bộc và có ít nhất một sao trong nhóm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, Đại Hao, Tiểu Hao hoặc Hóa Kỵ (theo quy ước thống nhất trên các bảng Tứ Hóa) đồng cung tại cung Nô Bộc.",
+        "exclusionVi": "Nếu các sao bất lợi nêu trên hoặc Hóa Kỵ không đồng cung mà chỉ xuất hiện ở cung đối diện thì giữ ở trạng thái chưa xác định; nếu chỉ xuất hiện ở tam hợp thì không kích hoạt. Vế độc thủ vượng tướng trong cùng dòng chưa được mã hóa tự động.",
+        "cautionVi": "Đây là lời luận truyền thống trong sách cổ về quan hệ chủ tớ và cộng sự, chỉ mang tính tham khảo biểu trưng.",
+        "detailVi": "Ứng dụng tách riêng vế gia hung tinh, hao tinh và Hóa Kỵ khỏi vế độc thủ vượng tướng (còn giữ mở do chưa có quy ước miếu vượng cho Tả Phù). Theo quy ước chữ gia và đối chiếu 5 bảng Tứ Hóa, đồng cung kích hoạt xác định, đối cung giữ chưa xác định.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Tả Phù tại cung Nô Bộc gia thêm sát tinh, hao tinh hoặc Hóa Kỵ tại bản cung. Ý nghĩa chung của sao Tả Phù xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Nô Bộc (mục Tả Phù).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "09980bdbd402d1e66312857766f1db539490529403874ec8f06456f88b3488b9",
+          "sourceIds": [
+            "TT3-TA_PHU-NO_BOC-L729-CLAUSE",
+            "TT3-TA_PHU-NO_BOC-CONTEXT",
+            "EXPLICIT-EXP4-UNITS",
+            "DECISION-RECORD:SUP-COSTAR",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:P2-HAO",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "8924e9afa18aeff5311f34a1efd5ff1d152813b76ad98fdebee44895e884d00d",
+          "sourceIds": [
+            "TT3-TA_PHU-NO_BOC-L729-CLAUSE",
+            "TT3-TA_PHU-NO_BOC-CONTEXT",
+            "EXPLICIT-EXP4-UNITS",
+            "DECISION-RECORD:SUP-COSTAR",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:P2-HAO",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "9a1bff5c55bab93e6e6be29e3bdebdbce2b864210e9e2caffbb3e3f39009eb2f",
+          "sourceIds": [
+            "TT3-TA_PHU-NO_BOC-L729-CLAUSE",
+            "TT3-TA_PHU-NO_BOC-CONTEXT",
+            "EXPLICIT-EXP4-UNITS",
+            "DECISION-RECORD:SUP-COSTAR",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:P2-HAO",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "c531f61fc190b3e17523f18ef29edb97fbdd8266f27b9eab7a01eaa24c1f3036",
+          "sourceIds": [
+            "TT3-TA_PHU-NO_BOC-L729-CLAUSE",
+            "TT3-TA_PHU-NO_BOC-CONTEXT",
+            "EXPLICIT-EXP4-UNITS",
+            "DECISION-RECORD:SUP-COSTAR",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:P2-HAO",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "01aca92ee3da767b13e1639470dfe9d99419738be7ce155b913c3dc518fc4e5c",
+          "sourceIds": [
+            "TT3-TA_PHU-NO_BOC-L729-CLAUSE",
+            "TT3-TA_PHU-NO_BOC-CONTEXT",
+            "EXPLICIT-EXP4-UNITS",
+            "DECISION-RECORD:SUP-COSTAR",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:P2-HAO",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "587d66dcd6cecc0b893c2e20de541fd6f0e968160949d2fca67470166927171f",
+          "sourceIds": [
+            "TT3-TA_PHU-NO_BOC-L729-CLAUSE",
+            "TT3-TA_PHU-NO_BOC-CONTEXT",
+            "EXPLICIT-EXP4-UNITS",
+            "DECISION-RECORD:SUP-COSTAR",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:P2-HAO",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "6df71fb24c8123900a867c1a4bfbe9866d5a33133069278e3ff52a106392085b",
+          "sourceIds": [
+            "TT3-TA_PHU-NO_BOC-L729-CLAUSE",
+            "TT3-TA_PHU-NO_BOC-CONTEXT",
+            "EXPLICIT-EXP4-UNITS",
+            "DECISION-RECORD:SUP-COSTAR",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:P2-HAO",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "TT3-TA_PHU-NO_BOC-L729-CLAUSE",
+            "TT3-TA_PHU-NO_BOC-CONTEXT",
+            "EXPLICIT-EXP4-UNITS",
+            "DECISION-RECORD:SUP-COSTAR",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:P2-HAO",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-COSTAR/1#OD-COSTAR-PAIRING-01",
+          "MDC-COSTAR/1#OD-SUP-VERB-HAO-01",
+          "MDC-D3/1#L-10",
+          "MDC-P2-HAO/1#GATE-P2-HAO-IDENTITY-05",
+          "MDC-P2-HAO/1#OD-P2-HAO-01",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "adoptionRecordSha256s": [
+          "8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc",
+          "3efd7af1e193ec381f01a53957c5181a870a09709a3a4e8454ccb2408ff27e63",
+          "2b2f14c948a3b69afccbcf0298a690c0afaffc1b5ebb1e32b431a4d22006f854",
+          "a024d1674c5013f733ef1f7d2d2e190a9f0712d952371485c3ae3c8977447da8"
+        ]
+      }
+    }
+  ]
+}
