@@ -1,0 +1,519 @@
+// Phase 5B Hardening Verification Suite: Controlled Synthesis D4, M6 Bridge Hold Hygiene,
+// D5 Menh VCD Zero-Borrowing Structural Geometry, and Temporal Display Public Boundary Gates.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { normalizedChartCastOf } from '../src/routes/contextualRoutes.js';
+import { getCachedPublishedDomainAuthority } from '../src/knowledge/semantics/domainContracts/publishedAuthority.js';
+import { createSimulatedAdoption } from '../src/knowledge/semantics/domainContracts/simulation.js';
+import { DK } from '../src/knowledge/semantics/domainContracts/contracts.js';
+import {
+    D5_MENH_STRUCT_SCHEMA,
+    D5_MENH_STRUCT_V1_KEY,
+    evaluateD5MenhStructuralGeometry,
+    inspectD5MenhStructuralGeometryInert,
+} from '../src/knowledge/semantics/domainContracts/d5VoChinhDieu.js';
+import {
+    buildReleasedSynthesis,
+    buildD4ContractBoundary,
+    buildD4EntailmentBridge,
+    buildD4TraceableSummary,
+    buildControlledSevenThemesSynthesis,
+    buildPhase4WholeChartIntelligence,
+    buildSixPlusOneAxesGeometry,
+    authorizePublicD4Summary,
+    SYNTH_AXIS_IDS,
+} from '../src/interpretation/releasedSynthesis.js';
+import { deriveVerifiedLiveV3AuthoritySync } from '../private/integrationHub/m6EvidenceBridge.js';
+import { prepareTemporalNatal, buildTemporalContext } from '../src/knowledge/semantics/interpretationV3/temporalContext.js';
+import {
+    prepareTemporalEvaluationNatal,
+    buildTemporalEvaluation,
+    datedEventProblems,
+} from '../src/knowledge/semantics/interpretationV3/temporalEvaluation.js';
+import { buildTemporalClauseReadiness } from '../src/knowledge/semantics/interpretationV3/temporalClauseReadiness.js';
+import { castLocalChart, chartDigest, LOCAL_PROFILE } from '../src/knowledge/semantics/interpretationV3/preview/evaluate.js';
+import {
+    D7_ASSESS_V1_KEY,
+    TEMPORAL_DISPLAY_FILTERED_OUT_SURFACES,
+    evaluatePublicTemporalDisplaySurface,
+    buildSharedTemporalIntelligenceEnvelope,
+} from '../src/time/sharedTemporalDisplay.js';
+
+const liveAuthority = getCachedPublishedDomainAuthority();
+assert.ok(liveAuthority, 'live Scope-005 combined AUTHORITY_V2 capability must load');
+
+const BIRTH_1990 = Object.freeze({ day: 15, month: 6, year: 1990, hour: 10, gender: 1 });
+const BIRTH_1984 = Object.freeze({ day: 15, month: 6, year: 1984, hour: 8, gender: -1 });
+const BASE_VIEW = Object.freeze({ date: { day: 1, month: 6, year: 2026 }, timezone: 'Asia/Ho_Chi_Minh' });
+
+function findRealMenhVcdCharts() {
+    let cleanVcd = null;
+    let menhMarkerVcd = null;
+    let diMarkerVcd = null;
+    let nonVcd = null;
+    const hasMarker = (p) => Boolean(p?.isTuan || p?.isTriet || (p?.stars ?? []).some((s) => s.category === 'marker' || s.starId === 'tuan' || s.starId === 'triet'));
+    const checkInput = (input) => {
+        const cast = normalizedChartCastOf({ ...input, name: '' });
+        if (!cast?.chart?.ok) return;
+        const ch = cast.chart;
+        const menh = ch.palaces.find((p) => p.functionId === 'menh');
+        const di = ch.palaces.find((p) => p.functionId === 'thien_di');
+        const isVcd = !(menh?.stars ?? []).some((s) => s.category === 'chinh_tinh');
+        if (!isVcd) {
+            if (!nonVcd) nonVcd = ch;
+            return;
+        }
+        const mMark = hasMarker(menh);
+        const dMark = hasMarker(di);
+        if (!mMark && !dMark && !cleanVcd) cleanVcd = ch;
+        else if (mMark && !menhMarkerVcd) menhMarkerVcd = ch;
+        else if (!mMark && dMark && !diMarkerVcd) diMarkerVcd = ch;
+    };
+    for (const seed of [
+        { day: 1, month: 1, year: 1970, hour: 4, gender: 1 },
+        { day: 2, month: 4, year: 1970, hour: 2, gender: 1 },
+        { day: 15, month: 4, year: 1970, hour: 6, gender: 1 },
+        { day: 15, month: 6, year: 1990, hour: 10, gender: 1 },
+        { day: 15, month: 3, year: 1970, hour: 12, gender: 1 },
+        { day: 15, month: 11, year: 1971, hour: 16, gender: 1 },
+    ]) {
+        checkInput(seed);
+    }
+    for (let y = 1989; y <= 1993 && (!cleanVcd || !menhMarkerVcd || !diMarkerVcd || !nonVcd); y += 1) {
+        for (let m = 1; m <= 12 && (!cleanVcd || !menhMarkerVcd || !diMarkerVcd || !nonVcd); m += 1) {
+            for (let d = 1; d <= 28 && (!cleanVcd || !menhMarkerVcd || !diMarkerVcd || !nonVcd); d += 4) {
+                for (let h = 0; h <= 22 && (!cleanVcd || !menhMarkerVcd || !diMarkerVcd || !nonVcd); h += 2) {
+                    checkInput({ day: d, month: m, year: y, hour: h, gender: 1 });
+                }
+            }
+        }
+    }
+    return { cleanVcd, menhMarkerVcd, diMarkerVcd, nonVcd };
+}
+
+test('Phase 5B 1: D4 public summary strictly WITHHELD without MDC-D4-SUMMARY/1#D4-SUMMARY-V1; neutral/mixed separated, static summaryLinesVi, tat_ach preserved, trace/tamper/uncertainty fail closed', async () => {
+    const syn = await buildReleasedSynthesis({ ...BIRTH_1990, name: '' }, { authority: liveAuthority });
+    assert.equal(syn.ok, true);
+
+    // 1a. D4-SUMMARY-V1 boundary: unadopted on live Scope-005 -> publicSummary strictly withheld
+    const boundary = buildD4ContractBoundary(null, liveAuthority);
+    assert.equal(boundary.d4Active, true);
+    assert.equal(boundary.entailmentActive, true);
+    assert.equal(boundary.summaryActive, false);
+    assert.equal(boundary.publicSummaryAuthorized, false);
+
+    const p4 = syn.wholeChart.phase4WholeChartIntelligence;
+    const sum = syn.wholeChart.d4TraceableSummary;
+    assert.equal(sum.d4SummaryActive, false);
+    assert.equal(sum.publicSummaryAuthorized, false);
+    assert.deepEqual(sum.publicSummary, { availability: 'withheld', interpretation: null, method: 'NONE' });
+    assert.equal(p4.d4SummaryActive, false);
+    assert.equal(p4.publicSummaryAuthorized, false);
+    assert.deepEqual(p4.publicSummary, { availability: 'withheld', interpretation: null, method: 'NONE' });
+    assert.deepEqual(authorizePublicD4Summary({
+        d4TraceableSummary: sum,
+        sevenThemes: p4.sevenThemes,
+        authority: liveAuthority,
+    }), { availability: 'withheld', interpretation: null, method: 'NONE' });
+
+    const simWithD4 = createSimulatedAdoption({ decisions: [DK.D4_A, DK.D4_ENTAILMENT_V1] });
+    const forgedSummaryAuth = { kind: 'b3-domain-contract-authority', decisions: [DK.D4_A, DK.D4_ENTAILMENT_V1, 'MDC-D4-SUMMARY/1#D4-SUMMARY-V1'] };
+    for (const badAuth of [null, {}, simWithD4, forgedSummaryAuth]) {
+        assert.deepEqual(authorizePublicD4Summary({
+            d4TraceableSummary: sum,
+            sevenThemes: p4.sevenThemes,
+            authority: badAuth,
+        }), { availability: 'withheld', interpretation: null, method: 'NONE' });
+    }
+
+    // 1b. SYNTH-AX-01..07 alignment & tat_ach preservation
+    assert.deepEqual(p4.sevenThemes.axisCatalog, [...SYNTH_AXIS_IDS]);
+    assert.equal(p4.sevenThemes.all6Plus1AxesCovered, true);
+    assert.equal(p4.sevenThemes.tatAchAxisPreserved, true);
+    assert.ok(p4.sevenThemes.themesById.strengths_vulnerabilities.contractAxisIds.includes('SYNTH-AX-07'));
+    assert.ok(p4.sevenThemes.themesById.strengths_vulnerabilities.axisIds.includes('tat_ach'));
+
+    // 1c. Static summaryLinesVi (no count interpolation) + neutral/mixed separated from supporting/countervailing
+    const digestA = 'a'.repeat(64);
+    const digestB = 'b'.repeat(64);
+    const digestC = 'c'.repeat(64);
+    const digestD = 'd'.repeat(64);
+    const mixedEvidence = [
+        { unitId: 'P2:tu_vi:menh:1', homeFunctionId: 'menh', starId: 'tu_vi', hostCategory: 'chinh_tinh', sourcePolarity: 'favourable', contentDigest: digestA },
+        { unitId: 'P2:kinh_duong:menh:1', homeFunctionId: 'menh', starId: 'kinh_duong', hostCategory: 'phu_tinh', sourcePolarity: 'unfavourable', contentDigest: digestB },
+        { unitId: 'P2:van_xuong:menh:1', homeFunctionId: 'menh', starId: 'van_xuong', hostCategory: 'phu_tinh', sourcePolarity: 'neutral', contentDigest: digestC },
+        { unitId: 'P2:thien_khoi:menh:1', homeFunctionId: 'menh', starId: 'thien_khoi', hostCategory: 'phu_tinh', sourcePolarity: 'mixed', contentDigest: digestD },
+    ];
+    const castChart = normalizedChartCastOf({ ...BIRTH_1990, name: '' }).chart;
+    const mixedThemes = buildControlledSevenThemesSynthesis({
+        chart: castChart,
+        birth: BIRTH_1990,
+        evidenceIndex: mixedEvidence,
+        axes6Plus1: buildSixPlusOneAxesGeometry(castChart),
+        authority: liveAuthority,
+    });
+    const pers = mixedThemes.themesById.personality_behavior;
+    assert.ok(pers.supportingEvidenceIds.includes('P2:tu_vi:menh:1'));
+    assert.ok(!pers.supportingEvidenceIds.includes('P2:van_xuong:menh:1'));
+    assert.ok(!pers.supportingEvidenceIds.includes('P2:thien_khoi:menh:1'));
+    assert.ok(pers.countervailingEvidenceIds.includes('P2:kinh_duong:menh:1'));
+    assert.ok(!pers.countervailingEvidenceIds.includes('P2:van_xuong:menh:1'));
+    assert.ok(!pers.countervailingEvidenceIds.includes('P2:thien_khoi:menh:1'));
+    assert.deepEqual(pers.neutralOrMixedEvidenceIds, ['P2:van_xuong:menh:1', 'P2:thien_khoi:menh:1']);
+    assert.equal(pers.counts.neutralOrMixed, 2);
+    for (const line of pers.summaryLinesVi) {
+        assert.doesNotMatch(line, /\b\d+\s+(?:chỉ dấu|điểm|cổng)/u, 'summaryLinesVi must be static templates without dynamic counts');
+    }
+    assert.deepEqual(datedEventProblems(mixedThemes), []);
+
+    // 1d. SELECTION_TRACE_INCOMPLETE scan in palaces[].groups.unresolved & unknownPropagation.items
+    const tamperedPalaces = structuredClone(syn.palaces);
+    tamperedPalaces[0].groups.unresolved.push({ kind: 'SELECTION_TRACE_INCOMPLETE', starId: 'tu_vi' });
+    const traceSummary = buildD4TraceableSummary({
+        palaces: tamperedPalaces,
+        evidenceIndex: syn.wholeChart.evidenceIndex,
+        unresolvedAndCountervailing: syn.wholeChart.unresolvedAndCountervailing,
+        d4Entailment: syn.wholeChart.d4Entailment,
+        axes6Plus1: syn.wholeChart.axes6Plus1,
+        authority: liveAuthority,
+    });
+    assert.equal(traceSummary.status, 'WITHHELD_INCOMPLETE_TRACE');
+    assert.equal(traceSummary.traceStatus, 'INCOMPLETE_TRACE');
+
+    const traceThemes = buildControlledSevenThemesSynthesis({
+        chart: castChart,
+        palaces: tamperedPalaces,
+        evidenceIndex: syn.wholeChart.evidenceIndex,
+        authority: liveAuthority,
+    });
+    assert.equal(traceThemes.status, 'INCOMPLETE_TRACE');
+    assert.equal(traceThemes.traceStatus, 'INCOMPLETE_TRACE');
+    assert.deepEqual(traceThemes.themesById.personality_behavior.supportingEvidenceIds, []);
+    assert.deepEqual(traceThemes.themesById.personality_behavior.neutralOrMixedEvidenceIds, []);
+
+    const unknownTraceThemes = buildControlledSevenThemesSynthesis({
+        chart: castChart,
+        evidenceIndex: mixedEvidence,
+        unknownPropagation: { items: [{ code: 'SELECTION_TRACE_INCOMPLETE', functionId: 'menh' }] },
+        authority: liveAuthority,
+    });
+    assert.equal(unknownTraceThemes.status, 'INCOMPLETE_TRACE');
+
+    // 1e. Tampered (unitId, contentDigest) or claimDigest fails closed WITHHELD_TRACEABILITY_ERROR
+    const badDigestThemes = buildControlledSevenThemesSynthesis({
+        chart: castChart,
+        evidenceIndex: [{ unitId: 'P2:tu_vi:menh:1', homeFunctionId: 'menh', contentDigest: 'not-a-sha256' }],
+        authority: liveAuthority,
+    });
+    assert.equal(badDigestThemes.ok, false);
+    assert.equal(badDigestThemes.status, 'WITHHELD_TRACEABILITY_ERROR');
+    assert.equal(badDigestThemes.traceStatus, 'INCOMPLETE_CLAIM_TRACE');
+
+    const bridgeC = buildD4EntailmentBridge({
+        chart: castChart,
+        evidenceIndex: mixedEvidence,
+        axes6Plus1: buildSixPlusOneAxesGeometry(castChart),
+        unresolvedAndCountervailing: syn.wholeChart.unresolvedAndCountervailing,
+        authority: liveAuthority,
+    });
+    const badBridgeC = structuredClone(bridgeC);
+    badBridgeC.bridgeC_releasedIdentityLinkage.claims.push({
+        claimId: 'claim:released:P2:tu_vi:menh:1',
+        claimDigest: 'f'.repeat(64),
+        unitId: 'P2:tu_vi:menh:1',
+        contentDigest: 'e'.repeat(64), // disagrees with mixedEvidence digestA
+    });
+    const bridgeTamperedThemes = buildControlledSevenThemesSynthesis({
+        chart: castChart,
+        evidenceIndex: mixedEvidence,
+        d4Entailment: badBridgeC,
+        authority: liveAuthority,
+    });
+    assert.equal(bridgeTamperedThemes.ok, false);
+    assert.equal(bridgeTamperedThemes.status, 'WITHHELD_TRACEABILITY_ERROR');
+
+    // 1e-F01: Forged 64-hex claimDigest in bridgeC.claims or malformed item.claimDigest in evidenceIndex must fail closed
+    const forgedBridgeCClaimDigest = structuredClone(syn.wholeChart.d4Entailment);
+    forgedBridgeCClaimDigest.bridgeC_releasedIdentityLinkage.claims[0].claimDigest = '0'.repeat(64);
+    const f01BridgeSum = buildD4TraceableSummary({
+        palaces: syn.palaces,
+        evidenceIndex: syn.wholeChart.evidenceIndex,
+        unresolvedAndCountervailing: syn.wholeChart.unresolvedAndCountervailing,
+        d4Entailment: forgedBridgeCClaimDigest,
+        axes6Plus1: syn.wholeChart.axes6Plus1,
+        authority: liveAuthority,
+    });
+    assert.equal(f01BridgeSum.status, 'WITHHELD_TRACEABILITY_ERROR');
+    assert.equal(f01BridgeSum.traceStatus, 'INCOMPLETE_CLAIM_TRACE');
+
+    const badItemClaimEvidence = structuredClone(mixedEvidence);
+    badItemClaimEvidence[0].claimDigest = 'not-valid-hex';
+    const f01ItemClaimSum = buildD4TraceableSummary({
+        evidenceIndex: badItemClaimEvidence,
+        authority: liveAuthority,
+    });
+    assert.equal(f01ItemClaimSum.status, 'WITHHELD_TRACEABILITY_ERROR');
+    assert.equal(f01ItemClaimSum.traceStatus, 'INCOMPLETE_CLAIM_TRACE');
+
+    // 1e-F02: Empty/null unitId or contentDigest in palaceCountervailingGroups or chartWideCountervailingPairs must fail closed (never silently dropped)
+    const f02GroupSum = buildD4TraceableSummary({
+        authority: liveAuthority,
+        evidenceIndex: mixedEvidence.slice(0, 2),
+        unresolvedAndCountervailing: {
+            palaceCountervailingGroups: [{
+                groupId: 'grp:menh',
+                functionId: 'menh',
+                sides: {
+                    favourable: [{ unitId: 'P2:tu_vi:menh:1', contentDigest: digestA }, { unitId: '', contentDigest: null }],
+                    unfavourable: [{ unitId: 'P2:kinh_duong:menh:1', contentDigest: digestB }],
+                },
+            }],
+        },
+    });
+    assert.equal(f02GroupSum.status, 'WITHHELD_TRACEABILITY_ERROR');
+    assert.equal(f02GroupSum.traceStatus, 'INCOMPLETE_CLAIM_TRACE');
+
+    const f02WideSum = buildD4TraceableSummary({
+        authority: liveAuthority,
+        evidenceIndex: mixedEvidence.slice(0, 2),
+        unresolvedAndCountervailing: {
+            palaceCountervailingGroups: [],
+            chartWideCountervailingPairs: [{
+                pairId: 'pair:tampered',
+                favourable: { unitId: '', contentDigest: digestA },
+                countervailing: { unitId: 'P2:kinh_duong:menh:1', contentDigest: digestB },
+            }],
+        },
+    });
+    assert.equal(f02WideSum.status, 'WITHHELD_TRACEABILITY_ERROR');
+    assert.equal(f02WideSum.traceStatus, 'INCOMPLETE_CLAIM_TRACE');
+
+    // 1e-F03: Orphan unitId in palaces[].evidence or bridgeC.claims absent from evidenceIndex must fail closed
+    const orphanPalaceEvidence = [{
+        functionId: 'menh',
+        evidence: [{ unitId: 'P2:orphan_absent:menh:1', contentDigest: digestA }],
+        groups: { unresolved: [] },
+    }];
+    const f03OrphanPalaceThemes = buildControlledSevenThemesSynthesis({
+        chart: castChart,
+        palaces: orphanPalaceEvidence,
+        evidenceIndex: mixedEvidence,
+        authority: liveAuthority,
+    });
+    assert.equal(f03OrphanPalaceThemes.ok, false);
+    assert.equal(f03OrphanPalaceThemes.status, 'WITHHELD_TRACEABILITY_ERROR');
+    assert.equal(f03OrphanPalaceThemes.traceStatus, 'INCOMPLETE_CLAIM_TRACE');
+
+    const orphanBridgeC = structuredClone(bridgeC);
+    orphanBridgeC.bridgeC_releasedIdentityLinkage.claims.push({
+        claimId: 'claim:released:P2:orphan_bridge:menh:1',
+        claimDigest: 'f'.repeat(64),
+        unitId: 'P2:orphan_bridge:menh:1',
+        contentDigest: digestA,
+    });
+    const f03OrphanBridgeThemes = buildControlledSevenThemesSynthesis({
+        chart: castChart,
+        evidenceIndex: mixedEvidence,
+        d4Entailment: orphanBridgeC,
+        authority: liveAuthority,
+    });
+    assert.equal(f03OrphanBridgeThemes.ok, false);
+    assert.equal(f03OrphanBridgeThemes.status, 'WITHHELD_TRACEABILITY_ERROR');
+    assert.equal(f03OrphanBridgeThemes.traceStatus, 'INCOMPLETE_CLAIM_TRACE');
+
+    // 1f. calendarUncertain || hourUncertain clears public evidence arrays cleanly
+    const uncertainThemes = buildControlledSevenThemesSynthesis({
+        chart: castChart,
+        evidenceIndex: mixedEvidence,
+        calendarUncertain: true,
+        hourUncertain: true,
+        authority: liveAuthority,
+    });
+    assert.equal(uncertainThemes.status, 'UNRESOLVED_CALENDAR_OR_HOUR');
+    assert.equal(uncertainThemes.publicEvidenceClearedForUncertainty, true);
+    for (const theme of uncertainThemes.themes) {
+        assert.deepEqual(theme.supportingEvidenceIds, []);
+        assert.deepEqual(theme.countervailingEvidenceIds, []);
+        assert.deepEqual(theme.neutralOrMixedEvidenceIds, []);
+    }
+    const uncertainSum = buildD4TraceableSummary({
+        palaces: syn.palaces,
+        evidenceIndex: syn.wholeChart.evidenceIndex,
+        unresolvedAndCountervailing: syn.wholeChart.unresolvedAndCountervailing,
+        d4Entailment: syn.wholeChart.d4Entailment,
+        axes6Plus1: syn.wholeChart.axes6Plus1,
+        calendarUncertain: true,
+        authority: liveAuthority,
+    });
+    assert.equal(uncertainSum.publicEvidenceClearedForUncertainty, true);
+    assert.deepEqual(uncertainSum.primaryStructuralThemes, []);
+    assert.deepEqual(uncertainSum.supportingEvidence, []);
+    assert.deepEqual(uncertainSum.mitigatingAggravatingConditions, []);
+    assert.deepEqual(uncertainSum.publicSummary, { availability: 'withheld', interpretation: null, method: 'NONE' });
+});
+
+test('Phase 5B 2: M6 bridge cleans stale NEVER_ACTIVATED_HOLD_PREFIXES while keeping D2/D4/D5/D7 inert & blocking untrusted runtime spoofs', () => {
+    const liveSync = deriveVerifiedLiveV3AuthoritySync().liveV3AuthoritySync;
+    assert.equal(liveSync.d2Activated, false);
+    assert.equal(liveSync.d4Activated, false);
+    assert.equal(liveSync.d5Activated, false);
+    assert.equal(liveSync.d7Activated, false);
+    assert.equal(liveSync.publication, 'WITHHELD');
+    assert.equal(liveSync.editorialRelease, 'WITHHELD');
+    assert.equal(liveSync.interpretationAllowed, false);
+    for (const k of ['d2', 'd4', 'd5', 'd7']) {
+        assert.equal(liveSync.liveDomainStatus[k], 'NOT_ADOPTED');
+        assert.equal(liveSync.effectiveDomainStatus[k], 'NOT_ADOPTED');
+    }
+
+    const spoofRuntime = {
+        activeDecisionIds: () => [
+            DK.D1,
+            DK.D2_STRUCT,
+            DK.D4_A,
+            'MDC-D4-SUMMARY/1#D4-SUMMARY-V1',
+            'MDC-D5-MENH-STRUCT/1#D5-MENH-STRUCT-V1',
+            'MDC-D7-ASSESS/1#D7-ASSESS-V1',
+            'MDC-D5/1#D5-VCD',
+            DK.D7_LN1,
+        ],
+    };
+    const spoofSync = deriveVerifiedLiveV3AuthoritySync(spoofRuntime).liveV3AuthoritySync;
+    assert.equal(spoofSync.syncStatus, 'SYNCED_WITH_UNVERIFIED_KEYS_STRIPPED');
+    assert.deepEqual(spoofSync.verifiedActiveDecisionIds, [DK.D1]);
+    assert.equal(spoofSync.rejectedUnverifiedDecisionKeys.length, 7);
+});
+
+test('Phase 5B 3: D5 Menh VCD structural geometry is strictly INERT/fail-closed without D5-MENH-STRUCT-V1, enforces NOT_APPLIED, dual Tuần/Triệt, and zero borrowing', () => {
+    const { cleanVcd, menhMarkerVcd, diMarkerVcd, nonVcd } = findRealMenhVcdCharts();
+    assert.ok(cleanVcd, 'must find real clean Menh VCD chart');
+    assert.ok(nonVcd, 'must find real non-VCD Menh chart');
+
+    const simD5 = createSimulatedAdoption({ decisions: [DK.D5_1A] });
+    const forgedD5Menh = { kind: 'b3-domain-contract-authority', decisions: [D5_MENH_STRUCT_V1_KEY] };
+    for (const auth of [null, undefined, {}, simD5, forgedD5Menh, liveAuthority]) {
+        const res = evaluateD5MenhStructuralGeometry(cleanVcd, auth);
+        assert.equal(res.schema, D5_MENH_STRUCT_SCHEMA);
+        assert.equal(res.decisionKey, D5_MENH_STRUCT_V1_KEY);
+        assert.equal(res.authorityActive, false);
+        assert.equal(res.status, 'UNRESOLVED_AUTHORITY');
+        assert.equal(res.borrowingStatus, 'WITHHELD_D5_S2');
+        assert.equal(res.borrowedStarsMutateOccupancy, false);
+        assert.equal(res.oppositeStemBorrowed, false);
+        assert.equal(res.brightnessAtEmptyBranch, 'NOT_EVALUATED');
+        assert.equal(res.proseAllowed, false);
+        assert.equal(res.publication, 'WITHHELD');
+        assert.equal(res.occupies.some((s) => s.category === 'chinh_tinh'), false);
+    }
+
+    // Shared core structural inspection (INERT) verifies NOT_APPLIED, dual Tuần/Triệt, and clean VCD zero-borrowing
+    const nonVcdGeom = inspectD5MenhStructuralGeometryInert(nonVcd);
+    assert.equal(nonVcdGeom.authorityActive, false);
+    assert.equal(nonVcdGeom.inert, true);
+    assert.equal(nonVcdGeom.status, 'NOT_APPLIED');
+    assert.equal(nonVcdGeom.reason, 'MENH_NOT_VO_CHINH_DIEU');
+    assert.equal(nonVcdGeom.proseAllowed, false);
+
+    const cleanGeom = inspectD5MenhStructuralGeometryInert(cleanVcd);
+    assert.equal(cleanGeom.status, 'ZERO_BORROWING_GEOMETRY_ONLY');
+    assert.equal(cleanGeom.isVcd, true);
+    assert.equal(cleanGeom.borrowedStarsMutateOccupancy, false);
+    assert.equal(cleanGeom.oppositeStemBorrowed, false);
+    assert.equal(cleanGeom.brightnessAtEmptyBranch, 'NOT_EVALUATED');
+    assert.equal(cleanGeom.proseAllowed, false);
+    assert.equal(cleanGeom.publication, 'WITHHELD');
+    assert.deepEqual(cleanGeom.borrowedStarIds, []);
+    const diMajors = new Set((cleanVcd.palaces.find((p) => p.functionId === 'thien_di')?.stars ?? [])
+        .filter((s) => s.category === 'chinh_tinh').map((s) => s.starId));
+    assert.ok(diMajors.size > 0, 'clean VCD opposite Thien Di has major stars');
+    for (const occ of cleanGeom.occupies) {
+        assert.equal(occ.borrowed, false);
+        assert.equal(diMajors.has(occ.starId), false, 'zero Thien Di major stars may enter Menh occupies[]');
+    }
+
+    const tuanTargetChart = menhMarkerVcd ?? (() => {
+        const clone = structuredClone(cleanVcd);
+        clone.palaces.find((p) => p.functionId === 'menh').isTuan = true;
+        return clone;
+    })();
+    const tuanTargetGeom = inspectD5MenhStructuralGeometryInert(tuanTargetChart);
+    assert.equal(tuanTargetGeom.status, 'UNRESOLVED');
+    assert.equal(tuanTargetGeom.reason, 'TUAN_TRIET_UNCERTAINTY');
+
+    const trietOppChart = diMarkerVcd ?? (() => {
+        const clone = structuredClone(cleanVcd);
+        clone.palaces.find((p) => p.functionId === 'thien_di').isTriet = true;
+        return clone;
+    })();
+    const trietOppGeom = inspectD5MenhStructuralGeometryInert(trietOppChart);
+    assert.equal(trietOppGeom.status, 'UNRESOLVED');
+    assert.equal(trietOppGeom.reason, 'TUAN_TRIET_UNCERTAINTY');
+});
+
+test('Phase 5B 4: temporalEvaluation passes authority to buildTemporalClauseReadiness & public temporal display fails closed on all boundary holds', () => {
+    // 4a. temporalEvaluation -> buildTemporalClauseReadiness authority propagation
+    const committed = { input: BIRTH_1990, chartDigest: chartDigest(castLocalChart(BIRTH_1990).normalizedChart), profile: LOCAL_PROFILE };
+    const evalNatal = prepareTemporalEvaluationNatal(committed);
+    const ctxNatal = prepareTemporalNatal(committed);
+    const evalReq = {
+        schemaVersion: 'b3.temporal-evaluation-request/1',
+        view: { date: BASE_VIEW.date, timezone: 'Asia/Ho_Chi_Minh' },
+        conventions: { yearBoundary: 'lunar_new_year', ageConvention: 'lunar_year_difference_plus_one' },
+    };
+    const withoutAuth = buildTemporalEvaluation(evalNatal.handle, evalReq);
+    const withAuth = buildTemporalEvaluation(evalNatal.handle, evalReq, { authority: liveAuthority });
+    const clauseWithout = withoutAuth.prose.gaps.find((g) => g.target === 'LUU_THAI_TUE').candidateClauses[0];
+    const clauseWith = withAuth.prose.gaps.find((g) => g.target === 'LUU_THAI_TUE').candidateClauses[0];
+    assert.equal(clauseWithout.pointerAuthorityAdoption, 'NOT_ADOPTED');
+    assert.equal(clauseWith.pointerAuthorityAdoption, 'OWNER_ADOPTED');
+    assert.equal(clauseWith.predicateReadiness, 'BLOCKED');
+    assert.equal(clauseWith.executionReadiness, 'DENIED');
+    assert.equal(clauseWith.publicationReadiness, 'WITHHELD');
+    const directReadiness = buildTemporalClauseReadiness(ctxNatal.handle, {
+        schemaVersion: 'b3.temporal-context-request/1',
+        periodKind: 'luu_thai_tue',
+        calculationProfileId: 'quanshu-ming-qing-year-branch-palace-v1',
+        sourceProfileId: 'P7-C-TAISUI',
+        view: BASE_VIEW,
+        conventions: { yearBoundary: 'lunar_new_year' },
+    }, 'P7-T01', null, liveAuthority);
+    assert.equal(directReadiness.pointerAuthorityAdoption, 'OWNER_ADOPTED');
+    const ctxCheck = buildTemporalContext(ctxNatal.handle, {
+        schemaVersion: 'b3.temporal-context-request/1',
+        periodKind: 'luu_thai_tue',
+        calculationProfileId: 'quanshu-ming-qing-year-branch-palace-v1',
+        sourceProfileId: 'P7-C-TAISUI',
+        view: BASE_VIEW,
+        conventions: { yearBoundary: 'lunar_new_year' },
+    });
+    assert.equal(ctxCheck.periodKind, 'luu_thai_tue');
+
+    // 4b. Public temporal display surface holds (held: true) across leapDay <= 15, hour === 23, hourUnknown, 1984 UTC+7/8, E-4b, unadopted D7-ASSESS-V1
+    const cases = [
+        ['clean-unadopted-d7-assess', BIRTH_1990, BASE_VIEW, 'D7_ASSESS_V1_NOT_ADOPTED'],
+        ['leapDay10', { day: 2, month: 7, year: 1990, hour: 8, gender: 1 }, BASE_VIEW, 'LEAP_MONTH_DAY_LE_15_HOLD'],
+        ['leapDay15', { day: 7, month: 7, year: 1990, hour: 8, gender: 1 }, BASE_VIEW, 'LEAP_MONTH_DAY15_SPLIT_CONFLICT'],
+        ['hour23', { ...BIRTH_1990, hour: 23 }, BASE_VIEW, 'DUAL_CANDIDATE_LATE_TY_BOUNDARY'],
+        ['hourUnknown', { day: 15, month: 6, year: 1990, hour: null, hourUnknown: true, gender: 1 }, BASE_VIEW, 'HOUR_UNKNOWN'],
+        ['year1984', BIRTH_1984, BASE_VIEW, 'CALENDAR_1984_UTC7_VS_UTC8_HOLD'],
+        ['e4b-feb04', BIRTH_1990, { date: { day: 4, month: 2, year: 2026 }, timezone: 'Asia/Ho_Chi_Minh' }, 'E4B_TET_VS_LAP_XUAN_HOLD'],
+    ];
+    for (const [label, birthInput, viewReq, expectedReason] of cases) {
+        const pub = evaluatePublicTemporalDisplaySurface(birthInput, viewReq, { authority: liveAuthority });
+        assert.equal(pub.decisionKey, D7_ASSESS_V1_KEY);
+        assert.equal(pub.d7AssessActive, false);
+        assert.equal(pub.held, true, `${label}: public surface must fail closed held: true`);
+        assert.equal(pub.availability, 'withheld', `${label}: availability withheld`);
+        assert.equal(pub.luuThaiTue, null, `${label}: luuThaiTue suppressed on public hold`);
+        assert.equal(pub.dv5Parallel, null, `${label}: dv5Parallel suppressed on public hold`);
+        assert.equal(pub.datedEventProblemsCount, 0);
+        assert.deepEqual(pub.filteredOutSurfaces, [...TEMPORAL_DISPLAY_FILTERED_OUT_SURFACES]);
+        assert.equal(pub.filteredOutSurfaces.length, 10);
+        assert.ok(pub.reasonCodes.includes(expectedReason), `${label}: reasonCodes includes ${expectedReason}`);
+        assert.deepEqual(datedEventProblems(pub), []);
+
+        const env = buildSharedTemporalIntelligenceEnvelope(birthInput, viewReq, { authority: liveAuthority });
+        assert.equal(env.temporalAssessment.publicSurfaceBoundary.held, true);
+        assert.equal(env.temporalAssessment.governance.datedEventProblemsCount, 0);
+    }
+});

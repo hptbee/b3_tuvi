@@ -1263,6 +1263,17 @@ function ElevenLayerReadingHub({
                 </span>
               </div>
 
+              {temporalModel.calendarUncertainty.boundaryDisclosures?.length > 0 && (
+                <ul className="hub-list" aria-label="Cảnh báo ranh giới lịch âm và múi giờ">
+                  {temporalModel.calendarUncertainty.boundaryDisclosures.map((item) => (
+                    <li key={item.id} className="hub-list-row">
+                      <span><strong>{item.titleVi}:</strong> {item.noticeVi}</span>
+                      <EpistemicBadge badgeId="unresolved" />
+                    </li>
+                  ))}
+                </ul>
+              )}
+
               <h4>Phân biệt phạm vi các tầng vận hạn</h4>
               <ul className="hub-period-status-grid">
                 {temporalModel.periodStatusLabels.map((row) => (
@@ -1290,7 +1301,11 @@ function ElevenLayerReadingHub({
                   </select>
                 </label>
               </div>
-              {temporalModel.luuThaiTue ? (
+              {temporalModel.calendarUncertainty.hasUncertainty ? (
+                <p className="hub-muted" role="status">
+                  Tọa độ Lưu Thái Tuế đang tạm giữ do dữ kiện lịch âm hoặc giờ sinh bất định.
+                </p>
+              ) : temporalModel.luuThaiTue ? (
                 <p className="hub-highlight-line" role="status">
                   <strong>Lưu Thái Tuế ({temporalModel.luuThaiTue.branch}):</strong> cung <strong>{temporalModel.luuThaiTue.palaceTitle}</strong> — {temporalModel.luuThaiTue.note}
                 </p>
@@ -1299,18 +1314,24 @@ function ElevenLayerReadingHub({
               )}
 
               <h4>Đối chiếu song song quy ước Đại Vận (không chọn một phái thắng)</h4>
-              <div className="hub-two-regime-grid">
-                <article className="hub-card">
-                  <h5>Quy ước cổ điển (Toàn Thư)</h5>
-                  <EpistemicBadge badgeId="school_specific" />
-                  <p>{temporalModel.daiVanParallel.classicalLabel}.</p>
-                </article>
-                <article className="hub-card">
-                  <h5>Quy ước đối chiếu hiện đại</h5>
-                  <EpistemicBadge badgeId="school_specific" />
-                  <p>{temporalModel.daiVanParallel.modernLabel}.</p>
-                </article>
-              </div>
+              {temporalModel.daiVanParallel.held ? (
+                <p className="hub-muted" role="status">
+                  {temporalModel.daiVanParallel.holdNoticeVi}
+                </p>
+              ) : (
+                <div className="hub-two-regime-grid">
+                  <article className="hub-card">
+                    <h5>Quy ước cổ điển (Toàn Thư)</h5>
+                    <EpistemicBadge badgeId="school_specific" />
+                    <p>{temporalModel.daiVanParallel.classicalLabel}.</p>
+                  </article>
+                  <article className="hub-card">
+                    <h5>Quy ước đối chiếu hiện đại</h5>
+                    <EpistemicBadge badgeId="school_specific" />
+                    <p>{temporalModel.daiVanParallel.modernLabel}.</p>
+                  </article>
+                </div>
+              )}
 
               <h4>Tiểu Vận — giữ trạng thái chưa mở</h4>
               <article className="hub-card hub-hold-card">
@@ -1412,6 +1433,20 @@ function ElevenLayerReadingHub({
                     </span>
                   </li>
                 ))}
+                {controlledSummary.standaloneTatAchAxis && (
+                  <li className="hub-axis-item">
+                    <strong>{controlledSummary.standaloneTatAchAxis.label}</strong>
+                    <span>
+                      {controlledSummary.standaloneTatAchAxis.palaceA
+                        ? `${controlledSummary.standaloneTatAchAxis.palaceA.majors.join(', ') || 'VCD'}`
+                        : '—'}
+                      {' · đối cung Phụ mẫu: '}
+                      {controlledSummary.standaloneTatAchAxis.palaceB
+                        ? `${controlledSummary.standaloneTatAchAxis.palaceB.majors.join(', ') || 'VCD'}`
+                        : '—'}
+                    </span>
+                  </li>
+                )}
                 {controlledSummary.thanOverlay && (
                   <li className="hub-axis-item hub-axis-item--than">
                     <strong>+1 Lớp phủ Thân</strong>
@@ -1443,6 +1478,12 @@ function ElevenLayerReadingHub({
                         }
                       />
                     </div>
+                    <p className="hub-muted">
+                      <strong>Phạm vi:</strong>{' '}
+                      {bucket.timingScope === 'TEMPORAL_BOUNDARY_ONLY'
+                        ? 'Ranh giới vận hạn (tách biệt với nhận định nguyên cục)'
+                        : 'Cấu trúc nguyên cục'}
+                    </p>
                     <ul className="hub-theme-facts">
                       {bucket.groundedFacts.map((fact, idx) => (
                         <li key={idx}>{fact}</li>
@@ -1459,7 +1500,8 @@ function ElevenLayerReadingHub({
                       <button
                         type="button"
                         className="secondary-button hub-theme-jump-btn"
-                        onClick={() => navigateToLayer(bucket.targetLayerId, bucket.targetPalaceId)}
+                        disabled={!bucket.targetPalaceId}
+                        onClick={() => bucket.targetPalaceId && navigateToLayer(bucket.targetLayerId, bucket.targetPalaceId)}
                       >
                         Mở {bucket.targetLayerShortLabel}{bucket.targetPalaceTitle ? ` · cung ${bucket.targetPalaceTitle}` : ''}
                       </button>

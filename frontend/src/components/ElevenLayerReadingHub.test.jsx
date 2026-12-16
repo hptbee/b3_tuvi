@@ -339,7 +339,8 @@ describe('Phase K — ElevenLayerReadingHub (11 layers, 3 schools, a11y, isolati
     await user.click(layerTabs[10]);
     const layer11Text = container.querySelector('.hub-layer-panel').textContent;
     expect(layer11Text).toContain('Hình học 6+1 trục chuẩn');
-    expect(layer11Text).toContain('Mệnh – Thiên di');
+    expect(layer11Text).toContain('Mệnh – Thân');
+    expect(layer11Text).toContain('Tật ách (trục đơn độc +1)');
     expect(layer11Text).toContain('+1 Lớp phủ Thân');
     expect(layer11Text).toContain('Không cộng trừ cát hung, không chấm điểm số');
   });
@@ -1201,5 +1202,86 @@ describe('WS-I — Product Integration, 4-Axis Lifecycle, Palace Interactions, T
     if (quanLocMajor) {
       expect(screen.getByText('SYN_QUAN_LOC_DERIVED')).toBeVisible();
     }
+  });
+
+  it('Phase 5B: Layer 10 suppresses luuThaiTue & daiVan decades on uncertainty, fixes classicalLabel, surfaces 1984/leapDay15/E-4b, and Layer 11 preserves tat_ach without menh fallback', async () => {
+    const user = userEvent.setup();
+    const { birth, chartData } = realChartFixture({ day: 4, month: 2, year: 1984, hour: 8, gender: 1, name: '' });
+    const uncertainBirth = { ...birth, hour: 23 };
+    const uncertainChartData = {
+      ...chartData,
+      lunarInfo: { ...chartData.lunarInfo, isLeapMonth: true, lunarDay: 15, solarYear: 1984 },
+      calendar: {
+        convention: 'b3-vietnamese-utc7/v1',
+        certainty: 'BOUNDARY_UNCERTAIN',
+        reason: 'LEAP_MONTH_DAY15_SPLIT_CONFLICT',
+        has1984Utc7VsUtc8Disclosure: true,
+        e4bDivergence: true,
+      },
+    };
+    const chartUncertain = mapChart(uncertainChartData);
+    const temporalHeld = buildTemporalDisplayModel(
+      chartUncertain,
+      'Ngọ',
+      uncertainChartData.calendar,
+      uncertainChartData.lunarInfo,
+      uncertainBirth,
+    );
+    expect(temporalHeld.calendarUncertainty.hasUncertainty).toBe(true);
+    expect(temporalHeld.calendarUncertainty.held).toBe(true);
+    expect(temporalHeld.luuThaiTue).toBeNull();
+    expect(temporalHeld.daiVanParallel.held).toBe(true);
+    expect(temporalHeld.daiVanParallel.decades).toEqual([]);
+    expect(temporalHeld.daiVanParallel.classicalLabel).toContain('cung kế cận');
+    expect(temporalHeld.daiVanParallel.classicalLabel).not.toContain('khởi từ số Cục tại cung Mệnh');
+    expect(temporalHeld.calendarUncertainty.has1984Utc7VsUtc8).toBe(true);
+    expect(temporalHeld.calendarUncertainty.hasLeapDay15).toBe(true);
+    expect(temporalHeld.calendarUncertainty.hasE4bBoundary).toBe(true);
+    expect(temporalHeld.calendarUncertainty.boundaryDisclosures).toHaveLength(3);
+
+    // Clear (non-uncertain) 1990 chart verifies normal Layer 10 classicalLabel & Layer 11 SYNTH-AX-01..07 alignment
+    const clean = realChartFixture();
+    const cleanChart = mapChart(clean.chartData);
+    const temporalClean = buildTemporalDisplayModel(cleanChart, 'Tí', clean.chartData.calendar, clean.chartData.lunarInfo, clean.birth);
+    expect(temporalClean.luuThaiTue?.branch).toBe('Tí');
+    expect(temporalClean.daiVanParallel.held).toBe(false);
+    expect(temporalClean.daiVanParallel.decades.length).toBeGreaterThan(0);
+    expect(temporalClean.daiVanParallel.classicalLabel).toContain('cung kế cận');
+    expect(temporalClean.daiVanParallel.classicalLabel).not.toContain('khởi từ số Cục tại cung Mệnh');
+
+    const summaryClean = buildControlledSummaryModel(cleanChart, makeReleasedResource(clean.chartData));
+    expect(summaryClean.axes.map((a) => a.contractAxisId)).toEqual([
+      'SYNTH-AX-01', 'SYNTH-AX-02', 'SYNTH-AX-03', 'SYNTH-AX-04', 'SYNTH-AX-05', 'SYNTH-AX-06',
+    ]);
+    expect(summaryClean.standaloneTatAchAxis.contractAxisId).toBe('SYNTH-AX-07');
+    expect(summaryClean.axes6Plus1).toHaveLength(7);
+    expect(summaryClean.tatAchAxisPreserved).toBe(true);
+    const strengthBucket = summaryClean.thematicBuckets.find((b) => b.backendThemeId === 'strengths_vulnerabilities');
+    expect(strengthBucket.contractAxisIds).toContain('SYNTH-AX-07');
+    expect(strengthBucket.axisIds).toContain('tat_ach');
+    const temporalBucket = summaryClean.thematicBuckets.find((b) => b.backendThemeId === 'life_period_tendencies');
+    expect(temporalBucket.timingScope).toBe('TEMPORAL_BOUNDARY_ONLY');
+
+    // Missing target palace in chart must yield targetPalaceId: null (NO silent menhId fallback)
+    const partialChart = structuredClone(cleanChart);
+    const qlPos = summaryClean.thematicBuckets.find((b) => b.backendThemeId === 'career_development')?.targetPalaceId;
+    if (qlPos) delete partialChart.palaces[qlPos];
+    const partialSummary = buildControlledSummaryModel(partialChart, makeReleasedResource(clean.chartData));
+    const careerPartial = partialSummary.thematicBuckets.find((b) => b.backendThemeId === 'career_development');
+    expect(careerPartial.targetPalaceId).toBeNull();
+
+    // Render Layer 10 on uncertain 1984 + leapDay15 + E-4b chart and confirm notices render with zero internal IDs
+    const { container } = render(
+      <ElevenLayerReadingHub chartData={uncertainChartData} userInfo={uncertainBirth} />,
+    );
+    const layerTablist = screen.getByRole('tablist', { name: '11 tầng đọc lá số' });
+    await user.click(within(layerTablist).getByRole('tab', { name: /Vận Hạn/ }));
+    const panel = container.querySelector('.hub-layer-panel');
+    expect(panel.textContent).toContain('Lưu ý lịch năm 1984 (UTC+7 so với UTC+8)');
+    expect(panel.textContent).toContain('Lưu ý ngày 15 tháng nhuận âm lịch');
+    expect(panel.textContent).toContain('Lưu ý ranh giới Tết Âm lịch và tiết Lập Xuân (E-4b)');
+    expect(panel.textContent).toContain('Tọa độ Lưu Thái Tuế đang tạm giữ');
+    expect(panel.textContent).not.toMatch(RAW_INTERNAL_ID_RX);
+    expect(panel.textContent).not.toMatch(PRIVATE_PUBLIC_TEXT);
   });
 });
