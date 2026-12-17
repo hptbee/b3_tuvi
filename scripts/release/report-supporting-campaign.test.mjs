@@ -14,7 +14,7 @@ const mutate = change => {const copy = structuredClone(input); change(copy); ret
 import { SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS as RELEASED_CONTEXTUAL } from '../../backend/test/fixtures/supportingContextualRelease.mjs';
 const releasedIn = (star, palace) => RELEASED_CONTEXTUAL.filter(id => id.startsWith(`P2:${star}:${palace}:`));
 
-const SUPPORTING_CAMPAIGN_CANONICAL_UNITS = 1012;
+const SUPPORTING_CAMPAIGN_CANONICAL_UNITS = 1015;
 const SUPPORTING_CAMPAIGN_RELEASED_UNITS = 1010;
 const releasedSupportingInArtifact = input.v3Artifact.candidates.filter(
   c => c.publication === 'released' && input.catalog.some(s => s.starId === c.publicContent?.starId)

@@ -37,7 +37,7 @@
         "l3D5NonMutatingAndRLiteralOccupied": true,
         "l4TinhHeAntiConcatAndNoBlind720": true,
         "l5GovernsNeverOccupies": true,
-        "l6Catalog63ZeroReleasedAnd18Specs": true,
+        "l6Catalog63ZeroReleasedAnd27Specs": true,
         "l8VisualGraph12Nodes48EdgesAnd3Schools": true,
         "l9FourLayersSeparatedAndLiveD7Ln1Aware": true,
         "l10D4ANoHoldOnLiveButHeldOnDefault": true
@@ -53,8 +53,8 @@
         "servedContextualUnitCount": 75,
         "undeterminedContextualUnitCount": 8
       },
-      "liveSynthesisDigestSha256": "c0c0d0abbd293e0b151d43fc0f1c3518de0127df005b4810187008c43523d7a7",
-      "defaultSynthesisDigestSha256": "66f53780707391de01d28469a407f6a6895a14f0fe00568207af050fe7a823cc"
+      "liveSynthesisDigestSha256": "2f2996c7a00bff23bd01e60e645cd308ed27ba5b4e56a1d6ea75e84d7cfad850",
+      "defaultSynthesisDigestSha256": "58e1b055b3e16ad16c217a76eace0d1525912cabe38ed4df09e599642cae7c48"
     },
     "phaseG2_sixPairedAxesAndD4Upgrade": {
       "passed": true,
@@ -134,7 +134,7 @@
       "baseGoldenCorpusCount": 106,
       "biographicalPredictionClaimsUsed": false,
       "expertVerified": false,
-      "corpusPhase2DigestSha256": "3246c721a35ba518936c13c1cb5b84b76f30ec631d1feee782bd549540f4273b",
+      "corpusPhase2DigestSha256": "b481606b3805b00426bd81835c0e4bd8c7d38b43c29f51f6a5cfd9d3fb9a8efc",
       "dimensionStatuses": {
         "H01_SIXTY_TINH_HE_AND_VCD_AXES": {
           "passed": true,
@@ -151,7 +151,7 @@
           "metrics": {
             "catalog63Total": 63,
             "catalog63Released": 10,
-            "declarativeSpecCount": 18,
+            "declarativeSpecCount": 27,
             "pairFixturesVerified": 18,
             "flagshipFormationsVerified": 7
           }
@@ -234,7 +234,7 @@
             "forbiddenEvaluativeKeysCount": 0,
             "v3ReleasedUnitsCount": 1236,
             "v3ReleasedCellsCount": 1094,
-            "v3WithheldCheckedCount": 11,
+            "v3WithheldCheckedCount": 19,
             "v3WithheldLeakedCount": 0,
             "d4r3NarrowedCount": 6
           }
@@ -279,10 +279,10 @@
         "backendTestCountNonDecreasing": true,
         "allThreeMasterHandoffDocsExist": true
       },
-      "backendTestFileCount": 707,
+      "backendTestFileCount": 725,
       "publicToPrivateIsolationVerified": {
         "passed": true,
-        "scannedPublicFilesCount": 500,
+        "scannedPublicFilesCount": 506,
         "privateImportHits": []
       },
       "fileHygieneReports": [
@@ -303,7 +303,7 @@
           "under4500Lines": true,
           "pathLeakHit": false,
           "test1bBannedHits": [],
-          "sha256Lf": "4352d8b9984c841873ae4fda7a2e9df17fa9310a5bd7ce6aae767bd05c903277",
+          "sha256Lf": "e5fccd1863c7e17857477ee454daf8fea5dc9f4419ac99e20b87ef04ea028447",
           "passed": true
         },
         {
@@ -373,5 +373,5 @@
       ]
     }
   },
-  "artifactSha256": "acad28069ddbe23adfe3e3cdf191302837742ce42aa3fa8c33223441bfefdfa7"
+  "artifactSha256": "315f0235d90cb583b0abf0162897cdfedbba5777b7f041c670bf173f9d76b1fd"
 }

@@ -238,11 +238,11 @@ export function buildWave26ControlledSynthesisArtifact() {
             tenLive.levels.L5_TAM_PHUONG_TU_CHINH.governsNeverEqualsOccupies === true
             && tenLive.levels.L5_TAM_PHUONG_TU_CHINH.tptcConvertedToCoLocation === false
         ),
-        l6Catalog63ZeroReleasedAnd18Specs: (
+        l6Catalog63ZeroReleasedAnd27Specs: (
             tenLive.levels.L6_FORMATION_LIFECYCLE.catalog63Summary.totalCatalogEntries === 63
             && tenLive.levels.L6_FORMATION_LIFECYCLE.catalog63Summary.releasedCount >= 0
             && tenLive.levels.L6_FORMATION_LIFECYCLE.catalog63Summary.releasedCount <= 63
-            && tenLive.levels.L6_FORMATION_LIFECYCLE.declarativeSpecCount === 18
+            && tenLive.levels.L6_FORMATION_LIFECYCLE.declarativeSpecCount === 27
         ),
         l8VisualGraph12Nodes48EdgesAnd3Schools: (
             tenLive.levels.L8_TU_HOA_PHI_TINH_LAI_NHAN.phiTinhVisualGraph.nodeCount === 12

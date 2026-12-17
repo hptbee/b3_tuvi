@@ -61,7 +61,7 @@ describe('Anti 1 Wave 25 (A01-A10) — PR #968 Forensics & REVISIONS-33 Governed
     const packetRecords = JSON.parse(readV3Inputs(V3_LIBRARY, `${REPO_ROOT}/`).packet).records;
 
     const withheldIds = new Set(artifact.candidates.filter((c) => c.publication !== 'released').map((c) => c.candidateId));
-    assert.equal(withheldIds.size, 11);
+    assert.equal(withheldIds.size, 19);
     const withheldTexts = packetRecords
       .filter((r) => withheldIds.has(r.starId))
       .flatMap((r) => [...r.publicContent.paragraphs, r.publicContent.conditionVi])

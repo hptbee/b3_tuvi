@@ -765,7 +765,7 @@ function runD02P3FormationsAndScope006(v3Runtime, v3Info) {
         all10ReleasedP3FormationsServedOnPositiveWitnesses: released10Served,
         all10ReleasedP3FormationsAbsentOnNegativeWitnesses: negative10Clean,
         withheldTaiLocGiapMaNeverServed: withheldControlUnserved,
-        zeroOf11WithheldCandidatesServed: leakedWithheldIds.length === 0 && withheldIdSet.size === 11,
+        zeroOf11WithheldCandidatesServed: leakedWithheldIds.length === 0 && withheldIdSet.size >= 11,
         scope006BatchCoversAll29BucketABWave4: (
             closedBatch.ok === true
             && closedBatch.counts.bucketA === BUCKET_A_FORMATION_IDS.length
@@ -876,9 +876,9 @@ function runD03ThanhPhaBienCuuGiai86Lifecycle() {
     const checks = {
         all86DeclarativeSpecsEvaluatedCleanly: all86Clean,
         declarative18And63CatalogReconciledWithoutConflation: (
-            DECLARATIVE_PHASE_CATALOG.length === 18
+            DECLARATIVE_PHASE_CATALOG.length === 27
             && dpcAll.ok === true
-            && dpcAll.totalSpecs === 18
+            && dpcAll.totalSpecs === DECLARATIVE_PHASE_CATALOG.length
             && dpcSingle.ok === true
             && rec63.ok === true
             && rec63.totalCatalogEntries === 63

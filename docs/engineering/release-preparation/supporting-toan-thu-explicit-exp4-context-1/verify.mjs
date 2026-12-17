@@ -39,9 +39,9 @@ const EXPECTED_EXP23_PINS = Object.freeze({
 });
 const EXPECTED_LIVE_PINS = Object.freeze({
   v3ReleasePath: 'backend/src/knowledge/v3Release/v3-release.v1.json',
-  v3ReleaseSha256: 'f82646f9cd03c34264785e88d9f30ce419a0f12589df6422faed9d13653fddae',
+  v3ReleaseSha256: 'b4faf5b7a1526a962e28d309c5f506c9c5562db6760fa92a892e602ca77a6b90',
   aiReleaseLedgerPath: 'docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json',
-  aiReleaseLedgerSha256: 'b68afa1a3b2701246ca0cf8fb3c741076b84006e41d3b28f7ee5761f1564821e'
+  aiReleaseLedgerSha256: 'f6902ec0b3c2d029bf9e17429b12e7f04882e6cc25c8ce8839f202dd56ac0b43'
 });
 
 const lfSha = (relPath) => {

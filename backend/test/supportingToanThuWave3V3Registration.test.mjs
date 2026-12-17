@@ -39,6 +39,8 @@ test('the three units are registered; all three Toàn Thư quyển 2 units are R
  const replacedOutsideRevisions=new Map([
   ['v3u-TTM6bWVuaDp0aGF0X3NhdDoxOQ','fbcde21cba9928c4701e41e85889077dc4fe5297156273c81e62b885cba8445f'], // M3:menh:that_sat:19 isolated successor (OD-THAT-SAT-19-ISOLATED-01)
   ['v3u-UDI6dHVfdmk6cXVhbl9sb2M6MQ','d8d2e6e1dac3d40ad12296c87cdc089b4d225b54e3015b97c82da126a641b363'], // P2:tu_vi:quan_loc:1 Phase B3 r2 successor (quan-loc-tu-vi-r2-cohort)
+  ['v3u-UDI6dGhhdF9zYXQ6cXVhbl9sb2M6MQ','d94afc5739bb4d6a2cd555a83687cbd0264af41e78c7aaf836d8898185028f88'], // P2:that_sat:quan_loc:1 Phase 5D r2 successor (quan-loc-that-sat-1-r2-cohort)
+  ['v3u-UDI6dGhhaV9hbTpxdWFuX2xvYzox','e9f1c7cfc5cb28b9ac3628fbec42305abc52698410fbecd6cac055d43392a9e3'], // P2:thai_am:quan_loc:1 Phase 5D r2 successor (quan-loc-thai-am-1-r2-cohort)
  ]);
  for(const b of baseline.records){
   if(revisedIds.has(b.starId))continue;

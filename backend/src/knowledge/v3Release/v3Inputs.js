@@ -1395,17 +1395,17 @@ export const V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS=Object.freeze([Object.freeze({
 }),Object.freeze({
  cohortId:'quan-loc-that-sat-1-r2-cohort',
  cohort:'docs/engineering/release-preparation/quan-loc-that-sat-1-r2-cohort/candidates.authored.json',
- cohortSha256:'ab508c6b8df9b8d16cd7fabf56451a09a005a06446c23a6628c00ef5beab6445',
+ cohortSha256:'664fe875037a93fc17b0360044e5fac703a4e5044c48471cf7c5188b5427cffd',
  unitId:'P2:that_sat:quan_loc:1',
  baseDigest:'4a3caea1364c9c8b9cd7fc5a239731699a4207fbbea5e162de7bca0557276b6b',
- contentDigest:'c1c8186274b282afa5f70005a659ae6f0f5a30aa21f28bc15f81c4ed654c76a1'
+ contentDigest:'d94afc5739bb4d6a2cd555a83687cbd0264af41e78c7aaf836d8898185028f88'
 }),Object.freeze({
  cohortId:'quan-loc-thai-am-1-r2-cohort',
  cohort:'docs/engineering/release-preparation/quan-loc-thai-am-1-r2-cohort/candidates.authored.json',
- cohortSha256:'ec7b8053350b0a203a66f25174e96fe81f278167c28d606d60c87e353ae56601',
+ cohortSha256:'a2a82576ba017d4349b5c5bdc9140fbadb4d25126b2f0a8480dcde86648a8a0d',
  unitId:'P2:thai_am:quan_loc:1',
  baseDigest:'a3ae38b3f116f3067b9edcab2eed7187f43900f3e5ef7513d25e527f51c06928',
- contentDigest:'c15ca14f3dad4a43d98657371a6340d12870e7d783b3197c5a08192aba70ffec'
+ contentDigest:'e9f1c7cfc5cb28b9ac3628fbec42305abc52698410fbecd6cac055d43392a9e3'
 })]);
 // Tài Bạch batch 2: four solo openings registered together WITHHELD, pinned the same way as batch 1.
 export const V3_TAI_BACH_BATCH2_REGISTRATION=Object.freeze({

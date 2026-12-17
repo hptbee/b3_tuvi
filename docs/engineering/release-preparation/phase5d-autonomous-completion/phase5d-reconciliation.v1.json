@@ -24,12 +24,12 @@
   },
   "livePins": {
     "v3ReleasePath": "backend/src/knowledge/v3Release/v3-release.v1.json",
-    "v3ReleaseLfSha256": "f82646f9cd03c34264785e88d9f30ce419a0f12589df6422faed9d13653fddae",
+    "v3ReleaseLfSha256": "b4faf5b7a1526a962e28d309c5f506c9c5562db6760fa92a892e602ca77a6b90",
     "aiReleaseLedgerPath": "docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json",
-    "aiReleaseLedgerLfSha256": "b68afa1a3b2701246ca0cf8fb3c741076b84006e41d3b28f7ee5761f1564821e",
-    "wave12ReportDigest": "2f7bff6d1f232bb6bc308f181bceb18fdfc541c80ff4edb215de0b7a8d56fe0e",
-    "wave24Sha256": "540d366e12bf351a9c91fbf688d830f21a8215d93725986ca5e2ebe0795ce6e4",
-    "wave25Sha256": "455e7603ade09ef7bb54ec51ba54dde085bebbc3bf43e5d837219d8371a6ff47"
+    "aiReleaseLedgerLfSha256": "f6902ec0b3c2d029bf9e17429b12e7f04882e6cc25c8ce8839f202dd56ac0b43",
+    "wave12ReportDigest": "639f2ed861505eaf82c5406c543c1a9cf9463eb5d3491e7a54cd12591930cd05",
+    "wave24Sha256": "0dca2a6fb732b2bfa0acc70fba5e905899c6bc2ecf1abee7a85bbf96baa06564",
+    "wave25Sha256": "c368f40a75da90b225c1d2951383120b90b8d92c9b62cf4c9cb43a90b4764625"
   },
   "actionableEditorialBundles": [
     {
@@ -69,9 +69,9 @@
       "unitId": "P2:that_sat:quan_loc:1",
       "token": "v3u-UDI6dGhhdF9zYXQ6cXVhbl9sb2M6MQ",
       "cohort": "quan-loc-that-sat-1-r2-cohort",
-      "contentDigest": "c1c8186274b282afa5f70005a659ae6f0f5a30aa21f28bc15f81c4ed654c76a1",
+      "contentDigest": "d94afc5739bb4d6a2cd555a83687cbd0264af41e78c7aaf836d8898185028f88",
       "sourceRevision": "cf6cd022fc709900efff3d302a26c0a1a44992659d5d75b8eaabaddbc8a8e804",
-      "editorialVersion": "ee38d630673a4b3a41de3a9590bbb4848ea0e9be1de5437122195592d8884747",
+      "editorialVersion": "b7ed6a5854179690ed98029e4958b2c15e12436c21f449e6ef7cd0f9a3209d61",
       "publication": "withheld",
       "preReview": "PRE_REVIEW_PASS",
       "releaseGate": "REVIEW_BLOCKED (awaiting genuine gemini-4-carbon-high session)"
@@ -80,9 +80,9 @@
       "unitId": "P2:thai_am:quan_loc:1",
       "token": "v3u-UDI6dGhhaV9hbTpxdWFuX2xvYzox",
       "cohort": "quan-loc-thai-am-1-r2-cohort",
-      "contentDigest": "c15ca14f3dad4a43d98657371a6340d12870e7d783b3197c5a08192aba70ffec",
+      "contentDigest": "e9f1c7cfc5cb28b9ac3628fbec42305abc52698410fbecd6cac055d43392a9e3",
       "sourceRevision": "8452b6fb59d8988d1bd8a1cbda7047b71453d792f8d68529220a78f534919604",
-      "editorialVersion": "24e4dd7cb7d36710e3b4af0fab69d4ccbc11b6f31e79dcaa65033078778d38a0",
+      "editorialVersion": "d2002392bdeb5212e5c6594ac02243faa9daa6a3a37e75742e0b167be9a7be6a",
       "publication": "withheld",
       "preReview": "PRE_REVIEW_PASS",
       "releaseGate": "REVIEW_BLOCKED (awaiting genuine gemini-4-carbon-high session)"

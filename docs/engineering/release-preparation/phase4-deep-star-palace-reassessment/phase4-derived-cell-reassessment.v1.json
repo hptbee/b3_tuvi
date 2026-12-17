@@ -21,7 +21,7 @@
   "definiteFutureEventPredictionsAllowed": false,
   "tanBienPolicyEnforced": "OD-SRC-TB-01_ZERO_NEW_TAN_BIEN_TEXT",
   "inputArtifactPins": {
-    "v3ReleaseSha256": "2164e9a5058dac127b73be801241df2ca9e9795375b0f8d6af827ff032ddbec8",
+    "v3ReleaseSha256": "b4faf5b7a1526a962e28d309c5f506c9c5562db6760fa92a892e602ca77a6b90",
     "wave19SuccessorV2Sha256": "cf0b21a577883ad369d174b4e12ebcf58e5cf0a5eb2520355c84ff917ec74076",
     "gated184Sha256": "bac1b76a7862caafa12dd770eb60ca1526fb003526c1b0091a0007e58d808572",
     "chinhTinhFinal13Sha256": "b761b3063d39bbb17a1e8ab21a9cd21cf4cfeb6c9ae4b2ceca07fa5d5ecb5a2e",
@@ -33,9 +33,9 @@
     "exp23SourceEvidenceSha256": "758cbe28b43270191d0d040b5487719b54e64c94a75a97918543f07292cb8799"
   },
   "liveBaselineCounts": {
-    "v3TotalCandidates": 1247,
+    "v3TotalCandidates": 1255,
     "v3ReleasedUnits": 1236,
-    "v3WithheldUnits": 11,
+    "v3WithheldUnits": 19,
     "majorCanonicalCells": 168,
     "majorExplicitCells": 160,
     "majorDerivedCells": 8,
@@ -33902,5 +33902,5 @@
       "runtimeStatus": "SUPPRESSED_BY_EXPLICIT_RULE_PRECEDENCE"
     }
   ],
-  "packageSha256": "0d11413d95f1ec855128c10eec4871a30475ca14477740aecd89f0ae79b17a87"
+  "packageSha256": "34d61e5c597c4fbf19c9994a6f7c854fec79a4568c0f2fbd7cd5dfe9fbbd5e61"
 }

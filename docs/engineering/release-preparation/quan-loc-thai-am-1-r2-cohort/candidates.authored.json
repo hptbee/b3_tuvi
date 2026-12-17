@@ -202,7 +202,7 @@
         "detailVi": "Đơn vị tách bạch hai vị trí Tý nhập miếu và Ngọ hãm địa theo đúng lời văn của cả mục Thái Âm lẫn mục Thiên Đồng, đồng thời mã hóa đầy đủ điều kiện loại trừ và trường hợp chưa xác định theo nhóm phụ tinh cung Quan Lộc; đơn vị còn lại của Thái Âm tại Quan Lộc vẫn được giữ nguyên độc lập.",
         "relationNoticeVi": "Đơn vị này được đặt song song với các câu liên quan của Thiên Đồng tại cung Quan Lộc mà không tự cộng trừ cát hung; trạng thái sáng tối ở Tý và Ngọ được kiểm tra riêng bằng bảng nguồn quyển 2.",
         "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép quyển 2, phần luận cung Quan Lộc, mục Thái Âm, mục Thiên Đồng và nhóm phụ tinh Quan Lộc.",
-        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
       },
       "sentenceMap": [
         {
@@ -224,7 +224,8 @@
             "P2-CONVENTIONS",
             "P2-PACKET",
             "P6-PRESENTATION"
-          ]
+          ],
+          "textPreview": "Lời luận chỉ áp dụng khi Thái Âm và Thiên Đồng cùng tọa thủ tại cung Quan Lộc, t"
         },
         {
           "field": "exclusionVi",
@@ -243,7 +244,8 @@
             "P1-CONVENTIONS",
             "P2-PACKET",
             "P6-PRESENTATION"
-          ]
+          ],
+          "textPreview": "Theo đầu dòng Thái Âm và dòng Thiên Đồng đồng cung tại Quan Lộc, nếu Thái Âm rơi"
         },
         {
           "field": "cautionVi",
@@ -253,7 +255,8 @@
             "J2-746",
             "P2-PACKET",
             "P6-PRESENTATION"
-          ]
+          ],
+          "textPreview": "Đây là nhận định truyền thống về khuynh hướng văn võ trong đường công danh theo "
         },
         {
           "field": "detailVi",
@@ -264,7 +267,8 @@
             "J2-746",
             "P2-PACKET",
             "P6-PRESENTATION"
-          ]
+          ],
+          "textPreview": "Đơn vị tách bạch hai vị trí Tý nhập miếu và Ngọ hãm địa theo đúng lời văn của cả"
         },
         {
           "field": "relationNoticeVi",
@@ -276,7 +280,8 @@
             "P1-RELATIONS",
             "P2-PACKET",
             "P6-PRESENTATION"
-          ]
+          ],
+          "textPreview": "Đơn vị này được đặt song song với các câu liên quan của Thiên Đồng tại cung Quan"
         },
         {
           "field": "attributionVi",
@@ -293,15 +298,17 @@
             "J2-763",
             "P2-PACKET",
             "P6-PRESENTATION"
-          ]
+          ],
+          "textPreview": "Tử Vi Đẩu Số Toàn Thư, bản chép quyển 2, phần luận cung Quan Lộc, mục Thái Âm, m"
         },
         {
           "field": "sourceDisclosureVi",
-          "sha256": "dbb2cc866fe117c576d73b6170071e53e5846fc409bf5316379bf4858a73936b",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
           "sourceIds": [
             "EDITORIAL-POLICY",
             "P6-PRESENTATION"
-          ]
+          ],
+          "textPreview": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gố"
         }
       ]
     }

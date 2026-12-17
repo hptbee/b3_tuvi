@@ -40,7 +40,9 @@ export function assertCurrentSupportingMerge(root,raw,artifact){
  const TD_TOKEN='v3u-UDI6dGhhaV9kdW9uZzpxdWFuX2xvYzox'; // replaced in place by r2 + REVISIONS-30 V3-QA-10 after 5bd73fd9
  const CM_RETIRED_TOKEN='v3u-UDI6Y3VfbW9uOnR1X3R1Yzox'; // subtractively withheld by OD-CU-MON-TU-TUC-RETIRE-01 once P2:cu_mon:tu_tuc:2 became eligible
  const THAT_SAT_19_TOKEN='v3u-TTM6bWVuaDp0aGF0X3NhdDoxOQ'; // replaced in place by isolated successor (OD-THAT-SAT-19-ISOLATED-01)
- const isChanged=id=>id===TD_TOKEN||id===CM_RETIRED_TOKEN||id===THAT_SAT_19_TOKEN||Boolean(raw.supersededByRecord?.has(id))||Boolean(raw.postReleaseBases?.has(id))
+ const TS_QL1_TOKEN='v3u-UDI6dGhhdF9zYXQ6cXVhbl9sb2M6MQ'; // replaced in place by Phase 5D r2 successor (quan-loc-that-sat-1-r2-cohort)
+ const TA_QL1_TOKEN='v3u-UDI6dGhhaV9hbTpxdWFuX2xvYzox'; // replaced in place by Phase 5D r2 successor (quan-loc-thai-am-1-r2-cohort)
+ const isChanged=id=>id===TD_TOKEN||id===CM_RETIRED_TOKEN||id===THAT_SAT_19_TOKEN||id===TS_QL1_TOKEN||id===TA_QL1_TOKEN||Boolean(raw.supersededByRecord?.has(id))||Boolean(raw.postReleaseBases?.has(id))
   ||(mainLedger.find(r=>r.starId===id)?.aiVerification?.length??0)!==(ledger.find(r=>r.starId===id)?.aiVerification?.length??0);
  containsExact(mainArtifact.filter(r=>!isChanged(r.candidateId)),artifact.candidates,'candidateId');
  containsExact(mainLedger.filter(r=>!isChanged(r.starId)),ledger,'starId');
@@ -48,7 +50,7 @@ export function assertCurrentSupportingMerge(root,raw,artifact){
   const effective=packet.find(row=>row.starId===old.starId),ledgerRow=ledger.find(row=>row.starId===old.starId);
   assert.ok(effective,old.starId);
   const wasUnreviewedWithheld=old.aiVerification.length===0&&ledgerRow.aiVerification.length>0;
-  if(!raw.supersededByRecord?.has(old.starId)&&!raw.postReleaseBases?.has(old.starId)&&old.starId!==TD_TOKEN&&old.starId!==THAT_SAT_19_TOKEN&&!wasUnreviewedWithheld){
+  if(!raw.supersededByRecord?.has(old.starId)&&!raw.postReleaseBases?.has(old.starId)&&old.starId!==TD_TOKEN&&old.starId!==THAT_SAT_19_TOKEN&&old.starId!==TS_QL1_TOKEN&&old.starId!==TA_QL1_TOKEN&&!wasUnreviewedWithheld){
    assert.deepEqual(identity(effective),identity(old),old.starId);
   }
   assert.deepEqual(identity(ledgerRow),identity(effective),old.starId);
