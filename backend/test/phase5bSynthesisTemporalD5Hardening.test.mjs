@@ -30,7 +30,7 @@ import {
     buildTemporalEvaluation,
     datedEventProblems,
 } from '../src/knowledge/semantics/interpretationV3/temporalEvaluation.js';
-import { buildTemporalClauseReadiness } from '../src/knowledge/semantics/interpretationV3/temporalClauseReadiness.js';
+import { buildTemporalClauseReadiness, validateTemporalClauseReadiness } from '../src/knowledge/semantics/interpretationV3/temporalClauseReadiness.js';
 import { castLocalChart, chartDigest, LOCAL_PROFILE } from '../src/knowledge/semantics/interpretationV3/preview/evaluate.js';
 import {
     D7_ASSESS_V1_KEY,
@@ -473,15 +473,83 @@ test('Phase 5B 4: temporalEvaluation passes authority to buildTemporalClauseRead
     assert.equal(clauseWith.predicateReadiness, 'BLOCKED');
     assert.equal(clauseWith.executionReadiness, 'DENIED');
     assert.equal(clauseWith.publicationReadiness, 'WITHHELD');
-    const directReadiness = buildTemporalClauseReadiness(ctxNatal.handle, {
+    const directReq = {
         schemaVersion: 'b3.temporal-context-request/1',
         periodKind: 'luu_thai_tue',
         calculationProfileId: 'quanshu-ming-qing-year-branch-palace-v1',
         sourceProfileId: 'P7-C-TAISUI',
         view: BASE_VIEW,
         conventions: { yearBoundary: 'lunar_new_year' },
-    }, 'P7-T01', null, { pointerAuthorityAdoption: clauseWith.pointerAuthorityAdoption });
+    };
+    const directReadiness = buildTemporalClauseReadiness(ctxNatal.handle, directReq, 'P7-T01', null, { authority: liveAuthority });
     assert.equal(directReadiness.pointerAuthorityAdoption, 'OWNER_ADOPTED');
+    assert.equal(directReadiness.predicateReadiness, 'BLOCKED');
+    assert.equal(directReadiness.executionReadiness, 'DENIED');
+    assert.equal(directReadiness.publicationReadiness, 'WITHHELD');
+    assert.equal(directReadiness.interpretation, null);
+    assert.equal(directReadiness.publicRelease, 'WITHHELD');
+    assert.equal(validateTemporalClauseReadiness(directReadiness, ctxNatal.handle, directReq, 'P7-T01', null, { authority: liveAuthority }).valid, true);
+
+    const directBaseline = buildTemporalClauseReadiness(ctxNatal.handle, directReq, 'P7-T01');
+    assert.equal(directBaseline.pointerAuthorityAdoption, undefined);
+    const forgedDirectCandidate = { ...structuredClone(directBaseline), pointerAuthorityAdoption: 'OWNER_ADOPTED' };
+    assert.equal(validateTemporalClauseReadiness(forgedDirectCandidate, ctxNatal.handle, directReq, 'P7-T01').valid, false);
+
+    // Forged caller-controlled pointerAuthorityAdoption option must be ignored on build and rejected by validator.
+    const forgedDirectOpt = { pointerAuthorityAdoption: 'OWNER_ADOPTED' };
+    assert.equal(buildTemporalClauseReadiness(ctxNatal.handle, directReq, 'P7-T01', null, forgedDirectOpt).pointerAuthorityAdoption, undefined);
+    assert.equal(validateTemporalClauseReadiness(directBaseline, ctxNatal.handle, directReq, 'P7-T01', null, forgedDirectOpt).valid, false);
+    assert.equal(validateTemporalClauseReadiness(forgedDirectCandidate, ctxNatal.handle, directReq, 'P7-T01', null, forgedDirectOpt).valid, false);
+    assert.equal(validateTemporalClauseReadiness(directReadiness, ctxNatal.handle, directReq, 'P7-T01', null, { authority: liveAuthority, pointerAuthorityAdoption: 'OWNER_ADOPTED' }).valid, false);
+
+    // Forged object, simulated adoption, Proxy, non-plain options, and hostile throwing getters fail closed.
+    const hostileGetterOpt = Object.defineProperty({}, 'authority', { enumerable: true, get() { throw new Error('hostile getter'); } });
+    const proxyAuthority = new Proxy(liveAuthority, {});
+    const proxyOptions = new Proxy({ authority: liveAuthority }, {
+        get() { throw new Error('hostile proxy get'); },
+        getOwnPropertyDescriptor() { throw new Error('hostile proxy descriptor'); },
+    });
+    const protoOptions = Object.create({ authority: liveAuthority });
+    for (const opt of [
+        { authority: { kind: 'b3-domain-contract-authority', decisions: ['MDC-D7/1#D7-LN1'] } },
+        { authority: createSimulatedAdoption({ decisions: [DK.D7_LN1] }) },
+        { authority: proxyAuthority },
+        proxyOptions,
+        hostileGetterOpt,
+        protoOptions,
+    ]) {
+        assert.equal(buildTemporalClauseReadiness(ctxNatal.handle, directReq, 'P7-T01', null, opt).pointerAuthorityAdoption, undefined);
+        assert.equal(validateTemporalClauseReadiness(forgedDirectCandidate, ctxNatal.handle, directReq, 'P7-T01', null, opt).valid, false);
+        const evalNeg = buildTemporalEvaluation(evalNatal.handle, evalReq, opt);
+        assert.equal(evalNeg.prose.gaps.find((g) => g.target === 'LUU_THAI_TUE').candidateClauses[0].pointerAuthorityAdoption, undefined);
+        assert.equal(evalNeg.evaluationId, withoutAuth.evaluationId);
+        const pubNeg = evaluatePublicTemporalDisplaySurface(BIRTH_1990, BASE_VIEW, opt);
+        assert.equal(pubNeg.held, true);
+        assert.equal(pubNeg.d7AssessActive, false);
+        const envNeg = buildSharedTemporalIntelligenceEnvelope(BIRTH_1990, BASE_VIEW, opt);
+        assert.equal(envNeg.temporalAssessment.publicSurfaceBoundary.held, true);
+        const d5Neg = evaluateD5MenhStructuralGeometry(castLocalChart(BIRTH_1990).normalizedChart, opt);
+        assert.equal(d5Neg.authorityActive, false);
+        assert.equal(d5Neg.status, 'UNRESOLVED_AUTHORITY');
+        assert.equal(d5Neg.publication, 'WITHHELD');
+    }
+    assert.equal(evaluateD5MenhStructuralGeometry(castLocalChart(BIRTH_1990).normalizedChart, proxyAuthority).authorityActive, false);
+    for (const nonPlainOpt of [proxyOptions, protoOptions, ['authority'], 'OWNER_ADOPTED']) {
+        assert.equal(validateTemporalClauseReadiness(directBaseline, ctxNatal.handle, directReq, 'P7-T01', null, nonPlainOpt).valid, false);
+    }
+
+    // Genuine liveAuthority never lifts P7-T05.
+    const p7t05Req = { ...directReq, periodKind: 'annual_star', sourceProfileId: 'tan-bien-annual-ma-working-edition-v1', calculationProfileId: 'P7-C-T1-ANNUAL' };
+    const p7t05Direct = buildTemporalClauseReadiness(ctxNatal.handle, p7t05Req, 'P7-T05', 2, { authority: liveAuthority });
+    assert.equal(p7t05Direct.pointerAuthorityAdoption, undefined);
+    assert.equal(p7t05Direct.calculationReadiness, 'BLOCKED');
+    assert.equal(p7t05Direct.predicateReadiness, 'BLOCKED');
+    assert.equal(p7t05Direct.executionReadiness, 'DENIED');
+    assert.equal(p7t05Direct.publicationReadiness, 'WITHHELD');
+    assert.equal(p7t05Direct.interpretation, null);
+    assert.equal(p7t05Direct.publicRelease, 'WITHHELD');
+    assert.equal(validateTemporalClauseReadiness(p7t05Direct, ctxNatal.handle, p7t05Req, 'P7-T05', 2, { authority: liveAuthority }).valid, true);
+    assert.equal(validateTemporalClauseReadiness({ ...structuredClone(p7t05Direct), pointerAuthorityAdoption: 'OWNER_ADOPTED' }, ctxNatal.handle, p7t05Req, 'P7-T05', 2, { authority: liveAuthority }).valid, false);
     const ctxCheck = buildTemporalContext(ctxNatal.handle, {
         schemaVersion: 'b3.temporal-context-request/1',
         periodKind: 'luu_thai_tue',

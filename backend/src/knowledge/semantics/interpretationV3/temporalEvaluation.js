@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
-import { snapshotData } from '../plainSnapshot.js';
+import { isPlainRecord, ownData, snapshotData } from '../plainSnapshot.js';
 import { castLocalChart, chartDigest } from './preview/evaluate.js';
 import { prepareTemporalNatal, buildTemporalContext, buildProposedAnnualMa, temporalPreviewProfiles } from './temporalContext.js';
 import { buildTemporalClauseReadiness } from './temporalClauseReadiness.js';
@@ -346,14 +346,8 @@ function releasedTemporalUnitIds() {
     } catch { return null; }
 }
 function clauseReadiness(natal, request, candidateId, authority = null) {
-    const pointerAdoption = candidateId === 'P7-T01' && authority !== null
-        ? d7ConventionAdoption('LUU_THAI_TUE_QUANSHU_YEAR_BRANCH', 'NOT_ADOPTED', authority)
-        : 'NOT_ADOPTED';
-    const readinessOptions = pointerAdoption === 'OWNER_ADOPTED'
-        ? { pointerAuthorityAdoption: 'OWNER_ADOPTED' }
-        : null;
     try {
-        const x = buildTemporalClauseReadiness(natal.temporal, request, candidateId, null, readinessOptions);
+        const x = buildTemporalClauseReadiness(natal.temporal, request, candidateId, null, authority !== null ? { authority } : null);
         return { candidateId, ...(x.pointerAuthorityAdoption === 'OWNER_ADOPTED' ? { pointerAuthorityAdoption: 'OWNER_ADOPTED' } : {}), contractReadiness: x.contractReadiness, calculationReadiness: x.calculationReadiness, predicateReadiness: x.predicateReadiness,
             executionReadiness: x.executionReadiness, publicationReadiness: x.publicationReadiness, reasons: [...x.reasons] };
     } catch { return { candidateId, contractReadiness: 'UNAVAILABLE', calculationReadiness: 'BLOCKED', predicateReadiness: 'BLOCKED',
@@ -372,10 +366,17 @@ function proseOf(natal, r, thaiTueRequest, authority = null) {
 // Public (private-module) API
 // ---------------------------------------------------------------------------------------------------------------
 /** Deterministic structured evaluation. Throws only on an untrusted natal capability or an invalid request. */
+function safeAuthorityOption(options) {
+    if (!isPlainRecord(options)) return null;
+    const d = ownData(options, 'authority');
+    if (d.found) return d.data ? (d.value ?? null) : null;
+    return null;
+}
+
 export function buildTemporalEvaluation(handle, rawRequest, options = {}) {
     const natal = natals.get(handle);
     if (!natal) throw Error('UNTRUSTED_TEMPORAL_EVALUATION_NATAL');
-    const authority = options?.authority ?? null;
+    const authority = safeAuthorityOption(options);
     const r = requestOf(rawRequest);
     const contexts = temporalPreviewProfiles().map(profile => {
         const request = contextRequest(profile, r);

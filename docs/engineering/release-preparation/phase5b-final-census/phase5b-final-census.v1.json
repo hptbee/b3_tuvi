@@ -62,17 +62,18 @@
       },
       "finalIntegratedWs6": {
         "runner": "node backend/scripts/runTests.mjs (TEST_JOBS=2)",
-        "addedSuitesCount": 5,
+        "addedSuitesCount": 6,
         "addedSuites": [
           "test/phase5bFormationEngineCorrectness.test.mjs",
           "test/phase5bFormationLifecycleCompleteness.test.mjs",
           "test/supportingExp4AdditiveReadiness.test.mjs",
           "test/phase5bSynthesisTemporalD5Hardening.test.mjs",
-          "test/phase5bPerformanceAndCacheIsolation.test.mjs"
+          "test/phase5bPerformanceAndCacheIsolation.test.mjs",
+          "test/ownerWave5DecisionPackage.test.mjs"
         ],
-        "totalSuites": 550,
-        "completed": 550,
-        "passed": 548,
+        "totalSuites": 551,
+        "completed": 551,
+        "passed": 549,
         "failed": 2,
         "nonDeferredFailed": 0,
         "dockerDeferredFailed": 2,
@@ -94,23 +95,44 @@
       "testsTotal": 1933,
       "testsPassed": 1933,
       "eslint": "PASS",
-      "viteBuild": "PASS (982ms)"
+      "viteBuild": "PASS"
     },
     "cliAndGovernanceGates": {
-      "verifyLocalTest": "PASS (34/34)",
+      "verifyLocalTest": "PASS",
+      "trustRootsTest": "PASS (68/68)",
       "buildV3ReleaseCheck": "PASS",
       "checkStarLedgerAll": "PASS",
-      "reportSupportingCampaignTest": "PASS",
+      "reportSupportingCampaignTest": "PASS (13/13)",
       "buildChinhtinhCoverageCheck": "PASS",
-      "docsLinks": "PASS",
+      "phase5bFormationRemediationVerify": "PASS (9/9)",
+      "wave25TestCompletenessCheck": "PASS (551 registered: 428 unit, 123 integration, 13 serial)",
+      "wave25TestCompletenessLive": "PASS (1 promoted from historical lane=null)",
+      "docsLinks": "PASS (1998 markdown files)",
       "gitDiffCheck": "PASS"
     }
   },
+  "remediationPassF03F04F05": {
+    "f03Scope006AuthorityWiring": "v2ActiveStagedKeys() covers all 8 Scope-006 capability keys across MDC-SCOPE006-FORM/1 and /2; contracts.js registers MDC-SCOPE006-FORM/2 (30 contracts / 71 decision keys, INERT); evaluateScope006GatePolicy() and isScope006CapabilityAuthorized() enforce single-version conjunction with /2 default, 29-profile allowlist/digest pins (15 Cat-B, 14 Cat-C with 0 Cat-C entries in delegated allowlists), substantive Owner dependencies, and INERT production status.",
+    "f04TestDebtAndTrustRoots": "NEON-P5C-09 resolved in ownerWave5DecisionPackage.test.mjs preserving frozen Wave 5 docs byte-for-byte; registered in runTests.mjs (total 551 suites); unregistered audit completed (0 runtime/governance omissions in backend/test); fixed temporalClauseReadiness.js -> d7Temporal.js omission in scripts/trust/trust-roots.json and docs/planning/OD_M1_FINAL_DECISIONS.md.",
+    "f05TemporalAuthorityIntegrity": "Removed caller-controlled pointerAuthorityAdoption string trust from temporalClauseReadiness.js; derived adoption exclusively from verified authority capability via d7ConventionAdoption(); hardened validateTemporalClauseReadiness(), buildTemporalEvaluation(), sharedTemporalDisplay.js, and evaluateD5MenhStructuralGeometry() against forged options/Proxies/prototypes/hostile getters while keeping execution DENIED and publication WITHHELD.",
+    "scope005LiveAuthoritySnapshot": {
+      "mode": "OWNER_ADOPTION_V1_V2",
+      "adopted": true,
+      "v1Base": "57eee2073cd44fc8c19cfb8aad15f92f2804af3f",
+      "v2Base": "fd6c5e1ad851531c5b3273fdcfc70be535bb4759",
+      "activeKeysTotal": 54,
+      "activeKeysV2": 52,
+      "activeKeysV1": 2,
+      "activeContractsV2": 24,
+      "activeContractsV1": 2,
+      "unadoptedContracts": ["MDC-SCOPE006-FORM/1", "MDC-SCOPE006-FORM/2", "MDC-D4-SUMMARY/1", "MDC-D5-MENH-STRUCT/1", "MDC-D7-ASSESS/1"]
+    }
+  },
   "syncedAuditDigests": {
-    "wave12ReportDigest": "a1dbb10d942dd2d61c8ff14d83890c774f7acf37697edc14c6ac3bb662727b82",
-    "wave12CohortAuditDigest": "94a171f869c9365f4cb3d8d8041e9e55b89c450c18705186f779b7c1998a3670",
+    "wave12ReportDigest": "c3e5b9d459cab705de93a9b8500307c8a264cc6a8d83bc9bb228f4ddd8345de0",
+    "wave12CohortAuditDigest": "81849b1b4acfe9109bb447d4ce157d8f7d88c8898cde9e397b6569ac3596dff0",
     "wave24IntegrationArtifactSha256": "540d366e12bf351a9c91fbf688d830f21a8215d93725986ca5e2ebe0795ce6e4",
-    "wave25ReadinessArtifactSha256": "c1f0c10b752eab4e58140e602447585f4b857235bf405da044a9d26b9b44f35e"
+    "wave25ReadinessArtifactSha256": "e200fc108bdfd998614cece7b3e9479db89fc96102be61e8f7ee00ebce532532"
   },
   "performanceMetrics": {
     "phase5bPerformanceAndCacheIsolation": {
@@ -188,12 +210,12 @@
     "claimedReleasedDelta": 0
   },
   "statusDistinction": {
-    "IMPLEMENTED": "WS1..WS6 engineering remediations, 9-dimension formation lifecycle, EXP-4 preparation, D4/D5/temporal/11-layer hardening, perf & cache isolation, test debt closure.",
-    "TESTED": "548/550 backend suites PASS (2 Docker-deferred failures), 103/103 frontend files (1933/1933 tests) PASS, eslint & build PASS, CLI release/ledger/coverage/docs gates PASS, local HTTP & Playwright Chromium E2E PASS.",
-    "INERT": "MDC-SCOPE006-FORM/2 (30 CONTRACTS / 71 decision keys across contracts.js), D4-SUMMARY-V1, D5-MENH-STRUCT-V1, D7-ASSESS-V1, EXP-4 units (P2:huu_bat:menh:2, P2:huu_bat:menh:3, P2:ta_phu:no_boc:2), W3-W1-COMBO_57/58, and all new Wave 25/26 lifecycle/synthesis evaluators.",
+    "IMPLEMENTED": "WS1..WS6 + F01..F08 + SEC-01 integrated remediation: Carbon MDC-SCOPE006-FORM/2 (30 contracts / 71 decision keys in contracts.js, 15 Cat-B / 14 Cat-C, W3-W1-COMBO_57/58), Scope-006 /1 and /2 version-consistent fail-closed gate wiring, temporal/D5 Proxy & getter hardening, trust-roots registration, 9-dimension formation lifecycle, EXP-4 preparation, perf & cache isolation, and test debt closure.",
+    "TESTED": "Integrated PR #1100 + #1106 verified across 549/551 backend suites PASS (2 Docker-deferred failures), 103/103 frontend files (1933/1933 tests) PASS, eslint & build PASS, CLI release/ledger/coverage/trust-roots/Phase 5A-5C/Wave 25/doc-link gates PASS, local HTTP & Playwright Chromium E2E PASS.",
+    "INERT": "MDC-SCOPE006-FORM/1 & MDC-SCOPE006-FORM/2 (30 contracts / 71 decision keys in contracts.js), D4-SUMMARY-V1, D5-MENH-STRUCT-V1, D7-ASSESS-V1, EXP-4 units (P2:huu_bat:menh:2, P2:huu_bat:menh:3, P2:ta_phu:no_boc:2), W3-W1-COMBO_57/58, and all new Wave 25/26 lifecycle/synthesis evaluators.",
     "WITHHELD": "All newly prepared EXP-4 candidates, formation lifecycle prose, D4 public summaries, D5 borrowing, and D7 public temporal assessments remain WITHHELD pending editorial/Owner gates.",
     "RELEASED": "Unchanged canonical baseline (v3-release.v1.json untouched; claimedReleasedDelta: 0).",
-    "RUNTIME_AUTHORIZED": "Existing live Scope-004 decisions on V1_BASE/V2_BASE only; pending Scope-006/D4/D5/D7 contracts stay closed.",
+    "RUNTIME_AUTHORIZED": "Existing live Scope-005 authority (54 active keys: 52 V2 keys across AUTHORITY_V2.scope-001..005.json on V2_BASE fd6c5e1a... plus 2 V1 keys MDC-D8/1 and MDC-D8A/1 on V1_BASE 57eee207... across 24 V2 and 2 V1 active contracts); pending MDC-SCOPE006-FORM/1, version-ready /2, D4-SUMMARY-V1, D5-MENH-STRUCT-V1, and D7-ASSESS-V1 remain closed.",
     "SERVED": "Existing canonically released star/palace readings & authorized P3 peer formations served over local HTTP/UI with Cache-Control: no-store and 0 leaks.",
     "DEPLOYED": "NOT_RUN (Docker, staging, deployment, M0, and M1 DEFERRED per AGENTS.md)."
   }

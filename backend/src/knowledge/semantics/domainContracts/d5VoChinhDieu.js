@@ -6,6 +6,7 @@ import { getStarById, listCatalogStars } from '../../../engine/starCatalog.js';
 import { COMBINED_AUTHORITY_MODE, DECISION_LANES, activeDecisions, decisionLanes, inspectAuthority } from './authority.js';
 import { mainStarInventory } from './d8aScope.js';
 import { INTERPRETATION_HOLD, PUBLICATION, v2ActiveStagedKeys } from './d245Contracts.js';
+import { isPlainRecord, ownData } from '../plainSnapshot.js';
 import { DK } from './contracts.js';
 
 export const D5_MENH_STRUCT_V1_KEY = DK.D5_MENH_STRUCT_V1 ?? 'MDC-D5-MENH-STRUCT/1#D5-MENH-STRUCT-V1';
@@ -411,10 +412,15 @@ export function evaluateSharedVcdD51A(chart, authority = null) {
  *   `brightnessAtEmptyBranch: 'NOT_EVALUATED'`, `proseAllowed: false`, zero Thiên Di stars in Mệnh `occupies[]`).
  * - Returns `NOT_APPLIED` for non-VCD Mệnh; returns `UNRESOLVED` (`TUAN_TRIET_UNCERTAINTY`) when Tuần/Triệt sits on Mệnh or Thiên Di.
  */
+function safeAuthorityArg(authorityOrOpts) {
+    if (!isPlainRecord(authorityOrOpts)) return null;
+    const d = ownData(authorityOrOpts, 'authority');
+    if (d.found) return d.data ? (d.value ?? null) : null;
+    return authorityOrOpts;
+}
+
 export function evaluateD5MenhStructuralGeometry(chart, authorityOrOpts = null) {
-    const authority = authorityOrOpts && typeof authorityOrOpts === 'object' && ('authority' in authorityOrOpts)
-        ? authorityOrOpts.authority
-        : authorityOrOpts;
+    const authority = safeAuthorityArg(authorityOrOpts);
     const authorityActive = hasGenuineV2DecisionKey(authority, D5_MENH_STRUCT_V1_KEY);
 
     const menhMatches = palaceOf(chart, 'menh');

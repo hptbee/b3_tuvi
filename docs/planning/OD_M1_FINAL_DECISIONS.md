@@ -188,6 +188,7 @@ backend/src/knowledge/semantics/interpretationV3/ajvRuntime.js
 backend/src/knowledge/semantics/interpretationV3/palaceSuccessors.js
 backend/src/knowledge/semantics/interpretationV3/quanLocSuccessors.js
 backend/src/knowledge/semantics/interpretationV3/temporalEvaluation.js
+backend/src/knowledge/semantics/interpretationV3/temporalClauseReadiness.js
 backend/src/knowledge/semantics/interpretationV3/preview/temporalEvaluation.js
 backend/src/knowledge/semantics/interpretationV3/preview/temporalNatalOverlay.js
 backend/src/knowledge/semantics/starSystems60/sharedTinhHeRuntime.js

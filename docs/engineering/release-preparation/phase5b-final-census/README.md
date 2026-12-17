@@ -3,7 +3,7 @@
 - **Schema:** `b3.phase5b-final-census/1`
 - **Machine-readable census:** [phase5b-final-census.v1.json](phase5b-final-census.v1.json)
 - **Base `origin/main` SHA:** `ed133c7df43ff848b26796511cb1325f362fd775`
-- **Parallel Carbon session isolation:** `0` file overlaps with open PR `#1100` (`anti1/phase5c-domain-editorial-remediation`, 29 files).
+- **Phase 5B + 5C integration:** PR `#1106` (`anti1/p5b-e2e-perf-and-census`, `ede74e84`) merged into sole integration target PR `#1100` (`anti1/phase5c-domain-editorial-remediation`) with `MDC-SCOPE006-FORM/2` (`30` contracts / `71` decision keys in `contracts.js`, `15` Category-B / `14` Category-C) and all `F01`–`F08` + `SEC-01` hardening integrated.
 
 ## Workstream Branches (`anti1/p5b-*`)
 
@@ -14,17 +14,18 @@
 | WS3: 9-dimension formation lifecycle | `anti1/p5b-formation-lifecycle` | `4af7e4d7732a7d104d824c50f96b41460b9649c0` | `NO_BLOCKING_FINDINGS` |
 | WS4: EXP-4 supporting knowledge | `anti1/p5b-exp4-supporting` | `c5e96e9d189ec76cafb626e23610926b5ebcf285` | `NO_BLOCKING_FINDINGS` |
 | WS5: Synthesis, temporal, D5, frontend | `anti1/p5b-synthesis-temporal-frontend` | `498d784e07a4d7572af6f93a660426e91906e526` | `NO_BLOCKING_FINDINGS` |
-| WS6: Integration, perf, E2E & census | `anti1/p5b-e2e-perf-and-census` | Merges WS1..WS5 (`a7954501`) + WS6 fixes | Pending final WS6 review |
+| WS6 + F03–F05 Remediation: Integration, perf, E2E & census | `anti1/p5b-e2e-perf-and-census` | Merges WS1..WS5 (`a7954501`) + WS6 + F03/F04/F05 + `trust-roots` fix | Independent review & verification |
 
 ## Test Census Summary
 
 - **Backend (`node backend/scripts/runTests.mjs`, `TEST_JOBS=2`):**
   - Baseline (`ed133c7d`): `505 / 545` PASS (`38` non-deferred failures, `2` Docker-deferred).
   - After WS1: `543 / 545` PASS (`0` non-deferred failures, `2` Docker-deferred).
-  - Integrated WS6: **`548 / 550` PASS** (`0` non-deferred failures; only `test/starRuntimePackaging.test.mjs` and `test/v3PublicGateway.test.mjs` remain failing as `Docker DEFERRED`).
-- **Frontend:** `103 / 103` files (`1,933 / 1,933` tests PASS), `npm run lint` PASS, `npm run build` PASS (`982ms`).
-- **CLI & governance gates:** `verify:local:test` (`34/34` PASS), `buildV3Release --check` PASS, `check-star-ledger --all` PASS, `report-supporting-campaign.test.mjs` PASS, `build-chinhtinh-coverage --check` PASS, `docs:links` PASS, `git diff --check` PASS.
-- **Wave 12 / 24 / 25 sync digests:** Wave 12 `a1dbb10d942dd2d61c8ff14d83890c774f7acf37697edc14c6ac3bb662727b82` (`cohortAuditDigest`: `94a171f869c9365f4cb3d8d8041e9e55b89c450c18705186f779b7c1998a3670`), Wave 24 integration `540d366e12bf351a9c91fbf688d830f21a8215d93725986ca5e2ebe0795ce6e4`, Wave 25 readiness `c1f0c10b752eab4e58140e602447585f4b857235bf405da044a9d26b9b44f35e`.
+  - Integrated WS6 + F04 (`test/ownerWave5DecisionPackage.test.mjs` registered) + Phase 5B/5C merge: **`549 / 551` PASS** (`0` non-deferred failures; only `test/starRuntimePackaging.test.mjs` and `test/v3PublicGateway.test.mjs` remain failing as `Docker DEFERRED`).
+- **Frontend:** `103 / 103` files (`1,933 / 1,933` tests PASS), `npm run lint` PASS, `npm run build` PASS.
+- **CLI & governance gates:** `verify:local:test` PASS, `scripts/trust/trust-roots.test.mjs` PASS, `buildV3Release --check` PASS, `check-star-ledger --all` PASS, `report-supporting-campaign.test.mjs` PASS, `build-chinhtinh-coverage --check` PASS, `phase5a-authority-and-neon-handoff/verify.mjs --check` PASS, `phase5b-formation-remediation/verify.mjs --check` PASS, `phase5c-domain-editorial-and-lifecycle/verify.mjs --check` PASS, `wave25-test-completeness/verify.mjs --check` & `--check-live` PASS (`551` registered = `428` unit + `123` integration, `13` serial), `docs:links` PASS, `git diff --check` PASS.
+- **Live Authority Baseline (`RUNTIME_AUTHORIZED`):** Scope-005 active (`V1_BASE` `57eee207...` + `V2_BASE` `fd6c5e1a...`, `54` active keys = `52` V2 + `2` V1 across `24` V2 + `2` V1 active contracts); proposed `MDC-SCOPE006-FORM/1`, canonical proposed `MDC-SCOPE006-FORM/2` (`30` contracts / `71` decision keys in `contracts.js`, `W3-W1-COMBO_57/58`), `D4-SUMMARY-V1`, `D5-MENH-STRUCT-V1`, and `D7-ASSESS-V1` stay closed/`INERT`.
+- **Wave 12 / 24 / 25 sync digests:** Wave 12 `c3e5b9d459cab705de93a9b8500307c8a264cc6a8d83bc9bb228f4ddd8345de0` (`cohortAuditDigest`: `81849b1b4acfe9109bb447d4ce157d8f7d88c8898cde9e397b6569ac3596dff0`), Wave 24 integration `540d366e12bf351a9c91fbf688d830f21a8215d93725986ca5e2ebe0795ce6e4`, Wave 25 readiness `e200fc108bdfd998614cece7b3e9479db89fc96102be61e8f7ee00ebce532532`.
 
 ## Performance & Local Non-Docker E2E
 

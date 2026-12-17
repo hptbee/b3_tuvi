@@ -16,6 +16,7 @@ import {
 import {
   PKG_JSON_PATH,
   LIVE_PKG_PATH,
+  POST_OVERLAY_PROMOTIONS,
   verifyLiveInventory,
   verifyLiveOverlay,
   verifyWave25LiveV2,
@@ -83,6 +84,95 @@ describe('Wave 25 Workstream C (C01-C10) — Backend Test Completeness & Runner 
     assert.throws(() => verifyLiveOverlay({ ...overlay, publication: 'RELEASED' }, historical.packageSha256, fs.readFileSync(README_PATH, 'utf8')), /governance locks/);
     assert.throws(() => verifyLiveOverlay({ ...overlay, additions: [sampleAddition] }, historical.packageSha256, fs.readFileSync(README_PATH, 'utf8')), /digest mismatch/);
     assert.throws(() => verifyLiveOverlay(overlay, 'forged', fs.readFileSync(README_PATH, 'utf8')), /historical package/);
+  });
+
+  it('validates explicit promotions from historical lane=null suites and rejects invalid or mismatched promotions', () => {
+    const historical = JSON.parse(fs.readFileSync(PKG_JSON_PATH, 'utf8'));
+    const fixtureDoc = fs.readFileSync(path.join(REPO_ROOT, 'docs/engineering/TEST_FIXTURES.md'), 'utf8');
+    const sampleHistUnit = historical.inventory.find((item) => item.repoPath === 'backend/test/m6m7LiveSuccessor.test.mjs');
+    const samplePromotion = {
+      repoPath: 'backend/test/ownerWave5DecisionPackage.test.mjs',
+      runnerPath: 'test/ownerWave5DecisionPackage.test.mjs',
+      lane: 'unitTests',
+      serial: false,
+    };
+    const basePaths = historical.inventory.filter((item) => item.repoPath.startsWith('backend/test/')).map((item) => item.repoPath);
+    const baseUnit = historical.inventory.filter((item) => item.lane === 'unitTests').map((item) => item.runnerPath);
+    const baseIntegration = historical.inventory.filter((item) => item.lane === 'integrationTests').map((item) => item.runnerPath);
+    const baseSerial = historical.inventory.filter((item) => item.serial).map((item) => item.runnerPath);
+
+    const validInput = {
+      historical,
+      additions: [],
+      promotions: [samplePromotion],
+      diskPaths: basePaths,
+      unit: [...baseUnit, samplePromotion.runnerPath],
+      integration: baseIntegration,
+      serial: baseSerial,
+      fixtureDoc,
+    };
+    assert.equal(verifyLiveInventory(validInput), true);
+    assert.equal(
+      verifyLiveInventory({
+        ...validInput,
+        promotions: [{ ...samplePromotion, lane: 'integrationTests', serial: true }],
+        unit: baseUnit,
+        integration: [...baseIntegration, samplePromotion.runnerPath],
+        serial: [...baseSerial, samplePromotion.runnerPath],
+      }),
+      true,
+    );
+    assert.equal(POST_OVERLAY_PROMOTIONS.some((p) => p.runnerPath === samplePromotion.runnerPath && p.lane === 'unitTests'), true);
+
+    assert.throws(
+      () => verifyLiveInventory({
+        ...validInput,
+        promotions: [{ repoPath: 'backend/test/notInHistorical.test.mjs', runnerPath: 'test/notInHistorical.test.mjs', lane: 'unitTests', serial: false }],
+      }),
+      /not in historical inventory/,
+    );
+
+    const helperEntry = historical.inventory.find((item) => item.repoPath.startsWith('backend/test/') && item.kind !== 'executable_test_suite');
+    assert.ok(helperEntry);
+    assert.throws(
+      () => verifyLiveInventory({
+        ...validInput,
+        promotions: [{ repoPath: helperEntry.repoPath, runnerPath: helperEntry.repoPath.slice('backend/'.length), lane: 'unitTests', serial: false }],
+      }),
+      /Invalid live promotion path|not executable_test_suite/,
+    );
+
+    const existingMandatory = historical.inventory.find((item) => item.repoPath.startsWith('backend/test/') && item.lane === 'unitTests');
+    assert.ok(existingMandatory);
+    assert.throws(
+      () => verifyLiveInventory({
+        ...validInput,
+        promotions: [{ repoPath: existingMandatory.repoPath, runnerPath: existingMandatory.runnerPath, lane: 'unitTests', serial: false }],
+      }),
+      /already has mandatory lane/,
+    );
+
+    assert.throws(
+      () => verifyLiveInventory({ ...validInput, promotions: [samplePromotion, samplePromotion] }),
+      /Duplicate live promotion/,
+    );
+    assert.throws(
+      () => verifyLiveInventory({ ...validInput, unit: baseUnit }),
+      /unitTests mismatch/,
+    );
+    assert.throws(
+      () => verifyLiveInventory({ ...validInput, promotions: [{ ...samplePromotion, lane: 'integrationTests' }] }),
+      /unitTests mismatch|integrationTests mismatch/,
+    );
+    assert.throws(
+      () => verifyLiveInventory({ ...validInput, promotions: [{ ...samplePromotion, serial: true }] }),
+      /serialTests mismatch/,
+    );
+    assert.throws(
+      () => verifyLiveInventory({ ...validInput, promotions: [{ ...samplePromotion, extra: 1 }] }),
+      /Unexpected live promotion fields/,
+    );
+    assert.ok(sampleHistUnit);
   });
 
   it('rejects duplicate, missing, stale, out-of-bounds, and case-mismatched paths via validateRegistry', () => {

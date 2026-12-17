@@ -18,7 +18,7 @@ import { hourBranchIndex } from '../engine/hourBranch.js';
 import { normalizeChart } from '../engine/normalizeChart.js';
 import { branchIndexRelations } from '../engine/palaceRelation.js';
 import { calculateTuVi } from '../engine/tuviRules.mjs';
-import { isPlainRecord, snapshotData } from '../knowledge/semantics/plainSnapshot.js';
+import { isPlainRecord, ownData, snapshotData } from '../knowledge/semantics/plainSnapshot.js';
 import { COMBINED_AUTHORITY_MODE, DECISION_LANES, activeDecisions, decisionLanes, inspectAuthority } from '../knowledge/semantics/domainContracts/authority.js';
 import { DK } from '../knowledge/semantics/domainContracts/contracts.js';
 import { D7_DAU_QUAN_BOUNDARY_LOCK, D7_WAVE2_BOUNDARY_LOCKS, d7ConventionAdoption } from '../knowledge/semantics/domainContracts/d7Temporal.js';
@@ -694,10 +694,11 @@ function evaluateSharedTemporalDisplayInternal(rawBirthInput, rawViewRequest, op
         return { display: failClosed('BLOCKED', optCheck.reasonCode), context: null };
     }
 
-    if (!hasValidTemporalDisplayAuthority(options.authority)) {
+    const authority = safeAuthorityOption(options);
+    if (!hasValidTemporalDisplayAuthority(authority)) {
         return {
             display: failClosed('UNRESOLVED_AUTHORITY', 'UNRESOLVED_AUTHORITY'),
-            context: { hasD3Authority: hasD3TuHoaAbAuthority(options.authority) },
+            context: { hasD3Authority: hasD3TuHoaAbAuthority(authority) },
         };
     }
 
@@ -1271,9 +1272,15 @@ export function evaluateSharedTemporalDisplay(rawBirthInput, rawViewRequest, opt
  * `E-4b` Tet-vs-Lập Xuân boundary divergence, and unadopted `MDC-D7-ASSESS/1#D7-ASSESS-V1`.
  * Keeps all 10 `TEMPORAL_DISPLAY_FILTERED_OUT_SURFACES` strictly locked and `datedEventProblemsCount === 0`.
  */
+function safeAuthorityOption(options) {
+    if (!isPlainRecord(options)) return null;
+    const d = ownData(options, 'authority');
+    return d.found && d.data ? (d.value ?? null) : null;
+}
+
 export function evaluatePublicTemporalDisplaySurface(rawBirthInput, rawViewRequest, options = {}) {
     const { display } = evaluateSharedTemporalDisplayInternal(rawBirthInput, rawViewRequest, options);
-    const boundary = buildPublicSurfaceHoldSummary(display, options?.authority ?? null);
+    const boundary = buildPublicSurfaceHoldSummary(display, safeAuthorityOption(options));
     const payload = {
         ...SHARED_TEMPORAL_DISPLAY_GOVERNANCE_LOCKS,
         ...boundary,
@@ -1883,7 +1890,7 @@ export function buildSharedTemporalIntelligenceEnvelope(rawBirthInput, rawViewRe
         },
     ];
 
-    const publicSurfaceBoundary = buildPublicSurfaceHoldSummary(display, options?.authority ?? null);
+    const publicSurfaceBoundary = buildPublicSurfaceHoldSummary(display, safeAuthorityOption(options));
 
     const temporalAssessment = {
         schema: TEMPORAL_ASSESSMENT_SCHEMA,

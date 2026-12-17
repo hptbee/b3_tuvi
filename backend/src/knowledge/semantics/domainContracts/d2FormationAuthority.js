@@ -225,7 +225,7 @@ function collectScope006InvariantReasons({
 /**
  * Pure policy evaluator for Scope-006 gate requirements. Does NOT verify a live authority capability
  * (`inertEvaluationOnly: true`, `authorityCapabilityVerified: false`). Enforces digest match, single-version
- * conjunction over ALL requiredSuffixes, Category-B vs Category-C substantive Owner gates, and fail-closed invariants.
+ * conjunction over ALL requiredSuffixes, Category-B vs Category-C substantive Owner gates, and all fail-closed invariants.
  */
 export function evaluateScope006GatePolicy({
     definition,
@@ -391,20 +391,19 @@ export function evaluateScope006AuthorityGates({
     isD5TuTuc = false,
     conventions = [],
     usage = 'source_bound',
+    contractVersion = null,
 } = {}) {
     const activeKeys = v2ActiveStagedKeys(authority);
-    const ops = opsOf([definition?.condition ?? null, definition?.exclusion ?? null, definition?.readings ?? [], definition?.exclusions ?? [], definition?.schoolProfiles ?? null]);
-    const failClosedReasons = collectScope006InvariantReasons({
-        definition,
-        ops,
-        conventions,
-        usage,
-        markersKnown,
-        brContest,
-        nonMenhBrightness,
-        hasBreakingOrBeneficUndefinedSet,
-        isD5TuTuc,
-    });
+    const activeScope006Versions = new Set();
+    for (const k of activeKeys) {
+        const parsed = parseScope006DecisionKey(k);
+        if (parsed) activeScope006Versions.add(parsed.contractVersion);
+    }
+    const effectiveVersion = (contractVersion !== null && contractVersion !== undefined)
+        ? contractVersion
+        : (activeScope006Versions.size === 1 ? [...activeScope006Versions][0] : 2);
+
+    const extraReasons = [];
     const defId = isStr(definition?.definitionId) ? definition.definitionId : null;
     const defDigest = definition ? canonicalDefDigest(definition) : null;
     const profile = defId && Object.hasOwn(SCOPE006_DEFINITION_PROFILES, defId)
@@ -412,15 +411,31 @@ export function evaluateScope006AuthorityGates({
         : null;
     if (profile?.category === SCOPE006_CATEGORY_C) {
         for (const od of profile.requiredSubstantiveOwnerDecisions) {
-            failClosedReasons.push(`CATEGORY_C_OWNER_DECISION_REQUIRED:${od}`);
+            extraReasons.push(`CATEGORY_C_OWNER_DECISION_REQUIRED:${od}`);
         }
     }
+
+    const policy = evaluateScope006GatePolicy({
+        definition,
+        activeV2Keys: activeKeys,
+        activeSubstantiveOwnerDecisions: activeKeys,
+        contractVersion: effectiveVersion,
+        markersKnown,
+        brContest,
+        nonMenhBrightness,
+        hasBreakingOrBeneficUndefinedSet,
+        isD5TuTuc,
+        conventions,
+        usage,
+    });
+
     const perKey = {};
-    for (const k of [...SCOPE006_V1_KEYS, ...SCOPE006_V2_KEYS]) {
+    for (const k of [...SCOPE006_V1_DECISION_KEYS, ...SCOPE006_V2_DECISION_KEYS]) {
         const parsed = parseScope006DecisionKey(k);
-        const table = parsed.contractVersion === 1 ? SCOPE006_V1_KEY_ALLOWLISTS[k] : SCOPE006_V2_KEY_ALLOWLISTS[k];
+        const table = parsed.contractVersion === 2 ? SCOPE006_V2_KEY_ALLOWLISTS[k] : SCOPE006_V1_KEY_ALLOWLISTS[k];
         const allowlisted = Boolean(
             defId
+            && table
             && Object.hasOwn(table, defId)
             && defDigest === table[defId],
         );
@@ -433,29 +448,25 @@ export function evaluateScope006AuthorityGates({
             isD5TuTuc,
             conventions,
             usage,
-        });
+        }) && (contractVersion === null || contractVersion === undefined || parsed.contractVersion === contractVersion);
         perKey[k] = { keyActive, allowlisted, authorized };
     }
-    const policyV2 = evaluateScope006GatePolicy({
-        definition,
-        activeV2Keys: activeKeys,
-        activeSubstantiveOwnerDecisions: activeKeys,
-        contractVersion: 2,
-        markersKnown,
-        brContest,
-        nonMenhBrightness,
-        hasBreakingOrBeneficUndefinedSet,
-        isD5TuTuc,
-        conventions,
-        usage,
-    });
+
+    const anyAuthorized = Object.values(perKey).some((x) => x.authorized);
     return deepFreeze({
-        definitionId: defId,
-        definitionDigestV1: defDigest,
-        category: profile?.category ?? null,
-        authorized: policyV2.authorized === true && failClosedReasons.length === 0,
+        definitionId: policy.definitionId,
+        formationId: policy.formationId,
+        definitionDigestV1: policy.definitionDigestV1,
+        category: policy.category,
+        allowlisted: policy.allowlisted,
+        contractVersion: activeScope006Versions.size === 1 || (contractVersion !== null && contractVersion !== undefined)
+            ? effectiveVersion
+            : null,
+        authorized: policy.authorized && anyAuthorized && extraReasons.length === 0,
         perKey,
-        failClosedReasons: uniq([...failClosedReasons, ...policyV2.failClosedReasons]),
+        missingRequiredKeys: policy.missingRequiredKeys,
+        missingSubstantiveOwnerDecisions: policy.missingSubstantiveOwnerDecisions,
+        failClosedReasons: uniq([...extraReasons, ...policy.failClosedReasons]),
         publication: PUBLICATION,
         interpretation: INTERPRETATION_HOLD,
         interpretationAllowed: false,

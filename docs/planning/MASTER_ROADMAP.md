@@ -1,6 +1,10 @@
 # Tử Vi master roadmap
 
-## Phase 5A: Domain Authority, Doctrinal Resolution & Neon Execution Horizon — 2026-12-13 (PR `#1097` + Phase 5A Authority/Handoff PR on `origin/main` `9a1f4c9d`)
+## Phase 5A–5C: Domain Authority, Engineering Stabilization & Final Integration — 2026-12-16 (PR [`#1097`](https://github.com/hptbee/b3_tuvi/pull/1097) + Integrated PR [`#1100`](https://github.com/hptbee/b3_tuvi/pull/1100) / [`#1106`](https://github.com/hptbee/b3_tuvi/pull/1106) off `origin/main` `ed133c7d`)
+
+> **Active Integrated Posture *(PR `#1106` merged into `#1100`; `0` unauthorized releases; live authority stays at `Scope-005` `54` keys; pending `MDC-SCOPE006-FORM/1`, `MDC-SCOPE006-FORM/2`, `D4-SUMMARY-V1`, `D5-MENH-STRUCT-V1`, `D7-ASSESS-V1` stay `INERT`)*:** Phase 5B+5C engineering remediation (`F01`–`F08`, `SEC-01`, `NEON-P5C-09`, `551` backend suites, `103` frontend suites, `68/68` trust-roots, descriptor-safe temporal/D5 option parsing) and Phase 5C domain/editorial remediation (`8` formation remediations -> `0` editorial/source blockers, `29`-formation consensus, `9`-decision consolidated Owner delta [`OWNER_DECISION_DELTA_PHASE5C.md`](../engineering/release-preparation/phase5c-domain-editorial-and-lifecycle/OWNER_DECISION_DELTA_PHASE5C.md)) are integrated and reconciled in [`phase5b-final-census.v1.json`](../engineering/release-preparation/phase5b-final-census/phase5b-final-census.v1.json). Only explicit Owner domain adoption (`Adoption PR A -> Base-Move PR B`) and subsequent `b3-release-policy/3` editorial reviews remain before public activation.
+>
+> ## Phase 5A Background (`origin/main` `9a1f4c9d`)
 
 > **Active Posture *(supersedes the Phase 4 horizon below)*:** Completed Phase 5A C3 Batch 1 closure (PR [`#1097`](https://github.com/hptbee/b3_tuvi/pull/1097), `9a1f4c9d`) and prepared all `INERT` / `WITHHELD` Phase 5A doctrinal resolutions, proposed bounded contracts (`contracts-2026-12-13/`), Owner decision brief, and deterministic Neon handoffs ([Phase 5A Handoff Hub](../engineering/release-preparation/phase5a-authority-and-neon-handoff/README.md), `packageSha256: f30103f5ea468ba2df70926f29905b3964685da04424c864b6a77147bbfca7bc`):
 > - **Completed in Phase 5A:**
