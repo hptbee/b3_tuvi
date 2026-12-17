@@ -1,0 +1,1808 @@
+{
+  "schema": "b3.v3-m3-menh-wave1a-r2-units/1",
+  "about": "Clean-slate additive r2 successor P2 units for Phá Quân × Mệnh (P2M3:pha_quan:menh:25..29, succeeding rejected :04a, :05, :07, :12, :14 while keeping those historical records untouched and WITHHELD).",
+  "method": "NONE",
+  "releaseAuthority": "NONE",
+  "scope": "RESEARCH_ONLY",
+  "inputs": {
+    "j2": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    "wave1a": {
+      "path": "docs/knowledge/research/v3-m3-menh-wave1a-units/menh-wave1a-units.json",
+      "fileLfSha256": "1bf3d59d03c23a484e3dcb278ab66e7b59c01519842ed7d1ecdb363bbdf6ebda"
+    },
+    "conventions": [
+      "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+      "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+      "docs/knowledge/research/v3-m3-menh-wave1a-units/m3w1a-conventions.json"
+    ],
+    "specs": "docs/knowledge/research/contextual-stars-v2/SPECS.json"
+  },
+  "resultVocabulary": {
+    "applicability": [
+      "APPLIES",
+      "APPLIES_UNDER_CONVENTION",
+      "CONTESTED",
+      "EXCLUDED",
+      "UNRESOLVED",
+      "DOES_NOT_APPLY"
+    ],
+    "publication": [
+      "WITHHELD"
+    ],
+    "mapping": {
+      "UNKNOWN": "UNRESOLVED",
+      "DISPUTED": "CONTESTED"
+    }
+  },
+  "units": [
+    {
+      "unitId": "P2M3:pha_quan:menh:25",
+      "supersedesUnitId": "P2M3:pha_quan:menh:04a",
+      "source": "P2_AUTHORED",
+      "coverage": "RESEARCH_ONLY",
+      "cellId": "menh:pha_quan",
+      "starId": "pha_quan",
+      "palace": "menh",
+      "supporting": false,
+      "kind": "CO_STAR_VARIANT",
+      "planClauseId": "M3B1-pha_quan-04",
+      "split": {
+        "part": "a",
+        "origin": "EDITORIAL_SPLIT",
+        "note": "One plan row holds several conditions; split at authoring time (plan README, Limitations)."
+      },
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 367,
+        "lfLineSha256": "f65e1c0bbd81c6911de1a41d0d093e3bf62de1cbfe7ab72097cadfc546dd8a07"
+      },
+      "clause": "喜紫微有威權",
+      "clauseSegments": [
+        {
+          "role": "clause",
+          "start": 49,
+          "end": 55,
+          "text": "喜紫微有威權"
+        }
+      ],
+      "gloss": "Thích gặp Tử Vi: có uy quyền.",
+      "glossLanguage": "vi",
+      "valence": "FAVOURABLE",
+      "valenceBasis": "SOURCE_VERDICT: 有威權",
+      "domains": [
+        "STATUS",
+        "OFFICE"
+      ],
+      "timing": "NATAL",
+      "nature": "TRADITIONAL_SYMBOLIC",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "pha_quan"
+          },
+          {
+            "op": "tam_phuong_tu_chinh",
+            "target": "menh",
+            "starIds": [
+              "tu_vi"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [
+        {
+          "id": "DSP-64",
+          "side": "condition",
+          "path": "$.items[1]"
+        }
+      ],
+      "alternatives": [
+        {
+          "convention": "DSP-64",
+          "alternative": "ZONE_TAM_HOP",
+          "side": "condition",
+          "path": "$.items[1]",
+          "condition": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "menh",
+                "starId": "pha_quan"
+              },
+              {
+                "op": "tam_hop",
+                "target": "menh",
+                "starIds": [
+                  "tu_vi"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "convention": "DSP-64",
+          "alternative": "ZONE_HOST",
+          "side": "condition",
+          "path": "$.items[1]",
+          "condition": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "menh",
+                "starId": "pha_quan"
+              },
+              {
+                "op": "star_present",
+                "target": "menh",
+                "starId": "tu_vi"
+              }
+            ]
+          }
+        }
+      ],
+      "notComputable": [],
+      "inadmissible": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "tam_phuong_tu_chinh",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": [
+            "DSP-64"
+          ]
+        }
+      ],
+      "expected": {
+        "positive": [
+          "APPLIES"
+        ],
+        "decisiveOnPositive": [],
+        "slots": {
+          "pos_cohost": "APPLIES",
+          "unres_zone": "APPLIES_UNDER_CONVENTION",
+          "unres_trine": "APPLIES_UNDER_CONVENTION",
+          "neg_nozone": "DOES_NOT_APPLY",
+          "neg_absent": "DOES_NOT_APPLY"
+        }
+      },
+      "notes": "Clean-slate r2 successor of P2M3:pha_quan:menh:04a (OD-PP-1 remediation). Links DSP-61 (:04c Văn Khúc同度, absence-guarded), J2:379 (:22 male Thân cư Mệnh), J2:382 (:24a female verse) as LIVE_PEER contradicts, and J2:372 (:16) as SHOWN_TOGETHER supports.",
+      "witnesses": [
+        {
+          "id": "pos_cohost_contested",
+          "kind": "ENGINE_CAST",
+          "cast": {
+            "day": 10,
+            "month": 5,
+            "year": 1969,
+            "hour": 6,
+            "gender": -1
+          },
+          "calendarCertainty": "COMPUTED",
+          "observed": {
+            "calendarCertainty": "COMPUTED",
+            "yearStem": "Kỷ",
+            "yearBranch": "Dậu",
+            "sex": "female",
+            "menhBranch": "Sửu",
+            "menhMain": [
+              "tu_vi",
+              "pha_quan"
+            ],
+            "menhStars": [
+              "tu_vi",
+              "pha_quan",
+              "hi_than",
+              "quan_phu_f9",
+              "long_tri",
+              "phuong_cac",
+              "giai_than",
+              "hoa_cai"
+            ]
+          },
+          "expected": "CONTESTED",
+          "slot": "contested_cohost",
+          "why": "Tử Phá Sửu female without Văn Khúc: intrinsic APPLIES, Rule E CONTESTED due to LIVE_PEER :24a."
+        },
+        {
+          "id": "pos_vk_contested",
+          "kind": "ENGINE_CAST",
+          "cast": {
+            "day": 3,
+            "month": 11,
+            "year": 1960,
+            "hour": 18,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "observed": {
+            "calendarCertainty": "COMPUTED",
+            "yearStem": "Canh",
+            "yearBranch": "Tí",
+            "sex": "male",
+            "menhBranch": "Sửu",
+            "menhMain": [
+              "tu_vi",
+              "pha_quan"
+            ],
+            "menhStars": [
+              "tu_vi",
+              "pha_quan",
+              "tau_thu",
+              "thieu_duong",
+              "van_xuong",
+              "van_khuc",
+              "thien_khoi",
+              "duong_phu",
+              "thien_tai",
+              "linh_tinh",
+              "dau_quan",
+              "thien_khong"
+            ]
+          },
+          "expected": "CONTESTED",
+          "slot": "contested_vk",
+          "why": "Tử Phá Sửu male WITH Văn Khúc: LIVE_PEER :04c (DSP-61) and :22 trigger CONTESTED."
+        },
+        {
+          "id": "unres_trine",
+          "kind": "ENGINE_CAST",
+          "cast": {
+            "day": 24,
+            "month": 4,
+            "year": 1986,
+            "hour": 22,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "observed": {
+            "calendarCertainty": "COMPUTED",
+            "yearStem": "Bính",
+            "yearBranch": "Dần",
+            "sex": "male",
+            "menhBranch": "Tị",
+            "menhMain": [
+              "vu_khuc",
+              "pha_quan"
+            ],
+            "menhStars": [
+              "vu_khuc",
+              "pha_quan",
+              "loc_ton",
+              "bac_si",
+              "thieu_am",
+              "thai_phu",
+              "bat_toa",
+              "thien_tho",
+              "thien_quan",
+              "co_than"
+            ]
+          },
+          "expected": "CONTESTED",
+          "slot": "unresolved_zone",
+          "why": "Tử Vi in Tam Hợp: DSP-64 convention open + LIVE_PEER :22 -> CONTESTED."
+        },
+        {
+          "id": "neg_nozone",
+          "kind": "ENGINE_CAST",
+          "cast": {
+            "day": 3,
+            "month": 6,
+            "year": 1964,
+            "hour": 22,
+            "gender": -1
+          },
+          "calendarCertainty": "COMPUTED",
+          "observed": {
+            "calendarCertainty": "COMPUTED",
+            "yearStem": "Giáp",
+            "yearBranch": "Thìn",
+            "sex": "female",
+            "menhBranch": "Ngọ",
+            "menhMain": [
+              "pha_quan"
+            ],
+            "menhStars": [
+              "pha_quan",
+              "phuong_cac",
+              "giai_than",
+              "thien_quy",
+              "hoa_quyen",
+              "benh_phu",
+              "tang_mon"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "slot": "negative",
+          "why": "Phá Quân at Ngọ, Tử Vi outside Tam Phương Tứ Chính."
+        },
+        {
+          "id": "neg_absent",
+          "kind": "ENGINE_CAST",
+          "cast": {
+            "day": 17,
+            "month": 6,
+            "year": 1984,
+            "hour": 6,
+            "gender": -1
+          },
+          "calendarCertainty": "COMPUTED",
+          "observed": {
+            "calendarCertainty": "COMPUTED",
+            "yearStem": "Giáp",
+            "yearBranch": "Tí",
+            "sex": "female",
+            "menhBranch": "Mão",
+            "menhMain": [],
+            "menhStars": [
+              "thieu_am",
+              "hong_loan",
+              "thien_tai",
+              "kinh_duong",
+              "quan_phu_1ee7"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "slot": "negative",
+          "why": "Phá Quân not in Mệnh."
+        }
+      ],
+      "encodeStatus": "READY",
+      "blockers": [],
+      "status": {
+        "sourceFidelity": "NOT_REVIEWED",
+        "editorialRelease": "WITHHELD",
+        "traditionalValidation": "NONE",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "publication": "WITHHELD"
+    },
+    {
+      "unitId": "P2M3:pha_quan:menh:26",
+      "supersedesUnitId": "P2M3:pha_quan:menh:05",
+      "source": "P2_AUTHORED",
+      "coverage": "RESEARCH_ONLY",
+      "cellId": "menh:pha_quan",
+      "starId": "pha_quan",
+      "palace": "menh",
+      "supporting": false,
+      "kind": "STEM_SEAT",
+      "planClauseId": "M3B1-pha_quan-05",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 367,
+        "lfLineSha256": "f65e1c0bbd81c6911de1a41d0d093e3bf62de1cbfe7ab72097cadfc546dd8a07"
+      },
+      "clause": "六癸甲生人，坐子午宮者位至三公",
+      "clauseSegments": [
+        {
+          "role": "clause",
+          "start": 91,
+          "end": 106,
+          "text": "六癸甲生人，坐子午宮者位至三公"
+        }
+      ],
+      "gloss": "Người sinh năm Quý, Giáp, (Mệnh) ngồi cung Tí Ngọ: chức vị đến Tam công.",
+      "glossLanguage": "vi",
+      "valence": "FAVOURABLE",
+      "valenceBasis": "SOURCE_VERDICT: 位至三公",
+      "domains": [
+        "STATUS",
+        "OFFICE"
+      ],
+      "timing": "NATAL",
+      "nature": "TRADITIONAL_SYMBOLIC",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "pha_quan"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              1,
+              7
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Quý",
+              "Giáp"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "inadmissible": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "expected": {
+        "positive": [
+          "APPLIES"
+        ],
+        "decisiveOnPositive": [],
+        "slots": {
+          "pos": "APPLIES",
+          "neg_stem": "DOES_NOT_APPLY",
+          "neg_seat": "DOES_NOT_APPLY"
+        }
+      },
+      "notes": "Clean-slate r2 successor of P2M3:pha_quan:menh:05 (OD-PP-1 remediation). Links :04c (DSP-61), :22 (J2:379 male Thân cư Mệnh, Liêm Trinh opposite Tý/Ngọ), :21a (J2:378), :24a (J2:382) as LIVE_PEER contradicts, and :23 (J2:381) as SHOWN_TOGETHER supports.",
+      "witnesses": [
+        {
+          "id": "pos_female_contested",
+          "kind": "ENGINE_CAST",
+          "cast": {
+            "day": 17,
+            "month": 3,
+            "year": 1973,
+            "hour": 6,
+            "gender": -1
+          },
+          "calendarCertainty": "COMPUTED",
+          "observed": {
+            "calendarCertainty": "COMPUTED",
+            "yearStem": "Quý",
+            "yearBranch": "Sửu",
+            "sex": "female",
+            "menhBranch": "Tí",
+            "menhMain": [
+              "pha_quan"
+            ],
+            "menhStars": [
+              "pha_quan",
+              "loc_ton",
+              "bac_si",
+              "hoa_loc",
+              "truc_phu"
+            ]
+          },
+          "expected": "CONTESTED",
+          "slot": "contested_female",
+          "why": "Quý Tí female without Văn Khúc: intrinsic APPLIES, Rule E CONTESTED due to LIVE_PEER :24a (while :23 SHOWN_TOGETHER)."
+        },
+        {
+          "id": "pos_male_contested",
+          "kind": "ENGINE_CAST",
+          "cast": {
+            "day": 6,
+            "month": 1,
+            "year": 1974,
+            "hour": 14,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "observed": {
+            "calendarCertainty": "COMPUTED",
+            "yearStem": "Quý",
+            "yearBranch": "Sửu",
+            "sex": "male",
+            "menhBranch": "Ngọ",
+            "menhMain": [
+              "pha_quan"
+            ],
+            "menhStars": [
+              "pha_quan",
+              "dao_hoa",
+              "dia_giai",
+              "thien_quan",
+              "nguyet_duc",
+              "hoa_loc",
+              "phi_liem",
+              "tu_phu",
+              "dia_kiep"
+            ]
+          },
+          "expected": "CONTESTED",
+          "slot": "contested_male",
+          "why": "Quý Ngọ male: intrinsic APPLIES, Rule E CONTESTED due to LIVE_PEER :21a/:22."
+        },
+        {
+          "id": "neg_stem",
+          "kind": "ENGINE_CAST",
+          "cast": {
+            "day": 17,
+            "month": 8,
+            "year": 1975,
+            "hour": 16,
+            "gender": -1
+          },
+          "calendarCertainty": "COMPUTED",
+          "observed": {
+            "calendarCertainty": "COMPUTED",
+            "yearStem": "Ất",
+            "yearBranch": "Mão",
+            "sex": "female",
+            "menhBranch": "Tí",
+            "menhMain": [
+              "pha_quan"
+            ],
+            "menhStars": [
+              "pha_quan",
+              "phuc_duc",
+              "van_khuc",
+              "thien_khoi",
+              "dao_hoa",
+              "hong_loan",
+              "thien_duc",
+              "dai_hao"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "slot": "negative",
+          "why": "Phá Quân at Tý/Ngọ, stem outside Quý/Giáp."
+        },
+        {
+          "id": "neg_seat",
+          "kind": "ENGINE_CAST",
+          "cast": {
+            "day": 17,
+            "month": 2,
+            "year": 2003,
+            "hour": 12,
+            "gender": -1
+          },
+          "calendarCertainty": "COMPUTED",
+          "observed": {
+            "calendarCertainty": "COMPUTED",
+            "yearStem": "Quý",
+            "yearBranch": "Mùi",
+            "sex": "female",
+            "menhBranch": "Thân",
+            "menhMain": [
+              "pha_quan"
+            ],
+            "menhStars": [
+              "pha_quan",
+              "quoc_an",
+              "thieu_duong",
+              "hong_loan",
+              "thien_giai",
+              "phong_cao",
+              "tam_thai",
+              "hoa_loc",
+              "benh_phu",
+              "co_than",
+              "thien_khong",
+              "kiep_sat"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "slot": "negative",
+          "why": "Stem Quý, Phá Quân not at Tý/Ngọ."
+        }
+      ],
+      "encodeStatus": "READY",
+      "blockers": [],
+      "status": {
+        "sourceFidelity": "NOT_REVIEWED",
+        "editorialRelease": "WITHHELD",
+        "traditionalValidation": "NONE",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "publication": "WITHHELD"
+    },
+    {
+      "unitId": "P2M3:pha_quan:menh:27",
+      "supersedesUnitId": "P2M3:pha_quan:menh:07",
+      "source": "P2_AUTHORED",
+      "coverage": "RESEARCH_ONLY",
+      "cellId": "menh:pha_quan",
+      "starId": "pha_quan",
+      "palace": "menh",
+      "supporting": false,
+      "kind": "STEM_SEAT",
+      "planClauseId": "M3B1-pha_quan-07",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 367,
+        "lfLineSha256": "f65e1c0bbd81c6911de1a41d0d093e3bf62de1cbfe7ab72097cadfc546dd8a07"
+      },
+      "clause": "丙戊生人，命坐辰戌丑未，與紫微同垣或對居，富貴不小",
+      "clauseSegments": [
+        {
+          "role": "clause",
+          "start": 135,
+          "end": 160,
+          "text": "丙戊生人，命坐辰戌丑未，與紫微同垣或對居，富貴不小"
+        }
+      ],
+      "gloss": "Người sinh năm Bính, Mậu, Mệnh ngồi Thìn Tuất Sửu Mùi, cùng cung hoặc đối cung với Tử Vi: giàu sang không nhỏ.",
+      "glossLanguage": "vi",
+      "valence": "FAVOURABLE",
+      "valenceBasis": "SOURCE_VERDICT: 富貴不小",
+      "domains": [
+        "WEALTH",
+        "STATUS"
+      ],
+      "timing": "NATAL",
+      "nature": "TRADITIONAL_SYMBOLIC",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "pha_quan"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              5,
+              11,
+              2,
+              8
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Bính",
+              "Mậu"
+            ]
+          },
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "same_palace",
+                "target": "menh",
+                "starIds": [
+                  "pha_quan",
+                  "tu_vi"
+                ]
+              },
+              {
+                "op": "opposite",
+                "target": "menh",
+                "starIds": [
+                  "tu_vi"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "inadmissible": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[3]",
+          "op": "or",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[3].items[0]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[3].items[1]",
+          "op": "opposite",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "expected": {
+        "positive": [
+          "APPLIES"
+        ],
+        "decisiveOnPositive": [],
+        "slots": {
+          "pos_opposite": "APPLIES",
+          "pos_same": "APPLIES",
+          "neg_stem": "DOES_NOT_APPLY",
+          "neg_seat": "DOES_NOT_APPLY"
+        }
+      },
+      "notes": "Clean-slate r2 successor of P2M3:pha_quan:menh:07 (OD-PP-1 remediation). Links :04c (DSP-61), :22 (J2:379), :21a (J2:378), :24a (J2:382) as LIVE_PEER contradicts, and :16 (J2:372) as SHOWN_TOGETHER supports.",
+      "witnesses": [
+        {
+          "id": "pos_thin_tuat_contested",
+          "kind": "ENGINE_CAST",
+          "cast": {
+            "day": 10,
+            "month": 3,
+            "year": 1966,
+            "hour": 22,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "observed": {
+            "calendarCertainty": "COMPUTED",
+            "yearStem": "Bính",
+            "yearBranch": "Ngọ",
+            "sex": "male",
+            "menhBranch": "Thìn",
+            "menhMain": [
+              "pha_quan"
+            ],
+            "menhStars": [
+              "pha_quan",
+              "phuong_cac",
+              "giai_than",
+              "an_quang",
+              "da_la",
+              "quan_phu_1ee7",
+              "dieu_khach",
+              "linh_tinh",
+              "qua_tu",
+              "dau_quan",
+              "thien_la"
+            ]
+          },
+          "expected": "CONTESTED",
+          "slot": "contested_opposite",
+          "why": "Bính Thìn male (Phá Quân at Thìn facing Tử Vi at Tuất): intrinsic APPLIES, LIVE_PEER :21a/:22 -> CONTESTED."
+        },
+        {
+          "id": "pos_same_contested",
+          "kind": "ENGINE_CAST",
+          "cast": {
+            "day": 3,
+            "month": 3,
+            "year": 1996,
+            "hour": 14,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "observed": {
+            "calendarCertainty": "COMPUTED",
+            "yearStem": "Bính",
+            "yearBranch": "Tí",
+            "sex": "male",
+            "menhBranch": "Mùi",
+            "menhMain": [
+              "tu_vi",
+              "pha_quan"
+            ],
+            "menhStars": [
+              "tu_vi",
+              "pha_quan",
+              "thanh_long",
+              "long_duc",
+              "dia_giai",
+              "thien_tai",
+              "dau_quan",
+              "luu_ha"
+            ]
+          },
+          "expected": "CONTESTED",
+          "slot": "contested_cohost",
+          "why": "Bính Mùi male (Tử Phá co-host): intrinsic APPLIES, LIVE_PEER :22/:21a -> CONTESTED."
+        },
+        {
+          "id": "neg_stem",
+          "kind": "ENGINE_CAST",
+          "cast": {
+            "day": 3,
+            "month": 1,
+            "year": 2005,
+            "hour": 4,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "observed": {
+            "calendarCertainty": "COMPUTED",
+            "yearStem": "Giáp",
+            "yearBranch": "Thân",
+            "sex": "male",
+            "menhBranch": "Tuất",
+            "menhMain": [
+              "pha_quan"
+            ],
+            "menhStars": [
+              "pha_quan",
+              "quoc_an",
+              "thien_tho",
+              "hoa_quyen",
+              "benh_phu",
+              "tang_mon",
+              "thien_khoc",
+              "dia_vong"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "slot": "negative",
+          "why": "Phá Quân at Tuất, stem outside Bính/Mậu."
+        },
+        {
+          "id": "neg_seat",
+          "kind": "ENGINE_CAST",
+          "cast": {
+            "day": 24,
+            "month": 4,
+            "year": 1986,
+            "hour": 22,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "observed": {
+            "calendarCertainty": "COMPUTED",
+            "yearStem": "Bính",
+            "yearBranch": "Dần",
+            "sex": "male",
+            "menhBranch": "Tị",
+            "menhMain": [
+              "vu_khuc",
+              "pha_quan"
+            ],
+            "menhStars": [
+              "vu_khuc",
+              "pha_quan",
+              "loc_ton",
+              "bac_si",
+              "thieu_am",
+              "thai_phu",
+              "bat_toa",
+              "thien_tho",
+              "thien_quan",
+              "co_than"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "slot": "negative",
+          "why": "Bính stem, Phá Quân outside Thìn/Tuất/Sửu/Mùi."
+        }
+      ],
+      "encodeStatus": "READY",
+      "blockers": [],
+      "status": {
+        "sourceFidelity": "NOT_REVIEWED",
+        "editorialRelease": "WITHHELD",
+        "traditionalValidation": "NONE",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "publication": "WITHHELD"
+    },
+    {
+      "unitId": "P2M3:pha_quan:menh:28",
+      "supersedesUnitId": "P2M3:pha_quan:menh:12",
+      "source": "P2_AUTHORED",
+      "coverage": "RESEARCH_ONLY",
+      "cellId": "menh:pha_quan",
+      "starId": "pha_quan",
+      "palace": "menh",
+      "supporting": false,
+      "kind": "TABLE_ROW",
+      "planClauseId": "M3B1-pha_quan-12",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 369,
+        "lfLineSha256": "79faa309ef41ff3f2239bce62bd134e98180febe59dd85cd1c95b2f7ec99d97a"
+      },
+      "clause": "丙戊生人主困",
+      "clauseSegments": [
+        {
+          "role": "seat",
+          "start": 0,
+          "end": 5,
+          "text": "子午宮入廟"
+        },
+        {
+          "role": "clause",
+          "start": 14,
+          "end": 20,
+          "text": "丙戊生人主困"
+        }
+      ],
+      "gloss": "Cung Tí Ngọ, miếu địa: người sinh năm Bính, Mậu chủ khốn khó.",
+      "glossLanguage": "vi",
+      "valence": "UNFAVOURABLE",
+      "valenceBasis": "SOURCE_VERDICT: 主困",
+      "domains": [
+        "FORTUNE",
+        "WELLBEING"
+      ],
+      "timing": "NATAL",
+      "nature": "TRADITIONAL_SYMBOLIC",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "pha_quan"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              1,
+              7
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Bính",
+              "Mậu"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "inadmissible": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "expected": {
+        "positive": [
+          "APPLIES"
+        ],
+        "decisiveOnPositive": [],
+        "slots": {
+          "pos": "APPLIES",
+          "neg_stem": "DOES_NOT_APPLY",
+          "neg_seat": "DOES_NOT_APPLY"
+        }
+      },
+      "notes": "Clean-slate r2 successor of P2M3:pha_quan:menh:12 (OD-PP-1 remediation). Links :23 (J2:381 female Tý/Ngọ), :19 (J2:376 male Miếu), :20 (J2:377 male Xương Tả Hữu) as LIVE_PEER contradicts, and :06 (J2:367 Bính/Mậu Dần) as SHOWN_TOGETHER qualifies.",
+      "witnesses": [
+        {
+          "id": "pos_female_contested",
+          "kind": "ENGINE_CAST",
+          "cast": {
+            "day": 17,
+            "month": 11,
+            "year": 2016,
+            "hour": 10,
+            "gender": -1
+          },
+          "calendarCertainty": "COMPUTED",
+          "observed": {
+            "calendarCertainty": "COMPUTED",
+            "yearStem": "Bính",
+            "yearBranch": "Thân",
+            "sex": "female",
+            "menhBranch": "Ngọ",
+            "menhMain": [
+              "pha_quan"
+            ],
+            "menhStars": [
+              "pha_quan",
+              "tam_thai",
+              "kinh_duong",
+              "quan_phu_1ee7",
+              "dieu_khach",
+              "dia_khong",
+              "thien_hinh"
+            ]
+          },
+          "expected": "CONTESTED",
+          "slot": "contested_female",
+          "why": "Bính Thân Ngọ female: intrinsic APPLIES, LIVE_PEER :23 (福壽昌) makes Rule E CONTESTED."
+        },
+        {
+          "id": "pos_male_contested",
+          "kind": "ENGINE_CAST",
+          "cast": {
+            "day": 24,
+            "month": 5,
+            "year": 1966,
+            "hour": 10,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "observed": {
+            "calendarCertainty": "COMPUTED",
+            "yearStem": "Bính",
+            "yearBranch": "Ngọ",
+            "sex": "male",
+            "menhBranch": "Tí",
+            "menhMain": [
+              "pha_quan"
+            ],
+            "menhStars": [
+              "pha_quan",
+              "hi_than",
+              "thien_tru",
+              "thien_phuc",
+              "tue_pha",
+              "thien_khoc",
+              "thien_hu",
+              "thien_hinh"
+            ]
+          },
+          "expected": "CONTESTED",
+          "slot": "contested_male",
+          "why": "Bính Ngọ/Tý male: intrinsic APPLIES, LIVE_PEER :19 (:19 Miếu) makes Rule E CONTESTED."
+        },
+        {
+          "id": "neg_stem",
+          "kind": "ENGINE_CAST",
+          "cast": {
+            "day": 3,
+            "month": 6,
+            "year": 1964,
+            "hour": 22,
+            "gender": -1
+          },
+          "calendarCertainty": "COMPUTED",
+          "observed": {
+            "calendarCertainty": "COMPUTED",
+            "yearStem": "Giáp",
+            "yearBranch": "Thìn",
+            "sex": "female",
+            "menhBranch": "Ngọ",
+            "menhMain": [
+              "pha_quan"
+            ],
+            "menhStars": [
+              "pha_quan",
+              "phuong_cac",
+              "giai_than",
+              "thien_quy",
+              "hoa_quyen",
+              "benh_phu",
+              "tang_mon"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "slot": "negative",
+          "why": "Phá Quân at Ngọ, stem outside Bính/Mậu."
+        },
+        {
+          "id": "neg_seat",
+          "kind": "ENGINE_CAST",
+          "cast": {
+            "day": 24,
+            "month": 4,
+            "year": 1986,
+            "hour": 22,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "observed": {
+            "calendarCertainty": "COMPUTED",
+            "yearStem": "Bính",
+            "yearBranch": "Dần",
+            "sex": "male",
+            "menhBranch": "Tị",
+            "menhMain": [
+              "vu_khuc",
+              "pha_quan"
+            ],
+            "menhStars": [
+              "vu_khuc",
+              "pha_quan",
+              "loc_ton",
+              "bac_si",
+              "thieu_am",
+              "thai_phu",
+              "bat_toa",
+              "thien_tho",
+              "thien_quan",
+              "co_than"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "slot": "negative",
+          "why": "Bính stem, Phá Quân outside Tý/Ngọ."
+        }
+      ],
+      "encodeStatus": "READY",
+      "blockers": [],
+      "status": {
+        "sourceFidelity": "NOT_REVIEWED",
+        "editorialRelease": "WITHHELD",
+        "traditionalValidation": "NONE",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "publication": "WITHHELD"
+    },
+    {
+      "unitId": "P2M3:pha_quan:menh:29",
+      "supersedesUnitId": "P2M3:pha_quan:menh:14",
+      "source": "P2_AUTHORED",
+      "coverage": "RESEARCH_ONLY",
+      "cellId": "menh:pha_quan",
+      "starId": "pha_quan",
+      "palace": "menh",
+      "supporting": false,
+      "kind": "TABLE_ROW",
+      "planClauseId": "M3B1-pha_quan-14",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 370,
+        "lfLineSha256": "678595162fca497b8d46a6013dfa74bc18b6caaee5b0bfbed3226922ae73cb2b"
+      },
+      "clause": "甲庚丙生人不耐久",
+      "clauseSegments": [
+        {
+          "role": "seat",
+          "start": 0,
+          "end": 10,
+          "text": "卯酉宮陷地與廉貞同度"
+        },
+        {
+          "role": "clause",
+          "start": 18,
+          "end": 26,
+          "text": "甲庚丙生人不耐久"
+        }
+      ],
+      "gloss": "Cung Mão Dậu, hãm địa, cùng cung Liêm Trinh: người sinh năm Giáp, Canh, Bính thì không bền lâu.",
+      "glossLanguage": "vi",
+      "valence": "UNFAVOURABLE",
+      "valenceBasis": "SOURCE_VERDICT: 不耐久",
+      "domains": [
+        "FORTUNE"
+      ],
+      "timing": "NATAL",
+      "nature": "TRADITIONAL_SYMBOLIC",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "pha_quan"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              4,
+              10
+            ]
+          },
+          {
+            "op": "same_palace",
+            "target": "menh",
+            "starIds": [
+              "pha_quan",
+              "liem_trinh"
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Giáp",
+              "Canh",
+              "Bính"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "inadmissible": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[3]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "expected": {
+        "positive": [
+          "APPLIES"
+        ],
+        "decisiveOnPositive": [],
+        "slots": {
+          "pos": "APPLIES",
+          "neg_stem": "DOES_NOT_APPLY",
+          "neg_seat": "DOES_NOT_APPLY"
+        }
+      },
+      "notes": "Clean-slate r2 successor of P2M3:pha_quan:menh:14 (OD-PP-1 remediation). Links :21b (J2:378 Hóa Lộc/Khoa/Quyền) as LIVE_PEER contradicts, and :21c, :22, :24b, :04c as SHOWN_TOGETHER qualifies.",
+      "witnesses": [
+        {
+          "id": "pos_binh_applies",
+          "kind": "ENGINE_CAST",
+          "cast": {
+            "day": 10,
+            "month": 7,
+            "year": 1966,
+            "hour": 6,
+            "gender": -1
+          },
+          "calendarCertainty": "COMPUTED",
+          "observed": {
+            "calendarCertainty": "COMPUTED",
+            "yearStem": "Bính",
+            "yearBranch": "Ngọ",
+            "sex": "female",
+            "menhBranch": "Mão",
+            "menhMain": [
+              "liem_trinh",
+              "pha_quan"
+            ],
+            "menhStars": [
+              "liem_trinh",
+              "pha_quan",
+              "thanh_long",
+              "phuc_duc",
+              "dao_hoa",
+              "thien_hy",
+              "an_quang",
+              "thien_tho",
+              "thien_duc",
+              "hoa_ky"
+            ]
+          },
+          "expected": "APPLIES",
+          "slot": "positive",
+          "why": "Bính Mão female (Liêm-Phá at Mão): stem Bính does not give Hóa Lộc/Khoa/Quyền to Phá Quân so :21b is DOES_NOT_APPLY and :29 cleanly APPLIES."
+        },
+        {
+          "id": "pos_canh_male_applies",
+          "kind": "ENGINE_CAST",
+          "cast": {
+            "day": 3,
+            "month": 3,
+            "year": 1970,
+            "hour": 22,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "observed": {
+            "calendarCertainty": "COMPUTED",
+            "yearStem": "Canh",
+            "yearBranch": "Tuất",
+            "sex": "male",
+            "menhBranch": "Mão",
+            "menhMain": [
+              "liem_trinh",
+              "pha_quan"
+            ],
+            "menhStars": [
+              "liem_trinh",
+              "pha_quan",
+              "hi_than",
+              "van_khuc",
+              "dao_hoa",
+              "thien_quy",
+              "nguyet_duc",
+              "tu_phu"
+            ]
+          },
+          "expected": "APPLIES",
+          "slot": "positive",
+          "why": "Canh Tuất/Mão male (Liêm-Phá + Văn Khúc): :21b is DOES_NOT_APPLY so :29 cleanly APPLIES while :04c/:21c/:22 stay SHOWN_TOGETHER."
+        },
+        {
+          "id": "pos_giap_female",
+          "kind": "ENGINE_CAST",
+          "cast": {
+            "day": 24,
+            "month": 4,
+            "year": 2004,
+            "hour": 14,
+            "gender": -1
+          },
+          "calendarCertainty": "COMPUTED",
+          "observed": {
+            "calendarCertainty": "COMPUTED",
+            "yearStem": "Giáp",
+            "yearBranch": "Thân",
+            "sex": "female",
+            "menhBranch": "Dậu",
+            "menhMain": [
+              "liem_trinh",
+              "pha_quan"
+            ],
+            "menhStars": [
+              "liem_trinh",
+              "pha_quan",
+              "tau_thu",
+              "thieu_duong",
+              "dao_hoa",
+              "dia_giai",
+              "phong_cao",
+              "thien_phuc",
+              "hoa_loc",
+              "hoa_quyen",
+              "thien_khong",
+              "luu_ha",
+              "pha_toai"
+            ]
+          },
+          "expected": "APPLIES",
+          "slot": "positive_female_giap",
+          "why": "Giáp Dậu female: :21b is male-only so DOES_NOT_APPLY; note in disclosure that Giáp puts Hóa Quyền on Phá Quân."
+        },
+        {
+          "id": "pos_giap_male_contested",
+          "kind": "ENGINE_CAST",
+          "cast": {
+            "day": 5,
+            "month": 4,
+            "year": 1974,
+            "hour": 2,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "observed": {
+            "calendarCertainty": "COMPUTED",
+            "yearStem": "Giáp",
+            "yearBranch": "Dần",
+            "sex": "male",
+            "menhBranch": "Mão",
+            "menhMain": [
+              "liem_trinh",
+              "pha_quan"
+            ],
+            "menhStars": [
+              "liem_trinh",
+              "pha_quan",
+              "luc_si",
+              "thieu_duong",
+              "dao_hoa",
+              "thien_y",
+              "phong_cao",
+              "hoa_loc",
+              "hoa_quyen",
+              "kinh_duong",
+              "thien_dieu",
+              "thien_khong"
+            ]
+          },
+          "expected": "CONTESTED",
+          "slot": "contested_giap_male",
+          "why": "Giáp Mão/Dậu male: Giáp puts Hóa Quyền on Phá Quân in Mệnh so LIVE_PEER :21b (化祿科權喜異常) contests :29."
+        },
+        {
+          "id": "neg_stem",
+          "kind": "ENGINE_CAST",
+          "cast": {
+            "day": 3,
+            "month": 9,
+            "year": 1995,
+            "hour": 0,
+            "gender": -1
+          },
+          "calendarCertainty": "COMPUTED",
+          "observed": {
+            "calendarCertainty": "COMPUTED",
+            "yearStem": "Ất",
+            "yearBranch": "Hợi",
+            "sex": "female",
+            "menhBranch": "Dậu",
+            "menhMain": [
+              "liem_trinh",
+              "pha_quan"
+            ],
+            "menhStars": [
+              "liem_trinh",
+              "pha_quan",
+              "thien_quy",
+              "phi_liem",
+              "dieu_khach",
+              "hoa_tinh",
+              "pha_toai"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "slot": "negative",
+          "why": "Liêm-Phá at Dậu, stem Ất (outside Giáp/Canh/Bính)."
+        },
+        {
+          "id": "neg_seat",
+          "kind": "ENGINE_CAST",
+          "cast": {
+            "day": 24,
+            "month": 4,
+            "year": 1986,
+            "hour": 22,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "observed": {
+            "calendarCertainty": "COMPUTED",
+            "yearStem": "Bính",
+            "yearBranch": "Dần",
+            "sex": "male",
+            "menhBranch": "Tị",
+            "menhMain": [
+              "vu_khuc",
+              "pha_quan"
+            ],
+            "menhStars": [
+              "vu_khuc",
+              "pha_quan",
+              "loc_ton",
+              "bac_si",
+              "thieu_am",
+              "thai_phu",
+              "bat_toa",
+              "thien_tho",
+              "thien_quan",
+              "co_than"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "slot": "negative",
+          "why": "Bính stem, Phá Quân outside Mão/Dậu."
+        }
+      ],
+      "encodeStatus": "READY",
+      "blockers": [],
+      "status": {
+        "sourceFidelity": "NOT_REVIEWED",
+        "editorialRelease": "WITHHELD",
+        "traditionalValidation": "NONE",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "publication": "WITHHELD"
+    }
+  ],
+  "relations": [
+    {
+      "id": "W1R2-001",
+      "left": "P2M3:pha_quan:menh:25",
+      "right": "P2M3:pha_quan:menh:04c",
+      "type": "contradicts",
+      "peerEffect": "LIVE_PEER",
+      "status": "DSP-61",
+      "basis": "DSP-61: J2:367 Văn Khúc đồng độ (kẻ sĩ nghèo, vào đất Thủy tàn tật, giàu không lâu, yểu thọ) đối nghịch lời uy quyền tại Sửu/Mùi."
+    },
+    {
+      "id": "W1R2-002",
+      "left": "P2M3:pha_quan:menh:25",
+      "right": "P2M3:pha_quan:menh:22",
+      "type": "contradicts",
+      "peerEffect": "LIVE_PEER",
+      "status": "PROPOSED_W1R2",
+      "basis": "J2:379 nam mệnh Thân cư Mệnh hội Liêm Trinh (luôn ở tam hợp Sửu/Mùi), Hỏa, Kình, Đà: không thương tàn cũng lo yểu thọ."
+    },
+    {
+      "id": "W1R2-003",
+      "left": "P2M3:pha_quan:menh:25",
+      "right": "P2M3:pha_quan:menh:24a",
+      "type": "contradicts",
+      "peerEffect": "LIVE_PEER",
+      "status": "PROPOSED_W1R2",
+      "basis": "J2:382 nữ mệnh Phá Quân bất nghi phùng (mở đầu bất lợi cho nữ mệnh, phạm vi đang mở)."
+    },
+    {
+      "id": "W1R2-004",
+      "left": "P2M3:pha_quan:menh:25",
+      "right": "P2M3:pha_quan:menh:16",
+      "type": "supports",
+      "peerEffect": "SHOWN_TOGETHER",
+      "status": "PROPOSED_W1R2",
+      "basis": "J2:372 Tử Phá Sửu/Mùi cùng chiều thuận lợi (cùng họ văn bản)."
+    },
+    {
+      "id": "W1R2-005",
+      "left": "P2M3:pha_quan:menh:26",
+      "right": "P2M3:pha_quan:menh:04c",
+      "type": "contradicts",
+      "peerEffect": "LIVE_PEER",
+      "status": "DSP-61",
+      "basis": "DSP-61: J2:367 Văn Khúc đồng độ đối nghịch lời vị chí tam công."
+    },
+    {
+      "id": "W1R2-006",
+      "left": "P2M3:pha_quan:menh:26",
+      "right": "P2M3:pha_quan:menh:22",
+      "type": "contradicts",
+      "peerEffect": "LIVE_PEER",
+      "status": "PROPOSED_W1R2",
+      "basis": "J2:379 nam mệnh Thân cư Mệnh (tại Tý/Ngọ luôn có Liêm Trinh ở đối cung)."
+    },
+    {
+      "id": "W1R2-007",
+      "left": "P2M3:pha_quan:menh:26",
+      "right": "P2M3:pha_quan:menh:21a",
+      "type": "contradicts",
+      "peerEffect": "LIVE_PEER",
+      "status": "PROPOSED_W1R2",
+      "basis": "J2:378 nam mệnh Phá Quân nhất diệu tối nan đương."
+    },
+    {
+      "id": "W1R2-008",
+      "left": "P2M3:pha_quan:menh:26",
+      "right": "P2M3:pha_quan:menh:24a",
+      "type": "contradicts",
+      "peerEffect": "LIVE_PEER",
+      "status": "PROPOSED_W1R2",
+      "basis": "J2:382 nữ mệnh Phá Quân bất nghi phùng."
+    },
+    {
+      "id": "W1R2-009",
+      "left": "P2M3:pha_quan:menh:26",
+      "right": "P2M3:pha_quan:menh:23",
+      "type": "supports",
+      "peerEffect": "SHOWN_TOGETHER",
+      "status": "PROPOSED_W1R2",
+      "basis": "J2:381 nữ mệnh Tý/Ngọ phúc thọ xương cùng chiều thuận lợi."
+    },
+    {
+      "id": "W1R2-010",
+      "left": "P2M3:pha_quan:menh:27",
+      "right": "P2M3:pha_quan:menh:04c",
+      "type": "contradicts",
+      "peerEffect": "LIVE_PEER",
+      "status": "DSP-61",
+      "basis": "DSP-61: J2:367 Văn Khúc đồng độ đối nghịch lời phú quý bất tiểu."
+    },
+    {
+      "id": "W1R2-011",
+      "left": "P2M3:pha_quan:menh:27",
+      "right": "P2M3:pha_quan:menh:22",
+      "type": "contradicts",
+      "peerEffect": "LIVE_PEER",
+      "status": "PROPOSED_W1R2",
+      "basis": "J2:379 nam mệnh Thân cư Mệnh (Liêm Trinh ở tam hợp Sửu/Mùi, hoặc tứ sát tại Thìn/Tuất/Sửu/Mùi)."
+    },
+    {
+      "id": "W1R2-012",
+      "left": "P2M3:pha_quan:menh:27",
+      "right": "P2M3:pha_quan:menh:21a",
+      "type": "contradicts",
+      "peerEffect": "LIVE_PEER",
+      "status": "PROPOSED_W1R2",
+      "basis": "J2:378 nam mệnh Phá Quân nhất diệu tối nan đương."
+    },
+    {
+      "id": "W1R2-013",
+      "left": "P2M3:pha_quan:menh:27",
+      "right": "P2M3:pha_quan:menh:24a",
+      "type": "contradicts",
+      "peerEffect": "LIVE_PEER",
+      "status": "PROPOSED_W1R2",
+      "basis": "J2:382 nữ mệnh Phá Quân bất nghi phùng."
+    },
+    {
+      "id": "W1R2-014",
+      "left": "P2M3:pha_quan:menh:27",
+      "right": "P2M3:pha_quan:menh:16",
+      "type": "supports",
+      "peerEffect": "SHOWN_TOGETHER",
+      "status": "PROPOSED_W1R2",
+      "basis": "J2:372 Tử Phá Sửu/Mùi Bính Mậu Ất tài quan cách (cùng họ văn bản)."
+    },
+    {
+      "id": "W1R2-015",
+      "left": "P2M3:pha_quan:menh:28",
+      "right": "P2M3:pha_quan:menh:23",
+      "type": "contradicts",
+      "peerEffect": "LIVE_PEER",
+      "status": "PROPOSED_W1R2",
+      "basis": "J2:381 nữ mệnh Tý/Ngọ phúc thọ xương, vượng phu ích tử đối nghịch chủ khốn."
+    },
+    {
+      "id": "W1R2-016",
+      "left": "P2M3:pha_quan:menh:28",
+      "right": "P2M3:pha_quan:menh:19",
+      "type": "contradicts",
+      "peerEffect": "LIVE_PEER",
+      "status": "PROPOSED_W1R2",
+      "basis": "J2:376 nam mệnh nhập miếu anh hùng bất khả đương đối nghịch chủ khốn."
+    },
+    {
+      "id": "W1R2-017",
+      "left": "P2M3:pha_quan:menh:28",
+      "right": "P2M3:pha_quan:menh:20",
+      "type": "contradicts",
+      "peerEffect": "LIVE_PEER",
+      "status": "PROPOSED_W1R2",
+      "basis": "J2:377 nam mệnh Tý/Ngọ hội Văn Xương, Tả Phụ, Hữu Bật tài bạch phong doanh đối nghịch chủ khốn."
+    },
+    {
+      "id": "W1R2-018",
+      "left": "P2M3:pha_quan:menh:28",
+      "right": "P2M3:pha_quan:menh:06",
+      "type": "qualifies",
+      "peerEffect": "SHOWN_TOGETHER",
+      "status": "PROPOSED_W1R2",
+      "basis": "J2:367 Bính Mậu Dần Tý/Ngọ cô đơn tàn tật, yểu thọ cùng chiều bất lợi và nặng hơn."
+    },
+    {
+      "id": "W1R2-019",
+      "left": "P2M3:pha_quan:menh:29",
+      "right": "P2M3:pha_quan:menh:21b",
+      "type": "contradicts",
+      "peerEffect": "LIVE_PEER",
+      "status": "PROPOSED_W1R2",
+      "basis": "J2:378 nam mệnh Hóa Lộc/Khoa/Quyền hỉ dị thường (tuổi Giáp luôn an Phá Quân Hóa Quyền tại Mệnh) đối nghịch bất nại cửu."
+    },
+    {
+      "id": "W1R2-020",
+      "left": "P2M3:pha_quan:menh:29",
+      "right": "P2M3:pha_quan:menh:21c",
+      "type": "qualifies",
+      "peerEffect": "SHOWN_TOGETHER",
+      "status": "PROPOSED_W1R2",
+      "basis": "J2:378 nam mệnh hãm địa gia sát phá tổ ly tông xuất viễn hương cùng chiều bất lợi."
+    },
+    {
+      "id": "W1R2-021",
+      "left": "P2M3:pha_quan:menh:29",
+      "right": "P2M3:pha_quan:menh:22",
+      "type": "qualifies",
+      "peerEffect": "SHOWN_TOGETHER",
+      "status": "PROPOSED_W1R2",
+      "basis": "J2:379 nam mệnh Thân cư Mệnh hội Liêm Trinh (luôn đồng cung tại Mão/Dậu) và Kình Dương (Giáp-Mão, Canh-Dậu)."
+    },
+    {
+      "id": "W1R2-022",
+      "left": "P2M3:pha_quan:menh:29",
+      "right": "P2M3:pha_quan:menh:24b",
+      "type": "qualifies",
+      "peerEffect": "SHOWN_TOGETHER",
+      "status": "PROPOSED_W1R2",
+      "basis": "J2:382 nữ mệnh Kình Dương gia hãm khắc hại lương nhân không chỉ một lần (tất yếu với Giáp-Mão và Canh-Dậu)."
+    },
+    {
+      "id": "W1R2-023",
+      "left": "P2M3:pha_quan:menh:29",
+      "right": "P2M3:pha_quan:menh:04c",
+      "type": "qualifies",
+      "peerEffect": "SHOWN_TOGETHER",
+      "status": "PROPOSED_W1R2",
+      "basis": "J2:367 Văn Khúc đồng độ kẻ sĩ nghèo, vào đất Thủy tàn tật, yểu thọ cùng chiều bất lợi."
+    }
+  ]
+}

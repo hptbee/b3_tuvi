@@ -1,0 +1,814 @@
+{
+  "schema": "b3.v3-wave-editorial-candidates/1",
+  "cohortId": "menh-pha-quan-r2-1",
+  "about": "Authored Vietnamese editorial content for clean-slate r2 successor Phá Quân × Mệnh units (P2M3:pha_quan:menh:25..29), remediating OD-PP-1 rejections of :04a, :05, :07, :12, and :14 while keeping those historical records untouched and WITHHELD until fresh independent editorial review.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high"
+  },
+  "unitsRef": {
+    "path": "docs/engineering/release-preparation/menh-pha-quan-r2-units/menh-pha-quan-r2-units.json",
+    "sha256": "79e9e66baddd017137187f1f8f82ac8af707b744e124637a20542a3636066601"
+  },
+  "sources": [
+    {
+      "id": "J2-219",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 219,
+      "endLine": 219,
+      "original": "廉貞屬火，北鬥化次桃花殺、囚星，為官祿主。為人身長體壯，眼露神光，眉毛中大克骨亦露，性硬浮蕩，好忿爭。 入廟武職貴，遇府相左右有科權祿存同宮富貴。逢昌曲七殺立武功。與擎羊同是非日有。破軍火鈴同，狗悻狼心。 巳亥陷宮棄祖孤單，巧藝僧道軍旅之流。 六甲生人命坐寅申者上格，丁己生人次之。 六丙生人命坐子午卯酉，橫發橫破不耐久。 六甲生人命坐四墓宮，財官格，若丙戊生人招非有成敗。 若與昌曲忌星同在巳亥宮，六丙生人有禍，六甲生人亦不宜也。 未申生人命居未申宮，化祿逢吉富貴必矣。若在諸宮逢羊陀火鈴化忌沖破，主殘疾。 女命三合吉拱主封贈，雖惡殺沖破不為下局， 若入廟逢化祿剛烈機巧，清秀，旺夫益子。僧道加吉拱，有師號，此星最喜天相同宮能化其惡。",
+      "sha256": "85c192f7b7ce6c6fd4ff713362c3891c02f701e8e4cfd381c6968b796e0731d5",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "co-host Liêm Trinh opening prose and adverse Bính/hỏa-linh/sát clauses",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-221",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 221,
+      "endLine": 221,
+      "original": "卯酉宮和平，與破軍同度，乙辛癸生人吉。",
+      "sha256": "e88409f526da72155d4a494ee04262a7d89916c0c4b8c20dea01ddabd67b1d49",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "co-host Liêm Trinh Mão/Dậu table line",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-366",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 366,
+      "endLine": 366,
+      "original": "破軍",
+      "sha256": "18caae702622e2420fbdaca6058f352955518447e7ce698dd20ff86a23e4ff20",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "star-section heading (Phá Quân)",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-367",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 367,
+      "endLine": 367,
+      "original": "破軍水，北鬥化耗星，主妻子、奴仆。體型五短背厚眉寬腰斜，性剛寡合，好爭強。棄祖發福，好博禽捕獵。 喜紫微有威權，天梁天府能製其惡，與文曲同度一生貧士，更入水鄉殘疾，雖富不久、夭折。 六癸甲生人，坐子午宮者位至三公。若丙戊寅生人命坐子午宮，則孤單殘疾，雖富貴不久、夭折。 丙戊生人，命坐辰戌丑未，與紫微同垣或對居，富貴不小。遇廉貞羊陀火鈴於陷宮，爭鬥疾病。僧道宜之",
+      "sha256": "f65e1c0bbd81c6911de1a41d0d093e3bf62de1cbfe7ab72097cadfc546dd8a07",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "complete opening prose of Phá Quân section (including Văn Khúc, Quý/Giáp, Bính/Mậu/Dần, Tử Phá, and tứ sát clauses)",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-368",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 368,
+      "endLine": 368,
+      "original": "子午入廟，陷地加殺則殘疾下賤淫欲。",
+      "sha256": "8a3a4738f8137571f4c69073d50579a904f95a9c5c4356e1c533227c03e7deed",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "table line Tý/Ngọ Miếu and fallen-seat sát-star tail",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-369",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 369,
+      "endLine": 369,
+      "original": "子午宮入廟，丁己癸生人福厚，丙戊生人主困。",
+      "sha256": "79faa309ef41ff3f2239bce62bd134e98180febe59dd85cd1c95b2f7ec99d97a",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "table line Tý/Ngọ by birth-year stem (Đinh/Kỷ/Quý phúc hậu vs Bính/Mậu chủ khốn)",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-370",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 370,
+      "endLine": 370,
+      "original": "卯酉宮陷地與廉貞同度，乙辛癸生人利，甲庚丙生人不耐久。",
+      "sha256": "678595162fca497b8d46a6013dfa74bc18b6caaee5b0bfbed3226922ae73cb2b",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "table line Mão/Dậu with Liêm Trinh (Ất/Tân/Quý lợi vs Giáp/Canh/Bính bất nại cửu)",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-372",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 372,
+      "endLine": 372,
+      "original": "丑未宮旺地與紫微同度，丙戊乙生人財官格。",
+      "sha256": "2d3eda9df956c82176786140ba8197c62f23c7f99fa59274aa5f90e03cee7444",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "table line Sửu/Mùi with Tử Vi (Bính/Mậu/Ất tài quan cách)",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-376",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 376,
+      "endLine": 376,
+      "original": "破軍七殺與貪狼，入廟英雄不可當，關羽命逢為上將，庶人富足置田莊。",
+      "sha256": "952340c07b6d8a6cf4d23bfe97e56d2fd56d81d9b565f7d3d79371c80cc3d070",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "male verse: Phá Quân nhập miếu anh hùng bất khả đương",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-377",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 377,
+      "endLine": 377,
+      "original": "破軍子午會文昌，左右雙雙入廟廊，財帛豐盈多慷慨，祿官昭著佐君王。",
+      "sha256": "2f625f4566e054b9c1470213efeea3968e7650d542cb4e644838d4e6cb886339",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "male verse: Phá Quân Tý/Ngọ hội Văn Xương, Tả Phụ, Hữu Bật",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-378",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 378,
+      "endLine": 378,
+      "original": "破軍一曜最難當，化祿科權喜異常，若還陷地仍加殺，破祖離宗出遠鄉。",
+      "sha256": "773f89a66e14750647d7c085c40adb02d8524a7a62e273ffb010914841df7710",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "male verse: Phá Quân Hóa Lộc/Khoa/Quyền hỉ dị thường vs hãm địa gia sát phá tổ ly tông",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-379",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 379,
+      "endLine": 379,
+      "original": "破軍不喜在身宮，廉貞火羊陀會兇，不見傷殘定壽夭，只宜僧道度平生。",
+      "sha256": "7fa05166ecd7c1ea2367f18bb6d9ab9e59e6b826959556ce4c84c13e70458352",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "male body-palace verse: Phá Quân bất hỉ tại Thân cung, Liêm/Hỏa/Dương/Đà thương tàn/thọ yểu",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-381",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 381,
+      "endLine": 381,
+      "original": "破軍子午為入廟，女命逢之福壽昌，性格有能偏出眾，旺夫益子姓名香。",
+      "sha256": "cfbbc9a667419e588fc5be6dcbb7382d102826e8be4830bc6c93fa778164db23",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "female verse: Phá Quân Tý/Ngọ nhập miếu phúc thọ xương, vượng phu ích tử",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-382",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 382,
+      "endLine": 382,
+      "original": "破軍女命不宜逢，擎羊加陷便為兇，克害良人非一次，須教悲哭度朝昏。",
+      "sha256": "badf329c980a9be25dbb6f2569ca60983e82432dc173f06d850b7c24ec69d181",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "female verse: Phá Quân nữ mệnh bất nghi phùng, Kình Dương gia hãm khắc hại lương nhân",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "UNITS",
+      "path": "docs/engineering/release-preparation/menh-pha-quan-r2-units/menh-pha-quan-r2-units.json",
+      "sha256": "79e9e66baddd017137187f1f8f82ac8af707b744e124637a20542a3636066601",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "source-pinned r2 unit encodings and peer relations"
+    },
+    {
+      "id": "W1A-EVIDENCE",
+      "path": "docs/knowledge/research/v3-m3-menh-wave1a-units/SOURCE_EVIDENCE.md",
+      "sha256": "a0990f9bbf7d6c6e326d7de7870003f98a25cb1d716307f513def8c851725684",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "frozen Wave 1a source evidence"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "active product editorial policy"
+    }
+  ],
+  "candidates": [
+    {
+      "unitId": "P2M3:pha_quan:menh:25",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "pha_quan",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "tu_vi"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "menh-pha-quan-r2-vi/2",
+      "editorial": {
+        "paragraphs": [
+          "Toàn Thư chép trong mục sao Phá Quân: Phá Quân ưa gặp Tử Vi, gặp thì có uy quyền. Theo sách, đây là lời thuận lợi nói về uy thế và quyền hành."
+        ],
+        "conditionVi": "Lời này xét khi Phá Quân ở cung Mệnh đồng cung với Tử Vi tại Sửu hoặc Mùi, là trường hợp mọi cách hiểu về vùng gặp đều đồng thuận. Khi Tử Vi chỉ ở đối cung hay tam hợp với Phá Quân, cách hiểu vùng áp dụng còn mở nên không kết luận chắc chắn. Lời này không thêm điều kiện về can năm sinh, giới tính, độ sáng hay Tứ Hóa.",
+        "exclusionVi": "Bản thân vế văn gốc không ghi ngoại lệ riêng; tuy nhiên cùng mục sao Phá Quân có ba lời bất lợi trực tiếp đối với các lá số thuộc thế này: nếu đồng cung Văn Khúc thì cả đời là kẻ sĩ nghèo, vào đất Thủy bị tàn tật, dù giàu cũng không lâu và dễ yểu thọ; với nam mệnh có Thân cư Mệnh hội Liêm Trinh, Hỏa Tinh, Kình Dương hoặc Đà La thì không thương tàn cũng lo chết yểu, chỉ hợp đời sống tăng đạo (ở Sửu và Mùi thì Liêm Trinh luôn nằm trong tam hợp của Mệnh, còn điều kiện Thân cung vẫn đang để mở); và với nữ mệnh có câu mở đầu không ưa gặp Phá Quân, kèm vế Kình Dương gia hãm làm hung và khắc hại bạn đời không chỉ một lần.",
+        "cautionVi": "Đây là nhận định biểu tượng truyền thống về uy quyền trong sách cổ; hoàn toàn không phải lời khẳng định hay dự báo tất định về địa vị, tài sản, thương tật hay tuổi thọ của một cá nhân cụ thể.",
+        "detailVi": "Câu này nằm trong đoạn văn xuôi đầu mục sao Phá Quân, quyển 2. Ngay sau vế ưa gặp Tử Vi có uy quyền, sách chép Thiên Lương và Thiên Phủ chế được cái hung của sao, rồi chép liền câu đồng cung với Văn Khúc chủ kẻ sĩ nghèo suốt đời, thêm vào đất Thủy thì tàn tật, giàu không bền và yểu thọ. Sự đối lập giữa lời uy quyền của Tử Vi và lời nghèo khổ yểu thọ khi có Văn Khúc là tranh chấp văn bản còn mở, chưa có phần thắng; hai câu về nam mệnh Thân cư Mệnh và nữ mệnh trong các bài ca cuối mục cũng cùng tồn tại song song.",
+        "relationNoticeVi": "Cần đối chiếu cân bằng cả hai chiều trong cùng mục sao Phá Quân: cùng chiều thuận lợi có câu người sinh năm Bính, Mậu lập Mệnh ở Thìn, Tuất, Sửu, Mùi đồng cung hoặc đối cư Tử Vi được phú quý không nhỏ và dòng bảng Sửu, Mùi với Tử Vi cho người tuổi Bính, Mậu, Ất là cách tài quan; ở chiều bất lợi và ràng buộc có câu Văn Khúc đồng độ (kẻ sĩ nghèo, vào đất Thủy tàn tật, yểu thọ), bài ca nam mệnh Thân cư Mệnh khi có Liêm Trinh trong tam hợp cùng sát tinh, và bài ca nữ mệnh bất lợi. Hệ thống bảo toàn đồng thời cả hai phía mà không tự triệt tiêu.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Phá Quân, đoạn văn xuôi đầu mục cùng các bài ca nam nữ cuối mục.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "d8d078a5204ef2697713c5c4821103cc284af811717d55ad1a9a244f9019a0ff",
+          "sourceIds": [
+            "J2-366",
+            "J2-367",
+            "UNITS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "2341f914b052672d05a5199e76c7565bbba1bc28908f01081ab99a68cd098511",
+          "sourceIds": [
+            "J2-367",
+            "UNITS",
+            "W1A-EVIDENCE"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "7ab2b8fd62668224b97a84a87507bf664891ac31fb300d6a1846070f82228a8a",
+          "sourceIds": [
+            "J2-367",
+            "J2-379",
+            "J2-382",
+            "UNITS",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "92a35c2d26e8c2c217f240945be6bcb66cd16eb71c9987270b01cc3d89e41741",
+          "sourceIds": [
+            "J2-367",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "30cada7aee816e5c1ec82929ff39b1e0e7b540b3733498f25c37cc91cacc197c",
+          "sourceIds": [
+            "J2-366",
+            "J2-367",
+            "UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY",
+            "J2-379",
+            "J2-382"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "455bc5934cc13c0c803224c5e45656aa735ccf812cc00bfebd80ed7f25a4e405",
+          "sourceIds": [
+            "J2-367",
+            "J2-372",
+            "J2-379",
+            "J2-382",
+            "UNITS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "fdeda46024c1a3889d6ba0b86f6d99e10e133768ffb1ba07732fe75ca3a740b0",
+          "sourceIds": [
+            "J2-366",
+            "J2-367",
+            "J2-379",
+            "J2-382"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "UNITS",
+            "W1A-EVIDENCE"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2M3:pha_quan:menh:26",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "pha_quan",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "menh-pha-quan-r2-vi/2",
+      "editorial": {
+        "paragraphs": [
+          "Đoạn văn xuôi đầu mục sao Phá Quân chép: người sinh năm Quý hoặc năm Giáp, lập Mệnh tại cung Tý hoặc cung Ngọ có Phá Quân tọa thủ thì chức vị đến hàng Tam công. Theo sách, đây là lời rất thuận lợi về địa vị và quan chức."
+        ],
+        "conditionVi": "Lời này xét khi Phá Quân tọa thủ tại cung Mệnh ở Tý hoặc Ngọ trên lá số người có thiên can năm sinh là Quý hoặc Giáp; không kèm điều kiện riêng về giới tính, độ sáng hay Tứ Hóa.",
+        "exclusionVi": "Vế văn gốc không nêu ngoại lệ nội tại, nhưng ngay cùng mục sao Phá Quân có nhiều lời bất lợi và đối lập cùng tác động lên lá số Tý Ngọ: nếu đồng cung Văn Khúc thì cả đời là kẻ sĩ nghèo, thêm vào đất Thủy thì tàn tật, giàu không lâu và yểu thọ (theo một cách hiểu còn mở thì cung Tý thuộc Thủy); ở Tý Ngọ luôn có Liêm Trinh xung chiếu nên với nam mệnh có Thân cư Mệnh hội Liêm Trinh, Hỏa Tinh, Kình Dương hoặc Đà La thì không thương tàn cũng lo chết yểu, chỉ hợp đời sống tăng đạo (điều kiện Thân cung vẫn đang để mở); nam mệnh còn có câu mở đầu Phá Quân là sao rất khó gánh vác, hãm địa gia sát thì phá tổ ly hương; nữ mệnh có câu Phá Quân bất lợi, nếu Kình Dương gia hãm thì làm hung và khắc hại chồng không chỉ một lần.",
+        "cautionVi": "Tam công là danh xưng tước vị cao quý truyền thống theo lối cổ văn; đây không phải lời khẳng định hay bảo chứng thực tế về quan lộ, địa vị, sức khỏe hay tuổi thọ của một cá nhân.",
+        "detailVi": "Ngay sau câu cho người tuổi Quý, Giáp ở Tý Ngọ, văn xuôi đầu mục chép đối lập rằng nếu người tuổi Bính, Mậu sinh năm Dần lập Mệnh ở Tý Ngọ thì cô đơn, tàn tật, giàu sang không lâu và yểu thọ (cách hiểu chữ Dần là trụ năm Bính Dần, Mậu Dần hay chỉ thiên can Bính, Mậu vẫn còn mở). Trong bảng các cung ở Tý Ngọ, sách ghi người sinh năm Đinh, Kỷ, Quý được phúc dày và im lặng hoàn toàn về tuổi Giáp. Do đó độ khớp thuận chiều trong bảng chỉ có cho tuổi Quý, còn với tuổi Giáp thì bảng không lên tiếng.",
+        "relationNoticeVi": "Cần đặt song song đầy đủ các lời thuận lợi và bất lợi cho Tý Ngọ trong cùng mục: thuận chiều có dòng bảng Tý Ngọ cho tuổi Đinh, Kỷ, Quý (bảng không nhắc đến Giáp) và bài ca nữ mệnh Tý Ngọ miếu địa (phúc thọ xương, vượng phu ích tử); ngược chiều và cảnh báo có câu Văn Khúc đồng độ (kẻ sĩ nghèo, vào đất Thủy tàn tật, giàu không lâu, yểu thọ), bài ca nam mệnh Thân cư Mệnh (Liêm Trinh luôn đối chiếu tại Tý Ngọ, không thương tàn cũng lo yểu thọ), câu mở đầu nam mệnh khó đương, và câu nữ mệnh không ưa gặp Phá Quân. Hệ thống giữ đồng thời mọi chiều để đối chiếu mà không tự cân bằng.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Phá Quân, đoạn văn xuôi đầu mục, bảng các cung và các bài ca nam nữ.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "16dd605d7660fffddbef98ebc79c29c4c8b8d45e3c0500f07564c9b73ec5eab5",
+          "sourceIds": [
+            "J2-366",
+            "J2-367",
+            "UNITS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "08289c2ef178457dd21d9a391ba659288124f13443d2c1359fd5b9524dad6449",
+          "sourceIds": [
+            "J2-367",
+            "UNITS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "93e1c4e02010d127ed6beae5e1fed32d03629a167dc52130b89c4d416a272a4d",
+          "sourceIds": [
+            "J2-367",
+            "J2-378",
+            "J2-379",
+            "J2-382",
+            "UNITS",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "02df32ad8c9324164a88180fe73057ce015ac2d68a6143ad7764049e4e1b7ae1",
+          "sourceIds": [
+            "J2-367",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "bfb01ad4f2a259a769fae75a279f20a018060ac0b2501b0719987a882731cf01",
+          "sourceIds": [
+            "J2-366",
+            "J2-367",
+            "UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY",
+            "J2-369"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "d19a9bba108847caa8c1e081f8e64abd72b27b6114600af862669cdd469e141e",
+          "sourceIds": [
+            "J2-367",
+            "J2-369",
+            "J2-378",
+            "J2-379",
+            "J2-381",
+            "J2-382",
+            "UNITS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "b2a667aa5b2eb7a370b10d5af38ecf24ddf80761cf9f8d82e79b2973eb0d2e8d",
+          "sourceIds": [
+            "J2-366",
+            "J2-367",
+            "J2-369",
+            "J2-378",
+            "J2-379",
+            "J2-381",
+            "J2-382"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "UNITS",
+            "W1A-EVIDENCE"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2M3:pha_quan:menh:27",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "pha_quan",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "tu_vi"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "menh-pha-quan-r2-vi/2",
+      "editorial": {
+        "paragraphs": [
+          "Đoạn văn xuôi đầu mục sao Phá Quân chép: người sinh năm Bính hoặc năm Mậu, cung Mệnh ở một trong bốn cung Thìn, Tuất, Sửu, Mùi mà Phá Quân đồng cung hoặc đối cung với Tử Vi thì giàu sang không nhỏ. Theo sách, đây là lời thuận lợi về tài lộc và địa vị."
+        ],
+        "conditionVi": "Lời này xét khi Phá Quân tọa thủ tại cung Mệnh ở Thìn, Tuất, Sửu hoặc Mùi, đồng cung hoặc đối cung với Tử Vi, và năm sinh có thiên can Bính hoặc Mậu. Trên lá số thực tế, Tử Vi và Phá Quân đồng cung tại Sửu, Mùi và đối cung tại Thìn, Tuất; câu này không nêu thêm điều kiện giới tính, độ sáng hay Tứ Hóa.",
+        "exclusionVi": "Chính câu này không nêu ngoại lệ riêng, nhưng liền sau đó văn bản chép: gặp Liêm Trinh, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh tại cung hãm thì tranh đấu, bệnh tật, chỉ hợp đời sống tăng đạo; liệu câu này gắn trực tiếp làm điều kiện giới hạn cho thế Bính, Mậu hay là câu riêng và điều kiện cung hãm gắn kèm vẫn còn mở chưa phân định dứt khoát. Ngoài ra còn có ba lời bất lợi cùng mục tác động lên thế này: đồng cung Văn Khúc (cả đời kẻ sĩ nghèo, vào đất Thủy tàn tật, giàu không lâu, yểu thọ); bài ca nam mệnh Thân cư Mệnh hội Liêm Trinh, Hỏa, Kình, Đà (tại Sửu, Mùi thì Liêm Trinh luôn nằm trong tam hợp của Mệnh; không thương tàn cũng lo chết yểu, chỉ hợp tăng đạo; predicate Thân cung đang để mở); câu mở đầu nam mệnh khó đương và câu nữ mệnh Phá Quân bất lợi, với Kình Dương gia hãm thì khắc hại chồng không chỉ một lần.",
+        "cautionVi": "Đây là nhận định truyền thống về phú quý trong sách cổ; tuyệt đối không phải lời khẳng định hay dự báo tất định về tài sản, bệnh tật, thương tật hay tuổi thọ của một cá nhân cụ thể.",
+        "detailVi": "Câu này đứng ngay sau câu cho tuổi Bính, Mậu, Dần ở Tý Ngọ và đứng ngay trước câu gặp Liêm Trinh, Kình, Đà, Hỏa, Linh tại cung hãm trong đoạn văn xuôi đầu mục Phá Quân quyển 2. Vì cách câu trong cổ văn không ngắt tách biệt hoàn toàn, việc vế Liêm Trinh tứ sát hãm cung có gắn trực tiếp với câu phú quý không nhỏ hay không, cùng giới hạn phạm vi hai câu mở đầu nam nữ và tiêu chuẩn hội đủ điều kiện của bài ca Thân cung, đều được ghi nhận trung thực là các điểm còn mở.",
+        "relationNoticeVi": "Cần đối chiếu đồng thời: cùng chiều thuận lợi có dòng bảng Sửu, Mùi đồng cung Tử Vi cho tuổi Bính, Mậu, Ất là cách tài quan; ở chiều ngược lại và cảnh báo có câu Văn Khúc đồng độ (kẻ sĩ nghèo, vào đất Thủy tàn tật, giàu không lâu, yểu thọ), vế gặp Liêm Trinh và tứ sát hãm cung (tranh đấu, bệnh tật, hợp tăng đạo), bài ca nam mệnh Thân cư Mệnh (Liêm Trinh luôn ở tam hợp khi Mệnh ở Sửu, Mùi), câu mở đầu nam mệnh khó đương và câu nữ mệnh không ưa gặp Phá Quân. Các lời này giữ trạng thái song song để người đọc tự đối chiếu.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Phá Quân, đoạn văn xuôi đầu mục, bảng các cung và các bài ca nam nữ.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "de34721390e4892d433b813a2dd0d9d3d27e06afec7290672c8f329a7fbfea2b",
+          "sourceIds": [
+            "J2-366",
+            "J2-367",
+            "UNITS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "1053d3d96463d5ebc7336c21e528b769a5f0312fe74fff2272f8433a65e3e2db",
+          "sourceIds": [
+            "J2-367",
+            "UNITS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "6c162a7f60505f5848eab636934fa39764c93e9797ab8ca48d0692a3a4f9730d",
+          "sourceIds": [
+            "J2-367",
+            "J2-378",
+            "J2-379",
+            "J2-382",
+            "UNITS",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "e31b1145e95563a20aa44dcc8041d75acd42f6c576e5740eb32e8012a26df01f",
+          "sourceIds": [
+            "J2-367",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "bd4f7042f8276c2e5f3319ecc22567f85591c441204de00012315af965ee41ed",
+          "sourceIds": [
+            "J2-366",
+            "J2-367",
+            "UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY",
+            "J2-378",
+            "J2-379",
+            "J2-382"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "a7953dead33555f16ce26e34858140d5cabafce889eb9de4bd7e079403282589",
+          "sourceIds": [
+            "J2-367",
+            "J2-372",
+            "J2-378",
+            "J2-379",
+            "J2-382",
+            "UNITS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "b2a667aa5b2eb7a370b10d5af38ecf24ddf80761cf9f8d82e79b2973eb0d2e8d",
+          "sourceIds": [
+            "J2-366",
+            "J2-367",
+            "J2-372",
+            "J2-378",
+            "J2-379",
+            "J2-382"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "UNITS",
+            "W1A-EVIDENCE"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2M3:pha_quan:menh:28",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "pha_quan",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "menh-pha-quan-r2-vi/2",
+      "editorial": {
+        "paragraphs": [
+          "Bảng các cung trong mục sao Phá Quân ghi: Phá Quân ở cung Tý hoặc cung Ngọ là miếu địa; người sinh năm Bính hoặc năm Mậu thì chủ khốn, tức chủ về khốn khó, vất vả. Theo sách, đây là lời bất lợi dù sao tọa ở đất nhập miếu."
+        ],
+        "conditionVi": "Lời này xét khi Phá Quân tọa thủ tại cung Mệnh ở Tý hoặc Ngọ và thiên can năm sinh là Bính hoặc Mậu. Nhãn nhập miếu trong dòng bảng được đọc là nhãn vị trí của Tý Ngọ; việc nhãn độ sáng có đồng thời là điều kiện bắt buộc hay không vẫn là điểm còn mở. Câu không nêu điều kiện giới tính hay Tứ Hóa.",
+        "exclusionVi": "Dòng bảng này không nêu trường hợp loại trừ nào. Tuy vậy, trên lá số thực tế tại Tý Ngọ, nhiều bài ca trong cùng mục sao Phá Quân đưa ra lời thuận lợi trái ngược trực tiếp với chủ khốn (như bài ca nữ mệnh Tý Ngọ phúc thọ xương, bài ca nam mệnh nhập miếu anh hùng, hay bài ca nam mệnh Tý Ngọ hội Văn Xương, Tả Phụ, Hữu Bật); đồng thời cũng có các lời bất lợi nặng hơn cho Bính, Mậu sinh năm Dần, Văn Khúc đồng độ hoặc Thân cư Mệnh.",
+        "cautionVi": "Đây là nhận định truyền thống mang sắc thái bất lợi; sách không nói rõ khốn khó ở phương diện nào, mức độ hay thời điểm, và hoàn toàn không phải lời dự đoán tất định về đời sống, sức khỏe hay vận hạn cá nhân.",
+        "detailVi": "Dòng này thuộc bảng các cung mục sao Phá Quân quyển 2; trước đó ngay trong cùng dòng chép người sinh năm Đinh, Kỷ, Quý được phúc dày. Ngoài ra, đoạn văn xuôi đầu mục còn chép hẹp hơn rằng người sinh năm Bính, Mậu năm Dần ở Tý Ngọ thì cô đơn, tàn tật, giàu sang không lâu và yểu thọ (việc hiểu chữ Dần theo trụ năm Bính Dần, Mậu Dần hay chỉ thiên can Bính, Mậu còn mở). Đồng thời trong các bài ca nam nữ cuối mục, cùng vị trí Tý Ngọ nhập miếu lại có lời khen rất tốt cho cả nam và nữ.",
+        "relationNoticeVi": "Cần đối chiếu trực diện các câu trái chiều và cùng chiều trong mục: trái chiều thuận lợi gồm câu nữ mệnh Tý Ngọ nhập miếu (phúc thọ xương, tính có năng lực, vượng phu ích tử, danh tiếng thơm), câu nam mệnh nhập miếu (anh hùng khó đương, làm thượng tướng hoặc người thường giàu đủ ruộng vườn) và câu nam mệnh Tý Ngọ hội Văn Xương, Tả Phụ, Hữu Bật (tài bạch dồi dào, lộc quan rạng rỡ); cùng chiều bất lợi nặng hơn có câu Bính Mậu Dần cô đơn tàn tật, yểu thọ, câu Văn Khúc đồng độ (kẻ sĩ nghèo, vào đất Thủy tàn tật, yểu thọ), bài ca nam mệnh Thân cư Mệnh (Liêm Trinh luôn đối cung ở Tý Ngọ, thương tàn hoặc yểu thọ), và câu mở đầu bất lợi cho nam nữ. Hệ thống không chọn bên thắng mà trình bày song song các câu có hiệu lực.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Phá Quân, bảng các cung dòng Tý Ngọ cùng đoạn văn xuôi và các bài ca nam nữ.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "da8840c7472dee2cea513ea516b860aa40cf76c7e118186c6cb4491f987eb4b5",
+          "sourceIds": [
+            "J2-366",
+            "J2-369",
+            "UNITS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "93c52dd69d41bb0bace73cf3dec937faacfca311c120fbf52c5743a8b60c79f0",
+          "sourceIds": [
+            "J2-369",
+            "UNITS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "a78ca931b52675ca92dc18e92e3edfe34476c3a84b1a7a34cdafce62d1fc14f9",
+          "sourceIds": [
+            "J2-369",
+            "J2-376",
+            "J2-377",
+            "J2-381",
+            "UNITS",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "f25d64b8e1e17f576815b779c39ea9cb9d13759df46762060639a454bf45b459",
+          "sourceIds": [
+            "J2-369",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "6e25fef8e77a953593d28a6dd5666d74dd3c9bc9b74a47e125cc97838a30b70f",
+          "sourceIds": [
+            "J2-366",
+            "J2-367",
+            "UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY",
+            "J2-369",
+            "J2-376",
+            "J2-377",
+            "J2-381"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "5030c1321d73c8b72997e0978e08ea1c7344292c8b1f6eed09e893a2fce53fe9",
+          "sourceIds": [
+            "J2-367",
+            "J2-369",
+            "J2-376",
+            "J2-377",
+            "J2-378",
+            "J2-379",
+            "J2-381",
+            "J2-382",
+            "UNITS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "420dbe07a23373582cc738285062c7d024df79e963e7aff05d5faca52743d949",
+          "sourceIds": [
+            "J2-366",
+            "J2-367",
+            "J2-369",
+            "J2-376",
+            "J2-377",
+            "J2-381"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "UNITS",
+            "W1A-EVIDENCE"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2M3:pha_quan:menh:29",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "pha_quan",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "liem_trinh"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "menh-pha-quan-r2-vi/2",
+      "editorial": {
+        "paragraphs": [
+          "Bảng các cung trong mục sao Phá Quân ghi: Phá Quân ở Mão hoặc Dậu là hãm địa, đồng cung với Liêm Trinh; người sinh năm Giáp, Canh hoặc Bính thì bất nại cửu, tức không bền lâu. Theo sách, đây là lời bất lợi."
+        ],
+        "conditionVi": "Lời này xét khi Phá Quân tọa thủ tại cung Mệnh ở Mão hoặc Dậu (cùng Liêm Trinh đồng cung, là thế an sao tất yếu tại Mão Dậu) và thiên can năm sinh là Giáp, Canh hoặc Bính. Nhãn hãm địa được đọc theo dòng bảng cho vị trí Mão Dậu; câu không thêm điều kiện giới tính hay Tứ Hóa.",
+        "exclusionVi": "Dòng bảng này không ghi ngoại lệ. Tuy nhiên trên lá số thực tế cần lưu ý các hệ quả an sao tất yếu của tuổi Giáp, Canh, Bính tại Mão Dậu: tuổi Giáp luôn khiến Phá Quân mang Hóa Quyền (và Liêm Trinh mang Hóa Lộc) ngay tại Mệnh, chạm trực tiếp vế nam mệnh gặp Hóa Lộc, Hóa Khoa, Hóa Quyền thì mừng rỡ khác thường (trái chiều với bất nại cửu); đồng thời tuổi Giáp tại Mão và tuổi Canh tại Dậu luôn có Kình Dương đồng cung với Liêm Trinh và Phá Quân, dẫn thẳng đến các câu nam mệnh hãm địa gia sát phá tổ ly hương, bài ca nam mệnh Thân cư Mệnh, và bài ca nữ mệnh Kình Dương gia hãm.",
+        "cautionVi": "Sách không nói rõ điều gì không bền lâu (sự nghiệp, địa vị hay hoàn cảnh), cũng không nói mức độ hay thời điểm. Đây là nhận định truyền thống mang sắc thái bất lợi, tuyệt đối không phải lời dự đoán tất định về hôn nhân, sức khỏe, tuổi thọ hay số phận của một cá nhân.",
+        "detailVi": "Dòng này thuộc bảng các cung mục sao Phá Quân quyển 2; ngay trước đó chép người tuổi Ất, Tân, Quý có lợi. Ở Mão Dậu, Liêm Trinh luôn đồng cung (mục Liêm Trinh xếp Mão Dậu là hòa bình cho Ất, Tân, Quý nhưng cũng chép tuổi Bính phát nhanh phá nhanh không bền lâu, gặp Phá Quân Hỏa Linh tính tình hung dữ, và gặp Kình Đà Hỏa Linh Hóa Kỵ xung phá chủ tàn tật; việc chọn mục sao nào ưu tiên trên thế đồng cung vẫn chưa có quyết định). Ngoài ra, Tử Vi luôn ngồi tại tam hợp (Hợi cho Mão, Tị cho Dậu), nên câu ưa gặp Tử Vi có uy quyền có áp dụng theo tam hợp hay không là câu hỏi vùng gặp còn mở.",
+        "relationNoticeVi": "Cần đối chiếu đầy đủ cả hai chiều liên quan đến thế Mão Dậu Giáp Canh Bính: ở chiều trái ngược có câu nam mệnh Hóa Lộc, Hóa Khoa, Hóa Quyền hỉ dị thường (áp dụng bằng an sao cho nam tuổi Giáp có Phá Quân Hóa Quyền tại Mệnh) và câu mở ưa gặp Tử Vi có uy quyền (Tử Vi luôn ở tam hợp Hợi, Tị, tùy thuộc vùng gặp còn mở); ở chiều bất lợi đi kèm có câu hãm địa gia sát thì tàn tật, hạ tiện, dâm dục; gặp Liêm Trinh và tứ sát hãm cung (Liêm Trinh luôn đồng cung tại đây) thì tranh đấu, bệnh tật, hợp tăng đạo; Văn Khúc đồng độ (kẻ sĩ nghèo, vào đất Thủy tàn tật, giàu không lâu, yểu thọ); nam mệnh hãm địa gia sát phá tổ ly tông xuất viễn hương (luôn xảy ra với Giáp Mão và Canh Dậu); nam mệnh Thân cư Mệnh không thương tàn cũng lo chết yểu; nữ mệnh Phá Quân bất lợi và Kình Dương gia hãm khắc hại chồng không chỉ một lần (tất yếu với Giáp Mão và Canh Dậu). Hệ thống trình bày song song các câu có hiệu lực mà không tự triệt tiêu hay làm nhẹ lẫn nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Phá Quân (bảng Mão Dậu, văn xuôi và bài ca nam nữ) cùng đối chiếu mục Liêm Trinh.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "6dd86ce0f5cfc37fc53e2718a24f827b00b85a65b3e2e2f9cb17376db977d308",
+          "sourceIds": [
+            "J2-366",
+            "J2-370",
+            "UNITS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "363b9f3e55e97a944c17211ceaefeb52c3321e795d422ca940d8b8a944c8b855",
+          "sourceIds": [
+            "J2-370",
+            "UNITS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "c44f2c686b7fa312f714284860dfc6af9df08fb1b0db53df77c3e1828fb30dc2",
+          "sourceIds": [
+            "J2-370",
+            "J2-378",
+            "J2-379",
+            "J2-382",
+            "UNITS",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "03a68ed83dec7ea24e65d82ee6c298cdbfb7c5991a1d834fa1eba7b7f579c178",
+          "sourceIds": [
+            "J2-370",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "76d48e549a0a799ddde0fa4f1da25f9a37bd2b9850f867f80310b5d408a808f6",
+          "sourceIds": [
+            "J2-366",
+            "J2-367",
+            "UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY",
+            "J2-370",
+            "J2-219",
+            "J2-221"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "6bc5470445863bfb058f054e25c076bd3f363314719ae145f918aeab4abe64e5",
+          "sourceIds": [
+            "J2-367",
+            "J2-368",
+            "J2-370",
+            "J2-378",
+            "J2-379",
+            "J2-382",
+            "J2-219",
+            "J2-221",
+            "UNITS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "6bc2bde83256643c384bbc51e87d54c01a78c81172755af60cb118c9fbc7c7ba",
+          "sourceIds": [
+            "J2-366",
+            "J2-367",
+            "J2-370",
+            "J2-378",
+            "J2-379",
+            "J2-382",
+            "J2-219",
+            "J2-221"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "UNITS",
+            "W1A-EVIDENCE"
+          ]
+        }
+      ]
+    }
+  ]
+}
