@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import { expect, it } from 'vitest';
 import chartRoutes from '../../../../backend/src/routes/chartRoutes.js';
 import { BIRTH_HOURS, hourBranch } from './hours.mjs';
+import { createChartGeneration } from './generation.mjs';
 
 const express = createRequire(new URL('../../../../backend/package.json', import.meta.url))('express');
 
@@ -11,7 +12,9 @@ it('proves same-civil-date branch equivalence from actual chart API responses', 
   const server = await new Promise((resolve) => {
     const socket = app.listen(0, '127.0.0.1', () => resolve(socket));
   });
-  const endpoint = `http://127.0.0.1:${server.address().port}/api/charts/generate`;
+  const apiBase = `http://127.0.0.1:${server.address().port}`;
+  const endpoint = `${apiBase}/api/charts/generate`;
+  const generator = createChartGeneration({ apiBase });
   const cast = async (birth) => {
     const response = await fetch(endpoint, {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(birth),
@@ -41,6 +44,8 @@ it('proves same-civil-date branch equivalence from actual chart API responses', 
         else records.set(branch.id, chart);
       }
       expect(records.size).toBe(BIRTH_HOURS.length);
+      const results = await generator.generate(birth, BIRTH_HOURS);
+      expect(results.map(({ status }) => status)).toEqual(BIRTH_HOURS.map(() => 'success'));
     }
     const midnight = { year: 2023, month: 3, day: 22, gender: -1 };
     const previousDay = await cast({ ...midnight, day: 21, hour: 23 });

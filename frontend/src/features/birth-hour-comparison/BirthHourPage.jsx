@@ -6,7 +6,7 @@ import CalendarNotice from '../../components/CalendarNotice';
 import ChartScroll from '../../components/ChartScroll';
 import { BIRTH_HOURS, buildScenarios, clockLabel, validateComparisonBirth } from './hours.mjs';
 import { createChartGeneration } from './generation.mjs';
-import { BRANCH_NAMES, PALACE_FUNCTIONS, compareCharts, normalizeComparisonChart } from './structure.mjs';
+import { BRANCH_NAMES, PALACE_FUNCTIONS, compareCharts } from './structure.mjs';
 import { downloadComparisonJson } from './export.mjs';
 import './birth-hour.css';
 
@@ -86,7 +86,7 @@ function CandidateCard({ scenario, item, selected, full, excluded, busy, pin, no
   const ready = item?.status === 'success';
   const title = 'Giờ ' + scenario.label;
   return <article className="bh-candidate bh-panel" data-selected={selected || undefined} aria-label={title}>
-    <div className="bh-candidate-heading"><div><h3>{title}</h3><p>{scenario.range}</p></div>
+    <div className="bh-candidate-heading"><div><h3>{title}</h3><p>{scenario.selectedRange ?? scenario.range}</p></div>
       {pin && <span className="bh-tag">Đã ghim</span>}
       {preferred && <span className="bh-tag">Ưu tiên</span>}
       {selected && <span className="bh-tag">Đang đối chiếu</span>}
@@ -124,7 +124,8 @@ function PrintableComparison({ document }) {
     <p>Ngày in {new Date().toLocaleDateString('vi-VN')} · approvedInterpretation: false</p>
     <p>{document.birth.day}/{document.birth.month}/{document.birth.year} · {document.birth.gender === 1 ? 'Nam' : 'Nữ'}</p>
     {document.rows.map(item => <article key={item.id}>
-      <h2>Giờ {item.label} · {item.scenario.range}</h2>
+      <h2>Giờ {item.label} · {item.scenario.selectedRange ?? item.scenario.range}</h2>
+      {item.normalized.facts.calendarCertainty !== 'COMPUTED' && <CalendarNotice calendar={item.chart.calendar} />}
       <Facts facts={item.normalized.facts} />
       {document.includeNotes && document.notes[item.id] && <p className="bh-print-note">Ghi chú riêng · {document.notes[item.id]}</p>}
     </article>)}
@@ -237,9 +238,8 @@ export default function BirthHourPage({ prefill, onResetPrefill }) {
     try {
       await generation.generate(birth, targets, { signal: controller.signal, onResult: result => {
         if (controllerRef.current !== controller || controller.signal.aborted) return;
-        const normalized = result.status === 'success' ? normalizeComparisonChart(result.chart) : null;
-        setItems(previous => ({ ...previous, [result.scenario.id]: { ...result, normalized,
-          birth: { ...birth, hour: result.scenario.hour, name: '' } } }));
+        setItems(previous => ({ ...previous, [result.scenario.id]: { ...result,
+          birth: { ...birth, hour: result.scenario.calculationHour, name: '' } } }));
       } });
     } catch {
       if (controllerRef.current === controller && !controller.signal.aborted) {
@@ -293,11 +293,12 @@ export default function BirthHourPage({ prefill, onResetPrefill }) {
   return <div className="birth-hours">{openItem && <section className="bh-full-chart">
     <button className="secondary-button" type="button" onClick={backToComparison}>← Về so sánh giờ sinh</button>
     <h1 tabIndex={-1} ref={heading}>Lá số giờ {openItem.scenario.label}</h1>
-    <p>{openItem.scenario.range}</p>
+    <p>{openItem.scenario.selectedRange ?? openItem.scenario.range}</p>
     <CalendarNotice calendar={openItem.chart.calendar} />
     <Suspense fallback={<p role="status">Đang tải lá số…</p>}>
       <ChartScroll skipTargetId="bh-full-chart-end"><TuViChart lunarInfo={openItem.chart.lunarInfo} tuviInfo={openItem.chart.tuviInfo}
-        normalizedChart={openItem.chart.normalizedChart} calendar={openItem.chart.calendar} userInfo={openItem.birth} /></ChartScroll>
+        normalizedChart={openItem.chart.normalizedChart} calendar={openItem.chart.calendar} userInfo={openItem.birth}
+        birthHourLabel={`${openItem.scenario.selectedRange ?? openItem.scenario.range} · ${openItem.scenario.label}`} /></ChartScroll>
     </Suspense>
     <div id="bh-full-chart-end" />
   </section>}

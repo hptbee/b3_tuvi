@@ -191,3 +191,119 @@ test('overnight and specific hours, keyboard tabs, and opt-in notes', async ({ p
   });
   expect(violations).toEqual([]);
 });
+
+test('prints calendar uncertainty and keeps clock selection separate from the cast and private notes', async ({ page }) => {
+  await page.goto('/so-sanh-gio-sinh');
+  await fillBirth(page);
+  await page.getByLabel('Ngày', { exact: true }).fill('7');
+  await page.getByLabel('Tháng', { exact: true }).fill('7');
+  await page.getByLabel('Năm', { exact: true }).fill('1967');
+  await page.getByRole('radio', { name: 'Nhớ khoảng giờ' }).check();
+  await page.getByRole('combobox', { name: 'Từ giờ', exact: true }).selectOption('22');
+  await page.getByRole('combobox', { name: 'Đến hết giờ', exact: true }).selectOption('23');
+  await page.getByRole('button', { name: 'Lập lá số theo giờ sinh' }).click();
+  await expect(page.getByText('Đã lập 2/2 lá số.')).toBeVisible();
+  const hoi = page.getByRole('article', { name: 'Giờ Hợi' });
+  const ty = page.getByRole('article', { name: 'Giờ Tý' });
+  await expect(hoi).toContainText('22:00–22:59');
+  await expect(ty).toContainText('23:00–23:59');
+  await ty.getByText('Ghi chú và lựa chọn').click();
+  const note = ty.getByRole('textbox', { name: 'Ghi chú riêng cho Giờ Tý' });
+  await note.fill('Nội dung chỉ dành cho tôi');
+  await page.getByRole('checkbox', { name: 'Đối chiếu Giờ Tý' }).check();
+  await page.emulateMedia({ media: 'print' });
+  await expect(ty).toBeVisible();
+  await expect(note).toBeHidden();
+  await expect(page.getByRole('region', { name: 'Bản in đối chiếu giờ sinh' })).toHaveCount(0);
+  await page.emulateMedia({ media: 'screen' });
+  await expect(note).toHaveValue('Nội dung chỉ dành cho tôi');
+  await page.getByRole('checkbox', { name: 'Đối chiếu Giờ Hợi' }).check();
+
+  const downloadEvent = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Tải JSON' }).click();
+  const file = await downloadEvent;
+  const exported = JSON.parse(await readFile(await file.path(), 'utf8'));
+  expect(exported.candidates).toMatchObject([
+    { id: 'ty', clockHour: 23, selectedClockHours: [23], calculationClockHour: 0 },
+    { id: 'hoi', clockHour: 22, selectedClockHours: [22], calculationClockHour: 21 },
+  ]);
+  await page.emulateMedia({ media: 'print' });
+  const print = page.getByRole('region', { name: 'Bản in đối chiếu giờ sinh' });
+  await expect(print.getByText(/Ngày âm lịch này nằm gần thời điểm chuyển tháng/)).toHaveCount(2);
+  await expect(print).toContainText('23:00–23:59');
+  await expect(print).not.toContainText('Nội dung chỉ dành cho tôi');
+  await page.emulateMedia({ media: 'screen' });
+
+  await page.getByRole('combobox', { name: 'Từ giờ', exact: true }).selectOption('23');
+  await page.getByRole('button', { name: 'Lập lá số theo giờ sinh' }).click();
+  await expect(page.getByText('Đã lập 1/1 lá số.')).toBeVisible();
+  await ty.getByRole('button', { name: 'Mở lá số Giờ Tý' }).click();
+  const center = page.locator('.bh-full-chart .center-info');
+  await expect(center).toContainText('23:00–23:59 · Tý');
+  await expect(center).not.toContainText('00:00');
+});
+
+test('hands one inspector between two charts and keeps Back and Escape on the comparison', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/so-sanh-gio-sinh');
+  await fillBirth(page);
+  await page.getByRole('radio', { name: 'Có vài giờ nghi ngờ' }).check();
+  await page.getByRole('checkbox', { name: /^Tý / }).check();
+  await page.getByRole('checkbox', { name: /^Dần / }).check();
+  await page.getByRole('button', { name: 'Lập lá số theo giờ sinh' }).click();
+  await expect(page.getByText('Đã lập 2/2 lá số.')).toBeVisible();
+  await page.getByRole('checkbox', { name: 'Đối chiếu Giờ Tý' }).check();
+  await page.getByRole('checkbox', { name: 'Đối chiếu Giờ Dần' }).check();
+  await page.getByRole('tab', { name: 'Lá số đối chiếu' }).click();
+  const left = page.getByRole('region', { name: 'Tý', exact: true }).locator('.cung-name-group').first();
+  const right = page.getByRole('region', { name: 'Dần', exact: true }).locator('.cung-name-group').nth(1);
+  const depth = await page.evaluate(() => history.state?.idx);
+  const dialog = page.getByRole('dialog');
+  await left.press('Enter');
+  await expect(dialog).toHaveCount(1);
+  const initialHeading = await dialog.getByRole('heading', { level: 2 }).textContent();
+  await right.press('Enter');
+  await expect(dialog).toHaveCount(1);
+  await expect(dialog.getByRole('heading', { level: 2 })).not.toHaveText(initialHeading);
+  await expect.poll(() => page.evaluate(() => history.state?.idx)).toBe(depth + 1);
+  await page.goBack();
+  await expect(dialog).toHaveCount(0);
+  await expect(right).toBeFocused();
+  await expect(page).toHaveURL(/\/so-sanh-gio-sinh$/);
+  await left.press('Enter');
+  await expect(dialog).toHaveCount(1);
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(left).toBeFocused();
+  await expect.poll(() => page.evaluate(() => history.state?.idx)).toBe(depth);
+});
+
+test('shows invalid chart responses as retryable and reuses only successful casts', async ({ page }) => {
+  const attempts = new Map();
+  await page.route('**/api/charts/generate', async route => {
+    const hour = route.request().postDataJSON().hour;
+    const attempt = (attempts.get(hour) ?? 0) + 1;
+    attempts.set(hour, attempt);
+    if (attempt !== 1) return route.continue();
+    const response = await route.fetch();
+    const json = await response.json();
+    if (hour === 21) json.normalizedChart.input.hour = 0;
+    else json.normalizedChart = null;
+    await route.fulfill({ response, json });
+  });
+  await page.goto('/so-sanh-gio-sinh');
+  await fillBirth(page);
+  await page.getByRole('radio', { name: 'Có vài giờ nghi ngờ' }).check();
+  await page.getByRole('checkbox', { name: /^Tý / }).check();
+  await page.getByRole('checkbox', { name: /^Hợi / }).check();
+  const generate = page.getByRole('button', { name: 'Lập lá số theo giờ sinh' });
+  await generate.click();
+  await expect(page.getByText('Đã lập 0/2 lá số · 2 lá số cần thử lại.')).toBeVisible();
+  await page.getByRole('button', { name: 'Thử lại Giờ Hợi' }).click();
+  await expect(page.getByRole('checkbox', { name: 'Đối chiếu Giờ Hợi' })).toBeVisible();
+  await page.getByRole('button', { name: 'Thử lại Giờ Tý' }).click();
+  await expect(page.getByText('Đã lập 2/2 lá số.')).toBeVisible();
+  await generate.click();
+  await expect(page.getByText('Đã lập 2/2 lá số.')).toBeVisible();
+  expect([...attempts].sort(([left], [right]) => left - right)).toEqual([[0, 2], [21, 2]]);
+});

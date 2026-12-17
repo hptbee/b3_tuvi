@@ -31,12 +31,18 @@ export function comparisonExportDocument({ comparison, alternatives = [], notes 
   const candidates = comparison.candidates.map(({ id, label }, index) => {
     const alternative = byId.get(id);
     const scenario = alternative?.scenario ?? alternative;
-    const clockHour = validHour(scenario?.hour);
-    const branchIndex = BIRTH_HOURS.indexOf(hourBranch(clockHour));
+    const calculationClockHour = validHour(scenario?.calculationHour);
+    const branch = hourBranch(calculationClockHour);
+    const branchIndex = BIRTH_HOURS.indexOf(branch);
+    const selectedClockHours = Array.isArray(scenario?.selectedClockHours)
+      ? scenario.selectedClockHours.filter(hour => branch && hourBranch(hour) === branch) : [];
     const note = notes instanceof Map ? notes.get(id) : notes && Object.hasOwn(notes, id) ? notes[id] : null;
     const conventions = alternative?.chart?.facts ?? alternative?.facts;
     return {
-      id, label, clockHour, branchId: validBranch(branchIndex + 1), range: text(scenario?.range),
+      id, label, clockHour: selectedClockHours.length === 1 ? selectedClockHours[0] : null,
+      selectedClockHours: selectedClockHours.length ? selectedClockHours : null,
+      calculationClockHour, branchId: validBranch(branchIndex + 1),
+      range: text(scenario?.selectedRange ?? scenario?.range), branchRange: text(scenario?.range),
       calendarConvention: text(conventions?.calendarConvention ?? alternative?.chart?.calendar?.convention ?? alternative?.data?.calendar?.convention ?? alternative?.response?.calendar?.convention),
       structuralFacts: comparison.overview.map(({ id, label, values }) => ({ id, label, value: values[index] })),
       ...(includeNotes === true && typeof note === 'string' && note.trim() ? { note } : {}),

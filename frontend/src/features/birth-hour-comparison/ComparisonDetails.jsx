@@ -187,6 +187,7 @@ function ChartPanels({ candidates, onOpenChart }) {
   const [left, setLeft] = useState(candidates[0].id);
   const [right, setRight] = useState(candidates[1].id);
   const [highlight, setHighlight] = useState('');
+  const [inspectorOwner, setInspectorOwner] = useState(null);
   const wide = useSyncExternalStore(onWidthChange, isWide, () => false);
   const skipId = useId();
   const first = candidates.find(candidate => candidate.id === left) ?? candidates[0];
@@ -206,13 +207,16 @@ function ChartPanels({ candidates, onOpenChart }) {
       </select></label>
     </div>
     <div className="bhc-chart-panels" data-columns={shown.length}>
-    {shown.map(({ id, label, chart, birth, normalized }) => <section className="bhc-chart-panel" key={id} aria-label={label}>
+    {shown.map(({ id, label, chart, birth, normalized, scenario }) => <section className="bhc-chart-panel" key={id} aria-label={label}>
       <header><h3>{label}</h3>{onOpenChart && <button type="button" className="bhc-detail-control" onClick={event => onOpenChart(id, event)}>Mở lá số riêng</button>}</header>
       {highlight && <p className="bhc-marked-palace">Cung {palaceOf(highlight)} ở {branchOf(normalized.byFunction[highlight]?.branchId)}</p>}
       <div data-compare-branch={normalized.byFunction[highlight]?.branchId ?? undefined}>
         <ChartScroll skipTargetId={skipId}>
           <TuViChart lunarInfo={chart.lunarInfo} tuviInfo={chart.tuviInfo} normalizedChart={chart.normalizedChart}
-            calendar={chart.calendar} userInfo={birth} onSelectionChange={selection => {
+            calendar={chart.calendar} userInfo={birth}
+            birthHourLabel={`${scenario.selectedRange ?? scenario.range} · ${label}`}
+            inspectorAllowed={inspectorOwner === id} onInspectorRequest={() => setInspectorOwner(id)}
+            onSelectionChange={selection => {
               const functionId = selection && normalized.byBranch[selection.palaceId]?.functionId;
               if (functionId) setHighlight(functionId);
             }} />

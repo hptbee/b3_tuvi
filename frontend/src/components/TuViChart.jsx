@@ -38,7 +38,7 @@ function relationRoles(relations) {
  * Natal chart grid plus structural palace details. `analysis` (mapAnalysis) and
  * `formations` are optional; the chart stays usable from the chart response alone.
  */
-function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChart = null, userInfo, calendar = null, analysis = null, analysisStatus = 'idle', formations = [], formationsStatus = 'ready', formation = null, onClearFormation, timeFocus = null, onClearTimeFocus, onSelectionChange, onHighlightFormation, navigation = null, contextualByPalace = NO_CONTEXT, releasedChartResource = null }) {
+function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChart = null, userInfo, birthHourLabel, calendar = null, analysis = null, analysisStatus = 'idle', formations = [], formationsStatus = 'ready', formation = null, onClearFormation, timeFocus = null, onClearTimeFocus, onSelectionChange, onHighlightFormation, navigation = null, contextualByPalace = NO_CONTEXT, releasedChartResource = null, inspectorAllowed = true, onInspectorRequest }) {
     const chart = useMemo(() => mapChart({ tuviInfo, normalizedChart }), [tuviInfo, normalizedChart]);
     // Keep server calendar certainty with the committed selection resource, without changing grid interaction identity.
     const committedChart = useMemo(() => chart ? { ...chart, calendar } : null, [chart, calendar]);
@@ -53,9 +53,9 @@ function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChar
     const chartElement = useRef(null);
     const owned = interaction.chart === chart ? interaction : INITIAL_INTERACTION;
     const current = owned.wholeChart || owned.palaceId ? owned : null;
-    const isOpen = owned.open && Boolean(current);
-    const selectionRuntime = useRef({ isOpen, reading: mode === 'reading', palaceId: current?.palaceId, onSelectionChange, onClearTimeFocus });
-    useEffect(() => { selectionRuntime.current = { isOpen, reading: mode === 'reading', palaceId: current?.palaceId, onSelectionChange, onClearTimeFocus }; }, [isOpen, mode, current?.palaceId, onSelectionChange, onClearTimeFocus]);
+    const isOpen = inspectorAllowed && owned.open && Boolean(current);
+    const selectionRuntime = useRef({ isOpen, reading: mode === 'reading', palaceId: current?.palaceId, onSelectionChange, onClearTimeFocus, onInspectorRequest });
+    useEffect(() => { selectionRuntime.current = { isOpen, reading: mode === 'reading', palaceId: current?.palaceId, onSelectionChange, onClearTimeFocus, onInspectorRequest }; }, [isOpen, mode, current?.palaceId, onSelectionChange, onClearTimeFocus, onInspectorRequest]);
     useEffect(() => {
         if (!isOpen || !triggerPalace.current || window.innerWidth >= 1200) return;
         const palace = chartElement.current?.querySelector(`[data-position="${current.palaceId}"]`);
@@ -79,16 +79,19 @@ function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChar
         trigger.current = document.activeElement;
         triggerPalace.current = trigger.current?.closest?.('.palace-box')?.dataset.position;
         if (runtime.reading && palaceId !== runtime.palaceId) pendingReadingFocus.current = true;
-        dispatch({ type: 'select', chart, palaceId, starKey, open: !runtime.reading || starKey !== null });
+        const open = !runtime.reading || starKey !== null;
+        if (open) runtime.onInspectorRequest?.();
+        dispatch({ type: 'select', chart, palaceId, starKey, open });
         runtime.onSelectionChange?.({ palaceId, star });
         if (starKey === null) runtime.onClearTimeFocus?.();
     }, [chart]);
     const selectWholeChart = useCallback(() => {
         trigger.current = document.activeElement;
         triggerPalace.current = null;
+        onInspectorRequest?.();
         dispatch({ type: 'select_chart', chart });
         onSelectionChange?.(null);
-    }, [chart, onSelectionChange]);
+    }, [chart, onSelectionChange, onInspectorRequest]);
     const selectStar = useCallback((palaceId, starKey) => {
         if (starKey !== null) { select(palaceId, starKey); return; }
         // Removing a star filter must not navigate or clear an independent time focus.
@@ -259,7 +262,7 @@ function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChar
             </section>}
             <div className={`grid-container${mode === 'focused' ? ' chart-focused' : ''}`}>
                 {CHART_GRID.map(position => position === 'center'
-                    ? <div key="center" className="center-wrapper"><CenterInfo lunarInfo={lunarInfo} tuviInfo={tuviInfo} userInfo={userInfo} chart={chart} calendar={calendar} /></div>
+                    ? <div key="center" className="center-wrapper"><CenterInfo lunarInfo={lunarInfo} tuviInfo={tuviInfo} userInfo={userInfo} birthHourLabel={birthHourLabel} chart={chart} calendar={calendar} /></div>
                     : <PalaceBox key={position} palace={palaces[position]} position={position}
                         onStarClick={select} onPalaceClick={select}
                         focused={position === focusPosition}

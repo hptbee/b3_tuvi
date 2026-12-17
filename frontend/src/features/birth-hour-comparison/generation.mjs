@@ -1,9 +1,24 @@
 import { publicApiFailure } from '../../utils/publicApiFailure.js';
 import { rateLimitText, STATE_TEXT } from '../../tuvi/vocabulary.js';
 import { hourBranch, validateComparisonBirth } from './hours.mjs';
+import { normalizeComparisonChart } from './structure.mjs';
 
 const CONCURRENCY = 3;
 const abortError = () => new DOMException('Đã dừng lập lá số.', 'AbortError');
+const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+
+function validateChartResponse(chart, payload) {
+  const input = chart?.normalizedChart?.input;
+  const boxes = chart?.tuviInfo?.boxes;
+  if (!isRecord(input) || !Object.entries(payload).every(([key, value]) => input[key] === value)
+    || !isRecord(boxes) || !isRecord(chart.lunarInfo)) return null;
+  const normalized = normalizeComparisonChart(chart);
+  if (!normalized.complete || !normalized.starsComplete
+    || normalized.facts.menhBranch === null || normalized.facts.thanBranch === null
+    || normalized.facts.menhBranch !== chart.tuviInfo.menh || normalized.facts.thanBranch !== chart.tuviInfo.than
+    || !normalized.palaces.every(({ branchId }) => isRecord(boxes[branchId]))) return null;
+  return normalized;
+}
 
 export function createChartGeneration({ apiBase, fetchImpl = (...args) => fetch(...args) }) {
   const endpoint = `${apiBase.replace(/\/$/, '')}/api/charts/generate`;
@@ -35,13 +50,17 @@ export function createChartGeneration({ apiBase, fetchImpl = (...args) => fetch(
       const chart = await response.json().catch(() => null);
       if (!response.ok) {
         settle(job, { status: 'error', message: publicApiFailure(response, chart).message });
-      } else if (!chart?.tuviInfo?.boxes || typeof chart.tuviInfo.boxes !== 'object' || Array.isArray(chart.tuviInfo.boxes)) {
-        settle(job, { status: 'error', message: STATE_TEXT.temporaryError });
       } else if (!job.controller.signal.aborted) {
+        const normalized = validateChartResponse(chart, job.payload);
+        if (!normalized) {
+          settle(job, { status: 'error', message: STATE_TEXT.temporaryError });
+          return;
+        }
+        const result = { status: 'success', chart, normalized };
         // A session retains only a small set of successful casts.
         if (cache.size >= 48) cache.delete(cache.keys().next().value);
-        cache.set(job.key, chart);
-        settle(job, { status: 'success', chart });
+        cache.set(job.key, result);
+        settle(job, result);
       }
     } catch {
       if (!job.controller.signal.aborted) settle(job, { status: 'error', message: STATE_TEXT.networkError });
@@ -68,10 +87,10 @@ export function createChartGeneration({ apiBase, fetchImpl = (...args) => fetch(
   function subscribe(scenario, birth, signal) {
     if (signal?.aborted) return Promise.reject(abortError());
     const { year, month, day, gender } = birth;
-    const { hour } = hourBranch(scenario.hour);
+    const hour = scenario.calculationHour;
     const payload = { year, month, day, gender, hour };
     const key = [year, month, day, gender, hour].join(':');
-    if (cache.has(key)) return Promise.resolve({ status: 'success', chart: cache.get(key) });
+    if (cache.has(key)) return Promise.resolve(cache.get(key));
 
     let job = jobs.get(key);
     if (!job) {
@@ -120,8 +139,10 @@ export function createChartGeneration({ apiBase, fetchImpl = (...args) => fetch(
       if (signal?.aborted) throw abortError();
       const unique = new Map();
       for (const scenario of scenarios) {
-        const branch = hourBranch(scenario?.hour);
-        if (!branch) throw new Error('Giờ sinh không hợp lệ.');
+        const branch = hourBranch(scenario?.calculationHour);
+        if (!branch || branch.id !== scenario.id || branch.calculationHour !== scenario.calculationHour) {
+          throw new Error('Giờ sinh không hợp lệ.');
+        }
         if (!unique.has(branch.id)) unique.set(branch.id, scenario);
       }
       return Promise.all([...unique.values()].map(async (scenario) => {

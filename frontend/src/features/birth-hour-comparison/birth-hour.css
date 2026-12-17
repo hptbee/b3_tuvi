@@ -73,6 +73,7 @@
 
 @media print {
   @page birth-hour-sheet { size: A4; margin: 14mm; }
+  .birth-hours .bh-candidate-options { display: none !important; }
   .app-container:has(.birth-hours .bh-print) :is(.site-nav, .app-footer, .skip-link, .bh-screen) { display: none !important; }
   .app-main:has(.bh-print) { max-width: none; padding: 0; }
   .birth-hours .bh-print { display: block; page: birth-hour-sheet; color: #000; font-size: 10pt; }

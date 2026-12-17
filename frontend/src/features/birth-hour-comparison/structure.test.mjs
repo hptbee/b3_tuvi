@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { compareCharts, foldSearch, normalizeComparisonChart, PALACE_FUNCTIONS } from './structure.mjs';
 import { comparisonExportDocument } from './export.mjs';
+import { buildScenarios } from './hours.mjs';
 
 const star = (starId, canonicalName, category = 'chinh_tinh') => ({ starId, canonicalName, category });
 const tuVi = star('tu_vi', 'Tử Vi');
@@ -78,13 +79,17 @@ describe('structural birth-hour comparison', () => {
   test('folds accents and exports only selected structural rows with opt-in notes', () => {
     expect(foldSearch('  Địa Kiếp  ')).toBe('dia kiep');
     expect(foldSearch('TỬ VI')).toBe(foldSearch('tu vi'));
-    const comparison = compareCharts([asCandidate('a', response()), asCandidate('b', response(1))]);
-    const notes = { a: 'Private note', other: 'Outside selection' };
-    const alternatives = [{ id: 'a', label: 'a', hour: 0, chart: response() }, { id: 'b', label: 'b', hour: 3 }, { id: 'other', hour: 5 }];
+    const [hoi, ty] = buildScenarios({ mode: 'range', start: 22, end: 23 });
+    const comparison = compareCharts([asCandidate(hoi.id, response()), asCandidate(ty.id, response(1))]);
+    const notes = { hoi: 'Private note', other: 'Outside selection' };
+    const alternatives = [{ scenario: hoi, chart: response() }, { scenario: ty }, { id: 'other', calculationHour: 5 }];
     const options = { comparison, alternatives, notes, generatedAt: '2026-12-17T10:00:00Z' };
     const basic = comparisonExportDocument(options);
     expect(basic).toMatchObject({ approvedInterpretation: false, prose: null });
-    expect(basic.candidates.map(({ id, clockHour }) => [id, clockHour])).toEqual([['a', 0], ['b', 3]]);
+    expect(basic.candidates).toMatchObject([
+      { id: 'hoi', clockHour: 22, selectedClockHours: [22], calculationClockHour: 21, range: '22:00–22:59' },
+      { id: 'ty', clockHour: 23, selectedClockHours: [23], calculationClockHour: 0, range: '23:00–23:59' },
+    ]);
     expect(JSON.stringify(basic)).not.toContain('Private note');
     expect(JSON.stringify(basic)).not.toContain('private name');
     const withNotes = comparisonExportDocument({ ...options, includeNotes: true });

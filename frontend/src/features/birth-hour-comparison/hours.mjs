@@ -6,9 +6,9 @@ export const BIRTH_HOURS = Object.freeze([
   ['thin', 'Thìn'], ['ty2', 'Tỵ'], ['ngo', 'Ngọ'], ['mui', 'Mùi'],
   ['than', 'Thân'], ['dau', 'Dậu'], ['tuat', 'Tuất'], ['hoi', 'Hợi'],
 ].map(([id, label], index) => {
-  const hour = index === 0 ? 0 : index * 2 - 1;
-  const range = index === 0 ? '23:00–00:59' : `${clockLabel(hour)}–${String(hour + 1).padStart(2, '0')}:59`;
-  return Object.freeze({ id, label, range, hour });
+  const calculationHour = index === 0 ? 0 : index * 2 - 1;
+  const range = index === 0 ? '23:00–00:59' : `${clockLabel(calculationHour)}–${String(calculationHour + 1).padStart(2, '0')}:59`;
+  return Object.freeze({ id, label, range, calculationHour });
 }));
 
 const validClock = (hour) => Number.isInteger(hour) && hour >= 0 && hour < 24;
@@ -30,10 +30,21 @@ export function buildScenarios({ mode, start, end, selected } = {}) {
   }
   if (mode === 'range') {
     if (!validClock(start) || !validClock(end)) throw new Error('Chọn giờ bắt đầu và giờ kết thúc.');
-    // Both displayed clock hours are included, including when the range wraps.
+    // Preserve the clock-hour intersection independently of the API representative.
     const count = (end - start + 24) % 24 + 1;
-    const included = Array.from({ length: count }, (_, index) => hourBranch((start + index) % 24));
-    return [...new Set(included)];
+    const included = new Map();
+    for (let offset = 0; offset < count; offset++) {
+      const hour = (start + offset) % 24;
+      const branch = hourBranch(hour);
+      if (!included.has(branch)) included.set(branch, []);
+      included.get(branch).push(hour);
+    }
+    return [...included].map(([branch, selectedClockHours]) => ({
+      ...branch,
+      selectedClockHours,
+      selectedRange: selectedClockHours.length === 2 ? branch.range
+        : `${clockLabel(selectedClockHours[0])}–${String(selectedClockHours[0]).padStart(2, '0')}:59`,
+    }));
   }
   throw new Error('Chọn cách xác định giờ sinh.');
 }

@@ -8,7 +8,7 @@ const inRange = (value, min, max) => Number.isInteger(value) && value >= min && 
 const dateText = (day, month, year, leap = false, maxDay = 31) => inRange(day, 1, maxDay) && inRange(month, 1, 12) && Number.isInteger(year) && year > 0
     ? `${day}/${month}${leap ? ' nhuận' : ''}/${year}` : STATE_TEXT.missing;
 
-function CenterInfo({ lunarInfo, tuviInfo, userInfo = {}, chart = null, calendar = null }) {
+function CenterInfo({ lunarInfo, tuviInfo, userInfo = {}, birthHourLabel, chart = null, calendar = null }) {
     if (!lunarInfo || !tuviInfo) return null;
 
     const mapCanh = ['Tí', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tị', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
@@ -29,7 +29,7 @@ function CenterInfo({ lunarInfo, tuviInfo, userInfo = {}, chart = null, calendar
                 <div className="info-row"><dt className="label">Dương lịch</dt><dd className="value">{solarDate}</dd></div>
                 <div className="info-row"><dt className="label">Âm lịch</dt><dd className="value">{lunarDate}</dd></div>
                 <div className="info-row"><dt className="label">Năm âm lịch</dt><dd className="value">{lunarYearName}</dd></div>
-                <div className="info-row"><dt className="label">Giờ sinh</dt><dd className="value">{validHour ? `${String(userInfo.hour).padStart(2, '0')}:00 · ${mapCanh[canhGio]}` : STATE_TEXT.missing}</dd></div>
+                <div className="info-row"><dt className="label">Giờ sinh</dt><dd className="value">{birthHourLabel ?? (validHour ? `${String(userInfo.hour).padStart(2, '0')}:00 · ${mapCanh[canhGio]}` : STATE_TEXT.missing)}</dd></div>
                 <div className="info-row"><dt className="label">Giờ nhập</dt><dd className="value">Việt Nam · UTC+7</dd></div>
                 {inRange(tuviInfo.anSaoMonth, 1, 12) && tuviInfo.anSaoMonth !== lunarInfo.lunarMonth ? <div className="info-row"><dt className="label">Tháng an sao</dt><dd className="value">{tuviInfo.anSaoMonth}</dd></div> : null}
                 <div className="info-row info-row-divider"><dt className="label">Âm dương</dt><dd className="value">{presentText(tuviInfo.textAmDuong)}</dd></div>

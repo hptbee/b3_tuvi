@@ -1,20 +1,29 @@
 import { expect, it, vi } from 'vitest';
 import { BIRTH_HOURS } from './hours.mjs';
 import { createChartGeneration } from './generation.mjs';
+import { PALACE_FUNCTIONS } from './structure.mjs';
 
 const birth = { day: 12, month: 3, year: 1990, gender: 1, name: 'private', notes: 'private' };
-const chart = { tuviInfo: { boxes: { 1: {} } } };
-const json = (payload = chart) => ({ ok: true, json: async () => payload });
+const chart = input => ({
+  lunarInfo: {},
+  tuviInfo: { menh: 1, than: 2, boxes: Object.fromEntries(PALACE_FUNCTIONS.map((_, index) => [index + 1, {}])) },
+  normalizedChart: {
+    ok: true, input, menhPalaceId: '1', thanPalaceId: '2',
+    palaces: PALACE_FUNCTIONS.map(({ id }, index) => ({ functionId: id, branchId: index + 1, stars: [] })),
+  },
+});
+const json = payload => ({ ok: true, json: async () => payload });
+const success = (_, { body }) => json(chart(JSON.parse(body)));
 const service = (fetchImpl) => createChartGeneration({ apiBase: 'http://localhost:5000/', fetchImpl });
 const tick = async () => { for (let index = 0; index < 10; index++) await Promise.resolve(); };
 
 it('limits active work, deduplicates and retains successful results across requests', async () => {
   const complete = new Map();
-  const request = vi.fn((url, { body }) => new Promise((resolve) => {
+  const request = vi.fn((url, options) => new Promise((resolve) => {
     expect(url).toBe('http://localhost:5000/api/charts/generate');
-    const { hour, ...rest } = JSON.parse(body);
+    const { hour, ...rest } = JSON.parse(options.body);
     expect(rest).toEqual({ year: 1990, month: 3, day: 12, gender: 1 });
-    complete.set(hour, () => { complete.delete(hour); resolve(json()); });
+    complete.set(hour, () => { complete.delete(hour); resolve(success(url, options)); });
   }));
   const generator = service(request);
   const received = [];
@@ -42,10 +51,10 @@ it('limits active work, deduplicates and retains successful results across reque
 
 it('preserves a success while retrying a failed candidate and handles a malformed response', async () => {
   const request = vi.fn()
-    .mockResolvedValueOnce(json())
+    .mockImplementationOnce(success)
     .mockResolvedValueOnce(json(null))
     .mockRejectedValueOnce(new Error('private network details'))
-    .mockResolvedValueOnce(json());
+    .mockImplementationOnce(success);
   const generator = service(request);
   const results = await generator.generate(birth, BIRTH_HOURS.slice(0, 3));
   expect(results.map(({ status }) => status)).toEqual(['success', 'error', 'error']);
@@ -55,10 +64,30 @@ it('preserves a success while retrying a failed candidate and handles a malforme
   expect(request).toHaveBeenCalledTimes(4);
 });
 
+it.each([
+  ['missing normalized chart', value => { value.normalizedChart = null; }],
+  ['incorrect clock hour', value => { value.normalizedChart.input.hour = 0; }],
+  ['incorrect civil date', value => { value.normalizedChart.input.day++; }],
+  ['incomplete normalized palace set', value => { value.normalizedChart.palaces.pop(); }],
+])('rejects %s before caching and allows retry', async (_, damage) => {
+  const request = vi.fn().mockImplementationOnce((url, options) => {
+    const value = chart(JSON.parse(options.body));
+    damage(value);
+    return json(value);
+  }).mockImplementation(success);
+  const generator = service(request);
+  const targets = [BIRTH_HOURS[11]];
+  expect((await generator.generate(birth, targets))[0].status).toBe('error');
+  expect((await generator.generate(birth, targets))[0].status).toBe('success');
+  expect((await generator.generate(birth, targets))[0].status).toBe('success');
+  expect(request).toHaveBeenCalledTimes(2);
+});
+
 it('aborts orphaned in-flight work, suppresses stale callbacks and preserves another subscriber', async () => {
   const complete = [];
-  const request = vi.fn((url, { signal }) => new Promise((resolve, reject) => {
-    complete.push({ resolve, signal });
+  const request = vi.fn((url, options) => new Promise((resolve, reject) => {
+    const { signal } = options;
+    complete.push({ resolve: () => resolve(success(url, options)), signal });
     signal.addEventListener('abort', () => reject(new DOMException('aborted', 'AbortError')), { once: true });
   }));
   const generator = service(request);
@@ -70,12 +99,12 @@ it('aborts orphaned in-flight work, suppresses stale callbacks and preserves ano
   await expect(pending).rejects.toHaveProperty('name', 'AbortError');
   expect(complete[0].signal.aborted).toBe(false);
   expect(complete.slice(1).every(({ signal }) => signal.aborted)).toBe(true);
-  complete[0].resolve(json());
+  complete[0].resolve();
   await active;
   expect(stale).not.toHaveBeenCalled();
   expect(request).toHaveBeenCalledTimes(3);
   const restarted = generator.generate({ ...birth, gender: -1 }, [BIRTH_HOURS[0]]);
-  complete[3].resolve(json());
+  complete[3].resolve();
   await restarted;
   expect(request).toHaveBeenCalledTimes(4);
 });
