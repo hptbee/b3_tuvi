@@ -18,7 +18,7 @@ import { hourBranchIndex } from '../engine/hourBranch.js';
 import { normalizeChart } from '../engine/normalizeChart.js';
 import { branchIndexRelations } from '../engine/palaceRelation.js';
 import { calculateTuVi } from '../engine/tuviRules.mjs';
-import { isPlainRecord, ownData, snapshotData } from '../knowledge/semantics/plainSnapshot.js';
+import { isPlainRecord, snapshotData } from '../knowledge/semantics/plainSnapshot.js';
 import { COMBINED_AUTHORITY_MODE, DECISION_LANES, activeDecisions, decisionLanes, inspectAuthority } from '../knowledge/semantics/domainContracts/authority.js';
 import { DK } from '../knowledge/semantics/domainContracts/contracts.js';
 import { D7_DAU_QUAN_BOUNDARY_LOCK, D7_WAVE2_BOUNDARY_LOCKS, d7ConventionAdoption } from '../knowledge/semantics/domainContracts/d7Temporal.js';
@@ -1273,9 +1273,13 @@ export function evaluateSharedTemporalDisplay(rawBirthInput, rawViewRequest, opt
  * Keeps all 10 `TEMPORAL_DISPLAY_FILTERED_OUT_SURFACES` strictly locked and `datedEventProblemsCount === 0`.
  */
 function safeAuthorityOption(options) {
-    if (!isPlainRecord(options)) return null;
-    const d = ownData(options, 'authority');
-    return d.found && d.data ? (d.value ?? null) : null;
+    try {
+        if (!isPlainRecord(options)) return null;
+        const d = Object.getOwnPropertyDescriptor(options, 'authority');
+        return d && Object.hasOwn(d, 'value') ? (d.value ?? null) : null;
+    } catch {
+        return null;
+    }
 }
 
 export function evaluatePublicTemporalDisplaySurface(rawBirthInput, rawViewRequest, options = {}) {

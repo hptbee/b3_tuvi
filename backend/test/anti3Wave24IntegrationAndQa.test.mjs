@@ -170,8 +170,8 @@ describe('Anti 3 Wave 24 Cohort 4 — Single-Writer Integration & Cumulative Adv
         assert.equal(cohort.summary.zeroDatedEventProblems, true);
 
         // Refreshed M6/M7 digest lineage (synced to integrated Phase 5B+5C contracts, hardening & Wave 12 report)
-        assert.equal(committed.reportDigest, 'c3e5b9d459cab705de93a9b8500307c8a264cc6a8d83bc9bb228f4ddd8345de0');
-        assert.equal(committed.cohortAuditDigest, '81849b1b4acfe9109bb447d4ce157d8f7d88c8898cde9e397b6569ac3596dff0');
+        assert.equal(committed.reportDigest, 'c871a9d2e6bac38c583a911dc7f2fb8e25db7cfa9093aa24125d738072229b1d');
+        assert.equal(committed.cohortAuditDigest, '7595bf46593f8900a9ade8836949b6f2ec4b320b4cdaef6c15a39b0be22509b1');
         assert.equal(recomputed.reportDigest, committed.reportDigest);
         assert.equal(cohort.cohortAuditDigest, committed.cohortAuditDigest);
         assert.deepEqual(recomputed, committed);
