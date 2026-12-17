@@ -863,7 +863,10 @@
   }
   .hub-themes-grid,
   .hub-two-regime-grid,
-  .hub-period-status-grid {
+  .hub-period-status-grid,
+  .hub-facts-grid,
+  .hub-axes-grid,
+  .hub-decades-grid {
     grid-template-columns: 1fr;
   }
   .hub-layer-footer-nav {
