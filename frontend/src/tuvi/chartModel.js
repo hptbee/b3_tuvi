@@ -6,7 +6,7 @@ export const BRIGHTNESS_LABELS = { M: 'Miếu', V: 'Vượng', Đ: 'Đắc', B: 
 export const CATEGORY_LABELS = { chinh_tinh: 'Chính tinh', phu_tinh: 'Phụ tinh', tu_hoa: 'Tứ Hóa' };
 const LIST_LABELS = { major: 'Chính tinh', good: 'Sao tốt', bad: 'Sao xấu', minor: 'Sao phụ' };
 const TU_HOA_SHORT = { 'Hóa Lộc': 'Lộc', 'Hóa Quyền': 'Quyền', 'Hóa Khoa': 'Khoa', 'Hóa Kỵ': 'Kỵ' };
-const LISTS = [['major', 'majorStars'], ['good', 'goodStars'], ['bad', 'badStars']];
+const LISTS = [['major', 'majorStars'], ['good', 'goodStars'], ['bad', 'badStars'], ['minor', 'minorStars']];
 
 const text = value => (typeof value === 'string' && value.trim() ? value : null);
 const position = value => {
@@ -62,6 +62,27 @@ function legacyPalace(box, id, menh, than) {
   };
 }
 
+function matchStarOrder(normalized, legacy) {
+  if (!Array.isArray(normalized) || normalized.length !== legacy.length) return null;
+  const byName = new Map();
+  for (const star of normalized) {
+    if (!text(star?.displayName)) return null;
+    const matches = byName.get(star.displayName) ?? [];
+    matches.push(star);
+    byName.set(star.displayName, matches);
+  }
+  const ordered = [];
+  for (const { displayName, list } of legacy) {
+    const matches = byName.get(displayName);
+    if (!matches?.length) return null;
+    const index = matches.findIndex(star => star.list === list);
+    // Retain metadata for unambiguous names from older responses with an unknown list.
+    if (index < 0 && (matches.length !== 1 || Object.hasOwn(LIST_LABELS, matches[0].list))) return null;
+    ordered.push(matches.splice(Math.max(0, index), 1)[0]);
+  }
+  return ordered;
+}
+
 /**
  * Maps POST /api/charts/generate into { palaces: {1..12}, menhId, thanId }.
  * Prefers the server's normalizedChart; falls back to tuviInfo.boxes for older,
@@ -80,11 +101,10 @@ export function mapChart(chartData) {
     if (!box) continue;
     const palace = legacyPalace(box, id, menhId, thanId);
     const source = normalized?.palaces.find(item => position(item?.id) === id);
-    // Use normalized stars only when they describe exactly the stars in the box.
-    const consistent = Array.isArray(source?.stars) && source.stars.length === palace.stars.length
-      && source.stars.every((star, index) => star?.displayName === palace.stars[index].displayName);
-    if (consistent) {
-      palace.stars = source.stars.map(normalizedStar);
+    // Match the same inventory and keep the box's display order.
+    const ordered = matchStarOrder(source?.stars, palace.stars);
+    if (ordered) {
+      palace.stars = ordered.map(normalizedStar);
       palace.functionLabel = text(source.functionLabel) || palace.functionLabel;
       palace.isMenh = source.isMenh === true || palace.isMenh;
       palace.isThan = source.isThan === true || palace.isThan;

@@ -9,6 +9,7 @@ import { publicApiFailure } from './utils/publicApiFailure';
 import BirthForm from './components/BirthForm';
 import { EMPTY_BIRTH_INPUT, readBirthInput as readInput, hasBirthQuery, legacyBirthDefaults, birthQueryIssue, validateBirthInput, birthQuery } from './tuvi/birthInput';
 
+const BirthHourPage = lazy(() => import('./features/birth-hour-comparison/BirthHourPage'));
 const TuViWorkspace = lazy(() => import('./components/TuViWorkspace'));
 const NumerologyPage = lazy(() => import('./numerology/NumerologyPage'));
 const LuanGiai = lazy(() => import('./pages/Pages').then(m => ({ default: m.LuanGiai })));
@@ -96,6 +97,7 @@ function RouteFocusAndScroll({
 const PAGE_TITLES = {
   '/': 'Chiêm nghiệm',
   '/la-so': 'Lá số Tử Vi · Chiêm nghiệm',
+  '/so-sanh-gio-sinh': 'So sánh giờ sinh · Chiêm nghiệm',
   '/than-so-hoc': 'Thần số học · Chiêm nghiệm',
   '/luan-giai': 'Trạng thái luận giải · Chiêm nghiệm',
   '/kien-thuc': 'Hiểu cách đọc kết quả · Chiêm nghiệm',
@@ -107,6 +109,7 @@ function App() {
   const [draft, setDraft] = useState(() => ({ query: params.toString(), input: readInput(params) }));
   const [request, setRequest] = useState({ key: '', status: 'idle', error: '', result: null });
   const [retry, setRetry] = useState(0);
+  const [comparisonBirth, setComparisonBirth] = useState(null);
   const sequence = useRef(0);
   const [formFeedback, setFormFeedback] = useState({ key: '', validationError: null, notice: '' });
   const requestError = useRef(null);
@@ -121,12 +124,13 @@ function App() {
   // Use the same decoded, case-insensitive route matching as the rendered routes.
   const homeMatch = useMatch('/');
   const chartMatch = useMatch('/la-so');
+  const comparisonMatch = useMatch('/so-sanh-gio-sinh');
   const numerologyMatch = useMatch('/than-so-hoc');
   const readingsMatch = useMatch('/luan-giai');
   const knowledgeMatch = useMatch('/kien-thuc');
   const sourcesMatch = useMatch('/tai-lieu');
   const contactMatch = useMatch('/lien-he');
-  const normalizedPath = chartMatch ? '/la-so' : numerologyMatch ? '/than-so-hoc'
+  const normalizedPath = chartMatch ? '/la-so' : comparisonMatch ? '/so-sanh-gio-sinh' : numerologyMatch ? '/than-so-hoc'
     : readingsMatch ? '/luan-giai' : knowledgeMatch ? '/kien-thuc'
       : sourcesMatch ? '/tai-lieu' : contactMatch ? '/lien-he' : homeMatch ? '/' : '';
   useLayoutEffect(() => {
@@ -214,7 +218,8 @@ function App() {
       else setParams(next);
     } else navigate(`/la-so?${next}`);
   };
-  const form = <BirthForm input={input} onChange={setInput} onSubmit={submit} onReset={() => { setDraft({ query, input: { ...EMPTY_BIRTH_INPUT } }); setFormFeedback({ key: routeKey, validationError: null, notice: 'Đã xóa bản nhập. Nhập lại các mục bắt buộc để lập lá số.' }); }} loading={onChartPage && status === 'loading'} validationError={validationError} invalidField={queryError?.field} legacyDefaults={legacyBirthDefaults(params)} notice={formNotice} />;
+  const rememberComparisonBirth = ({ day, month, year, gender }) => setComparisonBirth({ day, month, year, gender });
+  const form = <BirthForm comparisonLink={<Link className="text-link" to="/so-sanh-gio-sinh" onClick={() => rememberComparisonBirth(input)}>Bạn chưa chắc giờ sinh? So sánh lá số theo giờ sinh</Link>} input={input} onChange={setInput} onSubmit={submit} onReset={() => { setDraft({ query, input: { ...EMPTY_BIRTH_INPUT } }); setFormFeedback({ key: routeKey, validationError: null, notice: 'Đã xóa bản nhập. Nhập lại các mục bắt buộc để lập lá số.' }); }} loading={onChartPage && status === 'loading'} validationError={validationError} invalidField={queryError?.field} legacyDefaults={legacyBirthDefaults(params)} notice={formNotice} />;
   const current = result?.query === query && status === 'ready' ? result : null;
   // The committed URL, never the editable draft or an old response, describes the pending chart.
   const hasSummary = onChartPage && hasQuery && !queryError;
@@ -260,7 +265,8 @@ function App() {
         previousFragmentLocationRef={previousFragmentLocation}
       /><Routes>
         <Route path="/" element={<Landing form={form} />} />
-        <Route path="/la-so" element={<><section className="results-heading"><div><div className="section-kicker">KHÔNG GIAN TỬ VI</div><h1>Lá số của bạn</h1><p>Chạm tên sao để xem ý nghĩa. Chạm tên cung để khám phá.</p></div><Link className="text-link" to="/">← Về trang bắt đầu</Link></section><nav className="tuvi-flow-nav" aria-label="Điều hướng lá số"><a href="#birth-details" onClick={() => { birthFragmentSubmitted.current = false; if (birthDetails.current) birthDetails.current.open = true; }}>Thông tin sinh</a><a href="#chart-results">Kết quả lá số</a>{current && <a href="#eleven-layer-hub">11 tầng đọc</a>}</nav><div className={`results-layout tuvi-results-layout${summary ? ' has-chart' : ''}`}><div className="input-column" id="birth-details"><details ref={birthDetails} className={summary ? "birth-edit" : undefined} open><summary hidden={!summary}>{summary && <><span>Thông tin sinh</span><strong>{summary.input.day}/{summary.input.month}/{summary.input.year} dương lịch · {String(summary.input.hour).padStart(2, '0')}:00 · {summary.input.gender === 1 ? 'Nam' : 'Nữ'}</strong><span className="birth-edit-action">Chỉnh sửa thông tin</span></>}</summary>{form}</details></div><section id="chart-results" className="result-column" aria-label="Kết quả lá số" aria-busy={status === 'loading'}>{current && <h2 className="tuvi-result-title" tabIndex={-1} ref={resultHeading}>Lá số đã sẵn sàng</h2>}{status === 'loading' && <div className="result-message" role="status"><span className="loading-orbit"><YinIcon /></span><h2>Đang lập lá số của bạn</h2><p>Chờ một chút, các cung và sao đang được sắp xếp.</p></div>}{status === 'error' && <div className="result-message error-message" role="alert" tabIndex={-1} ref={requestError}><h2>Chưa thể lập lá số</h2><p>{error}</p>{!queryError && <button className="primary-button" onClick={() => setRetry(value => value + 1)}>Thử lại</button>}</div>}{!hasQuery && <div className="result-message"><h2>Bắt đầu với thông tin sinh</h2><p>Điền biểu mẫu và chọn “Lập Lá Số” để xem kết quả.</p></div>}{current && <Suspense fallback={<p role="status">Đang tải…</p>}><TuViWorkspace chartData={current.chart} userInfo={current.input} /></Suspense>}</section></div></>} />
+        <Route path="/la-so" element={<><section className="results-heading"><div><div className="section-kicker">KHÔNG GIAN TỬ VI</div><h1>Lá số của bạn</h1><p>Chạm tên sao để xem ý nghĩa. Chạm tên cung để khám phá.</p></div><Link className="text-link" to="/">← Về trang bắt đầu</Link></section><nav className="tuvi-flow-nav" aria-label="Điều hướng lá số"><a href="#birth-details" onClick={() => { birthFragmentSubmitted.current = false; if (birthDetails.current) birthDetails.current.open = true; }}>Thông tin sinh</a><a href="#chart-results">Kết quả lá số</a><Link to="/so-sanh-gio-sinh" onClick={() => rememberComparisonBirth(summary?.input ?? input)}>So sánh giờ sinh</Link>{current && <a href="#eleven-layer-hub">11 tầng đọc</a>}</nav><div className={`results-layout tuvi-results-layout${summary ? ' has-chart' : ''}`}><div className="input-column" id="birth-details"><details ref={birthDetails} className={summary ? "birth-edit" : undefined} open><summary hidden={!summary}>{summary && <><span>Thông tin sinh</span><strong>{summary.input.day}/{summary.input.month}/{summary.input.year} dương lịch · {String(summary.input.hour).padStart(2, '0')}:00 · {summary.input.gender === 1 ? 'Nam' : 'Nữ'}</strong><span className="birth-edit-action">Chỉnh sửa thông tin</span></>}</summary>{form}</details></div><section id="chart-results" className="result-column" aria-label="Kết quả lá số" aria-busy={status === 'loading'}>{current && <h2 className="tuvi-result-title" tabIndex={-1} ref={resultHeading}>Lá số đã sẵn sàng</h2>}{status === 'loading' && <div className="result-message" role="status"><span className="loading-orbit"><YinIcon /></span><h2>Đang lập lá số của bạn</h2><p>Chờ một chút, các cung và sao đang được sắp xếp.</p></div>}{status === 'error' && <div className="result-message error-message" role="alert" tabIndex={-1} ref={requestError}><h2>Chưa thể lập lá số</h2><p>{error}</p>{!queryError && <button className="primary-button" onClick={() => setRetry(value => value + 1)}>Thử lại</button>}</div>}{!hasQuery && <div className="result-message"><h2>Bắt đầu với thông tin sinh</h2><p>Điền biểu mẫu và chọn “Lập Lá Số” để xem kết quả.</p></div>}{current && <Suspense fallback={<p role="status">Đang tải…</p>}><TuViWorkspace chartData={current.chart} userInfo={current.input} /></Suspense>}</section></div></>} />
+        <Route path="/so-sanh-gio-sinh" element={<BirthHourPage prefill={comparisonBirth} onResetPrefill={() => setComparisonBirth(null)} />} />
         <Route path="/than-so-hoc" element={<NumerologyPage />} /><Route path="/luan-giai" element={<LuanGiai />} /><Route path="/kien-thuc" element={<KienThuc />} /><Route path="/tai-lieu" element={<TaiLieu />} /><Route path="/lien-he" element={<LienHe />} /><Route path="*" element={<div className="result-message"><h1>Trang chưa có nội dung</h1><Link className="text-link" to="/">Về trang bắt đầu →</Link></div>} />
       </Routes></Suspense></main><footer className="app-footer"><span>© {new Date().getFullYear()} Chiêm nghiệm</span><p>Nội dung mang tính tham khảo, không thay thế quyết định của bạn.</p><Link className="text-link" to="/lien-he">Góp ý cho dự án</Link></footer>
     </div>
