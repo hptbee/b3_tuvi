@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readV3Inputs, deriveV3Release } from '../scripts/buildV3Release.mjs';
+import { derivePhaQuanMenhR2Records } from '../src/knowledge/v3Release/v3Inputs.js';
 import { createPublishedP2Executor } from '../src/knowledge/v3Release/v3Execution.js';
 import { loadPublishedDomainAuthority } from '../src/knowledge/v3Release/v3Runtime.js';
 import { castLocalChart, LOCAL_PROFILE } from '../src/knowledge/semantics/interpretationV3/natalCast.js';
@@ -92,22 +93,42 @@ test('Phase 5D Phá Quân Mệnh r2 (:25..:29) and Quan Lộc r2 (that_sat:1, th
         assert.equal(uCert?.result ?? null, uCert ? 'NOT_EVALUABLE' : null);
     }
 
-    // Verify Quan Lộc r2 successors: under-decision returns null without underDecision:true, and lifts with active authority + underDecision
+    // Verify Quan Lộc r2 successors: omitted underDecision returns UNRESOLVED, missing capability fails closed (null),
+    // and live auth + underDecision: true reproduces every witness (positive, excluded, unresolved, negative, uncertain fail-closed).
     const tsFile = JSON.parse(read('docs/engineering/release-preparation/quan-loc-that-sat-1-r2-units/quan-loc-that-sat-1-units-r2.json'));
     const taFile = JSON.parse(read('docs/engineering/release-preparation/quan-loc-thai-am-1-r2-units/quan-loc-thai-am-1-units-r2.json'));
+    const noAuthExec = createPublishedP2Executor(ROOT, { capability: null });
     for (const u of [...tsFile.units, ...taFile.units]) {
-        const sample = u.witnesses[0];
-        const ch = castLocalChart(sample.cast, LOCAL_PROFILE);
-        const noDec = exec(ch.normalizedChart, u.unitId, ch.calendar.certainty);
-        assert.equal(noDec?.result, 'UNRESOLVED', `${u.unitId} without underDecision must remain UNRESOLVED`);
-        const noAuthExec = createPublishedP2Executor(ROOT, { capability: null });
-        assert.equal(noAuthExec(ch.normalizedChart, u.unitId, ch.calendar.certainty, { underDecision: true }), null, `${u.unitId} without capability must fail closed`);
+        for (const w of u.witnesses) {
+            const ch = castLocalChart(w.cast, LOCAL_PROFILE);
+            const noDec = exec(ch.normalizedChart, u.unitId, ch.calendar.certainty);
+            const withDec = exec(ch.normalizedChart, u.unitId, ch.calendar.certainty, { underDecision: true });
+            const denied = noAuthExec(ch.normalizedChart, u.unitId, ch.calendar.certainty, { underDecision: true });
+            if (w.expected === 'NOT_EVALUABLE') {
+                assert.equal(noDec, null, `${u.unitId} ${w.role} uncertain fail-closed`);
+                assert.equal(withDec, null, `${u.unitId} ${w.role} uncertain fail-closed underDecision`);
+                assert.equal(denied, null, `${u.unitId} ${w.role} denied`);
+            } else {
+                assert.equal(noDec?.result, 'UNRESOLVED', `${u.unitId} ${w.role} without underDecision must remain UNRESOLVED`);
+                assert.equal(withDec?.result, w.expected, `${u.unitId} ${w.role} underDecision expected ${w.expected}`);
+                assert.equal(denied, null, `${u.unitId} ${w.role} without capability must fail closed`);
+            }
+        }
     }
 
-    // Negative tamper control: tampered r2 unit digest fails closed
-    assert.throws(() => {
-        const raw = JSON.parse(read('backend/src/knowledge/semantics/interpretationV3/wave1-r2-registry-pins.v1.json'));
-        assert.equal(raw.families[0].units['P2M3:pha_quan:menh:25'].length, 64);
-        throw Error('TAMPER_GUARD_OK');
-    }, /TAMPER_GUARD_OK/);
+    // Negative tamper control: tampered r2 cohort or unit file fails closed in derivePhaQuanMenhR2Records
+    assert.throws(() => derivePhaQuanMenhR2Records((p) => {
+        const text = read(p);
+        if (p === 'docs/engineering/release-preparation/menh-pha-quan-r2-cohort/candidates.authored.json') {
+            return text.replace('Phá Quân', 'Phá Quân tampered');
+        }
+        return text;
+    }));
+    assert.throws(() => derivePhaQuanMenhR2Records((p) => {
+        const text = read(p);
+        if (p === 'docs/engineering/release-preparation/menh-pha-quan-r2-units/menh-pha-quan-r2-units.json') {
+            return text.replace('P2M3:pha_quan:menh:25', 'P2M3:pha_quan:menh:25_tamper');
+        }
+        return text;
+    }));
 });
