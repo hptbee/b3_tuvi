@@ -3,7 +3,7 @@ import { BIRTH_RANGE_TEXT } from '../tuvi/birthInput';
 
 const BRANCHES = ['Tí', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tị', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
 
-export default function BirthForm({ input, onChange, onSubmit, onReset, loading, validationError, invalidField, legacyDefaults, notice }) {
+export default function BirthForm({ input, onChange, onSubmit, onReset, loading, validationError, invalidField, legacyDefaults, notice, comparisonLink }) {
   const errorRef = useRef(null);
   const firstField = useRef(null);
   useEffect(() => { if (validationError) errorRef.current?.focus(); }, [validationError]);
@@ -26,7 +26,8 @@ export default function BirthForm({ input, onChange, onSubmit, onReset, loading,
       </label><label>Giới tính
         <select required aria-describedby={describedBy('birth-gender-hint', 'gender')} aria-invalid={fieldError('gender') || undefined} value={input.gender} onChange={e => change('gender', e.target.value === '' ? '' : Number(e.target.value))}><option value="">Chưa chọn</option><option value="1">Nam</option><option value="-1">Nữ</option></select>
       </label></div>
-      <p id="birth-hour-hint" className="field-hint">Chọn giờ sinh theo giờ Việt Nam (UTC+7). Nếu chưa biết giờ sinh, bạn chưa thể lập lá số.</p>
+      <p id="birth-hour-hint" className="field-hint">Chọn giờ sinh theo giờ Việt Nam (UTC+7).</p>
+      {comparisonLink && <p className="field-hint">{comparisonLink}</p>}
       <p id="birth-gender-hint" className="field-hint">Chọn Nam hoặc Nữ theo quy tắc lập lá số hiện có.</p>
     <div className="birth-calendar-mode" aria-labelledby="birth-calendar-heading">
       <h3 id="birth-calendar-heading">Lịch nhập: Dương lịch</h3>

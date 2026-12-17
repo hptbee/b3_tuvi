@@ -1,0 +1,84 @@
+.birth-hours { display: grid; gap: var(--space-5); min-width: 0; }
+.bh-screen[hidden] { display: none; }
+.bh-full-chart { display: grid; gap: var(--space-3); min-width: 0; }
+.bh-screen { display: grid; gap: var(--space-6); min-width: 0; }
+.bh-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, .43fr); gap: var(--space-6); align-items: end; }
+.birth-hours h1, .birth-hours h2, .birth-hours h3 { font-family: var(--font-serif); line-height: var(--leading-tight); }
+.birth-hours h1 { font-size: var(--text-display); font-weight: 500; margin-block: var(--space-2); }
+.birth-hours h2 { font-size: var(--text-h2); font-weight: 500; }
+.birth-hours h3 { font-size: var(--text-h3); font-weight: 600; }
+.bh-intro > div:first-child > p { max-width: 57ch; color: var(--muted); }
+.bh-intro-guide { display: grid; gap: var(--space-1); padding: var(--space-5); border-left: 3px solid var(--accent); border-radius: 0 var(--radius-lg) var(--radius-lg) 0; background: var(--accent-soft); }
+.bh-intro-guide span { color: var(--accent-strong); font-size: var(--text-meta); font-weight: 600; }
+.bh-intro-guide strong { font: 500 var(--text-h2)/var(--leading-tight) var(--font-serif); }
+.bh-intro-guide p { font-size: var(--text-meta); }
+.bh-panel { border: var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+.bh-form { display: grid; gap: var(--space-4); padding: clamp(1rem, 3vw, 2rem); }
+.bh-form fieldset { min-width: 0; border: 0; }
+.bh-form legend { margin-bottom: var(--space-2); font-weight: 600; }
+.birth-hours label { min-width: 0; }
+.bh-birth-fields, .bh-date-fields, .bh-range-fields { display: grid; gap: var(--space-3); }
+.bh-birth-fields { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); max-width: 43rem; align-items: end; }
+.bh-date-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bh-range-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 24rem; margin-bottom: var(--space-2); }
+.bh-birth-fields label, .bh-range-fields label, .bh-candidate-options label { display: grid; gap: var(--space-1); font-size: var(--text-meta); }
+.birth-hours :is(input[type="number"], select, textarea) { appearance: auto; width: 100%; min-width: 0; min-height: var(--target-min); padding: var(--space-2) var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); font: inherit; }
+.birth-hours textarea { resize: vertical; }
+.birth-hours :is(input[type="checkbox"], input[type="radio"]) { accent-color: var(--accent); width: 1.05rem; height: 1.05rem; flex: none; }
+.bh-mode-options, .bh-specific { display: grid; gap: var(--space-2); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bh-specific { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.bh-mode-options label, .bh-specific label { display: flex; gap: var(--space-2); align-items: center; min-height: var(--target-min); padding: var(--space-2) var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); cursor: pointer; font-size: var(--text-meta); }
+.bh-mode-options label:has(:checked), .bh-specific label:has(:checked) { border-color: var(--accent); background: var(--selected); color: var(--accent-strong); }
+.bh-specific small { display: block; color: var(--muted); }
+.bh-mode-detail { padding-block: var(--space-2); }
+.bh-hint, .bh-results-header p, .bh-candidate-heading p { color: var(--muted); font-size: var(--text-meta); }
+.bh-error { color: var(--danger); font-size: var(--text-meta); }
+.bh-actions, .bh-toolbar, .bh-results-header, .bh-candidate-heading, .bh-card-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.bh-results-header { justify-content: space-between; gap: var(--space-3); }
+.bh-candidates > .bh-results-header { position: sticky; top: 0; z-index: 2; padding-block: var(--space-2); background: var(--bg); }
+.bh-results-header h2 { margin-bottom: var(--space-1); }
+.bh-empty { padding: var(--space-5); border: 1px dashed var(--line-strong); border-radius: var(--radius-lg); }
+.bh-empty p { color: var(--muted); }
+.bh-candidates, .bh-comparison { display: grid; gap: var(--space-4); min-width: 0; }
+.bh-candidate-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+.bh-candidate { min-width: 0; padding: var(--space-4); display: grid; align-content: start; gap: var(--space-3); }
+.bh-candidate[data-selected] { border-color: var(--accent); box-shadow: inset 0 3px var(--accent); }
+.bh-candidate-heading > :first-child { margin-right: auto; }
+.bh-tag { background: var(--accent-soft); border-radius: var(--radius-pill); padding: var(--space-1) var(--space-2); font-size: var(--text-micro); color: var(--accent-strong); }
+.bh-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2) var(--space-3); margin: 0; padding: var(--space-3) 0; border-block: var(--border); overflow-wrap: anywhere; }
+.bh-facts dt { font-size: var(--text-micro); color: var(--muted); }
+.bh-facts dd { margin: 0; font-size: var(--text-label); font-weight: 600; }
+.bh-major { grid-column: 1 / -1; }
+.birth-hours .secondary-button { font-size: var(--text-label); }
+.bh-select, .bh-toolbar label { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--target-min); font-size: var(--text-meta); }
+.bh-candidate-options summary { display: list-item; min-height: var(--target-min); padding-block: var(--space-2); color: var(--accent-strong); cursor: pointer; font-size: var(--text-meta); }
+.bh-candidate-options .bh-actions { margin-top: var(--space-2); }
+.bh-toolbar { justify-content: space-between; padding: var(--space-2) var(--space-3); border: var(--border); border-radius: var(--radius-sm); background: var(--surface); }
+.bh-full-chart > button { justify-self: start; }
+.bh-full-chart h1:focus, .bh-intro h1:focus { outline-offset: .25rem; }
+.bh-print { display: none; }
+
+@media (max-width: 1000px) {
+  .bh-candidate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bh-specific { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 660px) {
+  .bh-intro, .bh-birth-fields, .bh-candidate-grid, .bh-mode-options { grid-template-columns: minmax(0, 1fr); }
+  .bh-intro { gap: var(--space-3); }
+  .bh-intro-guide { display: none; }
+  .bh-date-fields { gap: var(--space-2); }
+  .bh-specific { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bh-candidate-grid { gap: var(--space-2); }
+}
+
+@media print {
+  @page birth-hour-sheet { size: A4; margin: 14mm; }
+  .app-container:has(.birth-hours .bh-print) :is(.site-nav, .app-footer, .skip-link, .bh-screen) { display: none !important; }
+  .app-main:has(.bh-print) { max-width: none; padding: 0; }
+  .birth-hours .bh-print { display: block; page: birth-hour-sheet; color: #000; font-size: 10pt; }
+  .bh-print article { break-inside: avoid; margin: 6mm 0; }
+  .bh-print h1 { font-size: 21pt; }
+  .bh-print h2 { font-size: 14pt; }
+  .bh-print ul { padding-left: 5mm; }
+  .bh-print-note { overflow-wrap: anywhere; white-space: pre-wrap; }
+}
