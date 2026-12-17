@@ -1,0 +1,410 @@
+// Phase 5D WS4 (Owner-Independent Formation Work) + WS5 (Complete Thành-Phá-Biến-Cứu Giải / NEON-P5C-07)
+// Tests Scope-006 / 53 non-Wave-4 Bucket-C audit invariants, preserved holds/FD-P57/FD-P58/FREL-01,
+// Phase 5C 12-formation lifecycle/metadata reconciliation, AST-lifecycle connectivity, and real-chart witnesses
+// covering positive, negative, broken, rescued, transformed, conflicting, and unresolved cases.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+import {
+    ADDITIVE_MING_W1_PHASE_SPECS,
+    FORMATION_DEFINITIONS_PHASE5B_MING_W1,
+    FORMATION_DEFINITIONS_W1_EXT_33,
+    FORMATION_LIFECYCLE_METADATA_23,
+    FORMATION_LIFECYCLE_METADATA_PHASE5C_12,
+    FORMATION_LIFECYCLE_METADATA_W1_7,
+    FORMATION_LIFECYCLE_SUMMARY_23,
+    SHARED_DECLARATIVE_PHASE_SPECS,
+    TRUSTED_FORMATION_DEFINITIONS,
+    TRUSTED_FORMATION_RELATIONS,
+    evaluateDynamicFormationLifecycle,
+    evaluateExtAstTree,
+    getFormationLifecycleMetadata,
+    getFormationLifecycleMetadataByDefinitionId,
+    getPhase5cLifecycleMetadata,
+    prepareFormationChart,
+} from '../src/knowledge/semantics/formationsV3/index.js';
+import {
+    FORMATION_READINESS_ROSTER,
+    evaluateScope006FormationReadiness,
+} from '../src/knowledge/semantics/formationsV3/scope006FormationReadiness.js';
+import { SCOPE006_DEFINITION_PROFILES } from '../src/knowledge/semantics/domainContracts/d2FormationAuthority.js';
+import {
+    DECLARATIVE_PHASE_CATALOG,
+    evaluateAllDeclarativeLifecycles,
+    evaluateFormationLifecycleDeclarative,
+} from '../private/formationsV3Ext/declarativePhaseCatalog.js';
+import { createInertSpecProbeToken } from '../private/formationsV3Ext/schemaAndAuthority.js';
+import { castWitnessChart } from '../private/formationsV3Ext/index.js';
+import { prepSynthetic } from './fixtures/formationsV3Charts.mjs';
+
+const REPO_ROOT = path.resolve(fileURLToPath(new URL('../../', import.meta.url)));
+
+const DEEP_SEMANTICS = JSON.parse(
+    readFileSync(
+        path.join(REPO_ROOT, 'docs/engineering/release-preparation/phase5c-domain-editorial-and-lifecycle/lifecycle-deep-semantics.v1.json'),
+        'utf8',
+    ),
+);
+const BUCKET_C_REASSESSMENT = JSON.parse(
+    readFileSync(
+        path.join(REPO_ROOT, 'docs/engineering/release-preparation/formation-completion-2026-12/bucket-c-reassessment.v1.json'),
+        'utf8',
+    ),
+);
+
+const PROBE_ALL_ACTIVE = createInertSpecProbeToken({
+    d3TuHoaActive: true,
+    d1BrightnessActive: true,
+    sp01MarkerActive: true,
+});
+
+const SIM_SCOPE006_OPEN = Object.freeze({
+    d3UnanimousLoc: true,
+    d3AllTuHoa: true,
+    d1Brightness: true,
+    sp01Marker: true,
+    ext01Than: true,
+    ext07Direction: true,
+    d2p8CompleteEvidence: true,
+    d2p3AllowedReadings: true,
+    d2Struct: true,
+});
+
+function collectAstTargets(node, targets = new Set()) {
+    if (!node || typeof node !== 'object') return targets;
+    if (typeof node.target === 'string') targets.add(node.target);
+    if (Array.isArray(node.palaces)) node.palaces.forEach((p) => targets.add(p));
+    if (Array.isArray(node.items)) node.items.forEach((child) => collectAstTargets(child, targets));
+    if (node.item) collectAstTargets(node.item, targets);
+    return targets;
+}
+
+test('WS4 Audit: Scope-006 15/14 split, closed holds, FD-P57/FD-P58/FREL-01, and 53 non-Wave-4 Bucket-C anchor parity', () => {
+    // 1. Scope-006 roster invariants (29 = 3 Bucket-A + 21 Bucket-B + 5 Bucket-C Wave-4; 15 Cat-B / 14 Cat-C)
+    assert.equal(FORMATION_READINESS_ROSTER.length, 29);
+    const profiles = Object.values(SCOPE006_DEFINITION_PROFILES);
+    const catB = profiles.filter((p) => p.category === 'CATEGORY_B_DELEGATED');
+    const catC = profiles.filter((p) => p.category === 'CATEGORY_C_SUBSTANTIVE_OWNER');
+    assert.equal(catB.length, 15);
+    assert.equal(catC.length, 14);
+    assert.equal(profiles.length, 29);
+
+    // 2. FD-P57, FD-P58, FREL-01 and additive W3-W1-COMBO_57/58 preserved
+    const fdP57 = TRUSTED_FORMATION_DEFINITIONS.find((d) => d.definitionId === 'FD-P57');
+    const fdP58 = TRUSTED_FORMATION_DEFINITIONS.find((d) => d.definitionId === 'FD-P58');
+    const frel01 = TRUSTED_FORMATION_RELATIONS.find((r) => r.relationId === 'FREL-01');
+    assert.ok(fdP57 && fdP58 && frel01);
+    assert.equal(FORMATION_DEFINITIONS_PHASE5B_MING_W1.length, 2);
+    assert.deepEqual(
+        FORMATION_DEFINITIONS_PHASE5B_MING_W1.map((d) => d.definitionId),
+        ['W3-W1-COMBO_57', 'W3-W1-COMBO_58'],
+    );
+    assert.equal(ADDITIVE_MING_W1_PHASE_SPECS.length, 2);
+    assert.equal(SHARED_DECLARATIVE_PHASE_SPECS.length, 86);
+
+    // 3. Scope-006 remains closed/INERT by default and holds dinggui-08 (CW-62), dingfu-03, combo_19
+    const c19Chart = castWitnessChart({ year: 1980, month: 2, day: 20, hour: 0, gender: 1 }).chart;
+    const c19Closed = evaluateScope006FormationReadiness('combo_19', c19Chart);
+    assert.equal(c19Closed.ok, true);
+    assert.equal(c19Closed.scope005PublicServingAllowed, false);
+    assert.equal(c19Closed.publication, 'WITHHELD');
+    assert.equal(c19Closed.interpretationAllowed, false);
+    assert.equal(c19Closed.structuralStatus, 'UNRESOLVED');
+    assert.ok(c19Closed.reasonCodes.includes('SOURCE_EVIDENCE_INCOMPLETE'));
+
+    const df03Closed = evaluateScope006FormationReadiness('dingfu-03', c19Chart);
+    assert.equal(df03Closed.scope005PublicServingAllowed, false);
+    assert.ok(['UNRESOLVED', 'DOES_NOT_APPLY'].includes(df03Closed.structuralStatus));
+
+    // dinggui-08 keeps CW-62 hold even under simulated open gates without Owner direction ruling
+    const dg08Chart = castWitnessChart({ year: 1970, month: 1, day: 5, hour: 8, gender: 1 }).chart;
+    const dg08Sim = evaluateScope006FormationReadiness('dinggui-08', dg08Chart, {
+        simulatedScope006Gates: SIM_SCOPE006_OPEN,
+    });
+    assert.ok(['UNRESOLVED', 'DOES_NOT_APPLY'].includes(dg08Sim.structuralStatus));
+    if (dg08Sim.structuralStatus === 'UNRESOLVED') {
+        assert.ok(dg08Sim.reasonCodes.includes('CW62_OWNER_ADJUDICATION_REQUIRED'));
+    }
+
+    // 4. Audit all 53 non-Wave-4 Bucket-C entries from bucket-c-reassessment.v1.json
+    const all58 = BUCKET_C_REASSESSMENT.categories.flatMap((c) => {
+        const arr = Object.values(c).find((v) => Array.isArray(v)) ?? [];
+        return arr;
+    });
+    assert.equal(all58.length, 58);
+    const wave4 = new Set(['combo_32', 'combo_54', 'combo_59', 'combo_02', 'combo_16']);
+    const nonW4 = all58.filter((x) => !wave4.has(x.canonicalId));
+    assert.equal(nonW4.length, 53);
+
+    for (const item of nonW4) {
+        const fid = item.canonicalId;
+        const extDef = FORMATION_DEFINITIONS_W1_EXT_33.find((d) => d.formationId === fid);
+        const lcSpec = SHARED_DECLARATIVE_PHASE_SPECS.find((s) => s.formationId === fid);
+        if (extDef) {
+            const astTargets = new Set();
+            if (extDef.condition) collectAstTargets(extDef.condition, astTargets);
+            for (const prof of Object.values(extDef.schoolProfiles ?? {})) {
+                collectAstTargets(prof.condition, astTargets);
+            }
+            for (const tgt of astTargets) {
+                assert.ok(
+                    (extDef.anchors ?? []).includes(tgt),
+                    `${fid} (${extDef.definitionId}) missing AST anchor '${tgt}' in [${(extDef.anchors ?? []).join(', ')}]`,
+                );
+            }
+            if (lcSpec) {
+                assert.deepEqual(lcSpec.anchors, extDef.anchors, `${fid} lifecycle anchors must match catalogW1Ext`);
+            }
+        }
+        if (item.astStatus === 'EXCLUDED') {
+            assert.equal(lcSpec, undefined, `${fid} excluded formation must stay outside SHARED_DECLARATIVE_PHASE_SPECS`);
+        } else if (fid === 'combo_41') {
+            assert.ok(SHARED_DECLARATIVE_PHASE_SPECS.some((s) => s.formationId === 'combo_41a'));
+            assert.ok(SHARED_DECLARATIVE_PHASE_SPECS.some((s) => s.formationId === 'combo_41b'));
+        } else {
+            assert.ok(lcSpec, `${fid} must have a declarative phase spec in SHARED_DECLARATIVE_PHASE_SPECS`);
+        }
+    }
+
+    // Verify exact anchor fixes on combo_10, combo_13, combo_35, combo_50
+    const anchorExpectations = [
+        ['combo_10', ['menh', 'quan_loc']],
+        ['combo_13', ['menh', 'than']],
+        ['combo_35', ['menh', 'than']],
+        ['combo_50', ['menh', 'thien_di']],
+    ];
+    for (const [fid, expected] of anchorExpectations) {
+        assert.deepEqual(FORMATION_DEFINITIONS_W1_EXT_33.find((d) => d.formationId === fid)?.anchors, expected);
+        assert.deepEqual(SHARED_DECLARATIVE_PHASE_SPECS.find((s) => s.formationId === fid)?.anchors, expected);
+    }
+});
+
+test('WS5 (NEON-P5C-07): Phase 5C lifecycle metadata, AST connectivity, and preserved 23/7 invariants', () => {
+    // 1. Existing 23/7 invariants untouched
+    assert.equal(FORMATION_LIFECYCLE_METADATA_23.length, 23);
+    assert.equal(FORMATION_LIFECYCLE_METADATA_W1_7.length, 7);
+    assert.equal(FORMATION_LIFECYCLE_SUMMARY_23.bienCachUnresolved, 23);
+    assert.equal(FORMATION_LIFECYCLE_SUMMARY_23.phaCachUnresolved, 12);
+
+    // 2. Phase 5C deep metadata reconciles all 12 formations cleanly
+    assert.equal(FORMATION_LIFECYCLE_METADATA_PHASE5C_12.length, 12);
+    for (const f of DEEP_SEMANTICS.entries) {
+        const meta = getPhase5cLifecycleMetadata(f.definitionId) ?? getPhase5cLifecycleMetadata(f.formationId);
+        assert.ok(meta, `Missing Phase 5C metadata for ${f.formationId} (${f.definitionId})`);
+        assert.ok(getFormationLifecycleMetadataByDefinitionId(f.definitionId), `Missing LIFECYCLE_BY_DEF_ID for ${f.definitionId}`);
+    }
+    assert.equal(getFormationLifecycleMetadata('combo_44')?.bienCach.status, 'SOURCE_SUPPORTED_DUAL_DIMENSION_MORAL_CORRUPTION');
+    assert.equal(getPhase5cLifecycleMetadata('combo_19')?.phaCach.rules.length, 3);
+    assert.equal(getPhase5cLifecycleMetadata('W3-W1-COMBO_58')?.cuuGiai.status, 'SOURCE_SUPPORTED_QUALIFIER_HELD_OPEN_CAT_TINH');
+    assert.deepEqual(getPhase5cLifecycleMetadata('combo_05')?.companionGeometricCluster, [
+        'combo_11 (Thất Sát Triều Đẩu)',
+        'combo_38 (Nhật Nguyệt Đồng Lâm)',
+    ]);
+
+    // 3. Reconciled declarativePhaseCatalog covers all 12 Phase 5C formations (27 total) and aligns combo_15
+    assert.equal(DECLARATIVE_PHASE_CATALOG.length, 27);
+    const c15Spec = DECLARATIVE_PHASE_CATALOG.find((s) => s.formationId === 'combo_15');
+    assert.equal(c15Spec.definitionId, 'W3-GATED-01-COMBO_15');
+    assert.deepEqual(c15Spec.anchors, ['menh', 'than']);
+    const c44Spec = DECLARATIVE_PHASE_CATALOG.find((s) => s.formationId === 'combo_44');
+    assert.ok(c44Spec.phases.establishment.evidenceRefs.some((r) => r.includes('w1_tongyuan_D.txt:L40')));
+    assert.ok(c44Spec.phases.transformation);
+
+    // 4. catalogW1Ext.js marker gate stays closed by default and evaluates when sp01MarkerActive === true + markersKnown === true
+    const markerAst = { op: 'marker', markers: ['tuan', 'triet'], target: 'menh', scope: 'target' };
+    const tuMaChart = castWitnessChart({ year: 1974, month: 2, day: 15, hour: 12, gender: 1 }).chart;
+    const closedMarker = evaluateExtAstTree(markerAst, tuMaChart);
+    assert.equal(closedMarker.status, 'UNRESOLVED');
+    assert.equal(closedMarker.reasonCode, 'BLOCKED_OPERAND:marker');
+
+    const openMarker = evaluateExtAstTree(markerAst, tuMaChart, { sp01MarkerActive: true });
+    assert.equal(openMarker.status, 'MATCH');
+
+    const partialNoMarkers = prepareFormationChart({
+        chart: tuMaChart,
+        provenance: { kind: 'SYNTHETIC_PARTIAL', castStarIds: ['thien_ma', 'loc_ton'], markersCast: false },
+    });
+    assert.equal(partialNoMarkers.valid, true);
+    const missingMarker = evaluateExtAstTree(markerAst, partialNoMarkers.handle, { sp01MarkerActive: true });
+    assert.equal(missingMarker.status, 'UNRESOLVED');
+    assert.equal(missingMarker.reasonCode, 'MARKER_PLACEMENT_MISSING');
+
+    // 5. dinggui-01 baseStructure now matches Thân-only flank_split on a real ENGINE_CAST chart when ext01ThanActive === true
+    const thanOnlyDg01 = castWitnessChart({ year: 1970, month: 1, day: 1, hour: 2, gender: 1 }).chart;
+    const dg01Closed = evaluateDynamicFormationLifecycle('dinggui-01', thanOnlyDg01);
+    assert.equal(dg01Closed.canonicalLifecycle.axes.baseStructure.status, 'UNRESOLVED');
+    const dg01Open = evaluateDynamicFormationLifecycle('dinggui-01', thanOnlyDg01, { ext01ThanActive: true });
+    assert.equal(dg01Open.canonicalLifecycle.axes.baseStructure.satisfied, true);
+});
+
+test('WS5 Witnesses: all 33 Phase 5C witnesses + 7 lifecycle categories on real ENGINE_CAST charts', () => {
+    // 1. Verify all 33 Phase 5C witnesses + 76 facts remain intact and executable in both engines
+    let witnessCount = 0;
+    let factCount = 0;
+    for (const f of DEEP_SEMANTICS.entries) {
+        for (const w of f.witnesses ?? []) {
+            witnessCount += 1;
+            factCount += Object.keys(w.observedChartFacts ?? {}).length;
+            const chart = castWitnessChart(w.birthInput).chart;
+            const dyn = evaluateDynamicFormationLifecycle(f.definitionId, chart);
+            assert.equal(dyn.found, true, `${f.definitionId}:${w.id} dynamic missing`);
+            assert.equal(dyn.scoring, 'NONE');
+            assert.equal(dyn.netting, false);
+            assert.equal(dyn.interpretationAllowed, false);
+            if (f.definitionId !== 'FD-P58') {
+                const dpc = evaluateFormationLifecycleDeclarative(chart, f.definitionId);
+                assert.equal(dpc.ok, true, `${f.definitionId}:${w.id} declarative failed`);
+                assert.equal(dpc.interpretationAllowed, false);
+            }
+        }
+        for (const aw of f.additiveSourceBoundWitnesses ?? []) {
+            witnessCount += 1;
+            factCount += Object.keys(aw.observedChartFacts ?? {}).length;
+            const chart = castWitnessChart(aw.birthInput).chart;
+            const dyn = evaluateDynamicFormationLifecycle(aw.definitionId, chart);
+            assert.equal(dyn.found, true, `${aw.definitionId}:${aw.id} additive dynamic missing`);
+            const dpc = evaluateFormationLifecycleDeclarative(chart, aw.definitionId);
+            assert.equal(dpc.ok, true, `${aw.definitionId}:${aw.id} additive declarative failed`);
+        }
+    }
+    assert.equal(witnessCount, 33);
+    assert.equal(factCount, 76);
+
+    // 2. POSITIVE (Thanh cach): combo_19 clean under SP-01 + combo_15 Menh & Than-only under D3+EXT01
+    const c19Clean = castWitnessChart({ year: 1980, month: 2, day: 20, hour: 0, gender: 1 }).chart;
+    assert.equal(evaluateDynamicFormationLifecycle('combo_19', c19Clean).canonicalLifecycle.primaryLifecycleState, 'EXPLICITLY_UNRESOLVED');
+    assert.equal(
+        evaluateDynamicFormationLifecycle('combo_19', c19Clean, { sp01MarkerActive: true }).canonicalLifecycle.primaryLifecycleState,
+        'FULLY_SATISFIED_THANH_CACH',
+    );
+    assert.equal(
+        evaluateFormationLifecycleDeclarative(c19Clean, 'combo_19', { probeToken: PROBE_ALL_ACTIVE }).primaryLifecycleState,
+        'FULLY_SATISFIED_THANH_CACH',
+    );
+
+    const c15Menh = castWitnessChart({ year: 1970, month: 3, day: 5, hour: 16, gender: 1 }).chart;
+    const c15Than = castWitnessChart({ year: 1970, month: 2, day: 9, hour: 8, gender: 1 }).chart;
+    assert.equal(
+        evaluateDynamicFormationLifecycle('combo_15', c15Menh, { d3AllTuHoaUnanimousActive: true, ext01ThanActive: true }).canonicalLifecycle.primaryLifecycleState,
+        'FULLY_SATISFIED_THANH_CACH',
+    );
+    assert.equal(
+        evaluateDynamicFormationLifecycle('combo_15', c15Than, { d3AllTuHoaUnanimousActive: true, ext01ThanActive: true }).canonicalLifecycle.primaryLifecycleState,
+        'FULLY_SATISFIED_THANH_CACH',
+    );
+    assert.equal(
+        evaluateFormationLifecycleDeclarative(c15Than, 'combo_15', { probeToken: PROBE_ALL_ACTIVE }).primaryLifecycleState,
+        'FULLY_SATISFIED_THANH_CACH',
+    );
+
+    // 3. NEGATIVE (Khong thanh cach): non-matching real charts
+    const c15Neg = castWitnessChart({ year: 1970, month: 1, day: 5, hour: 0, gender: 1 }).chart;
+    assert.equal(
+        evaluateDynamicFormationLifecycle('combo_15', c15Neg, { d3AllTuHoaUnanimousActive: true, ext01ThanActive: true }).canonicalLifecycle.primaryLifecycleState,
+        'NOT_APPLICABLE',
+    );
+    assert.equal(
+        evaluateDynamicFormationLifecycle('combo_44', c15Neg, { d3AllTuHoaUnanimousActive: true }).canonicalLifecycle.primaryLifecycleState,
+        'NOT_APPLICABLE',
+    );
+
+    // 4. BROKEN (Pha cach): combo_19 Tu Ma (marker @ Menh), combo_19 Phu Thi Ma (thien_hinh @ Menh),
+    //    combo_15 Binh stem exclusion, and controlled Cung Do Ma (Menh @ Hoi)
+    const c19TuMa = castWitnessChart({ year: 1974, month: 2, day: 15, hour: 12, gender: 1 }).chart;
+    assert.equal(
+        evaluateDynamicFormationLifecycle('combo_19', c19TuMa, { sp01MarkerActive: true }).canonicalLifecycle.primaryLifecycleState,
+        'FORMATION_BROKEN_PHA_CACH',
+    );
+    assert.equal(
+        evaluateFormationLifecycleDeclarative(c19TuMa, 'combo_19', { probeToken: PROBE_ALL_ACTIVE }).primaryLifecycleState,
+        'FORMATION_BROKEN_PHA_CACH',
+    );
+    const c19PhuThiMa = castWitnessChart({ year: 1975, month: 1, day: 15, hour: 10, gender: 1 }).chart;
+    assert.equal(evaluateDynamicFormationLifecycle('combo_19', c19PhuThiMa).canonicalLifecycle.primaryLifecycleState, 'FORMATION_BROKEN_PHA_CACH');
+    assert.equal(evaluateFormationLifecycleDeclarative(c19PhuThiMa, 'combo_19').primaryLifecycleState, 'FORMATION_BROKEN_PHA_CACH');
+
+    const c15Binh = castWitnessChart({ year: 1976, month: 6, day: 3, hour: 12, gender: 1 }).chart;
+    assert.equal(
+        evaluateDynamicFormationLifecycle('combo_15', c15Binh, { d3AllTuHoaUnanimousActive: true, ext01ThanActive: true }).canonicalLifecycle.primaryLifecycleState,
+        'FORMATION_BROKEN_PHA_CACH',
+    );
+
+    const cungDoSynth = prepSynthetic({
+        menh: 12,
+        stars: { 12: { good: ['Thiên Mã'] }, 6: { good: ['Lộc Tồn'] } },
+    }).prepared.handle;
+    assert.equal(evaluateDynamicFormationLifecycle('combo_19', cungDoSynth).canonicalLifecycle.primaryLifecycleState, 'FORMATION_BROKEN_PHA_CACH');
+
+    // 5. RESCUED (Cuu giai): real ENGINE_CAST combo_01 rescued under D-3 / probe, broken when D-3 closed
+    const c01Rescued = castWitnessChart({ year: 1980, month: 3, day: 1, hour: 12, gender: 1 }).chart;
+    const c01Closed = evaluateDynamicFormationLifecycle('combo_01', c01Rescued);
+    assert.equal(c01Closed.canonicalLifecycle.primaryLifecycleState, 'FORMATION_BROKEN_PHA_CACH');
+    const c01Open = evaluateDynamicFormationLifecycle('combo_01', c01Rescued, { d3AllTuHoaUnanimousActive: true, d3TuHoaActive: true });
+    assert.equal(c01Open.canonicalLifecycle.primaryLifecycleState, 'CUU_GIAI_RESTORED');
+    assert.equal(
+        evaluateFormationLifecycleDeclarative(c01Rescued, 'combo_01', { probeToken: PROBE_ALL_ACTIVE }).primaryLifecycleState,
+        'CUU_GIAI_RESTORED',
+    );
+
+    // 6. TRANSFORMED (Bien cach): combo_44 dual-dimension, patterns-27 + Hoa Ky, W3-W1-COMBO_58, combo_27 open bad stars
+    const c44Pos = castWitnessChart({ year: 1972, month: 6, day: 20, hour: 0, gender: 1 }).chart;
+    const c44Open = evaluateDynamicFormationLifecycle('combo_44', c44Pos, { d3AllTuHoaUnanimousActive: true });
+    assert.ok(c44Open.canonicalLifecycle.activeStates.includes('FULLY_SATISFIED_THANH_CACH'));
+    assert.ok(c44Open.canonicalLifecycle.activeStates.includes('FORMATION_TRANSFORMED_BIEN_CACH'));
+    const c44Dpc = evaluateFormationLifecycleDeclarative(c44Pos, 'combo_44', { probeToken: PROBE_ALL_ACTIVE });
+    assert.ok(c44Dpc.lifecycle.activeStates.includes('FORMATION_TRANSFORMED_BIEN_CACH'));
+
+    const p27Ky = castWitnessChart({ year: 1974, month: 3, day: 25, hour: 4, gender: 1 }).chart;
+    const p27Open = evaluateDynamicFormationLifecycle('patterns-27', p27Ky, { d3AllTuHoaUnanimousActive: true });
+    assert.ok(p27Open.canonicalLifecycle.activeStates.includes('FORMATION_TRANSFORMED_BIEN_CACH'));
+    assert.ok(p27Open.canonicalLifecycle.reasonCodes.includes('UNDEFINED_SOURCE_SET'));
+
+    const c58W1Chart = castWitnessChart({ year: 1971, month: 10, day: 19, hour: 2, gender: 1 }).chart;
+    const c58W1Dyn = evaluateDynamicFormationLifecycle('W3-W1-COMBO_58', c58W1Chart, { d3AllTuHoaUnanimousActive: true });
+    assert.ok(c58W1Dyn.canonicalLifecycle.activeStates.includes('FORMATION_TRANSFORMED_BIEN_CACH'));
+    assert.ok(c58W1Dyn.canonicalLifecycle.activeStates.includes('EXPLICITLY_UNRESOLVED'));
+    assert.equal(c58W1Dyn.canonicalLifecycle.primaryLifecycleState, 'FORMATION_TRANSFORMED_BIEN_CACH');
+    const c58W1Dpc = evaluateFormationLifecycleDeclarative(c58W1Chart, 'W3-W1-COMBO_58', { probeToken: PROBE_ALL_ACTIVE });
+    assert.ok(c58W1Dpc.lifecycle.activeStates.includes('FORMATION_TRANSFORMED_BIEN_CACH'));
+
+    // 7. CONFLICTING / SCHOOL-DIVERGENT: dinggui-25 (W1 vs T1), dingfu-02 (W1 vs TRUNG_CHAU), combo_26 (W1 vs T1 19.5)
+    const dg25Pos = castWitnessChart({ year: 1970, month: 2, day: 20, hour: 12, gender: 1 }).chart;
+    const dg25Open = evaluateDynamicFormationLifecycle('dinggui-25', dg25Pos, { d3TuHoaActive: true, d3AllTuHoaUnanimousActive: true });
+    assert.equal(dg25Open.schoolOutcomes.W1_QUANSHU.primaryLifecycleState, 'FULLY_SATISFIED_THANH_CACH');
+    assert.equal(dg25Open.schoolDisagreement.hasDisputedProfiles, true);
+    assert.equal(dg25Open.schoolDisagreement.winner, null);
+    assert.ok(dg25Open.schoolDisagreement.reasonCodes.includes('CONFLICT_HOLD_UNDECIDED'));
+
+    const df02Pos = castWitnessChart({ year: 1970, month: 1, day: 20, hour: 4, gender: 1 }).chart;
+    const df02Dyn = evaluateDynamicFormationLifecycle('dingfu-02', df02Pos);
+    assert.equal(df02Dyn.schoolOutcomes.W1_QUANSHU.primaryLifecycleState, 'FULLY_SATISFIED_THANH_CACH');
+    assert.equal(df02Dyn.schoolOutcomes.TRUNG_CHAU.primaryLifecycleState, 'PARTIALLY_SATISFIED');
+    assert.equal(df02Dyn.schoolDisagreement.divergesOnChart, true);
+    assert.equal(df02Dyn.schoolDisagreement.winner, null);
+    assert.equal(df02Dyn.contradictionStatus, 'CONTESTED');
+
+    const c26Pos = castWitnessChart({ year: 1971, month: 2, day: 15, hour: 18, gender: 1 }).chart;
+    const c26Open = evaluateDynamicFormationLifecycle('combo_26', c26Pos, { sp01MarkerActive: true });
+    assert.ok(c26Open.canonicalLifecycle.activeStates.includes('FULLY_SATISFIED_THANH_CACH'));
+    assert.ok(c26Open.canonicalLifecycle.reasonCodes.includes('UNDEFINED_SOURCE_SET'));
+    assert.equal(c26Open.canonicalLifecycle.primaryLifecycleState, 'EXPLICITLY_UNRESOLVED');
+
+    // 8. UNRESOLVED: closed holds, markersKnown === false, FD-P57/FD-P58 unsourced holds, and non-netted multi-formation catalog
+    assert.equal(evaluateDynamicFormationLifecycle('combo_58', c58W1Chart).canonicalLifecycle.primaryLifecycleState, 'EXPLICITLY_UNRESOLVED');
+    assert.ok(evaluateDynamicFormationLifecycle('combo_58', c58W1Chart).canonicalLifecycle.reasonCodes.includes('UNSOURCED_PEER_NO_PRIMARY_SPAN'));
+    const c45Pos = castWitnessChart({ year: 1970, month: 1, day: 5, hour: 20, gender: 1 }).chart;
+    assert.equal(evaluateDynamicFormationLifecycle('combo_45', c45Pos).canonicalLifecycle.primaryLifecycleState, 'EXPLICITLY_UNRESOLVED');
+    assert.equal(
+        evaluateDynamicFormationLifecycle('combo_45', c45Pos, { sp01MarkerActive: true }).canonicalLifecycle.primaryLifecycleState,
+        'FULLY_SATISFIED_THANH_CACH',
+    );
+    const allDpc = evaluateAllDeclarativeLifecycles(c44Pos, { probeToken: PROBE_ALL_ACTIVE });
+    assert.equal(allDpc.ok, true);
+    assert.equal(allDpc.totalSpecs, 27);
+    assert.equal(allDpc.deduplicatedCount, 27);
+    assert.equal(allDpc.zeroNumericScoreAggregation, true);
+    assert.equal(allDpc.zeroPolarityNetting, true);
+});

@@ -1207,7 +1207,8 @@ export const FORMATION_DEFINITIONS_DISPUTED_24 = deepFreeze([
     "classicalTitleZh": null,
     "cohort": "DISPUTED_DUAL_PROFILE_24",
     "anchors": [
-      "menh"
+      "menh",
+      "quan_loc"
     ],
     "disputeClassification": "AUSPICIOUS_CONDITIONAL_ON_SANCTIONED_STARS_AND_EXCLUSIONS",
     "hedgingRequired": false,
@@ -1337,7 +1338,8 @@ export const FORMATION_DEFINITIONS_DISPUTED_24 = deepFreeze([
     "classicalTitleZh": null,
     "cohort": "DISPUTED_DUAL_PROFILE_24",
     "anchors": [
-      "menh"
+      "menh",
+      "than"
     ],
     "disputeClassification": "AUSPICIOUS_CONDITIONAL_ON_SANCTIONED_STARS_AND_EXCLUSIONS",
     "hedgingRequired": false,
@@ -2276,7 +2278,8 @@ export const FORMATION_DEFINITIONS_DISPUTED_24 = deepFreeze([
     "classicalTitleZh": null,
     "cohort": "DISPUTED_DUAL_PROFILE_24",
     "anchors": [
-      "menh"
+      "menh",
+      "than"
     ],
     "disputeClassification": "AUSPICIOUS_CONDITIONAL_ON_SANCTIONED_STARS_AND_EXCLUSIONS",
     "hedgingRequired": false,
@@ -2775,7 +2778,8 @@ export const FORMATION_DEFINITIONS_DISPUTED_24 = deepFreeze([
     "classicalTitleZh": null,
     "cohort": "DISPUTED_DUAL_PROFILE_24",
     "anchors": [
-      "menh"
+      "menh",
+      "thien_di"
     ],
     "disputeClassification": "ADVERSE_WITH_CONDITIONAL_MITIGATIONS",
     "hedgingRequired": true,
@@ -4325,12 +4329,12 @@ function resolveChartContext(chartOrHandle) {
         if (!v1Rec.valid) {
             return { ok: false, reasonCode: v1Rec.errors?.[0]?.code ?? 'UNPREPARED_CHART' };
         }
-        return { ok: true, chart: v1Rec.chart, known: v1Rec.known, provenance: v1Rec.provenance };
+        return { ok: true, chart: v1Rec.chart, known: v1Rec.known, markersKnown: v1Rec.markersKnown === true, provenance: v1Rec.provenance };
     }
     if (chartOrHandle.valid === true && chartOrHandle.handle) {
         const inner = formationChartRecord(chartOrHandle.handle);
         if (inner && inner.valid) {
-            return { ok: true, chart: inner.chart, known: inner.known, provenance: inner.provenance };
+            return { ok: true, chart: inner.chart, known: inner.known, markersKnown: inner.markersKnown === true, provenance: inner.provenance };
         }
     }
     if (Array.isArray(chartOrHandle.palaces) && chartOrHandle.byStarId) {
@@ -4339,7 +4343,7 @@ function resolveChartContext(chartOrHandle) {
             return { ok: false, reasonCode: prep.errors?.[0]?.code ?? 'FACT_CONFLICT' };
         }
         const rec = formationChartRecord(prep.handle);
-        return { ok: true, chart: rec.chart, known: rec.known, provenance: rec.provenance };
+        return { ok: true, chart: rec.chart, known: rec.known, markersKnown: rec.markersKnown === true, provenance: rec.provenance };
     }
     return { ok: false, reasonCode: 'UNPREPARED_CHART' };
 }
@@ -4818,7 +4822,43 @@ function evalNode(node, ctx, options, pathStr, state, depth) {
             reasonCode: 'UNDEFINED_SOURCE_SET',
         };
     }
-    if (op === 'brightness' || op === 'marker' || op === 'temporal_limit' || op === 'unresolved') {
+    if (op === 'marker') {
+        if (
+            options?.sp01MarkerActive === true
+            && typeof node.scope === 'string'
+            && node.scope !== 'UNSPECIFIED'
+            && typeof node.target === 'string'
+            && Array.isArray(node.markers)
+            && node.markers.length > 0
+            && node.markers.every((m) => m === 'tuan' || m === 'triet')
+        ) {
+            const p = resolveTargetPalace(ctx.chart, node.target);
+            if (!p) {
+                return { status: U, matched: [], missing: [{ leafPath: pathStr, operand: String(node.target), reasonCode: 'FUNCTION_PALACE_UNKNOWN' }], blocked: [], reasonCode: 'FUNCTION_PALACE_UNKNOWN' };
+            }
+            if (ctx.markersKnown !== true) {
+                return { status: U, matched: [], missing: [{ leafPath: pathStr, operand: node.markers.join('+'), reasonCode: 'MARKER_PLACEMENT_MISSING' }], blocked: [], reasonCode: 'MARKER_PLACEMENT_MISSING' };
+            }
+            const branches = zoneBranchIds(p, node.scope);
+            if (!branches) {
+                return { status: U, matched: [], missing: [], blocked: [{ leafPath: pathStr, operand: String(node.scope), reasonCode: 'INVALID_ZONE' }], reasonCode: 'INVALID_ZONE' };
+            }
+            const hits = (ctx.chart.palaces ?? [])
+                .filter((pal) => branches.includes(Number(pal.branchId)))
+                .flatMap((pal) => node.markers
+                    .filter((m) => (m === 'tuan' ? pal.isTuan : pal.isTriet) === true)
+                    .map((marker) => ({ leafPath: pathStr, marker, palaceId: pal.id, branchId: Number(pal.branchId), target: node.target })));
+            return { status: hits.length > 0 ? M : N, matched: hits, missing: [], blocked: [], reasonCode: null };
+        }
+        return {
+            status: U,
+            matched: [],
+            missing: [],
+            blocked: [{ leafPath: pathStr, operand: (node.markers ?? []).join('+') || 'marker', reasonCode: 'BLOCKED_OPERAND:marker' }],
+            reasonCode: 'BLOCKED_OPERAND:marker',
+        };
+    }
+    if (op === 'brightness' || op === 'temporal_limit' || op === 'unresolved') {
         const rc = 'BLOCKED_OPERAND:' + op;
         return {
             status: U,

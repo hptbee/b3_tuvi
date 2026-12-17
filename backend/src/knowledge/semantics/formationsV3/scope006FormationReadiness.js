@@ -1325,8 +1325,11 @@ function evaluateCandidateSimulated(entry, def, chartCtx, options, simGates) {
         calendarBoundaryUncertain: calendarUncertain,
         lunarYearUncertain: calendarUncertain,
         d3TuHoaActive: simGates.d3UnanimousLoc === true || simGates.d3AllTuHoa === true,
+        d3AllTuHoaUnanimousActive: simGates.d3AllTuHoa === true,
         d1BrightnessActive: simGates.d1Brightness === true,
         sp01MarkerActive: simGates.sp01Marker === true,
+        ext01ThanActive: simGates.d2p8CompleteEvidence === true || simGates.ext01Than === true,
+        ext07DirectionActive: simGates.ext07Direction === true,
         conventionAssignment: simGates.d2p5ConventionAssignment ?? simGates.conventionAssignment ?? {},
     });
 
