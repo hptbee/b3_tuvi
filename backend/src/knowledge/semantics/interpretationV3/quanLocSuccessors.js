@@ -9,14 +9,17 @@ export const QUAN_LOC_BASE_PINS_PATH='backend/src/knowledge/semantics/interpreta
 export const QUAN_LOC_R2_PINS_PATH='backend/src/knowledge/semantics/interpretationV3/quan-loc-r2-registry-pins.v1.json';
 export const QUAN_LOC_TD_R2_PINS_PATH='backend/src/knowledge/semantics/interpretationV3/quan-loc-thai-duong-r2-registry-pins.v1.json';
 export const QUAN_LOC_MAJOR_R2_PINS_PATH='backend/src/knowledge/semantics/interpretationV3/quan-loc-major-r2-registry-pins.v1.json';
+export const QUAN_LOC_MAJOR_BATCH2_R2_PINS_PATH='backend/src/knowledge/semantics/interpretationV3/quan-loc-major-batch2-r2-registry-pins.v1.json';
 const freeze=x=>{if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(freeze);Object.freeze(x);}return x;};
 const pins=freeze(JSON.parse(readFileSync(new URL('./quan-loc-r2-registry-pins.v1.json',import.meta.url),'utf8')));
 const tdPins=freeze(JSON.parse(readFileSync(new URL('./quan-loc-thai-duong-r2-registry-pins.v1.json',import.meta.url),'utf8')));
 const majorPins=freeze(JSON.parse(readFileSync(new URL('./quan-loc-major-r2-registry-pins.v1.json',import.meta.url),'utf8')));
-const allPins=freeze({...pins,files:Object.freeze({...pins.files,...tdPins.files,...majorPins.files}),families:Object.freeze([...pins.families,...tdPins.families,...majorPins.families])});
+const majorBatch2Pins=freeze(JSON.parse(readFileSync(new URL('./quan-loc-major-batch2-r2-registry-pins.v1.json',import.meta.url),'utf8')));
+const allPins=freeze({...pins,files:Object.freeze({...pins.files,...tdPins.files,...majorPins.files,...majorBatch2Pins.files}),families:Object.freeze([...pins.families,...tdPins.families,...majorPins.families,...majorBatch2Pins.families])});
 export function quanLocR2Pins(){return pins;}
 export function quanLocTdR2Pins(){return tdPins;}
 export function quanLocMajorR2Pins(){return majorPins;}
+export function quanLocMajorBatch2R2Pins(){return majorBatch2Pins;}
 export function quanLocAllR2Pins(){return allPins;}
 /** The r2 family that registers exactly this unit id at exactly this digest, or null. */
 export function quanLocR2Family(unitId,digest){return allPins.families.find(f=>Object.hasOwn(f.units,unitId)&&f.units[unitId]===digest)??null;}

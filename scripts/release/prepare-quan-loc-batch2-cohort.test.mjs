@@ -32,13 +32,15 @@ test('validator accepts the authored cohort: one successor candidate, Phá Quân
     assert.deepEqual(V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS.map(r=>[r.unitId,r.baseDigest]),[
         [ID,V3_QUAN_LOC_BATCH1_REGISTRATION.contentDigests[ID]],
         ['P2:thai_duong:quan_loc:1',V3_QUAN_LOC_BATCH1_REGISTRATION.contentDigests['P2:thai_duong:quan_loc:1']],
-        ['P2:tu_vi:quan_loc:1',V3_QUAN_LOC_BATCH1_REGISTRATION.contentDigests['P2:tu_vi:quan_loc:1']]
+        ['P2:tu_vi:quan_loc:1',V3_QUAN_LOC_BATCH1_REGISTRATION.contentDigests['P2:tu_vi:quan_loc:1']],
+        ['P2:that_sat:quan_loc:1',V3_QUAN_LOC_BATCH1_REGISTRATION.contentDigests['P2:that_sat:quan_loc:1']],
+        ['P2:thai_am:quan_loc:1',V3_QUAN_LOC_BATCH1_REGISTRATION.contentDigests['P2:thai_am:quan_loc:1']]
     ]);
 });
 
 test('the successor record replaces the batch-1 record in place under the same id and token; every other record is unchanged', () => {
-    const base=deriveQuanLocBatch1BaseRecords(read),current=deriveQuanLocBatch1Records(read),[successor]=preparePalaceCohort(ROOT,QUAN_LOC_BATCH2_COHORT).records,[tdSuccessor]=preparePalaceCohort(ROOT,'quan-loc-thai-duong-r2-cohort').records,[tvSuccessor]=preparePalaceCohort(ROOT,'quan-loc-tu-vi-r2-cohort').records;
-    const byId=new Map([[ID,successor],['P2:thai_duong:quan_loc:1',tdSuccessor],['P2:tu_vi:quan_loc:1',tvSuccessor]]);
+    const base=deriveQuanLocBatch1BaseRecords(read),current=deriveQuanLocBatch1Records(read),[successor]=preparePalaceCohort(ROOT,QUAN_LOC_BATCH2_COHORT).records,[tdSuccessor]=preparePalaceCohort(ROOT,'quan-loc-thai-duong-r2-cohort').records,[tvSuccessor]=preparePalaceCohort(ROOT,'quan-loc-tu-vi-r2-cohort').records,[ts1Successor]=preparePalaceCohort(ROOT,'quan-loc-that-sat-1-r2-cohort').records,[ta1Successor]=preparePalaceCohort(ROOT,'quan-loc-thai-am-1-r2-cohort').records;
+    const byId=new Map([[ID,successor],['P2:thai_duong:quan_loc:1',tdSuccessor],['P2:tu_vi:quan_loc:1',tvSuccessor],['P2:that_sat:quan_loc:1',ts1Successor],['P2:thai_am:quan_loc:1',ta1Successor]]);
     assert.deepEqual(current.map(r=>r.definition.unitId),QUAN_LOC_BATCH1_UNIT_IDS);
     for(let i=0;i<base.length;i++){
         const expectedSucc=byId.get(base[i].definition.unitId);

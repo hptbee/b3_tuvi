@@ -1,0 +1,994 @@
+{
+  "schema": "b3.p2-quan-loc-r2-units/1",
+  "about": "Quan Lộc r2 same-ID source successor for P2:that_sat:quan_loc:1 under J2:742 Vũ Khúc reciprocal exclusions and J2:755-763 CO-1 supporting-star arms. Engineering preparation by Anti 1; not a human approval or publication decision.",
+  "method": "NONE",
+  "releaseAuthority": "NONE",
+  "scope": "RESEARCH_ONLY",
+  "counts": {
+    "units": 1,
+    "blocked": 0,
+    "witnesses": 11
+  },
+  "units": [
+    {
+      "unitId": "P2:that_sat:quan_loc:1",
+      "source": "P2_AUTHORED",
+      "coverage": "RESEARCH_ONLY",
+      "starId": "that_sat",
+      "palace": "quan_loc",
+      "supporting": false,
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 753,
+        "lfLineSha256": "e158c74ecf982ebd5aaf42b8bb3b89140d626b89e47106a939478d902a75ca50"
+      },
+      "clause": "武曲同權貴",
+      "gloss": "With Vũ Khúc, power and rank.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "OFFICE",
+        "STATUS"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "quan_loc",
+            "starId": "that_sat"
+          },
+          {
+            "op": "same_palace",
+            "target": "quan_loc",
+            "starIds": [
+              "that_sat",
+              "vu_khuc"
+            ]
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "or",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "quan_loc",
+            "starId": "da_la"
+          },
+          {
+            "op": "star_present",
+            "target": "quan_loc",
+            "starId": "linh_tinh"
+          },
+          {
+            "op": "star_present",
+            "target": "quan_loc",
+            "starId": "dia_kiep"
+          },
+          {
+            "op": "tu_hoa",
+            "target": "quan_loc",
+            "star": "vu_khuc",
+            "hoa": "hoa_ky"
+          },
+          {
+            "op": "star_present",
+            "target": "quan_loc",
+            "starId": "hoa_tinh"
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "van_khuc"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "ta_phu"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "huu_bat"
+                  }
+                ]
+              },
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "kinh_duong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "da_la"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "hoa_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "linh_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "dia_khong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "dia_kiep"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "huu_bat"
+              },
+              {
+                "op": "brightness",
+                "target": "quan_loc",
+                "star": "huu_bat",
+                "grades": [
+                  "H"
+                ]
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "brightness",
+                "target": "quan_loc",
+                "star": "kinh_duong",
+                "grades": [
+                  "H"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "conventions": [
+        {
+          "id": "CO-1",
+          "side": "exclusion",
+          "path": "$"
+        },
+        {
+          "id": "B3-ADJ-v1-016",
+          "side": "exclusion",
+          "path": "$.items[5].items[1]"
+        },
+        {
+          "id": "R-GRADE",
+          "side": "exclusion",
+          "path": "$.items[6]"
+        },
+        {
+          "id": "SCH.BRIGHTNESS",
+          "side": "exclusion",
+          "path": "$.items[6].items[1]"
+        },
+        {
+          "id": "R-GRADE",
+          "side": "exclusion",
+          "path": "$.items[7]"
+        },
+        {
+          "id": "SCH.BRIGHTNESS",
+          "side": "exclusion",
+          "path": "$.items[7].items[1]"
+        }
+      ],
+      "alternatives": [
+        {
+          "convention": "CO-1",
+          "alternative": "REPORT_BOTH (EXCLUSION_FRAGMENT_REMOVE)",
+          "path": "$",
+          "exclusion": null
+        }
+      ],
+      "notComputable": [
+        "SCH.BRIGHTNESS (supporting-star J2:758/760 brightness leaves stay UNRESOLVED when present without J2 table entry)"
+      ],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "or",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[3]",
+          "op": "tu_hoa",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[4]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[5]",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[5].items[0]",
+          "op": "or",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[5].items[0].items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[5].items[0].items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[5].items[0].items[2]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[5].items[1]",
+          "op": "or",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": [
+            "B3-ADJ-v1-016"
+          ],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[5].items[1].items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1",
+            "B3-ADJ-v1-016"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[5].items[1].items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1",
+            "B3-ADJ-v1-016"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[5].items[1].items[2]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1",
+            "B3-ADJ-v1-016"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[5].items[1].items[3]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1",
+            "B3-ADJ-v1-016"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[5].items[1].items[4]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1",
+            "B3-ADJ-v1-016"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[5].items[1].items[5]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1",
+            "B3-ADJ-v1-016"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[6]",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": [
+            "R-GRADE"
+          ],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[6].items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1",
+            "R-GRADE"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[6].items[1]",
+          "op": "brightness",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": [
+            "SCH.BRIGHTNESS"
+          ],
+          "withinConventions": [
+            "CO-1",
+            "R-GRADE"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[7]",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": [
+            "R-GRADE"
+          ],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[7].items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1",
+            "R-GRADE"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[7].items[1]",
+          "op": "brightness",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": [
+            "SCH.BRIGHTNESS"
+          ],
+          "withinConventions": [
+            "CO-1",
+            "R-GRADE"
+          ]
+        }
+      ],
+      "cohostStarId": "vu_khuc",
+      "engineObservedQuanLocBranchIds": [
+        4,
+        10
+      ],
+      "notes": "Quan Lộc r2 successor replacing the empty-exclusion batch-1 base unit. Encodes J2:742 reciprocal exclusions (Đà La, Linh Tinh, Địa Kiếp, Vũ Khúc Hóa Kỵ under agreed D-3 tables) and J2:755-763 CO-1 supporting-star arms. Standalone brightness(vu_khuc, [\"H\"]) is not placed at top level because Vũ Khúc carries Q-BR-01a overlay at Thân in w2-iztro-juan2 without an 陷 seat (would be vacuous); instead, the 陷宮 limitation and Mão/Dậu grades (Vũ Khúc Lợi Ích, Thất Sát Vượng Địa) are disclosed transparently.",
+      "witnesses": [
+        {
+          "id": "positive_a",
+          "role": "positive_a",
+          "kind": "ENGINE_CAST",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 4,
+            "day": 1,
+            "hour": 10,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 4,
+            "stars": [
+              "vu_khuc",
+              "that_sat",
+              "hi_than",
+              "thieu_am",
+              "hong_loan",
+              "thien_y",
+              "bat_toa",
+              "hoa_quyen",
+              "thien_dieu",
+              "dau_quan"
+            ],
+            "oppositeBranchId": 10,
+            "oppositeStars": [
+              "thien_phu",
+              "luc_si",
+              "phuc_duc",
+              "van_khuc",
+              "dao_hoa",
+              "thien_hy",
+              "dia_giai",
+              "an_quang",
+              "thien_tho",
+              "thien_duc",
+              "kinh_duong"
+            ]
+          },
+          "expected": "APPLIES_UNDER_CONVENTION",
+          "why": "Thất Sát và Vũ Khúc đồng cung Quan Lộc tại Mão (Canh), sạch Đà/Linh/Kiếp/Kỵ và phụ tinh loại trừ: hợp cách dưới MDC-D3/1#L-10."
+        },
+        {
+          "id": "positive_b",
+          "role": "positive_b",
+          "kind": "ENGINE_CAST",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1961,
+            "month": 3,
+            "day": 10,
+            "hour": 18,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 10,
+            "stars": [
+              "vu_khuc",
+              "that_sat",
+              "loc_ton",
+              "bac_si",
+              "phuong_cac",
+              "giai_than",
+              "thien_quan",
+              "bach_ho",
+              "thien_hinh"
+            ],
+            "oppositeBranchId": 4,
+            "oppositeStars": [
+              "thien_phu",
+              "thai_phu",
+              "thien_quy",
+              "tam_thai",
+              "phi_liem",
+              "tang_mon",
+              "luu_ha"
+            ]
+          },
+          "expected": "APPLIES_UNDER_CONVENTION",
+          "why": "Thất Sát và Vũ Khúc đồng cung Quan Lộc tại Dậu (Tân), sạch sát tinh và Hóa Kỵ: hợp cách dưới MDC-D3/1#L-10."
+        },
+        {
+          "id": "excluded_vu_khuc_hoa_ky",
+          "role": "excluded_vu_khuc_hoa_ky",
+          "kind": "ENGINE_CAST",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1962,
+            "month": 3,
+            "day": 1,
+            "hour": 18,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 10,
+            "stars": [
+              "vu_khuc",
+              "that_sat",
+              "long_duc",
+              "thien_tru",
+              "phuc_binh",
+              "thien_hinh",
+              "pha_toai",
+              "hoa_ky"
+            ],
+            "oppositeBranchId": 4,
+            "oppositeStars": [
+              "thien_phu",
+              "tuong_quan",
+              "thieu_duong",
+              "thien_khoi",
+              "dao_hoa",
+              "thai_phu",
+              "thien_khong"
+            ]
+          },
+          "expected": "EXCLUDED",
+          "why": "Năm Nhâm (canIndex 8) làm Vũ Khúc Hóa Kỵ tại Quan Lộc (5 bảng Tứ Hóa đồng thuận): bị loại trừ theo vế đối ứng J2:742."
+        },
+        {
+          "id": "excluded_dia_kiep",
+          "role": "excluded_dia_kiep",
+          "kind": "ENGINE_CAST",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1963,
+            "month": 3,
+            "day": 7,
+            "hour": 8,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 4,
+            "stars": [
+              "vu_khuc",
+              "that_sat",
+              "thien_khoi",
+              "van_tinh",
+              "dai_hao",
+              "thai_tue",
+              "dia_kiep",
+              "thien_khoc"
+            ],
+            "oppositeBranchId": 10,
+            "oppositeStars": [
+              "thien_phu",
+              "huu_bat",
+              "thien_giai",
+              "tieu_hao",
+              "tue_pha",
+              "thien_hu"
+            ]
+          },
+          "expected": "EXCLUDED",
+          "why": "Địa Kiếp đồng cung Thất Sát - Vũ Khúc tại Quan Lộc (Mão): bị loại trừ theo J2:742."
+        },
+        {
+          "id": "excluded_linh_tinh",
+          "role": "excluded_linh_tinh",
+          "kind": "ENGINE_CAST",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1963,
+            "month": 3,
+            "day": 28,
+            "hour": 22,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 10,
+            "stars": [
+              "vu_khuc",
+              "that_sat",
+              "dia_giai",
+              "tam_thai",
+              "tieu_hao",
+              "tue_pha",
+              "linh_tinh",
+              "thien_hu"
+            ],
+            "oppositeBranchId": 4,
+            "oppositeStars": [
+              "thien_phu",
+              "van_khuc",
+              "thien_khoi",
+              "thien_y",
+              "van_tinh",
+              "dai_hao",
+              "thai_tue",
+              "thien_khoc",
+              "thien_dieu"
+            ]
+          },
+          "expected": "EXCLUDED",
+          "why": "Linh Tinh đồng cung Thất Sát - Vũ Khúc tại Quan Lộc (Dậu): bị loại trừ theo J2:742."
+        },
+        {
+          "id": "excluded_hoa_tinh",
+          "role": "excluded_hoa_tinh",
+          "kind": "ENGINE_CAST",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1961,
+            "month": 1,
+            "day": 4,
+            "hour": 2,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 4,
+            "stars": [
+              "vu_khuc",
+              "that_sat",
+              "hi_than",
+              "thieu_am",
+              "hong_loan",
+              "phong_cao",
+              "hoa_quyen",
+              "hoa_tinh",
+              "dau_quan"
+            ],
+            "oppositeBranchId": 10,
+            "oppositeStars": [
+              "thien_phu",
+              "luc_si",
+              "phuc_duc",
+              "van_xuong",
+              "dao_hoa",
+              "thien_hy",
+              "thien_duc",
+              "kinh_duong",
+              "linh_tinh"
+            ]
+          },
+          "expected": "EXCLUDED",
+          "why": "Hỏa Tinh đồng cung Quan Lộc (Mão): bị loại trừ theo nhánh J2:762 của nhóm phụ tinh Quan Lộc."
+        },
+        {
+          "id": "unresolved_huu_bat",
+          "role": "unresolved_huu_bat",
+          "kind": "ENGINE_CAST",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1961,
+            "month": 9,
+            "day": 19,
+            "hour": 20,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 4,
+            "stars": [
+              "vu_khuc",
+              "that_sat",
+              "huu_bat",
+              "thien_giai",
+              "phi_liem",
+              "tang_mon",
+              "luu_ha"
+            ],
+            "oppositeBranchId": 10,
+            "oppositeStars": [
+              "thien_phu",
+              "loc_ton",
+              "bac_si",
+              "phuong_cac",
+              "giai_than",
+              "thien_quan",
+              "bach_ho",
+              "dia_kiep"
+            ]
+          },
+          "expected": "UNRESOLVED",
+          "why": "Có Hữu Bật tại Quan Lộc (Mão) mà sạch sát tinh khác: chạm nhánh độ sáng phụ tinh J2:758 nên giữ UNRESOLVED."
+        },
+        {
+          "id": "negative_host_only",
+          "role": "negative_host_only",
+          "kind": "ENGINE_CAST",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 1,
+            "hour": 18,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 9,
+            "stars": [
+              "that_sat",
+              "phuc_duc",
+              "thien_viet",
+              "thien_tru",
+              "thien_duc",
+              "phuc_binh",
+              "dia_kiep",
+              "thien_hinh",
+              "kiep_sat"
+            ],
+            "oppositeBranchId": 3,
+            "oppositeStars": [
+              "tu_vi",
+              "thien_phu",
+              "tuong_quan",
+              "quoc_an",
+              "thieu_am",
+              "an_quang",
+              "thien_phuc",
+              "dia_khong",
+              "co_than"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "why": "Thất Sát tại Quan Lộc (Thân) nhưng không có Vũ Khúc đồng cung."
+        },
+        {
+          "id": "negative_cohost_opposite",
+          "role": "negative_cohost_opposite",
+          "kind": "ENGINE_CAST",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 16,
+            "hour": 22,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 7,
+            "stars": [
+              "that_sat",
+              "loc_ton",
+              "bac_si",
+              "long_duc",
+              "dia_giai",
+              "bat_toa",
+              "luu_ha"
+            ],
+            "oppositeBranchId": 1,
+            "oppositeStars": [
+              "thien_phu",
+              "vu_khuc",
+              "thieu_duong",
+              "thien_khoi",
+              "dao_hoa",
+              "thien_y",
+              "hoa_loc",
+              "phi_liem",
+              "dia_khong",
+              "thien_dieu",
+              "thien_khong"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "why": "Thất Sát ở Quan Lộc (Ngọ) và Vũ Khúc ở đối cung (Tý), không đồng cung."
+        },
+        {
+          "id": "negative_host_absent",
+          "role": "negative_host_absent",
+          "kind": "ENGINE_CAST",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 1,
+            "hour": 20,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 8,
+            "stars": [
+              "tham_lang",
+              "vu_khuc",
+              "thien_giai",
+              "hoa_cai",
+              "hoa_loc",
+              "hoa_quyen",
+              "kinh_duong",
+              "quan_phu_1ee7",
+              "bach_ho",
+              "thien_khoc"
+            ],
+            "oppositeBranchId": 2,
+            "oppositeStars": [
+              "tau_thu",
+              "an_quang",
+              "thien_quy",
+              "tang_mon",
+              "dia_khong"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "why": "Vũ Khúc ở Quan Lộc (Mùi) nhưng vắng Thất Sát."
+        },
+        {
+          "id": "uncertain",
+          "role": "uncertain",
+          "kind": "ENGINE_CAST",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1967,
+            "month": 7,
+            "day": 20,
+            "hour": 0,
+            "gender": 1
+          },
+          "expected": "NOT_EVALUABLE",
+          "why": "Ngày bất định âm lịch: phải trả về NOT_EVALUABLE."
+        }
+      ],
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-D3/1#L-10"
+      ],
+      "exclusionSourceLines": [
+        {
+          "line": 742,
+          "lfLineSha256": "9f99bb6f7b3beb66c33339493667a2e1cbe61454c19a067f22f70fef407a750f"
+        },
+        {
+          "line": 756,
+          "lfLineSha256": "39afac09b62bfafe2a75b8426f1724da52e273d8e57d176374d63bf529867fcf"
+        },
+        {
+          "line": 757,
+          "lfLineSha256": "d1b2d3d5d6be432345b94bf16ed445a13a2682541ab118157420ecfb827eee5d"
+        },
+        {
+          "line": 758,
+          "lfLineSha256": "08e3b3fbd543487d82b194505f5d33a49977f0a9de1aaedd2a54b054fbee9040"
+        },
+        {
+          "line": 760,
+          "lfLineSha256": "56099add9d27877bf10ce4896adab31cfcfbee777a7f456332024f32f14f9075"
+        },
+        {
+          "line": 761,
+          "lfLineSha256": "0dfa7485c105b524f8845657c9269a5455c52b73f18998c79723ff249188ae24"
+        },
+        {
+          "line": 762,
+          "lfLineSha256": "e53a876f2d4cd3bcb93cce9bb5a57c7b85e2364a54254b6c6f9ca61ccc962f57"
+        },
+        {
+          "line": 763,
+          "lfLineSha256": "13e47ababfbd095c1c719fd8a44937d4694ca3b1eb2028d6c567b01186471af8"
+        }
+      ],
+      "exclusionArms": [
+        {
+          "path": "$.items[0..3]",
+          "lines": [
+            742
+          ],
+          "rule": "J2:742 reciprocal Vũ Khúc + Thất Sát exclusion: Đà La, Linh Tinh, Địa Kiếp, or Vũ Khúc Hóa Kỵ at Quan Lộc excludes."
+        },
+        {
+          "path": "$.items[4..7]",
+          "lines": [
+            756,
+            757,
+            758,
+            760,
+            761,
+            762,
+            763
+          ],
+          "rule": "CO-1 supporting-star and malefic arms across Quan Lộc minors."
+        }
+      ],
+      "supersedes": {
+        "packetRef": "docs/knowledge/research/v3-p2-quan-loc-units/quan-loc-units.json",
+        "packetFileSha256": "8629036f6a2950da972de0fcb8c4b8cc9ba3cebfdc1b1617ec493f68ecd679b9",
+        "unitId": "P2:that_sat:quan_loc:1",
+        "unitDigest": "b523c07efa213521d20ae9df90176f55f28b35e574e238325f7a2dc3fcaf6def"
+      }
+    }
+  ],
+  "blocked": []
+}

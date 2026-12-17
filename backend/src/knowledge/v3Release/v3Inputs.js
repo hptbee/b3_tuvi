@@ -327,6 +327,11 @@ const PREPARED_PALACE_SOURCES=Object.freeze({
  'quan-loc-tu-vi-r2-cohort':{ids:['P2:tu_vi:quan_loc:1'],lines:[738,745,754,755,756,757,758,759,760,761,762,763],
   disputes:{'P2:tu_vi:quan_loc:1':['CSI-D-053']},
   units:{path:'docs/engineering/release-preparation/quan-loc-tu-vi-r2-units/quan-loc-tu-vi-units-r2.json',sha256:'8c8293490671bd4c97f7c54141dbb0195c59bd6a9bde2969ed574b28715079a2'}},
+ 'quan-loc-that-sat-1-r2-cohort':{ids:['P2:that_sat:quan_loc:1'],lines:[753,742,755,756,757,758,760,761,762,763],
+  units:{path:'docs/engineering/release-preparation/quan-loc-that-sat-1-r2-units/quan-loc-that-sat-1-units-r2.json',sha256:'fa0b57375d9bece67e2e6f6421dad615d90cd01a5a21e29d7de371b8d3658c1b'}},
+ 'quan-loc-thai-am-1-r2-cohort':{ids:['P2:thai_am:quan_loc:1'],lines:[746,743,756,757,758,760,761,762,763],
+  disputes:{'P2:thai_am:quan_loc:1':['CSI-D-052']},
+  units:{path:'docs/engineering/release-preparation/quan-loc-thai-am-1-r2-units/quan-loc-thai-am-1-units-r2.json',sha256:'a05c74e76e4b3cfcaa18593cb965865ee5bbbd1aa159c17095b6c4e33046209b'}},
  // Tài Bạch batch 2: solo entry openings (no co-host; anchors NAMED_IN_CONDITION), own frozen packet. Lines: clauses, tails, CO-1 arms.
  'tai-bach-batch2-cohort':{ids:TAI_BACH_BATCH2_UNIT_IDS,lines:[634,636,640,646,647,653,654,655,656],soloIds:TAI_BACH_BATCH2_UNIT_IDS,
   units:{path:'docs/knowledge/research/v3-p2-tai-bach-units-2/tai-bach-units-2.json',sha256:'fb45f55a561ad3f5c8a0548208562b86663a780823331e7ecd1251cdaa00aac5'}},
@@ -1387,6 +1392,20 @@ export const V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS=Object.freeze([Object.freeze({
  unitId:'P2:tu_vi:quan_loc:1',
  baseDigest:'a85f37ecb6bc9070a24a8ba9cf4f9dddc2897283134911f05f8a0247ef2f07d6',
  contentDigest:'d8d2e6e1dac3d40ad12296c87cdc089b4d225b54e3015b97c82da126a641b363'
+}),Object.freeze({
+ cohortId:'quan-loc-that-sat-1-r2-cohort',
+ cohort:'docs/engineering/release-preparation/quan-loc-that-sat-1-r2-cohort/candidates.authored.json',
+ cohortSha256:'ca3044faa739cdf3981993bd11a8424741a4afa2d233dbeb38b5eb4ab14b37be',
+ unitId:'P2:that_sat:quan_loc:1',
+ baseDigest:'4a3caea1364c9c8b9cd7fc5a239731699a4207fbbea5e162de7bca0557276b6b',
+ contentDigest:'868d18e9ac0bfa61ec8075a69f852ee1a3551ea1f1cb7c6ac009d60825d94e72'
+}),Object.freeze({
+ cohortId:'quan-loc-thai-am-1-r2-cohort',
+ cohort:'docs/engineering/release-preparation/quan-loc-thai-am-1-r2-cohort/candidates.authored.json',
+ cohortSha256:'d74e35e6538e02a9a82fc8b96f78e2bed7a24a0bab865a3d7193cac5a26cacae',
+ unitId:'P2:thai_am:quan_loc:1',
+ baseDigest:'a3ae38b3f116f3067b9edcab2eed7187f43900f3e5ef7513d25e527f51c06928',
+ contentDigest:'53ec87991fe221509276121e57bb48758d710a42430c105a1019427d3a769746'
 })]);
 // Tài Bạch batch 2: four solo openings registered together WITHHELD, pinned the same way as batch 1.
 export const V3_TAI_BACH_BATCH2_REGISTRATION=Object.freeze({

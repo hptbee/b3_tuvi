@@ -182,15 +182,17 @@ test('generated preparation and engineering verification are current, withheld a
     assert.throws(()=>run(['--check-verification','--cohort=nope']),/^Error: P2_COHORT_UNKNOWN_COHORT$/);
 });
 
-test('the published executor runs the four non-blocked candidates (three plain, one decision-keyed r2) and still never executes the three blocked units', () => {
+test('the published executor runs the six non-blocked candidates (three plain, three decision-keyed r2) and still never executes the blocked unit', () => {
     const repoRoot=fileURLToPath(new URL('../../',import.meta.url));
     const capability=loadPublishedDomainAuthority(repoRoot);
     const execute=createPublishedP2Executor(repoRoot,{capability});
     const r2TdUnits=JSON.parse(read('docs/engineering/release-preparation/quan-loc-thai-duong-r2-units/quan-loc-thai-duong-units-r2.json')).units;
     const r2TvUnits=JSON.parse(read('docs/engineering/release-preparation/quan-loc-tu-vi-r2-units/quan-loc-tu-vi-units-r2.json')).units;
-    const decisionRoles={'P2:tu_vi:quan_loc:1':'positive_dan'};
+    const r2Ts1Units=JSON.parse(read('docs/engineering/release-preparation/quan-loc-that-sat-1-r2-units/quan-loc-that-sat-1-units-r2.json')).units;
+    const r2Ta1Units=JSON.parse(read('docs/engineering/release-preparation/quan-loc-thai-am-1-r2-units/quan-loc-thai-am-1-units-r2.json')).units;
+    const decisionRoles={'P2:tu_vi:quan_loc:1':'positive_dan','P2:that_sat:quan_loc:1':'positive_a','P2:thai_am:quan_loc:1':'positive_a'};
     for(const id of QUAN_LOC_BATCH1_UNIT_IDS){
-        const unit=(id==='P2:thai_duong:quan_loc:1'?r2TdUnits:id==='P2:tu_vi:quan_loc:1'?r2TvUnits:unitsSource.units).find(u=>u.unitId===id);
+        const unit=(id==='P2:thai_duong:quan_loc:1'?r2TdUnits:id==='P2:tu_vi:quan_loc:1'?r2TvUnits:id==='P2:that_sat:quan_loc:1'?r2Ts1Units:id==='P2:thai_am:quan_loc:1'?r2Ta1Units:unitsSource.units).find(u=>u.unitId===id);
         const positive=unit.witnesses.find(w=>w.role===(decisionRoles[id]??'positive_a'));
         assert.ok(positive);
         if(BLOCKED_UNIT_IDS.includes(id)){
@@ -212,15 +214,15 @@ test('the pair relation is required: validator rejects a missing successor row o
     has(mutated(x=>{const m=x.cohort.candidates.find(c=>c.unitId==='P2:that_sat:quan_loc:2').sentenceMap.find(s=>s.field==='relationNoticeVi');m.sourceIds=m.sourceIds.filter(i=>i!=='QUAN-LOC-RELATIONS');}),'PAIR_RELATION_NOT_CITED');
 });
 
-test('the release artifact is checked through decoded tokens: the pair, Thái Dương:1, and Tử Vi:1 are released, and three blocked units stay withheld', () => {
+test('the release artifact is checked through decoded tokens: the pair, Thái Dương:1, and Tử Vi:1 are released, and blocked/unreviewed units stay withheld', () => {
     assert.deepEqual(validateQuanLocCohort(valid()),[]);
-    assert.deepEqual(BLOCKED_UNIT_IDS,['P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1']);
+    assert.deepEqual(BLOCKED_UNIT_IDS,['P2:liem_trinh:quan_loc:1']);
     const has=(problems,code)=>assert.ok(problems.some(p=>p.startsWith(code)),`${code} in ${problems.join(' | ')}`);
     const flip=(id,pub='released')=>x=>{x.artifact.candidates.find(c=>c.candidateId===tokenOf(id)).publication=pub;};
     has(mutated(flip('P2:tu_vi:quan_loc:1','bogus')),'UNIT_IN_RELEASE_ARTIFACT');
-    has(mutated(flip('P2:that_sat:quan_loc:1')),'BLOCKED_UNIT_NOT_WITHHELD');
+    has(mutated(flip('P2:that_sat:quan_loc:1')),'UNIT_IN_RELEASE_ARTIFACT');
     has(mutated(flip('P2:liem_trinh:quan_loc:1')),'BLOCKED_UNIT_NOT_WITHHELD');
-    has(mutated(flip('P2:thai_am:quan_loc:1')),'BLOCKED_UNIT_NOT_WITHHELD');
+    has(mutated(flip('P2:thai_am:quan_loc:1')),'UNIT_IN_RELEASE_ARTIFACT');
     has(mutated(flip('P2:thai_duong:quan_loc:1','bogus')),'UNIT_IN_RELEASE_ARTIFACT');
     // The pair, Thái Dương:1, and Tử Vi:1 are released; a withheld state for them is valid too (validator tolerates released only for RELEASED_UNIT_IDS).
     assert.deepEqual(mutated(x=>{for(const id of ['P2:that_sat:quan_loc:2','P2:liem_trinh:quan_loc:2','P2:thai_duong:quan_loc:1','P2:tu_vi:quan_loc:1'])x.artifact.candidates.find(c=>c.candidateId===tokenOf(id)).publication='withheld';}),[]);
