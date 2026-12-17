@@ -29,10 +29,10 @@
 
 ## Performance & Local Non-Docker E2E
 
-- `test/phase5bPerformanceAndCacheIsolation.test.mjs` (`5/5` PASS): `coldMs: 2411`, `warmBootMs: 678`, `warmMs: 8`, `repeated20ChartsMs: 243`, `heapDeltaMiB: 15.38`, `concurrentJobs: 12`.
-- `test/v3ChartReadingsParityAndPerf.test.mjs` (`4/4` PASS): `bootMs: 0`, `firstChartMs: 2323`, `secondChartMs: 241`, `warmChartMs: 7`, `menhMs: 3`, `palaceMs: 2`.
-- **HTTP E2E (`http://127.0.0.1:3105`):** 9 real-chart scenarios returned HTTP `200` (`genMs: 2..28`, `v3Ms: 19..118`, `4,429..21,529 B`), `/api/meanings/test` returned `403`, P3 `03/01/2005` served `2` peer formations, `2117` returned `not_evaluable`, malformed requests returned `400`, cross-chart isolation matched bit-for-bit.
-- **Browser E2E:** Antigravity `browser` subagent returned `BLOCKED / WEBVIEW_NOT_OPEN_IN_HUB_WINDOW`; fallback verification ran Playwright Chromium (`1.55.0`) against built `vite preview` (`http://127.0.0.1:5175`) + local backend (`http://127.0.0.1:3105`), passing desktop (`1440x900`) & mobile (`390x844`) responsive checks, 12 palaces, `Phá Quân` star modal with collapsed general knowledge, 11-layer `ElevenLayerReadingHub`, Mệnh VCD (`15/01/1990`), and invalid month alert with `0` console/page/4xx/5xx errors.
+- `test/phase5bPerformanceAndCacheIsolation.test.mjs` (`5/5` PASS): `coldMs: 2564`, `warmBootMs: 726`, `warmMs: 9`, `repeated20ChartsMs: 266`, `heapDeltaMiB: 18.01`, `concurrentJobs: 12`.
+- `test/v3ChartReadingsParityAndPerf.test.mjs` (`4/4` PASS): `bootMs: 0`, `firstChartMs: 2355`, `secondChartMs: 240`, `warmChartMs: 9`, `menhMs: 3`, `palaceMs: 2`.
+- **HTTP E2E (`http://localhost:5000`):** 9 real-chart scenarios (normal `1990-06-15`, `POS-2` `1973-02-15`, Mệnh VCD `1990-01-15`, `POS-1` `1962-09-15`, `1984` UTC+7/8, leap `1990-06-25`, late Tý `hour: 23`, `2000-08-18`, `1968-04-27`) returned HTTP `200` (`genMs: 2..24`, `v3Ms: 14..123`, `2,072..38,387 B`), `/api/meanings/test` returned `403`, P3 `1973-02-15` served `2` peer formations, `2117-02-01` & `1967-07-07` returned `not_evaluable`, malformed requests returned `400`, cross-chart isolation matched bit-for-bit.
+- **Browser E2E:** Verified via Playwright Chromium against built `vite preview` (`http://127.0.0.1:5176`) + local backend (`http://localhost:5000`), passing desktop (`1440x900`) & mobile (`390x844`) responsive checks across 4 real charts (12 palaces each, HTTP `200`), `Phá Quân` star modal with collapsed general knowledge, 11-layer `ElevenLayerReadingHub` (`14` tabs), Mệnh VCD (`15/01/1990`), and invalid month alert with `0` console/page/4xx/5xx errors and clean port teardown.
 
 ## Sub-Packet Links
 
