@@ -1,5 +1,6 @@
 import { publicApiFailure } from '../../utils/publicApiFailure.js';
 import { CATEGORY_LABELS } from '../../tuvi/chartModel.js';
+import { CONTEXT_STAR_NAMES } from '../../tuvi/publicStarIdentities.js';
 import { rateLimitText, STATE_TEXT } from '../../tuvi/vocabulary.js';
 import { hourBranch, validateComparisonBirth } from './hours.mjs';
 import { normalizeComparisonChart } from './structure.mjs';
@@ -22,6 +23,7 @@ function matchesStarInventory(palaces, boxes) {
     for (const star of stars) {
       const list = byList.get(star.list);
       if (!list || typeof star.displayName !== 'string' || !star.displayName.trim()
+        || !Object.hasOwn(CONTEXT_STAR_NAMES, star.starId) || star.canonicalName !== CONTEXT_STAR_NAMES[star.starId]
         || !Object.hasOwn(CATEGORY_LABELS, star.category)
         || (star.list === 'major') !== (star.category === 'chinh_tinh')
         || seen.has(star.starId)) return false;

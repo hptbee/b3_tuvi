@@ -284,14 +284,17 @@ test('shows invalid chart responses as retryable and reuses only successful cast
     const hour = route.request().postDataJSON().hour;
     const attempt = (attempts.get(hour) ?? 0) + 1;
     attempts.set(hour, attempt);
-    if (attempt !== 1) return route.continue();
+    if (hour === 21 && attempt !== 1) return route.continue();
     const response = await route.fetch();
     const json = await response.json();
     if (hour === 21) json.normalizedChart.input.hour = 0;
     else {
       const menh = json.normalizedChart.palaces.find(palace => palace.functionId === 'menh');
-      expect(menh.stars.some(star => star.starId === 'pha_quan' && star.category === 'chinh_tinh')).toBe(true);
-      menh.stars = menh.stars.filter(star => star.starId !== 'pha_quan');
+      const phaQuan = menh.stars.find(star => star.starId === 'pha_quan');
+      expect(phaQuan).toMatchObject({ category: 'chinh_tinh', canonicalName: 'Phá Quân', displayName: 'Phá Quân (M)' });
+      if (attempt === 1) menh.stars = menh.stars.filter(star => star.starId !== 'pha_quan');
+      else if (attempt === 2) phaQuan.canonicalName = 'Tử Vi';
+      else for (const palace of json.normalizedChart.palaces) palace.stars.reverse();
     }
     await route.fulfill({ response, json });
   });
@@ -307,11 +310,18 @@ test('shows invalid chart responses as retryable and reuses only successful cast
   await expect(ty.getByText('Chính Tinh tại Mệnh')).toHaveCount(0);
   await page.getByRole('button', { name: 'Thử lại Giờ Hợi' }).click();
   await expect(page.getByRole('checkbox', { name: 'Đối chiếu Giờ Hợi' })).toBeVisible();
-  await page.getByRole('button', { name: 'Thử lại Giờ Tý' }).click();
+  const retryTy = page.getByRole('button', { name: 'Thử lại Giờ Tý' });
+  await retryTy.click();
+  await expect(retryTy).toBeEnabled();
+  await expect(ty.getByText('Chính Tinh tại Mệnh')).toHaveCount(0);
+  await retryTy.click();
   await expect(page.getByText('Đã lập 2/2 lá số.')).toBeVisible();
   await expect(ty.locator('.bh-major dd')).toHaveText('Phá Quân');
   await generate.click();
   await expect(page.getByText('Đã lập 2/2 lá số.')).toBeVisible();
   await expect(ty.locator('.bh-major dd')).toHaveText('Phá Quân');
-  expect([...attempts].sort(([left], [right]) => left - right)).toEqual([[0, 2], [21, 2]]);
+  expect([...attempts].sort(([left], [right]) => left - right)).toEqual([[0, 3], [21, 2]]);
+  await ty.getByRole('button', { name: 'Mở lá số Giờ Tý' }).click();
+  const chart = page.locator('.bh-full-chart');
+  await expect(chart.locator('[data-star-key*=":pha_quan:"]')).toContainText('Phá Quân');
 });

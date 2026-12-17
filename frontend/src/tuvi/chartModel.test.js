@@ -61,6 +61,16 @@ describe('mapChart', () => {
     expect(stars.map(item => [item.displayName, item.starId, item.category])).toEqual([['Tử Vi (M)', null, null], ['Thiên Phủ (Đ)', null, null]]);
   });
 
+  it('matches reordered stars by display name and list when the same label occurs in both lists', () => {
+    const tuviInfo = { boxes: { 1: box('MỆNH', { goodStars: ['Sao thử'], badStars: ['Sao thử'] }) } };
+    const good = star(1, 'good_example', 'Sao thử');
+    const bad = star(1, 'bad_example', 'Sao thử', { list: 'bad' });
+    const normalizedChart = { ok: true, palaces: [{ id: '1', stars: [bad, good] }] };
+    expect(mapChart({ tuviInfo, normalizedChart }).palaces[1].stars.map(item => item.starId)).toEqual(['good_example', 'bad_example']);
+    normalizedChart.palaces[0].stars = [good, good];
+    expect(mapChart({ tuviInfo, normalizedChart }).palaces[1].stars.map(item => item.starId)).toEqual([null, null]);
+  });
+
   it('labels a palace from its function, raw name or position', () => {
     expect(palaceTitle({ id: 4, functionLabel: 'TÀI BẠCH', cungName: 'TÀI BẠCH / THÂN' })).toBe('TÀI BẠCH');
     expect(palaceTitle({ id: 4, functionLabel: null, cungName: '' })).toBe('Vị trí 4');

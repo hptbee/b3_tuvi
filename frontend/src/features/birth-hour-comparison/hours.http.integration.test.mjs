@@ -4,6 +4,7 @@ import { expect, it } from 'vitest';
 import chartRoutes from '../../../../backend/src/routes/chartRoutes.js';
 import { BIRTH_HOURS, hourBranch } from './hours.mjs';
 import { createChartGeneration } from './generation.mjs';
+import { mapChart } from '../../tuvi/chartModel.js';
 
 const express = createRequire(new URL('../../../../backend/package.json', import.meta.url))('express');
 
@@ -53,6 +54,14 @@ it('proves same-civil-date branch equivalence from actual chart API responses', 
     expect(previousDay.lunarInfo).not.toEqual(enteredDay.lunarInfo);
     expect(previousDay.normalizedChart.input.day).toBe(21);
     expect(enteredDay.normalizedChart.input.day).toBe(22);
+
+    const ty = await cast({ year: 1992, month: 6, day: 15, hour: 0, gender: 1 });
+    const original = mapChart(ty);
+    const stars = Object.values(original.palaces).flatMap(palace => palace.stars);
+    expect(stars.filter(star => star.starId)).toHaveLength(97);
+    expect(stars.filter(star => star.tuHoa)).toHaveLength(4);
+    for (const palace of ty.normalizedChart.palaces) palace.stars.reverse();
+    expect(mapChart(ty)).toEqual(original);
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }

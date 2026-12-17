@@ -89,6 +89,11 @@ it.each([
     value.tuviInfo.boxes[2].majorStars[0] = menh.stars[0].displayName;
   }],
   ['unsupported star category', value => { value.normalizedChart.palaces[0].stars[0].category = 'other'; }],
+  ['canonical name from a different identity', value => {
+    const [first, second] = value.normalizedChart.palaces[0].stars;
+    first.canonicalName = second.canonicalName;
+  }],
+  ['identity absent from the public catalog', value => { value.normalizedChart.palaces[0].stars[0].starId = 'unlisted'; }],
   ['major star with a supporting category', value => { value.normalizedChart.palaces[0].stars[0].category = 'phu_tinh'; }],
   ['incorrect legacy star name with equal list lengths', value => { value.tuviInfo.boxes[1].majorStars[0] = 'Phá Quân khác'; }],
   ['missing legacy major list', value => { delete value.tuviInfo.boxes[1].majorStars; }],
