@@ -599,8 +599,8 @@ export function verifyPhase5cPackage({ overrides = {} } = {}) {
     const w11 = readJson('docs/engineering/release-preparation/phase5c-domain-editorial-and-lifecycle/v3-withheld-11-reassessment.v1.json');
     const seenWithheldCids = new Set(w11.units.map((u) => u.candidateId));
     const seenWithheldUids = new Set(w11.units.map((u) => u.unitId));
-    if (withheldSet.size !== 11 || w11.units.length !== 11 || seenWithheldCids.size !== 11 || seenWithheldUids.size !== 11) {
-        throw new Error('11 unique V3 WITHHELD count mismatch');
+    if (withheldSet.size !== 19 || w11.units.length !== 11 || seenWithheldCids.size !== 11 || seenWithheldUids.size !== 11) {
+        throw new Error('Phase 5D live V3 WITHHELD (19) or Phase 5C 11-unit inventory count mismatch');
     }
     let r2Checked = 0;
     for (const u of w11.units) {

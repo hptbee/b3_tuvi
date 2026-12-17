@@ -7,7 +7,7 @@
 ## 1. Package Deliverables & Pinned Hash
 
 - **Decision & Handoff JSON:** [`phase5a-decision-and-handoff.v1.json`](./phase5a-decision-and-handoff.v1.json)
-- **Pinned `packageSha256`:** `25b27631290cbf9d0a03f0b99fe0b17a0ed7dba4390addc82631eecd74f51629`
+- **Pinned `packageSha256`:** `b6a06c2d2330d7823905e7f0fa6c2fc8f69c065c55cc15e16355914780151945`
 - **Deterministic Verifier:** [`verify.mjs`](./verify.mjs) (`--write` / `--check`)
 - **Owner Adoption Brief:** [`OWNER_DECISION_PACKAGE_PHASE5A.md`](./OWNER_DECISION_PACKAGE_PHASE5A.md)
 - **Proposed Delegation Record:** [`OD-DEL-CARBON-PHASE5A-01.decision.md`](../../../planning/adoption/OD-DEL-CARBON-PHASE5A-01.decision.md) (`OWNER-DELEGATION-2026-12-13`, `PROPOSED_AWAITING_OWNER_MERGE`)

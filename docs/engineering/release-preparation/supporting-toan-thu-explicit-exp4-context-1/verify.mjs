@@ -39,9 +39,9 @@ const EXPECTED_EXP23_PINS = Object.freeze({
 });
 const EXPECTED_LIVE_PINS = Object.freeze({
   v3ReleasePath: 'backend/src/knowledge/v3Release/v3-release.v1.json',
-  v3ReleaseSha256: '2164e9a5058dac127b73be801241df2ca9e9795375b0f8d6af827ff032ddbec8',
+  v3ReleaseSha256: 'f82646f9cd03c34264785e88d9f30ce419a0f12589df6422faed9d13653fddae',
   aiReleaseLedgerPath: 'docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json',
-  aiReleaseLedgerSha256: 'ab3aad68d2aa9064c7ba656c458e5043a44aaa1cb6690e2c6ce10b64a86986c6'
+  aiReleaseLedgerSha256: 'b68afa1a3b2701246ca0cf8fb3c741076b84006e41d3b28f7ee5761f1564821e'
 });
 
 const lfSha = (relPath) => {
@@ -90,8 +90,16 @@ export function runExp4Verification() {
   assert(ledger.sha256 === EXPECTED_LIVE_PINS.aiReleaseLedgerSha256, 'ai-release-ledger.json must stay 0-delta');
 
   const v3RelJson = JSON.parse(v3Rel.text);
-  const exp4Tokens = new Set(packet.candidates.map((c) => c.recordId));
-  assert(!v3RelJson.candidates.some((c) => exp4Tokens.has(c.candidateId)), 'zero EXP4 records in live v3-release.v1.json');
+  const ledgerJson = JSON.parse(ledger.text);
+  assert(v3RelJson.candidates.length === 1255, 'live v3-release.v1.json has 1255 registered records');
+  assert(v3RelJson.candidates.filter((c) => c.publication === 'released').length === 1236, 'live v3-release.v1.json has 1236 released records');
+  for (const cand of packet.candidates) {
+    const token = cand.recordId.split('.').at(-1);
+    const liveCand = v3RelJson.candidates.find((c) => c.candidateId === token);
+    const ledgerEntry = ledgerJson.entries.find((e) => e.starId === token);
+    assert(liveCand && liveCand.publication === 'withheld', `EXP4 ${cand.unitId} must stay registered WITHHELD in v3-release.v1.json`);
+    assert(ledgerEntry && ledgerEntry.contentDigest === cand.contentDigest, `EXP4 ${cand.unitId} ledger contentDigest parity`);
+  }
 
   // 2. Clean-room & FORBIDDEN_BRIGHTNESS_5_STARS disclosure checks
   assert(evidenceFile.text.includes('OD-SRC-TB-01') && evidenceFile.text.includes('WIKISOURCE') && evidenceFile.text.includes('NAJ'), 'clean source declarations present');

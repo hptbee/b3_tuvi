@@ -327,7 +327,7 @@ const PREPARED_PALACE_SOURCES=Object.freeze({
  'quan-loc-tu-vi-r2-cohort':{ids:['P2:tu_vi:quan_loc:1'],lines:[738,745,754,755,756,757,758,759,760,761,762,763],
   disputes:{'P2:tu_vi:quan_loc:1':['CSI-D-053']},
   units:{path:'docs/engineering/release-preparation/quan-loc-tu-vi-r2-units/quan-loc-tu-vi-units-r2.json',sha256:'8c8293490671bd4c97f7c54141dbb0195c59bd6a9bde2969ed574b28715079a2'}},
- 'quan-loc-that-sat-1-r2-cohort':{ids:['P2:that_sat:quan_loc:1'],lines:[753,742,755,756,757,758,760,761,762,763],
+ 'quan-loc-that-sat-1-r2-cohort':{ids:['P2:that_sat:quan_loc:1'],lines:[753,742,756,757,758,760,761,762,763],
   units:{path:'docs/engineering/release-preparation/quan-loc-that-sat-1-r2-units/quan-loc-that-sat-1-units-r2.json',sha256:'fa0b57375d9bece67e2e6f6421dad615d90cd01a5a21e29d7de371b8d3658c1b'}},
  'quan-loc-thai-am-1-r2-cohort':{ids:['P2:thai_am:quan_loc:1'],lines:[746,743,756,757,758,760,761,762,763],
   disputes:{'P2:thai_am:quan_loc:1':['CSI-D-052']},
@@ -1128,9 +1128,9 @@ export function verifyToanThuExplicitExp4Candidate(read,u,c,refs,cohortSources,p
  for(const s of cohortSources)if(/^TT3-/.test(s.id)&&!Object.values(V3_TOAN_THU_EXPLICIT_EXP4_CELLS).some(x=>s.id===tt3CodeOf(x.starId,x.palace)+'-L'+x.line+'-CLAUSE'&&s.startLine===x.line&&s.endLine===x.line||s.id===tt3CodeOf(x.starId,x.palace)+'-CONTEXT'&&s.startLine===x.context[0]&&s.endLine===x.context[1]))f('SOURCE_SCOPE');
 }
 export const V3_SUPPORTING_TOAN_THU_EXPLICIT_EXP4_REGISTRATIONS=Object.freeze([
- Object.freeze({"cohort":"docs/engineering/release-preparation/supporting-toan-thu-explicit-exp4-context-1/explicit-exp4.authored.json","cohortSha256":"7d0dc7b5102ef7adedfeccbaddc8d554db734aefe32d345a35578da9e84b34de","units":"docs/knowledge/research/v3-p2-supporting-toan-thu-explicit-exp4/explicit-exp4-units.json","unitsSha256":"b1fd22448d53ff5dd8a4d05e95b0bde200e5f03b11341c09371b586ba103fb99","sourceFamily":"TT_SUPPORTING_EXPLICIT_EXP4",unitIds:SUPPORTING_TOAN_THU_EXPLICIT_EXP4_UNIT_IDS})
+ Object.freeze({"cohort":"docs/engineering/release-preparation/supporting-toan-thu-explicit-exp4-context-1/explicit-exp4.authored.json","cohortSha256":"21a4475cc0a6d31e1a5f474683da032f95985804950ee9d3b0c3608b79dbbc69","units":"docs/knowledge/research/v3-p2-supporting-toan-thu-explicit-exp4/explicit-exp4-units.json","unitsSha256":"b1fd22448d53ff5dd8a4d05e95b0bde200e5f03b11341c09371b586ba103fb99","sourceFamily":"TT_SUPPORTING_EXPLICIT_EXP4",unitIds:SUPPORTING_TOAN_THU_EXPLICIT_EXP4_UNIT_IDS})
 ]);
-export const SUPPORTING_TOAN_THU_EXPLICIT_EXP4_CONTENT_DIGESTS=Object.freeze({"P2:huu_bat:menh:2":"e4f35bf99d4ca75b766e7828b53042f4d312b99eb5f1d6d48c509578c82b8261","P2:huu_bat:menh:3":"f01958210a0521847122f3e704a7b6fb44ede61128c878320c72ab7ade6a50cd","P2:ta_phu:no_boc:2":"37b09cdd66cad4aef250d5b7644634fc658ad8807d37d9a5c79f215ba339b983"});
+export const SUPPORTING_TOAN_THU_EXPLICIT_EXP4_CONTENT_DIGESTS=Object.freeze({"P2:huu_bat:menh:2":"83a1fe883c29d35fd1c1888712397ec390d63fc3c4b28f3c0529f42e2fd98a5e","P2:huu_bat:menh:3":"f01958210a0521847122f3e704a7b6fb44ede61128c878320c72ab7ade6a50cd","P2:ta_phu:no_boc:2":"645921e95a6c6ae5bced9b8352523b5bebeeef982224ccbd0096b36d2355e156"});
 export function deriveSupportingToanThuExplicitExp4Records(read){
  if(!equal(V3_SUPPORTING_TOAN_THU_EXPLICIT_EXP4_REGISTRATIONS.flatMap(p=>p.unitIds),SUPPORTING_TOAN_THU_EXPLICIT_EXP4_UNIT_IDS)||!equal(Object.keys(V3_TOAN_THU_EXPLICIT_EXP4_CELLS),SUPPORTING_TOAN_THU_EXPLICIT_EXP4_UNIT_IDS))throw Error('V3_SUPPORTING_REGISTRY_SCOPE');
  const records=V3_SUPPORTING_TOAN_THU_EXPLICIT_EXP4_REGISTRATIONS.flatMap(pin=>cohortRecords(read,pin));
@@ -1395,17 +1395,17 @@ export const V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS=Object.freeze([Object.freeze({
 }),Object.freeze({
  cohortId:'quan-loc-that-sat-1-r2-cohort',
  cohort:'docs/engineering/release-preparation/quan-loc-that-sat-1-r2-cohort/candidates.authored.json',
- cohortSha256:'ca3044faa739cdf3981993bd11a8424741a4afa2d233dbeb38b5eb4ab14b37be',
+ cohortSha256:'ab508c6b8df9b8d16cd7fabf56451a09a005a06446c23a6628c00ef5beab6445',
  unitId:'P2:that_sat:quan_loc:1',
  baseDigest:'4a3caea1364c9c8b9cd7fc5a239731699a4207fbbea5e162de7bca0557276b6b',
- contentDigest:'868d18e9ac0bfa61ec8075a69f852ee1a3551ea1f1cb7c6ac009d60825d94e72'
+ contentDigest:'c1c8186274b282afa5f70005a659ae6f0f5a30aa21f28bc15f81c4ed654c76a1'
 }),Object.freeze({
  cohortId:'quan-loc-thai-am-1-r2-cohort',
  cohort:'docs/engineering/release-preparation/quan-loc-thai-am-1-r2-cohort/candidates.authored.json',
- cohortSha256:'d74e35e6538e02a9a82fc8b96f78e2bed7a24a0bab865a3d7193cac5a26cacae',
+ cohortSha256:'ec7b8053350b0a203a66f25174e96fe81f278167c28d606d60c87e353ae56601',
  unitId:'P2:thai_am:quan_loc:1',
  baseDigest:'a3ae38b3f116f3067b9edcab2eed7187f43900f3e5ef7513d25e527f51c06928',
- contentDigest:'53ec87991fe221509276121e57bb48758d710a42430c105a1019427d3a769746'
+ contentDigest:'c15ca14f3dad4a43d98657371a6340d12870e7d783b3197c5a08192aba70ffec'
 })]);
 // Tài Bạch batch 2: four solo openings registered together WITHHELD, pinned the same way as batch 1.
 export const V3_TAI_BACH_BATCH2_REGISTRATION=Object.freeze({
@@ -2840,16 +2840,16 @@ export function deriveP3FormationRecords(read){
 export const V3_PHA_QUAN_MENH_R2_REGISTRATION=Object.freeze({
  cohortId:'menh-pha-quan-r2-1',
  cohort:'docs/engineering/release-preparation/menh-pha-quan-r2-cohort/candidates.authored.json',
- cohortSha256:'6a6e12f90bc2287a0a579f8c1319a467402aa7cf6e818e01144e4cb0cd25ed92',
+ cohortSha256:'add5c11d36c33dbdce9f8b91fdfe484e0551c2a2d525b55661f19a44fe91921f',
  units:'docs/engineering/release-preparation/menh-pha-quan-r2-units/menh-pha-quan-r2-units.json',
- unitsSha256:'79e9e66baddd017137187f1f8f82ac8af707b744e124637a20542a3636066601',
+ unitsSha256:'0f3a3727f87ab0384cf6e3a1606b50e0a63d99daf1ed0688a0afa55b3f456414',
  unitIds:PHA_QUAN_MENH_R2_UNIT_IDS,
  contentDigests:Object.freeze({
-  'P2M3:pha_quan:menh:25':'49e9171a8fcaa695bf553170127101b06445c9e28d5501b5ba9b2186504b3da5',
-  'P2M3:pha_quan:menh:26':'7ffb3e885b57395f95f8eb817a5fafa5c1c353527f8e201b84e15b0249c7e369',
-  'P2M3:pha_quan:menh:27':'b80fac0d23b03940f64ce619e572638bd1b24861e9031c0d6b7828e098cd7a01',
-  'P2M3:pha_quan:menh:28':'0409135bf8d51aedcf87f7c9f631cc87c987e2bd2f6f9585e486d5bf648e3088',
-  'P2M3:pha_quan:menh:29':'678060841608c686c51cf7dcca11d02c0e413b7835bbc42eb23553118f3e0356'
+  'P2M3:pha_quan:menh:25':'ccab0728e19103adc2dd7922cc406a225f23a305ca5838da403e3a6a4bb66ac9',
+  'P2M3:pha_quan:menh:26':'cc4ddb6d9d0a72ac4aa57c0cbba2ec1dd138f693e9905aa6726e2633b7de72e4',
+  'P2M3:pha_quan:menh:27':'7d28d9565ce18e23e9c804c8c67b3898ef18b567c5d5ae49c38c2caa28974454',
+  'P2M3:pha_quan:menh:28':'55f913b6ff83118ca8313f9eb0a4324ea0219b8f4211b9a15ddcef1d7bba5cdd',
+  'P2M3:pha_quan:menh:29':'fa6f3d2a4a68530cfc5e03ff7544d328407cc5a64dfaa1e6bcb45d56715e01b0'
  })
 });
 export function derivePhaQuanMenhR2Records(read){

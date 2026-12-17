@@ -56,13 +56,13 @@
     "v2KeysVerifiedInJsonCount": 53,
     "activeAuthorityKeysReportedInCurrentStatus": 54,
     "v3ReleasePath": "backend/src/knowledge/v3Release/v3-release.v1.json",
-    "v3ReleaseSha256": "2164e9a5058dac127b73be801241df2ca9e9795375b0f8d6af827ff032ddbec8",
-    "v3TotalCandidates": 1247,
+    "v3ReleaseSha256": "f82646f9cd03c34264785e88d9f30ce419a0f12589df6422faed9d13653fddae",
+    "v3TotalCandidates": 1255,
     "v3ReleasedCount": 1236,
-    "v3WithheldCount": 11,
+    "v3WithheldCount": 19,
     "v3RuntimeAuthorizedServable": 1197,
     "aiReleaseLedgerPath": "docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json",
-    "aiReleaseLedgerSha256": "ab3aad68d2aa9064c7ba656c458e5043a44aaa1cb6690e2c6ce10b64a86986c6",
+    "aiReleaseLedgerSha256": "b68afa1a3b2701246ca0cf8fb3c741076b84006e41d3b28f7ee5761f1564821e",
     "phase4ReassessmentPath": "docs/engineering/release-preparation/phase4-deep-star-palace-reassessment/phase4-derived-cell-reassessment.v1.json",
     "phase4ReassessmentSha256": "0072d98c66cddf63a1d3e08d448b552dbc1f6f2bda956232fc5d4ce706ca7589",
     "scope006ProposalPath": "docs/engineering/release-preparation/formation-completion-2026-12/scope-006-proposal/scope-006-proposal.v1.json",
@@ -1608,5 +1608,5 @@
       "promotableWithoutNewDomainOrExternalGate": 0
     }
   },
-  "packageSha256": "25b27631290cbf9d0a03f0b99fe0b17a0ed7dba4390addc82631eecd74f51629"
+  "packageSha256": "b6a06c2d2330d7823905e7f0fa6c2fc8f69c065c55cc15e16355914780151945"
 }
