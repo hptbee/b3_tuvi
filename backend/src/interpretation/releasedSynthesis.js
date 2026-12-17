@@ -630,7 +630,7 @@ function evaluateChartSynthesisSync(chart, birth, { v3Runtime, supportingRuntime
             d4: {
                 contract: 'D4-SYNTHESIS-METHOD/v1',
                 decision: DK.D4_A,
-                status: active !== null && active.includes(DK.D4_A) ? 'ACTIVE' : status('D4-SYNTHESIS-METHOD/', 'ACTIVE', 'NOT_ADOPTED'),
+                status: keyStatus(DK.D4_A),
                 entailment: { contract: 'MDC-D4-ENTAIL/1', decision: DK.D4_ENTAILMENT_V1, status: keyStatus(DK.D4_ENTAILMENT_V1) },
             },
             d2: {

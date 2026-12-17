@@ -12,7 +12,7 @@ const hasSourceLabel=text=>/^\s*Nguồn\s*:/u.test(text);
 function FormationPeerReading({c,index,total}){
  const id=useId();
  const position=total>1?`Mục ${index+1}/${total}`:null;
- const cohosts=c.cohostStarIds.map(starId=>CONTEXT_STAR_NAMES[starId]);
+ const cohosts=(c.cohostStarIds||[]).map(starId=>CONTEXT_STAR_NAMES[starId]).filter(Boolean);
  const ownDisclosure=c.sourceDisclosureVi!==c.provenance.noteVi;
  return <article className="released-v3-reading released-v3-formation-peer" aria-labelledby={`${id}-title`}>
   <h4 id={`${id}-title`} className="released-v3-reading-title">
@@ -45,7 +45,7 @@ function FormationPeerReading({c,index,total}){
 function Reading({c,index,total}){
  const id=useId();
  const position=total>1?`Mục ${index+1}/${total}`:null;
- const cohosts=c.cohostStarIds.map(starId=>CONTEXT_STAR_NAMES[starId]);
+ const cohosts=(c.cohostStarIds||[]).map(starId=>CONTEXT_STAR_NAMES[starId]).filter(Boolean);
  const ownDisclosure=c.sourceDisclosureVi!==c.provenance.noteVi;
  return <article className="released-v3-reading" aria-labelledby={`${id}-title`}>
   <h4 id={`${id}-title`} className="released-v3-reading-title">

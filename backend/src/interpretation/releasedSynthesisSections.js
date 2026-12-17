@@ -808,7 +808,7 @@ const PUBLIC_SUMMARY_WITHHELD = Object.freeze({ availability: 'withheld', interp
 export function buildD4ContractBoundary(active = null, authority = null) {
     const known = Array.isArray(active);
     const staged = v2ActiveStagedKeys(authority);
-    const d4Active = Boolean((known && (active.includes('MDC-D4/1#D4-A') || active.some((k) => k.startsWith('D4-SYNTHESIS-METHOD/')))) || staged.has(DK.D4_A));
+    const d4Active = Boolean((known && active.includes(DK.D4_A)) || staged.has(DK.D4_A));
     const entailmentActive = Boolean((known && active.includes(DK.D4_ENTAILMENT_V1)) || staged.has(DK.D4_ENTAILMENT_V1));
     const summaryActive = staged.has(D4_SUMMARY_V1_KEY);
     return {
@@ -1886,6 +1886,22 @@ export function buildD4TraceableSummary(rawOpts = {}) {
             });
         }
     }
+    if (
+        incompleteTracePalaces.length === 0
+        && (
+            phase4Intelligence?.status === 'INCOMPLETE_TRACE'
+            || phase4Intelligence?.sevenThemes?.status === 'INCOMPLETE_TRACE'
+            || phase4Intelligence?.sevenThemes?.traceStatus === 'INCOMPLETE_TRACE'
+            || phase4Intelligence?.sevenThemes?.d4R7TraceabilityComplete === false
+            || d4Entailment?.traceStatus === 'INCOMPLETE_TRACE'
+        )
+    ) {
+        incompleteTracePalaces.push({
+            palaceId: null,
+            starId: null,
+            traceStatus: 'INCOMPLETE',
+        });
+    }
 
     if (incompleteTracePalaces.length > 0) {
         return {
@@ -2387,8 +2403,15 @@ export function buildD4TraceableSummary(rawOpts = {}) {
                     const served = servedUnitMap.get(uId);
                     if (!served) return false;
                     const expectedDigest = entry.claimDigests?.[cid] ?? bridgeCByUnitId.get(uId)?.claimDigest;
-                    if (expectedDigest && (!SHA256_HEX_RX.test(expectedDigest) || (bridgeCByUnitId.get(uId)?.claimDigest && bridgeCByUnitId.get(uId).claimDigest !== expectedDigest))) {
-                        return false;
+                    if (expectedDigest) {
+                        const authoritative = computeExpectedClaimDigest(served, cid);
+                        if (
+                            !SHA256_HEX_RX.test(expectedDigest)
+                            || expectedDigest !== authoritative
+                            || (bridgeCByUnitId.get(uId)?.claimDigest && bridgeCByUnitId.get(uId).claimDigest !== expectedDigest)
+                        ) {
+                            return false;
+                        }
                     }
                 } else if (axisClaimMap.size > 0) {
                     const ax = axisClaimMap.get(cid);
@@ -2565,9 +2588,8 @@ export function buildFourLayerIsolationSummary({ sections = null, evidenceUnits 
     const d4Adopted = Boolean(
         keySet && (
             keySet.has('MDC-D4/1#D4')
-            || keySet.has('MDC-D4/1#D4-A')
+            || keySet.has(DK.D4_A)
             || keySet.has('MDC-D4/1')
-            || [...keySet].some((k) => typeof k === 'string' && k.startsWith('D4-SYNTHESIS-METHOD/'))
         )
     );
     const mtc = sections?.menhThanCuc ?? null;
@@ -3136,7 +3158,7 @@ export function buildControlledSevenThemesSynthesis(rawOpts = {}) {
     ) || (
         Array.isArray(unknownPropagation?.items)
         && unknownPropagation.items.some((u) => u?.kind === 'SELECTION_TRACE_INCOMPLETE' || u?.code === 'SELECTION_TRACE_INCOMPLETE')
-    );
+    ) || d4Entailment?.traceStatus === 'INCOMPLETE_TRACE';
     const incompleteTrace = Boolean(explicitIncompleteTrace || detectedIncompleteTrace);
 
     // D4-R7 unitId + contentDigest + claimDigest integrity verification across evidenceIndex, palaces, and Bridge C claims

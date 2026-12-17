@@ -836,13 +836,17 @@ export function buildTemporalDisplayModel(chart, viewYearBranch, calendar = null
     || effectiveCalendar?.leapDay15 === true
     || effectiveLunar?.leapMonthDay === 15,
   );
+  const isLeapFirstHalf = Boolean(
+    isLeapDay15
+    || (effectiveLunar?.isLeapMonth === true && Number.isInteger(effectiveLunar?.lunarDay) && effectiveLunar.lunarDay >= 1 && effectiveLunar.lunarDay <= 15),
+  );
   const isE4bBoundary = Boolean(
     effectiveCalendar?.e4bTetVsLapXuan?.birth?.divergesOrUncertain
     || effectiveCalendar?.e4bTetVsLapXuan?.view?.divergesOrUncertain
     || effectiveCalendar?.e4bDivergence === true
     || (effectiveBirth?.month === 2 && Number.isInteger(effectiveBirth?.day) && effectiveBirth.day >= 3 && effectiveBirth.day <= 5),
   );
-  const hasUncertainty = calendarBoundaryUncertain || hourUncertain || isLeapDay15;
+  const hasUncertainty = calendarBoundaryUncertain || hourUncertain || isLeapFirstHalf;
 
   const branchIndex = YEAR_BRANCHES.indexOf(viewYearBranch);
   const luuThaiTuePos = branchIndex >= 0 ? branchIndex + 1 : null;
@@ -850,7 +854,7 @@ export function buildTemporalDisplayModel(chart, viewYearBranch, calendar = null
     ? chart.palaces[luuThaiTuePos]
     : null;
 
-  const menhPalace = chart?.menhId ? chart.palaces?.[chart.menhId] : null;
+  const menhPalace = (chart?.menhId && chart.palaces?.[chart.menhId]) || palaceByFunctionId(chart, 'menh');
   const firstDaiHanAge = !hasUncertainty && Number.isInteger(menhPalace?.daiHan) ? menhPalace.daiHan : null;
   const daiVanDecades = !hasUncertainty && chart?.palaces
     ? Object.values(chart.palaces)
@@ -860,8 +864,9 @@ export function buildTemporalDisplayModel(chart, viewYearBranch, calendar = null
         position: p.id,
         title: palaceTitle(p),
         branchName: p.branchName || BRANCH_NAMES_1_12[p.id],
-        classicalRange: `${p.daiHan}–${p.daiHan + 9}`,
-        modernLabel: `Đại hạn ${p.daiHan}–${p.daiHan + 9} (đối chiếu hồ sơ phần mềm theo tuổi mụ nhập riêng)`,
+        ageRange: `${p.daiHan}–${p.daiHan + 9}`,
+        modernRange: `${p.daiHan}–${p.daiHan + 9}`,
+        modernLabel: `Đại hạn ${p.daiHan}–${p.daiHan + 9} (mốc Mệnh hiện đại; quy ước cổ điển khởi từ cung kế cận đối chiếu riêng)`,
       }))
     : [];
 
@@ -934,17 +939,23 @@ export function buildTemporalDisplayModel(chart, viewYearBranch, calendar = null
   const calendarUncertainty = Object.freeze({
     hasUncertainty,
     held: hasUncertainty,
-    calendarUncertain: calendarBoundaryUncertain || isLeapDay15,
+    calendarUncertain: calendarBoundaryUncertain || isLeapFirstHalf,
     hourUncertain,
     has1984Utc7VsUtc8: is1984Utc7VsUtc8,
     hasLeapDay15: isLeapDay15,
     hasE4bBoundary: isE4bBoundary,
     boundaryDisclosures,
     reasonCode: effectiveCalendar?.reason
-      || (isLeapDay15 ? 'LEAP_MONTH_DAY15_SPLIT_CONFLICT' : (hourUncertain ? (hourMissingOrUnknown ? 'HOUR_UNKNOWN' : 'HOUR_BOUNDARY_UNCERTAIN') : null)),
+      || (isLeapDay15
+        ? 'LEAP_MONTH_DAY15_SPLIT_CONFLICT'
+        : (isLeapFirstHalf
+          ? 'LEAP_MONTH_FIRST_HALF_HOLD'
+          : (hourUncertain ? (hourMissingOrUnknown ? 'HOUR_UNKNOWN' : 'HOUR_BOUNDARY_UNCERTAIN') : null))),
     noticeVi: isLeapDay15
       ? 'Ngày 15 tháng nhuận nằm tại ranh giới tranh chấp giữa các phái; tọa độ Lưu Thái Tuế và Đại Vận tạm giữ ở trạng thái chờ.'
-      : calendarBoundaryUncertain && hourUncertain
+      : isLeapFirstHalf
+        ? 'Ngày nằm trong nửa đầu tháng nhuận âm lịch; tọa độ Lưu Thái Tuế và Đại Vận tạm giữ ở trạng thái chờ.'
+        : calendarBoundaryUncertain && hourUncertain
         ? 'Ngày âm lịch và giờ sinh đều nằm gần ranh giới chuyển đổi; tọa độ Lưu Thái Tuế và Đại Vận tạm giữ, không suy đoán sự kiện.'
         : calendarBoundaryUncertain
           ? 'Ngày sinh gần ranh giới chuyển tháng âm lịch hoặc tiết khí (quanh nửa đêm UTC+7); tọa độ Lưu Thái Tuế và Đại Vận tạm giữ.'
@@ -1048,7 +1059,7 @@ export function buildTemporalDisplayModel(chart, viewYearBranch, calendar = null
  * real knowledgeCounts, analyticalOverlay (+1 Lớp phủ Thân), and 7 traceable thematicBuckets
  * — ZERO polarity netting, ZERO score, ZERO free-form prose, ZERO deterministic predictions!
  */
-export function buildControlledSummaryModel(chart, chartReadings, schoolViewId = 'nam_phai', formations = []) {
+export function buildControlledSummaryModel(chart, chartReadings, schoolViewId = 'nam_phai', formations = [], calendar = null, lunarInfo = null, birthInfo = null) {
   const activeSchool = SCHOOL_VIEWS.find((s) => s.id === schoolViewId) || SCHOOL_VIEWS[0];
   const tuTucPalace = palaceByFunctionId(chart, 'tu_tuc');
   const tuTucMajors = majorStarsOf(tuTucPalace);
@@ -1056,7 +1067,20 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
   const tuTucOppMajors = majorStarsOf(tuTucOpp);
 
   const thanPalace = chart?.thanId ? chart.palaces?.[chart.thanId] : null;
-  const menhPalace = chart?.menhId ? chart.palaces?.[chart.menhId] : null;
+  const menhPalace = (chart?.menhId && chart.palaces?.[chart.menhId]) || palaceByFunctionId(chart, 'menh');
+  const menhMajors = majorStarsOf(menhPalace);
+  const thienDiPalace = palaceByFunctionId(chart, 'thien_di');
+  const thienDiMajors = majorStarsOf(thienDiPalace);
+  const effectiveCalendar = calendar ?? chart?.calendar ?? null;
+  const effectiveLunar = lunarInfo ?? chart?.lunarInfo ?? null;
+  const effectiveBirth = birthInfo ?? chart?.input ?? null;
+  const hasTemporalUncertainty = isCalendarYearUncertain(effectiveCalendar, effectiveLunar)
+    || isBirthHourUncertain(effectiveBirth)
+    || Boolean(
+      (effectiveLunar?.isLeapMonth === true && Number.isInteger(effectiveLunar?.lunarDay) && effectiveLunar.lunarDay >= 1 && effectiveLunar.lunarDay <= 15)
+      || effectiveCalendar?.leapDay15 === true
+      || effectiveLunar?.leapMonthDay === 15,
+    );
   const axes = CANONICAL_SIX_AXES.map((axis) => {
     const pA = palaceByFunctionId(chart, axis.a);
     const pB = axis.b === 'than' ? thanPalace : palaceByFunctionId(chart, axis.b);
@@ -1190,7 +1214,7 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
   });
   const targetPosForFn = (fnId) => palaceByFunctionId(chart, fnId)?.id ?? null;
   const thanFnId = thanPalace ? functionPalaceId(thanPalace) : null;
-  const firstDaiHanAge = Number.isInteger(menhPalace?.daiHan) ? menhPalace.daiHan : null;
+  const firstDaiHanAge = !hasTemporalUncertainty && Number.isInteger(menhPalace?.daiHan) ? menhPalace.daiHan : null;
 
   const bucketSpecs = [
     {
@@ -1306,9 +1330,11 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
       targetFunctionId: 'menh',
       scopeFnIds: [...new Set(['menh', ...(thanFnId ? [thanFnId] : [])])],
       extraFacts: [
-        firstDaiHanAge !== null
-          ? `Đại Vận khởi từ ${firstDaiHanAge} tuổi (hiển thị song song 2 quy ước, tách biệt hoàn toàn với nhận định nguyên cục).`
-          : 'Mốc khởi Đại Vận phụ thuộc thông tin Cục từ máy chủ và tách biệt với nhận định nguyên cục.',
+        hasTemporalUncertainty
+          ? 'Mốc khởi Đại Vận và tọa độ Lưu Thái Tuế đang tạm giữ do dữ kiện lịch hoặc giờ sinh chưa xác định rõ.'
+          : (firstDaiHanAge !== null
+            ? `Đại Vận khởi từ ${firstDaiHanAge} tuổi (hiển thị song song 2 quy ước, tách biệt hoàn toàn với nhận định nguyên cục).`
+            : 'Mốc khởi Đại Vận phụ thuộc thông tin Cục từ máy chủ và tách biệt với nhận định nguyên cục.'),
       ],
       missingOrWithheldNoticeVi: 'Tiểu Vận, Đẩu Quân, Nguyệt Hạn, Tứ Hóa vận hạn và mọi dự đoán sự kiện theo năm/tháng/ngày đều đang giữ trạng thái chưa mở.',
     },
@@ -1400,6 +1426,8 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
     readingsReady,
     readingsStatus,
     vcdStatus: {
+      menhIsVcd: Boolean(menhPalace) && menhMajors.length === 0,
+      menhOppositeMajors: thienDiMajors.map((s) => s.name),
       tuTucIsVcd: Boolean(tuTucPalace) && tuTucMajors.length === 0,
       tuTucOppositeMajors: tuTucOppMajors.map((s) => s.name),
       borrowedStarsMutateOccupancy: false,
