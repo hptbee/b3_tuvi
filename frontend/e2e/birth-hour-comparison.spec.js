@@ -297,6 +297,7 @@ test('shows invalid chart responses as retryable and reuses only successful cast
       else for (const palace of json.normalizedChart.palaces) palace.stars.reverse();
     }
     await route.fulfill({ response, json });
+    await response.dispose();
   });
   await page.goto('/so-sanh-gio-sinh');
   await fillBirth(page);
@@ -324,4 +325,7 @@ test('shows invalid chart responses as retryable and reuses only successful cast
   await ty.getByRole('button', { name: 'Mở lá số Giờ Tý' }).click();
   const chart = page.locator('.bh-full-chart');
   await expect(chart.locator('[data-star-key*=":pha_quan:"]')).toContainText('Phá Quân');
+  await page.goBack();
+  await expect(ty.locator('.bh-major dd')).toHaveText('Phá Quân');
+  await page.unrouteAll({ behavior: 'wait' });
 });
