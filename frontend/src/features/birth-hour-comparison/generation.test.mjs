@@ -2,16 +2,25 @@ import { expect, it, vi } from 'vitest';
 import { BIRTH_HOURS } from './hours.mjs';
 import { createChartGeneration } from './generation.mjs';
 import { PALACE_FUNCTIONS } from './structure.mjs';
+import { listCatalogStars } from '../../../../backend/src/engine/starCatalog.js';
 
 const birth = { day: 12, month: 3, year: 1990, gender: 1, name: 'private', notes: 'private' };
-const chart = input => ({
-  lunarInfo: {},
-  tuviInfo: { menh: 1, than: 2, boxes: Object.fromEntries(PALACE_FUNCTIONS.map((_, index) => [index + 1, {}])) },
-  normalizedChart: {
-    ok: true, input, menhPalaceId: '1', thanPalaceId: '2',
-    palaces: PALACE_FUNCTIONS.map(({ id }, index) => ({ functionId: id, branchId: index + 1, stars: [] })),
-  },
-});
+const majors = listCatalogStars().filter(star => star.category === 'chinh_tinh');
+function chart(input) {
+  const palaces = PALACE_FUNCTIONS.map(({ id }, index) => ({
+    functionId: id, branchId: index + 1,
+    stars: majors.filter((_, starIndex) => starIndex % 12 === index).map(star => ({
+      starId: star.starId, category: star.category, canonicalName: star.displayName,
+      displayName: star.displayName, list: 'major',
+    })),
+  }));
+  return {
+    lunarInfo: {},
+    tuviInfo: { menh: 1, than: 2, boxes: Object.fromEntries(palaces.map(({ branchId, stars }) =>
+      [branchId, { majorStars: stars.map(star => star.displayName), goodStars: [], badStars: [] }])) },
+    normalizedChart: { ok: true, input, menhPalaceId: '1', thanPalaceId: '2', palaces },
+  };
+}
 const json = payload => ({ ok: true, json: async () => payload });
 const success = (_, { body }) => json(chart(JSON.parse(body)));
 const service = (fetchImpl) => createChartGeneration({ apiBase: 'http://localhost:5000/', fetchImpl });
@@ -69,6 +78,20 @@ it.each([
   ['incorrect clock hour', value => { value.normalizedChart.input.hour = 0; }],
   ['incorrect civil date', value => { value.normalizedChart.input.day++; }],
   ['incomplete normalized palace set', value => { value.normalizedChart.palaces.pop(); }],
+  ['missing normalized major star', value => { value.normalizedChart.palaces[0].stars.pop(); }],
+  ['missing major star in both inventories', value => {
+    value.normalizedChart.palaces[0].stars.pop();
+    value.tuviInfo.boxes[1].majorStars.pop();
+  }],
+  ['duplicate identity in different palaces with both inventories matching', value => {
+    const [menh, next] = value.normalizedChart.palaces;
+    next.stars[0] = { ...menh.stars[0] };
+    value.tuviInfo.boxes[2].majorStars[0] = menh.stars[0].displayName;
+  }],
+  ['unsupported star category', value => { value.normalizedChart.palaces[0].stars[0].category = 'other'; }],
+  ['major star with a supporting category', value => { value.normalizedChart.palaces[0].stars[0].category = 'phu_tinh'; }],
+  ['incorrect legacy star name with equal list lengths', value => { value.tuviInfo.boxes[1].majorStars[0] = 'Phá Quân khác'; }],
+  ['missing legacy major list', value => { delete value.tuviInfo.boxes[1].majorStars; }],
 ])('rejects %s before caching and allows retry', async (_, damage) => {
   const request = vi.fn().mockImplementationOnce((url, options) => {
     const value = chart(JSON.parse(options.body));
@@ -81,6 +104,32 @@ it.each([
   expect((await generator.generate(birth, targets))[0].status).toBe('success');
   expect((await generator.generate(birth, targets))[0].status).toBe('success');
   expect(request).toHaveBeenCalledTimes(2);
+});
+
+it('matches equivalent star lists independent of storage order', async () => {
+  const generator = service((_, { body }) => {
+    const value = chart(JSON.parse(body));
+    value.normalizedChart.palaces[0].stars.reverse();
+    return json(value);
+  });
+  expect((await generator.generate(birth, [BIRTH_HOURS[0]]))[0].status).toBe('success');
+});
+
+it('confirms an empty Mệnh major list when the full inventories agree', async () => {
+  const generator = service((_, { body }) => {
+    const value = chart(JSON.parse(body));
+    const [menh, second, third] = value.normalizedChart.palaces;
+    menh.stars.splice(0).forEach((star, index) => {
+      const target = [second, third][index];
+      target.stars.push(star);
+      value.tuviInfo.boxes[target.branchId].majorStars.push(star.displayName);
+    });
+    value.tuviInfo.boxes[menh.branchId].majorStars = [];
+    return json(value);
+  });
+  expect((await generator.generate(birth, [BIRTH_HOURS[0]]))[0]).toMatchObject({
+    status: 'success', normalized: { facts: { menhNoMajor: true } },
+  });
 });
 
 it('aborts orphaned in-flight work, suppresses stale callbacks and preserves another subscriber', async () => {

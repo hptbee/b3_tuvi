@@ -1,11 +1,46 @@
 import { publicApiFailure } from '../../utils/publicApiFailure.js';
+import { CATEGORY_LABELS } from '../../tuvi/chartModel.js';
 import { rateLimitText, STATE_TEXT } from '../../tuvi/vocabulary.js';
 import { hourBranch, validateComparisonBirth } from './hours.mjs';
 import { normalizeComparisonChart } from './structure.mjs';
 
 const CONCURRENCY = 3;
+const MAJOR_STAR_COUNT = 14;
+const STAR_LISTS = [
+  ['major', 'majorStars'], ['good', 'goodStars'], ['bad', 'badStars'], ['minor', 'minorStars'],
+];
 const abortError = () => new DOMException('Đã dừng lập lá số.', 'AbortError');
 const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+
+function matchesStarInventory(palaces, boxes) {
+  const seen = new Set();
+  let majorCount = 0;
+  for (const { branchId, stars } of palaces) {
+    const box = boxes[branchId];
+    if (!isRecord(box)) return false;
+    const byList = new Map(STAR_LISTS.map(([list]) => [list, []]));
+    for (const star of stars) {
+      const list = byList.get(star.list);
+      if (!list || typeof star.displayName !== 'string' || !star.displayName.trim()
+        || !Object.hasOwn(CATEGORY_LABELS, star.category)
+        || (star.list === 'major') !== (star.category === 'chinh_tinh')
+        || seen.has(star.starId)) return false;
+      seen.add(star.starId);
+      list.push(star.displayName);
+    }
+    for (const [list, field] of STAR_LISTS) {
+      // The public engine omits minorStars when no separate minor list is emitted.
+      const legacy = list === 'minor' && !Object.hasOwn(box, field) ? [] : box[field];
+      const names = byList.get(list);
+      if (!Array.isArray(legacy) || legacy.length !== names.length
+        || !legacy.every(name => typeof name === 'string' && name.trim())) return false;
+      const sortedLegacy = [...legacy].sort();
+      if (!names.sort().every((name, index) => name === sortedLegacy[index])) return false;
+    }
+    majorCount += byList.get('major').length;
+  }
+  return majorCount === MAJOR_STAR_COUNT;
+}
 
 function validateChartResponse(chart, payload) {
   const input = chart?.normalizedChart?.input;
@@ -16,7 +51,7 @@ function validateChartResponse(chart, payload) {
   if (!normalized.complete || !normalized.starsComplete
     || normalized.facts.menhBranch === null || normalized.facts.thanBranch === null
     || normalized.facts.menhBranch !== chart.tuviInfo.menh || normalized.facts.thanBranch !== chart.tuviInfo.than
-    || !normalized.palaces.every(({ branchId }) => isRecord(boxes[branchId]))) return null;
+    || !matchesStarInventory(chart.normalizedChart.palaces, boxes)) return null;
   return normalized;
 }
 
