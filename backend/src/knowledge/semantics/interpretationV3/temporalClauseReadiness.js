@@ -18,8 +18,10 @@ function safeAuthorityOption(options) {
 
 export function buildTemporalClauseReadiness(handle, request, candidateId, selectedBranch = null, options = null) {
     const definition = prepareTemporalClauseDefinition(candidateId); // rechecks source spans on every call
-    const context = buildTemporalContext(handle, request);
-    const facts = temporalNatalFacts(handle, context, request, selectedBranch);
+    const reqSnap = snapshotData(request, { nodes: 128, depth: 6, keys: 16, string: 256, allowUndefined: true });
+    const safeRequest = reqSnap.ok ? reqSnap.value : request;
+    const context = buildTemporalContext(handle, safeRequest);
+    const facts = temporalNatalFacts(handle, context, safeRequest, selectedBranch);
     const natalReady = facts.calendarCertainty === 'COMPUTED';
     const pointer = context.sourceProfileId === 'P7-C-TAISUI' && context.calculationProfileId === 'quanshu-ming-qing-year-branch-palace-v1'
         && context.periodKind === 'luu_thai_tue' && context.originLayer === 'LUU_THAI_TUE_POINTER'
@@ -33,9 +35,9 @@ export function buildTemporalClauseReadiness(handle, request, candidateId, selec
         ...(pointer ? [operand('PERIOD_POINTER_BRANCH', 'LUU_THAI_TUE_POINTER', context.physicalBranch.index)] : [])]
         : [])
         : (selectedBranch !== null ? [operand('NATAL_SELECTED_BRANCH', 'NATAL', facts.selectedBranch), operand('NATAL_FUNCTION_ID', 'NATAL', facts.selectedFunctionId)] : []);
-    const proposedAnnual = candidateId === 'P7-T05' && request.periodKind === 'annual_star'
-        && request.sourceProfileId === 'tan-bien-annual-ma-working-edition-v1' && request.calculationProfileId === 'P7-C-T1-ANNUAL'
-        ? buildProposedAnnualMa(handle, request) : null;
+    const proposedAnnual = candidateId === 'P7-T05' && safeRequest.periodKind === 'annual_star'
+        && safeRequest.sourceProfileId === 'tan-bien-annual-ma-working-edition-v1' && safeRequest.calculationProfileId === 'P7-C-T1-ANNUAL'
+        ? buildProposedAnnualMa(handle, safeRequest) : null;
     const authority = safeAuthorityOption(options);
     const pointerAdopted = candidateId === 'P7-T01'
         && d7ConventionAdoption('LUU_THAI_TUE_QUANSHU_YEAR_BRANCH', 'NOT_ADOPTED', authority) === 'OWNER_ADOPTED';

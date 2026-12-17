@@ -20,6 +20,7 @@ import { convertB3 } from '../calendar/b3Calendar.js';
 import { normalizedChartCastOf } from '../routes/contextualRoutes.js';
 import { requiredPairPeerOf } from '../knowledge/v3Release/v3Content.js';
 import { DK, P2BR_DN_PALACES } from '../knowledge/semantics/domainContracts/contracts.js';
+import { isPlainRecord, ownData, snapshotData } from '../knowledge/semantics/plainSnapshot.js';
 import { evaluateSharedVcdD51A, R_SECTION_CANDIDATE_ROSTER } from '../knowledge/semantics/domainContracts/d5VoChinhDieu.js';
 import { getCachedPublishedDomainAuthority } from '../knowledge/semantics/domainContracts/publishedAuthority.js';
 import { interpretChart } from './pipeline.js';
@@ -692,19 +693,36 @@ function evaluateChartSynthesisSync(chart, birth, { v3Runtime, supportingRuntime
     return deepFreeze({ ...body, synthesisDigest: sha256(body) });
 }
 
+function optData(rawOpts, key, fallback = undefined) {
+    if (!isPlainRecord(rawOpts)) return fallback;
+    const d = ownData(rawOpts, key);
+    return d.found && d.data && d.value !== undefined ? d.value : fallback;
+}
+
 function resolveChartAndBirthInput(chartOrInput, options = {}) {
-    const rawChart = Array.isArray(chartOrInput?.palaces)
+    if (!isPlainRecord(chartOrInput)) return { chart: null, cast: null, birth: null, calendarCertainty: null };
+    const topPalaces = ownData(chartOrInput, 'palaces');
+    const nestedChart = ownData(chartOrInput, 'chart');
+    const nestedNormalized = ownData(chartOrInput, 'normalizedChart');
+    const rawChart = topPalaces.found && topPalaces.data && Array.isArray(topPalaces.value)
         ? chartOrInput
-        : (Array.isArray(chartOrInput?.chart?.palaces)
-            ? chartOrInput.chart
-            : (Array.isArray(chartOrInput?.normalizedChart?.palaces) ? chartOrInput.normalizedChart : null));
+        : (nestedChart.found && nestedChart.data && isPlainRecord(nestedChart.value) && Array.isArray(ownData(nestedChart.value, 'palaces').value)
+            ? nestedChart.value
+            : (nestedNormalized.found && nestedNormalized.data && isPlainRecord(nestedNormalized.value) && Array.isArray(ownData(nestedNormalized.value, 'palaces').value)
+                ? nestedNormalized.value
+                : null));
     let chart = rawChart;
     let cast = null;
     let birth = null;
     let calendarCertainty = null;
-    const candidateInput = options.input ?? (rawChart?.input && typeof rawChart.input === 'object' ? rawChart.input : (!rawChart ? chartOrInput : null));
-    if (candidateInput && typeof candidateInput === 'object') {
-        const parsed = validateChartInput(candidateInput);
+    const optInput = optData(options, 'input', undefined);
+    const rawChartInput = rawChart ? optData(rawChart, 'input', null) : null;
+    const candidateInput = optInput !== undefined ? optInput : (isPlainRecord(rawChartInput) ? rawChartInput : (!rawChart ? chartOrInput : null));
+    const inputSnap = isPlainRecord(candidateInput)
+        ? snapshotData(candidateInput, { nodes: 128, depth: 4, keys: 32, string: 1024, allowUndefined: true })
+        : { ok: false };
+    if (inputSnap.ok && isPlainRecord(inputSnap.value)) {
+        const parsed = validateChartInput(inputSnap.value);
         if (parsed.ok) {
             const { day, month, year, hour, gender } = parsed.value;
             birth = { day, month, year, hour, gender };
@@ -724,27 +742,29 @@ function resolveChartAndBirthInput(chartOrInput, options = {}) {
  * Accepts `{ runtime }` or `{ v3Runtime }` in options.
  */
 export function buildReleasedChartSynthesis(chartData, options = {}) {
-    if (!chartData || typeof chartData !== 'object') return refused('INVALID_CHART_INPUT');
+    if (!isPlainRecord(chartData)) return refused('INVALID_CHART_INPUT');
     const { chart, cast, birth, calendarCertainty } = resolveChartAndBirthInput(chartData, options);
     if (!birth) return refused('INVALID_CHART_INPUT');
     if (calendarCertainty !== 'COMPUTED') return refused('NOT_EVALUABLE_CALENDAR');
     if (!chart || !Array.isArray(chart.palaces) || chart.palaces.length !== 12) return refused('NOT_EVALUABLE_CHART');
-    const requestedRuntime = options.v3Runtime ?? options.runtime;
+    const requestedRuntime = optData(options, 'v3Runtime', undefined) ?? optData(options, 'runtime', undefined);
     const v3Runtime = requestedRuntime !== undefined
         ? requestedRuntime
-        : inertV3Runtime(options.activeDecisions);
+        : inertV3Runtime(optData(options, 'activeDecisions', undefined));
     if (typeof v3Runtime?.interpretIdentified !== 'function' || typeof v3Runtime?.authorizedSelections !== 'function') {
         return refused('RUNTIME_UNAVAILABLE');
     }
-    const explicitAuthority = Object.hasOwn(options, 'authority')
-        ? options.authority
-        : (Object.hasOwn(options, 'capability') ? options.capability : null);
+    const authProp = isPlainRecord(options) ? ownData(options, 'authority') : { found: false, data: false };
+    const capProp = isPlainRecord(options) ? ownData(options, 'capability') : { found: false, data: false };
+    const explicitAuthority = authProp.found
+        ? (authProp.data ? (authProp.value ?? null) : null)
+        : (capProp.found && capProp.data ? (capProp.value ?? null) : null);
     try {
         return evaluateChartSynthesisSync(chart, birth, {
             v3Runtime,
-            supportingRuntime: options.supportingRuntime ?? null,
-            formationEvaluator: options.formationEvaluator ?? getCachedFormationEvaluator(),
-            releasedFormations: options.releasedFormations ?? [],
+            supportingRuntime: optData(options, 'supportingRuntime', null),
+            formationEvaluator: optData(options, 'formationEvaluator', undefined) ?? getCachedFormationEvaluator(),
+            releasedFormations: optData(options, 'releasedFormations', []),
             cast,
             authority: explicitAuthority,
         });
@@ -758,8 +778,15 @@ export function buildReleasedChartSynthesis(chartData, options = {}) {
  * a birth input, or an already-built synthesis DTO.
  */
 export function buildControlledM6SynthesisReadiness(chartOrInput, options = {}) {
-    if (chartOrInput?.wholeChart?.wave5ControlledSynthesis) return chartOrInput.wholeChart.wave5ControlledSynthesis;
-    if (chartOrInput?.wave5ControlledSynthesis) return chartOrInput.wave5ControlledSynthesis;
+    if (isPlainRecord(chartOrInput)) {
+        const wc = optData(chartOrInput, 'wholeChart', null);
+        const wcWave5 = isPlainRecord(wc) ? optData(wc, 'wave5ControlledSynthesis', null) : null;
+        if (wcWave5) return wcWave5;
+        const directWave5 = optData(chartOrInput, 'wave5ControlledSynthesis', null);
+        if (directWave5) return directWave5;
+    }
+    const optActive = optData(options, 'activeDecisions', undefined);
+    const optReleasedFormations = optData(options, 'releasedFormations', []);
     const { chart, cast, birth, calendarCertainty } = resolveChartAndBirthInput(chartOrInput, options);
     if (!birth || calendarCertainty !== 'COMPUTED' || !chart || !Array.isArray(chart.palaces) || chart.palaces.length !== 12) {
         return deepFreeze(buildWave5ControlledSynthesis({
@@ -768,11 +795,12 @@ export function buildControlledM6SynthesisReadiness(chartOrInput, options = {}) 
             byFn: {},
             formationLinkage: null,
             evidenceIndex: [],
-            active: Array.isArray(options.activeDecisions) ? options.activeDecisions : [],
-            releasedFormations: options.releasedFormations ?? [],
+            active: Array.isArray(optActive) ? optActive : [],
+            releasedFormations: optReleasedFormations,
         }));
     }
-    const v3Runtime = options.v3Runtime ?? options.runtime ?? inertV3Runtime(options.activeDecisions);
+    const requestedRuntime = optData(options, 'v3Runtime', undefined) ?? optData(options, 'runtime', undefined);
+    const v3Runtime = requestedRuntime !== undefined ? requestedRuntime : inertV3Runtime(optActive);
     if (typeof v3Runtime?.interpretIdentified !== 'function' || typeof v3Runtime?.authorizedSelections !== 'function') {
         return deepFreeze(buildWave5ControlledSynthesis({
             chart,
@@ -780,18 +808,20 @@ export function buildControlledM6SynthesisReadiness(chartOrInput, options = {}) 
             byFn: {},
             formationLinkage: null,
             evidenceIndex: [],
-            active: Array.isArray(options.activeDecisions) ? options.activeDecisions : null,
-            releasedFormations: options.releasedFormations ?? [],
+            active: Array.isArray(optActive) ? optActive : null,
+            releasedFormations: optReleasedFormations,
         }));
     }
-    const explicitAuthority = Object.hasOwn(options, 'authority')
-        ? options.authority
-        : (Object.hasOwn(options, 'capability') ? options.capability : null);
+    const authProp = isPlainRecord(options) ? ownData(options, 'authority') : { found: false, data: false };
+    const capProp = isPlainRecord(options) ? ownData(options, 'capability') : { found: false, data: false };
+    const explicitAuthority = authProp.found
+        ? (authProp.data ? (authProp.value ?? null) : null)
+        : (capProp.found && capProp.data ? (capProp.value ?? null) : null);
     const evaluated = evaluateChartSynthesisSync(chart, birth, {
         v3Runtime,
-        supportingRuntime: options.supportingRuntime ?? null,
-        formationEvaluator: options.formationEvaluator ?? getCachedFormationEvaluator(),
-        releasedFormations: options.releasedFormations ?? [],
+        supportingRuntime: optData(options, 'supportingRuntime', null),
+        formationEvaluator: optData(options, 'formationEvaluator', undefined) ?? getCachedFormationEvaluator(),
+        releasedFormations: optReleasedFormations,
         cast,
         authority: explicitAuthority,
     });
@@ -802,7 +832,7 @@ export function buildControlledM6SynthesisReadiness(chartOrInput, options = {}) 
         formationLinkage: null,
         evidenceIndex: [],
         active: typeof v3Runtime.activeDecisionIds === 'function' ? v3Runtime.activeDecisionIds() : null,
-        releasedFormations: options.releasedFormations ?? [],
+        releasedFormations: optReleasedFormations,
     }));
 }
 
@@ -811,10 +841,13 @@ export function buildControlledM6SynthesisReadiness(chartOrInput, options = {}) 
  * are the server's own runtime-authorized loaders. Returns a deep-frozen DTO; never throws for chart or runtime problems.
  */
 export async function buildReleasedSynthesis(input, options = {}) {
-    const parsed = validateChartInput(input);
+    const inputSnap = isPlainRecord(input)
+        ? snapshotData(input, { nodes: 128, depth: 4, keys: 32, string: 1024, allowUndefined: true })
+        : { ok: false };
+    const parsed = inputSnap.ok && isPlainRecord(inputSnap.value) ? validateChartInput(inputSnap.value) : { ok: false };
     if (!parsed.ok) return refused('INVALID_CHART_INPUT');
-    const requestedRuntime = options.v3Runtime ?? options.runtime;
-    const runtimes = requestedRuntime ? { v3Runtime: requestedRuntime, supportingRuntime: options.supportingRuntime ?? null } : await defaultRuntimes();
+    const requestedRuntime = optData(options, 'v3Runtime', undefined) ?? optData(options, 'runtime', undefined);
+    const runtimes = requestedRuntime ? { v3Runtime: requestedRuntime, supportingRuntime: optData(options, 'supportingRuntime', null) } : await defaultRuntimes();
     const { v3Runtime, supportingRuntime } = runtimes;
     if (typeof v3Runtime?.interpretIdentified !== 'function' || typeof v3Runtime?.authorizedSelections !== 'function') return refused('RUNTIME_UNAVAILABLE');
     try {
@@ -825,16 +858,19 @@ export async function buildReleasedSynthesis(input, options = {}) {
         const cast = normalizedChartCastOf({ ...birth, name: '' });
         const chart = cast?.chart;
         if (!chart?.ok || chart.palaces.length !== 12) return refused('NOT_EVALUABLE_CHART');
-        const formationEvaluator = options.formationEvaluator ?? await defaultFormationEvaluator().catch(() => null);
-        const hasExplicitAuthority = Object.hasOwn(options, 'authority') || Object.hasOwn(options, 'capability');
+        const formationEvaluator = optData(options, 'formationEvaluator', undefined) ?? await defaultFormationEvaluator().catch(() => null);
+        const authProp = isPlainRecord(options) ? ownData(options, 'authority') : { found: false, data: false };
+        const capProp = isPlainRecord(options) ? ownData(options, 'capability') : { found: false, data: false };
+        const hasExplicitAuthority = authProp.found || capProp.found;
+        const allowCachedAuthority = options === undefined || isPlainRecord(options);
         const authority = hasExplicitAuthority
-            ? (Object.hasOwn(options, 'authority') ? options.authority : options.capability)
-            : (!requestedRuntime ? getCachedPublishedDomainAuthority() : null);
+            ? (authProp.found ? (authProp.data ? (authProp.value ?? null) : null) : (capProp.data ? (capProp.value ?? null) : null))
+            : (allowCachedAuthority && !requestedRuntime ? getCachedPublishedDomainAuthority() : null);
         return evaluateChartSynthesisSync(chart, birth, {
             v3Runtime,
             supportingRuntime,
             formationEvaluator,
-            releasedFormations: options.releasedFormations ?? [],
+            releasedFormations: optData(options, 'releasedFormations', []),
             cast,
             authority,
         });

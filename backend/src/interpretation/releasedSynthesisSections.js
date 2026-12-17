@@ -8,7 +8,9 @@ import { DK } from '../knowledge/semantics/domainContracts/contracts.js';
 export const GAP_TEXT_VI = 'Chưa có luận giải được phát hành.';
 
 import { createHash } from 'node:crypto';
+import { types as utilTypes } from 'node:util';
 import { branchIndexRelations } from '../engine/palaceRelation.js';
+import { isPlainRecord, ownData } from '../knowledge/semantics/plainSnapshot.js';
 import { v2ActiveStagedKeys } from '../knowledge/semantics/domainContracts/d245Contracts.js';
 import {
     ATTRIBUTION_FIELDS,
@@ -1316,16 +1318,42 @@ function computeReleasedUnitClaim(item, { chartRevision = null, sourceRevision =
  * - Bridge B: 18 axis claim references across all 6+1 axes (`5` evidenced, `8` partial via makeClaim, `5` abstaining fail-closed), D4-R3 missing-premise propagation, D4-R2 declared contradictions, school attribution & disagreements, countervailing preservation.
  * - Bridge C: identity-only linkage of actually served released V3 units (zero WITHHELD reads, zero prose concatenation).
  */
+function optData(rawOpts, key, fallback) {
+    if (!isPlainRecord(rawOpts)) return fallback;
+    const d = ownData(rawOpts, key);
+    return d.found ? (d.data && d.value !== undefined ? d.value : fallback) : fallback;
+}
+function isPlainArrayBoundary(v) {
+    if (v === null || typeof v !== 'object' || utilTypes.isProxy(v) || !Array.isArray(v)) return false;
+    try {
+        return Object.getPrototypeOf(v) === Array.prototype;
+    } catch {
+        return false;
+    }
+}
+function safePlainRecordArray(v) {
+    if (!isPlainArrayBoundary(v)) return [];
+    const out = [];
+    for (let i = 0; i < v.length; i += 1) {
+        const d = ownData(v, String(i));
+        if (d.found && d.data && isPlainRecord(d.value)) out.push(d.value);
+    }
+    return out;
+}
+function safeOwnField(obj, key, fallback = undefined) {
+    if (!isPlainRecord(obj)) return fallback;
+    const d = ownData(obj, key);
+    return d.found && d.data && d.value !== undefined ? d.value : fallback;
+}
+
 export function buildD4EntailmentBridge(rawOpts = {}) {
-    const {
-        chart = null,
-        palaces = [],
-        evidenceIndex = [],
-        unresolvedAndCountervailing = null,
-        axes6Plus1 = null,
-        vcdStructuralEvidence = null,
-        authority = null,
-    } = rawOpts && typeof rawOpts === 'object' ? rawOpts : {};
+    const chart = optData(rawOpts, 'chart', null);
+    const palaces = optData(rawOpts, 'palaces', []);
+    const evidenceIndex = optData(rawOpts, 'evidenceIndex', []);
+    const unresolvedAndCountervailing = optData(rawOpts, 'unresolvedAndCountervailing', null);
+    const axes6Plus1 = optData(rawOpts, 'axes6Plus1', null);
+    const vcdStructuralEvidence = optData(rawOpts, 'vcdStructuralEvidence', null);
+    const authority = optData(rawOpts, 'authority', null);
     const staged = v2ActiveStagedKeys(authority);
     const d4AActive = staged.has(DK.D4_A);
     const d4EntailActive = staged.has(DK.D4_ENTAILMENT_V1);
@@ -1334,9 +1362,9 @@ export function buildD4EntailmentBridge(rawOpts = {}) {
     if (!d4AActive) holds.push('D4_NOT_ADOPTED');
     if (!d4EntailActive) holds.push('D4_ENTAILMENT_NOT_ADOPTED');
 
-    const safeChartPalaces = Array.isArray(chart?.palaces) ? chart.palaces.filter((p) => p && typeof p === 'object') : [];
-    const safePalaces = Array.isArray(palaces) ? palaces.filter((p) => p && typeof p === 'object') : [];
-    const safeEvidenceIndex = Array.isArray(evidenceIndex) ? evidenceIndex.filter((item) => item && typeof item === 'object') : [];
+    const safeChartPalaces = safePlainRecordArray(safeOwnField(chart, 'palaces', null));
+    const safePalaces = safePlainRecordArray(palaces);
+    const safeEvidenceIndex = safePlainRecordArray(evidenceIndex);
 
     const chartRevision = sha256Json({
         palaces: safeChartPalaces.map((p) => ({
@@ -1713,14 +1741,13 @@ export function buildD4EntailmentBridge(rawOpts = {}) {
  * - Surfaces: primary structural themes, supporting evidence, mitigating/aggravating conditions, contradictions,
  *   school differences, and unresolved gaps. `scoring: 'NONE'`, `netting: false`, `winner: null`, zero predictions.
  */
-export function authorizePublicD4Summary({
-    d4TraceableSummary = null,
-    sevenThemes = null,
-    authority = null,
-    calendarUncertain = false,
-    hourUncertain = false,
-    incompleteTrace = false,
-} = {}) {
+export function authorizePublicD4Summary(rawOpts = {}) {
+    const d4TraceableSummary = optData(rawOpts, 'd4TraceableSummary', null);
+    const sevenThemes = optData(rawOpts, 'sevenThemes', null);
+    const authority = optData(rawOpts, 'authority', null);
+    const calendarUncertain = optData(rawOpts, 'calendarUncertain', false);
+    const hourUncertain = optData(rawOpts, 'hourUncertain', false);
+    const incompleteTrace = optData(rawOpts, 'incompleteTrace', false);
     const staged = v2ActiveStagedKeys(authority);
     const d4AActive = staged.has(DK.D4_A);
     const d4EntailActive = staged.has(DK.D4_ENTAILMENT_V1);
@@ -1732,7 +1759,7 @@ export function authorizePublicD4Summary({
         return PUBLIC_SUMMARY_WITHHELD;
     }
     if (
-        !d4TraceableSummary
+        !isPlainRecord(d4TraceableSummary)
         || d4TraceableSummary.status !== 'READY_STRUCTURAL_WITHHELD'
         || d4TraceableSummary.traceStatus !== 'COMPLETE'
         || d4TraceableSummary.d4R7TraceabilityComplete !== true
@@ -1743,7 +1770,7 @@ export function authorizePublicD4Summary({
         return PUBLIC_SUMMARY_WITHHELD;
     }
     if (
-        !sevenThemes
+        !isPlainRecord(sevenThemes)
         || sevenThemes.ok !== true
         || sevenThemes.status !== 'EVALUATED_CONTROLLED_SEVEN_THEMES'
         || sevenThemes.traceStatus !== 'COMPLETE'
@@ -1769,19 +1796,17 @@ export function authorizePublicD4Summary({
 }
 
 export function buildD4TraceableSummary(rawOpts = {}) {
-    const {
-        palaces = [],
-        evidenceIndex = [],
-        unresolvedAndCountervailing = null,
-        d4Entailment = null,
-        vcdStructuralEvidence = null,
-        axes6Plus1 = null,
-        phase4Intelligence = null,
-        unknownPropagation = null,
-        calendarUncertain = false,
-        hourUncertain = false,
-        authority = null,
-    } = rawOpts && typeof rawOpts === 'object' ? rawOpts : {};
+    const palaces = optData(rawOpts, 'palaces', []);
+    const evidenceIndex = optData(rawOpts, 'evidenceIndex', []);
+    const unresolvedAndCountervailing = optData(rawOpts, 'unresolvedAndCountervailing', null);
+    const d4Entailment = optData(rawOpts, 'd4Entailment', null);
+    const vcdStructuralEvidence = optData(rawOpts, 'vcdStructuralEvidence', null);
+    const axes6Plus1 = optData(rawOpts, 'axes6Plus1', null);
+    const phase4Intelligence = optData(rawOpts, 'phase4Intelligence', null);
+    const unknownPropagation = optData(rawOpts, 'unknownPropagation', null);
+    const calendarUncertain = optData(rawOpts, 'calendarUncertain', false);
+    const hourUncertain = optData(rawOpts, 'hourUncertain', false);
+    const authority = optData(rawOpts, 'authority', null);
     const staged = v2ActiveStagedKeys(authority);
     const d4AActive = staged.has(DK.D4_A);
     const d4EntailActive = staged.has(DK.D4_ENTAILMENT_V1);
@@ -1790,17 +1815,18 @@ export function buildD4TraceableSummary(rawOpts = {}) {
     const holds = [];
     if (!d4AActive) holds.push('D4_NOT_ADOPTED');
     if (!d4EntailActive) holds.push('D4_ENTAILMENT_NOT_ADOPTED');
+    const p4SevenThemes = isPlainRecord(phase4Intelligence) ? safeOwnField(phase4Intelligence, 'sevenThemes', null) : null;
     const inferredPhase4Uncertain = Boolean(
-        phase4Intelligence
+        isPlainRecord(phase4Intelligence)
         && (
-            phase4Intelligence.status === 'EVALUATED_WITH_CALENDAR_OR_HOUR_UNCERTAINTY'
-            || phase4Intelligence.sevenThemes?.status === 'UNRESOLVED_CALENDAR_OR_HOUR'
+            safeOwnField(phase4Intelligence, 'status', null) === 'EVALUATED_WITH_CALENDAR_OR_HOUR_UNCERTAINTY'
+            || (isPlainRecord(p4SevenThemes) && safeOwnField(p4SevenThemes, 'status', null) === 'UNRESOLVED_CALENDAR_OR_HOUR')
         ),
     );
     const effectiveUncertain = Boolean(calendarUncertain || hourUncertain || inferredPhase4Uncertain);
 
-    const safePalaces = Array.isArray(palaces) ? palaces.filter((p) => p && typeof p === 'object') : [];
-    const safeEvidenceIndex = Array.isArray(evidenceIndex) ? evidenceIndex.filter((item) => item && typeof item === 'object') : [];
+    const safePalaces = safePlainRecordArray(palaces);
+    const safeEvidenceIndex = safePlainRecordArray(evidenceIndex);
 
     const baseGovernance = {
         schema: D4_TRACEABLE_SUMMARY_SCHEMA,
@@ -3056,53 +3082,55 @@ const SEVEN_THEME_STATIC_SUMMARY_TEMPLATES_VI = Object.freeze({
  * fail-closed calendar/hour uncertainty degradation.
  */
 export function buildControlledSevenThemesSynthesis(rawOpts = {}) {
-    const {
-        chart = null,
-        birth = null,
-        palaces = [],
-        evidenceIndex = [],
-        starSystem60Deep = null,
-        formationLifecycle86 = null,
-        tuHoaAndPhiTinhTopology = null,
-        vcdStructuralEvidence = null,
-        axes6Plus1 = null,
-        d4Entailment = null,
-        unknownPropagation = null,
-        crossSchoolDisagreements = [],
-        calendarUncertain: explicitCalendarUncertain = false,
-        hourUncertain: explicitHourUncertain = false,
-        hourUncertaintyReason: explicitHourUncertaintyReason = null,
-        incompleteTrace: explicitIncompleteTrace = false,
-        authority = null,
-    } = rawOpts && typeof rawOpts === 'object' ? rawOpts : {};
+    const chart = optData(rawOpts, 'chart', null);
+    const birth = optData(rawOpts, 'birth', null);
+    const palaces = optData(rawOpts, 'palaces', []);
+    const evidenceIndex = optData(rawOpts, 'evidenceIndex', []);
+    const starSystem60Deep = optData(rawOpts, 'starSystem60Deep', null);
+    const formationLifecycle86 = optData(rawOpts, 'formationLifecycle86', null);
+    const tuHoaAndPhiTinhTopology = optData(rawOpts, 'tuHoaAndPhiTinhTopology', null);
+    const vcdStructuralEvidence = optData(rawOpts, 'vcdStructuralEvidence', null);
+    const axes6Plus1 = optData(rawOpts, 'axes6Plus1', null);
+    const d4Entailment = optData(rawOpts, 'd4Entailment', null);
+    const unknownPropagation = optData(rawOpts, 'unknownPropagation', null);
+    const crossSchoolDisagreements = optData(rawOpts, 'crossSchoolDisagreements', []);
+    const explicitCalendarUncertain = optData(rawOpts, 'calendarUncertain', false);
+    const explicitHourUncertain = optData(rawOpts, 'hourUncertain', false);
+    const explicitHourUncertaintyReason = optData(rawOpts, 'hourUncertaintyReason', null);
+    const explicitIncompleteTrace = optData(rawOpts, 'incompleteTrace', false);
+    const authority = optData(rawOpts, 'authority', null);
 
-    const inferredCalCertainty = chart?.calendar?.certainty ?? null;
-    const inferredLunarUncertain = Boolean(chart?.calendar?.lunarYearUncertain || chart?.lunarYearUncertain);
+    const chartCalendar = safeOwnField(chart, 'calendar', null);
+    const inferredCalCertainty = safeOwnField(chartCalendar, 'certainty', null);
+    const inferredLunarUncertain = Boolean(
+        safeOwnField(chartCalendar, 'lunarYearUncertain', false) || safeOwnField(chart, 'lunarYearUncertain', false),
+    );
     const calendarUncertain = Boolean(
         explicitCalendarUncertain
         || inferredLunarUncertain
         || (inferredCalCertainty !== null && inferredCalCertainty !== 'COMPUTED')
     );
-    const inferredHourInput = birth ?? chart?.input ?? null;
-    const inferredRawHour = inferredHourInput?.hour;
-    const inferredRawMin = inferredHourInput?.minute;
+    const chartInput = safeOwnField(chart, 'input', null);
+    const inferredHourInput = isPlainRecord(birth) ? birth : (isPlainRecord(chartInput) ? chartInput : null);
+    const inferredRawHour = safeOwnField(inferredHourInput, 'hour', undefined);
+    const inferredRawMin = safeOwnField(inferredHourInput, 'minute', undefined);
     const inferredOddHour = Number.isInteger(inferredRawHour) && [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21].includes(inferredRawHour);
     const inferredHourUncertain = Boolean(
         inferredHourInput && (
-            inferredHourInput.hourUnknown === true
+            safeOwnField(inferredHourInput, 'hourUnknown', false) === true
             || inferredRawHour === null
             || inferredRawHour === undefined
             || inferredRawHour === 23
-            || inferredHourInput.hourBoundaryUncertain === true
-            || inferredHourInput.canhGioBoundaryUncertainty === true
-            || (inferredOddHour && (inferredHourInput.canhGioBoundary === true || inferredRawMin === 0))
+            || safeOwnField(inferredHourInput, 'hourBoundaryUncertain', false) === true
+            || safeOwnField(inferredHourInput, 'canhGioBoundaryUncertainty', false) === true
+            || (inferredOddHour && (safeOwnField(inferredHourInput, 'canhGioBoundary', false) === true || inferredRawMin === 0))
         )
     );
     const hourUncertain = Boolean(explicitHourUncertain || inferredHourUncertain);
     const hourUncertaintyReason = explicitHourUncertaintyReason ?? (
         !hourUncertain
             ? null
-            : (inferredHourInput?.hourUnknown === true || inferredRawHour == null)
+            : (safeOwnField(inferredHourInput, 'hourUnknown', false) === true || inferredRawHour == null)
                 ? 'HOUR_UNKNOWN'
                 : inferredRawHour === 23
                     ? 'DUAL_CANDIDATE_LATE_TY_BOUNDARY'
@@ -3126,17 +3154,16 @@ export function buildControlledSevenThemesSynthesis(rawOpts = {}) {
         datedEventPredictionsAllowed: false,
     };
 
-    const safePalaces = Array.isArray(palaces) ? palaces.filter((p) => p && typeof p === 'object') : [];
-    const safeEvidenceIndex = Array.isArray(evidenceIndex) ? evidenceIndex.filter((e) => e && typeof e === 'object') : [];
+    const safePalaces = safePlainRecordArray(palaces);
+    const safeEvidenceIndex = safePlainRecordArray(evidenceIndex);
     const staged = v2ActiveStagedKeys(authority);
     const d4SummaryActive = staged.has(D4_SUMMARY_V1_KEY);
-    const detectedIncompleteTrace = safePalaces.some((p) =>
-        Array.isArray(p?.groups?.unresolved)
-        && p.groups.unresolved.some((u) => u?.kind === 'SELECTION_TRACE_INCOMPLETE' || u?.code === 'SELECTION_TRACE_INCOMPLETE')
-    ) || (
-        Array.isArray(unknownPropagation?.items)
-        && unknownPropagation.items.some((u) => u?.kind === 'SELECTION_TRACE_INCOMPLETE' || u?.code === 'SELECTION_TRACE_INCOMPLETE')
-    );
+    const safeUnknownItems = safePlainRecordArray(safeOwnField(unknownPropagation, 'items', null));
+    const detectedIncompleteTrace = safePalaces.some((p) => {
+        const groups = safeOwnField(p, 'groups', null);
+        const unresolved = safePlainRecordArray(safeOwnField(groups, 'unresolved', null));
+        return unresolved.some((u) => safeOwnField(u, 'kind', null) === 'SELECTION_TRACE_INCOMPLETE' || safeOwnField(u, 'code', null) === 'SELECTION_TRACE_INCOMPLETE');
+    }) || safeUnknownItems.some((u) => safeOwnField(u, 'kind', null) === 'SELECTION_TRACE_INCOMPLETE' || safeOwnField(u, 'code', null) === 'SELECTION_TRACE_INCOMPLETE');
     const incompleteTrace = Boolean(explicitIncompleteTrace || detectedIncompleteTrace);
 
     // D4-R7 unitId + contentDigest + claimDigest integrity verification across evidenceIndex, palaces, and Bridge C claims
@@ -3174,16 +3201,16 @@ export function buildControlledSevenThemesSynthesis(rawOpts = {}) {
             }
         }
     }
-    const bridgeCLinkage = d4Entailment?.bridgeC_releasedIdentityLinkage ?? null;
-    const bridgeCChartRevision = typeof bridgeCLinkage?.chartRevision === 'string' && SHA256_HEX_RX.test(bridgeCLinkage.chartRevision)
-        ? bridgeCLinkage.chartRevision
+    const bridgeCLinkage = safeOwnField(d4Entailment, 'bridgeC_releasedIdentityLinkage', null);
+    const bridgeCChartRevisionRaw = safeOwnField(bridgeCLinkage, 'chartRevision', null);
+    const bridgeCChartRevision = typeof bridgeCChartRevisionRaw === 'string' && SHA256_HEX_RX.test(bridgeCChartRevisionRaw)
+        ? bridgeCChartRevisionRaw
         : null;
-    const bridgeCSourceRevision = typeof bridgeCLinkage?.sourceRevision === 'string' && bridgeCLinkage.sourceRevision.length > 0
-        ? bridgeCLinkage.sourceRevision
+    const bridgeCSourceRevisionRaw = safeOwnField(bridgeCLinkage, 'sourceRevision', null);
+    const bridgeCSourceRevision = typeof bridgeCSourceRevisionRaw === 'string' && bridgeCSourceRevisionRaw.length > 0
+        ? bridgeCSourceRevisionRaw
         : 'MDC-D4-ENTAIL/1#D4-ENTAILMENT-V1';
-    const bridgeCClaims = Array.isArray(bridgeCLinkage?.claims)
-        ? bridgeCLinkage.claims
-        : [];
+    const bridgeCClaims = safePlainRecordArray(safeOwnField(bridgeCLinkage, 'claims', null));
     for (const c of bridgeCClaims) {
         if (!c || typeof c !== 'object' || typeof c.unitId !== 'string' || !c.unitId.length || typeof c.contentDigest !== 'string' || !SHA256_HEX_RX.test(c.contentDigest)) {
             traceabilityError = true;
@@ -3233,12 +3260,13 @@ export function buildControlledSevenThemesSynthesis(rawOpts = {}) {
     }
 
     const byPalaceFn = new Map(safePalaces.map((p) => [p.functionId, p]));
-    const thanPalace = Array.isArray(chart?.palaces) ? chart.palaces.find((p) => p?.isThan) : null;
-    const thanFnId = thanPalace?.functionId ?? null;
+    const chartPalacesSafe = safePlainRecordArray(safeOwnField(chart, 'palaces', null));
+    const thanPalace = chartPalacesSafe.find((p) => safeOwnField(p, 'isThan', false)) ?? null;
+    const thanFnId = safeOwnField(thanPalace, 'functionId', null);
     const vcdPalaceSet = new Set(safePalaces.filter((p) => p.structure?.voChinhDieu).map((p) => p.functionId));
     const scopeHasVcd = (scope) => scope.some((fn) => vcdPalaceSet.has(fn));
-    const hasDisputedStem = Boolean(tuHoaAndPhiTinhTopology?.ok && tuHoaAndPhiTinhTopology.disputedSlotCount > 0);
-    const notableSpecs = Array.isArray(formationLifecycle86?.notableSpecs) ? formationLifecycle86.notableSpecs : [];
+    const hasDisputedStem = Boolean(isPlainRecord(tuHoaAndPhiTinhTopology) && tuHoaAndPhiTinhTopology.ok && tuHoaAndPhiTinhTopology.disputedSlotCount > 0);
+    const notableSpecs = safePlainRecordArray(safeOwnField(formationLifecycle86, 'notableSpecs', null));
     const scopedFormations = (scope) => {
         const scopeSet = new Set(scope);
         return notableSpecs.filter((s) => Array.isArray(s.anchors) && s.anchors.some((a) => scopeSet.has(a)));
@@ -3263,7 +3291,7 @@ export function buildControlledSevenThemesSynthesis(rawOpts = {}) {
         }
         return uniqueStr(out);
     };
-    const allDisputeIds = uniqueStr((crossSchoolDisagreements ?? []).map((d) => d?.disputeId));
+    const allDisputeIds = uniqueStr(safePlainRecordArray(crossSchoolDisagreements).map((d) => safeOwnField(d, 'disputeId', null)));
 
     const isUncertain = calendarUncertain || hourUncertain;
     const themeSpecs = [
@@ -3598,17 +3626,15 @@ export function buildControlledSevenThemesSynthesis(rawOpts = {}) {
  * calendar uncertainty, and uncertain hours.
  */
 export function buildPhase4WholeChartIntelligence(rawOpts = {}) {
-    const {
-        chart = null,
-        birth = null,
-        palaces = [],
-        evidenceIndex = [],
-        formationLinkage = null,
-        vcdStructuralEvidence = null,
-        axes6Plus1 = null,
-        d4Entailment = null,
-        authority = null,
-    } = rawOpts && typeof rawOpts === 'object' ? rawOpts : {};
+    const chart = optData(rawOpts, 'chart', null);
+    const birth = optData(rawOpts, 'birth', null);
+    const palaces = optData(rawOpts, 'palaces', []);
+    const evidenceIndex = optData(rawOpts, 'evidenceIndex', []);
+    const formationLinkage = optData(rawOpts, 'formationLinkage', null);
+    const vcdStructuralEvidence = optData(rawOpts, 'vcdStructuralEvidence', null);
+    const axes6Plus1 = optData(rawOpts, 'axes6Plus1', null);
+    const d4Entailment = optData(rawOpts, 'd4Entailment', null);
+    const authority = optData(rawOpts, 'authority', null);
 
     const staged = v2ActiveStagedKeys(authority);
     const d4AActive = staged.has(DK.D4_A);
@@ -3637,7 +3663,7 @@ export function buildPhase4WholeChartIntelligence(rawOpts = {}) {
         borrowedStarsMutateOccupancy: false,
     };
 
-    const safeChartPalaces = Array.isArray(chart?.palaces) ? chart.palaces.filter((p) => p && typeof p === 'object') : [];
+    const safeChartPalaces = safePlainRecordArray(safeOwnField(chart, 'palaces', null));
     if (safeChartPalaces.length !== 12) {
         return {
             ...governance,
@@ -3656,29 +3682,42 @@ export function buildPhase4WholeChartIntelligence(rawOpts = {}) {
         };
     }
 
-    const chartForShared = birth && !chart.input
-        ? { ...chart, input: { day: birth.day, month: birth.month, year: birth.year, hour: birth.hour, gender: birth.gender } }
+    const chartInput = safeOwnField(chart, 'input', null);
+    const chartForShared = isPlainRecord(birth) && !chartInput
+        ? {
+            ...chart,
+            input: {
+                day: safeOwnField(birth, 'day', undefined),
+                month: safeOwnField(birth, 'month', undefined),
+                year: safeOwnField(birth, 'year', undefined),
+                hour: safeOwnField(birth, 'hour', undefined),
+                gender: safeOwnField(birth, 'gender', undefined),
+            },
+        }
         : chart;
-    const calendarCertainty = chart?.calendar?.certainty ?? null;
-    const lunarYearUncertain = Boolean(chart?.calendar?.lunarYearUncertain || chart?.lunarYearUncertain);
+    const chartCalendar = safeOwnField(chart, 'calendar', null);
+    const calendarCertainty = safeOwnField(chartCalendar, 'certainty', null);
+    const lunarYearUncertain = Boolean(
+        safeOwnField(chartCalendar, 'lunarYearUncertain', false) || safeOwnField(chart, 'lunarYearUncertain', false),
+    );
     const calendarUncertain = lunarYearUncertain || (calendarCertainty !== null && calendarCertainty !== 'COMPUTED');
 
-    const hourInput = birth ?? chart?.input ?? null;
-    const rawHour = hourInput?.hour;
-    const rawMin = hourInput?.minute;
+    const hourInput = isPlainRecord(birth) ? birth : (isPlainRecord(chartInput) ? chartInput : null);
+    const rawHour = safeOwnField(hourInput, 'hour', undefined);
+    const rawMin = safeOwnField(hourInput, 'minute', undefined);
     const isOddHour = Number.isInteger(rawHour) && [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21].includes(rawHour);
     const hourUncertain = Boolean(
         hourInput && (
-            hourInput.hourUnknown === true
+            safeOwnField(hourInput, 'hourUnknown', false) === true
             || rawHour === null
             || rawHour === undefined
             || rawHour === 23
-            || hourInput.hourBoundaryUncertain === true
-            || hourInput.canhGioBoundaryUncertainty === true
-            || (isOddHour && (hourInput.canhGioBoundary === true || rawMin === 0))
+            || safeOwnField(hourInput, 'hourBoundaryUncertain', false) === true
+            || safeOwnField(hourInput, 'canhGioBoundaryUncertainty', false) === true
+            || (isOddHour && (safeOwnField(hourInput, 'canhGioBoundary', false) === true || rawMin === 0))
         )
     );
-    const hourUncertaintyReason = hourInput?.hourUnknown === true || rawHour == null
+    const hourUncertaintyReason = safeOwnField(hourInput, 'hourUnknown', false) === true || rawHour == null
         ? 'HOUR_UNKNOWN'
         : rawHour === 23
             ? 'DUAL_CANDIDATE_LATE_TY_BOUNDARY'
@@ -3951,8 +3990,8 @@ export function buildPhase4WholeChartIntelligence(rawOpts = {}) {
     }
 
     // 6. Cross-Layer Coherence Matrix, OD-MAJ-DERIVED-01 Rule-Basis Ledger & Unknown Propagation
-    const safePalaces = Array.isArray(palaces) ? palaces.filter((p) => p && typeof p === 'object') : [];
-    const safeEvidenceIndex = Array.isArray(evidenceIndex) ? evidenceIndex.filter((e) => e && typeof e === 'object') : [];
+    const safePalaces = safePlainRecordArray(palaces);
+    const safeEvidenceIndex = safePlainRecordArray(evidenceIndex);
     const servedPalaceCount = safePalaces.filter((p) => Array.isArray(p.evidence) && p.evidence.length > 0).length;
     const vcdPalaceIds = safePalaces.filter((p) => p.structure?.voChinhDieu).map((p) => p.functionId);
     const axesEntries = axes6Plus1?.byId && typeof axes6Plus1.byId === 'object' ? Object.values(axes6Plus1.byId) : [];
