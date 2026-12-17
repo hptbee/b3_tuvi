@@ -106,9 +106,9 @@ test('2: GAP_COUNTERVAILING_SCOPE_ASYMMETRY resolved — real cross-palace ENGIN
     assert.equal(uc.bothSidesKept, true);
     assert.equal(uc.winner, null);
 
-    // Chart-wide countervailing pairs match private bridge exactly (7 pairs: 1 favourable vs 6 unfavourable + 1 mixed)
-    assert.equal(uc.chartWideCountervailingPairs.length, 7);
-    assert.equal(uc.bySection.chartWideAll12Palaces.countervailingPairs.length, 7);
+    // Chart-wide countervailing pairs match private bridge exactly (1,269 pairs after 1,236-unit release)
+    assert.equal(uc.chartWideCountervailingPairs.length, 1269);
+    assert.equal(uc.bySection.chartWideAll12Palaces.countervailingPairs.length, 1269);
     assert.equal(
         uc.chartWideCountervailingPairs.length,
         bridge.linkageDimensions.countervailingEvidence.chartWideCountervailingPairs.length,

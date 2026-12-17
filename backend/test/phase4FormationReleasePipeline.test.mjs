@@ -11,7 +11,12 @@ import { b3LunarYearUncertainDates } from '../src/calendar/b3Calendar.js';
 import { castLocalChart } from '../src/knowledge/semantics/interpretationV3/natalCast.js';
 import { TRUSTED_FORMATION_DEFINITIONS } from '../src/knowledge/semantics/formationsV3/catalogV1.js';
 import { FORMATION_DEFINITIONS_W1_PURE_7 } from '../src/knowledge/semantics/formationsV3/catalogW1.js';
-import { FORMATION_DEFINITIONS_SAFE_GATED_9, FORMATION_DEFINITIONS_W1_EXT_33 } from '../src/knowledge/semantics/formationsV3/catalogW1Ext.js';
+import {
+    FORMATION_DEFINITIONS_PHASE5B_MING_W1,
+    FORMATION_DEFINITIONS_SAFE_GATED_9,
+    FORMATION_DEFINITIONS_W1_EXT_33,
+    evaluateExtAstTree,
+} from '../src/knowledge/semantics/formationsV3/catalogW1Ext.js';
 import { formationChartRecord, prepareFormationChart } from '../src/knowledge/semantics/formationsV3/chartFacts.js';
 import { evaluateFormationTree } from '../src/knowledge/semantics/formationsV3/leaves.js';
 import {
@@ -39,7 +44,12 @@ const READINESS_MODULE_PATH = path.join(REPO_ROOT, 'backend/src/knowledge/semant
 const CATALOG_W1_EXT_PATH = path.join(REPO_ROOT, 'backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js');
 
 const ALL_CATALOG_DEFS = new Map();
-for (const d of [...TRUSTED_FORMATION_DEFINITIONS, ...FORMATION_DEFINITIONS_W1_PURE_7, ...FORMATION_DEFINITIONS_W1_EXT_33]) {
+for (const d of [
+    ...TRUSTED_FORMATION_DEFINITIONS,
+    ...FORMATION_DEFINITIONS_W1_PURE_7,
+    ...FORMATION_DEFINITIONS_W1_EXT_33,
+    ...FORMATION_DEFINITIONS_PHASE5B_MING_W1,
+]) {
     if (!ALL_CATALOG_DEFS.has(d.definitionId)) ALL_CATALOG_DEFS.set(d.definitionId, d);
     if (!ALL_CATALOG_DEFS.has(d.formationId)) ALL_CATALOG_DEFS.set(d.formationId, d);
 }
@@ -222,13 +232,28 @@ test('B1: Bucket A (combo_36, combo_33, dingpin-08) surfaces Scope-005 holds clo
         }
     }
 
-    // Exclusion witness (combo_15 with sat/ky in TPTC) and calendar-uncertain fail-closed witness (even under simulatedScope006Gates!)
-    const exclChart = castLocalChart({ year: 1971, month: 11, day: 15, hour: 16, gender: 1 }).normalizedChart;
+    // Disputed 1972 (Nham) witness for combo_15 fails closed UNRESOLVED under 5-profile D-3 unanimity even with EXT-01 active.
+    const exclChart = castLocalChart({ year: 1972, month: 2, day: 15, hour: 16, gender: 1 }).normalizedChart;
     const exclRes = evaluateScope006FormationReadiness('combo_15', exclChart, {
         simulatedScope006Gates: SIM_ALL_SCOPE006,
     });
     assertLockedResult(exclRes);
-    assert.equal(exclRes.structuralStatus, 'EXCLUDED');
+    assert.equal(exclRes.structuralStatus, 'UNRESOLVED');
+    assert.ok(exclRes.reasonCodes.includes('D3_PROFILE_DISAGREEMENT'));
+
+    // 1971-11-15 h=16 (Tan, Cu Mon + unanimous Hoa Loc at Ngo [Than]) APPLIES when d2p8CompleteEvidence unlocks EXT-01 and fails closed on 'than' when locked.
+    const thanTanChart = castLocalChart({ year: 1971, month: 11, day: 15, hour: 16, gender: 1 }).normalizedChart;
+    const thanTanOpen = evaluateScope006FormationReadiness('combo_15', thanTanChart, {
+        simulatedScope006Gates: SIM_ALL_SCOPE006,
+    });
+    assertLockedResult(thanTanOpen);
+    assert.equal(thanTanOpen.structuralStatus, 'APPLIES');
+    const thanTanLocked = evaluateScope006FormationReadiness('combo_15', thanTanChart, {
+        simulatedScope006Gates: { ...SIM_ALL_SCOPE006, d2p8CompleteEvidence: false },
+    });
+    assertLockedResult(thanTanLocked);
+    assert.equal(thanTanLocked.structuralStatus, 'UNRESOLVED');
+    assert.ok(thanTanLocked.reasonCodes.includes('BLOCKED_OPERAND:than'));
 
     const dinggui01ExclChart = castLocalChart({ year: 1970, month: 11, day: 15, hour: 20, gender: 1 }).normalizedChart;
     const dg01Res = evaluateScope006FormationReadiness('dinggui-01', dinggui01ExclChart, {
@@ -330,9 +355,12 @@ test('B2: all 24 candidates (Bucket A 3 + Bucket B 21) verify definitionDigestV1
 
             // Check simulated positive/negative readiness behavior per formation category:
             if (pkg.definitionRef.formationId === 'dinggui-08') {
-                // DINGGUI-08 candidate witness divergence is explicitly disclosed rather than hidden
+                // DINGGUI-08 CW-62 seating & +1/-1 branches stay UNRESOLVED until Owner adjudication
                 assert.ok(sim.witnessDivergenceNote?.includes('CANDIDATE_VS_CATALOG_SEATING_DIVERGENCE'));
-                assert.equal(sim.structuralStatus, 'DOES_NOT_APPLY');
+                assert.equal(sim.structuralStatus, w.kind === 'POSITIVE' ? 'UNRESOLVED' : 'DOES_NOT_APPLY');
+            } else if (pkg.definitionRef.formationId === 'dinggui-01') {
+                // DINGGUI-01 keeps undefined_set 吉星 fail-closed UNRESOLVED (hardcoded 7-star substitution removed)
+                assert.equal(sim.structuralStatus, w.kind === 'POSITIVE' ? 'UNRESOLVED' : 'DOES_NOT_APPLY', `${slug}:${w.witnessId}`);
             } else if (pkg.definitionRef.formationId === 'dingfu-02') {
                 // Disputed dual-route formation: POSITIVE hits W1_QUANSHU (APPLIES) vs TRUNG_CHAU (DOES_NOT_APPLY) -> CONTESTED
                 assert.equal(sim.structuralStatus, w.kind === 'POSITIVE' ? 'CONTESTED' : 'DOES_NOT_APPLY');
@@ -359,12 +387,14 @@ test('B2: all 24 candidates (Bucket A 3 + Bucket B 21) verify definitionDigestV1
         assert.equal(seenFormationIds.has(id), true, `Missing candidate directory for ${id}`);
     }
 
-    // Verify dinggui-08 canonical catalog AST works deterministically on CW-62 (POS) and CW-63 (NEG)
+    // Verify dinggui-08 canonical catalog AST evaluates +1/-1 seating branches deterministically while holding CW-62 UNRESOLVED
     const cw62 = castLocalChart({ year: 1960, month: 1, day: 4, hour: 16, gender: 1 }).normalizedChart;
     const cw63 = castLocalChart({ year: 1994, month: 5, day: 15, hour: 18, gender: 1 }).normalizedChart;
     const dg08Pos = evaluateScope006FormationReadiness('dinggui-08', cw62, { simulatedScope006Gates: SIM_ALL_SCOPE006 });
     const dg08Neg = evaluateScope006FormationReadiness('dinggui-08', cw63, { simulatedScope006Gates: SIM_ALL_SCOPE006 });
-    assert.equal(dg08Pos.schoolProfileStatuses.W1_QUANSHU, 'APPLIES');
+    assert.equal(dg08Pos.schoolProfileStatuses.W1_QUANSHU_MA_AN_MENH_PLUS1, 'APPLIES');
+    assert.equal(dg08Pos.schoolProfileStatuses.W1_QUANSHU_MA_AN_MENH_MINUS1, 'DOES_NOT_APPLY');
+    assert.equal(dg08Pos.structuralStatus, 'UNRESOLVED');
     assert.equal(dg08Neg.structuralStatus, 'DOES_NOT_APPLY');
 
     // Keep tai_loc_giap_ma:1 (dingfu-03) strictly WITHHELD / AI_NO_DECISION
@@ -435,11 +465,13 @@ test('B3: Wave-4 Bucket C prototypes (combo_32, combo_54, combo_59, combo_02, co
     assert.equal(c16Closed.structuralStatus, 'UNRESOLVED');
     assert.ok(c16Closed.reasonCodes.includes('BLOCKED_OPERAND:tu_hoa'));
 
+    // c16Stacked (1971 Tan) has disputed Tan Hoa Quyen across the 5 D-3 profiles -> UNRESOLVED (D3_PROFILE_DISAGREEMENT)
     const c16SimStacked = evaluateWave4BucketCPrototype('combo_16', c16Stacked, { simulatedScope006Gates: SIM_ALL_SCOPE006 });
     assertLockedResult(c16SimStacked);
-    assert.equal(c16SimStacked.structuralStatus, 'CONTESTED');
+    assert.equal(c16SimStacked.structuralStatus, 'UNRESOLVED');
+    assert.ok(c16SimStacked.reasonCodes.includes('D3_PROFILE_DISAGREEMENT'));
     assert.equal(c16SimStacked.schoolProfileStatuses.W1_QUANSHU, 'DOES_NOT_APPLY');
-    assert.equal(c16SimStacked.schoolProfileStatuses.T1_TAN_BIEN, 'APPLIES');
+    assert.equal(c16SimStacked.schoolProfileStatuses.T1_TAN_BIEN, 'UNRESOLVED');
 
     const c16SimSplit = evaluateWave4BucketCPrototype('combo_16', c16Split, {
         simulatedScope006Gates: { ...SIM_ALL_SCOPE006, d2Struct: false },
@@ -814,12 +846,23 @@ test('Reassessment & Beyond-34 Wave-4: bucket-c-reassessment reconciles 58/58 ac
             const prep = prepareFormationChart({ chart: normalizedChart, provenance: { kind: 'ENGINE_CAST' } });
             assert.equal(prep.valid, true);
             const rec = formationChartRecord(prep.handle);
-            const condRes = evaluateFormationTree(
-                def.readings[0].condition,
-                { chart: rec.chart, known: rec.known, markersKnown: rec.markersKnown === true },
-                {},
-            );
-            assert.equal(condRes.status, w.expectedMatch ? 'MATCH' : 'NO_MATCH', `${slug}:${w.witnessId}`);
+            if (def.readings?.[0]?.condition) {
+                const condRes = evaluateFormationTree(
+                    def.readings[0].condition,
+                    { chart: rec.chart, known: rec.known, markersKnown: rec.markersKnown === true },
+                    {},
+                );
+                assert.equal(condRes.status, w.expectedMatch ? 'MATCH' : 'NO_MATCH', `${slug}:${w.witnessId}`);
+            } else {
+                const openRes = evaluateExtAstTree(def.condition, normalizedChart, {
+                    d3AllTuHoaUnanimousActive: true,
+                    d3TuHoaActive: true,
+                });
+                assert.equal(openRes.status, w.expectedMatch ? 'MATCH' : 'NO_MATCH', `${slug}:${w.witnessId}`);
+                if (w.kind === 'POSITIVE' || w.kind === 'NEAR_MISS') {
+                    assert.equal(evaluateExtAstTree(def.condition, normalizedChart, {}).status, 'UNRESOLVED', `${slug}:${w.witnessId} must fail closed under D-3`);
+                }
+            }
         }
     }
 });

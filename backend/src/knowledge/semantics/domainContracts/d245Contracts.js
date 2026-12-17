@@ -42,19 +42,57 @@ const CLOSED = deepFreeze({ adopted: false, mechanism: 'NONE', holds: ['D2_NOT_A
  * INERT wiring (#606 pattern): no record, record pin or AUTHORITY_V2 scope extension exists for these contracts, so no genuine capability
  * can carry these keys. Adoption = a pinned scope extension (authorityV2.js V2_SCOPE_EXTENSIONS) + a pinned v2 owner record + a base move.
  */
+export const SCOPE006_KEY_SUFFIXES = Object.freeze([
+    'S6-D2P3-EXT',
+    'S6-D2P5-HOIHOP',
+    'S6-D2P7-PREFACE',
+    'S6-D2P8-OPS',
+    'S6-D1-MENH',
+    'S6-D3-NATAL',
+    'S6-SP01-KONG',
+    'S6-EXT07-OFFSET',
+]);
+export const SCOPE006_V1_KEYS = Object.freeze(SCOPE006_KEY_SUFFIXES.map((s) => `MDC-SCOPE006-FORM/1#${s}`));
+export const SCOPE006_V2_KEYS = Object.freeze(SCOPE006_KEY_SUFFIXES.map((s) => `MDC-SCOPE006-FORM/2#${s}`));
+export const SCOPE006_STAGED_KEYS = Object.freeze([...SCOPE006_V1_KEYS, ...SCOPE006_V2_KEYS]);
+
 export const D2D4D7_KEYS = deepFreeze({ D2: [DK.D2_STRUCT, DK.D2_DIGEST, DK.D2_UNIT], D4: [DK.D4_A], D7: [DK.D7_LN1] });
-const STAGED_KEYS = Object.freeze([...Object.values(D2D4D7_KEYS).flat(), DK.D2P_3, DK.D5_1A, DK.D4_ENTAILMENT_V1]);
+const STAGED_KEYS = Object.freeze([
+    ...Object.values(D2D4D7_KEYS).flat(),
+    DK.D2P_3,
+    DK.D5_1A,
+    DK.D4_ENTAILMENT_V1,
+    DK.D4_SUMMARY_V1,
+    DK.D5_MENH_STRUCT_V1,
+    DK.D7_ASSESS_V1,
+    ...SCOPE006_STAGED_KEYS,
+]);
+
+/**
+ * Pure helper filtering staged keys active in the AUTHORITY_V2 lane from an explicit key set and own-property lane map.
+ */
+export function filterV2StagedKeys(activeKeySet, lanesByKey) {
+    if (!(activeKeySet instanceof Set) || !lanesByKey || typeof lanesByKey !== 'object') {
+        return new Set();
+    }
+    return new Set(
+        STAGED_KEYS.filter(
+            (k) => activeKeySet.has(k) && Object.hasOwn(lanesByKey, k) && lanesByKey[k] === DECISION_LANES.V2,
+        ),
+    );
+}
 
 /**
  * The staged keys active through the AUTHORITY_V2 lane of a genuine owner or combined capability. A simulated, forged or null capability,
  * or a key carried by the v1 lane (which cannot take new records), yields nothing.
  */
 export function v2ActiveStagedKeys(capability) {
-    let lanes = null, keys = new Set();
+    let lanes = null;
+    let keys = new Set();
     try { lanes = decisionLanes(capability); } catch { lanes = null; }
     if (!lanes) return new Set();
     try { keys = activeDecisions(capability); } catch { keys = new Set(); }
-    return new Set(STAGED_KEYS.filter((k) => keys.has(k) && lanes[k] === DECISION_LANES.V2));
+    return filterV2StagedKeys(keys, lanes);
 }
 
 /**

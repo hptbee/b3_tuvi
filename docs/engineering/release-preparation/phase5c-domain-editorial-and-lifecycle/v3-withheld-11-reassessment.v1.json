@@ -1,0 +1,998 @@
+{
+  "schema": "b3.phase5c-v3-withheld-reassessment/1",
+  "governance": {
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "interpretationAllowed": false,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "expertVerified": false,
+    "claimedReleasedDelta": 0,
+    "officialReleaseApproval": false
+  },
+  "baseline": {
+    "v3ReleasePath": "backend/src/knowledge/v3Release/v3-release.v1.json",
+    "v3ReleaseSha256": "2164e9a5058dac127b73be801241df2ca9e9795375b0f8d6af827ff032ddbec8",
+    "totalRegistered": 1247,
+    "releasedCount": 1236,
+    "withheldCount": 11
+  },
+  "summaryCounts": {
+    "totalWithheldUnits": 11,
+    "keepClosedPermanentlySuperseded": 2,
+    "formationCleanAwaitingOwnerAndNeon": 1,
+    "actionableR2EditorialAndSuccessorSpecsAuthored": 8
+  },
+  "units": [
+    {
+      "unitId": "P2:cu_mon:tu_tuc:1",
+      "candidateId": "v3u-UDI6Y3VfbW9uOnR1X3R1Yzox",
+      "lane": "MAJOR_RETIRED_SUPERSEDED",
+      "currentPublication": "withheld",
+      "dispositionPhase5C": "KEEP_CLOSED_PERMANENTLY_SUPERSEDED",
+      "cellCoveredByReleased": [
+        "P2:cu_mon:tu_tuc:2"
+      ],
+      "exactCurrentBlocker": "Retired atomically by OD-CU-MON-TU-TUC-RETIRE-01 (CU_MON_TU_TUC_RETIRED = SUPERSEDED_BY_CU_MON_TU_TUC_2 in v3Policy.js:244) because historical :1 contained J2-604 omission and undefined 吉星 defects.",
+      "actionableNowByCarbon": false,
+      "actionableByNeon": false,
+      "notes": "Historical QA and editorial rejection evidence remain immutable. Do NOT reopen or re-release.",
+      "nextGate": {
+        "nextGateOwner": "KEEP_CLOSED_SUPERSEDED",
+        "blockingDecisionIds": [],
+        "blockingNeonTaskIds": [],
+        "postGateReleaseStep": "NONE_PERMANENTLY_SUPERSEDED"
+      }
+    },
+    {
+      "unitId": "P2:loc_ton:dien_trach:1",
+      "candidateId": "v3u-UDI6bG9jX3RvbjpkaWVuX3RyYWNoOjE",
+      "lane": "SUPPORTING_HOLD_SUPERSEDED",
+      "currentPublication": "withheld",
+      "dispositionPhase5C": "KEEP_CLOSED_PERMANENTLY_SUPERSEDED",
+      "cellCoveredByReleased": [
+        "P2:loc_ton:dien_trach:2",
+        "P2:loc_ton:dien_trach:3",
+        "P2:loc_ton:dien_trach:4"
+      ],
+      "exactCurrentBlocker": "Held under HOLD_DO_NOT_SUBMIT (AI_NO_DECISION); base definition.exclusion === null omits adverse J2:783 limb 加羊陀火鈴空劫田宅少; cell is already released via successors :2/:3/:4.",
+      "actionableNowByCarbon": false,
+      "actionableByNeon": false,
+      "notes": "Do NOT reopen or submit :1.",
+      "nextGate": {
+        "nextGateOwner": "KEEP_CLOSED_SUPERSEDED",
+        "blockingDecisionIds": [],
+        "blockingNeonTaskIds": [],
+        "postGateReleaseStep": "NONE_PERMANENTLY_SUPERSEDED"
+      }
+    },
+    {
+      "unitId": "P3:formation:tai_loc_giap_ma:1",
+      "candidateId": "v3u-UDM6Zm9ybWF0aW9uOnRhaV9sb2NfZ2lhcF9tYTox",
+      "lane": "FORMATION_P3_SCOPE006",
+      "currentPublication": "withheld",
+      "dispositionPhase5C": "EDITORIAL_CLEAN_AWAITING_OWNER_AND_NEON",
+      "cellCoveredByReleased": [],
+      "exactCurrentBlocker": "Wait-gated in phase4FormationReleasePipeline.test.mjs:374 (WITHHELD_AI_NO_DECISION) + Scope-006 OD-S6-BARE-LOC-01 Owner adoption + Neon v3Inputs.js:2686-2702 v2 re-pin + independent b3-release-policy/3 carbon-high-editorial review.",
+      "sourceCandidatePackage": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/tai-loc-giap-ma/candidate.authored.json",
+      "actionableNowByCarbon": false,
+      "actionableByNeon": true,
+      "notes": "Editorial prose already clean (no Han, no prediction hits); prioritized Tier-0 closure item after OD-S6-BARE-LOC-01 approval.",
+      "nextGate": {
+        "nextGateOwner": "OWNER_DECISION_THEN_NEON",
+        "blockingDecisionIds": [
+          "OD-DEL-CARBON-PHASE5A-01",
+          "OD-S6-BARE-LOC-01"
+        ],
+        "blockingNeonTaskIds": [
+          "NEON-P5C-05"
+        ],
+        "postGateReleaseStep": "Owner Adoption PR A -> Base-Move PR B -> Neon v3Inputs.js:2686-2702 dingfu-03 v2 re-pin & readiness fix -> independent b3-release-policy/3 carbon-high-editorial review"
+      }
+    },
+    {
+      "unitId": "P2M3:pha_quan:menh:04a",
+      "candidateId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA0YQ",
+      "lane": "MAJOR_M3_MENH_OD_PP1_REJECTED",
+      "currentPublication": "withheld",
+      "dispositionPhase5C": "ACTIONABLE_SUCCESSOR_NEEDS_NEON_BINDING",
+      "cellCoveredByReleased": [
+        "P2M3:pha_quan:menh:02",
+        "P2M3:pha_quan:menh:03",
+        "P2M3:pha_quan:menh:10a",
+        "P2M3:pha_quan:menh:24a"
+      ],
+      "exactCurrentBlocker": "DSP-61 (J2:367 與文曲同度一生貧士，更入水鄉殘疾，雖富不久、夭折 not linked as contradicts peer :04c) | MISSING_PREDICATE:body_palace (J2:379 身宮 male verse 廉貞火羊陀會兇，不見傷殘定壽夭 :22; Liêm Trinh always in tam hợp of Tử-Phá Sửu/Mùi) | OPEN_CONVENTION:SCOPE-1 (J2:382 破軍女命不宜逢 :24a host-level female adverse verse)",
+      "immutableRejectionReport": {
+        "path": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA0YQ-8ec29412cff1-pp1.json",
+        "sha256": "704fa8222f851bfba15d1503f0ee3377604a01ac075cdcad84146104b7326d65"
+      },
+      "targetRevision": "r2",
+      "sourcePins": [
+        {
+          "id": "J2-367",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 367,
+          "endLine": 367,
+          "sha256": "f65e1c0bbd81c6911de1a41d0d093e3bf62de1cbfe7ab72097cadfc546dd8a07",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF"
+        },
+        {
+          "id": "J2-379",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 379,
+          "endLine": 379,
+          "sha256": "7fa05166ecd7c1ea2367f18bb6d9ab9e59e6b826959556ce4c84c13e70458352",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF"
+        },
+        {
+          "id": "J2-382",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 382,
+          "endLine": 382,
+          "sha256": "badf329c980a9be25dbb6f2569ca60983e82432dc173f06d850b7c24ec69d181",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF"
+        }
+      ],
+      "lineageRelationsRequired": [
+        {
+          "kind": "CONTRADICTS",
+          "peerUnitId": "P2M3:pha_quan:menh:04c",
+          "reason": "DSP-61 J2:367 Văn Khúc cùng độ: kẻ sĩ nghèo, vào đất Thủy tàn tật, giàu không lâu, yểu thọ"
+        },
+        {
+          "kind": "CONDITIONAL_PEER",
+          "peerUnitId": "P2M3:pha_quan:menh:22",
+          "reason": "J2:379 nam mệnh Thân cư Mệnh gặp Liêm Trinh + sát tinh"
+        },
+        {
+          "kind": "CONDITIONAL_PEER",
+          "peerUnitId": "P2M3:pha_quan:menh:24a",
+          "reason": "J2:382 nữ mệnh Phá Quân (OPEN_CONVENTION:SCOPE-1)"
+        }
+      ],
+      "requiredAstAndRuntimeFixesForNeon": [
+        "Register same-ID r2 successor in v3Inputs.js using implemented body_palace predicate (natalFactsCondition.js) to attach J2:379 (:22) guard alongside :04c (DSP-61) and :24a (SCOPE-1).",
+        "Bind revised contentDigest + run fresh independent b3-release-policy/3 carbon-high-editorial review (preserving immutable OD-PP-1 rejection v3u-...-pp1.json)."
+      ],
+      "r2EditorialDraft": {
+        "paragraphs": [
+          "Theo mục cung Mệnh sao Phá Quân trong Tử Vi Đẩu Số Toàn Thư, Phá Quân gặp Tử Vi đồng cung thì có uy quyền (hỉ Tử Vi hữu uy quyền)."
+        ],
+        "conditionVi": "Lời này xét khi Phá Quân tọa thủ tại cung Mệnh và đồng cung với Tử Vi (tại Sửu hoặc Mùi), giữ độc lập với các câu hạn chế riêng về Văn Khúc đồng cung, nam mệnh có Thân cư Mệnh, và câu riêng cho nữ mệnh.",
+        "exclusionVi": "Đoạn nguồn nêu hai ràng buộc cùng mục cần đối chiếu đồng thời: nếu Phá Quân đồng cung Văn Khúc tại Sửu hoặc Mùi (câu tiếp liền sau), cổ văn chép chủ kẻ sĩ nghèo suốt đời, vào đất Thủy thì tàn tật, dù giàu cũng không lâu và dễ yểu thọ; ngoài ra ở cung Sửu Mùi có Liêm Trinh trong tam hợp nên cần xét riêng thế nam mệnh có Thân cư Mệnh và câu nữ mệnh bất lợi khi đủ điều kiện.",
+        "cautionVi": "Đây là nhận định truyền thống về khí chất và uy quyền trong Toàn Thư, hoàn toàn không phải lời khẳng định hay dự báo tất định về địa vị, tài sản hay tuổi thọ của một cá nhân cụ thể.",
+        "sourceExplanationVi": "Trong nguyên văn mục Phá Quân tại cung Mệnh, vế Phá Quân ưa Tử Vi để có uy quyền đứng cạnh vế Thiên Lương và Thiên Phủ có thể chế hóa tính hung, liền ngay sau đó là câu đồng cung Văn Khúc chủ kẻ sĩ nghèo, vào đất Thủy tàn tật, giàu không bền và yểu thọ. Việc nêu đầy đủ cả phần bất lợi đi kèm giúp không che mờ sắc thái gốc của toàn đoạn.",
+        "relationNoticeVi": "Lời luận này chỉ đánh giá riêng khía cạnh uy quyền khi Tử Phá đồng cung tại Mệnh; cell Phá Quân cung Mệnh đã có các đơn vị khác phục vụ ổn định, và mọi câu xung khắc về Văn Khúc, Thân cung hay nữ mệnh đều đứng song song độc lập khi được phát hành.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, mục cung Mệnh, sao Phá Quân, J2:367 cùng dẫn chiếu J2:379 và J2:382).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "r2EditorialVerification": {
+        "digestSha256": "228ca99162afc88bf29bf2df585897515ed0ec0080b9ffd70f5fa363f4d5cfd4",
+        "fieldsVerifiedClean": [
+          "paragraphs",
+          "conditionVi",
+          "exclusionVi",
+          "cautionVi",
+          "sourceExplanationVi",
+          "relationNoticeVi",
+          "attributionVi",
+          "sourceDisclosureVi"
+        ]
+      },
+      "actionableNowByCarbon": true,
+      "actionableByNeon": true,
+      "nextGate": {
+        "nextGateOwner": "NEON_ENGINEERING",
+        "blockingDecisionIds": [],
+        "blockingNeonTaskIds": [
+          "NEON-P5C-06"
+        ],
+        "postGateReleaseStep": "Neon r2 packet, relation/predicate & exclusion binding -> independent b3-release-policy/3 review"
+      }
+    },
+    {
+      "unitId": "P2M3:pha_quan:menh:05",
+      "candidateId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA1",
+      "lane": "MAJOR_M3_MENH_OD_PP1_REJECTED",
+      "currentPublication": "withheld",
+      "dispositionPhase5C": "ACTIONABLE_SUCCESSOR_NEEDS_NEON_BINDING",
+      "cellCoveredByReleased": [
+        "P2M3:pha_quan:menh:02",
+        "P2M3:pha_quan:menh:03",
+        "P2M3:pha_quan:menh:10a",
+        "P2M3:pha_quan:menh:24a"
+      ],
+      "exactCurrentBlocker": "MISSING_PREDICATE:body_palace (J2:379 身宮 male verse :22 applies when Thân cư Mệnh; Liêm Trinh always opposite Phá Quân at Tý/Ngọ) | OPEN_CONVENTION:SCOPE-1 (J2:378 破軍一曜最難當 :21a and J2:382 破軍女命不宜逢 :24a unlinked) | OD-INTERP-02_DISCLOSURE (J2:367 Văn Khúc continuation 更入水鄉殘疾，雖富不久、夭折 omitted)",
+      "immutableRejectionReport": {
+        "path": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA1-c478a9b4c5ad-pp1.json",
+        "sha256": "ae50f6f3d92bc4cbfc4c2c1262d8ff9fbcf183a07425a08a219735debb05b542"
+      },
+      "targetRevision": "r2",
+      "sourcePins": [
+        {
+          "id": "J2-367",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 367,
+          "endLine": 367,
+          "sha256": "f65e1c0bbd81c6911de1a41d0d093e3bf62de1cbfe7ab72097cadfc546dd8a07",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF"
+        },
+        {
+          "id": "J2-378",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 378,
+          "endLine": 378,
+          "sha256": "773f89a66e14750647d7c085c40adb02d8524a7a62e273ffb010914841df7710",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF"
+        },
+        {
+          "id": "J2-379",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 379,
+          "endLine": 379,
+          "sha256": "7fa05166ecd7c1ea2367f18bb6d9ab9e59e6b826959556ce4c84c13e70458352",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF"
+        },
+        {
+          "id": "J2-381",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 381,
+          "endLine": 381,
+          "sha256": "cfbbc9a667419e588fc5be6dcbb7382d102826e8be4830bc6c93fa778164db23",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF"
+        },
+        {
+          "id": "J2-382",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 382,
+          "endLine": 382,
+          "sha256": "badf329c980a9be25dbb6f2569ca60983e82432dc173f06d850b7c24ec69d181",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF"
+        }
+      ],
+      "lineageRelationsRequired": [
+        {
+          "kind": "CONTRADICTS",
+          "peerUnitId": "P2M3:pha_quan:menh:04c",
+          "reason": "DSP-61 Văn Khúc cùng độ"
+        },
+        {
+          "kind": "CONDITIONAL_PEER",
+          "peerUnitId": "P2M3:pha_quan:menh:22",
+          "reason": "J2:379 Thân cư Mệnh + Liêm Trinh đối cung Tý/Ngọ"
+        },
+        {
+          "kind": "CONDITIONAL_PEER",
+          "peerUnitId": "P2M3:pha_quan:menh:21a",
+          "reason": "J2:378 nam mệnh Hóa Lộc/Khoa/Quyền vs hãm địa gia sát"
+        },
+        {
+          "kind": "CONDITIONAL_PEER",
+          "peerUnitId": "P2M3:pha_quan:menh:23",
+          "reason": "J2:381 nữ mệnh Tý/Ngọ phúc thọ xương"
+        },
+        {
+          "kind": "CONDITIONAL_PEER",
+          "peerUnitId": "P2M3:pha_quan:menh:24a",
+          "reason": "J2:382 nữ mệnh Kình Dương gia hãm"
+        }
+      ],
+      "requiredAstAndRuntimeFixesForNeon": [
+        "Bind same-ID r2 successor relations to :22 (body_palace), :21a, :23, :24a alongside existing :04c (DSP-61) in v3Inputs.js.",
+        "Submit new r2 contentDigest to independent b3-release-policy/3 carbon-high-editorial review."
+      ],
+      "r2EditorialDraft": {
+        "paragraphs": [
+          "Theo mục cung Mệnh sao Phá Quân trong Tử Vi Đẩu Số Toàn Thư, người tuổi Quý hoặc tuổi Giáp có Phá Quân tọa thủ tại cung Tý hoặc cung Ngọ thì địa vị cao tới hàng tam công."
+        ],
+        "conditionVi": "Lời này chỉ xét khi Phá Quân tọa thủ tại cung Mệnh ở Tý hoặc Ngọ trên lá số người tuổi Quý hoặc tuổi Giáp; mọi yếu tố khác như Văn Khúc đồng cung, Thân cư Mệnh hay giới tính được đối chiếu qua các đơn vị liên quan.",
+        "exclusionVi": "Đoạn nguồn cần đọc đối chiếu với câu tiếp liền sau cho tuổi Bính, Mậu, Dần ở Tý Ngọ (cô đơn, tàn tật, giàu sang không lâu và yểu thọ) và câu Văn Khúc đồng cung (kẻ sĩ nghèo, vào đất Thủy tàn tật, yểu thọ); tại Tý Ngọ còn luôn có Liêm Trinh xung chiếu nên nam mệnh có Thân cư Mệnh cần xét thêm bài phú Thân cung (không thương tàn cũng lo tuổi thọ, chỉ hợp tăng đạo), câu nam mệnh Hãm địa gia sát (phá tổ ly tông xuất viễn hương), câu nữ mệnh Tý Ngọ (phúc thọ xương, vượng phu ích tử) và câu nữ mệnh Kình Dương gia hãm (khắc hại bạn đời không chỉ một lần).",
+        "cautionVi": "Đây là lời phú cổ truyền thống mang tính vinh hiển cực thịnh về quan tước, không phải lời khẳng định hay bảo chứng thực tế về địa vị, tài lộc hay tuổi thọ của một cá nhân.",
+        "sourceExplanationVi": "Nguyên văn đặt ngay sau câu quý cách của tuổi Quý Giáp tại Tý Ngọ là câu đối lập hoàn toàn cho tuổi Bính Mậu Dần cũng đóng tại Tý Ngọ, đồng thời bài ca nam nữ cùng mục còn bàn riêng về Thân cư Mệnh và nữ mệnh. Bản kế thừa ghi nhận đầy đủ cả các lời cảnh báo tàn tật và thọ mệnh nặng nề này để giữ trung thực văn bản.",
+        "relationNoticeVi": "Đơn vị này phản ánh riêng câu Lục Quý Giáp sinh nhân Tý Ngọ cung; hệ thống giữ nguyên các câu thuận lợi và bất lợi đồng hiện để người đọc tự đối chiếu mà không triệt tiêu lẫn nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, mục cung Mệnh, sao Phá Quân, J2:367 và các bài ca nam nữ J2:378-382).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "r2EditorialVerification": {
+        "digestSha256": "595fe57b2f75fd416a797bcb96a50c1abedd44d91bec475503b5ff8a61af0bc8",
+        "fieldsVerifiedClean": [
+          "paragraphs",
+          "conditionVi",
+          "exclusionVi",
+          "cautionVi",
+          "sourceExplanationVi",
+          "relationNoticeVi",
+          "attributionVi",
+          "sourceDisclosureVi"
+        ]
+      },
+      "actionableNowByCarbon": true,
+      "actionableByNeon": true,
+      "nextGate": {
+        "nextGateOwner": "NEON_ENGINEERING",
+        "blockingDecisionIds": [],
+        "blockingNeonTaskIds": [
+          "NEON-P5C-06"
+        ],
+        "postGateReleaseStep": "Neon r2 packet, relation/predicate & exclusion binding -> independent b3-release-policy/3 review"
+      }
+    },
+    {
+      "unitId": "P2M3:pha_quan:menh:07",
+      "candidateId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA3",
+      "lane": "MAJOR_M3_MENH_OD_PP1_REJECTED",
+      "currentPublication": "withheld",
+      "dispositionPhase5C": "ACTIONABLE_SUCCESSOR_NEEDS_NEON_BINDING",
+      "cellCoveredByReleased": [
+        "P2M3:pha_quan:menh:02",
+        "P2M3:pha_quan:menh:03",
+        "P2M3:pha_quan:menh:10a",
+        "P2M3:pha_quan:menh:24a"
+      ],
+      "exactCurrentBlocker": "MISSING_PREDICATE:body_palace (J2:379 身宮 male verse :22 applies on male Thân cư Mệnh charts; at Sửu/Mùi Liêm Trinh is always in tam hợp) | OPEN_CONVENTION:SCOPE-1 (J2:378 :21a and J2:382 :24a unlinked) | OPEN_CONVENTION:EX-1 (J2:367 遇廉貞羊陀火鈴於陷宮 attachment to :07 vs separate clause)",
+      "immutableRejectionReport": {
+        "path": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA3-7ad7ffc4f2be-pp1.json",
+        "sha256": "4f50d210e9e8b0df46cac4484b588a6129b23ef39fdca7209adfe7cccc9a9b6e"
+      },
+      "targetRevision": "r2",
+      "sourcePins": [
+        {
+          "id": "J2-367",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 367,
+          "endLine": 367,
+          "sha256": "f65e1c0bbd81c6911de1a41d0d093e3bf62de1cbfe7ab72097cadfc546dd8a07",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF"
+        },
+        {
+          "id": "J2-378",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 378,
+          "endLine": 378,
+          "sha256": "773f89a66e14750647d7c085c40adb02d8524a7a62e273ffb010914841df7710",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF"
+        },
+        {
+          "id": "J2-379",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 379,
+          "endLine": 379,
+          "sha256": "7fa05166ecd7c1ea2367f18bb6d9ab9e59e6b826959556ce4c84c13e70458352",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF"
+        },
+        {
+          "id": "J2-382",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 382,
+          "endLine": 382,
+          "sha256": "badf329c980a9be25dbb6f2569ca60983e82432dc173f06d850b7c24ec69d181",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF"
+        }
+      ],
+      "lineageRelationsRequired": [
+        {
+          "kind": "CONDITIONAL_PEER",
+          "peerUnitId": "P2M3:pha_quan:menh:22",
+          "reason": "J2:379 body_palace (Liêm Trinh tam hợp tại Sửu/Mùi)"
+        },
+        {
+          "kind": "CONDITIONAL_PEER",
+          "peerUnitId": "P2M3:pha_quan:menh:21a",
+          "reason": "J2:378 nam mệnh cát hung"
+        },
+        {
+          "kind": "CONDITIONAL_PEER",
+          "peerUnitId": "P2M3:pha_quan:menh:24a",
+          "reason": "J2:382 nữ mệnh Phá Quân"
+        },
+        {
+          "kind": "CONTRADICTS",
+          "peerUnitId": "P2M3:pha_quan:menh:04c",
+          "reason": "DSP-61 Văn Khúc đồng cung Sửu/Mùi"
+        }
+      ],
+      "requiredAstAndRuntimeFixesForNeon": [
+        "Encode peer/exclusion relations to :22 (body_palace), :21a, :24a, and J2:367 遇廉貞羊陀火鈴於陷宮 tail clause (EX-1 attachment clarity) in v3Inputs.js.",
+        "Submit new r2 contentDigest to independent b3-release-policy/3 review."
+      ],
+      "r2EditorialDraft": {
+        "paragraphs": [
+          "Theo mục cung Mệnh sao Phá Quân trong Tử Vi Đẩu Số Toàn Thư, người tuổi Bính hoặc tuổi Mậu lập Mệnh tại một trong bốn cung Thìn, Tuất, Sửu, Mùi mà có Phá Quân đồng cung hoặc đối chiếu với Tử Vi thì phú quý không nhỏ."
+        ],
+        "conditionVi": "Lời này xét riêng cho người tuổi Bính hoặc tuổi Mậu có cung Mệnh tại Thìn, Tuất, Sửu hoặc Mùi với Phá Quân tọa thủ, đồng cung hoặc xung chiếu cùng Tử Vi; trường hợp hãm cung gặp Liêm Trinh, Kình, Đà, Hỏa, Linh hoặc đồng cung Văn Khúc được tách riêng để đối chiếu.",
+        "exclusionVi": "Ngay cuối đoạn nguồn ghi rõ vế cảnh báo: nếu gặp Liêm Trinh cùng Kình Dương, Đà La, Hỏa Tinh, Linh Tinh tại đất hãm thì chủ tranh đấu, bệnh tật, chỉ hợp người xuất gia tăng đạo; ngoài ra trường hợp Sửu Mùi đồng cung Văn Khúc (kẻ sĩ nghèo, vào đất Thủy tàn tật, yểu thọ), nam mệnh Thân cư Mệnh (không thương tàn cũng lo chết yểu khi hội Liêm, Hỏa, Kình, Đà) và câu nữ mệnh (Kình Dương gia hãm khắc hại lương nhân không chỉ một lần) vẫn áp dụng song song khi đủ điều kiện.",
+        "cautionVi": "Đây là lời phú cổ đánh giá thế phú quý theo can tuổi và vị trí Mộ cung trong Toàn Thư, hoàn toàn không phải lời khẳng định hay dự báo tất định về tài sản hay bệnh tật của một cá nhân.",
+        "sourceExplanationVi": "Bản kế thừa công khai đầy đủ câu kế tiếp về Liêm Trinh cùng tứ sát tại hãm cung (gây tranh đấu, bệnh tật, hợp tăng đạo) cũng như câu Văn Khúc đồng cung và bài phú Thân cung để bảo đảm cả hai chiều cát hung đều hiện diện minh bạch theo đúng nguyên văn.",
+        "relationNoticeVi": "Lời luận này gắn với thế Bính Mậu ở tứ mộ có Tử Phá đồng cung hay đối cư; mọi câu bất lợi liên quan về Văn Khúc, Thân cung hay tứ sát hãm cung vẫn được giữ nguyên song song.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, mục cung Mệnh, sao Phá Quân, J2:367 và J2:378-382).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "r2EditorialVerification": {
+        "digestSha256": "096004c18a373312183126e207f3491a07897270b45147ed5ea58efdbe61f5a8",
+        "fieldsVerifiedClean": [
+          "paragraphs",
+          "conditionVi",
+          "exclusionVi",
+          "cautionVi",
+          "sourceExplanationVi",
+          "relationNoticeVi",
+          "attributionVi",
+          "sourceDisclosureVi"
+        ]
+      },
+      "actionableNowByCarbon": true,
+      "actionableByNeon": true,
+      "nextGate": {
+        "nextGateOwner": "NEON_ENGINEERING",
+        "blockingDecisionIds": [],
+        "blockingNeonTaskIds": [
+          "NEON-P5C-06"
+        ],
+        "postGateReleaseStep": "Neon r2 packet, relation/predicate & exclusion binding -> independent b3-release-policy/3 review"
+      }
+    },
+    {
+      "unitId": "P2M3:pha_quan:menh:12",
+      "candidateId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjEy",
+      "lane": "MAJOR_M3_MENH_OD_PP1_REJECTED",
+      "currentPublication": "withheld",
+      "dispositionPhase5C": "ACTIONABLE_SUCCESSOR_NEEDS_NEON_BINDING",
+      "cellCoveredByReleased": [
+        "P2M3:pha_quan:menh:02",
+        "P2M3:pha_quan:menh:03",
+        "P2M3:pha_quan:menh:10a",
+        "P2M3:pha_quan:menh:24a"
+      ],
+      "exactCurrentBlocker": "MISSING_RELATION:J2-381 (female verse J2:381 子午宮中福壽昌，旺夫益子 unit :23 matches every female chart in scope including :12 positive witness and contradicts 主困) | MISSING_RELATION:J2-376-377 (male temple verses :19/:20 unlinked) | OD-INTERP-02_DISCLOSURE (J2:367 Bính/Mậu/Dần 孤單殘疾，雖富貴不久、夭折 withheld in relationNoticeVi)",
+      "immutableRejectionReport": {
+        "path": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjEy-5511c317d1a7-pp1.json",
+        "sha256": "916f2263d5c5991a12da3ca0c8118c9456988741e8c9585d253e7eb7444aa033"
+      },
+      "targetRevision": "r2",
+      "sourcePins": [
+        {
+          "id": "J2-367",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 367,
+          "endLine": 367,
+          "sha256": "f65e1c0bbd81c6911de1a41d0d093e3bf62de1cbfe7ab72097cadfc546dd8a07",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF"
+        },
+        {
+          "id": "J2-369",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 369,
+          "endLine": 369,
+          "sha256": "79faa309ef41ff3f2239bce62bd134e98180febe59dd85cd1c95b2f7ec99d97a",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF"
+        },
+        {
+          "id": "J2-376",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 376,
+          "endLine": 376,
+          "sha256": "952340c07b6d8a6cf4d23bfe97e56d2fd56d81d9b565f7d3d79371c80cc3d070",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF"
+        },
+        {
+          "id": "J2-377",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 377,
+          "endLine": 377,
+          "sha256": "2f625f4566e054b9c1470213efeea3968e7650d542cb4e644838d4e6cb886339",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF"
+        },
+        {
+          "id": "J2-381",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 381,
+          "endLine": 381,
+          "sha256": "cfbbc9a667419e588fc5be6dcbb7382d102826e8be4830bc6c93fa778164db23",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF"
+        }
+      ],
+      "lineageRelationsRequired": [
+        {
+          "kind": "CONTRADICTS",
+          "peerUnitId": "P2M3:pha_quan:menh:23",
+          "reason": "J2:381 nữ mệnh Tử/Ngọ phúc thọ xương, vượng phu ích tử mâu thuẫn với chủ khốn"
+        },
+        {
+          "kind": "CONTRADICTS",
+          "peerUnitId": "P2M3:pha_quan:menh:19",
+          "reason": "J2:376 nam mệnh nhập miếu anh hùng"
+        },
+        {
+          "kind": "CONTRADICTS",
+          "peerUnitId": "P2M3:pha_quan:menh:20",
+          "reason": "J2:377 nam mệnh Tử Ngọ hội Xương Khúc Tả Hữu tài bạch phong doanh"
+        }
+      ],
+      "requiredAstAndRuntimeFixesForNeon": [
+        "Bind contradicts/LIVE_PEER relations to :23 (J2:381 female blessing) and :19/:20 in v3Inputs.js.",
+        "Submit new r2 contentDigest to independent b3-release-policy/3 review."
+      ],
+      "r2EditorialDraft": {
+        "paragraphs": [
+          "Theo mục cung Mệnh sao Phá Quân trong Tử Vi Đẩu Số Toàn Thư, khi Phá Quân đóng ở cung Tý hoặc cung Ngọ là đất nhập miếu, nhưng riêng người tuổi Bính hoặc tuổi Mậu thì lại chủ khốn khó, túng quẫn."
+        ],
+        "conditionVi": "Lời này áp dụng cho người tuổi Bính hoặc tuổi Mậu có Phá Quân tọa thủ cung Mệnh tại Tý hoặc Ngọ; các câu thuận lợi về người tuổi Đinh Kỷ Quý cùng vị trí hoặc bài ca nam nữ nhập miếu tại Tý Ngọ vẫn giữ tách biệt để đối chiếu.",
+        "exclusionVi": "Cần đối chiếu đồng thời với các vế cùng mục: ngay dòng trước nói người tuổi Bính Mậu Dần lập Mệnh Tý Ngọ chủ cô đơn, tàn tật, giàu sang không bền và dễ yểu thọ; câu Văn Khúc đồng cung nói kẻ sĩ nghèo, vào đất Thủy tàn tật yểu thọ; nam mệnh Thân cư Mệnh gặp Liêm-Hỏa-Dương-Đà lo thương tàn hoặc chết yểu; ngược lại ở bài ca nữ mệnh (J2:381), Phá Quân Tý Ngọ nhập miếu lại khen nữ mệnh phúc thọ hưng vượng, vượng phu ích tử (đối chiếu với J2:382 nữ mệnh Kình Dương gia hãm khắc hại bạn đời), và bài ca nam mệnh (J2:376-377) khen anh hùng hoặc giàu có nếu hội Xương Tả Hữu.",
+        "cautionVi": "Đây là lời nhận định truyền thống về nghịch cảnh tuổi Bính Mậu khi Phá Quân tại Tý Ngọ, hoàn toàn không phải kết luận tất yếu về hoàn cảnh sống, sức khỏe hay thọ mệnh của bất kỳ cá nhân nào.",
+        "sourceExplanationVi": "Nguyên văn J2:369 tách rạch ròi trong cùng thế nhập miếu Tý Ngọ: tuổi Đinh Kỷ Quý thì phúc hậu, còn tuổi Bính Mậu thì chủ khốn, đồng thời khớp chiều với câu cô đơn tàn tật và yểu thọ ở J2:367 nhưng trái chiều với lời khen nhập miếu trong bài ca nam nữ J2:376-381.",
+        "relationNoticeVi": "Đơn vị này chỉ phản ánh vế bất lợi của tuổi Bính Mậu tại Tý Ngọ và phải hiển thị độc lập song song với các bài ca nam nữ nhập miếu nếu được phát hành.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, mục cung Mệnh, sao Phá Quân, J2:369 cùng đối chiếu J2:367, J2:376-381).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "r2EditorialVerification": {
+        "digestSha256": "f7730c07946d33041b87d19023ce3d86b0fd6fd5447b241b4edaad28964876c7",
+        "fieldsVerifiedClean": [
+          "paragraphs",
+          "conditionVi",
+          "exclusionVi",
+          "cautionVi",
+          "sourceExplanationVi",
+          "relationNoticeVi",
+          "attributionVi",
+          "sourceDisclosureVi"
+        ]
+      },
+      "actionableNowByCarbon": true,
+      "actionableByNeon": true,
+      "nextGate": {
+        "nextGateOwner": "NEON_ENGINEERING",
+        "blockingDecisionIds": [],
+        "blockingNeonTaskIds": [
+          "NEON-P5C-06"
+        ],
+        "postGateReleaseStep": "Neon r2 packet, relation/predicate & exclusion binding -> independent b3-release-policy/3 review"
+      }
+    },
+    {
+      "unitId": "P2M3:pha_quan:menh:14",
+      "candidateId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjE0",
+      "lane": "MAJOR_M3_MENH_OD_PP1_REJECTED",
+      "currentPublication": "withheld",
+      "dispositionPhase5C": "ACTIONABLE_SUCCESSOR_NEEDS_NEON_BINDING",
+      "cellCoveredByReleased": [
+        "P2M3:pha_quan:menh:02",
+        "P2M3:pha_quan:menh:03",
+        "P2M3:pha_quan:menh:10a",
+        "P2M3:pha_quan:menh:24a"
+      ],
+      "exactCurrentBlocker": "MISSING_RELATION:J2-378 (Giáp always puts Phá Quân Hóa Quyền in Mệnh, triggering favourable :21b 化祿科權喜異常 and adverse :21c 陷地仍加殺破祖離宗) | MISSING_RELATION:J2-379-382 (Giáp-Mão and Canh-Dậu always put Kình Dương in Mệnh with Liêm Trinh, triggering :22 and female :24b 擎羊加陷便為兇，克害良人非一次) | MISSING_RELATION:J2-367 (:04c Văn Khúc and :04a Tử Vi)",
+      "immutableRejectionReport": {
+        "path": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjE0-f71de84a6bcd-pp1.json",
+        "sha256": "97c7ba4c87f7dfe33f3c30830e8a0aeeaeeeee8bb29bf63fe3c63864b0bc60e6"
+      },
+      "targetRevision": "r2",
+      "sourcePins": [
+        {
+          "id": "J2-370",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 370,
+          "endLine": 370,
+          "sha256": "678595162fca497b8d46a6013dfa74bc18b6caaee5b0bfbed3226922ae73cb2b",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF"
+        },
+        {
+          "id": "J2-378",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 378,
+          "endLine": 378,
+          "sha256": "773f89a66e14750647d7c085c40adb02d8524a7a62e273ffb010914841df7710",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF"
+        },
+        {
+          "id": "J2-379",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 379,
+          "endLine": 379,
+          "sha256": "7fa05166ecd7c1ea2367f18bb6d9ab9e59e6b826959556ce4c84c13e70458352",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF"
+        },
+        {
+          "id": "J2-382",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 382,
+          "endLine": 382,
+          "sha256": "badf329c980a9be25dbb6f2569ca60983e82432dc173f06d850b7c24ec69d181",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF"
+        }
+      ],
+      "lineageRelationsRequired": [
+        {
+          "kind": "CONTRADICTS",
+          "peerUnitId": "P2M3:pha_quan:menh:21b",
+          "reason": "J2:378 Giáp can luôn an Phá Quân Hóa Quyền tại Mệnh -> hóa lộc khoa quyền hỉ dị thường"
+        },
+        {
+          "kind": "CONDITIONAL_PEER",
+          "peerUnitId": "P2M3:pha_quan:menh:21c",
+          "reason": "J2:378 hãm địa gia sát phá tổ ly tông xuất viễn hương"
+        },
+        {
+          "kind": "CONDITIONAL_PEER",
+          "peerUnitId": "P2M3:pha_quan:menh:22",
+          "reason": "J2:379 body_palace (Giáp-Mão & Canh-Dậu luôn có Kình Dương đồng cung)"
+        },
+        {
+          "kind": "CONDITIONAL_PEER",
+          "peerUnitId": "P2M3:pha_quan:menh:24b",
+          "reason": "J2:382 nữ mệnh Kình Dương gia hãm khắc hại lương nhân không chỉ một lần"
+        },
+        {
+          "kind": "CONDITIONAL_PEER",
+          "peerUnitId": "P2M3:pha_quan:menh:04c",
+          "reason": "DSP-61 J2:367 Văn Khúc cùng độ kẻ sĩ nghèo / vào đất Thủy tàn tật yểu thọ"
+        },
+        {
+          "kind": "CONDITIONAL_PEER",
+          "peerUnitId": "P2M3:pha_quan:menh:04a",
+          "reason": "J2:367 Tử Phá Sửu/Mùi hỉ Tử Vi hữu uy quyền (ngược Liêm-Phá Mão/Dậu)"
+        }
+      ],
+      "requiredAstAndRuntimeFixesForNeon": [
+        "Bind peer relations to :21b, :21c, :22 (body_palace), :24b, :04c, :04a in v3Inputs.js.",
+        "Submit new r2 contentDigest to independent b3-release-policy/3 review."
+      ],
+      "r2EditorialDraft": {
+        "paragraphs": [
+          "Theo mục cung Mệnh sao Phá Quân trong Tử Vi Đẩu Số Toàn Thư, khi Phá Quân đồng cung với Liêm Trinh tại Mão hoặc Dậu (đất hãm địa), người tuổi Giáp, Canh hoặc Bính thường không bền lâu về thành tựu hay vị thế."
+        ],
+        "conditionVi": "Lời này xét khi Phá Quân tọa thủ tại Mão hoặc Dậu (cùng Liêm Trinh đồng độ) cho người sinh năm Giáp, Canh hoặc Bính; người tuổi Ất, Tân, Quý cùng vị trí được tách riêng ở vế khác.",
+        "exclusionVi": "Cần đối chiếu đồng thời các hệ quả an sao bắt buộc: người tuổi Giáp luôn khiến Phá Quân mang Hóa Quyền tại Mệnh (chạm cả lời thuận lợi Hóa Lộc Khoa Quyền và lời bất lợi hãm địa gia sát phá tổ ly hương ở J2:378); ngoài ra tuổi Giáp ở Mão và tuổi Canh ở Dậu luôn có Kình Dương đồng cung Liêm-Phá, dẫn trực tiếp đến cảnh báo nam mệnh Thân cư Mệnh (không thương tàn cũng lo tuổi thọ, J2:379) và nữ mệnh Kình Dương gia hãm khắc hại bạn đời không chỉ một lần (J2:382).",
+        "cautionVi": "Đây là nhận định truyền thống về thế hãm địa Liêm-Phá tại Mão Dậu trong Toàn Thư, tuyệt đối không phải kết luận chắc định về hôn nhân, sức khỏe hay sự nghiệp của bất kỳ cá nhân nào.",
+        "sourceExplanationVi": "Nguyên văn đặt vế tuổi Giáp Canh Bính bất nại cửu ngay sau vế tuổi Ất Tân Quý hữu lợi trong cùng câu Liêm-Phá hãm địa Mão Dậu. Bản kế thừa công khai đầy đủ các liên kết cưỡng bức với Hóa Quyền (tuổi Giáp) và Kình Dương (Giáp-Mão, Canh-Dậu) thay vì bỏ sót các lời cảnh báo nam nữ đi kèm.",
+        "relationNoticeVi": "Đơn vị này chỉ phản ánh mặt không bền lâu của thế Giáp Canh Bính tại Mão Dậu; hệ thống bảo toàn nguyên vẹn các câu Hóa Quyền, Thân cung và nữ mệnh để hiển thị song song mà không tự cân bằng cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, mục cung Mệnh, sao Phá Quân, J2:370 cùng dẫn chiếu J2:378-382).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "r2EditorialVerification": {
+        "digestSha256": "01acfdedc3d5fd58a9b14c48fdfe55c48969f5e2ea2fdbda1b8d46aac8526ff0",
+        "fieldsVerifiedClean": [
+          "paragraphs",
+          "conditionVi",
+          "exclusionVi",
+          "cautionVi",
+          "sourceExplanationVi",
+          "relationNoticeVi",
+          "attributionVi",
+          "sourceDisclosureVi"
+        ]
+      },
+      "actionableNowByCarbon": true,
+      "actionableByNeon": true,
+      "nextGate": {
+        "nextGateOwner": "NEON_ENGINEERING",
+        "blockingDecisionIds": [],
+        "blockingNeonTaskIds": [
+          "NEON-P5C-06"
+        ],
+        "postGateReleaseStep": "Neon r2 packet, relation/predicate & exclusion binding -> independent b3-release-policy/3 review"
+      }
+    },
+    {
+      "unitId": "P2:that_sat:quan_loc:1",
+      "candidateId": "v3u-UDI6dGhhdF9zYXQ6cXVhbl9sb2M6MQ",
+      "lane": "MAJOR_P2_QUAN_LOC_BATCH1_BLOCKED",
+      "currentPublication": "withheld",
+      "dispositionPhase5C": "ACTIONABLE_SUCCESSOR_NEEDS_NEON_BINDING",
+      "cellCoveredByReleased": [
+        "P2:that_sat:quan_loc:2"
+      ],
+      "exactCurrentBlocker": "QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS (base definition.exclusion === null omits J2:742 hãm cung & đà linh kiếp kỵ, J2:753 miếu vượng, and J2:755-763 CO-1 supporting-star arms)",
+      "wave5AuditSummary": "Hard-blocked in QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS (exclusion:null omits J2:742 陷宮及陀鈴劫忌功名無分 and J2:755-763 CO-1 arms).",
+      "targetRevision": "r2",
+      "sourcePins": [
+        {
+          "id": "J2-753",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 753,
+          "endLine": 753,
+          "sha256": "e158c74ecf982ebd5aaf42b8bb3b89140d626b89e47106a939478d902a75ca50",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF"
+        },
+        {
+          "id": "J2-742",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 742,
+          "endLine": 742,
+          "sha256": "9f99bb6f7b3beb66c33339493667a2e1cbe61454c19a067f22f70fef407a750f",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF"
+        },
+        {
+          "id": "J2-755",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 755,
+          "endLine": 755,
+          "sha256": "57bbff57a97ac8f0cd898dad3dc11bbc4edb599c8562e24905bfce7cd99d4569",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF"
+        },
+        {
+          "id": "J2-763",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 763,
+          "endLine": 763,
+          "sha256": "13e47ababfbd095c1c719fd8a44937d4694ca3b1eb2028d6c567b01186471af8",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF"
+        }
+      ],
+      "requiredAstAndRuntimeFixesForNeon": [
+        "Move P2:that_sat:quan_loc:1 into quanLocSuccessors.js + V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS following P2:tu_vi:quan_loc:1 r2 pattern.",
+        "Add J2:742 (hãm cung + đà/linh/kiếp/hóa kỵ) & J2:755-763 CO-1 exclusion/UNRESOLVED arms matching J2:753 Vũ Khúc đồng quyền quý.",
+        "Run fresh independent b3-release-policy/3 carbon-high-editorial review on r2 contentDigest."
+      ],
+      "r2EditorialDraft": {
+        "paragraphs": [
+          "Theo mục Quan Lộc trong Tử Vi Đẩu Số Toàn Thư, Thất Sát đồng cung với Vũ Khúc tại cung Quan Lộc chủ về quyền quý."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi Thất Sát và Vũ Khúc đồng cung tại cung Quan Lộc (chỉ xảy ra ở hai cung Mão hoặc Dậu), đồng thời không rơi vào các trường hợp loại trừ hay chưa xác định của câu đối ứng bên mục Vũ Khúc và các phụ tinh cùng mục Quan Lộc.",
+        "exclusionVi": "Theo câu đối ứng của Vũ Khúc (J2:742) và nhóm phụ tinh mục Quan Lộc (J2:755-763), trường hợp đóng tại hãm cung hoặc gặp Đà La, Linh Tinh, Địa Kiếp, Hóa Kỵ thì công danh vô phần, ngoài ra sự có mặt của Văn Xương, Văn Khúc, Tả Phụ, Hữu Bật, Kình Dương, Hỏa Tinh cùng các sát tinh khác có thể làm biến đổi mức độ quyền quý hoặc gây trở ngại tiến thoái; khi vướng điều kiện độ sáng hay Tứ Hóa còn tranh luận, kết quả giữ ở trạng thái chưa xác định.",
+        "cautionVi": "Đây là lời phú cổ truyền thống về đường công danh trong Tử Vi Đẩu Số Toàn Thư, hoàn toàn không phải lời khẳng định hay bảo chứng về chức vụ hay quyền lực của một cá nhân.",
+        "sourceExplanationVi": "Bản kế thừa bổ sung đầy đủ ràng buộc từ câu Vũ Khúc đồng cung Thất Sát (J2:742) và toàn bộ nhóm phụ tinh Quan Lộc (J2:755-763) để khắc phục thiếu sót bỏ trống điều kiện loại trừ ở bản batch-1 đầu tiên; cell Thất Sát ở Quan Lộc hiện vẫn đã có đơn vị khác được phát hành.",
+        "relationNoticeVi": "Đơn vị này cần đứng song song với câu đối ứng bên mục Vũ Khúc tại cung Quan Lộc nếu cả hai cùng áp dụng; hệ thống không tự cộng trừ cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, mục Quan Lộc, dòng Thất Sát J2:753, dòng Vũ Khúc J2:742 và nhóm phụ tinh J2:755-763).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "r2EditorialVerification": {
+        "digestSha256": "550d71dc4a3f49138ce5ae7a72a9a513041a766525cc2549dcaa15e8eb093213",
+        "fieldsVerifiedClean": [
+          "paragraphs",
+          "conditionVi",
+          "exclusionVi",
+          "cautionVi",
+          "sourceExplanationVi",
+          "relationNoticeVi",
+          "attributionVi",
+          "sourceDisclosureVi"
+        ]
+      },
+      "actionableNowByCarbon": true,
+      "actionableByNeon": true,
+      "nextGate": {
+        "nextGateOwner": "NEON_ENGINEERING",
+        "blockingDecisionIds": [],
+        "blockingNeonTaskIds": [
+          "NEON-P5C-06"
+        ],
+        "postGateReleaseStep": "Neon r2 packet, relation/predicate & exclusion binding -> independent b3-release-policy/3 review"
+      }
+    },
+    {
+      "unitId": "P2:liem_trinh:quan_loc:1",
+      "candidateId": "v3u-UDI6bGllbV90cmluaDpxdWFuX2xvYzox",
+      "lane": "MAJOR_P2_QUAN_LOC_BATCH1_BLOCKED",
+      "currentPublication": "withheld",
+      "dispositionPhase5C": "ACTIONABLE_SUCCESSOR_NEEDS_NEON_AND_DOMAIN_RULING",
+      "cellCoveredByReleased": [
+        "P2:liem_trinh:quan_loc:2"
+      ],
+      "exactCurrentBlocker": "QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS + Tỵ/Hợi geometric-brightness collision: Liêm-Tham co-host ONLY at Tỵ/Hợi where W2 grades Tham Lang 陷, causing J2:747 陷宮貪汙之官 to fire on 100% of matches unless pair-relation (SHOWN_TOGETHER/qualifies) rather than hard exclusion is wired",
+      "wave5AuditSummary": "Hard-blocked in QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS (exclusion:null omits J2:747 陷宮貪汙之官，加羊陀空劫平常 and J2:755-763 CO-1 arms).",
+      "targetRevision": "r2",
+      "sourcePins": [
+        {
+          "id": "J2-744",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 744,
+          "endLine": 744,
+          "sha256": "55fa70a25dd0d6c7878e411434fb125f1f9526dd6d4bcdd79b431ab39b546a6c",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF"
+        },
+        {
+          "id": "J2-747",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 747,
+          "endLine": 747,
+          "sha256": "3bd9d451129375f6f17f9503b042a78c1301ac8e8e30fbd47be4b73fa8f1aecf",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF"
+        },
+        {
+          "id": "J2-755",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 755,
+          "endLine": 755,
+          "sha256": "57bbff57a97ac8f0cd898dad3dc11bbc4edb599c8562e24905bfce7cd99d4569",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF"
+        },
+        {
+          "id": "J2-763",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 763,
+          "endLine": 763,
+          "sha256": "13e47ababfbd095c1c719fd8a44937d4694ca3b1eb2028d6c567b01186471af8",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF"
+        }
+      ],
+      "requiredAstAndRuntimeFixesForNeon": [
+        "Wire non-vacuous Tỵ/Hợi co-host for P2:liem_trinh:quan_loc:1 r2 per OD-P2-LIEM-THAM-QUAN-LOC-01 Option A (CO-1 J2:755-763 + J2:747 malefic 羊陀空劫 exclusions + unsoftened J2:747 parallel disclosure, never seat-grade Hãm exclusion and never COMPATIBLE_NO_RELATION with ownerDecision: null; attach Owner-attributed SHOWN_TOGETHER row only when P2:tham_lang:quan_loc:2 is later registered).",
+        "Preserve P2:liem_trinh:quan_loc:2 + P2:that_sat:quan_loc:2 released pair intact; submit r2 contentDigest to independent b3-release-policy/3 review."
+      ],
+      "r2EditorialDraft": {
+        "paragraphs": [
+          "Theo mục Quan Lộc trong Tử Vi Đẩu Số Toàn Thư, Liêm Trinh đồng cung với Tham Lang tại cung Quan Lộc chủ về quyền quý giữa chốn ồn ào náo nhiệt (nháo trung quyền quý)."
+        ],
+        "conditionVi": "Lời này chỉ xét khi Liêm Trinh và Tham Lang đồng cung tại cung Quan Lộc (về mặt an sao chỉ xảy ra ở hai cung Tỵ hoặc Hợi), đồng thời phải đọc đối chiếu trực tiếp với câu của Tham Lang tại Quan Lộc và nhóm phụ tinh cùng mục.",
+        "exclusionVi": "Một điểm đối chiếu quan trọng tại mục Tham Lang Quan Lộc (J2:747): ở hai cung Tỵ và Hợi, Tham Lang theo bảng độ sáng Toàn Thư ở thế hãm địa, mà cổ văn chép hãm cung là tham ô chi quan, thêm Kình Đà Không Kiếp thì bình thường; ngoài ra nhóm phụ tinh Quan Lộc (J2:755-763) cũng quy định riêng về các cát sát đi kèm. Vì hai vế xảy ra đồng thời trên cùng vị trí Tỵ Hợi, lời hãm địa của Tham Lang không xóa lời quyền quý ở đây mà được giữ song song đối chứng.",
+        "cautionVi": "Đây là nhận định truyền thống hai mặt về danh vị và phẩm hạnh quan trường trong Toàn Thư, hoàn toàn không phải phán xét đạo đức hay kết luận nghề nghiệp của một cá nhân.",
+        "sourceExplanationVi": "Do Liêm-Tham chỉ đồng cung tại Tỵ và Hợi, việc bỏ qua câu Tham Lang hãm cung (J2:747) và nhóm phụ tinh Quan Lộc (J2:755-763) đã làm bản batch-1 bị chặn; bản kế thừa giữ nguyên cả sắc thái nháo trung quyền quý lẫn lời cảnh báo tham ô chi quan tại hãm cung.",
+        "relationNoticeVi": "Đơn vị này chỉ rõ xung đột nội tại giữa lời quyền quý của Liêm Trinh và lời hãm địa của Tham Lang tại Tỵ Hợi; hệ thống giữ song song không cộng trừ.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, mục Quan Lộc, dòng Liêm Trinh J2:744, dòng Tham Lang J2:747 và nhóm phụ tinh J2:755-763).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "r2EditorialVerification": {
+        "digestSha256": "b0796c6584e0c348ccd395c24d8a88466b8d424d53aa0fe4c385c2432b7bd9e5",
+        "fieldsVerifiedClean": [
+          "paragraphs",
+          "conditionVi",
+          "exclusionVi",
+          "cautionVi",
+          "sourceExplanationVi",
+          "relationNoticeVi",
+          "attributionVi",
+          "sourceDisclosureVi"
+        ]
+      },
+      "actionableNowByCarbon": true,
+      "actionableByNeon": true,
+      "requiredOwnerDecision": {
+        "decisionId": "OD-P2-LIEM-THAM-QUAN-LOC-01",
+        "title": "Liêm Trinh – Tham Lang Quan Lộc (Tỵ/Hợi Geometric Collision & Cross-Star Parallel Disclosure Policy)",
+        "collisionAndCodeConstraint": "Across all 518,400 natal states, Liêm Trinh and Tham Lang co-host Quan Lộc exclusively at Tỵ (branchId=6) and Hợi (branchId=12) (confirmed in quan-loc-units.json engineObservedQuanLocBranchIds=[6,12]), where w2-iztro-juan2 grades both Liêm Trinh and Tham Lang Hãm (陷) on 100% of co-host charts. Therefore J2:744 (貪狼同鬧中權貴, favourable, lfSha256 55fa70a25dd0d6c7878e411434fb125f1f9526dd6d4bcdd79b431ab39b546a6c) and J2:747 (陷宮貪汙之官，加羊陀空劫平常, adverse conduct warning, lfSha256 3bd9d451129375f6f17f9503b042a78c1301ac8e8e30fbd47be4b73fa8f1aecf) apply to the exact same 100% Tỵ/Hợi placement domain with opposite valence. Coding J2:747 seat-grade (Hãm) as a hard exclusion on P2:liem_trinh:quan_loc:1 would make r2 match 0/518,400 charts (vacuous dead code). Separately, backend/src/knowledge/semantics/interpretationV3/quanLocRelations.js:17-20 restricts additive SHOWN_TOGETHER rows strictly to two registered P2:*:quan_loc:* units with type===null, status===\"COMPATIBLE_NO_RELATION\", and ownerDecision===null (used for QL1-REL-001 Thất Sát + Liêm Trinh), and P2:tham_lang:quan_loc:1 currently covers only Tử Vi đồng (no P2:tham_lang:quan_loc:2 Hãm-cung unit is registered yet).",
+        "alternatives": [
+          {
+            "option": "Option A (Recommended)",
+            "summary": "Authorize non-vacuous co-host evaluation for P2:liem_trinh:quan_loc:1 r2 at Tỵ/Hợi with CO-1 (J2:755-763) + J2:747 malefic (羊陀空劫) exclusions in definition.exclusion, mandatory unsoftened OD-INTERP-02 parallel disclosure of J2:747 (hãm cung tham ô chi quan) inside exclusionVi and relationNoticeVi (netting: false, scoring: \"NONE\"), and an explicit Owner-attributed SHOWN_TOGETHER cross-star relation requirement whenever P2:tham_lang:quan_loc:2 is later registered (never misusing COMPATIBLE_NO_RELATION with ownerDecision: null)."
+          },
+          {
+            "option": "Option B",
+            "summary": "Paired dual-unit lock: keep P2:liem_trinh:quan_loc:1 r2 WITHHELD until P2:tham_lang:quan_loc:2 (J2:747 陷宮貪汙之官) is authored, registered, and approved in the same b3-release-policy/3 release batch as an atomic SHOWN_TOGETHER pair."
+          },
+          {
+            "option": "Option C",
+            "summary": "Fail-closed hold: keep P2:liem_trinh:quan_loc:1 permanently WITHHELD due to unmediated opposite-valence intra-source collision at Tỵ/Hợi (cell liem_trinh:quan_loc stays served by released P2:liem_trinh:quan_loc:2)."
+          }
+        ],
+        "recommendedOption": "Option A",
+        "acceptanceCriteria": [
+          "Positive witnesses: clean Tỵ (branchId=6) and Hợi (branchId=12) Liêm-Tham Quan Lộc ENGINE_CAST charts evaluate APPLIES (non-vacuous match).",
+          "Negative witnesses: charts missing Liêm-Tham co-host at Tỵ/Hợi, or triggering J2:747 Kình/Đà/Không/Kiếp or J2:755-763 CO-1 exclusions, evaluate DOES_NOT_APPLY; calendar-uncertain charts return NOT_EVALUABLE.",
+          "Governance & relation hygiene: quanLocRelations.js COMPATIBLE_NO_RELATION (ownerDecision: null) is NOT misused for J2:744 vs J2:747; P2:liem_trinh:quan_loc:2 + P2:that_sat:quan_loc:2 released pair stays untouched.",
+          "Editorial & release gates: unsoftened OD-INTERP-02 tham ô chi quan text preserved with non-predictive cautionVi and netting: false; compiled r2 contentDigest passes fresh independent b3-release-policy/3 review before release."
+        ],
+        "proposedOwnerApprovalWording": "APPROVE OD-P2-LIEM-THAM-QUAN-LOC-01 Option A: Authorize non-vacuous co-host evaluation for P2:liem_trinh:quan_loc:1 r2 at Ty/Hoi with CO-1 + J2:747 malefic exclusions, mandatory unsoftened J2:747 (ham cung tham o chi quan) parallel disclosure (netting: false), and Owner-attributed SHOWN_TOGETHER co-display (never COMPATIBLE_NO_RELATION with ownerDecision: null) when P2:tham_lang:quan_loc:2 is registered."
+      },
+      "nextGate": {
+        "nextGateOwner": "OWNER_DECISION_THEN_NEON",
+        "blockingDecisionIds": [
+          "OD-P2-LIEM-THAM-QUAN-LOC-01"
+        ],
+        "blockingNeonTaskIds": [
+          "NEON-P5C-06"
+        ],
+        "postGateReleaseStep": "Owner OD-P2-LIEM-THAM-QUAN-LOC-01 -> Neon r2 packet/exclusion binding -> independent b3-release-policy/3 review"
+      }
+    },
+    {
+      "unitId": "P2:thai_am:quan_loc:1",
+      "candidateId": "v3u-UDI6dGhhaV9hbTpxdWFuX2xvYzox",
+      "lane": "MAJOR_P2_QUAN_LOC_BATCH1_BLOCKED",
+      "currentPublication": "withheld",
+      "dispositionPhase5C": "ACTIONABLE_SUCCESSOR_NEEDS_NEON_BINDING",
+      "cellCoveredByReleased": [
+        "P2:thai_am:quan_loc:2"
+      ],
+      "exactCurrentBlocker": "QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS (base definition.exclusion === null omits J2:746 陷地氣高橫破難顯達, J2:743 太陰同，陷宮胥更論, and J2:755-763 CO-1 arms)",
+      "wave5AuditSummary": "Hard-blocked in QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS (exclusion:null omits J2:746 陷地氣高橫破難顯達, J2:743 太陰同，陷宮胥更論, and J2:755-763 CO-1 arms).",
+      "targetRevision": "r2",
+      "sourcePins": [
+        {
+          "id": "J2-746",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 746,
+          "endLine": 746,
+          "sha256": "dfe1a6df1fa7fc6a403ddedda8e9cc2825e9470a3b6623baaf42eb847ef0c5eb",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF"
+        },
+        {
+          "id": "J2-743",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 743,
+          "endLine": 743,
+          "sha256": "3a8fdd4962ac33ecd5abec00257fbb8825104ff992c09c3c49b8793daac3d543",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF"
+        },
+        {
+          "id": "J2-755",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 755,
+          "endLine": 755,
+          "sha256": "57bbff57a97ac8f0cd898dad3dc11bbc4edb599c8562e24905bfce7cd99d4569",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF"
+        },
+        {
+          "id": "J2-763",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 763,
+          "endLine": 763,
+          "sha256": "13e47ababfbd095c1c719fd8a44937d4694ca3b1eb2028d6c567b01186471af8",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF"
+        }
+      ],
+      "requiredAstAndRuntimeFixesForNeon": [
+        "Move P2:thai_am:quan_loc:1 into quanLocSuccessors.js + V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS encoding J2:746 (hãm địa tại Ngọ), J2:743 (Thiên Đồng: Thái Âm đồng, hãm cung tư lại luận), and J2:755-763 CO-1 arms.",
+        "Submit r2 contentDigest to independent b3-release-policy/3 review."
+      ],
+      "r2EditorialDraft": {
+        "paragraphs": [
+          "Theo mục Quan Lộc trong Tử Vi Đẩu Số Toàn Thư, Thái Âm đồng cung với Thiên Đồng tại cung Quan Lộc thì cả đường văn lẫn đường võ đều thích hợp (văn vũ giai nghi)."
+        ],
+        "conditionVi": "Lời này chỉ xét khi Thái Âm và Thiên Đồng đồng cung tại cung Quan Lộc (chỉ xảy ra ở cung Tý hoặc cung Ngọ), có kiểm tra thêm vế hãm địa tại Ngọ theo đúng chính dòng Thái Âm và dòng Thiên Đồng cùng mục.",
+        "exclusionVi": "Ngay đầu dòng Thái Âm (J2:746) chép rằng nếu ở hãm địa thì khí cao, hoành phá khó hiển đạt, đồng thời dòng Thiên Đồng (J2:743) cũng nhấn mạnh Thái Âm đồng cung tại hãm cung chỉ luận hàng tư lại; tại cung Ngọ theo bảng Toàn Thư, Thái Âm thuộc thế hãm nên chịu điều kiện hạn chế này và cần loại trừ hoặc tách chiều rõ ràng, cộng thêm ảnh hưởng từ nhóm phụ tinh Quan Lộc (J2:755-763).",
+        "cautionVi": "Đây là lời luận cổ truyền về khuynh hướng văn võ trong công danh theo Toàn Thư, hoàn toàn không phải lời khẳng định hay dự báo nghề nghiệp cho bất kỳ cá nhân nào.",
+        "sourceExplanationVi": "Bản kế thừa bổ sung đầy đủ cả vế hãm địa khí cao hoành phá khó hiển đạt (J2:746), vế hãm cung tư lại luận bên mục Thiên Đồng (J2:743), và nhóm phụ tinh Quan Lộc (J2:755-763), giúp khắc phục việc bỏ trống trường loại trừ của bản batch-1; cell Thái Âm ở Quan Lộc hiện vẫn đã có đơn vị :2 được phát hành.",
+        "relationNoticeVi": "Đơn vị này đứng song song với các câu liên quan của Thiên Đồng tại cung Quan Lộc; khi ở cung Tý (nhập miếu) hay cung Ngọ (hãm địa), tính chất được giữ minh bạch theo bảng độ sáng.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, mục Quan Lộc, dòng Thái Âm J2:746, dòng Thiên Đồng J2:743 và nhóm phụ tinh J2:755-763).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "r2EditorialVerification": {
+        "digestSha256": "6d65d108ca73e394c4dfd4b03210683b205fad09f650f06ede174249f677b28e",
+        "fieldsVerifiedClean": [
+          "paragraphs",
+          "conditionVi",
+          "exclusionVi",
+          "cautionVi",
+          "sourceExplanationVi",
+          "relationNoticeVi",
+          "attributionVi",
+          "sourceDisclosureVi"
+        ]
+      },
+      "actionableNowByCarbon": true,
+      "actionableByNeon": true,
+      "nextGate": {
+        "nextGateOwner": "NEON_ENGINEERING",
+        "blockingDecisionIds": [],
+        "blockingNeonTaskIds": [
+          "NEON-P5C-06"
+        ],
+        "postGateReleaseStep": "Neon r2 packet, relation/predicate & exclusion binding -> independent b3-release-policy/3 review"
+      }
+    }
+  ]
+}

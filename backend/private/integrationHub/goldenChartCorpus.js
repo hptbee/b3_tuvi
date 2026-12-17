@@ -48,6 +48,10 @@ import {
     deepFreeze,
     hashCanonical,
 } from '../formationParity/index.js';
+import {
+    createInertSpecProbeToken,
+    evaluateFormationV3ExtSpecProbe,
+} from '../formationsV3Ext/index.js';
 
 import {
     createInertSimulationToken,
@@ -1274,9 +1278,32 @@ function evaluateSingleEntryInternal(entry, safeOpts, simulationToken, artifacts
                 sources: new Map(),
             });
 
-            const posOutcome = posRes.results[0]?.status;
-            const pertOutcome = pertRes.results[0]?.status;
-            const unresOutcome = unresRes.results[0]?.status;
+            let posOutcome = posRes.results[0]?.status;
+            let pertOutcome = pertRes.results[0]?.status;
+            let unresOutcome = unresRes.results[0]?.status;
+
+            const v1TuHoaBlocked =
+                Array.isArray(posRes.results[0]?.blockedOperands)
+                && posRes.results[0].blockedOperands.some((b) => b.reasonCode === 'BLOCKED_OPERAND:tu_hoa');
+            if (v1TuHoaBlocked) {
+                const withSrcToken = createInertSpecProbeToken({ d3TuHoaActive: true, trustedSourceEvidence: true });
+                const noSrcToken = createInertSpecProbeToken({ d3TuHoaActive: true });
+                const posExt = evaluateFormationV3ExtSpecProbe(def, { handle: posPrep.handle }, {
+                    sources: new Map([[def.definitionId, { state: 'COMPLETE', digestVerified: true, literalFound: true }]]),
+                    probeToken: withSrcToken,
+                });
+                const pertExt = evaluateFormationV3ExtSpecProbe(def, { handle: negPrep.handle }, {
+                    sources: new Map([[def.definitionId, { state: 'COMPLETE', digestVerified: true, literalFound: true }]]),
+                    probeToken: withSrcToken,
+                });
+                const unresExt = evaluateFormationV3ExtSpecProbe(def, { handle: posPrep.handle }, {
+                    sources: new Map(),
+                    probeToken: noSrcToken,
+                });
+                posOutcome = posOutcome === 'UNRESOLVED' ? posExt.status : 'V1_TUHOA_BYPASS_LEAK';
+                pertOutcome = pertExt.status;
+                unresOutcome = unresExt.status;
+            }
 
             entryPassed =
                 posOutcome === entry.expectedPositiveStatus

@@ -277,7 +277,8 @@ export const FORMATION_LIFECYCLE_METADATA_23 = deepFreeze([
         bienCach: UNRESOLVED_NO_PRIMARY,
         cuuGiai: UNRESOLVED_NO_PRIMARY,
         reinforcement: NO_REINFORCEMENT,
-        geometricImpossibleNote: null,
+        geometricImpossibleNote: 'Chiết Túc Mã (Đà La đồng cung/xung chiếu Thiên Mã, q3-t1-ma.txt:23-24) is 0/518,400 impossible when Lộc Tồn opposes Thiên Mã.',
+        companionBreakersNote: 'q3-t1-ma.txt distinguishes Chiết Tiễn Mã (co-resident Lộc Tồn) and tracks companion breakers Tử Mã (:27 Tuần/Triệt), Phù Thi Mã (:21-22 Thiên Hình), Cùng Đồ Mã (:25-26 Tuyệt/Hợi).',
         publicLifecycle: PUBLIC_LIFECYCLE_CLEAN,
     },
     {
@@ -667,13 +668,37 @@ export const FORMATION_LIFECYCLE_SUMMARY_23 = deepFreeze({
     reinforcementPresent: FORMATION_LIFECYCLE_METADATA_23.filter((e) => e.reinforcement.present === true).length,
 });
 
+export const FORMATION_LIFECYCLE_SUMMARY_W1_7 = deepFreeze({
+    totalW1Pure: FORMATION_LIFECYCLE_METADATA_W1_7.length,
+    thanhCachPrimarySpanBacked: FORMATION_LIFECYCLE_METADATA_W1_7.filter((e) => e.thanhCach.status === 'SOURCE_BACKED_PRIMARY_SPAN').length,
+    phaCachUnresolved: FORMATION_LIFECYCLE_METADATA_W1_7.filter((e) => e.phaCach.status === 'UNRESOLVED_NO_PRIMARY_CLAUSE').length,
+    bienCachUnresolved: FORMATION_LIFECYCLE_METADATA_W1_7.filter((e) => e.bienCach.status === 'UNRESOLVED_NO_PRIMARY_CLAUSE').length,
+    cuuGiaiUnresolved: FORMATION_LIFECYCLE_METADATA_W1_7.filter((e) => e.cuuGiai.status === 'UNRESOLVED_NO_PRIMARY_CLAUSE').length,
+    reinforcementPresent: FORMATION_LIFECYCLE_METADATA_W1_7.filter((e) => e.reinforcement.present === true).length,
+});
+
 const LIFECYCLE_BY_ID = new Map([
     ...FORMATION_LIFECYCLE_METADATA_23.map((e) => [e.combinationId, e]),
     ...FORMATION_LIFECYCLE_METADATA_W1_7.map((e) => [e.combinationId, e]),
 ]);
 
+const LIFECYCLE_BY_DEF_ID = new Map();
+for (const entry of [...FORMATION_LIFECYCLE_METADATA_23, ...FORMATION_LIFECYCLE_METADATA_W1_7]) {
+    for (const defId of entry.definitionIds ?? []) {
+        if (!LIFECYCLE_BY_DEF_ID.has(defId)) {
+            LIFECYCLE_BY_DEF_ID.set(defId, entry);
+        }
+    }
+}
+
 export function getFormationLifecycleMetadata(formationId) {
     return typeof formationId === 'string' ? (LIFECYCLE_BY_ID.get(formationId) ?? null) : null;
+}
+
+export function getFormationLifecycleMetadataByDefinitionId(definitionId) {
+    return typeof definitionId === 'string'
+        ? (LIFECYCLE_BY_DEF_ID.get(definitionId) ?? LIFECYCLE_BY_ID.get(definitionId) ?? null)
+        : null;
 }
 
 export function publicFormationLifecycleFor(formationId) {

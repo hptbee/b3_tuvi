@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
-import { snapshotData } from '../plainSnapshot.js';
+import { isPlainRecord, ownData, snapshotData } from '../plainSnapshot.js';
 import { castLocalChart, chartDigest } from './preview/evaluate.js';
 import { prepareTemporalNatal, buildTemporalContext, buildProposedAnnualMa, temporalPreviewProfiles } from './temporalContext.js';
 import { buildTemporalClauseReadiness } from './temporalClauseReadiness.js';
@@ -345,18 +345,18 @@ function releasedTemporalUnitIds() {
             .map(c => Buffer.from(c.candidateId.slice(4), 'base64url').toString('utf8')).filter(id => id.startsWith('temporal:')).sort();
     } catch { return null; }
 }
-function clauseReadiness(natal, request, candidateId) {
+function clauseReadiness(natal, request, candidateId, authority = null) {
     try {
-        const x = buildTemporalClauseReadiness(natal.temporal, request, candidateId, null);
-        return { candidateId, contractReadiness: x.contractReadiness, calculationReadiness: x.calculationReadiness, predicateReadiness: x.predicateReadiness,
+        const x = buildTemporalClauseReadiness(natal.temporal, request, candidateId, null, authority !== null ? { authority } : null);
+        return { candidateId, ...(x.pointerAuthorityAdoption === 'OWNER_ADOPTED' ? { pointerAuthorityAdoption: 'OWNER_ADOPTED' } : {}), contractReadiness: x.contractReadiness, calculationReadiness: x.calculationReadiness, predicateReadiness: x.predicateReadiness,
             executionReadiness: x.executionReadiness, publicationReadiness: x.publicationReadiness, reasons: [...x.reasons] };
     } catch { return { candidateId, contractReadiness: 'UNAVAILABLE', calculationReadiness: 'BLOCKED', predicateReadiness: 'BLOCKED',
         executionReadiness: 'DENIED', publicationReadiness: 'WITHHELD', reasons: ['TEMPORAL_CLAUSE_SOURCE_UNAVAILABLE'] }; }
 }
-function proseOf(natal, r, thaiTueRequest) {
+function proseOf(natal, r, thaiTueRequest, authority = null) {
     const released = releasedTemporalUnitIds();
     const gapCode = released === null ? 'RELEASE_ARTIFACT_UNAVAILABLE' : released.length ? 'RELEASED_CLAUSE_EVALUATOR_NOT_AUTHORIZED' : 'NO_RELEASED_TEMPORAL_CLAUSE';
-    const clauses = { LUU_THAI_TUE: [clauseReadiness(natal, thaiTueRequest, 'P7-T01')], ANNUAL_STARS: [clauseReadiness(natal, annualRequest(r), 'P7-T05')] };
+    const clauses = { LUU_THAI_TUE: [clauseReadiness(natal, thaiTueRequest, 'P7-T01', authority)], ANNUAL_STARS: [clauseReadiness(natal, annualRequest(r), 'P7-T05', authority)] };
     const targets = ['DAI_VAN', 'TIEU_VAN', 'LUU_THAI_TUE', 'LUU_NIEN', 'DAI_VAN_TU_HOA', 'ANNUAL_TU_HOA', 'ANNUAL_STARS', 'OVERLAYS', 'SIGNALS'];
     return { items: [], releasedTemporalClauseCount: released?.length ?? 0, eventDating: 'NO_EXACT_EVENT_DATES',
         gaps: targets.map(target => ({ target, gapCode, candidateClauses: clauses[target] ?? [] })) };
@@ -366,10 +366,17 @@ function proseOf(natal, r, thaiTueRequest) {
 // Public (private-module) API
 // ---------------------------------------------------------------------------------------------------------------
 /** Deterministic structured evaluation. Throws only on an untrusted natal capability or an invalid request. */
+function safeAuthorityOption(options) {
+    if (!isPlainRecord(options)) return null;
+    const d = ownData(options, 'authority');
+    if (d.found) return d.data ? (d.value ?? null) : null;
+    return null;
+}
+
 export function buildTemporalEvaluation(handle, rawRequest, options = {}) {
     const natal = natals.get(handle);
     if (!natal) throw Error('UNTRUSTED_TEMPORAL_EVALUATION_NATAL');
-    const authority = options?.authority ?? null;
+    const authority = safeAuthorityOption(options);
     const r = requestOf(rawRequest);
     const contexts = temporalPreviewProfiles().map(profile => {
         const request = contextRequest(profile, r);
@@ -401,7 +408,7 @@ export function buildTemporalEvaluation(handle, rawRequest, options = {}) {
     ];
     const overlayList = overlays(natal, pointers);
     const signals = signalsOf(layers, decade, annual, overlayList, candidates);
-    const prose = proseOf(natal, r, thaiTue.request);
+    const prose = proseOf(natal, r, thaiTue.request, authority);
     const content = {
         schemaVersion: TEMPORAL_EVALUATION_VERSION,
         natal: { chartId: `natal:${natal.revision}`, revision: natal.revision },

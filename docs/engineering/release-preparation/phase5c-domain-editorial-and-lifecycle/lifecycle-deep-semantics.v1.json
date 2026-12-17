@@ -1,0 +1,1259 @@
+{
+  "schema": "b3.phase5c-lifecycle-deep-semantics/1",
+  "governance": {
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "interpretationAllowed": false,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "scoring": "NONE",
+    "netting": false,
+    "winner": null,
+    "noFabricatedClosedSets": true,
+    "noFabricatedRescueRules": true
+  },
+  "formationsCovered": 12,
+  "entries": [
+    {
+      "formationId": "combo_19",
+      "definitionId": "FD-P3-19",
+      "nameVi": "Lộc Mã Giao Trì",
+      "sources": [
+        {
+          "id": "T1-PHU-GIAI-42",
+          "path": "docs/knowledge/passages/loc-ma-giao-tri/span.txt",
+          "startLine": 1,
+          "endLine": 1,
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+          "sha256": "b9db6f04daeb0cc649911650b17e991665d7eb7659fb4942b9ea9ecd0c90a044",
+          "fullFileSha256": "8ee083038ed73f679945d4044e9ea325e50187ad493e86ebe71c60f17d8deb14"
+        },
+        {
+          "id": "T1-Q3-MA-FULL",
+          "path": "docs/knowledge/research/v3-f01-source-closure/evidence/q3-t1-ma.txt",
+          "startLine": 1,
+          "endLine": 27,
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+          "sha256": "4cc6651072e742db32a8ae9cd4b7e82db2be6b83c9df125088c32e1b8d03fa06",
+          "fullFileSha256": "0c12cce3095a168f98d33040d33dabae6b41502b32c3f3fd4e2592e88d483ac1"
+        }
+      ],
+      "thanhCach": {
+        "summary": "Thiên Mã tọa thủ (hiện khóa neo cung Mệnh theo OD-S6-COMBO19-ANCHOR-01) và Lộc Tồn xung chiếu tại Thiên Di.",
+        "predicateRequirements": [
+          "stars_in_zone(thien_ma @ menh)",
+          "stars_in_zone(loc_ton @ menh.thien_di_xung)"
+        ],
+        "distinctContrastPattern": "Chiết Tiễn Mã (Lộc Tồn đồng cung Thiên Mã, q3-t1-ma.txt:12-13) là cách khác biệt, không gộp vào FD-P3-19."
+      },
+      "phaCach": {
+        "status": "COMPANION_SOURCE_BREAKERS_RECORDED",
+        "rules": [
+          {
+            "name": "Tử Mã",
+            "locator": "q3-t1-ma.txt:27",
+            "condition": "Tuần hoặc Triệt án ngữ cung có Thiên Mã (markersKnown === true)"
+          },
+          {
+            "name": "Phù Thi Mã",
+            "locator": "q3-t1-ma.txt:21-22",
+            "condition": "Thiên Hình đồng cung Thiên Mã"
+          },
+          {
+            "name": "Cùng Đồ Mã",
+            "locator": "q3-t1-ma.txt:25-26",
+            "condition": "Tràng Sinh Tuyệt đồng cung Thiên Mã hoặc Thiên Mã tọa thủ tại Hợi (chỉ khả thi khi Bính/Mậu năm an Lộc Tồn tại Tỵ)"
+          }
+        ],
+        "impossibleBreakerProof": "Chiết Túc Mã (Đà La đồng cung hay xung chiếu Thiên Mã, q3-t1-ma.txt:23-24) có xác suất đồng hiện bằng 0/518,400 khi Lộc Mã Giao Trì thỏa, vì Lộc Tồn xung chiếu Thiên Mã kéo theo Đà La ở thế bán hợp/liền kề cách 1 cung với Lộc Tồn."
+      },
+      "bienCach": {
+        "status": "UNRESOLVED_NO_PRIMARY_CLAUSE",
+        "rule": null
+      },
+      "cuuGiai": {
+        "status": "UNRESOLVED_NO_PRIMARY_CLAUSE",
+        "rule": null
+      },
+      "schoolDisagreements": [
+        "q3-t1-ma.txt:14-15 không nêu rõ cung chức năng nên neo cung Mệnh là quy ước giới hạn (OD-S6-COMBO19-ANCHOR-01); tách biệt Lộc Tồn với Hóa Lộc."
+      ],
+      "counterexamplesAndUnresolved": [
+        "Nếu markersKnown === false và thiếu Thiên Hình/Hợi, trạng thái Tử Mã phải giữ UNRESOLVED.",
+        "Không gộp Chiết Tiễn Mã (đồng cung) hay bare Hóa Lộc vào FD-P3-19."
+      ],
+      "witnesses": [
+        {
+          "id": "LC-C19-POS-CLEAN",
+          "kind": "POSITIVE",
+          "birthInput": {
+            "year": 1980,
+            "month": 2,
+            "day": 20,
+            "hour": 0,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "MATCH",
+          "observedChartFacts": {
+            "menhBranch": "Dần",
+            "thienMaAtMenh": true,
+            "locTonAtThienDi": true,
+            "tuMaMarkerAtMenh": false,
+            "phuThiMaHinhAtMenh": false
+          }
+        },
+        {
+          "id": "LC-C19-COFIRE-TU-MA",
+          "kind": "BREAKER_COFIRE",
+          "birthInput": {
+            "year": 1974,
+            "month": 2,
+            "day": 15,
+            "hour": 12,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "MATCH",
+          "observedChartFacts": {
+            "menhBranch": "Thân",
+            "thienMaAtMenh": true,
+            "locTonAtThienDi": true,
+            "tuMaTrietAtMenh": true
+          }
+        },
+        {
+          "id": "LC-C19-NEG",
+          "kind": "NEGATIVE",
+          "birthInput": {
+            "year": 1970,
+            "month": 1,
+            "day": 5,
+            "hour": 0,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "NO_MATCH",
+          "observedChartFacts": {
+            "thienMaAtMenh": false,
+            "locTonAtThienDi": true
+          }
+        }
+      ]
+    },
+    {
+      "formationId": "patterns-27",
+      "definitionId": "W3-DISP-21-PATTERNS_27",
+      "nameVi": "Hỏa Linh Giáp Mệnh",
+      "sources": [
+        {
+          "id": "W1-TONGYUAN-E-151",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 151,
+          "endLine": 151,
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+          "sha256": "fd854b7bebe94d9b2e281507e868d7d8bda0148b51e533585adb96ad7a85c155",
+          "fullFileSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe"
+        },
+        {
+          "id": "W1-SHISI-A-30-34",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+          "startLine": 30,
+          "endLine": 34,
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+          "sha256": "5b60ded0d2f869654cec537b6b12257e69a851c425efa407a01ceec878cbdee3",
+          "fullFileSha256": "3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988"
+        }
+      ],
+      "thanhCach": {
+        "summary": "Hỏa Tinh và Linh Tinh giáp hai bên cung Mệnh (mỗi bên một sao tại menh+1 và menh-1) theo bảng an hai chiều Âm Dương (7,200 lá số).",
+        "predicateRequirements": [
+          "flank_split(target: menh, starIds: [hoa_tinh, linh_tinh])"
+        ]
+      },
+      "phaCach": {
+        "status": "NOT_APPLICABLE_BASE_ADVERSE_FORMATION",
+        "rule": "Bản thân cách cục là Giáp Bại cách (bất lợi)."
+      },
+      "bienCach": {
+        "status": "SOURCE_SUPPORTED_AGGRAVATION_D3_GATED",
+        "rule": "Duy giáp Kỵ vưu hung / hung sát cánh kiêm phùng Hóa Kỵ: khi cung Mệnh (hoặc vùng giáp) kiêm thêm Hóa Kỵ bản mệnh (S6-D3-NATAL), hung họa cô hàn hình khắc gia tăng nặng nề.",
+        "predicateRequirements": [
+          "and(flank_split(menh, [hoa_tinh, linh_tinh]), tu_hoa_in_zone(hoa_ky, menh_or_flank)) [requires 5-profile D3 consensus]"
+        ]
+      },
+      "cuuGiai": {
+        "status": "QUALIFIER_UNRESOLVED_OPEN_SET",
+        "rule": "Cát đa thượng khả (nhiều cát tinh thì còn đỡ): không liệt kê danh sách cát tinh đóng nên không được bịa tập sao cứu giải tự động."
+      },
+      "schoolDisagreements": [
+        "Bảng an Hỏa/Linh hai chiều Âm Dương (Toàn Thư / Tân Biên) vs một chiều (MODERN_HEURISTIC_DO_NOT_ADOPT bị cách ly).",
+        "Vế cuối tuế hạn du đáo thử diệc cát thuộc D-7 vận hạn, tách khỏi bản mệnh."
+      ],
+      "counterexamplesAndUnresolved": [
+        "Không tự ý trừ hung bằng cát tinh khi cát tinh là tập mở chưa định danh.",
+        "Hóa Kỵ can Canh gây bất đồng bảng D-3 giữ UNRESOLVED."
+      ],
+      "witnesses": [
+        {
+          "id": "LC-P27-POS",
+          "kind": "POSITIVE",
+          "birthInput": {
+            "year": 1970,
+            "month": 2,
+            "day": 12,
+            "hour": 0,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "MATCH",
+          "observedChartFacts": {
+            "menhBranch": "Dần",
+            "menhId": 3
+          }
+        },
+        {
+          "id": "LC-P27-NEARMISS",
+          "kind": "NEAR_MISS",
+          "birthInput": {
+            "year": 1970,
+            "month": 2,
+            "day": 12,
+            "hour": 2,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "NO_MATCH",
+          "observedChartFacts": {
+            "menhBranch": "Sửu"
+          }
+        }
+      ]
+    },
+    {
+      "formationId": "combo_58",
+      "definitionId": "FD-P58",
+      "nameVi": "Kình Đà Giáp Mệnh",
+      "sources": [
+        {
+          "id": "W1-SHISI-A-30-34",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+          "startLine": 30,
+          "endLine": 34,
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+          "sha256": "5b60ded0d2f869654cec537b6b12257e69a851c425efa407a01ceec878cbdee3",
+          "fullFileSha256": "3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988"
+        },
+        {
+          "id": "W1-SHISI-B-26-30",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_B.txt",
+          "startLine": 26,
+          "endLine": 30,
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+          "sha256": "f89951e7c107142f30daa6778836b2c64da6bdfeb3ba5e977234c8c380f94bad",
+          "fullFileSha256": "5de1f92f894955a62680ccd6622f89ce5de7c881e8fb5250541a088542d486da"
+        }
+      ],
+      "thanhCach": {
+        "summary": "Kình Dương (Lộc Tồn + 1) và Đà La (Lộc Tồn - 1) giáp cung Mệnh tương đương toán học tuyệt đối với Lộc Tồn tọa thủ tại cung Mệnh; giữ nguyên định nghĩa lịch sử FD-P58 (cùng quan hệ FREL-01 LIVE_PEER với FD-01) và bổ sung định nghĩa W1 source_bound mới với ID riêng W3-W1-COMBO_58.",
+        "predicateRequirements": [
+          "and(flank_split(menh, [kinh_duong, da_la]), stars_in_zone(loc_ton @ menh))"
+        ]
+      },
+      "phaCach": {
+        "status": "NOT_APPLICABLE_BASE_CONDITIONAL_ADVERSITY",
+        "rule": "Tính cát hay bại phụ thuộc trực tiếp vào Hóa Kỵ vs Miếu Vượng + Cát Tinh."
+      },
+      "bienCach": {
+        "status": "SOURCE_SUPPORTED_KY_AGGRAVATION_D3_GATED",
+        "rule": "Mệnh hiềm Hóa Kỵ hựu kiêm thử tam giáp giả vi chi giáp bại (Dương Đà Giáp Kỵ); đòi hỏi S6-D3-NATAL Hóa Kỵ tại cung Mệnh.",
+        "predicateRequirements": [
+          "and(flank_split(menh, [kinh_duong, da_la]), tu_hoa(hoa_ky, menh))"
+        ]
+      },
+      "cuuGiai": {
+        "status": "SOURCE_SUPPORTED_QUALIFIER_HELD_OPEN_CAT_TINH",
+        "rule": "Duy Lộc Tồn tại Mệnh miếu vượng kiêm hữu cát tinh nhi Dương Đà giáp giả diệc cát; Giáp bại Dương Đà thượng khả cường: khi Lộc Tồn M/V (D-1) và hội cát tinh (D2P-7 open set), bản văn W1 chuyển sang cát hoặc khả cường."
+      },
+      "schoolDisagreements": [
+        "Tân Biên không có span riêng cho combo_58; phải dùng nguồn Minh bản W1 và tách khỏi Tân Biên (OD-SRC-TB-01)."
+      ],
+      "counterexamplesAndUnresolved": [
+        "Witness COMBO_58-POS-1 cũ đặt Hóa Kỵ ở Quan Lộc (sai cung) cần thay bằng witness Hóa Kỵ tại Mệnh vs Lộc Tồn M/V + Cát Tinh."
+      ],
+      "witnesses": [
+        {
+          "id": "LC-C58-POS-LOC-AT-MENH",
+          "kind": "POSITIVE",
+          "birthInput": {
+            "year": 1970,
+            "month": 1,
+            "day": 3,
+            "hour": 12,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "MATCH",
+          "observedChartFacts": {
+            "menhBranch": "Ngọ",
+            "locTonAtMenh": true
+          }
+        },
+        {
+          "id": "LC-C58-NEG",
+          "kind": "NEGATIVE",
+          "birthInput": {
+            "year": 1970,
+            "month": 1,
+            "day": 3,
+            "hour": 0,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "NO_MATCH",
+          "observedChartFacts": {
+            "locTonAtMenh": false
+          }
+        }
+      ],
+      "historicalDefinitionPreserved": {
+        "definitionId": "FD-P58",
+        "catalogFile": "backend/src/knowledge/semantics/formationsV3/definitions.js",
+        "definitionDigestV1": "46e7cd0b41b8b53da5115c700cc3a0598879fc82b19c9987dd089892b4b4c3d4",
+        "relationPreserved": "FREL-01 (LIVE_PEER of FD-01, UNRESOLVED_SOURCE_DISAGREEMENT)"
+      },
+      "proposedAdditiveSourceBoundDefinitionId": "W3-W1-COMBO_58",
+      "additiveSourceBoundWitnesses": [
+        {
+          "id": "LC-W1-C58-COND-MATCH-EXC-UNRESOLVED",
+          "definitionId": "W3-W1-COMBO_58",
+          "kind": "CONDITION_MATCH_EXCEPTION_UNRESOLVED",
+          "birthInput": {
+            "year": 1971,
+            "month": 10,
+            "day": 19,
+            "hour": 2,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "UNRESOLVED",
+          "observedChartFacts": {
+            "menhBranch": "Dậu",
+            "locTonAtMenh": true
+          },
+          "openAuthorityEval": {
+            "d3AllTuHoaUnanimousActive": true,
+            "d3TuHoaActive": true,
+            "expectedTopStatus": "UNRESOLVED",
+            "note": "Hoa Ky @ Menh + flank_split(kinh_duong, da_la) match, while Loc Ton M/V (D-1) + Cat Tinh (undefined_set) auspicious exception holds UNRESOLVED."
+          }
+        },
+        {
+          "id": "LC-W1-C58-NEARMISS-NO-HOA-KY",
+          "definitionId": "W3-W1-COMBO_58",
+          "kind": "NEAR_MISS",
+          "birthInput": {
+            "year": 1970,
+            "month": 1,
+            "day": 1,
+            "hour": 12,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "UNRESOLVED",
+          "observedChartFacts": {
+            "menhBranch": "Ngọ",
+            "locTonAtMenh": true
+          },
+          "openAuthorityEval": {
+            "d3AllTuHoaUnanimousActive": true,
+            "d3TuHoaActive": true,
+            "expectedTopStatus": "DOES_NOT_APPLY",
+            "note": "Loc Ton @ Menh present without unanimous Hoa Ky @ Menh."
+          }
+        }
+      ]
+    },
+    {
+      "formationId": "combo_44",
+      "definitionId": "W3-GATED-02-COMBO_44",
+      "nameVi": "Đế Ngộ Hung Đồ",
+      "sources": [
+        {
+          "id": "W1-TONGYUAN-D-40",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 40,
+          "endLine": 40,
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+          "sha256": "cbe4bd5021de1b5ee8a7e715d615a4f0c5d8ee8564a97d32e52bb74b15fc832b",
+          "fullFileSha256": "61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e"
+        },
+        {
+          "id": "W1-TAIWEI-G-217-218",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "startLine": 217,
+          "endLine": 218,
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+          "sha256": "b8d78626890f958b2121552c1473fd3c50b19f1d54134d58c1e16de462085d79",
+          "fullFileSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c"
+        }
+      ],
+      "thanhCach": {
+        "summary": "Tử Vi tọa thủ tại Mệnh mang Hóa Quyền (đồng thuận 5/5 bảng ở tuổi Nhâm) hoặc Hóa Lộc, hội đủ Kình Dương và Đà La ở tam phương tứ chính.",
+        "predicateRequirements": [
+          "and(stars_in_zone(tu_vi @ menh), or(tu_hoa_on_star(hoa_quyen, tu_vi, menh), tu_hoa_on_star(hoa_loc, tu_vi, menh)), stars_in_zone([kinh_duong, da_la] @ tam_phuong_tu_chinh))"
+        ]
+      },
+      "phaCach": {
+        "status": "UNRESOLVED_NO_PRIMARY_CLAUSE",
+        "rule": null
+      },
+      "bienCach": {
+        "status": "SOURCE_SUPPORTED_DUAL_DIMENSION_MORAL_CORRUPTION",
+        "rule": "Tuy hoạch cát nhi vô đạo [vi nhân tâm thuật bất chính]: thành quả cát lợi bề ngoài KHÔNG bị xóa, đồng thời biến chất về đạo đức tâm thuật; bắt buộc netting: false để giữ cả hai chiều."
+      },
+      "cuuGiai": {
+        "status": "UNRESOLVED_NO_PRIMARY_CLAUSE",
+        "rule": null
+      },
+      "schoolDisagreements": [
+        "Sửa xuất xứ từ Cốt Tủy Phú thành Thái Vi Phú (w1_gusui_G:217-218) + mục Luận chư tinh đồng vị viên quyển 5 (w1_tongyuan_D:40); giữ tách biến thể cổ thư với các biến thể hiện đại thêm Không Kiếp/Kỵ."
+      ],
+      "counterexamplesAndUnresolved": [
+        "Đã chuẩn hóa đồng thuận 5 bảng D-3 (D3_PROFILE_ORDER) cho tu_hoa_on_star trong catalogW1Ext.js và scope006FormationReadiness.js."
+      ],
+      "witnesses": [
+        {
+          "id": "LC-C44-POS-NHAM",
+          "kind": "POSITIVE",
+          "birthInput": {
+            "year": 1972,
+            "month": 6,
+            "day": 20,
+            "hour": 0,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "UNRESOLVED",
+          "observedChartFacts": {
+            "tuViAtMenh": true
+          },
+          "openAuthorityEval": {
+            "d3AllTuHoaUnanimousActive": true,
+            "expectedTopStatus": "APPLIES"
+          }
+        },
+        {
+          "id": "LC-C44-NEG",
+          "kind": "NEGATIVE",
+          "birthInput": {
+            "year": 1970,
+            "month": 1,
+            "day": 5,
+            "hour": 0,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "NO_MATCH",
+          "observedChartFacts": {
+            "tuViAtMenh": false
+          }
+        }
+      ]
+    },
+    {
+      "formationId": "combo_26",
+      "definitionId": "FD-V26A",
+      "nameVi": "Mã Lạc Không Vong",
+      "sources": [
+        {
+          "id": "T1-19-3-8-19-5",
+          "path": "docs/knowledge/passages/ma-lac-khong-vong/span.txt",
+          "startLine": 1,
+          "endLine": 2,
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+          "sha256": "2d6d6ccad8cfdba8839eb6501f12942b0994442560568ca1122e51018dd9e900",
+          "fullFileSha256": "6b9555fdb45e1ca1d8a754712677457dc33e4b22ea24806c20accc1d57221fd6"
+        },
+        {
+          "id": "W1-DINGJU-C-53-55",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "startLine": 53,
+          "endLine": 55,
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+          "sha256": "da6a1f167e52930ba495193a8e285707ba2e8436c912d678373283214054ce87",
+          "fullFileSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a"
+        }
+      ],
+      "thanhCach": {
+        "summary": "Thiên Mã thủ cung Mệnh gặp Tuần Không hoặc Triệt Không án ngữ (hoặc Không Vong theo W1).",
+        "predicateRequirements": [
+          "and(stars_in_zone(thien_ma @ menh), marker([tuan, triet] @ menh))"
+        ]
+      },
+      "phaCach": {
+        "status": "NOT_APPLICABLE_BASE_ADVERSE_FORMATION",
+        "rule": "Cấu trúc gốc là bần tiện cục / bất lợi bôn ba."
+      },
+      "bienCach": {
+        "status": "UNRESOLVED_NO_PRIMARY_CLAUSE",
+        "rule": null
+      },
+      "cuuGiai": {
+        "status": "CROSS_SCHOOL_CONTRADICTION_HELD",
+        "rule": "Mâu thuẫn liên trường phái: W1 Định Bần Tiện Cục (w1_dingju_C:53) khẳng định Mã ký lạc vong tuy Lộc xung hội vô dụng chủ bôn ba (Lộc xung hội KHÔNG cứu được), trong khi Tân Biên 19.5 Phụ luận nói chung rằng gặp nhiều sao sáng sủa tốt đẹp trở lại tốt đẹp (open undefined_set + nghịch lý Tuần/Triệt tự định nghĩa cách cục)."
+      },
+      "schoolDisagreements": [
+        "W1 (không cứu dù có Lộc xung hội) vs Tân Biên 19.5 (open set cát tinh); giữ song song winner: null."
+      ],
+      "counterexamplesAndUnresolved": [
+        "Bị chặn khi markersKnown === false hoặc dưới S6-D2P7-PREFACE trừ khi Owner quyết riêng cho combo_26."
+      ],
+      "witnesses": [
+        {
+          "id": "LC-C26-POS",
+          "kind": "POSITIVE",
+          "birthInput": {
+            "year": 1971,
+            "month": 2,
+            "day": 15,
+            "hour": 18,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "UNRESOLVED",
+          "observedChartFacts": {
+            "menhBranch": "Tị",
+            "thienMaAtMenh": true,
+            "trietAtMenh": true
+          }
+        },
+        {
+          "id": "LC-C26-NEARMISS",
+          "kind": "NEAR_MISS",
+          "birthInput": {
+            "year": 1970,
+            "month": 1,
+            "day": 15,
+            "hour": 4,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "UNRESOLVED",
+          "observedChartFacts": {
+            "menhBranch": "Hợi",
+            "thienMaAtMenh": true,
+            "tuanAtMenh": false,
+            "trietAtMenh": false
+          }
+        }
+      ]
+    },
+    {
+      "formationId": "combo_27",
+      "definitionId": "FD-P3-27",
+      "nameVi": "Cự Hỏa Kình Dương",
+      "sources": [
+        {
+          "id": "T1-PHU-GIAI-90",
+          "path": "docs/knowledge/passages/cu-hoa-kinh-duong/span.txt",
+          "startLine": 1,
+          "endLine": 2,
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+          "sha256": "de4d59465bb2119539df09a1e64e1e8b788c90dcc67c70b38cc1f309c8aa13ad",
+          "fullFileSha256": "490f5139af30d04977e641fd6d2f49a0337690e6f025ebf86064861645e3787d"
+        }
+      ],
+      "thanhCach": {
+        "summary": "Cự Môn tọa thủ Mệnh gặp Hỏa Tinh, Kình Dương, Đà La hội hợp trong vùng tam phương tứ chính (bắt buộc tam_phuong_tu_chinh vì Kình/Đà cách 2 cung nên tam_hop = 0/518,400).",
+        "predicateRequirements": [
+          "and(stars_in_zone(cu_mon @ menh), stars_in_zone([hoa_tinh, kinh_duong, da_la] @ tam_phuong_tu_chinh))"
+        ]
+      },
+      "phaCach": {
+        "status": "NOT_APPLICABLE_BASE_ADVERSE_FORMATION",
+        "rule": "Hung cách cực nặng (ải tử đầu hà)."
+      },
+      "bienCach": {
+        "status": "QUALIFIER_UNRESOLVED_MANY_BAD_STARS",
+        "rule": "Vế cùng với nhiều sao xấu xa ác độc là yếu tố tăng nặng chưa có danh sách sao đóng; bắt buộc giữ UNRESOLVED (hoặc QUALIFIER_HELD theo ruling S6-D2P7-PREFACE) chứ không tự bịa danh sách Lục Sát."
+      },
+      "cuuGiai": {
+        "status": "UNRESOLVED_NO_PRIMARY_CLAUSE",
+        "rule": null
+      },
+      "schoolDisagreements": [
+        "Phải giữ nguyên nghĩa cổ văn ải tử đầu hà theo OD-INTERP-02 cùng khung cảnh báo không dự báo tử vong."
+      ],
+      "counterexamplesAndUnresolved": [
+        "Không bao giờ chuyển thành MATCH dưới tam_hop thuần túy (0/518,400 bất khả thi)."
+      ],
+      "witnesses": [
+        {
+          "id": "LC-C27-POS",
+          "kind": "POSITIVE",
+          "birthInput": {
+            "year": 1970,
+            "month": 5,
+            "day": 20,
+            "hour": 8,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "UNRESOLVED",
+          "observedChartFacts": {
+            "cuMonAtMenh": true
+          }
+        },
+        {
+          "id": "LC-C27-NEG",
+          "kind": "NEGATIVE",
+          "birthInput": {
+            "year": 1970,
+            "month": 1,
+            "day": 5,
+            "hour": 0,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "NO_MATCH",
+          "observedChartFacts": {
+            "cuMonAtMenh": false
+          }
+        }
+      ]
+    },
+    {
+      "formationId": "combo_45",
+      "definitionId": "W3-GATED-03-COMBO_45",
+      "nameVi": "Nhật Nguyệt Tật Ách",
+      "sources": [
+        {
+          "id": "W1-TONGYUAN-D-152",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 152,
+          "endLine": 152,
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+          "sha256": "2f89f00ee302d22689028c7d9c6916de11e3943af541cf36e67ed51a290fa4f9",
+          "fullFileSha256": "61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e"
+        }
+      ],
+      "thanhCach": {
+        "summary": "Nhật hoặc Nguyệt tại cung Tật Ách hoặc cung Mệnh (Mệnh cung diệc nhiên theo w1_tongyuan_D:152) gặp Tuần/Triệt/Địa Không đồng cung; Thiên Không vẫn tách riêng (S6-SP01-KONG).",
+        "predicateRequirements": [
+          "or(and(stars_in_zone([thai_duong, thai_am], quantifier:any @ tat_ach), or(marker([tuan, triet] @ tat_ach), stars_in_zone(dia_khong @ tat_ach))), and(stars_in_zone([thai_duong, thai_am], quantifier:any @ menh), or(marker([tuan, triet] @ menh), stars_in_zone(dia_khong @ menh))))"
+        ]
+      },
+      "phaCach": {
+        "status": "NOT_APPLICABLE_BASE_ADVERSE_FORMATION",
+        "rule": "Hung cách tật bệnh (yêu đà mục cổ — gù lưng, mù mắt theo cổ văn)."
+      },
+      "bienCach": {
+        "status": "UNRESOLVED_NO_PRIMARY_CLAUSE",
+        "rule": null
+      },
+      "cuuGiai": {
+        "status": "UNRESOLVED_NO_PRIMARY_CLAUSE",
+        "rule": null
+      },
+      "schoolDisagreements": [
+        "Thiên Không bị tách riêng khỏi Tuần/Triệt/Địa Không theo S6-SP01-KONG.",
+        "W1 cho phép 1 trong 2 Nhật/Nguyệt vs truyền bản khác xét đồng cung (cần giữ minh bạch)."
+      ],
+      "counterexamplesAndUnresolved": [
+        "Nếu thiếu Địa Không và markersKnown === false tại Tật Ách, bắt buộc trả về UNRESOLVED.",
+        "Bắt buộc giữ cautionVi không chẩn đoán y khoa dù bảo toàn chữ yêu đà mục cổ."
+      ],
+      "witnesses": [
+        {
+          "id": "LC-C45-POS-TAT-ACH",
+          "kind": "POSITIVE",
+          "birthInput": {
+            "year": 1970,
+            "month": 1,
+            "day": 5,
+            "hour": 20,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "UNRESOLVED",
+          "observedChartFacts": {
+            "tatAchBranch": "Dậu",
+            "hasSunOrMoonAtTatAch": true
+          }
+        },
+        {
+          "id": "LC-C45-NEG",
+          "kind": "NEGATIVE",
+          "birthInput": {
+            "year": 1970,
+            "month": 1,
+            "day": 7,
+            "hour": 0,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "NO_MATCH",
+          "observedChartFacts": {
+            "menhBranch": "Tí",
+            "tatAchBranch": "Mùi",
+            "hasSunOrMoonAtMenh": false,
+            "hasSunOrMoonAtTatAch": false
+          }
+        },
+        {
+          "id": "LC-C45-ADV-MENH-MARKER-BLOCKED",
+          "kind": "ADVERSARIAL_UNRESOLVED",
+          "birthInput": {
+            "year": 1970,
+            "month": 1,
+            "day": 5,
+            "hour": 0,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "UNRESOLVED",
+          "observedChartFacts": {
+            "menhBranch": "Tí",
+            "tatAchBranch": "Mùi",
+            "hasSunOrMoonAtMenh": true,
+            "hasSunOrMoonAtTatAch": false,
+            "tuanAtMenh": false,
+            "trietAtMenh": false
+          }
+        },
+        {
+          "id": "LC-C45-POS-DIA-KHONG-TAT-ACH",
+          "kind": "POSITIVE",
+          "birthInput": {
+            "year": 1970,
+            "month": 4,
+            "day": 7,
+            "hour": 10,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "MATCH",
+          "observedChartFacts": {
+            "tatAchBranch": "Ngọ",
+            "hasSunOrMoonAtTatAch": true,
+            "diaKhongAtTatAch": true
+          }
+        },
+        {
+          "id": "LC-C45-POS-DIA-KHONG-MENH",
+          "kind": "POSITIVE",
+          "birthInput": {
+            "year": 1970,
+            "month": 11,
+            "day": 1,
+            "hour": 14,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "MATCH",
+          "observedChartFacts": {
+            "menhBranch": "Thìn",
+            "tatAchBranch": "Hợi",
+            "hasSunOrMoonAtMenh": true,
+            "hasSunOrMoonAtTatAch": false,
+            "diaKhongAtMenh": true
+          }
+        }
+      ]
+    },
+    {
+      "formationId": "combo_01",
+      "definitionId": "FD-01",
+      "nameVi": "Tử Phủ Đồng Cung",
+      "sources": [
+        {
+          "id": "T1-PHU-GIAI-57",
+          "path": "docs/knowledge/passages/tu-phu-dong-cung/span.txt",
+          "startLine": 1,
+          "endLine": 2,
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+          "sha256": "f58dc4692312e3b8e17dedf7ce2bc33b540716fdc4c72959d47be3572e80f384",
+          "fullFileSha256": "107476e3995c1079965e52f718cd90696e226a9dcab0ca27b43d1c0f4b6b559b"
+        }
+      ],
+      "thanhCach": {
+        "summary": "Cung Mệnh an tại Dần hoặc Thân có Tử Vi và Thiên Phủ tọa thủ đồng cung.",
+        "predicateRequirements": [
+          "and(branch(menh, [Dần, Thân]), stars_in_zone([tu_vi, thien_phu] @ menh))"
+        ]
+      },
+      "phaCach": {
+        "status": "DISPUTED_EXCLUSION_UNDEFINED_SET",
+        "rule": "Chữ vô Sát trong câu phú Tử Phủ đồng cung vô Sát gây tranh cãi (REVIEW_A xếp undefined_set Sát phải giữ UNRESOLVED trừ phi có ruling S6-D2P7-PREFACE; DPC riêng lớp 2 mô hình hóa 6-sát nhưng chưa có thẩm quyền công khai)."
+      },
+      "bienCach": {
+        "status": "UNRESOLVED_NO_PRIMARY_CLAUSE",
+        "rule": null
+      },
+      "cuuGiai": {
+        "status": "UNRESOLVED_NO_PRIMARY_CLAUSE",
+        "rule": null
+      },
+      "schoolDisagreements": [
+        "Tách rạch ròi Lớp-1 công khai (UNRESOLVED trên vô Sát) với thử nghiệm riêng DPC Lớp-2.",
+        "Mức độ theo can năm (Tuổi Giáp vs các tuổi khác) chỉ mang tính giải thích non-gating."
+      ],
+      "counterexamplesAndUnresolved": [
+        "Không bao giờ chuyển trạng thái APPLIES công khai khi chữ vô Sát chưa được Owner phê chuẩn S6-D2P7-PREFACE."
+      ],
+      "witnesses": [
+        {
+          "id": "LC-C01-POS",
+          "kind": "POSITIVE",
+          "birthInput": {
+            "year": 1970,
+            "month": 1,
+            "day": 5,
+            "hour": 8,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "MATCH",
+          "observedChartFacts": {
+            "menhBranch": "Thân",
+            "tuViAtMenh": true,
+            "thienPhuAtMenh": true
+          }
+        },
+        {
+          "id": "LC-C01-NEG",
+          "kind": "NEGATIVE",
+          "birthInput": {
+            "year": 1970,
+            "month": 1,
+            "day": 5,
+            "hour": 0,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "NO_MATCH",
+          "observedChartFacts": {
+            "menhBranch": "Tí"
+          }
+        }
+      ]
+    },
+    {
+      "formationId": "combo_15",
+      "definitionId": "W3-GATED-01-COMBO_15",
+      "nameVi": "Thạch Trung Ẩn Ngọc",
+      "sources": [
+        {
+          "id": "W1-SHISI-A-90-92",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+          "startLine": 90,
+          "endLine": 92,
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+          "sha256": "26a631c3d11dd465a14ff3d6f69c6065013372952446154e721cb84444fb8aa2",
+          "fullFileSha256": "3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988"
+        },
+        {
+          "id": "W1-TONGYUAN-E-77",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 77,
+          "endLine": 77,
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+          "sha256": "c21ad49589545fad4c9e9e105266b2f45520a7860807a6bd97120ffd1e629de8",
+          "fullFileSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe"
+        }
+      ],
+      "thanhCach": {
+        "summary": "Cự Môn tọa thủ Tý hoặc Ngọ tại Mệnh (hoặc Thân theo w1_shisi_A:90-92 — nhưng Neon phải sửa AST để khóa Thân đồng nhất trên cả Tứ Hóa và loại trừ; tách biệt với w1_tongyuan_E:77).",
+        "predicateRequirements": [
+          "and(branch(menh, [Tý, Ngọ]), stars_in_zone(cu_mon @ menh)) [Sửa lỗi AST trộn Mệnh/Thân]"
+        ]
+      },
+      "phaCach": {
+        "status": "SOURCE_SUPPORTED_STEM_AND_MALEFIC_MODIFIERS",
+        "rule": "w1_tongyuan_E:77 ghi rõ Bính Mậu chủ khốn (thêm rằng năm Bính an Kình Dương ngay tại Ngọ), còn w1_shisi_A:90-92 nêu tổ hợp Khoa/Quyền/Lộc (Lưu ý bản A:92 bỏ chữ Quyền so với bản B và E:77)."
+      },
+      "bienCach": {
+        "status": "UNRESOLVED_INCOMPLETE_NONFICTION_REINFORCEMENT",
+        "rule": "Chữ gia Khoa Quyền Lộc là điều kiện tăng phẩm chất, nhưng các cụm sát tinh mở rộng [Kình,Đà,Hỏa,Linh]+Hóa Kỵ trong bản cũ không có bằng chứng ở A:90-92 hay E:77."
+      },
+      "cuuGiai": {
+        "status": "UNRESOLVED_NO_PRIMARY_CLAUSE",
+        "rule": null
+      },
+      "schoolDisagreements": [
+        "w1_shisi_A:90-92 vs w1_tongyuan_E:77 về Mệnh/Thân và chữ Quyền; cần pin W1-TONGYUAN-E-77 và sửa AST trước khi duyệt phát hành."
+      ],
+      "counterexamplesAndUnresolved": [
+        "Không giữ điều kiện loại trừ vô căn cứ không có trong A:90-92 hay E:77."
+      ],
+      "witnesses": [
+        {
+          "id": "LC-C15-POS",
+          "kind": "POSITIVE",
+          "birthInput": {
+            "year": 1970,
+            "month": 3,
+            "day": 5,
+            "hour": 16,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "UNRESOLVED",
+          "observedChartFacts": {
+            "menhBranch": "Ngọ",
+            "cuMonAtMenh": true
+          },
+          "openAuthorityEval": {
+            "d3AllTuHoaUnanimousActive": true,
+            "ext01ThanActive": true,
+            "expectedTopStatus": "APPLIES"
+          }
+        },
+        {
+          "id": "LC-C15-NEG",
+          "kind": "NEGATIVE",
+          "birthInput": {
+            "year": 1970,
+            "month": 1,
+            "day": 5,
+            "hour": 0,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "NO_MATCH",
+          "observedChartFacts": {
+            "cuMonAtMenh": false
+          }
+        },
+        {
+          "id": "LC-C15-POS-THAN-ONLY",
+          "kind": "POSITIVE_THAN_BRANCH",
+          "birthInput": {
+            "year": 1970,
+            "month": 2,
+            "day": 9,
+            "hour": 8,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "UNRESOLVED",
+          "observedChartFacts": {
+            "menhBranch": "Tuất",
+            "thanBranch": "Ngọ",
+            "cuMonAtMenh": false,
+            "cuMonAtThan": true
+          },
+          "openAuthorityEval": {
+            "d3AllTuHoaUnanimousActive": true,
+            "ext01ThanActive": true,
+            "expectedTopStatus": "APPLIES"
+          }
+        },
+        {
+          "id": "LC-C15-ADV-BINH-STEM-EXCLUDED",
+          "kind": "ADVERSARIAL_EXCLUSION",
+          "birthInput": {
+            "year": 1976,
+            "month": 6,
+            "day": 3,
+            "hour": 12,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "UNRESOLVED",
+          "observedChartFacts": {
+            "menhBranch": "Tí",
+            "cuMonAtMenh": true
+          },
+          "openAuthorityEval": {
+            "d3AllTuHoaUnanimousActive": true,
+            "ext01ThanActive": true,
+            "expectedTopStatus": "DOES_NOT_APPLY"
+          }
+        }
+      ]
+    },
+    {
+      "formationId": "dinggui-25",
+      "definitionId": "W3-DISP-23-DINGGUI_25",
+      "nameVi": "Minh Lộc Ám Lộc",
+      "sources": [
+        {
+          "id": "W1-GUSUI-G-118-119",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "startLine": 118,
+          "endLine": 119,
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+          "sha256": "2eef57d9869aa60d0fc77e37abfe947a1ff33df4ace9897b0249d16237cd0739",
+          "fullFileSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c"
+        },
+        {
+          "id": "W1-DINGJU-C-49",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "startLine": 49,
+          "endLine": 49,
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+          "sha256": "f1346acc933817c9a50655639b92db6e4d5d540e2b5152e4c01c1d436e03585f",
+          "fullFileSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a"
+        },
+        {
+          "id": "W1-SHISI-A-13",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+          "startLine": 13,
+          "endLine": 13,
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+          "sha256": "5d07d6d27a097d51b80876589ca1dd4cf6202951a6c12382f99ee21572878e6d",
+          "fullFileSha256": "3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988"
+        },
+        {
+          "id": "W1-DINGJU-C-55",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "startLine": 55,
+          "endLine": 55,
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+          "sha256": "b7c9c537f662160e565ce5a8adc202d674190b181663385d86f4087e21e76a69",
+          "fullFileSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a"
+        }
+      ],
+      "thanhCach": {
+        "summary": "W1_QUANSHU gồm nhánh nhị hợp (Lộc Tồn @ Mệnh + Hóa Lộc @ nhị hợp hoặc ngược lại) VÀ nhánh đồng cung tuổi Ất tại Mão (Thiên Cơ Hóa Lộc + Lộc Tồn @ Mệnh), còn T1_TAN_BIEN chỉ xét thế nhị hợp.",
+        "predicateRequirements": [
+          "3-way OR in W1_QUANSHU using 5-profile D3_PROFILE_ORDER unanimous tu_hoa(['hoa_loc']) (stars_in_zone hoa_loc D-3 bypass closed in leaves.js and catalogW1Ext.js)"
+        ]
+      },
+      "phaCach": {
+        "status": "COMPANION_SOURCE_INTERFACE_LUONG_TRUNG_HOA_CAI",
+        "rule": "w1_dingju_C:55 ghi Lưỡng Trùng Hoa Cái (vị Lộc Tồn Hóa Lộc tọa Mệnh ngộ Không Kiếp là bần tiện cục): khi nhánh đồng cung Lộc Tồn + Hóa Lộc tại Mệnh lại đồng thời gặp Địa Không + Địa Kiếp, hai cách đối lập cùng lúc xuất hiện (cần hiển thị song song, không triệt tiêu)."
+      },
+      "bienCach": {
+        "status": "UNRESOLVED_NO_PRIMARY_CLAUSE",
+        "rule": null
+      },
+      "cuuGiai": {
+        "status": "UNRESOLVED_NO_PRIMARY_CLAUSE",
+        "rule": null
+      },
+      "schoolDisagreements": [
+        "W1 3 nhánh (bao gồm Ất-Mão đồng cung) vs T1 2 nhánh (chỉ nhị hợp); tách biệt với combo_33 Ám Lộc của Tân Biên."
+      ],
+      "counterexamplesAndUnresolved": [
+        "Đã vá lỗ hổng stars_in_zone:['hoa_loc'] vượt cổng D-3: trạng thái đóng Scope-005 trả về UNRESOLVED (BLOCKED_OPERAND:tu_hoa); khi mở D-3 đồng thuận 5 bảng thì W1_QUANSHU đạt APPLIES còn top-level giữ UNRESOLVED (mâu thuẫn W1 vs T1)."
+      ],
+      "witnesses": [
+        {
+          "id": "LC-DG25-POS",
+          "kind": "POSITIVE",
+          "birthInput": {
+            "year": 1970,
+            "month": 2,
+            "day": 20,
+            "hour": 12,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "UNRESOLVED",
+          "observedChartFacts": {
+            "menhBranch": "Thân",
+            "locTonAtMenh": true
+          },
+          "openAuthorityEval": {
+            "d3AllTuHoaUnanimousActive": true,
+            "expectedTopStatus": "UNRESOLVED",
+            "expectedProfileStatuses": {
+              "W1_QUANSHU": "APPLIES"
+            }
+          }
+        },
+        {
+          "id": "LC-DG25-POS-AT-MAO-COHOST",
+          "kind": "POSITIVE_AT_MAO_COHOST",
+          "birthInput": {
+            "year": 1975,
+            "month": 2,
+            "day": 13,
+            "hour": 22,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "UNRESOLVED",
+          "observedChartFacts": {
+            "menhBranch": "Mão",
+            "locTonAtMenh": true,
+            "thienCoAtMenh": true
+          },
+          "openAuthorityEval": {
+            "d3AllTuHoaUnanimousActive": true,
+            "expectedTopStatus": "UNRESOLVED",
+            "expectedProfileStatuses": {
+              "W1_QUANSHU": "APPLIES"
+            }
+          }
+        },
+        {
+          "id": "LC-DG25-NEG",
+          "kind": "NEGATIVE",
+          "birthInput": {
+            "year": 1970,
+            "month": 1,
+            "day": 5,
+            "hour": 0,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "NO_MATCH",
+          "observedChartFacts": {
+            "locTonAtMenh": false
+          }
+        }
+      ]
+    },
+    {
+      "formationId": "dingfu-02",
+      "definitionId": "W3-DISP-24-DINGFU_02",
+      "nameVi": "Nhật Nguyệt Giáp Tài",
+      "sources": [
+        {
+          "id": "W1-DINGJU-C-29",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "startLine": 29,
+          "endLine": 29,
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+          "sha256": "16fa41e624fffd77ea0d2c926d86f45dec3cbc4214bfb72a6141417891925562",
+          "fullFileSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a"
+        },
+        {
+          "id": "W1-TAIWEI-G-210",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "startLine": 210,
+          "endLine": 210,
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+          "sha256": "905876de8de7c7d3922a4ae06eeb2d167f924081432be268926ee7029c7917d5",
+          "fullFileSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c"
+        },
+        {
+          "id": "W1-TONGYUAN-H-53",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+          "startLine": 53,
+          "endLine": 53,
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+          "sha256": "e6d1d64054128137fbe4ef28155a1b3a6a284902c664f453ee23e57e1c44313b",
+          "fullFileSha256": "f9cc6f899e2f7d2d019e6deef9aae38e4671855f84bf9d6a2feb32582a1beb4b"
+        }
+      ],
+      "thanhCach": {
+        "summary": "Tuyến A (Định Phú Cục): Vũ Khúc tại Mệnh hoặc Tài Bạch được Thái Dương + Thái Âm giáp; Tuyến B (quyển 5 mục Luận chư tinh đồng vị viên — tiểu mục Tài Bạch): Thiên Phủ tại Tài Bạch ở Mùi có Nhật ở Ngọ + Nguyệt ở Thân giáp (tất yếu 100% hễ Thiên Phủ đóng Tài Bạch tại Mùi).",
+        "predicateRequirements": [
+          "anchors: [menh, tai_bach] (Neon phải bổ sung tai_bach vào catalogW1Ext.js); giữ trạng thái CONTESTED đối chứng với TRUNG_CHAU (winner: null)"
+        ]
+      },
+      "phaCach": {
+        "status": "UNRESOLVED_NO_PRIMARY_CLAUSE",
+        "rule": null
+      },
+      "bienCach": {
+        "status": "UNRESOLVED_NO_PRIMARY_CLAUSE",
+        "rule": null
+      },
+      "cuuGiai": {
+        "status": "NON_GATING_OPEN_SET_GIA_CAT_DIEU",
+        "rule": "w1_tongyuan_H:53 ghi gia cát diệu (S6-D2P7-PREFACE non-gating undefined_set; không chế tác danh sách sao đóng)."
+      },
+      "schoolDisagreements": [
+        "Sửa xuất xứ bất quyền tắc phú từ Cốt Tủy Phú sang Thái Vi Phú (w1_gusui_G:210); giữ trạng thái CONTESTED không ép thắng giữa Toàn Thư và Trung Châu."
+      ],
+      "counterexamplesAndUnresolved": [
+        "Không che giấu trường hợp Tuyến B tại Mùi và không xóa cụm gia cát diệu."
+      ],
+      "witnesses": [
+        {
+          "id": "LC-DF02-POS",
+          "kind": "POSITIVE",
+          "birthInput": {
+            "year": 1970,
+            "month": 1,
+            "day": 20,
+            "hour": 4,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "MATCH",
+          "observedChartFacts": {
+            "menhBranch": "Hợi",
+            "taiBachBranch": "Mùi"
+          }
+        },
+        {
+          "id": "LC-DF02-NEG",
+          "kind": "NEGATIVE",
+          "birthInput": {
+            "year": 1970,
+            "month": 1,
+            "day": 5,
+            "hour": 0,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "NO_MATCH",
+          "observedChartFacts": {
+            "vuKhucAtMenh": false
+          }
+        }
+      ]
+    },
+    {
+      "formationId": "combo_05",
+      "definitionId": "FD-V05A",
+      "nameVi": "Nhật Nguyệt Tịnh Minh",
+      "companionGeometricCluster": [
+        "combo_11 (Thất Sát Triều Đẩu)",
+        "combo_38 (Nhật Nguyệt Đồng Lâm)"
+      ],
+      "sources": [
+        {
+          "id": "W1-SHISI-A-37-42",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+          "startLine": 37,
+          "endLine": 42,
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+          "sha256": "bf2015a824f853f42259baf2270dd8c2770f0f623643c7a2e390d50f6f0c3645",
+          "fullFileSha256": "3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988"
+        },
+        {
+          "id": "T1-19-2-15-19-5",
+          "path": "docs/knowledge/passages/nhat-nguyet-tinh-minh/span.txt",
+          "startLine": 1,
+          "endLine": 2,
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+          "sha256": "3cb9020f37da23763e511ec22a4333bf88cf4cc1c482d876b87bb75531060803",
+          "fullFileSha256": "af22bf28bb473b78583878f1910bb63c6a6c278c41218aeb314b9dbd5435894e"
+        }
+      ],
+      "thanhCach": {
+        "summary": "Tài-Quan-Di tam phương hội Nhật Nguyệt sáng (T1 19.2.15) vs W1 Nhất Thập Tứ Đẳng Quyết phân biệt thế Sửu/Mùi với Tý/Ngọ/Thìn/Tuất tại Mệnh/Thân.",
+        "predicateRequirements": [
+          "FD-V05A tie-break + đối chiếu bất khả thi hình học PROOF-09 trên combo_38 (nhánh Sửu 0/12 bất khả thi vs nhánh Mùi 1/12 khả thi)"
+        ]
+      },
+      "phaCach": {
+        "status": "SOURCE_SUPPORTED_W1_SUU_MUI_NO_CAT_TINH",
+        "rule": "w1_shisi_A:38,42: Nhật Nguyệt đồng cư Sửu Mùi cung an Mệnh giả, tam phương vô cát tinh hợp chiếu phản vi bất mỹ / phản vi hung (tập cát tinh giữ dạng open undefined_set); kết hợp với Q-19.5 DIMINISHES trong Tân Biên."
+      },
+      "bienCach": {
+        "status": "UNRESOLVED_NO_PRIMARY_CLAUSE",
+        "rule": null
+      },
+      "cuuGiai": {
+        "status": "QUALIFIER_HELD_OPEN_CAT_TINH_AND_TY_NGO_THIN_TUAT",
+        "rule": "Tý Ngọ Thìn Tuất tại Mệnh Thân ưu hảo (w1_shisi_A:39) mang tính tăng phẩm chất; Sửu/Mùi đòi hỏi cát tinh tam phương để không đảo hung (W1 open set)."
+      },
+      "schoolDisagreements": [
+        "Tân Biên 19.2.15 vs W1 Nhất Thập Tứ Đẳng Quyết 37-42; giữ riêng FD-V05A/V11A/V38B không gộp nhánh bất khả thi PROOF-09."
+      ],
+      "counterexamplesAndUnresolved": [
+        "Không bao giờ xóa chú thích bất khả thi hình học 0/12 của nhánh Sửu trong combo_38."
+      ],
+      "witnesses": [
+        {
+          "id": "LC-C05-POS",
+          "kind": "POSITIVE",
+          "birthInput": {
+            "year": 1970,
+            "month": 3,
+            "day": 24,
+            "hour": 16,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "MATCH",
+          "observedChartFacts": {
+            "menhBranch": "Mùi"
+          }
+        },
+        {
+          "id": "LC-C05-SUU-PROOF09-NEARMISS",
+          "kind": "NEAR_MISS",
+          "birthInput": {
+            "year": 1970,
+            "month": 1,
+            "day": 24,
+            "hour": 8,
+            "gender": 1
+          },
+          "baseEvalStatusUnderClosedScope005": "NO_MATCH",
+          "observedChartFacts": {
+            "menhBranch": "Dậu"
+          }
+        }
+      ]
+    }
+  ]
+}

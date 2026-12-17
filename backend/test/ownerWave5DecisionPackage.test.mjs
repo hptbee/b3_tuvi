@@ -13,6 +13,7 @@ import { applyD2Policy, definitionDigestV1 } from '../src/knowledge/semantics/do
 import { synthesize } from '../src/knowledge/semantics/domainContracts/d4Synthesis.js';
 import { d7ConventionAdoption } from '../src/knowledge/semantics/domainContracts/d7Temporal.js';
 import { TRUSTED_FORMATION_DEFINITIONS } from '../src/knowledge/semantics/formationsV3/catalogV1.js';
+import { unitIdOf } from '../src/knowledge/v3Release/v3Content.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const read = (rel) => readFileSync(path.join(root, rel), 'utf8');
@@ -189,11 +190,15 @@ test('every contract file, spec file, and pending .adoption.v2.json template SHA
     assert.ok(stagedAdopt.ownerStatement.url.includes('<OWNER_COMMENT_URL'), `${pkg.adoptionPath} must retain unpopulated <OWNER_COMMENT_URL placeholder`);
   }
 
+const FD_P3_28_REL = 'docs/engineering/release-preparation/p3-pilot-fd-p3-28/candidate.authored.json';
+const FD_P3_28_WAVE5_PRE_RELEASE_SHA = 'cb6ba49c2770894c79aa6344ab437f33a201eca9c0324d83dda09609972ce00d';
+const FD_P3_28_RELEASED_SHA = '2ff8eb32f1455bbd89b8d347138b8dc2a85588886465efea585700d3c5e02b8d';
+
   for (const extraRel of [
     'docs/planning/adoption/pending/MDC-SUP-ALL/AUTHORITY_V2.scope-002.staged.json',
     'docs/planning/adoption/pending/D2-D4-D7/AUTHORITY_V2.scope-002.staged.json',
     'docs/planning/adoption/pending/D2/FD-P3-28.interpretation-candidate.withheld.json',
-    'docs/engineering/release-preparation/p3-pilot-fd-p3-28/candidate.authored.json',
+    FD_P3_28_REL,
     'docs/knowledge/decisions/phiem-thuy-dao-hoa.json',
     'backend/src/data/brightness-profiles/supporting/supbr-j2-wave3.v1.json',
     'docs/knowledge/passages/phiem-thuy-dao-hoa/span.txt',
@@ -208,7 +213,12 @@ test('every contract file, spec file, and pending .adoption.v2.json template SHA
   ]) {
     const sha = lfSha(extraRel);
     assert.ok(pkgText.includes(extraRel.split('/').pop()), `package must reference ${extraRel}`);
-    assert.ok(pkgText.includes(sha), `package must record exact LF SHA-256 ${sha} for ${extraRel}`);
+    if (extraRel === FD_P3_28_REL) {
+      assert.ok(pkgText.includes(FD_P3_28_WAVE5_PRE_RELEASE_SHA), `frozen Wave 5 package must preserve pre-release SHA-256 ${FD_P3_28_WAVE5_PRE_RELEASE_SHA} for ${extraRel}`);
+      assert.equal(sha, FD_P3_28_RELEASED_SHA, `live ${extraRel} must match released SHA-256 ${FD_P3_28_RELEASED_SHA}`);
+    } else {
+      assert.ok(pkgText.includes(sha), `package must record exact LF SHA-256 ${sha} for ${extraRel}`);
+    }
   }
 
   const indexText = read('docs/planning/adoption/pending/OWNER_DECISION_MASTER_INDEX.md');
@@ -220,14 +230,38 @@ test('every contract file, spec file, and pending .adoption.v2.json template SHA
     'docs/engineering/release-preparation/supporting-wave5-ext-menh-cohorts/wave5-ext-menh-cohorts.json',
     'docs/engineering/release-preparation/supporting-wave5-batches/batch-n-pre553-menh-ext-6/batch.v1.json',
     'docs/engineering/release-preparation/supporting-wave5-batches/dependency-queue.v1.json',
-    'docs/engineering/release-preparation/p3-pilot-fd-p3-28/candidate.authored.json',
+    FD_P3_28_REL,
     'docs/planning/adoption/pending/D2/FD-P3-28.interpretation-candidate.withheld.json',
     'docs/knowledge/decisions/phiem-thuy-dao-hoa.json',
   ]) {
     const sha = lfSha(indexedRel);
     assert.ok(indexText.includes(indexedRel), `master index must list ${indexedRel}`);
-    assert.ok(indexText.includes(sha), `master index must record exact LF SHA-256 ${sha} for ${indexedRel}`);
+    if (indexedRel === FD_P3_28_REL) {
+      assert.ok(indexText.includes(FD_P3_28_WAVE5_PRE_RELEASE_SHA), `frozen master index must preserve pre-release SHA-256 ${FD_P3_28_WAVE5_PRE_RELEASE_SHA} for ${indexedRel}`);
+      assert.equal(sha, FD_P3_28_RELEASED_SHA, `live ${indexedRel} must match released SHA-256 ${FD_P3_28_RELEASED_SHA}`);
+    } else {
+      assert.ok(indexText.includes(sha), `master index must record exact LF SHA-256 ${sha} for ${indexedRel}`);
+    }
   }
+  const v3InputsText = read('backend/src/knowledge/v3Release/v3Inputs.js');
+  assert.ok(v3InputsText.includes(FD_P3_28_RELEASED_SHA), 'v3Inputs.js must pin live released FD-P3-28 SHA-256');
+
+  const candidateRel = 'docs/engineering/release-preparation/p3-pilot-fd-p3-28/candidate.authored.json';
+  const frozenWave5CandidateSha = 'cb6ba49c2770894c79aa6344ab437f33a201eca9c0324d83dda09609972ce00d';
+  const releasedCandidateSha = '2ff8eb32f1455bbd89b8d347138b8dc2a85588886465efea585700d3c5e02b8d';
+  assert.ok(pkgText.includes(candidateRel), `package must reference ${candidateRel}`);
+  assert.ok(pkgText.includes(frozenWave5CandidateSha), `package must record frozen Wave 5 LF SHA-256 ${frozenWave5CandidateSha} for ${candidateRel}`);
+  assert.ok(indexText.includes(candidateRel), `master index must list ${candidateRel}`);
+  assert.ok(indexText.includes(frozenWave5CandidateSha), `master index must record frozen Wave 5 LF SHA-256 ${frozenWave5CandidateSha} for ${candidateRel}`);
+  assert.equal(lfSha(candidateRel), releasedCandidateSha, `live ${candidateRel} must match released LF SHA-256`);
+
+  const canonicalRelease = JSON.parse(read('backend/src/knowledge/v3Release/v3-release.v1.json'));
+  const phiemThuyToken = 'v3u-UDM6Zm9ybWF0aW9uOnBoaWVtX3RodXlfZGFvX2hvYTox';
+  const phiemThuyRecord = canonicalRelease.candidates.find((rec) => rec.candidateId === phiemThuyToken);
+  assert.ok(phiemThuyRecord, `v3-release.v1.json must contain ${phiemThuyToken}`);
+  assert.equal(unitIdOf(phiemThuyRecord.candidateId), 'P3:formation:phiem_thuy_dao_hoa:1');
+  assert.equal(phiemThuyRecord.publication, 'released');
+  assert.equal(phiemThuyRecord.contentDigest, '4dd2aee1128ab63692db2c5475f915a1a3b9adfafbe83e4ac44e06c55022aae2');
 
   const fd28 = TRUSTED_FORMATION_DEFINITIONS.find((d) => d.definitionId === 'FD-P3-28');
   assert.ok(pkgText.includes(definitionDigestV1(fd28)), 'package must record exact FD-P3-28 definitionDigestV1');

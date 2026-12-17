@@ -9,6 +9,7 @@
 
 import { types } from 'node:util';
 import { PALACE_FUNCTION_ORDER } from '../../../engine/palaceCatalog.js';
+import { formationChartRecord } from './chartFacts.js';
 import { TRUSTED_FORMATION_DEFINITIONS } from './catalogV1.js';
 import { FORMATION_DEFINITIONS_W1_PURE_7 } from './catalogW1.js';
 import {
@@ -21,7 +22,8 @@ import {
     FORMATION_LIFECYCLE_METADATA_23,
     FORMATION_LIFECYCLE_METADATA_W1_7,
 } from './formationLifecycleMetadata.js';
-import { M, N, U } from './status.js';
+import { M, N, U, kleeneOr } from './status.js';
+import { FORMATION_EXCLUSIONS_V1, FORMATION_EXCLUSIONS_EXT_V2 } from './structure.js';
 
 const deepFreeze = (value, seen = new WeakSet()) => {
     if (value !== null && typeof value === 'object' && !seen.has(value)) {
@@ -40,6 +42,7 @@ const uniqueSorted = (items) => [...new Set(items.filter((x) => typeof x === 'st
 const uniqueOrdered = (items) => [...new Set(items.filter((x) => typeof x === 'string' && x.length > 0))];
 
 export const SHARED_LIFECYCLE_ENGINE_SCHEMA = 'b3.formationsV3.lifecycle-engine/1';
+export const SHARED_CHART_LIFECYCLE_SCHEMA = 'b3.formationsV3.chart-lifecycle/1';
 
 export const CANONICAL_FORMATION_LIFECYCLE_STATES = Object.freeze([
     'BASE_STRUCTURAL_PRESENT',
@@ -55,6 +58,7 @@ export const CANONICAL_FORMATION_LIFECYCLE_STATES = Object.freeze([
 
 export const LIFECYCLE_GOVERNANCE_LOCKS = Object.freeze({
     schema: SHARED_LIFECYCLE_ENGINE_SCHEMA,
+    publication: 'WITHHELD',
     scoring: 'NONE',
     netting: false,
     precedence: 'NONE',
@@ -100,7 +104,35 @@ const ALLOWED_PHASE_SIGNAL_KEYS = new Set([
     'matchedPalaces',
     'reasonCodes',
     'blockedOperands',
+    'targetBreakerIds',
+    'targetsBreaker',
+    'partial',
+    'evidenceComplete',
     'detail',
+]);
+
+const ALLOWED_DYNAMIC_EVAL_OPTIONS = new Set([
+    'authorizationStatus',
+    'adverseSignals',
+    'polarityContrastSignals',
+    'calendarBoundaryUncertain',
+    'lunarYearUncertain',
+    'd3TuHoaActive',
+    'd1BrightnessActive',
+    'sp01MarkerActive',
+    'd7TemporalAdopted',
+    'conventionAssignment',
+    'tuHoaProfileId',
+    'schoolProfileId',
+    'birthContext',
+    'yearStem',
+    'hour',
+    'hourBranch',
+    'gender',
+    'formationIds',
+    'includeNotApplicable',
+    'includeSchools',
+    'includeVariants',
 ]);
 
 function isPlainRecord(value) {
@@ -109,9 +141,9 @@ function isPlainRecord(value) {
     return proto === Object.prototype || proto === null;
 }
 
-function hasHostileDescriptors(obj, active = new WeakSet(), depth = 0, budget = { count: 0 }) {
+function hasHostileDescriptors(obj, active = new WeakSet(), depth = 0, budget = { count: 0 }, maxNodes = 2048, maxDepth = 12) {
     if (obj === null || typeof obj !== 'object') return false;
-    if (types.isProxy(obj) || depth > 12 || ++budget.count > 2048) return true;
+    if (types.isProxy(obj) || depth > maxDepth || ++budget.count > maxNodes) return true;
     if (active.has(obj)) return true;
     active.add(obj);
     try {
@@ -126,7 +158,7 @@ function hasHostileDescriptors(obj, active = new WeakSet(), depth = 0, budget = 
             if (!d || d.get !== undefined || d.set !== undefined) return true;
             if (!Array.isArray(obj) && !d.enumerable) return true;
             if (d.value !== null && typeof d.value === 'object') {
-                if (hasHostileDescriptors(d.value, active, depth + 1, budget)) return true;
+                if (hasHostileDescriptors(d.value, active, depth + 1, budget, maxNodes, maxDepth)) return true;
             }
         }
         return false;
@@ -156,6 +188,10 @@ function normalizePhaseSignal(raw, defaultPredicateId) {
             matchedPalaces: [],
             reasonCodes: [],
             blockedOperands: [],
+            targetBreakerIds: [],
+            hasExplicitTargets: false,
+            partial: false,
+            evidenceComplete: true,
         };
     }
     if (!isPlainRecord(raw)) {
@@ -164,6 +200,28 @@ function normalizePhaseSignal(raw, defaultPredicateId) {
     for (const k of Object.keys(raw)) {
         if (SPOOF_KEYS.has(k)) return { ok: false, reasonCode: 'AUTHORITY_SPOOF_REJECTED' };
         if (!ALLOWED_PHASE_SIGNAL_KEYS.has(k)) return { ok: false, reasonCode: `UNKNOWN_PHASE_SIGNAL_KEY:${k}` };
+    }
+    if (raw.partial !== undefined && typeof raw.partial !== 'boolean') {
+        return { ok: false, reasonCode: 'PHASE_SIGNAL_MALFORMED' };
+    }
+    if (raw.evidenceComplete !== undefined && typeof raw.evidenceComplete !== 'boolean') {
+        return { ok: false, reasonCode: 'PHASE_SIGNAL_MALFORMED' };
+    }
+    let hasExplicitTargets = false;
+    const rawTargets = [];
+    if (raw.targetBreakerIds !== undefined && raw.targetBreakerIds !== null) {
+        if (!Array.isArray(raw.targetBreakerIds) || raw.targetBreakerIds.some((id) => typeof id !== 'string' || id.length === 0)) {
+            return { ok: false, reasonCode: 'PHASE_SIGNAL_MALFORMED' };
+        }
+        hasExplicitTargets = true;
+        rawTargets.push(...raw.targetBreakerIds);
+    }
+    if (raw.targetsBreaker !== undefined && raw.targetsBreaker !== null) {
+        if (typeof raw.targetsBreaker !== 'string' || raw.targetsBreaker.length === 0) {
+            return { ok: false, reasonCode: 'PHASE_SIGNAL_MALFORMED' };
+        }
+        hasExplicitTargets = true;
+        rawTargets.push(raw.targetsBreaker);
     }
     const status = normalizeTriStatus(raw.status);
     const evidenceRefs = Array.isArray(raw.evidenceRefs) ? uniqueOrdered(raw.evidenceRefs) : [];
@@ -179,6 +237,10 @@ function normalizePhaseSignal(raw, defaultPredicateId) {
         matchedPalaces: Array.isArray(raw.matchedPalaces) ? uniqueSorted(raw.matchedPalaces) : [],
         reasonCodes: Array.isArray(raw.reasonCodes) ? uniqueOrdered(raw.reasonCodes) : [],
         blockedOperands: Array.isArray(raw.blockedOperands) ? uniqueSorted(raw.blockedOperands) : [],
+        targetBreakerIds: uniqueOrdered(rawTargets),
+        hasExplicitTargets,
+        partial: raw.partial === true,
+        evidenceComplete: raw.evidenceComplete !== false,
     };
 }
 
@@ -202,7 +264,7 @@ function failClosedLifecycleResult({
             breaker: { status: 'NOT_SPECIFIED', matched: false, sourceSupported: false, evidenceRefs: [] },
             transformation: { status: 'NOT_SPECIFIED', matched: false, sourceSupported: false, evidenceRefs: [] },
             rescue: { status: 'NOT_SPECIFIED', matched: false, sourceSupported: false, evidenceRefs: [] },
-            unresolved: { present: true, reasonCodes: uniqueOrdered(reasonCodes), blockingContracts: [] },
+            unresolved: { present: true, reasonCodes: uniqueOrdered(reasonCodes), blockedOperands: [], blockingContracts: [] },
         },
         transitions: [
             {
@@ -216,6 +278,7 @@ function failClosedLifecycleResult({
         preservedEvidence: {
             adverseSignalsWithoutBreaker: [],
             polarityContrastsWithoutTransformation: [],
+            rejectedRescueReasons: [],
             bothBreakAndRescueActive: false,
             contradictorySignalsCoexisting: false,
         },
@@ -223,6 +286,7 @@ function failClosedLifecycleResult({
             primaryStarsAloneNeverThanhCach: true,
             singleAdverseStarNeverAutoPhaCach: true,
             polarityContrastNeverAutoBienCach: true,
+            noFalseRescueWithoutSourceSupportedTargetedBreaker: true,
             allTransitionsCarryEvidenceRefs: true,
         },
         bothBreakAndRescuePreserved: true,
@@ -321,7 +385,7 @@ export function computeCanonicalLifecycleState(rawInput) {
 
     const estMatch = establishment.specified && establishment.status === M && establishment.sourceSupported;
     const estNoMatch = establishment.specified && establishment.status === N;
-    const estUnresolved = establishment.specified && establishment.status === U;
+    const estUnresolved = establishment.specified && (establishment.status === U || (establishment.status === M && !establishment.sourceSupported));
 
     if (baseNoMatch || (!baseStructure.specified && estNoMatch)) {
         activeStates.push('NOT_APPLICABLE');
@@ -402,7 +466,11 @@ export function computeCanonicalLifecycleState(rawInput) {
                 ...establishment.reasonCodes,
                 ...establishment.blockedOperands,
                 ...extraUnresolvedReasons,
-                ...(!establishment.specified ? ['FULL_CONDITION_PREDICATE_NOT_SPECIFIED'] : ['ESTABLISHMENT_GATED_UNRESOLVED']),
+                ...(!establishment.specified
+                    ? ['FULL_CONDITION_PREDICATE_NOT_SPECIFIED']
+                    : (establishment.status === M && !establishment.sourceSupported
+                        ? ['ESTABLISHMENT_NOT_SOURCE_SUPPORTED']
+                        : ['ESTABLISHMENT_GATED_UNRESOLVED'])),
             ]);
             reasonCodes.push(...uReasons);
             transitions.push({
@@ -452,10 +520,14 @@ export function computeCanonicalLifecycleState(rawInput) {
 
     // Step 3: Breaker (Invariant 2: single malefic != Pha Cach without sourceSupported breaker)
     let breakerMatched = false;
+    const breakerIncompleteHeld = breaker.specified
+        && breaker.status === M
+        && breaker.sourceSupported
+        && (breaker.partial || !breaker.evidenceComplete || breaker.blockedOperands.length > 0);
     const adverseSignalsWithoutBreaker = [];
     if (structurallyActive) {
         if (breaker.specified && breaker.status === M) {
-            if (breaker.sourceSupported) {
+            if (breaker.sourceSupported && !breakerIncompleteHeld) {
                 breakerMatched = true;
                 activeStates.push('FORMATION_BROKEN_PHA_CACH');
                 transitions.push({
@@ -464,6 +536,21 @@ export function computeCanonicalLifecycleState(rawInput) {
                     trigger: 'SOURCE_SUPPORTED_BREAKER_MATCH',
                     evidenceRefs: uniqueOrdered([...breaker.evidenceRefs, `predicate:${breaker.predicateId}`]),
                     reasonCodes: uniqueOrdered([...breaker.reasonCodes, 'BREAKER_PREDICATE_MATCHED']),
+                });
+            } else if (breakerIncompleteHeld) {
+                const uReasons = uniqueOrdered([
+                    ...breaker.reasonCodes,
+                    ...breaker.blockedOperands,
+                    'BREAKER_INCOMPLETE_EVIDENCE_HELD',
+                ]);
+                reasonCodes.push(...uReasons);
+                if (!activeStates.includes('EXPLICITLY_UNRESOLVED')) activeStates.push('EXPLICITLY_UNRESOLVED');
+                transitions.push({
+                    fromState: activeStates.includes('FULLY_SATISFIED_THANH_CACH') ? 'FULLY_SATISFIED_THANH_CACH' : 'BASE_STRUCTURAL_PRESENT',
+                    toState: 'EXPLICITLY_UNRESOLVED',
+                    trigger: 'BREAKER_INCOMPLETE_EVIDENCE_HELD',
+                    evidenceRefs: uniqueOrdered([...breaker.evidenceRefs, `predicate:${breaker.predicateId}`]),
+                    reasonCodes: uReasons,
                 });
             } else {
                 adverseSignalsWithoutBreaker.push(`unsourced_breaker:${breaker.predicateId}`);
@@ -528,26 +615,71 @@ export function computeCanonicalLifecycleState(rawInput) {
     }
 
     // Step 5: Rescue / Cuu Giai (Invariant 4: break + rescue coexist without netting)
+    // Strict false-rescue prevention:
+    //   1. Unresolved breaker fails closed (never rescues).
+    //   2. Missing/unsourced breaker never activates rescue.
+    //   3. Unsourced, partial, or incomplete-evidence rescue fails closed.
+    //   4. Explicit targetBreakerIds must target the active breaker.
     let rescueMatched = false;
+    const rejectedRescueReasons = [];
     if (structurallyActive && rescue.specified) {
         if (rescue.status === M) {
-            if (rescue.sourceSupported) {
+            if (breaker.specified && (breaker.status === U || breakerIncompleteHeld)) {
+                rejectedRescueReasons.push('RESCUE_BLOCKED_BY_UNRESOLVED_BREAKER');
+                reasonCodes.push('RESCUE_BLOCKED_BY_UNRESOLVED_BREAKER');
+                if (!activeStates.includes('EXPLICITLY_UNRESOLVED')) activeStates.push('EXPLICITLY_UNRESOLVED');
+                transitions.push({
+                    fromState: 'BASE_STRUCTURAL_PRESENT',
+                    toState: 'EXPLICITLY_UNRESOLVED',
+                    trigger: 'RESCUE_BLOCKED_BY_UNRESOLVED_BREAKER',
+                    evidenceRefs: uniqueOrdered([
+                        ...rescue.evidenceRefs,
+                        ...breaker.evidenceRefs,
+                        `predicate:${rescue.predicateId}`,
+                    ]),
+                    reasonCodes: ['RESCUE_BLOCKED_BY_UNRESOLVED_BREAKER'],
+                });
+            } else if (!breakerMatched) {
+                rejectedRescueReasons.push('RESCUE_WITHOUT_SOURCE_SUPPORTED_BREAKER_IGNORED');
+                reasonCodes.push('RESCUE_WITHOUT_SOURCE_SUPPORTED_BREAKER_IGNORED');
+            } else if (!rescue.sourceSupported) {
+                rejectedRescueReasons.push('UNSOURCED_RESCUE_IGNORED');
+                reasonCodes.push('UNSOURCED_RESCUE_IGNORED');
+            } else if (rescue.partial || !rescue.evidenceComplete || rescue.blockedOperands.length > 0 || extraUnresolvedReasons.length > 0) {
+                const incReasons = uniqueOrdered([
+                    ...rescue.reasonCodes,
+                    ...rescue.blockedOperands,
+                    ...extraUnresolvedReasons,
+                    'RESCUE_INCOMPLETE_EVIDENCE_HELD',
+                ]);
+                rejectedRescueReasons.push('RESCUE_INCOMPLETE_EVIDENCE_HELD');
+                reasonCodes.push(...incReasons);
+                if (!activeStates.includes('EXPLICITLY_UNRESOLVED')) activeStates.push('EXPLICITLY_UNRESOLVED');
+                transitions.push({
+                    fromState: 'FORMATION_BROKEN_PHA_CACH',
+                    toState: 'EXPLICITLY_UNRESOLVED',
+                    trigger: 'RESCUE_INCOMPLETE_EVIDENCE_HELD',
+                    evidenceRefs: uniqueOrdered([...rescue.evidenceRefs, `predicate:${rescue.predicateId}`]),
+                    reasonCodes: incReasons,
+                });
+            } else if (rescue.hasExplicitTargets && !rescue.targetBreakerIds.includes(breaker.predicateId)) {
+                rejectedRescueReasons.push('RESCUE_DOES_NOT_TARGET_ACTIVE_BREAKER');
+                reasonCodes.push('RESCUE_DOES_NOT_TARGET_ACTIVE_BREAKER');
+            } else {
                 rescueMatched = true;
                 activeStates.push('CUU_GIAI_RESTORED');
                 transitions.push({
-                    fromState: breakerMatched ? 'FORMATION_BROKEN_PHA_CACH' : 'BASE_STRUCTURAL_PRESENT',
+                    fromState: 'FORMATION_BROKEN_PHA_CACH',
                     toState: 'CUU_GIAI_RESTORED',
                     trigger: 'SOURCE_SUPPORTED_RESCUE_MATCH',
                     evidenceRefs: uniqueOrdered([...rescue.evidenceRefs, `predicate:${rescue.predicateId}`]),
                     reasonCodes: uniqueOrdered([
                         ...rescue.reasonCodes,
                         'CUU_GIAI_RESCUE_MATCHED',
-                        ...(breakerMatched ? ['COUNTERVAILING_BREAKER_AND_RESCUE_COEXIST'] : []),
+                        'COUNTERVAILING_BREAKER_AND_RESCUE_COEXIST',
                     ]),
                 });
-                if (breakerMatched) reasonCodes.push('COUNTERVAILING_BREAKER_AND_RESCUE_COEXIST');
-            } else {
-                reasonCodes.push('UNSOURCED_RESCUE_IGNORED');
+                reasonCodes.push('COUNTERVAILING_BREAKER_AND_RESCUE_COEXIST');
             }
         } else if (rescue.status === U) {
             const uReasons = uniqueOrdered([...rescue.reasonCodes, ...rescue.blockedOperands, 'RESCUE_UNRESOLVED']);
@@ -594,6 +726,15 @@ export function computeCanonicalLifecycleState(rawInput) {
         primaryLifecycleState = 'BASE_STRUCTURAL_PRESENT';
     }
 
+    const allBlockedOperands = uniqueSorted([
+        ...baseStructure.blockedOperands,
+        ...establishment.blockedOperands,
+        ...reinforcement.blockedOperands,
+        ...breaker.blockedOperands,
+        ...transformation.blockedOperands,
+        ...rescue.blockedOperands,
+    ]);
+
     return deepFreeze({
         ok: !hasUnresolved || breakerMatched || rescueMatched || transformationMatched,
         formationId,
@@ -603,17 +744,18 @@ export function computeCanonicalLifecycleState(rawInput) {
         activeStates: dedupActiveStates,
         axes: {
             baseStructure: { status: baseStructure.status, satisfied: baseMatch, evidenceRefs: baseStructure.evidenceRefs },
-            fullSatisfaction: { status: establishment.status, satisfied: estMatch, evidenceRefs: establishment.evidenceRefs },
+            fullSatisfaction: { status: establishment.status, satisfied: estMatch && extraUnresolvedReasons.length === 0, evidenceRefs: establishment.evidenceRefs },
             reinforcement: { status: reinforcement.status, matched: reinforcementMatched, evidenceRefs: reinforcement.evidenceRefs },
             breaker: { status: breaker.status, matched: breakerMatched, sourceSupported: breaker.sourceSupported, evidenceRefs: breaker.evidenceRefs },
             transformation: { status: transformation.status, matched: transformationMatched, sourceSupported: transformation.sourceSupported, evidenceRefs: transformation.evidenceRefs },
             rescue: { status: rescue.status, matched: rescueMatched, sourceSupported: rescue.sourceSupported, evidenceRefs: rescue.evidenceRefs },
-            unresolved: { present: hasUnresolved, reasonCodes: uniqueOrdered(reasonCodes), blockingContracts },
+            unresolved: { present: hasUnresolved, reasonCodes: uniqueOrdered(reasonCodes), blockedOperands: allBlockedOperands, blockingContracts },
         },
         transitions,
         preservedEvidence: {
             adverseSignalsWithoutBreaker: uniqueOrdered(adverseSignalsWithoutBreaker),
             polarityContrastsWithoutTransformation: uniqueOrdered(polarityContrastsWithoutTransformation),
+            rejectedRescueReasons: uniqueOrdered(rejectedRescueReasons),
             bothBreakAndRescueActive,
             contradictorySignalsCoexisting,
         },
@@ -621,6 +763,15 @@ export function computeCanonicalLifecycleState(rawInput) {
             primaryStarsAloneNeverThanhCach: !(baseMatch && !estMatch && dedupActiveStates.includes('FULLY_SATISFIED_THANH_CACH')),
             singleAdverseStarNeverAutoPhaCach: !(breakerMatched && !breaker.sourceSupported),
             polarityContrastNeverAutoBienCach: !(transformationMatched && !transformation.sourceSupported),
+            noFalseRescueWithoutSourceSupportedTargetedBreaker: !rescueMatched || (
+                breakerMatched
+                && rescue.sourceSupported
+                && !rescue.partial
+                && rescue.evidenceComplete
+                && rescue.blockedOperands.length === 0
+                && extraUnresolvedReasons.length === 0
+                && (!rescue.hasExplicitTargets || rescue.targetBreakerIds.includes(breaker.predicateId))
+            ),
             allTransitionsCarryEvidenceRefs: transitions.every((t) => Array.isArray(t.evidenceRefs) && t.evidenceRefs.length > 0),
         },
         bothBreakAndRescuePreserved: !bothBreakAndRescueActive || (dedupActiveStates.includes('FORMATION_BROKEN_PHA_CACH') && dedupActiveStates.includes('CUU_GIAI_RESTORED')),
@@ -634,8 +785,15 @@ export function computeCanonicalLifecycleState(rawInput) {
 // Shared Declarative Phase Specs (86 formations: 75 shared executable + 2 split + 9 D-7)
 // ============================================================================
 
-function phaseSpec({ predicateId, ast, sourceSupported = true, evidenceRefs = [], blockingContracts = [] }) {
-    return { predicateId, ast, sourceSupported, evidenceRefs, blockingContracts };
+function phaseSpec({ predicateId, ast, sourceSupported = true, evidenceRefs = [], blockingContracts = [], targetBreakerIds = null }) {
+    return {
+        predicateId,
+        ast,
+        sourceSupported,
+        evidenceRefs,
+        blockingContracts,
+        ...(Array.isArray(targetBreakerIds) ? { targetBreakerIds } : {}),
+    };
 }
 
 function buildCombo46Breaker12PalaceTptcAst() {
@@ -651,6 +809,8 @@ function buildCombo46Breaker12PalaceTptcAst() {
         })),
     };
 }
+
+const W1_EXT_BY_ID = new Map(FORMATION_DEFINITIONS_W1_EXT_33.map((d) => [d.formationId, d]));
 
 const FLAGSHIP_PHASE_SPECS = [
     {
@@ -873,6 +1033,7 @@ const FLAGSHIP_PHASE_SPECS = [
                 },
                 evidenceRefs: ['A3-SPEC-WM22-01#transformation_or_restoration'],
                 blockingContracts: ['MDC-D3/1#FORMATIONS'],
+                targetBreakerIds: ['combo_01:breaker_6sat'],
             }),
         },
     },
@@ -896,17 +1057,56 @@ const FLAGSHIP_PHASE_SPECS = [
         definitionId: 'W3-GATED-01-COMBO_15',
         name: 'Thạch Trung Ẩn Ngọc',
         school: 'W1_QUANSHU',
-        anchors: ['menh'],
+        anchors: ['menh', 'than'],
         phases: {
-            baseStructure: phaseSpec({ predicateId: 'combo_15:base', ast: { op: 'and', items: [{ op: 'branch', target: 'menh', branches: ['Tý', 'Ngọ'] }, { op: 'sole_major', target: 'menh', starId: 'cu_mon' }] }, evidenceRefs: ['A3-SPEC-WM22-06#base'] }),
+            baseStructure: phaseSpec({
+                predicateId: 'combo_15:base',
+                ast: {
+                    op: 'or',
+                    items: [
+                        { op: 'and', items: [{ op: 'branch', target: 'menh', branches: ['Tý', 'Ngọ'] }, { op: 'stars_in_zone', target: 'menh', starIds: ['cu_mon'], at: 'target', quantifier: 'all' }] },
+                        { op: 'and', items: [{ op: 'branch', target: 'than', branches: ['Tý', 'Ngọ'] }, { op: 'stars_in_zone', target: 'than', starIds: ['cu_mon'], at: 'target', quantifier: 'all' }] },
+                    ],
+                },
+                evidenceRefs: ['W1-SHISI-A-90-92', 'W1-TONGYUAN-E-77', 'W3-GATED-01-COMBO_15'],
+                blockingContracts: ['MDC-SCOPE006-FORM/2#S6-D2P8-OPS'],
+            }),
             establishment: phaseSpec({
                 predicateId: 'combo_15:establishment',
-                ast: { op: 'and', items: [{ op: 'branch', target: 'menh', branches: ['Tý', 'Ngọ'] }, { op: 'sole_major', target: 'menh', starId: 'cu_mon' }, { op: 'birth_stem', stems: ['Tân', 'Quý', 'Đinh', 'Kỷ'], mode: 'include' }, { op: 'or', items: [{ op: 'tu_hoa_on_star', huaId: 'hoa_loc', target: 'menh', at: 'tam_phuong_tu_chinh' }, { op: 'tu_hoa_on_star', huaId: 'hoa_quyen', target: 'menh', at: 'tam_phuong_tu_chinh' }, { op: 'tu_hoa_on_star', huaId: 'hoa_khoa', target: 'menh', at: 'tam_phuong_tu_chinh' }] }] },
-                evidenceRefs: ['A3-SPEC-WM22-06#establishment'],
-                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+                ast: W1_EXT_BY_ID.get('combo_15').condition,
+                evidenceRefs: ['W1-SHISI-A-90-92', 'W1-TONGYUAN-E-77', 'W3-GATED-01-COMBO_15'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS', 'MDC-SCOPE006-FORM/2#S6-D2P8-OPS', 'MDC-SCOPE006-FORM/2#S6-D3-NATAL'],
             }),
-            reinforcement: phaseSpec({ predicateId: 'combo_15:reinforcement', ast: { op: 'and', items: [{ op: 'branch', target: 'menh', branches: ['Tý', 'Ngọ'] }, { op: 'sole_major', target: 'menh', starId: 'cu_mon' }, { op: 'stars_in_zone', target: 'menh', starIds: ['loc_ton'], at: 'tam_phuong_tu_chinh', quantifier: 'all' }] }, evidenceRefs: ['A3-SPEC-WM22-06#reinforcement'] }),
-            breaker: phaseSpec({ predicateId: 'combo_15:breaker', ast: { op: 'and', items: [{ op: 'branch', target: 'menh', branches: ['Tý', 'Ngọ'] }, { op: 'sole_major', target: 'menh', starId: 'cu_mon' }, { op: 'or', items: [{ op: 'birth_stem', stems: ['Bính', 'Mậu'], mode: 'include' }, { op: 'tu_hoa_on_star', huaId: 'hoa_ky', sourceStarId: 'cu_mon', target: 'menh', at: 'target' }] }] }, evidenceRefs: ['A3-SPEC-WM22-06#breaker'], blockingContracts: ['MDC-D3/1#FORMATIONS'] }),
+            reinforcement: phaseSpec({
+                predicateId: 'combo_15:reinforcement',
+                ast: {
+                    op: 'or',
+                    items: [
+                        { op: 'and', items: [{ op: 'branch', target: 'menh', branches: ['Tý', 'Ngọ'] }, { op: 'stars_in_zone', target: 'menh', starIds: ['cu_mon'], at: 'target', quantifier: 'all' }, { op: 'stars_in_zone', target: 'menh', starIds: ['loc_ton'], at: 'tam_phuong_tu_chinh', quantifier: 'all' }] },
+                        { op: 'and', items: [{ op: 'branch', target: 'than', branches: ['Tý', 'Ngọ'] }, { op: 'stars_in_zone', target: 'than', starIds: ['cu_mon'], at: 'target', quantifier: 'all' }, { op: 'stars_in_zone', target: 'than', starIds: ['loc_ton'], at: 'tam_phuong_tu_chinh', quantifier: 'all' }] },
+                    ],
+                },
+                evidenceRefs: ['W1-SHISI-A-90-92', 'W1-TONGYUAN-E-77'],
+                blockingContracts: ['MDC-SCOPE006-FORM/2#S6-D2P8-OPS'],
+            }),
+            breaker: phaseSpec({
+                predicateId: 'combo_15:breaker',
+                ast: {
+                    op: 'and',
+                    items: [
+                        {
+                            op: 'or',
+                            items: [
+                                { op: 'and', items: [{ op: 'branch', target: 'menh', branches: ['Tý', 'Ngọ'] }, { op: 'stars_in_zone', target: 'menh', starIds: ['cu_mon'], at: 'target', quantifier: 'all' }] },
+                                { op: 'and', items: [{ op: 'branch', target: 'than', branches: ['Tý', 'Ngọ'] }, { op: 'stars_in_zone', target: 'than', starIds: ['cu_mon'], at: 'target', quantifier: 'all' }] },
+                            ],
+                        },
+                        { op: 'birth_stem', stems: ['Bính', 'Mậu'], mode: 'include' },
+                    ],
+                },
+                evidenceRefs: ['W1-TONGYUAN-E-77'],
+                blockingContracts: ['MDC-SCOPE006-FORM/2#S6-D2P8-OPS'],
+            }),
             transformation: null,
             rescue: null,
         },
@@ -921,8 +1121,31 @@ const FLAGSHIP_PHASE_SPECS = [
             baseStructure: phaseSpec({ predicateId: 'combo_22:base', ast: { op: 'and', items: [{ op: 'stars_in_zone', target: 'menh', starIds: ['thien_tuong'], at: 'target', quantifier: 'all' }, { op: 'relative_offset_branch', target: 'menh', starIds: ['cu_mon'], offset: -1, quantifier: 'all' }, { op: 'relative_offset_branch', target: 'menh', starIds: ['thien_luong'], offset: 1, quantifier: 'all' }] }, evidenceRefs: ['A3-SPEC-WM22-07#base'] }),
             establishment: phaseSpec({ predicateId: 'combo_22:establishment', ast: { op: 'and', items: [{ op: 'stars_in_zone', target: 'menh', starIds: ['thien_tuong'], at: 'target', quantifier: 'all' }, { op: 'relative_offset_branch', target: 'menh', starIds: ['cu_mon'], offset: -1, quantifier: 'all' }, { op: 'relative_offset_branch', target: 'menh', starIds: ['thien_luong'], offset: 1, quantifier: 'all' }, { op: 'or', items: [{ op: 'relative_offset_branch', target: 'menh', starIds: ['hoa_loc'], offset: -1, quantifier: 'all' }, { op: 'relative_offset_branch', target: 'menh', starIds: ['hoa_loc'], offset: 1, quantifier: 'all' }] }] }, evidenceRefs: ['A3-SPEC-WM22-07#establishment'], blockingContracts: ['MDC-D3/1#FORMATIONS'] }),
             reinforcement: null,
-            breaker: phaseSpec({ predicateId: 'combo_22:breaker', ast: { op: 'and', items: [{ op: 'stars_in_zone', target: 'menh', starIds: ['thien_tuong'], at: 'target', quantifier: 'all' }, { op: 'stars_in_zone', target: 'menh', starIds: ['hoa_ky', 'kinh_duong', 'da_la'], at: 'flanking', quantifier: 'any' }] }, evidenceRefs: ['A3-SPEC-WM22-07#breaker'], blockingContracts: ['MDC-D3/1#FORMATIONS'] }),
-            transformation: null,
+            breaker: phaseSpec({
+                predicateId: 'combo_22:breaker_hinh_ky_giap_an',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['thien_tuong'], at: 'target', quantifier: 'all' },
+                        { op: 'relative_offset_branch', target: 'menh', starIds: ['hoa_ky'], offset: -1, quantifier: 'all' },
+                        { op: 'relative_offset_branch', target: 'menh', starIds: ['kinh_duong', 'thien_hinh'], offset: 1, quantifier: 'any' },
+                    ],
+                },
+                evidenceRefs: ['A3-SPEC-WM22-07#breaker'],
+                blockingContracts: ['MDC-D3/1#FORMATIONS'],
+            }),
+            transformation: phaseSpec({
+                predicateId: 'combo_22:transform_loc_ton_kinh_duong',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['thien_tuong'], at: 'target', quantifier: 'all' },
+                        { op: 'relative_offset_branch', target: 'menh', starIds: ['loc_ton'], offset: -1, quantifier: 'all' },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['kinh_duong'], at: 'target', quantifier: 'all' },
+                    ],
+                },
+                evidenceRefs: ['A3-SPEC-WM22-07#transformation_or_restoration'],
+            }),
             rescue: null,
         },
     },
@@ -1147,7 +1370,6 @@ const FLAGSHIP_PHASE_SPECS = [
 // Derive remaining source-backed Tan Bien formations from FORMATION_LIFECYCLE_METADATA_23 + TRUSTED_FORMATION_DEFINITIONS
 const FLAGSHIP_IDS = new Set(FLAGSHIP_PHASE_SPECS.map((s) => s.formationId));
 const DEF_BY_ID = new Map(TRUSTED_FORMATION_DEFINITIONS.map((d) => [d.definitionId, d]));
-const W1_EXT_BY_ID = new Map(FORMATION_DEFINITIONS_W1_EXT_33.map((d) => [d.formationId, d]));
 
 const DERIVED_TB_PHASE_SPECS = FORMATION_LIFECYCLE_METADATA_23
     .filter((meta) => !FLAGSHIP_IDS.has(meta.combinationId))
@@ -1198,11 +1420,17 @@ const SAFE_GATED_REMAINING_SPECS = [
         definitionId: 'W3-GATED-03-COMBO_45',
         name: 'Nhật Nguyệt Tật Ách',
         school: 'W1_QUANSHU',
-        anchors: ['tat_ach'],
+        anchors: ['tat_ach', 'menh'],
         phases: {
             baseStructure: phaseSpec({
                 predicateId: 'combo_45:base',
-                ast: { op: 'stars_in_zone', target: 'tat_ach', starIds: ['thai_duong', 'thai_am'], at: 'target', quantifier: 'any' },
+                ast: {
+                    op: 'or',
+                    items: [
+                        { op: 'stars_in_zone', target: 'tat_ach', starIds: ['thai_duong', 'thai_am'], at: 'target', quantifier: 'any' },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['thai_duong', 'thai_am'], at: 'target', quantifier: 'any' },
+                    ],
+                },
                 evidenceRefs: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:L152', 'W3-GATED-03-COMBO_45'],
             }),
             establishment: phaseSpec({
@@ -1445,6 +1673,7 @@ const DISPUTED_REMAINING_20_SPECS = [
                 },
                 evidenceRefs: ['WF12-01#RST_TA_HUU_LOC_CONTAINMENT'],
                 blockingContracts: ['MDC-D3/1#FORMATIONS'],
+                targetBreakerIds: ['combo_02:breaker'],
             }),
         },
     },
@@ -1494,6 +1723,7 @@ const DISPUTED_REMAINING_20_SPECS = [
                     ],
                 },
                 evidenceRefs: ['w1_tongyuan_E.txt:L101', 'WF12-02#RST_01'],
+                targetBreakerIds: ['combo_04:breaker'],
             }),
         },
     },
@@ -1699,6 +1929,7 @@ const DISPUTED_REMAINING_20_SPECS = [
                 predicateId: 'combo_23:rescue',
                 ast: { op: 'stars_in_zone', target: 'menh', starIds: ['ta_phu', 'huu_bat', 'van_xuong', 'van_khuc', 'thien_khoi', 'thien_viet'], at: 'target', quantifier: 'any' },
                 evidenceRefs: ['w1_gusui_G.txt:L78', 'WF16-02'],
+                targetBreakerIds: ['combo_23:breaker'],
             }),
         },
     },
@@ -2083,8 +2314,11 @@ const DISPUTED_REMAINING_20_SPECS = [
             }),
             establishment: phaseSpec({
                 predicateId: 'dinggui-08:establishment',
-                ast: W1_EXT_BY_ID.get('dinggui-08').schoolProfiles.W1_QUANSHU.condition,
-                evidenceRefs: ['w1_dingju_C.txt:L38', 'W3-DISP-22-DINGGUI_08#W1_QUANSHU'],
+                ast: {
+                    op: 'or',
+                    items: Object.values(W1_EXT_BY_ID.get('dinggui-08').schoolProfiles).map((p) => p.condition),
+                },
+                evidenceRefs: ['w1_dingju_C.txt:L38', 'W3-DISP-22-DINGGUI_08'],
                 blockingContracts: ['MDC-D3/1#FORMATIONS'],
             }),
             reinforcement: null,
@@ -2664,6 +2898,7 @@ for (const [alias, fid] of [
     ['WF24-41A', 'combo_41a'],
     ['WF16-05A', 'combo_41a'],
     ['WF16-05B', 'combo_41b'],
+    ['WF16-07', 'combo_46'],
 ]) {
     const spec = PHASE_SPEC_BY_KEY.get(fid);
     if (spec && !PHASE_SPEC_BY_KEY.has(alias)) PHASE_SPEC_BY_KEY.set(alias, spec);
@@ -2677,6 +2912,49 @@ const DISPUTED_EXT_BY_ID = new Map(
 
 const W1_PURE_BY_ID = new Map(FORMATION_DEFINITIONS_W1_PURE_7.map((d) => [d.formationId, d]));
 
+const TRUSTED_VARIANTS_BY_FORMATION_ID = new Map();
+for (const def of TRUSTED_FORMATION_DEFINITIONS) {
+    if (def.conflictHold || def.usage === 'capture_bound') {
+        if (!TRUSTED_VARIANTS_BY_FORMATION_ID.has(def.formationId)) {
+            TRUSTED_VARIANTS_BY_FORMATION_ID.set(def.formationId, []);
+        }
+        TRUSTED_VARIANTS_BY_FORMATION_ID.get(def.formationId).push(def);
+    }
+}
+
+const compareStrings = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+
+function validateLifecycleEvalInputs(chartOrHandle, options, requireChart = true) {
+    if (options !== undefined) {
+        if (!isPlainRecord(options) || hasHostileDescriptors(options)) {
+            return { ok: false, reasonCode: 'INVALID_EVALUATION_OPTIONS' };
+        }
+        for (const k of Object.keys(options)) {
+            if (SPOOF_KEYS.has(k)) return { ok: false, reasonCode: 'AUTHORITY_SPOOF_REJECTED' };
+            if (!ALLOWED_DYNAMIC_EVAL_OPTIONS.has(k)) return { ok: false, reasonCode: `UNKNOWN_EVALUATION_OPTION:${k}` };
+        }
+        if (options.schoolProfileId === 'MODERN_HEURISTIC_DO_NOT_ADOPT') {
+            return { ok: false, reasonCode: 'QUARANTINED_SCHOOL_PROFILE_REJECTED' };
+        }
+        if (options.formationIds !== undefined) {
+            if (!Array.isArray(options.formationIds) || options.formationIds.some((id) => typeof id !== 'string' || id.length === 0 || FORBIDDEN_PROTO_KEYS.has(id))) {
+                return { ok: false, reasonCode: 'INVALID_FORMATION_IDS' };
+            }
+        }
+    }
+    if (requireChart) {
+        const prepared = formationChartRecord(chartOrHandle);
+        if (!prepared) {
+            if (!isPlainRecord(chartOrHandle) || hasHostileDescriptors(chartOrHandle, new WeakSet(), 0, { count: 0 }, 16384, 16)) {
+                return { ok: false, reasonCode: 'INVALID_CHART_INPUT' };
+            }
+        } else if (prepared.valid !== true) {
+            return { ok: false, reasonCode: 'INVALID_PREPARED_HANDLE' };
+        }
+    }
+    return { ok: true, safeOptions: options ?? {} };
+}
+
 function formatPhaseEval(phaseDef, res) {
     return {
         status: res.status,
@@ -2689,6 +2967,7 @@ function formatPhaseEval(phaseDef, res) {
         missing: res.missing ?? [],
         blocked: res.blocked ?? [],
         blockingContracts: phaseDef.blockingContracts ?? [],
+        ...(Array.isArray(phaseDef.targetBreakerIds) ? { targetBreakerIds: phaseDef.targetBreakerIds } : {}),
     };
 }
 
@@ -2698,41 +2977,246 @@ function evalOptionalPhase(phaseDef, chartOrHandle, options, extCtx = null) {
     return formatPhaseEval(phaseDef, res);
 }
 
-/**
- * Evaluates a formation's dynamic Thanh-Pha-Bien-Cuu Giai lifecycle on a chart and produces
- * both the canonical 9-state lifecycle object and the structured explainability DTO.
- */
-export function evaluateDynamicFormationLifecycle(idOrFormationId, chartOrHandle, options = {}) {
-    const spec = PHASE_SPEC_BY_KEY.get(idOrFormationId) ?? null;
-    if (!spec) {
-        const fallback = failClosedLifecycleResult({
-            formationId: typeof idOrFormationId === 'string' ? idOrFormationId : null,
-            reasonCodes: ['DECLARATIVE_PHASE_SPEC_NOT_FOUND'],
-        });
-        return deepFreeze({
-            schema: SHARED_LIFECYCLE_ENGINE_SCHEMA,
-            found: false,
-            canonicalLifecycle: fallback,
-            explainability: {
-                baseFormation: typeof idOrFormationId === 'string' ? idOrFormationId : null,
-                school: null,
-                matchedPredicates: [],
-                missingPredicates: ['DECLARATIVE_PHASE_SPEC_NOT_FOUND'],
-                supportingConditions: [],
-                disruptingConditions: [],
-                transformationConditions: [],
-                mitigationConditions: [],
-                resultingState: fallback.primaryLifecycleState,
-                evidenceRefs: [],
-                unresolvedDisagreements: ['DECLARATIVE_PHASE_SPEC_NOT_FOUND'],
-                authorizationStatus: options?.authorizationStatus ?? 'UNRESOLVED',
-            },
-            ...LIFECYCLE_GOVERNANCE_LOCKS,
-        });
+function toLifecycleSignal(ev) {
+    if (!ev) return null;
+    return {
+        status: ev.status,
+        sourceSupported: ev.sourceSupported,
+        predicateId: ev.predicateId,
+        evidenceRefs: ev.evidenceRefs,
+        reasonCodes: ev.reasonCodes,
+        blockedOperands: ev.blockedOperands,
+        ...(Array.isArray(ev.targetBreakerIds) ? { targetBreakerIds: ev.targetBreakerIds } : {}),
+    };
+}
+
+function evaluateSchoolAndVariantOutcomes(spec, chartOrHandle, safeOptions, extCtx, {
+    baseEval,
+    reinfEval,
+    brkEval,
+    transEval,
+    rscEval,
+    canonicalLifecycle,
+    geometryActiveForHold,
+    extraUnresolvedReasons,
+}) {
+    const schoolOutcomes = {};
+    const w1ExtDef = W1_EXT_BY_ID.get(spec.formationId);
+    if (w1ExtDef?.schoolProfiles && typeof w1ExtDef.schoolProfiles === 'object') {
+        const sortedSchoolIds = Object.keys(w1ExtDef.schoolProfiles).sort(compareStrings);
+        for (const schoolId of sortedSchoolIds) {
+            const prof = w1ExtDef.schoolProfiles[schoolId];
+            const estRes = evaluateExtAstTree(prof.condition, chartOrHandle, safeOptions, extCtx);
+            const estSignal = {
+                status: estRes.status,
+                sourceSupported: !spec.evidenceHoldReason,
+                predicateId: `${spec.formationId}:${schoolId}:establishment`,
+                evidenceRefs: [prof.evidenceRef ?? `${spec.definitionId}#${schoolId}`],
+                reasonCodes: estRes.reasonCode ? [estRes.reasonCode] : [],
+                blockedOperands: (estRes.blocked ?? []).map((b) => b.reasonCode ?? b.operand).filter(Boolean),
+            };
+
+            let schoolBreakerSignal = toLifecycleSignal(brkEval);
+            if (prof.exclusion) {
+                const exclRes = evaluateExtAstTree(prof.exclusion, chartOrHandle, safeOptions, extCtx);
+                const exclBlocked = (exclRes.blocked ?? []).map((b) => b.reasonCode ?? b.operand).filter(Boolean);
+                if (schoolBreakerSignal) {
+                    const combinedStatus = kleeneOr([schoolBreakerSignal.status, exclRes.status]);
+                    schoolBreakerSignal = {
+                        ...schoolBreakerSignal,
+                        status: combinedStatus,
+                        sourceSupported: schoolBreakerSignal.sourceSupported || Boolean(prof.evidenceRef),
+                        evidenceRefs: uniqueOrdered([...schoolBreakerSignal.evidenceRefs, prof.evidenceRef ?? `${spec.definitionId}#${schoolId}`]),
+                        reasonCodes: uniqueOrdered([...schoolBreakerSignal.reasonCodes, ...(exclRes.reasonCode ? [exclRes.reasonCode] : [])]),
+                        blockedOperands: uniqueSorted([...schoolBreakerSignal.blockedOperands, ...exclBlocked]),
+                    };
+                } else {
+                    schoolBreakerSignal = {
+                        status: exclRes.status,
+                        sourceSupported: !spec.evidenceHoldReason,
+                        predicateId: `${spec.formationId}:${schoolId}:breaker`,
+                        evidenceRefs: [prof.evidenceRef ?? `${spec.definitionId}#${schoolId}`],
+                        reasonCodes: exclRes.reasonCode ? [exclRes.reasonCode] : [],
+                        blockedOperands: exclBlocked,
+                    };
+                }
+            }
+
+            const schoolLc = computeCanonicalLifecycleState({
+                formationId: spec.formationId,
+                definitionId: spec.definitionId,
+                name: spec.name,
+                school: schoolId,
+                baseStructure: toLifecycleSignal(baseEval),
+                establishment: estSignal,
+                reinforcement: toLifecycleSignal(reinfEval),
+                breaker: schoolBreakerSignal,
+                transformation: toLifecycleSignal(transEval),
+                rescue: toLifecycleSignal(rscEval),
+                adverseSignals: Array.isArray(safeOptions.adverseSignals) ? safeOptions.adverseSignals : [],
+                polarityContrastSignals: Array.isArray(safeOptions.polarityContrastSignals) ? safeOptions.polarityContrastSignals : [],
+                unresolvedReasons: extraUnresolvedReasons,
+                blockingContracts: canonicalLifecycle.axes.unresolved.blockingContracts,
+            });
+            schoolOutcomes[schoolId] = {
+                schoolId,
+                profileStatus: prof.profileStatus ?? null,
+                evidenceRef: prof.evidenceRef ?? null,
+                primaryLifecycleState: schoolLc.primaryLifecycleState,
+                activeStates: schoolLc.activeStates,
+                axes: schoolLc.axes,
+                reasonCodes: schoolLc.reasonCodes,
+                blockedOperands: schoolLc.axes.unresolved.blockedOperands,
+                contested: schoolLc.preservedEvidence.bothBreakAndRescueActive || schoolLc.preservedEvidence.contradictorySignalsCoexisting,
+                winner: null,
+                publication: 'WITHHELD',
+                scoring: 'NONE',
+                netting: false,
+                interpretationAllowed: false,
+            };
+        }
+    } else {
+        const schoolKey = spec.school ?? 'UNSPECIFIED_SCHOOL';
+        schoolOutcomes[schoolKey] = {
+            schoolId: schoolKey,
+            profileStatus: spec.authorizationStatus ?? 'SOURCE_BOUND_STRUCTURAL',
+            evidenceRef: spec.phases.establishment?.evidenceRefs?.[0] ?? null,
+            primaryLifecycleState: canonicalLifecycle.primaryLifecycleState,
+            activeStates: canonicalLifecycle.activeStates,
+            axes: canonicalLifecycle.axes,
+            reasonCodes: canonicalLifecycle.reasonCodes,
+            blockedOperands: canonicalLifecycle.axes.unresolved.blockedOperands,
+            contested: canonicalLifecycle.preservedEvidence.bothBreakAndRescueActive || canonicalLifecycle.preservedEvidence.contradictorySignalsCoexisting,
+            winner: null,
+            publication: 'WITHHELD',
+            scoring: 'NONE',
+            netting: false,
+            interpretationAllowed: false,
+        };
     }
 
-    const extCtx = resolveExtAstContext(chartOrHandle, options);
-    const baseEval = evalOptionalPhase(spec.phases.baseStructure, chartOrHandle, options, extCtx);
+    const variantOutcomes = {};
+    const variants = TRUSTED_VARIANTS_BY_FORMATION_ID.get(spec.formationId) ?? [];
+    if (variants.length >= 2) {
+        const sortedVariants = [...variants].sort((a, b) => compareStrings(a.definitionId, b.definitionId));
+        for (const vDef of sortedVariants) {
+            const vReading = vDef.readings?.[0];
+            if (!vReading) continue;
+            const vCond = evaluateExtAstTree(vReading.condition, chartOrHandle, safeOptions, extCtx);
+            const vExcl = vReading.exclusion ? evaluateExtAstTree(vReading.exclusion, chartOrHandle, safeOptions, extCtx) : null;
+            const vSourceSupported = vDef.usage === 'source_bound';
+            const vEvRef = vReading.evidenceRef ?? vDef.source?.locator ?? vDef.definitionId;
+            const vHoldReasons = (!vSourceSupported && vCond.status !== N)
+                ? [spec.evidenceHoldReason ?? 'CAPTURE_BOUND_NO_VERBATIM_SPAN']
+                : [];
+            const vLc = computeCanonicalLifecycleState({
+                formationId: spec.formationId,
+                definitionId: vDef.definitionId,
+                name: vDef.name,
+                school: vDef.attribution?.reviewer ?? vReading.origin ?? spec.school,
+                baseStructure: toLifecycleSignal(baseEval),
+                establishment: {
+                    status: vCond.status,
+                    sourceSupported: vSourceSupported,
+                    predicateId: `${vDef.definitionId}:establishment`,
+                    evidenceRefs: [vEvRef],
+                    reasonCodes: vCond.reasonCode ? [vCond.reasonCode] : [],
+                    blockedOperands: (vCond.blocked ?? []).map((b) => b.reasonCode ?? b.operand).filter(Boolean),
+                },
+                breaker: vExcl ? {
+                    status: vExcl.status,
+                    sourceSupported: vSourceSupported,
+                    predicateId: `${vDef.definitionId}:breaker`,
+                    evidenceRefs: [vEvRef],
+                    reasonCodes: vExcl.reasonCode ? [vExcl.reasonCode] : [],
+                    blockedOperands: (vExcl.blocked ?? []).map((b) => b.reasonCode ?? b.operand).filter(Boolean),
+                } : null,
+                unresolvedReasons: vHoldReasons,
+            });
+            variantOutcomes[vDef.definitionId] = {
+                definitionId: vDef.definitionId,
+                reviewer: vDef.attribution?.reviewer ?? vReading.origin ?? null,
+                usage: vDef.usage,
+                primaryLifecycleState: vLc.primaryLifecycleState,
+                activeStates: vLc.activeStates,
+                reasonCodes: vLc.reasonCodes,
+                blockedOperands: vLc.axes.unresolved.blockedOperands,
+                evidenceRef: vEvRef,
+                winner: null,
+                publication: 'WITHHELD',
+                scoring: 'NONE',
+                netting: false,
+                interpretationAllowed: false,
+            };
+        }
+    }
+
+    const bySchoolStates = Object.fromEntries(
+        Object.entries(schoolOutcomes).map(([k, v]) => [k, v.primaryLifecycleState])
+    );
+    const byVariantStates = Object.fromEntries(
+        Object.entries(variantOutcomes).map(([k, v]) => [k, v.primaryLifecycleState])
+    );
+    const uniqueSchoolStates = uniqueOrdered(Object.values(bySchoolStates));
+    const uniqueVariantStates = uniqueOrdered(Object.values(byVariantStates));
+    const schoolSignature = (s) => `${s.primaryLifecycleState}|base:${s.axes.baseStructure.satisfied}|full:${s.axes.fullSatisfaction.satisfied}|brk:${s.axes.breaker.matched}|res:${s.axes.rescue.matched}`;
+    const variantSignature = (v) => `${v.primaryLifecycleState}|${v.activeStates.join(',')}`;
+    const uniqueSchoolSignatures = new Set(Object.values(schoolOutcomes).map(schoolSignature));
+    const uniqueVariantSignatures = new Set(Object.values(variantOutcomes).map(variantSignature));
+    const divergesOnChart = (
+        uniqueSchoolStates.length > 1
+        || uniqueVariantStates.length > 1
+        || uniqueSchoolSignatures.size > 1
+        || uniqueVariantSignatures.size > 1
+    );
+    const hasDisputedProfiles = Boolean(DISPUTED_EXT_BY_ID.get(spec.formationId)) || Object.keys(variantOutcomes).length > 1;
+    const disagreementReasons = [];
+    if (uniqueSchoolStates.length > 1) disagreementReasons.push('SCHOOL_LIFECYCLE_DIVERGENCE');
+    if (uniqueVariantStates.length > 1) disagreementReasons.push('CONFLICT_VARIANT_DIVERGENCE');
+    if (hasDisputedProfiles && !divergesOnChart) disagreementReasons.push('CONFLICT_HOLD_UNDECIDED');
+
+    const schoolDisagreement = {
+        hasDisputedProfiles,
+        divergesOnChart,
+        divergentStates: uniqueOrdered([...uniqueSchoolStates, ...uniqueVariantStates]),
+        bySchool: bySchoolStates,
+        byVariant: byVariantStates,
+        winner: null,
+        reasonCodes: disagreementReasons,
+    };
+
+    const allSchoolBlocked = Object.values(schoolOutcomes).flatMap((s) => s.blockedOperands);
+    const allVariantBlocked = Object.values(variantOutcomes).flatMap((v) => v.blockedOperands);
+    const combinedBlockedOperands = uniqueSorted([
+        ...canonicalLifecycle.axes.unresolved.blockedOperands,
+        ...allSchoolBlocked,
+        ...allVariantBlocked,
+    ]);
+
+    const contested = divergesOnChart
+        || canonicalLifecycle.preservedEvidence.bothBreakAndRescueActive
+        || canonicalLifecycle.preservedEvidence.contradictorySignalsCoexisting;
+    let contradictionStatus = 'CONSISTENT';
+    if (contested) {
+        contradictionStatus = 'CONTESTED';
+    } else if (canonicalLifecycle.axes.unresolved.present || geometryActiveForHold) {
+        contradictionStatus = 'EXPLICITLY_UNRESOLVED';
+    } else if (canonicalLifecycle.primaryLifecycleState === 'NOT_APPLICABLE') {
+        contradictionStatus = 'NOT_APPLICABLE';
+    }
+
+    return {
+        schoolOutcomes,
+        variantOutcomes,
+        schoolDisagreement,
+        contradictionStatus,
+        contested,
+        blockedOperands: combinedBlockedOperands,
+    };
+}
+
+function evaluateDynamicFormationLifecycleInternal(spec, chartOrHandle, safeOptions, extCtx) {
+    const baseEval = evalOptionalPhase(spec.phases.baseStructure, chartOrHandle, safeOptions, extCtx);
     const estPhase = spec.phases.establishment;
     const estEval = (estPhase && baseEval && estPhase.ast === spec.phases.baseStructure.ast)
         ? {
@@ -2747,20 +3231,11 @@ export function evaluateDynamicFormationLifecycle(idOrFormationId, chartOrHandle
             blocked: [...baseEval.blocked],
             blockingContracts: [...(estPhase.blockingContracts ?? [])],
         }
-        : evalOptionalPhase(estPhase, chartOrHandle, options, extCtx);
-    const reinfEval = evalOptionalPhase(spec.phases.reinforcement, chartOrHandle, options, extCtx);
-    const brkEval = evalOptionalPhase(spec.phases.breaker, chartOrHandle, options, extCtx);
-    const transEval = evalOptionalPhase(spec.phases.transformation, chartOrHandle, options, extCtx);
-    const rscEval = evalOptionalPhase(spec.phases.rescue, chartOrHandle, options, extCtx);
-
-    const toSignal = (ev) => (ev ? {
-        status: ev.status,
-        sourceSupported: ev.sourceSupported,
-        predicateId: ev.predicateId,
-        evidenceRefs: ev.evidenceRefs,
-        reasonCodes: ev.reasonCodes,
-        blockedOperands: ev.blockedOperands,
-    } : null);
+        : evalOptionalPhase(estPhase, chartOrHandle, safeOptions, extCtx);
+    const reinfEval = evalOptionalPhase(spec.phases.reinforcement, chartOrHandle, safeOptions, extCtx);
+    const brkEval = evalOptionalPhase(spec.phases.breaker, chartOrHandle, safeOptions, extCtx);
+    const transEval = evalOptionalPhase(spec.phases.transformation, chartOrHandle, safeOptions, extCtx);
+    const rscEval = evalOptionalPhase(spec.phases.rescue, chartOrHandle, safeOptions, extCtx);
 
     const geometryActiveForHold = Boolean(
         spec.evidenceHoldReason
@@ -2783,16 +3258,27 @@ export function evaluateDynamicFormationLifecycle(idOrFormationId, chartOrHandle
         definitionId: spec.definitionId,
         name: spec.name,
         school: spec.school,
-        baseStructure: toSignal(baseEval),
-        establishment: toSignal(estEval),
-        reinforcement: toSignal(reinfEval),
-        breaker: toSignal(brkEval),
-        transformation: toSignal(transEval),
-        rescue: toSignal(rscEval),
-        adverseSignals: Array.isArray(options?.adverseSignals) ? options.adverseSignals : [],
-        polarityContrastSignals: Array.isArray(options?.polarityContrastSignals) ? options.polarityContrastSignals : [],
+        baseStructure: toLifecycleSignal(baseEval),
+        establishment: toLifecycleSignal(estEval),
+        reinforcement: toLifecycleSignal(reinfEval),
+        breaker: toLifecycleSignal(brkEval),
+        transformation: toLifecycleSignal(transEval),
+        rescue: toLifecycleSignal(rscEval),
+        adverseSignals: Array.isArray(safeOptions.adverseSignals) ? safeOptions.adverseSignals : [],
+        polarityContrastSignals: Array.isArray(safeOptions.polarityContrastSignals) ? safeOptions.polarityContrastSignals : [],
         unresolvedReasons: extraUnresolvedReasons,
         blockingContracts,
+    });
+
+    const multiSchool = evaluateSchoolAndVariantOutcomes(spec, chartOrHandle, safeOptions, extCtx, {
+        baseEval,
+        reinfEval,
+        brkEval,
+        transEval,
+        rscEval,
+        canonicalLifecycle,
+        geometryActiveForHold,
+        extraUnresolvedReasons,
     });
 
     const allPhases = [
@@ -2815,12 +3301,13 @@ export function evaluateDynamicFormationLifecycle(idOrFormationId, chartOrHandle
         ...canonicalLifecycle.preservedEvidence.adverseSignalsWithoutBreaker,
     ];
     const transformationConditions = (transEval?.status === M && transEval.sourceSupported) ? [transEval.predicateId] : [];
-    const mitigationConditions = (rscEval?.status === M && rscEval.sourceSupported) ? [rscEval.predicateId] : [];
+    const mitigationConditions = (canonicalLifecycle.axes.rescue.matched === true && rscEval?.predicateId) ? [rscEval.predicateId] : [];
     const evidenceRefs = uniqueOrdered(allPhases.flatMap(([, ev]) => ev.evidenceRefs));
 
     const disputedExt = DISPUTED_EXT_BY_ID.get(spec.formationId);
     const unresolvedDisagreements = uniqueOrdered([
         ...(disputedExt ? disputedExt.disputeAxes : []),
+        ...multiSchool.schoolDisagreement.reasonCodes,
         ...(canonicalLifecycle.axes.unresolved.present ? canonicalLifecycle.axes.unresolved.reasonCodes : []),
     ]);
 
@@ -2836,19 +3323,409 @@ export function evaluateDynamicFormationLifecycle(idOrFormationId, chartOrHandle
         resultingState: canonicalLifecycle.primaryLifecycleState,
         evidenceRefs,
         unresolvedDisagreements,
-        authorizationStatus: options?.authorizationStatus
+        authorizationStatus: safeOptions.authorizationStatus
             ?? spec.authorizationStatus
             ?? (W1_PURE_BY_ID.has(spec.formationId) ? 'TIER_2_W1_REGISTERED' : 'SOURCE_BOUND_STRUCTURAL'),
     };
 
+    const selectedSchoolProfileId = typeof safeOptions.schoolProfileId === 'string' && Object.hasOwn(multiSchool.schoolOutcomes, safeOptions.schoolProfileId)
+        ? safeOptions.schoolProfileId
+        : null;
+
     return deepFreeze({
         schema: SHARED_LIFECYCLE_ENGINE_SCHEMA,
         found: true,
+        ok: canonicalLifecycle.ok,
         formationId: spec.formationId,
         definitionId: spec.definitionId,
         name: spec.name,
+        anchors: spec.anchors ?? [],
         canonicalLifecycle,
         explainability,
+        schoolOutcomes: multiSchool.schoolOutcomes,
+        variantOutcomes: multiSchool.variantOutcomes,
+        schoolDisagreement: multiSchool.schoolDisagreement,
+        ...(selectedSchoolProfileId ? {
+            selectedSchoolProfileId,
+            selectedSchoolOutcome: multiSchool.schoolOutcomes[selectedSchoolProfileId],
+        } : {}),
+        contradictionStatus: multiSchool.contradictionStatus,
+        contested: multiSchool.contested,
+        blockedOperands: multiSchool.blockedOperands,
         ...LIFECYCLE_GOVERNANCE_LOCKS,
+    });
+}
+
+function buildFailClosedDynamicLifecycle(idOrFormationId, reasonCode, authStatus = 'UNRESOLVED') {
+    const fid = typeof idOrFormationId === 'string' ? idOrFormationId : null;
+    const fallback = failClosedLifecycleResult({
+        formationId: fid,
+        reasonCodes: [reasonCode],
+    });
+    return deepFreeze({
+        schema: SHARED_LIFECYCLE_ENGINE_SCHEMA,
+        found: false,
+        ok: false,
+        formationId: fid,
+        definitionId: null,
+        name: null,
+        anchors: [],
+        canonicalLifecycle: fallback,
+        explainability: {
+            baseFormation: fid,
+            school: null,
+            matchedPredicates: [],
+            missingPredicates: [reasonCode],
+            supportingConditions: [],
+            disruptingConditions: [],
+            transformationConditions: [],
+            mitigationConditions: [],
+            resultingState: fallback.primaryLifecycleState,
+            evidenceRefs: [],
+            unresolvedDisagreements: [reasonCode],
+            authorizationStatus: authStatus,
+        },
+        schoolOutcomes: {},
+        variantOutcomes: {},
+        schoolDisagreement: {
+            hasDisputedProfiles: false,
+            divergesOnChart: false,
+            divergentStates: [],
+            bySchool: {},
+            byVariant: {},
+            winner: null,
+            reasonCodes: [reasonCode],
+        },
+        contradictionStatus: 'EXPLICITLY_UNRESOLVED',
+        contested: false,
+        blockedOperands: [],
+        ...LIFECYCLE_GOVERNANCE_LOCKS,
+    });
+}
+
+/**
+ * Evaluates a formation's dynamic Thanh-Pha-Bien-Cuu Giai lifecycle on a chart and produces
+ * the canonical 9-state lifecycle object, structured explainability DTO, and per-school outcomes.
+ */
+export function evaluateDynamicFormationLifecycle(idOrFormationId, chartOrHandle, options = {}) {
+    if (arguments.length < 2 || arguments.length > 3) {
+        return buildFailClosedDynamicLifecycle(idOrFormationId, 'INVALID_ARGUMENT_COUNT');
+    }
+    const validation = validateLifecycleEvalInputs(chartOrHandle, options, true);
+    if (!validation.ok) {
+        return buildFailClosedDynamicLifecycle(idOrFormationId, validation.reasonCode);
+    }
+    const safeOptions = validation.safeOptions;
+    const spec = typeof idOrFormationId === 'string' ? (PHASE_SPEC_BY_KEY.get(idOrFormationId) ?? null) : null;
+    if (!spec) {
+        return buildFailClosedDynamicLifecycle(
+            idOrFormationId,
+            'DECLARATIVE_PHASE_SPEC_NOT_FOUND',
+            typeof safeOptions.authorizationStatus === 'string' ? safeOptions.authorizationStatus : 'UNRESOLVED',
+        );
+    }
+    const extCtx = resolveExtAstContext(chartOrHandle, safeOptions);
+    return evaluateDynamicFormationLifecycleInternal(spec, chartOrHandle, safeOptions, extCtx);
+}
+
+/**
+ * Deterministic chart-level multi-formation lifecycle evaluator across simultaneous formations.
+ * Enforces:
+ *   - Deduplication by `(formationId, definitionId)`
+ *   - Deterministic ordering by `(formationId, definitionId)`
+ *   - Cross-formation co-occurrence, structural exclusion (FX-01..FX-08), & contradiction surfacing
+ *   - ZERO duplicate interpretations, ZERO numeric score aggregation, ZERO polarity netting, winner: null
+ */
+export function evaluateChartFormationLifecycles(chartOrHandle, options = {}) {
+    const emptyHistogram = Object.fromEntries(CANONICAL_FORMATION_LIFECYCLE_STATES.map((s) => [s, 0]));
+    const failChart = (reasonCode) => deepFreeze({
+        ok: false,
+        totalInputCount: 0,
+        totalSpecsEvaluated: 0,
+        deduplicatedCount: 0,
+        duplicateInputCount: 0,
+        results: [],
+        byFormationId: Object.create(null),
+        byDefinitionId: Object.create(null),
+        stateHistogram: emptyHistogram,
+        detectedFormationIds: [],
+        activeFormationIds: [],
+        satisfiedFormationIds: [],
+        partiallySatisfiedFormationIds: [],
+        brokenFormationIds: [],
+        transformedFormationIds: [],
+        rescuedFormationIds: [],
+        unresolvedFormationIds: [],
+        contestedFormationIds: [],
+        crossFormationAnalysis: {
+            coOccurringFormations: [],
+            exclusionConflicts: [],
+            contradictions: [],
+            blockedOperands: [],
+            reasonCodes: [reasonCode],
+        },
+        invariants: {
+            deduplicatedByFormationAndDefinitionId: true,
+            zeroDuplicateInterpretations: true,
+            zeroNumericScoreAggregation: true,
+            zeroPolarityNetting: true,
+            noSilentSchoolWinner: true,
+            noFalseRescues: true,
+        },
+        reasonCodes: [reasonCode],
+        ...LIFECYCLE_GOVERNANCE_LOCKS,
+        schema: SHARED_CHART_LIFECYCLE_SCHEMA,
+    });
+
+    if (arguments.length < 1 || arguments.length > 2) {
+        return failChart('INVALID_ARGUMENT_COUNT');
+    }
+    const validation = validateLifecycleEvalInputs(chartOrHandle, options, true);
+    if (!validation.ok) {
+        return failChart(validation.reasonCode);
+    }
+    const safeOptions = validation.safeOptions;
+    const extCtx = resolveExtAstContext(chartOrHandle, safeOptions);
+    if (extCtx && extCtx.ok === false && extCtx.kind === 'chart') {
+        return failChart(extCtx.reasonCode ?? 'INVALID_CHART_INPUT');
+    }
+
+    const requestedIds = Array.isArray(safeOptions.formationIds) ? safeOptions.formationIds : null;
+    const totalInputCount = requestedIds ? requestedIds.length : SHARED_DECLARATIVE_PHASE_SPECS.length;
+    const dedupMap = new Map();
+    const unknownEntries = [];
+
+    if (requestedIds) {
+        for (const reqId of requestedIds) {
+            const spec = PHASE_SPEC_BY_KEY.get(reqId) ?? null;
+            if (!spec) {
+                const unkKey = `${reqId}::null`;
+                if (!dedupMap.has(unkKey)) {
+                    dedupMap.set(unkKey, null);
+                    unknownEntries.push(buildFailClosedDynamicLifecycle(
+                        reqId,
+                        'DECLARATIVE_PHASE_SPEC_NOT_FOUND',
+                        typeof safeOptions.authorizationStatus === 'string' ? safeOptions.authorizationStatus : 'UNRESOLVED',
+                    ));
+                }
+                continue;
+            }
+            const key = `${spec.formationId}::${spec.definitionId}`;
+            if (!dedupMap.has(key)) {
+                dedupMap.set(key, spec);
+            }
+        }
+    } else {
+        for (const spec of SHARED_DECLARATIVE_PHASE_SPECS) {
+            const key = `${spec.formationId}::${spec.definitionId}`;
+            if (!dedupMap.has(key)) {
+                dedupMap.set(key, spec);
+            }
+        }
+    }
+
+    const sortedSpecs = [...dedupMap.values()]
+        .filter((s) => s !== null)
+        .sort((a, b) => compareStrings(a.formationId, b.formationId) || compareStrings(a.definitionId, b.definitionId));
+
+    const evaluatedAll = [
+        ...sortedSpecs.map((spec) => evaluateDynamicFormationLifecycleInternal(spec, chartOrHandle, safeOptions, extCtx)),
+        ...unknownEntries.sort((a, b) => compareStrings(String(a.formationId), String(b.formationId))),
+    ];
+
+    const deduplicatedCount = evaluatedAll.length;
+    const duplicateInputCount = Math.max(0, totalInputCount - deduplicatedCount);
+
+    const stateHistogram = { ...emptyHistogram };
+    const byFormationId = Object.create(null);
+    const byDefinitionId = Object.create(null);
+    const detectedFormationIds = [];
+    const activeEntries = [];
+    const activeFormationIds = [];
+    const satisfiedFormationIds = [];
+    const partiallySatisfiedFormationIds = [];
+    const brokenFormationIds = [];
+    const transformedFormationIds = [];
+    const rescuedFormationIds = [];
+    const unresolvedFormationIds = [];
+    const contestedFormationIds = [];
+    const allBlockedOperands = [];
+    const allReasonCodes = [];
+    const contradictions = [];
+
+    for (const item of evaluatedAll) {
+        const lc = item.canonicalLifecycle;
+        const primary = lc.primaryLifecycleState;
+        stateHistogram[primary] = (stateHistogram[primary] ?? 0) + 1;
+        if (item.formationId && !Object.hasOwn(byFormationId, item.formationId)) {
+            byFormationId[item.formationId] = item;
+        }
+        if (item.definitionId && !Object.hasOwn(byDefinitionId, item.definitionId)) {
+            byDefinitionId[item.definitionId] = item;
+        }
+        if (lc.axes.baseStructure.satisfied === true && item.formationId) {
+            detectedFormationIds.push(item.formationId);
+        }
+        if (primary !== 'NOT_APPLICABLE' && item.formationId) {
+            activeEntries.push(item);
+            activeFormationIds.push(item.formationId);
+        }
+        if (lc.activeStates.includes('FULLY_SATISFIED_THANH_CACH') && item.formationId) {
+            satisfiedFormationIds.push(item.formationId);
+        }
+        if (primary === 'PARTIALLY_SATISFIED' && item.formationId) {
+            partiallySatisfiedFormationIds.push(item.formationId);
+        }
+        if (lc.activeStates.includes('FORMATION_BROKEN_PHA_CACH') && item.formationId) {
+            brokenFormationIds.push(item.formationId);
+        }
+        if (lc.activeStates.includes('FORMATION_TRANSFORMED_BIEN_CACH') && item.formationId) {
+            transformedFormationIds.push(item.formationId);
+        }
+        if (lc.activeStates.includes('CUU_GIAI_RESTORED') && item.formationId) {
+            rescuedFormationIds.push(item.formationId);
+        }
+        if (lc.activeStates.includes('EXPLICITLY_UNRESOLVED') && item.formationId) {
+            unresolvedFormationIds.push(item.formationId);
+        }
+        if (item.contested && item.formationId) {
+            contestedFormationIds.push(item.formationId);
+            contradictions.push({
+                kind: 'INTRA_FORMATION_CONTESTED',
+                formationId: item.formationId,
+                definitionId: item.definitionId,
+                primaryLifecycleState: primary,
+                activeStates: lc.activeStates,
+                schoolDivergence: item.schoolDisagreement.divergesOnChart,
+                bothBreakAndRescueActive: lc.preservedEvidence.bothBreakAndRescueActive,
+                contradictorySignalsCoexisting: lc.preservedEvidence.contradictorySignalsCoexisting,
+                winner: null,
+                netting: false,
+            });
+        }
+        allBlockedOperands.push(...item.blockedOperands);
+        allReasonCodes.push(...lc.reasonCodes, ...item.schoolDisagreement.reasonCodes);
+    }
+
+    const isPositiveOrActive = (entry) => Boolean(
+        entry
+        && (
+            entry.canonicalLifecycle.activeStates.includes('FULLY_SATISFIED_THANH_CACH')
+            || entry.canonicalLifecycle.axes.baseStructure.satisfied === true
+        )
+    );
+    const exclusionConflicts = [];
+    for (const rule of [...FORMATION_EXCLUSIONS_V1, ...FORMATION_EXCLUSIONS_EXT_V2]) {
+        const left = byDefinitionId[rule.left];
+        const right = byDefinitionId[rule.right];
+        if (!left || !right) continue;
+        if (isPositiveOrActive(left) && isPositiveOrActive(right)) {
+            const conflict = {
+                exclusionId: rule.exclusionId,
+                state: 'VIOLATED',
+                left: rule.left,
+                right: rule.right,
+                leftFormationId: left.formationId,
+                rightFormationId: right.formationId,
+                basis: rule.basis,
+                winner: null,
+                netting: false,
+            };
+            exclusionConflicts.push(conflict);
+            contradictions.push({
+                kind: 'CROSS_FORMATION_STRUCTURAL_EXCLUSION',
+                exclusionId: rule.exclusionId,
+                formations: [left.formationId, right.formationId],
+                definitions: [rule.left, rule.right],
+                basis: rule.basis,
+                winner: null,
+                netting: false,
+            });
+        }
+    }
+
+    const coOccurringFormations = [];
+    for (let i = 0; i < activeEntries.length; i += 1) {
+        for (let j = i + 1; j < activeEntries.length; j += 1) {
+            const a = activeEntries[i];
+            const b = activeEntries[j];
+            const sharedAnchors = (a.anchors ?? []).filter((anc) => (b.anchors ?? []).includes(anc));
+            coOccurringFormations.push({
+                formations: [a.formationId, b.formationId],
+                definitions: [a.definitionId, b.definitionId],
+                sharedAnchors,
+                states: {
+                    [a.formationId]: a.canonicalLifecycle.primaryLifecycleState,
+                    [b.formationId]: b.canonicalLifecycle.primaryLifecycleState,
+                },
+                netting: false,
+                winner: null,
+            });
+            if (sharedAnchors.length > 0) {
+                const aSat = a.canonicalLifecycle.activeStates.includes('FULLY_SATISFIED_THANH_CACH');
+                const bSat = b.canonicalLifecycle.activeStates.includes('FULLY_SATISFIED_THANH_CACH');
+                const aDisrupt = a.canonicalLifecycle.activeStates.includes('FORMATION_BROKEN_PHA_CACH')
+                    || a.canonicalLifecycle.primaryLifecycleState === 'PARTIALLY_SATISFIED';
+                const bDisrupt = b.canonicalLifecycle.activeStates.includes('FORMATION_BROKEN_PHA_CACH')
+                    || b.canonicalLifecycle.primaryLifecycleState === 'PARTIALLY_SATISFIED';
+                if ((aSat && bDisrupt) || (bSat && aDisrupt)) {
+                    contradictions.push({
+                        kind: 'CO_OCCURRING_OPPOSING_OUTCOMES',
+                        formations: [a.formationId, b.formationId],
+                        sharedAnchors,
+                        states: {
+                            [a.formationId]: a.canonicalLifecycle.primaryLifecycleState,
+                            [b.formationId]: b.canonicalLifecycle.primaryLifecycleState,
+                        },
+                        winner: null,
+                        netting: false,
+                    });
+                }
+            }
+        }
+    }
+
+    const includeNotApplicable = safeOptions.includeNotApplicable !== false;
+    const returnedResults = includeNotApplicable
+        ? evaluatedAll
+        : evaluatedAll.filter((r) => r.canonicalLifecycle.primaryLifecycleState !== 'NOT_APPLICABLE');
+
+    return deepFreeze({
+        ok: evaluatedAll.every((r) => r.found),
+        totalInputCount,
+        totalSpecsEvaluated: deduplicatedCount,
+        deduplicatedCount,
+        duplicateInputCount,
+        results: returnedResults,
+        byFormationId,
+        byDefinitionId,
+        stateHistogram,
+        detectedFormationIds: uniqueOrdered(detectedFormationIds),
+        activeFormationIds: uniqueOrdered(activeFormationIds),
+        satisfiedFormationIds: uniqueOrdered(satisfiedFormationIds),
+        partiallySatisfiedFormationIds: uniqueOrdered(partiallySatisfiedFormationIds),
+        brokenFormationIds: uniqueOrdered(brokenFormationIds),
+        transformedFormationIds: uniqueOrdered(transformedFormationIds),
+        rescuedFormationIds: uniqueOrdered(rescuedFormationIds),
+        unresolvedFormationIds: uniqueOrdered(unresolvedFormationIds),
+        contestedFormationIds: uniqueOrdered(contestedFormationIds),
+        crossFormationAnalysis: {
+            coOccurringFormations,
+            exclusionConflicts,
+            contradictions,
+            blockedOperands: uniqueSorted(allBlockedOperands),
+            reasonCodes: uniqueOrdered(allReasonCodes),
+        },
+        invariants: {
+            deduplicatedByFormationAndDefinitionId: true,
+            zeroDuplicateInterpretations: true,
+            zeroNumericScoreAggregation: true,
+            zeroPolarityNetting: true,
+            noSilentSchoolWinner: true,
+            noFalseRescues: evaluatedAll.every((r) => r.canonicalLifecycle.invariantsVerified.noFalseRescueWithoutSourceSupportedTargetedBreaker === true),
+        },
+        reasonCodes: uniqueOrdered(allReasonCodes),
+        ...LIFECYCLE_GOVERNANCE_LOCKS,
+        schema: SHARED_CHART_LIFECYCLE_SCHEMA,
     });
 }

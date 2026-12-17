@@ -196,7 +196,8 @@ test('Shared AST evaluator handles extended operators, boundary policies, and st
     assert.equal(evaluateExtAstTree({ op: 'sole_major', target: 'menh', starId: 'tu_vi' }, WITNESS_1977).status, N); // co-hosted with thien_phu
     assert.equal(evaluateExtAstTree({ op: 'palace_co_residence', palaceA: 'menh', palaceB: 'menh' }, WITNESS_1977).status, M);
     assert.equal(evaluateExtAstTree({ op: 'co_host_any_palace', starIds: ['tu_vi', 'thien_phu'], quantifier: 'all' }, WITNESS_1977).status, M);
-    assert.equal(evaluateExtAstTree({ op: 'relative_offset_branch', target: 'menh', starIds: ['tu_vi'], offset: 0 }, WITNESS_1977).status, M);
+    assert.equal(evaluateExtAstTree({ op: 'relative_offset_branch', target: 'menh', starIds: ['tu_vi'], offset: 0 }, WITNESS_1977).reasonCode, 'INVALID_OFFSET');
+    assert.equal(evaluateExtAstTree({ op: 'relative_offset_branch', target: 'menh', starIds: ['thai_am'], offset: 1 }, WITNESS_1977).status, M);
 
     // D-3 strict gating: fail-closed when d3TuHoaActive !== true; unanimous natal hoa_loc allowed ONLY when d3TuHoaActive === true; non-hoa_loc always UNRESOLVED
     const noD3 = evaluateExtAstTree({ op: 'tu_hoa_on_star', huaId: 'hoa_loc', target: 'menh', at: 'tam_phuong_tu_chinh' }, WITNESS_1977);

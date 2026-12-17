@@ -1,0 +1,32 @@
+{
+  "id": "D4-SUMMARY.adoption",
+  "schema": "b3.owner-adoption/1",
+  "status": "STAGED_AWAITING_OWNER_ADOPTION",
+  "decisionRef": {
+    "spec": "docs/planning/adoption/contracts-2026-12-13/d4-summary-decisions.v1.json",
+    "specSha256": "381f3e8085573b83c441acc7324ba2a2e59f591ba721b251d7202e4a4934333e",
+    "decisionId": "D4-SUMMARY-DFR/1",
+    "reviewedContract": "docs/planning/adoption/contracts-2026-12-13/DECISION_CONTRACT_D4_SUMMARY.md"
+  },
+  "decision": "STAGED_PROPOSED_ADOPT",
+  "statementsAdopted": [
+    "S1"
+  ],
+  "owner": {
+    "kind": "owner",
+    "login": "hptbee"
+  },
+  "adoptedAt": "<OWNER_COMMENT_CREATED_AT: ISO-8601 UTC creation time of the owner's comment>",
+  "reviewedCommit": "<REVIEWED_COMMIT: the 40-hex merge commit, on main, of the PR that added this contract>",
+  "ownerStatement": {
+    "kind": "github-issue-comment",
+    "url": "<OWNER_COMMENT_URL_OR_DECISION_PR_PLACEHOLDER: the https://github.com/hptbee/b3_tuvi/... #issuecomment-N or #pullrequestreview-N permalink of the owner's comment>"
+  },
+  "answers": {
+    "recordedBy": "Agent-prepared staged adoption template (Gemini 4 Carbon High, Anti1 Phase 5C). Inactive and NOT Owner-approved until ownerStatement.url and Adoption PR A merge onto main.",
+    "invariants": "method: NONE, scoring: NONE, netting: false, winner: null, freeFormProseAllowed: false, byteBudgetMax: 262144, over already-RELEASED units only",
+    "prerequisite": "Independent Neon implementation of D4-TRACEABLE-SUMMARY/v1 builder and adversarial verification",
+    "contractId": "MDC-D4-SUMMARY/1",
+    "reviewedContractSha256": "2666390abc4002a0bfe3c5239db65788d2b6bdeb4ec8c5d7742a18c8cc482926"
+  }
+}

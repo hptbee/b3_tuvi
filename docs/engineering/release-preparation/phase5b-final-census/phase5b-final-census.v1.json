@@ -1,0 +1,227 @@
+{
+  "schema": "b3.phase5b-final-census/1",
+  "mission": "PHASE_5B_ENGINEERING_COMPLETION_REGRESSION_ELIMINATION_AND_E2E_INTEGRATION",
+  "orchestration": "Anti1",
+  "baseMainSha": "ed133c7df43ff848b26796511cb1325f362fd775",
+  "branches": {
+    "ws1TestDebtClosure": {
+      "branch": "anti1/p5b-test-debt-closure",
+      "commitSha": "41e6a3fb54ec5e165aad64d2df74d6b8a8d98f80",
+      "reviewStatus": "PASS_0_CODE_DEFECTS"
+    },
+    "ws2FormationEngineCorrectness": {
+      "branch": "anti1/p5b-formation-engine-correctness",
+      "commitSha": "c20ad4c86bb7b5fb6fc30204695d2fca5de4cad6",
+      "reviewStatus": "NO_BLOCKING_FINDINGS"
+    },
+    "ws3FormationLifecycle": {
+      "branch": "anti1/p5b-formation-lifecycle",
+      "commitSha": "4af7e4d7732a7d104d824c50f96b41460b9649c0",
+      "reviewStatus": "NO_BLOCKING_FINDINGS"
+    },
+    "ws4Exp4Supporting": {
+      "branch": "anti1/p5b-exp4-supporting",
+      "commitSha": "c5e96e9d189ec76cafb626e23610926b5ebcf285",
+      "reviewStatus": "NO_BLOCKING_FINDINGS"
+    },
+    "ws5SynthesisTemporalFrontend": {
+      "branch": "anti1/p5b-synthesis-temporal-frontend",
+      "commitSha": "498d784e07a4d7572af6f93a660426e91906e526",
+      "reviewStatus": "NO_BLOCKING_FINDINGS"
+    },
+    "ws6IntegratedE2ePerfAndCensus": {
+      "branch": "anti1/p5b-e2e-perf-and-census",
+      "baseMergeSha": "a795450182db79e55f98dd56835b26ff3ed8d897"
+    }
+  },
+  "parallelCarbonIsolation": {
+    "openPrNumber": 1100,
+    "openPrBranch": "anti1/phase5c-domain-editorial-remediation",
+    "pr1100FileCount": 29,
+    "pr1100OverlapCount": 0,
+    "dockerDeferredUntouched": [
+      "backend/test/starRuntimePackaging.test.mjs",
+      "backend/test/v3PublicGateway.test.mjs"
+    ]
+  },
+  "testCensus": {
+    "backend": {
+      "baselineOnMain": {
+        "totalSuites": 545,
+        "passed": 505,
+        "failed": 40,
+        "nonDeferredFailed": 38,
+        "dockerDeferredFailed": 2
+      },
+      "afterWs1": {
+        "totalSuites": 545,
+        "passed": 543,
+        "failed": 2,
+        "nonDeferredFailed": 0,
+        "dockerDeferredFailed": 2
+      },
+      "finalIntegratedWs6": {
+        "runner": "node backend/scripts/runTests.mjs (TEST_JOBS=2)",
+        "addedSuitesCount": 6,
+        "addedSuites": [
+          "test/phase5bFormationEngineCorrectness.test.mjs",
+          "test/phase5bFormationLifecycleCompleteness.test.mjs",
+          "test/supportingExp4AdditiveReadiness.test.mjs",
+          "test/phase5bSynthesisTemporalD5Hardening.test.mjs",
+          "test/phase5bPerformanceAndCacheIsolation.test.mjs",
+          "test/ownerWave5DecisionPackage.test.mjs"
+        ],
+        "totalSuites": 551,
+        "completed": 551,
+        "passed": 549,
+        "failed": 2,
+        "nonDeferredFailed": 0,
+        "dockerDeferredFailed": 2,
+        "remainingFailedSuites": [
+          {
+            "file": "test/starRuntimePackaging.test.mjs",
+            "classification": "Explicitly deferred packaging or environment work (Docker DEFERRED under AGENTS.md)"
+          },
+          {
+            "file": "test/v3PublicGateway.test.mjs",
+            "classification": "Explicitly deferred packaging or environment work (Docker DEFERRED under AGENTS.md)"
+          }
+        ]
+      }
+    },
+    "frontend": {
+      "testFilesTotal": 103,
+      "testFilesPassed": 103,
+      "testsTotal": 1933,
+      "testsPassed": 1933,
+      "eslint": "PASS",
+      "viteBuild": "PASS"
+    },
+    "cliAndGovernanceGates": {
+      "verifyLocalTest": "PASS",
+      "trustRootsTest": "PASS (68/68)",
+      "buildV3ReleaseCheck": "PASS",
+      "checkStarLedgerAll": "PASS",
+      "reportSupportingCampaignTest": "PASS (13/13)",
+      "buildChinhtinhCoverageCheck": "PASS",
+      "phase5bFormationRemediationVerify": "PASS (9/9)",
+      "wave25TestCompletenessCheck": "PASS (551 registered: 428 unit, 123 integration, 13 serial)",
+      "wave25TestCompletenessLive": "PASS (1 promoted from historical lane=null)",
+      "docsLinks": "PASS (2003 markdown files)",
+      "gitDiffCheck": "PASS"
+    }
+  },
+  "remediationPassF03F04F05": {
+    "f03Scope006AuthorityWiring": "v2ActiveStagedKeys() covers all 8 Scope-006 capability keys across MDC-SCOPE006-FORM/1 and /2; contracts.js registers MDC-SCOPE006-FORM/2 (30 contracts / 71 decision keys, INERT); evaluateScope006GatePolicy() and isScope006CapabilityAuthorized() enforce single-version conjunction with /2 default, 29-profile allowlist/digest pins (15 Cat-B, 14 Cat-C with 0 Cat-C entries in delegated allowlists), substantive Owner dependencies, and INERT production status.",
+    "f04TestDebtAndTrustRoots": "NEON-P5C-09 resolved in ownerWave5DecisionPackage.test.mjs preserving frozen Wave 5 docs byte-for-byte; registered in runTests.mjs (total 551 suites); unregistered audit completed (0 runtime/governance omissions in backend/test); fixed temporalClauseReadiness.js -> d7Temporal.js omission in scripts/trust/trust-roots.json and docs/planning/OD_M1_FINAL_DECISIONS.md.",
+    "f05TemporalAuthorityIntegrity": "Removed caller-controlled pointerAuthorityAdoption string trust from temporalClauseReadiness.js; derived adoption exclusively from verified authority capability via d7ConventionAdoption(); hardened validateTemporalClauseReadiness(), buildTemporalEvaluation(), sharedTemporalDisplay.js, and evaluateD5MenhStructuralGeometry() against forged options/Proxies/prototypes/hostile getters while keeping execution DENIED and publication WITHHELD.",
+    "scope005LiveAuthoritySnapshot": {
+      "mode": "OWNER_ADOPTION_V1_V2",
+      "adopted": true,
+      "v1Base": "57eee2073cd44fc8c19cfb8aad15f92f2804af3f",
+      "v2Base": "fd6c5e1ad851531c5b3273fdcfc70be535bb4759",
+      "activeKeysTotal": 54,
+      "activeKeysV2": 52,
+      "activeKeysV1": 2,
+      "activeContractsV2": 24,
+      "activeContractsV1": 2,
+      "unadoptedContracts": ["MDC-SCOPE006-FORM/1", "MDC-SCOPE006-FORM/2", "MDC-D4-SUMMARY/1", "MDC-D5-MENH-STRUCT/1", "MDC-D7-ASSESS/1"]
+    }
+  },
+  "syncedAuditDigests": {
+    "wave12ReportDigest": "c871a9d2e6bac38c583a911dc7f2fb8e25db7cfa9093aa24125d738072229b1d",
+    "wave12CohortAuditDigest": "7595bf46593f8900a9ade8836949b6f2ec4b320b4cdaef6c15a39b0be22509b1",
+    "wave24IntegrationArtifactSha256": "540d366e12bf351a9c91fbf688d830f21a8215d93725986ca5e2ebe0795ce6e4",
+    "wave25ReadinessArtifactSha256": "b2b294ea57c4ad2afb8786e85e885240e1c17e3d53dd3e7ece53aa59d09b4fa9"
+  },
+  "performanceMetrics": {
+    "phase5bPerformanceAndCacheIsolation": {
+      "testsPassed": 5,
+      "testsTotal": 5,
+      "coldMs": 2564,
+      "warmBootMs": 726,
+      "warmMs": 9,
+      "repeated20ChartsMs": 266,
+      "heapDeltaMiB": 18.01,
+      "concurrentJobs": 12
+    },
+    "v3ChartReadingsParityAndPerf": {
+      "testsPassed": 4,
+      "testsTotal": 4,
+      "bootMs": 0,
+      "firstChartMs": 2355,
+      "secondChartMs": 240,
+      "warmChartMs": 9,
+      "menhMs": 3,
+      "palaceMs": 2
+    }
+  },
+  "nonDockerLocalE2E": {
+    "httpApi": {
+      "baseUrl": "http://localhost:5000",
+      "healthStatus": 200,
+      "healthMs": 27,
+      "legacyMeaningsStatus": 403,
+      "starsStatus": 200,
+      "supportingStarsStatus": 200,
+      "scenarioCount": 9,
+      "generateMsRange": [2, 24],
+      "v3ReadingsMsRange": [14, 123],
+      "v3ReadingsBytesRange": [2072, 38387],
+      "p3FormationPeersCountOn1973Witness": 2,
+      "uncertainYear2117Availability": "not_evaluable",
+      "uncertainYear1967Availability": "not_evaluable",
+      "negativeControlStatus": 400,
+      "crossChartIsolationEqual": true
+    },
+    "browser": {
+      "hubWebviewSubagent": {
+        "status": "BLOCKED",
+        "reason": "WEBVIEW_NOT_OPEN_IN_HUB_WINDOW",
+        "visitedOrigins": "none"
+      },
+      "playwrightChromiumFallback": {
+        "browser": "playwright-chromium",
+        "frontendOrigin": "http://127.0.0.1:5176",
+        "backendOrigin": "http://localhost:5000",
+        "desktopViewportFits1440x900": true,
+        "mobileViewportFits390x844": true,
+        "chart1Palaces": 12,
+        "chart1V3Status": 200,
+        "chart2VcdV3Status": 200,
+        "chart3V3Status": 200,
+        "chart4V3Status": 200,
+        "starReadingCollapsedGeneralKnowledgeVerified": true,
+        "elevenLayerTabsCount": 14,
+        "elevenLayerBodyLen": 4577,
+        "invalidMonthAlertVisible": true,
+        "consoleErrorsCount": 0,
+        "pageErrorsCount": 0,
+        "http4xxCount": 0,
+        "http5xxCount": 0
+      }
+    }
+  },
+  "exp4Readiness": {
+    "reviewPacket": "docs/engineering/release-preparation/supporting-toan-thu-explicit-exp4-context-1/exp4-review-packet.v1.json",
+    "unitIds": [
+      "P2:huu_bat:menh:2",
+      "P2:huu_bat:menh:3",
+      "P2:ta_phu:no_boc:2"
+    ],
+    "frozenExp23Preserved": true,
+    "status": "INERT",
+    "publication": "WITHHELD",
+    "claimedReleasedDelta": 0
+  },
+  "statusDistinction": {
+    "IMPLEMENTED": "WS1..WS6 + F01..F08 + SEC-01 integrated remediation: Carbon MDC-SCOPE006-FORM/2 (30 contracts / 71 decision keys in contracts.js, 15 Cat-B / 14 Cat-C, W3-W1-COMBO_57/58), Scope-006 /1 and /2 version-consistent fail-closed gate wiring, temporal/D5 Proxy & getter hardening, trust-roots registration, 9-dimension formation lifecycle, EXP-4 preparation, perf & cache isolation, and test debt closure.",
+    "TESTED": "Integrated PR #1100 + #1106 verified across 549/551 backend suites PASS (2 Docker-deferred failures), 103/103 frontend files (1933/1933 tests) PASS, eslint & build PASS, CLI release/ledger/coverage/trust-roots/Phase 5A-5C/Wave 25/doc-link gates PASS, local HTTP & Playwright Chromium E2E PASS.",
+    "INERT": "MDC-SCOPE006-FORM/1 & MDC-SCOPE006-FORM/2 (30 contracts / 71 decision keys in contracts.js), D4-SUMMARY-V1, D5-MENH-STRUCT-V1, D7-ASSESS-V1, EXP-4 units (P2:huu_bat:menh:2, P2:huu_bat:menh:3, P2:ta_phu:no_boc:2), W3-W1-COMBO_57/58, and all new Wave 25/26 lifecycle/synthesis evaluators.",
+    "WITHHELD": "All newly prepared EXP-4 candidates, formation lifecycle prose, D4 public summaries, D5 borrowing, and D7 public temporal assessments remain WITHHELD pending editorial/Owner gates.",
+    "RELEASED": "Unchanged canonical baseline (v3-release.v1.json untouched; claimedReleasedDelta: 0).",
+    "RUNTIME_AUTHORIZED": "Existing live Scope-005 authority (54 active keys: 52 V2 keys across AUTHORITY_V2.scope-001..005.json on V2_BASE fd6c5e1a... plus 2 V1 keys MDC-D8/1 and MDC-D8A/1 on V1_BASE 57eee207... across 24 V2 and 2 V1 active contracts); pending MDC-SCOPE006-FORM/1, version-ready /2, D4-SUMMARY-V1, D5-MENH-STRUCT-V1, and D7-ASSESS-V1 remain closed.",
+    "SERVED": "Existing canonically released star/palace readings & authorized P3 peer formations served over local HTTP/UI with Cache-Control: no-store and 0 leaks.",
+    "DEPLOYED": "NOT_RUN (Docker, staging, deployment, M0, and M1 DEFERRED per AGENTS.md)."
+  }
+}

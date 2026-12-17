@@ -290,8 +290,9 @@ test('production reachability: exactly the reviewed edges reach the domain-contr
     // releasedSynthesis.js & releasedSynthesisSections.js read pure contract key constants from contracts.js; no authority code.
     const SYNTH = 'backend/src/interpretation/releasedSynthesis.js';
     const SYNTH_SEC = 'backend/src/interpretation/releasedSynthesisSections.js';
-    // temporalEvaluation.js (#728 Layer 3) queries pure d7ConventionAdoption from d7Temporal.js; no authority code.
+    // temporalEvaluation.js (#728 Layer 3) and temporalClauseReadiness.js query pure d7ConventionAdoption from d7Temporal.js; no authority code.
     const TEMPORAL = 'backend/src/knowledge/semantics/interpretationV3/temporalEvaluation.js';
+    const TEMPORAL_READINESS = 'backend/src/knowledge/semantics/interpretationV3/temporalClauseReadiness.js';
     // Authenticated private preview adapters (Phase 3 H1) load only the pinned combined published capability for calculation-only MDC-D7/1#D7-LN1.
     const TEMPORAL_PREVIEW = 'backend/src/knowledge/semantics/interpretationV3/preview/temporalEvaluation.js';
     const TEMPORAL_OVERLAY_PREVIEW = 'backend/src/knowledge/semantics/interpretationV3/preview/temporalNatalOverlay.js';
@@ -309,7 +310,7 @@ test('production reachability: exactly the reviewed edges reach the domain-contr
     const AUTH_SCHEMA = 'backend/src/knowledge/semantics/autonomousAuthority/schema.js';
     // catalogW1Ext.js reads only pure D3_PROFILE_ORDER and read-only D3_CONTRACT/tuHoa pins (no authority loader/minter).
     const CATALOG_W1_EXT = 'backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js';
-    assert.deepEqual(importers.sort(), [APP, AUTH_ADAPTERS, AUTH_EXEC, AUTH_POLICY, AUTH_SCHEMA, BATCH, CATALOG_W1_EXT, EXEC, INPUTS, P2ENC, P3PILOT, PSUCC, QSUCC, RUNTIME, SHARED_ADV_STRUCT, SHARED_TEMPORAL_DISPLAY, SHARED_TINH_HE, SHARED_TU_HOA, SYNTH, SYNTH_SEC, TEMPORAL, TEMPORAL_OVERLAY_PREVIEW, TEMPORAL_PREVIEW].sort());
+    assert.deepEqual(importers.sort(), [APP, AUTH_ADAPTERS, AUTH_EXEC, AUTH_POLICY, AUTH_SCHEMA, BATCH, CATALOG_W1_EXT, EXEC, INPUTS, P2ENC, P3PILOT, PSUCC, QSUCC, RUNTIME, SHARED_ADV_STRUCT, SHARED_TEMPORAL_DISPLAY, SHARED_TINH_HE, SHARED_TU_HOA, SYNTH, SYNTH_SEC, TEMPORAL, TEMPORAL_OVERLAY_PREVIEW, TEMPORAL_PREVIEW, TEMPORAL_READINESS].sort());
     assert.deepEqual([...readFileSync(join(root, SHARED_TINH_HE), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]),
         ['../domainContracts/authority.js', '../domainContracts/contracts.js'], SHARED_TINH_HE);
     assert.deepEqual([...readFileSync(join(root, SHARED_TINH_HE), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/authority\.js['"]/g)].map((m) => m[1].split(',').map((s) => s.trim()).sort()),
@@ -340,7 +341,7 @@ test('production reachability: exactly the reviewed edges reach the domain-contr
         [['applyD2Policy', 'attachFormationToPalace', 'd2UnitEligibility', 'definitionDigestV1', 'formationStarPeers']], EXEC);
     assert.deepEqual([...readFileSync(join(root, EXEC), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/authority\.js['"]/g)].map((m) => m[1].split(',').map((s) => s.trim()).sort()),
         [['COMBINED_AUTHORITY_MODE', 'activeDecisions', 'inspectAuthority']], EXEC);
-    for (const [f, only] of [[INPUTS, '../semantics/domainContracts/contracts.js'], [P2ENC, '../domainContracts/contracts.js'], [PSUCC, '../domainContracts/contracts.js'], [QSUCC, '../domainContracts/contracts.js'], [TEMPORAL, '../domainContracts/d7Temporal.js'], [TEMPORAL_PREVIEW, '../../domainContracts/publishedAuthority.js'], [TEMPORAL_OVERLAY_PREVIEW, '../../domainContracts/publishedAuthority.js'], [AUTH_SCHEMA, '../domainContracts/contracts.js']])
+    for (const [f, only] of [[INPUTS, '../semantics/domainContracts/contracts.js'], [P2ENC, '../domainContracts/contracts.js'], [PSUCC, '../domainContracts/contracts.js'], [QSUCC, '../domainContracts/contracts.js'], [TEMPORAL, '../domainContracts/d7Temporal.js'], [TEMPORAL_READINESS, '../domainContracts/d7Temporal.js'], [TEMPORAL_PREVIEW, '../../domainContracts/publishedAuthority.js'], [TEMPORAL_OVERLAY_PREVIEW, '../../domainContracts/publishedAuthority.js'], [AUTH_SCHEMA, '../domainContracts/contracts.js']])
         assert.deepEqual([...readFileSync(join(root, f), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]), [only], f);
     assert.deepEqual([...readFileSync(join(root, SYNTH), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]),
         ['../knowledge/semantics/domainContracts/contracts.js', '../knowledge/semantics/domainContracts/d5VoChinhDieu.js', '../knowledge/semantics/domainContracts/publishedAuthority.js'], SYNTH);
@@ -370,8 +371,10 @@ test('production reachability: exactly the reviewed edges reach the domain-contr
         ['v2ActiveStagedKeys'], SYNTH_SEC);
     assert.deepEqual([...readFileSync(join(root, SYNTH_SEC), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/d4Synthesis\.js['"]/g)].map((m) => m[1].split(',').map((s) => s.trim()).filter(Boolean).sort()),
         [['ATTRIBUTION_FIELDS', 'DETERMINATE_STATES', 'UNKNOWN_STATES', 'declaredContradictions', 'makeClaim', 'reviewBinding', 'synthesisTextPrerequisites', 'synthesize as d4Synthesize']], SYNTH_SEC);
-    assert.deepEqual([...readFileSync(join(root, TEMPORAL), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/d7Temporal\.js['"]/g)].map((m) => m[1].trim()),
-        ['d7ConventionAdoption'], TEMPORAL);
+    for (const f of [TEMPORAL, TEMPORAL_READINESS]) {
+        assert.deepEqual([...readFileSync(join(root, f), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/d7Temporal\.js['"]/g)].map((m) => m[1].trim()),
+            ['d7ConventionAdoption'], f);
+    }
     for (const f of [TEMPORAL_PREVIEW, TEMPORAL_OVERLAY_PREVIEW]) {
         assert.deepEqual([...readFileSync(join(root, f), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/publishedAuthority\.js['"]/g)].map((m) => m[1].trim()),
             ['getCachedPublishedDomainAuthority'], f);
@@ -392,7 +395,7 @@ test('production reachability: exactly the reviewed edges reach the domain-contr
         ['V2_GENESIS_SHA256, V2_GENESIS_PATH, V2_PINS_PATH'], AUTH_EXEC);
     assert.deepEqual([...readFileSync(join(root, AUTH_POLICY), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/authorityV2\.js['"]/g)].map((m) => m[1].trim()),
         ['V2_GENESIS_SHA256, parseV2Genesis, parseV2ScopeExtension'], AUTH_POLICY);
-    for (const f of [INPUTS, P2ENC, P3PILOT, PSUCC, QSUCC, SYNTH, SYNTH_SEC, TEMPORAL, AUTH_ADAPTERS, AUTH_EXEC, AUTH_POLICY, AUTH_SCHEMA, CATALOG_W1_EXT]) assert.ok(!/domainContracts\/(authority|loadAuthority|loadAuthorityV2|authorityCombined|simulation|delegatedDecision)\.js/.test(readFileSync(join(root, f), 'utf8')), `${f} takes no authority code`);
+    for (const f of [INPUTS, P2ENC, P3PILOT, PSUCC, QSUCC, SYNTH, SYNTH_SEC, TEMPORAL, TEMPORAL_READINESS, AUTH_ADAPTERS, AUTH_EXEC, AUTH_POLICY, AUTH_SCHEMA, CATALOG_W1_EXT]) assert.ok(!/domainContracts\/(authority|loadAuthority|loadAuthorityV2|authorityCombined|simulation|delegatedDecision)\.js/.test(readFileSync(join(root, f), 'utf8')), `${f} takes no authority code`);
     // Neither routes, app.js, nor server.js may import autonomousAuthority/.
     for (const f of files) {
         const r = rel(f);

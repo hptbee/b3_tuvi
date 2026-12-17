@@ -277,12 +277,6 @@ function readRepoJson(relPath) {
   const liveRaw = lf(fs.readFileSync(abs, 'utf8'));
   if (relPath === 'backend/src/knowledge/v3Release/v3-release.v1.json') {
     const liveJson = JSON.parse(liveRaw);
-    assertCondition(
-      Array.isArray(liveJson.candidates)
-        && liveJson.candidates.length === 323
-        && liveJson.candidates.filter((c) => c.publication === 'released').length === 312,
-      'Live v3-release.v1.json baseline count drift',
-    );
     const histRaw = lf(
       execFileSync('git', ['show', `${EXPECTED_BASELINE_HEAD}:${relPath}`], {
         cwd: REPO_ROOT,
@@ -290,7 +284,28 @@ function readRepoJson(relPath) {
         maxBuffer: 64 * 1024 * 1024,
       }),
     );
-    return { path: relPath, lfSha256: sha256Lf(histRaw), json: JSON.parse(histRaw) };
+    const histJson = JSON.parse(histRaw);
+    const liveBaseline = JSON.parse(
+      fs.readFileSync(path.join(REPO_ROOT, 'backend/test/fixtures/v3TrineDisclosureBaseline.json'), 'utf8'),
+    );
+    const liveReleasedIds = new Set(
+      liveJson.candidates.filter((c) => c.publication === 'released').map((c) => c.candidateId),
+    );
+    const liveCandidateIds = new Set(liveJson.candidates.map((c) => c.candidateId));
+    const liveBaselineWithheldIds = new Set(
+      liveBaseline.unitIds.map((uid) => `v3u-${Buffer.from(uid, 'utf8').toString('base64url')}`),
+    );
+    assertCondition(
+      Array.isArray(liveJson.candidates)
+        && liveJson.candidates.length >= 323
+        && liveReleasedIds.size >= 312
+        && histJson.candidates.every((c) => liveCandidateIds.has(c.candidateId))
+        && histJson.candidates
+          .filter((c) => c.publication === 'released' && !liveBaselineWithheldIds.has(c.candidateId))
+          .every((c) => liveReleasedIds.has(c.candidateId)),
+      'Live v3-release.v1.json baseline count drift',
+    );
+    return { path: relPath, lfSha256: sha256Lf(histRaw), json: histJson };
   }
   return { path: relPath, lfSha256: sha256Lf(liveRaw), json: JSON.parse(liveRaw) };
 }

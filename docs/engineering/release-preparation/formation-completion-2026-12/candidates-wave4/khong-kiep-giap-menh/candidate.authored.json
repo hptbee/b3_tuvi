@@ -12,13 +12,15 @@
     "model": "gemini-4-argon-high"
   },
   "definitionRef": {
-    "definitionId": "FD-P57",
+    "definitionId": "W3-W1-COMBO_57",
     "formationId": "combo_57",
     "formationName": "Không Kiếp Giáp Mệnh",
-    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
-    "definitionDigestV1": "284e9ab5149198acc5f3e5abf33227d24bac4a780bfb6f6af7a0c994ecc48dcf",
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+    "definitionDigestV1": "4739e1f3d6906238948d11a3368ad71cba51696c19774d9c8850b61d288f26f3",
     "tier": "BUCKET_C_BEYOND_34_W1_MINGSOURCE",
-    "catalogUsageNote": "FD-P57 in catalogV1.js is unsourced_peer for Tân Biên (OD-SRC-TB-01); this candidate grounds strictly in Ming Toàn Thư W1 w1_shisi_A.txt:30-34 pending a dedicated W1 source_bound definition and D-3 Hóa Kỵ contract."
+    "catalogUsageNote": "Historical unsourced peer FD-P57 in catalogV1.js remains byte-identical per OD-SRC-TB-01; this candidate binds the additive Ming W1 source_bound definition W3-W1-COMBO_57 in catalogW1Ext.js (with D-3 Hoa Ky @ Menh and preserved PROOF-09 0/12 impossibility note).",
+    "historicalDefinitionPreserved": "FD-P57",
+    "historicalDefinitionDigestV1": "284e9ab5149198acc5f3e5abf33227d24bac4a780bfb6f6af7a0c994ecc48dcf"
   },
   "sources": [
     {
@@ -73,34 +75,34 @@
     {
       "candidateId": "W4-W1-combo_57",
       "unitId": "P3:formation:khong_kiep_giap_menh:1",
-      "definitionId": "FD-P57",
+      "definitionId": "W3-W1-COMBO_57",
       "formationId": "combo_57",
       "formationName": "Không Kiếp Giáp Mệnh",
       "scope": "FORMATION",
       "anchors": {
-        "hostStarId": "menh_anchor",
+        "hostStarId": "hoa_ky",
         "functionPalaceId": "menh",
         "cohostStarIds": [
           "dia_khong",
           "dia_kiep"
         ],
-        "cohostMode": "FLANK_SPLIT_AROUND_TARGET"
+        "cohostMode": "FLANK_SPLIT_DIA_KHONG_DIA_KIEP_WITH_NATAL_HOA_KY_AT_MENH"
       },
       "polarity": "ADVERSE",
       "valence": "ADVERSE",
       "passageDigest": "5b60ded0d2f869654cec537b6b12257e69a851c425efa407a01ceec878cbdee3",
-      "definitionDigestV1": "284e9ab5149198acc5f3e5abf33227d24bac4a780bfb6f6af7a0c994ecc48dcf",
+      "definitionDigestV1": "4739e1f3d6906238948d11a3368ad71cba51696c19774d9c8850b61d288f26f3",
       "comparativeWitnesses": [
         "COMP-W1-TONGYUAN-H-17-19"
       ],
-      "editorialVersion": "p3-w4-w1-combo-57-khong-kiep-giap-menh-vi/1",
+      "editorialVersion": "p3-w4-w1-combo-57-khong-kiep-giap-menh-vi/2",
       "servedUnder": {
         "decisions": [
           "MDC-D2/1#D2-DIGEST",
           "MDC-D2/1#D2-STRUCT",
           "MDC-D2/1#D2-UNIT",
-          "BEYOND_34#W1-SOURCE-BOUND-PROMOTION",
-          "BEYOND_34#D3-HOA-KY-GATING"
+          "MDC-SCOPE006-FORM/2#S6-D2P8-OPS",
+          "MDC-SCOPE006-FORM/2#S6-D3-NATAL"
         ],
         "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c"
       },
@@ -108,7 +110,7 @@
         "paragraphs": [
           "Theo cổ văn Tử Vi Đẩu Số Toàn Thư bản Minh trong mục Luận Giáp Bại Cách, Giáp Bại có ba thế gồm Không Kiếp giáp Mệnh, Hỏa Linh giáp Mệnh và Kình Đà giáp Mệnh. Sách chép rằng khi cung Mệnh ngại gặp Hóa Kỵ lại kiêm ba thế giáp này thì thành Giáp Bại, ý phú ví trường hợp có hung sát hội cùng Hóa Kỵ thuộc nhóm cách bất lợi về cô đơn, hình khắc và tai ương."
         ],
-        "conditionVi": "Bản ghi cổ văn Thập Tứ Đẳng Quyết mô tả thế Địa Không và Địa Kiếp chia nhau đóng ở hai cung liền kề phía trước và phía sau cung Mệnh, đồng thời gắn điều kiện cung Mệnh ngại gặp Hóa Kỵ. Trong mã hóa hình học hiện tại của hệ thống, FD-P57 mới dừng ở phép kiểm tra hai sao Địa Không và Địa Kiếp giáp hai bên cung Mệnh nên điều kiện Hóa Kỵ từ cổ văn hiện được giữ tách biệt làm phần chưa kích hoạt.",
+        "conditionVi": "Bản ghi cổ văn Thập Tứ Đẳng Quyết mô tả thế Địa Không và Địa Kiếp chia nhau đóng ở hai cung liền kề phía trước và phía sau cung Mệnh, đồng thời cung Mệnh có Hóa Kỵ đồng cung (như Mệnh hiềm Hóa Kỵ). Định nghĩa nguồn Minh bản mới W3-W1-COMBO_57 đã mã hóa đầy đủ cả thế Không Kiếp giáp Mệnh lẫn điều kiện Hóa Kỵ tại Mệnh qua cổng đồng thuận năm bảng Tứ Hóa S6-D3-NATAL, trong khi định nghĩa lịch sử FD-P57 vẫn được bảo toàn nguyên vẹn để tương thích ngược.",
         "exclusionVi": "Bản văn Thập Tứ Đẳng Quyết dòng 30 đến 34 không tách riêng điều kiện cứu giải riêng cho Không Kiếp giáp Mệnh (câu ngoại lệ Lộc Tồn miếu vượng và cát tinh đặt riêng cho thế Kình Đà giáp); các ghi chú cứu giải ngoài đoạn nguồn như hội Quyền Lộc ở tam phương trong Cốt Tủy Phú chưa được mã hóa tự động.",
         "cautionVi": "Đây là lời mô tả một thế cách bất lợi truyền thống theo bản Minh Tử Vi Đẩu Số Toàn Thư, giữ nguyên sắc thái cảnh báo của cổ thư nhưng hoàn toàn không phải lời khẳng định hay dự báo về tai họa, hình khắc hay vận hạn của một cá nhân cụ thể.",
         "detailVi": "Đoạn Thập Tứ Đẳng Quyết (bản sao AI đơn lượt w1_shisi_A dòng 30 đến 34, đã đối chiếu cùng bản đọc độc lập w1_shisi_B) chép rõ ba thế Giáp Bại và nhấn mạnh vai trò của Hóa Kỵ tại Mệnh cùng hung sát. Ngoài ra, đoạn Thông Huyền Phú (w1_tongyuan_H dòng 17 đến 19) cũng chép Kiếp Không giáp Mệnh là bại cục, nhưng phần chú giải ví dụ trong bản khắc Minh lại ghi Không ở cung Hợi khi Mệnh ở Hợi (thay vì cung Tuất kề bên) — sai khác bản in cổ này được ghi nhận minh bạch và không tự động sửa ngầm. Toàn bộ phần diễn giải này tuân thủ quy định không dùng văn bản Tân Biên.",
@@ -126,7 +128,7 @@
         },
         {
           "field": "conditionVi",
-          "sha256": "5dfee9f536767c51504e0710fc93e7c2c633c33a19be2acd6705d746e53b6354",
+          "sha256": "de97fd4a1aa381615dcca98fb781a45e746891aebe8c7968c7efed6efc15ff01",
           "sourceIds": [
             "W1-SHISI-A-30-34",
             "D2-CONTRACT"

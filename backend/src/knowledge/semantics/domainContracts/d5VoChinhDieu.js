@@ -1,10 +1,30 @@
 // D5-VCD-BORROWING/v1 (option D5-B/v1-narrow). INERT: borrowing is ALWAYS held (D5_NOT_ADOPTED). Records carry no prose and no fertility
 // statement. Opposite-palace geometry is navigation only. No module in backend/src imports this file. Pure (no fs/env/clock/network).
 import { PALACE_FUNCTION_ORDER } from '../../../engine/palaceCatalog.js';
+import { branchIndexRelations } from '../../../engine/palaceRelation.js';
 import { getStarById, listCatalogStars } from '../../../engine/starCatalog.js';
+import { COMBINED_AUTHORITY_MODE, DECISION_LANES, activeDecisions, decisionLanes, inspectAuthority } from './authority.js';
 import { mainStarInventory } from './d8aScope.js';
 import { INTERPRETATION_HOLD, PUBLICATION, v2ActiveStagedKeys } from './d245Contracts.js';
+import { isPlainRecord, ownData } from '../plainSnapshot.js';
 import { DK } from './contracts.js';
+
+export const D5_MENH_STRUCT_V1_KEY = DK.D5_MENH_STRUCT_V1 ?? 'MDC-D5-MENH-STRUCT/1#D5-MENH-STRUCT-V1';
+export const D5_MENH_STRUCT_SCHEMA = 'b3.d5-menh-structural-geometry/1';
+
+function hasGenuineV2DecisionKey(authority, decisionKey) {
+    let report = null;
+    try { report = inspectAuthority(authority); } catch { report = null; }
+    if (!report || report.adopted !== true || report.simulated !== false) return false;
+    if (report.mode !== 'OWNER_ADOPTION' && report.mode !== COMBINED_AUTHORITY_MODE) return false;
+    try {
+        const lanes = decisionLanes(authority);
+        const active = activeDecisions(authority);
+        return Boolean(lanes && active && active.has(decisionKey) && lanes[decisionKey] === DECISION_LANES.V2);
+    } catch {
+        return false;
+    }
+}
 
 const deepFreeze = (v) => { if (v !== null && typeof v === 'object' && !Object.isFrozen(v)) { Object.values(v).forEach(deepFreeze); Object.freeze(v); } return v; };
 
@@ -382,5 +402,229 @@ export function evaluateSharedVcdD51A(chart, authority = null) {
         proseAllowed: false,
         interpretation: null,
         publication: PUBLICATION,
+    });
+}
+
+/**
+ * Strictly INERT zero-borrowing Mệnh Vô Chính Diệu structural geometry evaluator (`D5-S2`, `MDC-D5-MENH-STRUCT/1#D5-MENH-STRUCT-V1`).
+ * - Fail-closed (`status: 'UNRESOLVED_AUTHORITY'`) when `authority` is null, simulated, or lacks `MDC-D5-MENH-STRUCT/1#D5-MENH-STRUCT-V1`.
+ * - Enforces zero borrowing (`borrowedStarsMutateOccupancy: false`, `oppositeStemBorrowed: false`,
+ *   `brightnessAtEmptyBranch: 'NOT_EVALUATED'`, `proseAllowed: false`, zero Thiên Di stars in Mệnh `occupies[]`).
+ * - Returns `NOT_APPLIED` for non-VCD Mệnh; returns `UNRESOLVED` (`TUAN_TRIET_UNCERTAINTY`) when Tuần/Triệt sits on Mệnh or Thiên Di.
+ */
+function safeAuthorityArg(authorityOrOpts) {
+    if (!isPlainRecord(authorityOrOpts)) return null;
+    const d = ownData(authorityOrOpts, 'authority');
+    if (d.found) return d.data ? (d.value ?? null) : null;
+    return authorityOrOpts;
+}
+
+export function evaluateD5MenhStructuralGeometry(chart, authorityOrOpts = null) {
+    const authority = safeAuthorityArg(authorityOrOpts);
+    const authorityActive = hasGenuineV2DecisionKey(authority, D5_MENH_STRUCT_V1_KEY);
+
+    const menhMatches = palaceOf(chart, 'menh');
+    const diMatches = palaceOf(chart, 'thien_di');
+    const menhPalace = menhMatches.length === 1 ? menhMatches[0] : null;
+    const thienDiPalace = diMatches.length === 1 ? diMatches[0] : null;
+    const menhStars = safeStarsOf(menhPalace);
+    const thienDiStars = safeStarsOf(thienDiPalace);
+    const occupies = menhStars.map((s) => ({
+        starId: s.starId,
+        category: s.category ?? null,
+        brightness: s.brightness ?? null,
+        borrowed: false,
+    }));
+
+    const baseInvariants = {
+        borrowedStarsMutateOccupancy: false,
+        oppositeStemBorrowed: false,
+        brightnessAtEmptyBranch: 'NOT_EVALUATED',
+        oppositeBrightnessPreserved: true,
+        localSupportingStarsPreserved: true,
+        proseAllowed: false,
+        scoring: 'NONE',
+        netting: false,
+        winner: null,
+    };
+    const schoolComparison = {
+        nonMerging: true,
+        winner: null,
+        netting: false,
+        schools: [...FOUR_SCHOOL_IDS],
+    };
+
+    if (!authorityActive) {
+        return deepFreeze({
+            schema: D5_MENH_STRUCT_SCHEMA,
+            contract: 'MDC-D5-MENH-STRUCT/1',
+            decisionKey: D5_MENH_STRUCT_V1_KEY,
+            authorityActive: false,
+            scope: 'D5-S2',
+            targetFunctionId: 'menh',
+            status: 'UNRESOLVED_AUTHORITY',
+            reason: 'D5_MENH_STRUCT_AUTHORITY_NOT_ACTIVE',
+            holds: ['D5_NOT_ADOPTED', 'D5_MENH_STRUCT_AUTHORITY_REQUIRED'],
+            borrowingStatus: 'WITHHELD_D5_S2',
+            isVcd: null,
+            occupies,
+            borrowedStarIds: [],
+            borrowedUnitIds: [],
+            tamHopPalaces: [],
+            tamPhuongPalaces: [],
+            oppositePalace: null,
+            ...baseInvariants,
+            schoolComparison,
+            interpretation: null,
+            publication: PUBLICATION,
+        });
+    }
+
+    return computeD5MenhStructuralGeometryCore(chart, { authorityActive: true, inert: false });
+}
+
+/**
+ * Strictly INERT structural geometry inspector (`authorityActive: false`, `inert: true`, `publication: 'WITHHELD'`, `proseAllowed: false`)
+ * exercising `NOT_APPLIED` / `TUAN_TRIET_UNCERTAINTY` / `ZERO_BORROWING_GEOMETRY_ONLY` without bypassing `evaluateD5MenhStructuralGeometry`.
+ */
+export function inspectD5MenhStructuralGeometryInert(chart) {
+    return computeD5MenhStructuralGeometryCore(chart, { authorityActive: false, inert: true });
+}
+
+function computeD5MenhStructuralGeometryCore(chart, { authorityActive, inert }) {
+    const menhMatches = palaceOf(chart, 'menh');
+    const diMatches = palaceOf(chart, 'thien_di');
+    const menhPalace = menhMatches.length === 1 ? menhMatches[0] : null;
+    const thienDiPalace = diMatches.length === 1 ? diMatches[0] : null;
+    const menhStars = safeStarsOf(menhPalace);
+    const thienDiStars = safeStarsOf(thienDiPalace);
+    const occupies = menhStars.map((s) => ({
+        starId: s.starId,
+        category: s.category ?? null,
+        brightness: s.brightness ?? null,
+        borrowed: false,
+    }));
+    const baseInvariants = {
+        borrowedStarsMutateOccupancy: false,
+        oppositeStemBorrowed: false,
+        brightnessAtEmptyBranch: 'NOT_EVALUATED',
+        oppositeBrightnessPreserved: true,
+        localSupportingStarsPreserved: true,
+        proseAllowed: false,
+        scoring: 'NONE',
+        netting: false,
+        winner: null,
+    };
+    const schoolComparison = {
+        nonMerging: true,
+        winner: null,
+        netting: false,
+        schools: [...FOUR_SCHOOL_IDS],
+    };
+    const baseEnvelope = {
+        schema: D5_MENH_STRUCT_SCHEMA,
+        contract: 'MDC-D5-MENH-STRUCT/1',
+        decisionKey: D5_MENH_STRUCT_V1_KEY,
+        authorityActive: Boolean(authorityActive),
+        inert: Boolean(inert),
+        scope: 'D5-S2',
+        targetFunctionId: 'menh',
+        borrowedStarIds: [],
+        borrowedUnitIds: [],
+        ...baseInvariants,
+        schoolComparison,
+        interpretation: null,
+        publication: PUBLICATION,
+    };
+
+    const structureOk = isChartStructureSafe(chart)
+        && menhMatches.length === 1
+        && diMatches.length === 1
+        && mainStarInventory(chart).complete
+        && starsValid(menhPalace)
+        && starsValid(thienDiPalace);
+
+    if (!structureOk) {
+        return deepFreeze({
+            ...baseEnvelope,
+            status: 'INVALID_CHART',
+            reason: 'INVALID_OR_INCOMPLETE_MENH_THIEN_DI_CHART',
+            holds: ['CHART_STRUCTURE_INVALID'],
+            borrowingStatus: 'WITHHELD_D5_S2',
+            isVcd: null,
+            occupies,
+            tamHopPalaces: [],
+            tamPhuongPalaces: [],
+            oppositePalace: null,
+        });
+    }
+
+    const menhMajorStars = menhStars.filter((s) => s.category === 'chinh_tinh');
+    const isVcd = menhMajorStars.length === 0;
+    const rel = Number.isInteger(menhPalace.branchId) ? branchIndexRelations(menhPalace.branchId) : null;
+    const palacesByBranch = new Map(safePalacesOf(chart).map((p) => [p.branchId, p]));
+    const tamHopPalaces = rel ? rel.tamHop.map((b) => palacesByBranch.get(b)?.functionId ?? null).filter(Boolean) : [];
+    const tamPhuongPalaces = rel ? [...new Set(['menh', thienDiPalace.functionId, ...tamHopPalaces])] : [];
+    const menhHasTuanTriet = hasTuanTrietMarker(menhPalace);
+    const diHasTuanTriet = hasTuanTrietMarker(thienDiPalace);
+    const oppositePalace = {
+        functionId: thienDiPalace.functionId,
+        branchId: thienDiPalace.branchId ?? null,
+        branchName: thienDiPalace.branchName ?? null,
+        stem: stemOfPalace(thienDiPalace),
+        stemBorrowed: false,
+        tuan: Boolean(thienDiPalace.isTuan || thienDiStars.some((s) => s.starId === 'tuan')),
+        triet: Boolean(thienDiPalace.isTriet || thienDiStars.some((s) => s.starId === 'triet')),
+        hasTuanTriet: diHasTuanTriet,
+        majorStarsObserved: thienDiStars.filter((s) => s.category === 'chinh_tinh').map((s) => ({
+            starId: s.starId,
+            brightness: s.brightness ?? null,
+            borrowedIntoMenh: false,
+        })),
+    };
+    const commonPalaceFields = {
+        menhBranchId: menhPalace.branchId ?? null,
+        menhBranchName: menhPalace.branchName ?? null,
+        menhStem: stemOfPalace(menhPalace),
+        menhHasTuanTriet,
+        oppositeHasTuanTriet: diHasTuanTriet,
+        occupies,
+        tamHopPalaces,
+        tamPhuongPalaces,
+        oppositePalace,
+    };
+
+    if (!isVcd) {
+        return deepFreeze({
+            ...baseEnvelope,
+            ...commonPalaceFields,
+            status: 'NOT_APPLIED',
+            reason: 'MENH_NOT_VO_CHINH_DIEU',
+            holds: [],
+            borrowingStatus: 'NOT_APPLICABLE',
+            isVcd: false,
+        });
+    }
+
+    if (menhHasTuanTriet || diHasTuanTriet) {
+        return deepFreeze({
+            ...baseEnvelope,
+            ...commonPalaceFields,
+            status: 'UNRESOLVED',
+            reason: 'TUAN_TRIET_UNCERTAINTY',
+            holds: ['D5_MARKER_READING_OPEN'],
+            borrowingStatus: 'UNRESOLVED_TUAN_TRIET',
+            isVcd: true,
+        });
+    }
+
+    return deepFreeze({
+        ...baseEnvelope,
+        ...commonPalaceFields,
+        status: 'ZERO_BORROWING_GEOMETRY_ONLY',
+        reason: 'D5_S2_ZERO_BORROWING_STRUCTURAL_GEOMETRY',
+        holds: [],
+        borrowingStatus: 'ZERO_BORROWING_FORCED',
+        isVcd: true,
     });
 }

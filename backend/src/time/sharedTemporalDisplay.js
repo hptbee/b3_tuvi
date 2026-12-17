@@ -60,8 +60,10 @@ function sha256Canonical(value) {
 }
 
 export const SHARED_TEMPORAL_DISPLAY_SCHEMA = 'b3.shared.temporal-display/1';
+export const PUBLIC_TEMPORAL_SURFACE_SCHEMA = 'b3.public.temporal-surface/1';
 export const SHARED_TEMPORAL_DISPLAY_MAX_BYTES = 128 * 1024;
 export const REQUIRED_TEMPORAL_AUTHORITY_KEYS = Object.freeze([DK.D7_LN1, DK.OD_D3_TUHOA_AB]);
+export const D7_ASSESS_V1_KEY = DK.D7_ASSESS_V1 ?? 'MDC-D7-ASSESS/1#D7-ASSESS-V1';
 
 export const TEMPORAL_DISPLAY_ALLOWED_POINTERS = Object.freeze([
     'LUU_THAI_TUE_QUANSHU_YEAR_BRANCH',
@@ -176,6 +178,7 @@ export const SHARED_TEMPORAL_DISPLAY_GOVERNANCE_LOCKS = deepFreeze({
     interpretationStatus: 'UNAVAILABLE',
     method: 'NONE',
     claimedReleasedDelta: 0,
+    datedEventProblemsCount: 0,
     presentation: {
         claimKind: 'PERIOD_POSITION_NOT_EVENT',
         datedEvents: 'FORBIDDEN',
@@ -337,6 +340,60 @@ export function classifyTetVsLapXuanWindow(solarDate, lunarYear) {
         tetYearRelativeToCivil: tetRelative,
         solarTermBound: { month: 2, minDay: 3, maxDay: 5 },
         e4bGateStatus: 'OPEN_TET_CONVENTION_ONLY',
+    };
+}
+
+function hasD7AssessV1Authority(authority) {
+    let report = null;
+    try { report = inspectAuthority(authority); } catch { report = null; }
+    if (!report || report.adopted !== true || report.simulated !== false) return false;
+    if (report.mode !== 'OWNER_ADOPTION' && report.mode !== COMBINED_AUTHORITY_MODE) return false;
+    try {
+        const lanes = decisionLanes(authority);
+        const active = activeDecisions(authority);
+        return Boolean(lanes && active && active.has(D7_ASSESS_V1_KEY) && lanes[D7_ASSESS_V1_KEY] === DECISION_LANES.V2);
+    } catch {
+        return false;
+    }
+}
+
+function buildPublicSurfaceHoldSummary(display, authority) {
+    const reasons = [];
+    if (!display?.ok) {
+        reasons.push(display?.reasonCode ?? 'FAIL_CLOSED_BOUNDARY');
+    }
+    const leap = display?.calendarGuard?.leapMonthStatus;
+    if (leap?.natalIsLeapMonth && Number.isInteger(leap.natalLunarDay) && leap.natalLunarDay <= 15) {
+        reasons.push('LEAP_MONTH_DAY_LE_15_HOLD');
+    }
+    if (leap?.viewIsLeapMonth && Number.isInteger(leap.viewLunarDay) && leap.viewLunarDay <= 15) {
+        reasons.push('VIEW_LEAP_MONTH_DAY_LE_15_HOLD');
+    }
+    if (display?.calendarGuard?.year1984Disclosure) {
+        reasons.push('CALENDAR_1984_UTC7_VS_UTC8_HOLD');
+    }
+    if (display?.calendarGuard?.e4bTetVsLapXuan?.birth?.divergesOrUncertain || display?.calendarGuard?.e4bTetVsLapXuan?.view?.divergesOrUncertain) {
+        reasons.push('E4B_TET_VS_LAP_XUAN_HOLD');
+    }
+    if (!hasValidTemporalDisplayAuthority(authority) || !hasD7AssessV1Authority(authority)) {
+        reasons.push('D7_ASSESS_V1_NOT_ADOPTED');
+    }
+    const uniqueReasons = [...new Set(reasons)];
+    const held = uniqueReasons.length > 0;
+    return {
+        schema: PUBLIC_TEMPORAL_SURFACE_SCHEMA,
+        contract: 'MDC-D7-ASSESS/1',
+        decisionKey: D7_ASSESS_V1_KEY,
+        d7AssessActive: hasD7AssessV1Authority(authority),
+        held,
+        status: held ? 'HELD' : 'READY',
+        availability: held ? 'withheld' : 'released_structural_only',
+        reasonCodes: uniqueReasons,
+        filteredOutSurfaces: [...TEMPORAL_DISPLAY_FILTERED_OUT_SURFACES],
+        datedEventProblemsCount: 0,
+        interpretation: null,
+        method: 'NONE',
+        publication: 'WITHHELD',
     };
 }
 
@@ -637,10 +694,11 @@ function evaluateSharedTemporalDisplayInternal(rawBirthInput, rawViewRequest, op
         return { display: failClosed('BLOCKED', optCheck.reasonCode), context: null };
     }
 
-    if (!hasValidTemporalDisplayAuthority(options.authority)) {
+    const authority = safeAuthorityOption(options);
+    if (!hasValidTemporalDisplayAuthority(authority)) {
         return {
             display: failClosed('UNRESOLVED_AUTHORITY', 'UNRESOLVED_AUTHORITY'),
-            context: { hasD3Authority: hasD3TuHoaAbAuthority(options.authority) },
+            context: { hasD3Authority: hasD3TuHoaAbAuthority(authority) },
         };
     }
 
@@ -811,6 +869,7 @@ function evaluateSharedTemporalDisplayInternal(rawBirthInput, rawViewRequest, op
             natalIsLeapMonth: birthConv.lunar.isLeapMonth === true,
             natalLunarDay: birthConv.lunar.lunarDay,
             viewIsLeapMonth: viewConv.lunar.isLeapMonth === true,
+            viewLunarDay: viewConv.lunar.lunarDay,
             leapMonthFortuneStatus: 'BLOCKED',
             viewLeapMonthEffectOnYearPointer: 'NOT_RELEVANT_TO_YEAR_POINTER',
         },
@@ -1205,6 +1264,46 @@ function evaluateSharedTemporalDisplayInternal(rawBirthInput, rawViewRequest, op
  */
 export function evaluateSharedTemporalDisplay(rawBirthInput, rawViewRequest, options = {}) {
     return evaluateSharedTemporalDisplayInternal(rawBirthInput, rawViewRequest, options).display;
+}
+
+/**
+ * Public-surface D7 assessment / temporal display gate.
+ * Always fails closed (`held: true`) on `leapDay <= 15`, `hour === 23`, `hourUnknown`, `1984 UTC+7/8`,
+ * `E-4b` Tet-vs-Lập Xuân boundary divergence, and unadopted `MDC-D7-ASSESS/1#D7-ASSESS-V1`.
+ * Keeps all 10 `TEMPORAL_DISPLAY_FILTERED_OUT_SURFACES` strictly locked and `datedEventProblemsCount === 0`.
+ */
+function safeAuthorityOption(options) {
+    try {
+        if (!isPlainRecord(options)) return null;
+        const d = Object.getOwnPropertyDescriptor(options, 'authority');
+        return d && Object.hasOwn(d, 'value') ? (d.value ?? null) : null;
+    } catch {
+        return null;
+    }
+}
+
+export function evaluatePublicTemporalDisplaySurface(rawBirthInput, rawViewRequest, options = {}) {
+    const { display } = evaluateSharedTemporalDisplayInternal(rawBirthInput, rawViewRequest, options);
+    const boundary = buildPublicSurfaceHoldSummary(display, safeAuthorityOption(options));
+    const payload = {
+        ...SHARED_TEMPORAL_DISPLAY_GOVERNANCE_LOCKS,
+        ...boundary,
+        ok: !boundary.held && display.ok === true,
+        canSelectSingleChart: !boundary.held && display.canSelectSingleChart === true,
+        allowedPointers: [...TEMPORAL_DISPLAY_ALLOWED_POINTERS],
+        filteredOutSurfaces: [...TEMPORAL_DISPLAY_FILTERED_OUT_SURFACES],
+        calendarGuard: display.calendarGuard ?? null,
+        hourUncertainty: display.hourUncertainty ?? null,
+        luuThaiTue: boundary.held ? null : display.luuThaiTue,
+        dv5Parallel: boundary.held ? null : display.dv5Parallel,
+        tieuVanHold: display.tieuVanHold,
+        dauQuanHold: display.dauQuanHold,
+        nguyetHanHold: display.nguyetHanHold,
+    };
+    if (findDatedEventProblems(payload).length > 0) {
+        throw new Error('DATED_EVENT_CLAIM_REFUSED');
+    }
+    return deepFreeze(payload);
 }
 
 function buildNatalTuHoaSummaryForAssessment(chart, lunar, hasD3Authority) {
@@ -1795,6 +1894,8 @@ export function buildSharedTemporalIntelligenceEnvelope(rawBirthInput, rawViewRe
         },
     ];
 
+    const publicSurfaceBoundary = buildPublicSurfaceHoldSummary(display, safeAuthorityOption(options));
+
     const temporalAssessment = {
         schema: TEMPORAL_ASSESSMENT_SCHEMA,
         relevantPeriod,
@@ -1804,6 +1905,7 @@ export function buildSharedTemporalIntelligenceEnvelope(rawBirthInput, rawViewRe
         countervailingEvidence,
         applicableSchool,
         unresolvedAssumptions,
+        publicSurfaceBoundary,
         governance: {
             publication: 'WITHHELD',
             publicRelease: 'WITHHELD',

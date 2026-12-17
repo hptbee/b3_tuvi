@@ -1,0 +1,217 @@
+{
+  "schema": "b3.phase5b-formation-remediation/1",
+  "generatedAt": "2026-12-16",
+  "ownerAuthorized": false,
+  "releaseAuthorized": false,
+  "runtimeActivated": false,
+  "claimedReleasedDelta": 0,
+  "governancePosture": "INERT_WITHHELD_PENDING_OWNER_AND_EDITORIAL_GATES",
+  "phase5aImmutableReference": {
+    "handoffJsonPath": "docs/engineering/release-preparation/phase5a-authority-and-neon-handoff/phase5a-decision-and-handoff.v1.json",
+    "scope006ProposalPath": "docs/engineering/release-preparation/formation-completion-2026-12/scope-006-proposal/scope-006-proposal.v1.json",
+    "scope006ProposalSha256": "8103ab1ce77457b7c6d9fcf24e16075a88fef4ceb80c4326b0ed874b3195bf4e"
+  },
+  "immutableHistoricalV1ContractReference": {
+    "contractId": "MDC-SCOPE006-FORM/1",
+    "specPath": "docs/planning/adoption/contracts-2026-12-13/scope006-formation-decisions.v1.json",
+    "specLfSha256": "6ecce1f06be58d01bda2ef55ed33bfa8dc6ee46416ccddcefe0524fd419115eb",
+    "docPath": "docs/planning/adoption/contracts-2026-12-13/DECISION_CONTRACT_SCOPE006_DELEGATED.md",
+    "docLfSha256": "ac0d1e8a6acb1676f3e7c2df4962cf62b2fb7cfda7ededa0dc996880ede336e9"
+  },
+  "inertContractRegistration": {
+    "contractId": "MDC-SCOPE006-FORM/2",
+    "decisionSpecId": "SCOPE006-FORM-DFR/2",
+    "specPath": "docs/planning/adoption/contracts-2026-12-16/scope006-formation-decisions.v2.json",
+    "specLfSha256": "cce01a6fd020122075f06984544d1a746deb62bef7ebe86d0d91eb394ccd5aba",
+    "docPath": "docs/planning/adoption/contracts-2026-12-16/DECISION_CONTRACT_SCOPE006_FORM_V2.md",
+    "docLfSha256": "18746265917af831da157b3ed1dbb6795b3b0787b46b5bc113844100d9c86d77",
+    "pinnedInAdoptionV2": false,
+    "decisionKeys": [
+      "MDC-SCOPE006-FORM/2#S6-D2P3-EXT",
+      "MDC-SCOPE006-FORM/2#S6-D2P5-HOIHOP",
+      "MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE",
+      "MDC-SCOPE006-FORM/2#S6-D2P8-OPS",
+      "MDC-SCOPE006-FORM/2#S6-D1-MENH",
+      "MDC-SCOPE006-FORM/2#S6-D3-NATAL",
+      "MDC-SCOPE006-FORM/2#S6-SP01-KONG",
+      "MDC-SCOPE006-FORM/2#S6-EXT07-OFFSET"
+    ]
+  },
+  "remediatedDefinitions": [
+    {
+      "formationId": "combo_15",
+      "definitionId": "W3-GATED-01-COMBO_15",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "phase4DigestV1": "b5fb92da3c702b088725e4b048e7c1b89b7157f3ab7a8d23e6f4ca52c7b7a61d",
+      "phase5bDigestV1": "177824e88fa6a2cdda0eb4faf9a56f504e7cc9a7d07efbb14e18afd9c378cd98",
+      "changes": [
+        "Aligned branch+stars_in_zone+tu_hoa per disjunct (menh with menh, than with than) removing than/menh mismatch",
+        "Removed unsupported [Kinh,Da,Hoa,Linh]+HoaKy exclusion",
+        "Enforced 5-profile D3_PROFILE_ORDER unanimity on tu_hoa"
+      ]
+    },
+    {
+      "formationId": "dinggui-01",
+      "definitionId": "W3-GATED-04-DINGGUI-01",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "phase4DigestV1": "57dac1c1756ac3c283a43909f3e113c72d38413f81056ec3a4af88add04fbc96",
+      "phase5bDigestV1": "7ea6932d27030915498f5b8f23c040cb7932e9ca157d13263d073c96b20644c0",
+      "changes": [
+        "Aligned anchors:['menh','than'] with condition branches for menh and than (gated on S6-D2P8-OPS EXT-01)",
+        "Removed unapproved 7-star auspicious substitution and restored fail-closed undefined_set('cát tinh (吉星)')"
+      ]
+    },
+    {
+      "formationId": "dinggui-08",
+      "definitionId": "W3-DISP-22-DINGGUI_08",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "phase4DigestV1": "3795f1378526ae760a65ec6fd2b168238cb9d596a28d00c66e8c8534db43373c",
+      "phase5bDigestV1": "e3d9e112bff03d3f5ae3c3d999b38ed2d650c4a113b8e81ba996d6cd4c3466fd",
+      "changes": [
+        "Split CW-62 into 4 explicit directional (+1/-1) and syntactic schoolProfiles",
+        "Enforced direction-sensitive EXT-07 evaluation while holding CW-62 UNRESOLVED until Owner adjudication"
+      ]
+    },
+    {
+      "formationId": "dinggui-25",
+      "definitionId": "W3-DISP-23-DINGGUI_25",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "phase4DigestV1": "64053a2761c0f4b021bd1adc9202909b375ce89ba8060698611283b5cd5aa685",
+      "phase5bDigestV1": "3337c3f6835ac209326fa40181a9a5db59aef61ba5cd64a2b3870c6e1f28f674",
+      "changes": [
+        "Replaced stars_in_zone(['hoa_loc']) bypass with D-3 gated tu_hoa(['hoa_loc']) leaves",
+        "Closed leaves.js D-3 bypass across stars_in_zone, flank_split, flank_any, cluster, and star_on_branch"
+      ]
+    },
+    {
+      "formationId": "combo_44",
+      "definitionId": "W3-GATED-02-COMBO_44",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "phase4DigestV1": "6fd0861b1c04743166cb6265e48bca501464c9e1ece89eaf1bb285efd1ef10be",
+      "phase5bDigestV1": "6fd0861b1c04743166cb6265e48bca501464c9e1ece89eaf1bb285efd1ef10be",
+      "changes": [
+        "Enforced 5-profile D3_PROFILE_ORDER unanimity on tu_hoa_on_star (removed single-table fallback)"
+      ]
+    },
+    {
+      "formationId": "combo_45",
+      "definitionId": "W3-GATED-03-COMBO_45",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "phase4DigestV1": "edaf1a9fcad124f0d1c03a6bb9d3724c9a362fe4b0a1ae62247e1a26edc7f27a",
+      "phase5bDigestV1": "55704730bccb9da05ed58a1d9c2ec40a66a1edbf30e3076ba37b5193b6d9422a",
+      "changes": [
+        "Added menh anchor alongside tat_ach encoding 'Mệnh cung diệc nhiên'",
+        "Enforced SP-01 markersKnown === false fail-closed behavior"
+      ]
+    },
+    {
+      "formationId": "dingfu-02",
+      "definitionId": "W3-DISP-24-DINGFU_02",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "phase4DigestV1": "96c00f7a60eae54f3fed96cddd27619200e534891c6b2f657a450bf033953df1",
+      "phase5bDigestV1": "923dd2c708917583a3ea3bcafb655c80c82463586b26d9755cca7cd7cce3a7c5",
+      "changes": [
+        "Updated anchors:['menh','tai_bach'], requiredNewOps:['relative_offset_branch'], and Thái Vi Phú w1_gusui_G:210 attribution",
+        "Preserved CONTESTED dual-route result with winner: null"
+      ]
+    },
+    {
+      "formationId": "combo_57",
+      "definitionId": "W3-W1-COMBO_57",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "legacyUntouchedDefinitionId": "FD-P57",
+      "phase5bDigestV1": "4739e1f3d6906238948d11a3368ad71cba51696c19774d9c8850b61d288f26f3",
+      "changes": [
+        "Preserved FD-P57 untouched in catalogV1.js",
+        "Added source_bound Ming W1 definition W3-W1-COMBO_57 with tu_hoa(['hoa_ky'], 'menh', 'target') and valid hostStarId witnesses"
+      ]
+    },
+    {
+      "formationId": "combo_58",
+      "definitionId": "W3-W1-COMBO_58",
+      "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "legacyUntouchedDefinitionId": "FD-P58",
+      "phase5bDigestV1": "fcdcabad9fd33a0fbd89d8e90dc1ee22c929fff001ec6e39417e4bb05dd78a5a",
+      "changes": [
+        "Preserved FD-P58 untouched in definitions.js",
+        "Added source_bound Ming W1 definition W3-W1-COMBO_58 with Hoa Ky @ Menh and Loc Ton M/V + Cat Tinh auspicious exception"
+      ]
+    }
+  ],
+  "dingfu03V2ReadinessPacket": {
+    "formationId": "dingfu-03",
+    "definitionId": "W3-PURE-06-DINGFU-03",
+    "unitId": "P3:formation:tai_loc_giap_ma:1",
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1.js",
+    "definitionDigestV1": "838244b8092337f42eb37c62aaac8bea5e9112c13ff40155d7f67688a359d3f8",
+    "passageDigest": "b6c4080478fe221c08497caa7393e3e2feecc6298d3a0c70ad7aa170380d045c",
+    "legacyV1CandidatePackage": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/tai-loc-giap-ma/candidate.authored.json",
+    "placeholderRemoved": "SCOPE-006#BARE-LOC-LOC-TON",
+    "v2ServedUnderDecisions": [
+      "MDC-D2/1#D2-DIGEST",
+      "MDC-D2/1#D2-STRUCT",
+      "MDC-D2/1#D2-UNIT",
+      "MDC-SCOPE006-FORM/2#S6-D2P3-EXT"
+    ],
+    "readinessRosterBlockingHolds": [
+      "D2P-3"
+    ],
+    "readinessRosterBlockingContracts": [
+      "AI_NO_DECISION",
+      "MDC-SCOPE006-FORM/2#S6-D2P3-EXT",
+      "MDC-SCOPE006-FORM/2#S6-D2P8-OPS",
+      "CARBON_HIGH_EDITORIAL"
+    ],
+    "publication": "WITHHELD",
+    "reviewStatus": "NOT_REVIEWED",
+    "editorialReviewStatus": "WITHHELD_AI_NO_DECISION",
+    "ownerAuthorized": false,
+    "releaseAuthorized": false
+  },
+  "verifiedEngineCastWitnesses": {
+    "W3-W1-COMBO_57": [
+      {
+        "witnessId": "COMBO_57-MINGW1-POS-1",
+        "kind": "POSITIVE",
+        "hostStarId": "van_xuong",
+        "functionPalaceId": "menh",
+        "birthInput": { "year": 1961, "month": 11, "day": 4, "hour": 10, "gender": 1 }
+      },
+      {
+        "witnessId": "COMBO_57-MINGW1-NEARMISS-1",
+        "kind": "NEAR_MISS",
+        "hostStarId": null,
+        "functionPalaceId": "menh",
+        "birthInput": { "year": 1962, "month": 1, "day": 4, "hour": 2, "gender": 1 }
+      }
+    ],
+    "W3-W1-COMBO_58": [
+      {
+        "witnessId": "COMBO_58-MINGW1-COND-MATCH-EXC-UNRESOLVED-1",
+        "kind": "CONDITION_MATCH_EXCEPTION_UNRESOLVED",
+        "hostStarId": "van_xuong",
+        "functionPalaceId": "menh",
+        "birthInput": { "year": 1961, "month": 10, "day": 15, "hour": 2, "gender": 1 }
+      },
+      {
+        "witnessId": "COMBO_58-MINGW1-NEG-1",
+        "kind": "NEGATIVE",
+        "hostStarId": null,
+        "functionPalaceId": "menh",
+        "birthInput": { "year": 1984, "month": 6, "day": 7, "hour": 1, "gender": 1 }
+      }
+    ],
+    "W3-DISP-22-DINGGUI_08": [
+      {
+        "witnessId": "DINGGUI_08-CW62-PLUS1",
+        "direction": "+1",
+        "birthInput": { "year": 1960, "month": 1, "day": 4, "hour": 16, "gender": 1 }
+      },
+      {
+        "witnessId": "DINGGUI_08-CCW-MINUS1",
+        "direction": "-1",
+        "birthInput": { "year": 1961, "month": 11, "day": 4, "hour": 22, "gender": 1 }
+      }
+    ]
+  }
+}

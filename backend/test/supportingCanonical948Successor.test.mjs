@@ -118,13 +118,14 @@ test('live V3 supporting release reconciles post-PR #1044 Tier-1 delta while kee
     grid: inputs.grid,
     histRelease: inputs.release,
   });
-  assert.equal(reconciled.mode, 'RECONCILED_POST_LEVELC');
+  assert.equal(reconciled.mode, 'RECONCILED_POST_LEVELC_AND_EXP');
   assert.equal(reconciled.historical.cells.length, 33);
   assert.equal(reconciled.historical.units, 34);
   assert.equal(reconciled.live.cells.length, 926);
-  assert.equal(reconciled.live.units, 947);
+  assert.equal(reconciled.live.units, 1010);
   assert.equal(reconciled.tier1AddedCells.length, 24);
   assert.equal(reconciled.explicitS004AddedCells.length, 30);
+  assert.equal(reconciled.expAddedUnitsCount, 63);
 
   // Reject unauthorized promotion of any Wave 20 external-acquisition cell or historical regression
   const w20Rec = inputs.wave20.records[0];

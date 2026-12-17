@@ -43,6 +43,17 @@ function scratch(t) {
     return { tmp, put, read: (rel) => lf(fs.readFileSync(path.join(tmp, rel), 'utf8')), exists: (rel) => fs.existsSync(path.join(tmp, rel)) };
 }
 
+/** Strip one star's aiVerification ledger decisions and its current-digest report file in the temporary copy only (prior-digest reports remain for REVISIONS). */
+function stripStarReviews({ tmp, read, put }, starId) {
+    const ledger = JSON.parse(read(PATHS.aiLedger));
+    const entry = ledger.entries.find((e) => e.starId === starId);
+    if (!entry) return;
+    const currentReport = aiReportPath('star-library-v2', starId, entry.contentDigest);
+    fs.rmSync(path.join(tmp, currentReport), { force: true });
+    entry.aiVerification = [];
+    put(PATHS.aiLedger, serialize(ledger));
+}
+
 /** A completed report from the bundle's template (all PASS, approved) with optional edits. */
 function completed(bundle, edit) {
     const report = structuredClone(bundle.reportTemplate);
@@ -120,7 +131,9 @@ test('prepare: strict selection and refusal of symlinked or non-regular output p
 });
 
 test('record: validates against the current digest and profile, copies the report, appends one decision; the build then releases', (t) => {
-    const { tmp, read, exists } = scratch(t);
+    const s = scratch(t);
+    stripStarReviews(s, 'cu_mon');
+    const { tmp, read, exists } = s;
     const bundle = buildBundle('main', 'cu_mon', { root: tmp });
     const report = completed(bundle);
     const file = writeReport(tmp, 'report.json', report);
@@ -185,7 +198,9 @@ test('registering an AI profile makes both artifacts stale through derivedFrom: 
 });
 
 test('record (revision 3): an escalation-tier report needs escalationReason; the reason is copied with the report', (t) => {
-    const { tmp, read, put } = scratch(t);
+    const s = scratch(t);
+    stripStarReviews(s, 'thien_luong');
+    const { tmp, read, put } = s;
     const escalation = { ...FIXTURE_PROFILE, profileId: 'fixture-escalation-reviewer', model: 'claude-fable-5-1', tier: 'escalation' };
     put(PATHS.aiReviewers, aiReviewersText([FIXTURE_PROFILE, escalation]));
     const bundle = buildBundle('main', 'thien_luong', { root: tmp });
@@ -242,7 +257,9 @@ test('record: refuses every invalid report and writes nothing', (t) => {
     const registryBefore = readRepo(PATHS.aiReviewers);
     const repoReviews = (rel) => (fs.existsSync(path.join(ROOT, rel)) ? fs.readdirSync(path.join(ROOT, rel)).sort() : []);
     const repoBefore = { main: readRepo(PATHS.aiLedger), supporting: readRepo(SUPPORTING_PATHS.aiLedger), reviews: repoReviews('docs/knowledge/releases/star-library-v2/ai-reviews') };
-    const { tmp, read, put } = scratch(t);
+    const s = scratch(t);
+    stripStarReviews(s, 'thien_co');
+    const { tmp, read, put } = s;
     const bundle = buildBundle('main', 'thien_co', { root: tmp });
     const snapshot = () => [read(PATHS.aiLedger), fs.existsSync(path.join(tmp, 'docs/knowledge/releases/star-library-v2/ai-reviews'))];
     const before = snapshot();

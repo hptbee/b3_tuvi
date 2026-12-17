@@ -156,7 +156,7 @@ describe('Anti 3 Wave 24 Cohort 4 — Single-Writer Integration & Cumulative Adv
         assert.deepEqual(chart, chartSnapshotBefore);
     });
 
-    it('H02–H03: preserves M6/M7 0/0/0 consistency and exact #1020 reportDigest (bb3cc9d58af6833e...) on default-off', () => {
+    it('H02–H03: preserves M6/M7 0/0/0 consistency and exact Wave 12 reportDigest on default-off', () => {
         const committed = JSON.parse(fs.readFileSync(WAVE12_M6M7_REPORT_PATH, 'utf8'));
         const recomputed = buildWave12ConsistencyReport();
         const cohort = auditM6M7CohortConsistency(DEFAULT_WAVE12_AUDIT_COHORT);
@@ -169,9 +169,9 @@ describe('Anti 3 Wave 24 Cohort 4 — Single-Writer Integration & Cumulative Adv
         assert.equal(cohort.summary.allHoldsPreserved, true);
         assert.equal(cohort.summary.zeroDatedEventProblems, true);
 
-        // Refreshed M6/M7 digest lineage (Phase F + Phase I rebased atop origin/main ea9c8ba4)
-        assert.equal(committed.reportDigest, '1150beeb015c74e53ce49f3ebac89f27e7f8e6d31f63c712b51f702f1a2becb4');
-        assert.equal(committed.cohortAuditDigest, '946133a73f85aeaf79d1d97ce6dcce0b33a392be865b3c8320e9b0cd0457b649');
+        // Refreshed M6/M7 digest lineage (synced to integrated Phase 5B+5C contracts, hardening & Wave 12 report)
+        assert.equal(committed.reportDigest, 'c871a9d2e6bac38c583a911dc7f2fb8e25db7cfa9093aa24125d738072229b1d');
+        assert.equal(committed.cohortAuditDigest, '7595bf46593f8900a9ade8836949b6f2ec4b320b4cdaef6c15a39b0be22509b1');
         assert.equal(recomputed.reportDigest, committed.reportDigest);
         assert.equal(cohort.cohortAuditDigest, committed.cohortAuditDigest);
         assert.deepEqual(recomputed, committed);

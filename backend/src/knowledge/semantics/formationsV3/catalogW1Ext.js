@@ -67,11 +67,9 @@ export const FORMATION_DEFINITIONS_SAFE_GATED_9 = deepFreeze([
       "EXT-04-birth_stem"
     ],
     "contractPrerequisites": [
-      "MDC-D2/1#D2-STRUCT",
-      "MDC-D2/1#D2-DIGEST",
-      "MDC-D2/1#D2-UNIT",
-      "MDC-D3/1#L-10 (for Khoa/Quyền/Lộc upgrade and Hóa Kỵ exclusion)",
-      "D-2 tie-break: Mệnh-only vs Mệnh/Thân anchor; base vs Khoa/Quyền/Lộc upgrade"
+      "MDC-SCOPE006-FORM/2#S6-D2P8-OPS (EXT-01 than_anchor, EXT-04 birth_stem)",
+      "MDC-SCOPE006-FORM/2#S6-D3-NATAL (5-profile D3 unanimity for Khoa/Quyền/Lộc)",
+      "MDC-SCOPE006-FORM/2#S6-D2P3-EXT (Mệnh vs Thân tie-break; base vs Khoa/Quyền/Lộc; unsourced [Kình,Đà,Hỏa,Linh]+Kỵ exclusion removed)"
     ],
     "condition": {
       "op": "and",
@@ -98,6 +96,35 @@ export const FORMATION_DEFINITIONS_SAFE_GATED_9 = deepFreeze([
                   ],
                   "at": "target",
                   "quantifier": "all"
+                },
+                {
+                  "op": "or",
+                  "items": [
+                    {
+                      "op": "tu_hoa",
+                      "starIds": [
+                        "hoa_khoa"
+                      ],
+                      "target": "menh",
+                      "at": "tam_hop"
+                    },
+                    {
+                      "op": "tu_hoa",
+                      "starIds": [
+                        "hoa_quyen"
+                      ],
+                      "target": "menh",
+                      "at": "tam_hop"
+                    },
+                    {
+                      "op": "tu_hoa",
+                      "starIds": [
+                        "hoa_loc"
+                      ],
+                      "target": "menh",
+                      "at": "tam_hop"
+                    }
+                  ]
                 }
               ]
             },
@@ -120,6 +147,35 @@ export const FORMATION_DEFINITIONS_SAFE_GATED_9 = deepFreeze([
                   ],
                   "at": "target",
                   "quantifier": "all"
+                },
+                {
+                  "op": "or",
+                  "items": [
+                    {
+                      "op": "tu_hoa",
+                      "starIds": [
+                        "hoa_khoa"
+                      ],
+                      "target": "than",
+                      "at": "tam_hop"
+                    },
+                    {
+                      "op": "tu_hoa",
+                      "starIds": [
+                        "hoa_quyen"
+                      ],
+                      "target": "than",
+                      "at": "tam_hop"
+                    },
+                    {
+                      "op": "tu_hoa",
+                      "starIds": [
+                        "hoa_loc"
+                      ],
+                      "target": "than",
+                      "at": "tam_hop"
+                    }
+                  ]
                 }
               ]
             }
@@ -132,63 +188,10 @@ export const FORMATION_DEFINITIONS_SAFE_GATED_9 = deepFreeze([
             "Mậu"
           ],
           "mode": "exclude"
-        },
-        {
-          "op": "or",
-          "items": [
-            {
-              "op": "tu_hoa",
-              "starIds": [
-                "hoa_khoa"
-              ],
-              "target": "menh",
-              "at": "tam_hop"
-            },
-            {
-              "op": "tu_hoa",
-              "starIds": [
-                "hoa_quyen"
-              ],
-              "target": "menh",
-              "at": "tam_hop"
-            },
-            {
-              "op": "tu_hoa",
-              "starIds": [
-                "hoa_loc"
-              ],
-              "target": "menh",
-              "at": "tam_hop"
-            }
-          ]
         }
       ]
     },
-    "exclusion": {
-      "op": "or",
-      "items": [
-        {
-          "op": "stars_in_zone",
-          "target": "menh",
-          "starIds": [
-            "kinh_duong",
-            "da_la",
-            "hoa_tinh",
-            "linh_tinh"
-          ],
-          "at": "tam_phuong_tu_chinh",
-          "quantifier": "any"
-        },
-        {
-          "op": "tu_hoa",
-          "starIds": [
-            "hoa_ky"
-          ],
-          "target": "menh",
-          "at": "tam_phuong_tu_chinh"
-        }
-      ]
-    },
+    "exclusion": null,
     "conflictHold": {
       "decided": false,
       "disputed": false,
@@ -286,46 +289,90 @@ export const FORMATION_DEFINITIONS_SAFE_GATED_9 = deepFreeze([
     "classicalTitleZh": "日月疾厄",
     "cohort": "SAFE_GATED_9",
     "anchors": [
-      "tat_ach"
+      "tat_ach",
+      "menh"
     ],
     "requiredNewExtensions": [],
     "contractPrerequisites": [
-      "SP-01 (Tuần/Triệt marker contract + Không Vong identity)",
-      "MDC-D2/1#D2-STRUCT (W1 either-luminary + Mệnh note vs B3 both-luminaries)"
+      "MDC-SCOPE006-FORM/2#S6-SP01-KONG (Tuần/Triệt/Địa Không when markersKnown === true)",
+      "MDC-D2/1#D2-STRUCT (W1 either-luminary at Tật Ách or Mệnh: w1_tongyuan_D:152 命宮亦然)"
     ],
     "condition": {
-      "op": "and",
+      "op": "or",
       "items": [
         {
-          "op": "stars_in_zone",
-          "target": "tat_ach",
-          "starIds": [
-            "thai_duong",
-            "thai_am"
-          ],
-          "at": "target",
-          "quantifier": "any"
-        },
-        {
-          "op": "or",
+          "op": "and",
           "items": [
-            {
-              "op": "marker",
-              "markers": [
-                "tuan",
-                "triet"
-              ],
-              "scope": "target",
-              "target": "tat_ach"
-            },
             {
               "op": "stars_in_zone",
               "target": "tat_ach",
               "starIds": [
-                "dia_khong"
+                "thai_duong",
+                "thai_am"
               ],
               "at": "target",
               "quantifier": "any"
+            },
+            {
+              "op": "or",
+              "items": [
+                {
+                  "op": "marker",
+                  "markers": [
+                    "tuan",
+                    "triet"
+                  ],
+                  "scope": "target",
+                  "target": "tat_ach"
+                },
+                {
+                  "op": "stars_in_zone",
+                  "target": "tat_ach",
+                  "starIds": [
+                    "dia_khong"
+                  ],
+                  "at": "target",
+                  "quantifier": "any"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "and",
+          "items": [
+            {
+              "op": "stars_in_zone",
+              "target": "menh",
+              "starIds": [
+                "thai_duong",
+                "thai_am"
+              ],
+              "at": "target",
+              "quantifier": "any"
+            },
+            {
+              "op": "or",
+              "items": [
+                {
+                  "op": "marker",
+                  "markers": [
+                    "tuan",
+                    "triet"
+                  ],
+                  "scope": "target",
+                  "target": "menh"
+                },
+                {
+                  "op": "stars_in_zone",
+                  "target": "menh",
+                  "starIds": [
+                    "dia_khong"
+                  ],
+                  "at": "target",
+                  "quantifier": "any"
+                }
+              ]
             }
           ]
         }
@@ -359,61 +406,99 @@ export const FORMATION_DEFINITIONS_SAFE_GATED_9 = deepFreeze([
       "than"
     ],
     "requiredNewExtensions": [
-      "EXT-01-than_anchor (if 身命 scope)"
+      "EXT-01-than_anchor"
     ],
     "contractPrerequisites": [
-      "SP-01 (不坐空亡 marker contract)",
-      "MDC-D2/1#D2-STRUCT + formation-layer 吉星/忌星 set binding (strict variant keeps undefined_set)"
+      "MDC-SCOPE006-FORM/2#S6-SP01-KONG (不坐空亡 marker contract)",
+      "MDC-SCOPE006-FORM/2#S6-D2P8-OPS (EXT-01 Thân anchor split)",
+      "MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE (undefined_set 吉星; hardcoded 7-star substitution forbidden)"
     ],
     "condition": {
-      "op": "and",
+      "op": "or",
       "items": [
         {
-          "op": "flank_split",
-          "target": "menh",
-          "starIds": [
-            "thai_duong",
-            "thai_am"
+          "op": "and",
+          "items": [
+            {
+              "op": "flank_split",
+              "target": "menh",
+              "starIds": [
+                "thai_duong",
+                "thai_am"
+              ]
+            },
+            {
+              "op": "undefined_set",
+              "label": "cát tinh (吉星)",
+              "evidenceRef": "w1_dingju_C:35 / w1_gusui_F:33-36 / w1_tongyuan_D:137 (hardcoded 7-star substitution removed under S6-D2P7-PREFACE)"
+            },
+            {
+              "op": "not",
+              "item": {
+                "op": "marker",
+                "markers": [
+                  "tuan",
+                  "triet"
+                ],
+                "scope": "target",
+                "target": "menh"
+              }
+            },
+            {
+              "op": "not",
+              "item": {
+                "op": "stars_in_zone",
+                "target": "menh",
+                "starIds": [
+                  "dia_khong"
+                ],
+                "at": "target",
+                "quantifier": "any"
+              }
+            }
           ]
         },
         {
-          "op": "stars_in_zone",
-          "target": "menh",
-          "starIds": [
-            "ta_phu",
-            "huu_bat",
-            "van_xuong",
-            "van_khuc",
-            "thien_khoi",
-            "thien_viet",
-            "loc_ton"
-          ],
-          "at": "target",
-          "quantifier": "any"
-        },
-        {
-          "op": "not",
-          "item": {
-            "op": "marker",
-            "markers": [
-              "tuan",
-              "triet"
-            ],
-            "scope": "target",
-            "target": "menh"
-          }
-        },
-        {
-          "op": "not",
-          "item": {
-            "op": "stars_in_zone",
-            "target": "menh",
-            "starIds": [
-              "dia_khong"
-            ],
-            "at": "target",
-            "quantifier": "any"
-          }
+          "op": "and",
+          "items": [
+            {
+              "op": "flank_split",
+              "target": "than",
+              "starIds": [
+                "thai_duong",
+                "thai_am"
+              ]
+            },
+            {
+              "op": "undefined_set",
+              "label": "cát tinh (吉星)",
+              "evidenceRef": "w1_dingju_C:35 / w1_gusui_F:33-36 / w1_tongyuan_D:137 (hardcoded 7-star substitution removed under S6-D2P7-PREFACE)"
+            },
+            {
+              "op": "not",
+              "item": {
+                "op": "marker",
+                "markers": [
+                  "tuan",
+                  "triet"
+                ],
+                "scope": "target",
+                "target": "than"
+              }
+            },
+            {
+              "op": "not",
+              "item": {
+                "op": "stars_in_zone",
+                "target": "than",
+                "starIds": [
+                  "dia_khong"
+                ],
+                "at": "target",
+                "quantifier": "any"
+              }
+            }
+          ]
         }
       ]
     },
@@ -3434,15 +3519,18 @@ export const FORMATION_DEFINITIONS_DISPUTED_24 = deepFreeze([
     "requiredNewOps": [
       "relative_offset_branch"
     ],
+    "requiredNewExtensions": [
+      "EXT-07-relative_offset_branch"
+    ],
     "d2DecisionQuestions": [
-      "Adjudicate D-2 meaning of 馬前 (clockwise +1 `1512` vs CCW -1 `864`) and D-3 Hóa Lộc allowance; reject upstream false substitution 马后一宫?"
+      "Adjudicate CW-62 syntactic seating ([Ma+An]@Menh + Loc@±1 vs Ma@Menh + [Loc+An]@+1), D-2 directional meaning of 馬前 (clockwise +1 `1512` vs CCW -1 `864`), and bare Loc vs D-3 Hóa Lộc allowance; reject upstream false substitution 马后一宫."
     ],
     "schoolProfiles": {
-      "W1_QUANSHU": {
-        "profileId": "W1_QUANSHU",
-        "profileStatus": "REQUIRES_EXT07_DIRECTED_OFFSET",
-        "evidenceRef": "W1 卷二 定貴局 馬前有祿印星同宮是也",
-        "conditionDescription": "Thiên Mã + Thiên Tướng co-resident in Mệnh with Lộc (`Lộc Tồn/Hóa Lộc`) at 馬前 (`EXT-07-relative_offset_branch`): BOTH +1/same (`1512`) and -1 (`864`) are astronomically reachable!",
+      "W1_QUANSHU_MA_AN_MENH_PLUS1": {
+        "profileId": "W1_QUANSHU_MA_AN_MENH_PLUS1",
+        "profileStatus": "HELD_PENDING_CW62_OWNER_ADJUDICATION",
+        "evidenceRef": "W1 卷二 定貴局 馬前有祿印星同宮是也 (+1 CW)",
+        "conditionDescription": "Reading A1 (+1 CW): Thiên Mã + Thiên Tướng in Mệnh, Lộc Tồn/Hóa Lộc at Mệnh +1.",
         "condition": {
           "op": "and",
           "items": [
@@ -3457,27 +3545,126 @@ export const FORMATION_DEFINITIONS_DISPUTED_24 = deepFreeze([
               "quantifier": "all"
             },
             {
-              "op": "or",
-              "items": [
-                {
-                  "op": "relative_offset_branch",
-                  "target": "menh",
-                  "starIds": [
-                    "loc_ton",
-                    "hoa_loc"
-                  ],
-                  "offset": 1
-                },
-                {
-                  "op": "relative_offset_branch",
-                  "target": "menh",
-                  "starIds": [
-                    "loc_ton",
-                    "hoa_loc"
-                  ],
-                  "offset": -1
-                }
-              ]
+              "op": "relative_offset_branch",
+              "target": "menh",
+              "starIds": [
+                "loc_ton",
+                "hoa_loc"
+              ],
+              "offset": 1,
+              "quantifier": "any"
+            }
+          ]
+        },
+        "exclusion": null
+      },
+      "W1_QUANSHU_MA_AN_MENH_MINUS1": {
+        "profileId": "W1_QUANSHU_MA_AN_MENH_MINUS1",
+        "profileStatus": "HELD_PENDING_CW62_OWNER_ADJUDICATION",
+        "evidenceRef": "W1 卷二 定貴局 馬前有祿印星同宮是也 (-1 CCW)",
+        "conditionDescription": "Reading A2 (-1 CCW): Thiên Mã + Thiên Tướng in Mệnh, Lộc Tồn/Hóa Lộc at Mệnh -1.",
+        "condition": {
+          "op": "and",
+          "items": [
+            {
+              "op": "stars_in_zone",
+              "target": "menh",
+              "starIds": [
+                "thien_ma",
+                "thien_tuong"
+              ],
+              "at": "target",
+              "quantifier": "all"
+            },
+            {
+              "op": "relative_offset_branch",
+              "target": "menh",
+              "starIds": [
+                "loc_ton",
+                "hoa_loc"
+              ],
+              "offset": -1,
+              "quantifier": "any"
+            }
+          ]
+        },
+        "exclusion": null
+      },
+      "W1_CANDIDATE_MA_MENH_AN_LOC_PLUS1": {
+        "profileId": "W1_CANDIDATE_MA_MENH_AN_LOC_PLUS1",
+        "profileStatus": "HELD_PENDING_CW62_OWNER_ADJUDICATION",
+        "evidenceRef": "W1 卷二 定貴局 (candidate/POS-1 syntactic branch: Ma@Menh, [Loc+An]@+1)",
+        "conditionDescription": "Reading B1 (+1 CW): Thiên Mã in Mệnh, Thiên Tướng + Lộc Tồn/Hóa Lộc co-resident at Mệnh +1.",
+        "condition": {
+          "op": "and",
+          "items": [
+            {
+              "op": "stars_in_zone",
+              "target": "menh",
+              "starIds": [
+                "thien_ma"
+              ],
+              "at": "target",
+              "quantifier": "all"
+            },
+            {
+              "op": "relative_offset_branch",
+              "target": "menh",
+              "starIds": [
+                "thien_tuong"
+              ],
+              "offset": 1,
+              "quantifier": "all"
+            },
+            {
+              "op": "relative_offset_branch",
+              "target": "menh",
+              "starIds": [
+                "loc_ton",
+                "hoa_loc"
+              ],
+              "offset": 1,
+              "quantifier": "any"
+            }
+          ]
+        },
+        "exclusion": null
+      },
+      "W1_CANDIDATE_MA_MENH_AN_LOC_MINUS1": {
+        "profileId": "W1_CANDIDATE_MA_MENH_AN_LOC_MINUS1",
+        "profileStatus": "HELD_PENDING_CW62_OWNER_ADJUDICATION",
+        "evidenceRef": "W1 卷二 定貴局 (candidate CCW branch: Ma@Menh, [Loc+An]@-1)",
+        "conditionDescription": "Reading B2 (-1 CCW): Thiên Mã in Mệnh, Thiên Tướng + Lộc Tồn/Hóa Lộc co-resident at Mệnh -1.",
+        "condition": {
+          "op": "and",
+          "items": [
+            {
+              "op": "stars_in_zone",
+              "target": "menh",
+              "starIds": [
+                "thien_ma"
+              ],
+              "at": "target",
+              "quantifier": "all"
+            },
+            {
+              "op": "relative_offset_branch",
+              "target": "menh",
+              "starIds": [
+                "thien_tuong"
+              ],
+              "offset": -1,
+              "quantifier": "all"
+            },
+            {
+              "op": "relative_offset_branch",
+              "target": "menh",
+              "starIds": [
+                "loc_ton",
+                "hoa_loc"
+              ],
+              "offset": -1,
+              "quantifier": "any"
             }
           ]
         },
@@ -3490,7 +3677,7 @@ export const FORMATION_DEFINITIONS_DISPUTED_24 = deepFreeze([
     "conflictHold": {
       "decided": false,
       "disputed": true,
-      "reason": "SCHOOL_DISAGREEMENT_UNRESOLVED"
+      "reason": "CW62_SEATING_AND_DIRECTION_DISPUTE_UNRESOLVED"
     },
     "governance": {
       "sourceAuthentication": "UNRESOLVED",
@@ -3545,13 +3732,12 @@ export const FORMATION_DEFINITIONS_DISPUTED_24 = deepFreeze([
                   "quantifier": "all"
                 },
                 {
-                  "op": "stars_in_zone",
-                  "target": "menh",
+                  "op": "tu_hoa",
                   "starIds": [
                     "hoa_loc"
                   ],
-                  "at": "nhi_hop",
-                  "quantifier": "all"
+                  "target": "menh",
+                  "at": "nhi_hop"
                 }
               ]
             },
@@ -3559,13 +3745,12 @@ export const FORMATION_DEFINITIONS_DISPUTED_24 = deepFreeze([
               "op": "and",
               "items": [
                 {
-                  "op": "stars_in_zone",
-                  "target": "menh",
+                  "op": "tu_hoa",
                   "starIds": [
                     "hoa_loc"
                   ],
-                  "at": "target",
-                  "quantifier": "all"
+                  "target": "menh",
+                  "at": "target"
                 },
                 {
                   "op": "stars_in_zone",
@@ -3629,14 +3814,17 @@ export const FORMATION_DEFINITIONS_DISPUTED_24 = deepFreeze([
     "classicalTitleZh": "日月夾財",
     "cohort": "DISPUTED_DUAL_PROFILE_24",
     "anchors": [
-      "menh"
+      "menh",
+      "tai_bach"
     ],
     "disputeClassification": "AUSPICIOUS_WEALTH_OR_POWER",
     "hedgingRequired": false,
     "disputeAxes": [
       "dingjuC_vu_khuc_flank_vs_tongyuanH_thien_phu_mui_tai"
     ],
-    "requiredNewOps": [],
+    "requiredNewOps": [
+      "relative_offset_branch"
+    ],
     "d2DecisionQuestions": [
       "Preserve both W1 witnesses separately (dingju_C Vũ Khúc flank `14400` vs tongyuan_H Thiên Phủ Tài Mùi `2880`)?"
     ],
@@ -3644,7 +3832,7 @@ export const FORMATION_DEFINITIONS_DISPUTED_24 = deepFreeze([
       "W1_QUANSHU": {
         "profileId": "W1_QUANSHU",
         "profileStatus": "DUAL_W1_HOST_ROUTES",
-        "evidenceRef": "W1 dingju_C:29; W1 tongyuan_H:53; W1 太微賦",
+        "evidenceRef": "W1 dingju_C:29; W1 tongyuan_H:53; Thái Vi Phú w1_gusui_G:210",
         "conditionDescription": "Route A (dingju_C:29): Vũ Khúc in Mệnh/Tài Bạch flanked by Nhật+Âm (`14400`). Route B (tongyuan_H:53): Tài Bạch at Mùi holding Thiên Phủ flanked by Sun(Ngọ)+Moon(Thân) (`2880`, invariant 100% whenever Phủ sits at Mùi).",
         "condition": {
           "op": "or",
@@ -3952,10 +4140,178 @@ export const SHARED_REACHABLE_NATAL_FORMATION_SUMMARY = deepFreeze({
     netting: false,
 });
 
+export const FORMATION_DEFINITIONS_PHASE5B_MING_W1 = deepFreeze([
+  {
+    "definitionId": "W3-W1-COMBO_57",
+    "formationId": "combo_57",
+    "candidateId": "W4-W1-combo_57",
+    "researchSpecId": "RESEARCH-SPEC-combo_57",
+    "name": "Không Kiếp Giáp Mệnh (Minh W1)",
+    "classicalTitleZh": "劫空夾命（夾敗格）",
+    "usage": "source_bound",
+    "cohort": "PHASE5B_MING_W1",
+    "anchors": [
+      "menh"
+    ],
+    "source": {
+      "researchId": "combo_57",
+      "sourceId": "W1-MING-W1",
+      "editionId": "w1_shisi_A",
+      "locator": "w1_shisi_A.txt:L30-34",
+      "spanFile": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+      "passageDigest": "5b60ded0d2f869654cec537b6b12257e69a851c425efa407a01ceec878cbdee3",
+      "decisionFile": "docs/planning/adoption/contracts-2026-12-16/DECISION_CONTRACT_SCOPE006_FORM_V2.md",
+      "literal": [
+        "論夾敗格者有三有劫空夾命有火鈴夾命有羊陀夾命如命嫌化忌又兼此三夾者為之夾敗"
+      ]
+    },
+    "requiredNewExtensions": [
+      "EXT-08-tu_hoa_on_star"
+    ],
+    "contractPrerequisites": [
+      "MDC-SCOPE006-FORM/2#S6-D3-NATAL (5-profile unanimous natal Hoa Ky @ Menh)",
+      "MDC-SCOPE006-FORM/2#S6-D2P8-OPS",
+      "Ming W1 cross-school source-bound definition separate from Tan Bien (FD-P57)"
+    ],
+    "condition": {
+      "op": "and",
+      "items": [
+        {
+          "op": "flank_split",
+          "target": "menh",
+          "starIds": [
+            "dia_khong",
+            "dia_kiep"
+          ]
+        },
+        {
+          "op": "tu_hoa",
+          "starIds": [
+            "hoa_ky"
+          ],
+          "target": "menh",
+          "at": "target"
+        }
+      ]
+    },
+    "exclusion": null,
+    "conflictHold": {
+      "decided": false,
+      "disputed": false,
+      "reason": null
+    },
+    "governance": {
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "editorialRelease": "WITHHELD",
+      "promotedToCatalog": false,
+      "expertVerified": false,
+      "interpretationAllowed": false
+    }
+  },
+  {
+    "definitionId": "W3-W1-COMBO_58",
+    "formationId": "combo_58",
+    "candidateId": "W4-W1-combo_58",
+    "researchSpecId": "RESEARCH-SPEC-combo_58",
+    "name": "Kình Đà Giáp Mệnh (Minh W1)",
+    "classicalTitleZh": "羊陀夾命（夾敗格）",
+    "usage": "source_bound",
+    "cohort": "PHASE5B_MING_W1",
+    "anchors": [
+      "menh"
+    ],
+    "source": {
+      "researchId": "combo_58",
+      "sourceId": "W1-MING-W1",
+      "editionId": "w1_shisi_B",
+      "locator": "w1_shisi_B.txt:L26-30",
+      "spanFile": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_B.txt",
+      "passageDigest": "f89951e7c107142f30daa6778836b2c64da6bdfeb3ba5e977234c8c380f94bad",
+      "decisionFile": "docs/planning/adoption/contracts-2026-12-16/DECISION_CONTRACT_SCOPE006_FORM_V2.md",
+      "literal": [
+        "論夾敗格者有三有劫空夾命有火鈴夾命有羊陀夾命如命嫌化忌又兼此三夾者為之夾敗惟祿存在命廟旺兼有吉星而羊陀夾者亦吉"
+      ]
+    },
+    "requiredNewExtensions": [
+      "EXT-08-tu_hoa_on_star"
+    ],
+    "contractPrerequisites": [
+      "MDC-SCOPE006-FORM/2#S6-D3-NATAL (5-profile unanimous natal Hoa Ky @ Menh)",
+      "MDC-SCOPE006-FORM/2#S6-D1-MENH (Loc Ton M/V brightness exception)",
+      "MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE (undefined_set 吉星)",
+      "Ming W1 source-bound definition separate from FD-P58"
+    ],
+    "condition": {
+      "op": "and",
+      "items": [
+        {
+          "op": "flank_split",
+          "target": "menh",
+          "starIds": [
+            "kinh_duong",
+            "da_la"
+          ]
+        },
+        {
+          "op": "tu_hoa",
+          "starIds": [
+            "hoa_ky"
+          ],
+          "target": "menh",
+          "at": "target"
+        }
+      ]
+    },
+    "exclusion": {
+      "op": "and",
+      "items": [
+        {
+          "op": "stars_in_zone",
+          "target": "menh",
+          "starIds": [
+            "loc_ton"
+          ],
+          "at": "target",
+          "quantifier": "all"
+        },
+        {
+          "op": "brightness",
+          "target": "menh",
+          "starId": "loc_ton",
+          "grade": "M|V"
+        },
+        {
+          "op": "undefined_set",
+          "label": "cát tinh (吉星)",
+          "evidenceRef": "w1_shisi_B.txt:L27-28 (auspicious stars alongside Loc Ton M/V)"
+        }
+      ]
+    },
+    "conflictHold": {
+      "decided": false,
+      "disputed": false,
+      "reason": null
+    },
+    "governance": {
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "editorialRelease": "WITHHELD",
+      "promotedToCatalog": false,
+      "expertVerified": false,
+      "interpretationAllowed": false
+    }
+  }
+]);
+export const FORMATION_DEFINITIONS_MING_W1_ADDITIVE = FORMATION_DEFINITIONS_PHASE5B_MING_W1;
+
 const DEF_BY_KEY = new Map();
 for (const def of FORMATION_DEFINITIONS_W1_EXT_33) {
     DEF_BY_KEY.set(def.definitionId, def);
     DEF_BY_KEY.set(def.formationId, def);
+}
+for (const def of FORMATION_DEFINITIONS_PHASE5B_MING_W1) {
+    DEF_BY_KEY.set(def.definitionId, def);
 }
 const TEMPORAL_BY_ID = new Map(TEMPORAL_D7_ISOLATED_FORMATIONS_9.map((t) => [t.formationId, t]));
 const EXCLUDED_BY_ID = new Map(EXCLUDED_DEPRECATED_UNREACHABLE_FORMATIONS_7.map((e) => [e.formationId, e]));
@@ -4109,21 +4465,32 @@ function isD3UnanimousNatalHoaLocActive(options) {
     return options?.d3TuHoaActive === true;
 }
 
+function isD3AllTuHoaUnanimousActive(options) {
+    return options?.d3AllTuHoaUnanimousActive === true;
+}
+
+const AUDITED_EXT_PREFIXES = ['EXT-01', 'EXT-04', 'EXT-07', 'EXT-08'];
+function isAuditedExtensionKey(extKey) {
+    if (typeof extKey !== 'string' || extKey.length === 0) return false;
+    return AUDITED_EXT_PREFIXES.some((prefix) => extKey === prefix || extKey.startsWith(`${prefix}-`));
+}
+
 /**
- * Resolves a tu_hoa star slot strictly fail-closed:
- * - Requires options.d3TuHoaActive === true (representing active MDC-D3-TUHOA/1#OD-D3-TUHOA-AB).
- * - Permits ONLY unanimous natal hoa_loc across all registered D3_PROFILE_ORDER profiles.
- * - Any other tu_hoa slot (hoa_quyen, hoa_khoa, hoa_ky) or disputed/unpinned profile fails closed UNRESOLVED.
+ * Resolves a tu_hoa star slot strictly fail-closed across all 5 registered D3_PROFILE_ORDER profiles:
+ * - Requires options.d3AllTuHoaUnanimousActive === true (for all 4 slots under S6-D3-NATAL) OR options.d3TuHoaActive === true (hoa_loc only).
+ * - Disputed cells (e.g. Canh Khoa/Ky, Tan Quyen, Nham Khoa) fail closed UNRESOLVED (D3_PROFILE_DISAGREEMENT / TU_HOA_PROFILE_DEPENDENT).
  */
-function resolveUnanimousNatalTuHoa(huaSlot, chart, options, pathStr) {
-    if (!isD3UnanimousNatalHoaLocActive(options)) {
+export function resolveD3FiveProfileUnanimousCarrier(huaSlot, chart, options, pathStr = '$') {
+    const allActive = isD3AllTuHoaUnanimousActive(options);
+    const locOnlyActive = isD3UnanimousNatalHoaLocActive(options);
+    if (!allActive && !locOnlyActive) {
         return {
             ok: false,
             blocked: { leafPath: pathStr, operand: huaSlot, reasonCode: 'BLOCKED_OPERAND:tu_hoa', contractId: D3_CONTRACT },
             reasonCode: 'BLOCKED_OPERAND:tu_hoa',
         };
     }
-    if (huaSlot !== 'hoa_loc') {
+    if (!allActive && huaSlot !== 'hoa_loc') {
         return {
             ok: false,
             blocked: { leafPath: pathStr, operand: huaSlot, reasonCode: 'D3_NON_LOC_NOT_AUTHORIZED', contractId: D3_CONTRACT },
@@ -4166,13 +4533,18 @@ function resolveUnanimousNatalTuHoa(huaSlot, chart, options, pathStr) {
     }
     const distinct = [...new Set(carriers)];
     if (distinct.length !== 1) {
+        const code = allActive ? 'D3_PROFILE_DISAGREEMENT' : 'TU_HOA_PROFILE_DEPENDENT';
         return {
             ok: false,
-            blocked: { leafPath: pathStr, operand: huaSlot, reasonCode: 'TU_HOA_PROFILE_DEPENDENT', contractId: D3_CONTRACT },
-            reasonCode: 'TU_HOA_PROFILE_DEPENDENT',
+            blocked: { leafPath: pathStr, operand: huaSlot, reasonCode: code, contractId: D3_CONTRACT },
+            reasonCode: code,
         };
     }
-    return { ok: true, carrierId: distinct[0] };
+    return { ok: true, carrierId: distinct[0], byProfile };
+}
+
+function resolveUnanimousNatalTuHoa(huaSlot, chart, options, pathStr) {
+    return resolveD3FiveProfileUnanimousCarrier(huaSlot, chart, options, pathStr);
 }
 
 function placedAtBranches(chart, starId) {
@@ -4329,6 +4701,20 @@ function evalNode(node, ctx, options, pathStr, state, depth) {
         return astLimitExceeded(pathStr);
     }
     const { op } = node;
+    const usesThanTarget = node.target === 'than'
+        || node.palaceA === 'than'
+        || node.palaceB === 'than'
+        || (Array.isArray(node.targets) && node.targets.includes('than'))
+        || (Array.isArray(node.palaces) && node.palaces.includes('than'));
+    if (usesThanTarget && options?.ext01ThanActive !== true) {
+        return {
+            status: U,
+            matched: [],
+            missing: [],
+            blocked: [{ leafPath: pathStr, operand: 'than', reasonCode: 'BLOCKED_OPERAND:than', contractId: 'MDC-SCOPE006-FORM/2#S6-D2P8-OPS' }],
+            reasonCode: 'BLOCKED_OPERAND:than',
+        };
+    }
     if (op === 'and') {
         if (node.items !== undefined && !Array.isArray(node.items)) {
             return { status: U, matched: [], missing: [], blocked: [{ leafPath: pathStr, operand: 'node', reasonCode: 'INVALID_NODE' }], reasonCode: 'INVALID_NODE' };
@@ -4616,7 +5002,7 @@ function evalNode(node, ctx, options, pathStr, state, depth) {
     if (op === 'relative_offset_branch') {
         const p = resolveTargetPalace(ctx.chart, node.target);
         if (!p) return { status: U, matched: [], missing: [{ leafPath: pathStr, operand: String(node.target), reasonCode: 'FUNCTION_PALACE_UNKNOWN' }], blocked: [], reasonCode: 'FUNCTION_PALACE_UNKNOWN' };
-        if (!Number.isInteger(node.offset) || node.offset < -11 || node.offset > 11) {
+        if (!Number.isInteger(node.offset) || node.offset < -11 || node.offset > 11 || node.offset === 0) {
             return { status: U, matched: [], missing: [], blocked: [{ leafPath: pathStr, operand: String(node.offset), reasonCode: 'INVALID_OFFSET' }], reasonCode: 'INVALID_OFFSET' };
         }
         const targetBranch = wrapIndex(Number(p.branchId) + node.offset);
@@ -4758,7 +5144,7 @@ function evalNode(node, ctx, options, pathStr, state, depth) {
         }
         return evalStarsInBranches(branches, [res.carrierId], 'all', ctx, options, pathStr);
     }
-    return { status: U, matched: [], missing: [], blocked: [{ leafPath: pathStr, operand: op, reasonCode: 'UNKNOWN_OP' }], reasonCode: 'UNKNOWN_OP' };
+    return { status: U, matched: [], missing: [], blocked: [{ leafPath: pathStr, operand: op, reasonCode: `BLOCKED_OPERAND:${op}` }], reasonCode: `BLOCKED_OPERAND:${op}` };
 }
 
 /**
@@ -4873,7 +5259,32 @@ export function evaluateW1ExtFormation(idOrFormationId, chartOrHandle, options =
 
     const extCtx = resolveExtAstContext(chartOrHandle, options);
 
-    if (def.cohort === 'SAFE_GATED_9') {
+    const unlistedExtensions = [
+        ...(Array.isArray(def.requiredNewExtensions) ? def.requiredNewExtensions : []),
+        ...(typeof options?.extensionKey === 'string' ? [options.extensionKey] : []),
+    ].filter((k) => !isAuditedExtensionKey(k));
+    if (unlistedExtensions.length > 0) {
+        const reasonCodes = unlistedExtensions.map((k) => `BLOCKED_OPERAND:${k}`);
+        return deepFreeze({
+            schema: FORMATION_CATALOG_W1_EXT_SCHEMA,
+            definitionId: def.definitionId,
+            formationId: def.formationId,
+            name: def.name,
+            cohort: def.cohort,
+            anchors: def.anchors,
+            status: 'UNRESOLVED',
+            matchedFacts: [],
+            missingFacts: [],
+            blockedOperands: unlistedExtensions.map((k) => ({ leafPath: '$', operand: k, reasonCode: `BLOCKED_OPERAND:${k}` })),
+            reasonCodes: [...new Set(reasonCodes)],
+            conflictHold: def.conflictHold ?? { decided: false, disputed: false, reason: 'BLOCKED_UNLISTED_EXTENSION' },
+            interpretationAllowed: false,
+            scoring: 'NONE',
+            netting: false,
+        });
+    }
+
+    if (def.cohort === 'SAFE_GATED_9' || def.cohort === 'PHASE5B_MING_W1') {
         const condRes = evaluateExtAstTree(def.condition, chartOrHandle, options, extCtx);
         const exclRes = def.exclusion ? evaluateExtAstTree(def.exclusion, chartOrHandle, options, extCtx) : null;
         const status = triToFormationStatus(condRes, exclRes);
@@ -4932,7 +5343,10 @@ export function evaluateW1ExtFormation(idOrFormationId, chartOrHandle, options =
 
     const uniqStatuses = [...new Set(statuses)];
     let status;
-    if (uniqStatuses.length === 1 && uniqStatuses[0] === 'DOES_NOT_APPLY') {
+    if (def.definitionId === 'W3-DISP-22-DINGGUI_08' && options?.cw62Adjudicated !== true) {
+        status = uniqStatuses.length === 1 && uniqStatuses[0] === 'DOES_NOT_APPLY' ? 'DOES_NOT_APPLY' : 'UNRESOLVED';
+        if (status === 'UNRESOLVED') reasonCodes.push('CW62_OWNER_ADJUDICATION_REQUIRED');
+    } else if (uniqStatuses.length === 1 && uniqStatuses[0] === 'DOES_NOT_APPLY') {
         status = 'DOES_NOT_APPLY';
     } else if (statuses.includes('APPLIES') && (statuses.includes('DOES_NOT_APPLY') || statuses.includes('EXCLUDED'))) {
         status = 'CONTESTED';

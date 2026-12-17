@@ -8,8 +8,8 @@
   "about": "Phase 3.1/3.2 formation release-preparation package for W3-GATED-02-COMBO_44 (Đế Ngộ Hung Đồ, candidate RF-P1-combo_44, BUCKET_B). WITHHELD and INERT until applicable domain authority wiring and an independent registered AI editorial review (b3-release-policy/3 carbon-high-editorial) approve the exact contentDigest.",
   "author": {
     "kind": "ai-agent",
-    "agent": "antigravity-anti2",
-    "model": "gemini-4-argon-high"
+    "agent": "antigravity-anti1-carbon",
+    "model": "gemini-4-carbon-high"
   },
   "definitionRef": {
     "definitionId": "W3-GATED-02-COMBO_44",
@@ -29,7 +29,20 @@
       "fullFileSha256": "61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e",
       "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
       "original": "6 紫微權祿遇羊陀雖獲吉而無道〔為人心術不正〕",
-      "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, Thông Huyền Phú, Đế Ngộ Hung Đồ)",
+      "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, quyển 5, mục Luận chư tinh đồng vị viên)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-TAIWEI-G-217-218",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+      "startLine": 217,
+      "endLine": 218,
+      "sha256": "b8d78626890f958b2121552c1473fd3c50b19f1d54134d58c1e16de462085d79",
+      "fullFileSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "8 破軍暗曜同鄉水中作塚祿居奴僕縱有官也奔馳帝遇凶\n9 徒雖獲吉而無道帝坐金車則曰金轝捧節福安文曜謂之",
+      "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, quyển 1, Thái Vi Phú: Đế ngộ hung đồ tuy hoạch cát nhi vô đạo)",
       "sourceAuthentication": "UNRESOLVED",
       "rights": "UNRESOLVED"
     },
@@ -84,39 +97,41 @@
       "passageDigest": "cbe4bd5021de1b5ee8a7e715d615a4f0c5d8ee8564a97d32e52bb74b15fc832b",
       "definitionDigestV1": "6fd0861b1c04743166cb6265e48bca501464c9e1ece89eaf1bb285efd1ef10be",
       "comparativeWitnesses": [],
-      "editorialVersion": "p3-w1-combo-44-de-ngo-hung-do-vi/1",
+      "editorialVersion": "p3-w1-combo-44-de-ngo-hung-do-vi/2",
       "servedUnder": {
         "decisions": [
           "MDC-D2/1#D2-DIGEST",
           "MDC-D2/1#D2-STRUCT",
           "MDC-D2/1#D2-UNIT",
-          "SCOPE-006#D3-TU-HOA-ON-STAR"
+          "MDC-SCOPE006-FORM/2#S6-D2P8-OPS",
+          "MDC-SCOPE006-FORM/2#S6-D3-NATAL"
         ],
         "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c"
       },
       "editorial": {
         "paragraphs": [
-          "Theo cổ văn Tử Vi Đẩu Số Toàn Thư, khi Tử Vi tọa thủ tại cung Mệnh có Quyền hoặc Lộc đi kèm nhưng lại gặp Kình Dương và Đà La hội chiếu thì gọi là cách Đế Ngộ Hung Đồ; sách chép tuy có thể thu được điều cát lợi nhưng thiếu đạo đức chính trực, tâm thuật bất chính."
+          "Theo quyển năm mục Luận chư tinh đồng vị viên và quyển một Thái Vi Phú trong Tử Vi Đẩu Số Toàn Thư, khi Tử Vi tọa thủ tại cung Mệnh đi cùng Quyền hoặc Lộc nhưng lại gặp cả Kình Dương và Đà La hội chiếu thì thành cách Đế Ngộ Hung Đồ: dù vẫn thu được cái lợi cát tường bề ngoài nhưng thiếu đạo nghĩa, lời chú cổ văn phê là tâm thuật bất chính."
         ],
-        "conditionVi": "Cách này áp dụng khi Tử Vi tọa thủ tại cung Mệnh có Hóa Quyền hoặc Hóa Lộc tại cung Mệnh, đồng thời gặp cả Kình Dương và Đà La trong tam phương tứ chính của cung Mệnh. Các biến thể mở rộng thêm các sao khác ở truyền bản hiện đại được giữ tách biệt.",
-        "exclusionVi": "Đoạn nguồn cổ văn không nêu điều kiện miễn trừ hay cứu giải riêng nào; các trạng thái biến cách hoặc cứu giải hiện chưa được xác định từ đoạn nguồn này.",
-        "cautionVi": "Đây là lời phê bình về đạo đức và hành xử theo cổ văn Tử Vi Đẩu Số Toàn Thư, hoàn toàn không phải lời phán xét hay khẳng định chắc chắn về nhân cách của một cá nhân cụ thể.",
-        "detailVi": "Đoạn Thông Huyền Phú và Cốt Tủy Phú trong Tử Vi Đẩu Số Toàn Thư đều mô tả nghịch lý của cách Đế Ngộ Hung Đồ: Tử Vi vốn là đế tinh gặp Quyền Lộc có thể đạt thành quả cát lợi, nhưng khi bị Kình Dương và Đà La vây hội thì cổ văn phê rằng tuy đắc cát mà vô đạo, tâm thuật không ngay thẳng. Nguyên nghĩa sắc bén này được bảo toàn trung thực mà không làm nhẹ đi.",
+        "conditionVi": "Cách này áp dụng theo biểu thức cấu trúc hiện hành khi Tử Vi tọa thủ tại cung Mệnh, bản thân sao Tử Vi mang Hóa Quyền hoặc Hóa Lộc theo can năm sinh, đồng thời hội đủ cả Kình Dương và Đà La trong vùng tam phương tứ chính của cung Mệnh. Xét trên năm bảng Tứ Hóa bản mệnh trong hệ thống, Tử Vi Hóa Quyền ở tuổi Nhâm là đồng thuận tuyệt đối cả năm bảng (hội đủ Kình Đà khi Mệnh lập tại Ngọ hoặc Thìn), còn Tử Vi không tự mang Hóa Lộc ở can năm nào; mọi trường hợp phát sinh bất đồng bảng Tứ Hóa quyết định đều phải giữ trạng thái chưa xác định theo nguyên tắc S6-D3-NATAL.",
+        "exclusionVi": "Hai đoạn nguồn quyển năm mục Luận chư tinh đồng vị viên và quyển một Thái Vi Phú không ghi điều kiện miễn trừ hay cứu giải riêng; cách đọc mở rộng chữ Quyền Lộc sang hội sao Hóa Quyền hoặc Hóa Lộc của chính tinh khác chưa được gộp vào biểu thức gắn trực tiếp trên Tử Vi này.",
+        "cautionVi": "Đây là lời nhận định đạo đức và khí chất theo phú cổ Tử Vi Đẩu Số Toàn Thư, hoàn toàn không phải phán xét nhân phẩm cố định hay kết luận về hành vi của một cá nhân cụ thể.",
+        "detailVi": "Câu phú Tử Vi Quyền Lộc ngộ Dương Đà, tuy hoạch cát nhi vô đạo kèm tiểu chú vi nhân tâm thuật bất chính nằm ở quyển năm mục Luận chư tinh đồng vị viên, còn tên gọi Đế ngộ hung đồ tuy hoạch cát nhi vô đạo xuất hiện trực tiếp tại Thái Vi Phú ở quyển một Tử Vi Đẩu Số Toàn Thư. Hai câu bổ trợ nhau để chỉ hiện tượng biến chất về mặt đạo lý: mặt lợi lộc hay quyền thế không bị xóa bỏ, song sự xâm nhập đồng thời của Kình Dương và Đà La khiến cách cục mang sắc thái bất chính, vì vậy hệ thống giữ nguyên cả hai chiều nghĩa mà không cộng trừ điểm số.",
         "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh và đứng độc lập song song với các lời luận đơn tinh của Tử Vi, Kình Dương, Đà La khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
-        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, mục Thông Huyền Phú và Cốt Tủy Phú, cách Đế Ngộ Hung Đồ).",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, quyển 1 Thái Vi Phú và quyển 5 mục Luận chư tinh đồng vị viên, câu Tử Vi Quyền Lộc ngộ Dương Đà / Đế ngộ hung đồ).",
         "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
       },
       "sentenceMap": [
         {
           "field": "paragraphs",
-          "sha256": "851b97c80f2e43daee012a41978a91d6322a9a3abce98165e3fa84cfe389df24",
+          "sha256": "5df3cbbe708cfe70472a13155ce835e495d6e922d3dd8b01aedde33e631faab1",
           "sourceIds": [
-            "W1-TONGYUAN-D-40"
+            "W1-TONGYUAN-D-40",
+            "W1-TAIWEI-G-217-218"
           ]
         },
         {
           "field": "conditionVi",
-          "sha256": "961a6134da8113c2cde4fcaf9cec6b1aa347c418f0e5b8b89a825af57063b506",
+          "sha256": "aebe54e4f3770d4c354825285f487ca2b90c68073d2077508bdebcf27a5bfe4a",
           "sourceIds": [
             "W1-TONGYUAN-D-40",
             "D2-CONTRACT"
@@ -124,14 +139,15 @@
         },
         {
           "field": "exclusionVi",
-          "sha256": "f9b29798cf6511ded583e5620185a160137dcabd3f50df6870ec422171af5dc2",
+          "sha256": "a0b513605953beaacb503a8944a56de679468336b428418efad9ed57c55bc5d8",
           "sourceIds": [
-            "W1-TONGYUAN-D-40"
+            "W1-TONGYUAN-D-40",
+            "W1-TAIWEI-G-217-218"
           ]
         },
         {
           "field": "cautionVi",
-          "sha256": "6675f4a79fb04a085f20869ee220b4305c39581b6a4c00e329a7f1ad1c2c2058",
+          "sha256": "e7c6f01da823516a69973a0c47a9e1238aa1275eb713232c9da4d2e88a1b45e5",
           "sourceIds": [
             "W1-TONGYUAN-D-40",
             "EDITORIAL-POLICY"
@@ -139,9 +155,10 @@
         },
         {
           "field": "detailVi",
-          "sha256": "86b9783429a81b490f03905a941bc3b9ae9175897f3917c6ce82a2a7d349698a",
+          "sha256": "ebef6219eeaf16caee8a62f42be08da3fec74ed8793368ff0d3453d0942d938e",
           "sourceIds": [
-            "W1-TONGYUAN-D-40"
+            "W1-TONGYUAN-D-40",
+            "W1-TAIWEI-G-217-218"
           ]
         },
         {
@@ -155,9 +172,10 @@
         },
         {
           "field": "attributionVi",
-          "sha256": "aaf9405182014565b630b97a1f580bb0559687d76715eec8801eb09435772f47",
+          "sha256": "8012c77bdae6200139e09aa5e9073a4d15970319a540f7ce76b8f22772b00bd6",
           "sourceIds": [
-            "W1-TONGYUAN-D-40"
+            "W1-TONGYUAN-D-40",
+            "W1-TAIWEI-G-217-218"
           ]
         },
         {

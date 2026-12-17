@@ -44,6 +44,13 @@ test('original 2 registrations preserve all 62 predecessor identities, digests, 
 });
 
 test('accepted main 127 rows and eight source-bound additions (seven now released, Phá Toái withheld) retain exact current merge parity',()=>{
+ // OD-CU-MON-TU-TUC-RETIRE-01 subtractively withholds P2:cu_mon:tu_tuc:1 once P2:cu_mon:tu_tuc:2 is released, without changing its ledger/packet row.
+ const retiredId='v3u-UDI6Y3VfbW9uOnR1X3R1Yzox',successorId='v3u-UDI6Y3VfbW9uOnR1X3R1Yzoy';
+ assert.deepEqual(artifact.candidates.find(c=>c.candidateId===retiredId),{candidateId:retiredId,publication:'withheld'});
+ assert.equal(artifact.candidates.find(c=>c.candidateId===successorId)?.publication,'released');
+ // M3:menh:that_sat:19 was replaced in place by its isolated successor (OD-THAT-SAT-19-ISOLATED-01) outside REVISIONS-*.
+ const thatSat19Id='v3u-TTM6bWVuaDp0aGF0X3NhdDoxOQ';
+ assert.equal(JSON.parse(raw.packet).records.find(r=>r.starId===thatSat19Id)?.contentDigest,'fbcde21cba9928c4701e41e85889077dc4fe5297156273c81e62b885cba8445f');
  assertCurrentSupportingMerge(root,raw,artifact);
 });
 

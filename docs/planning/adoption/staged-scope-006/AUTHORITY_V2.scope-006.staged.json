@@ -1,0 +1,45 @@
+{
+  "schema": "b3.domain-authority-v2-scope-extension/1",
+  "lane": "AUTHORITY_V2",
+  "purpose": "STAGED pre-adoption Scope-006 extension template atop AUTHORITY_V2.scope-005.json (sha256 7250ac801a3287b660cc5080c5c94d1340ba3190f262f30df81b73c92a271577); matches parseV2ScopeExtension exact keys and stays INERT until explicit Owner instruction, Adoption PR A copy to docs/planning/adoption/v2/AUTHORITY_V2.scope-006.json, and Base-Move PR B advance.",
+  "extendsGenesisSha256": "a5509d0bb6e794a1ee69f8691966c04a4036936c543c29a3e5c79bbe72427b2e",
+  "ownerInstruction": {
+    "decisionId": "OD-DOM-PHASE5-SCOPE006-01",
+    "url": "<OWNER_COMMENT_URL_OR_DECISION_PR_PLACEHOLDER: awaiting explicit Owner comment / merge>",
+    "verbatim": "<OWNER_VERBATIM_PLACEHOLDER: paste exact Owner approval comment or review body before copying to v2/AUTHORITY_V2.scope-006.json>",
+    "recordedBy": "STAGED_AWAITING_OWNER_ADOPTION (template prepared by Antigravity Gemini 4 Carbon High under Anti1 Phase 5C)"
+  },
+  "contracts": [
+    {
+      "contractId": "MDC-SCOPE006-FORM/2",
+      "decisions": [
+        "S6-D2P3-EXT",
+        "S6-D2P5-HOIHOP",
+        "S6-D2P7-PREFACE",
+        "S6-D2P8-OPS",
+        "S6-D1-MENH",
+        "S6-D3-NATAL",
+        "S6-SP01-KONG",
+        "S6-EXT07-OFFSET"
+      ]
+    },
+    {
+      "contractId": "MDC-D4-SUMMARY/1",
+      "decisions": [
+        "D4-SUMMARY-V1"
+      ]
+    },
+    {
+      "contractId": "MDC-D5-MENH-STRUCT/1",
+      "decisions": [
+        "D5-MENH-STRUCT-V1"
+      ]
+    },
+    {
+      "contractId": "MDC-D7-ASSESS/1",
+      "decisions": [
+        "D7-ASSESS-V1"
+      ]
+    }
+  ]
+}

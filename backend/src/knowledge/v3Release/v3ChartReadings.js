@@ -18,17 +18,43 @@ export function releasedChartReadings(input,runtime=defaultV3Release){
   const cleanInput={...input,name:''};
   const cast=normalizedChartCastOf(cleanInput),chart=cast?.chart;if(!chart?.ok)return response('not_evaluable');
   const preparedChart=typeof runtime.prepareCast==='function'?runtime.prepareCast(cast):null;
+  const formationPeersByPalace=new Map();
+  if(typeof runtime.authorizedFormationSelections==='function'){
+   for(const sel of runtime.authorizedFormationSelections()){
+    if(!sel?.palaceId||!sel?.starId)continue;
+    let set=formationPeersByPalace.get(sel.palaceId);
+    if(!set){set=new Set();formationPeersByPalace.set(sel.palaceId,set);}
+    set.add(sel.starId);
+   }
+  }
   let released=false,unknown=false;
   const palaces=PALACE_FUNCTION_ORDER.map(palaceId=>{
    const palace=chart.palaces.find(p=>p.functionId===palaceId);
    if(!palace)throw Error('INVALID_CHART');
    const readings=[];
-   for(const star of palace.stars.filter(s=>s.category==='chinh_tinh')){
+   const seenStarIds=new Set();
+   const evaluateStar=(starId,formationPeerOnly=false)=>{
+    if(seenStarIds.has(starId))return;
+    seenStarIds.add(starId);
     const item=typeof runtime.interpretCast==='function'
-     ?runtime.interpretCast(cast,conversion.calendar.certainty,{starId:star.starId,palaceId},preparedChart)
-     :runtime.interpret(cleanInput,{starId:star.starId,palaceId});
+     ?runtime.interpretCast(cast,conversion.calendar.certainty,{starId,palaceId},preparedChart)
+     :runtime.interpret(cleanInput,{starId,palaceId});
+    if(formationPeerOnly){
+     if(item.availability==='released'){
+      const peerItems=(item.interpretations??[]).filter(r=>r?.regime==='formation_peer');
+      if(!peerItems.length)return;
+      released=true;
+      readings.push(peerItems.length===item.interpretations.length?item:freeze({...item,interpretations:peerItems}));
+     }else if(item.availability==='not_evaluable'){unknown=true;readings.push(item);}
+     return;
+    }
     if(item.availability==='released'){released=true;readings.push(item);}
     else if(item.availability==='not_evaluable'){unknown=true;readings.push(item);}
+   };
+   for(const star of palace.stars.filter(s=>s.category==='chinh_tinh'))evaluateStar(star.starId,false);
+   const authFormationStars=formationPeersByPalace.get(palaceId);
+   if(authFormationStars){
+    for(const star of palace.stars)if(authFormationStars.has(star.starId))evaluateStar(star.starId,true);
    }
    return {palaceId,readings};
   });

@@ -332,8 +332,8 @@ describe('Anti 3 Wave 5 — Cross-Module Shared-Chart Integration (Anti 3 <-> An
 
         const reviewBundle = buildP3PilotReviewBundle({ repoRoot: REPO_ROOT });
         assert.equal(reviewBundle.ok, true);
-        assert.equal(reviewBundle.contentDigest, 'bb44c3ba7ba924ad7b91915a1239ff97942c91bb2ef4bd0ec0d8f8d7af950814');
-        assert.equal(reviewBundle.bundleDigest, '30ed703f51746cd98884ebc3849c7b1e5d855bd3bb7354d6e7f0ae0e1448ee12');
+        assert.equal(reviewBundle.contentDigest, '2169f40d6a235e0ff9f9df8edbda37e1a8653641f55617eb82ca33ff77bdbfa2');
+        assert.equal(reviewBundle.bundleDigest, '573ba9d47b4ef266526507e0d407d53bca6351d54baf2d75b01fd88e09706512');
 
         const simulatedApprovedReview = {
             decision: 'approved',
@@ -518,10 +518,10 @@ describe('Anti 3 Wave 5 — Cross-Module Shared-Chart Integration (Anti 3 <-> An
         // 5. M6 Live Release Parity (WS-07)
         const m6Parity = hub.verifyM6BridgeLiveReleaseParity([SHARED_BIRTH_INPUT]);
         assert.equal(m6Parity.ok, true);
-        assert.equal(m6Parity.liveV3ReleaseArtifact.totalRegisteredUnits, 1162);
-        assert.equal(m6Parity.liveV3ReleaseArtifact.releasedUnitCount, 1151);
+        assert.equal(m6Parity.liveV3ReleaseArtifact.totalRegisteredUnits, 1247);
+        assert.equal(m6Parity.liveV3ReleaseArtifact.releasedUnitCount, 1236);
         assert.equal(m6Parity.liveV3ReleaseArtifact.withheldUnitCount, 11);
-        assert.equal(m6Parity.liveV3ReleaseArtifact.distinctReleasedCellCount, 1081);
+        assert.equal(m6Parity.liveV3ReleaseArtifact.distinctReleasedCellCount, 1094);
         assert.equal(m6Parity.publication, 'WITHHELD');
 
         // 6. 106-Entry Golden Corpus (WS-09)

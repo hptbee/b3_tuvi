@@ -28,13 +28,14 @@ import { GROUP_LABELS_VI, SECTION_LABELS_VI, POLARITY_LABELS_VI, PALACE_LABELS_V
     TEMPORAL_BOUNDARY_DISCLOSURE_SCHEMA, FOUR_LAYER_ISOLATION_SCHEMA, VERIFIED_STRUCTURAL_DIAGNOSTICS_SCHEMA,
     SIX_PLUS_ONE_AXES_SCHEMA, D4_ENTAILMENT_BRIDGE_SCHEMA, D4_TRACEABLE_SUMMARY_SCHEMA,
     PHASE4_WHOLE_CHART_INTELLIGENCE_SCHEMA, CONTROLLED_SEVEN_THEMES_SCHEMA,
-    SEVEN_THEME_IDS, SEVEN_THEME_LABELS_VI, ELEVEN_SYNTHESIS_DOMAIN_IDS,
+    SEVEN_THEME_IDS, SEVEN_THEME_LABELS_VI, ELEVEN_SYNTHESIS_DOMAIN_IDS, SYNTH_AXIS_IDS, D4_SUMMARY_V1_KEY,
     OD_MAJ_DERIVED_01_KEY, OD_MAJ_DERIVED_UNIT_IDS, classifyUnitRuleBasis,
     countervailingGroup, buildEvidenceIndex, buildAttributionSummary,
     buildMenhThanCuc, buildPhucTaiQuanLinkage, buildTamPhuongTuChinhLinkage, buildTemporalReadiness, buildFourLayerLimitations,
     buildFormationLinkage, buildControlledFormationLinkage, buildEvidenceAttribution, buildUnresolvedAndCountervailing,
     buildD4ContractBoundary, buildTemporalBoundaryDisclosure, buildFourLayerIsolationSummary, attachVerifiedStructuralDiagnostics,
-    buildSixPlusOneAxesGeometry, buildD4EntailmentBridge, buildD4TraceableSummary, buildControlledSevenThemesSynthesis, buildPhase4WholeChartIntelligence,
+    buildSixPlusOneAxesGeometry, buildD4EntailmentBridge, buildD4TraceableSummary, authorizePublicD4Summary,
+    buildControlledSevenThemesSynthesis, buildPhase4WholeChartIntelligence,
     buildWave5ControlledSynthesis, defaultFormationEvaluator, getCachedFormationEvaluator } from './releasedSynthesisSections.js';
 
 export const RELEASED_SYNTHESIS_SCHEMA = 'b3.private-released-synthesis/1';
@@ -45,13 +46,13 @@ export {
     TEMPORAL_BOUNDARY_DISCLOSURE_SCHEMA, FOUR_LAYER_ISOLATION_SCHEMA, VERIFIED_STRUCTURAL_DIAGNOSTICS_SCHEMA,
     SIX_PLUS_ONE_AXES_SCHEMA, D4_ENTAILMENT_BRIDGE_SCHEMA, D4_TRACEABLE_SUMMARY_SCHEMA,
     PHASE4_WHOLE_CHART_INTELLIGENCE_SCHEMA, CONTROLLED_SEVEN_THEMES_SCHEMA,
-    SEVEN_THEME_IDS, SEVEN_THEME_LABELS_VI, ELEVEN_SYNTHESIS_DOMAIN_IDS,
+    SEVEN_THEME_IDS, SEVEN_THEME_LABELS_VI, ELEVEN_SYNTHESIS_DOMAIN_IDS, SYNTH_AXIS_IDS, D4_SUMMARY_V1_KEY,
     OD_MAJ_DERIVED_01_KEY, OD_MAJ_DERIVED_UNIT_IDS, classifyUnitRuleBasis,
     R_SECTION_CANDIDATE_ROSTER, evaluateSharedVcdD51A,
     buildControlledFormationLinkage, buildEvidenceAttribution, buildUnresolvedAndCountervailing,
     buildD4ContractBoundary, buildTemporalBoundaryDisclosure, buildFourLayerIsolationSummary,
     attachVerifiedStructuralDiagnostics, buildSixPlusOneAxesGeometry, buildD4EntailmentBridge, buildD4TraceableSummary,
-    buildControlledSevenThemesSynthesis, buildPhase4WholeChartIntelligence,
+    authorizePublicD4Summary, buildControlledSevenThemesSynthesis, buildPhase4WholeChartIntelligence,
     buildWave5ControlledSynthesis,
 };
 export const GROUPS = Object.freeze(['majorStarHosted', 'supporting', 'countervailing', 'conditional', 'unresolved', 'periodDependent']);

@@ -1,0 +1,801 @@
+{
+  "schema": "b3.p2-domain-decisions/1",
+  "id": "SCOPE006-FORM-DFR/2",
+  "contract": "MDC-SCOPE006-FORM/2",
+  "supersedesContractDraft": "MDC-SCOPE006-FORM/1",
+  "immutableBaselineContractsPreserved": [
+    {
+      "path": "docs/planning/adoption/contracts-2026-12-13/DECISION_CONTRACT_SCOPE006_DELEGATED.md",
+      "sha256": "ac0d1e8a6acb1676f3e7c2df4962cf62b2fb7cfda7ededa0dc996880ede336e9"
+    },
+    {
+      "path": "docs/planning/adoption/contracts-2026-12-13/scope006-formation-decisions.v1.json",
+      "sha256": "6ecce1f06be58d01bda2ef55ed33bfa8dc6ee46416ccddcefe0524fd419115eb"
+    }
+  ],
+  "status": "PROPOSED_AWAITING_OWNER_ADOPTION",
+  "about": "Additive versioned Phase 5C reconciliation of MDC-SCOPE006-FORM/1 (keeping immutable 2026-12-13 drafts untouched): aligns all 8 statements (S1..S8) 1-to-1 with all 29 Scope-006 formations (Category-B 15 delegated allowlist strictly separated from Category-C 14 substantive Owner-gated scope), preserves FD-P57/FD-P58/FREL-01 byte-identical, and keeps D-5 OUT_OF_SCOPE_KEEP_WITHHELD.",
+  "historicalDefinitionsPreserved": [
+    {
+      "definitionId": "FD-P57",
+      "formationId": "combo_57",
+      "file": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+      "definitionDigestV1": "284e9ab5149198acc5f3e5abf33227d24bac4a780bfb6f6af7a0c994ecc48dcf",
+      "proposedAdditiveSourceBoundDefinitionId": "W3-W1-COMBO_57",
+      "proposedAdditiveSourceBoundDefinitionDigestV1": "4739e1f3d6906238948d11a3368ad71cba51696c19774d9c8850b61d288f26f3"
+    },
+    {
+      "definitionId": "FD-P58",
+      "formationId": "combo_58",
+      "file": "backend/src/knowledge/semantics/formationsV3/definitions.js",
+      "definitionDigestV1": "46e7cd0b41b8b53da5115c700cc3a0598879fc82b19c9987dd089892b4b4c3d4",
+      "relationPreserved": "FREL-01 (LIVE_PEER of FD-01, UNRESOLVED_SOURCE_DISAGREEMENT)",
+      "proposedAdditiveSourceBoundDefinitionId": "W3-W1-COMBO_58",
+      "proposedAdditiveSourceBoundDefinitionDigestV1": "fcdcabad9fd33a0fbd89d8e90dc1ee22c929fff001ec6e39417e4bb05dd78a5a"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "S6-D2P3-EXT",
+      "statement": "S1",
+      "decisionKey": "MDC-SCOPE006-FORM/2#S6-D2P3-EXT",
+      "title": "Bounded (definitionId, definitionDigestV1) allowlist beyond {FD-V07A,FD-V12A,FD-V55A} strictly separating Category-B delegated tie-breaks/identical-AST pairs (combo_06, patterns-21, patterns-27) from Category-C substantive Owner rulings (combo_01, combo_15, combo_19, combo_25, combo_27, dinggui-08, dinggui-25, dingfu-02, dingfu-03, combo_05/FD-V05A, combo_11/FD-V11A, combo_38/FD-V38B) with winner: null and explicit preconditions preserved.",
+      "affectedCount": 15,
+      "categoryBCount": 3,
+      "categoryCCount": 12,
+      "affectedFormationsAndDefinitions": [
+        "combo_01 (FD-01)",
+        "combo_06 (FD-P3-06)",
+        "combo_15 (W3-GATED-01-COMBO_15)",
+        "combo_19 (FD-P3-19)",
+        "combo_25 (FD-P3-25)",
+        "combo_27 (FD-P3-27)",
+        "patterns-21 (W3-DISP-20-PATTERNS_21)",
+        "patterns-27 (W3-DISP-21-PATTERNS_27)",
+        "dinggui-08 (W3-DISP-22-DINGGUI_08)",
+        "dinggui-25 (W3-DISP-23-DINGGUI_25)",
+        "dingfu-02 (W3-DISP-24-DINGFU_02)",
+        "dingfu-03 (W3-PURE-06-DINGFU-03)",
+        "combo_05 (FD-V05A)",
+        "combo_11 (FD-V11A)",
+        "combo_38 (FD-V38B)"
+      ],
+      "delegatedAllowlist": [
+        {
+          "formationId": "combo_06",
+          "definitionId": "FD-P3-06",
+          "definitionDigestV1": "b4ee569b68590cd9ded44d2236178226b09dbc87cee9e136afc9467c58f1421b"
+        },
+        {
+          "formationId": "patterns-21",
+          "definitionId": "W3-DISP-20-PATTERNS_21",
+          "definitionDigestV1": "50568125cc75946dc7ca0e6dc1a9cb8e54ca3dd8d128f0119acad3ef01fff533"
+        },
+        {
+          "formationId": "patterns-27",
+          "definitionId": "W3-DISP-21-PATTERNS_27",
+          "definitionDigestV1": "a102942432fa022e5068b14f43dc8f4c7a6221774e18147b5b6a14faa779ad53"
+        }
+      ],
+      "substantiveOwnerGated": [
+        {
+          "formationId": "combo_01",
+          "definitionId": "FD-01",
+          "definitionDigestV1": "4fba298ee31d1716faa584568f65b85de8f70ff48fcd8f627b64996fe8c9f688",
+          "requiredOwnerDecisions": [
+            "OD-S6-PREFACE-BREAKERS-01"
+          ]
+        },
+        {
+          "formationId": "combo_15",
+          "definitionId": "W3-GATED-01-COMBO_15",
+          "definitionDigestV1": "177824e88fa6a2cdda0eb4faf9a56f504e7cc9a7d07efbb14e18afd9c378cd98",
+          "requiredOwnerDecisions": [
+            "OD-S6-MULTI-SCHOOL-CONTESTED-01"
+          ]
+        },
+        {
+          "formationId": "combo_19",
+          "definitionId": "FD-P3-19",
+          "definitionDigestV1": "d41d3beeb94e4f0a4d9afbae682d91bf2a617a9dd5b42e578c2855ddf3a15212",
+          "requiredOwnerDecisions": [
+            "OD-S6-COMBO19-ANCHOR-01"
+          ]
+        },
+        {
+          "formationId": "combo_25",
+          "definitionId": "FD-P3-25",
+          "definitionDigestV1": "52d2880934f88ea43898294e74f4f9ced2a6ae1a74ec714ed02442c67a2a0c40",
+          "requiredOwnerDecisions": [
+            "OD-S6-BARE-LOC-01"
+          ]
+        },
+        {
+          "formationId": "combo_27",
+          "definitionId": "FD-P3-27",
+          "definitionDigestV1": "a39e3b5bb621b6f1aba0df8c7deb5ebf7f5e890cfb69bc961a6ef869100e9170",
+          "requiredOwnerDecisions": [
+            "OD-S6-HOIHOP-01",
+            "OD-S6-PREFACE-BREAKERS-01"
+          ]
+        },
+        {
+          "formationId": "dinggui-08",
+          "definitionId": "W3-DISP-22-DINGGUI_08",
+          "definitionDigestV1": "e3d9e112bff03d3f5ae3c3d999b38ed2d650c4a113b8e81ba996d6cd4c3466fd",
+          "requiredOwnerDecisions": [
+            "OD-S6-DINGGUI08-01"
+          ]
+        },
+        {
+          "formationId": "dinggui-25",
+          "definitionId": "W3-DISP-23-DINGGUI_25",
+          "definitionDigestV1": "3337c3f6835ac209326fa40181a9a5db59aef61ba5cd64a2b3870c6e1f28f674",
+          "requiredOwnerDecisions": [
+            "OD-S6-MULTI-SCHOOL-CONTESTED-01"
+          ]
+        },
+        {
+          "formationId": "dingfu-02",
+          "definitionId": "W3-DISP-24-DINGFU_02",
+          "definitionDigestV1": "923dd2c708917583a3ea3bcafb655c80c82463586b26d9755cca7cd7cce3a7c5",
+          "requiredOwnerDecisions": [
+            "OD-S6-MULTI-SCHOOL-CONTESTED-01",
+            "OD-S6-PREFACE-BREAKERS-01"
+          ]
+        },
+        {
+          "formationId": "dingfu-03",
+          "definitionId": "W3-PURE-06-DINGFU-03",
+          "definitionDigestV1": "838244b8092337f42eb37c62aaac8bea5e9112c13ff40155d7f67688a359d3f8",
+          "requiredOwnerDecisions": [
+            "OD-S6-BARE-LOC-01"
+          ]
+        },
+        {
+          "formationId": "combo_05",
+          "definitionId": "FD-V05A",
+          "definitionDigestV1": "1426bc310accbdc34912eb4270187b99257ee333efa421c0a61f8792b3af8fed",
+          "requiredOwnerDecisions": [
+            "OD-S6-MULTI-SCHOOL-CONTESTED-01"
+          ]
+        },
+        {
+          "formationId": "combo_11",
+          "definitionId": "FD-V11A",
+          "definitionDigestV1": "b69defc831ef6cf5b6788b77fc392468f65c2f43dc05baf547aa546c81f0198e",
+          "requiredOwnerDecisions": [
+            "OD-S6-MULTI-SCHOOL-CONTESTED-01"
+          ]
+        },
+        {
+          "formationId": "combo_38",
+          "definitionId": "FD-V38B",
+          "definitionDigestV1": "531814c1ffe276054d73d36086634d9d5348a225a520adea70f6cbbfefa4e17a",
+          "requiredOwnerDecisions": [
+            "OD-S6-MULTI-SCHOOL-CONTESTED-01"
+          ]
+        }
+      ],
+      "explicitPreconditions": [
+        "patterns-21 / patterns-27: preserve D-6 + Hoa/Linh table notes and w1_shisi_A pins",
+        "dinggui-25: close leaves.js stars_in_zone [\"hoa_loc\"] D-3 bypass (NEON-P5C-01) and require OD-S6-MULTI-SCHOOL-CONTESTED-01",
+        "dingfu-02: update anchors to [\"menh\",\"tai_bach\"] (NEON-P5C-03) and keep CONTESTED winner: null",
+        "dingfu-03: v2 placeholder cleanup + v3Inputs/v3Policy re-pin (NEON-P5C-05) + OD-S6-BARE-LOC-01",
+        "combo_05 (FD-V05A), combo_11 (FD-V11A), combo_38 (FD-V38B): strip BEYOND_34#* placeholders (NEON-P5C-05), preserve PROOF-09 & Q-19.5, require OD-S6-MULTI-SCHOOL-CONTESTED-01",
+        "combo_15: split/unify Menh vs Than AST (NEON-P5C-04) + OD-S6-MULTI-SCHOOL-CONTESTED-01",
+        "combo_19: pin T1-Q3-MA-1-27 and resolve OD-S6-COMBO19-ANCHOR-01",
+        "dinggui-08 (CW-62): keep BLOCKED until OD-S6-DINGGUI08-01 Option A (+1 loc_ton activation AST)"
+      ]
+    },
+    {
+      "id": "S6-D2P5-HOIHOP",
+      "statement": "S2",
+      "decisionKey": "MDC-SCOPE006-FORM/2#S6-D2P5-HOIHOP",
+      "title": "CONV-HOI-HOP-ZONE = tam_phuong_tu_chinh on Category-C combo_27 (tam_hop 0/518,400 impossible) and combo_03 with mandatory tam_hop school disclosure and Thien Di near-miss witness; CONV-CHIEU-ZONE and CONV-HOP-CHIEU-ZONE remain UNAPPROVED.",
+      "affectedCount": 2,
+      "categoryBCount": 0,
+      "categoryCCount": 2,
+      "affectedFormationsAndDefinitions": [
+        "combo_03 (FD-06)",
+        "combo_27 (FD-P3-27)"
+      ],
+      "delegatedAllowlist": [],
+      "substantiveOwnerGated": [
+        {
+          "formationId": "combo_03",
+          "definitionId": "FD-06",
+          "definitionDigestV1": "c9714811b304290bb480d3ca90409b366ad02749f9b28c793b0411d4a9805672",
+          "requiredOwnerDecisions": [
+            "OD-S6-HOIHOP-01"
+          ]
+        },
+        {
+          "formationId": "combo_27",
+          "definitionId": "FD-P3-27",
+          "definitionDigestV1": "a39e3b5bb621b6f1aba0df8c7deb5ebf7f5e890cfb69bc961a6ef869100e9170",
+          "requiredOwnerDecisions": [
+            "OD-S6-HOIHOP-01",
+            "OD-S6-PREFACE-BREAKERS-01"
+          ]
+        }
+      ],
+      "explicitPreconditions": [
+        "combo_03 & combo_27 require explicit OD-S6-HOIHOP-01 Owner ruling",
+        "combo_27 also requires OD-S6-PREFACE-BREAKERS-01"
+      ]
+    },
+    {
+      "id": "S6-D2P7-PREFACE",
+      "statement": "S3",
+      "decisionKey": "MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE",
+      "title": "Reconciles D2-R4 non-gating preface and caveat boundaries across all 12 affected formations without fabricating closed star sets: Category-B delegated scope covers allowlisted non-gating laudatory prefaces (combo_36, combo_33), non-gating Q-19.5 / formulaComparison caveats (combo_06, combo_09), and additive Ming W1 non-gating Cat Tinh caveat (combo_58 W3-W1-COMBO_58 keeping FD-P58 + FREL-01 immutable); Category-C Owner-gated scope keeps breaking/benefic undefined_sets (combo_01, combo_27, dinggui-01) fail-closed and governs non-gating caveats on dingfu-02 (加吉曜), combo_05, combo_11, and combo_38.",
+      "affectedCount": 12,
+      "categoryBCount": 5,
+      "categoryCCount": 7,
+      "affectedFormationsAndDefinitions": [
+        "combo_36 (FD-03)",
+        "combo_33 (FD-P3-33)",
+        "combo_01 (FD-01)",
+        "combo_06 (FD-P3-06)",
+        "combo_09 (FD-04)",
+        "combo_27 (FD-P3-27)",
+        "dinggui-01 (W3-GATED-04-DINGGUI-01)",
+        "dingfu-02 (W3-DISP-24-DINGFU_02)",
+        "combo_05 (FD-V05A)",
+        "combo_11 (FD-V11A)",
+        "combo_38 (FD-V38B)",
+        "combo_58 (W3-W1-COMBO_58)"
+      ],
+      "delegatedAllowlist": [
+        {
+          "formationId": "combo_36",
+          "definitionId": "FD-03",
+          "definitionDigestV1": "ddb6ef350f536b8304349d445d5b6655b750c76cfa32a1f35ab026b47b4f8b52"
+        },
+        {
+          "formationId": "combo_33",
+          "definitionId": "FD-P3-33",
+          "definitionDigestV1": "21c6f26c122365b4ea306871bd76958ee5236af111fdc9e299c882bc3d658ea6"
+        },
+        {
+          "formationId": "combo_06",
+          "definitionId": "FD-P3-06",
+          "definitionDigestV1": "b4ee569b68590cd9ded44d2236178226b09dbc87cee9e136afc9467c58f1421b"
+        },
+        {
+          "formationId": "combo_09",
+          "definitionId": "FD-04",
+          "definitionDigestV1": "7dba51cab569f0e8d61bfc3680311bf80df91abf22ba10ac170ec26a669185de"
+        },
+        {
+          "formationId": "combo_58",
+          "definitionId": "W3-W1-COMBO_58",
+          "definitionDigestV1": "fcdcabad9fd33a0fbd89d8e90dc1ee22c929fff001ec6e39417e4bb05dd78a5a",
+          "historicalDefinitionPreserved": "FD-P58",
+          "historicalDefinitionDigestV1": "46e7cd0b41b8b53da5115c700cc3a0598879fc82b19c9987dd089892b4b4c3d4"
+        }
+      ],
+      "substantiveOwnerGated": [
+        {
+          "formationId": "combo_01",
+          "definitionId": "FD-01",
+          "definitionDigestV1": "4fba298ee31d1716faa584568f65b85de8f70ff48fcd8f627b64996fe8c9f688",
+          "requiredOwnerDecisions": [
+            "OD-S6-PREFACE-BREAKERS-01"
+          ]
+        },
+        {
+          "formationId": "combo_27",
+          "definitionId": "FD-P3-27",
+          "definitionDigestV1": "a39e3b5bb621b6f1aba0df8c7deb5ebf7f5e890cfb69bc961a6ef869100e9170",
+          "requiredOwnerDecisions": [
+            "OD-S6-HOIHOP-01",
+            "OD-S6-PREFACE-BREAKERS-01"
+          ]
+        },
+        {
+          "formationId": "dinggui-01",
+          "definitionId": "W3-GATED-04-DINGGUI-01",
+          "definitionDigestV1": "7ea6932d27030915498f5b8f23c040cb7932e9ca157d13263d073c96b20644c0",
+          "requiredOwnerDecisions": [
+            "OD-S6-PREFACE-BREAKERS-01"
+          ]
+        },
+        {
+          "formationId": "dingfu-02",
+          "definitionId": "W3-DISP-24-DINGFU_02",
+          "definitionDigestV1": "923dd2c708917583a3ea3bcafb655c80c82463586b26d9755cca7cd7cce3a7c5",
+          "requiredOwnerDecisions": [
+            "OD-S6-MULTI-SCHOOL-CONTESTED-01",
+            "OD-S6-PREFACE-BREAKERS-01"
+          ]
+        },
+        {
+          "formationId": "combo_05",
+          "definitionId": "FD-V05A",
+          "definitionDigestV1": "1426bc310accbdc34912eb4270187b99257ee333efa421c0a61f8792b3af8fed",
+          "requiredOwnerDecisions": [
+            "OD-S6-MULTI-SCHOOL-CONTESTED-01"
+          ]
+        },
+        {
+          "formationId": "combo_11",
+          "definitionId": "FD-V11A",
+          "definitionDigestV1": "b69defc831ef6cf5b6788b77fc392468f65c2f43dc05baf547aa546c81f0198e",
+          "requiredOwnerDecisions": [
+            "OD-S6-MULTI-SCHOOL-CONTESTED-01"
+          ]
+        },
+        {
+          "formationId": "combo_38",
+          "definitionId": "FD-V38B",
+          "definitionDigestV1": "531814c1ffe276054d73d36086634d9d5348a225a520adea70f6cbbfefa4e17a",
+          "requiredOwnerDecisions": [
+            "OD-S6-MULTI-SCHOOL-CONTESTED-01"
+          ]
+        }
+      ],
+      "explicitPreconditions": [
+        "Fabricated 7-star Cat Tinh substitution on dinggui-01 forbidden (NEON-P5C-04)",
+        "FD-P58 (definitions.js, 46e7cd0b...) and FREL-01 (LIVE_PEER of FD-01) preserved byte-identical"
+      ]
+    },
+    {
+      "id": "S6-D2P8-OPS",
+      "statement": "S4",
+      "decisionKey": "MDC-SCOPE006-FORM/2#S6-D2P8-OPS",
+      "title": "Decomposed AST operand allowlist rejecting global D2P-8 unlock across all 26 D2P-8 formations (Category-B 14 + Category-C 12; excluding combo_36, combo_03, combo_27): EXT-01 (than != Menh), EXT-04 (birth_stem), EXT-08 (tu_hoa_on_star 5-profile unanimity), and non-gating D2P-6 Q-19.5 classical warning disclosure (scoring NONE, netting false).",
+      "affectedCount": 26,
+      "categoryBCount": 14,
+      "categoryCCount": 12,
+      "affectedFormationsAndDefinitions": [
+        "combo_33 (FD-P3-33)",
+        "dingpin-08 (W3-GATED-09-DINGPIN-08)",
+        "combo_01 (FD-01)",
+        "combo_06 (FD-P3-06)",
+        "combo_09 (FD-04)",
+        "combo_15 (W3-GATED-01-COMBO_15)",
+        "combo_19 (FD-P3-19)",
+        "combo_25 (FD-P3-25)",
+        "combo_44 (W3-GATED-02-COMBO_44)",
+        "combo_45 (W3-GATED-03-COMBO_45)",
+        "patterns-21 (W3-DISP-20-PATTERNS_21)",
+        "patterns-27 (W3-DISP-21-PATTERNS_27)",
+        "dinggui-01 (W3-GATED-04-DINGGUI-01)",
+        "dinggui-08 (W3-DISP-22-DINGGUI_08)",
+        "dinggui-22 (W3-GATED-05-DINGGUI-22)",
+        "dinggui-25 (W3-DISP-23-DINGGUI_25)",
+        "dingfu-02 (W3-DISP-24-DINGFU_02)",
+        "dingfu-03 (W3-PURE-06-DINGFU-03)",
+        "dingpin-01 (W3-GATED-06-DINGPIN-01)",
+        "dingpin-05 (W3-GATED-07-DINGPIN-05)",
+        "dingpin-06 (W3-GATED-08-DINGPIN-06)",
+        "combo_05 (FD-V05A)",
+        "combo_11 (FD-V11A)",
+        "combo_38 (FD-V38B)",
+        "combo_57 (W3-W1-COMBO_57)",
+        "combo_58 (W3-W1-COMBO_58)"
+      ],
+      "delegatedAllowlist": [
+        {
+          "formationId": "combo_33",
+          "definitionId": "FD-P3-33",
+          "definitionDigestV1": "21c6f26c122365b4ea306871bd76958ee5236af111fdc9e299c882bc3d658ea6"
+        },
+        {
+          "formationId": "dingpin-08",
+          "definitionId": "W3-GATED-09-DINGPIN-08",
+          "definitionDigestV1": "a7f2f96340842f05ad33f42e3271d88dcbb68f2f64a501377c28361c5294fad6"
+        },
+        {
+          "formationId": "combo_06",
+          "definitionId": "FD-P3-06",
+          "definitionDigestV1": "b4ee569b68590cd9ded44d2236178226b09dbc87cee9e136afc9467c58f1421b"
+        },
+        {
+          "formationId": "combo_09",
+          "definitionId": "FD-04",
+          "definitionDigestV1": "7dba51cab569f0e8d61bfc3680311bf80df91abf22ba10ac170ec26a669185de"
+        },
+        {
+          "formationId": "combo_44",
+          "definitionId": "W3-GATED-02-COMBO_44",
+          "definitionDigestV1": "6fd0861b1c04743166cb6265e48bca501464c9e1ece89eaf1bb285efd1ef10be"
+        },
+        {
+          "formationId": "combo_45",
+          "definitionId": "W3-GATED-03-COMBO_45",
+          "definitionDigestV1": "55704730bccb9da05ed58a1d9c2ec40a66a1edbf30e3076ba37b5193b6d9422a"
+        },
+        {
+          "formationId": "patterns-21",
+          "definitionId": "W3-DISP-20-PATTERNS_21",
+          "definitionDigestV1": "50568125cc75946dc7ca0e6dc1a9cb8e54ca3dd8d128f0119acad3ef01fff533"
+        },
+        {
+          "formationId": "patterns-27",
+          "definitionId": "W3-DISP-21-PATTERNS_27",
+          "definitionDigestV1": "a102942432fa022e5068b14f43dc8f4c7a6221774e18147b5b6a14faa779ad53"
+        },
+        {
+          "formationId": "dinggui-22",
+          "definitionId": "W3-GATED-05-DINGGUI-22",
+          "definitionDigestV1": "cba82aac6c4faf416802c4be6b7417dcef3acd88e7b019f17224b71408df573b"
+        },
+        {
+          "formationId": "dingpin-01",
+          "definitionId": "W3-GATED-06-DINGPIN-01",
+          "definitionDigestV1": "4abe93d75d5792dca7014e48a30b2245f9fd078fc6f650770617e10354b709d5"
+        },
+        {
+          "formationId": "dingpin-05",
+          "definitionId": "W3-GATED-07-DINGPIN-05",
+          "definitionDigestV1": "337006f2a0baac340b65fd156f404c937a3b265fe6ce6fc3fe3513c472c4ba9c"
+        },
+        {
+          "formationId": "dingpin-06",
+          "definitionId": "W3-GATED-08-DINGPIN-06",
+          "definitionDigestV1": "194b8c0df144001b639f7e6e105e1a48247d908190f1e2413ef436cbeb90f0b9"
+        },
+        {
+          "formationId": "combo_57",
+          "definitionId": "W3-W1-COMBO_57",
+          "definitionDigestV1": "4739e1f3d6906238948d11a3368ad71cba51696c19774d9c8850b61d288f26f3",
+          "historicalDefinitionPreserved": "FD-P57",
+          "historicalDefinitionDigestV1": "284e9ab5149198acc5f3e5abf33227d24bac4a780bfb6f6af7a0c994ecc48dcf"
+        },
+        {
+          "formationId": "combo_58",
+          "definitionId": "W3-W1-COMBO_58",
+          "definitionDigestV1": "fcdcabad9fd33a0fbd89d8e90dc1ee22c929fff001ec6e39417e4bb05dd78a5a",
+          "historicalDefinitionPreserved": "FD-P58",
+          "historicalDefinitionDigestV1": "46e7cd0b41b8b53da5115c700cc3a0598879fc82b19c9987dd089892b4b4c3d4"
+        }
+      ],
+      "substantiveOwnerGated": [
+        {
+          "formationId": "combo_01",
+          "definitionId": "FD-01",
+          "definitionDigestV1": "4fba298ee31d1716faa584568f65b85de8f70ff48fcd8f627b64996fe8c9f688",
+          "requiredOwnerDecisions": [
+            "OD-S6-PREFACE-BREAKERS-01"
+          ]
+        },
+        {
+          "formationId": "combo_15",
+          "definitionId": "W3-GATED-01-COMBO_15",
+          "definitionDigestV1": "177824e88fa6a2cdda0eb4faf9a56f504e7cc9a7d07efbb14e18afd9c378cd98",
+          "requiredOwnerDecisions": [
+            "OD-S6-MULTI-SCHOOL-CONTESTED-01"
+          ]
+        },
+        {
+          "formationId": "combo_19",
+          "definitionId": "FD-P3-19",
+          "definitionDigestV1": "d41d3beeb94e4f0a4d9afbae682d91bf2a617a9dd5b42e578c2855ddf3a15212",
+          "requiredOwnerDecisions": [
+            "OD-S6-COMBO19-ANCHOR-01"
+          ]
+        },
+        {
+          "formationId": "combo_25",
+          "definitionId": "FD-P3-25",
+          "definitionDigestV1": "52d2880934f88ea43898294e74f4f9ced2a6ae1a74ec714ed02442c67a2a0c40",
+          "requiredOwnerDecisions": [
+            "OD-S6-BARE-LOC-01"
+          ]
+        },
+        {
+          "formationId": "dinggui-01",
+          "definitionId": "W3-GATED-04-DINGGUI-01",
+          "definitionDigestV1": "7ea6932d27030915498f5b8f23c040cb7932e9ca157d13263d073c96b20644c0",
+          "requiredOwnerDecisions": [
+            "OD-S6-PREFACE-BREAKERS-01"
+          ]
+        },
+        {
+          "formationId": "dinggui-08",
+          "definitionId": "W3-DISP-22-DINGGUI_08",
+          "definitionDigestV1": "e3d9e112bff03d3f5ae3c3d999b38ed2d650c4a113b8e81ba996d6cd4c3466fd",
+          "requiredOwnerDecisions": [
+            "OD-S6-DINGGUI08-01"
+          ]
+        },
+        {
+          "formationId": "dinggui-25",
+          "definitionId": "W3-DISP-23-DINGGUI_25",
+          "definitionDigestV1": "3337c3f6835ac209326fa40181a9a5db59aef61ba5cd64a2b3870c6e1f28f674",
+          "requiredOwnerDecisions": [
+            "OD-S6-MULTI-SCHOOL-CONTESTED-01"
+          ]
+        },
+        {
+          "formationId": "dingfu-02",
+          "definitionId": "W3-DISP-24-DINGFU_02",
+          "definitionDigestV1": "923dd2c708917583a3ea3bcafb655c80c82463586b26d9755cca7cd7cce3a7c5",
+          "requiredOwnerDecisions": [
+            "OD-S6-MULTI-SCHOOL-CONTESTED-01",
+            "OD-S6-PREFACE-BREAKERS-01"
+          ]
+        },
+        {
+          "formationId": "dingfu-03",
+          "definitionId": "W3-PURE-06-DINGFU-03",
+          "definitionDigestV1": "838244b8092337f42eb37c62aaac8bea5e9112c13ff40155d7f67688a359d3f8",
+          "requiredOwnerDecisions": [
+            "OD-S6-BARE-LOC-01"
+          ]
+        },
+        {
+          "formationId": "combo_05",
+          "definitionId": "FD-V05A",
+          "definitionDigestV1": "1426bc310accbdc34912eb4270187b99257ee333efa421c0a61f8792b3af8fed",
+          "requiredOwnerDecisions": [
+            "OD-S6-MULTI-SCHOOL-CONTESTED-01"
+          ]
+        },
+        {
+          "formationId": "combo_11",
+          "definitionId": "FD-V11A",
+          "definitionDigestV1": "b69defc831ef6cf5b6788b77fc392468f65c2f43dc05baf547aa546c81f0198e",
+          "requiredOwnerDecisions": [
+            "OD-S6-MULTI-SCHOOL-CONTESTED-01"
+          ]
+        },
+        {
+          "formationId": "combo_38",
+          "definitionId": "FD-V38B",
+          "definitionDigestV1": "531814c1ffe276054d73d36086634d9d5348a225a520adea70f6cbbfefa4e17a",
+          "requiredOwnerDecisions": [
+            "OD-S6-MULTI-SCHOOL-CONTESTED-01"
+          ]
+        }
+      ],
+      "explicitPreconditions": [
+        "Category-B 14 delegated post-OD-DEL-CARBON-PHASE5A-01 + Neon readiness/AST wiring",
+        "Category-C 12 remain gated on their explicit Owner rulings beyond Scope-006 mechanism"
+      ]
+    },
+    {
+      "id": "S6-D1-MENH",
+      "statement": "S5",
+      "decisionKey": "MDC-SCOPE006-FORM/2#S6-D1-MENH",
+      "title": "Apply w2-iztro-juan2 brightness strictly to Menh-anchored W1 formation leaves (Category-B dinggui-22, dingpin-06, and additive Ming W1 combo_58 W3-W1-COMBO_58 while preserving FD-P58 & FREL-01), failing closed CONTESTED on BR-CONTEST cells and keeping non-Menh formation brightness BLOCKED; patterns-21 D-6 label note remains non-gating display-only.",
+      "affectedCount": 3,
+      "categoryBCount": 3,
+      "categoryCCount": 0,
+      "affectedFormationsAndDefinitions": [
+        "dinggui-22 (W3-GATED-05-DINGGUI-22)",
+        "dingpin-06 (W3-GATED-08-DINGPIN-06)",
+        "combo_58 (W3-W1-COMBO_58)"
+      ],
+      "delegatedAllowlist": [
+        {
+          "formationId": "dinggui-22",
+          "definitionId": "W3-GATED-05-DINGGUI-22",
+          "definitionDigestV1": "cba82aac6c4faf416802c4be6b7417dcef3acd88e7b019f17224b71408df573b"
+        },
+        {
+          "formationId": "dingpin-06",
+          "definitionId": "W3-GATED-08-DINGPIN-06",
+          "definitionDigestV1": "194b8c0df144001b639f7e6e105e1a48247d908190f1e2413ef436cbeb90f0b9"
+        },
+        {
+          "formationId": "combo_58",
+          "definitionId": "W3-W1-COMBO_58",
+          "definitionDigestV1": "fcdcabad9fd33a0fbd89d8e90dc1ee22c929fff001ec6e39417e4bb05dd78a5a",
+          "historicalDefinitionPreserved": "FD-P58",
+          "historicalDefinitionDigestV1": "46e7cd0b41b8b53da5115c700cc3a0598879fc82b19c9987dd089892b4b4c3d4"
+        }
+      ],
+      "substantiveOwnerGated": [],
+      "explicitPreconditions": [
+        "FD-P58 immutable; combo_58 targetSourceBoundDefinitionId = W3-W1-COMBO_58 (NEON-P5C-05)"
+      ],
+      "informationalDisplayNotes": [
+        "patterns-21 (W3-DISP-20-PATTERNS_21): D-6 label note only; non-gating under S6-D1-MENH"
+      ]
+    },
+    {
+      "id": "S6-D3-NATAL",
+      "statement": "S6",
+      "decisionKey": "MDC-SCOPE006-FORM/2#S6-D3-NATAL",
+      "title": "All-5-profile D3_PROFILE_ORDER unanimity (layer === NATAL only) across all 9 Tu Hoa / stars_in_zone formation entries: Category-B 6 (combo_33, dingpin-08, combo_44, dinggui-22, and additive Ming W1 combo_57 W3-W1-COMBO_57 + combo_58 W3-W1-COMBO_58 keeping historical FD-P57/FD-P58/FREL-01 untouched) and Category-C 3 (combo_15, combo_25, dinggui-25).",
+      "affectedCount": 9,
+      "categoryBCount": 6,
+      "categoryCCount": 3,
+      "affectedFormationsAndDefinitions": [
+        "combo_33 (FD-P3-33)",
+        "dingpin-08 (W3-GATED-09-DINGPIN-08)",
+        "combo_15 (W3-GATED-01-COMBO_15)",
+        "combo_25 (FD-P3-25)",
+        "combo_44 (W3-GATED-02-COMBO_44)",
+        "dinggui-22 (W3-GATED-05-DINGGUI-22)",
+        "dinggui-25 (W3-DISP-23-DINGGUI_25)",
+        "combo_57 (W3-W1-COMBO_57)",
+        "combo_58 (W3-W1-COMBO_58)"
+      ],
+      "delegatedAllowlist": [
+        {
+          "formationId": "combo_33",
+          "definitionId": "FD-P3-33",
+          "definitionDigestV1": "21c6f26c122365b4ea306871bd76958ee5236af111fdc9e299c882bc3d658ea6"
+        },
+        {
+          "formationId": "dingpin-08",
+          "definitionId": "W3-GATED-09-DINGPIN-08",
+          "definitionDigestV1": "a7f2f96340842f05ad33f42e3271d88dcbb68f2f64a501377c28361c5294fad6"
+        },
+        {
+          "formationId": "combo_44",
+          "definitionId": "W3-GATED-02-COMBO_44",
+          "definitionDigestV1": "6fd0861b1c04743166cb6265e48bca501464c9e1ece89eaf1bb285efd1ef10be"
+        },
+        {
+          "formationId": "dinggui-22",
+          "definitionId": "W3-GATED-05-DINGGUI-22",
+          "definitionDigestV1": "cba82aac6c4faf416802c4be6b7417dcef3acd88e7b019f17224b71408df573b"
+        },
+        {
+          "formationId": "combo_57",
+          "definitionId": "W3-W1-COMBO_57",
+          "definitionDigestV1": "4739e1f3d6906238948d11a3368ad71cba51696c19774d9c8850b61d288f26f3",
+          "historicalDefinitionPreserved": "FD-P57",
+          "historicalDefinitionDigestV1": "284e9ab5149198acc5f3e5abf33227d24bac4a780bfb6f6af7a0c994ecc48dcf"
+        },
+        {
+          "formationId": "combo_58",
+          "definitionId": "W3-W1-COMBO_58",
+          "definitionDigestV1": "fcdcabad9fd33a0fbd89d8e90dc1ee22c929fff001ec6e39417e4bb05dd78a5a",
+          "historicalDefinitionPreserved": "FD-P58",
+          "historicalDefinitionDigestV1": "46e7cd0b41b8b53da5115c700cc3a0598879fc82b19c9987dd089892b4b4c3d4"
+        }
+      ],
+      "substantiveOwnerGated": [
+        {
+          "formationId": "combo_15",
+          "definitionId": "W3-GATED-01-COMBO_15",
+          "definitionDigestV1": "177824e88fa6a2cdda0eb4faf9a56f504e7cc9a7d07efbb14e18afd9c378cd98",
+          "requiredOwnerDecisions": [
+            "OD-S6-MULTI-SCHOOL-CONTESTED-01"
+          ]
+        },
+        {
+          "formationId": "combo_25",
+          "definitionId": "FD-P3-25",
+          "definitionDigestV1": "52d2880934f88ea43898294e74f4f9ced2a6ae1a74ec714ed02442c67a2a0c40",
+          "requiredOwnerDecisions": [
+            "OD-S6-BARE-LOC-01"
+          ]
+        },
+        {
+          "formationId": "dinggui-25",
+          "definitionId": "W3-DISP-23-DINGGUI_25",
+          "definitionDigestV1": "3337c3f6835ac209326fa40181a9a5db59aef61ba5cd64a2b3870c6e1f28f674",
+          "requiredOwnerDecisions": [
+            "OD-S6-MULTI-SCHOOL-CONTESTED-01"
+          ]
+        }
+      ],
+      "explicitPreconditions": [
+        "leaves.js stars_in_zone [\"hoa_*\"] bypass closed (NEON-P5C-01)",
+        "FD-P57 (284e9ab5...) & FD-P58 (46e7cd0b...) + FREL-01 preserved byte-identical"
+      ]
+    },
+    {
+      "id": "S6-SP01-KONG",
+      "statement": "S7",
+      "decisionKey": "MDC-SCOPE006-FORM/2#S6-SP01-KONG",
+      "title": "Target-palace (Tuan || Triet || Dia Khong) when markersKnown === true across all 8 Kong Vong formations (Category-B 4: combo_06, combo_09, combo_45, dingpin-01; Category-C 4: dinggui-01, combo_05/FD-V05A, combo_11/FD-V11A, combo_38/FD-V38B) with Thien Khong disclosure; D5 5,090 Tuan/Triet states stay UNRESOLVED.",
+      "affectedCount": 8,
+      "categoryBCount": 4,
+      "categoryCCount": 4,
+      "affectedFormationsAndDefinitions": [
+        "combo_06 (FD-P3-06)",
+        "combo_09 (FD-04)",
+        "combo_45 (W3-GATED-03-COMBO_45)",
+        "dinggui-01 (W3-GATED-04-DINGGUI-01)",
+        "dingpin-01 (W3-GATED-06-DINGPIN-01)",
+        "combo_05 (FD-V05A)",
+        "combo_11 (FD-V11A)",
+        "combo_38 (FD-V38B)"
+      ],
+      "delegatedAllowlist": [
+        {
+          "formationId": "combo_06",
+          "definitionId": "FD-P3-06",
+          "definitionDigestV1": "b4ee569b68590cd9ded44d2236178226b09dbc87cee9e136afc9467c58f1421b"
+        },
+        {
+          "formationId": "combo_09",
+          "definitionId": "FD-04",
+          "definitionDigestV1": "7dba51cab569f0e8d61bfc3680311bf80df91abf22ba10ac170ec26a669185de"
+        },
+        {
+          "formationId": "combo_45",
+          "definitionId": "W3-GATED-03-COMBO_45",
+          "definitionDigestV1": "55704730bccb9da05ed58a1d9c2ec40a66a1edbf30e3076ba37b5193b6d9422a"
+        },
+        {
+          "formationId": "dingpin-01",
+          "definitionId": "W3-GATED-06-DINGPIN-01",
+          "definitionDigestV1": "4abe93d75d5792dca7014e48a30b2245f9fd078fc6f650770617e10354b709d5"
+        }
+      ],
+      "substantiveOwnerGated": [
+        {
+          "formationId": "dinggui-01",
+          "definitionId": "W3-GATED-04-DINGGUI-01",
+          "definitionDigestV1": "7ea6932d27030915498f5b8f23c040cb7932e9ca157d13263d073c96b20644c0",
+          "requiredOwnerDecisions": [
+            "OD-S6-PREFACE-BREAKERS-01"
+          ]
+        },
+        {
+          "formationId": "combo_05",
+          "definitionId": "FD-V05A",
+          "definitionDigestV1": "1426bc310accbdc34912eb4270187b99257ee333efa421c0a61f8792b3af8fed",
+          "requiredOwnerDecisions": [
+            "OD-S6-MULTI-SCHOOL-CONTESTED-01"
+          ]
+        },
+        {
+          "formationId": "combo_11",
+          "definitionId": "FD-V11A",
+          "definitionDigestV1": "b69defc831ef6cf5b6788b77fc392468f65c2f43dc05baf547aa546c81f0198e",
+          "requiredOwnerDecisions": [
+            "OD-S6-MULTI-SCHOOL-CONTESTED-01"
+          ]
+        },
+        {
+          "formationId": "combo_38",
+          "definitionId": "FD-V38B",
+          "definitionDigestV1": "531814c1ffe276054d73d36086634d9d5348a225a520adea70f6cbbfefa4e17a",
+          "requiredOwnerDecisions": [
+            "OD-S6-MULTI-SCHOOL-CONTESTED-01"
+          ]
+        }
+      ],
+      "explicitPreconditions": [
+        "Category-C formations retain their explicit Owner gates (OD-S6-PREFACE-BREAKERS-01 / OD-S6-MULTI-SCHOOL-CONTESTED-01)"
+      ]
+    },
+    {
+      "id": "S6-EXT07-OFFSET",
+      "statement": "S8",
+      "decisionKey": "MDC-SCOPE006-FORM/2#S6-EXT07-OFFSET",
+      "title": "Non-zero mod-12 relative_offset_branch per audited definition for Category-C dingfu-02 (CONTESTED, winner: null, anchors [\"menh\",\"tai_bach\"]) and dinggui-08 (CW-62), strictly holding dinggui-08 blocked until Owner OD-S6-DINGGUI08-01 Option A (+1 loc_ton activation AST vs -1/Hoa Loc disclosures).",
+      "affectedCount": 2,
+      "categoryBCount": 0,
+      "categoryCCount": 2,
+      "affectedFormationsAndDefinitions": [
+        "dinggui-08 (W3-DISP-22-DINGGUI_08)",
+        "dingfu-02 (W3-DISP-24-DINGFU_02)"
+      ],
+      "delegatedAllowlist": [],
+      "substantiveOwnerGated": [
+        {
+          "formationId": "dinggui-08",
+          "definitionId": "W3-DISP-22-DINGGUI_08",
+          "definitionDigestV1": "e3d9e112bff03d3f5ae3c3d999b38ed2d650c4a113b8e81ba996d6cd4c3466fd",
+          "requiredOwnerDecisions": [
+            "OD-S6-DINGGUI08-01"
+          ]
+        },
+        {
+          "formationId": "dingfu-02",
+          "definitionId": "W3-DISP-24-DINGFU_02",
+          "definitionDigestV1": "923dd2c708917583a3ea3bcafb655c80c82463586b26d9755cca7cd7cce3a7c5",
+          "requiredOwnerDecisions": [
+            "OD-S6-MULTI-SCHOOL-CONTESTED-01",
+            "OD-S6-PREFACE-BREAKERS-01"
+          ]
+        }
+      ],
+      "explicitPreconditions": [
+        "Category-B delegated scope for S6-EXT07-OFFSET is empty (0 Category-B formations use EXT-07)"
+      ]
+    }
+  ]
+}

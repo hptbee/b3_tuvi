@@ -90,8 +90,8 @@ describe('Workstream E/F/H/I — OD-DOM-CLUSTERS-94-01 Contracts, Staged Scope-0
     assert.equal(/import\s*\(\s*[^'"\s)]/.test(stripped), false);
     assert.equal(/domainContracts|attestation/.test(stripped), false);
 
-    assert.equal(CONTRACTS.length, 26);
-    assert.equal(ALL_DECISION_KEYS.length, 60);
+    assert.equal(CONTRACTS.length, 30);
+    assert.equal(ALL_DECISION_KEYS.length, 71);
   });
 
   it('matches od-dom-clusters-94-and-gated-184.v1.json 1:1 across 94 cells, 96 units, 4 clusters, 11 Hao, and grounded non-192 cells', () => {
@@ -345,11 +345,20 @@ describe('Workstream E/F/H/I — OD-DOM-CLUSTERS-94-01 Contracts, Staged Scope-0
     const realLedger = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, aiLedgerPath(V3_LIBRARY_ID)), 'utf8'));
     const realReleaseArtifact = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8'));
 
-    // Default runtime artifacts on current main must keep every Cluster-94 unit strictly INERT / WITHHELD
+    // Scope-004 is pinned in V2_SCOPE_EXTENSIONS: every released Cluster-94 unit in v3-release.v1.json must be backed by an approved digest-bound ledger entry (never released without an approved review), while raw booleans/unpinned probes still fail closed.
+    assert.equal(isCluster94ScopePinned(V2_SCOPE_EXTENSIONS), true);
     for (const uid of CLUSTER94_UNIT_IDS) {
       const cid = tokenOf(uid);
-      assert.equal(realReleaseArtifact.candidates.some((c) => c.candidateId === cid && c.publication === 'released'), false);
-      assert.equal(realLedger.entries.some((e) => e.starId === cid), false);
+      const cand = realReleaseArtifact.candidates.find((c) => c.candidateId === cid);
+      const ledgerEntry = realLedger.entries.find((e) => e.starId === cid);
+      assert.ok(cand, `Expected candidate ${cid} (${uid}) in release artifact`);
+      assert.ok(ledgerEntry, `Expected ledger entry ${cid} (${uid}) in AI release ledger`);
+      if (cand.publication === 'released') {
+        const latest = ledgerEntry.aiVerification?.at(-1);
+        assert.equal(latest?.decision, 'approved', `${uid} must have latest approved decision`);
+        assert.equal(latest?.reviewedDigest, ledgerEntry.contentDigest, `${uid} approval must match current digest`);
+        assert.equal(cand.contentDigest, ledgerEntry.contentDigest, `${uid} released digest must match ledger`);
+      }
     }
     const defaultRuntimeProbe = evaluateCluster94ReleaseEligibility({
       cell: 'da_la:tu_tuc',

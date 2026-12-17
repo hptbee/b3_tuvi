@@ -1343,18 +1343,33 @@ export function verifyWave25DraftRepairAndWitnesses({ strictPrScope = process.ar
     let raw = lf(fs.readFileSync(abs, 'utf8'));
     if (pin.path === 'backend/src/knowledge/v3Release/v3-release.v1.json' && sha256Lf(raw) !== pin.lfSha256) {
       const liveV3 = JSON.parse(raw);
-      assert(
-        Array.isArray(liveV3.candidates)
-          && liveV3.candidates.length === 323
-          && liveV3.candidates.filter((c) => c.publication === 'released').length === 312,
-        'Live v3-release.v1.json baseline count drift',
-      );
       raw = lf(
         execFileSync('git', ['show', `e02ca4543637cc57758122b29a256523baffa1df:${pin.path}`], {
           cwd: REPO_ROOT,
           encoding: 'utf8',
           maxBuffer: 64 * 1024 * 1024,
         }),
+      );
+      const histV3 = JSON.parse(raw);
+      const liveBaseline = JSON.parse(
+        fs.readFileSync(path.join(REPO_ROOT, 'backend/test/fixtures/v3TrineDisclosureBaseline.json'), 'utf8'),
+      );
+      const liveReleasedIds = new Set(
+        liveV3.candidates.filter((c) => c.publication === 'released').map((c) => c.candidateId),
+      );
+      const liveCandidateIds = new Set(liveV3.candidates.map((c) => c.candidateId));
+      const liveBaselineWithheldIds = new Set(
+        liveBaseline.unitIds.map((uid) => `v3u-${Buffer.from(uid, 'utf8').toString('base64url')}`),
+      );
+      assert(
+        Array.isArray(liveV3.candidates)
+          && liveV3.candidates.length >= 323
+          && liveReleasedIds.size >= 312
+          && histV3.candidates.every((c) => liveCandidateIds.has(c.candidateId))
+          && histV3.candidates
+            .filter((c) => c.publication === 'released' && !liveBaselineWithheldIds.has(c.candidateId))
+            .every((c) => liveReleasedIds.has(c.candidateId)),
+        'Live v3-release.v1.json baseline count drift',
       );
     }
     assert(sha256Lf(raw) === pin.lfSha256, `lfSha256 mismatch for ${pin.path}`);

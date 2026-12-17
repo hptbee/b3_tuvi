@@ -16,7 +16,7 @@
     "formationId": "combo_15",
     "formationName": "Thạch Trung Ẩn Ngọc",
     "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
-    "definitionDigestV1": "b5fb92da3c702b088725e4b048e7c1b89b7157f3ab7a8d23e6f4ca52c7b7a61d",
+    "definitionDigestV1": "177824e88fa6a2cdda0eb4faf9a56f504e7cc9a7d07efbb14e18afd9c378cd98",
     "tier": "BUCKET_B_SCOPE_006"
   },
   "sources": [
@@ -30,6 +30,19 @@
       "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
       "original": "6 論石中隱玉格命在子午逢巨門是也\n7 詩　巨門子午二宮逢　身命逢之必貴榮\n8 曰　更得三方科祿拱　石中隱玉是豐隆",
       "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, Nhất Thập Tứ Đẳng Quyết, Thạch Trung Ẩn Ngọc)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-TONGYUAN-E-77",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+      "startLine": 77,
+      "endLine": 77,
+      "sha256": "c21ad49589545fad4c9e9e105266b2f45520a7860807a6bd97120ffd1e629de8",
+      "fullFileSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "7 巨門子午科權祿石中隱玉福興隆〔冨丑[?]貴辛癸人上格丁[己/巳]次之丙戊主困〕",
+      "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, Thông Huyền Phú: Thạch Trung Ẩn Ngọc Bính Mậu chủ khốn)",
       "sourceAuthentication": "UNRESOLVED",
       "rights": "UNRESOLVED"
     },
@@ -79,15 +92,17 @@
       "polarity": "FAVOURABLE",
       "valence": "FAVOURABLE",
       "passageDigest": "26a631c3d11dd465a14ff3d6f69c6065013372952446154e721cb84444fb8aa2",
-      "definitionDigestV1": "b5fb92da3c702b088725e4b048e7c1b89b7157f3ab7a8d23e6f4ca52c7b7a61d",
+      "definitionDigestV1": "177824e88fa6a2cdda0eb4faf9a56f504e7cc9a7d07efbb14e18afd9c378cd98",
       "comparativeWitnesses": [],
-      "editorialVersion": "p3-w1-combo-15-thach-trung-an-ngoc-vi/1",
+      "editorialVersion": "p3-w1-combo-15-thach-trung-an-ngoc-vi/2",
       "servedUnder": {
         "decisions": [
           "MDC-D2/1#D2-DIGEST",
           "MDC-D2/1#D2-STRUCT",
           "MDC-D2/1#D2-UNIT",
-          "SCOPE-006#EXT-01-THAN-AND-EXT-04-STEM"
+          "MDC-SCOPE006-FORM/2#S6-D2P3-EXT",
+          "MDC-SCOPE006-FORM/2#S6-D2P8-OPS",
+          "MDC-SCOPE006-FORM/2#S6-D3-NATAL"
         ],
         "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c"
       },
@@ -95,8 +110,8 @@
         "paragraphs": [
           "Theo cổ văn Tử Vi Đẩu Số Toàn Thư, cung Mệnh hoặc cung Thân an tại cung Tý hoặc cung Ngọ gặp Cự Môn tọa thủ gọi là cách Thạch Trung Ẩn Ngọc; bài thơ cổ chép rằng thân mệnh gặp thế này chủ về quý vinh, lại thêm tam phương có Khoa Lộc củng chiếu thì càng thêm phong long."
         ],
-        "conditionVi": "Cách này áp dụng khi Cự Môn tọa thủ tại cung Tý hoặc cung Ngọ thuộc cung Mệnh hoặc cung Thân, kèm điều kiện tam hợp hội Khoa, Quyền hoặc Lộc và loại trừ các năm sinh Bính, Mậu theo chú giải cổ văn. Phần phân bậc tuổi Tân, Quý làm thượng cách và Đinh, Kỷ làm thứ cách là lời phẩm bình mức độ, không quy đổi thành điểm số.",
-        "exclusionVi": "Cổ văn lưu ý tránh các sát tinh Kình Dương, Đà La, Hỏa Tinh, Linh Tinh và Hóa Kỵ trong tam phương tứ chính; các trạng thái biến cách và cứu giải chưa được xác định đầy đủ từ đoạn nguồn này.",
+        "conditionVi": "Cách này áp dụng đồng nhất theo từng trụ cung được chọn trong biểu thức (W3-GATED-01-COMBO_15): hoặc cung Mệnh an tại Tý hay Ngọ có Cự Môn tọa thủ và tam hợp của cung Mệnh hội Khoa, Quyền hoặc Lộc (đồng thuận năm bảng Tứ Hóa S6-D3-NATAL), hoặc cung Thân an tại Tý hay Ngọ có Cự Môn tọa thủ và tam hợp của cung Thân hội Khoa, Quyền hoặc Lộc (cổng EXT-01 tách biệt Mệnh và Thân), đồng thời cả hai nhánh đều loại trừ các năm sinh can Bính và Mậu theo Thông Huyền Phú. Phần phân bậc tuổi Tân, Quý thượng cách và Đinh, Kỷ thứ cách là lời phẩm bình mức độ, không quy đổi thành điểm số.",
+        "exclusionVi": "Theo Thông Huyền Phú, năm sinh can Bính và Mậu chủ khốn được mã hóa trực tiếp thành điều kiện loại trừ trên can năm sinh. Các đoạn nguồn Nhất Thập Tứ Đẳng Quyết và Thông Huyền Phú không nêu điều kiện loại trừ đóng gồm Kình, Đà, Hỏa, Linh cùng Hóa Kỵ nên ràng buộc chưa có căn cứ văn bản này đã được gỡ khỏi đặc tả; các trạng thái biến cách và cứu giải chưa được xác định từ hai đoạn nguồn trên.",
         "cautionVi": "Đây là lời cổ thư mô tả một cách cục truyền thống trong Tử Vi Đẩu Số Toàn Thư, hoàn toàn không phải lời khẳng định hay dự báo chắc chắn về danh vọng, tài lộc hay cuộc đời của một cá nhân cụ thể.",
         "detailVi": "Bản cổ văn Nhất Thập Tứ Đẳng Quyết mở đầu bằng định nghĩa Mệnh tại Tý hoặc Ngọ gặp Cự Môn là cách Thạch Trung Ẩn Ngọc, tiếp theo bài thơ mở rộng phạm vi sang cả Thân và Mệnh đồng thời nhấn mạnh sự hội chiếu của Khoa và Lộc ở tam phương. Đoạn Thông Huyền Phú bổ sung lưu ý về thiên can năm sinh, khen tuổi Tân, Quý ở bậc cao, Đinh, Kỷ ở bậc tiếp theo và nêu tuổi Bính, Mậu chủ khốn.",
         "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh hoặc cung Thân và đứng độc lập song song với các lời luận đơn tinh của Cự Môn khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
@@ -113,17 +128,19 @@
         },
         {
           "field": "conditionVi",
-          "sha256": "63d05953acd5e96ac075d75492bcb873211b976f2cfd6931ebbda521ca683016",
+          "sha256": "bcf98bc1985d57ff0d7c264f9db8738a297285381d9d0d7c080f2e73caf28007",
           "sourceIds": [
             "W1-SHISI-A-90-92",
+            "W1-TONGYUAN-E-77",
             "D2-CONTRACT"
           ]
         },
         {
           "field": "exclusionVi",
-          "sha256": "cffb7d680d25c0b28956ec4972cb2d161288622fe6f6665ebb0adb97e1c4a37d",
+          "sha256": "5f6857e887a9269b875278c6b985f517199319cc10b3f2f7ea040c692cf3e143",
           "sourceIds": [
-            "W1-SHISI-A-90-92"
+            "W1-SHISI-A-90-92",
+            "W1-TONGYUAN-E-77"
           ]
         },
         {
@@ -138,7 +155,8 @@
           "field": "detailVi",
           "sha256": "7162db0d37ea27b621f068bbb8cbcc69327f4e35a1bc0a98558a6fa5fc80cf82",
           "sourceIds": [
-            "W1-SHISI-A-90-92"
+            "W1-SHISI-A-90-92",
+            "W1-TONGYUAN-E-77"
           ]
         },
         {
