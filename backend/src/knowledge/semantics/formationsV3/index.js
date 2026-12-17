@@ -35,6 +35,7 @@ export {
     CANONICAL_FORMATION_LIFECYCLE_STATES,
     LIFECYCLE_GOVERNANCE_LOCKS,
     SHARED_DECLARATIVE_PHASE_SPECS,
+    ADDITIVE_MING_W1_PHASE_SPECS,
     computeCanonicalLifecycleState,
     evaluateDynamicFormationLifecycle,
     evaluateChartFormationLifecycles,
@@ -43,10 +44,12 @@ export {
     FORMATION_LIFECYCLE_METADATA_SCHEMA,
     FORMATION_LIFECYCLE_METADATA_23,
     FORMATION_LIFECYCLE_METADATA_W1_7,
+    FORMATION_LIFECYCLE_METADATA_PHASE5C_12,
     FORMATION_LIFECYCLE_SUMMARY_23,
     FORMATION_LIFECYCLE_SUMMARY_W1_7,
     getFormationLifecycleMetadata,
     getFormationLifecycleMetadataByDefinitionId,
+    getPhase5cLifecycleMetadata,
     publicFormationLifecycleFor,
 } from './formationLifecycleMetadata.js';
 export { CACH_STATES, cachStateOf, analyzeFormationSet, FORMATION_EXCLUSIONS_V1, FORMATION_EXCLUSIONS_EXT_V2, FORMATION_PRIORITIES_V1 } from './structure.js';
