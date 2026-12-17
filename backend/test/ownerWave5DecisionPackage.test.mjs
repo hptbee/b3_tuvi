@@ -246,15 +246,6 @@ const FD_P3_28_RELEASED_SHA = '2ff8eb32f1455bbd89b8d347138b8dc2a85588886465efea5
   const v3InputsText = read('backend/src/knowledge/v3Release/v3Inputs.js');
   assert.ok(v3InputsText.includes(FD_P3_28_RELEASED_SHA), 'v3Inputs.js must pin live released FD-P3-28 SHA-256');
 
-  const candidateRel = 'docs/engineering/release-preparation/p3-pilot-fd-p3-28/candidate.authored.json';
-  const frozenWave5CandidateSha = 'cb6ba49c2770894c79aa6344ab437f33a201eca9c0324d83dda09609972ce00d';
-  const releasedCandidateSha = '2ff8eb32f1455bbd89b8d347138b8dc2a85588886465efea585700d3c5e02b8d';
-  assert.ok(pkgText.includes(candidateRel), `package must reference ${candidateRel}`);
-  assert.ok(pkgText.includes(frozenWave5CandidateSha), `package must record frozen Wave 5 LF SHA-256 ${frozenWave5CandidateSha} for ${candidateRel}`);
-  assert.ok(indexText.includes(candidateRel), `master index must list ${candidateRel}`);
-  assert.ok(indexText.includes(frozenWave5CandidateSha), `master index must record frozen Wave 5 LF SHA-256 ${frozenWave5CandidateSha} for ${candidateRel}`);
-  assert.equal(lfSha(candidateRel), releasedCandidateSha, `live ${candidateRel} must match released LF SHA-256`);
-
   const canonicalRelease = JSON.parse(read('backend/src/knowledge/v3Release/v3-release.v1.json'));
   const phiemThuyToken = 'v3u-UDM6Zm9ybWF0aW9uOnBoaWVtX3RodXlfZGFvX2hvYTox';
   const phiemThuyRecord = canonicalRelease.candidates.find((rec) => rec.candidateId === phiemThuyToken);

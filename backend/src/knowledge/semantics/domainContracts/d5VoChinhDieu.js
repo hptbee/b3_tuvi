@@ -6,7 +6,7 @@ import { getStarById, listCatalogStars } from '../../../engine/starCatalog.js';
 import { COMBINED_AUTHORITY_MODE, DECISION_LANES, activeDecisions, decisionLanes, inspectAuthority } from './authority.js';
 import { mainStarInventory } from './d8aScope.js';
 import { INTERPRETATION_HOLD, PUBLICATION, v2ActiveStagedKeys } from './d245Contracts.js';
-import { isPlainRecord, ownData } from '../plainSnapshot.js';
+import { isPlainRecord, ownData, snapshotData } from '../plainSnapshot.js';
 import { DK } from './contracts.js';
 
 export const D5_MENH_STRUCT_V1_KEY = DK.D5_MENH_STRUCT_V1 ?? 'MDC-D5-MENH-STRUCT/1#D5-MENH-STRUCT-V1';
@@ -53,6 +53,17 @@ export const ROSTER_STATUS = 'CANDIDATE_NEEDS_REVIEW';
 const ROSTER = new Set(R_SECTION_CANDIDATE_ROSTER);
 const STAR_CATEGORIES = ['chinh_tinh', 'phu_tinh', 'tu_hoa'];
 
+const safeChartSnapshot = (chart) => {
+    if (!isPlainRecord(chart)) return null;
+    const snap = snapshotData(chart, { nodes: 16384, depth: 12, keys: 512, string: 4096, allowUndefined: true });
+    return snap.ok && isPlainRecord(snap.value) ? snap.value : null;
+};
+const safeCapabilityOpt = (opts) => {
+    if (!isPlainRecord(opts)) return null;
+    const d = ownData(opts, 'capability');
+    return d.found ? (d.data ? (d.value ?? null) : null) : null;
+};
+
 const safePalacesOf = (normalized) => (Array.isArray(normalized?.palaces) ? normalized.palaces.filter((p) => p && typeof p === 'object') : []);
 const safeStarsOf = (palace) => (Array.isArray(palace?.stars) ? palace.stars.filter((s) => s && typeof s === 'object' && typeof s.starId === 'string') : []);
 const isChartStructureSafe = (normalized) => Array.isArray(normalized?.palaces)
@@ -71,12 +82,14 @@ const starsValid = (palace) => Array.isArray(palace?.stars) && palace.stars.ever
  * (D5_MARKER_READING_OPEN), never MATCH (markerReading:'OPEN'). Any other star of the engine profile, 紅鸞 and 天刑 included,
  * makes R-LITERAL occupied.
  */
-export function d5S1Trigger(normalized, { capability = null } = {}) {
+export function d5S1Trigger(normalized, opts = {}) {
+    const safeChart = safeChartSnapshot(normalized);
+    const capability = safeCapabilityOpt(opts);
     const d5Adopted = v2ActiveStagedKeys(capability).has(DK.D5_1A);
     const rosterStatus = d5Adopted ? 'ADOPTED_D5_1A' : ROSTER_STATUS;
     const unresolved = (reason, extra = {}) => deepFreeze({ trigger: 'UNRESOLVED', reason, readings: null, tuTucBranch: null, oppositeBranch: null, rosterStatus, markerReading: 'OPEN', ...extra });
-    const found = palaceOf(normalized, 'tu_tuc');
-    if (!isChartStructureSafe(normalized) || found.length !== 1 || !Number.isInteger(found[0].branchId) || found[0].branchId < 1 || found[0].branchId > 12 || !mainStarInventory(normalized).complete || !starsValid(found[0])) {
+    const found = palaceOf(safeChart, 'tu_tuc');
+    if (!isChartStructureSafe(safeChart) || found.length !== 1 || !Number.isInteger(found[0].branchId) || found[0].branchId < 1 || found[0].branchId > 12 || !mainStarInventory(safeChart).complete || !starsValid(found[0])) {
         return unresolved('INSUFFICIENT_FACTS');
     }
     const stars = found[0].stars;
@@ -110,11 +123,13 @@ export function d5S1Trigger(normalized, { capability = null } = {}) {
 const REQUIRED_EVIDENCE = ['REVIEWED_R_SECTION_ROSTER', 'SCHOOL_BINDING_FOR_BORROWING_UNIT', 'INDEPENDENT_COLLATION_OF_J2_602_OR_OWNER_ACCEPTANCE', 'ENGINE_CAST_TRIGGER_FIXTURES'];
 
 /** Fail-closed unless MDC-D5/1#D5-1A is active in AUTHORITY_V2 of a genuine capability (null/simulated/forged always stay held). */
-export function d5BorrowingEvidence(normalized, { capability } = {}) {
+export function d5BorrowingEvidence(normalized, opts = {}) {
+    const safeChart = safeChartSnapshot(normalized);
+    const capability = safeCapabilityOpt(opts);
     const d5Adopted = v2ActiveStagedKeys(capability).has(DK.D5_1A);
-    const trigger = d5S1Trigger(normalized, { capability });
+    const trigger = d5S1Trigger(safeChart, { capability });
     const opp = trigger.oppositeBranch;
-    const matchingOpp = opp === null ? [] : safePalacesOf(normalized).filter((p) => p.branchId === opp);
+    const matchingOpp = opp === null ? [] : safePalacesOf(safeChart).filter((p) => p.branchId === opp);
     const oppPalace = matchingOpp.length === 1 ? matchingOpp[0] : null;
     const oppFunctionId = oppPalace && typeof oppPalace.functionId === 'string' ? oppPalace.functionId : null;
     // Context only when the trigger MATCHes and the opposite palace has unique branch + valid catalog stars. Markers (Tuần/Triệt) are not stars and are not cited. Stars keep their OWN palace identity.
@@ -142,9 +157,10 @@ export function d5BorrowingEvidence(normalized, { capability } = {}) {
 /** Any palace other than tu_tuc: WITHHELD (D5-S2 for menh, D5-S3 otherwise). */
 export function d5PalaceEvidence(normalized, functionId) {
     if (functionId === 'tu_tuc') return deepFreeze({ scope: 'D5-S1', status: 'REFUSED', reason: 'USE_d5BorrowingEvidence', borrowedUnitIds: [], borrowedMainStarIds: [], geometry: 'NAVIGATION_ONLY' });
+    const safeChart = safeChartSnapshot(normalized);
     const scope = d5ScopeFor(functionId);
-    const found = palaceOf(normalized, functionId);
-    const known = !!scope && isChartStructureSafe(normalized) && found.length === 1 && mainStarInventory(normalized).complete && starsValid(found[0]);
+    const found = palaceOf(safeChart, functionId);
+    const known = !!scope && isChartStructureSafe(safeChart) && found.length === 1 && mainStarInventory(safeChart).complete && starsValid(found[0]);
     const vcd = known ? !found[0].stars.some((s) => s.category === 'chinh_tinh') : null;
     return deepFreeze({ scope: scope?.scopeId ?? null, status: 'WITHHELD', vcd, result: vcd ? 'UNRESOLVED_D5' : null, borrowedUnitIds: [], borrowedMainStarIds: [],
         geometry: 'NAVIGATION_ONLY', publication: PUBLICATION, interpretation: INTERPRETATION_HOLD, holds: ['D5_NOT_ADOPTED'] });
@@ -194,8 +210,9 @@ function buildNonTuTucScopes(chart) {
  *   when Tuần/Triệt sits on target OR opposite palace, emits zero child-count predictions, and emits zero fabricated VCD prose.
  */
 export function evaluateSharedVcdD51A(chart, authority = null) {
+    const safeChart = safeChartSnapshot(chart);
     const d5Adopted = v2ActiveStagedKeys(authority).has(DK.D5_1A);
-    const nonTuTucScopes = buildNonTuTucScopes(chart);
+    const nonTuTucScopes = buildNonTuTucScopes(safeChart);
     const d5S1bChildCountScope = {
         scopeId: 'D5-S1b',
         palace: 'tu_tuc',
@@ -258,10 +275,10 @@ export function evaluateSharedVcdD51A(chart, authority = null) {
         });
     }
 
-    const trigger = d5S1Trigger(chart, { capability: authority });
-    const baseEvidence = d5BorrowingEvidence(chart, { capability: authority });
-    const rawPalaces = safePalacesOf(chart);
-    const foundTuTuc = palaceOf(chart, 'tu_tuc');
+    const trigger = d5S1Trigger(safeChart, { capability: authority });
+    const baseEvidence = d5BorrowingEvidence(safeChart, { capability: authority });
+    const rawPalaces = safePalacesOf(safeChart);
+    const foundTuTuc = palaceOf(safeChart, 'tu_tuc');
     const tuTuc = foundTuTuc.length === 1 ? foundTuTuc[0] : null;
     const oppBranch = trigger.oppositeBranch;
     const matchingOpp = oppBranch !== null ? rawPalaces.filter((p) => p.branchId === oppBranch) : [];
@@ -422,9 +439,10 @@ function safeAuthorityArg(authorityOrOpts) {
 export function evaluateD5MenhStructuralGeometry(chart, authorityOrOpts = null) {
     const authority = safeAuthorityArg(authorityOrOpts);
     const authorityActive = hasGenuineV2DecisionKey(authority, D5_MENH_STRUCT_V1_KEY);
+    const safeChart = safeChartSnapshot(chart);
 
-    const menhMatches = palaceOf(chart, 'menh');
-    const diMatches = palaceOf(chart, 'thien_di');
+    const menhMatches = palaceOf(safeChart, 'menh');
+    const diMatches = palaceOf(safeChart, 'thien_di');
     const menhPalace = menhMatches.length === 1 ? menhMatches[0] : null;
     const thienDiPalace = diMatches.length === 1 ? diMatches[0] : null;
     const menhStars = safeStarsOf(menhPalace);
@@ -480,7 +498,7 @@ export function evaluateD5MenhStructuralGeometry(chart, authorityOrOpts = null) 
         });
     }
 
-    return computeD5MenhStructuralGeometryCore(chart, { authorityActive: true, inert: false });
+    return computeD5MenhStructuralGeometryCore(safeChart, { authorityActive: true, inert: false });
 }
 
 /**
@@ -488,7 +506,7 @@ export function evaluateD5MenhStructuralGeometry(chart, authorityOrOpts = null) 
  * exercising `NOT_APPLIED` / `TUAN_TRIET_UNCERTAINTY` / `ZERO_BORROWING_GEOMETRY_ONLY` without bypassing `evaluateD5MenhStructuralGeometry`.
  */
 export function inspectD5MenhStructuralGeometryInert(chart) {
-    return computeD5MenhStructuralGeometryCore(chart, { authorityActive: false, inert: true });
+    return computeD5MenhStructuralGeometryCore(safeChartSnapshot(chart), { authorityActive: false, inert: true });
 }
 
 function computeD5MenhStructuralGeometryCore(chart, { authorityActive, inert }) {
