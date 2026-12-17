@@ -38,13 +38,15 @@ const toanThuExplicitExp1Pins=JSON.parse(readFileSync(new URL('./supporting-toan
 freeze(toanThuExplicitExp1Pins);
 const toanThuExplicitExp23Pins=JSON.parse(readFileSync(new URL('./supporting-toan-thu-explicit-exp23-context-registry-pins.v1.json',import.meta.url),'utf8'));
 freeze(toanThuExplicitExp23Pins);
+const toanThuExplicitExp4Pins=JSON.parse(readFileSync(new URL('./supporting-toan-thu-explicit-exp4-context-registry-pins.v1.json',import.meta.url),'utf8'));
+freeze(toanThuExplicitExp4Pins);
 // Controlled Level-C derived supporting-star contextual cohorts (MDC-LEVELC/1#OD-SUP-DERIVED-01; sourceKind SUPPORTING_LEVEL_C_DERIVED).
 const levelCPins=JSON.parse(readFileSync(new URL('./supporting-levelc-context-registry-pins.v1.json',import.meta.url),'utf8'));
 freeze(levelCPins);
 const sha=text=>createHash('sha256').update(text,'utf8').digest('hex');
 const fail=code=>{throw Error(code);};
 // The compiled source family a descriptor must yield: T1 descriptors never accept a Toàn Thư unit, and the reverse.
-const isToanThuPin=d=>d===toanThu3Pins||d===toanThu3BPins||d===toanThu3CPins||d===toanThuSupCtxW7Pins||d===toanThuTier1W26Pins||d===toanThuExplicitS004Pins||d===toanThuExplicitExp1Pins||d===toanThuExplicitExp23Pins;
+const isToanThuPin=d=>d===toanThu3Pins||d===toanThu3BPins||d===toanThu3CPins||d===toanThuSupCtxW7Pins||d===toanThuTier1W26Pins||d===toanThuExplicitS004Pins||d===toanThuExplicitExp1Pins||d===toanThuExplicitExp23Pins||d===toanThuExplicitExp4Pins;
 const expectedFamily=descriptor=>{
  const kinds=new Set(descriptor.families.map(f=>f.sourceKind??'T1'));
  if(kinds.size!==1)fail('SUPPORTING_CONTEXT_MIXED_SOURCE_FAMILY');
@@ -123,6 +125,8 @@ export const loadSupportingToanThuExplicitExp1Sources=root=>loadSources(root,toa
 export const loadP2SupportingToanThuExplicitExp1Context=root=>loadPrepared(root,toanThuExplicitExp1Pins);
 export const loadSupportingToanThuExplicitExp23Sources=root=>loadSources(root,toanThuExplicitExp23Pins);
 export const loadP2SupportingToanThuExplicitExp23Context=root=>loadPrepared(root,toanThuExplicitExp23Pins);
+export const loadSupportingToanThuExplicitExp4Sources=root=>loadSources(root,toanThuExplicitExp4Pins);
+export const loadP2SupportingToanThuExplicitExp4Context=root=>loadPrepared(root,toanThuExplicitExp4Pins);
 export const loadSupportingLevelCSources=root=>loadSources(root,levelCPins);
 export const loadP2SupportingLevelCContext=root=>loadPrepared(root,levelCPins);
 function prepareSources(sources,relations,known,family){
@@ -149,7 +153,7 @@ function loadPrepared(root,descriptor){
  * have no peer edges or touching cell disputes. Any new dependency needs a reviewed closure adapter. */
 export function verifySupportingPublishedClosure(relations,rawUnits){
  const ids=new Set(rawUnits.map(u=>u.unitId));
- const descriptor=[pins,khongPins,tueTuongPins,luuPhaPins,phaToaiR2Pins,kiepSatPins,toanThu3Pins,toanThu3BPins,toanThu3CPins,toanThuSupCtxW7Pins,toanThuTier1W26Pins,toanThuExplicitS004Pins,toanThuExplicitExp1Pins,toanThuExplicitExp23Pins,levelCPins].find(d=>{
+ const descriptor=[pins,khongPins,tueTuongPins,luuPhaPins,phaToaiR2Pins,kiepSatPins,toanThu3Pins,toanThu3BPins,toanThu3CPins,toanThuSupCtxW7Pins,toanThuTier1W26Pins,toanThuExplicitS004Pins,toanThuExplicitExp1Pins,toanThuExplicitExp23Pins,toanThuExplicitExp4Pins,levelCPins].find(d=>{
   const expected=d.families.flatMap(f=>Object.keys(f.units));
   return ids.size===rawUnits.length&&expected.length===ids.size&&expected.every(id=>ids.has(id));
  });
@@ -182,4 +186,5 @@ export const loadPublishedP2SupportingToanThuTier1W26Context=root=>loadPublished
 export const loadPublishedP2SupportingToanThuExplicitS004Context=root=>loadPublishedPrepared(root,toanThuExplicitS004Pins);
 export const loadPublishedP2SupportingToanThuExplicitExp1Context=root=>loadPublishedPrepared(root,toanThuExplicitExp1Pins);
 export const loadPublishedP2SupportingToanThuExplicitExp23Context=root=>loadPublishedPrepared(root,toanThuExplicitExp23Pins);
+export const loadPublishedP2SupportingToanThuExplicitExp4Context=root=>loadPublishedPrepared(root,toanThuExplicitExp4Pins);
 export const loadPublishedP2SupportingLevelCContext=root=>loadPublishedPrepared(root,levelCPins);
