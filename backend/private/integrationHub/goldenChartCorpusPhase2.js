@@ -383,7 +383,7 @@ function runH02FormationsAndPerturbations() {
 
     const checks = {
         catalog63Complete: catalog63.totalCatalogEntries === 63 && catalog63.conflates63DispositionWith63Released === false && catalog63.liveReleasedP3FormationsCount >= 0 && catalog63.liveReleasedP3FormationsCount <= 63,
-        declarativeCatalogHas18Specs: declarativeCount === 18,
+        declarativeCatalogHas27Specs: declarativeCount === 27,
         allFlagshipsPresent,
         all18FormationPositiveNegativePairsMatched: allMatchedExpectation,
     };

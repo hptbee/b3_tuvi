@@ -14,6 +14,7 @@ const QUAN_LOC_BASE_PINS_PATH='backend/src/knowledge/semantics/interpretationV3/
 const QUAN_LOC_R2_PINS_PATH='backend/src/knowledge/semantics/interpretationV3/quan-loc-r2-registry-pins.v1.json';
 const QUAN_LOC_TD_R2_PINS_PATH='backend/src/knowledge/semantics/interpretationV3/quan-loc-thai-duong-r2-registry-pins.v1.json';
 const QUAN_LOC_MAJOR_R2_PINS_PATH='backend/src/knowledge/semantics/interpretationV3/quan-loc-major-r2-registry-pins.v1.json';
+const QUAN_LOC_MAJOR_BATCH2_R2_PINS_PATH='backend/src/knowledge/semantics/interpretationV3/quan-loc-major-batch2-r2-registry-pins.v1.json';
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const read=p=>fs.readFileSync(resolve(root,p),'utf8').replaceAll('\r\n','\n');
 const json=p=>JSON.parse(read(p));
@@ -26,6 +27,10 @@ export const QUAN_LOC_R2_REFS={
     thaiDuongFamilies:[{id:'quanloc2_td',packetRef:`${E}quan-loc-thai-duong-r2-units/quan-loc-thai-duong-units-r2.json`}],
     majorFamilies:[
         {id:'quanloc2_tv',packetRef:`${E}quan-loc-tu-vi-r2-units/quan-loc-tu-vi-units-r2.json`},
+    ],
+    majorBatch2Families:[
+        {id:'quanloc2_ts1',packetRef:`${E}quan-loc-that-sat-1-r2-units/quan-loc-that-sat-1-units-r2.json`},
+        {id:'quanloc2_ta1',packetRef:`${E}quan-loc-thai-am-1-r2-units/quan-loc-thai-am-1-units-r2.json`},
     ],
 };
 const base=json(QUAN_LOC_BASE_PINS_PATH),source=json(QUAN_LOC_R2_REFS.specsRef).sources.J2;
@@ -61,10 +66,12 @@ const buildPins=familyDefs=>{
 const primary=buildPins(QUAN_LOC_R2_REFS.families);
 const companion=buildPins(QUAN_LOC_R2_REFS.thaiDuongFamilies);
 const major=buildPins(QUAN_LOC_R2_REFS.majorFamilies);
-const allFamilies=[...primary.families,...companion.families,...major.families];
+const majorBatch2=buildPins(QUAN_LOC_R2_REFS.majorBatch2Families);
+const allFamilies=[...primary.families,...companion.families,...major.families,...majorBatch2.families];
 const targets=[[resolve(root,QUAN_LOC_R2_PINS_PATH),JSON.stringify(primary.pins,null,2)+'\n'],
     [resolve(root,QUAN_LOC_TD_R2_PINS_PATH),JSON.stringify(companion.pins,null,2)+'\n'],
-    [resolve(root,QUAN_LOC_MAJOR_R2_PINS_PATH),JSON.stringify(major.pins,null,2)+'\n']];
+    [resolve(root,QUAN_LOC_MAJOR_R2_PINS_PATH),JSON.stringify(major.pins,null,2)+'\n'],
+    [resolve(root,QUAN_LOC_MAJOR_BATCH2_R2_PINS_PATH),JSON.stringify(majorBatch2.pins,null,2)+'\n']];
 if(process.argv[1]&&fileURLToPath(import.meta.url)===process.argv[1]){
     if(process.argv.slice(2).length!==1||!['--write','--check'].includes(process.argv[2]))throw Error('Use --check or --write');
     for(const [out,text] of targets){

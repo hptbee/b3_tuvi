@@ -25,7 +25,7 @@
   },
   "provenancePins": {
     "cohortPath": "docs/engineering/release-preparation/supporting-toan-thu-explicit-exp4-context-1/explicit-exp4.authored.json",
-    "cohortSha256": "7d0dc7b5102ef7adedfeccbaddc8d554db734aefe32d345a35578da9e84b34de",
+    "cohortSha256": "21a4475cc0a6d31e1a5f474683da032f95985804950ee9d3b0c3608b79dbbc69",
     "unitsPath": "docs/knowledge/research/v3-p2-supporting-toan-thu-explicit-exp4/explicit-exp4-units.json",
     "unitsSha256": "b1fd22448d53ff5dd8a4d05e95b0bde200e5f03b11341c09371b586ba103fb99",
     "registryPinsPath": "backend/src/knowledge/semantics/interpretationV3/supporting-toan-thu-explicit-exp4-context-registry-pins.v1.json",
@@ -47,9 +47,9 @@
     },
     "immutableLiveReleasePins": {
       "v3ReleasePath": "backend/src/knowledge/v3Release/v3-release.v1.json",
-      "v3ReleaseSha256": "2164e9a5058dac127b73be801241df2ca9e9795375b0f8d6af827ff032ddbec8",
+      "v3ReleaseSha256": "b4faf5b7a1526a962e28d309c5f506c9c5562db6760fa92a892e602ca77a6b90",
       "aiReleaseLedgerPath": "docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json",
-      "aiReleaseLedgerSha256": "ab3aad68d2aa9064c7ba656c458e5043a44aaa1cb6690e2c6ce10b64a86986c6"
+      "aiReleaseLedgerSha256": "f6902ec0b3c2d029bf9e17429b12e7f04882e6cc25c8ce8839f202dd56ac0b43"
     }
   },
   "splitCellGroups": [
@@ -72,9 +72,9 @@
         "contextLines": [427, 434],
         "contextLfSpanSha256": "cea45f031edbd6fcc1d095a6e942d7db95998cda0cb39bcc30dc6859477f4a8c"
       },
-      "contentDigest": "e4f35bf99d4ca75b766e7828b53042f4d312b99eb5f1d6d48c509578c82b8261",
+      "contentDigest": "83a1fe883c29d35fd1c1888712397ec390d63fc3c4b28f3c0529f42e2fd98a5e",
       "sourceRevision": "98e40398220b9675e59cd2b355aed6f2e49145481d7613fdceb5321ff0717b10",
-      "editorialVersion": "f7a746a0c8e0ce2a0e4371db1132dfd329727ae4b529416c1351b7726af1e88d",
+      "editorialVersion": "e51573638641257d9180462341fcd925d7270bc84b30de2d212da786196a2d96",
       "unitDigest": "f3a3068e1e89e42744830193e3a016b16256f3c10e224e88afaf22436c4102d7",
       "servedUnderDecisions": [
         "MDC-D3/1#L-10",
@@ -187,9 +187,9 @@
         "contextLines": [712, 736],
         "contextLfSpanSha256": "efe76b53589501d504df967b87a6ba97cc845756e62ded80f41a10ee80993647"
       },
-      "contentDigest": "37b09cdd66cad4aef250d5b7644634fc658ad8807d37d9a5c79f215ba339b983",
+      "contentDigest": "645921e95a6c6ae5bced9b8352523b5bebeeef982224ccbd0096b36d2355e156",
       "sourceRevision": "a63a17b24af0b131ca6e601d9d838725fae7506cef684a1f828018e710ab1491",
-      "editorialVersion": "d7519a9a240c163595758f80bc50ca75bc78fb41c6003f8b1a96384dfdb906aa",
+      "editorialVersion": "371359d7c7ed6e6de35e4b731b63918523d5adf264f17b27fb3421de942c02a0",
       "unitDigest": "bb7cdb485f5b0bd2899363d736d2198d7e594f132eb37a55a7c5e9164d3162e3",
       "servedUnderDecisions": [
         "MDC-COSTAR/1#OD-COSTAR-PAIRING-01",

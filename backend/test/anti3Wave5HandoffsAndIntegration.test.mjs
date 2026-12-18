@@ -518,9 +518,9 @@ describe('Anti 3 Wave 5 — Cross-Module Shared-Chart Integration (Anti 3 <-> An
         // 5. M6 Live Release Parity (WS-07)
         const m6Parity = hub.verifyM6BridgeLiveReleaseParity([SHARED_BIRTH_INPUT]);
         assert.equal(m6Parity.ok, true);
-        assert.equal(m6Parity.liveV3ReleaseArtifact.totalRegisteredUnits, 1247);
+        assert.equal(m6Parity.liveV3ReleaseArtifact.totalRegisteredUnits, 1255);
         assert.equal(m6Parity.liveV3ReleaseArtifact.releasedUnitCount, 1236);
-        assert.equal(m6Parity.liveV3ReleaseArtifact.withheldUnitCount, 11);
+        assert.equal(m6Parity.liveV3ReleaseArtifact.withheldUnitCount, 19);
         assert.equal(m6Parity.liveV3ReleaseArtifact.distinctReleasedCellCount, 1094);
         assert.equal(m6Parity.publication, 'WITHHELD');
 

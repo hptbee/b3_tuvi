@@ -95,7 +95,7 @@ test('1. buildPhase4GoldenChartCorpus and runPhase4GoldenAdversarialSuite pass a
     assert.equal(corpus.twelveOrbits.length, 12);
     assert.equal(corpus.tenStems.length, 10);
     assert.equal(corpus.releasedP3FormationsCount, 10);
-    assert.equal(corpus.v3ReleaseSummary.withheldUnitsCount, 11);
+    assert.equal(corpus.v3ReleaseSummary.withheldUnitsCount, 19);
 
     assert.equal(corpus.status, 'INERT');
     assert.equal(corpus.publication, 'WITHHELD');
@@ -312,13 +312,13 @@ test('2. extractPhase4OptInFlag hardening rejects all hostile inputs directly an
     assert.equal(verifyM6EnvelopeIsolation(bridgeOptIn).isolated, true);
 });
 
-test('3. Live HTTP/runtime isolation with defaultV3Release serves all 10 released P3 formations, leaks 0/11 WITHHELD candidates, and blocks private/PII payloads', async (t) => {
+test('3. Live HTTP/runtime isolation with defaultV3Release serves all 10 released P3 formations, leaks 0/19 WITHHELD candidates, and blocks private/PII payloads', async (t) => {
     assert.equal(defaultV3Release.warm(), true);
     const v3Disk = JSON.parse(
         readFileSync(path.join(REPO_ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8'),
     );
     const withheldIds = v3Disk.candidates.filter((c) => c.publication !== 'released').map((c) => c.candidateId);
-    assert.equal(withheldIds.length, 11);
+    assert.equal(withheldIds.length, 19);
 
     const app = createApp({ v3Release: defaultV3Release, publicRateLimit: { maxRequests: 300 } });
     const server = app.listen(0, '127.0.0.1');

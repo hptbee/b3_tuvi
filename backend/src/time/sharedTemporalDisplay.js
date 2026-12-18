@@ -12,6 +12,7 @@
 // scoring: 'NONE', netting: false, winner: null, publicRelease: 'WITHHELD'.
 
 import { createHash } from 'node:crypto';
+import { types as utilTypes } from 'node:util';
 import { convertB3, isB3LunarYearUncertain, b3LunarYearUncertainDates } from '../calendar/b3Calendar.js';
 import { DIA_CHI, THIEN_CAN } from '../engine/constants.js';
 import { hourBranchIndex } from '../engine/hourBranch.js';
@@ -468,31 +469,75 @@ function validateDateTuple(tuple) {
 }
 
 const strOrNull = (v) => (typeof v === 'string' ? v : null);
-const stringsOf = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []);
+const stringsOf = (v) => (isPlainArray(v) ? arrayOwnDataItems(v).filter((x) => typeof x === 'string') : []);
+
+function ownDataValue(holder, key) {
+    if (holder === null || typeof holder !== 'object' || utilTypes.isProxy(holder)) {
+        return { found: false, data: false, value: undefined };
+    }
+    try {
+        const d = Object.getOwnPropertyDescriptor(holder, key);
+        if (!d) return { found: false, data: false, value: undefined };
+        return Object.hasOwn(d, 'value')
+            ? { found: true, data: true, value: d.value }
+            : { found: true, data: false, value: undefined };
+    } catch {
+        return { found: false, data: false, value: undefined };
+    }
+}
+
+function ownDataField(holder, key, fallback = undefined) {
+    const d = ownDataValue(holder, key);
+    return d.found && d.data ? d.value : fallback;
+}
+
+function isPlainArray(v) {
+    if (v === null || typeof v !== 'object' || utilTypes.isProxy(v) || !Array.isArray(v)) return false;
+    try {
+        return Object.getPrototypeOf(v) === Array.prototype;
+    } catch {
+        return false;
+    }
+}
+
+function arrayOwnDataItems(arr) {
+    if (!isPlainArray(arr)) return [];
+    const out = [];
+    for (let i = 0; i < arr.length; i += 1) {
+        const d = ownDataValue(arr, String(i));
+        out.push(d.found && d.data ? d.value : undefined);
+    }
+    return out;
+}
 
 function regimeOfEvidence(e) {
-    const explicit = strOrNull(e?.regime) ?? strOrNull(e?.content?.regime);
+    const content = ownDataField(e, 'content', null);
+    const explicit = strOrNull(ownDataField(e, 'regime', null))
+        ?? strOrNull(isPlainRecord(content) ? ownDataField(content, 'regime', null) : null);
     if (explicit === 'derived_rule' || explicit === 'formation_peer' || explicit === 'explicit_rule') return explicit;
-    const served = stringsOf(e?.servedUnder);
+    const served = stringsOf(ownDataField(e, 'servedUnder', null));
     if (served.some((k) => DERIVED_DECISION_KEYS.has(k))) return 'derived_rule';
     return 'explicit_rule';
 }
 
 function extractSecondSelectionRefs(natalSynthesis) {
-    const idx = natalSynthesis?.wholeChart?.evidenceIndex;
-    if (!Array.isArray(idx)) return [];
+    const wholeChart = ownDataField(natalSynthesis, 'wholeChart', null);
+    const idx = isPlainRecord(wholeChart) ? ownDataField(wholeChart, 'evidenceIndex', null) : null;
+    if (!isPlainArray(idx)) return [];
     const out = [];
-    for (const entry of idx) {
-        if (!entry || typeof entry !== 'object' || !Array.isArray(entry.citedBy)) continue;
-        const evidenceId = strOrNull(entry.evidenceId);
-        const homeFunctionId = strOrNull(entry.homeFunctionId);
-        for (const ref of entry.citedBy) {
-            if (!ref || typeof ref !== 'object' || ref.via !== 'SECOND_SELECTION') continue;
+    for (const entry of arrayOwnDataItems(idx)) {
+        if (!isPlainRecord(entry)) continue;
+        const citedBy = ownDataField(entry, 'citedBy', null);
+        if (!isPlainArray(citedBy)) continue;
+        const evidenceId = strOrNull(ownDataField(entry, 'evidenceId', null));
+        const homeFunctionId = strOrNull(ownDataField(entry, 'homeFunctionId', null));
+        for (const ref of arrayOwnDataItems(citedBy)) {
+            if (!isPlainRecord(ref) || ownDataField(ref, 'via', null) !== 'SECOND_SELECTION') continue;
             out.push({
                 evidenceId,
                 homeFunctionId,
-                functionId: strOrNull(ref.functionId),
-                starId: strOrNull(ref.starId),
+                functionId: strOrNull(ownDataField(ref, 'functionId', null)),
+                starId: strOrNull(ownDataField(ref, 'starId', null)),
                 disclosure: 'CROSS_PALACE_DEDUP_PRIMARY_CITED_ELSEWHERE',
             });
         }
@@ -509,15 +554,27 @@ function buildAllowlistedNatalCitationOverlay(chart, allowedBranchEntries, natal
             overlays: [],
         };
     }
-    const synthOk = natalSynthesis?.schema === RELEASED_SYNTHESIS_SCHEMA_ID
-        && natalSynthesis.ok !== false
-        && Array.isArray(natalSynthesis.palaces)
-        && natalSynthesis.palaces.length === 12
-        && natalSynthesis.palaces.every((p) => p && typeof p === 'object' && !Array.isArray(p) && typeof p.functionId === 'string');
+    if (!isPlainRecord(natalSynthesis)) {
+        return {
+            status: 'NOT_EVALUABLE',
+            reasonCode: 'RELEASED_SYNTHESIS_UNAVAILABLE',
+            citationsOnly: true,
+            periodRelabel: 'FORBIDDEN',
+            overlays: [],
+        };
+    }
+    const rawPalaces = ownDataField(natalSynthesis, 'palaces', null);
+    const palaceEntries = isPlainArray(rawPalaces) && rawPalaces.length === 12
+        ? arrayOwnDataItems(rawPalaces)
+        : null;
+    const synthOk = ownDataField(natalSynthesis, 'schema', null) === RELEASED_SYNTHESIS_SCHEMA_ID
+        && ownDataField(natalSynthesis, 'ok', undefined) !== false
+        && palaceEntries !== null
+        && palaceEntries.every((p) => isPlainRecord(p) && typeof ownDataField(p, 'functionId', null) === 'string');
     if (!synthOk) {
         return {
             status: 'NOT_EVALUABLE',
-            reasonCode: strOrNull(natalSynthesis?.code) ?? 'RELEASED_SYNTHESIS_UNAVAILABLE',
+            reasonCode: strOrNull(ownDataField(natalSynthesis, 'code', null)) ?? 'RELEASED_SYNTHESIS_UNAVAILABLE',
             citationsOnly: true,
             periodRelabel: 'FORBIDDEN',
             overlays: [],
@@ -537,9 +594,11 @@ function buildAllowlistedNatalCitationOverlay(chart, allowedBranchEntries, natal
     for (const branchId of [...byBranch.keys()].sort((a, b) => a - b)) {
         const chartPalace = chart.palaces.find((p) => p.branchId === branchId);
         const synthPalace = chartPalace
-            ? natalSynthesis.palaces.find((p) => p && typeof p === 'object' && p.functionId === chartPalace.functionId)
+            ? palaceEntries.find((p) => ownDataField(p, 'functionId', null) === chartPalace.functionId)
             : null;
-        if (!chartPalace || !synthPalace || synthPalace.structure?.branchId !== branchId) {
+        const synthStructure = synthPalace ? ownDataField(synthPalace, 'structure', null) : null;
+        const synthBranchId = isPlainRecord(synthStructure) ? ownDataField(synthStructure, 'branchId', null) : null;
+        if (!chartPalace || !synthPalace || synthBranchId !== branchId) {
             return {
                 status: 'NOT_EVALUABLE',
                 reasonCode: 'TEMPORAL_NATAL_OVERLAY_LAYOUT_MISMATCH',
@@ -548,19 +607,24 @@ function buildAllowlistedNatalCitationOverlay(chart, allowedBranchEntries, natal
                 overlays: [],
             };
         }
-        const evidence = Array.isArray(synthPalace.evidence)
-            ? synthPalace.evidence.filter((e) => e?.kind === 'RELEASED_UNIT' && e.palaceId === chartPalace.functionId)
+        const rawEvidence = ownDataField(synthPalace, 'evidence', null);
+        const evidence = isPlainArray(rawEvidence)
+            ? arrayOwnDataItems(rawEvidence).filter((e) => (
+                isPlainRecord(e)
+                && ownDataField(e, 'kind', null) === 'RELEASED_UNIT'
+                && ownDataField(e, 'palaceId', null) === chartPalace.functionId
+            ))
             : [];
         const explicitStarsHere = new Set(
             evidence
                 .filter((e) => regimeOfEvidence(e) === 'explicit_rule')
-                .map((e) => strOrNull(e.starId))
+                .map((e) => strOrNull(ownDataField(e, 'starId', null)))
                 .filter(Boolean),
         );
         const citations = evidence
             .map((e) => {
                 const regime = regimeOfEvidence(e);
-                const starId = strOrNull(e.starId);
+                const starId = strOrNull(ownDataField(e, 'starId', null));
                 return {
                     citationKind: 'RELEASED_NATAL_UNIT',
                     readingLayer: 'NATAL',
@@ -569,15 +633,15 @@ function buildAllowlistedNatalCitationOverlay(chart, allowedBranchEntries, natal
                     periodApplicability: 'UNRESOLVED_D7_OPEN',
                     regime,
                     explicitRulePresent: regime === 'explicit_rule' || (starId !== null && explicitStarsHere.has(starId)),
-                    unitId: strOrNull(e.unitId),
-                    candidateId: strOrNull(e.candidateId),
-                    contentDigest: strOrNull(e.contentDigest),
+                    unitId: strOrNull(ownDataField(e, 'unitId', null)),
+                    candidateId: strOrNull(ownDataField(e, 'candidateId', null)),
+                    contentDigest: strOrNull(ownDataField(e, 'contentDigest', null)),
                     functionId: chartPalace.functionId,
                     starId,
-                    cohostStarIds: stringsOf(e.cohostStarIds),
-                    hostCategory: strOrNull(e.hostCategory),
-                    sourcePolarity: strOrNull(e.sourcePolarity),
-                    servedUnder: stringsOf(e.servedUnder),
+                    cohostStarIds: stringsOf(ownDataField(e, 'cohostStarIds', null)),
+                    hostCategory: strOrNull(ownDataField(e, 'hostCategory', null)),
+                    sourcePolarity: strOrNull(ownDataField(e, 'sourcePolarity', null)),
+                    servedUnder: stringsOf(ownDataField(e, 'servedUnder', null)),
                     interpretation: null,
                 };
             })
@@ -609,7 +673,7 @@ function buildAllowlistedNatalCitationOverlay(chart, allowedBranchEntries, natal
 
     return {
         status: 'AVAILABLE',
-        synthesisDigest: strOrNull(natalSynthesis.synthesisDigest),
+        synthesisDigest: strOrNull(ownDataField(natalSynthesis, 'synthesisDigest', null)),
         citationsOnly: true,
         periodRelabel: 'FORBIDDEN',
         overlays,
@@ -1179,10 +1243,14 @@ function evaluateSharedTemporalDisplayInternal(rawBirthInput, rawViewRequest, op
             : []),
     ];
 
+    const natalSynthDesc = ownDataValue(options, 'natalSynthesis');
+    const rawNatalSynthesis = natalSynthDesc.found
+        ? (natalSynthDesc.data ? natalSynthDesc.value : Symbol.for('invalid_accessor'))
+        : undefined;
     const natalCitationOverlay = buildAllowlistedNatalCitationOverlay(
         chart,
         allowedPointerList,
-        options.natalSynthesis,
+        rawNatalSynthesis,
     );
 
     const menhPalace = chart.palaces.find((p) => p.isMenh === true);
@@ -1273,13 +1341,9 @@ export function evaluateSharedTemporalDisplay(rawBirthInput, rawViewRequest, opt
  * Keeps all 10 `TEMPORAL_DISPLAY_FILTERED_OUT_SURFACES` strictly locked and `datedEventProblemsCount === 0`.
  */
 function safeAuthorityOption(options) {
-    try {
-        if (!isPlainRecord(options)) return null;
-        const d = Object.getOwnPropertyDescriptor(options, 'authority');
-        return d && Object.hasOwn(d, 'value') ? (d.value ?? null) : null;
-    } catch {
-        return null;
-    }
+    if (!isPlainRecord(options)) return null;
+    const d = ownDataValue(options, 'authority');
+    return d.found && d.data ? (d.value ?? null) : null;
 }
 
 export function evaluatePublicTemporalDisplaySurface(rawBirthInput, rawViewRequest, options = {}) {

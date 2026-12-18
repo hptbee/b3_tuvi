@@ -756,7 +756,7 @@ export function buildWave26MasterArtifact(fdP328Artifact, cohortsArtifact) {
     const batchAll18 = evaluateAllDeclarativeLifecycles(w01Clean.handle);
 
     const declarativeParityChecks = {
-        catalogSpecCountIs18: DECLARATIVE_PHASE_CATALOG.length === 18 && batchAll18.totalSpecs === 18 && batchAll18.ok === true,
+        catalogSpecCountMatches27: DECLARATIVE_PHASE_CATALOG.length === 27 && batchAll18.totalSpecs === DECLARATIVE_PHASE_CATALOG.length && batchAll18.ok === true,
         combo01Wave25BreakerParity:
             d01Broken.activeStates.includes('FORMATION_BROKEN_PHA_CACH')
             && p01Broken.state === 'PHA_CACH_BROKEN'

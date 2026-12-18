@@ -55,7 +55,7 @@ export const QUAN_LOC_BATCH1_UNIT_IDS=Object.freeze(['P2:that_sat:quan_loc:1','P
 // P2:that_sat:quan_loc:1 stays blocked by OD-D1D6-P2-01 Q1c NO_REFERENT on reciprocal J2:742 vu_khuc 陷宮 in W2;
 // P2:tu_vi:quan_loc:1 is remediated by its r2 same-ID successor and still requires registered AI editorial review).
 // Blocked units stay registered WITHHELD: the published executor never executes them and no release may name them.
-export const QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS=Object.freeze(['P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1']);
+export const QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS=Object.freeze(['P2:liem_trinh:quan_loc:1']);
 // The only Quan Lộc batch-1 units that can ever be executed by the published runtime (still need a registered review to be released).
 export const QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS=Object.freeze(QUAN_LOC_BATCH1_UNIT_IDS.filter(id=>!QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS.includes(id)));
 // A release of either unit of a pair is refused unless its definition carries the reviewed SHOWN_TOGETHER relation for that pair
@@ -81,7 +81,8 @@ export const EXPLICIT_EXP1_SPLIT_CELL_SIBLING_GROUPS=Object.freeze([
  Object.freeze(['P2:van_khuc:tat_ach:2','P2:van_khuc:tat_ach:3','P2:van_khuc:tat_ach:4'])
 ]);
 export const EXPLICIT_EXP23_SPLIT_CELL_SIBLING_GROUPS=Object.freeze([Object.freeze(["P2:hoa_tinh:tai_bach:2","P2:hoa_tinh:tai_bach:3"]),Object.freeze(["P2:linh_tinh:dien_trach:2","P2:linh_tinh:dien_trach:3"]),Object.freeze(["P2:linh_tinh:no_boc:2","P2:linh_tinh:no_boc:3"]),Object.freeze(["P2:ta_phu:quan_loc:2","P2:ta_phu:quan_loc:3"]),Object.freeze(["P2:van_xuong:phu_the:2","P2:van_xuong:phu_the:3"]),Object.freeze(["P2:van_xuong:tai_bach:2","P2:van_xuong:tai_bach:3"]),Object.freeze(["P2:van_xuong:tu_tuc:2","P2:van_xuong:tu_tuc:3"]),Object.freeze(["P2:van_khuc:tu_tuc:2","P2:van_khuc:tu_tuc:3"]),Object.freeze(["P2:van_khuc:phu_the:2","P2:van_khuc:phu_the:3"]),Object.freeze(["P2:kinh_duong:tu_tuc:2","P2:kinh_duong:tu_tuc:3","P2:kinh_duong:tu_tuc:4"]),Object.freeze(["P2:da_la:tu_tuc:2","P2:da_la:tu_tuc:3","P2:da_la:tu_tuc:4"]),Object.freeze(["P2:van_khuc:menh:2","P2:van_khuc:menh:3","P2:van_khuc:menh:4"]),Object.freeze(["P2:ta_phu:menh:2","P2:ta_phu:menh:3","P2:ta_phu:menh:4"]),Object.freeze(["P2:kinh_duong:menh:2","P2:kinh_duong:menh:4"]),Object.freeze(["P2:hoa_tinh:menh:2","P2:hoa_tinh:menh:3"]),Object.freeze(["P2:linh_tinh:menh:2","P2:linh_tinh:menh:3"])]);
-export const SPLIT_CELL_GROUPS=Object.freeze([...TIER1_SPLIT_CELL_SIBLING_GROUPS,...EXPLICIT_S004_SPLIT_CELL_SIBLING_GROUPS,...EXPLICIT_EXP1_SPLIT_CELL_SIBLING_GROUPS,...EXPLICIT_EXP23_SPLIT_CELL_SIBLING_GROUPS]);
+export const EXPLICIT_EXP4_SPLIT_CELL_SIBLING_GROUPS=Object.freeze([Object.freeze(["P2:huu_bat:menh:2","P2:huu_bat:menh:3"])]);
+export const SPLIT_CELL_GROUPS=Object.freeze([...TIER1_SPLIT_CELL_SIBLING_GROUPS,...EXPLICIT_S004_SPLIT_CELL_SIBLING_GROUPS,...EXPLICIT_EXP1_SPLIT_CELL_SIBLING_GROUPS,...EXPLICIT_EXP23_SPLIT_CELL_SIBLING_GROUPS,...EXPLICIT_EXP4_SPLIT_CELL_SIBLING_GROUPS]);
 export function splitCellSiblingsOf(unitId){
  return SPLIT_CELL_GROUPS.find(group=>group.includes(unitId))??null;
 }
@@ -311,6 +312,8 @@ export const SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS=Object.freeze([
 ]);
 // Explicit pure-J2 Toàn Thư quyển 2 supporting contextual units (Phase C2 Wave EXP-2 & EXP-3: 52 atomic units / 32 net-new cells); registered WITHHELD until independently approved.
 export const SUPPORTING_TOAN_THU_EXPLICIT_EXP23_UNIT_IDS=Object.freeze(["P2:hoa_tinh:no_boc:2","P2:hoa_tinh:tai_bach:2","P2:hoa_tinh:tai_bach:3","P2:hoa_tinh:tu_tuc:2","P2:hoa_tinh:huynh_de:2","P2:hoa_tinh:quan_loc:2","P2:linh_tinh:dien_trach:2","P2:linh_tinh:dien_trach:3","P2:linh_tinh:no_boc:2","P2:linh_tinh:no_boc:3","P2:linh_tinh:quan_loc:2","P2:linh_tinh:tu_tuc:2","P2:linh_tinh:huynh_de:2","P2:ta_phu:quan_loc:2","P2:ta_phu:quan_loc:3","P2:ta_phu:phuc_duc:2","P2:ta_phu:tu_tuc:3","P2:van_xuong:no_boc:2","P2:van_xuong:phu_mau:2","P2:van_xuong:phu_the:2","P2:van_xuong:phu_the:3","P2:van_xuong:quan_loc:2","P2:van_xuong:tai_bach:2","P2:van_xuong:tai_bach:3","P2:van_xuong:tu_tuc:2","P2:van_xuong:tu_tuc:3","P2:van_khuc:tu_tuc:2","P2:van_khuc:tu_tuc:3","P2:van_khuc:phu_the:2","P2:van_khuc:phu_the:3","P2:loc_ton:huynh_de:2","P2:kinh_duong:tu_tuc:2","P2:kinh_duong:tu_tuc:3","P2:kinh_duong:tu_tuc:4","P2:da_la:tu_tuc:2","P2:da_la:tu_tuc:3","P2:da_la:tu_tuc:4","P2:kinh_duong:phu_mau:2","P2:van_khuc:menh:2","P2:van_khuc:menh:3","P2:van_khuc:menh:4","P2:ta_phu:menh:2","P2:ta_phu:menh:3","P2:ta_phu:menh:4","P2:loc_ton:menh:3","P2:kinh_duong:menh:2","P2:kinh_duong:menh:4","P2:hoa_tinh:menh:2","P2:hoa_tinh:menh:3","P2:linh_tinh:menh:2","P2:linh_tinh:menh:3","P2:dia_khong:menh:2"]);
+// Additive pure-J2 Toàn Thư quyển 2 explicit supporting contextual units (EXP-4: 3 atomic units / 2 cells starting at :2, keeping frozen EXP23 untouched); registered WITHHELD until independently approved.
+export const SUPPORTING_TOAN_THU_EXPLICIT_EXP4_UNIT_IDS=Object.freeze(["P2:huu_bat:menh:2","P2:huu_bat:menh:3","P2:ta_phu:no_boc:2"]);
 // P3 formation interpretation units governed under MDC-D2/1 (D2-STRUCT, D2-DIGEST, D2-UNIT) [+ MDC-D2P3/1#D2P-3 for Tier-1] and release policy V2; registered WITHHELD until independently approved.
 const P3_MAJOR_STAR_PEERS=Object.freeze(['tu_vi','thien_co','thai_duong','vu_khuc','thien_dong','liem_trinh','thien_phu','thai_am','tham_lang','cu_mon','thien_tuong','thien_luong','that_sat','pha_quan']);
 export const P3_FORMATION_UNIT_IDS=Object.freeze([
@@ -339,7 +342,9 @@ export const P3_FORMATION_PEER_STARS=Object.freeze({
  'P3:formation:tai_loc_giap_ma:1':Object.freeze(['thien_ma','loc_ton',...P3_MAJOR_STAR_PEERS]),
  'P3:formation:nhat_nguyet_chieu_bich:1':Object.freeze(['thai_duong','thai_am'])
 });
-export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS,...TAI_BACH_BATCH1_UNIT_IDS,...QUAN_LOC_BATCH1_UNIT_IDS,...TAI_BACH_BATCH2_UNIT_IDS,...TAI_BACH_BATCH4_UNIT_IDS,...TAI_BACH_BATCH5_UNIT_IDS,...THIEN_DI_BATCH1_UNIT_IDS,...NO_BOC_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH1_UNIT_IDS,...PHU_THE_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH1_UNIT_IDS,...TU_TUC_BATCH1_UNIT_IDS,...PHU_MAU_BATCH1_UNIT_IDS,...DIEN_TRACH_BATCH3_UNIT_IDS,...HUYNH_DE_BATCH1_UNIT_IDS,...THIEN_DI_BATCH2_UNIT_IDS,...QUAN_LOC_BATCH3_UNIT_IDS,...NO_BOC_BATCH2_UNIT_IDS,...TAT_ACH_BATCH1_UNIT_IDS,...PHU_THE_BATCH2_UNIT_IDS,...PHU_MAU_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH4_UNIT_IDS,...HUYNH_DE_BATCH2_UNIT_IDS,...DECISIONS2_UNIT_IDS,...BATCH_E_UNIT_IDS,...BATCH_F_UNIT_IDS,...BATCH_G_UNIT_IDS,...BATCH_H_UNIT_IDS,...TAT_ACH_G1_UNIT_IDS,...P2BR_G2_UNIT_IDS,...P2BR_G3_UNIT_IDS,...P2BR_BR1_UNIT_IDS,...P2BR_WHB_UNIT_IDS,...SUPPORTING_CONTEXT_UNIT_IDS,...SUPPORTING_KHONG_DAO_UNIT_IDS,...SUPPORTING_TUE_CAI_TUONG_UNIT_IDS,...SUPPORTING_LUU_PHA_UNIT_IDS,...SUPPORTING_KIEP_SAT_UNIT_IDS,...SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS,...P2BR_DISPUTED_COHORTS_UNIT_IDS,...NOD_WAVE_UNIT_IDS,...SUPPORTING_TOAN_THU_WAVE3_B_UNIT_IDS,...SUPPORTING_TOAN_THU_WAVE3_C_UNIT_IDS,...SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS,...SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS,...SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS,...TU_TUC_CM2_UNIT_IDS,...SUPPORTING_LEVELC_UNIT_IDS,...P3_FORMATION_UNIT_IDS,...SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS,...MAJOR_COMPLETION_UNIT_IDS,...SUPPORTING_TOAN_THU_EXPLICIT_EXP23_UNIT_IDS]);
+// Clean-slate additive r2 Phá Quân × Mệnh successor units (P2M3:pha_quan:menh:25..29), keeping historical :04a/:05/:07/:12/:14 untouched and WITHHELD.
+export const PHA_QUAN_MENH_R2_UNIT_IDS=Object.freeze(['25','26','27','28','29'].map(n=>`P2M3:pha_quan:menh:${n}`));
+export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS,...TAI_BACH_BATCH1_UNIT_IDS,...QUAN_LOC_BATCH1_UNIT_IDS,...TAI_BACH_BATCH2_UNIT_IDS,...TAI_BACH_BATCH4_UNIT_IDS,...TAI_BACH_BATCH5_UNIT_IDS,...THIEN_DI_BATCH1_UNIT_IDS,...NO_BOC_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH1_UNIT_IDS,...PHU_THE_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH1_UNIT_IDS,...TU_TUC_BATCH1_UNIT_IDS,...PHU_MAU_BATCH1_UNIT_IDS,...DIEN_TRACH_BATCH3_UNIT_IDS,...HUYNH_DE_BATCH1_UNIT_IDS,...THIEN_DI_BATCH2_UNIT_IDS,...QUAN_LOC_BATCH3_UNIT_IDS,...NO_BOC_BATCH2_UNIT_IDS,...TAT_ACH_BATCH1_UNIT_IDS,...PHU_THE_BATCH2_UNIT_IDS,...PHU_MAU_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH4_UNIT_IDS,...HUYNH_DE_BATCH2_UNIT_IDS,...DECISIONS2_UNIT_IDS,...BATCH_E_UNIT_IDS,...BATCH_F_UNIT_IDS,...BATCH_G_UNIT_IDS,...BATCH_H_UNIT_IDS,...TAT_ACH_G1_UNIT_IDS,...P2BR_G2_UNIT_IDS,...P2BR_G3_UNIT_IDS,...P2BR_BR1_UNIT_IDS,...P2BR_WHB_UNIT_IDS,...SUPPORTING_CONTEXT_UNIT_IDS,...SUPPORTING_KHONG_DAO_UNIT_IDS,...SUPPORTING_TUE_CAI_TUONG_UNIT_IDS,...SUPPORTING_LUU_PHA_UNIT_IDS,...SUPPORTING_KIEP_SAT_UNIT_IDS,...SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS,...P2BR_DISPUTED_COHORTS_UNIT_IDS,...NOD_WAVE_UNIT_IDS,...SUPPORTING_TOAN_THU_WAVE3_B_UNIT_IDS,...SUPPORTING_TOAN_THU_WAVE3_C_UNIT_IDS,...SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS,...SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS,...SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS,...TU_TUC_CM2_UNIT_IDS,...SUPPORTING_LEVELC_UNIT_IDS,...P3_FORMATION_UNIT_IDS,...SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS,...MAJOR_COMPLETION_UNIT_IDS,...SUPPORTING_TOAN_THU_EXPLICIT_EXP23_UNIT_IDS,...SUPPORTING_TOAN_THU_EXPLICIT_EXP4_UNIT_IDS,...PHA_QUAN_MENH_R2_UNIT_IDS]);
 export const V3_RECORD_IDS=Object.freeze(V3_UNIT_IDS.map(tokenOf));
 // Exact public identity of each record: [starId, function palace, cohosts named in the condition, polarity].
 const PUBLIC_IDENTITIES=Object.freeze({
@@ -541,6 +546,14 @@ const PUBLIC_IDENTITIES=Object.freeze({
  "P2:linh_tinh:menh:2":["linh_tinh","menh",[],"unfavourable"],
  "P2:linh_tinh:menh:3":["linh_tinh","menh",[],"mixed"],
  "P2:dia_khong:menh:2":["dia_khong","menh",[],"unfavourable"],
+ "P2:huu_bat:menh:2":["huu_bat","menh",[],"favourable"],
+ "P2:huu_bat:menh:3":["huu_bat","menh",[],"mixed"],
+ "P2:ta_phu:no_boc:2":["ta_phu","no_boc",[],"unfavourable"],
+ "P2M3:pha_quan:menh:25":["pha_quan","menh",["tu_vi"],"favourable"],
+ "P2M3:pha_quan:menh:26":["pha_quan","menh",[],"favourable"],
+ "P2M3:pha_quan:menh:27":["pha_quan","menh",["tu_vi"],"favourable"],
+ "P2M3:pha_quan:menh:28":["pha_quan","menh",[],"unfavourable"],
+ "P2M3:pha_quan:menh:29":["pha_quan","menh",["liem_trinh"],"unfavourable"],
  ...SUPPORTING_LEVELC_PUBLIC_IDENTITIES,
  ...MAJOR_COMPLETION_PUBLIC_IDENTITIES});
 const PUBLIC_FORMATION_IDENTITIES=Object.freeze({

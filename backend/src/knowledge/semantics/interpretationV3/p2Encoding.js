@@ -19,6 +19,10 @@ const wave1Pins = JSON.parse(readFileSync(new URL('./wave1-registry-pins.v1.json
 freeze(wave1Pins);
 const wave1FamilyMap = indexFamilies(wave1Pins.families);
 export function wave1Family(unitId){return wave1FamilyMap.get(unitId)??null;}
+const wave1R2Pins = JSON.parse(readFileSync(new URL('./wave1-r2-registry-pins.v1.json', import.meta.url), 'utf8'));
+freeze(wave1R2Pins);
+const wave1R2FamilyMap = indexFamilies([wave1R2Pins.families[0]]);
+export function wave1R2Family(unitId){return wave1R2FamilyMap.get(unitId)??null;}
 // Wave2 families carry their own pinned star set and relation registry. Same compiler, no second evaluator.
 const wave2Pins = JSON.parse(readFileSync(new URL('./wave2-registry-pins.v1.json', import.meta.url), 'utf8'));
 freeze(wave2Pins);
@@ -121,6 +125,7 @@ if(supportingExp4Pins.families.some(f=>f.sourceKind!=='TOAN_THU_J2'))throw Error
 export function supportingExp4Family(unitId,digest){return supportingExp4Pins.families.find(f=>Object.hasOwn(f.units,unitId)&&f.units[unitId]===digest)??null;}
 export function wave1Blocked(raw){return ['MIGRATION_PENDING','BLOCKED_RESEARCH'].includes(raw.encodeStatus);}
 export function wave1RelationDigest(){return wave1Pins.relations;}
+export function wave1R2RelationDigest(){return wave1R2Pins.relations;}
 // interpretation-unit:3 validator: Ajv standalone code generated from schemas/common.v2 + interpretation-unit.v3 with the same
 // options (backend/scripts/buildP2UnitValidator.mjs, --check gate). Dependency-free, so this module and the release ledger check that
 // reaches it (scripts/release/check-star-ledger.mjs) also run from scripts/trust/run-at-base.mjs, where node_modules is absent.
@@ -277,7 +282,7 @@ const fail = code => { throw Error(code); };
 function checkedContext(input) {
     const c = snapshotP2ReadOnly(input), { raw, source } = c;
     const rawDigest = raw ? cachedFrozenReviewedDigest(raw) : null;
-    const family1=raw&&wave1Family(raw.unitId), family2=raw&&!family1?wave2Family(raw.unitId):null, family=family1||family2||null;
+    const family1=raw&&(wave1Family(raw.unitId)??wave1R2Family(raw.unitId)), family2=raw&&!family1?wave2Family(raw.unitId):null, family=family1||family2||null;
     // A Quan Lộc r2 successor carries a batch-1 id under its own pinned digest (quan-loc-r2-registry-pins.v1.json): matched by id AND digest,
     // so the batch-1 bytes still resolve to the batch-1 registration.
     const familyR2=raw&&!family?quanLocR2Family(raw.unitId,rawDigest):null;

@@ -2403,6 +2403,22 @@ export function verifyM6EnvelopeIsolation(bridgeReport) {
             if (containsMultiPlateObservation(syn)) {
                 violations.push('MULTI_PLATE_OBSERVATION_LEAKED_INTO_RELEASED_SYNTHESIS');
             }
+            const summaryNodes = [
+                syn.d4TraceableSummary,
+                syn.wholeChart?.d4TraceableSummary,
+                syn.phase4WholeChartIntelligence,
+                syn.wholeChart?.phase4WholeChartIntelligence,
+            ].filter(Boolean);
+            for (const node of summaryNodes) {
+                if (
+                    node.d4SummaryActive === true
+                    || node.publicSummaryAuthorized === true
+                    || (node.publicSummary && node.publicSummary.availability !== 'withheld')
+                ) {
+                    violations.push('UNADOPTED_D4_SUMMARY_ACTIVE_IN_RELEASED_SYNTHESIS');
+                    break;
+                }
+            }
             // Verify every served unit in releasedSynthesis has kind === 'RELEASED_UNIT' and non-mutated paragraphs
             for (const p of syn.palaces ?? []) {
                 for (const ev of p.evidence ?? []) {

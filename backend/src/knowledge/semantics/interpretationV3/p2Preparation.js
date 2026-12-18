@@ -1,6 +1,6 @@
 // Internal capability boundary: staging data alone is never an execution handle.
 import { readFileSync } from 'node:fs';
-import { validateAndCompileP2Placement, snapshotP2Data, verifiedFrozenP2Meta, cachedFrozenReviewedDigest, validateP2SourceRecord, wave1Blocked, wave1RelationDigest, wave2RelationDigest, wave2IsolatedRelationDigest, quanLocRelationDigest } from './p2Encoding.js';
+import { validateAndCompileP2Placement, snapshotP2Data, verifiedFrozenP2Meta, cachedFrozenReviewedDigest, validateP2SourceRecord, wave1Blocked, wave1RelationDigest, wave1R2RelationDigest, wave2RelationDigest, wave2IsolatedRelationDigest, quanLocRelationDigest } from './p2Encoding.js';
 import { reviewedDigest } from './reviewedPacket.js';
 import { p2AlternativePlan } from './p2ExecutionPlan.js';
 const pins = JSON.parse(readFileSync(new URL('./reviewed-registry-pins.v1.json', import.meta.url), 'utf8'));
@@ -34,7 +34,7 @@ export function prepareV3P2Unit(input, context, relationRegistry) {
         }
     } catch (e) { return invalid([{ path: '/relations', code: e.message }]); }
     // Quan Lộc (wave 3) accepts the frozen P1 registry or the P1 registry plus its reviewed additive successor; both digests are pinned.
-    const allowedRelationDigests = compiled.wave===2?[contextSnapshot.isolatedThatSat19===true?wave2IsolatedRelationDigest():wave2RelationDigest()]:compiled.wave===3?[pins.relations,quanLocRelationDigest()]:[compiled.wave1?wave1RelationDigest():pins.relations];
+    const allowedRelationDigests = compiled.wave===2?[contextSnapshot.isolatedThatSat19===true?wave2IsolatedRelationDigest():wave2RelationDigest()]:compiled.wave===3?[pins.relations,quanLocRelationDigest()]:compiled.wave1?[wave1RelationDigest(),wave1R2RelationDigest()]:[pins.relations];
     if (!allowedRelationDigests.includes(relationDigest)) return invalid([{ path: '/relations', code: 'RELATION_REGISTRY_MISMATCH' }]);
     let plan;
     try { plan = p2AlternativePlan(compiled.unit, compiled.sourceArchive, contextSnapshot); }

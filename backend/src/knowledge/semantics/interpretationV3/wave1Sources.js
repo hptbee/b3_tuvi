@@ -7,6 +7,7 @@ import {wave1Blocked} from './p2Encoding.js';
 export {wave1Family,wave1Blocked,wave1RelationDigest} from './p2Encoding.js';
 const freeze=x=>{if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(freeze);Object.freeze(x);}return x;};
 const pins=freeze(JSON.parse(readFileSync(new URL('./wave1-registry-pins.v1.json',import.meta.url),'utf8')));
+const r2Pins=freeze(JSON.parse(readFileSync(new URL('./wave1-r2-registry-pins.v1.json',import.meta.url),'utf8')));
 const fail=code=>{throw Error(code);};
 export function wave1Relations(packets){
     const all=new Map(packets.flatMap(p=>p.units).map(u=>[u.unitId,u]));
@@ -21,21 +22,21 @@ export function wave1Relations(packets){
             contextOnly:true};
     }))};
 }
-export function loadWave1Sources(root){
+function loadWave1FromPins(root,sourcePins){
     const data={};
-    for(const [path,digest]of Object.entries(pins.files)){
+    for(const [path,digest]of Object.entries(sourcePins.files)){
         const bytes=readFileSync(resolve(root,path));if(bytes.length>8<<20)fail('WAVE1_SOURCE_LIMIT');
         const text=bytes.toString('utf8').replaceAll('\r\n','\n');
         if(createHash('sha256').update(text).digest('hex')!==digest)fail('WAVE1_FILE_HASH_MISMATCH');
         data[path]=text;
     }
-    const packets=pins.families.map(f=>JSON.parse(data[f.packetRef]));
-    const p1Conventions=JSON.parse(data[pins.p1Ref]);
-    const source=JSON.parse(data[pins.specsRef]).sources.J2;
+    const packets=sourcePins.families.map(f=>JSON.parse(data[f.packetRef]));
+    const p1Conventions=JSON.parse(data[sourcePins.p1Ref]);
+    const source=JSON.parse(data[sourcePins.specsRef]).sources.J2;
     const relations=wave1Relations(packets);
-    if(reviewedDigest(relations)!==pins.relations)fail('WAVE1_RELATION_BINDING_MISMATCH');
+    if(reviewedDigest(relations)!==sourcePins.relations)fail('WAVE1_RELATION_BINDING_MISMATCH');
     const contexts=packets.map((packet,index)=>{
-        const family=pins.families[index],base=JSON.parse(data[pins.p2Ref]);
+        const family=sourcePins.families[index],base=JSON.parse(data[sourcePins.p2Ref]);
         const local=JSON.parse(data[family.conventionsRef]);
         const p2Conventions={...base,conventions:[...base.conventions,...local.conventions]};
         if(new Set([...p1Conventions.conventions,...p2Conventions.conventions].map(c=>c.id)).size!==p1Conventions.conventions.length+p2Conventions.conventions.length)fail('WAVE1_DUPLICATE_CONVENTION');
@@ -43,3 +44,5 @@ export function loadWave1Sources(root){
     });
     return freeze({contexts,relations});
 }
+export function loadWave1Sources(root,{r2Successors=false}={}){return loadWave1FromPins(root,r2Successors?r2Pins:pins);}
+export function loadWave1R2Sources(root){return loadWave1FromPins(root,r2Pins);}

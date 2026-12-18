@@ -20,18 +20,25 @@ export const SNAPSHOT_DEFAULTS = Object.freeze({ nodes: 8192, depth: 32, keys: 4
 const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
 export function isPlainRecord(v) {
-    if (v === null || typeof v !== 'object' || Array.isArray(v) || types.isProxy(v)) return false;
-    const proto = Object.getPrototypeOf(v);
-    return proto === Object.prototype || proto === null;
+    if (v === null || typeof v !== 'object' || types.isProxy(v) || Array.isArray(v)) return false;
+    try {
+        const proto = Object.getPrototypeOf(v);
+        return proto === Object.prototype || proto === null;
+    } catch {
+        return false;
+    }
 }
 
 export function snapshotData(value, limits = {}) {
-    const { nodes, depth, keys: maxKeys, string: maxString, allowUndefined, truncate } = { ...SNAPSHOT_DEFAULTS, ...limits };
     let count = 0;
     let truncated = false;
-    // Cycle tracking is only needed to report a cycle as `truncated`. Without `truncate` a cycle can never succeed anyway: it is
-    // walked until `depth` (or `nodes`) is exceeded, which fails the copy exactly as the cycle check did.
-    const path = truncate ? new Set() : null;
+    let nodes;
+    let depth;
+    let maxKeys;
+    let maxString;
+    let allowUndefined;
+    let truncate;
+    let path = null;
     const copy = (v, level) => {
         if (++count > nodes) throw new Error('limit');
         if (level > depth) { if (truncate) { truncated = true; return null; } throw new Error('limit'); }
@@ -75,7 +82,17 @@ export function snapshotData(value, limits = {}) {
         if (path !== null) path.delete(v);
         return out;
     };
-    try { const out = copy(value, 0); return { ok: true, value: out, truncated }; } catch { return { ok: false, value: undefined, truncated: false }; }
+    try {
+        if (limits !== undefined && limits !== null && (typeof limits !== 'object' || types.isProxy(limits))) throw new Error('invalid');
+        ({ nodes, depth, keys: maxKeys, string: maxString, allowUndefined, truncate } = { ...SNAPSHOT_DEFAULTS, ...(limits ?? {}) });
+        // Cycle tracking is only needed to report a cycle as `truncated`. Without `truncate` a cycle can never succeed anyway: it is
+        // walked until `depth` (or `nodes`) is exceeded, which fails the copy exactly as the cycle check did.
+        path = truncate ? new Set() : null;
+        const out = copy(value, 0);
+        return { ok: true, value: out, truncated };
+    } catch {
+        return { ok: false, value: undefined, truncated: false };
+    }
 }
 
 /**
@@ -84,7 +101,11 @@ export function snapshotData(value, limits = {}) {
  */
 export function ownData(holder, key) {
     if (holder === null || (typeof holder !== 'object' && typeof holder !== 'function') || types.isProxy(holder)) return { found: false, data: false, value: undefined };
-    const d = Object.getOwnPropertyDescriptor(holder, key);
-    if (!d) return { found: false, data: false, value: undefined };
-    return Object.hasOwn(d, 'value') ? { found: true, data: true, value: d.value } : { found: true, data: false, value: undefined };
+    try {
+        const d = Object.getOwnPropertyDescriptor(holder, key);
+        if (!d) return { found: false, data: false, value: undefined };
+        return Object.hasOwn(d, 'value') ? { found: true, data: true, value: d.value } : { found: true, data: false, value: undefined };
+    } catch {
+        return { found: false, data: false, value: undefined };
+    }
 }
