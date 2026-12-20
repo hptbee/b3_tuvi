@@ -3,9 +3,9 @@
 > **Governance Lock (`INERT` / `WITHHELD`):** `status: "INERT"` | `publication: "WITHHELD"` | `editorialRelease: "WITHHELD"` | `interpretationAllowed: false` | `publicExposure: false` | `ownerAuthorized: false` | `releaseAuthorized: false` | `isPermissionToPublish: false` | `claimedReleasedDelta: 0` | `sourceAuthentication: "UNRESOLVED"` | `rights: "UNRESOLVED"` | `winner: null` | `netting: false` | `scoring: "NONE"`.
 
 - **Base `origin/main`:** `0dd9ba838ad013291384ea3d84c1ee8e3675185d`
-- **Read-Only Dependency PR:** `#1108` (`anti1/phase5d-autonomous-completion` @ `4bcc36aa6e2a1803106aa5d2bab1cadac44fae89`) — **0 file overlap**
+- **Read-Only Dependency PR:** `#1108` (`anti1/phase5d-autonomous-completion` @ `bc03679c610faed3f2619008b42b9be3d06ee83b`) — **0 file overlap**
 - **Branch:** `anti1/phase5d1-editorial-evidence-recovery`
-- **Master Package `packageSha256`:** `5b47b01fc8c22ccf8ac242599cf2f647b8b3ae9b6d44c15610702ef0bc41eaf6`
+- **Master Package `packageSha256`:** `89e2d6ddd023a28e05d38ff448012bf6b71e17e2f02297074ed28bdf02f554c3`
 
 ## Deliverables
 
@@ -26,7 +26,8 @@
 ## Post-`#1108` Integration Sequence
 
 1. Merge PR `#1108` first into `main`.
-2. Re-verify each WS1 `contentDigest` on post-`#1108` `main` matches `ws1-editorial-clearance.v1.json`.
+2. Re-verify each WS1 `contentDigest` on post-`#1108` `main` matches `ws1-editorial-clearance.v1.json` (10/10 matched at `#1108` `bc03679c610faed3f2619008b42b9be3d06ee83b`).
+2.5. **Mandatory pre-ledger provenance gate (F12):** Owner verifies the per-unit `hostTranscriptProvenance` receipts (SHA-256 of `transcript.jsonl` & `transcript_full.jsonl`, parent invoke/delivery step indices, `hostVerifiedModels: ["gemini-4-carbon-high"]`, `bundleSha256`, and explicit disclosure `apiRequestId: NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME` — consistent with `0/1,400` existing `carbon-high-editorial` reports on `main` vs `177` legacy Anthropic `req_*` reports). No `apiRequestId` is fabricated.
 3. In a dedicated ledger PR, record the `8` `APPROVED` reports via `scripts/release/record-ai-review.mjs --library v3` (releasing `7` immediately; `P2:huu_bat:menh:2` waits for `:3`), and also record the `2` `REJECTED` reports (`P2:huu_bat:menh:3`, `P2M3:pha_quan:menh:28`) as immutable historical rejections (`decision: "rejected"`) before rebuilding `v3-release.v1.json`.
 4. In separate engineering/authoring PRs, fix `BUG-1..BUG-5`, remediate `P2:huu_bat:menh:3` and `P2M3:pha_quan:menh:28` (new digests + fresh independent reviews), and submit Owner decisions (`MDC-SCOPE006-FORM/2`, `OD-S6-MULTI-SCHOOL-CONTESTED-01`, `OD-CT13-06`, `Q-19.5`/`SP-01`, `D2P-3`/`D2P-7`, `GATE-RIGHTS-WIKISOURCE-02`, `GATE-PLATE-NAJ-03`).
 

@@ -17,11 +17,11 @@
   "scoring": "NONE",
   "baseOriginMainSha": "0dd9ba838ad013291384ea3d84c1ee8e3675185d",
   "readOnlyDependencyPr": 1108,
-  "readOnlyDependencyPrSha": "4bcc36aa6e2a1803106aa5d2bab1cadac44fae89",
+  "readOnlyDependencyPrSha": "bc03679c610faed3f2619008b42b9be3d06ee83b",
   "branch": "anti1/phase5d1-editorial-evidence-recovery",
   "policy": "b3-release-policy/3",
   "rubricVersion": "b3-ai-editorial-rubric/1",
-  "targetSnapshotPr1108Sha": "4bcc36aa6e2a1803106aa5d2bab1cadac44fae89",
+  "targetSnapshotPr1108Sha": "bc03679c610faed3f2619008b42b9be3d06ee83b",
   "authorReviewerSeparation": "10 fresh independent 1-unit-per-session Gemini Carbon (High) research subagents; zero #1108 pre-review notes provided; zero edits to #1108 ledgers or v3-release.v1.json.",
   "summaryCounts": {
     "totalReviewed": 10,
@@ -109,7 +109,7 @@
       "totalFindingsCount": 0,
       "stagedReportPath": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/staged-editorial-reviews/v3u-UDI6aHV1X2JhdDptZW5oOjI-83a1fe883c29.json",
       "canonicalLedgerTargetPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6aHV1X2JhdDptZW5oOjI-83a1fe883c29.json",
-      "reportSha256": "dd3f1ce274f6a197349f8b663b5b75098aedb4a230c25633d8c0381c772d76f7",
+      "reportSha256": "0e4968fdfe3a44b407315024f91f077a4c8fb9ac0d7153065f708153f147718e",
       "isolatedReplayOutcome": {
         "recordStatus": "recorded",
         "eligibleForReleaseInReplay": false,
@@ -123,7 +123,38 @@
         }
       },
       "ledgerAppliedOnBranch": false,
-      "releaseStatusOnMain": "NOT_MERGED_IN_MAIN"
+      "releaseStatusOnMain": "NOT_MERGED_IN_MAIN",
+      "hostTranscriptProvenance": {
+        "parentConversationId": "19215a48-c883-40e9-a3a5-76b4fc56037c",
+        "parentInvokeStepIndex": 1889,
+        "parentDeliveryStepIndex": 1900,
+        "hostVerifiedModels": [
+          "gemini-4-carbon-high"
+        ],
+        "totalSteps": 12,
+        "plannerTurnStepIndices": [
+          1,
+          5,
+          7,
+          9,
+          11
+        ],
+        "startedAtUtc": "2026-12-20T11:58:41Z",
+        "completedAtUtc": "2026-12-20T12:02:58Z",
+        "totalInputTokens": 269978,
+        "totalOutputTokens": 28785,
+        "isolatedReadBasenames": [
+          "v3u-UDI6aHV1X2JhdDptZW5oOjI.json",
+          "RELEASE_GOVERNANCE_V2.md",
+          "INTERPRETATION_EDITORIAL_POLICY.md"
+        ],
+        "transcriptJsonlSha256": "555f81ded1f98260cac6c42e4da18785e338f3a8b9f87c819193bfe9a7d65b62",
+        "transcriptJsonlBytes": 32868,
+        "transcriptFullSha256": "b9ca53843a087087a9ff014247dd236692faf139868ef6b5915ad73b43ea9bef",
+        "transcriptFullBytes": 152966,
+        "apiRequestId": null,
+        "apiRequestIdStatus": "NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME"
+      }
     },
     {
       "unitId": "P2:huu_bat:menh:3",
@@ -151,7 +182,7 @@
       "totalFindingsCount": 4,
       "stagedReportPath": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/staged-editorial-reviews/v3u-UDI6aHV1X2JhdDptZW5oOjM-f01958210a05.json",
       "canonicalLedgerTargetPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6aHV1X2JhdDptZW5oOjM-f01958210a05.json",
-      "reportSha256": "70f88cade24a415f334fb3228cf43afabba227f0e9d42798d3fb2169b4622b6b",
+      "reportSha256": "e4d4b8be213ea9f2b972b09027fa3c9207564d67bc73ec92544c4a493d408a62",
       "isolatedReplayOutcome": {
         "recordStatus": "recorded",
         "eligibleForReleaseInReplay": false,
@@ -165,7 +196,37 @@
         }
       },
       "ledgerAppliedOnBranch": false,
-      "releaseStatusOnMain": "NOT_MERGED_IN_MAIN"
+      "releaseStatusOnMain": "NOT_MERGED_IN_MAIN",
+      "hostTranscriptProvenance": {
+        "parentConversationId": "19215a48-c883-40e9-a3a5-76b4fc56037c",
+        "parentInvokeStepIndex": 1890,
+        "parentDeliveryStepIndex": 1904,
+        "hostVerifiedModels": [
+          "gemini-4-carbon-high"
+        ],
+        "totalSteps": 10,
+        "plannerTurnStepIndices": [
+          1,
+          5,
+          7,
+          9
+        ],
+        "startedAtUtc": "2026-12-20T11:58:41Z",
+        "completedAtUtc": "2026-12-20T12:03:03Z",
+        "totalInputTokens": 195755,
+        "totalOutputTokens": 27567,
+        "isolatedReadBasenames": [
+          "v3u-UDI6aHV1X2JhdDptZW5oOjM.json",
+          "RELEASE_GOVERNANCE_V2.md",
+          "INTERPRETATION_EDITORIAL_POLICY.md"
+        ],
+        "transcriptJsonlSha256": "f1691b80e1911a706758f608650d62eaa073574a082837e7d50f72f36fe5602e",
+        "transcriptJsonlBytes": 29936,
+        "transcriptFullSha256": "e7b68e61919143174ed3b4ec5b494a7c7bedbd1225df19529bc9761816300cb7",
+        "transcriptFullBytes": 155182,
+        "apiRequestId": null,
+        "apiRequestIdStatus": "NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME"
+      }
     },
     {
       "unitId": "P2:ta_phu:no_boc:2",
@@ -193,7 +254,7 @@
       "totalFindingsCount": 1,
       "stagedReportPath": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/staged-editorial-reviews/v3u-UDI6dGFfcGh1Om5vX2JvYzoy-645921e95a6c.json",
       "canonicalLedgerTargetPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dGFfcGh1Om5vX2JvYzoy-645921e95a6c.json",
-      "reportSha256": "bcf2670148a75bfc5664aa10e2e27a46ddebfdeb005d5f4e979eddbd2913c2b5",
+      "reportSha256": "4a37238e5ba81e7af9d0a569691724b855696cf630f9c98fa3265f7bfb808693",
       "isolatedReplayOutcome": {
         "recordStatus": "recorded",
         "eligibleForReleaseInReplay": true,
@@ -205,7 +266,37 @@
         }
       },
       "ledgerAppliedOnBranch": false,
-      "releaseStatusOnMain": "NOT_MERGED_IN_MAIN"
+      "releaseStatusOnMain": "NOT_MERGED_IN_MAIN",
+      "hostTranscriptProvenance": {
+        "parentConversationId": "19215a48-c883-40e9-a3a5-76b4fc56037c",
+        "parentInvokeStepIndex": 1891,
+        "parentDeliveryStepIndex": 1913,
+        "hostVerifiedModels": [
+          "gemini-4-carbon-high"
+        ],
+        "totalSteps": 10,
+        "plannerTurnStepIndices": [
+          1,
+          5,
+          7,
+          9
+        ],
+        "startedAtUtc": "2026-12-20T11:58:41Z",
+        "completedAtUtc": "2026-12-20T12:05:12Z",
+        "totalInputTokens": 216355,
+        "totalOutputTokens": 43027,
+        "isolatedReadBasenames": [
+          "v3u-UDI6dGFfcGh1Om5vX2JvYzoy.json",
+          "RELEASE_GOVERNANCE_V2.md",
+          "INTERPRETATION_EDITORIAL_POLICY.md"
+        ],
+        "transcriptJsonlSha256": "cdac0cef5aa54b172e7842d81275b014a9f70e56a14b3bcbdd4a816039db11bb",
+        "transcriptJsonlBytes": 30473,
+        "transcriptFullSha256": "240dac1e2eeb11232b2260992236e253c545c4c3ed60b77a868c30104e421372",
+        "transcriptFullBytes": 168867,
+        "apiRequestId": null,
+        "apiRequestIdStatus": "NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME"
+      }
     },
     {
       "unitId": "P2:that_sat:quan_loc:1",
@@ -233,7 +324,7 @@
       "totalFindingsCount": 0,
       "stagedReportPath": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/staged-editorial-reviews/v3u-UDI6dGhhdF9zYXQ6cXVhbl9sb2M6MQ-d94afc5739bb.json",
       "canonicalLedgerTargetPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dGhhdF9zYXQ6cXVhbl9sb2M6MQ-d94afc5739bb.json",
-      "reportSha256": "ea2199e200bec0781f81258bd2969b06ff90f1ddfb6b112eeecb6ef7b5e2c626",
+      "reportSha256": "2bf004b69b43ed1bcf447bc739828937a61741669bdeb8774adbeedae3310e8e",
       "isolatedReplayOutcome": {
         "recordStatus": "recorded",
         "eligibleForReleaseInReplay": true,
@@ -245,7 +336,37 @@
         }
       },
       "ledgerAppliedOnBranch": false,
-      "releaseStatusOnMain": "NOT_MERGED_IN_MAIN"
+      "releaseStatusOnMain": "NOT_MERGED_IN_MAIN",
+      "hostTranscriptProvenance": {
+        "parentConversationId": "19215a48-c883-40e9-a3a5-76b4fc56037c",
+        "parentInvokeStepIndex": 1892,
+        "parentDeliveryStepIndex": 1895,
+        "hostVerifiedModels": [
+          "gemini-4-carbon-high"
+        ],
+        "totalSteps": 11,
+        "plannerTurnStepIndices": [
+          1,
+          5,
+          8,
+          10
+        ],
+        "startedAtUtc": "2026-12-20T11:58:41Z",
+        "completedAtUtc": "2026-12-20T12:02:41Z",
+        "totalInputTokens": 212643,
+        "totalOutputTokens": 26905,
+        "isolatedReadBasenames": [
+          "v3u-UDI6dGhhdF9zYXQ6cXVhbl9sb2M6MQ.json",
+          "RELEASE_GOVERNANCE_V2.md",
+          "INTERPRETATION_EDITORIAL_POLICY.md"
+        ],
+        "transcriptJsonlSha256": "dd69ae3a52d281b3c4fa23ee37f8aaad493a6a247618e0a5d751057c51ccd1e0",
+        "transcriptJsonlBytes": 34759,
+        "transcriptFullSha256": "d71916550c6cdd713dfaf7fce4dde1207535bfe61a3926136cdf8261e9939042",
+        "transcriptFullBytes": 176866,
+        "apiRequestId": null,
+        "apiRequestIdStatus": "NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME"
+      }
     },
     {
       "unitId": "P2:thai_am:quan_loc:1",
@@ -273,7 +394,7 @@
       "totalFindingsCount": 0,
       "stagedReportPath": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/staged-editorial-reviews/v3u-UDI6dGhhaV9hbTpxdWFuX2xvYzox-e9f1c7cfc5cb.json",
       "canonicalLedgerTargetPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dGhhaV9hbTpxdWFuX2xvYzox-e9f1c7cfc5cb.json",
-      "reportSha256": "c4e9be1296a4ea6e9ca217d189e3de63d71b790dbfb99bf241dc7df6d2fccd83",
+      "reportSha256": "e8d4118be1dd060df612d5a4c1c161d0b481f884df6643ad549734cc05f59ffd",
       "isolatedReplayOutcome": {
         "recordStatus": "recorded",
         "eligibleForReleaseInReplay": true,
@@ -285,7 +406,37 @@
         }
       },
       "ledgerAppliedOnBranch": false,
-      "releaseStatusOnMain": "NOT_MERGED_IN_MAIN"
+      "releaseStatusOnMain": "NOT_MERGED_IN_MAIN",
+      "hostTranscriptProvenance": {
+        "parentConversationId": "19215a48-c883-40e9-a3a5-76b4fc56037c",
+        "parentInvokeStepIndex": 1893,
+        "parentDeliveryStepIndex": 1908,
+        "hostVerifiedModels": [
+          "gemini-4-carbon-high"
+        ],
+        "totalSteps": 11,
+        "plannerTurnStepIndices": [
+          1,
+          5,
+          8,
+          10
+        ],
+        "startedAtUtc": "2026-12-20T11:58:41Z",
+        "completedAtUtc": "2026-12-20T12:03:14Z",
+        "totalInputTokens": 215783,
+        "totalOutputTokens": 26536,
+        "isolatedReadBasenames": [
+          "v3u-UDI6dGhhaV9hbTpxdWFuX2xvYzox.json",
+          "RELEASE_GOVERNANCE_V2.md",
+          "INTERPRETATION_EDITORIAL_POLICY.md"
+        ],
+        "transcriptJsonlSha256": "cc4e5af7e3cd015e0888601d4eaf4b5986c9870dbd3b5db4d6e84820534d6f78",
+        "transcriptJsonlBytes": 34789,
+        "transcriptFullSha256": "bf18aece4fb52b6ba5c391c6d09a13bd3f985847f82b9ebc9d3924fdf8b87bd5",
+        "transcriptFullBytes": 181694,
+        "apiRequestId": null,
+        "apiRequestIdStatus": "NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME"
+      }
     },
     {
       "unitId": "P2M3:pha_quan:menh:25",
@@ -313,7 +464,7 @@
       "totalFindingsCount": 0,
       "stagedReportPath": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/staged-editorial-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI1-ccab0728e191.json",
       "canonicalLedgerTargetPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI1-ccab0728e191.json",
-      "reportSha256": "bf19ad3a74b4c8389a16a427b6b745e7d0d1a1bafa6dca63cc03fada1e7bdbe0",
+      "reportSha256": "c96e0a8fcb764dee6598184bc5079eea12c8dfea511ae7270a124e19745f5ccd",
       "isolatedReplayOutcome": {
         "recordStatus": "recorded",
         "eligibleForReleaseInReplay": true,
@@ -325,7 +476,41 @@
         }
       },
       "ledgerAppliedOnBranch": false,
-      "releaseStatusOnMain": "NOT_MERGED_IN_MAIN"
+      "releaseStatusOnMain": "NOT_MERGED_IN_MAIN",
+      "hostTranscriptProvenance": {
+        "parentConversationId": "19215a48-c883-40e9-a3a5-76b4fc56037c",
+        "parentInvokeStepIndex": 1898,
+        "parentDeliveryStepIndex": 1918,
+        "hostVerifiedModels": [
+          "gemini-4-carbon-high"
+        ],
+        "totalSteps": 18,
+        "plannerTurnStepIndices": [
+          1,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17
+        ],
+        "startedAtUtc": "2026-12-20T12:02:53Z",
+        "completedAtUtc": "2026-12-20T12:07:31Z",
+        "totalInputTokens": 460588,
+        "totalOutputTokens": 26901,
+        "isolatedReadBasenames": [
+          "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI1.json",
+          "RELEASE_GOVERNANCE_V2.md",
+          "INTERPRETATION_EDITORIAL_POLICY.md"
+        ],
+        "transcriptJsonlSha256": "1a46ca1aa1a6c682c927ea6d849f0887c3b926b04d135d180326169986e36f4a",
+        "transcriptJsonlBytes": 41994,
+        "transcriptFullSha256": "1dfa42b0559dfe62bf329451e68372f0be4f4debec7c097a59858149c545a2e9",
+        "transcriptFullBytes": 162658,
+        "apiRequestId": null,
+        "apiRequestIdStatus": "NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME"
+      }
     },
     {
       "unitId": "P2M3:pha_quan:menh:26",
@@ -353,7 +538,7 @@
       "totalFindingsCount": 0,
       "stagedReportPath": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/staged-editorial-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI2-cc4ddb6d9d0a.json",
       "canonicalLedgerTargetPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI2-cc4ddb6d9d0a.json",
-      "reportSha256": "6e72ec4843d8a94e864fcec45c4d05b72db553424c9a4adee63f6b9d1e995d2c",
+      "reportSha256": "3e3441471a22c0c15397b291d88ce0c060113e4d608813a1da411eca671c87da",
       "isolatedReplayOutcome": {
         "recordStatus": "recorded",
         "eligibleForReleaseInReplay": true,
@@ -365,7 +550,40 @@
         }
       },
       "ledgerAppliedOnBranch": false,
-      "releaseStatusOnMain": "NOT_MERGED_IN_MAIN"
+      "releaseStatusOnMain": "NOT_MERGED_IN_MAIN",
+      "hostTranscriptProvenance": {
+        "parentConversationId": "19215a48-c883-40e9-a3a5-76b4fc56037c",
+        "parentInvokeStepIndex": 1903,
+        "parentDeliveryStepIndex": 1926,
+        "hostVerifiedModels": [
+          "gemini-4-carbon-high"
+        ],
+        "totalSteps": 16,
+        "plannerTurnStepIndices": [
+          1,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15
+        ],
+        "startedAtUtc": "2026-12-20T12:03:11Z",
+        "completedAtUtc": "2026-12-20T12:08:14Z",
+        "totalInputTokens": 396504,
+        "totalOutputTokens": 26172,
+        "isolatedReadBasenames": [
+          "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI2.json",
+          "RELEASE_GOVERNANCE_V2.md",
+          "INTERPRETATION_EDITORIAL_POLICY.md"
+        ],
+        "transcriptJsonlSha256": "83abaa1beb5d72c5514424fcf6210097926142c5ed8bd6b79c6dfb532b519c78",
+        "transcriptJsonlBytes": 41679,
+        "transcriptFullSha256": "026c9a985d847ec40e4641c8d49419d6b6c8c01e64a71c256c7b42ce1a5914b5",
+        "transcriptFullBytes": 164074,
+        "apiRequestId": null,
+        "apiRequestIdStatus": "NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME"
+      }
     },
     {
       "unitId": "P2M3:pha_quan:menh:27",
@@ -393,7 +611,7 @@
       "totalFindingsCount": 5,
       "stagedReportPath": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/staged-editorial-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI3-7d28d9565ce1.json",
       "canonicalLedgerTargetPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI3-7d28d9565ce1.json",
-      "reportSha256": "b98b84438d51af068715a27f9f4634948eee9ec8aebbf61f769acb2b59034761",
+      "reportSha256": "ca2ba1cc738246cb803320320340eb80de153d0c908e7598389e6d9e4d68319b",
       "isolatedReplayOutcome": {
         "recordStatus": "recorded",
         "eligibleForReleaseInReplay": true,
@@ -405,7 +623,37 @@
         }
       },
       "ledgerAppliedOnBranch": false,
-      "releaseStatusOnMain": "NOT_MERGED_IN_MAIN"
+      "releaseStatusOnMain": "NOT_MERGED_IN_MAIN",
+      "hostTranscriptProvenance": {
+        "parentConversationId": "19215a48-c883-40e9-a3a5-76b4fc56037c",
+        "parentInvokeStepIndex": 1907,
+        "parentDeliveryStepIndex": 1922,
+        "hostVerifiedModels": [
+          "gemini-4-carbon-high"
+        ],
+        "totalSteps": 10,
+        "plannerTurnStepIndices": [
+          1,
+          5,
+          7,
+          9
+        ],
+        "startedAtUtc": "2026-12-20T12:03:22Z",
+        "completedAtUtc": "2026-12-20T12:07:47Z",
+        "totalInputTokens": 204069,
+        "totalOutputTokens": 29766,
+        "isolatedReadBasenames": [
+          "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI3.json",
+          "RELEASE_GOVERNANCE_V2.md",
+          "INTERPRETATION_EDITORIAL_POLICY.md"
+        ],
+        "transcriptJsonlSha256": "641496c0325f2ee7e8769fa6bf64e8fddfcf327d4c9f4d529c6c333492037ac8",
+        "transcriptJsonlBytes": 29941,
+        "transcriptFullSha256": "94052245c0a2b5743a315d9235280d00fd007a1d90163f67fe02bb85b941b6ea",
+        "transcriptFullBytes": 159587,
+        "apiRequestId": null,
+        "apiRequestIdStatus": "NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME"
+      }
     },
     {
       "unitId": "P2M3:pha_quan:menh:28",
@@ -433,7 +681,7 @@
       "totalFindingsCount": 9,
       "stagedReportPath": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/staged-editorial-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI4-55f913b6ff83.json",
       "canonicalLedgerTargetPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI4-55f913b6ff83.json",
-      "reportSha256": "191ab5b1d2745f9f526b976d2138c7a5436aac98eef7f8d587cb38ab68c52091",
+      "reportSha256": "aef399d9f6b24bba3da60a8193560b2634b4b12cd776560b78b4d002177e64ea",
       "isolatedReplayOutcome": {
         "recordStatus": "recorded",
         "eligibleForReleaseInReplay": false,
@@ -447,7 +695,44 @@
         }
       },
       "ledgerAppliedOnBranch": false,
-      "releaseStatusOnMain": "NOT_MERGED_IN_MAIN"
+      "releaseStatusOnMain": "NOT_MERGED_IN_MAIN",
+      "hostTranscriptProvenance": {
+        "parentConversationId": "19215a48-c883-40e9-a3a5-76b4fc56037c",
+        "parentInvokeStepIndex": 1911,
+        "parentDeliveryStepIndex": 1944,
+        "hostVerifiedModels": [
+          "gemini-4-carbon-high"
+        ],
+        "totalSteps": 24,
+        "plannerTurnStepIndices": [
+          1,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23
+        ],
+        "startedAtUtc": "2026-12-20T12:03:34Z",
+        "completedAtUtc": "2026-12-20T12:13:48Z",
+        "totalInputTokens": 752278,
+        "totalOutputTokens": 53130,
+        "isolatedReadBasenames": [
+          "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI4.json",
+          "RELEASE_GOVERNANCE_V2.md",
+          "INTERPRETATION_EDITORIAL_POLICY.md"
+        ],
+        "transcriptJsonlSha256": "04eed425009f2631c44ed775bc0f4329c09b11f619c0708cb46d4732b4c7125b",
+        "transcriptJsonlBytes": 49567,
+        "transcriptFullSha256": "dde00c1b3cf42a1d02d079a8a6110c50f3448c8acc831f8d6e83ead8d8612a6a",
+        "transcriptFullBytes": 208342,
+        "apiRequestId": null,
+        "apiRequestIdStatus": "NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME"
+      }
     },
     {
       "unitId": "P2M3:pha_quan:menh:29",
@@ -475,7 +760,7 @@
       "totalFindingsCount": 7,
       "stagedReportPath": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/staged-editorial-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI5-fa6f3d2a4a68.json",
       "canonicalLedgerTargetPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI5-fa6f3d2a4a68.json",
-      "reportSha256": "9ff7179d231febf531216772daef544a48171ab03b7c1a11dc66620f53dc8783",
+      "reportSha256": "73a6b0e5227189f052a8cccadae875886aa1dc08f06c4165dbaf859c772bb38b",
       "isolatedReplayOutcome": {
         "recordStatus": "recorded",
         "eligibleForReleaseInReplay": true,
@@ -487,7 +772,53 @@
         }
       },
       "ledgerAppliedOnBranch": false,
-      "releaseStatusOnMain": "NOT_MERGED_IN_MAIN"
+      "releaseStatusOnMain": "NOT_MERGED_IN_MAIN",
+      "hostTranscriptProvenance": {
+        "parentConversationId": "19215a48-c883-40e9-a3a5-76b4fc56037c",
+        "parentInvokeStepIndex": 1916,
+        "parentDeliveryStepIndex": 1934,
+        "hostVerifiedModels": [
+          "gemini-4-carbon-high"
+        ],
+        "totalSteps": 19,
+        "plannerTurnStepIndices": [
+          1,
+          5,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18
+        ],
+        "startedAtUtc": "2026-12-20T12:05:23Z",
+        "completedAtUtc": "2026-12-20T12:09:25Z",
+        "totalInputTokens": 443666,
+        "totalOutputTokens": 23496,
+        "isolatedReadBasenames": [
+          "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI5.json",
+          "RELEASE_GOVERNANCE_V2.md",
+          "INTERPRETATION_EDITORIAL_POLICY.md"
+        ],
+        "transcriptJsonlSha256": "6516137095729b9a8e1b45112c4acf10bca52dd032bb8d3a138d6a9e9475a780",
+        "transcriptJsonlBytes": 39142,
+        "transcriptFullSha256": "b8e80ddff68e23328272376f7cb9ad34b3a11368ef4911d71abbb0f8460c59f1",
+        "transcriptFullBytes": 168692,
+        "apiRequestId": null,
+        "apiRequestIdStatus": "NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME"
+      }
     }
-  ]
+  ],
+  "preLedgerProvenanceGate": {
+    "status": "OWNER_VERIFICATION_REQUIRED_BEFORE_LEDGER_RECORDING",
+    "policyRef": "docs/tuvi/RELEASE_GOVERNANCE_V2.md#L279-L283",
+    "delegationRef": "docs/planning/adoption/OD-REV-DEFAULT-AGY-01.decision.md",
+    "pr1108ContentDigestParityAtHead": "bc03679c610faed3f2619008b42b9be3d06ee83b",
+    "pr1108ContentDigestsMatched": "10/10",
+    "apiRequestIdStatus": "NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME",
+    "historicalCarbonHighReportsWithApiRequestIdOnMain": "0/1400",
+    "legacyAnthropicReportsWithApiRequestIdOnMain": 177,
+    "verificationEvidenceProvided": "Per-unit hostTranscriptProvenance (parent conversation/step indices, hostVerifiedModels, plannerSteps, UTC window, token totals, isolated read basenames, bundleSha256, and SHA-256 hashes of transcript.jsonl & transcript_full.jsonl). No apiRequestId is fabricated.",
+    "ownerActionRequiredBeforeLedgerRecording": "Before recording the 8 approved reports via record-ai-review.mjs, the Owner confirms the local Antigravity transcript SHA-256 hashes and accepts that upstream Gemini HTTP x-request-id is not exposed by the Antigravity host runtime (consistent with 0/1,400 existing carbon-high-editorial reports on main)."
+  }
 }

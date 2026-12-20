@@ -17,7 +17,7 @@
   "scoring": "NONE",
   "baseOriginMainSha": "0dd9ba838ad013291384ea3d84c1ee8e3675185d",
   "readOnlyDependencyPr": 1108,
-  "readOnlyDependencyPrSha": "4bcc36aa6e2a1803106aa5d2bab1cadac44fae89",
+  "readOnlyDependencyPrSha": "bc03679c610faed3f2619008b42b9be3d06ee83b",
   "branch": "anti1/phase5d1-editorial-evidence-recovery",
   "auditorSessionId": "092c6feb-3a13-40ed-9691-6db9e6b4107f",
   "auditorModel": "gemini-4-carbon-high",
@@ -173,7 +173,10 @@
         "hour": 0,
         "gender": 1
       },
-      "expectedLifecycleState": null
+      "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+      "expectedBaseEvalStatus": "MATCH",
+      "expectedLifecycleStatePostPr1108": "EXPLICITLY_UNRESOLVED",
+      "postPr1108BreakerPredicate": "combo_19:breaker_companion_q3_t1_ma"
     },
     {
       "id": "LC-C19-COFIRE-TU-MA",
@@ -187,7 +190,10 @@
         "hour": 12,
         "gender": 1
       },
-      "expectedLifecycleState": null
+      "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+      "expectedBaseEvalStatus": "MATCH",
+      "expectedLifecycleStatePostPr1108": "EXPLICITLY_UNRESOLVED",
+      "postPr1108BreakerPredicate": "combo_19:breaker_companion_q3_t1_ma"
     },
     {
       "id": "LC-C19-NEG",
@@ -201,7 +207,8 @@
         "hour": 0,
         "gender": 1
       },
-      "expectedLifecycleState": null
+      "expectedLifecycleState": "NOT_APPLICABLE",
+      "expectedBaseEvalStatus": "NO_MATCH"
     },
     {
       "id": "LC-P27-POS",
@@ -215,7 +222,8 @@
         "hour": 0,
         "gender": 1
       },
-      "expectedLifecycleState": null
+      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+      "expectedBaseEvalStatus": "MATCH"
     },
     {
       "id": "LC-P27-NEARMISS",
@@ -229,7 +237,8 @@
         "hour": 2,
         "gender": 1
       },
-      "expectedLifecycleState": null
+      "expectedLifecycleState": "NOT_APPLICABLE",
+      "expectedBaseEvalStatus": "NO_MATCH"
     },
     {
       "id": "LC-C58-POS-LOC-AT-MENH",
@@ -243,7 +252,8 @@
         "hour": 12,
         "gender": 1
       },
-      "expectedLifecycleState": null
+      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+      "expectedBaseEvalStatus": "MATCH"
     },
     {
       "id": "LC-C58-NEG",
@@ -257,7 +267,8 @@
         "hour": 0,
         "gender": 1
       },
-      "expectedLifecycleState": null
+      "expectedLifecycleState": "NOT_APPLICABLE",
+      "expectedBaseEvalStatus": "NO_MATCH"
     },
     {
       "id": "LC-W1-C58-COND-MATCH-EXC-UNRESOLVED",
@@ -271,7 +282,9 @@
         "hour": 2,
         "gender": 1
       },
-      "expectedLifecycleState": null
+      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+      "lifecycleLookupNote": "W3-W1-COMBO_58 indexed in PR #1108 lifecycleEngine.js; origin/main evaluates via combo_58 (FD-P58).",
+      "expectedBaseEvalStatus": "UNRESOLVED"
     },
     {
       "id": "LC-W1-C58-NEARMISS-NO-HOA-KY",
@@ -285,7 +298,9 @@
         "hour": 12,
         "gender": 1
       },
-      "expectedLifecycleState": null
+      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+      "lifecycleLookupNote": "W3-W1-COMBO_58 indexed in PR #1108 lifecycleEngine.js; origin/main evaluates via combo_58 (FD-P58).",
+      "expectedBaseEvalStatus": "UNRESOLVED"
     },
     {
       "id": "LC-C44-POS-NHAM",
@@ -299,7 +314,8 @@
         "hour": 0,
         "gender": 1
       },
-      "expectedLifecycleState": null
+      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+      "expectedBaseEvalStatus": "UNRESOLVED"
     },
     {
       "id": "LC-C44-NEG",
@@ -313,7 +329,8 @@
         "hour": 0,
         "gender": 1
       },
-      "expectedLifecycleState": null
+      "expectedLifecycleState": "NOT_APPLICABLE",
+      "expectedBaseEvalStatus": "NO_MATCH"
     },
     {
       "id": "LC-C26-POS",
@@ -327,7 +344,8 @@
         "hour": 18,
         "gender": 1
       },
-      "expectedLifecycleState": null
+      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+      "expectedBaseEvalStatus": "UNRESOLVED"
     },
     {
       "id": "LC-C26-NEARMISS",
@@ -341,7 +359,8 @@
         "hour": 4,
         "gender": 1
       },
-      "expectedLifecycleState": null
+      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+      "expectedBaseEvalStatus": "UNRESOLVED"
     },
     {
       "id": "LC-C27-POS",
@@ -355,7 +374,8 @@
         "hour": 8,
         "gender": 1
       },
-      "expectedLifecycleState": null
+      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+      "expectedBaseEvalStatus": "UNRESOLVED"
     },
     {
       "id": "LC-C27-NEG",
@@ -369,7 +389,8 @@
         "hour": 0,
         "gender": 1
       },
-      "expectedLifecycleState": null
+      "expectedLifecycleState": "NOT_APPLICABLE",
+      "expectedBaseEvalStatus": "NO_MATCH"
     },
     {
       "id": "LC-C45-POS-TAT-ACH",
@@ -383,7 +404,8 @@
         "hour": 20,
         "gender": 1
       },
-      "expectedLifecycleState": null
+      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+      "expectedBaseEvalStatus": "UNRESOLVED"
     },
     {
       "id": "LC-C45-NEG",
@@ -397,7 +419,8 @@
         "hour": 0,
         "gender": 1
       },
-      "expectedLifecycleState": null
+      "expectedLifecycleState": "NOT_APPLICABLE",
+      "expectedBaseEvalStatus": "NO_MATCH"
     },
     {
       "id": "LC-C45-ADV-MENH-MARKER-BLOCKED",
@@ -411,7 +434,8 @@
         "hour": 0,
         "gender": 1
       },
-      "expectedLifecycleState": null
+      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+      "expectedBaseEvalStatus": "UNRESOLVED"
     },
     {
       "id": "LC-C45-POS-DIA-KHONG-TAT-ACH",
@@ -425,7 +449,8 @@
         "hour": 10,
         "gender": 1
       },
-      "expectedLifecycleState": null
+      "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+      "expectedBaseEvalStatus": "MATCH"
     },
     {
       "id": "LC-C45-POS-DIA-KHONG-MENH",
@@ -439,7 +464,8 @@
         "hour": 14,
         "gender": 1
       },
-      "expectedLifecycleState": null
+      "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+      "expectedBaseEvalStatus": "MATCH"
     },
     {
       "id": "LC-C01-POS",
@@ -453,7 +479,8 @@
         "hour": 8,
         "gender": 1
       },
-      "expectedLifecycleState": null
+      "expectedLifecycleState": "FORMATION_BROKEN_PHA_CACH",
+      "expectedBaseEvalStatus": "MATCH"
     },
     {
       "id": "LC-C01-NEG",
@@ -467,7 +494,8 @@
         "hour": 0,
         "gender": 1
       },
-      "expectedLifecycleState": null
+      "expectedLifecycleState": "NOT_APPLICABLE",
+      "expectedBaseEvalStatus": "NO_MATCH"
     },
     {
       "id": "LC-C15-POS",
@@ -481,7 +509,8 @@
         "hour": 16,
         "gender": 1
       },
-      "expectedLifecycleState": null
+      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+      "expectedBaseEvalStatus": "UNRESOLVED"
     },
     {
       "id": "LC-C15-NEG",
@@ -495,7 +524,8 @@
         "hour": 0,
         "gender": 1
       },
-      "expectedLifecycleState": null
+      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+      "expectedBaseEvalStatus": "NO_MATCH"
     },
     {
       "id": "LC-C15-POS-THAN-ONLY",
@@ -509,7 +539,8 @@
         "hour": 8,
         "gender": 1
       },
-      "expectedLifecycleState": null
+      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+      "expectedBaseEvalStatus": "UNRESOLVED"
     },
     {
       "id": "LC-C15-ADV-BINH-STEM-EXCLUDED",
@@ -523,7 +554,8 @@
         "hour": 12,
         "gender": 1
       },
-      "expectedLifecycleState": null
+      "expectedLifecycleState": "FORMATION_BROKEN_PHA_CACH",
+      "expectedBaseEvalStatus": "UNRESOLVED"
     },
     {
       "id": "LC-DG25-POS",
@@ -537,7 +569,8 @@
         "hour": 12,
         "gender": 1
       },
-      "expectedLifecycleState": null
+      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+      "expectedBaseEvalStatus": "UNRESOLVED"
     },
     {
       "id": "LC-DG25-POS-AT-MAO-COHOST",
@@ -551,7 +584,8 @@
         "hour": 22,
         "gender": 1
       },
-      "expectedLifecycleState": null
+      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+      "expectedBaseEvalStatus": "UNRESOLVED"
     },
     {
       "id": "LC-DG25-NEG",
@@ -565,7 +599,8 @@
         "hour": 0,
         "gender": 1
       },
-      "expectedLifecycleState": null
+      "expectedLifecycleState": "NOT_APPLICABLE",
+      "expectedBaseEvalStatus": "NO_MATCH"
     },
     {
       "id": "LC-DF02-POS",
@@ -579,7 +614,8 @@
         "hour": 4,
         "gender": 1
       },
-      "expectedLifecycleState": null
+      "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+      "expectedBaseEvalStatus": "MATCH"
     },
     {
       "id": "LC-DF02-NEG",
@@ -593,7 +629,8 @@
         "hour": 0,
         "gender": 1
       },
-      "expectedLifecycleState": null
+      "expectedLifecycleState": "NOT_APPLICABLE",
+      "expectedBaseEvalStatus": "NO_MATCH"
     },
     {
       "id": "LC-C05-POS",
@@ -607,7 +644,10 @@
         "hour": 16,
         "gender": 1
       },
-      "expectedLifecycleState": null
+      "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+      "expectedBaseEvalStatus": "MATCH",
+      "expectedLifecycleStatePostPr1108": "EXPLICITLY_UNRESOLVED",
+      "postPr1108BreakerPredicate": "FD-V05A:breaker_q19_5"
     },
     {
       "id": "LC-C05-SUU-PROOF09-NEARMISS",
@@ -621,7 +661,8 @@
         "hour": 8,
         "gender": 1
       },
-      "expectedLifecycleState": null
+      "expectedLifecycleState": "NOT_APPLICABLE",
+      "expectedBaseEvalStatus": "NO_MATCH"
     }
   ],
   "adversarialCounterexamples": [
@@ -641,7 +682,9 @@
       "calendarCertainty": "COMPUTED",
       "canChiYear": "Kỷ Dậu",
       "menhBranch": "Dậu",
-      "quanLocBranch": "Sửu"
+      "quanLocBranch": "Sửu",
+      "expectedDefinitionId": "FD-V38A",
+      "expectedLifecycleState": "NOT_APPLICABLE"
     },
     {
       "id": "ADV-CE-02",
@@ -659,7 +702,11 @@
       "calendarCertainty": "COMPUTED",
       "canChiYear": "Canh Tuất",
       "menhBranch": "Mùi",
-      "quanLocBranch": "Hợi"
+      "quanLocBranch": "Hợi",
+      "expectedDefinitionId": "FD-V05A",
+      "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+      "expectedLifecycleStatePostPr1108": "EXPLICITLY_UNRESOLVED",
+      "postPr1108BreakerPredicate": "FD-V05A:breaker_q19_5"
     },
     {
       "id": "ADV-CE-03",
@@ -677,7 +724,11 @@
       "calendarCertainty": "COMPUTED",
       "canChiYear": "Kỷ Dậu",
       "menhBranch": "Mão",
-      "quanLocBranch": "Mùi"
+      "quanLocBranch": "Mùi",
+      "expectedDefinitionId": "FD-V05A",
+      "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+      "expectedLifecycleStatePostPr1108": "EXPLICITLY_UNRESOLVED",
+      "postPr1108BreakerPredicate": "FD-V05A:breaker_q19_5"
     },
     {
       "id": "ADV-CE-04",
@@ -695,7 +746,9 @@
       "calendarCertainty": "COMPUTED",
       "canChiYear": "Kỷ Dậu",
       "menhBranch": "Hợi",
-      "quanLocBranch": "Mão"
+      "quanLocBranch": "Mão",
+      "expectedDefinitionId": "W3-DISP-24-DINGFU_02",
+      "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH"
     },
     {
       "id": "ADV-CE-05",
@@ -713,7 +766,9 @@
       "calendarCertainty": "COMPUTED",
       "canChiYear": "Ất Mão",
       "menhBranch": "Mão",
-      "quanLocBranch": "Mùi"
+      "quanLocBranch": "Mùi",
+      "expectedDefinitionId": "W3-DISP-23-DINGGUI_25",
+      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED"
     },
     {
       "id": "ADV-CE-06",
@@ -731,7 +786,9 @@
       "calendarCertainty": "COMPUTED",
       "canChiYear": "Giáp Dần",
       "menhBranch": "Dần",
-      "quanLocBranch": "Ngọ"
+      "quanLocBranch": "Ngọ",
+      "expectedDefinitionId": "W3-DISP-23-DINGGUI_25",
+      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED"
     },
     {
       "id": "ADV-CE-07",
@@ -749,7 +806,9 @@
       "calendarCertainty": "COMPUTED",
       "canChiYear": "Nhâm Tí",
       "menhBranch": "Ngọ",
-      "quanLocBranch": "Tuất"
+      "quanLocBranch": "Tuất",
+      "expectedDefinitionId": "W3-GATED-01-COMBO_15",
+      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED"
     },
     {
       "id": "ADV-CE-08",
@@ -767,7 +826,9 @@
       "calendarCertainty": "COMPUTED",
       "canChiYear": "Bính Thìn",
       "menhBranch": "Tuất",
-      "quanLocBranch": "Dần"
+      "quanLocBranch": "Dần",
+      "expectedDefinitionId": "W3-GATED-01-COMBO_15",
+      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED"
     },
     {
       "id": "ADV-CE-09",
@@ -785,7 +846,9 @@
       "calendarCertainty": "COMPUTED",
       "canChiYear": "Canh Tuất",
       "menhBranch": "Ngọ",
-      "quanLocBranch": "Tuất"
+      "quanLocBranch": "Tuất",
+      "expectedDefinitionId": "W3-GATED-01-COMBO_15",
+      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED"
     },
     {
       "id": "ADV-CE-10",
@@ -803,7 +866,9 @@
       "calendarCertainty": "COMPUTED",
       "canChiYear": "Kỷ Dậu",
       "menhBranch": "Ngọ",
-      "quanLocBranch": "Tuất"
+      "quanLocBranch": "Tuất",
+      "expectedDefinitionId": "FD-V11A",
+      "expectedLifecycleState": "NOT_APPLICABLE"
     },
     {
       "id": "ADV-CE-11",
@@ -821,7 +886,9 @@
       "calendarCertainty": "COMPUTED",
       "canChiYear": "Kỷ Dậu",
       "menhBranch": "Dần",
-      "quanLocBranch": "Ngọ"
+      "quanLocBranch": "Ngọ",
+      "expectedDefinitionId": "FD-V11A",
+      "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH"
     },
     {
       "id": "ADV-CE-12",
@@ -839,7 +906,9 @@
       "calendarCertainty": "COMPUTED",
       "canChiYear": "Canh Tuất",
       "menhBranch": "Dần",
-      "quanLocBranch": "Ngọ"
+      "quanLocBranch": "Ngọ",
+      "expectedDefinitionId": "W3-DISP-21-PATTERNS_27",
+      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED"
     },
     {
       "id": "ADV-CE-13",
@@ -857,7 +926,9 @@
       "calendarCertainty": "COMPUTED",
       "canChiYear": "Kỷ Dậu",
       "menhBranch": "Thân",
-      "quanLocBranch": "Tí"
+      "quanLocBranch": "Tí",
+      "expectedDefinitionId": "FD-01",
+      "expectedLifecycleState": "FORMATION_BROKEN_PHA_CACH"
     },
     {
       "id": "ADV-CE-14",
@@ -875,7 +946,9 @@
       "calendarCertainty": "COMPUTED",
       "canChiYear": "Ất Sửu",
       "menhBranch": "Tuất",
-      "quanLocBranch": "Dần"
+      "quanLocBranch": "Dần",
+      "expectedDefinitionId": "FD-P3-19",
+      "expectedLifecycleState": "NOT_APPLICABLE"
     }
   ],
   "ownerDecisionMatrix": [
@@ -918,6 +991,56 @@
       "gate": "OD-S6-COMBO19-ANCHOR-01",
       "status": "PENDING_OWNER",
       "action": "Choose Tân Biên Mệnh same-palace (Cung Đổ Mã 0/518,400) vs dual-profile with W1 tam phương."
+    }
+  ],
+  "lifecycleSpecs12": [
+    {
+      "formationId": "combo_19",
+      "definitionId": "FD-P3-19"
+    },
+    {
+      "formationId": "patterns-27",
+      "definitionId": "W3-DISP-21-PATTERNS_27"
+    },
+    {
+      "formationId": "combo_58",
+      "definitionId": "FD-P58"
+    },
+    {
+      "formationId": "combo_44",
+      "definitionId": "W3-GATED-02-COMBO_44"
+    },
+    {
+      "formationId": "combo_26",
+      "definitionId": "FD-V26A"
+    },
+    {
+      "formationId": "combo_27",
+      "definitionId": "FD-P3-27"
+    },
+    {
+      "formationId": "combo_45",
+      "definitionId": "W3-GATED-03-COMBO_45"
+    },
+    {
+      "formationId": "combo_01",
+      "definitionId": "FD-01"
+    },
+    {
+      "formationId": "combo_15",
+      "definitionId": "W3-GATED-01-COMBO_15"
+    },
+    {
+      "formationId": "dinggui-25",
+      "definitionId": "W3-DISP-23-DINGGUI_25"
+    },
+    {
+      "formationId": "dingfu-02",
+      "definitionId": "W3-DISP-24-DINGFU_02"
+    },
+    {
+      "formationId": "combo_05",
+      "definitionId": "FD-V05A"
     }
   ]
 }
