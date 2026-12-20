@@ -23,9 +23,7 @@ import { requiredPairPeerOf } from '../knowledge/v3Release/v3Content.js';
 import { DK, P2BR_DN_PALACES } from '../knowledge/semantics/domainContracts/contracts.js';
 import { isPlainRecord, ownData, snapshotData } from '../knowledge/semantics/plainSnapshot.js';
 import { evaluateSharedVcdD51A, R_SECTION_CANDIDATE_ROSTER } from '../knowledge/semantics/domainContracts/d5VoChinhDieu.js';
-import { getCachedPublishedDomainAuthority } from '../knowledge/semantics/domainContracts/publishedAuthority.js';
-import { v2ActiveStagedKeys } from '../knowledge/semantics/domainContracts/d245Contracts.js';
-import { activeDecisions as grantedAuthorityKeys, decisionLanes } from '../knowledge/semantics/domainContracts/authority.js';
+import { getCachedPublishedDomainAuthority, grantedAuthorityKeys, decisionLanes } from '../knowledge/semantics/domainContracts/publishedAuthority.js';
 import { interpretChart } from './pipeline.js';
 import { publicAnalysis } from './publicAnalysis.js';
 import { GROUP_LABELS_VI, SECTION_LABELS_VI, POLARITY_LABELS_VI, PALACE_LABELS_VI, SUMMARY_SECTION_LABELS_VI, D4_GOVERNANCE_GUARD,
@@ -41,7 +39,9 @@ import { GROUP_LABELS_VI, SECTION_LABELS_VI, POLARITY_LABELS_VI, PALACE_LABELS_V
     buildSixPlusOneAxesGeometry, buildD4EntailmentBridge, buildD4TraceableSummary, authorizePublicD4Summary,
     buildControlledSevenThemesSynthesis, buildPhase4WholeChartIntelligence,
     buildWave5ControlledSynthesis, defaultFormationEvaluator, getCachedFormationEvaluator,
-    hasCompleteSynthesisPalaceRing, synthesisData, CLOSED_CROSS_SCHOOL_OUTPUT } from './releasedSynthesisSections.js';
+    evaluateTrustedReleasedFormationsOnChart,
+    hasCompleteSynthesisPalaceRing, synthesisData, CLOSED_CROSS_SCHOOL_OUTPUT,
+    TRUSTED_FORMATION_DEFINITIONS_BY_ID, matchTrustedReleasedFormation, v2ActiveStagedKeys } from './releasedSynthesisSections.js';
 
 export const RELEASED_SYNTHESIS_SCHEMA = 'b3.private-released-synthesis/1';
 /** The only Vietnamese this layer authors: a fixed gap marker, never a reading. */
@@ -830,9 +830,99 @@ export function hasConsistentM6SynthesisGovernance(synthesis, authority = null, 
         return ids;
     };
     const wrapperServedUnitIds = extractUnitIds(optData(rootWave, 'evidenceUnits'));
+    const chartWaveServedUnitIds = full ? extractUnitIds(optData(chartWave, 'evidenceUnits')) : null;
     const fullServedUnitIds = full ? extractUnitIds(optData(wc, 'evidenceIndex')) : null;
-    const activeServedUnitIds = full ? fullServedUnitIds : wrapperServedUnitIds;
-    const SHA256_HEX_RE = /^[a-f0-9]{64}$/i;
+    const synEvidenceField = full ? ownData(synthesis, 'evidenceUnits') : { found: false };
+    const wcEvidenceField = full ? ownData(wc, 'evidenceUnits') : { found: false };
+    const synServedUnitIds = synEvidenceField.found ? (synEvidenceField.data ? extractUnitIds(synEvidenceField.value) : null) : undefined;
+    const wcServedUnitIds = wcEvidenceField.found ? (wcEvidenceField.data ? extractUnitIds(wcEvidenceField.value) : null) : undefined;
+    let cachedReconstructedChart;
+    const getReconstructedChart = () => {
+        if (cachedReconstructedChart !== undefined) return cachedReconstructedChart;
+        cachedReconstructedChart = null;
+        if (!full) return null;
+        const synPalaces = optData(synthesis, 'palaces');
+        if (!isPlainArray(synPalaces) || synPalaces.length !== PALACE_FUNCTION_ORDER.length) return null;
+        const reconstructedPalaces = [];
+        const byStarId = Object.create(null);
+        let menhPalaceId = null;
+        let thanPalaceId = null;
+        for (let i = 0; i < synPalaces.length; i += 1) {
+            const pEl = ownData(synPalaces, String(i));
+            if (!pEl.found || !pEl.data || !isPlainRecord(pEl.value)) return null;
+            const fnId = optData(pEl.value, 'functionId');
+            const st = optData(pEl.value, 'structure');
+            if (typeof fnId !== 'string' || !isPlainRecord(st)) return null;
+            const branchId = optData(st, 'branchId');
+            const branchName = optData(st, 'branchName');
+            const isMenh = optData(st, 'isMenh');
+            const isThan = optData(st, 'isThan');
+            const tuan = optData(st, 'tuan');
+            const triet = optData(st, 'triet');
+            const rawStars = optData(st, 'stars');
+            if (!Number.isInteger(branchId) || branchId < 1 || branchId > 12 || typeof branchName !== 'string') return null;
+            if (typeof isMenh !== 'boolean' || typeof isThan !== 'boolean' || typeof tuan !== 'boolean' || typeof triet !== 'boolean') return null;
+            if (!isPlainArray(rawStars)) return null;
+            const palaceIdStr = String(branchId);
+            if (fnId === 'menh') menhPalaceId = branchId;
+            if (isThan) thanPalaceId = branchId;
+            const stars = [];
+            for (let j = 0; j < rawStars.length; j += 1) {
+                const sEl = ownData(rawStars, String(j));
+                if (!sEl.found || !sEl.data || !isPlainRecord(sEl.value)) return null;
+                const starId = optData(sEl.value, 'starId');
+                const category = optData(sEl.value, 'category');
+                if (typeof starId !== 'string' || !starId.length || typeof category !== 'string') return null;
+                const tuHoaCarried = optData(sEl.value, 'tuHoaCarried', null);
+                const starObj = {
+                    instanceId: starId,
+                    starId,
+                    palaceId: palaceIdStr,
+                    category,
+                    list: optData(sEl.value, 'list', null),
+                    brightness: optData(sEl.value, 'brightness', null),
+                    brightnessStatus: optData(sEl.value, 'brightnessStatus', null),
+                    ...(isPlainRecord(tuHoaCarried) ? { association: tuHoaCarried } : {}),
+                };
+                stars.push(starObj);
+                byStarId[starId] = [starObj];
+            }
+            reconstructedPalaces.push({
+                id: palaceIdStr,
+                functionId: fnId,
+                branchId,
+                branchName,
+                isMenh,
+                isThan,
+                isTuan: tuan,
+                isTriet: triet,
+                stars,
+            });
+        }
+        if (menhPalaceId === null) return null;
+        cachedReconstructedChart = {
+            ok: true,
+            menhPalaceId,
+            thanPalaceId,
+            palaces: reconstructedPalaces,
+            byStarId,
+        };
+        return cachedReconstructedChart;
+    };
+    const liveAppliedCache = new Map();
+    const isLiveFormationApplied = (definitionId, formationId) => {
+        if (liveAppliedCache.has(definitionId)) return liveAppliedCache.get(definitionId) === formationId;
+        const chart = getReconstructedChart();
+        if (!chart) return false;
+        const liveEval = evaluateTrustedReleasedFormationsOnChart(chart, [definitionId]);
+        const match = liveEval.status === 'EVALUATED'
+            ? liveEval.results.find((r) => r.definitionId === definitionId && r.status === 'APPLIES')
+            : null;
+        const resolved = match && typeof match.formationId === 'string' ? match.formationId : null;
+        liveAppliedCache.set(definitionId, resolved);
+        return resolved === formationId;
+    };
+    const VALID_STRUCTURAL_EVAL_STATUSES = new Set(['EVALUATED', 'NOT_EVALUABLE']);
     const LINKED_FORMATION_KEYS = new Set([
         'formationId', 'definitionId', 'contentDigest', 'citedUnitIds', 'sourceAttribution', 'unsourcedProseAllowed',
     ]);
@@ -851,7 +941,8 @@ export function hasConsistentM6SynthesisGovernance(synthesis, authority = null, 
         const citedIds = optData(linkage, 'citedUnitIds');
         const linkStatus = optData(linkage, 'status');
         const structuralEvalStatus = optData(linkage, 'structuralEvaluationStatus');
-        if (typeof structuralEvalStatus !== 'string' || !structuralEvalStatus.length) return false;
+        if (!VALID_STRUCTURAL_EVAL_STATUSES.has(structuralEvalStatus)) return false;
+        if (fullContext && structuralEvalStatus !== fullContext.status) return false;
         if (!isPlainArray(linked) || !isPlainArray(releasedIds) || !isPlainArray(citedIds)) return false;
         const normalizedLinked = [];
         const expectedCitedOrder = [];
@@ -862,8 +953,13 @@ export function hasConsistentM6SynthesisGovernance(synthesis, authority = null, 
         } else if (linkStatus === 'INACTIVE_PENDING_D2_AND_RELEASE') {
             if (linked.length !== 0 || releasedIds.length !== 0 || citedIds.length !== 0) return false;
         } else if (linkStatus === 'ACTIVE_LINKED') {
+            // A readiness wrapper (!full) carries no wholeChart.formationLinkage.items structural APPLIES proof,
+            // so ACTIVE_LINKED must always fail closed outside a verified full synthesis DTO.
+            if (!full || structuralEvalStatus !== 'EVALUATED') return false;
+            if (fullContext && fullContext.status !== 'EVALUATED') return false;
             if (linked.length === 0 || linked.length !== releasedIds.length) return false;
-            if (!activeServedUnitIds) return false;
+            if (!fullServedUnitIds || !wrapperServedUnitIds || !chartWaveServedUnitIds) return false;
+            const seenDefinitions = new Set();
             for (let i = 0; i < linked.length; i += 1) {
                 const el = ownData(linked, String(i));
                 const relEl = ownData(releasedIds, String(i));
@@ -872,33 +968,42 @@ export function hasConsistentM6SynthesisGovernance(synthesis, authority = null, 
                 if (!m6HasFields(item, { unsourcedProseAllowed: false }) || !noExtraPublicClaims(item)) return false;
                 const itemKeys = Reflect.ownKeys(item);
                 if (itemKeys.length !== LINKED_FORMATION_KEYS.size
-                    || !itemKeys.every((k) => typeof k === 'string' && LINKED_FORMATION_KEYS.has(k))) return false;
+                    || !itemKeys.every((k) => {
+                        if (typeof k !== 'string' || !LINKED_FORMATION_KEYS.has(k)) return false;
+                        const desc = Object.getOwnPropertyDescriptor(item, k);
+                        return Boolean(desc && desc.enumerable === true && Object.hasOwn(desc, 'value'));
+                    })) return false;
                 const formationId = optData(item, 'formationId');
                 const contentDigest = optData(item, 'contentDigest');
                 const sourceAttribution = optData(item, 'sourceAttribution');
                 const defField = ownData(item, 'definitionId');
                 const itemCited = optData(item, 'citedUnitIds');
                 if (typeof formationId !== 'string' || !formationId.length || relEl.value !== formationId) return false;
-                if (typeof contentDigest !== 'string' || !SHA256_HEX_RE.test(contentDigest)) return false;
-                if (typeof sourceAttribution !== 'string' || !sourceAttribution.length) return false;
-                if (!defField.found || !defField.data) return false;
+                if (!defField.found || !defField.data || typeof defField.value !== 'string' || !defField.value.length) return false;
                 const definitionId = defField.value;
-                if (definitionId !== null && (typeof definitionId !== 'string' || !definitionId.length)) return false;
+                const trusted = matchTrustedReleasedFormation({
+                    formationId,
+                    definitionId,
+                    contentDigest,
+                    sourceAttribution,
+                });
+                if (!trusted || seenDefinitions.has(definitionId)) return false;
+                seenDefinitions.add(definitionId);
                 if (fullContext) {
-                    if (definitionId !== null) {
-                        if (!fullContext.appliedByDef.has(definitionId)) return false;
-                        const appliedFormId = fullContext.appliedByDef.get(definitionId);
-                        if (appliedFormId && appliedFormId !== formationId) return false;
-                    } else if (!fullContext.appliedByForm.has(formationId)) {
-                        return false;
-                    }
+                    if (fullContext.appliedByDef.get(definitionId) !== formationId) return false;
+                    if (!isLiveFormationApplied(definitionId, formationId)) return false;
                 }
                 if (!isPlainArray(itemCited) || itemCited.length === 0) return false;
+                if (synServedUnitIds === null || wcServedUnitIds === null) return false;
                 const itemCitedIds = [];
                 for (let j = 0; j < itemCited.length; j += 1) {
                     const uEl = ownData(itemCited, String(j));
                     if (!uEl.found || !uEl.data || typeof uEl.value !== 'string' || !uEl.value.length) return false;
-                    if (!activeServedUnitIds.has(uEl.value)) return false;
+                    if (!fullServedUnitIds.has(uEl.value)
+                        || !wrapperServedUnitIds.has(uEl.value)
+                        || !chartWaveServedUnitIds.has(uEl.value)
+                        || (synServedUnitIds && !synServedUnitIds.has(uEl.value))
+                        || (wcServedUnitIds && !wcServedUnitIds.has(uEl.value))) return false;
                     itemCitedIds.push(uEl.value);
                     if (!expectedCitedSet.has(uEl.value)) {
                         expectedCitedSet.add(uEl.value);
@@ -1059,29 +1164,35 @@ export function hasConsistentM6SynthesisGovernance(synthesis, authority = null, 
             stageFlag(on(key), key) && m6HasFields(optData(d2, name), { decision: key, status: decisionStatus(key) }))) return false;
     const expectedD2Statuses = d2Specs.map(([, key]) => (keys === null ? 'UNKNOWN_NO_CAPABILITY' : on(key) ? 'ACTIVE' : 'NOT_ADOPTED'));
     const wcFormation = optData(wc, 'formationLinkage');
+    const wcFormationStatus = optData(wcFormation, 'status');
     const wcFormationItems = optData(wcFormation, 'items');
     const wcReleaseLinkage = optData(wcFormation, 'releaseLinkage');
     const wcFormationReleasedIds = optData(wcFormation, 'releasedFormationIds');
     const wcFormationCitedIds = optData(wcFormation, 'citedUnitIds');
     const appliedByDef = new Map();
-    const appliedByForm = new Set();
     const wcItemsValid = (() => {
+        if (!VALID_STRUCTURAL_EVAL_STATUSES.has(wcFormationStatus)) return false;
         if (!isPlainArray(wcFormationItems)) return false;
         for (let i = 0; i < wcFormationItems.length; i += 1) {
             const el = ownData(wcFormationItems, String(i));
             if (!el.found || !el.data || !m6HasFields(el.value, {
                 structureOnly: true, interpretationAllowed: false, interpretation: null,
             }) || !noExtraPublicClaims(el.value)) return false;
-            if (optData(el.value, 'status') === 'APPLIES') {
+            if (wcFormationStatus === 'EVALUATED' && optData(el.value, 'status') === 'APPLIES') {
                 const defId = optData(el.value, 'definitionId');
                 const formId = optData(el.value, 'formationId');
-                if (typeof defId === 'string' && defId.length) appliedByDef.set(defId, typeof formId === 'string' && formId.length ? formId : null);
-                if (typeof formId === 'string' && formId.length) appliedByForm.add(formId);
+                const trustedDef = typeof defId === 'string' && defId.length
+                    && Object.hasOwn(TRUSTED_FORMATION_DEFINITIONS_BY_ID, defId)
+                    ? TRUSTED_FORMATION_DEFINITIONS_BY_ID[defId]
+                    : null;
+                if (trustedDef && typeof formId === 'string' && formId === trustedDef.formationId) {
+                    appliedByDef.set(defId, formId);
+                }
             }
         }
         return true;
     })();
-    const fullFormationContext = { appliedByDef, appliedByForm };
+    const fullFormationContext = { status: wcFormationStatus, appliedByDef };
     const wcFormationMatches = m6HasFields(wcFormation, { interpretationAllowed: false, interpretation: null })
         && noExtraPublicClaims(wcFormation)
         && sameStatuses(d2AuthorityStatuses(optData(wcFormation, 'd2Authority')), expectedD2Statuses)

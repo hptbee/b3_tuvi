@@ -1,10 +1,12 @@
-// Strictly Layer-3 shared readiness engine for Scope-006 formation candidates (Bucket A 3 + Bucket B 21)
+// Strictly Layer-3 shared readiness engine for Scope-006 formation candidates (Bucket A 3 + Bucket B 21),
+// Phase 5B/5C Scope-006 v2 additive definitions (5: FD-V05A, FD-V11A, FD-V38B, W3-W1-COMBO_57, W3-W1-COMBO_58),
 // and Wave-4 Bucket C contested/multi-axis formation prototypes (5).
 // Pure ESM module: imports ONLY pure formationsV3/* modules (zero external/non-formationsV3, zero fs/network/env/console).
 // Never grants authority, never picks a silent school winner, never emits scores/netting, and keeps publication WITHHELD.
 import { TRUSTED_FORMATION_CONVENTIONS, TRUSTED_FORMATION_DEFINITIONS } from './catalogV1.js';
 import { FORMATION_DEFINITIONS_W1_PURE_7 } from './catalogW1.js';
 import {
+    FORMATION_DEFINITIONS_PHASE5B_MING_W1,
     FORMATION_DEFINITIONS_W1_EXT_33,
     evaluateExtAstTree,
     evaluateW1ExtFormation,
@@ -562,8 +564,116 @@ export const ALL_SCOPE006_FORMATION_IDS = deepFreeze(
     FORMATION_READINESS_ROSTER.map((e) => e.formationId),
 );
 
+export const SCOPE006_V2_ADDITIVE_ROSTER = deepFreeze([
+    {
+        bucket: 'SCOPE006_V2_ADDITIVE',
+        formationId: 'combo_05',
+        definitionId: 'FD-V05A',
+        unitId: 'P3:formation:nhat_nguyet_tinh_minh:1',
+        name: 'Nhật Nguyệt Tịnh Minh',
+        catalogSource: 'catalogV1',
+        scope005BlockingHolds: ['D2P-3', 'D2P-7', 'D2P-8'],
+        blockingContracts: [
+            'MDC-SCOPE006-FORM/2#S6-D2P3-EXT',
+            'MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE',
+            'MDC-SCOPE006-FORM/2#S6-D2P8-OPS',
+            'MDC-SCOPE006-FORM/2#S6-SP01-KONG',
+            'OD-S6-MULTI-SCHOOL-CONTESTED-01',
+            'CARBON_HIGH_EDITORIAL',
+        ],
+        editorialReviewStatus: 'NOT_REVIEWED',
+        candidateSlug: 'nhat-nguyet-tinh-minh',
+        witnessDivergenceNote: null,
+    },
+    {
+        bucket: 'SCOPE006_V2_ADDITIVE',
+        formationId: 'combo_11',
+        definitionId: 'FD-V11A',
+        unitId: 'P3:formation:that_sat_trieu_dau:1',
+        name: 'Thất Sát Triều Đẩu',
+        catalogSource: 'catalogV1',
+        scope005BlockingHolds: ['D2P-3', 'D2P-7', 'D2P-8'],
+        blockingContracts: [
+            'MDC-SCOPE006-FORM/2#S6-D2P3-EXT',
+            'MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE',
+            'MDC-SCOPE006-FORM/2#S6-D2P8-OPS',
+            'MDC-SCOPE006-FORM/2#S6-SP01-KONG',
+            'OD-S6-MULTI-SCHOOL-CONTESTED-01',
+            'CARBON_HIGH_EDITORIAL',
+        ],
+        editorialReviewStatus: 'NOT_REVIEWED',
+        candidateSlug: 'that-sat-trieu-dau',
+        witnessDivergenceNote: null,
+    },
+    {
+        bucket: 'SCOPE006_V2_ADDITIVE',
+        formationId: 'combo_38',
+        definitionId: 'FD-V38B',
+        unitId: 'P3:formation:nhat_nguyet_dong_lam:1',
+        name: 'Nhật Nguyệt Đồng Lâm',
+        catalogSource: 'catalogV1',
+        scope005BlockingHolds: ['D2P-3', 'D2P-7', 'D2P-8'],
+        blockingContracts: [
+            'MDC-SCOPE006-FORM/2#S6-D2P3-EXT',
+            'MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE',
+            'MDC-SCOPE006-FORM/2#S6-D2P8-OPS',
+            'MDC-SCOPE006-FORM/2#S6-SP01-KONG',
+            'OD-S6-MULTI-SCHOOL-CONTESTED-01',
+            'CARBON_HIGH_EDITORIAL',
+        ],
+        editorialReviewStatus: 'NOT_REVIEWED',
+        candidateSlug: 'nhat-nguyet-dong-lam',
+        witnessDivergenceNote: null,
+    },
+    {
+        bucket: 'SCOPE006_V2_ADDITIVE',
+        formationId: 'combo_57',
+        definitionId: 'W3-W1-COMBO_57',
+        unitId: 'P3:formation:khong_kiep_giap_menh_w1:1',
+        name: 'Không Kiếp Giáp Mệnh (Minh W1)',
+        catalogSource: 'catalogW1Ext',
+        scope005BlockingHolds: ['D2P-8'],
+        blockingContracts: [
+            'MDC-SCOPE006-FORM/2#S6-D2P8-OPS',
+            'MDC-SCOPE006-FORM/2#S6-D3-NATAL',
+            'CARBON_HIGH_EDITORIAL',
+        ],
+        editorialReviewStatus: 'NOT_REVIEWED',
+        candidateSlug: 'khong-kiep-giap-menh-w1',
+        witnessDivergenceNote: null,
+    },
+    {
+        bucket: 'SCOPE006_V2_ADDITIVE',
+        formationId: 'combo_58',
+        definitionId: 'W3-W1-COMBO_58',
+        unitId: 'P3:formation:kinh_da_giap_menh_w1:1',
+        name: 'Kình Đà Giáp Mệnh (Minh W1)',
+        catalogSource: 'catalogW1Ext',
+        scope005BlockingHolds: ['D2P-7', 'D2P-8'],
+        blockingContracts: [
+            'MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE',
+            'MDC-SCOPE006-FORM/2#S6-D2P8-OPS',
+            'MDC-SCOPE006-FORM/2#S6-D1-MENH',
+            'MDC-SCOPE006-FORM/2#S6-D3-NATAL',
+            'CARBON_HIGH_EDITORIAL',
+        ],
+        editorialReviewStatus: 'NOT_REVIEWED',
+        candidateSlug: 'kinh-da-giap-menh-w1',
+        witnessDivergenceNote: null,
+    },
+]);
+
+export const SCOPE006_V2_DEFINITION_ROSTER = deepFreeze([
+    ...FORMATION_READINESS_ROSTER.filter((e) => e.bucket === 'BUCKET_A' || e.bucket === 'BUCKET_B'),
+    ...SCOPE006_V2_ADDITIVE_ROSTER,
+]);
+
+export const SCOPE006_V2_DEFINITION_IDS = deepFreeze(
+    SCOPE006_V2_DEFINITION_ROSTER.map((e) => e.definitionId),
+);
+
 const ROSTER_BY_KEY = new Map();
-for (const entry of FORMATION_READINESS_ROSTER) {
+for (const entry of [...FORMATION_READINESS_ROSTER, ...SCOPE006_V2_ADDITIVE_ROSTER]) {
     ROSTER_BY_KEY.set(entry.formationId, entry);
     ROSTER_BY_KEY.set(entry.definitionId, entry);
     ROSTER_BY_KEY.set(entry.unitId, entry);
@@ -574,6 +684,7 @@ for (const def of [
     ...TRUSTED_FORMATION_DEFINITIONS,
     ...FORMATION_DEFINITIONS_W1_PURE_7,
     ...FORMATION_DEFINITIONS_W1_EXT_33,
+    ...FORMATION_DEFINITIONS_PHASE5B_MING_W1,
 ]) {
     if (!DEF_BY_KEY.has(def.definitionId)) DEF_BY_KEY.set(def.definitionId, def);
     if (!DEF_BY_KEY.has(def.formationId)) DEF_BY_KEY.set(def.formationId, def);
@@ -583,7 +694,7 @@ const COMPLETE_EVIDENCE_POOL = new Map(
     [...DEF_BY_KEY.values()].map((d) => [d.definitionId, { state: 'COMPLETE', digestVerified: true, literalFound: true, limitations: [] }]),
 );
 
-const CONFLICT_EVIDENCE_IDS = new Set(['FD-P3-06', 'FD-P3-25', 'FD-P3-27', 'FD-P3-54']);
+const CONFLICT_EVIDENCE_IDS = new Set(['FD-P3-06', 'FD-P3-25', 'FD-P3-27', 'FD-P3-54', 'FD-V05A', 'FD-V11A', 'FD-V38B']);
 const INCOMPLETE_EVIDENCE_IDS = new Set(['FD-P3-19', 'FD-P3-33']);
 
 function closedEvidenceFor(def) {
@@ -1223,7 +1334,7 @@ function triToStatus(condStatus, exclStatus) {
 
 function evaluateCandidateClosed(entry, def, chartCtx, options) {
     const { handle, chart, calendarUncertain } = chartCtx;
-    const dyn = evaluateDynamicFormationLifecycle(entry.formationId, chart, {
+    const dyn = evaluateDynamicFormationLifecycle(entry.definitionId ?? entry.formationId, chart, {
         calendarBoundaryUncertain: calendarUncertain,
         lunarYearUncertain: calendarUncertain,
     });
@@ -1299,7 +1410,12 @@ function applyCandidateSimulatedGates({ entry, def, structuralStatus, reasonCode
         status = 'UNRESOLVED';
         codes.push('EVIDENCE_HOLD');
     }
-    if (status === 'APPLIES' && def.conflictHold?.disputed === true && def.conflictHold?.decided !== true && simGates.d2Struct !== true) {
+    if (
+        status === 'APPLIES'
+        && (def.conflictHold?.disputed === true || typeof def.conflictHold?.conflictId === 'string')
+        && def.conflictHold?.decided !== true
+        && simGates.d2Struct !== true
+    ) {
         status = 'UNRESOLVED';
         codes.push('CONFLICT_HOLD_UNDECIDED');
     }
@@ -1321,7 +1437,7 @@ function applyCandidateSimulatedGates({ entry, def, structuralStatus, reasonCode
 
 function evaluateCandidateSimulated(entry, def, chartCtx, options, simGates) {
     const { chart, calendarUncertain } = chartCtx;
-    const dyn = evaluateDynamicFormationLifecycle(entry.formationId, chart, {
+    const dyn = evaluateDynamicFormationLifecycle(entry.definitionId ?? entry.formationId, chart, {
         calendarBoundaryUncertain: calendarUncertain,
         lunarYearUncertain: calendarUncertain,
         d3TuHoaActive: simGates.d3UnanimousLoc === true || simGates.d3AllTuHoa === true,
@@ -1515,6 +1631,7 @@ export function evaluateScope006FormationReadiness(formationIdOrDefId, chartOrHa
         definitionId: entry.definitionId,
         unitId: entry.unitId,
         name: entry.name,
+        anchors: [...(def.anchors ?? ['menh'])],
         catalogSource: entry.catalogSource,
         candidateSlug: entry.candidateSlug,
         simulated,
@@ -1526,7 +1643,10 @@ export function evaluateScope006FormationReadiness(formationIdOrDefId, chartOrHa
         dynamicLifecycleState: evalRes.dynamicLifecycleState,
         readingStatuses: evalRes.readingStatuses,
         schoolProfileStatuses: evalRes.schoolProfileStatuses,
-        schoolDisagreementPreserved: entry.bucket === 'BUCKET_C_WAVE4' || evalRes.schoolProfileStatuses !== null || (evalRes.readingStatuses?.length ?? 0) > 1,
+        schoolDisagreementPreserved: entry.bucket === 'BUCKET_C_WAVE4'
+            || typeof def.conflictHold?.conflictId === 'string'
+            || evalRes.schoolProfileStatuses !== null
+            || (evalRes.readingStatuses?.length ?? 0) > 1,
         matchedFacts: evalRes.matchedFacts,
         blockedOperands: evalRes.blockedOperands,
         reasonCodes: [...new Set(evalRes.reasonCodes)],

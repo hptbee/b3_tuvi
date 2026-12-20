@@ -6,7 +6,8 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadDomainContractAuthority } from './loadAuthority.js';
-import { inspectAuthority, COMBINED_AUTHORITY_MODE } from './authority.js';
+import { inspectAuthority, COMBINED_AUTHORITY_MODE, activeDecisions as grantedAuthorityKeys, decisionLanes } from './authority.js';
+export { grantedAuthorityKeys, decisionLanes };
 import { loadDomainContractAuthorityV2 } from './loadAuthorityV2.js';
 import { combineDomainAuthority } from './authorityCombined.js';
 

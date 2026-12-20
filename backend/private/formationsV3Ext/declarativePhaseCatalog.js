@@ -19,6 +19,8 @@ import { types } from 'node:util';
 import { PALACE_FUNCTION_ORDER } from '../../src/engine/palaceCatalog.js';
 import { isB3LunarYearUncertain } from '../../src/calendar/b3Calendar.js';
 import { formationChartRecord } from '../../src/knowledge/semantics/formationsV3/chartFacts.js';
+import { FORMATION_CONFLICT_VARIANTS_V1 } from '../../src/knowledge/semantics/formationsV3/catalogV2.js';
+import { FORMATION_LIFECYCLE_METADATA_23 } from '../../src/knowledge/semantics/formationsV3/formationLifecycleMetadata.js';
 import { M, N, U } from '../../src/knowledge/semantics/formationsV3/status.js';
 import {
     validateTreeV3Ext,
@@ -1600,8 +1602,99 @@ const RAW_DECLARATIVE_PHASE_SPECS = [
     },
 ];
 
+// Additive conflict-variant declarative specs for all FORMATION_CONFLICT_VARIANTS_V1
+// definitions not already present in the 27-entry DECLARATIVE_PHASE_CATALOG
+// (all 9 B-variants FD-V05B/V07B/V11B/V12B/V26B/V34B/V38B/V48B/V55B plus
+// A-variants FD-V11A/V34A/V38A/V48A) so every A/B variant resolves independently
+// without aliasing while preserving DECLARATIVE_PHASE_CATALOG.length === 27.
+const BASE_DECL_DEF_IDS = new Set(RAW_DECLARATIVE_PHASE_SPECS.map((s) => s.definitionId));
+const META23_BY_COMBO_ID = new Map(FORMATION_LIFECYCLE_METADATA_23.map((m) => [m.combinationId, m]));
+
+const CONFLICT_VARIANT_BASE_OVERRIDES = {
+    'FD-V07B': { op: 'stars_in_zone', target: 'menh', starIds: ['cu_mon', 'thai_duong'], at: 'target', quantifier: 'any' },
+    'FD-V12B': { op: 'stars_in_zone', target: 'menh', starIds: ['tham_lang', 'vu_khuc'], at: 'target', quantifier: 'all' },
+    'FD-V26B': { op: 'stars_in_zone', target: 'menh', starIds: ['thien_ma'], at: 'target', quantifier: 'all' },
+    'FD-V55B': { op: 'stars_in_zone', target: 'menh', starIds: ['thai_duong'], at: 'target', quantifier: 'all' },
+};
+
+const RAW_CONFLICT_VARIANT_DECLARATIVE_SPECS = FORMATION_CONFLICT_VARIANTS_V1
+    .filter((def) => !BASE_DECL_DEF_IDS.has(def.definitionId))
+    .map((def) => {
+        const meta = META23_BY_COMBO_ID.get(def.formationId);
+        const primaryReading = def.readings[0];
+        const conditionAst = primaryReading.condition;
+        const exclusionAst = primaryReading.exclusion ?? null;
+        const evRefs = uniqueOrdered([
+            primaryReading.evidenceRef,
+            meta ? `${meta.spanFile}#${meta.locator}` : null,
+        ]);
+        const baseAst = CONFLICT_VARIANT_BASE_OVERRIDES[def.definitionId] ?? conditionAst;
+        const isV05B = def.definitionId === 'FD-V05B';
+        const isV26B = def.definitionId === 'FD-V26B';
+        const estBlocking = [];
+        if (isV26B) estBlocking.push('SP-01', 'MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE');
+        if (def.definitionId === 'FD-V34B') estBlocking.push('MDC-D1-D6/1#D1', 'MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE');
+        if (def.definitionId === 'FD-V55B') estBlocking.push('MDC-D1-D6/1#D1');
+
+        return {
+            specId: `DPC-CV-${def.definitionId}`,
+            formationId: def.formationId,
+            definitionId: def.definitionId,
+            cohort: 'CONFLICT_VARIANT_ADDITIVE',
+            name: def.name,
+            anchors: meta?.anchors ?? ['menh'],
+            requiredContracts: ['MDC-D2/1', 'CONFLICT_HOLD_UNDECIDED'],
+            phases: {
+                baseStructure: phaseSpec({
+                    predicateId: `${def.definitionId}:base`,
+                    ast: baseAst,
+                    sourceSupported: def.usage === 'source_bound',
+                    evidenceRefs: evRefs,
+                }),
+                establishment: phaseSpec({
+                    predicateId: `${def.definitionId}:establishment`,
+                    ast: conditionAst,
+                    sourceSupported: def.usage === 'source_bound',
+                    evidenceRefs: evRefs,
+                    blockingContracts: estBlocking,
+                }),
+                reinforcement: null,
+                breaker: isV05B
+                    ? phaseSpec({
+                        predicateId: 'FD-V05B:breaker_q19_5',
+                        ast: def.qualifiers[0].tree,
+                        sourceSupported: true,
+                        evidenceRefs: [primaryReading.evidenceRef, 'docs/knowledge/passages/nhat-nguyet-tinh-minh/span.txt#19.5'],
+                        blockingContracts: ['SP-01', 'MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE'],
+                    })
+                    : (exclusionAst
+                        ? phaseSpec({
+                            predicateId: `${def.definitionId}:breaker`,
+                            ast: exclusionAst,
+                            sourceSupported: def.usage === 'source_bound',
+                            evidenceRefs: evRefs,
+                        })
+                        : null),
+                transformation: null,
+                rescue: isV26B
+                    ? phaseSpec({
+                        predicateId: 'FD-V26B:rescue_cross_school_19_5_vs_w1',
+                        ast: {
+                            op: 'undefined_set',
+                            label: 'nhiều sao sáng sủa tốt đẹp (T1 19.5 vs W1 vô dụng)',
+                            evidenceRef: 'w1_dingju_C.txt:L53-55',
+                        },
+                        sourceSupported: true,
+                        evidenceRefs: [primaryReading.evidenceRef, 'docs/knowledge/passages/ma-lac-khong-vong/span.txt', 'w1_dingju_C.txt:L53-55'],
+                        blockingContracts: ['MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE'],
+                    })
+                    : null,
+            },
+        };
+    });
+
 // Validate every AST tree at module load so malformed specs fail loudly during testing.
-for (const spec of RAW_DECLARATIVE_PHASE_SPECS) {
+for (const spec of [...RAW_DECLARATIVE_PHASE_SPECS, ...RAW_CONFLICT_VARIANT_DECLARATIVE_SPECS]) {
     for (const phaseName of ['baseStructure', 'establishment', 'reinforcement', 'breaker', 'transformation', 'rescue']) {
         const phase = spec.phases[phaseName];
         if (!phase) continue;
@@ -1615,10 +1708,18 @@ for (const spec of RAW_DECLARATIVE_PHASE_SPECS) {
 }
 
 export const DECLARATIVE_PHASE_CATALOG = deepFreeze(RAW_DECLARATIVE_PHASE_SPECS);
+export const CONFLICT_VARIANT_DECLARATIVE_PHASE_SPECS = deepFreeze(RAW_CONFLICT_VARIANT_DECLARATIVE_SPECS);
 
 const SPEC_LOOKUP = new Map();
 for (const spec of DECLARATIVE_PHASE_CATALOG) {
     SPEC_LOOKUP.set(spec.formationId, spec);
+    SPEC_LOOKUP.set(spec.specId, spec);
+    SPEC_LOOKUP.set(spec.definitionId, spec);
+}
+for (const spec of CONFLICT_VARIANT_DECLARATIVE_PHASE_SPECS) {
+    if (!SPEC_LOOKUP.has(spec.formationId)) {
+        SPEC_LOOKUP.set(spec.formationId, spec);
+    }
     SPEC_LOOKUP.set(spec.specId, spec);
     SPEC_LOOKUP.set(spec.definitionId, spec);
 }

@@ -13,7 +13,7 @@ import {
     RELEASED_SYNTHESIS_SCHEMA,
 } from '../src/interpretation/releasedSynthesis.js';
 import { normalizedChartCastOf } from '../src/routes/contextualRoutes.js';
-import { unitIdOf } from '../src/knowledge/v3Release/v3Content.js';
+import { unitIdOf, tokenOf } from '../src/knowledge/v3Release/v3Content.js';
 
 // Real server-cast charts:
 // Chart A (hour 10, Ngọ): Thân is not co-located with Mệnh
@@ -294,17 +294,20 @@ test('3. Tam Phương Tứ Chính four-palace structural frame (Mệnh + Tài B�
 test('4. Formation linkage fails closed with INACTIVE_PENDING_D2_AND_RELEASE while D-2/P3 release is inactive, and links only under full D-2 authority + served digest-bound units', async () => {
     const menhStar = firstStarInPalace(CHART_NON_COLOCATED, 'menh');
     const dMenh = committedReleasedCandidates[9].contentDigest;
-    const dForm = committedReleasedCandidates[10].contentDigest;
+    const p3Released = committedReleasedCandidates.find((c) => c.candidateId === tokenOf('P3:formation:phiem_thuy_dao_hoa:1'));
+    assert.ok(p3Released, 'canonical V3 artifact must contain released P3 formation phiem_thuy_dao_hoa:1');
+    const dForm = p3Released.contentDigest;
+    const formAttribution = p3Released.publicContent.attributionVi;
     const unitId = `M3:menh:${menhStar.starId}:01`;
 
-    const fakeFormationEvaluator = () => ({
+    const trustedFormationEvaluator = () => ({
         status: 'EVALUATED',
         reasonCodes: [],
         results: [{
-            definitionId: 'FD-TEST-1',
-            formationId: 'form_test_1',
-            name: 'Cách cục thử nghiệm',
-            usage: 'natal_structure',
+            definitionId: 'FD-P3-28',
+            formationId: 'combo_28',
+            name: 'Phiếm Thủy Đào Hoa',
+            usage: 'source_bound',
             status: 'APPLIES',
             anchors: ['menh'],
             matchedAnchors: ['menh'],
@@ -321,11 +324,12 @@ test('4. Formation linkage fails closed with INACTIVE_PENDING_D2_AND_RELEASE whi
     });
     const outInactive = await buildReleasedSynthesis(INPUT_NON_COLOCATED, {
         v3Runtime: rtInactive,
-        formationEvaluator: fakeFormationEvaluator,
+        formationEvaluator: trustedFormationEvaluator,
         releasedFormations: [{
-            formationId: 'form_test_1',
-            definitionId: 'FD-TEST-1',
+            formationId: 'combo_28',
+            definitionId: 'FD-P3-28',
             contentDigest: dForm,
+            sourceAttribution: formAttribution,
             citedUnitIds: [unitId],
             publication: 'released',
         }],
@@ -348,11 +352,12 @@ test('4. Formation linkage fails closed with INACTIVE_PENDING_D2_AND_RELEASE whi
     });
     const flPartial = buildControlledM6SynthesisReadiness(CHART_NON_COLOCATED, {
         v3Runtime: rtPartialD2,
-        formationEvaluator: fakeFormationEvaluator,
+        formationEvaluator: trustedFormationEvaluator,
         releasedFormations: [{
-            formationId: 'form_test_1',
-            definitionId: 'FD-TEST-1',
+            formationId: 'combo_28',
+            definitionId: 'FD-P3-28',
             contentDigest: dForm,
+            sourceAttribution: formAttribution,
             citedUnitIds: [unitId],
             publication: 'released',
         }],
@@ -370,11 +375,12 @@ test('4. Formation linkage fails closed with INACTIVE_PENDING_D2_AND_RELEASE whi
     });
     const flUnservedUnit = buildControlledM6SynthesisReadiness(CHART_NON_COLOCATED, {
         v3Runtime: rtFullD2,
-        formationEvaluator: fakeFormationEvaluator,
+        formationEvaluator: trustedFormationEvaluator,
         releasedFormations: [{
-            formationId: 'form_test_1',
-            definitionId: 'FD-TEST-1',
+            formationId: 'combo_28',
+            definitionId: 'FD-P3-28',
             contentDigest: dForm,
+            sourceAttribution: formAttribution,
             citedUnitIds: ['M3:menh:unserved_star:99'],
             publication: 'released',
         }],
@@ -383,20 +389,21 @@ test('4. Formation linkage fails closed with INACTIVE_PENDING_D2_AND_RELEASE whi
     assert.deepEqual(flUnservedUnit.releasedFormationIds, []);
     assert.deepEqual(flUnservedUnit.citedUnitIds, []);
 
-    // Case D: Full D-2 authority active AND released digest-bound formation matches APPLIES definition and served unit -> deterministic linkage
+    // Case D: Full D-2 authority active AND canonical released digest-bound P3 formation matches APPLIES definition and served unit -> deterministic linkage
     const flLinked = buildControlledM6SynthesisReadiness(CHART_NON_COLOCATED, {
         v3Runtime: rtFullD2,
-        formationEvaluator: fakeFormationEvaluator,
+        formationEvaluator: trustedFormationEvaluator,
         releasedFormations: [{
-            formationId: 'form_test_1',
-            definitionId: 'FD-TEST-1',
+            formationId: 'combo_28',
+            definitionId: 'FD-P3-28',
             contentDigest: dForm,
+            sourceAttribution: formAttribution,
             citedUnitIds: [unitId],
             publication: 'released',
         }],
     }).formationLinkage;
     assert.equal(flLinked.status, 'ACTIVE_LINKED');
-    assert.deepEqual(flLinked.releasedFormationIds, ['form_test_1']);
+    assert.deepEqual(flLinked.releasedFormationIds, ['combo_28']);
     assert.deepEqual(flLinked.citedUnitIds, [unitId]);
     assert.equal(flLinked.unsourcedProseAllowed, false);
     assert.equal(flLinked.interpretationAllowed, false);

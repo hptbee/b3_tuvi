@@ -34,9 +34,14 @@ import {
 } from '../src/knowledge/semantics/formationsV3/scope006FormationReadiness.js';
 import { SCOPE006_DEFINITION_PROFILES } from '../src/knowledge/semantics/domainContracts/d2FormationAuthority.js';
 import {
+    CONFLICT_VARIANT_B_PHASE_SPECS,
+} from '../src/knowledge/semantics/formationsV3/lifecycleEngine.js';
+import {
+    CONFLICT_VARIANT_DECLARATIVE_PHASE_SPECS,
     DECLARATIVE_PHASE_CATALOG,
     evaluateAllDeclarativeLifecycles,
     evaluateFormationLifecycleDeclarative,
+    getDeclarativePhaseSpec,
 } from '../private/formationsV3Ext/declarativePhaseCatalog.js';
 import { createInertSpecProbeToken } from '../private/formationsV3Ext/schemaAndAuthority.js';
 import { castWitnessChart } from '../private/formationsV3Ext/index.js';
@@ -528,6 +533,8 @@ test('F07: Nhật Nguyệt Tịnh Minh (FD-V05A) preserves menh+quan_loc anchors
     assert.equal(specDec.phases.reinforcement, null);
     assert.equal(specDyn.phases.breaker.predicateId, 'FD-V05A:breaker_q19_5');
     assert.equal(specDec.phases.breaker.predicateId, 'FD-V05A:breaker_q19_5');
+    assert.equal(getPhase5cLifecycleMetadata('FD-V05B'), null);
+    assert.equal(getPhase5cLifecycleMetadata('FD-V26B'), null);
 
     // 12/02/1970, 14h: Mệnh has Triệt; Q-19.5 must prevent reporting an unqualified FULLY_SATISFIED_THANH_CACH
     const trietChart = castWitnessChart({ year: 1970, month: 2, day: 12, hour: 14, gender: 1 }).chart;
@@ -566,4 +573,178 @@ test('F08: dingfu-02 (Nhật Nguyệt Giáp Tài) agrees across dynamic and decl
         assert.equal(dec.lifecycle.primaryLifecycleState, 'FULLY_SATISFIED_THANH_CACH');
         assert.equal(dyn.canonicalLifecycle.primaryLifecycleState, dec.lifecycle.primaryLifecycleState);
     }
+});
+
+test('WS2 (BUG-1 / ADV-CE-01): FD-V38A vs FD-V38B evaluate independently without aliasing on 1970-01-03 h=6 g=1', () => {
+    // Additive B-variant specs keep historical catalog lengths intact
+    assert.equal(SHARED_DECLARATIVE_PHASE_SPECS.length, 86);
+    assert.equal(CONFLICT_VARIANT_B_PHASE_SPECS.length, 10);
+    assert.equal(DECLARATIVE_PHASE_CATALOG.length, 27);
+    assert.equal(CONFLICT_VARIANT_DECLARATIVE_PHASE_SPECS.length, 13);
+
+    const advCe01 = castWitnessChart({ year: 1970, month: 1, day: 3, hour: 6, gender: 1 }).chart;
+
+    const dynA = evaluateDynamicFormationLifecycle('FD-V38A', advCe01);
+    const dynB = evaluateDynamicFormationLifecycle('FD-V38B', advCe01);
+    assert.equal(dynA.found, true);
+    assert.equal(dynB.found, true);
+    assert.equal(dynA.definitionId, 'FD-V38A');
+    assert.equal(dynB.definitionId, 'FD-V38B');
+    assert.equal(dynA.canonicalLifecycle.definitionId, 'FD-V38A');
+    assert.equal(dynB.canonicalLifecycle.definitionId, 'FD-V38B');
+    assert.deepEqual(dynA.anchors, ['menh', 'quan_loc']);
+    assert.deepEqual(dynB.anchors, ['menh', 'quan_loc']);
+    assert.equal(dynA.canonicalLifecycle.primaryLifecycleState, 'NOT_APPLICABLE');
+    assert.equal(dynB.canonicalLifecycle.primaryLifecycleState, 'FULLY_SATISFIED_THANH_CACH');
+    assert.ok(dynB.explainability.evidenceRefs.some((r) => r.includes('review-b.json')));
+    assert.ok(!dynA.explainability.evidenceRefs.some((r) => r.includes('review-b.json')));
+
+    // Side-by-side variantOutcomes must reflect independent A/B evaluation on both calls
+    for (const r of [dynA, dynB]) {
+        assert.equal(r.variantOutcomes['FD-V38A'].primaryLifecycleState, 'NOT_APPLICABLE');
+        assert.equal(r.variantOutcomes['FD-V38B'].primaryLifecycleState, 'FULLY_SATISFIED_THANH_CACH');
+        assert.equal(r.schoolDisagreement.divergesOnChart, true);
+        assert.ok(r.schoolDisagreement.reasonCodes.includes('CONFLICT_VARIANT_DIVERGENCE'));
+        assert.equal(r.contested, true);
+        assert.equal(r.contradictionStatus, 'CONTESTED');
+        assert.equal(r.winner, null);
+        assert.equal(r.publication, 'WITHHELD');
+        assert.equal(r.interpretationAllowed, false);
+    }
+
+    // Declarative engine parity for FD-V38A vs FD-V38B
+    const decA = evaluateFormationLifecycleDeclarative(advCe01, 'FD-V38A');
+    const decB = evaluateFormationLifecycleDeclarative(advCe01, 'FD-V38B');
+    assert.equal(decA.definitionId, 'FD-V38A');
+    assert.equal(decB.definitionId, 'FD-V38B');
+    assert.equal(decA.primaryLifecycleState, 'NOT_APPLICABLE');
+    assert.equal(decB.primaryLifecycleState, 'FULLY_SATISFIED_THANH_CACH');
+    assert.equal(decA.winner, null);
+    assert.equal(decB.winner, null);
+    assert.equal(decA.publication, 'WITHHELD');
+    assert.equal(decB.publication, 'WITHHELD');
+    assert.equal(decA.interpretationAllowed, false);
+    assert.equal(decB.interpretationAllowed, false);
+
+    // Batch evaluation preserves F01 invariant: no self-co-occurrence and no statesByDefinitionId overwrite
+    const batch = evaluateChartFormationLifecycles(advCe01, { formationIds: ['FD-V38B', 'FD-V38A'] });
+    assert.equal(batch.ok, true);
+    assert.equal(batch.totalSpecsEvaluated, 2);
+    assert.deepEqual(batch.results.map((r) => r.definitionId), ['FD-V38A', 'FD-V38B']);
+    assert.equal(batch.byDefinitionId['FD-V38A'].canonicalLifecycle.primaryLifecycleState, 'NOT_APPLICABLE');
+    assert.equal(batch.byDefinitionId['FD-V38B'].canonicalLifecycle.primaryLifecycleState, 'FULLY_SATISFIED_THANH_CACH');
+    assert.equal(batch.byFormationId['combo_38'].definitionId, 'FD-V38A');
+    assert.deepEqual(batch.byFormationIdAll['combo_38'].map((r) => r.definitionId), ['FD-V38A', 'FD-V38B']);
+    assert.deepEqual(batch.crossFormationAnalysis.coOccurringFormations, []);
+});
+
+test('WS2 (BUG-1): all conflict B-variants (FD-V05B/V07B/V11B/V12B/V26B/V34B/V38B/V48B/V55B + FD-C60B) resolve independently across dynamic, declarative, and metadata surfaces', () => {
+    const sampleChart = castWitnessChart({ year: 1970, month: 1, day: 3, hour: 6, gender: 1 }).chart;
+    const conflictPairs = [
+        ['FD-V05A', 'FD-V05B'],
+        ['FD-V07A', 'FD-V07B'],
+        ['FD-V11A', 'FD-V11B'],
+        ['FD-V12A', 'FD-V12B'],
+        ['FD-V26A', 'FD-V26B'],
+        ['FD-V34A', 'FD-V34B'],
+        ['FD-V38A', 'FD-V38B'],
+        ['FD-V48A', 'FD-V48B'],
+        ['FD-V55A', 'FD-V55B'],
+    ];
+
+    for (const [idA, idB] of conflictPairs) {
+        const dynA = evaluateDynamicFormationLifecycle(idA, sampleChart);
+        const dynB = evaluateDynamicFormationLifecycle(idB, sampleChart);
+        assert.equal(dynA.found, true, `${idA} dynamic missing`);
+        assert.equal(dynB.found, true, `${idB} dynamic missing`);
+        assert.equal(dynA.definitionId, idA, `${idA} aliased`);
+        assert.equal(dynB.definitionId, idB, `${idB} aliased to ${dynB.definitionId}`);
+        assert.equal(dynB.winner, null);
+        assert.equal(dynB.publication, 'WITHHELD');
+        assert.equal(dynB.interpretationAllowed, false);
+
+        const decA = evaluateFormationLifecycleDeclarative(sampleChart, idA);
+        const decB = evaluateFormationLifecycleDeclarative(sampleChart, idB);
+        assert.equal(decA.definitionId, idA, `${idA} declarative aliased`);
+        assert.equal(decB.definitionId, idB, `${idB} declarative aliased to ${decB.definitionId}`);
+        assert.equal(decB.winner, null);
+        assert.equal(decB.publication, 'WITHHELD');
+        assert.equal(decB.interpretationAllowed, false);
+
+        const specA = getDeclarativePhaseSpec(idA);
+        const specB = getDeclarativePhaseSpec(idB);
+        assert.ok(specA && specB && specA !== specB, `${idA}/${idB} declarative specs must be distinct`);
+        assert.equal(specA.definitionId, idA);
+        assert.equal(specB.definitionId, idB);
+
+        const metaA = getFormationLifecycleMetadataByDefinitionId(idA);
+        const metaB = getFormationLifecycleMetadataByDefinitionId(idB);
+        assert.ok(metaA && metaB && metaA !== metaB, `${idA}/${idB} metadata must be distinct`);
+        assert.equal(metaA.definitionId, idA);
+        assert.equal(metaB.definitionId, idB);
+        assert.equal(metaA.reviewer, 'REVIEW_A');
+        assert.equal(metaB.reviewer, 'REVIEW_B');
+        assert.equal(metaB.winner, null);
+        assert.equal(metaB.publication, 'WITHHELD');
+        assert.equal(metaB.interpretationAllowed, false);
+    }
+
+    // Capture-bound FD-C60A vs FD-C60B also resolve independently without aliasing
+    const dynC60A = evaluateDynamicFormationLifecycle('FD-C60A', sampleChart);
+    const dynC60B = evaluateDynamicFormationLifecycle('FD-C60B', sampleChart);
+    assert.equal(dynC60A.definitionId, 'FD-C60A');
+    assert.equal(dynC60B.definitionId, 'FD-C60B');
+    const metaC60A = getFormationLifecycleMetadataByDefinitionId('FD-C60A');
+    const metaC60B = getFormationLifecycleMetadataByDefinitionId('FD-C60B');
+    assert.ok(metaC60A && metaC60B && metaC60A !== metaC60B);
+    assert.equal(metaC60A.definitionId, 'FD-C60A');
+    assert.equal(metaC60B.definitionId, 'FD-C60B');
+
+    // Divergent outcome check 1: FD-V12A (Sửu/Mùi) vs FD-V12B (conjunctive Sửu-only) on Mùi Mệnh
+    const v12Mui = prepSynthetic({
+        menh: 8,
+        stars: { 8: { major: ['Tham Lang', 'Vũ Khúc'] } },
+    }).prepared.handle;
+    assert.equal(evaluateDynamicFormationLifecycle('FD-V12A', v12Mui).canonicalLifecycle.primaryLifecycleState, 'FULLY_SATISFIED_THANH_CACH');
+    assert.equal(evaluateDynamicFormationLifecycle('FD-V12B', v12Mui).canonicalLifecycle.primaryLifecycleState, 'PARTIALLY_SATISFIED');
+    assert.equal(evaluateFormationLifecycleDeclarative(v12Mui, 'FD-V12A').primaryLifecycleState, 'FULLY_SATISFIED_THANH_CACH');
+    assert.equal(evaluateFormationLifecycleDeclarative(v12Mui, 'FD-V12B').primaryLifecycleState, 'PARTIALLY_SATISFIED');
+
+    // Divergent outcome check 2: FD-V26A vs FD-V26B (REVIEW_B bright undefined_set blocks establishment even under SP-01)
+    const v26Chart = castWitnessChart({ year: 1971, month: 2, day: 15, hour: 18, gender: 1 }).chart;
+    const dyn26A = evaluateDynamicFormationLifecycle('FD-V26A', v26Chart, { sp01MarkerActive: true });
+    const dyn26B = evaluateDynamicFormationLifecycle('FD-V26B', v26Chart, { sp01MarkerActive: true });
+    assert.ok(dyn26A.canonicalLifecycle.activeStates.includes('FULLY_SATISFIED_THANH_CACH'));
+    assert.ok(!dyn26B.canonicalLifecycle.activeStates.includes('FULLY_SATISFIED_THANH_CACH'));
+    assert.equal(dyn26B.canonicalLifecycle.axes.fullSatisfaction.status, 'UNRESOLVED');
+    const dec26A = evaluateFormationLifecycleDeclarative(v26Chart, 'FD-V26A', { probeToken: PROBE_ALL_ACTIVE });
+    const dec26B = evaluateFormationLifecycleDeclarative(v26Chart, 'FD-V26B', { probeToken: PROBE_ALL_ACTIVE });
+    assert.ok(dec26A.activeStates.includes('FULLY_SATISFIED_THANH_CACH'));
+    assert.ok(!dec26B.activeStates.includes('FULLY_SATISFIED_THANH_CACH'));
+
+    // Divergent outcome check 3: FD-V55A (Ngọ + Thái Dương) vs FD-V55B (D-1 brightness gated)
+    const v55Chart = castWitnessChart({ year: 1970, month: 1, day: 5, hour: 12, gender: 1 }).chart;
+    assert.equal(evaluateDynamicFormationLifecycle('FD-V55A', v55Chart).canonicalLifecycle.primaryLifecycleState, 'FULLY_SATISFIED_THANH_CACH');
+    const dyn55B = evaluateDynamicFormationLifecycle('FD-V55B', v55Chart);
+    assert.equal(dyn55B.canonicalLifecycle.primaryLifecycleState, 'EXPLICITLY_UNRESOLVED');
+    assert.ok(dyn55B.blockedOperands.includes('BLOCKED_OPERAND:brightness'));
+    assert.equal(evaluateFormationLifecycleDeclarative(v55Chart, 'FD-V55A').primaryLifecycleState, 'FULLY_SATISFIED_THANH_CACH');
+    assert.equal(evaluateFormationLifecycleDeclarative(v55Chart, 'FD-V55B').primaryLifecycleState, 'EXPLICITLY_UNRESOLVED');
+
+    // Divergent AST check 4: FD-V34B carries REVIEW_B palace-level bright undefined_set distinct from FD-V34A
+    const spec34A = getDeclarativePhaseSpec('FD-V34A');
+    const spec34B = getDeclarativePhaseSpec('FD-V34B');
+    assert.notDeepEqual(spec34A.phases.establishment.ast, spec34B.phases.establishment.ast);
+    assert.ok(JSON.stringify(spec34B.phases.establishment.ast).includes('bright (REVIEW_B, palace level)'));
+
+    // F07 preservation on FD-V05B as well as FD-V05A
+    const v05Triet = castWitnessChart({ year: 1970, month: 2, day: 12, hour: 14, gender: 1 }).chart;
+    const dyn05B = evaluateDynamicFormationLifecycle('FD-V05B', v05Triet);
+    const dec05B = evaluateFormationLifecycleDeclarative(v05Triet, 'FD-V05B');
+    assert.equal(dyn05B.definitionId, 'FD-V05B');
+    assert.equal(dec05B.definitionId, 'FD-V05B');
+    assert.deepEqual(dyn05B.anchors, ['menh', 'quan_loc']);
+    assert.deepEqual(dec05B.anchors, ['menh', 'quan_loc']);
+    assert.equal(dyn05B.canonicalLifecycle.primaryLifecycleState, 'EXPLICITLY_UNRESOLVED');
+    assert.equal(dec05B.primaryLifecycleState, 'EXPLICITLY_UNRESOLVED');
 });

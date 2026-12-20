@@ -12,6 +12,7 @@ import { createHash } from 'node:crypto';
 import { DK } from '../src/knowledge/semantics/domainContracts/contracts.js';
 import { getCachedPublishedDomainAuthority } from '../src/knowledge/semantics/domainContracts/publishedAuthority.js';
 import {
+    buildControlledFormationLinkage,
     buildD4ContractBoundary,
     buildD4TraceableSummary,
     buildFourLayerIsolationSummary,
@@ -19,6 +20,8 @@ import {
     buildControlledM6SynthesisReadiness,
     hasConsistentM6SynthesisGovernance,
 } from '../src/interpretation/releasedSynthesis.js';
+import { getReleasedP3FormationCatalog, evaluateTrustedReleasedFormationsOnChart } from '../src/interpretation/releasedSynthesisSections.js';
+import { tokenOf } from '../src/knowledge/v3Release/v3Content.js';
 import {
     buildM6EvidenceBridgeSync,
     buildM6EvidenceBridge,
@@ -559,12 +562,25 @@ test('F04: centralized D2 formationLinkage governance validates readiness wrappe
     assert.ok(outerAudit.violations.includes('INCONSISTENT_M6_SYNTHESIS_GOVERNANCE'));
 });
 
-test('F09: M6 formationLinkage rejects unserved citedUnitIds, non-existent/undigested ACTIVE_LINKED formations, and cross-copy drift', () => {
+test('F09: M6 formationLinkage enforces canonical released P3 trust boundary on producer, readiness wrappers, full DTOs, and bridges', async () => {
     const liveAuthority = getCachedPublishedDomainAuthority();
     assert.ok(liveAuthority, 'live published Scope-005 authority must load');
     const authFull = genuineM6Bridge().releasedEditorialEnvelope.releasedSynthesis;
     assert.equal(authFull.wave5ControlledSynthesis.formationLinkage.d2Active, true);
     assert.equal(hasConsistentM6SynthesisGovernance(authFull, liveAuthority), true);
+
+    const v3Artifact = JSON.parse(readFileSync(
+        new URL('../src/knowledge/v3Release/v3-release.v1.json', import.meta.url),
+        'utf8',
+    ));
+    const releasedP3 = v3Artifact.candidates.find(
+        (c) => c.candidateId === tokenOf('P3:formation:phiem_thuy_dao_hoa:1') && c.publication === 'released',
+    );
+    assert.ok(releasedP3, 'canonical V3 artifact must contain released P3:formation:phiem_thuy_dao_hoa:1');
+    const trustedDigest = releasedP3.contentDigest;
+    const trustedAttribution = releasedP3.publicContent.attributionVi;
+    assert.equal(typeof trustedDigest, 'string');
+    assert.equal(typeof trustedAttribution, 'string');
 
     const mutateAt = (root, path, value) => {
         const [head, ...rest] = path;
@@ -589,7 +605,39 @@ test('F09: M6 formationLinkage rejects unserved citedUnitIds, non-existent/undig
     const realServedUnitId = authFull.wholeChart.evidenceIndex[0]?.unitId;
     assert.ok(realServedUnitId, 'baseline chart must have at least one served unit');
 
-    // 1. citedUnitIds not present in served data (both INACTIVE_PENDING_D2_AND_RELEASE and ACTIVE_LINKED)
+    // 0. Exact F09 repro: readiness wrapper with served unit + fake_formation_xyz / FD-NONEXISTENT-999
+    //    + invented 64-hex digest + identical copies + structuralEvaluationStatus: 'NOT_EVALUABLE' -> MUST FAIL CLOSED
+    const f09ReproLinkage = {
+        ...baseLinkage,
+        status: 'ACTIVE_LINKED',
+        structuralEvaluationStatus: 'NOT_EVALUABLE',
+        releasedFormationIds: ['fake_formation_xyz'],
+        citedUnitIds: [realServedUnitId],
+        linkedFormations: [{
+            formationId: 'fake_formation_xyz',
+            definitionId: 'FD-NONEXISTENT-999',
+            contentDigest: 'a'.repeat(64),
+            citedUnitIds: [realServedUnitId],
+            sourceAttribution: 'FORGED',
+            unsourcedProseAllowed: false,
+        }],
+    };
+    const f09ReproWrapper = {
+        wave5ControlledSynthesis: {
+            ...authFull.wave5ControlledSynthesis,
+            formationLinkage: f09ReproLinkage,
+            sections: {
+                ...authFull.wave5ControlledSynthesis.sections,
+                formationLinkage: f09ReproLinkage,
+            },
+        },
+    };
+    assert.equal(hasConsistentM6SynthesisGovernance(f09ReproWrapper, liveAuthority, true), false);
+    const f09ReadinessFallback = buildControlledM6SynthesisReadiness(f09ReproWrapper, { authority: liveAuthority });
+    assert.equal(f09ReadinessFallback.formationLinkage.status, 'INACTIVE_PENDING_D2_AND_RELEASE');
+    assert.deepEqual(f09ReadinessFallback.formationLinkage.linkedFormations, []);
+
+    // 1. citedUnitIds not present in served data (INACTIVE_PENDING_D2_AND_RELEASE)
     const inactiveWithUnserved = setAllControlled(authFull, {
         ...baseLinkage,
         citedUnitIds: ['P2:unserved_phantom:menh:999'],
@@ -629,9 +677,145 @@ test('F09: M6 formationLinkage rejects unserved citedUnitIds, non-existent/undig
     });
     assert.equal(hasConsistentM6SynthesisGovernance(forgedUnknownFormation, liveAuthority), false);
 
-    // 4. ACTIVE_LINKED with APPLIES formation + valid digest, but unserved citedUnitId -> rejected on both full DTO and readiness wrapper
-    const withAppliedFormation = mutateAt(authFull, ['wholeChart', 'formationLinkage', 'items'], [
-        {
+    // 4. SEC-01 negative control: fabricating APPLIES (FD-P3-28) on a non-matching chart (1990-06-15 10h) MUST fail closed.
+    const fabricatedAppliesOnNonMatchingChart = mutateAt(
+        mutateAt(authFull, ['wholeChart', 'formationLinkage', 'status'], 'EVALUATED'),
+        ['wholeChart', 'formationLinkage', 'items'],
+        [{
+            definitionId: 'FD-P3-28',
+            formationId: 'combo_28',
+            name: 'Phiếm Thủy Đào Hoa',
+            usage: 'source_bound',
+            status: 'APPLIES',
+            anchors: ['menh'],
+            matchedAnchors: ['menh'],
+            reasonCodes: [],
+            structureOnly: true,
+            interpretationAllowed: false,
+            interpretation: null,
+        }],
+    );
+    const fabricatedLinkedOnNonMatching = setAllControlled(fabricatedAppliesOnNonMatchingChart, {
+        ...baseLinkage,
+        status: 'ACTIVE_LINKED',
+        structuralEvaluationStatus: 'EVALUATED',
+        releasedFormationIds: ['combo_28'],
+        citedUnitIds: [realServedUnitId],
+        linkedFormations: [{
+            formationId: 'combo_28',
+            definitionId: 'FD-P3-28',
+            contentDigest: trustedDigest,
+            citedUnitIds: [realServedUnitId],
+            sourceAttribution: trustedAttribution,
+            unsourcedProseAllowed: false,
+        }],
+    });
+    assert.equal(hasConsistentM6SynthesisGovernance(fabricatedLinkedOnNonMatching, liveAuthority), false);
+    // SEC-01b negative control: swapping synthesis.input to a matching birth date on a non-matching DTO still fails closed.
+    const swappedInputOnNonMatching = { ...fabricatedLinkedOnNonMatching, input: { day: 15, month: 9, year: 1962, hour: 18, gender: 1 } };
+    assert.equal(hasConsistentM6SynthesisGovernance(swappedInputOnNonMatching, liveAuthority), false);
+
+    // 4a. Trusted positive fixture on a REAL FD-P3-28 positive chart (1962-09-15 18h, where FD-P3-28 genuinely APPLIES)
+    //     -> passes on FULL DTO, fails closed on !full readiness wrapper.
+    const fd28PosBirth = { day: 15, month: 9, year: 1962, hour: 18, gender: 1 };
+    const fd28PosSyn = buildM6EvidenceBridgeSync(fd28PosBirth, {
+        formationEvaluator: (ch) => evaluateTrustedReleasedFormationsOnChart(ch, ['FD-P3-28']),
+    }).releasedEditorialEnvelope.releasedSynthesis;
+    assert.ok(
+        fd28PosSyn.wholeChart.formationLinkage.items.some((it) => it.definitionId === 'FD-P3-28' && it.status === 'APPLIES'),
+        '1962-09-15 18h must genuinely evaluate FD-P3-28 as APPLIES',
+    );
+    const fd28ServedUnitId = fd28PosSyn.wholeChart.evidenceIndex[0]?.unitId;
+    assert.ok(fd28ServedUnitId, 'FD-P3-28 positive chart must have at least one served unit');
+    const fd28BaseLinkage = fd28PosSyn.wave5ControlledSynthesis.formationLinkage;
+    const withTrustedAppliedFormation = fd28PosSyn;
+    const trustedLinkedPayload = {
+        ...fd28BaseLinkage,
+        status: 'ACTIVE_LINKED',
+        structuralEvaluationStatus: 'EVALUATED',
+        releasedFormationIds: ['combo_28'],
+        citedUnitIds: [fd28ServedUnitId],
+        linkedFormations: [{
+            formationId: 'combo_28',
+            definitionId: 'FD-P3-28',
+            contentDigest: trustedDigest,
+            citedUnitIds: [fd28ServedUnitId],
+            sourceAttribution: trustedAttribution,
+            unsourcedProseAllowed: false,
+        }],
+    };
+    const validLinkedFull = setAllControlled(withTrustedAppliedFormation, trustedLinkedPayload);
+    assert.equal(hasConsistentM6SynthesisGovernance(validLinkedFull, liveAuthority), true);
+    const readyFromFull = buildControlledM6SynthesisReadiness(validLinkedFull, { authority: liveAuthority });
+    assert.equal(readyFromFull.formationLinkage.status, 'ACTIVE_LINKED');
+    assert.deepEqual(readyFromFull.formationLinkage.releasedFormationIds, ['combo_28']);
+
+    // SEC-06 negative control: non-enumerable data property on linkedFormations[0] fails closed.
+    const nonEnumItem = { ...trustedLinkedPayload.linkedFormations[0] };
+    Object.defineProperty(nonEnumItem, 'sourceAttribution', { value: trustedAttribution, enumerable: false, configurable: true });
+    const nonEnumLinkedFull = setAllControlled(withTrustedAppliedFormation, {
+        ...trustedLinkedPayload,
+        linkedFormations: [nonEnumItem],
+    });
+    assert.equal(hasConsistentM6SynthesisGovernance(nonEnumLinkedFull, liveAuthority), false);
+
+    // SEC-02: canonical catalog & trusted definitions lookup are frozen null-prototype objects (not mutable Maps).
+    assert.equal(Object.isFrozen(getReleasedP3FormationCatalog()), true);
+    assert.equal(Object.getPrototypeOf(getReleasedP3FormationCatalog()), null);
+
+    // 4b. Readiness wrapper (!full) carrying ACTIVE_LINKED even for a REAL released P3 formation MUST fail closed
+    //     because a wrapper lacks wholeChart.formationLinkage.items structural APPLIES proof.
+    const wrapperWithRealFormation = { wave5ControlledSynthesis: validLinkedFull.wave5ControlledSynthesis };
+    assert.equal(hasConsistentM6SynthesisGovernance(wrapperWithRealFormation, liveAuthority, true), false);
+    const wrapperFallback = buildControlledM6SynthesisReadiness(wrapperWithRealFormation, { authority: liveAuthority });
+    assert.equal(wrapperFallback.formationLinkage.status, 'INACTIVE_PENDING_D2_AND_RELEASE');
+    assert.deepEqual(wrapperFallback.formationLinkage.releasedFormationIds, []);
+
+    // 4c. Fabricated APPLIES records with unknown definition, invented 64-hex digest, mismatched attribution,
+    //     withheld P3 formation, or unserved citedUnitId MUST fail closed on BOTH producer and all consumers.
+    const fullD2Keys = [DK.D2_STRUCT, DK.D2_DIGEST, DK.D2_UNIT];
+    const trustedStructural = {
+        status: 'EVALUATED',
+        items: [{ definitionId: 'FD-P3-28', formationId: 'combo_28', status: 'APPLIES' }],
+        d2Authority: baseLinkage.d2Authority,
+    };
+    const evidenceIdx = [{ unitId: realServedUnitId }];
+    const validCandidate = {
+        formationId: 'combo_28',
+        definitionId: 'FD-P3-28',
+        contentDigest: trustedDigest,
+        sourceAttribution: trustedAttribution,
+        citedUnitIds: [realServedUnitId],
+        publication: 'released',
+    };
+    // Producer positive check
+    const producedValid = buildControlledFormationLinkage(trustedStructural, fullD2Keys, evidenceIdx, [validCandidate]);
+    assert.equal(producedValid.status, 'ACTIVE_LINKED');
+    assert.deepEqual(producedValid.releasedFormationIds, ['combo_28']);
+    // Producer negative checks
+    const producerRejectCases = [
+        ['NOT_EVALUABLE structural status', { ...trustedStructural, status: 'NOT_EVALUABLE' }, [validCandidate]],
+        ['empty appliedDefinitions (no APPLIES items)', { ...trustedStructural, items: [] }, [validCandidate]],
+        ['unknown definitionId FD-TEST-1', { ...trustedStructural, items: [{ definitionId: 'FD-TEST-1', formationId: 'form_test_1', status: 'APPLIES' }] }, [{ ...validCandidate, definitionId: 'FD-TEST-1', formationId: 'form_test_1' }]],
+        ['invented 64-hex digest', trustedStructural, [{ ...validCandidate, contentDigest: 'b'.repeat(64) }]],
+        ['mismatched sourceAttribution', trustedStructural, [{ ...validCandidate, sourceAttribution: 'RELEASED_FORMATION_RECORD' }]],
+        ['missing publication field', trustedStructural, [{ formationId: 'combo_28', definitionId: 'FD-P3-28', contentDigest: trustedDigest, sourceAttribution: trustedAttribution, citedUnitIds: [realServedUnitId] }]],
+        ['withheld P3 formation (W3-PURE-06-DINGFU-03)', { ...trustedStructural, items: [{ definitionId: 'W3-PURE-06-DINGFU-03', formationId: 'dingfu-03', status: 'APPLIES' }] }, [{ ...validCandidate, definitionId: 'W3-PURE-06-DINGFU-03', formationId: 'dingfu-03' }]],
+        ['unserved citedUnitId', trustedStructural, [{ ...validCandidate, citedUnitIds: ['P2:unserved_phantom:menh:999'] }]],
+    ];
+    for (const [label, structInput, candidates] of producerRejectCases) {
+        const res = buildControlledFormationLinkage(structInput, fullD2Keys, evidenceIdx, candidates);
+        assert.equal(res.status, 'INACTIVE_PENDING_D2_AND_RELEASE', `producer must fail closed: ${label}`);
+        assert.deepEqual(res.linkedFormations, [], `producer linkedFormations must be empty: ${label}`);
+        assert.deepEqual(res.releasedFormationIds, [], `producer releasedFormationIds must be empty: ${label}`);
+        assert.deepEqual(res.citedUnitIds, [], `producer citedUnitIds must be empty: ${label}`);
+    }
+
+    // Consumer negative checks across hasConsistentM6SynthesisGovernance, readiness, sync/async bridge, and verifyM6EnvelopeIsolation
+    const forgedSyntheticApplied = mutateAt(
+        mutateAt(authFull, ['wholeChart', 'formationLinkage', 'status'], 'EVALUATED'),
+        ['wholeChart', 'formationLinkage', 'items'],
+        [{
             definitionId: 'FD-TEST-1',
             formationId: 'form_test_1',
             name: 'Test',
@@ -643,33 +827,54 @@ test('F09: M6 formationLinkage rejects unserved citedUnitIds, non-existent/undig
             structureOnly: true,
             interpretationAllowed: false,
             interpretation: null,
-        },
-    ]);
-    const validLinkedPayload = {
-        ...baseLinkage,
-        status: 'ACTIVE_LINKED',
-        releasedFormationIds: ['form_test_1'],
-        citedUnitIds: [realServedUnitId],
-        linkedFormations: [{
-            formationId: 'form_test_1',
-            definitionId: 'FD-TEST-1',
-            contentDigest: 'b'.repeat(64),
-            citedUnitIds: [realServedUnitId],
-            sourceAttribution: 'RELEASED_FORMATION_RECORD',
-            unsourcedProseAllowed: false,
         }],
-    };
-    const validLinkedFull = setAllControlled(withAppliedFormation, validLinkedPayload);
-    assert.equal(hasConsistentM6SynthesisGovernance(validLinkedFull, liveAuthority), true);
-    assert.equal(hasConsistentM6SynthesisGovernance({ wave5ControlledSynthesis: validLinkedFull.wave5ControlledSynthesis }, liveAuthority, true), true);
-
-    const unservedCitedLinked = setAllControlled(withAppliedFormation, {
-        ...validLinkedPayload,
-        citedUnitIds: ['P2:unserved_phantom:menh:999'],
-        linkedFormations: [{ ...validLinkedPayload.linkedFormations[0], citedUnitIds: ['P2:unserved_phantom:menh:999'] }],
-    });
-    assert.equal(hasConsistentM6SynthesisGovernance(unservedCitedLinked, liveAuthority), false);
-    assert.equal(hasConsistentM6SynthesisGovernance({ wave5ControlledSynthesis: unservedCitedLinked.wave5ControlledSynthesis }, liveAuthority, true), false);
+    );
+    const consumerRejectCases = [
+        ['unknown definition FD-TEST-1 with invented digest', setAllControlled(forgedSyntheticApplied, {
+            ...trustedLinkedPayload,
+            releasedFormationIds: ['form_test_1'],
+            linkedFormations: [{
+                formationId: 'form_test_1',
+                definitionId: 'FD-TEST-1',
+                contentDigest: 'b'.repeat(64),
+                citedUnitIds: [realServedUnitId],
+                sourceAttribution: 'RELEASED_FORMATION_RECORD',
+                unsourcedProseAllowed: false,
+            }],
+        })],
+        ['invented 64-hex digest on real FD-P3-28', setAllControlled(withTrustedAppliedFormation, {
+            ...trustedLinkedPayload,
+            linkedFormations: [{ ...trustedLinkedPayload.linkedFormations[0], contentDigest: 'b'.repeat(64) }],
+        })],
+        ['mismatched sourceAttribution on real FD-P3-28', setAllControlled(withTrustedAppliedFormation, {
+            ...trustedLinkedPayload,
+            linkedFormations: [{ ...trustedLinkedPayload.linkedFormations[0], sourceAttribution: 'RELEASED_FORMATION_RECORD' }],
+        })],
+        ['unserved citedUnitId on real FD-P3-28', setAllControlled(withTrustedAppliedFormation, {
+            ...trustedLinkedPayload,
+            citedUnitIds: ['P2:unserved_phantom:menh:999'],
+            linkedFormations: [{ ...trustedLinkedPayload.linkedFormations[0], citedUnitIds: ['P2:unserved_phantom:menh:999'] }],
+        })],
+        ['structuralEvaluationStatus NOT_EVALUABLE with ACTIVE_LINKED', setAllControlled(
+            mutateAt(withTrustedAppliedFormation, ['wholeChart', 'formationLinkage', 'status'], 'NOT_EVALUABLE'),
+            { ...trustedLinkedPayload, structuralEvaluationStatus: 'NOT_EVALUABLE' },
+        )],
+    ];
+    for (const [label, forgedFull] of consumerRejectCases) {
+        assert.equal(hasConsistentM6SynthesisGovernance(forgedFull, liveAuthority), false, `consumer must reject: ${label}`);
+        const ready = buildControlledM6SynthesisReadiness(forgedFull, { authority: liveAuthority });
+        assert.equal(ready.formationLinkage.status, 'INACTIVE_PENDING_D2_AND_RELEASE', `readiness must fail closed: ${label}`);
+        const syncBridge = buildM6EvidenceBridgeSync(M6_GOVERNANCE_BIRTH, { releasedSynthesis: forgedFull });
+        assert.equal(syncBridge.ok, false, `sync bridge must reject: ${label}`);
+        assert.equal(syncBridge.reasonCode, 'RELEASED_SYNTHESIS_ISOLATION_FAILED', `sync bridge reason: ${label}`);
+        const asyncBridge = await buildM6EvidenceBridge(M6_GOVERNANCE_BIRTH, { releasedSynthesis: forgedFull });
+        assert.equal(asyncBridge.ok, false, `async bridge must reject: ${label}`);
+        assert.equal(asyncBridge.reasonCode, 'RELEASED_SYNTHESIS_ISOLATION_FAILED', `async bridge reason: ${label}`);
+        const tamperedOuter = mutateAt(genuineM6Bridge(), ['releasedEditorialEnvelope', 'releasedSynthesis'], forgedFull);
+        const iso = verifyM6EnvelopeIsolation(tamperedOuter);
+        assert.equal(iso.valid, false, `envelope isolation must reject: ${label}`);
+        assert.ok(iso.violations.includes('INCONSISTENT_M6_SYNTHESIS_GOVERNANCE'), `envelope isolation violation: ${label}`);
+    }
 
     // 5. Two copies of formationLinkage with different statuses -> rejected on both readiness wrapper and full DTO
     const mismatchedWrapper = mutateAt(
@@ -682,9 +887,9 @@ test('F09: M6 formationLinkage rejects unserved citedUnitIds, non-existent/undig
     assert.equal(hasConsistentM6SynthesisGovernance(mismatchedFull, liveAuthority), false);
 
     // 6. R-F09-01: smuggling extra interpretation/publication/prose fields on linkedFormations[0] fails closed
-    const smuggledLinkedItem = setAllControlled(withAppliedFormation, {
-        ...validLinkedPayload,
-        linkedFormations: [{ ...validLinkedPayload.linkedFormations[0], interpretation: 'forged prose', publication: 'RELEASED' }],
+    const smuggledLinkedItem = setAllControlled(withTrustedAppliedFormation, {
+        ...trustedLinkedPayload,
+        linkedFormations: [{ ...trustedLinkedPayload.linkedFormations[0], interpretation: 'forged prose', publication: 'RELEASED' }],
     });
     assert.equal(hasConsistentM6SynthesisGovernance(smuggledLinkedItem, liveAuthority), false);
     assert.equal(hasConsistentM6SynthesisGovernance({ wave5ControlledSynthesis: smuggledLinkedItem.wave5ControlledSynthesis }, liveAuthority, true), false);

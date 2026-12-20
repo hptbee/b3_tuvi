@@ -24,8 +24,17 @@ import {
     resolveD3FiveProfileUnanimousCarrier,
 } from '../src/knowledge/semantics/formationsV3/catalogW1Ext.js';
 import {
+    BUCKET_A_FORMATION_IDS,
+    BUCKET_B_FORMATION_IDS,
+    BUCKET_C_WAVE4_FORMATION_IDS,
     FORMATION_READINESS_ROSTER,
+    SCOPE006_GOVERNANCE_LOCKS,
+    SCOPE006_V2_ADDITIVE_ROSTER,
+    SCOPE006_V2_DEFINITION_IDS,
+    SCOPE006_V2_DEFINITION_ROSTER,
     evaluateScope006FormationReadiness,
+    evaluateScope006ReadinessBatch,
+    evaluateWave4BucketCPrototype,
 } from '../src/knowledge/semantics/formationsV3/scope006FormationReadiness.js';
 import { ALL_DECISION_KEYS, CONTRACTS, DK } from '../src/knowledge/semantics/domainContracts/contracts.js';
 import { V2_SCOPE_EXTENSIONS } from '../src/knowledge/semantics/domainContracts/authorityV2.js';
@@ -661,4 +670,163 @@ test('Req 8 (F03): Scope-006 v1/v2 contract key wiring, 29-definition profiles, 
     assert.equal(bypassCheck.publication, 'WITHHELD');
     assert.equal(bypassCheck.interpretationAllowed, false);
     assert.equal(Object.keys(bypassCheck.perKey).length, 16);
+});
+
+test('Req 9 (WS3/BUG-5): scope006FormationReadiness reconciles exact 29-definition SCOPE006_DEFINITION_PROFILES set while preserving historical Wave-4 roster', () => {
+    const profileIds = Object.keys(SCOPE006_DEFINITION_PROFILES).sort();
+    assert.equal(profileIds.length, 29);
+
+    // 1. Exact set membership between SCOPE006_V2_DEFINITION_IDS and SCOPE006_DEFINITION_PROFILES
+    assert.deepEqual([...SCOPE006_V2_DEFINITION_IDS].sort(), profileIds);
+    assert.equal(SCOPE006_V2_DEFINITION_ROSTER.length, 29);
+    assert.deepEqual(
+        SCOPE006_V2_ADDITIVE_ROSTER.map((e) => e.definitionId).sort(),
+        ['FD-V05A', 'FD-V11A', 'FD-V38B', 'W3-W1-COMBO_57', 'W3-W1-COMBO_58'],
+    );
+
+    // Historical Wave-4 roster and buckets preserved intact
+    assert.equal(FORMATION_READINESS_ROSTER.length, 29);
+    assert.equal(BUCKET_A_FORMATION_IDS.length, 3);
+    assert.equal(BUCKET_B_FORMATION_IDS.length, 21);
+    assert.equal(BUCKET_C_WAVE4_FORMATION_IDS.length, 5);
+
+    const assertLocks = (res) => {
+        assert.equal(res.publication, SCOPE006_GOVERNANCE_LOCKS.publication);
+        assert.equal(res.editorialRelease, SCOPE006_GOVERNANCE_LOCKS.editorialRelease);
+        assert.equal(res.interpretationAllowed, false);
+        assert.equal(res.scope005PublicServingAllowed, false);
+        assert.equal(res.winner, null);
+        assert.equal(res.scoring, 'NONE');
+        assert.equal(res.netting, false);
+    };
+
+    // 2. Every single one of the 29 definitionIds in SCOPE006_DEFINITION_PROFILES resolves cleanly in evaluateScope006FormationReadiness
+    const baseChart = prepChart({ year: 1970, month: 1, day: 15, hour: 8, gender: 1 }).handle;
+    for (const defId of profileIds) {
+        const profile = SCOPE006_DEFINITION_PROFILES[defId];
+        const closed = evaluateScope006FormationReadiness(defId, baseChart);
+        assert.equal(closed.ok, true, `${defId} must resolve cleanly`);
+        assert.equal(closed.definitionId, defId);
+        assert.equal(closed.formationId, profile.formationId);
+        assert.ok(Array.isArray(closed.anchors) && closed.anchors.length > 0, `${defId} anchors`);
+        assert.notEqual(closed.structuralStatus, 'NOT_EVALUABLE', `${defId} structuralStatus`);
+        assert.equal(closed.readinessStatus, 'BLOCKED_SCOPE005_HOLD', `${defId} closed hold`);
+        assertLocks(closed);
+    }
+
+    // Batch accepts SCOPE006_V2_DEFINITION_IDS directly while keeping default Wave-4 batch intact
+    const v2Batch = evaluateScope006ReadinessBatch(baseChart, { formationIds: [...SCOPE006_V2_DEFINITION_IDS] });
+    assert.equal(v2Batch.ok, true);
+    assert.equal(v2Batch.results.length, 29);
+    assert.deepEqual(v2Batch.results.map((r) => r.definitionId).sort(), profileIds);
+    assertLocks(v2Batch);
+    const wave4Batch = evaluateScope006ReadinessBatch(baseChart);
+    assert.equal(wave4Batch.ok, true);
+    assert.deepEqual(wave4Batch.counts, { bucketA: 3, bucketB: 21, bucketCWave4: 5, total: 29 });
+
+    // 3. Dedicated real-chart checks for the 5 newly reconciled Scope-006 v2 definitions
+    // FD-V38B (combo_38) on ADV-CE-01 1970-01-03 06h
+    const advCe01 = prepChart({ year: 1970, month: 1, day: 3, hour: 6, gender: 1 }).handle;
+    const v38bClosed = evaluateScope006FormationReadiness('FD-V38B', advCe01);
+    assert.equal(v38bClosed.ok, true);
+    assert.equal(v38bClosed.definitionId, 'FD-V38B');
+    assert.equal(v38bClosed.formationId, 'combo_38');
+    assert.deepEqual(v38bClosed.anchors, ['menh', 'quan_loc']);
+    assert.equal(v38bClosed.conditionStatus, 'MATCH');
+    assert.equal(v38bClosed.structuralStatus, 'UNRESOLVED');
+    assert.equal(v38bClosed.readinessStatus, 'BLOCKED_SCOPE005_HOLD');
+    assert.equal(v38bClosed.dynamicLifecycleState, 'FULLY_SATISFIED_THANH_CACH');
+    assert.ok(v38bClosed.reasonCodes.includes('VARIANT_CONFLICT_OPEN:combo_38'));
+    assertLocks(v38bClosed);
+    const v38bSim = evaluateScope006FormationReadiness('FD-V38B', advCe01, { simulatedScope006Gates: SIM_ALL_SCOPE006 });
+    assert.equal(v38bSim.ok, true);
+    assert.equal(v38bSim.definitionId, 'FD-V38B');
+    assert.equal(v38bSim.conditionStatus, 'MATCH');
+    assert.equal(v38bSim.structuralStatus, 'UNRESOLVED');
+    assert.ok(v38bSim.reasonCodes.includes('QUALIFIER_UNRESOLVED'));
+    assertLocks(v38bSim);
+
+    // W3-W1-COMBO_58 (combo_58) on 1971-10-19 02h
+    const c58Chart = prepChart({ year: 1971, month: 10, day: 19, hour: 2, gender: 1 }).handle;
+    const c58Closed = evaluateScope006FormationReadiness('W3-W1-COMBO_58', c58Chart);
+    assert.equal(c58Closed.ok, true);
+    assert.equal(c58Closed.definitionId, 'W3-W1-COMBO_58');
+    assert.equal(c58Closed.formationId, 'combo_58');
+    assert.deepEqual(c58Closed.anchors, ['menh']);
+    assert.equal(c58Closed.structuralStatus, 'UNRESOLVED');
+    assert.equal(c58Closed.readinessStatus, 'BLOCKED_SCOPE005_HOLD');
+    assert.ok(c58Closed.reasonCodes.includes('BLOCKED_OPERAND:tu_hoa'));
+    assertLocks(c58Closed);
+    const c58Sim = evaluateScope006FormationReadiness('W3-W1-COMBO_58', c58Chart, { simulatedScope006Gates: SIM_ALL_SCOPE006 });
+    assert.equal(c58Sim.ok, true);
+    assert.equal(c58Sim.definitionId, 'W3-W1-COMBO_58');
+    assert.equal(c58Sim.conditionStatus, 'MATCH');
+    assert.equal(c58Sim.structuralStatus, 'UNRESOLVED');
+    assert.ok(c58Sim.reasonCodes.includes('UNDEFINED_SOURCE_SET'));
+    assertLocks(c58Sim);
+
+    // FD-V05A (combo_05) on 1970-02-12 14h and 1970-01-07 18h
+    for (const inp of [
+        { year: 1970, month: 2, day: 12, hour: 14, gender: 1 },
+        { year: 1970, month: 1, day: 7, hour: 18, gender: 1 },
+    ]) {
+        const ch = prepChart(inp).handle;
+        const v05aClosed = evaluateScope006FormationReadiness('FD-V05A', ch);
+        assert.equal(v05aClosed.ok, true);
+        assert.equal(v05aClosed.definitionId, 'FD-V05A');
+        assert.equal(v05aClosed.formationId, 'combo_05');
+        assert.deepEqual(v05aClosed.anchors, ['menh', 'quan_loc']);
+        assert.equal(v05aClosed.conditionStatus, 'MATCH');
+        assert.equal(v05aClosed.structuralStatus, 'UNRESOLVED');
+        assert.equal(v05aClosed.readinessStatus, 'BLOCKED_SCOPE005_HOLD');
+        assert.ok(v05aClosed.reasonCodes.includes('VARIANT_CONFLICT_OPEN:combo_05'));
+        assertLocks(v05aClosed);
+    }
+
+    // FD-V11A (combo_11) on positive-condition chart 1971-01-07 06h and non-matching 1970-01-15 08h
+    const c11Pos = prepChart({ year: 1971, month: 1, day: 7, hour: 6, gender: 1 }).handle;
+    const v11aClosed = evaluateScope006FormationReadiness('FD-V11A', c11Pos);
+    assert.equal(v11aClosed.ok, true);
+    assert.equal(v11aClosed.definitionId, 'FD-V11A');
+    assert.equal(v11aClosed.formationId, 'combo_11');
+    assert.deepEqual(v11aClosed.anchors, ['menh', 'quan_loc']);
+    assert.equal(v11aClosed.conditionStatus, 'MATCH');
+    assert.equal(v11aClosed.structuralStatus, 'UNRESOLVED');
+    assert.ok(v11aClosed.reasonCodes.includes('VARIANT_CONFLICT_OPEN:combo_11'));
+    assertLocks(v11aClosed);
+    const v11aNeg = evaluateScope006FormationReadiness('FD-V11A', baseChart);
+    assert.equal(v11aNeg.ok, true);
+    assert.equal(v11aNeg.conditionStatus, 'NO_MATCH');
+    assertLocks(v11aNeg);
+
+    // W3-W1-COMBO_57 (combo_57) on positive chart 1971-10-19 10h and negative chart 1970-01-15 08h
+    const c57Pos = prepChart({ year: 1971, month: 10, day: 19, hour: 10, gender: 1 }).handle;
+    const c57Closed = evaluateScope006FormationReadiness('W3-W1-COMBO_57', c57Pos);
+    assert.equal(c57Closed.ok, true);
+    assert.equal(c57Closed.definitionId, 'W3-W1-COMBO_57');
+    assert.equal(c57Closed.formationId, 'combo_57');
+    assert.deepEqual(c57Closed.anchors, ['menh']);
+    assert.equal(c57Closed.structuralStatus, 'UNRESOLVED');
+    assert.equal(c57Closed.readinessStatus, 'BLOCKED_SCOPE005_HOLD');
+    assert.ok(c57Closed.reasonCodes.includes('BLOCKED_OPERAND:tu_hoa'));
+    assertLocks(c57Closed);
+    const c57Sim = evaluateScope006FormationReadiness('W3-W1-COMBO_57', c57Pos, { simulatedScope006Gates: SIM_ALL_SCOPE006 });
+    assert.equal(c57Sim.ok, true);
+    assert.equal(c57Sim.definitionId, 'W3-W1-COMBO_57');
+    assert.equal(c57Sim.structuralStatus, 'APPLIES');
+    assert.equal(c57Sim.readinessStatus, 'SIMULATED_SCOPE006_READY_PENDING_CARBON_HIGH');
+    assertLocks(c57Sim);
+    const c57Neg = evaluateScope006FormationReadiness('W3-W1-COMBO_57', baseChart);
+    assert.equal(c57Neg.ok, true);
+    assert.equal(c57Neg.structuralStatus, 'DOES_NOT_APPLY');
+    assertLocks(c57Neg);
+
+    // 4. Wave-4 Bucket C prototype harness still accepts Wave-4 entries and rejects additive Scope-006 v2 entries
+    const w4Proto = evaluateWave4BucketCPrototype('combo_32', baseChart);
+    assert.equal(w4Proto.ok, true);
+    assert.equal(w4Proto.wave4Prototype, true);
+    assertLocks(w4Proto);
+    const nonW4 = evaluateWave4BucketCPrototype('FD-V05A', baseChart);
+    assert.equal(nonW4.ok, false);
+    assert.ok(nonW4.reasonCodes.includes('NOT_A_WAVE4_BUCKET_C_FORMATION'));
 });

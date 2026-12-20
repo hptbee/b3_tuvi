@@ -677,6 +677,152 @@ export const FORMATION_LIFECYCLE_SUMMARY_W1_7 = deepFreeze({
     reinforcementPresent: FORMATION_LIFECYCLE_METADATA_W1_7.filter((e) => e.reinforcement.present === true).length,
 });
 
+const CONFLICT_VARIANT_METADATA_DETAILS = deepFreeze({
+    'FD-V05A': {
+        reviewer: 'REVIEW_A',
+        reviewRef: 'docs/knowledge/reviews/nhat-nguyet-tinh-minh/review-a.json',
+        variantSummary: 'REVIEW_A literal 19.2.15 disjuncts (Sửu: Nhật Tý + Nguyệt Hợi; Mùi: Nhật Mão + Nguyệt Hợi) across Mệnh/Quan Lộc with Q-19.5.',
+    },
+    'FD-V05B': {
+        reviewer: 'REVIEW_B',
+        reviewRef: 'docs/knowledge/reviews/nhat-nguyet-tinh-minh/review-b.json',
+        variantSummary: 'REVIEW_B independent encoding of 19.2.15 (Mệnh/Quan Lộc at Sửu/Mùi with Q-19.5; conflict hold undecided, winner: null).',
+    },
+    'FD-V07A': {
+        reviewer: 'REVIEW_A',
+        reviewRef: 'docs/knowledge/reviews/cu-nhat-dong-cung/review-a.json',
+        variantSummary: 'REVIEW_A phu-giai/88 encoding: Cự Môn + Thái Dương đồng cung tại Mệnh.',
+    },
+    'FD-V07B': {
+        reviewer: 'REVIEW_B',
+        reviewRef: 'docs/knowledge/reviews/cu-nhat-dong-cung/review-b.json',
+        variantSummary: 'REVIEW_B independent phu-giai/88 encoding: Cự Môn + Thái Dương đồng cung tại Mệnh (conflict hold undecided, winner: null).',
+    },
+    'FD-V11A': {
+        reviewer: 'REVIEW_A',
+        reviewRef: 'docs/knowledge/reviews/that-sat-trieu-dau/review-a.json',
+        variantSummary: 'REVIEW_A 19.2.8 encoding: Thất Sát tại Dần/Thân (Mệnh/Quan Lộc) với Tử Phủ xung chiếu và Q-19.5.',
+    },
+    'FD-V11B': {
+        reviewer: 'REVIEW_B',
+        reviewRef: 'docs/knowledge/reviews/that-sat-trieu-dau/review-b.json',
+        variantSummary: 'REVIEW_B independent 19.2.8 encoding: Thất Sát tại Dần/Thân (Mệnh/Quan Lộc) với Tử Phủ xung chiếu và Q-19.5 (conflict hold undecided, winner: null).',
+    },
+    'FD-V12A': {
+        reviewer: 'REVIEW_A',
+        reviewRef: 'docs/knowledge/reviews/tham-vu-dong-hanh/review-a.json',
+        variantSummary: 'REVIEW_A phu-giai/83 encoding: Tham Lang + Vũ Khúc đồng cung tại Mệnh ở Sửu hoặc Mùi.',
+    },
+    'FD-V12B': {
+        reviewer: 'REVIEW_B',
+        reviewRef: 'docs/knowledge/reviews/tham-vu-dong-hanh/review-b.json',
+        variantSummary: 'REVIEW_B phu-giai/83 conjunctive branch encoding: narrows Mệnh to Sửu only (Sửu/Mùi AND Sửu).',
+    },
+    'FD-V26A': {
+        reviewer: 'REVIEW_A',
+        reviewRef: 'docs/knowledge/reviews/ma-lac-khong-vong/review-a.json',
+        variantSummary: 'REVIEW_A 19.3.8 encoding: Thiên Mã thủ Mệnh gặp Tuần/Triệt án ngữ (SP-01 gated).',
+    },
+    'FD-V26B': {
+        reviewer: 'REVIEW_B',
+        reviewRef: 'docs/knowledge/reviews/ma-lac-khong-vong/review-b.json',
+        variantSummary: 'REVIEW_B 19.3.8 encoding: adds undefined_set "bright (REVIEW_B)" as a defining condition (stays UNRESOLVED even when SP-01 is active).',
+    },
+    'FD-V34A': {
+        reviewer: 'REVIEW_A',
+        reviewRef: 'docs/knowledge/reviews/tu-phu-trieu-vien/review-a.json',
+        variantSummary: 'REVIEW_A 19.2.2 encoding: Tử Vi sáng sủa thủ Mệnh/Quan Lộc + Phủ chiếu (or Phủ sáng sủa + Tử chiếu) under CONV-CHIEU-ZONE.',
+    },
+    'FD-V34B': {
+        reviewer: 'REVIEW_B',
+        reviewRef: 'docs/knowledge/reviews/tu-phu-trieu-vien/review-b.json',
+        variantSummary: 'REVIEW_B 19.2.2 encoding: adds palace-level undefined_set "bright (REVIEW_B, palace level)" alongside star brightness.',
+    },
+    'FD-V38A': {
+        reviewer: 'REVIEW_A',
+        reviewRef: 'docs/knowledge/reviews/nhat-nguyet-dong-lam/review-a.json',
+        variantSummary: 'REVIEW_A 19.2.14 literal encoding: Sửu disjunct (Nhật Tý + Nguyệt Hợi, 0/12 impossible) OR Mùi disjunct (Nhật+Nguyệt đồng cung tại Sửu xung chiếu).',
+    },
+    'FD-V38B': {
+        reviewer: 'REVIEW_B',
+        reviewRef: 'docs/knowledge/reviews/nhat-nguyet-dong-lam/review-b.json',
+        variantSummary: 'REVIEW_B 19.2.14 symmetric encoding: Mệnh/Quan Lộc tại Sửu hoặc Mùi với Nhật+Nguyệt đồng cung đối cung xung chiếu (matches Sửu opposite Mùi).',
+    },
+    'FD-V48A': {
+        reviewer: 'REVIEW_A',
+        reviewRef: 'docs/knowledge/reviews/hinh-tu-giap-an/review-a.json',
+        variantSummary: 'REVIEW_A 19.2.18 encoding: Ấn (AN_IDENTITY_UNRESOLVED) tại Mệnh/Quan Lộc với Kình Dương + Liêm Trinh giáp cung.',
+    },
+    'FD-V48B': {
+        reviewer: 'REVIEW_B',
+        reviewRef: 'docs/knowledge/reviews/hinh-tu-giap-an/review-b.json',
+        variantSummary: 'REVIEW_B independent 19.2.18 encoding: Ấn (AN_IDENTITY_UNRESOLVED) tại Mệnh/Quan Lộc với Kình Dương + Liêm Trinh giáp cung (conflict hold undecided, winner: null).',
+    },
+    'FD-V55A': {
+        reviewer: 'REVIEW_A',
+        reviewRef: 'docs/knowledge/reviews/nhat-le-trung-thien/review-a.json',
+        variantSummary: 'REVIEW_A phu-giai/70 encoding: Cung Mệnh tại Ngọ có Thái Dương tọa thủ (no brightness gate).',
+    },
+    'FD-V55B': {
+        reviewer: 'REVIEW_B',
+        reviewRef: 'docs/knowledge/reviews/nhat-le-trung-thien/review-b.json',
+        variantSummary: 'REVIEW_B phu-giai/70 encoding: Cung Mệnh tại Ngọ có Thái Dương tọa thủ với điều kiện sáng sủa "rất sáng sủa" (D-1 brightness gated).',
+    },
+});
+
+const CAPTURE_BOUND_VARIANT_METADATA = deepFreeze([
+    {
+        combinationId: 'combo_60',
+        definitionId: 'FD-C60A',
+        definitionIds: ['FD-C60A'],
+        conflictPeerDefinitionIds: ['FD-C60B'],
+        nameVi: 'Cơ Cự Đồng Lâm',
+        researchDecision: 'CAPTURE_BOUND',
+        anchors: ['menh'],
+        evidenceHoldReason: 'CAPTURE_BOUND_NO_VERBATIM_SPAN',
+        reviewRef: 'docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json#combo_60.governingPassages[3]',
+        variantSummary: 'Capture-bound T1 p.89 variant: Mệnh tại Dậu có Cự Môn + Thiên Cơ đồng cung.',
+        thanhCach: UNRESOLVED_NO_PRIMARY,
+        phaCach: UNRESOLVED_NO_PRIMARY,
+        bienCach: UNRESOLVED_NO_PRIMARY,
+        cuuGiai: UNRESOLVED_NO_PRIMARY,
+        publicLifecycle: {
+            thanhCach: 'UNRESOLVED',
+            phaCach: 'UNRESOLVED',
+            bienCach: 'UNRESOLVED',
+            cuuGiai: 'UNRESOLVED',
+        },
+        winner: null,
+        publication: 'WITHHELD',
+        interpretationAllowed: false,
+    },
+    {
+        combinationId: 'combo_60',
+        definitionId: 'FD-C60B',
+        definitionIds: ['FD-C60B'],
+        conflictPeerDefinitionIds: ['FD-C60A'],
+        nameVi: 'Cơ Cự Đồng Lâm',
+        researchDecision: 'CAPTURE_BOUND',
+        anchors: ['menh'],
+        evidenceHoldReason: 'CAPTURE_BOUND_NO_VERBATIM_SPAN',
+        reviewRef: 'docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json#combo_60.governingPassages[4]',
+        variantSummary: 'Capture-bound T1 p.88 variant: Mệnh tại Mão/Dậu có Cự Môn + Thiên Cơ đồng cung với điều kiện can năm sinh (BLOCKED_OPERAND:birth_stem).',
+        thanhCach: UNRESOLVED_NO_PRIMARY,
+        phaCach: UNRESOLVED_NO_PRIMARY,
+        bienCach: UNRESOLVED_NO_PRIMARY,
+        cuuGiai: UNRESOLVED_NO_PRIMARY,
+        publicLifecycle: {
+            thanhCach: 'UNRESOLVED',
+            phaCach: 'UNRESOLVED',
+            bienCach: 'UNRESOLVED',
+            cuuGiai: 'UNRESOLVED',
+        },
+        winner: null,
+        publication: 'WITHHELD',
+        interpretationAllowed: false,
+    },
+]);
+
 const LIFECYCLE_BY_ID = new Map([
     ...FORMATION_LIFECYCLE_METADATA_23.map((e) => [e.combinationId, e]),
     ...FORMATION_LIFECYCLE_METADATA_W1_7.map((e) => [e.combinationId, e]),
@@ -684,10 +830,38 @@ const LIFECYCLE_BY_ID = new Map([
 
 const LIFECYCLE_BY_DEF_ID = new Map();
 for (const entry of [...FORMATION_LIFECYCLE_METADATA_23, ...FORMATION_LIFECYCLE_METADATA_W1_7]) {
-    for (const defId of entry.definitionIds ?? []) {
-        if (!LIFECYCLE_BY_DEF_ID.has(defId)) {
-            LIFECYCLE_BY_DEF_ID.set(defId, entry);
+    const defIds = entry.definitionIds ?? [];
+    if (defIds.length > 1) {
+        for (const defId of defIds) {
+            if (!LIFECYCLE_BY_DEF_ID.has(defId)) {
+                const detail = CONFLICT_VARIANT_METADATA_DETAILS[defId] ?? null;
+                LIFECYCLE_BY_DEF_ID.set(defId, deepFreeze({
+                    ...entry,
+                    definitionId: defId,
+                    definitionIds: [defId],
+                    conflictPeerDefinitionIds: defIds.filter((d) => d !== defId),
+                    ...(detail ? {
+                        reviewer: detail.reviewer,
+                        reviewRef: detail.reviewRef,
+                        variantSummary: detail.variantSummary,
+                    } : {}),
+                    winner: null,
+                    publication: 'WITHHELD',
+                    interpretationAllowed: false,
+                }));
+            }
         }
+    } else {
+        for (const defId of defIds) {
+            if (!LIFECYCLE_BY_DEF_ID.has(defId)) {
+                LIFECYCLE_BY_DEF_ID.set(defId, entry);
+            }
+        }
+    }
+}
+for (const capEntry of CAPTURE_BOUND_VARIANT_METADATA) {
+    if (!LIFECYCLE_BY_DEF_ID.has(capEntry.definitionId)) {
+        LIFECYCLE_BY_DEF_ID.set(capEntry.definitionId, capEntry);
     }
 }
 
@@ -998,9 +1172,6 @@ const PHASE5C_BY_ID = new Map([['FD-P58', HISTORICAL_FD_P58_LIFECYCLE]]);
 for (const entry of FORMATION_LIFECYCLE_METADATA_PHASE5C_12) {
     PHASE5C_BY_ID.set(entry.combinationId, entry);
     PHASE5C_BY_ID.set(entry.definitionId, entry);
-    for (const defId of entry.definitionIds ?? []) {
-        if (!PHASE5C_BY_ID.has(defId)) PHASE5C_BY_ID.set(defId, entry);
-    }
     if (entry.historicalDefinitionId && !PHASE5C_BY_ID.has(entry.historicalDefinitionId)) {
         PHASE5C_BY_ID.set(entry.historicalDefinitionId, entry);
     }

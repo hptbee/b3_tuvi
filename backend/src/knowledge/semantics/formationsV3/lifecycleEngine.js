@@ -3134,6 +3134,119 @@ export const ADDITIVE_MING_W1_PHASE_SPECS = deepFreeze([
     },
 ]);
 
+const META23_BY_ID = new Map(FORMATION_LIFECYCLE_METADATA_23.map((m) => [m.combinationId, m]));
+
+function buildConflictVariantBSpec(definitionId, overrides = {}) {
+    const def = DEF_BY_ID.get(definitionId);
+    const meta = META23_BY_ID.get(def.formationId);
+    const primaryReading = def.readings[0];
+    const conditionAst = primaryReading.condition;
+    const exclusionAst = primaryReading.exclusion ?? null;
+    const sourceSupported = def.usage === 'source_bound';
+    const evRefs = uniqueOrdered([
+        primaryReading.evidenceRef,
+        meta ? `${meta.spanFile}#${meta.locator}` : null,
+        ...(overrides.extraEvidenceRefs ?? []),
+    ]);
+    const baseAst = overrides.baseAst ?? conditionAst;
+    const estBlocking = overrides.establishmentBlockingContracts ?? [];
+    const breakerPhase = overrides.breaker !== undefined
+        ? overrides.breaker
+        : (exclusionAst
+            ? phaseSpec({
+                predicateId: `${definitionId}:breaker`,
+                ast: exclusionAst,
+                sourceSupported,
+                evidenceRefs: evRefs,
+            })
+            : null);
+
+    return {
+        formationId: def.formationId,
+        definitionId,
+        name: def.name,
+        school: overrides.school ?? 'T1_TAN_BIEN',
+        anchors: overrides.anchors ?? meta?.anchors ?? ['menh'],
+        ...(overrides.evidenceHoldReason ? { evidenceHoldReason: overrides.evidenceHoldReason } : {}),
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: `${definitionId}:base`,
+                ast: baseAst,
+                sourceSupported,
+                evidenceRefs: evRefs,
+                blockingContracts: overrides.baseBlockingContracts ?? [],
+            }),
+            establishment: phaseSpec({
+                predicateId: `${definitionId}:establishment`,
+                ast: conditionAst,
+                sourceSupported,
+                evidenceRefs: evRefs,
+                blockingContracts: estBlocking,
+            }),
+            reinforcement: overrides.reinforcement ?? null,
+            breaker: breakerPhase,
+            transformation: overrides.transformation ?? null,
+            rescue: overrides.rescue ?? null,
+        },
+    };
+}
+
+export const CONFLICT_VARIANT_B_PHASE_SPECS = deepFreeze([
+    buildConflictVariantBSpec('FD-V05B', {
+        extraEvidenceRefs: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt:L37-42'],
+        breaker: phaseSpec({
+            predicateId: 'FD-V05B:breaker_q19_5',
+            ast: DEF_BY_ID.get('FD-V05B').qualifiers[0].tree,
+            evidenceRefs: [
+                DEF_BY_ID.get('FD-V05B').readings[0].evidenceRef,
+                'docs/knowledge/passages/nhat-nguyet-tinh-minh/span.txt#19.5',
+            ],
+            blockingContracts: ['SP-01', 'MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE'],
+        }),
+    }),
+    buildConflictVariantBSpec('FD-V07B', {
+        baseAst: { op: 'stars_in_zone', target: 'menh', starIds: ['cu_mon', 'thai_duong'], at: 'target', quantifier: 'any' },
+    }),
+    buildConflictVariantBSpec('FD-V11B'),
+    buildConflictVariantBSpec('FD-V12B', {
+        baseAst: { op: 'stars_in_zone', target: 'menh', starIds: ['tham_lang', 'vu_khuc'], at: 'target', quantifier: 'all' },
+    }),
+    buildConflictVariantBSpec('FD-V26B', {
+        baseAst: { op: 'stars_in_zone', target: 'menh', starIds: ['thien_ma'], at: 'target', quantifier: 'all' },
+        extraEvidenceRefs: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L53-55'],
+        establishmentBlockingContracts: ['SP-01', 'MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE'],
+        rescue: phaseSpec({
+            predicateId: 'FD-V26B:rescue_cross_school_19_5_vs_w1',
+            ast: DEF_BY_ID.get('FD-V26B').qualifiers?.[0]?.tree ?? {
+                op: 'undefined_set',
+                label: 'nhiều sao sáng sủa tốt đẹp (T1 19.5 vs W1 vô dụng)',
+                evidenceRef: 'w1_dingju_C.txt:L53-55',
+            },
+            evidenceRefs: [
+                DEF_BY_ID.get('FD-V26B').readings[0].evidenceRef,
+                'docs/knowledge/passages/ma-lac-khong-vong/span.txt',
+                'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L53-55',
+            ],
+            blockingContracts: ['MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE'],
+        }),
+    }),
+    buildConflictVariantBSpec('FD-V34B', {
+        establishmentBlockingContracts: ['MDC-D1-D6/1#D1', 'MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE'],
+    }),
+    buildConflictVariantBSpec('FD-V38B'),
+    buildConflictVariantBSpec('FD-V48B'),
+    buildConflictVariantBSpec('FD-V55B', {
+        baseAst: { op: 'stars_in_zone', target: 'menh', starIds: ['thai_duong'], at: 'target', quantifier: 'all' },
+        establishmentBlockingContracts: ['MDC-D1-D6/1#D1'],
+    }),
+    buildConflictVariantBSpec('FD-C60B', {
+        school: 'NAM_PHAI_TAN_BIEN_CAPTURE_ONLY',
+        anchors: ['menh'],
+        evidenceHoldReason: 'CAPTURE_BOUND_NO_VERBATIM_SPAN',
+        extraEvidenceRefs: ['catalogV2.js#FD-C60B'],
+    }),
+]);
+
 const CANONICAL_PHASE_SPEC_BY_FORMATION_ID = new Map();
 const PHASE_SPEC_BY_KEY = new Map();
 
@@ -3147,7 +3260,11 @@ function registerPhaseSpecKey(key, spec) {
 
 // Register definition IDs before the family and compatibility aliases. A key may
 // repeat only as an alias of the same spec, never as a selector for two outcomes.
-for (const spec of [...SHARED_DECLARATIVE_PHASE_SPECS, ...ADDITIVE_MING_W1_PHASE_SPECS]) {
+for (const spec of [
+    ...SHARED_DECLARATIVE_PHASE_SPECS,
+    ...ADDITIVE_MING_W1_PHASE_SPECS,
+    ...CONFLICT_VARIANT_B_PHASE_SPECS,
+]) {
     registerPhaseSpecKey(spec.definitionId, spec);
 }
 for (const spec of SHARED_DECLARATIVE_PHASE_SPECS) {
@@ -3157,11 +3274,12 @@ for (const spec of SHARED_DECLARATIVE_PHASE_SPECS) {
 for (const meta of FORMATION_LIFECYCLE_METADATA_23) {
     const spec = CANONICAL_PHASE_SPEC_BY_FORMATION_ID.get(meta.combinationId);
     if (spec) {
-        for (const did of meta.definitionIds) registerPhaseSpecKey(did, spec);
+        for (const did of meta.definitionIds) {
+            if (!PHASE_SPEC_BY_KEY.has(did)) registerPhaseSpecKey(did, spec);
+        }
     }
 }
 for (const [alias, fid] of [
-    ['FD-C60B', 'combo_60'],
     ['WF24-41A', 'combo_41a'],
     ['WF16-05A', 'combo_41a'],
     ['WF16-05B', 'combo_41b'],
@@ -3376,12 +3494,33 @@ function evaluateSchoolAndVariantOutcomes(spec, chartOrHandle, safeOptions, extC
             const vHoldReasons = (!vSourceSupported && vCond.status !== N)
                 ? [spec.evidenceHoldReason ?? 'CAPTURE_BOUND_NO_VERBATIM_SPAN']
                 : [];
+            const vSpec = PHASE_SPEC_BY_KEY.get(vDef.definitionId) ?? null;
+            const vBasePhase = vSpec?.phases?.baseStructure ?? null;
+            const vBaseSignal = vBasePhase
+                ? (vBasePhase.ast === vReading.condition
+                    ? {
+                        status: vCond.status,
+                        sourceSupported: vSourceSupported,
+                        predicateId: `${vDef.definitionId}:base`,
+                        evidenceRefs: [vEvRef],
+                        reasonCodes: vCond.reasonCode ? [vCond.reasonCode] : [],
+                        blockedOperands: (vCond.blocked ?? []).map((b) => b.reasonCode ?? b.operand).filter(Boolean),
+                    }
+                    : toLifecycleSignal(evalOptionalPhase(vBasePhase, chartOrHandle, safeOptions, extCtx)))
+                : {
+                    status: vCond.status,
+                    sourceSupported: vSourceSupported,
+                    predicateId: `${vDef.definitionId}:base`,
+                    evidenceRefs: [vEvRef],
+                    reasonCodes: vCond.reasonCode ? [vCond.reasonCode] : [],
+                    blockedOperands: (vCond.blocked ?? []).map((b) => b.reasonCode ?? b.operand).filter(Boolean),
+                };
             const vLc = computeCanonicalLifecycleState({
                 formationId: spec.formationId,
                 definitionId: vDef.definitionId,
                 name: vDef.name,
                 school: vDef.attribution?.reviewer ?? vReading.origin ?? spec.school,
-                baseStructure: toLifecycleSignal(baseEval),
+                baseStructure: vBaseSignal,
                 establishment: {
                     status: vCond.status,
                     sourceSupported: vSourceSupported,

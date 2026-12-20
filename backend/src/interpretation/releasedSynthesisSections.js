@@ -7,11 +7,13 @@ import { DK } from '../knowledge/semantics/domainContracts/contracts.js';
 
 export const GAP_TEXT_VI = 'Chưa có luận giải được phát hành.';
 
+import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { types as utilTypes } from 'node:util';
 import { branchIndexRelations } from '../engine/palaceRelation.js';
 import { isBoundedPlainEnvelope, isPlainRecord, ownData, snapshotData } from '../knowledge/semantics/plainSnapshot.js';
 import { v2ActiveStagedKeys } from '../knowledge/semantics/domainContracts/d245Contracts.js';
+export { v2ActiveStagedKeys };
 import {
     ATTRIBUTION_FIELDS,
     DETERMINATE_STATES,
@@ -25,6 +27,9 @@ import {
 import { prepareFormationChart } from '../knowledge/semantics/formationsV3/chartFacts.js';
 import { loadFormationSources } from '../knowledge/semantics/formationsV3/sources.js';
 import { evaluateFormationBatch, FORMATION_DEFINITIONS_V1 } from '../knowledge/semantics/formationsV3/evaluate.js';
+import { TRUSTED_FORMATION_DEFINITIONS, TRUSTED_FORMATION_CONVENTIONS } from '../knowledge/semantics/formationsV3/catalogV1.js';
+import { FORMATION_DEFINITIONS_W1_PURE_7 } from '../knowledge/semantics/formationsV3/catalogW1.js';
+import { tokenOf } from '../knowledge/v3Release/v3Content.js';
 import { SHARED_DECLARATIVE_PHASE_SPECS, evaluateDynamicFormationLifecycle } from '../knowledge/semantics/formationsV3/lifecycleEngine.js';
 import { evaluateSharedTinhHe60Deep, UNVARIANTED_SECONDARY_PALACES } from '../knowledge/semantics/starSystems60/sharedTinhHeRuntime.js';
 import { evaluateSharedTuHoaPhiTinh, findDatedEventProblems } from '../knowledge/semantics/tuHoaPhiTinh/sharedTuHoaPhiTinhRuntime.js';
@@ -420,10 +425,112 @@ export function buildPhucTaiQuanLinkage(byFn) {
 
 // ---- formationsV3 structural linkage ------------------------------------------------------------------------------
 const FORMATION_DEFINITIONS_BY_ID = new Map(FORMATION_DEFINITIONS_V1.map((d) => [d.definitionId, d]));
+const ALL_TRUSTED_FORMATION_DEFS = Object.freeze([...TRUSTED_FORMATION_DEFINITIONS, ...FORMATION_DEFINITIONS_W1_PURE_7]);
+export const TRUSTED_FORMATION_DEFINITIONS_BY_ID = Object.freeze(
+    Object.assign(Object.create(null), Object.fromEntries(ALL_TRUSTED_FORMATION_DEFS.map((d) => [d.definitionId, d]))),
+);
+const SHA256_HEX_RE = /^[a-f0-9]{64}$/i;
+const CANONICAL_P3_FORMATION_BINDINGS = Object.freeze({
+    'P3:formation:phiem_thuy_dao_hoa:1': Object.freeze({ definitionId: 'FD-P3-28', formationId: 'combo_28' }),
+    'P3:formation:cu_nhat_dong_cung:1': Object.freeze({ definitionId: 'FD-V07A', formationId: 'combo_07' }),
+    'P3:formation:tham_vu_dong_hanh:1': Object.freeze({ definitionId: 'FD-V12A', formationId: 'combo_12' }),
+    'P3:formation:nhat_le_trung_thien:1': Object.freeze({ definitionId: 'FD-V55A', formationId: 'combo_55' }),
+    'P3:formation:phu_bat_giap_menh:1': Object.freeze({ definitionId: 'W3-PURE-01-PATTERNS-19', formationId: 'patterns-19' }),
+    'P3:formation:xuong_khuc_giap_menh:1': Object.freeze({ definitionId: 'W3-PURE-02-PATTERNS-20', formationId: 'patterns-20' }),
+    'P3:formation:nguyet_sinh_thuong_hai:1': Object.freeze({ definitionId: 'W3-PURE-03-DINGGUI-04', formationId: 'dinggui-04' }),
+    'P3:formation:phu_bat_cung_chu:1': Object.freeze({ definitionId: 'W3-PURE-04-DINGGUI-05', formationId: 'dinggui-05' }),
+    'P3:formation:vu_khuc_thu_vien:1': Object.freeze({ definitionId: 'W3-PURE-05-DINGGUI-18', formationId: 'dinggui-18' }),
+    'P3:formation:tai_loc_giap_ma:1': Object.freeze({ definitionId: 'W3-PURE-06-DINGFU-03', formationId: 'dingfu-03' }),
+    'P3:formation:nhat_nguyet_chieu_bich:1': Object.freeze({ definitionId: 'W3-PURE-07-DINGFU-05', formationId: 'dingfu-05' }),
+});
+let cachedReleasedP3FormationCatalog = null;
+/**
+ * Independently trusted released P3 formation catalog derived from the canonical V3 release artifact
+ * (`backend/src/knowledge/v3Release/v3-release.v1.json`) and trusted formation definitions (`catalogV1` + `catalogW1`).
+ * Never reads private experimental modules. Fails closed to an empty frozen lookup object if the canonical artifact is unreadable.
+ */
+export function getReleasedP3FormationCatalog() {
+    if (cachedReleasedP3FormationCatalog) return cachedReleasedP3FormationCatalog;
+    const byDefinitionId = Object.create(null);
+    try {
+        const raw = JSON.parse(readFileSync(new URL('../knowledge/v3Release/v3-release.v1.json', import.meta.url), 'utf8'));
+        const candidates = Array.isArray(raw?.candidates) ? raw.candidates : [];
+        const byCandidateId = new Map(candidates.map((c) => [c?.candidateId, c]));
+        for (const [unitId, binding] of Object.entries(CANONICAL_P3_FORMATION_BINDINGS)) {
+            const def = Object.hasOwn(TRUSTED_FORMATION_DEFINITIONS_BY_ID, binding.definitionId)
+                ? TRUSTED_FORMATION_DEFINITIONS_BY_ID[binding.definitionId]
+                : null;
+            if (!def || def.formationId !== binding.formationId) continue;
+            const candidate = byCandidateId.get(tokenOf(unitId));
+            if (!candidate || candidate.publication !== 'released') continue;
+            if (typeof candidate.contentDigest !== 'string' || !SHA256_HEX_RE.test(candidate.contentDigest)) continue;
+            const attributionVi = candidate.publicContent?.attributionVi;
+            if (typeof attributionVi !== 'string' || !attributionVi.length) continue;
+            byDefinitionId[binding.definitionId] = Object.freeze({
+                unitId,
+                candidateId: candidate.candidateId,
+                definitionId: binding.definitionId,
+                formationId: binding.formationId,
+                contentDigest: candidate.contentDigest,
+                sourceAttribution: attributionVi,
+                publication: 'released',
+            });
+        }
+    } catch {
+        // Fail closed: empty catalog if canonical release artifact cannot be loaded.
+    }
+    cachedReleasedP3FormationCatalog = Object.freeze(byDefinitionId);
+    return cachedReleasedP3FormationCatalog;
+}
+export function matchTrustedReleasedFormation({ formationId, definitionId, contentDigest, sourceAttribution } = {}) {
+    if (typeof definitionId !== 'string' || !definitionId.length) return null;
+    if (typeof formationId !== 'string' || !formationId.length) return null;
+    if (typeof contentDigest !== 'string' || !SHA256_HEX_RE.test(contentDigest)) return null;
+    if (typeof sourceAttribution !== 'string' || !sourceAttribution.length) return null;
+    const catalog = getReleasedP3FormationCatalog();
+    const trusted = Object.hasOwn(catalog, definitionId) ? catalog[definitionId] : null;
+    if (!trusted) return null;
+    if (formationId !== trusted.formationId) return null;
+    if (contentDigest !== trusted.contentDigest) return null;
+    if (sourceAttribution !== trusted.sourceAttribution) return null;
+    return trusted;
+}
 const LIVE = new Set(['APPLIES', 'APPLIES_UNDER_CONVENTION', 'UNRESOLVED', 'CONTESTED']);
 const D2_REQUIRED_KEYS = Object.freeze(['MDC-D2/1#D2-STRUCT', 'MDC-D2/1#D2-DIGEST', 'MDC-D2/1#D2-UNIT']);
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url));
 let formationSources = null;
+let trustedFormationSources = null;
+const TRUSTED_V1V2_DEF_IDS = new Set(TRUSTED_FORMATION_DEFINITIONS.map((d) => d.definitionId));
+export function evaluateTrustedReleasedFormationsOnChart(chart, definitionIds) {
+    if (!Array.isArray(definitionIds) || definitionIds.length === 0) return { status: 'NOT_EVALUABLE', results: [] };
+    const validIds = [...new Set(definitionIds.filter((id) => typeof id === 'string' && TRUSTED_V1V2_DEF_IDS.has(id)))];
+    if (validIds.length === 0) return { status: 'NOT_EVALUABLE', results: [] };
+    if (!trustedFormationSources) trustedFormationSources = loadFormationSources(REPO_ROOT, TRUSTED_FORMATION_DEFINITIONS);
+    const prepared = prepareFormationChart({ chart, provenance: { kind: 'ENGINE_CAST' } });
+    if (!prepared.valid) return { status: 'NOT_EVALUABLE', results: [] };
+    const batch = evaluateFormationBatch(validIds, prepared.handle, {
+        definitions: TRUSTED_FORMATION_DEFINITIONS,
+        conventions: TRUSTED_FORMATION_CONVENTIONS,
+        sources: trustedFormationSources,
+    });
+    if (!batch.valid) return { status: 'NOT_EVALUABLE', results: [] };
+    return {
+        status: 'EVALUATED',
+        results: batch.results.map((r) => {
+            const def = TRUSTED_FORMATION_DEFINITIONS_BY_ID[r.definitionId];
+            return {
+                definitionId: r.definitionId,
+                formationId: r.formationId ?? def?.formationId ?? null,
+                name: def?.name ?? null,
+                usage: r.usage ?? def?.usage ?? null,
+                status: r.status,
+                anchors: [...(def?.anchors ?? [])],
+                matchedAnchors: [...(r.matchedAnchors ?? [])],
+                reasonCodes: [...(r.reasonCodes ?? [])],
+            };
+        }),
+    };
+}
 const cached = (chart) => {
     if (!formationSources) formationSources = loadFormationSources(REPO_ROOT);
     const prepared = prepareFormationChart({ chart, provenance: { kind: 'ENGINE_CAST' } });
@@ -448,29 +555,80 @@ export async function defaultFormationEvaluator() {
 /**
  * Deterministic linkage hook for authorized released formations.
  * Fails closed (`status: 'INACTIVE_PENDING_D2_AND_RELEASE', releasedFormationIds: [], citedUnitIds: []`)
- * whenever any D-2 decision key (`D2-STRUCT`, `D2-DIGEST`, `D2-UNIT`) is inactive or no authorized digest-bound
- * released formations match the chart's served units. Never emits unsourced formation prose.
+ * whenever any D-2 decision key (`D2-STRUCT`, `D2-DIGEST`, `D2-UNIT`) is inactive, structural evaluation
+ * is not `EVALUATED` with a trusted `APPLIES` match, or no independently trusted digest-bound released P3
+ * formation record matches the chart's served units. Never emits unsourced formation prose.
  */
 export function buildControlledFormationLinkage(formationLinkage, active = null, evidenceIndex = [], releasedFormations = []) {
-    const keys = Array.isArray(active) ? new Set(active) : null;
+    const safeLinkage = synthesisData(formationLinkage, null);
+    const safeActive = synthesisData(active, null);
+    const safeEvidenceIndex = synthesisData(evidenceIndex, []);
+    const safeReleasedFormations = synthesisData(releasedFormations, []);
+    const keys = Array.isArray(safeActive) ? new Set(safeActive) : null;
     const d2Active = Boolean(keys && D2_REQUIRED_KEYS.every((k) => keys.has(k)));
-    const servedUnitIds = new Set((evidenceIndex ?? []).map((e) => e.unitId).filter(Boolean));
-    const appliedDefinitions = new Set((formationLinkage?.items ?? []).filter((f) => f.status === 'APPLIES').map((f) => f.definitionId));
+    const structuralEvaluationStatus = isPlainRecord(safeLinkage) && safeLinkage.status === 'EVALUATED' ? 'EVALUATED' : 'NOT_EVALUABLE';
+    const servedUnitIds = new Set(
+        (Array.isArray(safeEvidenceIndex) ? safeEvidenceIndex : [])
+            .map((e) => (isPlainRecord(e) ? e.unitId : null))
+            .filter((u) => typeof u === 'string' && u.length > 0),
+    );
+    const appliedByDef = new Map();
+    if (structuralEvaluationStatus === 'EVALUATED' && Array.isArray(safeLinkage?.items)) {
+        for (const item of safeLinkage.items) {
+            if (!isPlainRecord(item) || item.status !== 'APPLIES') continue;
+            const defId = item.definitionId;
+            const formId = item.formationId;
+            if (typeof defId !== 'string' || !defId.length || typeof formId !== 'string' || !formId.length) continue;
+            const trustedDef = Object.hasOwn(TRUSTED_FORMATION_DEFINITIONS_BY_ID, defId)
+                ? TRUSTED_FORMATION_DEFINITIONS_BY_ID[defId]
+                : null;
+            if (!trustedDef || trustedDef.formationId !== formId) continue;
+            appliedByDef.set(defId, formId);
+        }
+    }
     const linkedFormations = [];
-    if (d2Active && Array.isArray(releasedFormations) && releasedFormations.length > 0) {
-        for (const candidate of releasedFormations) {
-            if (!candidate || typeof candidate.formationId !== 'string' || !candidate.formationId.length) continue;
-            if (typeof candidate.contentDigest !== 'string' || !candidate.contentDigest.length) continue;
-            if (candidate.publication && candidate.publication !== 'released') continue;
-            if (candidate.definitionId && appliedDefinitions.size > 0 && !appliedDefinitions.has(candidate.definitionId)) continue;
-            const unitIds = Array.isArray(candidate.citedUnitIds) ? candidate.citedUnitIds.filter((u) => typeof u === 'string' && servedUnitIds.has(u)) : [];
-            if (!unitIds.length || unitIds.length !== (candidate.citedUnitIds?.length ?? 0)) continue;
-            linkedFormations.push({
+    const seenDefinitions = new Set();
+    if (
+        d2Active
+        && structuralEvaluationStatus === 'EVALUATED'
+        && appliedByDef.size > 0
+        && Array.isArray(safeReleasedFormations)
+        && safeReleasedFormations.length > 0
+    ) {
+        for (const candidate of safeReleasedFormations) {
+            if (!isPlainRecord(candidate)) continue;
+            if (candidate.publication !== 'released') continue;
+            const trusted = matchTrustedReleasedFormation({
                 formationId: candidate.formationId,
-                definitionId: candidate.definitionId ?? null,
+                definitionId: candidate.definitionId,
                 contentDigest: candidate.contentDigest,
+                sourceAttribution: candidate.sourceAttribution,
+            });
+            if (!trusted) continue;
+            if (seenDefinitions.has(trusted.definitionId)) continue;
+            if (appliedByDef.get(trusted.definitionId) !== trusted.formationId) continue;
+            if (!Array.isArray(candidate.citedUnitIds) || candidate.citedUnitIds.length === 0) continue;
+            const unitIds = [];
+            const seenUnitIds = new Set();
+            let allServed = true;
+            for (const u of candidate.citedUnitIds) {
+                if (typeof u !== 'string' || !u.length || !servedUnitIds.has(u)) {
+                    allServed = false;
+                    break;
+                }
+                if (!seenUnitIds.has(u)) {
+                    seenUnitIds.add(u);
+                    unitIds.push(u);
+                }
+            }
+            if (!allServed || !unitIds.length) continue;
+            seenDefinitions.add(trusted.definitionId);
+            linkedFormations.push({
+                formationId: trusted.formationId,
+                definitionId: trusted.definitionId,
+                contentDigest: trusted.contentDigest,
                 citedUnitIds: [...unitIds],
-                sourceAttribution: typeof candidate.sourceAttribution === 'string' ? candidate.sourceAttribution : 'RELEASED_FORMATION_RECORD',
+                sourceAttribution: trusted.sourceAttribution,
                 unsourcedProseAllowed: false,
             });
         }
@@ -483,8 +641,8 @@ export function buildControlledFormationLinkage(formationLinkage, active = null,
         citedUnitIds,
         d2Active,
         linkedFormations,
-        structuralEvaluationStatus: formationLinkage?.status ?? 'NOT_EVALUABLE',
-        d2Authority: formationLinkage?.d2Authority ?? null,
+        structuralEvaluationStatus,
+        d2Authority: isPlainRecord(safeLinkage) ? (safeLinkage.d2Authority ?? null) : null,
         unsourcedProseAllowed: false,
         interpretationAllowed: false,
         interpretation: null,
