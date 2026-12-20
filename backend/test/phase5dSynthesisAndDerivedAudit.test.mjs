@@ -558,3 +558,134 @@ test('F04: centralized D2 formationLinkage governance validates readiness wrappe
     assert.equal(outerAudit.valid, false);
     assert.ok(outerAudit.violations.includes('INCONSISTENT_M6_SYNTHESIS_GOVERNANCE'));
 });
+
+test('F09: M6 formationLinkage rejects unserved citedUnitIds, non-existent/undigested ACTIVE_LINKED formations, and cross-copy drift', () => {
+    const liveAuthority = getCachedPublishedDomainAuthority();
+    assert.ok(liveAuthority, 'live published Scope-005 authority must load');
+    const authFull = genuineM6Bridge().releasedEditorialEnvelope.releasedSynthesis;
+    assert.equal(authFull.wave5ControlledSynthesis.formationLinkage.d2Active, true);
+    assert.equal(hasConsistentM6SynthesisGovernance(authFull, liveAuthority), true);
+
+    const mutateAt = (root, path, value) => {
+        const [head, ...rest] = path;
+        const copy = Array.isArray(root) ? root.slice() : { ...root };
+        copy[head] = rest.length === 0 ? value : mutateAt(root[head], rest, value);
+        return copy;
+    };
+    const setAllControlled = (base, linkage) => {
+        let out = base;
+        for (const p of [
+            ['wave5ControlledSynthesis', 'formationLinkage'],
+            ['wave5ControlledSynthesis', 'sections', 'formationLinkage'],
+            ['wholeChart', 'wave5ControlledSynthesis', 'formationLinkage'],
+            ['wholeChart', 'wave5ControlledSynthesis', 'sections', 'formationLinkage'],
+            ['sections', 'formationLinkage'],
+            ['wholeChart', 'sections', 'formationLinkage'],
+        ]) out = mutateAt(out, p, linkage);
+        return out;
+    };
+
+    const baseLinkage = authFull.wave5ControlledSynthesis.formationLinkage;
+    const realServedUnitId = authFull.wholeChart.evidenceIndex[0]?.unitId;
+    assert.ok(realServedUnitId, 'baseline chart must have at least one served unit');
+
+    // 1. citedUnitIds not present in served data (both INACTIVE_PENDING_D2_AND_RELEASE and ACTIVE_LINKED)
+    const inactiveWithUnserved = setAllControlled(authFull, {
+        ...baseLinkage,
+        citedUnitIds: ['P2:unserved_phantom:menh:999'],
+    });
+    assert.equal(hasConsistentM6SynthesisGovernance(inactiveWithUnserved, liveAuthority), false);
+
+    // 2. ACTIVE_LINKED with non-existent formationId and missing contentDigest
+    const forgedMissingDigest = setAllControlled(authFull, {
+        ...baseLinkage,
+        status: 'ACTIVE_LINKED',
+        releasedFormationIds: ['fake_formation_xyz'],
+        citedUnitIds: [realServedUnitId],
+        linkedFormations: [{
+            formationId: 'fake_formation_xyz',
+            definitionId: null,
+            citedUnitIds: [realServedUnitId],
+            sourceAttribution: 'FORGED',
+            unsourcedProseAllowed: false,
+        }],
+    });
+    assert.equal(hasConsistentM6SynthesisGovernance(forgedMissingDigest, liveAuthority), false);
+
+    // 3. ACTIVE_LINKED with valid 64-hex digest + served unitId, but non-existent formationId (not APPLIES in wholeChart.formationLinkage.items)
+    const forgedUnknownFormation = setAllControlled(authFull, {
+        ...baseLinkage,
+        status: 'ACTIVE_LINKED',
+        releasedFormationIds: ['fake_formation_xyz'],
+        citedUnitIds: [realServedUnitId],
+        linkedFormations: [{
+            formationId: 'fake_formation_xyz',
+            definitionId: 'FD-NONEXISTENT-999',
+            contentDigest: 'a'.repeat(64),
+            citedUnitIds: [realServedUnitId],
+            sourceAttribution: 'FORGED',
+            unsourcedProseAllowed: false,
+        }],
+    });
+    assert.equal(hasConsistentM6SynthesisGovernance(forgedUnknownFormation, liveAuthority), false);
+
+    // 4. ACTIVE_LINKED with APPLIES formation + valid digest, but unserved citedUnitId -> rejected on both full DTO and readiness wrapper
+    const withAppliedFormation = mutateAt(authFull, ['wholeChart', 'formationLinkage', 'items'], [
+        {
+            definitionId: 'FD-TEST-1',
+            formationId: 'form_test_1',
+            name: 'Test',
+            usage: 'source_bound',
+            status: 'APPLIES',
+            anchors: ['menh'],
+            matchedAnchors: ['menh'],
+            reasonCodes: [],
+            structureOnly: true,
+            interpretationAllowed: false,
+            interpretation: null,
+        },
+    ]);
+    const validLinkedPayload = {
+        ...baseLinkage,
+        status: 'ACTIVE_LINKED',
+        releasedFormationIds: ['form_test_1'],
+        citedUnitIds: [realServedUnitId],
+        linkedFormations: [{
+            formationId: 'form_test_1',
+            definitionId: 'FD-TEST-1',
+            contentDigest: 'b'.repeat(64),
+            citedUnitIds: [realServedUnitId],
+            sourceAttribution: 'RELEASED_FORMATION_RECORD',
+            unsourcedProseAllowed: false,
+        }],
+    };
+    const validLinkedFull = setAllControlled(withAppliedFormation, validLinkedPayload);
+    assert.equal(hasConsistentM6SynthesisGovernance(validLinkedFull, liveAuthority), true);
+    assert.equal(hasConsistentM6SynthesisGovernance({ wave5ControlledSynthesis: validLinkedFull.wave5ControlledSynthesis }, liveAuthority, true), true);
+
+    const unservedCitedLinked = setAllControlled(withAppliedFormation, {
+        ...validLinkedPayload,
+        citedUnitIds: ['P2:unserved_phantom:menh:999'],
+        linkedFormations: [{ ...validLinkedPayload.linkedFormations[0], citedUnitIds: ['P2:unserved_phantom:menh:999'] }],
+    });
+    assert.equal(hasConsistentM6SynthesisGovernance(unservedCitedLinked, liveAuthority), false);
+    assert.equal(hasConsistentM6SynthesisGovernance({ wave5ControlledSynthesis: unservedCitedLinked.wave5ControlledSynthesis }, liveAuthority, true), false);
+
+    // 5. Two copies of formationLinkage with different statuses -> rejected on both readiness wrapper and full DTO
+    const mismatchedWrapper = mutateAt(
+        { wave5ControlledSynthesis: validLinkedFull.wave5ControlledSynthesis },
+        ['wave5ControlledSynthesis', 'sections', 'formationLinkage'],
+        baseLinkage,
+    );
+    assert.equal(hasConsistentM6SynthesisGovernance(mismatchedWrapper, liveAuthority, true), false);
+    const mismatchedFull = mutateAt(validLinkedFull, ['wholeChart', 'sections', 'formationLinkage'], baseLinkage);
+    assert.equal(hasConsistentM6SynthesisGovernance(mismatchedFull, liveAuthority), false);
+
+    // 6. R-F09-01: smuggling extra interpretation/publication/prose fields on linkedFormations[0] fails closed
+    const smuggledLinkedItem = setAllControlled(withAppliedFormation, {
+        ...validLinkedPayload,
+        linkedFormations: [{ ...validLinkedPayload.linkedFormations[0], interpretation: 'forged prose', publication: 'RELEASED' }],
+    });
+    assert.equal(hasConsistentM6SynthesisGovernance(smuggledLinkedItem, liveAuthority), false);
+    assert.equal(hasConsistentM6SynthesisGovernance({ wave5ControlledSynthesis: smuggledLinkedItem.wave5ControlledSynthesis }, liveAuthority, true), false);
+});

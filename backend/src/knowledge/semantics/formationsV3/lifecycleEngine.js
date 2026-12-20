@@ -1403,41 +1403,24 @@ const PHASE5C_TB_LIFECYCLE_SPECS = [
         definitionId: 'FD-V05A',
         name: 'Nhật Nguyệt Tịnh Minh',
         school: 'T1_TAN_BIEN',
-        anchors: ['menh'],
+        anchors: ['menh', 'quan_loc'],
         phases: {
             baseStructure: phaseSpec({
                 predicateId: 'FD-V05A:base',
                 ast: DEF_BY_ID.get('FD-V05A').readings[0].condition,
-                evidenceRefs: ['docs/knowledge/passages/nhat-nguyet-tinh-minh/span.txt', 'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt:L37-42'],
+                evidenceRefs: ['docs/knowledge/passages/nhat-nguyet-tinh-minh/span.txt#19.2.15', 'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt:L37-42'],
             }),
             establishment: phaseSpec({
                 predicateId: 'FD-V05A:establishment',
                 ast: DEF_BY_ID.get('FD-V05A').readings[0].condition,
-                evidenceRefs: ['docs/knowledge/passages/nhat-nguyet-tinh-minh/span.txt', 'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt:L37-42'],
+                evidenceRefs: ['docs/knowledge/passages/nhat-nguyet-tinh-minh/span.txt#19.2.15', 'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt:L37-42'],
             }),
-            reinforcement: phaseSpec({
-                predicateId: 'combo_05:reinforcement_ty_ngo_thin_tuat',
-                ast: {
-                    op: 'and',
-                    items: [
-                        { op: 'branch', target: 'menh', branches: ['Tý', 'Ngọ', 'Thìn', 'Tuất'] },
-                        DEF_BY_ID.get('FD-V05A').readings[0].condition,
-                    ],
-                },
-                evidenceRefs: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt:L39'],
-            }),
+            reinforcement: null,
             breaker: phaseSpec({
-                predicateId: 'combo_05:breaker_suu_mui_no_cat_tinh',
-                ast: {
-                    op: 'and',
-                    items: [
-                        { op: 'branch', target: 'menh', branches: ['Sửu', 'Mùi'] },
-                        { op: 'stars_in_zone', target: 'menh', starIds: ['thai_duong', 'thai_am'], at: 'target', quantifier: 'all' },
-                        { op: 'undefined_set', label: 'tam phương vô cát tinh (w1_shisi_A:38,42)', evidenceRef: 'w1_shisi_A.txt:L38,42' },
-                    ],
-                },
-                evidenceRefs: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt:L38,42'],
-                blockingContracts: ['MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE'],
+                predicateId: 'FD-V05A:breaker_q19_5',
+                ast: DEF_BY_ID.get('FD-V05A').qualifiers[0].tree,
+                evidenceRefs: ['docs/knowledge/passages/nhat-nguyet-tinh-minh/span.txt#19.5'],
+                blockingContracts: ['SP-01', 'MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE'],
             }),
             transformation: null,
             rescue: null,

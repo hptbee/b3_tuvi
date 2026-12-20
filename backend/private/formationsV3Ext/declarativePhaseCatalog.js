@@ -1519,13 +1519,7 @@ const RAW_DECLARATIVE_PHASE_SPECS = [
             reinforcement: null,
             breaker: null,
             transformation: null,
-            rescue: phaseSpec({
-                predicateId: 'dingfu-02:cuu_giai_gia_cat_dieu',
-                ast: { op: 'undefined_set', label: 'gia cát diệu (w1_tongyuan_H:53)', evidenceRef: 'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt:L53' },
-                sourceSupported: true,
-                evidenceRefs: ['w1_tongyuan_H.txt:L53'],
-                blockingContracts: ['MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE'],
-            }),
+            rescue: null,
         },
     },
     {
@@ -1534,8 +1528,8 @@ const RAW_DECLARATIVE_PHASE_SPECS = [
         definitionId: 'FD-V05A',
         cohort: 'PHASE5C_DEEP_LIFECYCLE',
         name: 'Nhật Nguyệt Tịnh Minh',
-        anchors: ['menh'],
-        requiredContracts: ['MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE'],
+        anchors: ['menh', 'quan_loc'],
+        requiredContracts: ['SP-01', 'MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE'],
         phases: {
             baseStructure: phaseSpec({
                 predicateId: 'combo_05:base',
@@ -1587,18 +1581,18 @@ const RAW_DECLARATIVE_PHASE_SPECS = [
             }),
             reinforcement: null,
             breaker: phaseSpec({
-                predicateId: 'combo_05:breaker_suu_mui_no_cat_tinh',
+                predicateId: 'FD-V05A:breaker_q19_5',
                 ast: {
-                    op: 'and',
+                    op: 'or',
                     items: [
-                        { op: 'branch', target: 'menh', branches: ['Sửu', 'Mùi'] },
-                        { op: 'stars_in_zone', target: 'menh', starIds: ['thai_duong', 'thai_am'], at: 'target', quantifier: 'all' },
-                        { op: 'undefined_set', label: 'tam phương vô cát tinh (w1_shisi_A:38,42)', evidenceRef: 'w1_shisi_A.txt:L38,42' },
+                        { op: 'marker', markers: ['tuan', 'triet'], scope: 'UNSPECIFIED' },
+                        { op: 'undefined_set', label: 'Sát tinh', evidenceRef: '19.5 names Sát tinh without a source-bound set' },
+                        { op: 'undefined_set', label: 'Bại tinh', evidenceRef: '19.5 names Bại tinh without a source-bound set' },
                     ],
                 },
                 sourceSupported: true,
-                evidenceRefs: ['w1_shisi_A.txt:L38,42'],
-                blockingContracts: ['MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE'],
+                evidenceRefs: ['docs/knowledge/passages/nhat-nguyet-tinh-minh/span.txt#19.5'],
+                blockingContracts: ['SP-01', 'MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE'],
             }),
             transformation: null,
             rescue: null,

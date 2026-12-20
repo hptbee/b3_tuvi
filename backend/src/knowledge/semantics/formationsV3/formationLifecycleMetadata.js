@@ -951,7 +951,7 @@ export const FORMATION_LIFECYCLE_METADATA_PHASE5C_12 = deepFreeze([
         definitionIds: ['FD-V05A', 'FD-V05B'],
         companionGeometricCluster: ['combo_11 (Thất Sát Triều Đẩu)', 'combo_38 (Nhật Nguyệt Đồng Lâm)'],
         nameVi: 'Nhật Nguyệt Tịnh Minh',
-        anchors: ['menh'],
+        anchors: ['menh', 'quan_loc'],
         sources: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt:L37-42', 'docs/knowledge/passages/nhat-nguyet-tinh-minh/span.txt'],
         thanhCach: {
             status: 'SOURCE_BACKED_PRIMARY_SPAN',

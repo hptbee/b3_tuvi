@@ -815,14 +815,34 @@ export function hasConsistentM6SynthesisGovernance(synthesis, authority = null, 
     const sameStatuses = (a, b) => (a === null && b === null)
         || (Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((v, i) => v === b[i]));
     let wrapperD2Statuses;
+    let wrapperLinkageSig;
     const isPlainArray = (value) => !types.isProxy(value) && Array.isArray(value);
+    const extractUnitIds = (list) => {
+        if (!isPlainArray(list)) return null;
+        const ids = new Set();
+        for (let i = 0; i < list.length; i += 1) {
+            const el = ownData(list, String(i));
+            if (!el.found || !el.data || !isPlainRecord(el.value)) return null;
+            const uid = optData(el.value, 'unitId');
+            if (typeof uid !== 'string' || !uid.length) return null;
+            ids.add(uid);
+        }
+        return ids;
+    };
+    const wrapperServedUnitIds = extractUnitIds(optData(rootWave, 'evidenceUnits'));
+    const fullServedUnitIds = full ? extractUnitIds(optData(wc, 'evidenceIndex')) : null;
+    const activeServedUnitIds = full ? fullServedUnitIds : wrapperServedUnitIds;
+    const SHA256_HEX_RE = /^[a-f0-9]{64}$/i;
+    const LINKED_FORMATION_KEYS = new Set([
+        'formationId', 'definitionId', 'contentDigest', 'citedUnitIds', 'sourceAttribution', 'unsourcedProseAllowed',
+    ]);
     const noExtraPublicClaims = (node) => Object.entries({
         editorialRelease: PUBLICATION, interpretationAllowed: false, publicExposure: false,
         publicSummaryAuthorized: false, d4SummaryActive: false, numericScoringAllowed: false,
         polarityNettingAllowed: false, temporalProseAllowed: false,
     }).every(([key, expected]) => !ownData(node, key).found || m6HasFields(node, { [key]: expected }))
         && (!ownData(node, 'publicSummary').found || m6HasExactFields(optData(node, 'publicSummary'), D4_WITHHELD_SUMMARY));
-    const controlledFormationMatches = (linkage, expectedStatuses = undefined) => {
+    const controlledFormationMatches = (linkage, expectedStatuses = undefined, fullContext = null) => {
         if (!m6HasFields(linkage, {
             interpretationAllowed: false, interpretation: null, d2Active: d2Adopted, unsourcedProseAllowed: false,
         }) || !noExtraPublicClaims(linkage)) return false;
@@ -830,30 +850,98 @@ export function hasConsistentM6SynthesisGovernance(synthesis, authority = null, 
         const releasedIds = optData(linkage, 'releasedFormationIds');
         const citedIds = optData(linkage, 'citedUnitIds');
         const linkStatus = optData(linkage, 'status');
+        const structuralEvalStatus = optData(linkage, 'structuralEvaluationStatus');
+        if (typeof structuralEvalStatus !== 'string' || !structuralEvalStatus.length) return false;
         if (!isPlainArray(linked) || !isPlainArray(releasedIds) || !isPlainArray(citedIds)) return false;
+        const normalizedLinked = [];
+        const expectedCitedOrder = [];
+        const expectedCitedSet = new Set();
         if (!d2Adopted) {
             if (linkStatus !== 'INACTIVE_PENDING_D2_AND_RELEASE'
                 || linked.length !== 0 || releasedIds.length !== 0 || citedIds.length !== 0) return false;
         } else if (linkStatus === 'INACTIVE_PENDING_D2_AND_RELEASE') {
-            if (linked.length !== 0 || releasedIds.length !== 0) return false;
+            if (linked.length !== 0 || releasedIds.length !== 0 || citedIds.length !== 0) return false;
         } else if (linkStatus === 'ACTIVE_LINKED') {
             if (linked.length === 0 || linked.length !== releasedIds.length) return false;
+            if (!activeServedUnitIds) return false;
+            for (let i = 0; i < linked.length; i += 1) {
+                const el = ownData(linked, String(i));
+                const relEl = ownData(releasedIds, String(i));
+                if (!el.found || !el.data || !relEl.found || !relEl.data) return false;
+                const item = el.value;
+                if (!m6HasFields(item, { unsourcedProseAllowed: false }) || !noExtraPublicClaims(item)) return false;
+                const itemKeys = Reflect.ownKeys(item);
+                if (itemKeys.length !== LINKED_FORMATION_KEYS.size
+                    || !itemKeys.every((k) => typeof k === 'string' && LINKED_FORMATION_KEYS.has(k))) return false;
+                const formationId = optData(item, 'formationId');
+                const contentDigest = optData(item, 'contentDigest');
+                const sourceAttribution = optData(item, 'sourceAttribution');
+                const defField = ownData(item, 'definitionId');
+                const itemCited = optData(item, 'citedUnitIds');
+                if (typeof formationId !== 'string' || !formationId.length || relEl.value !== formationId) return false;
+                if (typeof contentDigest !== 'string' || !SHA256_HEX_RE.test(contentDigest)) return false;
+                if (typeof sourceAttribution !== 'string' || !sourceAttribution.length) return false;
+                if (!defField.found || !defField.data) return false;
+                const definitionId = defField.value;
+                if (definitionId !== null && (typeof definitionId !== 'string' || !definitionId.length)) return false;
+                if (fullContext) {
+                    if (definitionId !== null) {
+                        if (!fullContext.appliedByDef.has(definitionId)) return false;
+                        const appliedFormId = fullContext.appliedByDef.get(definitionId);
+                        if (appliedFormId && appliedFormId !== formationId) return false;
+                    } else if (!fullContext.appliedByForm.has(formationId)) {
+                        return false;
+                    }
+                }
+                if (!isPlainArray(itemCited) || itemCited.length === 0) return false;
+                const itemCitedIds = [];
+                for (let j = 0; j < itemCited.length; j += 1) {
+                    const uEl = ownData(itemCited, String(j));
+                    if (!uEl.found || !uEl.data || typeof uEl.value !== 'string' || !uEl.value.length) return false;
+                    if (!activeServedUnitIds.has(uEl.value)) return false;
+                    itemCitedIds.push(uEl.value);
+                    if (!expectedCitedSet.has(uEl.value)) {
+                        expectedCitedSet.add(uEl.value);
+                        expectedCitedOrder.push(uEl.value);
+                    }
+                }
+                normalizedLinked.push({
+                    formationId,
+                    definitionId,
+                    contentDigest,
+                    citedUnitIds: itemCitedIds,
+                    sourceAttribution,
+                });
+            }
+            if (citedIds.length !== expectedCitedOrder.length) return false;
+            for (let i = 0; i < citedIds.length; i += 1) {
+                const cEl = ownData(citedIds, String(i));
+                if (!cEl.found || !cEl.data || cEl.value !== expectedCitedOrder[i]) return false;
+            }
         } else {
             return false;
-        }
-        for (let i = 0; i < linked.length; i += 1) {
-            const item = ownData(linked, String(i)).value;
-            if (!m6HasFields(item, { unsourcedProseAllowed: false }) || !noExtraPublicClaims(item)) return false;
         }
         const d2AuthField = ownData(linkage, 'd2Authority');
         if (!d2AuthField.found || !d2AuthField.data) return false;
         let observed;
         if (d2AuthField.value === null) {
-            if (full || d2Adopted || optData(linkage, 'structuralEvaluationStatus') !== 'NOT_EVALUABLE') return false;
+            if (full || d2Adopted || structuralEvalStatus !== 'NOT_EVALUABLE') return false;
             observed = null;
         } else {
             observed = d2AuthorityStatuses(d2AuthField.value);
             if (!observed) return false;
+        }
+        const linkageSig = JSON.stringify({
+            status: linkStatus,
+            structuralEvaluationStatus: structuralEvalStatus,
+            releasedFormationIds: normalizedLinked.map((f) => f.formationId),
+            citedUnitIds: expectedCitedOrder,
+            linkedFormations: normalizedLinked,
+        });
+        if (wrapperLinkageSig === undefined) {
+            wrapperLinkageSig = linkageSig;
+        } else if (linkageSig !== wrapperLinkageSig) {
+            return false;
         }
         if (expectedStatuses !== undefined) return sameStatuses(observed, expectedStatuses);
         if (wrapperD2Statuses === undefined) {
@@ -975,6 +1063,8 @@ export function hasConsistentM6SynthesisGovernance(synthesis, authority = null, 
     const wcReleaseLinkage = optData(wcFormation, 'releaseLinkage');
     const wcFormationReleasedIds = optData(wcFormation, 'releasedFormationIds');
     const wcFormationCitedIds = optData(wcFormation, 'citedUnitIds');
+    const appliedByDef = new Map();
+    const appliedByForm = new Set();
     const wcItemsValid = (() => {
         if (!isPlainArray(wcFormationItems)) return false;
         for (let i = 0; i < wcFormationItems.length; i += 1) {
@@ -982,9 +1072,16 @@ export function hasConsistentM6SynthesisGovernance(synthesis, authority = null, 
             if (!el.found || !el.data || !m6HasFields(el.value, {
                 structureOnly: true, interpretationAllowed: false, interpretation: null,
             }) || !noExtraPublicClaims(el.value)) return false;
+            if (optData(el.value, 'status') === 'APPLIES') {
+                const defId = optData(el.value, 'definitionId');
+                const formId = optData(el.value, 'formationId');
+                if (typeof defId === 'string' && defId.length) appliedByDef.set(defId, typeof formId === 'string' && formId.length ? formId : null);
+                if (typeof formId === 'string' && formId.length) appliedByForm.add(formId);
+            }
         }
         return true;
     })();
+    const fullFormationContext = { appliedByDef, appliedByForm };
     const wcFormationMatches = m6HasFields(wcFormation, { interpretationAllowed: false, interpretation: null })
         && noExtraPublicClaims(wcFormation)
         && sameStatuses(d2AuthorityStatuses(optData(wcFormation, 'd2Authority')), expectedD2Statuses)
@@ -995,14 +1092,14 @@ export function hasConsistentM6SynthesisGovernance(synthesis, authority = null, 
         && noExtraPublicClaims(wcReleaseLinkage)
         && isPlainArray(optData(wcReleaseLinkage, 'releasedFormationIds')) && optData(wcReleaseLinkage, 'releasedFormationIds').length === 0
         && isPlainArray(optData(wcReleaseLinkage, 'citedUnitIds')) && optData(wcReleaseLinkage, 'citedUnitIds').length === 0;
-    if (!wcFormationMatches || [
+    if (!wcFormationMatches || !fullServedUnitIds || [
         rootWave,
         optData(rootWave, 'sections'),
         chartWave,
         optData(chartWave, 'sections'),
         optData(synthesis, 'sections'),
         optData(wc, 'sections'),
-    ].some((node) => !controlledFormationMatches(optData(node, 'formationLinkage'), expectedD2Statuses))) return false;
+    ].some((node) => !controlledFormationMatches(optData(node, 'formationLinkage'), expectedD2Statuses, fullFormationContext))) return false;
     const limits = optData(optData(wc, 'limitations'), 'fourLayerGates');
     if (!m6HasFields(optData(limits, 'layer1MajorStarContextual'), {
         d5BorrowingStatus: 'UNRESOLVED_D5', d51aActive: on(DK.D5_1A),

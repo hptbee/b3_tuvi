@@ -517,3 +517,53 @@ test('F01 metadata: historical FD-P58 cannot claim additive W1 establishment or 
     assert.notEqual(historical, additive);
     assert.equal(publicFormationLifecycleFor('W3-W1-COMBO_58').thanhCach, 'SOURCE_BACKED');
 });
+
+test('F07: Nhật Nguyệt Tịnh Minh (FD-V05A) preserves menh+quan_loc anchors and Q-19.5 diminution across dynamic and declarative engines', () => {
+    const specDyn = SHARED_DECLARATIVE_PHASE_SPECS.find((s) => s.definitionId === 'FD-V05A');
+    const specDec = DECLARATIVE_PHASE_CATALOG.find((s) => s.definitionId === 'FD-V05A');
+    assert.deepEqual(specDyn.anchors, ['menh', 'quan_loc']);
+    assert.deepEqual(specDec.anchors, ['menh', 'quan_loc']);
+    assert.deepEqual(getPhase5cLifecycleMetadata('combo_05')?.anchors, ['menh', 'quan_loc']);
+    assert.equal(specDyn.phases.reinforcement, null);
+    assert.equal(specDec.phases.reinforcement, null);
+    assert.equal(specDyn.phases.breaker.predicateId, 'FD-V05A:breaker_q19_5');
+    assert.equal(specDec.phases.breaker.predicateId, 'FD-V05A:breaker_q19_5');
+
+    // 12/02/1970, 14h: Mệnh has Triệt; Q-19.5 must prevent reporting an unqualified FULLY_SATISFIED_THANH_CACH
+    const trietChart = castWitnessChart({ year: 1970, month: 2, day: 12, hour: 14, gender: 1 }).chart;
+    const trietDyn = evaluateDynamicFormationLifecycle('combo_05', trietChart);
+    const trietDec = evaluateFormationLifecycleDeclarative(trietChart, 'combo_05');
+    assert.deepEqual(trietDyn.anchors, ['menh', 'quan_loc']);
+    assert.deepEqual(trietDec.anchors, ['menh', 'quan_loc']);
+    assert.equal(trietDyn.canonicalLifecycle.primaryLifecycleState, 'EXPLICITLY_UNRESOLVED');
+    assert.equal(trietDec.lifecycle.primaryLifecycleState, 'EXPLICITLY_UNRESOLVED');
+    assert.ok(trietDyn.canonicalLifecycle.reasonCodes.includes('BREAKER_UNRESOLVED'));
+    assert.ok(trietDec.lifecycle.reasonCodes.includes('BREAKER_EVALUATION_UNRESOLVED'));
+
+    // 07/01/1970, 18h: Matches via Quan Lộc; both engines preserve quan_loc anchor and Q-19.5 hold
+    const quanLocChart = castWitnessChart({ year: 1970, month: 1, day: 7, hour: 18, gender: 1 }).chart;
+    const qlDyn = evaluateDynamicFormationLifecycle('combo_05', quanLocChart);
+    const qlDec = evaluateFormationLifecycleDeclarative(quanLocChart, 'combo_05');
+    assert.deepEqual(qlDyn.anchors, ['menh', 'quan_loc']);
+    assert.deepEqual(qlDec.anchors, ['menh', 'quan_loc']);
+    assert.equal(qlDyn.canonicalLifecycle.primaryLifecycleState, 'EXPLICITLY_UNRESOLVED');
+    assert.equal(qlDec.lifecycle.primaryLifecycleState, 'EXPLICITLY_UNRESOLVED');
+});
+
+test('F08: dingfu-02 (Nhật Nguyệt Giáp Tài) agrees across dynamic and declarative engines on 08/01/1970 and 20/01/1970 04h', () => {
+    const specDec = DECLARATIVE_PHASE_CATALOG.find((s) => s.formationId === 'dingfu-02');
+    assert.equal(specDec.phases.breaker, null);
+    assert.equal(specDec.phases.rescue, null);
+
+    for (const birth of [
+        { year: 1970, month: 1, day: 8, hour: 4, gender: 1 },
+        { year: 1970, month: 1, day: 20, hour: 4, gender: 1 },
+    ]) {
+        const ch = castWitnessChart(birth).chart;
+        const dyn = evaluateDynamicFormationLifecycle('dingfu-02', ch);
+        const dec = evaluateFormationLifecycleDeclarative(ch, 'dingfu-02');
+        assert.equal(dyn.canonicalLifecycle.primaryLifecycleState, 'FULLY_SATISFIED_THANH_CACH');
+        assert.equal(dec.lifecycle.primaryLifecycleState, 'FULLY_SATISFIED_THANH_CACH');
+        assert.equal(dyn.canonicalLifecycle.primaryLifecycleState, dec.lifecycle.primaryLifecycleState);
+    }
+});
