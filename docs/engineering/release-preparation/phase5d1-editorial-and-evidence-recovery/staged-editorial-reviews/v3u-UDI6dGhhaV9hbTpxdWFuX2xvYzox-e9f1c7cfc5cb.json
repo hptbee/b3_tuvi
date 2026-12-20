@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9hbTpxdWFuX2xvYzox",
+  "reviewedDigest": "e9f1c7cfc5cb28b9ac3628fbec42305abc52698410fbecd6cac055d43392a9e3",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-20T12:03:14Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved under b3-release-policy/3 and b3-ai-editorial-rubric/1. P2:thai_am:quan_loc:1 accurately paraphrases J2-746 (天同同文武皆宜) for Thái Âm co-hosting Thiên Đồng at Quan Lộc, maps every condition, MDC-P2BR/1#P2-BR brightness exclusion (Tý nhập miếu applies; Ngọ hãm địa excluded per J2-746 and J2-743), CO-1 in-palace malefic/supporting-star exclusions (J2-756..758, J2-762), and UNRESOLVED branches (J2-758, J2-760, J2-761, J2-763) faithfully into natural Vietnamese without raw IDs or Han leaks, preserves full adverse classical readings, discloses open relations and unassessed opposite/trine zones without quoting unreleased peers, obeys Rule G, and keeps sourceAuthentication and rights UNRESOLVED.",
+  "provenanceEvidence": "Independent Antigravity subagent session conversation://58d5c12e-0374-4dba-8490-6230218f8fcd (profile carbon-high-editorial, model gemini-4-carbon-high, tier default, b3-release-policy/3, rubric b3-ai-editorial-rubric/1) reviewed read-only canonical bundle .b3/ai-review/v3/v3u-UDI6dGhhaV9hbTpxdWFuX2xvYzox.json (bundleSha256 e2493241df6ca32d2818abf926c5ed8e861e2474e36015d6d70c54e6917c756f) from PR #1108 snapshot 4bcc36aa6e2a1803106aa5d2bab1cadac44fae89 at contentDigest e9f1c7cfc5cb28b9ac3628fbec42305abc52698410fbecd6cac055d43392a9e3.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

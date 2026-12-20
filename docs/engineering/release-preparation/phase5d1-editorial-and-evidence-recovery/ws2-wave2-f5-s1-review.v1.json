@@ -1,0 +1,267 @@
+{
+  "schema": "b3.phase5d1-ws2-wave2-f5-s1-review/1",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "ownerAuthorized": false,
+  "releaseAuthorized": false,
+  "isPermissionToPublish": false,
+  "claimedReleasedDelta": 0,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "winner": null,
+  "netting": false,
+  "scoring": "NONE",
+  "baseOriginMainSha": "0dd9ba838ad013291384ea3d84c1ee8e3675185d",
+  "readOnlyDependencyPr": 1108,
+  "readOnlyDependencyPrSha": "4bcc36aa6e2a1803106aa5d2bab1cadac44fae89",
+  "branch": "anti1/phase5d1-editorial-evidence-recovery",
+  "reviewerSessionId": "e71497c0-7f9d-499c-a09c-655ca059c178",
+  "reviewerModel": "gemini-4-carbon-high",
+  "target": {
+    "candidateId": "CSI-v1-tu_vi-menh-17",
+    "siblingCandidateId": "CSI-v1-tu_vi-menh-16",
+    "fixId": "F5",
+    "successorId": "F5-S1",
+    "successorFile": "backend/src/knowledge/semantics/interpretationV3/wave2-overlay-successors.v1.json",
+    "successorFileLfSha256": "517a660b6d02a6c58709b756a7b48de41504e8c9d35125329012a6936546cefa",
+    "remainsInactiveOnMain": true,
+    "reviewStateOnMain": "PROPOSED_NOT_REVIEWED"
+  },
+  "verdict": "VALID_PENDING_GOVERNED_ACTIVATION",
+  "blockingFindingsCount": 0,
+  "sourceVerification": {
+    "sourceFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "sourceFileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+    "j2_135": {
+      "line": 135,
+      "verbatimChinese": "紫微入男命吉兇訣",
+      "lfSha256": "051613a79aabc887c7c7fcfb5ff1a26626991189848046b1a05d13d51cd7b5bb",
+      "expectedLfSha256": "051613a79aabc887c7c7fcfb5ff1a26626991189848046b1a05d13d51cd7b5bb",
+      "hashMatch": true,
+      "role": "condition",
+      "semanticApplicability": "Male-chart verse heading scoping J2:136-139 under DSP-58 (native_sex male)."
+    },
+    "j2_137": {
+      "line": 137,
+      "verbatimChinese": "紫微守命最為良，二殺逢之壽不長，羊陀火鈴來相會，只好空門禮梵王。",
+      "lfSha256": "12d204d9d9d95c34be2f0baa805b2f64a05bf653d3c1c2a56e679351737448b4",
+      "openOperandPreserved": "二殺 (RU.ERSHA / DSP-10) shifted unchanged from frozen $.items[1] to patched $.items[2]"
+    }
+  },
+  "digestsAndPins": {
+    "baseOverlayDigest": "07b77e10e1b5b24150e2b658c4438bb31cc1fdf1888516c27706a9e8b2b8728b",
+    "successorDigest": "1f37d6786a9e1aaf72f35100f5bfb7cbf2c09a07ae591b934fab645d7f3b2ed8",
+    "baselinePins": {
+      "unit": "b1dd486bb7e194b66b3d3e870e42eb6bf58ed63da659d915692a8ca0d3aab341",
+      "register": "981a21afb0c4e905de4f0eeb98b24531c758bc2d13fea6511f8451098381d912"
+    },
+    "proposedPinsF5Alone": {
+      "unit": "16268430a6b949ecd556e7270e54a69f67b0ff0fdc6e6e2e06156e4e34cb7007",
+      "register": "5bccd2229fcc194bc77c223635c47931a22e4a1d3f2e17b3d180aef634fd5ac3"
+    },
+    "proposedPinsF5PlusF5S1": {
+      "unit": "dfbee38ea78c8d9e57f215210911834c5ae80f7b8dea63437a399836b820857b",
+      "register": "5bccd2229fcc194bc77c223635c47931a22e4a1d3f2e17b3d180aef634fd5ac3"
+    },
+    "evidenceCopyIdentityVerified": true,
+    "registerPatchAppendEmpty": true
+  },
+  "findings": [
+    {
+      "id": "WS2-F5S1-01",
+      "severity": "INFO",
+      "detail": "role='condition' on J2:135 accurately supports F5 root '$' and prepended '$.items[0]' (native_sex='male', DSP-58), shifting RU.ERSHA intact from frozen '$.items[1]' to patched '$.items[2]'."
+    },
+    {
+      "id": "WS2-F5S1-02",
+      "severity": "INFO",
+      "detail": "runFix merges conventions.local.json in memory for every fix; a future pinned overlay adapter for decision-free F5+F5-S1 should keep unmerged baseline conventions (1faf4a7a...)."
+    },
+    {
+      "id": "WS2-F5S1-03",
+      "severity": "LOW",
+      "detail": "migration-register.json /rows/16/nodeOrigins retains historical descriptive counts {SOURCE_STATED:2, RESEARCH_UNRESOLVED:1} (unread by compiler/validator); keep as archive metadata or patch in a separate register overlay."
+    },
+    {
+      "id": "WS2-F5S1-04",
+      "severity": "INFO",
+      "detail": "F5-S1 correctly uses LF_SPAN_SHA256 without trailing newline (051613a7...), distinct from legacy V1 entryDraft lfLineSha256 with trailing newline (293e26c0...)."
+    }
+  ],
+  "activationPlan": {
+    "mustRemainInactiveOnMainNow": true,
+    "whyProposalFileUntouched": "wave2Reconciliation.js enforces reviewState===PROPOSED_NOT_REVIEWED, review.registeredReviewer===null, review.boundDigest===null, and canonical successorDigest sealing (locked by interpretationV3Wave2Reconciliation.test.mjs).",
+    "part1_reviewLedgerAdapter": {
+      "ledgerPath": "docs/knowledge/releases/wave2-overlay-successors/overlay-review-ledger.v1.json",
+      "reportPath": "docs/knowledge/releases/wave2-overlay-successors/reviews/F5-S1-1f37d6786a9e.json",
+      "adapterModule": "backend/src/knowledge/semantics/interpretationV3/wave2OverlayReviewAdapter.js"
+    },
+    "part2_separateOverlayPinsFile": {
+      "overlayPinsPath": "backend/src/knowledge/semantics/interpretationV3/wave2-overlay-reviewed-pins.v1.json",
+      "keepsBaselinePinsUntouched": "backend/src/knowledge/semantics/interpretationV3/reviewed-registry-pins.v1.json",
+      "preservesOfflineNoPinsBoundary": true
+    },
+    "part3_nonPromotionGuard": "CSI-v1-tu_vi-menh-17 remains BLOCKED (SPEC_ONLY_NOT_EVALUABLE, inProfile=false, editorialRelease=WITHHELD) until DSP-10 / RU.ERSHA receives an explicit domain ruling and Rule G longevity framing is verified."
+  },
+  "longevityPolicyConstraint": "CSI-v1-tu_vi-menh-17 carries domains=[DEATH], publicationRestriction.code=LONGEVITY; preserve classical symbolism without euphemism (OD-INTERP-02) and never make certain personal mortality predictions (Rule G).",
+  "witnesses": [
+    {
+      "id": "W-F5S1-NEG-SEX-PARITY",
+      "role": "NEGATIVE",
+      "cast": {
+        "year": 1970,
+        "month": 1,
+        "day": 19,
+        "hour": 19,
+        "gender": -1
+      },
+      "expectedFrozenCore": "UNRESOLVED",
+      "expectedF5S1Core": "DOES_NOT_APPLY",
+      "expectedPostErshaRuling": "DOES_NOT_APPLY",
+      "calendarCertainty": "COMPUTED",
+      "observed": {
+        "birthStem": "Kỷ",
+        "yearBranch": "Dậu",
+        "menhBranch": "Mão",
+        "menhMajors": [
+          "tham_lang",
+          "tu_vi"
+        ],
+        "menhStarsCount": 7,
+        "tuViInMenh": true
+      }
+    },
+    {
+      "id": "W-F5S1-NEG-MALE-HOST-ABSENT",
+      "role": "NEGATIVE",
+      "cast": {
+        "year": 1984,
+        "month": 1,
+        "day": 15,
+        "hour": 6,
+        "gender": 1
+      },
+      "expectedFrozenCore": "DOES_NOT_APPLY",
+      "expectedF5S1Core": "DOES_NOT_APPLY",
+      "expectedPostErshaRuling": "DOES_NOT_APPLY",
+      "calendarCertainty": "COMPUTED",
+      "observed": {
+        "birthStem": "Quý",
+        "yearBranch": "Hợi",
+        "menhBranch": "Tuất",
+        "menhMajors": [
+          "thai_am"
+        ],
+        "menhStarsCount": 8,
+        "tuViInMenh": false
+      }
+    },
+    {
+      "id": "W-F5S1-UNR-MALE-PARITY-TWIN",
+      "role": "UNRESOLVED",
+      "cast": {
+        "year": 1970,
+        "month": 1,
+        "day": 19,
+        "hour": 19,
+        "gender": 1
+      },
+      "expectedFrozenCore": "UNRESOLVED",
+      "expectedF5S1Core": "UNRESOLVED",
+      "expectedPostErshaRuling": "DEPENDS_ON_ERSHA_RULING",
+      "calendarCertainty": "COMPUTED",
+      "observed": {
+        "birthStem": "Kỷ",
+        "yearBranch": "Dậu",
+        "menhBranch": "Mão",
+        "menhMajors": [
+          "tham_lang",
+          "tu_vi"
+        ],
+        "menhStarsCount": 7,
+        "tuViInMenh": true
+      }
+    },
+    {
+      "id": "W-F5S1-UNR-NOW-CANDIDATE-POS-MAL-SAT",
+      "role": "UNRESOLVED_NOW_FUTURE_POSITIVE_CANDIDATE_A",
+      "cast": {
+        "year": 1985,
+        "month": 10,
+        "day": 15,
+        "hour": 12,
+        "gender": 1
+      },
+      "expectedFrozenCore": "UNRESOLVED",
+      "expectedF5S1Core": "UNRESOLVED",
+      "expectedPostErshaRuling": "APPLIES_IF_TWO_MALEFIC_SAT",
+      "calendarCertainty": "COMPUTED",
+      "observed": {
+        "birthStem": "Ất",
+        "yearBranch": "Sửu",
+        "menhBranch": "Thìn",
+        "menhMajors": [
+          "thien_tuong",
+          "tu_vi"
+        ],
+        "menhStarsCount": 12,
+        "tuViInMenh": true
+      }
+    },
+    {
+      "id": "W-F5S1-UNR-NOW-CANDIDATE-POS-THAT-SAT-PHA-QUAN",
+      "role": "UNRESOLVED_NOW_FUTURE_POSITIVE_CANDIDATE_B",
+      "cast": {
+        "year": 2020,
+        "month": 7,
+        "day": 22,
+        "hour": 15,
+        "gender": 1
+      },
+      "expectedFrozenCore": "UNRESOLVED",
+      "expectedF5S1Core": "UNRESOLVED",
+      "expectedPostErshaRuling": "APPLIES_IF_THAT_SAT_PHA_QUAN_OR_SIX_SAT",
+      "calendarCertainty": "COMPUTED",
+      "observed": {
+        "birthStem": "Canh",
+        "yearBranch": "Tí",
+        "menhBranch": "Hợi",
+        "menhMajors": [
+          "that_sat",
+          "tu_vi"
+        ],
+        "menhStarsCount": 7,
+        "tuViInMenh": true
+      }
+    },
+    {
+      "id": "W-F5S1-UNR-NOW-FUTURE-NEG-ZERO-SAT",
+      "role": "UNRESOLVED_NOW_FUTURE_NEGATIVE_CONTROL",
+      "cast": {
+        "year": 1984,
+        "month": 12,
+        "day": 15,
+        "hour": 0,
+        "gender": 1
+      },
+      "expectedFrozenCore": "UNRESOLVED",
+      "expectedF5S1Core": "UNRESOLVED",
+      "expectedPostErshaRuling": "DOES_NOT_APPLY",
+      "calendarCertainty": "COMPUTED",
+      "observed": {
+        "birthStem": "Giáp",
+        "yearBranch": "Tí",
+        "menhBranch": "Tí",
+        "menhMajors": [
+          "tu_vi"
+        ],
+        "menhStarsCount": 7,
+        "tuViInMenh": true
+      }
+    }
+  ]
+}

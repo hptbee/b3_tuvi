@@ -1,0 +1,77 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI3",
+  "reviewedDigest": "7d28d9565ce18e23e9c804c8c67b3898ef18b567c5d5ae49c38c2caa28974454",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-20T12:07:47Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Target clause J2-367[135..160] (丙戊生人，命坐辰戌丑未，與紫微同垣或對居，富貴不小) and all cited adjacent/peer lines (J2-366, J2-367, J2-372, J2-378, J2-379, J2-382) are faithfully paraphrased without invention or lengthy verbatim copying.",
+          "locator": "definition.clause"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "AST condition encodes exact source predicates (Phá Quân at Mệnh, branches Thìn/Tuất/Sửu/Mùi [5,11,2,8], birth stems Bính/Mậu, co-located or opposite Tử Vi) with exclusion null; conditionVi accurately explains the Sửu/Mùi co-location vs Thìn/Tuất opposition geometry and notes the absence of sex, brightness, or Tứ Hóa conditions.",
+          "locator": "definition.condition"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "In the parenthetical summary of peer verse J2-379 (不見傷殘定壽夭), exclusionVi writes 'không thương tàn cũng lo chết yểu', slightly softening modal '定' to 'lo' while explicitly preserving both severe outcomes ('thương tàn' and 'chết yểu') without topic euphemism under Rule G framing.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "exclusionVi introduces 'ba lời bất lợi cùng mục' followed by three semicolon-delimited items whose third item pairs two distinct verses (J2-378 male opening line and J2-382 female verse); all four clauses are stated explicitly in full immediately after the colon with natural, clean Vietnamese and zero Han, raw-ID, or markup leaks.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Open classical clause-boundary/hãm-palace attachment for J2-367 tứ sát, intra-section tension with Văn Khúc (DSP-61), J2-379 Thân-palace condition threshold (including Liêm Trinh always in tam hợp at Sửu/Mùi), open SCOPE-1 boundaries of J2-378/J2-382, and corroborating table line J2-372 are all disclosed neutrally without quoting unreleased peer prose.",
+          "locator": "publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved under b3-release-policy/3 and b3-ai-editorial-rubric/1. Clean-slate r2 unit P2M3:pha_quan:menh:27 accurately translates J2-367 (Bính/Mậu birth stems, Phá Quân at Mệnh in Thìn/Tuất/Sửu/Mùi co-located or opposite Tử Vi: giàu sang không nhỏ), encodes exact source-stated AST predicates, preserves primary favourable polarity and all adverse intra-section peer disclosures without softening or topic censorship (OD-INTERP-01/02), complies strictly with Rule G, maps all eight editorial fields cleanly in sentenceMap, and keeps sourceAuthentication and rights UNRESOLVED.",
+  "provenanceEvidence": "Independent Antigravity subagent session conversation://1aa8e4cd-a947-4ac3-8125-6bf88c10c54d (profile carbon-high-editorial, model gemini-4-carbon-high, tier default, b3-release-policy/3, rubric b3-ai-editorial-rubric/1) reviewed read-only canonical bundle .b3/ai-review/v3/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI3.json (bundleSha256 f729c90caa9841b133276fabeddb7c3c33098def1951bc74f4d1c6ad4789df92) from PR #1108 snapshot 4bcc36aa6e2a1803106aa5d2bab1cadac44fae89 at contentDigest 7d28d9565ce18e23e9c804c8c67b3898ef18b567c5d5ae49c38c2caa28974454.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

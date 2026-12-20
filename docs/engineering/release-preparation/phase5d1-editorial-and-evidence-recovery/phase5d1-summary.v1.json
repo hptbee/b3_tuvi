@@ -1,0 +1,77 @@
+{
+  "schema": "b3.phase5d1-summary/1",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "ownerAuthorized": false,
+  "releaseAuthorized": false,
+  "isPermissionToPublish": false,
+  "claimedReleasedDelta": 0,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "winner": null,
+  "netting": false,
+  "scoring": "NONE",
+  "baseOriginMainSha": "0dd9ba838ad013291384ea3d84c1ee8e3675185d",
+  "readOnlyDependencyPr": 1108,
+  "readOnlyDependencyPrSha": "4bcc36aa6e2a1803106aa5d2bab1cadac44fae89",
+  "branch": "anti1/phase5d1-editorial-evidence-recovery",
+  "metrics": {
+    "ws1": {
+      "totalReviewed": 10,
+      "approved": 8,
+      "rejected": 2,
+      "reviewBlocked": 0,
+      "isolatedReplayReleased": 7,
+      "isolatedReplayWithheld": 3,
+      "isolatedReplayBuiltTotals": {
+        "total": 1255,
+        "released": 1243,
+        "withheld": 12
+      },
+      "splitSiblingGateHoldUnit": "P2:huu_bat:menh:2 (TIER1_SPLIT_SIBLING_NOT_RELEASED because P2:huu_bat:menh:3 is AI_REJECTED)"
+    },
+    "ws2": {
+      "verdict": "VALID_PENDING_GOVERNED_ACTIVATION",
+      "blockingFindingsCount": 0,
+      "witnesses": 6
+    },
+    "ws3": {
+      "totalCells": 5,
+      "keepDerivedNoNewDirectSource": 2,
+      "candidateJ1ContractRequired": 3,
+      "readyForAuthoringToday": 0,
+      "reciprocalJ2PairsAlreadyReleased": "6/12",
+      "liveWitnessesVerified": 18
+    },
+    "ws4": {
+      "totalCells": 34,
+      "verified": 0,
+      "disputed": 0,
+      "insufficient": 33,
+      "blocked": 1,
+      "readyForSeparateGovernedAuthoring": 0,
+      "witnessLiveCastsVerified": 68
+    },
+    "ws5": {
+      "bugsUncovered": 5,
+      "contestedFormations": 6,
+      "lifecycleSpecs": 12,
+      "baselineWitnesses": 33,
+      "adversarialCounterexamples": 14
+    }
+  },
+  "artifactPins": {
+    "ws1-editorial-clearance.v1.json": "802cc923c07b15aef911900a22b126f82c5a952c57d32bc6194eb6993e5362c1",
+    "ws2-wave2-f5-s1-review.v1.json": "84370d78f5fc44335e053cada8e1c2aa0166b65f6e401f398f62c73a7ecfb82e",
+    "ws3-major5-classical-research.v1.json": "179c69fbe002de96b6022887fd690c3289b5f90a9cf9e4b532ccd8d0246b91c1",
+    "ws4-supporting34-source-recovery.v1.json": "67b83cfb20bc5bb691e43b13e011bf43db4f14aef082680b46ced8f0d626c81f",
+    "ws5-formations-and-lifecycle-audit.v1.json": "b9778e50e37ed2c5026af446d9da5f08f59a3afb250de29c76be8e53bd646432",
+    "evidence-manifest.v1.json": "5831944bde34bb2605b73274c9cbbc7a4326ce15b189e5b72a0c0c7381073f27"
+  },
+  "zeroOverlapWithPr1108": true,
+  "packageSha256": "5b47b01fc8c22ccf8ac242599cf2f647b8b3ae9b6d44c15610702ef0bc41eaf6"
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6aHV1X2JhdDptZW5oOjI",
+  "reviewedDigest": "83a1fe883c29d35fd1c1888712397ec390d63fc3c4b28f3c0529f42e2fd98a5e",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-20T12:02:58Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved under b3-release-policy/3 and b3-ai-editorial-rubric/1. Unit P2:huu_bat:menh:2 (digest 83a1fe883c29d35fd1c1888712397ec390d63fc3c4b28f3c0529f42e2fd98a5e) faithfully translates Toan Thu Juan 2 line 430 under the line 429 male-natal heading, matches its AST conditions and exclusions (huu_bat at natal Menh, male chart, supset_ji verb gia, and hoi exclusions for hoa_tinh, kinh_duong, da_la, and cross-profile hoa_ky), preserves favourable polarity and traditional weight, discloses unresolved zone/set/Tu Hoa boundaries neutrally without quoting unreleased peers, obeys Rule G, and keeps sourceAuthentication and rights UNRESOLVED with canonical disclosure.",
+  "provenanceEvidence": "Independent Antigravity subagent session conversation://e7213eff-8956-4ce5-a633-835562b615b3 (profile carbon-high-editorial, model gemini-4-carbon-high, tier default, b3-release-policy/3, rubric b3-ai-editorial-rubric/1) reviewed read-only canonical bundle .b3/ai-review/v3/v3u-UDI6aHV1X2JhdDptZW5oOjI.json (bundleSha256 d716177d9bdd47f5b8d691aa826599f19ce48b0a227fe75819886a3d7e626c2f) from PR #1108 snapshot 4bcc36aa6e2a1803106aa5d2bab1cadac44fae89 at contentDigest 83a1fe883c29d35fd1c1888712397ec390d63fc3c4b28f3c0529f42e2fd98a5e.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

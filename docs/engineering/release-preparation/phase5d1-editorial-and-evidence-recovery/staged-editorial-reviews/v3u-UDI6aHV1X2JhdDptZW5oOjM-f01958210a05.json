@@ -1,0 +1,70 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6aHV1X2JhdDptZW5oOjM",
+  "reviewedDigest": "f01958210a0521847122f3e704a7b6fb44ede61128c878320c72ab7ade6a50cd",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-20T12:03:03Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "publicContent.paragraphs[0] ('tuy mang bệnh tật hoặc thương tật nhẹ') and publicContent.sourceExplanationVi / editorial.detailVi ('vế luận mang tật nhẹ để giải trừ tai họa') add the unsupported degree qualifier 'nhẹ' (and 'hoặc thương tật' in paragraphs[0]) to J2:431 '須知帶疾免災兇'. Line 431 states only '帶疾' (mang bệnh tật / mang tật) with no character meaning 'nhẹ' (輕/微/小) and no '傷'; the adjacent prose line J2:428 ('惟有斑痕暗痣或傷殘帶疾') applies to a different condition and pairs '帶疾' with '傷殘' (crippling injury), not minor injury.",
+          "locator": "publicContent.paragraphs[0]; editorialDefinition.editorial.detailVi; citations:TT3-HUU_BAT-MENH-L431-CLAUSE"
+        },
+        {
+          "severity": "LOW",
+          "text": "publicContent.paragraphs[1] paraphrases the unencoded first limb '若還殺湊主常庸' as 'sát tinh tụ hội khiến công danh tầm thường', narrowing '主常庸' (general ordinariness/mediocrity of personhood or life station, 'chủ bình thường, tầm thường') specifically to career/officialdom ('công danh').",
+          "locator": "publicContent.paragraphs[1]; citations:TT3-HUU_BAT-MENH-L431-CLAUSE"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Although polarity 'mixed' (valence 'MIXED') properly captures '帶疾免災兇', rendering '帶疾' as 'mang bệnh tật hoặc thương tật nhẹ' in paragraphs[0] and 'mang tật nhẹ' in sourceExplanationVi/detailVi softens and weakens the adverse health component contrary to OD-INTERP-02 and INTERPRETATION_EDITORIAL_POLICY.md Rules A and H.",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "All served Vietnamese strings have accurate diacritics, appropriate classical terminology, and zero Han characters, raw IDs, snake_case, or markup leaks; however, detailVi sentence 2 ('thì vế luận mang tật nhẹ để giải trừ tai họa kích hoạt') places 'kích hoạt' immediately after 'tai họa', creating momentary attachment ambiguity.",
+          "locator": "editorialDefinition.editorial.detailVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected under b3-ai-editorial-rubric/1 due to source_fidelity and polarity_preservation defects: paragraphs[0] and detailVi/sourceExplanationVi attenuate J2:431 '帶疾' ('須知帶疾免災兇') into 'mang bệnh tật hoặc thương tật nhẹ' / 'mang tật nhẹ', inventing a 'nhẹ' severity cap (and 'thương tật') absent from the cited clause and softening an adverse health reading contrary to OD-INTERP-02 (with a minor narrowing of '主常庸' to 'công danh tầm thường' in paragraphs[1]). AST conditions (male natal chart, Hữu Bật at Mệnh, >=2 of Kình Dương/Đà La/Địa Không/Địa Kiếp in tam hợp Mệnh with 1-star UNRESOLVED), gap disclosures, Rule G framing, sentenceMap integrity, and provenance/rights constraints all pass.",
+  "provenanceEvidence": "Independent Antigravity subagent session conversation://3f5c913c-3bf3-4d65-bf4c-8719f1223e4b (profile carbon-high-editorial, model gemini-4-carbon-high, tier default, b3-release-policy/3, rubric b3-ai-editorial-rubric/1) reviewed read-only canonical bundle .b3/ai-review/v3/v3u-UDI6aHV1X2JhdDptZW5oOjM.json (bundleSha256 878ddfd042a235a5c6ae8ac68a93d92af2baa63cb2475d374189a978ebea0987) from PR #1108 snapshot 4bcc36aa6e2a1803106aa5d2bab1cadac44fae89 at contentDigest f01958210a0521847122f3e704a7b6fb44ede61128c878320c72ab7ade6a50cd.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

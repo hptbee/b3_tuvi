@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGFfcGh1Om5vX2JvYzoy",
+  "reviewedDigest": "645921e95a6c6ae5bced9b8352523b5bebeeef982224ccbd0096b36d2355e156",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-20T12:05:12Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The closing sentence of conditionVi scopes its Tứ Hóa L-10 short-circuit explanation to Hóa Kỵ at Nô Bộc (the co-located MATCH condition in sentence 1); when none of the eight sát/hao stars occupies Nô Bộc or its opposite palace and all five tables agree Hóa Kỵ is absent from Nô Bộc, a five-table disagreement over Hóa Kỵ in the opposite palace also evaluates to UNRESOLVED via the opposite(no_boc, [\"hoa_ky\"]) guard, which is already covered under exclusionVi and never affects MATCH serving.",
+          "locator": "publicContent.conditionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved under b3-release-policy/3: P2:ta_phu:no_boc:2 faithfully encodes and paraphrases Tử Vi Đẩu Số Toàn Thư juan 2 line 729 limb 2 (Tả Phù in Nô Bộc adding Lục Sát, Đại/Tiểu Hao, or Hóa Kỵ -> quay lưng phản chủ, khó chiêu mộ) with exact adverse polarity, aligned AST conditions and opposite-palace UNRESOLVED guards, neutral disclosures of open Limb 1 brightness scope and Hao/Tứ Hóa school conventions, Rule G framing, and unresolved source authentication and rights.",
+  "provenanceEvidence": "Independent Antigravity subagent session conversation://d27cfe33-7537-4dd8-967d-d142f773071e (profile carbon-high-editorial, model gemini-4-carbon-high, tier default, b3-release-policy/3, rubric b3-ai-editorial-rubric/1) reviewed read-only canonical bundle .b3/ai-review/v3/v3u-UDI6dGFfcGh1Om5vX2JvYzoy.json (bundleSha256 181ec69922268ca25f31fb5508e8d70b220912e43dfb8b94d66e2dec4b98a22b) from PR #1108 snapshot 4bcc36aa6e2a1803106aa5d2bab1cadac44fae89 at contentDigest 645921e95a6c6ae5bced9b8352523b5bebeeef982224ccbd0096b36d2355e156.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

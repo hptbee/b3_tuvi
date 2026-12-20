@@ -1,0 +1,227 @@
+{
+  "schema": "b3.phase5d1-evidence-manifest/1",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "ownerAuthorized": false,
+  "releaseAuthorized": false,
+  "isPermissionToPublish": false,
+  "claimedReleasedDelta": 0,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "winner": null,
+  "netting": false,
+  "scoring": "NONE",
+  "baseOriginMainSha": "0dd9ba838ad013291384ea3d84c1ee8e3675185d",
+  "readOnlyDependencyPr": 1108,
+  "readOnlyDependencyPrSha": "4bcc36aa6e2a1803106aa5d2bab1cadac44fae89",
+  "branch": "anti1/phase5d1-editorial-evidence-recovery",
+  "independentSessionLog": {
+    "ws1_editorialReviewers10": [
+      {
+        "unitId": "P2:huu_bat:menh:2",
+        "role": "carbon-high-editorial",
+        "model": "gemini-4-carbon-high",
+        "conversationId": "e7213eff-8956-4ce5-a633-835562b615b3"
+      },
+      {
+        "unitId": "P2:huu_bat:menh:3",
+        "role": "carbon-high-editorial",
+        "model": "gemini-4-carbon-high",
+        "conversationId": "3f5c913c-3bf3-4d65-bf4c-8719f1223e4b"
+      },
+      {
+        "unitId": "P2:ta_phu:no_boc:2",
+        "role": "carbon-high-editorial",
+        "model": "gemini-4-carbon-high",
+        "conversationId": "d27cfe33-7537-4dd8-967d-d142f773071e"
+      },
+      {
+        "unitId": "P2:that_sat:quan_loc:1",
+        "role": "carbon-high-editorial",
+        "model": "gemini-4-carbon-high",
+        "conversationId": "0927ae22-2bda-4843-b455-b0ef614472eb"
+      },
+      {
+        "unitId": "P2:thai_am:quan_loc:1",
+        "role": "carbon-high-editorial",
+        "model": "gemini-4-carbon-high",
+        "conversationId": "58d5c12e-0374-4dba-8490-6230218f8fcd"
+      },
+      {
+        "unitId": "P2M3:pha_quan:menh:25",
+        "role": "carbon-high-editorial",
+        "model": "gemini-4-carbon-high",
+        "conversationId": "52afb424-a93a-4a1f-b150-95a48c36941d"
+      },
+      {
+        "unitId": "P2M3:pha_quan:menh:26",
+        "role": "carbon-high-editorial",
+        "model": "gemini-4-carbon-high",
+        "conversationId": "feb79bb1-ae40-4dd0-ae3b-53a5a54e809c"
+      },
+      {
+        "unitId": "P2M3:pha_quan:menh:27",
+        "role": "carbon-high-editorial",
+        "model": "gemini-4-carbon-high",
+        "conversationId": "1aa8e4cd-a947-4ac3-8125-6bf88c10c54d"
+      },
+      {
+        "unitId": "P2M3:pha_quan:menh:28",
+        "role": "carbon-high-editorial",
+        "model": "gemini-4-carbon-high",
+        "conversationId": "c2498bbe-a24e-478e-83fd-8d9e10a3808f"
+      },
+      {
+        "unitId": "P2M3:pha_quan:menh:29",
+        "role": "carbon-high-editorial",
+        "model": "gemini-4-carbon-high",
+        "conversationId": "00e884b7-23f9-4fad-95b8-49ac1abce4cd"
+      }
+    ],
+    "ws2_f5s1Reviewer": {
+      "role": "independent-reviewer",
+      "model": "gemini-4-carbon-high",
+      "conversationId": "e71497c0-7f9d-499c-a09c-655ca059c178"
+    },
+    "ws3_major5": {
+      "researcherId": "4b53b770-51c3-4cb1-8b3c-63cd57d6f292",
+      "verifierId": "aec0bde6-ffe9-413d-9484-ba301ccc91fd",
+      "separated": true,
+      "verdict": "VERIFIED"
+    },
+    "ws4_supporting34": {
+      "researcherAId": "b4b2428b-f05d-4bd7-aba9-a13f593d21e1",
+      "researcherBId": "f877aff1-bded-4adb-8d9c-ebb6972aa4b0",
+      "verifierId": "e2767d04-d328-4b1c-9428-6cf929d1c498",
+      "separated": true,
+      "verdict": "VERIFIED"
+    },
+    "ws5_formationsLifecycle": {
+      "auditorId": "092c6feb-3a13-40ed-9691-6db9e6b4107f",
+      "model": "gemini-4-carbon-high"
+    }
+  },
+  "pinnedRepoInputs": [
+    {
+      "path": "docs/knowledge/releases/ai-reviewers.json",
+      "lfSha256": "8ee8fb173ad286d1a2bd6dc03356ba633a8f96c46904c63b258b7d8a3444471a"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/wave2-overlay-successors.v1.json",
+      "lfSha256": "517a660b6d02a6c58709b756a7b48de41504e8c9d35125329012a6936546cefa"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/reviewed-registry-pins.v1.json",
+      "lfSha256": "344060df856cf3a73b624e9706bfa48eea2baee8ae57b222796e28452b1b426d"
+    },
+    {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "lfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt",
+      "lfSha256": "cba30372363c78feb47803cfb042e16906e0c492dc331e610c61ec6b18241ae6"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-11/qa-tham_lang-excerpt.txt",
+      "lfSha256": "cbfdd890129bf32c0ba913c44eae34a657824f0354efbf5774ca233589f7e52d"
+    },
+    {
+      "path": "docs/engineering/release-preparation/thien-luong-tat-ach-j1/README.md",
+      "lfSha256": "e638338fb7b16a4108af9fb001397be8f544656113a2b14452024e874ae4475a"
+    },
+    {
+      "path": "docs/engineering/release-preparation/phase4-deep-star-palace-reassessment/phase4-derived-cell-reassessment.v1.json",
+      "lfSha256": "0072d98c66cddf63a1d3e08d448b552dbc1f6f2bda956232fc5d4ce706ca7589"
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave18-wave3-expansion/supporting-wave18-wave3-expansion.v1.json",
+      "lfSha256": "fab473dd1a47a0209b69a393ccbbc064d521754b2f1f9ce36b69e6e359d292ac"
+    },
+    {
+      "path": "docs/engineering/release-preparation/phase5c-domain-editorial-and-lifecycle/lifecycle-deep-semantics.v1.json",
+      "lfSha256": "0a3ac5bc30adf7c5e8aad13577385e8edeaeb34c7886b820ab924532d64fb29f"
+    }
+  ],
+  "packageArtifacts": [
+    {
+      "rel": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/ws1-editorial-clearance.v1.json",
+      "sha256": "802cc923c07b15aef911900a22b126f82c5a952c57d32bc6194eb6993e5362c1",
+      "bytes": 23952
+    },
+    {
+      "rel": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/ws2-wave2-f5-s1-review.v1.json",
+      "sha256": "84370d78f5fc44335e053cada8e1c2aa0166b65f6e401f398f62c73a7ecfb82e",
+      "bytes": 9811
+    },
+    {
+      "rel": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/ws3-major5-classical-research.v1.json",
+      "sha256": "179c69fbe002de96b6022887fd690c3289b5f90a9cf9e4b532ccd8d0246b91c1",
+      "bytes": 29384
+    },
+    {
+      "rel": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/ws4-supporting34-source-recovery.v1.json",
+      "sha256": "67b83cfb20bc5bb691e43b13e011bf43db4f14aef082680b46ced8f0d626c81f",
+      "bytes": 64178
+    },
+    {
+      "rel": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/ws5-formations-and-lifecycle-audit.v1.json",
+      "sha256": "b9778e50e37ed2c5026af446d9da5f08f59a3afb250de29c76be8e53bd646432",
+      "bytes": 27110
+    },
+    {
+      "rel": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/staged-editorial-reviews/v3u-UDI6aHV1X2JhdDptZW5oOjI-83a1fe883c29.json",
+      "sha256": "dd3f1ce274f6a197349f8b663b5b75098aedb4a230c25633d8c0381c772d76f7",
+      "bytes": 2350
+    },
+    {
+      "rel": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/staged-editorial-reviews/v3u-UDI6aHV1X2JhdDptZW5oOjM-f01958210a05.json",
+      "sha256": "70f88cade24a415f334fb3228cf43afabba227f0e9d42798d3fb2169b4622b6b",
+      "bytes": 4800
+    },
+    {
+      "rel": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/staged-editorial-reviews/v3u-UDI6dGFfcGh1Om5vX2JvYzoy-645921e95a6c.json",
+      "sha256": "bcf2670148a75bfc5664aa10e2e27a46ddebfdeb005d5f4e979eddbd2913c2b5",
+      "bytes": 2843
+    },
+    {
+      "rel": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/staged-editorial-reviews/v3u-UDI6dGhhdF9zYXQ6cXVhbl9sb2M6MQ-d94afc5739bb.json",
+      "sha256": "ea2199e200bec0781f81258bd2969b06ff90f1ddfb6b112eeecb6ef7b5e2c626",
+      "bytes": 2100
+    },
+    {
+      "rel": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/staged-editorial-reviews/v3u-UDI6dGhhaV9hbTpxdWFuX2xvYzox-e9f1c7cfc5cb.json",
+      "sha256": "c4e9be1296a4ea6e9ca217d189e3de63d71b790dbfb99bf241dc7df6d2fccd83",
+      "bytes": 2431
+    },
+    {
+      "rel": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/staged-editorial-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI1-ccab0728e191.json",
+      "sha256": "bf19ad3a74b4c8389a16a427b6b745e7d0d1a1bafa6dca63cc03fada1e7bdbe0",
+      "bytes": 2714
+    },
+    {
+      "rel": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/staged-editorial-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI2-cc4ddb6d9d0a.json",
+      "sha256": "6e72ec4843d8a94e864fcec45c4d05b72db553424c9a4adee63f6b9d1e995d2c",
+      "bytes": 2567
+    },
+    {
+      "rel": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/staged-editorial-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI3-7d28d9565ce1.json",
+      "sha256": "b98b84438d51af068715a27f9f4634948eee9ec8aebbf61f769acb2b59034761",
+      "bytes": 4556
+    },
+    {
+      "rel": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/staged-editorial-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI4-55f913b6ff83.json",
+      "sha256": "191ab5b1d2745f9f526b976d2138c7a5436aac98eef7f8d587cb38ab68c52091",
+      "bytes": 7420
+    },
+    {
+      "rel": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/staged-editorial-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI5-fa6f3d2a4a68.json",
+      "sha256": "9ff7179d231febf531216772daef544a48171ab03b7c1a11dc66620f53dc8783",
+      "bytes": 4836
+    }
+  ]
+}
