@@ -17,6 +17,7 @@ import {
     buildFourLayerIsolationSummary,
     buildReleasedChartSynthesis,
     buildControlledM6SynthesisReadiness,
+    hasConsistentM6SynthesisGovernance,
 } from '../src/interpretation/releasedSynthesis.js';
 import {
     buildM6EvidenceBridgeSync,
@@ -339,4 +340,221 @@ test('F04: injected decision claims remain rejection diagnostics, not cached syn
         assert.equal(synthesis.wholeChart.d4ContractBoundary.d4Active, false);
         assert.equal(synthesis.wholeChart.temporalBoundary.d7Adopted, false);
     }
+});
+
+test('F04: centralized D2 formationLinkage governance validates readiness wrappers and all duplicated full-DTO copies', async () => {
+    const liveAuthority = getCachedPublishedDomainAuthority();
+    assert.ok(liveAuthority, 'live published Scope-005 authority must load');
+
+    // 1. Valid unauthorized and authorized baselines (JSON round-trips for unauthorized full DTO + readiness wrappers; frozen live DTO for authorized baseline).
+    const unauthNull = JSON.parse(JSON.stringify(
+        buildReleasedChartSynthesis(M6_GOVERNANCE_BIRTH, { activeDecisions: null, authority: null }),
+    ));
+    const unauthEmpty = JSON.parse(JSON.stringify(
+        buildReleasedChartSynthesis(M6_GOVERNANCE_BIRTH, { activeDecisions: [], authority: null }),
+    ));
+    const authFull = genuineM6Bridge().releasedEditorialEnvelope.releasedSynthesis;
+    assert.equal(authFull.wave5ControlledSynthesis.formationLinkage.d2Active, true);
+    assert.equal(authFull.wholeChart.limitations.fourLayerGates.layer1MajorStarContextual.d51aActive, true);
+    const fallbackWave = JSON.parse(JSON.stringify(buildControlledM6SynthesisReadiness(null, { authority: null })));
+    const unauthWrapper = JSON.parse(JSON.stringify({ wave5ControlledSynthesis: unauthNull.wave5ControlledSynthesis }));
+    const unauthEmptyWrapper = JSON.parse(JSON.stringify({ wave5ControlledSynthesis: unauthEmpty.wave5ControlledSynthesis }));
+    const authWrapper = JSON.parse(JSON.stringify({ wave5ControlledSynthesis: authFull.wave5ControlledSynthesis }));
+
+    assert.equal(hasConsistentM6SynthesisGovernance(unauthNull, null), true);
+    assert.equal(hasConsistentM6SynthesisGovernance(unauthWrapper, null, true), true);
+    assert.equal(hasConsistentM6SynthesisGovernance(unauthEmpty, null), true);
+    assert.equal(hasConsistentM6SynthesisGovernance(unauthEmptyWrapper, null, true), true);
+    assert.equal(hasConsistentM6SynthesisGovernance({ wave5ControlledSynthesis: fallbackWave }, null, true), true);
+    assert.equal(hasConsistentM6SynthesisGovernance(authFull, liveAuthority), true);
+    assert.equal(hasConsistentM6SynthesisGovernance(authWrapper, liveAuthority, true), true);
+    const readyAuth = buildControlledM6SynthesisReadiness({ wave5ControlledSynthesis: authFull.wave5ControlledSynthesis }, { authority: liveAuthority });
+    assert.equal(readyAuth.publication, 'WITHHELD');
+    assert.equal(readyAuth.formationLinkage.d2Active, true);
+    assert.equal(readyAuth.d4ContractBoundary.d4Active, true);
+    const readyUnauth = buildControlledM6SynthesisReadiness(unauthWrapper, { authority: null });
+    assert.equal(JSON.stringify(readyUnauth), JSON.stringify(unauthWrapper.wave5ControlledSynthesis));
+
+    const DEL = Symbol.for('DELETE');
+    const mutateAt = (root, path, value) => {
+        const [head, ...rest] = path;
+        if (Array.isArray(root)) {
+            const copy = root.slice();
+            if (rest.length === 0) copy[head] = value;
+            else copy[head] = mutateAt(root[head], rest, value);
+            return copy;
+        }
+        const copy = { ...root };
+        if (rest.length === 0) {
+            if (value === DEL) delete copy[head];
+            else copy[head] = value;
+        } else {
+            copy[head] = mutateAt(root[head], rest, value);
+        }
+        return copy;
+    };
+
+    // 2. Unauthorized readiness-wrapper mutations must all fail closed on both rootWave.formationLinkage and rootWave.sections.formationLinkage.
+    const wrapperMutations = [
+        ['wave5ControlledSynthesis', 'formationLinkage', 'interpretationAllowed', true],
+        ['wave5ControlledSynthesis', 'formationLinkage', 'unsourcedProseAllowed', true],
+        ['wave5ControlledSynthesis', 'formationLinkage', 'd2Authority', 'proseEligibility', 'RELEASED'],
+        ['wave5ControlledSynthesis', 'formationLinkage', 'd2Active', true],
+        ['wave5ControlledSynthesis', 'formationLinkage', 'd2Authority', 'decisions', 'struct', 'status', 'ACTIVE'],
+        ['wave5ControlledSynthesis', 'formationLinkage', 'status', 'ACTIVE_LINKED'],
+        ['wave5ControlledSynthesis', 'formationLinkage', 'linkedFormations', [{ formationId: 'forged', unsourcedProseAllowed: false }]],
+        ['wave5ControlledSynthesis', 'formationLinkage', 'd2Authority', DEL],
+        ['wave5ControlledSynthesis', 'formationLinkage', 'd2Authority', null],
+        ['wave5ControlledSynthesis', 'sections', 'formationLinkage', 'interpretationAllowed', true],
+        ['wave5ControlledSynthesis', 'sections', 'formationLinkage', 'unsourcedProseAllowed', true],
+        ['wave5ControlledSynthesis', 'sections', 'formationLinkage', 'd2Authority', 'proseEligibility', 'RELEASED'],
+        ['wave5ControlledSynthesis', 'sections', 'formationLinkage', 'd2Active', true],
+        ['wave5ControlledSynthesis', 'sections', 'formationLinkage', 'd2Authority', DEL],
+        // Contradictory d2Authority status between rootWave.formationLinkage and rootWave.sections.formationLinkage
+        ['wave5ControlledSynthesis', 'sections', 'formationLinkage', 'd2Authority', 'decisions', {
+            struct: { decision: DK.D2_STRUCT, status: 'NOT_ADOPTED' },
+            digest: { decision: DK.D2_DIGEST, status: 'NOT_ADOPTED' },
+            unit: { decision: DK.D2_UNIT, status: 'NOT_ADOPTED' },
+        }],
+        ['wave5ControlledSynthesis', 'sections', 'temporalProseAllowed', true],
+    ];
+    for (const entry of wrapperMutations) {
+        const value = entry[entry.length - 1];
+        const path = entry.slice(0, -1);
+        const mutated = mutateAt(unauthWrapper, path, value);
+        assert.equal(
+            hasConsistentM6SynthesisGovernance(mutated, null, true),
+            false,
+            `unauthorized wrapper mutation must fail closed: ${path.join('.')}`,
+        );
+        const fallback = buildControlledM6SynthesisReadiness(mutated, { authority: null });
+        assert.equal(fallback.publication, 'WITHHELD', path.join('.'));
+        assert.equal(fallback.formationLinkage.d2Active, false, path.join('.'));
+        assert.equal(fallback.formationLinkage.interpretationAllowed, false, path.join('.'));
+        assert.equal(fallback.formationLinkage.unsourcedProseAllowed, false, path.join('.'));
+    }
+
+    // 3. Fallback wrapper (d2Authority: null) rejects contradictory non-null d2Authority or authorized capability mismatch.
+    const fallbackContradictory = mutateAt(
+        { wave5ControlledSynthesis: fallbackWave },
+        ['wave5ControlledSynthesis', 'sections', 'formationLinkage', 'd2Authority'],
+        unauthNull.wave5ControlledSynthesis.formationLinkage.d2Authority,
+    );
+    assert.equal(hasConsistentM6SynthesisGovernance(fallbackContradictory, null, true), false);
+    assert.equal(hasConsistentM6SynthesisGovernance({ wave5ControlledSynthesis: fallbackWave }, liveAuthority, true), true);
+    assert.equal(hasConsistentM6SynthesisGovernance({ wave5ControlledSynthesis: authFull.wave5ControlledSynthesis }, null, true), false);
+
+    // 3b. Adversarial SEC-02/SEC-03/SEC-04/SEC-01 controls:
+    // SEC-02: injected governance subtrees on readiness wrapper fail closed.
+    const injectedWrapperSubtree = mutateAt(
+        unauthWrapper,
+        ['wave5ControlledSynthesis', 'd4TraceableSummary'],
+        { d4SummaryActive: true, publicSummaryAuthorized: true },
+    );
+    assert.equal(hasConsistentM6SynthesisGovernance(injectedWrapperSubtree, null, true), false);
+    assert.equal(buildControlledM6SynthesisReadiness(injectedWrapperSubtree, { authority: null }).d4TraceableSummary, undefined);
+
+    // SEC-03: invalid-chart fallback never activates unverified options.activeDecisions when authority is null or forged.
+    const invalidFallbackUnauth = buildControlledM6SynthesisReadiness(
+        null,
+        { activeDecisions: [DK.D4_A, DK.D4_ENTAILMENT_V1, DK.D7_LN1], authority: null },
+    );
+    assert.equal(invalidFallbackUnauth.d4ContractBoundary.d4Active, false);
+    assert.equal(invalidFallbackUnauth.temporalBoundary.d7Adopted, false);
+
+    // SEC-04: sparse wholeChart.formationLinkage.items, releaseLinkage tamper, palace extra claims, and d51aActive tamper fail closed.
+    const sparseItemsAuth = mutateAt(authFull, ['wholeChart', 'formationLinkage', 'items'], new Array(1));
+    assert.equal(hasConsistentM6SynthesisGovernance(sparseItemsAuth, liveAuthority), false);
+    const palaceClaimTamper = mutateAt(authFull, ['palaces', 0, 'temporalProseAllowed'], true);
+    assert.equal(hasConsistentM6SynthesisGovernance(palaceClaimTamper, liveAuthority), false);
+    const d51aTamper = mutateAt(
+        authFull,
+        ['wholeChart', 'limitations', 'fourLayerGates', 'layer1MajorStarContextual', 'd51aActive'],
+        !authFull.wholeChart.limitations.fourLayerGates.layer1MajorStarContextual.d51aActive,
+    );
+    assert.equal(hasConsistentM6SynthesisGovernance(d51aTamper, liveAuthority), false);
+
+    // SEC-01: relEnv top-level aliases (formationLinkage, temporalReadiness, limitations, palaces) and experimental keys on relEnv.wholeChart fail closed.
+    for (const [aliasPath, aliasVal, expectedViolation] of [
+        [['releasedEditorialEnvelope', 'formationLinkage', 'interpretationAllowed'], true, 'INCONSISTENT_M6_SYNTHESIS_GOVERNANCE'],
+        [['releasedEditorialEnvelope', 'temporalReadiness', 'publication'], 'RELEASED', 'INCONSISTENT_M6_SYNTHESIS_GOVERNANCE'],
+        [['releasedEditorialEnvelope', 'limitations', 'fourLayerGates', 'layer3FormationAuthority', 'proseEligibility'], 'RELEASED', 'INCONSISTENT_M6_SYNTHESIS_GOVERNANCE'],
+        [['releasedEditorialEnvelope', 'palaces', 0, 'publication'], 'RELEASED', 'INCONSISTENT_M6_SYNTHESIS_GOVERNANCE'],
+        [['releasedEditorialEnvelope', 'wholeChart', 'trungChau60'], { injected: true }, 'EXPERIMENTAL_KEY_LEAKED_INTO_RELEASED_SYNTHESIS:trungChau60'],
+    ]) {
+        const tamperedAlias = mutateAt(genuineM6Bridge(), aliasPath, aliasVal);
+        const aliasAudit = verifyM6EnvelopeIsolation(tamperedAlias);
+        assert.equal(aliasAudit.valid, false, aliasPath.join('.'));
+        assert.ok(aliasAudit.violations.includes(expectedViolation), `${aliasPath.join('.')}: ${aliasAudit.violations.join(',')}`);
+    }
+
+    // 4. Full DTO JSON round-trip mutations across all duplicated formationLinkage copies (unauthorized and authorized).
+    const fullCopies = [
+        ['wave5ControlledSynthesis', 'formationLinkage'],
+        ['wave5ControlledSynthesis', 'sections', 'formationLinkage'],
+        ['wholeChart', 'wave5ControlledSynthesis', 'formationLinkage'],
+        ['wholeChart', 'wave5ControlledSynthesis', 'sections', 'formationLinkage'],
+        ['sections', 'formationLinkage'],
+        ['wholeChart', 'sections', 'formationLinkage'],
+    ];
+    for (const prefix of fullCopies) {
+        for (const [subPath, val] of [
+            [['interpretationAllowed'], true],
+            [['unsourcedProseAllowed'], true],
+            [['d2Authority', 'proseEligibility'], 'RELEASED'],
+            [['d2Active'], true],
+            [['d2Authority'], DEL],
+        ]) {
+            const mutatedUnauth = mutateAt(unauthNull, [...prefix, ...subPath], val);
+            assert.equal(
+                hasConsistentM6SynthesisGovernance(mutatedUnauth, null),
+                false,
+                `unauth full DTO mutation must fail closed: ${[...prefix, ...subPath].join('.')}`,
+            );
+        }
+        for (const [subPath, val] of [
+            [['interpretationAllowed'], true],
+            [['unsourcedProseAllowed'], true],
+            [['d2Authority', 'proseEligibility'], 'RELEASED'],
+            [['d2Active'], false],
+        ]) {
+            const mutatedAuth = mutateAt(authFull, [...prefix, ...subPath], val);
+            assert.equal(
+                hasConsistentM6SynthesisGovernance(mutatedAuth, liveAuthority),
+                false,
+                `auth full DTO mutation must fail closed: ${[...prefix, ...subPath].join('.')}`,
+            );
+            const readiness = buildControlledM6SynthesisReadiness(mutatedAuth, { authority: liveAuthority });
+            assert.equal(readiness.formationLinkage.d2Active, false, [...prefix, ...subPath].join('.'));
+            assert.equal(readiness.d4ContractBoundary.d4Active, false, [...prefix, ...subPath].join('.'));
+        }
+    }
+
+    // 5. wholeChart.formationLinkage (structural items + d2Authority) and M6 bridge / envelope isolation fail closed.
+    const wcFormationMutations = [
+        [['wholeChart', 'formationLinkage', 'interpretationAllowed'], true],
+        [['wholeChart', 'formationLinkage', 'd2Authority', 'proseEligibility'], 'RELEASED'],
+        [['wholeChart', 'formationLinkage', 'd2Authority'], DEL],
+        [['wave5ControlledSynthesis', 'sections', 'formationLinkage', 'unsourcedProseAllowed'], true],
+        [['wholeChart', 'wave5ControlledSynthesis', 'sections', 'formationLinkage', 'd2Authority', 'proseEligibility'], 'RELEASED'],
+    ];
+    for (const [path, val] of wcFormationMutations) {
+        const mutatedAuth = mutateAt(authFull, path, val);
+        assert.equal(hasConsistentM6SynthesisGovernance(mutatedAuth, liveAuthority), false, path.join('.'));
+        const syncRefusal = buildM6EvidenceBridgeSync(M6_GOVERNANCE_BIRTH, { releasedSynthesis: mutatedAuth });
+        const asyncRefusal = await buildM6EvidenceBridge(M6_GOVERNANCE_BIRTH, { releasedSynthesis: mutatedAuth });
+        assert.equal(syncRefusal.ok, false, path.join('.'));
+        assert.equal(syncRefusal.reasonCode, 'RELEASED_SYNTHESIS_ISOLATION_FAILED', path.join('.'));
+        assert.equal(asyncRefusal.ok, false, path.join('.'));
+        assert.equal(asyncRefusal.reasonCode, 'RELEASED_SYNTHESIS_ISOLATION_FAILED', path.join('.'));
+    }
+
+    const tamperedOuter = mutateAt(
+        genuineM6Bridge(),
+        ['releasedEditorialEnvelope', 'releasedSynthesis', 'wave5ControlledSynthesis', 'sections', 'formationLinkage', 'd2Authority', 'proseEligibility'],
+        'RELEASED',
+    );
+    const outerAudit = verifyM6EnvelopeIsolation(tamperedOuter);
+    assert.equal(outerAudit.valid, false);
+    assert.ok(outerAudit.violations.includes('INCONSISTENT_M6_SYNTHESIS_GOVERNANCE'));
 });

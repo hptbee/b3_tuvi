@@ -2389,10 +2389,20 @@ export function verifyM6EnvelopeIsolation(bridgeReport) {
         rejectMultiPlateObservation: false,
         allowNonEnumerableData: true,
     })) {
+        const earlyViolations = ['INVALID_BRIDGE_REPORT_OBJECT'];
+        if (isPlainRecord(bridgeReport)) {
+            const relEnvProp = safeProp(bridgeReport, 'releasedEditorialEnvelope');
+            if (relEnvProp.ok && isPlainRecord(relEnvProp.value)) {
+                const synProp = safeProp(relEnvProp.value, 'releasedSynthesis');
+                if (synProp.ok && synProp.value && containsMultiPlateObservation(synProp.value)) {
+                    earlyViolations.push('MULTI_PLATE_OBSERVATION_LEAKED_INTO_RELEASED_SYNTHESIS');
+                }
+            }
+        }
         return deepFreezeAll({
             valid: false,
             isolated: false,
-            violations: Object.freeze(['INVALID_BRIDGE_REPORT_OBJECT']),
+            violations: Object.freeze(earlyViolations),
         });
     }
 
@@ -2442,18 +2452,34 @@ export function verifyM6EnvelopeIsolation(bridgeReport) {
             // The experimental hub can have caller-selected simulation options; they never
             // expand the published capability used to audit the separate released synthesis.
             const authority = getCachedPublishedDomainAuthority();
+            const relEnvAliasDiffers = relEnv.wholeChart !== syn.wholeChart
+                || relEnv.palaces !== syn.palaces
+                || relEnv.formationLinkage !== syn.wholeChart?.formationLinkage
+                || relEnv.temporalReadiness !== syn.wholeChart?.temporalReadiness
+                || relEnv.limitations !== syn.wholeChart?.limitations;
+            const relWholeChart = isPlainRecord(relEnv.wholeChart)
+                ? {
+                    ...relEnv.wholeChart,
+                    formationLinkage: relEnv.formationLinkage,
+                    temporalReadiness: relEnv.temporalReadiness,
+                    limitations: relEnv.limitations,
+                }
+                : relEnv.wholeChart;
             if (!hasConsistentM6SynthesisGovernance(syn, authority)
-                || (relEnv.wholeChart !== syn.wholeChart
-                    && !hasConsistentM6SynthesisGovernance({ ...syn, wholeChart: relEnv.wholeChart }, authority))) {
+                || (relEnvAliasDiffers
+                    && !hasConsistentM6SynthesisGovernance({ ...syn, palaces: relEnv.palaces, wholeChart: relWholeChart }, authority))) {
                 violations.push('INCONSISTENT_M6_SYNTHESIS_GOVERNANCE');
             }
             const forbiddenExperimentalKeys = ['formationsV3Ext', 'trungChau60', 'phiTinh', 'formationParity', 'extendedFormations', 'multiPlateObservation'];
             for (const k of forbiddenExperimentalKeys) {
-                if (Object.hasOwn(syn, k) || (syn.wholeChart && Object.hasOwn(syn.wholeChart, k))) {
+                if (Object.hasOwn(syn, k)
+                    || (syn.wholeChart && Object.hasOwn(syn.wholeChart, k))
+                    || Object.hasOwn(relEnv, k)
+                    || (relEnv.wholeChart && Object.hasOwn(relEnv.wholeChart, k))) {
                     violations.push(`EXPERIMENTAL_KEY_LEAKED_INTO_RELEASED_SYNTHESIS:${k}`);
                 }
             }
-            if (containsMultiPlateObservation(syn)) {
+            if (containsMultiPlateObservation(syn) || containsMultiPlateObservation(relEnv)) {
                 violations.push('MULTI_PLATE_OBSERVATION_LEAKED_INTO_RELEASED_SYNTHESIS');
             }
             const summaryNodes = [
@@ -2946,6 +2972,17 @@ export function buildM6EvidenceBridgeSync(birthInput, options = {}) {
         && !extracted.v3Runtime
         && !extracted.formationEvaluator
         && !extracted.supportingRuntime;
+    let hostileFormationOutput = false;
+    const guardedFormationEvaluator = extracted.formationEvaluator
+        ? (chart) => {
+            const out = extracted.formationEvaluator(chart);
+            if (containsMultiPlateObservation(out)) {
+                hostileFormationOutput = true;
+                return null;
+            }
+            return out;
+        }
+        : getSyncFormationEvaluator();
     const releasedSynthesis = callerSuppliedSynthesis
         ? extracted.releasedSynthesis
         : executeReleasedSynthesisSync(birthInput, {
@@ -2953,9 +2990,12 @@ export function buildM6EvidenceBridgeSync(birthInput, options = {}) {
             supportingRuntime: extracted.v3Runtime
                 ? (extracted.supportingRuntime ?? null)
                 : (extracted.supportingRuntime !== undefined ? extracted.supportingRuntime : defaultSupportingStarRelease),
-            formationEvaluator: extracted.formationEvaluator ?? getSyncFormationEvaluator(),
+            formationEvaluator: guardedFormationEvaluator,
             authority: !extracted.v3Runtime ? getCachedPublishedDomainAuthority() : null,
         });
+    if (hostileFormationOutput) {
+        return refusedBridgeReport('RELEASED_SYNTHESIS_ISOLATION_FAILED', ['RELEASED_SYNTHESIS_ISOLATION_FAILED']);
+    }
 
     return assembleBridgeFromResolvedComponents(birthInput, extracted, releasedSynthesis, {
         trustedInternalSynthesis,
@@ -2982,10 +3022,20 @@ export async function buildM6EvidenceBridge(birthInput, options = {}) {
         extracted.hubOptions = { ...extracted.hubOptions, authorityContext: { spoof: true } };
     }
 
+    let hostileFormationOutput = false;
     const synthesisOpts = {};
     if (extracted.v3Runtime) synthesisOpts.v3Runtime = runtimeForM6Synthesis(extracted.v3Runtime);
     if (extracted.supportingRuntime !== undefined) synthesisOpts.supportingRuntime = extracted.supportingRuntime;
-    if (extracted.formationEvaluator) synthesisOpts.formationEvaluator = extracted.formationEvaluator;
+    if (extracted.formationEvaluator) {
+        synthesisOpts.formationEvaluator = (chart) => {
+            const out = extracted.formationEvaluator(chart);
+            if (containsMultiPlateObservation(out)) {
+                hostileFormationOutput = true;
+                return null;
+            }
+            return out;
+        };
+    }
 
     const callerSuppliedSynthesis = extracted.releasedSynthesis !== null && extracted.releasedSynthesis !== undefined;
     const trustedInternalSynthesis = !callerSuppliedSynthesis
@@ -2995,6 +3045,9 @@ export async function buildM6EvidenceBridge(birthInput, options = {}) {
     const releasedSynthesis = callerSuppliedSynthesis
         ? extracted.releasedSynthesis
         : await buildReleasedSynthesis(birthInput, synthesisOpts);
+    if (hostileFormationOutput) {
+        return refusedBridgeReport('RELEASED_SYNTHESIS_ISOLATION_FAILED', ['RELEASED_SYNTHESIS_ISOLATION_FAILED']);
+    }
 
     return assembleBridgeFromResolvedComponents(birthInput, extracted, releasedSynthesis, {
         trustedInternalSynthesis,
