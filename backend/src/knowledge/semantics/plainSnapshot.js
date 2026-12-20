@@ -48,6 +48,19 @@ export function isPlainRecord(v) {
 }
 
 export function snapshotData(value, limits = null) {
+    return visitPlainData(value, limits, false);
+}
+
+/**
+ * Checks a synchronous diagnostic envelope without cloning it. Records may contain non-enumerable
+ * own data metadata; we inspect those descriptors as well, but never allow accessors or Proxies.
+ * As with snapshotData, arrays must be dense and contain only enumerable data elements.
+ */
+export function isBoundedPlainEnvelope(value, limits = null) {
+    return visitPlainData(value, limits, true).ok;
+}
+
+function visitPlainData(value, limits, validateOnly) {
     let count = 0;
     let truncated = false;
     let nodes;
@@ -102,20 +115,22 @@ export function snapshotData(value, limits = null) {
             // A dense array's own keys are exactly '0'..'len-1' followed by 'length'; anything else (holes, extra properties) is sparse.
             const len = v.length;
             if (n !== len + 1 || own[len] !== 'length') throw new Error('sparse');
-            out = [];
+            if (!validateOnly) out = [];
             for (let i = 0; i < len; i++) {
                 const d = Object.getOwnPropertyDescriptor(v, own[i]);
                 if (!d.enumerable || !Object.hasOwn(d, 'value')) throw new Error('property');
-                out[i] = copy(d.value, level + 1);
+                const child = copy(d.value, level + 1);
+                if (!validateOnly) out[i] = child;
                 if (completed !== null) height = Math.max(height, lastHeight + 1);
             }
         } else {
-            out = {};
+            if (!validateOnly) out = {};
             for (let i = 0; i < n; i++) {
                 const key = own[i];
                 const d = Object.getOwnPropertyDescriptor(v, key);
-                if (!d.enumerable || !Object.hasOwn(d, 'value') || FORBIDDEN_KEYS.has(key)) throw new Error('property');
-                out[key] = copy(d.value, level + 1);
+                if ((!validateOnly && !d.enumerable) || !Object.hasOwn(d, 'value') || FORBIDDEN_KEYS.has(key)) throw new Error('property');
+                const child = copy(d.value, level + 1);
+                if (!validateOnly) out[key] = child;
                 if (completed !== null) height = Math.max(height, lastHeight + 1);
             }
         }
@@ -129,7 +144,7 @@ export function snapshotData(value, limits = null) {
     try {
         let preserveAliases;
         ({ nodes, depth, keys: maxKeys, string: maxString, allowUndefined, truncate, preserveAliases } = limitsOf(limits));
-        if (truncate && preserveAliases) throw new Error('incompatible limits');
+        if (truncate && (preserveAliases || validateOnly)) throw new Error('incompatible limits');
         // Alias reuse only applies to a completed subtree, never to one on the active walk.
         path = truncate || preserveAliases ? new Set() : null;
         completed = preserveAliases ? new WeakMap() : null;

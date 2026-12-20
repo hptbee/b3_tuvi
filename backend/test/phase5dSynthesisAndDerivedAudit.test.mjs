@@ -9,15 +9,18 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { DK } from '../src/knowledge/semantics/domainContracts/contracts.js';
 import { getCachedPublishedDomainAuthority } from '../src/knowledge/semantics/domainContracts/publishedAuthority.js';
 import {
     buildD4ContractBoundary,
     buildD4TraceableSummary,
     buildFourLayerIsolationSummary,
     buildReleasedChartSynthesis,
+    buildControlledM6SynthesisReadiness,
 } from '../src/interpretation/releasedSynthesis.js';
 import {
     buildM6EvidenceBridgeSync,
+    buildM6EvidenceBridge,
     verifyM6EnvelopeIsolation,
 } from '../private/integrationHub/m6EvidenceBridge.js';
 
@@ -198,8 +201,12 @@ test('WS7: buildD4TraceableSummary fails closed on sevenThemes/d4Entailment INCO
     assert.ok(forgedDigestInDiff.holds.includes('D4_R7_CLAIM_TRACE_INCOMPLETE'));
 });
 
+const M6_GOVERNANCE_BIRTH = { day: 15, month: 6, year: 1990, hour: 10, gender: 1 };
+let cleanM6Bridge;
+const genuineM6Bridge = () => (cleanM6Bridge ??= buildM6EvidenceBridgeSync(M6_GOVERNANCE_BIRTH));
+
 test('WS7: verifyM6EnvelopeIsolation rejects unadopted D4 summary activation or publicSummary release inside releasedSynthesis', () => {
-    const cleanBridge = buildM6EvidenceBridgeSync({ day: 15, month: 6, year: 1990, hour: 10, gender: 1 });
+    const cleanBridge = genuineM6Bridge();
     assert.equal(cleanBridge.publication, 'WITHHELD');
     const baselineCheck = verifyM6EnvelopeIsolation(cleanBridge);
     assert.equal(baselineCheck.valid, true);
@@ -216,4 +223,118 @@ test('WS7: verifyM6EnvelopeIsolation rejects unadopted D4 summary activation or 
     assert.equal(tamperCheck.valid, false);
     assert.equal(tamperCheck.isolated, false);
     assert.ok(tamperCheck.violations.includes('UNADOPTED_D4_SUMMARY_ACTIVE_IN_RELEASED_SYNTHESIS'));
+});
+
+
+test('F04: genuine held M6 DTOs are reusable; contradictory duplicated governance never leaves readiness or either bridge', async () => {
+    const genuine = genuineM6Bridge();
+    assert.equal(genuine.ok, true);
+    const syn = genuine.releasedEditorialEnvelope.releasedSynthesis;
+    const cached = buildControlledM6SynthesisReadiness(syn);
+    assert.deepEqual(cached, syn.wave5ControlledSynthesis);
+    assert.equal(cached.publication, 'WITHHELD');
+    assert.equal(cached.d4ContractBoundary.d4Active, true);
+    assert.equal(cached.d4ContractBoundary.entailmentActive, true);
+    assert.equal(cached.d4ContractBoundary.summaryActive, false);
+    assert.equal(buildM6EvidenceBridgeSync(M6_GOVERNANCE_BIRTH, { releasedSynthesis: syn }).ok, true);
+    const forgedCapability = { authority: { adopted: true, decisions: ['MDC-D4/1#D4-A', 'MDC-D4-ENTAIL/1#D4-ENTAILMENT-V1'] } };
+    assert.equal(buildControlledM6SynthesisReadiness(syn, forgedCapability).d4ContractBoundary.d4Active, false);
+
+    // Clone only along the mutated path to exercise conflicting copies without mutating the genuine DTO.
+    const replace = (node, [key, ...rest], value) => ({
+        ...node, [key]: rest.length ? replace(node[key], rest, value) : value,
+    });
+    const mutations = [
+        [['publication'], 'RELEASED'],
+        [['wholeChart', 'publication'], 'RELEASED'],
+        [['wave5ControlledSynthesis', 'd4ContractBoundary', 'status'], 'NOT_ADOPTED'],
+        [['wholeChart', 'wave5ControlledSynthesis', 'd4ContractBoundary', 'summaryActive'], true],
+        [['wholeChart', 'wave5ControlledSynthesis', 'd4ContractBoundary', 'publicSummaryAuthorized'], true],
+        [['wholeChart', 'wave5ControlledSynthesis', 'controlledSynthesisPolicy', 'entailmentActive'], false],
+        [['wholeChart', 'controlledSynthesisPolicy', 'unrestrictedProseAllowed'], true],
+        [['wholeChart', 'd4Entailment', 'authorityActive'], false],
+        [['wholeChart', 'domain', 'd4', 'status'], 'INACTIVE'],
+        [['wholeChart', 'domain', 'activeDecisions'], [...syn.wholeChart.domain.activeDecisions, DK.D5_MENH_STRUCT_V1]],
+        [['wholeChart', 'domain', 'activeDecisions'], [...syn.wholeChart.domain.activeDecisions, DK.D7_ASSESS_V1]],
+        [['wholeChart', 'domain', 'activeDecisions'], [...syn.wholeChart.domain.activeDecisions, 'D4-SYNTHESIS-METHOD/v1']],
+        [['wholeChart', 'domain', 'activeDecisions'], [...syn.wholeChart.domain.activeDecisions, syn.wholeChart.domain.activeDecisions[0]]],
+        [['wholeChart', 'domain', 'brightness', 'palaces', 'status'], 'INACTIVE'],
+        [['wholeChart', 'domain', 'brightness', 'palaceDayNight', 'scope'], ['menh']],
+        [['wholeChart', 'domain', 'supporting', 'supCtx', 'zone'], 'INACTIVE'],
+        [['wholeChart', 'vcdStructuralEvidence', 'publication'], 'RELEASED'],
+        [['vcdStructuralEvidence', 'proseAllowed'], true],
+        [['vcdStructuralEvidence', 'borrowingContextAvailable'], true],
+        [['wholeChart', 'phase4WholeChartIntelligence', 'crossLayerCoherence', 'layer4ControlledSynthesisAndTemporal', 'temporalProseAllowed'], true],
+        [['wholeChart', 'phase4WholeChartIntelligence', 'temporalBoundaryLocks', 'd7Ln1Active'], false],
+        [['wholeChart', 'limitations', 'fourLayerGates', 'layer4SynthesisAndTemporal', 'publication'], 'RELEASED'],
+        [['sections', 'unresolvedDisclosures', 'temporalBoundary', 'temporalProseAllowed'], true],
+        [['wholeChart', 'phase4WholeChartIntelligence', 'sevenThemes', 'publicSummaryAuthorized'], true],
+        [['wholeChart', 'wave5ControlledSynthesis', 'temporalBoundary', 'activeCapabilities'], ['PERIOD_PROSE']],
+    ];
+    for (const [path, value] of mutations) {
+        const changed = replace(syn, path, value);
+        const readiness = buildControlledM6SynthesisReadiness(changed);
+        assert.equal(readiness.publication, 'WITHHELD', path.join('.'));
+        assert.equal(readiness.d4ContractBoundary.d4Active, false, path.join('.'));
+        assert.equal(readiness.d4ContractBoundary.publicSummaryAuthorized, false, path.join('.'));
+        for (const refusal of [
+            buildM6EvidenceBridgeSync(M6_GOVERNANCE_BIRTH, { releasedSynthesis: changed }),
+            await buildM6EvidenceBridge(M6_GOVERNANCE_BIRTH, { releasedSynthesis: changed }),
+        ]) {
+            assert.equal(refusal.ok, false, path.join('.'));
+            assert.equal(refusal.reasonCode, 'RELEASED_SYNTHESIS_ISOLATION_FAILED', path.join('.'));
+            assert.equal(refusal.publication, 'WITHHELD', path.join('.'));
+        }
+    }
+
+    const variant = (activeDecisions) => buildReleasedChartSynthesis(M6_GOVERNANCE_BIRTH, { activeDecisions, authority: null });
+    for (const [keys, correct, incorrect] of [
+        [null, 'UNKNOWN_NO_CAPABILITY', 'NOT_ADOPTED'],
+        [[], 'NOT_ADOPTED', 'UNKNOWN_NO_CAPABILITY'],
+    ]) {
+        const legitimate = variant(keys);
+        assert.equal(legitimate.ok, true);
+        const original = legitimate.wave5ControlledSynthesis.d4ContractBoundary;
+        assert.equal(original.status, correct);
+        assert.deepEqual(buildControlledM6SynthesisReadiness(legitimate, { authority: null }), legitimate.wave5ControlledSynthesis);
+        const conflicting = { ...original, status: incorrect };
+        const wave = { ...legitimate.wave5ControlledSynthesis, d4ContractBoundary: conflicting, controlledSynthesisPolicy: conflicting };
+        const altered = {
+            ...legitimate, wave5ControlledSynthesis: wave,
+            wholeChart: { ...legitimate.wholeChart, wave5ControlledSynthesis: wave, d4ContractBoundary: conflicting, controlledSynthesisPolicy: conflicting },
+        };
+        const refusedCache = buildControlledM6SynthesisReadiness(altered, { authority: null });
+        assert.equal(refusedCache.d4ContractBoundary.status, 'NOT_ADOPTED');
+        assert.equal(refusedCache.fourLayerIsolation.layer1NatalFoundation.menhAvailable, false);
+        assert.equal(buildM6EvidenceBridgeSync(M6_GOVERNANCE_BIRTH, { releasedSynthesis: altered }).reasonCode, 'RELEASED_SYNTHESIS_ISOLATION_FAILED');
+    }
+
+    const invalidOuter = replace(genuine, ['releasedEditorialEnvelope', 'wholeChart', 'wave5ControlledSynthesis',
+        'd4ContractBoundary', 'publicSummaryAuthorized'], true);
+    const audit = verifyM6EnvelopeIsolation(invalidOuter);
+    assert.equal(audit.valid, false);
+    assert.ok(audit.violations.includes('INCONSISTENT_M6_SYNTHESIS_GOVERNANCE'));
+});
+
+
+test('F04: injected decision claims remain rejection diagnostics, not cached synthesis authority', async () => {
+    const v3Runtime = {
+        activeDecisionIds: () => [DK.D1, DK.D4_A, DK.D7_LN1, DK.D5_MENH_STRUCT_V1, 'UNGRANTED-KEY'],
+        authorizedSelections: () => [],
+        interpretIdentified: () => ({ response: { availability: 'none_released', interpretations: [] }, served: [], undetermined: [] }),
+    };
+    for (const report of [
+        buildM6EvidenceBridgeSync(M6_GOVERNANCE_BIRTH, { v3Runtime }),
+        await buildM6EvidenceBridge(M6_GOVERNANCE_BIRTH, { v3Runtime }),
+    ]) {
+        assert.equal(report.ok, true);
+        assert.equal(verifyM6EnvelopeIsolation(report).valid, true);
+        assert.equal(report.publication, 'WITHHELD');
+        assert.equal(report.liveV3AuthoritySync.syncStatus, 'SYNCED_WITH_UNVERIFIED_KEYS_STRIPPED');
+        assert.ok(report.liveV3AuthoritySync.rejectedUnverifiedDecisionKeys.includes('UNGRANTED-KEY'));
+        const synthesis = report.releasedEditorialEnvelope.releasedSynthesis;
+        assert.deepEqual(synthesis.wholeChart.domain.activeDecisions, [DK.D1]);
+        assert.equal(synthesis.wholeChart.d4ContractBoundary.d4Active, false);
+        assert.equal(synthesis.wholeChart.temporalBoundary.d7Adopted, false);
+    }
 });

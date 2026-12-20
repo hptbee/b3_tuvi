@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { verifyEditorialBundles } from '../../docs/engineering/release-preparation/phase5d-autonomous-completion/verify.mjs';
+import { countFrontendTests, verifyEditorialBundles, verifyReconciliation } from '../../docs/engineering/release-preparation/phase5d-autonomous-completion/verify.mjs';
 import { readV3Inputs, deriveV3Release } from '../scripts/buildV3Release.mjs';
 import { derivePhaQuanMenhR2Records } from '../src/knowledge/v3Release/v3Inputs.js';
 import { createPublishedP2Executor } from '../src/knowledge/v3Release/v3Execution.js';
@@ -56,6 +56,40 @@ const reconciliationMutations = [
         bundles[0].unitId = 'P2M3:pha_quan:menh:04a';
     }],
     ['token for a different canonical unit', /PHASE5D_TOKEN_MISMATCH/, (bundles) => { bundles[0].token = bundles[1].token; }],
+    ['missing cohort', /PHASE5D_COHORT_MISMATCH/, (bundles) => { delete bundles[0].cohort; }],
+    ['unknown cohort', /PHASE5D_COHORT_MISMATCH/, (bundles) => { bundles[0].cohort = 'not-phase5d'; }],
+    ['swapped valid cohorts', /PHASE5D_COHORT_MISMATCH/, (bundles) => {
+        const thatSat = bundles.find((row) => row.unitId === 'P2:that_sat:quan_loc:1');
+        const thaiAm = bundles.find((row) => row.unitId === 'P2:thai_am:quan_loc:1');
+        [thatSat.cohort, thaiAm.cohort] = [thaiAm.cohort, thatSat.cohort];
+    }],
+    ['missing clean-slate predecessor', /PHASE5D_SUPERSESSION_MISMATCH/, (bundles) => {
+        delete bundles.find((row) => row.unitId === 'P2M3:pha_quan:menh:25').supersedesHistoricalRejectedUnitId;
+    }],
+    ['wrong clean-slate predecessor', /PHASE5D_SUPERSESSION_MISMATCH/, (bundles) => {
+        bundles.find((row) => row.unitId === 'P2M3:pha_quan:menh:25').supersedesHistoricalRejectedUnitId = 'P2M3:pha_quan:menh:10a';
+    }],
+    ['swapped valid clean-slate predecessors', /PHASE5D_SUPERSESSION_MISMATCH/, (bundles) => {
+        const twentyFive = bundles.find((row) => row.unitId === 'P2M3:pha_quan:menh:25');
+        const twentySix = bundles.find((row) => row.unitId === 'P2M3:pha_quan:menh:26');
+        const key = 'supersedesHistoricalRejectedUnitId';
+        [twentyFive[key], twentySix[key]] = [twentySix[key], twentyFive[key]];
+    }],
+    ['unexpected predecessor on same-ID successor', /PHASE5D_SUPERSESSION_MISMATCH/, (bundles) => {
+        bundles.find((row) => row.unitId === 'P2:thai_am:quan_loc:1').supersedesHistoricalRejectedUnitId = null;
+    }],
+    ['canonical predecessor no longer withheld', /PHASE5D_PREDECESSOR_EVIDENCE/, (_bundles, candidates) => {
+        candidates.find((row) => row.candidateId === tokenOf('P2M3:pha_quan:menh:04a')).publication = 'released';
+    }],
+    ['canonical predecessor without recorded rejection', /PHASE5D_PREDECESSOR_EVIDENCE/, (_bundles, _candidates, entries) => {
+        entries.find((row) => row.starId === tokenOf('P2M3:pha_quan:menh:04a')).aiVerification = [];
+    }],
+    ['unexpected release authority claim on a withheld bundle', /PHASE5D_BUNDLE_FIELDS/, (bundles) => {
+        bundles[0].releaseAuthorized = true;
+    }],
+    ['unexpected extra field on a valid successor bundle', /PHASE5D_BUNDLE_FIELDS/, (bundles) => {
+        bundles.find((row) => row.unitId === 'P2M3:pha_quan:menh:25').extra = null;
+    }],
     ['missing candidate with unchanged artifact counts', /PHASE5D_MISSING_CANDIDATE/, (bundles, candidates) => {
         const row = candidates.find((candidate) => candidate.candidateId === bundles[0].token);
         row.candidateId = tokenOf('P2:huu_bat:menh:99');
@@ -70,6 +104,9 @@ const reconciliationMutations = [
     }],
     ['missing ledger entry', /PHASE5D_LEDGER_CARDINALITY/, (bundles, _candidates, entries) => {
         entries.splice(entries.findIndex((entry) => entry.starId === bundles[0].token), 1);
+    }],
+    ['ledger record ID belongs to another bundle', /PHASE5D_LEDGER_RECORD_ID/, (bundles, _candidates, entries) => {
+        entries.find((entry) => entry.starId === bundles[0].token).recordId = `v3-interpretation-units.${bundles[1].token}`;
     }],
     ['matching but absent digest fields', /PHASE5D_DIGEST_MISMATCH/, (bundles, _candidates, entries) => {
         delete bundles[0].contentDigest;
@@ -105,6 +142,101 @@ for (const [label, expectedError, mutate] of reconciliationMutations) {
         assert.throws(() => verifyEditorialBundles(bundles, candidates, entries), expectedError);
     });
 }
+
+const reconciliationFiles = new Map();
+function fixtureRead(rel) {
+    if (!reconciliationFiles.has(rel)) reconciliationFiles.set(rel, read(rel));
+    return reconciliationFiles.get(rel);
+}
+
+test('Phase 5D reconciliation rejects drift in either historical header identity', () => {
+    for (const key of ['baselineOriginMain', 'branch']) {
+        assert.throws(() => verifyReconciliation({ ...reconciliation, [key]: 'not-phase5d' }, fixtureRead), /PHASE5D_GOVERNANCE_HEADER/u);
+    }
+});
+
+test('Phase 5D reconciliation rejects unrecognized fields and authority claims at each document level', () => {
+    const missingInventory = { ...reconciliation };
+    delete missingInventory.actionableEditorialBundles;
+    for (const [input, expectedError] of [
+        [missingInventory, /PHASE5D_BUNDLE_COUNT/u],
+        [{ ...reconciliation, ownerAuthorized: true }, /PHASE5D_RECONCILIATION_FIELDS/u],
+        [{ ...reconciliation, extra: null }, /PHASE5D_RECONCILIATION_FIELDS/u],
+        [{ ...reconciliation, livePins: { ...reconciliation.livePins, additionalLedgerSha256: '0'.repeat(64) } }, /PHASE5D_PIN_FIELDS/u],
+        [{ ...reconciliation, liveMetrics: { ...reconciliation.liveMetrics, approvedReleases: 10 } }, /PHASE5D_CENSUS_FIELDS/u],
+    ]) {
+        assert.throws(() => verifyReconciliation(input, fixtureRead), expectedError);
+    }
+});
+
+test('Phase 5D reconciliation rejects removal or substitution of an external or Owner gate', () => {
+    const otherGates = reconciliation.remainingExternalAndOwnerGates.slice(1);
+    for (const gates of [otherGates, [...otherGates, otherGates[0]], [...otherGates, 'automated pre-review permits release']]) {
+        assert.throws(() => verifyReconciliation({ ...reconciliation, remainingExternalAndOwnerGates: gates }, fixtureRead), /PHASE5D_EXTERNAL_OWNER_GATES/u);
+    }
+});
+
+for (const [key, reportPath] of [
+    ['wave12ReportDigest', 'docs/engineering/research-wave12/m6m7-private-consistency/m6m7-consistency-report.v1.json'],
+    ['wave24Sha256', 'docs/engineering/research-wave24/integration-and-verification/wave24-integration-and-verification.v1.json'],
+    ['wave25Sha256', 'docs/engineering/research-wave25/integration-and-readiness/wave25-integration-and-readiness.v1.json'],
+]) {
+    test(`Phase 5D reconciliation rejects mismatched ${key} and body drift with unchanged digests`, () => {
+        const expectedError = new RegExp(`PHASE5D_REPORT_PIN:${key}`, 'u');
+        const mismatched = { ...reconciliation, livePins: { ...reconciliation.livePins, [key]: '0'.repeat(64) } };
+        assert.throws(() => verifyReconciliation(mismatched, fixtureRead), expectedError);
+        const modifiedText = JSON.stringify({ ...JSON.parse(fixtureRead(reportPath)), unrelatedFixtureField: true });
+        assert.throws(() => verifyReconciliation(reconciliation, (rel) => rel === reportPath ? modifiedText : fixtureRead(rel)), expectedError);
+    });
+}
+
+test('Phase 5D reconciliation rejects backend lane-count drift with unchanged total', () => {
+    const liveMetrics = { ...reconciliation.liveMetrics, backendUnitTests: 434, backendIntegrationTests: 122 };
+    assert.throws(() => verifyReconciliation({ ...reconciliation, liveMetrics }, fixtureRead), /PHASE5D_CENSUS_MISMATCH:backendUnitTests/u);
+});
+
+test('Phase 5D frontend census counts dotfiles and honors case-sensitive Vitest exclusions', (t) => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'phase5d-frontend-census-'));
+    t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+    const fixture = (rel) => {
+        const file = path.join(tmp, rel);
+        fs.mkdirSync(path.dirname(file), { recursive: true });
+        fs.writeFileSync(file, '');
+    };
+    for (const [expected, rel] of [
+        [1, '.feature.test.js'],
+        [2, '.internal/.check.spec.mts'],
+        [3, 'src/e2e/nested.test.cjs'],
+        [3, 'src/not-a-test.TEST.jsx'],
+        [3, 'src/wrong-extension.test.json'],
+        [3, 'e2e/browser.spec.js'],
+        [3, 'packages/sub/dist/build.test.jsx'],
+        [3, 'packages/sub/node_modules/package/index.test.js'],
+    ]) {
+        fixture(rel);
+        assert.equal(countFrontendTests(tmp), expected, rel);
+    }
+});
+
+test('Phase 5D reconciliation rejects drift in the independent release, authority, and test censuses', () => {
+    for (const key of [
+        'v3RuntimeAuthorized', 'generalMajorReleased', 'generalSupportingReleased', 'majorContextualCellsReleased',
+        'supportingReachableCellsReleased', 'publicP3FormationsReleased', 'activeAuthorityKeysScope005',
+        'backendIntegrationTests', 'backendSerialTests', 'frontendTestFiles',
+    ]) {
+        const liveMetrics = { ...reconciliation.liveMetrics };
+        delete liveMetrics[key];
+        assert.throws(() => verifyReconciliation({ ...reconciliation, liveMetrics }, fixtureRead), new RegExp(`PHASE5D_CENSUS_MISMATCH:${key}`, 'u'));
+    }
+});
+
+test('Phase 5D reconciliation rejects cross-release substitution of the reported runtime census', () => {
+    const phase5aPath = 'docs/engineering/release-preparation/phase5a-authority-and-neon-handoff/phase5a-decision-and-handoff.v1.json';
+    const wrongBaseline = JSON.parse(fixtureRead(phase5aPath));
+    wrongBaseline.baseline.v3ReleaseSha256 = '0'.repeat(64);
+    assert.throws(() => verifyReconciliation(reconciliation, (rel) =>
+        rel === phase5aPath ? JSON.stringify(wrongBaseline) : fixtureRead(rel)), /PHASE5D_CENSUS_LINEAGE/u);
+});
 
 test('Phase 5D all 7 actionable r2 successors stay registered WITHHELD while preserving superseded/immutable history and release invariance', () => {
     assert.equal(artifact.candidates.length, 1255);

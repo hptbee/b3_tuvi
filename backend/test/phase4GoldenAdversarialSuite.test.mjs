@@ -5,7 +5,7 @@
 // 2. Hardened extractPhase4OptInFlag directly plus default-off bit-identical vs opt-in parity on
 //    evaluateWholeChartPipelineWithPhase4 and buildM6EvidenceBridgeWithPhase4.
 // 3. Real loopback HTTP & runtime isolation checks (createApp + defaultV3Release on real ENGINE_CAST charts)
-//    verifying all 10 released P3 formations serve, 0/11 WITHHELD leak, and zero private M6/M7/Phase 4 leaks.
+//    verifying all 10 released P3 formations serve, 0/19 WITHHELD leak, and zero private M6/M7/Phase 4 leaks.
 // 4. Sync/async parity across buildReleasedSynthesis / buildReleasedChartSynthesis and
 //    buildM6EvidenceBridge / buildM6EvidenceBridgeSync plus Four-Layer isolation & LF/Test-1b hygiene.
 
@@ -27,7 +27,8 @@ import { castLocalChart } from '../src/knowledge/semantics/interpretationV3/nata
 import { datedEventProblems } from '../src/knowledge/semantics/interpretationV3/temporalEvaluation.js';
 import { findDatedEventProblems } from '../src/knowledge/semantics/tuHoaPhiTinh/sharedTuHoaPhiTinhRuntime.js';
 import { defaultSupportingStarRelease } from '../src/knowledge/stars/supportingStarRelease.js';
-import { PRIVATE_PUBLIC_TEXT } from '../src/knowledge/v3Release/v3Content.js';
+import { PRIVATE_PUBLIC_TEXT, tokenOf } from '../src/knowledge/v3Release/v3Content.js';
+import { checkLiveL6CatalogInventory } from '../../docs/engineering/research-wave26/controlled-synthesis-and-handoffs/build-and-verify.mjs';
 import { defaultV3Release } from '../src/knowledge/v3Release/v3Runtime.js';
 import {
     GOLDEN_CORPUS_PHASE4_GOVERNANCE_LOCKS,
@@ -37,6 +38,7 @@ import {
     PHASE4_RELEASED_P3_FORMATION_FIXTURES,
     PHASE4_WITHHELD_FORMATION_CONTROL,
     buildPhase4GoldenChartCorpus,
+    inspectPhase4V3Inventory,
     runPhase4GoldenAdversarialSuite,
     runPhase4GoldenAdversarialSuiteAsync,
 } from '../private/integrationHub/goldenChartCorpusPhase4.js';
@@ -83,6 +85,45 @@ function scanJsFiles(dir, out = []) {
     }
     return out.sort();
 }
+
+test('live V3 inventory binds exact 19 withheld IDs and exact 10 public P3 identities', () => {
+    const release = JSON.parse(readFileSync(path.join(REPO_ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8'));
+    const { candidates } = release;
+    const checkWithheld = (value) => inspectPhase4V3Inventory(value).exactWithheldInventory;
+    const copy = () => candidates.map((candidate) => ({ ...candidate }));
+    const held = candidates.map((c, i) => c.publication === 'withheld' ? i : -1).filter((i) => i >= 0);
+    const releasedP3Token = tokenOf(PHASE4_RELEASED_P3_FORMATION_FIXTURES[0].unitId);
+    const releasedP3Index = candidates.findIndex((c) => c.candidateId === releasedP3Token);
+    const expectedL6 = { catalog63Summary: { totalCatalogEntries: 63, releasedCount: 10 }, declarativeSpecCount: 27 };
+    assert.equal(held.length, 19);
+    assert.ok(releasedP3Index >= 0);
+    assert.equal(checkWithheld(candidates.toReversed()), true, 'order is not identity');
+    assert.equal(checkLiveL6CatalogInventory(expectedL6, candidates), true);
+
+    const omitted = copy(); omitted.splice(held[0], 1);
+    assert.equal(checkWithheld(omitted), false, 'missing withheld candidate');
+    const substituted = copy(); substituted[held[0]].candidateId = tokenOf('P2:thien_khoi:menh:99');
+    assert.equal(checkWithheld(substituted), false, 'same-count substitution');
+    const duplicated = copy(); duplicated[held[0]] = { ...duplicated[held[1]] };
+    assert.equal(checkWithheld(duplicated), false, 'duplicate replacing a required withheld candidate');
+    const conflicting = [...copy(), { candidateId: candidates[held[0]].candidateId, publication: 'released' }];
+    assert.equal(checkWithheld(conflicting), false, 'one candidate cannot be both released and withheld');
+    const mislabelled = copy(); mislabelled[held[0]].publication = 'unknown';
+    assert.equal(checkWithheld(mislabelled), false, 'unknown publication is not WITHHELD');
+
+    const wrongP3 = copy(); wrongP3[releasedP3Index].candidateId = tokenOf('P3:formation:unexpected_live:1');
+    assert.equal(checkLiveL6CatalogInventory(expectedL6, wrongP3), false, 'same-count public P3 substitution');
+    const missingP3 = copy(); missingP3.splice(releasedP3Index, 1);
+    assert.equal(checkLiveL6CatalogInventory(expectedL6, missingP3), false, 'missing public P3');
+    const duplicateP3 = [...copy(), { ...candidates[releasedP3Index] }];
+    assert.equal(checkLiveL6CatalogInventory(expectedL6, duplicateP3), false, 'duplicate public P3');
+    for (const releasedCount of [0, 9, 11, 63]) {
+        assert.equal(checkLiveL6CatalogInventory({
+            ...expectedL6,
+            catalog63Summary: { ...expectedL6.catalog63Summary, releasedCount },
+        }, candidates), false, `reported count ${releasedCount} must not pass`);
+    }
+});
 
 test('1. buildPhase4GoldenChartCorpus and runPhase4GoldenAdversarialSuite pass all 11 dimensions with deterministic digests and fail-closed controls', () => {
     const corpus = buildPhase4GoldenChartCorpus();
@@ -134,6 +175,10 @@ test('1. buildPhase4GoldenChartCorpus and runPhase4GoldenAdversarialSuite pass a
         assert.ok(dim, `Missing dimension ${dimId}`);
         assert.equal(dim.passed, true, `Dimension failed: ${dimId} -> ${JSON.stringify(dim)}`);
     }
+
+    const d02 = run1.resultsByDimension.D02_P3_FORMATIONS_AND_SCOPE006_READINESS;
+    assert.equal(d02.checks.exact19WithheldCandidatesAbsentFromCorpus, true);
+    assert.equal(d02.metrics.withheldCheckedCount, 19);
 
     // Determinism on subset & full run
     const subset1 = runPhase4GoldenAdversarialSuite({ dimensions: ['D01_SIXTY_TINH_HE_12_ORBITS', 'D07_TU_HOA_PHI_TINH_CROSS_SCHOOL_ISOLATION'] });
@@ -317,7 +362,9 @@ test('3. Live HTTP/runtime isolation with defaultV3Release serves all 10 release
     const v3Disk = JSON.parse(
         readFileSync(path.join(REPO_ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8'),
     );
-    const withheldIds = v3Disk.candidates.filter((c) => c.publication !== 'released').map((c) => c.candidateId);
+    const liveInventory = inspectPhase4V3Inventory(v3Disk.candidates);
+    assert.equal(liveInventory.exactWithheldInventory, true);
+    const withheldIds = liveInventory.withheldCandidateIds;
     assert.equal(withheldIds.length, 19);
 
     const app = createApp({ v3Release: defaultV3Release, publicRateLimit: { maxRequests: 300 } });

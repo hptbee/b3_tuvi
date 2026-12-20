@@ -14,6 +14,7 @@ import { TRUSTED_FORMATION_DEFINITIONS } from './catalogV1.js';
 import { FORMATION_DEFINITIONS_W1_PURE_7 } from './catalogW1.js';
 import {
     evaluateExtAstTree,
+    extAstContextPreparedHandle,
     resolveExtAstContext,
     FORMATION_DEFINITIONS_W1_EXT_33,
     FORMATION_DEFINITIONS_PHASE5B_MING_W1,
@@ -3708,7 +3709,8 @@ export function evaluateDynamicFormationLifecycle(idOrFormationId, chartOrHandle
         );
     }
     const extCtx = resolveExtAstContext(chartOrHandle, safeOptions);
-    return evaluateDynamicFormationLifecycleInternal(spec, chartOrHandle, safeOptions, extCtx);
+    const evalChart = extAstContextPreparedHandle(extCtx) ?? chartOrHandle;
+    return evaluateDynamicFormationLifecycleInternal(spec, evalChart, safeOptions, extCtx);
 }
 
 /**
@@ -3798,8 +3800,9 @@ export function evaluateChartFormationLifecycles(chartOrHandle, options = {}) {
     const sortedSpecs = [...dedupSpecs]
         .sort((a, b) => compareStrings(a.formationId, b.formationId) || compareStrings(a.definitionId, b.definitionId));
 
+    const evalChart = extAstContextPreparedHandle(extCtx) ?? chartOrHandle;
     const evaluatedAll = [
-        ...sortedSpecs.map((spec) => evaluateDynamicFormationLifecycleInternal(spec, chartOrHandle, safeOptions, extCtx)),
+        ...sortedSpecs.map((spec) => evaluateDynamicFormationLifecycleInternal(spec, evalChart, safeOptions, extCtx)),
         ...[...unknownIds].sort(compareStrings).map((id) => buildFailClosedDynamicLifecycle(
             id,
             'DECLARATIVE_PHASE_SPEC_NOT_FOUND',

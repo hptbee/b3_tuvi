@@ -562,7 +562,7 @@ test('7. D-4 governance guard invariants hold both when MDC-D4/1 is inactive and
     for (const activeDecisions of [
         null,
         [],
-        ['MDC-D4/1#D4-A', 'D4-SYNTHESIS-METHOD/v1'],
+        ['MDC-D4/1#D4-A'],
     ]) {
         const rt = makeControlledRuntime({
             byPalace: {

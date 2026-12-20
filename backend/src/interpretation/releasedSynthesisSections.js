@@ -10,7 +10,7 @@ export const GAP_TEXT_VI = 'Chưa có luận giải được phát hành.';
 import { createHash } from 'node:crypto';
 import { types as utilTypes } from 'node:util';
 import { branchIndexRelations } from '../engine/palaceRelation.js';
-import { isPlainRecord, ownData, snapshotData } from '../knowledge/semantics/plainSnapshot.js';
+import { isBoundedPlainEnvelope, isPlainRecord, ownData, snapshotData } from '../knowledge/semantics/plainSnapshot.js';
 import { v2ActiveStagedKeys } from '../knowledge/semantics/domainContracts/d245Contracts.js';
 import {
     ATTRIBUTION_FIELDS,
@@ -2834,23 +2834,31 @@ function deepFreezeValue(v, seen = new WeakSet()) {
     return Object.freeze(v);
 }
 
+// Only use this after the complete diagnostic graph has passed descriptor validation.
+function diagnosticField(node, key) {
+    if (node === null || typeof node !== 'object') return undefined;
+    const descriptor = Object.getOwnPropertyDescriptor(node, key);
+    return descriptor?.enumerable && Object.hasOwn(descriptor, 'value') ? descriptor.value : undefined;
+}
+
 function scanAndSanitizeDiagnosticEnvelope(node, counters, depth = 0, seen = new WeakSet()) {
     if (node === null || node === undefined) return node;
     if (typeof node !== 'object') return node;
     if (seen.has(node) || depth > 8) return null;
     seen.add(node);
     if (Array.isArray(node)) {
-        return node.map((item) => scanAndSanitizeDiagnosticEnvelope(item, counters, depth + 1, seen));
+        const length = Object.getOwnPropertyDescriptor(node, 'length').value;
+        return Array.from({ length }, (_, i) => scanAndSanitizeDiagnosticEnvelope(
+            diagnosticField(node, String(i)), counters, depth + 1, seen,
+        ));
     }
     const out = {};
     for (const key of Object.keys(node)) {
         if (key === '__proto__' || key === 'constructor' || key === 'prototype') continue;
-        const descriptor = Object.getOwnPropertyDescriptor(node, key);
-        if (!descriptor || !Object.hasOwn(descriptor, 'value') || descriptor.get || descriptor.set) continue;
-        const val = descriptor.value;
+        const val = diagnosticField(node, key);
         if (FORBIDDEN_DIAGNOSTIC_PROSE_KEYS.has(key)) {
             if (key === 'interpretation' && val === null) {
-                out.interpretation = null;
+                Object.defineProperty(out, 'interpretation', { value: null, enumerable: true });
             } else {
                 counters.strippedProseCount += 1;
             }
@@ -2866,7 +2874,9 @@ function scanAndSanitizeDiagnosticEnvelope(node, counters, depth = 0, seen = new
             scanAndSanitizeDiagnosticEnvelope(val, counters, depth + 1, seen);
             continue;
         }
-        out[key] = scanAndSanitizeDiagnosticEnvelope(val, counters, depth + 1, seen);
+        Object.defineProperty(out, key, {
+            value: scanAndSanitizeDiagnosticEnvelope(val, counters, depth + 1, seen), enumerable: true,
+        });
     }
     return out;
 }
@@ -2879,7 +2889,6 @@ function scanAndSanitizeDiagnosticEnvelope(node, counters, depth = 0, seen = new
  */
 export function attachVerifiedStructuralDiagnostics(synthesis, structuralEnvelope) {
     synthesis = synthesisData(synthesis);
-    structuralEnvelope = synthesisData(structuralEnvelope);
     if (!isPlainRecord(synthesis)) {
         return deepFreezeValue({
             ok: false,
@@ -2890,13 +2899,23 @@ export function attachVerifiedStructuralDiagnostics(synthesis, structuralEnvelop
         });
     }
     const counters = { strippedProseCount: 0, strippedScoreCount: 0 };
-    const isValidEnvelope = isPlainRecord(structuralEnvelope);
+    // Match the M6 bridge's envelope budget and hidden authority metadata. Validate first,
+    // then synchronously read the checked graph; the projection omits the heavyweight evidence payload.
+    const isValidEnvelope = isPlainRecord(structuralEnvelope) && isBoundedPlainEnvelope(structuralEnvelope, {
+        ...SYNTHESIS_BOUNDARY_LIMITS, nodes: 1_000_000, keys: 8192, string: 65536,
+    });
+    if (!isValidEnvelope) structuralEnvelope = null;
     const sanitizedEnvelope = isValidEnvelope
         ? scanAndSanitizeDiagnosticEnvelope(structuralEnvelope, counters)
         : null;
-    const expEnv = isValidEnvelope
-        ? (structuralEnvelope.experimentalStructuralEnvelope ?? structuralEnvelope)
-        : null;
+    const expEnv = diagnosticField(structuralEnvelope, 'experimentalStructuralEnvelope') ?? structuralEnvelope;
+    const schema = diagnosticField(structuralEnvelope, 'schema');
+    const schemaVersion = diagnosticField(structuralEnvelope, 'schemaVersion');
+    const bridgeDigest = diagnosticField(structuralEnvelope, 'bridgeDigest');
+    const authorityMode = diagnosticField(structuralEnvelope, 'authorityMode');
+    const schoolProfileId = diagnosticField(structuralEnvelope, 'schoolProfileId');
+    const isolation = diagnosticField(structuralEnvelope, 'envelopeIsolation');
+    const dimensions = diagnosticField(structuralEnvelope, 'linkageDimensions');
     const structuralDiagnostics = {
         schema: VERIFIED_STRUCTURAL_DIAGNOSTICS_SCHEMA,
         diagnosticsOnly: true,
@@ -2908,21 +2927,17 @@ export function attachVerifiedStructuralDiagnostics(synthesis, structuralEnvelop
         interpretationAllowed: false,
         interpretation: null,
         envelopeAccepted: isValidEnvelope,
-        sourceSchema: typeof structuralEnvelope?.schema === 'string'
-            ? structuralEnvelope.schema
-            : (typeof structuralEnvelope?.schemaVersion === 'string' ? structuralEnvelope.schemaVersion : null),
-        bridgeDigest: typeof structuralEnvelope?.bridgeDigest === 'string' ? structuralEnvelope.bridgeDigest : null,
-        authorityMode: typeof structuralEnvelope?.authorityMode === 'string' ? structuralEnvelope.authorityMode : 'CLOSED_DEFAULT',
-        schoolProfileId: typeof structuralEnvelope?.schoolProfileId === 'string' ? structuralEnvelope.schoolProfileId : null,
-        envelopeIsolationVerified: Boolean(structuralEnvelope?.envelopeIsolation?.valid && structuralEnvelope?.envelopeIsolation?.isolated),
-        linkageDimensionKeys: structuralEnvelope?.linkageDimensions && typeof structuralEnvelope.linkageDimensions === 'object'
-            ? Object.keys(structuralEnvelope.linkageDimensions)
-            : [],
+        sourceSchema: typeof schema === 'string' ? schema : (typeof schemaVersion === 'string' ? schemaVersion : null),
+        bridgeDigest: typeof bridgeDigest === 'string' ? bridgeDigest : null,
+        authorityMode: typeof authorityMode === 'string' ? authorityMode : 'CLOSED_DEFAULT',
+        schoolProfileId: typeof schoolProfileId === 'string' ? schoolProfileId : null,
+        envelopeIsolationVerified: diagnosticField(isolation, 'valid') === true && diagnosticField(isolation, 'isolated') === true,
+        linkageDimensionKeys: dimensions !== null && typeof dimensions === 'object' ? Object.keys(dimensions) : [],
         experimentalEngines: (() => {
             const readEngineStatus = (prefix, suffix) => {
                 const key = `${prefix}${suffix}`;
-                const node = expEnv && typeof expEnv === 'object' ? expEnv[key] : null;
-                return typeof node?.status === 'string' ? node.status : null;
+                const status = diagnosticField(diagnosticField(expEnv, key), 'status');
+                return typeof status === 'string' ? status : null;
             };
             return {
                 formationsExtStatus: readEngineStatus('formations', 'V3Ext'),

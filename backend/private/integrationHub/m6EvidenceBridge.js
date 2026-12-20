@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import {
     buildReleasedSynthesis,
     buildReleasedChartSynthesis,
+    hasConsistentM6SynthesisGovernance,
     RELEASED_SYNTHESIS_SCHEMA,
     GAP_TEXT_VI,
     PUBLICATION,
@@ -714,6 +715,37 @@ function getVerifiedLiveAdoptedDecisionSet() {
     return cachedVerifiedLiveAdoptedSet;
 }
 
+function isVerifiedLiveRuntimeKey(key, runtime, verifiedKeys) {
+    return !isForbiddenHoldDecisionKey(key) && verifiedKeys.has(key)
+        && (runtime === defaultV3Release || !isUntrustedRuntimeHoldKey(key));
+}
+
+// An injected runtime is a test/diagnostic seam, not a source of authority. Use its selections
+// and callbacks without copying its unverified decision claims into the generated synthesis DTO.
+// Keep the original runtime for the independent live-sync rejection diagnostics below.
+function runtimeForM6Synthesis(runtime) {
+    if (runtime == null || runtime === defaultV3Release) return runtime;
+    const wrapped = {};
+    for (const key of ['authorizedSelections', 'interpretIdentified', 'interpretCastIdentified', 'prepareCast', 'activeDecisionIds']) {
+        const method = safeProp(runtime, key);
+        if (!method.ok) return Object.freeze({});
+        if (!method.present) continue;
+        wrapped[key] = typeof method.value === 'function' && !types.isProxy(method.value)
+            ? (...args) => Reflect.apply(method.value, runtime, args)
+            : method.value;
+    }
+    if (typeof wrapped.activeDecisionIds === 'function' && !types.isProxy(wrapped.activeDecisionIds)) {
+        const readKeys = wrapped.activeDecisionIds;
+        wrapped.activeDecisionIds = () => {
+            const result = snapshotData(readKeys());
+            if (!result.ok || !Array.isArray(result.value)) return null;
+            const verified = getVerifiedLiveAdoptedDecisionSet();
+            return [...new Set(result.value.filter((key) => typeof key === 'string' && isVerifiedLiveRuntimeKey(key, runtime, verified)))];
+        };
+    }
+    return wrapped;
+}
+
 export function deriveVerifiedLiveV3AuthoritySync(
     v3Runtime = defaultV3Release,
     hubResult = null,
@@ -755,9 +787,7 @@ export function deriveVerifiedLiveV3AuthoritySync(
                         rejectedSet.add(typeof key === 'object' && key !== null ? 'INVALID_DECISION_KEY' : String(key));
                         continue;
                     }
-                    const allowRuntimeKey = !isForbiddenHoldDecisionKey(key)
-                        && verifiedMasterSet.has(key)
-                        && (v3Runtime === defaultV3Release || !isUntrustedRuntimeHoldKey(key));
+                    const allowRuntimeKey = isVerifiedLiveRuntimeKey(key, v3Runtime, verifiedMasterSet);
                     if (allowRuntimeKey) {
                         verifiedSet.add(key);
                     } else if (v3Runtime !== defaultV3Release || !canonicalRawSet.has(key)) {
@@ -2409,6 +2439,14 @@ export function verifyM6EnvelopeIsolation(bridgeReport) {
         if (!syn || syn.schema !== RELEASED_SYNTHESIS_SCHEMA || syn.ok !== true) {
             violations.push('INVALID_RELEASED_SYNTHESIS_PAYLOAD');
         } else {
+            // The experimental hub can have caller-selected simulation options; they never
+            // expand the published capability used to audit the separate released synthesis.
+            const authority = getCachedPublishedDomainAuthority();
+            if (!hasConsistentM6SynthesisGovernance(syn, authority)
+                || (relEnv.wholeChart !== syn.wholeChart
+                    && !hasConsistentM6SynthesisGovernance({ ...syn, wholeChart: relEnv.wholeChart }, authority))) {
+                violations.push('INCONSISTENT_M6_SYNTHESIS_GOVERNANCE');
+            }
             const forbiddenExperimentalKeys = ['formationsV3Ext', 'trungChau60', 'phiTinh', 'formationParity', 'extendedFormations', 'multiPlateObservation'];
             for (const k of forbiddenExperimentalKeys) {
                 if (Object.hasOwn(syn, k) || (syn.wholeChart && Object.hasOwn(syn.wholeChart, k))) {
@@ -2719,7 +2757,8 @@ function assembleBridgeFromResolvedComponents(birthInput, extractedOpts, release
                 : 'SYNTHESIS_FAILED';
             return refusedBridgeReport(code, [code]);
         }
-        if (!hasValidReleasedSynthesisShape(releasedSynthesis)) {
+        if (!hasValidReleasedSynthesisShape(releasedSynthesis)
+            || !hasConsistentM6SynthesisGovernance(releasedSynthesis, getCachedPublishedDomainAuthority())) {
             return refusedBridgeReport('RELEASED_SYNTHESIS_ISOLATION_FAILED', ['RELEASED_SYNTHESIS_ISOLATION_FAILED']);
         }
     }
@@ -2910,7 +2949,7 @@ export function buildM6EvidenceBridgeSync(birthInput, options = {}) {
     const releasedSynthesis = callerSuppliedSynthesis
         ? extracted.releasedSynthesis
         : executeReleasedSynthesisSync(birthInput, {
-            v3Runtime: extracted.v3Runtime ?? defaultV3Release,
+            v3Runtime: extracted.v3Runtime ? runtimeForM6Synthesis(extracted.v3Runtime) : defaultV3Release,
             supportingRuntime: extracted.v3Runtime
                 ? (extracted.supportingRuntime ?? null)
                 : (extracted.supportingRuntime !== undefined ? extracted.supportingRuntime : defaultSupportingStarRelease),
@@ -2944,7 +2983,7 @@ export async function buildM6EvidenceBridge(birthInput, options = {}) {
     }
 
     const synthesisOpts = {};
-    if (extracted.v3Runtime) synthesisOpts.v3Runtime = extracted.v3Runtime;
+    if (extracted.v3Runtime) synthesisOpts.v3Runtime = runtimeForM6Synthesis(extracted.v3Runtime);
     if (extracted.supportingRuntime !== undefined) synthesisOpts.supportingRuntime = extracted.supportingRuntime;
     if (extracted.formationEvaluator) synthesisOpts.formationEvaluator = extracted.formationEvaluator;
 

@@ -74,6 +74,7 @@ import {
     findDatedEventProblems,
 } from '../../src/knowledge/semantics/tuHoaPhiTinh/sharedTuHoaPhiTinhRuntime.js';
 import { defaultSupportingStarRelease } from '../../src/knowledge/stars/supportingStarRelease.js';
+import { tokenOf, unitIdOf } from '../../src/knowledge/v3Release/v3Content.js';
 import { defaultV3Release } from '../../src/knowledge/v3Release/v3Runtime.js';
 import {
     SHARED_TEMPORAL_DISPLAY_MAX_BYTES,
@@ -302,14 +303,7 @@ function getV3ArtifactInfo() {
     const raw = readFileSync(new URL('../../src/knowledge/v3Release/v3-release.v1.json', import.meta.url), 'utf8');
     const parsed = JSON.parse(raw);
     const candidates = Array.isArray(parsed?.candidates) ? parsed.candidates : [];
-    const released = candidates.filter((c) => c?.publication === 'released');
-    const withheld = candidates.filter((c) => c?.publication !== 'released');
-    cachedV3ArtifactInfo = deepFreeze({
-        totalCount: candidates.length,
-        releasedCount: released.length,
-        withheldCount: withheld.length,
-        withheldCandidateIds: withheld.map((c) => c.candidateId),
-    });
+    cachedV3ArtifactInfo = deepFreeze(inspectPhase4V3Inventory(candidates));
     return cachedV3ArtifactInfo;
 }
 
@@ -511,6 +505,68 @@ export const PHASE4_WITHHELD_FORMATION_CONTROL = deepFreeze({
     positiveInput: { year: 1988, month: 2, day: 15, hour: 16, gender: 1 },
     peerStars: ['thien_ma', 'vu_khuc', 'loc_ton'],
 });
+
+// Independent Phase 5D holds. Do not derive expected IDs from the release
+// artifact being checked or accept a count-only match.
+const PHASE5D_WITHHELD_UNIT_IDS = Object.freeze([
+    'P2M3:pha_quan:menh:04a',
+    'P2M3:pha_quan:menh:05',
+    'P2M3:pha_quan:menh:07',
+    'P2M3:pha_quan:menh:12',
+    'P2M3:pha_quan:menh:14',
+    'P2:that_sat:quan_loc:1',
+    'P2:liem_trinh:quan_loc:1',
+    'P2:thai_am:quan_loc:1',
+    'P2:cu_mon:tu_tuc:1',
+    'P2:loc_ton:dien_trach:1',
+    PHASE4_WITHHELD_FORMATION_CONTROL.unitId,
+    'P2:huu_bat:menh:2',
+    'P2:huu_bat:menh:3',
+    'P2:ta_phu:no_boc:2',
+    'P2M3:pha_quan:menh:25',
+    'P2M3:pha_quan:menh:26',
+    'P2M3:pha_quan:menh:27',
+    'P2M3:pha_quan:menh:28',
+    'P2M3:pha_quan:menh:29',
+]);
+const EXPECTED_WITHHELD_TOKENS = new Set(PHASE5D_WITHHELD_UNIT_IDS.map(tokenOf));
+const EXPECTED_RELEASED_P3_TOKENS = new Set(PHASE4_RELEASED_P3_FORMATION_FIXTURES.map(({ unitId }) => tokenOf(unitId)));
+const isExactInventory = (ids, expected) => ids.length === expected.size
+    && new Set(ids).size === expected.size && ids.every((id) => expected.has(id));
+
+// Input is parsed artifact JSON, not a caller-provided runtime or authority.
+export function inspectPhase4V3Inventory(candidates) {
+    const records = Array.isArray(candidates) ? candidates : [];
+    const seen = new Set();
+    const withheldCandidateIds = [];
+    const releasedP3CandidateIds = [];
+    let valid = Array.isArray(candidates);
+    let releasedCount = 0;
+    for (const row of records) {
+        const token = row?.candidateId;
+        let unitId;
+        try { unitId = unitIdOf(token); } catch { valid = false; continue; }
+        if (seen.has(token) || (row.unitId !== undefined && row.unitId !== unitId)) valid = false;
+        seen.add(token);
+        if (row.publication === 'released') {
+            releasedCount += 1;
+            if (unitId.startsWith('P3:formation:')) releasedP3CandidateIds.push(token);
+        } else if (row.publication === 'withheld') {
+            withheldCandidateIds.push(token);
+        } else {
+            valid = false;
+        }
+    }
+    return {
+        totalCount: records.length,
+        releasedCount,
+        withheldCount: withheldCandidateIds.length,
+        withheldCandidateIds,
+        releasedP3Count: releasedP3CandidateIds.length,
+        exactWithheldInventory: valid && isExactInventory(withheldCandidateIds, EXPECTED_WITHHELD_TOKENS),
+        exactReleasedP3Inventory: valid && isExactInventory(releasedP3CandidateIds, EXPECTED_RELEASED_P3_TOKENS),
+    };
+}
 
 export const PHASE4_KEY_COHORT_FIXTURES = deepFreeze({
     vcdCleanTuTuc: { year: 1970, month: 4, day: 15, hour: 6, gender: 1 },
@@ -762,10 +818,10 @@ function runD02P3FormationsAndScope006(v3Runtime, v3Info) {
     );
 
     const checks = {
-        all10ReleasedP3FormationsServedOnPositiveWitnesses: released10Served,
-        all10ReleasedP3FormationsAbsentOnNegativeWitnesses: negative10Clean,
+        all10ReleasedP3FormationsServedOnPositiveWitnesses: v3Info.exactReleasedP3Inventory && released10Served,
+        all10ReleasedP3FormationsAbsentOnNegativeWitnesses: v3Info.exactReleasedP3Inventory && negative10Clean,
         withheldTaiLocGiapMaNeverServed: withheldControlUnserved,
-        zeroOf11WithheldCandidatesServed: leakedWithheldIds.length === 0 && withheldIdSet.size >= 11,
+        exact19WithheldCandidatesAbsentFromCorpus: v3Info.exactWithheldInventory && leakedWithheldIds.length === 0,
         scope006BatchCoversAll29BucketABWave4: (
             closedBatch.ok === true
             && closedBatch.counts.bucketA === BUCKET_A_FORMATION_IDS.length
@@ -1687,7 +1743,8 @@ function runD11WholeChartSynthesisAndAdversarialHardening(authority, v3Runtime, 
             && Object.hasOwn(Object.prototype, 'p4Polluted') === false
         ),
         zeroLeaksAndZeroEvaluativeOrDatedViolations: (
-            leakedWithheldIds.length === 0
+            v3Info.exactWithheldInventory
+            && leakedWithheldIds.length === 0
             && safetyAudit.hanHits.length === 0
             && piiAndPathAudit.pathHits.length === 0
             && piiAndPathAudit.sentinelHits.length === 0

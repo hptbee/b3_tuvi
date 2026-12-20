@@ -735,3 +735,45 @@ test('F02: synthesis snapshots preserve valid shared evidence without allowing c
     for (let i = 0; i < 26; i++) expanded = [expanded, expanded];
     assert.equal(snapshotData(expanded, { preserveAliases: true }).ok, false);
 });
+
+
+test('F02: diagnostics accept genuine-shaped hidden M6 metadata without copying it or invoking accessors', () => {
+    const target = { sections: {}, evidenceUnits: [] };
+    const envelope = {
+        authorityContext: Object.defineProperty({}, 'inactiveContracts', { value: ['D7'] }),
+        envelopeIsolation: { valid: true, isolated: true },
+        experimentalStructuralEnvelope: { phiTinh: { status: 'WITHHELD', prose: 'not structural' } },
+    };
+    const accepted = attachVerifiedStructuralDiagnostics(target, envelope).structuralDiagnostics;
+    assert.equal(accepted.envelopeAccepted, true);
+    assert.equal(accepted.envelopeIsolationVerified, true);
+    assert.equal(Object.hasOwn(accepted.sanitizedEnvelope.authorityContext, 'inactiveContracts'), false);
+    assert.equal(accepted.sanitization.proseInjectionDetected, true);
+    const hidden = Object.defineProperties({
+        envelopeIsolation: Object.defineProperty({ valid: true }, 'isolated', { value: true }),
+        experimentalStructuralEnvelope: { phiTinh: Object.defineProperty({}, 'status', { value: 'HIDDEN' }) },
+    }, {
+        schema: { value: 'HIDDEN_SCHEMA' },
+        authorityMode: { value: 'HIDDEN_AUTHORITY' },
+        bridgeDigest: { value: 'HIDDEN_DIGEST' },
+    });
+    const projected = attachVerifiedStructuralDiagnostics(target, hidden).structuralDiagnostics;
+    assert.equal(projected.envelopeAccepted, true);
+    assert.equal(projected.envelopeIsolationVerified, false);
+    assert.equal(projected.sourceSchema, null);
+    assert.equal(projected.authorityMode, 'CLOSED_DEFAULT');
+    assert.equal(projected.bridgeDigest, null);
+    assert.equal(projected.experimentalEngines.flyingStarStatus, null);
+
+    const revokedMetadata = Object.defineProperty({}, 'inactiveContracts', {
+        value: { nested: makeRevokedProxy([]) },
+    });
+    assert.equal(attachVerifiedStructuralDiagnostics(target, { authorityContext: revokedMetadata })
+        .structuralDiagnostics.envelopeAccepted, false);
+    let calls = 0;
+    Object.defineProperty(envelope.authorityContext, 'hiddenGetter', { get() { calls++; throw new Error('unexpected getter'); } });
+    const rejected = attachVerifiedStructuralDiagnostics(target, envelope).structuralDiagnostics;
+    assert.equal(rejected.envelopeAccepted, false);
+    assert.equal(rejected.envelopeIsolationVerified, false);
+    assert.equal(calls, 0);
+});

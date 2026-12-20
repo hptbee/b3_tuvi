@@ -438,13 +438,19 @@ test('Dim 7: Multi-formation chart evaluator evaluateChartFormationLifecycles en
     // Also verify FX-04 (FD-P3-28 vs FD-V12A) cross-formation structural exclusion surfacing on a synthetic multi-branch fixture
     const synthFx04 = prepSynthetic({
         menh: 12,
-        quan_loc: 1,
-        stars: { 12: { major: ['Tham Lang', 'Vũ Khúc'], misc: ['Đà La'] } },
-    }).prepared.handle;
-    const fx04Res = evaluateChartFormationLifecycles(synthFx04, {
+        stars: { 12: { major: ['Tham Lang', 'Vũ Khúc'], bad: ['Đà La'] } },
+    });
+    assert.equal(synthFx04.prepared.valid, true);
+    const fx04Menh = synthFx04.chart.palaces.find((p) => p.functionId === 'menh');
+    assert.equal(fx04Menh?.branchId, 12);
+    assert.deepEqual(new Set(fx04Menh.stars.map((star) => star.starId)), new Set(['tham_lang', 'vu_khuc', 'da_la']));
+    const fx04Res = evaluateChartFormationLifecycles(synthFx04.prepared.handle, {
         formationIds: ['combo_28', 'combo_12'],
     });
     assertGovernanceLocks(fx04Res);
+    for (const id of ['FD-P3-28', 'FD-V12A']) {
+        assert.equal(fx04Res.byDefinitionId[id].canonicalLifecycle.axes.baseStructure.satisfied, true, id);
+    }
     assert.ok(fx04Res.crossFormationAnalysis.exclusionConflicts.some((c) => (
         c.exclusionId === 'FX-04'
         && c.state === 'VIOLATED'

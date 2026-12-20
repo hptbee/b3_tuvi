@@ -411,11 +411,27 @@ test('WS5 Witnesses: all 33 Phase 5C witnesses + 7 lifecycle categories on real 
     assert.equal(allDpc.zeroPolarityNetting, true);
 });
 
+test('F06: structural fixtures reject unsupported options and star buckets', () => {
+    assert.throws(() => prepSynthetic({ menh: 12, quan_loc: 1 }), /Unsupported synthetic chart option: quan_loc/);
+    assert.throws(
+        () => prepSynthetic({ menh: 12, stars: { 11: { misc: ['Địa Không'] } } }),
+        /Unsupported synthetic star bucket at branch 11: misc/,
+    );
+});
+
 test('F01: additive combo_57/58 definitions remain separate without cross-formation self-pairs', () => {
-    const c57 = prepSynthetic({
+    const c57Fixture = prepSynthetic({
         menh: 12,
-        stars: { 11: { misc: ['Địa Không'] }, 1: { misc: ['Địa Kiếp'] } },
-    }).prepared.handle;
+        stars: { 11: { bad: ['Địa Không'] }, 1: { bad: ['Địa Kiếp'] } },
+    });
+    assert.equal(c57Fixture.prepared.valid, true);
+    assert.equal(c57Fixture.chart.palaces.find((p) => p.functionId === 'menh')?.branchId, 12);
+    const placedBranches = (starId) => c57Fixture.chart.palaces
+        .filter((p) => p.stars.some((star) => star.starId === starId))
+        .map((p) => p.branchId);
+    assert.deepEqual(placedBranches('dia_khong'), [11]);
+    assert.deepEqual(placedBranches('dia_kiep'), [1]);
+    const c57 = c57Fixture.prepared.handle;
     const c58 = castWitnessChart({ year: 1971, month: 10, day: 19, hour: 2, gender: 1 }).chart;
     const options = { d3AllTuHoaUnanimousActive: true };
     for (const [chart, formationId, legacyId, modernId] of [
@@ -431,6 +447,8 @@ test('F01: additive combo_57/58 definitions remain separate without cross-format
         assert.equal(batch.duplicateInputCount, 2);
         assert.deepEqual(batch.results.map((x) => x.definitionId), [legacyId, modernId]);
         const [legacy, modern] = batch.results;
+        assert.equal(legacy.canonicalLifecycle.axes.baseStructure.satisfied, true, legacyId);
+        assert.equal(modern.canonicalLifecycle.axes.baseStructure.satisfied, true, modernId);
         assert.deepEqual(legacy, evaluateDynamicFormationLifecycle(legacyId, chart, options));
         assert.deepEqual(modern, evaluateDynamicFormationLifecycle(modernId, chart, options));
         assert.equal(batch.byDefinitionId[legacyId], legacy);

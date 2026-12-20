@@ -568,3 +568,78 @@ test('Fail-closed authority & client-forged chart rejection + advancedStructural
     const active = activeDecisions(cached1);
     assert.ok(active.has(DK.D7_LN1) && active.has(DK.OD_D3_TUHOA_AB));
 });
+
+test('F09 Phase H wrappers read only own option and input data without invoking getters or revoked proxies', () => {
+    assert.ok(LIVE_AUTHORITY, 'live published combined authority must load');
+    const request = { input: BASE_BIRTH, view: BASE_VIEW };
+    let traps = 0;
+    const withGetter = (obj, key) => Object.defineProperty(obj, key, {
+        enumerable: true,
+        get() {
+            traps += 1;
+            throw new Error(`unexpected getter: ${key}`);
+        },
+    });
+    const revoked = (target) => {
+        const { proxy, revoke } = Proxy.revocable(target, {});
+        revoke();
+        return proxy;
+    };
+    const palaces = castLocalChart(BASE_BIRTH).normalizedChart.palaces.map((palace) => ({
+        functionId: palace.functionId,
+        structure: { branchId: palace.branchId },
+        evidence: [],
+    }));
+    const synthesis = {
+        schema: RELEASED_SYNTHESIS_SCHEMA_ID,
+        ok: true,
+        synthesisDigest: 'a'.repeat(64),
+        palaces,
+    };
+    const validOptions = { authority: LIVE_AUTHORITY, natalSynthesis: synthesis };
+    const direct = evaluateSharedTemporalDisplay(BASE_BIRTH, BASE_VIEW, validOptions);
+    const http = handleSharedTemporalDisplayRequest(request, validOptions);
+    assert.equal(http.httpStatus, 200);
+    assert.deepEqual(http.body, direct);
+    assert.equal(direct.ok, true);
+    assert.equal(direct.publication, 'WITHHELD');
+    assert.equal(direct.natalCitationOverlay.status, 'AVAILABLE');
+    assert.equal(direct.natalCitationOverlay.synthesisDigest, synthesis.synthesisDigest);
+
+    for (const options of [
+        withGetter({ authority: LIVE_AUTHORITY }, 'natalSynthesis'),
+        { authority: LIVE_AUTHORITY, natalSynthesis: revoked({}) },
+        { authority: LIVE_AUTHORITY, natalSynthesis: { ...synthesis, palaces: revoked([]) } },
+    ]) {
+        const display = evaluateSharedTemporalDisplay(BASE_BIRTH, BASE_VIEW, options);
+        const response = handleSharedTemporalDisplayRequest(request, options);
+        assert.equal(display.ok, true, 'only the optional malformed overlay is refused');
+        assert.equal(display.natalCitationOverlay.status, 'NOT_EVALUABLE');
+        assert.deepEqual(display.natalCitationOverlay.overlays, []);
+        assert.equal(display.publication, 'WITHHELD');
+        assert.equal(response.httpStatus, 200);
+        assert.deepEqual(response.body, display);
+    }
+    for (const options of [withGetter({}, 'authority'), { authority: revoked({}) }]) {
+        const display = evaluateSharedTemporalDisplay(BASE_BIRTH, BASE_VIEW, options);
+        const response = handleSharedTemporalDisplayRequest(request, options);
+        assert.equal(display.reasonCode, 'UNRESOLVED_AUTHORITY');
+        assert.equal(display.publication, 'WITHHELD');
+        assert.equal(response.httpStatus, 403);
+        assert.deepEqual(response.body, display);
+    }
+    for (const options of [withGetter({}, 'reloadAuthority'), revoked({}), revoked([])]) {
+        const display = evaluateSharedTemporalDisplay(BASE_BIRTH, BASE_VIEW, options);
+        const response = handleSharedTemporalDisplayRequest(request, options);
+        assert.equal(display.reasonCode, 'INVALID_OPTIONS');
+        assert.equal(response.httpStatus, 400);
+        assert.equal(response.body.reasonCode, 'INVALID_SERVER_OPTIONS');
+    }
+
+    for (const body of [withGetter({ view: BASE_VIEW }, 'input'), { input: revoked({}), view: BASE_VIEW }]) {
+        const response = handleSharedTemporalDisplayRequest(body, validOptions);
+        assert.equal(response.httpStatus, 400);
+        assert.equal(response.body.reasonCode, 'INVALID_REQUEST_BODY');
+    }
+    assert.equal(traps, 0);
+});

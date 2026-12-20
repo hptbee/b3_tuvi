@@ -24,6 +24,8 @@ import { DK, P2BR_DN_PALACES } from '../knowledge/semantics/domainContracts/cont
 import { isPlainRecord, ownData, snapshotData } from '../knowledge/semantics/plainSnapshot.js';
 import { evaluateSharedVcdD51A, R_SECTION_CANDIDATE_ROSTER } from '../knowledge/semantics/domainContracts/d5VoChinhDieu.js';
 import { getCachedPublishedDomainAuthority } from '../knowledge/semantics/domainContracts/publishedAuthority.js';
+import { v2ActiveStagedKeys } from '../knowledge/semantics/domainContracts/d245Contracts.js';
+import { activeDecisions as grantedAuthorityKeys, decisionLanes } from '../knowledge/semantics/domainContracts/authority.js';
 import { interpretChart } from './pipeline.js';
 import { publicAnalysis } from './publicAnalysis.js';
 import { GROUP_LABELS_VI, SECTION_LABELS_VI, POLARITY_LABELS_VI, PALACE_LABELS_VI, SUMMARY_SECTION_LABELS_VI, D4_GOVERNANCE_GUARD,
@@ -706,6 +708,267 @@ function optData(rawOpts, key, fallback = undefined) {
     return d.found && d.data && d.value !== undefined ? d.value : fallback;
 }
 
+const M6_PRESENTATION_HOLDS = Object.freeze({ publication: PUBLICATION, method: 'NONE', interpretation: null });
+const D4_CLOSED_BOUNDARY = Object.freeze(buildD4ContractBoundary());
+const D4_NO_EVALUATIVE_OUTPUT = Object.freeze({
+    publication: PUBLICATION, method: 'NONE', scoring: 'NONE', netting: false, winner: null, winnerProfileId: null, eligibleForText: false,
+});
+const D4_NO_PUBLIC_OUTPUT = Object.freeze({
+    ...D4_NO_EVALUATIVE_OUTPUT, editorialRelease: PUBLICATION, interpretationAllowed: false, publicExposure: false,
+    numericScoring: 'FORBIDDEN', definitePredictionsAllowed: false, datedEventPredictionsAllowed: false,
+});
+const D4_WITHHELD_SUMMARY = Object.freeze({ availability: 'withheld', interpretation: null, method: 'NONE' });
+const m6HasFields = (record, fields) => isPlainRecord(record) && Object.entries(fields).every(([key, expected]) => {
+    const d = Object.getOwnPropertyDescriptor(record, key);
+    return d?.enumerable && Object.hasOwn(d, 'value') && d.value === expected;
+});
+const m6HasExactFields = (record, fields) => m6HasFields(record, fields)
+    && Reflect.ownKeys(record).length === Object.keys(fields).length;
+
+/**
+ * Validate the published DTO contract, not caller-provided booleans. Runtime-reported structural
+ * statuses and capability-gated D4 entailment are different channels, but all duplicates of
+ * either must agree. An actual authority capability is a ceiling, never a reason to fill in a
+ * missing claim or open a public summary. This helper reads only known own data fields.
+ */
+export function hasConsistentM6SynthesisGovernance(synthesis, authority = null, allowReadinessWrapper = false) {
+    if (!isPlainRecord(synthesis)) return false;
+    const staged = v2ActiveStagedKeys(authority);
+    const stageFlag = (flag, key) => flag === false || (flag === true && staged.has(key));
+    const wc = optData(synthesis, 'wholeChart', null);
+    const rootWave = optData(synthesis, 'wave5ControlledSynthesis', null);
+    const chartWave = optData(wc, 'wave5ControlledSynthesis', null);
+    const full = ownData(synthesis, 'schema').found || ownData(synthesis, 'wholeChart').found;
+    if (full) {
+        if (!m6HasFields(synthesis, { schema: RELEASED_SYNTHESIS_SCHEMA, ok: true, audience: 'PRIVATE_INTERNAL', publication: PUBLICATION })
+            || !m6HasFields(wc, M6_PRESENTATION_HOLDS) || !isPlainRecord(rootWave) || !isPlainRecord(chartWave)) return false;
+    } else if (!allowReadinessWrapper || !isPlainRecord(rootWave)
+        || (ownData(synthesis, 'publication').found && !m6HasFields(synthesis, { publication: PUBLICATION }))) {
+        return false;
+    }
+
+    const canonicalWave = chartWave ?? rootWave;
+    const boundary = optData(canonicalWave, 'd4ContractBoundary');
+    const d4Active = optData(boundary, 'd4Active');
+    const entailmentActive = optData(boundary, 'entailmentActive');
+    const status = optData(boundary, 'status');
+    if (!stageFlag(d4Active, DK.D4_A) || !stageFlag(entailmentActive, DK.D4_ENTAILMENT_V1)
+        || (d4Active ? status !== 'ACTIVE' : !['UNKNOWN_NO_CAPABILITY', 'NOT_ADOPTED'].includes(status))) return false;
+    const expectedBoundary = {
+        ...D4_CLOSED_BOUNDARY, d4Active, status, entailmentActive,
+        entailmentContractStatus: entailmentActive ? 'ACTIVE' : 'NOT_ADOPTED',
+    };
+
+    const d7Adopted = optData(optData(canonicalWave, 'temporalBoundary'), 'd7Adopted');
+    const isolation = optData(canonicalWave, 'fourLayerIsolation');
+    const isolated3 = optData(isolation, 'layer3FormationsAndTemporal');
+    const formationsStatus = optData(isolated3, 'formationsStatus');
+    const d2Adopted = formationsStatus === 'AUTHORITY_ACTIVE_ZERO_RELEASED_UNITS';
+    const isolatedD4Adopted = optData(optData(isolation, 'layer4CrossSchoolExperimental'), 'd4Adopted');
+    if (!stageFlag(d7Adopted, DK.D7_LN1) || !stageFlag(isolatedD4Adopted, DK.D4_A)
+        || (d2Adopted && ![DK.D2_STRUCT, DK.D2_DIGEST, DK.D2_UNIT].every((key) => staged.has(key)))
+        || (!d2Adopted && formationsStatus !== 'WITHHELD_PENDING_MDC_D2_1')) return false;
+    const exactStringList = (array, expected) => !types.isProxy(array) && Array.isArray(array)
+        && ownData(array, 'length').value === expected.length
+        && expected.every((value, i) => ownData(array, String(i)).value === value);
+    const temporalMatches = (node) => m6HasFields(node, {
+        schema: TEMPORAL_BOUNDARY_DISCLOSURE_SCHEMA, d7AuthorityKey: DK.D7_LN1, d7Adopted, temporalProseAllowed: false,
+    }) && exactStringList(optData(node, 'activeCapabilities'), ['PURE_STRUCTURAL_LIMIT_ANCHORS_ONLY'])
+        && exactStringList(optData(node, 'withheldCapabilities'), [
+            'DAI_HAN_PROSE', 'TIEU_HAN_PROSE', 'LUU_NIEN_PROSE', 'TEMPORAL_EVENT_PREDICTION',
+        ]);
+    const isolationMatches = (node) => m6HasFields(node, { schema: FOUR_LAYER_ISOLATION_SCHEMA })
+        && m6HasFields(optData(node, 'layer2ReleasedUnits'), { polarityNetting: 'FORBIDDEN', numericScoring: 'FORBIDDEN' })
+        && m6HasFields(optData(node, 'layer3FormationsAndTemporal'), {
+            formationsStatus,
+            temporalStatus: d7Adopted ? 'AUTHORITY_ACTIVE_ZERO_RELEASED_UNITS' : 'WITHHELD_PENDING_MDC_D7_1',
+            releasedFormationCount: 0, releasedTemporalCount: 0,
+        })
+        && m6HasFields(optData(node, 'layer4CrossSchoolExperimental'), {
+            status: 'ISOLATED_NON_PUBLIC', d4Adopted: isolatedD4Adopted, phiTinhServed: false, trungChau60Served: false, publicProseAllowed: false,
+        });
+    const aliasesMatch = (node) =>
+        m6HasExactFields(optData(node, 'd4ContractBoundary'), expectedBoundary)
+        && m6HasExactFields(optData(node, 'controlledSynthesisPolicy'), expectedBoundary)
+        && m6HasExactFields(optData(node, 'd4GovernanceGuard'), D4_GOVERNANCE_GUARD)
+        && temporalMatches(optData(node, 'temporalBoundary'))
+        && isolationMatches(optData(node, 'fourLayerIsolation'));
+    const noExtraPublicClaims = (node) => Object.entries({
+        editorialRelease: PUBLICATION, interpretationAllowed: false, publicExposure: false,
+        publicSummaryAuthorized: false, d4SummaryActive: false, numericScoringAllowed: false,
+        polarityNettingAllowed: false, temporalProseAllowed: false,
+    }).every(([key, expected]) => !ownData(node, key).found || m6HasFields(node, { [key]: expected }))
+        && (!ownData(node, 'publicSummary').found || m6HasExactFields(optData(node, 'publicSummary'), D4_WITHHELD_SUMMARY));
+    const disclosureMatches = (node) => m6HasFields(node, {
+        netting: false, polarityNetting: 'FORBIDDEN', numericScoring: 'FORBIDDEN', bothSidesKept: true, winner: null,
+    }) && temporalMatches(optData(node, 'temporalBoundary'));
+    const disclosuresMatch = (node) => disclosureMatches(optData(node, 'unresolvedAndCountervailing'))
+        && disclosureMatches(optData(node, 'unresolvedDisclosures'));
+    const waveMatches = (node) => m6HasFields(node, M6_PRESENTATION_HOLDS) && aliasesMatch(node) && noExtraPublicClaims(node)
+        && disclosuresMatch(node) && disclosuresMatch(optData(node, 'sections'));
+    if (!noExtraPublicClaims(synthesis) || !waveMatches(rootWave) || (full && (!noExtraPublicClaims(wc) || !waveMatches(chartWave)
+        || !aliasesMatch(wc) || !disclosuresMatch(wc) || !disclosuresMatch(optData(wc, 'sections'))
+        || !disclosuresMatch(optData(synthesis, 'sections'))
+        || !temporalMatches(optData(synthesis, 'temporalBoundary')) || !isolationMatches(optData(synthesis, 'fourLayerIsolation'))))) return false;
+    if (!full) return true;
+
+    const entailment = optData(synthesis, 'd4Entailment');
+    const d4AActive = optData(entailment, 'd4AActive');
+    const d4EntailActive = optData(entailment, 'd4EntailActive');
+    if (!stageFlag(d4AActive, DK.D4_A) || !stageFlag(d4EntailActive, DK.D4_ENTAILMENT_V1)) return false;
+    const authorityActive = d4AActive && d4EntailActive;
+    const domain = optData(wc, 'domain');
+    const reported = optData(domain, 'activeDecisions');
+    const keys = decisionKeys(reported);
+    if (reported !== null && keys === null) return false;
+    const on = (key) => keys?.includes(key) === true;
+    const decisionStatus = (key) => keys === null ? 'UNKNOWN_NO_CAPABILITY' : on(key) ? 'ACTIVE' : 'INACTIVE';
+    const d4 = optData(domain, 'd4');
+    const d2 = optData(domain, 'd2');
+    const activeAuthority = decisionLanes(authority) ? grantedAuthorityKeys(authority) : new Set();
+    // This field claims the complete active inventory, so even otherwise unused names must be
+    // unique keys from a real owner-capability lane. Null and an empty list remain distinct.
+    if (keys !== null && (new Set(keys).size !== keys.length || keys.some((key) => !activeAuthority.has(key)))) return false;
+    const runtimeDecision = (node, key, fields = {}) => (!on(key) || activeAuthority.has(key))
+        && m6HasFields(node, { ...fields, status: decisionStatus(key) });
+    if ([DK.D5_1A, DK.D5_MENH_STRUCT_V1, DK.D7_ASSESS_V1].some((key) => on(key) && !staged.has(key))) return false;
+    const supporting = optData(domain, 'supporting');
+    const supCtx = optData(supporting, 'supCtx');
+    const supSet = optData(supporting, 'supSet');
+    const supportingSections = [
+        [supCtx, 'ex1', DK.SUP_EX1], [supCtx, 'zone', DK.SUP_ZONE], [supCtx, 'solo', DK.SUP_SOLO],
+        [supCtx, 'xiangSheng', DK.SUP_XIANGSHENG], [supSet, 'ji', DK.SUP_JI], [supSet, 'sisha', DK.SUP_SISHA],
+        [supSet, 'sha', DK.SUP_SHA],
+    ];
+    if (!supportingSections.every(([node, field, key]) => (!on(key) || activeAuthority.has(key))
+        && m6HasFields(node, { [field]: decisionStatus(key) }))
+        || !runtimeDecision(optData(supporting, 'supBr'), DK.SUP_BR, { contract: 'MDC-SUPBR/1' })
+        || !runtimeDecision(optData(supporting, 'supGrp'), DK.SUP_GRP, { contract: 'MDC-SUPGRP/1', decision: DK.SUP_GRP })
+        || !m6HasFields(supCtx, { contract: 'MDC-SUPCTX/1' }) || !m6HasFields(supSet, { contract: 'MDC-SUPSET/1' })) return false;
+    const brightness = optData(domain, 'brightness');
+    if (!m6HasFields(brightness, { leafOutcome: 'PER_PALACE_STAR_UNIT_LEAF' })
+        || ![['menh', DK.D1, BRIGHTNESS_AUTHORITY.MENH_D1], ['menhDayNight', DK.DN_COMBINED, BRIGHTNESS_AUTHORITY.MENH_D1_DN],
+            ['palaces', DK.P2_BR, BRIGHTNESS_AUTHORITY.PALACE_P2BR], ['palaceDayNight', DK.P2_BR_DN, BRIGHTNESS_AUTHORITY.PALACE_P2BR_DN]]
+            .every(([name, key, scope]) => runtimeDecision(optData(brightness, name), key, { authority: scope, decision: key }))
+        || !runtimeDecision(optData(brightness, 'displayLabels'), DK.P2_D6_LABELS, {
+            decision: DK.P2_D6_LABELS, displayWired: false, interpretiveEffect: 'NONE',
+        })
+        || !exactStringList(optData(optData(brightness, 'menh'), 'scope'), ['menh'])
+        || !exactStringList(optData(optData(brightness, 'menhDayNight'), 'scope'), ['menh'])
+        || !exactStringList(optData(optData(brightness, 'menhDayNight'), 'requires'), [DK.D1])
+        || !exactStringList(optData(optData(brightness, 'menhDayNight'), 'stars'), ['thai_duong'])
+        || !m6HasFields(optData(brightness, 'palaces'), { scope: 'NON_MENH_FUNCTION_PALACES' })
+        || !exactStringList(optData(optData(brightness, 'palaces'), 'excludes'), ['menh'])
+        || !exactStringList(optData(optData(brightness, 'palaceDayNight'), 'scope'), P2BR_DN_PALACES)
+        || !exactStringList(optData(optData(brightness, 'palaceDayNight'), 'requires'), [DK.P2_BR])
+        || !exactStringList(optData(optData(brightness, 'palaceDayNight'), 'stars'), ['thai_duong'])) return false;
+    const phase4Coherence = (phase4) => optData(optData(phase4, 'crossLayerCoherence'), 'layer4ControlledSynthesisAndTemporal');
+    const rootPhase4 = optData(synthesis, 'phase4WholeChartIntelligence');
+    const phase4OK = optData(rootPhase4, 'ok');
+    const phase4D7 = optData(phase4Coherence(rootPhase4), 'd7Ln1Active', false);
+    const phase4D2 = optData(optData(rootPhase4, 'formationLifecycle86'), 'd2StructuralKeysActive', false);
+    const rootVcd = optData(synthesis, 'vcdStructuralEvidence');
+    const vcdAuthorityActive = optData(rootVcd, 'authorityActive');
+    const vcdStatus = optData(rootVcd, 'status');
+    if (vcdAuthorityActive ? !['BORROWING_CONTEXT_ONLY', 'NOT_APPLICABLE', 'UNRESOLVED'].includes(vcdStatus)
+        : vcdStatus !== 'UNRESOLVED_AUTHORITY') return false;
+    const d5 = optData(domain, 'd5');
+    if (!m6HasFields(d5, { contract: 'D5-VCD-BORROWING/v1', status: 'UNRESOLVED_D5' })
+        || !runtimeDecision(optData(d5, 'd51a'), DK.D5_1A, {
+            decision: DK.D5_1A, scope: 'D5-S1_TU_TUC_ONLY', authorityActive: vcdAuthorityActive,
+        })) return false;
+    if (!stageFlag(phase4D7, DK.D7_LN1) || !stageFlag(vcdAuthorityActive, DK.D5_1A)
+        || typeof phase4D2 !== 'boolean'
+        || (phase4D2 && ![DK.D2_STRUCT, DK.D2_DIGEST, DK.D2_UNIT].every((key) => staged.has(key)))) return false;
+    const hasStagedAuthority = d4AActive || d4EntailActive || phase4D7 || phase4D2 || vcdAuthorityActive;
+    const expectedStatus = d4Active ? 'ACTIVE' : keys === null && !hasStagedAuthority ? 'UNKNOWN_NO_CAPABILITY' : 'NOT_ADOPTED';
+    if (status !== expectedStatus || on(D4_SUMMARY_V1_KEY)
+        || d4Active !== (on(DK.D4_A) || d4AActive) || entailmentActive !== (on(DK.D4_ENTAILMENT_V1) || d4EntailActive)
+        || isolatedD4Adopted !== on(DK.D4_A) || d7Adopted !== on(DK.D7_LN1)
+        || d2Adopted !== [DK.D2_STRUCT, DK.D2_DIGEST, DK.D2_UNIT].every(on)
+        || !m6HasFields(d4, { decision: DK.D4_A, status: decisionStatus(DK.D4_A) })
+        || !m6HasFields(optData(d4, 'entailment'), { decision: DK.D4_ENTAILMENT_V1, status: decisionStatus(DK.D4_ENTAILMENT_V1) })
+        || !m6HasFields(optData(domain, 'd7'), { decision: DK.D7_LN1, status: decisionStatus(DK.D7_LN1) })
+        || ![['struct', DK.D2_STRUCT], ['digest', DK.D2_DIGEST], ['unit', DK.D2_UNIT]].every(([name, key]) =>
+            stageFlag(on(key), key) && m6HasFields(optData(d2, name), { decision: key, status: decisionStatus(key) }))) return false;
+    const d2AuthorityMatches = (record) => m6HasFields(record, { contract: 'D2-FORMATION-AUTHORITY/v1', proseEligibility: PUBLICATION })
+        && [['struct', DK.D2_STRUCT], ['digest', DK.D2_DIGEST], ['unit', DK.D2_UNIT]].every(([name, key]) =>
+            m6HasFields(optData(optData(record, 'decisions'), name), {
+                decision: key, status: keys === null ? 'UNKNOWN_NO_CAPABILITY' : on(key) ? 'ACTIVE' : 'NOT_ADOPTED',
+            }));
+    const formationMatches = (node) => m6HasFields(node, { interpretationAllowed: false, interpretation: null })
+        && d2AuthorityMatches(optData(node, 'd2Authority'));
+    if (!formationMatches(optData(wc, 'formationLinkage')) || [rootWave, chartWave, optData(synthesis, 'sections'), optData(wc, 'sections')]
+        .some((node) => {
+            const linkage = optData(node, 'formationLinkage');
+            return !formationMatches(linkage) || !m6HasFields(linkage, { d2Active: d2Adopted, unsourcedProseAllowed: false });
+        })) return false;
+    const limits = optData(optData(wc, 'limitations'), 'fourLayerGates');
+    if (!m6HasFields(optData(limits, 'layer3FormationAuthority'), {
+        d2StructActive: on(DK.D2_STRUCT), d2DigestActive: on(DK.D2_DIGEST), d2UnitActive: on(DK.D2_UNIT), proseEligibility: PUBLICATION,
+    }) || !m6HasFields(optData(limits, 'layer4SynthesisAndTemporal'), {
+        d4Active: on(DK.D4_A), d4EntailmentActive: on(DK.D4_ENTAILMENT_V1), d7Ln1Active: d7Adopted,
+        entailmentContractStatus: on(DK.D4_ENTAILMENT_V1) ? 'ACTIVE' : 'NOT_ADOPTED',
+        perClaimDigestReviewStatus: 'NOT_PERFORMED', method: 'NONE', publication: PUBLICATION,
+    })) return false;
+    const temporalReadiness = optData(wc, 'temporalReadiness');
+    if (!m6HasFields(temporalReadiness, { publication: PUBLICATION, releasedTemporalUnits: 0 })
+        || !m6HasFields(optData(temporalReadiness, 'luuThaiTuePointer'), {
+            decision: DK.D7_LN1, status: decisionStatus(DK.D7_LN1), scope: 'CALCULATION_POINTER_ONLY', meaningAuthorized: false,
+        })) return false;
+    const d4EntailmentFields = {
+        ...D4_NO_EVALUATIVE_OUTPUT, schema: D4_ENTAILMENT_BRIDGE_SCHEMA, interpretation: null, d4AActive, d4EntailActive, authorityActive,
+        status: authorityActive ? 'ACTIVE_STRUCTURAL_WITHHELD' : 'UNRESOLVED_AUTHORITY',
+    };
+    const palaces = optData(synthesis, 'palaces');
+    if (types.isProxy(palaces) || !Array.isArray(palaces) || palaces.length !== PALACE_FUNCTION_ORDER.length
+        || !PALACE_FUNCTION_ORDER.every((_, i) => m6HasFields(ownData(palaces, String(i)).value, M6_PRESENTATION_HOLDS))) return false;
+    const summaryFields = { d4SummaryActive: false, publicSummaryAuthorized: false };
+    const summaryRemainsWithheld = (node, fields) => m6HasFields(node, { ...fields, ...summaryFields })
+        && m6HasExactFields(optData(node, 'publicSummary'), D4_WITHHELD_SUMMARY);
+    for (const node of [synthesis, wc]) {
+        const phase4 = optData(node, 'phase4WholeChartIntelligence');
+        const vcd = optData(node, 'vcdStructuralEvidence');
+        if (!m6HasFields(phase4, { ok: phase4OK })
+            || !m6HasFields(vcd, {
+                decisionKey: DK.D5_1A, authorityActive: vcdAuthorityActive, publication: PUBLICATION, status: vcdStatus,
+                scope: 'D5-S1', targetFunctionId: 'tu_tuc', borrowingContextAvailable: vcdStatus === 'BORROWING_CONTEXT_ONLY',
+                proseAllowed: false, interpretation: null, expertVerified: false,
+            })
+            || !exactStringList(optData(vcd, 'borrowedUnitIds'), []) || !exactStringList(optData(vcd, 'borrowedMainStarIds'), [])
+            || (vcdAuthorityActive ? !m6HasFields(optData(vcd, 'tuTucEvaluation'), {
+                scopeId: 'D5-S1', functionId: 'tu_tuc', childCountPrediction: null,
+                borrowedStarsMutateOccupancy: false, oppositeStemBorrowed: false,
+            }) : !m6HasFields(vcd, { tuTucEvaluation: null }))
+            || !m6HasFields(optData(vcd, 'invariants'), {
+                borrowedStarsMutateOccupancy: false, childCountPredictionAllowed: false, fabricatedProseAllowed: false,
+                scoring: 'NONE', netting: false, winner: null,
+            })
+            || !m6HasFields(optData(vcd, 'd5S1bChildCountScope'), { status: PUBLICATION, childCountPrediction: null })
+            || !m6HasFields(optData(node, 'd4Entailment'), d4EntailmentFields)
+            || !summaryRemainsWithheld(optData(node, 'd4TraceableSummary'), {
+                ...D4_NO_EVALUATIVE_OUTPUT, schema: D4_TRACEABLE_SUMMARY_SCHEMA, authorityActive,
+            })
+            || !m6HasFields(phase4, { ...D4_NO_PUBLIC_OUTPUT, schema: PHASE4_WHOLE_CHART_INTELLIGENCE_SCHEMA })) return false;
+        if (optData(phase4, 'ok') === true) {
+            const coherence = phase4Coherence(phase4);
+            if (!summaryRemainsWithheld(phase4, {})
+                || !m6HasFields(optData(phase4, 'formationLifecycle86'), { d2StructuralKeysActive: phase4D2 })
+                || !m6HasFields(coherence, { ...summaryFields, d4AActive, d4EntailActive, d7Ln1Active: phase4D7, temporalProseAllowed: false })
+                || !summaryRemainsWithheld(optData(phase4, 'sevenThemes'), {
+                    ...D4_NO_PUBLIC_OUTPUT, schema: CONTROLLED_SEVEN_THEMES_SCHEMA,
+                })
+                || !m6HasFields(optData(phase4, 'temporalBoundaryLocks'), {
+                    d7Ln1Active: phase4D7, temporalProseAllowed: false, publication: PUBLICATION,
+                })) return false;
+        } else if (!m6HasFields(phase4, { ok: false, crossLayerCoherence: null, sevenThemes: null, temporalBoundaryLocks: null })
+            || ['publicSummary', 'publicSummaryAuthorized', 'd4SummaryActive'].some((key) => ownData(phase4, key).found)) {
+            return false;
+        }
+    }
+    return true;
+}
+
 function decisionKeys(raw) {
     const copy = synthesisData(raw);
     return Array.isArray(copy) && copy.every((key) => typeof key === 'string') ? copy : null;
@@ -818,15 +1081,12 @@ export function buildControlledM6SynthesisReadiness(chartOrInput, options = {}) 
     if (isPlainRecord(chartOrInput)) {
         const wc = optData(chartOrInput, 'wholeChart', null);
         const existing = optData(wc, 'wave5ControlledSynthesis', null) ?? optData(chartOrInput, 'wave5ControlledSynthesis', null);
-        const ready = synthesisData(existing);
-        if (isPlainRecord(ready) && ready.publication === PUBLICATION && ready.method === 'NONE' && ready.interpretation === null
-            && ready.fourLayerIsolation?.schema === FOUR_LAYER_ISOLATION_SCHEMA
-            && ready.temporalBoundary?.schema === TEMPORAL_BOUNDARY_DISCLOSURE_SCHEMA
-            && ready.temporalBoundary?.temporalProseAllowed === false
-            && ready.d4GovernanceGuard?.unrestrictedProseAllowed === false
-            && ready.d4GovernanceGuard?.numericScoringAllowed === false
-            && ready.d4GovernanceGuard?.polarityNettingAllowed === false) {
-            return deepFreeze(ready);
+        if (ownData(wc, 'wave5ControlledSynthesis').found || ownData(chartOrInput, 'wave5ControlledSynthesis').found) {
+            const auth = isPlainRecord(options) ? optionAuthority(options) : { explicit: true, value: null };
+            const capability = auth.explicit ? auth.value : getCachedPublishedDomainAuthority();
+            const ready = synthesisData(existing);
+            return isPlainRecord(ready) && hasConsistentM6SynthesisGovernance(chartOrInput, capability, true)
+                ? deepFreeze(ready) : fallback(undefined, []);
         }
     }
     try {
