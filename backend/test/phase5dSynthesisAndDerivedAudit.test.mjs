@@ -236,6 +236,7 @@ test('F04: genuine held M6 DTOs are reusable; contradictory duplicated governanc
     assert.equal(cached.d4ContractBoundary.d4Active, true);
     assert.equal(cached.d4ContractBoundary.entailmentActive, true);
     assert.equal(cached.d4ContractBoundary.summaryActive, false);
+    assert.equal(cached.fourLayerIsolation.layer4CrossSchoolExperimental.trungChau60Served, false);
     assert.equal(buildM6EvidenceBridgeSync(M6_GOVERNANCE_BIRTH, { releasedSynthesis: syn }).ok, true);
     const forgedCapability = { authority: { adopted: true, decisions: ['MDC-D4/1#D4-A', 'MDC-D4-ENTAIL/1#D4-ENTAILMENT-V1'] } };
     assert.equal(buildControlledM6SynthesisReadiness(syn, forgedCapability).d4ContractBoundary.d4Active, false);
@@ -270,6 +271,7 @@ test('F04: genuine held M6 DTOs are reusable; contradictory duplicated governanc
         [['sections', 'unresolvedDisclosures', 'temporalBoundary', 'temporalProseAllowed'], true],
         [['wholeChart', 'phase4WholeChartIntelligence', 'sevenThemes', 'publicSummaryAuthorized'], true],
         [['wholeChart', 'wave5ControlledSynthesis', 'temporalBoundary', 'activeCapabilities'], ['PERIOD_PROSE']],
+        [['wave5ControlledSynthesis', 'fourLayerIsolation', 'layer4CrossSchoolExperimental', 'trungChau60Served'], true],
     ];
     for (const [path, value] of mutations) {
         const changed = replace(syn, path, value);

@@ -154,8 +154,8 @@
       "driftAnalysis": {
         "semanticDigestsUnchangedAcrossCohort": true,
         "m6m7ProvenanceReportDriftedAfterAnti1SrcEdits": false,
-        "committedWave12ReportDigest": "22fb666ec0040458a7a0bd3d9b32fae4e6493da88cce47e6daa0badbf2ab0c7b",
-        "recomputedWave12ReportDigest": "22fb666ec0040458a7a0bd3d9b32fae4e6493da88cce47e6daa0badbf2ab0c7b",
+        "committedWave12ReportDigest": "30431d0a78fb0010cf97728d5754fc1be6e8f0d3870c437d34d3cef3493e9276",
+        "recomputedWave12ReportDigest": "30431d0a78fb0010cf97728d5754fc1be6e8f0d3870c437d34d3cef3493e9276",
         "committedWave12SoftwareLfSha256": null,
         "recomputedWave12SoftwareLfSha256": null,
         "reason": "fingerprint.js hashes backend/src/** plus 4 manifest/script extras (never frontend/src/**), while m6m7-private-consistency/build-and-verify.mjs leaves software.lfSha256 null because it does not invoke fingerprint.js directly; Anti 1 PR #1018 already refreshed m6m7-consistency-report.v1.json to 4a422de8... (0 drift on main), whereas backend/test/anti3Wave24IntegrationAndQa.test.mjs:171 still pins the pre-#1018 #986 digest b6fc7454...",
@@ -274,5 +274,5 @@
       "passed": true
     }
   },
-  "artifactSha256": "77f83f4530655ea3bdd5e88da5699bb8b4b8c5d57524f745c3882cda4d4430fc"
+  "artifactSha256": "5c40b3b62f5c002e4e2940ee0cb61b565ff6b03c3f1e84488f26fb0e1b95f50a"
 }

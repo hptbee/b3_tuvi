@@ -905,6 +905,11 @@ export function buildD4ContractBoundary(active = null, authority = null) {
 
 export const TEMPORAL_BOUNDARY_DISCLOSURE_SCHEMA = 'b3.m7-temporal-boundary-disclosure/1';
 export const FOUR_LAYER_ISOLATION_SCHEMA = 'b3.m6-four-layer-isolation/1';
+export const CLOSED_CROSS_SCHOOL_OUTPUT = Object.freeze({
+    phiTinhServed: false,
+    trungChau60Served: false,
+    publicProseAllowed: false,
+});
 export const VERIFIED_STRUCTURAL_DIAGNOSTICS_SCHEMA = 'b3.m6-verified-structural-diagnostics/1';
 export const SIX_PLUS_ONE_AXES_SCHEMA = 'b3.controlled-synthesis-axes-6plus1/1';
 export const D4_ENTAILMENT_BRIDGE_SCHEMA = 'b3.d4-entailment-bridge/1';
@@ -2777,9 +2782,7 @@ export function buildFourLayerIsolationSummary(options = {}) {
         layer4CrossSchoolExperimental: {
             status: 'ISOLATED_NON_PUBLIC',
             d4Adopted,
-            phiTinhServed: false,
-            trungChau60Served: false,
-            publicProseAllowed: false,
+            ...CLOSED_CROSS_SCHOOL_OUTPUT,
         },
     };
 }

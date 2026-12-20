@@ -68,6 +68,10 @@ test('keyboard reaches and activates the print control', async ({ page }) => {
   await page.keyboard.press('Tab');
   await expect(flowNavigation.getByRole('link', { name: 'Kết quả lá số', exact: true })).toBeFocused();
   await page.keyboard.press('Tab');
+  await expect(flowNavigation.getByRole('link', { name: 'So sánh giờ sinh', exact: true })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(flowNavigation.getByRole('link', { name: '11 tầng đọc', exact: true })).toBeFocused();
+  await page.keyboard.press('Tab');
   await expect(page.locator('.birth-edit > summary')).toBeFocused();
   await expect(page.locator('.birth-edit')).not.toHaveAttribute('open', '');
   await page.keyboard.press('Tab');

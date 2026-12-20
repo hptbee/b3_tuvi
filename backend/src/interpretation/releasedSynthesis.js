@@ -41,7 +41,7 @@ import { GROUP_LABELS_VI, SECTION_LABELS_VI, POLARITY_LABELS_VI, PALACE_LABELS_V
     buildSixPlusOneAxesGeometry, buildD4EntailmentBridge, buildD4TraceableSummary, authorizePublicD4Summary,
     buildControlledSevenThemesSynthesis, buildPhase4WholeChartIntelligence,
     buildWave5ControlledSynthesis, defaultFormationEvaluator, getCachedFormationEvaluator,
-    hasCompleteSynthesisPalaceRing, synthesisData } from './releasedSynthesisSections.js';
+    hasCompleteSynthesisPalaceRing, synthesisData, CLOSED_CROSS_SCHOOL_OUTPUT } from './releasedSynthesisSections.js';
 
 export const RELEASED_SYNTHESIS_SCHEMA = 'b3.private-released-synthesis/1';
 /** The only Vietnamese this layer authors: a fixed gap marker, never a reading. */
@@ -785,7 +785,7 @@ export function hasConsistentM6SynthesisGovernance(synthesis, authority = null, 
             releasedFormationCount: 0, releasedTemporalCount: 0,
         })
         && m6HasFields(optData(node, 'layer4CrossSchoolExperimental'), {
-            status: 'ISOLATED_NON_PUBLIC', d4Adopted: isolatedD4Adopted, phiTinhServed: false, trungChau60Served: false, publicProseAllowed: false,
+            status: 'ISOLATED_NON_PUBLIC', d4Adopted: isolatedD4Adopted, ...CLOSED_CROSS_SCHOOL_OUTPUT,
         });
     const aliasesMatch = (node) =>
         m6HasExactFields(optData(node, 'd4ContractBoundary'), expectedBoundary)
