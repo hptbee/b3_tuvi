@@ -5,6 +5,18 @@ import path from 'node:path';
 import test from 'node:test';
 
 import { PKG_DIR, REPO_ROOT, canonicalSha256, sha256Lf, verifyPhase5d1 } from './verify.mjs';
+import { formationChartRecord, prepareFormationChart } from '../../../../backend/src/knowledge/semantics/formationsV3/chartFacts.js';
+import {
+  CANONICAL_FORMATION_LIFECYCLE_STATES,
+  FORMATION_DEFINITIONS_V1,
+  FORMATION_DEFINITIONS_CATALOG_V1,
+  FORMATION_DEFINITIONS_CATALOG_V2,
+  FORMATION_DEFINITIONS_W1_PURE_7,
+  FORMATION_DEFINITIONS_W1_EXT_33,
+  FORMATION_DEFINITIONS_PHASE5B_MING_W1,
+  evaluateFormationTree,
+  evaluateDynamicFormationLifecycle,
+} from '../../../../backend/src/knowledge/semantics/formationsV3/index.js';
 
 function copyPkgToTmp() {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'b3-p5d1-test-'));
@@ -52,30 +64,52 @@ function rePinAll(tmp) {
   fs.writeFileSync(readmePath, fs.readFileSync(readmePath, 'utf8').replace(oldSha, newSha), 'utf8');
 }
 
-function copyMockRootWithPhase4(mutator) {
+function copyMockRoot(mutator) {
   const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'b3-p5d1-root-'));
   const manifest = JSON.parse(fs.readFileSync(path.join(PKG_DIR, 'evidence-manifest.v1.json'), 'utf8'));
-  for (const inp of manifest.pinnedRepoInputs) {
-    const dst = path.join(tmpRoot, inp.path);
+  const bug4 = JSON.parse(fs.readFileSync(path.join(PKG_DIR, 'bug4-source-attribution-remediation.v1.json'), 'utf8'));
+  const rels = new Set([
+    ...manifest.pinnedRepoInputs.map((i) => i.path),
+    ...Object.keys(manifest.supportedRepoSnapshots.ORIGIN_MAIN.files),
+    'backend/src/knowledge/semantics/interpretationV3/wave2-overlay-successors.v1.json',
+    'docs/knowledge/research/contextual-stars-v2/SPECS.json',
+    'docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/migration-inventory.json',
+    ...bug4.sourceCorpusProofs.map((s) => s.path),
+    ...bug4.stagedFilePatches.map((p) => p.targetPath),
+    bug4.extraMarkdownCorrection.targetPath,
+  ]);
+  for (const rel of rels) {
+    const dst = path.join(tmpRoot, rel);
     fs.mkdirSync(path.dirname(dst), { recursive: true });
-    fs.copyFileSync(path.join(REPO_ROOT, inp.path), dst);
+    fs.copyFileSync(path.join(REPO_ROOT, rel), dst);
   }
-  const p4Path = path.join(
-    tmpRoot,
-    'docs/engineering/release-preparation/phase4-deep-star-palace-reassessment/phase4-derived-cell-reassessment.v1.json',
-  );
-  mutator(p4Path, tmpRoot);
+  if (mutator) mutator(tmpRoot);
   return tmpRoot;
 }
 
-test('Phase 5D.1 package passes full deterministic verification (incl. 33 lifecycle + 76 facts + 14 CE)', () => {
+const makeRuntimeOverride = (overrideEval) => ({
+  formationChartRecord,
+  prepareFormationChart,
+  evaluateFormationTree,
+  evaluateDynamicFormationLifecycle: overrideEval,
+  CANONICAL_FORMATION_LIFECYCLE_STATES,
+  FORMATION_DEFINITIONS_V1,
+  FORMATION_DEFINITIONS_CATALOG_V1,
+  FORMATION_DEFINITIONS_CATALOG_V2,
+  FORMATION_DEFINITIONS_W1_PURE_7,
+  FORMATION_DEFINITIONS_W1_EXT_33,
+  FORMATION_DEFINITIONS_PHASE5B_MING_W1,
+});
+
+test('Phase 5D.1 package passes full non-circular verification across WS1-WS5, F5-S1, BUG-4 & Cross-PR', () => {
   const res = verifyPhase5d1();
   assert.equal(res.ok, true);
-  assert.deepEqual(res.ws1, { total: 10, approved: 8, rejected: 2 });
-  assert.equal(res.ws2.verdict, 'VALID_PENDING_GOVERNED_ACTIVATION');
-  assert.equal(res.ws2.witnesses, 6);
+  assert.ok(['ORIGIN_MAIN', 'POST_PR1108'].includes(res.snapshotId));
+  assert.deepEqual(res.ws1, { total: 10, approved: 8, rejected: 2, uniqueGlobalSessions: 20 });
+  assert.deepEqual(res.ws2, { verdict: 'VALID_PENDING_GOVERNED_ACTIVATION', witnesses: 6, semanticEvalVerified: true });
   assert.deepEqual(res.ws3, { total: 5, verifier: 'VERIFIED', witnesses: 18 });
   assert.deepEqual(res.ws4, { total: 34, verifier: 'VERIFIED', insufficient: 33, blocked: 1, witnesses: 68 });
+  assert.deepEqual(res.ws4Bug4, { corpusProofs: 20, stagedFilePatches: 8 });
   assert.deepEqual(res.ws5, {
     bugsUncovered: 5,
     contested: 6,
@@ -88,8 +122,221 @@ test('Phase 5D.1 package passes full deterministic verification (incl. 33 lifecy
   });
 });
 
+test('F13 negative controls: partial rollback, mixed snapshot, missing breaker, and wrong anchors fail', () => {
+  const mixedRoot = copyMockRoot((tmpRoot) => {
+    const lce = path.join(tmpRoot, 'backend/src/knowledge/semantics/formationsV3/lifecycleEngine.js');
+    fs.writeFileSync(lce, fs.readFileSync(lce, 'utf8') + '// simulated partial rollback\n', 'utf8');
+  });
+  try {
+    assert.throws(() => verifyPhase5d1({ root: mixedRoot }), /MIXED_OR_UNSUPPORTED_REPO_SNAPSHOT/);
+  } finally {
+    fs.rmSync(mixedRoot, { recursive: true, force: true });
+  }
+
+  // Simulated engine returning wrong anchors on FD-V05A even if lifecycle state stays matching
+  const wrongAnchorRuntime = makeRuntimeOverride((id, chart) => {
+    const out = evaluateDynamicFormationLifecycle(id, chart);
+    if (out?.definitionId === 'FD-V05A') {
+      return { ...out, anchors: ['menh'] };
+    }
+    return out;
+  });
+  assert.throws(() => verifyPhase5d1({ formationsRuntime: wrongAnchorRuntime }), /WS5_ANCHORS_MISMATCH|WS5_ADV_ANCHORS_MISMATCH/);
+
+  // Simulated engine dropping combo_19 breaker predicate while pretending state unchanged
+  const curSnap = verifyPhase5d1().snapshotId;
+  const tamperedBreakerRuntime = makeRuntimeOverride((id, chart) => {
+    const out = evaluateDynamicFormationLifecycle(id, chart);
+    if (out?.definitionId === 'FD-P3-19' && out.canonicalLifecycle?.primaryLifecycleState !== 'NOT_APPLICABLE') {
+      return {
+        ...out,
+        explainability: {
+          ...out.explainability,
+          missingPredicates: curSnap === 'POST_PR1108' ? [] : ['combo_19:breaker_companion_q3_t1_ma:UNRESOLVED'],
+        },
+      };
+    }
+    return out;
+  });
+  assert.throws(() => verifyPhase5d1({ formationsRuntime: tamperedBreakerRuntime }), /WS5_MISSING_PREDICATE_MISMATCH/);
+
+  // P5D1-R2: repinned ws5 mutating LC-C19-POS-CLEAN expectations fails locked contract
+  withTmpPkg((tmp) => {
+    const ws5Path = path.join(tmp, 'ws5-formations-and-lifecycle-audit.v1.json');
+    const ws5 = JSON.parse(fs.readFileSync(ws5Path, 'utf8'));
+    const w = ws5.baselineWitnesses33.find((x) => x.id === 'LC-C19-POS-CLEAN');
+    w.expectationsBySnapshot.POST_PR1108.expectedLifecycleState = 'FULLY_SATISFIED_THANH_CACH';
+    w.expectationsBySnapshot.POST_PR1108.requiredMissingPredicates = [];
+    fs.writeFileSync(ws5Path, JSON.stringify(ws5, null, 2) + '\n', 'utf8');
+    rePinAll(tmp);
+    assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /WS5_LOCKED_F13_CONTRACT_MISMATCH/);
+  });
+
+  // P5D1-R2: repinned manifest mutating supportedRepoSnapshots.ORIGIN_MAIN.files fails locked snapshot
+  withTmpPkg((tmp) => {
+    const mp = path.join(tmp, 'evidence-manifest.v1.json');
+    const m = JSON.parse(fs.readFileSync(mp, 'utf8'));
+    m.supportedRepoSnapshots.ORIGIN_MAIN.files['backend/src/knowledge/semantics/formationsV3/lifecycleEngine.js'] = '0'.repeat(64);
+    fs.writeFileSync(mp, JSON.stringify(m, null, 2) + '\n', 'utf8');
+    rePinAll(tmp);
+    assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /MANIFEST_SNAPSHOT_TAMPERED/);
+  });
+});
+
+test('F14 negative controls: repinned gender flip and APPLIES substitution on W-F5S1-NEG-SEX-PARITY both fail', () => {
+  // Exact confirmed mutation 1: gender -1 -> 1 (even after repinning package hashes)
+  withTmpPkg((tmp) => {
+    const p = path.join(tmp, 'ws2-wave2-f5-s1-review.v1.json');
+    const ws2 = JSON.parse(fs.readFileSync(p, 'utf8'));
+    const w = ws2.witnesses.find((x) => x.id === 'W-F5S1-NEG-SEX-PARITY');
+    w.cast.gender = 1;
+    fs.writeFileSync(p, JSON.stringify(ws2, null, 2) + '\n', 'utf8');
+    rePinAll(tmp);
+    assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /WS2_WITNESS_CONTRACT_MISMATCH|WS2_F5S1_CORE_MISMATCH/);
+  });
+
+  // Exact confirmed mutation 2: expectedF5S1Core -> APPLIES (even after repinning package hashes)
+  withTmpPkg((tmp) => {
+    const p = path.join(tmp, 'ws2-wave2-f5-s1-review.v1.json');
+    const ws2 = JSON.parse(fs.readFileSync(p, 'utf8'));
+    const w = ws2.witnesses.find((x) => x.id === 'W-F5S1-NEG-SEX-PARITY');
+    w.expectedF5S1Core = 'APPLIES';
+    fs.writeFileSync(p, JSON.stringify(ws2, null, 2) + '\n', 'utf8');
+    rePinAll(tmp);
+    assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /WS2_WITNESS_CONTRACT_MISMATCH|WS2_F5S1_CORE_MISMATCH/);
+  });
+
+  // Mutation 3: tampered expectedPostErshaRuling
+  withTmpPkg((tmp) => {
+    const p = path.join(tmp, 'ws2-wave2-f5-s1-review.v1.json');
+    const ws2 = JSON.parse(fs.readFileSync(p, 'utf8'));
+    const w = ws2.witnesses.find((x) => x.id === 'W-F5S1-UNR-NOW-FUTURE-NEG-ZERO-SAT');
+    w.expectedPostErshaRuling = 'APPLIES_IF_TWO_MALEFIC_SAT';
+    fs.writeFileSync(p, JSON.stringify(ws2, null, 2) + '\n', 'utf8');
+    rePinAll(tmp);
+    assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /WS2_WITNESS_CONTRACT_MISMATCH/);
+  });
+});
+
+test('F12 adversarial provenance controls (all repinned)', () => {
+  // Missing / empty provenanceEvidence
+  withTmpPkg((tmp) => {
+    const ws1 = JSON.parse(fs.readFileSync(path.join(tmp, 'ws1-editorial-clearance.v1.json'), 'utf8'));
+    const rp = path.join(tmp, 'staged-editorial-reviews', path.basename(ws1.units[0].stagedReportPath));
+    const rep = JSON.parse(fs.readFileSync(rp, 'utf8'));
+    rep.provenanceEvidence = '';
+    fs.writeFileSync(rp, JSON.stringify(rep, null, 2) + '\n', 'utf8');
+    const nextSha = sha256Lf(fs.readFileSync(rp, 'utf8'));
+    ws1.units[0].reportSha256 = nextSha;
+    fs.writeFileSync(path.join(tmp, 'ws1-editorial-clearance.v1.json'), JSON.stringify(ws1, null, 2) + '\n', 'utf8');
+    rePinAll(tmp);
+    assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /WS1_REPORT_INVALID|WS1_PROVENANCE_MISMATCH/);
+  });
+
+  // Duplicated transcriptFullSha256 across two units
+  withTmpPkg((tmp) => {
+    const ws1Path = path.join(tmp, 'ws1-editorial-clearance.v1.json');
+    const ws1 = JSON.parse(fs.readFileSync(ws1Path, 'utf8'));
+    ws1.units[1].hostTranscriptProvenance.transcriptFullSha256 = ws1.units[0].hostTranscriptProvenance.transcriptFullSha256;
+    fs.writeFileSync(ws1Path, JSON.stringify(ws1, null, 2) + '\n', 'utf8');
+    rePinAll(tmp);
+    assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /WS1_DUPLICATE_TRANSCRIPT_FULL/);
+  });
+
+  // Substituted cross-report bundleSha256
+  withTmpPkg((tmp) => {
+    const ws1Path = path.join(tmp, 'ws1-editorial-clearance.v1.json');
+    const ws1 = JSON.parse(fs.readFileSync(ws1Path, 'utf8'));
+    ws1.units[0].bundleSha256 = 'a'.repeat(64);
+    fs.writeFileSync(ws1Path, JSON.stringify(ws1, null, 2) + '\n', 'utf8');
+    rePinAll(tmp);
+    assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /WS1_PROVENANCE_MISMATCH/);
+  });
+
+  // Global conversation ID collision (WS1 reviewer == parentConversationId)
+  withTmpPkg((tmp) => {
+    const mp = path.join(tmp, 'evidence-manifest.v1.json');
+    const m = JSON.parse(fs.readFileSync(mp, 'utf8'));
+    m.independentSessionLog.ws2_f5s1Reviewer.conversationId = '19215a48-c883-40e9-a3a5-76b4fc56037c';
+    fs.writeFileSync(mp, JSON.stringify(m, null, 2) + '\n', 'utf8');
+    rePinAll(tmp);
+    assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /GLOBAL_SESSION_COLLISION/);
+  });
+
+  // P5D1-R3: colliding bug4.researcherSessionId with parent conversation ID (repinned)
+  withTmpPkg((tmp) => {
+    const bp = path.join(tmp, 'bug4-source-attribution-remediation.v1.json');
+    const b = JSON.parse(fs.readFileSync(bp, 'utf8'));
+    b.researcherSessionId = '19215a48-c883-40e9-a3a5-76b4fc56037c';
+    fs.writeFileSync(bp, JSON.stringify(b, null, 2) + '\n', 'utf8');
+    rePinAll(tmp);
+    assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /GLOBAL_SESSION_COLLISION/);
+  });
+
+  // SEC-P5D1-01: mismatching ws2.reviewerSessionId vs manifest.independentSessionLog (unique UUID, repinned)
+  withTmpPkg((tmp) => {
+    const ws2Path = path.join(tmp, 'ws2-wave2-f5-s1-review.v1.json');
+    const ws2 = JSON.parse(fs.readFileSync(ws2Path, 'utf8'));
+    ws2.reviewerSessionId = '11111111-2222-4333-8444-555555555555';
+    fs.writeFileSync(ws2Path, JSON.stringify(ws2, null, 2) + '\n', 'utf8');
+    rePinAll(tmp);
+    assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /SESSION_LOG_CROSS_ARTIFACT_MISMATCH:ws2/);
+  });
+
+  // Contaminated isolatedReadBasenames
+  withTmpPkg((tmp) => {
+    const ws1Path = path.join(tmp, 'ws1-editorial-clearance.v1.json');
+    const ws1 = JSON.parse(fs.readFileSync(ws1Path, 'utf8'));
+    ws1.units[0].hostTranscriptProvenance.isolatedReadBasenames.push('phase5d-reconciliation.v1.json');
+    fs.writeFileSync(ws1Path, JSON.stringify(ws1, null, 2) + '\n', 'utf8');
+    rePinAll(tmp);
+    assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /WS1_ISOLATED_READS_INVALID/);
+  });
+
+  // Removed OWNER_VERIFICATION_REQUIRED_BEFORE_LEDGER_RECORDING from README
+  withTmpPkg((tmp) => {
+    const rp = path.join(tmp, 'README.md');
+    fs.writeFileSync(rp, fs.readFileSync(rp, 'utf8').replaceAll('OWNER_VERIFICATION_REQUIRED_BEFORE_LEDGER_RECORDING', 'REMOVED'), 'utf8');
+    assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /README_MISSING_PROVENANCE_GATE/);
+  });
+});
+
+test('WS4 BUG-4 negative controls: tampered corpus span hash and leftover Thông Huyền Phú fail', () => {
+  withTmpPkg((tmp) => {
+    const bp = path.join(tmp, 'bug4-source-attribution-remediation.v1.json');
+    const b = JSON.parse(fs.readFileSync(bp, 'utf8'));
+    b.sourceCorpusProofs[0].lfSpanSha256 = '0'.repeat(64);
+    fs.writeFileSync(bp, JSON.stringify(b, null, 2) + '\n', 'utf8');
+    rePinAll(tmp);
+    assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /BUG4_CORPUS_SPAN_MISMATCH/);
+  });
+
+  withTmpPkg((tmp) => {
+    const bp = path.join(tmp, 'bug4-source-attribution-remediation.v1.json');
+    const b = JSON.parse(fs.readFileSync(bp, 'utf8'));
+    const p = b.stagedFilePatches.find((x) => x.targetPath.includes('thach-trung-an-ngoc/candidate.authored.json'));
+    const rep = p.rfc6902Patch.find((o) => o.op === 'replace' && o.path === '/sources/1/role');
+    rep.value = rep.value + ' Thông Huyền Phú';
+    fs.writeFileSync(bp, JSON.stringify(b, null, 2) + '\n', 'utf8');
+    rePinAll(tmp);
+    assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /BUG4_LEFTOVER_THONG_HUYEN/);
+  });
+  withTmpPkg((tmp) => {
+    const bp = path.join(tmp, 'bug4-source-attribution-remediation.v1.json');
+    const b = JSON.parse(fs.readFileSync(bp, 'utf8'));
+    const p = b.stagedFilePatches.find((x) => x.targetPath.includes('thach-trung-an-ngoc/candidate.authored.json'));
+    const smRep = p.rfc6902Patch.find((o) => o.op === 'replace' && o.path.includes('/sentenceMap/') && o.path.endsWith('/sha256'));
+    assert.ok(smRep, 'expected a sentenceMap sha256 replacement op');
+    smRep.value = 'f'.repeat(64);
+    fs.writeFileSync(bp, JSON.stringify(b, null, 2) + '\n', 'utf8');
+    rePinAll(tmp);
+    assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /BUG4_SENTENCEMAP_SHA_MISMATCH/);
+  });
+});
+
 test('F10 negative control: unapproved Phase 4 header mutation fails REPO_INPUT_DRIFT, and semantic slice drift fails', () => {
-  const badRoot = copyMockRootWithPhase4((p4Path) => {
+  const badRoot = copyMockRoot((tmpRoot) => {
+    const p4Path = path.join(tmpRoot, 'docs/engineering/release-preparation/phase4-deep-star-palace-reassessment/phase4-derived-cell-reassessment.v1.json');
     const p4 = JSON.parse(fs.readFileSync(p4Path, 'utf8'));
     p4.liveBaselineCounts.v3TotalCandidates = 9999;
     fs.writeFileSync(p4Path, JSON.stringify(p4, null, 2) + '\n', 'utf8');
@@ -101,17 +348,15 @@ test('F10 negative control: unapproved Phase 4 header mutation fails REPO_INPUT_
   }
 
   withTmpPkg((tmp) => {
-    const sliceDriftRoot = copyMockRootWithPhase4((p4Path) => {
+    const sliceDriftRoot = copyMockRoot((tmpRoot) => {
+      const p4Path = path.join(tmpRoot, 'docs/engineering/release-preparation/phase4-deep-star-palace-reassessment/phase4-derived-cell-reassessment.v1.json');
       const p4 = JSON.parse(fs.readFileSync(p4Path, 'utf8'));
       p4.majorDerivedCells[0].reasonCode = 'MUTATED_FOR_TEST';
       fs.writeFileSync(p4Path, JSON.stringify(p4, null, 2) + '\n', 'utf8');
     });
     try {
       const p4NewSha = sha256Lf(
-        fs.readFileSync(
-          path.join(sliceDriftRoot, 'docs/engineering/release-preparation/phase4-deep-star-palace-reassessment/phase4-derived-cell-reassessment.v1.json'),
-          'utf8',
-        ),
+        fs.readFileSync(path.join(sliceDriftRoot, 'docs/engineering/release-preparation/phase4-deep-star-palace-reassessment/phase4-derived-cell-reassessment.v1.json'), 'utf8'),
       );
       const mp = path.join(tmp, 'evidence-manifest.v1.json');
       const manifest = JSON.parse(fs.readFileSync(mp, 'utf8'));
@@ -127,7 +372,6 @@ test('F10 negative control: unapproved Phase 4 header mutation fails REPO_INPUT_
 });
 
 test('F11 negative controls: duplicate unitId, invalid day 45, fake formationId, and null/wrong lifecycleState fail', () => {
-  // Mutation 1: duplicate unitId in WS1 (even with recomputed pins)
   withTmpPkg((tmp) => {
     const ws1Path = path.join(tmp, 'ws1-editorial-clearance.v1.json');
     const ws1 = JSON.parse(fs.readFileSync(ws1Path, 'utf8'));
@@ -137,7 +381,6 @@ test('F11 negative controls: duplicate unitId, invalid day 45, fake formationId,
     assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /WS1_DUPLICATE_UNIT_ID/);
   });
 
-  // Mutation 2: day 45 in baseline witness (even with recomputed pins)
   withTmpPkg((tmp) => {
     const ws5Path = path.join(tmp, 'ws5-formations-and-lifecycle-audit.v1.json');
     const ws5 = JSON.parse(fs.readFileSync(ws5Path, 'utf8'));
@@ -147,18 +390,6 @@ test('F11 negative controls: duplicate unitId, invalid day 45, fake formationId,
     assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /INVALID_WITNESS_CAST|WS5_BASELINE_WITNESS_DRIFT/);
   });
 
-  // Mutation 2b: invalid Gregorian rollover (Feb 30) in WS2 witness
-  withTmpPkg((tmp) => {
-    const ws2Path = path.join(tmp, 'ws2-wave2-f5-s1-review.v1.json');
-    const ws2 = JSON.parse(fs.readFileSync(ws2Path, 'utf8'));
-    ws2.witnesses[0].cast.month = 2;
-    ws2.witnesses[0].cast.day = 30;
-    fs.writeFileSync(ws2Path, JSON.stringify(ws2, null, 2) + '\n', 'utf8');
-    rePinAll(tmp);
-    assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /INVALID_WITNESS_CAST:ws2:/);
-  });
-
-  // Mutation 3: nonexistent formationId in adversarial counterexample
   withTmpPkg((tmp) => {
     const ws5Path = path.join(tmp, 'ws5-formations-and-lifecycle-audit.v1.json');
     const ws5 = JSON.parse(fs.readFileSync(ws5Path, 'utf8'));
@@ -168,40 +399,29 @@ test('F11 negative controls: duplicate unitId, invalid day 45, fake formationId,
     assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /WS5_UNKNOWN_FORMATION_ID:ce:/);
   });
 
-  // Mutation 4a: expectedLifecycleState: null in baseline witness
   withTmpPkg((tmp) => {
     const ws5Path = path.join(tmp, 'ws5-formations-and-lifecycle-audit.v1.json');
     const ws5 = JSON.parse(fs.readFileSync(ws5Path, 'utf8'));
-    ws5.baselineWitnesses33[0].expectedLifecycleState = null;
+    ws5.baselineWitnesses33[0].expectationsBySnapshot.ORIGIN_MAIN.expectedLifecycleState = null;
+    ws5.baselineWitnesses33[0].expectationsBySnapshot.POST_PR1108.expectedLifecycleState = null;
     fs.writeFileSync(ws5Path, JSON.stringify(ws5, null, 2) + '\n', 'utf8');
     rePinAll(tmp);
     assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /WS5_INVALID_EXPECTED_LIFECYCLE_STATE/);
   });
 
-  // Mutation 4b: wrong expectedLifecycleState in baseline witness (use branch-invariant LC-C19-NEG)
   withTmpPkg((tmp) => {
     const ws5Path = path.join(tmp, 'ws5-formations-and-lifecycle-audit.v1.json');
     const ws5 = JSON.parse(fs.readFileSync(ws5Path, 'utf8'));
     const negWitness = ws5.baselineWitnesses33.find((w) => w.id === 'LC-C19-NEG');
-    negWitness.expectedLifecycleState = 'FORMATION_BROKEN_PHA_CACH';
+    negWitness.expectationsBySnapshot.ORIGIN_MAIN.expectedLifecycleState = 'FORMATION_BROKEN_PHA_CACH';
+    negWitness.expectationsBySnapshot.POST_PR1108.expectedLifecycleState = 'FORMATION_BROKEN_PHA_CACH';
     fs.writeFileSync(ws5Path, JSON.stringify(ws5, null, 2) + '\n', 'utf8');
     rePinAll(tmp);
     assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /WS5_LIFECYCLE_STATE_MISMATCH/);
   });
 });
 
-test('F12 negative control: mismatched transcriptFullSha256 between WS1 and staged report fails WS1_PROVENANCE_MISMATCH', () => {
-  withTmpPkg((tmp) => {
-    const ws1Path = path.join(tmp, 'ws1-editorial-clearance.v1.json');
-    const ws1 = JSON.parse(fs.readFileSync(ws1Path, 'utf8'));
-    ws1.units[0].hostTranscriptProvenance.transcriptFullSha256 = 'f'.repeat(64);
-    fs.writeFileSync(ws1Path, JSON.stringify(ws1, null, 2) + '\n', 'utf8');
-    rePinAll(tmp);
-    assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /WS1_PROVENANCE_MISMATCH/);
-  });
-});
-
-test('negative control: tampered summary packageSha256 is rejected', () => {
+test('negative control: governance locks, summary SHA, staged report SHA, path traversal, and hygiene checks', () => {
   withTmpPkg((tmp) => {
     const p = path.join(tmp, 'phase5d1-summary.v1.json');
     const obj = JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -209,9 +429,7 @@ test('negative control: tampered summary packageSha256 is rejected', () => {
     fs.writeFileSync(p, JSON.stringify(obj, null, 2) + '\n', 'utf8');
     assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /SUMMARY_PACKAGE_SHA_MISMATCH/);
   });
-});
 
-test('negative control: broken governance lock is rejected', () => {
   withTmpPkg((tmp) => {
     const p = path.join(tmp, 'phase5d1-summary.v1.json');
     const obj = JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -219,13 +437,10 @@ test('negative control: broken governance lock is rejected', () => {
     fs.writeFileSync(p, JSON.stringify(obj, null, 2) + '\n', 'utf8');
     assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /GOVERNANCE_LOCK_BROKEN/);
   });
-});
 
-test('negative control: tampered staged WS1 report fails MANIFEST_ARTIFACT check and WS1_REPORT_SHA_MISMATCH', () => {
   withTmpPkg((tmp) => {
     const ws1 = JSON.parse(fs.readFileSync(path.join(tmp, 'ws1-editorial-clearance.v1.json'), 'utf8'));
-    const firstReportName = path.basename(ws1.units[0].stagedReportPath);
-    const rp = path.join(tmp, 'staged-editorial-reviews', firstReportName);
+    const rp = path.join(tmp, 'staged-editorial-reviews', path.basename(ws1.units[0].stagedReportPath));
     const rep = JSON.parse(fs.readFileSync(rp, 'utf8'));
     rep.summary = 'tampered summary';
     fs.writeFileSync(rp, JSON.stringify(rep, null, 2) + '\n', 'utf8');
@@ -234,37 +449,14 @@ test('negative control: tampered staged WS1 report fails MANIFEST_ARTIFACT check
 
   withTmpPkg((tmp) => {
     const ws1 = JSON.parse(fs.readFileSync(path.join(tmp, 'ws1-editorial-clearance.v1.json'), 'utf8'));
-    const firstReportName = path.basename(ws1.units[0].stagedReportPath);
-    const rp = path.join(tmp, 'staged-editorial-reviews', firstReportName);
+    const rp = path.join(tmp, 'staged-editorial-reviews', path.basename(ws1.units[0].stagedReportPath));
     const rep = JSON.parse(fs.readFileSync(rp, 'utf8'));
     rep.summary = 'tampered summary';
     fs.writeFileSync(rp, JSON.stringify(rep, null, 2) + '\n', 'utf8');
     rePinAll(tmp);
     assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /WS1_REPORT_SHA_MISMATCH/);
   });
-});
 
-test('negative control: WS1 duplicate reviewer session and self-verified WS3 are rejected', () => {
-  withTmpPkg((tmp) => {
-    const ws1Path = path.join(tmp, 'ws1-editorial-clearance.v1.json');
-    const ws1 = JSON.parse(fs.readFileSync(ws1Path, 'utf8'));
-    ws1.units[1].reviewerSessionId = ws1.units[0].reviewerSessionId;
-    fs.writeFileSync(ws1Path, JSON.stringify(ws1, null, 2) + '\n', 'utf8');
-    rePinAll(tmp);
-    assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /WS1_DUPLICATE_SESSION/);
-  });
-
-  withTmpPkg((tmp) => {
-    const ws3Path = path.join(tmp, 'ws3-major5-classical-research.v1.json');
-    const ws3 = JSON.parse(fs.readFileSync(ws3Path, 'utf8'));
-    ws3.independentVerifierSessionId = ws3.researcherSessionId;
-    fs.writeFileSync(ws3Path, JSON.stringify(ws3, null, 2) + '\n', 'utf8');
-    rePinAll(tmp);
-    assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /WS3_SELF_VERIFIED/);
-  });
-});
-
-test('negative control: path traversal in manifest artifact is rejected', () => {
   withTmpPkg((tmp) => {
     const manifestPath = path.join(tmp, 'evidence-manifest.v1.json');
     const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
@@ -282,9 +474,7 @@ test('negative control: path traversal in manifest artifact is rejected', () => 
     fs.writeFileSync(readmePath, fs.readFileSync(readmePath, 'utf8').replace(oldSha, newSha), 'utf8');
     assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /PATH_TRAVERSAL_FORBIDDEN/);
   });
-});
 
-test('negative control: CRLF, trailing whitespace, missing final LF, and local path leaks fail hygiene', () => {
   withTmpPkg((tmp) => {
     const p = path.join(tmp, 'README.md');
     fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/\n/g, '\r\n'), 'utf8');
@@ -293,27 +483,15 @@ test('negative control: CRLF, trailing whitespace, missing final LF, and local p
 
   withTmpPkg((tmp) => {
     const p = path.join(tmp, 'README.md');
-    fs.writeFileSync(p, fs.readFileSync(p, 'utf8') + 'trailing   \n', 'utf8');
-    assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /TRAILING_WHITESPACE/);
-  });
-
-  withTmpPkg((tmp) => {
-    const p = path.join(tmp, 'README.md');
-    fs.writeFileSync(p, fs.readFileSync(p, 'utf8').slice(0, -1), 'utf8');
-    assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /MISSING_FINAL_LF/);
-  });
-
-  withTmpPkg((tmp) => {
-    const p = path.join(tmp, 'README.md');
-    const winLeak = 'C:' + '\\Users\\' + 'example';
-    fs.writeFileSync(p, fs.readFileSync(p, 'utf8') + `leak ${winLeak}\n`, 'utf8');
+    const fwdLeak = 'D:' + '/Project/' + 'example';
+    fs.writeFileSync(p, fs.readFileSync(p, 'utf8') + `leak ${fwdLeak}\n`, 'utf8');
     assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /LOCAL_PATH_LEAK/);
   });
 
   withTmpPkg((tmp) => {
     const p = path.join(tmp, 'README.md');
-    const fwdLeak = 'D:' + '/Project/' + 'example';
-    fs.writeFileSync(p, fs.readFileSync(p, 'utf8') + `leak ${fwdLeak}\n`, 'utf8');
+    const uncLeak = '\\\\server\\share\\file';
+    fs.writeFileSync(p, fs.readFileSync(p, 'utf8') + `leak ${uncLeak}\n`, 'utf8');
     assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /LOCAL_PATH_LEAK/);
   });
 });

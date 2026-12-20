@@ -17,7 +17,7 @@
   "scoring": "NONE",
   "baseOriginMainSha": "0dd9ba838ad013291384ea3d84c1ee8e3675185d",
   "readOnlyDependencyPr": 1108,
-  "readOnlyDependencyPrSha": "bc03679c610faed3f2619008b42b9be3d06ee83b",
+  "readOnlyDependencyPrSha": "d6068abd99150cc1b3464ea09e171244d693c0d2",
   "branch": "anti1/phase5d1-editorial-evidence-recovery",
   "auditorSessionId": "092c6feb-3a13-40ed-9691-6db9e6b4107f",
   "auditorModel": "gemini-4-carbon-high",
@@ -40,7 +40,12 @@
         "backend/src/knowledge/semantics/formationsV3/lifecycleEngine.js:1556,3174-3178"
       ],
       "summary": "FD-V38B is silently aliased to broken FD-V38A (PROOF-09 0/518,400 Sửu disjunct), dropping 50% (7,488/14,976) of combo_38 charts including COMBO_38-POS-SUU-V38B.",
-      "recommendedPost1108Fix": "Give FD-V38B its own distinct lifecycle spec instead of aliasing to FD-V38A; also audit FD-V12B/26B/34B/55B aliases."
+      "recommendedPost1108Fix": "Give FD-V38B its own distinct lifecycle spec instead of aliasing to FD-V38A; also audit FD-V12B/26B/34B/55B aliases.",
+      "currentStatusBySnapshot": {
+        "ORIGIN_MAIN": "OPEN",
+        "POST_PR1108": "OPEN",
+        "detail": "FD-V38B still aliased to broken FD-V38A at lifecycleEngine.js:3157-3162 & formationLifecycleMetadata.js:453-454."
+      }
     },
     {
       "id": "BUG-2",
@@ -52,7 +57,12 @@
         "backend/private/formationsV3Ext/declarativePhaseCatalog.js:691-765"
       ],
       "summary": "Dropped quan_loc anchor; reinforcement (branch Tý/Ngọ/Thìn/Tuất) is 0/518,400 on FD-V05A; breaker (same-palace Sun+Moon at Sửu/Mùi) is 0/518,400 on FD-V05A; omits Tân Biên Q-19.5 so Mệnh=Mùi + Triệt falsely returns FULLY_SATISFIED_THANH_CACH.",
-      "recommendedPost1108Fix": "Restore anchors:[menh,quan_loc], remove the two 0/518,400 W1-conflated ASTs, and wire Q-19.5 markers+undefined_set."
+      "recommendedPost1108Fix": "Restore anchors:[menh,quan_loc], remove the two 0/518,400 W1-conflated ASTs, and wire Q-19.5 markers+undefined_set.",
+      "currentStatusBySnapshot": {
+        "ORIGIN_MAIN": "NOT_PRESENT_NO_PHASE5C_TB_SPEC",
+        "POST_PR1108": "FIXED_BY_F07_IN_D6068ABD",
+        "detail": "d6068abd restores anchors=[menh,quan_loc], reinforcement=null, and FD-V05A:breaker_q19_5 across lifecycleEngine.js:1400-1428, formationLifecycleMetadata.js:954, and declarativePhaseCatalog.js:1526-1600."
+      }
     },
     {
       "id": "BUG-3",
@@ -64,7 +74,12 @@
         "backend/src/knowledge/semantics/formationsV3/lifecycleEngine.js:2643-2670"
       ],
       "summary": "DPC-P5C-DINGFU-02 wires undefined_set(gia cát diệu) into rescue (forcing EXPLICITLY_UNRESOLVED on LC-DF02-POS & ADV-CE-04) while Dynamic leaves rescue:null (FULLY_SATISFIED_THANH_CACH); also uncited w1_tongyuan_D:137 (加羊陀沖守宜僧道).",
-      "recommendedPost1108Fix": "Move gia cát diệu out of rescue in DPC-P5C-DINGFU-02 to informational reinforcement and add w1_tongyuan_D:137 adverse transformation qualifier."
+      "recommendedPost1108Fix": "Move gia cát diệu out of rescue in DPC-P5C-DINGFU-02 to informational reinforcement and add w1_tongyuan_D:137 adverse transformation qualifier.",
+      "currentStatusBySnapshot": {
+        "ORIGIN_MAIN": "PARTIAL_BUG3B_OPEN",
+        "POST_PR1108": "PARTIALLY_FIXED_F08_CLOSED_BUG3B_OPEN",
+        "detail": "BUG-3A (F08 DPC-vs-Dynamic rescue drift on dingfu-02) FIXED in d6068abd (declarativePhaseCatalog.js:1522 rescue=null). BUG-3B (uncited w1_tongyuan_D:137 加羊陀沖守宜僧道 on dingfu-02) remains OPEN; staged RFC-6902 patch prepared in WS4 bug4-source-attribution-remediation.v1.json."
+      }
     },
     {
       "id": "BUG-4",
@@ -78,7 +93,12 @@
         "candidates-wave4/kinh-da-giap-menh/candidate.authored.json"
       ],
       "summary": "False attribution of w1_tongyuan_D/E/H.txt to \"Thông Huyền Phú\" (actually Quyển 5 論諸星同位垣); missing W1-TONGYUAN-E-77 in combo_15 sentenceMap[attributionVi].sourceIds; erroneous A:92 vs B:88 note in lifecycle-deep-semantics.v1.json:852; duplicate COMBO_15-NEARMISS-1.",
-      "recommendedPost1108Fix": "Fix attribution text + sentenceMap + witness duplicate in a clean authoring PR."
+      "recommendedPost1108Fix": "Fix attribution text + sentenceMap + witness duplicate in a clean authoring PR.",
+      "currentStatusBySnapshot": {
+        "ORIGIN_MAIN": "OPEN_STAGED_REMEDIATION_IN_PR1109",
+        "POST_PR1108": "OPEN_STAGED_REMEDIATION_IN_PR1109",
+        "detail": "14 JSON + 1 Markdown false Thông Huyền Phú hits, W1-TONGYUAN-E-77 sentenceMap, A:92/B:88 note, duplicate COMBO_15-NEARMISS-1, and dingfu-02 D:137 remain untouched on main/#1108; RFC-6902 patches staged inert in bug4-source-attribution-remediation.v1.json."
+      }
     },
     {
       "id": "BUG-5",
@@ -89,7 +109,12 @@
         "backend/src/knowledge/semantics/formationsV3/scope006FormationReadiness.js:167-550"
       ],
       "summary": "FORMATION_READINESS_ROSTER still lists {combo_32, combo_54, combo_59, combo_02, combo_16} and omits FORMATION_DEFINITIONS_PHASE5B_MING_W1, returning NOT_EVALUABLE for the 5 actual MDC-SCOPE006-FORM/2 Wave-4 formations.",
-      "recommendedPost1108Fix": "Sync FORMATION_READINESS_ROSTER and DEF_BY_KEY with SCOPE006_DEFINITION_PROFILES."
+      "recommendedPost1108Fix": "Sync FORMATION_READINESS_ROSTER and DEF_BY_KEY with SCOPE006_DEFINITION_PROFILES.",
+      "currentStatusBySnapshot": {
+        "ORIGIN_MAIN": "OPEN",
+        "POST_PR1108": "OPEN",
+        "detail": "FORMATION_READINESS_ROSTER in scope006FormationReadiness.js still lists stale {combo_32, combo_54, combo_59, combo_02, combo_16} and omits FORMATION_DEFINITIONS_PHASE5B_MING_W1."
+      }
     }
   ],
   "contestedFormations6": [
@@ -173,10 +198,29 @@
         "hour": 0,
         "gender": 1
       },
-      "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
       "expectedBaseEvalStatus": "MATCH",
-      "expectedLifecycleStatePostPr1108": "EXPLICITLY_UNRESOLVED",
-      "postPr1108BreakerPredicate": "combo_19:breaker_companion_q3_t1_ma"
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-P3-19",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-P3-19",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": [
+            "combo_19:breaker_companion_q3_t1_ma:UNRESOLVED"
+          ]
+        }
+      }
     },
     {
       "id": "LC-C19-COFIRE-TU-MA",
@@ -190,10 +234,29 @@
         "hour": 12,
         "gender": 1
       },
-      "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
       "expectedBaseEvalStatus": "MATCH",
-      "expectedLifecycleStatePostPr1108": "EXPLICITLY_UNRESOLVED",
-      "postPr1108BreakerPredicate": "combo_19:breaker_companion_q3_t1_ma"
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-P3-19",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-P3-19",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": [
+            "combo_19:breaker_companion_q3_t1_ma:UNRESOLVED"
+          ]
+        }
+      }
     },
     {
       "id": "LC-C19-NEG",
@@ -207,8 +270,29 @@
         "hour": 0,
         "gender": 1
       },
-      "expectedLifecycleState": "NOT_APPLICABLE",
-      "expectedBaseEvalStatus": "NO_MATCH"
+      "expectedBaseEvalStatus": "NO_MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-P3-19",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-P3-19",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": [
+            "combo_19:breaker_companion_q3_t1_ma:NO_MATCH"
+          ]
+        }
+      }
     },
     {
       "id": "LC-P27-POS",
@@ -222,8 +306,27 @@
         "hour": 0,
         "gender": 1
       },
-      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
-      "expectedBaseEvalStatus": "MATCH"
+      "expectedBaseEvalStatus": "MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-21-PATTERNS_27",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-21-PATTERNS_27",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "LC-P27-NEARMISS",
@@ -237,8 +340,27 @@
         "hour": 2,
         "gender": 1
       },
-      "expectedLifecycleState": "NOT_APPLICABLE",
-      "expectedBaseEvalStatus": "NO_MATCH"
+      "expectedBaseEvalStatus": "NO_MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-21-PATTERNS_27",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-21-PATTERNS_27",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "LC-C58-POS-LOC-AT-MENH",
@@ -252,8 +374,27 @@
         "hour": 12,
         "gender": 1
       },
-      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
-      "expectedBaseEvalStatus": "MATCH"
+      "expectedBaseEvalStatus": "MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-P58",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-P58",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "LC-C58-NEG",
@@ -267,8 +408,27 @@
         "hour": 0,
         "gender": 1
       },
-      "expectedLifecycleState": "NOT_APPLICABLE",
-      "expectedBaseEvalStatus": "NO_MATCH"
+      "expectedBaseEvalStatus": "NO_MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-P58",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-P58",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "LC-W1-C58-COND-MATCH-EXC-UNRESOLVED",
@@ -282,9 +442,28 @@
         "hour": 2,
         "gender": 1
       },
-      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
       "lifecycleLookupNote": "W3-W1-COMBO_58 indexed in PR #1108 lifecycleEngine.js; origin/main evaluates via combo_58 (FD-P58).",
-      "expectedBaseEvalStatus": "UNRESOLVED"
+      "expectedBaseEvalStatus": "UNRESOLVED",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": false,
+          "resolvedDefinitionId": "FD-P58",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-W1-COMBO_58",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "LC-W1-C58-NEARMISS-NO-HOA-KY",
@@ -298,9 +477,28 @@
         "hour": 12,
         "gender": 1
       },
-      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
       "lifecycleLookupNote": "W3-W1-COMBO_58 indexed in PR #1108 lifecycleEngine.js; origin/main evaluates via combo_58 (FD-P58).",
-      "expectedBaseEvalStatus": "UNRESOLVED"
+      "expectedBaseEvalStatus": "UNRESOLVED",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": false,
+          "resolvedDefinitionId": "FD-P58",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-W1-COMBO_58",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "LC-C44-POS-NHAM",
@@ -314,8 +512,27 @@
         "hour": 0,
         "gender": 1
       },
-      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
-      "expectedBaseEvalStatus": "UNRESOLVED"
+      "expectedBaseEvalStatus": "UNRESOLVED",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-02-COMBO_44",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-02-COMBO_44",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "LC-C44-NEG",
@@ -329,8 +546,27 @@
         "hour": 0,
         "gender": 1
       },
-      "expectedLifecycleState": "NOT_APPLICABLE",
-      "expectedBaseEvalStatus": "NO_MATCH"
+      "expectedBaseEvalStatus": "NO_MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-02-COMBO_44",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-02-COMBO_44",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "LC-C26-POS",
@@ -344,8 +580,27 @@
         "hour": 18,
         "gender": 1
       },
-      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
-      "expectedBaseEvalStatus": "UNRESOLVED"
+      "expectedBaseEvalStatus": "UNRESOLVED",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V26A",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V26A",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "LC-C26-NEARMISS",
@@ -359,8 +614,27 @@
         "hour": 4,
         "gender": 1
       },
-      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
-      "expectedBaseEvalStatus": "UNRESOLVED"
+      "expectedBaseEvalStatus": "UNRESOLVED",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V26A",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V26A",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "LC-C27-POS",
@@ -374,8 +648,27 @@
         "hour": 8,
         "gender": 1
       },
-      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
-      "expectedBaseEvalStatus": "UNRESOLVED"
+      "expectedBaseEvalStatus": "UNRESOLVED",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-P3-27",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-P3-27",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "LC-C27-NEG",
@@ -389,8 +682,27 @@
         "hour": 0,
         "gender": 1
       },
-      "expectedLifecycleState": "NOT_APPLICABLE",
-      "expectedBaseEvalStatus": "NO_MATCH"
+      "expectedBaseEvalStatus": "NO_MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-P3-27",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-P3-27",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "LC-C45-POS-TAT-ACH",
@@ -404,8 +716,29 @@
         "hour": 20,
         "gender": 1
       },
-      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
-      "expectedBaseEvalStatus": "UNRESOLVED"
+      "expectedBaseEvalStatus": "UNRESOLVED",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-03-COMBO_45",
+          "expectedAnchors": [
+            "tat_ach",
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-03-COMBO_45",
+          "expectedAnchors": [
+            "tat_ach",
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "LC-C45-NEG",
@@ -419,8 +752,29 @@
         "hour": 0,
         "gender": 1
       },
-      "expectedLifecycleState": "NOT_APPLICABLE",
-      "expectedBaseEvalStatus": "NO_MATCH"
+      "expectedBaseEvalStatus": "NO_MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-03-COMBO_45",
+          "expectedAnchors": [
+            "tat_ach",
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-03-COMBO_45",
+          "expectedAnchors": [
+            "tat_ach",
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "LC-C45-ADV-MENH-MARKER-BLOCKED",
@@ -434,8 +788,29 @@
         "hour": 0,
         "gender": 1
       },
-      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
-      "expectedBaseEvalStatus": "UNRESOLVED"
+      "expectedBaseEvalStatus": "UNRESOLVED",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-03-COMBO_45",
+          "expectedAnchors": [
+            "tat_ach",
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-03-COMBO_45",
+          "expectedAnchors": [
+            "tat_ach",
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "LC-C45-POS-DIA-KHONG-TAT-ACH",
@@ -449,8 +824,29 @@
         "hour": 10,
         "gender": 1
       },
-      "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
-      "expectedBaseEvalStatus": "MATCH"
+      "expectedBaseEvalStatus": "MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-03-COMBO_45",
+          "expectedAnchors": [
+            "tat_ach",
+            "menh"
+          ],
+          "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-03-COMBO_45",
+          "expectedAnchors": [
+            "tat_ach",
+            "menh"
+          ],
+          "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "LC-C45-POS-DIA-KHONG-MENH",
@@ -464,8 +860,29 @@
         "hour": 14,
         "gender": 1
       },
-      "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
-      "expectedBaseEvalStatus": "MATCH"
+      "expectedBaseEvalStatus": "MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-03-COMBO_45",
+          "expectedAnchors": [
+            "tat_ach",
+            "menh"
+          ],
+          "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-03-COMBO_45",
+          "expectedAnchors": [
+            "tat_ach",
+            "menh"
+          ],
+          "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "LC-C01-POS",
@@ -479,8 +896,27 @@
         "hour": 8,
         "gender": 1
       },
-      "expectedLifecycleState": "FORMATION_BROKEN_PHA_CACH",
-      "expectedBaseEvalStatus": "MATCH"
+      "expectedBaseEvalStatus": "MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-01",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "FORMATION_BROKEN_PHA_CACH",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-01",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "FORMATION_BROKEN_PHA_CACH",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "LC-C01-NEG",
@@ -494,8 +930,27 @@
         "hour": 0,
         "gender": 1
       },
-      "expectedLifecycleState": "NOT_APPLICABLE",
-      "expectedBaseEvalStatus": "NO_MATCH"
+      "expectedBaseEvalStatus": "NO_MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-01",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-01",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "LC-C15-POS",
@@ -509,8 +964,29 @@
         "hour": 16,
         "gender": 1
       },
-      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
-      "expectedBaseEvalStatus": "UNRESOLVED"
+      "expectedBaseEvalStatus": "UNRESOLVED",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-01-COMBO_15",
+          "expectedAnchors": [
+            "menh",
+            "than"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-01-COMBO_15",
+          "expectedAnchors": [
+            "menh",
+            "than"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "LC-C15-NEG",
@@ -524,8 +1000,29 @@
         "hour": 0,
         "gender": 1
       },
-      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
-      "expectedBaseEvalStatus": "NO_MATCH"
+      "expectedBaseEvalStatus": "NO_MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-01-COMBO_15",
+          "expectedAnchors": [
+            "menh",
+            "than"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-01-COMBO_15",
+          "expectedAnchors": [
+            "menh",
+            "than"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "LC-C15-POS-THAN-ONLY",
@@ -539,8 +1036,29 @@
         "hour": 8,
         "gender": 1
       },
-      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
-      "expectedBaseEvalStatus": "UNRESOLVED"
+      "expectedBaseEvalStatus": "UNRESOLVED",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-01-COMBO_15",
+          "expectedAnchors": [
+            "menh",
+            "than"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-01-COMBO_15",
+          "expectedAnchors": [
+            "menh",
+            "than"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "LC-C15-ADV-BINH-STEM-EXCLUDED",
@@ -554,8 +1072,29 @@
         "hour": 12,
         "gender": 1
       },
-      "expectedLifecycleState": "FORMATION_BROKEN_PHA_CACH",
-      "expectedBaseEvalStatus": "UNRESOLVED"
+      "expectedBaseEvalStatus": "UNRESOLVED",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-01-COMBO_15",
+          "expectedAnchors": [
+            "menh",
+            "than"
+          ],
+          "expectedLifecycleState": "FORMATION_BROKEN_PHA_CACH",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-01-COMBO_15",
+          "expectedAnchors": [
+            "menh",
+            "than"
+          ],
+          "expectedLifecycleState": "FORMATION_BROKEN_PHA_CACH",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "LC-DG25-POS",
@@ -569,8 +1108,27 @@
         "hour": 12,
         "gender": 1
       },
-      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
-      "expectedBaseEvalStatus": "UNRESOLVED"
+      "expectedBaseEvalStatus": "UNRESOLVED",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-23-DINGGUI_25",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-23-DINGGUI_25",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "LC-DG25-POS-AT-MAO-COHOST",
@@ -584,8 +1142,27 @@
         "hour": 22,
         "gender": 1
       },
-      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
-      "expectedBaseEvalStatus": "UNRESOLVED"
+      "expectedBaseEvalStatus": "UNRESOLVED",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-23-DINGGUI_25",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-23-DINGGUI_25",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "LC-DG25-NEG",
@@ -599,8 +1176,27 @@
         "hour": 0,
         "gender": 1
       },
-      "expectedLifecycleState": "NOT_APPLICABLE",
-      "expectedBaseEvalStatus": "NO_MATCH"
+      "expectedBaseEvalStatus": "NO_MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-23-DINGGUI_25",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-23-DINGGUI_25",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "LC-DF02-POS",
@@ -614,8 +1210,29 @@
         "hour": 4,
         "gender": 1
       },
-      "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
-      "expectedBaseEvalStatus": "MATCH"
+      "expectedBaseEvalStatus": "MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-24-DINGFU_02",
+          "expectedAnchors": [
+            "menh",
+            "tai_bach"
+          ],
+          "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-24-DINGFU_02",
+          "expectedAnchors": [
+            "menh",
+            "tai_bach"
+          ],
+          "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "LC-DF02-NEG",
@@ -629,8 +1246,29 @@
         "hour": 0,
         "gender": 1
       },
-      "expectedLifecycleState": "NOT_APPLICABLE",
-      "expectedBaseEvalStatus": "NO_MATCH"
+      "expectedBaseEvalStatus": "NO_MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-24-DINGFU_02",
+          "expectedAnchors": [
+            "menh",
+            "tai_bach"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-24-DINGFU_02",
+          "expectedAnchors": [
+            "menh",
+            "tai_bach"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "LC-C05-POS",
@@ -644,10 +1282,31 @@
         "hour": 16,
         "gender": 1
       },
-      "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
       "expectedBaseEvalStatus": "MATCH",
-      "expectedLifecycleStatePostPr1108": "EXPLICITLY_UNRESOLVED",
-      "postPr1108BreakerPredicate": "FD-V05A:breaker_q19_5"
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V05A",
+          "expectedAnchors": [
+            "menh",
+            "quan_loc"
+          ],
+          "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V05A",
+          "expectedAnchors": [
+            "menh",
+            "quan_loc"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": [
+            "FD-V05A:breaker_q19_5:UNRESOLVED"
+          ]
+        }
+      }
     },
     {
       "id": "LC-C05-SUU-PROOF09-NEARMISS",
@@ -661,8 +1320,31 @@
         "hour": 8,
         "gender": 1
       },
-      "expectedLifecycleState": "NOT_APPLICABLE",
-      "expectedBaseEvalStatus": "NO_MATCH"
+      "expectedBaseEvalStatus": "NO_MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V05A",
+          "expectedAnchors": [
+            "menh",
+            "quan_loc"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V05A",
+          "expectedAnchors": [
+            "menh",
+            "quan_loc"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": [
+            "FD-V05A:breaker_q19_5:UNRESOLVED"
+          ]
+        }
+      }
     }
   ],
   "adversarialCounterexamples": [
@@ -684,7 +1366,28 @@
       "menhBranch": "Dậu",
       "quanLocBranch": "Sửu",
       "expectedDefinitionId": "FD-V38A",
-      "expectedLifecycleState": "NOT_APPLICABLE"
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V38A",
+          "expectedAnchors": [
+            "menh",
+            "quan_loc"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V38A",
+          "expectedAnchors": [
+            "menh",
+            "quan_loc"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "ADV-CE-02",
@@ -704,9 +1407,30 @@
       "menhBranch": "Mùi",
       "quanLocBranch": "Hợi",
       "expectedDefinitionId": "FD-V05A",
-      "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
-      "expectedLifecycleStatePostPr1108": "EXPLICITLY_UNRESOLVED",
-      "postPr1108BreakerPredicate": "FD-V05A:breaker_q19_5"
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V05A",
+          "expectedAnchors": [
+            "menh",
+            "quan_loc"
+          ],
+          "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V05A",
+          "expectedAnchors": [
+            "menh",
+            "quan_loc"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": [
+            "FD-V05A:breaker_q19_5:UNRESOLVED"
+          ]
+        }
+      }
     },
     {
       "id": "ADV-CE-03",
@@ -726,9 +1450,30 @@
       "menhBranch": "Mão",
       "quanLocBranch": "Mùi",
       "expectedDefinitionId": "FD-V05A",
-      "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
-      "expectedLifecycleStatePostPr1108": "EXPLICITLY_UNRESOLVED",
-      "postPr1108BreakerPredicate": "FD-V05A:breaker_q19_5"
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V05A",
+          "expectedAnchors": [
+            "menh",
+            "quan_loc"
+          ],
+          "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V05A",
+          "expectedAnchors": [
+            "menh",
+            "quan_loc"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": [
+            "FD-V05A:breaker_q19_5:UNRESOLVED"
+          ]
+        }
+      }
     },
     {
       "id": "ADV-CE-04",
@@ -748,7 +1493,28 @@
       "menhBranch": "Hợi",
       "quanLocBranch": "Mão",
       "expectedDefinitionId": "W3-DISP-24-DINGFU_02",
-      "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH"
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-24-DINGFU_02",
+          "expectedAnchors": [
+            "menh",
+            "tai_bach"
+          ],
+          "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-24-DINGFU_02",
+          "expectedAnchors": [
+            "menh",
+            "tai_bach"
+          ],
+          "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "ADV-CE-05",
@@ -768,7 +1534,26 @@
       "menhBranch": "Mão",
       "quanLocBranch": "Mùi",
       "expectedDefinitionId": "W3-DISP-23-DINGGUI_25",
-      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED"
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-23-DINGGUI_25",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-23-DINGGUI_25",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "ADV-CE-06",
@@ -788,7 +1573,26 @@
       "menhBranch": "Dần",
       "quanLocBranch": "Ngọ",
       "expectedDefinitionId": "W3-DISP-23-DINGGUI_25",
-      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED"
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-23-DINGGUI_25",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-23-DINGGUI_25",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "ADV-CE-07",
@@ -808,7 +1612,28 @@
       "menhBranch": "Ngọ",
       "quanLocBranch": "Tuất",
       "expectedDefinitionId": "W3-GATED-01-COMBO_15",
-      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED"
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-01-COMBO_15",
+          "expectedAnchors": [
+            "menh",
+            "than"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-01-COMBO_15",
+          "expectedAnchors": [
+            "menh",
+            "than"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "ADV-CE-08",
@@ -828,7 +1653,28 @@
       "menhBranch": "Tuất",
       "quanLocBranch": "Dần",
       "expectedDefinitionId": "W3-GATED-01-COMBO_15",
-      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED"
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-01-COMBO_15",
+          "expectedAnchors": [
+            "menh",
+            "than"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-01-COMBO_15",
+          "expectedAnchors": [
+            "menh",
+            "than"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "ADV-CE-09",
@@ -848,7 +1694,28 @@
       "menhBranch": "Ngọ",
       "quanLocBranch": "Tuất",
       "expectedDefinitionId": "W3-GATED-01-COMBO_15",
-      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED"
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-01-COMBO_15",
+          "expectedAnchors": [
+            "menh",
+            "than"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-01-COMBO_15",
+          "expectedAnchors": [
+            "menh",
+            "than"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "ADV-CE-10",
@@ -868,7 +1735,28 @@
       "menhBranch": "Ngọ",
       "quanLocBranch": "Tuất",
       "expectedDefinitionId": "FD-V11A",
-      "expectedLifecycleState": "NOT_APPLICABLE"
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V11A",
+          "expectedAnchors": [
+            "menh",
+            "quan_loc"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V11A",
+          "expectedAnchors": [
+            "menh",
+            "quan_loc"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "ADV-CE-11",
@@ -888,7 +1776,28 @@
       "menhBranch": "Dần",
       "quanLocBranch": "Ngọ",
       "expectedDefinitionId": "FD-V11A",
-      "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH"
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V11A",
+          "expectedAnchors": [
+            "menh",
+            "quan_loc"
+          ],
+          "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V11A",
+          "expectedAnchors": [
+            "menh",
+            "quan_loc"
+          ],
+          "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "ADV-CE-12",
@@ -908,7 +1817,26 @@
       "menhBranch": "Dần",
       "quanLocBranch": "Ngọ",
       "expectedDefinitionId": "W3-DISP-21-PATTERNS_27",
-      "expectedLifecycleState": "EXPLICITLY_UNRESOLVED"
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-21-PATTERNS_27",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-21-PATTERNS_27",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "ADV-CE-13",
@@ -928,7 +1856,26 @@
       "menhBranch": "Thân",
       "quanLocBranch": "Tí",
       "expectedDefinitionId": "FD-01",
-      "expectedLifecycleState": "FORMATION_BROKEN_PHA_CACH"
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-01",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "FORMATION_BROKEN_PHA_CACH",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-01",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "FORMATION_BROKEN_PHA_CACH",
+          "requiredMissingPredicates": []
+        }
+      }
     },
     {
       "id": "ADV-CE-14",
@@ -948,7 +1895,28 @@
       "menhBranch": "Tuất",
       "quanLocBranch": "Dần",
       "expectedDefinitionId": "FD-P3-19",
-      "expectedLifecycleState": "NOT_APPLICABLE"
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-P3-19",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-P3-19",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": [
+            "combo_19:breaker_companion_q3_t1_ma:NO_MATCH"
+          ]
+        }
+      }
     }
   ],
   "ownerDecisionMatrix": [

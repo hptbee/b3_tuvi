@@ -17,7 +17,7 @@
   "scoring": "NONE",
   "baseOriginMainSha": "0dd9ba838ad013291384ea3d84c1ee8e3675185d",
   "readOnlyDependencyPr": 1108,
-  "readOnlyDependencyPrSha": "bc03679c610faed3f2619008b42b9be3d06ee83b",
+  "readOnlyDependencyPrSha": "d6068abd99150cc1b3464ea09e171244d693c0d2",
   "branch": "anti1/phase5d1-editorial-evidence-recovery",
   "independentSessionLog": {
     "ws1_editorialReviewers10": [
@@ -202,28 +202,28 @@
   "packageArtifacts": [
     {
       "rel": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/ws1-editorial-clearance.v1.json",
-      "sha256": "dd359a218dca3d5a80de0c758e73f07ebb19cd5a289c8e337245cbf85aedbe73",
-      "bytes": 36738
+      "sha256": "c4fdf8bbeb22f102e073e9e2e19430be2f9ca8f75758902734709fd8b04c1bc1",
+      "bytes": 38997
     },
     {
       "rel": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/ws2-wave2-f5-s1-review.v1.json",
-      "sha256": "c04944cc9c6d8701364d802035929157367750b7b02199f2da261342df757d26",
+      "sha256": "b4ed29d2659aae6028373b0e81dea5d8064c9d260a11c0dcc620de0cb91c295a",
       "bytes": 9811
     },
     {
       "rel": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/ws3-major5-classical-research.v1.json",
-      "sha256": "281a5f5f0600d687ac113e5fb9ec82085fa00dbe775a6908a4616fd93590019f",
+      "sha256": "74317d94bc3cb48c187ac2fce2e2e298e1e9fb2456c3f727f6f685ad4150e68b",
       "bytes": 29384
     },
     {
       "rel": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/ws4-supporting34-source-recovery.v1.json",
-      "sha256": "8b4eb8cdec44871f8322ea5f7cc5ac20f6935ac931a74ae6fa28c6677605bf6c",
+      "sha256": "37c1250afd9493b447cf43e671c94dd034b94750533c1b9096fac3a8899314ba",
       "bytes": 64178
     },
     {
       "rel": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/ws5-formations-and-lifecycle-audit.v1.json",
-      "sha256": "76c5af333625a02183a4c3b9a9355a574b5ff295206538b2a5878b7ba8e460cb",
-      "bytes": 32607
+      "sha256": "66539ca61255d4948b5b7200be025e996de97080c177edfe3446126ad3e18048",
+      "bytes": 61888
     },
     {
       "rel": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/staged-editorial-reviews/v3u-UDI6aHV1X2JhdDptZW5oOjI-83a1fe883c29.json",
@@ -274,6 +274,48 @@
       "rel": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/staged-editorial-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI5-fa6f3d2a4a68.json",
       "sha256": "73a6b0e5227189f052a8cccadae875886aa1dc08f06c4165dbaf859c772bb38b",
       "bytes": 5160
+    },
+    {
+      "rel": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/bug4-source-attribution-remediation.v1.json",
+      "sha256": "1350df1612ac4e033e0263987a69c6c68731e882c7fa67116235514f39f41e50",
+      "bytes": 46451
+    },
+    {
+      "rel": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/cross-pr-reconciliation.v1.json",
+      "sha256": "09790f9900efbd779e928225c413ffa871324797d3c4ed47936df12993848258",
+      "bytes": 5087
     }
-  ]
+  ],
+  "supportedRepoSnapshots": {
+    "ORIGIN_MAIN": {
+      "snapshotId": "ORIGIN_MAIN",
+      "commitSha": "0dd9ba838ad013291384ea3d84c1ee8e3675185d",
+      "description": "Clean origin/main baseline prior to PR #1108.",
+      "files": {
+        "docs/engineering/release-preparation/phase4-deep-star-palace-reassessment/phase4-derived-cell-reassessment.v1.json": "0072d98c66cddf63a1d3e08d448b552dbc1f6f2bda956232fc5d4ce706ca7589",
+        "backend/src/knowledge/v3Release/v3-release.v1.json": "2164e9a5058dac127b73be801241df2ca9e9795375b0f8d6af827ff032ddbec8",
+        "backend/src/knowledge/semantics/formationsV3/lifecycleEngine.js": "1e32cc9319d59a27f4d7e863477e3aedea7adfad62af1c38deeb39787175275b",
+        "backend/src/knowledge/semantics/formationsV3/formationLifecycleMetadata.js": "ef1766bb4d4d043de431d5d8d8aabc8fcb8e0e96e036ad41f952434ae8510468",
+        "backend/src/knowledge/semantics/formationsV3/scope006FormationReadiness.js": "a43b1c610d1af40527ed9a432e4e027f18cd57c1c5a1f2c9eda6a6a060f19a86",
+        "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js": "1d0b09cee4d389d9f95b93a5deb0164924e1281df416cf022468a0b47d538155",
+        "backend/private/formationsV3Ext/declarativePhaseCatalog.js": "2141956057790adfd8fc65e330626151333fa2f4710662b143812c41092bf4c7"
+      },
+      "phase4DerivedCellsSliceCanonicalSha256": "99ce198fa0abe94a58bfa24bf560b24d83d9fbd549ec6074c5aac5b9af55fa9a"
+    },
+    "POST_PR1108": {
+      "snapshotId": "POST_PR1108",
+      "commitSha": "d6068abd99150cc1b3464ea09e171244d693c0d2",
+      "description": "Clean PR #1108 HEAD including F07 (combo_05 Q-19.5/anchors), F08 (dingfu-02 parity), and F09 (M6 linkage evidence).",
+      "files": {
+        "docs/engineering/release-preparation/phase4-deep-star-palace-reassessment/phase4-derived-cell-reassessment.v1.json": "d2b8828834fe8c87f0e620993a603e6d6bdfe59c7780158068131ea2592795cd",
+        "backend/src/knowledge/v3Release/v3-release.v1.json": "b4faf5b7a1526a962e28d309c5f506c9c5562db6760fa92a892e602ca77a6b90",
+        "backend/src/knowledge/semantics/formationsV3/lifecycleEngine.js": "b9517737cc6e9d9ad2c02f465bd18accc37b98bca203de2e03822a8e2323d09b",
+        "backend/src/knowledge/semantics/formationsV3/formationLifecycleMetadata.js": "177a404593b02fd913f8148b446adcd0d470770a2e97ac155dd07c5c5cf4bc6c",
+        "backend/src/knowledge/semantics/formationsV3/scope006FormationReadiness.js": "65241e9e7a4bcd9c25a4b6cc3d393aa25c1819e328cca62b9d48a6d92bda6af1",
+        "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js": "fc8d61e9bb41226672883960b741b1aacf0f3c56c7343015c4285b84676a86cb",
+        "backend/private/formationsV3Ext/declarativePhaseCatalog.js": "04dc16bbc0620ec11742fc6d1427ec940b46964f469e01de8db0de2e411dba39"
+      },
+      "phase4DerivedCellsSliceCanonicalSha256": "99ce198fa0abe94a58bfa24bf560b24d83d9fbd549ec6074c5aac5b9af55fa9a"
+    }
+  }
 }

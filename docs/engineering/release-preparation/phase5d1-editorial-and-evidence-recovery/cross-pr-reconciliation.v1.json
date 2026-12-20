@@ -1,0 +1,102 @@
+{
+  "schema": "b3.phase5d1-cross-pr-reconciliation/1",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "ownerAuthorized": false,
+  "releaseAuthorized": false,
+  "isPermissionToPublish": false,
+  "claimedReleasedDelta": 0,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "winner": null,
+  "netting": false,
+  "scoring": "NONE",
+  "baseOriginMainSha": "0dd9ba838ad013291384ea3d84c1ee8e3675185d",
+  "readOnlyDependencyPr": 1108,
+  "readOnlyDependencyPrSha": "d6068abd99150cc1b3464ea09e171244d693c0d2",
+  "branch": "anti1/phase5d1-editorial-evidence-recovery",
+  "auditorSessionId": "cb851c93-b2ef-4841-87bc-3609886db3a4",
+  "findingsMatrix": [
+    {
+      "id": "F10",
+      "originMainStatus": "MITIGATED_EXACT_DUAL_SNAPSHOT",
+      "postPr1108Status": "MITIGATED_EXACT_DUAL_SNAPSHOT",
+      "evidence": "evidence-manifest.v1.json supportedRepoSnapshots pins all 7 snapshot files for ORIGIN_MAIN (0dd9ba83) and POST_PR1108 (d6068abd) plus invariant 810-cell canonical slice SHA-256."
+    },
+    {
+      "id": "F11",
+      "originMainStatus": "RESOLVED_IN_PR1109",
+      "postPr1108Status": "RESOLVED_IN_PR1109",
+      "evidence": "verify.mjs enforces WS1 exact set & uniqueness, strict Gregorian non-rollover birth casts on all 139 witnesses, star/palace/formation catalog checks, 76 baseline facts, 33 baseline lifecycles, and 14 adversarial CE lifecycles."
+    },
+    {
+      "id": "F12",
+      "originMainStatus": "HARDENED_OWNER_GATE_PENDING",
+      "postPr1108Status": "HARDENED_OWNER_GATE_PENDING",
+      "evidence": "10/10 digests match #1108 d6068abd. Global 18-ID uniqueness, strict isolatedReadBasenames, transcript SHA-256/step receipts, and epistemic separation enforced. Corrected legacy 177 figure to prose-only (0/1,657 V3 reports contain req_* tokens). OWNER_VERIFICATION_REQUIRED_BEFORE_LEDGER_RECORDING remains mandatory."
+    },
+    {
+      "id": "F13",
+      "originMainStatus": "RESOLVED_IN_PR1109",
+      "postPr1108Status": "RESOLVED_IN_PR1109",
+      "evidence": "Deleted self-confirming missingPredicates fallback. Replaced with exact 7-file snapshot resolution (MIXED_OR_UNSUPPORTED_REPO_SNAPSHOT on partial rollback/drift) and explicit per-snapshot expectations (resolvedDefinitionId, directLookupFound, expectedAnchors, expectedLifecycleState, requiredMissingPredicates)."
+    },
+    {
+      "id": "F14",
+      "originMainStatus": "RESOLVED_IN_PR1109",
+      "postPr1108Status": "RESOLVED_IN_PR1109",
+      "evidence": "verify.mjs evaluates all 6 canonical F5-S1 witnesses live via prepareV3Chart + evaluateV3Condition + classifyApplicability on frozen and patched (F5+F5-S1) candidates, locking gender parity twins, J2:135/DSP-58, RU.ERSHA, and post-Ersha sát counts."
+    }
+  ],
+  "bugsMatrix": [
+    {
+      "id": "BUG-1",
+      "target": "combo_38 (FD-V38B aliased to broken FD-V38A)",
+      "originMainStatus": "OPEN",
+      "postPr1108Status": "OPEN",
+      "ownerOrNextAction": "Dedicated #1108/follow-up runtime PR separating FD-V38B lifecycle spec + Owner ruling on PROOF-09."
+    },
+    {
+      "id": "BUG-2",
+      "target": "combo_05 (FD-V05A anchors, vacuous ASTs, Q-19.5)",
+      "originMainStatus": "NOT_PRESENT_NO_PHASE5C_TB_SPEC",
+      "postPr1108Status": "FIXED_BY_F07_IN_D6068ABD",
+      "ownerOrNextAction": "Resolved in PR #1108 commit d6068abd (anchors=[menh,quan_loc], reinforcement=null, FD-V05A:breaker_q19_5 parity)."
+    },
+    {
+      "id": "BUG-3A",
+      "target": "dingfu-02 DPC-vs-Dynamic rescue drift (F08)",
+      "originMainStatus": "NO_DPC_RESCUE_DRIFT",
+      "postPr1108Status": "FIXED_BY_F08_IN_D6068ABD",
+      "ownerOrNextAction": "Resolved in PR #1108 commit d6068abd (declarativePhaseCatalog.js:1522 rescue=null)."
+    },
+    {
+      "id": "BUG-3B",
+      "target": "dingfu-02 uncited w1_tongyuan_D:137 (加羊陀沖守宜僧道)",
+      "originMainStatus": "OPEN_STAGED_IN_PR1109",
+      "postPr1108Status": "OPEN_STAGED_IN_PR1109",
+      "ownerOrNextAction": "RFC-6902 patch staged in bug4-source-attribution-remediation.v1.json for governed authoring PR."
+    },
+    {
+      "id": "BUG-4",
+      "target": "w1_tongyuan_D/E/H Thông Huyền Phú misattribution, E-77 sentenceMap, A:92/B:88, duplicate COMBO_15-NEARMISS-1",
+      "originMainStatus": "OPEN_STAGED_IN_PR1109",
+      "postPr1108Status": "OPEN_STAGED_IN_PR1109",
+      "ownerOrNextAction": "8 RFC-6902 patches + 1 Markdown correction staged in bug4-source-attribution-remediation.v1.json; apply in governed authoring PR."
+    },
+    {
+      "id": "BUG-5",
+      "target": "FORMATION_READINESS_ROSTER Wave-4 mismatch",
+      "originMainStatus": "OPEN",
+      "postPr1108Status": "OPEN",
+      "ownerOrNextAction": "Dedicated runtime PR updating scope006FormationReadiness.js roster & importing FORMATION_DEFINITIONS_PHASE5B_MING_W1."
+    }
+  ],
+  "ws1ContentDigestsVerifiedAtPr1108Sha": "d6068abd99150cc1b3464ea09e171244d693c0d2",
+  "ws1ContentDigestsParity": "10/10",
+  "zeroFileOverlapWithPr1108": true
+}

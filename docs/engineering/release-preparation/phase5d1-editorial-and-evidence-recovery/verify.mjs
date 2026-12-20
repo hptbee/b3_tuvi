@@ -6,8 +6,12 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { PALACE_FUNCTION_ORDER } from '../../../../backend/src/engine/palaceCatalog.js';
 import { listCatalogStars } from '../../../../backend/src/engine/starCatalog.js';
-import { castLocalChart } from '../../../../backend/src/knowledge/semantics/interpretationV3/natalCast.js';
-import { tokenOf } from '../../../../backend/src/knowledge/v3Release/v3Content.js';
+import { hourBranchIndex } from '../../../../backend/src/engine/hourBranch.js';
+import { castLocalChart, LOCAL_PROFILE } from '../../../../backend/src/knowledge/semantics/interpretationV3/natalCast.js';
+import { prepareV3Chart, evaluateV3Condition, classifyApplicability } from '../../../../backend/src/knowledge/semantics/interpretationV3/applicability.js';
+import { applyJsonPatchVerified, INVENTORY_PATH } from '../../../../backend/src/knowledge/semantics/interpretationV3/wave2Reconciliation.js';
+import { personalPredictionHits } from '../../../../backend/src/knowledge/semantics/personalPrediction.js';
+import { tokenOf, rightsWordingIn } from '../../../../backend/src/knowledge/v3Release/v3Content.js';
 import { readReport, reportConsistencyProblem, BLOCKING_SEVERITIES } from '../../../../backend/src/knowledge/stars/aiReleasePolicy.js';
 import { formationChartRecord, prepareFormationChart } from '../../../../backend/src/knowledge/semantics/formationsV3/chartFacts.js';
 import {
@@ -28,9 +32,11 @@ export const PKG_DIR = __dirname;
 export const REPO_ROOT = path.resolve(__dirname, '../../../..');
 export const PKG_REL = 'docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery';
 
-const LOCAL_PATH_RE = new RegExp(`(?:(?:^|[^A-Za-z0-9+.-])[A-Za-z]:[\\\\/]|${'file:'}///|/(?:Users|home)/)`, 'u');
+const LOCAL_PATH_RE = new RegExp(`(?:(?:^|[^A-Za-z0-9+.-])[A-Za-z]:[\\\\/]|${'file:'}///|/(?:Users|home)/|\\\\\\\\[A-Za-z0-9._-]+\\\\[A-Za-z0-9._-]+)`, 'u');
 const HEX64_RE = /^[0-9a-f]{64}$/;
+const HAN_RE = /\p{Script=Han}/u;
 const EXPECTED_CAST_KEYS = Object.freeze(['day', 'gender', 'hour', 'month', 'year']);
+const EXPECTED_PARENT_CONVERSATION_ID = '19215a48-c883-40e9-a3a5-76b4fc56037c';
 
 const EXPECTED_WS1_UNIT_IDS = Object.freeze([
   'P2:huu_bat:menh:2',
@@ -45,6 +51,89 @@ const EXPECTED_WS1_UNIT_IDS = Object.freeze([
   'P2M3:pha_quan:menh:29',
 ]);
 
+// Independently locked F5-S1 witness contracts (F14) — never derived from editable JSON fields.
+const CANONICAL_WS2_WITNESS_CONTRACTS = Object.freeze({
+  'W-F5S1-NEG-SEX-PARITY': Object.freeze({ role: 'NEGATIVE', gender: -1, tuViInMenh: true, expectedFrozenCore: 'UNRESOLVED', expectedF5S1Core: 'DOES_NOT_APPLY', expectedPostErshaRuling: 'DOES_NOT_APPLY' }),
+  'W-F5S1-NEG-MALE-HOST-ABSENT': Object.freeze({ role: 'NEGATIVE', gender: 1, tuViInMenh: false, expectedFrozenCore: 'DOES_NOT_APPLY', expectedF5S1Core: 'DOES_NOT_APPLY', expectedPostErshaRuling: 'DOES_NOT_APPLY' }),
+  'W-F5S1-UNR-MALE-PARITY-TWIN': Object.freeze({ role: 'UNRESOLVED', gender: 1, tuViInMenh: true, expectedFrozenCore: 'UNRESOLVED', expectedF5S1Core: 'UNRESOLVED', expectedPostErshaRuling: 'DEPENDS_ON_ERSHA_RULING' }),
+  'W-F5S1-UNR-NOW-CANDIDATE-POS-MAL-SAT': Object.freeze({ role: 'UNRESOLVED_NOW_FUTURE_POSITIVE_CANDIDATE_A', gender: 1, tuViInMenh: true, expectedFrozenCore: 'UNRESOLVED', expectedF5S1Core: 'UNRESOLVED', expectedPostErshaRuling: 'APPLIES_IF_TWO_MALEFIC_SAT' }),
+  'W-F5S1-UNR-NOW-CANDIDATE-POS-THAT-SAT-PHA-QUAN': Object.freeze({ role: 'UNRESOLVED_NOW_FUTURE_POSITIVE_CANDIDATE_B', gender: 1, tuViInMenh: true, expectedFrozenCore: 'UNRESOLVED', expectedF5S1Core: 'UNRESOLVED', expectedPostErshaRuling: 'APPLIES_IF_THAT_SAT_PHA_QUAN_OR_SIX_SAT' }),
+  'W-F5S1-UNR-NOW-FUTURE-NEG-ZERO-SAT': Object.freeze({ role: 'UNRESOLVED_NOW_FUTURE_NEGATIVE_CONTROL', gender: 1, tuViInMenh: true, expectedFrozenCore: 'UNRESOLVED', expectedF5S1Core: 'UNRESOLVED', expectedPostErshaRuling: 'DOES_NOT_APPLY' }),
+});
+
+// Independently locked supported 7-file repo snapshots (P5D1-R2) — prevents repinned manifest bypass.
+const CANONICAL_SUPPORTED_SNAPSHOT_FILES = Object.freeze({
+  ORIGIN_MAIN: Object.freeze({
+    'docs/engineering/release-preparation/phase4-deep-star-palace-reassessment/phase4-derived-cell-reassessment.v1.json': '0072d98c66cddf63a1d3e08d448b552dbc1f6f2bda956232fc5d4ce706ca7589',
+    'backend/src/knowledge/v3Release/v3-release.v1.json': '2164e9a5058dac127b73be801241df2ca9e9795375b0f8d6af827ff032ddbec8',
+    'backend/src/knowledge/semantics/formationsV3/lifecycleEngine.js': '1e32cc9319d59a27f4d7e863477e3aedea7adfad62af1c38deeb39787175275b',
+    'backend/src/knowledge/semantics/formationsV3/formationLifecycleMetadata.js': 'ef1766bb4d4d043de431d5d8d8aabc8fcb8e0e96e036ad41f952434ae8510468',
+    'backend/src/knowledge/semantics/formationsV3/scope006FormationReadiness.js': 'a43b1c610d1af40527ed9a432e4e027f18cd57c1c5a1f2c9eda6a6a060f19a86',
+    'backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js': '1d0b09cee4d389d9f95b93a5deb0164924e1281df416cf022468a0b47d538155',
+    'backend/private/formationsV3Ext/declarativePhaseCatalog.js': '2141956057790adfd8fc65e330626151333fa2f4710662b143812c41092bf4c7',
+  }),
+  POST_PR1108: Object.freeze({
+    'docs/engineering/release-preparation/phase4-deep-star-palace-reassessment/phase4-derived-cell-reassessment.v1.json': 'd2b8828834fe8c87f0e620993a603e6d6bdfe59c7780158068131ea2592795cd',
+    'backend/src/knowledge/v3Release/v3-release.v1.json': 'b4faf5b7a1526a962e28d309c5f506c9c5562db6760fa92a892e602ca77a6b90',
+    'backend/src/knowledge/semantics/formationsV3/lifecycleEngine.js': 'b9517737cc6e9d9ad2c02f465bd18accc37b98bca203de2e03822a8e2323d09b',
+    'backend/src/knowledge/semantics/formationsV3/formationLifecycleMetadata.js': '177a404593b02fd913f8148b446adcd0d470770a2e97ac155dd07c5c5cf4bc6c',
+    'backend/src/knowledge/semantics/formationsV3/scope006FormationReadiness.js': '65241e9e7a4bcd9c25a4b6cc3d393aa25c1819e328cca62b9d48a6d92bda6af1',
+    'backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js': 'fc8d61e9bb41226672883960b741b1aacf0f3c56c7343015c4285b84676a86cb',
+    'backend/private/formationsV3Ext/declarativePhaseCatalog.js': '04dc16bbc0620ec11742fc6d1427ec940b46964f469e01de8db0de2e411dba39',
+  }),
+});
+
+// Independently locked F13 witness contracts (P5D1-R2) — cannot be bypassed by repinning manifest + ws5 JSONs alone.
+const CANONICAL_F13_CONTRACTS = Object.freeze({
+  'LC-C19-POS-CLEAN': Object.freeze({
+    ORIGIN_MAIN: Object.freeze({ directLookupFound: true, resolvedDefinitionId: 'FD-P3-19', expectedAnchors: Object.freeze(['menh']), expectedLifecycleState: 'FULLY_SATISFIED_THANH_CACH', requiredMissingPredicates: Object.freeze([]) }),
+    POST_PR1108: Object.freeze({ directLookupFound: true, resolvedDefinitionId: 'FD-P3-19', expectedAnchors: Object.freeze(['menh']), expectedLifecycleState: 'EXPLICITLY_UNRESOLVED', requiredMissingPredicates: Object.freeze(['combo_19:breaker_companion_q3_t1_ma:UNRESOLVED']) }),
+  }),
+  'LC-C19-COFIRE-TU-MA': Object.freeze({
+    ORIGIN_MAIN: Object.freeze({ directLookupFound: true, resolvedDefinitionId: 'FD-P3-19', expectedAnchors: Object.freeze(['menh']), expectedLifecycleState: 'FULLY_SATISFIED_THANH_CACH', requiredMissingPredicates: Object.freeze([]) }),
+    POST_PR1108: Object.freeze({ directLookupFound: true, resolvedDefinitionId: 'FD-P3-19', expectedAnchors: Object.freeze(['menh']), expectedLifecycleState: 'EXPLICITLY_UNRESOLVED', requiredMissingPredicates: Object.freeze(['combo_19:breaker_companion_q3_t1_ma:UNRESOLVED']) }),
+  }),
+  'LC-C05-POS': Object.freeze({
+    ORIGIN_MAIN: Object.freeze({ directLookupFound: true, resolvedDefinitionId: 'FD-V05A', expectedAnchors: Object.freeze(['menh', 'quan_loc']), expectedLifecycleState: 'FULLY_SATISFIED_THANH_CACH', requiredMissingPredicates: Object.freeze([]) }),
+    POST_PR1108: Object.freeze({ directLookupFound: true, resolvedDefinitionId: 'FD-V05A', expectedAnchors: Object.freeze(['menh', 'quan_loc']), expectedLifecycleState: 'EXPLICITLY_UNRESOLVED', requiredMissingPredicates: Object.freeze(['FD-V05A:breaker_q19_5:UNRESOLVED']) }),
+  }),
+  'ADV-CE-02': Object.freeze({
+    ORIGIN_MAIN: Object.freeze({ directLookupFound: true, resolvedDefinitionId: 'FD-V05A', expectedAnchors: Object.freeze(['menh', 'quan_loc']), expectedLifecycleState: 'FULLY_SATISFIED_THANH_CACH', requiredMissingPredicates: Object.freeze([]) }),
+    POST_PR1108: Object.freeze({ directLookupFound: true, resolvedDefinitionId: 'FD-V05A', expectedAnchors: Object.freeze(['menh', 'quan_loc']), expectedLifecycleState: 'EXPLICITLY_UNRESOLVED', requiredMissingPredicates: Object.freeze(['FD-V05A:breaker_q19_5:UNRESOLVED']) }),
+  }),
+  'ADV-CE-03': Object.freeze({
+    ORIGIN_MAIN: Object.freeze({ directLookupFound: true, resolvedDefinitionId: 'FD-V05A', expectedAnchors: Object.freeze(['menh', 'quan_loc']), expectedLifecycleState: 'FULLY_SATISFIED_THANH_CACH', requiredMissingPredicates: Object.freeze([]) }),
+    POST_PR1108: Object.freeze({ directLookupFound: true, resolvedDefinitionId: 'FD-V05A', expectedAnchors: Object.freeze(['menh', 'quan_loc']), expectedLifecycleState: 'EXPLICITLY_UNRESOLVED', requiredMissingPredicates: Object.freeze(['FD-V05A:breaker_q19_5:UNRESOLVED']) }),
+  }),
+  'LC-W1-C58-COND-MATCH-EXC-UNRESOLVED': Object.freeze({
+    ORIGIN_MAIN: Object.freeze({ directLookupFound: false, resolvedDefinitionId: 'FD-P58', expectedAnchors: Object.freeze(['menh']), expectedLifecycleState: 'EXPLICITLY_UNRESOLVED', requiredMissingPredicates: Object.freeze([]) }),
+    POST_PR1108: Object.freeze({ directLookupFound: true, resolvedDefinitionId: 'W3-W1-COMBO_58', expectedAnchors: Object.freeze(['menh']), expectedLifecycleState: 'EXPLICITLY_UNRESOLVED', requiredMissingPredicates: Object.freeze([]) }),
+  }),
+  'LC-W1-C58-NEARMISS-NO-HOA-KY': Object.freeze({
+    ORIGIN_MAIN: Object.freeze({ directLookupFound: false, resolvedDefinitionId: 'FD-P58', expectedAnchors: Object.freeze(['menh']), expectedLifecycleState: 'EXPLICITLY_UNRESOLVED', requiredMissingPredicates: Object.freeze([]) }),
+    POST_PR1108: Object.freeze({ directLookupFound: true, resolvedDefinitionId: 'W3-W1-COMBO_58', expectedAnchors: Object.freeze(['menh']), expectedLifecycleState: 'EXPLICITLY_UNRESOLVED', requiredMissingPredicates: Object.freeze([]) }),
+  }),
+});
+
+const REQUIRED_README_GOVERNANCE_LOCKS = Object.freeze([
+  'status: "INERT"',
+  'publication: "WITHHELD"',
+  'editorialRelease: "WITHHELD"',
+  'interpretationAllowed: false',
+  'publicExposure: false',
+  'ownerAuthorized: false',
+  'releaseAuthorized: false',
+  'isPermissionToPublish: false',
+  'claimedReleasedDelta: 0',
+  'sourceAuthentication: "UNRESOLVED"',
+  'rights: "UNRESOLVED"',
+  'winner: null',
+  'netting: false',
+  'scoring: "NONE"',
+]);
+
+const FOUR_SAT = new Set(['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh']);
+const SIX_SAT = new Set(['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep']);
 const CATALOG_STARS = new Map(listCatalogStars().map((s) => [s.starId, s]));
 const VALID_PALACE_IDS = new Set(PALACE_FUNCTION_ORDER);
 
@@ -199,6 +288,60 @@ function assertValidBirthCast(cast, label) {
   return res;
 }
 
+function evalV3CandidateCore(cand, handle) {
+  const cond = evaluateV3Condition(cand.condition, handle);
+  const excl = cand.exclusion ? evaluateV3Condition(cand.exclusion, handle) : null;
+  const host = evaluateV3Condition({ op: 'star_present', target: 'menh', starId: 'tu_vi' }, handle);
+  if (cond.invalid || excl?.invalid || host.invalid) return 'NOT_EVALUABLE';
+  const c =
+    host.status === 'NO_MATCH' || cond.status === 'NO_MATCH'
+      ? 'NO_MATCH'
+      : host.status === 'UNRESOLVED' || cond.status === 'UNRESOLVED'
+        ? 'UNRESOLVED'
+        : 'MATCH';
+  return classifyApplicability(c, excl ? excl.status : null, false);
+}
+
+function tptcStarsOf(chart, starSet) {
+  const menhId = Number(chart.menhPalaceId);
+  const tptc = new Set([menhId, ((menhId - 1 + 4) % 12) + 1, ((menhId - 1 + 6) % 12) + 1, ((menhId - 1 + 8) % 12) + 1]);
+  return chart.palaces
+    .filter((p) => tptc.has(Number(p.branchId)))
+    .flatMap((p) => p.stars.filter((s) => starSet.has(s.starId)).map((s) => s.starId))
+    .sort();
+}
+
+function resolveRepoSnapshot(readRootText, supportedRepoSnapshots) {
+  const snaps = Object.values(supportedRepoSnapshots || {});
+  if (snaps.length !== 2) throw new Error('MANIFEST_SNAPSHOT_COUNT_INVALID');
+  for (const snapId of ['ORIGIN_MAIN', 'POST_PR1108']) {
+    const manifestFiles = supportedRepoSnapshots?.[snapId]?.files;
+    if (!manifestFiles || canonicalJson(manifestFiles) !== canonicalJson(CANONICAL_SUPPORTED_SNAPSHOT_FILES[snapId])) {
+      throw new Error(`MANIFEST_SNAPSHOT_TAMPERED:${snapId}`);
+    }
+  }
+  const fileSet = new Set(Object.keys(snaps[0].files || {}));
+  if (fileSet.size !== 7) throw new Error('MANIFEST_SNAPSHOT_FILESET_INVALID');
+  const actualByPath = {};
+  for (const rel of fileSet) {
+    actualByPath[rel] = sha256Lf(readRootText(rel));
+  }
+  const matched = [];
+  for (const snap of snaps) {
+    const keys = Object.keys(snap.files || {});
+    if (keys.length !== fileSet.size || keys.some((k) => !fileSet.has(k))) {
+      throw new Error(`MANIFEST_SNAPSHOT_SCHEMA_INVALID:${snap.snapshotId}`);
+    }
+    if (keys.every((k) => actualByPath[k] === snap.files[k])) {
+      matched.push(snap);
+    }
+  }
+  if (matched.length !== 1) {
+    throw new Error(`MIXED_OR_UNSUPPORTED_REPO_SNAPSHOT:matched=${matched.length}`);
+  }
+  return matched[0];
+}
+
 export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsRuntime = DEFAULT_FORMATIONS_RUNTIME } = {}) {
   const readPkgFile = (rel) => {
     const abs = resolveContainedFile(pkgDir, rel, rel);
@@ -220,6 +363,8 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
   const ws3Wrap = readPkgJson('ws3-major5-classical-research.v1.json');
   const ws4Wrap = readPkgJson('ws4-supporting34-source-recovery.v1.json');
   const ws5Wrap = readPkgJson('ws5-formations-and-lifecycle-audit.v1.json');
+  const bug4Wrap = readPkgJson('bug4-source-attribution-remediation.v1.json');
+  const crossPrWrap = readPkgJson('cross-pr-reconciliation.v1.json');
   const readmeText = readPkgFile('README.md').text;
   readPkgFile('verify.mjs');
   readPkgFile('verify.test.mjs');
@@ -233,15 +378,22 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
     ['ws3', ws3Wrap],
     ['ws4', ws4Wrap],
     ['ws5', ws5Wrap],
+    ['bug4', bug4Wrap],
+    ['crossPr', crossPrWrap],
   ]) {
     assertGovernanceLocks(wrap.data, label);
   }
   const { packageSha256, ...summaryBody } = summaryWrap.data;
   if (canonicalSha256(summaryBody) !== packageSha256) throw new Error('SUMMARY_PACKAGE_SHA_MISMATCH');
   if (!readmeText.includes(packageSha256)) throw new Error('README_MISSING_PACKAGE_SHA');
-  if (!readmeText.includes('isPermissionToPublish: false')) throw new Error('README_MISSING_PUBLISH_LOCK');
+  for (const lockStr of REQUIRED_README_GOVERNANCE_LOCKS) {
+    if (!readmeText.includes(lockStr)) throw new Error(`README_MISSING_GOVERNANCE_LOCK:${lockStr}`);
+  }
+  if (!readmeText.includes('OWNER_VERIFICATION_REQUIRED_BEFORE_LEDGER_RECORDING')) {
+    throw new Error('README_MISSING_PROVENANCE_GATE');
+  }
 
-  // 2. Artifact pins & evidence manifest (F10: supports exact pre-#1108 and post-#1108 Phase 4 metadata hashes with immutable 810-cell canonical slice)
+  // 2. Artifact pins, F10 Phase 4 slice hash, and F13 exact 7-file repo snapshot resolution
   const pins = summaryWrap.data.artifactPins;
   const expectedPins = {
     'ws1-editorial-clearance.v1.json': ws1Wrap.sha256,
@@ -249,6 +401,8 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
     'ws3-major5-classical-research.v1.json': ws3Wrap.sha256,
     'ws4-supporting34-source-recovery.v1.json': ws4Wrap.sha256,
     'ws5-formations-and-lifecycle-audit.v1.json': ws5Wrap.sha256,
+    'bug4-source-attribution-remediation.v1.json': bug4Wrap.sha256,
+    'cross-pr-reconciliation.v1.json': crossPrWrap.sha256,
     'evidence-manifest.v1.json': manifestWrap.sha256,
   };
   for (const [name, actual] of Object.entries(expectedPins)) {
@@ -271,6 +425,9 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
       }
     }
   }
+  const activeSnapshot = resolveRepoSnapshot(readRootText, manifestWrap.data.supportedRepoSnapshots);
+  const snapshotId = activeSnapshot.snapshotId;
+
   for (const art of manifestWrap.data.packageArtifacts) {
     const rel = stripPkgPrefix(art.rel, art.rel);
     const { raw, text } = readPkgFile(rel);
@@ -278,15 +435,67 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
     if (sha256Lf(text) !== art.sha256) throw new Error(`MANIFEST_ARTIFACT_MISMATCH:${rel}`);
   }
 
-  // 3. WS1: 10 exact unique units, unique identities, valid b3.ai-review-report/1 reports, host transcript provenance (F11 & F12)
+  // Global 20-session conversation ID disjointness & cross-artifact binding check (F12, P5D1-R3, SEC-P5D1-01)
+  const sessLog = manifestWrap.data.independentSessionLog;
+  const globalIds = [
+    EXPECTED_PARENT_CONVERSATION_ID,
+    ...(sessLog.ws1_editorialReviewers10 || []).map((x) => x.conversationId),
+    sessLog.ws2_f5s1Reviewer?.conversationId,
+    sessLog.ws3_major5?.researcherId,
+    sessLog.ws3_major5?.verifierId,
+    sessLog.ws4_supporting34?.researcherAId,
+    sessLog.ws4_supporting34?.researcherBId,
+    sessLog.ws4_supporting34?.verifierId,
+    sessLog.ws5_formationsLifecycle?.auditorId,
+    bug4Wrap.data.researcherSessionId,
+    crossPrWrap.data.auditorSessionId,
+  ];
+  if (globalIds.some((id) => typeof id !== 'string' || id.length === 0)) throw new Error('SESSION_LOG_MISSING_ID');
+  if (new Set(globalIds).size !== globalIds.length || globalIds.length !== 20) {
+    throw new Error(`GLOBAL_SESSION_COLLISION:${new Set(globalIds).size}/${globalIds.length}`);
+  }
+  if (ws2Wrap.data.reviewerSessionId !== sessLog.ws2_f5s1Reviewer?.conversationId) {
+    throw new Error('SESSION_LOG_CROSS_ARTIFACT_MISMATCH:ws2');
+  }
+  if (
+    ws3Wrap.data.researcherSessionId !== sessLog.ws3_major5?.researcherId ||
+    ws3Wrap.data.independentVerifierSessionId !== sessLog.ws3_major5?.verifierId
+  ) {
+    throw new Error('SESSION_LOG_CROSS_ARTIFACT_MISMATCH:ws3');
+  }
+  if (
+    ws4Wrap.data.researcherSessionIds?.cohortA_14 !== sessLog.ws4_supporting34?.researcherAId ||
+    ws4Wrap.data.researcherSessionIds?.cohortB_20 !== sessLog.ws4_supporting34?.researcherBId ||
+    ws4Wrap.data.independentVerifierSessionId !== sessLog.ws4_supporting34?.verifierId
+  ) {
+    throw new Error('SESSION_LOG_CROSS_ARTIFACT_MISMATCH:ws4');
+  }
+  if (ws5Wrap.data.auditorSessionId !== sessLog.ws5_formationsLifecycle?.auditorId) {
+    throw new Error('SESSION_LOG_CROSS_ARTIFACT_MISMATCH:ws5');
+  }
+
+  // 3. WS1: 10 exact unique units, strict provenance receipt & epistemic classification (F11 & F12)
   const ws1 = ws1Wrap.data;
   const metrics = summaryWrap.data.metrics;
   if (ws1.units.length !== 10) throw new Error(`WS1_COUNT:${ws1.units.length}`);
   if (ws1.preLedgerProvenanceGate?.status !== 'OWNER_VERIFICATION_REQUIRED_BEFORE_LEDGER_RECORDING') {
     throw new Error('WS1_PROVENANCE_GATE_MISSING');
   }
+  const ep = ws1.provenanceEpistemicClassification;
+  if (
+    !ep ||
+    !Array.isArray(ep.INDEPENDENTLY_VERIFIED_IN_REPO) || ep.INDEPENDENTLY_VERIFIED_IN_REPO.length === 0 ||
+    !Array.isArray(ep.HOST_TRANSCRIPT_REPORTED) || ep.HOST_TRANSCRIPT_REPORTED.length === 0 ||
+    !Array.isArray(ep.OWNER_PENDING_VERIFICATION) || ep.OWNER_PENDING_VERIFICATION.length === 0
+  ) {
+    throw new Error('WS1_EPISTEMIC_CLASSIFICATION_INVALID');
+  }
+  if (!Array.isArray(ws1.postPr1108IntegrationRunbook) || !ws1.postPr1108IntegrationRunbook.join('\n').includes('record-ai-review.mjs')) {
+    throw new Error('WS1_RUNBOOK_INVALID');
+  }
+
   const manifestSessionByUnit = new Map(
-    (manifestWrap.data.independentSessionLog?.ws1_editorialReviewers10 || []).map((s) => [s.unitId, s]),
+    (sessLog.ws1_editorialReviewers10 || []).map((s) => [s.unitId, s]),
   );
   const ws1UnitIds = new Set();
   const ws1Tokens = new Set();
@@ -296,6 +505,10 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
   const ws1LedgerPaths = new Set();
   const ws1ReportShas = new Set();
   const ws1Sessions = new Set();
+  const ws1TranscriptJsonlShas = new Set();
+  const ws1TranscriptFullShas = new Set();
+  const ws1InvokeSteps = new Set();
+  const ws1DeliverySteps = new Set();
   const referencedReports = new Set();
 
   for (const u of ws1.units) {
@@ -353,11 +566,13 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
     const hp = u.hostTranscriptProvenance;
     if (
       !hp ||
-      typeof hp.parentConversationId !== 'string' ||
+      hp.parentConversationId !== EXPECTED_PARENT_CONVERSATION_ID ||
       !Number.isInteger(hp.parentInvokeStepIndex) ||
       !Number.isInteger(hp.parentDeliveryStepIndex) ||
       !(hp.parentInvokeStepIndex < hp.parentDeliveryStepIndex) ||
       JSON.stringify(hp.hostVerifiedModels) !== JSON.stringify(['gemini-4-carbon-high']) ||
+      !Array.isArray(hp.plannerTurnStepIndices) || hp.plannerTurnStepIndices.length === 0 ||
+      hp.plannerTurnStepIndices.some((n, idx, arr) => !Number.isInteger(n) || n < 1 || (idx > 0 && n <= arr[idx - 1])) ||
       !HEX64_RE.test(hp.transcriptJsonlSha256 || '') ||
       !HEX64_RE.test(hp.transcriptFullSha256 || '') ||
       !(hp.transcriptJsonlBytes > 0) ||
@@ -370,15 +585,37 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
     ) {
       throw new Error(`WS1_PROVENANCE_INVALID:${u.unitId}`);
     }
-    const pe = parsed.value.provenanceEvidence;
-    if (
-      typeof pe !== 'string' ||
-      !pe.includes(`conversation://${u.reviewerSessionId}`) ||
-      !pe.includes(`bundleSha256=${u.bundleSha256}`) ||
-      !pe.includes(`transcriptJsonlSha256=${hp.transcriptJsonlSha256}`) ||
-      !pe.includes(`transcriptFullSha256=${hp.transcriptFullSha256}`) ||
-      !pe.includes('apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME')
-    ) {
+    const startMs = Date.parse(hp.startedAtUtc);
+    const endMs = Date.parse(hp.completedAtUtc);
+    const revMs = Date.parse(u.reviewedAt);
+    if (!Number.isFinite(startMs) || !Number.isFinite(endMs) || !(startMs <= revMs && revMs === endMs)) {
+      throw new Error(`WS1_PROVENANCE_TIMESTAMP_INVALID:${u.unitId}`);
+    }
+    const expectedReads = [`${u.token}.json`, 'RELEASE_GOVERNANCE_V2.md', 'INTERPRETATION_EDITORIAL_POLICY.md'];
+    if (JSON.stringify(hp.isolatedReadBasenames) !== JSON.stringify(expectedReads)) {
+      throw new Error(`WS1_ISOLATED_READS_INVALID:${u.unitId}`);
+    }
+    if (ws1TranscriptJsonlShas.has(hp.transcriptJsonlSha256)) throw new Error(`WS1_DUPLICATE_TRANSCRIPT_JSONL:${u.unitId}`);
+    ws1TranscriptJsonlShas.add(hp.transcriptJsonlSha256);
+    if (ws1TranscriptFullShas.has(hp.transcriptFullSha256)) throw new Error(`WS1_DUPLICATE_TRANSCRIPT_FULL:${u.unitId}`);
+    ws1TranscriptFullShas.add(hp.transcriptFullSha256);
+    if (ws1InvokeSteps.has(hp.parentInvokeStepIndex)) throw new Error(`WS1_DUPLICATE_INVOKE_STEP:${u.unitId}`);
+    ws1InvokeSteps.add(hp.parentInvokeStepIndex);
+    if (ws1DeliverySteps.has(hp.parentDeliveryStepIndex)) throw new Error(`WS1_DUPLICATE_DELIVERY_STEP:${u.unitId}`);
+    ws1DeliverySteps.add(hp.parentDeliveryStepIndex);
+
+    const expectedReceipt =
+      `Independent Antigravity carbon-high-editorial review session conversation://${u.reviewerSessionId} ` +
+      `(parent=conversation://${EXPECTED_PARENT_CONVERSATION_ID}@invokeStep:${hp.parentInvokeStepIndex}->deliveryStep:${hp.parentDeliveryStepIndex}; ` +
+      `hostVerifiedModel=gemini-4-carbon-high; plannerSteps=[${hp.plannerTurnStepIndices.join(',')}]; ` +
+      `tokensIn=${hp.totalInputTokens}/out=${hp.totalOutputTokens}; ` +
+      `window=${hp.startedAtUtc}..${hp.completedAtUtc}; ` +
+      `readFiles=[${hp.isolatedReadBasenames.join(',')}]; ` +
+      `bundleSha256=${u.bundleSha256}; ` +
+      `transcriptJsonlSha256=${hp.transcriptJsonlSha256} (${hp.transcriptJsonlBytes}B); ` +
+      `transcriptFullSha256=${hp.transcriptFullSha256} (${hp.transcriptFullBytes}B); ` +
+      `apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).`;
+    if (parsed.value.provenanceEvidence !== expectedReceipt) {
       throw new Error(`WS1_PROVENANCE_MISMATCH:${u.unitId}`);
     }
     const mSess = manifestSessionByUnit.get(u.unitId);
@@ -392,7 +629,6 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
     ) {
       throw new Error(`WS1_MANIFEST_SESSION_MISMATCH:${u.unitId}`);
     }
-
     if (u.ledgerAppliedOnBranch !== false) throw new Error(`WS1_LEDGER_MUTATED:${u.unitId}`);
     if (u.releaseStatusOnMain !== 'NOT_MERGED_IN_MAIN') throw new Error(`WS1_RELEASE_STATUS_DRIFT:${u.unitId}`);
   }
@@ -401,6 +637,10 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
   }
   const stagedDir = path.join(fs.realpathSync(pkgDir), 'staged-editorial-reviews');
   for (const entry of fs.readdirSync(stagedDir)) {
+    const entryStat = fs.lstatSync(path.join(stagedDir, entry));
+    if (entryStat.isSymbolicLink() || !entryStat.isFile()) {
+      throw new Error(`WS1_STAGED_ENTRY_NOT_REGULAR_FILE:${entry}`);
+    }
     if (!referencedReports.has(entry)) throw new Error(`WS1_UNLISTED_STAGED_REPORT:${entry}`);
   }
   const approvedCount = ws1.units.filter((u) => u.decision === 'approved').length;
@@ -422,29 +662,115 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
     throw new Error('WS1_METRICS_PARITY_MISMATCH');
   }
 
-  // 4. WS2: F5-S1 remains PROPOSED_NOT_REVIEWED on main, J2:135 hash exact, 6 valid live casts
+  // 4. WS2 (F14): Live read-only F5-S1 semantic evaluation, locked canonical contracts & parity twin invariant
   const ws2 = ws2Wrap.data;
   if (ws2.verdict !== 'VALID_PENDING_GOVERNED_ACTIVATION') throw new Error(`WS2_VERDICT:${ws2.verdict}`);
   if (ws2.blockingFindingsCount !== 0) throw new Error(`WS2_BLOCKING_FINDINGS:${ws2.blockingFindingsCount}`);
   if (metrics.ws2.verdict !== ws2.verdict || metrics.ws2.witnesses !== ws2.witnesses.length) {
     throw new Error('WS2_METRICS_PARITY_MISMATCH');
   }
-  const succ = JSON.parse(readRootText('backend/src/knowledge/semantics/interpretationV3/wave2-overlay-successors.v1.json'));
-  if (succ.successors[0].reviewState !== 'PROPOSED_NOT_REVIEWED') throw new Error('WS2_F5S1_ACTIVATED_UNEXPECTEDLY');
-  if (succ.successors[0].successorDigest !== ws2.digestsAndPins.successorDigest) throw new Error('WS2_SUCCESSOR_DIGEST_MISMATCH');
+  const succDoc = JSON.parse(readRootText('backend/src/knowledge/semantics/interpretationV3/wave2-overlay-successors.v1.json'));
+  const f5s1 = succDoc.successors[0];
+  if (f5s1.reviewState !== 'PROPOSED_NOT_REVIEWED' || f5s1.review?.registeredReviewer !== null || f5s1.review?.boundDigest !== null) {
+    throw new Error('WS2_F5S1_ACTIVATED_UNEXPECTEDLY');
+  }
+  if (f5s1.baseOverlayDigest !== ws2.digestsAndPins.baseOverlayDigest || f5s1.successorDigest !== ws2.digestsAndPins.successorDigest) {
+    throw new Error('WS2_SUCCESSOR_DIGEST_MISMATCH');
+  }
   const j2Lines = readRootText('docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt').split('\n');
   if (sha256Lf(j2Lines[134]) !== ws2.sourceVerification.j2_135.lfSha256) throw new Error('WS2_J2_135_HASH_MISMATCH');
-  const ws2Ids = new Set();
-  for (const w of ws2.witnesses) {
-    if (ws2Ids.has(w.id)) throw new Error(`WS2_DUPLICATE_WITNESS_ID:${w.id}`);
-    ws2Ids.add(w.id);
-    const res = assertValidBirthCast(w.cast, `ws2:${w.id}`);
-    const menh = res.normalizedChart.palaces.find((p) => p.functionId === 'menh');
-    const tuViInMenh = menh.stars.some((s) => s.starId === 'tu_vi');
-    if (tuViInMenh !== w.observed.tuViInMenh) throw new Error(`WS2_WITNESS_MISMATCH:${w.id}`);
+  if (sha256Lf(j2Lines[136]) !== ws2.sourceVerification.j2_137.lfSha256) throw new Error('WS2_J2_137_HASH_MISMATCH');
+
+  const specsDoc = JSON.parse(readRootText('docs/knowledge/research/contextual-stars-v2/SPECS.json'));
+  const invDoc = JSON.parse(readRootText(INVENTORY_PATH));
+  const f5 = invDoc.fixes.find((f) => f.id === 'F5');
+  const frozenCand = specsDoc.candidates.find((c) => c.id === 'CSI-v1-tu_vi-menh-17');
+  const patchedSpecs = applyJsonPatchVerified(specsDoc, [...f5.specsPatch, ...f5s1.specsPatchAppend]).document;
+  const patchedCand = patchedSpecs.candidates.find((c) => c.id === 'CSI-v1-tu_vi-menh-17');
+  if (
+    patchedCand.condition?.op !== 'and' ||
+    patchedCand.condition.items?.length !== 3 ||
+    patchedCand.condition.items[0]?.op !== 'native_sex' ||
+    patchedCand.condition.items[0]?.sex !== 'male' ||
+    patchedCand.condition.items[1]?.op !== 'star_present' ||
+    patchedCand.condition.items[1]?.starId !== 'tu_vi' ||
+    canonicalJson(patchedCand.condition.items[2]) !== canonicalJson(frozenCand.condition.items[1])
+  ) {
+    throw new Error('WS2_F5S1_PATCHED_CONDITION_DRIFT');
   }
 
-  // 5. WS3: exact 5 major derived cells vs Phase 4, researcher != verifier, catalog-valid stars/palaces, 18 valid live casts
+  const expectedWs2Ids = Object.keys(CANONICAL_WS2_WITNESS_CONTRACTS).sort();
+  if (JSON.stringify(ws2.witnesses.map((w) => w.id).sort()) !== JSON.stringify(expectedWs2Ids)) {
+    throw new Error('WS2_WITNESS_SET_MISMATCH');
+  }
+  const ws2ById = new Map();
+  for (const w of ws2.witnesses) {
+    const contract = CANONICAL_WS2_WITNESS_CONTRACTS[w.id];
+    if (
+      w.role !== contract.role ||
+      w.cast?.gender !== contract.gender ||
+      w.observed?.tuViInMenh !== contract.tuViInMenh ||
+      w.expectedFrozenCore !== contract.expectedFrozenCore ||
+      w.expectedF5S1Core !== contract.expectedF5S1Core ||
+      w.expectedPostErshaRuling !== contract.expectedPostErshaRuling
+    ) {
+      throw new Error(`WS2_WITNESS_CONTRACT_MISMATCH:${w.id}`);
+    }
+    const res = assertValidBirthCast(w.cast, `ws2:${w.id}`);
+    if (res.calendar.certainty !== w.calendarCertainty) throw new Error(`WS2_WITNESS_CERTAINTY_MISMATCH:${w.id}`);
+    const ch = res.normalizedChart;
+    const menh = ch.palaces.find((p) => p.functionId === 'menh');
+    const majors = menh.stars.filter((s) => s.category === 'chinh_tinh').map((s) => s.starId).sort();
+    const tuViInMenh = menh.stars.some((s) => s.starId === 'tu_vi');
+    if (
+      res.lunarInfo.canName !== w.observed.birthStem ||
+      res.lunarInfo.chiName !== w.observed.yearBranch ||
+      menh.branchName !== w.observed.menhBranch ||
+      JSON.stringify(majors) !== JSON.stringify(w.observed.menhMajors) ||
+      menh.stars.length !== w.observed.menhStarsCount ||
+      tuViInMenh !== w.observed.tuViInMenh
+    ) {
+      throw new Error(`WS2_WITNESS_OBSERVED_MISMATCH:${w.id}`);
+    }
+    const prep = prepareV3Chart(ch, { ...LOCAL_PROFILE, hourBranch: hourBranchIndex(w.cast.hour) });
+    if (!prep.valid) throw new Error(`WS2_PREPARE_V3_FAILED:${w.id}`);
+    const actualFrozenCore = evalV3CandidateCore(frozenCand, prep.handle);
+    const actualF5S1Core = evalV3CandidateCore(patchedCand, prep.handle);
+    if (actualFrozenCore !== w.expectedFrozenCore) {
+      throw new Error(`WS2_FROZEN_CORE_MISMATCH:${w.id}:${actualFrozenCore}!=${w.expectedFrozenCore}`);
+    }
+    if (actualF5S1Core !== w.expectedF5S1Core) {
+      throw new Error(`WS2_F5S1_CORE_MISMATCH:${w.id}:${actualF5S1Core}!=${w.expectedF5S1Core}`);
+    }
+    // Check post-Ersha structural predicates against live TPTC sát counts
+    const fourSatCount = tptcStarsOf(ch, FOUR_SAT).length;
+    const sixSatCount = tptcStarsOf(ch, SIX_SAT).length;
+    if (w.id === 'W-F5S1-UNR-NOW-CANDIDATE-POS-MAL-SAT' && !(fourSatCount >= 2)) {
+      throw new Error(`WS2_POST_ERSHA_MISMATCH:${w.id}`);
+    }
+    if (w.id === 'W-F5S1-UNR-NOW-CANDIDATE-POS-THAT-SAT-PHA-QUAN' && !(majors.includes('that_sat') && sixSatCount >= 2)) {
+      throw new Error(`WS2_POST_ERSHA_MISMATCH:${w.id}`);
+    }
+    if (w.id === 'W-F5S1-UNR-NOW-FUTURE-NEG-ZERO-SAT' && sixSatCount !== 0) {
+      throw new Error(`WS2_POST_ERSHA_MISMATCH:${w.id}`);
+    }
+    ws2ById.set(w.id, w);
+  }
+  const negTwin = ws2ById.get('W-F5S1-NEG-SEX-PARITY');
+  const posTwin = ws2ById.get('W-F5S1-UNR-MALE-PARITY-TWIN');
+  if (
+    negTwin.cast.year !== posTwin.cast.year ||
+    negTwin.cast.month !== posTwin.cast.month ||
+    negTwin.cast.day !== posTwin.cast.day ||
+    negTwin.cast.hour !== posTwin.cast.hour ||
+    negTwin.cast.gender !== -1 ||
+    posTwin.cast.gender !== 1 ||
+    canonicalJson(negTwin.observed) !== canonicalJson(posTwin.observed)
+  ) {
+    throw new Error('WS2_PARITY_TWIN_BROKEN');
+  }
+
+  // 5. WS3: exact 5 major derived cells vs Phase 4, researcher != verifier, catalog-valid identities, 18 valid live casts
   const p4 = JSON.parse(readRootText('docs/engineering/release-preparation/phase4-deep-star-palace-reassessment/phase4-derived-cell-reassessment.v1.json'));
   const ws3 = ws3Wrap.data;
   if (ws3.cells.length !== 5) throw new Error(`WS3_COUNT:${ws3.cells.length}`);
@@ -454,7 +780,7 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
     .filter((c) => c.disposition === 'RETAIN_DERIVED_REQUIRES_NEW_CLASSICAL_SOURCE' || c.recommendation === 'RETAIN_DERIVED_REQUIRES_NEW_CLASSICAL_SOURCE')
     .map((c) => c.cell)
     .sort();
-  if (expectedMajor5.length === 5 && JSON.stringify(ws3.cells.map((c) => c.cell).sort()) !== JSON.stringify(expectedMajor5)) {
+  if (expectedMajor5.length !== 5 || JSON.stringify(ws3.cells.map((c) => c.cell).sort()) !== JSON.stringify(expectedMajor5)) {
     throw new Error('WS3_SET_MISMATCH_PHASE4');
   }
   const ws3Cells = new Set();
@@ -545,7 +871,7 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
     throw new Error('WS4_METRICS_PARITY_MISMATCH');
   }
 
-  // 7. WS5: deep catalog, 12 lifecycle specs, 33 baseline witnesses (casts + 76 facts + baseEval + lifecycleState), 14 adversarial CEs
+  // 7. WS5 (F13): Snapshot-keyed NON-CIRCULAR lifecycle verification (no missingPredicates fallback!)
   const {
     formationChartRecord: fChartRec,
     prepareFormationChart: prepFChart,
@@ -570,6 +896,18 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
   ]);
   const allFormationIds = new Set([...allFormationDefs.values()].map((d) => d.formationId));
   const validLcStates = new Set(lcStates);
+
+  // On POST_PR1108, verify declarativePhaseCatalog F07/F08 anchors, combo_19 breaker & rescue invariants independently
+  if (snapshotId === 'POST_PR1108') {
+    const dpcText = readRootText('backend/private/formationsV3Ext/declarativePhaseCatalog.js');
+    if (
+      dpcText.includes('dingfu-02:cuu_giai_gia_cat_dieu') ||
+      !dpcText.includes("predicateId: 'FD-V05A:breaker_q19_5'") ||
+      !dpcText.includes("predicateId: 'combo_19:breaker_companion_q3_t1_ma'")
+    ) {
+      throw new Error('WS5_DPC_POST_PR1108_INVARIANT_BROKEN');
+    }
+  }
 
   const ws5 = ws5Wrap.data;
   if (ws5.contestedFormations6.length !== 6) throw new Error(`WS5_CONTESTED_COUNT:${ws5.contestedFormations6.length}`);
@@ -610,8 +948,17 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
     if (!def || def.formationId !== bw.formationId) {
       throw new Error(`WS5_DEF_FORMATION_MISMATCH:bw:${bw.id}:${bw.definitionId}`);
     }
-    if (!validLcStates.has(bw.expectedLifecycleState)) {
-      throw new Error(`WS5_INVALID_EXPECTED_LIFECYCLE_STATE:bw:${bw.id}:${String(bw.expectedLifecycleState)}`);
+    const exp = bw.expectationsBySnapshot?.[snapshotId];
+    if (!exp || !validLcStates.has(exp.expectedLifecycleState)) {
+      throw new Error(`WS5_INVALID_EXPECTED_LIFECYCLE_STATE:bw:${bw.id}:${snapshotId}`);
+    }
+    const lockedBwAll = CANONICAL_F13_CONTRACTS[bw.id];
+    if (lockedBwAll) {
+      for (const [lockedSnap, lockedExp] of Object.entries(lockedBwAll)) {
+        if (canonicalJson(bw.expectationsBySnapshot?.[lockedSnap]) !== canonicalJson(lockedExp)) {
+          throw new Error(`WS5_LOCKED_F13_CONTRACT_MISMATCH:bw:${bw.id}:${lockedSnap}`);
+        }
+      }
     }
     const p5cRec = p5cWitnessMap.get(bw.id);
     if (!p5cRec) throw new Error(`WS5_BASELINE_WITNESS_UNMATCHED:${bw.id}`);
@@ -645,20 +992,32 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
     }
 
     let dyn = evalDynLC(bw.definitionId, res.normalizedChart);
-    if (!dyn?.found && bw.definitionId === 'W3-W1-COMBO_58') {
-      dyn = evalDynLC(bw.formationId, res.normalizedChart);
+    const actualDirectFound = Boolean(dyn?.found);
+    if (actualDirectFound !== exp.directLookupFound) {
+      throw new Error(`WS5_DIRECT_LOOKUP_MISMATCH:${bw.id}:${snapshotId}:${actualDirectFound}!=${exp.directLookupFound}`);
     }
-    if (!dyn?.found || dyn.formationId !== bw.formationId) {
-      throw new Error(`WS5_LIFECYCLE_NOT_FOUND:${bw.id}:${bw.definitionId}`);
+    if (!dyn?.found) {
+      if (snapshotId === 'ORIGIN_MAIN' && bw.definitionId === 'W3-W1-COMBO_58') {
+        dyn = evalDynLC(bw.formationId, res.normalizedChart);
+      } else {
+        throw new Error(`WS5_LIFECYCLE_NOT_FOUND:${bw.id}:${bw.definitionId}`);
+      }
     }
-    const usesPr1108Breaker =
-      typeof bw.expectedLifecycleStatePostPr1108 === 'string' &&
-      typeof bw.postPr1108BreakerPredicate === 'string' &&
-      (dyn.explainability?.missingPredicates || []).some((p) => p.startsWith(bw.postPr1108BreakerPredicate));
-    const expectedLcState = usesPr1108Breaker ? bw.expectedLifecycleStatePostPr1108 : bw.expectedLifecycleState;
+    if (!dyn?.found || dyn.formationId !== bw.formationId || dyn.definitionId !== exp.resolvedDefinitionId) {
+      throw new Error(`WS5_LIFECYCLE_DEF_MISMATCH:${bw.id}:${snapshotId}:${dyn?.definitionId}!=${exp.resolvedDefinitionId}`);
+    }
+    if (JSON.stringify(dyn.anchors || []) !== JSON.stringify(exp.expectedAnchors)) {
+      throw new Error(`WS5_ANCHORS_MISMATCH:${bw.id}:${snapshotId}:${JSON.stringify(dyn.anchors)}!=${JSON.stringify(exp.expectedAnchors)}`);
+    }
     const actualLcState = dyn.canonicalLifecycle?.primaryLifecycleState;
-    if (actualLcState !== expectedLcState) {
-      throw new Error(`WS5_LIFECYCLE_STATE_MISMATCH:${bw.id}:${actualLcState}!=${expectedLcState}`);
+    if (actualLcState !== exp.expectedLifecycleState) {
+      throw new Error(`WS5_LIFECYCLE_STATE_MISMATCH:${bw.id}:${snapshotId}:${actualLcState}!=${exp.expectedLifecycleState}`);
+    }
+    const actualTrackedPreds = (dyn.explainability?.missingPredicates || [])
+      .filter((p) => p.startsWith('combo_19:breaker_companion_q3_t1_ma') || p.startsWith('FD-V05A:breaker_q19_5'))
+      .sort();
+    if (JSON.stringify(actualTrackedPreds) !== JSON.stringify([...exp.requiredMissingPredicates].sort())) {
+      throw new Error(`WS5_MISSING_PREDICATE_MISMATCH:${bw.id}:${snapshotId}:${JSON.stringify(actualTrackedPreds)}!=${JSON.stringify(exp.requiredMissingPredicates)}`);
     }
     baselineLifecycleVerified += 1;
   }
@@ -670,11 +1029,22 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
     if (ceIds.has(ce.id)) throw new Error(`WS5_DUPLICATE_CE_ID:${ce.id}`);
     ceIds.add(ce.id);
     if (!allFormationIds.has(ce.formationId)) throw new Error(`WS5_UNKNOWN_FORMATION_ID:ce:${ce.id}:${ce.formationId}`);
-    if (allFormationDefs.get(ce.expectedDefinitionId)?.formationId !== ce.formationId) {
-      throw new Error(`WS5_DEF_FORMATION_MISMATCH:ce:${ce.id}:${ce.expectedDefinitionId}`);
+    const exp = ce.expectationsBySnapshot?.[snapshotId];
+    if (!exp || !validLcStates.has(exp.expectedLifecycleState)) {
+      throw new Error(`WS5_INVALID_EXPECTED_LIFECYCLE_STATE:ce:${ce.id}:${snapshotId}`);
     }
-    if (!validLcStates.has(ce.expectedLifecycleState)) {
-      throw new Error(`WS5_INVALID_EXPECTED_LIFECYCLE_STATE:ce:${ce.id}:${String(ce.expectedLifecycleState)}`);
+    const lockedCeAll = CANONICAL_F13_CONTRACTS[ce.id];
+    if (lockedCeAll) {
+      for (const [lockedSnap, lockedExp] of Object.entries(lockedCeAll)) {
+        const { directLookupFound: _dl, ...lockedNoDl } = lockedExp;
+        const { directLookupFound: _edl, ...expNoDl } = ce.expectationsBySnapshot?.[lockedSnap] || {};
+        if (canonicalJson(expNoDl) !== canonicalJson(lockedNoDl)) {
+          throw new Error(`WS5_LOCKED_F13_CONTRACT_MISMATCH:ce:${ce.id}:${lockedSnap}`);
+        }
+      }
+    }
+    if (allFormationDefs.get(exp.resolvedDefinitionId)?.formationId !== ce.formationId) {
+      throw new Error(`WS5_DEF_FORMATION_MISMATCH:ce:${ce.id}:${exp.resolvedDefinitionId}`);
     }
     if (ce.mode !== 'ENGINE_CAST' || typeof ce.bugRef !== 'string' || ce.bugRef.length === 0) {
       throw new Error(`WS5_CE_METADATA_INVALID:${ce.id}`);
@@ -689,19 +1059,116 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
       throw new Error(`WS5_ADV_CAST_MISMATCH:${ce.id}`);
     }
     const dyn = evalDynLC(ce.formationId, res.normalizedChart);
-    if (!dyn?.found || dyn.definitionId !== ce.expectedDefinitionId) {
-      throw new Error(`WS5_ADV_LIFECYCLE_DEF_MISMATCH:${ce.id}`);
+    if (!dyn?.found || dyn.definitionId !== exp.resolvedDefinitionId) {
+      throw new Error(`WS5_ADV_LIFECYCLE_DEF_MISMATCH:${ce.id}:${snapshotId}`);
     }
-    const usesPr1108Breaker =
-      typeof ce.expectedLifecycleStatePostPr1108 === 'string' &&
-      typeof ce.postPr1108BreakerPredicate === 'string' &&
-      (dyn.explainability?.missingPredicates || []).some((p) => p.startsWith(ce.postPr1108BreakerPredicate));
-    const expectedCeLcState = usesPr1108Breaker ? ce.expectedLifecycleStatePostPr1108 : ce.expectedLifecycleState;
+    if (JSON.stringify(dyn.anchors || []) !== JSON.stringify(exp.expectedAnchors)) {
+      throw new Error(`WS5_ADV_ANCHORS_MISMATCH:${ce.id}:${snapshotId}`);
+    }
     const actualLcState = dyn.canonicalLifecycle?.primaryLifecycleState;
-    if (actualLcState !== expectedCeLcState) {
-      throw new Error(`WS5_ADV_LIFECYCLE_STATE_MISMATCH:${ce.id}:${actualLcState}!=${expectedCeLcState}`);
+    if (actualLcState !== exp.expectedLifecycleState) {
+      throw new Error(`WS5_ADV_LIFECYCLE_STATE_MISMATCH:${ce.id}:${snapshotId}:${actualLcState}!=${exp.expectedLifecycleState}`);
+    }
+    const actualTrackedPreds = (dyn.explainability?.missingPredicates || [])
+      .filter((p) => p.startsWith('combo_19:breaker_companion_q3_t1_ma') || p.startsWith('FD-V05A:breaker_q19_5'))
+      .sort();
+    if (JSON.stringify(actualTrackedPreds) !== JSON.stringify([...exp.requiredMissingPredicates].sort())) {
+      throw new Error(`WS5_ADV_MISSING_PREDICATE_MISMATCH:${ce.id}:${snapshotId}`);
     }
     advLifecycleVerified += 1;
+  }
+
+  // 8. WS4 BUG-4 staged remediation verification (in-memory only, zero disk mutation)
+  const bug4 = bug4Wrap.data;
+  if (
+    bug4.appliedToCanonicalFilesOnBranch !== false ||
+    bug4.runtimeRemediationClaimed !== false ||
+    bug4.canonicalAuthoringRemediationClaimed !== false ||
+    bug4.w1TongxuanFileExists !== false
+  ) {
+    throw new Error('BUG4_GOVERNANCE_LOCK_BROKEN');
+  }
+  for (const sp of bug4.sourceCorpusProofs) {
+    const full = readRootText(sp.path);
+    if (sha256Lf(full) !== sp.fileLfSha256) throw new Error(`BUG4_CORPUS_FILE_HASH_MISMATCH:${sp.path}`);
+    const span = full.split('\n').slice(sp.startLine - 1, sp.endLine).join('\n');
+    if (span !== sp.verbatim || sha256Lf(span) !== sp.lfSpanSha256) {
+      throw new Error(`BUG4_CORPUS_SPAN_MISMATCH:${sp.path}:${sp.startLine}-${sp.endLine}`);
+    }
+  }
+  if (bug4.stagedFilePatches.length !== 8) throw new Error(`BUG4_PATCH_COUNT:${bug4.stagedFilePatches.length}`);
+  for (const patchSpec of bug4.stagedFilePatches) {
+    const targetText = readRootText(patchSpec.targetPath);
+    if (sha256Lf(targetText) !== patchSpec.targetBeforeLfSha256) {
+      throw new Error(`BUG4_TARGET_HASH_DRIFT:${patchSpec.targetPath}`);
+    }
+    const targetDoc = JSON.parse(targetText);
+    const patched = applyJsonPatchVerified(targetDoc, patchSpec.rfc6902Patch).document;
+    if (JSON.stringify(patched).includes('Thông Huyền Phú')) {
+      throw new Error(`BUG4_LEFTOVER_THONG_HUYEN:${patchSpec.targetPath}`);
+    }
+    if (patchSpec.targetPath.includes('thach-trung-an-ngoc/candidate.authored.json')) {
+      const attrMap = patched.candidates[0].sentenceMap.find((x) => x.field === 'attributionVi');
+      if (!attrMap?.sourceIds?.includes('W1-TONGYUAN-E-77')) throw new Error('BUG4_COMBO15_MISSING_E77_SENTENCEMAP');
+    }
+    if (patchSpec.targetPath.includes('thach-trung-an-ngoc/witnesses.engine-cast.json')) {
+      const ids = patched.witnesses.map((w) => w.witnessId);
+      const casts = patched.witnesses.map((w) => canonicalJson(w.birthInput));
+      if (new Set(ids).size !== ids.length || new Set(casts).size !== casts.length) {
+        throw new Error('BUG4_COMBO15_WITNESS_STILL_DUPLICATE');
+      }
+      for (const w of patched.witnesses) assertValidBirthCast(w.birthInput, `bug4:${w.witnessId}`);
+    }
+    if (patchSpec.targetPath.includes('nhat-nguyet-giap-tai/candidate.authored.json')) {
+      if (!patched.sources.some((s) => s.id === 'W1-TONGYUAN-D-137')) throw new Error('BUG4_DINGFU02_MISSING_D137_SOURCE');
+      const excMap = patched.candidates[0].sentenceMap.find((x) => x.field === 'exclusionVi');
+      if (!excMap?.sourceIds?.includes('W1-TONGYUAN-D-137')) throw new Error('BUG4_DINGFU02_MISSING_D137_SENTENCEMAP');
+    }
+    if (patched.candidates?.[0]?.editorial) {
+      const ed = patched.candidates[0].editorial;
+      if (Array.isArray(patched.candidates[0].sentenceMap)) {
+        for (const sm of patched.candidates[0].sentenceMap) {
+          if (typeof sm.field !== 'string' || !(sm.field in ed)) {
+            throw new Error(`BUG4_SENTENCEMAP_FIELD_MISSING:${patchSpec.targetPath}:${sm.field}`);
+          }
+          if (sm.sha256 !== canonicalSha256(ed[sm.field])) {
+            throw new Error(`BUG4_SENTENCEMAP_SHA_MISMATCH:${patchSpec.targetPath}:${sm.field}`);
+          }
+        }
+      }
+      if (rightsWordingIn({ ...ed, sourceExplanationVi: [ed.detailVi, ed.attributionVi].filter(Boolean).join('\n') })) {
+        throw new Error(`BUG4_RIGHTS_WORDING_HIT:${patchSpec.targetPath}`);
+      }
+      for (const [k, v] of Object.entries(ed)) {
+        const s = Array.isArray(v) ? v.join('\n') : String(v ?? '');
+        if (HAN_RE.test(s)) throw new Error(`BUG4_HAN_IN_EDITORIAL:${patchSpec.targetPath}:${k}`);
+        if (personalPredictionHits(s).length > 0) throw new Error(`BUG4_PREDICTION_HIT:${patchSpec.targetPath}:${k}`);
+      }
+    }
+  }
+  const mdCorr = bug4.extraMarkdownCorrection;
+  const mdText = readRootText(mdCorr.targetPath);
+  if (sha256Lf(mdText) !== mdCorr.targetBeforeLfSha256) throw new Error('BUG4_MD_HASH_DRIFT');
+  if (mdText.split('\n')[mdCorr.line - 1] !== mdCorr.oldLine || mdCorr.newLine.includes('Thông Huyền Phú')) {
+    throw new Error('BUG4_MD_CORRECTION_INVALID');
+  }
+
+  // 9. WS5 Cross-PR reconciliation parity
+  const crossPr = crossPrWrap.data;
+  if (
+    crossPr.readOnlyDependencyPrSha !== manifestWrap.data.supportedRepoSnapshots.POST_PR1108.commitSha ||
+    crossPr.ws1ContentDigestsParity !== '10/10' ||
+    crossPr.zeroFileOverlapWithPr1108 !== true
+  ) {
+    throw new Error('CROSS_PR_RECONCILIATION_DRIFT');
+  }
+  const trackedFindings = new Set(crossPr.findingsMatrix.map((f) => f.id));
+  for (const fid of ['F10', 'F11', 'F12', 'F13', 'F14']) {
+    if (!trackedFindings.has(fid)) throw new Error(`CROSS_PR_MISSING_FINDING:${fid}`);
+  }
+  const trackedBugs = new Set(crossPr.bugsMatrix.map((b) => b.id));
+  for (const bid of ['BUG-1', 'BUG-2', 'BUG-3A', 'BUG-3B', 'BUG-4', 'BUG-5']) {
+    if (!trackedBugs.has(bid)) throw new Error(`CROSS_PR_MISSING_BUG:${bid}`);
   }
 
   if (
@@ -716,11 +1183,13 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
 
   return {
     ok: true,
+    snapshotId,
     packageSha256,
-    ws1: { total: 10, approved: approvedCount, rejected: rejectedCount },
-    ws2: { verdict: ws2.verdict, witnesses: ws2.witnesses.length },
+    ws1: { total: 10, approved: approvedCount, rejected: rejectedCount, uniqueGlobalSessions: globalIds.length },
+    ws2: { verdict: ws2.verdict, witnesses: ws2.witnesses.length, semanticEvalVerified: true },
     ws3: { total: 5, verifier: ws3.independentVerifierVerdict, witnesses: ws3WitnessCount },
     ws4: { total: 34, verifier: ws4.independentVerifierVerdict, insufficient: ws4Insufficient, blocked: ws4Blocked, witnesses: ws4.cells.length * 2 },
+    ws4Bug4: { corpusProofs: bug4.sourceCorpusProofs.length, stagedFilePatches: bug4.stagedFilePatches.length },
     ws5: {
       bugsUncovered: ws5.bugsUncovered.length,
       contested: 6,

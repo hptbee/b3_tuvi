@@ -17,11 +17,11 @@
   "scoring": "NONE",
   "baseOriginMainSha": "0dd9ba838ad013291384ea3d84c1ee8e3675185d",
   "readOnlyDependencyPr": 1108,
-  "readOnlyDependencyPrSha": "bc03679c610faed3f2619008b42b9be3d06ee83b",
+  "readOnlyDependencyPrSha": "d6068abd99150cc1b3464ea09e171244d693c0d2",
   "branch": "anti1/phase5d1-editorial-evidence-recovery",
   "policy": "b3-release-policy/3",
   "rubricVersion": "b3-ai-editorial-rubric/1",
-  "targetSnapshotPr1108Sha": "bc03679c610faed3f2619008b42b9be3d06ee83b",
+  "targetSnapshotPr1108Sha": "d6068abd99150cc1b3464ea09e171244d693c0d2",
   "authorReviewerSeparation": "10 fresh independent 1-unit-per-session Gemini Carbon (High) research subagents; zero #1108 pre-review notes provided; zero edits to #1108 ledgers or v3-release.v1.json.",
   "summaryCounts": {
     "totalReviewed": 10,
@@ -813,12 +813,38 @@
     "status": "OWNER_VERIFICATION_REQUIRED_BEFORE_LEDGER_RECORDING",
     "policyRef": "docs/tuvi/RELEASE_GOVERNANCE_V2.md#L279-L283",
     "delegationRef": "docs/planning/adoption/OD-REV-DEFAULT-AGY-01.decision.md",
-    "pr1108ContentDigestParityAtHead": "bc03679c610faed3f2619008b42b9be3d06ee83b",
+    "pr1108ContentDigestParityAtHead": "d6068abd99150cc1b3464ea09e171244d693c0d2",
     "pr1108ContentDigestsMatched": "10/10",
     "apiRequestIdStatus": "NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME",
     "historicalCarbonHighReportsWithApiRequestIdOnMain": "0/1400",
-    "legacyAnthropicReportsWithApiRequestIdOnMain": 177,
+    "legacyAnthropicReportsWithApiRequestIdOnMain": 0,
     "verificationEvidenceProvided": "Per-unit hostTranscriptProvenance (parent conversation/step indices, hostVerifiedModels, plannerSteps, UTC window, token totals, isolated read basenames, bundleSha256, and SHA-256 hashes of transcript.jsonl & transcript_full.jsonl). No apiRequestId is fabricated.",
-    "ownerActionRequiredBeforeLedgerRecording": "Before recording the 8 approved reports via record-ai-review.mjs, the Owner confirms the local Antigravity transcript SHA-256 hashes and accepts that upstream Gemini HTTP x-request-id is not exposed by the Antigravity host runtime (consistent with 0/1,400 existing carbon-high-editorial reports on main)."
+    "ownerActionRequiredBeforeLedgerRecording": "Before recording the 8 approved + 2 rejected reports via record-ai-review.mjs, the Owner confirms the local Antigravity transcript SHA-256 hashes and accepts that upstream Gemini HTTP x-request-id is not exposed by the Antigravity host runtime (matching 0/1,400 carbon-high-editorial and 0/1,657 total V3 reports on main).",
+    "historicalAllV3ReportsWithReqTokenOnMain": "0/1657",
+    "historicalLegacyAnthropicReportsMentioningRequestIdProseOnMain": 177,
+    "apiRequestIdCorrectionNote": "Earlier metadata listed 177 legacy Anthropic reports matching a broad regex; re-audit verified those 177 contain prose mentioning \"request id\", while 0/1,657 v3-interpretation-units reports on origin/main contain an actual req_* API request token."
+  },
+  "provenanceEpistemicClassification": {
+    "INDEPENDENTLY_VERIFIED_IN_REPO": [
+      "Exact 10-unit set membership, tokenOf(unitId), contentDigest, reportSha256, and b3.ai-review-report/1 schema",
+      "All 7 rubric dimension verdicts, finding counts (blockingFindingsCount = HIGH/MEDIUM only), and unresolved={UNRESOLVED,UNRESOLVED}",
+      "Global disjointness of all 20 conversation IDs across evidence-manifest.v1.json, ws1-ws5, bug4, and cross-pr",
+      "0/1,400 carbon-high-editorial and 0/1,657 total V3 reports on origin/main carrying a req_* API request token"
+    ],
+    "CROSS_BRANCH_VERIFIED_OUTSIDE_ORIGIN_MAIN": [
+      "10/10 contentDigest parity against PR #1108 phase5d-reconciliation.v1.json at d6068abd99150cc1b3464ea09e171244d693c0d2 (verified via git fetch; not loaded by verify.mjs when running on origin/main)"
+    ],
+    "HOST_TRANSCRIPT_REPORTED": [
+      "parentConversationId, reviewerSessionId, parentInvokeStepIndex, parentDeliveryStepIndex",
+      "hostVerifiedModels=[\"gemini-4-carbon-high\"], totalSteps, plannerTurnStepIndices, token totals, UTC window",
+      "isolatedReadBasenames=[<token>.json, RELEASE_GOVERNANCE_V2.md, INTERPRETATION_EDITORIAL_POLICY.md]",
+      "transcriptJsonlSha256/Bytes and transcriptFullSha256/Bytes (local host logs outside Git)",
+      "bundleSha256 (transient .b3/ai-review/ bundle outside Git)"
+    ],
+    "OWNER_PENDING_VERIFICATION": [
+      "Local Antigravity brain log spot-check against transcriptJsonlSha256/transcriptFullSha256 prior to ledger recording",
+      "Explicit acceptance of apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME under RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01",
+      "Separate ledger PR executing record-ai-review.mjs for 8 approved + 2 immutable rejected reports (never auto-recorded here)"
+    ]
   }
 }

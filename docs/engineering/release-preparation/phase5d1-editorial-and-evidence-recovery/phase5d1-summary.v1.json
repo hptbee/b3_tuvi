@@ -17,7 +17,7 @@
   "scoring": "NONE",
   "baseOriginMainSha": "0dd9ba838ad013291384ea3d84c1ee8e3675185d",
   "readOnlyDependencyPr": 1108,
-  "readOnlyDependencyPrSha": "bc03679c610faed3f2619008b42b9be3d06ee83b",
+  "readOnlyDependencyPrSha": "d6068abd99150cc1b3464ea09e171244d693c0d2",
   "branch": "anti1/phase5d1-editorial-evidence-recovery",
   "metrics": {
     "ws1": {
@@ -62,16 +62,30 @@
       "lifecycleSpecs": 12,
       "baselineWitnesses": 33,
       "adversarialCounterexamples": 14
+    },
+    "ws4Bug4": {
+      "corpusProofs": 20,
+      "stagedFilePatches": 8,
+      "thongHuyenJsonHitsTargeted": 14,
+      "thongHuyenMarkdownHitsTargeted": 1,
+      "appliedToCanonicalFilesOnBranch": false
+    },
+    "ws5Reconciliation": {
+      "findingsTracked": 5,
+      "bugsTracked": 6,
+      "supportedRepoSnapshots": 2
     }
   },
   "artifactPins": {
-    "ws1-editorial-clearance.v1.json": "dd359a218dca3d5a80de0c758e73f07ebb19cd5a289c8e337245cbf85aedbe73",
-    "ws2-wave2-f5-s1-review.v1.json": "c04944cc9c6d8701364d802035929157367750b7b02199f2da261342df757d26",
-    "ws3-major5-classical-research.v1.json": "281a5f5f0600d687ac113e5fb9ec82085fa00dbe775a6908a4616fd93590019f",
-    "ws4-supporting34-source-recovery.v1.json": "8b4eb8cdec44871f8322ea5f7cc5ac20f6935ac931a74ae6fa28c6677605bf6c",
-    "ws5-formations-and-lifecycle-audit.v1.json": "76c5af333625a02183a4c3b9a9355a574b5ff295206538b2a5878b7ba8e460cb",
-    "evidence-manifest.v1.json": "518cd924cde5cb537d69297371dc65c01674b513e9261bcfdb0c42aace9dc028"
+    "ws1-editorial-clearance.v1.json": "c4fdf8bbeb22f102e073e9e2e19430be2f9ca8f75758902734709fd8b04c1bc1",
+    "ws2-wave2-f5-s1-review.v1.json": "b4ed29d2659aae6028373b0e81dea5d8064c9d260a11c0dcc620de0cb91c295a",
+    "ws3-major5-classical-research.v1.json": "74317d94bc3cb48c187ac2fce2e2e298e1e9fb2456c3f727f6f685ad4150e68b",
+    "ws4-supporting34-source-recovery.v1.json": "37c1250afd9493b447cf43e671c94dd034b94750533c1b9096fac3a8899314ba",
+    "ws5-formations-and-lifecycle-audit.v1.json": "66539ca61255d4948b5b7200be025e996de97080c177edfe3446126ad3e18048",
+    "evidence-manifest.v1.json": "15b140c1f6b38414a800203ababd632f663c0191280fc3d017c5cff6a8bf8a91",
+    "bug4-source-attribution-remediation.v1.json": "1350df1612ac4e033e0263987a69c6c68731e882c7fa67116235514f39f41e50",
+    "cross-pr-reconciliation.v1.json": "09790f9900efbd779e928225c413ffa871324797d3c4ed47936df12993848258"
   },
   "zeroOverlapWithPr1108": true,
-  "packageSha256": "89e2d6ddd023a28e05d38ff448012bf6b71e17e2f02297074ed28bdf02f554c3"
+  "packageSha256": "52daa323b1fb1b95248706ae8aff2f29f238d0eb7353e012be15a43c02b41aac"
 }
