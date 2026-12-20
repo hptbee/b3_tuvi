@@ -16,8 +16,26 @@ import { types } from 'node:util';
 // `truncated`, instead of failing the whole copy. The brightness lookup uses it to keep its documented behaviour
 // for unhashable data (an approval over such a profile is never current) while still never reading it unbounded.
 // Accessors, Proxies, holes and every other violation still fail the copy.
-export const SNAPSHOT_DEFAULTS = Object.freeze({ nodes: 8192, depth: 32, keys: 4096, string: 1 << 20, allowUndefined: false, truncate: false });
+// Synthesis can opt to preserve already validated shared references. The second bound caps the size after
+// aliases are expanded so a small graph cannot admit unbounded work in downstream tree walks.
+const MAX_EXPANDED_VISITS = 16_000_000;
+export const SNAPSHOT_DEFAULTS = Object.freeze({ nodes: 8192, depth: 32, keys: 4096, string: 1 << 20, allowUndefined: false, truncate: false, preserveAliases: false });
 const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+function limitsOf(raw) {
+    if (raw == null) return SNAPSHOT_DEFAULTS;
+    if (!isPlainRecord(raw)) throw new Error('invalid limits');
+    const out = { ...SNAPSHOT_DEFAULTS };
+    for (const key of Object.keys(SNAPSHOT_DEFAULTS)) {
+        const d = ownData(raw, key);
+        if (!d.found) continue;
+        const v = d.value;
+        if (!d.data || (typeof out[key] === 'boolean'
+            ? typeof v !== 'boolean'
+            : !Number.isSafeInteger(v) || v < 0)) throw new Error('invalid limit');
+        out[key] = v;
+    }
+    return out;
+}
 
 export function isPlainRecord(v) {
     if (v === null || typeof v !== 'object' || types.isProxy(v) || Array.isArray(v)) return false;
@@ -29,7 +47,7 @@ export function isPlainRecord(v) {
     }
 }
 
-export function snapshotData(value, limits = {}) {
+export function snapshotData(value, limits = null) {
     let count = 0;
     let truncated = false;
     let nodes;
@@ -39,7 +57,22 @@ export function snapshotData(value, limits = {}) {
     let allowUndefined;
     let truncate;
     let path = null;
+    let completed = null;
+    let expandedVisits = 0;
+    let lastHeight = 0;
     const copy = (v, level) => {
+        const visitsBefore = expandedVisits;
+        if (completed !== null) {
+            const prior = completed.get(v);
+            if (prior) {
+                expandedVisits += prior.visits;
+                if (expandedVisits > MAX_EXPANDED_VISITS || level + prior.height > depth) throw new Error('limit');
+                lastHeight = prior.height;
+                return prior.value;
+            }
+            if (++expandedVisits > MAX_EXPANDED_VISITS) throw new Error('limit');
+            lastHeight = 0;
+        }
         if (++count > nodes) throw new Error('limit');
         if (level > depth) { if (truncate) { truncated = true; return null; } throw new Error('limit'); }
         if (v === null) return v;
@@ -48,7 +81,11 @@ export function snapshotData(value, limits = {}) {
         if (type === 'string') { if (v.length > maxString) throw new Error('limit'); return v; }
         if (v === undefined && allowUndefined) return v;
         if (type !== 'object' || types.isProxy(v)) throw new Error('invalid');
-        if (path !== null && path.has(v)) { truncated = true; return null; }
+        if (path !== null && path.has(v)) {
+            if (!truncate) throw new Error('cycle');
+            truncated = true;
+            return null;
+        }
         const isArr = Array.isArray(v);
         // Non-null object and non-Proxy are already established above.
         const proto = Object.getPrototypeOf(v);
@@ -60,6 +97,7 @@ export function snapshotData(value, limits = {}) {
         for (let i = 0; i < n; i++) if (typeof own[i] !== 'string') throw new Error('symbol');
         if (path !== null) path.add(v);
         let out;
+        let height = 0;
         if (isArr) {
             // A dense array's own keys are exactly '0'..'len-1' followed by 'length'; anything else (holes, extra properties) is sparse.
             const len = v.length;
@@ -69,6 +107,7 @@ export function snapshotData(value, limits = {}) {
                 const d = Object.getOwnPropertyDescriptor(v, own[i]);
                 if (!d.enumerable || !Object.hasOwn(d, 'value')) throw new Error('property');
                 out[i] = copy(d.value, level + 1);
+                if (completed !== null) height = Math.max(height, lastHeight + 1);
             }
         } else {
             out = {};
@@ -77,17 +116,23 @@ export function snapshotData(value, limits = {}) {
                 const d = Object.getOwnPropertyDescriptor(v, key);
                 if (!d.enumerable || !Object.hasOwn(d, 'value') || FORBIDDEN_KEYS.has(key)) throw new Error('property');
                 out[key] = copy(d.value, level + 1);
+                if (completed !== null) height = Math.max(height, lastHeight + 1);
             }
         }
         if (path !== null) path.delete(v);
+        if (completed !== null) {
+            completed.set(v, { value: out, height, visits: expandedVisits - visitsBefore });
+            lastHeight = height;
+        }
         return out;
     };
     try {
-        if (limits !== undefined && limits !== null && (typeof limits !== 'object' || types.isProxy(limits))) throw new Error('invalid');
-        ({ nodes, depth, keys: maxKeys, string: maxString, allowUndefined, truncate } = { ...SNAPSHOT_DEFAULTS, ...(limits ?? {}) });
-        // Cycle tracking is only needed to report a cycle as `truncated`. Without `truncate` a cycle can never succeed anyway: it is
-        // walked until `depth` (or `nodes`) is exceeded, which fails the copy exactly as the cycle check did.
-        path = truncate ? new Set() : null;
+        let preserveAliases;
+        ({ nodes, depth, keys: maxKeys, string: maxString, allowUndefined, truncate, preserveAliases } = limitsOf(limits));
+        if (truncate && preserveAliases) throw new Error('incompatible limits');
+        // Alias reuse only applies to a completed subtree, never to one on the active walk.
+        path = truncate || preserveAliases ? new Set() : null;
+        completed = preserveAliases ? new WeakMap() : null;
         const out = copy(value, 0);
         return { ok: true, value: out, truncated };
     } catch {

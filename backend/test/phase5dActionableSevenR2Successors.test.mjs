@@ -1,8 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { verifyEditorialBundles } from '../../docs/engineering/release-preparation/phase5d-autonomous-completion/verify.mjs';
 import { readV3Inputs, deriveV3Release } from '../scripts/buildV3Release.mjs';
 import { derivePhaQuanMenhR2Records } from '../src/knowledge/v3Release/v3Inputs.js';
 import { createPublishedP2Executor } from '../src/knowledge/v3Release/v3Execution.js';
@@ -14,6 +17,94 @@ const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8').replaceAll('\r\n', '\n');
 const artifact = JSON.parse(read('backend/src/knowledge/v3Release/v3-release.v1.json'));
 const ledger = JSON.parse(read('docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json'));
+const reconciliation = JSON.parse(read('docs/engineering/release-preparation/phase5d-autonomous-completion/phase5d-reconciliation.v1.json'));
+
+test('Phase 5D reconciliation accepts the exact withheld inventory regardless of row order', () => {
+    assert.doesNotThrow(() => verifyEditorialBundles(
+        reconciliation.actionableEditorialBundles.toReversed(),
+        artifact.candidates,
+        ledger.entries,
+    ));
+});
+
+test('Phase 5D reconciliation CLI does not silently skip a symlinked invocation', (t) => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'phase5d-verify-'));
+    t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+    const link = path.join(tmp, 'verify-link.mjs');
+    const script = path.join(ROOT, 'docs/engineering/release-preparation/phase5d-autonomous-completion/verify.mjs');
+    try {
+        fs.symlinkSync(script, link, 'file');
+    } catch (error) {
+        if (process.platform === 'win32' && error?.code === 'EPERM') {
+            t.skip('Windows environment does not permit file symlinks');
+            return;
+        }
+        throw error;
+    }
+    const result = spawnSync(process.execPath, [link, '--check'], { cwd: ROOT, encoding: 'utf8' });
+    assert.ifError(result.error);
+    assert.equal(result.status, 0, result.stderr);
+    const report = JSON.parse(result.stdout);
+    assert.equal(report.ok, true);
+    assert.equal(report.preReviewedWithheldBundles, 10);
+});
+
+const reconciliationMutations = [
+    ['missing bundle', /PHASE5D_BUNDLE_COUNT/, (bundles) => bundles.pop()],
+    ['duplicate bundle replacing a required bundle', /PHASE5D_DUPLICATE_UNIT_ID/, (bundles) => { bundles[1] = bundles[0]; }],
+    ['noncanonical unit ID with unchanged token and evidence', /PHASE5D_UNEXPECTED_UNIT_ID/, (bundles) => {
+        bundles[0].unitId = 'P2M3:pha_quan:menh:04a';
+    }],
+    ['token for a different canonical unit', /PHASE5D_TOKEN_MISMATCH/, (bundles) => { bundles[0].token = bundles[1].token; }],
+    ['missing candidate with unchanged artifact counts', /PHASE5D_MISSING_CANDIDATE/, (bundles, candidates) => {
+        const row = candidates.find((candidate) => candidate.candidateId === bundles[0].token);
+        row.candidateId = tokenOf('P2:huu_bat:menh:99');
+    }],
+    ['duplicate release candidate', /PHASE5D_DUPLICATE_CANDIDATE/, (bundles, candidates) => {
+        const row = candidates.find((candidate) => candidate.candidateId === bundles[0].token);
+        candidates.push({ ...row });
+    }],
+    ['duplicate ledger entry', /PHASE5D_LEDGER_CARDINALITY/, (bundles, _candidates, entries) => {
+        const row = entries.find((entry) => entry.starId === bundles[0].token);
+        entries.push({ ...row });
+    }],
+    ['missing ledger entry', /PHASE5D_LEDGER_CARDINALITY/, (bundles, _candidates, entries) => {
+        entries.splice(entries.findIndex((entry) => entry.starId === bundles[0].token), 1);
+    }],
+    ['matching but absent digest fields', /PHASE5D_DIGEST_MISMATCH/, (bundles, _candidates, entries) => {
+        delete bundles[0].contentDigest;
+        delete entries.find((entry) => entry.starId === bundles[0].token).contentDigest;
+    }],
+    ['released claim on reconciliation bundle', /PHASE5D_NOT_WITHHELD/, (bundles) => {
+        bundles[0].publication = 'released';
+    }],
+    ['released candidate', /PHASE5D_NOT_WITHHELD/, (bundles, candidates) => {
+        candidates.find((candidate) => candidate.candidateId === bundles[0].token).publication = 'released';
+    }],
+    ['missing AI verification array', /PHASE5D_UNEXPECTED_AI_VERIFICATION/, (bundles, _candidates, entries) => {
+        delete entries.find((entry) => entry.starId === bundles[0].token).aiVerification;
+    }],
+    ['unexpected ledger AI decision', /PHASE5D_UNEXPECTED_AI_VERIFICATION/, (bundles, _candidates, entries) => {
+        entries.find((entry) => entry.starId === bundles[0].token).aiVerification = [{}];
+    }],
+    ['source authentication status drift', /PHASE5D_SOURCE_RIGHTS_GATE/, (bundles, _candidates, entries) => {
+        entries.find((entry) => entry.starId === bundles[0].token).sourceAuthentication = { status: 'AUTHENTICATED' };
+    }],
+    ['rights status drift', /PHASE5D_SOURCE_RIGHTS_GATE/, (bundles, _candidates, entries) => {
+        entries.find((entry) => entry.starId === bundles[0].token).rights = { status: 'CLEARED' };
+    }],
+    ['pre-review status drift', /PHASE5D_PREREVIEW_STATE/, (bundles) => { bundles[0].preReview = 'PENDING'; }],
+    ['release gate no longer blocked', /PHASE5D_RELEASE_GATE/, (bundles) => { bundles[0].releaseGate = 'REVIEW_PASSED'; }],
+];
+for (const [label, expectedError, mutate] of reconciliationMutations) {
+    test(`Phase 5D reconciliation rejects ${label}`, () => {
+        const bundles = structuredClone(reconciliation.actionableEditorialBundles);
+        const candidates = artifact.candidates.map((candidate) => ({ ...candidate }));
+        const entries = ledger.entries.map((entry) => ({ ...entry }));
+        mutate(bundles, candidates, entries);
+        assert.throws(() => verifyEditorialBundles(bundles, candidates, entries), expectedError);
+    });
+}
 
 test('Phase 5D all 7 actionable r2 successors stay registered WITHHELD while preserving superseded/immutable history and release invariance', () => {
     assert.equal(artifact.candidates.length, 1255);

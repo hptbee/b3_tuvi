@@ -214,6 +214,7 @@ const FD_P3_28_RELEASED_SHA = '2ff8eb32f1455bbd89b8d347138b8dc2a85588886465efea5
     const sha = lfSha(extraRel);
     assert.ok(pkgText.includes(extraRel.split('/').pop()), `package must reference ${extraRel}`);
     if (extraRel === FD_P3_28_REL) {
+      assert.ok(pkgText.includes(FD_P3_28_REL), `frozen Wave 5 package must reference ${FD_P3_28_REL}`);
       assert.ok(pkgText.includes(FD_P3_28_WAVE5_PRE_RELEASE_SHA), `frozen Wave 5 package must preserve pre-release SHA-256 ${FD_P3_28_WAVE5_PRE_RELEASE_SHA} for ${extraRel}`);
       assert.equal(sha, FD_P3_28_RELEASED_SHA, `live ${extraRel} must match released SHA-256 ${FD_P3_28_RELEASED_SHA}`);
     } else {

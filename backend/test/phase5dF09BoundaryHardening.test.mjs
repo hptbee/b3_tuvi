@@ -36,6 +36,11 @@ import {
     RELEASED_SYNTHESIS_SCHEMA,
     buildReleasedSynthesis,
     buildReleasedChartSynthesis,
+    buildControlledM6SynthesisReadiness,
+    buildWave5ControlledSynthesis,
+    buildTemporalBoundaryDisclosure,
+    buildFourLayerIsolationSummary,
+    attachVerifiedStructuralDiagnostics,
     buildD4EntailmentBridge,
     buildD4TraceableSummary,
     authorizePublicD4Summary,
@@ -43,7 +48,16 @@ import {
     buildPhase4WholeChartIntelligence,
     buildSixPlusOneAxesGeometry,
 } from '../src/interpretation/releasedSynthesis.js';
+import { buildFormationLinkage, buildFourLayerLimitations, hasCompleteSynthesisPalaceRing } from '../src/interpretation/releasedSynthesisSections.js';
 import { normalizedChartCastOf } from '../src/routes/contextualRoutes.js';
+import {
+    buildM6EvidenceBridge,
+    buildM6EvidenceBridgeSync,
+    buildFourLayerEvidenceEnvelope,
+    deriveVerifiedLiveV3AuthoritySync,
+    verifyM6EnvelopeIsolation,
+    verifyM6BridgeLiveReleaseParity,
+} from '../private/integrationHub/m6EvidenceBridge.js';
 
 const liveAuthority = getCachedPublishedDomainAuthority();
 assert.ok(liveAuthority, 'live Scope-005 combined AUTHORITY_V2 capability must load');
@@ -535,4 +549,189 @@ test('5. D4 synthesis boundaries: genuine authority vs hostile Proxy/getter/inhe
     assert.equal((await buildReleasedSynthesis(suite.revokedObjProxy)).ok, false);
 
     assert.equal(suite.getTrapCount(), 0, 'D4 synthesis boundaries must invoke zero Proxy traps or getters');
+});
+
+
+test('F02: nested malformed charts and runtime options stay WITHHELD without getter or Proxy trap invocation', async () => {
+    const chart = normalizedChartCastOf({ ...BIRTH_1990, name: '' }).chart;
+    const revoked = makeRevokedProxy([]);
+    let reads = 0;
+    const getter = (obj, key) => Object.defineProperty(obj, key, {
+        enumerable: true,
+        get() { reads++; throw new Error('unexpected synthesis getter'); },
+    });
+    let traps = 0;
+    const tracked = (target) => new Proxy(target, {
+        get() { traps++; throw new Error('unexpected synthesis Proxy read'); },
+        getOwnPropertyDescriptor() { traps++; throw new Error('unexpected synthesis Proxy descriptor'); },
+        ownKeys() { traps++; throw new Error('unexpected synthesis Proxy keys'); },
+    });
+    const badCharts = [
+        { ...chart, palaces: revoked },
+        { chart: { ...chart, palaces: revoked } },
+        { normalizedChart: { ...chart, palaces: revoked } },
+        { ...chart, palaces: [revoked, ...chart.palaces.slice(1)] },
+        { ...chart, palaces: [null, ...chart.palaces.slice(1)] },
+        { ...chart, palaces: [{ ...chart.palaces[0], branchId: chart.palaces[1].branchId }, ...chart.palaces.slice(1)] },
+        { ...chart, palaces: [{ ...chart.palaces[0], stars: 'not an array' }, ...chart.palaces.slice(1)] },
+        { ...chart, palaces: [{ ...chart.palaces[0], stars: revoked }, ...chart.palaces.slice(1)] },
+        { ...chart, palaces: [{ ...chart.palaces[0], stars: [tracked({})] }, ...chart.palaces.slice(1)] },
+        { ...chart, palaces: [{ ...chart.palaces[0], stars: [getter({}, 'starId')] }, ...chart.palaces.slice(1)] },
+        getter({ ...chart }, 'palaces'),
+        { ...chart, palaces: [getter({ ...chart.palaces[0] }, 'functionId'), ...chart.palaces.slice(1)] },
+    ];
+    for (const badChart of badCharts) {
+        const sync = buildReleasedChartSynthesis(badChart, { input: BIRTH_1990 });
+        assert.equal(sync.ok, false, 'a malformed supplied chart must not silently fall back to a recast');
+        assert.equal(sync.publication, 'WITHHELD');
+        const readiness = buildControlledM6SynthesisReadiness(badChart, { input: BIRTH_1990, activeDecisions: revoked });
+        assert.equal(readiness.publication, 'WITHHELD');
+        assert.equal(readiness.fourLayerIsolation.layer1NatalFoundation.menhAvailable, false);
+    }
+    assert.equal(buildReleasedChartSynthesis({ chart }, { input: BIRTH_1990 }).ok, true);
+    assert.equal(buildReleasedChartSynthesis({ normalizedChart: chart }, { input: BIRTH_1990 }).ok, true);
+
+    for (const runtime of [revoked, tracked({}), getter({}, 'interpretIdentified'), getter({
+        interpretIdentified() {},
+        authorizedSelections() { return []; },
+    }, 'activeDecisionIds')]) {
+        const sync = buildReleasedChartSynthesis(chart, { runtime });
+        const asyncResult = await buildReleasedSynthesis(BIRTH_1990, { runtime });
+        for (const result of [sync, asyncResult]) {
+            assert.equal(result.ok, false);
+            assert.equal(result.code, 'RUNTIME_UNAVAILABLE');
+            assert.equal(result.publication, 'WITHHELD');
+        }
+        assert.equal(buildControlledM6SynthesisReadiness(chart, { runtime }).publication, 'WITHHELD');
+    }
+    const runtimeReturnsBadSelection = {
+        interpretIdentified() { assert.fail('invalid selections cannot be used'); },
+        authorizedSelections() { return [getter({}, 'starId')]; },
+    };
+    assert.equal(buildReleasedChartSynthesis(chart, { runtime: runtimeReturnsBadSelection }).ok, false);
+    assert.equal((await buildReleasedSynthesis(BIRTH_1990, { runtime: runtimeReturnsBadSelection })).ok, false);
+    assert.equal(buildControlledM6SynthesisReadiness(chart, { runtime: runtimeReturnsBadSelection }).publication, 'WITHHELD');
+
+    const d7Keys = [DK.D7_LN1];
+    assert.equal(buildTemporalBoundaryDisclosure({ activeAuthorityKeys: d7Keys }).d7Adopted, true);
+    assert.equal(buildTemporalBoundaryDisclosure({ activeAuthorityKeys: revoked }).d7Adopted, false);
+    assert.equal(buildTemporalBoundaryDisclosure(getter({}, 'activeAuthorityKeys')).d7Adopted, false);
+    assert.equal(buildFourLayerIsolationSummary({ activeAuthorityKeys: revoked, sections: getter({}, 'menhThanCuc') })
+        .layer1NatalFoundation.menhAvailable, false);
+    assert.equal(reads, 0, 'no caller getter may run, even when a later catch would swallow it');
+    assert.equal(traps, 0, 'no caller Proxy trap may run');
+});
+
+test('F02: standalone synthesis boundaries reject unsafe nested data, never enabling release paths', () => {
+    const chart = normalizedChartCastOf({ ...BIRTH_1990, name: '' }).chart;
+    const revoked = makeRevokedProxy([]);
+    let reads = 0;
+    const getter = (key) => Object.defineProperty({}, key, {
+        enumerable: true,
+        get() { reads++; throw new Error('unexpected synthesis getter'); },
+    });
+    const badChart = {
+        ...chart,
+        palaces: [{ ...chart.palaces[0], stars: revoked }, ...chart.palaces.slice(1)],
+    };
+    const badPalace = { functionId: 'menh', groups: getter('unresolved') };
+    assert.equal(buildSixPlusOneAxesGeometry(badChart).allGeometriesVerified, false);
+    assert.equal(buildPhase4WholeChartIntelligence({ chart: badChart, authority: liveAuthority }).status, 'NOT_EVALUABLE');
+    assert.equal(buildPhase4WholeChartIntelligence({ chart: { ...chart, palaces: Array(12).fill(chart.palaces[0]) } }).status, 'NOT_EVALUABLE');
+
+    const malformed = { chart: badChart, palaces: [badPalace], evidenceIndex: [{ servedUnder: revoked }], authority: liveAuthority };
+    assert.equal(buildD4EntailmentBridge(malformed).authorityActive, false);
+    const summary = buildD4TraceableSummary(malformed);
+    assert.equal(summary.authorityActive, false);
+    assert.equal(summary.publicSummaryAuthorized, false);
+    const themes = buildControlledSevenThemesSynthesis(malformed);
+    assert.equal(themes.publication, 'WITHHELD');
+    assert.equal(themes.publicSummaryAuthorized, false);
+    assert.equal(buildWave5ControlledSynthesis(malformed).publication, 'WITHHELD');
+    assert.equal(authorizePublicD4Summary({ d4TraceableSummary: getter('status'), sevenThemes: revoked, authority: liveAuthority }).availability, 'withheld');
+    assert.equal(attachVerifiedStructuralDiagnostics({ sections: [getter('body')] }, {}).code, 'INVALID_SYNTHESIS_TARGET');
+    const diagnostics = attachVerifiedStructuralDiagnostics({ sections: {}, evidenceUnits: [] },
+        Object.assign(getter('schema'), { experimentalStructuralEnvelope: { phiTinh: revoked } }));
+    assert.equal(diagnostics.structuralDiagnostics.envelopeAccepted, false);
+    assert.equal(diagnostics.structuralDiagnostics.publicProseInjected, false);
+    assert.equal(reads, 0);
+});
+
+
+test('F02: M6 bridge and isolation verifier reject unsafe birth, chart, report and decision inputs', async () => {
+    const chart = normalizedChartCastOf({ ...BIRTH_1990, name: '' }).chart;
+    const revoked = makeRevokedProxy([]);
+    let reads = 0;
+    const getter = (obj, key) => Object.defineProperty(obj, key, {
+        enumerable: true,
+        get() { reads++; throw new Error('unexpected M6 bridge getter'); },
+    });
+    const badBirth = { ...BIRTH_1990, extra: [revoked] };
+    assert.equal(buildM6EvidenceBridgeSync(revoked).reasonCode, 'INVALID_CHART_INPUT');
+    assert.equal((await buildM6EvidenceBridge(revoked)).reasonCode, 'INVALID_CHART_INPUT');
+    assert.equal(buildM6EvidenceBridgeSync(badBirth).reasonCode, 'INVALID_CHART_INPUT');
+    assert.equal((await buildM6EvidenceBridge(badBirth)).reasonCode, 'INVALID_CHART_INPUT');
+    assert.equal(buildM6EvidenceBridgeSync(BIRTH_1990, { v3Runtime: revoked }).reasonCode, 'INVALID_OPTIONS');
+    assert.equal((await buildM6EvidenceBridge(BIRTH_1990, revoked)).reasonCode, 'INVALID_OPTIONS');
+    assert.equal(buildFourLayerEvidenceEnvelope(getter({ ...chart }, 'palaces')).reasonCode, 'INVALID_CHART_INPUT');
+    assert.equal(buildFourLayerEvidenceEnvelope({ ...chart, palaces: revoked }).reasonCode, 'INVALID_CHART_INPUT');
+    assert.equal(buildFourLayerEvidenceEnvelope({ ...chart, input: getter({ ...BIRTH_1990 }, 'hour') }).reasonCode, 'INVALID_CHART_INPUT');
+    assert.equal(verifyM6BridgeLiveReleaseParity(revoked).ok, false);
+    assert.equal(verifyM6BridgeLiveReleaseParity(BIRTH_1990, revoked).ok, false);
+    assert.equal(verifyM6EnvelopeIsolation({ releasedEditorialEnvelope: getter({}, 'publication') }).valid, false);
+    assert.equal(verifyM6EnvelopeIsolation({ experimentalStructuralEnvelope: revoked }).valid, false);
+    const malformedReports = [
+        { releasedEditorialEnvelope: { releasedSynthesis: { schema: RELEASED_SYNTHESIS_SCHEMA, ok: true, palaces: {} } } },
+        { releasedEditorialEnvelope: { releasedSynthesis: { schema: RELEASED_SYNTHESIS_SCHEMA, ok: true, palaces: [null, { evidence: {} }] } } },
+        { releasedEditorialEnvelope: { releasedSynthesis: { schema: RELEASED_SYNTHESIS_SCHEMA, ok: true, palaces: [{ evidence: [null, { evidenceId: { toString: null } }] }] } } },
+        { experimentalStructuralEnvelope: { phiTinh: { multiPlateObservation: null } } },
+    ];
+    for (const report of malformedReports) assert.equal(verifyM6EnvelopeIsolation(report).valid, false);
+    assert.doesNotThrow(() => deriveVerifiedLiveV3AuthoritySync({ activeDecisionIds: () => revoked }));
+    assert.doesNotThrow(() => deriveVerifiedLiveV3AuthoritySync({ activeDecisionIds: () => [revoked] }));
+    assert.doesNotThrow(() => deriveVerifiedLiveV3AuthoritySync(null, getter({}, 'authorityMode')));
+    const nonEnumerableGetter = Object.defineProperty({}, 'documentedAuthority',
+        { get() { reads++; throw new Error('unexpected hidden getter'); } });
+    assert.equal(verifyM6EnvelopeIsolation({ authorityContext: nonEnumerableGetter }).valid, false);
+    assert.equal(reads, 0);
+});
+
+
+test('F02: snapshot configuration and standalone structure helpers refuse malformed values without invoking accessors', () => {
+    let reads = 0;
+    const getter = (obj, key) => Object.defineProperty(obj, key, {
+        enumerable: true,
+        get() { reads++; throw new Error('unexpected synthesis getter'); },
+    });
+    const chart = normalizedChartCastOf({ ...BIRTH_1990, name: '' }).chart;
+    assert.equal(snapshotData({}, getter({}, 'nodes')).ok, false);
+    assert.equal(snapshotData({}, { nodes: makeRevokedProxy({}) }).ok, false);
+    assert.equal(hasCompleteSynthesisPalaceRing(chart), true);
+    assert.equal(hasCompleteSynthesisPalaceRing(getter({ ...chart }, 'palaces')), false);
+    assert.equal(hasCompleteSynthesisPalaceRing({ ...chart, palaces: makeRevokedProxy([]) }), false);
+    const limits = buildFourLayerLimitations([getter({}, 'structure')], getter({}, 'status'));
+    assert.equal(limits.fourLayerGates.layer1MajorStarContextual.servedPalaceCount, 0);
+    assert.equal(limits.fourLayerGates.layer1MajorStarContextual.gapPalaceIds.length, 12);
+    assert.equal(limits.fourLayerGates.layer3FormationAuthority.evaluatedStatus, 'NOT_EVALUABLE');
+    assert.equal(buildFormationLinkage({ palaces: [{ functionId: { toString: null } }] }, null).status, 'NOT_EVALUABLE');
+    assert.equal(reads, 0);
+});
+
+
+test('F02: synthesis snapshots preserve valid shared evidence without allowing cycles or a depth bypass', () => {
+    assert.equal(snapshotData({ nested: { a: {}, b: {} } }, { nodes: 3, depth: 1, truncate: true }).ok, false,
+        'depth-truncated children still consume the ordinary node budget');
+    const evidence = { sub: { source: 'plain' } };
+    const repeated = Array(100).fill(evidence);
+    const ok = snapshotData(repeated, { nodes: 10, preserveAliases: true });
+    assert.equal(ok.ok, true);
+    assert.equal(ok.value[0], ok.value[99]);
+    assert.notEqual(ok.value[0], evidence);
+    assert.equal(snapshotData({ evidence, nest: { nest: { evidence } } }, { depth: 4, preserveAliases: true }).ok, false);
+    const cycle = { nested: {} };
+    cycle.nested.parent = cycle;
+    assert.equal(snapshotData(cycle, { preserveAliases: true }).ok, false);
+    let expanded = evidence;
+    for (let i = 0; i < 26; i++) expanded = [expanded, expanded];
+    assert.equal(snapshotData(expanded, { preserveAliases: true }).ok, false);
 });

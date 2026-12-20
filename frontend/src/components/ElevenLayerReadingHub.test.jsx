@@ -20,8 +20,10 @@ import {
   buildTemporalDisplayModel,
   buildTuHoaAndFlyingSummary,
   resolveFormationLifecycle,
+  supportingStarsOf,
 } from '../tuvi/readingLayers.js';
 import { normalizeChartReadings } from '../tuvi/chartReadings.js';
+import { contextualStarId } from '../tuvi/contextualInterpretations.js';
 import { PRIVATE_PUBLIC_TEXT, isSafePublicText } from '../tuvi/publicTextGuard.js';
 import { item } from '../test/v3PublicFixtures.js';
 import { mapChart } from '../tuvi/chartModel.js';
@@ -462,6 +464,67 @@ describe('Phase K — ElevenLayerReadingHub (11 layers, 3 schools, a11y, isolati
     expect(screen.getByText('Không tải được diễn giải đã phát hành.')).toBeVisible();
     view.rerender(<ElevenLayerReadingHub chartData={chartData} userInfo={birth} chartReadings={{ status: 'invalid_response' }} />);
     expect(screen.getByText(/dữ liệu phản hồi không hợp lệ/)).toBeVisible();
+  });
+
+  it('does not claim classical provenance for an unevaluable supporting-star selection', async () => {
+    const user = userEvent.setup();
+    const { birth, chartData } = realChartFixture();
+    const chart = mapChart(chartData);
+    const menh = chart.palaces[chart.menhId];
+    const selected = supportingStarsOf(menh).find((s) => contextualStarId(s));
+    expect(selected).toBeDefined();
+    const starId = contextualStarId(selected);
+    const base = makeReleasedResource(chartData);
+    const chartReadings = {
+      ...base,
+      palaces: base.palaces.map((p) => p.palaceId === 'menh' ? {
+        ...p,
+        readings: [...p.readings, {
+          availability: 'not_evaluable',
+          selection: { starId, palaceId: 'menh' },
+          interpretations: [],
+          undetermined: true,
+        }],
+      } : p),
+    };
+
+    const { container, rerender } = render(
+      <ElevenLayerReadingHub
+        chartData={chartData}
+        userInfo={birth}
+        chartReadings={chartReadings}
+        selection={{ palaceId: menh.id, star: selected }}
+      />,
+    );
+    const tabs = screen.getByRole('tablist', { name: '11 tầng đọc lá số' });
+    await user.click(within(tabs).getByRole('tab', { name: /Phụ Tinh/ }));
+    const header = within(container.querySelector('.hub-layer-panel-header'));
+    expect(header.getByText(EPISTEMIC_BADGES.unresolved.label)).toBeVisible();
+    expect(header.queryByText(EPISTEMIC_BADGES.source_conditional.label)).not.toBeInTheDocument();
+    expect(screen.getByText(/Chưa đủ dữ liệu chắc chắn để đánh giá diễn giải cho phụ tinh này/)).toBeVisible();
+
+    // A released reading for this exact selection still receives its real provenance label.
+    const nowReleased = {
+      ...chartReadings,
+      palaces: chartReadings.palaces.map((p) => p.palaceId === 'menh' ? {
+        ...p,
+        readings: p.readings.map((r) => r.selection.starId === starId ? {
+          ...r,
+          availability: 'released',
+          interpretations: [{ ...item(), starId, palace: 'menh', regime: 'explicit_rule', cohostStarIds: [] }],
+          undetermined: false,
+        } : r),
+      } : p),
+    };
+    rerender(
+      <ElevenLayerReadingHub
+        chartData={chartData}
+        userInfo={birth}
+        chartReadings={nowReleased}
+        selection={{ palaceId: menh.id, star: selected }}
+      />,
+    );
+    expect(header.getByText(EPISTEMIC_BADGES.source_conditional.label)).toBeVisible();
   });
 
   it('F2 & F6: reads tuviInfo.cucInfo when normalizedChart is null and guards null thanOverlay.branchName', async () => {

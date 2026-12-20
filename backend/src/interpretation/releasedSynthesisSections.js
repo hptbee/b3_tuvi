@@ -10,7 +10,7 @@ export const GAP_TEXT_VI = 'Chưa có luận giải được phát hành.';
 import { createHash } from 'node:crypto';
 import { types as utilTypes } from 'node:util';
 import { branchIndexRelations } from '../engine/palaceRelation.js';
-import { isPlainRecord, ownData } from '../knowledge/semantics/plainSnapshot.js';
+import { isPlainRecord, ownData, snapshotData } from '../knowledge/semantics/plainSnapshot.js';
 import { v2ActiveStagedKeys } from '../knowledge/semantics/domainContracts/d245Contracts.js';
 import {
     ATTRIBUTION_FIELDS,
@@ -34,6 +34,61 @@ import {
     DERIVED_MAJOR_UNIT_IDS,
     isDerivedMajorRecord,
 } from './derivedMajorBasis.js';
+
+// Synthesis DTOs contain repeated chart/evidence references and need a larger bound than individual leaves.
+// Always inspect and copy plain data before evaluating it. Authority capabilities are opaque identity tokens
+// and stay outside the snapshot; only the existing authority validator may recognize them.
+const SYNTHESIS_BOUNDARY_LIMITS = Object.freeze({ nodes: 131072, depth: 48, keys: 4096, allowUndefined: true, preserveAliases: true });
+export function synthesisData(value, fallback = null) {
+    const copy = snapshotData(value, SYNTHESIS_BOUNDARY_LIMITS);
+    return copy.ok && copy.value !== undefined ? copy.value : fallback;
+}
+
+const VALID_PALACE_FUNCTIONS = new Set(PALACE_FUNCTION_ORDER);
+// Structural validation only; callers still snapshot the full chart before consuming it.
+export function hasCompleteSynthesisPalaceRing(chart) {
+    const palaces = safeOwnField(chart, 'palaces');
+    if (safeOwnField(chart, 'ok') === false || !isPlainArrayBoundary(palaces) || palaces.length !== 12) return false;
+    const functions = new Set(), branches = new Set();
+    for (let i = 0; i < palaces.length; i++) {
+        const palace = ownData(palaces, String(i)).value;
+        const functionId = safeOwnField(palace, 'functionId');
+        const branchId = safeOwnField(palace, 'branchId');
+        const stars = safeOwnField(palace, 'stars');
+        if (!VALID_PALACE_FUNCTIONS.has(functionId) || !Number.isInteger(branchId) || branchId < 1 || branchId > 12
+            || functions.has(functionId) || branches.has(branchId) || !isPlainArrayBoundary(stars) || stars.length > 4096) return false;
+        for (let j = 0; j < stars.length; j++) {
+            const star = ownData(stars, String(j)).value;
+            if (typeof safeOwnField(star, 'starId') !== 'string') return false;
+        }
+        functions.add(functionId);
+        branches.add(branchId);
+    }
+    return true;
+}
+
+function sectionBoundary(rawOpts, build, fallback = {}) {
+    if (!isPlainRecord(rawOpts)) return build(fallback);
+    const keys = Reflect.ownKeys(rawOpts);
+    if (keys.length > 64) return build(fallback);
+    const data = Object.create(null);
+    for (const key of keys) {
+        if (key === 'authority') continue;
+        const d = ownData(rawOpts, key);
+        if (typeof key !== 'string' || !d.data) return build(fallback);
+        data[key] = d.value;
+    }
+    const safe = synthesisData(data);
+    if (!safe) return build(fallback);
+    const authority = ownData(rawOpts, 'authority');
+    safe.authority = authority.data ? authority.value : null;
+    try {
+        return build(safe);
+    } catch {
+        // Descriptor-safe plain data can still have the wrong shape (e.g., a number in place of an array).
+        return build(fallback);
+    }
+}
 
 /** Fixed headings for the evidence groups. They name a structural role; none states a conclusion or a weight. */
 export const GROUP_LABELS_VI = Object.freeze({
@@ -442,14 +497,23 @@ export function buildControlledFormationLinkage(formationLinkage, active = null,
  */
 export function buildFormationLinkage(chart, evaluator, active = null) {
     let raw;
-    try { raw = typeof evaluator === 'function' ? evaluator(chart) : null; } catch { raw = null; }
-    if (!raw || !Array.isArray(raw.results)) raw = { status: 'NOT_EVALUABLE', reasonCodes: ['FORMATION_EVALUATOR_UNAVAILABLE'], results: [] };
+    chart = deepFreezeValue(synthesisData(chart));
+    active = synthesisData(active);
+    try {
+        raw = typeof evaluator === 'function' && !utilTypes.isProxy(evaluator)
+            ? synthesisData(evaluator(chart)) : null;
+    } catch { raw = null; }
+    if (!raw || !Array.isArray(raw.results) || !raw.results.every((r) => isPlainRecord(r)
+        && ['anchors', 'matchedAnchors', 'reasonCodes'].every((key) => r[key] == null || Array.isArray(r[key])))
+        || (raw.reasonCodes != null && !Array.isArray(raw.reasonCodes))) {
+        raw = { status: 'NOT_EVALUABLE', reasonCodes: ['FORMATION_EVALUATOR_UNAVAILABLE'], results: [] };
+    }
     const items = raw.results.map((r) => ({
         definitionId: r.definitionId, formationId: r.formationId ?? null, name: r.name ?? null, usage: r.usage ?? null, status: r.status,
         anchors: [...(r.anchors ?? [])], matchedAnchors: [...(r.matchedAnchors ?? [])], reasonCodes: [...(r.reasonCodes ?? [])],
         structureOnly: true, interpretationAllowed: false, interpretation: null,
     }));
-    const palaceLinks = Object.fromEntries((chart?.palaces ?? []).map((p) => [p.functionId, items.filter((f) => LIVE.has(f.status) && f.anchors.includes(p.functionId))
+    const palaceLinks = Object.fromEntries(safePlainRecordArray(chart?.palaces).filter((p) => VALID_PALACE_FUNCTIONS.has(p.functionId)).map((p) => [p.functionId, items.filter((f) => LIVE.has(f.status) && f.anchors.includes(p.functionId))
         .map((f) => ({ definitionId: f.definitionId, usage: f.usage, status: f.status, anchorMatched: f.matchedAnchors.includes(p.functionId), interpretationAllowed: false }))]));
     const keys = Array.isArray(active) ? new Set(active) : null;
     const d2Status = (key) => (!keys ? 'UNKNOWN_NO_CAPABILITY' : keys.has(key) ? 'ACTIVE' : 'NOT_ADOPTED');
@@ -808,6 +872,7 @@ const SHA256_HEX_RX = /^[a-f0-9]{64}$/;
 const PUBLIC_SUMMARY_WITHHELD = Object.freeze({ availability: 'withheld', interpretation: null, method: 'NONE' });
 
 export function buildD4ContractBoundary(active = null, authority = null) {
+    active = synthesisData(active);
     const known = Array.isArray(active);
     const staged = v2ActiveStagedKeys(authority);
     const d4Active = Boolean((known && active.includes(DK.D4_A)) || staged.has(DK.D4_A));
@@ -899,6 +964,14 @@ const THAN_FUNCTION_BY_OFFSET = Object.freeze({
  *   +1. Tật Ách (`tat_ach` / `SYNTH-AX-07`): Standalone focal with exact opposite `phu_mau` (`(phu_mau - tat_ach) mod 12 === 6`)
  */
 export function buildSixPlusOneAxesGeometry(chart, byFn = {}) {
+    try {
+        return buildSixPlusOneAxesGeometryFromData(synthesisData(chart), synthesisData(byFn, {}));
+    } catch {
+        return buildSixPlusOneAxesGeometryFromData(null, {});
+    }
+}
+
+function buildSixPlusOneAxesGeometryFromData(chart, byFn) {
     const safeByFn = byFn && typeof byFn === 'object' ? byFn : {};
     const palaces = Array.isArray(chart?.palaces) ? chart.palaces.filter((p) => p && typeof p === 'object') : [];
     const pByFn = new Map(palaces.filter((p) => typeof p.functionId === 'string').map((p) => [p.functionId, p]));
@@ -1347,6 +1420,10 @@ function safeOwnField(obj, key, fallback = undefined) {
 }
 
 export function buildD4EntailmentBridge(rawOpts = {}) {
+    return sectionBoundary(rawOpts, buildD4EntailmentBridgeFromData);
+}
+
+function buildD4EntailmentBridgeFromData(rawOpts) {
     const chart = optData(rawOpts, 'chart', null);
     const palaces = optData(rawOpts, 'palaces', []);
     const evidenceIndex = optData(rawOpts, 'evidenceIndex', []);
@@ -1742,6 +1819,10 @@ export function buildD4EntailmentBridge(rawOpts = {}) {
  *   school differences, and unresolved gaps. `scoring: 'NONE'`, `netting: false`, `winner: null`, zero predictions.
  */
 export function authorizePublicD4Summary(rawOpts = {}) {
+    return sectionBoundary(rawOpts, authorizePublicD4SummaryFromData);
+}
+
+function authorizePublicD4SummaryFromData(rawOpts) {
     const d4TraceableSummary = optData(rawOpts, 'd4TraceableSummary', null);
     const sevenThemes = optData(rawOpts, 'sevenThemes', null);
     const authority = optData(rawOpts, 'authority', null);
@@ -1796,6 +1877,10 @@ export function authorizePublicD4Summary(rawOpts = {}) {
 }
 
 export function buildD4TraceableSummary(rawOpts = {}) {
+    return sectionBoundary(rawOpts, buildD4TraceableSummaryFromData);
+}
+
+function buildD4TraceableSummaryFromData(rawOpts) {
     const palaces = optData(rawOpts, 'palaces', []);
     const evidenceIndex = optData(rawOpts, 'evidenceIndex', []);
     const unresolvedAndCountervailing = optData(rawOpts, 'unresolvedAndCountervailing', null);
@@ -2564,14 +2649,26 @@ export function buildD4TraceableSummary(rawOpts = {}) {
     return draft;
 }
 
-function normalizeAuthorityKeySet(input) {
-    if (!input) return null;
-    if (input instanceof Set) return input;
-    if (Array.isArray(input)) return new Set(input.filter((x) => typeof x === 'string'));
-    if (typeof input.has === 'function') return input;
-    if (typeof input === 'object') {
-        const candidate = input.activeAuthorityKeys ?? input.activeDecisions ?? input.active ?? null;
-        if (candidate && candidate !== input) return normalizeAuthorityKeySet(candidate);
+function normalizeAuthorityKeySet(input, seen = new Set()) {
+    if (input === null || typeof input !== 'object' || utilTypes.isProxy(input) || seen.has(input) || seen.size >= 8) return null;
+    seen.add(input);
+    if (utilTypes.isSet(input)) {
+        const keys = new Set();
+        for (const key of Set.prototype.values.call(input)) {
+            if (typeof key !== 'string' || keys.size >= 4096) return null;
+            keys.add(key);
+        }
+        return keys;
+    }
+    if (Array.isArray(input)) {
+        const keys = synthesisData(input);
+        return keys && keys.every((key) => typeof key === 'string') ? new Set(keys) : null;
+    }
+    if (!isPlainRecord(input)) return null;
+    for (const key of ['activeAuthorityKeys', 'activeDecisions', 'active']) {
+        const d = ownData(input, key);
+        if (d.found && !d.data) return null;
+        if (d.data && d.value != null) return normalizeAuthorityKeySet(d.value, seen);
     }
     return null;
 }
@@ -2596,8 +2693,10 @@ export function buildTemporalBoundaryDisclosure(options = {}) {
 /**
  * 4-Layer Separation & API/Frontend Contract Summary.
  */
-export function buildFourLayerIsolationSummary({ sections = null, evidenceUnits = null, activeAuthorityKeys = null } = {}) {
-    const keySet = normalizeAuthorityKeySet(activeAuthorityKeys);
+export function buildFourLayerIsolationSummary(options = {}) {
+    const sections = synthesisData(optData(options, 'sections', null));
+    const evidenceUnits = synthesisData(optData(options, 'evidenceUnits', null));
+    const keySet = normalizeAuthorityKeySet(optData(options, 'activeAuthorityKeys', null));
     const d2Adopted = Boolean(
         keySet && (
             keySet.has('MDC-D2/1#D2')
@@ -2779,7 +2878,9 @@ function scanAndSanitizeDiagnosticEnvelope(node, counters, depth = 0, seen = new
  * refusing to alter `sections` or `evidenceUnits`.
  */
 export function attachVerifiedStructuralDiagnostics(synthesis, structuralEnvelope) {
-    if (!synthesis || typeof synthesis !== 'object') {
+    synthesis = synthesisData(synthesis);
+    structuralEnvelope = synthesisData(structuralEnvelope);
+    if (!isPlainRecord(synthesis)) {
         return deepFreezeValue({
             ok: false,
             code: 'INVALID_SYNTHESIS_TARGET',
@@ -2789,7 +2890,7 @@ export function attachVerifiedStructuralDiagnostics(synthesis, structuralEnvelop
         });
     }
     const counters = { strippedProseCount: 0, strippedScoreCount: 0 };
-    const isValidEnvelope = Boolean(structuralEnvelope && typeof structuralEnvelope === 'object' && !Array.isArray(structuralEnvelope));
+    const isValidEnvelope = isPlainRecord(structuralEnvelope);
     const sanitizedEnvelope = isValidEnvelope
         ? scanAndSanitizeDiagnosticEnvelope(structuralEnvelope, counters)
         : null;
@@ -2856,7 +2957,11 @@ export function attachVerifiedStructuralDiagnostics(synthesis, structuralEnvelop
 /**
  * Wave 5/6 Controlled M6 Synthesis builder over authorized released units.
  */
-export function buildWave5ControlledSynthesis({ chart, palaces = [], byFn = {}, formationLinkage = null, evidenceIndex = [], active = null, releasedFormations = [], authority = null } = {}) {
+export function buildWave5ControlledSynthesis(options = {}) {
+    return sectionBoundary(options, buildWave5ControlledSynthesisFromData);
+}
+
+function buildWave5ControlledSynthesisFromData({ chart, palaces = [], byFn = {}, formationLinkage = null, evidenceIndex = [], active = null, releasedFormations = [], authority = null }) {
     const menhThanCuc = buildMenhThanCuc(chart, byFn);
     const phucTaiQuan = buildPhucTaiQuanLinkage(byFn);
     const tamPhuongTuChinh = byFn?.menh?.tamPhuongTuChinhLinkage ?? buildTamPhuongTuChinhLinkage(byFn, 'menh');
@@ -2913,6 +3018,7 @@ export function buildWave5ControlledSynthesis({ chart, palaces = [], byFn = {}, 
  * never generic Lưu Niên, Đại Vận, Tiểu Vận, dated-event claims or period prose.
  */
 export function buildTemporalReadiness(active = null, d7DecisionKey = 'MDC-D7/1#D7-LN1') {
+    active = synthesisData(active);
     const known = Array.isArray(active);
     const ln1Status = !known ? 'UNKNOWN_NO_CAPABILITY' : active.includes(d7DecisionKey) ? 'ACTIVE' : 'INACTIVE';
     return {
@@ -2947,27 +3053,32 @@ export function buildTemporalReadiness(active = null, d7DecisionKey = 'MDC-D7/1#
  * Explicit four-layer limitations and gate summary for wholeChart.limitations.
  */
 export function buildFourLayerLimitations(palaces, formationLinkage, active = null) {
+    active = synthesisData(active);
     const known = Array.isArray(active);
     const has = (k) => Boolean(known && active.includes(k));
-    const vcdPalaces = palaces.filter((p) => p.structure?.voChinhDieu).map((p) => p.functionId);
-    const gapPalaces = palaces.filter((p) => !p.evidence.length).map((p) => p.functionId);
+    const safePalaces = safePlainRecordArray(synthesisData(palaces)).filter((p) => VALID_PALACE_FUNCTIONS.has(p.functionId));
+    const servedPalaces = new Set(safePalaces.filter((p) => Array.isArray(p.evidence) && p.evidence.length > 0).map((p) => p.functionId));
+    const vcdPalaces = safePalaces.filter((p) => p.structure?.voChinhDieu).map((p) => p.functionId);
+    const gaps = new Set(safePalaces.map((p) => p.functionId));
+    const gapPalaces = [...gaps].filter((id) => !servedPalaces.has(id));
+    for (const id of PALACE_FUNCTION_ORDER) if (!gaps.has(id)) gapPalaces.push(id);
     return {
         labelVi: SECTION_LABELS_VI.limitations,
         fourLayerGates: {
             layer1MajorStarContextual: {
-                servedPalaceCount: 12 - gapPalaces.length,
+                servedPalaceCount: servedPalaces.size,
                 gapPalaceIds: gapPalaces,
                 voChinhDieuPalaceIds: vcdPalaces,
                 d5BorrowingStatus: 'UNRESOLVED_D5',
                 d51aActive: has(DK.D5_1A),
             },
             layer2SupportingStarContextual: {
-                servedUnitCount: palaces.reduce((n, p) => n + p.groups.supporting.length, 0),
+                servedUnitCount: safePalaces.reduce((n, p) => n + (Array.isArray(p.groups?.supporting) ? p.groups.supporting.length : 0), 0),
                 generalKnowledgeOnlyMode: 'COLLAPSED_OPTIONAL_NEVER_SUBSTITUTED',
             },
             layer3FormationAuthority: {
                 contract: 'D2-FORMATION-AUTHORITY/v1',
-                evaluatedStatus: formationLinkage?.status ?? 'NOT_EVALUABLE',
+                evaluatedStatus: safeOwnField(formationLinkage, 'status') ?? 'NOT_EVALUABLE',
                 d2StructActive: has('MDC-D2/1#D2-STRUCT'),
                 d2DigestActive: has('MDC-D2/1#D2-DIGEST'),
                 d2UnitActive: has('MDC-D2/1#D2-UNIT'),
@@ -3104,7 +3215,14 @@ const SEVEN_THEME_STATIC_SUMMARY_TEMPLATES_VI = Object.freeze({
  * fail-closed calendar/hour uncertainty degradation.
  */
 export function buildControlledSevenThemesSynthesis(rawOpts = {}) {
+    return sectionBoundary(rawOpts, buildControlledSevenThemesSynthesisFromData, { incompleteTrace: true });
+}
+
+function buildControlledSevenThemesSynthesisFromData(rawOpts) {
     const chart = optData(rawOpts, 'chart', null);
+    if (chart !== null && !hasCompleteSynthesisPalaceRing(chart)) {
+        return buildControlledSevenThemesSynthesisFromData({ incompleteTrace: true });
+    }
     const birth = optData(rawOpts, 'birth', null);
     const palaces = optData(rawOpts, 'palaces', []);
     const evidenceIndex = optData(rawOpts, 'evidenceIndex', []);
@@ -3649,6 +3767,10 @@ export function buildControlledSevenThemesSynthesis(rawOpts = {}) {
  * calendar uncertainty, and uncertain hours.
  */
 export function buildPhase4WholeChartIntelligence(rawOpts = {}) {
+    return sectionBoundary(rawOpts, buildPhase4WholeChartIntelligenceFromData);
+}
+
+function buildPhase4WholeChartIntelligenceFromData(rawOpts) {
     const chart = optData(rawOpts, 'chart', null);
     const birth = optData(rawOpts, 'birth', null);
     const palaces = optData(rawOpts, 'palaces', []);
@@ -3686,8 +3808,7 @@ export function buildPhase4WholeChartIntelligence(rawOpts = {}) {
         borrowedStarsMutateOccupancy: false,
     };
 
-    const safeChartPalaces = safePlainRecordArray(safeOwnField(chart, 'palaces', null));
-    if (safeChartPalaces.length !== 12) {
+    if (!hasCompleteSynthesisPalaceRing(chart)) {
         return {
             ...governance,
             ok: false,

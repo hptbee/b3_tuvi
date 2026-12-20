@@ -19,12 +19,14 @@ import {
     SHARED_DECLARATIVE_PHASE_SPECS,
     TRUSTED_FORMATION_DEFINITIONS,
     TRUSTED_FORMATION_RELATIONS,
+    evaluateChartFormationLifecycles,
     evaluateDynamicFormationLifecycle,
     evaluateExtAstTree,
     getFormationLifecycleMetadata,
     getFormationLifecycleMetadataByDefinitionId,
     getPhase5cLifecycleMetadata,
     prepareFormationChart,
+    publicFormationLifecycleFor,
 } from '../src/knowledge/semantics/formationsV3/index.js';
 import {
     FORMATION_READINESS_ROSTER,
@@ -407,4 +409,93 @@ test('WS5 Witnesses: all 33 Phase 5C witnesses + 7 lifecycle categories on real 
     assert.equal(allDpc.deduplicatedCount, 27);
     assert.equal(allDpc.zeroNumericScoreAggregation, true);
     assert.equal(allDpc.zeroPolarityNetting, true);
+});
+
+test('F01: additive combo_57/58 definitions remain separate without cross-formation self-pairs', () => {
+    const c57 = prepSynthetic({
+        menh: 12,
+        stars: { 11: { misc: ['Địa Không'] }, 1: { misc: ['Địa Kiếp'] } },
+    }).prepared.handle;
+    const c58 = castWitnessChart({ year: 1971, month: 10, day: 19, hour: 2, gender: 1 }).chart;
+    const options = { d3AllTuHoaUnanimousActive: true };
+    for (const [chart, formationId, legacyId, modernId] of [
+        [c57, 'combo_57', 'FD-P57', 'W3-W1-COMBO_57'],
+        [c58, 'combo_58', 'FD-P58', 'W3-W1-COMBO_58'],
+    ]) {
+        const batch = evaluateChartFormationLifecycles(chart, {
+            ...options,
+            formationIds: [modernId, formationId, legacyId, modernId],
+        });
+        assert.equal(batch.ok, true);
+        assert.equal(batch.totalSpecsEvaluated, 2);
+        assert.equal(batch.duplicateInputCount, 2);
+        assert.deepEqual(batch.results.map((x) => x.definitionId), [legacyId, modernId]);
+        const [legacy, modern] = batch.results;
+        assert.deepEqual(legacy, evaluateDynamicFormationLifecycle(legacyId, chart, options));
+        assert.deepEqual(modern, evaluateDynamicFormationLifecycle(modernId, chart, options));
+        assert.equal(batch.byDefinitionId[legacyId], legacy);
+        assert.equal(batch.byDefinitionId[modernId], modern);
+        assert.equal(batch.byFormationId[formationId], legacy);
+        assert.deepEqual(batch.byFormationIdAll[formationId], [legacy, modern]);
+        assert.ok(Object.isFrozen(batch.byFormationIdAll[formationId]));
+        assert.equal(Object.getPrototypeOf(batch.byFormationIdAll), null);
+        assert.deepEqual(batch.activeFormationIds, [formationId]);
+        assert.deepEqual(batch.crossFormationAnalysis.coOccurringFormations, []);
+        assert.ok(!batch.crossFormationAnalysis.contradictions.some((x) => x.kind.startsWith('CO_OCCURRING')));
+        assert.equal(legacy.canonicalLifecycle.primaryLifecycleState, 'EXPLICITLY_UNRESOLVED');
+        assert.ok(legacy.canonicalLifecycle.reasonCodes.includes('UNSOURCED_PEER_NO_PRIMARY_SPAN'));
+        assert.equal(modern.canonicalLifecycle.primaryLifecycleState,
+            formationId === 'combo_58' ? 'FORMATION_TRANSFORMED_BIEN_CACH' : 'EXPLICITLY_UNRESOLVED');
+        for (const result of [batch, legacy, modern]) {
+            assert.equal(result.publication, 'WITHHELD');
+            assert.equal(result.interpretationAllowed, false);
+            assert.equal(result.winner, null);
+            assert.equal(result.netting, false);
+        }
+    }
+});
+
+test('F01: cross-formation witnesses preserve exact definitions and ignore unresolved selector typos', () => {
+    const chart = castWitnessChart({ year: 1971, month: 10, day: 19, hour: 2, gender: 1 }).chart;
+    const formationIds = ['combo_03', 'FD-P58', 'W3-W1-COMBO_58', 'missing-formation'];
+    const result = evaluateChartFormationLifecycles(chart, { d3AllTuHoaUnanimousActive: true, formationIds });
+    const reversed = evaluateChartFormationLifecycles(chart, {
+        d3AllTuHoaUnanimousActive: true,
+        formationIds: [...formationIds].reverse(),
+    });
+    assert.deepEqual(result, reversed);
+    assert.equal(result.ok, false);
+    assert.ok(result.unresolvedFormationIds.includes('missing-formation'));
+    assert.ok(!result.activeFormationIds.includes('missing-formation'));
+    const pairs = result.crossFormationAnalysis.coOccurringFormations;
+    assert.equal(pairs.length, 2);
+    assert.deepEqual(pairs.map(({ definitions }) => definitions[1]), ['FD-P58', 'W3-W1-COMBO_58']);
+    for (const pair of pairs) {
+        assert.deepEqual(pair.formations, ['combo_03', 'combo_58']);
+        assert.deepEqual(Object.keys(pair.statesByDefinitionId), pair.definitions);
+        for (const id of pair.definitions) {
+            const entry = result.byDefinitionId[id];
+            assert.equal(pair.statesByDefinitionId[id], entry.canonicalLifecycle.primaryLifecycleState);
+            assert.equal(pair.states[entry.formationId], entry.canonicalLifecycle.primaryLifecycleState);
+        }
+    }
+    assert.notEqual(pairs[0].statesByDefinitionId['FD-P58'], pairs[1].statesByDefinitionId['W3-W1-COMBO_58']);
+});
+
+test('F01 metadata: historical FD-P58 cannot claim additive W1 establishment or sources', () => {
+    const historical = getFormationLifecycleMetadataByDefinitionId('FD-P58');
+    const additive = getFormationLifecycleMetadataByDefinitionId('W3-W1-COMBO_58');
+    assert.equal(historical?.definitionId, 'FD-P58');
+    assert.equal(historical, getPhase5cLifecycleMetadata('FD-P58'));
+    assert.equal(historical, getFormationLifecycleMetadata('combo_58'));
+    assert.equal(historical.evidenceHoldReason, 'UNSOURCED_PEER_NO_PRIMARY_SPAN');
+    assert.deepEqual(historical.sources, []);
+    assert.equal(historical.thanhCach.mustStayUnresolved, true);
+    assert.equal(publicFormationLifecycleFor('FD-P58').thanhCach, 'UNRESOLVED');
+    assert.equal(publicFormationLifecycleFor('combo_58').thanhCach, 'UNRESOLVED');
+    assert.equal(additive?.definitionId, 'W3-W1-COMBO_58');
+    assert.equal(additive.historicalDefinitionId, 'FD-P58');
+    assert.deepEqual(additive.definitionIds, ['W3-W1-COMBO_58']);
+    assert.notEqual(historical, additive);
+    assert.equal(publicFormationLifecycleFor('W3-W1-COMBO_58').thanhCach, 'SOURCE_BACKED');
 });

@@ -319,10 +319,10 @@ export function createPublishedP2Executor(root,{capability=null}={}){
   const attachment=attachFormationToPalace({result:d2Res,functionId:spec.anchorPalaceId,anchors:def.anchors,via:'ANCHOR'});
   if(!attachment.attached||attachment.matchedAnchor!==spec.anchorPalaceId)return null;
   const peers=formationStarPeers({formations:[{definitionId:def.definitionId,unitId}],starUnits:[],relations:[]});
-  const lifecycle=publicFormationLifecycleFor(spec.formationId);
+  const lifecycle=publicFormationLifecycleFor(spec.definitionId);
   const effectiveStatus=spec.tier==='TIER_1_D2P3'?readingStatuses[0].status:evalRes.status;
   if(effectiveStatus==='APPLIES'&&d2Res.status==='APPLIES'){
-   const dynLc=evaluateDynamicFormationLifecycle(spec.formationId,preparedF.handle,{authorizationStatus:`RELEASED:${report.mode}`});
+   const dynLc=evaluateDynamicFormationLifecycle(spec.definitionId,preparedF.handle,{authorizationStatus:`RELEASED:${report.mode}`});
    const dynamicLifecycle=dynLc.found?{
     primaryLifecycleState:dynLc.canonicalLifecycle.primaryLifecycleState,
     activeStates:dynLc.canonicalLifecycle.activeStates,

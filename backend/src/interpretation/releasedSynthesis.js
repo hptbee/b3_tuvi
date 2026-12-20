@@ -13,6 +13,7 @@
 //
 // Not imported by app.js or any route. Exposure needs a separate reviewed change (see the contract document).
 import { createHash } from 'node:crypto';
+import { types } from 'node:util';
 import { PALACE_FUNCTION_ORDER } from '../engine/palaceCatalog.js';
 import { branchIndexRelations } from '../engine/palaceRelation.js';
 import { validateChartInput } from '../engine/chartInput.js';
@@ -37,7 +38,8 @@ import { GROUP_LABELS_VI, SECTION_LABELS_VI, POLARITY_LABELS_VI, PALACE_LABELS_V
     buildD4ContractBoundary, buildTemporalBoundaryDisclosure, buildFourLayerIsolationSummary, attachVerifiedStructuralDiagnostics,
     buildSixPlusOneAxesGeometry, buildD4EntailmentBridge, buildD4TraceableSummary, authorizePublicD4Summary,
     buildControlledSevenThemesSynthesis, buildPhase4WholeChartIntelligence,
-    buildWave5ControlledSynthesis, defaultFormationEvaluator, getCachedFormationEvaluator } from './releasedSynthesisSections.js';
+    buildWave5ControlledSynthesis, defaultFormationEvaluator, getCachedFormationEvaluator,
+    hasCompleteSynthesisPalaceRing, synthesisData } from './releasedSynthesisSections.js';
 
 export const RELEASED_SYNTHESIS_SCHEMA = 'b3.private-released-synthesis/1';
 /** The only Vietnamese this layer authors: a fixed gap marker, never a reading. */
@@ -279,7 +281,8 @@ function relationsOf(chart, palace) {
 export const BRIGHTNESS_AUTHORITY = Object.freeze({ MENH_D1: 'MENH_D1', MENH_D1_DN: 'MENH_D1_DN', PALACE_P2BR: 'PALACE_P2BR', PALACE_P2BR_DN: 'PALACE_P2BR_DN', NONE: 'NONE' });
 export const LEAF_OUTCOME = Object.freeze({ UNRESOLVED: 'UNRESOLVED', PER_UNIT_LEAF: 'PER_UNIT_LEAF' });
 export function brightnessAuthorityOf(functionId, starId, active) {
-    const known = Array.isArray(active), keys = known ? new Set(active) : new Set();
+    active = decisionKeys(active);
+    const known = active !== null, keys = new Set(active);
     const menh = functionId === 'menh', dn = starId === 'thai_duong';
     let authority, decisions, scopeReason = null;
     if (menh) {
@@ -406,9 +409,11 @@ function evaluatePalace(chart, palace, input, v3Runtime, authorized, seen, alsoS
             if (star.category === 'chinh_tinh') gaps.push({ starId: star.starId, code: 'NO_AUTHORIZED_RECORD', textVi: GAP_TEXT_VI });
             continue;
         }
-        const { response, served, undetermined, traceStatus } = useCastFastPath
+        const result = synthesisData(useCastFastPath
             ? v3Runtime.interpretCastIdentified(cast, 'COMPUTED', selection, preparedChart)
-            : v3Runtime.interpretIdentified(input, selection);
+            : v3Runtime.interpretIdentified(input, selection));
+        if (!result) throw Error('INVALID_RUNTIME_RESULT');
+        const { response, served, undetermined, traceStatus } = result;
         if (traceStatus && traceStatus !== 'COMPLETE') unresolved.push({ kind: 'SELECTION_TRACE_INCOMPLETE', starId: star.starId, traceStatus });
         const servedUnitIds = [];
         if (response.availability === 'released') {
@@ -442,7 +447,7 @@ function generalKnowledgeRefs(palace, supportingRuntime) {
     const out = [];
     for (const s of palace.stars) {
         if (s.category !== 'phu_tinh') continue;
-        const entry = supportingRuntime?.entry?.(s.starId);
+        const entry = synthesisData(supportingRuntime?.entry?.(s.starId));
         if (entry?.publication?.state !== 'released') continue;
         out.push({ starId: s.starId, scope: 'general', contextual: false, envelopeDigest: sha256(entry.content), presentation: 'COLLAPSED_OPTIONAL' });
     }
@@ -450,7 +455,7 @@ function generalKnowledgeRefs(palace, supportingRuntime) {
 }
 
 function inertV3Runtime(activeDecisions = []) {
-    const active = Array.isArray(activeDecisions) ? [...activeDecisions] : null;
+    const active = decisionKeys(activeDecisions);
     return {
         activeDecisionIds: () => active,
         authorizedSelections: () => [],
@@ -468,10 +473,12 @@ function evaluateChartSynthesisSync(chart, birth, { v3Runtime, supportingRuntime
     if (!analysis.ok) return refused('STRUCTURE_UNAVAILABLE');
     const structure = publicAnalysis(analysis);
     const reported = typeof v3Runtime.activeDecisionIds === 'function' ? v3Runtime.activeDecisionIds() : null;
-    const active = Array.isArray(reported) ? [...reported] : null;
+    const active = decisionKeys(reported);
     const status = (prefix, on, off) => (active === null ? 'UNKNOWN_NO_CAPABILITY' : active.some((k) => k.startsWith(prefix)) ? on : off);
     const keyStatus = (key) => (active === null ? 'UNKNOWN_NO_CAPABILITY' : active.includes(key) ? 'ACTIVE' : 'INACTIVE');
-    const authorized = new Set(v3Runtime.authorizedSelections().map((s) => `${s.starId}|${s.palaceId}`));
+    const selections = synthesisData(v3Runtime.authorizedSelections());
+    if (!Array.isArray(selections)) throw Error('INVALID_RUNTIME_SELECTIONS');
+    const authorized = new Set(selections.map((s) => `${s.starId}|${s.palaceId}`));
     const effectiveCast = typeof v3Runtime.interpretCastIdentified === 'function'
         ? (cast ?? normalizedChartCastOf({ ...birth, name: '' }))
         : null;
@@ -699,25 +706,46 @@ function optData(rawOpts, key, fallback = undefined) {
     return d.found && d.data && d.value !== undefined ? d.value : fallback;
 }
 
+function decisionKeys(raw) {
+    const copy = synthesisData(raw);
+    return Array.isArray(copy) && copy.every((key) => typeof key === 'string') ? copy : null;
+}
+
+function runtimeMethods(raw, required, optional = []) {
+    if (!isPlainRecord(raw)) return null;
+    const methods = {};
+    for (const key of [...required, ...optional]) {
+        const d = ownData(raw, key);
+        if (!d.found && !required.includes(key)) continue;
+        if (!d.data || typeof d.value !== 'function' || types.isProxy(d.value)) return null;
+        methods[key] = (...args) => Reflect.apply(d.value, raw, args);
+    }
+    return methods;
+}
+
+function selectRuntime(raw) {
+    return runtimeMethods(raw, ['interpretIdentified', 'authorizedSelections'],
+        ['activeDecisionIds', 'interpretCastIdentified', 'prepareCast']);
+}
+
 function resolveChartAndBirthInput(chartOrInput, options = {}) {
     if (!isPlainRecord(chartOrInput)) return { chart: null, cast: null, birth: null, calendarCertainty: null };
     const topPalaces = ownData(chartOrInput, 'palaces');
     const nestedChart = ownData(chartOrInput, 'chart');
     const nestedNormalized = ownData(chartOrInput, 'normalizedChart');
-    const rawChart = topPalaces.found && topPalaces.data && Array.isArray(topPalaces.value)
-        ? chartOrInput
-        : (nestedChart.found && nestedChart.data && isPlainRecord(nestedChart.value) && Array.isArray(ownData(nestedChart.value, 'palaces').value)
-            ? nestedChart.value
-            : (nestedNormalized.found && nestedNormalized.data && isPlainRecord(nestedNormalized.value) && Array.isArray(ownData(nestedNormalized.value, 'palaces').value)
-                ? nestedNormalized.value
-                : null));
-    let chart = rawChart;
+    // A supplied-but-malformed chart is not a request to silently recast from the input.
+    const expectsChart = topPalaces.found || nestedChart.found || nestedNormalized.found;
+    const candidateChart = topPalaces.found ? chartOrInput
+        : nestedChart.found ? nestedChart.value
+            : nestedNormalized.found ? nestedNormalized.value : null;
+    const rawChart = isPlainRecord(candidateChart) ? synthesisData(candidateChart) : null;
+    let chart = hasCompleteSynthesisPalaceRing(rawChart) ? rawChart : null;
     let cast = null;
     let birth = null;
     let calendarCertainty = null;
     const optInput = optData(options, 'input', undefined);
-    const rawChartInput = rawChart ? optData(rawChart, 'input', null) : null;
-    const candidateInput = optInput !== undefined ? optInput : (isPlainRecord(rawChartInput) ? rawChartInput : (!rawChart ? chartOrInput : null));
+    const rawChartInput = optData(candidateChart, 'input', null);
+    const candidateInput = optInput !== undefined ? optInput : (expectsChart ? rawChartInput : chartOrInput);
     const inputSnap = isPlainRecord(candidateInput)
         ? snapshotData(candidateInput, { nodes: 128, depth: 4, keys: 32, string: 1024, allowUndefined: true })
         : { ok: false };
@@ -728,7 +756,7 @@ function resolveChartAndBirthInput(chartOrInput, options = {}) {
             birth = { day, month, year, hour, gender };
             const conversion = convertB3(birth);
             calendarCertainty = conversion.ok ? conversion.calendar.certainty : 'UNCOMPUTED';
-            if (!chart && calendarCertainty === 'COMPUTED') {
+            if (!expectsChart && calendarCertainty === 'COMPUTED') {
                 cast = normalizedChartCastOf({ ...birth, name: '' });
                 chart = cast?.chart ?? null;
             }
@@ -737,36 +765,41 @@ function resolveChartAndBirthInput(chartOrInput, options = {}) {
     return { chart, cast, birth, calendarCertainty };
 }
 
+function formationEvaluatorOption(options, fallback) {
+    const evaluator = optData(options, 'formationEvaluator', undefined) ?? fallback;
+    return typeof evaluator === 'function' && !types.isProxy(evaluator) ? evaluator : null;
+}
+
+function optionAuthority(options) {
+    const auth = ownData(options, 'authority');
+    const cap = ownData(options, 'capability');
+    const choice = auth.found ? auth : cap;
+    return { explicit: choice.found, value: choice.data ? choice.value ?? null : null };
+}
+
 /**
  * Synchronous chart-to-authorized-reading M6/M7 synthesis builder over a cast chart or birth input.
  * Accepts `{ runtime }` or `{ v3Runtime }` in options.
  */
 export function buildReleasedChartSynthesis(chartData, options = {}) {
     if (!isPlainRecord(chartData)) return refused('INVALID_CHART_INPUT');
-    const { chart, cast, birth, calendarCertainty } = resolveChartAndBirthInput(chartData, options);
-    if (!birth) return refused('INVALID_CHART_INPUT');
-    if (calendarCertainty !== 'COMPUTED') return refused('NOT_EVALUABLE_CALENDAR');
-    if (!chart || !Array.isArray(chart.palaces) || chart.palaces.length !== 12) return refused('NOT_EVALUABLE_CHART');
-    const requestedRuntime = optData(options, 'v3Runtime', undefined) ?? optData(options, 'runtime', undefined);
-    const v3Runtime = requestedRuntime !== undefined
-        ? requestedRuntime
-        : inertV3Runtime(optData(options, 'activeDecisions', undefined));
-    if (typeof v3Runtime?.interpretIdentified !== 'function' || typeof v3Runtime?.authorizedSelections !== 'function') {
-        return refused('RUNTIME_UNAVAILABLE');
-    }
-    const authProp = isPlainRecord(options) ? ownData(options, 'authority') : { found: false, data: false };
-    const capProp = isPlainRecord(options) ? ownData(options, 'capability') : { found: false, data: false };
-    const explicitAuthority = authProp.found
-        ? (authProp.data ? (authProp.value ?? null) : null)
-        : (capProp.found && capProp.data ? (capProp.value ?? null) : null);
     try {
+        const { chart, cast, birth, calendarCertainty } = resolveChartAndBirthInput(chartData, options);
+        if (!birth) return refused('INVALID_CHART_INPUT');
+        if (calendarCertainty !== 'COMPUTED') return refused('NOT_EVALUABLE_CALENDAR');
+        if (!chart) return refused('NOT_EVALUABLE_CHART');
+        const requestedRuntime = optData(options, 'v3Runtime', undefined) ?? optData(options, 'runtime', undefined);
+        const v3Runtime = selectRuntime(requestedRuntime !== undefined
+            ? requestedRuntime
+            : inertV3Runtime(optData(options, 'activeDecisions', undefined)));
+        if (!v3Runtime) return refused('RUNTIME_UNAVAILABLE');
         return evaluateChartSynthesisSync(chart, birth, {
             v3Runtime,
-            supportingRuntime: optData(options, 'supportingRuntime', null),
-            formationEvaluator: optData(options, 'formationEvaluator', undefined) ?? getCachedFormationEvaluator(),
-            releasedFormations: optData(options, 'releasedFormations', []),
+            supportingRuntime: runtimeMethods(optData(options, 'supportingRuntime', null), ['entry']),
+            formationEvaluator: formationEvaluatorOption(options, getCachedFormationEvaluator()),
+            releasedFormations: synthesisData(optData(options, 'releasedFormations', []), []),
             cast,
-            authority: explicitAuthority,
+            authority: isPlainRecord(options) ? optionAuthority(options).value : null,
         });
     } catch {
         return refused('SYNTHESIS_FAILED');
@@ -778,62 +811,42 @@ export function buildReleasedChartSynthesis(chartData, options = {}) {
  * a birth input, or an already-built synthesis DTO.
  */
 export function buildControlledM6SynthesisReadiness(chartOrInput, options = {}) {
+    const active = decisionKeys(optData(options, 'activeDecisions', undefined));
+    const releasedFormations = synthesisData(optData(options, 'releasedFormations', []), []);
+    const fallback = (chart = { palaces: [] }, decisions = null) =>
+        deepFreeze(buildWave5ControlledSynthesis({ chart, active: decisions, releasedFormations }));
     if (isPlainRecord(chartOrInput)) {
         const wc = optData(chartOrInput, 'wholeChart', null);
-        const wcWave5 = isPlainRecord(wc) ? optData(wc, 'wave5ControlledSynthesis', null) : null;
-        if (wcWave5) return wcWave5;
-        const directWave5 = optData(chartOrInput, 'wave5ControlledSynthesis', null);
-        if (directWave5) return directWave5;
+        const existing = optData(wc, 'wave5ControlledSynthesis', null) ?? optData(chartOrInput, 'wave5ControlledSynthesis', null);
+        const ready = synthesisData(existing);
+        if (isPlainRecord(ready) && ready.publication === PUBLICATION && ready.method === 'NONE' && ready.interpretation === null
+            && ready.fourLayerIsolation?.schema === FOUR_LAYER_ISOLATION_SCHEMA
+            && ready.temporalBoundary?.schema === TEMPORAL_BOUNDARY_DISCLOSURE_SCHEMA
+            && ready.temporalBoundary?.temporalProseAllowed === false
+            && ready.d4GovernanceGuard?.unrestrictedProseAllowed === false
+            && ready.d4GovernanceGuard?.numericScoringAllowed === false
+            && ready.d4GovernanceGuard?.polarityNettingAllowed === false) {
+            return deepFreeze(ready);
+        }
     }
-    const optActive = optData(options, 'activeDecisions', undefined);
-    const optReleasedFormations = optData(options, 'releasedFormations', []);
-    const { chart, cast, birth, calendarCertainty } = resolveChartAndBirthInput(chartOrInput, options);
-    if (!birth || calendarCertainty !== 'COMPUTED' || !chart || !Array.isArray(chart.palaces) || chart.palaces.length !== 12) {
-        return deepFreeze(buildWave5ControlledSynthesis({
-            chart: { palaces: [] },
-            palaces: [],
-            byFn: {},
-            formationLinkage: null,
-            evidenceIndex: [],
-            active: Array.isArray(optActive) ? optActive : [],
-            releasedFormations: optReleasedFormations,
-        }));
+    try {
+        const { chart, cast, birth, calendarCertainty } = resolveChartAndBirthInput(chartOrInput, options);
+        if (!birth || calendarCertainty !== 'COMPUTED' || !chart) return fallback(undefined, active ?? []);
+        const requestedRuntime = optData(options, 'v3Runtime', undefined) ?? optData(options, 'runtime', undefined);
+        const v3Runtime = selectRuntime(requestedRuntime !== undefined ? requestedRuntime : inertV3Runtime(active));
+        if (!v3Runtime) return fallback(chart, active);
+        const evaluated = evaluateChartSynthesisSync(chart, birth, {
+            v3Runtime,
+            supportingRuntime: runtimeMethods(optData(options, 'supportingRuntime', null), ['entry']),
+            formationEvaluator: formationEvaluatorOption(options, getCachedFormationEvaluator()),
+            releasedFormations,
+            cast,
+            authority: isPlainRecord(options) ? optionAuthority(options).value : null,
+        });
+        return evaluated.ok ? evaluated.wave5ControlledSynthesis : fallback(chart);
+    } catch {
+        return fallback();
     }
-    const requestedRuntime = optData(options, 'v3Runtime', undefined) ?? optData(options, 'runtime', undefined);
-    const v3Runtime = requestedRuntime !== undefined ? requestedRuntime : inertV3Runtime(optActive);
-    if (typeof v3Runtime?.interpretIdentified !== 'function' || typeof v3Runtime?.authorizedSelections !== 'function') {
-        return deepFreeze(buildWave5ControlledSynthesis({
-            chart,
-            palaces: [],
-            byFn: {},
-            formationLinkage: null,
-            evidenceIndex: [],
-            active: Array.isArray(optActive) ? optActive : null,
-            releasedFormations: optReleasedFormations,
-        }));
-    }
-    const authProp = isPlainRecord(options) ? ownData(options, 'authority') : { found: false, data: false };
-    const capProp = isPlainRecord(options) ? ownData(options, 'capability') : { found: false, data: false };
-    const explicitAuthority = authProp.found
-        ? (authProp.data ? (authProp.value ?? null) : null)
-        : (capProp.found && capProp.data ? (capProp.value ?? null) : null);
-    const evaluated = evaluateChartSynthesisSync(chart, birth, {
-        v3Runtime,
-        supportingRuntime: optData(options, 'supportingRuntime', null),
-        formationEvaluator: optData(options, 'formationEvaluator', undefined) ?? getCachedFormationEvaluator(),
-        releasedFormations: optReleasedFormations,
-        cast,
-        authority: explicitAuthority,
-    });
-    return evaluated.ok ? evaluated.wave5ControlledSynthesis : deepFreeze(buildWave5ControlledSynthesis({
-        chart,
-        palaces: [],
-        byFn: {},
-        formationLinkage: null,
-        evidenceIndex: [],
-        active: typeof v3Runtime.activeDecisionIds === 'function' ? v3Runtime.activeDecisionIds() : null,
-        releasedFormations: optReleasedFormations,
-    }));
 }
 
 /**
@@ -846,11 +859,13 @@ export async function buildReleasedSynthesis(input, options = {}) {
         : { ok: false };
     const parsed = inputSnap.ok && isPlainRecord(inputSnap.value) ? validateChartInput(inputSnap.value) : { ok: false };
     if (!parsed.ok) return refused('INVALID_CHART_INPUT');
-    const requestedRuntime = optData(options, 'v3Runtime', undefined) ?? optData(options, 'runtime', undefined);
-    const runtimes = requestedRuntime ? { v3Runtime: requestedRuntime, supportingRuntime: optData(options, 'supportingRuntime', null) } : await defaultRuntimes();
-    const { v3Runtime, supportingRuntime } = runtimes;
-    if (typeof v3Runtime?.interpretIdentified !== 'function' || typeof v3Runtime?.authorizedSelections !== 'function') return refused('RUNTIME_UNAVAILABLE');
     try {
+        const requestedRuntime = optData(options, 'v3Runtime', undefined) ?? optData(options, 'runtime', undefined);
+        const runtimes = requestedRuntime !== undefined
+            ? { v3Runtime: requestedRuntime, supportingRuntime: optData(options, 'supportingRuntime', null) }
+            : await defaultRuntimes();
+        const v3Runtime = selectRuntime(runtimes.v3Runtime);
+        if (!v3Runtime) return refused('RUNTIME_UNAVAILABLE');
         const { day, month, year, hour, gender } = parsed.value;
         const birth = { day, month, year, hour, gender };
         const conversion = convertB3(birth);
@@ -858,19 +873,16 @@ export async function buildReleasedSynthesis(input, options = {}) {
         const cast = normalizedChartCastOf({ ...birth, name: '' });
         const chart = cast?.chart;
         if (!chart?.ok || chart.palaces.length !== 12) return refused('NOT_EVALUABLE_CHART');
-        const formationEvaluator = optData(options, 'formationEvaluator', undefined) ?? await defaultFormationEvaluator().catch(() => null);
-        const authProp = isPlainRecord(options) ? ownData(options, 'authority') : { found: false, data: false };
-        const capProp = isPlainRecord(options) ? ownData(options, 'capability') : { found: false, data: false };
-        const hasExplicitAuthority = authProp.found || capProp.found;
-        const allowCachedAuthority = options === undefined || isPlainRecord(options);
-        const authority = hasExplicitAuthority
-            ? (authProp.found ? (authProp.data ? (authProp.value ?? null) : null) : (capProp.data ? (capProp.value ?? null) : null))
-            : (allowCachedAuthority && !requestedRuntime ? getCachedPublishedDomainAuthority() : null);
+        const fallbackEvaluator = await defaultFormationEvaluator().catch(() => null);
+        const plainOptions = isPlainRecord(options);
+        const auth = plainOptions ? optionAuthority(options) : { explicit: false, value: null };
+        const authority = auth.explicit ? auth.value
+            : (plainOptions && requestedRuntime === undefined ? getCachedPublishedDomainAuthority() : null);
         return evaluateChartSynthesisSync(chart, birth, {
             v3Runtime,
-            supportingRuntime,
-            formationEvaluator,
-            releasedFormations: optData(options, 'releasedFormations', []),
+            supportingRuntime: runtimeMethods(runtimes.supportingRuntime, ['entry']),
+            formationEvaluator: formationEvaluatorOption(options, fallbackEvaluator),
+            releasedFormations: synthesisData(optData(options, 'releasedFormations', []), []),
             cast,
             authority,
         });
@@ -878,4 +890,3 @@ export async function buildReleasedSynthesis(input, options = {}) {
         return refused('SYNTHESIS_FAILED');
     }
 }
-

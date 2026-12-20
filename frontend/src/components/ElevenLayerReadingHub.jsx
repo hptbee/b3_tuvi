@@ -570,11 +570,9 @@ function ElevenLayerReadingHub({
   let layerBadgeId = activeLayer.defaultBadge;
   if (activeLayerId === 'chinh_tinh') layerBadgeId = activeMajorBadgeId;
   else if (activeLayerId === 'phu_tinh') {
-    if (calendarUncertain || chartWideUncertain || readingsStatus === 'loading' || readingsStatus === 'error' || readingsStatus === 'unavailable' || readingsStatus === 'invalid_response') {
-      layerBadgeId = 'unresolved';
-    } else if (activeSupportingItems.length > 0) {
-      layerBadgeId = badgeForV3Reading(activeSupportingItems[0]).id;
-    }
+    layerBadgeId = !calendarUncertain && !chartWideUncertain && activeSupportingItems.length > 0
+      ? badgeForV3Reading(activeSupportingItems[0]).id
+      : 'unresolved';
   } else if (activeLayerId === 'trung_chau_tinh_he' && starSystem) layerBadgeId = starSystem.regimeDBBadge;
   else if (activeLayerId === 'cach_cuc') {
     layerBadgeId = readingsStatus === 'loading' || readingsStatus === 'error' || readingsStatus === 'unavailable' || readingsStatus === 'invalid_response'

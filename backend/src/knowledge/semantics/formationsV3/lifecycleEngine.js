@@ -3150,22 +3150,30 @@ export const ADDITIVE_MING_W1_PHASE_SPECS = deepFreeze([
     },
 ]);
 
+const CANONICAL_PHASE_SPEC_BY_FORMATION_ID = new Map();
 const PHASE_SPEC_BY_KEY = new Map();
-for (const spec of SHARED_DECLARATIVE_PHASE_SPECS) {
-    PHASE_SPEC_BY_KEY.set(spec.formationId, spec);
-    PHASE_SPEC_BY_KEY.set(spec.definitionId, spec);
-}
-for (const spec of ADDITIVE_MING_W1_PHASE_SPECS) {
-    if (!PHASE_SPEC_BY_KEY.has(spec.definitionId)) {
-        PHASE_SPEC_BY_KEY.set(spec.definitionId, spec);
+
+function registerPhaseSpecKey(key, spec) {
+    const existing = PHASE_SPEC_BY_KEY.get(key);
+    if (existing && existing !== spec) {
+        throw new Error(`Ambiguous lifecycle phase spec key: ${key}`);
     }
+    PHASE_SPEC_BY_KEY.set(key, spec);
+}
+
+// Register definition IDs before the family and compatibility aliases. A key may
+// repeat only as an alias of the same spec, never as a selector for two outcomes.
+for (const spec of [...SHARED_DECLARATIVE_PHASE_SPECS, ...ADDITIVE_MING_W1_PHASE_SPECS]) {
+    registerPhaseSpecKey(spec.definitionId, spec);
+}
+for (const spec of SHARED_DECLARATIVE_PHASE_SPECS) {
+    registerPhaseSpecKey(spec.formationId, spec);
+    CANONICAL_PHASE_SPEC_BY_FORMATION_ID.set(spec.formationId, spec);
 }
 for (const meta of FORMATION_LIFECYCLE_METADATA_23) {
-    const spec = PHASE_SPEC_BY_KEY.get(meta.combinationId);
+    const spec = CANONICAL_PHASE_SPEC_BY_FORMATION_ID.get(meta.combinationId);
     if (spec) {
-        for (const did of meta.definitionIds) {
-            if (!PHASE_SPEC_BY_KEY.has(did)) PHASE_SPEC_BY_KEY.set(did, spec);
-        }
+        for (const did of meta.definitionIds) registerPhaseSpecKey(did, spec);
     }
 }
 for (const [alias, fid] of [
@@ -3175,8 +3183,8 @@ for (const [alias, fid] of [
     ['WF16-05B', 'combo_41b'],
     ['WF16-07', 'combo_46'],
 ]) {
-    const spec = PHASE_SPEC_BY_KEY.get(fid);
-    if (spec && !PHASE_SPEC_BY_KEY.has(alias)) PHASE_SPEC_BY_KEY.set(alias, spec);
+    const spec = CANONICAL_PHASE_SPEC_BY_FORMATION_ID.get(fid);
+    if (spec) registerPhaseSpecKey(alias, spec);
 }
 
 const DISPUTED_EXT_BY_ID = new Map(
@@ -3708,7 +3716,11 @@ export function evaluateDynamicFormationLifecycle(idOrFormationId, chartOrHandle
  * Enforces:
  *   - Deduplication by `(formationId, definitionId)`
  *   - Deterministic ordering by `(formationId, definitionId)`
- *   - Cross-formation co-occurrence, structural exclusion (FX-01..FX-08), & contradiction surfacing
+ *   - Lossless byFormationIdAll (all evaluated definitions) and byDefinitionId indexes
+ *   - Legacy byFormationId points to the canonical outcome if present, otherwise a sole result;
+ *     use the grouped index for families with explicitly requested additive definitions
+ *   - Cross-formation co-occurrence (never two definitions of one formation),
+ *     structural exclusion (FX-01..FX-08), & contradiction surfacing
  *   - ZERO duplicate interpretations, ZERO numeric score aggregation, ZERO polarity netting, winner: null
  */
 export function evaluateChartFormationLifecycles(chartOrHandle, options = {}) {
@@ -3721,6 +3733,7 @@ export function evaluateChartFormationLifecycles(chartOrHandle, options = {}) {
         duplicateInputCount: 0,
         results: [],
         byFormationId: Object.create(null),
+        byFormationIdAll: Object.create(null),
         byDefinitionId: Object.create(null),
         stateHistogram: emptyHistogram,
         detectedFormationIds: [],
@@ -3767,45 +3780,31 @@ export function evaluateChartFormationLifecycles(chartOrHandle, options = {}) {
 
     const requestedIds = Array.isArray(safeOptions.formationIds) ? safeOptions.formationIds : null;
     const totalInputCount = requestedIds ? requestedIds.length : SHARED_DECLARATIVE_PHASE_SPECS.length;
-    const dedupMap = new Map();
-    const unknownEntries = [];
+    // Aliases point to the same trusted spec object. A separate unknown-ID
+    // index keeps unrecognized strings out of the known-identity namespace.
+    const dedupSpecs = new Set();
+    const unknownIds = new Set();
 
     if (requestedIds) {
         for (const reqId of requestedIds) {
             const spec = PHASE_SPEC_BY_KEY.get(reqId) ?? null;
-            if (!spec) {
-                const unkKey = `${reqId}::null`;
-                if (!dedupMap.has(unkKey)) {
-                    dedupMap.set(unkKey, null);
-                    unknownEntries.push(buildFailClosedDynamicLifecycle(
-                        reqId,
-                        'DECLARATIVE_PHASE_SPEC_NOT_FOUND',
-                        typeof safeOptions.authorizationStatus === 'string' ? safeOptions.authorizationStatus : 'UNRESOLVED',
-                    ));
-                }
-                continue;
-            }
-            const key = `${spec.formationId}::${spec.definitionId}`;
-            if (!dedupMap.has(key)) {
-                dedupMap.set(key, spec);
-            }
+            if (spec) dedupSpecs.add(spec);
+            else unknownIds.add(reqId);
         }
     } else {
-        for (const spec of SHARED_DECLARATIVE_PHASE_SPECS) {
-            const key = `${spec.formationId}::${spec.definitionId}`;
-            if (!dedupMap.has(key)) {
-                dedupMap.set(key, spec);
-            }
-        }
+        for (const spec of SHARED_DECLARATIVE_PHASE_SPECS) dedupSpecs.add(spec);
     }
 
-    const sortedSpecs = [...dedupMap.values()]
-        .filter((s) => s !== null)
+    const sortedSpecs = [...dedupSpecs]
         .sort((a, b) => compareStrings(a.formationId, b.formationId) || compareStrings(a.definitionId, b.definitionId));
 
     const evaluatedAll = [
         ...sortedSpecs.map((spec) => evaluateDynamicFormationLifecycleInternal(spec, chartOrHandle, safeOptions, extCtx)),
-        ...unknownEntries.sort((a, b) => compareStrings(String(a.formationId), String(b.formationId))),
+        ...[...unknownIds].sort(compareStrings).map((id) => buildFailClosedDynamicLifecycle(
+            id,
+            'DECLARATIVE_PHASE_SPEC_NOT_FOUND',
+            typeof safeOptions.authorizationStatus === 'string' ? safeOptions.authorizationStatus : 'UNRESOLVED',
+        )),
     ];
 
     const deduplicatedCount = evaluatedAll.length;
@@ -3813,6 +3812,7 @@ export function evaluateChartFormationLifecycles(chartOrHandle, options = {}) {
 
     const stateHistogram = { ...emptyHistogram };
     const byFormationId = Object.create(null);
+    const byFormationIdAll = Object.create(null);
     const byDefinitionId = Object.create(null);
     const detectedFormationIds = [];
     const activeEntries = [];
@@ -3832,16 +3832,13 @@ export function evaluateChartFormationLifecycles(chartOrHandle, options = {}) {
         const lc = item.canonicalLifecycle;
         const primary = lc.primaryLifecycleState;
         stateHistogram[primary] = (stateHistogram[primary] ?? 0) + 1;
-        if (item.formationId && !Object.hasOwn(byFormationId, item.formationId)) {
-            byFormationId[item.formationId] = item;
-        }
-        if (item.definitionId && !Object.hasOwn(byDefinitionId, item.definitionId)) {
-            byDefinitionId[item.definitionId] = item;
-        }
+        if (item.formationId) (byFormationIdAll[item.formationId] ??= []).push(item);
+        // Registration guarantees one trusted lifecycle spec per definition ID.
+        if (item.definitionId) byDefinitionId[item.definitionId] = item;
         if (lc.axes.baseStructure.satisfied === true && item.formationId) {
             detectedFormationIds.push(item.formationId);
         }
-        if (primary !== 'NOT_APPLICABLE' && item.formationId) {
+        if (item.found && primary !== 'NOT_APPLICABLE' && item.formationId) {
             activeEntries.push(item);
             activeFormationIds.push(item.formationId);
         }
@@ -3880,6 +3877,13 @@ export function evaluateChartFormationLifecycles(chartOrHandle, options = {}) {
         }
         allBlockedOperands.push(...item.blockedOperands);
         allReasonCodes.push(...lc.reasonCodes, ...item.schoolDisagreement.reasonCodes);
+    }
+
+    for (const [formationId, group] of Object.entries(byFormationIdAll)) {
+        const canonicalId = CANONICAL_PHASE_SPEC_BY_FORMATION_ID.get(formationId)?.definitionId;
+        const canonical = group.find((outcome) => outcome.definitionId === canonicalId);
+        if (canonical) byFormationId[formationId] = canonical;
+        else if (group.length === 1) byFormationId[formationId] = group[0];
     }
 
     const isPositiveOrActive = (entry) => Boolean(
@@ -3924,15 +3928,23 @@ export function evaluateChartFormationLifecycles(chartOrHandle, options = {}) {
         for (let j = i + 1; j < activeEntries.length; j += 1) {
             const a = activeEntries[i];
             const b = activeEntries[j];
+            if (a.formationId === b.formationId) continue;
+            const definitions = [a.definitionId, b.definitionId];
+            const states = {
+                [a.formationId]: a.canonicalLifecycle.primaryLifecycleState,
+                [b.formationId]: b.canonicalLifecycle.primaryLifecycleState,
+            };
+            const statesByDefinitionId = {
+                [a.definitionId]: a.canonicalLifecycle.primaryLifecycleState,
+                [b.definitionId]: b.canonicalLifecycle.primaryLifecycleState,
+            };
             const sharedAnchors = (a.anchors ?? []).filter((anc) => (b.anchors ?? []).includes(anc));
             coOccurringFormations.push({
                 formations: [a.formationId, b.formationId],
-                definitions: [a.definitionId, b.definitionId],
+                definitions,
                 sharedAnchors,
-                states: {
-                    [a.formationId]: a.canonicalLifecycle.primaryLifecycleState,
-                    [b.formationId]: b.canonicalLifecycle.primaryLifecycleState,
-                },
+                states,
+                statesByDefinitionId,
                 netting: false,
                 winner: null,
             });
@@ -3947,11 +3959,10 @@ export function evaluateChartFormationLifecycles(chartOrHandle, options = {}) {
                     contradictions.push({
                         kind: 'CO_OCCURRING_OPPOSING_OUTCOMES',
                         formations: [a.formationId, b.formationId],
+                        definitions,
                         sharedAnchors,
-                        states: {
-                            [a.formationId]: a.canonicalLifecycle.primaryLifecycleState,
-                            [b.formationId]: b.canonicalLifecycle.primaryLifecycleState,
-                        },
+                        states,
+                        statesByDefinitionId,
                         winner: null,
                         netting: false,
                     });
@@ -3973,6 +3984,7 @@ export function evaluateChartFormationLifecycles(chartOrHandle, options = {}) {
         duplicateInputCount,
         results: returnedResults,
         byFormationId,
+        byFormationIdAll,
         byDefinitionId,
         stateHistogram,
         detectedFormationIds: uniqueOrdered(detectedFormationIds),

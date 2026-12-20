@@ -20,7 +20,7 @@ import {
     PUBLICATION,
 } from '../../src/interpretation/releasedSynthesis.js';
 import { DK } from '../../src/knowledge/semantics/domainContracts/contracts.js';
-import { buildSectionCountervailingPairs } from '../../src/interpretation/releasedSynthesisSections.js';
+import { buildSectionCountervailingPairs, hasCompleteSynthesisPalaceRing } from '../../src/interpretation/releasedSynthesisSections.js';
 
 import {
     loadM6Evidence,
@@ -485,7 +485,7 @@ function collectCallerSpoofFlags(value) {
 
 function extractBridgeOptions(rawOptions) {
     const opts = rawOptions ?? {};
-    if (opts === null || typeof opts !== 'object' || Array.isArray(opts) || types.isProxy(opts)) {
+    if (opts === null || typeof opts !== 'object' || types.isProxy(opts) || Array.isArray(opts)) {
         return { ok: false, reasonCode: 'INVALID_OPTIONS' };
     }
     if (isInertSimulationToken(opts)) {
@@ -541,8 +541,8 @@ function extractBridgeOptions(rawOptions) {
             if (v3Runtime !== undefined && v3Runtime !== null) {
                 if (
                     typeof v3Runtime !== 'object'
-                    || Array.isArray(v3Runtime)
                     || types.isProxy(v3Runtime)
+                    || Array.isArray(v3Runtime)
                     || hasHostileOwnDescriptors(v3Runtime)
                 ) {
                     return { ok: false, reasonCode: 'INVALID_OPTIONS' };
@@ -717,8 +717,10 @@ function getVerifiedLiveAdoptedDecisionSet() {
 export function deriveVerifiedLiveV3AuthoritySync(
     v3Runtime = defaultV3Release,
     hubResult = null,
-    { isClaimRejected = false } = {}
+    options = {}
 ) {
+    const claim = safeProp(options, 'isClaimRejected');
+    const isClaimRejected = !claim.ok || claim.value === true;
     const verifiedMasterSet = getVerifiedLiveAdoptedDecisionSet();
     const canonicalRawSet = getRawCanonicalLiveDecisionSet();
     const verifiedSet = new Set();
@@ -733,22 +735,24 @@ export function deriveVerifiedLiveV3AuthoritySync(
         && !types.isProxy(v3Runtime)
     ) {
         const fnDesc = Object.getOwnPropertyDescriptor(v3Runtime, 'activeDecisionIds');
-        if (fnDesc && Object.hasOwn(fnDesc, 'value') && typeof fnDesc.value === 'function') {
+        if (fnDesc && Object.hasOwn(fnDesc, 'value') && typeof fnDesc.value === 'function' && !types.isProxy(fnDesc.value)) {
             let reported = null;
             try {
-                reported = fnDesc.value.call(v3Runtime);
+                const result = Reflect.apply(fnDesc.value, v3Runtime, []);
+                const snapshot = snapshotData(result);
+                reported = snapshot.ok ? snapshot.value : null;
             } catch {
                 reported = null;
             }
             if (reported === null) {
                 syncStatus = 'CLOSED_NO_RUNTIME_CAPABILITY';
-            } else if (Array.isArray(reported) && !types.isProxy(reported)) {
+            } else if (Array.isArray(reported)) {
                 for (let i = 0; i < reported.length; i += 1) {
                     const elemDesc = Object.getOwnPropertyDescriptor(reported, i);
                     if (!elemDesc || !Object.hasOwn(elemDesc, 'value')) continue;
                     const key = elemDesc.value;
                     if (typeof key !== 'string') {
-                        rejectedSet.add(String(key));
+                        rejectedSet.add(typeof key === 'object' && key !== null ? 'INVALID_DECISION_KEY' : String(key));
                         continue;
                     }
                     const allowRuntimeKey = !isForbiddenHoldDecisionKey(key)
@@ -804,13 +808,16 @@ export function deriveVerifiedLiveV3AuthoritySync(
         sp01: 'NOT_ADOPTED',
     };
 
-    const hubSimulated = Boolean(hubResult?.simulated);
-    const hubCtx = hubResult?.authorityContext ?? {};
+    const modeProp = safeProp(hubResult, 'authorityMode');
+    const simulatedProp = safeProp(hubResult, 'simulated');
+    const contextProp = safeProp(hubResult, 'authorityContext');
+    const hubSimulated = simulatedProp.ok && simulatedProp.value === true;
+    const hubCtx = contextProp.ok ? contextProp.value : null;
     const effectiveDomainStatus = {};
     for (const [domainKey, liveSt] of Object.entries(liveDomainStatus)) {
         if (liveSt === 'ADOPTED' || liveSt === 'PARTIALLY_ADOPTED') {
             effectiveDomainStatus[domainKey] = liveSt;
-        } else if (hubSimulated && hubCtx[domainKey] === 'SIMULATED_INERT') {
+        } else if (hubSimulated && safeProp(hubCtx, domainKey).value === 'SIMULATED_INERT') {
             effectiveDomainStatus[domainKey] = 'SIMULATED_INERT';
         } else {
             effectiveDomainStatus[domainKey] = 'NOT_ADOPTED';
@@ -838,7 +845,7 @@ export function deriveVerifiedLiveV3AuthoritySync(
             adoptedDomains: Object.freeze(adoptedDomains),
             unadoptedHoldDomains: Object.freeze(unadoptedHoldDomains),
             unadoptedHoldBlockers: Object.freeze(unadoptedHoldBlockers),
-            experimentalHubAuthorityMode: hubResult?.authorityMode ?? 'CLOSED_DEFAULT',
+            experimentalHubAuthorityMode: typeof modeProp.value === 'string' ? modeProp.value : 'CLOSED_DEFAULT',
             d2Activated: false,
             d4Activated: false,
             d5Activated: false,
@@ -2119,7 +2126,7 @@ function buildUnknownPropagationDimension(
  * Pure helper to propagate and audit unknowns across a bridge report or palace dossier set.
  */
 export function propagateUnknowns(bridgeReport) {
-    if (!bridgeReport || typeof bridgeReport !== 'object') {
+    if (!isPlainRecord(bridgeReport)) {
         return deepFreezeAll({
             ok: false,
             reasonCode: 'INVALID_BRIDGE_REPORT',
@@ -2128,7 +2135,10 @@ export function propagateUnknowns(bridgeReport) {
             silentlyDroppedCount: 0,
         });
     }
-    const dim = bridgeReport.linkageDimensions?.unknownPropagation;
+    const dims = safeProp(bridgeReport, 'linkageDimensions');
+    const unknown = safeProp(dims.value, 'unknownPropagation');
+    const copy = snapshotData(unknown.value, { allowUndefined: true });
+    const dim = copy.ok && isPlainRecord(copy.value) ? copy.value : null;
     if (!dim) {
         return deepFreezeAll({
             ok: false,
@@ -2159,8 +2169,8 @@ const SYNTHESIS_LIMITS = Object.freeze({
 
 // Zero-copy, descriptor-safe, Proxy-safe, cycle-safe, DAG-memoized isolation scan.
 // Memoizes subtree height so back-referenced DAG nodes cannot bypass SYNTHESIS_LIMITS.depth.
-// Returns true (fail closed) on any `multiPlateObservation` key OR any hostile/oversized/non-plain input.
-function containsMultiPlateObservation(value) {
+// Returns true (fail closed) for hostile/oversized/non-plain inputs, and by default for multiPlateObservation.
+function containsMultiPlateObservation(value, { rejectMultiPlateObservation = true, allowNonEnumerableData = false } = {}) {
     let uniqueCount = 0;
     let expandedVisits = 0;
     const activePath = new Set();
@@ -2210,9 +2220,9 @@ function containsMultiPlateObservation(value) {
         } else {
             for (let i = 0; i < n; i += 1) {
                 const key = own[i];
-                if (key === 'multiPlateObservation' || FORBIDDEN_PROTOTYPE_KEYS.has(key)) { activePath.delete(v); return -1; }
+                if ((rejectMultiPlateObservation && key === 'multiPlateObservation') || FORBIDDEN_PROTOTYPE_KEYS.has(key)) { activePath.delete(v); return -1; }
                 const d = Object.getOwnPropertyDescriptor(v, key);
-                if (!d || !d.enumerable || !Object.hasOwn(d, 'value')) { activePath.delete(v); return -1; }
+                if (!d || (!d.enumerable && !allowNonEnumerableData) || !Object.hasOwn(d, 'value')) { activePath.delete(v); return -1; }
                 const ch = scan(d.value, level + 1);
                 if (ch < 0) { activePath.delete(v); return -1; }
                 if (ch > maxChildHeight) maxChildHeight = ch;
@@ -2343,7 +2353,12 @@ function multiPlateLocksValid(diagnostic) {
 export function verifyM6EnvelopeIsolation(bridgeReport) {
     const violations = [];
 
-    if (!bridgeReport || typeof bridgeReport !== 'object' || types.isProxy(bridgeReport)) {
+    // The hub intentionally attaches non-enumerable authority context metadata. Check all of it for unsafe
+    // descriptors while leaving the stricter enumerable-data rule in the released synthesis scan below.
+    if (!isPlainRecord(bridgeReport) || containsMultiPlateObservation(bridgeReport, {
+        rejectMultiPlateObservation: false,
+        allowNonEnumerableData: true,
+    })) {
         return deepFreezeAll({
             valid: false,
             isolated: false,
@@ -2419,13 +2434,20 @@ export function verifyM6EnvelopeIsolation(bridgeReport) {
                     break;
                 }
             }
-            // Verify every served unit in releasedSynthesis has kind === 'RELEASED_UNIT' and non-mutated paragraphs
-            for (const p of syn.palaces ?? []) {
-                for (const ev of p.evidence ?? []) {
-                    if (ev.kind !== 'RELEASED_UNIT') {
-                        violations.push(`NON_RELEASED_UNIT_IN_EDITORIAL_EVIDENCE:${String(ev.evidenceId)}`);
+            // Shape checks precede iteration so malformed plain reports also fail closed.
+            if (!Array.isArray(syn.palaces)) {
+                violations.push('INVALID_RELEASED_SYNTHESIS_PALACES');
+            } else for (const p of syn.palaces) {
+                if (!isPlainRecord(p) || !Array.isArray(p.evidence)) {
+                    violations.push('INVALID_RELEASED_SYNTHESIS_PALACE_EVIDENCE');
+                    continue;
+                }
+                for (const ev of p.evidence) {
+                    if (!isPlainRecord(ev) || ev.kind !== 'RELEASED_UNIT') {
+                        const id = typeof ev?.evidenceId === 'string' ? ev.evidenceId : 'INVALID_EVIDENCE_ID';
+                        violations.push('NON_RELEASED_UNIT_IN_EDITORIAL_EVIDENCE:' + id);
                     }
-                    if (!ev.unitId || typeof ev.unitId !== 'string') {
+                    if (typeof ev?.unitId !== 'string' || !ev.unitId) {
                         violations.push('MISSING_UNIT_ID_ON_EDITORIAL_EVIDENCE');
                     }
                 }
@@ -2472,7 +2494,7 @@ export function verifyM6EnvelopeIsolation(bridgeReport) {
         const observation = expEnv.phiTinh?.multiPlateObservation;
         if (observation !== undefined) {
             const d = observation?.diagnostic;
-            if (observation.publication !== 'WITHHELD' || observation.editorialRelease !== 'WITHHELD'
+            if (!isPlainRecord(observation) || observation.publication !== 'WITHHELD' || observation.editorialRelease !== 'WITHHELD'
                 || observation.interpretationAllowed !== false || observation.publicExposure !== false
                 || observation.promotedToApprovedClaim !== false || observation.concatenationWithReleasedProse !== 'FORBIDDEN'
                 || !d || !multiPlateLocksValid(d)) {
@@ -2865,12 +2887,11 @@ function assembleBridgeFromResolvedComponents(birthInput, extractedOpts, release
  * Uses preloaded / cached runtimes and formation evaluators.
  */
 export function buildM6EvidenceBridgeSync(birthInput, options = {}) {
-    if (birthInput === null || typeof birthInput !== 'object' || Array.isArray(birthInput) || types.isProxy(birthInput)) {
+    const copy = snapshotData(birthInput, { nodes: 128, depth: 8, keys: 32, string: 1024, allowUndefined: true });
+    if (!copy.ok || !isPlainRecord(copy.value)) {
         return refusedBridgeReport('INVALID_CHART_INPUT', ['INVALID_CHART_INPUT']);
     }
-    if (hasHostileOwnDescriptors(birthInput)) {
-        return refusedBridgeReport('INVALID_CHART_INPUT', ['INVALID_CHART_INPUT']);
-    }
+    birthInput = copy.value;
     const inputSpoofs = collectCallerSpoofFlags(birthInput);
     const extracted = extractBridgeOptions(options);
     if (!extracted.ok) {
@@ -2907,12 +2928,11 @@ export function buildM6EvidenceBridgeSync(birthInput, options = {}) {
  * Calls `buildReleasedSynthesis` directly and bridges with M6 evidence indexing and Wave-4 structural engines.
  */
 export async function buildM6EvidenceBridge(birthInput, options = {}) {
-    if (birthInput === null || typeof birthInput !== 'object' || Array.isArray(birthInput) || types.isProxy(birthInput)) {
+    const copy = snapshotData(birthInput, { nodes: 128, depth: 8, keys: 32, string: 1024, allowUndefined: true });
+    if (!copy.ok || !isPlainRecord(copy.value)) {
         return refusedBridgeReport('INVALID_CHART_INPUT', ['INVALID_CHART_INPUT']);
     }
-    if (hasHostileOwnDescriptors(birthInput)) {
-        return refusedBridgeReport('INVALID_CHART_INPUT', ['INVALID_CHART_INPUT']);
-    }
+    birthInput = copy.value;
     const inputSpoofs = collectCallerSpoofFlags(birthInput);
     const extracted = extractBridgeOptions(options);
     if (!extracted.ok) {
@@ -2946,23 +2966,16 @@ export async function buildM6EvidenceBridge(birthInput, options = {}) {
  * Convenience alias for building the M6 Four-Layer Evidence Envelope from a birth input or server-cast chart.
  */
 export function buildFourLayerEvidenceEnvelope(birthOrChart, options = {}) {
-    const candidateInput = (
-        birthOrChart
-        && typeof birthOrChart === 'object'
-        && !types.isProxy(birthOrChart)
-        && Array.isArray(birthOrChart.palaces)
-        && birthOrChart.input
-        && typeof birthOrChart.input === 'object'
-    )
-        ? {
-            day: birthOrChart.input.day,
-            month: birthOrChart.input.month,
-            year: birthOrChart.input.year,
-            hour: birthOrChart.input.hour,
-            gender: birthOrChart.input.gender,
-        }
-        : birthOrChart;
-    return buildM6EvidenceBridgeSync(candidateInput, options);
+    if (!isPlainRecord(birthOrChart)) return refusedBridgeReport('INVALID_CHART_INPUT', ['INVALID_CHART_INPUT']);
+    const palaces = safeProp(birthOrChart, 'palaces');
+    if (!palaces.ok) return refusedBridgeReport('INVALID_CHART_INPUT', ['INVALID_CHART_INPUT']);
+    if (!palaces.present) return buildM6EvidenceBridgeSync(birthOrChart, options);
+    const chart = snapshotData(birthOrChart, { nodes: 16384, allowUndefined: true });
+    if (!chart.ok || !hasCompleteSynthesisPalaceRing(chart.value) || !isPlainRecord(chart.value.input)) {
+        return refusedBridgeReport('INVALID_CHART_INPUT', ['INVALID_CHART_INPUT']);
+    }
+    const { day, month, year, hour, gender } = chart.value.input;
+    return buildM6EvidenceBridgeSync({ day, month, year, hour, gender }, options);
 }
 
 const DEFAULT_W6_M6_PARITY_COHORT = Object.freeze([
@@ -3006,7 +3019,7 @@ function getV3ReleaseParitySnapshot() {
 }
 
 export function verifyM6BridgeLiveReleaseParity(birthInputOrList, options = {}) {
-    if (options !== undefined && (options === null || typeof options !== 'object' || Array.isArray(options) || types.isProxy(options))) {
+    if (options !== undefined && (options === null || typeof options !== 'object' || types.isProxy(options) || Array.isArray(options))) {
         return deepFreezeAll({
             ok: false,
             schema: M6_EVIDENCE_BRIDGE_VERSION,
@@ -3025,19 +3038,8 @@ export function verifyM6BridgeLiveReleaseParity(birthInputOrList, options = {}) 
 
     let cohort = DEFAULT_W6_M6_PARITY_COHORT;
     if (birthInputOrList !== undefined) {
-        if (Array.isArray(birthInputOrList)) {
-            if (birthInputOrList.length === 0 || types.isProxy(birthInputOrList)) {
-                return deepFreezeAll({
-                    ok: false,
-                    schema: M6_EVIDENCE_BRIDGE_VERSION,
-                    reasonCode: 'INVALID_CHART_INPUT',
-                    ...M6_BRIDGE_GOVERNANCE_LOCKS,
-                });
-            }
-            cohort = birthInputOrList;
-        } else if (birthInputOrList && typeof birthInputOrList === 'object' && !types.isProxy(birthInputOrList)) {
-            cohort = [birthInputOrList];
-        } else {
+        const copy = snapshotData(birthInputOrList, { allowUndefined: true });
+        if (!copy.ok || (!isPlainRecord(copy.value) && !(Array.isArray(copy.value) && copy.value.length > 0))) {
             return deepFreezeAll({
                 ok: false,
                 schema: M6_EVIDENCE_BRIDGE_VERSION,
@@ -3045,6 +3047,7 @@ export function verifyM6BridgeLiveReleaseParity(birthInputOrList, options = {}) 
                 ...M6_BRIDGE_GOVERNANCE_LOCKS,
             });
         }
+        cohort = Array.isArray(copy.value) ? copy.value : [copy.value];
     }
 
     const v3Snap = getV3ReleaseParitySnapshot();

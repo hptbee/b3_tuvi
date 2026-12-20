@@ -751,7 +751,7 @@ export const FORMATION_LIFECYCLE_METADATA_PHASE5C_12 = deepFreeze([
     {
         combinationId: 'combo_58',
         definitionId: 'W3-W1-COMBO_58',
-        definitionIds: ['W3-W1-COMBO_58', 'FD-P58'],
+        definitionIds: ['W3-W1-COMBO_58'],
         historicalDefinitionId: 'FD-P58',
         nameVi: 'Kình Đà Giáp Mệnh (Minh W1)',
         anchors: ['menh'],
@@ -972,7 +972,29 @@ export const FORMATION_LIFECYCLE_METADATA_PHASE5C_12 = deepFreeze([
     },
 ]);
 
-const PHASE5C_BY_ID = new Map();
+// The adjacent W1 row records a historical relationship, not shared source
+// authority. Keep the old peer addressable without counting it as a sourced row.
+const HISTORICAL_FD_P58_LIFECYCLE = deepFreeze({
+    combinationId: 'combo_58',
+    definitionId: 'FD-P58',
+    definitionIds: ['FD-P58'],
+    nameVi: 'Kình Đà Giáp Mệnh',
+    anchors: ['menh'],
+    sources: [],
+    evidenceHoldReason: 'UNSOURCED_PEER_NO_PRIMARY_SPAN',
+    thanhCach: UNRESOLVED_NO_PRIMARY,
+    phaCach: UNRESOLVED_NO_PRIMARY,
+    bienCach: UNRESOLVED_NO_PRIMARY,
+    cuuGiai: UNRESOLVED_NO_PRIMARY,
+    publicLifecycle: {
+        thanhCach: 'UNRESOLVED',
+        phaCach: 'UNRESOLVED',
+        bienCach: 'UNRESOLVED',
+        cuuGiai: 'UNRESOLVED',
+    },
+});
+
+const PHASE5C_BY_ID = new Map([['FD-P58', HISTORICAL_FD_P58_LIFECYCLE]]);
 for (const entry of FORMATION_LIFECYCLE_METADATA_PHASE5C_12) {
     PHASE5C_BY_ID.set(entry.combinationId, entry);
     PHASE5C_BY_ID.set(entry.definitionId, entry);
@@ -983,6 +1005,9 @@ for (const entry of FORMATION_LIFECYCLE_METADATA_PHASE5C_12) {
         PHASE5C_BY_ID.set(entry.historicalDefinitionId, entry);
     }
 }
+
+LIFECYCLE_BY_ID.set('combo_58', HISTORICAL_FD_P58_LIFECYCLE);
+LIFECYCLE_BY_DEF_ID.set('FD-P58', HISTORICAL_FD_P58_LIFECYCLE);
 
 for (const entry of FORMATION_LIFECYCLE_METADATA_PHASE5C_12) {
     if (!LIFECYCLE_BY_ID.has(entry.combinationId)) {
@@ -1009,6 +1034,6 @@ export function getPhase5cLifecycleMetadata(idOrDefinitionId) {
     return typeof idOrDefinitionId === 'string' ? (PHASE5C_BY_ID.get(idOrDefinitionId) ?? null) : null;
 }
 
-export function publicFormationLifecycleFor(formationId) {
-    return getFormationLifecycleMetadata(formationId)?.publicLifecycle ?? null;
+export function publicFormationLifecycleFor(idOrDefinitionId) {
+    return getFormationLifecycleMetadataByDefinitionId(idOrDefinitionId)?.publicLifecycle ?? null;
 }

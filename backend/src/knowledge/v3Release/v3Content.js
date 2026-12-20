@@ -49,12 +49,10 @@ export const REF001_COHORT_UNIT_IDS=Object.freeze(['P2:pha_quan:phu_the:2','P2:t
 export const PREPARED_PALACE_UNIT_IDS=Object.freeze(['P2:that_sat:thien_di:5']);
 // Tài Bạch batch 1 (tai-bach-batch1-cohort): two own-entry co-host units (Tử Vi + Thiên Phủ read from both entries), registered WITHHELD; each needs its own registered review.
 export const TAI_BACH_BATCH1_UNIT_IDS=Object.freeze(['P2:tu_vi:tai_bach:1','P2:thien_phu:tai_bach:1']);
-// Quan Lộc batch-1 co-host units (quan-loc-batch1-cohort). Registered WITHHELD: no review, approval or release exists for them.
+// Quan Lộc batch-1 registration (quan-loc-batch1-cohort). Publication is governed per record, not by cohort membership.
 export const QUAN_LOC_BATCH1_UNIT_IDS=Object.freeze(['P2:that_sat:quan_loc:1','P2:that_sat:quan_loc:2','P2:liem_trinh:quan_loc:1','P2:liem_trinh:quan_loc:2','P2:thai_am:quan_loc:1','P2:thai_duong:quan_loc:1','P2:tu_vi:quan_loc:1']);
-// Three units remain blocked from source/domain review (P2:liem_trinh:quan_loc:1 and P2:thai_am:quan_loc:1 fail CO-1/EX-1/R-GRADE;
-// P2:that_sat:quan_loc:1 stays blocked by OD-D1D6-P2-01 Q1c NO_REFERENT on reciprocal J2:742 vu_khuc 陷宮 in W2;
-// P2:tu_vi:quan_loc:1 is remediated by its r2 same-ID successor and still requires registered AI editorial review).
-// Blocked units stay registered WITHHELD: the published executor never executes them and no release may name them.
+// Liêm Trinh :1 remains source/domain-blocked. Phase 5D registers the Thất Sát :1 and Thái Âm :1
+// same-ID r2 successors as WITHHELD until genuine registered editorial review. Eligibility is not release.
 export const QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS=Object.freeze(['P2:liem_trinh:quan_loc:1']);
 // The only Quan Lộc batch-1 units that can ever be executed by the published runtime (still need a registered review to be released).
 export const QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS=Object.freeze(QUAN_LOC_BATCH1_UNIT_IDS.filter(id=>!QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS.includes(id)));
