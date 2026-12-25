@@ -17,7 +17,7 @@
   "scoring": "NONE",
   "baseOriginMainSha": "0dd9ba838ad013291384ea3d84c1ee8e3675185d",
   "readOnlyDependencyPr": 1108,
-  "readOnlyDependencyPrSha": "d6068abd99150cc1b3464ea09e171244d693c0d2",
+  "readOnlyDependencyPrSha": "0ed4b10d6f0044524eba8f38940eebd8ede68bde",
   "branch": "anti1/phase5d1-editorial-evidence-recovery",
   "auditorSessionId": "092c6feb-3a13-40ed-9691-6db9e6b4107f",
   "auditorModel": "gemini-4-carbon-high",
@@ -43,8 +43,8 @@
       "recommendedPost1108Fix": "Give FD-V38B its own distinct lifecycle spec instead of aliasing to FD-V38A; also audit FD-V12B/26B/34B/55B aliases.",
       "currentStatusBySnapshot": {
         "ORIGIN_MAIN": "OPEN",
-        "POST_PR1108": "OPEN",
-        "detail": "FD-V38B still aliased to broken FD-V38A at lifecycleEngine.js:3157-3162 & formationLifecycleMetadata.js:453-454."
+        "POST_PR1108": "FIXED_IN_0ED4B10D",
+        "detail": "Resolved in PR #1108 commit 0ed4b10d: independent per-definition B-variant lifecycle evaluation added for FD-V38B and 9 other B-variants across lifecycleEngine.js, formationLifecycleMetadata.js, and declarativePhaseCatalog.js; ADV-CE-01 FD-V38B evaluates FULLY_SATISFIED_THANH_CACH with anchors=[menh,quan_loc] and winner=null."
       }
     },
     {
@@ -112,8 +112,8 @@
       "recommendedPost1108Fix": "Sync FORMATION_READINESS_ROSTER and DEF_BY_KEY with SCOPE006_DEFINITION_PROFILES.",
       "currentStatusBySnapshot": {
         "ORIGIN_MAIN": "OPEN",
-        "POST_PR1108": "OPEN",
-        "detail": "FORMATION_READINESS_ROSTER in scope006FormationReadiness.js still lists stale {combo_32, combo_54, combo_59, combo_02, combo_16} and omits FORMATION_DEFINITIONS_PHASE5B_MING_W1."
+        "POST_PR1108": "FIXED_IN_0ED4B10D",
+        "detail": "Resolved in PR #1108 commit 0ed4b10d: scope006FormationReadiness.js adds SCOPE006_V2_ADDITIVE_ROSTER (5) and SCOPE006_V2_DEFINITION_ROSTER (29/29 exact parity with SCOPE006_DEFINITION_PROFILES including FD-V05A, FD-V11A, FD-V38B, W3-W1-COMBO_57, W3-W1-COMBO_58) while preserving historical Wave-4 Bucket A/B/C exports."
       }
     }
   ],

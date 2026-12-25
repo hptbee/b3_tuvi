@@ -17,11 +17,11 @@
   "scoring": "NONE",
   "baseOriginMainSha": "0dd9ba838ad013291384ea3d84c1ee8e3675185d",
   "readOnlyDependencyPr": 1108,
-  "readOnlyDependencyPrSha": "d6068abd99150cc1b3464ea09e171244d693c0d2",
+  "readOnlyDependencyPrSha": "0ed4b10d6f0044524eba8f38940eebd8ede68bde",
   "branch": "anti1/phase5d1-editorial-evidence-recovery",
   "policy": "b3-release-policy/3",
   "rubricVersion": "b3-ai-editorial-rubric/1",
-  "targetSnapshotPr1108Sha": "d6068abd99150cc1b3464ea09e171244d693c0d2",
+  "targetSnapshotPr1108Sha": "0ed4b10d6f0044524eba8f38940eebd8ede68bde",
   "authorReviewerSeparation": "10 fresh independent 1-unit-per-session Gemini Carbon (High) research subagents; zero #1108 pre-review notes provided; zero edits to #1108 ledgers or v3-release.v1.json.",
   "summaryCounts": {
     "totalReviewed": 10,
@@ -813,7 +813,7 @@
     "status": "OWNER_VERIFICATION_REQUIRED_BEFORE_LEDGER_RECORDING",
     "policyRef": "docs/tuvi/RELEASE_GOVERNANCE_V2.md#L279-L283",
     "delegationRef": "docs/planning/adoption/OD-REV-DEFAULT-AGY-01.decision.md",
-    "pr1108ContentDigestParityAtHead": "d6068abd99150cc1b3464ea09e171244d693c0d2",
+    "pr1108ContentDigestParityAtHead": "0ed4b10d6f0044524eba8f38940eebd8ede68bde",
     "pr1108ContentDigestsMatched": "10/10",
     "apiRequestIdStatus": "NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME",
     "historicalCarbonHighReportsWithApiRequestIdOnMain": "0/1400",
@@ -832,7 +832,7 @@
       "0/1,400 carbon-high-editorial and 0/1,657 total V3 reports on origin/main carrying a req_* API request token"
     ],
     "CROSS_BRANCH_VERIFIED_OUTSIDE_ORIGIN_MAIN": [
-      "10/10 contentDigest parity against PR #1108 phase5d-reconciliation.v1.json at d6068abd99150cc1b3464ea09e171244d693c0d2 (verified via git fetch; not loaded by verify.mjs when running on origin/main)"
+      "10/10 contentDigest parity against PR #1108 phase5d-reconciliation.v1.json at 0ed4b10d6f0044524eba8f38940eebd8ede68bde (verified via git fetch; not loaded by verify.mjs when running on origin/main)"
     ],
     "HOST_TRANSCRIPT_REPORTED": [
       "parentConversationId, reviewerSessionId, parentInvokeStepIndex, parentDeliveryStepIndex",

@@ -17,7 +17,7 @@
   "scoring": "NONE",
   "baseOriginMainSha": "0dd9ba838ad013291384ea3d84c1ee8e3675185d",
   "readOnlyDependencyPr": 1108,
-  "readOnlyDependencyPrSha": "d6068abd99150cc1b3464ea09e171244d693c0d2",
+  "readOnlyDependencyPrSha": "0ed4b10d6f0044524eba8f38940eebd8ede68bde",
   "branch": "anti1/phase5d1-editorial-evidence-recovery",
   "independentSessionLog": {
     "ws1_editorialReviewers10": [
@@ -202,28 +202,28 @@
   "packageArtifacts": [
     {
       "rel": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/ws1-editorial-clearance.v1.json",
-      "sha256": "c4fdf8bbeb22f102e073e9e2e19430be2f9ca8f75758902734709fd8b04c1bc1",
+      "sha256": "2aa1e2f2689e91c1706206aff0b598b2feb1f803a769d471110d779b9a109d69",
       "bytes": 38997
     },
     {
       "rel": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/ws2-wave2-f5-s1-review.v1.json",
-      "sha256": "b4ed29d2659aae6028373b0e81dea5d8064c9d260a11c0dcc620de0cb91c295a",
+      "sha256": "0b60f4c15d0c0a8e429903d06d861a42b28ed7b6b74e495f268d3531f486b0e1",
       "bytes": 9811
     },
     {
       "rel": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/ws3-major5-classical-research.v1.json",
-      "sha256": "74317d94bc3cb48c187ac2fce2e2e298e1e9fb2456c3f727f6f685ad4150e68b",
+      "sha256": "f707705eeaf40295da7376d741a6c3e503d270d1bc43e6c4544f98788c4cde53",
       "bytes": 29384
     },
     {
       "rel": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/ws4-supporting34-source-recovery.v1.json",
-      "sha256": "37c1250afd9493b447cf43e671c94dd034b94750533c1b9096fac3a8899314ba",
+      "sha256": "a4a437ee19f16a2f4cd2a6ee039982f9cb76a1f0971df1a8c0ac9636b6b09bdc",
       "bytes": 64178
     },
     {
       "rel": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/ws5-formations-and-lifecycle-audit.v1.json",
-      "sha256": "66539ca61255d4948b5b7200be025e996de97080c177edfe3446126ad3e18048",
-      "bytes": 61888
+      "sha256": "e4cee86c2f1cb3137bf847421a0e1e485956c2edecf4d34f47114626fff73c6b",
+      "bytes": 62270
     },
     {
       "rel": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/staged-editorial-reviews/v3u-UDI6aHV1X2JhdDptZW5oOjI-83a1fe883c29.json",
@@ -277,13 +277,13 @@
     },
     {
       "rel": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/bug4-source-attribution-remediation.v1.json",
-      "sha256": "1350df1612ac4e033e0263987a69c6c68731e882c7fa67116235514f39f41e50",
+      "sha256": "43c725e5aa657f04e544ed5c90e632d81bd6171e6d4ea7ada2c276ce345002ed",
       "bytes": 46451
     },
     {
       "rel": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/cross-pr-reconciliation.v1.json",
-      "sha256": "09790f9900efbd779e928225c413ffa871324797d3c4ed47936df12993848258",
-      "bytes": 5087
+      "sha256": "49cad84a0ed94b8f18a42cdeb43a02dfdf107256f3a44618d13fc0789edaf785",
+      "bytes": 5382
     }
   ],
   "supportedRepoSnapshots": {
@@ -304,16 +304,16 @@
     },
     "POST_PR1108": {
       "snapshotId": "POST_PR1108",
-      "commitSha": "d6068abd99150cc1b3464ea09e171244d693c0d2",
-      "description": "Clean PR #1108 HEAD including F07 (combo_05 Q-19.5/anchors), F08 (dingfu-02 parity), and F09 (M6 linkage evidence).",
+      "commitSha": "0ed4b10d6f0044524eba8f38940eebd8ede68bde",
+      "description": "Clean PR #1108 HEAD including F07 (combo_05 Q-19.5/anchors), F08 (dingfu-02 parity), F09 (M6 linkage trust boundary), BUG-1 (B-variant lifecycle evaluation), and BUG-5 (Scope-006 v2 readiness roster).",
       "files": {
         "docs/engineering/release-preparation/phase4-deep-star-palace-reassessment/phase4-derived-cell-reassessment.v1.json": "d2b8828834fe8c87f0e620993a603e6d6bdfe59c7780158068131ea2592795cd",
         "backend/src/knowledge/v3Release/v3-release.v1.json": "b4faf5b7a1526a962e28d309c5f506c9c5562db6760fa92a892e602ca77a6b90",
-        "backend/src/knowledge/semantics/formationsV3/lifecycleEngine.js": "b9517737cc6e9d9ad2c02f465bd18accc37b98bca203de2e03822a8e2323d09b",
-        "backend/src/knowledge/semantics/formationsV3/formationLifecycleMetadata.js": "177a404593b02fd913f8148b446adcd0d470770a2e97ac155dd07c5c5cf4bc6c",
-        "backend/src/knowledge/semantics/formationsV3/scope006FormationReadiness.js": "65241e9e7a4bcd9c25a4b6cc3d393aa25c1819e328cca62b9d48a6d92bda6af1",
+        "backend/src/knowledge/semantics/formationsV3/lifecycleEngine.js": "b2966b00e5a17366821633b8a34f7cbf7a75bbcfb6e9462ced8eb32029bcd6af",
+        "backend/src/knowledge/semantics/formationsV3/formationLifecycleMetadata.js": "5d8da504e4fdc45553ea12e72badb420970a79b741476a297e848873ed7a1a23",
+        "backend/src/knowledge/semantics/formationsV3/scope006FormationReadiness.js": "f2d17484a20785df66cdff2ee3d7044b1138855bd9d692c57ffe9b1da8d96608",
         "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js": "fc8d61e9bb41226672883960b741b1aacf0f3c56c7343015c4285b84676a86cb",
-        "backend/private/formationsV3Ext/declarativePhaseCatalog.js": "04dc16bbc0620ec11742fc6d1427ec940b46964f469e01de8db0de2e411dba39"
+        "backend/private/formationsV3Ext/declarativePhaseCatalog.js": "12a721011af77ad687f0e9d833fbcb44a2f842206344398eeb10cf4ecc8f0118"
       },
       "phase4DerivedCellsSliceCanonicalSha256": "99ce198fa0abe94a58bfa24bf560b24d83d9fbd549ec6074c5aac5b9af55fa9a"
     }

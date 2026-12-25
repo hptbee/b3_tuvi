@@ -75,11 +75,11 @@ const CANONICAL_SUPPORTED_SNAPSHOT_FILES = Object.freeze({
   POST_PR1108: Object.freeze({
     'docs/engineering/release-preparation/phase4-deep-star-palace-reassessment/phase4-derived-cell-reassessment.v1.json': 'd2b8828834fe8c87f0e620993a603e6d6bdfe59c7780158068131ea2592795cd',
     'backend/src/knowledge/v3Release/v3-release.v1.json': 'b4faf5b7a1526a962e28d309c5f506c9c5562db6760fa92a892e602ca77a6b90',
-    'backend/src/knowledge/semantics/formationsV3/lifecycleEngine.js': 'b9517737cc6e9d9ad2c02f465bd18accc37b98bca203de2e03822a8e2323d09b',
-    'backend/src/knowledge/semantics/formationsV3/formationLifecycleMetadata.js': '177a404593b02fd913f8148b446adcd0d470770a2e97ac155dd07c5c5cf4bc6c',
-    'backend/src/knowledge/semantics/formationsV3/scope006FormationReadiness.js': '65241e9e7a4bcd9c25a4b6cc3d393aa25c1819e328cca62b9d48a6d92bda6af1',
+    'backend/src/knowledge/semantics/formationsV3/lifecycleEngine.js': 'b2966b00e5a17366821633b8a34f7cbf7a75bbcfb6e9462ced8eb32029bcd6af',
+    'backend/src/knowledge/semantics/formationsV3/formationLifecycleMetadata.js': '5d8da504e4fdc45553ea12e72badb420970a79b741476a297e848873ed7a1a23',
+    'backend/src/knowledge/semantics/formationsV3/scope006FormationReadiness.js': 'f2d17484a20785df66cdff2ee3d7044b1138855bd9d692c57ffe9b1da8d96608',
     'backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js': 'fc8d61e9bb41226672883960b741b1aacf0f3c56c7343015c4285b84676a86cb',
-    'backend/private/formationsV3Ext/declarativePhaseCatalog.js': '04dc16bbc0620ec11742fc6d1427ec940b46964f469e01de8db0de2e411dba39',
+    'backend/private/formationsV3Ext/declarativePhaseCatalog.js': '12a721011af77ad687f0e9d833fbcb44a2f842206344398eeb10cf4ecc8f0118',
   }),
 });
 
@@ -897,7 +897,7 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
   const allFormationIds = new Set([...allFormationDefs.values()].map((d) => d.formationId));
   const validLcStates = new Set(lcStates);
 
-  // On POST_PR1108, verify declarativePhaseCatalog F07/F08 anchors, combo_19 breaker & rescue invariants independently
+  // On POST_PR1108, verify declarativePhaseCatalog F07/F08 anchors, combo_19 breaker, BUG-1 B-variant & BUG-5 roster invariants independently
   if (snapshotId === 'POST_PR1108') {
     const dpcText = readRootText('backend/private/formationsV3Ext/declarativePhaseCatalog.js');
     if (
@@ -906,6 +906,15 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
       !dpcText.includes("predicateId: 'combo_19:breaker_companion_q3_t1_ma'")
     ) {
       throw new Error('WS5_DPC_POST_PR1108_INVARIANT_BROKEN');
+    }
+    const readinessText = readRootText('backend/src/knowledge/semantics/formationsV3/scope006FormationReadiness.js');
+    if (
+      !readinessText.includes('SCOPE006_V2_DEFINITION_ROSTER') ||
+      !readinessText.includes('W3-W1-COMBO_57') ||
+      !readinessText.includes('W3-W1-COMBO_58') ||
+      !readinessText.includes('FD-V38B')
+    ) {
+      throw new Error('WS5_BUG5_POST_PR1108_ROSTER_INVARIANT_BROKEN');
     }
   }
 
@@ -1074,6 +1083,17 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
       .sort();
     if (JSON.stringify(actualTrackedPreds) !== JSON.stringify([...exp.requiredMissingPredicates].sort())) {
       throw new Error(`WS5_ADV_MISSING_PREDICATE_MISMATCH:${ce.id}:${snapshotId}`);
+    }
+    if (snapshotId === 'POST_PR1108' && ce.id === 'ADV-CE-01') {
+      const dyn38b = evalDynLC('FD-V38B', res.normalizedChart);
+      if (
+        !dyn38b?.found ||
+        dyn38b.definitionId !== 'FD-V38B' ||
+        dyn38b.canonicalLifecycle?.primaryLifecycleState !== 'FULLY_SATISFIED_THANH_CACH' ||
+        JSON.stringify(dyn38b.anchors || []) !== JSON.stringify(['menh', 'quan_loc'])
+      ) {
+        throw new Error('WS5_BUG1_POST_PR1108_FD_V38B_INVARIANT_BROKEN');
+      }
     }
     advLifecycleVerified += 1;
   }

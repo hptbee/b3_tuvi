@@ -17,7 +17,7 @@
   "scoring": "NONE",
   "baseOriginMainSha": "0dd9ba838ad013291384ea3d84c1ee8e3675185d",
   "readOnlyDependencyPr": 1108,
-  "readOnlyDependencyPrSha": "d6068abd99150cc1b3464ea09e171244d693c0d2",
+  "readOnlyDependencyPrSha": "0ed4b10d6f0044524eba8f38940eebd8ede68bde",
   "branch": "anti1/phase5d1-editorial-evidence-recovery",
   "auditorSessionId": "cb851c93-b2ef-4841-87bc-3609886db3a4",
   "findingsMatrix": [
@@ -25,7 +25,7 @@
       "id": "F10",
       "originMainStatus": "MITIGATED_EXACT_DUAL_SNAPSHOT",
       "postPr1108Status": "MITIGATED_EXACT_DUAL_SNAPSHOT",
-      "evidence": "evidence-manifest.v1.json supportedRepoSnapshots pins all 7 snapshot files for ORIGIN_MAIN (0dd9ba83) and POST_PR1108 (d6068abd) plus invariant 810-cell canonical slice SHA-256."
+      "evidence": "evidence-manifest.v1.json supportedRepoSnapshots pins all 7 snapshot files for ORIGIN_MAIN (0dd9ba83) and POST_PR1108 (0ed4b10d) plus invariant 810-cell canonical slice SHA-256."
     },
     {
       "id": "F11",
@@ -37,7 +37,7 @@
       "id": "F12",
       "originMainStatus": "HARDENED_OWNER_GATE_PENDING",
       "postPr1108Status": "HARDENED_OWNER_GATE_PENDING",
-      "evidence": "10/10 digests match #1108 d6068abd. Global 18-ID uniqueness, strict isolatedReadBasenames, transcript SHA-256/step receipts, and epistemic separation enforced. Corrected legacy 177 figure to prose-only (0/1,657 V3 reports contain req_* tokens). OWNER_VERIFICATION_REQUIRED_BEFORE_LEDGER_RECORDING remains mandatory."
+      "evidence": "10/10 digests match #1108 0ed4b10d. Global 20-ID uniqueness, strict isolatedReadBasenames, transcript SHA-256/step receipts, and epistemic separation enforced. Corrected legacy 177 figure to prose-only (0/1,657 V3 reports contain req_* tokens). OWNER_VERIFICATION_REQUIRED_BEFORE_LEDGER_RECORDING remains mandatory."
     },
     {
       "id": "F13",
@@ -57,8 +57,8 @@
       "id": "BUG-1",
       "target": "combo_38 (FD-V38B aliased to broken FD-V38A)",
       "originMainStatus": "OPEN",
-      "postPr1108Status": "OPEN",
-      "ownerOrNextAction": "Dedicated #1108/follow-up runtime PR separating FD-V38B lifecycle spec + Owner ruling on PROOF-09."
+      "postPr1108Status": "FIXED_IN_0ED4B10D",
+      "ownerOrNextAction": "Resolved in PR #1108 commit 0ed4b10d (independent per-definition B-variant lifecycle evaluation across FD-V38B and 9 other B-variants; ADV-CE-01 FD-V38B evaluates FULLY_SATISFIED_THANH_CACH with winner: null). Owner ruling on PROOF-09 remains pending."
     },
     {
       "id": "BUG-2",
@@ -92,11 +92,11 @@
       "id": "BUG-5",
       "target": "FORMATION_READINESS_ROSTER Wave-4 mismatch",
       "originMainStatus": "OPEN",
-      "postPr1108Status": "OPEN",
-      "ownerOrNextAction": "Dedicated runtime PR updating scope006FormationReadiness.js roster & importing FORMATION_DEFINITIONS_PHASE5B_MING_W1."
+      "postPr1108Status": "FIXED_IN_0ED4B10D",
+      "ownerOrNextAction": "Resolved in PR #1108 commit 0ed4b10d (SCOPE006_V2_DEFINITION_ROSTER 29/29 exact parity with SCOPE006_DEFINITION_PROFILES including FD-V05A, FD-V11A, FD-V38B, W3-W1-COMBO_57, W3-W1-COMBO_58 while preserving historical Wave-4 exports)."
     }
   ],
-  "ws1ContentDigestsVerifiedAtPr1108Sha": "d6068abd99150cc1b3464ea09e171244d693c0d2",
+  "ws1ContentDigestsVerifiedAtPr1108Sha": "0ed4b10d6f0044524eba8f38940eebd8ede68bde",
   "ws1ContentDigestsParity": "10/10",
   "zeroFileOverlapWithPr1108": true
 }
