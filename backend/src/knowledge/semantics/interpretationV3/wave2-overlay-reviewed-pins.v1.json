@@ -1,0 +1,124 @@
+{
+  "schema": "b3.wave2-overlay-reviewed-pins/1",
+  "about": "Separate offline reviewed overlay pins for Wave 2 F5+F5-S1 (CSI-v1-tu_vi-menh-17). Keeps reviewed-registry-pins.v1.json, wave2-overlay-successors.v1.json, wave2Reconciliation.js, and unmerged baseline conventions untouched. Strictly INERT / WITHHELD; zero unauthorized activation or release.",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "ownerAuthorized": false,
+  "releaseAuthorized": false,
+  "isPermissionToPublish": false,
+  "claimedReleasedDelta": 0,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "winner": null,
+  "netting": false,
+  "scoring": "NONE",
+  "baseline": "1577830bb6c42d7671c57f447c11ad8f5929f086",
+  "unmergedBaselineRegistries": {
+    "conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+    "relations": "348a8fe9eca99d2d8a74bab2fa842bdb94c860c2453a3d83311c4864548b5708",
+    "sources": "1efb3a54f7d62ff86ed894073c3ee18d4bc870ee923f921c40141ab9ea14828c"
+  },
+  "frozenPredecessors": {
+    "wave2OverlaySuccessors": {
+      "path": "backend/src/knowledge/semantics/interpretationV3/wave2-overlay-successors.v1.json",
+      "lfSha256": "517a660b6d02a6c58709b756a7b48de41504e8c9d35125329012a6936546cefa"
+    },
+    "reviewedRegistryPins": {
+      "path": "backend/src/knowledge/semantics/interpretationV3/reviewed-registry-pins.v1.json",
+      "lfSha256": "344060df856cf3a73b624e9706bfa48eea2baee8ae57b222796e28452b1b426d"
+    },
+    "wave2Reconciliation": {
+      "path": "backend/src/knowledge/semantics/interpretationV3/wave2Reconciliation.js",
+      "lfSha256": "9121113808eff78574ea4cc87d3e3bcd2491c10c26cfb820584611d4cc484add"
+    },
+    "migrationInventory": {
+      "path": "docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/migration-inventory.json",
+      "lfSha256": "5241949212a63104d2318e58c176dc63cc0b2167f7abfbab684f88bcc0e4e013"
+    },
+    "specs": {
+      "path": "docs/knowledge/research/contextual-stars-v2/SPECS.json",
+      "lfSha256": "6184a40ef71997fdb294ec1ee1e820f8f5677dec136f1de29edaa7842444ac0a"
+    },
+    "nodeOrigins": {
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/node-origins.json",
+      "lfSha256": "cddcc2737a3f94d54463f73199a7289f56bbcf3628c6df20fec165c9b31c230f"
+    },
+    "migrationRegister": {
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/migration-register.json",
+      "lfSha256": "33c8f16a3f07a34115d9881db6d4845909262018ec59890b80e24dd754a19ca8"
+    },
+    "conventions": {
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+      "lfSha256": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe"
+    },
+    "relations": {
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+      "lfSha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362"
+    },
+    "derivedJuan2": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "lfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    }
+  },
+  "overlays": {
+    "F5-S1": {
+      "overlayId": "F5-S1",
+      "supersedes": "F5",
+      "candidateId": "CSI-v1-tu_vi-menh-17",
+      "baseOverlayDigest": "07b77e10e1b5b24150e2b658c4438bb31cc1fdf1888516c27706a9e8b2b8728b",
+      "successorDigest": "1f37d6786a9e1aaf72f35100f5bfb7cbf2c09a07ae591b934fab645d7f3b2ed8",
+      "reviewReportRef": {
+        "path": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/ws2-wave2-f5-s1-review.v1.json",
+        "lfSha256": "0b60f4c15d0c0a8e429903d06d861a42b28ed7b6b74e495f268d3531f486b0e1",
+        "verdict": "VALID_PENDING_GOVERNED_ACTIVATION",
+        "reviewerModel": "gemini-4-carbon-high",
+        "reviewerSessionId": "e71497c0-7f9d-499c-a09c-655ca059c178"
+      },
+      "sourceSpans": {
+        "j2_135": {
+          "source": "J2",
+          "line": 135,
+          "lfSha256": "051613a79aabc887c7c7fcfb5ff1a26626991189848046b1a05d13d51cd7b5bb",
+          "role": "condition"
+        },
+        "j2_137": {
+          "source": "J2",
+          "line": 137,
+          "lfSha256": "12d204d9d9d95c34be2f0baa805b2f64a05bf653d3c1c2a56e679351737448b4",
+          "role": "primary"
+        }
+      },
+      "baselinePins": {
+        "unit": "b1dd486bb7e194b66b3d3e870e42eb6bf58ed63da659d915692a8ca0d3aab341",
+        "register": "981a21afb0c4e905de4f0eeb98b24531c758bc2d13fea6511f8451098381d912"
+      },
+      "overlayPins": {
+        "unit": "dfbee38ea78c8d9e57f215210911834c5ae80f7b8dea63437a399836b820857b",
+        "register": "5bccd2229fcc194bc77c223635c47931a22e4a1d3f2e17b3d180aef634fd5ac3"
+      },
+      "nonPromotionGuard": {
+        "disposition": "BLOCKED",
+        "migrationDisposition": "BLOCKED_SOURCE_OR_DOMAIN",
+        "requiredBlockers": [
+          "SPEC_ONLY_NOT_EVALUABLE"
+        ],
+        "inProfile": false,
+        "editorialRelease": "WITHHELD",
+        "claimedReleasedDelta": 0,
+        "openDisputes": [
+          "DSP-10",
+          "DSP-58"
+        ],
+        "openOperands": [
+          "RU.ERSHA"
+        ],
+        "longevityPolicyConstraint": "Rule G (no certain mortality prediction) + OD-INTERP-02 (no euphemism)"
+      }
+    }
+  },
+  "pinsDigest": "aa5381e7fa2975b9139b49b50ce41594aa7a14265a2ea78f699f3de1a2761c65"
+}
