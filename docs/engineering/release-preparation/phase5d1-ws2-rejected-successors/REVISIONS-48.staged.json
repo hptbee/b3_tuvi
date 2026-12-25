@@ -1,0 +1,230 @@
+{
+  "schema": "b3.v3-editorial-revisions/1",
+  "libraryId": "v3-interpretation-units",
+  "policy": "b3-release-policy/3",
+  "revisions": [
+    {
+      "starId": "v3u-UDI6aHV1X2JhdDptZW5oOjM",
+      "baseDigest": "f01958210a0521847122f3e704a7b6fb44ede61128c878320c72ab7ade6a50cd",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6aHV1X2JhdDptZW5oOjM-f01958210a05.json",
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, ca quyết Hữu Bật nhập nam mệnh), khi Hữu Bật thủ cung Mệnh ở nam mệnh và tam phương tụ hội từ hai sao trở lên trong nhóm Kình Dương, Đà La, Địa Không, Địa Kiếp thì sách cổ luận tuy mang bệnh tật nhưng nhờ đó tránh được tai họa hung hiểm.",
+          "Vế đầu trong cùng câu thơ nói về sát tinh tụ hội thì chủ về tầm thường hiện chưa được mã hóa tự động do không xác định rõ tập hợp sát tinh và thiếu phạm vi cung tường minh."
+        ],
+        "conditionVi": "Hữu Bật tọa thủ tại cung Mệnh trên lá số nam mệnh, đồng thời có từ hai sao trở lên thuộc nhóm Kình Dương, Đà La, Địa Không, Địa Kiếp nằm trong tam hợp cung Mệnh (bản cung Mệnh và hai cung tam hợp). Nếu chỉ có đúng một sao trong bốn sao này ở tam hợp thì giữ ở trạng thái chưa xác định.",
+        "exclusionVi": "Không kích hoạt nếu không có sao nào trong bộ Kình Dương, Đà La, Địa Không, Địa Kiếp ở tam hợp cung Mệnh (kể cả khi chỉ xuất hiện ở đối cung); vế trước về sát tinh tụ hội chung trong cùng câu thơ được giữ ở trạng thái chưa xác định.",
+        "cautionVi": "Đây là lời ca quyết truyền thống trong sách cổ dành cho nam mệnh, mang tính tham khảo biểu trưng và tuyệt đối không phải chẩn đoán hay dự báo y khoa.",
+        "detailVi": "Ứng dụng tách riêng vế sau có phạm vi tam phương tường minh (Kình Dương, Đà La, Địa Không, Địa Kiếp tụ hội ở tam hợp) khỏi vế đầu sát tinh tụ hội không nêu tên sao hay phạm vi cung cụ thể. Khi có ít nhất hai sao trong bốn sao này ở tam hợp, ứng dụng kích hoạt vế luận tuy mang bệnh tật nhưng nhờ đó tránh được tai họa hung hiểm.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng cho lá số nam mệnh khi Hữu Bật thủ cung Mệnh và tam hợp hội đủ từ hai sao trở lên trong nhóm Kình Dương, Đà La, Địa Không, Địa Kiếp. Ý nghĩa chung của sao Hữu Bật xem tại mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, mục Hữu Bật (ca quyết nhập nam mệnh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "98f3cd2cbc9789913e0f5084686371e18d8b4bb2dc907edc1aaa6d202d82c45e",
+          "sourceIds": [
+            "TT3-HUU_BAT-MENH-L431-CLAUSE",
+            "TT3-HUU_BAT-MENH-CONTEXT",
+            "EXPLICIT-EXP4-UNITS",
+            "DECISION-RECORD:SUPCTX-S4",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "a5b4b49f19ebbd82301408ba8bd3f8d0a09621a0e6ba9435774c2f3f39a51df7",
+          "sourceIds": [
+            "TT3-HUU_BAT-MENH-L431-CLAUSE",
+            "TT3-HUU_BAT-MENH-CONTEXT",
+            "EXPLICIT-EXP4-UNITS",
+            "DECISION-RECORD:SUPCTX-S4",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "f599355c1c2803fac9337cf9cd4296a792ad4dca9b650047e86e550c4fb5f1db",
+          "sourceIds": [
+            "TT3-HUU_BAT-MENH-L431-CLAUSE",
+            "TT3-HUU_BAT-MENH-CONTEXT",
+            "EXPLICIT-EXP4-UNITS",
+            "DECISION-RECORD:SUPCTX-S4",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "20d85b46cb13d9dd7ca4a682c64ed2c35643501b9b07db9592994f7d3bb193b2",
+          "sourceIds": [
+            "TT3-HUU_BAT-MENH-L431-CLAUSE",
+            "TT3-HUU_BAT-MENH-CONTEXT",
+            "EXPLICIT-EXP4-UNITS",
+            "DECISION-RECORD:SUPCTX-S4",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "46ca353c99aef946270fedd248a008a0a311627eca33ddc497853eb4e88ae471",
+          "sourceIds": [
+            "TT3-HUU_BAT-MENH-L431-CLAUSE",
+            "TT3-HUU_BAT-MENH-CONTEXT",
+            "EXPLICIT-EXP4-UNITS",
+            "DECISION-RECORD:SUPCTX-S4",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "d26ffa36ae68783ab81d8aec0432f78849ffa484713eea563893ca4e3e2f73af",
+          "sourceIds": [
+            "TT3-HUU_BAT-MENH-L431-CLAUSE",
+            "TT3-HUU_BAT-MENH-CONTEXT",
+            "EXPLICIT-EXP4-UNITS",
+            "DECISION-RECORD:SUPCTX-S4",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "2e1e11c5b983b7dbbf121454ae18a0d09c22b90dc14d0424f99ea59556b5521f",
+          "sourceIds": [
+            "TT3-HUU_BAT-MENH-L431-CLAUSE",
+            "TT3-HUU_BAT-MENH-CONTEXT",
+            "EXPLICIT-EXP4-UNITS",
+            "DECISION-RECORD:SUPCTX-S4",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "TT3-HUU_BAT-MENH-L431-CLAUSE",
+            "TT3-HUU_BAT-MENH-CONTEXT",
+            "EXPLICIT-EXP4-UNITS",
+            "DECISION-RECORD:SUPCTX-S4",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        }
+      ],
+      "rationale": "Remediate all 4 carbon-high-editorial findings on P2:huu_bat:menh:3 (f01958210a05): remove invented \"nhẹ\" severity cap and unsupported \"hoặc thương tật\" from paragraphs[0] and detailVi to preserve unsoftened J2:431 帶疾 (OD-INTERP-02), widen narrowed \"công danh tầm thường\" back to general 主常庸 (\"sát tinh tụ hội thì chủ về tầm thường\") in paragraphs[1], fix \"tai họa kích hoạt\" attachment ambiguity in detailVi and align it with paragraphs[0], and recompute sentenceMap sha256 digests. Note: frozen definition.lineage.unit.gloss in explicit-exp4-units.json is immutable pre-revision research metadata never served to readers."
+    },
+    {
+      "starId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI4",
+      "baseDigest": "55f913b6ff83118ca8313f9eb0a4324ea0219b8f4211b9a15ddcef1d7bba5cdd",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI4-55f913b6ff83.json",
+      "editorial": {
+        "paragraphs": [
+          "Bảng các cung trong mục sao Phá Quân ghi: Phá Quân ở cung Tý hoặc cung Ngọ là miếu địa; người sinh năm Bính hoặc năm Mậu thì chủ khốn, tức chủ về khốn khó, vất vả. Theo sách, đây là lời bất lợi dù sao tọa ở đất nhập miếu."
+        ],
+        "conditionVi": "Lời này xét khi Phá Quân tọa thủ tại cung Mệnh ở Tý hoặc Ngọ và thiên can năm sinh là Bính hoặc Mậu. Nhãn nhập miếu trong dòng bảng được đọc là nhãn vị trí của Tý Ngọ; việc nhãn độ sáng có đồng thời là điều kiện bắt buộc hay không vẫn là điểm còn mở. Câu không nêu điều kiện giới tính hay Tứ Hóa.",
+        "exclusionVi": "Dòng bảng này không nêu trường hợp loại trừ nào. Tuy vậy, trên lá số thực tế tại Tý Ngọ, nhiều bài ca trong cùng mục sao Phá Quân đưa ra lời thuận lợi trái ngược trực tiếp với chủ khốn (như bài ca nữ mệnh Tý Ngọ phúc thọ xương, bài ca nam mệnh nhập miếu anh hùng, hay bài ca nam mệnh Tý Ngọ hội Văn Xương, Tả Phụ, Hữu Bật); đồng thời cũng có các lời bất lợi nặng hơn cho câu Bính Mậu Dần ở Tý Ngọ (phạm vi chữ Dần còn mở giữa trụ năm Bính Dần hoặc Mậu Dần, thiên can Bính hoặc Mậu, hay đọc song song can Bính, can Mậu hoặc chi năm Dần), cho trường hợp Văn Khúc đồng độ, hoặc cho bài ca nam mệnh khi Phá Quân ở cung Thân (trường hợp Thân cư Mệnh) hội Liêm Trinh cùng Hỏa Tinh, Kình Dương, Đà La.",
+        "cautionVi": "Đây là nhận định truyền thống mang sắc thái bất lợi; sách không nói rõ khốn khó ở phương diện nào, mức độ hay thời điểm, và hoàn toàn không phải lời dự đoán tất định về đời sống, sức khỏe hay vận hạn cá nhân.",
+        "detailVi": "Dòng này thuộc bảng các cung mục sao Phá Quân quyển 2; trước đó ngay trong cùng dòng chép người sinh năm Đinh, Kỷ, Quý được phúc dày. Ngoài ra, đoạn văn xuôi đầu mục còn có câu bất lợi nặng hơn ghi rằng người tuổi Bính, Mậu, Dần lập Mệnh ở Tý Ngọ thì cô đơn, tàn tật, giàu sang không lâu và yểu thọ (phạm vi chữ Dần trong câu gốc vẫn còn mở giữa ba cách hiểu: trụ năm Bính Dần hoặc Mậu Dần, thiên can Bính hoặc Mậu, hay đọc song song can Bính, can Mậu hoặc chi năm Dần). Đồng thời trong các bài ca nam nữ cuối mục, cùng vị trí Tý Ngọ nhập miếu lại có lời khen rất tốt cho cả nam và nữ.",
+        "relationNoticeVi": "Cần đối chiếu trực diện các câu trái chiều và cùng chiều trong mục: trái chiều thuận lợi gồm câu nữ mệnh Tý Ngọ nhập miếu (phúc thọ xương, tính có năng lực, vượng phu ích tử, danh tiếng thơm), câu nam mệnh nhập miếu (anh hùng khó đương, làm thượng tướng hoặc người thường giàu đủ ruộng vườn) và câu nam mệnh Tý Ngọ hội Văn Xương, Tả Phụ, Hữu Bật (tài bạch dồi dào, lộc quan rạng rỡ); cùng chiều bất lợi nặng hơn có câu Bính Mậu Dần lập Mệnh ở Tý Ngọ với phạm vi chữ Dần còn mở (cô đơn, tàn tật, giàu sang không lâu, yểu thọ), câu Văn Khúc đồng độ (kẻ sĩ nghèo, vào đất Thủy tàn tật, giàu không lâu, yểu thọ), và bài ca nam mệnh khi Phá Quân ở cung Thân hội Liêm Trinh cùng Hỏa Tinh, Kình Dương, Đà La (thương tàn hoặc thọ yểu, chỉ hợp tăng đạo); ngoài ra còn có hai câu mở đầu mang tính cảnh báo chung cho nam mệnh (Phá Quân là sao khó đương đầu) và nữ mệnh (không ưa gặp Phá Quân), tách riêng khỏi các vế bất lợi nặng hơn khi rơi vào đất hãm gia sát. Hệ thống không chọn bên thắng mà trình bày song song các câu có hiệu lực.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Phá Quân, bảng các cung dòng Tý Ngọ cùng đoạn văn xuôi và các bài ca nam nữ.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "da8840c7472dee2cea513ea516b860aa40cf76c7e118186c6cb4491f987eb4b5",
+          "sourceIds": [
+            "J2-366",
+            "J2-369",
+            "UNITS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "93c52dd69d41bb0bace73cf3dec937faacfca311c120fbf52c5743a8b60c79f0",
+          "sourceIds": [
+            "J2-369",
+            "UNITS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "24c9508813ead3241c118d50f1511a4b1a4570d48ab5e004edaf722cdf8026db",
+          "sourceIds": [
+            "J2-367",
+            "J2-369",
+            "J2-376",
+            "J2-377",
+            "J2-379",
+            "J2-381",
+            "UNITS",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "f25d64b8e1e17f576815b779c39ea9cb9d13759df46762060639a454bf45b459",
+          "sourceIds": [
+            "J2-369",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "8c238d3117ddeb234ec84944b9a324ab31ce0aad57119d08642b433e9d1a9640",
+          "sourceIds": [
+            "J2-366",
+            "J2-367",
+            "UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY",
+            "J2-369",
+            "J2-376",
+            "J2-377",
+            "J2-381"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "797577f0967e8586bcda3ff70174f9b7dba4c9861bbf11327849e922f21a7e51",
+          "sourceIds": [
+            "J2-367",
+            "J2-369",
+            "J2-376",
+            "J2-377",
+            "J2-378",
+            "J2-379",
+            "J2-381",
+            "J2-382",
+            "UNITS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "420dbe07a23373582cc738285062c7d024df79e963e7aff05d5faca52743d949",
+          "sourceIds": [
+            "J2-366",
+            "J2-367",
+            "J2-369",
+            "J2-376",
+            "J2-377",
+            "J2-378",
+            "J2-379",
+            "J2-381",
+            "J2-382"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "UNITS",
+            "W1A-EVIDENCE"
+          ]
+        }
+      ],
+      "rationale": "Remediate all 9 carbon-high-editorial findings on P2M3:pha_quan:menh:28 (55f913b6ff83): qualify open syntactic scope of J2-367 丙戊寅生人 across all 3 readings (trụ năm Bính Dần/Mậu Dần, thiên can Bính/Mậu, or coordinative can Bính, can Mậu hoặc chi năm Dần) in exclusionVi, detailVi, and relationNoticeVi; smooth J2-367 phrasing in detailVi; restore mandatory nam mệnh and Hỏa Tinh, Kình Dương, Đà La (火羊陀) alongside Liêm Trinh for J2-379 while dropping un-cited standalone \"Liêm Trinh luôn đối cung ở Tý Ngọ\" shorthand; separate J2-378/J2-382 general opening cautions into their own clause in relationNoticeVi while preserving full unsoftened adverse wording; add missing J2-367/J2-379 to exclusionVi sentenceMap and J2-378/J2-379/J2-382 to attributionVi sentenceMap; and recompute sentenceMap sha256 digests."
+    }
+  ]
+}
