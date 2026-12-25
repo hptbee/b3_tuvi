@@ -76,7 +76,7 @@ function TuViWorkspace({ chartData, userInfo }) {
       <summary id="chart-more-tools">Khám phá thêm</summary>
       <p>Cách cục, vị trí theo thời gian và thông tin đối chiếu.</p>
     <CachCucPanel chartData={chartData} userInfo={userInfo} onFormations={onFormations} highlightedId={highlightedId} onHighlight={onHighlight}
-      selection={selectionContext?.chart === chartData ? selectionContext.selection : null} onNavigateAnchor={onNavigateAnchor} />
+      selection={selectionContext?.chart === chartData ? selectionContext.selection : null} onNavigateAnchor={onNavigateAnchor} releasedChartResource={chartReadings} />
     <StructuredAnalysis userInfo={userInfo} onAnalysis={onAnalysis} onTimeFocus={onTimeFocus} showPalaces={false} />
     </details>
   </>;

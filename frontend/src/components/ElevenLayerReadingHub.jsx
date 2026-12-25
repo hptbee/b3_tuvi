@@ -2,7 +2,7 @@ import { memo, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { YEAR_BRANCHES } from './structuredAnalysisContract.js';
 import { mapChart, palaceTitle } from '../tuvi/chartModel.js';
 import { contextualStarId, functionPalaceId } from '../tuvi/contextualInterpretations.js';
-import { EPISTEMIC_BADGES, EPISTEMIC_BADGE_IDS, badgeForV3Reading, getEpistemicBadge } from '../tuvi/epistemicBadges.js';
+import { EPISTEMIC_BADGES, EPISTEMIC_BADGE_IDS, badgeIdsForV3Readings, getEpistemicBadge, partitionV3Readings } from '../tuvi/epistemicBadges.js';
 import {
   FORMATION_LIFECYCLE_BADGES,
   READING_LAYERS,
@@ -17,9 +17,11 @@ import {
   getPalaceGeometry,
   isCalendarYearUncertain,
   majorStarsOf,
+  normalizeFormationName,
   supportingStarsOf,
 } from '../tuvi/readingLayers.js';
 import { certaintyLabel, gradeLabel } from '../tuvi/formationModel.js';
+import { sourceProfileText } from '../tuvi/vocabulary.js';
 import { mapStarKnowledgeIdentity } from '../tuvi/starKnowledge.js';
 import useStarKnowledge from '../tuvi/useStarKnowledge.js';
 import useV3PublicInterpretations from '../tuvi/useV3PublicInterpretations.js';
@@ -71,6 +73,7 @@ function EpistemicBadge({ badgeId }) {
 function FormationLifecycleBadges({ lifecycle }) {
   const primary = lifecycle || FORMATION_LIFECYCLE_BADGES.unresolved;
   const axes = Array.isArray(primary.activeAxes) ? primary.activeAxes : [];
+  const heldAxes = Array.isArray(primary.heldAxes) ? primary.heldAxes : [];
   const extraAxes = axes.filter((ax) => ax.badge?.id && ax.badge.id !== primary.id);
   return (
     <span className="hub-lifecycle-group">
@@ -87,8 +90,35 @@ function FormationLifecycleBadges({ lifecycle }) {
           Phá Cách &amp; Cứu Giải đồng hiện — không cộng trừ
         </span>
       )}
+      {heldAxes.map((ax) => (
+        <span key={`held-${ax.axis}`} className="hub-lifecycle-badge hub-lifecycle--unresolved">
+          {ax.shortPillVi}
+        </span>
+      ))}
     </span>
   );
+}
+
+function regimeSummaryNoteVi({ hasExplicit, hasDerived, hasFormation }) {
+  if (hasExplicit && hasDerived && hasFormation) {
+    return 'Gồm luận giải theo sách cổ, suy dẫn có kiểm soát và cách cục hiển thị song song (tách biệt với kiến thức chung bên dưới).';
+  }
+  if (hasExplicit && hasDerived) {
+    return 'Gồm cả luận giải theo sách cổ và suy dẫn có kiểm soát (tách biệt với kiến thức chung bên dưới).';
+  }
+  if (hasExplicit && hasFormation) {
+    return 'Gồm luận giải theo sách cổ và cách cục hiển thị song song (không cộng trừ hay triệt tiêu; tách biệt kiến thức chung).';
+  }
+  if (hasDerived && hasFormation) {
+    return 'Gồm suy dẫn có kiểm soát và cách cục hiển thị song song (chưa có nguyên văn đơn tinh tại cung này; không cộng trừ cát hung).';
+  }
+  if (hasDerived) {
+    return 'Suy dẫn có kiểm soát — không thay thế nguyên văn sách cổ.';
+  }
+  if (hasFormation) {
+    return 'Cách cục theo sách cổ hiển thị song song — chưa có diễn giải đơn tinh riêng tại cung này.';
+  }
+  return 'Luận giải theo sách cổ cho sao tại cung này (tách biệt với kiến thức chung bên dưới).';
 }
 
 function PalaceInteractionCard({ interaction, mode, onSwitchLayer }) {
@@ -223,7 +253,7 @@ function GeneralStarDisclosure({ star }) {
   );
 }
 
-function SupportingStarContextualPanel({ star, palace, committedChart, committedBirth, chartReadings, lunarInfo = null, chartWideUncertain = false }) {
+function SupportingStarContextualPanel({ star, palace, committedChart, committedBirth, chartReadings, lunarInfo = null, onResolvedState = null }) {
   const starId = contextualStarId(star);
   const palaceId = functionPalaceId(palace);
   const selected = useMemo(() => ({ starId, palaceId }), [starId, palaceId]);
@@ -232,36 +262,67 @@ function SupportingStarContextualPanel({ star, palace, committedChart, committed
     ? (chartReadings.palaces?.find((p) => p.palaceId === palaceId)
       ?.readings?.find((r) => r.selection?.starId === starId) || null)
     : null;
-  const natalUncertain = isCalendarYearUncertain(committedChart?.calendar, lunarInfo) || chartWideUncertain;
+  const batchOnlyFormationPeers = Boolean(
+    batchEntry
+    && batchEntry.availability === 'released'
+    && (batchEntry.interpretations?.length ?? 0) > 0
+    && batchEntry.interpretations.every((it) => it.regime === 'formation_peer'),
+  );
+  const natalUncertain = isCalendarYearUncertain(committedChart?.calendar, lunarInfo);
   const batchLoading = batchStatus === 'loading';
   const batchInvalid = batchStatus === 'invalid_response';
   const batchFailed = batchStatus === 'unavailable' || batchStatus === 'error';
   const batchIdle = chartReadings != null && batchStatus === 'idle';
   const needSingle = Boolean(
-    star && palace && !batchEntry && !batchLoading && !batchInvalid && !batchFailed && !batchIdle
+    star && palace && (!batchEntry || batchOnlyFormationPeers) && !batchLoading && !batchInvalid && !batchFailed && !batchIdle
     && !natalUncertain && starId && palaceId,
   );
   const single = useV3PublicInterpretations(needSingle ? committedChart : null, needSingle ? committedBirth : null, selected);
 
-  const interpretations = batchEntry ? (batchEntry.interpretations ?? []) : (single.interpretations ?? []);
-  const undetermined = batchEntry ? batchEntry.undetermined === true : single.undetermined === true;
-  const loading = batchLoading || (!batchEntry && single.status === 'loading');
-  const invalidResponse = batchInvalid || (!batchEntry && single.status === 'invalid_response');
-  const fetchError = batchFailed || (!batchEntry && (single.status === 'error' || single.status === 'unavailable'));
-  const uncertain = natalUncertain || batchEntry?.availability === 'not_evaluable' || single.status === 'uncertain';
-  const retryFn = batchFailed || batchInvalid ? chartReadings?.retry : single.retry;
-  const primaryBadge = interpretations.length > 0 ? badgeForV3Reading(interpretations[0]) : EPISTEMIC_BADGES.unresolved;
-  const distinctRegimeBadges = [];
-  const seenBadgeIds = new Set();
-  for (const item of interpretations) {
-    const b = badgeForV3Reading(item);
-    if (!seenBadgeIds.has(b.id)) {
-      seenBadgeIds.add(b.id);
-      distinctRegimeBadges.push(b);
+  const interpretations = useMemo(() => {
+    if (natalUncertain) return [];
+    if (batchEntry && !batchOnlyFormationPeers) return batchEntry.interpretations ?? [];
+    if (!batchOnlyFormationPeers) return single.interpretations ?? [];
+    const merged = [...(single.interpretations ?? [])];
+    const seen = new Set(merged.map((it) => JSON.stringify(it)));
+    for (const peer of batchEntry?.interpretations ?? []) {
+      const k = JSON.stringify(peer);
+      if (!seen.has(k)) {
+        seen.add(k);
+        merged.push(peer);
+      }
     }
-  }
-  const hasExplicit = interpretations.some((item) => item.regime !== 'derived_rule');
-  const hasDerived = interpretations.some((item) => item.regime === 'derived_rule');
+    return merged;
+  }, [natalUncertain, batchEntry, batchOnlyFormationPeers, single.interpretations]);
+
+  const undetermined = batchEntry && !batchOnlyFormationPeers
+    ? batchEntry.undetermined === true
+    : single.undetermined === true || (batchOnlyFormationPeers && batchEntry?.undetermined === true);
+  const loading = batchLoading || (needSingle && single.status === 'loading');
+  const invalidResponse = batchInvalid || (needSingle && single.status === 'invalid_response');
+  const fetchError = batchFailed || (needSingle && (single.status === 'error' || single.status === 'unavailable'));
+  const uncertain = natalUncertain || batchEntry?.availability === 'not_evaluable' || (needSingle && single.status === 'uncertain');
+  const retryFn = batchFailed || batchInvalid ? chartReadings?.retry : single.retry;
+
+  const { explicit, derived, formation } = useMemo(() => partitionV3Readings(interpretations), [interpretations]);
+  const distinctBadgeIds = useMemo(() => badgeIdsForV3Readings(interpretations), [interpretations]);
+  const hasExplicit = explicit.length > 0;
+  const hasDerived = derived.length > 0;
+  const hasFormation = formation.length > 0;
+
+  useEffect(() => {
+    if (typeof onResolvedState !== 'function') return;
+    const selKey = `${palaceId ?? ''}:${starId ?? ''}`;
+    if (interpretations.length > 0) {
+      onResolvedState({ key: selKey, resolved: true, badgeIds: distinctBadgeIds, hasFormation });
+      return;
+    }
+    if (loading || batchIdle) {
+      onResolvedState({ key: selKey, resolved: false, badgeIds: [], hasFormation: false });
+      return;
+    }
+    onResolvedState({ key: selKey, resolved: true, badgeIds: ['unresolved'], hasFormation: false });
+  }, [onResolvedState, palaceId, starId, loading, batchIdle, interpretations.length, distinctBadgeIds, hasFormation]);
 
   if (!star || !palace) {
     return <p className="hub-muted">Không có phụ tinh trong cung đang đối chiếu.</p>;
@@ -271,23 +332,41 @@ function SupportingStarContextualPanel({ star, palace, committedChart, committed
     <div className="hub-star-reading-wrap">
       <div className="hub-inline-meta">
         <strong>{star.name}</strong> tại cung <strong>{palaceTitle(palace)}</strong>
-        {distinctRegimeBadges.length > 0
-          ? distinctRegimeBadges.map((b) => <EpistemicBadge key={b.id} badgeId={b.id} />)
-          : <EpistemicBadge badgeId={primaryBadge.id} />}
+        {distinctBadgeIds.length > 0
+          ? distinctBadgeIds.map((bId) => <EpistemicBadge key={bId} badgeId={bId} />)
+          : <EpistemicBadge badgeId="unresolved" />}
+        {hasFormation && (
+          <span className="hub-formation-peer-pill">Cách cục song song</span>
+        )}
         {interpretations.length > 0 && (
           <span className="hub-regime-note">
-            {hasExplicit && hasDerived
-              ? 'Gồm cả luận giải theo sách cổ và suy dẫn có kiểm soát (tách biệt với kiến thức chung bên dưới).'
-              : hasDerived
-                ? 'Suy dẫn có kiểm soát — không thay thế nguyên văn sách cổ.'
-                : 'Luận giải theo sách cổ cho sao tại cung này (tách biệt với kiến thức chung bên dưới).'}
+            {regimeSummaryNoteVi({ hasExplicit, hasDerived, hasFormation })}
           </span>
         )}
       </div>
-      {loading && <p className="hub-neutral-box" role="status">Đang tải diễn giải đã phát hành...</p>}
+      {interpretations.length > 0 && (
+        <ReleasedV3Readings
+          interpretations={interpretations}
+          undetermined={undetermined}
+          starName={star.name}
+          palaceName={palaceTitle(palace)}
+          headingLevel={4}
+        />
+      )}
+      {loading && (
+        <p className="hub-neutral-box" role="status">
+          {interpretations.length > 0
+            ? 'Đang tải thêm diễn giải đơn tinh cho phụ tinh này...'
+            : 'Đang tải diễn giải đã phát hành...'}
+        </p>
+      )}
       {!loading && invalidResponse && (
         <div className="hub-neutral-box" role="alert">
-          <p>Không tải được diễn giải đã phát hành (dữ liệu phản hồi không hợp lệ).</p>
+          <p>
+            {interpretations.length > 0
+              ? 'Một phần diễn giải đơn tinh không hợp lệ (đang giữ hiển thị cách cục song song).'
+              : 'Không tải được diễn giải đã phát hành (dữ liệu phản hồi không hợp lệ).'}
+          </p>
           {typeof retryFn === 'function' && (
             <button type="button" className="secondary-button" onClick={retryFn}>Thử lại</button>
           )}
@@ -295,19 +374,15 @@ function SupportingStarContextualPanel({ star, palace, committedChart, committed
       )}
       {!loading && !invalidResponse && fetchError && (
         <div className="hub-neutral-box" role="alert">
-          <p>Không tải được diễn giải đã phát hành.</p>
+          <p>
+            {interpretations.length > 0
+              ? 'Một phần diễn giải đơn tinh chưa tải được (đang giữ hiển thị cách cục song song).'
+              : 'Không tải được diễn giải đã phát hành.'}
+          </p>
           {typeof retryFn === 'function' && (
             <button type="button" className="secondary-button" onClick={retryFn}>Thử lại</button>
           )}
         </div>
-      )}
-      {!loading && !invalidResponse && !fetchError && interpretations.length > 0 && (
-        <ReleasedV3Readings
-          interpretations={interpretations}
-          undetermined={undetermined}
-          starName={star.name}
-          palaceName={palaceTitle(palace)}
-        />
       )}
       {!loading && !invalidResponse && !fetchError && interpretations.length === 0 && (
         <p className="hub-neutral-box" role="status">
@@ -359,6 +434,22 @@ function ElevenLayerReadingHub({
   const selectionSig = `${selection?.palaceId ?? ''}:${selection?.star?.key ?? ''}`;
   const [localPick, setLocalPick] = useState({ chart: null, sig: '', palacePos: null, majorKey: null, supportingKey: null });
   const [yearBranchPick, setYearBranchPick] = useState({ chart: null, branch: '' });
+  const [resolvedSupState, setResolvedSupState] = useState({ chart: null, key: '', resolved: false, badgeIds: [], hasFormation: false });
+  const handleSupportingResolved = useMemo(() => (next) => {
+    setResolvedSupState((prev) => {
+      if (
+        prev.chart === chartData
+        && prev.key === next.key
+        && prev.resolved === next.resolved
+        && prev.hasFormation === next.hasFormation
+        && prev.badgeIds.length === next.badgeIds.length
+        && prev.badgeIds.every((id, i) => id === next.badgeIds[i])
+      ) {
+        return prev;
+      }
+      return { chart: chartData, ...next };
+    });
+  }, [chartData]);
 
   const pickMatchesSelection = localPick.chart === chartData && localPick.sig === selectionSig;
   const pickedPalacePos = pickMatchesSelection ? localPick.palacePos : null;
@@ -426,8 +517,8 @@ function ElevenLayerReadingHub({
     [chart, activePalacePos],
   );
   const formationModel = useMemo(
-    () => buildFormationLayerModel(chartReadings, formations),
-    [chartReadings, formations],
+    () => buildFormationLayerModel(chartReadings, formations, chartData?.calendar, chartData?.lunarInfo),
+    [chartReadings, formations, chartData?.calendar, chartData?.lunarInfo],
   );
   const tuHoaSummary = useMemo(
     () => buildTuHoaAndFlyingSummary(chart, chartData?.lunarInfo, chartData?.calendar),
@@ -476,35 +567,67 @@ function ElevenLayerReadingHub({
   const chartWideUncertain = readingsStatus === 'available'
     && chartReadings.availability === 'not_evaluable'
     && !(chartReadings.palaces ?? []).some((p) => (p.readings ?? []).length > 0);
-  const activePalaceReadings = activeFnId && readingsStatus === 'available'
-    ? (chartReadings.palaces?.find((p) => p.palaceId === activeFnId)?.readings || [])
-    : [];
-  const activePalaceReleasedCount = activePalaceReadings.reduce(
-    (sum, r) => sum + (r.availability === 'released' ? (r.interpretations?.length || 0) : 0),
-    0,
+  const activePalaceEntry = activeFnId && readingsStatus === 'available'
+    ? (chartReadings.palaces?.find((p) => p.palaceId === activeFnId) || null)
+    : null;
+  const activePalaceReadings = activePalaceEntry?.readings || [];
+  const activePalaceSupportingSummary = activePalaceEntry?.supportingSummary || null;
+  const supportingSummaryByStarId = new Map(
+    (activePalaceSupportingSummary?.stars || []).map((entry) => [entry.starId, entry]),
   );
+
+  const palaceCoverageByFnId = new Map();
+  if (!calendarUncertain && readingsStatus === 'available' && Array.isArray(chartReadings.palaces)) {
+    for (const p of chartReadings.palaces) {
+      const sup = p.supportingSummary || null;
+      const supStarIds = new Set((sup?.stars || []).map((s) => s.starId));
+      const seenFormations = new Set();
+      let majorCount = 0;
+      let formationCount = 0;
+      for (const r of p.readings || []) {
+        if (r.availability !== 'released') continue;
+        for (const it of r.interpretations || []) {
+          if (it.regime === 'formation_peer') {
+            const key = normalizeFormationName(it.formationName) || `${it.starId}:${formationCount}`;
+            if (seenFormations.has(key)) continue;
+            seenFormations.add(key);
+            formationCount += 1;
+          } else if (!supStarIds.has(it.starId)) {
+            majorCount += 1;
+          }
+        }
+      }
+      const supportingCount = sup?.releasedCount ?? 0;
+      palaceCoverageByFnId.set(p.palaceId, {
+        majorCount,
+        supportingCount,
+        formationCount,
+        totalCount: majorCount + supportingCount + formationCount,
+      });
+    }
+  }
+  const activePalaceCoverage = activeFnId ? palaceCoverageByFnId.get(activeFnId) || null : null;
+  const activePalaceReleasedCount = activePalaceCoverage?.totalCount ?? 0;
+
   const activeMajorReading = activeMajorStar && activeFnId && readingsStatus === 'available'
     ? activePalaceReadings.find((r) => r.selection?.starId === contextualStarId(activeMajorStar)) || null
     : null;
-  const activeMajorItems = activeMajorReading?.availability === 'released' ? activeMajorReading.interpretations : [];
-  const activeMajorBadgeId = activeMajorItems.length > 0
-    ? badgeForV3Reading(activeMajorItems[0]).id
-    : 'unresolved';
+  const activeMajorItems = !calendarUncertain && activeMajorReading?.availability === 'released'
+    ? activeMajorReading.interpretations
+    : [];
+  const activeMajorPartition = partitionV3Readings(activeMajorItems);
+  const activeMajorBadgeIds = badgeIdsForV3Readings(activeMajorItems);
   const activeSupportingReading = activeSupportingStar && activeFnId && readingsStatus === 'available'
     ? activePalaceReadings.find((r) => r.selection?.starId === contextualStarId(activeSupportingStar)) || null
     : null;
-  const activeSupportingItems = activeSupportingReading?.availability === 'released' ? activeSupportingReading.interpretations : [];
-
-  const releasedUnitsByFnId = new Map();
-  if (readingsStatus === 'available' && Array.isArray(chartReadings.palaces)) {
-    for (const p of chartReadings.palaces) {
-      const cnt = (p.readings || []).reduce(
-        (sum, r) => sum + (r.availability === 'released' ? (r.interpretations?.length || 0) : 0),
-        0,
-      );
-      releasedUnitsByFnId.set(p.palaceId, cnt);
-    }
-  }
+  const activeSupportingItems = !calendarUncertain && activeSupportingReading?.availability === 'released'
+    ? activeSupportingReading.interpretations
+    : [];
+  const activeSupSelectionKey = `${activeFnId ?? ''}:${activeSupportingStar ? contextualStarId(activeSupportingStar) ?? '' : ''}`;
+  const currentResolvedSup = resolvedSupState.chart === chartData && resolvedSupState.key === activeSupSelectionKey
+    ? resolvedSupState
+    : null;
+  const activeSupSummaryEntry = activeSupportingStar ? supportingSummaryByStarId.get(contextualStarId(activeSupportingStar)) || null : null;
 
   const palaceOptions = Object.values(chart.palaces).sort((a, b) => a.id - b.id);
 
@@ -540,7 +663,8 @@ function ElevenLayerReadingHub({
         >
           {palaceOptions.map((p) => {
             const fnId = functionPalaceId(p);
-            const cnt = fnId ? (releasedUnitsByFnId.get(fnId) || 0) : 0;
+            const cov = fnId ? palaceCoverageByFnId.get(fnId) : null;
+            const cnt = cov?.totalCount || 0;
             return (
               <option key={p.id} value={p.id}>
                 {palaceTitle(p)} ({p.branchName || `vị trí ${p.id}`}){readingsStatus === 'available' && cnt > 0 ? ` — ${cnt} mục` : ''}
@@ -552,7 +676,11 @@ function ElevenLayerReadingHub({
       {readingsStatus === 'available' && activePalace && (
         <span className="hub-palace-coverage-note">
           Cung {palaceTitle(activePalace)}:{' '}
-          {activePalaceReleasedCount > 0 ? `${activePalaceReleasedCount} mục đã phát hành` : 'chưa có mục phát hành'}
+          {activePalaceReleasedCount > 0
+            ? (activePalaceCoverage?.supportingCount > 0
+              ? `${activePalaceReleasedCount} mục đã phát hành (${activePalaceCoverage.majorCount} chính tinh · ${activePalaceCoverage.supportingCount} phụ tinh${activePalaceCoverage.formationCount > 0 ? ` · ${activePalaceCoverage.formationCount} cách cục` : ''})`
+              : `${activePalaceReleasedCount} mục đã phát hành`)
+            : 'chưa có mục phát hành'}
         </span>
       )}
       {typeof onNavigateAnchor === 'function' && activePalace && (
@@ -567,23 +695,39 @@ function ElevenLayerReadingHub({
     </div>
   );
 
-  let layerBadgeId = activeLayer.defaultBadge;
-  if (activeLayerId === 'chinh_tinh') layerBadgeId = activeMajorBadgeId;
-  else if (activeLayerId === 'phu_tinh') {
-    layerBadgeId = !calendarUncertain && !chartWideUncertain && activeSupportingItems.length > 0
-      ? badgeForV3Reading(activeSupportingItems[0]).id
-      : 'unresolved';
-  } else if (activeLayerId === 'trung_chau_tinh_he' && starSystem) layerBadgeId = starSystem.regimeDBBadge;
-  else if (activeLayerId === 'cach_cuc') {
-    layerBadgeId = readingsStatus === 'loading' || readingsStatus === 'error' || readingsStatus === 'unavailable' || readingsStatus === 'invalid_response'
-      ? 'unresolved'
-      : formationModel.releasedPeers.length > 0 ? 'source_conditional' : 'structural_analysis';
+  let layerBadgeIds = [activeLayer.defaultBadge];
+  let layerHasFormationPeer = false;
+  if (activeLayerId === 'la_so' || activeLayerId === 'menh_than_cuc') {
+    layerBadgeIds = calendarUncertain ? ['unresolved'] : [activeLayer.defaultBadge];
+  } else if (activeLayerId === 'chinh_tinh') {
+    layerBadgeIds = !calendarUncertain && activeMajorBadgeIds.length > 0 ? activeMajorBadgeIds : ['unresolved'];
+    layerHasFormationPeer = !calendarUncertain && activeMajorPartition.formation.length > 0;
+  } else if (activeLayerId === 'phu_tinh') {
+    if (calendarUncertain) {
+      layerBadgeIds = ['unresolved'];
+    } else if (currentResolvedSup?.resolved) {
+      layerBadgeIds = currentResolvedSup.badgeIds.length > 0 ? currentResolvedSup.badgeIds : ['unresolved'];
+      layerHasFormationPeer = currentResolvedSup.hasFormation;
+    } else if (activeSupportingItems.length > 0) {
+      layerBadgeIds = badgeIdsForV3Readings(activeSupportingItems);
+      layerHasFormationPeer = partitionV3Readings(activeSupportingItems).formation.length > 0;
+    } else if (activeSupSummaryEntry?.regimes?.length > 0) {
+      layerBadgeIds = activeSupSummaryEntry.regimes.map((reg) => (reg === 'derived_rule' ? 'controlled_derived' : 'source_conditional'));
+    } else {
+      layerBadgeIds = ['unresolved'];
+    }
+  } else if (activeLayerId === 'trung_chau_tinh_he' && starSystem) {
+    layerBadgeIds = [starSystem.regimeDBBadge];
+  } else if (activeLayerId === 'cach_cuc') {
+    layerBadgeIds = calendarUncertain || readingsStatus === 'loading' || readingsStatus === 'error' || readingsStatus === 'unavailable' || readingsStatus === 'invalid_response'
+      ? ['unresolved']
+      : formationModel.releasedPeers.length > 0 ? ['source_conditional'] : ['structural_analysis'];
   } else if (activeLayerId === 'tu_hoa_phi_tinh') {
-    layerBadgeId = tuHoaSummary.uncertainCalendar ? 'unresolved' : 'structural_analysis';
+    layerBadgeIds = [tuHoaSummary.uncertainCalendar ? 'unresolved' : 'structural_analysis'];
   } else if (activeLayerId === 'lai_nhan_cung') {
-    layerBadgeId = laiNhan.uncertainCalendar ? 'unresolved' : 'school_specific';
+    layerBadgeIds = [laiNhan.uncertainCalendar ? 'unresolved' : 'school_specific'];
   } else if (activeLayerId === 'dai_van_luu_nien') {
-    layerBadgeId = temporalModel.calendarUncertainty.hasUncertainty ? 'unresolved' : 'structural_analysis';
+    layerBadgeIds = [temporalModel.calendarUncertainty.hasUncertainty ? 'unresolved' : 'structural_analysis'];
   }
 
   return (
@@ -692,13 +836,26 @@ function ElevenLayerReadingHub({
               Tầng {activeLayer.number}: {activeLayer.title}
             </h3>
             <div className="hub-badges-row">
-              <EpistemicBadge badgeId={layerBadgeId} />
-              <span className="hub-school-pill">{activeSchool.shortLabel}</span>
-              {readingsStatus === 'available' && (
-                <span className="hub-coverage-pill">
-                  Phủ {controlledSummary.knowledgeCounts.palacesWithReadingsCount}/12 cung · {controlledSummary.knowledgeCounts.totalReleasedUnits} mục
-                </span>
+              {layerBadgeIds.map((bId) => <EpistemicBadge key={bId} badgeId={bId} />)}
+              {layerHasFormationPeer && (
+                <span className="hub-formation-peer-pill">Cách cục song song</span>
               )}
+              <span className="hub-school-pill">{activeSchool.shortLabel}</span>
+              {!calendarUncertain && readingsStatus === 'available' && (() => {
+                const { major, supporting, formations: formCounts } = controlledSummary.coverageBreakdown;
+                const showBreakdown = supporting.total > 0 || formCounts.released > 0;
+                const breakdownParts = [
+                  `${major.total} chính tinh`,
+                  ...(supporting.total > 0 ? [`${supporting.total} phụ tinh`] : []),
+                  ...(formCounts.released > 0 ? [`${formCounts.released} cách cục`] : []),
+                ];
+                return (
+                  <span className="hub-coverage-pill">
+                    Phủ {controlledSummary.knowledgeCounts.palacesWithReadingsCount}/12 cung · {controlledSummary.knowledgeCounts.totalReleasedUnits} mục
+                    {showBreakdown ? ` (${breakdownParts.join(' · ')})` : ''}
+                  </span>
+                );
+              })()}
             </div>
           </header>
 
@@ -707,6 +864,11 @@ function ElevenLayerReadingHub({
               <p className="hub-lead">
                 Bàn lá số 12 cung là điểm neo gốc cho mọi tầng đọc. Chọn bất kỳ sao hoặc cung nào trên lá số để đối chiếu chi tiết.
               </p>
+              {calendarUncertain && (
+                <p className="hub-uncertainty-guard" role="status">
+                  Ranh giới ngày âm lịch chưa chắc chắn — các tầng diễn giải nguyên cục và vận hạn giữ trạng thái chưa xác định.
+                </p>
+              )}
               <dl className="hub-facts-grid">
                 <div>
                   <dt>Cung Mệnh</dt>
@@ -739,6 +901,11 @@ function ElevenLayerReadingHub({
               <p className="hub-lead">
                 Khung nguyên cục gồm cung Mệnh, lớp phủ cung Thân và số Cục. Hệ thống không áp đặt mốc cứng 30 tuổi chuyển từ Mệnh sang Thân.
               </p>
+              {calendarUncertain && (
+                <p className="hub-uncertainty-guard" role="status">
+                  Ngày âm lịch nằm trong vùng ranh giới bất định nên vị trí Mệnh–Thân–Cục và Can Chi năm sinh chưa đủ căn cứ chắc chắn.
+                </p>
+              )}
               <dl className="hub-facts-grid">
                 <div>
                   <dt>Chính tinh tại Mệnh</dt>
@@ -784,11 +951,18 @@ function ElevenLayerReadingHub({
                       const starReading = readingsStatus === 'available'
                         ? activePalaceReadings.find((r) => r.selection?.starId === contextualStarId(s)) || null
                         : null;
-                      const starItems = starReading?.availability === 'released' ? starReading.interpretations : [];
+                      const starItems = !calendarUncertain && starReading?.availability === 'released' ? starReading.interpretations : [];
+                      const starPart = partitionV3Readings(starItems);
                       const chipTag = readingsStatus !== 'available'
                         ? null
                         : starItems.length > 0
-                          ? (starItems.some((it) => it.regime !== 'derived_rule') ? 'Có luận giải' : 'Suy dẫn')
+                          ? (starPart.explicit.length > 0
+                            ? 'Có luận giải'
+                            : starPart.derived.length > 0 && starPart.formation.length > 0
+                              ? 'Suy dẫn + Cách cục'
+                              : starPart.derived.length > 0
+                                ? 'Suy dẫn'
+                                : 'Cách cục')
                           : (starReading?.availability === 'not_evaluable' || calendarUncertain || chartWideUncertain)
                             ? 'Chưa xác định'
                             : 'Chưa phát hành';
@@ -845,19 +1019,22 @@ function ElevenLayerReadingHub({
                     <strong>{activeMajorStar.name}</strong> tại cung <strong>{palaceTitle(activePalace)}</strong>
                     {activeMajorItems.length > 0 ? (
                       <>
-                        {Array.from(new Set(activeMajorItems.map((it) => badgeForV3Reading(it).id))).map((bId) => (
+                        {activeMajorBadgeIds.map((bId) => (
                           <EpistemicBadge key={bId} badgeId={bId} />
                         ))}
+                        {activeMajorPartition.formation.length > 0 && (
+                          <span className="hub-formation-peer-pill">Cách cục song song</span>
+                        )}
                         <span className="hub-regime-note">
-                          {activeMajorItems.some((it) => it.regime === 'derived_rule') && activeMajorItems.some((it) => it.regime !== 'derived_rule')
-                            ? 'Gồm luận giải sách cổ và suy dẫn có kiểm soát (tách biệt kiến thức chung).'
-                            : activeMajorItems.some((it) => it.regime === 'derived_rule')
-                              ? 'Suy dẫn có kiểm soát — không thay thế nguyên văn sách cổ.'
-                              : 'Luận giải theo sách cổ tại cung đang xem (khác với kiến thức chung bên dưới).'}
+                          {regimeSummaryNoteVi({
+                            hasExplicit: activeMajorPartition.explicit.length > 0,
+                            hasDerived: activeMajorPartition.derived.length > 0,
+                            hasFormation: activeMajorPartition.formation.length > 0,
+                          })}
                         </span>
                       </>
                     ) : (
-                      <EpistemicBadge badgeId={activeMajorBadgeId} />
+                      <EpistemicBadge badgeId="unresolved" />
                     )}
                   </div>
                   {(readingsStatus === 'loading' || readingsStatus === 'invalid_response' || readingsStatus === 'unavailable' || readingsStatus === 'error') ? (
@@ -870,6 +1047,7 @@ function ElevenLayerReadingHub({
                       undetermined={activeMajorReading?.undetermined === true}
                       starName={activeMajorStar.name}
                       palaceName={palaceTitle(activePalace)}
+                      headingLevel={4}
                     />
                   ) : (
                     <p className="hub-neutral-box" role="status">
@@ -901,6 +1079,10 @@ function ElevenLayerReadingHub({
                     {palaceSupportings.map((s) => {
                       const isSelected = s.key === activeSupportingStar?.key;
                       const toneTag = s.list === 'good' ? 'Cát/Phụ' : s.list === 'bad' ? 'Sát/Bại' : 'Phụ';
+                      const supMeta = !calendarUncertain ? supportingSummaryByStarId.get(contextualStarId(s)) : null;
+                      const supStatusTag = supMeta
+                        ? (supMeta.regimes.includes('explicit_rule') ? ' · Sách cổ' : ' · Suy dẫn')
+                        : '';
                       return (
                         <button
                           key={s.key}
@@ -916,7 +1098,7 @@ function ElevenLayerReadingHub({
                           })}
                         >
                           <span>{s.name}</span>
-                          <span className="hub-chip-meta">{toneTag}</span>
+                          <span className="hub-chip-meta">{toneTag}{supStatusTag}</span>
                         </button>
                       );
                     })}
@@ -951,7 +1133,7 @@ function ElevenLayerReadingHub({
                 committedBirth={userInfo}
                 chartReadings={chartReadings}
                 lunarInfo={chartData?.lunarInfo}
-                chartWideUncertain={chartWideUncertain}
+                onResolvedState={handleSupportingResolved}
               />
               <PalaceInteractionCard
                 interaction={palaceInteraction}
@@ -1029,34 +1211,53 @@ function ElevenLayerReadingHub({
             </div>
           )}
 
-          {activeLayerId === 'cach_cuc' && (
+          {activeLayerId === 'cach_cuc' && (() => {
+            const readingsReady = readingsStatus === 'available' && !calendarUncertain;
+            const readingsLoading = readingsStatus === 'loading';
+            const readingsUnavailable = readingsStatus === 'invalid_response' || readingsStatus === 'unavailable' || readingsStatus === 'error';
+            const structuralHeading = !readingsReady || formationModel.structuralMatches.some((m) => m.interpretationReleased)
+              ? `Cách cục nhận diện cấu trúc (${formationsStatus === 'ready' ? formationModel.structuralMatches.length : '…'})`
+              : `Cách cục nhận diện cấu trúc (chưa phát hành luận giải) (${formationsStatus === 'ready' ? formationModel.structuralMatches.length : '…'})`;
+            return (
             <div className="hub-layer-content">
               <p className="hub-lead">
                 Tách biệt rõ cách cục đã phát hành lời luận (hiển thị song song cùng đơn tinh, không triệt tiêu cát hung) và cách cục mới chỉ nhận diện cấu trúc sao trên lá số.
               </p>
-              {(readingsStatus === 'loading' || readingsStatus === 'invalid_response' || readingsStatus === 'unavailable' || readingsStatus === 'error') ? (
+              {calendarUncertain ? (
+                <p className="hub-neutral-box" role="status">
+                  Ranh giới ngày âm lịch chưa chắc chắn nên hệ thống giữ trạng thái chưa xác định cho lời luận cách cục đã phát hành.
+                </p>
+              ) : (readingsLoading || readingsUnavailable) ? (
                 <ReadingsFetchState status={readingsStatus} retry={chartReadings?.retry} />
               ) : formationModel.releasedPeers.length > 0 ? (
                 <div className="hub-released-formations">
-                  <p className="hub-section-label">Cách cục có luận giải đã phát hành ({formationModel.releasedPeers.length})</p>
+                  <h4 className="hub-section-heading">Cách cục có luận giải đã phát hành ({formationModel.releasedPeers.length})</h4>
                   {formationModel.releasedPeers.map((entry, idx) => (
-                    <div key={`${entry.palaceId}:${entry.starId}:${idx}`} className="hub-formation-peer-block">
+                    <div key={`${entry.palaceId}:${entry.item?.formationName || entry.starId}:${idx}`} className="hub-formation-peer-block">
                       <div className="hub-inline-meta">
                         <FormationLifecycleBadges lifecycle={entry.lifecycle} />
                         <EpistemicBadge badgeId="source_conditional" />
+                        <span className="hub-formation-peer-pill">Cách cục song song</span>
                       </div>
                       <ReleasedV3Readings
                         interpretations={[entry.item]}
                         starName={entry.starName}
                         palaceName={entry.palaceName}
+                        headingLevel={5}
                       />
-                      {entry.lifecycle.activeAxes?.length > 0 && (
+                      {(entry.lifecycle.activeAxes?.length > 0 || entry.lifecycle.heldAxes?.length > 0) && (
                         <details className="hub-details hub-formation-evidence">
                           <summary>Điều kiện &amp; đối chứng vòng đời 4 trục</summary>
                           <ul className="hub-list">
                             {entry.lifecycle.activeAxes.map((ax) => (
                               <li key={ax.axis} className="hub-list-row">
                                 <span className={`hub-lifecycle-badge hub-lifecycle--${ax.badge.tone}`}>{ax.badge.label}</span>
+                                <span><strong>{ax.statusLabelVi}</strong> — {ax.noteVi}</span>
+                              </li>
+                            ))}
+                            {(entry.lifecycle.heldAxes || []).map((ax) => (
+                              <li key={`held-${ax.axis}`} className="hub-list-row">
+                                <span className="hub-lifecycle-badge hub-lifecycle--unresolved">{ax.shortPillVi}</span>
                                 <span><strong>{ax.statusLabelVi}</strong> — {ax.noteVi}</span>
                               </li>
                             ))}
@@ -1072,7 +1273,7 @@ function ElevenLayerReadingHub({
                 </p>
               )}
 
-              <h4>Cách cục nhận diện cấu trúc (chưa phát hành luận giải) ({formationsStatus === 'ready' ? formationModel.structuralMatches.length : '…'})</h4>
+              <h4>{structuralHeading}</h4>
               {formationsStatus === 'loading' ? (
                 <p className="hub-neutral-box" role="status">Đang đối chiếu cách cục cấu trúc…</p>
               ) : formationsStatus !== 'ready' ? (
@@ -1084,12 +1285,29 @@ function ElevenLayerReadingHub({
                   {formationModel.structuralMatches.map((item) => {
                     const palaceTextList = item.palaceIds
                       .map((pid) => (chart.palaces[pid] ? `${palaceTitle(chart.palaces[pid])} (${chart.palaces[pid].branchName || pid})` : `vị trí ${pid}`));
+                    const itemBadgeId = !readingsReady
+                      ? (calendarUncertain || readingsUnavailable ? 'unresolved' : 'structural_analysis')
+                      : (item.interpretationReleased ? 'source_conditional' : 'structural_analysis');
+                    const itemFooterNote = calendarUncertain
+                      ? 'Ranh giới ngày âm lịch chưa chắc chắn nên chưa thể xác định trạng thái phát hành lời luận cho cách cục này.'
+                      : readingsLoading
+                        ? 'Đang tải trạng thái phát hành lời luận — tạm thời chỉ hiển thị đối chiếu cấu trúc sao.'
+                        : readingsUnavailable
+                          ? 'Chưa tải được trạng thái phát hành lời luận cho lá số này — phần này chỉ hiển thị đối chiếu cấu trúc sao.'
+                          : readingsStatus === 'idle'
+                            ? 'Chưa tải dữ liệu phát hành lời luận — phần này chỉ hiển thị đối chiếu cấu trúc sao.'
+                            : item.interpretationReleased
+                              ? 'Cách cục này đã có lời luận song song phát hành ở mục phía trên; phần này chỉ ghi nhận đối chiếu cấu trúc kỹ thuật.'
+                              : 'Chỉ ghi nhận đối chiếu cấu trúc sao — chưa phát hành lời luận cho cách cục này.';
                     return (
                       <li key={item.id} className="hub-list-row hub-list-row--stacked">
                         <div className="hub-inline-meta">
                           <span><strong>{item.name}</strong></span>
                           <FormationLifecycleBadges lifecycle={item.lifecycle} />
-                          <EpistemicBadge badgeId="structural_analysis" />
+                          <EpistemicBadge badgeId={itemBadgeId} />
+                          {readingsReady && item.interpretationReleased && (
+                            <span className="hub-formation-peer-pill">Đã có lời luận song song phía trên</span>
+                          )}
                         </div>
                         <details key={`ev:${item.id}`} className="hub-details hub-formation-evidence">
                           <summary>Điều kiện &amp; đối chứng cấu trúc ({item.name})</summary>
@@ -1103,13 +1321,19 @@ function ElevenLayerReadingHub({
                                 {item.placements.map((pl) => pl.star).join(', ')}
                               </p>
                             )}
+                            {(item.sourceProfile || item.formulaVersion) && (
+                              <p>
+                                <strong>Hồ sơ nguồn:</strong> {sourceProfileText(item.sourceProfile)}
+                                {item.formulaVersion ? ` · phiên bản công thức ${item.formulaVersion}` : ''}
+                              </p>
+                            )}
                             {item.gradeStatus && (
                               <p><strong>Phân hạng cấu trúc:</strong> {gradeLabel(item.gradeStatus)}</p>
                             )}
                             {item.certainty && (
                               <p><strong>Độ chắc chắn đối chiếu:</strong> {certaintyLabel(item.certainty)}</p>
                             )}
-                            {item.lifecycle.activeAxes?.length > 0 ? (
+                            {(item.lifecycle.activeAxes?.length > 0 || item.lifecycle.heldAxes?.length > 0) ? (
                               <ul className="hub-list">
                                 {item.lifecycle.activeAxes.map((ax) => (
                                   <li key={ax.axis} className="hub-list-row">
@@ -1117,11 +1341,17 @@ function ElevenLayerReadingHub({
                                     <span><strong>{ax.statusLabelVi}</strong> — {ax.noteVi}</span>
                                   </li>
                                 ))}
+                                {(item.lifecycle.heldAxes || []).map((ax) => (
+                                  <li key={`held-${ax.axis}`} className="hub-list-row">
+                                    <span className="hub-lifecycle-badge hub-lifecycle--unresolved">{ax.shortPillVi}</span>
+                                    <span><strong>{ax.statusLabelVi}</strong> — {ax.noteVi}</span>
+                                  </li>
+                                ))}
                               </ul>
                             ) : (
                               <p className="hub-muted">Chưa có dữ liệu chi tiết 4 trục Thành–Phá–Biến–Cứu Giải từ nguồn cho tổ hợp này.</p>
                             )}
-                            <p className="hub-muted">Chỉ ghi nhận đối chiếu cấu trúc sao — chưa phát hành lời luận cho cách cục này.</p>
+                            <p className="hub-muted">{itemFooterNote}</p>
                           </div>
                         </details>
                       </li>
@@ -1150,14 +1380,17 @@ function ElevenLayerReadingHub({
                 </ul>
               </details>
             </div>
-          )}
+            );
+          })()}
 
           {activeLayerId === 'tu_hoa_phi_tinh' && (
             <div className="hub-layer-content">
               <p className="hub-lead">
                 {tuHoaSummary.uncertainCalendar
                   ? 'Chưa xác định do ranh giới lịch không chắc chắn; hệ thống không suy tính Tứ Hóa hay đồ thị Phi Tinh khi năm âm lịch chưa chắc chắn.'
-                  : <>Tứ Hóa nguyên cục theo thiên can năm sinh {tuHoaSummary.stemName ? <strong>{tuHoaSummary.stemName}</strong> : 'chưa xác định'}, kèm tóm tắt đồ thị Phi Tinh 12 cung / 48 cung-cạnh chỉ ở mức hình học.</>}
+                  : schoolView === 'bac_phai'
+                    ? <>Tứ Hóa nguyên cục theo thiên can năm sinh {tuHoaSummary.stemName ? <strong>{tuHoaSummary.stemName}</strong> : 'chưa xác định'}, kèm tóm tắt đồ thị Phi Tinh 12 cung / 48 cung-cạnh chỉ ở mức hình học.</>
+                    : <>Tứ Hóa nguyên cục theo thiên can năm sinh {tuHoaSummary.stemName ? <strong>{tuHoaSummary.stemName}</strong> : 'chưa xác định'} (chỉ cấu trúc hình học; chưa phát hành luận giải Tứ Hóa).</>}
               </p>
               {tuHoaSummary.available ? (
                 <>
@@ -1182,25 +1415,45 @@ function ElevenLayerReadingHub({
                     ))}
                   </ul>
 
-                  <h4>Đồ thị Phi Tinh (chỉ cấu trúc hình học, không mở lời luận)</h4>
-                  <dl className="hub-facts-grid">
-                    <div>
-                      <dt>Quy mô đồ thị</dt>
-                      <dd>{tuHoaSummary.topology.nodeCount} cung (nút) · {tuHoaSummary.topology.edgeCount} cung-cạnh Tứ Hóa</dd>
+                  {schoolView === 'bac_phai' ? (
+                    <>
+                      <h4>Đồ thị Phi Tinh &amp; bảng Khâm Thiên — Bắc Phái (chỉ cấu trúc hình học, không mở lời luận)</h4>
+                      <dl className="hub-facts-grid">
+                        <div>
+                          <dt>Quy mô đồ thị</dt>
+                          <dd>{tuHoaSummary.topology.nodeCount} cung (nút) · {tuHoaSummary.topology.edgeCount} cung-cạnh Tứ Hóa</dd>
+                        </div>
+                        <div>
+                          <dt>Trạng thái cung-cạnh Phi Tinh</dt>
+                          <dd>
+                            {tuHoaSummary.topology.resolvedEdges}/{tuHoaSummary.topology.edgeCount} cung-cạnh đồng thuận
+                            {tuHoaSummary.topology.unresolvedEdges > 0
+                              ? ` · ${tuHoaSummary.topology.unresolvedEdges}/${tuHoaSummary.topology.edgeCount} giữ trạng thái Chưa xác định (dị bản thiên can)`
+                              : ''}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt>Tự hóa hình học (chỉ tính trên cung-cạnh đồng thuận)</dt>
+                          <dd>Ly tâm: {tuHoaSummary.topology.lyTamCount} · Hướng tâm: {tuHoaSummary.topology.huongTamCount}</dd>
+                        </div>
+                        <div>
+                          <dt>Độ phủ bảng Khâm Thiên</dt>
+                          <dd>{tuHoaSummary.khamThienTotalSlots - tuHoaSummary.khamThienUnresolvedSlots}/{tuHoaSummary.khamThienTotalSlots} ô có chứng cứ · {tuHoaSummary.khamThienUnresolvedSlots}/{tuHoaSummary.khamThienTotalSlots} ô giữ trạng thái Chưa xác định</dd>
+                        </div>
+                        <div>
+                          <dt>Tứ Hóa vận hạn</dt>
+                          <dd>Chưa mở (chỉ áp dụng Tứ Hóa nguyên cục)</dd>
+                        </div>
+                      </dl>
+                    </>
+                  ) : (
+                    <div className="hub-neutral-box" role="status">
+                      <p><strong>Đồ thị Phi Tinh &amp; bảng Khâm Thiên không hiển thị trong góc nhìn {activeSchool.shortLabel}.</strong></p>
+                      <p className="hub-muted">
+                        Đồ thị Phi Tinh 12 cung / 48 cung-cạnh và bảng Khâm Thiên thuộc hệ quy chiếu Bắc Phái Phi Tinh; chuyển bộ chọn trường phái sang “Bắc Phái Phi Tinh (cấu trúc)” để xem phần cấu trúc này.
+                      </p>
                     </div>
-                    <div>
-                      <dt>Tự hóa hình học (tham chiếu)</dt>
-                      <dd>Ly tâm: {tuHoaSummary.topology.lyTamCount} · Hướng tâm: {tuHoaSummary.topology.huongTamCount}</dd>
-                    </div>
-                    <div>
-                      <dt>Độ phủ bảng Khâm Thiên</dt>
-                      <dd>{tuHoaSummary.khamThienTotalSlots - tuHoaSummary.khamThienUnresolvedSlots}/{tuHoaSummary.khamThienTotalSlots} ô có chứng cứ · {tuHoaSummary.khamThienUnresolvedSlots}/{tuHoaSummary.khamThienTotalSlots} ô giữ trạng thái Chưa xác định</dd>
-                    </div>
-                    <div>
-                      <dt>Tứ Hóa vận hạn</dt>
-                      <dd>Chưa mở (chỉ áp dụng Tứ Hóa nguyên cục)</dd>
-                    </div>
-                  </dl>
+                  )}
                 </>
               ) : (
                 <p className="hub-neutral-box" role="status">
@@ -1413,7 +1666,11 @@ function ElevenLayerReadingHub({
                 <article className="hub-card">
                   <h4>Truy vết diễn giải đã phát hành</h4>
                   <EpistemicBadge badgeId="unresolved" />
-                  {(readingsStatus === 'loading' || readingsStatus === 'invalid_response' || readingsStatus === 'unavailable' || readingsStatus === 'error') ? (
+                  {calendarUncertain ? (
+                    <p className="hub-neutral-box" role="status">
+                      Ranh giới ngày âm lịch chưa chắc chắn — tạm giữ thống kê diễn giải đã phát hành ở trạng thái chưa xác định.
+                    </p>
+                  ) : (readingsStatus === 'loading' || readingsStatus === 'invalid_response' || readingsStatus === 'unavailable' || readingsStatus === 'error') ? (
                     <ReadingsFetchState status={readingsStatus} retry={chartReadings?.retry} />
                   ) : (
                     <>
@@ -1421,6 +1678,14 @@ function ElevenLayerReadingHub({
                         Hiện có <strong>{controlledSummary.traceableSummary.releasedUnitCount}</strong> mục diễn giải đơn lẻ trên <strong>{controlledSummary.traceableSummary.releasedPalaceCount}</strong> cung (Cát: {controlledSummary.traceableSummary.favourableCount} · Hung: {controlledSummary.traceableSummary.unfavourableCount} · Trung tính/Hỗn hợp: {controlledSummary.traceableSummary.mixedOrNeutralCount}). Không cộng trừ cát hung, không chấm điểm số, và chưa phát hành lời luận tổng hợp toàn lá số.
                       </p>
                       <dl className="hub-counts-grid">
+                        <div>
+                          <dt>Chính tinh</dt>
+                          <dd>{controlledSummary.coverageBreakdown.major.total} ({controlledSummary.coverageBreakdown.major.explicit} sách cổ · {controlledSummary.coverageBreakdown.major.derived} suy dẫn)</dd>
+                        </div>
+                        <div>
+                          <dt>Phụ tinh</dt>
+                          <dd>{controlledSummary.coverageBreakdown.supporting.total} ({controlledSummary.coverageBreakdown.supporting.explicit} sách cổ · {controlledSummary.coverageBreakdown.supporting.derived} suy dẫn)</dd>
+                        </div>
                         <div>
                           <dt>Sách cổ / điều kiện</dt>
                           <dd>{controlledSummary.knowledgeCounts.explicitCount}</dd>
@@ -1442,6 +1707,20 @@ function ElevenLayerReadingHub({
                           <dd>{controlledSummary.knowledgeCounts.palacesWithReadingsCount}/12</dd>
                         </div>
                       </dl>
+                      {(controlledSummary.provenanceSummary.attributions.length > 0 || controlledSummary.provenanceSummary.notes.length > 0) && (
+                        <div className="hub-provenance-summary">
+                          <p className="hub-muted">
+                            <strong>Nguồn trích dẫn:</strong>{' '}
+                            {controlledSummary.provenanceSummary.attributions.slice(0, 4).join(' · ')}
+                            {controlledSummary.provenanceSummary.attributions.length > 4
+                              ? ` (+${controlledSummary.provenanceSummary.attributions.length - 4} nguồn khác)`
+                              : ''}
+                          </p>
+                          {controlledSummary.provenanceSummary.notes[0] && (
+                            <p className="hub-muted">{controlledSummary.provenanceSummary.notes[0]}</p>
+                          )}
+                        </div>
+                      )}
                     </>
                   )}
                 </article>

@@ -177,4 +177,102 @@ describe('ChartReadings retry focus & idle state',()=>{
   expect(screen.queryByText(/Chưa tải được diễn giải cho lá số này/)).not.toBeInTheDocument();
   expect(screen.getByRole('status')).toHaveTextContent('Chọn hoặc lập lá số để xem diễn giải theo cung.');
  });
+
+ it('WS10 #3 & #7: checks resource status in formation summary, distinguishes released formation_peer from withheld synthesis, and deduplicates duplicate palace formation_peer entries',async()=>{
+  const user=userEvent.setup();
+  const peer=(starId)=>({
+   ...reading(starId,'menh','SYN_THAM_VU_PEER').interpretations[0],
+   formationName:'Tham Vũ Đồng Hành',
+   regime:'formation_peer',
+   peerPolicy:{precedence:'NONE',netting:false,suppression:false,polarityRead:false},
+  });
+  const dupBody={
+   schema:'b3.v3-public-chart-readings/2',availability:'released',formations:{...hold},synthesis:{...hold},
+   palaces:Object.keys(PALACE_LABELS).map(palaceId=>({
+    palaceId,
+    readings:palaceId==='menh'?[
+     {schema:'b3.v3-public-interpretations/2',availability:'released',undetermined:false,selection:{starId:'tham_lang',palaceId:'menh'},interpretations:[reading('tham_lang','menh','SYN_THAM_LANG_SINGLE').interpretations[0],peer('tham_lang')]},
+     {schema:'b3.v3-public-interpretations/2',availability:'released',undetermined:false,selection:{starId:'vu_khuc',palaceId:'menh'},interpretations:[peer('vu_khuc')]},
+    ]:[]
+   }))
+  };
+  const resource=normalizeChartReadings(dupBody);
+  expect(resource.status).toBe('available');
+  const view=render(<ChartReadings resource={resource}/>);
+  // Deduplicated in palace view: Tham Vũ Đồng Hành renders ONCE, not twice, and shortcut counts 2 unique items (not 3).
+  expect(screen.getAllByText('Cách cục · Tham Vũ Đồng Hành')).toHaveLength(1);
+  await user.click(screen.getByText(/Xem các cung có diễn giải/));
+  expect(screen.getByRole('button',{name:'Mệnh · 2 mục đã phát hành'})).toBeVisible();
+  // Formation disclosure accurately reports released formation while keeping whole-chart synthesis withheld.
+  const formationSummary=screen.getByText('Cách cục và tổng hợp lá số');
+  await user.click(formationSummary);
+  const details=formationSummary.closest('details');
+  expect(details.textContent).toContain('có 1 cách cục có lời luận đã phát hành');
+  expect(details.textContent).toContain('Tham Vũ Đồng Hành');
+  expect(details.textContent).toContain('tổng hợp toàn lá số hiện chưa được phát hành');
+  expect(details.textContent).not.toContain('Chưa có bản luận cách cục hoặc tổng hợp đã phát hành');
+  // Loading & unavailable statuses do not claim static withheld absence.
+  view.rerender(<ChartReadings resource={{status:'loading'}}/>);
+  expect(screen.getByText('Cách cục và tổng hợp lá số').closest('details').textContent).toContain('Đang tải trạng thái cách cục');
+  view.rerender(<ChartReadings resource={{status:'unavailable'}}/>);
+  expect(screen.getByText('Cách cục và tổng hợp lá số').closest('details').textContent).toContain('Chưa tải được trạng thái cách cục');
+ });
+
+ it('WS10 #1: validates supportingSummary strictly and rejects malformed or inconsistent summaries',()=>{
+  const valid=body();
+  valid.palaces[0].supportingSummary={
+   releasedCount:2,explicitCount:1,derivedCount:1,
+   favourableCount:1,unfavourableCount:0,mixedOrNeutralCount:1,notEvaluableCount:0,
+   stars:[{starId:'huu_bat',releasedCount:1,regimes:['derived_rule']},{starId:'ta_phu',releasedCount:1,regimes:['explicit_rule']}]
+  };
+  expect(normalizeChartReadings(valid).status).toBe('available');
+  for(const mutate of [
+   x=>{x.palaces[0].supportingSummary.derivedCount=9;},
+   x=>{x.palaces[0].supportingSummary.stars[0].prose='LEAK';},
+   x=>{x.palaces[0].supportingSummary.stars[0].starId='not_a_star';},
+   x=>{x.palaces[0].supportingSummary.stars[0].starId='tu_vi';},
+   x=>{x.palaces[0].supportingSummary.stars[0].regimes=['formation_peer'];},
+   x=>{const sparse=[];sparse.length=1;x.palaces[0].supportingSummary.stars=sparse;x.palaces[0].supportingSummary.releasedCount=0;x.palaces[0].supportingSummary.explicitCount=0;x.palaces[0].supportingSummary.derivedCount=0;x.palaces[0].supportingSummary.favourableCount=0;x.palaces[0].supportingSummary.mixedOrNeutralCount=0;},
+   x=>{Object.defineProperty(x.palaces[0].supportingSummary,'releasedCount',{get(){return 2;},enumerable:true});},
+   x=>{Object.setPrototypeOf(x.palaces[0].supportingSummary,new Map());},
+   x=>{x.availability='none_released';for(const p of x.palaces)p.readings=[];},
+  ]){
+   const bad=structuredClone(valid);mutate(bad);
+   expect(normalizeChartReadings(bad).status).toBe('invalid_response');
+  }
+  // SEC-03: direct JS call exceeding 256 KiB is rejected fail-closed
+  const huge=body();
+  huge.palaces[0].readings[0].interpretations[0].paragraphs=Array.from({length:8},()=>'a'.repeat(3900));
+  for(let i=1;i<12;i+=1){
+   const starIds=['tu_vi','thien_phu','thai_duong','vu_khuc','thien_dong','liem_trinh','thai_am','tham_lang','cu_mon','thien_tuong','thien_luong'];
+   const pId=Object.keys(PALACE_LABELS)[i];
+   const r=reading(starIds[i-1],pId,'x');
+   r.interpretations[0].paragraphs=Array.from({length:8},()=>'b'.repeat(3900));
+   huge.palaces[i].readings=[r];
+  }
+  expect(new TextEncoder().encode(JSON.stringify(huge)).length).toBeGreaterThan(256*1024);
+  expect(normalizeChartReadings(huge).status).toBe('invalid_response');
+ });
+
+ it('WS10 F3: subtracts already-rendered supporting units from the remaining supporting-star banner and hides it when 0 remain',()=>{
+  const hb=reading('huu_bat','menh','SYN_HUU_BAT_RENDERED');
+  const payload=body();
+  payload.palaces[0].readings=[hb];
+  payload.palaces[0].supportingSummary={
+   releasedCount:2,explicitCount:1,derivedCount:1,
+   favourableCount:1,unfavourableCount:1,mixedOrNeutralCount:0,notEvaluableCount:0,
+   stars:[{starId:'huu_bat',releasedCount:1,regimes:['derived_rule']},{starId:'ta_phu',releasedCount:1,regimes:['explicit_rule']}]
+  };
+  const view=render(<ChartReadings resource={normalizeChartReadings(payload)}/>);
+  expect(screen.getByText(/còn có 1 diễn giải phụ tinh đã phát hành/)).toBeVisible();
+
+  const exactOnly=structuredClone(payload);
+  exactOnly.palaces[0].supportingSummary={
+   releasedCount:1,explicitCount:0,derivedCount:1,
+   favourableCount:0,unfavourableCount:1,mixedOrNeutralCount:0,notEvaluableCount:0,
+   stars:[{starId:'huu_bat',releasedCount:1,regimes:['derived_rule']}]
+  };
+  view.rerender(<ChartReadings resource={normalizeChartReadings(exactOnly)}/>);
+  expect(screen.queryByText(/còn có \d+ diễn giải phụ tinh/)).not.toBeInTheDocument();
+ });
 });

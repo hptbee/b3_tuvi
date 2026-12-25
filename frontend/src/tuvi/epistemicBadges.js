@@ -58,6 +58,33 @@ export function getEpistemicBadge(badgeId) {
 }
 
 /**
+ * Classifies a released public V3 reading DTO into one of 3 disjoint regime buckets:
+ * 'explicit' (single-star classical), 'derived_rule' (controlled derived), or 'formation_peer'.
+ */
+export function classifyV3Regime(reading) {
+  if (!reading || typeof reading !== 'object') return 'explicit';
+  if (reading.regime === 'formation_peer') return 'formation_peer';
+  if (reading.regime === 'derived_rule') return 'derived_rule';
+  return 'explicit';
+}
+
+/**
+ * Strictly partitions an array of V3 readings into 3 disjoint sets.
+ */
+export function partitionV3Readings(readings) {
+  const explicit = [];
+  const derived = [];
+  const formation = [];
+  for (const item of Array.isArray(readings) ? readings : []) {
+    const kind = classifyV3Regime(item);
+    if (kind === 'formation_peer') formation.push(item);
+    else if (kind === 'derived_rule') derived.push(item);
+    else explicit.push(item);
+  }
+  return { explicit, derived, formation };
+}
+
+/**
  * Maps a released public V3 reading DTO to one of the 6 plain-Vietnamese badges.
  */
 export function badgeForV3Reading(reading) {
@@ -69,6 +96,21 @@ export function badgeForV3Reading(reading) {
     return EPISTEMIC_BADGES.source_conditional;
   }
   return EPISTEMIC_BADGES.classical_direct;
+}
+
+/**
+ * Computes all distinct epistemic badge IDs across ALL readings (not items[0] only),
+ * prioritizing explicit single-star classical badges, then controlled_derived, then formation_peer.
+ */
+export function badgeIdsForV3Readings(readings) {
+  const { explicit, derived, formation } = partitionV3Readings(readings);
+  const ordered = [...explicit, ...derived, ...formation];
+  const ids = [];
+  for (const item of ordered) {
+    const id = badgeForV3Reading(item).id;
+    if (!ids.includes(id)) ids.push(id);
+  }
+  return ids;
 }
 
 export function allEpistemicBadgesSafe() {
