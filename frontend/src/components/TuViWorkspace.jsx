@@ -45,9 +45,9 @@ function TuViWorkspace({ chartData, userInfo }) {
     if (previous?.chart === chartData && previous.selection?.palaceId === selection?.palaceId && previous.selection?.star?.key === selection?.star?.key) return previous;
     return { chart: chartData, selection };
   }), [chartData]);
-  const onNavigateAnchor = useCallback((palaceId, formationId) => {
-    if (formationId) onHighlight(formationId);
-    setNavigation(previous => ({ chart: chartData, palaceId, sequence: (previous?.sequence || 0) + 1 }));
+  const onNavigateAnchor = useCallback((palaceId, formationId = null, starKey = null) => {
+    onHighlight(formationId ?? null);
+    setNavigation(previous => ({ chart: chartData, palaceId, starKey: starKey ?? null, sequence: (previous?.sequence || 0) + 1 }));
   }, [chartData, onHighlight]);
 
   return <>

@@ -96,4 +96,23 @@ describe('structural birth-hour comparison', () => {
     expect(withNotes.candidates[0].note).toBe('Private note');
     expect(JSON.stringify(withNotes)).not.toContain('Outside selection');
   });
+
+  test('aligns calendarCertainty with lunarInfo/calendar yearCertainty UNCERTAIN while keeping BOUNDARY_UNCERTAIN and null distinct', () => {
+    const lunarYearUncertain = response();
+    lunarYearUncertain.lunarInfo = { yearCertainty: 'UNCERTAIN' };
+    expect(normalizeComparisonChart(lunarYearUncertain).facts.calendarCertainty).toBe('YEAR_UNCERTAIN');
+
+    const calYearUncertain = response();
+    calYearUncertain.calendar.yearCertainty = 'UNCERTAIN';
+    expect(normalizeComparisonChart(calYearUncertain).facts.calendarCertainty).toBe('YEAR_UNCERTAIN');
+
+    const boundaryUncertain = response();
+    boundaryUncertain.calendar.certainty = 'BOUNDARY_UNCERTAIN';
+    boundaryUncertain.lunarInfo = { yearCertainty: 'UNCERTAIN' };
+    expect(normalizeComparisonChart(boundaryUncertain).facts.calendarCertainty).toBe('BOUNDARY_UNCERTAIN');
+
+    const missingCalendar = response();
+    delete missingCalendar.calendar;
+    expect(normalizeComparisonChart(missingCalendar).facts.calendarCertainty).toBeNull();
+  });
 });

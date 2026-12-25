@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { API_BASE } from '../../apiBase';
 import { BIRTH_RANGE_TEXT } from '../../tuvi/birthInput';
+import { isCalendarYearUncertain } from '../../tuvi/readingLayers';
 import CalendarNotice from '../../components/CalendarNotice';
 import ChartScroll from '../../components/ChartScroll';
 import { BIRTH_HOURS, buildScenarios, clockLabel, validateComparisonBirth } from './hours.mjs';
@@ -13,6 +14,7 @@ import './birth-hour.css';
 const ComparisonDetails = lazy(() => import('./ComparisonDetails.jsx'));
 const TuViChart = lazy(() => import('../../components/TuViChart'));
 const EMPTY_BIRTH = { day: '', month: '', year: '', gender: '' };
+const UNCERTAIN_RELEASED_RESOURCE = Object.freeze({ status: 'available', availability: 'not_evaluable', palaces: Object.freeze([]) });
 const MODES = [['all', 'Chưa biết giờ sinh'], ['range', 'Nhớ khoảng giờ'], ['specific', 'Có vài giờ nghi ngờ']];
 const LIMIT = 4;
 const numberInput = (value) => value === '' ? '' : Number(value);
@@ -94,7 +96,7 @@ function CandidateCard({ scenario, item, selected, full, excluded, busy, pin, no
     {excluded ? <button className="secondary-button" type="button" onClick={actions.exclude}>Khôi phục {title}</button>
       : ready ? <>
         <Facts facts={item.normalized.facts} />
-        {item.normalized.facts.calendarCertainty && item.normalized.facts.calendarCertainty !== 'COMPUTED' &&
+        {item.normalized.facts.calendarCertainty !== 'COMPUTED' &&
           <CalendarNotice calendar={item.chart.calendar} />}
         <div className="bh-card-actions">
           <label className="bh-select"><input type="checkbox" checked={selected} disabled={full && !selected}
@@ -121,7 +123,7 @@ function PrintableComparison({ document }) {
   return <section className="bh-print" aria-label="Bản in đối chiếu giờ sinh">
     <h1>So sánh giờ sinh</h1>
     <p>Đối chiếu cấu trúc lá số Tử Vi · Lịch V4 · Giờ Việt Nam (UTC+7)</p>
-    <p>Ngày in {new Date().toLocaleDateString('vi-VN')} · approvedInterpretation: false</p>
+    <p>Ngày in {new Date().toLocaleDateString('vi-VN')} · Chưa kèm luận giải đã duyệt</p>
     <p>{document.birth.day}/{document.birth.month}/{document.birth.year} · {document.birth.gender === 1 ? 'Nam' : 'Nữ'}</p>
     {document.rows.map(item => <article key={item.id}>
       <h2>Giờ {item.label} · {item.scenario.selectedRange ?? item.scenario.range}</h2>
@@ -298,6 +300,7 @@ export default function BirthHourPage({ prefill, onResetPrefill }) {
     <Suspense fallback={<p role="status">Đang tải lá số…</p>}>
       <ChartScroll skipTargetId="bh-full-chart-end"><TuViChart lunarInfo={openItem.chart.lunarInfo} tuviInfo={openItem.chart.tuviInfo}
         normalizedChart={openItem.chart.normalizedChart} calendar={openItem.chart.calendar} userInfo={openItem.birth}
+        releasedChartResource={isCalendarYearUncertain(openItem.chart) ? UNCERTAIN_RELEASED_RESOURCE : null}
         birthHourLabel={`${openItem.scenario.selectedRange ?? openItem.scenario.range} · ${openItem.scenario.label}`} /></ChartScroll>
     </Suspense>
     <div id="bh-full-chart-end" />

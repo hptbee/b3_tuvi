@@ -18,6 +18,7 @@ import {
   isCalendarYearUncertain,
   majorStarsOf,
   normalizeFormationName,
+  palaceByFunctionId,
   supportingStarsOf,
 } from '../tuvi/readingLayers.js';
 import { certaintyLabel, gradeLabel } from '../tuvi/formationModel.js';
@@ -268,7 +269,7 @@ function SupportingStarContextualPanel({ star, palace, committedChart, committed
     && (batchEntry.interpretations?.length ?? 0) > 0
     && batchEntry.interpretations.every((it) => it.regime === 'formation_peer'),
   );
-  const natalUncertain = isCalendarYearUncertain(committedChart?.calendar, lunarInfo);
+  const natalUncertain = isCalendarYearUncertain(committedChart, lunarInfo);
   const batchLoading = batchStatus === 'loading';
   const batchInvalid = batchStatus === 'invalid_response';
   const batchFailed = batchStatus === 'unavailable' || batchStatus === 'error';
@@ -426,8 +427,8 @@ function ElevenLayerReadingHub({
   const baseId = useId();
   const chart = useMemo(() => mapChart(chartData), [chartData]);
   const committedChart = useMemo(
-    () => (chart ? { ...chart, calendar: chartData?.calendar ?? null } : null),
-    [chart, chartData?.calendar],
+    () => (chart ? { ...chart, calendar: chartData?.calendar ?? null, lunarInfo: chartData?.lunarInfo ?? null, normalizedChart: chartData?.normalizedChart ?? null } : null),
+    [chart, chartData?.calendar, chartData?.lunarInfo, chartData?.normalizedChart],
   );
   const [schoolView, setSchoolView] = useState('nam_phai');
   const [activeLayerId, setActiveLayerId] = useState('la_so');
@@ -561,7 +562,7 @@ function ElevenLayerReadingHub({
     || (typeof tv?.cucInfo === 'string' && tv.cucInfo.trim() ? tv.cucInfo : null)
     || 'Chưa xác định';
   const amDuongLabel = tv?.textAmDuong || 'Theo thiên can năm sinh & giới tính';
-  const calendarUncertain = isCalendarYearUncertain(chartData?.calendar, chartData?.lunarInfo);
+  const calendarUncertain = isCalendarYearUncertain(chartData);
 
   const readingsStatus = chartReadings?.status ?? 'idle';
   const chartWideUncertain = readingsStatus === 'available'
@@ -687,7 +688,15 @@ function ElevenLayerReadingHub({
         <button
           type="button"
           className="secondary-button hub-jump-btn"
-          onClick={() => onNavigateAnchor(activePalace.id)}
+          onClick={() => {
+            const activeStarKey = activeLayerId === 'chinh_tinh'
+              ? (activeMajorStar?.key ?? null)
+              : activeLayerId === 'phu_tinh'
+                ? (activeSupportingStar?.key ?? null)
+                : null;
+            if (activeStarKey) onNavigateAnchor(activePalace.id, null, activeStarKey);
+            else onNavigateAnchor(activePalace.id);
+          }}
         >
           Mở cung {palaceTitle(activePalace)} trên lá số
         </button>
@@ -1232,12 +1241,31 @@ function ElevenLayerReadingHub({
               ) : formationModel.releasedPeers.length > 0 ? (
                 <div className="hub-released-formations">
                   <h4 className="hub-section-heading">Cách cục có luận giải đã phát hành ({formationModel.releasedPeers.length})</h4>
-                  {formationModel.releasedPeers.map((entry, idx) => (
+                  {formationModel.releasedPeers.map((entry, idx) => {
+                    const peerPalace = palaceByFunctionId(chart, entry.palaceId);
+                    const normPeerName = normalizeFormationName(entry.item?.formationName);
+                    const matchedStruct = normPeerName
+                      ? formationModel.structuralMatches.find((m) => normalizeFormationName(m.name) === normPeerName) || null
+                      : null;
+                    const peerAnchorId = matchedStruct?.anchorPalaceId && chart.palaces[matchedStruct.anchorPalaceId]
+                      ? matchedStruct.anchorPalaceId
+                      : peerPalace?.id ?? null;
+                    return (
                     <div key={`${entry.palaceId}:${entry.item?.formationName || entry.starId}:${idx}`} className="hub-formation-peer-block">
                       <div className="hub-inline-meta">
                         <FormationLifecycleBadges lifecycle={entry.lifecycle} />
                         <EpistemicBadge badgeId="source_conditional" />
                         <span className="hub-formation-peer-pill">Cách cục song song</span>
+                        {typeof onNavigateAnchor === 'function' && peerAnchorId && chart.palaces[peerAnchorId] && (
+                          <button
+                            type="button"
+                            className="secondary-button hub-jump-btn"
+                            aria-label={`Mở cung ${palaceTitle(chart.palaces[peerAnchorId])} trên lá số${entry.item?.formationName ? ` — ${entry.item.formationName}` : ''}`}
+                            onClick={() => onNavigateAnchor(peerAnchorId, matchedStruct?.id ?? null)}
+                          >
+                            Mở cung {palaceTitle(chart.palaces[peerAnchorId])} trên lá số
+                          </button>
+                        )}
                       </div>
                       <ReleasedV3Readings
                         interpretations={[entry.item]}
@@ -1265,7 +1293,8 @@ function ElevenLayerReadingHub({
                         </details>
                       )}
                     </div>
-                  ))}
+                    );
+                  })}
                 </div>
               ) : (
                 <p className="hub-neutral-box" role="status">
@@ -1299,6 +1328,9 @@ function ElevenLayerReadingHub({
                             : item.interpretationReleased
                               ? 'Cách cục này đã có lời luận song song phát hành ở mục phía trên; phần này chỉ ghi nhận đối chiếu cấu trúc kỹ thuật.'
                               : 'Chỉ ghi nhận đối chiếu cấu trúc sao — chưa phát hành lời luận cho cách cục này.';
+                    const structAnchorId = (item.anchorPalaceId && chart.palaces[item.anchorPalaceId])
+                      ? item.anchorPalaceId
+                      : (item.palaceIds?.find((pid) => Boolean(chart.palaces[pid])) ?? null);
                     return (
                       <li key={item.id} className="hub-list-row hub-list-row--stacked">
                         <div className="hub-inline-meta">
@@ -1307,6 +1339,16 @@ function ElevenLayerReadingHub({
                           <EpistemicBadge badgeId={itemBadgeId} />
                           {readingsReady && item.interpretationReleased && (
                             <span className="hub-formation-peer-pill">Đã có lời luận song song phía trên</span>
+                          )}
+                          {typeof onNavigateAnchor === 'function' && structAnchorId && chart.palaces[structAnchorId] && (
+                            <button
+                              type="button"
+                              className="secondary-button hub-jump-btn"
+                              aria-label={`Mở cung ${palaceTitle(chart.palaces[structAnchorId])} trên lá số — ${item.name}`}
+                              onClick={() => onNavigateAnchor(structAnchorId, item.id)}
+                            >
+                              Mở cung {palaceTitle(chart.palaces[structAnchorId])} trên lá số
+                            </button>
                           )}
                         </div>
                         <details key={`ev:${item.id}`} className="hub-details hub-formation-evidence">
@@ -1805,10 +1847,10 @@ function ElevenLayerReadingHub({
                       <button
                         type="button"
                         className="secondary-button hub-theme-jump-btn"
-                        disabled={!bucket.targetPalaceId}
-                        onClick={() => bucket.targetPalaceId && navigateToLayer(bucket.targetLayerId, bucket.targetPalaceId)}
+                        disabled={!bucket.targetIsChartWide && !bucket.targetPalaceId}
+                        onClick={() => (bucket.targetIsChartWide || bucket.targetPalaceId) && navigateToLayer(bucket.targetLayerId, bucket.targetIsChartWide ? null : bucket.targetPalaceId)}
                       >
-                        Mở {bucket.targetLayerShortLabel}{bucket.targetPalaceTitle ? ` · cung ${bucket.targetPalaceTitle}` : ''}
+                        Mở {bucket.targetLayerShortLabel}{!bucket.targetIsChartWide && bucket.targetPalaceTitle ? ` · cung ${bucket.targetPalaceTitle}` : ''}
                       </button>
                     </div>
                   </article>

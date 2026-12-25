@@ -67,14 +67,16 @@ it.each(fixture.cases)('B19D19: the corrected, re-reviewed 04a Hợi/Canh prose 
  const expectedAvailability={hoi_canh_female:'released',hoi_canh_male_peer:'released',hoi_non_canh:'not_evaluable',dau_canh_not_prose:'released'};
  expect(body.availability).toBe(expectedAvailability[f.id]);
  const unknown=body.availability==='not_evaluable';
- const menhReadings=body.palaces.find(p=>p.palaceId==='menh').readings;
+ const menhPalace=body.palaces.find(p=>p.palaceId==='menh');
+ const menhReadings=menhPalace.readings;
  if(unknown)expect(menhReadings).toEqual([]);
  const chartWideUnknown=unknown&&!body.palaces.some(p=>p.readings.length>0);
- const menhUnknown=chartWideUnknown||menhReadings.some(r=>r.availability==='not_evaluable');
+ const menhUnknown=chartWideUnknown||menhReadings.some(r=>r.availability==='not_evaluable')||(menhPalace.supportingSummary?.notEvaluableCount??0)>0;
+ const menhHasSupporting=(menhPalace.supportingSummary?.releasedCount??0)>0;
  expect(menhReadings.filter(r=>r.availability==='released')).toHaveLength(f.proseNecessaryMatch?1:0);
  if(f.proseNecessaryMatch)expect(within(panel).getByRole('region',{name:/Thiên Đồng tại cung/})).toBeVisible();
  else{
-  expect(within(panel).getByText(menhUnknown?/Chưa đủ dữ liệu chắc chắn để đánh giá đầy đủ/:/Chưa có diễn giải đã phát hành phù hợp với cung Mệnh/)).toBeVisible();
+  expect(within(panel).getByText(menhUnknown?/Chưa đủ dữ liệu chắc chắn để đánh giá đầy đủ/:menhHasSupporting?/Chưa có diễn giải chính tinh đã phát hành tại cung Mệnh/:/Chưa có diễn giải đã phát hành phù hợp với cung Mệnh/)).toBeVisible();
   expect(within(panel).queryByRole('region',{name:/Thiên Đồng tại cung/})).not.toBeInTheDocument();
   if(unknown&&!chartWideUnknown){
    const undeterminedPalace=body.palaces.find(p=>p.readings.some(r=>r.availability==='not_evaluable'));

@@ -19,6 +19,7 @@ import {
   buildStarSystemSummary,
   buildTemporalDisplayModel,
   buildTuHoaAndFlyingSummary,
+  isCalendarYearUncertain,
   resolveFormationLifecycle,
   supportingStarsOf,
 } from '../tuvi/readingLayers.js';
@@ -1852,5 +1853,93 @@ describe('WS-I — Product Integration, 4-Axis Lifecycle, Palace Interactions, T
     const layer11 = view.container.querySelector('.hub-layer-panel');
     expect(layer11.textContent).toContain('tạm giữ thống kê diễn giải đã phát hành ở trạng thái chưa xác định');
     expect(layer11.querySelector('.hub-provenance-summary')).toBeNull();
+  });
+
+  it('S9 quality regressions: preserves starKey on Layer 3/4 chart jump, adds Layer 7 anchor jumps, omits palace suffix on chart-wide Layer 11 jumps, and enforces 320px select reflow CSS', async () => {
+    const user = userEvent.setup();
+    const { birth, chartData } = realChartFixture({ day: 3, month: 11, year: 1992, hour: 0, gender: -1, name: '' });
+    const chart = mapChart(chartData);
+    const dualMajorPalace = Object.values(chart.palaces).find(
+      (p) => p.stars.filter((s) => s.category === 'chinh_tinh' || s.list === 'major').length >= 2
+        && supportingStarsOf(p).length >= 2,
+    );
+    expect(dualMajorPalace).toBeDefined();
+    const majors = dualMajorPalace.stars.filter((s) => s.category === 'chinh_tinh' || s.list === 'major');
+    const supportings = supportingStarsOf(dualMajorPalace);
+    const onNavigateAnchor = vi.fn();
+
+    vi.stubGlobal('fetch', vi.fn(async () => ({
+      ok: true,
+      status: 200,
+      text: async () => JSON.stringify({
+        schema: 'b3.v3-public-interpretations/2',
+        availability: 'no_applicable',
+        selection: { starId: contextualStarId(supportings[1]) || 'loc_ton', palaceId: 'menh' },
+        interpretations: [],
+        undetermined: false,
+      }),
+    })));
+
+    const chartReadings = makeReleasedResource(chartData);
+    const formations = [
+      { id: 'f_peer', name: 'Cách cục thử nghiệm song song', type: 'cat_cach', palaceIds: [chart.menhId], anchorPalaceId: chart.menhId },
+      { id: 'f_struct', name: 'Thiên Ất Củng Mệnh', type: 'cat_cach', palaceIds: [dualMajorPalace.id], anchorPalaceId: dualMajorPalace.id },
+    ];
+    const { container } = render(
+      <ElevenLayerReadingHub
+        chartData={chartData}
+        userInfo={birth}
+        chartReadings={chartReadings}
+        formations={formations}
+        selection={{ palaceId: dualMajorPalace.id, star: null }}
+        onNavigateAnchor={onNavigateAnchor}
+      />,
+    );
+
+    const tabs = screen.getByRole('tablist', { name: '11 tầng đọc lá số' });
+
+    // Layer 3: select 2nd major star and click "Mở cung ... trên lá số" -> passes starKey
+    await user.click(within(tabs).getByRole('tab', { name: /Chính Tinh/ }));
+    const majorChips = within(screen.getByRole('group', { name: /Chuyển nhanh chính tinh/ })).getAllByRole('button');
+    await user.click(majorChips[1]);
+    await user.click(screen.getByRole('button', { name: /Mở cung .* trên lá số/ }));
+    expect(onNavigateAnchor).toHaveBeenLastCalledWith(dualMajorPalace.id, null, majors[1].key);
+
+    // Layer 4: select 2nd supporting star and click "Mở cung ... trên lá số" -> passes starKey
+    await user.click(within(tabs).getByRole('tab', { name: /Phụ Tinh/ }));
+    const supChips = within(screen.getByRole('group', { name: /Chuyển nhanh phụ tinh/ })).getAllByRole('button');
+    await user.click(supChips[1]);
+    await user.click(screen.getByRole('button', { name: /Mở cung .* trên lá số/ }));
+    expect(onNavigateAnchor).toHaveBeenLastCalledWith(dualMajorPalace.id, null, supportings[1].key);
+
+    // Layer 7: released formation peers and structural matches both offer anchor jump buttons
+    await user.click(within(tabs).getByRole('tab', { name: /Cách Cục/ }));
+    const layer7 = container.querySelector('.hub-layer-panel');
+    const peerJump = within(layer7).getAllByRole('button', { name: /Cách cục thử nghiệm song song/ })[0];
+    await user.click(peerJump);
+    expect(onNavigateAnchor).toHaveBeenLastCalledWith(chart.menhId, 'f_peer');
+    const structJump = within(layer7).getByRole('button', { name: /Thiên Ất Củng Mệnh/ });
+    await user.click(structJump);
+    expect(onNavigateAnchor).toHaveBeenLastCalledWith(dualMajorPalace.id, 'f_struct');
+
+    // Layer 11: chart-wide target layers omit "· cung ..." while palace-scoped layers keep it
+    await user.click(within(tabs).getByRole('tab', { name: /Tổng hợp/ }));
+    const layer11 = container.querySelector('.hub-layer-panel');
+    expect(within(layer11).getByRole('button', { name: 'Mở Mệnh–Thân–Cục' })).toBeVisible();
+    expect(within(layer11).getByRole('button', { name: 'Mở Cách Cục' })).toBeVisible();
+    expect(within(layer11).getByRole('button', { name: 'Mở Vận Hạn' })).toBeVisible();
+    expect(within(layer11).getByRole('button', { name: /Mở Chính Tinh · cung Quan lộc/i })).toBeVisible();
+
+    // 320px mobile reflow CSS checks
+    const css = readFileSync(
+      resolve(dirname(fileURLToPath(import.meta.url)), 'ElevenLayerReadingHub.css'),
+      'utf8',
+    );
+    expect(css).toMatch(/\.hub-control-label\s*\{[^}]*max-width:\s*100%[^}]*min-width:\s*0/s);
+    expect(css).toMatch(/\.hub-control-label select\s*\{[^}]*width:\s*100%[^}]*max-width:\s*100%[^}]*min-width:\s*0/s);
+
+    // S2: isCalendarYearUncertain detects normalizedChart.lunar.yearCertainty while keeping minimal null-calendar charts safe
+    expect(isCalendarYearUncertain({ normalizedChart: { lunar: { yearCertainty: 'UNCERTAIN' } } })).toBe(true);
+    expect(isCalendarYearUncertain({ normalizedChart: { ok: true, palaces: [] } })).toBe(false);
   });
 });

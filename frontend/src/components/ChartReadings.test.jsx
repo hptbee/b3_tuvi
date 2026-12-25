@@ -275,4 +275,29 @@ describe('ChartReadings retry focus & idle state',()=>{
   view.rerender(<ChartReadings resource={normalizeChartReadings(exactOnly)}/>);
   expect(screen.queryByText(/còn có \d+ diễn giải phụ tinh/)).not.toBeInTheDocument();
  });
+
+ it('distinguishes empty major readings beside supportingSummary, surfaces supporting notEvaluableCount uncertainty, and clarifies shortcut scope',()=>{
+  const payload=body();
+  payload.palaces[0].readings=[];
+  payload.palaces[0].supportingSummary={
+   releasedCount:2,explicitCount:1,derivedCount:1,
+   favourableCount:1,unfavourableCount:1,mixedOrNeutralCount:0,notEvaluableCount:0,
+   stars:[{starId:'huu_bat',releasedCount:1,regimes:['derived_rule']},{starId:'ta_phu',releasedCount:1,regimes:['explicit_rule']}]
+  };
+  const view=render(<ChartReadings resource={normalizeChartReadings(payload)}/>);
+  expect(screen.getByText('Xem các cung có diễn giải chính tinh / cách cục (1)')).toBeVisible();
+  expect(screen.getByText('Chưa có diễn giải chính tinh đã phát hành tại cung Mệnh trong lá số này.')).toBeVisible();
+  expect(screen.queryByText(/Chưa có diễn giải đã phát hành phù hợp với cung Mệnh/)).not.toBeInTheDocument();
+  expect(screen.getByText(/còn có 2 diễn giải phụ tinh đã phát hành/)).toBeVisible();
+
+  const uncertainSup=structuredClone(payload);
+  uncertainSup.palaces[0].supportingSummary={
+   releasedCount:0,explicitCount:0,derivedCount:0,
+   favourableCount:0,unfavourableCount:0,mixedOrNeutralCount:0,notEvaluableCount:1,
+   stars:[]
+  };
+  view.rerender(<ChartReadings resource={normalizeChartReadings(uncertainSup)}/>);
+  expect(screen.getByText('Chưa đủ dữ liệu chắc chắn để đánh giá đầy đủ diễn giải tại cung này.')).toBeVisible();
+  expect(screen.queryByText(/Chưa có diễn giải.*tại cung Mệnh/)).not.toBeInTheDocument();
+ });
 });

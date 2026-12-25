@@ -53,11 +53,15 @@ function PalaceReadings({resource,palaceId}){
  const remainingSupportingCount=Math.max(0,(palaceEntry?.supportingSummary?.releasedCount??0)-renderedSupportingUnits);
  // Top-level not_evaluable is chart-wide only when no palace lists a per-star reading; otherwise it just means some star is undetermined.
  const chartWide=resource.availability==='not_evaluable'&&!(resource.palaces??[]).some(p=>(p.readings??[]).length>0);
- const unknown=chartWide||readings.some(r=>r.availability==='not_evaluable');
+ const unknown=chartWide||readings.some(r=>r.availability==='not_evaluable')||(palaceEntry?.supportingSummary?.notEvaluableCount??0)>0;
  // OD-UX-01: an unmatched or uncertain cell shows only a neutral availability message, never general star knowledge.
  return <div className="chart-readings-palace">
   {unknown&&<p className="chart-readings-neutral" aria-live="polite">Chưa đủ dữ liệu chắc chắn để đánh giá đầy đủ diễn giải tại cung này.</p>}
-  {!released.length&&!unknown&&<p className="chart-readings-neutral" aria-live="polite">Chưa có diễn giải đã phát hành phù hợp với cung {PALACE_LABELS[palaceId]} trong lá số này.</p>}
+  {!released.length&&!unknown&&<p className="chart-readings-neutral" aria-live="polite">
+   {remainingSupportingCount>0
+    ?`Chưa có diễn giải chính tinh đã phát hành tại cung ${PALACE_LABELS[palaceId]} trong lá số này.`
+    :`Chưa có diễn giải đã phát hành phù hợp với cung ${PALACE_LABELS[palaceId]} trong lá số này.`}
+  </p>}
   {released.map(r=><ReleasedV3Readings key={r.selection.starId} interpretations={r.interpretations} undetermined={r.undetermined===true} starName={CONTEXT_STAR_NAMES[r.selection.starId]||r.selection.starId} palaceName={PALACE_LABELS[palaceId]}/>)}
   <p className="chart-readings-note">
    Mục này liệt kê diễn giải của chính tinh{remainingSupportingCount>0?` (cung ${PALACE_LABELS[palaceId]} còn có ${remainingSupportingCount} diễn giải phụ tinh đã phát hành khi chọn từng sao phụ trên lá số hoặc tại Tầng 4).`:'. Diễn giải đã phát hành của sao phụ hiện khi chọn sao đó trên lá số.'}
@@ -77,7 +81,7 @@ export default function ChartReadings({resource,temporalFocus=null,onClearTimeFo
  return <section className="panel evidence-panel chart-readings-panel" aria-label="Diễn giải theo cung" aria-busy={resource.status==='loading'}>
   <h2 id="chart-readings-heading" ref={readingsHeading} tabIndex={-1}>Diễn giải theo cung</h2>
   {availablePalaces.length>0&&<details className="released-palace-shortcuts">
-   <summary>Xem các cung có diễn giải ({availablePalaces.length})</summary>
+   <summary>Xem các cung có diễn giải chính tinh / cách cục ({availablePalaces.length})</summary>
    <nav className="released-palace-navigation" aria-label="Cung có diễn giải đã phát hành">
     {availablePalaces.map(p=><button type="button" key={p.palaceId} aria-pressed={palaceId===p.palaceId} onClick={()=>setPalaceId(p.palaceId)}>{PALACE_LABELS[p.palaceId]} · {p.count} mục đã phát hành</button>)}
    </nav>

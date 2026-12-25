@@ -193,3 +193,29 @@ it.each([
  expect(screen.queryByText(prose)).not.toBeInTheDocument();
  expect(screen.getByText('Chưa đủ dữ liệu chắc chắn để đánh giá diễn giải cho sao này tại cung này.')).toBeVisible();
 });
+
+it('S4: suppresses legacy contextualByPalace prose when natal calendar is uncertain', () => {
+ const fetcher = vi.fn();
+ vi.stubGlobal('fetch', fetcher);
+ const legacyByPalace = {
+  menh: [{
+   starId: 'tuong_quan',
+   palace: 'menh',
+   polarity: 'favourable',
+   paragraphs: ['SYN_LEGACY_MUST_NOT_LEAK_ON_UNCERTAIN'],
+   conditionVi: 'SYN cond',
+   provenance: { sourceAuthentication: 'authenticated' },
+  }],
+ };
+ render(
+  <StarQuickView
+   {...props}
+   committedChart={{ revision: 1, calendar: { certainty: 'BOUNDARY_UNCERTAIN' } }}
+   contextualByPalace={legacyByPalace}
+   releasedChartResource={batch}
+  />,
+ );
+ expect(screen.queryByText('SYN_LEGACY_MUST_NOT_LEAK_ON_UNCERTAIN')).not.toBeInTheDocument();
+ expect(screen.getByText('Chưa đủ dữ liệu chắc chắn để đánh giá diễn giải cho sao này tại cung này.')).toBeVisible();
+ expect(fetcher).not.toHaveBeenCalled();
+});

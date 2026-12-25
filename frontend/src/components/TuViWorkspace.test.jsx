@@ -144,3 +144,17 @@ it('joins only an applied server placement to the chart, clears stale draft focu
   expect(container.querySelector('.is-time-focused')).toBeNull();
   expect(screen.queryByRole('button', { name: 'Xem Tiểu hạn trên lá số' })).not.toBeInTheDocument();
 });
+
+it('S6: clears stale formation highlight when navigating to a non-formation anchor from the 11-layer hub', async () => {
+  const user = userEvent.setup();
+  const { container } = render(<TuViWorkspace chartData={chartData} userInfo={userInfo} />);
+  await openAdvancedTools(user);
+  const toggle = await screen.findByRole('button', { name: 'Xem trên lá số: Thiên Ất Củng Mệnh' });
+  await user.click(toggle);
+  expect(container.querySelectorAll('.palace-box.is-formation')).toHaveLength(2);
+
+  const hubTabs = screen.getByRole('tablist', { name: '11 tầng đọc lá số' });
+  await user.click(within(hubTabs).getByRole('tab', { name: /Tam Phương/ }));
+  await user.click(screen.getByRole('button', { name: /Mở cung MỆNH trên lá số/ }));
+  expect(container.querySelector('.is-formation')).toBeNull();
+});

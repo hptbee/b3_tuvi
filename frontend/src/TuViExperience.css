@@ -87,7 +87,7 @@
 }
 
 @media print {
-  .results-heading, .tuvi-flow-nav, .input-column, .tuvi-result-title, .chart-actions, .cach-cuc-panel, .evidence-panel, .tuvi-results-layout .form-container, .chart-skip-link { display: none !important; }
+  .results-heading, .tuvi-flow-nav, .input-column, .tuvi-result-title, .chart-actions, .cach-cuc-panel, .evidence-panel, .eleven-layer-hub, .tuvi-results-layout .form-container, .chart-skip-link { display: none !important; }
   .tuvi-results-layout { display: block; }
   .chart-view { display: block; }
   .chart-scroll { overflow: visible; padding: 0; margin-inline: 0; }

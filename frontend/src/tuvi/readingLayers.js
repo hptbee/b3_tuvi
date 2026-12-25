@@ -31,6 +31,8 @@ export const SCHOOL_VIEWS = Object.freeze([
   }),
 ]);
 
+export const CHART_WIDE_LAYER_IDS = Object.freeze(new Set(['cach_cuc', 'dai_van_luu_nien', 'menh_than_cuc']));
+
 export const READING_LAYERS = Object.freeze([
   Object.freeze({ id: 'la_so', number: 1, title: 'Lá số', shortTitle: 'Lá số', defaultBadge: 'structural_analysis' }),
   Object.freeze({ id: 'menh_than_cuc', number: 2, title: 'Mệnh–Thân–Cục', shortTitle: 'Mệnh–Thân–Cục', defaultBadge: 'school_specific' }),
@@ -155,13 +157,19 @@ export function isCalendarYearUncertain(calendarOrChart, lunarInfo = null) {
   const isChartObj = Boolean(
     calendarOrChart
     && typeof calendarOrChart === 'object'
-    && (Object.hasOwn(calendarOrChart, 'calendar') || Object.hasOwn(calendarOrChart, 'lunarInfo')),
+    && (
+      Object.hasOwn(calendarOrChart, 'calendar')
+      || Object.hasOwn(calendarOrChart, 'lunarInfo')
+      || Object.hasOwn(calendarOrChart, 'normalizedChart')
+    ),
   );
   const calendar = isChartObj ? calendarOrChart.calendar : calendarOrChart;
   const lunar = lunarInfo ?? (isChartObj ? calendarOrChart.lunarInfo : null);
+  const normalizedLunar = isChartObj ? calendarOrChart.normalizedChart?.lunar : null;
   return (calendar?.certainty != null && calendar.certainty !== 'COMPUTED')
     || lunar?.yearCertainty === 'UNCERTAIN'
-    || calendar?.yearCertainty === 'UNCERTAIN';
+    || calendar?.yearCertainty === 'UNCERTAIN'
+    || normalizedLunar?.yearCertainty === 'UNCERTAIN';
 }
 
 export function normalizeFormationName(name) {
@@ -1611,6 +1619,7 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
       }
     }
 
+    const targetIsChartWide = CHART_WIDE_LAYER_IDS.has(spec.targetLayerId);
     return {
       id: spec.id,
       backendThemeId: spec.backendThemeId,
@@ -1621,9 +1630,10 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
       targetLayerId: spec.targetLayerId,
       targetLayerLabel: layerMeta.title,
       targetLayerShortLabel: layerMeta.shortTitle,
+      targetIsChartWide,
       targetPalaceId,
       targetFunctionId: spec.targetFunctionId,
-      targetPalaceTitle: targetPalace ? palaceTitle(targetPalace) : (PALACE_LABELS[spec.targetFunctionId] || null),
+      targetPalaceTitle: targetIsChartWide ? null : (targetPalace ? palaceTitle(targetPalace) : (PALACE_LABELS[spec.targetFunctionId] || null)),
       scopePalacesSummary: scopeSummaryList,
       groundedFacts: [...scopeSummaryList.slice(0, 3), ...spec.extraFacts],
       releasedStats: scopeStats,

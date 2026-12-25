@@ -87,16 +87,20 @@ export default function StarQuickView({ star, palace, client, formations = [], o
     }
     return merged;
   })();
-  const v3=natalUncertain
-    ?{status:'uncertain',interpretations:[],undetermined:false}
-    :releasedChartResource&&!supportingFallback
-      ?{status:batchStatus,interpretations:released?.interpretations??[],undetermined:released?.undetermined===true}
-      :batchOnlyFormationPeers
-        ?{status:single.status,interpretations:mergedSupportingInterpretations,undetermined:single.undetermined===true||released?.undetermined===true}
-        :single;
+  const v3=releasedChartResource
+    ?(natalUncertain
+      ?{status:'uncertain',interpretations:[],undetermined:false}
+      :!supportingFallback
+        ?{status:batchStatus,interpretations:released?.interpretations??[],undetermined:released?.undetermined===true}
+        :batchOnlyFormationPeers
+          ?{status:single.status,interpretations:mergedSupportingInterpretations,undetermined:single.undetermined===true||released?.undetermined===true}
+          :single)
+    :natalUncertain
+      ?{status:single.status==='loading'?'loading':'uncertain',interpretations:[],undetermined:false}
+      :single;
   const retryContext = releasedChartResource && !supportingFallback ? releasedChartResource.retry : single.retry;
   const { knowledge, retry } = useStarKnowledge(star, Boolean(star && palace && generalOpen), client);
-  const readings = contextualForStar(contextualByPalace, palace, star);
+  const readings = natalUncertain ? [] : contextualForStar(contextualByPalace, palace, star);
   useEffect(() => {
     if (!pendingContextFocus.current) return;
     if (v3.interpretations.length > 0) {
@@ -109,7 +113,7 @@ export default function StarQuickView({ star, palace, client, formations = [], o
   }, [v3.interpretations.length, readings.length]);
   if (!star || !palace) return null;
   const { available, status } = starKnowledgePresentation(star, knowledge);
-  const legacyContextState=contextualStatus(contextualByPalace);
+  const legacyContextState=natalUncertain?'ready':contextualStatus(contextualByPalace);
   const legacyRetry=retryContextual(contextualByPalace);
   const v3Retryable=v3.status==='error'&&typeof retryContext==='function';
   const legacyRetryable=legacyContextState==='error'&&typeof legacyRetry==='function';
