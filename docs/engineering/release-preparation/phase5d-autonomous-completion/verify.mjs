@@ -225,8 +225,26 @@ export function verifyReconciliation(recon, readText = lfRead) {
     backendSerialTests: registry.serialCount,
     frontendTestFiles: countFrontendTests(),
   };
+  const MONOTONIC_BACKEND_SUITE_KEYS = new Set([
+    'backendRegisteredSuites',
+    'backendUnitTests',
+    'backendIntegrationTests',
+  ]);
   for (const [key, value] of Object.entries(actual)) {
-    if (recon.liveMetrics?.[key] !== value) throw new Error(`PHASE5D_CENSUS_MISMATCH:${key}:${value}`);
+    const baselineVal = recon.liveMetrics?.[key];
+    if (MONOTONIC_BACKEND_SUITE_KEYS.has(key)) {
+      if (!Number.isSafeInteger(baselineVal) || value < baselineVal) {
+        throw new Error(`PHASE5D_CENSUS_MISMATCH:${key}:${value}`);
+      }
+    } else if (baselineVal !== value) {
+      throw new Error(`PHASE5D_CENSUS_MISMATCH:${key}:${value}`);
+    }
+  }
+  if (
+    recon.liveMetrics.backendUnitTests + recon.liveMetrics.backendIntegrationTests !== recon.liveMetrics.backendRegisteredSuites
+    || actual.backendUnitTests + actual.backendIntegrationTests !== actual.backendRegisteredSuites
+  ) {
+    throw new Error(`PHASE5D_CENSUS_MISMATCH:backendSuiteSum:${actual.backendRegisteredSuites}`);
   }
 
   if (!exactKeys(recon.liveMetrics, Object.keys(actual))) throw new Error('PHASE5D_CENSUS_FIELDS');

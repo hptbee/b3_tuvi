@@ -1,5 +1,7 @@
 // Source-scoped formation definitions. Data only: no meaning, polarity, grade evaluation or approval lives here.
 // A formation `name` is a label, never a lookup key. Conventions start UNAPPROVED; approvals are data in pinned files only.
+import { createHash } from 'node:crypto';
+import { types } from 'node:util';
 import { getStarById } from '../../../engine/starCatalog.js';
 import { normalizeChi } from '../../../engine/starNames.js';
 import { DIA_CHI, THIEN_CAN } from '../../../engine/constants.js';
@@ -418,3 +420,51 @@ export function validateFormationRelation(relation, definitionIds = new Set()) {
     }
     return { valid: errors.length === 0, errors };
 }
+
+const canonicalJsonValue = (v) => (Array.isArray(v)
+    ? v.map(canonicalJsonValue)
+    : (v !== null && typeof v === 'object'
+        ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, canonicalJsonValue(v[k])]))
+        : v));
+
+function hasProxyOrAccessorDeep(v, seen = new WeakSet()) {
+    if (v === null || typeof v !== 'object') return false;
+    if (types.isProxy(v)) return true;
+    if (seen.has(v)) return true;
+    seen.add(v);
+    try {
+        const keys = Object.getOwnPropertyNames(v);
+        for (const k of keys) {
+            const desc = Object.getOwnPropertyDescriptor(v, k);
+            if (!desc || desc.get !== undefined || desc.set !== undefined) return true;
+            if (hasProxyOrAccessorDeep(desc.value, seen)) return true;
+        }
+        return false;
+    } catch {
+        return true;
+    } finally {
+        seen.delete(v);
+    }
+}
+
+export const definitionDigestV1 = (def) => createHash('sha256')
+    .update(JSON.stringify(canonicalJsonValue(def)), 'utf8')
+    .digest('hex');
+
+/**
+ * Canonical formation definition digest (D2P-2 / Phase 6A WS7 + SEC-F05):
+ * computes SHA-256 over recursively key-sorted JSON after excluding any self-embedded
+ * `definitionDigestV1` property (such as on `W3-GATED-09-DINGPIN-08`), failing closed (`null`)
+ * on Proxy or accessor-bearing inputs without invoking traps.
+ */
+export const canonicalDefDigest = (def) => {
+    if (!def || typeof def !== 'object' || Array.isArray(def) || hasProxyOrAccessorDeep(def)) return null;
+    if (Object.hasOwn(def, 'definitionDigestV1')) {
+        const core = {};
+        for (const k of Object.keys(def)) {
+            if (k !== 'definitionDigestV1') core[k] = def[k];
+        }
+        return definitionDigestV1(core);
+    }
+    return definitionDigestV1(def);
+};

@@ -13,6 +13,7 @@ import {
     resolveD3FiveProfileUnanimousCarrier,
 } from './catalogW1Ext.js';
 import { formationChartRecord, prepareFormationChart } from './chartFacts.js';
+import { canonicalDefDigest } from './definitions.js';
 import { evaluateFormation } from './evaluate.js';
 import { TREE_LIMITS, evaluateFormationTree, scopedMarkerFacts } from './leaves.js';
 import { evaluateDynamicFormationLifecycle } from './lifecycleEngine.js';
@@ -629,7 +630,7 @@ export const SCOPE006_V2_ADDITIVE_ROSTER = deepFreeze([
         bucket: 'SCOPE006_V2_ADDITIVE',
         formationId: 'combo_57',
         definitionId: 'W3-W1-COMBO_57',
-        unitId: 'P3:formation:khong_kiep_giap_menh_w1:1',
+        unitId: 'P3:formation:khong_kiep_giap_menh:1',
         name: 'Không Kiếp Giáp Mệnh (Minh W1)',
         catalogSource: 'catalogW1Ext',
         scope005BlockingHolds: ['D2P-8'],
@@ -646,7 +647,7 @@ export const SCOPE006_V2_ADDITIVE_ROSTER = deepFreeze([
         bucket: 'SCOPE006_V2_ADDITIVE',
         formationId: 'combo_58',
         definitionId: 'W3-W1-COMBO_58',
-        unitId: 'P3:formation:kinh_da_giap_menh_w1:1',
+        unitId: 'P3:formation:kinh_da_giap_menh:1',
         name: 'Kình Đà Giáp Mệnh (Minh W1)',
         catalogSource: 'catalogW1Ext',
         scope005BlockingHolds: ['D2P-7', 'D2P-8'],
@@ -1793,7 +1794,10 @@ export function verifyCandidatePackageStructuralPinning(pkg) {
         return deepFreeze({ ok: false, reasonCodes: ['CANDIDATE_MISSING'], ...SCOPE006_GOVERNANCE_LOCKS });
     }
 
-    const entry = ROSTER_BY_KEY.get(pkg.definitionRef?.formationId) ?? ROSTER_BY_KEY.get(cand.formationId);
+    const entry = ROSTER_BY_KEY.get(pkg.definitionRef?.definitionId)
+        ?? ROSTER_BY_KEY.get(cand.definitionId)
+        ?? ROSTER_BY_KEY.get(pkg.definitionRef?.formationId)
+        ?? ROSTER_BY_KEY.get(cand.formationId);
     if (!entry) reasons.push('UNKNOWN_ROSTER_FORMATION');
 
     const refDig = pkg.definitionRef?.definitionDigestV1;
@@ -1802,11 +1806,22 @@ export function verifyCandidatePackageStructuralPinning(pkg) {
     if (candDig !== refDig) reasons.push('CANDIDATE_DEFINITION_DIGEST_MISMATCH');
 
     const def = entry ? DEF_BY_KEY.get(entry.definitionId) : null;
-    if (def && typeof def.definitionDigestV1 === 'string' && def.definitionDigestV1 !== refDig) {
-        reasons.push('EMBEDDED_CATALOG_DIGEST_MISMATCH');
+    if (entry && !def) {
+        reasons.push('CATALOG_DEFINITION_MISSING');
+    } else if (def) {
+        const expectedCanonicalDigest = canonicalDefDigest(def);
+        if (expectedCanonicalDigest !== refDig) {
+            reasons.push('CATALOG_DEFINITION_DIGEST_MISMATCH');
+        }
+        if (typeof def.definitionDigestV1 === 'string' && def.definitionDigestV1 !== refDig) {
+            reasons.push('EMBEDDED_CATALOG_DIGEST_MISMATCH');
+        }
     }
     if (entry && (pkg.definitionRef?.definitionId !== entry.definitionId || cand.definitionId !== entry.definitionId)) {
         reasons.push('DEFINITION_ID_MISMATCH');
+    }
+    if (entry && cand.unitId !== entry.unitId) {
+        reasons.push('UNIT_ID_MISMATCH');
     }
 
     const sources = Array.isArray(pkg.sources) ? pkg.sources : [];

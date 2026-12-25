@@ -464,6 +464,12 @@ function normalizeExtChartData(extChartData) {
     }
 
     const tCtxProp = safeOwn(extChartData, 'temporalContext');
+    const birthStemProp = safeOwn(extChartData, 'birthStemFact');
+    const birthStemFact = (
+        birthStemProp.ok && birthStemProp.present && birthStemProp.value
+        && typeof birthStemProp.value === 'object' && !Array.isArray(birthStemProp.value)
+        && !hasAnyAccessorOrForbiddenKey(birthStemProp.value)
+    ) ? birthStemProp.value : null;
     const handleProp = safeOwn(extChartData, 'handle');
     if (handleProp.ok && handleProp.present && handleProp.value && typeof handleProp.value === 'object' && !types.isProxy(handleProp.value)) {
         const handleRec = formationChartRecord(handleProp.value);
@@ -474,6 +480,7 @@ function normalizeExtChartData(extChartData) {
             known: handleRec.known,
             markersKnown: handleRec.markersKnown === true,
             provenance: handleRec.provenance,
+            birthStemFact,
             temporalContext: tCtxProp.ok ? tCtxProp.value : undefined,
             hasExplicitTemporalKey: tCtxProp.present,
         };
@@ -536,6 +543,7 @@ function normalizeExtChartData(extChartData) {
         known: knownFn,
         markersKnown,
         provenance,
+        birthStemFact,
         temporalContext: tCtxProp.ok ? tCtxProp.value : undefined,
         hasExplicitTemporalKey: tCtxProp.present,
     };
@@ -631,32 +639,102 @@ function checkChartCalendarCertainty(chart, provenance) {
         }
     }
     const directCert = safeOwn(chart, 'calendarCertainty');
-    if (directCert.ok && directCert.present && directCert.value !== undefined && directCert.value !== 'COMPUTED') {
+    if (!directCert.ok || (directCert.present && directCert.value !== undefined && directCert.value !== 'COMPUTED')) {
         return { ok: false, reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
     }
     return { ok: true, reasonCode: null };
 }
 
-function readBirthStemIndex(chart, provenance) {
+function parseCanonicalStemNameIndex(rawName) {
+    if (typeof rawName !== 'string') return null;
+    const norm = rawName.trim().normalize('NFC');
+    const idx = THIEN_CAN.findIndex((c) => c.normalize('NFC') === norm);
+    return idx >= 0 ? idx : null;
+}
+
+function readBirthStemIndex(chart, provenance, birthStemFact = null) {
     const calCheck = checkChartCalendarCertainty(chart, provenance);
     if (!calCheck.ok) {
         return { ok: false, reasonCode: calCheck.reasonCode };
     }
-    const lunarProp = safeOwn(chart, 'lunar');
-    if (!lunarProp.ok || !lunarProp.present || !lunarProp.value || typeof lunarProp.value !== 'object' || hasAnyAccessorOrForbiddenKey(lunarProp.value)) {
-        return { ok: false, reasonCode: 'BIRTH_STEM_MISSING' };
-    }
-    const canIdxProp = safeOwn(lunarProp.value, 'canIndex');
-    if (!canIdxProp.ok || !Number.isInteger(canIdxProp.value) || canIdxProp.value < 0 || canIdxProp.value >= THIEN_CAN.length) {
-        return { ok: false, reasonCode: 'BIRTH_STEM_MISSING' };
-    }
-    const canNameProp = safeOwn(lunarProp.value, 'canName');
-    if (canNameProp.ok && canNameProp.present && canNameProp.value !== undefined && canNameProp.value !== null) {
-        if (typeof canNameProp.value !== 'string' || canNameProp.value.normalize('NFC') !== THIEN_CAN[canIdxProp.value].normalize('NFC')) {
+    const candidates = [];
+    if (birthStemFact !== null && birthStemFact !== undefined) {
+        if (typeof birthStemFact !== 'object' || Array.isArray(birthStemFact) || hasAnyAccessorOrForbiddenKey(birthStemFact)) {
             return { ok: false, reasonCode: 'BIRTH_STEM_FACT_CONFLICT' };
         }
+        const stProp = safeOwn(birthStemFact, 'status');
+        if (!stProp.ok) return { ok: false, reasonCode: 'BIRTH_STEM_FACT_CONFLICT' };
+        if (stProp.value === 'CONFLICT') {
+            return { ok: false, reasonCode: 'BIRTH_STEM_FACT_CONFLICT' };
+        }
+        if (stProp.value === 'UNCERTAIN') {
+            const rcProp = safeOwn(birthStemFact, 'reasonCode');
+            return { ok: false, reasonCode: (rcProp.ok && typeof rcProp.value === 'string') ? rcProp.value : 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
+        }
+        if (stProp.value === 'VALID') {
+            const extIdxProp = safeOwn(birthStemFact, 'canIndex');
+            if (!extIdxProp.ok || !Number.isInteger(extIdxProp.value) || extIdxProp.value < 0 || extIdxProp.value >= THIEN_CAN.length) {
+                return { ok: false, reasonCode: 'BIRTH_STEM_FACT_CONFLICT' };
+            }
+            const extStemProp = safeOwn(birthStemFact, 'stem');
+            if (extStemProp.present && extStemProp.value !== undefined && extStemProp.value !== null) {
+                const parsedStem = extStemProp.ok ? parseCanonicalStemNameIndex(extStemProp.value) : null;
+                if (parsedStem === null || parsedStem !== extIdxProp.value) {
+                    return { ok: false, reasonCode: 'BIRTH_STEM_FACT_CONFLICT' };
+                }
+            }
+            candidates.push(extIdxProp.value);
+        }
     }
-    return { ok: true, stemIndex: canIdxProp.value };
+
+    const lunarProp = safeOwn(chart, 'lunar');
+    if (!lunarProp.ok) return { ok: false, reasonCode: 'BIRTH_STEM_FACT_CONFLICT' };
+    if (lunarProp.present && lunarProp.value !== undefined && lunarProp.value !== null) {
+        if (typeof lunarProp.value !== 'object' || Array.isArray(lunarProp.value) || hasAnyAccessorOrForbiddenKey(lunarProp.value)) {
+            return { ok: false, reasonCode: 'BIRTH_STEM_FACT_CONFLICT' };
+        }
+        const canIdxProp = safeOwn(lunarProp.value, 'canIndex');
+        if (!canIdxProp.ok) return { ok: false, reasonCode: 'BIRTH_STEM_FACT_CONFLICT' };
+        if (canIdxProp.present && canIdxProp.value !== undefined && canIdxProp.value !== null) {
+            if (!Number.isInteger(canIdxProp.value) || canIdxProp.value < 0 || canIdxProp.value >= THIEN_CAN.length) {
+                return { ok: false, reasonCode: 'BIRTH_STEM_FACT_CONFLICT' };
+            }
+            candidates.push(canIdxProp.value);
+        }
+        const canNameProp = safeOwn(lunarProp.value, 'canName');
+        if (!canNameProp.ok) return { ok: false, reasonCode: 'BIRTH_STEM_FACT_CONFLICT' };
+        if (canNameProp.present && canNameProp.value !== undefined && canNameProp.value !== null && canNameProp.value !== '') {
+            const nameIdx = parseCanonicalStemNameIndex(canNameProp.value);
+            if (nameIdx === null) {
+                return { ok: false, reasonCode: 'BIRTH_STEM_FACT_CONFLICT' };
+            }
+            candidates.push(nameIdx);
+        }
+    }
+
+    if (candidates.length === 0) {
+        return { ok: false, reasonCode: 'BIRTH_STEM_MISSING' };
+    }
+
+    // SEC-F02: cross-check convertB3(chart.input).lunar.canIndex whenever date input exists
+    const inpProp = safeOwn(chart, 'input');
+    if (inpProp.ok && inpProp.present && inpProp.value && typeof inpProp.value === 'object' && !hasAnyAccessorOrForbiddenKey(inpProp.value)) {
+        const y = safeOwn(inpProp.value, 'year').value;
+        const m = safeOwn(inpProp.value, 'month').value;
+        const d = safeOwn(inpProp.value, 'day').value;
+        if (Number.isSafeInteger(y) && Number.isSafeInteger(m) && Number.isSafeInteger(d) && !isB3LunarYearUncertain({ year: y, month: m, day: d })) {
+            const b3 = convertB3({ year: y, month: m, day: d });
+            if (b3.ok && b3.calendar?.certainty === 'COMPUTED' && Number.isInteger(b3.lunar?.canIndex)) {
+                candidates.push(b3.lunar.canIndex);
+            }
+        }
+    }
+
+    const uniq = new Set(candidates);
+    if (uniq.size > 1) {
+        return { ok: false, reasonCode: 'BIRTH_STEM_FACT_CONFLICT' };
+    }
+    return { ok: true, stemIndex: candidates[0] };
 }
 
 function evalStarsQuantifiedInBranches(branches, starIds, quantifier, normChart, target, op, safePath) {
@@ -786,7 +864,7 @@ function evaluateSingleHuaSlotD3({
         });
     }
 
-    const stemCheck = readBirthStemIndex(normChart.chart, normChart.provenance);
+    const stemCheck = readBirthStemIndex(normChart.chart, normChart.provenance, normChart.birthStemFact ?? null);
     if (!stemCheck.ok) {
         const isConflictOrBoundary = stemCheck.reasonCode !== 'BIRTH_STEM_MISSING';
         return buildLeafResult(U, target, op, safePath, {

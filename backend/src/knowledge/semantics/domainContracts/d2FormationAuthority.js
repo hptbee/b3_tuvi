@@ -4,6 +4,7 @@
 import { classifyApplicability } from '../interpretationV3/applicability.js';
 import { mergeReadings, capBySource, isPositive, kleeneOr } from '../formationsV3/status.js';
 import { createHash } from 'node:crypto';
+import { types } from 'node:util';
 import {
     INTERPRETATION_HOLD,
     PUBLICATION,
@@ -39,10 +40,33 @@ export const D2P3_TIER1_ALLOWLIST = deepFreeze({
     'FD-V55A': '3d6aa31077f2a0d57d98af6b4bf862d84609b1511d8b115840f54df2bdeef9f5',
 });
 
-const canonicalDefDigest = (def) => {
-    if (!def || typeof def !== 'object') return null;
+function hasProxyOrAccessorDeep(v, seen = new WeakSet()) {
+    if (v === null || typeof v !== 'object') return false;
+    if (types.isProxy(v)) return true;
+    if (seen.has(v)) return true;
+    seen.add(v);
+    try {
+        const keys = Object.getOwnPropertyNames(v);
+        for (const k of keys) {
+            const desc = Object.getOwnPropertyDescriptor(v, k);
+            if (!desc || desc.get !== undefined || desc.set !== undefined) return true;
+            if (hasProxyOrAccessorDeep(desc.value, seen)) return true;
+        }
+        return false;
+    } catch {
+        return true;
+    } finally {
+        seen.delete(v);
+    }
+}
+
+export const canonicalDefDigest = (def) => {
+    if (!def || typeof def !== 'object' || Array.isArray(def) || hasProxyOrAccessorDeep(def)) return null;
     if (Object.hasOwn(def, 'definitionDigestV1')) {
-        const { definitionDigestV1: _omit, ...core } = def;
+        const core = {};
+        for (const k of Object.keys(def)) {
+            if (k !== 'definitionDigestV1') core[k] = def[k];
+        }
         return definitionDigestV1(core);
     }
     return definitionDigestV1(def);
@@ -481,7 +505,7 @@ export function isD2P3Tier1Allowed(definition, authority = null, { usage = 'sour
     if (!Array.isArray(definition.readings) || definition.readings.length === 0) return false;
     const expected = Object.hasOwn(D2P3_TIER1_ALLOWLIST, definition.definitionId) ? D2P3_TIER1_ALLOWLIST[definition.definitionId] : null;
     if (!expected || !v2ActiveStagedKeys(authority).has(DK.D2P_3)) return false;
-    return definitionDigestV1(definition) === expected;
+    return canonicalDefDigest(definition) === expected;
 }
 
 /** Binds an identity-level policy definition to an exact full frozen formation definition for D2P-3 without weakening SEC-01/SEC-02. */
@@ -495,7 +519,7 @@ function isD2P3AllowedForPolicy(definition, fullDefinition, authority, usage) {
             && definition.editionId === fullDefinition.source?.editionId
             && definition.locator === fullDefinition.source?.locator
             && definition.passageDigest === fullDefinition.source?.passageDigest
-            && definition.definitionDigest === definitionDigestV1(fullDefinition);
+            && definition.definitionDigest === canonicalDefDigest(fullDefinition);
     }
     return isD2P3Tier1Allowed(definition, authority, { usage });
 }
@@ -627,10 +651,19 @@ export function d2UnitEligibility({ definition, evidenceState, authority = null 
     if (disputed) reasons.push('DEFINITION_DISPUTE');
     // A vô chính diệu formation's meaning is the D-5 subject (D4-R7): never unit-eligible under D-2 alone.
     if (ops.has('no_major')) reasons.push('DEPENDS_ON_D5');
+    const canonDigest = definition ? canonicalDefDigest(definition) : null;
+    if (definition && !canonDigest) {
+        reasons.push('DEFINITION_DIGEST_INVALID');
+    } else if (definition && typeof definition === 'object' && !types.isProxy(definition) && Object.hasOwn(definition, 'definitionDigestV1')) {
+        const embDesc = Object.getOwnPropertyDescriptor(definition, 'definitionDigestV1');
+        if (!embDesc || embDesc.get !== undefined || embDesc.set !== undefined || (typeof embDesc.value === 'string' && embDesc.value !== canonDigest)) {
+            reasons.push('EMBEDDED_DEFINITION_DIGEST_MISMATCH');
+        }
+    }
     const digestAdopted = on.has(DK.D2_DIGEST);
     return deepFreeze({ definitionId: isStr(definition?.definitionId) ? definition.definitionId : null, eligibleForUnit: reasons.length === 0, reasons,
-        definitionDigest: digestAdopted && definition ? definitionDigestV1(definition) : null,
-        prospectiveDefinitionDigest: definition ? definitionDigestV1(definition) : null,
+        definitionDigest: digestAdopted && canonDigest ? canonDigest : null,
+        prospectiveDefinitionDigest: canonDigest,
         interpretationAllowed: false, interpretation: INTERPRETATION_HOLD, publication: PUBLICATION });
 }
 

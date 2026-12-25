@@ -808,10 +808,14 @@ export function buildWave26MasterArtifact(fdP328Artifact, cohortsArtifact) {
         establishment: { status: M, sourceSupported: true, evidenceRefs: ['f1#est'] },
         transformation: { status: U, sourceSupported: true, evidenceRefs: ['f1#trans'] },
     });
-    const f1NoSelfTransition = [f1ReinfUnres, f1BrkUnres, f1TransUnres].every((res) => {
+    const f1NoSelfTransition = [f1BrkUnres, f1TransUnres].every((res) => {
         const unresTr = res.transitions.find((t) => t.toState === 'EXPLICITLY_UNRESOLVED');
         return Boolean(unresTr && unresTr.fromState === 'FULLY_SATISFIED_THANH_CACH' && unresTr.fromState !== 'EXPLICITLY_UNRESOLVED');
-    });
+    })
+        && f1ReinfUnres.primaryLifecycleState === 'FULLY_SATISFIED_THANH_CACH'
+        && !f1ReinfUnres.activeStates.includes('EXPLICITLY_UNRESOLVED')
+        && f1ReinfUnres.axes.reinforcement.status === U
+        && f1ReinfUnres.transitions.every((t) => t.fromState !== t.toState);
 
     const f4Empty = computeCanonicalLifecycleState({});
     const f4EmptyFailsClosed =

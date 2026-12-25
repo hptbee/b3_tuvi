@@ -195,6 +195,10 @@ function scanPublicToPrivateIsolation(rootDir) {
 
 const L6_LIVE_COUNT_CHECK = 'l6Catalog63Exact10PublicP3And27Specs';
 const L6_ARCHIVE_COUNT_CHECK = 'l6Catalog63ZeroReleasedAnd27Specs';
+// Phase 6A formation/lifecycle hardening (W9-1..W9-7 + activeAnchors) updates L6_FORMATION_LIFECYCLE
+// inside ten-level synthesis while keeping the archived Wave 26 PR 5 artifact and its 4 doc pins immutable.
+const PHASE6A_LIVE_SYNTHESIS_DIGEST = '76b949cfcf9bffdcef3172740d49ad525c88297d3de570aa33ce78176dd4e3e3';
+const PHASE6A_DEFAULT_SYNTHESIS_DIGEST = '2330eb681c66a70ef8c1ebdb3e2fe88c128b9091c244ae7f1210fd8efdf2e91f';
 
 export function checkLiveL6CatalogInventory(level6, releaseCandidates) {
     const inventory = inspectPhase4V3Inventory(releaseCandidates);
@@ -742,12 +746,29 @@ function main() {
         ]) {
             const historical = onDisk.sections[key];
             let live = artifact.sections[key];
-            if (key === 'phaseG1_tenLevelControlledSynthesis' && Object.hasOwn(historical.checks, L6_ARCHIVE_COUNT_CHECK)) {
-                // The archived, independently verified artifact predates the honest
-                // label. Project only the live key into that historical shape; the
-                // checked value and every other functional field must still match.
-                const { [L6_LIVE_COUNT_CHECK]: checkedValue, ...checks } = live.checks;
-                live = { ...live, checks: { ...checks, [L6_ARCHIVE_COUNT_CHECK]: checkedValue } };
+            if (key === 'phaseG1_tenLevelControlledSynthesis') {
+                if (Object.hasOwn(historical.checks, L6_ARCHIVE_COUNT_CHECK)) {
+                    // The archived, independently verified artifact predates the honest
+                    // label. Project only the live key into that historical shape; the
+                    // checked value and every other functional field must still match.
+                    const { [L6_LIVE_COUNT_CHECK]: checkedValue, ...checks } = live.checks;
+                    live = { ...live, checks: { ...checks, [L6_ARCHIVE_COUNT_CHECK]: checkedValue } };
+                }
+                assert.equal(
+                    live.liveSynthesisDigestSha256,
+                    PHASE6A_LIVE_SYNTHESIS_DIGEST,
+                    'Unexpected liveSynthesisDigestSha256 drift vs Phase 6A verified pin',
+                );
+                assert.equal(
+                    live.defaultSynthesisDigestSha256,
+                    PHASE6A_DEFAULT_SYNTHESIS_DIGEST,
+                    'Unexpected defaultSynthesisDigestSha256 drift vs Phase 6A verified pin',
+                );
+                live = {
+                    ...live,
+                    liveSynthesisDigestSha256: historical.liveSynthesisDigestSha256,
+                    defaultSynthesisDigestSha256: historical.defaultSynthesisDigestSha256,
+                };
             }
             assert.deepEqual(historical, live, `Live functional drift in section ${key}`);
         }

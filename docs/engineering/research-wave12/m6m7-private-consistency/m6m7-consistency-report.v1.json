@@ -98,7 +98,7 @@
     "sampleCaseId": "W12-C02-CROSS-PALACE-COUNTERVAILING-VCD",
     "unifiedEvidenceSchema": "b3.private-unified-evidence/2",
     "chartDigest": "55ab2b4ca15f764aea6dabe81567013751aec6e273f7cd98bf98e11248d42c6c",
-    "resultDigest": "a2fcc80268a76a756b95902a94f25ae6f8b36021c518b46f9115dc60058edd8d",
+    "resultDigest": "082871213753fad9f97e3a5043d6bd3df4f6d11c7ec8cde4d3ddd8d817d22402",
     "claimCounts": {
       "M3": 640,
       "M3_ARCHIVE": 25,
@@ -141,7 +141,7 @@
     "gapFrequency": {},
     "distinctGapCodesFound": []
   },
-  "cohortAuditDigest": "dbf420e6f0763781421d957dd62b2e3b6fb4cdd54040b22eb5881c75cc259a2c",
+  "cohortAuditDigest": "1a42dc54db64cb05c7be77c6913e89907a124e50ff522d3d28416b71abb8b269",
   "gapCatalog": [
     {
       "gapCode": "GAP_D7_AUTHORITY_KEY_DRIFT",
@@ -233,10 +233,10 @@
       "label": "Same-palace countervailing + supporting/major co-host + Nham disputed stem",
       "ok": true,
       "status": "AUDITED_CLEAN",
-      "auditDigest": "3b8f184e54c4b0086160588f2ac46ec74becbc434e98d1a081b3fbe05b2a74f5",
+      "auditDigest": "c5ec50043192363d742a13b48d9ace39a907dbd81e0998e7af09a9a09d950fd5",
       "chartDigest": "c202061cff0160c0bec10988a384bf4890b803f1ce4dd28d51aa84d6d496c71a",
       "synthesisDigest": "74cf14e26379c646be0bdc633cc29e7de297c1f23284e022faacbea2f8b2b254",
-      "bridgeDigest": "bf4486f55a6d7f101942553f11406784cb291d120313818034f9f8a949739f48",
+      "bridgeDigest": "178d9a3e8777a190dd7ef2f4019ffc9e3cf63e08f3d7b1a42ea5ffca6a54021c",
       "input": {
         "day": 15,
         "month": 8,
@@ -328,10 +328,10 @@
       "label": "Cross-palace countervailing (8 served units) + Menh VCD + non-Menh TPTC countervailing",
       "ok": true,
       "status": "AUDITED_CLEAN",
-      "auditDigest": "03512b46c7ee3121d34e4697288c3e016ec1355fc5425b13d6ab022b5fca6374",
+      "auditDigest": "22d4c272a48596d1ddf42f4423fa423720325cd5f66377d82fc096a86b39388a",
       "chartDigest": "55ab2b4ca15f764aea6dabe81567013751aec6e273f7cd98bf98e11248d42c6c",
       "synthesisDigest": "d4dcc1e7f0543a1db2c389c6582e5868db1cee213dc33df4f76fc5953b3f9ce1",
-      "bridgeDigest": "a80e7fcb1f304c808dd6e020ab9ccac1165b595ed7f5cc3df08b87b2f33e3e59",
+      "bridgeDigest": "c6576557eec813dbe79feedcf140f8e3fb642c0eedb8086061565981745c2440",
       "input": {
         "day": 3,
         "month": 11,
@@ -423,10 +423,10 @@
       "label": "Menh and Than co-located in same palace with released readings",
       "ok": true,
       "status": "AUDITED_CLEAN",
-      "auditDigest": "4455756791123129b6b769a54fb3d0f61a3c785773989bd627ae659210ffbf8a",
+      "auditDigest": "44c486ec953c595bc1d1cb95db1e36ffdf4b2c10d059c5b360c1119c4a30df7c",
       "chartDigest": "899e98964306d0a96455ef93377e62eee18dfacec45444e69c39cd61e322484a",
       "synthesisDigest": "329571df0c3bc2bfe84280a350f809234336a2f4441d40892e1851b0eafb855f",
-      "bridgeDigest": "dae46ce60fc15e913684403a3a31089a4a8e2ecb60c32261501d1b9db9b2952c",
+      "bridgeDigest": "2c391d19f7338c495868dc5611004b11e840ddcee096f705e8f7cfeb1bb1f13c",
       "input": {
         "day": 15,
         "month": 11,
@@ -518,10 +518,10 @@
       "label": "Full Phuc-Tai-Quan triad covered (3/3 triad palaces with released units)",
       "ok": true,
       "status": "AUDITED_CLEAN",
-      "auditDigest": "6b1d83b828751dddc8d3f5bd757fa5891b0ff30da03e60b06e64aea62ab5aa0c",
+      "auditDigest": "619ee08fe1777c2f394e9444d04163074ea50d9c09560d45601bde7d88497421",
       "chartDigest": "cef03144a0ab95748713069d074cca3831c70e0ae2712969d7d0257c1936eb1a",
       "synthesisDigest": "ba56664b44e3573aaa7290506ac0274ca5a4c6d80946a124aaa1dd4d22810f16",
-      "bridgeDigest": "5476aa22e10d27b9990606e5302a7cd40bb228cec1c0a9994b3c581148b45cc1",
+      "bridgeDigest": "251701f2d07fae5fe4c2f7d0cd140e2447fa646443efb02c98c014d10e61f307",
       "input": {
         "day": 15,
         "month": 11,
@@ -613,10 +613,10 @@
       "label": "1984 UTC+7 vs UTC+8 sensitive calendar window",
       "ok": true,
       "status": "AUDITED_CLEAN",
-      "auditDigest": "ad512fb4f7525666afec63e2487553cd2e044b006efc1c9b1a7ee80d15ae8e51",
+      "auditDigest": "a74f27e9176051449d67cfddd9e3711662e4f1299ef285eda8df9617cfaa06f1",
       "chartDigest": "f8ceee1b750b8e46914fb8a8dc694f58f8f8753e9cdc9e3ca719b37d97f67931",
-      "synthesisDigest": "a1826315dc6e718daa96728bccbc009ff67216bcbc6e2b4325980e40e9167537",
-      "bridgeDigest": "1dbf8957487b44371763b0347f6d716fd038fad096d58d91be12e3345377b492",
+      "synthesisDigest": "ad9027110d7c4b902ef60e20fc64cc30deabaf022b6c39586ceb9ae5607263f0",
+      "bridgeDigest": "e2e550d567f73df0a74e7564364c738e4703abe24d4d9bbfdc85ffc38d2d998e",
       "input": {
         "day": 10,
         "month": 6,
@@ -708,10 +708,10 @@
       "label": "1990 leap month day 3 (DV-1 blocked window) + 4 VCD palaces + Canh disputed stem",
       "ok": true,
       "status": "AUDITED_CLEAN",
-      "auditDigest": "0f1b1910ff97609cd9947e8a72b50a78f133ef35ab1d6756e23259e0b2d6f50a",
+      "auditDigest": "07e03d3da904c40732cc8c7803daffb2d1f04fbfae793583b43a363fa062913f",
       "chartDigest": "705f1bd36e7bbc12477b6143d05fc5c40b5bbdf32e3d012a8e69d18f14c46dca",
-      "synthesisDigest": "af6f60c94532a5431f32966e5a6b2c16eb9d6726d49f32f4190228f5a0ddeeaa",
-      "bridgeDigest": "37c6d049ae97202e574613a5ef39b3cffc832e2c4e6225a614b865991215a862",
+      "synthesisDigest": "1a78a9a61f5c259c4d9a6f8c3f7a5ed75d6e0c1f68aca99b96383d223e6051a9",
+      "bridgeDigest": "6827518b15395cb06f71ceb2b23fa0d61bf0a2fc5bdddccce5784ca90506eff5",
       "input": {
         "day": 25,
         "month": 6,
@@ -803,10 +803,10 @@
       "label": "Pre-Tet boundary viewDate (2026-02-16 lunar 2025 At Ty vs 2026-02-17 Binh Ngo)",
       "ok": true,
       "status": "AUDITED_CLEAN",
-      "auditDigest": "b024143a106aab25d0f856bb73bcbc919fa2c8aa1cc9e73e4dcc4eb7e3b82c17",
+      "auditDigest": "919eca65f733e3c76be8e0dada451c46db835e16a3fb82605740b3ae72ae8d13",
       "chartDigest": "a514725accff5e955c86da8b965b820105063630dd12ba7981669415809816a1",
       "synthesisDigest": "d50e28c97563ad704de06f3a14c08ba1d353fb5f7edd11b0b7a5bcccaeb1a213",
-      "bridgeDigest": "73f3123d9b56a33a982f32f7fc75ab4f69752cd9999aa95001ba0af5d2b6473d",
+      "bridgeDigest": "00cb421fd2b73e4298756e67d9fb313c9f225bc272374bdf2e0f4fbd736d18ef",
       "input": {
         "day": 7,
         "month": 6,
@@ -894,5 +894,5 @@
       "invariantViolations": []
     }
   ],
-  "reportDigest": "6dd31d8a6f48c4bfe746eb3a043da2cf7e386b7f5992a368e68bf72aa0414a38"
+  "reportDigest": "8a3c3bc61eea3036e20e2a7699626aac4c1f1df17a14d220017294a165d64771"
 }

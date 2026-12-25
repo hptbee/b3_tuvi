@@ -4350,20 +4350,40 @@ function resolveChartContext(chartOrHandle) {
     return fromHandle(prep.handle, formationChartRecord(prep.handle));
 }
 
+function ownField(obj, key) {
+    return obj && typeof obj === 'object' && Object.hasOwn(obj, key) ? obj[key] : undefined;
+}
+
 function checkCalendarCertainty(chart, options) {
     if (
-        options?.calendarBoundaryUncertain === true ||
-        options?.lunarYearUncertain === true ||
-        chart?.calendarBoundaryUncertain === true ||
-        chart?.lunarYearUncertain === true ||
-        chart?.lunar?.yearBoundaryUncertain === true ||
-        chart?.calendar?.certainty === 'BOUNDARY_UNCERTAIN'
+        ownField(options, 'calendarBoundaryUncertain') === true ||
+        ownField(options, 'lunarYearUncertain') === true ||
+        ownField(chart, 'calendarBoundaryUncertain') === true ||
+        ownField(chart, 'lunarYearUncertain') === true ||
+        ownField(chart?.lunar, 'yearBoundaryUncertain') === true ||
+        ownField(chart?.lunar, 'lunarYearUncertain') === true ||
+        ownField(chart?.lunar, 'calendarBoundaryUncertain') === true ||
+        ownField(chart?.calendar, 'certainty') === 'BOUNDARY_UNCERTAIN'
     ) {
         return { evaluable: false, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
     }
+    const directCertainty = ownField(chart, 'calendarCertainty');
+    if (directCertainty !== undefined && directCertainty !== 'COMPUTED') {
+        return { evaluable: false, reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
+    }
+    const calCertainty = ownField(chart?.calendar, 'certainty');
+    if (calCertainty !== undefined && calCertainty !== 'COMPUTED') {
+        return { evaluable: false, reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
+    }
     if (chart?.input && typeof chart.input === 'object') {
-        const { year, month, day } = chart.input;
-        if (Number.isSafeInteger(year) && Number.isSafeInteger(month) && Number.isSafeInteger(day)) {
+        const year = ownField(chart.input, 'year');
+        const month = ownField(chart.input, 'month');
+        const day = ownField(chart.input, 'day');
+        const hasAnyDate = (year !== undefined && year !== null) || (month !== undefined && month !== null) || (day !== undefined && day !== null);
+        if (hasAnyDate) {
+            if (!Number.isSafeInteger(year) || !Number.isSafeInteger(month) || !Number.isSafeInteger(day)) {
+                return { evaluable: false, reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
+            }
             if (isB3LunarYearUncertain({ year, month, day })) {
                 return { evaluable: false, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
             }
@@ -4372,9 +4392,6 @@ function checkCalendarCertainty(chart, options) {
                 return { evaluable: false, reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
             }
         }
-    }
-    if (chart?.calendar?.certainty !== undefined && chart.calendar.certainty !== 'COMPUTED') {
-        return { evaluable: false, reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
     }
     return { evaluable: true, reasonCode: null };
 }
@@ -4394,12 +4411,13 @@ function resolveTargetPalace(chart, target) {
 }
 
 function extractBirthStem(chart, options) {
+    const birthCtx = ownField(options, 'birthContext');
     const rawValues = [
-        chart?.lunar?.canIndex,
-        chart?.lunar?.canName,
-        chart?.canYear,
-        options?.birthContext?.yearStem,
-        options?.yearStem,
+        ownField(chart?.lunar, 'canIndex'),
+        ownField(chart?.lunar, 'canName'),
+        ownField(chart, 'canYear'),
+        ownField(birthCtx, 'yearStem'),
+        ownField(options, 'yearStem'),
     ].filter((v) => v !== undefined && v !== null && v !== '');
     const parsed = [];
     for (const raw of rawValues) {
@@ -4414,6 +4432,18 @@ function extractBirthStem(chart, options) {
         }
     }
     if (parsed.length === 0) return { status: 'MISSING', reasonCode: 'BIRTH_STEM_MISSING' };
+    // SEC-F02: cross-check convertB3(chart.input).lunar.canIndex whenever date input exists
+    if (chart?.input && typeof chart.input === 'object') {
+        const year = ownField(chart.input, 'year');
+        const month = ownField(chart.input, 'month');
+        const day = ownField(chart.input, 'day');
+        if (Number.isSafeInteger(year) && Number.isSafeInteger(month) && Number.isSafeInteger(day) && !isB3LunarYearUncertain({ year, month, day })) {
+            const b3 = convertB3({ year, month, day });
+            if (b3.ok && b3.calendar?.certainty === 'COMPUTED' && Number.isInteger(b3.lunar?.canIndex)) {
+                parsed.push(b3.lunar.canIndex);
+            }
+        }
+    }
     const uniq = new Set(parsed);
     if (uniq.size > 1) return { status: 'CONFLICT', reasonCode: 'BIRTH_STEM_FACT_CONFLICT' };
     const canIndex = parsed[0];

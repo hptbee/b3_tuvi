@@ -36,6 +36,7 @@ const QUAN_LOC_DECISION_UNIT_IDS=Object.freeze(['P2:tu_vi:quan_loc:1','P2:that_s
 const QUAN_LOC_DECISION_UNIT_SET=new Set(QUAN_LOC_DECISION_UNIT_IDS);
 const REF001_EXECUTED_IDS=Object.freeze([...REF001_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS]);
 const OWNER_MODES=new Set(['OWNER_ADOPTION',COMBINED_AUTHORITY_MODE]);
+const canonicalDefDigest=def=>{if(!def||typeof def!=='object')return null;if(Object.hasOwn(def,'definitionDigestV1')){const {definitionDigestV1:_omit,...core}=def;return definitionDigestV1(core);}return definitionDigestV1(def);};
 const P3_FORMATION_UNIT_SET=new Set(P3_FORMATION_UNIT_IDS);
 const P3_D2_BASE=Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT']);
 const P3_D2P3=Object.freeze([...P3_D2_BASE,'MDC-D2P3/1#D2P-3']);
@@ -270,7 +271,7 @@ export function createPublishedP2Executor(root,{capability=null}={}){
     const tbDefs=[],w1Defs=[],allDefs=new Map();
     for(const spec of Object.values(P3_FORMATION_SPECS)){
      const def=spec.tier==='TIER_2_W1'?w1Pool.get(spec.definitionId):tbPool.get(spec.definitionId);
-     if(!def||def.formationId!==spec.formationId||definitionDigestV1(def)!==spec.definitionDigestV1)throw Error('V3_FORMATION_DEFINITION_DIGEST_MISMATCH');
+     if(!def||def.formationId!==spec.formationId||canonicalDefDigest(def)!==spec.definitionDigestV1)throw Error('V3_FORMATION_DEFINITION_DIGEST_MISMATCH');
      allDefs.set(def.definitionId,def);
      if(spec.tier==='TIER_2_W1')w1Defs.push(def);else tbDefs.push(def);
     }
