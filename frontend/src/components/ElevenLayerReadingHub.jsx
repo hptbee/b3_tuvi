@@ -15,6 +15,7 @@ import {
   buildTemporalDisplayModel,
   buildTuHoaAndFlyingSummary,
   getPalaceGeometry,
+  isCalendarYearUncertain,
   majorStarsOf,
   supportingStarsOf,
 } from '../tuvi/readingLayers.js';
@@ -222,7 +223,7 @@ function GeneralStarDisclosure({ star }) {
   );
 }
 
-function SupportingStarContextualPanel({ star, palace, committedChart, committedBirth, chartReadings }) {
+function SupportingStarContextualPanel({ star, palace, committedChart, committedBirth, chartReadings, lunarInfo = null, chartWideUncertain = false }) {
   const starId = contextualStarId(star);
   const palaceId = functionPalaceId(palace);
   const selected = useMemo(() => ({ starId, palaceId }), [starId, palaceId]);
@@ -231,12 +232,13 @@ function SupportingStarContextualPanel({ star, palace, committedChart, committed
     ? (chartReadings.palaces?.find((p) => p.palaceId === palaceId)
       ?.readings?.find((r) => r.selection?.starId === starId) || null)
     : null;
-  const natalUncertain = committedChart?.calendar?.certainty === 'BOUNDARY_UNCERTAIN';
+  const natalUncertain = isCalendarYearUncertain(committedChart?.calendar, lunarInfo) || chartWideUncertain;
   const batchLoading = batchStatus === 'loading';
   const batchInvalid = batchStatus === 'invalid_response';
   const batchFailed = batchStatus === 'unavailable' || batchStatus === 'error';
+  const batchIdle = chartReadings != null && batchStatus === 'idle';
   const needSingle = Boolean(
-    star && palace && !batchEntry && !batchLoading && !batchInvalid && !batchFailed
+    star && palace && !batchEntry && !batchLoading && !batchInvalid && !batchFailed && !batchIdle
     && !natalUncertain && starId && palaceId,
   );
   const single = useV3PublicInterpretations(needSingle ? committedChart : null, needSingle ? committedBirth : null, selected);
@@ -440,8 +442,8 @@ function ElevenLayerReadingHub({
     [chart, viewYearBranch, chartData?.calendar, chartData?.lunarInfo, userInfo],
   );
   const controlledSummary = useMemo(
-    () => buildControlledSummaryModel(chart, chartReadings, schoolView, formations),
-    [chart, chartReadings, schoolView, formations],
+    () => buildControlledSummaryModel(chart, chartReadings, schoolView, formations, chartData?.calendar, chartData?.lunarInfo, userInfo),
+    [chart, chartReadings, schoolView, formations, chartData?.calendar, chartData?.lunarInfo, userInfo],
   );
 
   useEffect(() => {
@@ -468,7 +470,7 @@ function ElevenLayerReadingHub({
     || (typeof tv?.cucInfo === 'string' && tv.cucInfo.trim() ? tv.cucInfo : null)
     || 'Chưa xác định';
   const amDuongLabel = tv?.textAmDuong || 'Theo thiên can năm sinh & giới tính';
-  const calendarUncertain = chartData?.calendar?.certainty === 'BOUNDARY_UNCERTAIN';
+  const calendarUncertain = isCalendarYearUncertain(chartData?.calendar, chartData?.lunarInfo);
 
   const readingsStatus = chartReadings?.status ?? 'idle';
   const chartWideUncertain = readingsStatus === 'available'
@@ -488,6 +490,10 @@ function ElevenLayerReadingHub({
   const activeMajorBadgeId = activeMajorItems.length > 0
     ? badgeForV3Reading(activeMajorItems[0]).id
     : 'unresolved';
+  const activeSupportingReading = activeSupportingStar && activeFnId && readingsStatus === 'available'
+    ? activePalaceReadings.find((r) => r.selection?.starId === contextualStarId(activeSupportingStar)) || null
+    : null;
+  const activeSupportingItems = activeSupportingReading?.availability === 'released' ? activeSupportingReading.interpretations : [];
 
   const releasedUnitsByFnId = new Map();
   if (readingsStatus === 'available' && Array.isArray(chartReadings.palaces)) {
@@ -563,7 +569,11 @@ function ElevenLayerReadingHub({
 
   let layerBadgeId = activeLayer.defaultBadge;
   if (activeLayerId === 'chinh_tinh') layerBadgeId = activeMajorBadgeId;
-  else if (activeLayerId === 'trung_chau_tinh_he' && starSystem) layerBadgeId = starSystem.regimeDBBadge;
+  else if (activeLayerId === 'phu_tinh') {
+    layerBadgeId = !calendarUncertain && !chartWideUncertain && activeSupportingItems.length > 0
+      ? badgeForV3Reading(activeSupportingItems[0]).id
+      : 'unresolved';
+  } else if (activeLayerId === 'trung_chau_tinh_he' && starSystem) layerBadgeId = starSystem.regimeDBBadge;
   else if (activeLayerId === 'cach_cuc') {
     layerBadgeId = readingsStatus === 'loading' || readingsStatus === 'error' || readingsStatus === 'unavailable' || readingsStatus === 'invalid_response'
       ? 'unresolved'
@@ -572,6 +582,8 @@ function ElevenLayerReadingHub({
     layerBadgeId = tuHoaSummary.uncertainCalendar ? 'unresolved' : 'structural_analysis';
   } else if (activeLayerId === 'lai_nhan_cung') {
     layerBadgeId = laiNhan.uncertainCalendar ? 'unresolved' : 'school_specific';
+  } else if (activeLayerId === 'dai_van_luu_nien') {
+    layerBadgeId = temporalModel.calendarUncertainty.hasUncertainty ? 'unresolved' : 'structural_analysis';
   }
 
   return (
@@ -777,7 +789,9 @@ function ElevenLayerReadingHub({
                         ? null
                         : starItems.length > 0
                           ? (starItems.some((it) => it.regime !== 'derived_rule') ? 'Có luận giải' : 'Suy dẫn')
-                          : 'Chưa phát hành';
+                          : (starReading?.availability === 'not_evaluable' || calendarUncertain || chartWideUncertain)
+                            ? 'Chưa xác định'
+                            : 'Chưa phát hành';
                       return (
                         <button
                           key={s.key}
@@ -936,6 +950,8 @@ function ElevenLayerReadingHub({
                 committedChart={committedChart}
                 committedBirth={userInfo}
                 chartReadings={chartReadings}
+                lunarInfo={chartData?.lunarInfo}
+                chartWideUncertain={chartWideUncertain}
               />
               <PalaceInteractionCard
                 interaction={palaceInteraction}
@@ -1146,6 +1162,11 @@ function ElevenLayerReadingHub({
               {tuHoaSummary.available ? (
                 <>
                   <h4>Tứ Hóa nguyên cục — chỉ cấu trúc (Can {tuHoaSummary.stemName})</h4>
+                  {tuHoaSummary.natalSlots.some((s) => !s.unanimous) && (
+                    <p className="hub-muted">
+                      Các vị trí còn dị biệt giữa các trường phái (Can Mậu, Canh, Tân, Nhâm, Quý) được giữ nguyên trạng thái Chưa xác định và không chọn phe thắng.
+                    </p>
+                  )}
                   <ul className="hub-list">
                     {tuHoaSummary.natalSlots.map((slot) => (
                       <li key={slot.slotId} className="hub-list-row">
@@ -1354,11 +1375,11 @@ function ElevenLayerReadingHub({
 
               {temporalModel.daiVanParallel.decades.length > 0 && (
                 <details className="hub-details">
-                  <summary>Bảng nhãn 12 Đại Vận nguyên cục (chỉ tọa độ tuổi)</summary>
+                  <summary>Bảng nhãn 12 Đại Vận trên lá số máy chủ (mốc khởi tại Mệnh; quy ước cổ điển Toàn Thư khởi tại cung kế cận)</summary>
                   <ul className="hub-decades-grid">
                     {temporalModel.daiVanParallel.decades.map((d) => (
                       <li key={d.position}>
-                        <strong>{d.classicalRange} tuổi:</strong> {d.title} ({d.branchName})
+                        <strong>{d.ageRange} tuổi (mốc Mệnh):</strong> {d.title} ({d.branchName})
                       </li>
                     ))}
                   </ul>
@@ -1375,13 +1396,18 @@ function ElevenLayerReadingHub({
 
               <div className="hub-two-regime-grid">
                 <article className="hub-card">
-                  <h4>Vô Chính Diệu (phạm vi hẹp cung Tử Tức)</h4>
+                  <h4>Vô Chính Diệu (phạm vi hẹp cung Tử Tức &amp; giữ khóa Mệnh)</h4>
                   <EpistemicBadge badgeId="structural_analysis" />
                   <p>
                     {controlledSummary.vcdStatus.tuTucIsVcd
                       ? `Cung Tử tức hiện Vô Chính Diệu (đối cung có: ${controlledSummary.vcdStatus.tuTucOppositeMajors.join(', ') || 'chưa có chính tinh'}). Sao mượn đối cung chỉ tham chiếu, không làm thay đổi sao tọa thủ nguyên cục.`
                       : 'Cung Tử tức có chính tinh tọa thủ nguyên cục. Quy tắc mượn sao phổ quát cho các cung Vô Chính Diệu khác vẫn giữ trạng thái chưa xác định.'}
                   </p>
+                  {controlledSummary.vcdStatus.menhIsVcd && (
+                    <p className="hub-muted">
+                      Cung Mệnh hiện Vô Chính Diệu (đối cung Thiên di: {controlledSummary.vcdStatus.menhOppositeMajors.join(', ') || 'chưa có chính tinh'}). Quy tắc mượn sao cho cung Mệnh chưa mở; sao đối cung chỉ tham chiếu hình học và không đổi sao tọa thủ tại Mệnh.
+                    </p>
+                  )}
                 </article>
 
                 <article className="hub-card">

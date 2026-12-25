@@ -2,7 +2,7 @@
 // Full replacement experiments are applied once, never replayed at each same-convention node.
 import { listCatalogStars } from '../../../engine/starCatalog.js';
 const TU_HOA_STAR_IDS = new Set(listCatalogStars().filter((s) => s.category === 'tu_hoa').map((s) => s.starId));
-import {wave1Family,wave2Family} from './p2Encoding.js';
+import {wave1Family,wave1R2Family,wave2Family} from './p2Encoding.js';
 
 // Wave2 only. D-1 and D-3 record no adoption, and the runtime cannot drop a relation inside one experiment.
 function wave2Uncomputable(id, alternative) {
@@ -81,7 +81,7 @@ export function p2AlternativePlan(unit, raw, context) {
             Object.hasOwn(alternative, side) ? annotation(alternative[side], side) : unit[side]]));
         return { id: convention.id, origin: convention.origin, alternative: alternative.alternative, alternativeOrdinal: ordinal,
             scopes: scopes ?? [], side: sides.length === 2 ? 'joint' : sides[0] ?? null, path: scopes?.length === 1 ? scopes[0].path : null,
-            alternativeMissing: false, generated: wave1Family(unit.unitId)&&convention.id==='SCH.BRIGHTNESS'
+            alternativeMissing: false, generated: (wave1Family(unit.unitId)||wave1R2Family(unit.unitId))&&convention.id==='SCH.BRIGHTNESS'
                 ? {status:'UNCOMPUTABLE',variants:[],reason:'WAVE1_BRIGHTNESS_PROFILE_NOT_ADOPTED'}
                 : wave2Family(unit.unitId)&&wave2Uncomputable(convention.id,alternative)
                 ? {status:'UNCOMPUTABLE',variants:[],reason:wave2Uncomputable(convention.id,alternative)}

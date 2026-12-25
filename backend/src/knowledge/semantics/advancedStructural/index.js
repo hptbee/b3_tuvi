@@ -8,7 +8,7 @@ import { convertB3, isB3LunarYearUncertain } from '../../../calendar/b3Calendar.
 import { hourBranchIndex } from '../../../engine/hourBranch.js';
 import { normalizeChart } from '../../../engine/normalizeChart.js';
 import { calculateTuVi } from '../../../engine/tuviRules.mjs';
-import { isPlainRecord, snapshotData } from '../plainSnapshot.js';
+import { isPlainRecord, ownData, snapshotData } from '../plainSnapshot.js';
 import { getCachedPublishedDomainAuthority, loadPublishedDomainAuthority } from '../domainContracts/publishedAuthority.js';
 import { evaluateSharedTinhHe60 } from '../starSystems60/sharedTinhHeRuntime.js';
 import { evaluateSharedTuHoaPhiTinh } from '../tuHoaPhiTinh/sharedTuHoaPhiTinhRuntime.js';
@@ -280,6 +280,32 @@ export function handleAdvancedStructuralRequest(rawBody, serverOptions = {}) {
 
 const ALLOWED_TEMPORAL_DISPLAY_OPTIONS_KEYS = new Set(['authority', 'reloadAuthority', 'natalSynthesis']);
 const ALLOWED_TEMPORAL_REQUEST_KEYS = new Set(['input', 'view']);
+const MALFORMED_NATAL_SYNTHESIS = Symbol('MALFORMED_NATAL_SYNTHESIS');
+
+function readTemporalServerOptions(options) {
+    const authority = ownData(options, 'authority');
+    const reload = ownData(options, 'reloadAuthority');
+    const natalSynthesis = ownData(options, 'natalSynthesis');
+    if (reload.found && !reload.data) return null;
+
+    const safe = Object.create(null);
+    // An explicit but unreadable authority must not silently use live authority.
+    if (authority.found) safe.authority = authority.data ? authority.value : null;
+    if (reload.data && reload.value === true) safe.reloadAuthority = true;
+    // Preserve the core's NOT_EVALUABLE overlay for malformed optional synthesis.
+    if (natalSynthesis.found) safe.natalSynthesis = natalSynthesis.data ? natalSynthesis.value : MALFORMED_NATAL_SYNTHESIS;
+    return safe;
+}
+
+function blockedTemporalOptions(reasonCode) {
+    return deepFreeze({
+        schemaVersion: SHARED_TEMPORAL_DISPLAY_SCHEMA,
+        ok: false,
+        status: 'BLOCKED',
+        reasonCode,
+    });
+}
+
 
 /**
  * Phase H2-H4 bounded temporal structural display entrypoint exported alongside `/api/advanced-structural`.
@@ -288,14 +314,7 @@ const ALLOWED_TEMPORAL_REQUEST_KEYS = new Set(['input', 'view']);
  * from raw birth input and rejects client-forged pre-cast charts and late-Ty overrides.
  */
 export function evaluateSharedTemporalDisplay(rawBirthInput, rawViewRequest, options = {}) {
-    if (!isPlainRecord(options)) {
-        return deepFreeze({
-            schemaVersion: SHARED_TEMPORAL_DISPLAY_SCHEMA,
-            ok: false,
-            status: 'BLOCKED',
-            reasonCode: 'INVALID_OPTIONS',
-        });
-    }
+    if (!isPlainRecord(options)) return blockedTemporalOptions('INVALID_OPTIONS');
     for (const k of Object.keys(options)) {
         if (k === 'allowLateTySingleChartOverride') {
             return deepFreeze({
@@ -314,10 +333,11 @@ export function evaluateSharedTemporalDisplay(rawBirthInput, rawViewRequest, opt
             });
         }
     }
-    const authority = resolveServerAuthority(options);
+    const safe = readTemporalServerOptions(options);
+    if (!safe) return blockedTemporalOptions('INVALID_OPTIONS');
     return evaluateSharedTemporalDisplayCore(rawBirthInput, rawViewRequest, {
-        authority,
-        ...(options.natalSynthesis !== undefined ? { natalSynthesis: options.natalSynthesis } : {}),
+        authority: resolveServerAuthority(safe),
+        ...(safe.natalSynthesis !== undefined ? { natalSynthesis: safe.natalSynthesis } : {}),
     });
 }
 
@@ -326,18 +346,13 @@ export function evaluateSharedTemporalDisplay(rawBirthInput, rawViewRequest, opt
  * Rejects client-forged pre-cast charts, spoofed authority/override keys, and injects only server-owned authority.
  */
 export function handleSharedTemporalDisplayRequest(rawBody, serverOptions = {}) {
-    if (serverOptions !== undefined && serverOptions !== null && !isPlainRecord(serverOptions)) {
-        return deepFreeze({
-            httpStatus: 400,
-            body: {
-                schemaVersion: SHARED_TEMPORAL_DISPLAY_SCHEMA,
-                ok: false,
-                status: 'BLOCKED',
-                reasonCode: 'INVALID_SERVER_OPTIONS',
-            },
-        });
+    const safeServerOpts = serverOptions == null || isPlainRecord(serverOptions)
+        ? readTemporalServerOptions(serverOptions)
+        : null;
+    if (!safeServerOpts) {
+        return deepFreeze({ httpStatus: 400, body: blockedTemporalOptions('INVALID_SERVER_OPTIONS') });
     }
-    const safeServerOpts = serverOptions && typeof serverOptions === 'object' ? serverOptions : {};
+    const requestInput = ownData(rawBody, 'input').value;
     if (
         isPlainRecord(rawBody)
         && (
@@ -345,12 +360,12 @@ export function handleSharedTemporalDisplayRequest(rawBody, serverOptions = {}) 
             || Object.hasOwn(rawBody, 'normalizedChart')
             || Object.hasOwn(rawBody, 'palaces')
             || (
-                isPlainRecord(rawBody.input)
+                isPlainRecord(requestInput)
                 && (
-                    Object.hasOwn(rawBody.input, 'chart')
-                    || Object.hasOwn(rawBody.input, 'normalizedChart')
-                    || Object.hasOwn(rawBody.input, 'palaces')
-                    || Object.hasOwn(rawBody.input, 'stars')
+                    Object.hasOwn(requestInput, 'chart')
+                    || Object.hasOwn(requestInput, 'normalizedChart')
+                    || Object.hasOwn(requestInput, 'palaces')
+                    || Object.hasOwn(requestInput, 'stars')
                 )
             )
         )
@@ -420,11 +435,7 @@ export function handleSharedTemporalDisplayRequest(rawBody, serverOptions = {}) 
             });
         }
     }
-    const result = evaluateSharedTemporalDisplay(reqObj.input, reqObj.view, {
-        ...(Object.hasOwn(safeServerOpts, 'authority') ? { authority: safeServerOpts.authority } : {}),
-        ...(safeServerOpts.reloadAuthority === true ? { reloadAuthority: true } : {}),
-        ...(safeServerOpts.natalSynthesis !== undefined ? { natalSynthesis: safeServerOpts.natalSynthesis } : {}),
-    });
+    const result = evaluateSharedTemporalDisplay(reqObj.input, reqObj.view, safeServerOpts);
     const httpStatus = result.ok
         ? 200
         : result.status === 'UNRESOLVED_AUTHORITY' || result.status === 'WITHHELD'

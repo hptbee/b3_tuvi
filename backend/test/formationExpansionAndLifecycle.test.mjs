@@ -448,6 +448,125 @@ test('A010: TREE_LIMITS (maxDepth: 8, maxNodes: 64), cycle guard, Kleene short-c
     assert.deepEqual(tbDyn.explainability.missingPredicates, ['FD-V07:base:NO_MATCH', 'FD-V07:establishment:NO_MATCH']);
 });
 
+test('Phase 5D: extended AST contexts bind immutable chart identity, calendar hints, and per-call gates', () => {
+    const a = castWitnessChart({ year: 1970, month: 1, day: 15, hour: 8, gender: 1 });
+    const b = castWitnessChart({ year: 1970, month: 1, day: 15, hour: 10, gender: 1 });
+    assert.equal(a.meta.menhBranchName, 'Dậu');
+    assert.equal(b.meta.menhBranchName, 'Thân');
+    const dau = { op: 'branch', target: 'menh', branches: ['Dậu'] };
+
+    const aContext = resolveExtAstContext(a.handle);
+    assert.equal(aContext.ok, true);
+    assert.equal(evaluateExtAstTree(dau, a.handle, {}, aContext).status, M);
+    assert.equal(evaluateExtAstTree(dau, b.handle).status, N);
+    assert.deepEqual(evaluateExtAstTree(dau, b.handle, {}, aContext), evaluateExtAstTree(dau, b.handle));
+    const rawContext = resolveExtAstContext(a.chart);
+    assert.equal(evaluateExtAstTree(dau, a.chart, {}, rawContext).status, M);
+    assert.deepEqual(evaluateExtAstTree(dau, b.chart, {}, rawContext), evaluateExtAstTree(dau, b.chart));
+    assert.equal(evaluateExtAstTree(dau, b.chart, {}, rawContext).status, N);
+
+    for (const key of ['lunarYearUncertain', 'calendarBoundaryUncertain']) {
+        const uncertain = evaluateExtAstTree(dau, a.handle, { [key]: true }, aContext);
+        assert.equal(uncertain.status, U);
+        assert.equal(uncertain.reasonCode, 'LUNAR_YEAR_BOUNDARY_UNCERTAIN');
+        const blockedContext = resolveExtAstContext(a.handle, { [key]: true });
+        assert.equal(blockedContext.ok, false);
+        assert.equal(evaluateExtAstTree(dau, a.handle, {}, blockedContext).status, M);
+    }
+    const mutable = structuredClone(a.chart);
+    const mutableContext = resolveExtAstContext(mutable);
+    mutable.calendarBoundaryUncertain = true;
+    const changed = evaluateExtAstTree(dau, mutable, {}, mutableContext);
+    assert.equal(changed.status, U);
+    assert.equal(changed.reasonCode, 'LUNAR_YEAR_BOUNDARY_UNCERTAIN');
+
+    const witness = castWitnessChart({ year: 1974, month: 2, day: 15, hour: 12, gender: 1 });
+    const marker = { op: 'marker', markers: ['tuan', 'triet'], target: 'menh', scope: 'target' };
+    const open = { sp01MarkerActive: true };
+    const markerContext = resolveExtAstContext(witness.handle, open);
+    assert.equal(evaluateExtAstTree(marker, witness.handle, open, markerContext).status, M);
+    const closedMarker = evaluateExtAstTree(marker, witness.handle, {}, markerContext);
+    assert.equal(closedMarker.status, U);
+    assert.equal(closedMarker.reasonCode, 'BLOCKED_OPERAND:marker');
+    assert.equal(closedMarker.interpretationAllowed, false);
+
+    let traps = 0;
+    const getter = () => {
+        traps += 1;
+        throw new Error('unexpected AST context lookalike getter');
+    };
+    const lookalike = { get handle() { return getter(); }, get ok() { return getter(); } };
+    const { proxy, revoke } = Proxy.revocable({}, {});
+    revoke();
+    for (const fake of [lookalike, proxy]) {
+        assert.equal(evaluateExtAstTree(dau, b.handle, {}, fake).status, N);
+    }
+    const hostileChart = { get valid() { return getter(); }, get palaces() { return getter(); } };
+    assert.equal(evaluateExtAstTree(dau, hostileChart, {}, aContext).status, U);
+    const hostileOptions = { get lunarYearUncertain() { return getter(); } };
+    assert.equal(evaluateExtAstTree(dau, a.handle, hostileOptions, aContext).reasonCode, 'INVALID_EVALUATION_OPTIONS');
+    assert.equal(resolveExtAstContext(a.handle, hostileOptions).reasonCode, 'INVALID_EVALUATION_OPTIONS');
+    assert.equal(traps, 0);
+});
+
+test('Phase 5D: extended AST boundary rejects visited malformed nodes without invoking accessors or proxies', () => {
+    const prepared = prepareFormationChart({ chart: WITNESS_1977, provenance: { kind: 'ENGINE_CAST' } });
+    assert.equal(prepared.valid, true);
+    const handle = prepared.handle;
+    const token = resolveExtAstContext(handle);
+    const run = (node) => evaluateExtAstTree(node, handle, {}, token);
+    const yes = { op: 'gender', allow: 'male' };
+    const no = { op: 'gender', allow: 'female' };
+    let traps = 0;
+    function getter(object, key) {
+        return Object.defineProperty(object, key, {
+            enumerable: true,
+            get() {
+                traps += 1;
+                throw new Error(`unexpected AST getter: ${key}`);
+            },
+        });
+    }
+    const { proxy: revokedNode, revoke: revokeNode } = Proxy.revocable({}, {});
+    const { proxy: revokedArray, revoke: revokeArray } = Proxy.revocable([], {});
+    revokeNode();
+    revokeArray();
+    const trackedProxy = new Proxy(yes, {
+        get() { traps += 1; throw new Error('unexpected AST Proxy get'); },
+        ownKeys() { traps += 1; throw new Error('unexpected AST Proxy keys'); },
+        getOwnPropertyDescriptor() { traps += 1; throw new Error('unexpected AST Proxy descriptor'); },
+    });
+
+    for (const node of [
+        getter({}, 'op'),
+        revokedNode,
+        { op: 'not', item: revokedNode },
+        { op: 'or', items: [revokedNode, yes] },
+        { op: 'and', items: revokedArray },
+        { op: 'and', items: getter([yes], 0) },
+        { op: 'not', item: trackedProxy },
+        { op: 'branch', target: 'menh', branches: getter(['Dậu'], 0) },
+        { op: 'stars_in_zone', target: 'menh', starIds: ['tu_vi'], at: getter({}, 'convention') },
+        { op: 'branch', target: 'menh', branches: 1 },
+    ]) {
+        const result = run(node);
+        assert.equal(result.status, U);
+        assert.equal(result.reasonCode, 'INVALID_NODE');
+        assert.equal(result.interpretationAllowed, false);
+    }
+
+    assert.equal(run({ op: 'or', items: [yes, revokedNode] }).status, M);
+    assert.equal(run({ op: 'and', items: [no, getter({}, 'op')] }).status, N);
+    const shared = { op: 'not', item: no };
+    const dag = run({ op: 'and', items: [shared, shared] });
+    assert.equal(dag.status, M);
+    assert.deepEqual(dag.matched.map((fact) => fact.leafPath), ['$.items[0]', '$.items[1]']);
+    const cycle = { op: 'not' };
+    cycle.item = cycle;
+    assert.equal(run(cycle).reasonCode, 'AST_LIMIT_EXCEEDED');
+    assert.equal(traps, 0);
+});
+
 test('evalNode supports undefined_set (UNDEFINED_SOURCE_SET) and cluster (min starIds in zone)', () => {
     const undefRes = evaluateExtAstTree(
         { op: 'undefined_set', label: 'Sát tinh', evidenceRef: 'test:undef' },

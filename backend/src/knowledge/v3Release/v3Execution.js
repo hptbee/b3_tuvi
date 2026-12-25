@@ -14,7 +14,7 @@ import {hourBranchIndex} from '../../engine/hourBranch.js';
 import {calculationIdentityFromProducer} from '../../engine/calculationIdentity.js';
 import {loadPublishedP2QuanLoc} from '../semantics/interpretationV3/p2QuanLoc.js';
 import {hasShownTogether} from '../semantics/interpretationV3/quanLocRelations.js';
-import {loadPublishedP2SupportingContext,loadPublishedP2SupportingThienKhongDaoContext,loadPublishedP2SupportingTueCaiTuongContext,loadPublishedP2SupportingLuuHaPhaToaiContext,loadPublishedP2SupportingPhaToaiR2Context,loadPublishedP2SupportingKiepSatContext,loadPublishedP2SupportingToanThuWave3Context,loadPublishedP2SupportingToanThuWave3BContext,loadPublishedP2SupportingToanThuWave3CContext,loadPublishedP2SupportingToanThuSupCtxW7Context,loadPublishedP2SupportingToanThuTier1W26Context,loadPublishedP2SupportingToanThuExplicitS004Context,loadPublishedP2SupportingToanThuExplicitExp1Context,loadPublishedP2SupportingToanThuExplicitExp23Context,loadPublishedP2SupportingLevelCContext} from '../semantics/interpretationV3/p2SupportingContext.js';
+import {loadPublishedP2SupportingContext,loadPublishedP2SupportingThienKhongDaoContext,loadPublishedP2SupportingTueCaiTuongContext,loadPublishedP2SupportingLuuHaPhaToaiContext,loadPublishedP2SupportingPhaToaiR2Context,loadPublishedP2SupportingKiepSatContext,loadPublishedP2SupportingToanThuWave3Context,loadPublishedP2SupportingToanThuWave3BContext,loadPublishedP2SupportingToanThuWave3CContext,loadPublishedP2SupportingToanThuSupCtxW7Context,loadPublishedP2SupportingToanThuTier1W26Context,loadPublishedP2SupportingToanThuExplicitS004Context,loadPublishedP2SupportingToanThuExplicitExp1Context,loadPublishedP2SupportingToanThuExplicitExp23Context,loadPublishedP2SupportingToanThuExplicitExp4Context,loadPublishedP2SupportingLevelCContext} from '../semantics/interpretationV3/p2SupportingContext.js';
 import {loadPublishedP2TaiBach} from '../semantics/interpretationV3/p2TaiBach.js';
 import {loadPublishedP2Palaces} from '../semantics/interpretationV3/p2Palaces.js';
 import {loadPublishedP2MajorCompletion} from '../semantics/interpretationV3/p2MajorCompletion.js';
@@ -27,12 +27,12 @@ import {evaluateFormation} from '../semantics/formationsV3/evaluate.js';
 import {loadFormationSources} from '../semantics/formationsV3/sources.js';
 import {applyD2Policy,d2UnitEligibility,definitionDigestV1,attachFormationToPalace,formationStarPeers} from '../semantics/domainContracts/d2FormationAuthority.js';
 import {inspectAuthority,activeDecisions,COMBINED_AUTHORITY_MODE} from '../semantics/domainContracts/authority.js';
-import {PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,TAI_BACH_UNIT_IDS,PALACE_FAMILY_UNIT_IDS,QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,QUAN_LOC_REQUIRED_RELATION_PAIRS,SUPPORTING_CONTEXT_UNIT_IDS,SUPPORTING_KHONG_DAO_UNIT_IDS,SUPPORTING_TUE_CAI_TUONG_UNIT_IDS,SUPPORTING_LUU_PHA_UNIT_IDS,SUPPORTING_KIEP_SAT_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_B_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_C_UNIT_IDS,SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS,SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_EXP23_UNIT_IDS,SUPPORTING_LEVELC_UNIT_IDS,P3_FORMATION_UNIT_IDS,MAJOR_COMPLETION_UNIT_IDS} from './v3Content.js';
+import {PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,PHA_QUAN_MENH_R2_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,TAI_BACH_UNIT_IDS,PALACE_FAMILY_UNIT_IDS,QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,QUAN_LOC_REQUIRED_RELATION_PAIRS,SUPPORTING_CONTEXT_UNIT_IDS,SUPPORTING_KHONG_DAO_UNIT_IDS,SUPPORTING_TUE_CAI_TUONG_UNIT_IDS,SUPPORTING_LUU_PHA_UNIT_IDS,SUPPORTING_KIEP_SAT_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_B_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_C_UNIT_IDS,SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS,SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_EXP23_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_EXP4_UNIT_IDS,SUPPORTING_LEVELC_UNIT_IDS,P3_FORMATION_UNIT_IDS,MAJOR_COMPLETION_UNIT_IDS} from './v3Content.js';
 // The withheld base of P2:pha_toai:menh:1 is superseded by its r2 encoding; only the Lưu Hà units execute from the base descriptor.
 const SUPPORTING_LUU_PHA_SUCCESSOR_UNIT_IDS=Object.freeze(['P2:pha_toai:menh:1']);
 const SUPPORTING_LUU_PHA_BASE_EXECUTED_UNIT_IDS=Object.freeze(SUPPORTING_LUU_PHA_UNIT_IDS.filter(id=>!SUPPORTING_LUU_PHA_SUCCESSOR_UNIT_IDS.includes(id)));
 // Quan Lộc r2 major-star successor that declares P2-reachable decision keys (MDC-P2SETS/1).
-const QUAN_LOC_DECISION_UNIT_IDS=Object.freeze(['P2:tu_vi:quan_loc:1']);
+const QUAN_LOC_DECISION_UNIT_IDS=Object.freeze(['P2:tu_vi:quan_loc:1','P2:that_sat:quan_loc:1','P2:thai_am:quan_loc:1']);
 const QUAN_LOC_DECISION_UNIT_SET=new Set(QUAN_LOC_DECISION_UNIT_IDS);
 const REF001_EXECUTED_IDS=Object.freeze([...REF001_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS]);
 const OWNER_MODES=new Set(['OWNER_ADOPTION',COMBINED_AUTHORITY_MODE]);
@@ -110,7 +110,7 @@ const P3_FORMATION_SPECS=Object.freeze({
 const REF001_EXECUTED_SET=new Set(REF001_EXECUTED_IDS);
 const WAVE_UNIT_SET=new Set(WAVE_UNIT_IDS);
 const PALACE_FAMILY_UNIT_SET=new Set(PALACE_FAMILY_UNIT_IDS);
-const SUP_CTX_DECISION_SET=new Set([...SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS,...SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS,...SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS,...SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS,...SUPPORTING_TOAN_THU_EXPLICIT_EXP23_UNIT_IDS,...SUPPORTING_LEVELC_UNIT_IDS,...MAJOR_COMPLETION_UNIT_IDS]);
+const SUP_CTX_DECISION_SET=new Set([...SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS,...SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS,...SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS,...SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS,...SUPPORTING_TOAN_THU_EXPLICIT_EXP23_UNIT_IDS,...SUPPORTING_TOAN_THU_EXPLICIT_EXP4_UNIT_IDS,...SUPPORTING_LEVELC_UNIT_IDS,...MAJOR_COMPLETION_UNIT_IDS]);
 const indexInventoryCells=(inventory,unitIds)=>{
  const byId=new Map();
  for(const row of inventory){
@@ -145,9 +145,9 @@ function ref001Handles(root){
  * blocked peers and external clauses) is evaluated with the unit. Wave 1 and Wave 2 relations never name a unit of the
  * other family (Wave 2 externals stay literal absence guards), so each family's closure is complete on its own.
  */
-function familyRegistry(sources,externalPrefix){
+function familyRegistry(sources,externalPrefix,seedIds=WAVE_UNIT_IDS){
  const units=sources.contexts.flatMap(c=>c.packet.units),known=new Set(units.map(u=>u.unitId));
- const seed=WAVE_UNIT_IDS.filter(id=>known.has(id));if(!seed.length)return null;
+ const seed=seedIds.filter(id=>known.has(id));if(!seed.length)return null;
  const ids=closure(seed,sources.relations.relations),handles=[];
  // Every closure id must be a unit of this family (compiled, or blocked and evaluated by its literal absence guard) or an
  // external guard: otherwise a Rule E peer would silently be missing.
@@ -167,7 +167,13 @@ function familyRegistry(sources,externalPrefix){
  }
  return {registry:createP2Integration(handles),cells};
 }
-/** Released M3 Mệnh wave units from both pinned families, evaluated together with evaluateP2CrossWaveCells, never a per-cell subset. */
+/** Phá Quân Mệnh clean-slate r2 successors (:25..:29) + Wave 1a relation closure, evaluated through the same cross-wave evaluator. */
+function phaQuanMenhR2Registry(root){
+ const fam=familyRegistry(loadWave1Sources(root,{r2Successors:true}),'W1-EXTERNAL-',PHA_QUAN_MENH_R2_UNIT_IDS);
+ if(!fam)throw Error('V3_MISSING_SOURCE_UNIT');
+ for(const id of PHA_QUAN_MENH_R2_UNIT_IDS)if(!fam.cells.has(id))throw Error('V3_MISSING_SOURCE_UNIT');
+ return {registries:[fam.registry],cells:fam.cells};
+}
 function waveRegistry(root){
  for(const pin of V3_WAVE_COHORTS){
   const unitsText=fs.readFileSync(path.join(root,pin.units),'utf8').replaceAll('\r\n','\n');
@@ -243,8 +249,10 @@ export function createPublishedP2Executor(root,{capability=null}={}){
   {ids:SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS,load:()=>supportingContextRegistry(root,loadPublishedP2SupportingToanThuExplicitS004Context,SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS),onError:e=>`V3 supporting registry unavailable (toan_thu_explicit_s004): ${e?.message??e}`},
   {ids:SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS,load:()=>supportingContextRegistry(root,loadPublishedP2SupportingToanThuExplicitExp1Context,SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS),onError:e=>`V3 supporting registry unavailable (toan_thu_explicit_exp1): ${e?.message??e}`},
   {ids:SUPPORTING_TOAN_THU_EXPLICIT_EXP23_UNIT_IDS,load:()=>supportingContextRegistry(root,loadPublishedP2SupportingToanThuExplicitExp23Context,SUPPORTING_TOAN_THU_EXPLICIT_EXP23_UNIT_IDS),onError:e=>`V3 supporting registry unavailable (toan_thu_explicit_exp23): ${e?.message??e}`},
+  {ids:SUPPORTING_TOAN_THU_EXPLICIT_EXP4_UNIT_IDS,load:()=>supportingContextRegistry(root,loadPublishedP2SupportingToanThuExplicitExp4Context,SUPPORTING_TOAN_THU_EXPLICIT_EXP4_UNIT_IDS),onError:e=>`V3 supporting registry unavailable (toan_thu_explicit_exp4): ${e?.message??e}`},
   {ids:SUPPORTING_LEVELC_UNIT_IDS,load:()=>supportingContextRegistry(root,loadPublishedP2SupportingLevelCContext,SUPPORTING_LEVELC_UNIT_IDS),onError:e=>`V3 supporting registry unavailable (levelc_derived): ${e?.message??e}`},
   {ids:MAJOR_COMPLETION_UNIT_IDS,load:()=>supportingContextRegistry(root,loadPublishedP2MajorCompletion,MAJOR_COMPLETION_UNIT_IDS),onError:e=>`V3 major completion registry unavailable: ${e?.message??e}`},
+  {ids:PHA_QUAN_MENH_R2_UNIT_IDS,load:()=>phaQuanMenhR2Registry(root),onError:e=>`V3 Pha Quan Menh r2 registry unavailable: ${e?.message??e}`},
   {ids:QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,load:()=>quanLocRegistry(root),onError:()=>'V3 Quan Lộc registry unavailable'},
  ];
  const familyByUnitId=new Map();
@@ -311,10 +319,10 @@ export function createPublishedP2Executor(root,{capability=null}={}){
   const attachment=attachFormationToPalace({result:d2Res,functionId:spec.anchorPalaceId,anchors:def.anchors,via:'ANCHOR'});
   if(!attachment.attached||attachment.matchedAnchor!==spec.anchorPalaceId)return null;
   const peers=formationStarPeers({formations:[{definitionId:def.definitionId,unitId}],starUnits:[],relations:[]});
-  const lifecycle=publicFormationLifecycleFor(spec.formationId);
+  const lifecycle=publicFormationLifecycleFor(spec.definitionId);
   const effectiveStatus=spec.tier==='TIER_1_D2P3'?readingStatuses[0].status:evalRes.status;
   if(effectiveStatus==='APPLIES'&&d2Res.status==='APPLIES'){
-   const dynLc=evaluateDynamicFormationLifecycle(spec.formationId,preparedF.handle,{authorizationStatus:`RELEASED:${report.mode}`});
+   const dynLc=evaluateDynamicFormationLifecycle(spec.definitionId,preparedF.handle,{authorizationStatus:`RELEASED:${report.mode}`});
    const dynamicLifecycle=dynLc.found?{
     primaryLifecycleState:dynLc.canonicalLifecycle.primaryLifecycleState,
     activeStates:dynLc.canonicalLifecycle.activeStates,

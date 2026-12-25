@@ -1,0 +1,157 @@
+{
+  "schema": "b3.phase5d-autonomous-completion/1",
+  "baselineOriginMain": "accfd1ea9277b1d3468ea37e31a0bfce2ebe940c",
+  "branch": "anti1/phase5d-autonomous-completion",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "claimedReleasedDelta": 0,
+  "liveMetrics": {
+    "v3TotalRegistered": 1255,
+    "v3Released": 1236,
+    "v3Withheld": 19,
+    "v3RuntimeAuthorized": 1197,
+    "generalMajorReleased": "14/14",
+    "generalSupportingReleased": "79/79",
+    "majorContextualCellsReleased": "168/168",
+    "supportingReachableCellsReleased": "926/926",
+    "publicP3FormationsReleased": 10,
+    "activeAuthorityKeysScope005": 54,
+    "backendRegisteredSuites": 556,
+    "backendUnitTests": 433,
+    "backendIntegrationTests": 123,
+    "backendSerialTests": 13,
+    "frontendTestFiles": 108
+  },
+  "livePins": {
+    "v3ReleasePath": "backend/src/knowledge/v3Release/v3-release.v1.json",
+    "v3ReleaseLfSha256": "b4faf5b7a1526a962e28d309c5f506c9c5562db6760fa92a892e602ca77a6b90",
+    "aiReleaseLedgerPath": "docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json",
+    "aiReleaseLedgerLfSha256": "f6902ec0b3c2d029bf9e17429b12e7f04882e6cc25c8ce8839f202dd56ac0b43",
+    "wave12ReportDigest": "6dd31d8a6f48c4bfe746eb3a043da2cf7e386b7f5992a368e68bf72aa0414a38",
+    "wave24Sha256": "7f55275c90f03cfdd7471c33e395bdf38d3e0518dd4234336e4beba4d9cf9485",
+    "wave25Sha256": "827847bd2a6f5b1aa44f9d3e04a697b86e21f6e8f0a7a4de4cf573e30e83d36a"
+  },
+  "actionableEditorialBundles": [
+    {
+      "unitId": "P2:huu_bat:menh:2",
+      "token": "v3u-UDI6aHV1X2JhdDptZW5oOjI",
+      "cohort": "supporting-toan-thu-explicit-exp4-context-1",
+      "contentDigest": "83a1fe883c29d35fd1c1888712397ec390d63fc3c4b28f3c0529f42e2fd98a5e",
+      "sourceRevision": "98e40398220b9675e59cd2b355aed6f2e49145481d7613fdceb5321ff0717b10",
+      "editorialVersion": "e51573638641257d9180462341fcd925d7270bc84b30de2d212da786196a2d96",
+      "publication": "withheld",
+      "preReview": "PRE_REVIEW_PASS",
+      "releaseGate": "REVIEW_BLOCKED (awaiting genuine gemini-4-carbon-high session)"
+    },
+    {
+      "unitId": "P2:huu_bat:menh:3",
+      "token": "v3u-UDI6aHV1X2JhdDptZW5oOjM",
+      "cohort": "supporting-toan-thu-explicit-exp4-context-1",
+      "contentDigest": "f01958210a0521847122f3e704a7b6fb44ede61128c878320c72ab7ade6a50cd",
+      "sourceRevision": "8246420bbc20da6dda8087555ccb2c08ba3f8ec12edc5bb37abe747f5f2c696d",
+      "editorialVersion": "9c4054ccee1bc75cbe64e3dcd7cbf87ec3e35eb8986de9b7848dfd8f62ef7ef7",
+      "publication": "withheld",
+      "preReview": "PRE_REVIEW_PASS",
+      "releaseGate": "REVIEW_BLOCKED (awaiting genuine gemini-4-carbon-high session)"
+    },
+    {
+      "unitId": "P2:ta_phu:no_boc:2",
+      "token": "v3u-UDI6dGFfcGh1Om5vX2JvYzoy",
+      "cohort": "supporting-toan-thu-explicit-exp4-context-1",
+      "contentDigest": "645921e95a6c6ae5bced9b8352523b5bebeeef982224ccbd0096b36d2355e156",
+      "sourceRevision": "a63a17b24af0b131ca6e601d9d838725fae7506cef684a1f828018e710ab1491",
+      "editorialVersion": "371359d7c7ed6e6de35e4b731b63918523d5adf264f17b27fb3421de942c02a0",
+      "publication": "withheld",
+      "preReview": "PRE_REVIEW_PASS",
+      "releaseGate": "REVIEW_BLOCKED (awaiting genuine gemini-4-carbon-high session)"
+    },
+    {
+      "unitId": "P2:that_sat:quan_loc:1",
+      "token": "v3u-UDI6dGhhdF9zYXQ6cXVhbl9sb2M6MQ",
+      "cohort": "quan-loc-that-sat-1-r2-cohort",
+      "contentDigest": "d94afc5739bb4d6a2cd555a83687cbd0264af41e78c7aaf836d8898185028f88",
+      "sourceRevision": "cf6cd022fc709900efff3d302a26c0a1a44992659d5d75b8eaabaddbc8a8e804",
+      "editorialVersion": "b7ed6a5854179690ed98029e4958b2c15e12436c21f449e6ef7cd0f9a3209d61",
+      "publication": "withheld",
+      "preReview": "PRE_REVIEW_PASS",
+      "releaseGate": "REVIEW_BLOCKED (awaiting genuine gemini-4-carbon-high session)"
+    },
+    {
+      "unitId": "P2:thai_am:quan_loc:1",
+      "token": "v3u-UDI6dGhhaV9hbTpxdWFuX2xvYzox",
+      "cohort": "quan-loc-thai-am-1-r2-cohort",
+      "contentDigest": "e9f1c7cfc5cb28b9ac3628fbec42305abc52698410fbecd6cac055d43392a9e3",
+      "sourceRevision": "8452b6fb59d8988d1bd8a1cbda7047b71453d792f8d68529220a78f534919604",
+      "editorialVersion": "d2002392bdeb5212e5c6594ac02243faa9daa6a3a37e75742e0b167be9a7be6a",
+      "publication": "withheld",
+      "preReview": "PRE_REVIEW_PASS",
+      "releaseGate": "REVIEW_BLOCKED (awaiting genuine gemini-4-carbon-high session)"
+    },
+    {
+      "unitId": "P2M3:pha_quan:menh:25",
+      "token": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI1",
+      "cohort": "menh-pha-quan-r2-1",
+      "supersedesHistoricalRejectedUnitId": "P2M3:pha_quan:menh:04a",
+      "contentDigest": "ccab0728e19103adc2dd7922cc406a225f23a305ca5838da403e3a6a4bb66ac9",
+      "sourceRevision": "4446bbc80301047b677e40ca2bf0b2ffac6092532a6e11c682c9ab26ad87ef0e",
+      "editorialVersion": "0f8e477ae6b0e7818208024c687204605ae1e247703d49cd1e94b8481fca915b",
+      "publication": "withheld",
+      "preReview": "PRE_REVIEW_PASS",
+      "releaseGate": "REVIEW_BLOCKED (awaiting genuine gemini-4-carbon-high session)"
+    },
+    {
+      "unitId": "P2M3:pha_quan:menh:26",
+      "token": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI2",
+      "cohort": "menh-pha-quan-r2-1",
+      "supersedesHistoricalRejectedUnitId": "P2M3:pha_quan:menh:05",
+      "contentDigest": "cc4ddb6d9d0a72ac4aa57c0cbba2ec1dd138f693e9905aa6726e2633b7de72e4",
+      "sourceRevision": "7895d531b535538585401aa4e4722f00f6243dfa3f930b527f46c3bd0b33b15f",
+      "editorialVersion": "cb9fce36f47ae2e3073278a9e492822d92662c1798980a670c2694f810c7acf9",
+      "publication": "withheld",
+      "preReview": "PRE_REVIEW_PASS",
+      "releaseGate": "REVIEW_BLOCKED (awaiting genuine gemini-4-carbon-high session)"
+    },
+    {
+      "unitId": "P2M3:pha_quan:menh:27",
+      "token": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI3",
+      "cohort": "menh-pha-quan-r2-1",
+      "supersedesHistoricalRejectedUnitId": "P2M3:pha_quan:menh:07",
+      "contentDigest": "7d28d9565ce18e23e9c804c8c67b3898ef18b567c5d5ae49c38c2caa28974454",
+      "sourceRevision": "65a0e70014555197245fbd15b79b5dd36191c8b517514877a75cbf547ff1a4fe",
+      "editorialVersion": "d751bcbd6e37418786f48dedde33994410790c1df25550739f89f8816fcc678e",
+      "publication": "withheld",
+      "preReview": "PRE_REVIEW_PASS",
+      "releaseGate": "REVIEW_BLOCKED (awaiting genuine gemini-4-carbon-high session)"
+    },
+    {
+      "unitId": "P2M3:pha_quan:menh:28",
+      "token": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI4",
+      "cohort": "menh-pha-quan-r2-1",
+      "supersedesHistoricalRejectedUnitId": "P2M3:pha_quan:menh:12",
+      "contentDigest": "55f913b6ff83118ca8313f9eb0a4324ea0219b8f4211b9a15ddcef1d7bba5cdd",
+      "sourceRevision": "27a496dbd61198358c550f1218c44afd4d3dea511b19a58c880f88487911b698",
+      "editorialVersion": "8f661ee997d946d53d46d8ddd8e885d7e4628e9a1a06545ac4d3462c22d9e4f1",
+      "publication": "withheld",
+      "preReview": "PRE_REVIEW_PASS",
+      "releaseGate": "REVIEW_BLOCKED (awaiting genuine gemini-4-carbon-high session)"
+    },
+    {
+      "unitId": "P2M3:pha_quan:menh:29",
+      "token": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI5",
+      "cohort": "menh-pha-quan-r2-1",
+      "supersedesHistoricalRejectedUnitId": "P2M3:pha_quan:menh:14",
+      "contentDigest": "fa6f3d2a4a68530cfc5e03ff7544d328407cc5a64dfaa1e6bcb45d56715e01b0",
+      "sourceRevision": "0b97ae6bcc9a3f94fa69549aa0fc368c5e88855e729cfe3405b5023914562156",
+      "editorialVersion": "0b97eea4856fda6f6ba7c3761b1e47fa7060b5ce2b0f30530f8994e7cc6b47e6",
+      "publication": "withheld",
+      "preReview": "PRE_REVIEW_PASS",
+      "releaseGate": "REVIEW_BLOCKED (awaiting genuine gemini-4-carbon-high session)"
+    }
+  ],
+  "remainingExternalAndOwnerGates": [
+    "Official gemini-4-carbon-high (carbon-high-editorial) b3-release-policy/3 editorial reviews for the 10 pre-reviewed V3 units above",
+    "Explicit Owner Adoption PR A -> Base-Move PR B for MDC-SCOPE006-FORM/2, D4-SUMMARY-V1, D5-MENH-STRUCT-V1, D7-ASSESS-V1, OD-P2-LIEM-THAM-QUAN-LOC-01, and tai_loc_giap_ma:1",
+    "GATE-PLATE-NAJ-03, OD-RIGHTS-WIKISOURCE-02, OD-SRC-TB-01, sourceAuthentication=UNRESOLVED, rights=UNRESOLVED",
+    "Docker / deploy packaging and M0/M1 infrastructure (DEFERRED)"
+  ]
+}

@@ -21,7 +21,7 @@
     "declarativePhaseCatalog": {
       "path": "backend/private/formationsV3Ext/declarativePhaseCatalog.js",
       "schema": "b3.formations-ast.declarative-phase-catalog/1",
-      "specCount": 18,
+      "specCount": 27,
       "formationIds": [
         "combo_28",
         "combo_07",
@@ -40,7 +40,16 @@
         "combo_22",
         "combo_41a",
         "combo_44",
-        "combo_46"
+        "combo_46",
+        "combo_19",
+        "patterns-27",
+        "combo_58",
+        "combo_26",
+        "combo_27",
+        "combo_45",
+        "dinggui-25",
+        "dingfu-02",
+        "combo_05"
       ]
     }
   },
@@ -98,7 +107,7 @@
     "reconciliationDigestSha256": "c193a2261c7f9cc240a077920992f422668614c00f13dac35e114e2ecfda53e5"
   },
   "phaseB2DeclarativeParityChecks": {
-    "catalogSpecCountIs18": true,
+    "catalogSpecCountMatches27": true,
     "combo01Wave25BreakerParity": true,
     "combo10DayBoundaryNightParity": true,
     "combo15ClosedVsD3Probe": true,
@@ -146,5 +155,5 @@
   "winnerProfileId": null,
   "sourceAuthentication": "UNRESOLVED",
   "rights": "UNRESOLVED",
-  "artifactSha256": "d65ce403af56977a941d8f9b0d2cc1d6bcac8657892f19916be4b7b6db208d6a"
+  "artifactSha256": "cb4d29abd5d191b0c901658984abdc2569535585a8a065c46b0349c4b9eedd6e"
 }

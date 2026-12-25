@@ -29,7 +29,13 @@ const wrap = n => ((n - 1) % 12 + 12) % 12 + 1;
 // Function label CUNG_CHUC[i] sits at branch wrap(menh + i) (engine order: Quan Lộc = Mệnh + 4).
 // stars: { [branchId]: { major:['Tử Vi (M)'], good:['Tả Phù'], bad:['Kình Dương'] } }
 // omitFunctions: function indexes into CUNG_CHUC whose label is blanked (function palace unknown).
-export function syntheticChart({ menh, stars = {}, tuan = [], triet = [], castStarIds, omitFunctions = [], labels = {} }) {
+export function syntheticChart({ menh, stars = {}, tuan = [], triet = [], castStarIds, omitFunctions = [], labels = {}, ...unknownOptions }) {
+    const unsupportedOption = Object.keys(unknownOptions)[0];
+    if (unsupportedOption !== undefined) throw new TypeError(`Unsupported synthetic chart option: ${unsupportedOption}`);
+    for (const [branch, spec] of Object.entries(stars)) {
+        const unknownBucket = Object.keys(spec ?? {}).find((key) => key !== 'major' && key !== 'good' && key !== 'bad');
+        if (unknownBucket !== undefined) throw new TypeError(`Unsupported synthetic star bucket at branch ${branch}: ${unknownBucket}`);
+    }
     const boxes = {};
     for (let branch = 1; branch <= 12; branch++) {
         const index = ((branch - menh) % 12 + 12) % 12;

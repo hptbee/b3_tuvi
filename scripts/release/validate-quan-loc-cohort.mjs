@@ -13,10 +13,9 @@ export const ROOT=fileURLToPath(new URL('../../',import.meta.url));
 export const COHORT_ID='quan-loc-batch1-cohort';
 export const COHORT_PATH='docs/engineering/release-preparation/quan-loc-batch1-cohort/candidates.authored.json';
 export const ARTIFACT_PATH='backend/src/knowledge/v3Release/v3-release.v1.json';
-// Three units remain blocked from source/domain review (P2:liem_trinh:quan_loc:1 and P2:thai_am:quan_loc:1 fail CO-1/EX-1/R-GRADE;
-// P2:that_sat:quan_loc:1 stays blocked by OD-D1D6-P2-01 Q1c NO_REFERENT on reciprocal J2:742 vu_khuc 陷宮 in W2;
-// P2:tu_vi:quan_loc:1 is RELEASED on its r2 same-ID successor under carbon-high-editorial). Blocked units must never become release candidates.
-export const BLOCKED_UNIT_IDS=Object.freeze(['P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1']);
+// One unit remains blocked (P2:liem_trinh:quan_loc:1 Tỵ/Hợi geometric-brightness collision awaits OD-P2-LIEM-THAM-QUAN-LOC-01).
+// P2:tu_vi:quan_loc:1 is RELEASED on r2; P2:that_sat:quan_loc:1 & P2:thai_am:quan_loc:1 are remediated on r2 (WITHHELD awaiting carbon-high editorial review).
+export const BLOCKED_UNIT_IDS=Object.freeze(['P2:liem_trinh:quan_loc:1']);
 export const PACKET_PATH='docs/knowledge/research/v3-p2-quan-loc-units/quan-loc-units.json';
 // Other authored editorial text this cohort must not copy sentences from.
 export const OTHER_COHORTS=Object.freeze(['docs/engineering/release-preparation/p2-palaces-cohort-1/candidates.authored.json',

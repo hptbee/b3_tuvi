@@ -18,6 +18,7 @@ import { datedEventProblems } from '../../../../backend/src/knowledge/semantics/
 import { defaultV3Release, loadPublishedDomainAuthority } from '../../../../backend/src/knowledge/v3Release/v3Runtime.js';
 import * as integrationHub from '../../../../backend/private/integrationHub/index.js';
 import * as phase2Hub from '../../../../backend/private/integrationHub/phase2Index.js';
+import { inspectPhase4V3Inventory } from '../../../../backend/private/integrationHub/goldenChartCorpusPhase4.js';
 import {
     D4_CONFLICT_NARROWING_V26_SCHEMA,
     MULTI_LEVEL_SYNTHESIS_V26_GOVERNANCE_LOCKS,
@@ -192,10 +193,23 @@ function scanPublicToPrivateIsolation(rootDir) {
     };
 }
 
+const L6_LIVE_COUNT_CHECK = 'l6Catalog63Exact10PublicP3And27Specs';
+const L6_ARCHIVE_COUNT_CHECK = 'l6Catalog63ZeroReleasedAnd27Specs';
+
+export function checkLiveL6CatalogInventory(level6, releaseCandidates) {
+    const inventory = inspectPhase4V3Inventory(releaseCandidates);
+    return inventory.exactReleasedP3Inventory
+        && inventory.releasedP3Count === 10
+        && level6?.catalog63Summary?.totalCatalogEntries === 63
+        && level6.catalog63Summary.releasedCount === inventory.releasedP3Count
+        && level6.declarativeSpecCount === 27;
+}
+
 export function buildWave26ControlledSynthesisArtifact() {
     const sampleBirth = { year: 1984, month: 4, day: 18, hour: 1, gender: 1 };
     const sampleViewDate = { year: 2026, month: 2, day: 17 };
     const liveAuthority = loadPublishedDomainAuthority(REPO_ROOT);
+    const releaseArtifact = JSON.parse(readFileSync(path.join(REPO_ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8'));
 
     // 1. Phase G1 — 10-Level Controlled Synthesis (closed default vs live Scope-004 authority)
     const tenDefault = evaluateTenLevelControlledSynthesis(sampleBirth, {
@@ -238,12 +252,7 @@ export function buildWave26ControlledSynthesisArtifact() {
             tenLive.levels.L5_TAM_PHUONG_TU_CHINH.governsNeverEqualsOccupies === true
             && tenLive.levels.L5_TAM_PHUONG_TU_CHINH.tptcConvertedToCoLocation === false
         ),
-        l6Catalog63ZeroReleasedAnd18Specs: (
-            tenLive.levels.L6_FORMATION_LIFECYCLE.catalog63Summary.totalCatalogEntries === 63
-            && tenLive.levels.L6_FORMATION_LIFECYCLE.catalog63Summary.releasedCount >= 0
-            && tenLive.levels.L6_FORMATION_LIFECYCLE.catalog63Summary.releasedCount <= 63
-            && tenLive.levels.L6_FORMATION_LIFECYCLE.declarativeSpecCount === 18
-        ),
+        [L6_LIVE_COUNT_CHECK]: checkLiveL6CatalogInventory(tenLive.levels.L6_FORMATION_LIFECYCLE, releaseArtifact.candidates),
         l8VisualGraph12Nodes48EdgesAnd3Schools: (
             tenLive.levels.L8_TU_HOA_PHI_TINH_LAI_NHAN.phiTinhVisualGraph.nodeCount === 12
             && tenLive.levels.L8_TU_HOA_PHI_TINH_LAI_NHAN.phiTinhVisualGraph.edgeCount === 48
@@ -731,7 +740,16 @@ function main() {
             'phaseI_optInIntegrationHubWiring',
             'reviewRegressions_F1ToF8_SEC01To04',
         ]) {
-            assert.deepEqual(onDisk.sections[key], artifact.sections[key], `Live functional drift in section ${key}`);
+            const historical = onDisk.sections[key];
+            let live = artifact.sections[key];
+            if (key === 'phaseG1_tenLevelControlledSynthesis' && Object.hasOwn(historical.checks, L6_ARCHIVE_COUNT_CHECK)) {
+                // The archived, independently verified artifact predates the honest
+                // label. Project only the live key into that historical shape; the
+                // checked value and every other functional field must still match.
+                const { [L6_LIVE_COUNT_CHECK]: checkedValue, ...checks } = live.checks;
+                live = { ...live, checks: { ...checks, [L6_ARCHIVE_COUNT_CHECK]: checkedValue } };
+            }
+            assert.deepEqual(historical, live, `Live functional drift in section ${key}`);
         }
         assert.equal(artifact.sections.hygieneAndIsolation.passed, true, 'Live hygieneAndIsolation failed');
 

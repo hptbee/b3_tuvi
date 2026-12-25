@@ -404,9 +404,10 @@ it('covers every actually released record with a literal real-chart rendering wi
  for(const id of [...witnessed,...failClosedRuntimeCases.map(row=>row[0])]){
   expect(releasedIds.has('v3u-'+Buffer.from(id).toString('base64url')),id).toBe(true);
  }
- // 11 canonical withheld units: 5 P2M3 pha_quan menh, 3 unreleased quan_loc batch-1 units, retired P2:cu_mon:tu_tuc:1 (superseded by :2),
- // supporting P2:loc_ton:dien_trach:1 (AI_NO_DECISION), and P3:formation:tai_loc_giap_ma:1 (held on bare 祿 ambiguity).
- const withheld=['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:cu_mon:tu_tuc:1','P2:loc_ton:dien_trach:1','P3:formation:tai_loc_giap_ma:1'];
+ // 19 canonical withheld units: 5 P2M3 pha_quan menh historical, 3 unreleased quan_loc batch-1 units, retired P2:cu_mon:tu_tuc:1 (superseded by :2),
+ // supporting P2:loc_ton:dien_trach:1 (AI_NO_DECISION), P3:formation:tai_loc_giap_ma:1 (held on bare 祿 ambiguity),
+ // plus Phase 5D AI_NO_DECISION withheld bundles: 3 EXP-4 (huu_bat:menh:2,3, ta_phu:no_boc:2) and 5 Phá Quân Mệnh r2 (:25..:29).
+ const withheld=['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:cu_mon:tu_tuc:1','P2:loc_ton:dien_trach:1','P3:formation:tai_loc_giap_ma:1','P2:huu_bat:menh:2','P2:huu_bat:menh:3','P2:ta_phu:no_boc:2','P2M3:pha_quan:menh:25','P2M3:pha_quan:menh:26','P2M3:pha_quan:menh:27','P2M3:pha_quan:menh:28','P2M3:pha_quan:menh:29'];
  expect(artifact.candidates.filter(c=>c.publication!=='released').map(c=>Buffer.from(c.candidateId.slice(4),'base64url').toString())).toEqual(withheld);
  expect(committedReleasedCount).toBe(artifact.candidates.length-withheld.length);
 });

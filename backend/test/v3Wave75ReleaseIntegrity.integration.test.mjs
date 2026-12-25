@@ -398,12 +398,12 @@ test('createV3Interpreter.warm() is idempotent, lazy-free, and fails closed once
     }
 });
 
-test('full 1184/1184 released V3 units serve on real ENGINE_CAST charts (1177 served + 7 contract-held/superseded; 0/11 WITHHELD served)', () => {
+test('full 1236/1236 released V3 units serve on real ENGINE_CAST charts (withheld 19/19 unserved; 0/19 WITHHELD served)', () => {
     assert.equal(defaultV3Release.warm(), true);
     assert.equal(defaultV3Release.warm(), true);
     assert.equal(defaultV3Release.releasedCount(), 1236);
     assert.equal(releasedCandidates.length, 1236);
-    assert.equal(withheldCandidates.length, 11);
+    assert.equal(withheldCandidates.length, 19);
 
     const withheldUnitIds = new Set(withheldCandidates.map((c) => unitIdOf(c.candidateId)));
     const expectedHeldSet = new Set(EXPECTED_HELD_UNITS);

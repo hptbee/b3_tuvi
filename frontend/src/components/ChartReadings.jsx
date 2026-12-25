@@ -15,7 +15,7 @@ function PalaceReadings({resource,palaceId}){
  return <div className="chart-readings-palace">
   {unknown&&<p className="chart-readings-neutral" aria-live="polite">Chưa đủ dữ liệu chắc chắn để đánh giá đầy đủ diễn giải tại cung này.</p>}
   {!released.length&&!unknown&&<p className="chart-readings-neutral" aria-live="polite">Chưa có diễn giải đã phát hành phù hợp với cung {PALACE_LABELS[palaceId]} trong lá số này.</p>}
-  {released.map(r=><ReleasedV3Readings key={r.selection.starId} interpretations={r.interpretations} undetermined={r.undetermined===true} starName={CONTEXT_STAR_NAMES[r.selection.starId]} palaceName={PALACE_LABELS[palaceId]}/>)}
+  {released.map(r=><ReleasedV3Readings key={r.selection.starId} interpretations={r.interpretations} undetermined={r.undetermined===true} starName={CONTEXT_STAR_NAMES[r.selection.starId]||r.selection.starId} palaceName={PALACE_LABELS[palaceId]}/>)}
   <p className="chart-readings-note">Mục này liệt kê diễn giải của chính tinh. Diễn giải đã phát hành của sao phụ hiện khi chọn sao đó trên lá số.</p>
  </div>;
 }

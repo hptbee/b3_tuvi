@@ -231,7 +231,7 @@ export function verifyPhase5aPackage({ write = false } = {}) {
     if (pkg.baseline.phase4ReassessmentSha256 !== sha256LfFile(pkg.baseline.phase4ReassessmentPath)) throw new Error('phase4ReassessmentSha256 mismatch');
     if (pkg.baseline.scope006ProposalSha256 !== sha256LfFile(pkg.baseline.scope006ProposalPath)) throw new Error('scope006ProposalSha256 mismatch');
     if (pkg.baseline.v2KeysVerifiedInJsonCount !== 53) throw new Error(`Expected 53 V2 keys in JSON, got ${pkg.baseline.v2KeysVerifiedInJsonCount}`);
-    if (pkg.baseline.v3ReleasedCount !== 1236 || pkg.baseline.v3WithheldCount !== 11 || pkg.baseline.v3TotalCandidates !== 1247) {
+    if (pkg.baseline.v3ReleasedCount !== 1236 || pkg.baseline.v3WithheldCount !== 19 || pkg.baseline.v3TotalCandidates !== 1255) {
         throw new Error('Unexpected V3 canonical counts');
     }
 

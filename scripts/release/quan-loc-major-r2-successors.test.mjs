@@ -51,9 +51,9 @@ const syntheticRecord = (id) => {
   };
 };
 
-test('governance & editorial guardrails: P2:tu_vi:quan_loc:1 is RELEASED on carbon-high-editorial receipt with zero Han chars, zero raw internal IDs, plain-Vietnamese SCOPE-1/HOST_ONLY/Hao/Không disclosures, and that_sat:1/liem_trinh:1/thai_am:1 remain blocked/WITHHELD', () => {
+test('governance & editorial guardrails: P2:tu_vi:quan_loc:1 is RELEASED on carbon-high-editorial receipt with zero Han chars, zero raw internal IDs, plain-Vietnamese SCOPE-1/HOST_ONLY/Hao/Không disclosures, and liem_trinh:1 remains blocked/WITHHELD', () => {
   assert.ok(capability, 'live Scope-004 combined authority capability is active');
-  assert.deepEqual(QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS, ['P2:that_sat:quan_loc:1', 'P2:liem_trinh:quan_loc:1', 'P2:thai_am:quan_loc:1']);
+  assert.deepEqual(QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS, ['P2:liem_trinh:quan_loc:1']);
   const id = 'P2:tu_vi:quan_loc:1';
   assert.ok(QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS.includes(id), `${id} is non-blocked`);
   const reg = V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS.find((x) => x.unitId === id);
@@ -141,9 +141,9 @@ test('P2:tu_vi:quan_loc:1 real ENGINE_CAST positive (Dần/Thân), excluded (J2:
       assert.equal(noCap.result, 'UNRESOLVED', `${w.role} stays UNRESOLVED without decision lift`);
     }
   }
-  // Blocked P2:that_sat:quan_loc:1 is never executed even with live capability
-  assert.equal(executeWithCap(chartOf({ year: 1963, month: 2, day: 5, hour: 6, gender: 1 }), 'P2:that_sat:quan_loc:1', 'COMPUTED', { underDecision: true }), null);
-  assert.equal(executeWithCap(chartOf({ year: 1963, month: 2, day: 5, hour: 6, gender: 1 }), 'P2:that_sat:quan_loc:1', 'COMPUTED'), null);
+  // Blocked P2:liem_trinh:quan_loc:1 is never executed even with live capability
+  assert.equal(executeWithCap(chartOf({ year: 1963, month: 2, day: 5, hour: 6, gender: 1 }), 'P2:liem_trinh:quan_loc:1', 'COMPUTED', { underDecision: true }), null);
+  assert.equal(executeWithCap(chartOf({ year: 1963, month: 2, day: 5, hour: 6, gender: 1 }), 'P2:liem_trinh:quan_loc:1', 'COMPUTED'), null);
 });
 
 test('synthetic createV3Interpreter serves P2:tu_vi:quan_loc:1 ONLY on positive clean Dần/Thân charts with live Scope-004 capability, never without capability or on excluded/unresolved charts', () => {

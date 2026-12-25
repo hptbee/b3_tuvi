@@ -700,9 +700,9 @@ test('EXP-2/3 inventory: 32 net-new cells, 52 atomic units (:2+), zero EXP-1/Lev
 
   // Verify every EXP-2/3 unit is RELEASED in v3-release.v1.json and backed by a genuine carbon-high-editorial approval in ai-release-ledger.json
   const release = JSON.parse(readRepo('backend/src/knowledge/v3Release/v3-release.v1.json'));
-  assert.equal(release.candidates.length, 1247);
+  assert.equal(release.candidates.length, 1255);
   assert.equal(release.candidates.filter((c) => c.publication === 'released').length, 1236);
-  assert.equal(release.candidates.filter((c) => c.publication === 'withheld').length, 11);
+  assert.equal(release.candidates.filter((c) => c.publication === 'withheld').length, 19);
   assert.equal(defaultV3Release.releasedCount(), V3_COMMITTED_RUNTIME_RELEASED_COUNT);
   assert.equal(V3_COMMITTED_RUNTIME_RELEASED_COUNT, 1236);
 

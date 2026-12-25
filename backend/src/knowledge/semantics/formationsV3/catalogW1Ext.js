@@ -5,6 +5,7 @@
 // Pure ESM structural evaluation only: zero node:fs I/O, zero private-layer imports, zero scoring/netting,
 // interpretationAllowed strictly false, conflictHold.decided strictly false on all 24 disputed specs.
 
+import { types } from 'node:util';
 import { DIA_CHI, THIEN_CAN } from '../../../engine/constants.js';
 import { convertB3, isB3LunarYearUncertain } from '../../../calendar/b3Calendar.js';
 import { hourBranchIndex } from '../../../engine/hourBranch.js';
@@ -15,6 +16,7 @@ import { nhiHop } from '../../../engine/palaceRelation.js';
 import { D3_PROFILE_ORDER } from '../domainContracts/contracts.js';
 import { D3_CONTRACT, profilePinsProblem, carriersByProfile } from '../domainContracts/d3TuHoa.js';
 import { TU_HOA_SLOTS } from '../../tuHoa/tuHoaProfiles.js';
+import { isPlainRecord, ownData, snapshotData } from '../plainSnapshot.js';
 import { prepareFormationChart, formationChartRecord } from './chartFacts.js';
 import { M, N, U, kleeneAnd, kleeneOr, kleeneNot } from './status.js';
 
@@ -1207,7 +1209,8 @@ export const FORMATION_DEFINITIONS_DISPUTED_24 = deepFreeze([
     "classicalTitleZh": null,
     "cohort": "DISPUTED_DUAL_PROFILE_24",
     "anchors": [
-      "menh"
+      "menh",
+      "quan_loc"
     ],
     "disputeClassification": "AUSPICIOUS_CONDITIONAL_ON_SANCTIONED_STARS_AND_EXCLUSIONS",
     "hedgingRequired": false,
@@ -1337,7 +1340,8 @@ export const FORMATION_DEFINITIONS_DISPUTED_24 = deepFreeze([
     "classicalTitleZh": null,
     "cohort": "DISPUTED_DUAL_PROFILE_24",
     "anchors": [
-      "menh"
+      "menh",
+      "than"
     ],
     "disputeClassification": "AUSPICIOUS_CONDITIONAL_ON_SANCTIONED_STARS_AND_EXCLUSIONS",
     "hedgingRequired": false,
@@ -2276,7 +2280,8 @@ export const FORMATION_DEFINITIONS_DISPUTED_24 = deepFreeze([
     "classicalTitleZh": null,
     "cohort": "DISPUTED_DUAL_PROFILE_24",
     "anchors": [
-      "menh"
+      "menh",
+      "than"
     ],
     "disputeClassification": "AUSPICIOUS_CONDITIONAL_ON_SANCTIONED_STARS_AND_EXCLUSIONS",
     "hedgingRequired": false,
@@ -2775,7 +2780,8 @@ export const FORMATION_DEFINITIONS_DISPUTED_24 = deepFreeze([
     "classicalTitleZh": null,
     "cohort": "DISPUTED_DUAL_PROFILE_24",
     "anchors": [
-      "menh"
+      "menh",
+      "thien_di"
     ],
     "disputeClassification": "ADVERSE_WITH_CONDITIONAL_MITIGATIONS",
     "hedgingRequired": true,
@@ -4316,32 +4322,32 @@ for (const def of FORMATION_DEFINITIONS_PHASE5B_MING_W1) {
 const TEMPORAL_BY_ID = new Map(TEMPORAL_D7_ISOLATED_FORMATIONS_9.map((t) => [t.formationId, t]));
 const EXCLUDED_BY_ID = new Map(EXCLUDED_DEPRECATED_UNREACHABLE_FORMATIONS_7.map((e) => [e.formationId, e]));
 
+const EXT_CHART_SNAPSHOT_LIMITS = Object.freeze({ nodes: 16384, depth: 24, allowUndefined: true, preserveAliases: true });
+const EXT_OPTIONS_SNAPSHOT_LIMITS = Object.freeze({ nodes: 4096, depth: 16, allowUndefined: true, preserveAliases: true });
+
 function resolveChartContext(chartOrHandle) {
-    if (!chartOrHandle || typeof chartOrHandle !== 'object') {
-        return { ok: false, reasonCode: 'UNPREPARED_CHART' };
-    }
+    if (!isPlainRecord(chartOrHandle)) return { ok: false, reasonCode: 'UNPREPARED_CHART' };
+    const fromHandle = (handle, rec) => ({
+        ok: true, handle, chart: rec.chart, known: rec.known, markersKnown: rec.markersKnown === true, provenance: rec.provenance,
+    });
     const v1Rec = formationChartRecord(chartOrHandle);
     if (v1Rec) {
-        if (!v1Rec.valid) {
-            return { ok: false, reasonCode: v1Rec.errors?.[0]?.code ?? 'UNPREPARED_CHART' };
-        }
-        return { ok: true, chart: v1Rec.chart, known: v1Rec.known, provenance: v1Rec.provenance };
+        return v1Rec.valid
+            ? fromHandle(chartOrHandle, v1Rec)
+            : { ok: false, reasonCode: v1Rec.errors?.[0]?.code ?? 'UNPREPARED_CHART' };
     }
-    if (chartOrHandle.valid === true && chartOrHandle.handle) {
-        const inner = formationChartRecord(chartOrHandle.handle);
-        if (inner && inner.valid) {
-            return { ok: true, chart: inner.chart, known: inner.known, provenance: inner.provenance };
-        }
+    if (ownData(chartOrHandle, 'valid').value === true) {
+        const handle = ownData(chartOrHandle, 'handle').value;
+        const inner = formationChartRecord(handle);
+        if (inner?.valid) return fromHandle(handle, inner);
     }
-    if (Array.isArray(chartOrHandle.palaces) && chartOrHandle.byStarId) {
-        const prep = prepareFormationChart({ chart: chartOrHandle, provenance: { kind: 'ENGINE_CAST' } });
-        if (!prep.valid) {
-            return { ok: false, reasonCode: prep.errors?.[0]?.code ?? 'FACT_CONFLICT' };
-        }
-        const rec = formationChartRecord(prep.handle);
-        return { ok: true, chart: rec.chart, known: rec.known, provenance: rec.provenance };
-    }
-    return { ok: false, reasonCode: 'UNPREPARED_CHART' };
+    const copy = snapshotData(chartOrHandle, EXT_CHART_SNAPSHOT_LIMITS);
+    if (!copy.ok) return { ok: false, reasonCode: 'FACT_CONFLICT' };
+    const chart = copy.value;
+    if (!Array.isArray(chart.palaces) || !chart.byStarId) return { ok: false, reasonCode: 'UNPREPARED_CHART' };
+    const prep = prepareFormationChart({ chart, provenance: { kind: 'ENGINE_CAST' } });
+    if (!prep.valid) return { ok: false, reasonCode: prep.errors?.[0]?.code ?? 'FACT_CONFLICT' };
+    return fromHandle(prep.handle, formationChartRecord(prep.handle));
 }
 
 function checkCalendarCertainty(chart, options) {
@@ -4637,47 +4643,44 @@ function zoneBranchIds(palace, at) {
 
 const VERIFIED_EXT_CONTEXTS = new WeakMap();
 
+function snapshotExtOptions(options) {
+    if (options == null) return {};
+    if (!isPlainRecord(options)) return null;
+    const copy = snapshotData(options, EXT_OPTIONS_SNAPSHOT_LIMITS);
+    return copy.ok ? copy.value : null;
+}
+
+function buildExtContext(chartOrHandle, options) {
+    if (!options) return { ok: false, kind: 'options', reasonCode: 'INVALID_EVALUATION_OPTIONS' };
+    const ctx = resolveChartContext(chartOrHandle);
+    if (!ctx.ok) return { ok: false, kind: 'chart', reasonCode: ctx.reasonCode };
+    const scope = {
+        handle: ctx.handle,
+        calendarBoundaryUncertain: options.calendarBoundaryUncertain === true,
+        lunarYearUncertain: options.lunarYearUncertain === true,
+    };
+    const cal = checkCalendarCertainty(ctx.chart, options);
+    return cal.evaluable
+        ? { ok: true, ctx, ...scope }
+        : { ok: false, kind: 'calendar', reasonCode: cal.reasonCode, ...scope };
+}
+
 /**
- * Resolves chart facts and calendar certainty once per chart/options pair so callers
- * evaluating multiple ASTs (e.g. condition/exclusion, multi-profile, lifecycle phases)
- * do not repeatedly invoke convertB3 or chart preparation.
+ * Resolves chart facts and calendar certainty once for an immutable prepared
+ * chart handle and current calendar hints. A raw chart is prepared as a fresh
+ * snapshot; a caller performing a batch can use that snapshot's opaque handle.
  */
 export function resolveExtAstContext(chartOrHandle, options = {}) {
-    const calendarBoundaryUncertain = options?.calendarBoundaryUncertain === true;
-    const lunarYearUncertain = options?.lunarYearUncertain === true;
-    const ctx = resolveChartContext(chartOrHandle);
-    if (!ctx.ok) {
-        const token = Object.freeze({ ok: false, reasonCode: ctx.reasonCode, kind: 'chart' });
-        VERIFIED_EXT_CONTEXTS.set(token, {
-            ok: false,
-            reasonCode: ctx.reasonCode,
-            kind: 'chart',
-            calendarBoundaryUncertain,
-            lunarYearUncertain,
-        });
-        return token;
-    }
-    const cal = checkCalendarCertainty(ctx.chart, options);
-    if (!cal.evaluable) {
-        const token = Object.freeze({ ok: false, reasonCode: cal.reasonCode, kind: 'calendar' });
-        VERIFIED_EXT_CONTEXTS.set(token, {
-            ok: false,
-            reasonCode: cal.reasonCode,
-            kind: 'calendar',
-            calendarBoundaryUncertain,
-            lunarYearUncertain,
-        });
-        return token;
-    }
-    const token = Object.freeze({ ok: true });
-    VERIFIED_EXT_CONTEXTS.set(token, {
-        ok: true,
-        ctx,
-        cal,
-        calendarBoundaryUncertain,
-        lunarYearUncertain,
-    });
+    const resolved = buildExtContext(chartOrHandle, snapshotExtOptions(options));
+    const token = Object.freeze(resolved.ok
+        ? { ok: true }
+        : { ok: false, reasonCode: resolved.reasonCode, kind: resolved.kind });
+    VERIFIED_EXT_CONTEXTS.set(token, resolved);
     return token;
+}
+
+export function extAstContextPreparedHandle(token) {
+    return VERIFIED_EXT_CONTEXTS.get(token)?.handle ?? null;
 }
 
 function astLimitExceeded(pathStr) {
@@ -4690,16 +4693,56 @@ function astLimitExceeded(pathStr) {
     };
 }
 
-function evalNode(node, ctx, options, pathStr, state, depth) {
-    if (depth > TREE_LIMITS.maxDepth || ++state.nodes > TREE_LIMITS.maxNodes) {
+function invalidAstNode(pathStr) {
+    return { status: U, matched: [], missing: [], blocked: [{ leafPath: pathStr, operand: 'node', reasonCode: 'INVALID_NODE' }], reasonCode: 'INVALID_NODE' };
+}
+
+const EXT_AST_OPERAND_LIMITS = Object.freeze({ nodes: 128, depth: 4, keys: 64, string: 4096, allowUndefined: true });
+const FORBIDDEN_AST_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
+function copyAstNode(rawNode) {
+    if (!isPlainRecord(rawNode)) return null;
+    const keys = Reflect.ownKeys(rawNode);
+    if (keys.length > 64) return null;
+    const node = Object.create(null);
+    for (const key of keys) {
+        if (typeof key !== 'string' || FORBIDDEN_AST_KEYS.has(key)) return null;
+        const d = Object.getOwnPropertyDescriptor(rawNode, key);
+        if (!d?.enumerable || !Object.hasOwn(d, 'value')) return null;
+        const value = d.value;
+        // Preserve logical child identities for lazy, path-scoped cycle/depth
+        // checks, so a short-circuited branch is still never examined.
+        if (key === 'item' || key === 'items' || value == null
+            || typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {
+            node[key] = value;
+        } else {
+            const copy = snapshotData(value, EXT_AST_OPERAND_LIMITS);
+            if (!copy.ok) return null;
+            node[key] = copy.value;
+        }
+    }
+    return typeof node.op === 'string' ? node : null;
+}
+
+const isAstChildList = (value) => !types.isProxy(value)
+    && Array.isArray(value) && Object.getPrototypeOf(value) === Array.prototype;
+const isAstBoundaryFailure = (result) => result.reasonCode === 'AST_LIMIT_EXCEEDED' || result.reasonCode === 'INVALID_NODE';
+
+function evalNode(rawNode, ctx, options, pathStr, state, depth) {
+    if (depth > TREE_LIMITS.maxDepth || ++state.nodes > TREE_LIMITS.maxNodes || state.visiting.has(rawNode)) {
         return astLimitExceeded(pathStr);
     }
-    if (!node || typeof node !== 'object' || Array.isArray(node) || typeof node.op !== 'string') {
-        return { status: U, matched: [], missing: [], blocked: [{ leafPath: pathStr, operand: 'node', reasonCode: 'INVALID_NODE' }], reasonCode: 'INVALID_NODE' };
+    const node = copyAstNode(rawNode);
+    if (!node) return invalidAstNode(pathStr);
+    try {
+        return evalPlainAstNode(node, rawNode, ctx, options, pathStr, state, depth);
+    } catch {
+        // Safe data can still have a malformed operand shape (e.g. branches: 1).
+        return invalidAstNode(pathStr);
     }
-    if (state.visiting.has(node)) {
-        return astLimitExceeded(pathStr);
-    }
+}
+
+function evalPlainAstNode(node, rawNode, ctx, options, pathStr, state, depth) {
     const { op } = node;
     const usesThanTarget = node.target === 'than'
         || node.palaceA === 'than'
@@ -4716,17 +4759,18 @@ function evalNode(node, ctx, options, pathStr, state, depth) {
         };
     }
     if (op === 'and') {
-        if (node.items !== undefined && !Array.isArray(node.items)) {
-            return { status: U, matched: [], missing: [], blocked: [{ leafPath: pathStr, operand: 'node', reasonCode: 'INVALID_NODE' }], reasonCode: 'INVALID_NODE' };
-        }
+        if (node.items !== undefined && !isAstChildList(node.items)) return invalidAstNode(pathStr);
         const items = node.items ?? [];
-        state.visiting.add(node);
+        state.visiting.add(rawNode);
         try {
             const subs = [];
             let firstUnresolved = null;
             for (let i = 0; i < items.length; i += 1) {
-                const sub = evalNode(items[i], ctx, options, pathStr + '.items[' + i + ']', state, depth + 1);
-                if (sub.reasonCode === 'AST_LIMIT_EXCEEDED') return sub;
+                const childPath = pathStr + '.items[' + i + ']';
+                const child = ownData(items, i);
+                if (!child.data) return invalidAstNode(childPath);
+                const sub = evalNode(child.value, ctx, options, childPath, state, depth + 1);
+                if (isAstBoundaryFailure(sub)) return sub;
                 if (sub.status === N) {
                     return { status: N, matched: [], missing: [], blocked: [], reasonCode: null };
                 }
@@ -4750,21 +4794,22 @@ function evalNode(node, ctx, options, pathStr, state, depth) {
                 reasonCode: null,
             };
         } finally {
-            state.visiting.delete(node);
+            state.visiting.delete(rawNode);
         }
     }
     if (op === 'or') {
-        if (node.items !== undefined && !Array.isArray(node.items)) {
-            return { status: U, matched: [], missing: [], blocked: [{ leafPath: pathStr, operand: 'node', reasonCode: 'INVALID_NODE' }], reasonCode: 'INVALID_NODE' };
-        }
+        if (node.items !== undefined && !isAstChildList(node.items)) return invalidAstNode(pathStr);
         const items = node.items ?? [];
-        state.visiting.add(node);
+        state.visiting.add(rawNode);
         try {
             const subs = [];
             let firstUnresolved = null;
             for (let i = 0; i < items.length; i += 1) {
-                const sub = evalNode(items[i], ctx, options, pathStr + '.items[' + i + ']', state, depth + 1);
-                if (sub.reasonCode === 'AST_LIMIT_EXCEEDED') return sub;
+                const childPath = pathStr + '.items[' + i + ']';
+                const child = ownData(items, i);
+                if (!child.data) return invalidAstNode(childPath);
+                const sub = evalNode(child.value, ctx, options, childPath, state, depth + 1);
+                if (isAstBoundaryFailure(sub)) return sub;
                 if (sub.status === M) {
                     return { status: M, matched: sub.matched, missing: [], blocked: [], reasonCode: null };
                 }
@@ -4788,14 +4833,14 @@ function evalNode(node, ctx, options, pathStr, state, depth) {
                 reasonCode: null,
             };
         } finally {
-            state.visiting.delete(node);
+            state.visiting.delete(rawNode);
         }
     }
     if (op === 'not') {
-        state.visiting.add(node);
+        state.visiting.add(rawNode);
         try {
             const sub = evalNode(node.item, ctx, options, pathStr + '.item', state, depth + 1);
-            if (sub.reasonCode === 'AST_LIMIT_EXCEEDED') return sub;
+            if (isAstBoundaryFailure(sub)) return sub;
             const status = kleeneNot(sub.status);
             return {
                 status,
@@ -4805,7 +4850,7 @@ function evalNode(node, ctx, options, pathStr, state, depth) {
                 reasonCode: status === U ? sub.reasonCode : null,
             };
         } finally {
-            state.visiting.delete(node);
+            state.visiting.delete(rawNode);
         }
     }
     if (op === 'undefined_set') {
@@ -4818,7 +4863,43 @@ function evalNode(node, ctx, options, pathStr, state, depth) {
             reasonCode: 'UNDEFINED_SOURCE_SET',
         };
     }
-    if (op === 'brightness' || op === 'marker' || op === 'temporal_limit' || op === 'unresolved') {
+    if (op === 'marker') {
+        if (
+            options?.sp01MarkerActive === true
+            && typeof node.scope === 'string'
+            && node.scope !== 'UNSPECIFIED'
+            && typeof node.target === 'string'
+            && Array.isArray(node.markers)
+            && node.markers.length > 0
+            && node.markers.every((m) => m === 'tuan' || m === 'triet')
+        ) {
+            const p = resolveTargetPalace(ctx.chart, node.target);
+            if (!p) {
+                return { status: U, matched: [], missing: [{ leafPath: pathStr, operand: String(node.target), reasonCode: 'FUNCTION_PALACE_UNKNOWN' }], blocked: [], reasonCode: 'FUNCTION_PALACE_UNKNOWN' };
+            }
+            if (ctx.markersKnown !== true) {
+                return { status: U, matched: [], missing: [{ leafPath: pathStr, operand: node.markers.join('+'), reasonCode: 'MARKER_PLACEMENT_MISSING' }], blocked: [], reasonCode: 'MARKER_PLACEMENT_MISSING' };
+            }
+            const branches = zoneBranchIds(p, node.scope);
+            if (!branches) {
+                return { status: U, matched: [], missing: [], blocked: [{ leafPath: pathStr, operand: String(node.scope), reasonCode: 'INVALID_ZONE' }], reasonCode: 'INVALID_ZONE' };
+            }
+            const hits = (ctx.chart.palaces ?? [])
+                .filter((pal) => branches.includes(Number(pal.branchId)))
+                .flatMap((pal) => node.markers
+                    .filter((m) => (m === 'tuan' ? pal.isTuan : pal.isTriet) === true)
+                    .map((marker) => ({ leafPath: pathStr, marker, palaceId: pal.id, branchId: Number(pal.branchId), target: node.target })));
+            return { status: hits.length > 0 ? M : N, matched: hits, missing: [], blocked: [], reasonCode: null };
+        }
+        return {
+            status: U,
+            matched: [],
+            missing: [],
+            blocked: [{ leafPath: pathStr, operand: (node.markers ?? []).join('+') || 'marker', reasonCode: 'BLOCKED_OPERAND:marker' }],
+            reasonCode: 'BLOCKED_OPERAND:marker',
+        };
+    }
+    if (op === 'brightness' || op === 'temporal_limit' || op === 'unresolved') {
         const rc = 'BLOCKED_OPERAND:' + op;
         return {
             status: U,
@@ -5152,22 +5233,17 @@ function evalNode(node, ctx, options, pathStr, state, depth) {
  * Pure, deterministic, fail-closed on calendar uncertainty, missing facts, or unauthorized D-3/D-7/D-1 operands.
  */
 export function evaluateExtAstTree(node, chartOrHandle, options = {}, precomputedContext = null) {
-    let resolved = precomputedContext && typeof precomputedContext === 'object'
-        ? VERIFIED_EXT_CONTEXTS.get(precomputedContext) ?? null
-        : null;
-    if (
-        resolved &&
-        (
-            resolved.calendarBoundaryUncertain !== (options?.calendarBoundaryUncertain === true) ||
-            resolved.lunarYearUncertain !== (options?.lunarYearUncertain === true)
-        )
-    ) {
-        resolved = null;
-    }
-    if (!resolved) {
-        const token = resolveExtAstContext(chartOrHandle, options);
-        resolved = VERIFIED_EXT_CONTEXTS.get(token);
-    }
+    const safeOptions = snapshotExtOptions(options);
+    const candidate = VERIFIED_EXT_CONTEXTS.get(precomputedContext);
+    // Only the exact immutable prepared handle may reuse chart facts. Mutable
+    // raw inputs and opaque lookalikes cannot borrow a cached snapshot.
+    const resolved = candidate?.handle
+        && candidate.handle === chartOrHandle
+        && safeOptions
+        && candidate.calendarBoundaryUncertain === (safeOptions.calendarBoundaryUncertain === true)
+        && candidate.lunarYearUncertain === (safeOptions.lunarYearUncertain === true)
+        ? candidate
+        : buildExtContext(chartOrHandle, safeOptions);
     if (!resolved.ok) {
         return deepFreeze({
             status: U,
@@ -5178,7 +5254,8 @@ export function evaluateExtAstTree(node, chartOrHandle, options = {}, precompute
             interpretationAllowed: false,
         });
     }
-    const res = evalNode(node, resolved.ctx, options, '$', { nodes: 0, visiting: new Set() }, 1);
+    // Gate decisions are evaluated from this invocation's options, never cached.
+    const res = evalNode(node, resolved.ctx, safeOptions, '$', { nodes: 0, visiting: new Set() }, 1);
     return deepFreeze({ ...res, interpretationAllowed: false });
 }
 
@@ -5196,7 +5273,21 @@ function triToFormationStatus(condRes, exclRes) {
  * Never silently resolves school disagreements: all 24 disputed formations preserve conflictHold.decided === false.
  */
 export function evaluateW1ExtFormation(idOrFormationId, chartOrHandle, options = {}) {
-    if (options?.schoolProfileId && QUARANTINED_SCHOOL_PROFILES_W1_EXT.includes(options.schoolProfileId)) {
+    options = snapshotExtOptions(options);
+    if (!options) {
+        return deepFreeze({
+            schema: FORMATION_CATALOG_W1_EXT_SCHEMA,
+            definitionId: null,
+            formationId: typeof idOrFormationId === 'string' ? idOrFormationId : '',
+            status: 'UNRESOLVED',
+            reasonCodes: ['INVALID_EVALUATION_OPTIONS'],
+            conflictHold: { decided: false, disputed: false, reason: null },
+            interpretationAllowed: false,
+            scoring: 'NONE',
+            netting: false,
+        });
+    }
+    if (options.schoolProfileId && QUARANTINED_SCHOOL_PROFILES_W1_EXT.includes(options.schoolProfileId)) {
         return deepFreeze({
             schema: FORMATION_CATALOG_W1_EXT_SCHEMA,
             definitionId: null,
@@ -5258,6 +5349,7 @@ export function evaluateW1ExtFormation(idOrFormationId, chartOrHandle, options =
     }
 
     const extCtx = resolveExtAstContext(chartOrHandle, options);
+    const evalChart = extAstContextPreparedHandle(extCtx) ?? chartOrHandle;
 
     const unlistedExtensions = [
         ...(Array.isArray(def.requiredNewExtensions) ? def.requiredNewExtensions : []),
@@ -5285,8 +5377,8 @@ export function evaluateW1ExtFormation(idOrFormationId, chartOrHandle, options =
     }
 
     if (def.cohort === 'SAFE_GATED_9' || def.cohort === 'PHASE5B_MING_W1') {
-        const condRes = evaluateExtAstTree(def.condition, chartOrHandle, options, extCtx);
-        const exclRes = def.exclusion ? evaluateExtAstTree(def.exclusion, chartOrHandle, options, extCtx) : null;
+        const condRes = evaluateExtAstTree(def.condition, evalChart, options, extCtx);
+        const exclRes = def.exclusion ? evaluateExtAstTree(def.exclusion, evalChart, options, extCtx) : null;
         const status = triToFormationStatus(condRes, exclRes);
         const reasonCodes = [...new Set([
             ...(condRes.reasonCode ? [condRes.reasonCode] : []),
@@ -5320,8 +5412,8 @@ export function evaluateW1ExtFormation(idOrFormationId, chartOrHandle, options =
     const reasonCodes = [];
 
     for (const [profileId, prof] of Object.entries(def.schoolProfiles)) {
-        const condRes = evaluateExtAstTree(prof.condition, chartOrHandle, options, extCtx);
-        const exclRes = prof.exclusion ? evaluateExtAstTree(prof.exclusion, chartOrHandle, options, extCtx) : null;
+        const condRes = evaluateExtAstTree(prof.condition, evalChart, options, extCtx);
+        const exclRes = prof.exclusion ? evaluateExtAstTree(prof.exclusion, evalChart, options, extCtx) : null;
         const pStatus = triToFormationStatus(condRes, exclRes);
         statuses.push(pStatus);
         profileResults[profileId] = {

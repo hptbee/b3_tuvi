@@ -364,7 +364,7 @@ test('production reachability: exactly the reviewed edges reach the domain-contr
     assert.deepEqual([...readFileSync(join(root, SYNTH), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/d5VoChinhDieu\.js['"]/g)].map((m) => m[1].split(',').map((s) => s.trim()).sort()),
         [['R_SECTION_CANDIDATE_ROSTER', 'evaluateSharedVcdD51A']], SYNTH);
     assert.deepEqual([...readFileSync(join(root, SYNTH), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/publishedAuthority\.js['"]/g)].map((m) => m[1].trim()),
-        ['getCachedPublishedDomainAuthority'], SYNTH);
+        ['getCachedPublishedDomainAuthority, grantedAuthorityKeys, decisionLanes'], SYNTH);
     assert.deepEqual([...readFileSync(join(root, SYNTH_SEC), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/contracts\.js['"]/g)].map((m) => m[1].trim()),
         ['DK'], SYNTH_SEC);
     assert.deepEqual([...readFileSync(join(root, SYNTH_SEC), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/d245Contracts\.js['"]/g)].map((m) => m[1].trim()),

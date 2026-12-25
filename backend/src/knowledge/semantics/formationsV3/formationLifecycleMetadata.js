@@ -677,6 +677,152 @@ export const FORMATION_LIFECYCLE_SUMMARY_W1_7 = deepFreeze({
     reinforcementPresent: FORMATION_LIFECYCLE_METADATA_W1_7.filter((e) => e.reinforcement.present === true).length,
 });
 
+const CONFLICT_VARIANT_METADATA_DETAILS = deepFreeze({
+    'FD-V05A': {
+        reviewer: 'REVIEW_A',
+        reviewRef: 'docs/knowledge/reviews/nhat-nguyet-tinh-minh/review-a.json',
+        variantSummary: 'REVIEW_A literal 19.2.15 disjuncts (Sửu: Nhật Tý + Nguyệt Hợi; Mùi: Nhật Mão + Nguyệt Hợi) across Mệnh/Quan Lộc with Q-19.5.',
+    },
+    'FD-V05B': {
+        reviewer: 'REVIEW_B',
+        reviewRef: 'docs/knowledge/reviews/nhat-nguyet-tinh-minh/review-b.json',
+        variantSummary: 'REVIEW_B independent encoding of 19.2.15 (Mệnh/Quan Lộc at Sửu/Mùi with Q-19.5; conflict hold undecided, winner: null).',
+    },
+    'FD-V07A': {
+        reviewer: 'REVIEW_A',
+        reviewRef: 'docs/knowledge/reviews/cu-nhat-dong-cung/review-a.json',
+        variantSummary: 'REVIEW_A phu-giai/88 encoding: Cự Môn + Thái Dương đồng cung tại Mệnh.',
+    },
+    'FD-V07B': {
+        reviewer: 'REVIEW_B',
+        reviewRef: 'docs/knowledge/reviews/cu-nhat-dong-cung/review-b.json',
+        variantSummary: 'REVIEW_B independent phu-giai/88 encoding: Cự Môn + Thái Dương đồng cung tại Mệnh (conflict hold undecided, winner: null).',
+    },
+    'FD-V11A': {
+        reviewer: 'REVIEW_A',
+        reviewRef: 'docs/knowledge/reviews/that-sat-trieu-dau/review-a.json',
+        variantSummary: 'REVIEW_A 19.2.8 encoding: Thất Sát tại Dần/Thân (Mệnh/Quan Lộc) với Tử Phủ xung chiếu và Q-19.5.',
+    },
+    'FD-V11B': {
+        reviewer: 'REVIEW_B',
+        reviewRef: 'docs/knowledge/reviews/that-sat-trieu-dau/review-b.json',
+        variantSummary: 'REVIEW_B independent 19.2.8 encoding: Thất Sát tại Dần/Thân (Mệnh/Quan Lộc) với Tử Phủ xung chiếu và Q-19.5 (conflict hold undecided, winner: null).',
+    },
+    'FD-V12A': {
+        reviewer: 'REVIEW_A',
+        reviewRef: 'docs/knowledge/reviews/tham-vu-dong-hanh/review-a.json',
+        variantSummary: 'REVIEW_A phu-giai/83 encoding: Tham Lang + Vũ Khúc đồng cung tại Mệnh ở Sửu hoặc Mùi.',
+    },
+    'FD-V12B': {
+        reviewer: 'REVIEW_B',
+        reviewRef: 'docs/knowledge/reviews/tham-vu-dong-hanh/review-b.json',
+        variantSummary: 'REVIEW_B phu-giai/83 conjunctive branch encoding: narrows Mệnh to Sửu only (Sửu/Mùi AND Sửu).',
+    },
+    'FD-V26A': {
+        reviewer: 'REVIEW_A',
+        reviewRef: 'docs/knowledge/reviews/ma-lac-khong-vong/review-a.json',
+        variantSummary: 'REVIEW_A 19.3.8 encoding: Thiên Mã thủ Mệnh gặp Tuần/Triệt án ngữ (SP-01 gated).',
+    },
+    'FD-V26B': {
+        reviewer: 'REVIEW_B',
+        reviewRef: 'docs/knowledge/reviews/ma-lac-khong-vong/review-b.json',
+        variantSummary: 'REVIEW_B 19.3.8 encoding: adds undefined_set "bright (REVIEW_B)" as a defining condition (stays UNRESOLVED even when SP-01 is active).',
+    },
+    'FD-V34A': {
+        reviewer: 'REVIEW_A',
+        reviewRef: 'docs/knowledge/reviews/tu-phu-trieu-vien/review-a.json',
+        variantSummary: 'REVIEW_A 19.2.2 encoding: Tử Vi sáng sủa thủ Mệnh/Quan Lộc + Phủ chiếu (or Phủ sáng sủa + Tử chiếu) under CONV-CHIEU-ZONE.',
+    },
+    'FD-V34B': {
+        reviewer: 'REVIEW_B',
+        reviewRef: 'docs/knowledge/reviews/tu-phu-trieu-vien/review-b.json',
+        variantSummary: 'REVIEW_B 19.2.2 encoding: adds palace-level undefined_set "bright (REVIEW_B, palace level)" alongside star brightness.',
+    },
+    'FD-V38A': {
+        reviewer: 'REVIEW_A',
+        reviewRef: 'docs/knowledge/reviews/nhat-nguyet-dong-lam/review-a.json',
+        variantSummary: 'REVIEW_A 19.2.14 literal encoding: Sửu disjunct (Nhật Tý + Nguyệt Hợi, 0/12 impossible) OR Mùi disjunct (Nhật+Nguyệt đồng cung tại Sửu xung chiếu).',
+    },
+    'FD-V38B': {
+        reviewer: 'REVIEW_B',
+        reviewRef: 'docs/knowledge/reviews/nhat-nguyet-dong-lam/review-b.json',
+        variantSummary: 'REVIEW_B 19.2.14 symmetric encoding: Mệnh/Quan Lộc tại Sửu hoặc Mùi với Nhật+Nguyệt đồng cung đối cung xung chiếu (matches Sửu opposite Mùi).',
+    },
+    'FD-V48A': {
+        reviewer: 'REVIEW_A',
+        reviewRef: 'docs/knowledge/reviews/hinh-tu-giap-an/review-a.json',
+        variantSummary: 'REVIEW_A 19.2.18 encoding: Ấn (AN_IDENTITY_UNRESOLVED) tại Mệnh/Quan Lộc với Kình Dương + Liêm Trinh giáp cung.',
+    },
+    'FD-V48B': {
+        reviewer: 'REVIEW_B',
+        reviewRef: 'docs/knowledge/reviews/hinh-tu-giap-an/review-b.json',
+        variantSummary: 'REVIEW_B independent 19.2.18 encoding: Ấn (AN_IDENTITY_UNRESOLVED) tại Mệnh/Quan Lộc với Kình Dương + Liêm Trinh giáp cung (conflict hold undecided, winner: null).',
+    },
+    'FD-V55A': {
+        reviewer: 'REVIEW_A',
+        reviewRef: 'docs/knowledge/reviews/nhat-le-trung-thien/review-a.json',
+        variantSummary: 'REVIEW_A phu-giai/70 encoding: Cung Mệnh tại Ngọ có Thái Dương tọa thủ (no brightness gate).',
+    },
+    'FD-V55B': {
+        reviewer: 'REVIEW_B',
+        reviewRef: 'docs/knowledge/reviews/nhat-le-trung-thien/review-b.json',
+        variantSummary: 'REVIEW_B phu-giai/70 encoding: Cung Mệnh tại Ngọ có Thái Dương tọa thủ với điều kiện sáng sủa "rất sáng sủa" (D-1 brightness gated).',
+    },
+});
+
+const CAPTURE_BOUND_VARIANT_METADATA = deepFreeze([
+    {
+        combinationId: 'combo_60',
+        definitionId: 'FD-C60A',
+        definitionIds: ['FD-C60A'],
+        conflictPeerDefinitionIds: ['FD-C60B'],
+        nameVi: 'Cơ Cự Đồng Lâm',
+        researchDecision: 'CAPTURE_BOUND',
+        anchors: ['menh'],
+        evidenceHoldReason: 'CAPTURE_BOUND_NO_VERBATIM_SPAN',
+        reviewRef: 'docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json#combo_60.governingPassages[3]',
+        variantSummary: 'Capture-bound T1 p.89 variant: Mệnh tại Dậu có Cự Môn + Thiên Cơ đồng cung.',
+        thanhCach: UNRESOLVED_NO_PRIMARY,
+        phaCach: UNRESOLVED_NO_PRIMARY,
+        bienCach: UNRESOLVED_NO_PRIMARY,
+        cuuGiai: UNRESOLVED_NO_PRIMARY,
+        publicLifecycle: {
+            thanhCach: 'UNRESOLVED',
+            phaCach: 'UNRESOLVED',
+            bienCach: 'UNRESOLVED',
+            cuuGiai: 'UNRESOLVED',
+        },
+        winner: null,
+        publication: 'WITHHELD',
+        interpretationAllowed: false,
+    },
+    {
+        combinationId: 'combo_60',
+        definitionId: 'FD-C60B',
+        definitionIds: ['FD-C60B'],
+        conflictPeerDefinitionIds: ['FD-C60A'],
+        nameVi: 'Cơ Cự Đồng Lâm',
+        researchDecision: 'CAPTURE_BOUND',
+        anchors: ['menh'],
+        evidenceHoldReason: 'CAPTURE_BOUND_NO_VERBATIM_SPAN',
+        reviewRef: 'docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json#combo_60.governingPassages[4]',
+        variantSummary: 'Capture-bound T1 p.88 variant: Mệnh tại Mão/Dậu có Cự Môn + Thiên Cơ đồng cung với điều kiện can năm sinh (BLOCKED_OPERAND:birth_stem).',
+        thanhCach: UNRESOLVED_NO_PRIMARY,
+        phaCach: UNRESOLVED_NO_PRIMARY,
+        bienCach: UNRESOLVED_NO_PRIMARY,
+        cuuGiai: UNRESOLVED_NO_PRIMARY,
+        publicLifecycle: {
+            thanhCach: 'UNRESOLVED',
+            phaCach: 'UNRESOLVED',
+            bienCach: 'UNRESOLVED',
+            cuuGiai: 'UNRESOLVED',
+        },
+        winner: null,
+        publication: 'WITHHELD',
+        interpretationAllowed: false,
+    },
+]);
+
 const LIFECYCLE_BY_ID = new Map([
     ...FORMATION_LIFECYCLE_METADATA_23.map((e) => [e.combinationId, e]),
     ...FORMATION_LIFECYCLE_METADATA_W1_7.map((e) => [e.combinationId, e]),
@@ -684,6 +830,360 @@ const LIFECYCLE_BY_ID = new Map([
 
 const LIFECYCLE_BY_DEF_ID = new Map();
 for (const entry of [...FORMATION_LIFECYCLE_METADATA_23, ...FORMATION_LIFECYCLE_METADATA_W1_7]) {
+    const defIds = entry.definitionIds ?? [];
+    if (defIds.length > 1) {
+        for (const defId of defIds) {
+            if (!LIFECYCLE_BY_DEF_ID.has(defId)) {
+                const detail = CONFLICT_VARIANT_METADATA_DETAILS[defId] ?? null;
+                LIFECYCLE_BY_DEF_ID.set(defId, deepFreeze({
+                    ...entry,
+                    definitionId: defId,
+                    definitionIds: [defId],
+                    conflictPeerDefinitionIds: defIds.filter((d) => d !== defId),
+                    ...(detail ? {
+                        reviewer: detail.reviewer,
+                        reviewRef: detail.reviewRef,
+                        variantSummary: detail.variantSummary,
+                    } : {}),
+                    winner: null,
+                    publication: 'WITHHELD',
+                    interpretationAllowed: false,
+                }));
+            }
+        }
+    } else {
+        for (const defId of defIds) {
+            if (!LIFECYCLE_BY_DEF_ID.has(defId)) {
+                LIFECYCLE_BY_DEF_ID.set(defId, entry);
+            }
+        }
+    }
+}
+for (const capEntry of CAPTURE_BOUND_VARIANT_METADATA) {
+    if (!LIFECYCLE_BY_DEF_ID.has(capEntry.definitionId)) {
+        LIFECYCLE_BY_DEF_ID.set(capEntry.definitionId, capEntry);
+    }
+}
+
+export const FORMATION_LIFECYCLE_METADATA_PHASE5C_12 = deepFreeze([
+    {
+        combinationId: 'combo_19',
+        definitionId: 'FD-P3-19',
+        definitionIds: ['FD-P3-19'],
+        nameVi: 'Lộc Mã Giao Trì',
+        anchors: ['menh'],
+        sources: ['docs/knowledge/passages/loc-ma-giao-tri/span.txt', 'docs/knowledge/research/v3-f01-source-closure/evidence/q3-t1-ma.txt'],
+        thanhCach: {
+            status: 'SOURCE_BACKED_PRIMARY_SPAN',
+            summary: 'Thiên Mã tọa thủ (neo cung Mệnh theo OD-S6-COMBO19-ANCHOR-01) và Lộc Tồn xung chiếu tại Thiên Di.',
+            predicateRequirements: ['stars_in_zone(thien_ma @ menh)', 'stars_in_zone(loc_ton @ menh.opposite)'],
+            distinctContrastPattern: 'Chiết Tiễn Mã (Lộc Tồn đồng cung Thiên Mã, q3-t1-ma.txt:12-13) tách riêng khỏi FD-P3-19.',
+        },
+        phaCach: {
+            status: 'COMPANION_SOURCE_BREAKERS_RECORDED',
+            companionSourceHold: 'Companion q3-t1-ma.txt breakers recorded alongside primary FD-P3-19.',
+            rules: [
+                { id: 'TU_MA', name: 'Tử Mã', locator: 'q3-t1-ma.txt:27', astOp: 'marker([tuan, triet] @ menh)', gatedBy: 'SP-01' },
+                { id: 'PHU_THI_MA', name: 'Phù Thi Mã', locator: 'q3-t1-ma.txt:21-22', astOp: 'stars_in_zone(thien_hinh @ menh)' },
+                { id: 'CUNG_DO_MA', name: 'Cùng Đồ Mã', locator: 'q3-t1-ma.txt:25-26', astOp: 'branch(menh, [Hợi])' },
+            ],
+            impossibleBreakerProof: 'Chiết Túc Mã (Đà La đồng cung hay xung chiếu Thiên Mã, q3-t1-ma.txt:23-24) có xác suất 0/518,400 khi Lộc Mã Giao Trì thỏa.',
+        },
+        bienCach: { status: 'UNRESOLVED_NO_PRIMARY_CLAUSE', clause: null },
+        cuuGiai: { status: 'UNRESOLVED_NO_PRIMARY_CLAUSE', clause: null },
+        schoolDisagreements: ['q3-t1-ma.txt:14-15 không nêu rõ cung chức năng nên neo cung Mệnh theo OD-S6-COMBO19-ANCHOR-01; tách biệt Lộc Tồn với Hóa Lộc.'],
+        publicLifecycle: PUBLIC_LIFECYCLE_CLEAN,
+    },
+    {
+        combinationId: 'patterns-27',
+        definitionId: 'W3-DISP-21-PATTERNS_27',
+        definitionIds: ['W3-DISP-21-PATTERNS_27'],
+        nameVi: 'Hỏa Linh Giáp Mệnh',
+        anchors: ['menh'],
+        sources: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:L151', 'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt:L30-34'],
+        thanhCach: {
+            status: 'SOURCE_BACKED_PRIMARY_SPAN',
+            summary: 'Hỏa Tinh và Linh Tinh giáp hai bên cung Mệnh (mỗi bên một sao) theo bảng an hai chiều Âm Dương.',
+            predicateRequirements: ['flank_split(target: menh, starIds: [hoa_tinh, linh_tinh])'],
+        },
+        phaCach: {
+            status: 'NOT_APPLICABLE_BASE_ADVERSE_FORMATION',
+            clause: 'Bản thân cách cục là Giáp Bại cách (bất lợi).',
+        },
+        bienCach: {
+            status: 'SOURCE_SUPPORTED_AGGRAVATION_D3_GATED',
+            clause: 'Duy giáp Kỵ vưu hung / hung sát cánh kiêm phùng Hóa Kỵ: kiêm Hóa Kỵ bản mệnh (S6-D3-NATAL) làm tăng nặng.',
+            predicateRequirements: ['and(flank_split(menh, [hoa_tinh, linh_tinh]), tu_hoa(hoa_ky, menh_or_flank))'],
+        },
+        cuuGiai: {
+            status: 'QUALIFIER_UNRESOLVED_OPEN_SET',
+            clause: 'Cát đa thượng khả (tập cát tinh giữ dạng open undefined_set).',
+        },
+        schoolDisagreements: ['Hai chiều Âm Dương vs MODERN_HEURISTIC_DO_NOT_ADOPT bị cách ly; vế tuế hạn du đáo tách sang D-7.'],
+        publicLifecycle: PUBLIC_LIFECYCLE_CLEAN,
+    },
+    {
+        combinationId: 'combo_58',
+        definitionId: 'W3-W1-COMBO_58',
+        definitionIds: ['W3-W1-COMBO_58'],
+        historicalDefinitionId: 'FD-P58',
+        nameVi: 'Kình Đà Giáp Mệnh (Minh W1)',
+        anchors: ['menh'],
+        sources: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_B.txt:L26-30'],
+        thanhCach: {
+            status: 'SOURCE_BACKED_PRIMARY_SPAN',
+            summary: 'Minh W1: Dương Đà giáp Mệnh kết hợp Hóa Kỵ tại Mệnh (chỉ thành Giáp Bại khi đồng thời có Hóa Kỵ); FD-P58 lịch sử giữ nguyên.',
+            predicateRequirements: ['and(flank_split(menh, [kinh_duong, da_la]), tu_hoa(hoa_ky @ menh))'],
+        },
+        phaCach: {
+            status: 'NOT_APPLICABLE_BASE_ADVERSE_FORMATION',
+            clause: 'Tính cát hay bại phụ thuộc Hóa Kỵ vs Lộc Tồn Miếu/Vượng + Cát Tinh.',
+        },
+        bienCach: {
+            status: 'SOURCE_SUPPORTED_KY_AGGRAVATION_D3_GATED',
+            clause: 'Mệnh hiềm Hóa Kỵ hựu kiêm thử tam giáp giả vi chi giáp bại (S6-D3-NATAL Hóa Kỵ tại Mệnh).',
+            predicateRequirements: ['and(flank_split(menh, [kinh_duong, da_la]), tu_hoa(hoa_ky, menh))'],
+        },
+        cuuGiai: {
+            status: 'SOURCE_SUPPORTED_QUALIFIER_HELD_OPEN_CAT_TINH',
+            clause: 'Duy Lộc Tồn tại Mệnh miếu vượng kiêm hữu cát tinh nhi Dương Đà giáp giả diệc cát (D-1 + D2P-7 open set).',
+        },
+        schoolDisagreements: ['Tân Biên không có span riêng cho combo_58; tách W3-W1-COMBO_58 khỏi FD-P58 và FREL-01 (OD-SRC-TB-01).'],
+        publicLifecycle: PUBLIC_LIFECYCLE_CLEAN,
+    },
+    {
+        combinationId: 'combo_44',
+        definitionId: 'W3-GATED-02-COMBO_44',
+        definitionIds: ['W3-GATED-02-COMBO_44'],
+        nameVi: 'Đế Ngộ Hung Đồ',
+        anchors: ['menh'],
+        sources: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:L40', 'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:L217-218'],
+        thanhCach: {
+            status: 'SOURCE_BACKED_PRIMARY_SPAN',
+            summary: 'Tử Vi tại Mệnh mang Hóa Quyền (đồng thuận 5/5 bảng D-3 ở tuổi Nhâm) hoặc Hóa Lộc, hội Kình Dương và Đà La tam phương tứ chính.',
+            predicateRequirements: ['and(stars_in_zone(tu_vi @ menh), or(tu_hoa_on_star(hoa_quyen, tu_vi, menh), tu_hoa_on_star(hoa_loc, tu_vi, menh)), stars_in_zone([kinh_duong, da_la] @ tam_phuong_tu_chinh))'],
+        },
+        phaCach: { status: 'UNRESOLVED_NO_PRIMARY_CLAUSE', clause: null },
+        bienCach: {
+            status: 'SOURCE_SUPPORTED_DUAL_DIMENSION_MORAL_CORRUPTION',
+            clause: 'Tuy hoạch cát nhi vô đạo [vi nhân tâm thuật bất chính]: giữ song song thành quả và biến chất đạo đức (netting: false).',
+        },
+        cuuGiai: { status: 'UNRESOLVED_NO_PRIMARY_CLAUSE', clause: null },
+        schoolDisagreements: ['Sửa xuất xứ từ Cốt Tủy Phú thành Thái Vi Phú (w1_gusui_G:217-218) + w1_tongyuan_D:40.'],
+        publicLifecycle: PUBLIC_LIFECYCLE_CLEAN,
+    },
+    {
+        combinationId: 'combo_26',
+        definitionId: 'FD-V26A',
+        definitionIds: ['FD-V26A', 'FD-V26B', 'FD-P3-26'],
+        nameVi: 'Mã Lạc Không Vong',
+        anchors: ['menh'],
+        sources: ['docs/knowledge/passages/ma-lac-khong-vong/span.txt', 'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L53-55'],
+        thanhCach: {
+            status: 'SOURCE_BACKED_PRIMARY_SPAN',
+            summary: 'Thiên Mã thủ cung Mệnh gặp Tuần Không hoặc Triệt Không án ngữ.',
+            predicateRequirements: ['and(stars_in_zone(thien_ma @ menh), marker([tuan, triet] @ menh))'],
+        },
+        phaCach: { status: 'NOT_APPLICABLE_BASE_ADVERSE_FORMATION', clause: 'Cấu trúc gốc là bần tiện cục / bất lợi bôn ba.' },
+        bienCach: { status: 'UNRESOLVED_NO_PRIMARY_CLAUSE', clause: null },
+        cuuGiai: {
+            status: 'CROSS_SCHOOL_CONTRADICTION_HELD',
+            clause: 'W1 (w1_dingju_C:53 Lộc xung hội vô dụng chủ bôn ba) mâu thuẫn với Tân Biên 19.5 Phụ luận (cát tinh open undefined_set + nghịch lý Tuần/Triệt).',
+        },
+        schoolDisagreements: ['W1 (không cứu dù có Lộc xung hội) vs Tân Biên 19.5 (open set cát tinh); winner: null.'],
+        publicLifecycle: PUBLIC_LIFECYCLE_CLEAN,
+    },
+    {
+        combinationId: 'combo_27',
+        definitionId: 'FD-P3-27',
+        definitionIds: ['FD-P3-27'],
+        nameVi: 'Cự Hỏa Kình Dương',
+        anchors: ['menh'],
+        sources: ['docs/knowledge/passages/cu-hoa-kinh-duong/span.txt'],
+        thanhCach: {
+            status: 'SOURCE_BACKED_PRIMARY_SPAN',
+            summary: 'Cự Môn tại Mệnh hội Hỏa Tinh, Kình Dương, Đà La trong tam phương tứ chính (tam_hop thuần = 0/518,400 bất khả thi).',
+            predicateRequirements: ['and(stars_in_zone(cu_mon @ menh), stars_in_zone([hoa_tinh, kinh_duong, da_la] @ tam_phuong_tu_chinh))'],
+        },
+        phaCach: { status: 'NOT_APPLICABLE_BASE_ADVERSE_FORMATION', clause: 'Hung cách cực nặng (ải tử đầu hà; giữ disclosure OD-INTERP-02, không dự báo tử vong).' },
+        bienCach: {
+            status: 'QUALIFIER_UNRESOLVED_MANY_BAD_STARS',
+            clause: 'Vế cùng với nhiều sao xấu xa ác độc là tập mở chưa liệt kê danh sách (giữ UNRESOLVED dưới S6-D2P7-PREFACE).',
+        },
+        cuuGiai: { status: 'UNRESOLVED_NO_PRIMARY_CLAUSE', clause: null },
+        schoolDisagreements: ['Không chuyển thành MATCH dưới tam_hop thuần túy; giữ nguyên nghĩa cổ văn theo OD-INTERP-02.'],
+        publicLifecycle: PUBLIC_LIFECYCLE_CLEAN,
+    },
+    {
+        combinationId: 'combo_45',
+        definitionId: 'W3-GATED-03-COMBO_45',
+        definitionIds: ['W3-GATED-03-COMBO_45'],
+        nameVi: 'Nhật Nguyệt Tật Ách',
+        anchors: ['tat_ach', 'menh'],
+        sources: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:L152'],
+        thanhCach: {
+            status: 'SOURCE_BACKED_PRIMARY_SPAN',
+            summary: 'Nhật hoặc Nguyệt tại Tật Ách hoặc Mệnh gặp Tuần/Triệt/Địa Không đồng cung (Thiên Không tách riêng theo S6-SP01-KONG).',
+            predicateRequirements: ['or(and(stars_in_zone([thai_duong, thai_am]@tat_ach), or(marker([tuan, triet]@tat_ach), stars_in_zone(dia_khong@tat_ach))), and(stars_in_zone([thai_duong, thai_am]@menh), or(marker([tuan, triet]@menh), stars_in_zone(dia_khong@menh))))'],
+        },
+        phaCach: { status: 'NOT_APPLICABLE_BASE_ADVERSE_FORMATION', clause: 'Hung cách tật bệnh (bảo toàn cổ văn yêu đà mục cổ cùng cảnh báo không chẩn đoán y khoa).' },
+        bienCach: { status: 'UNRESOLVED_NO_PRIMARY_CLAUSE', clause: null },
+        cuuGiai: { status: 'UNRESOLVED_NO_PRIMARY_CLAUSE', clause: null },
+        schoolDisagreements: ['Thiên Không tách riêng khỏi Tuần/Triệt/Địa Không theo S6-SP01-KONG; W1 cho phép 1 trong 2 Nhật/Nguyệt.'],
+        publicLifecycle: PUBLIC_LIFECYCLE_CLEAN,
+    },
+    {
+        combinationId: 'combo_01',
+        definitionId: 'FD-01',
+        definitionIds: ['FD-01'],
+        nameVi: 'Tử Phủ Đồng Cung',
+        anchors: ['menh'],
+        sources: ['docs/knowledge/passages/tu-phu-dong-cung/span.txt'],
+        thanhCach: {
+            status: 'SOURCE_BACKED_PRIMARY_SPAN',
+            summary: 'Cung Mệnh tại Dần hoặc Thân có Tử Vi và Thiên Phủ đồng cung.',
+            predicateRequirements: ['and(branch(menh, [Dần, Thân]), stars_in_zone([tu_vi, thien_phu] @ menh))'],
+        },
+        phaCach: {
+            status: 'DISPUTED_EXCLUSION_UNDEFINED_SET',
+            clause: 'Chữ vô Sát giữ UNRESOLVED ở Lớp-1 dưới S6-D2P7-PREFACE; DPC Lớp-2 thử nghiệm riêng 6-sát và Hóa Quyền/Hóa Khoa cứu giải.',
+        },
+        bienCach: { status: 'UNRESOLVED_NO_PRIMARY_CLAUSE', clause: null },
+        cuuGiai: { status: 'UNRESOLVED_NO_PRIMARY_CLAUSE', clause: null },
+        schoolDisagreements: ['Tách rạch ròi Lớp-1 công khai (UNRESOLVED trên vô Sát) với thử nghiệm riêng DPC Lớp-2; can Giáp mang tính non-gating.'],
+        publicLifecycle: PUBLIC_LIFECYCLE_CLEAN,
+    },
+    {
+        combinationId: 'combo_15',
+        definitionId: 'W3-GATED-01-COMBO_15',
+        definitionIds: ['W3-GATED-01-COMBO_15'],
+        nameVi: 'Thạch Trung Ẩn Ngọc',
+        anchors: ['menh', 'than'],
+        sources: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt:L90-92', 'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:L77'],
+        thanhCach: {
+            status: 'SOURCE_BACKED_PRIMARY_SPAN',
+            summary: 'Cự Môn tọa thủ Tý/Ngọ tại Mệnh hoặc Thân đồng nhất với Tứ Hóa Khoa/Quyền/Lộc.',
+            predicateRequirements: ['aligned(menh|than: branch([Tý, Ngọ]) & cu_mon & tu_hoa([hoa_khoa, hoa_quyen, hoa_loc]@tam_hop), not(birth_stem([Bính, Mậu])))'],
+        },
+        phaCach: {
+            status: 'SOURCE_SUPPORTED_STEM_AND_MALEFIC_MODIFIERS',
+            clause: 'w1_tongyuan_E:77 ghi rõ Bính Mậu chủ khốn; w1_shisi_A:90-92 nêu Khoa/Lộc.',
+        },
+        bienCach: {
+            status: 'UNRESOLVED_INCOMPLETE_NONFICTION_REINFORCEMENT',
+            clause: 'Các cụm sát tinh mở rộng [Kình, Đà, Hỏa, Linh] + Hóa Kỵ không có chứng cứ ở A:90-92 hay E:77.',
+        },
+        cuuGiai: { status: 'UNRESOLVED_NO_PRIMARY_CLAUSE', clause: null },
+        schoolDisagreements: ['w1_shisi_A:90-92 vs w1_tongyuan_E:77 về Mệnh/Thân và chữ Quyền; đã khóa đồng nhất nhánh Mệnh/Thân và loại bỏ ngoại lệ vô căn cứ.'],
+        publicLifecycle: PUBLIC_LIFECYCLE_CLEAN,
+    },
+    {
+        combinationId: 'dinggui-25',
+        definitionId: 'W3-DISP-23-DINGGUI_25',
+        definitionIds: ['W3-DISP-23-DINGGUI_25'],
+        nameVi: 'Minh Lộc Ám Lộc',
+        anchors: ['menh'],
+        sources: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:L118-119', 'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L49,55', 'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt:L13'],
+        thanhCach: {
+            status: 'SOURCE_BACKED_PRIMARY_SPAN',
+            summary: 'W1 3 nhánh (nhị hợp Lộc Tồn + Hóa Lộc và Ất-Mão đồng cung); T1 chỉ xét thế nhị hợp; Hóa Lộc bắt buộc qua cổng 5 bảng D-3.',
+            predicateRequirements: ['3-way OR in W1_QUANSHU using 5-profile unanimous tu_hoa([hoa_loc])'],
+        },
+        phaCach: {
+            status: 'COMPANION_SOURCE_INTERFACE_LUONG_TRUNG_HOA_CAI',
+            clause: 'w1_dingju_C:55 Lưỡng Trùng Hoa Cái (Lộc Tồn + Hóa Lộc đồng cung Mệnh ngộ Không Kiếp): hai cách đối lập cùng hiện (không triệt tiêu).',
+        },
+        bienCach: { status: 'UNRESOLVED_NO_PRIMARY_CLAUSE', clause: null },
+        cuuGiai: { status: 'UNRESOLVED_NO_PRIMARY_CLAUSE', clause: null },
+        schoolDisagreements: ['W1 3 nhánh vs T1 2 nhánh; tách biệt với combo_33 Ám Lộc của Tân Biên.'],
+        publicLifecycle: PUBLIC_LIFECYCLE_CLEAN,
+    },
+    {
+        combinationId: 'dingfu-02',
+        definitionId: 'W3-DISP-24-DINGFU_02',
+        definitionIds: ['W3-DISP-24-DINGFU_02'],
+        nameVi: 'Nhật Nguyệt Giáp Tài',
+        anchors: ['menh', 'tai_bach'],
+        sources: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L29', 'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:L210', 'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt:L53'],
+        thanhCach: {
+            status: 'SOURCE_BACKED_PRIMARY_SPAN',
+            summary: 'Tuyến A: Vũ Khúc tại Mệnh/Tài giáp Nhật Nguyệt; Tuyến B: Thiên Phủ tại Tài Bạch ở Mùi có Nhật Ngọ + Nguyệt Thân giáp (tất yếu 100%).',
+            predicateRequirements: ['anchors: [menh, tai_bach]; CONTESTED vs TRUNG_CHAU (winner: null)'],
+        },
+        phaCach: { status: 'UNRESOLVED_NO_PRIMARY_CLAUSE', clause: null },
+        bienCach: { status: 'UNRESOLVED_NO_PRIMARY_CLAUSE', clause: null },
+        cuuGiai: {
+            status: 'NON_GATING_OPEN_SET_GIA_CAT_DIEU',
+            clause: 'w1_tongyuan_H:53 ghi gia cát diệu (S6-D2P7-PREFACE non-gating undefined_set).',
+        },
+        schoolDisagreements: ['Sửa xuất xứ bất quyền tắc phú sang Thái Vi Phú (w1_gusui_G:210); giữ CONTESTED giữa Toàn Thư và Trung Châu.'],
+        publicLifecycle: PUBLIC_LIFECYCLE_CLEAN,
+    },
+    {
+        combinationId: 'combo_05',
+        definitionId: 'FD-V05A',
+        definitionIds: ['FD-V05A', 'FD-V05B'],
+        companionGeometricCluster: ['combo_11 (Thất Sát Triều Đẩu)', 'combo_38 (Nhật Nguyệt Đồng Lâm)'],
+        nameVi: 'Nhật Nguyệt Tịnh Minh',
+        anchors: ['menh', 'quan_loc'],
+        sources: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt:L37-42', 'docs/knowledge/passages/nhat-nguyet-tinh-minh/span.txt'],
+        thanhCach: {
+            status: 'SOURCE_BACKED_PRIMARY_SPAN',
+            summary: 'Tài-Quan-Di tam phương hội Nhật Nguyệt sáng (T1 19.2.15) vs W1 Sửu/Mùi và Tý/Ngọ/Thìn/Tuất.',
+            predicateRequirements: ['FD-V05A tie-break + PROOF-09 geometric impossibility disclosure on combo_38 (Sửu 0/12 vs Mùi 1/12)'],
+        },
+        phaCach: {
+            status: 'SOURCE_SUPPORTED_W1_SUU_MUI_NO_CAT_TINH',
+            clause: 'w1_shisi_A:38,42 Nhật Nguyệt đồng cư Sửu Mùi cung an Mệnh, tam phương vô cát tinh (open undefined_set) phản vi bất mỹ / hung.',
+        },
+        bienCach: { status: 'UNRESOLVED_NO_PRIMARY_CLAUSE', clause: null },
+        cuuGiai: {
+            status: 'QUALIFIER_HELD_OPEN_CAT_TINH_AND_TY_NGO_THIN_TUAT',
+            clause: 'Tý Ngọ Thìn Tuất ưu hảo (w1_shisi_A:39); Sửu/Mùi đòi hỏi cát tinh tam phương (W1 open set).',
+        },
+        schoolDisagreements: ['Tân Biên 19.2.15 vs W1 37-42; giữ riêng FD-V05A/V11A/V38B và không xóa chứng minh bất khả thi PROOF-09 nhánh Sửu (0/12) của combo_38.'],
+        publicLifecycle: PUBLIC_LIFECYCLE_CLEAN,
+    },
+]);
+
+// The adjacent W1 row records a historical relationship, not shared source
+// authority. Keep the old peer addressable without counting it as a sourced row.
+const HISTORICAL_FD_P58_LIFECYCLE = deepFreeze({
+    combinationId: 'combo_58',
+    definitionId: 'FD-P58',
+    definitionIds: ['FD-P58'],
+    nameVi: 'Kình Đà Giáp Mệnh',
+    anchors: ['menh'],
+    sources: [],
+    evidenceHoldReason: 'UNSOURCED_PEER_NO_PRIMARY_SPAN',
+    thanhCach: UNRESOLVED_NO_PRIMARY,
+    phaCach: UNRESOLVED_NO_PRIMARY,
+    bienCach: UNRESOLVED_NO_PRIMARY,
+    cuuGiai: UNRESOLVED_NO_PRIMARY,
+    publicLifecycle: {
+        thanhCach: 'UNRESOLVED',
+        phaCach: 'UNRESOLVED',
+        bienCach: 'UNRESOLVED',
+        cuuGiai: 'UNRESOLVED',
+    },
+});
+
+const PHASE5C_BY_ID = new Map([['FD-P58', HISTORICAL_FD_P58_LIFECYCLE]]);
+for (const entry of FORMATION_LIFECYCLE_METADATA_PHASE5C_12) {
+    PHASE5C_BY_ID.set(entry.combinationId, entry);
+    PHASE5C_BY_ID.set(entry.definitionId, entry);
+    if (entry.historicalDefinitionId && !PHASE5C_BY_ID.has(entry.historicalDefinitionId)) {
+        PHASE5C_BY_ID.set(entry.historicalDefinitionId, entry);
+    }
+}
+
+LIFECYCLE_BY_ID.set('combo_58', HISTORICAL_FD_P58_LIFECYCLE);
+LIFECYCLE_BY_DEF_ID.set('FD-P58', HISTORICAL_FD_P58_LIFECYCLE);
+
+for (const entry of FORMATION_LIFECYCLE_METADATA_PHASE5C_12) {
+    if (!LIFECYCLE_BY_ID.has(entry.combinationId)) {
+        LIFECYCLE_BY_ID.set(entry.combinationId, entry);
+    }
     for (const defId of entry.definitionIds ?? []) {
         if (!LIFECYCLE_BY_DEF_ID.has(defId)) {
             LIFECYCLE_BY_DEF_ID.set(defId, entry);
@@ -701,6 +1201,10 @@ export function getFormationLifecycleMetadataByDefinitionId(definitionId) {
         : null;
 }
 
-export function publicFormationLifecycleFor(formationId) {
-    return getFormationLifecycleMetadata(formationId)?.publicLifecycle ?? null;
+export function getPhase5cLifecycleMetadata(idOrDefinitionId) {
+    return typeof idOrDefinitionId === 'string' ? (PHASE5C_BY_ID.get(idOrDefinitionId) ?? null) : null;
+}
+
+export function publicFormationLifecycleFor(idOrDefinitionId) {
+    return getFormationLifecycleMetadataByDefinitionId(idOrDefinitionId)?.publicLifecycle ?? null;
 }

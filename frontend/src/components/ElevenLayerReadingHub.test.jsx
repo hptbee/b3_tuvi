@@ -6,6 +6,7 @@ import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import ElevenLayerReadingHub from './ElevenLayerReadingHub';
+import ReleasedV3Readings from './ReleasedV3Readings';
 import { PALACE_LABELS } from './structuredAnalysisContract.js';
 import { EPISTEMIC_BADGES, EPISTEMIC_BADGE_IDS, allEpistemicBadgesSafe, badgeForV3Reading } from '../tuvi/epistemicBadges.js';
 import {
@@ -19,8 +20,10 @@ import {
   buildTemporalDisplayModel,
   buildTuHoaAndFlyingSummary,
   resolveFormationLifecycle,
+  supportingStarsOf,
 } from '../tuvi/readingLayers.js';
 import { normalizeChartReadings } from '../tuvi/chartReadings.js';
+import { contextualStarId } from '../tuvi/contextualInterpretations.js';
 import { PRIVATE_PUBLIC_TEXT, isSafePublicText } from '../tuvi/publicTextGuard.js';
 import { item } from '../test/v3PublicFixtures.js';
 import { mapChart } from '../tuvi/chartModel.js';
@@ -461,6 +464,67 @@ describe('Phase K — ElevenLayerReadingHub (11 layers, 3 schools, a11y, isolati
     expect(screen.getByText('Không tải được diễn giải đã phát hành.')).toBeVisible();
     view.rerender(<ElevenLayerReadingHub chartData={chartData} userInfo={birth} chartReadings={{ status: 'invalid_response' }} />);
     expect(screen.getByText(/dữ liệu phản hồi không hợp lệ/)).toBeVisible();
+  });
+
+  it('does not claim classical provenance for an unevaluable supporting-star selection', async () => {
+    const user = userEvent.setup();
+    const { birth, chartData } = realChartFixture();
+    const chart = mapChart(chartData);
+    const menh = chart.palaces[chart.menhId];
+    const selected = supportingStarsOf(menh).find((s) => contextualStarId(s));
+    expect(selected).toBeDefined();
+    const starId = contextualStarId(selected);
+    const base = makeReleasedResource(chartData);
+    const chartReadings = {
+      ...base,
+      palaces: base.palaces.map((p) => p.palaceId === 'menh' ? {
+        ...p,
+        readings: [...p.readings, {
+          availability: 'not_evaluable',
+          selection: { starId, palaceId: 'menh' },
+          interpretations: [],
+          undetermined: true,
+        }],
+      } : p),
+    };
+
+    const { container, rerender } = render(
+      <ElevenLayerReadingHub
+        chartData={chartData}
+        userInfo={birth}
+        chartReadings={chartReadings}
+        selection={{ palaceId: menh.id, star: selected }}
+      />,
+    );
+    const tabs = screen.getByRole('tablist', { name: '11 tầng đọc lá số' });
+    await user.click(within(tabs).getByRole('tab', { name: /Phụ Tinh/ }));
+    const header = within(container.querySelector('.hub-layer-panel-header'));
+    expect(header.getByText(EPISTEMIC_BADGES.unresolved.label)).toBeVisible();
+    expect(header.queryByText(EPISTEMIC_BADGES.source_conditional.label)).not.toBeInTheDocument();
+    expect(screen.getByText(/Chưa đủ dữ liệu chắc chắn để đánh giá diễn giải cho phụ tinh này/)).toBeVisible();
+
+    // A released reading for this exact selection still receives its real provenance label.
+    const nowReleased = {
+      ...chartReadings,
+      palaces: chartReadings.palaces.map((p) => p.palaceId === 'menh' ? {
+        ...p,
+        readings: p.readings.map((r) => r.selection.starId === starId ? {
+          ...r,
+          availability: 'released',
+          interpretations: [{ ...item(), starId, palace: 'menh', regime: 'explicit_rule', cohostStarIds: [] }],
+          undetermined: false,
+        } : r),
+      } : p),
+    };
+    rerender(
+      <ElevenLayerReadingHub
+        chartData={chartData}
+        userInfo={birth}
+        chartReadings={nowReleased}
+        selection={{ palaceId: menh.id, star: selected }}
+      />,
+    );
+    expect(header.getByText(EPISTEMIC_BADGES.source_conditional.label)).toBeVisible();
   });
 
   it('F2 & F6: reads tuviInfo.cucInfo when normalizedChart is null and guards null thanOverlay.branchName', async () => {
@@ -1283,5 +1347,109 @@ describe('WS-I — Product Integration, 4-Axis Lifecycle, Palace Interactions, T
     expect(panel.textContent).toContain('Tọa độ Lưu Thái Tuế đang tạm giữ');
     expect(panel.textContent).not.toMatch(RAW_INTERNAL_ID_RX);
     expect(panel.textContent).not.toMatch(PRIVATE_PUBLIC_TEXT);
+  });
+
+  it('WS7/WS8: enforces leap-first-half hold, ageRange labeling, Menh VCD disclosure, lunarInfo uncertainty, and cohost fallback', async () => {
+    const user = userEvent.setup();
+    const clean = realChartFixture();
+    const cleanChart = mapChart(clean.chartData);
+
+    // 1. Leap first-half (day 10 <= 15) must hold Lưu Thái Tuế and Đại Vận decades; clean chart emits ageRange/modernRange (not classicalRange)
+    const cleanTemporal = buildTemporalDisplayModel(cleanChart, 'Tí', clean.chartData.calendar, clean.chartData.lunarInfo, clean.birth);
+    expect(cleanTemporal.daiVanParallel.decades[0].ageRange).toMatch(/^\d+–\d+$/);
+    expect(cleanTemporal.daiVanParallel.decades[0].modernRange).toBe(cleanTemporal.daiVanParallel.decades[0].ageRange);
+    expect(cleanTemporal.daiVanParallel.decades[0].classicalRange).toBeUndefined();
+
+    const leapDay10Temporal = buildTemporalDisplayModel(
+      cleanChart,
+      'Tí',
+      clean.chartData.calendar,
+      { ...clean.chartData.lunarInfo, isLeapMonth: true, lunarDay: 10 },
+      clean.birth,
+    );
+    expect(leapDay10Temporal.calendarUncertainty.hasUncertainty).toBe(true);
+    expect(leapDay10Temporal.calendarUncertainty.hasLeapDay15).toBe(false);
+    expect(leapDay10Temporal.calendarUncertainty.reasonCode).toBe('LEAP_MONTH_FIRST_HALF_HOLD');
+    expect(leapDay10Temporal.luuThaiTue).toBeNull();
+    expect(leapDay10Temporal.daiVanParallel.decades).toEqual([]);
+
+    // 2. buildControlledSummaryModel suppresses firstDaiHanAge on uncertain hour/leap-first-half and reports Menh VCD cleanly
+    const uncertainHourSummary = buildControlledSummaryModel(
+      cleanChart,
+      makeReleasedResource(clean.chartData),
+      'nam_phai',
+      [],
+      clean.chartData.calendar,
+      clean.chartData.lunarInfo,
+      { ...clean.birth, hour: 23 },
+    );
+    const uncertainTemporalBucket = uncertainHourSummary.thematicBuckets.find((b) => b.backendThemeId === 'life_period_tendencies');
+    const uncertainFactsText = uncertainTemporalBucket.groundedFacts.join(' ');
+    expect(uncertainFactsText).toContain('đang tạm giữ');
+    expect(uncertainFactsText).not.toMatch(/khởi từ \d+ tuổi/);
+
+    const vcdChart = structuredClone(cleanChart);
+    const menhPalace = vcdChart.palaces[vcdChart.menhId];
+    menhPalace.stars = menhPalace.stars.filter((s) => s.category !== 'chinh_tinh');
+    const vcdSummary = buildControlledSummaryModel(vcdChart, makeReleasedResource(clean.chartData));
+    expect(vcdSummary.vcdStatus.menhIsVcd).toBe(true);
+    expect(vcdSummary.vcdStatus.borrowedStarsMutateOccupancy).toBe(false);
+
+    // 3. Hub honors lunarInfo.yearCertainty === 'UNCERTAIN' on Layer 1 & Layer 10 badge and renders Menh VCD notice in Layer 11
+    const vcdTuviInfo = structuredClone(clean.chartData.tuviInfo);
+    if (vcdTuviInfo.boxes?.[cleanChart.menhId]) {
+      vcdTuviInfo.boxes[cleanChart.menhId].majorStars = [];
+    }
+    const vcdNormChart = structuredClone(clean.chartData.normalizedChart);
+    vcdNormChart.palaces = vcdNormChart.palaces.map((p) => (
+      p.functionId === 'menh'
+        ? { ...p, stars: p.stars.filter((s) => s.category !== 'chinh_tinh' && s.list !== 'major') }
+        : p
+    ));
+    const lunarUncertainData = {
+      ...clean.chartData,
+      lunarInfo: { ...clean.chartData.lunarInfo, yearCertainty: 'UNCERTAIN' },
+      tuviInfo: vcdTuviInfo,
+      normalizedChart: vcdNormChart,
+    };
+    const { container } = render(
+      <ElevenLayerReadingHub chartData={lunarUncertainData} userInfo={clean.birth} />,
+    );
+    const tablist = screen.getByRole('tablist', { name: '11 tầng đọc lá số' });
+    const vanHanTab = within(tablist).getByRole('tab', { name: /Vận Hạn/ });
+    await user.click(vanHanTab);
+    const vanHanPanelText = container.querySelector('.hub-layer-panel').textContent;
+    expect(vanHanPanelText).toContain('Chưa đủ chứng cứ / chưa xác định');
+    expect(vanHanPanelText).toContain('Tọa độ Lưu Thái Tuế đang tạm giữ');
+    await user.click(within(tablist).getByRole('tab', { name: /Tổng hợp/ }));
+    expect(container.querySelector('.hub-layer-panel').textContent).toContain('Cung Mệnh hiện Vô Chính Diệu');
+
+    // 4. ReleasedV3Readings safely filters unknown cohostStarIds without rendering "undefined"
+    const { container: v3Container } = render(
+      <ReleasedV3Readings
+        starName="Tử Vi"
+        palaceName="Mệnh"
+        interpretations={[
+          {
+            starId: 'tu_vi',
+            palace: 'menh',
+            regime: 'explicit_rule',
+            polarity: 'favourable',
+            cohostStarIds: ['unknown_star_x', 'thien_phu'],
+            paragraphs: ['Diễn giải mẫu.'],
+            conditionVi: 'Điều kiện mẫu.',
+            exclusionVi: 'Không.',
+            cautionVi: 'Không.',
+            attributionVi: 'Tử Vi Đẩu Số Toàn Thư',
+            sourceDisclosureVi: 'Nguồn cổ thư.',
+            relationNoticeVi: 'Theo nguyên tắc.',
+            sourceExplanationVi: 'Giải thích.',
+            provenance: { noteVi: 'Nguồn cổ thư.' },
+          },
+        ]}
+      />,
+    );
+    expect(v3Container.textContent).not.toContain('undefined');
+    expect(v3Container.textContent).toContain('Thiên Phủ');
   });
 });
