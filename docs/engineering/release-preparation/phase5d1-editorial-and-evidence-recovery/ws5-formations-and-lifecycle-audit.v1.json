@@ -1,0 +1,2014 @@
+{
+  "schema": "b3.phase5d1-ws5-formations-and-lifecycle-audit/1",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "ownerAuthorized": false,
+  "releaseAuthorized": false,
+  "isPermissionToPublish": false,
+  "claimedReleasedDelta": 0,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "winner": null,
+  "netting": false,
+  "scoring": "NONE",
+  "baseOriginMainSha": "0dd9ba838ad013291384ea3d84c1ee8e3675185d",
+  "readOnlyDependencyPr": 1108,
+  "readOnlyDependencyPrSha": "0ed4b10d6f0044524eba8f38940eebd8ede68bde",
+  "branch": "anti1/phase5d1-editorial-evidence-recovery",
+  "auditorSessionId": "092c6feb-3a13-40ed-9691-6db9e6b4107f",
+  "auditorModel": "gemini-4-carbon-high",
+  "pr1108FixesNotDuplicated": [
+    "Reconciled DPC-W24-COMBO-15 in declarativePhaseCatalog.js",
+    "9 new DPC-P5C-* specs (27 total)",
+    "FORMATION_LIFECYCLE_METADATA_PHASE5C_12 + HISTORICAL_FD_P58_LIFECYCLE",
+    "ALLOWED_DYNAMIC_EVAL_OPTIONS (+d3AllTuHoaUnanimousActive, +ext01ThanActive, +ext07DirectionActive)",
+    "sp01MarkerActive + markersKnown in catalogW1Ext.js",
+    "ADDITIVE_MING_W1_PHASE_SPECS + byFormationIdAll in lifecycleEngine.js",
+    "Anchor fixes on combo_10/13/35/50"
+  ],
+  "bugsUncovered": [
+    {
+      "id": "BUG-1",
+      "severity": "CRITICAL",
+      "scope": "BOTH_MAIN_AND_PR1108",
+      "formation": "combo_38 (FD-V38B)",
+      "files": [
+        "backend/src/knowledge/semantics/formationsV3/lifecycleEngine.js:1556,3174-3178"
+      ],
+      "summary": "FD-V38B is silently aliased to broken FD-V38A (PROOF-09 0/518,400 Sửu disjunct), dropping 50% (7,488/14,976) of combo_38 charts including COMBO_38-POS-SUU-V38B.",
+      "recommendedPost1108Fix": "Give FD-V38B its own distinct lifecycle spec instead of aliasing to FD-V38A; also audit FD-V12B/26B/34B/55B aliases.",
+      "currentStatusBySnapshot": {
+        "ORIGIN_MAIN": "OPEN",
+        "POST_PR1108": "FIXED_IN_0ED4B10D",
+        "detail": "Resolved in PR #1108 commit 0ed4b10d: independent per-definition B-variant lifecycle evaluation added for FD-V38B and 9 other B-variants across lifecycleEngine.js, formationLifecycleMetadata.js, and declarativePhaseCatalog.js; ADV-CE-01 FD-V38B evaluates FULLY_SATISFIED_THANH_CACH with anchors=[menh,quan_loc] and winner=null."
+      }
+    },
+    {
+      "id": "BUG-2",
+      "severity": "CRITICAL",
+      "scope": "INTRODUCED_IN_PR1108",
+      "formation": "combo_05 (FD-V05A)",
+      "files": [
+        "backend/src/knowledge/semantics/formationsV3/lifecycleEngine.js:1400-1444",
+        "backend/private/formationsV3Ext/declarativePhaseCatalog.js:691-765"
+      ],
+      "summary": "Dropped quan_loc anchor; reinforcement (branch Tý/Ngọ/Thìn/Tuất) is 0/518,400 on FD-V05A; breaker (same-palace Sun+Moon at Sửu/Mùi) is 0/518,400 on FD-V05A; omits Tân Biên Q-19.5 so Mệnh=Mùi + Triệt falsely returns FULLY_SATISFIED_THANH_CACH.",
+      "recommendedPost1108Fix": "Restore anchors:[menh,quan_loc], remove the two 0/518,400 W1-conflated ASTs, and wire Q-19.5 markers+undefined_set.",
+      "currentStatusBySnapshot": {
+        "ORIGIN_MAIN": "NOT_PRESENT_NO_PHASE5C_TB_SPEC",
+        "POST_PR1108": "FIXED_BY_F07_IN_D6068ABD",
+        "detail": "d6068abd restores anchors=[menh,quan_loc], reinforcement=null, and FD-V05A:breaker_q19_5 across lifecycleEngine.js:1400-1428, formationLifecycleMetadata.js:954, and declarativePhaseCatalog.js:1526-1600."
+      }
+    },
+    {
+      "id": "BUG-3",
+      "severity": "HIGH",
+      "scope": "INTRODUCED_IN_PR1108",
+      "formation": "dingfu-02 (W3-DISP-24-DINGFU_02)",
+      "files": [
+        "backend/private/formationsV3Ext/declarativePhaseCatalog.js:681-687",
+        "backend/src/knowledge/semantics/formationsV3/lifecycleEngine.js:2643-2670"
+      ],
+      "summary": "DPC-P5C-DINGFU-02 wires undefined_set(gia cát diệu) into rescue (forcing EXPLICITLY_UNRESOLVED on LC-DF02-POS & ADV-CE-04) while Dynamic leaves rescue:null (FULLY_SATISFIED_THANH_CACH); also uncited w1_tongyuan_D:137 (加羊陀沖守宜僧道).",
+      "recommendedPost1108Fix": "Move gia cát diệu out of rescue in DPC-P5C-DINGFU-02 to informational reinforcement and add w1_tongyuan_D:137 adverse transformation qualifier.",
+      "currentStatusBySnapshot": {
+        "ORIGIN_MAIN": "PARTIAL_BUG3B_OPEN",
+        "POST_PR1108": "PARTIALLY_FIXED_F08_CLOSED_BUG3B_OPEN",
+        "detail": "BUG-3A (F08 DPC-vs-Dynamic rescue drift on dingfu-02) FIXED in d6068abd (declarativePhaseCatalog.js:1522 rescue=null). BUG-3B (uncited w1_tongyuan_D:137 加羊陀沖守宜僧道 on dingfu-02) remains OPEN; staged RFC-6902 patch prepared in WS4 bug4-source-attribution-remediation.v1.json."
+      }
+    },
+    {
+      "id": "BUG-4",
+      "severity": "HIGH",
+      "scope": "BOTH_MAIN_AND_PR1108",
+      "formation": "combo_15, dinggui-01, combo_57, combo_58",
+      "files": [
+        "candidates/thach-trung-an-ngoc/candidate.authored.json",
+        "candidates/nhat-nguyet-giap-menh/candidate.authored.json",
+        "candidates-wave4/khong-kiep-giap-menh/candidate.authored.json",
+        "candidates-wave4/kinh-da-giap-menh/candidate.authored.json"
+      ],
+      "summary": "False attribution of w1_tongyuan_D/E/H.txt to \"Thông Huyền Phú\" (actually Quyển 5 論諸星同位垣); missing W1-TONGYUAN-E-77 in combo_15 sentenceMap[attributionVi].sourceIds; erroneous A:92 vs B:88 note in lifecycle-deep-semantics.v1.json:852; duplicate COMBO_15-NEARMISS-1.",
+      "recommendedPost1108Fix": "Fix attribution text + sentenceMap + witness duplicate in a clean authoring PR.",
+      "currentStatusBySnapshot": {
+        "ORIGIN_MAIN": "OPEN_STAGED_REMEDIATION_IN_PR1109",
+        "POST_PR1108": "OPEN_STAGED_REMEDIATION_IN_PR1109",
+        "detail": "14 JSON + 1 Markdown false Thông Huyền Phú hits, W1-TONGYUAN-E-77 sentenceMap, A:92/B:88 note, duplicate COMBO_15-NEARMISS-1, and dingfu-02 D:137 remain untouched on main/#1108; RFC-6902 patches staged inert in bug4-source-attribution-remediation.v1.json."
+      }
+    },
+    {
+      "id": "BUG-5",
+      "severity": "HIGH",
+      "scope": "BOTH_MAIN_AND_PR1108",
+      "formation": "Wave-4 5 formations (combo_05, combo_11, combo_38, W3-W1-COMBO_57, W3-W1-COMBO_58)",
+      "files": [
+        "backend/src/knowledge/semantics/formationsV3/scope006FormationReadiness.js:167-550"
+      ],
+      "summary": "FORMATION_READINESS_ROSTER still lists {combo_32, combo_54, combo_59, combo_02, combo_16} and omits FORMATION_DEFINITIONS_PHASE5B_MING_W1, returning NOT_EVALUABLE for the 5 actual MDC-SCOPE006-FORM/2 Wave-4 formations.",
+      "recommendedPost1108Fix": "Sync FORMATION_READINESS_ROSTER and DEF_BY_KEY with SCOPE006_DEFINITION_PROFILES.",
+      "currentStatusBySnapshot": {
+        "ORIGIN_MAIN": "OPEN",
+        "POST_PR1108": "FIXED_IN_0ED4B10D",
+        "detail": "Resolved in PR #1108 commit 0ed4b10d: scope006FormationReadiness.js adds SCOPE006_V2_ADDITIVE_ROSTER (5) and SCOPE006_V2_DEFINITION_ROSTER (29/29 exact parity with SCOPE006_DEFINITION_PROFILES including FD-V05A, FD-V11A, FD-V38B, W3-W1-COMBO_57, W3-W1-COMBO_58) while preserving historical Wave-4 Bucket A/B/C exports."
+      }
+    }
+  ],
+  "contestedFormations6": [
+    {
+      "formationId": "dingfu-02",
+      "definitionId": "W3-DISP-24-DINGFU_02",
+      "recommendedOption": "Option A",
+      "keyIssues": [
+        "BUG-3 DPC/Dynamic rescue:U drift",
+        "uncited w1_tongyuan_D:137 (加羊陀沖守宜僧道)",
+        "Route B 100% geometric lock"
+      ]
+    },
+    {
+      "formationId": "dinggui-25",
+      "definitionId": "W3-DISP-23-DINGGUI_25",
+      "recommendedOption": "Option A (A1 vs A2 sub-choice)",
+      "keyIssues": [
+        "5-profile hoa_loc 100% unanimous across all 10 stems",
+        "missing w1_dingju_C:55 Lưỡng Trùng Hoa Cái breaker (ADV-CE-05)",
+        "A:13 Ất-Mão vs A:67-68 4-stem co-host (ADV-CE-06)",
+        "single-key schoolProfiles"
+      ]
+    },
+    {
+      "formationId": "combo_15",
+      "definitionId": "W3-GATED-01-COMBO_15",
+      "recommendedOption": "Option A",
+      "keyIssues": [
+        "BUG-4 Thông Huyền Phú misattribution + sentenceMap",
+        "both shisi_A:92 & shisi_B:88 omit Quyền",
+        "Tân self-satisfaction under tam_hop vs tam_hop_partners",
+        "derived-juan2.txt:292 boundary (ADV-CE-09)"
+      ]
+    },
+    {
+      "formationId": "combo_05",
+      "definitionId": "FD-V05A",
+      "recommendedOption": "Option A",
+      "keyIssues": [
+        "BUG-2 PR #1108 vacuous ASTs + dropped quan_loc + missing Q-19.5",
+        "PROOF-09 0/518,400 Sửu disjunct",
+        "100% geometric collision with Ming W1 Minh Châu Xuất Hải (F:120-123)",
+        "BUG-5 roster mismatch"
+      ]
+    },
+    {
+      "formationId": "combo_11",
+      "definitionId": "FD-V11A",
+      "recommendedOption": "Option A",
+      "keyIssues": [
+        "Dần/Thân (T1) vs Dần/Thân/Tý/Ngọ (W1 F:71-75)",
+        "unwired Q-19.5 (ADV-CE-11)",
+        "D-7 E:102 must NOT become natal rescue",
+        "BUG-5 roster mismatch"
+      ]
+    },
+    {
+      "formationId": "combo_38",
+      "definitionId": "FD-V38B",
+      "recommendedOption": "Option A",
+      "keyIssues": [
+        "BUG-1 FD-V38B aliased to broken FD-V38A (ADV-CE-01)",
+        "PROOF-09 + print-corruption repair makes FD-V38B vs FD-V38A substantive Owner decision (not pure D2P-3)",
+        "BUG-5 roster mismatch"
+      ]
+    }
+  ],
+  "lifecycleSpecs12Count": 12,
+  "baselineWitnesses33Count": 33,
+  "baselineWitnesses33": [
+    {
+      "id": "LC-C19-POS-CLEAN",
+      "formationId": "combo_19",
+      "definitionId": "FD-P3-19",
+      "kind": "MAIN_LIFECYCLE_WITNESS",
+      "cast": {
+        "year": 1980,
+        "month": 2,
+        "day": 20,
+        "hour": 0,
+        "gender": 1
+      },
+      "expectedBaseEvalStatus": "MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-P3-19",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-P3-19",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": [
+            "combo_19:breaker_companion_q3_t1_ma:UNRESOLVED"
+          ]
+        }
+      }
+    },
+    {
+      "id": "LC-C19-COFIRE-TU-MA",
+      "formationId": "combo_19",
+      "definitionId": "FD-P3-19",
+      "kind": "MAIN_LIFECYCLE_WITNESS",
+      "cast": {
+        "year": 1974,
+        "month": 2,
+        "day": 15,
+        "hour": 12,
+        "gender": 1
+      },
+      "expectedBaseEvalStatus": "MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-P3-19",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-P3-19",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": [
+            "combo_19:breaker_companion_q3_t1_ma:UNRESOLVED"
+          ]
+        }
+      }
+    },
+    {
+      "id": "LC-C19-NEG",
+      "formationId": "combo_19",
+      "definitionId": "FD-P3-19",
+      "kind": "MAIN_LIFECYCLE_WITNESS",
+      "cast": {
+        "year": 1970,
+        "month": 1,
+        "day": 5,
+        "hour": 0,
+        "gender": 1
+      },
+      "expectedBaseEvalStatus": "NO_MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-P3-19",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-P3-19",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": [
+            "combo_19:breaker_companion_q3_t1_ma:NO_MATCH"
+          ]
+        }
+      }
+    },
+    {
+      "id": "LC-P27-POS",
+      "formationId": "patterns-27",
+      "definitionId": "W3-DISP-21-PATTERNS_27",
+      "kind": "MAIN_LIFECYCLE_WITNESS",
+      "cast": {
+        "year": 1970,
+        "month": 2,
+        "day": 12,
+        "hour": 0,
+        "gender": 1
+      },
+      "expectedBaseEvalStatus": "MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-21-PATTERNS_27",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-21-PATTERNS_27",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "LC-P27-NEARMISS",
+      "formationId": "patterns-27",
+      "definitionId": "W3-DISP-21-PATTERNS_27",
+      "kind": "MAIN_LIFECYCLE_WITNESS",
+      "cast": {
+        "year": 1970,
+        "month": 2,
+        "day": 12,
+        "hour": 2,
+        "gender": 1
+      },
+      "expectedBaseEvalStatus": "NO_MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-21-PATTERNS_27",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-21-PATTERNS_27",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "LC-C58-POS-LOC-AT-MENH",
+      "formationId": "combo_58",
+      "definitionId": "FD-P58",
+      "kind": "MAIN_LIFECYCLE_WITNESS",
+      "cast": {
+        "year": 1970,
+        "month": 1,
+        "day": 3,
+        "hour": 12,
+        "gender": 1
+      },
+      "expectedBaseEvalStatus": "MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-P58",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-P58",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "LC-C58-NEG",
+      "formationId": "combo_58",
+      "definitionId": "FD-P58",
+      "kind": "MAIN_LIFECYCLE_WITNESS",
+      "cast": {
+        "year": 1970,
+        "month": 1,
+        "day": 3,
+        "hour": 0,
+        "gender": 1
+      },
+      "expectedBaseEvalStatus": "NO_MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-P58",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-P58",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "LC-W1-C58-COND-MATCH-EXC-UNRESOLVED",
+      "formationId": "combo_58",
+      "definitionId": "W3-W1-COMBO_58",
+      "kind": "ADDITIVE_FD_P58_WITNESS",
+      "cast": {
+        "year": 1971,
+        "month": 10,
+        "day": 19,
+        "hour": 2,
+        "gender": 1
+      },
+      "lifecycleLookupNote": "W3-W1-COMBO_58 indexed in PR #1108 lifecycleEngine.js; origin/main evaluates via combo_58 (FD-P58).",
+      "expectedBaseEvalStatus": "UNRESOLVED",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": false,
+          "resolvedDefinitionId": "FD-P58",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-W1-COMBO_58",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "LC-W1-C58-NEARMISS-NO-HOA-KY",
+      "formationId": "combo_58",
+      "definitionId": "W3-W1-COMBO_58",
+      "kind": "ADDITIVE_FD_P58_WITNESS",
+      "cast": {
+        "year": 1970,
+        "month": 1,
+        "day": 1,
+        "hour": 12,
+        "gender": 1
+      },
+      "lifecycleLookupNote": "W3-W1-COMBO_58 indexed in PR #1108 lifecycleEngine.js; origin/main evaluates via combo_58 (FD-P58).",
+      "expectedBaseEvalStatus": "UNRESOLVED",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": false,
+          "resolvedDefinitionId": "FD-P58",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-W1-COMBO_58",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "LC-C44-POS-NHAM",
+      "formationId": "combo_44",
+      "definitionId": "W3-GATED-02-COMBO_44",
+      "kind": "MAIN_LIFECYCLE_WITNESS",
+      "cast": {
+        "year": 1972,
+        "month": 6,
+        "day": 20,
+        "hour": 0,
+        "gender": 1
+      },
+      "expectedBaseEvalStatus": "UNRESOLVED",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-02-COMBO_44",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-02-COMBO_44",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "LC-C44-NEG",
+      "formationId": "combo_44",
+      "definitionId": "W3-GATED-02-COMBO_44",
+      "kind": "MAIN_LIFECYCLE_WITNESS",
+      "cast": {
+        "year": 1970,
+        "month": 1,
+        "day": 5,
+        "hour": 0,
+        "gender": 1
+      },
+      "expectedBaseEvalStatus": "NO_MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-02-COMBO_44",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-02-COMBO_44",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "LC-C26-POS",
+      "formationId": "combo_26",
+      "definitionId": "FD-V26A",
+      "kind": "MAIN_LIFECYCLE_WITNESS",
+      "cast": {
+        "year": 1971,
+        "month": 2,
+        "day": 15,
+        "hour": 18,
+        "gender": 1
+      },
+      "expectedBaseEvalStatus": "UNRESOLVED",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V26A",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V26A",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "LC-C26-NEARMISS",
+      "formationId": "combo_26",
+      "definitionId": "FD-V26A",
+      "kind": "MAIN_LIFECYCLE_WITNESS",
+      "cast": {
+        "year": 1970,
+        "month": 1,
+        "day": 15,
+        "hour": 4,
+        "gender": 1
+      },
+      "expectedBaseEvalStatus": "UNRESOLVED",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V26A",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V26A",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "LC-C27-POS",
+      "formationId": "combo_27",
+      "definitionId": "FD-P3-27",
+      "kind": "MAIN_LIFECYCLE_WITNESS",
+      "cast": {
+        "year": 1970,
+        "month": 5,
+        "day": 20,
+        "hour": 8,
+        "gender": 1
+      },
+      "expectedBaseEvalStatus": "UNRESOLVED",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-P3-27",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-P3-27",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "LC-C27-NEG",
+      "formationId": "combo_27",
+      "definitionId": "FD-P3-27",
+      "kind": "MAIN_LIFECYCLE_WITNESS",
+      "cast": {
+        "year": 1970,
+        "month": 1,
+        "day": 5,
+        "hour": 0,
+        "gender": 1
+      },
+      "expectedBaseEvalStatus": "NO_MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-P3-27",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-P3-27",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "LC-C45-POS-TAT-ACH",
+      "formationId": "combo_45",
+      "definitionId": "W3-GATED-03-COMBO_45",
+      "kind": "MAIN_LIFECYCLE_WITNESS",
+      "cast": {
+        "year": 1970,
+        "month": 1,
+        "day": 5,
+        "hour": 20,
+        "gender": 1
+      },
+      "expectedBaseEvalStatus": "UNRESOLVED",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-03-COMBO_45",
+          "expectedAnchors": [
+            "tat_ach",
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-03-COMBO_45",
+          "expectedAnchors": [
+            "tat_ach",
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "LC-C45-NEG",
+      "formationId": "combo_45",
+      "definitionId": "W3-GATED-03-COMBO_45",
+      "kind": "MAIN_LIFECYCLE_WITNESS",
+      "cast": {
+        "year": 1970,
+        "month": 1,
+        "day": 7,
+        "hour": 0,
+        "gender": 1
+      },
+      "expectedBaseEvalStatus": "NO_MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-03-COMBO_45",
+          "expectedAnchors": [
+            "tat_ach",
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-03-COMBO_45",
+          "expectedAnchors": [
+            "tat_ach",
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "LC-C45-ADV-MENH-MARKER-BLOCKED",
+      "formationId": "combo_45",
+      "definitionId": "W3-GATED-03-COMBO_45",
+      "kind": "MAIN_LIFECYCLE_WITNESS",
+      "cast": {
+        "year": 1970,
+        "month": 1,
+        "day": 5,
+        "hour": 0,
+        "gender": 1
+      },
+      "expectedBaseEvalStatus": "UNRESOLVED",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-03-COMBO_45",
+          "expectedAnchors": [
+            "tat_ach",
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-03-COMBO_45",
+          "expectedAnchors": [
+            "tat_ach",
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "LC-C45-POS-DIA-KHONG-TAT-ACH",
+      "formationId": "combo_45",
+      "definitionId": "W3-GATED-03-COMBO_45",
+      "kind": "MAIN_LIFECYCLE_WITNESS",
+      "cast": {
+        "year": 1970,
+        "month": 4,
+        "day": 7,
+        "hour": 10,
+        "gender": 1
+      },
+      "expectedBaseEvalStatus": "MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-03-COMBO_45",
+          "expectedAnchors": [
+            "tat_ach",
+            "menh"
+          ],
+          "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-03-COMBO_45",
+          "expectedAnchors": [
+            "tat_ach",
+            "menh"
+          ],
+          "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "LC-C45-POS-DIA-KHONG-MENH",
+      "formationId": "combo_45",
+      "definitionId": "W3-GATED-03-COMBO_45",
+      "kind": "MAIN_LIFECYCLE_WITNESS",
+      "cast": {
+        "year": 1970,
+        "month": 11,
+        "day": 1,
+        "hour": 14,
+        "gender": 1
+      },
+      "expectedBaseEvalStatus": "MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-03-COMBO_45",
+          "expectedAnchors": [
+            "tat_ach",
+            "menh"
+          ],
+          "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-03-COMBO_45",
+          "expectedAnchors": [
+            "tat_ach",
+            "menh"
+          ],
+          "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "LC-C01-POS",
+      "formationId": "combo_01",
+      "definitionId": "FD-01",
+      "kind": "MAIN_LIFECYCLE_WITNESS",
+      "cast": {
+        "year": 1970,
+        "month": 1,
+        "day": 5,
+        "hour": 8,
+        "gender": 1
+      },
+      "expectedBaseEvalStatus": "MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-01",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "FORMATION_BROKEN_PHA_CACH",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-01",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "FORMATION_BROKEN_PHA_CACH",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "LC-C01-NEG",
+      "formationId": "combo_01",
+      "definitionId": "FD-01",
+      "kind": "MAIN_LIFECYCLE_WITNESS",
+      "cast": {
+        "year": 1970,
+        "month": 1,
+        "day": 5,
+        "hour": 0,
+        "gender": 1
+      },
+      "expectedBaseEvalStatus": "NO_MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-01",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-01",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "LC-C15-POS",
+      "formationId": "combo_15",
+      "definitionId": "W3-GATED-01-COMBO_15",
+      "kind": "MAIN_LIFECYCLE_WITNESS",
+      "cast": {
+        "year": 1970,
+        "month": 3,
+        "day": 5,
+        "hour": 16,
+        "gender": 1
+      },
+      "expectedBaseEvalStatus": "UNRESOLVED",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-01-COMBO_15",
+          "expectedAnchors": [
+            "menh",
+            "than"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-01-COMBO_15",
+          "expectedAnchors": [
+            "menh",
+            "than"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "LC-C15-NEG",
+      "formationId": "combo_15",
+      "definitionId": "W3-GATED-01-COMBO_15",
+      "kind": "MAIN_LIFECYCLE_WITNESS",
+      "cast": {
+        "year": 1970,
+        "month": 1,
+        "day": 5,
+        "hour": 0,
+        "gender": 1
+      },
+      "expectedBaseEvalStatus": "NO_MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-01-COMBO_15",
+          "expectedAnchors": [
+            "menh",
+            "than"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-01-COMBO_15",
+          "expectedAnchors": [
+            "menh",
+            "than"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "LC-C15-POS-THAN-ONLY",
+      "formationId": "combo_15",
+      "definitionId": "W3-GATED-01-COMBO_15",
+      "kind": "MAIN_LIFECYCLE_WITNESS",
+      "cast": {
+        "year": 1970,
+        "month": 2,
+        "day": 9,
+        "hour": 8,
+        "gender": 1
+      },
+      "expectedBaseEvalStatus": "UNRESOLVED",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-01-COMBO_15",
+          "expectedAnchors": [
+            "menh",
+            "than"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-01-COMBO_15",
+          "expectedAnchors": [
+            "menh",
+            "than"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "LC-C15-ADV-BINH-STEM-EXCLUDED",
+      "formationId": "combo_15",
+      "definitionId": "W3-GATED-01-COMBO_15",
+      "kind": "MAIN_LIFECYCLE_WITNESS",
+      "cast": {
+        "year": 1976,
+        "month": 6,
+        "day": 3,
+        "hour": 12,
+        "gender": 1
+      },
+      "expectedBaseEvalStatus": "UNRESOLVED",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-01-COMBO_15",
+          "expectedAnchors": [
+            "menh",
+            "than"
+          ],
+          "expectedLifecycleState": "FORMATION_BROKEN_PHA_CACH",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-01-COMBO_15",
+          "expectedAnchors": [
+            "menh",
+            "than"
+          ],
+          "expectedLifecycleState": "FORMATION_BROKEN_PHA_CACH",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "LC-DG25-POS",
+      "formationId": "dinggui-25",
+      "definitionId": "W3-DISP-23-DINGGUI_25",
+      "kind": "MAIN_LIFECYCLE_WITNESS",
+      "cast": {
+        "year": 1970,
+        "month": 2,
+        "day": 20,
+        "hour": 12,
+        "gender": 1
+      },
+      "expectedBaseEvalStatus": "UNRESOLVED",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-23-DINGGUI_25",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-23-DINGGUI_25",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "LC-DG25-POS-AT-MAO-COHOST",
+      "formationId": "dinggui-25",
+      "definitionId": "W3-DISP-23-DINGGUI_25",
+      "kind": "MAIN_LIFECYCLE_WITNESS",
+      "cast": {
+        "year": 1975,
+        "month": 2,
+        "day": 13,
+        "hour": 22,
+        "gender": 1
+      },
+      "expectedBaseEvalStatus": "UNRESOLVED",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-23-DINGGUI_25",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-23-DINGGUI_25",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "LC-DG25-NEG",
+      "formationId": "dinggui-25",
+      "definitionId": "W3-DISP-23-DINGGUI_25",
+      "kind": "MAIN_LIFECYCLE_WITNESS",
+      "cast": {
+        "year": 1970,
+        "month": 1,
+        "day": 5,
+        "hour": 0,
+        "gender": 1
+      },
+      "expectedBaseEvalStatus": "NO_MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-23-DINGGUI_25",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-23-DINGGUI_25",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "LC-DF02-POS",
+      "formationId": "dingfu-02",
+      "definitionId": "W3-DISP-24-DINGFU_02",
+      "kind": "MAIN_LIFECYCLE_WITNESS",
+      "cast": {
+        "year": 1970,
+        "month": 1,
+        "day": 20,
+        "hour": 4,
+        "gender": 1
+      },
+      "expectedBaseEvalStatus": "MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-24-DINGFU_02",
+          "expectedAnchors": [
+            "menh",
+            "tai_bach"
+          ],
+          "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-24-DINGFU_02",
+          "expectedAnchors": [
+            "menh",
+            "tai_bach"
+          ],
+          "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "LC-DF02-NEG",
+      "formationId": "dingfu-02",
+      "definitionId": "W3-DISP-24-DINGFU_02",
+      "kind": "MAIN_LIFECYCLE_WITNESS",
+      "cast": {
+        "year": 1970,
+        "month": 1,
+        "day": 5,
+        "hour": 0,
+        "gender": 1
+      },
+      "expectedBaseEvalStatus": "NO_MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-24-DINGFU_02",
+          "expectedAnchors": [
+            "menh",
+            "tai_bach"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-24-DINGFU_02",
+          "expectedAnchors": [
+            "menh",
+            "tai_bach"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "LC-C05-POS",
+      "formationId": "combo_05",
+      "definitionId": "FD-V05A",
+      "kind": "MAIN_LIFECYCLE_WITNESS",
+      "cast": {
+        "year": 1970,
+        "month": 3,
+        "day": 24,
+        "hour": 16,
+        "gender": 1
+      },
+      "expectedBaseEvalStatus": "MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V05A",
+          "expectedAnchors": [
+            "menh",
+            "quan_loc"
+          ],
+          "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V05A",
+          "expectedAnchors": [
+            "menh",
+            "quan_loc"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": [
+            "FD-V05A:breaker_q19_5:UNRESOLVED"
+          ]
+        }
+      }
+    },
+    {
+      "id": "LC-C05-SUU-PROOF09-NEARMISS",
+      "formationId": "combo_05",
+      "definitionId": "FD-V05A",
+      "kind": "MAIN_LIFECYCLE_WITNESS",
+      "cast": {
+        "year": 1970,
+        "month": 1,
+        "day": 24,
+        "hour": 8,
+        "gender": 1
+      },
+      "expectedBaseEvalStatus": "NO_MATCH",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V05A",
+          "expectedAnchors": [
+            "menh",
+            "quan_loc"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V05A",
+          "expectedAnchors": [
+            "menh",
+            "quan_loc"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": [
+            "FD-V05A:breaker_q19_5:UNRESOLVED"
+          ]
+        }
+      }
+    }
+  ],
+  "adversarialCounterexamples": [
+    {
+      "id": "ADV-CE-01",
+      "formationId": "combo_38",
+      "bugRef": "BUG-1",
+      "cast": {
+        "year": 1970,
+        "month": 1,
+        "day": 3,
+        "hour": 6,
+        "gender": 1
+      },
+      "hypothesis": "FD-V38B silently aliased to broken FD-V38A drops 50% (7,488/14,976) of combo_38 charts (Quan=Sửu, Sun+Moon@Mùi -> NOT_APPLICABLE).",
+      "mode": "ENGINE_CAST",
+      "calendarCertainty": "COMPUTED",
+      "canChiYear": "Kỷ Dậu",
+      "menhBranch": "Dậu",
+      "quanLocBranch": "Sửu",
+      "expectedDefinitionId": "FD-V38A",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V38A",
+          "expectedAnchors": [
+            "menh",
+            "quan_loc"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V38A",
+          "expectedAnchors": [
+            "menh",
+            "quan_loc"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "ADV-CE-02",
+      "formationId": "combo_05",
+      "bugRef": "BUG-2",
+      "cast": {
+        "year": 1970,
+        "month": 2,
+        "day": 12,
+        "hour": 14,
+        "gender": 1
+      },
+      "hypothesis": "PR #1108 vacuous Sun+Moon same-palace breaker + missing Q-19.5 falsely returns FULLY_SATISFIED_THANH_CACH on Mệnh=Mùi with Triệt.",
+      "mode": "ENGINE_CAST",
+      "calendarCertainty": "COMPUTED",
+      "canChiYear": "Canh Tuất",
+      "menhBranch": "Mùi",
+      "quanLocBranch": "Hợi",
+      "expectedDefinitionId": "FD-V05A",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V05A",
+          "expectedAnchors": [
+            "menh",
+            "quan_loc"
+          ],
+          "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V05A",
+          "expectedAnchors": [
+            "menh",
+            "quan_loc"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": [
+            "FD-V05A:breaker_q19_5:UNRESOLVED"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ADV-CE-03",
+      "formationId": "combo_05",
+      "bugRef": "BUG-2",
+      "cast": {
+        "year": 1970,
+        "month": 1,
+        "day": 7,
+        "hour": 18,
+        "gender": 1
+      },
+      "hypothesis": "FD-V05A matching via Quan Lộc=Mùi exposes PR #1108 dropped quan_loc anchor.",
+      "mode": "ENGINE_CAST",
+      "calendarCertainty": "COMPUTED",
+      "canChiYear": "Kỷ Dậu",
+      "menhBranch": "Mão",
+      "quanLocBranch": "Mùi",
+      "expectedDefinitionId": "FD-V05A",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V05A",
+          "expectedAnchors": [
+            "menh",
+            "quan_loc"
+          ],
+          "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V05A",
+          "expectedAnchors": [
+            "menh",
+            "quan_loc"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": [
+            "FD-V05A:breaker_q19_5:UNRESOLVED"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ADV-CE-04",
+      "formationId": "dingfu-02",
+      "bugRef": "BUG-3",
+      "cast": {
+        "year": 1970,
+        "month": 1,
+        "day": 8,
+        "hour": 4,
+        "gender": 1
+      },
+      "hypothesis": "Route B Thiên Phủ @ Tài=Mùi exposes PR #1108 DPC (EXPLICITLY_UNRESOLVED via rescue: undefined_set) vs Dynamic (FULLY_SATISFIED_THANH_CACH) divergence.",
+      "mode": "ENGINE_CAST",
+      "calendarCertainty": "COMPUTED",
+      "canChiYear": "Kỷ Dậu",
+      "menhBranch": "Hợi",
+      "quanLocBranch": "Mão",
+      "expectedDefinitionId": "W3-DISP-24-DINGFU_02",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-24-DINGFU_02",
+          "expectedAnchors": [
+            "menh",
+            "tai_bach"
+          ],
+          "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-24-DINGFU_02",
+          "expectedAnchors": [
+            "menh",
+            "tai_bach"
+          ],
+          "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "ADV-CE-05",
+      "formationId": "dinggui-25",
+      "bugRef": "CE-02",
+      "cast": {
+        "year": 1975,
+        "month": 7,
+        "day": 11,
+        "hour": 8,
+        "gender": 1
+      },
+      "hypothesis": "Ất-Mão Thiên Cơ Hóa Lộc + Lộc Tồn + Địa Kiếp @ Mệnh co-fires poverty formation dingpin-08 (w1_dingju_C:55) without breaker/transformation hook.",
+      "mode": "ENGINE_CAST",
+      "calendarCertainty": "COMPUTED",
+      "canChiYear": "Ất Mão",
+      "menhBranch": "Mão",
+      "quanLocBranch": "Mùi",
+      "expectedDefinitionId": "W3-DISP-23-DINGGUI_25",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-23-DINGGUI_25",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-23-DINGGUI_25",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "ADV-CE-06",
+      "formationId": "dinggui-25",
+      "bugRef": "CE-03",
+      "cast": {
+        "year": 1974,
+        "month": 2,
+        "day": 17,
+        "hour": 0,
+        "gender": 1
+      },
+      "hypothesis": "Giáp-Dần Liêm Trinh Hóa Lộc + Lộc Tồn @ Mệnh returns DOES_NOT_APPLY due to hardcoded thien_co (A:13 vs A:67-68 俱在命宮).",
+      "mode": "ENGINE_CAST",
+      "calendarCertainty": "COMPUTED",
+      "canChiYear": "Giáp Dần",
+      "menhBranch": "Dần",
+      "quanLocBranch": "Ngọ",
+      "expectedDefinitionId": "W3-DISP-23-DINGGUI_25",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-23-DINGGUI_25",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-23-DINGGUI_25",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "ADV-CE-07",
+      "formationId": "combo_15",
+      "bugRef": "CE-04",
+      "cast": {
+        "year": 1972,
+        "month": 2,
+        "day": 15,
+        "hour": 16,
+        "gender": 1
+      },
+      "hypothesis": "Nhâm stem disputed Hóa Khoa in tam_hop fails closed to UNRESOLVED / EXPLICITLY_UNRESOLVED even under open authority.",
+      "mode": "ENGINE_CAST",
+      "calendarCertainty": "COMPUTED",
+      "canChiYear": "Nhâm Tí",
+      "menhBranch": "Ngọ",
+      "quanLocBranch": "Tuất",
+      "expectedDefinitionId": "W3-GATED-01-COMBO_15",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-01-COMBO_15",
+          "expectedAnchors": [
+            "menh",
+            "than"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-01-COMBO_15",
+          "expectedAnchors": [
+            "menh",
+            "than"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "ADV-CE-08",
+      "formationId": "combo_15",
+      "bugRef": "EXT-01",
+      "cast": {
+        "year": 1976,
+        "month": 2,
+        "day": 1,
+        "hour": 8,
+        "gender": 1
+      },
+      "hypothesis": "Thân-only Cự Môn @ Ngọ on Bính stem triggers FORMATION_BROKEN_PHA_CACH symmetrically.",
+      "mode": "ENGINE_CAST",
+      "calendarCertainty": "COMPUTED",
+      "canChiYear": "Bính Thìn",
+      "menhBranch": "Tuất",
+      "quanLocBranch": "Dần",
+      "expectedDefinitionId": "W3-GATED-01-COMBO_15",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-01-COMBO_15",
+          "expectedAnchors": [
+            "menh",
+            "than"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-01-COMBO_15",
+          "expectedAnchors": [
+            "menh",
+            "than"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "ADV-CE-09",
+      "formationId": "combo_15",
+      "bugRef": "CE-06",
+      "cast": {
+        "year": 1970,
+        "month": 3,
+        "day": 9,
+        "hour": 18,
+        "gender": 1
+      },
+      "hypothesis": "Cự Môn + Linh Tinh @ Ngọ matches W3-GATED-01-COMBO_15 after unsourced [Kình,Đà,Hỏa,Linh]+Kỵ removal (juan2:292 boundary).",
+      "mode": "ENGINE_CAST",
+      "calendarCertainty": "COMPUTED",
+      "canChiYear": "Canh Tuất",
+      "menhBranch": "Ngọ",
+      "quanLocBranch": "Tuất",
+      "expectedDefinitionId": "W3-GATED-01-COMBO_15",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-01-COMBO_15",
+          "expectedAnchors": [
+            "menh",
+            "than"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-GATED-01-COMBO_15",
+          "expectedAnchors": [
+            "menh",
+            "than"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "ADV-CE-10",
+      "formationId": "combo_11",
+      "bugRef": "W1-BRANCH",
+      "cast": {
+        "year": 1970,
+        "month": 1,
+        "day": 4,
+        "hour": 12,
+        "gender": 1
+      },
+      "hypothesis": "Thất Sát @ Mệnh Ngọ separates Ming W1 (Dần/Thân/Tý/Ngọ) from Tân Biên FD-V11A (Dần/Thân only).",
+      "mode": "ENGINE_CAST",
+      "calendarCertainty": "COMPUTED",
+      "canChiYear": "Kỷ Dậu",
+      "menhBranch": "Ngọ",
+      "quanLocBranch": "Tuất",
+      "expectedDefinitionId": "FD-V11A",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V11A",
+          "expectedAnchors": [
+            "menh",
+            "quan_loc"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V11A",
+          "expectedAnchors": [
+            "menh",
+            "quan_loc"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "ADV-CE-11",
+      "formationId": "combo_11",
+      "bugRef": "Q-19.5",
+      "cast": {
+        "year": 1970,
+        "month": 1,
+        "day": 5,
+        "hour": 20,
+        "gender": 1
+      },
+      "hypothesis": "Thất Sát + Tuần @ Mệnh Dần exposes unwired Q-19.5 in DERIVED_TB_PHASE_SPECS + missing DPC/readiness entry.",
+      "mode": "ENGINE_CAST",
+      "calendarCertainty": "COMPUTED",
+      "canChiYear": "Kỷ Dậu",
+      "menhBranch": "Dần",
+      "quanLocBranch": "Ngọ",
+      "expectedDefinitionId": "FD-V11A",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V11A",
+          "expectedAnchors": [
+            "menh",
+            "quan_loc"
+          ],
+          "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-V11A",
+          "expectedAnchors": [
+            "menh",
+            "quan_loc"
+          ],
+          "expectedLifecycleState": "FULLY_SATISFIED_THANH_CACH",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "ADV-CE-12",
+      "formationId": "patterns-27",
+      "bugRef": "D3-CANH",
+      "cast": {
+        "year": 1970,
+        "month": 2,
+        "day": 6,
+        "hour": 0,
+        "gender": 1
+      },
+      "hypothesis": "Canh stem disputed Hóa Kỵ flanking/sitting fails closed to EXPLICITLY_UNRESOLVED (no false Biến Cách).",
+      "mode": "ENGINE_CAST",
+      "calendarCertainty": "COMPUTED",
+      "canChiYear": "Canh Tuất",
+      "menhBranch": "Dần",
+      "quanLocBranch": "Ngọ",
+      "expectedDefinitionId": "W3-DISP-21-PATTERNS_27",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-21-PATTERNS_27",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "W3-DISP-21-PATTERNS_27",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "EXPLICITLY_UNRESOLVED",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "ADV-CE-13",
+      "formationId": "combo_01",
+      "bugRef": "LAYER2-LEAK",
+      "cast": {
+        "year": 1970,
+        "month": 1,
+        "day": 5,
+        "hour": 8,
+        "gender": 1
+      },
+      "hypothesis": "FD-01 Layer-1 undefined_set(Sát) vs Layer-2/3 private Wave-25 closed 6-sát breaker leakage.",
+      "mode": "ENGINE_CAST",
+      "calendarCertainty": "COMPUTED",
+      "canChiYear": "Kỷ Dậu",
+      "menhBranch": "Thân",
+      "quanLocBranch": "Tí",
+      "expectedDefinitionId": "FD-01",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-01",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "FORMATION_BROKEN_PHA_CACH",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-01",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "FORMATION_BROKEN_PHA_CACH",
+          "requiredMissingPredicates": []
+        }
+      }
+    },
+    {
+      "id": "ADV-CE-14",
+      "formationId": "combo_19",
+      "bugRef": "CUNG-DO-MA",
+      "cast": {
+        "year": 1985,
+        "month": 3,
+        "day": 15,
+        "hour": 10,
+        "gender": 1
+      },
+      "hypothesis": "Real Ất Sửu chart illustrates same-palace FD-P3-19 cannot reach Mệnh=Hợi (Cung Đổ Mã 0/518,400 under same-palace vs reachable under W1 tam phương).",
+      "mode": "ENGINE_CAST",
+      "calendarCertainty": "COMPUTED",
+      "canChiYear": "Ất Sửu",
+      "menhBranch": "Tuất",
+      "quanLocBranch": "Dần",
+      "expectedDefinitionId": "FD-P3-19",
+      "expectationsBySnapshot": {
+        "ORIGIN_MAIN": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-P3-19",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": []
+        },
+        "POST_PR1108": {
+          "directLookupFound": true,
+          "resolvedDefinitionId": "FD-P3-19",
+          "expectedAnchors": [
+            "menh"
+          ],
+          "expectedLifecycleState": "NOT_APPLICABLE",
+          "requiredMissingPredicates": [
+            "combo_19:breaker_companion_q3_t1_ma:NO_MATCH"
+          ]
+        }
+      }
+    }
+  ],
+  "ownerDecisionMatrix": [
+    {
+      "gate": "MDC-SCOPE006-FORM/2",
+      "status": "STAGED_NOT_ADOPTED",
+      "action": "Explicit Owner adoption record for Scope-006 pins & roster activation."
+    },
+    {
+      "gate": "OD-S6-MULTI-SCHOOL-CONTESTED-01",
+      "status": "PENDING_OWNER",
+      "action": "Select Options A/B/C for dingfu-02, dinggui-25, combo_15, combo_05, combo_11, combo_38."
+    },
+    {
+      "gate": "Q-19.5 & SP-01",
+      "status": "CLOSED_BY_DEFAULT",
+      "action": "Ruling on Tuần/Triệt target vs TPTC scope and closed Sát/Bại sets."
+    },
+    {
+      "gate": "D2P-3",
+      "status": "PARTIAL_MISCLASSIFIED_ON_COMBO_38",
+      "action": "Separate identical-AST tie-breaks (FD-V11A/B) from substantive print-error emendations (FD-V38B)."
+    },
+    {
+      "gate": "D2P-7 & OD-S6-PREFACE-BREAKERS-01",
+      "status": "CLOSED_FAIL_CLOSED",
+      "action": "Enumerate closed star sets for cát tinh / Sát / sao sáng sủa / sao xấu or keep permanent UNRESOLVED/advisory."
+    },
+    {
+      "gate": "PROOF-09",
+      "status": "MATHEMATICALLY_PROVEN",
+      "action": "Editorial ruling on FD-V05A Mùi-only + FD-V38B dual-pole over corrupted FD-V38A."
+    },
+    {
+      "gate": "EXT-01/04/07/08 & S6-D3-NATAL",
+      "status": "CLOSED_BY_DEFAULT",
+      "action": "Authorize EXT-01/04/07/08 and 5-profile unanimous D-3 natal evaluation in MDC-SCOPE006-FORM/2."
+    },
+    {
+      "gate": "OD-S6-COMBO19-ANCHOR-01",
+      "status": "PENDING_OWNER",
+      "action": "Choose Tân Biên Mệnh same-palace (Cung Đổ Mã 0/518,400) vs dual-profile with W1 tam phương."
+    }
+  ],
+  "lifecycleSpecs12": [
+    {
+      "formationId": "combo_19",
+      "definitionId": "FD-P3-19"
+    },
+    {
+      "formationId": "patterns-27",
+      "definitionId": "W3-DISP-21-PATTERNS_27"
+    },
+    {
+      "formationId": "combo_58",
+      "definitionId": "FD-P58"
+    },
+    {
+      "formationId": "combo_44",
+      "definitionId": "W3-GATED-02-COMBO_44"
+    },
+    {
+      "formationId": "combo_26",
+      "definitionId": "FD-V26A"
+    },
+    {
+      "formationId": "combo_27",
+      "definitionId": "FD-P3-27"
+    },
+    {
+      "formationId": "combo_45",
+      "definitionId": "W3-GATED-03-COMBO_45"
+    },
+    {
+      "formationId": "combo_01",
+      "definitionId": "FD-01"
+    },
+    {
+      "formationId": "combo_15",
+      "definitionId": "W3-GATED-01-COMBO_15"
+    },
+    {
+      "formationId": "dinggui-25",
+      "definitionId": "W3-DISP-23-DINGGUI_25"
+    },
+    {
+      "formationId": "dingfu-02",
+      "definitionId": "W3-DISP-24-DINGFU_02"
+    },
+    {
+      "formationId": "combo_05",
+      "definitionId": "FD-V05A"
+    }
+  ]
+}

@@ -1,0 +1,774 @@
+{
+  "schema": "b3.phase5d1-bug4-source-attribution-remediation/1",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "ownerAuthorized": false,
+  "releaseAuthorized": false,
+  "isPermissionToPublish": false,
+  "claimedReleasedDelta": 0,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "winner": null,
+  "netting": false,
+  "scoring": "NONE",
+  "baseOriginMainSha": "0dd9ba838ad013291384ea3d84c1ee8e3675185d",
+  "readOnlyDependencyPr": 1108,
+  "readOnlyDependencyPrSha": "0ed4b10d6f0044524eba8f38940eebd8ede68bde",
+  "branch": "anti1/phase5d1-editorial-evidence-recovery",
+  "researcherSessionId": "7750fce7-3fcb-4615-824a-b014bed64d23",
+  "appliedToCanonicalFilesOnBranch": false,
+  "runtimeRemediationClaimed": false,
+  "canonicalAuthoringRemediationClaimed": false,
+  "sentenceMapHashModeVerified": {
+    "text": "CANONICAL_JSON",
+    "paragraphs": "CANONICAL_JSON"
+  },
+  "w1TongxuanFileExists": false,
+  "findingSummary": "Zero w1_tongxuan* files exist in docs/knowledge/research/knowledge-wave-2/w1-transcriptions/. w1_tongyuan_D/E/H are all Quyển 5 ○論諸星同位垣各司所宜分別富貴貧賤夭壽 (NAJ 子060-0001 冊2), NOT Thông Huyền Phú (通玄賦). Both blind Quyển 2 readers (w1_shisi_A:92 and w1_shisi_B:88) read 科祿 only; only Quyển 5 w1_tongyuan_E:77 reads 科權祿.",
+  "sourceCorpusProofs": [
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+      "fileLfSha256": "61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e",
+      "startLine": 1,
+      "endLine": 1,
+      "verbatim": "# W1 AI transcription — 卷五 ○論諸星同位垣…, 冊2 frames 45–52 (紫微…武曲 heading)",
+      "lfSpanSha256": "afe88e7950805b038698af6d03a39b59f1c4b1ecf6dd4fb4f0a67871abbeb70d"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+      "fileLfSha256": "61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e",
+      "startLine": 10,
+      "endLine": 10,
+      "verbatim": "== 冊2 frame 45 R (margin: 紫微斗數全書 卷之五 十六) ==",
+      "lfSpanSha256": "f5e2c731ec5347a122774302681116d74788a5c4108407ceb170ade995cbfb06"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+      "fileLfSha256": "61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e",
+      "startLine": 15,
+      "endLine": 15,
+      "verbatim": "5 ### ○論諸星同位垣各司所宜分別富貴貧賤夭壽",
+      "lfSpanSha256": "1a6d0502d54e70f41d37acf3a61e4ead02e6c166e324664c20d3ac25184e42bb"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+      "fileLfSha256": "61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e",
+      "startLine": 137,
+      "endLine": 137,
+      "verbatim": "7 日月夾命夾財加吉曜不權則富〔加羊陀沖守宜僧道〕",
+      "lfSpanSha256": "9b0eedadd0dbe194893252956c212996b70e09f636599b4a417eea2dc0b78245"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+      "fileLfSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+      "startLine": 1,
+      "endLine": 1,
+      "verbatim": "# W1 AI transcription — 卷五 ○論諸星同位垣… continued, 冊2 frames 53–60",
+      "lfSpanSha256": "6c2c9ee3f8597dee79aea0b0de37413136e91d2ecef57e8ff5356f960d8fd2d7"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+      "fileLfSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+      "startLine": 6,
+      "endLine": 6,
+      "verbatim": "Crop tag E. 冊2 (v2.list) frames 53-60. Continuation of ○論諸星同位垣各司所宜分別富貴貧賤夭壽 (武曲 entries onward).",
+      "lfSpanSha256": "2d937dfb67fc58ecaf7362f0bbe098223a0d0b9ab94fb862dcebb65728720c89"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+      "fileLfSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+      "startLine": 70,
+      "endLine": 70,
+      "verbatim": "== 冊2 frame 55 L (margin: 紫微斗數全書 卷之五 二十七) ==",
+      "lfSpanSha256": "a14182746ee77c7130ff39fc24aa45cad8aafd1855dd787dd9cb98ea48f2d58d"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+      "fileLfSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+      "startLine": 77,
+      "endLine": 77,
+      "verbatim": "7 巨門子午科權祿石中隱玉福興隆〔冨丑[?]貴辛癸人上格丁[己/巳]次之丙戊主困〕",
+      "lfSpanSha256": "c21ad49589545fad4c9e9e105266b2f45520a7860807a6bd97120ffd1e629de8"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+      "fileLfSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+      "startLine": 138,
+      "endLine": 138,
+      "verbatim": "8 羊陀夾忌為敗局〔假如安命在申宮又逢忌星羊在酉陀在未夾之餘要[做/倣]此為例命歲二限行",
+      "lfSpanSha256": "8c2d0a59190e689544f402be36b3f4a6f95403430125724e9ff943befc5cf38e"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+      "fileLfSha256": "f9cc6f899e2f7d2d019e6deef9aae38e4671855f84bf9d6a2feb32582a1beb4b",
+      "startLine": 1,
+      "endLine": 1,
+      "verbatim": "# W1 AI transcription — 卷五 ○論諸星同位垣… end, 冊2 frames 61–64R",
+      "lfSpanSha256": "0b21c10514e96ae3cdf96f7bb4e9ac6c8d1859e8fefc6dfc685cdb4b34573a56"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+      "fileLfSha256": "f9cc6f899e2f7d2d019e6deef9aae38e4671855f84bf9d6a2feb32582a1beb4b",
+      "startLine": 6,
+      "endLine": 6,
+      "verbatim": "Single-pass AI visual transcription (tag H). 冊2 (v2.list), ○論諸星同位垣各司所宜分別富貴貧賤夭壽, final part, from frame 61 R.",
+      "lfSpanSha256": "e838fc0e264d49de2172aeb050f5356752f2eea5c9822f744cf986a456633b98"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+      "fileLfSha256": "f9cc6f899e2f7d2d019e6deef9aae38e4671855f84bf9d6a2feb32582a1beb4b",
+      "startLine": 9,
+      "endLine": 9,
+      "verbatim": "== 冊2 frame 61 R (margin: 紫微斗數全書 卷之五 三十二) ==",
+      "lfSpanSha256": "64616941a90a7bd6bee5934abdc5c83cd7f94553652fa33a8bb7abb6fc2ba9b1"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+      "fileLfSha256": "f9cc6f899e2f7d2d019e6deef9aae38e4671855f84bf9d6a2feb32582a1beb4b",
+      "startLine": 17,
+      "endLine": 19,
+      "verbatim": "8 ### 劫空\n9 劫空夾命為敗局〔如安命在亥宮劫在子宮空在亥宮是 / 也歲限行到亦凶夾忌尤凶孤貧刑尅〕\n10 劫空臨限楚王喪國綠珠亡",
+      "lfSpanSha256": "4adf6288a698e2452e602fd512365be3754fdb884b4168e5839a6fe1aa4ef06e"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+      "fileLfSha256": "f9cc6f899e2f7d2d019e6deef9aae38e4671855f84bf9d6a2feb32582a1beb4b",
+      "startLine": 27,
+      "endLine": 27,
+      "verbatim": "6 三夾命凶六夾吉〔三夾是劫空火鈴羊陀是也六夾是紫 / 府左右昌曲魁鉞科權祿日月是也在〕",
+      "lfSpanSha256": "32c4e18b90506eb35fa727ecacd21c0d913279aa761978c03d631e6cbda72905"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+      "fileLfSha256": "f9cc6f899e2f7d2d019e6deef9aae38e4671855f84bf9d6a2feb32582a1beb4b",
+      "startLine": 39,
+      "endLine": 39,
+      "verbatim": "6 三夾身凶六夾吉〔夾忌劫空火鈴羊陀 / 凶六夾貴逢吉甚妙〕",
+      "lfSpanSha256": "59147940d8fa6bd78172362b8a198d2809019d15eb2df49e48d3938800ca29e3"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+      "fileLfSha256": "f9cc6f899e2f7d2d019e6deef9aae38e4671855f84bf9d6a2feb32582a1beb4b",
+      "startLine": 53,
+      "endLine": 53,
+      "verbatim": "8 日月夾財加吉曜不權則富〔如財帛宮在未天府星守日 / 在午月在申夾財是也〕",
+      "lfSpanSha256": "e6d1d64054128137fbe4ef28155a1b3a6a284902c664f453ee23e57e1c44313b"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+      "fileLfSha256": "3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988",
+      "startLine": 1,
+      "endLine": 1,
+      "verbatim": "# W1 AI transcription — 卷二 ○定富貴貧賤一十四等訣, 冊1 frames 61–67R — blind reader A",
+      "lfSpanSha256": "b872268eee3a7ee245f47f3d8b113a7003b12c0e9a120a0455e9d0daf93a36bc"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+      "fileLfSha256": "3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988",
+      "startLine": 90,
+      "endLine": 92,
+      "verbatim": "6 論石中隱玉格命在子午逢巨門是也\n7 詩　巨門子午二宮逢　身命逢之必貴榮\n8 曰　更得三方科祿拱　石中隱玉是豐隆",
+      "lfSpanSha256": "26a631c3d11dd465a14ff3d6f69c6065013372952446154e721cb84444fb8aa2"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_B.txt",
+      "fileLfSha256": "5de1f92f894955a62680ccd6622f89ce5de7c881e8fb5250541a088542d486da",
+      "startLine": 1,
+      "endLine": 1,
+      "verbatim": "# W1 AI transcription — 卷二 ○定富貴貧賤一十四等訣, 冊1 frames 61–67R — blind reader B (independent of A)",
+      "lfSpanSha256": "0f0d0947607ea68389a95415d5fb5f5f87d76a870297f2087f611a191d20f540"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_B.txt",
+      "fileLfSha256": "5de1f92f894955a62680ccd6622f89ce5de7c881e8fb5250541a088542d486da",
+      "startLine": 86,
+      "endLine": 88,
+      "verbatim": "6 ### 論石中隱玉格命在子午逢巨門是也\n7 詩 巨門子午二宮逢 身命逢之必貴榮\n8 曰 更得三方科祿拱 石中隱玉是豐隆",
+      "lfSpanSha256": "813d791492d89f15ca60fa158b8042297ba8b272e53800fc962f199805994a75"
+    }
+  ],
+  "stagedFilePatches": [
+    {
+      "targetPath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/thach-trung-an-ngoc/candidate.authored.json",
+      "targetBeforeLfSha256": "e6eaa369e136ac7c05acc5119e852f824b555f29f12ed227b24896bb9fc8e5f9",
+      "defectIds": [
+        "BUG-4:MISATTRIBUTION_COMBO_15",
+        "BUG-4:W1_TONGYUAN_E_77_SENTENCEMAP"
+      ],
+      "rfc6902Patch": [
+        {
+          "op": "test",
+          "path": "/sources/1/role",
+          "value": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, Thông Huyền Phú: Thạch Trung Ẩn Ngọc Bính Mậu chủ khốn)"
+        },
+        {
+          "op": "replace",
+          "path": "/sources/1/role",
+          "value": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, quyển 5, mục Luận chư tinh đồng vị viên — Cự Môn: Thạch Trung Ẩn Ngọc khoa quyền lộc, Bính Mậu chủ khốn)"
+        },
+        {
+          "op": "test",
+          "path": "/candidates/0/editorial/conditionVi",
+          "value": "Cách này áp dụng đồng nhất theo từng trụ cung được chọn trong biểu thức (W3-GATED-01-COMBO_15): hoặc cung Mệnh an tại Tý hay Ngọ có Cự Môn tọa thủ và tam hợp của cung Mệnh hội Khoa, Quyền hoặc Lộc (đồng thuận năm bảng Tứ Hóa S6-D3-NATAL), hoặc cung Thân an tại Tý hay Ngọ có Cự Môn tọa thủ và tam hợp của cung Thân hội Khoa, Quyền hoặc Lộc (cổng EXT-01 tách biệt Mệnh và Thân), đồng thời cả hai nhánh đều loại trừ các năm sinh can Bính và Mậu theo Thông Huyền Phú. Phần phân bậc tuổi Tân, Quý thượng cách và Đinh, Kỷ thứ cách là lời phẩm bình mức độ, không quy đổi thành điểm số."
+        },
+        {
+          "op": "replace",
+          "path": "/candidates/0/editorial/conditionVi",
+          "value": "Cách này áp dụng đồng nhất theo từng trụ cung được chọn trong biểu thức (W3-GATED-01-COMBO_15): hoặc cung Mệnh an tại Tý hay Ngọ có Cự Môn tọa thủ và tam hợp của cung Mệnh hội Khoa, Quyền hoặc Lộc (đồng thuận năm bảng Tứ Hóa S6-D3-NATAL; lưu ý mục Thập Tứ Đẳng Quyết ở quyển hai chỉ nêu Khoa Lộc, còn quyển năm mục Luận chư tinh đồng vị viên chép Khoa Quyền Lộc), hoặc cung Thân an tại Tý hay Ngọ có Cự Môn tọa thủ và tam hợp của cung Thân hội Khoa, Quyền hoặc Lộc (cổng EXT-01 tách biệt Mệnh và Thân), đồng thời cả hai nhánh đều loại trừ các năm sinh can Bính và Mậu theo quyển năm mục Luận chư tinh đồng vị viên. Phần phân bậc tuổi Tân, Quý thượng cách và Đinh, Kỷ thứ cách là lời phẩm bình mức độ, không quy đổi thành điểm số."
+        },
+        {
+          "op": "test",
+          "path": "/candidates/0/editorial/exclusionVi",
+          "value": "Theo Thông Huyền Phú, năm sinh can Bính và Mậu chủ khốn được mã hóa trực tiếp thành điều kiện loại trừ trên can năm sinh. Các đoạn nguồn Nhất Thập Tứ Đẳng Quyết và Thông Huyền Phú không nêu điều kiện loại trừ đóng gồm Kình, Đà, Hỏa, Linh cùng Hóa Kỵ nên ràng buộc chưa có căn cứ văn bản này đã được gỡ khỏi đặc tả; các trạng thái biến cách và cứu giải chưa được xác định từ hai đoạn nguồn trên."
+        },
+        {
+          "op": "replace",
+          "path": "/candidates/0/editorial/exclusionVi",
+          "value": "Theo quyển năm mục Luận chư tinh đồng vị viên (phần Cự Môn), năm sinh can Bính và Mậu chủ khốn được mã hóa trực tiếp thành điều kiện loại trừ trên can năm sinh. Các đoạn nguồn quyển hai mục Nhất Thập Tứ Đẳng Quyết và quyển năm mục Luận chư tinh đồng vị viên không nêu điều kiện loại trừ đóng gồm Kình, Đà, Hỏa, Linh cùng Hóa Kỵ nên ràng buộc chưa có căn cứ văn bản này đã được gỡ khỏi đặc tả; các trạng thái biến cách và cứu giải chưa được xác định từ hai đoạn nguồn trên."
+        },
+        {
+          "op": "test",
+          "path": "/candidates/0/editorial/detailVi",
+          "value": "Bản cổ văn Nhất Thập Tứ Đẳng Quyết mở đầu bằng định nghĩa Mệnh tại Tý hoặc Ngọ gặp Cự Môn là cách Thạch Trung Ẩn Ngọc, tiếp theo bài thơ mở rộng phạm vi sang cả Thân và Mệnh đồng thời nhấn mạnh sự hội chiếu của Khoa và Lộc ở tam phương. Đoạn Thông Huyền Phú bổ sung lưu ý về thiên can năm sinh, khen tuổi Tân, Quý ở bậc cao, Đinh, Kỷ ở bậc tiếp theo và nêu tuổi Bính, Mậu chủ khốn."
+        },
+        {
+          "op": "replace",
+          "path": "/candidates/0/editorial/detailVi",
+          "value": "Bản cổ văn quyển hai mục Nhất Thập Tứ Đẳng Quyết (cả hai bản đọc độc lập đều thống nhất) mở đầu bằng định nghĩa Mệnh tại Tý hoặc Ngọ gặp Cự Môn là cách Thạch Trung Ẩn Ngọc, tiếp theo bài thơ mở rộng phạm vi sang cả Thân và Mệnh đồng thời chỉ nêu sự hội chiếu của Khoa và Lộc ở tam phương (không ghi chữ Quyền). Đoạn quyển năm mục Luận chư tinh đồng vị viên (phần Cự Môn) ghi đầy đủ cả Khoa, Quyền, Lộc và bổ sung lưu ý về thiên can năm sinh: khen tuổi Tân, Quý ở bậc cao, Đinh, Kỷ ở bậc tiếp theo và nêu tuổi Bính, Mậu chủ khốn."
+        },
+        {
+          "op": "test",
+          "path": "/candidates/0/editorial/attributionVi",
+          "value": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, mục Nhất Thập Tứ Đẳng Quyết và Thông Huyền Phú, cách Thạch Trung Ẩn Ngọc)."
+        },
+        {
+          "op": "replace",
+          "path": "/candidates/0/editorial/attributionVi",
+          "value": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn Minh khắc, quyển 2 mục Nhất Thập Tứ Đẳng Quyết và quyển 5 mục Luận chư tinh đồng vị viên — phần Cự Môn, cách Thạch Trung Ẩn Ngọc)."
+        },
+        {
+          "op": "test",
+          "path": "/candidates/0/sentenceMap/1/sha256",
+          "value": "bcf98bc1985d57ff0d7c264f9db8738a297285381d9d0d7c080f2e73caf28007"
+        },
+        {
+          "op": "replace",
+          "path": "/candidates/0/sentenceMap/1/sha256",
+          "value": "94ae7d2329bb36d0b97c2bec9ef679e154d7d287647ea0f56df5ba2422aa4d6f"
+        },
+        {
+          "op": "test",
+          "path": "/candidates/0/sentenceMap/2/sha256",
+          "value": "5f6857e887a9269b875278c6b985f517199319cc10b3f2f7ea040c692cf3e143"
+        },
+        {
+          "op": "replace",
+          "path": "/candidates/0/sentenceMap/2/sha256",
+          "value": "7c42d6f02af35ff23448777e30fb250e2e84ec62544bef3489623e527db4f8b9"
+        },
+        {
+          "op": "test",
+          "path": "/candidates/0/sentenceMap/4/sha256",
+          "value": "7162db0d37ea27b621f068bbb8cbcc69327f4e35a1bc0a98558a6fa5fc80cf82"
+        },
+        {
+          "op": "replace",
+          "path": "/candidates/0/sentenceMap/4/sha256",
+          "value": "8684a3b3a4c68520432be466daf7f5975f72e7a9cd91be755e94d3a81bdc762b"
+        },
+        {
+          "op": "test",
+          "path": "/candidates/0/sentenceMap/6/sha256",
+          "value": "f08eb5129a199c81f912b121419c0224d52aeb4ce072e2db7809e12e4c3d0d5a"
+        },
+        {
+          "op": "replace",
+          "path": "/candidates/0/sentenceMap/6/sha256",
+          "value": "9999f7acd2ca59a8b329fd0e795285d45ba21dcc3a96621d682903d47b183dc8"
+        },
+        {
+          "op": "test",
+          "path": "/candidates/0/sentenceMap/6/sourceIds",
+          "value": [
+            "W1-SHISI-A-90-92"
+          ]
+        },
+        {
+          "op": "replace",
+          "path": "/candidates/0/sentenceMap/6/sourceIds",
+          "value": [
+            "W1-SHISI-A-90-92",
+            "W1-TONGYUAN-E-77"
+          ]
+        }
+      ]
+    },
+    {
+      "targetPath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/thach-trung-an-ngoc/witnesses.engine-cast.json",
+      "targetBeforeLfSha256": "7ca87fb8ec6fd0fc90c4054cee3ef01bbc2a356c1476dd93116fa741afd0162e",
+      "defectIds": [
+        "BUG-4:DUPLICATE_COMBO_15_NEARMISS_1"
+      ],
+      "rfc6902Patch": [
+        {
+          "op": "test",
+          "path": "/witnesses/1",
+          "value": {
+            "witnessId": "COMBO_15-NEARMISS-1",
+            "kind": "NEAR_MISS",
+            "expectedMatch": false,
+            "birthInput": {
+              "day": 5,
+              "month": 1,
+              "year": 1970,
+              "hour": 0,
+              "gender": 1
+            },
+            "observed": {
+              "menhBranch": "Tí",
+              "menhCuMon": false,
+              "thanBranch": "Tí",
+              "thanCuMon": false,
+              "tamHopTuHoa": []
+            }
+          }
+        },
+        {
+          "op": "replace",
+          "path": "/witnesses/1",
+          "value": {
+            "witnessId": "COMBO_15-NEARMISS-2",
+            "kind": "NEAR_MISS",
+            "expectedMatch": false,
+            "birthInput": {
+              "day": 5,
+              "month": 2,
+              "year": 1976,
+              "hour": 4,
+              "gender": 1
+            },
+            "observed": {
+              "menhBranch": "Tí",
+              "menhCuMon": true,
+              "thanBranch": "Thìn",
+              "thanCuMon": false,
+              "tamHopTuHoa": [
+                "hoa_khoa"
+              ],
+              "yearStem": "Bính",
+              "yearBranch": "Thìn",
+              "failedGate": "birth_stem_exclude_Binh_Mau"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "targetPath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/nhat-nguyet-giap-menh/candidate.authored.json",
+      "targetBeforeLfSha256": "e540bccfc4abf1eb3f854976a88470cf2b03ce36ae2e66bf8f98b10c5e82199f",
+      "defectIds": [
+        "BUG-4:MISATTRIBUTION_DINGGUI_01"
+      ],
+      "rfc6902Patch": [
+        {
+          "op": "test",
+          "path": "/candidates/0/editorial/detailVi",
+          "value": "Nguyên văn mục Định Quý Cục định nghĩa ngắn gọn cách Nhật Nguyệt Giáp Mệnh với hai điều kiện đi kèm ngay tại bản cung là không ngồi Không Vong và có cát tinh tọa thủ. Cốt Tủy Phú cũng chép thế Thái Dương và Thái Âm ở hai cung trước sau giáp Thân Mệnh không gặp Không Kiếp Kình Linh, còn mục Thông Huyền Phú quyển năm nêu Nhật Nguyệt giáp Mệnh giáp Tài gia cát diệu bất quyền tắc phú. Toàn bộ định vị tham chiếu trong đặc tả đã được hiệu đính về đúng các đoạn cổ văn trên thay cho các tham chiếu nhầm trước đây."
+        },
+        {
+          "op": "replace",
+          "path": "/candidates/0/editorial/detailVi",
+          "value": "Nguyên văn mục Định Quý Cục định nghĩa ngắn gọn cách Nhật Nguyệt Giáp Mệnh với hai điều kiện đi kèm ngay tại bản cung là không ngồi Không Vong và có cát tinh tọa thủ. Cốt Tủy Phú cũng chép thế Thái Dương và Thái Âm ở hai cung trước sau giáp Thân Mệnh không gặp Không Kiếp Kình Linh, còn quyển năm mục Luận chư tinh đồng vị viên nêu Nhật Nguyệt giáp Mệnh giáp Tài gia cát diệu bất quyền tắc phú. Toàn bộ định vị tham chiếu trong đặc tả đã được hiệu đính về đúng các đoạn cổ văn trên thay cho các tham chiếu nhầm trước đây."
+        },
+        {
+          "op": "test",
+          "path": "/candidates/0/sentenceMap/4/sha256",
+          "value": "bbfa3cc48ff1853c720e846ae60316893381ae6f72bb1280c8d8ebfe6d3695e6"
+        },
+        {
+          "op": "replace",
+          "path": "/candidates/0/sentenceMap/4/sha256",
+          "value": "6c545a98a623acef76cb6f81f8e371e0fff2e666309b3601a2d64dcd776f171e"
+        }
+      ]
+    },
+    {
+      "targetPath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates-wave4/khong-kiep-giap-menh/candidate.authored.json",
+      "targetBeforeLfSha256": "72bd095669500285a490095b3f42f27b9b16735fc8056a9a0f9361f5a8e0603f",
+      "defectIds": [
+        "BUG-4:MISATTRIBUTION_COMBO_57"
+      ],
+      "rfc6902Patch": [
+        {
+          "op": "test",
+          "path": "/sources/1/role",
+          "value": "comparative W1 Thông Huyền Phú Kiếp Không Giáp Mệnh verse & Ming print Hợi commentary anomaly note"
+        },
+        {
+          "op": "replace",
+          "path": "/sources/1/role",
+          "value": "comparative W1 Tử Vi Đẩu Số Toàn Thư quyển 5 mục Luận chư tinh đồng vị viên (Kiếp Không) verse & Ming print Hợi commentary anomaly note"
+        },
+        {
+          "op": "test",
+          "path": "/candidates/0/editorial/detailVi",
+          "value": "Đoạn Thập Tứ Đẳng Quyết (bản sao AI đơn lượt w1_shisi_A dòng 30 đến 34, đã đối chiếu cùng bản đọc độc lập w1_shisi_B) chép rõ ba thế Giáp Bại và nhấn mạnh vai trò của Hóa Kỵ tại Mệnh cùng hung sát. Ngoài ra, đoạn Thông Huyền Phú (w1_tongyuan_H dòng 17 đến 19) cũng chép Kiếp Không giáp Mệnh là bại cục, nhưng phần chú giải ví dụ trong bản khắc Minh lại ghi Không ở cung Hợi khi Mệnh ở Hợi (thay vì cung Tuất kề bên) — sai khác bản in cổ này được ghi nhận minh bạch và không tự động sửa ngầm. Toàn bộ phần diễn giải này tuân thủ quy định không dùng văn bản Tân Biên."
+        },
+        {
+          "op": "replace",
+          "path": "/candidates/0/editorial/detailVi",
+          "value": "Đoạn Thập Tứ Đẳng Quyết (bản sao AI đơn lượt w1_shisi_A dòng 30 đến 34, đã đối chiếu cùng bản đọc độc lập w1_shisi_B) chép rõ ba thế Giáp Bại và nhấn mạnh vai trò của Hóa Kỵ tại Mệnh cùng hung sát. Ngoài ra, quyển năm mục Luận chư tinh đồng vị viên (w1_tongyuan_H dòng 17 đến 19, phần Kiếp Không) cũng chép Kiếp Không giáp Mệnh là bại cục, nhưng phần chú giải ví dụ trong bản khắc Minh lại ghi Không ở cung Hợi khi Mệnh ở Hợi (thay vì cung Tuất kề bên) — sai khác bản in cổ này được ghi nhận minh bạch và không tự động sửa ngầm. Toàn bộ phần diễn giải này tuân thủ quy định không dùng văn bản Tân Biên."
+        },
+        {
+          "op": "test",
+          "path": "/candidates/0/sentenceMap/4/sha256",
+          "value": "11baecf97c0e1273a245ef297935cb542dc0c1fa343f00e5821c07a6a75be033"
+        },
+        {
+          "op": "replace",
+          "path": "/candidates/0/sentenceMap/4/sha256",
+          "value": "b306b97db11c824c2a1062519f322f98a00e1554363666f308de617dc3cb311a"
+        }
+      ]
+    },
+    {
+      "targetPath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates-wave4/kinh-da-giap-menh/candidate.authored.json",
+      "targetBeforeLfSha256": "2fb0b8dfbfeabd72b066d19240be3f977896bb885ab9df77bd9d4159d620c832",
+      "defectIds": [
+        "BUG-4:MISATTRIBUTION_COMBO_58"
+      ],
+      "rfc6902Patch": [
+        {
+          "op": "test",
+          "path": "/sources/1/role",
+          "value": "comparative W1 Thông Huyền Phú Kình Đà Giáp Kỵ verse (Dương Đà giáp kỵ vi bại cục)"
+        },
+        {
+          "op": "replace",
+          "path": "/sources/1/role",
+          "value": "comparative W1 Tử Vi Đẩu Số Toàn Thư quyển 5 mục Luận chư tinh đồng vị viên (Kình Dương) verse (Dương Đà giáp kỵ vi bại cục)"
+        },
+        {
+          "op": "test",
+          "path": "/candidates/0/editorial/detailVi",
+          "value": "Bản chép độc lập thứ hai của mục Thập Tứ Đẳng Quyết (w1_shisi_B dòng 26 đến 30) xác nhận cả vế Giáp Bại khi đi cùng Hóa Kỵ lẫn vế ngoại lệ khi Lộc Tồn miếu vượng gặp cát tinh. Bản Thông Huyền Phú (w1_tongyuan_E dòng 138) cũng nhấn mạnh thế Kình Đà kẹp Mệnh có sao Kỵ là bại cục. Vì lý do cấu trúc mọi cung có Kình Đà kẹp đều chứa Lộc Tồn ở giữa, việc tách riêng vế Hóa Kỵ và vế Lộc Tồn miếu vượng gặp cát tinh là bắt buộc để không đánh đồng mọi lá số Lộc Tồn thủ Mệnh. Nội dung này sử dụng thuần nguồn bản Minh và không trích bất kỳ câu chữ nào từ Tân Biên."
+        },
+        {
+          "op": "replace",
+          "path": "/candidates/0/editorial/detailVi",
+          "value": "Bản chép độc lập thứ hai của mục Thập Tứ Đẳng Quyết (w1_shisi_B dòng 26 đến 30) xác nhận cả vế Giáp Bại khi đi cùng Hóa Kỵ lẫn vế ngoại lệ khi Lộc Tồn miếu vượng gặp cát tinh. Quyển năm mục Luận chư tinh đồng vị viên (w1_tongyuan_E dòng 138, phần Kình Dương) cũng nhấn mạnh thế Kình Đà kẹp Mệnh có sao Kỵ là bại cục. Vì lý do cấu trúc mọi cung có Kình Đà kẹp đều chứa Lộc Tồn ở giữa, việc tách riêng vế Hóa Kỵ và vế Lộc Tồn miếu vượng gặp cát tinh là bắt buộc để không đánh đồng mọi lá số Lộc Tồn thủ Mệnh. Nội dung này sử dụng thuần nguồn bản Minh và không trích bất kỳ câu chữ nào từ Tân Biên."
+        },
+        {
+          "op": "test",
+          "path": "/candidates/0/sentenceMap/4/sha256",
+          "value": "7f70e61989682efaf4f9d9f35933af5d0bedad7324041f7e477fd05ecdb0e34a"
+        },
+        {
+          "op": "replace",
+          "path": "/candidates/0/sentenceMap/4/sha256",
+          "value": "ffe632c16b6f4c69aeeb913eafd51269c6e32a910586b5d3977891f887d741c7"
+        }
+      ]
+    },
+    {
+      "targetPath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/nhat-nguyet-giap-tai/candidate.authored.json",
+      "targetBeforeLfSha256": "c76a3b60701f5dd7673f4cd4a6d75adf8a3d938b379419dea8a6bfbaf4dc1940",
+      "defectIds": [
+        "BUG-3B:DINGFU_02_UNCITED_W1_TONGYUAN_D_137"
+      ],
+      "rfc6902Patch": [
+        {
+          "op": "add",
+          "path": "/sources/-",
+          "value": {
+            "id": "W1-TONGYUAN-D-137",
+            "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+            "startLine": 137,
+            "endLine": 137,
+            "sha256": "9b0eedadd0dbe194893252956c212996b70e09f636599b4a417eea2dc0b78245",
+            "fullFileSha256": "61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e",
+            "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+            "original": "7 日月夾命夾財加吉曜不權則富〔加羊陀沖守宜僧道〕",
+            "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, quyển 5 bản Minh khắc, mục Luận chư tinh đồng vị viên — Thái Âm: Nhật Nguyệt giáp Mệnh giáp Tài gia cát diệu bất quyền tắc phú, tiểu chú gia Dương Đà xung thủ nghi tăng đạo)",
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED"
+          }
+        },
+        {
+          "op": "test",
+          "path": "/candidates/0/editorial/paragraphs/0",
+          "value": "Theo mục Định Phú Cục, quyển một Thái Vi Phú và quyển năm mục Luận chư tinh đồng vị viên (tiểu mục Tài Bạch) trong Tử Vi Đẩu Số Toàn Thư, khi Vũ Khúc tọa thủ tại cung Mệnh hoặc cung Tài Bạch và có Thái Dương cùng Thái Âm chia nhau giáp ở hai cung liền kề thì thành cách Nhật Nguyệt Giáp Tài, được xếp vào nhóm phú cách; Thái Vi Phú và tiểu mục Tài Bạch đều ghi không nắm quyền thì cũng giàu có (với chú thích gia tăng cát diệu ở quyển năm)."
+        },
+        {
+          "op": "replace",
+          "path": "/candidates/0/editorial/paragraphs/0",
+          "value": "Theo mục Định Phú Cục, quyển một Thái Vi Phú và quyển năm mục Luận chư tinh đồng vị viên (tiểu mục Tài Bạch và phần Thái Âm) trong Tử Vi Đẩu Số Toàn Thư, khi Vũ Khúc tọa thủ tại cung Mệnh hoặc cung Tài Bạch và có Thái Dương cùng Thái Âm chia nhau giáp ở hai cung liền kề thì thành cách Nhật Nguyệt Giáp Tài, được xếp vào nhóm phú cách; Thái Vi Phú và quyển năm đều ghi khi thêm cát diệu thì không nắm quyền cũng giàu có, riêng tiểu chú phần Thái Âm quyển năm còn ghi rõ nếu thêm Kình Dương và Đà La xung chiếu hoặc đồng thủ thì cổ thư cho là hợp lối sống tăng đạo."
+        },
+        {
+          "op": "test",
+          "path": "/candidates/0/editorial/exclusionVi",
+          "value": "Các đoạn nguồn Định Phú Cục, Thái Vi Phú và quyển năm mục Luận chư tinh đồng vị viên (tiểu mục Tài Bạch) không ghi điều kiện phá cách riêng hay ngoại lệ miễn trừ; cụm gia cát diệu ở quyển năm giữ nguyên là ngữ cảnh gia tăng cát lợi chưa đóng thành tập sao cố định."
+        },
+        {
+          "op": "replace",
+          "path": "/candidates/0/editorial/exclusionVi",
+          "value": "Các đoạn Định Phú Cục, Thái Vi Phú và tiểu mục Tài Bạch quyển năm không ghi điều kiện phá cách riêng; tuy nhiên tiểu chú tại phần Thái Âm quyển năm mục Luận chư tinh đồng vị viên (dòng 137) ghi rõ biến thể bất lợi khi thêm Kình Dương và Đà La xung chiếu hoặc đồng thủ thì hợp lối sống xuất gia tăng đạo. Điều kiện Kình Đà xung thủ này hiện được ghi nhận trung thực trong phần diễn giải cổ văn và chưa được mã hóa thành bộ lọc tự động; cụm gia cát diệu vẫn giữ nguyên là ngữ cảnh mở chưa đóng thành tập sao cố định."
+        },
+        {
+          "op": "test",
+          "path": "/candidates/0/editorial/cautionVi",
+          "value": "Đây là lời phân loại phú cách theo mục Định Phú Cục trong Tử Vi Đẩu Số Toàn Thư, hoàn toàn không phải lời khẳng định hay dự báo chắc chắn về tài sản hay quyền lực của một cá nhân cụ thể."
+        },
+        {
+          "op": "replace",
+          "path": "/candidates/0/editorial/cautionVi",
+          "value": "Đây là lời phân loại phú cách cùng tiểu chú bất lợi tương ứng trong Tử Vi Đẩu Số Toàn Thư, hoàn toàn không phải lời khẳng định hay dự báo chắc chắn về tài sản, quyền lực hay đường tu hành của một cá nhân cụ thể."
+        },
+        {
+          "op": "test",
+          "path": "/candidates/0/editorial/detailVi",
+          "value": "Nguyên văn mục Định Phú Cục định nghĩa Nhật Nguyệt Giáp Tài là Vũ Khúc (tài tinh) thủ cung Mệnh có Thái Dương và Thái Âm giáp hai bên, và ghi rõ đóng tại cung Tài Bạch cũng luận như vậy. Cùng bộ Toàn Thư bản Minh khắc, quyển một Thái Vi Phú khen không quyền thì phú, còn quyển năm mục Luận chư tinh đồng vị viên ở tiểu mục Tài Bạch (tương ứng quyển ba bản Thanh) thêm vế gia cát diệu và nêu ví dụ Thiên Phủ ở Tài Bạch tại Mùi. Việc sửa chính xác xuất xứ quyển năm và Thái Vi Phú cùng cụm cát diệu mở giữ trung thực tuyệt đối với văn bản nguồn."
+        },
+        {
+          "op": "replace",
+          "path": "/candidates/0/editorial/detailVi",
+          "value": "Nguyên văn mục Định Phú Cục định nghĩa Nhật Nguyệt Giáp Tài là Vũ Khúc (tài tinh) thủ cung Mệnh có Thái Dương và Thái Âm giáp hai bên, và ghi rõ đóng tại cung Tài Bạch cũng luận như vậy. Cùng bộ Toàn Thư bản Minh khắc, quyển một Thái Vi Phú khen không quyền thì phú; quyển năm mục Luận chư tinh đồng vị viên tại tiểu mục Tài Bạch (tương ứng quyển ba bản Thanh) thêm vế gia cát diệu và nêu ví dụ Thiên Phủ ở Tài Bạch tại Mùi; đồng thời quyển năm ở phần Thái Âm (tệp w1_tongyuan_D dòng 137) chép song hành câu Nhật Nguyệt giáp Mệnh giáp Tài gia cát diệu bất quyền tắc phú kèm tiểu chú bất lợi khi gặp Kình Dương và Đà La xung hoặc đồng thủ thì nghi tăng đạo. Việc trích dẫn đầy đủ cả hai vế thuận nghịch giữ trung thực nguyên nghĩa cổ thư."
+        },
+        {
+          "op": "test",
+          "path": "/candidates/0/editorial/attributionVi",
+          "value": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn Minh khắc, quyển 1 Thái Vi Phú, quyển 2 Định Phú Cục và quyển 5 mục Luận chư tinh đồng vị viên — tiểu mục Tài Bạch, cách Nhật Nguyệt Giáp Tài)."
+        },
+        {
+          "op": "replace",
+          "path": "/candidates/0/editorial/attributionVi",
+          "value": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn Minh khắc, quyển 1 Thái Vi Phú, quyển 2 Định Phú Cục và quyển 5 mục Luận chư tinh đồng vị viên — phần Thái Âm và tiểu mục Tài Bạch, cách Nhật Nguyệt Giáp Tài)."
+        },
+        {
+          "op": "test",
+          "path": "/candidates/0/sentenceMap/0/sha256",
+          "value": "1286100aba502d86ea1d3355dc801991bb4bab327965222228b0f6d330a76e7a"
+        },
+        {
+          "op": "replace",
+          "path": "/candidates/0/sentenceMap/0/sha256",
+          "value": "1c668b29db44542b106180ab244ae18f78571d8203e189c2b8a5a233e37c7da8"
+        },
+        {
+          "op": "test",
+          "path": "/candidates/0/sentenceMap/0/sourceIds",
+          "value": [
+            "W1-DINGJU-C-29",
+            "W1-TAIWEI-G-210",
+            "W1-TONGYUAN-H-53"
+          ]
+        },
+        {
+          "op": "replace",
+          "path": "/candidates/0/sentenceMap/0/sourceIds",
+          "value": [
+            "W1-DINGJU-C-29",
+            "W1-TAIWEI-G-210",
+            "W1-TONGYUAN-H-53",
+            "W1-TONGYUAN-D-137"
+          ]
+        },
+        {
+          "op": "test",
+          "path": "/candidates/0/sentenceMap/2/sha256",
+          "value": "fec5fb5e3f32cd845e8dcf74ef23d238d35ab1685680e8ec6b6d9ca8591d5f4b"
+        },
+        {
+          "op": "replace",
+          "path": "/candidates/0/sentenceMap/2/sha256",
+          "value": "b561101b1f486e292d43002493b683c198f7f5459d4204bd64b521905b33ac26"
+        },
+        {
+          "op": "test",
+          "path": "/candidates/0/sentenceMap/2/sourceIds",
+          "value": [
+            "W1-DINGJU-C-29",
+            "W1-TONGYUAN-H-53"
+          ]
+        },
+        {
+          "op": "replace",
+          "path": "/candidates/0/sentenceMap/2/sourceIds",
+          "value": [
+            "W1-DINGJU-C-29",
+            "W1-TONGYUAN-H-53",
+            "W1-TONGYUAN-D-137"
+          ]
+        },
+        {
+          "op": "test",
+          "path": "/candidates/0/sentenceMap/3/sha256",
+          "value": "ac5bddcf7d8b58743b3b514582f9fe6a9ec865f6c4fb80210234293901b9a7a0"
+        },
+        {
+          "op": "replace",
+          "path": "/candidates/0/sentenceMap/3/sha256",
+          "value": "c7488c68dc384783ec3afc072b5937aa2acdbaf5ea584e1f5d731341dca6893c"
+        },
+        {
+          "op": "test",
+          "path": "/candidates/0/sentenceMap/3/sourceIds",
+          "value": [
+            "W1-DINGJU-C-29",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "op": "replace",
+          "path": "/candidates/0/sentenceMap/3/sourceIds",
+          "value": [
+            "W1-DINGJU-C-29",
+            "W1-TONGYUAN-D-137",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "op": "test",
+          "path": "/candidates/0/sentenceMap/4/sha256",
+          "value": "e4acb482190745971659e6473d62f32a0eb8ed4ce12cecd12b1db06490c44813"
+        },
+        {
+          "op": "replace",
+          "path": "/candidates/0/sentenceMap/4/sha256",
+          "value": "0370e4ad93238abb6ce8ef310460957bb3fdf6886a23823f9761bc27688613b6"
+        },
+        {
+          "op": "test",
+          "path": "/candidates/0/sentenceMap/4/sourceIds",
+          "value": [
+            "W1-DINGJU-C-29",
+            "W1-TAIWEI-G-210",
+            "W1-TONGYUAN-H-53"
+          ]
+        },
+        {
+          "op": "replace",
+          "path": "/candidates/0/sentenceMap/4/sourceIds",
+          "value": [
+            "W1-DINGJU-C-29",
+            "W1-TAIWEI-G-210",
+            "W1-TONGYUAN-H-53",
+            "W1-TONGYUAN-D-137"
+          ]
+        },
+        {
+          "op": "test",
+          "path": "/candidates/0/sentenceMap/6/sha256",
+          "value": "da2be64a190e99606f4a73d2224838e31df56b0f4c81736c6616ea1632e1db1d"
+        },
+        {
+          "op": "replace",
+          "path": "/candidates/0/sentenceMap/6/sha256",
+          "value": "c463c677b706e84004ce57f272872492162981c4d94596af5e4227d1056da867"
+        },
+        {
+          "op": "test",
+          "path": "/candidates/0/sentenceMap/6/sourceIds",
+          "value": [
+            "W1-DINGJU-C-29",
+            "W1-TAIWEI-G-210",
+            "W1-TONGYUAN-H-53"
+          ]
+        },
+        {
+          "op": "replace",
+          "path": "/candidates/0/sentenceMap/6/sourceIds",
+          "value": [
+            "W1-DINGJU-C-29",
+            "W1-TAIWEI-G-210",
+            "W1-TONGYUAN-H-53",
+            "W1-TONGYUAN-D-137"
+          ]
+        }
+      ]
+    },
+    {
+      "targetPath": "docs/engineering/release-preparation/formation-completion-2026-12/bucket-c-blocker-closure-plan/bucket-c-blocker-closure-plan.v1.json",
+      "targetBeforeLfSha256": "1fab188aacc4e21c0420cd3eb2e9a718462bfdfe2013609ec459a4536ed31c44",
+      "defectIds": [
+        "BUG-4:MISATTRIBUTION_BUCKET_C_PLAN"
+      ],
+      "rfc6902Patch": [
+        {
+          "op": "test",
+          "path": "/families/0/formations/8/specialForensicAudit/verbatimMingW1Evidence/2/note",
+          "value": "Thông Huyền Phú 劫空夾命為敗局 (discloses Ming print commentary anomaly 空在亥宮 vs 戌 flank for Mệnh at Hợi)."
+        },
+        {
+          "op": "replace",
+          "path": "/families/0/formations/8/specialForensicAudit/verbatimMingW1Evidence/2/note",
+          "value": "Quyển 5 Luận chư tinh đồng vị viên (Kiếp Không): 劫空夾命為敗局 (discloses Ming print commentary anomaly 空在亥宮 vs 戌 flank for Mệnh at Hợi)."
+        },
+        {
+          "op": "test",
+          "path": "/families/0/formations/9/specialForensicAudit/verbatimMingW1Evidence/2/note",
+          "value": "Thông Huyền Phú: 羊陀夾忌為敗局 (flanking Lộc Tồn + Hóa Kỵ in Mệnh)."
+        },
+        {
+          "op": "replace",
+          "path": "/families/0/formations/9/specialForensicAudit/verbatimMingW1Evidence/2/note",
+          "value": "Quyển 5 Luận chư tinh đồng vị viên (Kình Dương): 羊陀夾忌為敗局 (flanking Lộc Tồn + Hóa Kỵ in Mệnh)."
+        },
+        {
+          "op": "test",
+          "path": "/targetedForensicAudits/combo_57/verbatimMingW1Evidence/2/note",
+          "value": "Thông Huyền Phú 劫空夾命為敗局 (discloses Ming print commentary anomaly 空在亥宮 vs 戌 flank for Mệnh at Hợi)."
+        },
+        {
+          "op": "replace",
+          "path": "/targetedForensicAudits/combo_57/verbatimMingW1Evidence/2/note",
+          "value": "Quyển 5 Luận chư tinh đồng vị viên (Kiếp Không): 劫空夾命為敗局 (discloses Ming print commentary anomaly 空在亥宮 vs 戌 flank for Mệnh at Hợi)."
+        },
+        {
+          "op": "test",
+          "path": "/targetedForensicAudits/combo_58/verbatimMingW1Evidence/2/note",
+          "value": "Thông Huyền Phú: 羊陀夾忌為敗局 (flanking Lộc Tồn + Hóa Kỵ in Mệnh)."
+        },
+        {
+          "op": "replace",
+          "path": "/targetedForensicAudits/combo_58/verbatimMingW1Evidence/2/note",
+          "value": "Quyển 5 Luận chư tinh đồng vị viên (Kình Dương): 羊陀夾忌為敗局 (flanking Lộc Tồn + Hóa Kỵ in Mệnh)."
+        }
+      ]
+    },
+    {
+      "targetPath": "docs/engineering/release-preparation/phase5c-domain-editorial-and-lifecycle/lifecycle-deep-semantics.v1.json",
+      "targetBeforeLfSha256": "0a3ac5bc30adf7c5e8aad13577385e8edeaeb34c7886b820ab924532d64fb29f",
+      "defectIds": [
+        "BUG-4:A92_VS_B88_NOTE_ERROR"
+      ],
+      "rfc6902Patch": [
+        {
+          "op": "test",
+          "path": "/entries/8/phaCach/rule",
+          "value": "w1_tongyuan_E:77 ghi rõ Bính Mậu chủ khốn (thêm rằng năm Bính an Kình Dương ngay tại Ngọ), còn w1_shisi_A:90-92 nêu tổ hợp Khoa/Quyền/Lộc (Lưu ý bản A:92 bỏ chữ Quyền so với bản B và E:77)."
+        },
+        {
+          "op": "replace",
+          "path": "/entries/8/phaCach/rule",
+          "value": "w1_tongyuan_E:77 (quyển 5 Luận chư tinh đồng vị viên) ghi rõ Bính Mậu chủ khốn (thêm rằng năm Bính an Kình Dương ngay tại Ngọ) và tổ hợp Khoa/Quyền/Lộc (科權祿), còn quyển 2 Thập Tứ Đẳng Quyết ở cả bản đọc A:92 và bản đọc B:88 đều chỉ ghi Khoa/Lộc (科祿, không có chữ Quyền)."
+        }
+      ]
+    }
+  ],
+  "extraMarkdownCorrection": {
+    "targetPath": "docs/engineering/release-preparation/formation-completion-2026-12/bucket-c-blocker-closure-plan/README.md",
+    "targetBeforeLfSha256": "1a063f6a47b512202d63cfe3a386f4598185b2c67e133718579bc70fe1beb627",
+    "line": 30,
+    "oldLine": "  - [w1_tongyuan_H.txt:17-19,27,39](../../../../knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt#L17-L39) (*Thông Huyền Phú* for `combo_57`) and [w1_tongyuan_E.txt:138](../../../../knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt#L138) (*Thông Huyền Phú* for `combo_58`, `羊陀夾忌為敗局`) corroborate the Ming `W1` definitions.",
+    "newLine": "  - [w1_tongyuan_H.txt:17-19,27,39](../../../../knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt#L17-L39) (Quyển 5 *Luận chư tinh đồng vị viên* — *Kiếp Không* for `combo_57`) and [w1_tongyuan_E.txt:138](../../../../knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt#L138) (Quyển 5 *Luận chư tinh đồng vị viên* — *Kình Dương* for `combo_58`, `羊陀夾忌為敗局`) corroborate the Ming `W1` definitions."
+  },
+  "advisoryNotes": [
+    "dinggui-01 already cites W1-TONGYUAN-D-137 in sources[2]/sentenceMap; check whether 〔加羊陀沖守宜僧道〕 should also be surfaced in dinggui-01 exclusionVi/detailVi in the subsequent governed authoring PR.",
+    "Review whether dingfu-02 polarity label should remain FAVOURABLE or shift to MIXED_CONDITIONAL once W1-TONGYUAN-D-137 adverse commentary is integrated."
+  ]
+}

@@ -1,0 +1,1006 @@
+{
+  "schema": "b3.phase5d1-ws3-major5-classical-research/1",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "ownerAuthorized": false,
+  "releaseAuthorized": false,
+  "isPermissionToPublish": false,
+  "claimedReleasedDelta": 0,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "winner": null,
+  "netting": false,
+  "scoring": "NONE",
+  "baseOriginMainSha": "0dd9ba838ad013291384ea3d84c1ee8e3675185d",
+  "readOnlyDependencyPr": 1108,
+  "readOnlyDependencyPrSha": "0ed4b10d6f0044524eba8f38940eebd8ede68bde",
+  "branch": "anti1/phase5d1-editorial-evidence-recovery",
+  "researcherSessionId": "4b53b770-51c3-4cb1-8b3c-63cd57d6f292",
+  "independentVerifierSessionId": "aec0bde6-ffe9-413d-9484-ba301ccc91fd",
+  "independentVerifierVerdict": "VERIFIED",
+  "summaryCounts": {
+    "totalCells": 5,
+    "keepDerivedNoNewDirectSource": 2,
+    "candidateJ1ContractRequired": 3,
+    "readyForAuthoringToday": 0,
+    "reciprocalJ2PairsAlreadyReleased": "6/12",
+    "liveWitnessesVerified": 18
+  },
+  "mathematicalTheoremsVerified": {
+    "thienLuongThaiDuong": "dist in {0,2,4,6,8,10}; 6/6 (100%) solo thien_luong placements have thai_duong in TPTC (4/6 tam_hop, 2/6 opposite).",
+    "thatSatLiemTrinh": "Solo that_sat meets liem_trinh in TPTC ONLY at Thìn/Tuất (2/6, both opposite dist=6; 0/6 tam_hop).",
+    "thamLangCuMonYangTuoAmSat": "branch(cu_mon)-branch(tham_lang) ≡ +1 mod 12 (0/518,400 in TPTC); dist(kinh_duong,da_la)=2 (0/518,400 same_palace); 陰煞 absent from 99-star starCatalog.js."
+  },
+  "verifierNotesIncorporated": [
+    "DISC-WS3-01",
+    "DISC-WS3-02",
+    "DISC-WS3-03",
+    "NOTE-WS3-04"
+  ],
+  "cells": [
+    {
+      "cell": "that_sat:tai_bach",
+      "unitId": "P2:that_sat:tai_bach:1",
+      "currentRuleBasis": "derived_rule",
+      "evidenceClass": "NO_STANDALONE_CLASSICAL_CLAUSE",
+      "recommendation": "KEEP_DERIVED_NO_NEW_DIRECT_SOURCE",
+      "readyForAuthoringToday": false,
+      "committedLocalPrimaryWitness": false,
+      "reciprocalJ2Lines": [
+        {
+          "line": 635,
+          "hostStar": "tu_vi",
+          "releasedUnit": null,
+          "verbatimSha256": "d1e0b4b557ff6d2eda12f85511e3e0f036ab3c02ac8d59c2c8d9abad591edc17",
+          "polarity": "favourable_conditional"
+        },
+        {
+          "line": 639,
+          "hostStar": "vu_khuc",
+          "releasedUnit": "P2:vu_khuc:tai_bach:1",
+          "verbatimSha256": "65da744973db91ba81746ae5eca1d8a34585b9775ea909fecc3469aab6f33ad4",
+          "polarity": "mixed_with_malefic_void_tail"
+        },
+        {
+          "line": 642,
+          "hostStar": "liem_trinh",
+          "releasedUnit": null,
+          "verbatimSha256": "25702aa8c1d8fc690900971fc7251f910fee1d06ae5b34d5a5beda6c129368ee",
+          "polarity": "mixed_with_litigation_loss_tail"
+        }
+      ],
+      "governingRoleNote": "governsPalaceIds: [] (J2:79, 349 assign no governing role over tai_bach).",
+      "inertExplicitPredicateAst": null,
+      "openGates": [
+        "SOURCE:NO_ENTRY_IN_J1_J2_J3_AND_W1_J4"
+      ],
+      "witnesses": [
+        {
+          "role": "POSITIVE_SOLO_DERIVED",
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1970,
+            "month": 1,
+            "day": 4,
+            "hour": 0,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "canChiYear": "Kỷ Dậu",
+          "targetPalace": {
+            "functionId": "tai_bach",
+            "branchId": 9,
+            "branchName": "Thân",
+            "majors": [
+              "that_sat"
+            ],
+            "allStars": [
+              "phuc_binh",
+              "that_sat",
+              "thien_tru",
+              "thien_viet",
+              "truc_phu"
+            ],
+            "isTuan": false,
+            "isTriet": true
+          }
+        },
+        {
+          "role": "POSITIVE_COHOST_VU_KHUC",
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1974,
+            "month": 1,
+            "day": 1,
+            "hour": 0,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "canChiYear": "Quý Sửu",
+          "targetPalace": {
+            "functionId": "tai_bach",
+            "branchId": 10,
+            "branchName": "Dậu",
+            "majors": [
+              "that_sat",
+              "vu_khuc"
+            ],
+            "allStars": [
+              "bach_ho",
+              "giai_than",
+              "phuong_cac",
+              "that_sat",
+              "thien_quy",
+              "tieu_hao",
+              "vu_khuc"
+            ],
+            "isTuan": false,
+            "isTriet": false
+          }
+        },
+        {
+          "role": "NEGATIVE_ABSENT",
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1970,
+            "month": 1,
+            "day": 1,
+            "hour": 0,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "canChiYear": "Kỷ Dậu",
+          "targetPalace": {
+            "functionId": "tai_bach",
+            "branchId": 9,
+            "branchName": "Thân",
+            "majors": [
+              "thien_dong",
+              "thien_luong"
+            ],
+            "allStars": [
+              "an_quang",
+              "hoa_khoa",
+              "phuc_binh",
+              "thien_dong",
+              "thien_luong",
+              "thien_tru",
+              "thien_viet",
+              "truc_phu"
+            ],
+            "isTuan": false,
+            "isTriet": true
+          },
+          "note": "Verifier correction DISC-WS3-01: that_sat is in tu_tuc @ Dậu (co-hosting vu_khuc), while menh @ Tí holds thien_co."
+        }
+      ]
+    },
+    {
+      "cell": "thien_luong:phuc_duc",
+      "unitId": "P2:thien_luong:phuc_duc:1",
+      "currentRuleBasis": "derived_rule",
+      "evidenceClass": "NO_STANDALONE_CLASSICAL_CLAUSE",
+      "recommendation": "KEEP_DERIVED_NO_NEW_DIRECT_SOURCE",
+      "readyForAuthoringToday": false,
+      "committedLocalPrimaryWitness": false,
+      "reciprocalJ2Lines": [
+        {
+          "line": 791,
+          "hostStar": "thien_co",
+          "releasedUnit": "P2:thien_co:phuc_duc:1",
+          "verbatimSha256": "4f88f899563c41f21430fb4f6a5240e754a9683f65327833fe0eb9ac3ee16294",
+          "polarity": "favourable_with_malefic_tail"
+        },
+        {
+          "line": 792,
+          "hostStar": "thai_duong",
+          "releasedUnit": null,
+          "verbatimSha256": "54326aa1572cd78e040eb37abd6bfdf9cbf3cfb52b4934a2cd7320e4522da482",
+          "continuationLine": 793,
+          "continuationSha256": "ebfdf2461e702af835baa05e011127eebe458c025bd97c319aea90c1b2529cf2",
+          "polarity": "favourable_with_female_and_malefic_tail"
+        },
+        {
+          "line": 796,
+          "hostStar": "thien_dong",
+          "releasedUnit": "P2:thien_dong:phuc_duc:1",
+          "verbatimSha256": "d0ef3ada30bc2f7c5a9ec33e3d94ad295a05ba621db929c8812b11cffe711798",
+          "polarity": "favourable"
+        }
+      ],
+      "governingRoleNote": "司壽/化蔭 general nature; 福德主 is thien_dong (J2:201). J1 逢太陽於福德三合 is syntactically Mệnh-anchored/cross-palace; mathematical theorem proves 6/6 (100%) solo TL orbits have TD in TPTC.",
+      "inertExplicitPredicateAst": null,
+      "openGates": [
+        "SOURCE:NO_ENTRY_IN_J2_J3_W1_J4",
+        "OPEN:J1_THIEN_LUONG_PHUC_DUC_ANCHOR"
+      ],
+      "witnesses": [
+        {
+          "role": "POSITIVE_SOLO_TD_TRINE",
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1970,
+            "month": 1,
+            "day": 10,
+            "hour": 16,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "canChiYear": "Kỷ Dậu",
+          "targetPalace": {
+            "functionId": "phuc_duc",
+            "branchId": 8,
+            "branchName": "Mùi",
+            "majors": [
+              "thien_luong"
+            ],
+            "allStars": [
+              "dia_kiep",
+              "dieu_khach",
+              "hoa_khoa",
+              "hoa_tinh",
+              "kinh_duong",
+              "qua_tu",
+              "quan_phu_1ee7",
+              "thien_giai",
+              "thien_luong"
+            ],
+            "isTuan": false,
+            "isTriet": false
+          }
+        },
+        {
+          "role": "POSITIVE_COHOST_THAI_DUONG",
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1970,
+            "month": 7,
+            "day": 4,
+            "hour": 12,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "canChiYear": "Canh Tuất",
+          "targetPalace": {
+            "functionId": "phuc_duc",
+            "branchId": 4,
+            "branchName": "Mão",
+            "majors": [
+              "thai_duong",
+              "thien_luong"
+            ],
+            "allStars": [
+              "dao_hoa",
+              "hi_than",
+              "hoa_loc",
+              "nguyet_duc",
+              "thai_duong",
+              "thien_luong",
+              "tu_phu"
+            ],
+            "isTuan": true,
+            "isTriet": false
+          }
+        },
+        {
+          "role": "NEGATIVE_ABSENT",
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1970,
+            "month": 1,
+            "day": 1,
+            "hour": 0,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "canChiYear": "Kỷ Dậu",
+          "targetPalace": {
+            "functionId": "phuc_duc",
+            "branchId": 3,
+            "branchName": "Dần",
+            "majors": [],
+            "allStars": [
+              "kiep_sat",
+              "nguyet_duc",
+              "phong_cao",
+              "quoc_an",
+              "ta_phu",
+              "thien_phuc",
+              "tu_phu",
+              "tuong_quan"
+            ],
+            "isTuan": true,
+            "isTriet": false
+          }
+        }
+      ]
+    },
+    {
+      "cell": "that_sat:dien_trach",
+      "unitId": "P2:that_sat:dien_trach:1",
+      "currentRuleBasis": "derived_rule",
+      "evidenceClass": "J1_STAR_MONOGRAPH_PALACE_CLAUSE",
+      "recommendation": "CANDIDATE_J1_CONTRACT_REQUIRED",
+      "readyForAuthoringToday": false,
+      "committedLocalPrimaryWitness": true,
+      "j1PrimarySpan": {
+        "file": "docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt",
+        "line": 3,
+        "lineLfSha256": "27e1c9b3b3562251197db8c6cf286a24a59da9ef76ed7bdf2ebd375b8f874ecc",
+        "clauseVerbatim": "會刑囚於田宅、父母，刑傷父母，產業難留。",
+        "clauseSha256": "1396d2211c2f27f57d40b9cc99ec5005ed30796036a367343db75164f2b83d45",
+        "polarity": "unfavourable",
+        "domains": [
+          "PROPERTY",
+          "KIN"
+        ]
+      },
+      "reciprocalJ2Lines": [
+        {
+          "line": 770,
+          "hostStar": "vu_khuc",
+          "releasedUnit": "P2:vu_khuc:dien_trach:1",
+          "verbatimSha256": "14c6eb24c6adb0c7c81822623525f17f52923cf7375a8c9d8bde0bc53c35c5b9",
+          "polarity": "unfavourable_cohost"
+        },
+        {
+          "line": 772,
+          "hostStar": "liem_trinh",
+          "releasedUnit": "P2:liem_trinh:dien_trach:1",
+          "verbatimSha256": "eb6ed8f4237ca9913a31ea0e7505dacd32aef30868a61d363d0c246f4ecc2c0a",
+          "polarity": "favourable_自置_conflicts_with_J1_at_Suu_Mui"
+        }
+      ],
+      "inertExplicitPredicateAst": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "dien_trach",
+            "starId": "that_sat"
+          },
+          {
+            "op": "tam_phuong_tu_chinh",
+            "target": "dien_trach",
+            "starIds": [
+              "liem_trinh"
+            ]
+          },
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "dien_trach",
+                "starIds": [
+                  "thien_hinh"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "dien_trach",
+                "starIds": [
+                  "kinh_duong"
+                ]
+              }
+            ]
+          },
+          {
+            "op": "unresolved",
+            "operand": "formation"
+          }
+        ]
+      },
+      "openGates": [
+        "OD-CT13-06_OPTION_B",
+        "OPEN:XING_QIU_IDENTITY",
+        "OPEN:J1_COUPLET_PALACE_SCOPE",
+        "GATE-RIGHTS-WIKISOURCE-02",
+        "GATE-PLATE-NAJ-03"
+      ],
+      "witnesses": [
+        {
+          "role": "CANDIDATE_POS_VARIANT_A_THIEN_HINH",
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1970,
+            "month": 9,
+            "day": 16,
+            "hour": 16,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "canChiYear": "Canh Tuất",
+          "targetPalace": {
+            "functionId": "dien_trach",
+            "branchId": 5,
+            "branchName": "Thìn",
+            "majors": [
+              "that_sat"
+            ],
+            "allStars": [
+              "an_quang",
+              "benh_phu",
+              "quoc_an",
+              "that_sat",
+              "thien_hinh",
+              "thien_hu",
+              "thien_la",
+              "tue_pha"
+            ],
+            "isTuan": false,
+            "isTriet": false
+          }
+        },
+        {
+          "role": "DISCRIMINATOR_VARIANT_B_KINH_DUONG",
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1971,
+            "month": 7,
+            "day": 22,
+            "hour": 12,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "canChiYear": "Tân Hợi",
+          "targetPalace": {
+            "functionId": "dien_trach",
+            "branchId": 5,
+            "branchName": "Thìn",
+            "majors": [
+              "that_sat"
+            ],
+            "allStars": [
+              "hoa_ky",
+              "hong_loan",
+              "linh_tinh",
+              "nguyet_duc",
+              "tau_thu",
+              "that_sat",
+              "thien_la",
+              "tu_phu",
+              "van_xuong"
+            ],
+            "isTuan": false,
+            "isTriet": true
+          }
+        },
+        {
+          "role": "CONFLICT_J1_VS_J2_772_SUU_MUI",
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1970,
+            "month": 7,
+            "day": 1,
+            "hour": 16,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "canChiYear": "Canh Tuất",
+          "targetPalace": {
+            "functionId": "dien_trach",
+            "branchId": 2,
+            "branchName": "Sửu",
+            "majors": [
+              "liem_trinh",
+              "that_sat"
+            ],
+            "allStars": [
+              "duong_phu",
+              "liem_trinh",
+              "pha_toai",
+              "tau_thu",
+              "that_sat",
+              "thien_hinh",
+              "thien_khoi",
+              "thieu_am"
+            ],
+            "isTuan": false,
+            "isTriet": false
+          }
+        },
+        {
+          "role": "NEGATIVE_SOLO_NO_LT_OR_XING",
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1970,
+            "month": 1,
+            "day": 25,
+            "hour": 20,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "canChiYear": "Kỷ Dậu",
+          "targetPalace": {
+            "functionId": "dien_trach",
+            "branchId": 7,
+            "branchName": "Ngọ",
+            "majors": [
+              "that_sat"
+            ],
+            "allStars": [
+              "bac_si",
+              "bat_toa",
+              "dao_hoa",
+              "dia_giai",
+              "hong_loan",
+              "loc_ton",
+              "luu_ha",
+              "phuc_duc",
+              "that_sat",
+              "thien_duc"
+            ],
+            "isTuan": false,
+            "isTriet": false
+          }
+        }
+      ]
+    },
+    {
+      "cell": "tham_lang:tat_ach",
+      "unitId": "P2:tham_lang:tat_ach:1",
+      "currentRuleBasis": "derived_rule",
+      "evidenceClass": "J1_STAR_MONOGRAPH_PALACE_CLAUSE",
+      "recommendation": "CANDIDATE_J1_CONTRACT_REQUIRED",
+      "readyForAuthoringToday": false,
+      "committedLocalPrimaryWitness": true,
+      "j1PrimarySpan": {
+        "file": "docs/knowledge/research/knowledge-first-batch-11/qa-tham_lang-excerpt.txt",
+        "line": 3,
+        "lineLfSha256": "0d956238f3eac86d75be27a6bfe9a8cab4bd80d766318b9a467d80af8d1579ab",
+        "clauseVerbatim": "疾厄與羊陀暗殺交並，酒色之病。",
+        "clauseSha256": "081ee8e02d67b79a9d0efd66bb1e1f349d40627bd4367e1f1b7a4db73badfb5f",
+        "polarity": "unfavourable",
+        "domains": [
+          "HEALTH"
+        ]
+      },
+      "reciprocalJ2Lines": [
+        {
+          "line": 668,
+          "hostStar": "vu_khuc",
+          "releasedUnit": null,
+          "verbatimSha256": "8c379bc78b9246d272678d735558f2636870108ff3e5a2114e7d460e1098e0b1",
+          "polarity": "conditional_miao_vs_xian_malefic"
+        },
+        {
+          "line": 670,
+          "hostStar": "liem_trinh",
+          "releasedUnit": "P2:liem_trinh:tat_ach:1",
+          "verbatimSha256": "94c350c83d7c70166d8774884a8b923949c569307dca639b6135fa25b4cc0f3e",
+          "polarity": "unfavourable_xian"
+        }
+      ],
+      "inertExplicitPredicateAst": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tat_ach",
+            "starId": "tham_lang"
+          },
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "tat_ach",
+                "starIds": [
+                  "kinh_duong"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "tat_ach",
+                "starIds": [
+                  "da_la"
+                ]
+              }
+            ]
+          },
+          {
+            "op": "unresolved",
+            "operand": "formation"
+          }
+        ]
+      },
+      "openGates": [
+        "OD-CT13-06_OPTION_B",
+        "OPEN:AN_SHA_OPERAND_SET",
+        "GATE-RIGHTS-WIKISOURCE-02",
+        "GATE-PLATE-NAJ-03"
+      ],
+      "witnesses": [
+        {
+          "role": "UNRESOLVED_CANDIDATE_TRIGGER",
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1971,
+            "month": 3,
+            "day": 19,
+            "hour": 0,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "canChiYear": "Tân Hợi",
+          "targetPalace": {
+            "functionId": "tat_ach",
+            "branchId": 11,
+            "branchName": "Tuất",
+            "majors": [
+              "tham_lang"
+            ],
+            "allStars": [
+              "dau_quan",
+              "dia_vong",
+              "hoa_ky",
+              "kinh_duong",
+              "linh_tinh",
+              "qua_tu",
+              "quan_phu_1ee7",
+              "tham_lang",
+              "thien_hinh",
+              "thien_hy",
+              "thien_su",
+              "truc_phu",
+              "van_xuong"
+            ],
+            "isTuan": false,
+            "isTriet": false
+          }
+        },
+        {
+          "role": "NEGATIVE_SOLO_NO_YANG_TUO_KY",
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1970,
+            "month": 3,
+            "day": 10,
+            "hour": 12,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "canChiYear": "Canh Tuất",
+          "targetPalace": {
+            "functionId": "tat_ach",
+            "branchId": 5,
+            "branchName": "Thìn",
+            "majors": [
+              "tham_lang"
+            ],
+            "allStars": [
+              "benh_phu",
+              "quoc_an",
+              "tham_lang",
+              "thien_hu",
+              "thien_la",
+              "thien_su",
+              "tue_pha",
+              "van_xuong"
+            ],
+            "isTuan": false,
+            "isTriet": false
+          }
+        },
+        {
+          "role": "NEGATIVE_ABSENT",
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1974,
+            "month": 1,
+            "day": 1,
+            "hour": 0,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "canChiYear": "Quý Sửu",
+          "targetPalace": {
+            "functionId": "tat_ach",
+            "branchId": 9,
+            "branchName": "Thân",
+            "majors": [
+              "thien_dong",
+              "thien_luong"
+            ],
+            "allStars": [
+              "long_duc",
+              "quoc_an",
+              "thien_dong",
+              "thien_hinh",
+              "thien_hy",
+              "thien_luong",
+              "thien_su",
+              "tuong_quan"
+            ],
+            "isTuan": false,
+            "isTriet": false
+          }
+        }
+      ]
+    },
+    {
+      "cell": "thien_luong:tat_ach",
+      "unitId": "P2:thien_luong:tat_ach:1",
+      "currentRuleBasis": "derived_rule",
+      "evidenceClass": "J1_STAR_MONOGRAPH_PALACE_CLAUSE",
+      "recommendation": "CANDIDATE_J1_CONTRACT_REQUIRED",
+      "readyForAuthoringToday": false,
+      "committedLocalPrimaryWitness": false,
+      "j1LocatorOnlyRef": {
+        "readmePath": "docs/engineering/release-preparation/thien-luong-tat-ach-j1/README.md",
+        "phrase1Verbatim": "居奴僕、疾厄、相貌作豐餘之論。",
+        "phrase1Sha256": "b26c814fe4f3983829072ac11bf1d57e5f38af397471a739127fc57fd2ccc08e",
+        "phrase2Verbatim": "在奴僕疾厄作豐餘之論。",
+        "phrase2Sha256": "1fa8b619e0ce1783486d4310b34001be9d6557f111017547a428fb75b0eea658",
+        "presentInReadme": true,
+        "fullMonographCommittedLocally": false
+      },
+      "reciprocalJ2Lines": [
+        {
+          "line": 666,
+          "hostStar": "thien_co",
+          "releasedUnit": null,
+          "verbatimSha256": "652b66d891ed65136e4cbe851f9410adf5978f2a0e2b160a10d9d25c788b4295",
+          "polarity": "unfavourable_conflicts_with_J1_unconditional"
+        },
+        {
+          "line": 669,
+          "hostStar": "thien_dong",
+          "releasedUnit": null,
+          "verbatimSha256": "e6d29ac85400348b9e92a17549bdccc81cea2ab7b8b9db19ff84596a7236f54c",
+          "polarity": "unfavourable_conflicts_with_J1_with_4_malefics"
+        }
+      ],
+      "inertExplicitPredicateAst": {
+        "condition": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "tat_ach",
+              "starId": "thien_luong"
+            },
+            {
+              "op": "unresolved",
+              "operand": "formation"
+            }
+          ]
+        },
+        "exclusion": {
+          "op": "or",
+          "items": [
+            {
+              "op": "same_palace",
+              "target": "tat_ach",
+              "starIds": [
+                "thien_luong",
+                "thien_co"
+              ]
+            },
+            {
+              "op": "and",
+              "items": [
+                {
+                  "op": "same_palace",
+                  "target": "tat_ach",
+                  "starIds": [
+                    "thien_luong",
+                    "thien_dong"
+                  ]
+                },
+                {
+                  "op": "or",
+                  "items": [
+                    {
+                      "op": "star_present",
+                      "target": "tat_ach",
+                      "starId": "kinh_duong"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tat_ach",
+                      "starId": "da_la"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tat_ach",
+                      "starId": "hoa_tinh"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tat_ach",
+                      "starId": "linh_tinh"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "openGates": [
+        "MISSING_LOCAL_J1_FILE_CAPTURE",
+        "OD-CT13-06_OPTION_B",
+        "CONFLICT_J1_VS_J2_666_669",
+        "GATE-RIGHTS-WIKISOURCE-02",
+        "GATE-PLATE-NAJ-03"
+      ],
+      "witnesses": [
+        {
+          "role": "CANDIDATE_POS_SOLO_CLEAN",
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1970,
+            "month": 1,
+            "day": 4,
+            "hour": 16,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "canChiYear": "Kỷ Dậu",
+          "targetPalace": {
+            "functionId": "tat_ach",
+            "branchId": 12,
+            "branchName": "Hợi",
+            "majors": [
+              "thien_luong"
+            ],
+            "allStars": [
+              "co_than",
+              "duong_phu",
+              "hi_than",
+              "hoa_khoa",
+              "tang_mon",
+              "thien_dieu",
+              "thien_luong",
+              "thien_ma",
+              "thien_quy",
+              "thien_su",
+              "thien_y"
+            ],
+            "isTuan": false,
+            "isTriet": false
+          }
+        },
+        {
+          "role": "CANDIDATE_POS_SOLO_HOA_HINH",
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1982,
+            "month": 7,
+            "day": 4,
+            "hour": 0,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "canChiYear": "Nhâm Tuất",
+          "targetPalace": {
+            "functionId": "tat_ach",
+            "branchId": 2,
+            "branchName": "Sửu",
+            "majors": [
+              "thien_luong"
+            ],
+            "allStars": [
+              "hoa_loc",
+              "hoa_tinh",
+              "pha_toai",
+              "thanh_long",
+              "thien_hinh",
+              "thien_luong",
+              "thien_su",
+              "thieu_am"
+            ],
+            "isTuan": true,
+            "isTriet": false
+          }
+        },
+        {
+          "role": "EXCLUDED_J2_666_THIEN_CO",
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1970,
+            "month": 1,
+            "day": 10,
+            "hour": 20,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "canChiYear": "Kỷ Dậu",
+          "targetPalace": {
+            "functionId": "tat_ach",
+            "branchId": 11,
+            "branchName": "Tuất",
+            "majors": [
+              "thien_co",
+              "thien_luong"
+            ],
+            "allStars": [
+              "benh_phu",
+              "dia_vong",
+              "hoa_khoa",
+              "thien_co",
+              "thien_khong",
+              "thien_luong",
+              "thien_su",
+              "thieu_duong"
+            ],
+            "isTuan": false,
+            "isTriet": false
+          }
+        },
+        {
+          "role": "CANH_STEM_SOLO_DA_LA_TRIET",
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1970,
+            "month": 2,
+            "day": 16,
+            "hour": 4,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "canChiYear": "Canh Tuất",
+          "targetPalace": {
+            "functionId": "tat_ach",
+            "branchId": 8,
+            "branchName": "Mùi",
+            "majors": [
+              "thien_luong"
+            ],
+            "allStars": [
+              "da_la",
+              "dia_giai",
+              "phuc_duc",
+              "qua_tu",
+              "quan_phu_1ee7",
+              "thien_duc",
+              "thien_luong",
+              "thien_su",
+              "thien_viet"
+            ],
+            "isTuan": false,
+            "isTriet": true
+          },
+          "note": "Verifier correction DISC-WS3-02: Canh hoa_ky carriers in B3 registered tables are thien_dong (Dậu) / thien_tuong (Ngọ) outside Mùi TPTC; host also has da_la and Triệt."
+        },
+        {
+          "role": "NEGATIVE_ABSENT",
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1974,
+            "month": 1,
+            "day": 1,
+            "hour": 4,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "canChiYear": "Quý Sửu",
+          "targetPalace": {
+            "functionId": "tat_ach",
+            "branchId": 7,
+            "branchName": "Ngọ",
+            "majors": [],
+            "allStars": [
+              "dao_hoa",
+              "dia_giai",
+              "nguyet_duc",
+              "phi_liem",
+              "thien_quan",
+              "thien_su",
+              "tu_phu",
+              "van_khuc"
+            ],
+            "isTuan": false,
+            "isTriet": false
+          }
+        }
+      ]
+    }
+  ]
+}

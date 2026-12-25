@@ -1,0 +1,2170 @@
+{
+  "schema": "b3.phase5d1-ws4-supporting34-source-recovery/1",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "ownerAuthorized": false,
+  "releaseAuthorized": false,
+  "isPermissionToPublish": false,
+  "claimedReleasedDelta": 0,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "winner": null,
+  "netting": false,
+  "scoring": "NONE",
+  "baseOriginMainSha": "0dd9ba838ad013291384ea3d84c1ee8e3675185d",
+  "readOnlyDependencyPr": 1108,
+  "readOnlyDependencyPrSha": "0ed4b10d6f0044524eba8f38940eebd8ede68bde",
+  "branch": "anti1/phase5d1-editorial-evidence-recovery",
+  "researcherSessionIds": {
+    "cohortA_14": "b4b2428b-f05d-4bd7-aba9-a13f593d21e1",
+    "cohortB_20": "f877aff1-bded-4adb-8d9c-ebb6972aa4b0"
+  },
+  "independentVerifierSessionId": "e2767d04-d328-4b1c-9428-6cf929d1c498",
+  "independentVerifierVerdict": "VERIFIED",
+  "corpusScanProof": {
+    "filteredTxtFilesScanned": 322,
+    "uniqueTxtContentBlobsScanned": 288,
+    "distinctTargetStars": 23,
+    "missedPalaceSpecificFound": 0,
+    "tanBienBodyBytesCaptured": 0
+  },
+  "summaryCounts": {
+    "totalCells": 34,
+    "verified": 0,
+    "disputed": 0,
+    "insufficient": 33,
+    "blocked": 1,
+    "readyForSeparateGovernedAuthoring": 0,
+    "witnessLiveCastsVerified": 68
+  },
+  "exclusionRulesVerified": [
+    "OD-SRC-TB-01: Zero Tân Biên (T1) body text captured/quoted.",
+    "NM-01 / RF-P3-thien_khong-vs-dia_khong-homonym: derived-juan2.txt:L642 天空 is hour-based dia_khong.",
+    "NM-02: derived-juan2.txt:L503-504 地劫入限吉兇訣 is temporal limit verse, not natal quan_phu_f9:tat_ach.",
+    "OD-SUP-QPHU-01 / W26-DE-C03-01: quan_phu_f9 (Thái Tuế+4 官符) != quan_phu_1ee7 (Bác Sĩ+11 官府).",
+    "EX-FF-03: w1_dingju_C.txt:L55 两重華蓋 is a formation homonym, not minor star hoa_cai.",
+    "NM-07 / NM-08: Bác Sĩ-ring general epithets & Wave 13 Tiểu Nhi physiognomy are not palace-specific readings.",
+    "bach_ho:tat_ach: 問天梁 白虎臨而無殃 subject is thien_luong, not standalone bach_ho.",
+    "thien_ma:thien_di: 天梁天馬 prose concerns 安命 or general motion, not standalone thien_di.",
+    "phuc_duc/thieu_am/thieu_duong: 0 non-barred interpretive prose (no conflation with 福德宮 or Shiba Feixing 1607).",
+    "luu_ha: 0 Chinese Ziwei attestations; active 3-stem OD-CALC-LH-01 variant (Đinh/Canh/Tân)."
+  ],
+  "cells": [
+    {
+      "cell": "bac_si:tat_ach",
+      "unitId": "P2:bac_si:tat_ach:1",
+      "starId": "bac_si",
+      "starNameHan": "博士",
+      "palaceId": "tat_ach",
+      "cohort": "WS4-A",
+      "researcherSessionId": "b4b2428b-f05d-4bd7-aba9-a13f593d21e1",
+      "w18Locator": "T1:181:32:11.1.4",
+      "w18LocatorsAll": [
+        "T1:181:32:11.1.4"
+      ],
+      "w18BaselineReason": "GROUP_HEADING_ONLY_BODY_NOT_CAPTURED_IN_REPO",
+      "nonBarredPalaceSpecificRecovered": false,
+      "nonBarredOtherScope": "GENERAL_STAR_ONLY",
+      "nonBarredReferenceLocators": [
+        "derived-juan2.txt:L100",
+        "ws2-1963110.txt:L39"
+      ],
+      "schoolAndCastingCompatibility": "MATCH_QUANSHU_BAC_SI_12_ABSENT_1607",
+      "barAndQuarantineGates": [
+        "OD-SRC-TB-01"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "predicateReadiness": "NOT_READY_NO_BODY",
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 15,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "tat_ach"
+          ],
+          "matched": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "menh"
+          ],
+          "matched": true
+        }
+      },
+      "classification": "INSUFFICIENT",
+      "independentVerifierVerdict": "VERIFIED"
+    },
+    {
+      "cell": "bach_ho:tat_ach",
+      "unitId": "P2:bach_ho:tat_ach:1",
+      "starId": "bach_ho",
+      "starNameHan": "白虎",
+      "palaceId": "tat_ach",
+      "cohort": "WS4-A",
+      "researcherSessionId": "b4b2428b-f05d-4bd7-aba9-a13f593d21e1",
+      "w18Locator": "T1:187:10:11.2.23",
+      "w18LocatorsAll": [
+        "T1:187:10:11.2.23"
+      ],
+      "w18BaselineReason": "INDIVIDUAL_HEADING_LOCATED_BODY_NOT_CAPTURED_IN_REPO",
+      "nonBarredPalaceSpecificRecovered": false,
+      "nonBarredOtherScope": "GENERAL_STAR_ONLY",
+      "nonBarredReferenceLocators": [
+        "derived-juan2.txt:L113",
+        "ziwei-quanshu-juan2-annual-stars.txt:L5-L7"
+      ],
+      "schoolAndCastingCompatibility": "NATAL_VS_ANNUAL_THAI_TUE_12",
+      "barAndQuarantineGates": [
+        "OD-SRC-TB-01"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "predicateReadiness": "NOT_READY_NO_BODY",
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "tat_ach"
+          ],
+          "matched": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 3,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "tai_bach"
+          ],
+          "matched": true
+        }
+      },
+      "classification": "INSUFFICIENT",
+      "independentVerifierVerdict": "VERIFIED"
+    },
+    {
+      "cell": "dao_hoa:no_boc",
+      "unitId": "P2:dao_hoa:no_boc:1",
+      "starId": "dao_hoa",
+      "starNameHan": "桃花/咸池",
+      "palaceId": "no_boc",
+      "cohort": "WS4-B",
+      "researcherSessionId": "f877aff1-bded-4adb-8d9c-ebb6972aa4b0",
+      "w18Locator": "T1:172:35:9.2.10",
+      "w18LocatorsAll": [
+        "T1:172:35:9.2.10"
+      ],
+      "w18BaselineReason": "INDIVIDUAL_HEADING_LOCATED_BODY_NOT_CAPTURED_IN_REPO",
+      "nonBarredPalaceSpecificRecovered": false,
+      "nonBarredOtherScope": "GENERAL_STAR_ONLY",
+      "nonBarredReferenceLocators": [
+        "quanji-dao.txt:L1-L3"
+      ],
+      "schoolAndCastingCompatibility": "MATCH_QUANJIV3_IZTRO_12",
+      "barAndQuarantineGates": [
+        "OD-SRC-TB-01"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "predicateReadiness": "NOT_READY_NO_BODY",
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 11,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "no_boc",
+          "actualPalaces": [
+            "no_boc"
+          ],
+          "matched": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "no_boc",
+          "actualPalaces": [
+            "menh"
+          ],
+          "matched": true
+        }
+      },
+      "classification": "INSUFFICIENT",
+      "independentVerifierVerdict": "VERIFIED"
+    },
+    {
+      "cell": "dia_giai:tat_ach",
+      "unitId": "P2:dia_giai:tat_ach:1",
+      "starId": "dia_giai",
+      "starNameHan": "地解",
+      "palaceId": "tat_ach",
+      "cohort": "WS4-B",
+      "researcherSessionId": "f877aff1-bded-4adb-8d9c-ebb6972aa4b0",
+      "w18Locator": "T1:181:30:11.1.3",
+      "w18LocatorsAll": [
+        "T1:181:30:11.1.3"
+      ],
+      "w18BaselineReason": "GROUP_HEADING_ONLY_BODY_NOT_CAPTURED_IN_REPO",
+      "nonBarredPalaceSpecificRecovered": false,
+      "nonBarredOtherScope": "NONE",
+      "nonBarredReferenceLocators": [],
+      "schoolAndCastingCompatibility": "VN_TAM_HOP_UNATTESTED_IN_CHECKED_CHINESE_CLASSICS",
+      "barAndQuarantineGates": [
+        "OD-SRC-TB-01"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "predicateReadiness": "NOT_READY_NO_BODY",
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 3,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "tat_ach"
+          ],
+          "matched": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "thien_di"
+          ],
+          "matched": true
+        }
+      },
+      "classification": "INSUFFICIENT",
+      "independentVerifierVerdict": "VERIFIED"
+    },
+    {
+      "cell": "dieu_khach:tai_bach",
+      "unitId": "P2:dieu_khach:tai_bach:1",
+      "starId": "dieu_khach",
+      "starNameHan": "弔客/吊客",
+      "palaceId": "tai_bach",
+      "cohort": "WS4-A",
+      "researcherSessionId": "b4b2428b-f05d-4bd7-aba9-a13f593d21e1",
+      "w18Locator": "T1:195:30:12.33",
+      "w18LocatorsAll": [
+        "T1:195:30:12.33"
+      ],
+      "w18BaselineReason": "INDIVIDUAL_HEADING_LOCATED_BODY_NOT_CAPTURED_IN_REPO",
+      "nonBarredPalaceSpecificRecovered": false,
+      "nonBarredOtherScope": "GENERAL_STAR_ONLY",
+      "nonBarredReferenceLocators": [
+        "derived-juan2.txt:L112",
+        "ziwei-quanshu-juan2-annual-stars.txt:L5-L7"
+      ],
+      "schoolAndCastingCompatibility": "NATAL_VS_ANNUAL_THAI_TUE_12",
+      "barAndQuarantineGates": [
+        "OD-SRC-TB-01"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "predicateReadiness": "NOT_READY_NO_BODY",
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 23,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tai_bach",
+          "actualPalaces": [
+            "tai_bach"
+          ],
+          "matched": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tai_bach",
+          "actualPalaces": [
+            "tu_tuc"
+          ],
+          "matched": true
+        }
+      },
+      "classification": "INSUFFICIENT",
+      "independentVerifierVerdict": "VERIFIED"
+    },
+    {
+      "cell": "giai_than:tat_ach",
+      "unitId": "P2:giai_than:tat_ach:1",
+      "starId": "giai_than",
+      "starNameHan": "解神",
+      "palaceId": "tat_ach",
+      "cohort": "WS4-B",
+      "researcherSessionId": "f877aff1-bded-4adb-8d9c-ebb6972aa4b0",
+      "w18Locator": "T1:181:30:11.1.3",
+      "w18LocatorsAll": [
+        "T1:181:30:11.1.3"
+      ],
+      "w18BaselineReason": "GROUP_HEADING_ONLY_BODY_NOT_CAPTURED_IN_REPO",
+      "nonBarredPalaceSpecificRecovered": false,
+      "nonBarredOtherScope": "PLACEMENT_RULE_ONLY",
+      "nonBarredReferenceLocators": [
+        "w1_juan3_f79_C.txt:L23,L26",
+        "ws2-1963110.txt:L63,L67"
+      ],
+      "schoolAndCastingCompatibility": "MATCH_QUANSHU_NIEN_GIAI_DIVERGES_FROM_NGUYET_GIAI",
+      "barAndQuarantineGates": [
+        "OD-SRC-TB-01"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "predicateReadiness": "NOT_READY_NO_BODY",
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 17,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "tat_ach"
+          ],
+          "matched": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "huynh_de"
+          ],
+          "matched": true
+        }
+      },
+      "classification": "INSUFFICIENT",
+      "independentVerifierVerdict": "VERIFIED"
+    },
+    {
+      "cell": "hoa_cai:menh",
+      "unitId": "P2:hoa_cai:menh:1",
+      "starId": "hoa_cai",
+      "starNameHan": "華蓋",
+      "palaceId": "menh",
+      "cohort": "WS4-B",
+      "researcherSessionId": "f877aff1-bded-4adb-8d9c-ebb6972aa4b0",
+      "w18Locator": "L7-L7",
+      "w18LocatorsAll": [
+        "L7-L7"
+      ],
+      "w18BaselineReason": "TAN_TOKEN_IDENTITY_UNRESOLVED",
+      "nonBarredPalaceSpecificRecovered": false,
+      "nonBarredOtherScope": "NONE",
+      "nonBarredReferenceLocators": [],
+      "schoolAndCastingCompatibility": "MATCH_IZTRO_NATAL_TRIAD_ABSENT_QUANSHU_1607",
+      "barAndQuarantineGates": [
+        "OD-SRC-TB-01",
+        "TAN_TOKEN_IDENTITY_UNRESOLVED",
+        "EX-FF-03"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "predicateReadiness": "NOT_READY_NO_BODY",
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 11,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "menh",
+          "actualPalaces": [
+            "menh"
+          ],
+          "matched": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "menh",
+          "actualPalaces": [
+            "tat_ach"
+          ],
+          "matched": true
+        }
+      },
+      "classification": "BLOCKED",
+      "independentVerifierVerdict": "VERIFIED"
+    },
+    {
+      "cell": "hoa_cai:tat_ach",
+      "unitId": "P2:hoa_cai:tat_ach:1",
+      "starId": "hoa_cai",
+      "starNameHan": "華蓋",
+      "palaceId": "tat_ach",
+      "cohort": "WS4-B",
+      "researcherSessionId": "f877aff1-bded-4adb-8d9c-ebb6972aa4b0",
+      "w18Locator": "T1:188:29:11.2.37",
+      "w18LocatorsAll": [
+        "T1:188:29:11.2.37"
+      ],
+      "w18BaselineReason": "INDIVIDUAL_HEADING_LOCATED_BODY_NOT_CAPTURED_IN_REPO",
+      "nonBarredPalaceSpecificRecovered": false,
+      "nonBarredOtherScope": "NONE",
+      "nonBarredReferenceLocators": [],
+      "schoolAndCastingCompatibility": "MATCH_IZTRO_NATAL_TRIAD_ABSENT_QUANSHU_1607",
+      "barAndQuarantineGates": [
+        "OD-SRC-TB-01"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "predicateReadiness": "NOT_READY_NO_BODY",
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "tat_ach"
+          ],
+          "matched": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 3,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "tai_bach"
+          ],
+          "matched": true
+        }
+      },
+      "classification": "INSUFFICIENT",
+      "independentVerifierVerdict": "VERIFIED"
+    },
+    {
+      "cell": "kiep_sat:thien_di",
+      "unitId": "P2:kiep_sat:thien_di:1",
+      "starId": "kiep_sat",
+      "starNameHan": "劫煞/劫殺",
+      "palaceId": "thien_di",
+      "cohort": "WS4-B",
+      "researcherSessionId": "f877aff1-bded-4adb-8d9c-ebb6972aa4b0",
+      "w18Locator": "T1:180:3:10.35",
+      "w18LocatorsAll": [
+        "T1:180:3:10.35"
+      ],
+      "w18BaselineReason": "GROUP_HEADING_ONLY_BODY_NOT_CAPTURED_IN_REPO",
+      "nonBarredPalaceSpecificRecovered": false,
+      "nonBarredOtherScope": "GENERAL_STAR_ONLY",
+      "nonBarredReferenceLocators": [
+        "w1_gusui_F.txt:L54",
+        "derived-juan3.txt:L380"
+      ],
+      "schoolAndCastingCompatibility": "NATAL_VN_VS_ANNUAL_IZTRO_UNATTESTED_QUANSHU_FORMULA",
+      "barAndQuarantineGates": [
+        "OD-SRC-TB-01"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "predicateReadiness": "NOT_READY_NO_BODY",
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 21,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "thien_di",
+          "actualPalaces": [
+            "thien_di"
+          ],
+          "matched": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "thien_di",
+          "actualPalaces": [
+            "tai_bach"
+          ],
+          "matched": true
+        }
+      },
+      "classification": "INSUFFICIENT",
+      "independentVerifierVerdict": "VERIFIED"
+    },
+    {
+      "cell": "long_tri:dien_trach",
+      "unitId": "P2:long_tri:dien_trach:1",
+      "starId": "long_tri",
+      "starNameHan": "龍池",
+      "palaceId": "dien_trach",
+      "cohort": "WS4-B",
+      "researcherSessionId": "f877aff1-bded-4adb-8d9c-ebb6972aa4b0",
+      "w18Locator": "T1:155:25:7.36,T1:155:27:7.37,T1:156:33:7.56",
+      "w18LocatorsAll": [
+        "T1:155:25:7.36,T1:155:27:7.37,T1:156:33:7.56"
+      ],
+      "w18BaselineReason": "GROUP_HEADING_ONLY_BODY_NOT_CAPTURED_IN_REPO",
+      "nonBarredPalaceSpecificRecovered": false,
+      "nonBarredOtherScope": "GENERAL_STAR_ONLY",
+      "nonBarredReferenceLocators": [
+        "ws2-1963110.txt:L45",
+        "long-phuong.txt:L1-L3"
+      ],
+      "schoolAndCastingCompatibility": "UNANIMOUS_MATCH_12_BRANCHES",
+      "barAndQuarantineGates": [
+        "OD-SRC-TB-01"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "predicateReadiness": "NOT_READY_NO_BODY",
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "dien_trach",
+          "actualPalaces": [
+            "dien_trach"
+          ],
+          "matched": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 3,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "dien_trach",
+          "actualPalaces": [
+            "quan_loc"
+          ],
+          "matched": true
+        }
+      },
+      "classification": "INSUFFICIENT",
+      "independentVerifierVerdict": "VERIFIED"
+    },
+    {
+      "cell": "long_tri:tat_ach",
+      "unitId": "P2:long_tri:tat_ach:1",
+      "starId": "long_tri",
+      "starNameHan": "龍池",
+      "palaceId": "tat_ach",
+      "cohort": "WS4-B",
+      "researcherSessionId": "f877aff1-bded-4adb-8d9c-ebb6972aa4b0",
+      "w18Locator": "T1:187:26:11.2.27",
+      "w18LocatorsAll": [
+        "T1:187:26:11.2.27"
+      ],
+      "w18BaselineReason": "INDIVIDUAL_HEADING_LOCATED_BODY_NOT_CAPTURED_IN_REPO",
+      "nonBarredPalaceSpecificRecovered": false,
+      "nonBarredOtherScope": "GENERAL_STAR_ONLY",
+      "nonBarredReferenceLocators": [
+        "ws2-1963110.txt:L45",
+        "long-phuong.txt:L1-L3"
+      ],
+      "schoolAndCastingCompatibility": "UNANIMOUS_MATCH_12_BRANCHES",
+      "barAndQuarantineGates": [
+        "OD-SRC-TB-01"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "predicateReadiness": "NOT_READY_NO_BODY",
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 9,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "tat_ach"
+          ],
+          "matched": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "dien_trach"
+          ],
+          "matched": true
+        }
+      },
+      "classification": "INSUFFICIENT",
+      "independentVerifierVerdict": "VERIFIED"
+    },
+    {
+      "cell": "luu_ha:tai_bach",
+      "unitId": "P2:luu_ha:tai_bach:1",
+      "starId": "luu_ha",
+      "starNameHan": "流霞",
+      "palaceId": "tai_bach",
+      "cohort": "WS4-B",
+      "researcherSessionId": "f877aff1-bded-4adb-8d9c-ebb6972aa4b0",
+      "w18Locator": "T1:197:14:12.54",
+      "w18LocatorsAll": [
+        "T1:197:14:12.54"
+      ],
+      "w18BaselineReason": "GROUP_HEADING_ONLY_BODY_NOT_CAPTURED_IN_REPO",
+      "nonBarredPalaceSpecificRecovered": false,
+      "nonBarredOtherScope": "NONE",
+      "nonBarredReferenceLocators": [],
+      "schoolAndCastingCompatibility": "VN_ONLY_OD_CALC_LH_01_3_STEM_VARIANT_DINH_CANH_TAN",
+      "barAndQuarantineGates": [
+        "OD-SRC-TB-01"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "predicateReadiness": "NOT_READY_NO_BODY",
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 13,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tai_bach",
+          "actualPalaces": [
+            "tai_bach"
+          ],
+          "matched": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tai_bach",
+          "actualPalaces": [
+            "phuc_duc"
+          ],
+          "matched": true
+        }
+      },
+      "classification": "INSUFFICIENT",
+      "independentVerifierVerdict": "VERIFIED"
+    },
+    {
+      "cell": "luu_ha:tat_ach",
+      "unitId": "P2:luu_ha:tat_ach:1",
+      "starId": "luu_ha",
+      "starNameHan": "流霞",
+      "palaceId": "tat_ach",
+      "cohort": "WS4-B",
+      "researcherSessionId": "f877aff1-bded-4adb-8d9c-ebb6972aa4b0",
+      "w18Locator": "T1:188:24:11.3.36",
+      "w18LocatorsAll": [
+        "T1:188:24:11.3.36"
+      ],
+      "w18BaselineReason": "INDIVIDUAL_HEADING_LOCATED_BODY_NOT_CAPTURED_IN_REPO",
+      "nonBarredPalaceSpecificRecovered": false,
+      "nonBarredOtherScope": "NONE",
+      "nonBarredReferenceLocators": [],
+      "schoolAndCastingCompatibility": "VN_ONLY_OD_CALC_LH_01_3_STEM_VARIANT_DINH_CANH_TAN",
+      "barAndQuarantineGates": [
+        "OD-SRC-TB-01"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "predicateReadiness": "NOT_READY_NO_BODY",
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 11,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "tat_ach"
+          ],
+          "matched": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "phuc_duc"
+          ],
+          "matched": true
+        }
+      },
+      "classification": "INSUFFICIENT",
+      "independentVerifierVerdict": "VERIFIED"
+    },
+    {
+      "cell": "luu_ha:thien_di",
+      "unitId": "P2:luu_ha:thien_di:1",
+      "starId": "luu_ha",
+      "starNameHan": "流霞",
+      "palaceId": "thien_di",
+      "cohort": "WS4-B",
+      "researcherSessionId": "f877aff1-bded-4adb-8d9c-ebb6972aa4b0",
+      "w18Locator": "T1:180:3:10.35",
+      "w18LocatorsAll": [
+        "T1:180:3:10.35"
+      ],
+      "w18BaselineReason": "GROUP_HEADING_ONLY_BODY_NOT_CAPTURED_IN_REPO",
+      "nonBarredPalaceSpecificRecovered": false,
+      "nonBarredOtherScope": "NONE",
+      "nonBarredReferenceLocators": [],
+      "schoolAndCastingCompatibility": "VN_ONLY_OD_CALC_LH_01_3_STEM_VARIANT_DINH_CANH_TAN",
+      "barAndQuarantineGates": [
+        "OD-SRC-TB-01"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "predicateReadiness": "NOT_READY_NO_BODY",
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 9,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "thien_di",
+          "actualPalaces": [
+            "thien_di"
+          ],
+          "matched": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "thien_di",
+          "actualPalaces": [
+            "phuc_duc"
+          ],
+          "matched": true
+        }
+      },
+      "classification": "INSUFFICIENT",
+      "independentVerifierVerdict": "VERIFIED"
+    },
+    {
+      "cell": "pha_toai:quan_loc",
+      "unitId": "P2:pha_toai:quan_loc:1",
+      "starId": "pha_toai",
+      "starNameHan": "破碎",
+      "palaceId": "quan_loc",
+      "cohort": "WS4-B",
+      "researcherSessionId": "f877aff1-bded-4adb-8d9c-ebb6972aa4b0",
+      "w18Locator": "T1:166:30:8.44",
+      "w18LocatorsAll": [
+        "T1:166:30:8.44"
+      ],
+      "w18BaselineReason": "GROUP_HEADING_ONLY_BODY_NOT_CAPTURED_IN_REPO",
+      "nonBarredPalaceSpecificRecovered": false,
+      "nonBarredOtherScope": "NONE",
+      "nonBarredReferenceLocators": [],
+      "schoolAndCastingCompatibility": "MATCH_IZTRO_12_ABSENT_QUANSHU_1607",
+      "barAndQuarantineGates": [
+        "OD-SRC-TB-01"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "predicateReadiness": "NOT_READY_NO_BODY",
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 15,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "quan_loc",
+          "actualPalaces": [
+            "quan_loc"
+          ],
+          "matched": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "quan_loc",
+          "actualPalaces": [
+            "tu_tuc"
+          ],
+          "matched": true
+        }
+      },
+      "classification": "INSUFFICIENT",
+      "independentVerifierVerdict": "VERIFIED"
+    },
+    {
+      "cell": "phuc_binh:no_boc",
+      "unitId": "P2:phuc_binh:no_boc:1",
+      "starId": "phuc_binh",
+      "starNameHan": "伏兵",
+      "palaceId": "no_boc",
+      "cohort": "WS4-A",
+      "researcherSessionId": "b4b2428b-f05d-4bd7-aba9-a13f593d21e1",
+      "w18Locator": "T1:172:30:9.2.9",
+      "w18LocatorsAll": [
+        "T1:172:30:9.2.9"
+      ],
+      "w18BaselineReason": "INDIVIDUAL_HEADING_LOCATED_BODY_NOT_CAPTURED_IN_REPO",
+      "nonBarredPalaceSpecificRecovered": false,
+      "nonBarredOtherScope": "GENERAL_STAR_ONLY",
+      "nonBarredReferenceLocators": [
+        "derived-juan2.txt:L108",
+        "ws2-1963110.txt:L39"
+      ],
+      "schoolAndCastingCompatibility": "MATCH_QUANSHU_BAC_SI_12_ABSENT_1607",
+      "barAndQuarantineGates": [
+        "OD-SRC-TB-01"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "predicateReadiness": "NOT_READY_NO_BODY",
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 7,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "no_boc",
+          "actualPalaces": [
+            "no_boc"
+          ],
+          "matched": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "no_boc",
+          "actualPalaces": [
+            "phuc_duc"
+          ],
+          "matched": true
+        }
+      },
+      "classification": "INSUFFICIENT",
+      "independentVerifierVerdict": "VERIFIED"
+    },
+    {
+      "cell": "phuc_binh:tai_bach",
+      "unitId": "P2:phuc_binh:tai_bach:1",
+      "starId": "phuc_binh",
+      "starNameHan": "伏兵",
+      "palaceId": "tai_bach",
+      "cohort": "WS4-A",
+      "researcherSessionId": "b4b2428b-f05d-4bd7-aba9-a13f593d21e1",
+      "w18Locator": "T1:195:23:12.30",
+      "w18LocatorsAll": [
+        "T1:195:23:12.30"
+      ],
+      "w18BaselineReason": "INDIVIDUAL_HEADING_LOCATED_BODY_NOT_CAPTURED_IN_REPO",
+      "nonBarredPalaceSpecificRecovered": false,
+      "nonBarredOtherScope": "GENERAL_STAR_ONLY",
+      "nonBarredReferenceLocators": [
+        "derived-juan2.txt:L108",
+        "ws2-1963110.txt:L39"
+      ],
+      "schoolAndCastingCompatibility": "MATCH_QUANSHU_BAC_SI_12_ABSENT_1607",
+      "barAndQuarantineGates": [
+        "OD-SRC-TB-01"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "predicateReadiness": "NOT_READY_NO_BODY",
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 13,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tai_bach",
+          "actualPalaces": [
+            "tai_bach"
+          ],
+          "matched": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tai_bach",
+          "actualPalaces": [
+            "phuc_duc"
+          ],
+          "matched": true
+        }
+      },
+      "classification": "INSUFFICIENT",
+      "independentVerifierVerdict": "VERIFIED"
+    },
+    {
+      "cell": "phuc_duc:tat_ach",
+      "unitId": "P2:phuc_duc:tat_ach:1",
+      "starId": "phuc_duc",
+      "starNameHan": "福德(太歲星)",
+      "palaceId": "tat_ach",
+      "cohort": "WS4-A",
+      "researcherSessionId": "b4b2428b-f05d-4bd7-aba9-a13f593d21e1",
+      "w18Locator": "T1:182:3:11.1.7",
+      "w18LocatorsAll": [
+        "T1:182:3:11.1.7"
+      ],
+      "w18BaselineReason": "GROUP_HEADING_ONLY_BODY_NOT_CAPTURED_IN_REPO",
+      "nonBarredPalaceSpecificRecovered": false,
+      "nonBarredOtherScope": "NONE",
+      "nonBarredReferenceLocators": [],
+      "schoolAndCastingCompatibility": "NATAL_B3_THAI_TUE_12_ABSENT_QUANSHU_PROSE",
+      "barAndQuarantineGates": [
+        "OD-SRC-TB-01"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "predicateReadiness": "NOT_READY_NO_BODY",
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 23,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "tat_ach"
+          ],
+          "matched": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "tai_bach"
+          ],
+          "matched": true
+        }
+      },
+      "classification": "INSUFFICIENT",
+      "independentVerifierVerdict": "VERIFIED"
+    },
+    {
+      "cell": "quan_phu_f9:tat_ach",
+      "unitId": "P2:quan_phu_f9:tat_ach:1",
+      "starId": "quan_phu_f9",
+      "starNameHan": "官符(太歲+4)",
+      "palaceId": "tat_ach",
+      "cohort": "WS4-A",
+      "researcherSessionId": "b4b2428b-f05d-4bd7-aba9-a13f593d21e1",
+      "w18Locator": "T1:188:5:11.2.30",
+      "w18LocatorsAll": [
+        "T1:188:5:11.2.30"
+      ],
+      "w18BaselineReason": "GROUP_HEADING_ONLY_BODY_NOT_CAPTURED_IN_REPO",
+      "nonBarredPalaceSpecificRecovered": false,
+      "nonBarredOtherScope": "GENERAL_STAR_ONLY",
+      "nonBarredReferenceLocators": [
+        "derived-juan2.txt:L114",
+        "ziwei-quanshu-juan2-annual-stars.txt:L5-L7"
+      ],
+      "schoolAndCastingCompatibility": "NATAL_VS_ANNUAL_THAI_TUE_12_DISTINCT_FROM_1EE7",
+      "barAndQuarantineGates": [
+        "OD-SRC-TB-01"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "predicateReadiness": "NOT_READY_NO_BODY",
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 9,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "tat_ach"
+          ],
+          "matched": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "dien_trach"
+          ],
+          "matched": true
+        }
+      },
+      "classification": "INSUFFICIENT",
+      "independentVerifierVerdict": "VERIFIED"
+    },
+    {
+      "cell": "thanh_long:dien_trach",
+      "unitId": "P2:thanh_long:dien_trach:1",
+      "starId": "thanh_long",
+      "starNameHan": "青龍",
+      "palaceId": "dien_trach",
+      "cohort": "WS4-A",
+      "researcherSessionId": "b4b2428b-f05d-4bd7-aba9-a13f593d21e1",
+      "w18Locator": "T1:155:27:7.37,T1:156:33:7.56",
+      "w18LocatorsAll": [
+        "T1:155:27:7.37,T1:156:33:7.56"
+      ],
+      "w18BaselineReason": "GROUP_HEADING_ONLY_BODY_NOT_CAPTURED_IN_REPO",
+      "nonBarredPalaceSpecificRecovered": false,
+      "nonBarredOtherScope": "GENERAL_STAR_ONLY",
+      "nonBarredReferenceLocators": [
+        "derived-juan2.txt:L102",
+        "w1_juan3_K.txt:L155",
+        "ws2-1963110.txt:L39"
+      ],
+      "schoolAndCastingCompatibility": "MATCH_QUANSHU_BAC_SI_12_ABSENT_1607",
+      "barAndQuarantineGates": [
+        "OD-SRC-TB-01"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "predicateReadiness": "NOT_READY_NO_BODY",
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 11,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "dien_trach",
+          "actualPalaces": [
+            "dien_trach"
+          ],
+          "matched": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "dien_trach",
+          "actualPalaces": [
+            "phu_the"
+          ],
+          "matched": true
+        }
+      },
+      "classification": "INSUFFICIENT",
+      "independentVerifierVerdict": "VERIFIED"
+    },
+    {
+      "cell": "thanh_long:phu_the",
+      "unitId": "P2:thanh_long:phu_the:1",
+      "starId": "thanh_long",
+      "starNameHan": "青龍",
+      "palaceId": "phu_the",
+      "cohort": "WS4-A",
+      "researcherSessionId": "b4b2428b-f05d-4bd7-aba9-a13f593d21e1",
+      "w18Locator": "T1:216:15:14.48",
+      "w18LocatorsAll": [
+        "T1:216:15:14.48"
+      ],
+      "w18BaselineReason": "GROUP_HEADING_ONLY_BODY_NOT_CAPTURED_IN_REPO",
+      "nonBarredPalaceSpecificRecovered": false,
+      "nonBarredOtherScope": "GENERAL_STAR_ONLY",
+      "nonBarredReferenceLocators": [
+        "derived-juan2.txt:L102",
+        "w1_juan3_K.txt:L155",
+        "ws2-1963110.txt:L39"
+      ],
+      "schoolAndCastingCompatibility": "MATCH_QUANSHU_BAC_SI_12_ABSENT_1607",
+      "barAndQuarantineGates": [
+        "OD-SRC-TB-01"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "predicateReadiness": "NOT_READY_NO_BODY",
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "phu_the",
+          "actualPalaces": [
+            "phu_the"
+          ],
+          "matched": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 3,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "phu_the",
+          "actualPalaces": [
+            "huynh_de"
+          ],
+          "matched": true
+        }
+      },
+      "classification": "INSUFFICIENT",
+      "independentVerifierVerdict": "VERIFIED"
+    },
+    {
+      "cell": "thanh_long:tat_ach",
+      "unitId": "P2:thanh_long:tat_ach:1",
+      "starId": "thanh_long",
+      "starNameHan": "青龍",
+      "palaceId": "tat_ach",
+      "cohort": "WS4-A",
+      "researcherSessionId": "b4b2428b-f05d-4bd7-aba9-a13f593d21e1",
+      "w18Locator": "T1:182:3:11.1.7",
+      "w18LocatorsAll": [
+        "T1:182:3:11.1.7"
+      ],
+      "w18BaselineReason": "GROUP_HEADING_ONLY_BODY_NOT_CAPTURED_IN_REPO",
+      "nonBarredPalaceSpecificRecovered": false,
+      "nonBarredOtherScope": "GENERAL_STAR_ONLY",
+      "nonBarredReferenceLocators": [
+        "derived-juan2.txt:L102",
+        "w1_juan3_K.txt:L155",
+        "ws2-1963110.txt:L39"
+      ],
+      "schoolAndCastingCompatibility": "MATCH_QUANSHU_BAC_SI_12_ABSENT_1607",
+      "barAndQuarantineGates": [
+        "OD-SRC-TB-01"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "predicateReadiness": "NOT_READY_NO_BODY",
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 19,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "tat_ach"
+          ],
+          "matched": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "phu_the"
+          ],
+          "matched": true
+        }
+      },
+      "classification": "INSUFFICIENT",
+      "independentVerifierVerdict": "VERIFIED"
+    },
+    {
+      "cell": "thien_duc:tat_ach",
+      "unitId": "P2:thien_duc:tat_ach:1",
+      "starId": "thien_duc",
+      "starNameHan": "天德",
+      "palaceId": "tat_ach",
+      "cohort": "WS4-A",
+      "researcherSessionId": "b4b2428b-f05d-4bd7-aba9-a13f593d21e1",
+      "w18Locator": "T1:182:3:11.1.7",
+      "w18LocatorsAll": [
+        "T1:182:3:11.1.7"
+      ],
+      "w18BaselineReason": "GROUP_HEADING_ONLY_BODY_NOT_CAPTURED_IN_REPO",
+      "nonBarredPalaceSpecificRecovered": false,
+      "nonBarredOtherScope": "PLACEMENT_RULE_ONLY",
+      "nonBarredReferenceLocators": [
+        "ziwei-quanshu-juan2-annual-stars.txt:L12-L13",
+        "ws2-1963110.txt:L63-L65"
+      ],
+      "schoolAndCastingCompatibility": "NATAL_VS_ANNUAL_THAI_TUE_12",
+      "barAndQuarantineGates": [
+        "OD-SRC-TB-01"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "predicateReadiness": "NOT_READY_NO_BODY",
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 23,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "tat_ach"
+          ],
+          "matched": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "tai_bach"
+          ],
+          "matched": true
+        }
+      },
+      "classification": "INSUFFICIENT",
+      "independentVerifierVerdict": "VERIFIED"
+    },
+    {
+      "cell": "thien_giai:tat_ach",
+      "unitId": "P2:thien_giai:tat_ach:1",
+      "starId": "thien_giai",
+      "starNameHan": "天解",
+      "palaceId": "tat_ach",
+      "cohort": "WS4-B",
+      "researcherSessionId": "f877aff1-bded-4adb-8d9c-ebb6972aa4b0",
+      "w18Locator": "T1:181:30:11.1.3",
+      "w18LocatorsAll": [
+        "T1:181:30:11.1.3"
+      ],
+      "w18BaselineReason": "GROUP_HEADING_ONLY_BODY_NOT_CAPTURED_IN_REPO",
+      "nonBarredPalaceSpecificRecovered": false,
+      "nonBarredOtherScope": "NONE",
+      "nonBarredReferenceLocators": [],
+      "schoolAndCastingCompatibility": "VN_TAM_HOP_UNATTESTED_IN_CHECKED_CHINESE_CLASSICS",
+      "barAndQuarantineGates": [
+        "OD-SRC-TB-01"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "predicateReadiness": "NOT_READY_NO_BODY",
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "tat_ach"
+          ],
+          "matched": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 3,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "tai_bach"
+          ],
+          "matched": true
+        }
+      },
+      "classification": "INSUFFICIENT",
+      "independentVerifierVerdict": "VERIFIED"
+    },
+    {
+      "cell": "thien_khong:tai_bach",
+      "unitId": "P2:thien_khong:tai_bach:1",
+      "starId": "thien_khong",
+      "starNameHan": "天空(太歲+1)",
+      "palaceId": "tai_bach",
+      "cohort": "WS4-B",
+      "researcherSessionId": "f877aff1-bded-4adb-8d9c-ebb6972aa4b0",
+      "w18Locator": "T1:197:16:12.55",
+      "w18LocatorsAll": [
+        "T1:197:16:12.55"
+      ],
+      "w18BaselineReason": "GROUP_HEADING_ONLY_BODY_NOT_CAPTURED_IN_REPO",
+      "nonBarredPalaceSpecificRecovered": false,
+      "nonBarredOtherScope": "GENERAL_STAR_ONLY",
+      "nonBarredReferenceLocators": [
+        "quanji-khong.txt:L1-L3"
+      ],
+      "schoolAndCastingCompatibility": "3WAY_SPLIT_MATCH_QUANJIV3_IZTRO_CONFLICT_QUANSHU_1607",
+      "barAndQuarantineGates": [
+        "OD-SRC-TB-01"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "predicateReadiness": "NOT_READY_NO_BODY",
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 17,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tai_bach",
+          "actualPalaces": [
+            "tai_bach"
+          ],
+          "matched": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tai_bach",
+          "actualPalaces": [
+            "menh"
+          ],
+          "matched": true
+        }
+      },
+      "classification": "INSUFFICIENT",
+      "independentVerifierVerdict": "VERIFIED"
+    },
+    {
+      "cell": "thien_ma:dien_trach",
+      "unitId": "P2:thien_ma:dien_trach:1",
+      "starId": "thien_ma",
+      "starNameHan": "天馬",
+      "palaceId": "dien_trach",
+      "cohort": "WS4-B",
+      "researcherSessionId": "f877aff1-bded-4adb-8d9c-ebb6972aa4b0",
+      "w18Locator": "T1:154:30:7.26",
+      "w18LocatorsAll": [
+        "T1:154:30:7.26"
+      ],
+      "w18BaselineReason": "INDIVIDUAL_HEADING_LOCATED_BODY_NOT_CAPTURED_IN_REPO",
+      "nonBarredPalaceSpecificRecovered": false,
+      "nonBarredOtherScope": "GENERAL_STAR_ONLY",
+      "nonBarredReferenceLocators": [
+        "w1_frames_75_76R_B.txt:L35-L42",
+        "ws1-7913704.txt:L12"
+      ],
+      "schoolAndCastingCompatibility": "MATCH_12_QUANSHU_IZTRO_ABSENT_1607",
+      "barAndQuarantineGates": [
+        "OD-SRC-TB-01"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "predicateReadiness": "NOT_READY_NO_BODY",
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 21,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "dien_trach",
+          "actualPalaces": [
+            "dien_trach"
+          ],
+          "matched": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "dien_trach",
+          "actualPalaces": [
+            "no_boc"
+          ],
+          "matched": true
+        }
+      },
+      "classification": "INSUFFICIENT",
+      "independentVerifierVerdict": "VERIFIED"
+    },
+    {
+      "cell": "thien_ma:huynh_de",
+      "unitId": "P2:thien_ma:huynh_de:1",
+      "starId": "thien_ma",
+      "starNameHan": "天馬",
+      "palaceId": "huynh_de",
+      "cohort": "WS4-B",
+      "researcherSessionId": "f877aff1-bded-4adb-8d9c-ebb6972aa4b0",
+      "w18Locator": "T1:222:28:15.2.23",
+      "w18LocatorsAll": [
+        "T1:222:28:15.2.23"
+      ],
+      "w18BaselineReason": "INDIVIDUAL_HEADING_LOCATED_BODY_NOT_CAPTURED_IN_REPO",
+      "nonBarredPalaceSpecificRecovered": false,
+      "nonBarredOtherScope": "GENERAL_STAR_ONLY",
+      "nonBarredReferenceLocators": [
+        "w1_frames_75_76R_B.txt:L35-L42",
+        "ws1-7913704.txt:L12"
+      ],
+      "schoolAndCastingCompatibility": "MATCH_12_QUANSHU_IZTRO_ABSENT_1607",
+      "barAndQuarantineGates": [
+        "OD-SRC-TB-01"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "predicateReadiness": "NOT_READY_NO_BODY",
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 13,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "huynh_de",
+          "actualPalaces": [
+            "huynh_de"
+          ],
+          "matched": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "huynh_de",
+          "actualPalaces": [
+            "no_boc"
+          ],
+          "matched": true
+        }
+      },
+      "classification": "INSUFFICIENT",
+      "independentVerifierVerdict": "VERIFIED"
+    },
+    {
+      "cell": "thien_ma:phu_mau",
+      "unitId": "P2:thien_ma:phu_mau:1",
+      "starId": "thien_ma",
+      "starNameHan": "天馬",
+      "palaceId": "phu_mau",
+      "cohort": "WS4-B",
+      "researcherSessionId": "f877aff1-bded-4adb-8d9c-ebb6972aa4b0",
+      "w18Locator": "T1:131:7:5.2.26",
+      "w18LocatorsAll": [
+        "T1:131:7:5.2.26"
+      ],
+      "w18BaselineReason": "INDIVIDUAL_HEADING_LOCATED_BODY_NOT_CAPTURED_IN_REPO",
+      "nonBarredPalaceSpecificRecovered": false,
+      "nonBarredOtherScope": "GENERAL_STAR_ONLY",
+      "nonBarredReferenceLocators": [
+        "w1_frames_75_76R_B.txt:L35-L42",
+        "ws1-7913704.txt:L12"
+      ],
+      "schoolAndCastingCompatibility": "MATCH_12_QUANSHU_IZTRO_ABSENT_1607",
+      "barAndQuarantineGates": [
+        "OD-SRC-TB-01"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "predicateReadiness": "NOT_READY_NO_BODY",
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 17,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "phu_mau",
+          "actualPalaces": [
+            "phu_mau"
+          ],
+          "matched": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "phu_mau",
+          "actualPalaces": [
+            "no_boc"
+          ],
+          "matched": true
+        }
+      },
+      "classification": "INSUFFICIENT",
+      "independentVerifierVerdict": "VERIFIED"
+    },
+    {
+      "cell": "thien_ma:phuc_duc",
+      "unitId": "P2:thien_ma:phuc_duc:1",
+      "starId": "thien_ma",
+      "starNameHan": "天馬",
+      "palaceId": "phuc_duc",
+      "cohort": "WS4-B",
+      "researcherSessionId": "f877aff1-bded-4adb-8d9c-ebb6972aa4b0",
+      "w18Locator": "T1:139:22:6.1.29",
+      "w18LocatorsAll": [
+        "T1:139:22:6.1.29"
+      ],
+      "w18BaselineReason": "INDIVIDUAL_HEADING_LOCATED_BODY_NOT_CAPTURED_IN_REPO",
+      "nonBarredPalaceSpecificRecovered": false,
+      "nonBarredOtherScope": "GENERAL_STAR_ONLY",
+      "nonBarredReferenceLocators": [
+        "w1_frames_75_76R_B.txt:L35-L42",
+        "ws1-7913704.txt:L12"
+      ],
+      "schoolAndCastingCompatibility": "MATCH_12_QUANSHU_IZTRO_ABSENT_1607",
+      "barAndQuarantineGates": [
+        "OD-SRC-TB-01"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "predicateReadiness": "NOT_READY_NO_BODY",
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 19,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "phuc_duc",
+          "actualPalaces": [
+            "phuc_duc"
+          ],
+          "matched": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "phuc_duc",
+          "actualPalaces": [
+            "no_boc"
+          ],
+          "matched": true
+        }
+      },
+      "classification": "INSUFFICIENT",
+      "independentVerifierVerdict": "VERIFIED"
+    },
+    {
+      "cell": "thien_ma:thien_di",
+      "unitId": "P2:thien_ma:thien_di:1",
+      "starId": "thien_ma",
+      "starNameHan": "天馬",
+      "palaceId": "thien_di",
+      "cohort": "WS4-B",
+      "researcherSessionId": "f877aff1-bded-4adb-8d9c-ebb6972aa4b0",
+      "w18Locator": "T1:179:6:10.24",
+      "w18LocatorsAll": [
+        "T1:179:6:10.24"
+      ],
+      "w18BaselineReason": "INDIVIDUAL_HEADING_LOCATED_BODY_NOT_CAPTURED_IN_REPO",
+      "nonBarredPalaceSpecificRecovered": false,
+      "nonBarredOtherScope": "GENERAL_STAR_ONLY",
+      "nonBarredReferenceLocators": [
+        "w1_frames_75_76R_B.txt:L35-L42",
+        "ws1-7913704.txt:L12"
+      ],
+      "schoolAndCastingCompatibility": "MATCH_12_QUANSHU_IZTRO_ABSENT_1607",
+      "barAndQuarantineGates": [
+        "OD-SRC-TB-01"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "predicateReadiness": "NOT_READY_NO_BODY",
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 3,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "thien_di",
+          "actualPalaces": [
+            "thien_di"
+          ],
+          "matched": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "thien_di",
+          "actualPalaces": [
+            "no_boc"
+          ],
+          "matched": true
+        }
+      },
+      "classification": "INSUFFICIENT",
+      "independentVerifierVerdict": "VERIFIED"
+    },
+    {
+      "cell": "thien_quan:phuc_duc",
+      "unitId": "P2:thien_quan:phuc_duc:1",
+      "starId": "thien_quan",
+      "starNameHan": "天官",
+      "palaceId": "phuc_duc",
+      "cohort": "WS4-B",
+      "researcherSessionId": "f877aff1-bded-4adb-8d9c-ebb6972aa4b0",
+      "w18Locator": "T1:142:16:6.1.55",
+      "w18LocatorsAll": [
+        "T1:142:16:6.1.55"
+      ],
+      "w18BaselineReason": "GROUP_HEADING_ONLY_BODY_NOT_CAPTURED_IN_REPO",
+      "nonBarredPalaceSpecificRecovered": false,
+      "nonBarredOtherScope": "GENERAL_STAR_ONLY",
+      "nonBarredReferenceLocators": [
+        "thien-quan.txt:L1-L3"
+      ],
+      "schoolAndCastingCompatibility": "MATCH_10_STEMS_QUANJIV3_IZTRO_ABSENT_QUANSHU_1607",
+      "barAndQuarantineGates": [
+        "OD-SRC-TB-01"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "predicateReadiness": "NOT_READY_NO_BODY",
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 17,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "phuc_duc",
+          "actualPalaces": [
+            "phuc_duc"
+          ],
+          "matched": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "phuc_duc",
+          "actualPalaces": [
+            "thien_di"
+          ],
+          "matched": true
+        }
+      },
+      "classification": "INSUFFICIENT",
+      "independentVerifierVerdict": "VERIFIED"
+    },
+    {
+      "cell": "thieu_am:tat_ach",
+      "unitId": "P2:thieu_am:tat_ach:1",
+      "starId": "thieu_am",
+      "starNameHan": "少陰",
+      "palaceId": "tat_ach",
+      "cohort": "WS4-A",
+      "researcherSessionId": "b4b2428b-f05d-4bd7-aba9-a13f593d21e1",
+      "w18Locator": "T1:182:3:11.1.7",
+      "w18LocatorsAll": [
+        "T1:182:3:11.1.7"
+      ],
+      "w18BaselineReason": "GROUP_HEADING_ONLY_BODY_NOT_CAPTURED_IN_REPO",
+      "nonBarredPalaceSpecificRecovered": false,
+      "nonBarredOtherScope": "NONE",
+      "nonBarredReferenceLocators": [],
+      "schoolAndCastingCompatibility": "NATAL_B3_THAI_TUE_12_ABSENT_CHECKED_CLASSICS",
+      "barAndQuarantineGates": [
+        "OD-SRC-TB-01"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "predicateReadiness": "NOT_READY_NO_BODY",
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 11,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "tat_ach"
+          ],
+          "matched": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "phuc_duc"
+          ],
+          "matched": true
+        }
+      },
+      "classification": "INSUFFICIENT",
+      "independentVerifierVerdict": "VERIFIED"
+    },
+    {
+      "cell": "thieu_duong:tat_ach",
+      "unitId": "P2:thieu_duong:tat_ach:1",
+      "starId": "thieu_duong",
+      "starNameHan": "少陽",
+      "palaceId": "tat_ach",
+      "cohort": "WS4-A",
+      "researcherSessionId": "b4b2428b-f05d-4bd7-aba9-a13f593d21e1",
+      "w18Locator": "T1:182:3:11.1.7",
+      "w18LocatorsAll": [
+        "T1:182:3:11.1.7"
+      ],
+      "w18BaselineReason": "GROUP_HEADING_ONLY_BODY_NOT_CAPTURED_IN_REPO",
+      "nonBarredPalaceSpecificRecovered": false,
+      "nonBarredOtherScope": "NONE",
+      "nonBarredReferenceLocators": [],
+      "schoolAndCastingCompatibility": "NATAL_B3_THAI_TUE_12_ABSENT_CHECKED_CLASSICS",
+      "barAndQuarantineGates": [
+        "OD-SRC-TB-01"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "predicateReadiness": "NOT_READY_NO_BODY",
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 15,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "tat_ach"
+          ],
+          "matched": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "menh"
+          ],
+          "matched": true
+        }
+      },
+      "classification": "INSUFFICIENT",
+      "independentVerifierVerdict": "VERIFIED"
+    },
+    {
+      "cell": "tuong_quan:no_boc",
+      "unitId": "P2:tuong_quan:no_boc:1",
+      "starId": "tuong_quan",
+      "starNameHan": "將軍",
+      "palaceId": "no_boc",
+      "cohort": "WS4-A",
+      "researcherSessionId": "b4b2428b-f05d-4bd7-aba9-a13f593d21e1",
+      "w18Locator": "T1:172:28:9.2.8",
+      "w18LocatorsAll": [
+        "T1:172:28:9.2.8"
+      ],
+      "w18BaselineReason": "INDIVIDUAL_HEADING_LOCATED_BODY_NOT_CAPTURED_IN_REPO",
+      "nonBarredPalaceSpecificRecovered": false,
+      "nonBarredOtherScope": "GENERAL_STAR_ONLY",
+      "nonBarredReferenceLocators": [
+        "derived-juan2.txt:L104",
+        "w1_juan3_K.txt:L156",
+        "ws2-1963110.txt:L39"
+      ],
+      "schoolAndCastingCompatibility": "MATCH_QUANSHU_BAC_SI_12_OD_SUP_TQ_01",
+      "barAndQuarantineGates": [
+        "OD-SRC-TB-01"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "predicateReadiness": "NOT_READY_NO_BODY",
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 19,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "no_boc",
+          "actualPalaces": [
+            "no_boc"
+          ],
+          "matched": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "expectedPalace": "no_boc",
+          "actualPalaces": [
+            "tai_bach"
+          ],
+          "matched": true
+        }
+      },
+      "classification": "INSUFFICIENT",
+      "independentVerifierVerdict": "VERIFIED"
+    }
+  ]
+}

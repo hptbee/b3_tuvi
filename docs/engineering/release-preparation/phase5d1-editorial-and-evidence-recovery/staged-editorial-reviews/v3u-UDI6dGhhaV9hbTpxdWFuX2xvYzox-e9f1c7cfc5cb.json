@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9hbTpxdWFuX2xvYzox",
+  "reviewedDigest": "e9f1c7cfc5cb28b9ac3628fbec42305abc52698410fbecd6cac055d43392a9e3",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-20T12:03:14Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved under b3-release-policy/3 and b3-ai-editorial-rubric/1. P2:thai_am:quan_loc:1 accurately paraphrases J2-746 (天同同文武皆宜) for Thái Âm co-hosting Thiên Đồng at Quan Lộc, maps every condition, MDC-P2BR/1#P2-BR brightness exclusion (Tý nhập miếu applies; Ngọ hãm địa excluded per J2-746 and J2-743), CO-1 in-palace malefic/supporting-star exclusions (J2-756..758, J2-762), and UNRESOLVED branches (J2-758, J2-760, J2-761, J2-763) faithfully into natural Vietnamese without raw IDs or Han leaks, preserves full adverse classical readings, discloses open relations and unassessed opposite/trine zones without quoting unreleased peers, obeys Rule G, and keeps sourceAuthentication and rights UNRESOLVED.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://58d5c12e-0374-4dba-8490-6230218f8fcd (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c@invokeStep:1893->deliveryStep:1908; hostVerifiedModel=gemini-4-carbon-high; plannerSteps=[1,5,8,10]; tokensIn=215783/out=26536; window=2026-12-20T11:58:41Z..2026-12-20T12:03:14Z; readFiles=[v3u-UDI6dGhhaV9hbTpxdWFuX2xvYzox.json,RELEASE_GOVERNANCE_V2.md,INTERPRETATION_EDITORIAL_POLICY.md]; bundleSha256=e2493241df6ca32d2818abf926c5ed8e861e2474e36015d6d70c54e6917c756f; transcriptJsonlSha256=cc4e5af7e3cd015e0888601d4eaf4b5986c9870dbd3b5db4d6e84820534d6f78 (34789B); transcriptFullSha256=bf18aece4fb52b6ba5c391c6d09a13bd3f985847f82b9ebc9d3924fdf8b87bd5 (181694B); apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
