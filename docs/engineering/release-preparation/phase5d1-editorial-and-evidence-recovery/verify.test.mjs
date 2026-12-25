@@ -4,7 +4,18 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 
-import { PKG_DIR, REPO_ROOT, canonicalSha256, sha256Lf, verifyPhase5d1 } from './verify.mjs';
+import {
+  CANONICAL_LIFECYCLE_DEEP_SEMANTICS_SLICE_SHA256,
+  CANONICAL_POST_BUG4_TARGET_SHAS,
+  CANONICAL_PRE_BUG4_TARGET_SHAS,
+  PKG_DIR,
+  REPO_ROOT,
+  canonicalSha256,
+  lifecycleDeepSemanticsSliceSha256,
+  sha256Lf,
+  verifyPhase5d1,
+} from './verify.mjs';
+import { applyJsonPatchVerified } from '../../../../backend/src/knowledge/semantics/interpretationV3/wave2Reconciliation.js';
 import { formationChartRecord, prepareFormationChart } from '../../../../backend/src/knowledge/semantics/formationsV3/chartFacts.js';
 import {
   CANONICAL_FORMATION_LIFECYCLE_STATES,
@@ -87,6 +98,34 @@ function copyMockRoot(mutator) {
   return tmpRoot;
 }
 
+function revertBug4TargetInRoot(tmpRoot, bug4, targetPath) {
+  if (targetPath === bug4.extraMarkdownCorrection.targetPath) {
+    const abs = path.join(tmpRoot, targetPath);
+    const lines = fs.readFileSync(abs, 'utf8').replace(/\r\n/g, '\n').split('\n');
+    lines[bug4.extraMarkdownCorrection.line - 1] = bug4.extraMarkdownCorrection.oldLine;
+    fs.writeFileSync(abs, lines.join('\n'), 'utf8');
+    return;
+  }
+  const spec = bug4.stagedFilePatches.find((p) => p.targetPath === targetPath);
+  assert.ok(spec, `missing bug4 patch spec for ${targetPath}`);
+  const abs = path.join(tmpRoot, targetPath);
+  const doc = JSON.parse(fs.readFileSync(abs, 'utf8'));
+  const reverseOps = [];
+  for (let i = 0; i < spec.rfc6902Patch.length; i += 1) {
+    const op = spec.rfc6902Patch[i];
+    if (op.op === 'add' && op.path === '/sources/-') {
+      const idx = doc.sources.findIndex((s) => s.id === op.value.id);
+      assert.ok(idx >= 0, `expected added source ${op.value.id}`);
+      doc.sources.splice(idx, 1);
+    } else if (op.op === 'test' && spec.rfc6902Patch[i + 1]?.op === 'replace' && spec.rfc6902Patch[i + 1].path === op.path) {
+      reverseOps.push({ op: 'replace', path: op.path, value: op.value });
+      i += 1;
+    }
+  }
+  const reverted = reverseOps.length > 0 ? applyJsonPatchVerified(doc, reverseOps).document : doc;
+  fs.writeFileSync(abs, JSON.stringify(reverted, null, 2) + '\n', 'utf8');
+}
+
 const makeRuntimeOverride = (overrideEval) => ({
   formationChartRecord,
   prepareFormationChart,
@@ -105,6 +144,7 @@ test('Phase 5D.1 package passes full non-circular verification across WS1-WS5, F
   const res = verifyPhase5d1();
   assert.equal(res.ok, true);
   assert.ok(['ORIGIN_MAIN', 'POST_PR1108'].includes(res.snapshotId));
+  assert.equal(res.bug4State, 'POST_BUG4_APPLIED');
   assert.deepEqual(res.ws1, { total: 10, approved: 8, rejected: 2, uniqueGlobalSessions: 20 });
   assert.deepEqual(res.ws2, { verdict: 'VALID_PENDING_GOVERNED_ACTIVATION', witnesses: 6, semanticEvalVerified: true });
   assert.deepEqual(res.ws3, { total: 5, verifier: 'VERIFIED', witnesses: 18 });
@@ -331,6 +371,141 @@ test('WS4 BUG-4 negative controls: tampered corpus span hash and leftover Thông
     fs.writeFileSync(bp, JSON.stringify(b, null, 2) + '\n', 'utf8');
     rePinAll(tmp);
     assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /BUG4_SENTENCEMAP_SHA_MISMATCH/);
+  });
+});
+
+test('WS4 BUG-4 atomic dual-state controls: PRE_BUG4_STAGED parity, partial 8/9 & 1/9 fail closed, semantic-slice drift & live op mismatch fail', () => {
+  const bug4 = JSON.parse(fs.readFileSync(path.join(PKG_DIR, 'bug4-source-attribution-remediation.v1.json'), 'utf8'));
+  const all9Targets = [...bug4.stagedFilePatches.map((p) => p.targetPath), bug4.extraMarkdownCorrection.targetPath];
+  assert.equal(Object.keys(CANONICAL_POST_BUG4_TARGET_SHAS).length, 9);
+
+  // Full 9/9 PRE_BUG4_STAGED mock root passes cleanly and reports PRE_BUG4_STAGED
+  const preRoot = copyMockRoot((tmpRoot) => {
+    for (const rel of all9Targets) revertBug4TargetInRoot(tmpRoot, bug4, rel);
+  });
+  try {
+    const preRes = verifyPhase5d1({ root: preRoot });
+    assert.equal(preRes.ok, true);
+    assert.equal(preRes.bug4State, 'PRE_BUG4_STAGED');
+  } finally {
+    fs.rmSync(preRoot, { recursive: true, force: true });
+  }
+
+  // Partial 8/9 application (README.md reverted to pre-patch while 8 JSONs are post-patch) fails closed
+  const partial8of9MdRoot = copyMockRoot((tmpRoot) => {
+    revertBug4TargetInRoot(tmpRoot, bug4, bug4.extraMarkdownCorrection.targetPath);
+  });
+  try {
+    assert.throws(() => verifyPhase5d1({ root: partial8of9MdRoot }), /BUG4_MIXED_OR_UNSUPPORTED_STATE:pre=1\/9:post=8\/9/);
+  } finally {
+    fs.rmSync(partial8of9MdRoot, { recursive: true, force: true });
+  }
+
+  // Partial 8/9 application (lifecycle-deep-semantics.v1.json reverted to pre-patch while 8 others are post-patch) fails closed
+  const lcRel = 'docs/engineering/release-preparation/phase5c-domain-editorial-and-lifecycle/lifecycle-deep-semantics.v1.json';
+  const partial8of9LcRoot = copyMockRoot((tmpRoot) => {
+    revertBug4TargetInRoot(tmpRoot, bug4, lcRel);
+  });
+  try {
+    assert.throws(() => verifyPhase5d1({ root: partial8of9LcRoot }), /BUG4_MIXED_OR_UNSUPPORTED_STATE:pre=1\/9:post=8\/9/);
+  } finally {
+    fs.rmSync(partial8of9LcRoot, { recursive: true, force: true });
+  }
+
+  // Partial 1/9 application (8 reverted to pre-patch, 1 left post-patch) fails closed
+  const partial1of9Root = copyMockRoot((tmpRoot) => {
+    for (const rel of all9Targets.slice(1)) revertBug4TargetInRoot(tmpRoot, bug4, rel);
+  });
+  try {
+    assert.throws(() => verifyPhase5d1({ root: partial1of9Root }), /BUG4_MIXED_OR_UNSUPPORTED_STATE:pre=8\/9:post=1\/9/);
+  } finally {
+    fs.rmSync(partial1of9Root, { recursive: true, force: true });
+  }
+
+  // Semantic-slice drift on lifecycle-deep-semantics.v1.json (mutation outside /entries/8/phaCach/rule) fails closed
+  const lcSliceDriftRoot = copyMockRoot((tmpRoot) => {
+    const abs = path.join(tmpRoot, lcRel);
+    const lcDoc = JSON.parse(fs.readFileSync(abs, 'utf8'));
+    assert.equal(lifecycleDeepSemanticsSliceSha256(lcDoc), CANONICAL_LIFECYCLE_DEEP_SEMANTICS_SLICE_SHA256);
+    lcDoc.entries[0].phaCach.rule = `${lcDoc.entries[0].phaCach.rule} (tampered)`;
+    fs.writeFileSync(abs, JSON.stringify(lcDoc, null, 2) + '\n', 'utf8');
+  });
+  try {
+    assert.throws(() => verifyPhase5d1({ root: lcSliceDriftRoot }), /BUG4_LIFECYCLE_SEMANTIC_SLICE_DRIFT/);
+  } finally {
+    fs.rmSync(lcSliceDriftRoot, { recursive: true, force: true });
+  }
+
+  // Unauthorized third text inside /entries/8/phaCach/rule (slice unchanged, full hash unsupported) fails closed
+  const lcThirdRuleRoot = copyMockRoot((tmpRoot) => {
+    const abs = path.join(tmpRoot, lcRel);
+    const lcDoc = JSON.parse(fs.readFileSync(abs, 'utf8'));
+    lcDoc.entries[8].phaCach.rule = 'unauthorized third rule text';
+    fs.writeFileSync(abs, JSON.stringify(lcDoc, null, 2) + '\n', 'utf8');
+  });
+  try {
+    assert.throws(() => verifyPhase5d1({ root: lcThirdRuleRoot }), /BUG4_MIXED_OR_UNSUPPORTED_STATE:pre=0\/9:post=8\/9/);
+  } finally {
+    fs.rmSync(lcThirdRuleRoot, { recursive: true, force: true });
+  }
+
+  // Live POST_BUG4_APPLIED op mismatch: repinned bug4 patch replace op disagrees with on-disk post-patch file
+  withTmpPkg((tmp) => {
+    const bp = path.join(tmp, 'bug4-source-attribution-remediation.v1.json');
+    const b = JSON.parse(fs.readFileSync(bp, 'utf8'));
+    const p = b.stagedFilePatches.find((x) => x.targetPath === lcRel);
+    const rep = p.rfc6902Patch.find((o) => o.op === 'replace' && o.path === '/entries/8/phaCach/rule');
+    rep.value = `${rep.value} [diverged]`;
+    fs.writeFileSync(bp, JSON.stringify(b, null, 2) + '\n', 'utf8');
+    rePinAll(tmp);
+    assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /BUG4_POST_PATCH_OP_MISMATCH/);
+  });
+
+  // P5D1-BUG4-01 negative controls (all repinned against live POST_BUG4_APPLIED repo):
+  assert.equal(Object.keys(CANONICAL_PRE_BUG4_TARGET_SHAS).length, 9);
+
+  // 1. Repinned empty rfc6902Patch: [] fails closed
+  withTmpPkg((tmp) => {
+    const bp = path.join(tmp, 'bug4-source-attribution-remediation.v1.json');
+    const b = JSON.parse(fs.readFileSync(bp, 'utf8'));
+    const p = b.stagedFilePatches.find((x) => x.targetPath === lcRel);
+    p.rfc6902Patch = [];
+    fs.writeFileSync(bp, JSON.stringify(b, null, 2) + '\n', 'utf8');
+    rePinAll(tmp);
+    assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /BUG4_EMPTY_PATCH/);
+  });
+
+  // 2. Repinned tampered test op value fails reverse-application hash proof
+  withTmpPkg((tmp) => {
+    const bp = path.join(tmp, 'bug4-source-attribution-remediation.v1.json');
+    const b = JSON.parse(fs.readFileSync(bp, 'utf8'));
+    const p = b.stagedFilePatches.find((x) => x.targetPath === lcRel);
+    const testOp = p.rfc6902Patch.find((o) => o.op === 'test' && o.path === '/entries/8/phaCach/rule');
+    testOp.value = `${testOp.value} [tampered-test-op]`;
+    fs.writeFileSync(bp, JSON.stringify(b, null, 2) + '\n', 'utf8');
+    rePinAll(tmp);
+    assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /BUG4_REVERSE_PATCH_HASH_MISMATCH/);
+  });
+
+  // 3. Repinned tampered extraMarkdownCorrection.oldLine fails reverse Markdown hash proof
+  withTmpPkg((tmp) => {
+    const bp = path.join(tmp, 'bug4-source-attribution-remediation.v1.json');
+    const b = JSON.parse(fs.readFileSync(bp, 'utf8'));
+    b.extraMarkdownCorrection.oldLine = `${b.extraMarkdownCorrection.oldLine} [tampered-old-line]`;
+    fs.writeFileSync(bp, JSON.stringify(b, null, 2) + '\n', 'utf8');
+    rePinAll(tmp);
+    assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /BUG4_MD_REVERSE_HASH_MISMATCH/);
+  });
+
+  // 4. Repinned tampered targetBeforeLfSha256 fails locked CANONICAL_PRE_BUG4_TARGET_SHAS check
+  withTmpPkg((tmp) => {
+    const bp = path.join(tmp, 'bug4-source-attribution-remediation.v1.json');
+    const b = JSON.parse(fs.readFileSync(bp, 'utf8'));
+    const p = b.stagedFilePatches.find((x) => x.targetPath === lcRel);
+    p.targetBeforeLfSha256 = '0'.repeat(64);
+    fs.writeFileSync(bp, JSON.stringify(b, null, 2) + '\n', 'utf8');
+    rePinAll(tmp);
+    assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /BUG4_PRE_TARGET_SHA_TAMPERED/);
   });
 });
 
