@@ -18,6 +18,38 @@ try{({makeTrustedBaseV2}=await import('../../../../scripts/trust/authority-v2-ad
 import {normalizedChartCastOf} from '../../routes/contextualRoutes.js';
 import {convertB3} from '../../calendar/b3Calendar.js';
 export const PUBLIC_V3_SCHEMA='b3.v3-public-interpretations/2';
+export const V3_BOOT_ERRORS=Object.freeze({
+ CLOCK_BEHIND_RELEASE_EVIDENCE:'V3_BOOT_ERROR:CLOCK_BEHIND_RELEASE_EVIDENCE',
+ ARTIFACT_MISMATCH_OR_CORRUPT:'V3_BOOT_ERROR:ARTIFACT_MISMATCH_OR_CORRUPT',
+ AUTHORITY_V1_UNAVAILABLE:'V3_BOOT_ERROR:AUTHORITY_V1_UNAVAILABLE',
+ AUTHORITY_V2_DEGRADED:'V3_BOOT_ERROR:AUTHORITY_V2_DEGRADED',
+ EXECUTOR_UNAVAILABLE:'V3_BOOT_ERROR:EXECUTOR_UNAVAILABLE'
+});
+const recordBootError=(diagnostics,code)=>{
+ if(!code)return;
+ if(diagnostics){
+  if(diagnostics.has(code))return;
+  diagnostics.add(code);
+ }
+ console.error(code);
+};
+function maxLedgerReviewedAtMs(ledgerText){
+ try{
+  if(typeof ledgerText!=='string'||!ledgerText.length)return null;
+  const parsed=JSON.parse(ledgerText);
+  if(!Array.isArray(parsed?.entries))return null;
+  let max=null;
+  for(const entry of parsed.entries){
+   if(!Array.isArray(entry?.aiVerification))continue;
+   for(const d of entry.aiVerification){
+    if(typeof d?.reviewedAt!=='string')continue;
+    const ms=Date.parse(d.reviewedAt);
+    if(Number.isFinite(ms)&&(max===null||ms>max))max=ms;
+   }
+  }
+  return max;
+ }catch{return null;}
+}
 // Accepted main commit that carries the owner adoption records the runtime may act on: M3-D8A (#391) and M3-DFR-D8/1 S1/S2 (D8-REG, #430; merge 57eee207). A later adoption
 // is honoured only after a reviewed change moves this pin to an accepted commit that carries it.
 export const V3_DOMAIN_AUTHORITY_BASE='57eee2073cd44fc8c19cfb8aad15f92f2804af3f';
@@ -50,23 +82,42 @@ const validFormationAttachment=(actual,palaceId)=>{
  * capability (authorityCombined.js). Any v2 failure (adapter absent, base refused, lane problem, ambiguity) closes the whole v2
  * contribution and returns the v1 capability unchanged; v2 never opens anything when v1 is closed.
  */
-export function loadPublishedDomainAuthority(root=REPO_ROOT,now=Date.now(),revision=V3_DOMAIN_AUTHORITY_BASE,revisionV2=V3_DOMAIN_AUTHORITY_V2_BASE){
+function loadDomainAuthorityInternal(root,now,revision,revisionV2,diagnostics,maxTimestampMs=null){
+ const emitClockOrV1=()=>{
+  const maxMs=maxTimestampMs??maxLedgerReviewedAtMs(readV3Text(root,V3_PATHS.aiLedger));
+  const code=typeof now==='number'&&Number.isFinite(now)&&maxMs!==null&&now<maxMs
+   ?V3_BOOT_ERRORS.CLOCK_BEHIND_RELEASE_EVIDENCE
+   :V3_BOOT_ERRORS.AUTHORITY_V1_UNAVAILABLE;
+  recordBootError(diagnostics,code);
+ };
  let v1;
  try{
-  if(typeof makeTrustedBase!=='function')return null;
+  if(typeof makeTrustedBase!=='function'){emitClockOrV1();return null;}
   const loaded=loadDomainContractAuthority(root,now,{trustedBase:makeTrustedBase({repoRoot:root,revision})});
   const report=inspectAuthority(loaded.capability);
   v1=report&&report.mode==='OWNER_ADOPTION'&&report.adopted===true&&report.simulated===false&&report.trustedBaseRevision===revision?loaded.capability:null;
- }catch{return null;}
- if(v1===null||revisionV2===null)return v1;
+  if(v1===null){emitClockOrV1();return null;}
+ }catch{emitClockOrV1();return null;}
+ if(revisionV2===null)return v1;
  try{
-  if(typeof makeTrustedBaseV2!=='function'||typeof revisionV2!=='string'||!/^[a-f0-9]{40}$/.test(revisionV2))return v1;
+  if(typeof makeTrustedBaseV2!=='function'||typeof revisionV2!=='string'||!/^[a-f0-9]{40}$/.test(revisionV2)){
+   recordBootError(diagnostics,V3_BOOT_ERRORS.AUTHORITY_V2_DEGRADED);
+   return v1;
+  }
   const v2=loadDomainContractAuthorityV2(root,now,{trustedBase:makeTrustedBaseV2({repoRoot:root,revision:revisionV2}),v1Capability:v1});
   const combined=combineDomainAuthority(v1,v2.capability,{expectedRevisionV2:revisionV2});
   const report=combined&&inspectAuthority(combined);
-  return report&&report.mode===COMBINED_AUTHORITY_MODE&&report.adopted===true&&report.simulated===false&&report.trustedBaseRevision===revision
-   &&report.trustedBaseRevisionV2===revisionV2?combined:v1;
- }catch{return v1;}
+  if(report&&report.mode===COMBINED_AUTHORITY_MODE&&report.adopted===true&&report.simulated===false&&report.trustedBaseRevision===revision
+   &&report.trustedBaseRevisionV2===revisionV2)return combined;
+  recordBootError(diagnostics,V3_BOOT_ERRORS.AUTHORITY_V2_DEGRADED);
+  return v1;
+ }catch{
+  recordBootError(diagnostics,V3_BOOT_ERRORS.AUTHORITY_V2_DEGRADED);
+  return v1;
+ }
+}
+export function loadPublishedDomainAuthority(root=REPO_ROOT,now=Date.now(),revision=V3_DOMAIN_AUTHORITY_BASE,revisionV2=V3_DOMAIN_AUTHORITY_V2_BASE){
+ return loadDomainAuthorityInternal(root,now,revision,revisionV2,new Set());
 }
 const sortedEqual=(a,b)=>Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&[...a].sort().every((x,i)=>x===[...b].sort()[i]);
 /**
@@ -92,11 +143,15 @@ const jsonEqual=(a,b)=>{
  return true;
 };
 const PREFROZEN_RECORDS=Symbol('b3.v3.prefrozenRecords');
+const BOOT_DIAGNOSTICS=Symbol('b3.v3.bootDiagnostics');
 const identityOf=(r,unitId)=>({unitId,candidateId:r.candidateId,contentDigest:r.contentDigest,servedUnder:r.servedUnder?[...r.servedUnder.decisions].sort():null});
 const response=(availability,selection,interpretations=[],undetermined=false)=>freeze({schema:PUBLIC_V3_SCHEMA,availability,selection:{starId:selection.starId,palaceId:selection.palaceId},interpretations,undetermined});
 /** Fixtures supply only server-owned input texts, never a frontend allowlist or approval boolean. */
 export function createV3ReleaseRuntime(inputs,artifactText,{root=REPO_ROOT,now=Date.now(),executorFactory=createPublishedP2Executor,domainAuthority=loadPublishedDomainAuthority}={}){
  const authorized=new Map();
+ const diagnostics=new Set();
+ const maxReviewed=maxLedgerReviewedAtMs(inputs?.aiLedger);
+ const isClockBehind=typeof now==='number'&&Number.isFinite(now)&&maxReviewed!==null&&now<maxReviewed;
  try{
   // Shared canonical evaluator derives permission from current exact content, registries, decisions and reports.
   const {artifact,evaluation}=deriveV3Release(inputs,{now});
@@ -111,17 +166,35 @@ export function createV3ReleaseRuntime(inputs,artifactText,{root=REPO_ROOT,now=D
    const record=packetById.get(id);if(!record||record.contentDigest!==item.contentDigest)continue;
    const servedUnder=record.editorialDefinition.servedUnder;
    authorized.set(id,freeze({...structuredClone(item),...(servedUnder?{servedUnder:structuredClone(servedUnder)}:{})}));}
- }catch{authorized.clear();/* malformed/missing/stale evidence always means no permission */}
+ }catch{
+  authorized.clear();/* malformed/missing/stale evidence always means no permission */
+  recordBootError(diagnostics,isClockBehind?V3_BOOT_ERRORS.CLOCK_BEHIND_RELEASE_EVIDENCE:V3_BOOT_ERRORS.ARTIFACT_MISMATCH_OR_CORRUPT);
+ }
+ if(authorized.size===0&&isClockBehind){
+  recordBootError(diagnostics,V3_BOOT_ERRORS.CLOCK_BEHIND_RELEASE_EVIDENCE);
+ }
  // The capability is needed only when some authorized record declares a decision. Without it, declared records are not
  // authorized at all, so every selection behaves exactly as it would without them (never a spurious not_evaluable).
- const rawCapability=[...authorized.values()].some(r=>r.servedUnder)?domainAuthority(root,now):null;
- const capReport=rawCapability?inspectAuthority(rawCapability):null;
- const capability=capReport&&OWNER_MODES.has(capReport.mode)&&capReport.adopted===true&&capReport.simulated===false?rawCapability:null;
+ let capability=null;
+ if([...authorized.values()].some(r=>r.servedUnder)){
+  const rawCapability=domainAuthority===loadPublishedDomainAuthority
+   ?loadDomainAuthorityInternal(root,now,V3_DOMAIN_AUTHORITY_BASE,V3_DOMAIN_AUTHORITY_V2_BASE,diagnostics,maxReviewed)
+   :domainAuthority(root,now);
+  const capReport=rawCapability?inspectAuthority(rawCapability):null;
+  capability=capReport&&OWNER_MODES.has(capReport.mode)&&capReport.adopted===true&&capReport.simulated===false?rawCapability:null;
+  if(capability===null){
+   if(!diagnostics.has(V3_BOOT_ERRORS.CLOCK_BEHIND_RELEASE_EVIDENCE)){
+    recordBootError(diagnostics,V3_BOOT_ERRORS.AUTHORITY_V1_UNAVAILABLE);
+   }
+  }else if(V3_DOMAIN_AUTHORITY_V2_BASE!==null&&capReport.mode==='OWNER_ADOPTION'){
+   recordBootError(diagnostics,V3_BOOT_ERRORS.AUTHORITY_V2_DEGRADED);
+  }
+ }
  // The same holds per record: one whose declared decisions are not all active under this capability (for example a decision
  // adopted after the pinned accepted base) is dropped, so it never turns a selection into a spurious not_evaluable either.
  const active=capability?activeDecisions(capability):new Set();
  for(const [id,r] of authorized)if(r.servedUnder&&!(capability&&r.servedUnder.decisions.every(d=>active.has(d))))authorized.delete(id);
- return createV3Interpreter(authorized.values(),{root,executorFactory,capability,[PREFROZEN_RECORDS]:true});
+ return createV3Interpreter(authorized.values(),{root,executorFactory,capability,[PREFROZEN_RECORDS]:true,[BOOT_DIAGNOSTICS]:diagnostics});
 }
 /**
  * Serves already-authorized records only. Exported so tests can exercise the selection
@@ -136,6 +209,19 @@ export function createV3ReleaseRuntime(inputs,artifactText,{root=REPO_ROOT,now=D
  */
 export function createV3Interpreter(records,options={}){
  const {root=REPO_ROOT,executorFactory=createPublishedP2Executor,capability=null}=options;
+ const diagnostics=options[BOOT_DIAGNOSTICS] instanceof Set?options[BOOT_DIAGNOSTICS]:new Set();
+ let cachedBootDiagnostics=null;
+ const addBootError=code=>{if(code&&!diagnostics.has(code)){diagnostics.add(code);cachedBootDiagnostics=null;console.error(code);}};
+ const bootDiagnostics=()=>{if(cachedBootDiagnostics===null)cachedBootDiagnostics=Object.freeze([...diagnostics]);return cachedBootDiagnostics;};
+ const readinessStatus=()=>{
+  if(!authorized.length)return 'unavailable';
+  if(diagnostics.has(V3_BOOT_ERRORS.EXECUTOR_UNAVAILABLE)
+   ||diagnostics.has(V3_BOOT_ERRORS.CLOCK_BEHIND_RELEASE_EVIDENCE)
+   ||diagnostics.has(V3_BOOT_ERRORS.ARTIFACT_MISMATCH_OR_CORRUPT))return 'unavailable';
+  if(diagnostics.has(V3_BOOT_ERRORS.AUTHORITY_V1_UNAVAILABLE)
+   ||diagnostics.has(V3_BOOT_ERRORS.AUTHORITY_V2_DEGRADED))return 'degraded';
+  return 'ready';
+ };
  const all=options[PREFROZEN_RECORDS]===true?[...records]:[...records].map(r=>freeze(structuredClone(r)));
  // Atomic pair: a record whose same-chart pair is read from two entries is served only while its peer is authorized too.
  const ids=new Set(all.map(r=>r.candidateId));
@@ -165,7 +251,7 @@ export function createV3Interpreter(records,options={}){
  let executor=null,executorReady=false,warmed=false;
  // Built once per process. A failed build is cached as an executor that determines nothing (fail closed, logged
  // once) instead of re-loading every pinned wave source on each request.
- const ensureExecutor=()=>{if(!executor){try{const built=executorFactory(root,{capability});if(typeof built!=='function')throw Error('V3_EXECUTOR_INVALID');executor=built;executorReady=true;}catch(e){console.error(`V3 executor unavailable: ${e?.message??e}`);executor=()=>null;executorReady=false;}}return executor;};
+ const ensureExecutor=()=>{if(!executor){try{const built=executorFactory(root,{capability});if(typeof built!=='function')throw Error('V3_EXECUTOR_INVALID');executor=built;executorReady=true;}catch{addBootError(V3_BOOT_ERRORS.EXECUTOR_UNAVAILABLE);executor=()=>null;executorReady=false;}}return executor;};
  // Shared single/batch evaluation path. `trace`, when given, receives the identity of each served item (aligned with `interpretations`)
  // and of each undetermined record; it is a server-internal side channel (released-synthesis layer) and never changes the public response.
  function evaluateCast(cast,certainty,selection,trace,preparedChart=null){
@@ -232,6 +318,10 @@ export function createV3Interpreter(records,options={}){
  }
  return Object.freeze({
   releasedCount:()=>authorized.length,
+  /** Pure non-initializing snapshot of unique constant non-PII V3_BOOT_ERROR:* codes recorded at boot / executor init. */
+  bootDiagnostics,
+  /** Pure non-initializing readiness state derived from authorized count and recorded boot diagnostics. */
+  readinessStatus,
   /** Pre-warms the single fail-closed executor and all active lazy registries once without caching any birth input; returns true only when ready. */
   warm:()=>{
    if(!authorized.length)return false;

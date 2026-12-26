@@ -1,9 +1,19 @@
 // V3 runtime selection cardinality: 0/1/2 authorized matches. SYNTHETIC isolated approvals only.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import http from 'node:http';
 import {fileURLToPath} from 'node:url';
-import {createV3Interpreter,createV3ReleaseRuntime,PUBLIC_V3_SCHEMA} from '../src/knowledge/v3Release/v3Runtime.js';
-import {readV3Inputs,V3_LIBRARY,deriveV3Release} from '../scripts/buildV3Release.mjs';
+import {
+ createV3Interpreter,
+ createV3ReleaseRuntime,
+ defaultV3Release,
+ loadPublishedDomainAuthority,
+ PUBLIC_V3_SCHEMA,
+ V3_BOOT_ERRORS,
+ V3_DOMAIN_AUTHORITY_BASE
+} from '../src/knowledge/v3Release/v3Runtime.js';
+import {readV3Inputs,readV3Text,V3_LIBRARY,V3_PATHS,deriveV3Release} from '../scripts/buildV3Release.mjs';
+import {createApp} from '../src/app.js';
 import {normalizedChartOf} from '../src/routes/contextualRoutes.js';
 import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
 import {PILOT_TOKEN,PILOT_UNIT_ID,V3_RECORD_IDS,tokenOf,unitIdOf} from '../src/knowledge/v3Release/v3Content.js';
@@ -25,7 +35,10 @@ test('a failing executor build is attempted once per interpreter and fails close
  const record=pilotRecord();let calls=0;const errors=[];t.mock.method(console,'error',(...a)=>errors.push(a.join(' ')));
  const r=createV3Interpreter([record],{root,executorFactory:()=>{calls++;throw Error('SYNTHETIC_BUILD_FAILURE');}});
  for(let i=0;i<3;i++)emptyShape(r.interpret(input,selection),'not_evaluable');
- assert.equal(calls,1);assert.equal(errors.length,1);assert.match(errors[0],/SYNTHETIC_BUILD_FAILURE/);
+ assert.equal(calls,1);assert.equal(errors.length,1);assert.equal(errors[0],V3_BOOT_ERRORS.EXECUTOR_UNAVAILABLE);
+ assert.ok(!errors[0].includes('SYNTHETIC_BUILD_FAILURE'));
+ assert.deepEqual(r.bootDiagnostics(),[V3_BOOT_ERRORS.EXECUTOR_UNAVAILABLE]);
+ assert.equal(r.readinessStatus(),'unavailable');
 });
 
 test('1 authorized match is unchanged: served through the real compiler; a non-matching selection is no_applicable',()=>{
@@ -128,4 +141,96 @@ test('star absent from the selected palace is no_applicable for both 1 and 2 mat
  const one=createV3Interpreter([first],{root,executorFactory:factory}).interpret(absent,selection);
  const two=createV3Interpreter([first,second],{root,executorFactory:factory}).interpret(absent,selection);
  emptyShape(one,'no_applicable');emptyShape(two,'no_applicable');assert.equal(JSON.stringify(one),JSON.stringify(two));assert.equal(calls,0);
+});
+
+test('defaultV3Release with current strict clock reports 1236 released, ready status, and empty boot diagnostics',()=>{
+ assert.equal(defaultV3Release.releasedCount(),1236);
+ assert.equal(defaultV3Release.readinessStatus(),'ready');
+ assert.deepEqual(defaultV3Release.bootDiagnostics(),[]);
+ assert.equal(Object.isFrozen(defaultV3Release.bootDiagnostics()),true);
+});
+
+test('clock behind release evidence yields 0 authorized records, CLOCK_BEHIND_RELEASE_EVIDENCE, and unavailable readiness',t=>{
+ const errors=[];t.mock.method(console,'error',(...a)=>errors.push(a.join(' ')));
+ const artifactText=readV3Text(root,V3_PATHS.artifact);
+ const pastRuntime=createV3ReleaseRuntime(real,artifactText,{root,now:Date.parse('2025-01-01T00:00:00Z')});
+ assert.equal(pastRuntime.releasedCount(),0);
+ assert.equal(pastRuntime.readinessStatus(),'unavailable');
+ assert.ok(pastRuntime.bootDiagnostics().includes(V3_BOOT_ERRORS.CLOCK_BEHIND_RELEASE_EVIDENCE));
+ assert.ok(errors.includes(V3_BOOT_ERRORS.CLOCK_BEHIND_RELEASE_EVIDENCE));
+ assert.ok(errors.every(msg=>Object.values(V3_BOOT_ERRORS).includes(msg)));
+});
+
+test('corrupt artifact JSON records ARTIFACT_MISMATCH_OR_CORRUPT and reports unavailable without leaking raw errors',t=>{
+ const errors=[];t.mock.method(console,'error',(...a)=>errors.push(a.join(' ')));
+ const corruptRuntime=createV3ReleaseRuntime(real,'{not-valid-json-SECRET_SENTINEL',{root});
+ assert.equal(corruptRuntime.releasedCount(),0);
+ assert.equal(corruptRuntime.readinessStatus(),'unavailable');
+ assert.deepEqual(corruptRuntime.bootDiagnostics(),[V3_BOOT_ERRORS.ARTIFACT_MISMATCH_OR_CORRUPT]);
+ assert.deepEqual(errors,[V3_BOOT_ERRORS.ARTIFACT_MISMATCH_OR_CORRUPT]);
+ assert.ok(!errors.join(' ').includes('SECRET_SENTINEL'));
+});
+
+test('missing V1 authority records AUTHORITY_V1_UNAVAILABLE and reports degraded readiness',t=>{
+ const errors=[];t.mock.method(console,'error',(...a)=>errors.push(a.join(' ')));
+ const artifactText=readV3Text(root,V3_PATHS.artifact);
+ const r=createV3ReleaseRuntime(real,artifactText,{root,domainAuthority:()=>null});
+ assert.ok(r.releasedCount()>0,'undeclared records remain available when V1 authority is unavailable');
+ assert.equal(r.readinessStatus(),'degraded');
+ assert.deepEqual(r.bootDiagnostics(),[V3_BOOT_ERRORS.AUTHORITY_V1_UNAVAILABLE]);
+ assert.deepEqual(errors,[V3_BOOT_ERRORS.AUTHORITY_V1_UNAVAILABLE]);
+});
+
+test('degraded V2 authority records AUTHORITY_V2_DEGRADED and reports degraded readiness',t=>{
+ const errors=[];t.mock.method(console,'error',(...a)=>errors.push(a.join(' ')));
+ const artifactText=readV3Text(root,V3_PATHS.artifact);
+ const r=createV3ReleaseRuntime(real,artifactText,{
+  root,
+  domainAuthority:(repoRoot,now)=>loadPublishedDomainAuthority(repoRoot,now,V3_DOMAIN_AUTHORITY_BASE,'0'.repeat(40))
+ });
+ assert.ok(r.releasedCount()>0,'V1 records remain available when V2 authority degrades');
+ assert.equal(r.readinessStatus(),'degraded');
+ assert.ok(r.bootDiagnostics().includes(V3_BOOT_ERRORS.AUTHORITY_V2_DEGRADED));
+ assert.ok(errors.includes(V3_BOOT_ERRORS.AUTHORITY_V2_DEGRADED));
+ assert.ok(errors.every(msg=>Object.values(V3_BOOT_ERRORS).includes(msg)));
+});
+
+test('throwing executor scrubs secret sentinel from logs and flips readinessStatus to unavailable',t=>{
+ const errors=[];t.mock.method(console,'error',(...a)=>errors.push(a.join(' ')));
+ const sentinel='SECRET_EXECUTOR_SENTINEL_XYZ';
+ const record=pilotRecord();
+ const r=createV3Interpreter([record],{root,executorFactory:()=>{throw Error(`boom ${sentinel}`);}});
+ assert.equal(r.readinessStatus(),'ready');
+ emptyShape(r.interpret(input,selection),'not_evaluable');
+ assert.equal(r.readinessStatus(),'unavailable');
+ assert.deepEqual(r.bootDiagnostics(),[V3_BOOT_ERRORS.EXECUTOR_UNAVAILABLE]);
+ assert.deepEqual(errors,[V3_BOOT_ERRORS.EXECUTOR_UNAVAILABLE]);
+ assert.ok(!errors.join(' ').includes(sentinel));
+});
+
+test('GET /api/health exposes v3Release readiness without invoking executorFactory',async t=>{
+ t.mock.method(console,'log',()=>{});
+ const getJson=async app=>{
+  const server=http.createServer(app);
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  try{
+   const {port}=server.address();
+   const res=await fetch(`http://127.0.0.1:${port}/api/health`);
+   assert.equal(res.status,200);
+   return await res.json();
+  }finally{
+   await new Promise(resolve=>server.close(resolve));
+  }
+ };
+ let executorCalls=0;
+ const readyRuntime=createV3Interpreter([pilotRecord()],{root,executorFactory:()=>{executorCalls++;return applies();}});
+ const artifactText=readV3Text(root,V3_PATHS.artifact);
+ const degradedRuntime=createV3ReleaseRuntime(real,artifactText,{root,domainAuthority:()=>null,executorFactory:()=>{executorCalls++;return applies();}});
+ const unavailableRuntime=createV3Interpreter([],{root,executorFactory:()=>{executorCalls++;return applies();}});
+ for(const [runtime,expected] of [[readyRuntime,'ready'],[degradedRuntime,'degraded'],[unavailableRuntime,'unavailable']]){
+  const body=await getJson(createApp({v3Release:runtime}));
+  assert.deepEqual(Object.keys(body).sort(),['database','status','v3Release']);
+  assert.equal(body.v3Release,expected);
+ }
+ assert.equal(executorCalls,0,'GET /api/health must never trigger executorFactory');
 });
