@@ -1,8 +1,8 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import StarMeaningPanel from './StarMeaningPanel';
-import StarMeaningDisclosure from './StarMeaningDisclosure';
+import { ReleasedStarKnowledge } from './StarMeaningPanel';
+import StarQuickView from './StarQuickView';
 import TuViChart from './TuViChart';
 import { createStarKnowledgeClient, normalizeSupportingStarKnowledge } from '../tuvi/starKnowledge';
 import { UNVERIFIED_SOURCE_NOTE } from '../tuvi/publicProvenance';
@@ -12,7 +12,7 @@ import { UNVERIFIED_SOURCE_NOTE } from '../tuvi/publicProvenance';
 const SCHEMA = 'b3.public-supporting-star-knowledge/1';
 const star = { key: 'kd', starId: 'kinh_duong', name: 'Kình Dương', list: 'bad', category: 'phu_tinh', element: null };
 const palace = { id: 1, cungName: 'MỆNH', branchName: 'Tí', isMenh: true, stars: [star] };
-const chart = { palaces: { 1: palace } };
+const emptyReleased = Object.freeze({ status: 'available', availability: 'none_released', palaces: Object.freeze([]) });
 const TITLES = ['Tổng quan', 'Ý nghĩa cát', 'Ý nghĩa hung', 'Điều kiện và tương tác', 'Khác biệt nguồn', 'Giới hạn'];
 const KEYS = ['overview', 'favourable', 'unfavourable', 'conditions', 'disputes', 'limitations'];
 const envelope = (state = 'withheld', starId = 'kinh_duong', displayName = 'Kình Dương') => ({
@@ -36,11 +36,10 @@ const released = () => ({
 });
 const record = () => normalizeSupportingStarKnowledge(released(), 'kinh_duong').record;
 const response = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
-const show = (props = {}) => render(<StarMeaningPanel star={star} palace={palace} knowledge={{ status: 'withheld' }} {...props} />);
 
 it('shows unverified supporting provenance once and preserves favourable, adverse, conditional and disputed text', () => {
   const body = { ...released(), provenance: { sourceAuthentication: 'unverified', noteVi: UNVERIFIED_SOURCE_NOTE } };
-  show({ knowledge: normalizeSupportingStarKnowledge(body, 'kinh_duong') });
+  render(<ReleasedStarKnowledge star={star} knowledge={normalizeSupportingStarKnowledge(body, 'kinh_duong')} />);
   expect(screen.getAllByText(UNVERIFIED_SOURCE_NOTE)).toHaveLength(1);
   for (const section of body.content.sections) for (const paragraph of section.paragraphs) expect(screen.getByText(paragraph)).toBeVisible();
   expect(screen.getByText('SYN_BAD_A (có điều kiện)')).toBeVisible();
@@ -55,24 +54,23 @@ beforeEach(() => {
 });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
-it('shows only chart structure and the concise withheld message for a withheld supporting star', () => {
-  show();
-  expect(screen.getByRole('heading', { name: 'Ý nghĩa sao Kình Dương' })).toHaveFocus();
-  expect(screen.getByText('Phụ tinh')).toBeVisible();
-  expect(screen.getByRole('status')).toHaveTextContent('Ý nghĩa tổng quan của sao này chưa được phát hành.');
-  expect(screen.getByText(/Vị trí: cung MỆNH/)).toBeVisible();
+it('shows only chart structure and the concise withheld message for a withheld supporting star', async () => {
+  const user = userEvent.setup();
+  render(<StarQuickView star={star} palace={palace} client={{ load: vi.fn(async () => ({ status: 'withheld' })) }} releasedChartResource={emptyReleased} />);
+  expect(screen.getByText(/Phụ tinh/)).toBeVisible();
+  await user.click(screen.getByRole('button', { name: /Kiến thức chung về sao/ }));
+  expect(await screen.findByText('Nội dung ý nghĩa sao này đang được hoàn thiện.')).toBeVisible();
   expect(document.body.textContent).not.toMatch(/Sát tinh|Phân loại theo nguồn|Chủ đề/);
 });
 
 it('renders every released section, both polarities and the dispute/condition labels as text', () => {
-  const { container } = show({ knowledge: { status: 'available', record: record() } });
-  const general = screen.getByRole('region', { name: 'Ý nghĩa tổng quan' });
-  expect(within(general).getByText('Kiến thức chung về sao theo truyền thống, không phải nhận định về người có lá số này.')).toBeVisible();
-  expect(within(general).getByText(/^Sát tinh · Nhóm giả lập/)).toBeVisible();
-  expect(within(general).getByText('Các nguồn ghi khác nhau')).toBeVisible();
-  expect(within(general).getByText('Kim')).toBeVisible();
-  expect(within(general).getByText('Tên giả lập')).toBeVisible();
-  expect([...general.querySelectorAll('h5')].map(node => node.textContent)).toEqual([...TITLES, 'Chủ đề theo nguồn']);
+  const { container } = render(<ReleasedStarKnowledge star={star} knowledge={{ status: 'available', record: record() }} />);
+  expect(screen.getByText('Kiến thức chung về sao theo truyền thống, không phải nhận định về người có lá số này.')).toBeVisible();
+  expect(screen.getByText(/^Sát tinh · Nhóm giả lập/)).toBeVisible();
+  expect(screen.getByText('Các nguồn ghi khác nhau')).toBeVisible();
+  expect(screen.getByText('Kim')).toBeVisible();
+  expect(screen.getByText('Tên giả lập')).toBeVisible();
+  expect([...container.querySelectorAll('h5')].map(node => node.textContent)).toEqual([...TITLES, 'Chủ đề theo nguồn']);
   KEYS.forEach(key => expect(within(screen.getByRole('region', { name: TITLES[KEYS.indexOf(key)] }))
     .getByText(`SYN_${key.toUpperCase()} đoạn giả lập.`)).toBeVisible());
   const favourable = screen.getByRole('list', { name: 'Chủ đề cát' });
@@ -83,14 +81,13 @@ it('renders every released section, both polarities and the dispute/condition la
     .toEqual(['SYN_BAD_A (có điều kiện)', 'SYN_BAD_B (các nguồn ghi khác nhau)']);
   expect(within(neutral).getByRole('listitem')).toHaveTextContent('SYN_NEUTRAL_A (có điều kiện; các nguồn ghi khác nhau)');
   expect(container.querySelector('[data-polarity="favourable"]')).not.toBe(container.querySelector('[data-polarity="unfavourable"]'));
-  expect(screen.getByText(/Luận giải cá nhân chưa được phát hành/)).toBeVisible();
 });
 
 it('renders markup-like normalized text as escaped text, never HTML', () => {
   const value = record();
   const unsafe = { ...value, sections: value.sections.map((section, index) => index === 0
     ? { ...section, paragraphs: ['<img src=x onerror=alert(1)>'] } : section) };
-  const { container } = show({ knowledge: { status: 'available', record: unsafe } });
+  const { container } = render(<ReleasedStarKnowledge star={star} knowledge={{ status: 'available', record: unsafe }} />);
   expect(screen.getByText('<img src=x onerror=alert(1)>')).toBeVisible();
   expect(container.querySelector('img')).toBeNull();
 });
@@ -102,42 +99,41 @@ it.each([
   ['a renamed section', () => ({ ...record(), sections: record().sections.map(section => ({ ...section, titleVi: 'SYN_LEAK' })) })],
   ['an unknown polarity', () => ({ ...record(), themes: [{ ...record().themes[0], polarity: 'cautionary' }] })]
 ])('fails closed on %s', (_, value) => {
-  show({ knowledge: { status: 'available', record: value() } });
-  expect(screen.getByRole('status')).toHaveTextContent('Thông tin sao hiện chưa khả dụng.');
+  const { container } = render(<ReleasedStarKnowledge star={star} knowledge={{ status: 'available', record: value() }} />);
+  expect(container).toBeEmptyDOMElement();
   expect(document.body.textContent).not.toMatch(/SYN_/);
 });
 
 it('never renders a supporting record for a main star', () => {
   const main = { key: 'tv', starId: 'tu_vi', name: 'Tử Vi', list: 'major', category: 'chinh_tinh' };
-  show({ star: main, knowledge: { status: 'available', record: { ...record(), starId: 'tu_vi', displayName: 'Tử Vi' } } });
-  expect(screen.getByRole('status')).toHaveTextContent('Thông tin sao hiện chưa khả dụng.');
+  const { container } = render(<ReleasedStarKnowledge star={main} knowledge={{ status: 'available', record: { ...record(), starId: 'tu_vi', displayName: 'Tử Vi' } }} />);
+  expect(container).toBeEmptyDOMElement();
   expect(document.body.textContent).not.toMatch(/SYN_/);
 });
 
-it('requests the supporting route through the disclosure and fails closed on an invalid body', async () => {
+it('requests the supporting route through StarQuickView and fails closed on an invalid body', async () => {
   const user = userEvent.setup();
   const body = released();
   body.content.facts.themes[0].polarity = 'cautionary';
   const fetcher = vi.fn(async () => response(body));
   const client = createStarKnowledgeClient({ fetcher, endpointForStar: id => `/fixture-main/${id}`,
     endpointForSupportingStar: id => `/fixture-supporting/${id}` });
-  render(<StarMeaningDisclosure star={star} palace={palace} chart={chart} client={client} />);
-  await user.click(screen.getByRole('button', { name: 'Xem ý nghĩa sao Kình Dương', exact: true }));
-  expect(await screen.findByText('Thông tin sao hiện chưa khả dụng.')).toBeVisible();
+  render(<StarQuickView star={star} palace={palace} client={client} releasedChartResource={emptyReleased} />);
+  await user.click(screen.getByRole('button', { name: /Kiến thức chung về sao/ }));
+  expect(await screen.findByText('Thông tin sao tạm chưa khả dụng.')).toBeVisible();
   expect(fetcher.mock.calls.map(call => call[0])).toEqual(['/fixture-supporting/kinh_duong']);
   expect(document.body.textContent).not.toMatch(/SYN_/);
 });
 
-it('renders released synthetic content through the disclosure and reuses the view-local cache', async () => {
+it('renders released synthetic content through StarQuickView and reuses the view-local cache', async () => {
   const user = userEvent.setup();
   const fetcher = vi.fn(async () => response(released()));
   const client = createStarKnowledgeClient({ fetcher, endpointForSupportingStar: id => `/fixture-supporting/${id}` });
-  render(<StarMeaningDisclosure star={star} palace={palace} chart={chart} client={client} />);
-  const action = screen.getByRole('button', { name: 'Xem ý nghĩa sao Kình Dương', exact: true });
+  render(<StarQuickView star={star} palace={palace} client={client} releasedChartResource={emptyReleased} />);
+  const action = screen.getByRole('button', { name: /Kiến thức chung về sao/ });
   await user.click(action);
-  expect(await screen.findByText('SYN_UNFAVOURABLE đoạn giả lập.')).toBeVisible();
-  await user.click(screen.getByRole('button', { name: 'Đóng ý nghĩa sao' }));
-  expect(action).toHaveFocus();
+  expect(await screen.findByText('SYN_UNFAVOURABLE đoạn giả lập.')).toBeInTheDocument();
+  await user.click(action);
   await user.click(action);
   expect(await screen.findByText('SYN_OVERVIEW đoạn giả lập.')).toBeVisible();
   expect(fetcher).toHaveBeenCalledTimes(1);

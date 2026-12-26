@@ -21,6 +21,7 @@ it('prints and downloads the current chart', async () => {
   URL.revokeObjectURL = () => {};
   await user.click(screen.getByRole('button', { name: 'Tải JSON' }));
   expect(click).toHaveBeenCalled();
-  expect(screen.getByText(/Không kèm luận giải đã duyệt/)).toBeTruthy();
+  expect(screen.getByText(/Bản in gồm cấu trúc lá số vừa lập và phần luận giải sách cổ đã phát hành/i)).toBeTruthy();
+  expect(screen.getByText(/File JSON chỉ lưu cấu trúc lá số; không kèm luận giải đã duyệt/i)).toBeTruthy();
   vi.restoreAllMocks();
 });
