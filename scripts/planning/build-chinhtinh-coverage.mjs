@@ -27,13 +27,18 @@
 // is lexically named by its verbatim; anything unmapped stays open (fail closed). Mệnh cells use the registered M3 unit blockers
 // (source-dispositions.json) through blockerGroups.unitBlockerCoverage. The cell class then names the decision keys still open.
 // "No open domain decision" is the only eligibility claim: authoring, compilation, evaluator checks and editorial review remain.
-// Runtime-served is DERIVED from declarations and the pin, not executed against a chart: executing needs the backend runtime
-// with node_modules and a Git-capable trusted base, which this documentation script does not require.
+// Runtime-served is DERIVED from declarations and the pin. Separately, the script executes a deterministic empirical
+// evaluation across 144 unique (menhBranch 0..11, tuviBranch 0..11) layouts using defaultV3Release (warm once, prepareCast
+// per chart, interpretCast per occupied major-star placement), reported in its own section before Caveats.
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { performance } from 'node:perf_hooks';
 import { fileURLToPath } from 'node:url';
+import { convertB3 } from '../../backend/src/calendar/b3Calendar.js';
 import { getStarById } from '../../backend/src/engine/starCatalog.js';
+import { normalizedChartCastOf } from '../../backend/src/routes/contextualRoutes.js';
+import { defaultV3Release } from '../../backend/src/knowledge/v3Release/v3Runtime.js';
 import { CONTRACTS, DK, closeDecisions } from '../../backend/src/knowledge/semantics/domainContracts/contracts.js';
 import { decisionsForStatements } from '../../backend/src/knowledge/semantics/domainContracts/authority.js';
 import { unitBlockerCoverage } from '../../backend/src/knowledge/semantics/domainContracts/blockerGroups.js';
@@ -858,6 +863,159 @@ if (rc) {
   out.push('', '| Cell | Outcome | Blockers (type, J2 line, verbatim) |', '|---|---|---|');
   for (const c of open) out.push(`| ${c.cell} | ${c.outcome}${c.pr ? ` (${c.pr})` : ''} | ${esc((c.blockers || []).map((b) => `${b.type}${b.j2Line ? ` J2:${b.j2Line}` : ''} ${b.verbatim || ''}`).join('; ') || '-')} |`);
 }
+// ---- empirical 144-layout serving evaluation (real COMPUTED charts via defaultV3Release) ----
+function evaluateEmpirical144Layouts() {
+  const tStart = performance.now();
+  const HOURS = [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22];
+  const GENDER = 'nam';
+  const START_DATE = '1960-01-01';
+  const startUtc = Date.UTC(1960, 0, 1);
+  const maxDays = 3660;
+  const isoDate = (dt) => `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(dt.getUTCDate()).padStart(2, '0')}`;
+  const layouts = new Map();
+  let scannedDates = 0;
+  let scannedCandidates = 0;
+  let lastDate = START_DATE;
+  for (let d = 0; d < maxDays && layouts.size < 144; d++) {
+    const dt = new Date(startUtc + d * 86400000);
+    const year = dt.getUTCFullYear(), month = dt.getUTCMonth() + 1, day = dt.getUTCDate();
+    const conv = convertB3({ day, month, year });
+    if (!conv.ok || conv.calendar.certainty !== 'COMPUTED') continue;
+    scannedDates += 1;
+    const dateStr = isoDate(dt);
+    for (const hour of HOURS) {
+      scannedCandidates += 1;
+      const cast = normalizedChartCastOf({ name: '', day, month, year, hour, gender: GENDER });
+      if (!cast?.chart?.ok) continue;
+      const menhPal = cast.chart.palaces.find((p) => p.isMenh);
+      const tuviPal = cast.chart.palaces.find((p) => p.stars.some((s) => s.starId === 'tu_vi'));
+      if (!menhPal || !tuviPal) continue;
+      const menhBranch = menhPal.branchId - 1;
+      const tuviBranch = tuviPal.branchId - 1;
+      if (menhBranch < 0 || menhBranch > 11 || tuviBranch < 0 || tuviBranch > 11) continue;
+      const key = menhBranch * 12 + tuviBranch;
+      if (!layouts.has(key)) {
+        layouts.set(key, {
+          key, menhBranch, tuviBranch, date: dateStr, hour, gender: GENDER,
+          certainty: conv.calendar.certainty, lunar: cast.chart.lunar, cast,
+        });
+        lastDate = dateStr;
+        if (layouts.size === 144) break;
+      }
+    }
+  }
+  const tScan = performance.now();
+  const warmOk = defaultV3Release.warm();
+  const runtimeReleasedCount = defaultV3Release.releasedCount();
+  const tWarm = performance.now();
+  if (layouts.size !== 144) throw new Error(`Expected 144 unique (menhBranch, tuviBranch) layouts, collected ${layouts.size}`);
+  if (!warmOk) throw new Error('defaultV3Release.warm() returned false');
+
+  const perCell = new Map();
+  for (const palace of PALACES) for (const star of STARS) {
+    perCell.set(`${palace}:${star}`, { palace, star, occupied: 0, applies: 0, noApplicable: 0, notEvaluable: 0, other: 0 });
+  }
+  const perPalace = new Map(PALACES.map((palace) => [palace, { palace, occupied: 0, applies: 0, noApplicable: 0, notEvaluable: 0, cellsWithApplies: 0 }]));
+  const yearStems = new Set();
+  const lunarMonths = new Set();
+  const totals = { occupied: 0, applies: 0, noApplicable: 0, notEvaluable: 0, other: 0 };
+
+  for (const entry of layouts.values()) {
+    yearStems.add(`${entry.lunar.canName} ${entry.lunar.chiName} (${entry.lunar.lunarYear})`);
+    lunarMonths.add(`${entry.lunar.lunarYear}-${String(entry.lunar.lunarMonth).padStart(2, '0')}${entry.lunar.isLeapMonth ? 'L' : ''}`);
+    const prepared = defaultV3Release.prepareCast(entry.cast);
+    for (const pal of entry.cast.chart.palaces) {
+      for (const s of pal.stars) {
+        if (s.category !== 'chinh_tinh') continue;
+        const cellKey = `${pal.functionId}:${s.starId}`;
+        const st = perCell.get(cellKey);
+        const pst = perPalace.get(pal.functionId);
+        if (!st || !pst) throw new Error(`Unexpected major-star cell ${cellKey}`);
+        st.occupied += 1;
+        pst.occupied += 1;
+        totals.occupied += 1;
+        const res = defaultV3Release.interpretCast(entry.cast, entry.certainty, { starId: s.starId, palaceId: pal.functionId }, prepared);
+        if (res.availability === 'released') {
+          st.applies += 1; pst.applies += 1; totals.applies += 1;
+        } else if (res.availability === 'no_applicable') {
+          st.noApplicable += 1; pst.noApplicable += 1; totals.noApplicable += 1;
+        } else if (res.availability === 'not_evaluable') {
+          st.notEvaluable += 1; pst.notEvaluable += 1; totals.notEvaluable += 1;
+        } else {
+          st.other += 1; totals.other += 1;
+          throw new Error(`Unexpected availability '${res.availability}' for ${cellKey} on ${entry.date} h=${entry.hour}`);
+        }
+      }
+    }
+  }
+  const tEval = performance.now();
+  let fullCells = 0, partialCells = 0, zeroCells = 0;
+  for (const st of perCell.values()) {
+    if (st.applies === st.occupied && st.occupied > 0) fullCells += 1;
+    else if (st.applies > 0) partialCells += 1;
+    else zeroCells += 1;
+    if (st.applies > 0) perPalace.get(st.palace).cellsWithApplies += 1;
+  }
+  const occupiedPerCellValues = [...new Set([...perCell.values()].map((x) => x.occupied))].sort((a, b) => a - b);
+  return {
+    layoutCount: layouts.size,
+    startDate: START_DATE,
+    lastDate,
+    gender: GENDER,
+    hours: HOURS,
+    scannedDates,
+    scannedCandidates,
+    warmOk,
+    runtimeReleasedCount,
+    yearStems: [...yearStems].sort(),
+    lunarMonths: [...lunarMonths].sort(),
+    totals,
+    perCell,
+    perPalace,
+    fullCells,
+    partialCells,
+    zeroCells,
+    cellsWithApplies: fullCells + partialCells,
+    occupiedPerCellValues,
+    timingsMs: {
+      scan: Math.round(tScan - tStart),
+      warm: Math.round(tWarm - tScan),
+      eval: Math.round(tEval - tWarm),
+      total: Math.round(tEval - tStart),
+    },
+  };
+}
+const EMP = evaluateEmpirical144Layouts();
+const pct = (num, den) => (den > 0 ? `${((num / den) * 100).toFixed(1)}%` : '-');
+
+out.push('', '## Empirical 144-layout serving breakdown (14 stars x 12 functional palaces)', '');
+out.push(`Deterministic empirical evaluation over all **${EMP.layoutCount}/144** unique \`(menhBranch 0..11, tuviBranch 0..11)\` major-star x function-palace layouts (distinct from \`(yearChi, hour)\`). Scan method: chronological UTC day-by-day scan starting \`${EMP.startDate}\` (\`gender: '${EMP.gender}'\`, hour branch anchors \`${EMP.hours.join(', ')}\`) via \`convertB3\` (\`ok && certainty === 'COMPUTED'\`) and \`normalizedChartCastOf\`, keeping the **first** \`COMPUTED\` real chart per unique \`(menhBranch, tuviBranch)\` layout until all 144/144 are collected (\`${EMP.scannedDates}\` dates, \`${EMP.scannedCandidates}\` cast candidates, \`${EMP.startDate}\`..\`${EMP.lastDate}\`). Every occupied major-star placement (\`star.category === 'chinh_tinh'\`) is evaluated via \`defaultV3Release.warm()\` (once; \`releasedCount()\` = \`${EMP.runtimeReleasedCount}\` total including major, supporting, and P3 formation records) + \`prepareCast\` (once per chart) + \`interpretCast\`.`, '');
+out.push(`> Sampling honesty: this measures **1 representative \`COMPUTED\` chart per layout** (\`${EMP.totals.occupied}\` occupied placements; \`${EMP.occupiedPerCellValues.join(', ')}\` per cell across all 168 cells). Because the earliest 144 layouts fall within \`${EMP.startDate}\`..\`${EMP.lastDate}\` (\`gender: '${EMP.gender}'\`, lunar year-stems: ${EMP.yearStems.map((s) => `\`${s}\``).join(', ')}; lunar months: ${EMP.lunarMonths.map((m) => `\`${m}\``).join(', ')}), stem-dependent Tứ Hóa, gender-specific, and multi-month conditions are NOT exhaustively sampled here. Wall-clock timings are omitted from this file to keep \`--check\` byte-deterministic.`, '');
+out.push('| Metric | Value | Note |', '|---|--:|---|');
+out.push(`| Unique \`(menhBranch, tuviBranch)\` layouts | ${EMP.layoutCount} / 144 | 1 canonical \`COMPUTED\` chart per layout |`);
+out.push(`| Scan window (deterministic) | \`${EMP.startDate}\`..\`${EMP.lastDate}\` | ${EMP.scannedDates} dates, ${EMP.scannedCandidates} cast candidates, \`gender: '${EMP.gender}'\` |`);
+out.push(`| Runtime \`defaultV3Release.releasedCount()\` | ${EMP.runtimeReleasedCount} | \`warm()\` = \`${EMP.warmOk}\`; includes major (${M.releasedUnits}), supporting (${SUP.released}), and released P3 formations |`);
+out.push(`| Occupied major-star placements (\`occupiedCount\`) | ${EMP.totals.occupied} | ${EMP.occupiedPerCellValues.join(', ')} per cell across ${EMP.perCell.size} cells |`);
+out.push(`| \`appliesCount\` (\`availability === 'released'\`) | ${EMP.totals.applies} (${pct(EMP.totals.applies, EMP.totals.occupied)}) | empirical serving % = \`appliesCount / occupiedCount\` |`);
+out.push(`| \`noApplicableCount\` (\`no_applicable\`) | ${EMP.totals.noApplicable} (${pct(EMP.totals.noApplicable, EMP.totals.occupied)}) | chart evaluated cleanly, no released unit matched this placement |`);
+out.push(`| \`notEvaluableCount\` (\`not_evaluable\`) | ${EMP.totals.notEvaluable} (${pct(EMP.totals.notEvaluable, EMP.totals.occupied)}) | undecided/unresolved domain or runtime condition on this chart |`);
+out.push(`| Cells with \`appliesCount > 0\` | ${EMP.cellsWithApplies} / 168 | ${EMP.fullCells} full (12/12), ${EMP.partialCells} partial (1..11/12), ${EMP.zeroCells} zero (0/12) |`, '');
+out.push('### Empirical serving grid (`appliesCount/occupiedCount` per cell)', '');
+out.push(`| Palace \\ Star | ${STARS.join(' | ')} |`, `|---|${STARS.map(() => ':-:').join('|')}|`);
+for (const p of PALACES) out.push(`| ${p} | ${STARS.map((s) => { const st = EMP.perCell.get(`${p}:${s}`); return `${st.applies}/${st.occupied}`; }).join(' | ')} |`);
+out.push('', '### Empirical serving by function palace', '');
+out.push('| Palace | Occupied | Applies (`released`) | `no_applicable` | `not_evaluable` | Serving `%` | Cells > 0 |', '|---|--:|--:|--:|--:|--:|--:|');
+for (const p of PALACES) {
+  const pst = EMP.perPalace.get(p);
+  out.push(`| ${p} | ${pst.occupied} | ${pst.applies} | ${pst.noApplicable} | ${pst.notEvaluable} | ${pct(pst.applies, pst.occupied)} | ${pst.cellsWithApplies} / 14 |`);
+}
+out.push(`| **Total** | **${EMP.totals.occupied}** | **${EMP.totals.applies}** | **${EMP.totals.noApplicable}** | **${EMP.totals.notEvaluable}** | **${pct(EMP.totals.applies, EMP.totals.occupied)}** | **${EMP.cellsWithApplies} / 168** |`);
+out.push('', '### Empirical serving per cell (168)', '');
+out.push('| Palace | Star | Occupied | Applies (`released`) | `no_applicable` | `not_evaluable` | Serving `%` |', '|---|---|--:|--:|--:|--:|--:|');
+for (const p of PALACES) for (const s of STARS) {
+  const st = EMP.perCell.get(`${p}:${s}`);
+  out.push(`| ${p} | ${s} | ${st.occupied} | ${st.applies} | ${st.noApplicable} | ${st.notEvaluable} | ${pct(st.applies, st.occupied)} |`);
+}
 out.push('', '## Caveats', '');
 out.push('- UNKNOWN or derived values are labelled; nothing here is an owner decision, editorial verification or authentication of a source.');
 out.push(`- The registered-units column is the ${ledgerDir} snapshot and can lag the artifact (it was built from an earlier artifact); the artifact columns are current.`);
@@ -872,5 +1030,25 @@ if (process.argv.includes('--check')) {
   console.log('coverage matrix up to date');
 } else {
   writeFileSync(new URL(OUT, ROOT), text);
-  console.log(JSON.stringify({ ...M, classes: countsByClass, supporting: SUP }, null, 1));
+  console.log(JSON.stringify({
+    ...M,
+    classes: countsByClass,
+    supporting: SUP,
+    empirical144: {
+      layouts: EMP.layoutCount,
+      runtimeReleasedCount: EMP.runtimeReleasedCount,
+      scannedDates: EMP.scannedDates,
+      scannedCandidates: EMP.scannedCandidates,
+      window: `${EMP.startDate}..${EMP.lastDate}`,
+      occupied: EMP.totals.occupied,
+      applies: EMP.totals.applies,
+      noApplicable: EMP.totals.noApplicable,
+      notEvaluable: EMP.totals.notEvaluable,
+      servingPct: pct(EMP.totals.applies, EMP.totals.occupied),
+      fullCells: EMP.fullCells,
+      partialCells: EMP.partialCells,
+      zeroCells: EMP.zeroCells,
+      timingsMs: EMP.timingsMs,
+    },
+  }, null, 1));
 }
