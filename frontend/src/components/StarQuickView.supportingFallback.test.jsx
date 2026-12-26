@@ -142,3 +142,80 @@ it('retains focus inside StarQuickView on contextual retry and recovers from leg
  await waitFor(()=>expect(within(region).getByText('Chưa có diễn giải theo sách cổ cho sao này tại cung này.')).toBeVisible());
  expect(screen.queryByRole('button',{name:'Thử lại'})).not.toBeInTheDocument();
 });
+
+it('WS10 #2: allows single-star fallback when a supporting-star batch entry carries only formation_peer items so individual readings are never suppressed',async()=>{
+ const huuBat={key:'supporting:hb',starId:'huu_bat',name:'Hữu Bật',category:'phu_tinh',list:'good'};
+ const peerItem={
+  ...item(),starId:'huu_bat',palace:'menh',cohostStarIds:['tu_vi'],polarity:'favourable',
+  formationName:'Phụ Bật Củng Chủ',regime:'formation_peer',
+  peerPolicy:{precedence:'NONE',netting:false,suppression:false,polarityRead:false},
+  paragraphs:['SYN_PHU_BAT_CUNG_CHU_ONLY_IN_BATCH'],
+ };
+ const individualItem={
+  ...item(),starId:'huu_bat',palace:'menh',cohostStarIds:[],polarity:'mixed',
+  regime:'derived_rule',paragraphs:['SYN_HUU_BAT_INDIVIDUAL_DERIVED_READING'],
+ };
+ const batchPeerOnly={
+  status:'available',availability:'released',
+  palaces:[{
+   palaceId:'menh',
+   readings:[{
+    schema:'b3.v3-public-interpretations/2',availability:'released',
+    selection:{starId:'huu_bat',palaceId:'menh'},interpretations:[peerItem],undetermined:false
+   }]
+  }]
+ };
+ const fetcher=vi.fn(async()=>response({
+  schema:'b3.v3-public-interpretations/2',availability:'released',
+  selection:{starId:'huu_bat',palaceId:'menh'},interpretations:[individualItem,peerItem],undetermined:false
+ }));
+ vi.stubGlobal('fetch',fetcher);
+ render(<StarQuickView star={huuBat} palace={palace} committedChart={{revision:1,calendar:{certainty:'COMPUTED'}}} committedBirth={{day:22,month:9,year:1980,hour:12,gender:1}} releasedChartResource={batchPeerOnly}/>);
+ expect(await screen.findByText('SYN_HUU_BAT_INDIVIDUAL_DERIVED_READING')).toBeVisible();
+ expect(screen.getByText('Cách cục · Phụ Bật Củng Chủ')).toBeVisible();
+ expect(fetcher).toHaveBeenCalledTimes(1);
+});
+
+it.each([
+ ['non-COMPUTED certainty',{calendar:{certainty:'UNKNOWN'}}],
+ ['lunarInfo yearCertainty UNCERTAIN',{calendar:{certainty:'COMPUTED'},lunarInfo:{yearCertainty:'UNCERTAIN'}}],
+])('WS10 SEC-01: uncertain chart (%s) never renders stale batch prose or fires supporting single POST',async(_label,chartPatch)=>{
+ const fetcher=vi.fn();
+ vi.stubGlobal('fetch',fetcher);
+ const staleBatch={status:'available',availability:'released',palaces:[{palaceId:'menh',readings:[body()]}]};
+ const view=render(<StarQuickView {...props} committedChart={{revision:1,...chartPatch}} releasedChartResource={staleBatch}/>);
+ expect(screen.queryByText(prose)).not.toBeInTheDocument();
+ expect(screen.getByText('Chưa đủ dữ liệu chắc chắn để đánh giá diễn giải cho sao này tại cung này.')).toBeVisible();
+ // Also when the supporting star is missing from the batch (would otherwise trigger supportingFallback POST)
+ view.rerender(<StarQuickView {...props} committedChart={{revision:2,...chartPatch}} releasedChartResource={batch}/>);
+ await act(async()=>{});
+ expect(fetcher).not.toHaveBeenCalled();
+ expect(screen.queryByText(prose)).not.toBeInTheDocument();
+ expect(screen.getByText('Chưa đủ dữ liệu chắc chắn để đánh giá diễn giải cho sao này tại cung này.')).toBeVisible();
+});
+
+it('S4: suppresses legacy contextualByPalace prose when natal calendar is uncertain', () => {
+ const fetcher = vi.fn();
+ vi.stubGlobal('fetch', fetcher);
+ const legacyByPalace = {
+  menh: [{
+   starId: 'tuong_quan',
+   palace: 'menh',
+   polarity: 'favourable',
+   paragraphs: ['SYN_LEGACY_MUST_NOT_LEAK_ON_UNCERTAIN'],
+   conditionVi: 'SYN cond',
+   provenance: { sourceAuthentication: 'authenticated' },
+  }],
+ };
+ render(
+  <StarQuickView
+   {...props}
+   committedChart={{ revision: 1, calendar: { certainty: 'BOUNDARY_UNCERTAIN' } }}
+   contextualByPalace={legacyByPalace}
+   releasedChartResource={batch}
+  />,
+ );
+ expect(screen.queryByText('SYN_LEGACY_MUST_NOT_LEAK_ON_UNCERTAIN')).not.toBeInTheDocument();
+ expect(screen.getByText('Chưa đủ dữ liệu chắc chắn để đánh giá diễn giải cho sao này tại cung này.')).toBeVisible();
+ expect(fetcher).not.toHaveBeenCalled();
+});

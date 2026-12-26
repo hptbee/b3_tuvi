@@ -234,4 +234,32 @@ describe('ReleasedV3Readings (contract /2)', () => {
     }
     expect(details.textContent).not.toMatch(/FD-P3-28|P3C-28-02|P3:formation:|combo_28/);
   });
+
+  it('WS10 #5: displays attribution/provenance visibly by default and renders compact lifecycle status on FormationPeerReading', () => {
+    const peerWithLifecycle = {
+      ...first(),
+      starId: 'tham_lang',
+      palace: 'menh',
+      cohostStarIds: ['vu_khuc'],
+      polarity: 'favourable',
+      formationName: 'Tham Vũ Đồng Hành',
+      regime: 'formation_peer',
+      peerPolicy: { precedence: 'NONE', netting: false, suppression: false, polarityRead: false },
+      lifecycle: { thanhCach: 'SOURCE_BACKED', phaCach: 'QUALIFIER_HELD', bienCach: 'UNRESOLVED', cuuGiai: 'GATED_HELD' },
+      paragraphs: ['SYN_THAM_VU_BODY'],
+    };
+    const { container } = render(
+      <ReleasedV3Readings interpretations={[peerWithLifecycle]} starName="Tham Lang" palaceName="Mệnh" />,
+    );
+    const peerArticle = container.querySelector('.released-v3-formation-peer');
+    const details = peerArticle.querySelector('details.released-v3-formation-details');
+    expect(details).not.toHaveAttribute('open');
+    // Attribution & provenance are visible outside collapsed <details>
+    expect(peerArticle.querySelector('.released-v3-source')).toBeVisible();
+    expect(peerArticle.querySelector('.released-v3-attribution')).toBeVisible();
+    expect(peerArticle.querySelector('.public-provenance-note')).toBeVisible();
+    // Lifecycle primary status stays Thành Cách with held qualifiers shown neutrally
+    expect(peerArticle.querySelector('.released-v3-lifecycle-badge')).toHaveTextContent('Trạng thái: Thành Cách');
+    expect(peerArticle.querySelector('.released-v3-lifecycle-qualifiers')).toHaveTextContent('Phá Cách: giữ ranh giới nguồn · Cứu Giải: giữ ranh giới nguồn');
+  });
 });

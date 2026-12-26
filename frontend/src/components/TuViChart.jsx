@@ -40,8 +40,8 @@ function relationRoles(relations) {
  */
 function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChart = null, userInfo, birthHourLabel, calendar = null, analysis = null, analysisStatus = 'idle', formations = [], formationsStatus = 'ready', formation = null, onClearFormation, timeFocus = null, onClearTimeFocus, onSelectionChange, onHighlightFormation, navigation = null, contextualByPalace = NO_CONTEXT, releasedChartResource = null, inspectorAllowed = true, onInspectorRequest }) {
     const chart = useMemo(() => mapChart({ tuviInfo, normalizedChart }), [tuviInfo, normalizedChart]);
-    // Keep server calendar certainty with the committed selection resource, without changing grid interaction identity.
-    const committedChart = useMemo(() => chart ? { ...chart, calendar } : null, [chart, calendar]);
+    // Keep server calendar certainty and lunarInfo with the committed selection resource, without changing grid interaction identity.
+    const committedChart = useMemo(() => chart ? { ...chart, calendar, lunarInfo, normalizedChart } : null, [chart, calendar, lunarInfo, normalizedChart]);
     const [mode, setMode] = useState(() => typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 600px)').matches ? 'focused' : 'traditional');
     const [interaction, dispatch] = useReducer(chartInteractionReducer, INITIAL_INTERACTION);
     const readingHeading = useRef(null);
@@ -102,7 +102,7 @@ function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChar
     useEffect(() => {
         if (!navigation || navigation === consumedNavigation.current) return;
         consumedNavigation.current = navigation;
-        select(navigation.palaceId);
+        select(navigation.palaceId, navigation.starKey ?? null);
     }, [navigation, select]);
     // Per-palace display hints are memoized so memo(PalaceBox) skips palaces whose
     // display did not change (e.g. selecting one palace without relations).

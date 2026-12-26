@@ -92,6 +92,13 @@ export function normalizeComparisonChart(response) {
   const major = (id) => byFunction[id]?.starsKnown
     ? byFunction[id].stars.filter((star) => star.category === 'chinh_tinh') : null;
   const majors = ['menh', 'quan_loc', 'tai_bach', 'phu_the'].map(major);
+  const rawCertainty = textFact(response?.calendar?.certainty);
+  const yearUncertain = response?.lunarInfo?.yearCertainty === 'UNCERTAIN'
+    || response?.calendar?.yearCertainty === 'UNCERTAIN'
+    || chart?.lunar?.yearCertainty === 'UNCERTAIN';
+  const calendarCertainty = yearUncertain && (rawCertainty === null || rawCertainty === 'COMPUTED')
+    ? 'YEAR_UNCERTAIN'
+    : rawCertainty;
   const facts = {
     menhBranch, thanBranch, thanFunction: byBranch[thanBranch]?.functionId ?? null,
     cuc: textFact(chart?.cuc?.name), cucNumber: Number.isInteger(chart?.cuc?.number) ? chart.cuc.number : null,
@@ -100,7 +107,7 @@ export function normalizeComparisonChart(response) {
     ...collect(['menhMajor', 'careerMajor', 'wealthMajor', 'spouseMajor'].map((key, index) => [key, majors[index]?.map((star) => star.name) ?? null])),
     menhNoMajor: majors[0] === null ? null : majors[0].length === 0,
     tuanBranches: markerBranches(palaces, complete, 'isTuan'), trietBranches: markerBranches(palaces, complete, 'isTriet'),
-    calendarCertainty: textFact(response?.calendar?.certainty), calendarConvention: textFact(response?.calendar?.convention),
+    calendarCertainty, calendarConvention: textFact(response?.calendar?.convention),
     isLeapMonth: booleanFact(chart?.lunar?.isLeapMonth),
   };
   return { palaces, byFunction, byBranch, facts, starIndex, ambiguousStars, complete, starsComplete };

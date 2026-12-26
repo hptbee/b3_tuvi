@@ -6,7 +6,12 @@ import {defaultV3Release} from './v3Runtime.js';
 const freeze=v=>{if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Object.freeze(v);}return v;};
 export const CHART_READINGS_SCHEMA='b3.v3-public-chart-readings/2';
 const withheld=()=>({availability:'withheld',interpretation:null,method:'NONE'});
-const response=(availability,palaces=PALACE_FUNCTION_ORDER.map(palaceId=>({palaceId,readings:[]})))=>freeze({
+const emptySupportingSummary=()=>({
+ releasedCount:0,explicitCount:0,derivedCount:0,
+ favourableCount:0,unfavourableCount:0,mixedOrNeutralCount:0,
+ notEvaluableCount:0,stars:[]
+});
+const response=(availability,palaces=PALACE_FUNCTION_ORDER.map(palaceId=>({palaceId,readings:[],supportingSummary:emptySupportingSummary()})))=>freeze({
  schema:CHART_READINGS_SCHEMA,availability,palaces,formations:withheld(),synthesis:withheld()
 });
 /** The runtime is server-owned; public callers supply birth input only, never units or permissions. */
@@ -27,24 +32,41 @@ export function releasedChartReadings(input,runtime=defaultV3Release){
     set.add(sel.starId);
    }
   }
+  const authorizedByPalace=new Map();
+  if(typeof runtime.authorizedSelections==='function'){
+   for(const sel of runtime.authorizedSelections()){
+    if(!sel?.palaceId||!sel?.starId)continue;
+    let set=authorizedByPalace.get(sel.palaceId);
+    if(!set){set=new Set();authorizedByPalace.set(sel.palaceId,set);}
+    set.add(sel.starId);
+   }
+  }
   let released=false,unknown=false;
   const palaces=PALACE_FUNCTION_ORDER.map(palaceId=>{
    const palace=chart.palaces.find(p=>p.functionId===palaceId);
    if(!palace)throw Error('INVALID_CHART');
    const readings=[];
    const seenStarIds=new Set();
-   const evaluateStar=(starId,formationPeerOnly=false)=>{
-    if(seenStarIds.has(starId))return;
-    seenStarIds.add(starId);
+   const evaluatedByStarId=new Map();
+   const runSelection=(starId)=>{
+    if(evaluatedByStarId.has(starId))return evaluatedByStarId.get(starId);
     const item=typeof runtime.interpretCast==='function'
      ?runtime.interpretCast(cast,conversion.calendar.certainty,{starId,palaceId},preparedChart)
      :runtime.interpret(cleanInput,{starId,palaceId});
+    evaluatedByStarId.set(starId,item);
+    return item;
+   };
+   const evaluateStar=(starId,formationPeerOnly=false)=>{
+    if(seenStarIds.has(starId))return;
+    seenStarIds.add(starId);
+    const item=runSelection(starId);
     if(formationPeerOnly){
      if(item.availability==='released'){
       const peerItems=(item.interpretations??[]).filter(r=>r?.regime==='formation_peer');
       if(!peerItems.length)return;
       released=true;
-      readings.push(peerItems.length===item.interpretations.length?item:freeze({...item,interpretations:peerItems}));
+      // Preserve the star's full released interpretations (individual contextual + formation_peer) so peer formations never suppress single-star readings.
+      readings.push(item);
      }else if(item.availability==='not_evaluable'){unknown=true;readings.push(item);}
      return;
     }
@@ -56,8 +78,47 @@ export function releasedChartReadings(input,runtime=defaultV3Release){
    if(authFormationStars){
     for(const star of palace.stars)if(authFormationStars.has(star.starId))evaluateStar(star.starId,true);
    }
-   return {palaceId,readings};
+   const supportingSummary=emptySupportingSummary();
+   const authStars=authorizedByPalace.get(palaceId);
+   if(authStars){
+    const seenSupportIds=new Set();
+    for(const star of palace.stars){
+     if(star.category==='chinh_tinh'||seenSupportIds.has(star.starId)||!authStars.has(star.starId))continue;
+     seenSupportIds.add(star.starId);
+     const item=runSelection(star.starId);
+     if(item.availability==='not_evaluable'){
+      if(!seenStarIds.has(star.starId))supportingSummary.notEvaluableCount+=1;
+      continue;
+     }
+     if(item.availability!=='released')continue;
+     const individualItems=(item.interpretations??[]).filter(r=>r?.regime!=='formation_peer');
+     if(!individualItems.length)continue;
+     const regimes=[];
+     for(const r of individualItems){
+      supportingSummary.releasedCount+=1;
+      const reg=r?.regime==='derived_rule'?'derived_rule':'explicit_rule';
+      if(reg==='derived_rule')supportingSummary.derivedCount+=1;
+      else supportingSummary.explicitCount+=1;
+      if(!regimes.includes(reg))regimes.push(reg);
+      if(r?.polarity==='favourable')supportingSummary.favourableCount+=1;
+      else if(r?.polarity==='unfavourable')supportingSummary.unfavourableCount+=1;
+      else supportingSummary.mixedOrNeutralCount+=1;
+     }
+     supportingSummary.stars.push({starId:star.starId,releasedCount:individualItems.length,regimes});
+    }
+   }
+   return {palaceId,readings,supportingSummary};
   });
+  let totalReadings=0,totalSupportingStars=0;
+  for(const p of palaces){
+   totalReadings+=p.readings.length;
+   if(p.readings.length>64||totalReadings>64)return response('not_evaluable');
+   for(const r of p.readings)if((r.interpretations?.length??0)>16)return response('not_evaluable');
+   const stars=p.supportingSummary.stars;
+   totalSupportingStars+=stars.length;
+   if(stars.length>64||totalSupportingStars>128)return response('not_evaluable');
+   for(const st of stars)if(st.releasedCount>16)return response('not_evaluable');
+  }
   const out=response(released?'released':unknown?'not_evaluable':'no_applicable',palaces);
   // Complete paragraphs are never truncated to fit the public envelope.
   return Buffer.byteLength(JSON.stringify(out))<=256*1024?out:response('not_evaluable');

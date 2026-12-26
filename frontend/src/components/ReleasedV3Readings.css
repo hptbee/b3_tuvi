@@ -9,6 +9,8 @@
   .released-v3-reading .contextual-polarity { display: inline-block; border: 1px solid var(--line-strong, #958870); border-radius: var(--radius-sm, 6px); padding: .1rem .45rem; font-size: .85rem; font-weight: 600; }
   .released-v3-formation-peer { border-left: 3px solid var(--accent, #2c5a46); padding-left: .85rem; }
   .released-v3-formation-badge { display: inline-block; border: 1px solid var(--accent, #2c5a46); border-radius: var(--radius-sm, 6px); padding: .1rem .45rem; background: var(--surface-sunken, #f3efe4); color: var(--ink, #243e43); font-size: .85rem; font-weight: 600; }
+  .released-v3-lifecycle-badge { display: inline-block; border: 1px solid var(--line-strong, #958870); border-radius: var(--radius-sm, 6px); padding: .1rem .45rem; background: var(--surface-sunken, #f3efe4); color: var(--ink, #243e43); font-size: .8rem; font-weight: 600; }
+  .released-v3-lifecycle-qualifiers { margin: 0 0 .5rem; font-size: var(--text-meta, .875rem); color: var(--muted, #5b6660); }
   .released-v3-formation-details { margin-top: .25rem; }
   .released-v3-kind { color: var(--ink-soft, #3f4c45); font-size: var(--text-meta, .875rem); }
   .released-v3-cohosts { margin: 0 0 .5rem; font-size: var(--text-meta, .875rem); color: var(--ink-soft, #3f4c45); }
@@ -19,7 +21,7 @@
   .released-v3-qualifiers dt { font-weight: 600; }
   .released-v3-qualifiers dd { margin: .15rem 0 0; }
   .released-v3-source { margin: 1rem 0 .5rem; border-radius: var(--radius-md, 10px); padding: .75rem .9rem; background: var(--surface-sunken, #f3efe4); color: var(--ink-soft, #3f4c45); font-size: var(--text-meta, .875rem); }
-  .released-v3-source h5 { margin: 0 0 .35rem; font: inherit; font-weight: 600; color: var(--ink, #243e43); }
+  .released-v3-source .released-v3-source-heading, .released-v3-source h5, .released-v3-source h6 { margin: 0 0 .35rem; font: inherit; font-weight: 600; color: var(--ink, #243e43); }
   .released-v3-source p { margin: .35rem 0; }
   .released-v3-source .public-provenance-note { margin: .35rem 0; font-size: inherit; }
   .released-v3-details { margin-top: .5rem; }

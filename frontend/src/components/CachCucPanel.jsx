@@ -4,6 +4,7 @@ import { FORMATION_TYPES, certaintyLabel, formationMatchesSelection, gradeLabel,
 import './CachCucPanel.css';
 import { publicApiFailure } from '../utils/publicApiFailure';
 import { sourceProfileText } from '../tuvi/vocabulary';
+import { normalizeFormationName } from '../tuvi/readingLayers';
 
 // Presentation tones only; the type classification itself comes from the API.
 const TYPE_CONFIG = {
@@ -49,7 +50,7 @@ function sourceLine(formation) {
     : `Hồ sơ nguồn: ${profile}`;
 }
 
-export default function CachCucPanel({ chartData, userInfo, onFormations, highlightedId = null, onHighlight, selection = null, onNavigateAnchor }) {
+export default function CachCucPanel({ chartData, userInfo, onFormations, highlightedId = null, onHighlight, selection = null, onNavigateAnchor, releasedChartResource = null }) {
   const chartKey = chartFingerprint(chartData, userInfo);
   const instanceId = useId();
   const [retry, setRetry] = useState(0);
@@ -148,6 +149,35 @@ export default function CachCucPanel({ chartData, userInfo, onFormations, highli
   const filterId = `${instanceId}-palace-filter`;
 
   const grouped = Object.fromEntries(FORMATION_TYPES.map(type => [type, formations.filter(f => f.type === type)]));
+  const resourceProvided = releasedChartResource != null;
+  const resourceStatus = releasedChartResource?.status ?? null;
+  const resourceAvailable = resourceStatus === 'available';
+  const resourceLoading = resourceProvided && (resourceStatus === 'loading' || resourceStatus === 'idle');
+  const resourceUnavailable = resourceProvided && !resourceAvailable && !resourceLoading;
+  const releasedFormationNames = new Set();
+  if (resourceAvailable && Array.isArray(releasedChartResource.palaces)) {
+    for (const p of releasedChartResource.palaces) {
+      for (const r of p.readings || []) {
+        if (r.availability !== 'released') continue;
+        for (const it of r.interpretations || []) {
+          if (it.regime === 'formation_peer' && it.formationName) {
+            const norm = normalizeFormationName(it.formationName);
+            if (norm) releasedFormationNames.add(norm);
+          }
+        }
+      }
+    }
+  }
+  const hasOverlappingReleasedFormation = resourceAvailable && formations.some(f => releasedFormationNames.has(normalizeFormationName(f.name)));
+  const boundaryNotice = resourceLoading
+    ? 'Chỉ đối chiếu cấu trúc sao, không phải lời luận về cuộc đời. Các nhãn Cát / Hung là tên phân loại truyền thống; đang kiểm tra trạng thái phát hành lời luận cho lá số này.'
+    : resourceUnavailable
+      ? 'Chỉ đối chiếu cấu trúc sao, không phải lời luận về cuộc đời. Các nhãn Cát / Hung là tên phân loại truyền thống; hiện chưa tải được trạng thái phát hành lời luận của lá số.'
+      : hasOverlappingReleasedFormation
+        ? 'Chỉ đối chiếu cấu trúc sao, không phải lời luận về cuộc đời. Các nhãn Cát / Hung là tên phân loại truyền thống; những cách cục đã phát hành lời luận song song được đánh dấu riêng bên dưới (xem chi tiết tại Diễn giải theo cung / Tầng 7).'
+        : resourceAvailable
+          ? 'Chỉ đối chiếu cấu trúc sao, không phải lời luận về cuộc đời. Các nhãn Cát / Hung là tên phân loại truyền thống; hiện chưa có lời luận công khai phát hành cho các cách cục cấu trúc liệt kê bên dưới.'
+          : 'Chỉ đối chiếu cấu trúc sao, không phải lời luận về cuộc đời. Các nhãn Cát / Hung là tên phân loại truyền thống; lời luận công khai chưa được phát hành.';
 
   return (
     <div className="panel cach-cuc-panel">
@@ -161,7 +191,7 @@ export default function CachCucPanel({ chartData, userInfo, onFormations, highli
         </p>
       </div>
 
-      <p className="cach-cuc-boundary">Chỉ đối chiếu cấu trúc sao, không phải lời luận về cuộc đời. Các nhãn Cát / Hung là tên phân loại truyền thống; lời luận công khai chưa được phát hành.</p>
+      <p className="cach-cuc-boundary">{boundaryNotice}</p>
       {context && <div className="cach-cuc-selection-context">
         <p>Đang khám phá: {typeof context.star?.name === 'string' ? `sao ${context.star.name} tại ` : ''}{palaceText(chartData, context.palaceId)}.</p>
         <button ref={contextToggle} type="button" aria-pressed={activeContext} disabled={loading || formations.length === 0} onClick={() => setContextFilter(activeContext ? null : chartKey)}>Chỉ hiện cách cục liên quan</button>
@@ -271,7 +301,13 @@ export default function CachCucPanel({ chartData, userInfo, onFormations, highli
                   </button>}
                   <p className="card-desc card-grade">{gradeLabel(formation.gradeStatus)}</p>
                   <p className="card-desc card-status">{certaintyLabel(formation.certainty)}</p>
-                  <p className="card-desc card-withheld">Lời luận cho cách cục này chưa được phát hành.</p>
+                  {resourceLoading
+                    ? <p className="card-desc card-pending">Đang kiểm tra trạng thái phát hành lời luận cho cách cục này.</p>
+                    : resourceUnavailable
+                      ? <p className="card-desc card-unavailable">Chưa tải được trạng thái phát hành lời luận cho cách cục này.</p>
+                      : releasedFormationNames.has(normalizeFormationName(formation.name))
+                        ? <p className="card-desc card-released">Cách cục này đã có lời luận song song phát hành (xem tại mục Diễn giải theo cung / Tầng 7).</p>
+                        : <p className="card-desc card-withheld">Lời luận cho cách cục này chưa được phát hành.</p>}
                   {typeof onHighlight === 'function' && (
                     <button type="button" className="cach-cuc-highlight" aria-pressed={isHighlighted} aria-label={`Xem trên lá số: ${formation.name}`} onClick={() => onHighlight(isHighlighted ? null : formation.id)}>
                       {isHighlighted ? 'Bỏ đánh dấu trên lá số' : 'Xem trên lá số'}

@@ -6,6 +6,7 @@ import { formationMatchesSelection } from '../tuvi/formationModel';
 import useV3PublicInterpretations from '../tuvi/useV3PublicInterpretations';
 import ReleasedV3Readings from './ReleasedV3Readings';
 import { contextualForStar,contextualStarId,functionPalaceId } from '../tuvi/contextualInterpretations';
+import { isCalendarYearUncertain } from '../tuvi/readingLayers';
 import { contextualStatus, retryContextual } from '../tuvi/useContextualInterpretations';
 import { mapStarKnowledgeIdentity } from '../tuvi/starKnowledge';
 import { ReleasedStarKnowledge } from './StarMeaningPanel';
@@ -56,23 +57,50 @@ export default function StarQuickView({ star, palace, client, formations = [], o
   const released=releasedChartResource?.palaces?.find(p=>p.palaceId===selected.palaceId)?.readings.find(r=>r.selection.starId===selected.starId);
   // Main-star applicability does not determine a supporting star's applicability.
   // Reuse its own batch entry, or evaluate it individually unless the natal date is uncertain.
+  // Defense-in-depth: if a supporting-star batch entry carries ONLY formation_peer items, still allow single-star fallback so individual readings are never suppressed.
   const supportingSelection = star?.category !== 'chinh_tinh' && star?.list !== 'major';
-  const natalUncertain = committedChart?.calendar?.certainty === 'BOUNDARY_UNCERTAIN';
+  const batchOnlyFormationPeers = Boolean(
+    released
+    && released.availability === 'released'
+    && (released.interpretations?.length ?? 0) > 0
+    && released.interpretations.every(item => item.regime === 'formation_peer')
+  );
+  const natalUncertain = isCalendarYearUncertain(committedChart);
   const supportingFallback = releasedChartResource?.status === 'available'
-    && !released && supportingSelection && !natalUncertain;
+    && (!released || batchOnlyFormationPeers) && supportingSelection && !natalUncertain;
   const single=useV3PublicInterpretations(!releasedChartResource || supportingFallback ? committedChart : null,committedBirth,selected);
   // Top-level not_evaluable is chart-wide only when no palace lists a per-star reading.
   const chartWideUncertain=releasedChartResource?.availability==='not_evaluable'&&!(releasedChartResource.palaces??[]).some(p=>(p.readings??[]).length>0);
-  const batchStatus=releasedChartResource?.status==='loading'?'loading'
-    :releasedChartResource?.status==='idle'?'ready'
-      :releasedChartResource?.status!=='available'?'error'
-        :released?.availability==='not_evaluable'
-          ||(chartWideUncertain&&(!supportingSelection||!released))
-          ||(supportingSelection&&!released&&natalUncertain)?'uncertain':'ready';
-  const v3=releasedChartResource&&!supportingFallback?{status:batchStatus,interpretations:released?.interpretations??[],undetermined:released?.undetermined===true}:single;
+  const batchStatus=natalUncertain?'uncertain'
+    :releasedChartResource?.status==='loading'?'loading'
+      :releasedChartResource?.status==='idle'?'ready'
+        :releasedChartResource?.status!=='available'?'error'
+          :released?.availability==='not_evaluable'
+            ||(chartWideUncertain&&(!supportingSelection||!released))?'uncertain':'ready';
+  const mergedSupportingInterpretations = (() => {
+    if (!batchOnlyFormationPeers) return single.interpretations ?? [];
+    const merged = [...(single.interpretations ?? [])];
+    const seen = new Set(merged.map(it => JSON.stringify(it)));
+    for (const peer of released?.interpretations ?? []) {
+      const k = JSON.stringify(peer);
+      if (!seen.has(k)) { seen.add(k); merged.push(peer); }
+    }
+    return merged;
+  })();
+  const v3=releasedChartResource
+    ?(natalUncertain
+      ?{status:'uncertain',interpretations:[],undetermined:false}
+      :!supportingFallback
+        ?{status:batchStatus,interpretations:released?.interpretations??[],undetermined:released?.undetermined===true}
+        :batchOnlyFormationPeers
+          ?{status:single.status,interpretations:mergedSupportingInterpretations,undetermined:single.undetermined===true||released?.undetermined===true}
+          :single)
+    :natalUncertain
+      ?{status:single.status==='loading'?'loading':'uncertain',interpretations:[],undetermined:false}
+      :single;
   const retryContext = releasedChartResource && !supportingFallback ? releasedChartResource.retry : single.retry;
   const { knowledge, retry } = useStarKnowledge(star, Boolean(star && palace && generalOpen), client);
-  const readings = contextualForStar(contextualByPalace, palace, star);
+  const readings = natalUncertain ? [] : contextualForStar(contextualByPalace, palace, star);
   useEffect(() => {
     if (!pendingContextFocus.current) return;
     if (v3.interpretations.length > 0) {
@@ -85,7 +113,7 @@ export default function StarQuickView({ star, palace, client, formations = [], o
   }, [v3.interpretations.length, readings.length]);
   if (!star || !palace) return null;
   const { available, status } = starKnowledgePresentation(star, knowledge);
-  const legacyContextState=contextualStatus(contextualByPalace);
+  const legacyContextState=natalUncertain?'ready':contextualStatus(contextualByPalace);
   const legacyRetry=retryContextual(contextualByPalace);
   const v3Retryable=v3.status==='error'&&typeof retryContext==='function';
   const legacyRetryable=legacyContextState==='error'&&typeof legacyRetry==='function';

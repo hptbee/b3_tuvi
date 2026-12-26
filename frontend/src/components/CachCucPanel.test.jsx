@@ -365,3 +365,42 @@ it('does not refetch or emit spurious loading callbacks on referential chartData
   expect(fetchMock).not.toHaveBeenCalled();
   expect(onFormations).not.toHaveBeenCalled();
 });
+
+it('WS10 #3: marks structural matches whose formationName matches a released formation_peer as having parallel released readings', async () => {
+  vi.stubGlobal('fetch', vi.fn(async () => success([
+    { ...combination, name: 'Phụ Bật Củng Chủ', catalogId: 'pbcc' },
+    { ...combination, name: 'Cách chưa phát hành', catalogId: 'unrel' },
+  ])));
+  const releasedChartResource = {
+    status: 'available',
+    palaces: [{
+      palaceId: 'menh',
+      readings: [{
+        availability: 'released',
+        interpretations: [{ regime: 'formation_peer', formationName: 'Phụ Bật Củng Chủ' }],
+      }],
+    }],
+  };
+  render(<CachCucPanel chartData={chart} userInfo={birth} releasedChartResource={releasedChartResource} />);
+  await screen.findByRole('button', { name: 'Phụ Bật Củng Chủ', exact: true });
+  expect(screen.getByText(/Cách cục này đã có lời luận song song phát hành/)).toBeVisible();
+  expect(screen.getAllByText('Lời luận cho cách cục này chưa được phát hành.')).toHaveLength(1);
+});
+
+it('WS10 F1: renders neutral loading/unavailable wording when releasedChartResource is not available and scopes non-overlapping available banner accurately', async () => {
+  vi.stubGlobal('fetch', vi.fn(async () => success([combination])));
+  const view = render(<CachCucPanel chartData={chart} userInfo={birth} releasedChartResource={{ status: 'loading' }} />);
+  await screen.findByRole('button', { name: 'Cách thử', exact: true });
+  expect(screen.getByText(/đang kiểm tra trạng thái phát hành lời luận/)).toBeVisible();
+  expect(screen.getByText('Đang kiểm tra trạng thái phát hành lời luận cho cách cục này.')).toBeVisible();
+  expect(screen.queryByText(/Lời luận cho cách cục này chưa được phát hành/)).not.toBeInTheDocument();
+
+  view.rerender(<CachCucPanel chartData={chart} userInfo={birth} releasedChartResource={{ status: 'unavailable' }} />);
+  expect(screen.getByText(/hiện chưa tải được trạng thái phát hành lời luận của lá số/)).toBeVisible();
+  expect(screen.getByText('Chưa tải được trạng thái phát hành lời luận cho cách cục này.')).toBeVisible();
+  expect(screen.queryByText(/Lời luận cho cách cục này chưa được phát hành/)).not.toBeInTheDocument();
+
+  view.rerender(<CachCucPanel chartData={chart} userInfo={birth} releasedChartResource={{ status: 'available', palaces: [] }} />);
+  expect(screen.getByText(/hiện chưa có lời luận công khai phát hành cho các cách cục cấu trúc liệt kê bên dưới/)).toBeVisible();
+  expect(screen.getByText('Lời luận cho cách cục này chưa được phát hành.')).toBeVisible();
+});

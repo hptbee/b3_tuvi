@@ -399,3 +399,71 @@ it('marks the chart toolbar with role="region" and forwards calendarConvention t
   expect(screen.getByRole('region', { name: 'Cách xem lá số' })).toHaveClass('chart-toolbar');
   expect(screen.getByText('Quy ước lịch: b3-vietnamese-utc7/v1')).toBeInTheDocument();
 });
+
+it('forwards lunarInfo.yearCertainty UNCERTAIN to StarQuickView without firing supporting POST or showing stale prose', async () => {
+  const info = chart();
+  info.boxes[1].majorStars = [];
+  info.boxes[1].goodStars = ['Tướng Quân'];
+  const model = {
+    ok: true,
+    menhPalaceId: '1',
+    palaces: [{
+      id: '1',
+      functionLabel: 'MỆNH',
+      isMenh: true,
+      stars: [{ instanceId: '1:tuong_quan', starId: 'tuong_quan', canonicalName: 'Tướng Quân', displayName: 'Tướng Quân', list: 'good', category: 'phu_tinh' }],
+    }],
+  };
+  const fetcher = vi.fn();
+  vi.stubGlobal('fetch', fetcher);
+  render(
+    <TuViChart
+      tuviInfo={info}
+      normalizedChart={model}
+      lunarInfo={{ yearCertainty: 'UNCERTAIN' }}
+      userInfo={{ year: 1985, month: 3, day: 10, hour: 16, gender: -1 }}
+      calendar={{ certainty: 'COMPUTED' }}
+      releasedChartResource={{ status: 'available', availability: 'released', palaces: [] }}
+    />,
+  );
+  const user = userEvent.setup();
+  await user.click(screen.getByRole('button', { name: 'Tướng Quân', exact: true }));
+  expect(await screen.findByText('Chưa đủ dữ liệu chắc chắn để đánh giá diễn giải cho sao này tại cung này.')).toBeVisible();
+  expect(fetcher).not.toHaveBeenCalled();
+});
+
+it('honors navigation.starKey to open the requested star inspector directly and report it in onSelectionChange', () => {
+  const info = chart();
+  info.boxes[1].majorStars = ['Tử Vi', 'Thiên Phủ'];
+  info.boxes[1].goodStars = [];
+  info.boxes[1].badStars = [];
+  const model = {
+    ok: true,
+    menhPalaceId: '1',
+    palaces: [{
+      id: '1',
+      functionLabel: 'MỆNH',
+      isMenh: true,
+      stars: [
+        { instanceId: '1:tu_vi', starId: 'tu_vi', canonicalName: 'Tử Vi', displayName: 'Tử Vi', list: 'major', category: 'chinh_tinh' },
+        { instanceId: '1:thien_phu', starId: 'thien_phu', canonicalName: 'Thiên Phủ', displayName: 'Thiên Phủ', list: 'major', category: 'chinh_tinh' },
+      ],
+    }],
+  };
+  const onSelectionChange = vi.fn();
+  render(
+    <TuViChart
+      tuviInfo={info}
+      normalizedChart={model}
+      calendar={{ certainty: 'COMPUTED' }}
+      releasedChartResource={{ status: 'available', availability: 'no_applicable', palaces: [] }}
+      onSelectionChange={onSelectionChange}
+      navigation={{ palaceId: 1, starKey: '1:thien_phu', sequence: 1 }}
+    />,
+  );
+  expect(screen.getByRole('dialog', { name: 'Thiên Phủ' })).toBeVisible();
+  expect(onSelectionChange).toHaveBeenCalledWith(expect.objectContaining({
+    palaceId: 1,
+    star: expect.objectContaining({ key: '1:thien_phu', starId: 'thien_phu' }),
+  }));
+});

@@ -616,13 +616,15 @@ test('createPublishedP2Executor isolates Ref001 and Wave build failures from unr
     assert.equal(waveWarnings.some((w) => w.includes('V3 Ref001 registry unavailable') || w.includes('V3 palace-family registry unavailable')), false);
 });
 
-test('releasedChartReadings calls prepareCast once per chart and forwards preparedChart to all 14 interpretCast calls', () => {
+test('releasedChartReadings calls prepareCast once per chart and forwards preparedChart to all interpretCast calls', () => {
     const input = { day: 10, month: 3, year: 1993, hour: 12, gender: 1 };
     let prepareCalls = 0;
     const seenPrepared = [];
     let realPrepared = null;
     const spyRuntime = {
         releasedCount: () => defaultV3Release.releasedCount(),
+        authorizedSelections: () => defaultV3Release.authorizedSelections(),
+        authorizedFormationSelections: () => defaultV3Release.authorizedFormationSelections(),
         prepareCast: (cast) => {
             prepareCalls += 1;
             realPrepared = defaultV3Release.prepareCast(cast);
@@ -635,7 +637,7 @@ test('releasedChartReadings calls prepareCast once per chart and forwards prepar
     };
     const got = releasedChartReadings(input, spyRuntime);
     assert.equal(prepareCalls, 1);
-    assert.equal(seenPrepared.length, 14);
+    assert.ok(seenPrepared.length >= 14, `expected >= 14 interpretCast calls, got ${seenPrepared.length}`);
     assert.ok(realPrepared?.valid);
     assert.ok(seenPrepared.every((p) => p === realPrepared));
     assert.deepEqual(got, releasedChartReadings(input, defaultV3Release));

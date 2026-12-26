@@ -155,3 +155,89 @@ test('public V3 chart and single routes reject oversized padded payloads and non
  assert.equal(singleRes.status,400);
  assert.deepEqual(await singleRes.json(),{error:'Yêu cầu diễn giải không hợp lệ.',code:'INVALID_V3_REQUEST'});
 });
+
+test('WS10 #1/#2/#7: /v3/chart stays under 45 KiB, preserves huu_bat@menh individual + Phụ Bật Củng Chủ readings, and supportingSummary matches single-star evaluation without leaking prose or withheld units',async t=>{
+ const h=await host(t,defaultV3Release);
+ const charts=[
+  ['1980-09-22 12h nam',{day:22,month:9,year:1980,hour:12,gender:1}],
+  ['1980-01-19 12h nam',{day:19,month:1,year:1980,hour:12,gender:1}],
+  ['1983-04-18 12h nam',{day:18,month:4,year:1983,hour:12,gender:1}],
+  ['1980-04-01 12h nam',{day:1,month:4,year:1980,hour:12,gender:1}],
+  ['1993-03-10 12h nam',input],
+ ];
+ for(const [label,birth] of charts){
+  const res=await h.post({input:birth});
+  assert.equal(res.status,200,label);
+  const rawText=await res.text();
+  const byteSize=Buffer.byteLength(rawText);
+  assert.ok(byteSize<=45*1024,`expected ${label} /v3/chart <= 45 KiB, got ${byteSize} bytes`);
+  assert.ok(byteSize<=256*1024,`expected ${label} /v3/chart <= 256 KiB, got ${byteSize} bytes`);
+  assert.doesNotMatch(rawText,/P2:|CSI-v|FD-0|docs\/|reviewer|sourceRevision|interpretationAllowed|semanticSupport|M6_|M7_|private\//);
+  const body=JSON.parse(rawText);
+  assert.equal(normalizeChartReadings(body).status,'available',label);
+  assert.equal(body.formations.availability,'withheld');
+  assert.equal(body.synthesis.availability,'withheld');
+  for(const p of body.palaces){
+   const s=p.supportingSummary;
+   assert.ok(s&&typeof s==='object',`${label} ${p.palaceId} supportingSummary present`);
+   assert.equal(s.explicitCount+s.derivedCount,s.releasedCount);
+   assert.equal(s.favourableCount+s.unfavourableCount+s.mixedOrNeutralCount,s.releasedCount);
+   assert.equal(s.stars.reduce((n,st)=>n+st.releasedCount,0),s.releasedCount);
+   // Compact, prose-free guarantee
+   for(const st of s.stars)assert.deepEqual(Object.keys(st).sort(),['regimes','releasedCount','starId']);
+  }
+ }
+
+ // Issue #2 exact witness: 1980-09-22 12h nam -> huu_bat@menh has BOTH individual derived_rule AND Phụ Bật Củng Chủ formation_peer
+ const hbBirth={day:22,month:9,year:1980,hour:12,gender:1};
+ const hbBody=await (await h.post({input:hbBirth})).json();
+ const menh=hbBody.palaces.find(p=>p.palaceId==='menh');
+ const hbEntry=menh.readings.find(r=>r.selection.starId==='huu_bat');
+ assert.ok(hbEntry,'huu_bat@menh present in chart readings');
+ assert.equal(hbEntry.availability,'released');
+ assert.ok(hbEntry.interpretations.some(i=>i.regime==='derived_rule'),'huu_bat@menh preserves individual derived_rule reading');
+ assert.ok(hbEntry.interpretations.some(i=>i.regime==='formation_peer'&&i.formationName==='Phụ Bật Củng Chủ'),'huu_bat@menh preserves Phụ Bật Củng Chủ peer');
+ assert.deepEqual(hbEntry,defaultV3Release.interpret(hbBirth,{starId:'huu_bat',palaceId:'menh'}));
+
+ // Supporting summary parity against single-star defaultV3Release.interpret() across every summarized supporting star in menh & tai_bach
+ for(const palaceId of ['menh','tai_bach']){
+  const palaceSummary=hbBody.palaces.find(p=>p.palaceId===palaceId).supportingSummary;
+  assert.ok(palaceSummary.releasedCount>0,`expected released supporting stars in ${palaceId}`);
+  for(const st of palaceSummary.stars){
+   const single=defaultV3Release.interpret(hbBirth,{starId:st.starId,palaceId});
+   assert.equal(single.availability,'released',`${st.starId}@${palaceId}`);
+   const nonPeers=single.interpretations.filter(i=>i.regime!=='formation_peer');
+   assert.equal(nonPeers.length,st.releasedCount,`${st.starId}@${palaceId} count parity`);
+   const expectedRegimes=[...new Set(nonPeers.map(i=>i.regime==='derived_rule'?'derived_rule':'explicit_rule'))];
+   assert.deepEqual(st.regimes,expectedRegimes,`${st.starId}@${palaceId} regime parity`);
+  }
+ }
+});
+
+test('WS10 F3 & SEC-05: v3ChartReadings avoids double-counting notEvaluableCount on supporting formation stars and fails closed when interpretation cap (>16) is exceeded',async ()=>{
+ const {releasedChartReadings}=await import('../src/knowledge/v3Release/v3ChartReadings.js');
+ const hbBirth={day:22,month:9,year:1980,hour:12,gender:1};
+ const notEvalRuntime={
+  releasedCount:()=>1,
+  authorizedFormationSelections:()=>[{starId:'huu_bat',palaceId:'menh'}],
+  authorizedSelections:()=>[{starId:'huu_bat',palaceId:'menh'}],
+  interpretCast:(_cast,_cert,sel)=>sel.starId==='huu_bat'&&sel.palaceId==='menh'
+   ?{schema:'b3.v3-public-interpretations/2',availability:'not_evaluable',selection:sel,interpretations:[],undetermined:false}
+   :{schema:'b3.v3-public-interpretations/2',availability:'no_applicable',selection:sel,interpretations:[],undetermined:false},
+ };
+ const notEvalOut=releasedChartReadings(hbBirth,notEvalRuntime);
+ const menhNotEval=notEvalOut.palaces.find(p=>p.palaceId==='menh');
+ assert.equal(menhNotEval.readings.filter(r=>r.selection.starId==='huu_bat'&&r.availability==='not_evaluable').length,1);
+ assert.equal(menhNotEval.supportingSummary.notEvaluableCount,0,'F3: already pushed to palace.readings, must not double-count in supportingSummary');
+
+ const overCapRuntime={
+  releasedCount:()=>1,
+  authorizedSelections:()=>[],
+  interpretCast:(_cast,_cert,sel)=>sel.palaceId==='menh'
+   ?{schema:'b3.v3-public-interpretations/2',availability:'released',selection:sel,interpretations:Array.from({length:17},(_,i)=>({starId:sel.starId,palace:sel.palaceId,paragraphs:[`p${i}`]})),undetermined:false}
+   :{schema:'b3.v3-public-interpretations/2',availability:'no_applicable',selection:sel,interpretations:[],undetermined:false},
+ };
+ const overCapOut=releasedChartReadings(hbBirth,overCapRuntime);
+ assert.equal(overCapOut.availability,'not_evaluable','SEC-05: >16 interpretations per star must fail closed');
+ assert.ok(overCapOut.palaces.every(p=>p.readings.length===0&&p.supportingSummary.stars.length===0));
+});

@@ -16,6 +16,7 @@ import {TIME_TEXT} from '../tuvi/vocabulary';
 import {UNDETERMINED_NOTE} from './ReleasedV3Readings';
 import {CONTEXT_STAR_NAMES} from '../tuvi/publicStarIdentities.js';
 import {PALACE_LABELS} from './structuredAnalysisContract.js';
+import {normalizeFormationName} from '../tuvi/readingLayers.js';
 let child,host;
 const artifact=JSON.parse(readFileSync(new NodeURL('../../../backend/src/knowledge/v3Release/v3-release.v1.json',import.meta.url),'utf8'));
 const remote=(pathname,options={})=>new Promise((resolve,reject)=>{
@@ -471,8 +472,16 @@ it.each([...phaCases,...otherCases,...palaceCases])('canonical /2 Workspace: %s'
   expect(selection.availability).toBe(availability);expect(selection.undetermined).toBe(undetermined);
   expect(singleStarItems).toHaveLength(ids.length);
   const expected=ids.map(id=>artifact.candidates.find(c=>c.candidateId==='v3u-'+Buffer.from(unitId(starId,id)).toString('base64url')).publicContent);
+  const priorFormations=new Set();
+  for(const r of batch.palaces.find(p=>p.palaceId===palaceId).readings){
+   if(r.selection.starId===starId)break;
+   if(r.availability!=='released')continue;
+   for(const it of r.interpretations??[])if(it.regime==='formation_peer'&&it.formationName)priorFormations.add(normalizeFormationName(it.formationName));
+  }
+  const uniqueFormationPeersForStar=formationPeerItems.filter(it=>!priorFormations.has(normalizeFormationName(it.formationName)));
   const released=await within(panel).findByRole('region',{name:regionName});
-  const articles=within(released).getAllByRole('article');expect(articles).toHaveLength(expected.length+formationPeerItems.length);
+  const articles=within(released).getAllByRole('article');expect(articles).toHaveLength(expected.length+uniqueFormationPeersForStar.length);
+  for(const fp of formationPeerItems)expect(within(panel).getAllByText(`Cách cục · ${fp.formationName}`)).toHaveLength(1);
   expected.forEach((c,i)=>{for(const text of [...c.paragraphs,c.conditionVi,c.exclusionVi,c.cautionVi,c.attributionVi,c.sourceDisclosureVi])expect(articles[i].textContent).toContain(text);});
   expect(Boolean(within(released).queryByText(UNDETERMINED_NOTE))).toBe(undetermined);
   await userEvent.click(view.container.querySelector(`[data-star-key*=":${starId}:"]`));

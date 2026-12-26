@@ -31,6 +31,8 @@ export const SCHOOL_VIEWS = Object.freeze([
   }),
 ]);
 
+export const CHART_WIDE_LAYER_IDS = Object.freeze(new Set(['cach_cuc', 'dai_van_luu_nien', 'menh_than_cuc']));
+
 export const READING_LAYERS = Object.freeze([
   Object.freeze({ id: 'la_so', number: 1, title: 'Lá số', shortTitle: 'Lá số', defaultBadge: 'structural_analysis' }),
   Object.freeze({ id: 'menh_than_cuc', number: 2, title: 'Mệnh–Thân–Cục', shortTitle: 'Mệnh–Thân–Cục', defaultBadge: 'school_specific' }),
@@ -151,10 +153,33 @@ function wrap12(n) {
   return ((((n - 1) % 12) + 12) % 12) + 1;
 }
 
-export function isCalendarYearUncertain(calendar, lunarInfo) {
-  return calendar?.certainty === 'BOUNDARY_UNCERTAIN'
-    || lunarInfo?.yearCertainty === 'UNCERTAIN'
-    || calendar?.yearCertainty === 'UNCERTAIN';
+export function isCalendarYearUncertain(calendarOrChart, lunarInfo = null) {
+  const isChartObj = Boolean(
+    calendarOrChart
+    && typeof calendarOrChart === 'object'
+    && (
+      Object.hasOwn(calendarOrChart, 'calendar')
+      || Object.hasOwn(calendarOrChart, 'lunarInfo')
+      || Object.hasOwn(calendarOrChart, 'normalizedChart')
+    ),
+  );
+  const calendar = isChartObj ? calendarOrChart.calendar : calendarOrChart;
+  const lunar = lunarInfo ?? (isChartObj ? calendarOrChart.lunarInfo : null);
+  const normalizedLunar = isChartObj ? calendarOrChart.normalizedChart?.lunar : null;
+  return (calendar?.certainty != null && calendar.certainty !== 'COMPUTED')
+    || lunar?.yearCertainty === 'UNCERTAIN'
+    || calendar?.yearCertainty === 'UNCERTAIN'
+    || normalizedLunar?.yearCertainty === 'UNCERTAIN';
+}
+
+export function normalizeFormationName(name) {
+  if (typeof name !== 'string') return '';
+  return name
+    .normalize('NFC')
+    .trim()
+    .toLocaleLowerCase('vi')
+    .replace(/\s+/g, ' ')
+    .replace(/\s+cách$/u, '');
 }
 
 export function resolveStemIndex(lunarInfo) {
@@ -262,25 +287,24 @@ const ACTIVE_THANH_CACH_VALUES = new Set([
   'FULLY_SATISFIED_THANH_CACH',
 ]);
 const ACTIVE_PHA_CACH_VALUES = new Set([
-  'QUALIFIER_HELD',
-  'DISPUTED_HELD',
   'SOURCE_BACKED',
-  'QUALIFIER_Q195_DIMINISHES_NOT_HARD_BREAKER',
-  'DISPUTED_EXCLUSION_UNDEFINED_SET',
   'FORMATION_BROKEN_PHA_CACH',
 ]);
 const ACTIVE_BIEN_CACH_VALUES = new Set([
   'SOURCE_BACKED',
-  'QUALIFIER_HELD',
-  'DISPUTED_HELD',
-  'GATED_HELD',
   'FORMATION_TRANSFORMED_BIEN_CACH',
 ]);
 const ACTIVE_CUU_GIAI_VALUES = new Set([
-  'GATED_HELD',
   'SOURCE_BACKED',
-  'PRIMARY_RECOVERY_CLAUSE_UNDEFINED_SET',
   'CUU_GIAI_RESTORED',
+]);
+const HELD_QUALIFIER_VALUES = new Set([
+  'QUALIFIER_HELD',
+  'DISPUTED_HELD',
+  'GATED_HELD',
+  'QUALIFIER_Q195_DIMINISHES_NOT_HARD_BREAKER',
+  'DISPUTED_EXCLUSION_UNDEFINED_SET',
+  'PRIMARY_RECOVERY_CLAUSE_UNDEFINED_SET',
 ]);
 
 const ENGINE_STATE_TO_BADGE_KEY = Object.freeze({
@@ -311,41 +335,66 @@ function describeLifecycleAxis(axisKey, rawStatus) {
     });
   }
   if (axisKey === 'phaCach') {
-    const isQualifier = rawStatus === 'QUALIFIER_HELD' || rawStatus === 'QUALIFIER_Q195_DIMINISHES_NOT_HARD_BREAKER';
-    const isDisputed = rawStatus === 'DISPUTED_HELD' || rawStatus === 'DISPUTED_EXCLUSION_UNDEFINED_SET';
     return Object.freeze({
       axis: 'phaCach',
       badge: FORMATION_LIFECYCLE_BADGES.pha_cach,
       rawStatus,
-      statusLabelVi: isQualifier
-        ? 'Phá Cách (điều kiện làm giảm/phá đang giữ ranh giới nguồn)'
-        : isDisputed
-          ? 'Phá Cách (điều kiện loại trừ đang còn dị bản giữa nguồn)'
-          : 'Phá Cách (có yếu tố phá cách theo nguồn)',
+      statusLabelVi: 'Phá Cách (có yếu tố phá cách theo nguồn)',
       noteVi: 'Yếu tố phá hoặc làm giảm cách cục luôn giữ song song, không tự triệt tiêu Thành Cách hay Cứu Giải.',
     });
   }
   if (axisKey === 'bienCach') {
-    const isHeld = rawStatus === 'QUALIFIER_HELD' || rawStatus === 'DISPUTED_HELD' || rawStatus === 'GATED_HELD';
     return Object.freeze({
       axis: 'bienCach',
       badge: FORMATION_LIFECYCLE_BADGES.bien_cach,
       rawStatus,
-      statusLabelVi: isHeld
-        ? 'Biến Cách (đang giữ ranh giới điều kiện nguồn)'
-        : 'Biến Cách (biến đổi dạng thức có căn cứ nguồn)',
+      statusLabelVi: 'Biến Cách (biến đổi dạng thức có căn cứ nguồn)',
       noteVi: 'Ghi nhận biến đổi dạng thức theo điều kiện nguồn mà không gộp điểm.',
     });
   }
-  const isGated = rawStatus === 'GATED_HELD' || rawStatus === 'PRIMARY_RECOVERY_CLAUSE_UNDEFINED_SET';
   return Object.freeze({
     axis: 'cuuGiai',
     badge: FORMATION_LIFECYCLE_BADGES.cuu_giai,
     rawStatus,
-    statusLabelVi: isGated
-      ? 'Cứu Giải (có mệnh đề giải cứu nhưng điều kiện sao còn giữ ranh giới nguồn)'
-      : 'Cứu Giải (có yếu tố cứu giải theo nguồn)',
+    statusLabelVi: 'Cứu Giải (có yếu tố cứu giải theo nguồn)',
     noteVi: 'Yếu tố cứu giải hiển thị độc lập, không cộng trừ để xóa yếu tố phá cách.',
+  });
+}
+
+function describeHeldQualifierAxis(axisKey, rawStatus) {
+  if (axisKey === 'phaCach') {
+    const isDisputed = rawStatus === 'DISPUTED_HELD' || rawStatus === 'DISPUTED_EXCLUSION_UNDEFINED_SET';
+    return Object.freeze({
+      axis: 'phaCach',
+      axisLabelVi: 'Phá Cách',
+      badge: FORMATION_LIFECYCLE_BADGES.unresolved,
+      rawStatus,
+      shortPillVi: isDisputed ? 'Phá Cách: còn dị bản nguồn' : 'Phá Cách: giữ ranh giới nguồn',
+      statusLabelVi: isDisputed
+        ? 'Điều kiện phá/loại trừ đang còn dị bản giữa nguồn (giữ chưa xác định)'
+        : 'Điều kiện làm giảm/phá đang giữ ranh giới nguồn (chưa xác định là phá cách)',
+      noteVi: 'Chưa đủ căn cứ đồng thuận để kết luận Phá Cách; chỉ ghi nhận giới hạn điều kiện từ nguồn.',
+    });
+  }
+  if (axisKey === 'bienCach') {
+    return Object.freeze({
+      axis: 'bienCach',
+      axisLabelVi: 'Biến Cách',
+      badge: FORMATION_LIFECYCLE_BADGES.unresolved,
+      rawStatus,
+      shortPillVi: 'Biến Cách: giữ ranh giới nguồn',
+      statusLabelVi: 'Điều kiện biến cách đang giữ ranh giới nguồn (chưa xác định)',
+      noteVi: 'Chưa đủ căn cứ đồng thuận để kết luận Biến Cách.',
+    });
+  }
+  return Object.freeze({
+    axis: 'cuuGiai',
+    axisLabelVi: 'Cứu Giải',
+    badge: FORMATION_LIFECYCLE_BADGES.unresolved,
+    rawStatus,
+    shortPillVi: 'Cứu Giải: giữ ranh giới nguồn',
+    statusLabelVi: 'Mệnh đề cứu giải đang giữ ranh giới điều kiện sao từ nguồn (chưa xác định)',
+    noteVi: 'Có mệnh đề nhắc đến khả năng giải cứu nhưng điều kiện sao cụ thể chưa chốt; giữ trạng thái chưa xác định.',
   });
 }
 
@@ -353,6 +402,8 @@ function describeLifecycleAxis(axisKey, rawStatus) {
  * Resolves formation lifecycle from either explicit `{ state | status | id }` or
  * the backend 4-axis public DTO `{ thanhCach, phaCach, bienCach, cuuGiai }` and
  * metadata shapes, preserving simultaneous Phá Cách + Cứu Giải without netting.
+ * QUALIFIER_HELD / DISPUTED_HELD / GATED_HELD stay neutral/unresolved qualifier
+ * disclosures (heldAxes) and never promote into active Phá Cách / Cứu Giải badges.
  * Fails closed to `unresolved` when lifecycle is absent, empty, or all-unresolved.
  */
 export function resolveFormationLifecycle(record) {
@@ -376,6 +427,7 @@ export function resolveFormationLifecycle(record) {
     return {
       ...FORMATION_LIFECYCLE_BADGES.unresolved,
       activeAxes: [],
+      heldAxes: [],
       hasSimultaneousBreakAndRescue: false,
     };
   }
@@ -395,6 +447,11 @@ export function resolveFormationLifecycle(record) {
   if (phaActive) activeAxes.push(describeLifecycleAxis('phaCach', phaRaw));
   if (bienActive) activeAxes.push(describeLifecycleAxis('bienCach', bienRaw));
   if (cuuActive) activeAxes.push(describeLifecycleAxis('cuuGiai', cuuRaw));
+
+  const heldAxes = [];
+  if (!phaActive && HELD_QUALIFIER_VALUES.has(phaRaw)) heldAxes.push(describeHeldQualifierAxis('phaCach', phaRaw));
+  if (!bienActive && HELD_QUALIFIER_VALUES.has(bienRaw)) heldAxes.push(describeHeldQualifierAxis('bienCach', bienRaw));
+  if (!cuuActive && HELD_QUALIFIER_VALUES.has(cuuRaw)) heldAxes.push(describeHeldQualifierAxis('cuuGiai', cuuRaw));
 
   const hasSimultaneousBreakAndRescue = phaActive && cuuActive;
 
@@ -423,11 +480,12 @@ export function resolveFormationLifecycle(record) {
     return {
       ...explicitBadge,
       activeAxes,
+      heldAxes,
       hasSimultaneousBreakAndRescue,
     };
   }
 
-  // 2. Derive primary badge from active 4-axis statuses (never netting break & rescue).
+  // 2. Derive primary badge from genuinely active 4-axis statuses (never netting break & rescue, never promoting *_HELD).
   let primary = FORMATION_LIFECYCLE_BADGES.unresolved;
   if (bienActive) primary = FORMATION_LIFECYCLE_BADGES.bien_cach;
   else if (phaActive) primary = FORMATION_LIFECYCLE_BADGES.pha_cach;
@@ -437,6 +495,7 @@ export function resolveFormationLifecycle(record) {
   return {
     ...primary,
     activeAxes,
+    heldAxes,
     hasSimultaneousBreakAndRescue,
   };
 }
@@ -533,43 +592,68 @@ export function buildPalaceInteractionSummary(chart, palaceId, analysis = null) 
 
 /**
  * Extracts all released formation_peer readings from chartReadings across all 12 palaces,
- * and maps structural formations to honest source-backed lifecycle badges.
+ * deduplicated by (palaceId, normalized formationName), and maps structural formations to
+ * honest source-backed lifecycle badges while cross-referencing released peers.
  * Never hardcodes Thành Cách when item.lifecycle is absent from the backend DTO.
  */
-export function buildFormationLayerModel(chartReadings, formations = []) {
+export function buildFormationLayerModel(chartReadings, formations = [], calendar = null, lunarInfo = null) {
+  const calendarUncertain = isCalendarYearUncertain(calendar, lunarInfo);
   const releasedPeers = [];
-  if (chartReadings?.status === 'available' && Array.isArray(chartReadings.palaces)) {
+  const seenPeerByKey = new Map();
+  const releasedNames = new Set();
+  if (!calendarUncertain && chartReadings?.status === 'available' && Array.isArray(chartReadings.palaces)) {
     for (const p of chartReadings.palaces) {
       for (const r of p.readings || []) {
         if (r.availability !== 'released') continue;
         for (const item of r.interpretations || []) {
-          if (item.regime === 'formation_peer') {
-            releasedPeers.push({
-              palaceId: p.palaceId,
-              palaceName: PALACE_LABELS[p.palaceId] || p.palaceId,
-              starId: item.starId,
-              starName: CONTEXT_STAR_NAMES[item.starId] || item.starId,
-              item,
-              lifecycle: resolveFormationLifecycle(item),
-            });
+          if (item.regime !== 'formation_peer') continue;
+          const normName = normalizeFormationName(item.formationName);
+          if (normName) releasedNames.add(normName);
+          const dedupeKey = normName ? `${p.palaceId}|${normName}` : `${p.palaceId}|${item.starId}|${releasedPeers.length}`;
+          const starName = CONTEXT_STAR_NAMES[item.starId] || item.starId;
+          const existing = seenPeerByKey.get(dedupeKey);
+          if (existing) {
+            if (item.starId && !existing.peerStarIds.includes(item.starId)) {
+              existing.peerStarIds.push(item.starId);
+              existing.peerStarNames.push(starName);
+              existing.starName = existing.peerStarNames.join(', ');
+            }
+            continue;
           }
+          const entry = {
+            palaceId: p.palaceId,
+            palaceName: PALACE_LABELS[p.palaceId] || p.palaceId,
+            starId: item.starId,
+            starName,
+            peerStarIds: item.starId ? [item.starId] : [],
+            peerStarNames: starName ? [starName] : [],
+            item,
+            lifecycle: resolveFormationLifecycle(item),
+          };
+          seenPeerByKey.set(dedupeKey, entry);
+          releasedPeers.push(entry);
         }
       }
     }
   }
 
-  const structuralMatches = (Array.isArray(formations) ? formations : []).map((f) => ({
-    id: f.id,
-    name: f.name,
-    type: f.type,
-    palaceIds: Array.isArray(f.palaceIds) ? f.palaceIds : [],
-    anchorPalaceId: f.anchorPalaceId || null,
-    placements: Array.isArray(f.placements) ? f.placements : [],
-    gradeStatus: f.gradeStatus || null,
-    certainty: f.certainty || null,
-    lifecycle: resolveFormationLifecycle(f),
-    interpretationReleased: false,
-  }));
+  const structuralMatches = (Array.isArray(formations) ? formations : []).map((f) => {
+    const normName = normalizeFormationName(f.name);
+    return {
+      id: f.id,
+      name: f.name,
+      type: f.type,
+      palaceIds: Array.isArray(f.palaceIds) ? f.palaceIds : [],
+      anchorPalaceId: f.anchorPalaceId || null,
+      placements: Array.isArray(f.placements) ? f.placements : [],
+      sourceProfile: f.sourceProfile || null,
+      formulaVersion: f.formulaVersion || null,
+      gradeStatus: f.gradeStatus || null,
+      certainty: f.certainty || null,
+      lifecycle: resolveFormationLifecycle(f),
+      interpretationReleased: Boolean(normName && releasedNames.has(normName)),
+    };
+  });
 
   return {
     releasedPeers,
@@ -677,6 +761,7 @@ export function buildTuHoaAndFlyingSummary(chart, lunarInfo, calendar = null) {
 
   const palaceStems = computePalaceStems(stemIndex);
   let resolvedEdges = 0;
+  let unresolvedEdges = 0;
   let lyTamCount = 0;
   let huongTamCount = 0;
   for (let b = 1; b <= 12; b += 1) {
@@ -684,11 +769,18 @@ export function buildTuHoaAndFlyingSummary(chart, lunarInfo, calendar = null) {
     const pRow = NATAL_TU_HOA_TABLE[pStem];
     const opp = wrap12(b + 6);
     for (let sIdx = 0; sIdx < 4; sIdx += 1) {
+      const slot = HOA_SLOTS[sIdx];
+      if (DISPUTED_STEM_SLOTS.has(`${pStem}:${slot.id}`)) {
+        unresolvedEdges += 1;
+        continue;
+      }
       const target = palaceByStarName.get(pRow[sIdx]);
       if (target) {
         resolvedEdges += 1;
         if (target.position === b) lyTamCount += 1;
         if (target.position === opp) huongTamCount += 1;
+      } else {
+        unresolvedEdges += 1;
       }
     }
   }
@@ -703,6 +795,7 @@ export function buildTuHoaAndFlyingSummary(chart, lunarInfo, calendar = null) {
       nodeCount: 12,
       edgeCount: 48,
       resolvedEdges,
+      unresolvedEdges,
       lyTamCount,
       huongTamCount,
       topologyOnly: true,
@@ -930,7 +1023,7 @@ export function buildTemporalDisplayModel(chart, viewYearBranch, calendar = null
     ...(isE4bBoundary
       ? [Object.freeze({
         id: 'e4b_tet_lap_xuan',
-        titleVi: 'Lưu ý ranh giới Tết Âm lịch và tiết Lập Xuân (E-4b)',
+        titleVi: 'Lưu ý ranh giới Tết Âm lịch và tiết Lập Xuân',
         noticeVi: 'Mốc ngày nằm trong vùng giao thoa giữa giao thừa Tết Âm lịch và tiết Lập Xuân (3–5/2); hiện chỉ ghi nhận quy ước năm Tết và giữ cảnh báo ranh giới chuyển năm.',
       })]
       : []),
@@ -961,7 +1054,9 @@ export function buildTemporalDisplayModel(chart, viewYearBranch, calendar = null
           ? 'Ngày sinh gần ranh giới chuyển tháng âm lịch hoặc tiết khí (quanh nửa đêm UTC+7); tọa độ Lưu Thái Tuế và Đại Vận tạm giữ.'
           : hourUncertain
             ? 'Giờ sinh nằm gần ranh giới canh giờ hoặc chưa xác định rõ; tọa độ Lưu Thái Tuế và Đại Vận tạm giữ cho tới khi xác nhận giờ sinh.'
-            : 'Lịch âm và giờ sinh nằm ngoài vùng ranh giới bất định theo quy ước UTC+7.',
+            : boundaryDisclosures.length > 0
+              ? 'Lịch âm và giờ sinh đủ điều kiện tính theo quy ước UTC+7, nhưng có lưu ý ranh giới lịch cần đối chiếu bên dưới.'
+              : 'Lịch âm và giờ sinh nằm ngoài vùng ranh giới bất định theo quy ước UTC+7.',
   });
 
   const periodStatusLabels = Object.freeze([
@@ -1074,7 +1169,8 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
   const effectiveCalendar = calendar ?? chart?.calendar ?? null;
   const effectiveLunar = lunarInfo ?? chart?.lunarInfo ?? null;
   const effectiveBirth = birthInfo ?? chart?.input ?? null;
-  const hasTemporalUncertainty = isCalendarYearUncertain(effectiveCalendar, effectiveLunar)
+  const calendarUncertain = isCalendarYearUncertain(effectiveCalendar, effectiveLunar);
+  const hasTemporalUncertainty = calendarUncertain
     || isBirthHourUncertain(effectiveBirth)
     || Boolean(
       (effectiveLunar?.isLeapMonth === true && Number.isInteger(effectiveLunar?.lunarDay) && effectiveLunar.lunarDay >= 1 && effectiveLunar.lunarDay <= 15)
@@ -1113,20 +1209,40 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
   let derivedCount = 0;
   let releasedFormationCount = 0;
   let notEvaluableCount = 0;
+  let majorTotalCount = 0;
+  let majorExplicitCount = 0;
+  let majorDerivedCount = 0;
+  let supportingTotalCount = 0;
+  let supportingExplicitCount = 0;
+  let supportingDerivedCount = 0;
+  let supportingNotEvaluableCount = 0;
+  let palacesWithSupportingCount = 0;
+  const attributionSet = new Set();
+  const provenanceNotes = new Set();
 
   const byPalaceStats = new Map();
-  if (chartReadings?.status === 'available' && Array.isArray(chartReadings.palaces)) {
+  if (!calendarUncertain && chartReadings?.status === 'available' && Array.isArray(chartReadings.palaces)) {
     for (const p of chartReadings.palaces) {
       let palaceHasReleased = false;
       const stats = {
         releasedCount: 0,
+        majorReleasedCount: 0,
+        supportingReleasedCount: 0,
         explicitCount: 0,
         derivedCount: 0,
+        majorExplicitCount: 0,
+        majorDerivedCount: 0,
+        supportingExplicitCount: 0,
+        supportingDerivedCount: 0,
         formationCount: 0,
         favourableCount: 0,
         unfavourableCount: 0,
         mixedOrNeutralCount: 0,
       };
+      const sup = p.supportingSummary || null;
+      const summarizedSupportingStarIds = new Set((sup?.stars || []).map((s) => s.starId));
+      const seenFormationsInPalace = new Set();
+
       for (const r of p.readings || []) {
         if (r.availability === 'not_evaluable') {
           notEvaluableCount += 1;
@@ -1134,18 +1250,40 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
         }
         if (r.availability !== 'released') continue;
         for (const item of r.interpretations || []) {
-          palaceHasReleased = true;
-          releasedUnitCount += 1;
-          stats.releasedCount += 1;
-          if (item.regime === 'derived_rule') {
-            derivedCount += 1;
-            stats.derivedCount += 1;
-          } else if (item.regime === 'formation_peer') {
+          if (typeof item.attributionVi === 'string' && item.attributionVi.trim()) {
+            attributionSet.add(item.attributionVi.trim());
+          }
+          if (typeof item.provenance?.noteVi === 'string' && item.provenance.noteVi.trim()) {
+            provenanceNotes.add(item.provenance.noteVi.trim());
+          }
+          if (item.regime === 'formation_peer') {
+            const formKey = normalizeFormationName(item.formationName) || `${item.starId}:${stats.formationCount}`;
+            if (seenFormationsInPalace.has(formKey)) continue;
+            seenFormationsInPalace.add(formKey);
+            palaceHasReleased = true;
+            releasedUnitCount += 1;
             releasedFormationCount += 1;
+            stats.releasedCount += 1;
             stats.formationCount += 1;
           } else {
-            explicitCount += 1;
-            stats.explicitCount += 1;
+            // Avoid double-counting a supporting star already tallied in palace.supportingSummary.
+            if (summarizedSupportingStarIds.has(item.starId)) continue;
+            palaceHasReleased = true;
+            releasedUnitCount += 1;
+            majorTotalCount += 1;
+            stats.releasedCount += 1;
+            stats.majorReleasedCount += 1;
+            if (item.regime === 'derived_rule') {
+              derivedCount += 1;
+              majorDerivedCount += 1;
+              stats.derivedCount += 1;
+              stats.majorDerivedCount += 1;
+            } else {
+              explicitCount += 1;
+              majorExplicitCount += 1;
+              stats.explicitCount += 1;
+              stats.majorExplicitCount += 1;
+            }
           }
           if (item.polarity === 'favourable') {
             favourableCount += 1;
@@ -1159,18 +1297,48 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
           }
         }
       }
+
+      if (sup) {
+        if (sup.releasedCount > 0) {
+          palaceHasReleased = true;
+          palacesWithSupportingCount += 1;
+        }
+        releasedUnitCount += sup.releasedCount;
+        explicitCount += sup.explicitCount;
+        derivedCount += sup.derivedCount;
+        favourableCount += sup.favourableCount;
+        unfavourableCount += sup.unfavourableCount;
+        mixedOrNeutralCount += sup.mixedOrNeutralCount;
+        notEvaluableCount += sup.notEvaluableCount;
+        supportingTotalCount += sup.releasedCount;
+        supportingExplicitCount += sup.explicitCount;
+        supportingDerivedCount += sup.derivedCount;
+        supportingNotEvaluableCount += sup.notEvaluableCount;
+        stats.releasedCount += sup.releasedCount;
+        stats.supportingReleasedCount += sup.releasedCount;
+        stats.explicitCount += sup.explicitCount;
+        stats.derivedCount += sup.derivedCount;
+        stats.supportingExplicitCount += sup.explicitCount;
+        stats.supportingDerivedCount += sup.derivedCount;
+        stats.favourableCount += sup.favourableCount;
+        stats.unfavourableCount += sup.unfavourableCount;
+        stats.mixedOrNeutralCount += sup.mixedOrNeutralCount;
+      }
+
       if (palaceHasReleased) releasedPalaceCount += 1;
       byPalaceStats.set(p.palaceId, stats);
     }
   }
 
   const readingsStatus = chartReadings?.status ?? 'idle';
-  const readingsReady = readingsStatus === 'available';
-  const fetchPendingOrFailedNotice = readingsStatus === 'loading'
-    ? 'Đang tải diễn giải đã phát hành — chưa kết luận cung nào thiếu nội dung.'
-    : readingsStatus === 'idle'
-      ? 'Chưa tải dữ liệu diễn giải đã phát hành.'
-      : 'Không tải được diễn giải đã phát hành — không coi lỗi tải là vắng mặt nội dung.';
+  const readingsReady = readingsStatus === 'available' && !calendarUncertain;
+  const fetchPendingOrFailedNotice = calendarUncertain
+    ? 'Ranh giới ngày âm lịch chưa chắc chắn — giữ trạng thái chưa xác định cho các diễn giải nguyên cục.'
+    : readingsStatus === 'loading'
+      ? 'Đang tải diễn giải đã phát hành — chưa kết luận cung nào thiếu nội dung.'
+      : readingsStatus === 'idle'
+        ? 'Chưa tải dữ liệu diễn giải đã phát hành.'
+        : 'Không tải được diễn giải đã phát hành — không coi lỗi tải là vắng mặt nội dung.';
 
   const safeFormations = Array.isArray(formations) ? formations : [];
   const knowledgeCounts = {
@@ -1181,6 +1349,37 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
     palacesWithReadingsCount: releasedPalaceCount,
     totalReleasedUnits: releasedUnitCount,
     notEvaluableCount,
+  };
+  const coverageBreakdown = {
+    major: {
+      total: majorTotalCount,
+      explicit: majorExplicitCount,
+      derived: majorDerivedCount,
+    },
+    supporting: {
+      total: supportingTotalCount,
+      explicit: supportingExplicitCount,
+      derived: supportingDerivedCount,
+      notEvaluable: supportingNotEvaluableCount,
+      palacesWithSupportingCount,
+    },
+    formations: {
+      released: releasedFormationCount,
+      structural: safeFormations.length,
+    },
+  };
+  const cleanAttributions = [];
+  const seenCleanAttr = new Set();
+  for (const rawAttr of attributionSet) {
+    const cleaned = rawAttr.replace(/^\s*Nguồn\s*:\s*/u, '').trim();
+    if (cleaned && !seenCleanAttr.has(cleaned)) {
+      seenCleanAttr.add(cleaned);
+      cleanAttributions.push(cleaned);
+    }
+  }
+  const provenanceSummary = {
+    attributions: cleanAttributions,
+    notes: [...provenanceNotes],
   };
 
   const layerTitleById = Object.fromEntries(READING_LAYERS.map((l) => [l.id, l]));
@@ -1196,8 +1395,14 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
     if (!s) return acc;
     return {
       releasedCount: acc.releasedCount + s.releasedCount,
+      majorReleasedCount: acc.majorReleasedCount + s.majorReleasedCount,
+      supportingReleasedCount: acc.supportingReleasedCount + s.supportingReleasedCount,
       explicitCount: acc.explicitCount + s.explicitCount,
       derivedCount: acc.derivedCount + s.derivedCount,
+      majorExplicitCount: acc.majorExplicitCount + s.majorExplicitCount,
+      majorDerivedCount: acc.majorDerivedCount + s.majorDerivedCount,
+      supportingExplicitCount: acc.supportingExplicitCount + s.supportingExplicitCount,
+      supportingDerivedCount: acc.supportingDerivedCount + s.supportingDerivedCount,
       formationCount: acc.formationCount + s.formationCount,
       favourableCount: acc.favourableCount + s.favourableCount,
       unfavourableCount: acc.unfavourableCount + s.unfavourableCount,
@@ -1205,8 +1410,14 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
     };
   }, {
     releasedCount: 0,
+    majorReleasedCount: 0,
+    supportingReleasedCount: 0,
     explicitCount: 0,
     derivedCount: 0,
+    majorExplicitCount: 0,
+    majorDerivedCount: 0,
+    supportingExplicitCount: 0,
+    supportingDerivedCount: 0,
     formationCount: 0,
     favourableCount: 0,
     unfavourableCount: 0,
@@ -1310,11 +1521,13 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
           `Cách cục: ${releasedFormationCount} mục có luận giải song song · ${safeFormations.length} tổ hợp đối chiếu cấu trúc (bao gồm trục đơn độc Tật ách).`,
         ]
         : [
-          readingsStatus === 'loading'
-            ? 'Đơn vị đã phát hành: Đang tải diễn giải đã phát hành...'
-            : readingsStatus === 'idle'
-              ? 'Đơn vị đã phát hành: Chưa tải dữ liệu diễn giải theo cung và sao.'
-              : 'Đơn vị đã phát hành: Không tải được diễn giải đã phát hành (không coi lỗi tải là vắng mặt nội dung).',
+          calendarUncertain
+            ? 'Đơn vị đã phát hành: Tạm giữ chưa xác định do ranh giới ngày âm lịch chưa chắc chắn.'
+            : readingsStatus === 'loading'
+              ? 'Đơn vị đã phát hành: Đang tải diễn giải đã phát hành...'
+              : readingsStatus === 'idle'
+                ? 'Đơn vị đã phát hành: Chưa tải dữ liệu diễn giải theo cung và sao.'
+                : 'Đơn vị đã phát hành: Không tải được diễn giải đã phát hành (không coi lỗi tải là vắng mặt nội dung).',
           `Cách cục cấu trúc: ${safeFormations.length} tổ hợp đối chiếu trên lá số bao gồm trục đơn độc Tật ách (phần luận giải song song chờ dữ liệu phát hành).`,
         ],
       missingOrWithheldNoticeVi: 'Không cộng trừ cát hung, không chấm điểm số và không làm nhẹ các cảnh báo bất lợi từ sách cổ.',
@@ -1344,8 +1557,14 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
     const scopeStats = spec.id === 'diem_manh_can_luu_y'
       ? {
         releasedCount: releasedUnitCount,
+        majorReleasedCount: majorTotalCount,
+        supportingReleasedCount: supportingTotalCount,
         explicitCount,
         derivedCount,
+        majorExplicitCount,
+        majorDerivedCount,
+        supportingExplicitCount,
+        supportingDerivedCount,
         formationCount: releasedFormationCount,
         favourableCount,
         unfavourableCount,
@@ -1367,18 +1586,24 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
     const evidenceSources = readingsReady
       ? [
         'Cấu trúc tọa thủ & hình học 12 cung từ máy chủ',
-        ...(scopeStats.explicitCount > 0 ? [`${scopeStats.explicitCount} diễn giải sách cổ trực tiếp/có điều kiện`] : []),
-        ...(scopeStats.derivedCount > 0 ? [`${scopeStats.derivedCount} diễn giải suy dẫn có kiểm soát`] : []),
+        ...(scopeStats.majorReleasedCount > 0
+          ? [`Chính tinh: ${scopeStats.majorReleasedCount} mục (${scopeStats.majorExplicitCount} sách cổ · ${scopeStats.majorDerivedCount} suy dẫn)`]
+          : []),
+        ...(scopeStats.supportingReleasedCount > 0
+          ? [`Phụ tinh: ${scopeStats.supportingReleasedCount} mục (${scopeStats.supportingExplicitCount} sách cổ · ${scopeStats.supportingDerivedCount} suy dẫn)`]
+          : []),
         ...(scopeStats.formationCount > 0 ? [`${scopeStats.formationCount} diễn giải cách cục song song`] : []),
         `Hệ quy chiếu: ${activeSchool.label}`,
       ]
       : [
         'Cấu trúc tọa thủ & hình học 12 cung từ máy chủ',
-        readingsStatus === 'loading'
-          ? 'Diễn giải V3: đang tải'
-          : readingsStatus === 'idle'
-            ? 'Diễn giải V3: chưa tải'
-            : 'Diễn giải V3: lỗi tải / tạm chưa khả dụng',
+        calendarUncertain
+          ? 'Diễn giải V3: tạm giữ do ranh giới lịch âm chưa chắc chắn'
+          : readingsStatus === 'loading'
+            ? 'Diễn giải V3: đang tải'
+            : readingsStatus === 'idle'
+              ? 'Diễn giải V3: chưa tải'
+              : 'Diễn giải V3: lỗi tải / tạm chưa khả dụng',
         `Hệ quy chiếu: ${activeSchool.label}`,
       ];
 
@@ -1394,6 +1619,7 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
       }
     }
 
+    const targetIsChartWide = CHART_WIDE_LAYER_IDS.has(spec.targetLayerId);
     return {
       id: spec.id,
       backendThemeId: spec.backendThemeId,
@@ -1404,9 +1630,10 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
       targetLayerId: spec.targetLayerId,
       targetLayerLabel: layerMeta.title,
       targetLayerShortLabel: layerMeta.shortTitle,
+      targetIsChartWide,
       targetPalaceId,
       targetFunctionId: spec.targetFunctionId,
-      targetPalaceTitle: targetPalace ? palaceTitle(targetPalace) : (PALACE_LABELS[spec.targetFunctionId] || null),
+      targetPalaceTitle: targetIsChartWide ? null : (targetPalace ? palaceTitle(targetPalace) : (PALACE_LABELS[spec.targetFunctionId] || null)),
       scopePalacesSummary: scopeSummaryList,
       groundedFacts: [...scopeSummaryList.slice(0, 3), ...spec.extraFacts],
       releasedStats: scopeStats,
@@ -1458,6 +1685,8 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
       }
       : null,
     knowledgeCounts,
+    coverageBreakdown,
+    provenanceSummary,
     thematicBuckets,
     traceableSummary: {
       releasedUnitCount,

@@ -41,9 +41,23 @@ describe('print stylesheet', () => {
 
   it('hides actions, forms and secondary panels on the chart page', () => {
     const hidden = hiddenSelectors(experience);
-    for (const selector of ['.results-heading', '.tuvi-flow-nav', '.input-column', '.chart-actions', '.cach-cuc-panel', '.evidence-panel', '.chart-skip-link']) {
+    for (const selector of ['.results-heading', '.tuvi-flow-nav', '.input-column', '.chart-actions', '.cach-cuc-panel', '.evidence-panel', '.eleven-layer-hub', '.chart-skip-link']) {
       expect(hidden.has(selector), selector).toBe(true);
     }
+  });
+
+  it('scopes numerology print details expansion to .num-page and keeps birth-hour print clean', () => {
+    const numerology = printText(read('numerology/numerology.css'));
+    expect(numerology).toMatch(/\.num-page\s+details\s*>\s*\*:not\(summary\)\s*\{[^}]*display\s*:\s*block/);
+    expect(numerology).not.toMatch(/(^|[{;}\n])\s*details\s*>\s*\*:not\(summary\)/);
+
+    const birthHourCss = read('features/birth-hour-comparison/birth-hour.css');
+    const bhHidden = hiddenSelectors(birthHourCss);
+    expect(bhHidden.has('.birth-hours .bh-full-chart > button')).toBe(true);
+
+    const birthHourPage = read('features/birth-hour-comparison/BirthHourPage.jsx');
+    expect(birthHourPage).not.toContain('approvedInterpretation: false');
+    expect(birthHourPage).toContain('Chưa kèm luận giải đã duyệt');
   });
 
   it('keeps the chart: chart view and scroll frame are never hidden and are made printable', () => {

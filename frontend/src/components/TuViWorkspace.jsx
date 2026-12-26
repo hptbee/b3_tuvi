@@ -45,9 +45,9 @@ function TuViWorkspace({ chartData, userInfo }) {
     if (previous?.chart === chartData && previous.selection?.palaceId === selection?.palaceId && previous.selection?.star?.key === selection?.star?.key) return previous;
     return { chart: chartData, selection };
   }), [chartData]);
-  const onNavigateAnchor = useCallback((palaceId, formationId) => {
-    if (formationId) onHighlight(formationId);
-    setNavigation(previous => ({ chart: chartData, palaceId, sequence: (previous?.sequence || 0) + 1 }));
+  const onNavigateAnchor = useCallback((palaceId, formationId = null, starKey = null) => {
+    onHighlight(formationId ?? null);
+    setNavigation(previous => ({ chart: chartData, palaceId, starKey: starKey ?? null, sequence: (previous?.sequence || 0) + 1 }));
   }, [chartData, onHighlight]);
 
   return <>
@@ -76,7 +76,7 @@ function TuViWorkspace({ chartData, userInfo }) {
       <summary id="chart-more-tools">Khám phá thêm</summary>
       <p>Cách cục, vị trí theo thời gian và thông tin đối chiếu.</p>
     <CachCucPanel chartData={chartData} userInfo={userInfo} onFormations={onFormations} highlightedId={highlightedId} onHighlight={onHighlight}
-      selection={selectionContext?.chart === chartData ? selectionContext.selection : null} onNavigateAnchor={onNavigateAnchor} />
+      selection={selectionContext?.chart === chartData ? selectionContext.selection : null} onNavigateAnchor={onNavigateAnchor} releasedChartResource={chartReadings} />
     <StructuredAnalysis userInfo={userInfo} onAnalysis={onAnalysis} onTimeFocus={onTimeFocus} showPalaces={false} />
     </details>
   </>;

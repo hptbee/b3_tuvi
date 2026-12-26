@@ -237,6 +237,24 @@
   font-weight: 600;
 }
 
+.hub-formation-peer-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: .18rem .55rem;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid var(--accent, #2c5a46);
+  background: var(--accent-soft, #eaf2ee);
+  color: var(--accent-strong, #1b3d2f);
+  font-size: .8rem;
+  font-weight: 600;
+}
+
+.hub-provenance-summary {
+  margin-top: .75rem;
+  padding-top: .6rem;
+  border-top: 1px solid var(--line, #e0d8c7);
+}
+
 /* 6 distinct epistemic regime badges (WCAG AA contrast >= 4.5:1) */
 .epistemic-badge {
   display: inline-flex;
@@ -374,12 +392,17 @@
   display: flex;
   flex-direction: column;
   gap: .3rem;
+  max-width: 100%;
+  min-width: 0;
   font-size: var(--text-meta, .875rem);
   font-weight: 600;
   color: var(--ink-soft, #3f4c45);
 }
 
 .hub-control-label select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   min-height: var(--target-min, 44px);
   padding: 0 .75rem;
   border: 1px solid var(--line-strong, #958870);

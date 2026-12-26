@@ -153,7 +153,7 @@ button.num-node { cursor: pointer; }
   .num-metric, .num-pinnacle-period, .num-reading, .num-birth-grid, .num-name-trace, .num-diagram, .num-timeline, .num-dual-grid, .num-dash-grid, .num-year-band, .num-month-band, .num-combined { break-inside: avoid; page-break-inside: avoid; }
   .num-diagram line, .num-line-overlay polyline { stroke: #000 !important; }
   .num-chapter > .section-kicker, .num-chapter > h2, .num-chapter > h3, .num-results-heading { break-after: avoid; page-break-after: avoid; }
-  details > *:not(summary) { display: block !important; }
+  .num-page details > *:not(summary) { display: block !important; }
   .num-diagram-scroll { overflow: visible; container-type: normal; }
   .num-page, .num-page * { color: #000; overflow: visible; }
 }

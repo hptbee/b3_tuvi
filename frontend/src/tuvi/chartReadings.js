@@ -1,16 +1,84 @@
 import {PALACE_LABELS} from '../components/structuredAnalysisContract.js';
+import {CONTEXT_STAR_NAMES} from './publicStarIdentities.js';
 import {normalizeV3PublicInterpretations} from './v3PublicInterpretations.js';
 const PALACES=Object.keys(PALACE_LABELS);
+const MAJOR_STAR_IDS=new Set(['tu_vi','thien_phu','thai_duong','vu_khuc','thien_dong','liem_trinh','thai_am','tham_lang','cu_mon','thien_tuong','thien_co','thien_luong','that_sat','pha_quan']);
+const SUPPORTING_SUMMARY_KEYS=['releasedCount','explicitCount','derivedCount','favourableCount','unfavourableCount','mixedOrNeutralCount','notEvaluableCount','stars'];
+const SUPPORTING_STAR_KEYS=['starId','releasedCount','regimes'];
+const SUPPORTING_REGIMES=new Set(['explicit_rule','derived_rule']);
 const exact=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
-export function normalizeChartReadings(value){
+const nonNegInt=(v,max=256)=>Number.isInteger(v)&&v>=0&&v<=max;
+function snapshotChartPayload(input){
+ let nodes=0;
+ const copy=(v,depth=0)=>{
+  if(++nodes>8192||depth>10)throw Error();
+  if(v===null||typeof v==='boolean'||(typeof v==='number'&&Number.isFinite(v)))return v;
+  if(typeof v==='string'){if(v.length>4096)throw Error();return v;}
+  if(!v||typeof v!=='object'||![Object.prototype,Array.prototype,null].includes(Object.getPrototypeOf(v)))throw Error();
+  const isArr=Array.isArray(v),keys=Reflect.ownKeys(v);
+  if(isArr){
+   if(v.length>64||keys.length!==v.length+1)throw Error();
+   const out=[];
+   for(let i=0;i<v.length;i+=1){
+    if(!Object.hasOwn(v,i))throw Error();
+    const d=Object.getOwnPropertyDescriptor(v,i);
+    if(!d||!Object.hasOwn(d,'value'))throw Error();
+    out.push(copy(d.value,depth+1));
+   }
+   return out;
+  }
+  if(keys.length>32)throw Error();
+  const out=Object.create(null);
+  for(const k of keys){
+   if(typeof k!=='string'||k.length>64||['__proto__','prototype','constructor'].includes(k))throw Error();
+   const d=Object.getOwnPropertyDescriptor(v,k);
+   if(!d||!Object.hasOwn(d,'value'))throw Error();
+   out[k]=copy(d.value,depth+1);
+  }
+  return out;
+ };
+ const data=copy(input);
+ if(new TextEncoder().encode(JSON.stringify(data)).length>256*1024)throw Error();
+ return data;
+}
+function normalizeSupportingSummary(summary){
+ if(summary===undefined)return null;
+ if(!exact(summary,SUPPORTING_SUMMARY_KEYS))throw Error();
+ const {releasedCount,explicitCount,derivedCount,favourableCount,unfavourableCount,mixedOrNeutralCount,notEvaluableCount,stars}=summary;
+ if(!nonNegInt(releasedCount)||!nonNegInt(explicitCount)||!nonNegInt(derivedCount)
+  ||!nonNegInt(favourableCount)||!nonNegInt(unfavourableCount)||!nonNegInt(mixedOrNeutralCount)
+  ||!nonNegInt(notEvaluableCount)||!Array.isArray(stars)||stars.length>64)throw Error();
+ if(explicitCount+derivedCount!==releasedCount||favourableCount+unfavourableCount+mixedOrNeutralCount!==releasedCount)throw Error();
+ const seen=new Set();let starUnits=0;
+ const normalizedStars=stars.map(entry=>{
+  if(!exact(entry,SUPPORTING_STAR_KEYS)||typeof entry.starId!=='string'||!Object.hasOwn(CONTEXT_STAR_NAMES,entry.starId)
+   ||MAJOR_STAR_IDS.has(entry.starId)
+   ||seen.has(entry.starId)||!Number.isInteger(entry.releasedCount)||entry.releasedCount<1||entry.releasedCount>16
+   ||!Array.isArray(entry.regimes)||entry.regimes.length<1||entry.regimes.length>2
+   ||!entry.regimes.every(r=>typeof r==='string'&&SUPPORTING_REGIMES.has(r))
+   ||new Set(entry.regimes).size!==entry.regimes.length)throw Error();
+  seen.add(entry.starId);starUnits+=entry.releasedCount;
+  return Object.freeze({starId:entry.starId,releasedCount:entry.releasedCount,regimes:Object.freeze([...entry.regimes])});
+ });
+ if(starUnits!==releasedCount)throw Error();
+ return Object.freeze({
+  releasedCount,explicitCount,derivedCount,
+  favourableCount,unfavourableCount,mixedOrNeutralCount,
+  notEvaluableCount,stars:Object.freeze(normalizedStars)
+ });
+}
+export function normalizeChartReadings(rawValue){
  try{
+  const value=snapshotChartPayload(rawValue);
   if(!exact(value,['schema','availability','palaces','formations','synthesis'])||value.schema!=='b3.v3-public-chart-readings/2'
    ||!['none_released','no_applicable','not_evaluable','released'].includes(value.availability)
    ||!Array.isArray(value.palaces)||value.palaces.length!==12)throw Error();
   for(const hold of [value.formations,value.synthesis])if(!exact(hold,['availability','interpretation','method'])||hold.availability!=='withheld'||hold.interpretation!==null||hold.method!=='NONE')throw Error();
-  let count=0,released=0,unknown=0;const stars=new Set();
+  let count=0,released=0,unknown=0,totalSupportingStars=0,totalSupportingReleased=0,totalSupportingUnknown=0;const stars=new Set();
   const palaces=value.palaces.map((p,i)=>{
-   if(!exact(p,['palaceId','readings'])||p.palaceId!==PALACES[i]||!Array.isArray(p.readings)||p.readings.length>64)throw Error();
+   const hasSummary=Object.hasOwn(p??{},'supportingSummary');
+   const validPalace=hasSummary?exact(p,['palaceId','readings','supportingSummary']):exact(p,['palaceId','readings']);
+   if(!validPalace||p.palaceId!==PALACES[i]||!Array.isArray(p.readings)||p.readings.length>64)throw Error();
    const readings=p.readings.map(item=>{
     const selection=item?.selection;
     if(selection?.palaceId!==p.palaceId||stars.has(selection.starId)||++count>64)throw Error();
@@ -19,9 +87,19 @@ export function normalizeChartReadings(value){
     if(normalized.availability==='released')released++;else unknown++;
     stars.add(selection.starId);return normalized;
    });
-   return Object.freeze({palaceId:p.palaceId,readings:Object.freeze(readings)});
+   const supportingSummary=hasSummary?normalizeSupportingSummary(p.supportingSummary):null;
+   if(supportingSummary){
+    totalSupportingStars+=supportingSummary.stars.length;
+    totalSupportingReleased+=supportingSummary.releasedCount;
+    totalSupportingUnknown+=supportingSummary.notEvaluableCount;
+    if(totalSupportingStars>128)throw Error();
+   }
+   return Object.freeze(hasSummary
+    ?{palaceId:p.palaceId,readings:Object.freeze(readings),supportingSummary}
+    :{palaceId:p.palaceId,readings:Object.freeze(readings)});
   });
   if((value.availability==='released')!==Boolean(released)||unknown&&value.availability!=='released'&&value.availability!=='not_evaluable')throw Error();
+  if(value.availability==='none_released'&&(totalSupportingReleased>0||totalSupportingUnknown>0))throw Error();
   return Object.freeze({status:'available',availability:value.availability,palaces:Object.freeze(palaces)});
  }catch{return Object.freeze({status:'invalid_response'});}
 }

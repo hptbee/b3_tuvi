@@ -1,8 +1,11 @@
 import { useId, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import ChartScroll from '../../components/ChartScroll';
 import TuViChart from '../../components/TuViChart';
+import { isCalendarYearUncertain } from '../../tuvi/readingLayers';
 import { BRANCH_NAMES, compareCharts, foldSearch, normalizeComparisonChart, PALACE_FUNCTIONS } from './structure.mjs';
 import './details.css';
+
+const UNCERTAIN_RELEASED_RESOURCE = Object.freeze({ status: 'available', availability: 'not_evaluable', palaces: Object.freeze([]) });
 
 const TABS = [
   ['overview', 'Tổng quan'], ['anchors', 'Mệnh và Thân'], ['palaces', '12 cung'],
@@ -33,7 +36,7 @@ function factText(id, value) {
   if (value == null) return UNKNOWN;
   if (id === 'menhBranch' || id === 'thanBranch') return branchOf(value);
   if (id === 'thanFunction') return palaceOf(value);
-  if (id === 'calendarCertainty') return value === 'COMPUTED' ? 'Đã tính' : value === 'BOUNDARY_UNCERTAIN' ? 'Sát ranh giới lịch' : UNKNOWN;
+  if (id === 'calendarCertainty') return value === 'COMPUTED' ? 'Đã tính' : value === 'BOUNDARY_UNCERTAIN' ? 'Sát ranh giới lịch' : value === 'YEAR_UNCERTAIN' ? 'Năm âm lịch chưa chắc chắn' : UNKNOWN;
   if (id === 'isLeapMonth') return value ? 'Tháng nhuận' : 'Tháng thường';
   if (Array.isArray(value)) {
     if (!value.length) return id === 'menhMajor' ? 'Mệnh Vô Chính Diệu' : 'Không có';
@@ -214,6 +217,7 @@ function ChartPanels({ candidates, onOpenChart }) {
         <ChartScroll skipTargetId={skipId}>
           <TuViChart lunarInfo={chart.lunarInfo} tuviInfo={chart.tuviInfo} normalizedChart={chart.normalizedChart}
             calendar={chart.calendar} userInfo={birth}
+            releasedChartResource={isCalendarYearUncertain(chart) ? UNCERTAIN_RELEASED_RESOURCE : null}
             birthHourLabel={`${scenario.selectedRange ?? scenario.range} · ${label}`}
             inspectorAllowed={inspectorOwner === id} onInspectorRequest={() => setInspectorOwner(id)}
             onSelectionChange={selection => {
