@@ -158,3 +158,42 @@ it('S6: clears stale formation highlight when navigating to a non-formation anch
   await user.click(screen.getByRole('button', { name: /Mở cung MỆNH trên lá số/ }));
   expect(container.querySelector('.is-formation')).toBeNull();
 });
+
+it('P6C-T004: does not call dead V1 /api/contextual-interpretations with birth.name and syncs PalaceDetails with ChartReadings by canonical palace ID', async () => {
+  const user = userEvent.setup();
+  const namedBoxes = Object.fromEntries(Array.from({ length: 12 }, (_, index) => [index + 1, {
+    cungName: index === 1 ? 'MỆNH' : index === 4 ? 'QUAN LỘC' : `CUNG ${index + 1}`,
+    chiName: `Chi ${index + 1}`,
+    fullCanChi: 'X',
+    daiHan: 6,
+    trangSinh: 'Thai',
+    thang: 1,
+    majorStars: [],
+    goodStars: [],
+    badStars: [],
+  }]));
+  const namedChart = { lunarInfo: { lunarDay: 1, lunarMonth: 1, lunarYear: 1990, canName: 'Canh', chiName: 'Ngọ' }, tuviInfo: { menh: 2, than: 12, boxes: namedBoxes }, normalizedChart: null };
+  const namedUser = { name: 'SECRET_PII_NAME', day: 15, month: 6, year: 1990, hour: 9, gender: 1 };
+  render(<TuViWorkspace chartData={namedChart} userInfo={namedUser} />);
+
+  // Zero calls to dead V1 contextual endpoint and zero birth.name PII anywhere in outgoing requests
+  const urls = fetch.mock.calls.map(([url]) => String(url));
+  expect(urls.some(url => url.includes('/api/contextual-interpretations'))).toBe(false);
+  for (const [, init] of fetch.mock.calls) {
+    expect(String(init?.body ?? '')).not.toContain('SECRET_PII_NAME');
+  }
+
+  // Selecting Quan Lộc on the chart syncs ChartReadings combobox to canonical 'quan_loc'
+  await user.click(screen.getByRole('button', { name: /^QUAN LỘC/ }));
+  const dialog = screen.getByRole('dialog', { name: 'Cung QUAN LỘC' });
+  expect(within(dialog).getByText(/Cung Vô Chính Diệu/)).toBeVisible();
+  await user.click(within(dialog).getByRole('button', { name: 'Đóng thông tin' }));
+
+  const select = screen.getByRole('combobox', { name: 'Cung đang đọc' });
+  expect(select).toHaveValue('quan_loc');
+
+  // Changing ChartReadings to 'menh' and clicking open jumps back to MỆNH on the chart
+  await user.selectOptions(select, 'menh');
+  await user.click(screen.getByRole('button', { name: 'Mở cung Mệnh trên lá số' }));
+  expect(screen.getByRole('dialog', { name: 'Cung MỆNH' })).toBeVisible();
+});

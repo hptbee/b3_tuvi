@@ -1,9 +1,10 @@
 import {it,expect,vi} from 'vitest';
 import {renderHook,act,waitFor} from '@testing-library/react';
 import useV3PublicInterpretations from './useV3PublicInterpretations.js';
+import {clearV3PublicInterpretationsCache,loadV3PublicInterpretations} from './v3PublicClient.js';
 import {birth,selection,payload} from '../test/v3PublicFixtures.js';
 const result=()=>({status:'available',...payload()});
-it('keeps late results out of a changed chart/selection and strips names; request lifetime has no shared result cache',async()=>{
+it('keeps late results out of a changed chart/selection and strips names',async()=>{
  const calls=[],loader=vi.fn((input,selection,options)=>new Promise(resolve=>calls.push({input,selection,...options,resolve})));
  const a={},b={};const view=renderHook(({chart,birth,selection})=>useV3PublicInterpretations(chart,birth,selection,loader),{initialProps:{chart:a,birth:{...birth,name:'SYN private name'},selection}});
  await waitFor(()=>expect(calls).toHaveLength(1));expect(calls[0].input).not.toHaveProperty('name');
@@ -62,4 +63,104 @@ it('clears stale failed state to loading immediately when revisiting the same st
  await act(async()=>calls[1].resolve(result()));
  expect(view.result.current.status).toBe('ready');
  expect(view.result.current.interpretations).toHaveLength(1);
+});
+
+it('caches valid responses (including not_evaluable) in a 64-entry WeakMap-isolated LRU cache, strips name PII, never caches errors, and detaches in-flight aborts',async()=>{
+ const jsonResponse=body=>new Response(JSON.stringify(body),{status:200,headers:{'Content-Type':'application/json'}});
+ // 1. Same chart key hits cache and strips name PII from both key and POST body
+ const fetcherA=vi.fn(async()=>jsonResponse(payload()));
+ const first=await loadV3PublicInterpretations({...birth,name:'PRIVATE_ONE'},selection,{fetcher:fetcherA});
+ const second=await loadV3PublicInterpretations({...birth,name:'PRIVATE_TWO'},selection,{fetcher:fetcherA});
+ expect(first.status).toBe('available');
+ expect(second).toBe(first);
+ expect(fetcherA).toHaveBeenCalledTimes(1);
+ expect(JSON.parse(fetcherA.mock.calls[0][1].body).input).not.toHaveProperty('name');
+
+ // 2. WeakMap isolates different fetchers
+ const fetcherB=vi.fn(async()=>jsonResponse(payload('not_evaluable',[])));
+ const ne1=await loadV3PublicInterpretations(birth,selection,{fetcher:fetcherB});
+ const ne2=await loadV3PublicInterpretations(birth,selection,{fetcher:fetcherB});
+ expect(ne1.status).toBe('available');
+ expect(ne1.availability).toBe('not_evaluable');
+ expect(ne2).toBe(ne1);
+ expect(fetcherB).toHaveBeenCalledTimes(1);
+
+ // 3. Errors and invalid_response are NOT cached
+ const flaky=vi.fn()
+  .mockResolvedValueOnce(new Response('{}',{status:500}))
+  .mockResolvedValueOnce(new Response('{"bad":true}',{status:200}))
+  .mockResolvedValueOnce(jsonResponse(payload()));
+ expect((await loadV3PublicInterpretations(birth,selection,{fetcher:flaky})).status).toBe('unavailable');
+ expect((await loadV3PublicInterpretations(birth,selection,{fetcher:flaky})).status).toBe('invalid_response');
+ expect((await loadV3PublicInterpretations(birth,selection,{fetcher:flaky})).status).toBe('available');
+ expect((await loadV3PublicInterpretations(birth,selection,{fetcher:flaky})).status).toBe('available');
+ expect(flaky).toHaveBeenCalledTimes(3);
+
+ // 4. Detached in-flight dedup: caller 1 aborting does not abort or poison caller 2
+ let resolveShared;
+ let sharedSignal;
+ const dedupFetcher=vi.fn((_url,opts)=>{
+  sharedSignal=opts.signal;
+  return new Promise(resolve=>{resolveShared=resolve;});
+ });
+ const c1=new AbortController();
+ const p1=loadV3PublicInterpretations(birth,selection,{fetcher:dedupFetcher,signal:c1.signal});
+ const p2=loadV3PublicInterpretations(birth,selection,{fetcher:dedupFetcher});
+ expect(dedupFetcher).toHaveBeenCalledTimes(1);
+ c1.abort();
+ expect((await p1).status).toBe('unavailable');
+ expect(sharedSignal.aborted).toBe(false);
+ resolveShared(jsonResponse(payload()));
+ expect((await p2).status).toBe('available');
+ // Result was also written to cache for subsequent calls
+ expect((await loadV3PublicInterpretations(birth,selection,{fetcher:dedupFetcher})).status).toBe('available');
+ expect(dedupFetcher).toHaveBeenCalledTimes(1);
+
+ // 5. Clear helper wipes only target fetcher cache
+ clearV3PublicInterpretationsCache(dedupFetcher);
+ const p3=loadV3PublicInterpretations(birth,selection,{fetcher:dedupFetcher});
+ resolveShared(jsonResponse(payload()));
+ expect((await p3).status).toBe('available');
+ expect(dedupFetcher).toHaveBeenCalledTimes(2);
+ // fetcherA cache stays intact
+ await loadV3PublicInterpretations(birth,selection,{fetcher:fetcherA});
+ expect(fetcherA).toHaveBeenCalledTimes(1);
+
+ // 6. 64-entry LRU eviction: refreshing entry 0 keeps it and evicts entry 1
+ const lruFetcher=vi.fn(async()=>jsonResponse(payload()));
+ const makeBirth=i=>({...birth,year:1950+i});
+ for(let i=0;i<64;i+=1){
+  await loadV3PublicInterpretations(makeBirth(i),selection,{fetcher:lruFetcher});
+ }
+ expect(lruFetcher).toHaveBeenCalledTimes(64);
+ // Touch entry 0 so entry 1 becomes least recently used
+ await loadV3PublicInterpretations(makeBirth(0),selection,{fetcher:lruFetcher});
+ expect(lruFetcher).toHaveBeenCalledTimes(64);
+ // Insert entry 64 -> evicts entry 1, keeps entry 0
+ await loadV3PublicInterpretations(makeBirth(64),selection,{fetcher:lruFetcher});
+ expect(lruFetcher).toHaveBeenCalledTimes(65);
+ await loadV3PublicInterpretations(makeBirth(0),selection,{fetcher:lruFetcher});
+ expect(lruFetcher).toHaveBeenCalledTimes(65);
+ await loadV3PublicInterpretations(makeBirth(1),selection,{fetcher:lruFetcher});
+ expect(lruFetcher).toHaveBeenCalledTimes(66);
+});
+
+it('clears the default v3 public cache when committed birth input changes',async()=>{
+ const defaultFetch=vi.fn(async()=>new Response(JSON.stringify(payload()),{status:200,headers:{'Content-Type':'application/json'}}));
+ vi.stubGlobal('fetch',defaultFetch);
+ try{
+  const chartA={},chartB={};
+  const view=renderHook(({chart,b})=>useV3PublicInterpretations(chart,b,selection),{initialProps:{chart:chartA,b:birth}});
+  await waitFor(()=>expect(view.result.current.status).toBe('ready'));
+  expect(defaultFetch).toHaveBeenCalledTimes(1);
+  // Switching birth clears default cache
+  view.rerender({chart:chartB,b:{...birth,hour:2}});
+  await waitFor(()=>expect(defaultFetch).toHaveBeenCalledTimes(2));
+  // Revisiting original birth re-fetches because birth-change rotated cache
+  view.rerender({chart:chartA,b:birth});
+  await waitFor(()=>expect(defaultFetch).toHaveBeenCalledTimes(3));
+ }finally{
+  clearV3PublicInterpretationsCache(defaultFetch);
+  vi.unstubAllGlobals();
+ }
 });

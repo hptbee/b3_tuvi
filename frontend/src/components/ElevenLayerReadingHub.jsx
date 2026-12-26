@@ -1713,11 +1713,17 @@ function ElevenLayerReadingHub({
               <div className="hub-two-regime-grid">
                 <article className="hub-card">
                   <h4>Vô Chính Diệu (phạm vi hẹp cung Tử Tức &amp; giữ khóa Mệnh)</h4>
-                  <EpistemicBadge badgeId="structural_analysis" />
+                  <EpistemicBadge badgeId={controlledSummary.vcdStatus.d5Status === 'UNRESOLVED' ? 'unresolved' : 'structural_analysis'} />
                   <p>
-                    {controlledSummary.vcdStatus.tuTucIsVcd
-                      ? `Cung Tử tức hiện Vô Chính Diệu (đối cung có: ${controlledSummary.vcdStatus.tuTucOppositeMajors.join(', ') || 'chưa có chính tinh'}). Sao mượn đối cung chỉ tham chiếu, không làm thay đổi sao tọa thủ nguyên cục.`
-                      : 'Cung Tử tức có chính tinh tọa thủ nguyên cục. Quy tắc mượn sao phổ quát cho các cung Vô Chính Diệu khác vẫn giữ trạng thái chưa xác định.'}
+                    {!controlledSummary.vcdStatus.tuTucIsVcd
+                      ? 'Cung Tử tức có chính tinh tọa thủ nguyên cục. Quy tắc mượn sao phổ quát cho các cung Vô Chính Diệu khác vẫn giữ trạng thái chưa xác định.'
+                      : controlledSummary.vcdStatus.d5Reason === 'R_SECTION_OCCUPIED'
+                        ? `Cung Tử tức hiện không có chính tinh, nhưng đang có sao thuộc tập 31 sao xét cung trống (${controlledSummary.vcdStatus.rSectionStarNames.join(', ')}) nên không kích hoạt ngữ cảnh mượn sao đối cung. Sao đối cung chỉ tham chiếu hình học và không làm đổi sao tọa thủ.`
+                        : controlledSummary.vcdStatus.d5Reason === 'TUAN_TRIET_UNCERTAINTY'
+                          ? 'Cung Tử tức hiện không có sao trong tập 31 sao xét cung trống, nhưng có Tuần hoặc Triệt tại bản cung hoặc đối cung nên hệ thống giữ trạng thái chưa xác định và không kích hoạt ngữ cảnh mượn sao.'
+                          : controlledSummary.vcdStatus.d5Status === 'BORROWING_CONTEXT_ONLY'
+                            ? `Cung Tử tức hiện trống cả 31 sao xét cung trống và không gặp Tuần/Triệt hai đầu trục (đối cung có: ${controlledSummary.vcdStatus.tuTucOppositeMajors.join(', ') || 'chưa có chính tinh'}). Sao đối cung chỉ tham chiếu hình học, không làm thay đổi sao tọa thủ nguyên cục và không đưa ra dự đoán số con.`
+                            : `Cung Tử tức hiện Vô Chính Diệu (đối cung có: ${controlledSummary.vcdStatus.tuTucOppositeMajors.join(', ') || 'chưa có chính tinh'}). Sao mượn đối cung chỉ tham chiếu, không làm thay đổi sao tọa thủ nguyên cục.`}
                   </p>
                   {controlledSummary.vcdStatus.menhIsVcd && (
                     <p className="hub-muted">

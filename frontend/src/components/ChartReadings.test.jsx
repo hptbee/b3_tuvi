@@ -300,4 +300,18 @@ describe('ChartReadings retry focus & idle state',()=>{
   expect(screen.getByText('Chưa đủ dữ liệu chắc chắn để đánh giá đầy đủ diễn giải tại cung này.')).toBeVisible();
   expect(screen.queryByText(/Chưa có diễn giải.*tại cung Mệnh/)).not.toBeInTheDocument();
  });
+
+ it('P6C-T004: supports controlled canonical palaceId sync and open-on-chart callback',async()=>{
+  const user=userEvent.setup();
+  const onPalaceChange=vi.fn();
+  const onOpenPalaceOnChart=vi.fn();
+  const resource=normalizeChartReadings(body());
+  render(<ChartReadings resource={resource} palaceId="quan_loc" onPalaceChange={onPalaceChange} onOpenPalaceOnChart={onOpenPalaceOnChart}/>);
+  expect(screen.getByRole('combobox',{name:'Cung đang đọc'})).toHaveValue('quan_loc');
+  expect(screen.getByText('SYNTHETIC Quan Lộc adverse paragraph.')).toBeVisible();
+  await user.selectOptions(screen.getByRole('combobox',{name:'Cung đang đọc'}),'menh');
+  expect(onPalaceChange).toHaveBeenLastCalledWith('menh');
+  await user.click(screen.getByRole('button',{name:'Mở cung Quan lộc trên lá số'}));
+  expect(onOpenPalaceOnChart).toHaveBeenLastCalledWith('quan_loc');
+ });
 });

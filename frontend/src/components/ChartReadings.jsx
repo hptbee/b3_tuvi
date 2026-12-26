@@ -68,8 +68,15 @@ function PalaceReadings({resource,palaceId}){
   </p>
  </div>;
 }
-export default function ChartReadings({resource,temporalFocus=null,onClearTimeFocus}){
- const [palaceId,setPalaceId]=useState('menh');
+export default function ChartReadings({resource,temporalFocus=null,onClearTimeFocus,palaceId:controlledPalaceId=null,onPalaceChange=null,onOpenPalaceOnChart=null}){
+ const [localPalaceId,setLocalPalaceId]=useState('menh');
+ const validControlled=controlledPalaceId&&Object.hasOwn(PALACE_LABELS,controlledPalaceId)?controlledPalaceId:null;
+ const palaceId=validControlled??localPalaceId;
+ const setPalaceId=nextId=>{
+  if(!Object.hasOwn(PALACE_LABELS,nextId))return;
+  if(!validControlled)setLocalPalaceId(nextId);
+  onPalaceChange?.(nextId);
+ };
  const readingsHeading=useRef(null);
  const temporalHeading=useRef(null);
  const availablePalaces=resource.status==='available'?(resource.palaces??[]).flatMap(p=>{
@@ -87,6 +94,7 @@ export default function ChartReadings({resource,temporalFocus=null,onClearTimeFo
    </nav>
   </details>}
   <label className="chart-readings-select">Cung đang đọc <select value={palaceId} onChange={e=>setPalaceId(e.target.value)}>{Object.entries(PALACE_LABELS).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>
+  {onOpenPalaceOnChart&&<button type="button" className="secondary-button" onClick={()=>onOpenPalaceOnChart(palaceId)}>Mở cung {PALACE_LABELS[palaceId]} trên lá số</button>}
   <PalaceReadings resource={resource} palaceId={palaceId}/>
   {resource.retry&&resource.status!=='available'&&<button className="secondary-button" type="button" disabled={resource.status==='loading'} onClick={()=>{readingsHeading.current?.focus();resource.retry();}}>Tải lại diễn giải</button>}
   <p>Các mục trên là diễn giải riêng theo sao và cung, không phải kết luận tổng hợp cho toàn cung hay toàn lá số.</p>

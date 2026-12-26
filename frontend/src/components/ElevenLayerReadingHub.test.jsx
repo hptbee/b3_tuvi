@@ -10,8 +10,10 @@ import ReleasedV3Readings from './ReleasedV3Readings';
 import { PALACE_LABELS } from './structuredAnalysisContract.js';
 import { EPISTEMIC_BADGES, EPISTEMIC_BADGE_IDS, allEpistemicBadgesSafe, badgeForV3Reading } from '../tuvi/epistemicBadges.js';
 import {
+  R_SECTION_ROSTER_31,
   READING_LAYERS,
   SCHOOL_VIEWS,
+  SECONDARY_CONTRACT_BOUNDED_FILTERS,
   buildControlledSummaryModel,
   buildFormationLayerModel,
   buildLaiNhanModel,
@@ -2126,5 +2128,190 @@ describe('WS-I — Product Integration, 4-Axis Lifecycle, Palace Interactions, T
     );
     expect(await screen.findByText(/Chưa có diễn giải đã phát hành cho lựa chọn này/)).toBeVisible();
     expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('P6C-T004: enforces Layer 6 SECONDARY_CONTRACT_BOUNDED_FILTERS (454/86) and Layer 11 D5-1A (31-star R_SECTION + Tuần/Triệt) parity', async () => {
+    const user = userEvent.setup();
+
+    // AC1: exact parity with backend SECONDARY_CONTRACT_BOUNDED_FILTERS (454 applicable / 86 unresolved unmatched)
+    const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
+    const sharedTinhHeData = JSON.parse(readFileSync(resolve(repoRoot, 'backend/src/knowledge/semantics/starSystems60/sharedTinhHeData.json'), 'utf8'));
+    const runtimeSrc = readFileSync(resolve(repoRoot, 'backend/src/knowledge/semantics/starSystems60/sharedTinhHeRuntime.js'), 'utf8');
+    const filterBlockMatch = /export const SECONDARY_CONTRACT_BOUNDED_FILTERS = deepFreeze\((\{[\s\S]*?\})\);/.exec(runtimeSrc);
+    expect(filterBlockMatch).not.toBeNull();
+    const parseArrayFromBlock = (key) => {
+      const m = new RegExp(`${key}:\\s*\\[([^\\]]+)\\]`).exec(filterBlockMatch[1]);
+      return m ? [...m[1].matchAll(/'([^']+)'/g)].map((hit) => hit[1]) : null;
+    };
+    expect(SECONDARY_CONTRACT_BOUNDED_FILTERS).toEqual({
+      tu_tuc: parseArrayFromBlock('tu_tuc'),
+      dien_trach: parseArrayFromBlock('dien_trach'),
+      tat_ach: parseArrayFromBlock('tat_ach'),
+    });
+    let secondaryMatchCount = 0;
+    let secondaryUnmatchCount = 0;
+    for (const [palaceId, filterArr] of Object.entries(SECONDARY_CONTRACT_BOUNDED_FILTERS)) {
+      const filterSet = new Set(filterArr);
+      const matches = sharedTinhHeData.systems.filter((s) => s.definingStars.some((st) => filterSet.has(st))).length;
+      secondaryMatchCount += matches;
+      secondaryUnmatchCount += 60 - matches;
+    }
+    expect(360 + secondaryMatchCount).toBe(454);
+    expect(secondaryUnmatchCount).toBe(86);
+
+    const makeSinglePalaceChart = (functionLabel, starIds, flags = {}) => ({
+      palaces: {
+        1: {
+          id: 1,
+          functionLabel,
+          branchName: 'Tí',
+          isMenh: functionLabel === 'MỆNH',
+          isThan: false,
+          isTuan: Boolean(flags.isTuan),
+          isTriet: Boolean(flags.isTriet),
+          stars: starIds.map((id, idx) => ({
+            key: `s${idx}`,
+            starId: id,
+            name: id === 'tu_vi' ? 'Tử Vi'
+              : id === 'thai_duong' ? 'Thái Dương'
+                : id === 'thien_phu' ? 'Thiên Phủ'
+                  : id === 'thien_dong' ? 'Thiên Đồng'
+                    : id === 'vu_khuc' ? 'Vũ Khúc'
+                      : id === 'liem_trinh' ? 'Liêm Trinh'
+                        : id === 'hoa_ky' ? 'Hóa Kỵ'
+                          : id === 'thien_hinh' ? 'Thiên Hình'
+                            : id === 'dao_hoa' ? 'Đào Hoa' : id,
+            category: ['tu_vi', 'thai_duong', 'thien_phu', 'thien_dong', 'vu_khuc', 'liem_trinh'].includes(id)
+              ? 'chinh_tinh'
+              : id === 'hoa_ky' ? 'tu_hoa' : 'phu_tinh',
+            list: ['tu_vi', 'thai_duong', 'thien_phu', 'thien_dong', 'vu_khuc', 'liem_trinh'].includes(id) ? 'major' : 'good',
+          })),
+        },
+        7: {
+          id: 7,
+          functionLabel: 'ĐIỀN TRẠCH',
+          branchName: 'Ngọ',
+          isMenh: false,
+          isThan: false,
+          isTuan: Boolean(flags.oppTuan),
+          isTriet: Boolean(flags.oppTriet),
+          stars: [{
+            key: 'opp1',
+            starId: 'thien_phu',
+            name: 'Thiên Phủ',
+            category: 'chinh_tinh',
+            list: 'major',
+          }],
+        },
+      },
+      menhId: null,
+      thanId: null,
+    });
+
+    // Unmatched secondary cells stay unresolved
+    const tuTucUnmatched = buildStarSystemSummary(makeSinglePalaceChart('TỬ TỨC', ['tu_vi']), 1);
+    expect(tuTucUnmatched.isSecondaryContractBounded).toBe(true);
+    expect(tuTucUnmatched.secondaryApplicable).toBe(false);
+    expect(tuTucUnmatched.isSecondaryUnmatched).toBe(true);
+    expect(tuTucUnmatched.regimeDBApplicable).toBe(false);
+    expect(tuTucUnmatched.regimeDBBadge).toBe('unresolved');
+    expect(tuTucUnmatched.regimeDBStatusVi).toContain('chưa nằm trong tập sao có biến thể tinh hệ');
+
+    const dienUnmatched = buildStarSystemSummary(makeSinglePalaceChart('ĐIỀN TRẠCH', ['thai_duong']), 1);
+    expect(dienUnmatched.regimeDBBadge).toBe('unresolved');
+    const tatUnmatched = buildStarSystemSummary(makeSinglePalaceChart('TẬT ÁCH', ['thien_phu']), 1);
+    expect(tatUnmatched.regimeDBBadge).toBe('unresolved');
+
+    // Matched secondary cells stay controlled_derived
+    const tuTucMatched = buildStarSystemSummary(makeSinglePalaceChart('TỬ TỨC', ['thien_dong']), 1);
+    expect(tuTucMatched.secondaryApplicable).toBe(true);
+    expect(tuTucMatched.secondaryMatchedStarIds).toEqual(['thien_dong']);
+    expect(tuTucMatched.regimeDBApplicable).toBe(true);
+    expect(tuTucMatched.regimeDBBadge).toBe('controlled_derived');
+
+    const dienMatched = buildStarSystemSummary(makeSinglePalaceChart('ĐIỀN TRẠCH', ['vu_khuc']), 1);
+    expect(dienMatched.regimeDBBadge).toBe('controlled_derived');
+    const tatMatched = buildStarSystemSummary(makeSinglePalaceChart('TẬT ÁCH', ['liem_trinh']), 1);
+    expect(tatMatched.regimeDBBadge).toBe('controlled_derived');
+
+    // AC2: exact 31-star R_SECTION roster parity with backend D5-1A
+    const d5Src = readFileSync(resolve(repoRoot, 'backend/src/knowledge/semantics/domainContracts/d5VoChinhDieu.js'), 'utf8');
+    const rosterMatch = /export const R_SECTION_CANDIDATE_ROSTER = deepFreeze\(\[\.\.\.MAIN_IDS,\s*([\s\S]*?)\]\);/.exec(d5Src);
+    expect(rosterMatch).not.toBeNull();
+    const backendExtraIds = [...rosterMatch[1].matchAll(/'([^']+)'/g)].map((hit) => hit[1]);
+    expect(R_SECTION_ROSTER_31).toHaveLength(31);
+    expect(R_SECTION_ROSTER_31.slice(14)).toEqual(backendExtraIds);
+    expect(new Set(R_SECTION_ROSTER_31).size).toBe(31);
+
+    // 1. VCD major-empty but R_SECTION occupied (hoa_ky) -> NOT_APPLICABLE / R_SECTION_OCCUPIED
+    const rOccupied = buildControlledSummaryModel(makeSinglePalaceChart('TỬ TỨC', ['hoa_ky']), { status: 'idle' });
+    expect(rOccupied.vcdStatus.tuTucIsVcd).toBe(true);
+    expect(rOccupied.vcdStatus.rSectionRosterCount).toBe(31);
+    expect(rOccupied.vcdStatus.rSectionEmpty).toBe(false);
+    expect(rOccupied.vcdStatus.rSectionStarIds).toEqual(['hoa_ky']);
+    expect(rOccupied.vcdStatus.d5Status).toBe('NOT_APPLICABLE');
+    expect(rOccupied.vcdStatus.d5Reason).toBe('R_SECTION_OCCUPIED');
+
+    // 2. Empty of all 31 R_SECTION stars (dao_hoa is outside R_SECTION) + Tuần on target -> UNRESOLVED
+    const targetTuan = buildControlledSummaryModel(makeSinglePalaceChart('TỬ TỨC', ['dao_hoa'], { isTuan: true }), { status: 'idle' });
+    expect(targetTuan.vcdStatus.rSectionEmpty).toBe(true);
+    expect(targetTuan.vcdStatus.targetHasTuanTriet).toBe(true);
+    expect(targetTuan.vcdStatus.d5Status).toBe('UNRESOLVED');
+    expect(targetTuan.vcdStatus.d5Reason).toBe('TUAN_TRIET_UNCERTAINTY');
+
+    // 3. Empty of all 31 R_SECTION stars + Triệt on opposite palace -> UNRESOLVED
+    const oppTriet = buildControlledSummaryModel(makeSinglePalaceChart('TỬ TỨC', ['dao_hoa'], { oppTriet: true }), { status: 'idle' });
+    expect(oppTriet.vcdStatus.rSectionEmpty).toBe(true);
+    expect(oppTriet.vcdStatus.oppositeHasTuanTriet).toBe(true);
+    expect(oppTriet.vcdStatus.d5Status).toBe('UNRESOLVED');
+    expect(oppTriet.vcdStatus.d5Reason).toBe('TUAN_TRIET_UNCERTAINTY');
+
+    // 4. Empty of all 31 R_SECTION stars + no Tuần/Triệt either side -> BORROWING_CONTEXT_ONLY (no occupancy mutation)
+    const borrowingOnly = buildControlledSummaryModel(makeSinglePalaceChart('TỬ TỨC', ['dao_hoa']), { status: 'idle' });
+    expect(borrowingOnly.vcdStatus.rSectionEmpty).toBe(true);
+    expect(borrowingOnly.vcdStatus.d5Status).toBe('BORROWING_CONTEXT_ONLY');
+    expect(borrowingOnly.vcdStatus.d5Reason).toBeNull();
+    expect(borrowingOnly.vcdStatus.borrowedStarsMutateOccupancy).toBe(false);
+
+    // 5. Render Layer 11 UI for R_SECTION_OCCUPIED case and confirm clean Vietnamese copy without raw internal IDs
+    const { birth, chartData } = realChartFixture();
+    const modded = structuredClone(chartData);
+    const tuTucBoxEntry = Object.entries(modded.tuviInfo.boxes).find(([, b]) => String(b.cungName).includes('TỬ TỨC'));
+    if (tuTucBoxEntry) {
+      const [ttId, box] = tuTucBoxEntry;
+      box.majorStars = [];
+      box.goodStars = ['Hóa Kỵ'];
+      box.badStars = [];
+      box.minorStars = [];
+      if (modded.normalizedChart?.palaces) {
+        modded.normalizedChart.palaces = modded.normalizedChart.palaces.map((p) => (
+          Number(p.id) === Number(ttId)
+            ? {
+              ...p,
+              stars: [{
+                instanceId: 'hk-tt',
+                starId: 'hoa_ky',
+                canonicalName: 'Hóa Kỵ',
+                displayName: 'Hóa Kỵ',
+                list: 'good',
+                category: 'tu_hoa',
+                brightness: null,
+                element: null,
+                association: null,
+              }],
+            }
+            : p
+        ));
+      }
+    }
+    const { container } = render(
+      <ElevenLayerReadingHub chartData={modded} userInfo={birth} chartReadings={{ status: 'idle' }} />,
+    );
+    await user.click(within(screen.getByRole('tablist', { name: '11 tầng đọc lá số' })).getByRole('tab', { name: /Tổng hợp/ }));
+    const panelText = container.querySelector('.hub-layer-panel').textContent;
+    expect(panelText).toContain('tập 31 sao xét cung trống');
+    expect(panelText).toContain('Hóa Kỵ');
+    expect(panelText).not.toMatch(RAW_INTERNAL_ID_RX);
+    expect(panelText).not.toMatch(PRIVATE_PUBLIC_TEXT);
   });
 });

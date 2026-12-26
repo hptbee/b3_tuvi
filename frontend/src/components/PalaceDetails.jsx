@@ -51,10 +51,11 @@ function StarRow({ star, selected, hoa, onSelect }) {
  * released contextual readings have their own palace section.
  */
 export default function PalaceDetails({ chart, palaceId, starKey, analysis, analysisStatus, formations, formationsStatus = 'ready', showTimeState = false,
-    onNavigate, onSelectStar, onHighlightFormation, highlightedFormationId = null, contextualByPalace = {} }) {
+    onNavigate, onSelectStar, onHighlightFormation, onReadPalace = null, highlightedFormationId = null, contextualByPalace = {} }) {
     const palace = chart.palaces[palaceId];
     if (!palace) return null;
-    const interpretations = contextualByPalace[functionPalaceId(palace)] || [];
+    const canonicalPalaceId = functionPalaceId(palace);
+    const interpretations = contextualByPalace[canonicalPalaceId] || [];
     const relations = analysis?.relations?.[palaceId];
     const overlays = (analysis?.overlays || []).filter(overlay => overlay.palaceId === palaceId);
     const hoaBySource = Object.fromEntries(palace.stars.filter(star => star.tuHoa?.samePalace).map(star => [star.tuHoa.sourceStarId || star.tuHoa.sourceName, star.name]));
@@ -81,7 +82,7 @@ export default function PalaceDetails({ chart, palaceId, starKey, analysis, anal
                 <h3 id="palace-detail-stars">Sao trong cung</h3>
                 {onSelectStar && !selectedStar && palace.stars.some(star => mapStarKnowledgeIdentity(star))
                     && <p className="detail-muted">Chọn một chính tinh hoặc phụ tinh để xem diễn giải của sao tại cung này.</p>}
-                {palace.stars.length === 0 && <p>Không có sao trong dữ liệu cung này.</p>}
+                {palace.stars.length === 0 && <p>Không có sao tọa thủ tại cung này.</p>}
                 {LISTS.map(list => {
                     const stars = palace.stars.filter(star => star.list === list);
                     if (!stars.length) return null;
@@ -89,10 +90,11 @@ export default function PalaceDetails({ chart, palaceId, starKey, analysis, anal
                         <ul>{stars.map(star => <StarRow key={star.key} star={star} selected={star.key === starKey} hoa={hoaBySource[star.starId] || hoaBySource[star.name]}
                             onSelect={onSelectStar ? () => onSelectStar(palaceId, star.key) : null} />)}</ul></div>;
                 })}
-                {!palace.stars.some(star => star.list === 'major') && <p className="detail-muted">Không có chính tinh trong cung này.</p>}
+                {!palace.stars.some(star => star.list === 'major') && <p className="detail-muted">Cung Vô Chính Diệu (không có chính tinh tọa thủ). Hệ thống không tự mượn chính tinh đối cung làm sao tọa thủ tại đây.</p>}
             </section>
 
             <ContextualReadings interpretations={interpretations} />
+            {onReadPalace && canonicalPalaceId && <p><button type="button" className="explorer-action" onClick={() => onReadPalace(canonicalPalaceId)}>Xem diễn giải cung {palaceTitle(palace)}</button></p>}
             <details className="palace-relationships"><summary>Liên hệ và vị trí</summary>
             <section aria-labelledby="palace-detail-relations">
                 <h3 id="palace-detail-relations">Quan hệ cung</h3>

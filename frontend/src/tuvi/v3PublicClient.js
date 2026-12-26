@@ -1,20 +1,144 @@
 import {API_BASE} from '../apiBase.js';
 import {readBoundedJson} from './readBoundedJson.js';
 import {normalizeV3PublicInterpretations} from './v3PublicInterpretations.js';
+
+const ENDPOINT_PATH='/api/released-interpretations/v3';
+const REQUEST_TIMEOUT_MS=15000;
+const MAX_CACHE_ENTRIES=64;
+const INPUT_KEYS=['day','month','year','hour','gender'];
+const V3_CACHE_BY_FETCHER=new WeakMap();
+const V3_INFLIGHT_BY_FETCHER=new WeakMap();
+
+const unavailable=()=>({status:'unavailable'});
+
+function sanitizeInput(input){
+ if(!input||typeof input!=='object')return null;
+ return Object.fromEntries(INPUT_KEYS.map(key=>[key,input[key]]));
+}
+
+function buildCacheKey(sanitizedInput,selection){
+ if(!sanitizedInput||!selection||typeof selection!=='object')return null;
+ const {palaceId,starId}=selection;
+ if(!palaceId||!starId)return null;
+ return JSON.stringify({
+  endpoint:ENDPOINT_PATH,
+  day:sanitizedInput.day,
+  month:sanitizedInput.month,
+  year:sanitizedInput.year,
+  hour:sanitizedInput.hour,
+  gender:sanitizedInput.gender,
+  palaceId,
+  starId,
+ });
+}
+
+function getFetcherCacheMeta(fetcher){
+ let meta=V3_CACHE_BY_FETCHER.get(fetcher);
+ if(!meta){
+  meta={map:new Map(),generation:0};
+  V3_CACHE_BY_FETCHER.set(fetcher,meta);
+ }
+ return meta;
+}
+
+function getFetcherInflight(fetcher){
+ let map=V3_INFLIGHT_BY_FETCHER.get(fetcher);
+ if(!map){
+  map=new Map();
+  V3_INFLIGHT_BY_FETCHER.set(fetcher,map);
+ }
+ return map;
+}
+
+function readCache(cache,key){
+ if(!cache.has(key))return null;
+ const value=cache.get(key);
+ // Refresh recency so eviction removes the least-recently-used entry.
+ cache.delete(key);
+ cache.set(key,value);
+ return value;
+}
+
+function writeCache(cache,key,value){
+ if(cache.has(key))cache.delete(key);
+ cache.set(key,value);
+ while(cache.size>MAX_CACHE_ENTRIES){
+  const oldestKey=cache.keys().next().value;
+  cache.delete(oldestKey);
+ }
+}
+
+function raceWithCaller(promise,signal){
+ if(signal?.aborted)return Promise.resolve(unavailable());
+ return new Promise(resolve=>{
+  let settled=false;
+  let timer;
+  const finish=value=>{
+   if(settled)return;
+   settled=true;
+   clearTimeout(timer);
+   signal?.removeEventListener('abort',onAbort);
+   resolve(value);
+  };
+  const onAbort=()=>finish(unavailable());
+  signal?.addEventListener('abort',onAbort,{once:true});
+  timer=setTimeout(()=>finish(unavailable()),REQUEST_TIMEOUT_MS);
+  promise.then(finish,()=>finish(unavailable()));
+ });
+}
+
+export function clearV3PublicInterpretationsCache(fetcher=globalThis.fetch){
+ if(!fetcher||(typeof fetcher!=='function'&&typeof fetcher!=='object'))return;
+ const meta=V3_CACHE_BY_FETCHER.get(fetcher);
+ if(meta){
+  meta.map.clear();
+  meta.generation+=1;
+ }
+}
+
 export async function loadV3PublicInterpretations(input,selection,{signal,fetcher=globalThis.fetch}={}){
- const controller=new AbortController(),abort=()=>controller.abort();signal?.addEventListener('abort',abort,{once:true});if(signal?.aborted)controller.abort();
- let timer,stop;const unavailable=()=>({status:'unavailable'});
- const cancelled=new Promise(resolve=>{stop=()=>resolve(unavailable());controller.signal.addEventListener('abort',stop,{once:true});});
- const deadline=new Promise(resolve=>{timer=setTimeout(()=>{controller.abort();resolve(unavailable());},15000);});
+ if(signal?.aborted)return unavailable();
+ if(typeof fetcher!=='function')return unavailable();
+ const sanitizedInput=sanitizeInput(input);
+ const key=buildCacheKey(sanitizedInput,selection);
+ const meta=key?getFetcherCacheMeta(fetcher):null;
+ if(meta){
+  const cached=readCache(meta.map,key);
+  if(cached)return cached;
+ }
+ const inflightMap=key?getFetcherInflight(fetcher):null;
+ if(inflightMap?.has(key)){
+  return raceWithCaller(inflightMap.get(key),signal);
+ }
+ const startGeneration=meta?meta.generation:0;
+ // Shared request is detached from any single caller's AbortSignal so one caller aborting
+ // does not abort or poison another caller awaiting the same in-flight key.
+ const sharedController=new AbortController();
+ let timer;
+ const body=JSON.stringify({
+  input:sanitizedInput??input,
+  selection:selection&&typeof selection==='object'?{starId:selection.starId,palaceId:selection.palaceId}:selection,
+ });
+ const deadline=new Promise(resolve=>{
+  timer=setTimeout(()=>{sharedController.abort();resolve(unavailable());},REQUEST_TIMEOUT_MS);
+ });
  const request=(async()=>{
-  if(controller.signal.aborted)return unavailable();
   try{
-   const response=await fetcher(`${API_BASE}/api/released-interpretations/v3`,{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',signal:controller.signal,
-    headers:{Accept:'application/json','Content-Type':'application/json'},body:JSON.stringify({input,selection})});
-   if(!response.ok||controller.signal.aborted)return unavailable();
-   return normalizeV3PublicInterpretations(await readBoundedJson(response,64*1024),selection);
+   const response=await fetcher(`${API_BASE}${ENDPOINT_PATH}`,{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',signal:sharedController.signal,
+    headers:{Accept:'application/json','Content-Type':'application/json'},body});
+   if(!response.ok||sharedController.signal.aborted)return unavailable();
+   const normalized=normalizeV3PublicInterpretations(await readBoundedJson(response,64*1024),selection);
+   // Cache valid available responses including availability: "not_evaluable"; never cache errors or invalid_response.
+   if(key&&meta&&meta.generation===startGeneration&&normalized?.status==='available'){
+    writeCache(meta.map,key,normalized);
+   }
+   return normalized;
   }catch{return unavailable();}
  })();
- try{return await Promise.race([request,deadline,cancelled]);}
- finally{clearTimeout(timer);controller.signal.removeEventListener('abort',stop);signal?.removeEventListener('abort',abort);}
+ const sharedPromise=Promise.race([request,deadline]).finally(()=>{
+  clearTimeout(timer);
+  if(inflightMap&&inflightMap.get(key)===sharedPromise)inflightMap.delete(key);
+ });
+ if(inflightMap)inflightMap.set(key,sharedPromise);
+ return raceWithCaller(sharedPromise,signal);
 }
