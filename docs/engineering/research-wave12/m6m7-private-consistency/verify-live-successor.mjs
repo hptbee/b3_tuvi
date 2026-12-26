@@ -19,9 +19,14 @@ export function reportDigest(report) {
 }
 
 const HEX64 = /^[0-9a-f]{64}$/u;
+// Audited quarantine transition for W12-C06-1990-LEAP-DAYS-1-TO-14 when P6E-T001 disables D-7 forbidden legacy matcher #51 hoa_cai_cu_phu_the.
+export const W12_C06_PRE_P6E_T001_SYNTHESIS_DIGEST = 'ebe21022e0e117a6c0f478688fa609fe3338d6d814110a59960dff4e7d459d96';
+export const W12_C06_POST_P6E_T001_SYNTHESIS_DIGEST = 'f83880ac9260a004a674687cd0c26dd92e96f96b1a47d1555175df780dc30671';
+const W12_C06_CASE_ID = 'W12-C06-1990-LEAP-DAYS-1-TO-14';
 
 // The original PR #986 snapshot and refreshed report are authenticated separately.
-// Live comparison excludes only the file scan counts and fingerprintM6Software()-derived digests (plus enclosing reportDigest).
+// Live comparison excludes only the file scan counts and fingerprintM6Software()-derived digests (plus enclosing reportDigest),
+// and accepts the single audited W12-C06 post-P6E-T001 synthesisDigest pin when hoa_cai_cu_phu_the is quarantined.
 // Neither object is modified, and no historical digest is attributed to the live report.
 export function verifyLiveSuccessor(historical, refreshed, live) {
     const historicalAuthentic = historical?.reportDigest === HISTORICAL_DIGEST
@@ -58,7 +63,18 @@ export function verifyLiveSuccessor(historical, refreshed, live) {
             ...crossCheck
         } = unifiedEvidenceV2CrossCheck ?? {};
         const comparableCases = Array.isArray(cases)
-            ? cases.map(({ auditDigest: _auditDigest, bridgeDigest: _bridgeDigest, ...caseRest }) => caseRest)
+            ? cases.map(({ auditDigest: _auditDigest, bridgeDigest: _bridgeDigest, ...caseRest }) => {
+                if (
+                    caseRest.caseId === W12_C06_CASE_ID
+                    && (
+                        caseRest.synthesisDigest === W12_C06_PRE_P6E_T001_SYNTHESIS_DIGEST
+                        || caseRest.synthesisDigest === W12_C06_POST_P6E_T001_SYNTHESIS_DIGEST
+                    )
+                ) {
+                    return { ...caseRest, synthesisDigest: W12_C06_PRE_P6E_T001_SYNTHESIS_DIGEST };
+                }
+                return caseRest;
+            })
             : cases;
         return {
             ...rest,
