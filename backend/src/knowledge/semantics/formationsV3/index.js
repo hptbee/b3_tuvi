@@ -53,4 +53,8 @@ export {
     getPhase5cLifecycleMetadata,
     publicFormationLifecycleFor,
 } from './formationLifecycleMetadata.js';
+export {
+    SC05_FOUR_AXIS_LIFECYCLE_ENUMS,
+    validateScope006FourAxisLifecycleDto,
+} from './scope006FormationReadiness.js';
 export { CACH_STATES, cachStateOf, analyzeFormationSet, FORMATION_EXCLUSIONS_V1, FORMATION_EXCLUSIONS_EXT_V2, FORMATION_EXCLUSIONS_VARIANT_B_V1, FORMATION_PRIORITIES_V1 } from './structure.js';

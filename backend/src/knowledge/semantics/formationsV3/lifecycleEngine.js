@@ -140,8 +140,10 @@ const ALLOWED_DYNAMIC_EVAL_OPTIONS = new Set([
     'includeVariants',
 ]);
 
+export const isProxyValue = (value) => value !== null && (typeof value === 'object' || typeof value === 'function') && types.isProxy(value);
+
 function isPlainRecord(value) {
-    if (value === null || typeof value !== 'object' || types.isProxy(value) || Array.isArray(value)) return false;
+    if (isProxyValue(value) || value === null || typeof value !== 'object' || Array.isArray(value)) return false;
     const proto = Object.getPrototypeOf(value);
     return proto === Object.prototype || proto === null;
 }

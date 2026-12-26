@@ -16,7 +16,7 @@ import { formationChartRecord, prepareFormationChart } from './chartFacts.js';
 import { canonicalDefDigest } from './definitions.js';
 import { evaluateFormation } from './evaluate.js';
 import { TREE_LIMITS, evaluateFormationTree, scopedMarkerFacts } from './leaves.js';
-import { evaluateDynamicFormationLifecycle } from './lifecycleEngine.js';
+import { evaluateDynamicFormationLifecycle, isProxyValue } from './lifecycleEngine.js';
 import { M, N, U, kleeneAnd, kleeneNot, kleeneOr } from './status.js';
 import { analyzeFormationSet, cachStateOf } from './structure.js';
 
@@ -147,6 +147,7 @@ const ALLOWED_OPTION_KEYS = new Set([
     'schoolProfileId',
     'simulatedScope006Gates',
     'formationIds',
+    'faultInjectFormationId',
 ]);
 
 const ALLOWED_SIM_GATE_KEYS = new Set([
@@ -710,6 +711,9 @@ function closedEvidenceFor(def) {
 }
 
 function inspectSafePlainData(value, pathLabel, state = { nodes: 0, seen: new WeakSet() }, depth = 0, checkSpoofs = true) {
+    if (isProxyValue(value)) {
+        return { ok: false, status: 'NOT_EVALUABLE', reasonCode: 'INVALID_OPTIONS', path: pathLabel };
+    }
     if (value === null || value === undefined) return { ok: true };
     const t = typeof value;
     if (t === 'boolean' || t === 'string') return { ok: true };
@@ -791,6 +795,12 @@ function validateReadinessOptions(options, argCount) {
             if (!ALLOWED_SIM_GATE_KEYS.has(k)) {
                 return { ok: false, status: 'NOT_EVALUABLE', reasonCodes: ['INVALID_OPTIONS'] };
             }
+        }
+    }
+    if (options.faultInjectFormationId !== undefined) {
+        const fid = options.faultInjectFormationId;
+        if (typeof fid !== 'string' || fid.trim().length === 0 || fid.length > 128) {
+            return { ok: false, status: 'NOT_EVALUABLE', reasonCodes: ['INVALID_OPTIONS'] };
         }
     }
     return { ok: true, value: options };
@@ -1559,12 +1569,17 @@ function evaluateCandidateSimulated(entry, def, chartCtx, options, simGates) {
     };
 }
 
-function buildFailClosedReadinessError(status, reasonCodes, formationKey = null) {
+function buildFailClosedReadinessError(status, reasonCodes, formationKey = null, entry = null) {
     return deepFreeze({
         schema: SCOPE006_READINESS_SCHEMA,
         ok: false,
         status,
-        formationId: formationKey ? String(formationKey) : null,
+        formationId: entry?.formationId ?? (formationKey ? String(formationKey) : null),
+        ...(entry ? {
+            definitionId: entry.definitionId,
+            unitId: entry.unitId,
+            bucket: entry.bucket,
+        } : {}),
         readinessStatus: status,
         structuralStatus: status,
         scope005PublicServingAllowed: false,
@@ -1605,16 +1620,28 @@ export function evaluateScope006FormationReadiness(formationIdOrDefId, chartOrHa
 
     const simGates = cleanOptions.simulatedScope006Gates ?? null;
     const simulated = Boolean(simGates && typeof simGates === 'object');
-    const evalRes = simulated
-        ? evaluateCandidateSimulated(entry, def, chartCtx, cleanOptions, simGates)
-        : evaluateCandidateClosed(entry, def, chartCtx, cleanOptions);
-
-    const cach = cachStateOf({
-        definitionId: entry.definitionId,
-        status: evalRes.structuralStatus,
-        reasonCodes: evalRes.reasonCodes,
-        matchedAnchors: def.anchors ?? ['menh'],
-    });
+    let evalRes;
+    let cach;
+    try {
+        const faultId = cleanOptions.faultInjectFormationId;
+        if (
+            typeof faultId === 'string' &&
+            (faultId === entry.formationId || faultId === entry.definitionId || faultId === entry.unitId)
+        ) {
+            throw new Error('INJECTED_DEFINITION_EVALUATION_FAULT');
+        }
+        evalRes = simulated
+            ? evaluateCandidateSimulated(entry, def, chartCtx, cleanOptions, simGates)
+            : evaluateCandidateClosed(entry, def, chartCtx, cleanOptions);
+        cach = cachStateOf({
+            definitionId: entry.definitionId,
+            status: evalRes.structuralStatus,
+            reasonCodes: evalRes.reasonCodes,
+            matchedAnchors: def.anchors ?? ['menh'],
+        });
+    } catch {
+        return buildFailClosedReadinessError('NOT_EVALUABLE', ['DEFINITION_EVALUATION_FAULT'], entry.formationId, entry);
+    }
 
     const readinessStatus = simulated
         ? (evalRes.structuralStatus === 'APPLIES'
@@ -1717,8 +1744,17 @@ export function evaluateScope006ReadinessBatch(chartOrHandle, options = {}) {
     if (cleanOptions.calendarBoundaryUncertain === true) forwardOpts.calendarBoundaryUncertain = true;
     if (cleanOptions.lunarYearUncertain === true) forwardOpts.lunarYearUncertain = true;
     if (cleanOptions.simulatedScope006Gates) forwardOpts.simulatedScope006Gates = cleanOptions.simulatedScope006Gates;
+    if (cleanOptions.faultInjectFormationId !== undefined) {
+        forwardOpts.faultInjectFormationId = cleanOptions.faultInjectFormationId;
+    }
 
-    const results = requestedIds.map((id) => evaluateScope006FormationReadiness(id, chartCtx.handle, forwardOpts));
+    const results = requestedIds.map((id) => {
+        try {
+            return evaluateScope006FormationReadiness(id, chartCtx.handle, forwardOpts);
+        } catch {
+            return buildFailClosedReadinessError('NOT_EVALUABLE', ['DEFINITION_EVALUATION_FAULT'], id, ROSTER_BY_KEY.get(id) ?? null);
+        }
+    });
     const interactions = analyzeFormationSet(
         results.map((r) => ({
             definitionId: r.definitionId,
@@ -1774,6 +1810,294 @@ export function evaluateWave4BucketCPrototype(formationIdOrDefId, chartOrHandle,
 }
 
 const HAN_CHAR_RE = /\p{Script=Han}/u;
+const PRIVATE_LEAK_RE = /(?:^|[\s"'`(/\\])(?:backend[\\/])?private(?:[\\/]|$)|\.\.[\\/]|backend[\\/]/i;
+const SAFE_WITNESS_ID_RE = /^[A-Za-z0-9._:/-]+$/;
+
+/**
+ * Exact SC-05 4-axis public lifecycle enums aligned with `formationLifecycleMetadata.js`
+ * (`PUBLIC_LIFECYCLE_*`) and `frontend/src/tuvi/v3PublicInterpretations.js` (`validLifecycle`).
+ */
+export const SC05_FOUR_AXIS_LIFECYCLE_ENUMS = deepFreeze({
+    thanhCach: ['SOURCE_BACKED', 'UNRESOLVED'],
+    phaCach: ['UNRESOLVED', 'QUALIFIER_HELD', 'DISPUTED_HELD'],
+    bienCach: ['UNRESOLVED'],
+    cuuGiai: ['UNRESOLVED', 'GATED_HELD'],
+});
+
+const SC05_FOUR_AXIS_ENUM_SETS = Object.freeze({
+    thanhCach: new Set(SC05_FOUR_AXIS_LIFECYCLE_ENUMS.thanhCach),
+    phaCach: new Set(SC05_FOUR_AXIS_LIFECYCLE_ENUMS.phaCach),
+    bienCach: new Set(SC05_FOUR_AXIS_LIFECYCLE_ENUMS.bienCach),
+    cuuGiai: new Set(SC05_FOUR_AXIS_LIFECYCLE_ENUMS.cuuGiai),
+});
+
+const SC05_FOUR_AXIS_NAMES = Object.freeze(['thanhCach', 'phaCach', 'bienCach', 'cuuGiai']);
+
+const SC05_FOUR_AXIS_DTO_KEYS = Object.freeze([
+    'thanhCach',
+    'phaCach',
+    'bienCach',
+    'cuuGiai',
+    'witnessIds',
+    'sourceAttribution',
+    'winner',
+    'netting',
+    'scoring',
+    'publication',
+]);
+
+const SC05_FOUR_AXIS_DTO_KEY_SET = new Set(SC05_FOUR_AXIS_DTO_KEYS);
+
+const SC05_LOCKED_FIELD_KEYS = new Set(['winner', 'netting', 'scoring', 'publication']);
+
+const SC05_SPOOF_KEY_SET = new Set([
+    ...DENIED_SPOOF_SET,
+    'authorized',
+    'ownerAuthorized',
+    'releaseAuthorized',
+    'bypassGates',
+    'score',
+    'scores',
+    'weight',
+    'rank',
+    'winnerProfileId',
+]);
+
+const SC05_MAX_WITNESS_IDS = 64;
+const SC05_MAX_WITNESS_ID_LEN = 128;
+const SC05_MAX_ATTRIBUTION_STR_LEN = 512;
+const SC05_MAX_ATTRIBUTION_KEYS = 16;
+
+function inspectPlainAttributionValue(value, pathLabel, reasons, state = { nodes: 0, seen: new WeakSet() }, depth = 0) {
+    if (isProxyValue(value)) {
+        reasons.push(`PROXY_REJECTED:${pathLabel}`);
+        return false;
+    }
+    if (value === null) return false;
+    const t = typeof value;
+    if (t === 'boolean') return false;
+    if (t === 'number') {
+        if (!Number.isFinite(value)) reasons.push(`INVALID_ATTRIBUTION_VALUE:${pathLabel}`);
+        return false;
+    }
+    if (t === 'string') {
+        if (value.length > SC05_MAX_ATTRIBUTION_STR_LEN) reasons.push(`ATTRIBUTION_TOO_LONG:${pathLabel}`);
+        if (HAN_CHAR_RE.test(value)) reasons.push(`HAN_CHAR_LEAKED:${pathLabel}`);
+        if (PRIVATE_LEAK_RE.test(value)) reasons.push(`PRIVATE_LEAK_DETECTED:${pathLabel}`);
+        return value.trim().length > 0;
+    }
+    if (t !== 'object') {
+        reasons.push(`INVALID_ATTRIBUTION_VALUE:${pathLabel}`);
+        return false;
+    }
+    if (depth > 4 || ++state.nodes > 128 || state.seen.has(value)) {
+        reasons.push(`INVALID_ATTRIBUTION_VALUE:${pathLabel}`);
+        return false;
+    }
+    state.seen.add(value);
+    let hasNonEmptyString = false;
+    try {
+        const isArr = Array.isArray(value);
+        const proto = Object.getPrototypeOf(value);
+        if (isArr ? proto !== Array.prototype : proto !== Object.prototype && proto !== null) {
+            reasons.push(`INVALID_ATTRIBUTION_VALUE:${pathLabel}`);
+            return false;
+        }
+        if (Object.getOwnPropertySymbols(value).length > 0) {
+            reasons.push(`SYMBOL_KEY_REJECTED:${pathLabel}`);
+            return false;
+        }
+        const own = Reflect.ownKeys(value);
+        if (!isArr && own.length > SC05_MAX_ATTRIBUTION_KEYS) {
+            reasons.push(`ATTRIBUTION_TOO_MANY_KEYS:${pathLabel}`);
+            return false;
+        }
+        if (isArr) {
+            if (value.length > SC05_MAX_WITNESS_IDS) {
+                reasons.push(`ATTRIBUTION_TOO_LONG:${pathLabel}`);
+                return false;
+            }
+            for (let i = 0; i < value.length; i += 1) {
+                const desc = Object.getOwnPropertyDescriptor(value, String(i));
+                if (!desc || !Object.hasOwn(desc, 'value') || desc.get !== undefined || desc.set !== undefined || !desc.enumerable) {
+                    reasons.push(`INVALID_ATTRIBUTION_VALUE:${pathLabel}[${i}]`);
+                    return false;
+                }
+                if (inspectPlainAttributionValue(desc.value, `${pathLabel}[${i}]`, reasons, state, depth + 1)) {
+                    hasNonEmptyString = true;
+                }
+            }
+            return hasNonEmptyString;
+        }
+        for (const key of own) {
+            if (typeof key !== 'string') {
+                reasons.push(`SYMBOL_KEY_REJECTED:${pathLabel}`);
+                return false;
+            }
+            if (FORBIDDEN_PROTO_KEYS.has(key)) {
+                reasons.push(`PROTOTYPE_POLLUTION_REJECTED:${pathLabel}.${key}`);
+                return false;
+            }
+            if (SC05_SPOOF_KEY_SET.has(key)) {
+                reasons.push(`SPOOF_KEY_REJECTED:${pathLabel}.${key}`);
+                return false;
+            }
+            if (HAN_CHAR_RE.test(key)) reasons.push(`HAN_CHAR_LEAKED:${pathLabel}.${key}`);
+            if (PRIVATE_LEAK_RE.test(key)) reasons.push(`PRIVATE_LEAK_DETECTED:${pathLabel}.${key}`);
+            const desc = Object.getOwnPropertyDescriptor(value, key);
+            if (!desc || !Object.hasOwn(desc, 'value') || desc.get !== undefined || desc.set !== undefined || !desc.enumerable) {
+                reasons.push(`NON_DATA_DESCRIPTOR_REJECTED:${pathLabel}.${key}`);
+                return false;
+            }
+            if (inspectPlainAttributionValue(desc.value, `${pathLabel}.${key}`, reasons, state, depth + 1)) {
+                hasNonEmptyString = true;
+            }
+        }
+    } catch {
+        reasons.push(`INVALID_ATTRIBUTION_VALUE:${pathLabel}`);
+        return false;
+    } finally {
+        state.seen.delete(value);
+    }
+    return hasNonEmptyString;
+}
+
+/**
+ * Pure, INERT SC-05 4-axis lifecycle DTO validator.
+ * Never activates Scope-006 keys, never promotes release status, and keeps `scope005PublicServingAllowed: false`.
+ */
+export function validateScope006FourAxisLifecycleDto(dto) {
+    const fail = (reasonCodes) => deepFreeze({
+        ok: false,
+        schema: SCOPE006_READINESS_SCHEMA,
+        status: 'INVALID',
+        reasonCodes: [...new Set(reasonCodes)],
+        axes: null,
+        witnessIds: null,
+        ...SCOPE006_GOVERNANCE_LOCKS,
+    });
+
+    if (isProxyValue(dto)) return fail(['PROXY_REJECTED']);
+    if (dto === null || typeof dto !== 'object' || Array.isArray(dto)) return fail(['INVALID_DTO']);
+
+    const reasons = [];
+    let ownKeys;
+    const rawValues = Object.create(null);
+    try {
+        const proto = Object.getPrototypeOf(dto);
+        if (proto !== Object.prototype && proto !== null) return fail(['INVALID_PROTOTYPE']);
+        if (Object.getOwnPropertySymbols(dto).length > 0) return fail(['SYMBOL_KEY_REJECTED']);
+        ownKeys = Reflect.ownKeys(dto);
+        for (const key of ownKeys) {
+            if (typeof key !== 'string') return fail(['SYMBOL_KEY_REJECTED']);
+            if (FORBIDDEN_PROTO_KEYS.has(key)) return fail([`PROTOTYPE_POLLUTION_REJECTED:${key}`]);
+            const desc = Object.getOwnPropertyDescriptor(dto, key);
+            if (!desc || !Object.hasOwn(desc, 'value') || desc.get !== undefined || desc.set !== undefined || !desc.enumerable) {
+                return fail([`NON_DATA_DESCRIPTOR_REJECTED:${key}`]);
+            }
+            if (!SC05_FOUR_AXIS_DTO_KEY_SET.has(key)) {
+                if (SC05_SPOOF_KEY_SET.has(key) && !SC05_LOCKED_FIELD_KEYS.has(key)) {
+                    reasons.push(`SPOOF_KEY_REJECTED:${key}`);
+                } else {
+                    reasons.push(`UNEXPECTED_KEY:${key}`);
+                }
+                continue;
+            }
+            rawValues[key] = desc.value;
+        }
+    } catch {
+        return fail(['INVALID_DTO']);
+    }
+
+    for (const reqKey of SC05_FOUR_AXIS_DTO_KEYS) {
+        if (!Object.hasOwn(rawValues, reqKey)) {
+            reasons.push(`MISSING_REQUIRED_KEY:${reqKey}`);
+        }
+    }
+
+    for (const axis of SC05_FOUR_AXIS_NAMES) {
+        if (Object.hasOwn(rawValues, axis)) {
+            const val = rawValues[axis];
+            if (typeof val !== 'string' || !SC05_FOUR_AXIS_ENUM_SETS[axis].has(val)) {
+                reasons.push(`INVALID_AXIS_VALUE:${axis}`);
+            }
+        }
+    }
+
+    const validatedWitnessIds = [];
+    if (Object.hasOwn(rawValues, 'witnessIds')) {
+        const w = rawValues.witnessIds;
+        if (isProxyValue(w)) {
+            reasons.push('PROXY_REJECTED:witnessIds');
+        } else if (!Array.isArray(w) || Object.getPrototypeOf(w) !== Array.prototype || Object.getOwnPropertySymbols(w).length > 0) {
+            reasons.push('INVALID_WITNESS_IDS');
+        } else if (w.length > SC05_MAX_WITNESS_IDS) {
+            reasons.push('WITNESS_IDS_TOO_MANY');
+        } else {
+            for (let i = 0; i < w.length; i += 1) {
+                const desc = Object.getOwnPropertyDescriptor(w, String(i));
+                if (!desc || !Object.hasOwn(desc, 'value') || desc.get !== undefined || desc.set !== undefined || !desc.enumerable) {
+                    reasons.push('INVALID_WITNESS_IDS');
+                    break;
+                }
+                const wid = desc.value;
+                if (
+                    typeof wid !== 'string'
+                    || wid.trim().length === 0
+                    || wid.length > SC05_MAX_WITNESS_ID_LEN
+                    || !SAFE_WITNESS_ID_RE.test(wid)
+                    || HAN_CHAR_RE.test(wid)
+                    || PRIVATE_LEAK_RE.test(wid)
+                ) {
+                    reasons.push(`INVALID_WITNESS_ID:${i}`);
+                } else {
+                    validatedWitnessIds.push(wid);
+                }
+            }
+        }
+    }
+
+    if (Object.hasOwn(rawValues, 'sourceAttribution')) {
+        const sa = rawValues.sourceAttribution;
+        if (isProxyValue(sa)) {
+            reasons.push('PROXY_REJECTED:sourceAttribution');
+        } else if (typeof sa === 'string') {
+            if (sa.trim().length === 0) reasons.push('EMPTY_SOURCE_ATTRIBUTION');
+            if (sa.length > SC05_MAX_ATTRIBUTION_STR_LEN) reasons.push('ATTRIBUTION_TOO_LONG:sourceAttribution');
+            if (HAN_CHAR_RE.test(sa)) reasons.push('HAN_CHAR_LEAKED:sourceAttribution');
+            if (PRIVATE_LEAK_RE.test(sa)) reasons.push('PRIVATE_LEAK_DETECTED:sourceAttribution');
+        } else if (sa !== null && typeof sa === 'object' && !Array.isArray(sa)) {
+            const hasText = inspectPlainAttributionValue(sa, 'sourceAttribution', reasons);
+            if (!hasText && !reasons.some((r) => r.includes('sourceAttribution'))) {
+                reasons.push('EMPTY_SOURCE_ATTRIBUTION');
+            }
+        } else {
+            reasons.push('INVALID_SOURCE_ATTRIBUTION');
+        }
+    }
+
+    if (Object.hasOwn(rawValues, 'winner') && rawValues.winner !== null) reasons.push('WINNER_MUST_BE_NULL');
+    if (Object.hasOwn(rawValues, 'netting') && rawValues.netting !== false) reasons.push('NETTING_MUST_BE_FALSE');
+    if (Object.hasOwn(rawValues, 'scoring') && rawValues.scoring !== 'NONE') reasons.push('SCORING_MUST_BE_NONE');
+    if (Object.hasOwn(rawValues, 'publication') && rawValues.publication !== 'WITHHELD') reasons.push('PUBLICATION_MUST_BE_WITHHELD');
+
+    if (reasons.length > 0) return fail(reasons);
+
+    return deepFreeze({
+        ok: true,
+        schema: SCOPE006_READINESS_SCHEMA,
+        status: 'VALID_INERT',
+        reasonCodes: [],
+        axes: {
+            thanhCach: rawValues.thanhCach,
+            phaCach: rawValues.phaCach,
+            bienCach: rawValues.bienCach,
+            cuuGiai: rawValues.cuuGiai,
+        },
+        witnessIds: validatedWitnessIds,
+        ...SCOPE006_GOVERNANCE_LOCKS,
+    });
+}
 
 /**
  * Pure Layer-3 structural verification of an authored candidate package (`candidate.authored.json`)
