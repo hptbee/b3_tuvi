@@ -214,6 +214,8 @@ test('defaultV3Release lazy synchronous facade skips eager module-eval work and 
 
     assert.ok(coldImportMs < 50, `isolated cold import of v3Runtime.js exceeded 50ms budget: ${coldImportMs.toFixed(2)}ms`);
     assert.equal(Object.isFrozen(lazyMod.defaultV3Release), true, 'defaultV3Release facade must be frozen');
+    assert.throws(() => { lazyMod.defaultV3Release.releasedCount = () => 0; }, TypeError, 'overwriting method on frozen facade must throw TypeError');
+    assert.throws(() => { lazyMod.defaultV3Release.extraMethod = () => null; }, TypeError, 'adding property on frozen facade must throw TypeError');
 
     const reference = createV3Interpreter([]);
     const facadeKeys = Object.keys(lazyMod.defaultV3Release);

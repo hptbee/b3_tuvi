@@ -414,7 +414,13 @@ export function createV3Interpreter(records,options={}){
 let lazyDefaultInstance=null;
 const ensureDefaultV3Release=()=>{
  if(lazyDefaultInstance===null){
-  lazyDefaultInstance=createV3ReleaseRuntime(readV3Inputs(),readV3Text(REPO_ROOT,V3_PATHS.artifact));
+  try{
+   lazyDefaultInstance=createV3ReleaseRuntime(readV3Inputs(),readV3Text(REPO_ROOT,V3_PATHS.artifact));
+  }catch{
+   const diagnostics=new Set();
+   recordBootError(diagnostics,V3_BOOT_ERRORS.ARTIFACT_MISMATCH_OR_CORRUPT);
+   lazyDefaultInstance=createV3Interpreter([],{[BOOT_DIAGNOSTICS]:diagnostics});
+  }
  }
  return lazyDefaultInstance;
 };
