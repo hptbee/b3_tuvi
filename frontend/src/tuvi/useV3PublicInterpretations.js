@@ -24,7 +24,11 @@ export default function useV3PublicInterpretations(chart,birth,selection,loader=
   if(!token.request)return undefined;
   const controller=new AbortController();let current=true;const {input,selection}=JSON.parse(token.request);
   Promise.resolve()
-   .then(()=>{if(!current||controller.signal.aborted)return undefined;return token.loader(input,selection,{signal:controller.signal});})
+   .then(()=>{
+    if(!current||controller.signal.aborted)return undefined;
+    const options=token.attempt>0?{signal:controller.signal,bypassCache:true}:{signal:controller.signal};
+    return token.loader(input,selection,options);
+   })
    .then(result=>{
     if(result&&current&&!controller.signal.aborted)setSnapshot({token,result});
    },()=>{if(current&&!controller.signal.aborted)setSnapshot({token,result:{status:'unavailable'}});});

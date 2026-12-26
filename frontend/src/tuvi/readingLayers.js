@@ -173,7 +173,16 @@ function hasTuanTrietMarker(palace) {
   if (!palace || typeof palace !== 'object') return false;
   if (palace.isTuan === true || palace.isTriet === true) return true;
   if (!Array.isArray(palace.stars)) return false;
-  return palace.stars.some((s) => s && (s.category === 'marker' || s.starId === 'tuan' || s.starId === 'triet'));
+  return palace.stars.some((s) => s && (s.starId === 'tuan' || s.starId === 'triet'));
+}
+
+function isValidD5PalaceStars(palace) {
+  if (!palace || !Array.isArray(palace.stars)) return false;
+  return palace.stars.every((s) => {
+    if (!s || typeof s !== 'object') return false;
+    if (s.starId === 'tuan' || s.starId === 'triet') return true;
+    return Boolean(contextualStarId(s));
+  });
 }
 
 function wrap12(n) {
@@ -283,10 +292,10 @@ export function buildStarSystemSummary(chart, palacePos) {
   const oppMajors = majorStarsOf(oppPalace);
   const isVoChinhDieu = majors.length === 0;
   const isUnvariantedSecondary = UNVARIANTED_SECONDARY_PALACES.has(fnId);
-  const isPrioritized = PRIORITIZED_SYSTEM_PALACES.has(fnId) || palace.isThan === true;
   const secondaryFilter = Object.hasOwn(SECONDARY_CONTRACT_BOUNDED_FILTERS, fnId)
     ? SECONDARY_CONTRACT_BOUNDED_FILTERS[fnId]
     : null;
+  const isPrioritized = !secondaryFilter && (PRIORITIZED_SYSTEM_PALACES.has(fnId) || palace.isThan === true);
   const majorStarIds = majors.map((s) => contextualStarId(s)).filter(Boolean);
   const secondaryMatchedStarIds = secondaryFilter
     ? majorStarIds.filter((id) => secondaryFilter.includes(id))
@@ -1225,18 +1234,20 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
   const tuTucOpp = tuTucPalace ? chart?.palaces?.[wrap12(tuTucPalace.id + 6)] : null;
   const tuTucOppMajors = majorStarsOf(tuTucOpp);
   const tuTucStars = Array.isArray(tuTucPalace?.stars) ? tuTucPalace.stars : [];
+  const tuTucStarsValid = isValidD5PalaceStars(tuTucPalace);
+  const tuTucOppStarsValid = isValidD5PalaceStars(tuTucOpp);
   const tuTucRSectionStars = tuTucStars.filter((s) => {
     const id = contextualStarId(s);
     return Boolean(id && R_SECTION_ROSTER_SET.has(id));
   });
-  const tuTucRSectionEmpty = tuTucPalace ? tuTucRSectionStars.length === 0 : null;
+  const tuTucRSectionEmpty = tuTucPalace && tuTucStarsValid ? tuTucRSectionStars.length === 0 : null;
   const tuTucTargetHasTuanTriet = hasTuanTrietMarker(tuTucPalace);
   const tuTucOppositeHasTuanTriet = hasTuanTrietMarker(tuTucOpp);
   const tuTucIsVcd = Boolean(tuTucPalace) && tuTucMajors.length === 0;
   let d5Trigger = 'UNRESOLVED';
   let d5Status = 'UNRESOLVED';
   let d5Reason = 'INSUFFICIENT_FACTS';
-  if (tuTucPalace) {
+  if (tuTucPalace && tuTucStarsValid && (!tuTucOpp || tuTucOppStarsValid)) {
     if (tuTucMajors.length > 0) {
       d5Trigger = 'NO_MATCH';
       d5Status = 'NOT_APPLICABLE';

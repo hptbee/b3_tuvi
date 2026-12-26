@@ -164,3 +164,53 @@ it('clears the default v3 public cache when committed birth input changes',async
   vi.unstubAllGlobals();
  }
 });
+
+it('T4-01/T4-02/T4-03: fails closed on non-object input, clears in-flight entries on cache clear, and retry() bypasses cached not_evaluable',async()=>{
+ const jsonResponse=body=>new Response(JSON.stringify(body),{status:200,headers:{'Content-Type':'application/json'}});
+
+ // T4-01: primitive/null input fails closed without calling fetcher
+ const neverCalled=vi.fn();
+ for(const badInput of [null,undefined,'bad-string',123,true]){
+  expect((await loadV3PublicInterpretations(badInput,selection,{fetcher:neverCalled})).status).toBe('unavailable');
+ }
+ expect(neverCalled).not.toHaveBeenCalled();
+
+ // T4-02: clearV3PublicInterpretationsCache clears pending in-flight map so post-clear caller does not join pre-clear request
+ const resolvers=[];
+ const inflightFetcher=vi.fn(()=>new Promise(resolve=>{resolvers.push(resolve);}));
+ const preClear=loadV3PublicInterpretations(birth,selection,{fetcher:inflightFetcher});
+ expect(inflightFetcher).toHaveBeenCalledTimes(1);
+ clearV3PublicInterpretationsCache(inflightFetcher);
+ const postClear=loadV3PublicInterpretations(birth,selection,{fetcher:inflightFetcher});
+ expect(inflightFetcher).toHaveBeenCalledTimes(2);
+ resolvers[0](jsonResponse(payload('not_evaluable',[])));
+ resolvers[1](jsonResponse(payload()));
+ await preClear;
+ const fresh=await postClear;
+ expect(fresh.status).toBe('available');
+ expect(fresh.availability).toBe('released');
+ // Cache holds post-clear fresh result, not stale pre-clear not_evaluable
+ expect((await loadV3PublicInterpretations(birth,selection,{fetcher:inflightFetcher})).availability).toBe('released');
+ expect(inflightFetcher).toHaveBeenCalledTimes(2);
+
+ // T4-03: retry() passes bypassCache: true and escapes a cached not_evaluable response
+ const retryFetch=vi.fn()
+  .mockResolvedValueOnce(jsonResponse(payload('not_evaluable',[])))
+  .mockResolvedValueOnce(jsonResponse(payload()));
+ vi.stubGlobal('fetch',retryFetch);
+ try{
+  const chart={};
+  const view=renderHook(()=>useV3PublicInterpretations(chart,birth,selection));
+  await waitFor(()=>expect(view.result.current.status).toBe('uncertain'));
+  expect(view.result.current.availability).toBe('not_evaluable');
+  expect(retryFetch).toHaveBeenCalledTimes(1);
+  // Explicit retry bypasses cached not_evaluable and fetches released reading
+  act(()=>view.result.current.retry());
+  await waitFor(()=>expect(view.result.current.status).toBe('ready'));
+  expect(view.result.current.interpretations).toHaveLength(1);
+  expect(retryFetch).toHaveBeenCalledTimes(2);
+ }finally{
+  clearV3PublicInterpretationsCache(retryFetch);
+  vi.unstubAllGlobals();
+ }
+});

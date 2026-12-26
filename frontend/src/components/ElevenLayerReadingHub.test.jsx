@@ -35,6 +35,7 @@ import { solarToLunar } from '../../../backend/src/engine/lunar.js';
 import { calculateTuVi } from '../../../backend/src/engine/tuviRules.mjs';
 import { normalizeChart } from '../../../backend/src/engine/normalizeChart.js';
 import { hourBranchIndex } from '../../../backend/src/engine/hourBranch.js';
+import { listCatalogStars } from '../../../backend/src/engine/starCatalog.js';
 
 const AXE_OPTIONS = {
   rules: {
@@ -2166,7 +2167,7 @@ describe('WS-I — Product Integration, 4-Axis Lifecycle, Palace Interactions, T
           functionLabel,
           branchName: 'Tí',
           isMenh: functionLabel === 'MỆNH',
-          isThan: false,
+          isThan: Boolean(flags.isThan),
           isTuan: Boolean(flags.isTuan),
           isTriet: Boolean(flags.isTriet),
           stars: starIds.map((id, idx) => ({
@@ -2234,14 +2235,40 @@ describe('WS-I — Product Integration, 4-Axis Lifecycle, Palace Interactions, T
     const tatMatched = buildStarSystemSummary(makeSinglePalaceChart('TẬT ÁCH', ['liem_trinh']), 1);
     expect(tatMatched.regimeDBBadge).toBe('controlled_derived');
 
-    // AC2: exact 31-star R_SECTION roster parity with backend D5-1A
+    // P6C-4: isThan: true on a secondary bounded palace must NOT bypass SECONDARY_CONTRACT_BOUNDED_FILTERS
+    const tuTucThanUnmatched = buildStarSystemSummary(makeSinglePalaceChart('TỬ TỨC', ['tu_vi'], { isThan: true }), 1);
+    expect(tuTucThanUnmatched.isPrioritized).toBe(false);
+    expect(tuTucThanUnmatched.isSecondaryUnmatched).toBe(true);
+    expect(tuTucThanUnmatched.regimeDBApplicable).toBe(false);
+    expect(tuTucThanUnmatched.regimeDBBadge).toBe('unresolved');
+
+    // AC2: exact 31-star R_SECTION roster parity with backend D5-1A (both 14 chinh_tinh IDs and 17 extra IDs)
     const d5Src = readFileSync(resolve(repoRoot, 'backend/src/knowledge/semantics/domainContracts/d5VoChinhDieu.js'), 'utf8');
     const rosterMatch = /export const R_SECTION_CANDIDATE_ROSTER = deepFreeze\(\[\.\.\.MAIN_IDS,\s*([\s\S]*?)\]\);/.exec(d5Src);
     expect(rosterMatch).not.toBeNull();
     const backendExtraIds = [...rosterMatch[1].matchAll(/'([^']+)'/g)].map((hit) => hit[1]);
+    const backendMainIds = listCatalogStars().filter((s) => s.category === 'chinh_tinh').map((s) => s.starId);
+    expect(backendMainIds).toHaveLength(14);
     expect(R_SECTION_ROSTER_31).toHaveLength(31);
+    expect(R_SECTION_ROSTER_31.slice(0, 14)).toEqual(backendMainIds);
     expect(R_SECTION_ROSTER_31.slice(14)).toEqual(backendExtraIds);
     expect(new Set(R_SECTION_ROSTER_31).size).toBe(31);
+
+    // P6C-1: legacy unmapped star (starId: null) on tu_tuc or opposite palace fails closed to INSUFFICIENT_FACTS
+    const unmappedChart = makeSinglePalaceChart('TỬ TỨC', []);
+    unmappedChart.palaces[1].stars = [{ key: 'leg1', starId: null, name: 'Đào Hoa', category: 'phu_tinh', list: 'good' }];
+    const unmappedTarget = buildControlledSummaryModel(unmappedChart, { status: 'idle' });
+    expect(unmappedTarget.vcdStatus.d5Trigger).toBe('UNRESOLVED');
+    expect(unmappedTarget.vcdStatus.d5Status).toBe('UNRESOLVED');
+    expect(unmappedTarget.vcdStatus.d5Reason).toBe('INSUFFICIENT_FACTS');
+    expect(unmappedTarget.vcdStatus.rSectionEmpty).toBeNull();
+
+    const unmappedOppChart = makeSinglePalaceChart('TỬ TỨC', ['dao_hoa']);
+    unmappedOppChart.palaces[7].stars = [{ key: 'leg-opp', starId: null, name: 'Đào Hoa', category: 'phu_tinh', list: 'good' }];
+    const unmappedOpp = buildControlledSummaryModel(unmappedOppChart, { status: 'idle' });
+    expect(unmappedOpp.vcdStatus.d5Trigger).toBe('UNRESOLVED');
+    expect(unmappedOpp.vcdStatus.d5Status).toBe('UNRESOLVED');
+    expect(unmappedOpp.vcdStatus.d5Reason).toBe('INSUFFICIENT_FACTS');
 
     // 1. VCD major-empty but R_SECTION occupied (hoa_ky) -> NOT_APPLICABLE / R_SECTION_OCCUPIED
     const rOccupied = buildControlledSummaryModel(makeSinglePalaceChart('TỬ TỨC', ['hoa_ky']), { status: 'idle' });

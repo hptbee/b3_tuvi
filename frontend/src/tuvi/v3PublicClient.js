@@ -94,20 +94,23 @@ export function clearV3PublicInterpretationsCache(fetcher=globalThis.fetch){
   meta.map.clear();
   meta.generation+=1;
  }
+ const inflight=V3_INFLIGHT_BY_FETCHER.get(fetcher);
+ if(inflight)inflight.clear();
 }
 
-export async function loadV3PublicInterpretations(input,selection,{signal,fetcher=globalThis.fetch}={}){
+export async function loadV3PublicInterpretations(input,selection,{signal,fetcher=globalThis.fetch,bypassCache=false}={}){
  if(signal?.aborted)return unavailable();
  if(typeof fetcher!=='function')return unavailable();
  const sanitizedInput=sanitizeInput(input);
+ if(!sanitizedInput)return unavailable();
  const key=buildCacheKey(sanitizedInput,selection);
  const meta=key?getFetcherCacheMeta(fetcher):null;
- if(meta){
+ if(meta&&!bypassCache){
   const cached=readCache(meta.map,key);
   if(cached)return cached;
  }
  const inflightMap=key?getFetcherInflight(fetcher):null;
- if(inflightMap?.has(key)){
+ if(!bypassCache&&inflightMap?.has(key)){
   return raceWithCaller(inflightMap.get(key),signal);
  }
  const startGeneration=meta?meta.generation:0;
@@ -116,7 +119,7 @@ export async function loadV3PublicInterpretations(input,selection,{signal,fetche
  const sharedController=new AbortController();
  let timer;
  const body=JSON.stringify({
-  input:sanitizedInput??input,
+  input:sanitizedInput,
   selection:selection&&typeof selection==='object'?{starId:selection.starId,palaceId:selection.palaceId}:selection,
  });
  const deadline=new Promise(resolve=>{
@@ -128,8 +131,8 @@ export async function loadV3PublicInterpretations(input,selection,{signal,fetche
     headers:{Accept:'application/json','Content-Type':'application/json'},body});
    if(!response.ok||sharedController.signal.aborted)return unavailable();
    const normalized=normalizeV3PublicInterpretations(await readBoundedJson(response,64*1024),selection);
-   // Cache valid available responses including availability: "not_evaluable"; never cache errors or invalid_response.
-   if(key&&meta&&meta.generation===startGeneration&&normalized?.status==='available'){
+   // Cache valid available responses including availability: "not_evaluable"; never cache errors, aborts, or invalid_response.
+   if(key&&meta&&!sharedController.signal.aborted&&meta.generation===startGeneration&&normalized?.status==='available'){
     writeCache(meta.map,key,normalized);
    }
    return normalized;
