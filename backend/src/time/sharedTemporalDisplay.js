@@ -370,7 +370,7 @@ function buildPublicSurfaceHoldSummary(display, authority) {
     if (leap?.viewIsLeapMonth && Number.isInteger(leap.viewLunarDay) && leap.viewLunarDay <= 15) {
         reasons.push('VIEW_LEAP_MONTH_DAY_LE_15_HOLD');
     }
-    if (display?.calendarGuard?.year1984Disclosure) {
+    if (display?.calendarGuard?.year1984Disclosure?.withinDivergenceSpan === true) {
         reasons.push('CALENDAR_1984_UTC7_VS_UTC8_HOLD');
     }
     if (display?.calendarGuard?.e4bTetVsLapXuan?.birth?.divergesOrUncertain || display?.calendarGuard?.e4bTetVsLapXuan?.view?.divergesOrUncertain) {
@@ -1831,7 +1831,7 @@ export function buildSharedTemporalIntelligenceEnvelope(rawBirthInput, rawViewRe
             winner: null,
         });
     }
-    if (display.calendarGuard?.year1984Disclosure) {
+    if (display.calendarGuard?.year1984Disclosure?.withinDivergenceSpan === true) {
         countervailingEvidence.push({
             disclosureId: 'CALENDAR_1984_UTC7_VS_UTC8_DISCLOSURE',
             category: 'TIMEZONE_CONVERSION_DISCLOSURE',
@@ -2032,3 +2032,5 @@ export function buildSharedTemporalIntelligenceEnvelope(rawBirthInput, rawViewRe
 
     return deepFreeze(envelope);
 }
+
+export const buildTemporalAssessment = buildSharedTemporalIntelligenceEnvelope;
