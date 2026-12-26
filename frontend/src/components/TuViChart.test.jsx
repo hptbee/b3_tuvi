@@ -488,3 +488,20 @@ it('P6C-T005: forwards onReadPalace through both inspector and continuous readin
   expect(onReadPalace).toHaveBeenCalledTimes(2);
   expect(onReadPalace).toHaveBeenLastCalledWith('tai_bach');
 });
+
+it('P6D-T003: renders a single non-live chart-dai-han-legend for Mốc Mệnh (DV-4) outside palace boxes and aligns chart-legend copy', () => {
+  const { container } = show();
+  const legends = container.querySelectorAll('.chart-dai-han-legend');
+  expect(legends).toHaveLength(1);
+  expect(legends[0]).toHaveTextContent('Mốc Mệnh (DV-4');
+  expect(legends[0]).not.toHaveAttribute('role');
+  expect(legends[0]).not.toHaveAttribute('aria-live');
+  for (const box of container.querySelectorAll('.palace-box')) {
+    expect(box.querySelector('.chart-dai-han-legend')).toBeNull();
+    expect(box.textContent).not.toContain('Mốc Mệnh (DV-4');
+  }
+  const detailsLegend = container.querySelector('.chart-legend');
+  expect(detailsLegend?.textContent).toContain('DV-4');
+  expect(detailsLegend?.textContent).toContain('DV-1');
+  expect(detailsLegend?.textContent).not.toContain('(E-4b)');
+});
