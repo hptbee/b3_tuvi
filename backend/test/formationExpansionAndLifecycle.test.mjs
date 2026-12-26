@@ -369,10 +369,18 @@ test('v3Execution.js runFormation wires non-breaking dynamicLifecycle + 12-field
     assert.ok(liveCap, 'expected published domain authority capability');
     const exec = createPublishedP2Executor(repoRoot, { capability: liveCap });
     const c = castWitnessChart({ year: 1984, month: 5, day: 13, hour: 12, gender: 1 }).chart;
-    const matched = exec(c, 'P3:formation:phu_bat_cung_chu:1', 'COMPUTED', { underDecision: true });
+    const defaultMatched = exec(c, 'P3:formation:phu_bat_cung_chu:1', 'COMPUTED', { underDecision: true });
+    assert.ok(defaultMatched && defaultMatched.result === 'APPLIES_UNDER_CONVENTION', 'expected P3:formation:phu_bat_cung_chu:1 to match on 1984-05-13 h=12');
+    assert.ok(defaultMatched.formationAttachment.lifecycle, 'backward-compatible lifecycle metadata preserved');
+    assert.equal(Object.hasOwn(defaultMatched.formationAttachment, 'dynamicLifecycle'), false, 'dynamicLifecycle omitted by default');
+
+    const spoofedOpt = exec(c, 'P3:formation:phu_bat_cung_chu:1', 'COMPUTED', { underDecision: true, includeDynamicLifecycle: 'true' });
+    assert.equal(Object.hasOwn(spoofedOpt.formationAttachment, 'dynamicLifecycle'), false, 'dynamicLifecycle requires strict boolean true');
+
+    const matched = exec(c, 'P3:formation:phu_bat_cung_chu:1', 'COMPUTED', { underDecision: true, includeDynamicLifecycle: true });
     assert.ok(matched && matched.result === 'APPLIES_UNDER_CONVENTION', 'expected P3:formation:phu_bat_cung_chu:1 to match on 1984-05-13 h=12');
     assert.ok(matched.formationAttachment.lifecycle, 'backward-compatible lifecycle metadata preserved');
-    assert.ok(matched.formationAttachment.dynamicLifecycle, 'dynamicLifecycle attached');
+    assert.ok(matched.formationAttachment.dynamicLifecycle, 'dynamicLifecycle attached when opted in');
     const dyn = matched.formationAttachment.dynamicLifecycle;
     assert.equal(dyn.scoring, 'NONE');
     assert.equal(dyn.netting, false);

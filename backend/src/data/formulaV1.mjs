@@ -498,9 +498,12 @@ export const FORMULAS = [
         combination: 'Linh Xương Đà Vũ',
         engineeringState: 'VARIANT',
         identityStatus: 'MODERN_VARIANT',
+        namedPublicEligible: false,
+        publicEligible: false,
         rulesV2Disposition: 'replaced',
         defaultProfile: 'modern-108s',
         sourceRef: 'https://www.108s.tw/article/info/205',
+        limitation: 'Quarantined from public API under P6E-T001 (D-7 forbidden natal matcher).',
         variants: [one('modern-108s', {
             id: 'linh_xuong_da_vu',
             target: 'menh',
@@ -511,7 +514,7 @@ export const FORMULAS = [
                 clause(['Tham Lang'], 'opposite'),
                 clause(['Linh Tinh', 'Văn Xương', 'Đà La'], 'tam_phuong_tu_chinh')
             ]
-        }, 'https://www.108s.tw/article/info/205')]
+        }, 'https://www.108s.tw/article/info/205', { publicEligible: false })]
     }),
     row({
         catalogIndex: 22,
@@ -724,6 +727,7 @@ export const FORMULAS = [
         combination: 'Bán Không Chiết Xỉ',
         engineeringState: 'DISABLED',
         identityStatus: 'NAME_MISMATCH',
+        namedPublicEligible: false,
         publicEligible: false,
         rulesV2Disposition: 'disabled',
         sourceRef: 'Retrieved text says 半天折翅 inside another formation',
@@ -933,6 +937,7 @@ export const FORMULAS = [
         combination: 'Tài Ấn Giao Trì',
         engineeringState: 'DISABLED',
         identityStatus: 'HISTORICAL_NAME_NOT_ESTABLISHED',
+        namedPublicEligible: false,
         publicEligible: false,
         rulesV2Disposition: 'disabled',
         sourceRef: 'Modern 财印交驰 passage does not establish the catalog title',
@@ -1097,14 +1102,17 @@ export const FORMULAS = [
         combination: 'Hoa Cái Cư Phu Thê',
         engineeringState: 'VARIANT',
         identityStatus: 'SOURCE_SCOPED',
+        namedPublicEligible: false,
+        publicEligible: false,
         rulesV2Disposition: 'replaced',
         defaultProfile: 'bound-source',
         sourceRef: 'Hoa Cái in Phu Thê',
+        limitation: 'Quarantined from public API under P6E-T001 (D-7 forbidden natal matcher).',
         variants: [one('bound-source', {
             id: 'hoa_cai_cu_phu_the',
             target: 'phu_the',
             samePalace: ['Hoa Cái']
-        }, 'Hoa Cái at Phu Thê; Hóa Kỵ is not required')]
+        }, 'Hoa Cái at Phu Thê; Hóa Kỵ is not required', { publicEligible: false })]
     }),
     row({
         catalogIndex: 52,
@@ -1112,6 +1120,7 @@ export const FORMULAS = [
         combination: 'Lưỡng Trùng Thiên Mã',
         engineeringState: 'DISABLED',
         identityStatus: 'NAME_MISMATCH',
+        namedPublicEligible: false,
         publicEligible: false,
         rulesV2Disposition: 'missing',
         sourceRef: '兩重天祿天馬 is two Lộc stars and one Thiên Mã',

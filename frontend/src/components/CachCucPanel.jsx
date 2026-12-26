@@ -50,6 +50,15 @@ function sourceLine(formation) {
     : `Hồ sơ nguồn: ${profile}`;
 }
 
+function hasFiniteBirth(userInfo) {
+  return ['day', 'month', 'year', 'hour', 'gender'].every(key => {
+    const raw = userInfo?.[key];
+    if (typeof raw === 'number') return Number.isFinite(raw);
+    if (typeof raw === 'string' && raw.trim() !== '') return Number.isFinite(Number(raw));
+    return false;
+  });
+}
+
 export default function CachCucPanel({ chartData, userInfo, onFormations, highlightedId = null, onHighlight, selection = null, onNavigateAnchor, releasedChartResource = null }) {
   const chartKey = chartFingerprint(chartData, userInfo);
   const instanceId = useId();
@@ -65,11 +74,14 @@ export default function CachCucPanel({ chartData, userInfo, onFormations, highli
   const contextToggle = useRef(null);
   const focusAfterRetry = useRef(null);
   const hasBoxes = Boolean(chartData?.tuviInfo?.boxes);
+  const hasBirth = hasFiniteBirth(userInfo);
   const chartDataRef = useRef(chartData);
+  const userInfoRef = useRef(userInfo);
   const onFormationsRef = useRef(onFormations);
-  const loading = hasBoxes && result.key !== requestKey;
+  const loading = hasBoxes && hasBirth && result.key !== requestKey;
 
   useEffect(() => { chartDataRef.current = chartData; }, [chartData]);
+  useEffect(() => { userInfoRef.current = userInfo; }, [userInfo]);
   useEffect(() => { onFormationsRef.current = onFormations; }, [onFormations]);
 
   useEffect(() => {
@@ -84,15 +96,8 @@ export default function CachCucPanel({ chartData, userInfo, onFormations, highli
 
   useEffect(() => {
     const tuviInfo = chartDataRef.current?.tuviInfo;
-    if (!hasBoxes || !tuviInfo?.boxes) return undefined;
-
-    const { boxes, menh } = tuviInfo;
-    let menhChi = '';
-    Object.values(boxes).forEach(box => {
-      if (box.cungName?.includes('MỆNH')) {
-        menhChi = box.chi || box.chiName || '';
-      }
-    });
+    const birth = userInfoRef.current;
+    if (!hasBoxes || !tuviInfo?.boxes || !hasBirth || !hasFiniteBirth(birth)) return undefined;
 
     const key = requestKey;
     const controller = new AbortController();
@@ -102,9 +107,11 @@ export default function CachCucPanel({ chartData, userInfo, onFormations, highli
       signal: controller.signal,
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        boxes,
-        menhIndex: menh,
-        menhChi
+        day: Number(birth.day),
+        month: Number(birth.month),
+        year: Number(birth.year),
+        hour: Number(birth.hour),
+        gender: Number(birth.gender)
       })
     })
       .then(async response => {
@@ -128,7 +135,7 @@ export default function CachCucPanel({ chartData, userInfo, onFormations, highli
         onFormationsRef.current?.([], 'error');
       });
     return () => controller.abort();
-  }, [requestKey, hasBoxes]);
+  }, [requestKey, hasBoxes, hasBirth]);
 
   const formations = result.key === requestKey ? result.formations : [];
   const error = result.key === requestKey ? result.error : '';

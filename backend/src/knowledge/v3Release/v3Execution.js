@@ -287,7 +287,7 @@ export function createPublishedP2Executor(root,{capability=null}={}){
   }
   return formationState;
  };
- const runFormation=(chart,unitId,calendarCertainty,underDecision)=>{
+ const runFormation=(chart,unitId,calendarCertainty,underDecision,includeDynamicLifecycle=false)=>{
   if(calendarCertainty!=='COMPUTED'||!underDecision||!capability)return null;
   const spec=Object.hasOwn(P3_FORMATION_SPECS,unitId)?P3_FORMATION_SPECS[unitId]:null;if(!spec)return null;
   const report=inspectAuthority(capability),active=activeDecisions(capability);
@@ -328,18 +328,21 @@ export function createPublishedP2Executor(root,{capability=null}={}){
   const lifecycle=publicFormationLifecycleFor(spec.definitionId);
   const effectiveStatus=spec.tier==='TIER_1_D2P3'?readingStatuses[0].status:evalRes.status;
   if(effectiveStatus==='APPLIES'&&d2Res.status==='APPLIES'){
-   const dynLc=evaluateDynamicFormationLifecycle(spec.definitionId,preparedF.handle,{authorizationStatus:`RELEASED:${report.mode}`});
-   const dynamicLifecycle=dynLc.found?{
-    primaryLifecycleState:dynLc.canonicalLifecycle.primaryLifecycleState,
-    activeStates:dynLc.canonicalLifecycle.activeStates,
-    axes:dynLc.canonicalLifecycle.axes,
-    transitions:dynLc.canonicalLifecycle.transitions,
-    bothBreakAndRescuePreserved:dynLc.canonicalLifecycle.bothBreakAndRescuePreserved,
-    scoring:dynLc.scoring,
-    netting:dynLc.netting,
-    precedence:dynLc.precedence,
-    explainability:dynLc.explainability
-   }:null;
+   let dynamicLifecycle=null;
+   if(includeDynamicLifecycle===true){
+    const dynLc=evaluateDynamicFormationLifecycle(spec.definitionId,preparedF.handle,{authorizationStatus:`RELEASED:${report.mode}`});
+    dynamicLifecycle=dynLc.found?{
+     primaryLifecycleState:dynLc.canonicalLifecycle.primaryLifecycleState,
+     activeStates:dynLc.canonicalLifecycle.activeStates,
+     axes:dynLc.canonicalLifecycle.axes,
+     transitions:dynLc.canonicalLifecycle.transitions,
+     bothBreakAndRescuePreserved:dynLc.canonicalLifecycle.bothBreakAndRescuePreserved,
+     scoring:dynLc.scoring,
+     netting:dynLc.netting,
+     precedence:dynLc.precedence,
+     explainability:dynLc.explainability
+    }:null;
+   }
    return {
     unitId,
     result:'APPLIES_UNDER_CONVENTION',
@@ -358,8 +361,8 @@ export function createPublishedP2Executor(root,{capability=null}={}){
   if(!out.valid||out.state!=='evaluated')return null;
   return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
  };
- function execute(chart,unitId=PILOT_UNIT_ID,calendarCertainty,{underDecision=false,calculationIdentity,preparedChart=null}={}){
-  if(P3_FORMATION_UNIT_SET.has(unitId))return runFormation(chart,unitId,calendarCertainty,underDecision);
+ function execute(chart,unitId=PILOT_UNIT_ID,calendarCertainty,{underDecision=false,calculationIdentity,preparedChart=null,includeDynamicLifecycle=false}={}){
+  if(P3_FORMATION_UNIT_SET.has(unitId))return runFormation(chart,unitId,calendarCertainty,underDecision,includeDynamicLifecycle);
   const prepared=preparedChart??prepareChart(chart,calculationIdentity);if(!prepared?.valid)return null;
   if(REF001_EXECUTED_SET.has(unitId)){
    if(!ref001)return null;

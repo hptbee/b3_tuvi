@@ -610,13 +610,17 @@ function assertCombinationBase(item, label) {
     assert.deepEqual(item.tags, []);
 }
 
-test('GET /api/combinations: catalog DTO withholds all legacy prose', async () => {
+test('GET /api/combinations: catalog DTO filters to structuralMatchAllowed and withholds all legacy prose', async () => {
+    const forbiddenIds = new Set(['linh_xuong_da_vu', 'ban_khong_chiet_xi', 'tai_an_giao_tri', 'hoa_cai_cu_phu_the', 'luong_trung_thien_ma']);
     const response = await get('/api/combinations');
     assert.equal(response.status, 200);
     assertNoStoreJson(response, 'combinations list');
     assert(Array.isArray(response.json) && response.json.length > 0);
     for (const item of response.json) {
         assertCombinationBase(item, item.name);
+        assert.equal(item.structuralMatchAllowed, true, 'only displayable catalog entries are returned');
+        assert(!['DISABLED', 'INTERNAL_ONLY'].includes(item.engineeringState));
+        assert(!forbiddenIds.has(item.catalogId), `forbidden D-7 matcher exposed: ${item.catalogId}`);
         assert(!Object.hasOwn(item, 'placements'));
         assert(!Object.hasOwn(item, 'evidence'));
         assert(!Object.hasOwn(item, 'logic_conditions'));
@@ -627,15 +631,17 @@ test('GET /api/combinations: catalog DTO withholds all legacy prose', async () =
     assert(typed.json.length > 0 && typed.json.length < response.json.length);
     assert(typed.json.every((item) => item.type === 'cat_cach'));
     assert.deepEqual((await get('/api/combinations?type=nope')).json, []);
+    assert.deepEqual((await get('/api/combinations?sourceProfile=nope')).json, []);
     const profiled = await get('/api/combinations?sourceProfile=modern-108s');
-    assert.equal(profiled.json.length, response.json.length);
-    assert(profiled.json.every((item) => item.sourceProfile === null || item.sourceProfile === 'modern-108s'));
+    assert(profiled.json.length > 0 && profiled.json.length <= response.json.length);
+    assert(profiled.json.every((item) => item.sourceProfile === 'modern-108s' && item.structuralMatchAllowed === true));
 });
 
-test('POST /api/combinations/match: matched structural DTO (client boxes), bounded lenient inputs', async () => {
+test('POST /api/combinations/match: server-cast matched structural DTO, fails closed on forged or uncertain inputs', async () => {
+    const forbiddenIds = new Set(['linh_xuong_da_vu', 'ban_khong_chiet_xi', 'tai_an_giao_tri', 'hoa_cai_cu_phu_the', 'luong_trung_thien_ma']);
     const chart = (await post('/api/charts/generate', BIRTH)).json;
-    const payload = { boxes: chart.tuviInfo.boxes, menhIndex: chart.tuviInfo.menh, menhChi: chart.tuviInfo.boxes[chart.tuviInfo.menh].chiName };
-    const response = await post('/api/combinations/match', payload);
+    const clientBoxes = { boxes: chart.tuviInfo.boxes, menhIndex: chart.tuviInfo.menh, menhChi: chart.tuviInfo.boxes[chart.tuviInfo.menh].chiName };
+    const response = await post('/api/combinations/match', BIRTH);
     assert.equal(response.status, 200);
     assertNoStoreJson(response, 'combinations match');
     sameKeys(response.json, ['count', 'combinations'], 'match root');
@@ -644,6 +650,7 @@ test('POST /api/combinations/match: matched structural DTO (client boxes), bound
     for (const item of response.json.combinations) {
         assertCombinationBase(item, item.name);
         assert.equal(item.structuralMatchAllowed, true, 'only displayable matches are returned');
+        assert(!forbiddenIds.has(item.catalogId), `forbidden D-7 matcher exposed: ${item.catalogId}`);
         assert.equal(item.formationStatus, 'matched');
         assert(['not_applicable', 'not_certified', 'met', 'not_met'].includes(item.gradeStatus));
         assert(['rule_match_only', 'unverified'].includes(item.certainty));
@@ -659,16 +666,28 @@ test('POST /api/combinations/match: matched structural DTO (client boxes), bound
         for (const star of item.evidence.stars) sameKeys(star, ['starId', 'palaces'], 'evidence star');
     }
     assertNoPrivateMetadata(response.json, 'combinations match');
-    assert.equal(response.text, (await post('/api/combinations/match', payload)).text, 'deterministic');
+    assert.equal(response.text, (await post('/api/combinations/match', BIRTH)).text, 'deterministic');
 
-    // Invalid or missing input is not a 4xx: it yields an empty result.
-    for (const body of [{}, { boxes: [], menhIndex: 3 }, { ...payload, menhIndex: 13 }, { ...payload, menhIndex: 0 }, { ...payload, sourceProfile: 'no-such-profile' }]) {
+    // Forged client boxes, invalid/uncertain dates, hour 23, unknown keys, and arrays fail closed to empty 200.
+    for (const body of [
+        {},
+        [],
+        clientBoxes,
+        { boxes: [], menhIndex: 3 },
+        { ...BIRTH, boxes: chart.tuviInfo.boxes },
+        { ...BIRTH, menhIndex: chart.tuviInfo.menh },
+        { ...BIRTH, menhChi: 'Tí' },
+        { ...BIRTH, name: 'Private' },
+        { ...BIRTH, sourceProfile: 'no-such-profile' },
+        { ...BIRTH, hour: 23 },
+        { day: 7, month: 7, year: 1967, hour: 8, gender: 1 },
+        { day: 1, month: 2, year: 2117, hour: 8, gender: 1 },
+        { ...BIRTH, claims: CLAIM_IDS.slice(0, 1), includeNonPublic: true, preview: true }
+    ]) {
         const empty = await post('/api/combinations/match', body);
         assert.equal(empty.status, 200);
         assert.deepEqual(empty.json, { count: 0, combinations: [] });
     }
-    const forged = await post('/api/combinations/match', { ...payload, claims: CLAIM_IDS.slice(0, 1), includeNonPublic: true, preview: true });
-    assert.equal(forged.text, response.text, 'extra request fields cannot change the match response');
 });
 
 // ---------------------------------------------------------------- withheld / removed / unknown routes
