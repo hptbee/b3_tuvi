@@ -73,10 +73,16 @@ export function releasedChartReadings(input,runtime=defaultV3Release){
     if(item.availability==='released'){released=true;readings.push(item);}
     else if(item.availability==='not_evaluable'){unknown=true;readings.push(item);}
    };
+   const hasChinhTinh=palace.stars.some(s=>s.category==='chinh_tinh');
    for(const star of palace.stars.filter(s=>s.category==='chinh_tinh'))evaluateStar(star.starId,false);
    const authFormationStars=formationPeersByPalace.get(palaceId);
    if(authFormationStars){
     for(const star of palace.stars)if(authFormationStars.has(star.starId))evaluateStar(star.starId,true);
+    if(palaceId==='menh'&&!hasChinhTinh&&typeof runtime.authorizedVcdFlankingMenhStars==='function'){
+     for(const starId of runtime.authorizedVcdFlankingMenhStars()){
+      if(authFormationStars.has(starId))evaluateStar(starId,true);
+     }
+    }
    }
    const supportingSummary=emptySupportingSummary();
    const authStars=authorizedByPalace.get(palaceId);
