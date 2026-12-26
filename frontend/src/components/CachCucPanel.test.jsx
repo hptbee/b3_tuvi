@@ -119,7 +119,7 @@ it('retries matching with the committed chart payload and keeps the chart availa
   await screen.findByRole('button', { name: 'Cách thử', exact: true });
   expect(fetch).toHaveBeenCalledTimes(2);
   const first = JSON.parse(fetch.mock.calls[0][1].body);
-  expect(first).toEqual({ boxes: chart.tuviInfo.boxes, menhIndex: 1, menhChi: 'Tí' });
+  expect(first).toEqual({ day: 15, month: 6, year: 1990, hour: 8, gender: 1 });
   expect(JSON.parse(fetch.mock.calls[1][1].body)).toEqual(first);
   expect(fetch.mock.calls.every(([url]) => url.endsWith('/api/combinations/match'))).toBe(true);
   expect(screen.queryByRole('alert')).not.toBeInTheDocument();
@@ -163,6 +163,21 @@ it('closes expansion for a changed chart even when the same catalog ID appears a
   expect(toggle).toHaveAttribute('aria-expanded', 'true');
   view.rerender(<CachCucPanel chartData={chart} userInfo={{ ...birth, hour: 10 }} />);
   expect(await screen.findByRole('button', { name: 'Cách thử', exact: true })).toHaveAttribute('aria-expanded', 'false');
+});
+
+it('skips matching when userInfo lacks finite numeric birth fields and never forwards name PII', async () => {
+  const fetchMock = vi.fn(async () => success([combination]));
+  vi.stubGlobal('fetch', fetchMock);
+  const view = render(<CachCucPanel chartData={chart} userInfo={{ name: 'Private Person' }} />);
+  expect(fetchMock).not.toHaveBeenCalled();
+
+  view.rerender(<CachCucPanel chartData={chart} userInfo={{ ...birth, hour: ' ' }} />);
+  expect(fetchMock).not.toHaveBeenCalled();
+
+  view.rerender(<CachCucPanel chartData={chart} userInfo={{ ...birth, name: 'Private Person' }} />);
+  await screen.findByRole('button', { name: 'Cách thử', exact: true });
+  expect(fetchMock).toHaveBeenCalledTimes(1);
+  expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({ day: 15, month: 6, year: 1990, hour: 8, gender: 1 });
 });
 
 it.each(['new chart', 'unmount'])('ignores a delayed match after %s and aborts it', async action => {

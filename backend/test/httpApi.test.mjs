@@ -136,10 +136,16 @@ try {
     assert.strictEqual(Object.prototype.polluted, undefined);
 
     const chartCalc = calculateTuVi(0, 1, 10, 1, 4, 1);
-    const matched = await post('/api/combinations/match', JSON.stringify({
+    const forgedBoxes = await post('/api/combinations/match', JSON.stringify({
         boxes: chartCalc.boxes,
         menhIndex: chartCalc.menh,
         menhChi: chartCalc.boxes[chartCalc.menh].chiName
+    }));
+    assert.strictEqual(forgedBoxes.status, 200);
+    assert.deepStrictEqual(await forgedBoxes.json(), { count: 0, combinations: [] });
+
+    const matched = await post('/api/combinations/match', JSON.stringify({
+        day: 15, month: 6, year: 1990, hour: 8, gender: 1
     }));
     const matchBody = await matched.json();
     assert.strictEqual(matched.status, 200);

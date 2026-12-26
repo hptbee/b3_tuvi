@@ -92,6 +92,18 @@ function testInventory() {
         assert.ok(!rulesV2.some((rule) => rule.combination === name), name);
     });
     assert.strictEqual(inventory.unimplementedSupported, 0);
+    assert.strictEqual(inventory.publicEligible, 48);
+    const forbiddenIds = ['linh_xuong_da_vu', 'ban_khong_chiet_xi', 'tai_an_giao_tri', 'hoa_cai_cu_phu_the', 'luong_trung_thien_ma'];
+    for (const id of forbiddenIds) {
+        const entry = FORMULAS.find((item) => item.id === id);
+        assert.ok(entry, id);
+        assert.strictEqual(entry.namedPublicEligible, false, `${id} namedPublicEligible`);
+        assert.strictEqual(entry.publicEligible, false, `${id} publicEligible`);
+        const resolved = resolveRuntime(entry);
+        assert.strictEqual(resolved.publicInterpretationAllowed, false, `${id} publicInterpretationAllowed`);
+        const expectEvaluable = id === 'linh_xuong_da_vu' || id === 'hoa_cai_cu_phu_the';
+        assert.strictEqual(resolved.evaluable, expectEvaluable, `${id} evaluable`);
+    }
     console.log(`inventory ${JSON.stringify(inventory.byState)} public=${inventory.publicEligible} executable=${inventory.executable}`);
 }
 
@@ -298,12 +310,14 @@ function testLocAndSpecial() {
     linh.boxes[11].majorStars = ['Tham Lang (M)'];
     linh.boxes[5].goodStars = ['Văn Xương'];
     linh.boxes[5].badStars = ['Linh Tinh', 'Đà La'];
-    must(linh, 'Linh Xương Đà Vũ');
-    linh.boxes[5].majorStars = ['Vũ Khúc (V)', 'Thiên Cơ (M)'];
     miss(linh, 'Linh Xương Đà Vũ');
+    const linhHit = must(linh, 'Linh Xương Đà Vũ', { includeNonPublic: true });
+    assert.strictEqual(linhHit.publicInterpretationAllowed, false);
+    linh.boxes[5].majorStars = ['Vũ Khúc (V)', 'Thiên Cơ (M)'];
+    miss(linh, 'Linh Xương Đà Vũ', { includeNonPublic: true });
     linh.boxes[5].majorStars = ['Vũ Khúc (V)'];
     linh.boxes[11].majorStars = [];
-    miss(linh, 'Linh Xương Đà Vũ');
+    miss(linh, 'Linh Xương Đà Vũ', { includeNonPublic: true });
 
     const ly = chart(1);
     ly.boxes[1].badStars = ['Địa Không', 'Địa Kiếp'];
@@ -627,10 +641,12 @@ function testCounterexamples() {
     const hoa = chart(1);
     label(hoa, 5, 'PHU THÊ');
     hoa.boxes[5].goodStars = ['Hoa Cái'];
-    must(hoa, 'Hoa Cái Cư Phu Thê');
+    miss(hoa, 'Hoa Cái Cư Phu Thê');
+    const hoaHit = must(hoa, 'Hoa Cái Cư Phu Thê', { includeNonPublic: true });
+    assert.strictEqual(hoaHit.publicInterpretationAllowed, false);
     hoa.boxes[5].goodStars = [];
     hoa.boxes[1].badStars = ['Hóa Kỵ'];
-    miss(hoa, 'Hoa Cái Cư Phu Thê');
+    miss(hoa, 'Hoa Cái Cư Phu Thê', { includeNonPublic: true });
 
     const quanThan = chart(3);
     quanThan.boxes[3].majorStars = ['Tử Vi (M)'];
@@ -683,7 +699,10 @@ function testCoverageClosed() {
     const inventory = formulaInventory();
     const report = readFileSync(fileURLToPath(new URL('../../docs/archive/sprints/tuvi/sprint-9/SPRINT_9_FINAL_IMPLEMENTATION_REPORT.md', import.meta.url)), 'utf8');
     const spec = readFileSync(fileURLToPath(new URL('../../docs/archive/sprints/tuvi/sprint-9/SPRINT_9_FINAL_FORMULA_SPEC.md', import.meta.url)), 'utf8');
-    const line = `COUNTS active=${inventory.byState.ACTIVE} variant=${inventory.byState.VARIANT} internal_only=${inventory.byState.INTERNAL_ONLY} disabled=${inventory.byState.DISABLED} sum=${inventory.stateSum} public_default=${inventory.publicEligible} executable=${inventory.executable} variant_implementations=${inventory.variantImplementations} unimplemented_supported=${inventory.unimplementedSupported} rules_v2_rows=58 missing_rules=${inventory.missingRules.length}`;
+    // Sprint 9 historical ledger recorded public_default=50 before P6E-T001 quarantined 2 D-7 forbidden matchers (#21, #51).
+    assert.strictEqual(inventory.publicEligible, 48);
+    const archivedPublicDefault = inventory.publicEligible + 2;
+    const line = `COUNTS active=${inventory.byState.ACTIVE} variant=${inventory.byState.VARIANT} internal_only=${inventory.byState.INTERNAL_ONLY} disabled=${inventory.byState.DISABLED} sum=${inventory.stateSum} public_default=${archivedPublicDefault} executable=${inventory.executable} variant_implementations=${inventory.variantImplementations} unimplemented_supported=${inventory.unimplementedSupported} rules_v2_rows=58 missing_rules=${inventory.missingRules.length}`;
     assert.ok(report.includes(line), line);
     assert.strictEqual((report.match(/^\| \d+ \|/gm) || []).length, 63);
     assert.ok(spec.includes('s9-v1'));

@@ -227,7 +227,7 @@ try {
             const res = await post(route, body);
             const text = await res.text();
             if (res.status === 404) continue;
-            walk(JSON.parse(text), route);
+            walk(JSON.parse(text), route, route !== '/api/combinations/match');
         }
         for (const route of ['/api/combinations', '/api/health', '/api/numerology/profiles']) walk(await (await fetch(base + route)).json(), route, route !== '/api/combinations');
     }));

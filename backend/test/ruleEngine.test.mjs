@@ -189,10 +189,13 @@ function testPalaceFunctionAndMarkers() {
     const phu = blankChart(1);
     phu.boxes[5].cungName = 'PHU THÊ';
     phu.boxes[5].goodStars = ['Hoa Cái'];
-    assert.ok(hasName(phu, 'Hoa Cái Cư Phu Thê'));
+    assert.ok(!hasName(phu, 'Hoa Cái Cư Phu Thê'));
+    const hoaHit = matchCombinations(phu, catalog, { includeNonPublic: true }).find((item) => item.name === 'Hoa Cái Cư Phu Thê');
+    assert.ok(hoaHit);
+    assert.strictEqual(hoaHit.publicInterpretationAllowed, false);
     phu.boxes[5].goodStars = [];
     phu.boxes[1].badStars = ['Hóa Kỵ'];
-    assert.ok(!hasName(phu, 'Hoa Cái Cư Phu Thê'));
+    assert.ok(!matchCombinations(phu, catalog, { includeNonPublic: true }).some((item) => item.name === 'Hoa Cái Cư Phu Thê'));
 
     const vcd = blankChart(4);
     vcd.boxes[4].isTuan = true;
