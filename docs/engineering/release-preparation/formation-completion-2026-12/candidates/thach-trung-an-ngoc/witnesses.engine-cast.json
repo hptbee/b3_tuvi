@@ -33,22 +33,27 @@
       }
     },
     {
-      "witnessId": "COMBO_15-NEARMISS-1",
+      "witnessId": "COMBO_15-NEARMISS-2",
       "kind": "NEAR_MISS",
       "expectedMatch": false,
       "birthInput": {
         "day": 5,
-        "month": 1,
-        "year": 1970,
-        "hour": 0,
+        "month": 2,
+        "year": 1976,
+        "hour": 4,
         "gender": 1
       },
       "observed": {
         "menhBranch": "Tí",
-        "menhCuMon": false,
-        "thanBranch": "Tí",
+        "menhCuMon": true,
+        "thanBranch": "Thìn",
         "thanCuMon": false,
-        "tamHopTuHoa": []
+        "tamHopTuHoa": [
+          "hoa_khoa"
+        ],
+        "yearStem": "Bính",
+        "yearBranch": "Thìn",
+        "failedGate": "birth_stem_exclude_Binh_Mau"
       }
     },
     {

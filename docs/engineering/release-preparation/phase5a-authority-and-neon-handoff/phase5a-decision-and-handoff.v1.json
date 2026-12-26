@@ -66,7 +66,7 @@
     "phase4ReassessmentPath": "docs/engineering/release-preparation/phase4-deep-star-palace-reassessment/phase4-derived-cell-reassessment.v1.json",
     "phase4ReassessmentSha256": "d2b8828834fe8c87f0e620993a603e6d6bdfe59c7780158068131ea2592795cd",
     "scope006ProposalPath": "docs/engineering/release-preparation/formation-completion-2026-12/scope-006-proposal/scope-006-proposal.v1.json",
-    "scope006ProposalSha256": "8103ab1ce77457b7c6d9fcf24e16075a88fef4ceb80c4326b0ed874b3195bf4e",
+    "scope006ProposalSha256": "93be8850878af9f28764ff41a9e5e70e751a5a8e7282df0e761f53183fa67f75",
     "pr1097CensusEffect": {
       "prePr1097FailingOrTimedOutSuites": 39,
       "postPr1097ResolvedSuites": [
@@ -916,7 +916,7 @@
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
       "definitionDigestV1": "177824e88fa6a2cdda0eb4faf9a56f504e7cc9a7d07efbb14e18afd9c378cd98",
       "passageDigest": "26a631c3d11dd465a14ff3d6f69c6065013372952446154e721cb84444fb8aa2",
-      "candidateDigest": "c49207d0a25d96d395b109e1f90f299406ea624eb75a043f9fd5c99a09efd691",
+      "candidateDigest": "c3b282eb3ed11f27734e4c78ec0bcce3fee7dc84f8986eb722bc9f5a0ca3a2a9",
       "disposition": "REQUIRES_IMPLEMENTATION_FIX",
       "secondaryTags": [
         "REQUIRES_EDITORIAL_REVISION",
@@ -1147,7 +1147,7 @@
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
       "definitionDigestV1": "7ea6932d27030915498f5b8f23c040cb7932e9ca157d13263d073c96b20644c0",
       "passageDigest": "af9caec2818b352fa23f4da4f274490c2ec2191872b4b908d67bb317ce35a69b",
-      "candidateDigest": "fe95ba94659877e407ad44ba84238fd3d2b4713bc4d07bd8185f4a11030a47e1",
+      "candidateDigest": "48ba20066dce31c1149a9081133816a93dcc32754493de23402ca09a7395f0dd",
       "disposition": "REQUIRES_IMPLEMENTATION_FIX",
       "secondaryTags": [
         "REQUIRES_EDITORIAL_REVISION",
@@ -1268,7 +1268,7 @@
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
       "definitionDigestV1": "923dd2c708917583a3ea3bcafb655c80c82463586b26d9755cca7cd7cce3a7c5",
       "passageDigest": "16fa41e624fffd77ea0d2c926d86f45dec3cbc4214bfb72a6141417891925562",
-      "candidateDigest": "ed49bb542e42fe1e792283a1feb72692c1c20444ed7b7af78fe4cb9f92329049",
+      "candidateDigest": "7695eaf21d6894239e326aea97434029a74787f9f5c1ff715680422f496ad5e8",
       "disposition": "REQUIRES_OWNER_DECISION",
       "secondaryTags": [
         "REQUIRES_IMPLEMENTATION_FIX"
@@ -1503,7 +1503,7 @@
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
       "definitionDigestV1": "4739e1f3d6906238948d11a3368ad71cba51696c19774d9c8850b61d288f26f3",
       "passageDigest": "5b60ded0d2f869654cec537b6b12257e69a851c425efa407a01ceec878cbdee3",
-      "candidateDigest": "4e28784c0b9747ba7dd2a1c5b6c2e7ee5274ec321b71d0880f27107972a598d0",
+      "candidateDigest": "f7b9474b123205d95593d9db419c0902fa07463464dda07d0f4d66d6d492be2a",
       "disposition": "REQUIRES_IMPLEMENTATION_FIX",
       "secondaryTags": [
         "REQUIRES_OWNER_DECISION",
@@ -1533,7 +1533,7 @@
       "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
       "definitionDigestV1": "fcdcabad9fd33a0fbd89d8e90dc1ee22c929fff001ec6e39417e4bb05dd78a5a",
       "passageDigest": "f89951e7c107142f30daa6778836b2c64da6bdfeb3ba5e977234c8c380f94bad",
-      "candidateDigest": "d1cebb6d2bad0ce8c8e6505a0419b659f5adb352ca740c21b1e6b2a5857615a7",
+      "candidateDigest": "c0ad26c90d2a10faaad77d33db39495d5b14df6ad0f1062c89251ff8c606f329",
       "disposition": "REQUIRES_IMPLEMENTATION_FIX",
       "secondaryTags": [
         "REQUIRES_OWNER_DECISION",
@@ -1608,5 +1608,5 @@
       "promotableWithoutNewDomainOrExternalGate": 0
     }
   },
-  "packageSha256": "d6d69c68eb0a5627bb1fcea4f29d4ad48c64dc259026737543ff03816174dd49"
+  "packageSha256": "5747347988a4fbcd9df94b9a365ecfac8ca6a3b10484a8740641a1fae863514e"
 }

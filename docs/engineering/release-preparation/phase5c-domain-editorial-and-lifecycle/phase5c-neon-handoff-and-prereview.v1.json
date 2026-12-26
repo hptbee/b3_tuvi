@@ -124,10 +124,10 @@
       "unitId": "P3:formation:nhat_nguyet_giap_tai:1",
       "candidateId": "RF-P1-W1-dingfu-02",
       "packagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/nhat-nguyet-giap-tai/candidate.authored.json",
-      "candidatePackageSha256": "c76a3b60701f5dd7673f4cd4a6d75adf8a3d938b379419dea8a6bfbaf4dc1940",
+      "candidatePackageSha256": "81060408ab68d799e033068d409da174f319a09753d9892bf9aa059acc8594ff",
       "definitionDigestV1": "923dd2c708917583a3ea3bcafb655c80c82463586b26d9755cca7cd7cce3a7c5",
       "beforeCandidateDigest": "f155040155126e90dff71aba53bc97b0e8de94a6bccdf91b740588c56515fad0",
-      "afterCandidateDigest": "ed49bb542e42fe1e792283a1feb72692c1c20444ed7b7af78fe4cb9f92329049",
+      "afterCandidateDigest": "7695eaf21d6894239e326aea97434029a74787f9f5c1ff715680422f496ad5e8",
       "editorialVersion": "p3-w1-dingfu-02-nhat-nguyet-giap-tai-vi/3",
       "newPhase5CDisposition": "REQUIRES_OWNER_DECISION",
       "defectFixed": "Fixed Cot Tuy Phu -> Thai Vi Phu attribution, pinned W1-TAIWEI-G-210 & W1-TONGYUAN-H-53, aligned ['menh','tai_bach'] anchors, disclosed open gia cat dieu."
@@ -152,9 +152,9 @@
       "unitId": "P3:formation:thach_trung_an_ngoc:1",
       "candidateId": "RF-P1-combo_15",
       "packagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/thach-trung-an-ngoc/candidate.authored.json",
-      "candidatePackageSha256": "e6eaa369e136ac7c05acc5119e852f824b555f29f12ed227b24896bb9fc8e5f9",
+      "candidatePackageSha256": "60fcd349548ed1eb74d5b4f92f21342990a49285ea1f7cea001ca7d0ed8f0e74",
       "definitionDigestV1": "177824e88fa6a2cdda0eb4faf9a56f504e7cc9a7d07efbb14e18afd9c378cd98",
-      "afterCandidateDigest": "c49207d0a25d96d395b109e1f90f299406ea624eb75a043f9fd5c99a09efd691",
+      "afterCandidateDigest": "c3b282eb3ed11f27734e4c78ec0bcce3fee7dc84f8986eb722bc9f5a0ca3a2a9",
       "editorialVersion": "p3-w1-combo-15-thach-trung-an-ngoc-vi/2",
       "newPhase5CDisposition": "REQUIRES_IMPLEMENTATION_FIX",
       "defectFixed": "Aligned Menh/Than disjuncts, removed unsupported malefic+HoaKy exclusion, pinned W1-TONGYUAN-E-77, and reconciled canonical /2 digest."
@@ -165,9 +165,9 @@
       "unitId": "P3:formation:nhat_nguyet_giap_menh:1",
       "candidateId": "RF-P1-W1-dinggui-01",
       "packagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/nhat-nguyet-giap-menh/candidate.authored.json",
-      "candidatePackageSha256": "e540bccfc4abf1eb3f854976a88470cf2b03ce36ae2e66bf8f98b10c5e82199f",
+      "candidatePackageSha256": "6caaa90b3070b7834c55f924b6572bb9c29aa247d516726587e48b46fe7c7bac",
       "definitionDigestV1": "7ea6932d27030915498f5b8f23c040cb7932e9ca157d13263d073c96b20644c0",
-      "afterCandidateDigest": "fe95ba94659877e407ad44ba84238fd3d2b4713bc4d07bd8185f4a11030a47e1",
+      "afterCandidateDigest": "48ba20066dce31c1149a9081133816a93dcc32754493de23402ca09a7395f0dd",
       "editorialVersion": "p3-w1-dinggui-01-nhat-nguyet-giap-menh-vi/2",
       "newPhase5CDisposition": "REQUIRES_IMPLEMENTATION_FIX",
       "defectFixed": "Aligned ['menh','than'] anchors, removed hardcoded 7-star Cat Tinh substitution under S6-D2P7-PREFACE, pinned W1-GUSUI-F-33-36 & W1-TONGYUAN-D-137."
@@ -194,9 +194,9 @@
       "unitId": "P3:formation:khong_kiep_giap_menh:1",
       "candidateId": "W4-W1-combo_57",
       "packagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates-wave4/khong-kiep-giap-menh/candidate.authored.json",
-      "candidatePackageSha256": "72bd095669500285a490095b3f42f27b9b16735fc8056a9a0f9361f5a8e0603f",
+      "candidatePackageSha256": "6b2f83ef0e9b01c7c5dc3810b49203fb8ec084d8715886f29322e16c52720f36",
       "definitionDigestV1": "4739e1f3d6906238948d11a3368ad71cba51696c19774d9c8850b61d288f26f3",
-      "afterCandidateDigest": "4e28784c0b9747ba7dd2a1c5b6c2e7ee5274ec321b71d0880f27107972a598d0",
+      "afterCandidateDigest": "f7b9474b123205d95593d9db419c0902fa07463464dda07d0f4d66d6d492be2a",
       "editorialVersion": "p3-w4-w1-combo-57-khong-kiep-giap-menh-vi/2",
       "newPhase5CDisposition": "REQUIRES_IMPLEMENTATION_FIX"
     },
@@ -207,9 +207,9 @@
       "unitId": "P3:formation:kinh_da_giap_menh:1",
       "candidateId": "W4-W1-combo_58",
       "packagePath": "docs/engineering/release-preparation/formation-completion-2026-12/candidates-wave4/kinh-da-giap-menh/candidate.authored.json",
-      "candidatePackageSha256": "2fb0b8dfbfeabd72b066d19240be3f977896bb885ab9df77bd9d4159d620c832",
+      "candidatePackageSha256": "b45c8965cd83cbae2f39619e5271434c45bbbd2e89ea6e04586d406ce0117fc9",
       "definitionDigestV1": "fcdcabad9fd33a0fbd89d8e90dc1ee22c929fff001ec6e39417e4bb05dd78a5a",
-      "afterCandidateDigest": "d1cebb6d2bad0ce8c8e6505a0419b659f5adb352ca740c21b1e6b2a5857615a7",
+      "afterCandidateDigest": "c0ad26c90d2a10faaad77d33db39495d5b14df6ad0f1062c89251ff8c606f329",
       "editorialVersion": "p3-w4-w1-combo-58-kinh-da-giap-menh-vi/2",
       "newPhase5CDisposition": "REQUIRES_IMPLEMENTATION_FIX"
     }
@@ -226,7 +226,7 @@
   },
   "lifecycle12SummaryRef": {
     "path": "docs/engineering/release-preparation/phase5c-domain-editorial-and-lifecycle/lifecycle-deep-semantics.v1.json",
-    "sha256": "0a3ac5bc30adf7c5e8aad13577385e8edeaeb34c7886b820ab924532d64fb29f",
+    "sha256": "ee7bae61fc1bcca0aca9be431486b50f60c232ce75f432f436f34facec9effc6",
     "formationsCovered": 12
   },
   "stagedScope006Dir": "docs/planning/adoption/staged-scope-006",
@@ -762,7 +762,7 @@
       "evidenceAndDigests": [
         {
           "path": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/nhat-nguyet-giap-tai/candidate.authored.json",
-          "sha256": "c76a3b60701f5dd7673f4cd4a6d75adf8a3d938b379419dea8a6bfbaf4dc1940"
+          "sha256": "81060408ab68d799e033068d409da174f319a09753d9892bf9aa059acc8594ff"
         },
         {
           "path": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/minh-loc-am-loc/candidate.authored.json",
@@ -770,7 +770,7 @@
         },
         {
           "path": "docs/engineering/release-preparation/formation-completion-2026-12/candidates/thach-trung-an-ngoc/candidate.authored.json",
-          "sha256": "e6eaa369e136ac7c05acc5119e852f824b555f29f12ed227b24896bb9fc8e5f9"
+          "sha256": "60fcd349548ed1eb74d5b4f92f21342990a49285ea1f7cea001ca7d0ed8f0e74"
         },
         {
           "path": "docs/engineering/release-preparation/formation-completion-2026-12/candidates-wave4/nhat-nguyet-tinh-minh/candidate.authored.json",

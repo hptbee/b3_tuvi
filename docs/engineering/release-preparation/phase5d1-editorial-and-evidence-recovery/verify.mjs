@@ -61,8 +61,8 @@ const CANONICAL_WS2_WITNESS_CONTRACTS = Object.freeze({
   'W-F5S1-UNR-NOW-FUTURE-NEG-ZERO-SAT': Object.freeze({ role: 'UNRESOLVED_NOW_FUTURE_NEGATIVE_CONTROL', gender: 1, tuViInMenh: true, expectedFrozenCore: 'UNRESOLVED', expectedF5S1Core: 'UNRESOLVED', expectedPostErshaRuling: 'DOES_NOT_APPLY' }),
 });
 
-// Independently locked supported 7-file repo snapshots (P5D1-R2) — prevents repinned manifest bypass.
-const CANONICAL_SUPPORTED_SNAPSHOT_FILES = Object.freeze({
+// Independently locked supported 7-file repo snapshots (P5D1-R2 + POST_PHASE6A) — prevents repinned manifest bypass.
+export const CANONICAL_SUPPORTED_SNAPSHOT_FILES = Object.freeze({
   ORIGIN_MAIN: Object.freeze({
     'docs/engineering/release-preparation/phase4-deep-star-palace-reassessment/phase4-derived-cell-reassessment.v1.json': '0072d98c66cddf63a1d3e08d448b552dbc1f6f2bda956232fc5d4ce706ca7589',
     'backend/src/knowledge/v3Release/v3-release.v1.json': '2164e9a5058dac127b73be801241df2ca9e9795375b0f8d6af827ff032ddbec8',
@@ -81,7 +81,65 @@ const CANONICAL_SUPPORTED_SNAPSHOT_FILES = Object.freeze({
     'backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js': 'fc8d61e9bb41226672883960b741b1aacf0f3c56c7343015c4285b84676a86cb',
     'backend/private/formationsV3Ext/declarativePhaseCatalog.js': '12a721011af77ad687f0e9d833fbcb44a2f842206344398eeb10cf4ecc8f0118',
   }),
+  POST_PHASE6A: Object.freeze({
+    'docs/engineering/release-preparation/phase4-deep-star-palace-reassessment/phase4-derived-cell-reassessment.v1.json': 'd2b8828834fe8c87f0e620993a603e6d6bdfe59c7780158068131ea2592795cd',
+    'backend/src/knowledge/v3Release/v3-release.v1.json': 'b4faf5b7a1526a962e28d309c5f506c9c5562db6760fa92a892e602ca77a6b90',
+    'backend/src/knowledge/semantics/formationsV3/lifecycleEngine.js': '2a7d1a74352d5d116485736a557f73a6c2dbbfbf488a30099b99b7b5c6d91e3b',
+    'backend/src/knowledge/semantics/formationsV3/formationLifecycleMetadata.js': 'b3fd39c405efd51a80fbd1311803b1172374a5136dcbd99e15b7bf884ba4d8fd',
+    'backend/src/knowledge/semantics/formationsV3/scope006FormationReadiness.js': '55518bdda23a7b31b76286ae7e94c3eb83d2774bd111296fe871863515947c21',
+    'backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js': '7cfb109f1f7127caf7db3bba72f1a63fdc2f3b1097a0db3749917368b5bbc39a',
+    'backend/private/formationsV3Ext/declarativePhaseCatalog.js': 'e0dbb7b1af0fdaf2b7ca42a50624582c3022501db8231f75eff00eefaac46e44',
+  }),
 });
+
+// Independently locked POST_PHASE6A F13 expectation overrides (applied ONLY when all 7 repo files match POST_PHASE6A).
+// Keeps all PR #1109 historical JSON artifacts and packageSha256 byte-for-byte immutable while enforcing
+// exact Q-19.5 breaker semantics wired on FD-V11A and FD-V38A/B in Phase 6A (PR #1113).
+export const CANONICAL_POST_PHASE6A_F13_OVERRIDES = Object.freeze({
+  'ADV-CE-01': Object.freeze({
+    directLookupFound: true,
+    resolvedDefinitionId: 'FD-V38A',
+    expectedAnchors: Object.freeze(['menh', 'quan_loc']),
+    expectedLifecycleState: 'NOT_APPLICABLE',
+    requiredMissingPredicates: Object.freeze(['FD-V38A:breaker_q19_5:UNRESOLVED']),
+  }),
+  'ADV-CE-10': Object.freeze({
+    directLookupFound: true,
+    resolvedDefinitionId: 'FD-V11A',
+    expectedAnchors: Object.freeze(['menh', 'quan_loc']),
+    expectedLifecycleState: 'NOT_APPLICABLE',
+    requiredMissingPredicates: Object.freeze(['FD-V11A:breaker_q19_5:UNRESOLVED']),
+  }),
+  'ADV-CE-11': Object.freeze({
+    directLookupFound: true,
+    resolvedDefinitionId: 'FD-V11A',
+    expectedAnchors: Object.freeze(['menh', 'quan_loc']),
+    expectedLifecycleState: 'EXPLICITLY_UNRESOLVED',
+    requiredMissingPredicates: Object.freeze(['FD-V11A:breaker_q19_5:UNRESOLVED']),
+  }),
+});
+
+export function isTrackedLifecyclePredicate(pred) {
+  return (
+    typeof pred === 'string' &&
+    (pred.startsWith('combo_19:breaker_companion_q3_t1_ma') ||
+      pred.startsWith('FD-V05A:breaker_q19_5') ||
+      pred.startsWith('FD-V11A:breaker_q19_5') ||
+      pred.startsWith('FD-V38A:breaker_q19_5') ||
+      pred.startsWith('FD-V38B:breaker_q19_5'))
+  );
+}
+
+export function resolveWs5Expectation(entry, snapshotId) {
+  if (!Object.hasOwn(CANONICAL_SUPPORTED_SNAPSHOT_FILES, snapshotId)) return null;
+  const baseSnapshotId = snapshotId === 'POST_PHASE6A' ? 'POST_PR1108' : snapshotId;
+  const baseExp = entry?.expectationsBySnapshot?.[baseSnapshotId];
+  if (!baseExp) return null;
+  if (snapshotId === 'POST_PHASE6A' && Object.hasOwn(CANONICAL_POST_PHASE6A_F13_OVERRIDES, entry.id)) {
+    return CANONICAL_POST_PHASE6A_F13_OVERRIDES[entry.id];
+  }
+  return baseExp;
+}
 
 // Independently locked F13 witness contracts (P5D1-R2) — cannot be bypassed by repinning manifest + ws5 JSONs alone.
 const CANONICAL_F13_CONTRACTS = Object.freeze({
@@ -114,6 +172,60 @@ const CANONICAL_F13_CONTRACTS = Object.freeze({
     POST_PR1108: Object.freeze({ directLookupFound: true, resolvedDefinitionId: 'W3-W1-COMBO_58', expectedAnchors: Object.freeze(['menh']), expectedLifecycleState: 'EXPLICITLY_UNRESOLVED', requiredMissingPredicates: Object.freeze([]) }),
   }),
 });
+
+const LIFECYCLE_DEEP_SEMANTICS_REL =
+  'docs/engineering/release-preparation/phase5c-domain-editorial-and-lifecycle/lifecycle-deep-semantics.v1.json';
+
+// Independently locked pre-BUG-4 target LF SHA-256s (9 canonical targets: 8 JSON + 1 Markdown).
+// Prevents repinning targetBeforeLfSha256 in bug4-source-attribution-remediation.v1.json.
+export const CANONICAL_PRE_BUG4_TARGET_SHAS = Object.freeze({
+  'docs/engineering/release-preparation/formation-completion-2026-12/candidates/thach-trung-an-ngoc/candidate.authored.json':
+    'e6eaa369e136ac7c05acc5119e852f824b555f29f12ed227b24896bb9fc8e5f9',
+  'docs/engineering/release-preparation/formation-completion-2026-12/candidates/thach-trung-an-ngoc/witnesses.engine-cast.json':
+    '7ca87fb8ec6fd0fc90c4054cee3ef01bbc2a356c1476dd93116fa741afd0162e',
+  'docs/engineering/release-preparation/formation-completion-2026-12/candidates/nhat-nguyet-giap-menh/candidate.authored.json':
+    'e540bccfc4abf1eb3f854976a88470cf2b03ce36ae2e66bf8f98b10c5e82199f',
+  'docs/engineering/release-preparation/formation-completion-2026-12/candidates-wave4/khong-kiep-giap-menh/candidate.authored.json':
+    '72bd095669500285a490095b3f42f27b9b16735fc8056a9a0f9361f5a8e0603f',
+  'docs/engineering/release-preparation/formation-completion-2026-12/candidates-wave4/kinh-da-giap-menh/candidate.authored.json':
+    '2fb0b8dfbfeabd72b066d19240be3f977896bb885ab9df77bd9d4159d620c832',
+  'docs/engineering/release-preparation/formation-completion-2026-12/candidates/nhat-nguyet-giap-tai/candidate.authored.json':
+    'c76a3b60701f5dd7673f4cd4a6d75adf8a3d938b379419dea8a6bfbaf4dc1940',
+  'docs/engineering/release-preparation/formation-completion-2026-12/bucket-c-blocker-closure-plan/bucket-c-blocker-closure-plan.v1.json':
+    '1fab188aacc4e21c0420cd3eb2e9a718462bfdfe2013609ec459a4536ed31c44',
+  'docs/engineering/release-preparation/phase5c-domain-editorial-and-lifecycle/lifecycle-deep-semantics.v1.json':
+    '0a3ac5bc30adf7c5e8aad13577385e8edeaeb34c7886b820ab924532d64fb29f',
+  'docs/engineering/release-preparation/formation-completion-2026-12/bucket-c-blocker-closure-plan/README.md':
+    '1a063f6a47b512202d63cfe3a386f4598185b2c67e133718579bc70fe1beb627',
+});
+
+// Independently locked post-BUG-4 target LF SHA-256s (9 canonical targets: 8 JSON + 1 Markdown).
+// Enables atomic dual-state verification (PRE_BUG4_STAGED vs POST_BUG4_APPLIED) while keeping
+// all historical PR #1109 JSON artifacts and packageSha256 byte-for-byte immutable.
+export const CANONICAL_POST_BUG4_TARGET_SHAS = Object.freeze({
+  'docs/engineering/release-preparation/formation-completion-2026-12/candidates/thach-trung-an-ngoc/candidate.authored.json':
+    '60fcd349548ed1eb74d5b4f92f21342990a49285ea1f7cea001ca7d0ed8f0e74',
+  'docs/engineering/release-preparation/formation-completion-2026-12/candidates/thach-trung-an-ngoc/witnesses.engine-cast.json':
+    '637893826f539a8b76802d237b7fcc28aedd42d54e97232b27e87edf0fd290bc',
+  'docs/engineering/release-preparation/formation-completion-2026-12/candidates/nhat-nguyet-giap-menh/candidate.authored.json':
+    '6caaa90b3070b7834c55f924b6572bb9c29aa247d516726587e48b46fe7c7bac',
+  'docs/engineering/release-preparation/formation-completion-2026-12/candidates-wave4/khong-kiep-giap-menh/candidate.authored.json':
+    '6b2f83ef0e9b01c7c5dc3810b49203fb8ec084d8715886f29322e16c52720f36',
+  'docs/engineering/release-preparation/formation-completion-2026-12/candidates-wave4/kinh-da-giap-menh/candidate.authored.json':
+    'b45c8965cd83cbae2f39619e5271434c45bbbd2e89ea6e04586d406ce0117fc9',
+  'docs/engineering/release-preparation/formation-completion-2026-12/candidates/nhat-nguyet-giap-tai/candidate.authored.json':
+    '81060408ab68d799e033068d409da174f319a09753d9892bf9aa059acc8594ff',
+  'docs/engineering/release-preparation/formation-completion-2026-12/bucket-c-blocker-closure-plan/bucket-c-blocker-closure-plan.v1.json':
+    '8b2ee3814aa110bfe5bc81db13a602c7b8a5caf5c0564c9a3c6619f4137d02a4',
+  'docs/engineering/release-preparation/phase5c-domain-editorial-and-lifecycle/lifecycle-deep-semantics.v1.json':
+    'ee7bae61fc1bcca0aca9be431486b50f60c232ce75f432f436f34facec9effc6',
+  'docs/engineering/release-preparation/formation-completion-2026-12/bucket-c-blocker-closure-plan/README.md':
+    '917bc3cbabd2e01cc91b6da054c317f733fc307de021fad60c315be4d7fc3abd',
+});
+
+// Independently locked canonical SHA-256 of lifecycle-deep-semantics.v1.json excluding ONLY /entries/8/phaCach/rule.
+export const CANONICAL_LIFECYCLE_DEEP_SEMANTICS_SLICE_SHA256 =
+  '652af93d400187f2adf226b27eb452d43fc487c73f9c7a16d0ac62feebe0504a';
 
 const REQUIRED_README_GOVERNANCE_LOCKS = Object.freeze([
   'status: "INERT"',
@@ -311,28 +423,136 @@ function tptcStarsOf(chart, starSet) {
     .sort();
 }
 
-function resolveRepoSnapshot(readRootText, supportedRepoSnapshots) {
-  const snaps = Object.values(supportedRepoSnapshots || {});
-  if (snaps.length !== 2) throw new Error('MANIFEST_SNAPSHOT_COUNT_INVALID');
+function resolveJsonPointer(doc, pointer) {
+  if (typeof pointer !== 'string' || !pointer.startsWith('/')) {
+    throw new Error(`BUG4_INVALID_JSON_POINTER:${String(pointer)}`);
+  }
+  const parts = pointer.slice(1).split('/').map((seg) => seg.replace(/~1/g, '/').replace(/~0/g, '~'));
+  let cur = doc;
+  for (const part of parts) {
+    if (Array.isArray(cur)) {
+      if (!/^(?:0|[1-9][0-9]*)$/.test(part)) throw new Error(`BUG4_INVALID_JSON_POINTER:${pointer}`);
+      const idx = Number(part);
+      if (idx < 0 || idx >= cur.length) throw new Error(`BUG4_INVALID_JSON_POINTER:${pointer}`);
+      cur = cur[idx];
+    } else if (cur && typeof cur === 'object' && Object.hasOwn(cur, part)) {
+      cur = cur[part];
+    } else {
+      throw new Error(`BUG4_INVALID_JSON_POINTER:${pointer}`);
+    }
+  }
+  return cur;
+}
+
+export function lifecycleDeepSemanticsSliceSha256(doc) {
+  if (!Array.isArray(doc?.entries) || !doc.entries[8]?.phaCach || typeof doc.entries[8].phaCach.rule !== 'string') {
+    throw new Error('BUG4_LIFECYCLE_SEMANTIC_SLICE_SCHEMA_INVALID');
+  }
+  const clone = structuredClone(doc);
+  delete clone.entries[8].phaCach.rule;
+  return canonicalSha256(clone);
+}
+
+function resolveBug4State(readRootText, bug4) {
+  const canonicalPaths = Object.keys(CANONICAL_POST_BUG4_TARGET_SHAS).sort();
+  const stagedTargets = [
+    ...(bug4?.stagedFilePatches || []).map((p) => ({ targetPath: p.targetPath, preSha: p.targetBeforeLfSha256 })),
+    ...(bug4?.extraMarkdownCorrection
+      ? [{ targetPath: bug4.extraMarkdownCorrection.targetPath, preSha: bug4.extraMarkdownCorrection.targetBeforeLfSha256 }]
+      : []),
+  ];
+  const stagedPaths = stagedTargets.map((t) => t.targetPath).sort();
+  if (stagedTargets.length !== 9 || JSON.stringify(stagedPaths) !== JSON.stringify(canonicalPaths)) {
+    throw new Error(`BUG4_TARGET_SET_INVALID:${stagedTargets.length}`);
+  }
+  for (const { targetPath, preSha } of stagedTargets) {
+    if (preSha !== CANONICAL_PRE_BUG4_TARGET_SHAS[targetPath]) {
+      throw new Error(`BUG4_PRE_TARGET_SHA_TAMPERED:${targetPath}`);
+    }
+  }
+  const lcDoc = JSON.parse(readRootText(LIFECYCLE_DEEP_SEMANTICS_REL));
+  if (lifecycleDeepSemanticsSliceSha256(lcDoc) !== CANONICAL_LIFECYCLE_DEEP_SEMANTICS_SLICE_SHA256) {
+    throw new Error(`BUG4_LIFECYCLE_SEMANTIC_SLICE_DRIFT:${LIFECYCLE_DEEP_SEMANTICS_REL}`);
+  }
+  let preCount = 0;
+  let postCount = 0;
+  for (const { targetPath, preSha } of stagedTargets) {
+    const actual = sha256Lf(readRootText(targetPath));
+    const postSha = CANONICAL_POST_BUG4_TARGET_SHAS[targetPath];
+    if (actual === preSha) preCount += 1;
+    if (actual === postSha) postCount += 1;
+  }
+  if (preCount === 9 && postCount === 0) return 'PRE_BUG4_STAGED';
+  if (postCount === 9 && preCount === 0) return 'POST_BUG4_APPLIED';
+  throw new Error(`BUG4_MIXED_OR_UNSUPPORTED_STATE:pre=${preCount}/9:post=${postCount}/9`);
+}
+
+function assertBug4PostPatchInvariants(patched, targetPath) {
+  if (JSON.stringify(patched).includes('Thông Huyền Phú')) {
+    throw new Error(`BUG4_LEFTOVER_THONG_HUYEN:${targetPath}`);
+  }
+  if (targetPath.includes('thach-trung-an-ngoc/candidate.authored.json')) {
+    const attrMap = patched.candidates[0].sentenceMap.find((x) => x.field === 'attributionVi');
+    if (!attrMap?.sourceIds?.includes('W1-TONGYUAN-E-77')) throw new Error('BUG4_COMBO15_MISSING_E77_SENTENCEMAP');
+  }
+  if (targetPath.includes('thach-trung-an-ngoc/witnesses.engine-cast.json')) {
+    const ids = patched.witnesses.map((w) => w.witnessId);
+    const casts = patched.witnesses.map((w) => canonicalJson(w.birthInput));
+    if (new Set(ids).size !== ids.length || new Set(casts).size !== casts.length) {
+      throw new Error('BUG4_COMBO15_WITNESS_STILL_DUPLICATE');
+    }
+    for (const w of patched.witnesses) assertValidBirthCast(w.birthInput, `bug4:${w.witnessId}`);
+  }
+  if (targetPath.includes('nhat-nguyet-giap-tai/candidate.authored.json')) {
+    if (!patched.sources.some((s) => s.id === 'W1-TONGYUAN-D-137')) throw new Error('BUG4_DINGFU02_MISSING_D137_SOURCE');
+    const excMap = patched.candidates[0].sentenceMap.find((x) => x.field === 'exclusionVi');
+    if (!excMap?.sourceIds?.includes('W1-TONGYUAN-D-137')) throw new Error('BUG4_DINGFU02_MISSING_D137_SENTENCEMAP');
+  }
+  if (patched.candidates?.[0]?.editorial) {
+    const ed = patched.candidates[0].editorial;
+    if (Array.isArray(patched.candidates[0].sentenceMap)) {
+      for (const sm of patched.candidates[0].sentenceMap) {
+        if (typeof sm.field !== 'string' || !(sm.field in ed)) {
+          throw new Error(`BUG4_SENTENCEMAP_FIELD_MISSING:${targetPath}:${sm.field}`);
+        }
+        if (sm.sha256 !== canonicalSha256(ed[sm.field])) {
+          throw new Error(`BUG4_SENTENCEMAP_SHA_MISMATCH:${targetPath}:${sm.field}`);
+        }
+      }
+    }
+    if (rightsWordingIn({ ...ed, sourceExplanationVi: [ed.detailVi, ed.attributionVi].filter(Boolean).join('\n') })) {
+      throw new Error(`BUG4_RIGHTS_WORDING_HIT:${targetPath}`);
+    }
+    for (const [k, v] of Object.entries(ed)) {
+      const s = Array.isArray(v) ? v.join('\n') : String(v ?? '');
+      if (HAN_RE.test(s)) throw new Error(`BUG4_HAN_IN_EDITORIAL:${targetPath}:${k}`);
+      if (personalPredictionHits(s).length > 0) throw new Error(`BUG4_PREDICTION_HIT:${targetPath}:${k}`);
+    }
+  }
+}
+
+export function resolveRepoSnapshotFromHashes(actualByPath, supportedRepoSnapshots) {
+  const manifestSnaps = Object.values(supportedRepoSnapshots || {});
+  if (manifestSnaps.length !== 2) throw new Error('MANIFEST_SNAPSHOT_COUNT_INVALID');
   for (const snapId of ['ORIGIN_MAIN', 'POST_PR1108']) {
     const manifestFiles = supportedRepoSnapshots?.[snapId]?.files;
     if (!manifestFiles || canonicalJson(manifestFiles) !== canonicalJson(CANONICAL_SUPPORTED_SNAPSHOT_FILES[snapId])) {
       throw new Error(`MANIFEST_SNAPSHOT_TAMPERED:${snapId}`);
     }
   }
-  const fileSet = new Set(Object.keys(snaps[0].files || {}));
+  const fileSet = new Set(Object.keys(CANONICAL_SUPPORTED_SNAPSHOT_FILES.ORIGIN_MAIN));
   if (fileSet.size !== 7) throw new Error('MANIFEST_SNAPSHOT_FILESET_INVALID');
-  const actualByPath = {};
-  for (const rel of fileSet) {
-    actualByPath[rel] = sha256Lf(readRootText(rel));
-  }
+  const snaps = [
+    ...manifestSnaps,
+    { snapshotId: 'POST_PHASE6A', files: CANONICAL_SUPPORTED_SNAPSHOT_FILES.POST_PHASE6A },
+  ];
   const matched = [];
   for (const snap of snaps) {
     const keys = Object.keys(snap.files || {});
     if (keys.length !== fileSet.size || keys.some((k) => !fileSet.has(k))) {
       throw new Error(`MANIFEST_SNAPSHOT_SCHEMA_INVALID:${snap.snapshotId}`);
     }
-    if (keys.every((k) => actualByPath[k] === snap.files[k])) {
+    if (keys.every((k) => actualByPath?.[k] === snap.files[k])) {
       matched.push(snap);
     }
   }
@@ -340,6 +560,15 @@ function resolveRepoSnapshot(readRootText, supportedRepoSnapshots) {
     throw new Error(`MIXED_OR_UNSUPPORTED_REPO_SNAPSHOT:matched=${matched.length}`);
   }
   return matched[0];
+}
+
+function resolveRepoSnapshot(readRootText, supportedRepoSnapshots) {
+  const fileSet = Object.keys(CANONICAL_SUPPORTED_SNAPSHOT_FILES.ORIGIN_MAIN);
+  const actualByPath = {};
+  for (const rel of fileSet) {
+    actualByPath[rel] = sha256Lf(readRootText(rel));
+  }
+  return resolveRepoSnapshotFromHashes(actualByPath, supportedRepoSnapshots);
 }
 
 export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsRuntime = DEFAULT_FORMATIONS_RUNTIME } = {}) {
@@ -408,12 +637,19 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
   for (const [name, actual] of Object.entries(expectedPins)) {
     if (pins[name] !== actual) throw new Error(`ARTIFACT_PIN_MISMATCH:${name}`);
   }
+  const bug4State = resolveBug4State(readRootText, bug4Wrap.data);
+  const lcBeforeSha = bug4Wrap.data.stagedFilePatches.find((p) => p.targetPath === LIFECYCLE_DEEP_SEMANTICS_REL)?.targetBeforeLfSha256;
   for (const input of manifestWrap.data.pinnedRepoInputs) {
     const rawInputText = readRootText(input.path);
     const actual = sha256Lf(rawInputText);
     const matchesPrimary = actual === input.lfSha256;
     const matchesPostPr1108 = typeof input.postPr1108LfSha256 === 'string' && actual === input.postPr1108LfSha256;
-    if (!matchesPrimary && !matchesPostPr1108) throw new Error(`REPO_INPUT_DRIFT:${input.path}`);
+    const matchesPostBug4 =
+      input.path === LIFECYCLE_DEEP_SEMANTICS_REL &&
+      bug4State === 'POST_BUG4_APPLIED' &&
+      input.lfSha256 === lcBeforeSha &&
+      actual === CANONICAL_POST_BUG4_TARGET_SHAS[LIFECYCLE_DEEP_SEMANTICS_REL];
+    if (!matchesPrimary && !matchesPostPr1108 && !matchesPostBug4) throw new Error(`REPO_INPUT_DRIFT:${input.path}`);
     if (typeof input.derivedCellsSliceCanonicalSha256 === 'string') {
       const parsedInput = JSON.parse(rawInputText);
       const sliceSha = canonicalSha256({
@@ -897,8 +1133,8 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
   const allFormationIds = new Set([...allFormationDefs.values()].map((d) => d.formationId));
   const validLcStates = new Set(lcStates);
 
-  // On POST_PR1108, verify declarativePhaseCatalog F07/F08 anchors, combo_19 breaker, BUG-1 B-variant & BUG-5 roster invariants independently
-  if (snapshotId === 'POST_PR1108') {
+  // On POST_PR1108 and POST_PHASE6A, verify declarativePhaseCatalog F07/F08 anchors, combo_19 breaker, BUG-1 B-variant & BUG-5 roster invariants independently
+  if (snapshotId === 'POST_PR1108' || snapshotId === 'POST_PHASE6A') {
     const dpcText = readRootText('backend/private/formationsV3Ext/declarativePhaseCatalog.js');
     if (
       dpcText.includes('dingfu-02:cuu_giai_gia_cat_dieu') ||
@@ -906,6 +1142,16 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
       !dpcText.includes("predicateId: 'combo_19:breaker_companion_q3_t1_ma'")
     ) {
       throw new Error('WS5_DPC_POST_PR1108_INVARIANT_BROKEN');
+    }
+    if (
+      snapshotId === 'POST_PHASE6A' &&
+      (!dpcText.includes('Q195_VARIANT_DEF_IDS') ||
+        !dpcText.includes("'FD-V11A'") ||
+        !dpcText.includes("'FD-V38A'") ||
+        !dpcText.includes("'FD-V38B'") ||
+        !dpcText.includes('predicateId: `${def.definitionId}:breaker_q19_5`'))
+    ) {
+      throw new Error('WS5_DPC_POST_PHASE6A_INVARIANT_BROKEN');
     }
     const readinessText = readRootText('backend/src/knowledge/semantics/formationsV3/scope006FormationReadiness.js');
     if (
@@ -946,6 +1192,7 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
   if (ws5.baselineWitnesses33Count !== 33 || ws5.baselineWitnesses33.length !== 33) {
     throw new Error(`WS5_WITNESS33_COUNT:${ws5.baselineWitnesses33.length}`);
   }
+  const ws5BaseSnapshotId = snapshotId === 'POST_PHASE6A' ? 'POST_PR1108' : snapshotId;
   const bwIds = new Set();
   let baselineFactsVerified = 0;
   let baselineLifecycleVerified = 0;
@@ -957,7 +1204,11 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
     if (!def || def.formationId !== bw.formationId) {
       throw new Error(`WS5_DEF_FORMATION_MISMATCH:bw:${bw.id}:${bw.definitionId}`);
     }
-    const exp = bw.expectationsBySnapshot?.[snapshotId];
+    const baseExp = bw.expectationsBySnapshot?.[ws5BaseSnapshotId];
+    if (!baseExp || !validLcStates.has(baseExp.expectedLifecycleState)) {
+      throw new Error(`WS5_INVALID_EXPECTED_LIFECYCLE_STATE:bw:${bw.id}:${snapshotId}`);
+    }
+    const exp = resolveWs5Expectation(bw, snapshotId);
     if (!exp || !validLcStates.has(exp.expectedLifecycleState)) {
       throw new Error(`WS5_INVALID_EXPECTED_LIFECYCLE_STATE:bw:${bw.id}:${snapshotId}`);
     }
@@ -1023,7 +1274,7 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
       throw new Error(`WS5_LIFECYCLE_STATE_MISMATCH:${bw.id}:${snapshotId}:${actualLcState}!=${exp.expectedLifecycleState}`);
     }
     const actualTrackedPreds = (dyn.explainability?.missingPredicates || [])
-      .filter((p) => p.startsWith('combo_19:breaker_companion_q3_t1_ma') || p.startsWith('FD-V05A:breaker_q19_5'))
+      .filter(isTrackedLifecyclePredicate)
       .sort();
     if (JSON.stringify(actualTrackedPreds) !== JSON.stringify([...exp.requiredMissingPredicates].sort())) {
       throw new Error(`WS5_MISSING_PREDICATE_MISMATCH:${bw.id}:${snapshotId}:${JSON.stringify(actualTrackedPreds)}!=${JSON.stringify(exp.requiredMissingPredicates)}`);
@@ -1038,7 +1289,11 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
     if (ceIds.has(ce.id)) throw new Error(`WS5_DUPLICATE_CE_ID:${ce.id}`);
     ceIds.add(ce.id);
     if (!allFormationIds.has(ce.formationId)) throw new Error(`WS5_UNKNOWN_FORMATION_ID:ce:${ce.id}:${ce.formationId}`);
-    const exp = ce.expectationsBySnapshot?.[snapshotId];
+    const baseExp = ce.expectationsBySnapshot?.[ws5BaseSnapshotId];
+    if (!baseExp || !validLcStates.has(baseExp.expectedLifecycleState)) {
+      throw new Error(`WS5_INVALID_EXPECTED_LIFECYCLE_STATE:ce:${ce.id}:${snapshotId}`);
+    }
+    const exp = resolveWs5Expectation(ce, snapshotId);
     if (!exp || !validLcStates.has(exp.expectedLifecycleState)) {
       throw new Error(`WS5_INVALID_EXPECTED_LIFECYCLE_STATE:ce:${ce.id}:${snapshotId}`);
     }
@@ -1079,26 +1334,38 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
       throw new Error(`WS5_ADV_LIFECYCLE_STATE_MISMATCH:${ce.id}:${snapshotId}:${actualLcState}!=${exp.expectedLifecycleState}`);
     }
     const actualTrackedPreds = (dyn.explainability?.missingPredicates || [])
-      .filter((p) => p.startsWith('combo_19:breaker_companion_q3_t1_ma') || p.startsWith('FD-V05A:breaker_q19_5'))
+      .filter(isTrackedLifecyclePredicate)
       .sort();
     if (JSON.stringify(actualTrackedPreds) !== JSON.stringify([...exp.requiredMissingPredicates].sort())) {
       throw new Error(`WS5_ADV_MISSING_PREDICATE_MISMATCH:${ce.id}:${snapshotId}`);
     }
-    if (snapshotId === 'POST_PR1108' && ce.id === 'ADV-CE-01') {
+    if ((snapshotId === 'POST_PR1108' || snapshotId === 'POST_PHASE6A') && ce.id === 'ADV-CE-01') {
       const dyn38b = evalDynLC('FD-V38B', res.normalizedChart);
+      const expected38bState =
+        snapshotId === 'POST_PHASE6A' ? 'EXPLICITLY_UNRESOLVED' : 'FULLY_SATISFIED_THANH_CACH';
+      const expected38bPreds =
+        snapshotId === 'POST_PHASE6A' ? ['FD-V38B:breaker_q19_5:UNRESOLVED'] : [];
+      const actual38bPreds = (dyn38b?.explainability?.missingPredicates || [])
+        .filter(isTrackedLifecyclePredicate)
+        .sort();
       if (
         !dyn38b?.found ||
         dyn38b.definitionId !== 'FD-V38B' ||
-        dyn38b.canonicalLifecycle?.primaryLifecycleState !== 'FULLY_SATISFIED_THANH_CACH' ||
-        JSON.stringify(dyn38b.anchors || []) !== JSON.stringify(['menh', 'quan_loc'])
+        dyn38b.canonicalLifecycle?.primaryLifecycleState !== expected38bState ||
+        JSON.stringify(dyn38b.anchors || []) !== JSON.stringify(['menh', 'quan_loc']) ||
+        JSON.stringify(actual38bPreds) !== JSON.stringify(expected38bPreds)
       ) {
-        throw new Error('WS5_BUG1_POST_PR1108_FD_V38B_INVARIANT_BROKEN');
+        throw new Error(
+          snapshotId === 'POST_PHASE6A'
+            ? 'WS5_BUG1_POST_PHASE6A_FD_V38B_INVARIANT_BROKEN'
+            : 'WS5_BUG1_POST_PR1108_FD_V38B_INVARIANT_BROKEN',
+        );
       }
     }
     advLifecycleVerified += 1;
   }
 
-  // 8. WS4 BUG-4 staged remediation verification (in-memory only, zero disk mutation)
+  // 8. WS4 BUG-4 atomic dual-state remediation verification (PRE_BUG4_STAGED vs POST_BUG4_APPLIED)
   const bug4 = bug4Wrap.data;
   if (
     bug4.appliedToCanonicalFilesOnBranch !== false ||
@@ -1119,58 +1386,140 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
   if (bug4.stagedFilePatches.length !== 8) throw new Error(`BUG4_PATCH_COUNT:${bug4.stagedFilePatches.length}`);
   for (const patchSpec of bug4.stagedFilePatches) {
     const targetText = readRootText(patchSpec.targetPath);
-    if (sha256Lf(targetText) !== patchSpec.targetBeforeLfSha256) {
-      throw new Error(`BUG4_TARGET_HASH_DRIFT:${patchSpec.targetPath}`);
-    }
+    const actualTargetSha = sha256Lf(targetText);
     const targetDoc = JSON.parse(targetText);
-    const patched = applyJsonPatchVerified(targetDoc, patchSpec.rfc6902Patch).document;
-    if (JSON.stringify(patched).includes('Thông Huyền Phú')) {
-      throw new Error(`BUG4_LEFTOVER_THONG_HUYEN:${patchSpec.targetPath}`);
-    }
-    if (patchSpec.targetPath.includes('thach-trung-an-ngoc/candidate.authored.json')) {
-      const attrMap = patched.candidates[0].sentenceMap.find((x) => x.field === 'attributionVi');
-      if (!attrMap?.sourceIds?.includes('W1-TONGYUAN-E-77')) throw new Error('BUG4_COMBO15_MISSING_E77_SENTENCEMAP');
-    }
-    if (patchSpec.targetPath.includes('thach-trung-an-ngoc/witnesses.engine-cast.json')) {
-      const ids = patched.witnesses.map((w) => w.witnessId);
-      const casts = patched.witnesses.map((w) => canonicalJson(w.birthInput));
-      if (new Set(ids).size !== ids.length || new Set(casts).size !== casts.length) {
-        throw new Error('BUG4_COMBO15_WITNESS_STILL_DUPLICATE');
+    if (bug4State === 'PRE_BUG4_STAGED') {
+      if (actualTargetSha !== patchSpec.targetBeforeLfSha256) {
+        throw new Error(`BUG4_TARGET_HASH_DRIFT:${patchSpec.targetPath}`);
       }
-      for (const w of patched.witnesses) assertValidBirthCast(w.birthInput, `bug4:${w.witnessId}`);
-    }
-    if (patchSpec.targetPath.includes('nhat-nguyet-giap-tai/candidate.authored.json')) {
-      if (!patched.sources.some((s) => s.id === 'W1-TONGYUAN-D-137')) throw new Error('BUG4_DINGFU02_MISSING_D137_SOURCE');
-      const excMap = patched.candidates[0].sentenceMap.find((x) => x.field === 'exclusionVi');
-      if (!excMap?.sourceIds?.includes('W1-TONGYUAN-D-137')) throw new Error('BUG4_DINGFU02_MISSING_D137_SENTENCEMAP');
-    }
-    if (patched.candidates?.[0]?.editorial) {
-      const ed = patched.candidates[0].editorial;
-      if (Array.isArray(patched.candidates[0].sentenceMap)) {
-        for (const sm of patched.candidates[0].sentenceMap) {
-          if (typeof sm.field !== 'string' || !(sm.field in ed)) {
-            throw new Error(`BUG4_SENTENCEMAP_FIELD_MISSING:${patchSpec.targetPath}:${sm.field}`);
-          }
-          if (sm.sha256 !== canonicalSha256(ed[sm.field])) {
-            throw new Error(`BUG4_SENTENCEMAP_SHA_MISMATCH:${patchSpec.targetPath}:${sm.field}`);
-          }
+      const patched = applyJsonPatchVerified(targetDoc, patchSpec.rfc6902Patch).document;
+      assertBug4PostPatchInvariants(patched, patchSpec.targetPath);
+      const expectedPostSha = CANONICAL_POST_BUG4_TARGET_SHAS[patchSpec.targetPath];
+      if (sha256Lf(`${JSON.stringify(patched, null, 2)}\n`) !== expectedPostSha) {
+        throw new Error(`BUG4_POST_PATCH_SHA_MISMATCH:${patchSpec.targetPath}`);
+      }
+    } else {
+      const expectedPostSha = CANONICAL_POST_BUG4_TARGET_SHAS[patchSpec.targetPath];
+      if (actualTargetSha !== expectedPostSha) {
+        throw new Error(`BUG4_TARGET_HASH_DRIFT:${patchSpec.targetPath}`);
+      }
+      const replaceOps = [];
+      const addOps = [];
+      for (const op of patchSpec.rfc6902Patch) {
+        if (op.op === 'test') continue;
+        if (op.op === 'replace') replaceOps.push(op);
+        else if (op.op === 'add') addOps.push(op);
+        else throw new Error(`BUG4_UNSUPPORTED_PATCH_OP:${patchSpec.targetPath}:${op.op}`);
+      }
+      const overlayDoc =
+        replaceOps.length > 0 ? applyJsonPatchVerified(targetDoc, replaceOps).document : structuredClone(targetDoc);
+      for (const addOp of addOps) {
+        if (typeof addOp.path !== 'string' || !addOp.path.endsWith('/-')) {
+          throw new Error(`BUG4_UNSUPPORTED_ADD_PATH:${patchSpec.targetPath}:${addOp.path}`);
+        }
+        const parentArr = resolveJsonPointer(overlayDoc, addOp.path.slice(0, -2));
+        if (!Array.isArray(parentArr)) {
+          throw new Error(`BUG4_ADD_TARGET_NOT_ARRAY:${patchSpec.targetPath}:${addOp.path}`);
+        }
+        if (addOp.value && typeof addOp.value === 'object' && Object.hasOwn(addOp.value, 'id')) {
+          const idx = parentArr.findIndex((item) => item && typeof item === 'object' && item.id === addOp.value.id);
+          if (idx >= 0) parentArr[idx] = structuredClone(addOp.value);
+          else parentArr.push(structuredClone(addOp.value));
+        } else if (!parentArr.some((item) => canonicalJson(item) === canonicalJson(addOp.value))) {
+          parentArr.push(structuredClone(addOp.value));
         }
       }
-      if (rightsWordingIn({ ...ed, sourceExplanationVi: [ed.detailVi, ed.attributionVi].filter(Boolean).join('\n') })) {
-        throw new Error(`BUG4_RIGHTS_WORDING_HIT:${patchSpec.targetPath}`);
+      assertBug4PostPatchInvariants(overlayDoc, patchSpec.targetPath);
+      for (const repOp of replaceOps) {
+        const liveVal = resolveJsonPointer(targetDoc, repOp.path);
+        if (canonicalJson(liveVal) !== canonicalJson(repOp.value)) {
+          throw new Error(`BUG4_POST_PATCH_OP_MISMATCH:${patchSpec.targetPath}:${repOp.path}`);
+        }
       }
-      for (const [k, v] of Object.entries(ed)) {
-        const s = Array.isArray(v) ? v.join('\n') : String(v ?? '');
-        if (HAN_RE.test(s)) throw new Error(`BUG4_HAN_IN_EDITORIAL:${patchSpec.targetPath}:${k}`);
-        if (personalPredictionHits(s).length > 0) throw new Error(`BUG4_PREDICTION_HIT:${patchSpec.targetPath}:${k}`);
+      for (const addOp of addOps) {
+        const liveArr = resolveJsonPointer(targetDoc, addOp.path.slice(0, -2));
+        if (!Array.isArray(liveArr) || !liveArr.some((item) => canonicalJson(item) === canonicalJson(addOp.value))) {
+          throw new Error(`BUG4_POST_PATCH_OP_MISMATCH:${patchSpec.targetPath}:${addOp.path}`);
+        }
+      }
+      assertBug4PostPatchInvariants(targetDoc, patchSpec.targetPath);
+
+      // Strict paired-op structure check & cryptographic reverse-application proof back to targetBeforeLfSha256
+      if (!Array.isArray(patchSpec.rfc6902Patch) || patchSpec.rfc6902Patch.length === 0) {
+        throw new Error(`BUG4_EMPTY_PATCH:${patchSpec.targetPath}`);
+      }
+      const reverseGroups = [];
+      for (let i = 0; i < patchSpec.rfc6902Patch.length; i += 1) {
+        const op = patchSpec.rfc6902Patch[i];
+        if (op.op === 'add') {
+          if (typeof op.path !== 'string' || !op.path.endsWith('/-')) {
+            throw new Error(`BUG4_UNSUPPORTED_ADD_PATH:${patchSpec.targetPath}:${op.path}`);
+          }
+          reverseGroups.push({ kind: 'remove_append', parentPtr: op.path.slice(0, -2), value: op.value });
+        } else if (op.op === 'test') {
+          const next = patchSpec.rfc6902Patch[i + 1];
+          if (!next || next.op !== 'replace' || next.path !== op.path) {
+            throw new Error(`BUG4_UNPAIRED_TEST_OP:${patchSpec.targetPath}:${op.path}`);
+          }
+          reverseGroups.push({ kind: 'replace', path: op.path, postValue: next.value, preValue: op.value });
+          i += 1;
+        } else {
+          throw new Error(`BUG4_UNPAIRED_OR_UNSUPPORTED_PATCH_OP:${patchSpec.targetPath}:${op.op}:${op.path}`);
+        }
+      }
+      let reversedDoc = structuredClone(targetDoc);
+      for (let i = reverseGroups.length - 1; i >= 0; i -= 1) {
+        const grp = reverseGroups[i];
+        if (grp.kind === 'replace') {
+          reversedDoc = applyJsonPatchVerified(reversedDoc, [
+            { op: 'test', path: grp.path, value: grp.postValue },
+            { op: 'replace', path: grp.path, value: grp.preValue },
+          ]).document;
+        } else {
+          const arr = resolveJsonPointer(reversedDoc, grp.parentPtr);
+          if (!Array.isArray(arr) || arr.length === 0 || canonicalJson(arr[arr.length - 1]) !== canonicalJson(grp.value)) {
+            throw new Error(`BUG4_REVERSE_ADD_MISMATCH:${patchSpec.targetPath}:${grp.parentPtr}`);
+          }
+          reversedDoc = applyJsonPatchVerified(reversedDoc, [
+            { op: 'remove', path: `${grp.parentPtr}/${arr.length - 1}` },
+          ]).document;
+        }
+      }
+      if (sha256Lf(`${JSON.stringify(reversedDoc, null, 2)}\n`) !== patchSpec.targetBeforeLfSha256) {
+        throw new Error(`BUG4_REVERSE_PATCH_HASH_MISMATCH:${patchSpec.targetPath}`);
+      }
+      const roundTripped = applyJsonPatchVerified(reversedDoc, patchSpec.rfc6902Patch).document;
+      if (sha256Lf(`${JSON.stringify(roundTripped, null, 2)}\n`) !== expectedPostSha) {
+        throw new Error(`BUG4_POST_PATCH_SHA_MISMATCH:${patchSpec.targetPath}`);
       }
     }
   }
   const mdCorr = bug4.extraMarkdownCorrection;
   const mdText = readRootText(mdCorr.targetPath);
-  if (sha256Lf(mdText) !== mdCorr.targetBeforeLfSha256) throw new Error('BUG4_MD_HASH_DRIFT');
-  if (mdText.split('\n')[mdCorr.line - 1] !== mdCorr.oldLine || mdCorr.newLine.includes('Thông Huyền Phú')) {
-    throw new Error('BUG4_MD_CORRECTION_INVALID');
+  if (bug4State === 'PRE_BUG4_STAGED') {
+    if (sha256Lf(mdText) !== mdCorr.targetBeforeLfSha256) throw new Error('BUG4_MD_HASH_DRIFT');
+    const lines = mdText.split('\n');
+    if (lines[mdCorr.line - 1] !== mdCorr.oldLine || mdCorr.newLine.includes('Thông Huyền Phú')) {
+      throw new Error('BUG4_MD_CORRECTION_INVALID');
+    }
+    lines[mdCorr.line - 1] = mdCorr.newLine;
+    if (sha256Lf(lines.join('\n')) !== CANONICAL_POST_BUG4_TARGET_SHAS[mdCorr.targetPath]) {
+      throw new Error('BUG4_MD_POST_PATCH_SHA_MISMATCH');
+    }
+  } else {
+    if (sha256Lf(mdText) !== CANONICAL_POST_BUG4_TARGET_SHAS[mdCorr.targetPath]) throw new Error('BUG4_MD_HASH_DRIFT');
+    const mdLines = mdText.split('\n');
+    if (
+      mdCorr.newLine.includes('Thông Huyền Phú') ||
+      mdText.includes('Thông Huyền Phú') ||
+      mdLines[mdCorr.line - 1] !== mdCorr.newLine
+    ) {
+      throw new Error('BUG4_MD_CORRECTION_INVALID');
+    }
+    mdLines[mdCorr.line - 1] = mdCorr.oldLine;
+    if (sha256Lf(mdLines.join('\n')) !== mdCorr.targetBeforeLfSha256) {
+      throw new Error('BUG4_MD_REVERSE_HASH_MISMATCH');
+    }
   }
 
   // 9. WS5 Cross-PR reconciliation parity
@@ -1204,6 +1553,7 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
   return {
     ok: true,
     snapshotId,
+    bug4State,
     packageSha256,
     ws1: { total: 10, approved: approvedCount, rejected: rejectedCount, uniqueGlobalSessions: globalIds.length },
     ws2: { verdict: ws2.verdict, witnesses: ws2.witnesses.length, semanticEvalVerified: true },
