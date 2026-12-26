@@ -189,6 +189,119 @@ function wrap12(n) {
   return ((((n - 1) % 12) + 12) % 12) + 1;
 }
 
+const E4B_KNOWN_STATUSES = Object.freeze(new Set([
+  'APPROXIMATE_SOLAR_TERM_WINDOW',
+  'PRE_TET_POST_LAP_XUAN',
+  'POST_TET_PRE_LAP_XUAN',
+  'NO_TET_LAP_XUAN_DIVERGENCE',
+]));
+
+/**
+ * Conservative Tet vs Lap Xuan divergence classifier mirroring backend sharedTemporalDisplay.js.
+ * Flags Feb 3..5 as APPROXIMATE_SOLAR_TERM_WINDOW, pre-Tet dates after Feb 5 as PRE_TET_POST_LAP_XUAN,
+ * and post-Tet dates up to Feb 2 as POST_TET_PRE_LAP_XUAN.
+ */
+export function classifyTetVsLapXuanWindow(solarDate, lunarYear = null) {
+  const solarTermBound = Object.freeze({ month: 2, minDay: 3, maxDay: 5 });
+  if (!solarDate || typeof solarDate !== 'object') {
+    return Object.freeze({
+      windowStatus: 'NO_TET_LAP_XUAN_DIVERGENCE',
+      divergesOrUncertain: false,
+      tetYearRelativeToCivil: 'OTHER',
+      solarTermBound,
+      e4bGateStatus: 'OPEN_TET_CONVENTION_ONLY',
+    });
+  }
+  const { year, month, day } = solarDate;
+  if (
+    !Number.isInteger(year)
+    || !Number.isInteger(month)
+    || !Number.isInteger(day)
+    || month < 1
+    || month > 12
+    || day < 1
+    || day > 31
+    || (month === 2 && day > 29)
+  ) {
+    return Object.freeze({
+      windowStatus: 'NO_TET_LAP_XUAN_DIVERGENCE',
+      divergesOrUncertain: false,
+      tetYearRelativeToCivil: 'OTHER',
+      solarTermBound,
+      e4bGateStatus: 'OPEN_TET_CONVENTION_ONLY',
+    });
+  }
+  const hasLunarYear = Number.isInteger(lunarYear);
+  const tetRelative = !hasLunarYear
+    ? 'OTHER'
+    : lunarYear === year
+      ? 'POST_TET'
+      : lunarYear === year - 1
+        ? 'PRE_TET'
+        : 'OTHER';
+  if (month === 2 && day >= 3 && day <= 5) {
+    return Object.freeze({
+      windowStatus: 'APPROXIMATE_SOLAR_TERM_WINDOW',
+      divergesOrUncertain: true,
+      tetYearRelativeToCivil: tetRelative,
+      solarTermBound,
+      e4bGateStatus: 'OPEN_TET_CONVENTION_ONLY',
+    });
+  }
+  if (hasLunarYear && lunarYear === year - 1 && (month > 2 || (month === 2 && day >= 6))) {
+    return Object.freeze({
+      windowStatus: 'PRE_TET_POST_LAP_XUAN',
+      divergesOrUncertain: true,
+      tetYearRelativeToCivil: 'PRE_TET',
+      solarTermBound,
+      e4bGateStatus: 'OPEN_TET_CONVENTION_ONLY',
+    });
+  }
+  if (hasLunarYear && lunarYear === year && (month === 1 || (month === 2 && day <= 2))) {
+    return Object.freeze({
+      windowStatus: 'POST_TET_PRE_LAP_XUAN',
+      divergesOrUncertain: true,
+      tetYearRelativeToCivil: 'POST_TET',
+      solarTermBound,
+      e4bGateStatus: 'OPEN_TET_CONVENTION_ONLY',
+    });
+  }
+  return Object.freeze({
+    windowStatus: 'NO_TET_LAP_XUAN_DIVERGENCE',
+    divergesOrUncertain: false,
+    tetYearRelativeToCivil: tetRelative,
+    solarTermBound,
+    e4bGateStatus: 'OPEN_TET_CONVENTION_ONLY',
+  });
+}
+
+export function solarYearToLunarBranch(solarYear) {
+  if (!Number.isInteger(solarYear) || solarYear < 1960 || solarYear > 2199) return null;
+  const idx = (((solarYear - 4) % 12) + 12) % 12;
+  return YEAR_BRANCHES[idx] ?? null;
+}
+
+function parseStrictIntInRange(raw, min, max) {
+  if (raw === null || raw === undefined) return { empty: true, invalid: false, value: null };
+  if (typeof raw === 'number') {
+    if (Number.isInteger(raw) && raw >= min && raw <= max) {
+      return { empty: false, invalid: false, value: raw };
+    }
+    return { empty: false, invalid: true, value: null };
+  }
+  if (typeof raw === 'string') {
+    const trimmed = raw.trim();
+    if (trimmed === '') return { empty: true, invalid: false, value: null };
+    if (!/^\d+$/.test(trimmed)) return { empty: false, invalid: true, value: null };
+    const parsed = Number(trimmed);
+    if (Number.isSafeInteger(parsed) && parsed >= min && parsed <= max) {
+      return { empty: false, invalid: false, value: parsed };
+    }
+    return { empty: false, invalid: true, value: null };
+  }
+  return { empty: false, invalid: true, value: null };
+}
+
 export function describeNatalBoundary(calendarOrChart, lunarInfo = null, birthInfo = null) {
   const isChartObj = Boolean(
     calendarOrChart
@@ -250,12 +363,36 @@ export function describeNatalBoundary(calendarOrChart, lunarInfo = null, birthIn
     || effectiveCalendar?.has1984Utc7VsUtc8Disclosure === true
     || effectiveLunar?.solarYear === 1984,
   );
-  const e4bWindow = Boolean(
-    effectiveCalendar?.e4bTetVsLapXuan?.birth?.divergesOrUncertain
-    || effectiveCalendar?.e4bTetVsLapXuan?.view?.divergesOrUncertain
-    || effectiveCalendar?.e4bDivergence === true
-    || (birthMonth === 2 && Number.isInteger(birthDay) && birthDay >= 3 && birthDay <= 5),
+  const e4bClassified = classifyTetVsLapXuanWindow(
+    Number.isInteger(birthYear) && Number.isInteger(birthMonth) && Number.isInteger(birthDay)
+      ? { year: birthYear, month: birthMonth, day: birthDay }
+      : null,
+    Number.isInteger(effectiveLunar?.lunarYear) ? effectiveLunar.lunarYear : null,
   );
+  const serverBirthE4b = effectiveCalendar?.e4bTetVsLapXuan?.birth ?? null;
+  const serverViewE4b = effectiveCalendar?.e4bTetVsLapXuan?.view ?? null;
+  let e4bWindowStatus = e4bClassified.windowStatus;
+  let e4bWindow = e4bClassified.divergesOrUncertain;
+  if (serverBirthE4b?.divergesOrUncertain === true) {
+    e4bWindow = true;
+    if (E4B_KNOWN_STATUSES.has(serverBirthE4b.windowStatus) && serverBirthE4b.windowStatus !== 'NO_TET_LAP_XUAN_DIVERGENCE') {
+      e4bWindowStatus = serverBirthE4b.windowStatus;
+    } else if (!e4bClassified.divergesOrUncertain) {
+      e4bWindowStatus = 'APPROXIMATE_SOLAR_TERM_WINDOW';
+    }
+  } else if (serverViewE4b?.divergesOrUncertain === true) {
+    e4bWindow = true;
+    if (E4B_KNOWN_STATUSES.has(serverViewE4b.windowStatus) && serverViewE4b.windowStatus !== 'NO_TET_LAP_XUAN_DIVERGENCE') {
+      e4bWindowStatus = serverViewE4b.windowStatus;
+    } else if (!e4bClassified.divergesOrUncertain) {
+      e4bWindowStatus = 'APPROXIMATE_SOLAR_TERM_WINDOW';
+    }
+  } else if (effectiveCalendar?.e4bDivergence === true) {
+    e4bWindow = true;
+    if (!e4bClassified.divergesOrUncertain) {
+      e4bWindowStatus = 'APPROXIMATE_SOLAR_TERM_WINDOW';
+    }
+  }
 
   return Object.freeze({
     certainty,
@@ -268,6 +405,7 @@ export function describeNatalBoundary(calendarOrChart, lunarInfo = null, birthIn
     is1984Divergent,
     has1984YearDisclosure,
     e4bWindow,
+    e4bWindowStatus,
   });
 }
 
@@ -1094,11 +1232,11 @@ function isBirthHourUncertain(birthInfo) {
 
 /**
  * Layer 10: Đại Vận & Lưu Niên bounded structural display.
- * Adopted Lưu Thái Tuế positional pointer + parallel classical vs modern Đại Vận conventions (winner: null).
- * Includes structured Tiểu Vận hold disclosure, calendar/hour uncertainty guard, and explicit
- * distinctions across Đại Vận / Lưu Niên / Đẩu Quân / Nguyệt Hạn / Tứ Hóa vận hạn.
+ * Adopted Lưu Thái Tuế positional pointer + parallel classical (DV-1) vs modern (DV-4) Đại Vận candidates (winner: null).
+ * Includes solar-year/nominal-age lookup, fail-closed direction verification, structured Tiểu Vận hold disclosure,
+ * calendar/hour uncertainty guard, and explicit distinctions across Đại Vận / Lưu Niên / Đẩu Quân / Nguyệt Hạn / Tứ Hóa vận hạn.
  */
-export function buildTemporalDisplayModel(chart, viewYearBranch, calendar = null, lunarInfo = null, birthInfo = null) {
+export function buildTemporalDisplayModel(chart, viewYearBranch, calendar = null, lunarInfo = null, birthInfo = null, viewOptions = null) {
   const effectiveCalendar = calendar ?? chart?.calendar ?? null;
   const effectiveLunar = lunarInfo ?? chart?.lunarInfo ?? null;
   const effectiveBirth = birthInfo ?? chart?.input ?? null;
@@ -1114,7 +1252,39 @@ export function buildTemporalDisplayModel(chart, viewYearBranch, calendar = null
   const isE4bBoundary = boundary.e4bWindow;
   const hasUncertainty = calendarBoundaryUncertain || hourUncertain || isLeapFirstHalf;
 
-  const branchIndex = YEAR_BRANCHES.indexOf(viewYearBranch);
+  const viewYearParsed = parseStrictIntInRange(viewOptions?.viewYear, 1960, 2199);
+  const viewYear = viewYearParsed.value;
+  const invalidViewYearInput = viewYearParsed.invalid;
+  const derivedBranch = viewYear !== null ? solarYearToLunarBranch(viewYear) : null;
+
+  const rawBranch = typeof viewYearBranch === 'string' ? viewYearBranch.trim() : '';
+  const hasExplicitBranch = YEAR_BRANCHES.includes(rawBranch);
+  const effectiveBranch = hasExplicitBranch ? rawBranch : (derivedBranch || '');
+  const branchOverridden = Boolean(!hasUncertainty && derivedBranch && hasExplicitBranch && rawBranch !== derivedBranch);
+
+  const birthYearForAge = Number.isInteger(effectiveLunar?.lunarYear) && effectiveLunar.lunarYear >= 1200 && effectiveLunar.lunarYear <= 2199
+    ? effectiveLunar.lunarYear
+    : (Number.isInteger(effectiveBirth?.year) && effectiveBirth.year >= 1200 && effectiveBirth.year <= 2199
+      ? effectiveBirth.year
+      : null);
+  const rawAgeFromViewYear = viewYear !== null && birthYearForAge !== null ? (viewYear - birthYearForAge + 1) : null;
+  const derivedNominalAge = rawAgeFromViewYear !== null && rawAgeFromViewYear >= 1 && rawAgeFromViewYear <= 150
+    ? rawAgeFromViewYear
+    : null;
+  const viewYearBeforeBirth = rawAgeFromViewYear !== null && rawAgeFromViewYear < 1;
+  const viewYearAfterMaxAge = rawAgeFromViewYear !== null && rawAgeFromViewYear > 150;
+
+  const preTetNoteVi = 'Địa chi năm xem và tuổi mụ đối chiếu đổi theo mốc Tết Âm lịch hoặc tiết Lập Xuân tùy trường phái, không đổi theo đầu năm dương lịch.';
+  const solarYearContext = Object.freeze({
+    viewYear,
+    invalidViewYearInput,
+    derivedBranch,
+    derivedNominalAge,
+    branchOverridden,
+    preTetNoteVi,
+  });
+
+  const branchIndex = YEAR_BRANCHES.indexOf(effectiveBranch);
   const luuThaiTuePos = branchIndex >= 0 ? branchIndex + 1 : null;
   const luuThaiTuePalace = !hasUncertainty && luuThaiTuePos && chart?.palaces?.[luuThaiTuePos]
     ? chart.palaces[luuThaiTuePos]
@@ -1135,6 +1305,162 @@ export function buildTemporalDisplayModel(chart, viewYearBranch, calendar = null
         modernLabel: `Đại hạn ${p.daiHan}–${p.daiHan + 9} (mốc Mệnh hiện đại; quy ước cổ điển khởi từ cung kế cận đối chiếu riêng)`,
       }))
     : [];
+
+  // Fail-closed direction verification: cross-check stem parity + gender against palace daiHan sequence.
+  const stemIndex = resolveStemIndex(effectiveLunar);
+  const gender = effectiveBirth?.gender;
+  const stemDir = stemIndex !== null && (gender === 1 || gender === -1)
+    ? ((gender === 1) === (stemIndex % 2 === 0) ? 1 : -1)
+    : null;
+  let gridDir = null;
+  if (
+    menhPalace
+    && Number.isInteger(menhPalace.id)
+    && menhPalace.id >= 1
+    && menhPalace.id <= 12
+    && Number.isInteger(menhPalace.daiHan)
+    && menhPalace.daiHan >= 2
+    && menhPalace.daiHan <= 6
+    && chart?.palaces
+  ) {
+    const firstAge = menhPalace.daiHan;
+    const matchesFullSequence = (dir) => {
+      for (let k = 1; k < 12; k += 1) {
+        if (chart.palaces[wrap12(menhPalace.id + dir * k)]?.daiHan !== firstAge + k * 10) return false;
+      }
+      return true;
+    };
+    const nextMatches = matchesFullSequence(1);
+    const prevMatches = matchesFullSequence(-1);
+    if (nextMatches && !prevMatches) gridDir = 1;
+    else if (prevMatches && !nextMatches) gridDir = -1;
+  }
+
+  let direction = null;
+  let directionStatus = 'HELD_UNCERTAIN';
+  let directionNoticeVi = 'Tạm giữ chiều đi Đại Vận do dữ kiện lịch âm hoặc giờ sinh chưa xác định.';
+  if (!hasUncertainty) {
+    if (stemDir === null || gridDir === null || firstDaiHanAge === null || !menhPalace) {
+      directionStatus = 'MISSING_DIRECTION_DATA';
+      directionNoticeVi = 'Chưa đủ dữ liệu thiên can năm sinh, giới tính hoặc dãy Đại hạn nguyên cục để xác minh chiều thuận/nghịch; tạm giữ bảng đối chiếu DV-1/DV-4.';
+    } else if (stemDir !== gridDir) {
+      directionStatus = 'DIRECTION_MISMATCH';
+      directionNoticeVi = 'Chiều thuận/nghịch suy từ can năm sinh và giới tính không khớp thứ tự Đại hạn trên lá số; tạm giữ bảng đối chiếu DV-1/DV-4 để tránh suy đoán.';
+    } else {
+      direction = stemDir;
+      directionStatus = 'CONSISTENT';
+      directionNoticeVi = direction === 1
+        ? 'Thuận hành (Dương Nam / Âm Nữ) — đã đối chiếu khớp giữa can năm sinh, giới tính và dãy cung.'
+        : 'Nghịch hành (Âm Nam / Dương Nữ) — đã đối chiếu khớp giữa can năm sinh, giới tính và dãy cung.';
+    }
+  }
+
+  const nominalAgeParsed = parseStrictIntInRange(viewOptions?.nominalAge, 1, 150);
+  const canCompareDaiVan = !hasUncertainty && direction !== null && firstDaiHanAge !== null && Boolean(menhPalace);
+  let activeLookupAge = null;
+  let ageLookup = Object.freeze({
+    status: 'HELD_UNCERTAIN',
+    nominalAge: null,
+    activePeriodIndex: null,
+    noticeVi: directionNoticeVi,
+  });
+
+  if (canCompareDaiVan) {
+    if (nominalAgeParsed.invalid) {
+      ageLookup = Object.freeze({
+        status: 'INVALID_AGE',
+        nominalAge: null,
+        activePeriodIndex: null,
+        noticeVi: 'Tuổi mụ đối chiếu không hợp lệ (cần số nguyên từ 1 đến 150).',
+      });
+    } else if (!nominalAgeParsed.empty) {
+      activeLookupAge = nominalAgeParsed.value;
+    } else if (derivedNominalAge !== null) {
+      activeLookupAge = derivedNominalAge;
+    } else if (viewYearBeforeBirth) {
+      ageLookup = Object.freeze({
+        status: 'BEFORE_BIRTH_YEAR',
+        nominalAge: null,
+        activePeriodIndex: null,
+        noticeVi: 'Năm xem trước năm sinh — tuổi mụ nhỏ hơn 1, nằm ngoài bảng Đại hạn (12 đại vận).',
+      });
+    } else if (viewYearAfterMaxAge) {
+      ageLookup = Object.freeze({
+        status: 'AFTER_LAST_DECADE',
+        nominalAge: rawAgeFromViewYear,
+        activePeriodIndex: null,
+        noticeVi: `Tuổi mụ ước tính (${rawAgeFromViewYear}) vượt quá mốc kết thúc Đại vận thứ 12 (${firstDaiHanAge + 119} tuổi) — nằm ngoài bảng Đại hạn.`,
+      });
+    } else {
+      ageLookup = Object.freeze({
+        status: 'NOT_SELECTED',
+        nominalAge: null,
+        activePeriodIndex: null,
+        noticeVi: null,
+      });
+    }
+  }
+
+  const comparisonRows = canCompareDaiVan
+    ? Array.from({ length: 12 }, (_, k) => {
+      const startAge = firstDaiHanAge + k * 10;
+      const endAge = startAge + 9;
+      const dv1Pos = wrap12(menhPalace.id + direction * (k + 1));
+      const dv4Pos = wrap12(menhPalace.id + direction * k);
+      const dv1Palace = chart.palaces[dv1Pos] || null;
+      const dv4Palace = chart.palaces[dv4Pos] || null;
+      const isActive = Boolean(activeLookupAge !== null && activeLookupAge >= startAge && activeLookupAge <= endAge);
+      return Object.freeze({
+        periodIndex: k,
+        startAge,
+        endAge,
+        ageRange: `${startAge}–${endAge}`,
+        isActive,
+        dv1Classical: Object.freeze({
+          position: dv1Pos,
+          title: dv1Palace ? palaceTitle(dv1Palace) : `Vị trí ${dv1Pos}`,
+          branchName: dv1Palace?.branchName || BRANCH_NAMES_1_12[dv1Pos],
+          adoption: 'NOT_ADOPTED',
+          winner: null,
+        }),
+        dv4Modern: Object.freeze({
+          position: dv4Pos,
+          title: dv4Palace ? palaceTitle(dv4Palace) : `Vị trí ${dv4Pos}`,
+          branchName: dv4Palace?.branchName || BRANCH_NAMES_1_12[dv4Pos],
+          adoption: 'NOT_ADOPTED',
+          winner: null,
+        }),
+      });
+    })
+    : [];
+
+  if (canCompareDaiVan && activeLookupAge !== null) {
+    const lastEndAge = firstDaiHanAge + 119;
+    if (activeLookupAge < firstDaiHanAge) {
+      ageLookup = Object.freeze({
+        status: 'BEFORE_FIRST_DECADE',
+        nominalAge: activeLookupAge,
+        activePeriodIndex: null,
+        noticeVi: `Tuổi mụ ${activeLookupAge} chưa tới mốc khởi Đại vận đầu tiên (${firstDaiHanAge} tuổi) — nằm ngoài bảng Đại hạn. Giai đoạn trước Cục không áp dụng Đồng Hạn.`,
+      });
+    } else if (activeLookupAge > lastEndAge) {
+      ageLookup = Object.freeze({
+        status: 'AFTER_LAST_DECADE',
+        nominalAge: activeLookupAge,
+        activePeriodIndex: null,
+        noticeVi: `Tuổi mụ ${activeLookupAge} vượt quá mốc kết thúc Đại vận thứ 12 (${lastEndAge} tuổi) — nằm ngoài bảng Đại hạn.`,
+      });
+    } else {
+      const periodIndex = Math.floor((activeLookupAge - firstDaiHanAge) / 10);
+      const row = comparisonRows[periodIndex];
+      ageLookup = Object.freeze({
+        status: 'IN_DECADE',
+        nominalAge: activeLookupAge,
+        activePeriodIndex: periodIndex,
+        noticeVi: `Tuổi mụ ${activeLookupAge} thuộc đại vận thứ ${periodIndex + 1} (${row.ageRange} tuổi): DV-1 cổ điển (chưa phê duyệt) tại cung ${row.dv1Classical.title} (${row.dv1Classical.branchName}) · DV-4 hiện đại (chưa phê duyệt) tại cung ${row.dv4Modern.title} (${row.dv4Modern.branchName}).`,
+      });
+    }
+  }
 
   const tieuVan = Object.freeze({
     held: true,
@@ -1178,6 +1504,11 @@ export function buildTemporalDisplayModel(chart, viewYearBranch, calendar = null
       || effectiveBirth.hour === ''
     ),
   );
+  const e4bNoticeVi = boundary.e4bWindowStatus === 'PRE_TET_POST_LAP_XUAN'
+    ? 'Mốc ngày nằm sau tiết Lập Xuân nhưng trước giao thừa Tết Âm lịch (khác biệt cách xác định năm giữa lịch tiết khí và lịch Tết); hiện chỉ ghi nhận quy ước năm Tết và giữ cảnh báo ranh giới chuyển năm.'
+    : boundary.e4bWindowStatus === 'POST_TET_PRE_LAP_XUAN'
+      ? 'Mốc ngày nằm sau giao thừa Tết Âm lịch nhưng trước tiết Lập Xuân (khác biệt cách xác định năm giữa lịch Tết và lịch tiết khí); hiện chỉ ghi nhận quy ước năm Tết và giữ cảnh báo ranh giới chuyển năm.'
+      : 'Mốc ngày nằm trong vùng giao thoa xấp xỉ tiết Lập Xuân (3–5/2) và ranh giới Tết Âm lịch; hiện chỉ ghi nhận quy ước năm Tết và giữ cảnh báo ranh giới chuyển năm.';
   const boundaryDisclosures = Object.freeze([
     ...(is1984Utc7VsUtc8
       ? [Object.freeze({
@@ -1197,7 +1528,7 @@ export function buildTemporalDisplayModel(chart, viewYearBranch, calendar = null
       ? [Object.freeze({
         id: 'e4b_tet_lap_xuan',
         titleVi: 'Lưu ý ranh giới Tết Âm lịch và tiết Lập Xuân',
-        noticeVi: 'Mốc ngày nằm trong vùng giao thoa giữa giao thừa Tết Âm lịch và tiết Lập Xuân (3–5/2); hiện chỉ ghi nhận quy ước năm Tết và giữ cảnh báo ranh giới chuyển năm.',
+        noticeVi: e4bNoticeVi,
       })]
       : []),
   ]);
@@ -1210,6 +1541,7 @@ export function buildTemporalDisplayModel(chart, viewYearBranch, calendar = null
     has1984Utc7VsUtc8: is1984Utc7VsUtc8,
     hasLeapDay15: isLeapDay15,
     hasE4bBoundary: isE4bBoundary,
+    e4bWindowStatus: boundary.e4bWindowStatus,
     boundaryDisclosures,
     reasonCode: effectiveCalendar?.reason
       || (isLeapDay15
@@ -1238,11 +1570,13 @@ export function buildTemporalDisplayModel(chart, viewYearBranch, calendar = null
       name: 'Đại Vận (chu kỳ 10 năm)',
       statusLabel: hasUncertainty
         ? 'Tạm giữ — dữ kiện lịch hoặc giờ sinh chưa xác định rõ'
-        : (firstDaiHanAge !== null
-          ? `Khởi ${firstDaiHanAge} tuổi · đối chiếu song song 2 quy ước (chưa chọn phái thắng)`
-          : 'Đối chiếu song song 2 quy ước (chưa chọn phái thắng)'),
-      badgeId: hasUncertainty ? 'unresolved' : 'school_specific',
-      held: hasUncertainty,
+        : direction === null
+          ? 'Tạm giữ — chưa xác minh được chiều thuận/nghịch Đại Vận trên lá số'
+          : (firstDaiHanAge !== null
+            ? `Khởi ${firstDaiHanAge} tuổi · đối chiếu song song 2 quy ước (chưa chọn phái thắng)`
+            : 'Đối chiếu song song 2 quy ước (chưa chọn phái thắng)'),
+      badgeId: hasUncertainty || direction === null ? 'unresolved' : 'school_specific',
+      held: hasUncertainty || direction === null,
     },
     {
       id: 'luu_nien_luu_thai_tue',
@@ -1288,22 +1622,29 @@ export function buildTemporalDisplayModel(chart, viewYearBranch, calendar = null
   return {
     luuThaiTue: !hasUncertainty && luuThaiTuePalace
       ? {
-        branch: viewYearBranch,
+        branch: effectiveBranch,
         position: luuThaiTuePos,
         palaceTitle: palaceTitle(luuThaiTuePalace),
         note: 'Vị trí Lưu Thái Tuế theo địa chi năm xem (chỉ là tọa độ tính toán, không phải lời luận hay dự đoán).',
       }
       : null,
+    solarYearContext,
+    ageLookup,
     daiVanParallel: {
       held: hasUncertainty,
       holdNoticeVi: hasUncertainty
         ? 'Tạm giữ tọa độ Đại Vận và Lưu Thái Tuế do dữ kiện lịch âm hoặc giờ sinh chưa xác định.'
         : null,
+      adoption: 'NOT_ADOPTED',
       winner: null,
+      direction,
+      directionStatus,
+      directionNoticeVi,
       firstAge: firstDaiHanAge,
       classicalLabel: 'Quy ước cổ điển Toàn Thư (khởi từ số Cục tại cung kế cận theo chiều thuận/nghịch: Phụ Mẫu hoặc Huynh Đệ, không khởi tại cung Mệnh; mỗi đại vận 10 năm)',
       modernLabel: 'Quy ước hiện đại đối chiếu (tính theo hồ sơ phần mềm khi nhập tuổi mụ ở công cụ đối chiếu)',
       decades: daiVanDecades,
+      comparisonRows,
     },
     tieuVan,
     dauQuan,

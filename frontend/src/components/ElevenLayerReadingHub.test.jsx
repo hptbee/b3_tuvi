@@ -21,10 +21,12 @@ import {
   buildStarSystemSummary,
   buildTemporalDisplayModel,
   buildTuHoaAndFlyingSummary,
+  classifyTetVsLapXuanWindow,
   describeNatalBoundary,
   isCalendarBoundaryUncertain,
   isCalendarYearUncertain,
   resolveFormationLifecycle,
+  solarYearToLunarBranch,
   supportingStarsOf,
   supportingToneBucket,
 } from '../tuvi/readingLayers.js';
@@ -2439,5 +2441,277 @@ describe('WS-I — Product Integration, 4-Axis Lifecycle, Palace Interactions, T
     const layer9Text = container.querySelector('.hub-layer-panel').textContent;
     expect(layer9Text).toContain('ranh giới chuyển tháng âm lịch');
     expect(layer9Text).not.toContain('năm âm lịch');
+  });
+
+  it('P6D-T003: Layer 10 solar year, nominal age lookup, DV-1 vs DV-4 parallel table, fail-closed direction, E-4b 3-branch parity, reset, and axe', async () => {
+    const user = userEvent.setup();
+
+    // 1. 3-branch classifyTetVsLapXuanWindow parity + null/invalid safety
+    expect(classifyTetVsLapXuanWindow({ year: 2026, month: 2, day: 4 }, 2025)).toMatchObject({
+      windowStatus: 'APPROXIMATE_SOLAR_TERM_WINDOW',
+      divergesOrUncertain: true,
+      tetYearRelativeToCivil: 'PRE_TET',
+    });
+    expect(classifyTetVsLapXuanWindow({ year: 2026, month: 2, day: 10 }, 2025)).toMatchObject({
+      windowStatus: 'PRE_TET_POST_LAP_XUAN',
+      divergesOrUncertain: true,
+      tetYearRelativeToCivil: 'PRE_TET',
+    });
+    expect(classifyTetVsLapXuanWindow({ year: 2023, month: 1, day: 25 }, 2023)).toMatchObject({
+      windowStatus: 'POST_TET_PRE_LAP_XUAN',
+      divergesOrUncertain: true,
+      tetYearRelativeToCivil: 'POST_TET',
+    });
+    expect(classifyTetVsLapXuanWindow({ year: 1990, month: 6, day: 15 }, 1990)).toMatchObject({
+      windowStatus: 'NO_TET_LAP_XUAN_DIVERGENCE',
+      divergesOrUncertain: false,
+      tetYearRelativeToCivil: 'POST_TET',
+    });
+    expect(classifyTetVsLapXuanWindow(null, null)).toMatchObject({
+      windowStatus: 'NO_TET_LAP_XUAN_DIVERGENCE',
+      divergesOrUncertain: false,
+    });
+
+    // Tailored E-4b DOM notices in Layer 10 without "(E-4b)" or raw Han chars
+    const preTetFixture = realChartFixture({ day: 10, month: 2, year: 2026, hour: 8, gender: 1, name: '' });
+    const preTetView = render(<ElevenLayerReadingHub chartData={preTetFixture.chartData} userInfo={preTetFixture.birth} />);
+    await user.click(within(screen.getByRole('tablist', { name: '11 tầng đọc lá số' })).getByRole('tab', { name: /Vận Hạn/ }));
+    const preTetPanel = preTetView.container.querySelector('.hub-layer-panel');
+    expect(preTetPanel.textContent).toContain('Lưu ý ranh giới Tết Âm lịch và tiết Lập Xuân');
+    expect(preTetPanel.textContent).toContain('sau tiết Lập Xuân nhưng trước giao thừa Tết Âm lịch');
+    expect(preTetPanel.textContent).not.toContain('(E-4b)');
+    expect(preTetPanel.textContent).not.toMatch(RAW_INTERNAL_ID_RX);
+    expect(preTetPanel.textContent).not.toMatch(PRIVATE_PUBLIC_TEXT);
+    preTetView.unmount();
+
+    const postTetFixture = realChartFixture({ day: 25, month: 1, year: 2023, hour: 8, gender: 1, name: '' });
+    const postTetView = render(<ElevenLayerReadingHub chartData={postTetFixture.chartData} userInfo={postTetFixture.birth} />);
+    await user.click(within(screen.getByRole('tablist', { name: '11 tầng đọc lá số' })).getByRole('tab', { name: /Vận Hạn/ }));
+    const postTetPanel = postTetView.container.querySelector('.hub-layer-panel');
+    expect(postTetPanel.textContent).toContain('Lưu ý ranh giới Tết Âm lịch và tiết Lập Xuân');
+    expect(postTetPanel.textContent).toContain('sau giao thừa Tết Âm lịch nhưng trước tiết Lập Xuân');
+    expect(postTetPanel.textContent).not.toContain('(E-4b)');
+    postTetView.unmount();
+
+    // 2. solarYearToLunarBranch bounds & YEAR_BRANCHES spelling
+    expect(solarYearToLunarBranch(1984)).toBe('Tí');
+    expect(solarYearToLunarBranch(2026)).toBe('Ngọ');
+    expect(solarYearToLunarBranch(1960)).toBe('Tí');
+    expect(solarYearToLunarBranch(2199)).toBe('Hợi');
+    expect(solarYearToLunarBranch(1959)).toBeNull();
+    expect(solarYearToLunarBranch(2200)).toBeNull();
+    expect(solarYearToLunarBranch(2026.5)).toBeNull();
+    expect(solarYearToLunarBranch('2026')).toBeNull();
+
+    // 3. Clockwise 1990-06-15 gender: 1 (Canh Ngọ Dương Nam -> direction +1, DV-1 starts at Phụ Mẫu, DV-4 starts at Mệnh)
+    const cwFixture = realChartFixture({ day: 15, month: 6, year: 1990, hour: 8, gender: 1, name: '' });
+    const cwChart = mapChart(cwFixture.chartData);
+    const cwModel = buildTemporalDisplayModel(cwChart, '', cwFixture.chartData.calendar, cwFixture.chartData.lunarInfo, cwFixture.birth, { viewYear: '2026' });
+    expect(cwModel.daiVanParallel.direction).toBe(1);
+    expect(cwModel.daiVanParallel.directionStatus).toBe('CONSISTENT');
+    expect(cwModel.daiVanParallel.adoption).toBe('NOT_ADOPTED');
+    expect(cwModel.daiVanParallel.winner).toBeNull();
+    expect(cwModel.daiVanParallel.comparisonRows).toHaveLength(12);
+    expect(cwModel.daiVanParallel.comparisonRows[0].dv1Classical.title).toMatch(/Phụ mẫu/i);
+    expect(cwModel.daiVanParallel.comparisonRows[0].dv1Classical.adoption).toBe('NOT_ADOPTED');
+    expect(cwModel.daiVanParallel.comparisonRows[0].dv1Classical.winner).toBeNull();
+    expect(cwModel.daiVanParallel.comparisonRows[0].dv4Modern.title).toMatch(/Mệnh/i);
+    expect(cwModel.daiVanParallel.comparisonRows[0].dv4Modern.adoption).toBe('NOT_ADOPTED');
+    expect(cwModel.daiVanParallel.comparisonRows[0].dv4Modern.winner).toBeNull();
+    expect(cwModel.daiVanParallel.decades[0].classicalRange).toBeUndefined();
+    expect(cwModel.daiVanParallel.decades[0].modernRange).toBe(cwModel.daiVanParallel.decades[0].ageRange);
+    expect(cwModel.solarYearContext.viewYear).toBe(2026);
+    expect(cwModel.solarYearContext.derivedBranch).toBe('Ngọ');
+    expect(cwModel.solarYearContext.derivedNominalAge).toBe(37);
+    expect(cwModel.solarYearContext.preTetNoteVi).not.toMatch(/năm\s+\d{4}/);
+    expect(cwModel.luuThaiTue?.branch).toBe('Ngọ');
+    expect(cwModel.ageLookup.status).toBe('IN_DECADE');
+    expect(cwModel.daiVanParallel.comparisonRows.filter((r) => r.isActive)).toHaveLength(1);
+
+    // 4. Counter-clockwise Dương Nữ 1990-06-15 gender: -1 (Canh Ngọ Dương Nữ -> direction -1, DV-1 starts at Huynh Đệ, DV-4 starts at Mệnh)
+    const ccwFixture = realChartFixture({ day: 15, month: 6, year: 1990, hour: 8, gender: -1, name: '' });
+    const ccwChart = mapChart(ccwFixture.chartData);
+    const ccwModel = buildTemporalDisplayModel(ccwChart, '', ccwFixture.chartData.calendar, ccwFixture.chartData.lunarInfo, ccwFixture.birth);
+    expect(ccwModel.daiVanParallel.direction).toBe(-1);
+    expect(ccwModel.daiVanParallel.directionStatus).toBe('CONSISTENT');
+    expect(ccwModel.daiVanParallel.comparisonRows[0].dv1Classical.title).toMatch(/Huynh đệ/i);
+    expect(ccwModel.daiVanParallel.comparisonRows[0].dv4Modern.title).toMatch(/Mệnh/i);
+
+    // 5. Fail-closed direction mismatch & missing gender
+    const mismatchModel = buildTemporalDisplayModel(cwChart, '', cwFixture.chartData.calendar, cwFixture.chartData.lunarInfo, { ...cwFixture.birth, gender: -1 });
+    expect(mismatchModel.daiVanParallel.direction).toBeNull();
+    expect(mismatchModel.daiVanParallel.directionStatus).toBe('DIRECTION_MISMATCH');
+    expect(mismatchModel.daiVanParallel.comparisonRows).toEqual([]);
+    expect(mismatchModel.ageLookup.status).toBe('HELD_UNCERTAIN');
+
+    const missingGenderModel = buildTemporalDisplayModel(cwChart, '', cwFixture.chartData.calendar, cwFixture.chartData.lunarInfo, { ...cwFixture.birth, gender: undefined });
+    expect(missingGenderModel.daiVanParallel.direction).toBeNull();
+    expect(missingGenderModel.daiVanParallel.directionStatus).toBe('MISSING_DIRECTION_DATA');
+    expect(missingGenderModel.ageLookup.status).toBe('HELD_UNCERTAIN');
+
+    // 6. Age lookup edge cases: BEFORE_FIRST_DECADE, AFTER_LAST_DECADE, BEFORE_BIRTH_YEAR, INVALID_AGE, invalidViewYearInput, branchOverridden
+    const preCuc = buildTemporalDisplayModel(cwChart, '', cwFixture.chartData.calendar, cwFixture.chartData.lunarInfo, cwFixture.birth, { nominalAge: '1' });
+    expect(preCuc.ageLookup.status).toBe('BEFORE_FIRST_DECADE');
+    expect(preCuc.ageLookup.noticeVi).toContain('ngoài bảng Đại hạn');
+
+    const post12th = buildTemporalDisplayModel(cwChart, '', cwFixture.chartData.calendar, cwFixture.chartData.lunarInfo, cwFixture.birth, { nominalAge: '140' });
+    expect(post12th.ageLookup.status).toBe('AFTER_LAST_DECADE');
+    expect(post12th.ageLookup.noticeVi).toContain('ngoài bảng Đại hạn');
+
+    const beforeBirth = buildTemporalDisplayModel(cwChart, '', cwFixture.chartData.calendar, cwFixture.chartData.lunarInfo, cwFixture.birth, { viewYear: '1980' });
+    expect(beforeBirth.ageLookup.status).toBe('BEFORE_BIRTH_YEAR');
+    expect(beforeBirth.ageLookup.noticeVi).toContain('ngoài bảng Đại hạn');
+
+    const invalidAge = buildTemporalDisplayModel(cwChart, '', cwFixture.chartData.calendar, cwFixture.chartData.lunarInfo, cwFixture.birth, { nominalAge: 'abc' });
+    expect(invalidAge.ageLookup.status).toBe('INVALID_AGE');
+
+    const invalidYear = buildTemporalDisplayModel(cwChart, '', cwFixture.chartData.calendar, cwFixture.chartData.lunarInfo, cwFixture.birth, { viewYear: '1950' });
+    expect(invalidYear.solarYearContext.invalidViewYearInput).toBe(true);
+    expect(invalidYear.solarYearContext.viewYear).toBeNull();
+    expect(invalidYear.solarYearContext.derivedBranch).toBeNull();
+
+    const overridden = buildTemporalDisplayModel(cwChart, 'Tí', cwFixture.chartData.calendar, cwFixture.chartData.lunarInfo, cwFixture.birth, { viewYear: '2026' });
+    expect(overridden.solarYearContext.derivedBranch).toBe('Ngọ');
+    expect(overridden.solarYearContext.branchOverridden).toBe(true);
+    expect(overridden.luuThaiTue?.branch).toBe('Tí');
+
+    // 7. Uncertain boundary chart (1967-07-07) fails closed to HELD_UNCERTAIN
+    const rawMonth = realChartFixture({ day: 7, month: 7, year: 1967, hour: 8, gender: 1, name: '' });
+    const uncertainMonthData = {
+      ...rawMonth.chartData,
+      calendar: { convention: 'b3-vietnamese-utc7/v1', certainty: 'BOUNDARY_UNCERTAIN', reason: 'NEW_MOON_NEAR_LOCAL_MIDNIGHT' },
+    };
+    const uncertainModel = buildTemporalDisplayModel(mapChart(uncertainMonthData), '', uncertainMonthData.calendar, uncertainMonthData.lunarInfo, rawMonth.birth, { viewYear: '2026', nominalAge: '30' });
+    expect(uncertainModel.ageLookup.status).toBe('HELD_UNCERTAIN');
+    expect(uncertainModel.daiVanParallel.held).toBe(true);
+    expect(uncertainModel.daiVanParallel.comparisonRows).toEqual([]);
+    expect(uncertainModel.luuThaiTue).toBeNull();
+
+    // 8. Interactive DOM test: year 2026 -> Ngọ + active row, branch override, chart-scoped reset, held items, public text guards & axe-core
+    const { container, rerender } = render(
+      <ElevenLayerReadingHub chartData={cwFixture.chartData} userInfo={cwFixture.birth} />,
+    );
+    await user.click(within(screen.getByRole('tablist', { name: '11 tầng đọc lá số' })).getByRole('tab', { name: /Vận Hạn/ }));
+    const panel = container.querySelector('.hub-layer-panel');
+
+    const yearInput = within(panel).getByLabelText('Năm dương lịch cần xem');
+    const ageInput = within(panel).getByLabelText('Tuổi mụ đối chiếu Đại Vận');
+    const branchSelect = within(panel).getByRole('combobox', { name: 'Địa chi năm xem (Lưu Thái Tuế)' });
+
+    await user.type(yearInput, '2026');
+    expect(panel.textContent).toContain('Lưu Thái Tuế (Ngọ)');
+    expect(panel.textContent).toContain('chưa phê duyệt làm chuẩn duy nhất');
+
+    const table = within(panel).getByRole('table');
+    const bodyRows = within(within(table).getAllByRole('rowgroup')[1]).getAllByRole('row');
+    expect(bodyRows).toHaveLength(12);
+    const activeRows = bodyRows.filter((row) => row.getAttribute('aria-current') === 'true');
+    expect(activeRows).toHaveLength(1);
+    expect(activeRows[0].textContent).toContain('Đang đối chiếu');
+
+    // Held items remain explicitly held
+    expect(panel.textContent).toContain('Tiểu Vận');
+    expect(panel.textContent).toContain('Đẩu Quân');
+    expect(panel.textContent).toContain('Nguyệt Hạn');
+
+    // Hygiene checks & axe-core on Layer 10 with controls + 12-row DV-1/DV-4 table
+    expect(panel.textContent).not.toContain('(E-4b)');
+    expect(panel.textContent).not.toMatch(RAW_INTERNAL_ID_RX);
+    expect(panel.textContent).not.toMatch(PRIVATE_PUBLIC_TEXT);
+    const axeRes = await axe.run(container, AXE_OPTIONS);
+    expect(axeRes.violations).toEqual([]);
+
+    // Explicit branch override notice
+    await user.selectOptions(branchSelect, 'Tí');
+    expect(panel.textContent).toContain('Lưu Thái Tuế (Tí)');
+    expect(panel.textContent).toContain('Đang dùng địa chi tự chọn (Tí)');
+
+    // Pre-Cục age input shows "ngoài bảng Đại hạn"
+    await user.type(ageInput, '1');
+    expect(panel.textContent).toContain('ngoài bảng Đại hạn');
+
+    // Reset button clears overrides
+    await user.click(within(panel).getByRole('button', { name: 'Đặt lại đối chiếu năm / tuổi' }));
+    expect(yearInput).toHaveValue('');
+    expect(ageInput).toHaveValue('');
+    expect(branchSelect).toHaveValue('');
+
+    // Re-enter year and verify chart-scoped reset when chartData prop changes
+    await user.type(yearInput, '2026');
+    expect(yearInput).toHaveValue('2026');
+    const nextFixture = realChartFixture({ day: 15, month: 6, year: 1990, hour: 8, gender: -1, name: '' });
+    rerender(<ElevenLayerReadingHub chartData={nextFixture.chartData} userInfo={nextFixture.birth} />);
+    expect(within(panel).getByLabelText('Năm dương lịch cần xem')).toHaveValue('');
+    expect(within(panel).getByLabelText('Tuổi mụ đối chiếu Đại Vận')).toHaveValue('');
+    expect(within(panel).getByRole('combobox', { name: 'Địa chi năm xem (Lưu Thái Tuế)' })).toHaveValue('');
+
+    // 9. Review follow-ups: rawAgeFromViewYear > 150, Feb 2/3/5/6 + lunarYear null, Feb 30, full-12 gridDir check, invalid strings, explicit age override, aria-describedby, no duplicate directionNoticeVi
+    const oldAgeModel = buildTemporalDisplayModel(
+      cwChart,
+      '',
+      cwFixture.chartData.calendar,
+      { ...cwFixture.chartData.lunarInfo, lunarYear: 1850 },
+      { ...cwFixture.birth, year: 1850 },
+      { viewYear: '2026' },
+    );
+    expect(oldAgeModel.ageLookup.status).toBe('AFTER_LAST_DECADE');
+    expect(oldAgeModel.ageLookup.nominalAge).toBe(177);
+    expect(oldAgeModel.ageLookup.noticeVi).toContain('ngoài bảng Đại hạn');
+
+    // Feb 2/3/5/6 boundaries & lunarYear null on Feb 4 vs Feb 10 + invalid Feb 30
+    expect(classifyTetVsLapXuanWindow({ year: 2026, month: 2, day: 2 }, 2026).windowStatus).toBe('POST_TET_PRE_LAP_XUAN');
+    expect(classifyTetVsLapXuanWindow({ year: 2026, month: 2, day: 3 }, 2025).windowStatus).toBe('APPROXIMATE_SOLAR_TERM_WINDOW');
+    expect(classifyTetVsLapXuanWindow({ year: 2026, month: 2, day: 5 }, 2025).windowStatus).toBe('APPROXIMATE_SOLAR_TERM_WINDOW');
+    expect(classifyTetVsLapXuanWindow({ year: 2026, month: 2, day: 6 }, 2025).windowStatus).toBe('PRE_TET_POST_LAP_XUAN');
+    expect(classifyTetVsLapXuanWindow({ year: 2026, month: 2, day: 4 }, null).windowStatus).toBe('APPROXIMATE_SOLAR_TERM_WINDOW');
+    expect(classifyTetVsLapXuanWindow({ year: 2026, month: 2, day: 10 }, null).windowStatus).toBe('NO_TET_LAP_XUAN_DIVERGENCE');
+    expect(classifyTetVsLapXuanWindow({ year: 2026, month: 2, day: 30 }, 2026).windowStatus).toBe('NO_TET_LAP_XUAN_DIVERGENCE');
+
+    // Scrambled k=5 palace daiHan fails closed across full-12 sequence check
+    const scrambledChart = structuredClone(cwChart);
+    const k5Pos = ((scrambledChart.menhId - 1 + 5) % 12) + 1;
+    scrambledChart.palaces[k5Pos].daiHan = 999;
+    const scrambledModel = buildTemporalDisplayModel(scrambledChart, '', cwFixture.chartData.calendar, cwFixture.chartData.lunarInfo, cwFixture.birth);
+    expect(scrambledModel.daiVanParallel.direction).toBeNull();
+    expect(scrambledModel.daiVanParallel.directionStatus).toBe('MISSING_DIRECTION_DATA');
+    expect(scrambledModel.daiVanParallel.comparisonRows).toEqual([]);
+    expect(scrambledModel.periodStatusLabels.find((row) => row.id === 'dai_van')?.held).toBe(true);
+    expect(scrambledModel.periodStatusLabels.find((row) => row.id === 'dai_van')?.statusLabel).not.toContain('đối chiếu song song 2 quy ước');
+
+    // Invalid strict-int strings & explicit nominalAge overriding derivedNominalAge
+    for (const badAge of ['30.5', '-5', '0', '151', '1e2', '+5']) {
+      expect(buildTemporalDisplayModel(cwChart, '', cwFixture.chartData.calendar, cwFixture.chartData.lunarInfo, cwFixture.birth, { nominalAge: badAge }).ageLookup.status).toBe('INVALID_AGE');
+    }
+    const overrideAgeModel = buildTemporalDisplayModel(cwChart, '', cwFixture.chartData.calendar, cwFixture.chartData.lunarInfo, cwFixture.birth, { viewYear: '2026', nominalAge: '25' });
+    expect(overrideAgeModel.solarYearContext.derivedNominalAge).toBe(37);
+    expect(overrideAgeModel.ageLookup.nominalAge).toBe(25);
+    expect(overrideAgeModel.ageLookup.status).toBe('IN_DECADE');
+
+    // Uncertain chart keeps branchOverridden false and does not leak derived branch into select placeholder
+    const uncertainOverride = buildTemporalDisplayModel(mapChart(uncertainMonthData), 'Tí', uncertainMonthData.calendar, uncertainMonthData.lunarInfo, rawMonth.birth, { viewYear: '2026' });
+    expect(uncertainOverride.solarYearContext.branchOverridden).toBe(false);
+
+    // Invalid year/age aria-invalid + aria-describedby linkage in DOM
+    await user.type(yearInput, '1950');
+    expect(yearInput).toHaveAttribute('aria-invalid', 'true');
+    const yearErrId = yearInput.getAttribute('aria-describedby');
+    expect(yearErrId).toBeTruthy();
+    expect(document.getElementById(yearErrId)?.textContent).toContain('1960 đến 2199');
+
+    await user.type(ageInput, '1e2');
+    expect(ageInput).toHaveAttribute('aria-invalid', 'true');
+    const ageErrId = ageInput.getAttribute('aria-describedby');
+    expect(ageErrId).toBeTruthy();
+    expect(document.getElementById(ageErrId)?.textContent).toContain('1 đến 150');
+
+    // Missing direction renders directionNoticeVi once outside collapsed details (no duplicate adjacent box)
+    const missingGenderView = render(<ElevenLayerReadingHub chartData={cwFixture.chartData} userInfo={{ ...cwFixture.birth, gender: undefined }} />);
+    await user.click(within(missingGenderView.container.querySelector('.hub-layer-tablist')).getByRole('tab', { name: /Vận Hạn/ }));
+    const mgPanel = missingGenderView.container.querySelector('.hub-layer-panel');
+    const outsideDetails = [...mgPanel.querySelectorAll('p.hub-neutral-box')].filter((el) => !el.closest('details'));
+    const matchingNotice = outsideDetails.filter((el) => el.textContent.includes('Chưa đủ dữ liệu thiên can năm sinh'));
+    expect(matchingNotice).toHaveLength(1);
+    expect(mgPanel.querySelector('details p.hub-neutral-box')?.textContent).toContain('Chưa đủ dữ liệu thiên can năm sinh');
+    missingGenderView.unmount();
   });
 });
