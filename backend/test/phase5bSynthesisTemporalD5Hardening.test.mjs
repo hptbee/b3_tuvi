@@ -13,6 +13,9 @@ import {
     inspectD5MenhStructuralGeometryInert,
 } from '../src/knowledge/semantics/domainContracts/d5VoChinhDieu.js';
 import {
+    BRIGHTNESS_AUTHORITY,
+    OD_CT13_01_PALACES,
+    brightnessAuthorityOf,
     buildReleasedSynthesis,
     buildD4ContractBoundary,
     buildD4EntailmentBridge,
@@ -588,4 +591,167 @@ test('Phase 5B 4: temporalEvaluation passes authority to buildTemporalClauseRead
         assert.equal(env.temporalAssessment.publicSurfaceBoundary.held, true);
         assert.equal(env.temporalAssessment.governance.datedEventProblemsCount, 0);
     }
+});
+
+test('Phase 5B 5 (F6.1-2, F6.1-4, F6.3-1..5): whole-chart schema alignment, OD-CT13-01 brightness scope, sevenThemes dedup/formation/UNKNOWN-polarity/trace propagation & clean Vietnamese prose', async () => {
+    const synCanh = await buildReleasedSynthesis({ ...BIRTH_1990, name: '' }, { authority: liveAuthority });
+    assert.equal(synCanh.ok, true);
+    const p4 = synCanh.wholeChart.phase4WholeChartIntelligence;
+
+    // F6.1-2a: starSystem60Deep populates coherenceKind, catalystCount, breakerCount & coherenceKindCounts
+    assert.equal(p4.starSystem60Deep.ok, true);
+    const coherenceCountsSum = Object.values(p4.starSystem60Deep.deepSummary.coherenceKindCounts).reduce((a, b) => a + b, 0);
+    assert.equal(coherenceCountsSum, 12, 'coherenceKindCounts must sum to all 12 canonical palaces');
+    assert.ok(Object.values(p4.starSystem60Deep.byPalace).every((pe) => typeof pe.coherenceKind === 'string' && pe.coherenceKind.length > 0));
+    assert.ok(Object.values(p4.starSystem60Deep.byPalace).some((pe) => pe.catalystCount > 0));
+    assert.ok(Object.values(p4.starSystem60Deep.byPalace).some((pe) => pe.breakerCount > 0));
+
+    // F6.1-2b: tuHoaAndPhiTinhTopology populates stemName, stemIndex, unanimous/disputed counts, laiNhan bacPhaiFunctionId, and DISPUTED_NATAL_TU_HOA_STEM_SLOTS
+    assert.equal(p4.tuHoaAndPhiTinhTopology.ok, true);
+    assert.equal(p4.tuHoaAndPhiTinhTopology.stemName, 'Canh');
+    assert.equal(p4.tuHoaAndPhiTinhTopology.stemIndex, 6);
+    assert.equal(p4.tuHoaAndPhiTinhTopology.unanimousSlotCount, 2);
+    assert.equal(p4.tuHoaAndPhiTinhTopology.disputedSlotCount, 2);
+    assert.deepEqual(p4.tuHoaAndPhiTinhTopology.disputedSlots.map((d) => d.slotKey).sort(), ['Canh:hoa_khoa', 'Canh:hoa_ky']);
+    assert.ok(typeof p4.tuHoaAndPhiTinhTopology.laiNhanSummary.bacPhaiFunctionId === 'string' && p4.tuHoaAndPhiTinhTopology.laiNhanSummary.bacPhaiFunctionId.length > 0);
+    assert.ok(p4.unknownPropagation.items.some((it) => it.kind === 'DISPUTED_NATAL_TU_HOA_STEM_SLOTS'));
+
+    // F6.1-2c/d: Song Loc & VCD Tu Tuc checks match actual emitted schemas
+    const cleanTuTucSyn = await buildReleasedSynthesis({ day: 15, month: 4, year: 1970, hour: 6, gender: 1, name: '' }, { authority: liveAuthority });
+    assert.equal(cleanTuTucSyn.vcdStructuralEvidence.status, 'BORROWING_CONTEXT_ONLY');
+    assert.ok(
+        cleanTuTucSyn.wholeChart.phase4WholeChartIntelligence.sevenThemes.themesById.relationships_family.supportingEvidenceIds
+            .includes('vcd:d5_1a_tu_tuc_borrowing_context'),
+        'clean D5-1A tu_tuc VCD must surface vcd:d5_1a_tu_tuc_borrowing_context',
+    );
+    const oppTrietSyn = await buildReleasedSynthesis({ day: 15, month: 11, year: 1971, hour: 16, gender: 1, name: '' }, { authority: liveAuthority });
+    assert.equal(oppTrietSyn.vcdStructuralEvidence.status, 'UNRESOLVED');
+    assert.ok(
+        !oppTrietSyn.wholeChart.phase4WholeChartIntelligence.sevenThemes.themesById.relationships_family.supportingEvidenceIds
+            .includes('vcd:d5_1a_tu_tuc_borrowing_context'),
+        'UNRESOLVED Tuần/Triệt tu_tuc VCD must NOT surface vcd:d5_1a_tu_tuc_borrowing_context',
+    );
+    const castChart = normalizedChartCastOf({ ...BIRTH_1990, name: '' }).chart;
+    const songLocThemes = buildControlledSevenThemesSynthesis({
+        chart: castChart,
+        birth: BIRTH_1990,
+        tuHoaAndPhiTinhTopology: {
+            ok: true,
+            disputedSlotCount: 0,
+            songLocStaticPointer: { status: 'RESOLVED_STATIC_NATAL_ONLY', relation: 'TAM_HOP_TRINE_HOI', dynamicMultiPlateStatus: 'WITHHELD' },
+        },
+        axes6Plus1: buildSixPlusOneAxesGeometry(castChart),
+        authority: liveAuthority,
+    });
+    assert.ok(songLocThemes.themesById.financial_tendencies.supportingEvidenceIds.includes('tuHoa:song_loc_static_pointer'));
+    const songLocNonConv = buildControlledSevenThemesSynthesis({
+        chart: castChart,
+        birth: BIRTH_1990,
+        tuHoaAndPhiTinhTopology: {
+            ok: true,
+            disputedSlotCount: 0,
+            songLocStaticPointer: { status: 'RESOLVED_STATIC_NATAL_ONLY', relation: 'NON_CONVERGENT', dynamicMultiPlateStatus: 'WITHHELD' },
+        },
+        axes6Plus1: buildSixPlusOneAxesGeometry(castChart),
+        authority: liveAuthority,
+    });
+    assert.ok(!songLocNonConv.themesById.financial_tendencies.supportingEvidenceIds.includes('tuHoa:song_loc_static_pointer'));
+
+    // F6.3-1: Cross-theme dedup metadata & separated V3 vs structural/formation counts
+    const st = p4.sevenThemes;
+    assert.equal(st.overlapDisclosed, true);
+    const allThemeV3UnitIds = st.themes.flatMap((t) => t.citedV3UnitIds);
+    assert.equal(st.uniqueCitedUnitCount, new Set(allThemeV3UnitIds).size);
+    assert.equal(st.totalThemeUnitReferences, allThemeV3UnitIds.length);
+    assert.ok(st.uniqueCitedUnitCount <= synCanh.wholeChart.evidenceIndex.length);
+    for (const t of st.themes) {
+        assert.equal(t.counts.v3Units, t.citedV3UnitIds.length);
+        assert.equal(t.counts.structuralMarkers, t.structuralMarkerIds.length);
+        assert.equal(t.counts.formationRefs, t.formationRefIds.length);
+    }
+
+    // F6.3-2 & F6.3-3: Formation routing strictly by canonical lifecycle state across all 7 themes + UNKNOWN polarity preserved
+    const digestU = '1'.repeat(64);
+    const formAndUnknownThemes = buildControlledSevenThemesSynthesis({
+        chart: castChart,
+        birth: BIRTH_1990,
+        evidenceIndex: [
+            { unitId: 'P2:tu_vi:menh:1', homeFunctionId: 'menh', starId: 'tu_vi', hostCategory: 'chinh_tinh', sourcePolarity: 'UNKNOWN', contentDigest: digestU },
+        ],
+        formationLifecycle86: {
+            ok: true,
+            disputedLifecycleCount: 0,
+            notableSpecs: [
+                { formationId: 'f_est', anchors: ['thien_di'], primaryLifecycleState: 'FULLY_SATISFIED_THANH_CACH', disruptingConditions: [] },
+                { formationId: 'f_brk', anchors: ['quan_loc'], primaryLifecycleState: 'FORMATION_BROKEN_PHA_CACH', disruptingConditions: ['s1'] },
+                { formationId: 'f_part', anchors: ['menh'], primaryLifecycleState: 'PARTIALLY_SATISFIED', disruptingConditions: [] },
+                { formationId: 'f_unres', anchors: ['tai_bach'], primaryLifecycleState: 'EXPLICITLY_UNRESOLVED', disruptingConditions: [] },
+            ],
+        },
+        axes6Plus1: buildSixPlusOneAxesGeometry(castChart),
+        authority: liveAuthority,
+    });
+    const career = formAndUnknownThemes.themesById.career_development;
+    assert.ok(career.supportingEvidenceIds.includes('formation:f_est'), 'thien_di established formation must appear in career_development');
+    assert.ok(!career.supportingEvidenceIds.includes('formation:f_part'), 'PARTIALLY_SATISFIED must NEVER enter supportingEvidenceIds');
+    assert.ok(!career.supportingEvidenceIds.includes('formation:f_brk'), 'BROKEN must NEVER enter supportingEvidenceIds');
+    assert.ok(career.countervailingEvidenceIds.includes('formation_disruption:f_brk'));
+    assert.ok(career.unresolvedAssumptionIds.includes('formation_unresolved:f_part:PARTIALLY_SATISFIED'));
+    const fin = formAndUnknownThemes.themesById.financial_tendencies;
+    assert.ok(!fin.supportingEvidenceIds.includes('formation:f_unres'));
+    assert.ok(fin.unresolvedAssumptionIds.includes('formation_unresolved:f_unres:EXPLICITLY_UNRESOLVED'));
+    const pers = formAndUnknownThemes.themesById.personality_behavior;
+    assert.ok(pers.neutralOrMixedEvidenceIds.includes('P2:tu_vi:menh:1'), 'UNKNOWN polarity unit preserved in neutralOrMixedEvidenceIds');
+    assert.deepEqual(pers.unknownPolarityEvidenceIds, ['P2:tu_vi:menh:1']);
+    assert.ok(formAndUnknownThemes.uniqueCitedUnitIds.includes('P2:tu_vi:menh:1'));
+
+    // F6.3-4: buildPhase4WholeChartIntelligence propagates incompleteTrace / sevenThemes.ok === false to INCOMPLETE_TRACE
+    const tamperedPalaces = structuredClone(synCanh.palaces);
+    tamperedPalaces[0].groups.unresolved.push({ kind: 'SELECTION_TRACE_INCOMPLETE', starId: 'tu_vi' });
+    const traceP4 = buildPhase4WholeChartIntelligence({
+        chart: castChart,
+        birth: BIRTH_1990,
+        palaces: tamperedPalaces,
+        evidenceIndex: synCanh.wholeChart.evidenceIndex,
+        axes6Plus1: synCanh.wholeChart.axes6Plus1,
+        d4Entailment: synCanh.wholeChart.d4Entailment,
+        authority: liveAuthority,
+    });
+    assert.equal(traceP4.ok, true);
+    assert.equal(traceP4.status, 'INCOMPLETE_TRACE');
+    assert.equal(traceP4.traceStatus, 'INCOMPLETE_TRACE');
+    assert.equal(traceP4.publicSummaryAuthorized, false);
+
+    // F6.3-5: No internal contract/regime tokens in *Vi prose fields
+    const internalTokenRx = /\b(?:D5-1A|MDC-D7\/1|MDC-D4-ENTAIL\/1|Regime D-[AB]|D-[2457])\b/;
+    const viStrings = [
+        synCanh.temporalBoundary.disclosureVi,
+        ...synCanh.d4TraceableSummary.schoolDifferences.map((s) => s.topicVi),
+        ...p4.crossSchoolDisagreements.map((s) => s.topicVi),
+        ...p4.unknownPropagation.items.map((s) => s.summaryLabelVi),
+        ...st.themes.flatMap((t) => t.summaryLinesVi),
+    ].filter((s) => typeof s === 'string');
+    assert.ok(viStrings.length > 0);
+    for (const s of viStrings) {
+        assert.equal(internalTokenRx.test(s), false, `Internal token leaked in Vietnamese prose: ${s}`);
+    }
+
+    // F6.1-4: OD-CT13-01 palaces ['huynh_de', 'tu_tuc', 'tat_ach'] require [P2_BR, P2_BR_DN, OD_CT13_01]
+    assert.deepEqual(OD_CT13_01_PALACES, ['huynh_de', 'tu_tuc', 'tat_ach']);
+    for (const fn of OD_CT13_01_PALACES) {
+        const inactive = brightnessAuthorityOf(fn, 'thai_duong', [DK.P2_BR, DK.P2_BR_DN]);
+        assert.equal(inactive.authority, BRIGHTNESS_AUTHORITY.PALACE_P2BR_DN);
+        assert.deepEqual(inactive.decisions, [DK.P2_BR, DK.P2_BR_DN, DK.OD_CT13_01]);
+        assert.equal(inactive.decisionStatus, 'INACTIVE');
+        assert.equal(inactive.leafOutcome, 'UNRESOLVED');
+
+        const active = brightnessAuthorityOf(fn, 'thai_duong', [DK.P2_BR, DK.P2_BR_DN, DK.OD_CT13_01]);
+        assert.equal(active.authority, BRIGHTNESS_AUTHORITY.PALACE_P2BR_DN);
+        assert.equal(active.decisionStatus, 'ACTIVE');
+        assert.equal(active.leafOutcome, 'PER_UNIT_LEAF');
+    }
+    const ct13Ext = synCanh.wholeChart.domain.brightness.palaceDayNight.ct13Extension;
+    assert.equal(ct13Ext.decision, DK.OD_CT13_01);
+    assert.deepEqual(ct13Ext.scope, ['huynh_de', 'tu_tuc', 'tat_ach']);
+    assert.equal(ct13Ext.status, 'ACTIVE');
 });

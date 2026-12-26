@@ -11,7 +11,10 @@ import {
     SHARED_VCD_D5_1A_SCHEMA,
     R_SECTION_ROSTER_31,
     R_SECTION_CANDIDATE_ROSTER,
+    d5BorrowingEvidence,
+    evaluateD5MenhStructuralGeometry,
     evaluateSharedVcdD51A,
+    inspectD5MenhStructuralGeometryInert,
 } from '../src/knowledge/semantics/domainContracts/d5VoChinhDieu.js';
 import { getCachedPublishedDomainAuthority } from '../src/knowledge/semantics/domainContracts/publishedAuthority.js';
 import { createSimulatedAdoption } from '../src/knowledge/semantics/domainContracts/simulation.js';
@@ -293,4 +296,46 @@ test('Phase F 7 (F3/SEC-03): malformed charts, non-array palaces, duplicate oppo
     assert.equal(unknownStarRes.reason, 'OPPOSITE_STARS_INVALID');
     assert.equal(unknownStarRes.borrowingContextAvailable, false);
     assert.deepEqual(unknownStarRes.borrowedContext, []);
+});
+
+test('Phase F 8 (F6.4-1..3): d5BorrowingEvidence enforces opposite-palace Tuan/Triet parity and D5 Menh geometry validates branchId & oppositeBranch', () => {
+    // 1. Opposite-palace Triet on 1971-11-15 h=16 holds UNRESOLVED_D5 in d5BorrowingEvidence (parity with evaluateSharedVcdD51A)
+    const oppTrietChart = normalizedChartCastOf({ ...OPPOSITE_TRIET_TU_TUC_INPUT, name: '' }).chart;
+    const ev = d5BorrowingEvidence(oppTrietChart, { capability: liveAuthority });
+    assert.equal(ev.status, 'UNRESOLVED_D5');
+    assert.ok(ev.holds.includes('D5_MARKER_READING_OPEN'));
+    assert.deepEqual(ev.prospective.context, []);
+    assert.equal(ev.prospective.oppositeHasTuanTriet, true);
+
+    // Clean tu_tuc VCD (1970-04-15 h=6) still resolves BORROWING_CONTEXT_ONLY
+    const cleanChart = normalizedChartCastOf({ ...CLEAN_TU_TUC_VCD_INPUT, name: '' }).chart;
+    const cleanEv = d5BorrowingEvidence(cleanChart, { capability: liveAuthority });
+    assert.equal(cleanEv.status, 'BORROWING_CONTEXT_ONLY');
+    assert.ok(cleanEv.prospective.context.length > 0);
+    assert.equal(cleanEv.prospective.oppositeHasTuanTriet, false);
+
+    // 2. inspectD5MenhStructuralGeometryInert rejects invalid branchId (0, 13, non-integer) or non-opposite thien_di branch
+    const baseChart = normalizedChartCastOf({ ...CLEAN_TU_TUC_VCD_INPUT, name: '' }).chart;
+    const badMenhBranch = structuredClone(baseChart);
+    badMenhBranch.palaces.find((p) => p.functionId === 'menh').branchId = 0;
+    const rBadMenh = inspectD5MenhStructuralGeometryInert(badMenhBranch);
+    assert.equal(rBadMenh.status, 'NOT_EVALUABLE');
+    assert.equal(rBadMenh.reason, 'INVALID_OPPOSITE_PALACE_GEOMETRY');
+
+    const badDiBranch = structuredClone(baseChart);
+    badDiBranch.palaces.find((p) => p.functionId === 'thien_di').branchId = 13;
+    const rBadDi = inspectD5MenhStructuralGeometryInert(badDiBranch);
+    assert.equal(rBadDi.status, 'NOT_EVALUABLE');
+    assert.equal(rBadDi.reason, 'INVALID_OPPOSITE_PALACE_GEOMETRY');
+
+    const nonOppDi = structuredClone(baseChart);
+    const mBranch = nonOppDi.palaces.find((p) => p.functionId === 'menh').branchId;
+    nonOppDi.palaces.find((p) => p.functionId === 'thien_di').branchId = (mBranch % 12) + 1;
+    const rNonOpp = inspectD5MenhStructuralGeometryInert(nonOppDi);
+    assert.equal(rNonOpp.status, 'NOT_EVALUABLE');
+    assert.equal(rNonOpp.reason, 'INVALID_OPPOSITE_PALACE_GEOMETRY');
+
+    // Authority gate remains fail-closed without MDC-D5-MENH-STRUCT/1#D5-MENH-STRUCT-V1
+    const closedMenh = evaluateD5MenhStructuralGeometry(nonOppDi, liveAuthority);
+    assert.equal(closedMenh.status, 'UNRESOLVED_AUTHORITY');
 });

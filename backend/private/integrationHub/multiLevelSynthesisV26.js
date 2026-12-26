@@ -37,6 +37,10 @@ import {
     synthesize as d4Synthesize,
 } from '../../src/knowledge/semantics/domainContracts/d4Synthesis.js';
 import {
+    classifyMajorContextualRuleBasis,
+    isDerivedMajorCell,
+} from '../../src/interpretation/derivedMajorBasis.js';
+import {
     GAP_TEXT_VI,
     PUBLICATION as RELEASED_SYNTHESIS_PUBLICATION,
     RELEASED_SYNTHESIS_SCHEMA,
@@ -543,6 +547,9 @@ function inspectGenuineAuthority(rawAuthority) {
             d7Ln1ActiveInV2: false,
             d3NatalL10ActiveInV2: false,
             d5ActiveInV2: false,
+            d51aActiveInV2: false,
+            d5S2BorrowingAdopted: false,
+            d5MenhStructActiveInV2: false,
         };
     }
     if (typeof rawAuthority !== 'object' || Array.isArray(rawAuthority) || types.isProxy(rawAuthority)) {
@@ -557,6 +564,9 @@ function inspectGenuineAuthority(rawAuthority) {
             d7Ln1ActiveInV2: false,
             d3NatalL10ActiveInV2: false,
             d5ActiveInV2: false,
+            d51aActiveInV2: false,
+            d5S2BorrowingAdopted: false,
+            d5MenhStructActiveInV2: false,
         };
     }
     const info = inspectAuthority(rawAuthority);
@@ -572,12 +582,16 @@ function inspectGenuineAuthority(rawAuthority) {
             d7Ln1ActiveInV2: false,
             d3NatalL10ActiveInV2: false,
             d5ActiveInV2: false,
+            d51aActiveInV2: false,
+            d5S2BorrowingAdopted: false,
+            d5MenhStructActiveInV2: false,
         };
     }
     const lanes = decisionLanes(rawAuthority);
     const active = activeDecisions(rawAuthority);
     const activeList = active ? [...active].sort() : [];
     const isV2 = (k) => Boolean(active && active.has(k) && lanes && lanes[k] === DECISION_LANES.V2);
+    const d51aActiveInV2 = isV2(DK.D5_1A);
     return {
         provided: true,
         genuine: true,
@@ -589,7 +603,10 @@ function inspectGenuineAuthority(rawAuthority) {
         d2ActiveInV2: isV2(DK.D2_STRUCT) && isV2(DK.D2_DIGEST) && isV2(DK.D2_UNIT),
         d7Ln1ActiveInV2: isV2(DK.D7_LN1),
         d3NatalL10ActiveInV2: isV2(DK.L10),
-        d5ActiveInV2: isV2(DK.D5_VCD ?? 'MDC-D5/1#D5-VCD'),
+        d5ActiveInV2: d51aActiveInV2,
+        d51aActiveInV2,
+        d5S2BorrowingAdopted: false,
+        d5MenhStructActiveInV2: isV2(DK.D5_MENH_STRUCT_V1),
     };
 }
 
@@ -660,9 +677,21 @@ function resolveSafeChartAndBirth(rawChartOrBirth, extraOptions = {}) {
             : (isBirthInputCandidate(extraOptions.birthInput)
                 ? { ...extraOptions.birthInput, gender: normalizeGenderValue(extraOptions.birthInput.gender) }
                 : null);
-        const calendarCertainty = extraOptions.calendarCertainty
-            ?? safeObj.calendar?.certainty
-            ?? (birthInput ? (isB3LunarYearUncertain(birthInput) ? 'BOUNDARY_UNCERTAIN' : 'COMPUTED') : 'COMPUTED');
+        const rawChartCertainty = safeObj.calendar?.certainty;
+        const chartCertainty = rawChartCertainty === undefined || rawChartCertainty === null
+            ? null
+            : (typeof rawChartCertainty === 'string' && rawChartCertainty.length > 0 ? rawChartCertainty : 'BOUNDARY_UNCERTAIN');
+        const birthUncertain = Boolean(birthInput && isB3LunarYearUncertain(birthInput));
+        const rawOptCertainty = extraOptions.calendarCertainty;
+        const optCertainty = rawOptCertainty === undefined || rawOptCertainty === null
+            ? null
+            : (typeof rawOptCertainty === 'string' && rawOptCertainty.length > 0 ? rawOptCertainty : 'BOUNDARY_UNCERTAIN');
+        // Fail-closed: caller options can tighten certainty, never downgrade a non-COMPUTED chart or uncertain birth boundary to COMPUTED.
+        const calendarCertainty = chartCertainty && chartCertainty !== 'COMPUTED'
+            ? chartCertainty
+            : (birthUncertain
+                ? 'BOUNDARY_UNCERTAIN'
+                : (optCertainty && optCertainty !== 'COMPUTED' ? optCertainty : 'COMPUTED'));
         return {
             ok: true,
             sourceKind: 'NORMALIZED_CHART',
@@ -1659,9 +1688,15 @@ function buildFailClosedTenLevel(reasonCode, extra = {}) {
     });
 }
 
-function classifyV3UnitRuleBasis(starId, unitId, servedUnder) {
+function classifyV3UnitRuleBasis(starId, unitId, servedUnder, palaceId = null) {
     if (MAJOR_STAR_SET.has(starId)) {
-        return 'classical_rule';
+        return classifyMajorContextualRuleBasis({
+            unitId,
+            servedUnder,
+            starId,
+            palaceId,
+            explicitBasisLabel: 'classical_rule',
+        });
     }
     if (
         LEVELC_UNIT_SET.has(unitId)
@@ -1704,7 +1739,7 @@ function evaluateLevel1IndividualStars(chart, birthInput, v3Runtime, calendarCer
             let undeterminedUnits = [];
             let v3Availability = hasAuthorizedV3Cell ? 'AUTHORIZED_NOT_EXECUTED' : 'NO_AUTHORIZED_RECORD';
             let ruleBasis = isMajor
-                ? 'classical_rule'
+                ? (isDerivedMajorCell(s.starId, p.functionId) ? 'derived_rule' : 'classical_rule')
                 : (hasAuthorizedV3Cell
                     ? (LEVELC_DERIVED_ONLY_CELL_SET.has(cellKey) && !EXPLICIT_CONTEXTUAL_CELL_SET.has(cellKey)
                         ? 'derived_rule'
@@ -1715,7 +1750,7 @@ function evaluateLevel1IndividualStars(chart, birthInput, v3Runtime, calendarCer
                 const res = v3Runtime.interpretIdentified(birthInput, { starId: s.starId, palaceId: p.functionId });
                 v3Availability = res.response?.availability ?? 'not_evaluable';
                 servedUnits = (res.served ?? []).map((idObj) => {
-                    const basis = classifyV3UnitRuleBasis(s.starId, idObj.unitId, idObj.servedUnder);
+                    const basis = classifyV3UnitRuleBasis(s.starId, idObj.unitId, idObj.servedUnder, p.functionId);
                     servedUnitIds.push(idObj.unitId);
                     return {
                         unitId: idObj.unitId,
@@ -1833,12 +1868,15 @@ function evaluateLevel2SamePalaceStarGroups(chart) {
     };
 }
 
-function evaluateLevel3MajorHostAndVcd(chart) {
+function evaluateLevel3MajorHostAndVcd(chart, authInfo = null) {
     const d5Bijection = evaluateD5All12PalacesBijectionAudit(chart);
     const tuTucD5 = evaluateD5SharedPredicate(chart, 'tu_tuc');
     const menhD5 = evaluateD5SharedPredicate(chart, 'menh');
     const claimIds = [];
     const perPalace = {};
+    const d5AuthorityState = authInfo?.d51aActiveInV2
+        ? 'D5_1A_ACTIVE_S2_NOT_ADOPTED'
+        : 'D5_NOT_ADOPTED';
 
     for (let i = 0; i < chart.palaces.length; i += 1) {
         const p = chart.palaces[i];
@@ -1861,7 +1899,7 @@ function evaluateLevel3MajorHostAndVcd(chart) {
     return {
         levelId: 'L3_MAJOR_STAR_HOST_RELATIONSHIP',
         engineSchema: D5_SHARED_PREDICATE_SCHEMA,
-        d5AuthorityState: 'D5_NOT_ADOPTED',
+        d5AuthorityState,
         borrowedStarsMutateOccupancy: false,
         allPalacesRLiteralOccupied: d5Bijection.auxiliaryBijectionAudit?.allPalacesRLiteralOccupied === true,
         minAuxAnyPalace: d5Bijection.auxiliaryBijectionAudit?.minAuxAnyPalace ?? null,
@@ -2178,7 +2216,7 @@ export function evaluateTenLevelControlledSynthesis(rawChartOrBirth, rawOptions 
 
     const l1 = evaluateLevel1IndividualStars(chart, birthInput, effectiveV3Runtime, calendarCertainty, includeV3SelectionEvaluation);
     const l2 = evaluateLevel2SamePalaceStarGroups(chart);
-    const l3 = evaluateLevel3MajorHostAndVcd(chart);
+    const l3 = evaluateLevel3MajorHostAndVcd(chart, authInfo);
     const l4 = evaluateLevel4TinhHe(chart);
     const l5 = evaluateLevel5TamPhuongTuChinh(chart);
     const l6 = evaluateLevel6FormationLifecycle(chart);
@@ -2279,6 +2317,9 @@ export function evaluateTenLevelControlledSynthesis(rawChartOrBirth, rawOptions 
             d7Ln1ActiveInV2: authInfo.d7Ln1ActiveInV2,
             d3NatalL10ActiveInV2: authInfo.d3NatalL10ActiveInV2,
             d5ActiveInV2: authInfo.d5ActiveInV2,
+            d51aActiveInV2: authInfo.d51aActiveInV2,
+            d5S2BorrowingAdopted: authInfo.d5S2BorrowingAdopted,
+            d5MenhStructActiveInV2: authInfo.d5MenhStructActiveInV2,
         },
         levelOrder: TEN_SYNTHESIS_LEVEL_IDS,
         levels,

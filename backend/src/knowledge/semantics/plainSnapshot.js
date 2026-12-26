@@ -117,6 +117,7 @@ function visitPlainData(value, limits, validateOnly) {
             if (n !== len + 1 || own[len] !== 'length') throw new Error('sparse');
             if (!validateOnly) out = [];
             for (let i = 0; i < len; i++) {
+                if (own[i] !== String(i)) throw new Error('sparse');
                 const d = Object.getOwnPropertyDescriptor(v, own[i]);
                 if (!d.enumerable || !Object.hasOwn(d, 'value')) throw new Error('property');
                 const child = copy(d.value, level + 1);

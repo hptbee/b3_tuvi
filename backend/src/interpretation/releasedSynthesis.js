@@ -282,6 +282,7 @@ function relationsOf(chart, palace) {
  */
 export const BRIGHTNESS_AUTHORITY = Object.freeze({ MENH_D1: 'MENH_D1', MENH_D1_DN: 'MENH_D1_DN', PALACE_P2BR: 'PALACE_P2BR', PALACE_P2BR_DN: 'PALACE_P2BR_DN', NONE: 'NONE' });
 export const LEAF_OUTCOME = Object.freeze({ UNRESOLVED: 'UNRESOLVED', PER_UNIT_LEAF: 'PER_UNIT_LEAF' });
+export const OD_CT13_01_PALACES = Object.freeze(['huynh_de', 'tu_tuc', 'tat_ach']);
 export function brightnessAuthorityOf(functionId, starId, active) {
     active = decisionKeys(active);
     const known = active !== null, keys = new Set(active);
@@ -290,11 +291,17 @@ export function brightnessAuthorityOf(functionId, starId, active) {
     if (menh) {
         authority = dn ? BRIGHTNESS_AUTHORITY.MENH_D1_DN : BRIGHTNESS_AUTHORITY.MENH_D1;
         decisions = dn ? [DK.D1, DK.DN_COMBINED] : [DK.D1];
-    } else if (dn && !P2BR_DN_PALACES.includes(functionId)) {
+    } else if (dn && P2BR_DN_PALACES.includes(functionId)) {
+        authority = BRIGHTNESS_AUTHORITY.PALACE_P2BR_DN;
+        decisions = [DK.P2_BR, DK.P2_BR_DN];
+    } else if (dn && OD_CT13_01_PALACES.includes(functionId)) {
+        authority = BRIGHTNESS_AUTHORITY.PALACE_P2BR_DN;
+        decisions = [DK.P2_BR, DK.P2_BR_DN, DK.OD_CT13_01];
+    } else if (dn) {
         authority = BRIGHTNESS_AUTHORITY.NONE; decisions = []; scopeReason = 'DN_GRADE_OPEN';
     } else {
-        authority = dn ? BRIGHTNESS_AUTHORITY.PALACE_P2BR_DN : BRIGHTNESS_AUTHORITY.PALACE_P2BR;
-        decisions = dn ? [DK.P2_BR, DK.P2_BR_DN] : [DK.P2_BR];
+        authority = BRIGHTNESS_AUTHORITY.PALACE_P2BR;
+        decisions = [DK.P2_BR];
     }
     const decisionStatus = !decisions.length ? 'NOT_IN_SCOPE' : !known ? 'UNKNOWN_NO_CAPABILITY' : decisions.every((k) => keys.has(k)) ? 'ACTIVE' : 'INACTIVE';
     const leafOutcome = decisionStatus === 'ACTIVE' ? LEAF_OUTCOME.PER_UNIT_LEAF : LEAF_OUTCOME.UNRESOLVED;
@@ -398,8 +405,8 @@ export function groupPalaceEvidence(evidence, unresolved, functionId = null) {
     };
 }
 
-/** A brightness decision key a served unit may legitimately rest on in this function palace (Mệnh: D-1 only; elsewhere: P2-BR only). */
-const brightnessKeyOutOfScope = (functionId, key) => (functionId === 'menh' ? key.startsWith('MDC-P2BR/')
+/** A brightness decision key a served unit may legitimately rest on in this function palace (Mệnh: D-1 only; elsewhere: P2-BR / OD-CT13-01 only). */
+const brightnessKeyOutOfScope = (functionId, key) => (functionId === 'menh' ? (key.startsWith('MDC-P2BR/') || key === DK.OD_CT13_01)
     : key === DK.D1 || key === DK.DN_COMBINED);
 
 function evaluatePalace(chart, palace, input, v3Runtime, authorized, seen, alsoSurfaced, cast = null, preparedChart = null) {
@@ -683,7 +690,21 @@ function evaluateChartSynthesisSync(chart, birth, { v3Runtime, supportingRuntime
                 menh: { authority: BRIGHTNESS_AUTHORITY.MENH_D1, decision: DK.D1, scope: ['menh'], status: keyStatus(DK.D1) },
                 menhDayNight: { authority: BRIGHTNESS_AUTHORITY.MENH_D1_DN, decision: DK.DN_COMBINED, requires: [DK.D1], scope: ['menh'], stars: ['thai_duong'], status: keyStatus(DK.DN_COMBINED) },
                 palaces: { authority: BRIGHTNESS_AUTHORITY.PALACE_P2BR, decision: DK.P2_BR, scope: 'NON_MENH_FUNCTION_PALACES', excludes: ['menh'], status: keyStatus(DK.P2_BR) },
-                palaceDayNight: { authority: BRIGHTNESS_AUTHORITY.PALACE_P2BR_DN, decision: DK.P2_BR_DN, requires: [DK.P2_BR], scope: [...P2BR_DN_PALACES], stars: ['thai_duong'], status: keyStatus(DK.P2_BR_DN) },
+                palaceDayNight: {
+                    authority: BRIGHTNESS_AUTHORITY.PALACE_P2BR_DN,
+                    decision: DK.P2_BR_DN,
+                    requires: [DK.P2_BR],
+                    scope: [...P2BR_DN_PALACES],
+                    stars: ['thai_duong'],
+                    status: keyStatus(DK.P2_BR_DN),
+                    ct13Extension: {
+                        decision: DK.OD_CT13_01,
+                        requires: [DK.P2_BR, DK.P2_BR_DN, DK.OD_CT13_01],
+                        scope: [...OD_CT13_01_PALACES],
+                        stars: ['thai_duong'],
+                        status: keyStatus(DK.OD_CT13_01),
+                    },
+                },
                 displayLabels: { decision: DK.P2_D6_LABELS, status: keyStatus(DK.P2_D6_LABELS), displayWired: false, interpretiveEffect: 'NONE' },
                 leafOutcome: 'PER_PALACE_STAR_UNIT_LEAF',
             },
@@ -927,7 +948,7 @@ export function hasConsistentM6SynthesisGovernance(synthesis, authority = null, 
         'formationId', 'definitionId', 'contentDigest', 'citedUnitIds', 'sourceAttribution', 'unsourcedProseAllowed',
     ]);
     const noExtraPublicClaims = (node) => Object.entries({
-        editorialRelease: PUBLICATION, interpretationAllowed: false, publicExposure: false,
+        publication: PUBLICATION, editorialRelease: PUBLICATION, interpretationAllowed: false, publicExposure: false,
         publicSummaryAuthorized: false, d4SummaryActive: false, numericScoringAllowed: false,
         polarityNettingAllowed: false, temporalProseAllowed: false,
     }).every(([key, expected]) => !ownData(node, key).found || m6HasFields(node, { [key]: expected }))
@@ -1089,6 +1110,7 @@ export function hasConsistentM6SynthesisGovernance(synthesis, authority = null, 
     if (!stageFlag(d4AActive, DK.D4_A) || !stageFlag(d4EntailActive, DK.D4_ENTAILMENT_V1)) return false;
     const authorityActive = d4AActive && d4EntailActive;
     const domain = optData(wc, 'domain');
+    if (!isPlainRecord(domain) || !noExtraPublicClaims(domain)) return false;
     const reported = optData(domain, 'activeDecisions');
     const keys = decisionKeys(reported);
     if (reported !== null && keys === null) return false;
@@ -1101,7 +1123,8 @@ export function hasConsistentM6SynthesisGovernance(synthesis, authority = null, 
     // unique keys from a real owner-capability lane. Null and an empty list remain distinct.
     if (keys !== null && (new Set(keys).size !== keys.length || keys.some((key) => !activeAuthority.has(key)))) return false;
     const runtimeDecision = (node, key, fields = {}) => (!on(key) || activeAuthority.has(key))
-        && m6HasFields(node, { ...fields, status: decisionStatus(key) });
+        && m6HasFields(node, { ...fields, status: decisionStatus(key) })
+        && noExtraPublicClaims(node);
     if ([DK.D5_1A, DK.D5_MENH_STRUCT_V1, DK.D7_ASSESS_V1].some((key) => on(key) && !staged.has(key))) return false;
     const supporting = optData(domain, 'supporting');
     const supCtx = optData(supporting, 'supCtx');
@@ -1111,13 +1134,17 @@ export function hasConsistentM6SynthesisGovernance(synthesis, authority = null, 
         [supCtx, 'xiangSheng', DK.SUP_XIANGSHENG], [supSet, 'ji', DK.SUP_JI], [supSet, 'sisha', DK.SUP_SISHA],
         [supSet, 'sha', DK.SUP_SHA],
     ];
-    if (!supportingSections.every(([node, field, key]) => (!on(key) || activeAuthority.has(key))
-        && m6HasFields(node, { [field]: decisionStatus(key) }))
+    if (!isPlainRecord(supporting) || !noExtraPublicClaims(supporting)
+        || !supportingSections.every(([node, field, key]) => (!on(key) || activeAuthority.has(key))
+            && m6HasFields(node, { [field]: decisionStatus(key) }) && noExtraPublicClaims(node))
         || !runtimeDecision(optData(supporting, 'supBr'), DK.SUP_BR, { contract: 'MDC-SUPBR/1' })
         || !runtimeDecision(optData(supporting, 'supGrp'), DK.SUP_GRP, { contract: 'MDC-SUPGRP/1', decision: DK.SUP_GRP })
         || !m6HasFields(supCtx, { contract: 'MDC-SUPCTX/1' }) || !m6HasFields(supSet, { contract: 'MDC-SUPSET/1' })) return false;
     const brightness = optData(domain, 'brightness');
+    const palaceDayNight = optData(brightness, 'palaceDayNight');
+    const ct13Extension = optData(palaceDayNight, 'ct13Extension');
     if (!m6HasFields(brightness, { leafOutcome: 'PER_PALACE_STAR_UNIT_LEAF' })
+        || !noExtraPublicClaims(brightness)
         || ![['menh', DK.D1, BRIGHTNESS_AUTHORITY.MENH_D1], ['menhDayNight', DK.DN_COMBINED, BRIGHTNESS_AUTHORITY.MENH_D1_DN],
             ['palaces', DK.P2_BR, BRIGHTNESS_AUTHORITY.PALACE_P2BR], ['palaceDayNight', DK.P2_BR_DN, BRIGHTNESS_AUTHORITY.PALACE_P2BR_DN]]
             .every(([name, key, scope]) => runtimeDecision(optData(brightness, name), key, { authority: scope, decision: key }))
@@ -1130,9 +1157,13 @@ export function hasConsistentM6SynthesisGovernance(synthesis, authority = null, 
         || !exactStringList(optData(optData(brightness, 'menhDayNight'), 'stars'), ['thai_duong'])
         || !m6HasFields(optData(brightness, 'palaces'), { scope: 'NON_MENH_FUNCTION_PALACES' })
         || !exactStringList(optData(optData(brightness, 'palaces'), 'excludes'), ['menh'])
-        || !exactStringList(optData(optData(brightness, 'palaceDayNight'), 'scope'), P2BR_DN_PALACES)
-        || !exactStringList(optData(optData(brightness, 'palaceDayNight'), 'requires'), [DK.P2_BR])
-        || !exactStringList(optData(optData(brightness, 'palaceDayNight'), 'stars'), ['thai_duong'])) return false;
+        || !exactStringList(optData(palaceDayNight, 'scope'), P2BR_DN_PALACES)
+        || !exactStringList(optData(palaceDayNight, 'requires'), [DK.P2_BR])
+        || !exactStringList(optData(palaceDayNight, 'stars'), ['thai_duong'])
+        || !runtimeDecision(ct13Extension, DK.OD_CT13_01, { decision: DK.OD_CT13_01 })
+        || !exactStringList(optData(ct13Extension, 'requires'), [DK.P2_BR, DK.P2_BR_DN, DK.OD_CT13_01])
+        || !exactStringList(optData(ct13Extension, 'scope'), OD_CT13_01_PALACES)
+        || !exactStringList(optData(ct13Extension, 'stars'), ['thai_duong'])) return false;
     const phase4Coherence = (phase4) => optData(optData(phase4, 'crossLayerCoherence'), 'layer4ControlledSynthesisAndTemporal');
     const rootPhase4 = optData(synthesis, 'phase4WholeChartIntelligence');
     const phase4OK = optData(rootPhase4, 'ok');
@@ -1145,6 +1176,7 @@ export function hasConsistentM6SynthesisGovernance(synthesis, authority = null, 
         : vcdStatus !== 'UNRESOLVED_AUTHORITY') return false;
     const d5 = optData(domain, 'd5');
     if (!m6HasFields(d5, { contract: 'D5-VCD-BORROWING/v1', status: 'UNRESOLVED_D5' })
+        || !noExtraPublicClaims(d5)
         || !runtimeDecision(optData(d5, 'd51a'), DK.D5_1A, {
             decision: DK.D5_1A, scope: 'D5-S1_TU_TUC_ONLY', authorityActive: vcdAuthorityActive,
         })) return false;
@@ -1158,10 +1190,15 @@ export function hasConsistentM6SynthesisGovernance(synthesis, authority = null, 
         || isolatedD4Adopted !== on(DK.D4_A) || d7Adopted !== on(DK.D7_LN1)
         || d2Adopted !== [DK.D2_STRUCT, DK.D2_DIGEST, DK.D2_UNIT].every(on)
         || !m6HasFields(d4, { decision: DK.D4_A, status: decisionStatus(DK.D4_A) })
+        || !noExtraPublicClaims(d4)
         || !m6HasFields(optData(d4, 'entailment'), { decision: DK.D4_ENTAILMENT_V1, status: decisionStatus(DK.D4_ENTAILMENT_V1) })
+        || !noExtraPublicClaims(optData(d4, 'entailment'))
         || !m6HasFields(optData(domain, 'd7'), { decision: DK.D7_LN1, status: decisionStatus(DK.D7_LN1) })
+        || !noExtraPublicClaims(optData(domain, 'd7'))
+        || !isPlainRecord(d2) || !noExtraPublicClaims(d2)
         || ![['struct', DK.D2_STRUCT], ['digest', DK.D2_DIGEST], ['unit', DK.D2_UNIT]].every(([name, key]) =>
-            stageFlag(on(key), key) && m6HasFields(optData(d2, name), { decision: key, status: decisionStatus(key) }))) return false;
+            stageFlag(on(key), key) && m6HasFields(optData(d2, name), { decision: key, status: decisionStatus(key) })
+            && noExtraPublicClaims(optData(d2, name)))) return false;
     const expectedD2Statuses = d2Specs.map(([, key]) => (keys === null ? 'UNKNOWN_NO_CAPABILITY' : on(key) ? 'ACTIVE' : 'NOT_ADOPTED'));
     const wcFormation = optData(wc, 'formationLinkage');
     const wcFormationStatus = optData(wcFormation, 'status');
@@ -1239,6 +1276,43 @@ export function hasConsistentM6SynthesisGovernance(synthesis, authority = null, 
     const summaryFields = { d4SummaryActive: false, publicSummaryAuthorized: false };
     const summaryRemainsWithheld = (node, fields) => m6HasFields(node, { ...fields, ...summaryFields })
         && m6HasExactFields(optData(node, 'publicSummary'), D4_WITHHELD_SUMMARY);
+    const nonTuTucPalaces = PALACE_FUNCTION_ORDER.filter((fn) => fn !== 'tu_tuc');
+    const nonTuTucScopeKeys = new Set([
+        'functionId', 'scopeId', 'status', 'reason', 'vcd', 'result',
+        'borrowedUnitIds', 'borrowedMainStarIds', 'borrowedStarsMutateOccupancy', 'publication',
+    ]);
+    const nonTuTucScopesValid = (scopes) => {
+        if (!isPlainRecord(scopes)) return false;
+        const scopeKeys = Reflect.ownKeys(scopes);
+        if (scopeKeys.length !== nonTuTucPalaces.length) return false;
+        return nonTuTucPalaces.every((fn) => {
+            const desc = Object.getOwnPropertyDescriptor(scopes, fn);
+            if (!desc || !desc.enumerable || !Object.hasOwn(desc, 'value')) return false;
+            const entry = desc.value;
+            if (!isPlainRecord(entry)) return false;
+            const entryKeys = Reflect.ownKeys(entry);
+            if (entryKeys.length !== nonTuTucScopeKeys.size
+                || !entryKeys.every((k) => {
+                    if (typeof k !== 'string' || !nonTuTucScopeKeys.has(k)) return false;
+                    const ed = Object.getOwnPropertyDescriptor(entry, k);
+                    return Boolean(ed && ed.enumerable && Object.hasOwn(ed, 'value'));
+                })) return false;
+            const vcdFlag = optData(entry, 'vcd');
+            const vcdValid = typeof vcdFlag === 'boolean' || vcdFlag === null;
+            return vcdValid
+                && m6HasFields(entry, {
+                    functionId: fn,
+                    scopeId: fn === 'menh' ? 'D5-S2' : 'D5-S3',
+                    status: PUBLICATION,
+                    reason: 'OUT_OF_D5_1A_SCOPE',
+                    result: vcdFlag === true ? 'UNRESOLVED_D5' : null,
+                    borrowedStarsMutateOccupancy: false,
+                    publication: PUBLICATION,
+                })
+                && exactStringList(optData(entry, 'borrowedUnitIds'), [])
+                && exactStringList(optData(entry, 'borrowedMainStarIds'), []);
+        });
+    };
     for (const node of [synthesis, wc]) {
         const phase4 = optData(node, 'phase4WholeChartIntelligence');
         const vcd = optData(node, 'vcdStructuralEvidence');
@@ -1249,6 +1323,7 @@ export function hasConsistentM6SynthesisGovernance(synthesis, authority = null, 
                 proseAllowed: false, interpretation: null, expertVerified: false,
             })
             || !exactStringList(optData(vcd, 'borrowedUnitIds'), []) || !exactStringList(optData(vcd, 'borrowedMainStarIds'), [])
+            || !nonTuTucScopesValid(optData(vcd, 'nonTuTucScopes'))
             || (vcdAuthorityActive ? !m6HasFields(optData(vcd, 'tuTucEvaluation'), {
                 scopeId: 'D5-S1', functionId: 'tu_tuc', childCountPrediction: null,
                 borrowedStarsMutateOccupancy: false, oppositeStemBorrowed: false,

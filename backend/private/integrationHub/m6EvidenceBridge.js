@@ -9,7 +9,6 @@
 import { types, isDeepStrictEqual } from 'node:util';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 
 // ---- M6 Released Synthesis & M6 Evidence imports ----
 import {
@@ -21,7 +20,7 @@ import {
     PUBLICATION,
 } from '../../src/interpretation/releasedSynthesis.js';
 import { DK } from '../../src/knowledge/semantics/domainContracts/contracts.js';
-import { buildSectionCountervailingPairs, hasCompleteSynthesisPalaceRing } from '../../src/interpretation/releasedSynthesisSections.js';
+import { buildSectionCountervailingPairs, getCachedFormationEvaluator, hasCompleteSynthesisPalaceRing } from '../../src/interpretation/releasedSynthesisSections.js';
 
 import {
     loadM6Evidence,
@@ -38,8 +37,6 @@ import { normalizedChartCastOf } from '../../src/routes/contextualRoutes.js';
 import { defaultV3Release } from '../../src/knowledge/v3Release/v3Runtime.js';
 import { defaultSupportingStarRelease } from '../../src/knowledge/stars/supportingStarRelease.js';
 import { prepareFormationChart } from '../../src/knowledge/semantics/formationsV3/chartFacts.js';
-import { loadFormationSources } from '../../src/knowledge/semantics/formationsV3/sources.js';
-import { evaluateFormationBatch, FORMATION_DEFINITIONS_V1 } from '../../src/knowledge/semantics/formationsV3/evaluate.js';
 import { TRUSTED_FORMATION_DEFINITIONS } from '../../src/knowledge/semantics/formationsV3/catalogV1.js';
 import { castLocalChart, LOCAL_PROFILE } from '../../src/knowledge/semantics/interpretationV3/natalCast.js';
 import { canonicalJson, sha256Hex } from '../../src/knowledge/stars/starContent.js';
@@ -184,8 +181,6 @@ const INPUT_SNAPSHOT_LIMITS = Object.freeze({
     truncate: false,
 });
 
-const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url));
-
 let cachedM6RuntimeHandle = null;
 let cachedSyncFormationEvaluator = null;
 
@@ -196,52 +191,9 @@ function getDefaultM6RuntimeHandle() {
     return cachedM6RuntimeHandle;
 }
 
-const FORMATION_DEFS_BY_ID = new Map(FORMATION_DEFINITIONS_V1.map((d) => [d.definitionId, d]));
-const FORMATION_DEF_IDS_V1 = Object.freeze(FORMATION_DEFINITIONS_V1.map((d) => d.definitionId));
-
 function getSyncFormationEvaluator() {
     if (cachedSyncFormationEvaluator) return cachedSyncFormationEvaluator;
-    let sources = null;
-    cachedSyncFormationEvaluator = (chart) => {
-        if (!sources) sources = loadFormationSources(REPO_ROOT);
-        const prepared = prepareFormationChart({ chart, provenance: { kind: 'ENGINE_CAST' } });
-        if (!prepared.valid) {
-            return {
-                status: 'NOT_EVALUABLE',
-                reasonCodes: [prepared.errors?.[0]?.code ?? 'UNPREPARED_CHART'],
-                results: [],
-            };
-        }
-        const batch = evaluateFormationBatch(
-            FORMATION_DEF_IDS_V1,
-            prepared.handle,
-            { sources }
-        );
-        if (!batch.valid) {
-            return {
-                status: 'NOT_EVALUABLE',
-                reasonCodes: ['FORMATION_BATCH_INVALID'],
-                results: [],
-            };
-        }
-        return {
-            status: 'EVALUATED',
-            reasonCodes: [],
-            results: batch.results.map((r) => {
-                const def = FORMATION_DEFS_BY_ID.get(r.definitionId);
-                return {
-                    definitionId: r.definitionId,
-                    formationId: r.formationId ?? null,
-                    name: def?.name ?? null,
-                    usage: r.usage ?? def?.usage ?? null,
-                    status: r.status,
-                    anchors: [...(def?.anchors ?? [])],
-                    matchedAnchors: [...(r.matchedAnchors ?? [])],
-                    reasonCodes: [...(r.reasonCodes ?? [])],
-                };
-            }),
-        };
-    };
+    cachedSyncFormationEvaluator = getCachedFormationEvaluator();
     return cachedSyncFormationEvaluator;
 }
 
@@ -2241,6 +2193,7 @@ function containsMultiPlateObservation(value, { rejectMultiPlateObservation = tr
             const len = v.length;
             if (n !== len + 1 || own[len] !== 'length') { activePath.delete(v); return -1; }
             for (let i = 0; i < len; i += 1) {
+                if (own[i] !== String(i)) { activePath.delete(v); return -1; }
                 const d = Object.getOwnPropertyDescriptor(v, own[i]);
                 if (!d || !d.enumerable || !Object.hasOwn(d, 'value')) { activePath.delete(v); return -1; }
                 const ch = scan(d.value, level + 1);
@@ -2323,6 +2276,7 @@ function snapshotUntrustedSynthesis(value) {
             if (n !== len + 1 || own[len] !== 'length') throw Error('sparse');
             out = new Array(len);
             for (let i = 0; i < len; i += 1) {
+                if (own[i] !== String(i)) throw Error('sparse');
                 const d = Object.getOwnPropertyDescriptor(v, own[i]);
                 if (!d || !d.enumerable || !Object.hasOwn(d, 'value')) throw Error('property');
                 out[i] = copy(d.value, level + 1);
@@ -2444,6 +2398,11 @@ export function verifyM6EnvelopeIsolation(bridgeReport) {
         if (relEnv.experimentalInjectionCount !== 0) {
             violations.push('RELEASED_ENVELOPE_HAS_EXPERIMENTAL_INJECTION');
         }
+        if (!isPlainRecord(relEnv.m6Evidence)
+            || relEnv.m6Evidence.publication !== 'WITHHELD'
+            || relEnv.m6Evidence.interpretationAllowed !== false) {
+            violations.push('RELEASED_ENVELOPE_M6_EVIDENCE_GOVERNANCE_BREACH');
+        }
         // Check that no experimental engine section keys leaked into releasedSynthesis
         const syn = relEnv.releasedSynthesis;
         if (!syn || syn.schema !== RELEASED_SYNTHESIS_SCHEMA || syn.ok !== true) {
@@ -2469,6 +2428,18 @@ export function verifyM6EnvelopeIsolation(bridgeReport) {
                 || (relEnvAliasDiffers
                     && !hasConsistentM6SynthesisGovernance({ ...syn, palaces: relEnv.palaces, wholeChart: relWholeChart }, authority))) {
                 violations.push('INCONSISTENT_M6_SYNTHESIS_GOVERNANCE');
+            }
+            const sameMirror = (a, b) => a === b || (a !== undefined && b !== undefined && sha256Canonical(a) === sha256Canonical(b));
+            if (
+                !sameMirror(relEnv.evidenceIndex, syn.wholeChart?.evidenceIndex)
+                || !sameMirror(relEnv.menhThanCuc, syn.wholeChart?.menhThanCuc)
+                || !sameMirror(relEnv.phucTaiQuan, syn.wholeChart?.phucTaiQuanLinkage)
+                || !sameMirror(relEnv.tamPhuongTuChinh, syn.wholeChart?.tamPhuongTuChinhLinkage)
+                || !sameMirror(relEnv.countervailing, syn.wholeChart?.countervailingGroups)
+                || !sameMirror(relEnv.attributionSummary, syn.wholeChart?.attributionSummary)
+                || relEnv.synthesisDigest !== syn.synthesisDigest
+            ) {
+                violations.push('RELEASED_ENVELOPE_MIRROR_MISMATCH');
             }
             const forbiddenExperimentalKeys = ['formationsV3Ext', 'trungChau60', 'phiTinh', 'formationParity', 'extendedFormations', 'multiPlateObservation'];
             for (const k of forbiddenExperimentalKeys) {

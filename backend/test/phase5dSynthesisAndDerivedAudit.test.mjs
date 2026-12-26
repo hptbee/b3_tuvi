@@ -11,6 +11,8 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { DK } from '../src/knowledge/semantics/domainContracts/contracts.js';
 import { getCachedPublishedDomainAuthority } from '../src/knowledge/semantics/domainContracts/publishedAuthority.js';
+import { b3LunarYearUncertainDates } from '../src/calendar/b3Calendar.js';
+import { isBoundedPlainEnvelope, snapshotData } from '../src/knowledge/semantics/plainSnapshot.js';
 import {
     buildControlledFormationLinkage,
     buildD4ContractBoundary,
@@ -20,7 +22,9 @@ import {
     buildControlledM6SynthesisReadiness,
     hasConsistentM6SynthesisGovernance,
 } from '../src/interpretation/releasedSynthesis.js';
-import { getReleasedP3FormationCatalog, evaluateTrustedReleasedFormationsOnChart } from '../src/interpretation/releasedSynthesisSections.js';
+import { normalizedChartCastOf } from '../src/routes/contextualRoutes.js';
+import { getReleasedP3FormationCatalog, evaluateTrustedReleasedFormationsOnChart, getCachedFormationEvaluator } from '../src/interpretation/releasedSynthesisSections.js';
+import { evaluateSixPairedAxesV26, evaluateTenLevelControlledSynthesis } from '../private/integrationHub/multiLevelSynthesisV26.js';
 import { tokenOf } from '../src/knowledge/v3Release/v3Content.js';
 import {
     buildM6EvidenceBridgeSync,
@@ -893,4 +897,254 @@ test('F09: M6 formationLinkage enforces canonical released P3 trust boundary on 
     });
     assert.equal(hasConsistentM6SynthesisGovernance(smuggledLinkedItem, liveAuthority), false);
     assert.equal(hasConsistentM6SynthesisGovernance({ wave5ControlledSynthesis: smuggledLinkedItem.wave5ControlledSynthesis }, liveAuthority, true), false);
+});
+
+test('F6.1-3 & F6.1-5: W3-PURE-* released formations evaluate cleanly and pass M6 governance; multiLevelSynthesisV26 classifies OD-MAJ-DERIVED-01 as derived_rule and checks DK.D5_1A', () => {
+    const liveAuthority = getCachedPublishedDomainAuthority();
+    // 1. F6.1-3: Real W3-PURE-02-PATTERNS-20 (Xương Khúc Giáp Mệnh) positive chart: 1984-11-15 h=8
+    const w1PosBirth = { day: 15, month: 11, year: 1984, hour: 8, gender: 1 };
+    const w1Catalog = getReleasedP3FormationCatalog();
+    const w1Trusted = w1Catalog['W3-PURE-02-PATTERNS-20'];
+    assert.ok(w1Trusted, 'W3-PURE-02-PATTERNS-20 must exist in released P3 catalog');
+
+    const w1Syn = buildM6EvidenceBridgeSync(w1PosBirth, {
+        formationEvaluator: getCachedFormationEvaluator(),
+    }).releasedEditorialEnvelope.releasedSynthesis;
+    assert.equal(w1Syn.wholeChart.formationLinkage.status, 'EVALUATED');
+    const releasedDefIds = Object.keys(w1Catalog);
+    assert.equal(releasedDefIds.length, 10, 'All 10 released P3 formations must be in catalog');
+    for (const defId of releasedDefIds) {
+        assert.ok(
+            w1Syn.wholeChart.formationLinkage.items.some((it) => it.definitionId === defId),
+            `getCachedFormationEvaluator must include released P3 formation ${defId}`,
+        );
+    }
+    assert.ok(
+        w1Syn.wholeChart.formationLinkage.items.some((it) => it.definitionId === 'W3-PURE-02-PATTERNS-20' && it.status === 'APPLIES'),
+        '1984-11-15 h=8 must genuinely evaluate W3-PURE-02-PATTERNS-20 as APPLIES',
+    );
+    const directW1Eval = evaluateTrustedReleasedFormationsOnChart(
+        normalizedChartCastOf({ ...w1PosBirth, name: '' }).chart,
+        ['W3-PURE-02-PATTERNS-20'],
+    );
+    assert.equal(directW1Eval.status, 'EVALUATED');
+    assert.equal(directW1Eval.results[0].status, 'APPLIES');
+
+    const w1ServedUnitId = w1Syn.wholeChart.evidenceIndex[0]?.unitId;
+    assert.ok(w1ServedUnitId);
+    const w1Linked = {
+        ...w1Syn.wave5ControlledSynthesis.formationLinkage,
+        status: 'ACTIVE_LINKED',
+        structuralEvaluationStatus: 'EVALUATED',
+        releasedFormationIds: [w1Trusted.formationId],
+        citedUnitIds: [w1ServedUnitId],
+        linkedFormations: [{
+            formationId: w1Trusted.formationId,
+            definitionId: w1Trusted.definitionId,
+            contentDigest: w1Trusted.contentDigest,
+            citedUnitIds: [w1ServedUnitId],
+            sourceAttribution: w1Trusted.sourceAttribution,
+            unsourcedProseAllowed: false,
+        }],
+    };
+    const w1LinkedFull = structuredClone(w1Syn);
+    w1LinkedFull.wave5ControlledSynthesis.formationLinkage = structuredClone(w1Linked);
+    w1LinkedFull.wave5ControlledSynthesis.sections.formationLinkage = structuredClone(w1Linked);
+    w1LinkedFull.wholeChart.wave5ControlledSynthesis.formationLinkage = structuredClone(w1Linked);
+    w1LinkedFull.wholeChart.wave5ControlledSynthesis.sections.formationLinkage = structuredClone(w1Linked);
+    w1LinkedFull.sections.formationLinkage = structuredClone(w1Linked);
+    w1LinkedFull.wholeChart.sections.formationLinkage = structuredClone(w1Linked);
+    assert.equal(hasConsistentM6SynthesisGovernance(w1LinkedFull, liveAuthority), true, 'W3-PURE-02-PATTERNS-20 ACTIVE_LINKED must pass M6 governance');
+
+    // 2. F6.1-5: multiLevelSynthesisV26 recognizes DK.D5_1A and classifies thien_luong|tat_ach as derived_rule
+    let thienLuongTatAchBirth = null;
+    for (let d = 1; d <= 28 && !thienLuongTatAchBirth; d += 1) {
+        for (let h = 0; h <= 22 && !thienLuongTatAchBirth; h += 2) {
+            const candidate = { day: d, month: 6, year: 1990, hour: h, gender: 1 };
+            const ch = normalizedChartCastOf({ ...candidate, name: '' }).chart;
+            const tatAch = ch.palaces.find((p) => p.functionId === 'tat_ach');
+            if (tatAch?.stars?.some((s) => s.starId === 'thien_luong')) {
+                thienLuongTatAchBirth = candidate;
+            }
+        }
+    }
+    assert.ok(thienLuongTatAchBirth, 'must find a real chart with thien_luong at tat_ach');
+    const mlRes = evaluateTenLevelControlledSynthesis(thienLuongTatAchBirth, { authority: liveAuthority, includeV3SelectionEvaluation: true });
+    assert.equal(mlRes.ok, true);
+    assert.equal(mlRes.authorityStatus.d5ActiveInV2, true, 'd5ActiveInV2 must resolve via DK.D5_1A');
+    assert.equal(mlRes.authorityStatus.d51aActiveInV2, true);
+    assert.equal(mlRes.authorityStatus.d5S2BorrowingAdopted, false);
+    assert.equal(mlRes.authorityStatus.d5MenhStructActiveInV2, false);
+    assert.equal(mlRes.levels.L3_MAJOR_STAR_HOST_RELATIONSHIP.d5AuthorityState, 'D5_1A_ACTIVE_S2_NOT_ADOPTED');
+    const mlClosed = evaluateTenLevelControlledSynthesis(thienLuongTatAchBirth, {});
+    assert.equal(mlClosed.ok, true);
+    assert.equal(mlClosed.authorityStatus.d51aActiveInV2, false);
+    assert.equal(mlClosed.levels.L3_MAJOR_STAR_HOST_RELATIONSHIP.d5AuthorityState, 'D5_NOT_ADOPTED');
+    const tlStar = mlRes.levels.L1_INDIVIDUAL_STAR.perPalace.tat_ach.stars.find((s) => s.starId === 'thien_luong');
+    assert.ok(tlStar);
+    assert.equal(tlStar.ruleBasis, 'derived_rule', 'thien_luong|tat_ach (OD-MAJ-DERIVED-01) must emit derived_rule');
+});
+
+test('F-2: hasConsistentM6SynthesisGovernance, readiness, and both M6 bridges reject spoofed palaceDayNight.ct13Extension fields under closed runtime', async () => {
+    const closedSyn = buildReleasedChartSynthesis(M6_GOVERNANCE_BIRTH, {
+        activeDecisions: [],
+        authority: null,
+    });
+    assert.equal(closedSyn.ok, true);
+    assert.equal(hasConsistentM6SynthesisGovernance(closedSyn, null), true);
+    assert.deepEqual(buildControlledM6SynthesisReadiness(closedSyn, { authority: null }), closedSyn.wave5ControlledSynthesis);
+
+    const tamperCases = [
+        ['spoofed ct13Extension.status ACTIVE under closed runtime', (d) => { d.wholeChart.domain.brightness.palaceDayNight.ct13Extension.status = 'ACTIVE'; }],
+        ['tampered ct13Extension.decision', (d) => { d.wholeChart.domain.brightness.palaceDayNight.ct13Extension.decision = 'MDC-CT13/1#FORGED'; }],
+        ['tampered ct13Extension.requires', (d) => { d.wholeChart.domain.brightness.palaceDayNight.ct13Extension.requires = [DK.P2_BR]; }],
+        ['tampered ct13Extension.scope', (d) => { d.wholeChart.domain.brightness.palaceDayNight.ct13Extension.scope = ['menh']; }],
+        ['tampered ct13Extension.stars', (d) => { d.wholeChart.domain.brightness.palaceDayNight.ct13Extension.stars = ['tu_vi']; }],
+        ['missing ct13Extension', (d) => { delete d.wholeChart.domain.brightness.palaceDayNight.ct13Extension; }],
+    ];
+    for (const [label, mutate] of tamperCases) {
+        const spoofed = structuredClone(closedSyn);
+        mutate(spoofed);
+        assert.equal(hasConsistentM6SynthesisGovernance(spoofed, null), false, `governance must reject: ${label}`);
+        const ready = buildControlledM6SynthesisReadiness(spoofed, { authority: null });
+        assert.equal(ready.d4ContractBoundary.status, 'NOT_ADOPTED', `readiness must fail closed: ${label}`);
+        assert.equal(ready.fourLayerIsolation.layer1NatalFoundation.menhAvailable, false, `readiness must refuse untrusted DTO cache: ${label}`);
+        const syncBridge = buildM6EvidenceBridgeSync(M6_GOVERNANCE_BIRTH, { releasedSynthesis: spoofed });
+        assert.equal(syncBridge.ok, false, `sync bridge must reject: ${label}`);
+        assert.equal(syncBridge.reasonCode, 'RELEASED_SYNTHESIS_ISOLATION_FAILED', `sync bridge reason: ${label}`);
+        const asyncBridge = await buildM6EvidenceBridge(M6_GOVERNANCE_BIRTH, { releasedSynthesis: spoofed });
+        assert.equal(asyncBridge.ok, false, `async bridge must reject: ${label}`);
+        assert.equal(asyncBridge.reasonCode, 'RELEASED_SYNTHESIS_ISOLATION_FAILED', `async bridge reason: ${label}`);
+    }
+});
+
+test('Security F-01: sparse arrays with named enumerable keys fail closed in plainSnapshot and M6 bridge scanners', async () => {
+    const sparseNamed1 = [];
+    sparseNamed1.length = 1;
+    sparseNamed1.multiPlateObservation = { leaked: true };
+
+    const sparseNamed2 = [];
+    sparseNamed2.length = 2;
+    sparseNamed2[1] = 'x';
+    sparseNamed2.extraKey = 'injected';
+
+    for (const badArr of [sparseNamed1, sparseNamed2]) {
+        assert.equal(snapshotData(badArr).ok, false, 'snapshotData must reject sparse array with named key');
+        assert.equal(snapshotData({ arr: badArr }).ok, false, 'snapshotData must reject nested sparse array with named key');
+        assert.equal(isBoundedPlainEnvelope({ arr: badArr }), false, 'isBoundedPlainEnvelope must reject sparse array with named key');
+    }
+
+    const baseSyn = structuredClone(buildReleasedChartSynthesis(M6_GOVERNANCE_BIRTH, { activeDecisions: [], authority: null }));
+    baseSyn.wholeChart.domain.activeDecisions = sparseNamed1;
+    const syncRefusal = buildM6EvidenceBridgeSync(M6_GOVERNANCE_BIRTH, { releasedSynthesis: baseSyn });
+    assert.equal(syncRefusal.ok, false);
+    assert.equal(syncRefusal.reasonCode, 'RELEASED_SYNTHESIS_ISOLATION_FAILED');
+    const asyncRefusal = await buildM6EvidenceBridge(M6_GOVERNANCE_BIRTH, { releasedSynthesis: baseSyn });
+    assert.equal(asyncRefusal.ok, false);
+    assert.equal(asyncRefusal.reasonCode, 'RELEASED_SYNTHESIS_ISOLATION_FAILED');
+
+    const badReport = structuredClone(genuineM6Bridge());
+    badReport.releasedEditorialEnvelope.releasedSynthesis.wholeChart.evidenceIndex = sparseNamed1;
+    const iso = verifyM6EnvelopeIsolation(badReport);
+    assert.equal(iso.valid, false);
+    assert.ok(iso.violations.includes('INVALID_BRIDGE_REPORT_OBJECT'));
+});
+
+test('Security F-02 & F-03: nonTuTucScopes tampering and extra public claims on wc.domain sub-nodes fail closed', async () => {
+    const liveAuthority = getCachedPublishedDomainAuthority();
+    const validSyn = structuredClone(genuineM6Bridge().releasedEditorialEnvelope.releasedSynthesis);
+    assert.equal(hasConsistentM6SynthesisGovernance(validSyn, liveAuthority), true);
+
+    const f02Cases = [
+        ['nonTuTucScopes.menh publication RELEASED', (d) => { d.vcdStructuralEvidence.nonTuTucScopes.menh.publication = 'RELEASED'; }],
+        ['nonTuTucScopes.menh status BORROWING_CONTEXT_ONLY', (d) => { d.vcdStructuralEvidence.nonTuTucScopes.menh.status = 'BORROWING_CONTEXT_ONLY'; }],
+        ['nonTuTucScopes.menh borrowedMainStarIds non-empty', (d) => { d.vcdStructuralEvidence.nonTuTucScopes.menh.borrowedMainStarIds = ['tu_vi']; }],
+        ['nonTuTucScopes.menh borrowedUnitIds non-empty', (d) => { d.vcdStructuralEvidence.nonTuTucScopes.menh.borrowedUnitIds = ['V3-FAKE']; }],
+        ['nonTuTucScopes.menh borrowedStarsMutateOccupancy true', (d) => { d.vcdStructuralEvidence.nonTuTucScopes.menh.borrowedStarsMutateOccupancy = true; }],
+        ['nonTuTucScopes.menh extra interpretationAllowed true', (d) => { d.vcdStructuralEvidence.nonTuTucScopes.menh.interpretationAllowed = true; }],
+        ['nonTuTucScopes missing menh', (d) => { delete d.vcdStructuralEvidence.nonTuTucScopes.menh; }],
+        ['wholeChart nonTuTucScopes.quan_loc tampered', (d) => { d.wholeChart.vcdStructuralEvidence.nonTuTucScopes.quan_loc.status = 'BORROWING_CONTEXT_ONLY'; }],
+    ];
+    for (const [label, mutate] of f02Cases) {
+        const mutated = structuredClone(validSyn);
+        mutate(mutated);
+        assert.equal(hasConsistentM6SynthesisGovernance(mutated, liveAuthority), false, `F-02 governance must reject: ${label}`);
+        const ready = buildControlledM6SynthesisReadiness(mutated, { authority: liveAuthority });
+        assert.equal(ready.fourLayerIsolation.layer1NatalFoundation.menhAvailable, false, `F-02 readiness must refuse: ${label}`);
+        const syncB = buildM6EvidenceBridgeSync(M6_GOVERNANCE_BIRTH, { releasedSynthesis: mutated });
+        assert.equal(syncB.ok, false, `F-02 sync bridge must reject: ${label}`);
+        assert.equal(syncB.reasonCode, 'RELEASED_SYNTHESIS_ISOLATION_FAILED');
+    }
+
+    const f03Targets = [
+        ['domain', (d) => d.wholeChart.domain],
+        ['domain.d4', (d) => d.wholeChart.domain.d4],
+        ['domain.d5', (d) => d.wholeChart.domain.d5],
+        ['domain.d7', (d) => d.wholeChart.domain.d7],
+        ['domain.supporting', (d) => d.wholeChart.domain.supporting],
+        ['domain.brightness', (d) => d.wholeChart.domain.brightness],
+        ['domain.brightness.palaceDayNight', (d) => d.wholeChart.domain.brightness.palaceDayNight],
+        ['domain.brightness.palaceDayNight.ct13Extension', (d) => d.wholeChart.domain.brightness.palaceDayNight.ct13Extension],
+    ];
+    for (const [label, pick] of f03Targets) {
+        for (const [prop, val] of [['publication', 'RELEASED'], ['interpretationAllowed', true]]) {
+            const mutated = structuredClone(validSyn);
+            pick(mutated)[prop] = val;
+            assert.equal(hasConsistentM6SynthesisGovernance(mutated, liveAuthority), false, `F-03 must reject ${label}.${prop}=${val}`);
+        }
+    }
+});
+
+test('Security F-04 & F-05: verifyM6EnvelopeIsolation checks m6Evidence locks & mirrors; multiLevelSynthesisV26 cannot downgrade calendarCertainty', () => {
+    const cleanClone = structuredClone(genuineM6Bridge());
+    assert.equal(verifyM6EnvelopeIsolation(cleanClone).valid, true, 'cloned genuine bridge report must stay valid');
+
+    const m6EvidenceCases = [
+        ['m6Evidence.publication RELEASED', (r) => { r.releasedEditorialEnvelope.m6Evidence.publication = 'RELEASED'; }],
+        ['m6Evidence.interpretationAllowed true', (r) => { r.releasedEditorialEnvelope.m6Evidence.interpretationAllowed = true; }],
+        ['m6Evidence missing', (r) => { delete r.releasedEditorialEnvelope.m6Evidence; }],
+    ];
+    for (const [label, mutate] of m6EvidenceCases) {
+        const tampered = structuredClone(cleanClone);
+        mutate(tampered);
+        const iso = verifyM6EnvelopeIsolation(tampered);
+        assert.equal(iso.valid, false, `F-04 must reject: ${label}`);
+        assert.ok(iso.violations.includes('RELEASED_ENVELOPE_M6_EVIDENCE_GOVERNANCE_BREACH'), `F-04 violation tag: ${label}`);
+    }
+
+    const mirrorCases = [
+        ['evidenceIndex', (r) => { r.releasedEditorialEnvelope.evidenceIndex = []; }],
+        ['menhThanCuc', (r) => { r.releasedEditorialEnvelope.menhThanCuc = { tampered: true }; }],
+        ['phucTaiQuan', (r) => { r.releasedEditorialEnvelope.phucTaiQuan = { tampered: true }; }],
+        ['tamPhuongTuChinh', (r) => { r.releasedEditorialEnvelope.tamPhuongTuChinh = { tampered: true }; }],
+        ['countervailing', (r) => { r.releasedEditorialEnvelope.countervailing = []; }],
+        ['attributionSummary', (r) => { r.releasedEditorialEnvelope.attributionSummary = { tampered: true }; }],
+        ['synthesisDigest', (r) => { r.releasedEditorialEnvelope.synthesisDigest = '0'.repeat(64); }],
+    ];
+    for (const [label, mutate] of mirrorCases) {
+        const tampered = structuredClone(cleanClone);
+        mutate(tampered);
+        const iso = verifyM6EnvelopeIsolation(tampered);
+        assert.equal(iso.valid, false, `F-04 mirror mismatch must fail: ${label}`);
+        assert.ok(iso.violations.includes('RELEASED_ENVELOPE_MIRROR_MISMATCH'), `F-04 mirror violation tag: ${label}`);
+    }
+
+    // F-05: cannot downgrade non-COMPUTED chart certainty or boundary-uncertain birthInput to COMPUTED
+    const baseChart = structuredClone(normalizedChartCastOf({ ...M6_GOVERNANCE_BIRTH, name: '' }).chart);
+    baseChart.calendar = { ...(baseChart.calendar ?? {}), certainty: 'BOUNDARY_UNCERTAIN' };
+    const downgradedChartRes = evaluateSixPairedAxesV26(baseChart, { calendarCertainty: 'COMPUTED' });
+    assert.equal(downgradedChartRes.ok, true);
+    assert.equal(downgradedChartRes.calendarCertainty, 'BOUNDARY_UNCERTAIN', 'must not downgrade chart BOUNDARY_UNCERTAIN to COMPUTED');
+
+    // Boundary birth date from canonical B3 lunarYearUncertain table (cannot downgrade to COMPUTED)
+    const [uYear, uMonth, uDay] = b3LunarYearUncertainDates()[0].split('-').map(Number);
+    const boundaryBirth = { day: uDay, month: uMonth, year: uYear, hour: 12, gender: 1 };
+    const boundaryChart = structuredClone(normalizedChartCastOf({ ...boundaryBirth, name: '' }).chart);
+    boundaryChart.calendar = { ...(boundaryChart.calendar ?? {}), certainty: 'COMPUTED' };
+    const boundaryRes = evaluateSixPairedAxesV26(boundaryChart, {
+        birthInput: boundaryBirth,
+        calendarCertainty: 'COMPUTED',
+    });
+    assert.equal(boundaryRes.ok, true);
+    assert.equal(boundaryRes.calendarCertainty, 'BOUNDARY_UNCERTAIN', 'must not downgrade isB3LunarYearUncertain(birthInput) to COMPUTED');
 });

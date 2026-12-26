@@ -5,7 +5,7 @@
 > **Isolation Guarantee:** Zero edits to `backend/src/**`, `frontend/src/**`, `backend/test/**` (exact `696` files preserved), `backend/scripts/**`, `docs/knowledge/releases/**`, `docs/planning/adoption/v2/**`, `docs/planning/CURRENT_STATUS.md`, `docs/planning/MASTER_ROADMAP.md`, `docs/engineering/TEST_FIXTURES.md`, `backend/private/unifiedEvidenceV2/**`, `deploy/**`, `.dockerignore`, or existing Wave 12/24/25 JSON artifacts.
 
 - **Canonical Verification Artifact:** [`wave26-controlled-synthesis-and-golden.v1.json`](./wave26-controlled-synthesis-and-golden.v1.json)
-- **Pinned `artifactSha256`:** `315f0235d90cb583b0abf0162897cdfedbba5777b7f041c670bf173f9d76b1fd`
+- **Pinned `artifactSha256`:** `f7a474599eab377ef990d40fb22997ae7b08aa44abe4c9cc095a9645242be7f1`
 - **Deterministic Builder & Verifier:** [`build-and-verify.mjs`](./build-and-verify.mjs)
 - **Carbon High `D4-ENTAILMENT/v1` Proposal:** [`CARBON_HIGH_D4_ENTAILMENT_PROPOSAL.md`](./CARBON_HIGH_D4_ENTAILMENT_PROPOSAL.md)
 - **Master `Anti 3 -> Anti 1` Handoff (PRs `#1057`–`#1060` + PR 5):** [`ANTI1_PHASE2_MASTER_HANDOFF.md`](./ANTI1_PHASE2_MASTER_HANDOFF.md)

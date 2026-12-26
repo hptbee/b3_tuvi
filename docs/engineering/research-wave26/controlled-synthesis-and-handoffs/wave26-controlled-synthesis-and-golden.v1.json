@@ -37,7 +37,7 @@
         "l3D5NonMutatingAndRLiteralOccupied": true,
         "l4TinhHeAntiConcatAndNoBlind720": true,
         "l5GovernsNeverOccupies": true,
-        "l6Catalog63ZeroReleasedAnd27Specs": true,
+        "l6Catalog63Exact10PublicP3And27Specs": true,
         "l8VisualGraph12Nodes48EdgesAnd3Schools": true,
         "l9FourLayersSeparatedAndLiveD7Ln1Aware": true,
         "l10D4ANoHoldOnLiveButHeldOnDefault": true
@@ -53,8 +53,8 @@
         "servedContextualUnitCount": 75,
         "undeterminedContextualUnitCount": 8
       },
-      "liveSynthesisDigestSha256": "2f2996c7a00bff23bd01e60e645cd308ed27ba5b4e56a1d6ea75e84d7cfad850",
-      "defaultSynthesisDigestSha256": "58e1b055b3e16ad16c217a76eace0d1525912cabe38ed4df09e599642cae7c48"
+      "liveSynthesisDigestSha256": "dfcef9d43c9cf2f23d76e8710555954c09efb33d1917bfa995802e48bc73e0ee",
+      "defaultSynthesisDigestSha256": "40aff71688e40d2b5e8315226d231e93221ec98e36469f122aafb57d31fb76fe"
     },
     "phaseG2_sixPairedAxesAndD4Upgrade": {
       "passed": true,
@@ -282,18 +282,18 @@
       "backendTestFileCount": 725,
       "publicToPrivateIsolationVerified": {
         "passed": true,
-        "scannedPublicFilesCount": 506,
+        "scannedPublicFilesCount": 517,
         "privateImportHits": []
       },
       "fileHygieneReports": [
         {
           "file": "backend/private/integrationHub/multiLevelSynthesisV26.js",
           "crCount": 0,
-          "lineCount": 2291,
+          "lineCount": 2320,
           "under4500Lines": true,
           "pathLeakHit": false,
           "test1bBannedHits": [],
-          "sha256Lf": "eba6738ed675c590435a26b8e65f1844c3220b6ee161c7e1298896b99aa365b6",
+          "sha256Lf": "0f99b7f533eef145c674f76a689211415dab0a9798ffa7e7cc9e9047a0ff9336",
           "passed": true
         },
         {
@@ -373,5 +373,5 @@
       ]
     }
   },
-  "artifactSha256": "315f0235d90cb583b0abf0162897cdfedbba5777b7f041c670bf173f9d76b1fd"
+  "artifactSha256": "f7a474599eab377ef990d40fb22997ae7b08aa44abe4c9cc095a9645242be7f1"
 }

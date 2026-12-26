@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { loadPublishedDomainAuthority } from '../src/knowledge/semantics/domainContracts/publishedAuthority.js';
 import { createSimulatedAdoption } from '../src/knowledge/semantics/domainContracts/simulation.js';
 import { DK } from '../src/knowledge/semantics/domainContracts/contracts.js';
+import { normalizedChartCastOf } from '../src/routes/contextualRoutes.js';
 import {
     NHAT_LUC_1_6_MAP,
     TOPOLOGY_ONLY_BINDING,
@@ -291,12 +292,13 @@ test('Phase G SEC-02 & F2 malformed pre-cast chart DoS guard: rejects null/empty
         stars: [],
     }));
     const malformedCharts = [
-        { ok: true, palaces: Array(12).fill(null), lunar: { canIndex: 0, chiIndex: 0 } },
-        { ok: true, palaces: Array(12).fill({}), lunar: { canIndex: 0, chiIndex: 0 } },
-        { ok: true, palaces: validPalaces, lunar: { canIndex: 10, chiIndex: 0 } },
-        { ok: true, palaces: validPalaces, lunar: { canIndex: -1, chiIndex: 0 } },
-        { ok: true, palaces: validPalaces, lunar: { canIndex: 0, chiIndex: 12 } },
-        { ok: true, palaces: validPalaces.map((p, i) => (i === 0 ? { ...p, stars: 'bad' } : p)), lunar: { canIndex: 0, chiIndex: 0 } },
+        { ok: true, palaces: Array(12).fill(null), lunar: { canIndex: 0, chiIndex: 1 } },
+        { ok: true, palaces: Array(12).fill({}), lunar: { canIndex: 0, chiIndex: 1 } },
+        { ok: true, palaces: validPalaces, lunar: { canIndex: 10, chiIndex: 1 } },
+        { ok: true, palaces: validPalaces, lunar: { canIndex: -1, chiIndex: 1 } },
+        { ok: true, palaces: validPalaces, lunar: { canIndex: 0, chiIndex: 0 } },
+        { ok: true, palaces: validPalaces, lunar: { canIndex: 0, chiIndex: 13 } },
+        { ok: true, palaces: validPalaces.map((p, i) => (i === 0 ? { ...p, stars: 'bad' } : p)), lunar: { canIndex: 0, chiIndex: 1 } },
     ];
 
     for (const badChart of malformedCharts) {
@@ -311,4 +313,87 @@ test('Phase G SEC-02 & F2 malformed pre-cast chart DoS guard: rejects null/empty
             assert.equal(res.reasonCode, 'INVALID_CHART_INPUT');
         }
     }
+});
+
+test('Phase G F6.1-1 & adjacent regressions: 1-based chiIndex (Hoi=12, Ty=1), even-hour hourBoundaryUncertain distinct branches, pre-cast calendar guard & leapDay15 conflict', () => {
+    // 1. Real Hoi-year (1995-06-15 h=10 -> chiIndex === 12) and Ty-year (1984-06-15 h=10 -> chiIndex === 1) pre-cast charts evaluate cleanly
+    const hoiChart = normalizedChartCastOf({ day: 15, month: 6, year: 1995, hour: 10, gender: 1, name: '' }).chart;
+    const tyChart = normalizedChartCastOf({ day: 15, month: 6, year: 1984, hour: 10, gender: 1, name: '' }).chart;
+    assert.equal(hoiChart.lunar.chiIndex, 12);
+    assert.equal(tyChart.lunar.chiIndex, 1);
+
+    for (const [label, ch] of [['Hoi-1995-chi12', hoiChart], ['Ty-1984-chi1', tyChart]]) {
+        const res = evaluateSharedTuHoaPhiTinh(ch, { authority: AUTHORITY });
+        assert.equal(res.ok, true, `${label} must evaluate cleanly without INVALID_CHART_INPUT`);
+        assert.equal(res.phiTinhTopologyGraph.nodeCount, 12, label);
+        assert.equal(res.phiTinhTopologyGraph.edgeCount, 48, label);
+    }
+
+    // 2. Even-hour hourBoundaryUncertain splits across distinct adjacent hour branches; hour===0 splits previous civil date @23 vs birth date @0
+    for (const evenHour of [2, 10, 22]) {
+        const evRes = evaluateSharedTuHoaPhiTinh(
+            { day: 15, month: 6, year: 1990, hour: evenHour, hourBoundaryUncertain: true, gender: 1 },
+            { authority: AUTHORITY },
+        );
+        assert.equal(evRes.ok, false);
+        assert.equal(evRes.status, 'UNRESOLVED');
+        assert.equal(evRes.reasonCode, 'DUAL_CANDIDATE_CANH_GIO_BOUNDARY');
+        const [lower, upper] = evRes.hourUncertainty.candidates;
+        assert.notEqual(lower.hourBranchIndex, upper.hourBranchIndex, `even hour ${evenHour} must split across distinct branches`);
+        assert.equal(lower.hour, (evenHour + 22) % 24);
+        assert.equal(upper.hour, evenHour);
+    }
+    const zeroRes = evaluateSharedTuHoaPhiTinh(
+        { day: 15, month: 6, year: 1990, hour: 0, hourBoundaryUncertain: true, gender: 1 },
+        { authority: AUTHORITY },
+    );
+    assert.equal(zeroRes.ok, false);
+    assert.equal(zeroRes.status, 'UNRESOLVED');
+    assert.equal(zeroRes.reasonCode, 'DUAL_CANDIDATE_CANH_GIO_BOUNDARY');
+    assert.equal(zeroRes.hourUncertainty.candidates[0].hour, 23);
+    assert.equal(zeroRes.hourUncertainty.candidates[0].solarDateOffset, -1);
+    assert.deepEqual(zeroRes.hourUncertainty.candidates[0].solarDate, { day: 14, month: 6, year: 1990 });
+    assert.equal(zeroRes.hourUncertainty.candidates[1].hour, 0);
+    assert.equal(zeroRes.hourUncertainty.candidates[1].solarDateOffset, 0);
+    assert.deepEqual(zeroRes.hourUncertainty.candidates[1].solarDate, { day: 15, month: 6, year: 1990 });
+
+    // 3. Pre-cast calendar validation (non-plain calendar -> BLOCKED, non-COMPUTED certainty -> UNRESOLVED) & partial/non-integer val.input date -> BLOCKED
+    const nonPlainCal = evaluateSharedTuHoaPhiTinh({ ...hoiChart, calendar: 'COMPUTED' }, { authority: AUTHORITY });
+    assert.equal(nonPlainCal.ok, false);
+    assert.equal(nonPlainCal.status, 'BLOCKED');
+    assert.equal(nonPlainCal.reasonCode, 'INVALID_CHART_INPUT');
+
+    const nonComputedCal = evaluateSharedTuHoaPhiTinh({ ...hoiChart, calendar: { certainty: 'OUT_OF_RANGE' } }, { authority: AUTHORITY });
+    assert.equal(nonComputedCal.ok, false);
+    assert.equal(nonComputedCal.status, 'UNRESOLVED');
+    assert.equal(nonComputedCal.reasonCode, 'CALENDAR_CERTAINTY_NOT_COMPUTED');
+
+    const partialDateChart = evaluateSharedTuHoaPhiTinh(
+        { ...hoiChart, input: { day: '15', month: 6, year: 1995, hour: 10, gender: 1 } },
+        { authority: AUTHORITY },
+    );
+    assert.equal(partialDateChart.ok, false);
+    assert.equal(partialDateChart.status, 'BLOCKED');
+    assert.equal(partialDateChart.reasonCode, 'INVALID_CHART_INPUT');
+
+    const impossibleDateChart = evaluateSharedTuHoaPhiTinh(
+        { ...hoiChart, input: { day: 31, month: 2, year: 2025, hour: 10, gender: 1 } },
+        { authority: AUTHORITY },
+    );
+    assert.equal(impossibleDateChart.ok, false);
+    assert.equal(impossibleDateChart.status, 'BLOCKED');
+    assert.equal(impossibleDateChart.reasonCode, 'INVALID_CHART_INPUT');
+
+    // 4. Natal leap month day === 15 (1990-07-07) -> UNRESOLVED / LEAP_MONTH_DAY15_SPLIT_CONFLICT (both birth input and pre-cast chart)
+    const leapBirth = { day: 7, month: 7, year: 1990, hour: 8, gender: 1 };
+    const leapBirthRes = evaluateSharedTuHoaPhiTinh(leapBirth, { authority: AUTHORITY });
+    assert.equal(leapBirthRes.ok, false);
+    assert.equal(leapBirthRes.status, 'UNRESOLVED');
+    assert.equal(leapBirthRes.reasonCode, 'LEAP_MONTH_DAY15_SPLIT_CONFLICT');
+
+    const leapPreCast = normalizedChartCastOf({ ...leapBirth, name: '' }).chart;
+    const leapChartRes = evaluateSharedTuHoaPhiTinh(leapPreCast, { authority: AUTHORITY });
+    assert.equal(leapChartRes.ok, false);
+    assert.equal(leapChartRes.status, 'UNRESOLVED');
+    assert.equal(leapChartRes.reasonCode, 'LEAP_MONTH_DAY15_SPLIT_CONFLICT');
 });
