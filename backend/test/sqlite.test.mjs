@@ -11,6 +11,8 @@ process.env.SQLITE_PATH = dbPath;
 
 const sqlite = await import('../src/db/sqlite.js');
 const repo = await import('../src/db/repositories.js');
+const { default: connectDB } = await import('../src/config/db.js');
+const { createApp } = await import('../src/app.js');
 
 try {
     sqlite.initDatabase();
@@ -118,6 +120,81 @@ try {
         sqlite.getDb().exec('ROLLBACK');
         throw new Error('ORIGINAL_SQLITE_WORK_ERROR');
     }), /ORIGINAL_SQLITE_WORK_ERROR/);
+
+    // P6C-T001B: non-fatal optional SQLite degraded startup via connectDB()
+    sqlite.closeDatabase();
+    assert.strictEqual(sqlite.isDbReady(), false);
+
+    const blockingFile = path.join(dir, 'not-a-directory');
+    fs.writeFileSync(blockingFile, 'blocker');
+    const unwritablePath = path.join(blockingFile, 'tuvi.sqlite');
+    process.env.SQLITE_PATH = unwritablePath;
+
+    const originalExit = process.exit;
+    const originalConsoleError = console.error;
+    let exitCalled = false;
+    const errorCalls = [];
+    process.exit = () => {
+        exitCalled = true;
+        throw new Error('UNEXPECTED_PROCESS_EXIT');
+    };
+    console.error = (...args) => {
+        errorCalls.push(args);
+    };
+    let degradedResult;
+    try {
+        degradedResult = connectDB();
+    } finally {
+        process.exit = originalExit;
+        console.error = originalConsoleError;
+    }
+    assert.strictEqual(exitCalled, false, 'connectDB must never call process.exit on SQLite failure');
+    assert.strictEqual(degradedResult, false, 'connectDB must return false when SQLite init fails');
+    assert.strictEqual(sqlite.isDbReady(), false);
+    assert.deepStrictEqual(errorCalls, [['SQLITE_BOOT_ERROR:UNAVAILABLE']], 'connectDB must log only constant non-PII code');
+    const logged = errorCalls.flat().map(String).join(' ');
+    assert.ok(!logged.includes(dir) && !logged.includes(unwritablePath) && !logged.includes(blockingFile), 'connectDB log must not leak filesystem path');
+
+    const degradedServer = await new Promise((resolve) => {
+        const listener = createApp({ publicRateLimit: { limit: 100 } }).listen(0, '127.0.0.1', () => resolve(listener));
+    });
+    try {
+        const base = `http://127.0.0.1:${degradedServer.address().port}`;
+        const birthInput = { name: 'An', day: 17, month: 11, year: 1987, hour: 21, gender: -1 };
+        const jsonHeaders = { 'Content-Type': 'application/json' };
+
+        const healthRes = await fetch(`${base}/api/health`);
+        assert.strictEqual(healthRes.status, 200);
+        const healthBody = await healthRes.json();
+        assert.strictEqual(healthBody.database, 'disconnected');
+
+        const chartRes = await fetch(`${base}/api/charts/generate`, {
+            method: 'POST',
+            headers: jsonHeaders,
+            body: JSON.stringify(birthInput)
+        });
+        assert.strictEqual(chartRes.status, 200);
+
+        const v3Res = await fetch(`${base}/api/released-interpretations/v3`, {
+            method: 'POST',
+            headers: jsonHeaders,
+            body: JSON.stringify({ input: birthInput, selection: { starId: 'tu_vi', palaceId: 'menh' } })
+        });
+        assert.strictEqual(v3Res.status, 200);
+        assert.strictEqual(sqlite.isDbReady(), false);
+    } finally {
+        degradedServer.closeAllConnections();
+        await new Promise((resolve) => degradedServer.close(resolve));
+    }
+
+    const recoveredPath = path.join(dir, 'recovered.sqlite');
+    process.env.SQLITE_PATH = recoveredPath;
+    const recoveredResult = connectDB();
+    assert.strictEqual(recoveredResult, true, 'connectDB must return true for valid writable SQLITE_PATH');
+    assert.strictEqual(sqlite.isDbReady(), true);
+    sqlite.closeDatabase();
+    assert.strictEqual(sqlite.isDbReady(), false);
+
     console.log('sqlite isolation passed');
 } finally {
     sqlite.closeDatabase();
