@@ -37,6 +37,84 @@ assert.equal(numerologyClientKey(request('spoofed', 'secret'), { trustProxy: tru
 assert.equal(numerologyClientKey(request('', 'secret'), { trustProxy: true, proxyToken: 'secret' }), 'direct:10.1.1.1');
 assert.equal(numerologyClientKey({ get: () => undefined, socket: {} }, { trustProxy: true, proxyToken: 'secret' }), 'direct:unknown');
 assert.equal(numerologyClientKey(request('x'.repeat(81), 'secret'), { trustProxy: true, proxyToken: 'secret' }), 'direct:10.1.1.1');
+
+// Adversarial proxy-spoofing regressions (P7B-T004A)
+const proxySecret = 'proxy-secret-token';
+assert.equal(
+    numerologyClientKey(request('spoofed-a, 203.0.113.7', proxySecret, '10.9.9.9'), { trustProxy: true, proxyToken: proxySecret }),
+    'fwd:203.0.113.7'
+);
+assert.equal(
+    numerologyClientKey(request('spoofed-a, 203.0.113.7 ', proxySecret, '10.9.9.9'), { trustProxy: true, proxyToken: proxySecret }),
+    'fwd:203.0.113.7'
+);
+// Invalid (same-length), wrong-length (shorter/longer), missing, and empty configured proxyToken
+assert.equal(
+    numerologyClientKey(request('spoofed-a, 203.0.113.7', 'proxy-secret-tokem', '10.9.9.9'), { trustProxy: true, proxyToken: proxySecret }),
+    'direct:10.9.9.9'
+);
+assert.equal(
+    numerologyClientKey(request('spoofed-a, 203.0.113.7', 'short', '10.9.9.9'), { trustProxy: true, proxyToken: proxySecret }),
+    'direct:10.9.9.9'
+);
+assert.equal(
+    numerologyClientKey(request('spoofed-a, 203.0.113.7', `${proxySecret}-extra`, '10.9.9.9'), { trustProxy: true, proxyToken: proxySecret }),
+    'direct:10.9.9.9'
+);
+assert.equal(
+    numerologyClientKey(request('spoofed-a, 203.0.113.7', undefined, '10.9.9.9'), { trustProxy: true, proxyToken: proxySecret }),
+    'direct:10.9.9.9'
+);
+assert.equal(
+    numerologyClientKey(request('spoofed-a, 203.0.113.7', '', '10.9.9.9'), { trustProxy: true, proxyToken: '' }),
+    'direct:10.9.9.9'
+);
+assert.equal(
+    numerologyClientKey(request('spoofed-a, 203.0.113.7', proxySecret, '10.9.9.9'), { trustProxy: true, proxyToken: '' }),
+    'direct:10.9.9.9'
+);
+// trustProxy: false ignores both valid token and x-forwarded-for
+assert.equal(
+    numerologyClientKey(request('spoofed-a, 203.0.113.7', proxySecret, '10.9.9.9'), { trustProxy: false, proxyToken: proxySecret }),
+    'direct:10.9.9.9'
+);
+// Overlong (> 80 chars) rightmost hop falls back strictly to direct socket
+assert.equal(
+    numerologyClientKey(request(`spoofed-a, ${'x'.repeat(81)}`, proxySecret, '10.9.9.9'), { trustProxy: true, proxyToken: proxySecret }),
+    'direct:10.9.9.9'
+);
+// Empty/whitespace-only (and comma-only) x-forwarded-for falls back strictly to direct socket
+for (const blankXff of ['', '   ', '\t', ' ,  , ']) {
+    assert.equal(
+        numerologyClientKey(request(blankXff, proxySecret, '10.9.9.9'), { trustProxy: true, proxyToken: proxySecret }),
+        'direct:10.9.9.9'
+    );
+}
+// Rotating leftmost spoofed IPs share the rightmost-hop bucket and hit HTTP 429 RATE_LIMITED
+const spoofBuckets = new Map();
+const spoofLimit = createNumerologyRateLimit({
+    limit: 2,
+    windowMs: 1_000,
+    trustProxy: true,
+    proxyToken: proxySecret,
+    now: () => 5_000,
+    buckets: spoofBuckets
+});
+for (const [index, forwarded] of ['spoofed-1, 203.0.113.7', 'spoofed-2, 203.0.113.7', 'spoofed-3, 203.0.113.7'].entries()) {
+    const res = response();
+    let passed = false;
+    spoofLimit(request(forwarded, proxySecret, `10.9.0.${index}`), res, () => { passed = true; });
+    assert.equal(passed, index < 2);
+    if (index >= 2) {
+        assert.equal(res.statusCode, 429);
+        assert.equal(res.body.error.code, 'RATE_LIMITED');
+        assert.equal(res.headers['RateLimit-Remaining'], '0');
+        assert.equal(res.headers['Retry-After'], '1');
+    }
+}
+assert.equal(spoofBuckets.size, 1);
+assert.equal(spoofBuckets.has('fwd:203.0.113.7'), true);
+assert.equal(spoofBuckets.get('fwd:203.0.113.7').count, 3);
 const fallback = createNumerologyRateLimit({ limit: 0, windowMs: -1, now: () => 5 });
 let fallbackPassed = false;
 fallback(request('', ''), response(), () => { fallbackPassed = true; });

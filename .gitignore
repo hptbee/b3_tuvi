@@ -47,3 +47,6 @@ Desktop.ini
 .b3/*
 !.b3/home
 !.b3/research-policy.json
+
+# Local git worktrees (do not commit)
+.worktrees/
