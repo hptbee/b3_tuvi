@@ -262,4 +262,13 @@ describe('ReleasedV3Readings (contract /2)', () => {
     expect(peerArticle.querySelector('.released-v3-lifecycle-badge')).toHaveTextContent('Trạng thái: Thành Cách');
     expect(peerArticle.querySelector('.released-v3-lifecycle-qualifiers')).toHaveTextContent('Phá Cách: giữ ranh giới nguồn · Cứu Giải: giữ ranh giới nguồn');
   });
+
+  it('P6C-T005: renders a non-netting note when favourable and unfavourable readings coexist for the same star', () => {
+    const fav = { ...first(), polarity: 'favourable', paragraphs: ['SYN_FAV_ITEM'] };
+    const unfav = { ...second(), polarity: 'unfavourable', paragraphs: ['SYN_UNFAV_ITEM'] };
+    render(<ReleasedV3Readings interpretations={[fav, unfav]} starName="Phá Quân" palaceName="Mệnh" />);
+    expect(screen.getByText('SYN_FAV_ITEM')).toBeVisible();
+    expect(screen.getByText('SYN_UNFAV_ITEM')).toBeVisible();
+    expect(screen.getByRole('note')).toHaveTextContent(/giữ song song.*không cộng trừ điểm số và không chọn bên thắng thế/);
+  });
 });

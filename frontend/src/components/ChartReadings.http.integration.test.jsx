@@ -34,11 +34,13 @@ beforeAll(async()=>{
 afterAll(async()=>{cleanup();vi.unstubAllGlobals();if(child&&!child.killed&&child.connected){try{const exited=new Promise(resolve=>child.once('exit',resolve));child.send('close');await exited;}catch{ /* IPC already closed */ }}});
 afterEach(()=>{cleanup();vi.unstubAllGlobals();});
 it('shows real source-bound chart readings, reuses them in the inspector and keeps computed periods separate from temporal prose',async()=>{
- const calls=[];
- vi.stubGlobal('fetch',(url,options={})=>{
+ const calls=[];let batch;
+ vi.stubGlobal('fetch',async(url,options={})=>{
   const pathname=new URL(url,'http://localhost').pathname;
   calls.push({pathname,body:JSON.parse(options.body??'null')});
-  return remote(pathname,options);
+  const result=await remote(pathname,options);
+  if(pathname.endsWith('/v3/chart'))batch=await result.clone().json();
+  return result;
  });
  expect(host.realReleased).toBe(committedReleasedCount-committedUnservedIds.length);
  const input=host.cases.find(c=>c.id==='positive-that-sat').input;
@@ -55,7 +57,21 @@ it('shows real source-bound chart readings, reuses them in the inspector and kee
  await user.click(view.container.querySelector('[data-star-key*=":vu_khuc:"]'));
  const dialog=screen.getByRole('dialog');expect(within(dialog).getByRole('region',{name:/Vũ Khúc tại cung.*diễn giải đã phát hành/})).toBeVisible();
  expect(calls.filter(c=>c.pathname==='/api/released-interpretations/v3/chart')).toHaveLength(1);
- expect(calls.filter(c=>c.pathname==='/api/released-interpretations/v3')).toHaveLength(0);
+ const v3SingleCalls=calls.filter(c=>c.pathname==='/api/released-interpretations/v3');
+ const visitedPalaces=new Set(['menh','thien_di']);
+ const seenSelections=new Set();
+ for(const c of v3SingleCalls){
+  expect(c.body.input).not.toHaveProperty('name');
+  const {palaceId:pId,starId:sId}=c.body.selection;
+  expect(visitedPalaces.has(pId)).toBe(true);
+  const palaceSlot=batch.palaces.find(p=>p.palaceId===pId);
+  const supEntry=palaceSlot?.supportingSummary?.stars?.find(s=>s.starId===sId);
+  expect(supEntry?.regimes).toContain('explicit_rule');
+  expect((palaceSlot?.readings??[]).some(r=>r.availability==='released'&&r.selection.starId===sId&&r.interpretations.some(it=>it.regime!=='formation_peer'))).toBe(false);
+  const key=`${pId}|${sId}`;
+  expect(seenSelections.has(key)).toBe(false);
+  seenSelections.add(key);
+ }
  expect(calls.find(c=>c.pathname.endsWith('/v3/chart')).body.input).not.toHaveProperty('name');
  await user.keyboard('{Escape}');
  await openAdvancedTools(user);
@@ -498,7 +514,25 @@ it.each([...phaCases,...otherCases,...palaceCases])('canonical /2 Workspace: %s'
  expect(batch.formations).toEqual({availability:'withheld',interpretation:null,method:'NONE'});
  expect(batch.synthesis).toEqual({availability:'withheld',interpretation:null,method:'NONE'});
  expect(calls.filter(c=>c.pathname.endsWith('/v3/chart'))).toHaveLength(1);
- expect(calls.filter(c=>c.pathname==='/api/released-interpretations/v3')).toHaveLength(0);
+ const v3SingleCalls=calls.filter(c=>c.pathname==='/api/released-interpretations/v3');
+ const visitedPalaces=new Set(['menh',palaceId]);
+ if(label==='uncertain calendar'){
+  expect(v3SingleCalls).toHaveLength(0);
+ }else{
+  const seenSelections=new Set();
+  for(const c of v3SingleCalls){
+   expect(c.body.input).not.toHaveProperty('name');
+   const {palaceId:pId,starId:sId}=c.body.selection;
+   expect(visitedPalaces.has(pId)).toBe(true);
+   const palaceSlot=batch.palaces.find(p=>p.palaceId===pId);
+   const supEntry=palaceSlot?.supportingSummary?.stars?.find(s=>s.starId===sId);
+   expect(supEntry?.regimes).toContain('explicit_rule');
+   expect((palaceSlot?.readings??[]).some(r=>r.availability==='released'&&r.selection.starId===sId&&r.interpretations.some(it=>it.regime!=='formation_peer'))).toBe(false);
+   const key=`${pId}|${sId}`;
+   expect(seenSelections.has(key)).toBe(false);
+   seenSelections.add(key);
+  }
+ }
  expect(calls.find(c=>c.pathname.endsWith('/v3/chart')).body.input).not.toHaveProperty('name');
  expect(panel.textContent).not.toMatch(/P2M3:|M3:|CSI|v3u-|ai-reviews|docs\/|SYN_PRIVATE_NAME/);
  expect(JSON.stringify(batch)).not.toMatch(/P2M3:|M3:|CSI|v3u-|ai-reviews|docs\/|SYN_PRIVATE_NAME/);

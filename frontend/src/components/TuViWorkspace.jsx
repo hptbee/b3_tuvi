@@ -66,6 +66,13 @@ function TuViWorkspace({ chartData, userInfo }) {
     if (!fnId || !Object.hasOwn(PALACE_LABELS, fnId)) return;
     setReadingPalaceState({ chart: chartData, functionId: fnId });
   }, [chartData]);
+  const onReadPalace = useCallback(fnId => {
+    if (!fnId || !Object.hasOwn(PALACE_LABELS, fnId)) return;
+    setReadingPalaceState({ chart: chartData, functionId: fnId });
+    const heading = document.getElementById('chart-readings-heading');
+    heading?.focus?.();
+    heading?.scrollIntoView?.({ block: 'start' });
+  }, [chartData]);
   const onOpenPalaceByFunctionId = useCallback(fnId => {
     if (!fnId || !chart?.palaces) return;
     const target = Object.values(chart.palaces).find(palace => functionPalaceId(palace) === fnId);
@@ -79,10 +86,10 @@ function TuViWorkspace({ chartData, userInfo }) {
         <TuViChart internalPreviewContext={__V3_LOCAL_PREVIEW__ && import.meta.env.MODE === 'internal-preview' ? { chartData, userInfo } : undefined} lunarInfo={chartData.lunarInfo} tuviInfo={chartData.tuviInfo} normalizedChart={chartData.normalizedChart} userInfo={userInfo} calendar={chartData.calendar}
           releasedChartResource={chartReadings} analysis={analysis} analysisStatus={current.status} formations={formations} formationsStatus={formationsStatus} formation={formation} onClearFormation={() => onHighlight(null)}
           timeFocus={timeFocus} onClearTimeFocus={() => onTimeFocus(null)} onSelectionChange={onSelectionChange}
-          onHighlightFormation={onHighlight} navigation={navigation?.chart === chartData ? navigation : null} />
+          onHighlightFormation={onHighlight} onReadPalace={onReadPalace} navigation={navigation?.chart === chartData ? navigation : null} />
       </ChartScroll>
       <ChartActions chartData={chartData} />
-      <ChartReadings resource={chartReadings} palaceId={activeReadingPalaceId} onPalaceChange={onReadingPalaceChange} onOpenPalaceOnChart={onOpenPalaceByFunctionId} temporalFocus={temporalPalace ? {...timeFocus,functionPalaceId:temporalPalace.functionId} : null} onClearTimeFocus={() => onTimeFocus(null)} />
+      <ChartReadings resource={chartReadings} chartData={chartData} userInfo={userInfo} palaceId={activeReadingPalaceId} onPalaceChange={onReadingPalaceChange} onOpenPalaceOnChart={onOpenPalaceByFunctionId} temporalFocus={temporalPalace ? {...timeFocus,functionPalaceId:temporalPalace.functionId} : null} onClearTimeFocus={() => onTimeFocus(null)} />
       <ElevenLayerReadingHub
         chartData={chartData}
         userInfo={userInfo}

@@ -91,9 +91,12 @@ export default function ReleasedV3Readings({interpretations,starName,palaceName,
  if(!interpretations?.length)return null;
  const tags=headingTagsFor(headingLevel);
  const SectionTag=tags.Section;
+ const hasFavourable=interpretations.some(c=>c.polarity==='favourable');
+ const hasUnfavourable=interpretations.some(c=>c.polarity==='unfavourable');
  return <section className="released-v3-readings" aria-label={`${starName} tại cung ${palaceName} — diễn giải đã phát hành`}>
   <SectionTag ref={headingRef} tabIndex={headingRef?-1:undefined}>{starName} tại cung {palaceName}</SectionTag>
   <p className="released-v3-context">Diễn giải riêng cho sao này tại cung này, kèm điều kiện, loại trừ và nguồn.</p>
+  {hasFavourable&&hasUnfavourable&&<p role="note" className="released-v3-non-netting">Các mục thuận lợi (Cát) và bất lợi (Hung) của {starName} tại cung {palaceName} được giữ song song theo nguồn sách cổ; không cộng trừ điểm số và không chọn bên thắng thế.</p>}
   {interpretations.map((c,index)=>c.regime==='formation_peer'
    ?<FormationPeerReading key={`${c.starId}:${c.palace}:formation:${c.formationName}:${index}`} c={c} index={index} total={interpretations.length} tags={tags}/>
    :<Reading key={`${c.starId}:${c.palace}:${index}`} c={c} index={index} total={interpretations.length} tags={tags}/>)}
