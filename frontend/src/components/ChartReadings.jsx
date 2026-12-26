@@ -8,6 +8,26 @@ import {loadV3PublicInterpretations} from '../tuvi/v3PublicClient.js';
 import {isCalendarYearUncertain,normalizeFormationName} from '../tuvi/readingLayers.js';
 import ReleasedV3Readings from './ReleasedV3Readings';
 const BIRTH_INPUT_KEYS=['day','month','year','hour','gender'];
+const MAX_SUPPORTING_CONCURRENCY=4;
+async function runWithConcurrency(items,limit,worker,shouldStop){
+ let nextIndex=0;
+ const workerCount=Math.min(limit,items.length);
+ await Promise.all(Array.from({length:workerCount},async()=>{
+  while(nextIndex<items.length&&!shouldStop()){
+   const current=items[nextIndex++];
+   await worker(current);
+  }
+ }));
+}
+function parseFetchToken(token){
+ return token.split(',').filter(Boolean).map(part=>{
+  const sep=part.lastIndexOf(':');
+  return {starId:part.slice(0,sep),nonce:Number(part.slice(sep+1))||0};
+ });
+}
+function isVisibleSupportingEntry({entry,dedupedItems}){
+ return !(entry?.status==='available'&&entry.availability==='released'&&dedupedItems.length===0);
+}
 function sanitizeBirthInput(userInfo){
  if(!userInfo||typeof userInfo!=='object')return null;
  const input=Object.fromEntries(BIRTH_INPUT_KEYS.map(key=>[key,userInfo[key]]));
@@ -87,9 +107,9 @@ function SupportingStarEntry({starId,palaceId,palaceName,entry,dedupedItems,onRe
  return <p className="chart-readings-neutral" aria-live="polite"><strong>{starName} tại cung {palaceName}:</strong> Chưa có diễn giải đã phát hành phù hợp trong lá số này.</p>;
 }
 function PalaceReadings({resource,palaceId,chart=null,calendarUncertain=false,birthKey=null,enableSupportingFetch=true}){
- const [supResults,setSupResults]=useState(()=>({}));
- const [requestedDerivedKeys,setRequestedDerivedKeys]=useState(()=>({}));
- const [retryNonceByKey,setRetryNonceByKey]=useState(()=>({}));
+ const [supResults,setSupResults]=useState(()=>new Map());
+ const [requestedDerivedKeys,setRequestedDerivedKeys]=useState(()=>new Set());
+ const [retryNonceByKey,setRetryNonceByKey]=useState(()=>new Map());
  const loadedAvailableRef=useRef(new Map());
 
  const palaceEntry=resource.status==='available'?resource.palaces?.find(p=>p.palaceId===palaceId):null;
@@ -114,17 +134,17 @@ function PalaceReadings({resource,palaceId,chart=null,calendarUncertain=false,bi
  const explicitRetryToken=canFetchSupporting
   ?explicitSupStars.map(s=>{
    const k=`${keyPrefix}${s.starId}`;
-   return `${s.starId}:${retryNonceByKey[k]||0}`;
+   return `${s.starId}:${retryNonceByKey.get(k)||0}`;
   }).sort().join(',')
   :'';
  const activeDerivedStarIds=useMemo(
-  ()=>canFetchSupporting?derivedOnlySupStars.map(s=>s.starId).filter(starId=>Boolean(requestedDerivedKeys[`${keyPrefix}${starId}`])):[] ,
+  ()=>canFetchSupporting?derivedOnlySupStars.map(s=>s.starId).filter(starId=>requestedDerivedKeys.has(`${keyPrefix}${starId}`)):[],
   [canFetchSupporting,derivedOnlySupStars,requestedDerivedKeys,keyPrefix]
  );
  const derivedFetchToken=canFetchSupporting
   ?activeDerivedStarIds.map(starId=>{
    const k=`${keyPrefix}${starId}`;
-   return `${starId}:${retryNonceByKey[k]||0}`;
+   return `${starId}:${retryNonceByKey.get(k)||0}`;
   }).sort().join(',')
   :'';
 
@@ -133,11 +153,7 @@ function PalaceReadings({resource,palaceId,chart=null,calendarUncertain=false,bi
   const controller=new AbortController();
   let active=true;
   const parsedInput=JSON.parse(birthKey);
-  const starIds=explicitRetryToken.split(',').filter(Boolean).map(part=>{
-   const sep=part.lastIndexOf(':');
-   return {starId:part.slice(0,sep),nonce:Number(part.slice(sep+1))||0};
-  });
-  const toFetch=starIds.filter(({starId,nonce})=>{
+  const toFetch=parseFetchToken(explicitRetryToken).filter(({starId,nonce})=>{
    const k=`${keyPrefix}${starId}`;
    const seenNonce=loadedAvailableRef.current.get(k);
    return seenNonce===undefined||nonce>seenNonce;
@@ -148,14 +164,14 @@ function PalaceReadings({resource,palaceId,chart=null,calendarUncertain=false,bi
    let next=null;
    for(const {starId,nonce} of toFetch){
     const k=`${keyPrefix}${starId}`;
-    if(nonce===0&&prev[k]?.status==='available')continue;
-    if(!next)next={...prev};
-    next[k]={status:'loading'};
+    if(nonce===0&&prev.get(k)?.status==='available')continue;
+    if(!next)next=new Map(prev);
+    next.set(k,{status:'loading'});
    }
    return next??prev;
   });
 
-  Promise.all(toFetch.map(async({starId,nonce})=>{
+  runWithConcurrency(toFetch,MAX_SUPPORTING_CONCURRENCY,async({starId,nonce})=>{
    const k=`${keyPrefix}${starId}`;
    try{
     const result=await loadV3PublicInterpretations(
@@ -165,12 +181,20 @@ function PalaceReadings({resource,palaceId,chart=null,calendarUncertain=false,bi
     );
     if(!active||controller.signal.aborted)return;
     if(result?.status==='available')loadedAvailableRef.current.set(k,nonce);
-    setSupResults(prev=>({...prev,[k]:result}));
+    setSupResults(prev=>{
+     const next=new Map(prev);
+     next.set(k,result);
+     return next;
+    });
    }catch{
     if(!active||controller.signal.aborted)return;
-    setSupResults(prev=>({...prev,[k]:{status:'unavailable'}}));
+    setSupResults(prev=>{
+     const next=new Map(prev);
+     next.set(k,{status:'unavailable'});
+     return next;
+    });
    }
-  }));
+  },()=>!active||controller.signal.aborted);
 
   return ()=>{
    active=false;
@@ -183,11 +207,7 @@ function PalaceReadings({resource,palaceId,chart=null,calendarUncertain=false,bi
   const controller=new AbortController();
   let active=true;
   const parsedInput=JSON.parse(birthKey);
-  const starIds=derivedFetchToken.split(',').filter(Boolean).map(part=>{
-   const sep=part.lastIndexOf(':');
-   return {starId:part.slice(0,sep),nonce:Number(part.slice(sep+1))||0};
-  });
-  const toFetch=starIds.filter(({starId,nonce})=>{
+  const toFetch=parseFetchToken(derivedFetchToken).filter(({starId,nonce})=>{
    const k=`${keyPrefix}${starId}`;
    const seenNonce=loadedAvailableRef.current.get(k);
    return seenNonce===undefined||nonce>seenNonce;
@@ -198,14 +218,14 @@ function PalaceReadings({resource,palaceId,chart=null,calendarUncertain=false,bi
    let next=null;
    for(const {starId,nonce} of toFetch){
     const k=`${keyPrefix}${starId}`;
-    if(nonce===0&&prev[k]?.status==='available')continue;
-    if(!next)next={...prev};
-    next[k]={status:'loading'};
+    if(nonce===0&&prev.get(k)?.status==='available')continue;
+    if(!next)next=new Map(prev);
+    next.set(k,{status:'loading'});
    }
    return next??prev;
   });
 
-  Promise.all(toFetch.map(async({starId,nonce})=>{
+  runWithConcurrency(toFetch,MAX_SUPPORTING_CONCURRENCY,async({starId,nonce})=>{
    const k=`${keyPrefix}${starId}`;
    try{
     const result=await loadV3PublicInterpretations(
@@ -215,12 +235,20 @@ function PalaceReadings({resource,palaceId,chart=null,calendarUncertain=false,bi
     );
     if(!active||controller.signal.aborted)return;
     if(result?.status==='available')loadedAvailableRef.current.set(k,nonce);
-    setSupResults(prev=>({...prev,[k]:result}));
+    setSupResults(prev=>{
+     const next=new Map(prev);
+     next.set(k,result);
+     return next;
+    });
    }catch{
     if(!active||controller.signal.aborted)return;
-    setSupResults(prev=>({...prev,[k]:{status:'unavailable'}}));
+    setSupResults(prev=>{
+     const next=new Map(prev);
+     next.set(k,{status:'unavailable'});
+     return next;
+    });
    }
-  }));
+  },()=>!active||controller.signal.aborted);
 
   return ()=>{
    active=false;
@@ -234,11 +262,20 @@ function PalaceReadings({resource,palaceId,chart=null,calendarUncertain=false,bi
 
  const onRetryStar=starId=>{
   const k=`${keyPrefix}${starId}`;
-  setRetryNonceByKey(prev=>({...prev,[k]:(prev[k]||0)+1}));
+  setRetryNonceByKey(prev=>{
+   const next=new Map(prev);
+   next.set(k,(prev.get(k)||0)+1);
+   return next;
+  });
  };
  const onLoadDerivedStar=starId=>{
   const k=`${keyPrefix}${starId}`;
-  setRequestedDerivedKeys(prev=>prev[k]?prev:{...prev,[k]:true});
+  setRequestedDerivedKeys(prev=>{
+   if(prev.has(k))return prev;
+   const next=new Set(prev);
+   next.add(k);
+   return next;
+  });
  };
 
  const seenFormations=new Set();
@@ -250,16 +287,17 @@ function PalaceReadings({resource,palaceId,chart=null,calendarUncertain=false,bi
   }
  }
  const explicitEntries=canFetchSupporting?explicitSupStars.map(s=>{
-  const entry=supResults[`${keyPrefix}${s.starId}`];
+  const entry=supResults.get(`${keyPrefix}${s.starId}`);
   const dedupedItems=entry?.status==='available'&&entry.availability==='released'
    ?dedupeSupportingItems(entry.interpretations,palaceId,seenFormations)
    :[];
   return {starId:s.starId,entry,dedupedItems};
  }):[];
+ const visibleExplicitEntries=explicitEntries.filter(isVisibleSupportingEntry);
  const derivedEntries=canFetchSupporting?derivedOnlySupStars.map(s=>{
   const k=`${keyPrefix}${s.starId}`;
-  const requested=Boolean(requestedDerivedKeys[k]);
-  const entry=requested?supResults[k]:null;
+  const requested=requestedDerivedKeys.has(k);
+  const entry=requested?supResults.get(k):null;
   const dedupedItems=requested&&entry?.status==='available'&&entry.availability==='released'
    ?dedupeSupportingItems(entry.interpretations,palaceId,seenFormations)
    :[];
@@ -288,7 +326,7 @@ function PalaceReadings({resource,palaceId,chart=null,calendarUncertain=false,bi
  const unknown=chartWide||readings.some(r=>r.availability==='not_evaluable')||(palaceEntry?.supportingSummary?.notEvaluableCount??0)>0;
  const chartPalace=chart?.palaces?Object.values(chart.palaces).find(p=>functionPalaceId(p)===palaceId):null;
  const isVcd=Boolean(chartPalace&&!chartPalace.stars.some(s=>s.list==='major'));
- const hasExplicitVisible=explicitEntries.length>0;
+ const hasExplicitVisible=visibleExplicitEntries.length>0;
  const palaceName=PALACE_LABELS[palaceId];
 
  // OD-UX-01: an unmatched or uncertain cell shows only a neutral availability message, never general star knowledge.
@@ -304,7 +342,7 @@ function PalaceReadings({resource,palaceId,chart=null,calendarUncertain=false,bi
   {released.map(r=><ReleasedV3Readings key={r.selection.starId} interpretations={r.interpretations} undetermined={r.undetermined===true} starName={CONTEXT_STAR_NAMES[r.selection.starId]||r.selection.starId} palaceName={palaceName}/>)}
   {hasExplicitVisible&&<div className="chart-readings-explicit-supporting" aria-label="Phụ tinh có diễn giải sách cổ">
    <h3>Phụ tinh có diễn giải sách cổ</h3>
-   {explicitEntries.map(({starId,entry,dedupedItems})=><SupportingStarEntry
+   {visibleExplicitEntries.map(({starId,entry,dedupedItems})=><SupportingStarEntry
     key={starId}
     starId={starId}
     palaceId={palaceId}
@@ -374,7 +412,7 @@ export default function ChartReadings({resource,temporalFocus=null,onClearTimeFo
   </details>}
   <label className="chart-readings-select">Cung đang đọc <select value={palaceId} onChange={e=>setPalaceId(e.target.value)}>{Object.entries(PALACE_LABELS).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>
   {onOpenPalaceOnChart&&<button type="button" className="secondary-button" onClick={()=>onOpenPalaceOnChart(palaceId)}>Mở cung {PALACE_LABELS[palaceId]} trên lá số</button>}
-  <PalaceReadings resource={resource} palaceId={palaceId} chart={chart} calendarUncertain={calendarUncertain} birthKey={birthKey} enableSupportingFetch/>
+  <PalaceReadings key={birthKey??'none'} resource={resource} palaceId={palaceId} chart={chart} calendarUncertain={calendarUncertain} birthKey={birthKey} enableSupportingFetch/>
   {resource.retry&&resource.status!=='available'&&<button className="secondary-button" type="button" disabled={resource.status==='loading'} onClick={()=>{readingsHeading.current?.focus();resource.retry();}}>Tải lại diễn giải</button>}
   <p>Các mục trên là diễn giải riêng theo sao và cung, không phải kết luận tổng hợp cho toàn cung hay toàn lá số.</p>
   <details>

@@ -444,4 +444,99 @@ describe('ChartReadings retry focus & idle state',()=>{
   expect(screen.getByText(/Chưa tải diễn giải phụ tinh tại cung Phu thê do năm âm lịch chưa chắc chắn/)).toBeVisible();
   expect(fetcher).not.toHaveBeenCalled();
  });
+
+ it('P6C-T005 review fixes: caps explicit supporting fetches at 4 concurrent requests, resets state on birth change, and hides empty explicit heading after formation dedupe',async()=>{
+  const sixStars=['ta_phu','huu_bat','van_xuong','van_khuc','loc_ton','thien_ma'];
+  const payload=body();
+  const dienTrach=payload.palaces.find(p=>p.palaceId==='dien_trach');
+  dienTrach.supportingSummary={
+   releasedCount:6,explicitCount:6,derivedCount:0,
+   favourableCount:6,unfavourableCount:0,mixedOrNeutralCount:0,notEvaluableCount:0,
+   stars:sixStars.map(starId=>({starId,releasedCount:1,regimes:['explicit_rule']}))
+  };
+  let inFlight=0,maxInFlight=0;
+  const pending=[];
+  const fetcher=vi.fn((_url,init)=>{
+   const {starId,palaceId}=JSON.parse(init.body).selection;
+   const year=JSON.parse(init.body).input.year;
+   inFlight+=1;
+   if(inFlight>maxInFlight)maxInFlight=inFlight;
+   return new Promise(resolve=>{
+    pending.push(()=>{
+     inFlight-=1;
+     resolve(new Response(JSON.stringify({
+      schema:'b3.v3-public-interpretations/2',availability:'released',undetermined:false,
+      selection:{starId,palaceId},
+      interpretations:[{
+       starId,palace:palaceId,cohostStarIds:[],polarity:'favourable',regime:'explicit_rule',
+       paragraphs:[`SYN_${year}_${starId}`],
+       conditionVi:'SYN cond.',exclusionVi:'SYN excl.',cautionVi:'SYN caution.',
+       sourceExplanationVi:'SYN exp.',relationNoticeVi:'SYN rel.',attributionVi:'SYN attr.',
+       sourceDisclosureVi:UNVERIFIED_SOURCE_NOTE,applicability:'APPLIES',
+       provenance:{sourceAuthentication:'unverified',noteVi:UNVERIFIED_SOURCE_NOTE}
+      }]
+     })));
+    });
+   });
+  });
+  vi.stubGlobal('fetch',fetcher);
+  const resource=normalizeChartReadings(payload);
+  const view=render(<ChartReadings resource={resource} palaceId="dien_trach" userInfo={birth}/>);
+
+  await waitFor(()=>expect(fetcher).toHaveBeenCalledTimes(4));
+  expect(maxInFlight).toBe(4);
+
+  // Drain all 6 requests for the first birth.
+  while(pending.length>0){
+   const batch=pending.splice(0,pending.length);
+   await act(async()=>{for(const done of batch)done();});
+  }
+  expect(await screen.findByText('SYN_1993_thien_ma')).toBeVisible();
+  expect(maxInFlight).toBe(4);
+  expect(fetcher).toHaveBeenCalledTimes(6);
+
+  // Switching birth resets keyed PalaceReadings state cleanly: old birth prose disappears immediately.
+  const nextBirth={...birth,year:1994};
+  view.rerender(<ChartReadings resource={resource} palaceId="dien_trach" userInfo={nextBirth}/>);
+  expect(screen.queryByText('SYN_1993_thien_ma')).not.toBeInTheDocument();
+  await waitFor(()=>expect(fetcher).toHaveBeenCalledTimes(10));
+  while(pending.length>0){
+   const batch=pending.splice(0,pending.length);
+   await act(async()=>{for(const done of batch)done();});
+  }
+  expect(await screen.findByText('SYN_1994_thien_ma')).toBeVisible();
+  expect(screen.queryByText('SYN_1993_thien_ma')).not.toBeInTheDocument();
+  view.unmount();
+
+  // Deduplicating the only explicit supporting star's formation_peer hides the empty heading.
+  const dedupePayload=body();
+  const menh=dedupePayload.palaces.find(p=>p.palaceId==='menh');
+  const sharedPeer={
+   ...reading('thien_co','menh','SYN_SHARED_PEER').interpretations[0],
+   formationName:'Tả Hữu Đồng Cung',
+   regime:'formation_peer',
+   peerPolicy:{precedence:'NONE',netting:false,suppression:false,polarityRead:false},
+  };
+  menh.readings=[{schema:'b3.v3-public-interpretations/2',availability:'released',undetermined:false,selection:{starId:'thien_co',palaceId:'menh'},interpretations:[sharedPeer]}];
+  menh.supportingSummary={
+   releasedCount:1,explicitCount:1,derivedCount:0,
+   favourableCount:0,unfavourableCount:1,mixedOrNeutralCount:0,notEvaluableCount:0,
+   stars:[{starId:'ta_phu',releasedCount:1,regimes:['explicit_rule']}]
+  };
+  const dedupeResource=normalizeChartReadings(dedupePayload);
+  expect(dedupeResource.status).toBe('available');
+  const dedupeFetcher=vi.fn(async(_url,init)=>{
+   const {starId,palaceId}=JSON.parse(init.body).selection;
+   return new Response(JSON.stringify({
+    schema:'b3.v3-public-interpretations/2',availability:'released',undetermined:false,
+    selection:{starId,palaceId},
+    interpretations:[{...sharedPeer,starId,palace:palaceId}]
+   }));
+  });
+  vi.stubGlobal('fetch',dedupeFetcher);
+  render(<ChartReadings resource={dedupeResource} palaceId="menh" userInfo={{...birth,year:1995}}/>);
+  await waitFor(()=>expect(dedupeFetcher).toHaveBeenCalledTimes(1));
+  await act(async()=>{});
+  expect(screen.queryByRole('heading',{name:'Phụ tinh có diễn giải sách cổ'})).not.toBeInTheDocument();
+ });
 });
