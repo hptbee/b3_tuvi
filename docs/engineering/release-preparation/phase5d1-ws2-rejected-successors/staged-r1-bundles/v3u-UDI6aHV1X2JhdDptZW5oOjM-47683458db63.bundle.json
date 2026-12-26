@@ -1,0 +1,800 @@
+{
+  "schema": "b3.ai-review-bundle/1",
+  "notice": "INTERNAL REVIEW MATERIAL - NOT PUBLICLY RELEASED. Preparation only; no review was executed and no decision recorded.",
+  "policy": "b3-release-policy/3",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6aHV1X2JhdDptZW5oOjM",
+  "recordId": "v3-interpretation-units.v3u-UDI6aHV1X2JhdDptZW5oOjM",
+  "contentDigest": "47683458db63ba3d1a903c619cb46dacd96768c486b17d2c0ced7d73734288e6",
+  "sourceRevision": "8246420bbc20da6dda8087555ccb2c08ba3f8ec12edc5bb37abe747f5f2c696d",
+  "editorialVersion": "54533dae024fc78e20583f4a502232274c61f27c4c1ecb23e98ffd5a5aa4fc18",
+  "currentEvaluation": {
+    "reasons": [
+      "AI_NO_DECISION"
+    ],
+    "checks": {
+      "integrity": true,
+      "regression": true,
+      "aiVerification": false
+    }
+  },
+  "publicContent": {
+    "starId": "huu_bat",
+    "palace": "menh",
+    "cohostStarIds": [],
+    "polarity": "mixed",
+    "paragraphs": [
+      "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, ca quyết Hữu Bật nhập nam mệnh), khi Hữu Bật thủ cung Mệnh ở nam mệnh và tam phương tụ hội từ hai sao trở lên trong nhóm Kình Dương, Đà La, Địa Không, Địa Kiếp thì sách cổ luận tuy mang bệnh tật nhưng nhờ đó tránh được tai họa hung hiểm.",
+      "Vế đầu trong cùng câu thơ nói về sát tinh tụ hội thì chủ về tầm thường hiện chưa được mã hóa tự động do không xác định rõ tập hợp sát tinh và thiếu phạm vi cung tường minh."
+    ],
+    "conditionVi": "Hữu Bật tọa thủ tại cung Mệnh trên lá số nam mệnh, đồng thời có từ hai sao trở lên thuộc nhóm Kình Dương, Đà La, Địa Không, Địa Kiếp nằm trong tam hợp cung Mệnh (bản cung Mệnh và hai cung tam hợp). Nếu chỉ có đúng một sao trong bốn sao này ở tam hợp thì giữ ở trạng thái chưa xác định.",
+    "exclusionVi": "Không kích hoạt nếu không có sao nào trong bộ Kình Dương, Đà La, Địa Không, Địa Kiếp ở tam hợp cung Mệnh (kể cả khi chỉ xuất hiện ở đối cung); vế trước về sát tinh tụ hội chung trong cùng câu thơ được giữ ở trạng thái chưa xác định.",
+    "cautionVi": "Đây là lời ca quyết truyền thống trong sách cổ dành cho nam mệnh, mang tính tham khảo biểu trưng và tuyệt đối không phải chẩn đoán hay dự báo y khoa.",
+    "sourceExplanationVi": "Ứng dụng tách riêng vế sau có phạm vi tam phương tường minh (Kình Dương, Đà La, Địa Không, Địa Kiếp tụ hội ở tam hợp) khỏi vế đầu sát tinh tụ hội không nêu tên sao hay phạm vi cung cụ thể. Khi có ít nhất hai sao trong bốn sao này ở tam hợp, ứng dụng kích hoạt vế luận tuy mang bệnh tật nhưng nhờ đó tránh được tai họa hung hiểm.",
+    "relationNoticeVi": "Lời luận chỉ áp dụng cho lá số nam mệnh khi Hữu Bật thủ cung Mệnh và tam hợp hội đủ từ hai sao trở lên trong nhóm Kình Dương, Đà La, Địa Không, Địa Kiếp. Ý nghĩa chung của sao Hữu Bật xem tại mục kiến thức chung về sao.",
+    "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, mục Hữu Bật (ca quyết nhập nam mệnh).",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+  },
+  "definition": {
+    "schema": "b3.v3-publication-definition/1",
+    "unitId": "P2:huu_bat:menh:3",
+    "scope": "STAR_PLACEMENT",
+    "clause": "右弼尊星入命宮，若還殺湊主常庸，羊陀空劫三方湊，須知帶疾免災兇。",
+    "clauseSha256": "c42a6bbf6dc88d722f1920cfbd61ee7c2b51d4a49061fcf1c24d74af40f160ef",
+    "anchors": {
+      "hostStarId": "huu_bat",
+      "functionPalaceId": "menh",
+      "cohostStarIds": [],
+      "cohostMode": "NAMED_IN_CONDITION"
+    },
+    "condition": {
+      "op": "and",
+      "items": [
+        {
+          "op": "star_present",
+          "target": "menh",
+          "starId": "huu_bat"
+        },
+        {
+          "op": "native_sex",
+          "sex": "male"
+        },
+        {
+          "op": "or",
+          "items": [
+            {
+              "op": "or",
+              "items": [
+                {
+                  "op": "tam_hop",
+                  "target": "menh",
+                  "starIds": [
+                    "kinh_duong",
+                    "da_la"
+                  ]
+                },
+                {
+                  "op": "tam_hop",
+                  "target": "menh",
+                  "starIds": [
+                    "kinh_duong",
+                    "dia_khong"
+                  ]
+                },
+                {
+                  "op": "tam_hop",
+                  "target": "menh",
+                  "starIds": [
+                    "kinh_duong",
+                    "dia_kiep"
+                  ]
+                },
+                {
+                  "op": "tam_hop",
+                  "target": "menh",
+                  "starIds": [
+                    "da_la",
+                    "dia_khong"
+                  ]
+                },
+                {
+                  "op": "tam_hop",
+                  "target": "menh",
+                  "starIds": [
+                    "da_la",
+                    "dia_kiep"
+                  ]
+                },
+                {
+                  "op": "tam_hop",
+                  "target": "menh",
+                  "starIds": [
+                    "dia_khong",
+                    "dia_kiep"
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "items": [
+                {
+                  "op": "or",
+                  "items": [
+                    {
+                      "op": "tam_hop",
+                      "target": "menh",
+                      "starIds": [
+                        "kinh_duong"
+                      ]
+                    },
+                    {
+                      "op": "tam_hop",
+                      "target": "menh",
+                      "starIds": [
+                        "da_la"
+                      ]
+                    },
+                    {
+                      "op": "tam_hop",
+                      "target": "menh",
+                      "starIds": [
+                        "dia_khong"
+                      ]
+                    },
+                    {
+                      "op": "tam_hop",
+                      "target": "menh",
+                      "starIds": [
+                        "dia_kiep"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "unresolved",
+                  "operand": "formation"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "exclusion": null,
+    "conventions": [],
+    "alternatives": [],
+    "attributes": {
+      "valence": "MIXED",
+      "domains": [
+        "HEALTH",
+        "FATE"
+      ],
+      "sourceTiming": "NATAL",
+      "nature": null
+    },
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "lineage": {
+      "unit": {
+        "unitId": "P2:huu_bat:menh:3",
+        "source": "SUPPORTING_TOAN_THU_AUTHORED",
+        "starId": "huu_bat",
+        "palace": "menh",
+        "supporting": true,
+        "kind": "SOURCE_STATED_CONTEXTUAL",
+        "locator": {
+          "source": "J2",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 431,
+          "endLine": 431,
+          "lfSpanSha256": "c42a6bbf6dc88d722f1920cfbd61ee7c2b51d4a49061fcf1c24d74af40f160ef"
+        },
+        "clause": "右弼尊星入命宮，若還殺湊主常庸，羊陀空劫三方湊，須知帶疾免災兇。",
+        "baseSegments": [
+          "羊陀空劫三方湊，須知帶疾免災兇"
+        ],
+        "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, ca quyết Hữu Bật nhập nam mệnh), khi Hữu Bật thủ cung Mệnh ở nam mệnh và tam phương tụ hội từ hai sao trở lên trong bộ Kình Dương, Đà La, Địa Không, Địa Kiếp thì sách cổ luận tuy mang bệnh tật hay thương tật nhẹ nhưng nhờ đó tránh được tai họa hung hiểm.",
+        "valence": "MIXED",
+        "domains": [
+          "HEALTH",
+          "FATE"
+        ],
+        "timing": "NATAL",
+        "condition": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "huu_bat"
+            },
+            {
+              "op": "native_sex",
+              "sex": "male"
+            },
+            {
+              "op": "or",
+              "items": [
+                {
+                  "op": "or",
+                  "items": [
+                    {
+                      "op": "tam_hop",
+                      "target": "menh",
+                      "starIds": [
+                        "kinh_duong",
+                        "da_la"
+                      ]
+                    },
+                    {
+                      "op": "tam_hop",
+                      "target": "menh",
+                      "starIds": [
+                        "kinh_duong",
+                        "dia_khong"
+                      ]
+                    },
+                    {
+                      "op": "tam_hop",
+                      "target": "menh",
+                      "starIds": [
+                        "kinh_duong",
+                        "dia_kiep"
+                      ]
+                    },
+                    {
+                      "op": "tam_hop",
+                      "target": "menh",
+                      "starIds": [
+                        "da_la",
+                        "dia_khong"
+                      ]
+                    },
+                    {
+                      "op": "tam_hop",
+                      "target": "menh",
+                      "starIds": [
+                        "da_la",
+                        "dia_kiep"
+                      ]
+                    },
+                    {
+                      "op": "tam_hop",
+                      "target": "menh",
+                      "starIds": [
+                        "dia_khong",
+                        "dia_kiep"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "and",
+                  "items": [
+                    {
+                      "op": "or",
+                      "items": [
+                        {
+                          "op": "tam_hop",
+                          "target": "menh",
+                          "starIds": [
+                            "kinh_duong"
+                          ]
+                        },
+                        {
+                          "op": "tam_hop",
+                          "target": "menh",
+                          "starIds": [
+                            "da_la"
+                          ]
+                        },
+                        {
+                          "op": "tam_hop",
+                          "target": "menh",
+                          "starIds": [
+                            "dia_khong"
+                          ]
+                        },
+                        {
+                          "op": "tam_hop",
+                          "target": "menh",
+                          "starIds": [
+                            "dia_kiep"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "unresolved",
+                      "operand": "formation"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "exclusion": null,
+        "conventions": [],
+        "alternatives": [],
+        "notComputable": [],
+        "nodes": [
+          {
+            "side": "condition",
+            "path": "$",
+            "op": "and",
+            "origin": "PROJECT_CONVENTION",
+            "conventions": []
+          },
+          {
+            "side": "condition",
+            "path": "$.items[0]",
+            "op": "star_present",
+            "origin": "SOURCE_STATED",
+            "conventions": []
+          },
+          {
+            "side": "condition",
+            "path": "$.items[1]",
+            "op": "native_sex",
+            "origin": "SOURCE_STATED",
+            "conventions": []
+          },
+          {
+            "side": "condition",
+            "path": "$.items[2]",
+            "op": "or",
+            "origin": "PROJECT_CONVENTION",
+            "conventions": []
+          },
+          {
+            "side": "condition",
+            "path": "$.items[2].items[0]",
+            "op": "or",
+            "origin": "PROJECT_CONVENTION",
+            "conventions": []
+          },
+          {
+            "side": "condition",
+            "path": "$.items[2].items[0].items[0]",
+            "op": "tam_hop",
+            "origin": "PROJECT_CONVENTION",
+            "conventions": []
+          },
+          {
+            "side": "condition",
+            "path": "$.items[2].items[0].items[1]",
+            "op": "tam_hop",
+            "origin": "PROJECT_CONVENTION",
+            "conventions": []
+          },
+          {
+            "side": "condition",
+            "path": "$.items[2].items[0].items[2]",
+            "op": "tam_hop",
+            "origin": "PROJECT_CONVENTION",
+            "conventions": []
+          },
+          {
+            "side": "condition",
+            "path": "$.items[2].items[0].items[3]",
+            "op": "tam_hop",
+            "origin": "PROJECT_CONVENTION",
+            "conventions": []
+          },
+          {
+            "side": "condition",
+            "path": "$.items[2].items[0].items[4]",
+            "op": "tam_hop",
+            "origin": "PROJECT_CONVENTION",
+            "conventions": []
+          },
+          {
+            "side": "condition",
+            "path": "$.items[2].items[0].items[5]",
+            "op": "tam_hop",
+            "origin": "PROJECT_CONVENTION",
+            "conventions": []
+          },
+          {
+            "side": "condition",
+            "path": "$.items[2].items[1]",
+            "op": "and",
+            "origin": "PROJECT_CONVENTION",
+            "conventions": []
+          },
+          {
+            "side": "condition",
+            "path": "$.items[2].items[1].items[0]",
+            "op": "or",
+            "origin": "PROJECT_CONVENTION",
+            "conventions": []
+          },
+          {
+            "side": "condition",
+            "path": "$.items[2].items[1].items[0].items[0]",
+            "op": "tam_hop",
+            "origin": "PROJECT_CONVENTION",
+            "conventions": []
+          },
+          {
+            "side": "condition",
+            "path": "$.items[2].items[1].items[0].items[1]",
+            "op": "tam_hop",
+            "origin": "PROJECT_CONVENTION",
+            "conventions": []
+          },
+          {
+            "side": "condition",
+            "path": "$.items[2].items[1].items[0].items[2]",
+            "op": "tam_hop",
+            "origin": "PROJECT_CONVENTION",
+            "conventions": []
+          },
+          {
+            "side": "condition",
+            "path": "$.items[2].items[1].items[0].items[3]",
+            "op": "tam_hop",
+            "origin": "PROJECT_CONVENTION",
+            "conventions": []
+          },
+          {
+            "side": "condition",
+            "path": "$.items[2].items[1].items[1]",
+            "op": "unresolved",
+            "origin": "PROJECT_CONVENTION",
+            "conventions": []
+          }
+        ],
+        "notes": "EXP4_EXPLICIT_J2 additive unit (re-authored from EXP23 Pass-1 drop) anchored to J2:431 under MDC-SUPCTX-S4/1#PRE553-MENH and MDC-SUPCTX/1#SUP-ZONE. Encodes the named-zone tam_hop limb (羊陀空劫三方湊，須知帶疾免災兇) with >=2 quorum APPLIES, 1 star UNRESOLVED, and 0 NO_MATCH; Limb 1 (若還殺湊主常庸) stays unencoded/UNRESOLVED per SUP-ZONE. Source authentication and rights remain UNRESOLVED.",
+        "status": {
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED"
+        },
+        "encodeStatus": "READY_PENDING_DECISION",
+        "blockers": [
+          "MDC-SUPCTX-S4/1#PRE553-MENH",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ]
+      },
+      "sourceRefs": [
+        {
+          "id": "DECISION-RECORD:SUPCTX",
+          "path": "docs/planning/adoption/v2/SUPCTX.adoption.v2.json",
+          "sha256": "a024d1674c5013f733ef1f7d2d2e190a9f0712d952371485c3ae3c8977447da8",
+          "hashMethod": "FULL_FILE_BYTES",
+          "role": "owner_adoption_record"
+        },
+        {
+          "id": "DECISION-RECORD:SUPCTX-S4",
+          "path": "docs/planning/adoption/v2/SUPCTX-S4.ai-delegated.v2.json",
+          "sha256": "cfe660474fdc399cc780d4d5829b7647deff662015646a7c694380ae5d461805",
+          "hashMethod": "FULL_FILE_BYTES",
+          "role": "AI-delegated decision record"
+        },
+        {
+          "id": "EXPLICIT-EXP4-UNITS",
+          "path": "docs/knowledge/research/v3-p2-supporting-toan-thu-explicit-exp4/explicit-exp4-units.json",
+          "sha256": "b1fd22448d53ff5dd8a4d05e95b0bde200e5f03b11341c09371b586ba103fb99",
+          "hashMethod": "FULL_FILE_BYTES",
+          "role": "source_units"
+        },
+        {
+          "id": "TT3-HUU_BAT-MENH-CONTEXT",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 427,
+          "endLine": 434,
+          "sha256": "cea45f031edbd6fcc1d095a6e942d7db95998cda0cb39bcc30dc6859477f4a8c",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+          "original": "右弼\n右弼水，南北鬥善星，佐帝令。入廟厚重清秀耿直，心懷寬恕好施濟，有機謀。 諸宮 降福，居四墓尤佳，若會紫微天府天相昌曲，終身福厚。 若與諸殺同纏及羊陀火鈴忌沖合者僅主福薄亦不為兇，惟有斑痕暗痣或傷殘帶疾。 女命會吉星旺夫益子，僧道清潔。\n右弼入男命吉兇訣\n右弼天機上宰星，命逢重厚最聰明，若無火忌羊陀會，加吉財官冠世英。\n右弼尊星入命宮，若還殺湊主常庸，羊陀空劫三方湊，須知帶疾免災兇。\n右弼入限吉兇訣\n右弼入限最為榮，入財興旺必多能，官員遷擢僧道喜，士子攻書必顯名。\n右弼主限遇兇星，掃盡家資百不成，士遭傷敗奴欺主，更教家破主伶仃。",
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": "iztro-juan2-2f00e2ab0c80",
+          "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+        },
+        {
+          "id": "TT3-HUU_BAT-MENH-L431-CLAUSE",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 431,
+          "endLine": 431,
+          "sha256": "c42a6bbf6dc88d722f1920cfbd61ee7c2b51d4a49061fcf1c24d74af40f160ef",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+          "original": "右弼尊星入命宮，若還殺湊主常庸，羊陀空劫三方湊，須知帶疾免災兇。",
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": "iztro-juan2-2f00e2ab0c80",
+          "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "editorialDefinition": {
+    "candidateVersion": "supporting-toan-thu-explicit-exp4.1+r1",
+    "editorial": {
+      "paragraphs": [
+        "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, ca quyết Hữu Bật nhập nam mệnh), khi Hữu Bật thủ cung Mệnh ở nam mệnh và tam phương tụ hội từ hai sao trở lên trong nhóm Kình Dương, Đà La, Địa Không, Địa Kiếp thì sách cổ luận tuy mang bệnh tật nhưng nhờ đó tránh được tai họa hung hiểm.",
+        "Vế đầu trong cùng câu thơ nói về sát tinh tụ hội thì chủ về tầm thường hiện chưa được mã hóa tự động do không xác định rõ tập hợp sát tinh và thiếu phạm vi cung tường minh."
+      ],
+      "conditionVi": "Hữu Bật tọa thủ tại cung Mệnh trên lá số nam mệnh, đồng thời có từ hai sao trở lên thuộc nhóm Kình Dương, Đà La, Địa Không, Địa Kiếp nằm trong tam hợp cung Mệnh (bản cung Mệnh và hai cung tam hợp). Nếu chỉ có đúng một sao trong bốn sao này ở tam hợp thì giữ ở trạng thái chưa xác định.",
+      "exclusionVi": "Không kích hoạt nếu không có sao nào trong bộ Kình Dương, Đà La, Địa Không, Địa Kiếp ở tam hợp cung Mệnh (kể cả khi chỉ xuất hiện ở đối cung); vế trước về sát tinh tụ hội chung trong cùng câu thơ được giữ ở trạng thái chưa xác định.",
+      "cautionVi": "Đây là lời ca quyết truyền thống trong sách cổ dành cho nam mệnh, mang tính tham khảo biểu trưng và tuyệt đối không phải chẩn đoán hay dự báo y khoa.",
+      "detailVi": "Ứng dụng tách riêng vế sau có phạm vi tam phương tường minh (Kình Dương, Đà La, Địa Không, Địa Kiếp tụ hội ở tam hợp) khỏi vế đầu sát tinh tụ hội không nêu tên sao hay phạm vi cung cụ thể. Khi có ít nhất hai sao trong bốn sao này ở tam hợp, ứng dụng kích hoạt vế luận tuy mang bệnh tật nhưng nhờ đó tránh được tai họa hung hiểm.",
+      "relationNoticeVi": "Lời luận chỉ áp dụng cho lá số nam mệnh khi Hữu Bật thủ cung Mệnh và tam hợp hội đủ từ hai sao trở lên trong nhóm Kình Dương, Đà La, Địa Không, Địa Kiếp. Ý nghĩa chung của sao Hữu Bật xem tại mục kiến thức chung về sao.",
+      "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, mục Hữu Bật (ca quyết nhập nam mệnh).",
+      "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+    },
+    "sentenceMap": [
+      {
+        "field": "paragraphs",
+        "sha256": "98f3cd2cbc9789913e0f5084686371e18d8b4bb2dc907edc1aaa6d202d82c45e",
+        "sourceIds": [
+          "TT3-HUU_BAT-MENH-L431-CLAUSE",
+          "TT3-HUU_BAT-MENH-CONTEXT",
+          "EXPLICIT-EXP4-UNITS",
+          "DECISION-RECORD:SUPCTX-S4",
+          "DECISION-RECORD:SUPCTX"
+        ]
+      },
+      {
+        "field": "conditionVi",
+        "sha256": "a5b4b49f19ebbd82301408ba8bd3f8d0a09621a0e6ba9435774c2f3f39a51df7",
+        "sourceIds": [
+          "TT3-HUU_BAT-MENH-L431-CLAUSE",
+          "TT3-HUU_BAT-MENH-CONTEXT",
+          "EXPLICIT-EXP4-UNITS",
+          "DECISION-RECORD:SUPCTX-S4",
+          "DECISION-RECORD:SUPCTX"
+        ]
+      },
+      {
+        "field": "exclusionVi",
+        "sha256": "f599355c1c2803fac9337cf9cd4296a792ad4dca9b650047e86e550c4fb5f1db",
+        "sourceIds": [
+          "TT3-HUU_BAT-MENH-L431-CLAUSE",
+          "TT3-HUU_BAT-MENH-CONTEXT",
+          "EXPLICIT-EXP4-UNITS",
+          "DECISION-RECORD:SUPCTX-S4",
+          "DECISION-RECORD:SUPCTX"
+        ]
+      },
+      {
+        "field": "cautionVi",
+        "sha256": "20d85b46cb13d9dd7ca4a682c64ed2c35643501b9b07db9592994f7d3bb193b2",
+        "sourceIds": [
+          "TT3-HUU_BAT-MENH-L431-CLAUSE",
+          "TT3-HUU_BAT-MENH-CONTEXT",
+          "EXPLICIT-EXP4-UNITS",
+          "DECISION-RECORD:SUPCTX-S4",
+          "DECISION-RECORD:SUPCTX"
+        ]
+      },
+      {
+        "field": "detailVi",
+        "sha256": "46ca353c99aef946270fedd248a008a0a311627eca33ddc497853eb4e88ae471",
+        "sourceIds": [
+          "TT3-HUU_BAT-MENH-L431-CLAUSE",
+          "TT3-HUU_BAT-MENH-CONTEXT",
+          "EXPLICIT-EXP4-UNITS",
+          "DECISION-RECORD:SUPCTX-S4",
+          "DECISION-RECORD:SUPCTX"
+        ]
+      },
+      {
+        "field": "relationNoticeVi",
+        "sha256": "d26ffa36ae68783ab81d8aec0432f78849ffa484713eea563893ca4e3e2f73af",
+        "sourceIds": [
+          "TT3-HUU_BAT-MENH-L431-CLAUSE",
+          "TT3-HUU_BAT-MENH-CONTEXT",
+          "EXPLICIT-EXP4-UNITS",
+          "DECISION-RECORD:SUPCTX-S4",
+          "DECISION-RECORD:SUPCTX"
+        ]
+      },
+      {
+        "field": "attributionVi",
+        "sha256": "2e1e11c5b983b7dbbf121454ae18a0d09c22b90dc14d0424f99ea59556b5521f",
+        "sourceIds": [
+          "TT3-HUU_BAT-MENH-L431-CLAUSE",
+          "TT3-HUU_BAT-MENH-CONTEXT",
+          "EXPLICIT-EXP4-UNITS",
+          "DECISION-RECORD:SUPCTX-S4",
+          "DECISION-RECORD:SUPCTX"
+        ]
+      },
+      {
+        "field": "sourceDisclosureVi",
+        "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+        "sourceIds": [
+          "TT3-HUU_BAT-MENH-L431-CLAUSE",
+          "TT3-HUU_BAT-MENH-CONTEXT",
+          "EXPLICIT-EXP4-UNITS",
+          "DECISION-RECORD:SUPCTX-S4",
+          "DECISION-RECORD:SUPCTX"
+        ]
+      }
+    ],
+    "revision": {
+      "revision": 1,
+      "baseDigest": "f01958210a0521847122f3e704a7b6fb44ede61128c878320c72ab7ade6a50cd",
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6aHV1X2JhdDptZW5oOjM-f01958210a05.json",
+      "rationale": "Remediate all 4 carbon-high-editorial findings on P2:huu_bat:menh:3 (f01958210a05): remove invented \"nhẹ\" severity cap and unsupported \"hoặc thương tật\" from paragraphs[0] and detailVi to preserve unsoftened J2:431 帶疾 (OD-INTERP-02), widen narrowed \"công danh tầm thường\" back to general 主常庸 (\"sát tinh tụ hội thì chủ về tầm thường\") in paragraphs[1], fix \"tai họa kích hoạt\" attachment ambiguity in detailVi and align it with paragraphs[0], and recompute sentenceMap sha256 digests. Note: frozen definition.lineage.unit.gloss in explicit-exp4-units.json is immutable pre-revision research metadata never served to readers."
+    },
+    "servedUnder": {
+      "decisions": [
+        "MDC-SUPCTX-S4/1#PRE553-MENH",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "adoptionRecordSha256s": [
+        "cfe660474fdc399cc780d4d5829b7647deff662015646a7c694380ae5d461805",
+        "a024d1674c5013f733ef1f7d2d2e190a9f0712d952371485c3ae3c8977447da8"
+      ]
+    }
+  },
+  "citations": [
+    {
+      "id": "DECISION-RECORD:SUPCTX",
+      "path": "docs/planning/adoption/v2/SUPCTX.adoption.v2.json",
+      "sha256": "a024d1674c5013f733ef1f7d2d2e190a9f0712d952371485c3ae3c8977447da8",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "owner_adoption_record"
+    },
+    {
+      "id": "DECISION-RECORD:SUPCTX-S4",
+      "path": "docs/planning/adoption/v2/SUPCTX-S4.ai-delegated.v2.json",
+      "sha256": "cfe660474fdc399cc780d4d5829b7647deff662015646a7c694380ae5d461805",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "AI-delegated decision record"
+    },
+    {
+      "id": "EXPLICIT-EXP4-UNITS",
+      "path": "docs/knowledge/research/v3-p2-supporting-toan-thu-explicit-exp4/explicit-exp4-units.json",
+      "sha256": "b1fd22448d53ff5dd8a4d05e95b0bde200e5f03b11341c09371b586ba103fb99",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "source_units"
+    },
+    {
+      "id": "TT3-HUU_BAT-MENH-CONTEXT",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 427,
+      "endLine": 434,
+      "sha256": "cea45f031edbd6fcc1d095a6e942d7db95998cda0cb39bcc30dc6859477f4a8c",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "右弼\n右弼水，南北鬥善星，佐帝令。入廟厚重清秀耿直，心懷寬恕好施濟，有機謀。 諸宮 降福，居四墓尤佳，若會紫微天府天相昌曲，終身福厚。 若與諸殺同纏及羊陀火鈴忌沖合者僅主福薄亦不為兇，惟有斑痕暗痣或傷殘帶疾。 女命會吉星旺夫益子，僧道清潔。\n右弼入男命吉兇訣\n右弼天機上宰星，命逢重厚最聰明，若無火忌羊陀會，加吉財官冠世英。\n右弼尊星入命宮，若還殺湊主常庸，羊陀空劫三方湊，須知帶疾免災兇。\n右弼入限吉兇訣\n右弼入限最為榮，入財興旺必多能，官員遷擢僧道喜，士子攻書必顯名。\n右弼主限遇兇星，掃盡家資百不成，士遭傷敗奴欺主，更教家破主伶仃。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-HUU_BAT-MENH-L431-CLAUSE",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 431,
+      "endLine": 431,
+      "sha256": "c42a6bbf6dc88d722f1920cfbd61ee7c2b51d4a49061fcf1c24d74af40f160ef",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "右弼尊星入命宮，若還殺湊主常庸，羊陀空劫三方湊，須知帶疾免災兇。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    }
+  ],
+  "rubric": {
+    "version": "b3-ai-editorial-rubric/1",
+    "dimensions": [
+      {
+        "key": "source_fidelity",
+        "passMeans": "Every statement is supported by the cited source lines. Nothing is invented, and nothing is copied at length."
+      },
+      {
+        "key": "conditional_applicability",
+        "passMeans": "The conditions the source states (star, palace, branch, stem, co-host, sex, brightness, Tứ Hóa, zone) are kept exactly. Nothing is generalised beyond them, and no condition is invented."
+      },
+      {
+        "key": "polarity_preservation",
+        "passMeans": "Favourable and unfavourable readings keep the source's polarity and strength. Nothing is softened, euphemised, omitted or amplified."
+      },
+      {
+        "key": "vietnamese_accuracy",
+        "passMeans": "The Vietnamese is accurate, natural and correctly toned, with meaningful classical terms kept."
+      },
+      {
+        "key": "disputes_and_gaps",
+        "passMeans": "Source and school disagreements are shown neutrally, and missing evidence is acknowledged."
+      },
+      {
+        "key": "unsupported_assertions",
+        "passMeans": "There is no claim beyond the sources. Nothing is presented as scientific fact or diagnosis, and there is no certain prediction about the reader."
+      },
+      {
+        "key": "provenance_and_rights_constraints",
+        "passMeans": "Attribution is correct. Every documented rights or provenance constraint is respected; for example, a no-reproduction constraint means paraphrase only. The open rights and authentication statuses are recorded as unresolved, not claimed."
+      }
+    ],
+    "verdicts": [
+      "PASS",
+      "FAIL",
+      "NOT_APPLICABLE"
+    ],
+    "severities": [
+      "HIGH",
+      "MEDIUM",
+      "LOW",
+      "INFO"
+    ],
+    "rules": [
+      "Evaluate each dimension independently; record a verdict and the findings for each.",
+      "A dimension marked PASS or NOT_APPLICABLE may not keep a HIGH or MEDIUM finding; such a finding means FAIL.",
+      "decision is \"approved\" only when every dimension is PASS or NOT_APPLICABLE; otherwise \"rejected\".",
+      "unresolved.sourceAuthentication and unresolved.rights are always \"UNRESOLVED\": an AI review never authenticates a source or clears rights.",
+      "Review only this bundle, in a session separate from the authoring of the content. Do not rewrite the content.",
+      "Reviewer choice (revision 3, OD-P2-03): the default-tier profile reviews every record. Use an escalation-tier profile only on a documented criterion: ambiguous classical Chinese, conflicting traditions, important missing conditions, severe mistranslation, unresolved cát/hung polarity, a high-impact fidelity dispute, or an ordinary review that cannot reach a verdict. One targeted call per case, on the disputed spans where possible.",
+      "The template is for the default tier and has no escalationReason key. Only an escalation-tier review (profile tier escalation, model claude-fable-5-1) adds escalationReason: the criterion above and the disputed spans; without it the review is refused (AI_ESCALATION_REASON_MISSING)."
+    ]
+  },
+  "reportPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6aHV1X2JhdDptZW5oOjM-47683458db63.json",
+  "servingRules": [
+    "Publication and chart applicability are independent; neither general-star nor CSI approval transfers.",
+    "Only this exact current unit and digest may be served, with complete conditions, exclusions, adverse polarity and all disclosures.",
+    "The relation disclosure preserves open SCOPE-1 without quoting an unreleased peer. No P3 duplicate or private dossier is public.",
+    "The server adds the canonical unverified-source disclosure; rights and reviewer provenance remain internal."
+  ],
+  "reportTemplate": {
+    "schema": "b3.ai-review-report/1",
+    "libraryId": "v3-interpretation-units",
+    "starId": "v3u-UDI6aHV1X2JhdDptZW5oOjM",
+    "reviewedDigest": "47683458db63ba3d1a903c619cb46dacd96768c486b17d2c0ced7d73734288e6",
+    "profileId": "<registered default-tier profileId>",
+    "model": "<exact registered model id>",
+    "rubricVersion": "b3-ai-editorial-rubric/1",
+    "reviewedAt": "<actual UTC review time>",
+    "decision": "<approved|rejected>",
+    "dimensions": {
+      "source_fidelity": {
+        "verdict": "<PASS|FAIL|NOT_APPLICABLE>",
+        "findings": []
+      },
+      "conditional_applicability": {
+        "verdict": "<PASS|FAIL|NOT_APPLICABLE>",
+        "findings": []
+      },
+      "polarity_preservation": {
+        "verdict": "<PASS|FAIL|NOT_APPLICABLE>",
+        "findings": []
+      },
+      "vietnamese_accuracy": {
+        "verdict": "<PASS|FAIL|NOT_APPLICABLE>",
+        "findings": []
+      },
+      "disputes_and_gaps": {
+        "verdict": "<PASS|FAIL|NOT_APPLICABLE>",
+        "findings": []
+      },
+      "unsupported_assertions": {
+        "verdict": "<PASS|FAIL|NOT_APPLICABLE>",
+        "findings": []
+      },
+      "provenance_and_rights_constraints": {
+        "verdict": "<PASS|FAIL|NOT_APPLICABLE>",
+        "findings": []
+      }
+    },
+    "summary": "<actual independent review outcome>",
+    "provenanceEvidence": "<actual separate review session and request reference>",
+    "unresolved": {
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  },
+  "next": "Obtain a separately authorized independent registered review; do not treat this bundle or the research assessment as a review."
+}

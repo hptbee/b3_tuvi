@@ -1,0 +1,297 @@
+{
+  "schema": "b3.phase5d1-ws2-remediation-summary/1",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "ownerAuthorized": false,
+  "releaseAuthorized": false,
+  "isPermissionToPublish": false,
+  "claimedReleasedDelta": 0,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "winner": null,
+  "netting": false,
+  "scoring": "NONE",
+  "baseMainSha": "b2a2ddc6509ef949cb7418c08670650072341881",
+  "branch": "anti1/p5d1-rejected-reading-successors",
+  "policy": "b3-release-policy/3",
+  "revisionSchema": "b3.v3-editorial-revisions/1",
+  "stagedRevisionTargetPath": "docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-48.json",
+  "appliedToLiveLedgerOrReleaseOnBranch": false,
+  "preLedgerProvenanceGate": {
+    "gateId": "F12",
+    "status": "OWNER_VERIFICATION_REQUIRED_BEFORE_LEDGER_RECORDING",
+    "note": "Live ai-release-ledger.json, v3-release.v1.json, frozen cohorts, docs/knowledge/releases/v3-interpretation-units/revisions/, and ai-reviews/ remain completely untouched until Owner spot-checks PR #1109 and WS2 +r1 F12 host transcript provenance before governed ledger recording."
+  },
+  "authorReviewerSessionLog": {
+    "parentOrchestratorSessionId": "156231b0-87e4-433a-97d2-cdc681cdc3b3",
+    "ws2AuthorSessionId": "ac774eab-520d-4129-9c0d-6f07cd55f42b",
+    "r1IndependentReviewers": [
+      {
+        "unitId": "P2:huu_bat:menh:3",
+        "role": "carbon-high-editorial",
+        "model": "gemini-4-carbon-high",
+        "conversationId": "164c23ff-a99e-4e8b-b438-f35586eb48c9",
+        "transcriptJsonlSha256": "bba8ecaf1fd8ecb1f2d610e5967a4fde7d4827d3e046cdd944bc372e2030036f",
+        "transcriptFullSha256": "5f0e52e71838d09604795fe71a3e54645b9a28b162ecb0d9d0749b0ab2c2d8cc",
+        "apiRequestIdStatus": "NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME"
+      },
+      {
+        "unitId": "P2M3:pha_quan:menh:28",
+        "role": "carbon-high-editorial",
+        "model": "gemini-4-carbon-high",
+        "conversationId": "ee255171-87ce-44b6-b847-a2e70de32119",
+        "transcriptJsonlSha256": "ce1c2d95e5f94104b464df5f1f1ca4eb16b60892949445b467181ade29d25a3b",
+        "transcriptFullSha256": "9f9390135bf385b1a0e39430888946dd2f19c47885129199d6074d550dc72316",
+        "apiRequestIdStatus": "NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME"
+      }
+    ],
+    "globallyDisjointSessionsAcrossPr1109AndWs2": 24
+  },
+  "isolatedReplayVerification": {
+    "baseSha": "b2a2ddc6509ef949cb7418c08670650072341881",
+    "executedInEphemeralTempClone": true,
+    "liveWorktreeMutated": false,
+    "step1_record10Pr1109Reports": {
+      "recordedCount": 10,
+      "builtTotals": {
+        "total": 1255,
+        "released": 1243,
+        "withheld": 12
+      },
+      "releasedDeltaFromMain1236": 7,
+      "huuBatMenh2Status": {
+        "publication": "WITHHELD",
+        "reasons": [
+          "TIER1_SPLIT_SIBLING_NOT_RELEASED"
+        ]
+      },
+      "huuBatMenh3Status": {
+        "publication": "WITHHELD",
+        "reasons": [
+          "AI_REJECTED"
+        ]
+      },
+      "phaQuanMenh28Status": {
+        "publication": "WITHHELD",
+        "reasons": [
+          "AI_REJECTED"
+        ]
+      }
+    },
+    "step2_applyStagedRevisions48PreApproval": {
+      "builtTotals": {
+        "total": 1255,
+        "released": 1243,
+        "withheld": 12
+      },
+      "huuBatMenh2Status": {
+        "publication": "WITHHELD",
+        "reasons": [
+          "TIER1_SPLIT_SIBLING_NOT_RELEASED"
+        ]
+      },
+      "huuBatMenh3R1Status": {
+        "publication": "WITHHELD",
+        "reasons": [
+          "AI_NO_DECISION"
+        ]
+      },
+      "phaQuanMenh28R1Status": {
+        "publication": "WITHHELD",
+        "reasons": [
+          "AI_NO_DECISION"
+        ]
+      },
+      "checkStarLedgerResult": "star release ledger checks PASSED (base b2a2ddc6509ef949cb7418c08670650072341881)"
+    },
+    "step3_recordBothApprovedR1ReportsAndRebuild": {
+      "commandsRun": [
+        "node scripts/release/record-ai-review.mjs --library v3 <10 PR #1109 staged reports>",
+        "copy REVISIONS-48.staged.json -> docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-48.json",
+        "node backend/scripts/buildV3Release.mjs --sync-ledger",
+        "node scripts/release/record-ai-review.mjs --library v3 docs/engineering/release-preparation/phase5d1-ws2-rejected-successors/staged-r1-reviews/v3u-UDI6aHV1X2JhdDptZW5oOjM-47683458db63.json",
+        "node scripts/release/record-ai-review.mjs --library v3 docs/engineering/release-preparation/phase5d1-ws2-rejected-successors/staged-r1-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI4-d7f88a1f8df2.json",
+        "node backend/scripts/buildV3Release.mjs --write",
+        "node backend/scripts/buildV3Release.mjs --check",
+        "RESEARCH_CI_BASE=b2a2ddc6509ef949cb7418c08670650072341881 node scripts/release/check-star-ledger.mjs"
+      ],
+      "allExitZero": true,
+      "builtTotals": {
+        "total": 1255,
+        "released": 1246,
+        "withheld": 9
+      },
+      "releasedDeltaFromMain1236": 10,
+      "phase5d1All10UnitsReleased": true,
+      "huuBatMenh2Status": {
+        "publication": "RELEASED",
+        "reasons": []
+      },
+      "huuBatMenh3R1Status": {
+        "publication": "RELEASED",
+        "reasons": []
+      },
+      "phaQuanMenh28R1Status": {
+        "publication": "RELEASED",
+        "reasons": []
+      },
+      "checkStarLedgerResult": "star release ledger checks PASSED (base b2a2ddc6509ef949cb7418c08670650072341881)"
+    }
+  },
+  "remediatedUnits": [
+    {
+      "unitId": "P2:huu_bat:menh:3",
+      "token": "v3u-UDI6aHV1X2JhdDptZW5oOjM",
+      "baseDigest": "f01958210a0521847122f3e704a7b6fb44ede61128c878320c72ab7ade6a50cd",
+      "revision": 1,
+      "motivatedByCanonicalPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6aHV1X2JhdDptZW5oOjM-f01958210a05.json",
+      "stagedRejectionSourcePath": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/staged-editorial-reviews/v3u-UDI6aHV1X2JhdDptZW5oOjM-f01958210a05.json",
+      "findingsRemediatedCount": 4,
+      "findingsSummary": [
+        "source_fidelity (MEDIUM): removed invented \"nhẹ\" and unsupported \"hoặc thương tật\" from paragraphs[0] and detailVi to render J2:431 帶疾 faithfully (\"tuy mang bệnh tật nhưng nhờ đó tránh được tai họa hung hiểm.\").",
+        "source_fidelity (LOW): widened narrowed \"công danh tầm thường\" in paragraphs[1] back to general 主常庸 (\"sát tinh tụ hội thì chủ về tầm thường\").",
+        "polarity_preservation (MEDIUM): preserved unsoftened adverse health component of 帶疾 under OD-INTERP-02.",
+        "vietnamese_accuracy (LOW): resolved \"tai họa kích hoạt\" attachment ambiguity in detailVi and aligned it with paragraphs[0]; documented frozen definition.lineage.unit.gloss immutability in rationale."
+      ],
+      "modifiedEditorialFields": [
+        "paragraphs",
+        "detailVi"
+      ],
+      "unchangedEditorialFields": [
+        "conditionVi",
+        "exclusionVi",
+        "cautionVi",
+        "relationNoticeVi",
+        "attributionVi",
+        "sourceDisclosureVi"
+      ],
+      "r1ContentDigest": "47683458db63ba3d1a903c619cb46dacd96768c486b17d2c0ced7d73734288e6",
+      "r1SourceRevision": "8246420bbc20da6dda8087555ccb2c08ba3f8ec12edc5bb37abe747f5f2c696d",
+      "r1EditorialVersion": "54533dae024fc78e20583f4a502232274c61f27c4c1ecb23e98ffd5a5aa4fc18",
+      "r1CandidateVersion": "supporting-toan-thu-explicit-exp4.1+r1",
+      "expectedPostReviewReportPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6aHV1X2JhdDptZW5oOjM-47683458db63.json",
+      "stagedR1BundlePath": "docs/engineering/release-preparation/phase5d1-ws2-rejected-successors/staged-r1-bundles/v3u-UDI6aHV1X2JhdDptZW5oOjM-47683458db63.bundle.json",
+      "stagedR1BundleSha256": "8ad78aaa6cb0cd84fb45073904449a344a39034251543b1b20794c390e4d221a",
+      "stagedR1BundleBytes": 35520,
+      "stagedR1Review": {
+        "stagedReportPath": "docs/engineering/release-preparation/phase5d1-ws2-rejected-successors/staged-r1-reviews/v3u-UDI6aHV1X2JhdDptZW5oOjM-47683458db63.json",
+        "canonicalLedgerTargetPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6aHV1X2JhdDptZW5oOjM-47683458db63.json",
+        "reportSha256": "62ad8327c7f6fd4142c3cc689dc2dff46d1cb7cf8563466e86a848dbcecfeb76",
+        "reportBytes": 2767,
+        "profileId": "carbon-high-editorial",
+        "model": "gemini-4-carbon-high",
+        "rubricVersion": "b3-ai-editorial-rubric/1",
+        "reviewedAt": "2026-12-25T16:29:30Z",
+        "decision": "approved",
+        "blockingFindingsCount": 0,
+        "totalFindingsCount": 0,
+        "reviewerSessionId": "164c23ff-a99e-4e8b-b438-f35586eb48c9",
+        "ledgerAppliedOnBranch": false,
+        "hostTranscriptProvenance": {
+          "parentConversationId": "156231b0-87e4-433a-97d2-cdc681cdc3b3",
+          "hostVerifiedModels": [
+            "gemini-4-carbon-high"
+          ],
+          "transcriptJsonlSha256": "bba8ecaf1fd8ecb1f2d610e5967a4fde7d4827d3e046cdd944bc372e2030036f",
+          "transcriptFullSha256": "5f0e52e71838d09604795fe71a3e54645b9a28b162ecb0d9d0749b0ab2c2d8cc",
+          "apiRequestId": null,
+          "apiRequestIdStatus": "NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME"
+        }
+      },
+      "unlocksSiblingOnApproval": "P2:huu_bat:menh:2"
+    },
+    {
+      "unitId": "P2M3:pha_quan:menh:28",
+      "token": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI4",
+      "baseDigest": "55f913b6ff83118ca8313f9eb0a4324ea0219b8f4211b9a15ddcef1d7bba5cdd",
+      "revision": 1,
+      "motivatedByCanonicalPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI4-55f913b6ff83.json",
+      "stagedRejectionSourcePath": "docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/staged-editorial-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI4-55f913b6ff83.json",
+      "findingsRemediatedCount": 9,
+      "findingsSummary": [
+        "source_fidelity (MEDIUM, J2-379): restored mandatory Hỏa Tinh, Kình Dương, Đà La (火羊陀) alongside Liêm Trinh in exclusionVi and relationNoticeVi; dropped un-cited standalone \"Liêm Trinh luôn đối cung ở Tý Ngọ\" shorthand.",
+        "source_fidelity (MEDIUM, sentenceMap): added missing \"J2-367\" and \"J2-379\" to exclusionVi sentenceMap.",
+        "source_fidelity (LOW, J2-378/J2-382): separated J2-378 and J2-382 general opening cautions into their own clause in relationNoticeVi rather than grouping under \"cùng chiều bất lợi nặng hơn\"; added \"J2-378\", \"J2-379\", \"J2-382\" to attributionVi sentenceMap.",
+        "conditional_applicability (MEDIUM, J2-379): restored mandatory nam mệnh and 火羊陀 preconditions in exclusionVi and relationNoticeVi.",
+        "conditional_applicability (MEDIUM, J2-367): qualified open syntactic scope of 丙戊寅生人 in exclusionVi instead of committing unconditionally to \"Bính, Mậu sinh năm Dần\".",
+        "polarity_preservation (INFO, J2-369): preserved exact adverse polarity (chủ khốn) and full unsoftened peer adverse wording (cô đơn, tàn tật, giàu sang không lâu, yểu thọ; thương tàn hoặc thọ yểu, chỉ hợp tăng đạo).",
+        "vietnamese_accuracy (LOW, sourceExplanationVi): smoothed J2-367 phrasing in detailVi (\"người tuổi Bính, Mậu, Dần lập Mệnh ở Tý Ngọ\").",
+        "disputes_and_gaps (LOW, J2-367): aligned exclusionVi and detailVi to enumerate all 3 open readings of 丙戊寅生人 (trụ năm Bính Dần/Mậu Dần, thiên can Bính/Mậu, or coordinative can Bính, can Mậu hoặc chi năm Dần).",
+        "unsupported_assertions (LOW, relationNoticeVi): removed un-cited deterministic chart-geometry shorthand \"Liêm Trinh luôn đối cung ở Tý Ngọ\"."
+      ],
+      "modifiedEditorialFields": [
+        "exclusionVi",
+        "detailVi",
+        "relationNoticeVi"
+      ],
+      "unchangedEditorialFields": [
+        "paragraphs",
+        "conditionVi",
+        "cautionVi",
+        "attributionVi",
+        "sourceDisclosureVi"
+      ],
+      "r1ContentDigest": "d7f88a1f8df25892e4c655661c6cc8a5deb91f3e5bd34857d349ffc907e84435",
+      "r1SourceRevision": "27a496dbd61198358c550f1218c44afd4d3dea511b19a58c880f88487911b698",
+      "r1EditorialVersion": "40eab9d8e936337e0a522ca8af0737c0133ffe86adb725ea62095898e07a83f7",
+      "r1CandidateVersion": "menh-pha-quan-r2-vi/2+r1",
+      "expectedPostReviewReportPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI4-d7f88a1f8df2.json",
+      "stagedR1BundlePath": "docs/engineering/release-preparation/phase5d1-ws2-rejected-successors/staged-r1-bundles/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI4-d7f88a1f8df2.bundle.json",
+      "stagedR1BundleSha256": "b60ba915856cd1a4f2ee0d625cc00be547e9f3de0ed2e20e07a4b42cddc16c24",
+      "stagedR1BundleBytes": 43500,
+      "stagedR1Review": {
+        "stagedReportPath": "docs/engineering/release-preparation/phase5d1-ws2-rejected-successors/staged-r1-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI4-d7f88a1f8df2.json",
+        "canonicalLedgerTargetPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI4-d7f88a1f8df2.json",
+        "reportSha256": "5c31ed1242c0622a5fd165467c718ec9cc4e3ea4e8554a3f64900c51db1ae429",
+        "reportBytes": 6464,
+        "profileId": "carbon-high-editorial",
+        "model": "gemini-4-carbon-high",
+        "rubricVersion": "b3-ai-editorial-rubric/1",
+        "reviewedAt": "2026-12-25T16:28:06Z",
+        "decision": "approved",
+        "blockingFindingsCount": 0,
+        "totalFindingsCount": 7,
+        "reviewerSessionId": "ee255171-87ce-44b6-b847-a2e70de32119",
+        "ledgerAppliedOnBranch": false,
+        "hostTranscriptProvenance": {
+          "parentConversationId": "156231b0-87e4-433a-97d2-cdc681cdc3b3",
+          "hostVerifiedModels": [
+            "gemini-4-carbon-high"
+          ],
+          "transcriptJsonlSha256": "ce1c2d95e5f94104b464df5f1f1ca4eb16b60892949445b467181ade29d25a3b",
+          "transcriptFullSha256": "9f9390135bf385b1a0e39430888946dd2f19c47885129199d6074d550dc72316",
+          "apiRequestId": null,
+          "apiRequestIdStatus": "NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME"
+        }
+      },
+      "unlocksSiblingOnApproval": null
+    }
+  ],
+  "artifactPins": {
+    "REVISIONS-48.staged.json": {
+      "sha256": "e01ccc1cb3cd3fe97a145106d47fb96ea53f80db1a3fe68ad7fe2090ac4d9c92",
+      "bytes": 15105
+    },
+    "staged-r1-bundles/v3u-UDI6aHV1X2JhdDptZW5oOjM-47683458db63.bundle.json": {
+      "sha256": "8ad78aaa6cb0cd84fb45073904449a344a39034251543b1b20794c390e4d221a",
+      "bytes": 35520
+    },
+    "staged-r1-bundles/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI4-d7f88a1f8df2.bundle.json": {
+      "sha256": "b60ba915856cd1a4f2ee0d625cc00be547e9f3de0ed2e20e07a4b42cddc16c24",
+      "bytes": 43500
+    },
+    "staged-r1-reviews/v3u-UDI6aHV1X2JhdDptZW5oOjM-47683458db63.json": {
+      "sha256": "62ad8327c7f6fd4142c3cc689dc2dff46d1cb7cf8563466e86a848dbcecfeb76",
+      "bytes": 2767
+    },
+    "staged-r1-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI4-d7f88a1f8df2.json": {
+      "sha256": "5c31ed1242c0622a5fd165467c718ec9cc4e3ea4e8554a3f64900c51db1ae429",
+      "bytes": 6464
+    }
+  },
+  "packageSha256": "429ed1896edbca42be6d3b6feda518a46117f3e12404f5c357122142bd879d5b"
+}
