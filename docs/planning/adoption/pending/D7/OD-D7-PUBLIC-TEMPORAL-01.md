@@ -21,7 +21,7 @@
     - [D7.ai-delegated.draft.json](./D7.ai-delegated.draft.json) (`39d566e6189d6e077c7acd200674bced4fcec678bc6f10ce0f26a837fa9dde89`)
     - [D7.decision-record.md](./D7.decision-record.md) (`7f1d2009bf3b559d94a30fef495abc0a9822fe0dcadeaf6ae0759228ccfa7d49`)
     - [DECISION_MEMO.md](./DECISION_MEMO.md) (`fe70ee12e186b9446864a8c46101cae3ce1e5083e0e9b885e5a8d06654b17aec`)
-  - Immutable `docs/planning/adoption/contracts-2026-12-13/` (`8` files untouched; `6` D4/D5/D7 contract docs & specs pinned in [contracts.js](../../../../../backend/src/knowledge/semantics/domainContracts/contracts.js#L261-L280), plus `DECISION_CONTRACT_SCOPE006_DELEGATED.md` and `scope006-formation-decisions.v1.json` untouched).
+  - Immutable `docs/planning/adoption/contracts-2026-12-13/` (`8` files untouched; `6` D4/D5/D7 contract docs & specs pinned in [contracts.js](../../../../../backend/src/knowledge/semantics/domainContracts/contracts.js#L280-L299) — `D4_SUMMARY_DECISION_SPEC` `:280`, `D5_MENH_STRUCT_DECISION_SPEC` `:287`, `D7_ASSESS_DECISION_SPEC` `:294` — plus `DECISION_CONTRACT_SCOPE006_DELEGATED.md` and `scope006-formation-decisions.v1.json` untouched).
 - **Pre-Existing Active Prerequisites (`docs/planning/adoption/v2/`):**
   - [D5.ai-delegated.v2.json](../../v2/D5.ai-delegated.v2.json) (`9a844f5b54516371ea3192da8f8bd9102f12ee3cb33810610d918cae6354dadc`, `MDC-D5/1#D5-1A` `tu_tuc` only)
   - [D7.ai-delegated.v2.json](../../v2/D7.ai-delegated.v2.json) (`b3ec4302c15b1fc09ba433837fa700e4435cc415bb86b4893d6db1c5aa7d4f33`, `MDC-D7/1#D7-LN1` calculation only)
@@ -31,7 +31,7 @@
 
 ## 2. Exact Reuse Architecture (`SC-06`, Zero Duplicate Engines)
 
-All three surfaces **reuse** existing pure backend modules registered in [contracts.js](../../../../../backend/src/knowledge/semantics/domainContracts/contracts.js#L371-L380). No parallel synthesis, VCD, or temporal calculation engine is introduced.
+All three surfaces **reuse** existing pure backend runtime modules; their contract metadata (`contract(...)` entries) is registered separately in [contracts.js](../../../../../backend/src/knowledge/semantics/domainContracts/contracts.js#L440-L448) (`MDC-D4-SUMMARY` `:440`, `MDC-D5-MENH-STRUCT` `:443`, `MDC-D7-ASSESS` `:446`), which holds pure data only and contains no runtime engine exports. No parallel synthesis, VCD, or temporal calculation engine is introduced.
 
 | Contract & Decision Key | Contract Doc LF SHA-256 | Spec ID & LF SHA-256 | Reused Engine Export & Location | Mandatory Hard Constraints |
 | --- | --- | --- | --- | --- |
