@@ -148,3 +148,42 @@ it('shows late-Tý (23:00) and leap-month CalendarNotice disclosures on BirthHou
     scrollSpy.mockRestore();
   }
 });
+
+it('shows late-Tý (23:00) CalendarNotice disclosure on mode=all (scenario.id === ty without selectedClockHours)', async () => {
+  const user = userEvent.setup();
+  const scrollSpy = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+  vi.stubGlobal('fetch', vi.fn(async (_url, init) => {
+    const req = JSON.parse(init.body);
+    const lunarInfo = solarToLunar(req.day, req.month, req.year);
+    const tuviInfo = calculateTuVi(
+      lunarInfo.canIndex,
+      lunarInfo.chiIndex,
+      lunarInfo.lunarDay,
+      lunarInfo.lunarMonth,
+      hourBranchIndex(req.hour),
+      req.gender,
+      lunarInfo.isLeapMonth,
+    );
+    const normalizedChart = normalizeChart({ tuviInfo, lunarInfo, input: { ...req, name: '' } });
+    return new Response(JSON.stringify({
+      calendar: { convention: 'b3-vietnamese-utc7/v1', certainty: 'COMPUTED', reason: null },
+      lunarInfo,
+      tuviInfo,
+      normalizedChart,
+    }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+  }));
+
+  try {
+    render(
+      <MemoryRouter initialEntries={['/so-sanh-gio-sinh']}>
+        <BirthHourPage prefill={{ day: 15, month: 6, year: 1990, gender: 1 }} />
+      </MemoryRouter>,
+    );
+    await user.click(screen.getByRole('button', { name: /Lập lá số theo giờ sinh/ }));
+    const tyCard = await screen.findByRole('article', { name: 'Giờ Tý' });
+    const note = await within(tyCard).findByRole('note', { name: 'Quy ước lịch' });
+    expect(note).toHaveTextContent(/Giờ 23:00–23:59 \(Tý muộn\)/);
+  } finally {
+    scrollSpy.mockRestore();
+  }
+});

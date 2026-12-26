@@ -542,6 +542,7 @@ test('13. P6D-T001 cross-layer boundary parity: Leap-15 hold, malformed lunar BL
         { ...base, lunar: { ...base.lunar, leapMonthDay: 15 } },
         { ...base, calendar: { ...base.calendar, leapDay15: true } },
         { ...base, input: { ...base.input, isLeapMonth: true, lunarDay: 15 } },
+        { ...base, input: { ...base.input, leapMonthDay: 15 } },
     ]) {
         const res = evaluateDeepStarPalaceInteractions(variant);
         assert.equal(res.ok, false);
@@ -549,9 +550,18 @@ test('13. P6D-T001 cross-layer boundary parity: Leap-15 hold, malformed lunar BL
         assert.equal(res.reasonCode, 'LEAP_MONTH_DAY15_SPLIT_CONFLICT');
     }
 
-    // Malformed chart.lunar must still return BLOCKED / INVALID_CHART_INPUT
-    for (const badLunar of [null, 'bad', 123, { canIndex: 99, chiIndex: 1 }]) {
-        const res = evaluateDeepStarPalaceInteractions({ ...base, lunar: badLunar });
+    // Malformed chart.lunar and bad hour/lunar types must still return BLOCKED / INVALID_CHART_INPUT
+    for (const badVariant of [
+        { ...base, lunar: null },
+        { ...base, lunar: 'bad' },
+        { ...base, lunar: 123 },
+        { ...base, lunar: { canIndex: 99, chiIndex: 1 } },
+        { ...base, lunar: { ...base.lunar, isLeapMonth: 'true' } },
+        { ...base, lunar: { ...base.lunar, isLeapMonth: true, lunarDay: '15' } },
+        { ...base, lunar: { ...base.lunar, isLeapMonth: true, lunarDay: 0 } },
+        { ...base, input: { ...base.input, hour: '23' } },
+    ]) {
+        const res = evaluateDeepStarPalaceInteractions(badVariant);
         assert.equal(res.ok, false);
         assert.equal(res.status, 'BLOCKED');
         assert.equal(res.reasonCode, 'INVALID_CHART_INPUT');

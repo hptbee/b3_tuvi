@@ -838,6 +838,11 @@ export function buildTuHoaAndFlyingSummary(chart, lunarInfo, calendar = null, bi
     input: effectiveBirth,
   });
   if (boundary.isCalendarBoundaryUncertain || boundary.leapZone === 'day_15' || boundary.isHourUncertain) {
+    const noticeVi = boundary.isCalendarBoundaryUncertain
+      ? 'Chưa xác định do ranh giới lịch không chắc chắn'
+      : boundary.leapZone === 'day_15'
+        ? 'Chưa xác định do ngày 15 tháng nhuận có bất đồng quy ước giữa các phái'
+        : 'Chưa xác định do giờ sinh nằm tại ranh giới canh giờ hoặc chưa rõ';
     const leadNoticeVi = boundary.isLunarYearUncertain
       ? 'Chưa xác định do ranh giới lịch không chắc chắn; hệ thống không suy tính Tứ Hóa hay đồ thị Phi Tinh khi ranh giới năm âm lịch chưa chắc chắn.'
       : boundary.isMonthBoundaryUncertain
@@ -850,7 +855,7 @@ export function buildTuHoaAndFlyingSummary(chart, lunarInfo, calendar = null, bi
     return {
       available: false,
       uncertainCalendar: true,
-      noticeVi: 'Chưa xác định do ranh giới lịch không chắc chắn',
+      noticeVi,
       leadNoticeVi,
       stemName: null,
       natalSlots: [],
@@ -1001,6 +1006,11 @@ export function buildLaiNhanModel(chart, lunarInfo, schoolView, calendar = null,
     input: effectiveBirth,
   });
   if (boundary.isCalendarBoundaryUncertain || boundary.leapZone === 'day_15' || boundary.isHourUncertain) {
+    const noticeVi = boundary.isCalendarBoundaryUncertain
+      ? 'Chưa xác định do ranh giới lịch không chắc chắn'
+      : boundary.leapZone === 'day_15'
+        ? 'Chưa xác định do ngày 15 tháng nhuận có bất đồng quy ước giữa các phái'
+        : 'Chưa xác định do giờ sinh nằm tại ranh giới canh giờ hoặc chưa rõ';
     const detailVi = boundary.isLunarYearUncertain
       ? 'Ranh giới năm âm lịch không chắc chắn nên hệ thống không suy tính thiên can năm sinh hay tọa độ Lai Nhân Cung.'
       : boundary.isMonthBoundaryUncertain
@@ -1014,7 +1024,7 @@ export function buildLaiNhanModel(chart, lunarInfo, schoolView, calendar = null,
       schoolView,
       projected: false,
       uncertainCalendar: true,
-      noticeVi: 'Chưa xác định do ranh giới lịch không chắc chắn',
+      noticeVi,
       detailVi,
       palaceTitle: null,
       branchName: null,

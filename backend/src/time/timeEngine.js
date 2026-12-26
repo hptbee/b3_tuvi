@@ -12,7 +12,10 @@ export function timeOverlay(chart, options = {}, natalCalendar = null) {
     if (!chart?.ok || !Array.isArray(chart.palaces)) {
         return { ok: false, error: 'malformed_chart', interpretation: null };
     }
-    const natalUncertain = natalCalendar?.certainty === 'BOUNDARY_UNCERTAIN';
+    const certainty = natalCalendar != null && typeof natalCalendar === 'object'
+        ? Object.getOwnPropertyDescriptor(natalCalendar, 'certainty')?.value
+        : undefined;
+    const natalUncertain = natalCalendar != null && certainty !== 'COMPUTED';
     const mapAnnual = (capability) => natalUncertain
         ? { ...capability, palaceMapping: 'not_applied', palaceId: null, functionId: null, functionLabel: null }
         : mapAnnualStarToPalace(capability, chart);

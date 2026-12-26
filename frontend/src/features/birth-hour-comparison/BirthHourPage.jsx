@@ -22,6 +22,13 @@ const display = (value) => value == null || value === '' ? 'Chưa có dữ liệ
 const branch = (id) => BRANCH_NAMES[id] ?? 'Chưa có dữ liệu';
 const major = (names) => names == null ? 'Chưa có dữ liệu' : names.join(', ') || 'Vô Chính Diệu';
 
+function noticeBirthFor(scenario, birth) {
+  const isLateTy = Array.isArray(scenario?.selectedClockHours)
+    ? scenario.selectedClockHours.includes(23)
+    : scenario?.id === 'ty';
+  return isLateTy ? { hour: 23 } : { hour: birth?.hour };
+}
+
 function BirthHourForm({ birth, changeBirth, mode, setMode, range, setRange, specific, setSpecific, onSubmit, error, formError, busy, cancel }) {
   return <form className="bh-form bh-panel" aria-labelledby="bh-input-title" onSubmit={onSubmit} noValidate>
     <h2 id="bh-input-title">Thông tin để lập lá số</h2>
@@ -87,7 +94,7 @@ function Facts({ facts }) {
 function CandidateCard({ scenario, item, selected, full, excluded, busy, pin, note, preferred, actions }) {
   const ready = item?.status === 'success';
   const title = 'Giờ ' + scenario.label;
-  const noticeBirth = { hour: scenario.selectedClockHours?.includes(23) ? 23 : item?.birth?.hour };
+  const noticeBirth = noticeBirthFor(scenario, item?.birth);
   const showNotice = ready && (
     item.normalized.facts.calendarCertainty !== 'COMPUTED'
     || item.chart?.lunarInfo?.isLeapMonth === true
@@ -132,7 +139,7 @@ function PrintableComparison({ document }) {
     <p>Ngày in {new Date().toLocaleDateString('vi-VN')} · Chưa kèm luận giải đã duyệt</p>
     <p>{document.birth.day}/{document.birth.month}/{document.birth.year} · {document.birth.gender === 1 ? 'Nam' : 'Nữ'}</p>
     {document.rows.map(item => {
-      const noticeBirth = { hour: item.scenario.selectedClockHours?.includes(23) ? 23 : item.birth?.hour };
+      const noticeBirth = noticeBirthFor(item.scenario, item.birth);
       const showNotice = item.normalized.facts.calendarCertainty !== 'COMPUTED'
         || item.chart?.lunarInfo?.isLeapMonth === true
         || noticeBirth.hour === 23;
@@ -311,7 +318,7 @@ export default function BirthHourPage({ prefill, onResetPrefill }) {
     <CalendarNotice
       calendar={openItem.chart.calendar}
       lunarInfo={openItem.chart.lunarInfo}
-      birthInfo={{ hour: openItem.scenario.selectedClockHours?.includes(23) ? 23 : openItem.birth?.hour }}
+      birthInfo={noticeBirthFor(openItem.scenario, openItem.birth)}
     />
     <Suspense fallback={<p role="status">Đang tải lá số…</p>}>
       <ChartScroll skipTargetId="bh-full-chart-end"><TuViChart lunarInfo={openItem.chart.lunarInfo} tuviInfo={openItem.chart.tuviInfo}

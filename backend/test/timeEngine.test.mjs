@@ -62,6 +62,17 @@ for (const starKey of ['thien_duc', 'nguyet_duc']) {
     assert.strictEqual(cap.functionLabel, null);
 }
 
+// Non-COMPUTED certainty (e.g. YEAR_UNCERTAIN) also suppresses annual-star functional palace mapping
+const yearUncOverlay = timeOverlay(chart, { viewYearBranch: 'Ngọ' }, { certainty: 'YEAR_UNCERTAIN' });
+for (const starKey of ['thien_duc', 'nguyet_duc']) {
+    const cap = yearUncOverlay.capabilities[starKey];
+    assert.strictEqual(cap.status, 'branch_placed');
+    assert.strictEqual(cap.palaceMapping, 'not_applied');
+    assert.strictEqual(cap.palaceId, null);
+    assert.strictEqual(cap.functionId, null);
+    assert.strictEqual(cap.functionLabel, null);
+}
+
 // Non-uncertain COMPUTED chart keeps annual-star functional palace mapping enabled
 const computedRes = analyzeChartRequest({ day: 15, month: 6, year: 1990, hour: 8, gender: 1, viewYearBranch: 'Ngọ' });
 const computedPublic = publicAnalysis(computedRes.body);

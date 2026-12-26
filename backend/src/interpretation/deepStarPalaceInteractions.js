@@ -544,6 +544,16 @@ function validateAndIndexChart(rawChart) {
     ) {
         return { ok: false, status: 'UNRESOLVED', reasonCode: 'HOUR_UNKNOWN' };
     }
+    if (
+        isPlainRecord(chart.input)
+        && Object.hasOwn(chart.input, 'hour')
+        && chart.input.hour !== null
+        && chart.input.hour !== undefined
+        && chart.input.hour !== 'HOUR_UNKNOWN'
+        && !Number.isSafeInteger(chart.input.hour)
+    ) {
+        return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_CHART_INPUT' };
+    }
     if (chart.input?.hour === 23) {
         return { ok: false, status: 'UNRESOLVED', reasonCode: 'DUAL_CANDIDATE_LATE_TY_BOUNDARY' };
     }
@@ -607,6 +617,9 @@ function validateAndIndexChart(rawChart) {
                 && (!Number.isInteger(chart.lunar.canIndex) || chart.lunar.canIndex < 0 || chart.lunar.canIndex > 9))
             || (chart.lunar.chiIndex !== null && chart.lunar.chiIndex !== undefined
                 && (!Number.isInteger(chart.lunar.chiIndex) || chart.lunar.chiIndex < 1 || chart.lunar.chiIndex > 12))
+            || (chart.lunar.isLeapMonth !== undefined && typeof chart.lunar.isLeapMonth !== 'boolean')
+            || (chart.lunar.lunarDay !== undefined
+                && (!Number.isInteger(chart.lunar.lunarDay) || chart.lunar.lunarDay < 1 || chart.lunar.lunarDay > 30))
         ) {
             return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_CHART_INPUT' };
         }
@@ -614,7 +627,7 @@ function validateAndIndexChart(rawChart) {
     if (
         (isPlainRecord(chart.lunar) && ((chart.lunar.isLeapMonth === true && chart.lunar.lunarDay === 15) || chart.lunar.leapMonthDay === 15))
         || (isPlainRecord(chart.calendar) && chart.calendar.leapDay15 === true)
-        || (isPlainRecord(chart.input) && chart.input.isLeapMonth === true && chart.input.lunarDay === 15)
+        || (isPlainRecord(chart.input) && ((chart.input.isLeapMonth === true && chart.input.lunarDay === 15) || chart.input.leapMonthDay === 15))
     ) {
         return { ok: false, status: 'UNRESOLVED', reasonCode: 'LEAP_MONTH_DAY15_SPLIT_CONFLICT' };
     }

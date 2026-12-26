@@ -350,10 +350,25 @@ test('Phase D P6D-T001 cross-layer boundary parity: Leap-15, Leap 10/20, late-TÃ
         { ...validPreCast, lunar: { canIndex: 0, chiIndex: 1, leapMonthDay: 15 } },
         { ...validPreCast, calendar: { leapDay15: true } },
         { ...validPreCast, input: { day: 5, month: 4, year: 2023, hour: 8, gender: 1 } },
+        { ...validPreCast, input: { isLeapMonth: true, lunarDay: 15 } },
+        { ...validPreCast, input: { leapMonthDay: 15 } },
     ]) {
         const res = evaluateSharedTinhHe60(preCast, { authority: AUTHORITY });
         assert.equal(res.ok, false);
         assert.equal(res.status, 'UNRESOLVED');
         assert.equal(res.reasonCode, 'LEAP_MONTH_DAY15_SPLIT_CONFLICT');
+    }
+
+    // Bad pre-cast lunar / hour types must fail closed as BLOCKED / INVALID_CHART_INPUT (prevent string '15' / '23' bypass)
+    for (const badTypePreCast of [
+        { ...validPreCast, lunar: { canIndex: 0, chiIndex: 1, isLeapMonth: 'true', lunarDay: 10 } },
+        { ...validPreCast, lunar: { canIndex: 0, chiIndex: 1, isLeapMonth: true, lunarDay: '15' } },
+        { ...validPreCast, lunar: { canIndex: 0, chiIndex: 1, isLeapMonth: true, lunarDay: 31 } },
+        { ...validPreCast, input: { hour: '23' } },
+    ]) {
+        const res = evaluateSharedTinhHe60(badTypePreCast, { authority: AUTHORITY });
+        assert.equal(res.ok, false);
+        assert.equal(res.status, 'BLOCKED');
+        assert.equal(res.reasonCode, 'INVALID_CHART_INPUT');
     }
 });

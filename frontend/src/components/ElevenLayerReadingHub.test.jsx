@@ -2359,12 +2359,14 @@ describe('WS-I — Product Integration, 4-Axis Lifecycle, Palace Interactions, T
     const thLateTy = buildTuHoaAndFlyingSummary(lateTyChart, lateTyFixture.chartData.lunarInfo, lateTyFixture.chartData.calendar, lateTyFixture.birth);
     expect(thLateTy.available).toBe(false);
     expect(thLateTy.uncertainCalendar).toBe(true);
+    expect(thLateTy.noticeVi).toBe('Chưa xác định do giờ sinh nằm tại ranh giới canh giờ hoặc chưa rõ');
     expect(thLateTy.leadNoticeVi).toContain('Tý muộn (23:00–23:59)');
     expect(thLateTy.leadNoticeVi).not.toContain('năm âm lịch');
 
     const lnLateTy = buildLaiNhanModel(lateTyChart, lateTyFixture.chartData.lunarInfo, 'bac_phai', lateTyFixture.chartData.calendar, lateTyFixture.birth);
     expect(lnLateTy.projected).toBe(false);
     expect(lnLateTy.uncertainCalendar).toBe(true);
+    expect(lnLateTy.noticeVi).toBe('Chưa xác định do giờ sinh nằm tại ranh giới canh giờ hoặc chưa rõ');
     expect(lnLateTy.detailVi).toContain('Tý muộn (23:00–23:59)');
 
     // 2. Leap Day 15 (2023-04-05) fails closed on Layers 8, 9, and 10; Leap Day 10 & 20 stay open on Layers 8 & 9
@@ -2372,8 +2374,12 @@ describe('WS-I — Product Integration, 4-Axis Lifecycle, Palace Interactions, T
     const leap15Chart = mapChart(leap15Fixture.chartData);
     const b15 = describeNatalBoundary(leap15Fixture.chartData.calendar, leap15Fixture.chartData.lunarInfo, leap15Fixture.birth);
     expect(b15.leapZone).toBe('day_15');
-    expect(buildTuHoaAndFlyingSummary(leap15Chart, leap15Fixture.chartData.lunarInfo, leap15Fixture.chartData.calendar, leap15Fixture.birth).available).toBe(false);
-    expect(buildLaiNhanModel(leap15Chart, leap15Fixture.chartData.lunarInfo, 'bac_phai', leap15Fixture.chartData.calendar, leap15Fixture.birth).projected).toBe(false);
+    const thLeap15 = buildTuHoaAndFlyingSummary(leap15Chart, leap15Fixture.chartData.lunarInfo, leap15Fixture.chartData.calendar, leap15Fixture.birth);
+    expect(thLeap15.available).toBe(false);
+    expect(thLeap15.noticeVi).toBe('Chưa xác định do ngày 15 tháng nhuận có bất đồng quy ước giữa các phái');
+    const lnLeap15 = buildLaiNhanModel(leap15Chart, leap15Fixture.chartData.lunarInfo, 'bac_phai', leap15Fixture.chartData.calendar, leap15Fixture.birth);
+    expect(lnLeap15.projected).toBe(false);
+    expect(lnLeap15.noticeVi).toBe('Chưa xác định do ngày 15 tháng nhuận có bất đồng quy ước giữa các phái');
     expect(buildTemporalDisplayModel(leap15Chart, 'Tí', leap15Fixture.chartData.calendar, leap15Fixture.chartData.lunarInfo, leap15Fixture.birth).calendarUncertainty.reasonCode).toBe('LEAP_MONTH_DAY15_SPLIT_CONFLICT');
 
     const leap10Fixture = realChartFixture({ day: 31, month: 3, year: 2023, hour: 8, gender: 1, name: '' });
