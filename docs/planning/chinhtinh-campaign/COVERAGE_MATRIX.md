@@ -642,26 +642,26 @@ Per-cell re-read of the J2 host, co-host and supporting-star lines (AI research,
 
 ## Empirical 144-layout serving breakdown (14 stars x 12 functional palaces)
 
-Deterministic empirical evaluation over all **144/144** unique `(menhBranch 0..11, tuviBranch 0..11)` major-star x function-palace layouts (distinct from `(yearChi, hour)`). Scan method: chronological UTC day-by-day scan starting `1960-01-01` (`gender: 'nam'`, hour branch anchors `0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22`) via `convertB3` (`ok && certainty === 'COMPUTED'`) and `normalizedChartCastOf`, keeping the **first** `COMPUTED` real chart per unique `(menhBranch, tuviBranch)` layout until all 144/144 are collected (`47` dates, `559` cast candidates, `1960-01-01`..`1960-02-16`). Every occupied major-star placement (`star.category === 'chinh_tinh'`) is evaluated via `defaultV3Release.warm()` (once; `releasedCount()` = `1236` total including major, supporting, and P3 formation records) + `prepareCast` (once per chart) + `interpretCast`.
+Deterministic empirical evaluation over all **144/144** unique `(menhBranch 0..11, tuviBranch 0..11)` major-star x function-palace layouts (distinct from `(yearChi, hour)`). Scan method: chronological UTC day-by-day scan starting `1960-01-01` (male-only `gender: 1`; female `-1` not sampled; hour branch anchors `0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22`) via `convertB3` (`ok && certainty === 'COMPUTED'`) and `normalizedChartCastOf`, asserting `amDuong.endsWith('Nam')` and keeping the **first** `COMPUTED` real chart per unique `(menhBranch, tuviBranch)` layout until all 144/144 are collected (`47` dates, `559` cast candidates, `1960-01-01`..`1960-02-16`). Every occupied major-star placement (`star.category === 'chinh_tinh'`) is evaluated via `defaultV3Release.warm()` (once; `releasedCount()` = `1236` total including major, supporting, and P3 formation records) + `prepareCast` (once per chart) + `interpretCast`.
 
-> Sampling honesty: this measures **1 representative `COMPUTED` chart per layout** (`2016` occupied placements; `12` per cell across all 168 cells). Because the earliest 144 layouts fall within `1960-01-01`..`1960-02-16` (`gender: 'nam'`, lunar year-stems: `Canh Tí (1960)`, `Kỷ Hợi (1959)`; lunar months: `1959-12`, `1960-01`), stem-dependent Tứ Hóa, gender-specific, and multi-month conditions are NOT exhaustively sampled here. Wall-clock timings are omitted from this file to keep `--check` byte-deterministic.
+> Sampling honesty: this measures **1 representative `COMPUTED` chart per layout** (`2016` occupied placements; `12` per cell across all 168 cells). Because the earliest 144 layouts fall within `1960-01-01`..`1960-02-16` (male-only (`gender: 1`); female (`-1`) not sampled; lunar year-stems: `Canh Tí (1960)`, `Kỷ Hợi (1959)`; lunar months: `1959-12`, `1960-01`), stem-dependent Tứ Hóa, gender-specific, and multi-month conditions are NOT exhaustively sampled here. Wall-clock timings are omitted from this file to keep `--check` byte-deterministic.
 
 | Metric | Value | Note |
 |---|--:|---|
 | Unique `(menhBranch, tuviBranch)` layouts | 144 / 144 | 1 canonical `COMPUTED` chart per layout |
-| Scan window (deterministic) | `1960-01-01`..`1960-02-16` | 47 dates, 559 cast candidates, `gender: 'nam'` |
+| Scan window (deterministic) | `1960-01-01`..`1960-02-16` | 47 dates, 559 cast candidates, male-only (`gender: 1`); female (`-1`) not sampled |
 | Runtime `defaultV3Release.releasedCount()` | 1236 | `warm()` = `true`; includes major (218), supporting (1008), and released P3 formations |
 | Occupied major-star placements (`occupiedCount`) | 2016 | 12 per cell across 168 cells |
-| `appliesCount` (`availability === 'released'`) | 281 (13.9%) | empirical serving % = `appliesCount / occupiedCount` |
-| `noApplicableCount` (`no_applicable`) | 908 (45.0%) | chart evaluated cleanly, no released unit matched this placement |
-| `notEvaluableCount` (`not_evaluable`) | 827 (41.0%) | undecided/unresolved domain or runtime condition on this chart |
-| Cells with `appliesCount > 0` | 94 / 168 | 8 full (12/12), 86 partial (1..11/12), 74 zero (0/12) |
+| `appliesCount` (`availability === 'released'`) | 289 (14.3%) | empirical serving % = `appliesCount / occupiedCount` |
+| `noApplicableCount` (`no_applicable`) | 929 (46.1%) | chart evaluated cleanly, no released unit matched this placement |
+| `notEvaluableCount` (`not_evaluable`) | 798 (39.6%) | undecided/unresolved domain or runtime condition on this chart |
+| Cells with `appliesCount > 0` | 94 / 168 | 9 full (12/12), 85 partial (1..11/12), 74 zero (0/12) |
 
 ### Empirical serving grid (`appliesCount/occupiedCount` per cell)
 
 | Palace \ Star | tu_vi | thien_phu | thai_duong | vu_khuc | thien_dong | liem_trinh | thai_am | tham_lang | cu_mon | thien_tuong | thien_co | thien_luong | that_sat | pha_quan |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| menh | 3/12 | 0/12 | 3/12 | 5/12 | 0/12 | 0/12 | 6/12 | 2/12 | 2/12 | 8/12 | 2/12 | 6/12 | 1/12 | 6/12 |
+| menh | 4/12 | 0/12 | 3/12 | 12/12 | 0/12 | 0/12 | 6/12 | 2/12 | 2/12 | 8/12 | 2/12 | 6/12 | 1/12 | 6/12 |
 | phu_mau | 2/12 | 2/12 | 0/12 | 2/12 | 1/12 | 2/12 | 0/12 | 0/12 | 2/12 | 2/12 | 0/12 | 1/12 | 3/12 | 3/12 |
 | phuc_duc | 0/12 | 0/12 | 0/12 | 0/12 | 2/12 | 2/12 | 0/12 | 4/12 | 0/12 | 0/12 | 0/12 | 12/12 | 0/12 | 0/12 |
 | dien_trach | 2/12 | 2/12 | 3/12 | 2/12 | 3/12 | 2/12 | 5/12 | 1/12 | 1/12 | 0/12 | 3/12 | 0/12 | 12/12 | 2/12 |
@@ -678,7 +678,7 @@ Deterministic empirical evaluation over all **144/144** unique `(menhBranch 0..1
 
 | Palace | Occupied | Applies (`released`) | `no_applicable` | `not_evaluable` | Serving `%` | Cells > 0 |
 |---|--:|--:|--:|--:|--:|--:|
-| menh | 168 | 44 | 43 | 81 | 26.2% | 11 / 14 |
+| menh | 168 | 52 | 63 | 53 | 31.0% | 11 / 14 |
 | phu_mau | 168 | 20 | 103 | 45 | 11.9% | 10 / 14 |
 | phuc_duc | 168 | 20 | 96 | 52 | 11.9% | 4 / 14 |
 | dien_trach | 168 | 38 | 66 | 64 | 22.6% | 12 / 14 |
@@ -686,25 +686,25 @@ Deterministic empirical evaluation over all **144/144** unique `(menhBranch 0..1
 | no_boc | 168 | 15 | 86 | 67 | 8.9% | 9 / 14 |
 | thien_di | 168 | 37 | 61 | 70 | 22.0% | 12 / 14 |
 | tat_ach | 168 | 39 | 34 | 95 | 23.2% | 9 / 14 |
-| tai_bach | 168 | 16 | 38 | 114 | 9.5% | 3 / 14 |
+| tai_bach | 168 | 16 | 39 | 113 | 9.5% | 3 / 14 |
 | tu_tuc | 168 | 2 | 106 | 60 | 1.2% | 2 / 14 |
 | phu_the | 168 | 23 | 84 | 61 | 13.7% | 8 / 14 |
 | huynh_de | 168 | 8 | 72 | 88 | 4.8% | 8 / 14 |
-| **Total** | **2016** | **281** | **908** | **827** | **13.9%** | **94 / 168** |
+| **Total** | **2016** | **289** | **929** | **798** | **14.3%** | **94 / 168** |
 
 ### Empirical serving per cell (168)
 
 | Palace | Star | Occupied | Applies (`released`) | `no_applicable` | `not_evaluable` | Serving `%` |
 |---|---|--:|--:|--:|--:|--:|
-| menh | tu_vi | 12 | 3 | 8 | 1 | 25.0% |
+| menh | tu_vi | 12 | 4 | 8 | 0 | 33.3% |
 | menh | thien_phu | 12 | 0 | 6 | 6 | 0.0% |
 | menh | thai_duong | 12 | 3 | 1 | 8 | 25.0% |
-| menh | vu_khuc | 12 | 5 | 0 | 7 | 41.7% |
+| menh | vu_khuc | 12 | 12 | 0 | 0 | 100.0% |
 | menh | thien_dong | 12 | 0 | 12 | 0 | 0.0% |
 | menh | liem_trinh | 12 | 0 | 12 | 0 | 0.0% |
 | menh | thai_am | 12 | 6 | 0 | 6 | 50.0% |
-| menh | tham_lang | 12 | 2 | 0 | 10 | 16.7% |
-| menh | cu_mon | 12 | 2 | 0 | 10 | 16.7% |
+| menh | tham_lang | 12 | 2 | 10 | 0 | 16.7% |
+| menh | cu_mon | 12 | 2 | 10 | 0 | 16.7% |
 | menh | thien_tuong | 12 | 8 | 0 | 4 | 66.7% |
 | menh | thien_co | 12 | 2 | 4 | 6 | 16.7% |
 | menh | thien_luong | 12 | 6 | 0 | 6 | 50.0% |
@@ -809,7 +809,7 @@ Deterministic empirical evaluation over all **144/144** unique `(menhBranch 0..1
 | tat_ach | that_sat | 12 | 4 | 0 | 8 | 33.3% |
 | tat_ach | pha_quan | 12 | 4 | 0 | 8 | 33.3% |
 | tai_bach | tu_vi | 12 | 2 | 4 | 6 | 16.7% |
-| tai_bach | thien_phu | 12 | 2 | 5 | 5 | 16.7% |
+| tai_bach | thien_phu | 12 | 2 | 6 | 4 | 16.7% |
 | tai_bach | thai_duong | 12 | 0 | 1 | 11 | 0.0% |
 | tai_bach | vu_khuc | 12 | 0 | 10 | 2 | 0.0% |
 | tai_bach | thien_dong | 12 | 0 | 0 | 12 | 0.0% |

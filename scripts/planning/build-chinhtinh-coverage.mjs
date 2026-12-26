@@ -867,7 +867,7 @@ if (rc) {
 function evaluateEmpirical144Layouts() {
   const tStart = performance.now();
   const HOURS = [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22];
-  const GENDER = 'nam';
+  const GENDER = 1;
   const START_DATE = '1960-01-01';
   const startUtc = Date.UTC(1960, 0, 1);
   const maxDays = 3660;
@@ -887,6 +887,9 @@ function evaluateEmpirical144Layouts() {
       scannedCandidates += 1;
       const cast = normalizedChartCastOf({ name: '', day, month, year, hour, gender: GENDER });
       if (!cast?.chart?.ok) continue;
+      if (!cast.chart.amDuong?.endsWith('Nam')) {
+        throw new Error(`Expected male chart (amDuong ending 'Nam') for gender=${GENDER}, got '${cast.chart.amDuong}' on ${dateStr} h=${hour}`);
+      }
       const menhPal = cast.chart.palaces.find((p) => p.isMenh);
       const tuviPal = cast.chart.palaces.find((p) => p.stars.some((s) => s.starId === 'tu_vi'));
       if (!menhPal || !tuviPal) continue;
@@ -989,11 +992,11 @@ const EMP = evaluateEmpirical144Layouts();
 const pct = (num, den) => (den > 0 ? `${((num / den) * 100).toFixed(1)}%` : '-');
 
 out.push('', '## Empirical 144-layout serving breakdown (14 stars x 12 functional palaces)', '');
-out.push(`Deterministic empirical evaluation over all **${EMP.layoutCount}/144** unique \`(menhBranch 0..11, tuviBranch 0..11)\` major-star x function-palace layouts (distinct from \`(yearChi, hour)\`). Scan method: chronological UTC day-by-day scan starting \`${EMP.startDate}\` (\`gender: '${EMP.gender}'\`, hour branch anchors \`${EMP.hours.join(', ')}\`) via \`convertB3\` (\`ok && certainty === 'COMPUTED'\`) and \`normalizedChartCastOf\`, keeping the **first** \`COMPUTED\` real chart per unique \`(menhBranch, tuviBranch)\` layout until all 144/144 are collected (\`${EMP.scannedDates}\` dates, \`${EMP.scannedCandidates}\` cast candidates, \`${EMP.startDate}\`..\`${EMP.lastDate}\`). Every occupied major-star placement (\`star.category === 'chinh_tinh'\`) is evaluated via \`defaultV3Release.warm()\` (once; \`releasedCount()\` = \`${EMP.runtimeReleasedCount}\` total including major, supporting, and P3 formation records) + \`prepareCast\` (once per chart) + \`interpretCast\`.`, '');
-out.push(`> Sampling honesty: this measures **1 representative \`COMPUTED\` chart per layout** (\`${EMP.totals.occupied}\` occupied placements; \`${EMP.occupiedPerCellValues.join(', ')}\` per cell across all 168 cells). Because the earliest 144 layouts fall within \`${EMP.startDate}\`..\`${EMP.lastDate}\` (\`gender: '${EMP.gender}'\`, lunar year-stems: ${EMP.yearStems.map((s) => `\`${s}\``).join(', ')}; lunar months: ${EMP.lunarMonths.map((m) => `\`${m}\``).join(', ')}), stem-dependent Tứ Hóa, gender-specific, and multi-month conditions are NOT exhaustively sampled here. Wall-clock timings are omitted from this file to keep \`--check\` byte-deterministic.`, '');
+out.push(`Deterministic empirical evaluation over all **${EMP.layoutCount}/144** unique \`(menhBranch 0..11, tuviBranch 0..11)\` major-star x function-palace layouts (distinct from \`(yearChi, hour)\`). Scan method: chronological UTC day-by-day scan starting \`${EMP.startDate}\` (male-only \`gender: ${EMP.gender}\`; female \`-1\` not sampled; hour branch anchors \`${EMP.hours.join(', ')}\`) via \`convertB3\` (\`ok && certainty === 'COMPUTED'\`) and \`normalizedChartCastOf\`, asserting \`amDuong.endsWith('Nam')\` and keeping the **first** \`COMPUTED\` real chart per unique \`(menhBranch, tuviBranch)\` layout until all 144/144 are collected (\`${EMP.scannedDates}\` dates, \`${EMP.scannedCandidates}\` cast candidates, \`${EMP.startDate}\`..\`${EMP.lastDate}\`). Every occupied major-star placement (\`star.category === 'chinh_tinh'\`) is evaluated via \`defaultV3Release.warm()\` (once; \`releasedCount()\` = \`${EMP.runtimeReleasedCount}\` total including major, supporting, and P3 formation records) + \`prepareCast\` (once per chart) + \`interpretCast\`.`, '');
+out.push(`> Sampling honesty: this measures **1 representative \`COMPUTED\` chart per layout** (\`${EMP.totals.occupied}\` occupied placements; \`${EMP.occupiedPerCellValues.join(', ')}\` per cell across all 168 cells). Because the earliest 144 layouts fall within \`${EMP.startDate}\`..\`${EMP.lastDate}\` (male-only (\`gender: ${EMP.gender}\`); female (\`-1\`) not sampled; lunar year-stems: ${EMP.yearStems.map((s) => `\`${s}\``).join(', ')}; lunar months: ${EMP.lunarMonths.map((m) => `\`${m}\``).join(', ')}), stem-dependent Tứ Hóa, gender-specific, and multi-month conditions are NOT exhaustively sampled here. Wall-clock timings are omitted from this file to keep \`--check\` byte-deterministic.`, '');
 out.push('| Metric | Value | Note |', '|---|--:|---|');
 out.push(`| Unique \`(menhBranch, tuviBranch)\` layouts | ${EMP.layoutCount} / 144 | 1 canonical \`COMPUTED\` chart per layout |`);
-out.push(`| Scan window (deterministic) | \`${EMP.startDate}\`..\`${EMP.lastDate}\` | ${EMP.scannedDates} dates, ${EMP.scannedCandidates} cast candidates, \`gender: '${EMP.gender}'\` |`);
+out.push(`| Scan window (deterministic) | \`${EMP.startDate}\`..\`${EMP.lastDate}\` | ${EMP.scannedDates} dates, ${EMP.scannedCandidates} cast candidates, male-only (\`gender: ${EMP.gender}\`); female (\`-1\`) not sampled |`);
 out.push(`| Runtime \`defaultV3Release.releasedCount()\` | ${EMP.runtimeReleasedCount} | \`warm()\` = \`${EMP.warmOk}\`; includes major (${M.releasedUnits}), supporting (${SUP.released}), and released P3 formations |`);
 out.push(`| Occupied major-star placements (\`occupiedCount\`) | ${EMP.totals.occupied} | ${EMP.occupiedPerCellValues.join(', ')} per cell across ${EMP.perCell.size} cells |`);
 out.push(`| \`appliesCount\` (\`availability === 'released'\`) | ${EMP.totals.applies} (${pct(EMP.totals.applies, EMP.totals.occupied)}) | empirical serving % = \`appliesCount / occupiedCount\` |`);
