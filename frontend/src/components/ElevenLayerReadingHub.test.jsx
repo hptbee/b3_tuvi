@@ -10,6 +10,8 @@ import ReleasedV3Readings from './ReleasedV3Readings';
 import { PALACE_LABELS } from './structuredAnalysisContract.js';
 import { EPISTEMIC_BADGES, EPISTEMIC_BADGE_IDS, allEpistemicBadgesSafe, badgeForV3Reading } from '../tuvi/epistemicBadges.js';
 import {
+  CHU_MENH_BY_BRANCH_1_12,
+  NHI_HOP_BY_BRANCH_1_12,
   R_SECTION_ROSTER_31,
   READING_LAYERS,
   SCHOOL_VIEWS,
@@ -18,6 +20,7 @@ import {
   buildFormationLayerModel,
   buildLaiNhanModel,
   buildLayer1TuHoaAttribution,
+  buildMenhThanCucModel,
   buildPalaceInteractionSummary,
   buildStarSystemSummary,
   buildTemporalDisplayModel,
@@ -26,9 +29,12 @@ import {
   canonicalFormationIdOf,
   classifyTetVsLapXuanWindow,
   describeNatalBoundary,
+  describePalaceTuanTriet,
   formationPeerDedupeKey,
+  getPalaceGeometry,
   isCalendarBoundaryUncertain,
   isCalendarYearUncertain,
+  nhiHopBranchId,
   resolveFormationLifecycle,
   solarYearToLunarBranch,
   supportingStarsOf,
@@ -44,6 +50,7 @@ import { calculateTuVi } from '../../../backend/src/engine/tuviRules.mjs';
 import { normalizeChart } from '../../../backend/src/engine/normalizeChart.js';
 import { hourBranchIndex } from '../../../backend/src/engine/hourBranch.js';
 import { listCatalogStars } from '../../../backend/src/engine/starCatalog.js';
+import { branchIndexRelations, nhiHop } from '../../../backend/src/engine/palaceRelation.js';
 
 const AXE_OPTIONS = {
   rules: {
@@ -2932,5 +2939,322 @@ describe('W5 P6E-T002 — Layer 1 disputed Tứ Hóa attribution, Layer 8 21/40 
     expect(layer7Text).not.toMatch(INTERNAL_LEAK_RX);
     await user.click(within(container.querySelector('.hub-formation-peer-block')).getByRole('button', { name: /Mở cung/ }));
     expect(onNavigateAnchor).toHaveBeenCalledWith(chart.menhId, 'f_real');
+  });
+});
+
+describe('W6 P6E-T003 — Enrich Layers 2–5 (Mệnh–Thân–Cục, Nhị hợp, Tuần/Triệt)', () => {
+  const LAYER_INTERNAL_TOKEN_RX = /\b(?:D5-S2|INV3|INV11|nhiHop|chuMenhBy|menhChi|yearChi|cucKhacMenh)\b|\(E-4b\)|[\u4e00-\u9fff]/u;
+
+  it('maintains 12/12 nhiHop parity with backend palaceRelation.js and distinguishes it from Bắc Phái 1–6', () => {
+    expect(Object.keys(NHI_HOP_BY_BRANCH_1_12)).toHaveLength(12);
+    for (let b = 1; b <= 12; b += 1) {
+      expect(nhiHopBranchId(b)).toBe(nhiHop(b));
+      expect(nhiHopBranchId(b)).toBe(branchIndexRelations(b).nhiHop);
+    }
+    for (const invalid of [0, 13, -1, 1.5, null, undefined, NaN, 'abc']) {
+      expect(nhiHopBranchId(invalid)).toBeNull();
+    }
+
+    const { chartData } = realChartFixture({ day: 15, month: 6, year: 1990, hour: 8, gender: 1, name: '' });
+    const chart = mapChart(chartData);
+    const snapshot = structuredClone(chart);
+    const menhGeo = getPalaceGeometry(chart, chart.menhId);
+    expect(menhGeo.nhiHop.position).toBe(12); // Dần (3) <-> Hợi (12)
+    expect(menhGeo.nhiHop.functionId).not.toBe('tat_ach'); // Bắc Phái 1-6 partner of Mệnh is Tật ách
+    expect(menhGeo.nhiHopNoteVi).toContain('Nhất Lục cộng tông');
+    expect(menhGeo.self.tuanTriet).toBeDefined();
+    expect(menhGeo.nhiHop.tuanTriet).toBeDefined();
+    expect(menhGeo.xungChieu.tuanTriet).toBeDefined();
+    expect(menhGeo.tamHop.every((p) => Boolean(p.tuanTriet))).toBe(true);
+    expect(menhGeo.giap.every((p) => Boolean(p.tuanTriet))).toBe(true);
+
+    // Prefers valid server analysis.relations[pos].nhiHop; falls back on invalid
+    const customAnalysis = { relations: { [chart.menhId]: { tamHop: [7, 11], xungChieu: 9, giap: [2, 4], nhiHop: 6 } } };
+    expect(getPalaceGeometry(chart, chart.menhId, customAnalysis).nhiHop.position).toBe(6);
+    const badAnalysis = { relations: { [chart.menhId]: { tamHop: [7, 11], xungChieu: 9, giap: [2, 4], nhiHop: 99 } } };
+    expect(getPalaceGeometry(chart, chart.menhId, badAnalysis).nhiHop.position).toBe(12);
+    expect(chart).toEqual(snapshot);
+  });
+
+  it('renders Layer 2 structural foundations, Mệnh Chủ school variant disclosure, and fails closed across uncertain boundaries', async () => {
+    const user = userEvent.setup();
+    const { birth, chartData } = realChartFixture({ day: 15, month: 6, year: 1990, hour: 8, gender: 1, name: '' });
+    const chart = mapChart(chartData);
+    const model = buildMenhThanCucModel(chartData, chart, birth);
+
+    expect(model.held).toBe(false);
+    expect(model.banMenh).toBe('Lộ Bàng Thổ');
+    expect(model.cucLabel).toBe('Thổ ngũ cục');
+    expect(model.menhCucRelation).toBe('Mệnh Cục bình hòa');
+    expect(model.amDuongLabel).toBe('Dương Nam');
+    expect(model.thuanLyLabel).toBe('Âm Dương thuận lý');
+    expect(model.chuMenh).toBe('Phá Quân');
+    expect(model.chuThan).toBe('Linh Tinh');
+    expect(model.chuMenhByYearChi).toBe('Phá Quân');
+    expect(model.chuMenhByMenhChi).toBe('Lộc Tồn');
+    expect(model.chuMenhHasSchoolVariant).toBe(true);
+    expect(model.chuMenhVariantNoteVi).not.toMatch(RAW_INTERNAL_ID_RX);
+    expect(model.chuMenhVariantNoteVi).not.toMatch(PRIVATE_PUBLIC_TEXT);
+    expect(model.chuMenhVariantNoteVi).not.toMatch(LAYER_INTERNAL_TOKEN_RX);
+    expect(model.scoring).toBe('NONE');
+    expect(model.netting).toBe(false);
+    expect(model.numericScore).toBeNull();
+    expect(model.winner).toBeNull();
+    expect(CHU_MENH_BY_BRANCH_1_12[7]).toBe('Phá Quân');
+    expect(CHU_MENH_BY_BRANCH_1_12[3]).toBe('Lộc Tồn');
+
+    const { container, unmount } = render(<ElevenLayerReadingHub chartData={chartData} userInfo={birth} />);
+    const layerTabs = within(screen.getByRole('tablist', { name: '11 tầng đọc lá số' })).getAllByRole('tab');
+    await user.click(layerTabs[1]);
+    const layer2 = container.querySelector('.hub-layer-panel');
+    const text = layer2.textContent;
+    for (const expected of [
+      'Lộ Bàng Thổ',
+      'Thổ ngũ cục',
+      'Mệnh Cục bình hòa',
+      'Dương Nam',
+      'Âm Dương thuận lý',
+      'Phá Quân',
+      'Lộc Tồn',
+      'Linh Tinh',
+      'thuộc tính cấp lá số',
+      'không phải sao tọa thủ',
+    ]) {
+      expect(text.toLowerCase()).toContain(expected.toLowerCase());
+    }
+    expect(text).not.toMatch(RAW_INTERNAL_ID_RX);
+    expect(text).not.toMatch(PRIVATE_PUBLIC_TEXT);
+    expect(text).not.toMatch(LAYER_INTERNAL_TOKEN_RX);
+    unmount();
+
+    // yearChi === menhChi (1990-06-15 hour 0: lunarMonth 5, hourBranch 1 => Mệnh at 7 = Ngọ, yearChi = 7 = Ngọ)
+    const sameFixture = realChartFixture({ day: 15, month: 6, year: 1990, hour: 0, gender: 1, name: '' });
+    const sameChart = mapChart(sameFixture.chartData);
+    expect(sameChart.menhId).toBe(sameFixture.chartData.lunarInfo.chiIndex);
+    const sameModel = buildMenhThanCucModel(sameFixture.chartData, sameChart, sameFixture.birth);
+    expect(sameModel.held).toBe(false);
+    expect(sameModel.chuMenhHasSchoolVariant).toBe(false);
+    expect(sameModel.chuMenhVariantNoteVi).toBeNull();
+
+    // Held boundary scenarios: month boundary, lunar-year boundary, leap day 15, late-Tý hour 23
+    const rawMonth = realChartFixture({ day: 7, month: 7, year: 1967, hour: 8, gender: 1, name: '' });
+    const rawYear = realChartFixture({ day: 1, month: 2, year: 2117, hour: 8, gender: 1, name: '' });
+    const leap15 = realChartFixture({ day: 7, month: 7, year: 1990, hour: 8, gender: 1, name: '' });
+    const lateTy = realChartFixture({ day: 15, month: 6, year: 1990, hour: 23, gender: 1, name: '' });
+
+    const heldCases = [
+      {
+        label: 'month boundary',
+        birth: rawMonth.birth,
+        chartData: {
+          ...rawMonth.chartData,
+          calendar: { convention: 'b3-vietnamese-utc7/v1', certainty: 'BOUNDARY_UNCERTAIN', reason: 'NEW_MOON_NEAR_LOCAL_MIDNIGHT' },
+        },
+        expectNotice: /ranh giới chuyển tháng âm lịch/,
+      },
+      {
+        label: 'lunar-year boundary',
+        birth: rawYear.birth,
+        chartData: {
+          ...rawYear.chartData,
+          lunarInfo: { ...rawYear.chartData.lunarInfo, yearCertainty: 'UNCERTAIN' },
+          calendar: { convention: 'b3-vietnamese-utc7/v1', certainty: 'BOUNDARY_UNCERTAIN', reason: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' },
+        },
+        expectNotice: /ranh giới năm âm lịch/,
+      },
+      {
+        label: 'leap day 15',
+        birth: leap15.birth,
+        chartData: leap15.chartData,
+        expectNotice: /ngày 15 tháng nhuận/,
+      },
+      {
+        label: 'late-Tý hour 23',
+        birth: lateTy.birth,
+        chartData: lateTy.chartData,
+        expectNotice: /Tý muộn \(23:00–23:59\)/,
+      },
+    ];
+
+    for (const tc of heldCases) {
+      const tcChart = mapChart(tc.chartData);
+      const tcModel = buildMenhThanCucModel(tc.chartData, tcChart, tc.birth);
+      expect(tcModel.held, tc.label).toBe(true);
+      expect(tcModel.uncertainCalendar, tc.label).toBe(true);
+      expect(tcModel.holdNoticeVi, tc.label).toMatch(tc.expectNotice);
+      expect(tcModel.banMenh, tc.label).toBeNull();
+      expect(tcModel.cucLabel, tc.label).toBeNull();
+      expect(tcModel.menhCucRelation, tc.label).toBeNull();
+      expect(tcModel.chuMenh, tc.label).toBeNull();
+      expect(tcModel.chuThan, tc.label).toBeNull();
+      expect(tcModel.canChiYear, tc.label).toBeNull();
+
+      const view = render(<ElevenLayerReadingHub chartData={tc.chartData} userInfo={tc.birth} />);
+      const tabs = within(screen.getByRole('tablist', { name: '11 tầng đọc lá số' })).getAllByRole('tab');
+      await user.click(tabs[1]);
+      const panel = view.container.querySelector('.hub-layer-panel');
+      expect(within(panel.querySelector('.hub-layer-panel-header')).getByText(EPISTEMIC_BADGES.unresolved.label)).toBeVisible();
+      expect(panel.querySelector('.hub-uncertainty-guard')).toHaveTextContent(tc.expectNotice);
+      const withheldValues = [
+        tc.chartData.normalizedChart?.banMenh,
+        tc.chartData.normalizedChart?.cuc?.name,
+        tc.chartData.normalizedChart?.cucKhacMenh,
+        tc.chartData.normalizedChart?.amDuong,
+        tc.chartData.normalizedChart?.thuanLy,
+        tc.chartData.normalizedChart?.chuMenh,
+        tc.chartData.normalizedChart?.chuThan,
+        tc.chartData.lunarInfo?.canName && tc.chartData.lunarInfo?.chiName
+          ? `${tc.chartData.lunarInfo.canName} ${tc.chartData.lunarInfo.chiName}`
+          : null,
+      ].filter(Boolean);
+      for (const secret of withheldValues) {
+        expect(panel.textContent, `${tc.label} must withhold ${secret}`).not.toContain(secret);
+      }
+      expect(panel.textContent, tc.label).not.toMatch(RAW_INTERNAL_ID_RX);
+      expect(panel.textContent, tc.label).not.toMatch(PRIVATE_PUBLIC_TEXT);
+      expect(panel.textContent, tc.label).not.toMatch(LAYER_INTERNAL_TOKEN_RX);
+
+      // Held state also withholds Tuần/Triệt marker pills & structural_analysis badge across Layers 3–5
+      for (const layerIdx of [2, 3, 4]) {
+        await user.click(tabs[layerIdx]);
+        const layerPanel = view.container.querySelector('.hub-layer-panel');
+        expect(layerPanel.textContent, `${tc.label} layer ${layerIdx + 1}`).toContain('Tạm giữ dấu Tuần / Triệt');
+        expect(layerPanel.textContent, `${tc.label} layer ${layerIdx + 1}`).not.toContain('An Tuần');
+        expect(layerPanel.textContent, `${tc.label} layer ${layerIdx + 1}`).not.toContain('An Triệt');
+        expect(layerPanel.textContent, `${tc.label} layer ${layerIdx + 1}`).not.toContain('[Tuần]');
+        expect(layerPanel.textContent, `${tc.label} layer ${layerIdx + 1}`).not.toContain('[Triệt]');
+      }
+      view.unmount();
+    }
+
+    // Partial DTO with day_15 only on normalizedChart.lunar (no top-level lunarInfo) still fails closed
+    const partialDay15 = {
+      ...leap15.chartData,
+      lunarInfo: undefined,
+      normalizedChart: {
+        ...leap15.chartData.normalizedChart,
+        lunar: { ...leap15.chartData.normalizedChart.lunar, isLeapMonth: true, lunarDay: 15 },
+      },
+    };
+    const partialDay15Model = buildMenhThanCucModel(partialDay15, mapChart(partialDay15), leap15.birth);
+    expect(partialDay15Model.held).toBe(true);
+    expect(partialDay15Model.holdNoticeVi).toMatch(/ngày 15 tháng nhuận/);
+  });
+
+  it('surfaces Tuần/Triệt structural markers and Nhị hợp across Layers 3, 4, and 5 without polarity inversion or VCD unlocking', async () => {
+    const user = userEvent.setup();
+    expect(describePalaceTuanTriet({ isTuan: true, isTriet: false })).toMatchObject({
+      isTuan: true,
+      isTriet: false,
+      hasMarker: true,
+      markers: ['Tuần'],
+      summaryLabelVi: 'An Tuần',
+      universalPolarityInversion: false,
+      unlocksVcdBorrowing: false,
+      badgeId: 'structural_analysis',
+    });
+    expect(describePalaceTuanTriet({ isTuan: false, isTriet: true })).toMatchObject({
+      isTuan: false,
+      isTriet: true,
+      hasMarker: true,
+      markers: ['Triệt'],
+      summaryLabelVi: 'An Triệt',
+      universalPolarityInversion: false,
+      unlocksVcdBorrowing: false,
+    });
+    expect(describePalaceTuanTriet({ isTuan: false, isTriet: false, stars: [] })).toMatchObject({
+      hasMarker: false,
+      markers: [],
+      summaryLabelVi: 'Không an Tuần / Triệt',
+    });
+    expect(describePalaceTuanTriet({ isTuan: true, isTriet: true })).toMatchObject({
+      hasMarker: true,
+      markers: ['Tuần', 'Triệt'],
+      summaryLabelVi: 'An đồng thời Tuần và Triệt',
+      universalPolarityInversion: false,
+      unlocksVcdBorrowing: false,
+    });
+    expect(describePalaceTuanTriet({ stars: [{ name: 'Tuần' }, { name: 'Triệt' }] }).markers).toEqual(['Tuần', 'Triệt']);
+    // Contradictory starId overrides display name fallback
+    expect(describePalaceTuanTriet({ stars: [{ starId: 'ta_phu', name: 'Tuần' }] })).toMatchObject({
+      isTuan: false,
+      isTriet: false,
+      hasMarker: false,
+      markers: [],
+    });
+    expect(describePalaceTuanTriet({ stars: [{ starId: 'kinh_duong', name: 'Triệt' }] })).toMatchObject({
+      isTuan: false,
+      isTriet: false,
+      hasMarker: false,
+      markers: [],
+    });
+    expect(describePalaceTuanTriet({ stars: [{ starId: null, name: 'Tuần' }] }).isTuan).toBe(true);
+
+    // Synthetic dual Tuần+Triệt at Mệnh + non-mutating interaction summary
+    const { birth, chartData } = realChartFixture({ day: 15, month: 6, year: 1990, hour: 8, gender: 1, name: '' });
+    const baseChart = mapChart(chartData);
+    const menhId = baseChart.menhId;
+    const dualChartData = structuredClone(chartData);
+    dualChartData.tuviInfo.boxes[menhId].isTuan = true;
+    dualChartData.tuviInfo.boxes[menhId].isTriet = true;
+    const dualChart = mapChart(dualChartData);
+    const snapshot = structuredClone(dualChart);
+    const interaction = buildPalaceInteractionSummary(dualChart, menhId);
+    expect(interaction.tuanTriet.summaryLabelVi).toBe('An đồng thời Tuần và Triệt');
+    expect(interaction.tamPhuongTuChinh.nhiHop.position).toBe(12);
+    expect(interaction.epistemicBadges.tuanTriet).toBe('structural_analysis');
+    expect(interaction.epistemicBadges.nhiHop).toBe('structural_analysis');
+    expect(dualChart).toEqual(snapshot);
+
+    const { container } = render(<ElevenLayerReadingHub chartData={dualChartData} userInfo={birth} />);
+    const layerTabs = within(screen.getByRole('tablist', { name: '11 tầng đọc lá số' })).getAllByRole('tab');
+
+    // Layer 3 (with mounted Tuần/Triệt marker bar + role="group" + axe)
+    await user.click(layerTabs[2]);
+    const layer3 = container.querySelector('.hub-layer-panel');
+    expect(layer3.querySelector('[role="group"][aria-label^="Dấu hiệu cấu trúc tại cung"]')).toBeInTheDocument();
+    expect(layer3.textContent).toContain('An đồng thời Tuần và Triệt');
+    expect(layer3.textContent).toContain('không tự động đảo ngược cát hung phổ quát');
+    expect(layer3.textContent).toContain('giữ khóa chưa mở');
+    expect((await axe.run(container, AXE_OPTIONS)).violations).toEqual([]);
+
+    // Layer 4 (with mounted Tuần/Triệt marker bar + role="group" + axe)
+    await user.click(layerTabs[3]);
+    const layer4 = container.querySelector('.hub-layer-panel');
+    expect(layer4.querySelector('[role="group"][aria-label^="Dấu hiệu cấu trúc tại cung"]')).toBeInTheDocument();
+    expect(layer4.textContent).toContain('An Tuần');
+    expect(layer4.textContent).toContain('An Triệt');
+    expect(layer4.textContent).toContain('không tự động đảo ngược cát hung phổ quát');
+    expect((await axe.run(container, AXE_OPTIONS)).violations).toEqual([]);
+
+    // Layer 5 (+ axe)
+    await user.click(layerTabs[4]);
+    const layer5 = container.querySelector('.hub-layer-panel');
+    expect(layer5.textContent).toContain('Nhị hợp (Lục hợp địa chi)');
+    expect(layer5.textContent).toContain('Nhất Lục cộng tông');
+    expect(layer5.textContent).toContain('Tuần / Triệt tại bản cung & khung chiếu');
+    expect(layer5.textContent).toContain('An đồng thời Tuần và Triệt');
+    expect(layer5.textContent).toContain('không tự động đảo ngược cát hung phổ quát');
+    expect(layer5.textContent).toContain('giữ khóa chưa mở');
+    expect((await axe.run(container, AXE_OPTIONS)).violations).toEqual([]);
+  });
+
+  it('passes public text hygiene and axe-core checks with zero violations across Layers 2, 3, 4, and 5', async () => {
+    const user = userEvent.setup();
+    const { birth, chartData } = realChartFixture({ day: 15, month: 6, year: 1990, hour: 8, gender: 1, name: '' });
+    const chartReadings = makeReleasedResource(chartData);
+    const { container } = render(
+      <ElevenLayerReadingHub chartData={chartData} userInfo={birth} chartReadings={chartReadings} />,
+    );
+    const layerTabs = within(screen.getByRole('tablist', { name: '11 tầng đọc lá số' })).getAllByRole('tab');
+    for (const idx of [1, 2, 3, 4]) {
+      await user.click(layerTabs[idx]);
+      const panelText = container.querySelector('.hub-layer-panel').textContent;
+      expect(panelText).not.toMatch(RAW_INTERNAL_ID_RX);
+      expect(panelText).not.toMatch(PRIVATE_PUBLIC_TEXT);
+      expect(panelText).not.toMatch(LAYER_INTERNAL_TOKEN_RX);
+      const result = await axe.run(container, AXE_OPTIONS);
+      expect(result.violations, `Layer ${idx + 1} axe violations`).toEqual([]);
+    }
   });
 });

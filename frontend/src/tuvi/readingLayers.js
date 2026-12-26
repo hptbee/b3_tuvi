@@ -200,11 +200,81 @@ export const R_SECTION_ROSTER_31 = Object.freeze([
 ]);
 const R_SECTION_ROSTER_SET = new Set(R_SECTION_ROSTER_31);
 
+export const NHI_HOP_BY_BRANCH_1_12 = Object.freeze({
+  1: 2,
+  2: 1,
+  3: 12,
+  4: 11,
+  5: 10,
+  6: 9,
+  7: 8,
+  8: 7,
+  9: 6,
+  10: 5,
+  11: 4,
+  12: 3,
+});
+
+export function nhiHopBranchId(branchPos) {
+  const pos = Number(branchPos);
+  if (!Number.isInteger(pos) || pos < 1 || pos > 12) return null;
+  return NHI_HOP_BY_BRANCH_1_12[pos];
+}
+
+export const CHU_MENH_BY_BRANCH_1_12 = Object.freeze({
+  1: 'Tham Lang',
+  2: 'Cự Môn',
+  3: 'Lộc Tồn',
+  4: 'Văn Khúc',
+  5: 'Liêm Trinh',
+  6: 'Vũ Khúc',
+  7: 'Phá Quân',
+  8: 'Vũ Khúc',
+  9: 'Liêm Trinh',
+  10: 'Văn Khúc',
+  11: 'Lộc Tồn',
+  12: 'Cự Môn',
+});
+
+export function describePalaceTuanTriet(palace) {
+  const isTuan = Boolean(
+    palace?.isTuan === true
+    || (Array.isArray(palace?.stars) && palace.stars.some((s) => s && (s.starId === 'tuan' || (s.starId == null && s.name === 'Tuần')))),
+  );
+  const isTriet = Boolean(
+    palace?.isTriet === true
+    || (Array.isArray(palace?.stars) && palace.stars.some((s) => s && (s.starId === 'triet' || (s.starId == null && s.name === 'Triệt')))),
+  );
+  const markers = Object.freeze([
+    ...(isTuan ? ['Tuần'] : []),
+    ...(isTriet ? ['Triệt'] : []),
+  ]);
+  const hasMarker = isTuan || isTriet;
+  const summaryLabelVi = isTuan && isTriet
+    ? 'An đồng thời Tuần và Triệt'
+    : isTuan
+      ? 'An Tuần'
+      : isTriet
+        ? 'An Triệt'
+        : 'Không an Tuần / Triệt';
+  const noteVi = hasMarker
+    ? 'Chỉ ghi nhận vị trí an Tuần / Triệt ở mức cấu trúc; hệ thống không tự động đảo ngược cát hung phổ quát và quy tắc mượn sao đối cung cho cung Vô Chính Diệu hiện vẫn giữ khóa chưa mở.'
+    : 'Bản cung hiện không an Tuần hoặc Triệt.';
+  return Object.freeze({
+    isTuan,
+    isTriet,
+    hasMarker,
+    markers,
+    summaryLabelVi,
+    noteVi,
+    universalPolarityInversion: false,
+    unlocksVcdBorrowing: false,
+    badgeId: 'structural_analysis',
+  });
+}
+
 function hasTuanTrietMarker(palace) {
-  if (!palace || typeof palace !== 'object') return false;
-  if (palace.isTuan === true || palace.isTriet === true) return true;
-  if (!Array.isArray(palace.stars)) return false;
-  return palace.stars.some((s) => s && (s.starId === 'tuan' || s.starId === 'triet'));
+  return describePalaceTuanTriet(palace).hasMarker;
 }
 
 function isValidD5PalaceStars(palace) {
@@ -528,7 +598,7 @@ export function supportingStarsOf(palace) {
 }
 
 /**
- * Geometric Tam Phương Tứ Chính relations for a branch position (1..12).
+ * Geometric Tam Phương Tứ Chính + Nhị hợp relations for a branch position (1..12).
  * Prefers server-computed analysis.relations when available, otherwise deterministic 12-branch math.
  */
 export function getPalaceGeometry(chart, palacePos, analysis) {
@@ -538,6 +608,10 @@ export function getPalaceGeometry(chart, palacePos, analysis) {
   const tamHopIds = fromServer?.tamHop?.length === 2 ? fromServer.tamHop : [wrap12(pos + 4), wrap12(pos + 8)];
   const xungChieuId = fromServer?.xungChieu || wrap12(pos + 6);
   const giapIds = fromServer?.giap?.length === 2 ? fromServer.giap : [wrap12(pos - 1), wrap12(pos + 1)];
+  const serverNhiHop = Number.isInteger(fromServer?.nhiHop) && fromServer.nhiHop >= 1 && fromServer.nhiHop <= 12
+    ? fromServer.nhiHop
+    : null;
+  const nhiHopId = serverNhiHop ?? nhiHopBranchId(pos);
   const describe = (id) => {
     const p = chart.palaces[id];
     if (!p) return null;
@@ -549,6 +623,7 @@ export function getPalaceGeometry(chart, palacePos, analysis) {
       branchName: p.branchName || BRANCH_NAMES_1_12[id],
       majorStarNames: majors.map((s) => s.name),
       isVoChinhDieu: majors.length === 0,
+      tuanTriet: describePalaceTuanTriet(p),
     };
   };
   return {
@@ -556,7 +631,123 @@ export function getPalaceGeometry(chart, palacePos, analysis) {
     tamHop: tamHopIds.map(describe).filter(Boolean),
     xungChieu: describe(xungChieuId),
     giap: giapIds.map(describe).filter(Boolean),
+    nhiHop: describe(nhiHopId),
+    nhiHopNoteVi: 'Nhị hợp (Lục hợp địa chi) là quan hệ địa chi đối xứng theo từng cặp (Tí–Sửu, Dần–Hợi, Mão–Tuất, Thìn–Dậu, Tị–Thân, Ngọ–Mùi), khác với quan hệ cung chức có hướng 1–6 (Nhất Lục cộng tông) thuộc góc nhìn Bắc Phái ở Tầng 9.',
   };
+}
+
+/**
+ * Layer 2 structural foundation view-model (Mệnh–Thân–Cục, Bản mệnh Nạp Âm, Âm Dương, Mệnh Chủ / Thân Chủ).
+ * Fails closed on uncertain calendar boundaries, leap-month day 15, or uncertain birth hour.
+ * Discloses Mệnh Chủ school variants neutrally without picking a winner, and applies zero scoring or netting.
+ */
+export function buildMenhThanCucModel(chartData, chart = null, birthInfo = null) {
+  const boundary = describeNatalBoundary({
+    calendar: chartData?.calendar ?? null,
+    lunarInfo: chartData?.lunarInfo ?? chartData?.normalizedChart?.lunar ?? null,
+    normalizedChart: chartData?.normalizedChart ?? null,
+    input: birthInfo ?? chartData?.normalizedChart?.input ?? chartData?.input ?? null,
+  });
+  const held = boundary.isCalendarBoundaryUncertain || boundary.leapZone === 'day_15' || boundary.isHourUncertain;
+  if (held) {
+    const holdNoticeVi = boundary.isLunarYearUncertain
+      ? 'Chưa xác định do ranh giới năm âm lịch không chắc chắn; hệ thống tạm giữ thông tin Mệnh–Thân–Cục, Can Chi năm sinh, Mệnh Chủ và Thân Chủ.'
+      : boundary.isMonthBoundaryUncertain
+        ? 'Chưa xác định do ngày sinh sát ranh giới chuyển tháng âm lịch hoặc tiết khí; hệ thống tạm giữ thông tin Mệnh–Thân–Cục, Can Chi năm sinh, Mệnh Chủ và Thân Chủ.'
+        : boundary.leapZone === 'day_15'
+          ? 'Chưa xác định do ngày 15 tháng nhuận âm lịch có bất đồng quy ước tách nửa tháng giữa các phái; hệ thống tạm giữ thông tin Mệnh–Thân–Cục, Can Chi năm sinh, Mệnh Chủ và Thân Chủ.'
+          : boundary.isLateTy23
+            ? 'Chưa xác định do giờ sinh thuộc ranh giới Tý muộn (23:00–23:59); hệ thống tạm giữ thông tin Mệnh–Thân–Cục, Can Chi năm sinh, Mệnh Chủ và Thân Chủ.'
+            : 'Chưa xác định do giờ sinh chưa rõ hoặc nằm sát ranh giới canh giờ; hệ thống tạm giữ thông tin Mệnh–Thân–Cục, Can Chi năm sinh, Mệnh Chủ và Thân Chủ.';
+    return Object.freeze({
+      held: true,
+      uncertainCalendar: true,
+      holdNoticeVi,
+      banMenh: null,
+      cucLabel: null,
+      menhCucRelation: null,
+      amDuongLabel: null,
+      thuanLyLabel: null,
+      chuMenh: null,
+      chuThan: null,
+      canChiYear: null,
+      chuMenhByYearChi: null,
+      chuMenhByMenhChi: null,
+      chuMenhHasSchoolVariant: false,
+      chuMenhVariantNoteVi: null,
+      menhCucNoteVi: null,
+      amDuongNoteVi: null,
+      chuAttributeScopeVi: null,
+      menhTuanTriet: null,
+      thanTuanTriet: null,
+      scoring: 'NONE',
+      netting: false,
+      numericScore: null,
+      winner: null,
+    });
+  }
+
+  const norm = chartData?.normalizedChart ?? null;
+  const tv = chartData?.tuviInfo ?? null;
+  const lunar = chartData?.lunarInfo ?? norm?.lunar ?? null;
+  const menhPalace = (chart?.menhId && chart.palaces?.[chart.menhId]) || palaceByFunctionId(chart, 'menh');
+  const thanPalace = chart?.thanId ? chart.palaces?.[chart.thanId] : null;
+
+  const banMenh = norm?.banMenh || tv?.nguHanhBanMenh || null;
+  const cucLabel = norm?.cuc?.name || (typeof tv?.cucInfo === 'string' && tv.cucInfo.trim() ? tv.cucInfo.trim() : null);
+  const menhCucRelation = norm?.cucKhacMenh || tv?.cucKhacMenh || null;
+  const amDuongLabel = norm?.amDuong || tv?.textAmDuong || null;
+  const thuanLyLabel = norm?.thuanLy || tv?.thuanLy || null;
+  const chuMenh = norm?.chuMenh || tv?.chuMenh || null;
+  const chuThan = norm?.chuThan || tv?.chuThan || null;
+  const canChiYear = lunar?.canName && lunar?.chiName ? `${lunar.canName} ${lunar.chiName}` : null;
+
+  let yearChiIndex = null;
+  if (Number.isInteger(lunar?.chiIndex) && lunar.chiIndex >= 1 && lunar.chiIndex <= 12) {
+    yearChiIndex = lunar.chiIndex;
+  } else if (typeof lunar?.chiName === 'string') {
+    const idx = YEAR_BRANCHES.indexOf(lunar.chiName.trim());
+    if (idx >= 0) yearChiIndex = idx + 1;
+  }
+  const menhChiIndex = Number.isInteger(menhPalace?.id) && menhPalace.id >= 1 && menhPalace.id <= 12
+    ? menhPalace.id
+    : null;
+
+  const chuMenhByYearChi = yearChiIndex ? CHU_MENH_BY_BRANCH_1_12[yearChiIndex] : null;
+  const chuMenhByMenhChi = menhChiIndex ? CHU_MENH_BY_BRANCH_1_12[menhChiIndex] : null;
+  const chuMenhHasSchoolVariant = Boolean(
+    chuMenhByYearChi && chuMenhByMenhChi && chuMenhByYearChi !== chuMenhByMenhChi,
+  );
+  const chuMenhVariantNoteVi = chuMenhHasSchoolVariant
+    ? `Các trường phái tính Mệnh Chủ khác nhau: theo địa chi năm sinh là ${chuMenhByYearChi}, còn theo địa chi cung Mệnh là ${chuMenhByMenhChi}. Hệ thống ghi nhận song song cả hai quy ước và không chọn một phái duy nhất làm chuẩn.`
+    : null;
+
+  return Object.freeze({
+    held: false,
+    uncertainCalendar: false,
+    holdNoticeVi: null,
+    banMenh,
+    cucLabel,
+    menhCucRelation,
+    amDuongLabel,
+    thuanLyLabel,
+    chuMenh,
+    chuThan,
+    canChiYear,
+    chuMenhByYearChi,
+    chuMenhByMenhChi,
+    chuMenhHasSchoolVariant,
+    chuMenhVariantNoteVi,
+    menhCucNoteVi: 'Tương quan Ngũ Hành giữa Bản mệnh (Nạp Âm) và Cục chỉ ghi nhận quan hệ cấu trúc sinh – khắc – bình hòa, không chấm điểm mạnh yếu và không kết luận cát hung tổng quát.',
+    amDuongNoteVi: 'Âm/Dương Nam–Nữ xác định theo thiên can năm sinh và giới tính; Thuận/Nghịch lý phản ánh tính chẵn lẻ giữa thiên can năm sinh và địa chi cung Mệnh trên bàn lá số — không phải phán quyết tốt xấu.',
+    chuAttributeScopeVi: 'Thuộc tính cấp lá số (không phải sao tọa thủ trong cung)',
+    menhTuanTriet: describePalaceTuanTriet(menhPalace),
+    thanTuanTriet: describePalaceTuanTriet(thanPalace),
+    scoring: 'NONE',
+    netting: false,
+    numericScore: null,
+    winner: null,
+  });
 }
 
 /**
@@ -915,6 +1106,7 @@ export function buildPalaceInteractionSummary(chart, palaceId, analysis = null) 
     cohostingMajors: majors.map(toStarBrief),
     hasCohostingMajors: majors.length > 1,
     isVoChinhDieu,
+    tuanTriet: geometry?.self?.tuanTriet ?? describePalaceTuanTriet(palace),
     supportingStars: {
       beneficial: beneficial.map(toStarBrief),
       adverse: adverse.map(toStarBrief),
@@ -926,6 +1118,7 @@ export function buildPalaceInteractionSummary(chart, palaceId, analysis = null) 
       tamHop: geometry?.tamHop || [],
       doiCung,
       nhiGiap: geometry?.giap || [],
+      nhiHop: geometry?.nhiHop || null,
     },
     vcdBorrowing: {
       isVoChinhDieu,
@@ -938,6 +1131,8 @@ export function buildPalaceInteractionSummary(chart, palaceId, analysis = null) 
     epistemicBadges: {
       occupancy: 'structural_analysis',
       tamPhuongTuChinh: 'structural_analysis',
+      nhiHop: 'structural_analysis',
+      tuanTriet: 'structural_analysis',
       vcdBorrowing: isVoChinhDieu ? 'unresolved' : 'structural_analysis',
       supportingCohost: supportings.length > 0 ? 'structural_analysis' : 'unresolved',
     },
