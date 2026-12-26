@@ -178,6 +178,153 @@ export const R_SECTION_ROSTER_31 = R_SECTION_CANDIDATE_ROSTER;
 const NON_TU_TUC_FUNCTIONS = Object.freeze(PALACE_FUNCTION_ORDER.filter((fn) => fn !== 'tu_tuc'));
 const FOUR_SCHOOL_IDS = Object.freeze(['b3_d5_contract', 'nam_phai_quanshu', 'vn_tam_hop', 'trung_chau']);
 
+/**
+ * Pure reference metadata for the dual `Tam Không` school definitions tracked under P6E-T004 `A-30`
+ * (note: `A-30` in `docs/tuvi/INTERPRETATION_DOMAIN_AUDIT_V3.md:75` tracks the brightness-scale dispute;
+ * this constant isolates the separate `combo_63` / `menh_vcd_tam_khong` `Tam Không` identity split).
+ * Keeps `D5-S2` universal borrowing strictly `WITHHELD` and fail-closed with zero winner/netting.
+ */
+export const D5_TAM_KHONG_DUAL_SCHOOL_DEFINITIONS = deepFreeze({
+    trackingId: 'A-30',
+    formationRef: 'combo_63',
+    scope: 'D5-S2',
+    auditDisambiguation: 'P6E-T004 A-30 tracks dual Tam Không definitions (separate from brightness-scale A-30 in docs/tuvi/INTERPRETATION_DOMAIN_AUDIT_V3.md:75).',
+    status: 'UNRESOLVED_IDENTITY',
+    d5S2BorrowingStatus: 'WITHHELD',
+    universalBorrowingAllowed: false,
+    winner: null,
+    netting: false,
+    publication: PUBLICATION,
+    interpretation: INTERPRETATION_HOLD,
+    sourceAuthentication: 'UNRESOLVED',
+    expertVerified: false,
+    rights: 'UNRESOLVED',
+    sets: {
+        setA_tuan_triet_dia_khong: {
+            id: 'tamKhongSetA_tuan_triet_dia_khong',
+            members: ['tuan', 'triet', 'dia_khong'],
+            emptyStarIdentity: 'hour_placed_dia_khong (Quanshu 天空)',
+            status: 'UNRESOLVED_IDENTITY',
+            locators: [
+                'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:77-78',
+                'docs/knowledge/research/full-knowledge-audit/FORMATION_AUDIT.md:268-271',
+                'docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:481-487',
+                'docs/engineering/classical-source-research/trung-chau-60-systems-and-d5-v2/luc-vuong-comparison-and-d5-vcd-matrix.json:2087-2096',
+            ],
+            sexagenary518400Partition: {
+                source: 'docs/engineering/classical-source-research/trung-chau-60-systems-and-d5-v2/luc-vuong-comparison-and-d5-vcd-matrix.json',
+                totalInTptc: 12544,
+                zeroInMenh: 5220,
+                exactOneInMenh: 5316,
+                exactTwoInMenh: 1804,
+                allThreeInMenh: 204,
+                atLeastOneInMenh: 7324,
+            },
+        },
+        setB_tuan_triet_thien_khong: {
+            id: 'tamKhongSetB_tuan_triet_thien_khong',
+            members: ['tuan', 'triet', 'thien_khong'],
+            emptyStarIdentity: 'year_placed_thien_khong (Địa Không excluded)',
+            status: 'UNRESOLVED_IDENTITY',
+            locators: [
+                'docs/knowledge/research/sprint-9c/passages/menh-vcd-dac-tam-khong.txt:1',
+                'backend/src/data/formulaV1.mjs:1291-1308',
+                'docs/engineering/classical-source-research/trung-chau-60-systems-and-d5-v2/luc-vuong-comparison-and-d5-vcd-matrix.json:2087-2096',
+            ],
+            sexagenary518400Partition: {
+                source: 'docs/engineering/classical-source-research/trung-chau-60-systems-and-d5-v2/luc-vuong-comparison-and-d5-vcd-matrix.json',
+                totalInTptc: 11880,
+                zeroInMenh: 4416,
+                exactOneInMenh: 5520,
+                exactTwoInMenh: 1896,
+                allThreeInMenh: 48,
+                atLeastOneInMenh: 7464,
+            },
+        },
+    },
+});
+
+/**
+ * Pure four-school Vô Chính Diệu source-locator registry grounded strictly in existing repository research
+ * and contracts. Non-merging (`winner: null`, `netting: false`); `D5-S2` universal borrowing remains `WITHHELD`.
+ */
+export const D5_FOUR_SCHOOL_VCD_LOCATORS = deepFreeze({
+    schoolsOrder: [...FOUR_SCHOOL_IDS],
+    nonMerging: true,
+    winner: null,
+    netting: false,
+    d5S2BorrowingStatus: 'WITHHELD',
+    universalBorrowingAllowed: false,
+    publication: PUBLICATION,
+    interpretation: INTERPRETATION_HOLD,
+    schools: {
+        b3_d5_contract: {
+            schoolId: 'b3_d5_contract',
+            contractId: 'D5-VCD-BORROWING/v1',
+            d5S1Status: 'RECOMMENDED_PENDING_OWNER_ADOPTION',
+            d5S1bStatus: 'WITHHELD',
+            d5S2Status: 'WITHHELD',
+            d5S3Status: 'WITHHELD',
+            universalBorrowingAllowed: false,
+            locators: [
+                'docs/planning/D5_VO_CHINH_DIEU_CONTRACT.md',
+                'backend/src/knowledge/semantics/domainContracts/d5VoChinhDieu.js',
+                'docs/engineering/research-wave26/trung-chau-60-and-vcd-d5/CARBON_HIGH_D5_DECISION_PACKAGE.md',
+            ],
+            sourceAuthentication: 'UNRESOLVED',
+            expertVerified: false,
+            rights: 'UNRESOLVED',
+        },
+        nam_phai_quanshu: {
+            schoolId: 'nam_phai_quanshu',
+            borrowingStance: 'TU_TUC_CLAUSE_ONLY_MENH_INTERNALLY_SPLIT_OTHER_TEN_SILENT',
+            d5S2BorrowingStatus: 'WITHHELD',
+            universalBorrowingAllowed: false,
+            locators: [
+                'docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:602',
+                'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt:19',
+                'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt:15',
+                'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt:29',
+                'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:77-78',
+            ],
+            sourceAuthentication: 'UNRESOLVED',
+            expertVerified: false,
+            rights: 'UNRESOLVED',
+        },
+        vn_tam_hop: {
+            schoolId: 'vn_tam_hop',
+            borrowingStance: 'RESCUE_AND_ILLUMINATION_DISTINGUISHED_FROM_OCCUPANCY_DISPUTED',
+            d5S2BorrowingStatus: 'WITHHELD',
+            universalBorrowingAllowed: false,
+            locators: [
+                'docs/knowledge/passages/menh-vo-chinh-dieu/span.txt:1',
+                'docs/knowledge/research/knowledge-wave-2/INTERPRETATION_METHOD_COMPARISON.md:56-57',
+                'docs/knowledge/research/knowledge-wave-2/INTERPRETATION_METHOD_COMPARISON.md:60',
+                'docs/knowledge/research/sprint-9c/passages/menh-vcd-dac-tam-khong.txt:1',
+                'backend/src/data/formulaV1.mjs:1291-1308',
+            ],
+            sourceAuthentication: 'UNRESOLVED',
+            expertVerified: false,
+            rights: 'UNRESOLVED',
+        },
+        trung_chau: {
+            schoolId: 'trung_chau',
+            borrowingStance: 'UNIVERSAL_OPPOSITE_BORROWING_COMPARATOR_ONLY_ISOLATED',
+            subSchools: ['luc_ban_trieu', 'vuong_dinh_chi'],
+            d5S2BorrowingStatus: 'WITHHELD',
+            universalBorrowingAllowed: false,
+            locators: [
+                'docs/engineering/classical-source-research/trung-chau-star-systems-v1/star-systems-and-vcd-matrix.json',
+                'docs/engineering/classical-source-research/trung-chau-60-systems-and-d5-v2/luc-vuong-comparison-and-d5-vcd-matrix.json:2111-2122',
+                'docs/engineering/classical-source-research/cross-school-comparative-v1/cross-school-disputes.json',
+            ],
+            sourceAuthentication: 'UNRESOLVED',
+            expertVerified: false,
+            rights: 'UNRESOLVED',
+        },
+    },
+});
+
 const hasTuanTrietMarker = (palace) => Boolean(
     palace?.isTuan
     || palace?.isTriet

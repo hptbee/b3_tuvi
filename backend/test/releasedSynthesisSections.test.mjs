@@ -6,8 +6,8 @@ import assert from 'node:assert/strict';
 import { buildReleasedSynthesis } from '../src/interpretation/releasedSynthesis.js';
 import {
     GROUP_LABELS_VI, SECTION_LABELS_VI, POLARITY_LABELS_VI, GAP_TEXT_VI, countervailingGroup, buildEvidenceIndex,
-    buildAttributionSummary, buildFormationLinkage, buildMenhThanCuc, buildTamPhuongTuChinhLinkage, buildTemporalReadiness,
-    buildFourLayerLimitations,
+    buildAttributionSummary, buildFormationLinkage, buildFourLayerIsolationSummary, buildMenhThanCuc,
+    buildTamPhuongTuChinhLinkage, buildTemporalReadiness, buildFourLayerLimitations,
 } from '../src/interpretation/releasedSynthesisSections.js';
 import { normalizedChartCastOf } from '../src/routes/contextualRoutes.js';
 
@@ -137,4 +137,45 @@ test('tamPhuongTuChinhLinkage, temporalReadiness and fourLayerLimitations respec
     assert.equal(lim.fourLayerGates.layer3FormationAuthority.proseEligibility, 'WITHHELD');
     assert.equal(lim.fourLayerGates.layer4SynthesisAndTemporal.publication, 'WITHHELD');
     assert.equal(lim.invariants.numericScoring, 'FORBIDDEN');
+});
+
+test('P6E-T004 AC1: buildFourLayerIsolationSummary derives releasedFormationCount and formationsStatus from controlled formationLinkage', () => {
+    const d2Keys = ['MDC-D2/1#D2-STRUCT', 'MDC-D2/1#D2-DIGEST', 'MDC-D2/1#D2-UNIT'];
+    const linked = [{ formationId: 'combo_28', definitionId: 'FD-P3-28' }];
+
+    // Without D-2 authority, always WITHHELD and count 0 even if linkedFormations is populated
+    const noAuth = buildFourLayerIsolationSummary({
+        sections: { formationLinkage: { status: 'ACTIVE_LINKED', linkedFormations: linked } },
+        evidenceUnits: [],
+        activeAuthorityKeys: [],
+    });
+    assert.equal(noAuth.layer3FormationsAndTemporal.formationsStatus, 'WITHHELD_PENDING_MDC_D2_1');
+    assert.equal(noAuth.layer3FormationsAndTemporal.releasedFormationCount, 0);
+
+    // D-2 active with 0 linked formations preserves AUTHORITY_ACTIVE_ZERO_RELEASED_UNITS
+    const activeZero = buildFourLayerIsolationSummary({
+        sections: { formationLinkage: { status: 'INACTIVE_PENDING_D2_AND_RELEASE', linkedFormations: [] } },
+        evidenceUnits: [],
+        activeAuthorityKeys: d2Keys,
+    });
+    assert.equal(activeZero.layer3FormationsAndTemporal.formationsStatus, 'AUTHORITY_ACTIVE_ZERO_RELEASED_UNITS');
+    assert.equal(activeZero.layer3FormationsAndTemporal.releasedFormationCount, 0);
+
+    // D-2 active with ACTIVE_LINKED reports actual matched count and AUTHORITY_ACTIVE_LINKED_UNITS
+    const activeLinked = buildFourLayerIsolationSummary({
+        sections: { formationLinkage: { status: 'ACTIVE_LINKED', linkedFormations: linked } },
+        evidenceUnits: [],
+        activeAuthorityKeys: d2Keys,
+    });
+    assert.equal(activeLinked.layer3FormationsAndTemporal.formationsStatus, 'AUTHORITY_ACTIVE_LINKED_UNITS');
+    assert.equal(activeLinked.layer3FormationsAndTemporal.releasedFormationCount, 1);
+
+    // Invalid linked entries missing formationId are never counted
+    const activeInvalid = buildFourLayerIsolationSummary({
+        sections: { formationLinkage: { status: 'ACTIVE_LINKED', linkedFormations: [{ formationId: '' }, null] } },
+        evidenceUnits: [],
+        activeAuthorityKeys: d2Keys,
+    });
+    assert.equal(activeInvalid.layer3FormationsAndTemporal.formationsStatus, 'AUTHORITY_ACTIVE_ZERO_RELEASED_UNITS');
+    assert.equal(activeInvalid.layer3FormationsAndTemporal.releasedFormationCount, 0);
 });

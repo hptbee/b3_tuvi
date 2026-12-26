@@ -488,8 +488,11 @@ function evaluateChartSynthesisSync(chart, birth, { v3Runtime, supportingRuntime
     const selections = synthesisData(v3Runtime.authorizedSelections());
     if (!Array.isArray(selections)) throw Error('INVALID_RUNTIME_SELECTIONS');
     const authorized = new Set(selections.map((s) => `${s.starId}|${s.palaceId}`));
+    const hasPreCast = isPlainRecord(cast)
+        && hasCompleteSynthesisPalaceRing(cast.chart)
+        && isPlainRecord(cast.calculationIdentity);
     const effectiveCast = typeof v3Runtime.interpretCastIdentified === 'function'
-        ? (cast ?? normalizedChartCastOf({ ...birth, name: '' }))
+        ? (hasPreCast ? cast : normalizedChartCastOf({ ...birth, name: '' }))
         : null;
     const preparedChart = effectiveCast && typeof v3Runtime.prepareCast === 'function'
         ? v3Runtime.prepareCast(effectiveCast)
@@ -784,11 +787,25 @@ export function hasConsistentM6SynthesisGovernance(synthesis, authority = null, 
     const isolation = optData(canonicalWave, 'fourLayerIsolation');
     const isolated3 = optData(isolation, 'layer3FormationsAndTemporal');
     const formationsStatus = optData(isolated3, 'formationsStatus');
-    const d2Adopted = formationsStatus === 'AUTHORITY_ACTIVE_ZERO_RELEASED_UNITS';
+    const d2Adopted = formationsStatus === 'AUTHORITY_ACTIVE_ZERO_RELEASED_UNITS'
+        || formationsStatus === 'AUTHORITY_ACTIVE_LINKED_UNITS';
+    const canonicalLinkage = optData(optData(canonicalWave, 'sections'), 'formationLinkage');
+    const canonicalLinked = optData(canonicalLinkage, 'linkedFormations');
+    const canonicalLinkedCount = !types.isProxy(canonicalLinked) && Array.isArray(canonicalLinked)
+        ? ownData(canonicalLinked, 'length').value
+        : -1;
+    if (!Number.isSafeInteger(canonicalLinkedCount) || canonicalLinkedCount < 0) return false;
+    const expectedReleasedFormationCount = d2Adopted && optData(canonicalLinkage, 'status') === 'ACTIVE_LINKED'
+        ? canonicalLinkedCount
+        : 0;
+    const expectedFormationsStatus = !d2Adopted
+        ? 'WITHHELD_PENDING_MDC_D2_1'
+        : (expectedReleasedFormationCount > 0 ? 'AUTHORITY_ACTIVE_LINKED_UNITS' : 'AUTHORITY_ACTIVE_ZERO_RELEASED_UNITS');
     const isolatedD4Adopted = optData(optData(isolation, 'layer4CrossSchoolExperimental'), 'd4Adopted');
     if (!stageFlag(d7Adopted, DK.D7_LN1) || !stageFlag(isolatedD4Adopted, DK.D4_A)
         || (d2Adopted && ![DK.D2_STRUCT, DK.D2_DIGEST, DK.D2_UNIT].every((key) => staged.has(key)))
-        || (!d2Adopted && formationsStatus !== 'WITHHELD_PENDING_MDC_D2_1')) return false;
+        || (!d2Adopted && formationsStatus !== 'WITHHELD_PENDING_MDC_D2_1')
+        || formationsStatus !== expectedFormationsStatus) return false;
     const exactStringList = (array, expected) => !types.isProxy(array) && Array.isArray(array)
         && ownData(array, 'length').value === expected.length
         && expected.every((value, i) => ownData(array, String(i)).value === value);
@@ -803,7 +820,7 @@ export function hasConsistentM6SynthesisGovernance(synthesis, authority = null, 
         && m6HasFields(optData(node, 'layer3FormationsAndTemporal'), {
             formationsStatus,
             temporalStatus: d7Adopted ? 'AUTHORITY_ACTIVE_ZERO_RELEASED_UNITS' : 'WITHHELD_PENDING_MDC_D7_1',
-            releasedFormationCount: 0, releasedTemporalCount: 0,
+            releasedFormationCount: expectedReleasedFormationCount, releasedTemporalCount: 0,
         })
         && m6HasFields(optData(node, 'layer4CrossSchoolExperimental'), {
             status: 'ISOLATED_NON_PUBLIC', d4Adopted: isolatedD4Adopted, ...CLOSED_CROSS_SCHOOL_OUTPUT,
@@ -1391,7 +1408,27 @@ function resolveChartAndBirthInput(chartOrInput, options = {}) {
             : nestedNormalized.found ? nestedNormalized.value : null;
     const rawChart = isPlainRecord(candidateChart) ? synthesisData(candidateChart) : null;
     let chart = hasCompleteSynthesisPalaceRing(rawChart) ? rawChart : null;
-    let cast = null;
+    const calcIdDesc = ownData(chartOrInput, 'calculationIdentity');
+    const calcIdSnap = nestedChart.found && chart && calcIdDesc.found && calcIdDesc.data && isPlainRecord(calcIdDesc.value)
+        ? snapshotData(calcIdDesc.value, { nodes: 16, depth: 2, keys: 8, string: 128, allowUndefined: false })
+        : { ok: false };
+    let cast = nestedChart.found && chart && calcIdSnap.ok && isPlainRecord(calcIdSnap.value)
+        ? Object.freeze({ chart, calculationIdentity: Object.freeze(calcIdSnap.value) })
+        : null;
+    if (!cast && chart && isPlainRecord(options)) {
+        const optCast = optData(options, 'cast', null);
+        if (isPlainRecord(optCast)) {
+            const optCastChart = ownData(optCast, 'chart');
+            const optCastId = ownData(optCast, 'calculationIdentity');
+            if (optCastChart.found && optCastChart.data && optCastChart.value === candidateChart
+                && optCastId.found && optCastId.data && isPlainRecord(optCastId.value)) {
+                const optIdSnap = snapshotData(optCastId.value, { nodes: 16, depth: 2, keys: 8, string: 128, allowUndefined: false });
+                if (optIdSnap.ok && isPlainRecord(optIdSnap.value)) {
+                    cast = Object.freeze({ chart, calculationIdentity: Object.freeze(optIdSnap.value) });
+                }
+            }
+        }
+    }
     let birth = null;
     let calendarCertainty = null;
     const optInput = optData(options, 'input', undefined);
