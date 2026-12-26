@@ -314,10 +314,19 @@ const DIRECT_W1_J2_CARRIER_LOCATORS = deepFreeze({
     'van_khuc:hoa_ky': ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:125'],
 });
 
+export const L10_EXTENDED_CONSENSUS_PROFILE_ID = 'L10_EXTENDED_CONSENSUS_34';
 const EXTENDED_SECONDARY_DISPUTED_SLOTS = new Set(['Mậu:hoa_khoa', 'Quý:hoa_khoa']);
 
 function getProfileRow(profileId, stemIndex) {
     const stemName = TU_HOA_STEMS[stemIndex];
+    if (profileId === L10_EXTENDED_CONSENSUS_PROFILE_ID) {
+        return TU_HOA_SLOTS.map((slot) => {
+            const b3Carriers = D3_PROFILE_ORDER.map((pid) => tuHoaCarrier(pid, stemIndex, slot));
+            return new Set(b3Carriers).size === 1 && !EXTENDED_SECONDARY_DISPUTED_SLOTS.has(`${stemName}:${slot}`)
+                ? b3Carriers[0]
+                : 'UNRESOLVED_OR_GATED';
+        });
+    }
     if (profileId === 'bac-phai-kham-thien-attested-partial') {
         return KHAM_THIEN_PARTIAL_ROWS[stemName];
     }
@@ -337,6 +346,7 @@ const ALL_COMPLETE_PROFILE_IDS = Object.freeze([
 ]);
 
 const VALID_GRAPH_PROFILE_IDS = Object.freeze([
+    L10_EXTENDED_CONSENSUS_PROFILE_ID,
     ...ALL_COMPLETE_PROFILE_IDS,
     'bac-phai-kham-thien-attested-partial',
 ]);
@@ -1266,7 +1276,7 @@ export function buildSharedPhiTinhTopologyGraph(rawChartOrBirth, options = {}) {
         });
     }
 
-    const tuHoaProfileId = options.tuHoaProfileId ?? 'RUNTIME_ENGINE';
+    const tuHoaProfileId = options.tuHoaProfileId ?? L10_EXTENDED_CONSENSUS_PROFILE_ID;
     if (!VALID_GRAPH_PROFILE_IDS.includes(tuHoaProfileId)) {
         return failClosed('BLOCKED', 'UNKNOWN_TU_HOA_PROFILE');
     }
@@ -1647,7 +1657,7 @@ export function evaluateSharedTuHoaPhiTinh(rawChartOrBirth, options = {}) {
 
     const topologyGraph = buildSharedPhiTinhTopologyGraph(rawChartOrBirth, {
         authority: options.authority,
-        tuHoaProfileId: options.tuHoaProfileId ?? 'RUNTIME_ENGINE',
+        tuHoaProfileId: options.tuHoaProfileId ?? L10_EXTENDED_CONSENSUS_PROFILE_ID,
         timing: 'NATAL',
     });
     if (!topologyGraph.ok) return topologyGraph;

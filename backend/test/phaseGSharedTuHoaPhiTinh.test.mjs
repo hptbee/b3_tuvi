@@ -5,6 +5,7 @@ import { createSimulatedAdoption } from '../src/knowledge/semantics/domainContra
 import { DK } from '../src/knowledge/semantics/domainContracts/contracts.js';
 import { normalizedChartCastOf } from '../src/routes/contextualRoutes.js';
 import {
+    L10_EXTENDED_CONSENSUS_PROFILE_ID,
     NHAT_LUC_1_6_MAP,
     TOPOLOGY_ONLY_BINDING,
     buildSharedPhiTinhTopologyGraph,
@@ -396,4 +397,58 @@ test('Phase G F6.1-1 & adjacent regressions: 1-based chiIndex (Hoi=12, Ty=1), ev
     assert.equal(leapChartRes.ok, false);
     assert.equal(leapChartRes.status, 'UNRESOLVED');
     assert.equal(leapChartRes.reasonCode, 'LEAP_MONTH_DAY15_SPLIT_CONFLICT');
+});
+
+test('Phase G P6E-T002 default L10_EXTENDED_CONSENSUS_34 profile gates exact 6 disputed stem-slots (34/40 resolved) while preserving explicit RUNTIME_ENGINE', () => {
+    assert.equal(L10_EXTENDED_CONSENSUS_PROFILE_ID, 'L10_EXTENDED_CONSENSUS_34');
+    const expectedDisputed = new Set([
+        'Mậu:hoa_khoa',
+        'Canh:hoa_khoa',
+        'Canh:hoa_ky',
+        'Tân:hoa_quyen',
+        'Nhâm:hoa_khoa',
+        'Quý:hoa_khoa',
+    ]);
+    const sampleBirth = MULTI_STEM_LOC_TUY_KY_TAU_WITNESSES[0].input; // Canh_1970
+
+    // Default calls (omitting tuHoaProfileId) use L10_EXTENDED_CONSENSUS_34
+    const defaultGraph = buildSharedPhiTinhTopologyGraph(sampleBirth, { authority: AUTHORITY, timing: 'NATAL' });
+    assert.equal(defaultGraph.ok, true);
+    assert.equal(defaultGraph.tuHoaProfileId, 'L10_EXTENDED_CONSENSUS_34');
+    assert.equal(defaultGraph.edgeCount, 48);
+    assert.ok(defaultGraph.unresolvedEdgeCount > 0);
+    assert.equal(defaultGraph.resolvedEdgeCount + defaultGraph.unresolvedEdgeCount, 48);
+
+    const defaultFull = evaluateSharedTuHoaPhiTinh(sampleBirth, { authority: AUTHORITY, timing: 'NATAL' });
+    assert.equal(defaultFull.ok, true);
+    assert.equal(defaultFull.phiTinhTopologyGraph.tuHoaProfileId, 'L10_EXTENDED_CONSENSUS_34');
+    assert.equal(defaultFull.phiTinhTopologyGraph.graphSha256, defaultGraph.graphSha256);
+
+    // Every disputed stem-slot edge is UNRESOLVED_OR_GATED; exact 34/40 unique stem-slots resolve
+    const slotStatusByKey = new Map();
+    for (const edge of defaultGraph.edges) {
+        const key = `${edge.sourceStem}:${edge.hoaSlot}`;
+        if (expectedDisputed.has(key)) {
+            assert.equal(edge.edgeStatus, 'UNRESOLVED_OR_GATED', `${key} must be gated`);
+            assert.equal(edge.carrierStarId, null, `${key} must hide carrierStarId`);
+        } else {
+            assert.equal(edge.edgeStatus, 'RESOLVED', `${key} must resolve`);
+            assert.ok(typeof edge.carrierStarId === 'string' && edge.carrierStarId.length > 0, `${key} must carry starId`);
+        }
+        slotStatusByKey.set(key, edge.edgeStatus);
+    }
+    assert.equal(slotStatusByKey.size, 40);
+    assert.equal([...slotStatusByKey.values()].filter((s) => s === 'RESOLVED').length, 34);
+    assert.equal([...slotStatusByKey.values()].filter((s) => s === 'UNRESOLVED_OR_GATED').length, 6);
+
+    // Explicit RUNTIME_ENGINE remains 48/48 resolved backward-compatibly
+    const rtGraph = buildSharedPhiTinhTopologyGraph(sampleBirth, {
+        authority: AUTHORITY,
+        tuHoaProfileId: 'RUNTIME_ENGINE',
+        timing: 'NATAL',
+    });
+    assert.equal(rtGraph.ok, true);
+    assert.equal(rtGraph.tuHoaProfileId, 'RUNTIME_ENGINE');
+    assert.equal(rtGraph.resolvedEdgeCount, 48);
+    assert.equal(rtGraph.unresolvedEdgeCount, 0);
 });

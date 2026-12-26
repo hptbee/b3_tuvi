@@ -11,14 +11,15 @@ import {
   buildControlledSummaryModel,
   buildFormationLayerModel,
   buildLaiNhanModel,
+  buildLayer1TuHoaAttribution,
   buildPalaceInteractionSummary,
   buildStarSystemSummary,
   buildTemporalDisplayModel,
   buildTuHoaAndFlyingSummary,
+  formationPeerDedupeKey,
   getPalaceGeometry,
   isCalendarBoundaryUncertain,
   majorStarsOf,
-  normalizeFormationName,
   palaceByFunctionId,
   supportingStarsOf,
   supportingToneBucket,
@@ -545,6 +546,10 @@ function ElevenLayerReadingHub({
     () => buildFormationLayerModel(chartReadings, formations, chartData?.calendar, chartData?.lunarInfo),
     [chartReadings, formations, chartData?.calendar, chartData?.lunarInfo],
   );
+  const layer1TuHoaAttribution = useMemo(
+    () => buildLayer1TuHoaAttribution(chart, chartData?.lunarInfo, schoolView, chartData?.calendar, userInfo),
+    [chart, chartData?.lunarInfo, schoolView, chartData?.calendar, userInfo],
+  );
   const tuHoaSummary = useMemo(
     () => buildTuHoaAndFlyingSummary(chart, chartData?.lunarInfo, chartData?.calendar, userInfo),
     [chart, chartData?.lunarInfo, chartData?.calendar, userInfo],
@@ -620,7 +625,7 @@ function ElevenLayerReadingHub({
         if (r.availability !== 'released') continue;
         for (const it of r.interpretations || []) {
           if (it.regime === 'formation_peer') {
-            const key = normalizeFormationName(it.formationName) || `${it.starId}:${formationCount}`;
+            const key = formationPeerDedupeKey(p.palaceId, it, `${it.starId}:${formationCount}`);
             if (seenFormations.has(key)) continue;
             seenFormations.add(key);
             formationCount += 1;
@@ -927,6 +932,34 @@ function ElevenLayerReadingHub({
                   <dd>{calendarUncertain ? 'Gần ranh giới âm lịch — cần lưu ý độ chắc chắn' : 'Đã tính theo quy ước giờ Việt Nam'}</dd>
                 </div>
               </dl>
+              {calendarUncertain || layer1TuHoaAttribution.uncertainCalendar ? (
+                <p className="hub-neutral-box" role="status">
+                  {layer1TuHoaAttribution.uncertainCalendar
+                    ? layer1TuHoaAttribution.noticeVi
+                    : 'Chưa xác định thiên can năm sinh hay phân bổ Tứ Hóa trên lá số do ranh giới lịch hoặc giờ sinh chưa chắc chắn.'}
+                </p>
+              ) : layer1TuHoaAttribution.available && layer1TuHoaAttribution.hasDisputedSlots ? (
+                <section className="hub-neutral-box" aria-label="Lưu ý bảng Tứ Hóa trên lá số">
+                  <div className="hub-inline-meta">
+                    <strong>Lưu ý bảng Tứ Hóa trên lá số (Can {layer1TuHoaAttribution.stemName})</strong>
+                    <EpistemicBadge badgeId={layer1TuHoaAttribution.badgeId} />
+                  </div>
+                  <p>{layer1TuHoaAttribution.noticeVi}</p>
+                  <ul className="hub-list">
+                    {layer1TuHoaAttribution.disputedSlots.map((slot) => (
+                      <li key={slot.slotId} className="hub-list-row">
+                        <span>
+                          <strong>{slot.slotLabel} (Can {slot.stemName}):</strong>{' '}
+                          bảng an sao mặc định an vào <strong>{slot.defaultCarrier}</strong> · {slot.sourceNoteVi}
+                        </span>
+                        <EpistemicBadge badgeId={slot.badgeId} />
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ) : layer1TuHoaAttribution.available ? (
+                <p className="hub-muted">{layer1TuHoaAttribution.noticeVi}</p>
+              ) : null}
               <details className="hub-details">
                 <summary>Phạm vi dữ liệu lá số 12 cung</summary>
                 <p>
@@ -1283,9 +1316,8 @@ function ElevenLayerReadingHub({
                   <h4 className="hub-section-heading">Cách cục có luận giải đã phát hành ({formationModel.releasedPeers.length})</h4>
                   {formationModel.releasedPeers.map((entry, idx) => {
                     const peerPalace = palaceByFunctionId(chart, entry.palaceId);
-                    const normPeerName = normalizeFormationName(entry.item?.formationName);
-                    const matchedStruct = normPeerName
-                      ? formationModel.structuralMatches.find((m) => normalizeFormationName(m.name) === normPeerName) || null
+                    const matchedStruct = entry.formationId !== null
+                      ? formationModel.structuralMatches.find((m) => m.formationId === entry.formationId) || null
                       : null;
                     const peerAnchorId = matchedStruct?.anchorPalaceId && chart.palaces[matchedStruct.anchorPalaceId]
                       ? matchedStruct.anchorPalaceId
@@ -1520,7 +1552,7 @@ function ElevenLayerReadingHub({
                         </div>
                         <div>
                           <dt>Độ phủ bảng Khâm Thiên</dt>
-                          <dd>{tuHoaSummary.khamThienTotalSlots - tuHoaSummary.khamThienUnresolvedSlots}/{tuHoaSummary.khamThienTotalSlots} ô có chứng cứ · {tuHoaSummary.khamThienUnresolvedSlots}/{tuHoaSummary.khamThienTotalSlots} ô giữ trạng thái Chưa xác định</dd>
+                          <dd>{tuHoaSummary.khamThienAttestedSlots}/{tuHoaSummary.khamThienTotalSlots} ô có ghi nhận tư liệu Khâm Thiên; {tuHoaSummary.khamThienUnresolvedSlots}/{tuHoaSummary.khamThienTotalSlots} ô giữ trạng thái chưa phân giải</dd>
                         </div>
                         <div>
                           <dt>Tứ Hóa vận hạn</dt>
