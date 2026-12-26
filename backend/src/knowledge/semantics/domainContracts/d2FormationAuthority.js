@@ -40,17 +40,37 @@ export const D2P3_TIER1_ALLOWLIST = deepFreeze({
     'FD-V55A': '3d6aa31077f2a0d57d98af6b4bf862d84609b1511d8b115840f54df2bdeef9f5',
 });
 
-function hasProxyOrAccessorDeep(v, seen = new WeakSet()) {
-    if (v === null || typeof v !== 'object') return false;
+const CANONICAL_DIGEST_FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+const CANONICAL_DIGEST_MAX_DEPTH = 32;
+const CANONICAL_DIGEST_MAX_NODES = 4096;
+
+function hasProxyOrAccessorDeep(v, seen = new WeakSet(), depth = 0, budget = { count: 0 }) {
+    if (v === null || v === undefined) return false;
+    const t = typeof v;
+    if (t === 'function' || t === 'bigint' || t === 'symbol') return true;
+    if (t !== 'object') return false;
     if (types.isProxy(v)) return true;
+    if (depth > CANONICAL_DIGEST_MAX_DEPTH || ++budget.count > CANONICAL_DIGEST_MAX_NODES) return true;
     if (seen.has(v)) return true;
     seen.add(v);
     try {
+        const isArr = Array.isArray(v);
+        const proto = Object.getPrototypeOf(v);
+        if (isArr ? proto !== Array.prototype : (proto !== Object.prototype && proto !== null)) return true;
+        if (Object.getOwnPropertySymbols(v).length > 0) return true;
         const keys = Object.getOwnPropertyNames(v);
+        if (isArr) {
+            if (v.length > CANONICAL_DIGEST_MAX_NODES || keys.length !== v.length + 1) return true;
+            for (let i = 0; i < v.length; i += 1) {
+                if (keys[i] !== String(i)) return true;
+            }
+            if (keys[v.length] !== 'length') return true;
+        }
         for (const k of keys) {
+            if (CANONICAL_DIGEST_FORBIDDEN_KEYS.has(k)) return true;
             const desc = Object.getOwnPropertyDescriptor(v, k);
             if (!desc || desc.get !== undefined || desc.set !== undefined) return true;
-            if (hasProxyOrAccessorDeep(desc.value, seen)) return true;
+            if (hasProxyOrAccessorDeep(desc.value, seen, depth + 1, budget)) return true;
         }
         return false;
     } catch {
@@ -61,9 +81,9 @@ function hasProxyOrAccessorDeep(v, seen = new WeakSet()) {
 }
 
 export const canonicalDefDigest = (def) => {
-    if (!def || typeof def !== 'object' || Array.isArray(def) || hasProxyOrAccessorDeep(def)) return null;
+    if (!def || typeof def !== 'object' || types.isProxy(def) || Array.isArray(def) || hasProxyOrAccessorDeep(def)) return null;
     if (Object.hasOwn(def, 'definitionDigestV1')) {
-        const core = {};
+        const core = Object.create(null);
         for (const k of Object.keys(def)) {
             if (k !== 'definitionDigestV1') core[k] = def[k];
         }
@@ -266,15 +286,19 @@ export function evaluateScope006GatePolicy({
 } = {}) {
     const keySet = toStringSet(activeV2Keys);
     const ownerDecisionSet = toStringSet(activeSubstantiveOwnerDecisions);
-    const ops = opsOf([
-        definition?.condition ?? null,
-        definition?.exclusion ?? null,
-        definition?.readings ?? [],
-        definition?.exclusions ?? [],
-        definition?.schoolProfiles ?? null,
-    ]);
+    const defDigest = canonicalDefDigest(definition);
+    const safeDef = defDigest !== null;
+    const ops = safeDef
+        ? opsOf([
+            definition.condition ?? null,
+            definition.exclusion ?? null,
+            definition.readings ?? [],
+            definition.exclusions ?? [],
+            definition.schoolProfiles ?? null,
+        ])
+        : new Set();
     const failClosedReasons = collectScope006InvariantReasons({
-        definition,
+        definition: safeDef ? definition : null,
         ops,
         conventions,
         usage,
@@ -300,13 +324,13 @@ export function evaluateScope006GatePolicy({
         failClosedReasons.push('SCOPE006_CROSS_VERSION_MIXING');
     }
 
-    const defId = isStr(definition?.definitionId) ? definition.definitionId : null;
-    const defDigest = definition && typeof definition === 'object' ? canonicalDefDigest(definition) : null;
+    const defId = safeDef && isStr(definition.definitionId) ? definition.definitionId : null;
+    const formationId = safeDef && isStr(definition.formationId) ? definition.formationId : null;
     const profile = defId && Object.hasOwn(SCOPE006_DEFINITION_PROFILES, defId)
         ? SCOPE006_DEFINITION_PROFILES[defId]
         : null;
 
-    if (!definition || typeof definition !== 'object' || !defId) {
+    if (!defDigest || !defId) {
         failClosedReasons.push('DEFINITION_INVALID');
     } else if (!profile) {
         failClosedReasons.push('DEFINITION_NOT_IN_SCOPE006_PROFILES');
@@ -357,7 +381,7 @@ export function evaluateScope006GatePolicy({
         authorityCapabilityVerified: false,
         contractVersion,
         definitionId: defId,
-        formationId: isStr(definition?.formationId) ? definition.formationId : null,
+        formationId,
         definitionDigestV1: defDigest,
         expectedDigestV1: profile?.definitionDigestV1 ?? null,
         digestMatched,
@@ -380,7 +404,8 @@ export function evaluateScope006GatePolicy({
 export function isScope006CapabilityAuthorized(decisionKey, definition, authority = null, ctx = {}) {
     const parsed = parseScope006DecisionKey(decisionKey);
     if (!parsed) return false;
-    if (!definition || typeof definition !== 'object' || !isStr(definition.definitionId)) return false;
+    const defDigest = canonicalDefDigest(definition);
+    if (!defDigest || !isStr(definition.definitionId)) return false;
     const profile = Object.hasOwn(SCOPE006_DEFINITION_PROFILES, definition.definitionId)
         ? SCOPE006_DEFINITION_PROFILES[definition.definitionId]
         : null;
@@ -428,8 +453,8 @@ export function evaluateScope006AuthorityGates({
         : (activeScope006Versions.size === 1 ? [...activeScope006Versions][0] : 2);
 
     const extraReasons = [];
-    const defId = isStr(definition?.definitionId) ? definition.definitionId : null;
-    const defDigest = definition ? canonicalDefDigest(definition) : null;
+    const defDigest = canonicalDefDigest(definition);
+    const defId = defDigest && isStr(definition.definitionId) ? definition.definitionId : null;
     const profile = defId && Object.hasOwn(SCOPE006_DEFINITION_PROFILES, defId)
         ? SCOPE006_DEFINITION_PROFILES[defId]
         : null;
@@ -500,12 +525,13 @@ export function evaluateScope006AuthorityGates({
 /** True iff usage is source_bound, MDC-D2P3/1#D2P-3 is active in AUTHORITY_V2, definition is a full frozen definition with readings whose definitionDigestV1 matches the exact allowlist, and formulaComparison is not CONFLICT. */
 export function isD2P3Tier1Allowed(definition, authority = null, { usage = 'source_bound' } = {}) {
     if (usage !== 'source_bound') return false;
-    if (!definition || typeof definition !== 'object' || definition.formulaComparison === 'CONFLICT') return false;
+    const digest = canonicalDefDigest(definition);
+    if (!digest || definition.formulaComparison === 'CONFLICT') return false;
     if (definition.usage !== undefined && definition.usage !== 'source_bound') return false;
     if (!Array.isArray(definition.readings) || definition.readings.length === 0) return false;
     const expected = Object.hasOwn(D2P3_TIER1_ALLOWLIST, definition.definitionId) ? D2P3_TIER1_ALLOWLIST[definition.definitionId] : null;
     if (!expected || !v2ActiveStagedKeys(authority).has(DK.D2P_3)) return false;
-    return canonicalDefDigest(definition) === expected;
+    return digest === expected;
 }
 
 /** Binds an identity-level policy definition to an exact full frozen formation definition for D2P-3 without weakening SEC-01/SEC-02. */
@@ -628,40 +654,44 @@ function opsOf(tree, out = new Set()) {
 /** definition: a frozen formationsV3 definition; evidenceState: from formationsV3 bindEvidence. Pure. */
 export function d2UnitEligibility({ definition, evidenceState, authority = null } = {}) {
     const on = v2ActiveStagedKeys(authority);
-    const d2p3Allowed = isD2P3Tier1Allowed(definition, authority, { usage: definition?.usage });
+    const hasDefInput = definition !== null && definition !== undefined;
+    const canonDigest = hasDefInput ? canonicalDefDigest(definition) : null;
+    const safeDef = canonDigest !== null;
+    const d2p3Allowed = safeDef ? isD2P3Tier1Allowed(definition, authority, { usage: definition.usage }) : false;
     const reasons = [];
     for (const [key, code] of [[DK.D2_STRUCT, 'D2_STRUCT_NOT_ADOPTED'], [DK.D2_DIGEST, 'D2_DIGEST_NOT_ADOPTED'], [DK.D2_UNIT, 'D2_UNIT_NOT_ADOPTED']]) if (!on.has(key)) reasons.push(code);
-    if (definition?.usage !== 'source_bound') reasons.push('USAGE_NOT_SOURCE_BOUND');
+    if (!safeDef || definition.usage !== 'source_bound') reasons.push('USAGE_NOT_SOURCE_BOUND');
     const effectiveEvidence = d2p3Allowed && evidenceState === 'CONFLICT' ? 'COMPLETE' : evidenceState;
     if (effectiveEvidence !== 'COMPLETE') reasons.push('EVIDENCE_NOT_COMPLETE');
-    const ops = opsOf([definition?.readings ?? [], definition?.exclusions ?? []]);
+    const ops = safeDef ? opsOf([definition.readings ?? [], definition.exclusions ?? []]) : new Set();
     for (const op of BLOCKED_OPS) if (ops.has(op)) reasons.push(`BLOCKED_OPERAND:${op}`);
     if (ops.has('undefined_set')) reasons.push('UNDEFINED_SOURCE_SET');
     if (ops.has('unresolved')) reasons.push('UNRESOLVED_OPERAND');
     // D2P-5 not adopted: every referenced zone convention is unapproved.
     for (const op of [...ops].filter((o) => o.startsWith('convention:')).sort()) reasons.push(`CONVENTION_UNAPPROVED:${op.slice('convention:'.length)}`);
-    if (Array.isArray(definition?.qualifiers) && definition.qualifiers.length) reasons.push('QUALIFIER_EFFECT_NOT_AUTHORIZED');
-    if (definition?.conflictHold && !d2p3Allowed) reasons.push('CONFLICT_HOLD');
-    if (Array.isArray(definition?.evidenceHolds) && definition.evidenceHolds.length) reasons.push('EVIDENCE_HOLD');
-    const disputed = d2p3Allowed
-        ? (definition?.formulaComparison === 'CONFLICT'
-            || (definition?.readingRelation !== null && definition?.readingRelation !== undefined)
-            || (Array.isArray(definition?.openDisputes) && definition.openDisputes.length > 0))
-        : definitionDisputed(definition);
+    if (safeDef && Array.isArray(definition.qualifiers) && definition.qualifiers.length) reasons.push('QUALIFIER_EFFECT_NOT_AUTHORIZED');
+    if (safeDef && definition.conflictHold && !d2p3Allowed) reasons.push('CONFLICT_HOLD');
+    if (safeDef && Array.isArray(definition.evidenceHolds) && definition.evidenceHolds.length) reasons.push('EVIDENCE_HOLD');
+    const disputed = safeDef
+        ? (d2p3Allowed
+            ? (definition.formulaComparison === 'CONFLICT'
+                || (definition.readingRelation !== null && definition.readingRelation !== undefined)
+                || (Array.isArray(definition.openDisputes) && definition.openDisputes.length > 0))
+            : definitionDisputed(definition))
+        : false;
     if (disputed) reasons.push('DEFINITION_DISPUTE');
     // A vô chính diệu formation's meaning is the D-5 subject (D4-R7): never unit-eligible under D-2 alone.
     if (ops.has('no_major')) reasons.push('DEPENDS_ON_D5');
-    const canonDigest = definition ? canonicalDefDigest(definition) : null;
-    if (definition && !canonDigest) {
+    if (hasDefInput && !canonDigest) {
         reasons.push('DEFINITION_DIGEST_INVALID');
-    } else if (definition && typeof definition === 'object' && !types.isProxy(definition) && Object.hasOwn(definition, 'definitionDigestV1')) {
+    } else if (safeDef && Object.hasOwn(definition, 'definitionDigestV1')) {
         const embDesc = Object.getOwnPropertyDescriptor(definition, 'definitionDigestV1');
-        if (!embDesc || embDesc.get !== undefined || embDesc.set !== undefined || (typeof embDesc.value === 'string' && embDesc.value !== canonDigest)) {
+        if (!embDesc || embDesc.get !== undefined || embDesc.set !== undefined || typeof embDesc.value !== 'string' || embDesc.value !== canonDigest) {
             reasons.push('EMBEDDED_DEFINITION_DIGEST_MISMATCH');
         }
     }
     const digestAdopted = on.has(DK.D2_DIGEST);
-    return deepFreeze({ definitionId: isStr(definition?.definitionId) ? definition.definitionId : null, eligibleForUnit: reasons.length === 0, reasons,
+    return deepFreeze({ definitionId: safeDef && isStr(definition.definitionId) ? definition.definitionId : null, eligibleForUnit: reasons.length === 0, reasons,
         definitionDigest: digestAdopted && canonDigest ? canonDigest : null,
         prospectiveDefinitionDigest: canonDigest,
         interpretationAllowed: false, interpretation: INTERPRETATION_HOLD, publication: PUBLICATION });

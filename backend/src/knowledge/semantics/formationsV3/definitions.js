@@ -427,17 +427,37 @@ const canonicalJsonValue = (v) => (Array.isArray(v)
         ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, canonicalJsonValue(v[k])]))
         : v));
 
-function hasProxyOrAccessorDeep(v, seen = new WeakSet()) {
-    if (v === null || typeof v !== 'object') return false;
+const CANONICAL_DIGEST_FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+const CANONICAL_DIGEST_MAX_DEPTH = 32;
+const CANONICAL_DIGEST_MAX_NODES = 4096;
+
+function hasProxyOrAccessorDeep(v, seen = new WeakSet(), depth = 0, budget = { count: 0 }) {
+    if (v === null || v === undefined) return false;
+    const t = typeof v;
+    if (t === 'function' || t === 'bigint' || t === 'symbol') return true;
+    if (t !== 'object') return false;
     if (types.isProxy(v)) return true;
+    if (depth > CANONICAL_DIGEST_MAX_DEPTH || ++budget.count > CANONICAL_DIGEST_MAX_NODES) return true;
     if (seen.has(v)) return true;
     seen.add(v);
     try {
+        const isArr = Array.isArray(v);
+        const proto = Object.getPrototypeOf(v);
+        if (isArr ? proto !== Array.prototype : (proto !== Object.prototype && proto !== null)) return true;
+        if (Object.getOwnPropertySymbols(v).length > 0) return true;
         const keys = Object.getOwnPropertyNames(v);
+        if (isArr) {
+            if (v.length > CANONICAL_DIGEST_MAX_NODES || keys.length !== v.length + 1) return true;
+            for (let i = 0; i < v.length; i += 1) {
+                if (keys[i] !== String(i)) return true;
+            }
+            if (keys[v.length] !== 'length') return true;
+        }
         for (const k of keys) {
+            if (CANONICAL_DIGEST_FORBIDDEN_KEYS.has(k)) return true;
             const desc = Object.getOwnPropertyDescriptor(v, k);
             if (!desc || desc.get !== undefined || desc.set !== undefined) return true;
-            if (hasProxyOrAccessorDeep(desc.value, seen)) return true;
+            if (hasProxyOrAccessorDeep(desc.value, seen, depth + 1, budget)) return true;
         }
         return false;
     } catch {
@@ -455,12 +475,13 @@ export const definitionDigestV1 = (def) => createHash('sha256')
  * Canonical formation definition digest (D2P-2 / Phase 6A WS7 + SEC-F05):
  * computes SHA-256 over recursively key-sorted JSON after excluding any self-embedded
  * `definitionDigestV1` property (such as on `W3-GATED-09-DINGPIN-08`), failing closed (`null`)
- * on Proxy or accessor-bearing inputs without invoking traps.
+ * on Proxy, accessor, function, non-plain prototype, symbol/proto-key, cyclic, or oversized inputs
+ * without invoking traps.
  */
 export const canonicalDefDigest = (def) => {
-    if (!def || typeof def !== 'object' || Array.isArray(def) || hasProxyOrAccessorDeep(def)) return null;
+    if (!def || typeof def !== 'object' || types.isProxy(def) || Array.isArray(def) || hasProxyOrAccessorDeep(def)) return null;
     if (Object.hasOwn(def, 'definitionDigestV1')) {
-        const core = {};
+        const core = Object.create(null);
         for (const k of Object.keys(def)) {
             if (k !== 'definitionDigestV1') core[k] = def[k];
         }

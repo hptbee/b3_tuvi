@@ -34,6 +34,12 @@ import {
     evaluateDynamicFormationLifecycle,
 } from '../src/knowledge/semantics/formationsV3/lifecycleEngine.js';
 import {
+    FORMATION_EXCLUSIONS_EXT_V2,
+    FORMATION_EXCLUSIONS_V1,
+    FORMATION_EXCLUSIONS_VARIANT_B_V1,
+    analyzeFormationSet,
+} from '../src/knowledge/semantics/formationsV3/structure.js';
+import {
     FORMATION_READINESS_ROSTER,
     SCOPE006_V2_ADDITIVE_ROSTER,
     verifyCandidatePackageStructuralPinning,
@@ -42,7 +48,14 @@ import {
     canonicalDefDigest as authorityCanonicalDefDigest,
     d2UnitEligibility,
     definitionDigestV1,
+    evaluateScope006AuthorityGates,
+    evaluateScope006GatePolicy,
+    isD2P3Tier1Allowed,
+    isScope006CapabilityAuthorized,
 } from '../src/knowledge/semantics/domainContracts/d2FormationAuthority.js';
+import {
+    canonicalDefDigest as v3ExecutionCanonicalDefDigest,
+} from '../src/knowledge/v3Release/v3Execution.js';
 import {
     computeCanonicalLifecycleState as computePrivateLifecycleState,
 } from '../private/formationsV3Ext/canonicalLifecycleEngine.js';
@@ -59,7 +72,7 @@ import {
     inspectFormationChartV3Ext,
 } from '../private/formationsV3Ext/index.js';
 import { createSpecProbeGates, evaluateTuHoaOnStarLeaf } from '../private/formationsV3Ext/operatorsGatedExt.js';
-import { prepSynthetic } from './fixtures/formationsV3Charts.mjs';
+import { ALL_STAR_IDS, prepSynthetic } from './fixtures/formationsV3Charts.mjs';
 
 const REPO_ROOT = path.resolve(fileURLToPath(new URL('../../', import.meta.url)));
 
@@ -108,9 +121,10 @@ test('WS7/WS8: dingpin-08 canonicalDefDigest alignment across definitions, d2For
     assert.equal(elig.definitionDigest, null, 'D2_DIGEST not adopted without authority');
     assert.equal(elig.prospectiveDefinitionDigest, canonDigest);
 
-    // Static check that v3Execution.js uses canonicalDefDigest when indexing formation definitions
+    // Static check that v3Execution.js uses canonicalDefDigest with Proxy/accessor guard when indexing formation definitions
     const v3ExecSrc = readFileSync(path.join(REPO_ROOT, 'backend/src/knowledge/v3Release/v3Execution.js'), 'utf8');
     assert.ok(v3ExecSrc.includes('canonicalDefDigest(def)'), 'v3Execution.js must index definitions via canonicalDefDigest');
+    assert.ok(v3ExecSrc.includes('hasProxyOrAccessorDeep(def)'), 'v3Execution.js canonicalDefDigest must guard Proxy/accessor inputs');
 });
 
 test('WS7/WS8: SCOPE006_V2_ADDITIVE_ROSTER unitId parity and verifyCandidatePackageStructuralPinning tamper closure', () => {
@@ -522,6 +536,8 @@ test('W9-7: W3-W1-COMBO_57 metadata + declarative spec, Q-19.5 breaker parity on
         'backend/src/knowledge/semantics/formationsV3/scope006FormationReadiness.js',
         'backend/src/knowledge/semantics/formationsV3/formationLifecycleMetadata.js',
         'backend/src/knowledge/semantics/formationsV3/lifecycleEngine.js',
+        'backend/src/knowledge/semantics/formationsV3/structure.js',
+        'backend/src/knowledge/semantics/formationsV3/index.js',
         'backend/private/formationsV3Ext/canonicalLifecycleEngine.js',
         'backend/private/formationsV3Ext/declarativePhaseCatalog.js',
         'backend/private/formationsV3Ext/evaluateExt.js',
@@ -682,4 +698,476 @@ test('SEC-F01..05 & CODE-F03: provenance preservation, B3 stem cross-check, alia
     assert.equal(c57WithStem.primaryLifecycleState, 'FORMATION_TRANSFORMED_BIEN_CACH');
     assert.equal(c57ForgedStem.primaryLifecycleState, 'EXPLICITLY_UNRESOLVED');
     assert.ok(c57ForgedStem.phaseTreeResults.establishment.blocked.some((b) => b.reasonCode === 'BIRTH_STEM_FACT_CONFLICT'));
+});
+
+test('Section 5 Defect 1: resolveAstNodeByLeafPath parses .items[N] before .item so dingfu-02 resolves activeAnchors to tai_bach only', () => {
+    const chart = castWitnessChart({ year: 1970, month: 1, day: 10, hour: 4, gender: 1 }).chart;
+    const dyn = evaluateDynamicFormationLifecycle('dingfu-02', chart);
+    assert.equal(dyn.canonicalLifecycle.primaryLifecycleState, 'FULLY_SATISFIED_THANH_CACH');
+    assert.deepEqual(dyn.anchors, ['menh', 'tai_bach']);
+    assert.deepEqual(dyn.activeAnchors, ['tai_bach']);
+    assert.deepEqual(dyn.matchedStarIds, ['thai_am', 'thai_duong', 'vu_khuc']);
+
+    const batch = evaluateChartFormationLifecycles(chart);
+    const pair = batch.crossFormationAnalysis.coOccurringFormations.find(
+        (p) => p.formations.includes('dingfu-02') && p.formations.includes('dingfu-03'),
+    );
+    assert.ok(pair, 'dingfu-02 and dingfu-03 should co-occur on 1970-01-10 h=4');
+    assert.deepEqual(pair.sharedAnchors, [], 'dingfu-02 active at tai_bach must not falsely share menh with dingfu-03');
+    assert.deepEqual(pair.sharedPalaceBranches, []);
+    assert.equal(pair.tptcLinked, true, 'tai_bach and menh are Tam Hợp (TPTC) linked');
+});
+
+test('Section 5 Defect 2: evaluateSchoolAndVariantOutcomes preserves school MATCH/UNRESOLVED when parent baseEval is NO_MATCH', () => {
+    const chartFeb10 = castWitnessChart({ year: 1970, month: 2, day: 10, hour: 0, gender: 1 }).chart;
+    const feb10 = evaluateDynamicFormationLifecycle('combo_04', chartFeb10);
+    assert.equal(feb10.canonicalLifecycle.primaryLifecycleState, 'NOT_APPLICABLE');
+    assert.equal(feb10.schoolOutcomes.T1_TAN_BIEN.primaryLifecycleState, 'EXPLICITLY_UNRESOLVED');
+    assert.equal(feb10.schoolOutcomes.W1_QUANSHU.primaryLifecycleState, 'EXPLICITLY_UNRESOLVED');
+    assert.equal(feb10.schoolOutcomes.TRUNG_CHAU.primaryLifecycleState, 'NOT_APPLICABLE');
+    assert.equal(feb10.schoolDisagreement.divergesOnChart, true);
+    assert.ok(feb10.schoolDisagreement.reasonCodes.includes('SCHOOL_LIFECYCLE_DIVERGENCE'));
+    assert.equal(feb10.schoolDisagreement.winner, null);
+
+    const chartJan10 = castWitnessChart({ year: 1970, month: 1, day: 10, hour: 0, gender: 1 }).chart;
+    const jan10 = evaluateDynamicFormationLifecycle('combo_04', chartJan10);
+    assert.equal(jan10.canonicalLifecycle.primaryLifecycleState, 'NOT_APPLICABLE');
+    assert.equal(jan10.schoolOutcomes.W1_QUANSHU.primaryLifecycleState, 'EXPLICITLY_UNRESOLVED');
+    assert.equal(jan10.schoolOutcomes.T1_TAN_BIEN.primaryLifecycleState, 'NOT_APPLICABLE');
+    assert.equal(jan10.schoolOutcomes.TRUNG_CHAU.primaryLifecycleState, 'NOT_APPLICABLE');
+    assert.equal(jan10.schoolDisagreement.divergesOnChart, true);
+    assert.ok(jan10.schoolDisagreement.reasonCodes.includes('SCHOOL_LIFECYCLE_DIVERGENCE'));
+    assert.equal(jan10.schoolDisagreement.winner, null);
+});
+
+test('Section 5 Defect 3: signature-level school divergence populates SCHOOL_LIFECYCLE_DIVERGENCE even when primaryLifecycleState matches', () => {
+    const chartJan10 = castWitnessChart({ year: 1970, month: 1, day: 10, hour: 0, gender: 1 }).chart;
+    const res47 = evaluateDynamicFormationLifecycle('combo_47', chartJan10);
+    const states = Object.values(res47.schoolDisagreement.bySchool);
+    assert.ok(states.length >= 2);
+    assert.equal(new Set(states).size, 1, 'all schools share the same primaryLifecycleState on 1970-01-10 h=0');
+    assert.equal(res47.schoolDisagreement.divergesOnChart, true, 'school axis signatures still diverge');
+    assert.ok(
+        res47.schoolDisagreement.reasonCodes.includes('SCHOOL_LIFECYCLE_DIVERGENCE'),
+        'reasonCodes must include SCHOOL_LIFECYCLE_DIVERGENCE when school signatures diverge',
+    );
+    assert.equal(res47.schoolDisagreement.winner, null);
+});
+
+test('Section 5 Defect 4: CO_OCCURRING_OPPOSING_OUTCOMES excludes non-broken PARTIALLY_SATISFIED and EXPLICITLY_UNRESOLVED', () => {
+    // 1. Clean FULLY_SATISFIED (FD-P3-28 at menh Hợi with Tham Lang + Đà La) vs non-broken PARTIALLY_SATISFIED (FD-V12A base-only Tham+Vũ at menh Hợi) -> NO opposing contradiction
+    const synthCleanVsPartial = prepSynthetic({
+        menh: 12,
+        castStarIds: ALL_STAR_IDS,
+        stars: {
+            12: { major: ['Tham Lang', 'Vũ Khúc'], bad: ['Đà La'] },
+        },
+    }).prepared.handle;
+    const partialBatch = evaluateChartFormationLifecycles(synthCleanVsPartial, {
+        formationIds: ['FD-P3-28', 'FD-V12A'],
+    });
+    assert.equal(partialBatch.byDefinitionId['FD-P3-28'].canonicalLifecycle.primaryLifecycleState, 'FULLY_SATISFIED_THANH_CACH');
+    assert.equal(partialBatch.byDefinitionId['FD-V12A'].canonicalLifecycle.primaryLifecycleState, 'PARTIALLY_SATISFIED');
+    assert.equal(partialBatch.byDefinitionId['FD-V12A'].canonicalLifecycle.axes.breaker.matched, false);
+    assert.equal(
+        partialBatch.crossFormationAnalysis.contradictions.some((c) => c.kind === 'CO_OCCURRING_OPPOSING_OUTCOMES'),
+        false,
+        'non-broken PARTIALLY_SATISFIED must not trigger CO_OCCURRING_OPPOSING_OUTCOMES',
+    );
+
+    // 2. EXPLICITLY_UNRESOLVED (FD-V11A has Q-19.5 unresolved breaker; activeStates includes FULLY_SATISFIED + EXPLICITLY_UNRESOLVED)
+    // vs genuine FORMATION_BROKEN_PHA_CACH (combo_04 with Sát Phá Tham + Kình Dương in tam phương) -> NO opposing contradiction
+    const synthUnresolvedVsBroken = prepSynthetic({
+        menh: 3,
+        castStarIds: ALL_STAR_IDS,
+        stars: {
+            3: { major: ['Thất Sát'] },
+            7: { major: ['Phá Quân'], bad: ['Kình Dương'] },
+            9: { major: ['Tử Vi', 'Thiên Phủ'] },
+            11: { major: ['Tham Lang'] },
+        },
+    }).prepared.handle;
+    const unrBatch = evaluateChartFormationLifecycles(synthUnresolvedVsBroken, {
+        formationIds: ['FD-V11A', 'combo_04'],
+    });
+    assert.equal(unrBatch.byDefinitionId['FD-V11A'].canonicalLifecycle.primaryLifecycleState, 'EXPLICITLY_UNRESOLVED');
+    assert.ok(unrBatch.byDefinitionId['FD-V11A'].canonicalLifecycle.activeStates.includes('FULLY_SATISFIED_THANH_CACH'));
+    assert.equal(unrBatch.byFormationId['combo_04'].canonicalLifecycle.primaryLifecycleState, 'FORMATION_BROKEN_PHA_CACH');
+    assert.equal(
+        unrBatch.crossFormationAnalysis.contradictions.some((c) => c.kind === 'CO_OCCURRING_OPPOSING_OUTCOMES'),
+        false,
+        'EXPLICITLY_UNRESOLVED entry must not trigger CO_OCCURRING_OPPOSING_OUTCOMES',
+    );
+
+    // 3. Genuine unbroken FULLY_SATISFIED (FD-P3-28 at menh Hợi with Tham Lang + Đà La) vs genuine FORMATION_BROKEN_PHA_CACH (combo_04) at shared menh Hợi -> MUST emit CO_OCCURRING_OPPOSING_OUTCOMES
+    const synthCleanVsBroken = prepSynthetic({
+        menh: 12,
+        castStarIds: ALL_STAR_IDS,
+        stars: {
+            12: { major: ['Tham Lang'], bad: ['Đà La'] },
+            4: { major: ['Phá Quân'], bad: ['Kình Dương'] },
+            8: { major: ['Thất Sát'] },
+        },
+    }).prepared.handle;
+    const oppBatch = evaluateChartFormationLifecycles(synthCleanVsBroken, {
+        formationIds: ['FD-P3-28', 'combo_04'],
+    });
+    assert.equal(oppBatch.byDefinitionId['FD-P3-28'].canonicalLifecycle.primaryLifecycleState, 'FULLY_SATISFIED_THANH_CACH');
+    assert.equal(oppBatch.byFormationId['combo_04'].canonicalLifecycle.primaryLifecycleState, 'FORMATION_BROKEN_PHA_CACH');
+    const opp = oppBatch.crossFormationAnalysis.contradictions.find((c) => c.kind === 'CO_OCCURRING_OPPOSING_OUTCOMES');
+    assert.ok(opp, 'genuine unbroken satisfaction vs genuine breaker on shared palace must emit CO_OCCURRING_OPPOSING_OUTCOMES');
+    assert.deepEqual(opp.sharedPalaceBranches, [12]);
+    assert.equal(opp.netting, false);
+    assert.equal(opp.winner, null);
+});
+
+test('Section 5 Defect 5: matchedStarIds, sharedPalaceBranches, menhThanCoincidence, sharedStars, tptcLinked, and tuanTrietAffectedFormations', () => {
+    // 1. Check matchedStarIds, sharedPalaceBranches, sharedStars, tptcLinked=false (same branch), and tuanTrietAffectedFormations (Tuần)
+    const baseMenhThan = prepSynthetic({
+        menh: 12,
+        labels: { 12: 'MỆNH / THÂN' },
+        tuan: [12],
+        castStarIds: ALL_STAR_IDS,
+        stars: {
+            12: { major: ['Tham Lang'], bad: ['Đà La'] },
+            4: { major: ['Phá Quân'], bad: ['Kình Dương'] },
+            8: { major: ['Thất Sát'] },
+        },
+    });
+    const mtHandle = prepareFormationChart({
+        chart: baseMenhThan.chart,
+        provenance: { kind: 'SYNTHETIC_PARTIAL', castStarIds: [...ALL_STAR_IDS], markersCast: true },
+    }).handle;
+
+    const batchA = evaluateChartFormationLifecycles(mtHandle, {
+        formationIds: ['FD-P3-28', 'combo_04'],
+    });
+    assert.deepEqual(batchA.byDefinitionId['FD-P3-28'].matchedStarIds, ['da_la', 'tham_lang']);
+    assert.ok(batchA.byFormationId['combo_04'].matchedStarIds.includes('tham_lang'));
+    const pairA = batchA.crossFormationAnalysis.coOccurringFormations[0];
+    assert.ok(pairA);
+    assert.deepEqual(pairA.sharedPalaceBranches, [12]);
+    assert.deepEqual(pairA.sharedStars, ['tham_lang']);
+    assert.equal(pairA.tptcLinked, false, 'same branch diff === 0 is not TPTC {4,6,8}');
+    assert.equal(pairA.menhThanCoincidence, false);
+
+    // Tuần marker observation on branch 12 without altering lifecycle states
+    const tt = batchA.crossFormationAnalysis.tuanTrietAffectedFormations;
+    assert.equal(tt.length, 2);
+    for (const item of tt) {
+        assert.deepEqual(item.markers, ['tuan']);
+        assert.equal(item.effectAuthorized, false);
+        assert.equal(item.blockingContract, 'SP-01');
+        assert.equal(item.netting, false);
+        assert.equal(item.winner, null);
+    }
+
+    // 2. Real Mệnh-Thân đồng cung chart (1970-01-01 h=0): menhThanCoincidence === true & resolved sharedPalaceBranches
+    const realMt = castWitnessChart({ year: 1970, month: 1, day: 1, hour: 0, gender: 1 }).chart;
+    const menhPal = realMt.palaces.find((p) => p.functionId === 'menh');
+    assert.equal(menhPal.isThan, true, '1970-01-01 h=0 must be a Mệnh-Thân đồng cung chart');
+    const mtBatch = evaluateChartFormationLifecycles(realMt, { d3AllTuHoaUnanimousActive: true, ext01ThanActive: true });
+    const mtCoincPairs = mtBatch.crossFormationAnalysis.coOccurringFormations.filter((p) => p.menhThanCoincidence === true);
+    assert.ok(mtCoincPairs.length > 0, 'Mệnh-Thân đồng cung chart must detect menhThanCoincidence pairs');
+    for (const p of mtCoincPairs) {
+        assert.ok(p.sharedPalaceBranches.includes(menhPal.branchId));
+    }
+
+    // 3. Real non-coincident Thân chart (1970-02-09 h=8, Thân cư Tài Bạch at branch 7): combo_15 (activeAnchors:['than']) + combo_30 (menh) -> sharedStars + tptcLinked=true
+    const c15Real = castWitnessChart({ year: 1970, month: 2, day: 9, hour: 8, gender: 1 }).chart;
+    const c15Batch = evaluateChartFormationLifecycles(c15Real, { d3AllTuHoaUnanimousActive: true, ext01ThanActive: true });
+    const pair1530 = c15Batch.crossFormationAnalysis.coOccurringFormations.find(
+        (p) => p.formations.includes('combo_15') && p.formations.includes('combo_30'),
+    );
+    assert.ok(pair1530);
+    assert.deepEqual(pair1530.sharedStars, ['cu_mon', 'thai_duong']);
+    assert.equal(pair1530.tptcLinked, true);
+    assert.equal(pair1530.menhThanCoincidence, false);
+
+    // 4. Triệt marker observation on active anchor palace
+    const trietBase = prepSynthetic({
+        menh: 12,
+        triet: [12],
+        castStarIds: ALL_STAR_IDS,
+        stars: { 12: { major: ['Tham Lang'], bad: ['Đà La'] } },
+    });
+    const trietHandle = prepareFormationChart({
+        chart: trietBase.chart,
+        provenance: { kind: 'SYNTHETIC_PARTIAL', castStarIds: [...ALL_STAR_IDS], markersCast: true },
+    }).handle;
+    const trietBatch = evaluateChartFormationLifecycles(trietHandle, { formationIds: ['FD-P3-28'] });
+    assert.equal(trietBatch.crossFormationAnalysis.tuanTrietAffectedFormations.length, 1);
+    assert.deepEqual(trietBatch.crossFormationAnalysis.tuanTrietAffectedFormations[0].markers, ['triet']);
+    assert.equal(trietBatch.crossFormationAnalysis.tuanTrietAffectedFormations[0].blockingContract, 'SP-01');
+});
+
+test('Section 5 Defect 6: FORMATION_EXCLUSIONS_VARIANT_B_V1 and analyzeFormationSet hardening', () => {
+    assert.equal(FORMATION_EXCLUSIONS_V1.length, 2);
+    assert.equal(FORMATION_EXCLUSIONS_EXT_V2.length, 6);
+    assert.deepEqual(
+        FORMATION_EXCLUSIONS_VARIANT_B_V1.map((r) => r.exclusionId),
+        ['FX-03B', 'FX-04B', 'FX-06B', 'FX-07B'],
+    );
+
+    // Contested school lifecycle + CUU_GIAI_RESTORED support + polarityContrastsWithoutTransformation disruption + duplicate IDs + sharedAnchorOverlaps + Variant B exclusions
+    const lcRescuedContrast = computeSharedLifecycleState({
+        formationId: 'combo_99',
+        definitionId: 'SYN-99',
+        baseStructure: sig(M, { predicateId: 'syn99:base' }),
+        establishment: sig(M, { predicateId: 'syn99:est' }),
+        polarityContrastSignals: ['polarity_contrast_observed'],
+    });
+    const lcRescuedOnly = computeSharedLifecycleState({
+        formationId: 'combo_98',
+        definitionId: 'SYN-98',
+        baseStructure: sig(M, { predicateId: 'syn98:base' }),
+        establishment: sig(N, { predicateId: 'syn98:est' }),
+        breaker: sig(M, { predicateId: 'syn98:brk' }),
+        rescue: sig(M, { predicateId: 'syn98:rsc', targetBreakerIds: ['syn98:brk'] }),
+    });
+    const chartJan10 = castWitnessChart({ year: 1970, month: 1, day: 10, hour: 0, gender: 1 }).chart;
+    const lcSchoolDiv = evaluateDynamicFormationLifecycle('combo_04', chartJan10);
+
+    const analysis = analyzeFormationSet(
+        [
+            { definitionId: 'FD-01', status: 'APPLIES', matchedAnchors: ['menh'], reasonCodes: [] },
+            { definitionId: 'FD-01', status: 'DOES_NOT_APPLY', matchedAnchors: [], reasonCodes: [] }, // duplicate must NOT mask FX-03B
+            { definitionId: 'FD-V55B', status: 'APPLIES', matchedAnchors: ['menh'], reasonCodes: [] },
+            { definitionId: 'FD-P3-28', status: 'APPLIES', matchedAnchors: ['menh'], reasonCodes: [] },
+            { definitionId: 'FD-V12B', status: 'APPLIES', matchedAnchors: ['menh'], reasonCodes: [] },
+        ],
+        { lifecycles: [lcRescuedContrast, lcRescuedOnly, lcSchoolDiv] },
+    );
+
+    assert.equal(analysis.interactions.extendedExclusionChecks.length, 6, 'historical extendedExclusionChecks length preserved');
+    assert.equal(analysis.interactions.variantBExclusionChecks.length, 4);
+    assert.equal(analysis.interactions.variantBExclusionChecks.find((c) => c.exclusionId === 'FX-03B').state, 'VIOLATED');
+    assert.equal(analysis.interactions.variantBExclusionChecks.find((c) => c.exclusionId === 'FX-04B').state, 'VIOLATED');
+    assert.deepEqual(analysis.interactions.duplicateDefinitionIds, ['FD-01']);
+    assert.ok(analysis.interactions.unresolvedConflicts.includes('FD-01'));
+    assert.ok(analysis.interactions.unresolvedConflicts.includes('FD-V55B'));
+    assert.ok(analysis.interactions.unresolvedConflicts.includes('FD-V12B'));
+    assert.ok(analysis.interactions.unresolvedConflicts.includes('W3-DISP-02-COMBO_04'), 'contested school divergence must enter unresolvedConflicts');
+    assert.ok(
+        analysis.interactions.contestedLifecycles.some((c) => c.id === 'W3-DISP-02-COMBO_04' && c.schoolDivergence === true),
+        'school divergence lifecycle must appear in contestedLifecycles',
+    );
+    assert.ok(
+        analysis.interactions.coexistingSupportAndDisruption.some((c) => c.id === 'SYN-99'),
+        'polarityContrastsWithoutTransformation must count as disruption in coexistingSupportAndDisruption',
+    );
+    assert.ok(
+        analysis.interactions.coexistingSupportAndDisruption.some((c) => c.id === 'SYN-98'),
+        'CUU_GIAI_RESTORED must count as support in coexistingSupportAndDisruption',
+    );
+    assert.ok(
+        analysis.interactions.sharedAnchorOverlaps.some(
+            (o) => o.definitions.includes('FD-01') && o.definitions.includes('FD-V55B') && o.sharedAnchors.includes('menh'),
+        ),
+        'sharedAnchorOverlaps must detect shared anchors across simultaneousQualifying',
+    );
+    assert.equal(analysis.precedence, 'NONE');
+    assert.equal(analysis.netting, false);
+
+    // lifecycleEngine also enforces FX-03B/FX-06B when FD-V55B is evaluated
+    const synthFx06B = prepSynthetic({
+        menh: 7,
+        castStarIds: ALL_STAR_IDS,
+        stars: { 7: { major: ['Thái Dương'] } },
+    }).prepared.handle;
+    // Valid Ngọ Thái Dương chart: FD-V55B base is active while FD-02 (Vô Chính Diệu) is NOT_APPLICABLE -> FX-06B stays CONSISTENT (no false violation)
+    const fx06BValidRes = evaluateChartFormationLifecycles(synthFx06B, { formationIds: ['FD-02', 'FD-V55B'] });
+    assert.equal(fx06BValidRes.byDefinitionId['FD-02'].canonicalLifecycle.primaryLifecycleState, 'NOT_APPLICABLE');
+    assert.equal(fx06BValidRes.byDefinitionId['FD-V55B'].canonicalLifecycle.axes.baseStructure.satisfied, true);
+    assert.equal(fx06BValidRes.crossFormationAnalysis.exclusionConflicts.length, 0, 'valid Ngọ chart must not falsely violate FX-06B');
+    // Impossible dual-positive set in analyzeFormationSet: FD-02 + FD-V55B -> FX-06B VIOLATED, W3-PURE-05-DINGGUI-18 + FD-V12B -> FX-07B VIOLATED
+    const fx06B07BSet = analyzeFormationSet([
+        { definitionId: 'FD-02', status: 'APPLIES', matchedAnchors: ['menh'], reasonCodes: [] },
+        { definitionId: 'FD-V55B', status: 'APPLIES', matchedAnchors: ['menh'], reasonCodes: [] },
+        { definitionId: 'W3-PURE-05-DINGGUI-18', status: 'APPLIES', matchedAnchors: ['menh'], reasonCodes: [] },
+        { definitionId: 'FD-V12B', status: 'APPLIES', matchedAnchors: ['menh'], reasonCodes: [] },
+    ]);
+    assert.equal(fx06B07BSet.interactions.variantBExclusionChecks.find((c) => c.exclusionId === 'FX-06B').state, 'VIOLATED');
+    assert.equal(fx06B07BSet.interactions.variantBExclusionChecks.find((c) => c.exclusionId === 'FX-07B').state, 'VIOLATED');
+    assert.ok(fx06B07BSet.interactions.unresolvedConflicts.includes('FD-02'));
+    assert.ok(fx06B07BSet.interactions.unresolvedConflicts.includes('FD-V55B'));
+    assert.ok(fx06B07BSet.interactions.unresolvedConflicts.includes('W3-PURE-05-DINGGUI-18'));
+    assert.ok(fx06B07BSet.interactions.unresolvedConflicts.includes('FD-V12B'));
+    // Construct impossible dual-base fixture: FD-01 (requires Dần/Thân + Tử/Phủ) vs FD-V55B (base requires Thái Dương at Mệnh)
+    // On menh=3 with Tử Vi, Thiên Phủ, Thái Dương: FD-01 base is satisfied AND FD-V55B base (Thái Dương at menh) is satisfied -> FX-03B violated!
+    const synthFx03B = prepSynthetic({
+        menh: 3,
+        stars: { 3: { major: ['Tử Vi', 'Thiên Phủ', 'Thái Dương'] } },
+    }).prepared.handle;
+    const fx03BRes = evaluateChartFormationLifecycles(synthFx03B, { formationIds: ['FD-01', 'FD-V55B'] });
+    assert.ok(
+        fx03BRes.crossFormationAnalysis.exclusionConflicts.some((c) => c.exclusionId === 'FX-03B' && c.state === 'VIOLATED'),
+        'evaluateChartFormationLifecycles must enforce FX-03B for Variant B FD-V55B',
+    );
+});
+
+test('Section 5 Review Fixes F-01..F-03: canonicalDefDigest hostile inputs, combo_04 baseEval=M school parity, and markersKnown gate', () => {
+    // F-01: canonicalDefDigest across definitions.js, d2FormationAuthority.js, and v3Execution.js
+    const digestFns = [
+        ['definitions.js', canonicalDefDigest],
+        ['d2FormationAuthority.js', authorityCanonicalDefDigest],
+        ['v3Execution.js', v3ExecutionCanonicalDefDigest],
+    ];
+    let traps = 0;
+
+    // 1. Top-level revoked Proxy must return null (not throw TypeError in Array.isArray)
+    const revocable = Proxy.revocable({ definitionId: 'REV' }, {
+        get() { traps += 1; return 'x'; },
+    });
+    revocable.revoke();
+
+    // 2. Callable Proxy (top-level and nested)
+    const callableProxy = new Proxy(() => {}, {
+        get() { traps += 1; return 'x'; },
+        ownKeys() { traps += 1; return []; },
+    });
+    const nestedCallable = { definitionId: 'FN-P', nested: callableProxy };
+
+    // 3. Function with toJSON getter (top-level and nested)
+    const fnWithToJson = () => {};
+    Object.defineProperty(fnWithToJson, 'toJSON', {
+        enumerable: true,
+        get() { traps += 1; return () => ({ forged: true }); },
+    });
+    const nestedFnToJson = { definitionId: 'FN-J', nested: fnWithToJson };
+
+    // 4. Array with Proxy prototype
+    const arrWithProxyProto = [1, 2];
+    Object.setPrototypeOf(arrWithProxyProto, new Proxy(Array.prototype, {
+        get() { traps += 1; return undefined; },
+    }));
+    const nestedProxyProtoArr = { definitionId: 'ARR-P', nested: arrWithProxyProto };
+
+    // 5. Non-plain built-ins (Date, Map)
+    const dateHostile = { definitionId: 'DATE', d: new Date('2026-01-01T00:00:00Z') };
+    const mapHostile = { definitionId: 'MAP', m: new Map([['a', 1]]) };
+
+    // 6. Own __proto__ key and symbol key
+    const ownProtoHostile = JSON.parse('{"definitionId":"PROTO","__proto__":{"polluted":true}}');
+    const symHostile = { definitionId: 'SYM', [Symbol('s')]: 1 };
+
+    // 7. Excessive nesting depth (> 32), BigInt, Symbol value, and sparse huge-length array (SEC-01)
+    let deepHostile = { leaf: 1 };
+    for (let i = 0; i < 40; i += 1) deepHostile = { next: deepHostile };
+    const bigIntHostile = { a: 1n };
+    const symValHostile = { a: Symbol('x') };
+    const sparseArrHostile = (() => { const a = []; a.length = 100000; return { a }; })();
+
+    const hostileCases = [
+        ['revokedProxy', revocable.proxy],
+        ['callableProxy', callableProxy],
+        ['nestedCallable', nestedCallable],
+        ['fnWithToJson', fnWithToJson],
+        ['nestedFnToJson', nestedFnToJson],
+        ['nestedProxyProtoArr', nestedProxyProtoArr],
+        ['dateHostile', dateHostile],
+        ['mapHostile', mapHostile],
+        ['ownProtoHostile', ownProtoHostile],
+        ['symHostile', symHostile],
+        ['deepHostile', deepHostile],
+        ['bigIntHostile', bigIntHostile],
+        ['symValHostile', symValHostile],
+        ['sparseArrHostile', sparseArrHostile],
+    ];
+
+    const dingpinDef = FORMATION_DEFINITIONS_W1_EXT_33.find((d) => d.definitionId === 'W3-GATED-09-DINGPIN-08');
+    for (const [label, fn] of digestFns) {
+        assert.equal(fn(dingpinDef), dingpinDef.definitionDigestV1, `${label} must still digest valid dingpin-08`);
+        for (const [caseName, payload] of hostileCases) {
+            assert.equal(fn(payload), null, `${label} must fail closed (null) on ${caseName}`);
+        }
+    }
+
+    // SEC-03 & SEC-04: hostile Proxy definition & non-string definitionDigestV1 across d2FormationAuthority entry points
+    const hostileAuthorityProxy = new Proxy({ definitionId: 'FD-V07A', usage: 'source_bound' }, {
+        get() { traps += 1; return 'forged'; },
+        ownKeys() { traps += 1; return ['definitionId']; },
+    });
+    assert.equal(isD2P3Tier1Allowed(hostileAuthorityProxy), false);
+    assert.equal(isScope006CapabilityAuthorized('MDC-SCOPE006-FORM/2#S6-D3-NATAL', hostileAuthorityProxy), false);
+    const gatePolicyProxy = evaluateScope006GatePolicy({ definition: hostileAuthorityProxy });
+    assert.equal(gatePolicyProxy.authorized, false);
+    assert.ok(gatePolicyProxy.failClosedReasons.includes('DEFINITION_INVALID'));
+    const authGatesProxy = evaluateScope006AuthorityGates({ definition: hostileAuthorityProxy });
+    assert.equal(authGatesProxy.authorized, false);
+    assert.ok(authGatesProxy.failClosedReasons.includes('DEFINITION_INVALID'));
+    const eligProxy = d2UnitEligibility({ definition: hostileAuthorityProxy, evidenceState: 'COMPLETE' });
+    assert.equal(eligProxy.eligibleForUnit, false);
+    assert.ok(eligProxy.reasons.includes('DEFINITION_DIGEST_INVALID'));
+
+    const nonStringDigestDef = { ...dingpinDef, definitionDigestV1: 123 };
+    const eligNonString = d2UnitEligibility({ definition: nonStringDigestDef, evidenceState: 'COMPLETE' });
+    assert.equal(eligNonString.eligibleForUnit, false);
+    assert.ok(eligNonString.reasons.includes('EMBEDDED_DEFINITION_DIGEST_MISMATCH'));
+
+    assert.equal(traps, 0, 'zero Proxy/accessor traps may fire across all hostile digest & authority inputs');
+
+    // SEC-06 & SEC-07: sparse formationIds array fails closed; non-array exclusions in analyzeFormationSet does not throw
+    const sparseFormationIds = ['combo_01', , 'combo_02']; // eslint-disable-line no-sparse-arrays
+    const sparseChart = castWitnessChart({ year: 1970, month: 1, day: 10, hour: 4, gender: 1 }).chart;
+    const sparseRes = evaluateChartFormationLifecycles(sparseChart, { formationIds: sparseFormationIds });
+    assert.equal(sparseRes.ok, false);
+    assert.ok(sparseRes.reasonCodes.includes('INVALID_FORMATION_IDS'));
+    const nonArrExcl = analyzeFormationSet([], { exclusions: null });
+    assert.deepEqual(nonArrExcl.exclusionChecks, []);
+
+    // F-02: combo_04 with baseEval=M, estRes=U, breaker=M -> schoolOutcomes.W1_QUANSHU matches canonicalLifecycle (FORMATION_BROKEN_PHA_CACH, base=true, brk=true)
+    const synthCombo04Broken = prepSynthetic({
+        menh: 12,
+        castStarIds: ALL_STAR_IDS,
+        stars: {
+            12: { major: ['Tham Lang'] },
+            4: { major: ['Phá Quân'], bad: ['Kình Dương'] },
+            8: { major: ['Thất Sát'] },
+        },
+    }).prepared.handle;
+    const c04Res = evaluateDynamicFormationLifecycle('combo_04', synthCombo04Broken);
+    assert.equal(c04Res.canonicalLifecycle.primaryLifecycleState, 'FORMATION_BROKEN_PHA_CACH');
+    assert.equal(c04Res.canonicalLifecycle.axes.baseStructure.satisfied, true);
+    assert.equal(c04Res.canonicalLifecycle.axes.breaker.matched, true);
+    assert.equal(c04Res.schoolOutcomes.W1_QUANSHU.primaryLifecycleState, 'FORMATION_BROKEN_PHA_CACH');
+    assert.equal(c04Res.schoolOutcomes.W1_QUANSHU.axes.baseStructure.satisfied, true);
+    assert.equal(c04Res.schoolOutcomes.W1_QUANSHU.axes.breaker.matched, true);
+
+    // F-03: SYNTHETIC_PARTIAL without markersCast: true (markersKnown === false) must NOT populate tuanTrietAffectedFormations
+    const unmarkedSynth = prepSynthetic({
+        menh: 12,
+        tuan: [12],
+        triet: [12],
+        castStarIds: ALL_STAR_IDS,
+        stars: { 12: { major: ['Tham Lang'], bad: ['Đà La'] } },
+    }).prepared.handle; // prepSynthetic does not set markersCast: true -> markersKnown === false
+    const unmarkedBatch = evaluateChartFormationLifecycles(unmarkedSynth, { formationIds: ['FD-P3-28'] });
+    assert.deepEqual(
+        unmarkedBatch.crossFormationAnalysis.tuanTrietAffectedFormations,
+        [],
+        'markersKnown === false handle must not emit tuanTrietAffectedFormations observations',
+    );
+});
+
+test('Section 5 Defect 7: includeVariants: true appends all 10 CONFLICT_VARIANT_B_PHASE_SPECS with zero self-overlap', () => {
+    const chart = castWitnessChart({ year: 1970, month: 1, day: 10, hour: 4, gender: 1 }).chart;
+    const defaultBatch = evaluateChartFormationLifecycles(chart);
+    assert.equal(defaultBatch.totalSpecsEvaluated, 86);
+    assert.equal(defaultBatch.duplicateInputCount, 0);
+
+    const varBatch = evaluateChartFormationLifecycles(chart, { includeVariants: true });
+    assert.equal(varBatch.totalInputCount, 96);
+    assert.equal(varBatch.totalSpecsEvaluated, 96);
+    assert.equal(varBatch.duplicateInputCount, 0);
+    for (const spec of CONFLICT_VARIANT_B_PHASE_SPECS) {
+        assert.ok(varBatch.byDefinitionId[spec.definitionId], `missing Variant B ${spec.definitionId}`);
+    }
+    for (const pair of varBatch.crossFormationAnalysis.coOccurringFormations) {
+        assert.notEqual(
+            pair.formations[0],
+            pair.formations[1],
+            `Variant A/B of same formation ${pair.formations[0]} must never self-overlap in coOccurringFormations`,
+        );
+    }
 });

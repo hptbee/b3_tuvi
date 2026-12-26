@@ -25,7 +25,7 @@ import {
     FORMATION_LIFECYCLE_METADATA_W1_7,
 } from './formationLifecycleMetadata.js';
 import { M, N, U, kleeneOr } from './status.js';
-import { FORMATION_EXCLUSIONS_V1, FORMATION_EXCLUSIONS_EXT_V2 } from './structure.js';
+import { FORMATION_EXCLUSIONS_V1, FORMATION_EXCLUSIONS_EXT_V2, FORMATION_EXCLUSIONS_VARIANT_B_V1 } from './structure.js';
 
 const deepFreeze = (value, seen = new WeakSet()) => {
     if (value !== null && typeof value === 'object' && !seen.has(value)) {
@@ -3355,8 +3355,17 @@ function validateLifecycleEvalInputs(chartOrHandle, options, requireChart = true
             return { ok: false, reasonCode: 'QUARANTINED_SCHOOL_PROFILE_REJECTED' };
         }
         if (options.formationIds !== undefined) {
-            if (!Array.isArray(options.formationIds) || options.formationIds.some((id) => typeof id !== 'string' || id.length === 0 || FORBIDDEN_PROTO_KEYS.has(id))) {
+            if (!Array.isArray(options.formationIds)) {
                 return { ok: false, reasonCode: 'INVALID_FORMATION_IDS' };
+            }
+            for (let i = 0; i < options.formationIds.length; i += 1) {
+                if (!Object.hasOwn(options.formationIds, i)) {
+                    return { ok: false, reasonCode: 'INVALID_FORMATION_IDS' };
+                }
+                const id = options.formationIds[i];
+                if (typeof id !== 'string' || id.length === 0 || FORBIDDEN_PROTO_KEYS.has(id)) {
+                    return { ok: false, reasonCode: 'INVALID_FORMATION_IDS' };
+                }
             }
         }
     }
@@ -3465,7 +3474,7 @@ function evaluateSchoolAndVariantOutcomes(spec, chartOrHandle, safeOptions, extC
                 definitionId: spec.definitionId,
                 name: spec.name,
                 school: schoolId,
-                baseStructure: toLifecycleSignal(baseEval),
+                baseStructure: baseEval?.status === M ? toLifecycleSignal(baseEval) : estSignal,
                 establishment: estSignal,
                 reinforcement: toLifecycleSignal(reinfEval),
                 breaker: schoolBreakerSignal,
@@ -3654,8 +3663,8 @@ function evaluateSchoolAndVariantOutcomes(spec, chartOrHandle, safeOptions, extC
     );
     const hasDisputedProfiles = Boolean(DISPUTED_EXT_BY_ID.get(spec.formationId)) || Object.keys(variantOutcomes).length > 1;
     const disagreementReasons = [];
-    if (uniqueSchoolStates.length > 1) disagreementReasons.push('SCHOOL_LIFECYCLE_DIVERGENCE');
-    if (uniqueVariantStates.length > 1) disagreementReasons.push('CONFLICT_VARIANT_DIVERGENCE');
+    if (uniqueSchoolStates.length > 1 || uniqueSchoolSignatures.size > 1) disagreementReasons.push('SCHOOL_LIFECYCLE_DIVERGENCE');
+    if (uniqueVariantStates.length > 1 || uniqueVariantSignatures.size > 1) disagreementReasons.push('CONFLICT_VARIANT_DIVERGENCE');
     if (hasDisputedProfiles && !divergesOnChart) disagreementReasons.push('CONFLICT_HOLD_UNDECIDED');
 
     const schoolDisagreement = {
@@ -3703,7 +3712,9 @@ function resolveAstNodeByLeafPath(ast, leafPath) {
     const cleanPath = leafPath.replace(/[:@].*$/, '');
     if (cleanPath === '$') return ast;
     let cur = ast;
-    const tokens = cleanPath.slice(1).match(/\.item|\.items\[\d+\]/g) ?? [];
+    const suffix = cleanPath.slice(1);
+    const tokens = suffix.match(/\.items\[\d+\]|\.item/g) ?? [];
+    if (tokens.join('') !== suffix) return null;
     for (const tok of tokens) {
         if (!cur || typeof cur !== 'object') return null;
         if (tok === '.item') {
@@ -3754,6 +3765,23 @@ function extractActiveAnchors(spec, baseEval, estEval, chartOrHandle) {
     const filtered = staticAnchors.filter((anc) => matchedTargets.has(anc));
     if (filtered.length > 0) return filtered;
     return uniqueOrdered([...matchedTargets]);
+}
+
+function extractMatchedStarIds(baseEval, estEval) {
+    const ids = [];
+    for (const ev of [estEval, baseEval]) {
+        if (!ev || ev.status !== M || !Array.isArray(ev.matched)) continue;
+        for (const fact of ev.matched) {
+            if (!fact || typeof fact !== 'object') continue;
+            if (typeof fact.starId === 'string' && fact.starId.length > 0) ids.push(fact.starId);
+            if (Array.isArray(fact.starIds)) {
+                for (const s of fact.starIds) {
+                    if (typeof s === 'string' && s.length > 0) ids.push(s);
+                }
+            }
+        }
+    }
+    return uniqueSorted(ids);
 }
 
 function evaluateDynamicFormationLifecycleInternal(spec, chartOrHandle, safeOptions, extCtx) {
@@ -3874,6 +3902,7 @@ function evaluateDynamicFormationLifecycleInternal(spec, chartOrHandle, safeOpti
         : null;
 
     const activeAnchors = extractActiveAnchors(spec, baseEval, estEval, chartOrHandle);
+    const matchedStarIds = extractMatchedStarIds(baseEval, estEval);
 
     return deepFreeze({
         schema: SHARED_LIFECYCLE_ENGINE_SCHEMA,
@@ -3884,6 +3913,7 @@ function evaluateDynamicFormationLifecycleInternal(spec, chartOrHandle, safeOpti
         name: spec.name,
         anchors: spec.anchors ?? [],
         activeAnchors,
+        matchedStarIds,
         canonicalLifecycle,
         explainability,
         schoolOutcomes: multiSchool.schoolOutcomes,
@@ -3915,6 +3945,7 @@ function buildFailClosedDynamicLifecycle(idOrFormationId, reasonCode, authStatus
         name: null,
         anchors: [],
         activeAnchors: [],
+        matchedStarIds: [],
         canonicalLifecycle: fallback,
         explainability: {
             baseFormation: fid,
@@ -4015,6 +4046,7 @@ export function evaluateChartFormationLifecycles(chartOrHandle, options = {}) {
             coOccurringFormations: [],
             exclusionConflicts: [],
             contradictions: [],
+            tuanTrietAffectedFormations: [],
             blockedOperands: [],
             reasonCodes: [reasonCode],
         },
@@ -4040,12 +4072,15 @@ export function evaluateChartFormationLifecycles(chartOrHandle, options = {}) {
     }
     const safeOptions = validation.safeOptions;
     const extCtx = resolveExtAstContext(chartOrHandle, safeOptions);
-    if (extCtx && extCtx.ok === false && extCtx.kind === 'chart') {
+    if (extCtx && extCtx.ok === false && extCtx.kind !== 'calendar') {
         return failChart(extCtx.reasonCode ?? 'INVALID_CHART_INPUT');
     }
 
     const requestedIds = Array.isArray(safeOptions.formationIds) ? safeOptions.formationIds : null;
-    const totalInputCount = requestedIds ? requestedIds.length : SHARED_DECLARATIVE_PHASE_SPECS.length;
+    const includeVariants = requestedIds === null && safeOptions.includeVariants === true;
+    const totalInputCount = requestedIds
+        ? requestedIds.length
+        : (SHARED_DECLARATIVE_PHASE_SPECS.length + (includeVariants ? CONFLICT_VARIANT_B_PHASE_SPECS.length : 0));
     // Aliases point to the same trusted spec object. A separate unknown-ID
     // index keeps unrecognized strings out of the known-identity namespace.
     const dedupSpecs = new Set();
@@ -4059,6 +4094,9 @@ export function evaluateChartFormationLifecycles(chartOrHandle, options = {}) {
         }
     } else {
         for (const spec of SHARED_DECLARATIVE_PHASE_SPECS) dedupSpecs.add(spec);
+        if (includeVariants) {
+            for (const spec of CONFLICT_VARIANT_B_PHASE_SPECS) dedupSpecs.add(spec);
+        }
     }
 
     const sortedSpecs = [...dedupSpecs]
@@ -4161,7 +4199,7 @@ export function evaluateChartFormationLifecycles(chartOrHandle, options = {}) {
         )
     );
     const exclusionConflicts = [];
-    for (const rule of [...FORMATION_EXCLUSIONS_V1, ...FORMATION_EXCLUSIONS_EXT_V2]) {
+    for (const rule of [...FORMATION_EXCLUSIONS_V1, ...FORMATION_EXCLUSIONS_EXT_V2, ...FORMATION_EXCLUSIONS_VARIANT_B_V1]) {
         const left = byDefinitionId[rule.left];
         const right = byDefinitionId[rule.right];
         if (!left || !right) continue;
@@ -4190,6 +4228,47 @@ export function evaluateChartFormationLifecycles(chartOrHandle, options = {}) {
         }
     }
 
+    const chartObj = formationChartRecord(evalChart)?.chart
+        ?? (evalChart && typeof evalChart === 'object' && Array.isArray(evalChart.palaces) ? evalChart : null);
+    const branchByFunctionId = new Map();
+    const palaceByBranchId = new Map();
+    if (Array.isArray(chartObj?.palaces)) {
+        for (const p of chartObj.palaces) {
+            const b = Number(p?.branchId);
+            if (!Number.isInteger(b) || b < 1 || b > 12) continue;
+            palaceByBranchId.set(b, p);
+            if (typeof p.functionId === 'string' && p.functionId.length > 0) {
+                branchByFunctionId.set(p.functionId, b);
+            }
+            if (p.isThan === true) {
+                branchByFunctionId.set('than', b);
+            }
+        }
+    }
+    const resolveAnchorBranches = (anchorIds) => {
+        const branches = [];
+        for (const anc of anchorIds) {
+            const b = branchByFunctionId.get(anc);
+            if (Number.isInteger(b)) branches.push(b);
+        }
+        return [...new Set(branches)].sort((x, y) => x - y);
+    };
+    const menhBranch = branchByFunctionId.get('menh') ?? null;
+    const thanBranch = branchByFunctionId.get('than') ?? null;
+
+    const isUnbrokenSatisfied = (entry) => {
+        const lc = entry.canonicalLifecycle;
+        return lc.activeStates.includes('FULLY_SATISFIED_THANH_CACH')
+            && !lc.activeStates.includes('FORMATION_BROKEN_PHA_CACH')
+            && !lc.activeStates.includes('EXPLICITLY_UNRESOLVED')
+            && (lc.preservedEvidence?.adverseSignalsWithoutBreaker?.length ?? 0) === 0;
+    };
+    const isGenuinelyDisrupted = (entry) => {
+        const lc = entry.canonicalLifecycle;
+        return lc.activeStates.includes('FORMATION_BROKEN_PHA_CACH')
+            || (lc.preservedEvidence?.adverseSignalsWithoutBreaker?.length ?? 0) > 0;
+    };
+
     const coOccurringFormations = [];
     for (let i = 0; i < activeEntries.length; i += 1) {
         for (let j = i + 1; j < activeEntries.length; j += 1) {
@@ -4208,34 +4287,103 @@ export function evaluateChartFormationLifecycles(chartOrHandle, options = {}) {
             const anchorsA = (a.activeAnchors?.length ?? 0) > 0 ? a.activeAnchors : (a.anchors ?? []);
             const anchorsB = (b.activeAnchors?.length ?? 0) > 0 ? b.activeAnchors : (b.anchors ?? []);
             const sharedAnchors = anchorsA.filter((anc) => anchorsB.includes(anc));
+            const branchesA = resolveAnchorBranches(anchorsA);
+            const branchesB = resolveAnchorBranches(anchorsB);
+            const branchesBSet = new Set(branchesB);
+            const sharedPalaceBranches = branchesA.filter((br) => branchesBSet.has(br));
+            const menhThanCoincidence = Boolean(
+                menhBranch !== null
+                && thanBranch !== null
+                && menhBranch === thanBranch
+                && (
+                    (anchorsA.includes('menh') && anchorsB.includes('than'))
+                    || (anchorsA.includes('than') && anchorsB.includes('menh'))
+                )
+            );
+            const starsA = Array.isArray(a.matchedStarIds) ? a.matchedStarIds : [];
+            const starsBSet = new Set(Array.isArray(b.matchedStarIds) ? b.matchedStarIds : []);
+            const sharedStars = starsA.filter((starId) => starsBSet.has(starId));
+            let tptcLinked = false;
+            for (const bA of branchesA) {
+                for (const bB of branchesB) {
+                    const diff = (bA - bB + 12) % 12;
+                    if (diff === 4 || diff === 6 || diff === 8) {
+                        tptcLinked = true;
+                        break;
+                    }
+                }
+                if (tptcLinked) break;
+            }
             coOccurringFormations.push({
                 formations: [a.formationId, b.formationId],
                 definitions,
                 sharedAnchors,
+                sharedPalaceBranches,
+                menhThanCoincidence,
+                sharedStars,
+                tptcLinked,
                 states,
                 statesByDefinitionId,
                 netting: false,
                 winner: null,
             });
-            if (sharedAnchors.length > 0) {
-                const aSat = a.canonicalLifecycle.activeStates.includes('FULLY_SATISFIED_THANH_CACH');
-                const bSat = b.canonicalLifecycle.activeStates.includes('FULLY_SATISFIED_THANH_CACH');
-                const aDisrupt = a.canonicalLifecycle.activeStates.includes('FORMATION_BROKEN_PHA_CACH')
-                    || a.canonicalLifecycle.primaryLifecycleState === 'PARTIALLY_SATISFIED';
-                const bDisrupt = b.canonicalLifecycle.activeStates.includes('FORMATION_BROKEN_PHA_CACH')
-                    || b.canonicalLifecycle.primaryLifecycleState === 'PARTIALLY_SATISFIED';
+            if (sharedAnchors.length > 0 || sharedPalaceBranches.length > 0) {
+                const aSat = isUnbrokenSatisfied(a);
+                const bSat = isUnbrokenSatisfied(b);
+                const aDisrupt = isGenuinelyDisrupted(a);
+                const bDisrupt = isGenuinelyDisrupted(b);
                 if ((aSat && bDisrupt) || (bSat && aDisrupt)) {
                     contradictions.push({
                         kind: 'CO_OCCURRING_OPPOSING_OUTCOMES',
                         formations: [a.formationId, b.formationId],
                         definitions,
                         sharedAnchors,
+                        sharedPalaceBranches,
                         states,
                         statesByDefinitionId,
                         winner: null,
                         netting: false,
                     });
                 }
+            }
+        }
+    }
+
+    const tuanTrietAffectedFormations = [];
+    if (formationChartRecord(evalChart)?.markersKnown === true) {
+        for (const entry of activeEntries) {
+            const effAnchors = (entry.activeAnchors?.length ?? 0) > 0 ? entry.activeAnchors : (entry.anchors ?? []);
+            const branches = resolveAnchorBranches(effAnchors);
+            const affectedPalaces = [];
+            const markers = [];
+            for (const b of branches) {
+                const pal = palaceByBranchId.get(b);
+                if (!pal) continue;
+                const palMarkers = [];
+                if (pal.isTuan === true) palMarkers.push('tuan');
+                if (pal.isTriet === true) palMarkers.push('triet');
+                if (palMarkers.length > 0) {
+                    affectedPalaces.push({
+                        branchId: b,
+                        functionId: pal.functionId ?? null,
+                        isThan: pal.isThan === true,
+                        markers: palMarkers,
+                    });
+                    markers.push(...palMarkers);
+                }
+            }
+            if (affectedPalaces.length > 0) {
+                tuanTrietAffectedFormations.push({
+                    formationId: entry.formationId,
+                    definitionId: entry.definitionId,
+                    primaryLifecycleState: entry.canonicalLifecycle.primaryLifecycleState,
+                    markers: uniqueOrdered(markers),
+                    affectedPalaces,
+                    effectAuthorized: false,
+                    blockingContract: 'SP-01',
+                    netting: false,
+                    winner: null,
+                });
             }
         }
     }
@@ -4269,6 +4417,7 @@ export function evaluateChartFormationLifecycles(chartOrHandle, options = {}) {
             coOccurringFormations,
             exclusionConflicts,
             contradictions,
+            tuanTrietAffectedFormations,
             blockedOperands: uniqueSorted(allBlockedOperands),
             reasonCodes: uniqueOrdered(allReasonCodes),
         },
