@@ -46,4 +46,35 @@ test('rejects forged historical evidence, privacy hits and substantive live drif
     const invalidDigest = structuredClone(live);
     invalidDigest.reportDigest = '0'.repeat(64);
     assert.equal(verifyLiveSuccessor(historical, refreshed, invalidDigest).liveDigestValid, false);
+
+    // Negative substantive control: changing synthesisDigest must fail substantiveParity.
+    const synthDrift = structuredClone(live);
+    synthDrift.cases[1].synthesisDigest = 'a'.repeat(64);
+    const synthResult = verifyLiveSuccessor(historical, refreshed, signed(synthDrift));
+    assert.equal(synthResult.substantiveParity, false);
+    assert.equal(synthResult.passed, false);
+
+    // Negative shape control: non-hex bridgeDigest must fail liveDigestShapesValid.
+    const badBridge = structuredClone(live);
+    badBridge.cases[1].bridgeDigest = 'not-a-hex-digest';
+    const badBridgeResult = verifyLiveSuccessor(historical, refreshed, signed(badBridge));
+    assert.equal(badBridgeResult.liveDigestShapesValid, false);
+    assert.equal(badBridgeResult.passed, false);
+});
+
+test('decouples legitimate backend/src fingerprintM6Software() drift while preserving substantive parity', () => {
+    const simulated = structuredClone(live);
+    simulated.staticIsolation.scannedBackendSrcFileCount += 1;
+    simulated.cohortAuditDigest = '1'.repeat(64);
+    simulated.unifiedEvidenceV2CrossCheck.resultDigest = '2'.repeat(64);
+    for (let i = 0; i < simulated.cases.length; i += 1) {
+        simulated.cases[i].auditDigest = '3'.repeat(64);
+        simulated.cases[i].bridgeDigest = '4'.repeat(64);
+    }
+    const result = verifyLiveSuccessor(historical, refreshed, signed(simulated));
+    assert.equal(result.liveDigestValid, true);
+    assert.equal(result.liveIsolationPassed, true);
+    assert.equal(result.liveDigestShapesValid, true);
+    assert.equal(result.substantiveParity, true);
+    assert.equal(result.passed, true);
 });

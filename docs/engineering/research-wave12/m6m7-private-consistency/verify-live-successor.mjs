@@ -18,8 +18,10 @@ export function reportDigest(report) {
     return crypto.createHash('sha256').update(JSON.stringify(canonical(body)), 'utf8').digest('hex');
 }
 
+const HEX64 = /^[0-9a-f]{64}$/u;
+
 // The original PR #986 snapshot and refreshed report are authenticated separately.
-// Live comparison excludes only the frontend file count and its enclosing digest.
+// Live comparison excludes only the file scan counts and fingerprintM6Software()-derived digests (plus enclosing reportDigest).
 // Neither object is modified, and no historical digest is attributed to the live report.
 export function verifyLiveSuccessor(historical, refreshed, live) {
     const historicalAuthentic = historical?.reportDigest === HISTORICAL_DIGEST
@@ -31,24 +33,52 @@ export function verifyLiveSuccessor(historical, refreshed, live) {
     const liveIsolationPassed = scan?.staticIsolationPassed === true
         && Array.isArray(scan.privateImportOrAuditorRefHits) && scan.privateImportOrAuditorRefHits.length === 0
         && Array.isArray(scan.auditorBannedPatternHits) && scan.auditorBannedPatternHits.length === 0
-        && Number.isSafeInteger(scan.scannedFrontendSrcFileCount) && scan.scannedFrontendSrcFileCount > 0;
+        && Number.isSafeInteger(scan.scannedFrontendSrcFileCount) && scan.scannedFrontendSrcFileCount > 0
+        && Number.isSafeInteger(scan.scannedBackendSrcFileCount) && scan.scannedBackendSrcFileCount > 0;
+    const liveDigestShapesValid = HEX64.test(live?.cohortAuditDigest ?? '')
+        && HEX64.test(live?.unifiedEvidenceV2CrossCheck?.resultDigest ?? '')
+        && Array.isArray(live?.cases)
+        && live.cases.every(c => HEX64.test(c?.auditDigest ?? '') && HEX64.test(c?.bridgeDigest ?? ''));
     const comparable = report => {
-        const { reportDigest: ignored, staticIsolation, ...rest } = report;
-        const { scannedFrontendSrcFileCount: count, ...isolation } = staticIsolation ?? {};
-        return { ...rest, staticIsolation: isolation };
+        const {
+            reportDigest: _reportDigest,
+            cohortAuditDigest: _cohortAuditDigest,
+            staticIsolation,
+            unifiedEvidenceV2CrossCheck,
+            cases,
+            ...rest
+        } = report;
+        const {
+            scannedFrontendSrcFileCount: _frontendCount,
+            scannedBackendSrcFileCount: _backendCount,
+            ...isolation
+        } = staticIsolation ?? {};
+        const {
+            resultDigest: _resultDigest,
+            ...crossCheck
+        } = unifiedEvidenceV2CrossCheck ?? {};
+        const comparableCases = Array.isArray(cases)
+            ? cases.map(({ auditDigest: _auditDigest, bridgeDigest: _bridgeDigest, ...caseRest }) => caseRest)
+            : cases;
+        return {
+            ...rest,
+            staticIsolation: isolation,
+            unifiedEvidenceV2CrossCheck: crossCheck,
+            cases: comparableCases,
+        };
     };
     const substantiveParity = refreshedAuthentic && liveDigestValid
         && isDeepStrictEqual(comparable(refreshed), comparable(live));
     return {
         schema: 'b3.wave12-live-successor-verification/2',
-        historicalAuthentic, refreshedAuthentic, liveDigestValid, liveIsolationPassed, substantiveParity,
+        historicalAuthentic, refreshedAuthentic, liveDigestValid, liveIsolationPassed, liveDigestShapesValid, substantiveParity,
         historicalReportDigest: historical?.reportDigest ?? null,
         refreshedReportDigest: refreshed?.reportDigest ?? null,
         liveReportDigest: live?.reportDigest ?? null,
         historicalFrontendFileCount: historical?.staticIsolation?.scannedFrontendSrcFileCount ?? null,
         refreshedFrontendFileCount: refreshed?.staticIsolation?.scannedFrontendSrcFileCount ?? null,
         liveFrontendFileCount: scan?.scannedFrontendSrcFileCount ?? null,
-        passed: historicalAuthentic && refreshedAuthentic && liveDigestValid && liveIsolationPassed && substantiveParity,
+        passed: historicalAuthentic && refreshedAuthentic && liveDigestValid && liveIsolationPassed && liveDigestShapesValid && substantiveParity,
     };
 }
 
