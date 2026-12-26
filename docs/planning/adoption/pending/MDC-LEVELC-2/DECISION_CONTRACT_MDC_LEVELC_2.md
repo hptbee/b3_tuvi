@@ -10,7 +10,7 @@
 
 - **Contract ID:** `MDC-LEVELC/2` (`adoptionName: "SUP-LEVELC-V2"`)
 - **Decision Spec:** [`supporting-level-c-decisions.v2.json`](./supporting-level-c-decisions.v2.json) (`id: "SUP-LEVELC-DFR/2"`)
-- **Supersedes (only upon active adoption):** `MDC-LEVELC/1` (`SUP-LEVELC-DFR/1`)
+- **Supersedes (only upon active adoption, overlapping cells only):** `MDC-LEVELC/1` (`SUP-LEVELC-DFR/1`) — supersedes only `MDC-LEVELC/1`'s unconditional suppression rule on overlapping cells (`authorizedExplicit.length > 0`). Because `AUTHORITY_V2` scope extensions are strictly add-only (`authorityV2.js:105-108` rejects any `contractId` already in `priorContractIds`), `MDC-LEVELC/1` remains active for uncovered cells (`authorizedExplicit.length === 0`).
 - **Status:** `DRAFT_INERT_PENDING_ADOPTION` (`INERT / STAGED — NOT ACTIVE`)
 - **Companion Template:** [`CONCISE_COMPLEMENT_TEMPLATE.md`](./CONCISE_COMPLEMENT_TEMPLATE.md)
 - **Companion Activation Checklist:** [`CONSUMER_CHECKLIST.md`](./CONSUMER_CHECKLIST.md)

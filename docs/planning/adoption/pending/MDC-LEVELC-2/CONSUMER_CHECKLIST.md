@@ -37,6 +37,18 @@ Every path below has been verified to exist on disk at commit `bd18a9b4107f5962c
 - [ ] [`frontend/src/components/ReleasedV3Readings.jsx`](../../../../../frontend/src/components/ReleasedV3Readings.jsx)
   - Switch strictly on typed `c.regime === 'derived_fallback'` (never prose parsing) to render plain-Vietnamese badge copy distinguishing fallback from uncovered `derived_rule` and direct `explicit_rule` (e.g., noting that explicit classical conditions for this cell do not apply on this chart, and this card is a controlled derived complement). Keep `c.regime === 'formation_peer'` rendering untouched.
 
+### Additional Downstream Backend Audit Targets (`5` Files — `C-01` Misclassification Guard)
+These `backend/src` modules inspect `regime === 'derived_rule'` (or `DERIVED_DECISION_KEYS`) and **must** be audited/updated atomically in `P6C-T007B` so `derived_fallback` is never silently defaulted to `'explicit_rule'` or `'classical_rule'`:
+- [ ] [`backend/src/interpretation/deepStarPalaceInteractions.js`](../../../../../backend/src/interpretation/deepStarPalaceInteractions.js) (`L726`) — include `c.regime === 'derived_fallback'` in `isDerived` so fallback items are never added to `explicitCellKeys`.
+- [ ] [`backend/src/interpretation/derivedMajorBasis.js`](../../../../../backend/src/interpretation/derivedMajorBasis.js) (`L103–L109`) — audit `derived_rule` vs `derived_fallback` basis classification consistency (prevent Major/Supporting drift).
+- [ ] [`backend/src/interpretation/releasedSynthesisSections.js`](../../../../../backend/src/interpretation/releasedSynthesisSections.js) (`L200`, `L225`) — recognize `derived_fallback` / `MDC-LEVELC/2` decision keys in `ruleBasis` resolution instead of falling through to `classical_rule`.
+- [ ] [`backend/src/knowledge/semantics/interpretationV3/temporalNatalOverlay.js`](../../../../../backend/src/knowledge/semantics/interpretationV3/temporalNatalOverlay.js) (`L27–L29`) — add `'derived_fallback'` to `regimeOf` allowlist and `DERIVED_DECISION_KEYS` so fallback items never default to `'explicit_rule'`.
+- [ ] [`backend/src/time/sharedTemporalDisplay.js`](../../../../../backend/src/time/sharedTemporalDisplay.js) (`L517–L519`, `L685`) — add `'derived_fallback'` to `regimeOfEvidence`, `DERIVED_DECISION_KEYS`, and `derivedCitations` count so fallback items never default to `'explicit_rule'`.
+
+### Test Suites to Update in `P6C-T007B` (`C-05`)
+- [ ] [`frontend/src/tuvi/v3PublicInterpretations.test.js`](../../../../../frontend/src/tuvi/v3PublicInterpretations.test.js) (`L59`) — extend optional typed `regime` assertions to accept `'derived_fallback'` while still rejecting unknown regime strings.
+- [ ] Backend/frontend consumer tests covering `v3ChartReadings.js`, `chartReadings.js`, `epistemicBadges.js`, `readingLayers.js`, `ElevenLayerReadingHub.jsx`, `ReleasedV3Readings.jsx`, and the `5` downstream `backend/src` audit targets above.
+
 ### Additional Governance/Contract Registration Files (`Adoption PR A` Only — Not `P6C-T007B`)
 - `backend/src/knowledge/semantics/domainContracts/delegatedDecision.js` (`OWNER-DELEGATION-2026-12-26`)
 - `backend/src/knowledge/semantics/domainContracts/contracts.js` (`MDC-LEVELC/2`)

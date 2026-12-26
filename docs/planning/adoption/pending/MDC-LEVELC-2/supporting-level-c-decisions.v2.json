@@ -3,10 +3,11 @@
   "id": "SUP-LEVELC-DFR/2",
   "contract": "MDC-LEVELC/2",
   "supersedes": "MDC-LEVELC/1",
+  "supersedesScope": "OVERLAPPING_CELLS_SUPPRESSION_RULE_ONLY",
   "status": "DRAFT_INERT_PENDING_ADOPTION",
   "sourceAuthentication": "UNRESOLVED",
   "rights": "UNRESOLVED",
-  "about": "Inert staged specification for controlled derived fallback (regime: derived_fallback, explicitRulePresent: false) when every authorized explicit single-star record for a cell evaluates convention-free DOES_NOT_APPLY. Preserves formation_peer non-suppression (F-06), clean-room anti-laundering whitelist (OD-SRC-TB-01), OD-INTERP-01/02 polarity preservation, Rule G non-certainty framing, zero numeric scoring, and b3-release-policy/3 carbon-high-editorial review.",
+  "about": "Inert staged specification for controlled derived fallback (regime: derived_fallback, explicitRulePresent: false) when every authorized explicit single-star record for a cell evaluates convention-free DOES_NOT_APPLY. Supersedes MDC-LEVELC/1's unconditional suppression rule on overlapping cells only; because AUTHORITY_V2 scope extensions are strictly add-only (authorityV2.js:105-108), MDC-LEVELC/1 remains active for uncovered cells (authorizedExplicit.length === 0). Preserves formation_peer non-suppression (F-06), clean-room anti-laundering whitelist (OD-SRC-TB-01), OD-INTERP-01/02 polarity preservation, Rule G non-certainty framing, zero numeric scoring, and b3-release-policy/3 carbon-high-editorial review.",
   "decisions": [
     {
       "id": "OD-SUP-FALLBACK-01",
