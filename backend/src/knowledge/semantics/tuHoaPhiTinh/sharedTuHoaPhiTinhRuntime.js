@@ -566,6 +566,14 @@ function checkAllowedOptions(options, allowedSet) {
     return { ok: true };
 }
 
+function prevSolarDateTuple(dateObj) {
+    if (!dateObj || ![dateObj.day, dateObj.month, dateObj.year].every(Number.isSafeInteger)) return null;
+    const dt = new Date(Date.UTC(dateObj.year, dateObj.month - 1, dateObj.day));
+    if (dt.getUTCFullYear() !== dateObj.year || dt.getUTCMonth() !== dateObj.month - 1 || dt.getUTCDate() !== dateObj.day) return null;
+    dt.setUTCDate(dt.getUTCDate() - 1);
+    return { day: dt.getUTCDate(), month: dt.getUTCMonth() + 1, year: dt.getUTCFullYear() };
+}
+
 function checkBirthHourUncertainty({
     hour,
     minute,
@@ -573,6 +581,7 @@ function checkBirthHourUncertainty({
     canhGioBoundary,
     hourBoundaryUncertain,
     canhGioBoundaryUncertainty,
+    solarDate = null,
 }) {
     if (
         (minute !== undefined && (!Number.isSafeInteger(minute) || minute < 0 || minute > 59))
@@ -629,7 +638,43 @@ function checkBirthHourUncertainty({
         || hourBoundaryUncertain === true
         || canhGioBoundaryUncertainty === true;
     if (isCanhGioEdge) {
-        const lowerHour = hour === 0 ? 23 : hour - 1;
+        if (hour === 0) {
+            const birthDate = solarDate && [solarDate.day, solarDate.month, solarDate.year].every(Number.isSafeInteger)
+                ? { day: solarDate.day, month: solarDate.month, year: solarDate.year }
+                : null;
+            const prevDate = prevSolarDateTuple(birthDate);
+            return {
+                ok: false,
+                status: 'UNRESOLVED',
+                reasonCode: 'DUAL_CANDIDATE_CANH_GIO_BOUNDARY',
+                extra: {
+                    hourUncertainty: {
+                        status: 'DUAL_CANDIDATE_CANH_GIO_BOUNDARY',
+                        canSelectSingleChart: false,
+                        candidates: [
+                            {
+                                candidateId: 'LOWER_CANH_GIO_CANDIDATE',
+                                hour: 23,
+                                hourBranchIndex: hourBranchIndex(23),
+                                solarDateOffset: -1,
+                                ...(prevDate ? { solarDate: prevDate } : {}),
+                            },
+                            {
+                                candidateId: 'UPPER_CANH_GIO_CANDIDATE',
+                                hour: 0,
+                                hourBranchIndex: hourBranchIndex(0),
+                                solarDateOffset: 0,
+                                ...(birthDate ? { solarDate: birthDate } : {}),
+                            },
+                        ],
+                    },
+                },
+            };
+        }
+        // Odd hours (1,3,...,21) sit on a canh-gio boundary with lowerHour = hour - 1;
+        // even hours (2,4,...,22) share their branch with hour - 1, so step back 2 hours ((hour + 22) % 24)
+        // to produce two distinct adjacent hour branches.
+        const lowerHour = ODD_CANH_GIO_BOUNDARY_HOURS.has(hour) ? hour - 1 : (hour + 22) % 24;
         return {
             ok: false,
             status: 'UNRESOLVED',
@@ -678,10 +723,20 @@ function resolveChart(rawChartOrBirth) {
     ) {
         return { ok: false, status: 'BLOCKED', reasonCode: 'LATE_TY_OVERRIDE_FORBIDDEN' };
     }
+    if (val.calendar !== undefined) {
+        if (!isPlainRecord(val.calendar)) {
+            return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_CHART_INPUT' };
+        }
+        if (val.calendar.certainty === 'BOUNDARY_UNCERTAIN') {
+            return { ok: false, status: 'UNRESOLVED', reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
+        }
+        if (val.calendar.certainty !== 'COMPUTED') {
+            return { ok: false, status: 'UNRESOLVED', reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
+        }
+    }
     if (
         val.lunarYearUncertain === true
         || val.calendarBoundaryUncertain === true
-        || val.calendar?.certainty === 'BOUNDARY_UNCERTAIN'
     ) {
         return { ok: false, status: 'UNRESOLVED', reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
     }
@@ -716,6 +771,7 @@ function resolveChart(rawChartOrBirth) {
             canhGioBoundary,
             hourBoundaryUncertain,
             canhGioBoundaryUncertainty,
+            solarDate: { day, month, year },
         });
         if (!hourPreCheck.ok && hourPreCheck.status === 'BLOCKED') {
             return hourPreCheck;
@@ -727,6 +783,9 @@ function resolveChart(rawChartOrBirth) {
         if (!b3.ok) return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_BIRTH_INPUT' };
         if (b3.calendar?.certainty !== 'COMPUTED') {
             return { ok: false, status: 'UNRESOLVED', reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
+        }
+        if (b3.lunar?.isLeapMonth === true && b3.lunar?.lunarDay === 15) {
+            return { ok: false, status: 'UNRESOLVED', reasonCode: 'LEAP_MONTH_DAY15_SPLIT_CONFLICT' };
         }
         if (!hourPreCheck.ok) {
             return hourPreCheck;
@@ -747,10 +806,13 @@ function resolveChart(rawChartOrBirth) {
         || val.lunar.canIndex < 0
         || val.lunar.canIndex > 9
         || !Number.isInteger(val.lunar.chiIndex)
-        || val.lunar.chiIndex < 0
-        || val.lunar.chiIndex > 11
+        || val.lunar.chiIndex < 1
+        || val.lunar.chiIndex > 12
     ) {
         return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_CHART_INPUT' };
+    }
+    if (val.lunar.isLeapMonth === true && val.lunar.lunarDay === 15) {
+        return { ok: false, status: 'UNRESOLVED', reasonCode: 'LEAP_MONTH_DAY15_SPLIT_CONFLICT' };
     }
     const seenBranches = new Set();
     const seenFunctions = new Set();
@@ -788,15 +850,33 @@ function resolveChart(rawChartOrBirth) {
         || val.canhGioBoundary === true
         || val.hourBoundaryUncertain === true
         || val.canhGioBoundaryUncertainty === true;
+    if (val.input !== undefined && !isPlainRecord(val.input)) {
+        return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_CHART_INPUT' };
+    }
     if (isPlainRecord(val.input)) {
         const { day, month, year } = val.input;
-        if (Number.isSafeInteger(day) && Number.isSafeInteger(month) && Number.isSafeInteger(year)) {
+        const hasAnyInputDate = Object.hasOwn(val.input, 'day')
+            || Object.hasOwn(val.input, 'month')
+            || Object.hasOwn(val.input, 'year');
+        if (hasAnyInputDate) {
+            if (!Number.isSafeInteger(day) || !Number.isSafeInteger(month) || !Number.isSafeInteger(year)) {
+                return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_CHART_INPUT' };
+            }
             if (isB3LunarYearUncertain({ day, month, year })) {
                 return { ok: false, status: 'UNRESOLVED', reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
             }
             const b3 = convertB3({ day, month, year });
-            if (!b3.ok || b3.calendar?.certainty !== 'COMPUTED') {
+            if (!b3.ok) {
+                if (b3.code === 'INVALID_DATE') {
+                    return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_CHART_INPUT' };
+                }
                 return { ok: false, status: 'UNRESOLVED', reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
+            }
+            if (b3.calendar?.certainty !== 'COMPUTED') {
+                return { ok: false, status: 'UNRESOLVED', reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
+            }
+            if (b3.lunar?.isLeapMonth === true && b3.lunar?.lunarDay === 15) {
+                return { ok: false, status: 'UNRESOLVED', reasonCode: 'LEAP_MONTH_DAY15_SPLIT_CONFLICT' };
             }
         }
         const hasInputHourContext =
@@ -813,6 +893,7 @@ function resolveChart(rawChartOrBirth) {
                 canhGioBoundary: Object.hasOwn(val.input, 'canhGioBoundary') ? val.input.canhGioBoundary : val.canhGioBoundary,
                 hourBoundaryUncertain: Object.hasOwn(val.input, 'hourBoundaryUncertain') ? val.input.hourBoundaryUncertain : val.hourBoundaryUncertain,
                 canhGioBoundaryUncertainty: Object.hasOwn(val.input, 'canhGioBoundaryUncertainty') ? val.input.canhGioBoundaryUncertainty : val.canhGioBoundaryUncertainty,
+                solarDate: hasAnyInputDate ? { day, month, year } : null,
             });
             if (!chartHourCheck.ok) {
                 return chartHourCheck;
@@ -827,6 +908,7 @@ function resolveChart(rawChartOrBirth) {
             canhGioBoundary: val.canhGioBoundary,
             hourBoundaryUncertain: val.hourBoundaryUncertain,
             canhGioBoundaryUncertainty: val.canhGioBoundaryUncertainty,
+            solarDate: isPlainRecord(val.input) ? { day: val.input.day, month: val.input.month, year: val.input.year } : null,
         });
         if (!topHourCheck.ok) {
             return topHourCheck;
@@ -940,7 +1022,7 @@ function computeLaiNhanStructural(chart, stemsByBranch) {
     const nhatLucPartnerFunctionId = NHAT_LUC_1_6_MAP[laiNhanPalaceId];
     const nhatLucPalace = chart.palaces.find((p) => p.functionId === nhatLucPartnerFunctionId);
     const khiSoViPartnerFunctionId = KHI_SO_VI_1_9_MAP[laiNhanPalaceId];
-    const khiSoViBranchId = fix12(laiNhanBranchId + 4);
+    const khiSoViPalace = chart.palaces.find((p) => p.functionId === khiSoViPartnerFunctionId);
 
     return {
         birthYearStemIndex,
@@ -960,8 +1042,8 @@ function computeLaiNhanStructural(chart, stemsByBranch) {
         },
         khiSoVi19Partner: {
             functionId: khiSoViPartnerFunctionId,
-            branchId: khiSoViBranchId,
-            branchName: DIA_CHI[khiSoViBranchId],
+            branchId: khiSoViPalace?.branchId ?? null,
+            branchName: khiSoViPalace ? DIA_CHI[khiSoViPalace.branchId] : null,
         },
         theDungStructuralTag: {
             theOriginPalaceId: laiNhanPalaceId,

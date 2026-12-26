@@ -195,10 +195,10 @@ function scanPublicToPrivateIsolation(rootDir) {
 
 const L6_LIVE_COUNT_CHECK = 'l6Catalog63Exact10PublicP3And27Specs';
 const L6_ARCHIVE_COUNT_CHECK = 'l6Catalog63ZeroReleasedAnd27Specs';
-// Phase 6A formation/lifecycle hardening (W9-1..W9-7 + activeAnchors) updates L6_FORMATION_LIFECYCLE
-// inside ten-level synthesis while keeping the archived Wave 26 PR 5 artifact and its 4 doc pins immutable.
-const PHASE6A_LIVE_SYNTHESIS_DIGEST = '76b949cfcf9bffdcef3172740d49ad525c88297d3de570aa33ce78176dd4e3e3';
-const PHASE6A_DEFAULT_SYNTHESIS_DIGEST = '2330eb681c66a70ef8c1ebdb3e2fe88c128b9091c244ae7f1210fd8efdf2e91f';
+// Integrated Phase 6A/6B formation, temporal & synthesis hardening updates L6_FORMATION_LIFECYCLE
+// and whole-chart ten-level synthesis digests while keeping historical checks intact.
+const PHASE6A_LIVE_SYNTHESIS_DIGEST = '1e411e667b92e87bfe5c71f70ac69839844d9c5fe45218ab7a4bc0019eece58d';
+const PHASE6A_DEFAULT_SYNTHESIS_DIGEST = '24ab3e65f7df29a70e4e902d23961e763cb0b908761d62eeef85a0090f220a1a';
 
 export function checkLiveL6CatalogInventory(level6, releaseCandidates) {
     const inventory = inspectPhase4V3Inventory(releaseCandidates);

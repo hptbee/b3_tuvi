@@ -172,7 +172,7 @@ index c03d0001..509a2682 100644
      assert.equal(tb.temporalProseAllowed, false);
      assert.deepEqual(tb.activeCapabilities, ['PURE_STRUCTURAL_LIMIT_ANCHORS_ONLY']);
 @@ -208,9 +208,9 @@ test('2. buildTemporalBoundaryDisclosure and buildFourLayerIsolationSummary enfo
-     assert.ok(tb.disclosureVi.includes('MDC-D7/1'));
+     assert.ok(tb.disclosureVi.includes('tầng vận hạn') && !tb.disclosureVi.includes('MDC-D7/1'));
      assert.equal(/[㐀-鿿豈-﫿]/.test(tb.disclosureVi), false, 'disclosureVi must be pure Vietnamese without Han characters');
  
 -    // Even when MDC-D7/1#D7 is in activeAuthorityKeys, temporalProseAllowed remains false

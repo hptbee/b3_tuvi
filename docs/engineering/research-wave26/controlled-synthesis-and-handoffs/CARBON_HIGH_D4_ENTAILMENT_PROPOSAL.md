@@ -60,4 +60,4 @@ Even if `D4-ENTAILMENT/v1` is adopted by Carbon High / Owner:
 ## 4. Reference Prototype & Verification Evidence
 
 - Implemented (strictly `INERT` / `WITHHELD`) in [`multiLevelSynthesisV26.js`](../../../../backend/private/integrationHub/multiLevelSynthesisV26.js) (`evaluateTenLevelControlledSynthesis`, `evaluateSixPairedAxesV26`, `propagateSynthesisConflictsAndAbstentions`).
-- Verified deterministically via `node --v8-pool-size=1 docs/engineering/research-wave26/controlled-synthesis-and-handoffs/build-and-verify.mjs --check` (`artifactSha256: 315f0235d90cb583b0abf0162897cdfedbba5777b7f041c670bf173f9d76b1fd`).
+- Verified deterministically via `node --v8-pool-size=1 docs/engineering/research-wave26/controlled-synthesis-and-handoffs/build-and-verify.mjs --check` (`artifactSha256: 35315c071ef852b6f2c1b2212ff6c2d9043f091207fa8f4e33bc6e854c497365`).

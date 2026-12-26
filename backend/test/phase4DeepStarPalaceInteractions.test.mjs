@@ -441,3 +441,88 @@ test('10. Cross-palace anti-repetition gate across 1,236 released readings and d
     assert.deepEqual(crossPalaceRepeats, []);
     assert.equal(derivedVerifiedCount, 8 + 839);
 });
+
+test('11. F6.4-1: vcdMarkerGuard triggers on opposite-palace Tuan/Triet (1971-11-15 h=16) and stays NOT_TRIGGERED on clean VCD (1970-04-15 h=6)', () => {
+    const oppTrietChart = castChart({ day: 15, month: 11, year: 1971, hour: 16, gender: 1 });
+    const oppRes = evaluatePalaceDeepInteractions(oppTrietChart, 'tu_tuc');
+    assert.equal(oppRes.dimensions.oppositeAndVcdMirror.isVcd, true);
+    assert.equal(oppRes.dimensions.brightnessAndMarkers.markers.host.hasAnyMarker, false);
+    assert.equal(oppRes.dimensions.brightnessAndMarkers.markers.opposite.isTriet, true);
+    assert.equal(
+        oppRes.dimensions.brightnessAndMarkers.vcdMarkerGuard,
+        'D5_MARKER_READING_OPEN_UNRESOLVED_SP01',
+        'VCD palace with opposite-palace Triet must trigger vcdMarkerGuard',
+    );
+
+    const cleanVcdChart = castChart({ day: 15, month: 4, year: 1970, hour: 6, gender: 1 });
+    const cleanRes = evaluatePalaceDeepInteractions(cleanVcdChart, 'tu_tuc');
+    assert.equal(cleanRes.dimensions.oppositeAndVcdMirror.isVcd, true);
+    assert.equal(cleanRes.dimensions.brightnessAndMarkers.markers.host.hasAnyMarker, false);
+    assert.equal(cleanRes.dimensions.brightnessAndMarkers.markers.opposite.isTuan, false);
+    assert.equal(cleanRes.dimensions.brightnessAndMarkers.markers.opposite.isTriet, false);
+    assert.equal(cleanRes.dimensions.brightnessAndMarkers.vcdMarkerGuard, 'NOT_TRIGGERED');
+});
+
+test('12. Security F-06: nested Proxy options and hostile evaluatePalaceDeepInteractions options fail closed without invoking traps', () => {
+    const chart = castChart({ day: 15, month: 4, year: 1970, hour: 6, gender: 1 });
+    let trapFired = false;
+    const throwingHandler = {
+        get() { trapFired = true; throw new Error('proxy trap fired'); },
+        ownKeys() { trapFired = true; throw new Error('proxy ownKeys fired'); },
+        getOwnPropertyDescriptor() { trapFired = true; throw new Error('proxy desc fired'); },
+    };
+
+    const proxyFocus = new Proxy(['menh'], throwingHandler);
+    const resFocus = evaluateDeepStarPalaceInteractions(chart, { focusPalaces: proxyFocus });
+    assert.equal(resFocus.ok, false);
+    assert.equal(resFocus.status, 'BLOCKED');
+    assert.equal(resFocus.reasonCode, 'INVALID_FOCUS_PALACES');
+    assert.equal(trapFired, false);
+
+    const proxyKeysArr = new Proxy(['tu_vi:menh'], throwingHandler);
+    const resKeysArr = evaluateDeepStarPalaceInteractions(chart, { explicitCellKeys: proxyKeysArr });
+    assert.equal(resKeysArr.ok, false);
+    assert.equal(resKeysArr.reasonCode, 'INVALID_EXPLICIT_CELL_KEYS');
+    assert.equal(trapFired, false);
+
+    const proxyKeysSet = new Proxy(new Set(['tu_vi:menh']), throwingHandler);
+    const resKeysSet = evaluateDeepStarPalaceInteractions(chart, { explicitCellKeys: proxyKeysSet });
+    assert.equal(resKeysSet.ok, false);
+    assert.equal(resKeysSet.reasonCode, 'INVALID_EXPLICIT_CELL_KEYS');
+    assert.equal(trapFired, false);
+
+    const proxyCands = new Proxy([], throwingHandler);
+    const resCands = evaluateDeepStarPalaceInteractions(chart, { v3ReleaseCandidates: proxyCands });
+    assert.equal(resCands.ok, false);
+    assert.equal(resCands.reasonCode, 'INVALID_V3_CANDIDATES');
+    assert.equal(trapFired, false);
+
+    const sparseCands = [];
+    sparseCands.length = 1;
+    sparseCands.extra = {};
+    const resSparse = evaluateDeepStarPalaceInteractions(chart, { v3ReleaseCandidates: sparseCands });
+    assert.equal(resSparse.ok, false);
+    assert.equal(resSparse.reasonCode, 'INVALID_V3_CANDIDATES');
+
+    // evaluatePalaceDeepInteractions must validate options BEFORE spreading
+    const proxyOpts = new Proxy({}, throwingHandler);
+    const resPalaceProxy = evaluatePalaceDeepInteractions(chart, 'menh', proxyOpts);
+    assert.equal(resPalaceProxy.ok, false);
+    assert.equal(resPalaceProxy.reasonCode, 'INVALID_OPTIONS');
+    assert.equal(trapFired, false);
+
+    let getterFired = false;
+    const getterOpts = {};
+    Object.defineProperty(getterOpts, 'includeNonPublicFormulas', {
+        enumerable: true,
+        get() { getterFired = true; return false; },
+    });
+    const resPalaceGetter = evaluatePalaceDeepInteractions(chart, 'menh', getterOpts);
+    assert.equal(resPalaceGetter.ok, false);
+    assert.equal(resPalaceGetter.reasonCode, 'HOSTILE_OPTIONS_ACCESSOR');
+    assert.equal(getterFired, false);
+
+    const resPalaceNull = evaluatePalaceDeepInteractions(chart, 'menh', null);
+    assert.equal(resPalaceNull.ok, false);
+    assert.equal(resPalaceNull.reasonCode, 'INVALID_OPTIONS');
+});

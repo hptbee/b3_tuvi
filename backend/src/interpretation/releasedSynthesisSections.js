@@ -28,7 +28,7 @@ import { prepareFormationChart } from '../knowledge/semantics/formationsV3/chart
 import { loadFormationSources } from '../knowledge/semantics/formationsV3/sources.js';
 import { evaluateFormationBatch, FORMATION_DEFINITIONS_V1 } from '../knowledge/semantics/formationsV3/evaluate.js';
 import { TRUSTED_FORMATION_DEFINITIONS, TRUSTED_FORMATION_CONVENTIONS } from '../knowledge/semantics/formationsV3/catalogV1.js';
-import { FORMATION_DEFINITIONS_W1_PURE_7 } from '../knowledge/semantics/formationsV3/catalogW1.js';
+import { FORMATION_DEFINITIONS_W1_PURE_7, loadW1FormationSources, evaluateW1Formation } from '../knowledge/semantics/formationsV3/catalogW1.js';
 import { tokenOf } from '../knowledge/v3Release/v3Content.js';
 import { SHARED_DECLARATIVE_PHASE_SPECS, evaluateDynamicFormationLifecycle } from '../knowledge/semantics/formationsV3/lifecycleEngine.js';
 import { evaluateSharedTinhHe60Deep, UNVARIANTED_SECONDARY_PALACES } from '../knowledge/semantics/starSystems60/sharedTinhHeRuntime.js';
@@ -498,53 +498,83 @@ export function matchTrustedReleasedFormation({ formationId, definitionId, conte
 const LIVE = new Set(['APPLIES', 'APPLIES_UNDER_CONVENTION', 'UNRESOLVED', 'CONTESTED']);
 const D2_REQUIRED_KEYS = Object.freeze(['MDC-D2/1#D2-STRUCT', 'MDC-D2/1#D2-DIGEST', 'MDC-D2/1#D2-UNIT']);
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url));
-let formationSources = null;
 let trustedFormationSources = null;
+let w1FormationSources = null;
 const TRUSTED_V1V2_DEF_IDS = new Set(TRUSTED_FORMATION_DEFINITIONS.map((d) => d.definitionId));
+const TRUSTED_W1_DEF_IDS = new Set(FORMATION_DEFINITIONS_W1_PURE_7.map((d) => d.definitionId));
+function mapTrustedFormationResult(r) {
+    const def = TRUSTED_FORMATION_DEFINITIONS_BY_ID[r.definitionId] ?? FORMATION_DEFINITIONS_BY_ID.get(r.definitionId);
+    return {
+        definitionId: r.definitionId,
+        formationId: r.formationId ?? def?.formationId ?? null,
+        name: def?.name ?? null,
+        usage: r.usage ?? def?.usage ?? null,
+        status: r.status,
+        anchors: [...(def?.anchors ?? [])],
+        matchedAnchors: [...(r.matchedAnchors ?? [])],
+        reasonCodes: [...(r.reasonCodes ?? [])],
+    };
+}
 export function evaluateTrustedReleasedFormationsOnChart(chart, definitionIds) {
     if (!Array.isArray(definitionIds) || definitionIds.length === 0) return { status: 'NOT_EVALUABLE', results: [] };
-    const validIds = [...new Set(definitionIds.filter((id) => typeof id === 'string' && TRUSTED_V1V2_DEF_IDS.has(id)))];
+    const validIds = [...new Set(definitionIds.filter((id) => typeof id === 'string' && Object.hasOwn(TRUSTED_FORMATION_DEFINITIONS_BY_ID, id)))];
     if (validIds.length === 0) return { status: 'NOT_EVALUABLE', results: [] };
-    if (!trustedFormationSources) trustedFormationSources = loadFormationSources(REPO_ROOT, TRUSTED_FORMATION_DEFINITIONS);
+    const v1v2Ids = validIds.filter((id) => TRUSTED_V1V2_DEF_IDS.has(id));
+    const w1Ids = validIds.filter((id) => TRUSTED_W1_DEF_IDS.has(id));
     const prepared = prepareFormationChart({ chart, provenance: { kind: 'ENGINE_CAST' } });
     if (!prepared.valid) return { status: 'NOT_EVALUABLE', results: [] };
-    const batch = evaluateFormationBatch(validIds, prepared.handle, {
+    const byId = new Map();
+    if (v1v2Ids.length > 0) {
+        if (!trustedFormationSources) trustedFormationSources = loadFormationSources(REPO_ROOT, TRUSTED_FORMATION_DEFINITIONS);
+        const batch = evaluateFormationBatch(v1v2Ids, prepared.handle, {
+            definitions: TRUSTED_FORMATION_DEFINITIONS,
+            conventions: TRUSTED_FORMATION_CONVENTIONS,
+            sources: trustedFormationSources,
+        });
+        if (!batch.valid) return { status: 'NOT_EVALUABLE', results: [] };
+        for (const r of batch.results) byId.set(r.definitionId, mapTrustedFormationResult(r));
+    }
+    if (w1Ids.length > 0) {
+        if (!w1FormationSources) w1FormationSources = loadW1FormationSources(REPO_ROOT, FORMATION_DEFINITIONS_W1_PURE_7);
+        for (const id of w1Ids) {
+            const r = evaluateW1Formation(id, prepared.handle, { sources: w1FormationSources });
+            if (!r || r.status === 'NOT_EVALUABLE') return { status: 'NOT_EVALUABLE', results: [] };
+            byId.set(id, mapTrustedFormationResult(r));
+        }
+    }
+    return {
+        status: 'EVALUATED',
+        results: validIds.map((id) => byId.get(id)).filter(Boolean),
+    };
+}
+const cached = (chart) => {
+    const prepared = prepareFormationChart({ chart, provenance: { kind: 'ENGINE_CAST' } });
+    if (!prepared.valid) return { status: 'NOT_EVALUABLE', reasonCodes: [prepared.errors?.[0]?.code ?? 'UNPREPARED_CHART'], results: [] };
+    const releasedIds = Object.keys(getReleasedP3FormationCatalog());
+    const v1v2Ids = [...new Set([
+        ...FORMATION_DEFINITIONS_V1.map((d) => d.definitionId),
+        ...releasedIds.filter((id) => TRUSTED_V1V2_DEF_IDS.has(id)),
+    ])];
+    const w1Ids = releasedIds.filter((id) => TRUSTED_W1_DEF_IDS.has(id));
+    if (!trustedFormationSources) trustedFormationSources = loadFormationSources(REPO_ROOT, TRUSTED_FORMATION_DEFINITIONS);
+    const batch = evaluateFormationBatch(v1v2Ids, prepared.handle, {
         definitions: TRUSTED_FORMATION_DEFINITIONS,
         conventions: TRUSTED_FORMATION_CONVENTIONS,
         sources: trustedFormationSources,
     });
-    if (!batch.valid) return { status: 'NOT_EVALUABLE', results: [] };
-    return {
-        status: 'EVALUATED',
-        results: batch.results.map((r) => {
-            const def = TRUSTED_FORMATION_DEFINITIONS_BY_ID[r.definitionId];
-            return {
-                definitionId: r.definitionId,
-                formationId: r.formationId ?? def?.formationId ?? null,
-                name: def?.name ?? null,
-                usage: r.usage ?? def?.usage ?? null,
-                status: r.status,
-                anchors: [...(def?.anchors ?? [])],
-                matchedAnchors: [...(r.matchedAnchors ?? [])],
-                reasonCodes: [...(r.reasonCodes ?? [])],
-            };
-        }),
-    };
-}
-const cached = (chart) => {
-    if (!formationSources) formationSources = loadFormationSources(REPO_ROOT);
-    const prepared = prepareFormationChart({ chart, provenance: { kind: 'ENGINE_CAST' } });
-    if (!prepared.valid) return { status: 'NOT_EVALUABLE', reasonCodes: [prepared.errors?.[0]?.code ?? 'UNPREPARED_CHART'], results: [] };
-    const batch = evaluateFormationBatch(FORMATION_DEFINITIONS_V1.map((d) => d.definitionId), prepared.handle, { sources: formationSources });
     if (!batch.valid) return { status: 'NOT_EVALUABLE', reasonCodes: ['FORMATION_BATCH_INVALID'], results: [] };
-    return {
-        status: 'EVALUATED', reasonCodes: [],
-        results: batch.results.map((r) => {
-            const def = FORMATION_DEFINITIONS_BY_ID.get(r.definitionId);
-            return { definitionId: r.definitionId, formationId: r.formationId ?? null, name: def?.name ?? null, usage: r.usage ?? def?.usage ?? null, status: r.status,
-                anchors: [...(def?.anchors ?? [])], matchedAnchors: [...(r.matchedAnchors ?? [])], reasonCodes: [...(r.reasonCodes ?? [])] };
-        }),
-    };
+    const results = batch.results.map(mapTrustedFormationResult);
+    if (w1Ids.length > 0) {
+        if (!w1FormationSources) w1FormationSources = loadW1FormationSources(REPO_ROOT, FORMATION_DEFINITIONS_W1_PURE_7);
+        for (const id of w1Ids) {
+            const r = evaluateW1Formation(id, prepared.handle, { sources: w1FormationSources });
+            if (!r || r.status === 'NOT_EVALUABLE') {
+                return { status: 'NOT_EVALUABLE', reasonCodes: ['W1_FORMATION_EVAL_FAILED'], results: [] };
+            }
+            results.push(mapTrustedFormationResult(r));
+        }
+    }
+    return { status: 'EVALUATED', reasonCodes: [], results };
 };
 export const getCachedFormationEvaluator = () => cached;
 /** Default evaluator: the registered formationsV3 V1 definitions on an engine-cast chart. */
@@ -2504,7 +2534,7 @@ function buildD4TraceableSummaryFromData(rawOpts) {
             axisId: 'phu_tu',
             claimIds: ['claim:entail:SYNTH-AX-04:R-AX04-01'],
             schools: vcdSchools,
-            topicVi: 'Cung Vô Chính Diệu: giữ nguyên khác biệt giữa bốn trường phái, chỉ áp dụng phạm vi hẹp D5-1A tại Tử Tức.',
+            topicVi: 'Cung Vô Chính Diệu: giữ nguyên khác biệt giữa bốn trường phái, chỉ áp dụng phạm vi hẹp có kiểm soát tại cung Tử Tức.',
             winner: null,
             winnerProfileId: null,
             bothSidesKept: true,
@@ -2849,7 +2879,7 @@ export function buildTemporalBoundaryDisclosure(options = {}) {
         temporalProseAllowed: false,
         activeCapabilities: ['PURE_STRUCTURAL_LIMIT_ANCHORS_ONLY'],
         withheldCapabilities: ['DAI_HAN_PROSE', 'TIEU_HAN_PROSE', 'LUU_NIEN_PROSE', 'TEMPORAL_EVENT_PREDICTION'],
-        disclosureVi: 'Luận giải văn xuôi Đại Hạn, Tiểu Hạn, Lưu Niên và dự đoán sự kiện theo thời gian được giữ lại cho đến khi quy ước MDC-D7/1 được thông qua và thẩm định biên tập.',
+        disclosureVi: 'Luận giải văn xuôi Đại Hạn, Tiểu Hạn, Lưu Niên và dự đoán sự kiện theo thời gian được giữ lại cho đến khi quy ước tầng vận hạn được thông qua và thẩm định biên tập.',
     };
 }
 
@@ -3377,7 +3407,7 @@ const SEVEN_THEME_STATIC_SUMMARY_TEMPLATES_VI = Object.freeze({
             'Điểm mạnh & điểm cần lưu ý: bảo toàn đầy đủ các điểm dị biệt giữa trường phái và cổng quy ước đang mở.',
         ]),
         life_period_tendencies: Object.freeze([
-            'Khuynh hướng theo giai đoạn: ghi nhận ranh giới vận hạn theo D-7 trên trục chuẩn không dự đoán sự kiện, giữ nguyên đồng thời các chiều thuận, trung tính/hỗn hợp và trái chiều (không bù trừ, không chấm điểm).',
+            'Khuynh hướng theo giai đoạn: ghi nhận ranh giới tầng vận hạn trên trục chuẩn không dự đoán sự kiện, giữ nguyên đồng thời các chiều thuận, trung tính/hỗn hợp và trái chiều (không bù trừ, không chấm điểm).',
             'Khuynh hướng theo giai đoạn: bảo toàn đầy đủ các điểm dị biệt giữa trường phái và cổng quy ước đang mở.',
         ]),
     }),
@@ -3571,6 +3601,10 @@ function buildControlledSevenThemesSynthesisFromData(rawOpts) {
             all11DomainsCovered: false,
             all6Plus1AxesCovered: false,
             tatAchAxisPreserved: false,
+            uniqueCitedUnitIds: [],
+            uniqueCitedUnitCount: 0,
+            totalThemeUnitReferences: 0,
+            overlapDisclosed: true,
             themesById: {},
             themes: [],
         };
@@ -3583,18 +3617,68 @@ function buildControlledSevenThemesSynthesisFromData(rawOpts) {
     const vcdPalaceSet = new Set(safePalaces.filter((p) => p.structure?.voChinhDieu).map((p) => p.functionId));
     const scopeHasVcd = (scope) => scope.some((fn) => vcdPalaceSet.has(fn));
     const hasDisputedStem = Boolean(isPlainRecord(tuHoaAndPhiTinhTopology) && tuHoaAndPhiTinhTopology.ok && tuHoaAndPhiTinhTopology.disputedSlotCount > 0);
+    const SONG_LOC_CONVERGENT_RELATIONS = new Set([
+        'SAME_PALACE_CO_RESIDENT',
+        'OPPOSITE_1_7_CHIEU',
+        'TAM_HOP_TRINE_HOI',
+        'NHI_HOP_SIX_HARMONY',
+    ]);
+    const hasSongLocStaticConvergent = Boolean(
+        tuHoaAndPhiTinhTopology?.songLocStaticPointer?.status === 'RESOLVED_STATIC_NATAL_ONLY'
+        && SONG_LOC_CONVERGENT_RELATIONS.has(tuHoaAndPhiTinhTopology?.songLocStaticPointer?.relation),
+    );
+    const hasVcdTuTucBorrowingContext = Boolean(
+        vcdStructuralEvidence?.status === 'BORROWING_CONTEXT_ONLY'
+        && vcdStructuralEvidence?.tuTucEvaluation?.trigger === 'MATCH',
+    );
+    const ESTABLISHED_POSITIVE_FORMATION_STATES = new Set([
+        'FULLY_SATISFIED_THANH_CACH',
+        'FORMATION_ESTABLISHED_THANH_CACH',
+    ]);
+    const BROKEN_OR_DEGRADED_FORMATION_STATES = new Set([
+        'FORMATION_BROKEN_PHA_CACH',
+        'FORMATION_DEGRADED_GIAM_CACH',
+    ]);
     const notableSpecs = safePlainRecordArray(safeOwnField(formationLifecycle86, 'notableSpecs', null));
     const scopedFormations = (scope) => {
         const scopeSet = new Set(scope);
-        return notableSpecs.filter((s) => Array.isArray(s.anchors) && s.anchors.some((a) => scopeSet.has(a)));
+        const includeThan = Boolean(thanFnId && scopeSet.has(thanFnId));
+        return notableSpecs.filter((s) => Array.isArray(s.anchors) && s.anchors.some((a) => scopeSet.has(a) || (includeThan && a === 'than')));
     };
+    const classifyScopedFormations = (scope) => {
+        const scoped = scopedFormations(scope);
+        const supportRefs = [];
+        const counterRefs = [];
+        const unresolvedRefs = [];
+        for (const s of scoped) {
+            const state = s.primaryLifecycleState;
+            const hasDisruption = Array.isArray(s.disruptingConditions) && s.disruptingConditions.length > 0;
+            if (ESTABLISHED_POSITIVE_FORMATION_STATES.has(state)) {
+                supportRefs.push(`formation:${s.formationId}`);
+                if (hasDisruption) counterRefs.push(`formation_disruption:${s.formationId}`);
+            } else if (BROKEN_OR_DEGRADED_FORMATION_STATES.has(state)) {
+                counterRefs.push(`formation_disruption:${s.formationId}`);
+            } else {
+                unresolvedRefs.push(`formation_unresolved:${s.formationId}:${state ?? 'EXPLICITLY_UNRESOLVED'}`);
+                if (hasDisruption) counterRefs.push(`formation_disruption:${s.formationId}`);
+            }
+        }
+        return {
+            supportRefs: uniqueStr(supportRefs),
+            counterRefs: uniqueStr(counterRefs),
+            unresolvedRefs: uniqueStr(unresolvedRefs),
+        };
+    };
+    const KNOWN_STANDARD_POLARITIES = new Set(['favourable', 'unfavourable', 'neutral', 'mixed']);
     const collectUnitIds = (scope, polarities) => {
         const scopeSet = new Set(scope);
         const polSet = new Set(polarities);
+        const wantUnknown = polSet.has('UNKNOWN');
+        const matchesPolarity = (pol) => polSet.has(pol) || (wantUnknown && !KNOWN_STANDARD_POLARITIES.has(pol));
         const out = [];
         for (const item of safeEvidenceIndex) {
-            const fn = item.homeFunctionId ?? item.palace ?? null;
-            if (scopeSet.has(fn) && polSet.has(item.sourcePolarity)) {
+            const fn = item.homeFunctionId ?? item.palace ?? item.palaceId ?? null;
+            if (scopeSet.has(fn) && matchesPolarity(item.sourcePolarity)) {
                 out.push(item.unitId);
             }
         }
@@ -3602,7 +3686,7 @@ function buildControlledSevenThemesSynthesisFromData(rawOpts) {
             for (const fn of scope) {
                 const p = byPalaceFn.get(fn);
                 for (const ev of p?.evidence ?? []) {
-                    if (polSet.has(ev.sourcePolarity) && ev.unitId) out.push(ev.unitId);
+                    if (matchesPolarity(ev.sourcePolarity) && ev.unitId) out.push(ev.unitId);
                 }
             }
         }
@@ -3650,11 +3734,9 @@ function buildControlledSevenThemesSynthesisFromData(rawOpts) {
             ]),
             structSupport: [
                 ...(starSystem60Deep?.ok ? ['starSystem60:quan_loc'] : []),
-                ...scopedFormations(['quan_loc', 'menh']).filter((s) => s.primaryLifecycleState !== 'FORMATION_BROKEN_PHA_CACH').map((s) => `formation:${s.formationId}`),
             ],
             structCounter: [
                 ...(starSystem60Deep?.byPalace?.quan_loc?.breakerCount > 0 ? ['starSystem60:quan_loc:4zone_breakers'] : []),
-                ...scopedFormations(['quan_loc', 'menh']).filter((s) => s.primaryLifecycleState === 'FORMATION_BROKEN_PHA_CACH' || s.disruptingConditions.length > 0).map((s) => `formation_disruption:${s.formationId}`),
             ],
         },
         {
@@ -3676,7 +3758,7 @@ function buildControlledSevenThemesSynthesisFromData(rawOpts) {
             ]),
             structSupport: [
                 ...(starSystem60Deep?.ok ? ['starSystem60:tai_bach'] : []),
-                ...(tuHoaAndPhiTinhTopology?.songLocStaticPointer?.present ? ['tuHoa:song_loc_static_pointer'] : []),
+                ...(hasSongLocStaticConvergent ? ['tuHoa:song_loc_static_pointer'] : []),
             ],
             structCounter: [
                 ...(starSystem60Deep?.byPalace?.tai_bach?.breakerCount > 0 ? ['starSystem60:tai_bach:4zone_breakers'] : []),
@@ -3700,7 +3782,7 @@ function buildControlledSevenThemesSynthesisFromData(rawOpts) {
             ]),
             structSupport: [
                 ...(starSystem60Deep?.ok ? ['starSystem60:phu_the'] : []),
-                ...(vcdStructuralEvidence?.tuTucD51A?.status === 'MATCH' ? ['vcd:d5_1a_tu_tuc_borrowing_context'] : []),
+                ...(hasVcdTuTucBorrowingContext ? ['vcd:d5_1a_tu_tuc_borrowing_context'] : []),
             ],
             structCounter: [
                 ...(starSystem60Deep?.byPalace?.phu_the?.breakerCount > 0 ? ['starSystem60:phu_the:4zone_breakers'] : []),
@@ -3750,11 +3832,9 @@ function buildControlledSevenThemesSynthesisFromData(rawOpts) {
                 ...(axes6Plus1?.allGeometriesVerified ? ['axes:6_plus_1_canonical_verified'] : []),
                 ...(axes6Plus1?.byId?.tat_ach ? ['axis:SYNTH-AX-07:tat_ach'] : []),
                 ...(starSystem60Deep?.ok ? ['starSystem60:tat_ach'] : []),
-                ...notableSpecs.filter((s) => (s.supportingConditions?.length ?? 0) > 0 || (s.mitigationConditions?.length ?? 0) > 0).map((s) => `formation_support:${s.formationId}`),
             ],
             structCounter: [
                 ...(starSystem60Deep?.byPalace?.tat_ach?.breakerCount > 0 ? ['starSystem60:tat_ach:4zone_breakers'] : []),
-                ...notableSpecs.filter((s) => (s.disruptingConditions?.length ?? 0) > 0).map((s) => `formation_disruption:${s.formationId}`),
             ],
         },
         {
@@ -3793,18 +3873,36 @@ function buildControlledSevenThemesSynthesisFromData(rawOpts) {
         const labelVi = SEVEN_THEME_LABELS_VI[spec.themeId];
         const scopedFavIds = collectUnitIds(spec.palaceScope, ['favourable']);
         const scopedCounterIds = collectUnitIds(spec.palaceScope, ['unfavourable']);
-        const scopedNeutralOrMixedIds = collectUnitIds(spec.palaceScope, ['neutral', 'mixed']);
+        const scopedUnknownIds = collectUnitIds(spec.palaceScope, ['UNKNOWN']);
+        const scopedNeutralOrMixedIds = uniqueStr([
+            ...collectUnitIds(spec.palaceScope, ['neutral', 'mixed']),
+            ...scopedUnknownIds,
+        ]);
+        const formClass = classifyScopedFormations(spec.palaceScope);
+        const citedV3UnitIds = incompleteTrace || isUncertain
+            ? []
+            : uniqueStr([...scopedFavIds, ...scopedCounterIds, ...scopedNeutralOrMixedIds]);
+        const structuralMarkerIds = incompleteTrace || isUncertain
+            ? []
+            : uniqueStr([...spec.structSupport, ...spec.structCounter]);
+        const formationRefIds = incompleteTrace || isUncertain
+            ? []
+            : uniqueStr([...formClass.supportRefs, ...formClass.counterRefs]);
         const supportingEvidenceIds = incompleteTrace || isUncertain
             ? []
-            : uniqueStr([...scopedFavIds, ...spec.structSupport]);
+            : uniqueStr([...scopedFavIds, ...spec.structSupport, ...formClass.supportRefs]);
         const countervailingEvidenceIds = incompleteTrace || isUncertain
             ? []
-            : uniqueStr([...scopedCounterIds, ...spec.structCounter]);
+            : uniqueStr([...scopedCounterIds, ...spec.structCounter, ...formClass.counterRefs]);
         const neutralOrMixedEvidenceIds = incompleteTrace || isUncertain
             ? []
             : uniqueStr(scopedNeutralOrMixedIds);
+        const unknownPolarityEvidenceIds = incompleteTrace || isUncertain
+            ? []
+            : uniqueStr(scopedUnknownIds);
         const assumptions = uniqueStr([
             ...spec.unresolvedAssumptionIds,
+            ...formClass.unresolvedRefs,
             ...(calendarUncertain ? ['CALENDAR_CERTAINTY_NOT_COMPUTED'] : []),
             ...(hourUncertain ? [hourUncertaintyReason ?? 'HOUR_UNCERTAINTY_UNRESOLVED'] : []),
             ...(incompleteTrace ? ['SELECTION_TRACE_INCOMPLETE'] : []),
@@ -3824,6 +3922,10 @@ function buildControlledSevenThemesSynthesisFromData(rawOpts) {
             supporting: supportingEvidenceIds.length,
             countervailing: countervailingEvidenceIds.length,
             neutralOrMixed: neutralOrMixedEvidenceIds.length,
+            unknownPolarity: unknownPolarityEvidenceIds.length,
+            v3Units: citedV3UnitIds.length,
+            structuralMarkers: structuralMarkerIds.length,
+            formationRefs: formationRefIds.length,
             schoolDisagreements: spec.schoolDisagreements.length,
             unresolvedAssumptions: assumptions.length,
         };
@@ -3840,6 +3942,10 @@ function buildControlledSevenThemesSynthesisFromData(rawOpts) {
             supportingEvidenceIds,
             countervailingEvidenceIds,
             neutralOrMixedEvidenceIds,
+            unknownPolarityEvidenceIds,
+            citedV3UnitIds,
+            structuralMarkerIds,
+            formationRefIds,
             counts,
             schoolDisagreements: spec.schoolDisagreements,
             unresolvedAssumptionIds: assumptions,
@@ -3855,6 +3961,10 @@ function buildControlledSevenThemesSynthesisFromData(rawOpts) {
     const tatAchAxisPreserved = axesCovered.includes('SYNTH-AX-07')
         && Array.isArray(themesById.strengths_vulnerabilities?.palaceScope)
         && themesById.strengths_vulnerabilities.palaceScope.includes('tat_ach');
+    const allThemeV3Refs = themes.flatMap((t) => t.citedV3UnitIds);
+    const uniqueCitedUnitIds = uniqueStr(allThemeV3Refs);
+    const uniqueCitedUnitCount = uniqueCitedUnitIds.length;
+    const totalThemeUnitReferences = allThemeV3Refs.length;
     const publicEvidenceCleared = Boolean(incompleteTrace || isUncertain);
     const core = {
         schema: CONTROLLED_SEVEN_THEMES_SCHEMA,
@@ -3879,6 +3989,10 @@ function buildControlledSevenThemesSynthesisFromData(rawOpts) {
         all11DomainsCovered: ELEVEN_SYNTHESIS_DOMAIN_IDS.every((d) => coveredDomains.includes(d)),
         all6Plus1AxesCovered,
         tatAchAxisPreserved,
+        uniqueCitedUnitIds,
+        uniqueCitedUnitCount,
+        totalThemeUnitReferences,
+        overlapDisclosed: true,
         themesById,
         themes,
     };
@@ -3905,6 +4019,10 @@ function buildControlledSevenThemesSynthesisFromData(rawOpts) {
             all11DomainsCovered: false,
             all6Plus1AxesCovered: false,
             tatAchAxisPreserved: false,
+            uniqueCitedUnitIds: [],
+            uniqueCitedUnitCount: 0,
+            totalThemeUnitReferences: 0,
+            overlapDisclosed: true,
             themesById: {},
             themes: [],
         };
@@ -3989,6 +4107,7 @@ function buildPhase4WholeChartIntelligenceFromData(rawOpts) {
             ...governance,
             ok: false,
             status: 'NOT_EVALUABLE',
+            traceStatus: 'INCOMPLETE_TRACE',
             reasonCode: 'INVALID_OR_INCOMPLETE_CHART',
             starSystem60Deep: null,
             formationLifecycle86: null,
@@ -4048,33 +4167,28 @@ function buildPhase4WholeChartIntelligenceFromData(rawOpts) {
     // 1. WS-E: Deep 60 Tinh Hệ (Two-Regime + 4-Zone Catalyst/Breaker + L-10 + UNVARIANTED 0/60 Lock)
     const tinhHeRaw = evaluateSharedTinhHe60Deep(chartForShared, { authority });
     const starSystem60Deep = tinhHeRaw?.ok
-        ? {
-            ok: true,
-            status: tinhHeRaw.status,
-            schemaVersion: tinhHeRaw.schemaVersion,
-            tuViBranchId: tinhHeRaw.tuViBranchId,
-            unvariantedLockedZeroPalaces: [...UNVARIANTED_SECONDARY_PALACES],
-            explicitTrungChauPrintVerified: false,
-            sbZzQuarantined: true,
-            blind60x12MultiplicationPrevented: true,
-            deepSummary: {
-                evaluatedCanonicalPalaceCount: tinhHeRaw.deepSummary?.evaluatedCanonicalPalaceCount ?? 12,
-                thanOverlayEvaluated: Boolean(tinhHeRaw.deepSummary?.thanOverlayEvaluated),
-                natalTuHoaStemName: tinhHeRaw.deepSummary?.natalTuHoaStemName ?? null,
-                natalTuHoaDisputedSlotCount: tinhHeRaw.deepSummary?.natalTuHoaDisputedSlotCount ?? 0,
-                natalTuHoaDisputedSlotKeys: [...(tinhHeRaw.deepSummary?.natalTuHoaDisputedSlotKeys ?? [])],
-                coherenceKindCounts: { ...(tinhHeRaw.deepSummary?.coherenceKindCounts ?? {}) },
-            },
-            byPalace: Object.fromEntries(PALACE_FUNCTION_ORDER.map((fn) => {
+        ? (() => {
+            const coherenceKindCounts = {};
+            const byPalace = Object.fromEntries(PALACE_FUNCTION_ORDER.map((fn) => {
                 const pe = tinhHeRaw.palaces?.[fn];
                 const dr = pe?.deepRelational ?? {};
+                const coherenceKind = dr.structuralTransformations?.tamPhuongTuChinhTriad?.coherenceKind ?? null;
+                if (typeof coherenceKind === 'string' && coherenceKind.length > 0) {
+                    coherenceKindCounts[coherenceKind] = (coherenceKindCounts[coherenceKind] ?? 0) + 1;
+                }
+                const catalystCount = Array.isArray(dr.catalystsAndBreakers?.allCatalystsAllZones)
+                    ? dr.catalystsAndBreakers.allCatalystsAllZones.length
+                    : 0;
+                const breakerCount = Array.isArray(dr.catalystsAndBreakers?.allBreakersAllZones)
+                    ? dr.catalystsAndBreakers.allBreakersAllZones.length
+                    : 0;
                 return [fn, {
                     functionId: fn,
                     classificationKind: pe?.classificationKind ?? null,
                     systemId: stripHan(pe?.systemId ?? pe?.vcdSystemId ?? null),
-                    coherenceKind: dr.coherence?.coherenceKind ?? null,
-                    catalystCount: dr.coexistence?.catalystCount ?? 0,
-                    breakerCount: dr.coexistence?.breakerCount ?? 0,
+                    coherenceKind,
+                    catalystCount,
+                    breakerCount,
                     bothSidesKept: true,
                     unvariantedZeroLocked: UNVARIANTED_SECONDARY_PALACES.includes(fn),
                     regimeLedger: {
@@ -4084,12 +4198,31 @@ function buildPhase4WholeChartIntelligenceFromData(rawOpts) {
                         explicitTrungChauPrintVerified: false,
                     },
                 }];
-            })),
-            publication: 'WITHHELD',
-            scoring: 'NONE',
-            netting: false,
-            winner: null,
-        }
+            }));
+            return {
+                ok: true,
+                status: tinhHeRaw.status,
+                schemaVersion: tinhHeRaw.schemaVersion,
+                tuViBranchId: tinhHeRaw.tuViBranchId,
+                unvariantedLockedZeroPalaces: [...UNVARIANTED_SECONDARY_PALACES],
+                explicitTrungChauPrintVerified: false,
+                sbZzQuarantined: true,
+                blind60x12MultiplicationPrevented: true,
+                deepSummary: {
+                    evaluatedCanonicalPalaceCount: tinhHeRaw.deepSummary?.evaluatedCanonicalPalaceCount ?? 12,
+                    thanOverlayEvaluated: Boolean(tinhHeRaw.deepSummary?.thanOverlayEvaluated),
+                    natalTuHoaStemName: tinhHeRaw.deepSummary?.natalTuHoaStemName ?? null,
+                    natalTuHoaDisputedSlotCount: tinhHeRaw.deepSummary?.natalTuHoaDisputedSlotCount ?? 0,
+                    natalTuHoaDisputedSlotKeys: [...(tinhHeRaw.deepSummary?.natalTuHoaDisputedSlotKeys ?? [])],
+                    coherenceKindCounts,
+                },
+                byPalace,
+                publication: 'WITHHELD',
+                scoring: 'NONE',
+                netting: false,
+                winner: null,
+            };
+        })()
         : {
             ok: false,
             status: tinhHeRaw?.status ?? 'UNRESOLVED_AUTHORITY',
@@ -4181,54 +4314,65 @@ function buildPhase4WholeChartIntelligenceFromData(rawOpts) {
     // 3. WS-F: Natal L-10 Tứ Hóa, Topology-Only Phi Tinh & School-Isolated Lai Nhân Cung
     const tuHoaRaw = evaluateSharedTuHoaPhiTinh(chartForShared, { authority });
     const tuHoaAndPhiTinhTopology = tuHoaRaw?.ok
-        ? {
-            ok: true,
-            status: tuHoaRaw.status,
-            schemaVersion: tuHoaRaw.schemaVersion,
-            stemName: tuHoaRaw.natalTuHoaAndSongLoc?.stemName ?? null,
-            stemIndex: tuHoaRaw.natalTuHoaAndSongLoc?.stemIndex ?? null,
-            unanimousSlotCount: tuHoaRaw.natalTuHoaAndSongLoc?.unanimousCount ?? 0,
-            disputedSlotCount: tuHoaRaw.natalTuHoaAndSongLoc?.disputedCount ?? 0,
-            disputedSlots: (tuHoaRaw.natalTuHoaAndSongLoc?.disputedSlots ?? []).map((ds) => ({
-                slotKey: ds.slotKey ?? null,
-                slot: ds.slot ?? null,
-                status: ds.status ?? 'UNRESOLVED_DISPUTED_STEM',
+        ? (() => {
+            const natal = tuHoaRaw.natalTuHoaAndSongLoc ?? {};
+            const natalSlots = Array.isArray(natal.natalSlots) ? natal.natalSlots : [];
+            const unanimousSlotCount = natalSlots.filter((s) => s?.slotStatus === 'B3_UNANIMOUS_NATAL_DETERMINATE').length;
+            const disputedSlotRecords = natalSlots.filter((s) => s?.slotStatus === 'UNRESOLVED_OR_GATED');
+            const disputedSlotCount = disputedSlotRecords.length;
+            const disputedSlots = disputedSlotRecords.map((ds) => ({
+                slotKey: (typeof ds.stemName === 'string' && typeof ds.hoaSlot === 'string')
+                    ? `${ds.stemName}:${ds.hoaSlot}`
+                    : (ds.slotKey ?? null),
+                slot: ds.hoaSlot ?? ds.slot ?? null,
+                status: ds.gatingReason ?? ds.slotStatus ?? 'UNRESOLVED_DISPUTED_STEM',
                 winner: null,
-            })),
-            songLocStaticPointer: tuHoaRaw.phiTinhTopologyGraph?.patterns?.songLocStaticPointer ?? null,
-            topologyGraphSummary: {
-                nodeCount: tuHoaRaw.phiTinhTopologyGraph?.nodeCount ?? 0,
-                edgeCount: tuHoaRaw.phiTinhTopologyGraph?.edgeCount ?? 0,
-                resolvedEdgeCount: tuHoaRaw.phiTinhTopologyGraph?.resolvedEdgeCount ?? 0,
-                unresolvedEdgeCount: tuHoaRaw.phiTinhTopologyGraph?.unresolvedEdgeCount ?? 0,
-                topologyOnly: true,
-                semanticProseAuthorized: false,
-                graphSha256: tuHoaRaw.phiTinhTopologyGraph?.graphSha256 ?? null,
-                patternCounts: {
-                    tuHoaLyTam: tuHoaRaw.phiTinhTopologyGraph?.patterns?.tuHoaLyTam?.count ?? 0,
-                    tuHoaHuongTam: tuHoaRaw.phiTinhTopologyGraph?.patterns?.tuHoaHuongTam?.count ?? 0,
-                    kyChuyenKy: tuHoaRaw.phiTinhTopologyGraph?.patterns?.kyChuyenKy?.count ?? 0,
-                    locTuyKyTau: tuHoaRaw.phiTinhTopologyGraph?.patterns?.locTuyKyTau?.coLandingCount ?? 0,
-                    locChuyenKy: tuHoaRaw.phiTinhTopologyGraph?.patterns?.locChuyenKy?.count ?? 0,
-                    phapTuong: tuHoaRaw.phiTinhTopologyGraph?.patterns?.phapTuong?.count ?? 0,
-                    xuyenLienConvergent: tuHoaRaw.phiTinhTopologyGraph?.patterns?.xuyenLien?.convergentGroupCount ?? 0,
-                    xuyenLienMutual: tuHoaRaw.phiTinhTopologyGraph?.patterns?.xuyenLien?.mutualLinkCount ?? 0,
+            }));
+            const bpSchool = tuHoaRaw.laiNhanStructural?.schools?.bac_phai_kham_thien;
+            return {
+                ok: true,
+                status: tuHoaRaw.status,
+                schemaVersion: tuHoaRaw.schemaVersion,
+                stemName: natal.birthYearStemName ?? natal.stemName ?? null,
+                stemIndex: natal.birthYearStemIndex ?? natal.stemIndex ?? null,
+                unanimousSlotCount,
+                disputedSlotCount,
+                disputedSlots,
+                songLocStaticPointer: tuHoaRaw.phiTinhTopologyGraph?.patterns?.songLocStaticPointer ?? null,
+                topologyGraphSummary: {
+                    nodeCount: tuHoaRaw.phiTinhTopologyGraph?.nodeCount ?? 0,
+                    edgeCount: tuHoaRaw.phiTinhTopologyGraph?.edgeCount ?? 0,
+                    resolvedEdgeCount: tuHoaRaw.phiTinhTopologyGraph?.resolvedEdgeCount ?? 0,
+                    unresolvedEdgeCount: tuHoaRaw.phiTinhTopologyGraph?.unresolvedEdgeCount ?? 0,
+                    topologyOnly: true,
+                    semanticProseAuthorized: false,
+                    graphSha256: tuHoaRaw.phiTinhTopologyGraph?.graphSha256 ?? null,
+                    patternCounts: {
+                        tuHoaLyTam: tuHoaRaw.phiTinhTopologyGraph?.patterns?.tuHoaLyTam?.count ?? 0,
+                        tuHoaHuongTam: tuHoaRaw.phiTinhTopologyGraph?.patterns?.tuHoaHuongTam?.count ?? 0,
+                        kyChuyenKy: tuHoaRaw.phiTinhTopologyGraph?.patterns?.kyChuyenKy?.count ?? 0,
+                        locTuyKyTau: tuHoaRaw.phiTinhTopologyGraph?.patterns?.locTuyKyTau?.coLandingCount ?? 0,
+                        locChuyenKy: tuHoaRaw.phiTinhTopologyGraph?.patterns?.locChuyenKy?.count ?? 0,
+                        phapTuong: tuHoaRaw.phiTinhTopologyGraph?.patterns?.phapTuong?.count ?? 0,
+                        xuyenLienConvergent: tuHoaRaw.phiTinhTopologyGraph?.patterns?.xuyenLien?.convergentGroupCount ?? 0,
+                        xuyenLienMutual: tuHoaRaw.phiTinhTopologyGraph?.patterns?.xuyenLien?.mutualLinkCount ?? 0,
+                    },
                 },
-            },
-            laiNhanSummary: {
-                schoolsMerged: false,
-                bacPhaiFunctionId: tuHoaRaw.laiNhanStructural?.schools?.bac_phai_kham_thien?.laiNhanFunctionId ?? null,
-                bacPhaiBranchId: tuHoaRaw.laiNhanStructural?.schools?.bac_phai_kham_thien?.laiNhanBranchId ?? null,
-                namPhaiApplicability: tuHoaRaw.laiNhanStructural?.schools?.nam_phai_toan_thu?.applicability ?? 'ABSENT_NOT_USED',
-                trungChauApplicability: tuHoaRaw.laiNhanStructural?.schools?.trung_chau_three_plate?.applicability ?? 'ABSENT_REPLACED_BY_THREE_PLATE',
-                winnerProfileId: null,
-            },
-            nonNatalStatus: 'WITHHELD',
-            publication: 'WITHHELD',
-            scoring: 'NONE',
-            netting: false,
-            winner: null,
-        }
+                laiNhanSummary: {
+                    schoolsMerged: false,
+                    bacPhaiFunctionId: bpSchool?.laiNhanPalaceId ?? bpSchool?.laiNhanFunctionId ?? null,
+                    bacPhaiBranchId: bpSchool?.laiNhanBranchId ?? null,
+                    namPhaiApplicability: tuHoaRaw.laiNhanStructural?.schools?.nam_phai_toan_thu?.applicability ?? 'ABSENT_NOT_USED',
+                    trungChauApplicability: tuHoaRaw.laiNhanStructural?.schools?.trung_chau_three_plate?.applicability ?? 'ABSENT_REPLACED_BY_THREE_PLATE',
+                    winnerProfileId: null,
+                },
+                nonNatalStatus: 'WITHHELD',
+                publication: 'WITHHELD',
+                scoring: 'NONE',
+                netting: false,
+                winner: null,
+            };
+        })()
         : {
             ok: false,
             status: tuHoaRaw?.status ?? 'UNRESOLVED_AUTHORITY',
@@ -4277,7 +4421,7 @@ function buildPhase4WholeChartIntelligenceFromData(rawOpts) {
             axisId: 'menh_than',
             claimIds: [],
             schools: ['nam_phai_toan_thu', 'trung_chau_derived_structural'],
-            topicVi: '60 Tinh Hệ: giữ song song đối chiếu Nam Phái Toàn Thư (Regime D-A) và hệ trục cấu trúc suy dẫn có kiểm soát (Regime D-B), khóa 0/60 tại Phụ Mẫu, Nô Bộc, Huynh Đệ.',
+            topicVi: '60 Tinh Hệ: giữ song song đối chiếu Nam Phái Toàn Thư và hệ trục cấu trúc suy dẫn có kiểm soát, khóa 0/60 tại Phụ Mẫu, Nô Bộc, Huynh Đệ.',
             winner: null,
             winnerProfileId: null,
             bothSidesKept: true,
@@ -4355,7 +4499,7 @@ function buildPhase4WholeChartIntelligenceFromData(rawOpts) {
             layer: 'LAYER_4_D4_SYNTHESIS',
             kind: 'D4_AUTHORITY_UNADOPTED',
             code: !d4AActive ? 'D4_NOT_ADOPTED' : 'D4_ENTAILMENT_NOT_ADOPTED',
-            summaryLabelVi: 'Quy ước tổng hợp D-4 hoặc MDC-D4-ENTAIL/1 chưa kích hoạt trong phiên này.',
+            summaryLabelVi: 'Quy ước tổng hợp toàn lá số và liên kết chứng cứ liên cung chưa kích hoạt trong phiên này.',
         });
     }
     if (!starSystem60Deep.ok) {
@@ -4393,13 +4537,13 @@ function buildPhase4WholeChartIntelligenceFromData(rawOpts) {
             layer: 'LAYER_3_FORMATIONS_86',
             kind: 'FORMATION_D2_PROSE_HELD',
             code: 'D2_PROSE_WITHHELD',
-            summaryLabelVi: 'Vòng đời 86 cách cục chỉ ghi nhận cấu trúc Thành–Phá–Biến–Cứu Giải, giữ lại văn xuôi theo D-2.',
+            summaryLabelVi: 'Vòng đời 86 cách cục chỉ ghi nhận cấu trúc Thành–Phá–Biến–Cứu Giải, giữ lại luận giải văn xuôi theo quy ước cách cục.',
         },
         {
             layer: 'LAYER_4_TEMPORAL',
             kind: 'TEMPORAL_TIEU_VAN_DAU_QUAN_NGUYET_HAN_HOLD',
             code: 'TIEU_VAN_M5_12_OPEN_GENDER_POLARITY',
-            summaryLabelVi: 'Tiểu Vận, Đẩu Quân và Nguyệt Hạn được giữ lại ở trạng thái chặn có kiểm soát theo D-7.',
+            summaryLabelVi: 'Tiểu Vận, Đẩu Quân và Nguyệt Hạn được giữ lại ở trạng thái chặn có kiểm soát theo quy ước tầng vận hạn.',
         },
     );
     if (vcdStructuralEvidence && (vcdStructuralEvidence.status === 'UNRESOLVED' || vcdStructuralEvidence.status === 'UNRESOLVED_AUTHORITY')) {
@@ -4407,7 +4551,7 @@ function buildPhase4WholeChartIntelligenceFromData(rawOpts) {
             layer: 'LAYER_1_VCD_D5',
             kind: 'VCD_D5_UNRESOLVED',
             code: vcdStructuralEvidence.status,
-            summaryLabelVi: 'Ngữ cảnh Vô Chính Diệu đang giữ trạng thái chưa xác định theo D-5.',
+            summaryLabelVi: 'Ngữ cảnh Vô Chính Diệu đang giữ trạng thái chưa xác định theo quy ước mượn sao cung trống.',
         });
     }
     if (incompleteTrace) {
@@ -4501,14 +4645,20 @@ function buildPhase4WholeChartIntelligenceFromData(rawOpts) {
         },
     };
 
+    const traceFailed = Boolean(incompleteTrace || sevenThemes.ok === false);
     const payload = {
         ...governance,
         d4SummaryActive,
         publicSummaryAuthorized,
         publicSummary: publicSummaryAuthorized ? sevenThemes.publicSummary : PUBLIC_SUMMARY_WITHHELD,
         ok: true,
-        status: calendarUncertain || hourUncertain ? 'EVALUATED_WITH_CALENDAR_OR_HOUR_UNCERTAINTY' : 'EVALUATED_CONTROLLED_WITHHELD',
-        reasonCode: calendarUncertain ? 'CALENDAR_CERTAINTY_NOT_COMPUTED' : (hourUncertain ? hourUncertaintyReason : null),
+        status: traceFailed
+            ? 'INCOMPLETE_TRACE'
+            : (calendarUncertain || hourUncertain ? 'EVALUATED_WITH_CALENDAR_OR_HOUR_UNCERTAINTY' : 'EVALUATED_CONTROLLED_WITHHELD'),
+        traceStatus: traceFailed ? 'INCOMPLETE_TRACE' : 'COMPLETE',
+        reasonCode: traceFailed
+            ? (incompleteTrace ? 'SELECTION_TRACE_INCOMPLETE' : (sevenThemes.holds?.[0] ?? sevenThemes.status ?? 'INCOMPLETE_TRACE'))
+            : (calendarUncertain ? 'CALENDAR_CERTAINTY_NOT_COMPUTED' : (hourUncertain ? hourUncertaintyReason : null)),
         starSystem60Deep,
         formationLifecycle86,
         tuHoaAndPhiTinhTopology,

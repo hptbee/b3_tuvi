@@ -205,7 +205,7 @@ test('2. buildTemporalBoundaryDisclosure and buildFourLayerIsolationSummary enfo
         'TEMPORAL_EVENT_PREDICTION',
     ]);
     assert.equal(typeof tb.disclosureVi, 'string');
-    assert.ok(tb.disclosureVi.includes('MDC-D7/1'));
+    assert.ok(tb.disclosureVi.includes('tầng vận hạn') && !tb.disclosureVi.includes('MDC-D7/1'));
     assert.equal(/[㐀-鿿豈-﫿]/.test(tb.disclosureVi), false, 'disclosureVi must be pure Vietnamese without Han characters');
 
     // Even when MDC-D7/1#D7-LN1 is in activeAuthorityKeys, temporalProseAllowed remains false

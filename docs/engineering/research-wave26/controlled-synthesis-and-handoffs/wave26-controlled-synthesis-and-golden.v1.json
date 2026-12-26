@@ -37,7 +37,7 @@
         "l3D5NonMutatingAndRLiteralOccupied": true,
         "l4TinhHeAntiConcatAndNoBlind720": true,
         "l5GovernsNeverOccupies": true,
-        "l6Catalog63ZeroReleasedAnd27Specs": true,
+        "l6Catalog63Exact10PublicP3And27Specs": true,
         "l8VisualGraph12Nodes48EdgesAnd3Schools": true,
         "l9FourLayersSeparatedAndLiveD7Ln1Aware": true,
         "l10D4ANoHoldOnLiveButHeldOnDefault": true
@@ -53,8 +53,8 @@
         "servedContextualUnitCount": 75,
         "undeterminedContextualUnitCount": 8
       },
-      "liveSynthesisDigestSha256": "2f2996c7a00bff23bd01e60e645cd308ed27ba5b4e56a1d6ea75e84d7cfad850",
-      "defaultSynthesisDigestSha256": "58e1b055b3e16ad16c217a76eace0d1525912cabe38ed4df09e599642cae7c48"
+      "liveSynthesisDigestSha256": "1e411e667b92e87bfe5c71f70ac69839844d9c5fe45218ab7a4bc0019eece58d",
+      "defaultSynthesisDigestSha256": "24ab3e65f7df29a70e4e902d23961e763cb0b908761d62eeef85a0090f220a1a"
     },
     "phaseG2_sixPairedAxesAndD4Upgrade": {
       "passed": true,
@@ -279,21 +279,21 @@
         "backendTestCountNonDecreasing": true,
         "allThreeMasterHandoffDocsExist": true
       },
-      "backendTestFileCount": 725,
+      "backendTestFileCount": 726,
       "publicToPrivateIsolationVerified": {
         "passed": true,
-        "scannedPublicFilesCount": 506,
+        "scannedPublicFilesCount": 518,
         "privateImportHits": []
       },
       "fileHygieneReports": [
         {
           "file": "backend/private/integrationHub/multiLevelSynthesisV26.js",
           "crCount": 0,
-          "lineCount": 2291,
+          "lineCount": 2332,
           "under4500Lines": true,
           "pathLeakHit": false,
           "test1bBannedHits": [],
-          "sha256Lf": "eba6738ed675c590435a26b8e65f1844c3220b6ee161c7e1298896b99aa365b6",
+          "sha256Lf": "f93ca0a822272147db0dc01f1fa9fd13a92ab008c11dab6fac734b8789470d2a",
           "passed": true
         },
         {
@@ -373,5 +373,5 @@
       ]
     }
   },
-  "artifactSha256": "315f0235d90cb583b0abf0162897cdfedbba5777b7f041c670bf173f9d76b1fd"
+  "artifactSha256": "35315c071ef852b6f2c1b2212ff6c2d9043f091207fa8f4e33bc6e854c497365"
 }

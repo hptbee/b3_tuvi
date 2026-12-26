@@ -644,12 +644,16 @@ function validateAndParseOptions(rawOptions) {
 
     let focusPalaces = [...ALL_CANONICAL_PALACES];
     if (safe.focusPalaces !== undefined) {
-        if (!Array.isArray(safe.focusPalaces) || safe.focusPalaces.length === 0) {
+        if (types.isProxy(safe.focusPalaces) || !Array.isArray(safe.focusPalaces) || safe.focusPalaces.length === 0) {
+            return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_FOCUS_PALACES' };
+        }
+        const snapFocus = snapshotPlain(safe.focusPalaces, { nodes: 256, depth: 2, keys: 128, string: 64 });
+        if (!snapFocus.ok || !Array.isArray(snapFocus.value) || snapFocus.value.length === 0) {
             return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_FOCUS_PALACES' };
         }
         const seen = new Set();
         const ordered = [];
-        for (const fn of safe.focusPalaces) {
+        for (const fn of snapFocus.value) {
             if (typeof fn !== 'string' || !VALID_FOCUS_SET.has(fn)) {
                 return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_FOCUS_PALACES' };
             }
@@ -664,21 +668,53 @@ function validateAndParseOptions(rawOptions) {
     const explicitCellKeys = new Set();
     let hasExplicitLookup = false;
     if (safe.explicitCellKeys !== undefined) {
-        if (!(safe.explicitCellKeys instanceof Set) && !Array.isArray(safe.explicitCellKeys)) {
+        if (types.isProxy(safe.explicitCellKeys)) {
             return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_EXPLICIT_CELL_KEYS' };
         }
-        hasExplicitLookup = true;
-        for (const item of safe.explicitCellKeys) {
-            if (typeof item === 'string' && item.includes(':')) explicitCellKeys.add(item);
+        if (safe.explicitCellKeys instanceof Set) {
+            if (Object.getPrototypeOf(safe.explicitCellKeys) !== Set.prototype) {
+                return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_EXPLICIT_CELL_KEYS' };
+            }
+            hasExplicitLookup = true;
+            for (const item of Set.prototype.values.call(safe.explicitCellKeys)) {
+                if (typeof item === 'string' && item.includes(':')) explicitCellKeys.add(item);
+            }
+        } else if (Array.isArray(safe.explicitCellKeys)) {
+            const snapKeys = snapshotPlain(safe.explicitCellKeys, { nodes: 4096, depth: 2, keys: 4096, string: 256 });
+            if (!snapKeys.ok || !Array.isArray(snapKeys.value)) {
+                return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_EXPLICIT_CELL_KEYS' };
+            }
+            hasExplicitLookup = true;
+            for (const item of snapKeys.value) {
+                if (typeof item === 'string' && item.includes(':')) explicitCellKeys.add(item);
+            }
+        } else {
+            return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_EXPLICIT_CELL_KEYS' };
         }
     }
     if (safe.v3ReleaseCandidates !== undefined) {
-        if (!Array.isArray(safe.v3ReleaseCandidates)) {
+        if (types.isProxy(safe.v3ReleaseCandidates) || !Array.isArray(safe.v3ReleaseCandidates)
+            || Object.getPrototypeOf(safe.v3ReleaseCandidates) !== Array.prototype) {
+            return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_V3_CANDIDATES' };
+        }
+        const candLen = safe.v3ReleaseCandidates.length;
+        const candOwnKeys = Reflect.ownKeys(safe.v3ReleaseCandidates);
+        if (candOwnKeys.length !== candLen + 1 || candOwnKeys[candLen] !== 'length') {
             return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_V3_CANDIDATES' };
         }
         hasExplicitLookup = true;
-        for (const cand of safe.v3ReleaseCandidates) {
-            if (!isPlainRecord(cand) || cand.publication !== 'released') continue;
+        for (let i = 0; i < candLen; i += 1) {
+            if (candOwnKeys[i] !== String(i)) {
+                return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_V3_CANDIDATES' };
+            }
+            const candDesc = Object.getOwnPropertyDescriptor(safe.v3ReleaseCandidates, candOwnKeys[i]);
+            if (!candDesc || !candDesc.enumerable || !Object.hasOwn(candDesc, 'value')) {
+                return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_V3_CANDIDATES' };
+            }
+            const cand = candDesc.value;
+            if (!isPlainRecord(cand)) continue;
+            const pubDesc = ownData(cand, 'publication');
+            if (!pubDesc.found || !pubDesc.data || pubDesc.value !== 'released') continue;
             const snapC = snapshotPlain(cand, { nodes: 256, depth: 6, keys: 64, string: 4096 });
             if (!snapC.ok) continue;
             const c = snapC.value;
@@ -1347,6 +1383,8 @@ export function analyzeBrightnessAndMarkers(ctx, palace) {
                 : 'NONE';
 
     const oppPalace = ctx.byBranch.get(rel.xungChieu);
+    const oppTuan = hasMarker(oppPalace, 'isTuan');
+    const oppTriet = hasMarker(oppPalace, 'isTriet');
     const bwdFlank = ctx.byBranch.get(rel.giap[0]);
     const fwdFlank = ctx.byBranch.get(rel.giap[1]);
 
@@ -1362,8 +1400,8 @@ export function analyzeBrightnessAndMarkers(ctx, palace) {
                 interactionKind,
             },
             opposite: {
-                isTuan: hasMarker(oppPalace, 'isTuan'),
-                isTriet: hasMarker(oppPalace, 'isTriet'),
+                isTuan: oppTuan,
+                isTriet: oppTriet,
             },
             flanking: {
                 backwardTuan: hasMarker(bwdFlank, 'isTuan'),
@@ -1372,7 +1410,7 @@ export function analyzeBrightnessAndMarkers(ctx, palace) {
                 forwardTriet: hasMarker(fwdFlank, 'isTriet'),
             },
         },
-        vcdMarkerGuard: majors.length === 0 && (hostTuan || hostTriet)
+        vcdMarkerGuard: majors.length === 0 && (hostTuan || hostTriet || oppTuan || oppTriet)
             ? 'D5_MARKER_READING_OPEN_UNRESOLVED_SP01'
             : 'NOT_TRIGGERED',
         brightnessAuthorityBoundary: {
@@ -1963,7 +2001,11 @@ export function evaluatePalaceDeepInteractions(chart, palaceId, options = {}) {
     if (typeof palaceId !== 'string' || !VALID_FOCUS_SET.has(palaceId)) {
         return failClosedResult('BLOCKED', 'INVALID_PALACE_ID');
     }
-    const res = evaluateDeepStarPalaceInteractions(chart, { ...options, focusPalaces: [palaceId] });
+    const optRes = validateAndParseOptions(options);
+    if (!optRes.ok) {
+        return failClosedResult(optRes.status, optRes.reasonCode);
+    }
+    const res = evaluateDeepStarPalaceInteractionsCore(chart, { ...optRes.safe, focusPalaces: [palaceId] });
     if (!res.ok) return res;
     return res.palaces[0] ?? failClosedResult('BLOCKED', 'PALACE_NOT_FOUND');
 }
@@ -1977,12 +2019,14 @@ export function evaluateDeepStarPalaceInteractions(chart, options = {}) {
     if (!optRes.ok) {
         return failClosedResult(optRes.status, optRes.reasonCode);
     }
+    return evaluateDeepStarPalaceInteractionsCore(chart, optRes.safe);
+}
+
+function evaluateDeepStarPalaceInteractionsCore(chart, safeOpts) {
     const chartRes = validateAndIndexChart(chart);
     if (!chartRes.ok) {
         return failClosedResult(chartRes.status, chartRes.reasonCode);
     }
-
-    const safeOpts = optRes.safe;
     const rawFormulas = evaluateNormalizedFormulas(chartRes.chart, combinations, {
         includeNonPublic: safeOpts.includeNonPublicFormulas,
     });

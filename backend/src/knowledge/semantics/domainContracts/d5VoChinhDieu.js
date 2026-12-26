@@ -132,24 +132,31 @@ export function d5BorrowingEvidence(normalized, opts = {}) {
     const matchingOpp = opp === null ? [] : safePalacesOf(safeChart).filter((p) => p.branchId === opp);
     const oppPalace = matchingOpp.length === 1 ? matchingOpp[0] : null;
     const oppFunctionId = oppPalace && typeof oppPalace.functionId === 'string' ? oppPalace.functionId : null;
-    // Context only when the trigger MATCHes and the opposite palace has unique branch + valid catalog stars. Markers (Tuần/Triệt) are not stars and are not cited. Stars keep their OWN palace identity.
-    const context = trigger.trigger === 'MATCH' && oppFunctionId && starsValid(oppPalace)
+    const oppHasTuanTriet = hasTuanTrietMarker(oppPalace);
+    const oppValid = Boolean(oppFunctionId && starsValid(oppPalace));
+    // Context only when the trigger MATCHes and the opposite palace has unique branch + valid catalog stars.
+    // Under adopted D5-1A, opposite-palace Tuần/Triệt holds UNRESOLVED_D5 with empty context (parity with evaluateSharedVcdD51A).
+    // Markers (Tuần/Triệt) are not stars and are not cited. Stars keep their OWN palace identity.
+    const context = trigger.trigger === 'MATCH' && oppValid && !(d5Adopted && oppHasTuanTriet)
         ? safeStarsOf(oppPalace).filter((s) => s.category !== 'marker').map((s) => ({ starId: s.starId, category: s.category, palaceFunctionId: oppFunctionId, citation: 'J2:602', role: 'BORROWING_CONTEXT' }))
         : [];
     if (!d5Adopted) {
         return deepFreeze({
             status: 'UNRESOLVED_D5', borrowedUnitIds: [], borrowedMainStarIds: [], holds: ['D5_NOT_ADOPTED', 'D5_S1_REQUIRED_EVIDENCE_MISSING'], requiredEvidence: REQUIRED_EVIDENCE,
             publication: PUBLICATION, interpretation: INTERPRETATION_HOLD, geometry: 'NAVIGATION_ONLY',
-            prospective: { scope: 'D5-S1', trigger, oppositeBranch: opp, oppositeFunctionId: oppFunctionId, context, childCount: null, countRule: 'D5-S1b WITHHELD',
+            prospective: { scope: 'D5-S1', trigger, oppositeBranch: opp, oppositeFunctionId: oppFunctionId, oppositeHasTuanTriet: oppHasTuanTriet, context, childCount: null, countRule: 'D5-S1b WITHHELD',
                 brightnessAtEmptyBranch: 'NOT_EVALUATED', tuanTrietEffect: 'NONE_ADOPTED', clauseScope: '主有幾子 only' },
         });
     }
-    const status = trigger.trigger === 'MATCH' ? 'BORROWING_CONTEXT_ONLY' : trigger.trigger === 'NO_MATCH' ? 'NOT_APPLICABLE' : 'UNRESOLVED_D5';
+    const status = trigger.trigger === 'MATCH'
+        ? (oppHasTuanTriet || !oppValid ? 'UNRESOLVED_D5' : 'BORROWING_CONTEXT_ONLY')
+        : trigger.trigger === 'NO_MATCH' ? 'NOT_APPLICABLE' : 'UNRESOLVED_D5';
+    const holds = trigger.trigger === 'MATCH' && oppHasTuanTriet ? ['D5_MARKER_READING_OPEN'] : [];
     return deepFreeze({
         status, borrowedUnitIds: [], borrowedMainStarIds: [], borrowedStarsMutateOccupancy: false, oppositeStemBorrowed: false,
         sourceAuthentication: 'UNRESOLVED', expertVerified: false, sourceBasis: 'J2:602_SECONDARY_TRANSCRIPTION_BOUNDED',
-        holds: [], requiredEvidence: REQUIRED_EVIDENCE, publication: PUBLICATION, interpretation: INTERPRETATION_HOLD, geometry: 'NAVIGATION_ONLY',
-        prospective: { scope: 'D5-S1', trigger, oppositeBranch: opp, oppositeFunctionId: oppFunctionId, context, childCount: null, countRule: 'D5-S1b WITHHELD',
+        holds, requiredEvidence: REQUIRED_EVIDENCE, publication: PUBLICATION, interpretation: INTERPRETATION_HOLD, geometry: 'NAVIGATION_ONLY',
+        prospective: { scope: 'D5-S1', trigger, oppositeBranch: opp, oppositeFunctionId: oppFunctionId, oppositeHasTuanTriet: oppHasTuanTriet, context, childCount: null, countRule: 'D5-S1b WITHHELD',
             brightnessAtEmptyBranch: 'NOT_EVALUATED', tuanTrietEffect: 'NONE_ADOPTED', clauseScope: '主有幾子 only' },
     });
 }
@@ -568,6 +575,23 @@ function computeD5MenhStructuralGeometryCore(chart, { authorityActive, inert }) 
             status: 'INVALID_CHART',
             reason: 'INVALID_OR_INCOMPLETE_MENH_THIEN_DI_CHART',
             holds: ['CHART_STRUCTURE_INVALID'],
+            borrowingStatus: 'WITHHELD_D5_S2',
+            isVcd: null,
+            occupies,
+            tamHopPalaces: [],
+            tamPhuongPalaces: [],
+            oppositePalace: null,
+        });
+    }
+
+    const menhBranchValid = Number.isInteger(menhPalace.branchId) && menhPalace.branchId >= 1 && menhPalace.branchId <= 12;
+    const diBranchValid = Number.isInteger(thienDiPalace.branchId) && thienDiPalace.branchId >= 1 && thienDiPalace.branchId <= 12;
+    if (!menhBranchValid || !diBranchValid || thienDiPalace.branchId !== oppositeBranch(menhPalace.branchId)) {
+        return deepFreeze({
+            ...baseEnvelope,
+            status: 'NOT_EVALUABLE',
+            reason: 'INVALID_OPPOSITE_PALACE_GEOMETRY',
+            holds: ['INVALID_OPPOSITE_PALACE_GEOMETRY'],
             borrowingStatus: 'WITHHELD_D5_S2',
             isVcd: null,
             occupies,
