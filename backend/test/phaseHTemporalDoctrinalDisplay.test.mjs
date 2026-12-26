@@ -16,6 +16,7 @@ import {
     TEMPORAL_DISPLAY_ALLOWED_POINTERS,
     TEMPORAL_DISPLAY_FILTERED_OUT_SURFACES,
     buildSharedTemporalIntelligenceEnvelope,
+    buildTemporalAssessment,
     classifyTetVsLapXuanWindow,
     evaluateSharedTemporalDisplay as evaluateCoreTemporalDisplay,
 } from '../src/time/sharedTemporalDisplay.js';
@@ -724,4 +725,114 @@ test('P6B Bug 1 & Bug 2: 6-slot disputed Natal Tu Hoa parity (Mau/Quy) and birth
     assert.equal(bothSidesE4b.temporalAssessment.governance.scoring, 'NONE');
     assert.equal(bothSidesE4b.temporalAssessment.governance.netting, false);
     assert.deepEqual(datedEventProblems(bothSidesE4b), []);
+});
+
+test('P6D-T002: 1984 divergence hold/disclosure strictly scoped to 69 divergent days, year1984Disclosure kept on all 366 days, and D7 alias export matches', () => {
+    assert.equal(buildTemporalAssessment, buildSharedTemporalIntelligenceEnvelope);
+
+    const view2026 = { date: { day: 1, month: 6, year: 2026 }, timezone: 'Asia/Ho_Chi_Minh' };
+    const birth1970 = { day: 15, month: 6, year: 1970, hour: 8, gender: 1 };
+
+    const boundaryCases = [
+        [{ year: 1984, month: 2, day: 29 }, false, true],
+        [{ year: 1984, month: 3, day: 15 }, false, true],
+        [{ year: 1984, month: 5, day: 29 }, false, true],
+        [{ year: 1984, month: 5, day: 30 }, true, true],
+        [{ year: 1984, month: 6, day: 28 }, true, true],
+        [{ year: 1984, month: 6, day: 29 }, false, true],
+        [{ year: 1984, month: 11, day: 22 }, false, true],
+        [{ year: 1984, month: 11, day: 23 }, true, true],
+        [{ year: 1984, month: 12, day: 31 }, true, true],
+        [{ year: 1985, month: 1, day: 1 }, false, false],
+    ];
+
+    for (const [date, expectedDivergent, expectedDisclosureObject] of boundaryCases) {
+        const tag = `${date.year}-${String(date.month).padStart(2, '0')}-${String(date.day).padStart(2, '0')}`;
+        const sides = [
+            ['birth', { ...date, hour: 8, gender: -1 }, view2026],
+            ['view', birth1970, { date, timezone: 'Asia/Ho_Chi_Minh' }],
+        ];
+        for (const [side, birthInput, viewReq] of sides) {
+            const env = buildTemporalAssessment(birthInput, viewReq, { authority: LIVE_AUTHORITY });
+            assert.equal(env.ok, true, `${side} ${tag}: envelope ok`);
+
+            const disc = env.calendarGuard.year1984Disclosure;
+            if (expectedDisclosureObject) {
+                assert.ok(disc, `${side} ${tag}: year1984Disclosure kept for 1984`);
+                assert.equal(disc.code, 'CALENDAR_1984_UTC7_VS_UTC8_DISCLOSURE');
+                assert.equal(disc.withinDivergenceSpan, expectedDivergent, `${side} ${tag}: withinDivergenceSpan`);
+            } else {
+                assert.equal(disc, null, `${side} ${tag}: year1984Disclosure null outside 1984`);
+            }
+
+            // MDC-D7-ASSESS/1 remains unadopted independently of the 1984 hold
+            const boundary = env.temporalAssessment.publicSurfaceBoundary;
+            assert.equal(boundary.d7AssessActive, false, `${side} ${tag}: d7AssessActive false`);
+            assert.equal(boundary.held, true, `${side} ${tag}: held true due to unadopted D7-ASSESS-V1`);
+            assert.ok(
+                boundary.reasonCodes.includes('D7_ASSESS_V1_NOT_ADOPTED'),
+                `${side} ${tag}: D7_ASSESS_V1_NOT_ADOPTED checked separately`,
+            );
+
+            assert.equal(
+                boundary.reasonCodes.includes('CALENDAR_1984_UTC7_VS_UTC8_HOLD'),
+                expectedDivergent,
+                `${side} ${tag}: CALENDAR_1984_UTC7_VS_UTC8_HOLD strictly matches divergence span`,
+            );
+            assert.equal(
+                env.temporalAssessment.countervailingEvidence.some(
+                    (e) => e.disclosureId === 'CALENDAR_1984_UTC7_VS_UTC8_DISCLOSURE',
+                ),
+                expectedDivergent,
+                `${side} ${tag}: CALENDAR_1984_UTC7_VS_UTC8_DISCLOSURE strictly matches divergence span`,
+            );
+            assert.equal(
+                env.temporalAssessment.changedStructuralConditions.some(
+                    (c) => c.conditionId === 'CALENDAR_1984_UTC7_VS_UTC8_SENSITIVITY',
+                ),
+                expectedDivergent,
+                `${side} ${tag}: CALENDAR_1984_UTC7_VS_UTC8_SENSITIVITY strictly matches divergence span`,
+            );
+            assert.deepEqual(datedEventProblems(env), []);
+        }
+    }
+
+    // Full 366-day leap-year 1984 sweep
+    let totalDays = 0;
+    let divergentCount = 0;
+    let nonDivergentCount = 0;
+    const cursor = new Date(Date.UTC(1984, 0, 1));
+    while (cursor.getUTCFullYear() === 1984) {
+        totalDays += 1;
+        const viewDate = {
+            year: cursor.getUTCFullYear(),
+            month: cursor.getUTCMonth() + 1,
+            day: cursor.getUTCDate(),
+        };
+        const env = buildTemporalAssessment(
+            birth1970,
+            { date: viewDate, timezone: 'Asia/Ho_Chi_Minh' },
+            { authority: LIVE_AUTHORITY },
+        );
+        assert.equal(env.ok, true);
+        const disc = env.calendarGuard.year1984Disclosure;
+        assert.ok(disc, `day ${totalDays}: year1984Disclosure present`);
+        const isDiv = disc.withinDivergenceSpan === true;
+        if (isDiv) divergentCount += 1;
+        else nonDivergentCount += 1;
+
+        const boundary = env.temporalAssessment.publicSurfaceBoundary;
+        assert.ok(boundary.reasonCodes.includes('D7_ASSESS_V1_NOT_ADOPTED'));
+        assert.equal(boundary.reasonCodes.includes('CALENDAR_1984_UTC7_VS_UTC8_HOLD'), isDiv);
+        assert.equal(
+            env.temporalAssessment.countervailingEvidence.some(
+                (e) => e.disclosureId === 'CALENDAR_1984_UTC7_VS_UTC8_DISCLOSURE',
+            ),
+            isDiv,
+        );
+        cursor.setUTCDate(cursor.getUTCDate() + 1);
+    }
+    assert.equal(totalDays, 366);
+    assert.equal(divergentCount, 69);
+    assert.equal(nonDivergentCount, 297);
 });
