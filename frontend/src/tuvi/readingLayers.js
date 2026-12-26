@@ -205,7 +205,9 @@ export function majorStarsOf(palace) {
 
 export function supportingStarsOf(palace) {
   if (!palace?.stars) return [];
-  return palace.stars.filter((s) => s.category !== 'chinh_tinh' && s.list !== 'major');
+  return palace.stars.filter(
+    (s) => s.category !== 'chinh_tinh' && s.category !== 'tu_hoa' && s.category !== 'marker' && s.list !== 'major',
+  );
 }
 
 /**
@@ -534,14 +536,19 @@ export function buildPalaceInteractionSummary(chart, palaceId, analysis = null) 
   const doiCung = geometry?.xungChieu || null;
   const isVoChinhDieu = majors.length === 0;
 
-  const beneficial = supportings.filter((s) => s.list === 'good');
-  const adverse = supportings.filter((s) => s.list === 'bad');
-  const other = supportings.filter((s) => s.list !== 'good' && s.list !== 'bad');
+  // Preserve legacy chartDigest placement in boxes while mapping V3/UI taxonomy accurately:
+  // tuong_quan ("Tướng Quân") -> unfavourable (adverse / Sát/Bại), quan_phu_f9 ("Quan Phù") -> mixed (other / Khác).
+  const isTuongQuan = (s) => s.starId === 'tuong_quan' || s.name === 'Tướng Quân';
+  const isQuanPhuF9 = (s) => s.starId === 'quan_phu_f9' || s.name === 'Quan Phù';
+  const beneficial = supportings.filter((s) => s.list === 'good' && !isTuongQuan(s) && !isQuanPhuF9(s));
+  const adverse = supportings.filter((s) => !isQuanPhuF9(s) && (s.list === 'bad' || isTuongQuan(s)));
+  const other = supportings.filter((s) => isQuanPhuF9(s) || (s.list !== 'good' && s.list !== 'bad' && !isTuongQuan(s)));
   const toStarBrief = (s) => ({
     key: s.key,
     starId: s.starId || null,
     name: s.name,
     list: s.list,
+    brightness: s.brightness || null,
     brightnessLabel: s.brightnessLabel || null,
   });
 

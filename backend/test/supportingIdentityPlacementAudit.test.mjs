@@ -166,7 +166,7 @@ test('Thiên Quý [2,8,14,20,26] and Hỏa/Linh per-star 168/288 vs joint 48/288
 });
 
 test('Brightness isolation (D6 22 keys, Văn Khúc 9/12 supBr diffs, zero SB_ZZ runtime imports)', () => {
-    assert.equal(D6_LABELS_ACTIVE, false);
+    assert.equal(D6_LABELS_ACTIVE, true);
     const allStatusKeys = Object.keys(starStatus);
     assert.equal(allStatusKeys.length, 22);
     const expectedD6Keys = [...Object.values(D6_TAN_BIEN_STARS), ...Object.values(D6_UNSOURCED_STARS)];

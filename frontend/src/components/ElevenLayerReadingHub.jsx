@@ -1,6 +1,7 @@
 import { memo, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { YEAR_BRANCHES } from './structuredAnalysisContract.js';
 import { mapChart, palaceTitle } from '../tuvi/chartModel.js';
+import { brightnessText } from '../tuvi/brightnessProvenance.js';
 import { contextualStarId, functionPalaceId } from '../tuvi/contextualInterpretations.js';
 import { EPISTEMIC_BADGES, EPISTEMIC_BADGE_IDS, badgeIdsForV3Readings, getEpistemicBadge, partitionV3Readings } from '../tuvi/epistemicBadges.js';
 import {
@@ -34,6 +35,11 @@ import './ElevenLayerReadingHub.css';
 
 const RETRYABLE_STAR_STATUSES = ['network_failure', 'server_error', 'rate_limited'];
 const ERROR_STAR_STATUSES = ['network_failure', 'server_error', 'rate_limited', 'invalid_response'];
+
+function starNameWithBrightness(star) {
+  const b = brightnessText(star);
+  return b ? `${star.name} — ${b}` : star.name;
+}
 
 function ReadingsFetchState({ status, retry }) {
   if (status === 'loading') {
@@ -147,7 +153,7 @@ function PalaceInteractionCard({ interaction, mode, onSwitchLayer }) {
           <dt>Chính tinh đồng cung</dt>
           <dd>
             {cohostingMajors.length > 0
-              ? cohostingMajors.map((s) => (s.brightnessLabel ? `${s.name} (${s.brightnessLabel})` : s.name)).join(', ')
+              ? cohostingMajors.map(starNameWithBrightness).join(', ')
               : 'Vô Chính Diệu (không có chính tinh tọa thủ)'}
           </dd>
         </div>
@@ -303,6 +309,7 @@ function SupportingStarContextualPanel({ star, palace, committedChart, committed
   const invalidResponse = batchInvalid || (needSingle && single.status === 'invalid_response');
   const fetchError = batchFailed || (needSingle && (single.status === 'error' || single.status === 'unavailable'));
   const uncertain = natalUncertain || batchEntry?.availability === 'not_evaluable' || (needSingle && single.status === 'uncertain');
+  const noApplicable = batchEntry && !batchOnlyFormationPeers ? batchEntry.availability === 'no_applicable' : false;
   const retryFn = batchFailed || batchInvalid ? chartReadings?.retry : single.retry;
 
   const { explicit, derived, formation } = useMemo(() => partitionV3Readings(interpretations), [interpretations]);
@@ -389,7 +396,9 @@ function SupportingStarContextualPanel({ star, palace, committedChart, committed
         <p className="hub-neutral-box" role="status">
           {uncertain
             ? 'Chưa đủ dữ liệu chắc chắn để đánh giá diễn giải cho phụ tinh này tại cung này.'
-            : 'Chưa có diễn giải đã phát hành cho lựa chọn này. Hệ thống không tự thay thế bằng kiến thức chung.'}
+            : noApplicable
+              ? 'Các luận giải đã phát hành cho lựa chọn này không khớp điều kiện trên lá số đang xem. Hệ thống không tự thay thế bằng kiến thức chung.'
+              : 'Chưa có diễn giải đã phát hành cho lựa chọn này. Hệ thống không tự thay thế bằng kiến thức chung.'}
         </p>
       )}
       <GeneralStarDisclosure key={`sup:${palace.id}:${star.key}`} star={star} />
@@ -974,7 +983,9 @@ function ElevenLayerReadingHub({
                                 : 'Cách cục')
                           : (starReading?.availability === 'not_evaluable' || calendarUncertain || chartWideUncertain)
                             ? 'Chưa xác định'
-                            : 'Chưa phát hành';
+                            : starReading?.availability === 'no_applicable'
+                              ? 'Không khớp điều kiện'
+                              : 'Chưa phát hành';
                       return (
                         <button
                           key={s.key}
@@ -989,7 +1000,7 @@ function ElevenLayerReadingHub({
                             supportingKey: pickedSupportingKey,
                           })}
                         >
-                          <span>{s.name}{s.brightnessLabel ? ` (${s.brightnessLabel})` : ''}</span>
+                          <span>{starNameWithBrightness(s)}</span>
                           {chipTag && <span className="hub-chip-meta">{chipTag}</span>}
                         </button>
                       );
@@ -1062,7 +1073,9 @@ function ElevenLayerReadingHub({
                     <p className="hub-neutral-box" role="status">
                       {activeMajorReading?.availability === 'not_evaluable' || calendarUncertain || chartWideUncertain
                         ? `Chưa đủ dữ liệu chắc chắn để đánh giá diễn giải của ${activeMajorStar.name} tại cung ${palaceTitle(activePalace)}.`
-                        : 'Chưa có diễn giải đã phát hành cho lựa chọn này. Hệ thống không tự thay thế bằng kiến thức chung.'}
+                        : activeMajorReading?.availability === 'no_applicable'
+                          ? 'Các luận giải đã phát hành cho lựa chọn này không khớp điều kiện trên lá số đang xem. Hệ thống không tự thay thế bằng kiến thức chung.'
+                          : 'Chưa có diễn giải đã phát hành cho lựa chọn này. Hệ thống không tự thay thế bằng kiến thức chung.'}
                     </p>
                   )}
                   <GeneralStarDisclosure key={`maj:${activePalace.id}:${activeMajorStar.key}`} star={activeMajorStar} />
@@ -1087,7 +1100,15 @@ function ElevenLayerReadingHub({
                   <div className="hub-chip-list">
                     {palaceSupportings.map((s) => {
                       const isSelected = s.key === activeSupportingStar?.key;
-                      const toneTag = s.list === 'good' ? 'Cát/Phụ' : s.list === 'bad' ? 'Sát/Bại' : 'Phụ';
+                      const toneTag = (s.starId === 'tuong_quan' || s.name === 'Tướng Quân')
+                        ? 'Sát/Bại'
+                        : (s.starId === 'quan_phu_f9' || s.name === 'Quan Phù')
+                          ? 'Khác'
+                          : s.list === 'good'
+                            ? 'Cát/Phụ'
+                            : s.list === 'bad'
+                              ? 'Sát/Bại'
+                              : 'Phụ';
                       const supMeta = !calendarUncertain ? supportingSummaryByStarId.get(contextualStarId(s)) : null;
                       const supStatusTag = supMeta
                         ? (supMeta.regimes.includes('explicit_rule') ? ' · Sách cổ' : ' · Suy dẫn')
@@ -1106,7 +1127,7 @@ function ElevenLayerReadingHub({
                             supportingKey: s.key,
                           })}
                         >
-                          <span>{s.name}</span>
+                          <span>{starNameWithBrightness(s)}</span>
                           <span className="hub-chip-meta">{toneTag}{supStatusTag}</span>
                         </button>
                       );

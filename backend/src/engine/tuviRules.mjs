@@ -139,7 +139,10 @@ export function calculateTuVi(canYearIndex, chiYearIndex, day, month, hour, gend
     let locPos = locMap[canYearIndex];
     addGood(locPos, "Lộc Tồn"); addBad(fixChi(locPos + 1), "Kình Dương"); addBad(fixChi(locPos - 1), "Đà La");
 
-    // bsArray loaded from JSON seed
+    // bsArray loaded from JSON seed.
+    // GOLDEN-DIGEST INVARIANT: keep "Tướng Quân" (here) and "Quan Phù" (tueArray below) in boxes[pos].goodStars
+    // to preserve chartDigest immutability across golden fixtures; V3/UI taxonomy classifies
+    // tuong_quan as unfavourable and quan_phu_f9 as mixed.
     for (let i = 0; i < 12; i++) {
         let star = bsArray[i];
         let pos = fixChi(isThuan ? locPos + i : locPos - i);

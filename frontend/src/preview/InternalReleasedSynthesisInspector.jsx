@@ -163,7 +163,7 @@ function WholeChart({ whole, byFunction, onNavigate }) {
         <li>Cung Mệnh, Thái Dương ngày/đêm <Code>MDC-D1-D6/1#DN-COMBINED</Code>: {domainText(whole.domain?.brightness?.menhDayNight?.status, 'có hiệu lực', 'chưa có hiệu lực')}</li>
         <li>Các cung ngoài Mệnh <Code>MDC-P2BR/1#P2-BR</Code> (không áp dụng cho Mệnh): {domainText(whole.domain?.brightness?.palaces?.status, 'có hiệu lực', 'chưa có hiệu lực')}</li>
         <li>Thái Dương ngày/đêm chỉ tại Nô Bộc và Tài Bạch <Code>MDC-P2BR/1#P2-BR-DN</Code>: {domainText(whole.domain?.brightness?.palaceDayNight?.status, 'có hiệu lực', 'chưa có hiệu lực')}</li>
-        <li>Nhãn nguồn hiển thị D-6 <Code>MDC-P2BR/1#P2-D6-LABELS</Code>: chỉ là nhãn hiển thị, chưa gắn vào giao diện, không có hiệu lực diễn giải.</li>
+        <li>Nhãn nguồn hiển thị D-6 <Code>MDC-P2BR/1#P2-D6-LABELS</Code>: chỉ là nhãn nguồn hiển thị trên giao diện, không có hiệu lực diễn giải.</li>
       </ul>
       <p>Quyết định có hiệu lực không làm điều kiện độ sáng trở thành khớp hay không khớp; kết quả chỉ có trên từng điều kiện của luận giải đã phát hành và áp dụng trên lá số này.</p>
       <p>Quyết định đang có hiệu lực: {(whole.domain?.activeDecisions ?? []).length ? whole.domain.activeDecisions.map(d => <Code key={d}>{d}</Code>) : 'không có'}.</p>
