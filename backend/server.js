@@ -10,8 +10,8 @@ const app = createApp();
 const PORT = process.env.PORT || 5000;
 try {
     defaultV3Release.warm();
-} catch (e) {
-    console.error(`V3 pre-warm failed: ${e?.message ?? e}`);
+} catch {
+    console.error('V3_BOOT_ERROR:EXECUTOR_UNAVAILABLE');
 }
 app.listen(PORT, () => {
     console.log(`Tuvi Backend Server running on port ${PORT}`);

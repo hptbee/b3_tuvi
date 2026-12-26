@@ -9,6 +9,7 @@ import { createStarRoutes, createSupportingStarRoutes } from './routes/starRoute
 import { createContextualRoutes } from './routes/contextualRoutes.js';
 import { createV3ReleaseRoutes } from './routes/v3ReleaseRoutes.js';
 import { createV3ChartReadingRoutes } from './routes/v3ChartReadingRoutes.js';
+import { defaultV3Release } from './knowledge/v3Release/v3Runtime.js';
 import { requestLogLine } from './http/requestLog.js';
 import { createNumerologyRateLimit } from './http/numerologyRateLimit.js';
 import { publicRateConfig } from './http/publicRateConfig.js';
@@ -62,10 +63,15 @@ export function createApp({ publicRateLimit = {}, starRelease, supportingStarRel
     app.use('/api/released-interpretations/v3', createV3ReleaseRoutes(v3Release));
     app.use('/api/interpretations', interpretationRoutes);
     app.use('/api/numerology', numerologyRoutes);
-    app.get('/api/health', (req, res) => res.json({
-        status: 'server is running',
-        database: isDbReady() ? 'sqlite' : 'disconnected'
-    }));
+    app.get('/api/health', (req, res) => {
+        const runtime = v3Release ?? defaultV3Release;
+        const v3Status = typeof runtime?.readinessStatus === 'function' ? runtime.readinessStatus() : 'unavailable';
+        res.json({
+            status: 'server is running',
+            database: isDbReady() ? 'sqlite' : 'disconnected',
+            v3Release: v3Status
+        });
+    });
     app.use('/api/numerology', (req, res) => res.status(404).json({
         ok: false, error: { code: 'NOT_FOUND', message: 'Endpoint không tồn tại.', fields: [] }
     }));

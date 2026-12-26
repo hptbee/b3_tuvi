@@ -697,9 +697,10 @@ test('GET /api/health: documented shape', async () => {
     const response = await get('/api/health');
     assert.equal(response.status, 200);
     assertNoStoreJson(response, 'health');
-    sameKeys(response.json, ['status', 'database'], 'health');
+    sameKeys(response.json, ['status', 'database', 'v3Release'], 'health');
     assert.equal(response.json.status, 'server is running');
     assert(['sqlite', 'disconnected'].includes(response.json.database));
+    assert(['ready', 'degraded', 'unavailable'].includes(response.json.v3Release));
 });
 
 test('Headers: RateLimit-* on public routes, wildcard CORS, preflight, request id echo', async () => {
