@@ -477,6 +477,18 @@ function inertV3Runtime(activeDecisions = []) {
     };
 }
 
+const TRUSTED_INTERNAL_CASTS = new WeakSet();
+
+function createTrustedCast(birth) {
+    const raw = normalizedChartCastOf({ ...birth, name: '' });
+    if (!raw || !isPlainRecord(raw.chart) || !hasCompleteSynthesisPalaceRing(raw.chart) || !isPlainRecord(raw.calculationIdentity)) {
+        return null;
+    }
+    const frozenCast = deepFreeze({ chart: raw.chart, calculationIdentity: raw.calculationIdentity });
+    TRUSTED_INTERNAL_CASTS.add(frozenCast);
+    return frozenCast;
+}
+
 function evaluateChartSynthesisSync(chart, birth, { v3Runtime, supportingRuntime = null, formationEvaluator = null, releasedFormations = [], cast = null, authority = null } = {}) {
     const analysis = interpretChart(chart);
     if (!analysis.ok) return refused('STRUCTURE_UNAVAILABLE');
@@ -488,11 +500,9 @@ function evaluateChartSynthesisSync(chart, birth, { v3Runtime, supportingRuntime
     const selections = synthesisData(v3Runtime.authorizedSelections());
     if (!Array.isArray(selections)) throw Error('INVALID_RUNTIME_SELECTIONS');
     const authorized = new Set(selections.map((s) => `${s.starId}|${s.palaceId}`));
-    const hasPreCast = isPlainRecord(cast)
-        && hasCompleteSynthesisPalaceRing(cast.chart)
-        && isPlainRecord(cast.calculationIdentity);
+    const hasTrustedPreCast = isPlainRecord(cast) && TRUSTED_INTERNAL_CASTS.has(cast);
     const effectiveCast = typeof v3Runtime.interpretCastIdentified === 'function'
-        ? (hasPreCast ? cast : normalizedChartCastOf({ ...birth, name: '' }))
+        ? (hasTrustedPreCast ? cast : createTrustedCast(birth))
         : null;
     const preparedChart = effectiveCast && typeof v3Runtime.prepareCast === 'function'
         ? v3Runtime.prepareCast(effectiveCast)
@@ -783,6 +793,8 @@ export function hasConsistentM6SynthesisGovernance(synthesis, authority = null, 
         entailmentContractStatus: entailmentActive ? 'ACTIVE' : 'NOT_ADOPTED',
     };
 
+    const isPlainArray = (value) => !types.isProxy(value) && Array.isArray(value)
+        && Object.getPrototypeOf(value) === Array.prototype;
     const d7Adopted = optData(optData(canonicalWave, 'temporalBoundary'), 'd7Adopted');
     const isolation = optData(canonicalWave, 'fourLayerIsolation');
     const isolated3 = optData(isolation, 'layer3FormationsAndTemporal');
@@ -791,7 +803,7 @@ export function hasConsistentM6SynthesisGovernance(synthesis, authority = null, 
         || formationsStatus === 'AUTHORITY_ACTIVE_LINKED_UNITS';
     const canonicalLinkage = optData(optData(canonicalWave, 'sections'), 'formationLinkage');
     const canonicalLinked = optData(canonicalLinkage, 'linkedFormations');
-    const canonicalLinkedCount = !types.isProxy(canonicalLinked) && Array.isArray(canonicalLinked)
+    const canonicalLinkedCount = isPlainArray(canonicalLinked)
         ? ownData(canonicalLinked, 'length').value
         : -1;
     if (!Number.isSafeInteger(canonicalLinkedCount) || canonicalLinkedCount < 0) return false;
@@ -854,7 +866,6 @@ export function hasConsistentM6SynthesisGovernance(synthesis, authority = null, 
         || (Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((v, i) => v === b[i]));
     let wrapperD2Statuses;
     let wrapperLinkageSig;
-    const isPlainArray = (value) => !types.isProxy(value) && Array.isArray(value);
     const extractUnitIds = (list) => {
         if (!isPlainArray(list)) return null;
         const ids = new Set();
@@ -1408,27 +1419,8 @@ function resolveChartAndBirthInput(chartOrInput, options = {}) {
             : nestedNormalized.found ? nestedNormalized.value : null;
     const rawChart = isPlainRecord(candidateChart) ? synthesisData(candidateChart) : null;
     let chart = hasCompleteSynthesisPalaceRing(rawChart) ? rawChart : null;
-    const calcIdDesc = ownData(chartOrInput, 'calculationIdentity');
-    const calcIdSnap = nestedChart.found && chart && calcIdDesc.found && calcIdDesc.data && isPlainRecord(calcIdDesc.value)
-        ? snapshotData(calcIdDesc.value, { nodes: 16, depth: 2, keys: 8, string: 128, allowUndefined: false })
-        : { ok: false };
-    let cast = nestedChart.found && chart && calcIdSnap.ok && isPlainRecord(calcIdSnap.value)
-        ? Object.freeze({ chart, calculationIdentity: Object.freeze(calcIdSnap.value) })
-        : null;
-    if (!cast && chart && isPlainRecord(options)) {
-        const optCast = optData(options, 'cast', null);
-        if (isPlainRecord(optCast)) {
-            const optCastChart = ownData(optCast, 'chart');
-            const optCastId = ownData(optCast, 'calculationIdentity');
-            if (optCastChart.found && optCastChart.data && optCastChart.value === candidateChart
-                && optCastId.found && optCastId.data && isPlainRecord(optCastId.value)) {
-                const optIdSnap = snapshotData(optCastId.value, { nodes: 16, depth: 2, keys: 8, string: 128, allowUndefined: false });
-                if (optIdSnap.ok && isPlainRecord(optIdSnap.value)) {
-                    cast = Object.freeze({ chart, calculationIdentity: Object.freeze(optIdSnap.value) });
-                }
-            }
-        }
-    }
+    // Never trust arbitrary caller-supplied cast/calculationIdentity into the internal cast fast path.
+    let cast = null;
     let birth = null;
     let calendarCertainty = null;
     const optInput = optData(options, 'input', undefined);
@@ -1445,7 +1437,7 @@ function resolveChartAndBirthInput(chartOrInput, options = {}) {
             const conversion = convertB3(birth);
             calendarCertainty = conversion.ok ? conversion.calendar.certainty : 'UNCOMPUTED';
             if (!expectsChart && calendarCertainty === 'COMPUTED') {
-                cast = normalizedChartCastOf({ ...birth, name: '' });
+                cast = createTrustedCast(birth);
                 chart = cast?.chart ?? null;
             }
         }
@@ -1557,7 +1549,7 @@ export async function buildReleasedSynthesis(input, options = {}) {
         const birth = { day, month, year, hour, gender };
         const conversion = convertB3(birth);
         if (!conversion.ok || conversion.calendar.certainty !== 'COMPUTED') return refused('NOT_EVALUABLE_CALENDAR');
-        const cast = normalizedChartCastOf({ ...birth, name: '' });
+        const cast = createTrustedCast(birth);
         const chart = cast?.chart;
         if (!chart?.ok || chart.palaces.length !== 12) return refused('NOT_EVALUABLE_CHART');
         const fallbackEvaluator = await defaultFormationEvaluator().catch(() => null);

@@ -145,7 +145,7 @@ test('P6E-T004 AC1: buildFourLayerIsolationSummary derives releasedFormationCoun
 
     // Without D-2 authority, always WITHHELD and count 0 even if linkedFormations is populated
     const noAuth = buildFourLayerIsolationSummary({
-        sections: { formationLinkage: { status: 'ACTIVE_LINKED', linkedFormations: linked } },
+        sections: { formationLinkage: { d2Active: true, status: 'ACTIVE_LINKED', linkedFormations: linked } },
         evidenceUnits: [],
         activeAuthorityKeys: [],
     });
@@ -154,25 +154,43 @@ test('P6E-T004 AC1: buildFourLayerIsolationSummary derives releasedFormationCoun
 
     // D-2 active with 0 linked formations preserves AUTHORITY_ACTIVE_ZERO_RELEASED_UNITS
     const activeZero = buildFourLayerIsolationSummary({
-        sections: { formationLinkage: { status: 'INACTIVE_PENDING_D2_AND_RELEASE', linkedFormations: [] } },
+        sections: { formationLinkage: { d2Active: true, status: 'INACTIVE_PENDING_D2_AND_RELEASE', linkedFormations: [] } },
         evidenceUnits: [],
         activeAuthorityKeys: d2Keys,
     });
     assert.equal(activeZero.layer3FormationsAndTemporal.formationsStatus, 'AUTHORITY_ACTIVE_ZERO_RELEASED_UNITS');
     assert.equal(activeZero.layer3FormationsAndTemporal.releasedFormationCount, 0);
 
-    // D-2 active with ACTIVE_LINKED reports actual matched count and AUTHORITY_ACTIVE_LINKED_UNITS
-    const activeLinked = buildFourLayerIsolationSummary({
+    // D-2 active with ACTIVE_LINKED but missing/false d2Active fails closed to 0
+    const missingD2Active = buildFourLayerIsolationSummary({
         sections: { formationLinkage: { status: 'ACTIVE_LINKED', linkedFormations: linked } },
+        evidenceUnits: [],
+        activeAuthorityKeys: d2Keys,
+    });
+    assert.equal(missingD2Active.layer3FormationsAndTemporal.formationsStatus, 'AUTHORITY_ACTIVE_ZERO_RELEASED_UNITS');
+    assert.equal(missingD2Active.layer3FormationsAndTemporal.releasedFormationCount, 0);
+
+    // D-2 active with d2Active: true and ACTIVE_LINKED reports actual matched count and AUTHORITY_ACTIVE_LINKED_UNITS
+    const activeLinked = buildFourLayerIsolationSummary({
+        sections: { formationLinkage: { d2Active: true, status: 'ACTIVE_LINKED', linkedFormations: linked } },
         evidenceUnits: [],
         activeAuthorityKeys: d2Keys,
     });
     assert.equal(activeLinked.layer3FormationsAndTemporal.formationsStatus, 'AUTHORITY_ACTIVE_LINKED_UNITS');
     assert.equal(activeLinked.layer3FormationsAndTemporal.releasedFormationCount, 1);
 
+    // Mixed valid + invalid linked entries fail closed to 0 (raw-vs-filtered parity)
+    const activeMixed = buildFourLayerIsolationSummary({
+        sections: { formationLinkage: { d2Active: true, status: 'ACTIVE_LINKED', linkedFormations: [...linked, { formationId: '' }] } },
+        evidenceUnits: [],
+        activeAuthorityKeys: d2Keys,
+    });
+    assert.equal(activeMixed.layer3FormationsAndTemporal.formationsStatus, 'AUTHORITY_ACTIVE_ZERO_RELEASED_UNITS');
+    assert.equal(activeMixed.layer3FormationsAndTemporal.releasedFormationCount, 0);
+
     // Invalid linked entries missing formationId are never counted
     const activeInvalid = buildFourLayerIsolationSummary({
-        sections: { formationLinkage: { status: 'ACTIVE_LINKED', linkedFormations: [{ formationId: '' }, null] } },
+        sections: { formationLinkage: { d2Active: true, status: 'ACTIVE_LINKED', linkedFormations: [{ formationId: '' }, null] } },
         evidenceUnits: [],
         activeAuthorityKeys: d2Keys,
     });

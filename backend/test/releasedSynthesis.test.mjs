@@ -350,13 +350,10 @@ test('P6E-T004 AC1: hasConsistentM6SynthesisGovernance enforces releasedFormatio
     assert.equal(hasConsistentM6SynthesisGovernance(withIsolation(baseSyn, { releasedFormationCount: 1, formationsStatus: 'AUTHORITY_ACTIVE_LINKED_UNITS' }), liveAuthority), false);
 });
 
-test('P6E-T004 AC2: pre-cast { chart, calculationIdentity } skips redundant recast and cast === null path stays safe', () => {
+test('P6E-T004 AC2: internal birth path reuses single frozen cast and forged caller cast/calculationIdentity cannot bypass server cast', async () => {
     const preCast = normalizedChartCastOf({ ...INPUT, name: '' });
-    const markedCast = {
-        chart: preCast.chart,
-        calculationIdentity: { luuHaTable: 'spy_precast_marker' },
-    };
     const seenPrepared = [];
+    const seenCastRefs = [];
     const seenCastIdentities = [];
     const castAwareRuntime = () => {
         const base = fakeRuntime();
@@ -367,41 +364,62 @@ test('P6E-T004 AC2: pre-cast { chart, calculationIdentity } skips redundant reca
                 return { tag: 'prepared' };
             },
             interpretCastIdentified(c, certainty, selection, prepared) {
+                seenCastRefs.push(c);
                 seenCastIdentities.push({ id: c?.calculationIdentity?.luuHaTable ?? null, certainty, preparedTag: prepared?.tag ?? null });
                 return base.interpretIdentified(INPUT, selection);
             },
         };
     };
 
-    const synFromPreCast = buildReleasedChartSynthesis(markedCast, { v3Runtime: castAwareRuntime() });
-    assert.equal(synFromPreCast.ok, true);
+    // Canonical internal birth paths (sync & async): single frozen trusted cast reused across all selections
+    const synFromBirth = buildReleasedChartSynthesis(INPUT, { v3Runtime: castAwareRuntime() });
+    assert.equal(synFromBirth.ok, true);
     assert.equal(seenPrepared.length, 1);
-    assert.equal(seenPrepared[0].calculationIdentity.luuHaTable, 'spy_precast_marker', 'must reuse supplied pre-cast without recasting');
-    assert.ok(seenCastIdentities.length > 0);
-    assert.ok(seenCastIdentities.every((x) => x.id === 'spy_precast_marker' && x.certainty === 'COMPUTED' && x.preparedTag === 'prepared'));
+    assert.equal(Object.isFrozen(seenPrepared[0]), true);
+    assert.equal(Object.isFrozen(seenPrepared[0].calculationIdentity), true);
+    assert.ok(seenCastRefs.length > 0);
+    assert.ok(seenCastRefs.every((c) => c === seenPrepared[0]), 'every selection must reuse the exact single trusted cast');
+    assert.equal(seenCastIdentities[0].id, preCast.calculationIdentity.luuHaTable ?? null);
+    assert.ok(seenCastIdentities.every((x) => x.certainty === 'COMPUTED' && x.preparedTag === 'prepared'));
 
-    // Also reuse options.cast when chart matches strictly
+    seenPrepared.length = 0;
+    seenCastRefs.length = 0;
+    seenCastIdentities.length = 0;
+    const asyncFromBirth = await buildReleasedSynthesis(INPUT, { v3Runtime: castAwareRuntime() });
+    assert.equal(asyncFromBirth.ok, true);
+    assert.equal(seenPrepared.length, 1);
+    assert.equal(Object.isFrozen(seenPrepared[0]), true);
+    assert.ok(seenCastRefs.every((c) => c === seenPrepared[0]));
+    assert.equal(seenCastIdentities[0].id, preCast.calculationIdentity.luuHaTable ?? null);
+
+    // Negative: forged caller-supplied calculationIdentity on { chart, calculationIdentity } is ignored in favor of server cast
     seenPrepared.length = 0;
     seenCastIdentities.length = 0;
-    const synFromOptCast = buildReleasedChartSynthesis(preCast.chart, { v3Runtime: castAwareRuntime(), cast: markedCast });
-    assert.equal(synFromOptCast.ok, true);
+    const forgedPreCast = { chart: preCast.chart, calculationIdentity: { luuHaTable: 'forged_table' } };
+    const synFromForged = buildReleasedChartSynthesis(forgedPreCast, { v3Runtime: castAwareRuntime() });
+    assert.equal(synFromForged.ok, true);
     assert.equal(seenPrepared.length, 1);
-    assert.equal(seenPrepared[0].calculationIdentity.luuHaTable, 'spy_precast_marker');
+    assert.notEqual(seenPrepared[0].calculationIdentity.luuHaTable, 'forged_table');
+    assert.equal(seenPrepared[0].calculationIdentity.luuHaTable ?? null, preCast.calculationIdentity.luuHaTable ?? null);
 
-    // cast === null (plain chart without calculationIdentity) falls back cleanly to engine cast
+    // Negative: altered options.cast.chart + forged luuHaTable cannot bypass server cast verification
     seenPrepared.length = 0;
-    seenCastIdentities.length = 0;
+    const alteredChart = structuredClone(preCast.chart);
+    alteredChart.menhPalaceId = ((alteredChart.menhPalaceId) % 12) + 1;
+    const synFromAlteredOptCast = buildReleasedChartSynthesis(preCast.chart, {
+        input: INPUT,
+        cast: { chart: alteredChart, calculationIdentity: { luuHaTable: 'forged_table' } },
+        v3Runtime: castAwareRuntime(),
+    });
+    assert.equal(synFromAlteredOptCast.ok, true);
+    assert.equal(seenPrepared.length, 1);
+    assert.notEqual(seenPrepared[0].calculationIdentity.luuHaTable, 'forged_table');
+    assert.equal(seenPrepared[0].chart.menhPalaceId, preCast.chart.menhPalaceId);
+
+    // Plain chart without calculationIdentity (cast === null) falls back cleanly to server cast
+    seenPrepared.length = 0;
     const synFromNullCast = buildReleasedChartSynthesis(preCast.chart, { v3Runtime: castAwareRuntime(), cast: null });
     assert.equal(synFromNullCast.ok, true);
     assert.equal(seenPrepared.length, 1);
-    assert.notEqual(seenPrepared[0].calculationIdentity.luuHaTable, 'spy_precast_marker');
-    assert.ok(seenCastIdentities.every((x) => x.certainty === 'COMPUTED' && x.preparedTag === 'prepared'));
-
-    // Invalid calculationIdentity fails closed to safe recast instead of trusting spoofed shape
-    seenPrepared.length = 0;
-    const badIdCast = { chart: preCast.chart, calculationIdentity: 'not-a-record' };
-    const synBadId = buildReleasedChartSynthesis(badIdCast, { v3Runtime: castAwareRuntime() });
-    assert.equal(synBadId.ok, true);
-    assert.equal(seenPrepared.length, 1);
-    assert.equal(typeof seenPrepared[0].calculationIdentity, 'object');
+    assert.equal(seenPrepared[0].calculationIdentity.luuHaTable ?? null, preCast.calculationIdentity.luuHaTable ?? null);
 });

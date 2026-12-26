@@ -982,6 +982,28 @@ test('F6.1-3 & F6.1-5: W3-PURE-* released formations evaluate cleanly and pass M
     }
     assert.equal(hasConsistentM6SynthesisGovernance(w1LinkedFull, liveAuthority), true, 'W3-PURE-02-PATTERNS-20 ACTIVE_LINKED must pass M6 governance');
 
+    const w1BadStatus = structuredClone(w1LinkedFull);
+    for (const iso of [
+        w1BadStatus.fourLayerIsolation,
+        w1BadStatus.wave5ControlledSynthesis.fourLayerIsolation,
+        w1BadStatus.wholeChart.fourLayerIsolation,
+        w1BadStatus.wholeChart.wave5ControlledSynthesis.fourLayerIsolation,
+    ]) {
+        iso.layer3FormationsAndTemporal.formationsStatus = 'AUTHORITY_ACTIVE_ZERO_RELEASED_UNITS';
+    }
+    assert.equal(hasConsistentM6SynthesisGovernance(w1BadStatus, liveAuthority), false, 'mismatched AUTHORITY_ACTIVE_ZERO_RELEASED_UNITS must fail M6 governance');
+
+    const w1BadCount = structuredClone(w1LinkedFull);
+    for (const iso of [
+        w1BadCount.fourLayerIsolation,
+        w1BadCount.wave5ControlledSynthesis.fourLayerIsolation,
+        w1BadCount.wholeChart.fourLayerIsolation,
+        w1BadCount.wholeChart.wave5ControlledSynthesis.fourLayerIsolation,
+    ]) {
+        iso.layer3FormationsAndTemporal.releasedFormationCount = 0;
+    }
+    assert.equal(hasConsistentM6SynthesisGovernance(w1BadCount, liveAuthority), false, 'mismatched releasedFormationCount=0 must fail M6 governance');
+
     // 2. F6.1-5: multiLevelSynthesisV26 recognizes DK.D5_1A and classifies thien_luong|tat_ach as derived_rule
     let thienLuongTatAchBirth = null;
     for (let d = 1; d <= 28 && !thienLuongTatAchBirth; d += 1) {

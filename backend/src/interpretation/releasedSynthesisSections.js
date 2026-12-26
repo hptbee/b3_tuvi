@@ -2948,14 +2948,18 @@ export function buildFourLayerIsolationSummary(options = {}) {
         ? (citedUnitIds.length > 0 ? citedUnitIds.length : evidenceUnits.filter(Boolean).length)
         : citedUnitIds.length;
     const formationLinkage = isPlainRecord(sections?.formationLinkage) ? sections.formationLinkage : null;
-    const linkedFormations = d2Adopted
+    const rawLinkedFormations = d2Adopted
+        && formationLinkage?.d2Active === true
         && formationLinkage?.status === 'ACTIVE_LINKED'
         && Array.isArray(formationLinkage.linkedFormations)
         ? formationLinkage.linkedFormations
         : [];
-    const releasedFormationCount = linkedFormations.filter(
+    const validLinkedFormations = rawLinkedFormations.filter(
         (item) => isPlainRecord(item) && typeof item.formationId === 'string' && item.formationId.length > 0,
-    ).length;
+    );
+    const releasedFormationCount = validLinkedFormations.length === rawLinkedFormations.length
+        ? validLinkedFormations.length
+        : 0;
     const formationsStatus = !d2Adopted
         ? 'WITHHELD_PENDING_MDC_D2_1'
         : (releasedFormationCount > 0 ? 'AUTHORITY_ACTIVE_LINKED_UNITS' : 'AUTHORITY_ACTIVE_ZERO_RELEASED_UNITS');
