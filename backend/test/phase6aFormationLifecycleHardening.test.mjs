@@ -41,9 +41,15 @@ import {
 } from '../src/knowledge/semantics/formationsV3/structure.js';
 import {
     FORMATION_READINESS_ROSTER,
+    SC05_FOUR_AXIS_LIFECYCLE_ENUMS,
     SCOPE006_V2_ADDITIVE_ROSTER,
+    validateScope006FourAxisLifecycleDto,
     verifyCandidatePackageStructuralPinning,
 } from '../src/knowledge/semantics/formationsV3/scope006FormationReadiness.js';
+import {
+    SC05_FOUR_AXIS_LIFECYCLE_ENUMS as INDEX_SC05_ENUMS,
+    validateScope006FourAxisLifecycleDto as indexValidateSc05Dto,
+} from '../src/knowledge/semantics/formationsV3/index.js';
 import {
     canonicalDefDigest as authorityCanonicalDefDigest,
     d2UnitEligibility,
@@ -1170,4 +1176,188 @@ test('Section 5 Defect 7: includeVariants: true appends all 10 CONFLICT_VARIANT_
             `Variant A/B of same formation ${pair.formations[0]} must never self-overlap in coOccurringFormations`,
         );
     }
+});
+
+test('P6E-T005A AC2: SC05_FOUR_AXIS_LIFECYCLE_ENUMS and inert validateScope006FourAxisLifecycleDto fail closed on all invalid/spoofed DTOs', () => {
+    // Re-export identity & deep-frozen exact enum parity with formationLifecycleMetadata.js
+    assert.equal(INDEX_SC05_ENUMS, SC05_FOUR_AXIS_LIFECYCLE_ENUMS);
+    assert.equal(indexValidateSc05Dto, validateScope006FourAxisLifecycleDto);
+    assert.equal(Object.isFrozen(SC05_FOUR_AXIS_LIFECYCLE_ENUMS), true);
+    assert.deepEqual(SC05_FOUR_AXIS_LIFECYCLE_ENUMS, {
+        thanhCach: ['SOURCE_BACKED', 'UNRESOLVED'],
+        phaCach: ['UNRESOLVED', 'QUALIFIER_HELD', 'DISPUTED_HELD'],
+        bienCach: ['UNRESOLVED'],
+        cuuGiai: ['UNRESOLVED', 'GATED_HELD'],
+    });
+    for (const meta of [...FORMATION_LIFECYCLE_METADATA_23, ...FORMATION_LIFECYCLE_METADATA_W1_7, ...FORMATION_LIFECYCLE_METADATA_PHASE5C_12]) {
+        const pl = meta.publicLifecycle;
+        assert.ok(SC05_FOUR_AXIS_LIFECYCLE_ENUMS.thanhCach.includes(pl.thanhCach), meta.combinationId);
+        assert.ok(SC05_FOUR_AXIS_LIFECYCLE_ENUMS.phaCach.includes(pl.phaCach), meta.combinationId);
+        assert.ok(SC05_FOUR_AXIS_LIFECYCLE_ENUMS.bienCach.includes(pl.bienCach), meta.combinationId);
+        assert.ok(SC05_FOUR_AXIS_LIFECYCLE_ENUMS.cuuGiai.includes(pl.cuuGiai), meta.combinationId);
+    }
+
+    const validBase = {
+        thanhCach: 'SOURCE_BACKED',
+        phaCach: 'QUALIFIER_HELD',
+        bienCach: 'UNRESOLVED',
+        cuuGiai: 'GATED_HELD',
+        witnessIds: ['W-COMBO-01-POS-1', '1970-01-15:h8'],
+        sourceAttribution: 'Tan Bien 19.2.15 (source authentication UNRESOLVED)',
+        winner: null,
+        netting: false,
+        scoring: 'NONE',
+        publication: 'WITHHELD',
+    };
+
+    const assertInertLocks = (res) => {
+        assert.equal(Object.isFrozen(res), true);
+        assert.equal(res.scope005PublicServingAllowed, false);
+        assert.equal(res.publication, 'WITHHELD');
+        assert.equal(res.editorialRelease, 'WITHHELD');
+        assert.equal(res.interpretationAllowed, false);
+        assert.equal(res.scoring, 'NONE');
+        assert.equal(res.netting, false);
+        assert.equal(res.winner, null);
+    };
+
+    // Valid DTOs (string + object sourceAttribution, all valid axis combinations)
+    const okStr = validateScope006FourAxisLifecycleDto(validBase);
+    assert.equal(okStr.ok, true);
+    assert.equal(okStr.status, 'VALID_INERT');
+    assert.deepEqual(okStr.reasonCodes, []);
+    assert.deepEqual(okStr.axes, {
+        thanhCach: 'SOURCE_BACKED',
+        phaCach: 'QUALIFIER_HELD',
+        bienCach: 'UNRESOLVED',
+        cuuGiai: 'GATED_HELD',
+    });
+    assertInertLocks(okStr);
+
+    const okObj = validateScope006FourAxisLifecycleDto({
+        ...validBase,
+        thanhCach: 'UNRESOLVED',
+        phaCach: 'DISPUTED_HELD',
+        cuuGiai: 'UNRESOLVED',
+        sourceAttribution: { sourceId: 'thai-thu-lang-tan-bien', locator: '19.2.15', tags: ['unverified'] },
+    });
+    assert.equal(okObj.ok, true);
+    assert.equal(okObj.status, 'VALID_INERT');
+    assertInertLocks(okObj);
+
+    // Invalid enum values on each axis
+    for (const [axis, badVal] of [
+        ['thanhCach', 'APPLIES'],
+        ['phaCach', 'BROKEN'],
+        ['bienCach', 'TRANSFORMED'],
+        ['cuuGiai', 'RESTORED'],
+    ]) {
+        const res = validateScope006FourAxisLifecycleDto({ ...validBase, [axis]: badVal });
+        assert.equal(res.ok, false, axis);
+        assert.ok(res.reasonCodes.includes(`INVALID_AXIS_VALUE:${axis}`), axis);
+        assertInertLocks(res);
+    }
+
+    // Missing axis / missing required key
+    for (const axis of ['thanhCach', 'phaCach', 'bienCach', 'cuuGiai', 'witnessIds', 'sourceAttribution']) {
+        const copy = { ...validBase };
+        delete copy[axis];
+        const res = validateScope006FourAxisLifecycleDto(copy);
+        assert.equal(res.ok, false, `missing ${axis}`);
+        assert.ok(res.reasonCodes.includes(`MISSING_REQUIRED_KEY:${axis}`), `missing ${axis}`);
+        assertInertLocks(res);
+    }
+
+    // Lock violations: winner, netting, scoring, publication
+    assert.ok(validateScope006FourAxisLifecycleDto({ ...validBase, winner: 'SCHOOL_A' }).reasonCodes.includes('WINNER_MUST_BE_NULL'));
+    assert.ok(validateScope006FourAxisLifecycleDto({ ...validBase, netting: true }).reasonCodes.includes('NETTING_MUST_BE_FALSE'));
+    assert.ok(validateScope006FourAxisLifecycleDto({ ...validBase, scoring: 'NUMERIC' }).reasonCodes.includes('SCORING_MUST_BE_NONE'));
+    assert.ok(validateScope006FourAxisLifecycleDto({ ...validBase, publication: 'RELEASED' }).reasonCodes.includes('PUBLICATION_MUST_BE_WITHHELD'));
+
+    // Extra & spoof keys (top-level + nested inside sourceAttribution)
+    for (const spoofKey of ['approved', 'authorized', 'score', 'rank', 'ownerAuthorized', 'forceRelease']) {
+        const res = validateScope006FourAxisLifecycleDto({ ...validBase, [spoofKey]: true });
+        assert.equal(res.ok, false, spoofKey);
+        assert.ok(res.reasonCodes.includes(`SPOOF_KEY_REJECTED:${spoofKey}`), spoofKey);
+        assertInertLocks(res);
+    }
+    const extraRes = validateScope006FourAxisLifecycleDto({ ...validBase, unexpectedField: 'x' });
+    assert.equal(extraRes.ok, false);
+    assert.ok(extraRes.reasonCodes.includes('UNEXPECTED_KEY:unexpectedField'));
+
+    const nestedSpoof = validateScope006FourAxisLifecycleDto({
+        ...validBase,
+        sourceAttribution: { sourceId: 'tan-bien', approved: true },
+    });
+    assert.equal(nestedSpoof.ok, false);
+    assert.ok(nestedSpoof.reasonCodes.includes('SPOOF_KEY_REJECTED:sourceAttribution.approved'));
+
+    // Proxy (top-level & nested) and getter/accessor traps MUST NOT fire
+    let traps = 0;
+    const topProxy = new Proxy(validBase, {
+        get() { traps += 1; return 'forged'; },
+        ownKeys() { traps += 1; return []; },
+    });
+    const proxyRes = validateScope006FourAxisLifecycleDto(topProxy);
+    assert.equal(proxyRes.ok, false);
+    assert.ok(proxyRes.reasonCodes.includes('PROXY_REJECTED'));
+
+    const witnessProxy = new Proxy(['W-1'], { get() { traps += 1; return 'W-1'; } });
+    assert.ok(validateScope006FourAxisLifecycleDto({ ...validBase, witnessIds: witnessProxy }).reasonCodes.includes('PROXY_REJECTED:witnessIds'));
+
+    const attrProxy = new Proxy({ sourceId: 'x' }, { get() { traps += 1; return 'x'; } });
+    assert.ok(validateScope006FourAxisLifecycleDto({ ...validBase, sourceAttribution: attrProxy }).reasonCodes.includes('PROXY_REJECTED:sourceAttribution'));
+
+    const getterDto = { ...validBase };
+    Object.defineProperty(getterDto, 'thanhCach', {
+        enumerable: true,
+        get() { traps += 1; return 'SOURCE_BACKED'; },
+    });
+    const getterRes = validateScope006FourAxisLifecycleDto(getterDto);
+    assert.equal(getterRes.ok, false);
+    assert.ok(getterRes.reasonCodes.includes('NON_DATA_DESCRIPTOR_REJECTED:thanhCach'));
+    assert.equal(traps, 0, 'zero Proxy/getter traps may fire');
+
+    // Prototype pollution, custom proto, symbol key, non-enumerable key
+    const protoPolluted = JSON.parse(JSON.stringify(validBase).replace('{', '{"__proto__":{"polluted":true},'));
+    assert.equal(validateScope006FourAxisLifecycleDto(protoPolluted).ok, false);
+    const customProto = Object.assign(Object.create({ inherited: 1 }), validBase);
+    assert.ok(validateScope006FourAxisLifecycleDto(customProto).reasonCodes.includes('INVALID_PROTOTYPE'));
+    assert.ok(validateScope006FourAxisLifecycleDto({ ...validBase, [Symbol('s')]: 1 }).reasonCodes.includes('SYMBOL_KEY_REJECTED'));
+    const nonEnumDto = { ...validBase };
+    Object.defineProperty(nonEnumDto, 'hidden', { enumerable: false, value: 1 });
+    assert.ok(validateScope006FourAxisLifecycleDto(nonEnumDto).reasonCodes.includes('NON_DATA_DESCRIPTOR_REJECTED:hidden'));
+
+    // witnessIds & sourceAttribution bounds/leak checks
+    assert.ok(validateScope006FourAxisLifecycleDto({ ...validBase, witnessIds: 'W-1' }).reasonCodes.includes('INVALID_WITNESS_IDS'));
+    assert.ok(validateScope006FourAxisLifecycleDto({ ...validBase, witnessIds: [''] }).reasonCodes.includes('INVALID_WITNESS_ID:0'));
+    assert.ok(validateScope006FourAxisLifecycleDto({ ...validBase, witnessIds: Array(65).fill('W-1') }).reasonCodes.includes('WITNESS_IDS_TOO_MANY'));
+    assert.ok(validateScope006FourAxisLifecycleDto({ ...validBase, witnessIds: ['bad id!'] }).reasonCodes.includes('INVALID_WITNESS_ID:0'));
+    assert.ok(validateScope006FourAxisLifecycleDto({ ...validBase, sourceAttribution: '   ' }).reasonCodes.includes('EMPTY_SOURCE_ATTRIBUTION'));
+    assert.ok(validateScope006FourAxisLifecycleDto({ ...validBase, sourceAttribution: '紫微斗數' }).reasonCodes.includes('HAN_CHAR_LEAKED:sourceAttribution'));
+    assert.ok(validateScope006FourAxisLifecycleDto({ ...validBase, sourceAttribution: 'backend/private/formationsV3Ext/x.js' }).reasonCodes.includes('PRIVATE_LEAK_DETECTED:sourceAttribution'));
+
+    // E-01: extra own properties on witnessIds or nested arrays in sourceAttribution fail closed
+    const witnessWithExtraProp = Object.assign(['W-1'], { approved: true });
+    assert.ok(validateScope006FourAxisLifecycleDto({ ...validBase, witnessIds: witnessWithExtraProp }).reasonCodes.includes('INVALID_WITNESS_IDS'));
+    const tagsWithExtraProp = Object.assign(['ok'], { approved: true });
+    assert.ok(validateScope006FourAxisLifecycleDto({
+        ...validBase,
+        sourceAttribution: { sourceId: 'tan-bien', tags: tagsWithExtraProp },
+    }).reasonCodes.includes('INVALID_ATTRIBUTION_VALUE:sourceAttribution.tags'));
+
+    // E-02: control/format chars and >64-char keys in sourceAttribution fail closed
+    const longKey = 'k'.repeat(65);
+    assert.ok(validateScope006FourAxisLifecycleDto({
+        ...validBase,
+        sourceAttribution: { [longKey]: 'tan-bien' },
+    }).reasonCodes.includes(`ATTRIBUTION_KEY_TOO_LONG:sourceAttribution.${longKey}`));
+    assert.ok(validateScope006FourAxisLifecycleDto({
+        ...validBase,
+        sourceAttribution: { 'bad\u200bkey': 'tan-bien' },
+    }).reasonCodes.includes('CONTROL_CHAR_REJECTED:sourceAttribution.bad\u200bkey'));
+    assert.ok(validateScope006FourAxisLifecycleDto({
+        ...validBase,
+        sourceAttribution: 'tan-bien\u2028line2',
+    }).reasonCodes.includes('CONTROL_CHAR_REJECTED:sourceAttribution'));
 });

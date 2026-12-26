@@ -28,6 +28,7 @@ import {
     BUCKET_B_FORMATION_IDS,
     BUCKET_C_WAVE4_FORMATION_IDS,
     FORMATION_READINESS_ROSTER,
+    SC05_FOUR_AXIS_LIFECYCLE_ENUMS,
     SCOPE006_GOVERNANCE_LOCKS,
     SCOPE006_V2_ADDITIVE_ROSTER,
     SCOPE006_V2_DEFINITION_IDS,
@@ -35,6 +36,7 @@ import {
     evaluateScope006FormationReadiness,
     evaluateScope006ReadinessBatch,
     evaluateWave4BucketCPrototype,
+    validateScope006FourAxisLifecycleDto,
 } from '../src/knowledge/semantics/formationsV3/scope006FormationReadiness.js';
 import { ALL_DECISION_KEYS, CONTRACTS, DK } from '../src/knowledge/semantics/domainContracts/contracts.js';
 import { V2_SCOPE_EXTENSIONS } from '../src/knowledge/semantics/domainContracts/authorityV2.js';
@@ -830,4 +832,88 @@ test('Req 9 (WS3/BUG-5): scope006FormationReadiness reconciles exact 29-definiti
     const nonW4 = evaluateWave4BucketCPrototype('FD-V05A', baseChart);
     assert.equal(nonW4.ok, false);
     assert.ok(nonW4.reasonCodes.includes('NOT_A_WAVE4_BUCKET_C_FORMATION'));
+});
+
+test('P6E-T005A AC1: per-definition fault isolation fails ONLY the throwing formation closed while all 28 sibling formations evaluate normally', () => {
+    const baseChart = prepChart({ year: 1970, month: 1, day: 15, hour: 8, gender: 1 }).handle;
+
+    const assertFaultClosed = (res, expectedFormationId) => {
+        assert.equal(res.ok, false);
+        assert.equal(res.status, 'NOT_EVALUABLE');
+        assert.equal(res.structuralStatus, 'NOT_EVALUABLE');
+        assert.equal(res.readinessStatus, 'NOT_EVALUABLE');
+        assert.equal(res.formationId, expectedFormationId);
+        assert.deepEqual(res.reasonCodes, ['DEFINITION_EVALUATION_FAULT']);
+        assert.equal(res.scope005PublicServingAllowed, false);
+        assert.equal(res.publication, 'WITHHELD');
+        assert.equal(res.editorialRelease, 'WITHHELD');
+        assert.equal(res.interpretationAllowed, false);
+        assert.equal(res.scoring, 'NONE');
+        assert.equal(res.netting, false);
+        assert.equal(res.winner, null);
+    };
+
+    // Single formation fault by formationId and definitionId (closed + simulated)
+    assertFaultClosed(
+        evaluateScope006FormationReadiness('combo_36', baseChart, { faultInjectFormationId: 'combo_36' }),
+        'combo_36',
+    );
+    assertFaultClosed(
+        evaluateScope006FormationReadiness('combo_36', baseChart, {
+            faultInjectFormationId: 'FD-03',
+            simulatedScope006Gates: SIM_ALL_SCOPE006,
+        }),
+        'combo_36',
+    );
+
+    // Batch fault isolation: 1 faulted formation, 28 siblings unaffected
+    const baselineBatch = evaluateScope006ReadinessBatch(baseChart);
+    assert.equal(baselineBatch.ok, true);
+    assert.equal(baselineBatch.results.length, 29);
+
+    const faultBatch = evaluateScope006ReadinessBatch(baseChart, { faultInjectFormationId: 'combo_33' });
+    assert.equal(faultBatch.ok, true);
+    assert.equal(faultBatch.scope005PublicServingAllowed, false);
+    assert.equal(faultBatch.publication, 'WITHHELD');
+    assert.deepEqual(faultBatch.counts, { bucketA: 3, bucketB: 21, bucketCWave4: 5, total: 29 });
+
+    const faulted = faultBatch.results.filter((r) => !r.ok);
+    const siblings = faultBatch.results.filter((r) => r.ok);
+    assert.equal(faulted.length, 1);
+    assert.equal(siblings.length, 28);
+    assertFaultClosed(faulted[0], 'combo_33');
+    assert.equal(faulted[0].definitionId, 'FD-P3-33');
+    assert.equal(faulted[0].bucket, 'BUCKET_A');
+
+    // Every sibling result matches the baseline batch byte-for-byte
+    for (const sib of siblings) {
+        const baseSib = baselineBatch.results.find((r) => r.formationId === sib.formationId);
+        assert.deepEqual(sib, baseSib, `sibling ${sib.formationId} must remain identical`);
+    }
+
+    // Invalid faultInjectFormationId, unknown option keys, and authority spoof keys stay rejected
+    for (const badOpts of [
+        { faultInjectFormationId: '' },
+        { faultInjectFormationId: '   ' },
+        { faultInjectFormationId: 123 },
+        { faultInjectFormationId: null },
+        { faultInjectFormationId: 'a'.repeat(129) },
+        { faultInjectFormationId: 'combo_33', unknownOption: true },
+    ]) {
+        const r = evaluateScope006FormationReadiness('combo_36', baseChart, badOpts);
+        assert.equal(r.ok, false);
+        assert.equal(r.status, 'NOT_EVALUABLE');
+        assert.deepEqual(r.reasonCodes, ['INVALID_OPTIONS']);
+    }
+    const spoofed = evaluateScope006FormationReadiness('combo_36', baseChart, {
+        faultInjectFormationId: 'combo_33',
+        approved: true,
+    });
+    assert.equal(spoofed.ok, false);
+    assert.equal(spoofed.status, 'BLOCKED');
+    assert.deepEqual(spoofed.reasonCodes, ['AUTHORITY_SPOOF_REJECTED']);
+
+    // Inert SC-05 validator remains exported directly from scope006FormationReadiness.js
+    assert.equal(Object.isFrozen(SC05_FOUR_AXIS_LIFECYCLE_ENUMS), true);
+    assert.equal(typeof validateScope006FourAxisLifecycleDto, 'function');
 });
