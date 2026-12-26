@@ -2,7 +2,7 @@
 import {readV3Inputs,readV3Text,V3_PATHS,deriveV3Release} from '../../../scripts/buildV3Release.mjs';
 import {REPO_ROOT} from '../../../scripts/buildStarRelease.mjs';
 import {parseStrictJson} from '../stars/starReleaseGates.js';
-import {V3_RECORD_IDS,P3_FORMATION_UNIT_IDS,P3_FORMATION_PEER_STARS,unitIdOf,requiredPairPeerOf,tokenOf} from './v3Content.js';
+import {V3_RECORD_IDS,P3_FORMATION_UNIT_IDS,P3_FORMATION_PEER_STARS,PRIVATE_PUBLIC_TEXT,unitIdOf,requiredPairPeerOf,tokenOf} from './v3Content.js';
 import {createPublishedP2Executor} from './v3Execution.js';
 import {loadDomainContractAuthority} from '../semantics/domainContracts/loadAuthority.js';
 import {inspectAuthority,activeDecisions,COMBINED_AUTHORITY_MODE} from '../semantics/domainContracts/authority.js';
@@ -68,7 +68,29 @@ const OWNER_MODES=new Set(['OWNER_ADOPTION',COMBINED_AUTHORITY_MODE]);
 const DERIVED_DECISION_KEYS=new Set(['MDC-LEVELC/1#OD-SUP-DERIVED-01','MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01']);
 const isDerivedRecord=r=>Boolean(r.servedUnder?.decisions?.some(d=>DERIVED_DECISION_KEYS.has(d)));
 const P3_FORMATION_UNIT_SET=new Set(P3_FORMATION_UNIT_IDS);
+const P3_FLANKING_MENH_ANCHOR_STARS=Object.freeze({
+ 'P3:formation:phu_bat_giap_menh:1':'ta_phu',
+ 'P3:formation:xuong_khuc_giap_menh:1':'van_xuong'
+});
+const P3_FLANKING_MENH_UNIT_SET=new Set(Object.keys(P3_FLANKING_MENH_ANCHOR_STARS));
+const publicFormationIdOf=unitId=>{
+ const m=/^P3:formation:([a-z0-9_]+):[0-9]+$/.exec(unitId);
+ if(!m)return null;
+ const id=m[1].replaceAll('_','-');
+ return id.length>0&&id.length<=64&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)&&!PRIVATE_PUBLIC_TEXT.test(id)?id:null;
+};
 const isFormationRecord=r=>{try{return P3_FORMATION_UNIT_SET.has(unitIdOf(r.candidateId));}catch{return false;}};
+const isFlankingMenhAnchorRecord=(r,selection)=>{
+ if(selection.palaceId!=='menh'||!isFormationRecord(r))return false;
+ try{
+  const unitId=unitIdOf(r.candidateId);
+  return P3_FLANKING_MENH_UNIT_SET.has(unitId)
+   &&Boolean(r.servedUnder)
+   &&r.publicContent?.palace==='menh'
+   &&P3_FLANKING_MENH_ANCHOR_STARS[unitId]===selection.starId
+   &&r.publicContent?.starId===selection.starId;
+ }catch{return false;}
+};
 const formationPeerStarsOf=r=>{try{return P3_FORMATION_PEER_STARS[unitIdOf(r.candidateId)]??[r.publicContent.starId];}catch{return [r.publicContent.starId];}};
 const validFormationAttachment=(actual,palaceId)=>{
  const a=actual?.formationAttachment,p=a?.peerPolicy;
@@ -232,8 +254,20 @@ export function createV3Interpreter(records,options={}){
  const selectionPairs=[];
  const formationSelectionPairs=[];
  const formationSelectionSet=new Set();
+ const vcdFlankingMenhStars=[];
+ const vcdFlankingMenhStarSet=new Set();
  for(const r of authorized){
   const isForm=isFormationRecord(r);
+  if(isForm){
+   try{
+    const uid=unitIdOf(r.candidateId);
+    const anchorStar=P3_FLANKING_MENH_ANCHOR_STARS[uid];
+    if(anchorStar&&Boolean(r.servedUnder)&&r.publicContent?.palace==='menh'&&r.publicContent?.starId===anchorStar&&!vcdFlankingMenhStarSet.has(anchorStar)){
+     vcdFlankingMenhStarSet.add(anchorStar);
+     vcdFlankingMenhStars.push(anchorStar);
+    }
+   }catch{/* noncanonical id handled fail-closed in evaluateCast */}
+  }
   const stars=isForm?formationPeerStarsOf(r):[r.publicContent.starId];
   const seenStars=stars.length>1?new Set(stars):stars;
   for(const starId of seenStars){
@@ -247,6 +281,7 @@ export function createV3Interpreter(records,options={}){
  for(const [key,bucket] of bySelection)bySelection.set(key,Object.freeze(bucket));
  const cachedAuthorizedSelections=freeze(selectionPairs);
  const cachedAuthorizedFormationSelections=freeze(formationSelectionPairs);
+ const cachedVcdFlankingMenhStars=freeze(vcdFlankingMenhStars);
  const cachedActiveDecisionIds=capability?freeze([...activeDecisions(capability)].sort()):null;
  let executor=null,executorReady=false,warmed=false;
  // Built once per process. A failed build is cached as an executor that determines nothing (fail closed, logged
@@ -260,11 +295,20 @@ export function createV3Interpreter(records,options={}){
    if(certainty!=='COMPUTED')return response('not_evaluable',selection);
    const rawMatches=bySelection.get(`${selection.starId}|${selection.palaceId}`);
    if(!rawMatches?.length)return response('no_applicable',selection);
-   const hasExplicitStar=rawMatches.some(r=>!isDerivedRecord(r)&&!isFormationRecord(r));
-   const matches=hasExplicitStar?rawMatches.filter(r=>!isDerivedRecord(r)):rawMatches;
    const chart=cast?.chart;if(!chart?.ok)return response('not_evaluable',selection);
    const palace=chart.palaces.find(p=>p.functionId===selection.palaceId);
-   if(!palace?.stars.some(s=>s.starId===selection.starId))return response('no_applicable',selection);
+   const starInPalace=Boolean(palace?.stars.some(s=>s.starId===selection.starId));
+   let matches;
+   if(starInPalace){
+    const hasExplicitStar=rawMatches.some(r=>!isDerivedRecord(r)&&!isFormationRecord(r));
+    matches=hasExplicitStar?rawMatches.filter(r=>!isDerivedRecord(r)):rawMatches;
+   }else{
+    // SEC-03: only canonical anchor stars of authorized flanking Mệnh formations may bypass occupancy on VCD Mệnh;
+    // never spoof starId occupancy and never evaluate non-formation or non-Mệnh records when starId is absent.
+    const isVcdMenh=selection.palaceId==='menh'&&Boolean(palace)&&!palace.stars.some(s=>s.category==='chinh_tinh');
+    matches=isVcdMenh?rawMatches.filter(r=>isFlankingMenhAnchorRecord(r,selection)):[];
+    if(!matches.length)return response('no_applicable',selection);
+   }
    const run=ensureExecutor();
    const prepared=preparedChart??(typeof run.prepare==='function'?run.prepare(chart,cast.calculationIdentity):null);
    const items=[];let undetermined=false;
@@ -278,7 +322,8 @@ export function createV3Interpreter(records,options={}){
       if(servedUnderDecision(actual,unitId,released.servedUnder,capability)&&validFormationAttachment(actual,selection.palaceId)){
        const peerCohosts=[...new Set([released.publicContent.starId,...(released.publicContent.cohostStarIds||[])])].filter(s=>s&&s!==selection.starId);
        const lifecycle=actual.formationAttachment?.lifecycle;
-       items.push({...released.publicContent,starId:selection.starId,cohostStarIds:peerCohosts,applicability:'APPLIES',provenance:released.provenance,regime:'formation_peer',peerPolicy:{precedence:'NONE',netting:false,suppression:false,polarityRead:false},...(lifecycle?{lifecycle}:{})});
+       const formationId=publicFormationIdOf(unitId);
+       items.push({...released.publicContent,starId:selection.starId,cohostStarIds:peerCohosts,applicability:'APPLIES',provenance:released.provenance,regime:'formation_peer',peerPolicy:{precedence:'NONE',netting:false,suppression:false,polarityRead:false},...(formationId?{formationId}:{}),...(lifecycle?{lifecycle}:{})});
        trace?.served.push(identityOf(released,unitId));
       }else if(!(actual&&actual.unitId===unitId&&Array.isArray(actual.conventions)&&!actual.conventions.length&&['DOES_NOT_APPLY','EXCLUDED'].includes(actual.result))){undetermined=true;trace?.undetermined.push(identityOf(released,unitId));}
       continue;
@@ -357,6 +402,8 @@ export function createV3Interpreter(records,options={}){
   authorizedSelections:()=>cachedAuthorizedSelections,
   /** Star × function-palace pairs for legitimately released & runtime-authorized peer formations (including phu_tinh / tu_hoa hosts). */
   authorizedFormationSelections:()=>cachedAuthorizedFormationSelections,
+  /** Canonical anchor starIds for authorized flanking P3 formations evaluated strictly on VCD (chinh_tinh-less) menh palaces. */
+  authorizedVcdFlankingMenhStars:()=>cachedVcdFlankingMenhStars,
   /**
    * Decision keys active under the capability this interpreter was built with, or null when no capability was loaded (the
    * runtime loads one only when an authorized record declares servedUnder). null means UNKNOWN, never "not adopted".

@@ -109,6 +109,44 @@ it('accepts formation_peer with valid peerPolicy and optional valid lifecycle, r
  expect(normalizeV3PublicInterpretations(payload('released',[{...baseFormation,peerPolicy:{...peerPolicy,netting:true}}]),selection)).toEqual({status:'invalid_response'});
  expect(normalizeV3PublicInterpretations(payload('released',[{...baseFormation,formationName:'FD-V07A'}]),selection)).toEqual({status:'invalid_response'});
 });
+it('accepts optional kebab-case formationId on formation_peer only and rejects malformed or internal tokens fail-closed',()=>{
+ const peerPolicy={precedence:'NONE',netting:false,suppression:false,polarityRead:false};
+ const lifecycle={thanhCach:'SOURCE_BACKED',phaCach:'UNRESOLVED',bienCach:'UNRESOLVED',cuuGiai:'UNRESOLVED'};
+ const baseFormation={...item(),formationName:'Phụ Bật Giáp Mệnh',regime:'formation_peer',peerPolicy};
+ for(const formationId of ['phu-bat-giap-menh','xuong-khuc-giap-menh','phiem-thuy-dao-hoa','cu-nhat-dong-cung']){
+  const withoutLc=normalizeV3PublicInterpretations(payload('released',[{...baseFormation,formationId}]),selection);
+  expect(withoutLc.status).toBe('available');
+  expect(withoutLc.interpretations[0].formationId).toBe(formationId);
+  const withLc=normalizeV3PublicInterpretations(payload('released',[{...baseFormation,formationId,lifecycle}]),selection);
+  expect(withLc.status).toBe('available');
+  expect(withLc.interpretations[0].formationId).toBe(formationId);
+ }
+ // Omitted formationId remains accepted for legacy/existing mock fixtures
+ expect(normalizeV3PublicInterpretations(payload('released',[baseFormation]),selection).status).toBe('available');
+ expect(normalizeV3PublicInterpretations(payload('released',[{...baseFormation,lifecycle}]),selection).status).toBe('available');
+ // Invalid formationId values rejected
+ const badIds=[
+  null,undefined,123,true,[],{},
+  '',' ',' phu-bat','phu-bat ',
+  '---','-phu-bat','phu-bat-','phu--bat','a'.repeat(65),
+  'PHU-BAT-GIAP-MENH','Phu-bat-giap-menh',
+  'phu_bat_giap_menh','combo_28','combo_07',
+  'P3:formation:phu_bat_giap_menh:1','p3:formation:phu_bat_giap_menh:1',
+  'FD-P3-28','fd-p3-28','FD-V07A','fd-v07a','W3-PURE-01','w3-pure-01','RF-P1-01','rf-p1-01',
+  'p3-f-private','p3-i-011','v3u-abc','csi-d-056','clm-01','de-p2-01'
+ ];
+ for(const formationId of badIds){
+  expect(normalizeV3PublicInterpretations(payload('released',[{...baseFormation,formationId}]),selection),`formationId=${String(formationId)}`).toEqual({status:'invalid_response'});
+ }
+ // Non-formation items must not carry formationId
+ expect(normalizeV3PublicInterpretations(payload('released',[{...item(),formationId:'phu-bat-giap-menh'}]),selection)).toEqual({status:'invalid_response'});
+ // Getter trap on formationId never executes
+ let read=false;
+ const trapped={...baseFormation};
+ Object.defineProperty(trapped,'formationId',{enumerable:true,get(){read=true;return 'phu-bat-giap-menh';}});
+ expect(normalizeV3PublicInterpretations(payload('released',[trapped]),selection)).toEqual({status:'invalid_response'});
+ expect(read).toBe(false);
+});
 it('abort and fifteen-second deadline terminate public reads, with no raw response fallback',async()=>{
  const controller=new AbortController(),fetcher=vi.fn(()=>new Promise(()=>{}));const request=loadV3PublicInterpretations(birth,selection,{fetcher,signal:controller.signal});controller.abort();expect((await request).status).toBe('unavailable');
  vi.useFakeTimers();try{const timed=loadV3PublicInterpretations(birth,selection,{fetcher});await vi.advanceTimersByTimeAsync(15001);expect((await timed).status).toBe('unavailable');}finally{vi.useRealTimers();}

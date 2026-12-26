@@ -10,6 +10,9 @@ import { loadP3Runtime, evaluateP3Runtime, validateP3Documents } from '../src/kn
 import { castLocalChart, LOCAL_PROFILE } from '../src/knowledge/semantics/interpretationV3/preview/evaluate.js';
 import { prepareV3Chart } from '../src/knowledge/semantics/interpretationV3/applicability.js';
 import { hourBranchIndex } from '../src/engine/hourBranch.js';
+import { defaultV3Release, createV3Interpreter } from '../src/knowledge/v3Release/v3Runtime.js';
+import { PRIVATE_PUBLIC_TEXT, tokenOf } from '../src/knowledge/v3Release/v3Content.js';
+import { normalizeV3PublicInterpretations } from '../../frontend/src/tuvi/v3PublicInterpretations.js';
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const corpus=loadP2ExecutionCorpus(root),handle=loadP3Runtime(root,corpus);
 const chart=castLocalChart({day:10,month:3,year:1993,hour:12,gender:1}).normalizedChart;
@@ -94,4 +97,108 @@ test('D1-R02 expanded and geometry-filtered trace paths retain exact original so
     const expanded=by(base,'P3-F-PT-QING').geometry.trace.find(r=>r.op==='star_present');
     assert.equal(expanded.sourceBinding.path,'$.items[0]');assert.notEqual(expanded.sourceBinding.engineeringPath,'$');
     assert.ok(expanded.evidence.length);assert.equal(expanded.origin,'SOURCE_STATED');
+});
+
+test('P6C-T002A: VCD menh flanking P3 formations emit kebab-case formationId and enforce SEC-03 non-leak',()=>{
+    const cases=[
+        {
+            label:'1990-05-24 22:00 M (Phụ Bật Giáp Mệnh)',
+            birth:{year:1990,month:5,day:24,hour:22,gender:1},
+            anchorStar:'ta_phu',
+            cohosts:['huu_bat'],
+            formationId:'phu-bat-giap-menh',
+            formationName:'Phụ Bật Giáp Mệnh',
+            absentNonAnchor:'huu_bat',
+            absentOtherFlank:'van_xuong'
+        },
+        {
+            label:'1990-09-19 04:00 M (Xương Khúc Giáp Mệnh)',
+            birth:{year:1990,month:9,day:19,hour:4,gender:1},
+            anchorStar:'van_xuong',
+            cohosts:['van_khuc'],
+            formationId:'xuong-khuc-giap-menh',
+            formationName:'Xương Khúc Giáp Mệnh',
+            absentNonAnchor:'van_khuc',
+            absentOtherFlank:'ta_phu'
+        }
+    ];
+    for(const tc of cases){
+        const sel={starId:tc.anchorStar,palaceId:'menh'};
+        const res=defaultV3Release.interpret(tc.birth,sel);
+        assert.equal(res.availability,'released',tc.label);
+        assert.equal(normalizeV3PublicInterpretations(res,sel).status,'available',`${tc.label} DTO`);
+        const peers=res.interpretations.filter(i=>i.regime==='formation_peer');
+        assert.equal(peers.length,1,`${tc.label} exactly 1 formation_peer`);
+        assert.equal(peers[0].starId,tc.anchorStar);
+        assert.equal(peers[0].palace,'menh');
+        assert.deepEqual(peers[0].cohostStarIds,tc.cohosts);
+        assert.equal(peers[0].formationId,tc.formationId);
+        assert.equal(peers[0].formationName,tc.formationName);
+        assert.match(peers[0].formationId,/^[a-z0-9-]+$/);
+        assert.equal(PRIVATE_PUBLIC_TEXT.test(JSON.stringify(res)),false,`${tc.label} no private tokens`);
+        // Non-formation readings must never leak when anchor star is absent from VCD menh.
+        assert.equal(res.interpretations.filter(i=>i.regime!=='formation_peer').length,0,`${tc.label} no non-formation leak`);
+        // Non-anchor absent stars (including major stars) and unrelated flanking formation must stay no_applicable.
+        assert.equal(defaultV3Release.interpret(tc.birth,{starId:tc.absentNonAnchor,palaceId:'menh'}).availability,'no_applicable');
+        assert.equal(defaultV3Release.interpret(tc.birth,{starId:'tu_vi',palaceId:'menh'}).availability,'no_applicable');
+        assert.equal(defaultV3Release.interpret(tc.birth,{starId:tc.absentOtherFlank,palaceId:'menh'}).availability,'no_applicable');
+        // Withheld tai_loc_giap_ma:1 must never surface.
+        assert.equal(defaultV3Release.interpret(tc.birth,{starId:'thien_ma',palaceId:'menh'}).availability,'no_applicable');
+        // Neighbor palace clicks (huynh_de / phu_mau) must never carry flanking formations (OD-UX-01 / D2-R7).
+        for(const [s,p] of [['ta_phu','phu_mau'],['huu_bat','huynh_de'],['van_xuong','phu_mau'],['van_khuc','huynh_de']]){
+            const nb=defaultV3Release.interpret(tc.birth,{starId:s,palaceId:p});
+            assert.deepEqual(nb.interpretations.filter(i=>i.regime==='formation_peer'),[],`${tc.label} ${s}@${p}`);
+        }
+        // SEC-03: absent star outside menh always returns no_applicable.
+        assert.equal(defaultV3Release.interpret(tc.birth,{starId:tc.anchorStar,palaceId:'tai_bach'}).availability,'no_applicable');
+    }
+    // Non-flanking VCD negative control returns no_applicable for both flanking anchors.
+    const negVcd={year:1990,month:1,day:15,hour:0,gender:1};
+    assert.equal(defaultV3Release.interpret(negVcd,{starId:'ta_phu',palaceId:'menh'}).availability,'no_applicable');
+    assert.equal(defaultV3Release.interpret(negVcd,{starId:'van_xuong',palaceId:'menh'}).availability,'no_applicable');
+
+    // SEC-03 synthetic non-leak: when a non-formation record shares (ta_phu, menh) with the flanking formation,
+    // querying absent ta_phu@menh on a VCD chart executes ONLY the flanking formation and never the non-formation record.
+    const baseProvenance={noteVi:'Nguồn thử nghiệm nội bộ tổng hợp.'};
+    const mkContent=(starId,palace,cohostStarIds,extra={})=>({
+        starId,palace,cohostStarIds,polarity:'favourable',
+        paragraphs:['SYN_SEC03_PARAGRAPH'],conditionVi:'SYN điều kiện.',exclusionVi:'SYN loại trừ.',
+        cautionVi:'SYN lưu ý.',sourceExplanationVi:'SYN giải thích.',relationNoticeVi:'SYN quan hệ.',
+        attributionVi:'SYN nguồn.',sourceDisclosureVi:'SYN công bố.',...extra
+    });
+    const fakeFormNoDecision={
+        candidateId:tokenOf('P3:formation:phu_bat_giap_menh:1'),
+        contentDigest:'0'.repeat(64),
+        provenance:baseProvenance,
+        publicContent:mkContent('ta_phu','menh',['huu_bat'],{formationName:'Phụ Bật Giáp Mệnh'})
+    };
+    const fakeForm={
+        ...fakeFormNoDecision,
+        servedUnder:{decisions:['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT']}
+    };
+    const fakeNonForm={
+        candidateId:tokenOf('P2:ta_phu:menh:2'),
+        contentDigest:'1'.repeat(64),
+        provenance:baseProvenance,
+        publicContent:mkContent('ta_phu','menh',[])
+    };
+    const executedUnits=[];
+    const exec=()=> (_chart,unitId)=>{
+        executedUnits.push(unitId);
+        return {unitId,result:'APPLIES',conventions:[]};
+    };
+    // Without servedUnder, even a flanking formation cannot bypass occupancy.
+    const noDecisionRuntime=createV3Interpreter([fakeFormNoDecision,fakeNonForm],{executorFactory:exec});
+    assert.equal(noDecisionRuntime.interpret(cases[0].birth,{starId:'ta_phu',palaceId:'menh'}).availability,'no_applicable');
+    assert.deepEqual(executedUnits,[]);
+    // With servedUnder (no capability), ONLY the flanking formation is evaluated (fail-closed not_evaluable); P2:ta_phu:menh:2 is never executed.
+    const sec03Runtime=createV3Interpreter([fakeForm,fakeNonForm],{executorFactory:exec});
+    assert.equal(sec03Runtime.interpret(cases[0].birth,{starId:'ta_phu',palaceId:'menh'}).availability,'not_evaluable');
+    assert.deepEqual(executedUnits,['P3:formation:phu_bat_giap_menh:1']);
+    executedUnits.length=0;
+    assert.equal(sec03Runtime.interpret(cases[0].birth,{starId:'ta_phu',palaceId:'tai_bach'}).availability,'no_applicable');
+    assert.deepEqual(executedUnits,[]);
+    // Non-VCD chart (menh contains chinh_tinh) with absent ta_phu must stay strict no_applicable (zero executor calls).
+    assert.equal(sec03Runtime.interpret(chart.input,{starId:'ta_phu',palaceId:'menh'}).availability,'no_applicable');
+    assert.deepEqual(executedUnits,[]);
 });

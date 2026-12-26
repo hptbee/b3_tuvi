@@ -5,7 +5,7 @@ import {createApp} from '../src/app.js';
 import {PALACE_FUNCTION_ORDER} from '../src/engine/palaceCatalog.js';
 import {readV3Inputs,V3_LIBRARY,deriveV3Release} from '../scripts/buildV3Release.mjs';
 import {createV3ReleaseRuntime,createV3Interpreter,defaultV3Release} from '../src/knowledge/v3Release/v3Runtime.js';
-import {V3_RECORD_IDS,unitIdOf} from '../src/knowledge/v3Release/v3Content.js';
+import {V3_RECORD_IDS,unitIdOf,PRIVATE_PUBLIC_TEXT} from '../src/knowledge/v3Release/v3Content.js';
 import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
 import {V3_COMMITTED_RELEASED, V3_COMMITTED_RUNTIME_RELEASED_COUNT} from './fixtures/v3CommittedRelease.mjs';
 import {normalizeChartReadings} from '../../frontend/src/tuvi/chartReadings.js';
@@ -196,7 +196,7 @@ test('WS10 #1/#2/#7: /v3/chart stays under 45 KiB, preserves huu_bat@menh indivi
  assert.ok(hbEntry,'huu_bat@menh present in chart readings');
  assert.equal(hbEntry.availability,'released');
  assert.ok(hbEntry.interpretations.some(i=>i.regime==='derived_rule'),'huu_bat@menh preserves individual derived_rule reading');
- assert.ok(hbEntry.interpretations.some(i=>i.regime==='formation_peer'&&i.formationName==='Phụ Bật Củng Chủ'),'huu_bat@menh preserves Phụ Bật Củng Chủ peer');
+ assert.ok(hbEntry.interpretations.some(i=>i.regime==='formation_peer'&&i.formationName==='Phụ Bật Củng Chủ'&&i.formationId==='phu-bat-cung-chu'),'huu_bat@menh preserves Phụ Bật Củng Chủ peer with formationId');
  assert.deepEqual(hbEntry,defaultV3Release.interpret(hbBirth,{starId:'huu_bat',palaceId:'menh'}));
 
  // Supporting summary parity against single-star defaultV3Release.interpret() across every summarized supporting star in menh & tai_bach
@@ -240,4 +240,69 @@ test('WS10 F3 & SEC-05: v3ChartReadings avoids double-counting notEvaluableCount
  const overCapOut=releasedChartReadings(hbBirth,overCapRuntime);
  assert.equal(overCapOut.availability,'not_evaluable','SEC-05: >16 interpretations per star must fail closed');
  assert.ok(overCapOut.palaces.every(p=>p.readings.length===0&&p.supportingSummary.stars.length===0));
+});
+
+test('P6C-T002A: /v3/chart delivers flanking P3 formations strictly under VCD menh with kebab-case formationId and zero leak on negative controls',async t=>{
+ const h=await host(t,defaultV3Release);
+ const witnesses=[
+  {label:'1990-05-24 22h M',birth:{day:24,month:5,year:1990,hour:22,gender:1},starId:'ta_phu',cohosts:['huu_bat'],formationId:'phu-bat-giap-menh',formationName:'Phụ Bật Giáp Mệnh'},
+  {label:'1990-09-19 04h M',birth:{day:19,month:9,year:1990,hour:4,gender:1},starId:'van_xuong',cohosts:['van_khuc'],formationId:'xuong-khuc-giap-menh',formationName:'Xương Khúc Giáp Mệnh'}
+ ];
+ for(const w of witnesses){
+  const res=await h.post({input:w.birth});
+  assert.equal(res.status,200,w.label);
+  const rawText=await res.text();
+  const byteSize=Buffer.byteLength(rawText);
+  assert.ok(byteSize<=45*1024,`expected ${w.label} <= 45 KiB, got ${byteSize}`);
+  assert.ok(byteSize<=256*1024,`expected ${w.label} <= 256 KiB, got ${byteSize}`);
+  assert.equal(PRIVATE_PUBLIC_TEXT.test(rawText),false,`${w.label} must not leak internal tokens`);
+  assert.ok(!rawText.includes('tai-loc-giap-ma'),`${w.label} withheld tai_loc_giap_ma must never surface`);
+  const body=JSON.parse(rawText);
+  assert.equal(normalizeChartReadings(body).status,'available',w.label);
+  const menh=body.palaces.find(p=>p.palaceId==='menh');
+  const entry=menh.readings.find(r=>r.selection.starId===w.starId);
+  assert.ok(entry,`${w.label} ${w.starId}@menh must be present`);
+  assert.equal(entry.availability,'released');
+  assert.deepEqual(entry,defaultV3Release.interpret(w.birth,{starId:w.starId,palaceId:'menh'}));
+  const peer=entry.interpretations.find(i=>i.regime==='formation_peer'&&i.formationId===w.formationId);
+  assert.ok(peer,`${w.label} must deliver ${w.formationId}`);
+  assert.equal(peer.formationName,w.formationName);
+  assert.deepEqual(peer.cohostStarIds,w.cohosts);
+  // Strictly menh anchor: never attached to huynh_de or phu_mau.
+  for(const pid of ['huynh_de','phu_mau']){
+   const neighborPeers=body.palaces.find(p=>p.palaceId===pid).readings.flatMap(r=>r.interpretations).filter(i=>i.regime==='formation_peer');
+   assert.equal(neighborPeers.length,0,`${w.label} ${pid} must have 0 flanking formations`);
+  }
+ }
+ // Non-flanking VCD negative control: 0 flanking formations in menh, huynh_de, phu_mau.
+ const negBirth={day:15,month:1,year:1990,hour:0,gender:1};
+ const negRes=await h.post({input:negBirth});
+ assert.equal(negRes.status,200);
+ const negBody=await negRes.json();
+ assert.equal(normalizeChartReadings(negBody).status,'available');
+ for(const pid of ['menh','huynh_de','phu_mau']){
+  const peers=negBody.palaces.find(p=>p.palaceId===pid).readings.flatMap(r=>r.interpretations).filter(i=>i.regime==='formation_peer');
+  assert.equal(peers.length,0,`non-flanking VCD ${pid} must have 0 formations`);
+ }
+
+ // T2A-01 defense-in-depth: for an absent VCD menh flanking anchor, a hypothetical custom runtime returning
+ // mixed non-peer + formation_peer items must only surface formation_peer items.
+ const {releasedChartReadings}=await import('../src/knowledge/v3Release/v3ChartReadings.js');
+ const vcdBirth={day:24,month:5,year:1990,hour:22,gender:1};
+ const mixedCustomRuntime={
+  releasedCount:()=>1,
+  authorizedFormationSelections:()=>[{starId:'ta_phu',palaceId:'menh'}],
+  authorizedVcdFlankingMenhStars:()=>['ta_phu'],
+  authorizedSelections:()=>[],
+  interpretCast:(_cast,_cert,sel)=>sel.starId==='ta_phu'&&sel.palaceId==='menh'
+   ?{schema:'b3.v3-public-interpretations/2',availability:'released',selection:sel,interpretations:[
+     {starId:'ta_phu',palace:'menh',regime:'explicit_rule',paragraphs:['SHOULD_BE_FILTERED']},
+     {starId:'ta_phu',palace:'menh',regime:'formation_peer',formationId:'phu-bat-giap-menh',formationName:'Phụ Bật Giáp Mệnh',paragraphs:['PEER_ONLY']}
+    ],undetermined:false}
+   :{schema:'b3.v3-public-interpretations/2',availability:'no_applicable',selection:sel,interpretations:[],undetermined:false},
+ };
+ const filteredOut=releasedChartReadings(vcdBirth,mixedCustomRuntime);
+ const filteredEntry=filteredOut.palaces.find(p=>p.palaceId==='menh').readings.find(r=>r.selection.starId==='ta_phu');
+ assert.ok(filteredEntry);
+ assert.deepEqual(filteredEntry.interpretations.map(i=>i.regime),['formation_peer']);
 });
