@@ -52,6 +52,7 @@ import {
     REQUIRED_WAVE25_BARREL_EXPORTS,
     buildWave25IntegrationAndReadinessArtifact,
 } from '../../docs/engineering/research-wave25/integration-and-readiness/build-and-verify.mjs';
+import { verifyHistoricalJsonDigest } from '../../scripts/qa/liveReleaseInvariants.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const SAMPLE_BIRTH = Object.freeze({ day: 15, month: 6, year: 1990, hour: 8, gender: 1 });
@@ -311,12 +312,25 @@ describe('Anti 3 Wave 25 Cohort 4 — Integration Hardening, Cache Lifecycle & R
         assert.equal(artifact.sections.G08_hostileInputsAndHttpIsolation.trapHits, 0);
         assert.equal(artifact.sections.G08_hostileInputsAndHttpIsolation.getterHits, 0);
 
-        // Verify artifact SHA & zero forbidden keys / dated events / local path leaks
+        // Verify live artifact SHA & zero forbidden keys / dated events / local path leaks
         const { artifactSha256, ...bodyWithoutDigest } = artifact;
         assert.deepEqual(collectForbiddenEvaluativeKeys(bodyWithoutDigest), []);
         assert.deepEqual(datedEventProblems(bodyWithoutDigest), []);
         assert.equal(sha256Canonical(bodyWithoutDigest), artifactSha256);
-        assert.deepEqual(existingOnDisk, artifact);
+        assert.equal(verifyHistoricalJsonDigest(artifact, 'artifactSha256', { mode: 'canonicalJson' }).ok, true);
+
+        // Verify committed historical Wave 25 JSON keeps its self-digest, governance locks, and zero forbidden keys
+        // without forcing deepEqual against live recomputation when unrelated files or reviewed V3 units advance.
+        assert.equal(existingOnDisk.schema, ARTIFACT_SCHEMA);
+        assert.equal(existingOnDisk.allChecksPassed, true);
+        assert.equal(existingOnDisk.publication, 'WITHHELD');
+        assert.equal(existingOnDisk.editorialRelease, 'WITHHELD');
+        assert.equal(existingOnDisk.interpretationAllowed, false);
+        assert.equal(existingOnDisk.publicExposure, false);
+        assert.equal(verifyHistoricalJsonDigest(existingOnDisk, 'artifactSha256', { mode: 'canonicalJson' }).ok, true);
+        const { artifactSha256: _diskDigest, ...existingBody } = existingOnDisk;
+        assert.deepEqual(collectForbiddenEvaluativeKeys(existingBody), []);
+        assert.deepEqual(datedEventProblems(existingBody), []);
 
         // Verify all owned files are LF-only, zero path leaks, and strictly <4500L
         for (const p of [

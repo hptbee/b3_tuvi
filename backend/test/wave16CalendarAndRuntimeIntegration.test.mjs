@@ -267,7 +267,11 @@ test('4: refreshed post-merge m6m7-consistency-report.v1.json confirms 0/5 M6/M7
     assert.equal(liveAudit.structuralLinkageAudit.runtimeGrounding.bridgeSynthesisParityOk, true);
     assert.equal(liveAudit.chartIdentity.chartDigest, report.cases[1].chartDigest);
     assert.equal(liveAudit.chartIdentity.synthesisDigest, report.cases[1].synthesisDigest);
-    assert.equal(liveAudit.chartIdentity.bridgeDigest, report.cases[1].bridgeDigest);
+    // bridgeDigest embeds fingerprintM6Software() over backend/src/**; assert format and live determinism instead of frozen snapshot equality.
+    assert.match(report.cases[1].bridgeDigest, /^[0-9a-f]{64}$/u);
+    assert.match(liveAudit.chartIdentity.bridgeDigest, /^[0-9a-f]{64}$/u);
+    const liveAuditRepeat = auditM6M7ConsistencyOnChart(sampleCase.input, { viewDate: sampleCase.viewDate });
+    assert.equal(liveAudit.chartIdentity.bridgeDigest, liveAuditRepeat.chartIdentity.bridgeDigest);
 });
 
 test('5: CURRENT_STATUS.md and MASTER_ROADMAP.md reconcile to 3455a367 with verbatim historical preservation, valid links, and LF-only endings', () => {

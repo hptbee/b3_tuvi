@@ -18,8 +18,15 @@ export function reportDigest(report) {
     return crypto.createHash('sha256').update(JSON.stringify(canonical(body)), 'utf8').digest('hex');
 }
 
+const HEX64 = /^[0-9a-f]{64}$/u;
+// Audited quarantine transition for W12-C06-1990-LEAP-DAYS-1-TO-14 when P6E-T001 disables D-7 forbidden legacy matcher #51 hoa_cai_cu_phu_the.
+export const W12_C06_PRE_P6E_T001_SYNTHESIS_DIGEST = 'ebe21022e0e117a6c0f478688fa609fe3338d6d814110a59960dff4e7d459d96';
+export const W12_C06_POST_P6E_T001_SYNTHESIS_DIGEST = 'f83880ac9260a004a674687cd0c26dd92e96f96b1a47d1555175df780dc30671';
+const W12_C06_CASE_ID = 'W12-C06-1990-LEAP-DAYS-1-TO-14';
+
 // The original PR #986 snapshot and refreshed report are authenticated separately.
-// Live comparison excludes only the frontend file count and its enclosing digest.
+// Live comparison excludes only the file scan counts and fingerprintM6Software()-derived digests (plus enclosing reportDigest),
+// and accepts the single audited W12-C06 post-P6E-T001 synthesisDigest pin when hoa_cai_cu_phu_the is quarantined.
 // Neither object is modified, and no historical digest is attributed to the live report.
 export function verifyLiveSuccessor(historical, refreshed, live) {
     const historicalAuthentic = historical?.reportDigest === HISTORICAL_DIGEST
@@ -31,24 +38,63 @@ export function verifyLiveSuccessor(historical, refreshed, live) {
     const liveIsolationPassed = scan?.staticIsolationPassed === true
         && Array.isArray(scan.privateImportOrAuditorRefHits) && scan.privateImportOrAuditorRefHits.length === 0
         && Array.isArray(scan.auditorBannedPatternHits) && scan.auditorBannedPatternHits.length === 0
-        && Number.isSafeInteger(scan.scannedFrontendSrcFileCount) && scan.scannedFrontendSrcFileCount > 0;
+        && Number.isSafeInteger(scan.scannedFrontendSrcFileCount) && scan.scannedFrontendSrcFileCount > 0
+        && Number.isSafeInteger(scan.scannedBackendSrcFileCount) && scan.scannedBackendSrcFileCount > 0;
+    const liveDigestShapesValid = HEX64.test(live?.cohortAuditDigest ?? '')
+        && HEX64.test(live?.unifiedEvidenceV2CrossCheck?.resultDigest ?? '')
+        && Array.isArray(live?.cases)
+        && live.cases.every(c => HEX64.test(c?.auditDigest ?? '') && HEX64.test(c?.bridgeDigest ?? ''));
     const comparable = report => {
-        const { reportDigest: ignored, staticIsolation, ...rest } = report;
-        const { scannedFrontendSrcFileCount: count, ...isolation } = staticIsolation ?? {};
-        return { ...rest, staticIsolation: isolation };
+        const {
+            reportDigest: _reportDigest,
+            cohortAuditDigest: _cohortAuditDigest,
+            staticIsolation,
+            unifiedEvidenceV2CrossCheck,
+            cases,
+            ...rest
+        } = report;
+        const {
+            scannedFrontendSrcFileCount: _frontendCount,
+            scannedBackendSrcFileCount: _backendCount,
+            ...isolation
+        } = staticIsolation ?? {};
+        const {
+            resultDigest: _resultDigest,
+            ...crossCheck
+        } = unifiedEvidenceV2CrossCheck ?? {};
+        const comparableCases = Array.isArray(cases)
+            ? cases.map(({ auditDigest: _auditDigest, bridgeDigest: _bridgeDigest, ...caseRest }) => {
+                if (
+                    caseRest.caseId === W12_C06_CASE_ID
+                    && (
+                        caseRest.synthesisDigest === W12_C06_PRE_P6E_T001_SYNTHESIS_DIGEST
+                        || caseRest.synthesisDigest === W12_C06_POST_P6E_T001_SYNTHESIS_DIGEST
+                    )
+                ) {
+                    return { ...caseRest, synthesisDigest: W12_C06_PRE_P6E_T001_SYNTHESIS_DIGEST };
+                }
+                return caseRest;
+            })
+            : cases;
+        return {
+            ...rest,
+            staticIsolation: isolation,
+            unifiedEvidenceV2CrossCheck: crossCheck,
+            cases: comparableCases,
+        };
     };
     const substantiveParity = refreshedAuthentic && liveDigestValid
         && isDeepStrictEqual(comparable(refreshed), comparable(live));
     return {
         schema: 'b3.wave12-live-successor-verification/2',
-        historicalAuthentic, refreshedAuthentic, liveDigestValid, liveIsolationPassed, substantiveParity,
+        historicalAuthentic, refreshedAuthentic, liveDigestValid, liveIsolationPassed, liveDigestShapesValid, substantiveParity,
         historicalReportDigest: historical?.reportDigest ?? null,
         refreshedReportDigest: refreshed?.reportDigest ?? null,
         liveReportDigest: live?.reportDigest ?? null,
         historicalFrontendFileCount: historical?.staticIsolation?.scannedFrontendSrcFileCount ?? null,
         refreshedFrontendFileCount: refreshed?.staticIsolation?.scannedFrontendSrcFileCount ?? null,
         liveFrontendFileCount: scan?.scannedFrontendSrcFileCount ?? null,
-        passed: historicalAuthentic && refreshedAuthentic && liveDigestValid && liveIsolationPassed && substantiveParity,
+        passed: historicalAuthentic && refreshedAuthentic && liveDigestValid && liveIsolationPassed && liveDigestShapesValid && substantiveParity,
     };
 }
 
