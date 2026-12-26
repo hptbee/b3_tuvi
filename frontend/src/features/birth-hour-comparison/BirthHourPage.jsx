@@ -1,8 +1,10 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { API_BASE } from '../../apiBase';
-import { BIRTH_RANGE_TEXT } from '../../tuvi/birthInput';
-import { isCalendarBoundaryUncertain } from '../../tuvi/readingLayers';
+import { BIRTH_RANGE_TEXT, validateBirthInput } from '../../tuvi/birthInput';
+import { formationPeerDedupeKey, isCalendarBoundaryUncertain } from '../../tuvi/readingLayers';
+import { loadChartReadings } from '../../tuvi/useChartReadings';
+import { PALACE_LABELS } from '../../components/structuredAnalysisContract.js';
 import CalendarNotice from '../../components/CalendarNotice';
 import ChartScroll from '../../components/ChartScroll';
 import { BIRTH_HOURS, buildScenarios, clockLabel, validateComparisonBirth } from './hours.mjs';
@@ -14,6 +16,7 @@ import './birth-hour.css';
 const ComparisonDetails = lazy(() => import('./ComparisonDetails.jsx'));
 const TuViChart = lazy(() => import('../../components/TuViChart'));
 const EMPTY_BIRTH = { day: '', month: '', year: '', gender: '' };
+const LA_SO_QUERY_KEYS = Object.freeze(['day', 'month', 'year', 'hour', 'gender']);
 const UNCERTAIN_RELEASED_RESOURCE = Object.freeze({ status: 'available', availability: 'not_evaluable', palaces: Object.freeze([]) });
 const MODES = [['all', 'Chưa biết giờ sinh'], ['range', 'Nhớ khoảng giờ'], ['specific', 'Có vài giờ nghi ngờ']];
 const LIMIT = 4;
@@ -22,6 +25,87 @@ const display = (value) => value == null || value === '' ? 'Chưa có dữ liệ
 const branch = (id) => BRANCH_NAMES[id] ?? 'Chưa có dữ liệu';
 const major = (names) => names == null ? 'Chưa có dữ liệu' : names.join(', ') || 'Vô Chính Diệu';
 
+function scenarioInputHour(scenario) {
+  return Array.isArray(scenario?.selectedClockHours) && scenario.selectedClockHours[0] === 23
+    ? 23
+    : scenario?.calculationHour;
+}
+
+// SEC-07: Strict allowlist of birth-date/hour/gender fields only — never name or notes PII.
+export function buildLaSoHref(birth, scenario) {
+  const hour = scenarioInputHour(scenario);
+  const allowlisted = {
+    day: birth?.day,
+    month: birth?.month,
+    year: birth?.year,
+    hour,
+    gender: birth?.gender,
+  };
+  if (validateBirthInput({ ...allowlisted, name: '' })) return null;
+  const params = new URLSearchParams();
+  for (const key of LA_SO_QUERY_KEYS) {
+    params.set(key, String(allowlisted[key]));
+  }
+  return `/la-so?${params.toString()}`;
+}
+
+function previewCacheKey(birth, scenario) {
+  const hour = scenarioInputHour(scenario);
+  return `${birth?.day}:${birth?.month}:${birth?.year}:${hour}:${birth?.gender}`;
+}
+
+function summarizeV3Preview(resource) {
+  if (!resource || resource.status === 'loading') return { kind: 'loading', text: 'Đang tải tóm tắt luận giải đã phát hành…' };
+  if (resource.status !== 'available') return { kind: 'error', text: 'Chưa tải được tóm tắt luận giải đã phát hành.' };
+  const palaces = Array.isArray(resource.palaces) ? resource.palaces : [];
+  const hasAnyReadings = palaces.some((p) => (p.readings ?? []).length > 0);
+  if (resource.availability === 'not_evaluable' && !hasAnyReadings) {
+    return { kind: 'not_evaluable', text: 'Luận giải đã phát hành: Chưa đủ dữ liệu chắc chắn để đánh giá.' };
+  }
+  let totalItems = 0;
+  let hasNotEvaluable = false;
+  const palaceNames = [];
+  for (const p of palaces) {
+    const sup = p.supportingSummary || null;
+    if ((sup?.notEvaluableCount ?? 0) > 0) hasNotEvaluable = true;
+    const supStarIds = new Set((sup?.stars || []).map((s) => s.starId));
+    const seenFormations = new Set();
+    let count = 0;
+    for (const r of p.readings || []) {
+      if (r.availability === 'not_evaluable') hasNotEvaluable = true;
+      if (r.availability !== 'released') continue;
+      for (const it of r.interpretations || []) {
+        if (it.regime === 'formation_peer') {
+          const key = formationPeerDedupeKey(p.palaceId, it, `${it.starId}:${count}`);
+          if (seenFormations.has(key)) continue;
+          seenFormations.add(key);
+          count += 1;
+        } else if (!supStarIds.has(it.starId)) {
+          count += 1;
+        }
+      }
+    }
+    const palaceTotal = count + (sup?.releasedCount ?? 0);
+    if (palaceTotal > 0) {
+      totalItems += palaceTotal;
+      if (Object.hasOwn(PALACE_LABELS, p.palaceId)) palaceNames.push(PALACE_LABELS[p.palaceId]);
+    }
+  }
+  if (totalItems === 0 && hasNotEvaluable) {
+    return { kind: 'not_evaluable', text: 'Luận giải đã phát hành: Chưa đủ dữ liệu chắc chắn để đánh giá.' };
+  }
+  if (totalItems === 0) {
+    return { kind: 'empty', text: 'Luận giải đã phát hành: Chưa có mục khớp điều kiện áp dụng.' };
+  }
+  const palaceList = palaceNames.slice(0, 4).join(', ') + (palaceNames.length > 4 ? ` và ${palaceNames.length - 4} cung khác` : '');
+  return {
+    kind: 'released',
+    text: `Luận giải đã phát hành: ${totalItems} mục tại ${palaceNames.length} cung${palaceList ? ` (${palaceList})` : ''}.`,
+  };
+}
+
+// Intentionally conservative for CalendarNotice disclosure: warn whenever hour 23 falls in the scenario.
+// Request/CTA hour selection uses scenarioInputHour (strictly preserving explicit leading late-Tý ranges).
 function noticeBirthFor(scenario, birth) {
   const isLateTy = Array.isArray(scenario?.selectedClockHours)
     ? scenario.selectedClockHours.includes(23)
@@ -91,15 +175,22 @@ function Facts({ facts }) {
   </dl>;
 }
 
-function CandidateCard({ scenario, item, selected, full, excluded, busy, pin, note, preferred, actions }) {
+function CandidateCard({ scenario, item, selected, full, excluded, busy, pin, note, preferred, previewResource, actions }) {
   const ready = item?.status === 'success';
   const title = 'Giờ ' + scenario.label;
   const noticeBirth = noticeBirthFor(scenario, item?.birth);
+  const calendarUncertain = ready && isCalendarBoundaryUncertain(item.chart);
   const showNotice = ready && (
-    item.normalized.facts.calendarCertainty !== 'COMPUTED'
+    calendarUncertain
     || item.chart?.lunarInfo?.isLeapMonth === true
     || noticeBirth.hour === 23
   );
+  const laSoHref = ready ? buildLaSoHref(item.birth, scenario) : null;
+  const preview = selected && ready
+    ? (calendarUncertain
+      ? { kind: 'not_evaluable', text: 'Luận giải đã phát hành: Chưa đủ dữ liệu chắc chắn để đánh giá (sát ranh giới lịch).' }
+      : summarizeV3Preview(previewResource))
+    : null;
   return <article className="bh-candidate bh-panel" data-selected={selected || undefined} aria-label={title}>
     <div className="bh-candidate-heading"><div><h3>{title}</h3><p>{scenario.selectedRange ?? scenario.range}</p></div>
       {pin && <span className="bh-tag">Đã ghim</span>}
@@ -111,11 +202,13 @@ function CandidateCard({ scenario, item, selected, full, excluded, busy, pin, no
         <Facts facts={item.normalized.facts} />
         {showNotice &&
           <CalendarNotice calendar={item.chart.calendar} lunarInfo={item.chart.lunarInfo} birthInfo={noticeBirth} />}
+        {preview && <p className="bh-v3-preview" data-preview-status={preview.kind} role="status" aria-live="polite">{preview.text}</p>}
         <div className="bh-card-actions">
           <label className="bh-select"><input type="checkbox" checked={selected} disabled={full && !selected}
             onChange={actions.select} aria-label={'Đối chiếu ' + title} /> Đối chiếu</label>
           <button type="button" className="secondary-button" aria-pressed={pin} onClick={actions.pin} aria-label={'Ghim ' + title}>Ghim</button>
           <button type="button" className="secondary-button" onClick={actions.open} aria-label={'Mở lá số ' + title}>Mở lá số</button>
+          {laSoHref && <Link className="secondary-button" to={laSoHref} aria-label={'Đọc luận giải đầy đủ ' + title}>Đọc luận giải đầy đủ</Link>}
         </div>
         <details className="bh-candidate-options"><summary>Ghi chú và lựa chọn</summary>
           <label>Ghi chú riêng cho {title}<textarea rows={3} maxLength={2000} value={note} onChange={e => actions.note(e.target.value)} /></label>
@@ -175,6 +268,11 @@ export default function BirthHourPage({ prefill, onResetPrefill }) {
   const [preference, setPreference] = useState(null);
   const [includeNotes, setIncludeNotes] = useState(false);
   const [changedOnly, setChangedOnly] = useState(false);
+  const [v3Previews, setV3Previews] = useState({});
+  const v3CacheRef = useRef(new Map());
+  const v3InFlightRef = useRef(new Map());
+  const v3AttemptedActiveKeysRef = useRef(new Set());
+  const v3TargetsRef = useRef([]);
   const [generation] = useState(() => createChartGeneration({ apiBase: API_BASE }));
   const controllerRef = useRef(null);
   const heading = useRef(null);
@@ -185,7 +283,11 @@ export default function BirthHourPage({ prefill, onResetPrefill }) {
   const openId = location.hash.startsWith('#gio-') ? location.hash.slice(5) : null;
   const openItem = openId && items[openId]?.status === 'success' ? items[openId] : null;
 
-  useEffect(() => () => controllerRef.current?.abort(), []);
+  useEffect(() => () => {
+    controllerRef.current?.abort();
+    for (const entry of v3InFlightRef.current.values()) entry.controller.abort();
+    v3InFlightRef.current.clear();
+  }, []);
   const viewingChart = Boolean(openItem);
   useEffect(() => {
     if (!viewingChart && wasViewingChart.current) {
@@ -203,6 +305,66 @@ export default function BirthHourPage({ prefill, onResetPrefill }) {
     const item = items[id];
     return item?.status === 'success' ? [{ ...item, id, label: item.scenario.label }] : [];
   }), [selected, items]);
+  const v3Targets = useMemo(() => chosen.slice(0, LIMIT), [chosen]);
+  const v3TargetKeysSig = v3Targets.map(c => previewCacheKey(c.birth, c.scenario)).join('|');
+  useEffect(() => {
+    v3TargetsRef.current = v3Targets;
+  }, [v3Targets]);
+  useEffect(() => {
+    const targets = v3TargetsRef.current;
+    const activeKeys = new Set(targets.map(c => previewCacheKey(c.birth, c.scenario)));
+    for (const [key, entry] of v3InFlightRef.current.entries()) {
+      if (!activeKeys.has(key)) {
+        entry.controller.abort();
+        v3InFlightRef.current.delete(key);
+      }
+    }
+    for (const key of v3AttemptedActiveKeysRef.current) {
+      if (!activeKeys.has(key)) v3AttemptedActiveKeysRef.current.delete(key);
+    }
+    if (!targets.length) return;
+    for (const candidate of targets) {
+      const key = previewCacheKey(candidate.birth, candidate.scenario);
+      if (v3CacheRef.current.has(key)) {
+        const cached = v3CacheRef.current.get(key);
+        setV3Previews(prev => prev[key] === cached ? prev : { ...prev, [key]: cached });
+        continue;
+      }
+      if (isCalendarBoundaryUncertain(candidate.chart)) {
+        v3CacheRef.current.set(key, UNCERTAIN_RELEASED_RESOURCE);
+        setV3Previews(prev => prev[key] === UNCERTAIN_RELEASED_RESOURCE ? prev : { ...prev, [key]: UNCERTAIN_RELEASED_RESOURCE });
+        continue;
+      }
+      if (v3InFlightRef.current.has(key) || v3AttemptedActiveKeysRef.current.has(key)) continue;
+      const allowlisted = {
+        day: candidate.birth?.day,
+        month: candidate.birth?.month,
+        year: candidate.birth?.year,
+        hour: scenarioInputHour(candidate.scenario),
+        gender: candidate.birth?.gender,
+      };
+      if (validateBirthInput({ ...allowlisted, name: '' })) continue;
+      v3AttemptedActiveKeysRef.current.add(key);
+      const controller = new AbortController();
+      setV3Previews(prev => prev[key]?.status === 'loading' ? prev : { ...prev, [key]: { status: 'loading' } });
+      const promise = loadChartReadings(allowlisted, { signal: controller.signal });
+      const entry = { controller, promise };
+      v3InFlightRef.current.set(key, entry);
+      promise.then(result => {
+        if (v3InFlightRef.current.get(key) === entry) v3InFlightRef.current.delete(key);
+        if (controller.signal.aborted) return;
+        // Cache only validated 'available' responses; transient 'unavailable' failures must remain retryable.
+        if (result?.status === 'available') {
+          v3CacheRef.current.set(key, result);
+        }
+        setV3Previews(prev => ({ ...prev, [key]: result }));
+      }).catch(() => {
+        if (v3InFlightRef.current.get(key) === entry) v3InFlightRef.current.delete(key);
+        if (controller.signal.aborted) return;
+        setV3Previews(prev => ({ ...prev, [key]: { status: 'unavailable' } }));
+      });
+    }
+  }, [v3TargetKeysSig]);
   const comparison = useMemo(() => chosen.length >= 2 ? compareCharts(chosen.map(item =>
     ({ id: item.id, label: item.label, chart: item.normalized }))) : null, [chosen]);
   const completed = scenarios.filter(item => items[item.id]?.status === 'success').length;
@@ -231,6 +393,11 @@ export default function BirthHourPage({ prefill, onResetPrefill }) {
     setPreference(null);
     setIncludeNotes(false);
     setChangedOnly(false);
+    for (const entry of v3InFlightRef.current.values()) entry.controller.abort();
+    v3InFlightRef.current.clear();
+    v3AttemptedActiveKeysRef.current.clear();
+    v3CacheRef.current.clear();
+    setV3Previews({});
     setError(null);
   }
 
@@ -260,7 +427,7 @@ export default function BirthHourPage({ prefill, onResetPrefill }) {
       await generation.generate(birth, targets, { signal: controller.signal, onResult: result => {
         if (controllerRef.current !== controller || controller.signal.aborted) return;
         setItems(previous => ({ ...previous, [result.scenario.id]: { ...result,
-          birth: { ...birth, hour: result.scenario.calculationHour, name: '' } } }));
+          birth: { ...birth, hour: scenarioInputHour(result.scenario), name: '' } } }));
       } });
     } catch {
       if (controllerRef.current === controller && !controller.signal.aborted) {
@@ -311,8 +478,18 @@ export default function BirthHourPage({ prefill, onResetPrefill }) {
     setError(null);
   }
 
+  const openLaSoHref = openItem ? buildLaSoHref(openItem.birth, openItem.scenario) : null;
+  const openPreviewKey = openItem ? previewCacheKey(openItem.birth, openItem.scenario) : null;
+  const openPreviewResource = openItem
+    ? (isCalendarBoundaryUncertain(openItem.chart)
+      ? UNCERTAIN_RELEASED_RESOURCE
+      : (v3Previews[openPreviewKey]?.status === 'available' ? v3Previews[openPreviewKey] : null))
+    : null;
   return <div className="birth-hours">{openItem && <section className="bh-full-chart">
-    <button className="secondary-button" type="button" onClick={backToComparison}>← Về so sánh giờ sinh</button>
+    <div className="bh-actions">
+      <button className="secondary-button" type="button" onClick={backToComparison}>← Về so sánh giờ sinh</button>
+      {openLaSoHref && <Link className="secondary-button" to={openLaSoHref}>Đọc luận giải đầy đủ giờ {openItem.scenario.label}</Link>}
+    </div>
     <h1 tabIndex={-1} ref={heading}>Lá số giờ {openItem.scenario.label}</h1>
     <p>{openItem.scenario.selectedRange ?? openItem.scenario.range}</p>
     <CalendarNotice
@@ -323,7 +500,7 @@ export default function BirthHourPage({ prefill, onResetPrefill }) {
     <Suspense fallback={<p role="status">Đang tải lá số…</p>}>
       <ChartScroll skipTargetId="bh-full-chart-end"><TuViChart lunarInfo={openItem.chart.lunarInfo} tuviInfo={openItem.chart.tuviInfo}
         normalizedChart={openItem.chart.normalizedChart} calendar={openItem.chart.calendar} userInfo={openItem.birth}
-        releasedChartResource={isCalendarBoundaryUncertain(openItem.chart) ? UNCERTAIN_RELEASED_RESOURCE : null}
+        releasedChartResource={openPreviewResource}
         birthHourLabel={`${openItem.scenario.selectedRange ?? openItem.scenario.range} · ${openItem.scenario.label}`} /></ChartScroll>
     </Suspense>
     <div id="bh-full-chart-end" />
@@ -347,10 +524,13 @@ export default function BirthHourPage({ prefill, onResetPrefill }) {
               <div className="bh-actions">{chosen.length >= 2 && <a className="secondary-button" href="#bh-comparison-title">Đến phần đối chiếu ({chosen.length})</a>}
                 <button className="secondary-button" type="button" onClick={resetSession}>Đặt lại phiên</button></div>
             </header>
-            <div className="bh-candidate-grid">{activeCandidates.map(scenario => <CandidateCard key={scenario.id} scenario={scenario}
-              item={items[scenario.id]} selected={selected.includes(scenario.id)} full={selected.length >= LIMIT}
+            <div className="bh-candidate-grid">{activeCandidates.map(scenario => {
+              const item = items[scenario.id];
+              const previewResource = item?.status === 'success' ? v3Previews[previewCacheKey(item.birth, scenario)] : null;
+              return <CandidateCard key={scenario.id} scenario={scenario}
+              item={item} selected={selected.includes(scenario.id)} full={selected.length >= LIMIT}
               excluded={excluded.includes(scenario.id)} busy={busy} pin={pins.includes(scenario.id)} note={notes[scenario.id] ?? ''}
-              preferred={preference === scenario.id} actions={{
+              preferred={preference === scenario.id} previewResource={previewResource} actions={{
                 select: () => toggle(setSelected, scenario.id, LIMIT),
                 pin: () => toggle(setPins, scenario.id),
                 open: event => openChart(scenario.id, event),
@@ -361,7 +541,8 @@ export default function BirthHourPage({ prefill, onResetPrefill }) {
                 },
                 note: value => setNotes(old => ({ ...old, [scenario.id]: value })),
                 prefer: () => setPreference(value => value === scenario.id ? null : scenario.id),
-              }} />)}</div>
+              }} />;
+            })}</div>
           </section>
           <section className="bh-comparison" aria-labelledby="bh-comparison-title">
             <header className="bh-results-header"><div><h2 id="bh-comparison-title" tabIndex={-1} ref={comparisonHeading}>Đối chiếu lá số</h2>

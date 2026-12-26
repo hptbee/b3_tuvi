@@ -3,10 +3,11 @@ import { act, cleanup, fireEvent, render, screen, within } from '@testing-librar
 import userEvent from '@testing-library/user-event';
 import { beforeEach, afterEach, it, expect, vi } from 'vitest';
 import TuViChart from './TuViChart';
-import StarMeaningDisclosure from './StarMeaningDisclosure';
+import StarQuickView from './StarQuickView';
 import { createStarKnowledgeClient } from '../tuvi/starKnowledge';
 
 // Synthetic chart and public-contract content; not a domain or publication oracle.
+const emptyReleased = Object.freeze({ status: 'available', availability: 'none_released', palaces: Object.freeze([]) });
 const boxes = Object.fromEntries(Array.from({ length: 12 }, (_, index) => [index + 1, {
   cungName: index === 0 ? 'MỆNH' : `CUNG ${index + 1}`, chiName: `Chi ${index + 1}`,
   majorStars: index === 0 ? ['Tử Vi (M)'] : [], goodStars: [], badStars: []
@@ -102,13 +103,12 @@ it('renders only validated released paragraphs and reuses their view-local cache
   const user = userEvent.setup();
   const fetcher = vi.fn(async () => response(released));
   const client = createStarKnowledgeClient({ fetcher, endpointForStar: id => `/api/public-star-fixture/${id}` });
-  render(<StarMeaningDisclosure star={star} palace={palace} chart={chart} client={client} />);
-  const action = screen.getByRole('button', { name: 'Xem ý nghĩa sao Tử Vi', exact: true });
+  render(<StarQuickView star={star} palace={palace} client={client} releasedChartResource={emptyReleased} />);
+  const action = screen.getByRole('button', { name: /Kiến thức chung về sao/ });
   await user.click(action);
   expect(await screen.findByText(released.content.paragraphs[0])).toBeVisible();
   expect(screen.getByText(released.content.paragraphs[1])).toBeVisible();
-  expect(screen.getByRole('heading', { name: 'Luận giải cá nhân' })).toBeVisible();
-  await user.click(screen.getByRole('button', { name: 'Đóng ý nghĩa sao' }));
+  await user.click(action);
   await user.click(action);
   expect(await screen.findByText(released.content.paragraphs[0])).toBeVisible();
   expect(fetcher).toHaveBeenCalledTimes(1);
@@ -119,12 +119,12 @@ it('keeps structural data visible through network failure, retry and forbidden p
   const fetcher = vi.fn().mockRejectedValueOnce(new TypeError('PRIVATE_NETWORK'))
     .mockResolvedValueOnce(response({ ...released, content: { paragraphs: ['PRIVATE_UNRELEASED'] } }, 403));
   const client = createStarKnowledgeClient({ fetcher, endpointForStar: id => `/api/public-star-fixture/${id}` });
-  render(<StarMeaningDisclosure star={star} palace={palace} chart={chart} client={client} />);
-  await user.click(screen.getByRole('button', { name: 'Xem ý nghĩa sao Tử Vi', exact: true }));
-  const retry = await screen.findByRole('button', { name: /Thử lại/ });
+  render(<StarQuickView star={star} palace={palace} client={client} releasedChartResource={emptyReleased} />);
+  await user.click(screen.getByRole('button', { name: /Kiến thức chung về sao/ }));
+  const retry = await screen.findByRole('button', { name: 'Thử lại' });
   expect(screen.getByText(/Miếu/)).toBeVisible();
   await user.click(retry);
-  expect(await screen.findByText('Ý nghĩa tổng quan của sao này chưa được phát hành.')).toBeVisible();
+  expect(await screen.findByText('Nội dung ý nghĩa sao này đang được hoàn thiện.')).toBeVisible();
   expect(document.body.textContent).not.toMatch(/PRIVATE_NETWORK|PRIVATE_UNRELEASED/);
 });
 
@@ -133,12 +133,12 @@ it('ignores late results across A to B to A selection, including a transport tha
   const pending = [];
   const client = { load: vi.fn((starId, { signal }) => new Promise(resolve => pending.push({ starId, signal, resolve }))) };
   const second = { ...star, key: 'thien_co', starId: 'thien_co', name: 'Thiên Cơ' };
-  const view = render(<StarMeaningDisclosure star={star} palace={palace} chart={chart} client={client} />);
-  await user.click(screen.getByRole('button', { name: 'Xem ý nghĩa sao Tử Vi', exact: true }));
-  view.rerender(<StarMeaningDisclosure star={second} palace={palace} chart={chart} client={client} />);
-  await user.click(screen.getByRole('button', { name: 'Xem ý nghĩa sao Thiên Cơ', exact: true }));
-  view.rerender(<StarMeaningDisclosure star={star} palace={palace} chart={chart} client={client} />);
-  await user.click(screen.getByRole('button', { name: 'Xem ý nghĩa sao Tử Vi', exact: true }));
+  const view = render(<StarQuickView star={star} palace={palace} client={client} releasedChartResource={emptyReleased} />);
+  await user.click(screen.getByRole('button', { name: /Kiến thức chung về sao/ }));
+  view.rerender(<StarQuickView star={second} palace={palace} client={client} releasedChartResource={emptyReleased} />);
+  await user.click(screen.getByRole('button', { name: /Kiến thức chung về sao/ }));
+  view.rerender(<StarQuickView star={star} palace={palace} client={client} releasedChartResource={emptyReleased} />);
+  await user.click(screen.getByRole('button', { name: /Kiến thức chung về sao/ }));
   expect(pending.map(item => item.starId)).toEqual(['tu_vi', 'thien_co', 'tu_vi']);
   expect(pending.slice(0, 2).every(item => item.signal.aborted)).toBe(true);
   const result = text => ({ status: 'available', record: { starId: 'tu_vi', displayName: 'Tử Vi',
