@@ -235,3 +235,43 @@ test('cleaned allowlisted unit triggers shrink prompt without failing --check', 
     assert.equal(result.cleanedAllowlistEntries[0].kind, 'UNIT_CLEAN');
     assert.match(formatReport(result), /SHRINK PROMPT/);
 });
+
+test('malformed release documents fail closed in evaluator and CLI', () => {
+    for (const badDoc of [{}, { candidates: null }]) {
+        assert.throws(
+            () => evaluateV3ProseHygiene(badDoc, { mode: 'check' }),
+            /Invalid release document: missing candidates array/
+        );
+
+        const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'b3-prose-hygiene-bad-'));
+        const filePath = path.join(tmpDir, 'malformed.json');
+        fs.writeFileSync(filePath, JSON.stringify(badDoc), 'utf8');
+        try {
+            const cliRun = runCli(['--check', '--release', filePath]);
+            assert.equal(cliRun.status, 1);
+            assert.match(cliRun.stderr, /Invalid release document: missing candidates array/);
+        } finally {
+            fs.rmSync(tmpDir, { recursive: true, force: true });
+        }
+    }
+});
+
+test('prototype property candidateIds cannot bypass --check allowlist lookup', () => {
+    for (const protoId of ['toString', 'constructor']) {
+        const offender = makeCleanCandidate(protoId, {
+            sourceExplanationVi: 'Sắc thái của chữ 福 trong bản gốc.'
+        });
+        const result = evaluateV3ProseHygiene({ candidates: [offender] }, { mode: 'check' });
+        assert.equal(result.ok, false, `${protoId} must fail --check`);
+        assert.equal(result.exitCode, 1);
+        assert.equal(result.regressions.length, 1);
+        assert.equal(result.regressions[0].kind, 'NEW_OFFENDER');
+        assert.deepEqual(result.regressions[0].newRules, ['RAW_HAN']);
+
+        withTempRelease([offender], (releasePath) => {
+            const cliRun = runCli(['--check', '--release', releasePath]);
+            assert.equal(cliRun.status, 1, `${protoId} CLI must exit 1`);
+            assert.match(cliRun.stdout, /NEW_OFFENDER/);
+        });
+    }
+});

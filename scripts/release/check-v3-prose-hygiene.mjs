@@ -406,7 +406,10 @@ export function evaluateV3ProseHygiene(
     } = {}
 ) {
     const effectiveMode = strict ? 'strict' : mode;
-    const candidates = Array.isArray(releaseDoc?.candidates) ? releaseDoc.candidates : [];
+    if (!Array.isArray(releaseDoc?.candidates)) {
+        throw new Error('Invalid release document: missing candidates array');
+    }
+    const candidates = releaseDoc.candidates;
     const released = candidates.filter((c) => c?.publication === 'released');
     const withheld = candidates.filter((c) => c?.publication !== 'released');
 
@@ -438,7 +441,9 @@ export function evaluateV3ProseHygiene(
 
     if (effectiveMode === 'check') {
         for (const offender of offenders) {
-            const allowedRules = allowlist[offender.candidateId];
+            const allowedRules = Object.hasOwn(allowlist, offender.candidateId)
+                ? allowlist[offender.candidateId]
+                : undefined;
             if (!allowedRules) {
                 regressions.push({
                     candidateId: offender.candidateId,
