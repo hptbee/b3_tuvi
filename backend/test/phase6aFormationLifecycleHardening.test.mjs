@@ -1336,4 +1336,28 @@ test('P6E-T005A AC2: SC05_FOUR_AXIS_LIFECYCLE_ENUMS and inert validateScope006Fo
     assert.ok(validateScope006FourAxisLifecycleDto({ ...validBase, sourceAttribution: '   ' }).reasonCodes.includes('EMPTY_SOURCE_ATTRIBUTION'));
     assert.ok(validateScope006FourAxisLifecycleDto({ ...validBase, sourceAttribution: '紫微斗數' }).reasonCodes.includes('HAN_CHAR_LEAKED:sourceAttribution'));
     assert.ok(validateScope006FourAxisLifecycleDto({ ...validBase, sourceAttribution: 'backend/private/formationsV3Ext/x.js' }).reasonCodes.includes('PRIVATE_LEAK_DETECTED:sourceAttribution'));
+
+    // E-01: extra own properties on witnessIds or nested arrays in sourceAttribution fail closed
+    const witnessWithExtraProp = Object.assign(['W-1'], { approved: true });
+    assert.ok(validateScope006FourAxisLifecycleDto({ ...validBase, witnessIds: witnessWithExtraProp }).reasonCodes.includes('INVALID_WITNESS_IDS'));
+    const tagsWithExtraProp = Object.assign(['ok'], { approved: true });
+    assert.ok(validateScope006FourAxisLifecycleDto({
+        ...validBase,
+        sourceAttribution: { sourceId: 'tan-bien', tags: tagsWithExtraProp },
+    }).reasonCodes.includes('INVALID_ATTRIBUTION_VALUE:sourceAttribution.tags'));
+
+    // E-02: control/format chars and >64-char keys in sourceAttribution fail closed
+    const longKey = 'k'.repeat(65);
+    assert.ok(validateScope006FourAxisLifecycleDto({
+        ...validBase,
+        sourceAttribution: { [longKey]: 'tan-bien' },
+    }).reasonCodes.includes(`ATTRIBUTION_KEY_TOO_LONG:sourceAttribution.${longKey}`));
+    assert.ok(validateScope006FourAxisLifecycleDto({
+        ...validBase,
+        sourceAttribution: { 'bad\u200bkey': 'tan-bien' },
+    }).reasonCodes.includes('CONTROL_CHAR_REJECTED:sourceAttribution.bad\u200bkey'));
+    assert.ok(validateScope006FourAxisLifecycleDto({
+        ...validBase,
+        sourceAttribution: 'tan-bien\u2028line2',
+    }).reasonCodes.includes('CONTROL_CHAR_REJECTED:sourceAttribution'));
 });

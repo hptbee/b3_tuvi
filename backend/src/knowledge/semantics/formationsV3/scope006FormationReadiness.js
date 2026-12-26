@@ -1810,6 +1810,7 @@ export function evaluateWave4BucketCPrototype(formationIdOrDefId, chartOrHandle,
 }
 
 const HAN_CHAR_RE = /\p{Script=Han}/u;
+const CONTROL_FORMAT_CHAR_RE = /[\p{Cf}\u2028\u2029\p{Cc}]/u;
 const PRIVATE_LEAK_RE = /(?:^|[\s"'`(/\\])(?:backend[\\/])?private(?:[\\/]|$)|\.\.[\\/]|backend[\\/]/i;
 const SAFE_WITNESS_ID_RE = /^[A-Za-z0-9._:/-]+$/;
 
@@ -1848,8 +1849,6 @@ const SC05_FOUR_AXIS_DTO_KEYS = Object.freeze([
 
 const SC05_FOUR_AXIS_DTO_KEY_SET = new Set(SC05_FOUR_AXIS_DTO_KEYS);
 
-const SC05_LOCKED_FIELD_KEYS = new Set(['winner', 'netting', 'scoring', 'publication']);
-
 const SC05_SPOOF_KEY_SET = new Set([
     ...DENIED_SPOOF_SET,
     'authorized',
@@ -1866,6 +1865,7 @@ const SC05_SPOOF_KEY_SET = new Set([
 const SC05_MAX_WITNESS_IDS = 64;
 const SC05_MAX_WITNESS_ID_LEN = 128;
 const SC05_MAX_ATTRIBUTION_STR_LEN = 512;
+const SC05_MAX_ATTRIBUTION_KEY_LEN = 64;
 const SC05_MAX_ATTRIBUTION_KEYS = 16;
 
 function inspectPlainAttributionValue(value, pathLabel, reasons, state = { nodes: 0, seen: new WeakSet() }, depth = 0) {
@@ -1882,6 +1882,7 @@ function inspectPlainAttributionValue(value, pathLabel, reasons, state = { nodes
     }
     if (t === 'string') {
         if (value.length > SC05_MAX_ATTRIBUTION_STR_LEN) reasons.push(`ATTRIBUTION_TOO_LONG:${pathLabel}`);
+        if (CONTROL_FORMAT_CHAR_RE.test(value)) reasons.push(`CONTROL_CHAR_REJECTED:${pathLabel}`);
         if (HAN_CHAR_RE.test(value)) reasons.push(`HAN_CHAR_LEAKED:${pathLabel}`);
         if (PRIVATE_LEAK_RE.test(value)) reasons.push(`PRIVATE_LEAK_DETECTED:${pathLabel}`);
         return value.trim().length > 0;
@@ -1917,6 +1918,10 @@ function inspectPlainAttributionValue(value, pathLabel, reasons, state = { nodes
                 reasons.push(`ATTRIBUTION_TOO_LONG:${pathLabel}`);
                 return false;
             }
+            if (own.length !== value.length + 1) {
+                reasons.push(`INVALID_ATTRIBUTION_VALUE:${pathLabel}`);
+                return false;
+            }
             for (let i = 0; i < value.length; i += 1) {
                 const desc = Object.getOwnPropertyDescriptor(value, String(i));
                 if (!desc || !Object.hasOwn(desc, 'value') || desc.get !== undefined || desc.set !== undefined || !desc.enumerable) {
@@ -1942,6 +1947,8 @@ function inspectPlainAttributionValue(value, pathLabel, reasons, state = { nodes
                 reasons.push(`SPOOF_KEY_REJECTED:${pathLabel}.${key}`);
                 return false;
             }
+            if (key.length > SC05_MAX_ATTRIBUTION_KEY_LEN) reasons.push(`ATTRIBUTION_KEY_TOO_LONG:${pathLabel}.${key}`);
+            if (CONTROL_FORMAT_CHAR_RE.test(key)) reasons.push(`CONTROL_CHAR_REJECTED:${pathLabel}.${key}`);
             if (HAN_CHAR_RE.test(key)) reasons.push(`HAN_CHAR_LEAKED:${pathLabel}.${key}`);
             if (PRIVATE_LEAK_RE.test(key)) reasons.push(`PRIVATE_LEAK_DETECTED:${pathLabel}.${key}`);
             const desc = Object.getOwnPropertyDescriptor(value, key);
@@ -1996,7 +2003,7 @@ export function validateScope006FourAxisLifecycleDto(dto) {
                 return fail([`NON_DATA_DESCRIPTOR_REJECTED:${key}`]);
             }
             if (!SC05_FOUR_AXIS_DTO_KEY_SET.has(key)) {
-                if (SC05_SPOOF_KEY_SET.has(key) && !SC05_LOCKED_FIELD_KEYS.has(key)) {
+                if (SC05_SPOOF_KEY_SET.has(key)) {
                     reasons.push(`SPOOF_KEY_REJECTED:${key}`);
                 } else {
                     reasons.push(`UNEXPECTED_KEY:${key}`);
@@ -2033,6 +2040,8 @@ export function validateScope006FourAxisLifecycleDto(dto) {
             reasons.push('INVALID_WITNESS_IDS');
         } else if (w.length > SC05_MAX_WITNESS_IDS) {
             reasons.push('WITNESS_IDS_TOO_MANY');
+        } else if (Reflect.ownKeys(w).length !== w.length + 1) {
+            reasons.push('INVALID_WITNESS_IDS');
         } else {
             for (let i = 0; i < w.length; i += 1) {
                 const desc = Object.getOwnPropertyDescriptor(w, String(i));
@@ -2064,6 +2073,7 @@ export function validateScope006FourAxisLifecycleDto(dto) {
         } else if (typeof sa === 'string') {
             if (sa.trim().length === 0) reasons.push('EMPTY_SOURCE_ATTRIBUTION');
             if (sa.length > SC05_MAX_ATTRIBUTION_STR_LEN) reasons.push('ATTRIBUTION_TOO_LONG:sourceAttribution');
+            if (CONTROL_FORMAT_CHAR_RE.test(sa)) reasons.push('CONTROL_CHAR_REJECTED:sourceAttribution');
             if (HAN_CHAR_RE.test(sa)) reasons.push('HAN_CHAR_LEAKED:sourceAttribution');
             if (PRIVATE_LEAK_RE.test(sa)) reasons.push('PRIVATE_LEAK_DETECTED:sourceAttribution');
         } else if (sa !== null && typeof sa === 'object' && !Array.isArray(sa)) {
