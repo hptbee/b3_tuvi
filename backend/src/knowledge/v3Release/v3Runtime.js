@@ -411,4 +411,25 @@ export function createV3Interpreter(records,options={}){
   activeDecisionIds:()=>cachedActiveDecisionIds
  });
 }
-export const defaultV3Release=createV3ReleaseRuntime(readV3Inputs(),readV3Text(REPO_ROOT,V3_PATHS.artifact));
+let lazyDefaultInstance=null;
+const ensureDefaultV3Release=()=>{
+ if(lazyDefaultInstance===null){
+  lazyDefaultInstance=createV3ReleaseRuntime(readV3Inputs(),readV3Text(REPO_ROOT,V3_PATHS.artifact));
+ }
+ return lazyDefaultInstance;
+};
+export const defaultV3Release=Object.freeze({
+ releasedCount:()=>ensureDefaultV3Release().releasedCount(),
+ bootDiagnostics:()=>ensureDefaultV3Release().bootDiagnostics(),
+ readinessStatus:()=>ensureDefaultV3Release().readinessStatus(),
+ warm:()=>ensureDefaultV3Release().warm(),
+ interpret:(input,selection)=>ensureDefaultV3Release().interpret(input,selection),
+ prepareCast:(cast)=>ensureDefaultV3Release().prepareCast(cast),
+ interpretCast:(cast,certainty,selection,preparedChart=null)=>ensureDefaultV3Release().interpretCast(cast,certainty,selection,preparedChart),
+ interpretCastIdentified:(cast,certainty,selection,preparedChart=null)=>ensureDefaultV3Release().interpretCastIdentified(cast,certainty,selection,preparedChart),
+ interpretIdentified:(input,selection)=>ensureDefaultV3Release().interpretIdentified(input,selection),
+ authorizedSelections:()=>ensureDefaultV3Release().authorizedSelections(),
+ authorizedFormationSelections:()=>ensureDefaultV3Release().authorizedFormationSelections(),
+ authorizedVcdFlankingMenhStars:()=>ensureDefaultV3Release().authorizedVcdFlankingMenhStars(),
+ activeDecisionIds:()=>ensureDefaultV3Release().activeDecisionIds()
+});
