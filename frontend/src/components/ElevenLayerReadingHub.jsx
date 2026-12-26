@@ -12,6 +12,7 @@ import {
   buildFormationLayerModel,
   buildLaiNhanModel,
   buildLayer1TuHoaAttribution,
+  buildMenhThanCucModel,
   buildPalaceInteractionSummary,
   buildStarSystemSummary,
   buildTemporalDisplayModel,
@@ -130,9 +131,29 @@ function regimeSummaryNoteVi({ hasExplicit, hasDerived, hasFormation }) {
   return 'Luận giải theo sách cổ cho sao tại cung này (tách biệt với kiến thức chung bên dưới).';
 }
 
-function PalaceInteractionCard({ interaction, mode, onSwitchLayer }) {
+function formatTuanTrietTag(item) {
+  const markers = item?.tuanTriet?.markers;
+  if (!Array.isArray(markers) || markers.length === 0) return '';
+  return ` [${markers.join(' / ')}]`;
+}
+
+function TuanTrietMarkerPills({ tuanTriet }) {
+  if (!tuanTriet?.hasMarker) return null;
+  return (
+    <>
+      {tuanTriet.markers.map((marker) => (
+        <span key={marker} className="hub-school-pill">An {marker}</span>
+      ))}
+    </>
+  );
+}
+
+const HELD_VALUE_VI = 'Chưa xác định — tạm giữ do ranh giới lịch / giờ sinh chưa chắc chắn';
+const HELD_TUAN_TRIET_VI = 'Tạm giữ dấu Tuần / Triệt do ranh giới lịch hoặc giờ sinh chưa chắc chắn';
+
+function PalaceInteractionCard({ interaction, mode, onSwitchLayer, held = false }) {
   if (!interaction) return null;
-  const { cohostingMajors, supportingStars, tamPhuongTuChinh, vcdBorrowing, epistemicBadges } = interaction;
+  const { cohostingMajors, supportingStars, tamPhuongTuChinh, vcdBorrowing, tuanTriet, epistemicBadges } = interaction;
   const benNames = supportingStars.beneficial.map((s) => s.name);
   const advNames = supportingStars.adverse.map((s) => s.name);
   const otherNames = supportingStars.other.map((s) => s.name);
@@ -182,6 +203,28 @@ function PalaceInteractionCard({ interaction, mode, onSwitchLayer }) {
             {tamHop.length > 0 && ` · Tam hợp: ${tamHop.map((item) => `${item.title} (${item.majorStarNames.join(', ') || 'VCD'})`).join(' / ')}`}
           </dd>
         </div>
+        {tuanTriet && (
+          <div>
+            <dt>Tuần / Triệt tại bản cung</dt>
+            <dd>
+              {held ? (
+                <div className="hub-inline-meta">
+                  <span>{HELD_TUAN_TRIET_VI}</span>
+                  <EpistemicBadge badgeId="unresolved" />
+                </div>
+              ) : (
+                <>
+                  <div className="hub-inline-meta">
+                    <strong>{tuanTriet.summaryLabelVi}</strong>
+                    <TuanTrietMarkerPills tuanTriet={tuanTriet} />
+                    <EpistemicBadge badgeId={tuanTriet.badgeId} />
+                  </div>
+                  <p className="hub-muted">{tuanTriet.noteVi}</p>
+                </>
+              )}
+            </dd>
+          </div>
+        )}
         <div>
           <dt>Trạng thái Vô Chính Diệu / mượn sao</dt>
           <dd>
@@ -534,6 +577,10 @@ function ElevenLayerReadingHub({
     () => getPalaceGeometry(chart, activePalacePos, analysis),
     [chart, activePalacePos, analysis],
   );
+  const menhThanCucModel = useMemo(
+    () => buildMenhThanCucModel(chartData, chart, userInfo),
+    [chartData, chart, userInfo],
+  );
   const palaceInteraction = useMemo(
     () => buildPalaceInteractionSummary(chart, activePalacePos, analysis),
     [chart, activePalacePos, analysis],
@@ -592,7 +639,6 @@ function ElevenLayerReadingHub({
 
   const menhPalace = chart.menhId ? chart.palaces[chart.menhId] : null;
   const thanPalace = chart.thanId ? chart.palaces[chart.thanId] : null;
-  const lunar = chartData?.lunarInfo;
   const tv = chartData?.tuviInfo;
   const cucLabel = chartData?.normalizedChart?.cuc?.name
     || (typeof tv?.cucInfo === 'string' && tv.cucInfo.trim() ? tv.cucInfo : null)
@@ -742,8 +788,10 @@ function ElevenLayerReadingHub({
 
   let layerBadgeIds = [activeLayer.defaultBadge];
   let layerHasFormationPeer = false;
-  if (activeLayerId === 'la_so' || activeLayerId === 'menh_than_cuc') {
+  if (activeLayerId === 'la_so') {
     layerBadgeIds = calendarUncertain ? ['unresolved'] : [activeLayer.defaultBadge];
+  } else if (activeLayerId === 'menh_than_cuc') {
+    layerBadgeIds = menhThanCucModel.held ? ['unresolved'] : [activeLayer.defaultBadge];
   } else if (activeLayerId === 'chinh_tinh') {
     layerBadgeIds = !calendarUncertain && activeMajorBadgeIds.length > 0 ? activeMajorBadgeIds : ['unresolved'];
     layerHasFormationPeer = !calendarUncertain && activeMajorPartition.formation.length > 0;
@@ -972,35 +1020,116 @@ function ElevenLayerReadingHub({
           {activeLayerId === 'menh_than_cuc' && (
             <div className="hub-layer-content">
               <p className="hub-lead">
-                Khung nguyên cục gồm cung Mệnh, lớp phủ cung Thân và số Cục. Hệ thống không áp đặt mốc cứng 30 tuổi chuyển từ Mệnh sang Thân.
+                Khung nguyên cục gồm cung Mệnh, lớp phủ cung Thân, Cục, Bản mệnh (Nạp Âm), Âm Dương, Mệnh Chủ và Thân Chủ. Hệ thống không áp đặt mốc cứng 30 tuổi chuyển từ Mệnh sang Thân.
               </p>
-              {calendarUncertain && (
-                <p className="hub-uncertainty-guard" role="status">
-                  Ngày âm lịch nằm trong vùng ranh giới bất định nên vị trí Mệnh–Thân–Cục và Can Chi năm sinh chưa đủ căn cứ chắc chắn.
-                </p>
+              {menhThanCucModel.held ? (
+                <>
+                  <p className="hub-uncertainty-guard" role="status">
+                    {menhThanCucModel.holdNoticeVi}
+                  </p>
+                  <dl className="hub-facts-grid">
+                    <div>
+                      <dt>Chính tinh tại Mệnh</dt>
+                      <dd>{HELD_VALUE_VI}</dd>
+                    </div>
+                    <div>
+                      <dt>Vị trí lớp phủ Thân</dt>
+                      <dd>{HELD_VALUE_VI}</dd>
+                    </div>
+                    <div>
+                      <dt>Cục &amp; Bản mệnh (Nạp Âm)</dt>
+                      <dd>{HELD_VALUE_VI}</dd>
+                    </div>
+                    <div>
+                      <dt>Quan hệ Mệnh – Cục</dt>
+                      <dd>{HELD_VALUE_VI}</dd>
+                    </div>
+                    <div>
+                      <dt>Âm Dương &amp; Thuận / Nghịch lý</dt>
+                      <dd>{HELD_VALUE_VI}</dd>
+                    </div>
+                    <div>
+                      <dt>Can Chi năm sinh</dt>
+                      <dd>{HELD_VALUE_VI}</dd>
+                    </div>
+                    <div>
+                      <dt>Mệnh Chủ (thuộc tính cấp lá số)</dt>
+                      <dd>{HELD_VALUE_VI}</dd>
+                    </div>
+                    <div>
+                      <dt>Thân Chủ (thuộc tính cấp lá số)</dt>
+                      <dd>{HELD_VALUE_VI}</dd>
+                    </div>
+                  </dl>
+                </>
+              ) : (
+                <dl className="hub-facts-grid">
+                  <div>
+                    <dt>Chính tinh tại Mệnh</dt>
+                    <dd>
+                      <div className="hub-inline-meta">
+                        <span>{menhPalace ? (majorStarsOf(menhPalace).map((s) => s.name).join(', ') || 'Vô Chính Diệu') : 'Chưa xác định'}</span>
+                        <TuanTrietMarkerPills tuanTriet={menhThanCucModel.menhTuanTriet} />
+                      </div>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Vị trí lớp phủ Thân</dt>
+                    <dd>
+                      <div className="hub-inline-meta">
+                        <span>
+                          {thanPalace
+                            ? `Thân cư ${palaceTitle(thanPalace)} (${thanPalace.branchName || `vị trí ${thanPalace.id}`})${thanPalace.isMenh ? ' — Mệnh Thân đồng cung' : ' — lớp phủ, không phải cung thứ 13'}`
+                            : 'Chưa xác định'}
+                        </span>
+                        <TuanTrietMarkerPills tuanTriet={menhThanCucModel.thanTuanTriet} />
+                      </div>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Cục &amp; Bản mệnh (Nạp Âm)</dt>
+                    <dd>{menhThanCucModel.cucLabel || 'Chưa xác định'} · {menhThanCucModel.banMenh || 'Chưa xác định'}</dd>
+                  </div>
+                  <div>
+                    <dt>Quan hệ Mệnh – Cục</dt>
+                    <dd>
+                      <strong>{menhThanCucModel.menhCucRelation || 'Chưa xác định'}</strong>
+                      <p className="hub-muted">{menhThanCucModel.menhCucNoteVi}</p>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Âm Dương &amp; Thuận / Nghịch lý</dt>
+                    <dd>
+                      <strong>
+                        {menhThanCucModel.amDuongLabel || 'Chưa xác định'}
+                        {menhThanCucModel.thuanLyLabel ? ` · ${menhThanCucModel.thuanLyLabel}` : ''}
+                      </strong>
+                      <p className="hub-muted">{menhThanCucModel.amDuongNoteVi}</p>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Can Chi năm sinh</dt>
+                    <dd>{menhThanCucModel.canChiYear || 'Chưa xác định'}</dd>
+                  </div>
+                  <div>
+                    <dt>Mệnh Chủ (thuộc tính cấp lá số)</dt>
+                    <dd>
+                      <strong>{menhThanCucModel.chuMenh || 'Chưa xác định'}</strong>
+                      <p className="hub-muted">{menhThanCucModel.chuAttributeScopeVi}.</p>
+                      {menhThanCucModel.chuMenhHasSchoolVariant && menhThanCucModel.chuMenhVariantNoteVi && (
+                        <p className="hub-muted">{menhThanCucModel.chuMenhVariantNoteVi}</p>
+                      )}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Thân Chủ (thuộc tính cấp lá số)</dt>
+                    <dd>
+                      <strong>{menhThanCucModel.chuThan || 'Chưa xác định'}</strong>
+                      <p className="hub-muted">{menhThanCucModel.chuAttributeScopeVi} theo địa chi năm sinh.</p>
+                    </dd>
+                  </div>
+                </dl>
               )}
-              <dl className="hub-facts-grid">
-                <div>
-                  <dt>Chính tinh tại Mệnh</dt>
-                  <dd>{menhPalace ? (majorStarsOf(menhPalace).map((s) => s.name).join(', ') || 'Vô Chính Diệu') : 'Chưa xác định'}</dd>
-                </div>
-                <div>
-                  <dt>Vị trí lớp phủ Thân</dt>
-                  <dd>
-                    {thanPalace
-                      ? `Thân cư ${palaceTitle(thanPalace)} (${thanPalace.branchName || `vị trí ${thanPalace.id}`})${thanPalace.isMenh ? ' — Mệnh Thân đồng cung' : ' — lớp phủ, không phải cung thứ 13'}`
-                      : 'Chưa xác định'}
-                  </dd>
-                </div>
-                <div>
-                  <dt>Cục nguyên cục</dt>
-                  <dd>{cucLabel}</dd>
-                </div>
-                <div>
-                  <dt>Can Chi năm sinh</dt>
-                  <dd>{lunar?.canName && lunar?.chiName ? `${lunar.canName} ${lunar.chiName}` : 'Chưa xác định'}</dd>
-                </div>
-              </dl>
               <details className="hub-details">
                 <summary>Lưu ý giữa các trường phái về mốc tuổi Mệnh – Thân</summary>
                 <p>
@@ -1013,6 +1142,17 @@ function ElevenLayerReadingHub({
           {activeLayerId === 'chinh_tinh' && (
             <div className="hub-layer-content">
               {renderPalacePicker()}
+              {menhThanCucModel.held ? (
+                <div className="hub-inline-meta" role="group" aria-label={`Dấu hiệu cấu trúc tại cung ${palaceTitle(activePalace)}`}>
+                  <span>{HELD_TUAN_TRIET_VI}</span>
+                  <EpistemicBadge badgeId="unresolved" />
+                </div>
+              ) : palaceInteraction?.tuanTriet?.hasMarker && (
+                <div className="hub-inline-meta" role="group" aria-label={`Dấu hiệu cấu trúc tại cung ${palaceTitle(activePalace)}`}>
+                  <TuanTrietMarkerPills tuanTriet={palaceInteraction.tuanTriet} />
+                  <EpistemicBadge badgeId={palaceInteraction.tuanTriet.badgeId} />
+                </div>
+              )}
               {palaceMajors.length > 0 && (
                 <div className="hub-cohost-bar" role="group" aria-label={`Chuyển nhanh chính tinh tại cung ${palaceTitle(activePalace)}`}>
                   <span className="hub-cohost-label">
@@ -1139,6 +1279,7 @@ function ElevenLayerReadingHub({
               <PalaceInteractionCard
                 interaction={palaceInteraction}
                 mode="major"
+                held={menhThanCucModel.held}
                 onSwitchLayer={(layerId) => navigateToLayer(layerId)}
               />
             </div>
@@ -1147,6 +1288,17 @@ function ElevenLayerReadingHub({
           {activeLayerId === 'phu_tinh' && (
             <div className="hub-layer-content">
               {renderPalacePicker()}
+              {menhThanCucModel.held ? (
+                <div className="hub-inline-meta" role="group" aria-label={`Dấu hiệu cấu trúc tại cung ${palaceTitle(activePalace)}`}>
+                  <span>{HELD_TUAN_TRIET_VI}</span>
+                  <EpistemicBadge badgeId="unresolved" />
+                </div>
+              ) : palaceInteraction?.tuanTriet?.hasMarker && (
+                <div className="hub-inline-meta" role="group" aria-label={`Dấu hiệu cấu trúc tại cung ${palaceTitle(activePalace)}`}>
+                  <TuanTrietMarkerPills tuanTriet={palaceInteraction.tuanTriet} />
+                  <EpistemicBadge badgeId={palaceInteraction.tuanTriet.badgeId} />
+                </div>
+              )}
               {palaceSupportings.length > 0 && (
                 <div className="hub-cohost-bar" role="group" aria-label={`Chuyển nhanh phụ tinh tại cung ${palaceTitle(activePalace)}`}>
                   <span className="hub-cohost-label">
@@ -1220,6 +1372,7 @@ function ElevenLayerReadingHub({
               <PalaceInteractionCard
                 interaction={palaceInteraction}
                 mode="supporting"
+                held={menhThanCucModel.held}
                 onSwitchLayer={(layerId) => navigateToLayer(layerId)}
               />
             </div>
@@ -1229,31 +1382,75 @@ function ElevenLayerReadingHub({
             <div className="hub-layer-content">
               {renderPalacePicker()}
               <p className="hub-lead">
-                Hình học hội chiếu của cung <strong>{geometry.self.title}</strong> ({geometry.self.branchName}): tam hợp, xung chiếu và nhị giáp.
+                Hình học hội chiếu của cung <strong>{geometry.self.title}</strong> ({geometry.self.branchName}): tam hợp, xung chiếu, nhị giáp và nhị hợp địa chi, kèm dấu hiệu Tuần / Triệt ở mức cấu trúc.
               </p>
               <dl className="hub-facts-grid">
                 <div>
                   <dt>Bản cung</dt>
-                  <dd>{geometry.self.title} ({geometry.self.branchName}) — {geometry.self.majorStarNames.join(', ') || 'Vô Chính Diệu'}</dd>
+                  <dd>
+                    {geometry.self.title} ({geometry.self.branchName}) — {geometry.self.majorStarNames.join(', ') || 'Vô Chính Diệu'}
+                    {menhThanCucModel.held ? '' : formatTuanTrietTag(geometry.self)}
+                  </dd>
                 </div>
                 <div>
                   <dt>Xung chiếu (đối cung)</dt>
                   <dd>
                     {geometry.xungChieu
-                      ? `${geometry.xungChieu.title} (${geometry.xungChieu.branchName}) — ${geometry.xungChieu.majorStarNames.join(', ') || 'Vô Chính Diệu'}`
+                      ? `${geometry.xungChieu.title} (${geometry.xungChieu.branchName}) — ${geometry.xungChieu.majorStarNames.join(', ') || 'Vô Chính Diệu'}${menhThanCucModel.held ? '' : formatTuanTrietTag(geometry.xungChieu)}`
                       : 'Chưa xác định'}
                   </dd>
                 </div>
                 <div>
                   <dt>Tam hợp (2 cung chiếu)</dt>
                   <dd>
-                    {geometry.tamHop.map((item) => `${item.title} (${item.branchName}: ${item.majorStarNames.join(', ') || 'Vô Chính Diệu'})`).join(' · ')}
+                    {geometry.tamHop.map((item) => `${item.title} (${item.branchName}: ${item.majorStarNames.join(', ') || 'Vô Chính Diệu'})${menhThanCucModel.held ? '' : formatTuanTrietTag(item)}`).join(' · ')}
                   </dd>
                 </div>
                 <div>
                   <dt>Nhị giáp (2 cung kề)</dt>
                   <dd>
-                    {geometry.giap.map((item) => `${item.title} (${item.branchName})`).join(' · ')}
+                    {geometry.giap.map((item) => `${item.title} (${item.branchName})${menhThanCucModel.held ? '' : formatTuanTrietTag(item)}`).join(' · ')}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Nhị hợp (Lục hợp địa chi)</dt>
+                  <dd>
+                    {geometry.nhiHop
+                      ? `${geometry.nhiHop.title} (${geometry.nhiHop.branchName}) — ${geometry.nhiHop.majorStarNames.join(', ') || 'Vô Chính Diệu'}${menhThanCucModel.held ? '' : formatTuanTrietTag(geometry.nhiHop)}`
+                      : 'Chưa xác định'}
+                    <p className="hub-muted">{geometry.nhiHopNoteVi}</p>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Tuần / Triệt tại bản cung &amp; khung chiếu</dt>
+                  <dd>
+                    {menhThanCucModel.held ? (
+                      <div className="hub-inline-meta">
+                        <span>{HELD_TUAN_TRIET_VI}</span>
+                        <EpistemicBadge badgeId="unresolved" />
+                      </div>
+                    ) : (
+                      <>
+                        <div className="hub-inline-meta">
+                          <strong>{geometry.self.tuanTriet.summaryLabelVi}</strong>
+                          <TuanTrietMarkerPills tuanTriet={geometry.self.tuanTriet} />
+                          <EpistemicBadge badgeId={geometry.self.tuanTriet.badgeId} />
+                        </div>
+                        {(() => {
+                          const relatedMarked = [
+                            ...(geometry.xungChieu?.tuanTriet?.hasMarker ? [`Xung chiếu ${geometry.xungChieu.title} (${geometry.xungChieu.branchName})${formatTuanTrietTag(geometry.xungChieu)}`] : []),
+                            ...geometry.tamHop.filter((it) => it.tuanTriet?.hasMarker).map((it) => `Tam hợp ${it.title} (${it.branchName})${formatTuanTrietTag(it)}`),
+                            ...(geometry.nhiHop?.tuanTriet?.hasMarker ? [`Nhị hợp ${geometry.nhiHop.title} (${geometry.nhiHop.branchName})${formatTuanTrietTag(geometry.nhiHop)}`] : []),
+                          ];
+                          return relatedMarked.length > 0 ? (
+                            <p className="hub-muted">Cung chiếu có Tuần / Triệt: {relatedMarked.join(' · ')}.</p>
+                          ) : (
+                            <p className="hub-muted">Các cung Xung chiếu, Tam hợp và Nhị hợp hiện không an Tuần hoặc Triệt.</p>
+                          );
+                        })()}
+                        <p className="hub-muted">{geometry.self.tuanTriet.noteVi}</p>
+                      </>
+                    )}
                   </dd>
                 </div>
               </dl>
