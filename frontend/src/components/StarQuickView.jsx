@@ -6,7 +6,7 @@ import { formationMatchesSelection } from '../tuvi/formationModel';
 import useV3PublicInterpretations from '../tuvi/useV3PublicInterpretations';
 import ReleasedV3Readings from './ReleasedV3Readings';
 import { contextualForStar,contextualStarId,functionPalaceId } from '../tuvi/contextualInterpretations';
-import { isCalendarYearUncertain } from '../tuvi/readingLayers';
+import { isCalendarBoundaryUncertain } from '../tuvi/readingLayers';
 import { contextualStatus, retryContextual } from '../tuvi/useContextualInterpretations';
 import { mapStarKnowledgeIdentity } from '../tuvi/starKnowledge';
 import { ReleasedStarKnowledge } from './StarMeaningPanel';
@@ -65,7 +65,7 @@ export default function StarQuickView({ star, palace, client, formations = [], o
     && (released.interpretations?.length ?? 0) > 0
     && released.interpretations.every(item => item.regime === 'formation_peer')
   );
-  const natalUncertain = isCalendarYearUncertain(committedChart);
+  const natalUncertain = isCalendarBoundaryUncertain(committedChart);
   const supportingFallback = releasedChartResource?.status === 'available'
     && (!released || batchOnlyFormationPeers) && supportingSelection && !natalUncertain;
   const single=useV3PublicInterpretations(!releasedChartResource || supportingFallback ? committedChart : null,committedBirth,selected);

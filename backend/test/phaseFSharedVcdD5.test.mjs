@@ -25,6 +25,7 @@ import { getCachedPublishedDomainAuthority } from '../src/knowledge/semantics/do
 import { createSimulatedAdoption } from '../src/knowledge/semantics/domainContracts/simulation.js';
 import { buildReleasedSynthesis, buildReleasedChartSynthesis } from '../src/interpretation/releasedSynthesis.js';
 import { datedEventProblems } from '../src/knowledge/semantics/interpretationV3/temporalEvaluation.js';
+import { R_SECTION_ROSTER_31 as FRONTEND_R_SECTION_ROSTER_31 } from '../../frontend/src/tuvi/readingLayers.js';
 
 // Verified real ENGINE_CAST charts:
 // 1. Clean R_SECTION-empty tu_tuc VCD (Tuất, branch 11) with zero Tuần/Triệt on target AND opposite (Thìn, branch 5: thien_co M, thien_luong M)
@@ -54,6 +55,7 @@ test('Phase F 1: exact 31-star R_SECTION roster matches derived-juan2.txt:601-63
     assert.equal(R_SECTION_ROSTER_31.length, 31);
     assert.equal(new Set(R_SECTION_ROSTER_31).size, 31);
     assert.deepEqual([...R_SECTION_ROSTER_31].sort(), [...EXPECTED_31_STAR_ROSTER].sort());
+    assert.deepEqual(FRONTEND_R_SECTION_ROSTER_31, R_SECTION_ROSTER_31);
     for (const starId of R_SECTION_ROSTER_31) {
         assert.ok(getStarById(starId), `catalog star exists: ${starId}`);
     }

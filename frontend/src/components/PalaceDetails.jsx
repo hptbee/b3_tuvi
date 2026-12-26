@@ -73,7 +73,7 @@ export default function PalaceDetails({ chart, palaceId, starKey, analysis, anal
                 <div><dt>Địa chi</dt><dd>{palace.branchName || '—'}{palace.canChi ? ` · ${palace.canChi}` : ''}</dd></div>
                 <div><dt>Nhãn Đại hạn nguyên cục</dt><dd>{palace.daiHan ?? '—'}</dd></div>
                 <div><dt>Tràng sinh</dt><dd>{palace.trangSinh || '—'}</dd></div>
-                <div><dt>Tháng</dt><dd>{palace.thang ?? '—'}</dd></div>
+                <div><dt>Tháng âm cố định theo chi (kiến Dần)</dt><dd>{palace.thang ?? '—'}</dd></div>
             </dl>
             {tags.length > 0 && <ul className="palace-detail-tags" aria-label="Đánh dấu cấu trúc">{tags.map(tag => <li key={tag}>{tag}</li>)}</ul>}
             </details>

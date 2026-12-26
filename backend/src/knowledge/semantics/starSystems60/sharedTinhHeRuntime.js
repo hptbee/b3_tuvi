@@ -470,6 +470,9 @@ function resolveChart(rawChartOrBirth) {
                     : 'CALENDAR_CERTAINTY_NOT_COMPUTED',
             };
         }
+        if (b3.lunar?.isLeapMonth === true && b3.lunar?.lunarDay === 15) {
+            return { ok: false, status: 'UNRESOLVED', reasonCode: 'LEAP_MONTH_DAY15_SPLIT_CONFLICT' };
+        }
         if (
             hourUnknown === true
             || hourCertainty === 'HOUR_UNKNOWN'
@@ -545,9 +548,19 @@ function resolveChart(rawChartOrBirth) {
             || !Number.isInteger(val.lunar.chiIndex)
             || val.lunar.chiIndex < 1
             || val.lunar.chiIndex > 12
+            || (val.lunar.isLeapMonth !== undefined && typeof val.lunar.isLeapMonth !== 'boolean')
+            || (val.lunar.lunarDay !== undefined
+                && (!Number.isInteger(val.lunar.lunarDay) || val.lunar.lunarDay < 1 || val.lunar.lunarDay > 30))
         ) {
             return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_CHART_INPUT' };
         }
+    }
+    if (
+        (isPlainRecord(val.lunar) && ((val.lunar.isLeapMonth === true && val.lunar.lunarDay === 15) || val.lunar.leapMonthDay === 15))
+        || (isPlainRecord(val.calendar) && val.calendar.leapDay15 === true)
+        || (isPlainRecord(val.input) && ((val.input.isLeapMonth === true && val.input.lunarDay === 15) || val.input.leapMonthDay === 15))
+    ) {
+        return { ok: false, status: 'UNRESOLVED', reasonCode: 'LEAP_MONTH_DAY15_SPLIT_CONFLICT' };
     }
     if (isPlainRecord(val.input)) {
         const { day, month, year, hour, hourUnknown, hourCertainty, hourStatus } = val.input;
@@ -565,6 +578,9 @@ function resolveChart(rawChartOrBirth) {
                         : 'CALENDAR_CERTAINTY_NOT_COMPUTED',
                 };
             }
+            if (b3.lunar?.isLeapMonth === true && b3.lunar?.lunarDay === 15) {
+                return { ok: false, status: 'UNRESOLVED', reasonCode: 'LEAP_MONTH_DAY15_SPLIT_CONFLICT' };
+            }
         }
         if (
             hourUnknown === true
@@ -573,6 +589,15 @@ function resolveChart(rawChartOrBirth) {
             || (Object.hasOwn(val.input, 'hour') && (hour === null || hour === 'HOUR_UNKNOWN'))
         ) {
             return { ok: false, status: 'UNRESOLVED', reasonCode: 'HOUR_UNKNOWN' };
+        }
+        if (
+            Object.hasOwn(val.input, 'hour')
+            && hour !== null
+            && hour !== undefined
+            && hour !== 'HOUR_UNKNOWN'
+            && !Number.isSafeInteger(hour)
+        ) {
+            return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_CHART_INPUT' };
         }
         if (hour === 23) {
             return { ok: false, status: 'UNRESOLVED', reasonCode: 'DUAL_CANDIDATE_LATE_TY_BOUNDARY' };

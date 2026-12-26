@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { API_BASE } from '../../apiBase';
 import { BIRTH_RANGE_TEXT } from '../../tuvi/birthInput';
-import { isCalendarYearUncertain } from '../../tuvi/readingLayers';
+import { isCalendarBoundaryUncertain } from '../../tuvi/readingLayers';
 import CalendarNotice from '../../components/CalendarNotice';
 import ChartScroll from '../../components/ChartScroll';
 import { BIRTH_HOURS, buildScenarios, clockLabel, validateComparisonBirth } from './hours.mjs';
@@ -21,6 +21,13 @@ const numberInput = (value) => value === '' ? '' : Number(value);
 const display = (value) => value == null || value === '' ? 'Chưa có dữ liệu' : String(value);
 const branch = (id) => BRANCH_NAMES[id] ?? 'Chưa có dữ liệu';
 const major = (names) => names == null ? 'Chưa có dữ liệu' : names.join(', ') || 'Vô Chính Diệu';
+
+function noticeBirthFor(scenario, birth) {
+  const isLateTy = Array.isArray(scenario?.selectedClockHours)
+    ? scenario.selectedClockHours.includes(23)
+    : scenario?.id === 'ty';
+  return isLateTy ? { hour: 23 } : { hour: birth?.hour };
+}
 
 function BirthHourForm({ birth, changeBirth, mode, setMode, range, setRange, specific, setSpecific, onSubmit, error, formError, busy, cancel }) {
   return <form className="bh-form bh-panel" aria-labelledby="bh-input-title" onSubmit={onSubmit} noValidate>
@@ -87,6 +94,12 @@ function Facts({ facts }) {
 function CandidateCard({ scenario, item, selected, full, excluded, busy, pin, note, preferred, actions }) {
   const ready = item?.status === 'success';
   const title = 'Giờ ' + scenario.label;
+  const noticeBirth = noticeBirthFor(scenario, item?.birth);
+  const showNotice = ready && (
+    item.normalized.facts.calendarCertainty !== 'COMPUTED'
+    || item.chart?.lunarInfo?.isLeapMonth === true
+    || noticeBirth.hour === 23
+  );
   return <article className="bh-candidate bh-panel" data-selected={selected || undefined} aria-label={title}>
     <div className="bh-candidate-heading"><div><h3>{title}</h3><p>{scenario.selectedRange ?? scenario.range}</p></div>
       {pin && <span className="bh-tag">Đã ghim</span>}
@@ -96,8 +109,8 @@ function CandidateCard({ scenario, item, selected, full, excluded, busy, pin, no
     {excluded ? <button className="secondary-button" type="button" onClick={actions.exclude}>Khôi phục {title}</button>
       : ready ? <>
         <Facts facts={item.normalized.facts} />
-        {item.normalized.facts.calendarCertainty !== 'COMPUTED' &&
-          <CalendarNotice calendar={item.chart.calendar} />}
+        {showNotice &&
+          <CalendarNotice calendar={item.chart.calendar} lunarInfo={item.chart.lunarInfo} birthInfo={noticeBirth} />}
         <div className="bh-card-actions">
           <label className="bh-select"><input type="checkbox" checked={selected} disabled={full && !selected}
             onChange={actions.select} aria-label={'Đối chiếu ' + title} /> Đối chiếu</label>
@@ -125,12 +138,18 @@ function PrintableComparison({ document }) {
     <p>Đối chiếu cấu trúc lá số Tử Vi · Lịch V4 · Giờ Việt Nam (UTC+7)</p>
     <p>Ngày in {new Date().toLocaleDateString('vi-VN')} · Chưa kèm luận giải đã duyệt</p>
     <p>{document.birth.day}/{document.birth.month}/{document.birth.year} · {document.birth.gender === 1 ? 'Nam' : 'Nữ'}</p>
-    {document.rows.map(item => <article key={item.id}>
-      <h2>Giờ {item.label} · {item.scenario.selectedRange ?? item.scenario.range}</h2>
-      {item.normalized.facts.calendarCertainty !== 'COMPUTED' && <CalendarNotice calendar={item.chart.calendar} />}
-      <Facts facts={item.normalized.facts} />
-      {document.includeNotes && document.notes[item.id] && <p className="bh-print-note">Ghi chú riêng · {document.notes[item.id]}</p>}
-    </article>)}
+    {document.rows.map(item => {
+      const noticeBirth = noticeBirthFor(item.scenario, item.birth);
+      const showNotice = item.normalized.facts.calendarCertainty !== 'COMPUTED'
+        || item.chart?.lunarInfo?.isLeapMonth === true
+        || noticeBirth.hour === 23;
+      return <article key={item.id}>
+        <h2>Giờ {item.label} · {item.scenario.selectedRange ?? item.scenario.range}</h2>
+        {showNotice && <CalendarNotice calendar={item.chart.calendar} lunarInfo={item.chart.lunarInfo} birthInfo={noticeBirth} />}
+        <Facts facts={item.normalized.facts} />
+        {document.includeNotes && document.notes[item.id] && <p className="bh-print-note">Ghi chú riêng · {document.notes[item.id]}</p>}
+      </article>;
+    })}
     <h2>Điểm giống và khác</h2>
     {document.summary.length ? <ul>{document.summary.map(item => <li key={item.id}>{item.text}</li>)}</ul> : <p>Chưa có khác biệt được xác nhận.</p>}
   </section>;
@@ -296,11 +315,15 @@ export default function BirthHourPage({ prefill, onResetPrefill }) {
     <button className="secondary-button" type="button" onClick={backToComparison}>← Về so sánh giờ sinh</button>
     <h1 tabIndex={-1} ref={heading}>Lá số giờ {openItem.scenario.label}</h1>
     <p>{openItem.scenario.selectedRange ?? openItem.scenario.range}</p>
-    <CalendarNotice calendar={openItem.chart.calendar} />
+    <CalendarNotice
+      calendar={openItem.chart.calendar}
+      lunarInfo={openItem.chart.lunarInfo}
+      birthInfo={noticeBirthFor(openItem.scenario, openItem.birth)}
+    />
     <Suspense fallback={<p role="status">Đang tải lá số…</p>}>
       <ChartScroll skipTargetId="bh-full-chart-end"><TuViChart lunarInfo={openItem.chart.lunarInfo} tuviInfo={openItem.chart.tuviInfo}
         normalizedChart={openItem.chart.normalizedChart} calendar={openItem.chart.calendar} userInfo={openItem.birth}
-        releasedChartResource={isCalendarYearUncertain(openItem.chart) ? UNCERTAIN_RELEASED_RESOURCE : null}
+        releasedChartResource={isCalendarBoundaryUncertain(openItem.chart) ? UNCERTAIN_RELEASED_RESOURCE : null}
         birthHourLabel={`${openItem.scenario.selectedRange ?? openItem.scenario.range} · ${openItem.scenario.label}`} /></ChartScroll>
     </Suspense>
     <div id="bh-full-chart-end" />

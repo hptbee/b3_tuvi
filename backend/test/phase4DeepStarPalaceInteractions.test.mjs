@@ -526,3 +526,66 @@ test('12. Security F-06: nested Proxy options and hostile evaluatePalaceDeepInte
     assert.equal(resPalaceNull.ok, false);
     assert.equal(resPalaceNull.reasonCode, 'INVALID_OPTIONS');
 });
+
+test('13. P6D-T001 cross-layer boundary parity: Leap-15 hold, malformed lunar BLOCKED, Leap 10/20, hour=23, and BOUNDARY_UNCERTAIN', () => {
+    const leap15 = castChart({ day: 5, month: 4, year: 2023, hour: 8, gender: 1 });
+    assert.equal(leap15.lunar.isLeapMonth, true);
+    assert.equal(leap15.lunar.lunarDay, 15);
+    const leap15Res = evaluateDeepStarPalaceInteractions(leap15);
+    assert.equal(leap15Res.ok, false);
+    assert.equal(leap15Res.status, 'UNRESOLVED');
+    assert.equal(leap15Res.reasonCode, 'LEAP_MONTH_DAY15_SPLIT_CONFLICT');
+
+    // calendar.leapDay15, lunar.leapMonthDay, and input.isLeapMonth+lunarDay all fail closed
+    const base = castChart({ day: 15, month: 6, year: 1990, hour: 8, gender: 1 });
+    for (const variant of [
+        { ...base, lunar: { ...base.lunar, leapMonthDay: 15 } },
+        { ...base, calendar: { ...base.calendar, leapDay15: true } },
+        { ...base, input: { ...base.input, isLeapMonth: true, lunarDay: 15 } },
+        { ...base, input: { ...base.input, leapMonthDay: 15 } },
+    ]) {
+        const res = evaluateDeepStarPalaceInteractions(variant);
+        assert.equal(res.ok, false);
+        assert.equal(res.status, 'UNRESOLVED');
+        assert.equal(res.reasonCode, 'LEAP_MONTH_DAY15_SPLIT_CONFLICT');
+    }
+
+    // Malformed chart.lunar and bad hour/lunar types must still return BLOCKED / INVALID_CHART_INPUT
+    for (const badVariant of [
+        { ...base, lunar: null },
+        { ...base, lunar: 'bad' },
+        { ...base, lunar: 123 },
+        { ...base, lunar: { canIndex: 99, chiIndex: 1 } },
+        { ...base, lunar: { ...base.lunar, isLeapMonth: 'true' } },
+        { ...base, lunar: { ...base.lunar, isLeapMonth: true, lunarDay: '15' } },
+        { ...base, lunar: { ...base.lunar, isLeapMonth: true, lunarDay: 0 } },
+        { ...base, input: { ...base.input, hour: '23' } },
+    ]) {
+        const res = evaluateDeepStarPalaceInteractions(badVariant);
+        assert.equal(res.ok, false);
+        assert.equal(res.status, 'BLOCKED');
+        assert.equal(res.reasonCode, 'INVALID_CHART_INPUT');
+    }
+
+    // Leap Day 10 and Day 20 evaluate normally
+    const leap10 = castChart({ day: 31, month: 3, year: 2023, hour: 8, gender: 1 });
+    assert.equal(evaluateDeepStarPalaceInteractions(leap10).ok, true);
+    const leap20 = castChart({ day: 10, month: 4, year: 2023, hour: 8, gender: 1 });
+    assert.equal(evaluateDeepStarPalaceInteractions(leap20).ok, true);
+
+    // Late-Tý hour=23 fails closed
+    const lateTy = castChart({ day: 21, month: 1, year: 2023, hour: 23, gender: 1 });
+    const lateTyRes = evaluateDeepStarPalaceInteractions(lateTy);
+    assert.equal(lateTyRes.ok, false);
+    assert.equal(lateTyRes.status, 'UNRESOLVED');
+    assert.equal(lateTyRes.reasonCode, 'DUAL_CANDIDATE_LATE_TY_BOUNDARY');
+
+    // BOUNDARY_UNCERTAIN fails closed
+    const uncRes = evaluateDeepStarPalaceInteractions({
+        ...base,
+        calendar: { convention: 'b3-vietnamese-utc7/v1', certainty: 'BOUNDARY_UNCERTAIN', reason: 'NEW_MOON_NEAR_LOCAL_MIDNIGHT' },
+    });
+    assert.equal(uncRes.ok, false);
+    assert.equal(uncRes.status, 'UNRESOLVED');
+    assert.equal(uncRes.reasonCode, 'CALENDAR_BOUNDARY_UNCERTAIN');
+});

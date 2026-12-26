@@ -353,4 +353,33 @@ describe('partial contextual availability', () => {
     expect(screen.getByRole('status')).toHaveTextContent(message);
     expect(screen.queryByText('Chưa có diễn giải theo sách cổ cho sao này tại cung này.')).not.toBeInTheDocument();
   });
+  it('suppresses contextual V3 requests on a BOUNDARY_UNCERTAIN committed chart via isCalendarBoundaryUncertain', () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch');
+    try {
+      const staleBatch = {
+        status: 'available',
+        availability: 'released',
+        palaces: [{
+          palaceId: 'menh',
+          readings: [{
+            selection: { starId: 'tu_vi', palaceId: 'menh' },
+            availability: 'released',
+            interpretations: [v3Item()],
+          }],
+        }],
+      };
+      render(
+        <StarQuickView
+          star={star}
+          palace={palace}
+          client={noFetch()}
+          committedBirth={{ day: 7, month: 7, year: 1967, hour: 8, gender: 1 }}
+          committedChart={{ calendar: { convention: 'b3-vietnamese-utc7/v1', certainty: 'BOUNDARY_UNCERTAIN', reason: 'NEW_MOON_NEAR_LOCAL_MIDNIGHT' }, lunarInfo: {} }}
+          releasedChartResource={staleBatch}
+        />,
+      );
+      expect(screen.getByRole('status')).toHaveTextContent('Chưa đủ dữ liệu chắc chắn');
+      expect(fetchSpy).not.toHaveBeenCalled();
+    } finally { fetchSpy.mockRestore(); }
+  });
 });

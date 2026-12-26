@@ -308,3 +308,67 @@ test('Phase D SEC-02 & F2 malformed pre-cast chart DoS guard: never throws TypeE
         assert.equal(res.reasonCode, 'INVALID_CHART_INPUT');
     }
 });
+
+test('Phase D P6D-T001 cross-layer boundary parity: Leap-15, Leap 10/20, late-Tý hour=23, and BOUNDARY_UNCERTAIN', () => {
+    // Leap Day 15 (2023-04-05) fails closed
+    const leap15Birth = evaluateSharedTinhHe60({ day: 5, month: 4, year: 2023, hour: 8, gender: 1 }, { authority: AUTHORITY });
+    assert.equal(leap15Birth.ok, false);
+    assert.equal(leap15Birth.status, 'UNRESOLVED');
+    assert.equal(leap15Birth.reasonCode, 'LEAP_MONTH_DAY15_SPLIT_CONFLICT');
+
+    // Leap Day 10 (2023-03-31) and Leap Day 20 (2023-04-10) evaluate normally
+    const leap10 = evaluateSharedTinhHe60({ day: 31, month: 3, year: 2023, hour: 8, gender: 1 }, { authority: AUTHORITY });
+    assert.equal(leap10.ok, true);
+    const leap20 = evaluateSharedTinhHe60({ day: 10, month: 4, year: 2023, hour: 8, gender: 1 }, { authority: AUTHORITY });
+    assert.equal(leap20.ok, true);
+
+    // Late-Tý hour=23 (2023-01-21) fails closed
+    const lateTy = evaluateSharedTinhHe60({ day: 21, month: 1, year: 2023, hour: 23, gender: 1 }, { authority: AUTHORITY });
+    assert.equal(lateTy.ok, false);
+    assert.equal(lateTy.status, 'UNRESOLVED');
+    assert.equal(lateTy.reasonCode, 'DUAL_CANDIDATE_LATE_TY_BOUNDARY');
+
+    // Month-boundary uncertain (1967-07-07) fails closed
+    const monthUnc = evaluateSharedTinhHe60({ day: 7, month: 7, year: 1967, hour: 8, gender: 1 }, { authority: AUTHORITY });
+    assert.equal(monthUnc.ok, false);
+    assert.equal(monthUnc.status, 'UNRESOLVED');
+    assert.equal(monthUnc.reasonCode, 'CALENDAR_BOUNDARY_UNCERTAIN');
+
+    // Pre-cast chart guards (lunar flag, calendar.leapDay15 flag, and val.input Leap-15 date)
+    const validPreCast = {
+        ok: true,
+        palaces: Array.from({ length: 12 }, (_, i) => ({
+            branchId: i + 1,
+            functionId: ['menh', 'phu_mau', 'phuc_duc', 'dien_trach', 'quan_loc', 'no_boc', 'thien_di', 'tat_ach', 'tai_bach', 'tu_tuc', 'phu_the', 'huynh_de'][i],
+            stars: i === 0 ? [{ starId: 'tu_vi', category: 'chinh_tinh' }] : [],
+            isThan: i === 0,
+        })),
+        lunar: { canIndex: 0, chiIndex: 1 },
+    };
+    for (const preCast of [
+        { ...validPreCast, lunar: { canIndex: 0, chiIndex: 1, isLeapMonth: true, lunarDay: 15 } },
+        { ...validPreCast, lunar: { canIndex: 0, chiIndex: 1, leapMonthDay: 15 } },
+        { ...validPreCast, calendar: { leapDay15: true } },
+        { ...validPreCast, input: { day: 5, month: 4, year: 2023, hour: 8, gender: 1 } },
+        { ...validPreCast, input: { isLeapMonth: true, lunarDay: 15 } },
+        { ...validPreCast, input: { leapMonthDay: 15 } },
+    ]) {
+        const res = evaluateSharedTinhHe60(preCast, { authority: AUTHORITY });
+        assert.equal(res.ok, false);
+        assert.equal(res.status, 'UNRESOLVED');
+        assert.equal(res.reasonCode, 'LEAP_MONTH_DAY15_SPLIT_CONFLICT');
+    }
+
+    // Bad pre-cast lunar / hour types must fail closed as BLOCKED / INVALID_CHART_INPUT (prevent string '15' / '23' bypass)
+    for (const badTypePreCast of [
+        { ...validPreCast, lunar: { canIndex: 0, chiIndex: 1, isLeapMonth: 'true', lunarDay: 10 } },
+        { ...validPreCast, lunar: { canIndex: 0, chiIndex: 1, isLeapMonth: true, lunarDay: '15' } },
+        { ...validPreCast, lunar: { canIndex: 0, chiIndex: 1, isLeapMonth: true, lunarDay: 31 } },
+        { ...validPreCast, input: { hour: '23' } },
+    ]) {
+        const res = evaluateSharedTinhHe60(badTypePreCast, { authority: AUTHORITY });
+        assert.equal(res.ok, false);
+        assert.equal(res.status, 'BLOCKED');
+        assert.equal(res.reasonCode, 'INVALID_CHART_INPUT');
+    }
+});

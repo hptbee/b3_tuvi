@@ -12,6 +12,13 @@ export function timeOverlay(chart, options = {}, natalCalendar = null) {
     if (!chart?.ok || !Array.isArray(chart.palaces)) {
         return { ok: false, error: 'malformed_chart', interpretation: null };
     }
+    const certainty = natalCalendar != null && typeof natalCalendar === 'object'
+        ? Object.getOwnPropertyDescriptor(natalCalendar, 'certainty')?.value
+        : undefined;
+    const natalUncertain = natalCalendar != null && certainty !== 'COMPUTED';
+    const mapAnnual = (capability) => natalUncertain
+        ? { ...capability, palaceMapping: 'not_applied', palaceId: null, functionId: null, functionLabel: null }
+        : mapAnnualStarToPalace(capability, chart);
     return {
         ok: true,
         schemaVersion: 'b3.time-overlay/2',
@@ -36,8 +43,8 @@ export function timeOverlay(chart, options = {}, natalCalendar = null) {
             luu_tinh: blocked('luu_tinh'),
             tu_hoa_han: blocked('tu_hoa_han'),
             leap_month_fortune: { id: 'leap_month_fortune', status: 'not_applied', reason: BLOCKED_REASON, interpretation: null },
-            thien_duc: mapAnnualStarToPalace(thienDucCapability(options.viewYearBranch), chart),
-            nguyet_duc: mapAnnualStarToPalace(nguyetDucCapability(options.viewYearBranch), chart)
+            thien_duc: mapAnnual(thienDucCapability(options.viewYearBranch)),
+            nguyet_duc: mapAnnual(nguyetDucCapability(options.viewYearBranch))
         },
         interpretation: null,
         research: {
