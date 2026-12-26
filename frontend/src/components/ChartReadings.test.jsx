@@ -314,4 +314,229 @@ describe('ChartReadings retry focus & idle state',()=>{
   await user.click(screen.getByRole('button',{name:'Mở cung Quan lộc trên lá số'}));
   expect(onOpenPalaceOnChart).toHaveBeenLastCalledWith('quan_loc');
  });
+
+ it('P6C-T005: auto-fetches explicit_rule supporting stars for Tài Bạch and Quan Lộc, keeps derived_rule-only stars lazy, strips name PII, and avoids duplicate fetches',async()=>{
+  const user=userEvent.setup();
+  const supDto=(starId,palaceId,polarity,text,regime='explicit_rule')=>({
+   schema:'b3.v3-public-interpretations/2',availability:'released',undetermined:false,
+   selection:{starId,palaceId},
+   interpretations:[{
+    starId,palace:palaceId,cohostStarIds:[],polarity,regime,
+    paragraphs:[text],
+    conditionVi:`SYN điều kiện ${starId} ${palaceId}.`,
+    exclusionVi:`SYN loại trừ ${starId} ${palaceId}.`,
+    cautionVi:`SYN lưu ý ${starId} ${palaceId}.`,
+    sourceExplanationVi:'SYN diễn giải nguồn.',
+    relationNoticeVi:'SYN phạm vi chưa thống nhất.',
+    attributionVi:`SYN nguồn ${starId}.`,
+    sourceDisclosureVi:UNVERIFIED_SOURCE_NOTE,
+    applicability:'APPLIES',
+    provenance:{sourceAuthentication:'unverified',noteVi:UNVERIFIED_SOURCE_NOTE}
+   }]
+  });
+  const payload=body();
+  const taiBach=payload.palaces.find(p=>p.palaceId==='tai_bach');
+  taiBach.supportingSummary={
+   releasedCount:2,explicitCount:1,derivedCount:1,
+   favourableCount:1,unfavourableCount:1,mixedOrNeutralCount:0,notEvaluableCount:0,
+   stars:[
+    {starId:'ta_phu',releasedCount:1,regimes:['explicit_rule']},
+    {starId:'huu_bat',releasedCount:1,regimes:['derived_rule']}
+   ]
+  };
+  const quanLoc=payload.palaces.find(p=>p.palaceId==='quan_loc');
+  quanLoc.supportingSummary={
+   releasedCount:2,explicitCount:1,derivedCount:1,
+   favourableCount:1,unfavourableCount:1,mixedOrNeutralCount:0,notEvaluableCount:0,
+   stars:[
+    {starId:'van_xuong',releasedCount:1,regimes:['explicit_rule']},
+    {starId:'da_la',releasedCount:1,regimes:['derived_rule']}
+   ]
+  };
+  const fetched=[];
+  const fetcher=vi.fn(async(url,init)=>{
+   const parsed=JSON.parse(init.body);
+   fetched.push(parsed);
+   const {starId,palaceId}=parsed.selection;
+   if(starId==='ta_phu'&&palaceId==='tai_bach')return new Response(JSON.stringify(supDto('ta_phu','tai_bach','favourable','SYN_TA_PHU_TAI_BACH_EXPLICIT')));
+   if(starId==='huu_bat'&&palaceId==='tai_bach')return new Response(JSON.stringify(supDto('huu_bat','tai_bach','unfavourable','SYN_HUU_BAT_TAI_BACH_DERIVED','derived_rule')));
+   if(starId==='van_xuong'&&palaceId==='quan_loc')return new Response(JSON.stringify(supDto('van_xuong','quan_loc','favourable','SYN_VAN_XUONG_QUAN_LOC_EXPLICIT')));
+   if(starId==='da_la'&&palaceId==='quan_loc')return new Response(JSON.stringify(supDto('da_la','quan_loc','unfavourable','SYN_DA_LA_QUAN_LOC_DERIVED','derived_rule')));
+   return new Response(JSON.stringify({schema:'b3.v3-public-interpretations/2',availability:'no_applicable',undetermined:false,selection:{starId,palaceId},interpretations:[]}));
+  });
+  vi.stubGlobal('fetch',fetcher);
+  const resource=normalizeChartReadings(payload);
+  const view=render(<ChartReadings resource={resource} palaceId="tai_bach" userInfo={{...birth,name:'SECRET_PII_NAME'}}/>);
+
+  // Explicit supporting star auto-fetches at Tài Bạch; derived_rule-only star does NOT.
+  expect(await screen.findByText('SYN_TA_PHU_TAI_BACH_EXPLICIT')).toBeVisible();
+  expect(screen.getByText('SYN điều kiện ta_phu tai_bach.')).toBeVisible();
+  expect(screen.getByText('SYN loại trừ ta_phu tai_bach.')).toBeVisible();
+  expect(screen.getByText('SYN lưu ý ta_phu tai_bach.')).toBeVisible();
+  expect(screen.getByRole('region',{name:'Phụ tinh suy dẫn có kiểm soát'})).toBeVisible();
+  expect(screen.queryByText('SYN_HUU_BAT_TAI_BACH_DERIVED')).not.toBeInTheDocument();
+  expect(fetched).toHaveLength(1);
+  expect(fetched[0].input).not.toHaveProperty('name');
+  expect(fetched[0].selection).toEqual({starId:'ta_phu',palaceId:'tai_bach'});
+
+  // Clicking lazy derived_rule button loads Hữu Bật and surfaces non-netted coexistence banner (fav + unfav).
+  await user.click(screen.getByRole('button',{name:'Xem diễn giải suy dẫn: Hữu Bật'}));
+  expect(await screen.findByText('SYN_HUU_BAT_TAI_BACH_DERIVED')).toBeVisible();
+  expect(screen.getByRole('note')).toHaveTextContent(/Đồng hiện Cát và Hung — không cộng trừ/);
+  expect(fetched).toHaveLength(2);
+  expect(fetched[1].selection).toEqual({starId:'huu_bat',palaceId:'tai_bach'});
+
+  // Switching to Quan Lộc auto-fetches Văn Xương (favourable) beside Tử Vi (unfavourable) => non-netting banner; Đà La stays lazy.
+  view.rerender(<ChartReadings resource={resource} palaceId="quan_loc" userInfo={{...birth,name:'SECRET_PII_NAME'}}/>);
+  expect(await screen.findByText('SYN_VAN_XUONG_QUAN_LOC_EXPLICIT')).toBeVisible();
+  expect(screen.getByText('SYNTHETIC Quan Lộc adverse paragraph.')).toBeVisible();
+  expect(screen.getByRole('note')).toHaveTextContent(/Đồng hiện Cát và Hung — không cộng trừ/);
+  expect(screen.queryByText('SYN_DA_LA_QUAN_LOC_DERIVED')).not.toBeInTheDocument();
+  expect(fetched).toHaveLength(3);
+  expect(fetched[2].selection).toEqual({starId:'van_xuong',palaceId:'quan_loc'});
+
+  // Returning to Tài Bạch reuses loaded state with zero duplicate fetches.
+  view.rerender(<ChartReadings resource={resource} palaceId="tai_bach" userInfo={{...birth,name:'SECRET_PII_NAME'}}/>);
+  expect(screen.getByText('SYN_TA_PHU_TAI_BACH_EXPLICIT')).toBeVisible();
+  expect(fetched).toHaveLength(3);
+ });
+
+ it('P6C-T005: renders truthful no_applicable, not_evaluable, VCD zero-borrowing copy, and skips auto-fetch when calendar year is uncertain',async()=>{
+  const payload=body();
+  const vcdPalace=payload.palaces.find(p=>p.palaceId==='phu_the');
+  vcdPalace.supportingSummary={
+   releasedCount:2,explicitCount:2,derivedCount:0,
+   favourableCount:1,unfavourableCount:1,mixedOrNeutralCount:0,notEvaluableCount:0,
+   stars:[
+    {starId:'ta_phu',releasedCount:1,regimes:['explicit_rule']},
+    {starId:'huu_bat',releasedCount:1,regimes:['explicit_rule']}
+   ]
+  };
+  const vcdChartData={
+   calendar:{certainty:'COMPUTED'},
+   lunarInfo:{yearCertainty:'CERTAIN'},
+   tuviInfo:{menh:1,boxes:Object.fromEntries(Array.from({length:12},(_,i)=>[i+1,{
+    cungName:i===0?'MỆNH':i===2?'PHU THÊ':`CUNG ${i+1}`,
+    chiName:`Chi ${i+1}`,majorStars:i===0?['Tử Vi']:[],goodStars:[],badStars:[]
+   }]))}
+  };
+  const fetcher=vi.fn(async(_url,init)=>{
+   const {starId,palaceId}=JSON.parse(init.body).selection;
+   return new Response(JSON.stringify({
+    schema:'b3.v3-public-interpretations/2',
+    availability:starId==='ta_phu'?'no_applicable':'not_evaluable',
+    undetermined:false,selection:{starId,palaceId},interpretations:[]
+   }));
+  });
+  vi.stubGlobal('fetch',fetcher);
+  const resource=normalizeChartReadings(payload);
+  const view=render(<ChartReadings resource={resource} palaceId="phu_the" chartData={vcdChartData} userInfo={birth}/>);
+
+  expect(screen.getByText(/Cung Phu thê là cung Vô Chính Diệu.*không tự mượn chính tinh đối cung/i)).toBeVisible();
+  expect(await screen.findByText(/Không khớp điều kiện áp dụng trong lá số này/)).toBeVisible();
+  expect(await screen.findByText(/Chưa đủ dữ liệu chắc chắn để đánh giá diễn giải/)).toBeVisible();
+  expect(fetcher).toHaveBeenCalledTimes(2);
+
+  // Uncertain calendar year skips auto-fetch entirely.
+  fetcher.mockClear();
+  const uncertainChartData={...vcdChartData,calendar:{certainty:'BOUNDARY_UNCERTAIN'}};
+  view.rerender(<ChartReadings resource={resource} palaceId="phu_the" chartData={uncertainChartData} userInfo={birth}/>);
+  expect(screen.getByText(/Chưa tải diễn giải phụ tinh tại cung Phu thê do năm âm lịch chưa chắc chắn/)).toBeVisible();
+  expect(fetcher).not.toHaveBeenCalled();
+ });
+
+ it('P6C-T005 review fixes: caps explicit supporting fetches at 4 concurrent requests, resets state on birth change, and hides empty explicit heading after formation dedupe',async()=>{
+  const sixStars=['ta_phu','huu_bat','van_xuong','van_khuc','loc_ton','thien_ma'];
+  const payload=body();
+  const dienTrach=payload.palaces.find(p=>p.palaceId==='dien_trach');
+  dienTrach.supportingSummary={
+   releasedCount:6,explicitCount:6,derivedCount:0,
+   favourableCount:6,unfavourableCount:0,mixedOrNeutralCount:0,notEvaluableCount:0,
+   stars:sixStars.map(starId=>({starId,releasedCount:1,regimes:['explicit_rule']}))
+  };
+  let inFlight=0,maxInFlight=0;
+  const pending=[];
+  const fetcher=vi.fn((_url,init)=>{
+   const {starId,palaceId}=JSON.parse(init.body).selection;
+   const year=JSON.parse(init.body).input.year;
+   inFlight+=1;
+   if(inFlight>maxInFlight)maxInFlight=inFlight;
+   return new Promise(resolve=>{
+    pending.push(()=>{
+     inFlight-=1;
+     resolve(new Response(JSON.stringify({
+      schema:'b3.v3-public-interpretations/2',availability:'released',undetermined:false,
+      selection:{starId,palaceId},
+      interpretations:[{
+       starId,palace:palaceId,cohostStarIds:[],polarity:'favourable',regime:'explicit_rule',
+       paragraphs:[`SYN_${year}_${starId}`],
+       conditionVi:'SYN cond.',exclusionVi:'SYN excl.',cautionVi:'SYN caution.',
+       sourceExplanationVi:'SYN exp.',relationNoticeVi:'SYN rel.',attributionVi:'SYN attr.',
+       sourceDisclosureVi:UNVERIFIED_SOURCE_NOTE,applicability:'APPLIES',
+       provenance:{sourceAuthentication:'unverified',noteVi:UNVERIFIED_SOURCE_NOTE}
+      }]
+     })));
+    });
+   });
+  });
+  vi.stubGlobal('fetch',fetcher);
+  const resource=normalizeChartReadings(payload);
+  const view=render(<ChartReadings resource={resource} palaceId="dien_trach" userInfo={birth}/>);
+
+  await waitFor(()=>expect(fetcher).toHaveBeenCalledTimes(4));
+  expect(maxInFlight).toBe(4);
+
+  // Drain all 6 requests for the first birth.
+  while(pending.length>0){
+   const batch=pending.splice(0,pending.length);
+   await act(async()=>{for(const done of batch)done();});
+  }
+  expect(await screen.findByText('SYN_1993_thien_ma')).toBeVisible();
+  expect(maxInFlight).toBe(4);
+  expect(fetcher).toHaveBeenCalledTimes(6);
+
+  // Switching birth resets keyed PalaceReadings state cleanly: old birth prose disappears immediately.
+  const nextBirth={...birth,year:1994};
+  view.rerender(<ChartReadings resource={resource} palaceId="dien_trach" userInfo={nextBirth}/>);
+  expect(screen.queryByText('SYN_1993_thien_ma')).not.toBeInTheDocument();
+  await waitFor(()=>expect(fetcher).toHaveBeenCalledTimes(10));
+  while(pending.length>0){
+   const batch=pending.splice(0,pending.length);
+   await act(async()=>{for(const done of batch)done();});
+  }
+  expect(await screen.findByText('SYN_1994_thien_ma')).toBeVisible();
+  expect(screen.queryByText('SYN_1993_thien_ma')).not.toBeInTheDocument();
+  view.unmount();
+
+  // Deduplicating the only explicit supporting star's formation_peer hides the empty heading.
+  const dedupePayload=body();
+  const menh=dedupePayload.palaces.find(p=>p.palaceId==='menh');
+  const sharedPeer={
+   ...reading('thien_co','menh','SYN_SHARED_PEER').interpretations[0],
+   formationName:'Tả Hữu Đồng Cung',
+   regime:'formation_peer',
+   peerPolicy:{precedence:'NONE',netting:false,suppression:false,polarityRead:false},
+  };
+  menh.readings=[{schema:'b3.v3-public-interpretations/2',availability:'released',undetermined:false,selection:{starId:'thien_co',palaceId:'menh'},interpretations:[sharedPeer]}];
+  menh.supportingSummary={
+   releasedCount:1,explicitCount:1,derivedCount:0,
+   favourableCount:0,unfavourableCount:1,mixedOrNeutralCount:0,notEvaluableCount:0,
+   stars:[{starId:'ta_phu',releasedCount:1,regimes:['explicit_rule']}]
+  };
+  const dedupeResource=normalizeChartReadings(dedupePayload);
+  expect(dedupeResource.status).toBe('available');
+  const dedupeFetcher=vi.fn(async(_url,init)=>{
+   const {starId,palaceId}=JSON.parse(init.body).selection;
+   return new Response(JSON.stringify({
+    schema:'b3.v3-public-interpretations/2',availability:'released',undetermined:false,
+    selection:{starId,palaceId},
+    interpretations:[{...sharedPeer,starId,palace:palaceId}]
+   }));
+  });
+  vi.stubGlobal('fetch',dedupeFetcher);
+  render(<ChartReadings resource={dedupeResource} palaceId="menh" userInfo={{...birth,year:1995}}/>);
+  await waitFor(()=>expect(dedupeFetcher).toHaveBeenCalledTimes(1));
+  await act(async()=>{});
+  expect(screen.queryByRole('heading',{name:'Phụ tinh có diễn giải sách cổ'})).not.toBeInTheDocument();
+ });
 });

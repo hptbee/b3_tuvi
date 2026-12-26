@@ -467,3 +467,24 @@ it('honors navigation.starKey to open the requested star inspector directly and 
     star: expect.objectContaining({ key: '1:thien_phu', starId: 'thien_phu' }),
   }));
 });
+
+it('P6C-T005: forwards onReadPalace through both inspector and continuous reading-mode PalaceDetails', async () => {
+  const user = userEvent.setup();
+  const onReadPalace = vi.fn();
+  show({ onReadPalace });
+
+  // Inspector mode
+  await user.click(screen.getByRole('button', { name: /^TÀI BẠCH/ }));
+  const dialog = screen.getByRole('dialog', { name: 'Cung TÀI BẠCH' });
+  await user.click(within(dialog).getByRole('button', { name: 'Xem diễn giải cung TÀI BẠCH' }));
+  expect(onReadPalace).toHaveBeenLastCalledWith('tai_bach');
+  await user.click(within(dialog).getByRole('button', { name: 'Đóng thông tin' }));
+
+  // Continuous reading mode
+  await openViewOptions(user);
+  await user.click(screen.getByRole('button', { name: 'Đọc liên tục', exact: true }));
+  const readingPanel = screen.getByRole('region', { name: 'Đọc cấu trúc lá số' });
+  await user.click(within(readingPanel).getByRole('button', { name: 'Xem diễn giải cung TÀI BẠCH' }));
+  expect(onReadPalace).toHaveBeenCalledTimes(2);
+  expect(onReadPalace).toHaveBeenLastCalledWith('tai_bach');
+});

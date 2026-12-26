@@ -38,7 +38,7 @@ function relationRoles(relations) {
  * Natal chart grid plus structural palace details. `analysis` (mapAnalysis) and
  * `formations` are optional; the chart stays usable from the chart response alone.
  */
-function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChart = null, userInfo, birthHourLabel, calendar = null, analysis = null, analysisStatus = 'idle', formations = [], formationsStatus = 'ready', formation = null, onClearFormation, timeFocus = null, onClearTimeFocus, onSelectionChange, onHighlightFormation, navigation = null, contextualByPalace = NO_CONTEXT, releasedChartResource = null, inspectorAllowed = true, onInspectorRequest }) {
+function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChart = null, userInfo, birthHourLabel, calendar = null, analysis = null, analysisStatus = 'idle', formations = [], formationsStatus = 'ready', formation = null, onClearFormation, timeFocus = null, onClearTimeFocus, onSelectionChange, onHighlightFormation, onReadPalace = null, navigation = null, contextualByPalace = NO_CONTEXT, releasedChartResource = null, inspectorAllowed = true, onInspectorRequest }) {
     const chart = useMemo(() => mapChart({ tuviInfo, normalizedChart }), [tuviInfo, normalizedChart]);
     // Keep server calendar certainty and lunarInfo with the committed selection resource, without changing grid interaction identity.
     const committedChart = useMemo(() => chart ? { ...chart, calendar, lunarInfo, normalizedChart } : null, [chart, calendar, lunarInfo, normalizedChart]);
@@ -240,7 +240,7 @@ function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChar
                     formations={formationsStatus === 'ready' ? formations : []} onHighlightFormation={onHighlightFormation} highlightedFormationId={formation?.id} />
                     : <PalaceDetails key={current.palaceId} contextualByPalace={contextualByPalace} chart={chart} palaceId={current.palaceId} analysis={analysis} analysisStatus={analysisStatus}
                         formations={formations} formationsStatus={formationsStatus} onNavigate={select} onSelectStar={selectStar}
-                        onHighlightFormation={onHighlightFormation} highlightedFormationId={formation?.id} />}
+                        onHighlightFormation={onHighlightFormation} onReadPalace={onReadPalace} highlightedFormationId={formation?.id} />}
                 {__V3_LOCAL_PREVIEW__ && import.meta.env.MODE === 'internal-preview' && !current.starKey && internalPreviewContext &&
                     <Suspense fallback={<p role="status">Đang mở chứng cứ cung nội bộ…</p>}>
                         <InternalV3PalaceInspector context={internalPreviewContext} palace={selectedPalace} onSelectStar={key => selectStar(current.palaceId,key)} />
@@ -258,7 +258,7 @@ function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChar
                 <p className="chart-reference-note">Chọn sao trong cung để xem diễn giải của sao tại cung này.</p>
                 <PalaceDetails contextualByPalace={contextualByPalace} chart={chart} palaceId={readingPosition} starKey={current?.starKey}
                     analysis={analysis} analysisStatus={analysisStatus} formations={formations} formationsStatus={formationsStatus} showTimeState
-                    onNavigate={select} onSelectStar={selectStar} onHighlightFormation={onHighlightFormation} highlightedFormationId={formation?.id} />
+                    onNavigate={select} onSelectStar={selectStar} onHighlightFormation={onHighlightFormation} onReadPalace={onReadPalace} highlightedFormationId={formation?.id} />
             </section>}
             <div className={`grid-container${mode === 'focused' ? ' chart-focused' : ''}`}>
                 {CHART_GRID.map(position => position === 'center'
