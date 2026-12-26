@@ -16,7 +16,7 @@ import {
   buildTemporalDisplayModel,
   buildTuHoaAndFlyingSummary,
   getPalaceGeometry,
-  isCalendarYearUncertain,
+  isCalendarBoundaryUncertain,
   majorStarsOf,
   normalizeFormationName,
   palaceByFunctionId,
@@ -276,7 +276,7 @@ function SupportingStarContextualPanel({ star, palace, committedChart, committed
     && (batchEntry.interpretations?.length ?? 0) > 0
     && batchEntry.interpretations.every((it) => it.regime === 'formation_peer'),
   );
-  const natalUncertain = isCalendarYearUncertain(committedChart, lunarInfo);
+  const natalUncertain = isCalendarBoundaryUncertain(committedChart, lunarInfo);
   const batchLoading = batchStatus === 'loading';
   const batchInvalid = batchStatus === 'invalid_response';
   const batchFailed = batchStatus === 'unavailable' || batchStatus === 'error';
@@ -534,12 +534,12 @@ function ElevenLayerReadingHub({
     [chartReadings, formations, chartData?.calendar, chartData?.lunarInfo],
   );
   const tuHoaSummary = useMemo(
-    () => buildTuHoaAndFlyingSummary(chart, chartData?.lunarInfo, chartData?.calendar),
-    [chart, chartData?.lunarInfo, chartData?.calendar],
+    () => buildTuHoaAndFlyingSummary(chart, chartData?.lunarInfo, chartData?.calendar, userInfo),
+    [chart, chartData?.lunarInfo, chartData?.calendar, userInfo],
   );
   const laiNhan = useMemo(
-    () => buildLaiNhanModel(chart, chartData?.lunarInfo, schoolView, chartData?.calendar),
-    [chart, chartData?.lunarInfo, schoolView, chartData?.calendar],
+    () => buildLaiNhanModel(chart, chartData?.lunarInfo, schoolView, chartData?.calendar, userInfo),
+    [chart, chartData?.lunarInfo, schoolView, chartData?.calendar, userInfo],
   );
   const temporalModel = useMemo(
     () => buildTemporalDisplayModel(chart, viewYearBranch, chartData?.calendar, chartData?.lunarInfo, userInfo),
@@ -574,7 +574,7 @@ function ElevenLayerReadingHub({
     || (typeof tv?.cucInfo === 'string' && tv.cucInfo.trim() ? tv.cucInfo : null)
     || 'Chưa xác định';
   const amDuongLabel = tv?.textAmDuong || 'Theo thiên can năm sinh & giới tính';
-  const calendarUncertain = isCalendarYearUncertain(chartData);
+  const calendarUncertain = isCalendarBoundaryUncertain(chartData);
 
   const readingsStatus = chartReadings?.status ?? 'idle';
   const chartWideUncertain = readingsStatus === 'available'
@@ -1450,7 +1450,7 @@ function ElevenLayerReadingHub({
             <div className="hub-layer-content">
               <p className="hub-lead">
                 {tuHoaSummary.uncertainCalendar
-                  ? 'Chưa xác định do ranh giới lịch không chắc chắn; hệ thống không suy tính Tứ Hóa hay đồ thị Phi Tinh khi năm âm lịch chưa chắc chắn.'
+                  ? tuHoaSummary.leadNoticeVi
                   : schoolView === 'bac_phai'
                     ? <>Tứ Hóa nguyên cục theo thiên can năm sinh {tuHoaSummary.stemName ? <strong>{tuHoaSummary.stemName}</strong> : 'chưa xác định'}, kèm tóm tắt đồ thị Phi Tinh 12 cung / 48 cung-cạnh chỉ ở mức hình học.</>
                     : <>Tứ Hóa nguyên cục theo thiên can năm sinh {tuHoaSummary.stemName ? <strong>{tuHoaSummary.stemName}</strong> : 'chưa xác định'} (chỉ cấu trúc hình học; chưa phát hành luận giải Tứ Hóa).</>}

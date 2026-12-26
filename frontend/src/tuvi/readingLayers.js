@@ -189,7 +189,7 @@ function wrap12(n) {
   return ((((n - 1) % 12) + 12) % 12) + 1;
 }
 
-export function isCalendarYearUncertain(calendarOrChart, lunarInfo = null) {
+export function describeNatalBoundary(calendarOrChart, lunarInfo = null, birthInfo = null) {
   const isChartObj = Boolean(
     calendarOrChart
     && typeof calendarOrChart === 'object'
@@ -197,16 +197,85 @@ export function isCalendarYearUncertain(calendarOrChart, lunarInfo = null) {
       Object.hasOwn(calendarOrChart, 'calendar')
       || Object.hasOwn(calendarOrChart, 'lunarInfo')
       || Object.hasOwn(calendarOrChart, 'normalizedChart')
+      || Object.hasOwn(calendarOrChart, 'input')
     ),
   );
-  const calendar = isChartObj ? calendarOrChart.calendar : calendarOrChart;
-  const lunar = lunarInfo ?? (isChartObj ? calendarOrChart.lunarInfo : null);
-  const normalizedLunar = isChartObj ? calendarOrChart.normalizedChart?.lunar : null;
-  return (calendar?.certainty != null && calendar.certainty !== 'COMPUTED')
-    || lunar?.yearCertainty === 'UNCERTAIN'
-    || calendar?.yearCertainty === 'UNCERTAIN'
+  const effectiveCalendar = isChartObj ? (calendarOrChart.calendar ?? null) : (calendarOrChart ?? null);
+  const effectiveLunar = lunarInfo ?? (isChartObj ? (calendarOrChart.lunarInfo ?? null) : null);
+  const normalizedLunar = isChartObj ? (calendarOrChart.normalizedChart?.lunar ?? null) : null;
+  const effectiveBirth = birthInfo ?? (isChartObj ? (calendarOrChart.input ?? null) : null);
+
+  const certainty = effectiveCalendar?.certainty ?? null;
+  const yearCertaintyFlag = effectiveLunar?.yearCertainty === 'UNCERTAIN'
+    || effectiveCalendar?.yearCertainty === 'UNCERTAIN'
     || normalizedLunar?.yearCertainty === 'UNCERTAIN';
+  const isCalendarBoundaryUncertainFlag = (certainty != null && certainty !== 'COMPUTED') || yearCertaintyFlag;
+  const isLunarYearUncertain = yearCertaintyFlag || effectiveCalendar?.reason === 'LUNAR_YEAR_BOUNDARY_UNCERTAIN';
+  const isMonthBoundaryUncertain = isCalendarBoundaryUncertainFlag && !isLunarYearUncertain;
+  const isLateTy23 = Boolean(effectiveBirth && typeof effectiveBirth === 'object' && effectiveBirth.hour === 23);
+  const isHourUncertain = isBirthHourUncertain(effectiveBirth);
+
+  const isLeapDay15 = Boolean(
+    (effectiveLunar?.isLeapMonth === true && effectiveLunar?.lunarDay === 15)
+    || effectiveCalendar?.leapDay15 === true
+    || effectiveLunar?.leapMonthDay === 15,
+  );
+  let leapZone = 'none';
+  if (isLeapDay15) {
+    leapZone = 'day_15';
+  } else if (effectiveLunar?.isLeapMonth === true && Number.isInteger(effectiveLunar?.lunarDay)) {
+    if (effectiveLunar.lunarDay >= 1 && effectiveLunar.lunarDay <= 14) leapZone = 'days_1_14';
+    else if (effectiveLunar.lunarDay >= 16 && effectiveLunar.lunarDay <= 30) leapZone = 'days_16_30';
+  }
+
+  const birthYear = effectiveBirth?.year;
+  const birthMonth = effectiveBirth?.month;
+  const birthDay = effectiveBirth?.day;
+  const isIn1984DivergentSpan = birthYear === 1984
+    && Number.isInteger(birthMonth)
+    && Number.isInteger(birthDay)
+    && (
+      (birthMonth === 5 && birthDay >= 30 && birthDay <= 31)
+      || (birthMonth === 6 && birthDay >= 1 && birthDay <= 28)
+      || (birthMonth === 11 && birthDay >= 23 && birthDay <= 30)
+      || (birthMonth === 12 && birthDay >= 1 && birthDay <= 31)
+    );
+  const is1984Divergent = Boolean(
+    isIn1984DivergentSpan
+    || effectiveCalendar?.year1984Disclosure?.withinDivergenceSpan === true,
+  );
+  const has1984YearDisclosure = Boolean(
+    birthYear === 1984
+    || effectiveCalendar?.year1984Disclosure != null
+    || effectiveCalendar?.has1984Utc7VsUtc8Disclosure === true
+    || effectiveLunar?.solarYear === 1984,
+  );
+  const e4bWindow = Boolean(
+    effectiveCalendar?.e4bTetVsLapXuan?.birth?.divergesOrUncertain
+    || effectiveCalendar?.e4bTetVsLapXuan?.view?.divergesOrUncertain
+    || effectiveCalendar?.e4bDivergence === true
+    || (birthMonth === 2 && Number.isInteger(birthDay) && birthDay >= 3 && birthDay <= 5),
+  );
+
+  return Object.freeze({
+    certainty,
+    isCalendarBoundaryUncertain: isCalendarBoundaryUncertainFlag,
+    isLunarYearUncertain,
+    isMonthBoundaryUncertain,
+    isLateTy23,
+    isHourUncertain,
+    leapZone,
+    is1984Divergent,
+    has1984YearDisclosure,
+    e4bWindow,
+  });
 }
+
+export function isCalendarBoundaryUncertain(calendarOrChart, lunarInfo = null) {
+  return describeNatalBoundary(calendarOrChart, lunarInfo).isCalendarBoundaryUncertain;
+}
+
+export const isCalendarYearUncertain = isCalendarBoundaryUncertain;
 
 export function normalizeFormationName(name) {
   if (typeof name !== 'string') return '';
@@ -759,12 +828,30 @@ export function computePalaceStems(birthStemIndex) {
  * Strictly structural-only (zero withheld classical prose), fails closed on uncertain calendar,
  * and shows carrier/palace ONLY when the stem-slot is unanimous.
  */
-export function buildTuHoaAndFlyingSummary(chart, lunarInfo, calendar = null) {
-  if (isCalendarYearUncertain(calendar, lunarInfo)) {
+export function buildTuHoaAndFlyingSummary(chart, lunarInfo, calendar = null, birthInfo = null) {
+  const effectiveCalendar = calendar ?? chart?.calendar ?? null;
+  const effectiveLunar = lunarInfo ?? chart?.lunarInfo ?? null;
+  const effectiveBirth = birthInfo ?? chart?.input ?? null;
+  const boundary = describeNatalBoundary({
+    calendar: effectiveCalendar,
+    lunarInfo: effectiveLunar,
+    input: effectiveBirth,
+  });
+  if (boundary.isCalendarBoundaryUncertain || boundary.leapZone === 'day_15' || boundary.isHourUncertain) {
+    const leadNoticeVi = boundary.isLunarYearUncertain
+      ? 'Chưa xác định do ranh giới lịch không chắc chắn; hệ thống không suy tính Tứ Hóa hay đồ thị Phi Tinh khi ranh giới năm âm lịch chưa chắc chắn.'
+      : boundary.isMonthBoundaryUncertain
+        ? 'Chưa xác định do ranh giới lịch không chắc chắn; hệ thống tạm giữ Tứ Hóa và đồ thị Phi Tinh khi ngày sinh sát ranh giới chuyển tháng âm lịch hoặc tiết khí.'
+        : boundary.leapZone === 'day_15'
+          ? 'Chưa xác định do ngày 15 tháng nhuận âm lịch nằm tại ranh giới tranh chấp giữa các phái; hệ thống tạm giữ Tứ Hóa và đồ thị Phi Tinh.'
+          : boundary.isLateTy23
+            ? 'Chưa xác định do giờ sinh thuộc ranh giới Tý muộn (23:00–23:59); hệ thống tạm giữ Tứ Hóa và đồ thị Phi Tinh.'
+            : 'Chưa xác định do giờ sinh chưa rõ hoặc nằm sát ranh giới canh giờ; hệ thống tạm giữ Tứ Hóa và đồ thị Phi Tinh.';
     return {
       available: false,
       uncertainCalendar: true,
       noticeVi: 'Chưa xác định do ranh giới lịch không chắc chắn',
+      leadNoticeVi,
       stemName: null,
       natalSlots: [],
       topology: null,
@@ -775,7 +862,7 @@ export function buildTuHoaAndFlyingSummary(chart, lunarInfo, calendar = null) {
     };
   }
 
-  const stemIndex = resolveStemIndex(lunarInfo);
+  const stemIndex = resolveStemIndex(effectiveLunar);
   if (stemIndex === null || !chart?.palaces) {
     return {
       available: false,
@@ -887,7 +974,7 @@ export function buildTuHoaAndFlyingSummary(chart, lunarInfo, calendar = null) {
  * Returns projected: false and null coordinates for Nam Phái & Trung Châu,
  * and fails closed when birth-year calendar certainty is uncertain.
  */
-export function buildLaiNhanModel(chart, lunarInfo, schoolView, calendar = null) {
+export function buildLaiNhanModel(chart, lunarInfo, schoolView, calendar = null, birthInfo = null) {
   if (schoolView !== 'bac_phai') {
     return {
       schoolView,
@@ -905,13 +992,30 @@ export function buildLaiNhanModel(chart, lunarInfo, schoolView, calendar = null)
     };
   }
 
-  if (isCalendarYearUncertain(calendar, lunarInfo)) {
+  const effectiveCalendar = calendar ?? chart?.calendar ?? null;
+  const effectiveLunar = lunarInfo ?? chart?.lunarInfo ?? null;
+  const effectiveBirth = birthInfo ?? chart?.input ?? null;
+  const boundary = describeNatalBoundary({
+    calendar: effectiveCalendar,
+    lunarInfo: effectiveLunar,
+    input: effectiveBirth,
+  });
+  if (boundary.isCalendarBoundaryUncertain || boundary.leapZone === 'day_15' || boundary.isHourUncertain) {
+    const detailVi = boundary.isLunarYearUncertain
+      ? 'Ranh giới năm âm lịch không chắc chắn nên hệ thống không suy tính thiên can năm sinh hay tọa độ Lai Nhân Cung.'
+      : boundary.isMonthBoundaryUncertain
+        ? 'Ngày sinh sát ranh giới chuyển tháng âm lịch hoặc tiết khí nên hệ thống tạm giữ tọa độ Lai Nhân Cung.'
+        : boundary.leapZone === 'day_15'
+          ? 'Ngày 15 tháng nhuận âm lịch có bất đồng quy ước tách nửa tháng giữa các phái nên hệ thống tạm giữ tọa độ Lai Nhân Cung.'
+          : boundary.isLateTy23
+            ? 'Giờ sinh thuộc ranh giới Tý muộn (23:00–23:59) nên hệ thống tạm giữ tọa độ Lai Nhân Cung.'
+            : 'Giờ sinh chưa rõ hoặc nằm sát ranh giới canh giờ nên hệ thống tạm giữ tọa độ Lai Nhân Cung.';
     return {
       schoolView,
       projected: false,
       uncertainCalendar: true,
       noticeVi: 'Chưa xác định do ranh giới lịch không chắc chắn',
-      detailVi: 'Ranh giới năm âm lịch không chắc chắn nên hệ thống không suy tính thiên can năm sinh hay tọa độ Lai Nhân Cung.',
+      detailVi,
       palaceTitle: null,
       branchName: null,
       nhatLucPartnerLabel: null,
@@ -920,7 +1024,7 @@ export function buildLaiNhanModel(chart, lunarInfo, schoolView, calendar = null)
     };
   }
 
-  const stemIndex = resolveStemIndex(lunarInfo);
+  const stemIndex = resolveStemIndex(effectiveLunar);
   const palaceStems = computePalaceStems(stemIndex);
   if (!palaceStems || !chart?.palaces) {
     return {
@@ -989,29 +1093,15 @@ export function buildTemporalDisplayModel(chart, viewYearBranch, calendar = null
   const effectiveLunar = lunarInfo ?? chart?.lunarInfo ?? null;
   const effectiveBirth = birthInfo ?? chart?.input ?? null;
 
-  const calendarBoundaryUncertain = isCalendarYearUncertain(effectiveCalendar, effectiveLunar);
-  const hourUncertain = isBirthHourUncertain(effectiveBirth);
-  const is1984Utc7VsUtc8 = Boolean(
-    effectiveBirth?.year === 1984
-    || effectiveCalendar?.year1984Disclosure != null
-    || effectiveCalendar?.has1984Utc7VsUtc8Disclosure === true
-    || effectiveLunar?.solarYear === 1984,
+  const boundary = describeNatalBoundary(
+    { calendar: effectiveCalendar, lunarInfo: effectiveLunar, input: effectiveBirth },
   );
-  const isLeapDay15 = Boolean(
-    (effectiveLunar?.isLeapMonth === true && effectiveLunar?.lunarDay === 15)
-    || effectiveCalendar?.leapDay15 === true
-    || effectiveLunar?.leapMonthDay === 15,
-  );
-  const isLeapFirstHalf = Boolean(
-    isLeapDay15
-    || (effectiveLunar?.isLeapMonth === true && Number.isInteger(effectiveLunar?.lunarDay) && effectiveLunar.lunarDay >= 1 && effectiveLunar.lunarDay <= 15),
-  );
-  const isE4bBoundary = Boolean(
-    effectiveCalendar?.e4bTetVsLapXuan?.birth?.divergesOrUncertain
-    || effectiveCalendar?.e4bTetVsLapXuan?.view?.divergesOrUncertain
-    || effectiveCalendar?.e4bDivergence === true
-    || (effectiveBirth?.month === 2 && Number.isInteger(effectiveBirth?.day) && effectiveBirth.day >= 3 && effectiveBirth.day <= 5),
-  );
+  const calendarBoundaryUncertain = boundary.isCalendarBoundaryUncertain;
+  const hourUncertain = boundary.isHourUncertain;
+  const is1984Utc7VsUtc8 = boundary.has1984YearDisclosure;
+  const isLeapDay15 = boundary.leapZone === 'day_15';
+  const isLeapFirstHalf = boundary.leapZone === 'days_1_14' || boundary.leapZone === 'day_15';
+  const isE4bBoundary = boundary.e4bWindow;
   const hasUncertainty = calendarBoundaryUncertain || hourUncertain || isLeapFirstHalf;
 
   const branchIndex = YEAR_BRANCHES.indexOf(viewYearBranch);
@@ -1283,14 +1373,14 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
   const effectiveCalendar = calendar ?? chart?.calendar ?? null;
   const effectiveLunar = lunarInfo ?? chart?.lunarInfo ?? null;
   const effectiveBirth = birthInfo ?? chart?.input ?? null;
-  const calendarUncertain = isCalendarYearUncertain(effectiveCalendar, effectiveLunar);
+  const boundary = describeNatalBoundary(
+    { calendar: effectiveCalendar, lunarInfo: effectiveLunar, input: effectiveBirth },
+  );
+  const calendarUncertain = boundary.isCalendarBoundaryUncertain;
   const hasTemporalUncertainty = calendarUncertain
-    || isBirthHourUncertain(effectiveBirth)
-    || Boolean(
-      (effectiveLunar?.isLeapMonth === true && Number.isInteger(effectiveLunar?.lunarDay) && effectiveLunar.lunarDay >= 1 && effectiveLunar.lunarDay <= 15)
-      || effectiveCalendar?.leapDay15 === true
-      || effectiveLunar?.leapMonthDay === 15,
-    );
+    || boundary.isHourUncertain
+    || boundary.leapZone === 'days_1_14'
+    || boundary.leapZone === 'day_15';
   const axes = CANONICAL_SIX_AXES.map((axis) => {
     const pA = palaceByFunctionId(chart, axis.a);
     const pB = axis.b === 'than' ? thanPalace : palaceByFunctionId(chart, axis.b);

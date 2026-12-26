@@ -611,6 +611,13 @@ function validateAndIndexChart(rawChart) {
             return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_CHART_INPUT' };
         }
     }
+    if (
+        (isPlainRecord(chart.lunar) && ((chart.lunar.isLeapMonth === true && chart.lunar.lunarDay === 15) || chart.lunar.leapMonthDay === 15))
+        || (isPlainRecord(chart.calendar) && chart.calendar.leapDay15 === true)
+        || (isPlainRecord(chart.input) && chart.input.isLeapMonth === true && chart.input.lunarDay === 15)
+    ) {
+        return { ok: false, status: 'UNRESOLVED', reasonCode: 'LEAP_MONTH_DAY15_SPLIT_CONFLICT' };
+    }
 
     return { ok: true, chart, byBranch, byFunction, thanPalace };
 }

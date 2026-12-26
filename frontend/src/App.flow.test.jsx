@@ -424,4 +424,16 @@ describe('page navigation focus', () => {
     } finally { scroll.mockRestore(); }
   });
 
+  it('shows UTC+7 conversion hint, non-live late-Tý (23:00) hint, and leap-month disclosure in BirthForm', async () => {
+    const user = userEvent.setup();
+    start('/');
+    expect(screen.getByText(/nếu sinh ở múi giờ khác, hãy quy đổi ngày và giờ dương lịch sang UTC\+7/)).toBeVisible();
+    await user.selectOptions(screen.getByLabelText('Giờ sinh'), '23');
+    const hint = screen.getByText(/Lưu ý giờ Tý muộn \(23:00–23:59\)/);
+    expect(hint).toBeVisible();
+    expect(hint).not.toHaveAttribute('role', 'status');
+    expect(hint).not.toHaveAttribute('role', 'alert');
+    expect(screen.getByText(/Với tháng nhuận âm lịch, ngày 1–14 giữ tháng gốc, ngày 16–30 tính theo tháng kế tiếp và ngày 15/)).toBeInTheDocument();
+  });
+
 });

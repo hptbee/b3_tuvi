@@ -114,7 +114,7 @@ function PalaceBox({ palace, position, onStarClick, onPalaceClick, selected = fa
             <div className="box-footer">
                 <span className="chi-bottom">{branchName}</span>
                 <span className="trang-sinh">{trangSinh}</span>
-                <span className="thang-lap">Tháng {thang}</span>
+                <span className="thang-lap" title="Tháng âm cố định theo chi (kiến Dần), không phải Nguyệt hạn">Tháng chi {thang}</span>
             </div>
         </section>
     );

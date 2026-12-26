@@ -1,7 +1,7 @@
 import { useId, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import ChartScroll from '../../components/ChartScroll';
 import TuViChart from '../../components/TuViChart';
-import { isCalendarYearUncertain } from '../../tuvi/readingLayers';
+import { isCalendarBoundaryUncertain } from '../../tuvi/readingLayers';
 import { BRANCH_NAMES, compareCharts, foldSearch, normalizeComparisonChart, PALACE_FUNCTIONS } from './structure.mjs';
 import './details.css';
 
@@ -217,7 +217,7 @@ function ChartPanels({ candidates, onOpenChart }) {
         <ChartScroll skipTargetId={skipId}>
           <TuViChart lunarInfo={chart.lunarInfo} tuviInfo={chart.tuviInfo} normalizedChart={chart.normalizedChart}
             calendar={chart.calendar} userInfo={birth}
-            releasedChartResource={isCalendarYearUncertain(chart) ? UNCERTAIN_RELEASED_RESOURCE : null}
+            releasedChartResource={isCalendarBoundaryUncertain(chart) ? UNCERTAIN_RELEASED_RESOURCE : null}
             birthHourLabel={`${scenario.selectedRange ?? scenario.range} · ${label}`}
             inspectorAllowed={inspectorOwner === id} onInspectorRequest={() => setInspectorOwner(id)}
             onSelectionChange={selection => {

@@ -125,3 +125,10 @@ it('marks the Tứ Hóa source star, time overlays, formation stars and relation
   expect(screen.getByText('ĐH').parentElement).toHaveAttribute('title', 'Đại hạn: tuổi mụ 36 (hồ sơ phần mềm iztro)');
   expect(screen.getByText('Cách cục')).toBeVisible();
 });
+
+it('labels the fixed branch-month footer as Tháng chi with clarifying title', () => {
+  render(<PalaceBox palace={palace({ ...data, thang: 7 })} position={1} />);
+  const monthEl = screen.getByText('Tháng chi 7');
+  expect(monthEl).toBeVisible();
+  expect(monthEl).toHaveAttribute('title', 'Tháng âm cố định theo chi (kiến Dần), không phải Nguyệt hạn');
+});

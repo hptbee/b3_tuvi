@@ -81,7 +81,7 @@ function TuViWorkspace({ chartData, userInfo }) {
 
   return <>
     <div className="chart-view">
-      <CalendarNotice calendar={chartData.calendar} />
+      <CalendarNotice calendar={chartData.calendar} lunarInfo={chartData.lunarInfo} birthInfo={userInfo} />
       <ChartScroll skipTargetId="chart-actions-heading">
         <TuViChart internalPreviewContext={__V3_LOCAL_PREVIEW__ && import.meta.env.MODE === 'internal-preview' ? { chartData, userInfo } : undefined} lunarInfo={chartData.lunarInfo} tuviInfo={chartData.tuviInfo} normalizedChart={chartData.normalizedChart} userInfo={userInfo} calendar={chartData.calendar}
           releasedChartResource={chartReadings} analysis={analysis} analysisStatus={current.status} formations={formations} formationsStatus={formationsStatus} formation={formation} onClearFormation={() => onHighlight(null)}

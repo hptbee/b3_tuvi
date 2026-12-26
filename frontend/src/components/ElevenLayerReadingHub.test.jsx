@@ -21,6 +21,8 @@ import {
   buildStarSystemSummary,
   buildTemporalDisplayModel,
   buildTuHoaAndFlyingSummary,
+  describeNatalBoundary,
+  isCalendarBoundaryUncertain,
   isCalendarYearUncertain,
   resolveFormationLifecycle,
   supportingStarsOf,
@@ -2340,5 +2342,95 @@ describe('WS-I — Product Integration, 4-Axis Lifecycle, Palace Interactions, T
     expect(panelText).toContain('Hóa Kỵ');
     expect(panelText).not.toMatch(RAW_INTERNAL_ID_RX);
     expect(panelText).not.toMatch(PRIVATE_PUBLIC_TEXT);
+  });
+
+  it('P6D-T001: SC-04 describeNatalBoundary parity across hour=23, Leap-15, Leap 10/20, and month-boundary truthful copy', async () => {
+    const user = userEvent.setup();
+
+    // 1. Late-Tý 23:00 (2023-01-21) fails closed on Layers 8, 9, and 10
+    const lateTyFixture = realChartFixture({ day: 21, month: 1, year: 2023, hour: 23, gender: 1, name: '' });
+    const lateTyChart = mapChart(lateTyFixture.chartData);
+    const lateTyBoundary = describeNatalBoundary(lateTyFixture.chartData.calendar, lateTyFixture.chartData.lunarInfo, lateTyFixture.birth);
+    expect(lateTyBoundary.isLateTy23).toBe(true);
+    expect(lateTyBoundary.isHourUncertain).toBe(true);
+    expect(lateTyBoundary.isCalendarBoundaryUncertain).toBe(false);
+    expect(lateTyBoundary.leapZone).toBe('none');
+
+    const thLateTy = buildTuHoaAndFlyingSummary(lateTyChart, lateTyFixture.chartData.lunarInfo, lateTyFixture.chartData.calendar, lateTyFixture.birth);
+    expect(thLateTy.available).toBe(false);
+    expect(thLateTy.uncertainCalendar).toBe(true);
+    expect(thLateTy.leadNoticeVi).toContain('Tý muộn (23:00–23:59)');
+    expect(thLateTy.leadNoticeVi).not.toContain('năm âm lịch');
+
+    const lnLateTy = buildLaiNhanModel(lateTyChart, lateTyFixture.chartData.lunarInfo, 'bac_phai', lateTyFixture.chartData.calendar, lateTyFixture.birth);
+    expect(lnLateTy.projected).toBe(false);
+    expect(lnLateTy.uncertainCalendar).toBe(true);
+    expect(lnLateTy.detailVi).toContain('Tý muộn (23:00–23:59)');
+
+    // 2. Leap Day 15 (2023-04-05) fails closed on Layers 8, 9, and 10; Leap Day 10 & 20 stay open on Layers 8 & 9
+    const leap15Fixture = realChartFixture({ day: 5, month: 4, year: 2023, hour: 8, gender: 1, name: '' });
+    const leap15Chart = mapChart(leap15Fixture.chartData);
+    const b15 = describeNatalBoundary(leap15Fixture.chartData.calendar, leap15Fixture.chartData.lunarInfo, leap15Fixture.birth);
+    expect(b15.leapZone).toBe('day_15');
+    expect(buildTuHoaAndFlyingSummary(leap15Chart, leap15Fixture.chartData.lunarInfo, leap15Fixture.chartData.calendar, leap15Fixture.birth).available).toBe(false);
+    expect(buildLaiNhanModel(leap15Chart, leap15Fixture.chartData.lunarInfo, 'bac_phai', leap15Fixture.chartData.calendar, leap15Fixture.birth).projected).toBe(false);
+    expect(buildTemporalDisplayModel(leap15Chart, 'Tí', leap15Fixture.chartData.calendar, leap15Fixture.chartData.lunarInfo, leap15Fixture.birth).calendarUncertainty.reasonCode).toBe('LEAP_MONTH_DAY15_SPLIT_CONFLICT');
+
+    const leap10Fixture = realChartFixture({ day: 31, month: 3, year: 2023, hour: 8, gender: 1, name: '' });
+    const leap10Chart = mapChart(leap10Fixture.chartData);
+    expect(describeNatalBoundary(leap10Fixture.chartData.calendar, leap10Fixture.chartData.lunarInfo, leap10Fixture.birth).leapZone).toBe('days_1_14');
+    expect(buildTuHoaAndFlyingSummary(leap10Chart, leap10Fixture.chartData.lunarInfo, leap10Fixture.chartData.calendar, leap10Fixture.birth).available).toBe(true);
+    expect(buildLaiNhanModel(leap10Chart, leap10Fixture.chartData.lunarInfo, 'bac_phai', leap10Fixture.chartData.calendar, leap10Fixture.birth).projected).toBe(true);
+    expect(buildTemporalDisplayModel(leap10Chart, 'Tí', leap10Fixture.chartData.calendar, leap10Fixture.chartData.lunarInfo, leap10Fixture.birth).calendarUncertainty.reasonCode).toBe('LEAP_MONTH_FIRST_HALF_HOLD');
+
+    const leap20Fixture = realChartFixture({ day: 10, month: 4, year: 2023, hour: 8, gender: 1, name: '' });
+    const leap20Chart = mapChart(leap20Fixture.chartData);
+    expect(describeNatalBoundary(leap20Fixture.chartData.calendar, leap20Fixture.chartData.lunarInfo, leap20Fixture.birth).leapZone).toBe('days_16_30');
+    expect(buildTuHoaAndFlyingSummary(leap20Chart, leap20Fixture.chartData.lunarInfo, leap20Fixture.chartData.calendar, leap20Fixture.birth).available).toBe(true);
+    expect(buildLaiNhanModel(leap20Chart, leap20Fixture.chartData.lunarInfo, 'bac_phai', leap20Fixture.chartData.calendar, leap20Fixture.birth).projected).toBe(true);
+
+    // 3. 1984 divergent span vs non-divergent span
+    expect(describeNatalBoundary({ certainty: 'COMPUTED' }, {}, { year: 1984, month: 6, day: 15, hour: 8 }).is1984Divergent).toBe(true);
+    expect(describeNatalBoundary({ certainty: 'COMPUTED' }, {}, { year: 1984, month: 12, day: 1, hour: 8 }).is1984Divergent).toBe(true);
+    expect(describeNatalBoundary({ certainty: 'COMPUTED' }, {}, { year: 1984, month: 3, day: 15, hour: 8 }).is1984Divergent).toBe(false);
+    expect(describeNatalBoundary({ certainty: 'COMPUTED' }, {}, { year: 1984, month: 3, day: 15, hour: 8 }).has1984YearDisclosure).toBe(true);
+
+    // 4. Month boundary (1967-07-07) renders truthful non-year-specific copy on Layers 8 and 9
+    const rawMonthFixture = realChartFixture({ day: 7, month: 7, year: 1967, hour: 8, gender: 1, name: '' });
+    const monthFixture = {
+      ...rawMonthFixture,
+      chartData: {
+        ...rawMonthFixture.chartData,
+        calendar: { convention: 'b3-vietnamese-utc7/v1', certainty: 'BOUNDARY_UNCERTAIN', reason: 'NEW_MOON_NEAR_LOCAL_MIDNIGHT' },
+      },
+    };
+    const monthChart = mapChart(monthFixture.chartData);
+    const monthBoundary = describeNatalBoundary(monthFixture.chartData.calendar, monthFixture.chartData.lunarInfo, monthFixture.birth);
+    expect(monthBoundary.isCalendarBoundaryUncertain).toBe(true);
+    expect(monthBoundary.isLunarYearUncertain).toBe(false);
+    expect(monthBoundary.isMonthBoundaryUncertain).toBe(true);
+    expect(isCalendarBoundaryUncertain(monthFixture.chartData)).toBe(true);
+
+    const thMonth = buildTuHoaAndFlyingSummary(monthChart, monthFixture.chartData.lunarInfo, monthFixture.chartData.calendar, monthFixture.birth);
+    expect(thMonth.leadNoticeVi).toContain('ranh giới chuyển tháng âm lịch');
+    expect(thMonth.leadNoticeVi).not.toContain('năm âm lịch');
+
+    const lnMonth = buildLaiNhanModel(monthChart, monthFixture.chartData.lunarInfo, 'bac_phai', monthFixture.chartData.calendar, monthFixture.birth);
+    expect(lnMonth.detailVi).toContain('ranh giới chuyển tháng âm lịch');
+    expect(lnMonth.detailVi).not.toContain('năm âm lịch');
+
+    const { container } = render(<ElevenLayerReadingHub chartData={monthFixture.chartData} userInfo={monthFixture.birth} />);
+    const layerTablist = screen.getByRole('tablist', { name: '11 tầng đọc lá số' });
+    await user.click(within(layerTablist).getByRole('tab', { name: /Tứ Hóa/ }));
+    const layer8Text = container.querySelector('.hub-layer-panel').textContent;
+    expect(layer8Text).toContain('ranh giới chuyển tháng âm lịch');
+    expect(layer8Text).not.toContain('năm âm lịch chưa chắc chắn');
+
+    const schoolTablist = screen.getByRole('tablist', { name: 'Trường phái đang xem:' });
+    await user.click(within(schoolTablist).getByRole('tab', { name: /Bắc Phái/ }));
+    await user.click(within(layerTablist).getByRole('tab', { name: /Lai Nhân/ }));
+    const layer9Text = container.querySelector('.hub-layer-panel').textContent;
+    expect(layer9Text).toContain('ranh giới chuyển tháng âm lịch');
+    expect(layer9Text).not.toContain('năm âm lịch');
   });
 });

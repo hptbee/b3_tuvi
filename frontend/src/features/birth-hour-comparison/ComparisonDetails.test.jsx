@@ -1,7 +1,13 @@
 import { StrictMode } from 'react';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
 import { afterEach, expect, it, vi } from 'vitest';
+import { solarToLunar } from '../../../../backend/src/engine/lunar.js';
+import { hourBranchIndex } from '../../../../backend/src/engine/hourBranch.js';
+import { normalizeChart } from '../../../../backend/src/engine/normalizeChart.js';
+import { calculateTuVi } from '../../../../backend/src/engine/tuviRules.mjs';
+import BirthHourPage from './BirthHourPage';
 import ComparisonDetails from './ComparisonDetails';
 import { PALACE_FUNCTIONS } from './structure.mjs';
 
@@ -99,4 +105,46 @@ it('displays aligned calendarCertainty labels for YEAR_UNCERTAIN, BOUNDARY_UNCER
   await user.click(screen.getByRole('button', { name: 'Tử Vi', exact: true }));
   expect(await screen.findByText('Chưa đủ dữ liệu chắc chắn để đánh giá diễn giải cho sao này tại cung này.')).toBeVisible();
   expect(fetcher).not.toHaveBeenCalled();
+});
+
+it('shows late-Tý (23:00) and leap-month CalendarNotice disclosures on BirthHourPage even when calendar certainty is COMPUTED', async () => {
+  const user = userEvent.setup();
+  const scrollSpy = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+  const birth = { day: 5, month: 4, year: 2023, hour: 0, gender: 1 };
+  const lunarInfo = solarToLunar(birth.day, birth.month, birth.year);
+  const tuviInfo = calculateTuVi(
+    lunarInfo.canIndex,
+    lunarInfo.chiIndex,
+    lunarInfo.lunarDay,
+    lunarInfo.lunarMonth,
+    hourBranchIndex(birth.hour),
+    birth.gender,
+    lunarInfo.isLeapMonth,
+  );
+  const normalizedChart = normalizeChart({ tuviInfo, lunarInfo, input: { ...birth, name: '' } });
+  const apiPayload = {
+    calendar: { convention: 'b3-vietnamese-utc7/v1', certainty: 'COMPUTED', reason: null },
+    lunarInfo,
+    tuviInfo,
+    normalizedChart,
+  };
+  vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(apiPayload), { status: 200, headers: { 'Content-Type': 'application/json' } })));
+
+  try {
+    render(
+      <MemoryRouter initialEntries={['/so-sanh-gio-sinh']}>
+        <BirthHourPage prefill={{ day: 5, month: 4, year: 2023, gender: 1 }} />
+      </MemoryRouter>,
+    );
+    await user.click(screen.getByRole('radio', { name: 'Nhớ khoảng giờ' }));
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Từ giờ' }), '23');
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Đến hết giờ' }), '0');
+    await user.click(screen.getByRole('button', { name: /Lập lá số theo giờ sinh/ }));
+
+    const note = await screen.findByRole('note', { name: 'Quy ước lịch' });
+    expect(note).toHaveTextContent(/Giờ 23:00–23:59 \(Tý muộn\)/);
+    expect(note).toHaveTextContent(/Tháng nhuận ngày 15/);
+  } finally {
+    scrollSpy.mockRestore();
+  }
 });

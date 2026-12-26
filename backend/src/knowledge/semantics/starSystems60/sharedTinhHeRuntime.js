@@ -470,6 +470,9 @@ function resolveChart(rawChartOrBirth) {
                     : 'CALENDAR_CERTAINTY_NOT_COMPUTED',
             };
         }
+        if (b3.lunar?.isLeapMonth === true && b3.lunar?.lunarDay === 15) {
+            return { ok: false, status: 'UNRESOLVED', reasonCode: 'LEAP_MONTH_DAY15_SPLIT_CONFLICT' };
+        }
         if (
             hourUnknown === true
             || hourCertainty === 'HOUR_UNKNOWN'
@@ -549,6 +552,12 @@ function resolveChart(rawChartOrBirth) {
             return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_CHART_INPUT' };
         }
     }
+    if (
+        (isPlainRecord(val.lunar) && ((val.lunar.isLeapMonth === true && val.lunar.lunarDay === 15) || val.lunar.leapMonthDay === 15))
+        || (isPlainRecord(val.calendar) && val.calendar.leapDay15 === true)
+    ) {
+        return { ok: false, status: 'UNRESOLVED', reasonCode: 'LEAP_MONTH_DAY15_SPLIT_CONFLICT' };
+    }
     if (isPlainRecord(val.input)) {
         const { day, month, year, hour, hourUnknown, hourCertainty, hourStatus } = val.input;
         if (Number.isSafeInteger(day) && Number.isSafeInteger(month) && Number.isSafeInteger(year)) {
@@ -564,6 +573,9 @@ function resolveChart(rawChartOrBirth) {
                         ? 'CALENDAR_BOUNDARY_UNCERTAIN'
                         : 'CALENDAR_CERTAINTY_NOT_COMPUTED',
                 };
+            }
+            if (b3.lunar?.isLeapMonth === true && b3.lunar?.lunarDay === 15) {
+                return { ok: false, status: 'UNRESOLVED', reasonCode: 'LEAP_MONTH_DAY15_SPLIT_CONFLICT' };
             }
         }
         if (
