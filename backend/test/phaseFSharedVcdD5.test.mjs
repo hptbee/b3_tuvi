@@ -4,6 +4,9 @@
 // stem non-borrowing, zero child-count predictions, zero fabricated prose, and fail-closed authority gating.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { normalizedChartCastOf } from '../src/routes/contextualRoutes.js';
 import { getStarById } from '../src/engine/starCatalog.js';
 import { PALACE_FUNCTION_ORDER } from '../src/engine/palaceCatalog.js';
@@ -11,6 +14,8 @@ import {
     SHARED_VCD_D5_1A_SCHEMA,
     R_SECTION_ROSTER_31,
     R_SECTION_CANDIDATE_ROSTER,
+    D5_TAM_KHONG_DUAL_SCHOOL_DEFINITIONS,
+    D5_FOUR_SCHOOL_VCD_LOCATORS,
     d5BorrowingEvidence,
     evaluateD5MenhStructuralGeometry,
     evaluateSharedVcdD51A,
@@ -338,4 +343,56 @@ test('Phase F 8 (F6.4-1..3): d5BorrowingEvidence enforces opposite-palace Tuan/T
     // Authority gate remains fail-closed without MDC-D5-MENH-STRUCT/1#D5-MENH-STRUCT-V1
     const closedMenh = evaluateD5MenhStructuralGeometry(nonOppDi, liveAuthority);
     assert.equal(closedMenh.status, 'UNRESOLVED_AUTHORITY');
+});
+
+test('Phase F 9 (P6E-T004 AC3): A-30 dual Tam Khong definitions and 4-school VCD locators are pure, frozen, repo-grounded, and keep D5-S2 WITHHELD', () => {
+    const repoRoot = resolve(fileURLToPath(new URL('../../', import.meta.url)));
+    const verifyLocatorsExist = (locators, label) => {
+        assert.ok(Array.isArray(locators) && locators.length > 0, `${label} locators non-empty`);
+        for (const loc of locators) {
+            const relPath = loc.split(':')[0];
+            assert.equal(existsSync(resolve(repoRoot, relPath)), true, `${label} missing cited file: ${relPath}`);
+        }
+    };
+
+    assert.equal(Object.isFrozen(D5_TAM_KHONG_DUAL_SCHOOL_DEFINITIONS), true);
+    assert.equal(Object.isFrozen(D5_TAM_KHONG_DUAL_SCHOOL_DEFINITIONS.sets), true);
+    assert.equal(D5_TAM_KHONG_DUAL_SCHOOL_DEFINITIONS.trackingId, 'A-30');
+    assert.equal(D5_TAM_KHONG_DUAL_SCHOOL_DEFINITIONS.status, 'UNRESOLVED_IDENTITY');
+    assert.equal(D5_TAM_KHONG_DUAL_SCHOOL_DEFINITIONS.d5S2BorrowingStatus, 'WITHHELD');
+    assert.equal(D5_TAM_KHONG_DUAL_SCHOOL_DEFINITIONS.universalBorrowingAllowed, false);
+    assert.equal(D5_TAM_KHONG_DUAL_SCHOOL_DEFINITIONS.winner, null);
+    assert.equal(D5_TAM_KHONG_DUAL_SCHOOL_DEFINITIONS.netting, false);
+    assert.equal(D5_TAM_KHONG_DUAL_SCHOOL_DEFINITIONS.publication, 'WITHHELD');
+    assert.equal(D5_TAM_KHONG_DUAL_SCHOOL_DEFINITIONS.sourceAuthentication, 'UNRESOLVED');
+    assert.equal(D5_TAM_KHONG_DUAL_SCHOOL_DEFINITIONS.expertVerified, false);
+    assert.equal(D5_TAM_KHONG_DUAL_SCHOOL_DEFINITIONS.rights, 'UNRESOLVED');
+    assert.deepEqual(D5_TAM_KHONG_DUAL_SCHOOL_DEFINITIONS.sets.setA_tuan_triet_dia_khong.members, ['tuan', 'triet', 'dia_khong']);
+    assert.deepEqual(D5_TAM_KHONG_DUAL_SCHOOL_DEFINITIONS.sets.setB_tuan_triet_thien_khong.members, ['tuan', 'triet', 'thien_khong']);
+    verifyLocatorsExist(D5_TAM_KHONG_DUAL_SCHOOL_DEFINITIONS.sets.setA_tuan_triet_dia_khong.locators, 'setA');
+    verifyLocatorsExist(D5_TAM_KHONG_DUAL_SCHOOL_DEFINITIONS.sets.setB_tuan_triet_thien_khong.locators, 'setB');
+
+    assert.equal(Object.isFrozen(D5_FOUR_SCHOOL_VCD_LOCATORS), true);
+    assert.equal(Object.isFrozen(D5_FOUR_SCHOOL_VCD_LOCATORS.schools), true);
+    assert.deepEqual(D5_FOUR_SCHOOL_VCD_LOCATORS.schoolsOrder, ['b3_d5_contract', 'nam_phai_quanshu', 'vn_tam_hop', 'trung_chau']);
+    assert.equal(D5_FOUR_SCHOOL_VCD_LOCATORS.nonMerging, true);
+    assert.equal(D5_FOUR_SCHOOL_VCD_LOCATORS.winner, null);
+    assert.equal(D5_FOUR_SCHOOL_VCD_LOCATORS.netting, false);
+    assert.equal(D5_FOUR_SCHOOL_VCD_LOCATORS.d5S2BorrowingStatus, 'WITHHELD');
+    assert.equal(D5_FOUR_SCHOOL_VCD_LOCATORS.universalBorrowingAllowed, false);
+    assert.equal(D5_FOUR_SCHOOL_VCD_LOCATORS.publication, 'WITHHELD');
+    for (const schoolId of D5_FOUR_SCHOOL_VCD_LOCATORS.schoolsOrder) {
+        const entry = D5_FOUR_SCHOOL_VCD_LOCATORS.schools[schoolId];
+        assert.ok(entry, `school entry exists: ${schoolId}`);
+        assert.equal(Object.isFrozen(entry), true, `school entry frozen: ${schoolId}`);
+        assert.equal(entry.universalBorrowingAllowed, false, `universal borrowing withheld: ${schoolId}`);
+        assert.equal(entry.sourceAuthentication, 'UNRESOLVED', schoolId);
+        assert.equal(entry.expertVerified, false, schoolId);
+        assert.equal(entry.rights, 'UNRESOLVED', schoolId);
+        verifyLocatorsExist(entry.locators, schoolId);
+    }
+    assert.equal(D5_FOUR_SCHOOL_VCD_LOCATORS.schools.b3_d5_contract.d5S2Status, 'WITHHELD');
+    assert.equal(D5_FOUR_SCHOOL_VCD_LOCATORS.schools.b3_d5_contract.d5S1bStatus, 'WITHHELD');
+    assert.equal(D5_FOUR_SCHOOL_VCD_LOCATORS.schools.b3_d5_contract.d5S3Status, 'WITHHELD');
+    assert.deepEqual(D5_FOUR_SCHOOL_VCD_LOCATORS.schools.trung_chau.subSchools, ['luc_ban_trieu', 'vuong_dinh_chi']);
 });

@@ -2947,6 +2947,22 @@ export function buildFourLayerIsolationSummary(options = {}) {
     const releasedUnitCount = Array.isArray(evidenceUnits)
         ? (citedUnitIds.length > 0 ? citedUnitIds.length : evidenceUnits.filter(Boolean).length)
         : citedUnitIds.length;
+    const formationLinkage = isPlainRecord(sections?.formationLinkage) ? sections.formationLinkage : null;
+    const rawLinkedFormations = d2Adopted
+        && formationLinkage?.d2Active === true
+        && formationLinkage?.status === 'ACTIVE_LINKED'
+        && Array.isArray(formationLinkage.linkedFormations)
+        ? formationLinkage.linkedFormations
+        : [];
+    const validLinkedFormations = rawLinkedFormations.filter(
+        (item) => isPlainRecord(item) && typeof item.formationId === 'string' && item.formationId.length > 0,
+    );
+    const releasedFormationCount = validLinkedFormations.length === rawLinkedFormations.length
+        ? validLinkedFormations.length
+        : 0;
+    const formationsStatus = !d2Adopted
+        ? 'WITHHELD_PENDING_MDC_D2_1'
+        : (releasedFormationCount > 0 ? 'AUTHORITY_ACTIVE_LINKED_UNITS' : 'AUTHORITY_ACTIVE_ZERO_RELEASED_UNITS');
     return {
         schema: FOUR_LAYER_ISOLATION_SCHEMA,
         layer1NatalFoundation: {
@@ -2962,9 +2978,9 @@ export function buildFourLayerIsolationSummary(options = {}) {
             numericScoring: 'FORBIDDEN',
         },
         layer3FormationsAndTemporal: {
-            formationsStatus: d2Adopted ? 'AUTHORITY_ACTIVE_ZERO_RELEASED_UNITS' : 'WITHHELD_PENDING_MDC_D2_1',
+            formationsStatus,
             temporalStatus: d7Adopted ? 'AUTHORITY_ACTIVE_ZERO_RELEASED_UNITS' : 'WITHHELD_PENDING_MDC_D7_1',
-            releasedFormationCount: 0,
+            releasedFormationCount,
             releasedTemporalCount: 0,
         },
         layer4CrossSchoolExperimental: {

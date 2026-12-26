@@ -602,6 +602,23 @@ test('F09: M6 formationLinkage enforces canonical released P3 trust boundary on 
             ['sections', 'formationLinkage'],
             ['wholeChart', 'sections', 'formationLinkage'],
         ]) out = mutateAt(out, p, linkage);
+        const linkedCount = linkage?.status === 'ACTIVE_LINKED' && Array.isArray(linkage.linkedFormations)
+            ? linkage.linkedFormations.length
+            : 0;
+        const baseLayer3 = out.fourLayerIsolation?.layer3FormationsAndTemporal;
+        if (baseLayer3 && linkage?.d2Active === true) {
+            const nextLayer3 = {
+                ...baseLayer3,
+                formationsStatus: linkedCount > 0 ? 'AUTHORITY_ACTIVE_LINKED_UNITS' : 'AUTHORITY_ACTIVE_ZERO_RELEASED_UNITS',
+                releasedFormationCount: linkedCount,
+            };
+            for (const p of [
+                ['fourLayerIsolation', 'layer3FormationsAndTemporal'],
+                ['wave5ControlledSynthesis', 'fourLayerIsolation', 'layer3FormationsAndTemporal'],
+                ['wholeChart', 'fourLayerIsolation', 'layer3FormationsAndTemporal'],
+                ['wholeChart', 'wave5ControlledSynthesis', 'fourLayerIsolation', 'layer3FormationsAndTemporal'],
+            ]) out = mutateAt(out, p, nextLayer3);
+        }
         return out;
     };
 
@@ -954,7 +971,38 @@ test('F6.1-3 & F6.1-5: W3-PURE-* released formations evaluate cleanly and pass M
     w1LinkedFull.wholeChart.wave5ControlledSynthesis.sections.formationLinkage = structuredClone(w1Linked);
     w1LinkedFull.sections.formationLinkage = structuredClone(w1Linked);
     w1LinkedFull.wholeChart.sections.formationLinkage = structuredClone(w1Linked);
+    for (const iso of [
+        w1LinkedFull.fourLayerIsolation,
+        w1LinkedFull.wave5ControlledSynthesis.fourLayerIsolation,
+        w1LinkedFull.wholeChart.fourLayerIsolation,
+        w1LinkedFull.wholeChart.wave5ControlledSynthesis.fourLayerIsolation,
+    ]) {
+        iso.layer3FormationsAndTemporal.formationsStatus = 'AUTHORITY_ACTIVE_LINKED_UNITS';
+        iso.layer3FormationsAndTemporal.releasedFormationCount = w1Linked.linkedFormations.length;
+    }
     assert.equal(hasConsistentM6SynthesisGovernance(w1LinkedFull, liveAuthority), true, 'W3-PURE-02-PATTERNS-20 ACTIVE_LINKED must pass M6 governance');
+
+    const w1BadStatus = structuredClone(w1LinkedFull);
+    for (const iso of [
+        w1BadStatus.fourLayerIsolation,
+        w1BadStatus.wave5ControlledSynthesis.fourLayerIsolation,
+        w1BadStatus.wholeChart.fourLayerIsolation,
+        w1BadStatus.wholeChart.wave5ControlledSynthesis.fourLayerIsolation,
+    ]) {
+        iso.layer3FormationsAndTemporal.formationsStatus = 'AUTHORITY_ACTIVE_ZERO_RELEASED_UNITS';
+    }
+    assert.equal(hasConsistentM6SynthesisGovernance(w1BadStatus, liveAuthority), false, 'mismatched AUTHORITY_ACTIVE_ZERO_RELEASED_UNITS must fail M6 governance');
+
+    const w1BadCount = structuredClone(w1LinkedFull);
+    for (const iso of [
+        w1BadCount.fourLayerIsolation,
+        w1BadCount.wave5ControlledSynthesis.fourLayerIsolation,
+        w1BadCount.wholeChart.fourLayerIsolation,
+        w1BadCount.wholeChart.wave5ControlledSynthesis.fourLayerIsolation,
+    ]) {
+        iso.layer3FormationsAndTemporal.releasedFormationCount = 0;
+    }
+    assert.equal(hasConsistentM6SynthesisGovernance(w1BadCount, liveAuthority), false, 'mismatched releasedFormationCount=0 must fail M6 governance');
 
     // 2. F6.1-5: multiLevelSynthesisV26 recognizes DK.D5_1A and classifies thien_luong|tat_ach as derived_rule
     let thienLuongTatAchBirth = null;

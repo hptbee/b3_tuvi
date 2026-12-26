@@ -10,9 +10,14 @@ import {
     buildControlledM6SynthesisReadiness,
     brightnessAuthorityOf,
     groupPalaceEvidence,
+    hasConsistentM6SynthesisGovernance,
     GAP_TEXT_VI,
     RELEASED_SYNTHESIS_SCHEMA,
 } from '../src/interpretation/releasedSynthesis.js';
+import { evaluateTrustedReleasedFormationsOnChart } from '../src/interpretation/releasedSynthesisSections.js';
+import { getCachedPublishedDomainAuthority } from '../src/knowledge/semantics/domainContracts/publishedAuthority.js';
+import { defaultV3Release } from '../src/knowledge/v3Release/v3Runtime.js';
+import { tokenOf } from '../src/knowledge/v3Release/v3Content.js';
 import { normalizedChartCastOf } from '../src/routes/contextualRoutes.js';
 
 const INPUT = { day: 15, month: 6, year: 1990, hour: 10, gender: 1 };
@@ -275,4 +280,146 @@ test('sync synthesis builders fail closed without valid birth input, reject non-
     assert.equal(syncWithoutRuntime.wholeChart.attributionSummary.totalReleasedUnits, 0);
     const syncReadinessWithoutRuntime = buildControlledM6SynthesisReadiness(chart);
     assert.equal(syncReadinessWithoutRuntime.evidenceUnits.length, 0);
+});
+
+test('P6E-T004 AC1: hasConsistentM6SynthesisGovernance enforces releasedFormationCount parity with linkedFormations', () => {
+    const liveAuthority = getCachedPublishedDomainAuthority();
+    assert.ok(liveAuthority, 'live Scope-005 authority must load');
+    const v3Artifact = JSON.parse(readFileSync(
+        fileURLToPath(new URL('../src/knowledge/v3Release/v3-release.v1.json', import.meta.url)),
+        'utf8',
+    ));
+    const releasedP3 = v3Artifact.candidates.find(
+        (c) => c.candidateId === tokenOf('P3:formation:phiem_thuy_dao_hoa:1') && c.publication === 'released',
+    );
+    assert.ok(releasedP3, 'canonical V3 artifact must contain released P3:formation:phiem_thuy_dao_hoa:1');
+
+    const fd28Birth = { day: 15, month: 9, year: 1962, hour: 18, gender: 1 };
+    const fd28Cast = normalizedChartCastOf({ ...fd28Birth, name: '' });
+    const baseSyn = buildReleasedChartSynthesis(fd28Cast, {
+        v3Runtime: defaultV3Release,
+        formationEvaluator: (ch) => evaluateTrustedReleasedFormationsOnChart(ch, ['FD-P3-28']),
+        authority: liveAuthority,
+    });
+    assert.equal(baseSyn.ok, true);
+    assert.equal(baseSyn.fourLayerIsolation.layer3FormationsAndTemporal.releasedFormationCount, 0);
+    assert.equal(baseSyn.fourLayerIsolation.layer3FormationsAndTemporal.formationsStatus, 'AUTHORITY_ACTIVE_ZERO_RELEASED_UNITS');
+    assert.equal(hasConsistentM6SynthesisGovernance(baseSyn, liveAuthority), true);
+
+    const servedUnitId = baseSyn.wholeChart.evidenceIndex[0]?.unitId;
+    assert.ok(servedUnitId);
+    const linkedSyn = buildReleasedChartSynthesis(fd28Cast, {
+        v3Runtime: defaultV3Release,
+        formationEvaluator: (ch) => evaluateTrustedReleasedFormationsOnChart(ch, ['FD-P3-28']),
+        releasedFormations: [{
+            formationId: 'combo_28',
+            definitionId: 'FD-P3-28',
+            contentDigest: releasedP3.contentDigest,
+            sourceAttribution: releasedP3.publicContent.attributionVi,
+            citedUnitIds: [servedUnitId],
+            publication: 'released',
+        }],
+        authority: liveAuthority,
+    });
+    assert.equal(linkedSyn.ok, true);
+    assert.equal(linkedSyn.wave5ControlledSynthesis.sections.formationLinkage.status, 'ACTIVE_LINKED');
+    assert.equal(linkedSyn.wave5ControlledSynthesis.sections.formationLinkage.linkedFormations.length, 1);
+    assert.equal(linkedSyn.fourLayerIsolation.layer3FormationsAndTemporal.formationsStatus, 'AUTHORITY_ACTIVE_LINKED_UNITS');
+    assert.equal(linkedSyn.fourLayerIsolation.layer3FormationsAndTemporal.releasedFormationCount, 1);
+    assert.equal(linkedSyn.wholeChart.fourLayerIsolation.layer3FormationsAndTemporal.releasedFormationCount, 1);
+    assert.equal(hasConsistentM6SynthesisGovernance(linkedSyn, liveAuthority), true);
+
+    const withIsolation = (dto, layer3Override) => {
+        const nextIso = {
+            ...dto.fourLayerIsolation,
+            layer3FormationsAndTemporal: { ...dto.fourLayerIsolation.layer3FormationsAndTemporal, ...layer3Override },
+        };
+        return {
+            ...dto,
+            fourLayerIsolation: nextIso,
+            wave5ControlledSynthesis: { ...dto.wave5ControlledSynthesis, fourLayerIsolation: nextIso },
+            wholeChart: {
+                ...dto.wholeChart,
+                fourLayerIsolation: nextIso,
+                wave5ControlledSynthesis: { ...dto.wholeChart.wave5ControlledSynthesis, fourLayerIsolation: nextIso },
+            },
+        };
+    };
+    assert.equal(hasConsistentM6SynthesisGovernance(withIsolation(linkedSyn, { releasedFormationCount: 0 }), liveAuthority), false);
+    assert.equal(hasConsistentM6SynthesisGovernance(withIsolation(linkedSyn, { formationsStatus: 'AUTHORITY_ACTIVE_ZERO_RELEASED_UNITS' }), liveAuthority), false);
+    assert.equal(hasConsistentM6SynthesisGovernance(withIsolation(baseSyn, { releasedFormationCount: 1, formationsStatus: 'AUTHORITY_ACTIVE_LINKED_UNITS' }), liveAuthority), false);
+});
+
+test('P6E-T004 AC2: internal birth path reuses single frozen cast and forged caller cast/calculationIdentity cannot bypass server cast', async () => {
+    const preCast = normalizedChartCastOf({ ...INPUT, name: '' });
+    const seenPrepared = [];
+    const seenCastRefs = [];
+    const seenCastIdentities = [];
+    const castAwareRuntime = () => {
+        const base = fakeRuntime();
+        return {
+            ...base,
+            prepareCast(c) {
+                seenPrepared.push(c);
+                return { tag: 'prepared' };
+            },
+            interpretCastIdentified(c, certainty, selection, prepared) {
+                seenCastRefs.push(c);
+                seenCastIdentities.push({ id: c?.calculationIdentity?.luuHaTable ?? null, certainty, preparedTag: prepared?.tag ?? null });
+                return base.interpretIdentified(INPUT, selection);
+            },
+        };
+    };
+
+    // Canonical internal birth paths (sync & async): single frozen trusted cast reused across all selections
+    const synFromBirth = buildReleasedChartSynthesis(INPUT, { v3Runtime: castAwareRuntime() });
+    assert.equal(synFromBirth.ok, true);
+    assert.equal(seenPrepared.length, 1);
+    assert.equal(Object.isFrozen(seenPrepared[0]), true);
+    assert.equal(Object.isFrozen(seenPrepared[0].calculationIdentity), true);
+    assert.ok(seenCastRefs.length > 0);
+    assert.ok(seenCastRefs.every((c) => c === seenPrepared[0]), 'every selection must reuse the exact single trusted cast');
+    assert.equal(seenCastIdentities[0].id, preCast.calculationIdentity.luuHaTable ?? null);
+    assert.ok(seenCastIdentities.every((x) => x.certainty === 'COMPUTED' && x.preparedTag === 'prepared'));
+
+    seenPrepared.length = 0;
+    seenCastRefs.length = 0;
+    seenCastIdentities.length = 0;
+    const asyncFromBirth = await buildReleasedSynthesis(INPUT, { v3Runtime: castAwareRuntime() });
+    assert.equal(asyncFromBirth.ok, true);
+    assert.equal(seenPrepared.length, 1);
+    assert.equal(Object.isFrozen(seenPrepared[0]), true);
+    assert.ok(seenCastRefs.every((c) => c === seenPrepared[0]));
+    assert.equal(seenCastIdentities[0].id, preCast.calculationIdentity.luuHaTable ?? null);
+
+    // Negative: forged caller-supplied calculationIdentity on { chart, calculationIdentity } is ignored in favor of server cast
+    seenPrepared.length = 0;
+    seenCastIdentities.length = 0;
+    const forgedPreCast = { chart: preCast.chart, calculationIdentity: { luuHaTable: 'forged_table' } };
+    const synFromForged = buildReleasedChartSynthesis(forgedPreCast, { v3Runtime: castAwareRuntime() });
+    assert.equal(synFromForged.ok, true);
+    assert.equal(seenPrepared.length, 1);
+    assert.notEqual(seenPrepared[0].calculationIdentity.luuHaTable, 'forged_table');
+    assert.equal(seenPrepared[0].calculationIdentity.luuHaTable ?? null, preCast.calculationIdentity.luuHaTable ?? null);
+
+    // Negative: altered options.cast.chart + forged luuHaTable cannot bypass server cast verification
+    seenPrepared.length = 0;
+    const alteredChart = structuredClone(preCast.chart);
+    alteredChart.menhPalaceId = ((alteredChart.menhPalaceId) % 12) + 1;
+    const synFromAlteredOptCast = buildReleasedChartSynthesis(preCast.chart, {
+        input: INPUT,
+        cast: { chart: alteredChart, calculationIdentity: { luuHaTable: 'forged_table' } },
+        v3Runtime: castAwareRuntime(),
+    });
+    assert.equal(synFromAlteredOptCast.ok, true);
+    assert.equal(seenPrepared.length, 1);
+    assert.notEqual(seenPrepared[0].calculationIdentity.luuHaTable, 'forged_table');
+    assert.equal(seenPrepared[0].chart.menhPalaceId, preCast.chart.menhPalaceId);
+
+    // Plain chart without calculationIdentity (cast === null) falls back cleanly to server cast
+    seenPrepared.length = 0;
+    const synFromNullCast = buildReleasedChartSynthesis(preCast.chart, { v3Runtime: castAwareRuntime(), cast: null });
+    assert.equal(synFromNullCast.ok, true);
+    assert.equal(seenPrepared.length, 1);
+    assert.equal(seenPrepared[0].calculationIdentity.luuHaTable ?? null, preCast.calculationIdentity.luuHaTable ?? null);
 });
