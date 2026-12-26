@@ -1,10 +1,11 @@
 import { openStarFilters, openViewOptions } from '../test/uxControls';
-import { act, cleanup, render, screen } from '@testing-library/react';
+import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach } from 'vitest';
 import TuViWorkspace from './TuViWorkspace';
 import TuViChart from './TuViChart';
-import { contextualItem, contextualPayload } from '../test/contextualFixtures';
+import { emptyChartReadings } from '../test/chartReadingFixtures';
+import { item as v3Item } from '../test/v3PublicFixtures';
 
 // Render-count regression checks (counted PalaceBox renders, not timings).
 const palaceRenders = vi.hoisted(() => ({ count: 0 }));
@@ -32,18 +33,34 @@ const boxes = Object.fromEntries(Array.from({ length: 12 }, (_, index) => [index
 const chartData = { lunarInfo: { lunarDay: 1, lunarMonth: 1, lunarYear: 1990, canName: 'Canh', chiName: 'Ngọ' }, tuviInfo: { menh: 2, than: 12, boxes }, normalizedChart: null };
 const userInfo = { name: '', day: 15, month: 6, year: 1990, hour: 9, gender: 1 };
 
-it('loads chart-scoped contextual readings without rerendering any palace cell', async () => {
+it('loads chart-scoped released V3 readings without rerendering any palace cell', async () => {
   let finish;
-  vi.stubGlobal('fetch', vi.fn(url => url.endsWith('/api/contextual-interpretations')
-    ? new Promise(resolve => { finish = resolve; }) : new Promise(() => {})));
+  const fetchSpy = vi.fn(url => url.endsWith('/api/released-interpretations/v3/chart')
+    ? new Promise(resolve => { finish = resolve; }) : new Promise(() => {}));
+  vi.stubGlobal('fetch', fetchSpy);
   const view = render(<TuViWorkspace chartData={chartData} userInfo={userInfo} />);
   const before = palaceRenders.count;
   const cells = [...view.container.querySelectorAll('.palace-box')];
-  await act(async () => finish(new Response(JSON.stringify(contextualPayload(contextualItem())))));
+  const v3Chart = emptyChartReadings();
+  v3Chart.availability = 'released';
+  v3Chart.palaces[0].readings.push({
+    schema: 'b3.v3-public-interpretations/2',
+    availability: 'released',
+    selection: { starId: 'tu_vi', palaceId: 'menh' },
+    interpretations: [{
+      ...v3Item(),
+      starId: 'tu_vi',
+      palace: 'menh',
+      cohostStarIds: [],
+      conditionVi: 'Điều kiện kiểm thử phải có đủ.',
+    }],
+    undetermined: false,
+  });
+  await waitFor(() => expect(typeof finish).toBe('function'));
+  await act(async () => finish(new Response(JSON.stringify(v3Chart))));
+  expect(fetchSpy.mock.calls.some(([url]) => url.endsWith('/api/contextual-interpretations'))).toBe(false);
   expect(palaceRenders.count - before).toBe(0);
   expect([...view.container.querySelectorAll('.palace-box')]).toEqual(cells);
-  const user = userEvent.setup();
-  await user.click(screen.getByRole('button', { name: /^MỆNH/ }));
   expect(await screen.findByText('Điều kiện kiểm thử phải có đủ.')).toBeVisible();
 });
 

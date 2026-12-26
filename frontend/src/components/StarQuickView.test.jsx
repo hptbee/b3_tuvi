@@ -80,7 +80,7 @@ describe('context-first reading', () => {
     const fetcher = vi.fn(async () => response(envelope()));
     render(<StarQuickView star={star} palace={quanLoc} contextualByPalace={byPalace} client={setupClient(fetcher)} />);
     expect(screen.getByRole('status')).toHaveTextContent('Chưa có diễn giải theo sách cổ cho sao này tại cung này.');
-    expect(screen.getByText('Miếu (M)')).toBeVisible();
+    expect(screen.getByText('Miếu (M) · theo Tân Biên')).toBeVisible();
     expect(document.body.textContent).not.toMatch(/SYN|Đoạn diễn giải kiểm thử|Điều kiện áp dụng/);
     await act(async () => {});
     expect(fetcher).not.toHaveBeenCalled();

@@ -121,3 +121,14 @@ it('only attributes Tứ Hóa in hoaBySource when samePalace is true', () => {
   view.rerender(<PalaceDetails chart={{ palaces: { 1: { id: 1, functionLabel: 'MỆNH', branchName: 'Tí', stars: [tuVi, localHoa] } } }} palaceId={1} formations={[]} />);
   expect(screen.getByText(/mang Hóa Lộc/)).toBeVisible();
 });
+
+it('P6C-T004: renders truthful VCD copy and invokes onReadPalace with canonical function palace ID', async () => {
+  const user = userEvent.setup();
+  const onReadPalace = vi.fn();
+  const emptyChart = { palaces: { 4: { id: 4, functionLabel: 'QUAN LỘC', branchName: 'Mão', stars: [] } } };
+  rtlRender(<PalaceDetails chart={emptyChart} palaceId={4} formations={[]} onReadPalace={onReadPalace} />);
+  expect(screen.getByText('Không có sao tọa thủ tại cung này.')).toBeVisible();
+  expect(screen.getByText(/Cung Vô Chính Diệu.*không tự mượn chính tinh đối cung/i)).toBeVisible();
+  await user.click(screen.getByRole('button', { name: 'Xem diễn giải cung QUAN LỘC' }));
+  expect(onReadPalace).toHaveBeenLastCalledWith('quan_loc');
+});

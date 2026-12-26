@@ -4,7 +4,7 @@
 
 import { PALACE_LABELS, YEAR_BRANCHES } from '../components/structuredAnalysisContract.js';
 import { CONTEXT_STAR_NAMES } from './publicStarIdentities.js';
-import { functionPalaceId } from './contextualInterpretations.js';
+import { contextualStarId, functionPalaceId } from './contextualInterpretations.js';
 import { palaceTitle } from './chartModel.js';
 
 export const SCHOOL_VIEWS = Object.freeze([
@@ -149,6 +149,42 @@ const KHI_SO_VI_1_9 = Object.freeze({
 const UNVARIANTED_SECONDARY_PALACES = Object.freeze(new Set(['phu_mau', 'no_boc', 'huynh_de']));
 const PRIORITIZED_SYSTEM_PALACES = Object.freeze(new Set(['menh', 'quan_loc', 'tai_bach', 'phuc_duc', 'phu_the', 'thien_di']));
 
+// Exact parity with backend/src/knowledge/semantics/starSystems60/sharedTinhHeRuntime.js.
+// Across 12 palaces x 60 systems = 720 cells: 360 prioritized + 94 secondary-matched = 454 applicable,
+// 86 secondary-unmatched (unresolved), 180 unvarianted secondary locked zero (phu_mau/no_boc/huynh_de).
+export const SECONDARY_CONTRACT_BOUNDED_FILTERS = Object.freeze({
+  tu_tuc: Object.freeze(['thien_dong', 'thai_am', 'thien_phu', 'that_sat', 'pha_quan', 'tham_lang']),
+  dien_trach: Object.freeze(['thien_phu', 'thai_am', 'vu_khuc', 'pha_quan', 'tham_lang']),
+  tat_ach: Object.freeze(['liem_trinh', 'that_sat', 'thien_luong', 'thai_duong', 'thai_am', 'cu_mon']),
+});
+
+// Exact 31-star R_SECTION roster parity with backend/src/knowledge/semantics/domainContracts/d5VoChinhDieu.js.
+// 14 major stars + 17 supporting/hoa stars (刑 = thien_hinh, 耗 = dai_hao + tieu_hao, 忌 = hoa_ky).
+export const R_SECTION_ROSTER_31 = Object.freeze([
+  'tu_vi', 'thien_phu', 'thai_duong', 'vu_khuc', 'thien_dong', 'liem_trinh', 'thai_am',
+  'tham_lang', 'cu_mon', 'thien_tuong', 'thien_co', 'thien_luong', 'that_sat', 'pha_quan',
+  'ta_phu', 'huu_bat', 'van_xuong', 'van_khuc', 'loc_ton', 'kinh_duong', 'da_la',
+  'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep', 'thien_khoi', 'thien_viet',
+  'thien_hinh', 'dai_hao', 'tieu_hao', 'hoa_ky',
+]);
+const R_SECTION_ROSTER_SET = new Set(R_SECTION_ROSTER_31);
+
+function hasTuanTrietMarker(palace) {
+  if (!palace || typeof palace !== 'object') return false;
+  if (palace.isTuan === true || palace.isTriet === true) return true;
+  if (!Array.isArray(palace.stars)) return false;
+  return palace.stars.some((s) => s && (s.starId === 'tuan' || s.starId === 'triet'));
+}
+
+function isValidD5PalaceStars(palace) {
+  if (!palace || !Array.isArray(palace.stars)) return false;
+  return palace.stars.every((s) => {
+    if (!s || typeof s !== 'object') return false;
+    if (s.starId === 'tuan' || s.starId === 'triet') return true;
+    return Boolean(contextualStarId(s));
+  });
+}
+
 function wrap12(n) {
   return ((((n - 1) % 12) + 12) % 12) + 1;
 }
@@ -256,7 +292,19 @@ export function buildStarSystemSummary(chart, palacePos) {
   const oppMajors = majorStarsOf(oppPalace);
   const isVoChinhDieu = majors.length === 0;
   const isUnvariantedSecondary = UNVARIANTED_SECONDARY_PALACES.has(fnId);
-  const isPrioritized = PRIORITIZED_SYSTEM_PALACES.has(fnId) || palace.isThan;
+  const secondaryFilter = Object.hasOwn(SECONDARY_CONTRACT_BOUNDED_FILTERS, fnId)
+    ? SECONDARY_CONTRACT_BOUNDED_FILTERS[fnId]
+    : null;
+  const isPrioritized = !secondaryFilter && (PRIORITIZED_SYSTEM_PALACES.has(fnId) || palace.isThan === true);
+  const majorStarIds = majors.map((s) => contextualStarId(s)).filter(Boolean);
+  const secondaryMatchedStarIds = secondaryFilter
+    ? majorStarIds.filter((id) => secondaryFilter.includes(id))
+    : [];
+  const secondaryApplicable = !isVoChinhDieu && secondaryMatchedStarIds.length > 0;
+  const isSecondaryUnmatched = Boolean(
+    secondaryFilter && !isVoChinhDieu && !isUnvariantedSecondary && !isPrioritized && !secondaryApplicable,
+  );
+  const regimeDBApplicable = !isVoChinhDieu && !isUnvariantedSecondary && (isPrioritized || secondaryApplicable);
 
   const axisLabel = `${palace.branchName || BRANCH_NAMES_1_12[palacePos]} – ${oppPalace?.branchName || BRANCH_NAMES_1_12[oppPos]}`;
   const systemLabel = isVoChinhDieu
@@ -271,15 +319,22 @@ export function buildStarSystemSummary(chart, palacePos) {
     isVoChinhDieu,
     isUnvariantedSecondary,
     isPrioritized,
+    isSecondaryContractBounded: secondaryFilter !== null,
+    secondaryApplicable,
+    secondaryMatchedStarIds,
+    isSecondaryUnmatched,
+    regimeDBApplicable,
     explicitTrungChauPrintVerified: false,
     borrowedStarsMutateOccupancy: false,
     regimeDALabel: 'Nam Phái / Tử Vi Đẩu Số Toàn Thư (đối chiếu nguyên văn khi có phát hành)',
-    regimeDBBadge: isVoChinhDieu || isUnvariantedSecondary ? 'unresolved' : 'controlled_derived',
+    regimeDBBadge: regimeDBApplicable ? 'controlled_derived' : 'unresolved',
     regimeDBStatusVi: isVoChinhDieu
       ? 'Cung Vô Chính Diệu giữ nguyên trạng thái chưa mở luận mượn sao phổ quát; sao đối cung chỉ tham chiếu hình học và không làm đổi sao tọa thủ.'
       : isUnvariantedSecondary
         ? 'Cung phụ thuộc nhóm chưa tách biến thể tinh hệ riêng; giữ trạng thái chưa xác định.'
-        : 'Hệ trục sao đối xung – tam hợp (suy dẫn cấu trúc có kiểm soát; chưa đối chiếu bản in Trung Châu Phái).',
+        : isSecondaryUnmatched
+          ? 'Cung phụ thuộc nhóm giới hạn theo hợp đồng; tổ hợp chính tinh hiện tại chưa nằm trong tập sao có biến thể tinh hệ được áp dụng nên giữ trạng thái chưa xác định.'
+          : 'Hệ trục sao đối xung – tam hợp (suy dẫn cấu trúc có kiểm soát; chưa đối chiếu bản in Trung Châu Phái).',
   };
 }
 
@@ -1178,6 +1233,47 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
   const tuTucMajors = majorStarsOf(tuTucPalace);
   const tuTucOpp = tuTucPalace ? chart?.palaces?.[wrap12(tuTucPalace.id + 6)] : null;
   const tuTucOppMajors = majorStarsOf(tuTucOpp);
+  const tuTucStars = Array.isArray(tuTucPalace?.stars) ? tuTucPalace.stars : [];
+  const tuTucStarsValid = isValidD5PalaceStars(tuTucPalace);
+  const tuTucOppStarsValid = isValidD5PalaceStars(tuTucOpp);
+  const tuTucRSectionStars = tuTucStars.filter((s) => {
+    const id = contextualStarId(s);
+    return Boolean(id && R_SECTION_ROSTER_SET.has(id));
+  });
+  const tuTucRSectionEmpty = tuTucPalace && tuTucStarsValid ? tuTucRSectionStars.length === 0 : null;
+  const tuTucTargetHasTuanTriet = hasTuanTrietMarker(tuTucPalace);
+  const tuTucOppositeHasTuanTriet = hasTuanTrietMarker(tuTucOpp);
+  const tuTucIsVcd = Boolean(tuTucPalace) && tuTucMajors.length === 0;
+  let d5Trigger = 'UNRESOLVED';
+  let d5Status = 'UNRESOLVED';
+  let d5Reason = 'INSUFFICIENT_FACTS';
+  if (tuTucPalace && tuTucStarsValid && (!tuTucOpp || tuTucOppStarsValid)) {
+    if (tuTucMajors.length > 0) {
+      d5Trigger = 'NO_MATCH';
+      d5Status = 'NOT_APPLICABLE';
+      d5Reason = 'MAIN_STAR_PRESENT';
+    } else if (!tuTucRSectionEmpty) {
+      d5Trigger = 'NO_MATCH';
+      d5Status = 'NOT_APPLICABLE';
+      d5Reason = 'R_SECTION_OCCUPIED';
+    } else if (tuTucTargetHasTuanTriet) {
+      d5Trigger = 'UNRESOLVED';
+      d5Status = 'UNRESOLVED';
+      d5Reason = 'TUAN_TRIET_UNCERTAINTY';
+    } else if (tuTucOppositeHasTuanTriet) {
+      d5Trigger = 'MATCH';
+      d5Status = 'UNRESOLVED';
+      d5Reason = 'TUAN_TRIET_UNCERTAINTY';
+    } else if (!tuTucOpp) {
+      d5Trigger = 'MATCH';
+      d5Status = 'UNRESOLVED';
+      d5Reason = 'INSUFFICIENT_FACTS';
+    } else {
+      d5Trigger = 'MATCH';
+      d5Status = 'BORROWING_CONTEXT_ONLY';
+      d5Reason = null;
+    }
+  }
 
   const thanPalace = chart?.thanId ? chart.palaces?.[chart.thanId] : null;
   const menhPalace = (chart?.menhId && chart.palaces?.[chart.menhId]) || palaceByFunctionId(chart, 'menh');
@@ -1673,8 +1769,17 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
     vcdStatus: {
       menhIsVcd: Boolean(menhPalace) && menhMajors.length === 0,
       menhOppositeMajors: thienDiMajors.map((s) => s.name),
-      tuTucIsVcd: Boolean(tuTucPalace) && tuTucMajors.length === 0,
+      tuTucIsVcd,
       tuTucOppositeMajors: tuTucOppMajors.map((s) => s.name),
+      d5Trigger,
+      d5Status,
+      d5Reason,
+      rSectionRosterCount: R_SECTION_ROSTER_31.length,
+      rSectionEmpty: tuTucRSectionEmpty,
+      rSectionStarIds: tuTucRSectionStars.map((s) => contextualStarId(s)).filter(Boolean),
+      rSectionStarNames: tuTucRSectionStars.map((s) => s.name).filter(Boolean),
+      targetHasTuanTriet: tuTucTargetHasTuanTriet,
+      oppositeHasTuanTriet: tuTucOppositeHasTuanTriet,
       borrowedStarsMutateOccupancy: false,
       universalBorrowingStatus: 'Chưa đủ chứng cứ / chưa xác định',
     },

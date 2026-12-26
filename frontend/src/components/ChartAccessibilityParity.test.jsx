@@ -268,7 +268,7 @@ describe('Chart UI accessibility & OD-UX-01 parity', () => {
     expect(screen.getByRole('button', { name: 'Tử Vi (M)' })).toHaveAccessibleDescription('Hóa Quyền');
 
     rerender(<PalaceBox palace={model} position={1} />);
-    expect(screen.getByRole('button', { name: 'Tử Vi (M)' })).not.toHaveAccessibleDescription();
+    expect(screen.getByRole('button', { name: 'Tử Vi (M)' })).toHaveAccessibleDescription('Độ sáng theo Tân Biên');
 
     rerender(<><PalaceBox palace={model} position={1} tuHoaBySource={{ [sourceKey]: 'Quyền' }} /><PalaceBox palace={model} position={1} tuHoaBySource={{ [sourceKey]: 'Khoa' }} /></>);
     const buttons = screen.getAllByRole('button', { name: 'Tử Vi (M)' });

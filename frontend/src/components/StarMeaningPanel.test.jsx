@@ -13,7 +13,7 @@ it('shows mapped identity, structural facts and honest withheld content while fo
   expect(screen.getByRole('heading', { name: 'Ý nghĩa sao Tử Vi' })).toHaveFocus();
   expect(screen.getByText('Chính tinh')).toBeVisible();
   expect(screen.getByText('Thổ')).toBeVisible();
-  expect(screen.getByText('Miếu (M)')).toBeVisible();
+  expect(screen.getByText('Miếu (M) · theo Tân Biên')).toBeVisible();
   expect(screen.getByRole('status')).toHaveTextContent('Ý nghĩa tổng quan của sao này chưa được phát hành.');
   expect(screen.getByText(/Luận giải cá nhân chưa được phát hành/)).toBeVisible();
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
