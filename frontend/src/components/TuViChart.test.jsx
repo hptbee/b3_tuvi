@@ -63,7 +63,7 @@ it('shows immediate star facts without exposing source locators and keeps the ch
   await user.click(origin);
   const inspector = screen.getByRole('dialog', { name: 'Tử Vi' });
   expect(inspector).not.toHaveAttribute('aria-modal');
-  expect(within(inspector).getByText('Miếu (M)')).toBeVisible();
+  expect(within(inspector).getByText('Miếu (M) · theo Tân Biên')).toBeVisible();
   expect(within(inspector).getByText('Thổ', { exact: true })).toBeVisible();
   expect(within(inspector).getByText('Mang Hóa Khoa (cùng cung)')).toBeVisible();
   expect(within(inspector).getByText(/Chính tinh/)).toHaveTextContent('Cung MỆNH');

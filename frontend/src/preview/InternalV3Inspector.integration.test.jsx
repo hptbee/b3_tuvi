@@ -54,7 +54,8 @@ it('uses the existing star selection for all14 identities and retains public qui
   expect(provider.mock.calls.at(-1)[0].selection.chartId).toBe(chartId);
   expect(chartId).toMatch(/^v3-[0-9a-f-]{36}$/);
   // The private provider stays in process; only the separate public released-unit endpoint is fetched.
-  expect(fetch).toHaveBeenCalledTimes(15);
+  // The 15th repeat click on :tu_vi with the same birth and selection is served from v3PublicClient cache.
+  expect(fetch).toHaveBeenCalledTimes(14);
   fetch.mock.calls.forEach(([url, options], index) => {
     expect(url).toMatch(/\/api\/released-interpretations\/v3$/);
     const { selection } = provider.mock.calls[index][0];

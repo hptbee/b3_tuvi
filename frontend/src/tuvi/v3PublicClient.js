@@ -68,22 +68,47 @@ function writeCache(cache,key,value){
  }
 }
 
-function raceWithCaller(promise,signal){
- if(signal?.aborted)return Promise.resolve(unavailable());
+function raceWithCaller(entry,key,inflightMap,signal){
+ if(signal?.aborted){
+  if(entry&&entry.waiters===0){
+   if(inflightMap&&inflightMap.get(key)===entry)inflightMap.delete(key);
+   entry.sharedController.abort();
+  }
+  return Promise.resolve(unavailable());
+ }
+ entry.waiters+=1;
  return new Promise(resolve=>{
   let settled=false;
   let timer;
-  const finish=value=>{
-   if(settled)return;
-   settled=true;
+  const cleanup=()=>{
    clearTimeout(timer);
    signal?.removeEventListener('abort',onAbort);
-   resolve(value);
   };
-  const onAbort=()=>finish(unavailable());
+  const cancelWaiter=()=>{
+   if(settled)return;
+   settled=true;
+   cleanup();
+   entry.waiters-=1;
+   if(entry.waiters<=0){
+    if(inflightMap&&inflightMap.get(key)===entry)inflightMap.delete(key);
+    entry.sharedController.abort();
+   }
+   resolve(unavailable());
+  };
+  const onAbort=()=>cancelWaiter();
   signal?.addEventListener('abort',onAbort,{once:true});
-  timer=setTimeout(()=>finish(unavailable()),REQUEST_TIMEOUT_MS);
-  promise.then(finish,()=>finish(unavailable()));
+  timer=setTimeout(cancelWaiter,REQUEST_TIMEOUT_MS);
+  entry.promise.then(value=>{
+   if(settled)return;
+   settled=true;
+   cleanup();
+   resolve(value);
+  },()=>{
+   if(settled)return;
+   settled=true;
+   cleanup();
+   resolve(unavailable());
+  });
  });
 }
 
@@ -111,13 +136,14 @@ export async function loadV3PublicInterpretations(input,selection,{signal,fetche
  }
  const inflightMap=key?getFetcherInflight(fetcher):null;
  if(!bypassCache&&inflightMap?.has(key)){
-  return raceWithCaller(inflightMap.get(key),signal);
+  return raceWithCaller(inflightMap.get(key),key,inflightMap,signal);
  }
  const startGeneration=meta?meta.generation:0;
- // Shared request is detached from any single caller's AbortSignal so one caller aborting
- // does not abort or poison another caller awaiting the same in-flight key.
+ // Shared request is detached while multiple callers await it so one caller aborting
+ // does not abort or poison another caller; once the last waiter aborts, abort upstream.
  const sharedController=new AbortController();
  let timer;
+ let entry=null;
  const body=JSON.stringify({
   input:sanitizedInput,
   selection:selection&&typeof selection==='object'?{starId:selection.starId,palaceId:selection.palaceId}:selection,
@@ -140,8 +166,9 @@ export async function loadV3PublicInterpretations(input,selection,{signal,fetche
  })();
  const sharedPromise=Promise.race([request,deadline]).finally(()=>{
   clearTimeout(timer);
-  if(inflightMap&&inflightMap.get(key)===sharedPromise)inflightMap.delete(key);
+  if(inflightMap&&entry&&inflightMap.get(key)===entry)inflightMap.delete(key);
  });
- if(inflightMap)inflightMap.set(key,sharedPromise);
- return raceWithCaller(sharedPromise,signal);
+ entry={promise:sharedPromise,sharedController,waiters:0};
+ if(inflightMap)inflightMap.set(key,entry);
+ return raceWithCaller(entry,key,inflightMap,signal);
 }
