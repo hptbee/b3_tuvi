@@ -3,9 +3,10 @@ import { initDatabase } from '../db/sqlite.js';
 const connectDB = () => {
     try {
         initDatabase();
-    } catch (error) {
-        console.error('SQLite init error:', error.message);
-        process.exit(1);
+        return true;
+    } catch {
+        console.error('SQLITE_BOOT_ERROR:UNAVAILABLE');
+        return false;
     }
 };
 
