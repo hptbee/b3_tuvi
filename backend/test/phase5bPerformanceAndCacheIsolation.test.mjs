@@ -5,6 +5,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { performance } from 'node:perf_hooks';
+import { execFileSync } from 'node:child_process';
 
 import { readV3Inputs, readV3Text, V3_PATHS } from '../scripts/buildV3Release.mjs';
 import { REPO_ROOT } from '../scripts/buildStarRelease.mjs';
@@ -204,4 +205,61 @@ test('heap memory growth stays bounded and concurrent Promise.all requests match
         assert.deepEqual(item.readings, seqBaselines[item.idx]);
     }
     console.error(JSON.stringify({ phase5bMemoryAndConcurrency: { heapDeltaMiB: Number(heapDeltaMiB.toFixed(2)), concurrentJobs: concurrentResults.length } }));
+});
+
+test('defaultV3Release lazy synchronous facade skips eager module-eval work and preserves exact method parity', async () => {
+    const tImport0 = performance.now();
+    const lazyMod = await import(new URL('../src/knowledge/v3Release/v3Runtime.js?coldLazy=1', import.meta.url));
+    const coldImportMs = performance.now() - tImport0;
+
+    assert.ok(coldImportMs < 50, `isolated cold import of v3Runtime.js exceeded 50ms budget: ${coldImportMs.toFixed(2)}ms`);
+    assert.equal(Object.isFrozen(lazyMod.defaultV3Release), true, 'defaultV3Release facade must be frozen');
+    assert.throws(() => { lazyMod.defaultV3Release.releasedCount = () => 0; }, TypeError, 'overwriting method on frozen facade must throw TypeError');
+    assert.throws(() => { lazyMod.defaultV3Release.extraMethod = () => null; }, TypeError, 'adding property on frozen facade must throw TypeError');
+
+    const reference = createV3Interpreter([]);
+    const facadeKeys = Object.keys(lazyMod.defaultV3Release);
+    const refKeys = Object.keys(reference);
+    assert.deepEqual(facadeKeys, refKeys, 'defaultV3Release facade keys must match createV3Interpreter([]) identically');
+    for (const key of refKeys) {
+        assert.equal(typeof lazyMod.defaultV3Release[key], 'function', `expected ${key} to be a function`);
+    }
+
+    const tFirstCall0 = performance.now();
+    const count = lazyMod.defaultV3Release.releasedCount();
+    const firstCallMs = performance.now() - tFirstCall0;
+    assert.equal(count instanceof Promise, false, 'releasedCount() must be synchronous, not a Promise');
+    assert.equal(typeof count, 'number');
+    assert.equal(count, 1236);
+    assert.equal(lazyMod.defaultV3Release.readinessStatus(), 'ready');
+
+    // Fresh subprocess proof: cold ESM import completes without running createV3ReleaseRuntime, then sync call returns 1236.
+    const runtimeUrl = new URL('../src/knowledge/v3Release/v3Runtime.js', import.meta.url).href;
+    const probe = JSON.parse(execFileSync(process.execPath, [
+        '--input-type=module',
+        '-e',
+        `import { performance } from 'node:perf_hooks';
+         const t0 = performance.now();
+         const m = await import(${JSON.stringify(runtimeUrl)});
+         const importMs = performance.now() - t0;
+         const t1 = performance.now();
+         const count = m.defaultV3Release.releasedCount();
+         const firstCallMs = performance.now() - t1;
+         console.log(JSON.stringify({ importMs, firstCallMs, isFrozen: Object.isFrozen(m.defaultV3Release), isPromise: count instanceof Promise, count, readiness: m.defaultV3Release.readinessStatus() }));`,
+    ], { encoding: 'utf8' }));
+    assert.equal(probe.isFrozen, true);
+    assert.equal(probe.isPromise, false);
+    assert.equal(probe.count, 1236);
+    assert.equal(probe.readiness, 'ready');
+    assert.ok(probe.importMs < 5000, `fresh subprocess import of v3Runtime.js exceeded 5000ms: ${Math.round(probe.importMs)}ms`);
+    assert.ok(probe.firstCallMs > probe.importMs, `expected lazy initialization cost on first call (${Math.round(probe.firstCallMs)}ms) rather than import (${Math.round(probe.importMs)}ms)`);
+
+    console.error(JSON.stringify({
+        phase5bLazyDefaultV3Release: {
+            inProcessColdImportMs: Number(coldImportMs.toFixed(2)),
+            inProcessFirstCallMs: Math.round(firstCallMs),
+            subprocessImportMs: Math.round(probe.importMs),
+            subprocessFirstCallMs: Math.round(probe.firstCallMs),
+        },
+    }));
 });
