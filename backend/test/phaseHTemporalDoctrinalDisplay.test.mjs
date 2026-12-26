@@ -15,6 +15,7 @@ import {
     SHARED_TEMPORAL_DISPLAY_SCHEMA,
     TEMPORAL_DISPLAY_ALLOWED_POINTERS,
     TEMPORAL_DISPLAY_FILTERED_OUT_SURFACES,
+    buildSharedTemporalIntelligenceEnvelope,
     classifyTetVsLapXuanWindow,
     evaluateSharedTemporalDisplay as evaluateCoreTemporalDisplay,
 } from '../src/time/sharedTemporalDisplay.js';
@@ -642,4 +643,85 @@ test('F09 Phase H wrappers read only own option and input data without invoking 
         assert.equal(response.body.reasonCode, 'INVALID_REQUEST_BODY');
     }
     assert.equal(traps, 0);
+});
+
+test('P6B Bug 1 & Bug 2: 6-slot disputed Natal Tu Hoa parity (Mau/Quy) and birth+view E-4b sensitivity disclosures', () => {
+    // Bug 1: Mậu (1988) and Quý (1993) extended secondary splits fail-close all 6 disputed Natal Tứ Hóa slots
+    // with distinct gatingReason ('EXTENDED_SECONDARY_SPLIT_GATED' vs 'B3_D3_DISPUTED_SLOT') and emit D3_DISPUTED_STEM_SLOTS_PRESERVED.
+    for (const [label, birthInput, expectedStem] of [
+        ['Mau-1988', { day: 15, month: 6, year: 1988, hour: 8, gender: 1 }, 'Mậu'],
+        ['Quy-1993', { day: 15, month: 6, year: 1993, hour: 8, gender: -1 }, 'Quý'],
+    ]) {
+        const env = buildSharedTemporalIntelligenceEnvelope(birthInput, BASE_VIEW, { authority: LIVE_AUTHORITY });
+        assert.equal(env.ok, true, `${label}: envelope ok`);
+        const summary = env.temporalAssessment.natalBaseline.natalTuHoaSummary;
+        assert.equal(summary.unanimousSlotCount, 3, `${label}: 3/4 unanimous slots`);
+        assert.equal(summary.disputedSlotCount, 1, `${label}: 1/4 disputed slot`);
+        const khoa = summary.slots.find((s) => s.hoaSlot === 'hoa_khoa');
+        assert.equal(khoa.stemName, expectedStem);
+        assert.equal(khoa.b3Unanimous, true);
+        assert.equal(khoa.extendedSecondaryDisputed, true);
+        assert.equal(khoa.status, 'UNRESOLVED_OR_GATED');
+        assert.equal(khoa.gatingReason, 'EXTENDED_SECONDARY_SPLIT_GATED');
+        assert.equal(khoa.carrierStarId, null);
+        assert.equal(khoa.branchId, null);
+        assert.equal(khoa.branchName, null);
+        assert.equal(khoa.natalFunctionId, null);
+        const disputeDisc = env.temporalAssessment.countervailingEvidence.find(
+            (e) => e.disclosureId === 'D3_DISPUTED_STEM_SLOTS_PRESERVED',
+        );
+        assert.ok(disputeDisc, `${label}: D3_DISPUTED_STEM_SLOTS_PRESERVED emitted`);
+        assert.equal(disputeDisc.disputedSlotCount, 1);
+        assert.equal(disputeDisc.winner, null);
+        assert.equal(disputeDisc.netting, false);
+        assert.deepEqual(datedEventProblems(env), []);
+    }
+    const canhEnv = buildSharedTemporalIntelligenceEnvelope(BASE_BIRTH, BASE_VIEW, { authority: LIVE_AUTHORITY });
+    const canhKhoa = canhEnv.temporalAssessment.natalBaseline.natalTuHoaSummary.slots.find((s) => s.hoaSlot === 'hoa_khoa');
+    assert.equal(canhKhoa.status, 'UNRESOLVED_OR_GATED');
+    assert.equal(canhKhoa.gatingReason, 'B3_D3_DISPUTED_SLOT');
+
+    // Bug 2a: Birth-side E-4b divergence (birth 2025-02-01 + view 2026-06-15) emits both
+    // E4B_TET_VS_LAP_XUAN_SENSITIVITY and E4B_TET_VS_LAP_XUAN_DIVERGENCE matching public surface hold.
+    const birthE4bInput = { day: 1, month: 2, year: 2025, hour: 8, gender: 1 };
+    const viewMid2026 = { date: { day: 15, month: 6, year: 2026 }, timezone: 'Asia/Ho_Chi_Minh' };
+    const birthE4bEnv = buildSharedTemporalIntelligenceEnvelope(birthE4bInput, viewMid2026, { authority: LIVE_AUTHORITY });
+    assert.equal(birthE4bEnv.ok, true);
+    assert.equal(birthE4bEnv.calendarGuard.e4bTetVsLapXuan.birth.divergesOrUncertain, true);
+    assert.equal(birthE4bEnv.calendarGuard.e4bTetVsLapXuan.birth.windowStatus, 'POST_TET_PRE_LAP_XUAN');
+    assert.equal(birthE4bEnv.calendarGuard.e4bTetVsLapXuan.view.divergesOrUncertain, false);
+    const e4bCond = birthE4bEnv.temporalAssessment.changedStructuralConditions.find(
+        (c) => c.conditionId === 'E4B_TET_VS_LAP_XUAN_SENSITIVITY',
+    );
+    assert.ok(e4bCond, 'birth-side E-4b must emit E4B_TET_VS_LAP_XUAN_SENSITIVITY');
+    assert.equal(e4bCond.windowStatus, 'POST_TET_PRE_LAP_XUAN');
+    assert.deepEqual(e4bCond.affectedSides, ['BIRTH']);
+    const e4bCounter = birthE4bEnv.temporalAssessment.countervailingEvidence.find(
+        (e) => e.disclosureId === 'E4B_TET_VS_LAP_XUAN_DIVERGENCE',
+    );
+    assert.ok(e4bCounter, 'birth-side E-4b must emit E4B_TET_VS_LAP_XUAN_DIVERGENCE');
+    assert.equal(e4bCounter.windowStatus, 'POST_TET_PRE_LAP_XUAN');
+    assert.deepEqual(e4bCounter.affectedSides, ['BIRTH']);
+    assert.equal(e4bCounter.winner, null);
+    assert.equal(e4bCounter.netting, false);
+    assert.ok(birthE4bEnv.temporalAssessment.publicSurfaceBoundary.reasonCodes.includes('E4B_TET_VS_LAP_XUAN_HOLD'));
+    assert.deepEqual(datedEventProblems(birthE4bEnv), []);
+
+    // Bug 2b: Both birth-side and view-side E-4b divergence
+    const bothSidesE4b = buildSharedTemporalIntelligenceEnvelope(
+        birthE4bInput,
+        { date: { day: 16, month: 2, year: 2026 }, timezone: 'Asia/Ho_Chi_Minh' },
+        { authority: LIVE_AUTHORITY },
+    );
+    const cond = bothSidesE4b.temporalAssessment.changedStructuralConditions.find(
+        (c) => c.conditionId === 'E4B_TET_VS_LAP_XUAN_SENSITIVITY',
+    );
+    assert.ok(cond);
+    assert.deepEqual(cond.affectedSides, ['BIRTH', 'VIEW']);
+    assert.equal(cond.birthWindowStatus, 'POST_TET_PRE_LAP_XUAN');
+    assert.equal(cond.viewWindowStatus, 'PRE_TET_POST_LAP_XUAN');
+    assert.equal(bothSidesE4b.temporalAssessment.governance.winner, null);
+    assert.equal(bothSidesE4b.temporalAssessment.governance.scoring, 'NONE');
+    assert.equal(bothSidesE4b.temporalAssessment.governance.netting, false);
+    assert.deepEqual(datedEventProblems(bothSidesE4b), []);
 });

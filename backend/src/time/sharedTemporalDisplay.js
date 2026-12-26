@@ -746,7 +746,14 @@ function hasD3TuHoaAbAuthority(authority) {
     if (!report || report.adopted !== true || report.simulated !== false) return false;
     if (report.mode !== 'OWNER_ADOPTION' && report.mode !== COMBINED_AUTHORITY_MODE) return false;
     try {
-        return activeDecisions(authority).has(DK.OD_D3_TUHOA_AB);
+        const lanes = decisionLanes(authority);
+        const active = activeDecisions(authority);
+        return Boolean(
+            lanes
+            && active
+            && active.has(DK.OD_D3_TUHOA_AB)
+            && lanes[DK.OD_D3_TUHOA_AB] === DECISION_LANES.V2,
+        );
     } catch {
         return false;
     }
@@ -1397,8 +1404,9 @@ function buildNatalTuHoaSummaryForAssessment(chart, lunar, hasD3Authority) {
     const slots = NATAL_HOA_SLOTS.map((hoaSlot) => {
         const isB3Disputed = B3_D3_DISPUTED_CELLS.has(`${stemName}:${hoaSlot}`);
         const isExtendedSplit = B3_EXTENDED_SECONDARY_SPLIT_CELLS.has(`${stemName}:${hoaSlot}`);
+        const isGated = isB3Disputed || isExtendedSplit;
         const found = hoaStarBySlot.get(hoaSlot) ?? null;
-        const carrierStarId = !isB3Disputed ? (found?.star?.association?.sourceStarId ?? null) : null;
+        const carrierStarId = !isGated ? (found?.star?.association?.sourceStarId ?? null) : null;
         return {
             timing: 'NATAL',
             stemIndex,
@@ -1406,14 +1414,14 @@ function buildNatalTuHoaSummaryForAssessment(chart, lunar, hasD3Authority) {
             hoaSlot,
             b3Unanimous: !isB3Disputed,
             extendedSecondaryDisputed: isExtendedSplit,
-            status: isB3Disputed ? 'UNRESOLVED_OR_GATED' : 'B3_UNANIMOUS_NATAL_DETERMINATE',
+            status: isGated ? 'UNRESOLVED_OR_GATED' : 'B3_UNANIMOUS_NATAL_DETERMINATE',
             carrierStarId,
-            branchId: !isB3Disputed ? (found?.palace?.branchId ?? null) : null,
-            branchName: !isB3Disputed && found?.palace ? DIA_CHI[found.palace.branchId] : null,
-            natalFunctionId: !isB3Disputed ? (found?.palace?.functionId ?? null) : null,
+            branchId: !isGated ? (found?.palace?.branchId ?? null) : null,
+            branchName: !isGated && found?.palace ? DIA_CHI[found.palace.branchId] : null,
+            natalFunctionId: !isGated ? (found?.palace?.functionId ?? null) : null,
             gatingReason: isB3Disputed
                 ? 'B3_D3_DISPUTED_SLOT'
-                : (isExtendedSplit ? 'EXTENDED_SECONDARY_SPLIT_DISCLOSED' : null),
+                : (isExtendedSplit ? 'EXTENDED_SECONDARY_SPLIT_GATED' : null),
         };
     });
 
@@ -1662,11 +1670,21 @@ export function buildSharedTemporalIntelligenceEnvelope(rawBirthInput, rawViewRe
                 resolution: 'UNRESOLVED',
             });
         }
-        if (display.calendarGuard?.e4bTetVsLapXuan?.view?.divergesOrUncertain) {
+        const e4bBirth = display.calendarGuard?.e4bTetVsLapXuan?.birth;
+        const e4bView = display.calendarGuard?.e4bTetVsLapXuan?.view;
+        const e4bBirthDiverges = Boolean(e4bBirth?.divergesOrUncertain);
+        const e4bViewDiverges = Boolean(e4bView?.divergesOrUncertain);
+        if (e4bBirthDiverges || e4bViewDiverges) {
             changedStructuralConditions.push({
                 conditionId: 'E4B_TET_VS_LAP_XUAN_SENSITIVITY',
                 layer: 'CALENDAR',
-                windowStatus: display.calendarGuard.e4bTetVsLapXuan.view.windowStatus,
+                affectedSides: [
+                    ...(e4bBirthDiverges ? ['BIRTH'] : []),
+                    ...(e4bViewDiverges ? ['VIEW'] : []),
+                ],
+                windowStatus: e4bViewDiverges ? e4bView.windowStatus : e4bBirth.windowStatus,
+                birthWindowStatus: e4bBirth?.windowStatus ?? null,
+                viewWindowStatus: e4bView?.windowStatus ?? null,
                 resolution: 'DISCLOSED_TET_CONVENTION_ONLY',
             });
         }
@@ -1790,12 +1808,24 @@ export function buildSharedTemporalIntelligenceEnvelope(rawBirthInput, rawViewRe
             winner: null,
         });
     }
-    if (display.calendarGuard?.e4bTetVsLapXuan?.view?.divergesOrUncertain) {
+    const e4bBirthCountervailing = display.calendarGuard?.e4bTetVsLapXuan?.birth;
+    const e4bViewCountervailing = display.calendarGuard?.e4bTetVsLapXuan?.view;
+    const e4bBirthCountervailingDiverges = Boolean(e4bBirthCountervailing?.divergesOrUncertain);
+    const e4bViewCountervailingDiverges = Boolean(e4bViewCountervailing?.divergesOrUncertain);
+    if (e4bBirthCountervailingDiverges || e4bViewCountervailingDiverges) {
         countervailingEvidence.push({
             disclosureId: 'E4B_TET_VS_LAP_XUAN_DIVERGENCE',
             category: 'CALENDAR_YEAR_BOUNDARY_CONFLICT',
             status: 'DISCLOSED_OPEN',
-            windowStatus: display.calendarGuard.e4bTetVsLapXuan.view.windowStatus,
+            affectedSides: [
+                ...(e4bBirthCountervailingDiverges ? ['BIRTH'] : []),
+                ...(e4bViewCountervailingDiverges ? ['VIEW'] : []),
+            ],
+            windowStatus: e4bViewCountervailingDiverges
+                ? e4bViewCountervailing.windowStatus
+                : e4bBirthCountervailing.windowStatus,
+            birthWindowStatus: e4bBirthCountervailing?.windowStatus ?? null,
+            viewWindowStatus: e4bViewCountervailing?.windowStatus ?? null,
             bothSidesKept: true,
             netting: false,
             winner: null,

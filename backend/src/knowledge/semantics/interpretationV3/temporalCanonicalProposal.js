@@ -78,7 +78,11 @@ export function buildTemporalCanonicalBinding(handle, request) {
     const operand = (kind, layer, value) => ({ kind, layer, contextId: context.contextId, periodId: context.periodIdentity.id, value });
     return freeze({ schemaVersion: 'b3.temporal-canonical-binding/1', unitId: proposal.unitId, identity,
         availability: available ? 'AVAILABLE' : 'NOT_EVALUABLE', calculationStatus: context.calculationStatus,
-        reasonCodes: [...context.reasonCodes, ...(!natalReady ? ['NATAL_CALENDAR_BOUNDARY_UNCERTAIN'] : []), ...(!Number.isInteger(context.periodIdentity.viewingLunarYear) ? ['MISSING_VIEW_LUNAR_YEAR_IDENTITY'] : [])], operands: available ? [operand('PERIOD_POINTER_BRANCH', 'LUU_THAI_TUE_POINTER', context.physicalBranch.index),
+        reasonCodes: [
+            ...context.reasonCodes.filter((c) => c !== 'NATAL_CALENDAR_BOUNDARY_UNCERTAIN'),
+            ...(!natalReady || context.reasonCodes.includes('NATAL_CALENDAR_BOUNDARY_UNCERTAIN') ? ['NATAL_CALENDAR_BOUNDARY_UNCERTAIN'] : []),
+            ...(!Number.isInteger(context.periodIdentity.viewingLunarYear) ? ['MISSING_VIEW_LUNAR_YEAR_IDENTITY'] : []),
+        ], operands: available ? [operand('PERIOD_POINTER_BRANCH', 'LUU_THAI_TUE_POINTER', context.physicalBranch.index),
             operand('NATAL_MENH_BRANCH', 'NATAL', facts.menhBranch)] : [],
         physicalBranch: context.physicalBranch, natalFunctionMapping: context.natalFunctionMapping,
         sourceEvidenceVerified: context.provenance.sourceEvidenceVerified, executionAuthorization: 'NONE', interpretation: null, publication: 'WITHHELD', method: 'NONE' });

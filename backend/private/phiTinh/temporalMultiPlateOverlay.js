@@ -53,6 +53,7 @@ import {
   YEAR_UNCERTAIN_REASON,
   classifyViewDate,
 } from '../../src/time/calendarEvidence.js';
+import { classifyTetVsLapXuanWindow } from '../../src/time/sharedTemporalDisplay.js';
 import { LOCAL_PROFILE, castLocalChart, chartDigestLocal as chartDigest } from './chartDigestLocal.js';
 import {
   MULTI_PLATE_SCHOOL_IDS,
@@ -168,7 +169,6 @@ const SPOOF_KEYS = new Set([
 const ALLOWED_OVERLAY_OPTION_KEYS = new Set([
   'authority',
   'nominalAge',
-  'allowLateTySingleChartOverride',
 ]);
 
 const SMALL_SNAPSHOT_LIMITS = Object.freeze({
@@ -239,6 +239,15 @@ function nextCivilDate({ year, month, day }) {
   if (day < maxDay) return { year, month, day: day + 1 };
   if (month < 12) return { year, month: month + 1, day: 1 };
   return { year: year + 1, month: 1, day: 1 };
+}
+
+function prevCivilDate({ year, month, day }) {
+  if (day > 1) return { year, month, day: day - 1 };
+  if (month > 1) {
+    const prevMonth = month - 1;
+    return { year, month: prevMonth, day: daysInGregorianMonth(year, prevMonth) };
+  }
+  return { year: year - 1, month: 12, day: 31 };
 }
 
 function parseIsoTuple(iso) {
@@ -341,6 +350,10 @@ function scanUnsafeOrSpoof(
         }
         continue;
       }
+      if (key === 'allowLateTySingleChartOverride') {
+        unsafeReason = 'LATE_TY_OVERRIDE_FORBIDDEN';
+        return;
+      }
       if (SPOOF_KEYS.has(key)) {
         spoofFound.push(key);
       }
@@ -432,6 +445,28 @@ function extractBirthInputShape(rawBirth) {
   return rawBirth;
 }
 
+const OPTIONAL_BIRTH_BOOL_FLAGS = Object.freeze([
+  'hourUnknown',
+  'canhGioBoundary',
+  'hourBoundaryUncertain',
+  'canhGioBoundaryUncertainty',
+]);
+
+function hasValidOptionalBirthMeta(obj) {
+  if (!isPlainRecord(obj)) return true;
+  if (Object.hasOwn(obj, 'minute') && obj.minute !== undefined) {
+    if (!Number.isSafeInteger(obj.minute) || obj.minute < 0 || obj.minute > 59) {
+      return false;
+    }
+  }
+  for (const flag of OPTIONAL_BIRTH_BOOL_FLAGS) {
+    if (Object.hasOwn(obj, flag) && obj[flag] !== undefined && typeof obj[flag] !== 'boolean') {
+      return false;
+    }
+  }
+  return true;
+}
+
 /**
  * Evaluates calendar and hour boundary uncertainty degradation for birth input and optional view date.
  * Covers:
@@ -502,7 +537,8 @@ export function evaluateHourAndCalendarUncertaintyDegradation(rawBirthInput, raw
   }
 
   const birthSnap = snapshotData(rawBirthInput, CHART_SNAPSHOT_LIMITS);
-  const birthObj = birthSnap.ok ? extractBirthInputShape(birthSnap.value) : null;
+  const rawBirthObj = birthSnap.ok && isPlainRecord(birthSnap.value) ? birthSnap.value : null;
+  const birthObj = rawBirthObj ? extractBirthInputShape(rawBirthObj) : null;
   if (!birthObj || !isPlainRecord(birthObj)) {
     return deepFreeze({
       ...TEMPORAL_MULTIPLATE_GOVERNANCE_LOCKS,
@@ -537,6 +573,10 @@ export function evaluateHourAndCalendarUncertaintyDegradation(rawBirthInput, raw
     to: parseIsoTuple(B3_SUPPORTED_RANGE.to),
   };
 
+  const cloneCalendar = isPlainRecord(rawBirthObj.calendar) ? rawBirthObj.calendar : null;
+  const cloneCalendarLunarYearUncertain = cloneCalendar?.lunarYearUncertain === true;
+  const cloneCalendarBoundaryUncertain = cloneCalendar?.certainty === B3_CERTAINTY.BOUNDARY_UNCERTAIN;
+
   if (!birthConv.ok) {
     blocked = true;
     canSelectSingleChart = false;
@@ -545,16 +585,17 @@ export function evaluateHourAndCalendarUncertaintyDegradation(rawBirthInput, raw
     );
     affectedLayers.push('NATAL', 'DAI_VAN', 'LUU_NIEN', 'TIEU_VAN');
   } else {
-    if (birthYearUncertain || birthViewEvidence?.evidence === 'UNRESOLVED') {
+    if (birthYearUncertain || birthViewEvidence?.evidence === 'UNRESOLVED' || cloneCalendarLunarYearUncertain) {
       unresolved = true;
       canSelectSingleChart = false;
       reasonCodes.push(YEAR_UNCERTAIN_REASON);
       affectedLayers.push('NATAL', 'DAI_VAN', 'LUU_NIEN', 'TIEU_VAN');
-    } else if (birthConv.calendar.certainty === B3_CERTAINTY.BOUNDARY_UNCERTAIN) {
+    } else if (birthConv.calendar.certainty === B3_CERTAINTY.BOUNDARY_UNCERTAIN || cloneCalendarBoundaryUncertain) {
       unresolved = true;
       canSelectSingleChart = false;
       reasonCodes.push('CALENDAR_MONTH_OR_DAY_BOUNDARY_UNCERTAIN');
       if (birthConv.calendar.reason) reasonCodes.push(birthConv.calendar.reason);
+      else if (typeof cloneCalendar?.reason === 'string' && cloneCalendar.reason) reasonCodes.push(cloneCalendar.reason);
       affectedLayers.push('NATAL', 'DAI_VAN', 'LUU_NIEN', 'TIEU_VAN');
     }
   }
@@ -586,6 +627,7 @@ export function evaluateHourAndCalendarUncertaintyDegradation(rawBirthInput, raw
       reasonCodes.push('LEAP_MONTH_DAY15_SPLIT_CONFLICT');
       affectedLayers.push('NATAL', 'DAI_VAN');
       unresolved = true;
+      canSelectSingleChart = false;
     } else {
       leapReasons.push('LEAP_MONTH_DAY16_PLUS_ROLLOVER_CONVENTION');
     }
@@ -601,23 +643,47 @@ export function evaluateHourAndCalendarUncertaintyDegradation(rawBirthInput, raw
     };
   }
 
-  // 3. Hour validation: HOUR_UNKNOWN, 23:00 late-Ty dual-candidate, +/-1 canh gio boundary
+  // 3. Hour validation: strict metadata types, HOUR_UNKNOWN, 23:00 late-Ty dual-candidate, +/-1 canh gio boundary
+  const optionalMetaValid =
+    hasValidOptionalBirthMeta(rawBirthObj)
+    && (birthObj === rawBirthObj || hasValidOptionalBirthMeta(birthObj));
   const rawHour = birthObj.hour;
-  const rawMinute = birthObj.minute;
+  const rawMinute = birthObj.minute !== undefined ? birthObj.minute : rawBirthObj.minute;
+  const hasHourUnknownFlag = rawBirthObj.hourUnknown === true || birthObj.hourUnknown === true;
+  const hasCanhGioBoundaryFlag = rawBirthObj.canhGioBoundary === true || birthObj.canhGioBoundary === true;
   const explicitBoundaryFlag =
-    birthObj.hourBoundaryUncertain === true || birthObj.canhGioBoundaryUncertainty === true;
-  const hourMissingOrInvalid =
-    rawHour === undefined
+    rawBirthObj.hourBoundaryUncertain === true
+    || rawBirthObj.canhGioBoundaryUncertainty === true
+    || birthObj.hourBoundaryUncertain === true
+    || birthObj.canhGioBoundaryUncertainty === true;
+  const hourMalformed =
+    rawHour !== undefined
+    && rawHour !== null
+    && rawHour !== 'UNKNOWN'
+    && (!Number.isSafeInteger(rawHour) || rawHour < 0 || rawHour > 23);
+  const hourMissingOrUnknown =
+    hasHourUnknownFlag
+    || rawHour === undefined
     || rawHour === null
-    || rawHour === 'UNKNOWN'
-    || !Number.isSafeInteger(rawHour)
-    || rawHour < 0
-    || rawHour > 23;
+    || rawHour === 'UNKNOWN';
 
   let hourBoundary;
   const dualCandidates = [];
 
-  if (hourMissingOrInvalid) {
+  if (!optionalMetaValid || hourMalformed) {
+    blocked = true;
+    canSelectSingleChart = false;
+    reasonCodes.push('INVALID_BIRTH_INPUT');
+    affectedLayers.push('NATAL', 'DAI_VAN', 'LUU_NIEN', 'TIEU_VAN');
+    hourBoundary = {
+      hourStatus: 'BLOCKED',
+      inputHour: Number.isSafeInteger(rawHour) ? rawHour : null,
+      hourBranchId: null,
+      hourBranchName: null,
+      dualCandidateRequired: false,
+      reasonCodes: ['INVALID_BIRTH_INPUT'],
+    };
+  } else if (hourMissingOrUnknown) {
     unresolved = true;
     canSelectSingleChart = false;
     reasonCodes.push('HOUR_UNKNOWN');
@@ -634,9 +700,12 @@ export function evaluateHourAndCalendarUncertaintyDegradation(rawBirthInput, raw
     const branchId = hourBranchIndex(rawHour);
     const branchName = DIA_CHI[branchId];
     const isLateTy = rawHour === 23;
+    const isInvalidCanhGioEvenHour = !isLateTy && hasCanhGioBoundaryFlag && !ODD_CANH_GIO_BOUNDARY_HOURS.has(rawHour);
     const isExactCanhGioEdge =
       !isLateTy
-      && (explicitBoundaryFlag
+      && !isInvalidCanhGioEvenHour
+      && (hasCanhGioBoundaryFlag
+        || explicitBoundaryFlag
         || (ODD_CANH_GIO_BOUNDARY_HOURS.has(rawHour) && rawMinute === 0));
 
     if (isLateTy) {
@@ -671,19 +740,39 @@ export function evaluateHourAndCalendarUncertaintyDegradation(rawBirthInput, raw
         dualCandidateRequired: true,
         reasonCodes: ['HOUR_LATE_TY_23_DAY_BOUNDARY_SPLIT'],
       };
+    } else if (isInvalidCanhGioEvenHour) {
+      blocked = true;
+      canSelectSingleChart = false;
+      reasonCodes.push('INVALID_CANH_GIO_BOUNDARY_HOUR');
+      affectedLayers.push('NATAL', 'DAI_VAN', 'LUU_NIEN', 'TIEU_VAN');
+      hourBoundary = {
+        hourStatus: 'BLOCKED',
+        inputHour: rawHour,
+        hourBranchId: branchId,
+        hourBranchName: branchName,
+        dualCandidateRequired: false,
+        reasonCodes: ['INVALID_CANH_GIO_BOUNDARY_HOUR'],
+      };
     } else if (isExactCanhGioEdge) {
       unresolved = true;
       canSelectSingleChart = false;
-      reasonCodes.push('HOUR_CANH_GIO_BOUNDARY_UNCERTAIN');
+      const canhGioReason = hasCanhGioBoundaryFlag
+        ? 'DUAL_CANDIDATE_CANH_GIO_BOUNDARY'
+        : 'HOUR_CANH_GIO_BOUNDARY_UNCERTAIN';
+      reasonCodes.push(canhGioReason);
       affectedLayers.push('NATAL', 'DAI_VAN', 'LUU_NIEN', 'TIEU_VAN');
       // At 01:00 (Suu start), the lower candidate on the same civilDate is early-Ty (hour 0), not late-Ty (hour 23).
+      // At 00:00 (early-Ty with explicit boundary uncertainty), the lower canh gio (22:00 Hoi) belongs to prevCivilDate(birthDate).
       const prevHour = rawHour === 1 ? 0 : (rawHour + 22) % 24;
       const prevBranchId = hourBranchIndex(prevHour);
+      const lowerCivilDate = isValidCivilDateObj(birthDate)
+        ? (rawHour === 0 ? prevCivilDate(birthDate) : { ...birthDate })
+        : null;
       dualCandidates.push(
         {
           candidateId: 'CANH_GIO_LOWER_CANDIDATE',
           convention: 'canhGio:minusOneBranch',
-          civilDate: isValidCivilDateObj(birthDate) ? { ...birthDate } : null,
+          civilDate: lowerCivilDate,
           hour: prevHour,
           hourBranchId: prevBranchId,
           hourBranchName: DIA_CHI[prevBranchId],
@@ -703,7 +792,7 @@ export function evaluateHourAndCalendarUncertaintyDegradation(rawBirthInput, raw
         hourBranchId: branchId,
         hourBranchName: branchName,
         dualCandidateRequired: true,
-        reasonCodes: ['HOUR_CANH_GIO_BOUNDARY_UNCERTAIN'],
+        reasonCodes: [canhGioReason],
       };
     } else {
       hourBoundary = {
@@ -761,26 +850,13 @@ export function evaluateHourAndCalendarUncertaintyDegradation(rawBirthInput, raw
         affectedLayers.push('DAI_VAN', 'LUU_NIEN', 'TIEU_VAN');
       }
 
-      // E-4b Tet vs Lap Xuan divergence window covers BOTH symmetric sides:
-      // 1) Pre-Tet, post-Lap-Xuan (Feb 4..Tet, lunarYear < civil year, e.g. 2026-02-16)
-      // 2) Post-Tet, pre-Lap-Xuan (Jan/Feb 1..3 when lunarYear === civil year, e.g. 2025-01-29..02-03)
-      const isPreTetPostLapXuan = Boolean(
-        viewConv.ok
-          && viewDate.month === 2
-          && viewDate.day >= 4
-          && viewConv.lunar.lunarYear < viewDate.year,
-      );
-      const isPostTetPreLapXuan = Boolean(
-        viewConv.ok
-          && (viewDate.month === 1 || (viewDate.month === 2 && viewDate.day < 4))
-          && viewConv.lunar.lunarYear === viewDate.year,
-      );
-      const tetVsLapXuanDivergenceWindow = isPreTetPostLapXuan || isPostTetPreLapXuan;
-      const tetVsLapXuanDivergenceSide = isPreTetPostLapXuan
-        ? 'PRE_TET_POST_LAP_XUAN'
-        : isPostTetPreLapXuan
-          ? 'POST_TET_PRE_LAP_XUAN'
-          : null;
+      // Conservative E-4b Tet vs Lap Xuan divergence classifier matching sharedTemporalDisplay.js:308-345.
+      // Never hardcodes Feb 4: Feb 3..5 is always APPROXIMATE_SOLAR_TERM_WINDOW.
+      const viewE4b = viewConv.ok
+        ? classifyTetVsLapXuanWindow(viewDate, viewConv.lunar.lunarYear)
+        : null;
+      const tetVsLapXuanDivergenceWindow = viewE4b ? viewE4b.divergesOrUncertain : false;
+      const tetVsLapXuanDivergenceSide = viewE4b && viewE4b.divergesOrUncertain ? viewE4b.windowStatus : null;
 
       viewCalendar = {
         valid: viewConv.ok && !(birthConv.ok && compareCivilDates(viewDate, birthDate) < 0),
@@ -798,10 +874,16 @@ export function evaluateHourAndCalendarUncertaintyDegradation(rawBirthInput, raw
         futureDeltaTExtrapolated: viewEv.conventionReasons.includes(FUTURE_DELTA_T_REASON),
         tetVsLapXuanDivergenceWindow,
         tetVsLapXuanDivergenceSide,
+        tetVsLapXuanWindowStatus: viewE4b ? viewE4b.windowStatus : null,
+        tetVsLapXuanSolarTermBound: viewE4b ? viewE4b.solarTermBound : null,
         e4bGateStatus: 'OPEN_TET_CONVENTION_ONLY',
       };
     }
   }
+
+  const birthE4b = birthConv.ok
+    ? classifyTetVsLapXuanWindow(birthDate, birthConv.lunar.lunarYear)
+    : null;
 
   const degradationState = blocked ? 'BLOCKED' : unresolved ? 'UNRESOLVED' : 'CLEAR';
   const outcome = blocked ? 'BLOCKED' : unresolved ? 'UNRESOLVED' : 'EVALUATED_INERT_WITHHELD';
@@ -821,9 +903,20 @@ export function evaluateHourAndCalendarUncertaintyDegradation(rawBirthInput, raw
       valid: birthConv.ok,
       civilDate: isValidCivilDateObj(birthDate) ? birthDate : null,
       evidence: birthViewEvidence?.evidence ?? 'BLOCKED',
-      certainty: birthConv.ok ? birthConv.calendar.certainty : null,
-      lunarYearUncertain: birthYearUncertain,
-      reason: birthConv.ok ? birthConv.calendar.reason : birthConv.code,
+      certainty: birthConv.ok
+        ? (cloneCalendarBoundaryUncertain || cloneCalendarLunarYearUncertain
+          ? B3_CERTAINTY.BOUNDARY_UNCERTAIN
+          : birthConv.calendar.certainty)
+        : null,
+      lunarYearUncertain: birthYearUncertain || cloneCalendarLunarYearUncertain,
+      reason: birthConv.ok
+        ? (birthConv.calendar.reason ?? (typeof cloneCalendar?.reason === 'string' ? cloneCalendar.reason : null))
+        : birthConv.code,
+      tetVsLapXuanDivergenceWindow: birthE4b ? birthE4b.divergesOrUncertain : false,
+      tetVsLapXuanDivergenceSide: birthE4b && birthE4b.divergesOrUncertain ? birthE4b.windowStatus : null,
+      tetVsLapXuanWindowStatus: birthE4b ? birthE4b.windowStatus : null,
+      tetVsLapXuanSolarTermBound: birthE4b ? birthE4b.solarTermBound : null,
+      e4bGateStatus: 'OPEN_TET_CONVENTION_ONLY',
     },
     viewCalendar,
     hourBoundary,
@@ -1202,7 +1295,7 @@ function buildClosedOverlay(outcome, reasonCode, extra = {}) {
 
 function validateOverlayOptions(rawOptions) {
   if (rawOptions === undefined) {
-    return { ok: true, authority: null, nominalAge: undefined, allowLateTySingleChartOverride: false };
+    return { ok: true, authority: null, nominalAge: undefined };
   }
   const scan = scanUnsafeOrSpoof(rawOptions, { maxDepth: 6, allowAuthorityKey: true });
   if (!scan.ok) {
@@ -1225,14 +1318,7 @@ function validateOverlayOptions(rawOptions) {
   if (nominalAge !== undefined && (!Number.isSafeInteger(nominalAge) || nominalAge < 1 || nominalAge > 125)) {
     return { ok: false, reasonCode: 'INVALID_NOMINAL_AGE' };
   }
-  const allowLateTySingleChartOverride = rawOptions.allowLateTySingleChartOverride === true;
-  if (
-    Object.hasOwn(rawOptions, 'allowLateTySingleChartOverride')
-    && typeof rawOptions.allowLateTySingleChartOverride !== 'boolean'
-  ) {
-    return { ok: false, reasonCode: 'INVALID_OPTIONS' };
-  }
-  return { ok: true, authority, nominalAge, allowLateTySingleChartOverride };
+  return { ok: true, authority, nominalAge };
 }
 
 /**
@@ -1290,9 +1376,11 @@ export function evaluateMultiPlateTemporalOverlay(rawChartOrBirth, rawViewDate, 
     (code) =>
       code === YEAR_UNCERTAIN_REASON
       || code === 'CALENDAR_MONTH_OR_DAY_BOUNDARY_UNCERTAIN'
+      || code === 'LEAP_MONTH_DAY15_SPLIT_CONFLICT'
       || code === 'HOUR_UNKNOWN'
+      || code === 'DUAL_CANDIDATE_CANH_GIO_BOUNDARY'
       || code === 'HOUR_CANH_GIO_BOUNDARY_UNCERTAIN'
-      || (code === 'HOUR_LATE_TY_23_DAY_BOUNDARY_SPLIT' && !optRes.allowLateTySingleChartOverride),
+      || code === 'HOUR_LATE_TY_23_DAY_BOUNDARY_SPLIT',
   );
   if (hardUncertaintyReasons.length > 0) {
     return buildClosedOverlay('UNRESOLVED', hardUncertaintyReasons[0], {

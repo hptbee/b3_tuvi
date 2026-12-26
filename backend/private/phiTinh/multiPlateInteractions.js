@@ -24,7 +24,8 @@ import {
     getContextNatalRecord,
     opposite17,
 } from './temporalAndThreePlate.js';
-import { EXTENDED_TU_HOA_PROFILES } from './crossSchoolTuHoaMatrixExt.js';
+import { COMPLETE_CROSS_SCHOOL_PROFILE_IDS, EXTENDED_TU_HOA_PROFILES } from './crossSchoolTuHoaMatrixExt.js';
+import { classifyTetVsLapXuanWindow } from '../../src/time/sharedTemporalDisplay.js';
 
 function deepFreeze(value, seen = new WeakSet()) {
     if (value !== null && typeof value === 'object' && !seen.has(value)) {
@@ -164,12 +165,161 @@ const SMALL_SNAPSHOT_LIMITS = Object.freeze({
     truncate: false,
 });
 
+const ODD_CANH_GIO_BOUNDARY_HOURS = new Set([1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21]);
+const EXTENDED_SIX_DISPUTED_CELLS = Object.freeze([
+    'Mậu:hoa_khoa',
+    'Canh:hoa_khoa',
+    'Canh:hoa_ky',
+    'Tân:hoa_quyen',
+    'Nhâm:hoa_khoa',
+    'Quý:hoa_khoa',
+]);
+const UNCOVERED_REPRESENTATIVE_DISPUTED_CELLS = Object.freeze([
+    'Canh:hoa_ky',
+    'Quý:hoa_khoa',
+    'Tân:hoa_quyen',
+]);
+const UNCOVERED_REPRESENTATIVE_DISPUTED_SET = new Set(UNCOVERED_REPRESENTATIVE_DISPUTED_CELLS);
+
 const HOA_SLOT_TO_SHORT = Object.freeze({
     hoa_loc: 'LOC',
     hoa_quyen: 'QUYEN',
     hoa_khoa: 'KHOA',
     hoa_ky: 'KY',
 });
+
+const OPTIONAL_BIRTH_BOOL_FLAGS = Object.freeze([
+    'hourUnknown',
+    'canhGioBoundary',
+    'hourBoundaryUncertain',
+    'canhGioBoundaryUncertainty',
+]);
+
+function hasValidOptionalBirthMeta(obj) {
+    if (!isPlainRecord(obj)) return true;
+    if (Object.hasOwn(obj, 'minute') && obj.minute !== undefined) {
+        if (!Number.isSafeInteger(obj.minute) || obj.minute < 0 || obj.minute > 59) {
+            return false;
+        }
+    }
+    for (const flag of OPTIONAL_BIRTH_BOOL_FLAGS) {
+        if (Object.hasOwn(obj, flag) && obj[flag] !== undefined && typeof obj[flag] !== 'boolean') {
+            return false;
+        }
+    }
+    return true;
+}
+
+function checkBirthHourUncertainty(rawObj, inputObj) {
+    if (!hasValidOptionalBirthMeta(rawObj) || (inputObj !== rawObj && !hasValidOptionalBirthMeta(inputObj))) {
+        return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_BIRTH_INPUT' };
+    }
+    const hour = inputObj?.hour !== undefined ? inputObj.hour : rawObj?.hour;
+    if (hour !== undefined && hour !== null && (!Number.isSafeInteger(hour) || hour < 0 || hour > 23)) {
+        return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_BIRTH_INPUT' };
+    }
+    const rawMinute = inputObj?.minute !== undefined ? inputObj.minute : rawObj?.minute;
+    const hasHourUnknownFlag = rawObj?.hourUnknown === true || inputObj?.hourUnknown === true;
+    const hasCanhGioBoundaryFlag =
+        rawObj?.canhGioBoundary === true || inputObj?.canhGioBoundary === true;
+    const hasOtherBoundaryFlag =
+        rawObj?.hourBoundaryUncertain === true
+        || rawObj?.canhGioBoundaryUncertainty === true
+        || inputObj?.hourBoundaryUncertain === true
+        || inputObj?.canhGioBoundaryUncertainty === true;
+    if (hasHourUnknownFlag || hour === null || hour === undefined) {
+        return { ok: false, status: 'UNRESOLVED', reasonCode: 'HOUR_UNKNOWN' };
+    }
+    if (hour === 23 || rawObj?.hour === 23) {
+        return { ok: false, status: 'UNRESOLVED', reasonCode: 'DUAL_CANDIDATE_LATE_TY_BOUNDARY' };
+    }
+    if (hasCanhGioBoundaryFlag && !ODD_CANH_GIO_BOUNDARY_HOURS.has(hour)) {
+        return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_CANH_GIO_BOUNDARY_HOUR' };
+    }
+    if (
+        (hasCanhGioBoundaryFlag && ODD_CANH_GIO_BOUNDARY_HOURS.has(hour))
+        || hasOtherBoundaryFlag
+        || (ODD_CANH_GIO_BOUNDARY_HOURS.has(hour) && rawMinute === 0)
+    ) {
+        return { ok: false, status: 'UNRESOLVED', reasonCode: 'DUAL_CANDIDATE_CANH_GIO_BOUNDARY' };
+    }
+    return { ok: true };
+}
+
+function checkNatalLeapDay15Conflict(chart) {
+    if (chart?.lunar?.isLeapMonth === true && chart?.lunar?.lunarDay === 15) {
+        return { ok: false, status: 'UNRESOLVED', reasonCode: 'LEAP_MONTH_DAY15_SPLIT_CONFLICT' };
+    }
+    return { ok: true };
+}
+
+function buildExtendedDisputedSlotsDisclosure(stemsAndAnchors, palaceStems) {
+    const distinctCarriersByCell = {};
+    for (const cellKey of EXTENDED_SIX_DISPUTED_CELLS) {
+        const [stemName, slot] = cellKey.split(':');
+        const slotIdx = TU_HOA_SLOTS.indexOf(slot);
+        distinctCarriersByCell[cellKey] = uniqueSorted(
+            COMPLETE_CROSS_SCHOOL_PROFILE_IDS.map((pid) => EXTENDED_TU_HOA_PROFILES[pid].rows[stemName][slotIdx]),
+        );
+    }
+
+    const plateEntries = [
+        ['NATAL', stemsAndAnchors.natalStemName],
+        ['DAI_VAN', stemsAndAnchors.daiVanStemName],
+        ['LUU_NIEN', stemsAndAnchors.luuNienStemName],
+    ];
+    const activePlateDisputedHits = [];
+    for (const [plate, stemName] of plateEntries) {
+        for (const slot of TU_HOA_SLOTS) {
+            const cellKey = `${stemName}:${slot}`;
+            if (!Object.hasOwn(distinctCarriersByCell, cellKey)) continue;
+            activePlateDisputedHits.push({
+                plate,
+                stemName,
+                slot,
+                cellKey,
+                uncoveredByRepresentative4Schools: UNCOVERED_REPRESENTATIVE_DISPUTED_SET.has(cellKey),
+                distinctCompleteCarriers: distinctCarriersByCell[cellKey],
+            });
+        }
+    }
+
+    const palaceDisputedCells = uniqueSorted(
+        (palaceStems ?? []).flatMap((p) =>
+            TU_HOA_SLOTS
+                .map((slot) => `${p.stemName}:${slot}`)
+                .filter((cellKey) => Object.hasOwn(distinctCarriersByCell, cellKey)),
+        ),
+    );
+    const affectedActiveCells = uniqueSorted(activePlateDisputedHits.map((h) => h.cellKey));
+    const affectedUncoveredActiveCells = uniqueSorted(
+        activePlateDisputedHits
+            .filter((h) => h.uncoveredByRepresentative4Schools)
+            .map((h) => h.cellKey),
+    );
+
+    return {
+        allSixDisputedCells: [...EXTENDED_SIX_DISPUTED_CELLS],
+        uncoveredRepresentativeCells: [...UNCOVERED_REPRESENTATIVE_DISPUTED_CELLS],
+        activePlateStems: {
+            natal: stemsAndAnchors.natalStemName,
+            daiVan: stemsAndAnchors.daiVanStemName,
+            luuNien: stemsAndAnchors.luuNienStemName,
+        },
+        activePlateDisputedHits,
+        affectedActiveCells,
+        affectedUncoveredActiveCells,
+        palaceDisputedCells,
+        hasActivePlateDisputedSlot: activePlateDisputedHits.length > 0,
+        hasUncoveredActivePlateDisputedSlot: affectedUncoveredActiveCells.length > 0,
+        hasActiveCanhHoaKyDispute: affectedActiveCells.includes('Canh:hoa_ky'),
+        hasAnyPalaceCanhHoaKyDispute: palaceDisputedCells.includes('Canh:hoa_ky'),
+        hasAnyPalaceDisputedSlot: palaceDisputedCells.length > 0,
+        distinctCarriersByCell,
+        resolution: 'DISCLOSED_CROSS_SCHOOL_SPLIT',
+        winner: null,
+    };
+}
 
 function buildBlockedResult(reasonCode, extra = {}) {
     return deepFreeze({
@@ -186,13 +336,25 @@ function buildBlockedResult(reasonCode, extra = {}) {
     });
 }
 
-function scanForUnsafeOrSpoofKeys(rawValue, maxDepth = 12) {
+function scanForUnsafeOrSpoofKeys(rawValue, maxDepthOrOpts = 12) {
+    const opts = typeof maxDepthOrOpts === 'number'
+        ? { maxDepth: maxDepthOrOpts }
+        : (maxDepthOrOpts ?? {});
+    const maxDepth = opts.maxDepth ?? 12;
+    const maxNodes = opts.maxNodes ?? 4096;
+    const maxKeys = opts.maxKeys ?? 2048;
     const spoofFound = [];
     const seen = new WeakSet();
     let unsafeReason = null;
+    let visitedNodes = 0;
 
     const walk = (node, depth) => {
         if (unsafeReason !== null) return;
+        visitedNodes += 1;
+        if (visitedNodes > maxNodes) {
+            unsafeReason = 'INPUT_NODE_LIMIT_EXCEEDED';
+            return;
+        }
         if (depth > maxDepth) {
             unsafeReason = 'INPUT_DEPTH_EXCEEDED';
             return;
@@ -209,8 +371,37 @@ function scanForUnsafeOrSpoofKeys(rawValue, maxDepth = 12) {
         seen.add(node);
 
         if (Array.isArray(node)) {
+            if (Object.getPrototypeOf(node) !== Array.prototype) {
+                unsafeReason = 'NON_PLAIN_OBJECT_REJECTED';
+                return;
+            }
+            if (node.length > maxKeys) {
+                unsafeReason = 'INPUT_KEY_LIMIT_EXCEEDED';
+                return;
+            }
+            const own = Reflect.ownKeys(node);
+            if (own.length > maxKeys + 1) {
+                unsafeReason = 'INPUT_KEY_LIMIT_EXCEEDED';
+                return;
+            }
+            // Dense array check matching plainSnapshot.js & temporalMultiPlateOverlay.js:
+            // own keys must be '0'..'len-1' + 'length' with enumerable data descriptors (never invoke getters).
+            if (own.length !== node.length + 1 || own[node.length] !== 'length') {
+                unsafeReason = 'SPARSE_OR_EXTRA_ARRAY_PROPERTY_REJECTED';
+                return;
+            }
             for (let i = 0; i < node.length; i += 1) {
-                walk(node[i], depth + 1);
+                const key = own[i];
+                if (typeof key !== 'string' || key !== String(i)) {
+                    unsafeReason = 'SPARSE_OR_EXTRA_ARRAY_PROPERTY_REJECTED';
+                    return;
+                }
+                const desc = Object.getOwnPropertyDescriptor(node, key);
+                if (!desc || !desc.enumerable || !Object.hasOwn(desc, 'value')) {
+                    unsafeReason = 'ACCESSOR_OR_NON_ENUMERABLE_REJECTED';
+                    return;
+                }
+                walk(desc.value, depth + 1);
                 if (unsafeReason !== null) return;
             }
             return;
@@ -219,7 +410,12 @@ function scanForUnsafeOrSpoofKeys(rawValue, maxDepth = 12) {
             unsafeReason = 'NON_PLAIN_OBJECT_REJECTED';
             return;
         }
-        for (const key of Reflect.ownKeys(node)) {
+        const keys = Reflect.ownKeys(node);
+        if (keys.length > maxKeys) {
+            unsafeReason = 'INPUT_KEY_LIMIT_EXCEEDED';
+            return;
+        }
+        for (const key of keys) {
             if (typeof key !== 'string' || FORBIDDEN_POISON_KEYS.has(key)) {
                 unsafeReason = 'FORBIDDEN_KEY_REJECTED';
                 return;
@@ -227,6 +423,10 @@ function scanForUnsafeOrSpoofKeys(rawValue, maxDepth = 12) {
             const desc = Object.getOwnPropertyDescriptor(node, key);
             if (!desc || !desc.enumerable || !Object.hasOwn(desc, 'value')) {
                 unsafeReason = 'ACCESSOR_OR_NON_ENUMERABLE_REJECTED';
+                return;
+            }
+            if (key === 'allowLateTySingleChartOverride') {
+                unsafeReason = 'LATE_TY_OVERRIDE_FORBIDDEN';
                 return;
             }
             if (SPOOF_KEYS.has(key)) {
@@ -245,6 +445,20 @@ function scanForUnsafeOrSpoofKeys(rawValue, maxDepth = 12) {
         return { ok: false, reasonCode: 'SPOOF_KEY_REJECTED', spoofKeys: uniqueSorted(spoofFound) };
     }
     return { ok: true, spoofKeys: [] };
+}
+
+function checkNatalCalendarCertaintyFromBirth(birthInput, chart) {
+    const conv = convertB3({ year: birthInput.year, month: birthInput.month, day: birthInput.day });
+    if (
+        !conv.ok
+        || conv.calendar?.certainty !== 'COMPUTED'
+        || isB3LunarYearUncertain(birthInput)
+        || chart?.calendar?.certainty !== 'COMPUTED'
+        || chart?.calendar?.lunarYearUncertain === true
+    ) {
+        return { ok: false, reasonCode: 'NATAL_CALENDAR_UNCERTAIN' };
+    }
+    return { ok: true };
 }
 
 function extractBirthInputAndChart(rawChart, ctxHandle = undefined) {
@@ -272,6 +486,8 @@ function extractBirthInputAndChart(rawChart, ctxHandle = undefined) {
         ) {
             return { ok: false, reasonCode: 'NATAL_CALENDAR_UNCERTAIN' };
         }
+        const hourCheck = checkBirthHourUncertainty(data, data.input);
+        if (!hourCheck.ok) return hourCheck;
         const birthInput = {
             day: data.input.day,
             month: data.input.month,
@@ -290,6 +506,10 @@ function extractBirthInputAndChart(rawChart, ctxHandle = undefined) {
             if (cached.digest !== dataDigest) {
                 return { ok: false, reasonCode: 'CHART_INPUT_MISMATCH' };
             }
+            const calCheck = checkNatalCalendarCertaintyFromBirth(birthInput, cached.chart);
+            if (!calCheck.ok) return calCheck;
+            const leapCheck = checkNatalLeapDay15Conflict(cached.chart);
+            if (!leapCheck.ok) return leapCheck;
             return { ok: true, chart: cached.chart, birthInput: cached.input, digest: cached.digest };
         }
         let chart;
@@ -302,6 +522,8 @@ function extractBirthInputAndChart(rawChart, ctxHandle = undefined) {
         if (chart.calendar?.certainty !== 'COMPUTED' || chart.calendar?.lunarYearUncertain === true) {
             return { ok: false, reasonCode: 'NATAL_CALENDAR_UNCERTAIN' };
         }
+        const leapCheck = checkNatalLeapDay15Conflict(chart);
+        if (!leapCheck.ok) return leapCheck;
         try {
             const recastDigest = chartDigest(chart);
             if (dataDigest !== recastDigest) {
@@ -318,9 +540,13 @@ function extractBirthInputAndChart(rawChart, ctxHandle = undefined) {
         Number.isSafeInteger(data.day)
         && Number.isSafeInteger(data.month)
         && Number.isSafeInteger(data.year)
-        && Number.isSafeInteger(data.hour)
         && (data.gender === 1 || data.gender === -1)
     ) {
+        const hourCheck = checkBirthHourUncertainty(data, data);
+        if (!hourCheck.ok) return hourCheck;
+        if (!Number.isSafeInteger(data.hour)) {
+            return { ok: false, reasonCode: 'INVALID_CHART_INPUT' };
+        }
         const birthInput = {
             day: data.day,
             month: data.month,
@@ -330,6 +556,10 @@ function extractBirthInputAndChart(rawChart, ctxHandle = undefined) {
         };
         const cached = getContextNatalRecord(birthInput, ctxHandle);
         if (cached) {
+            const calCheck = checkNatalCalendarCertaintyFromBirth(birthInput, cached.chart);
+            if (!calCheck.ok) return calCheck;
+            const leapCheck = checkNatalLeapDay15Conflict(cached.chart);
+            if (!leapCheck.ok) return leapCheck;
             return { ok: true, chart: cached.chart, birthInput: cached.input, digest: cached.digest };
         }
         let cast;
@@ -345,6 +575,8 @@ function extractBirthInputAndChart(rawChart, ctxHandle = undefined) {
         if (chart.calendar?.certainty !== 'COMPUTED' || chart.calendar?.lunarYearUncertain === true) {
             return { ok: false, reasonCode: 'NATAL_CALENDAR_UNCERTAIN' };
         }
+        const leapCheck = checkNatalLeapDay15Conflict(chart);
+        if (!leapCheck.ok) return leapCheck;
         return { ok: true, chart, birthInput, digest: chartDigest(chart) };
     }
 
@@ -1048,6 +1280,7 @@ function evaluateMultiPlateCore(
     const chartRes = extractBirthInputAndChart(rawChart, ctxHandle);
     if (!chartRes.ok) {
         return buildBlockedResult(chartRes.reasonCode, {
+            ...(chartRes.status ? { status: chartRes.status } : {}),
             ...(chartRes.spoofKeys?.length ? { rejectedSpoofKeys: chartRes.spoofKeys } : {}),
         });
     }
@@ -1166,12 +1399,65 @@ function evaluateMultiPlateCore(
     }
 
     // Compute cross-school agreement summary without selecting any winner.
+    // Explicitly disclose DV1 vs DV4 branch divergence and extended 6-slot cross-school Tu Hoa disputes
+    // (including Tan:hoa_quyen, Quy:hoa_khoa, Canh:hoa_ky not spanned by the 4 representative school profiles).
+    const dv1VsDv4AgreeOnBranch =
+        Boolean(dvAtAge.dv1BranchId !== null && dvAtAge.dv1BranchId !== undefined && dvAtAge.dv4BranchId !== null)
+        && dvAtAge.dv1BranchId === dvAtAge.dv4BranchId;
+    const dv1VsDv4Diverges = !dv1VsDv4AgreeOnBranch;
+    const dv1VsDv4Disclosure = {
+        posture: 'DV-5_PARALLEL_NAMED_CANDIDATES',
+        activePlateAnchorConvention: 'DV4_IZTRO_MODERN_CANDIDATE',
+        dv1Status: dvAtAge.dv1Status ?? null,
+        dv1Reason: dvAtAge.dv1Reason ?? null,
+        dv1BranchId: dvAtAge.dv1BranchId ?? null,
+        dv1BranchName: dvAtAge.dv1BranchName ?? null,
+        dv1NatalFunctionId: dvAtAge.dv1NatalFunctionId ?? null,
+        dv1DecadeStem: null,
+        dv4BranchId: dvAtAge.dv4BranchId,
+        dv4BranchName: dvAtAge.dv4BranchName,
+        dv4NatalFunctionId: dvAtAge.dv4NatalFunctionId,
+        dv4DecadeStem: dvAtAge.dv4DecadeStem,
+        dv1VsDv4AgreeOnBranch,
+        dv1VsDv4Diverges,
+        resolution: 'UNRESOLVED',
+        winner: null,
+    };
+    const extendedDisputedSlotsDisclosure = buildExtendedDisputedSlotsDisclosure(
+        stemsAndAnchors,
+        palaceStemsRes.palaces,
+    );
+    const birthE4b = classifyTetVsLapXuanWindow(
+        { year: birthInput.year, month: birthInput.month, day: birthInput.day },
+        chart.lunar?.lunarYear,
+    );
+    const viewE4b = classifyTetVsLapXuanWindow(
+        viewDate,
+        stemsAndAnchors.luuNienLunarYear,
+    );
+    const e4bTetVsLapXuanDisclosure = {
+        convention: 'TET_LUNAR_NEW_YEAR_VS_LAP_XUAN',
+        birth: birthE4b,
+        view: viewE4b,
+        divergesOrUncertain: Boolean(birthE4b.divergesOrUncertain || viewE4b.divergesOrUncertain),
+        resolution: 'UNRESOLVED',
+        winner: null,
+    };
+
     const serialize = (val) => JSON.stringify(val);
     const kySignatures = new Set(MULTI_PLATE_SCHOOL_IDS.map((s) => serialize(bySchool[s].songKyOverlaps)));
     const locSignatures = new Set(MULTI_PLATE_SCHOOL_IDS.map((s) => serialize(bySchool[s].songLocOverlaps)));
     const chainSignatures = new Set(MULTI_PLATE_SCHOOL_IDS.map((s) => serialize(bySchool[s].tuHoaTriggerChains)));
     const locTuyKyTauSignatures = new Set(MULTI_PLATE_SCHOOL_IDS.map((s) => serialize(bySchool[s].locTuyKyTauOverlaps)));
     const locChuyenKySignatures = new Set(MULTI_PLATE_SCHOOL_IDS.map((s) => serialize(bySchool[s].locChuyenKyChains)));
+
+    const representativeSchoolsAgreement = {
+        songKy: kySignatures.size === 1,
+        songLoc: locSignatures.size === 1,
+        tuHoaTriggerChains: chainSignatures.size === 1,
+        locTuyKyTau: locTuyKyTauSignatures.size === 1,
+        locChuyenKy: locChuyenKySignatures.size === 1,
+    };
 
     const baseline = bySchool.NAM_PHAI;
 
@@ -1214,11 +1500,30 @@ function evaluateMultiPlateCore(
             schools: MULTI_PLATE_SCHOOL_IDS,
             winner: null,
             decisionOutcome: 'AI_NO_DECISION',
-            allSchoolsAgreeSongKy: kySignatures.size === 1,
-            allSchoolsAgreeSongLoc: locSignatures.size === 1,
-            allSchoolsAgreeTuHoaTriggerChains: chainSignatures.size === 1,
-            allSchoolsAgreeLocTuyKyTau: locTuyKyTauSignatures.size === 1,
-            allSchoolsAgreeLocChuyenKy: locChuyenKySignatures.size === 1,
+            allSchoolsAgreeSongKy:
+                representativeSchoolsAgreement.songKy
+                && !dv1VsDv4Diverges
+                && !extendedDisputedSlotsDisclosure.hasActiveCanhHoaKyDispute,
+            allSchoolsAgreeSongLoc:
+                representativeSchoolsAgreement.songLoc
+                && !dv1VsDv4Diverges,
+            allSchoolsAgreeTuHoaTriggerChains:
+                representativeSchoolsAgreement.tuHoaTriggerChains
+                && !dv1VsDv4Diverges
+                && !extendedDisputedSlotsDisclosure.hasActivePlateDisputedSlot
+                && !extendedDisputedSlotsDisclosure.hasAnyPalaceDisputedSlot,
+            allSchoolsAgreeLocTuyKyTau:
+                representativeSchoolsAgreement.locTuyKyTau
+                && !dv1VsDv4Diverges
+                && !extendedDisputedSlotsDisclosure.hasActiveCanhHoaKyDispute,
+            allSchoolsAgreeLocChuyenKy:
+                representativeSchoolsAgreement.locChuyenKy
+                && !dv1VsDv4Diverges
+                && !extendedDisputedSlotsDisclosure.hasAnyPalaceCanhHoaKyDispute,
+            representativeSchoolsAgreement,
+            dv1VsDv4Disclosure,
+            extendedDisputedSlotsDisclosure,
+            e4bTetVsLapXuanDisclosure,
             referenceLocTuyKyTauOverlaps: baseline.locTuyKyTauOverlaps,
             referenceLocChuyenKyChains: baseline.locChuyenKyChains,
             bySchool,

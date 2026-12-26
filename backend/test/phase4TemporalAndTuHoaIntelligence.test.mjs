@@ -33,7 +33,10 @@ import {
 import { datedEventProblems } from '../src/knowledge/semantics/interpretationV3/temporalEvaluation.js';
 import { RELEASED_SYNTHESIS_SCHEMA_ID } from '../src/knowledge/semantics/interpretationV3/temporalNatalOverlay.js';
 import { castLocalChart, chartDigest } from '../src/knowledge/semantics/interpretationV3/preview/evaluate.js';
-import { evaluateMultiPlateTemporalOverlay } from '../private/phiTinh/temporalMultiPlateOverlay.js';
+import {
+    evaluateHourAndCalendarUncertaintyDegradation,
+    evaluateMultiPlateTemporalOverlay,
+} from '../private/phiTinh/temporalMultiPlateOverlay.js';
 import {
     MULTI_PLATE_SCHOOL_IDS,
     evaluateMultiPlatePhiTinhInteractions,
@@ -607,4 +610,236 @@ test('6. Four-Layer Architecture isolation: backend/src never imports backend/pr
     const appReach = reachableFrom(path.join(srcDir, 'app.js'));
     assert.equal(serverReach.has(sharedDisplayPath), false);
     assert.equal(appReach.has(sharedDisplayPath), false);
+});
+
+test('7. P6B Bug 3, Bug 5 & Bug 6 regressions: Feb 3..5 Lap Xuan classifier, hour=0 prevCivilDate, leap-day-15 fail-close & multiPlateInteractions disclosures', () => {
+    // Bug 3: Conservative Feb 3..5 APPROXIMATE_SOLAR_TERM_WINDOW on BOTH birthCalendar & viewCalendar
+    // Fixes false negative 2021-02-03 (pre-Tet, actual Lap Xuan Feb 3) and false positive 1964-02-04 (pre-Tet, actual Lap Xuan Feb 5).
+    const fn2021 = evaluateHourAndCalendarUncertaintyDegradation(BIRTH_CANH_H8, { year: 2021, month: 2, day: 3 });
+    assert.equal(fn2021.viewCalendar.tetVsLapXuanDivergenceWindow, true);
+    assert.equal(fn2021.viewCalendar.tetVsLapXuanDivergenceSide, 'APPROXIMATE_SOLAR_TERM_WINDOW');
+    assert.equal(fn2021.viewCalendar.tetVsLapXuanWindowStatus, 'APPROXIMATE_SOLAR_TERM_WINDOW');
+
+    const fp1964 = evaluateHourAndCalendarUncertaintyDegradation(
+        { year: 1964, month: 2, day: 4, hour: 8, gender: 1 },
+        VIEW_2026_DATE,
+    );
+    assert.equal(fp1964.birthCalendar.tetVsLapXuanDivergenceWindow, true);
+    assert.equal(fp1964.birthCalendar.tetVsLapXuanDivergenceSide, 'APPROXIMATE_SOLAR_TERM_WINDOW');
+    assert.notEqual(fp1964.birthCalendar.tetVsLapXuanDivergenceSide, 'PRE_TET_POST_LAP_XUAN');
+
+    const birthPostTetPreLx = evaluateHourAndCalendarUncertaintyDegradation(
+        { year: 2025, month: 2, day: 1, hour: 8, gender: 1 },
+        VIEW_2026_DATE,
+    );
+    assert.equal(birthPostTetPreLx.birthCalendar.tetVsLapXuanDivergenceWindow, true);
+    assert.equal(birthPostTetPreLx.birthCalendar.tetVsLapXuanDivergenceSide, 'POST_TET_PRE_LAP_XUAN');
+    assert.equal(birthPostTetPreLx.viewCalendar.tetVsLapXuanDivergenceWindow, false);
+    assert.deepEqual(datedEventProblems(fn2021), []);
+    assert.deepEqual(datedEventProblems(fp1964), []);
+
+    // Bug 5a: rawHour === 0 with hourBoundaryUncertain: true uses prevCivilDate(birthDate) @ hour 22 (Hoi)
+    const h0Edge = evaluateHourAndCalendarUncertaintyDegradation(
+        { year: 1990, month: 3, day: 1, hour: 0, hourBoundaryUncertain: true, gender: 1 },
+        VIEW_2026_DATE,
+    );
+    assert.equal(h0Edge.degradationState, 'UNRESOLVED');
+    assert.equal(h0Edge.canSelectSingleChart, false);
+    const lowerCand = h0Edge.dualCandidates.find((c) => c.candidateId === 'CANH_GIO_LOWER_CANDIDATE');
+    assert.deepEqual(lowerCand.civilDate, { year: 1990, month: 2, day: 28 });
+    assert.equal(lowerCand.hour, 22);
+    assert.equal(lowerCand.hourBranchId, 12);
+
+    const h0NewYear = evaluateHourAndCalendarUncertaintyDegradation(
+        { year: 1990, month: 1, day: 1, hour: 0, hourBoundaryUncertain: true, gender: 1 },
+        VIEW_2026_DATE,
+    );
+    assert.deepEqual(
+        h0NewYear.dualCandidates.find((c) => c.candidateId === 'CANH_GIO_LOWER_CANDIDATE').civilDate,
+        { year: 1989, month: 12, day: 31 },
+    );
+
+    // Bug 5b: LEAP_MONTH_DAY15_SPLIT_CONFLICT sets canSelectSingleChart = false and fails closed in overlay
+    const leap15Birth = { year: 1990, month: 7, day: 7, hour: 8, gender: 1 };
+    const leap15Deg = evaluateHourAndCalendarUncertaintyDegradation(leap15Birth, VIEW_2026_DATE);
+    assert.equal(leap15Deg.degradationState, 'UNRESOLVED');
+    assert.equal(leap15Deg.canSelectSingleChart, false);
+    assert.ok(leap15Deg.reasonCodes.includes('LEAP_MONTH_DAY15_SPLIT_CONFLICT'));
+    const leap15Ov = evaluateMultiPlateTemporalOverlay(leap15Birth, VIEW_2026_DATE);
+    assert.equal(leap15Ov.outcome, 'UNRESOLVED');
+    assert.equal(leap15Ov.reasonCode, 'LEAP_MONTH_DAY15_SPLIT_CONFLICT');
+    assert.equal(leap15Ov.singleChartSelectionForbidden, true);
+    assert.equal(leap15Ov.layers, null);
+    assert.deepEqual(datedEventProblems(leap15Ov), []);
+
+    // Bug 6a: multiPlateInteractions fails closed with status: 'UNRESOLVED' on hour === 23, canhGioBoundary, and leap day 15
+    for (const [label, birthInput, expectedReason] of [
+        ['hour 23 raw', { ...BIRTH_CANH_H8, hour: 23 }, 'DUAL_CANDIDATE_LATE_TY_BOUNDARY'],
+        ['canhGioBoundary raw', { ...BIRTH_CANH_H8, hour: 7, canhGioBoundary: true }, 'DUAL_CANDIDATE_CANH_GIO_BOUNDARY'],
+        ['odd minute 0 raw', { ...BIRTH_CANH_H8, hour: 3, minute: 0 }, 'DUAL_CANDIDATE_CANH_GIO_BOUNDARY'],
+        ['leap day 15 raw', leap15Birth, 'LEAP_MONTH_DAY15_SPLIT_CONFLICT'],
+    ]) {
+        const res = evaluateMultiPlatePhiTinhInteractions(birthInput, { viewDate: VIEW_2026_DATE });
+        assert.equal(res.ok, false, `${label}: ok false`);
+        assert.equal(res.status, 'UNRESOLVED', `${label}: status UNRESOLVED`);
+        assert.equal(res.reasonCode, expectedReason, `${label}: reasonCode`);
+        assert.equal(res.winner, null);
+        assert.equal(res.netting, false);
+        assert.deepEqual(datedEventProblems(res), []);
+    }
+    const leap15Chart = castLocalChart(leap15Birth).normalizedChart;
+    const leap15ChartRes = evaluateMultiPlatePhiTinhInteractions(leap15Chart, { viewDate: VIEW_2026_DATE });
+    assert.equal(leap15ChartRes.ok, false);
+    assert.equal(leap15ChartRes.status, 'UNRESOLVED');
+    assert.equal(leap15ChartRes.reasonCode, 'LEAP_MONTH_DAY15_SPLIT_CONFLICT');
+    const evenCanhRawRes = evaluateMultiPlatePhiTinhInteractions(
+        { ...BIRTH_CANH_H8, hour: 8, canhGioBoundary: true },
+        { viewDate: VIEW_2026_DATE },
+    );
+    assert.equal(evenCanhRawRes.ok, false);
+    assert.equal(evenCanhRawRes.status, 'BLOCKED');
+    assert.equal(evenCanhRawRes.reasonCode, 'INVALID_CANH_GIO_BOUNDARY_HOUR');
+
+    // Bug 6b: dv1VsDv4Disclosure and extended 6-slot disputed disclosure (Tan:hoa_quyen, Quy:hoa_khoa, Canh:hoa_ky) in crossSchoolComparison
+    const mpCanh = evaluateMultiPlatePhiTinhInteractions(BIRTH_CANH_H8, { viewDate: VIEW_2026_DATE });
+    assert.equal(mpCanh.ok, true);
+    const cmp = mpCanh.crossSchoolComparison;
+    assert.equal(cmp.winner, null);
+    assert.equal(cmp.dv1VsDv4Disclosure.posture, 'DV-5_PARALLEL_NAMED_CANDIDATES');
+    assert.equal(cmp.dv1VsDv4Disclosure.dv1VsDv4Diverges, true);
+    assert.equal(cmp.dv1VsDv4Disclosure.dv1VsDv4AgreeOnBranch, false);
+    assert.equal(cmp.dv1VsDv4Disclosure.winner, null);
+    assert.deepEqual(cmp.extendedDisputedSlotsDisclosure.uncoveredRepresentativeCells, [
+        'Canh:hoa_ky',
+        'Quý:hoa_khoa',
+        'Tân:hoa_quyen',
+    ]);
+    assert.equal(cmp.extendedDisputedSlotsDisclosure.hasActiveCanhHoaKyDispute, true);
+    assert.equal(cmp.allSchoolsAgreeSongKy, false);
+    assert.equal(cmp.allSchoolsAgreeSongLoc, false);
+    assert.equal(cmp.allSchoolsAgreeTuHoaTriggerChains, false);
+    assert.equal(cmp.allSchoolsAgreeLocTuyKyTau, false);
+    assert.equal(cmp.allSchoolsAgreeLocChuyenKy, false);
+    assert.deepEqual(datedEventProblems(mpCanh), []);
+
+    // Security S1/S2/S4 regressions on temporalMultiPlateOverlay & multiPlateInteractions:
+    // S1: hourUnknown: true, odd/even canhGioBoundary: true, and BOUNDARY_UNCERTAIN / lunarYearUncertain chart clones
+    const baseChartH8 = castLocalChart(BIRTH_CANH_H8).normalizedChart;
+    const baseChartH7 = castLocalChart({ ...BIRTH_CANH_H8, hour: 7 }).normalizedChart;
+
+    for (const [label, payload] of [
+        ['raw hourUnknown', { ...BIRTH_CANH_H8, hourUnknown: true }],
+        ['chart clone hourUnknown', { ...baseChartH8, hourUnknown: true }],
+    ]) {
+        const deg = evaluateHourAndCalendarUncertaintyDegradation(payload, VIEW_2026_DATE);
+        assert.equal(deg.degradationState, 'UNRESOLVED', `${label}: deg UNRESOLVED`);
+        assert.equal(deg.canSelectSingleChart, false, `${label}: single chart forbidden`);
+        assert.ok(deg.reasonCodes.includes('HOUR_UNKNOWN'), `${label}: HOUR_UNKNOWN`);
+        const ov = evaluateMultiPlateTemporalOverlay(payload, VIEW_2026_DATE);
+        assert.equal(ov.outcome, 'UNRESOLVED', `${label}: overlay UNRESOLVED`);
+        assert.equal(ov.reasonCode, 'HOUR_UNKNOWN', `${label}: overlay reasonCode`);
+        assert.equal(ov.singleChartSelectionForbidden, true);
+        assert.equal(ov.layers, null);
+    }
+
+    for (const [label, payload] of [
+        ['raw odd canhGioBoundary', { ...BIRTH_CANH_H8, hour: 7, canhGioBoundary: true }],
+        ['chart clone odd canhGioBoundary', { ...baseChartH7, canhGioBoundary: true }],
+    ]) {
+        const deg = evaluateHourAndCalendarUncertaintyDegradation(payload, VIEW_2026_DATE);
+        assert.equal(deg.degradationState, 'UNRESOLVED', `${label}: deg UNRESOLVED`);
+        assert.equal(deg.canSelectSingleChart, false);
+        assert.ok(deg.reasonCodes.includes('DUAL_CANDIDATE_CANH_GIO_BOUNDARY'));
+        const ov = evaluateMultiPlateTemporalOverlay(payload, VIEW_2026_DATE);
+        assert.equal(ov.outcome, 'UNRESOLVED');
+        assert.equal(ov.reasonCode, 'DUAL_CANDIDATE_CANH_GIO_BOUNDARY');
+        assert.equal(ov.singleChartSelectionForbidden, true);
+        assert.equal(ov.layers, null);
+    }
+
+    for (const [label, payload] of [
+        ['raw even canhGioBoundary', { ...BIRTH_CANH_H8, hour: 8, canhGioBoundary: true }],
+        ['chart clone even canhGioBoundary', { ...baseChartH8, canhGioBoundary: true }],
+    ]) {
+        const deg = evaluateHourAndCalendarUncertaintyDegradation(payload, VIEW_2026_DATE);
+        assert.equal(deg.degradationState, 'BLOCKED', `${label}: deg BLOCKED`);
+        assert.equal(deg.canSelectSingleChart, false);
+        assert.ok(deg.reasonCodes.includes('INVALID_CANH_GIO_BOUNDARY_HOUR'));
+        const ov = evaluateMultiPlateTemporalOverlay(payload, VIEW_2026_DATE);
+        assert.equal(ov.ok, false);
+        assert.equal(ov.outcome, 'BLOCKED');
+        assert.equal(ov.reasonCode, 'INVALID_CANH_GIO_BOUNDARY_HOUR');
+        assert.equal(ov.layers, null);
+    }
+
+    const boundaryClone = {
+        ...baseChartH8,
+        calendar: { ...baseChartH8.calendar, certainty: 'BOUNDARY_UNCERTAIN', reason: 'CLONE_BOUNDARY_TEST' },
+    };
+    const boundaryCloneDeg = evaluateHourAndCalendarUncertaintyDegradation(boundaryClone, VIEW_2026_DATE);
+    assert.equal(boundaryCloneDeg.degradationState, 'UNRESOLVED');
+    assert.equal(boundaryCloneDeg.canSelectSingleChart, false);
+    assert.ok(boundaryCloneDeg.reasonCodes.includes('CALENDAR_MONTH_OR_DAY_BOUNDARY_UNCERTAIN'));
+    const boundaryCloneOv = evaluateMultiPlateTemporalOverlay(boundaryClone, VIEW_2026_DATE);
+    assert.equal(boundaryCloneOv.outcome, 'UNRESOLVED');
+    assert.equal(boundaryCloneOv.singleChartSelectionForbidden, true);
+    assert.equal(boundaryCloneOv.layers, null);
+
+    const lunarYearUncClone = {
+        ...baseChartH8,
+        calendar: { ...baseChartH8.calendar, lunarYearUncertain: true },
+    };
+    const lunarYearUncOv = evaluateMultiPlateTemporalOverlay(lunarYearUncClone, VIEW_2026_DATE);
+    assert.equal(lunarYearUncOv.outcome, 'UNRESOLVED');
+    assert.equal(lunarYearUncOv.singleChartSelectionForbidden, true);
+    assert.equal(lunarYearUncOv.layers, null);
+
+    // S2: ZERO allowLateTySingleChartOverride bypass in options, birth, or view
+    for (const [label, res] of [
+        [
+            'overlay option override',
+            evaluateMultiPlateTemporalOverlay({ ...BIRTH_CANH_H8, hour: 23 }, VIEW_2026_DATE, { allowLateTySingleChartOverride: true }),
+        ],
+        [
+            'overlay birth override',
+            evaluateMultiPlateTemporalOverlay({ ...BIRTH_CANH_H8, hour: 23, allowLateTySingleChartOverride: true }, VIEW_2026_DATE),
+        ],
+        [
+            'multiPlate birth override',
+            evaluateMultiPlatePhiTinhInteractions({ ...BIRTH_CANH_H8, hour: 23, allowLateTySingleChartOverride: true }, { viewDate: VIEW_2026_DATE }),
+        ],
+    ]) {
+        assert.equal(res.ok, false, `${label}: must fail closed`);
+        assert.equal(res.reasonCode, 'LATE_TY_OVERRIDE_FORBIDDEN', `${label}: LATE_TY_OVERRIDE_FORBIDDEN`);
+    }
+
+    // S4: Strict validation of optional minute and boolean boundary flags + Feb 3..5 disclosure in multiPlateInteractions
+    for (const badMeta of [
+        { minute: 'bad' },
+        { minute: 60 },
+        { minute: -1 },
+        { minute: 1.5 },
+        { hourUnknown: 'yes' },
+        { canhGioBoundary: 1 },
+        { hourBoundaryUncertain: 'true' },
+    ]) {
+        const badOv = evaluateMultiPlateTemporalOverlay({ ...BIRTH_CANH_H8, ...badMeta }, VIEW_2026_DATE);
+        assert.equal(badOv.ok, false);
+        assert.equal(badOv.outcome, 'BLOCKED');
+        assert.equal(badOv.reasonCode, 'INVALID_BIRTH_INPUT');
+        const badMp = evaluateMultiPlatePhiTinhInteractions({ ...BIRTH_CANH_H8, ...badMeta }, { viewDate: VIEW_2026_DATE });
+        assert.equal(badMp.ok, false);
+        assert.equal(badMp.status, 'BLOCKED');
+        assert.equal(badMp.reasonCode, 'INVALID_BIRTH_INPUT');
+    }
+
+    const feb3Mp = evaluateMultiPlatePhiTinhInteractions(
+        { year: 2021, month: 2, day: 3, hour: 8, gender: 1 },
+        { viewDate: VIEW_2026_DATE },
+    );
+    assert.equal(feb3Mp.ok, true);
+    assert.equal(feb3Mp.crossSchoolComparison.e4bTetVsLapXuanDisclosure.birth.windowStatus, 'APPROXIMATE_SOLAR_TERM_WINDOW');
+    assert.equal(feb3Mp.crossSchoolComparison.e4bTetVsLapXuanDisclosure.divergesOrUncertain, true);
+    assert.equal(feb3Mp.crossSchoolComparison.e4bTetVsLapXuanDisclosure.winner, null);
+    assert.deepEqual(datedEventProblems(feb3Mp), []);
 });

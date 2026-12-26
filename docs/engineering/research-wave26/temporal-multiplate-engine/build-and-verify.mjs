@@ -278,16 +278,20 @@ function buildAndVerifyArtifact() {
   assert.equal(canhGio0100Deg.dualCandidates[1].hour, 1);
   assert.equal(canhGio0100Deg.dualCandidates[1].hourBranchId, 2);
 
-  // 4d-bis. F5: Symmetric post-Tet pre-Feb-4 divergence window (2025-01-29..2025-02-03)
+  // 4d-bis. F5 / P6B Bug 3: Conservative Feb 3..5 APPROXIMATE_SOLAR_TERM_WINDOW + symmetric pre/post divergence
   const postTetPreLapXuanDeg = evaluateHourAndCalendarUncertaintyDegradation(birth1984, { year: 2025, month: 1, day: 30 });
-  const lapXuanExactDeg = evaluateHourAndCalendarUncertaintyDegradation(birth1984, { year: 2025, month: 2, day: 4 });
+  const lapXuanWindowDeg = evaluateHourAndCalendarUncertaintyDegradation(birth1984, { year: 2025, month: 2, day: 4 });
+  const postLapXuanClearDeg = evaluateHourAndCalendarUncertaintyDegradation(birth1984, { year: 2025, month: 2, day: 6 });
   assertCleanPayload(postTetPreLapXuanDeg, 'postTetPreLapXuanDeg');
-  assertCleanPayload(lapXuanExactDeg, 'lapXuanExactDeg');
+  assertCleanPayload(lapXuanWindowDeg, 'lapXuanWindowDeg');
+  assertCleanPayload(postLapXuanClearDeg, 'postLapXuanClearDeg');
   assert.equal(overlayPreTet.uncertaintyDegradation.viewCalendar.tetVsLapXuanDivergenceSide, 'PRE_TET_POST_LAP_XUAN');
   assert.equal(postTetPreLapXuanDeg.viewCalendar.tetVsLapXuanDivergenceWindow, true);
   assert.equal(postTetPreLapXuanDeg.viewCalendar.tetVsLapXuanDivergenceSide, 'POST_TET_PRE_LAP_XUAN');
-  assert.equal(lapXuanExactDeg.viewCalendar.tetVsLapXuanDivergenceWindow, false);
-  assert.equal(lapXuanExactDeg.viewCalendar.tetVsLapXuanDivergenceSide, null);
+  assert.equal(lapXuanWindowDeg.viewCalendar.tetVsLapXuanDivergenceWindow, true);
+  assert.equal(lapXuanWindowDeg.viewCalendar.tetVsLapXuanDivergenceSide, 'APPROXIMATE_SOLAR_TERM_WINDOW');
+  assert.equal(postLapXuanClearDeg.viewCalendar.tetVsLapXuanDivergenceWindow, false);
+  assert.equal(postLapXuanClearDeg.viewCalendar.tetVsLapXuanDivergenceSide, null);
 
   // 4d-ter. F4: Valid 12th-decade ages 121..cucNumber+119 resolve IN_RANGE with placed branches (1984 Cuc 6 -> 116..125)
   const overlay12thDecade123 = evaluateMultiPlateTemporalOverlay(chart1984, view2026PostTet, { nominalAge: 123 });
@@ -414,6 +418,7 @@ function buildAndVerifyArtifact() {
   assert.equal(leapDay14Deg.leapMonthConflict.classicalDay1To14Blocked, true);
   assert.ok(leapDay14Deg.reasonCodes.includes('CLASSICAL_DV1_LEAP_DAY_1_14_BLOCKED'));
   assert.equal(leapDay15Deg.leapMonthConflict.day15ExternalSplitConflict, true);
+  assert.equal(leapDay15Deg.canSelectSingleChart, false);
   assert.ok(leapDay15Deg.reasonCodes.includes('LEAP_MONTH_DAY15_SPLIT_CONFLICT'));
 
   // ---------------------------------------------------------------------------

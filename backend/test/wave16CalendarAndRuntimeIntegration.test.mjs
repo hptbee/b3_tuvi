@@ -13,7 +13,13 @@ import { hourBranchIndex } from '../src/engine/hourBranch.js';
 import { normalizedChartCastOf } from '../src/routes/contextualRoutes.js';
 import { castLocalChart, LOCAL_PROFILE } from '../src/knowledge/semantics/interpretationV3/natalCast.js';
 import { chartDigest } from '../src/knowledge/semantics/interpretationV3/preview/evaluate.js';
-import { datedEventProblems } from '../src/knowledge/semantics/interpretationV3/temporalEvaluation.js';
+import {
+    buildTemporalEvaluation,
+    datedEventProblems,
+    prepareTemporalEvaluationNatal,
+} from '../src/knowledge/semantics/interpretationV3/temporalEvaluation.js';
+import { createFortuneTimeContext } from '../src/time/timeContext.js';
+import { luuThaiTuePosition } from '../src/time/temporalStructure.js';
 import { prepareM5P3Chart } from '../src/knowledge/semantics/m5P3Adapter/index.js';
 import { prepareM6Chart } from '../src/knowledge/semantics/m6Evidence/index.js';
 import { prepareM6SuccessorChart } from '../src/knowledge/semantics/m6Successor/index.js';
@@ -376,5 +382,81 @@ test('6: isolated M3:menh:that_sat:09a stamps ISOLATED_THAT_SAT_09A_UNIT_DIGEST 
         if (row.bucket.startsWith('CASE_A') || row.bucket.startsWith('CASE_B')) {
             assert.equal(served19, false, `${row.id}: Case A/B must never false-positive serve M3:menh:that_sat:19`);
         }
+    }
+});
+
+test('7: P6B Bug 4 — BOUNDARY_UNCERTAIN natal charts (1967-07-07, 2117-02-01 & inputless clones) fail-close thien_duc/nguyet_duc/luu_thai_tue functionId and record LUU_THAI_TUE in CALENDAR_UNCERTAINTY.affectedLayers', () => {
+    for (const [label, birth, viewDate] of [
+        ['1967-07-07', { day: 7, month: 7, year: 1967, hour: 12, gender: 1 }, { day: 15, month: 6, year: 2026 }],
+        ['2117-02-01', { day: 1, month: 2, year: 2117, hour: 12, gender: 1 }, { day: 15, month: 6, year: 2150 }],
+    ]) {
+        const cast = castLocalChart(birth);
+        const fullChart = cast.normalizedChart;
+        const strippedInputChart = structuredClone(fullChart);
+        strippedInputChart.input = { name: '', day: null, month: null, year: null, hour: null, gender: null };
+
+        for (const [variant, chart] of [['full', fullChart], ['inputless-clone', strippedInputChart]]) {
+            const directLtt = luuThaiTuePosition(chart, {
+                view: { date: viewDate, timezone: 'Asia/Ho_Chi_Minh' },
+                conventions: { yearBoundary: 'lunar_new_year' },
+            });
+            assert.equal(directLtt.status, 'SUPPORTED', `${label}/${variant}: viewing-year branch stays supported`);
+            assert.ok(directLtt.branch && directLtt.palaceId, `${label}/${variant}: viewing-year branch preserved`);
+            assert.equal(directLtt.functionId, null, `${label}/${variant}: uncertain natal functionId fail-closed`);
+            assert.ok(
+                directLtt.conventionReasons.includes('NATAL_CALENDAR_BOUNDARY_UNCERTAIN'),
+                `${label}/${variant}: NATAL_CALENDAR_BOUNDARY_UNCERTAIN recorded`,
+            );
+
+            const ctx = createFortuneTimeContext(chart, {
+                view: { date: viewDate, timezone: 'Asia/Ho_Chi_Minh' },
+                conventions: {
+                    ageConvention: 'lunar_year_difference_plus_one',
+                    yearBoundary: 'lunar_new_year',
+                    leapMonth: 'not_applied',
+                },
+                gender: 1,
+                majorPeriod: { profile: 'iztro-pinned-menh-cuc-decadal' },
+            });
+            assert.equal(ctx.capabilities.dai_han_modern.status, 'UNRESOLVED', `${label}/${variant}: dai_han_modern UNRESOLVED`);
+            assert.equal(ctx.capabilities.dai_han_modern.reason, 'NATAL_CALENDAR_BOUNDARY_UNCERTAIN');
+            for (const id of ['thien_duc', 'nguyet_duc']) {
+                assert.equal(ctx.capabilities[id].status, 'SUPPORTED', `${label}/${variant}: ${id} branch remains supported`);
+                assert.ok(ctx.capabilities[id].branch, `${label}/${variant}: ${id} branch preserved`);
+                assert.equal(ctx.capabilities[id].functionId, null, `${label}/${variant}: ${id} functionId fail-closed`);
+                assert.equal(ctx.capabilities[id].reason, 'NATAL_CALENDAR_BOUNDARY_UNCERTAIN');
+            }
+            assert.equal(ctx.capabilities.luu_thai_tue.status, 'SUPPORTED');
+            assert.ok(ctx.capabilities.luu_thai_tue.branch);
+            assert.equal(ctx.capabilities.luu_thai_tue.functionId, null);
+            assert.ok(ctx.capabilities.luu_thai_tue.conventionReasons.includes('NATAL_CALENDAR_BOUNDARY_UNCERTAIN'));
+        }
+
+        // buildTemporalEvaluation records LUU_THAI_TUE in CALENDAR_UNCERTAINTY.affectedLayers and nulls uncertain natalFunctionId
+        const evalNatal = prepareTemporalEvaluationNatal({
+            input: birth,
+            chartDigest: chartDigest(fullChart),
+            profile: LOCAL_PROFILE,
+        });
+        assert.equal(evalNatal.valid, true, `${label}: prepareTemporalEvaluationNatal`);
+        const evaluation = buildTemporalEvaluation(evalNatal.handle, {
+            schemaVersion: 'b3.temporal-evaluation-request/1',
+            view: { date: viewDate, timezone: 'Asia/Ho_Chi_Minh' },
+            conventions: { yearBoundary: 'lunar_new_year', ageConvention: 'lunar_year_difference_plus_one' },
+        });
+        const lttLayer = evaluation.layers.find((l) => l.layerId === 'LUU_THAI_TUE');
+        assert.equal(lttLayer.candidates[0].natalFunctionMapping.functionId, null, `${label}: LTT natalFunctionMapping.functionId null`);
+        for (const id of ['thien_duc', 'nguyet_duc']) {
+            const star = evaluation.annualStars.find((s) => s.annualStarId === id);
+            assert.equal(star.natalFunctionId, null, `${label}: ${id} natalFunctionId null`);
+            assert.ok(star.reasonCodes.includes('NATAL_CALENDAR_BOUNDARY_UNCERTAIN'));
+        }
+        const calUnc = evaluation.signals.find((s) => s.kind === 'CALENDAR_UNCERTAINTY');
+        assert.ok(calUnc, `${label}: CALENDAR_UNCERTAINTY signal present`);
+        assert.ok(
+            calUnc.affectedLayers.includes('LUU_THAI_TUE'),
+            `${label}: LUU_THAI_TUE recorded in CALENDAR_UNCERTAINTY.affectedLayers`,
+        );
+        assert.deepEqual(datedEventProblems(evaluation), []);
     }
 });
