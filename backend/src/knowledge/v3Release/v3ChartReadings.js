@@ -56,7 +56,7 @@ export function releasedChartReadings(input,runtime=defaultV3Release){
     evaluatedByStarId.set(starId,item);
     return item;
    };
-   const evaluateStar=(starId,formationPeerOnly=false)=>{
+   const evaluateStar=(starId,formationPeerOnly=false,absentStarPeerStrict=false)=>{
     if(seenStarIds.has(starId))return;
     seenStarIds.add(starId);
     const item=runSelection(starId);
@@ -65,8 +65,9 @@ export function releasedChartReadings(input,runtime=defaultV3Release){
       const peerItems=(item.interpretations??[]).filter(r=>r?.regime==='formation_peer');
       if(!peerItems.length)return;
       released=true;
-      // Preserve the star's full released interpretations (individual contextual + formation_peer) so peer formations never suppress single-star readings.
-      readings.push(item);
+      // T2A-01: when the anchor star is absent from palace.stars (VCD menh flanking), push formation_peer items only.
+      // When the star occupies the palace, preserve individual contextual + formation_peer readings (WS10 #2).
+      readings.push(absentStarPeerStrict&&peerItems.length!==(item.interpretations?.length??0)?{...item,interpretations:peerItems}:item);
      }else if(item.availability==='not_evaluable'){unknown=true;readings.push(item);}
      return;
     }
@@ -80,7 +81,7 @@ export function releasedChartReadings(input,runtime=defaultV3Release){
     for(const star of palace.stars)if(authFormationStars.has(star.starId))evaluateStar(star.starId,true);
     if(palaceId==='menh'&&!hasChinhTinh&&typeof runtime.authorizedVcdFlankingMenhStars==='function'){
      for(const starId of runtime.authorizedVcdFlankingMenhStars()){
-      if(authFormationStars.has(starId))evaluateStar(starId,true);
+      if(authFormationStars.has(starId))evaluateStar(starId,true,!palace.stars.some(s=>s.starId===starId));
      }
     }
    }

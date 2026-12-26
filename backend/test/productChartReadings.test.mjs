@@ -284,4 +284,25 @@ test('P6C-T002A: /v3/chart delivers flanking P3 formations strictly under VCD me
   const peers=negBody.palaces.find(p=>p.palaceId===pid).readings.flatMap(r=>r.interpretations).filter(i=>i.regime==='formation_peer');
   assert.equal(peers.length,0,`non-flanking VCD ${pid} must have 0 formations`);
  }
+
+ // T2A-01 defense-in-depth: for an absent VCD menh flanking anchor, a hypothetical custom runtime returning
+ // mixed non-peer + formation_peer items must only surface formation_peer items.
+ const {releasedChartReadings}=await import('../src/knowledge/v3Release/v3ChartReadings.js');
+ const vcdBirth={day:24,month:5,year:1990,hour:22,gender:1};
+ const mixedCustomRuntime={
+  releasedCount:()=>1,
+  authorizedFormationSelections:()=>[{starId:'ta_phu',palaceId:'menh'}],
+  authorizedVcdFlankingMenhStars:()=>['ta_phu'],
+  authorizedSelections:()=>[],
+  interpretCast:(_cast,_cert,sel)=>sel.starId==='ta_phu'&&sel.palaceId==='menh'
+   ?{schema:'b3.v3-public-interpretations/2',availability:'released',selection:sel,interpretations:[
+     {starId:'ta_phu',palace:'menh',regime:'explicit_rule',paragraphs:['SHOULD_BE_FILTERED']},
+     {starId:'ta_phu',palace:'menh',regime:'formation_peer',formationId:'phu-bat-giap-menh',formationName:'Phụ Bật Giáp Mệnh',paragraphs:['PEER_ONLY']}
+    ],undetermined:false}
+   :{schema:'b3.v3-public-interpretations/2',availability:'no_applicable',selection:sel,interpretations:[],undetermined:false},
+ };
+ const filteredOut=releasedChartReadings(vcdBirth,mixedCustomRuntime);
+ const filteredEntry=filteredOut.palaces.find(p=>p.palaceId==='menh').readings.find(r=>r.selection.starId==='ta_phu');
+ assert.ok(filteredEntry);
+ assert.deepEqual(filteredEntry.interpretations.map(i=>i.regime),['formation_peer']);
 });

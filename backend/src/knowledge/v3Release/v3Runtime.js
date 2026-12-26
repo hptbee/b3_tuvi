@@ -2,7 +2,7 @@
 import {readV3Inputs,readV3Text,V3_PATHS,deriveV3Release} from '../../../scripts/buildV3Release.mjs';
 import {REPO_ROOT} from '../../../scripts/buildStarRelease.mjs';
 import {parseStrictJson} from '../stars/starReleaseGates.js';
-import {V3_RECORD_IDS,P3_FORMATION_UNIT_IDS,P3_FORMATION_PEER_STARS,unitIdOf,requiredPairPeerOf,tokenOf} from './v3Content.js';
+import {V3_RECORD_IDS,P3_FORMATION_UNIT_IDS,P3_FORMATION_PEER_STARS,PRIVATE_PUBLIC_TEXT,unitIdOf,requiredPairPeerOf,tokenOf} from './v3Content.js';
 import {createPublishedP2Executor} from './v3Execution.js';
 import {loadDomainContractAuthority} from '../semantics/domainContracts/loadAuthority.js';
 import {inspectAuthority,activeDecisions,COMBINED_AUTHORITY_MODE} from '../semantics/domainContracts/authority.js';
@@ -75,7 +75,9 @@ const P3_FLANKING_MENH_ANCHOR_STARS=Object.freeze({
 const P3_FLANKING_MENH_UNIT_SET=new Set(Object.keys(P3_FLANKING_MENH_ANCHOR_STARS));
 const publicFormationIdOf=unitId=>{
  const m=/^P3:formation:([a-z0-9_]+):[0-9]+$/.exec(unitId);
- return m?m[1].replaceAll('_','-'):null;
+ if(!m)return null;
+ const id=m[1].replaceAll('_','-');
+ return id.length>0&&id.length<=64&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)&&!PRIVATE_PUBLIC_TEXT.test(id)?id:null;
 };
 const isFormationRecord=r=>{try{return P3_FORMATION_UNIT_SET.has(unitIdOf(r.candidateId));}catch{return false;}};
 const isFlankingMenhAnchorRecord=(r,selection)=>{

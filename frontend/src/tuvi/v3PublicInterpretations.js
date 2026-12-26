@@ -9,7 +9,7 @@ const lifecycleFields=['thanhCach','phaCach','bienCach','cuuGiai'];
 const exact=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
 const plain=v=>isSafePublicText(v,4000);
 const validPeerPolicy=p=>exact(p,peerPolicyFields)&&p.precedence==='NONE'&&p.netting===false&&p.suppression===false&&p.polarityRead===false;
-const validFormationId=v=>typeof v==='string'&&/^[a-z0-9-]+$/.test(v)&&plain(v);
+const validFormationId=v=>typeof v==='string'&&v.length<=64&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v)&&plain(v);
 const validLifecycle=l=>exact(l,lifecycleFields)&&['SOURCE_BACKED','UNRESOLVED'].includes(l.thanhCach)&&['UNRESOLVED','QUALIFIER_HELD','DISPUTED_HELD'].includes(l.phaCach)&&l.bienCach==='UNRESOLVED'&&['UNRESOLVED','GATED_HELD'].includes(l.cuuGiai);
 const freeze=v=>{if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Object.freeze(v);}return v;};
 function snapshot(input){

@@ -128,6 +128,7 @@ it('accepts optional kebab-case formationId on formation_peer only and rejects m
  const badIds=[
   null,undefined,123,true,[],{},
   '',' ',' phu-bat','phu-bat ',
+  '---','-phu-bat','phu-bat-','phu--bat','a'.repeat(65),
   'PHU-BAT-GIAP-MENH','Phu-bat-giap-menh',
   'phu_bat_giap_menh','combo_28','combo_07',
   'P3:formation:phu_bat_giap_menh:1','p3:formation:phu_bat_giap_menh:1',
