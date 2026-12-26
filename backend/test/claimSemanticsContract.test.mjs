@@ -23,6 +23,7 @@ import { solarToLunar } from '../src/engine/lunar.js';
 import { hourBranchIndex } from '../src/engine/hourBranch.js';
 import { calculateTuVi } from '../src/engine/tuviRules.mjs';
 import { normalizeChart } from '../src/engine/normalizeChart.js';
+import { evaluateNormalizedFormulas } from '../src/engine/combinationMatch.js';
 import { interpretChart } from '../src/interpretation/pipeline.js';
 import { publicAnalysis } from '../src/interpretation/publicAnalysis.js';
 import { validateKnowledgeBundle } from '../src/knowledge/validateKnowledge.js';
@@ -314,7 +315,26 @@ test('(d) every §7 contradiction-candidate tuple re-casts to its documented fac
         for (const star of row.stars) assert.ok(stars.has(star), `${row.id}: ${star}`);
         if (row.branch) assert.equal(palace.branchName, row.branch, `${row.id}: branch`);
         const formulas = new Set(s.formulaEvaluations.map((f) => f.catalogId));
-        for (const f of row.formulas) assert.ok(formulas.has(f), `${row.id}: ${f}`);
+        const QUARANTINED_D7_FORMULA_IDS = new Set([
+            'linh_xuong_da_vu',
+            'ban_khong_chiet_xi',
+            'tai_an_giao_tri',
+            'hoa_cai_cu_phu_the',
+            'luong_trung_thien_ma',
+        ]);
+        const internalNonPublicFormulas = new Set(
+            evaluateNormalizedFormulas(chart, combinations, { includeNonPublic: true })
+                .filter((m) => String(m.evidence?.palaceId) === String(palace.id))
+                .map((m) => m.catalogId)
+        );
+        for (const f of row.formulas) {
+            if (QUARANTINED_D7_FORMULA_IDS.has(f)) {
+                assert.equal(formulas.has(f), false, `${row.id}: ${f} must remain quarantined from default formulaEvaluations`);
+                assert.ok(internalNonPublicFormulas.has(f), `${row.id}: ${f} (includeNonPublic)`);
+            } else {
+                assert.ok(formulas.has(f), `${row.id}: ${f}`);
+            }
+        }
         assert.equal(s.availabilityStatus, 'eligible_claims_present', `${row.id}: no runtime contradiction`);
     }
     // The table's text agrees with the block, and no row is a declared contradiction.
