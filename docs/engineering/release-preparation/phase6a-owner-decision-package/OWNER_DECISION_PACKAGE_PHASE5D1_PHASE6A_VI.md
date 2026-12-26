@@ -1,6 +1,6 @@
 # Gói Quyết Định Chủ Sở Hữu Tổng Hợp — Phase 5D.1 → Phase 6A & 6B (Tiếng Việt)
 
-> **Khóa Quản Trị (`INERT` / `WITHHELD`):** Tài liệu này chỉ tổng hợp các cổng quyết định không thể ủy quyền còn lại trên `origin/main` (`fee208e5`; PR `#1111` & `#1112` đã merge; PR `#1110`, `#1113`, `#1114`, `#1116`, `#1117` đang mở và đã qua dual-review `PASS`). Không kích hoạt hợp đồng miền, không ghi sổ biên tập và không tự động phát hành bản luận nào (`claimedReleasedDelta: 0`, `sourceAuthentication: UNRESOLVED`, `rights: UNRESOLVED`, `Docker`/`M0`/`M1` tiếp tục `DEFERRED`).
+> **Khóa Quản Trị (`INERT` / `WITHHELD`):** Tài liệu này chỉ tổng hợp các cổng quyết định không thể ủy quyền còn lại trên `origin/main` (`a8d6cc40`; PR `#1110`, `#1111`, `#1112`, `#1113`, `#1114`, `#1116`, `#1117` đã merge và đã đồng bộ hoàn chỉnh Wave 12/24/25/26/Phase 5D). Không kích hoạt hợp đồng miền, không ghi sổ biên tập và không tự động phát hành bản luận nào (`claimedReleasedDelta: 0`, `sourceAuthentication: UNRESOLVED`, `rights: UNRESOLVED`, `Docker`/`M0`/`M1` tiếp tục `DEFERRED`).
 
 ---
 
@@ -9,7 +9,7 @@
 | Cổng | Phạm vi | Tác động nếu Owner phê duyệt | Đã chuẩn bị sẵn trên PR |
 | --- | --- | --- | --- |
 | **Cổng 1 — F12 Provenance (`12` báo cáo biên tập)** | Xác nhận biên nhận transcript Antigravity + chấp nhận `apiRequestId: NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME` cho `10` báo cáo PR `#1109` (`8` approved + `2` rejected) và `2` báo cáo `+r1` PR `#1112` (`2/2` approved) | Ghi sổ chính thức + áp `REVISIONS-48.json` → **`1,236 → 1,246` V3 `RELEASED`** (`+10` mục, `19 → 9` `WITHHELD`, mở khóa đồng thời cặp tách `P2:huu_bat:menh:2` + `:3+r1`) | PR `#1109` (đã merge) + PR `#1112` (**đã merge** `fee208e5`) |
-| **Cổng 2 — Scope-006 & `9` Quyết Định Miền** | `OD-DEL-CARBON-PHASE5A-01` (ủy quyền `MDC-SCOPE006-FORM/2` cho `15` cách cục Category-B) + `6` quyết định `OD-S6-*` (`14` cách cục Category-C) + `OD-P2-LIEM-THAM-QUAN-LOC-01` + `OD-D4-D5-D7-PUBLIC-SURFACE-01` | Theo trình tự **Adoption PR A → Base-Move PR B → Duyệt biên tập Carbon High**: mở đường phát hành **`10 → 25`** cách cục (nếu duyệt Category-B) và tối đa **`25 → 39`** cách cục (nếu duyệt thêm các nhóm Category-C), cộng `P2:liem_trinh:quan_loc:1` và bề mặt cấu trúc công khai D4/D5/D7 | PR `#1110`, `#1113`, `#1114`, `#1116`, `#1117` + [`OWNER_DECISION_DELTA_PHASE5C.md`](../phase5c-domain-editorial-and-lifecycle/OWNER_DECISION_DELTA_PHASE5C.md) |
+| **Cổng 2 — Scope-006 & `9` Quyết Định Miền** | `OD-DEL-CARBON-PHASE5A-01` (ủy quyền `MDC-SCOPE006-FORM/2` cho `15` cách cục Category-B) + `6` quyết định `OD-S6-*` (`14` cách cục Category-C) + `OD-P2-LIEM-THAM-QUAN-LOC-01` + `OD-D4-D5-D7-PUBLIC-SURFACE-01` | Theo trình tự **Adoption PR A → Base-Move PR B → Duyệt biên tập Carbon High**: mở đường phát hành **`10 → 25`** cách cục (nếu duyệt Category-B) và tối đa **`25 → 39`** cách cục (nếu duyệt thêm các nhóm Category-C), cộng `P2:liem_trinh:quan_loc:1` và bề mặt cấu trúc công khai D4/D5/D7 | PR `#1110` (`339b912d`), `#1113` (`e7439014`), `#1114` (`7e823ef0`), `#1116` (`a799944d`), `#1117` (`a8d6cc40`) (**đã merge**) + [`OWNER_DECISION_DELTA_PHASE5C.md`](../phase5c-domain-editorial-and-lifecycle/OWNER_DECISION_DELTA_PHASE5C.md) |
 | **Cổng 3 — Tùy chọn Phase 6B & Các ranh giới ngoài hệ thống** | `DSP-10`/`RU.ERSHA` (Wave 2 `F5-S1`), `OD-CT13-06` Option B (`MDC-CT13-06-J1/1` cho 3 ô Chính Tinh J1), hàng đợi biên tập 5 mục Section 7 (`P2:tue_pha:menh:1`, `P2:hong_loan:menh:1`, `P2:thien_tuong:tai_bach:2,3`, `P2:thien_luong:tai_bach:1`), và các khóa cứng (`OD-SRC-TB-01`, `GATE-PLATE-NAJ-03`, `OD-RIGHTS-WIKISOURCE-02`, `Docker`/`M0`/`M1`) | Chỉ cần xem xét khi muốn mở rộng sâu hơn ngoài mục tiêu `1,246` V3 + `39` cách cục | PR `#1111` (**đã merge** `af2f6b9e`) |
 
 ---
@@ -33,7 +33,7 @@ Tất cả `12` phiên duyệt độc lập (`10` phiên PR `#1109` + `2` phiên
 | 11 | `P2:huu_bat:menh:3` | **`+r1`** | **`approved`** | `47683458db63` | `164c23ff-a99e-4e8b-b438-f35586eb48c9` | `bba8ecaf1fd8` | `5f0e52e71838` | `8ad78aaa6cb0` |
 | 12 | `P2M3:pha_quan:menh:28` | **`+r1`** | **`approved`** | `d7f88a1f8df2` | `ee255171-87ce-44b6-b847-a2e70de32119` | `ce1c2d95e5f9` | `9f9390135bf3` | `b60ba915856c` |
 
-*Ghi chú kỹ thuật F12:* Hiện trên `main`, `0/1,400` báo cáo `carbon-high-editorial` và `0/1,657` báo cáo V3 có mã `req_*` (runtime máy chủ Antigravity không xuất `apiRequestId`). Không chế tạo `apiRequestId`; chỉ cần Owner kiểm tra đối chiếu mẫu các tệp transcript cục bộ và xác nhận bằng văn bản theo mẫu bên dưới.
+*Ghi chú kỹ thuật F12 (`OWNER_VERIFICATION_REQUIRED_BEFORE_LEDGER_RECORDING`):* Hiện trên `main`, `0/1,400` báo cáo `carbon-high-editorial` và `0/1,657` báo cáo V3 có mã `req_*` (runtime máy chủ Antigravity không xuất `apiRequestId`). Không chế tạo `apiRequestId`; chỉ cần Owner kiểm tra đối chiếu mẫu các tệp transcript cục bộ và xác nhận bằng văn bản theo mẫu bên dưới.
 
 ---
 
