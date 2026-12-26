@@ -34,6 +34,7 @@ import {
     REPORT_PATH,
     REPORT_SCHEMA,
 } from '../../docs/engineering/research-wave12/m6m7-private-consistency/build-and-verify.mjs';
+import { verifyHistoricalJsonDigest } from '../../scripts/qa/liveReleaseInvariants.mjs';
 
 const BACKEND_DIR = fileURLToPath(new URL('..', import.meta.url));
 const REPO_ROOT = path.resolve(BACKEND_DIR, '..');
@@ -311,39 +312,54 @@ test('6: temporal uncertainty propagation under D-7 (Dai Van, Tieu Van, Luu Thai
     assert.equal(datedEventProblems(onTet).length, 0);
 });
 
-test('7: 7-chart cohort audit matches committed Wave 12 m6m7-consistency-report.v1.json deterministically', () => {
+test('7: 7-chart cohort audit invariants hold live and committed Wave 12 report passes historical self-digest integrity', () => {
     assert.equal(fs.existsSync(REPORT_PATH), true, 'm6m7-consistency-report.v1.json must exist');
-    const committed = JSON.parse(fs.readFileSync(REPORT_PATH, 'utf8'));
+    const rawCommitted = fs.readFileSync(REPORT_PATH);
+    assert.equal(rawCommitted.includes(0x0d), false, 'm6m7-consistency-report.v1.json must be LF-only');
+    const committed = JSON.parse(rawCommitted.toString('utf8'));
     const recomputed = buildWave12ConsistencyReport();
 
+    // Historical snapshot integrity: self-digest and governance locks stay intact without pinning live file counts/digests.
     assert.equal(committed.schema, REPORT_SCHEMA);
     assert.equal(committed.governance.publication, 'WITHHELD');
     assert.equal(committed.governance.interpretationAllowed, false);
-    assert.equal(committed.cohortSummary.cohortSize, DEFAULT_WAVE12_AUDIT_COHORT.length);
-    assert.equal(committed.cohortSummary.allInvariantsPassed, true);
-    assert.equal(committed.cohortSummary.totalInvariantViolations, 0);
-    assert.equal(committed.cohortSummary.privateGapCount, 0);
-    assert.equal(committed.cohortSummary.anti1SharedRuntimeGapCount, 0);
-    assert.deepEqual(committed.cohortSummary.gapFrequency, {});
-    assert.deepEqual(committed.cohortSummary.distinctPrivateGapCodesFound, []);
-    assert.deepEqual(committed.cohortSummary.distinctAnti1SharedRuntimeGapCodesFound, []);
-    assert.deepEqual(committed.cohortSummary.distinctGapCodesFound, []);
-    for (const c of committed.cases) {
+    assert.equal(committed.staticIsolation.staticIsolationPassed, true);
+    assert.equal(committed.staticIsolation.privateImportOrAuditorRefHits.length, 0);
+    assert.equal(committed.staticIsolation.auditorBannedPatternHits.length, 0);
+    assert.equal(verifyHistoricalJsonDigest(committed, 'reportDigest', { mode: 'sortedJson' }).ok, true);
+    assert.match(committed.cohortAuditDigest, /^[0-9a-f]{64}$/u);
+
+    // Live Wave 12 report & cohort invariants remain 100% fail-closed.
+    assert.equal(recomputed.schema, REPORT_SCHEMA);
+    assert.equal(recomputed.governance.publication, 'WITHHELD');
+    assert.equal(recomputed.governance.interpretationAllowed, false);
+    assert.equal(recomputed.cohortSummary.cohortSize, DEFAULT_WAVE12_AUDIT_COHORT.length);
+    assert.equal(recomputed.cohortSummary.allInvariantsPassed, true);
+    assert.equal(recomputed.cohortSummary.totalInvariantViolations, 0);
+    assert.equal(recomputed.cohortSummary.privateGapCount, 0);
+    assert.equal(recomputed.cohortSummary.anti1SharedRuntimeGapCount, 0);
+    assert.deepEqual(recomputed.cohortSummary.gapFrequency, {});
+    assert.deepEqual(recomputed.cohortSummary.distinctPrivateGapCodesFound, []);
+    assert.deepEqual(recomputed.cohortSummary.distinctAnti1SharedRuntimeGapCodesFound, []);
+    assert.deepEqual(recomputed.cohortSummary.distinctGapCodesFound, []);
+    for (const c of recomputed.cases) {
         assert.equal(c.ok, true);
         assert.equal(c.status, 'AUDITED_CLEAN');
         assert.deepEqual(c.detectedGapCodes, []);
     }
-    assert.equal(committed.unifiedEvidenceV2CrossCheck.holds.D2, 'NOT_ADOPTED');
-    assert.equal(committed.unifiedEvidenceV2CrossCheck.holds.D4, 'NOT_ADOPTED');
-    assert.equal(committed.unifiedEvidenceV2CrossCheck.holds.D5, 'NOT_ADOPTED');
-    assert.equal(committed.staticIsolation.staticIsolationPassed, true);
-    assert.equal(committed.reportDigest, recomputed.reportDigest);
-    assert.deepEqual(committed, recomputed);
+    assert.equal(recomputed.unifiedEvidenceV2CrossCheck.holds.D2, 'NOT_ADOPTED');
+    assert.equal(recomputed.unifiedEvidenceV2CrossCheck.holds.D4, 'NOT_ADOPTED');
+    assert.equal(recomputed.unifiedEvidenceV2CrossCheck.holds.D5, 'NOT_ADOPTED');
+    assert.equal(recomputed.staticIsolation.staticIsolationPassed, true);
+    assert.equal(recomputed.staticIsolation.privateImportOrAuditorRefHits.length, 0);
+    assert.equal(recomputed.staticIsolation.auditorBannedPatternHits.length, 0);
+    assert.equal(verifyHistoricalJsonDigest(recomputed, 'reportDigest', { mode: 'sortedJson' }).ok, true);
 
-    // Direct cohort call parity
+    // Direct cohort call parity against live recomputation
     const directCohort = auditM6M7CohortConsistency();
     assert.equal(directCohort.ok, true);
-    assert.equal(directCohort.cohortAuditDigest, committed.cohortAuditDigest);
+    assert.equal(verifyHistoricalJsonDigest(directCohort, 'cohortAuditDigest', { mode: 'sortedJson' }).ok, true);
+    assert.equal(directCohort.cohortAuditDigest, recomputed.cohortAuditDigest);
 });
 
 test('8: strict live HTTP public-route isolation leak-guard across /api/released-interpretations/v3, /api/contextual-interpretations, /api/charts/generate, and /api/meanings/*', async () => {

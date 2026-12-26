@@ -5,7 +5,13 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { PALACE_FUNCTION_ORDER } from '../../../../backend/src/engine/palaceCatalog.js';
 import { canonicalJson, sha256Hex } from '../../../../backend/src/knowledge/stars/starContent.js';
 import { P3_FORMATION_UNIT_IDS, V3_LIBRARY_ID, tokenOf } from '../../../../backend/src/knowledge/v3Release/v3Content.js';
+import { defaultV3Release } from '../../../../backend/src/knowledge/v3Release/v3Runtime.js';
 import { validateRegistry } from '../../../../backend/scripts/runTests.mjs';
+import {
+  isLegitimatelyPromotedLedgerEntry,
+  verifyHistoricalJsonDigest,
+  verifyLiveV3ReleaseIntegrity,
+} from '../../../../scripts/qa/liveReleaseInvariants.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -21,6 +27,30 @@ const PHASE5A_PATH = 'docs/engineering/release-preparation/phase5a-authority-and
 const SUPPORTING_REACHABILITY_PATH = 'docs/engineering/release-preparation/supporting-948-reachability-verification/supporting-948-reachability-verification.v1.json';
 const REVIEW_GATE = 'REVIEW_BLOCKED (awaiting genuine gemini-4-carbon-high session)';
 const SHA256 = /^[0-9a-f]{64}$/u;
+const BASELINE_LEDGER_DECISION_COUNT = 1657;
+const MONOTONIC_INTEGER_KEYS = new Set([
+  'v3TotalRegistered',
+  'v3Released',
+  'publicP3FormationsReleased',
+  'activeAuthorityKeysScope005',
+  'backendRegisteredSuites',
+  'backendUnitTests',
+  'backendIntegrationTests',
+  'backendSerialTests',
+  'frontendTestFiles',
+]);
+const MONOTONIC_RATIO_DENOMINATORS = new Map([
+  ['majorContextualCellsReleased', 168],
+  ['supportingReachableCellsReleased', 926],
+]);
+const parseRatio = (value) => {
+  if (typeof value !== 'string') return null;
+  const match = /^(\d+)\/(\d+)$/u.exec(value);
+  if (!match) return null;
+  const num = Number(match[1]);
+  const den = Number(match[2]);
+  return Number.isSafeInteger(num) && Number.isSafeInteger(den) && den > 0 ? [num, den] : null;
+};
 const RECONCILIATION_KEYS = [
   'schema', 'baselineOriginMain', 'branch', 'status', 'publication', 'claimedReleasedDelta',
   'liveMetrics', 'livePins', 'actionableEditorialBundles', 'remainingExternalAndOwnerGates',
@@ -83,11 +113,24 @@ export function verifyEditorialBundles(bundles, candidates, ledgerEntries) {
     if (canonical.predecessor ? item[supersedes] !== canonical.predecessor : Object.hasOwn(item, supersedes)) {
       throw new Error(`PHASE5D_SUPERSESSION_MISMATCH:${unitId}`);
     }
+    if (item.publication !== 'withheld') {
+      throw new Error(`PHASE5D_NOT_WITHHELD:${unitId}`);
+    }
     const matches = candidates.filter((candidate) => candidate?.candidateId === token);
     if (matches.length === 0) throw new Error(`PHASE5D_MISSING_CANDIDATE:${unitId}`);
     if (matches.length > 1) throw new Error(`PHASE5D_DUPLICATE_CANDIDATE:${unitId}`);
-    if (matches[0].publication !== 'withheld' || item.publication !== 'withheld') {
-      throw new Error(`PHASE5D_NOT_WITHHELD:${unitId}`);
+    let isPromoted = false;
+    if (matches[0].publication !== 'withheld') {
+      const candidateLedgerMatches = ledgerEntries.filter((entry) => entry?.starId === token);
+      if (
+        matches[0].publication === 'released'
+        && candidateLedgerMatches.length === 1
+        && isLegitimatelyPromotedLedgerEntry(candidateLedgerMatches[0], matches[0])
+      ) {
+        isPromoted = true;
+      } else {
+        throw new Error(`PHASE5D_NOT_WITHHELD:${unitId}`);
+      }
     }
 
     const ledgerMatches = ledgerEntries.filter((entry) => entry?.starId === token);
@@ -108,7 +151,7 @@ export function verifyEditorialBundles(bundles, candidates, ledgerEntries) {
       typeof item[key] !== 'string' || !SHA256.test(item[key]) || entry[key] !== item[key])) {
       throw new Error(`PHASE5D_DIGEST_MISMATCH:${unitId}`);
     }
-    if (!Array.isArray(entry.aiVerification) || entry.aiVerification.length !== 0) {
+    if (!isPromoted && (!Array.isArray(entry.aiVerification) || entry.aiVerification.length !== 0)) {
       throw new Error(`PHASE5D_UNEXPECTED_AI_VERIFICATION:${unitId}`);
     }
     if (entry.sourceAuthentication?.status !== 'UNRESOLVED' || entry.rights?.status !== 'UNRESOLVED') {
@@ -138,9 +181,14 @@ export function countFrontendTests(root = path.join(REPO_ROOT, 'frontend')) {
 function verifyReportPins(pins, readJson) {
   const reports = {};
   for (const [pin, rel, field] of REPORT_PINS) {
-    const { [field]: digest, ...body } = readJson(rel);
-    if (typeof digest !== 'string' || !SHA256.test(digest) || pins[pin] !== digest
-      || sha256Hex(canonicalJson(body)) !== digest) {
+    const doc = readJson(rel);
+    const { [field]: digest, ...body } = doc;
+    if (pins[pin] !== digest) {
+      throw new Error(`PHASE5D_REPORT_PIN:${pin}`);
+    }
+    try {
+      verifyHistoricalJsonDigest(doc, field, { mode: 'canonicalJson' });
+    } catch {
       throw new Error(`PHASE5D_REPORT_PIN:${pin}`);
     }
     reports[pin] = body;
@@ -148,7 +196,7 @@ function verifyReportPins(pins, readJson) {
   return reports;
 }
 
-export function verifyReconciliation(recon, readText = lfRead) {
+export function verifyReconciliation(recon, readText = lfRead, options = {}) {
   if (recon?.schema !== 'b3.phase5d-autonomous-completion/1' || recon.status !== 'INERT' || recon.publication !== 'WITHHELD' || recon.claimedReleasedDelta !== 0
     || recon.baselineOriginMain !== 'accfd1ea9277b1d3468ea37e31a0bfce2ebe940c'
     || recon.branch !== 'anti1/phase5d-autonomous-completion') {
@@ -166,8 +214,35 @@ export function verifyReconciliation(recon, readText = lfRead) {
   }
   const v3Text = readText(V3_RELEASE_PATH);
   const ledText = readText(AI_RELEASE_LEDGER_PATH);
-  if (sha256Hex(v3Text) !== pins.v3ReleaseLfSha256) throw new Error('PHASE5D_V3_RELEASE_SHA');
-  if (sha256Hex(ledText) !== pins.aiReleaseLedgerLfSha256) throw new Error('PHASE5D_AI_LEDGER_SHA');
+  const v3ShaChanged = sha256Hex(v3Text) !== pins.v3ReleaseLfSha256;
+  const ledShaChanged = sha256Hex(ledText) !== pins.aiReleaseLedgerLfSha256;
+  let v3;
+  let led;
+  if (v3ShaChanged || ledShaChanged) {
+    let integrity;
+    try {
+      integrity = verifyLiveV3ReleaseIntegrity({
+        root: REPO_ROOT,
+        v3Text,
+        ledText,
+        baselineMetrics: recon.liveMetrics,
+        isDefaultLiveRead: readText === lfRead,
+      });
+    } catch {
+      throw new Error(v3ShaChanged ? 'PHASE5D_V3_RELEASE_SHA' : 'PHASE5D_AI_LEDGER_SHA');
+    }
+    const hasCandidateGrowth = integrity.v3.candidates.length > recon.liveMetrics.v3TotalRegistered;
+    const hasReleaseGrowth = integrity.released.length > recon.liveMetrics.v3Released;
+    const hasNewValidDecision = integrity.allLedgerDecisionsValid && integrity.totalDecisions > BASELINE_LEDGER_DECISION_COUNT;
+    if (!hasCandidateGrowth && !hasReleaseGrowth && !hasNewValidDecision) {
+      throw new Error(v3ShaChanged ? 'PHASE5D_V3_RELEASE_SHA' : 'PHASE5D_AI_LEDGER_SHA');
+    }
+    v3 = integrity.v3;
+    led = integrity.led;
+  } else {
+    v3 = JSON.parse(v3Text);
+    led = JSON.parse(ledText);
+  }
 
   const readJson = (rel) => JSON.parse(readText(rel));
   const { wave12ReportDigest: wave12 } = verifyReportPins(pins, readJson);
@@ -191,8 +266,6 @@ export function verifyReconciliation(recon, readText = lfRead) {
     throw new Error('PHASE5D_AUTHORITY_CENSUS');
   }
 
-  const v3 = JSON.parse(v3Text);
-  const led = JSON.parse(ledText);
   const released = v3.candidates.filter((c) => c.publication === 'released');
   const withheld = v3.candidates.filter((c) => c.publication === 'withheld');
   if (released.length + withheld.length !== v3.candidates.length) throw new Error('PHASE5D_CANDIDATE_PUBLICATION');
@@ -207,7 +280,7 @@ export function verifyReconciliation(recon, readText = lfRead) {
       .map((row) => `${row.publicContent.starId}:${row.publicContent.palace}`)).size;
   };
   const formations = new Set(P3_FORMATION_UNIT_IDS.map(tokenOf));
-  const registry = validateRegistry();
+  const registry = options.registry ?? validateRegistry();
   const actual = {
     v3TotalRegistered: v3.candidates.length,
     v3Released: released.length,
@@ -218,22 +291,41 @@ export function verifyReconciliation(recon, readText = lfRead) {
     majorContextualCellsReleased: `${countCells(major)}/${major.length * PALACE_FUNCTION_ORDER.length}`,
     supportingReachableCellsReleased: `${countCells(supporting)}/${readJson(SUPPORTING_REACHABILITY_PATH).summary.reachableCellsCount}`,
     publicP3FormationsReleased: released.filter((row) => formations.has(row.candidateId)).length,
-    activeAuthorityKeysScope005: activeAuthorityKeysReportedInCurrentStatus,
+    activeAuthorityKeysScope005: options.activeDecisionCount ?? defaultV3Release.activeDecisionIds().length,
     backendRegisteredSuites: registry.totalRegistered,
     backendUnitTests: registry.unitCount,
     backendIntegrationTests: registry.integrationCount,
     backendSerialTests: registry.serialCount,
-    frontendTestFiles: countFrontendTests(),
+    frontendTestFiles: options.frontendTestCount ?? countFrontendTests(),
   };
-  const MONOTONIC_BACKEND_SUITE_KEYS = new Set([
-    'backendRegisteredSuites',
-    'backendUnitTests',
-    'backendIntegrationTests',
-  ]);
   for (const [key, value] of Object.entries(actual)) {
     const baselineVal = recon.liveMetrics?.[key];
-    if (MONOTONIC_BACKEND_SUITE_KEYS.has(key)) {
+    if (MONOTONIC_INTEGER_KEYS.has(key)) {
       if (!Number.isSafeInteger(baselineVal) || value < baselineVal) {
+        throw new Error(`PHASE5D_CENSUS_MISMATCH:${key}:${value}`);
+      }
+    } else if (key === 'v3Withheld') {
+      const baselineTotal = recon.liveMetrics?.v3TotalRegistered;
+      if (
+        !Number.isSafeInteger(baselineVal)
+        || !Number.isSafeInteger(baselineTotal)
+        || actual.v3Released + actual.v3Withheld !== actual.v3TotalRegistered
+        || value > baselineVal + (actual.v3TotalRegistered - baselineTotal)
+      ) {
+        throw new Error(`PHASE5D_CENSUS_MISMATCH:${key}:${value}`);
+      }
+    } else if (MONOTONIC_RATIO_DENOMINATORS.has(key)) {
+      const expectedDen = MONOTONIC_RATIO_DENOMINATORS.get(key);
+      const actualRatio = parseRatio(value);
+      const baselineRatio = parseRatio(baselineVal);
+      if (
+        !actualRatio
+        || !baselineRatio
+        || actualRatio[1] !== expectedDen
+        || baselineRatio[1] !== expectedDen
+        || actualRatio[0] < baselineRatio[0]
+        || actualRatio[0] > actualRatio[1]
+      ) {
         throw new Error(`PHASE5D_CENSUS_MISMATCH:${key}:${value}`);
       }
     } else if (baselineVal !== value) {

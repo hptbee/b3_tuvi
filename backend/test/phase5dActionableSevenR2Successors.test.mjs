@@ -6,6 +6,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { countFrontendTests, verifyEditorialBundles, verifyReconciliation } from '../../docs/engineering/release-preparation/phase5d-autonomous-completion/verify.mjs';
+import { validateRegistry } from '../scripts/runTests.mjs';
+import { sha256Hex } from '../src/knowledge/stars/starContent.js';
+import { isLegitimatelyPromotedLedgerEntry, verifyHistoricalJsonDigest } from '../../scripts/qa/liveReleaseInvariants.mjs';
 import { readV3Inputs, deriveV3Release } from '../scripts/buildV3Release.mjs';
 import { derivePhaQuanMenhR2Records } from '../src/knowledge/v3Release/v3Inputs.js';
 import { createPublishedP2Executor } from '../src/knowledge/v3Release/v3Execution.js';
@@ -387,4 +390,122 @@ test('Phase 5D Phá Quân Mệnh r2 (:25..:29) and Quan Lộc r2 (that_sat:1, th
         }
         return text;
     }));
+});
+
+test('AC3 positive & negative controls: decoupled monotonic growth, legitimate promotion, digest tamper, authority regression, and fake promotion', () => {
+    const v3RelPath = 'backend/src/knowledge/v3Release/v3-release.v1.json';
+    const ledRelPath = 'docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json';
+    const targetBundle = reconciliation.actionableEditorialBundles[0];
+    const validDecision = {
+        decision: 'approved',
+        profileId: 'carbon-high-editorial',
+        model: 'gemini-4-carbon-high',
+        rubricVersion: 'b3-ai-editorial-rubric/1',
+        reviewedAt: '2026-12-26T10:00:00Z',
+        reviewedDigest: targetBundle.contentDigest,
+        reportPath: `docs/knowledge/releases/v3-interpretation-units/ai-reviews/${targetBundle.token}-${targetBundle.contentDigest.slice(0, 12)}.json`,
+        reportSha256: 'a'.repeat(64),
+        dimensions: {
+            source_fidelity: 'PASS',
+            conditional_applicability: 'PASS',
+            polarity_preservation: 'PASS',
+            vietnamese_accuracy: 'PASS',
+            disputes_and_gaps: 'PASS',
+            unsupported_assertions: 'PASS',
+            provenance_and_rights_constraints: 'PASS',
+        },
+    };
+    const sampleReleasedCandidate = artifact.candidates.find((c) => c.publication === 'released');
+
+    // Build simulated +1 legitimately approved release (1237 released / 18 withheld).
+    const makePromotedFixture = ({ aiVerification = [validDecision], sourceAuthentication = { status: 'UNRESOLVED' }, rights = { status: 'UNRESOLVED' } } = {}) => {
+        const nextLedger = structuredClone(ledger);
+        const ledEntry = nextLedger.entries.find((e) => e.starId === targetBundle.token);
+        ledEntry.aiVerification = aiVerification;
+        ledEntry.sourceAuthentication = sourceAuthentication;
+        ledEntry.rights = rights;
+        const nextLedText = `${JSON.stringify(nextLedger, null, 2)}\n`;
+
+        const nextArtifact = structuredClone(artifact);
+        nextArtifact.derivedFrom.aiLedgerSha256 = sha256Hex(nextLedText);
+        const candIdx = nextArtifact.candidates.findIndex((c) => c.candidateId === targetBundle.token);
+        nextArtifact.candidates[candIdx] = {
+            candidateId: targetBundle.token,
+            publication: 'released',
+            contentDigest: targetBundle.contentDigest,
+            publicContent: {
+                ...structuredClone(sampleReleasedCandidate.publicContent),
+                starId: 'huu_bat',
+                palace: 'menh',
+            },
+            provenance: structuredClone(sampleReleasedCandidate.provenance),
+        };
+        const nextV3Text = `${JSON.stringify(nextArtifact, null, 2)}\n`;
+
+        return (rel) => {
+            if (rel === v3RelPath) return nextV3Text;
+            if (rel === ledRelPath) return nextLedText;
+            return fixtureRead(rel);
+        };
+    };
+
+    // Positive: +1 frontendTestFiles (109), +1 backendSerialTests (14), +1 legitimately approved release (1237/18).
+    const baseReg = validateRegistry();
+    const promotedRead = makePromotedFixture();
+    const posRes = verifyReconciliation(reconciliation, promotedRead, {
+        frontendTestCount: 109,
+        registry: { ...baseReg, serialCount: 14 },
+    });
+    assert.equal(posRes.ok, true);
+    assert.equal(posRes.v3Total, 1255);
+    assert.equal(posRes.v3Released, 1237);
+    assert.equal(posRes.v3Withheld, 18);
+
+    // Positive: historical JSON digest helper matches Wave 12 (sortedJson) and Wave 24/25 (canonicalJson).
+    const w12Doc = JSON.parse(fixtureRead('docs/engineering/research-wave12/m6m7-private-consistency/m6m7-consistency-report.v1.json'));
+    const w24Doc = JSON.parse(fixtureRead('docs/engineering/research-wave24/integration-and-verification/wave24-integration-and-verification.v1.json'));
+    const w25Doc = JSON.parse(fixtureRead('docs/engineering/research-wave25/integration-and-readiness/wave25-integration-and-readiness.v1.json'));
+    assert.equal(verifyHistoricalJsonDigest(w12Doc, 'reportDigest', { mode: 'sortedJson' }).ok, true);
+    assert.equal(verifyHistoricalJsonDigest(w24Doc, 'artifactSha256', { mode: 'canonicalJson' }).ok, true);
+    assert.equal(verifyHistoricalJsonDigest(w25Doc, 'artifactSha256', { mode: 'canonicalJson' }).ok, true);
+
+    // Negative: tampered historical .v1.json digest fails closed.
+    assert.throws(
+        () => verifyHistoricalJsonDigest({ ...w12Doc, cohortSizeTamper: true }, 'reportDigest', { mode: 'sortedJson' }),
+        /HISTORICAL_JSON_DIGEST_MISMATCH:reportDigest/u,
+    );
+    assert.throws(
+        () => verifyHistoricalJsonDigest({ ...w24Doc, allChecksPassed: false }, 'artifactSha256', { mode: 'canonicalJson' }),
+        /HISTORICAL_JSON_DIGEST_MISMATCH:artifactSha256/u,
+    );
+
+    // Negative: regressed activeAuthorityKeysScope005 (53 < baseline 54) fails closed.
+    assert.throws(
+        () => verifyReconciliation(reconciliation, fixtureRead, { activeDecisionCount: 53 }),
+        /PHASE5D_CENSUS_MISMATCH:activeAuthorityKeysScope005:53/u,
+    );
+
+    // Negative: sourceAuthentication: 'AUTHENTICATED' fails closed on promoted ledger entry.
+    const authEntry = {
+        contentDigest: targetBundle.contentDigest,
+        sourceAuthentication: { status: 'AUTHENTICATED' },
+        rights: { status: 'UNRESOLVED' },
+        aiVerification: [validDecision],
+    };
+    const releasedCand = { candidateId: targetBundle.token, publication: 'released', contentDigest: targetBundle.contentDigest };
+    assert.equal(isLegitimatelyPromotedLedgerEntry(authEntry, releasedCand), false);
+    assert.throws(
+        () => verifyReconciliation(reconciliation, makePromotedFixture({ sourceAuthentication: { status: 'AUTHENTICATED' } })),
+        /PHASE5D_V3_RELEASE_SHA/u,
+    );
+
+    // Negative: fake unreviewed promotion (publication: 'released' with empty aiVerification) fails closed.
+    assert.equal(
+        isLegitimatelyPromotedLedgerEntry({ ...authEntry, sourceAuthentication: { status: 'UNRESOLVED' }, aiVerification: [] }, releasedCand),
+        false,
+    );
+    assert.throws(
+        () => verifyReconciliation(reconciliation, makePromotedFixture({ aiVerification: [] })),
+        /PHASE5D_V3_RELEASE_SHA/u,
+    );
 });
