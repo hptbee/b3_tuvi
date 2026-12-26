@@ -484,7 +484,22 @@ export async function buildWave25IntegrationAndReadinessArtifact({
             includeTemporalWpqContracts: true,
             includeControlledSynthesisAxes: true,
         });
-        if (pipe.ok && pipe.publication === 'WITHHELD' && pipe.provenance.chartDigest === item.liveSnapshot.chartDigest) {
+        const isLeapDay15 =
+            item.liveSnapshot?.lunarDate?.isLeapMonth === true
+            && item.liveSnapshot?.lunarDate?.lunarDay === 15;
+        const expectedOutcomeOk = isLeapDay15
+            ? (
+                pipe.ok === false
+                && pipe.reasonCode === 'LEAP_MONTH_DAY15_SPLIT_CONFLICT'
+                && pipe.layers?.layer3?.temporalPointers?.temporalWpqContracts?.ok === true
+                && pipe.layers?.layer3?.songLocAndSongKyContract?.reasonCode === 'LEAP_MONTH_DAY15_SPLIT_CONFLICT'
+            )
+            : pipe.ok === true;
+        if (
+            expectedOutcomeOk
+            && pipe.publication === 'WITHHELD'
+            && pipe.provenance?.chartDigest === item.liveSnapshot.chartDigest
+        ) {
             anti2AdditionsPassed += 1;
         }
     }

@@ -42,7 +42,7 @@
 | [`wave26-tuhoa-phitinh-lainhan.v1.json`](../tuhoa-phitinh-lainhan/wave26-tuhoa-phitinh-lainhan.v1.json) | — | `artifactSha256: c61959fd28951cfa4846e2de98ead315f6c0f0fa6dc259357babf8b99d587472` |
 | [`lai-nhan-120-reference-corpus.v1.json`](../tuhoa-phitinh-lainhan/lai-nhan-120-reference-corpus.v1.json) | — | `corpusSha256: f7437176be598ab4b3bf21f3b8ccb5e390926bd1e17686c32f3d340df44e09fd` |
 | [`wave26-temporal-multiplate-engine.v1.json`](../temporal-multiplate-engine/wave26-temporal-multiplate-engine.v1.json) | — | `lfSha256: a61ea72a57cd3ef9d5e20a9854fd99e7ff40b2a866c9687942802618f7a97c86` |
-| [`wave26-controlled-synthesis-and-golden.v1.json`](./wave26-controlled-synthesis-and-golden.v1.json) | — | `artifactSha256: f7a474599eab377ef990d40fb22997ae7b08aa44abe4c9cc095a9645242be7f1` |
+| [`wave26-controlled-synthesis-and-golden.v1.json`](./wave26-controlled-synthesis-and-golden.v1.json) | — | `artifactSha256: 35315c071ef852b6f2c1b2212ff6c2d9043f091207fa8f4e33bc6e854c497365` |
 
 ---
 

@@ -53,8 +53,8 @@
         "servedContextualUnitCount": 75,
         "undeterminedContextualUnitCount": 8
       },
-      "liveSynthesisDigestSha256": "dfcef9d43c9cf2f23d76e8710555954c09efb33d1917bfa995802e48bc73e0ee",
-      "defaultSynthesisDigestSha256": "40aff71688e40d2b5e8315226d231e93221ec98e36469f122aafb57d31fb76fe"
+      "liveSynthesisDigestSha256": "1e411e667b92e87bfe5c71f70ac69839844d9c5fe45218ab7a4bc0019eece58d",
+      "defaultSynthesisDigestSha256": "24ab3e65f7df29a70e4e902d23961e763cb0b908761d62eeef85a0090f220a1a"
     },
     "phaseG2_sixPairedAxesAndD4Upgrade": {
       "passed": true,
@@ -279,21 +279,21 @@
         "backendTestCountNonDecreasing": true,
         "allThreeMasterHandoffDocsExist": true
       },
-      "backendTestFileCount": 725,
+      "backendTestFileCount": 726,
       "publicToPrivateIsolationVerified": {
         "passed": true,
-        "scannedPublicFilesCount": 517,
+        "scannedPublicFilesCount": 518,
         "privateImportHits": []
       },
       "fileHygieneReports": [
         {
           "file": "backend/private/integrationHub/multiLevelSynthesisV26.js",
           "crCount": 0,
-          "lineCount": 2320,
+          "lineCount": 2332,
           "under4500Lines": true,
           "pathLeakHit": false,
           "test1bBannedHits": [],
-          "sha256Lf": "0f99b7f533eef145c674f76a689211415dab0a9798ffa7e7cc9e9047a0ff9336",
+          "sha256Lf": "f93ca0a822272147db0dc01f1fa9fd13a92ab008c11dab6fac734b8789470d2a",
           "passed": true
         },
         {
@@ -373,5 +373,5 @@
       ]
     }
   },
-  "artifactSha256": "f7a474599eab377ef990d40fb22997ae7b08aa44abe4c9cc095a9645242be7f1"
+  "artifactSha256": "35315c071ef852b6f2c1b2212ff6c2d9043f091207fa8f4e33bc6e854c497365"
 }
