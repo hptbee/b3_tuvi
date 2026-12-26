@@ -518,6 +518,8 @@ function resolvePalaceRecord(chart, palaceIdOrPos) {
 }
 
 // Preserve legacy chartDigest placement in boxes while mapping V3/UI taxonomy accurately:
+// GOLDEN-DIGEST INVARIANT: backend/src/engine/tuviRules.mjs keeps "Tướng Quân" and "Quan Phù" in boxes[pos].goodStars
+// to preserve chartDigest immutability and P5 chart-synthesis.json input pin 38b34638...; UI taxonomy overrides them here.
 // tuong_quan ("Tướng Quân") -> unfavourable (adverse / Sát/Bại), quan_phu_f9 ("Quan Phù") -> mixed (other / Khác).
 // Prefer canonical starId when present; fall back to exact star.name only for legacy stars without starId.
 export function supportingToneBucket(star) {
