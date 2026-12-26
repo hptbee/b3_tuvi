@@ -675,40 +675,30 @@ export function computeCanonicalLifecycleState(rawInput) {
         || activeStates.includes('FULLY_SATISFIED_THANH_CACH')
         || activeStates.includes('PARTIALLY_SATISFIED');
 
-    // Step 2: Favourable reinforcement axis (never nets away breakers or adverse signals)
+    // Step 2: Favourable reinforcement axis (non-gating; requires source support, never nets away breakers or downgrades clean Thanh Cach)
     let reinforcementMatched = false;
     if (structurallyActive && reinforcement.specified) {
         if (reinforcement.status === M) {
-            reinforcementMatched = true;
-            activeStates.push('FAVOURABLE_REINFORCEMENT');
-            transitions.push({
-                fromState: activeStates.includes('FULLY_SATISFIED_THANH_CACH')
-                    ? 'FULLY_SATISFIED_THANH_CACH'
-                    : 'BASE_STRUCTURAL_PRESENT',
-                toState: 'FAVOURABLE_REINFORCEMENT',
-                trigger: 'REINFORCEMENT_PREDICATE_MATCH',
-                evidenceRefs: uniqueOrdered([
-                    ...reinforcement.evidenceRefs,
-                    `predicate:${reinforcement.predicateId}`,
-                ]),
-                reasonCodes: ['FAVOURABLE_REINFORCEMENT_PRESENT'],
-            });
-        } else if (reinforcement.status === U) {
-            reasonCodes.push(...reinforcement.reasonCodes, ...reinforcement.blockedOperands, 'REINFORCEMENT_UNRESOLVED');
-            if (!activeStates.includes('EXPLICITLY_UNRESOLVED')) {
-                const prevState = activeStates[activeStates.length - 1] ?? 'BASE_STRUCTURAL_PRESENT';
-                activeStates.push('EXPLICITLY_UNRESOLVED');
+            if (reinforcement.sourceSupported) {
+                reinforcementMatched = true;
+                activeStates.push('FAVOURABLE_REINFORCEMENT');
                 transitions.push({
-                    fromState: prevState,
-                    toState: 'EXPLICITLY_UNRESOLVED',
-                    trigger: 'REINFORCEMENT_GATED_UNRESOLVED',
+                    fromState: activeStates.includes('FULLY_SATISFIED_THANH_CACH')
+                        ? 'FULLY_SATISFIED_THANH_CACH'
+                        : 'BASE_STRUCTURAL_PRESENT',
+                    toState: 'FAVOURABLE_REINFORCEMENT',
+                    trigger: 'REINFORCEMENT_PREDICATE_MATCH',
                     evidenceRefs: uniqueOrdered([
                         ...reinforcement.evidenceRefs,
                         `predicate:${reinforcement.predicateId}`,
                     ]),
-                    reasonCodes: uniqueOrdered([...reinforcement.reasonCodes, ...reinforcement.blockedOperands, 'REINFORCEMENT_UNRESOLVED']),
+                    reasonCodes: ['FAVOURABLE_REINFORCEMENT_PRESENT'],
                 });
+            } else {
+                reasonCodes.push('UNSUPPORTED_REINFORCEMENT_IGNORED');
             }
+        } else if (reinforcement.status === U) {
+            reasonCodes.push(...reinforcement.reasonCodes, ...reinforcement.blockedOperands, 'REINFORCEMENT_UNRESOLVED');
         }
     }
 
@@ -896,7 +886,8 @@ export function computeCanonicalLifecycleState(rawInput) {
             }
         } else if (rescue.status === U) {
             reasonCodes.push(...rescue.reasonCodes, ...rescue.blockedOperands, 'RESCUE_EVALUATION_UNRESOLVED');
-            if (!activeStates.includes('EXPLICITLY_UNRESOLVED')) {
+            const breakerRelevantForRescue = breakerMatched || breaker.status === U || breakerIncompleteHeld;
+            if (breakerRelevantForRescue && !activeStates.includes('EXPLICITLY_UNRESOLVED')) {
                 activeStates.push('EXPLICITLY_UNRESOLVED');
                 transitions.push({
                     fromState: breakerMatched ? 'FORMATION_BROKEN_PHA_CACH' : 'BASE_STRUCTURAL_PRESENT',
@@ -923,14 +914,12 @@ export function computeCanonicalLifecycleState(rawInput) {
         primaryLifecycleState = 'EXPLICITLY_UNRESOLVED';
     } else if (rescueMatched && breakerMatched) {
         primaryLifecycleState = 'CUU_GIAI_RESTORED';
-    } else if (transformationMatched) {
-        primaryLifecycleState = 'FORMATION_TRANSFORMED_BIEN_CACH';
     } else if (breakerMatched) {
         primaryLifecycleState = 'FORMATION_BROKEN_PHA_CACH';
+    } else if (transformationMatched) {
+        primaryLifecycleState = 'FORMATION_TRANSFORMED_BIEN_CACH';
     } else if (dedupedActiveStates.includes('FULLY_SATISFIED_THANH_CACH')) {
-        primaryLifecycleState = reinforcementMatched
-            ? 'FAVOURABLE_REINFORCEMENT'
-            : 'FULLY_SATISFIED_THANH_CACH';
+        primaryLifecycleState = 'FULLY_SATISFIED_THANH_CACH';
     } else if (dedupedActiveStates.includes('PARTIALLY_SATISFIED')) {
         primaryLifecycleState = 'PARTIALLY_SATISFIED';
     } else if (dedupedActiveStates.includes('BASE_STRUCTURAL_PRESENT')) {
@@ -941,9 +930,9 @@ export function computeCanonicalLifecycleState(rawInput) {
 
     const bothBreakAndRescueActive = breakerMatched && rescueMatched;
     const contradictorySignalsCoexisting = Boolean(
-        (reinforcementMatched && (breakerMatched || adverseSignals.length > 0))
-        || (bothBreakAndRescueActive)
+        bothBreakAndRescueActive
         || (breakerMatched && transformationMatched)
+        || (reinforcementMatched && (breakerMatched || adverseSignals.length > 0))
         || (dedupedActiveStates.includes('FULLY_SATISFIED_THANH_CACH') && (adverseSignals.length > 0 || polarityContrastSignals.length > 0))
     );
 
@@ -973,6 +962,7 @@ export function computeCanonicalLifecycleState(rawInput) {
             reinforcement: {
                 status: reinforcement.status,
                 matched: reinforcementMatched,
+                sourceSupported: reinforcement.sourceSupported,
                 evidenceRefs: reinforcement.evidenceRefs,
             },
             breaker: {

@@ -735,7 +735,8 @@ test('Req 9 (WS3/BUG-5): scope006FormationReadiness reconciles exact 29-definiti
     assert.equal(v38bClosed.conditionStatus, 'MATCH');
     assert.equal(v38bClosed.structuralStatus, 'UNRESOLVED');
     assert.equal(v38bClosed.readinessStatus, 'BLOCKED_SCOPE005_HOLD');
-    assert.equal(v38bClosed.dynamicLifecycleState, 'FULLY_SATISFIED_THANH_CACH');
+    // Phase 6A W9-7: FD-V38B now wires source-supported Q-19.5 breaker parity, aligning with structuralStatus UNRESOLVED / QUALIFIER_UNRESOLVED
+    assert.equal(v38bClosed.dynamicLifecycleState, 'EXPLICITLY_UNRESOLVED');
     assert.ok(v38bClosed.reasonCodes.includes('VARIANT_CONFLICT_OPEN:combo_38'));
     assertLocks(v38bClosed);
     const v38bSim = evaluateScope006FormationReadiness('FD-V38B', advCe01, { simulatedScope006Gates: SIM_ALL_SCOPE006 });

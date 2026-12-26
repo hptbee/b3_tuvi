@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
+import {types} from 'node:util';
 import {loadP2EncodingInputs,compileP2Placement} from '../semantics/interpretationV3/p2Encoding.js';
 import {prepareV3P2Unit} from '../semantics/interpretationV3/p2Preparation.js';
 import {prepareV3Chart,evaluateV3Batch} from '../semantics/interpretationV3/applicability.js';
@@ -36,6 +37,11 @@ const QUAN_LOC_DECISION_UNIT_IDS=Object.freeze(['P2:tu_vi:quan_loc:1','P2:that_s
 const QUAN_LOC_DECISION_UNIT_SET=new Set(QUAN_LOC_DECISION_UNIT_IDS);
 const REF001_EXECUTED_IDS=Object.freeze([...REF001_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS]);
 const OWNER_MODES=new Set(['OWNER_ADOPTION',COMBINED_AUTHORITY_MODE]);
+const CANONICAL_DIGEST_FORBIDDEN_KEYS=new Set(['__proto__','constructor','prototype']);
+const CANONICAL_DIGEST_MAX_DEPTH=32;
+const CANONICAL_DIGEST_MAX_NODES=4096;
+function hasProxyOrAccessorDeep(v,seen=new WeakSet(),depth=0,budget={count:0}){if(v===null||v===undefined)return false;const t=typeof v;if(t==='function'||t==='bigint'||t==='symbol')return true;if(t!=='object')return false;if(types.isProxy(v))return true;if(depth>CANONICAL_DIGEST_MAX_DEPTH||++budget.count>CANONICAL_DIGEST_MAX_NODES)return true;if(seen.has(v))return true;seen.add(v);try{const isArr=Array.isArray(v);const proto=Object.getPrototypeOf(v);if(isArr?proto!==Array.prototype:(proto!==Object.prototype&&proto!==null))return true;if(Object.getOwnPropertySymbols(v).length>0)return true;const keys=Object.getOwnPropertyNames(v);if(isArr){if(v.length>CANONICAL_DIGEST_MAX_NODES||keys.length!==v.length+1)return true;for(let i=0;i<v.length;i+=1)if(keys[i]!==String(i))return true;if(keys[v.length]!=='length')return true;}for(const k of keys){if(CANONICAL_DIGEST_FORBIDDEN_KEYS.has(k))return true;const d=Object.getOwnPropertyDescriptor(v,k);if(!d||d.get!==undefined||d.set!==undefined||hasProxyOrAccessorDeep(d.value,seen,depth+1,budget))return true;}return false;}catch{return true;}finally{seen.delete(v);}}
+export const canonicalDefDigest=def=>{if(!def||typeof def!=='object'||types.isProxy(def)||Array.isArray(def)||hasProxyOrAccessorDeep(def))return null;if(Object.hasOwn(def,'definitionDigestV1')){const core=Object.create(null);for(const k of Object.keys(def)){if(k!=='definitionDigestV1')core[k]=def[k];}return definitionDigestV1(core);}return definitionDigestV1(def);};
 const P3_FORMATION_UNIT_SET=new Set(P3_FORMATION_UNIT_IDS);
 const P3_D2_BASE=Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT']);
 const P3_D2P3=Object.freeze([...P3_D2_BASE,'MDC-D2P3/1#D2P-3']);
@@ -270,7 +276,7 @@ export function createPublishedP2Executor(root,{capability=null}={}){
     const tbDefs=[],w1Defs=[],allDefs=new Map();
     for(const spec of Object.values(P3_FORMATION_SPECS)){
      const def=spec.tier==='TIER_2_W1'?w1Pool.get(spec.definitionId):tbPool.get(spec.definitionId);
-     if(!def||def.formationId!==spec.formationId||definitionDigestV1(def)!==spec.definitionDigestV1)throw Error('V3_FORMATION_DEFINITION_DIGEST_MISMATCH');
+     if(!def||def.formationId!==spec.formationId||canonicalDefDigest(def)!==spec.definitionDigestV1)throw Error('V3_FORMATION_DEFINITION_DIGEST_MISMATCH');
      allDefs.set(def.definitionId,def);
      if(spec.tier==='TIER_2_W1')w1Defs.push(def);else tbDefs.push(def);
     }

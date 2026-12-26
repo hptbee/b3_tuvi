@@ -1146,8 +1146,58 @@ export const FORMATION_LIFECYCLE_METADATA_PHASE5C_12 = deepFreeze([
     },
 ]);
 
-// The adjacent W1 row records a historical relationship, not shared source
-// authority. Keep the old peer addressable without counting it as a sourced row.
+// The adjacent W1 rows record a historical relationship, not shared source
+// authority. Keep the old peers addressable without counting them as sourced rows.
+const HISTORICAL_FD_P57_LIFECYCLE = deepFreeze({
+    combinationId: 'combo_57',
+    definitionId: 'FD-P57',
+    definitionIds: ['FD-P57'],
+    nameVi: 'Không Kiếp Giáp Mệnh',
+    anchors: ['menh'],
+    sources: [],
+    evidenceHoldReason: 'UNSOURCED_PEER_NO_PRIMARY_SPAN',
+    thanhCach: UNRESOLVED_NO_PRIMARY,
+    phaCach: UNRESOLVED_NO_PRIMARY,
+    bienCach: UNRESOLVED_NO_PRIMARY,
+    cuuGiai: UNRESOLVED_NO_PRIMARY,
+    publicLifecycle: {
+        thanhCach: 'UNRESOLVED',
+        phaCach: 'UNRESOLVED',
+        bienCach: 'UNRESOLVED',
+        cuuGiai: 'UNRESOLVED',
+    },
+});
+
+const ADDITIVE_W1_COMBO_57_LIFECYCLE = deepFreeze({
+    combinationId: 'combo_57',
+    definitionId: 'W3-W1-COMBO_57',
+    definitionIds: ['W3-W1-COMBO_57'],
+    historicalDefinitionId: 'FD-P57',
+    nameVi: 'Không Kiếp Giáp Mệnh (Minh W1)',
+    anchors: ['menh'],
+    sources: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt:L30-34'],
+    thanhCach: {
+        status: 'SOURCE_BACKED_PRIMARY_SPAN',
+        summary: 'Minh W1: Địa Không và Địa Kiếp giáp hai bên cung Mệnh kết hợp Hóa Kỵ tại Mệnh (S6-D3-NATAL); FD-P57 lịch sử giữ nguyên.',
+        predicateRequirements: ['and(flank_split(menh, [dia_khong, dia_kiep]), tu_hoa(hoa_ky @ menh))'],
+    },
+    phaCach: {
+        status: 'NOT_APPLICABLE_BASE_ADVERSE_FORMATION',
+        clause: 'Bản thân cách cục là Giáp Bại cách (bất lợi).',
+    },
+    bienCach: {
+        status: 'SOURCE_SUPPORTED_KY_AGGRAVATION_D3_GATED',
+        clause: 'Mệnh hiềm Hóa Kỵ hựu kiêm thử tam giáp giả vi chi giáp bại (S6-D3-NATAL Hóa Kỵ tại Mệnh).',
+        predicateRequirements: ['and(flank_split(menh, [dia_khong, dia_kiep]), tu_hoa(hoa_ky @ menh))'],
+    },
+    cuuGiai: UNRESOLVED_NO_PRIMARY,
+    schoolDisagreements: ['Tân Biên không có span riêng cho combo_57; tách W3-W1-COMBO_57 khỏi FD-P57 (OD-SRC-TB-01).'],
+    publicLifecycle: PUBLIC_LIFECYCLE_CLEAN,
+    winner: null,
+    publication: 'WITHHELD',
+    interpretationAllowed: false,
+});
+
 const HISTORICAL_FD_P58_LIFECYCLE = deepFreeze({
     combinationId: 'combo_58',
     definitionId: 'FD-P58',
@@ -1177,6 +1227,9 @@ for (const entry of FORMATION_LIFECYCLE_METADATA_PHASE5C_12) {
     }
 }
 
+LIFECYCLE_BY_ID.set('combo_57', HISTORICAL_FD_P57_LIFECYCLE);
+LIFECYCLE_BY_DEF_ID.set('FD-P57', HISTORICAL_FD_P57_LIFECYCLE);
+LIFECYCLE_BY_DEF_ID.set('W3-W1-COMBO_57', ADDITIVE_W1_COMBO_57_LIFECYCLE);
 LIFECYCLE_BY_ID.set('combo_58', HISTORICAL_FD_P58_LIFECYCLE);
 LIFECYCLE_BY_DEF_ID.set('FD-P58', HISTORICAL_FD_P58_LIFECYCLE);
 

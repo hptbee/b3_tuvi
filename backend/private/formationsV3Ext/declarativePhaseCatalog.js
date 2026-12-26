@@ -17,9 +17,9 @@
 
 import { types } from 'node:util';
 import { PALACE_FUNCTION_ORDER } from '../../src/engine/palaceCatalog.js';
-import { isB3LunarYearUncertain } from '../../src/calendar/b3Calendar.js';
+import { convertB3, isB3LunarYearUncertain } from '../../src/calendar/b3Calendar.js';
 import { formationChartRecord } from '../../src/knowledge/semantics/formationsV3/chartFacts.js';
-import { FORMATION_CONFLICT_VARIANTS_V1 } from '../../src/knowledge/semantics/formationsV3/catalogV2.js';
+import { FORMATION_CAPTURES_V1, FORMATION_CONFLICT_VARIANTS_V1 } from '../../src/knowledge/semantics/formationsV3/catalogV2.js';
 import { FORMATION_LIFECYCLE_METADATA_23 } from '../../src/knowledge/semantics/formationsV3/formationLifecycleMetadata.js';
 import { M, N, U } from '../../src/knowledge/semantics/formationsV3/status.js';
 import {
@@ -567,7 +567,7 @@ const RAW_DECLARATIVE_PHASE_SPECS = [
                 evidenceRefs: ['A3-SPEC-WM22-01#loc_ton_tptc'],
             }),
             breaker: phaseSpec({
-                predicateId: 'combo_01:breaker_wave25_6sat',
+                predicateId: 'combo_01:breaker_6sat',
                 ast: {
                     op: 'and',
                     items: [
@@ -605,7 +605,7 @@ const RAW_DECLARATIVE_PHASE_SPECS = [
                 sourceSupported: true,
                 evidenceRefs: ['A3-SPEC-WM22-01#transformation_or_restoration'],
                 blockingContracts: ['MDC-D3/1#FORMATIONS'],
-                targetBreakerIds: ['combo_01:breaker_wave25_6sat'],
+                targetBreakerIds: ['combo_01:breaker_6sat'],
             }),
         },
     },
@@ -615,7 +615,7 @@ const RAW_DECLARATIVE_PHASE_SPECS = [
         definitionId: 'WF12-03',
         cohort: 'WAVE_FLAGSHIP_CONTRASTS',
         name: 'Nhật Chiếu Lôi Môn',
-        anchors: ['menh'],
+        anchors: ['menh', 'quan_loc'],
         requiredContracts: ['MDC-D2/1', 'MDC-D3/1#FORMATIONS', 'DN_BOUNDARY_OPEN'],
         phases: {
             baseStructure: phaseSpec({
@@ -1181,7 +1181,14 @@ const RAW_DECLARATIVE_PHASE_SPECS = [
                     op: 'and',
                     items: [
                         { op: 'flank_split', target: 'menh', starIds: ['hoa_tinh', 'linh_tinh'] },
-                        { op: 'tu_hoa', starIds: ['hoa_ky'], target: 'menh', at: 'target' },
+                        {
+                            op: 'or',
+                            items: [
+                                { op: 'tu_hoa', starIds: ['hoa_ky'], target: 'menh', at: 'target' },
+                                { op: 'relative_offset_branch', target: 'menh', starIds: ['hoa_ky'], offset: -1, quantifier: 'all' },
+                                { op: 'relative_offset_branch', target: 'menh', starIds: ['hoa_ky'], offset: 1, quantifier: 'all' },
+                            ],
+                        },
                     ],
                 },
                 sourceSupported: true,
@@ -1303,7 +1310,7 @@ const RAW_DECLARATIVE_PHASE_SPECS = [
         cohort: 'PHASE5C_DEEP_LIFECYCLE',
         name: 'Cự Hỏa Kình Dương',
         anchors: ['menh'],
-        requiredContracts: ['MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE'],
+        requiredContracts: ['CONV-HOI-HOP-ZONE', 'MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE'],
         phases: {
             baseStructure: phaseSpec({
                 predicateId: 'combo_27:base',
@@ -1311,7 +1318,8 @@ const RAW_DECLARATIVE_PHASE_SPECS = [
                     op: 'and',
                     items: [
                         { op: 'stars_in_zone', target: 'menh', starIds: ['cu_mon'], at: 'target', quantifier: 'all' },
-                        { op: 'stars_in_zone', target: 'menh', starIds: ['hoa_tinh', 'kinh_duong', 'da_la'], at: 'tam_phuong_tu_chinh', quantifier: 'all' },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['hoa_tinh', 'kinh_duong', 'da_la'], at: { convention: 'CONV-HOI-HOP-ZONE' }, quantifier: 'all' },
+                        { op: 'undefined_set', label: 'nhiều sao xấu xa ác độc', evidenceRef: 'phu-giai/90 "cùng với nhiều sao xấu xa ác độc" names no star set' },
                     ],
                 },
                 sourceSupported: true,
@@ -1323,7 +1331,8 @@ const RAW_DECLARATIVE_PHASE_SPECS = [
                     op: 'and',
                     items: [
                         { op: 'stars_in_zone', target: 'menh', starIds: ['cu_mon'], at: 'target', quantifier: 'all' },
-                        { op: 'stars_in_zone', target: 'menh', starIds: ['hoa_tinh', 'kinh_duong', 'da_la'], at: 'tam_phuong_tu_chinh', quantifier: 'all' },
+                        { op: 'stars_in_zone', target: 'menh', starIds: ['hoa_tinh', 'kinh_duong', 'da_la'], at: { convention: 'CONV-HOI-HOP-ZONE' }, quantifier: 'all' },
+                        { op: 'undefined_set', label: 'nhiều sao xấu xa ác độc', evidenceRef: 'phu-giai/90 "cùng với nhiều sao xấu xa ác độc" names no star set' },
                     ],
                 },
                 sourceSupported: true,
@@ -1333,7 +1342,7 @@ const RAW_DECLARATIVE_PHASE_SPECS = [
             breaker: null,
             transformation: phaseSpec({
                 predicateId: 'combo_27:bien_cach_many_bad_stars',
-                ast: { op: 'undefined_set', label: 'cùng với nhiều sao xấu xa ác độc', evidenceRef: 'docs/knowledge/passages/cu-hoa-kinh-duong/span.txt' },
+                ast: { op: 'undefined_set', label: 'nhiều sao xấu xa ác độc', evidenceRef: 'docs/knowledge/passages/cu-hoa-kinh-duong/span.txt' },
                 sourceSupported: true,
                 evidenceRefs: ['docs/knowledge/passages/cu-hoa-kinh-duong/span.txt'],
                 blockingContracts: ['MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE'],
@@ -1617,84 +1626,182 @@ const CONFLICT_VARIANT_BASE_OVERRIDES = {
     'FD-V55B': { op: 'stars_in_zone', target: 'menh', starIds: ['thai_duong'], at: 'target', quantifier: 'all' },
 };
 
-const RAW_CONFLICT_VARIANT_DECLARATIVE_SPECS = FORMATION_CONFLICT_VARIANTS_V1
-    .filter((def) => !BASE_DECL_DEF_IDS.has(def.definitionId))
-    .map((def) => {
-        const meta = META23_BY_COMBO_ID.get(def.formationId);
-        const primaryReading = def.readings[0];
-        const conditionAst = primaryReading.condition;
-        const exclusionAst = primaryReading.exclusion ?? null;
-        const evRefs = uniqueOrdered([
-            primaryReading.evidenceRef,
-            meta ? `${meta.spanFile}#${meta.locator}` : null,
-        ]);
-        const baseAst = CONFLICT_VARIANT_BASE_OVERRIDES[def.definitionId] ?? conditionAst;
-        const isV05B = def.definitionId === 'FD-V05B';
-        const isV26B = def.definitionId === 'FD-V26B';
-        const estBlocking = [];
-        if (isV26B) estBlocking.push('SP-01', 'MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE');
-        if (def.definitionId === 'FD-V34B') estBlocking.push('MDC-D1-D6/1#D1', 'MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE');
-        if (def.definitionId === 'FD-V55B') estBlocking.push('MDC-D1-D6/1#D1');
+const Q195_VARIANT_DEF_IDS = new Set(['FD-V05B', 'FD-V11A', 'FD-V11B', 'FD-V38A', 'FD-V38B']);
 
-        return {
-            specId: `DPC-CV-${def.definitionId}`,
-            formationId: def.formationId,
-            definitionId: def.definitionId,
-            cohort: 'CONFLICT_VARIANT_ADDITIVE',
-            name: def.name,
-            anchors: meta?.anchors ?? ['menh'],
-            requiredContracts: ['MDC-D2/1', 'CONFLICT_HOLD_UNDECIDED'],
-            phases: {
-                baseStructure: phaseSpec({
-                    predicateId: `${def.definitionId}:base`,
-                    ast: baseAst,
-                    sourceSupported: def.usage === 'source_bound',
-                    evidenceRefs: evRefs,
-                }),
-                establishment: phaseSpec({
-                    predicateId: `${def.definitionId}:establishment`,
-                    ast: conditionAst,
-                    sourceSupported: def.usage === 'source_bound',
-                    evidenceRefs: evRefs,
-                    blockingContracts: estBlocking,
-                }),
-                reinforcement: null,
-                breaker: isV05B
-                    ? phaseSpec({
-                        predicateId: 'FD-V05B:breaker_q19_5',
-                        ast: def.qualifiers[0].tree,
-                        sourceSupported: true,
-                        evidenceRefs: [primaryReading.evidenceRef, 'docs/knowledge/passages/nhat-nguyet-tinh-minh/span.txt#19.5'],
-                        blockingContracts: ['SP-01', 'MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE'],
-                    })
-                    : (exclusionAst
+const RAW_CONFLICT_VARIANT_DECLARATIVE_SPECS = [
+    ...FORMATION_CONFLICT_VARIANTS_V1
+        .filter((def) => !BASE_DECL_DEF_IDS.has(def.definitionId))
+        .map((def) => {
+            const meta = META23_BY_COMBO_ID.get(def.formationId);
+            const primaryReading = def.readings[0];
+            const conditionAst = primaryReading.condition;
+            const exclusionAst = primaryReading.exclusion ?? null;
+            const evRefs = uniqueOrdered([
+                primaryReading.evidenceRef,
+                meta ? `${meta.spanFile}#${meta.locator}` : null,
+            ]);
+            const baseAst = CONFLICT_VARIANT_BASE_OVERRIDES[def.definitionId] ?? conditionAst;
+            const hasQ195Breaker = Q195_VARIANT_DEF_IDS.has(def.definitionId) && Boolean(def.qualifiers?.[0]?.tree);
+            const isV26B = def.definitionId === 'FD-V26B';
+            const estBlocking = [];
+            if (isV26B) estBlocking.push('SP-01', 'MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE');
+            if (def.definitionId === 'FD-V34B') estBlocking.push('MDC-D1-D6/1#D1', 'MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE');
+            if (def.definitionId === 'FD-V55B') estBlocking.push('MDC-D1-D6/1#D1');
+
+            return {
+                specId: `DPC-CV-${def.definitionId}`,
+                formationId: def.formationId,
+                definitionId: def.definitionId,
+                cohort: 'CONFLICT_VARIANT_ADDITIVE',
+                name: def.name,
+                anchors: meta?.anchors ?? ['menh'],
+                requiredContracts: ['MDC-D2/1', 'CONFLICT_HOLD_UNDECIDED'],
+                phases: {
+                    baseStructure: phaseSpec({
+                        predicateId: `${def.definitionId}:base`,
+                        ast: baseAst,
+                        sourceSupported: def.usage === 'source_bound',
+                        evidenceRefs: evRefs,
+                    }),
+                    establishment: phaseSpec({
+                        predicateId: `${def.definitionId}:establishment`,
+                        ast: conditionAst,
+                        sourceSupported: def.usage === 'source_bound',
+                        evidenceRefs: evRefs,
+                        blockingContracts: estBlocking,
+                    }),
+                    reinforcement: null,
+                    breaker: hasQ195Breaker
                         ? phaseSpec({
-                            predicateId: `${def.definitionId}:breaker`,
-                            ast: exclusionAst,
-                            sourceSupported: def.usage === 'source_bound',
-                            evidenceRefs: evRefs,
+                            predicateId: `${def.definitionId}:breaker_q19_5`,
+                            ast: def.qualifiers[0].tree,
+                            sourceSupported: true,
+                            evidenceRefs: uniqueOrdered([
+                                primaryReading.evidenceRef,
+                                meta ? `${meta.spanFile}#19.5` : null,
+                            ]),
+                            blockingContracts: ['SP-01', 'MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE'],
                         })
-                        : null),
-                transformation: null,
-                rescue: isV26B
-                    ? phaseSpec({
-                        predicateId: 'FD-V26B:rescue_cross_school_19_5_vs_w1',
-                        ast: {
-                            op: 'undefined_set',
-                            label: 'nhiều sao sáng sủa tốt đẹp (T1 19.5 vs W1 vô dụng)',
-                            evidenceRef: 'w1_dingju_C.txt:L53-55',
-                        },
-                        sourceSupported: true,
-                        evidenceRefs: [primaryReading.evidenceRef, 'docs/knowledge/passages/ma-lac-khong-vong/span.txt', 'w1_dingju_C.txt:L53-55'],
-                        blockingContracts: ['MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE'],
-                    })
-                    : null,
-            },
-        };
-    });
+                        : (exclusionAst
+                            ? phaseSpec({
+                                predicateId: `${def.definitionId}:breaker`,
+                                ast: exclusionAst,
+                                sourceSupported: def.usage === 'source_bound',
+                                evidenceRefs: evRefs,
+                            })
+                            : null),
+                    transformation: null,
+                    rescue: isV26B
+                        ? phaseSpec({
+                            predicateId: 'FD-V26B:rescue_cross_school_19_5_vs_w1',
+                            ast: {
+                                op: 'undefined_set',
+                                label: 'nhiều sao sáng sủa tốt đẹp (T1 19.5 vs W1 vô dụng)',
+                                evidenceRef: 'w1_dingju_C.txt:L53-55',
+                            },
+                            sourceSupported: true,
+                            evidenceRefs: [primaryReading.evidenceRef, 'docs/knowledge/passages/ma-lac-khong-vong/span.txt', 'w1_dingju_C.txt:L53-55'],
+                            blockingContracts: ['MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE'],
+                        })
+                        : null,
+                },
+            };
+        }),
+    ...FORMATION_CAPTURES_V1
+        .filter((def) => def.definitionId === 'FD-C60A' || def.definitionId === 'FD-C60B')
+        .map((def) => {
+            const primaryReading = def.readings[0];
+            const conditionAst = primaryReading.condition;
+            const evRefs = uniqueOrdered([
+                primaryReading.evidenceRef,
+                `catalogV2.js#${def.definitionId}`,
+            ]);
+            return {
+                specId: `DPC-CV-${def.definitionId}`,
+                formationId: def.formationId,
+                definitionId: def.definitionId,
+                cohort: 'CONFLICT_VARIANT_ADDITIVE',
+                name: def.name,
+                anchors: def.anchors ?? ['menh'],
+                evidenceHoldReason: 'CAPTURE_BOUND_NO_VERBATIM_SPAN',
+                requiredContracts: ['OD-SRC-TB-01', 'CONFLICT_HOLD_UNDECIDED'],
+                phases: {
+                    baseStructure: phaseSpec({
+                        predicateId: `${def.definitionId}:base`,
+                        ast: conditionAst,
+                        sourceSupported: false,
+                        evidenceRefs: evRefs,
+                    }),
+                    establishment: phaseSpec({
+                        predicateId: `${def.definitionId}:establishment`,
+                        ast: conditionAst,
+                        sourceSupported: false,
+                        evidenceRefs: evRefs,
+                    }),
+                    reinforcement: null,
+                    breaker: null,
+                    transformation: null,
+                    rescue: null,
+                },
+            };
+        }),
+];
+
+const RAW_ADDITIVE_MING_W1_DECLARATIVE_SPECS = [
+    {
+        specId: 'DPC-W1-COMBO-57',
+        formationId: 'combo_57',
+        definitionId: 'W3-W1-COMBO_57',
+        cohort: 'PHASE5B_MING_W1_ADDITIVE',
+        name: 'Không Kiếp Giáp Mệnh (Minh W1)',
+        anchors: ['menh'],
+        requiredContracts: ['MDC-D3/1#FORMATIONS', 'MDC-SCOPE006-FORM/2#S6-D3-NATAL'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'W3-W1-COMBO_57:base',
+                ast: { op: 'flank_split', target: 'menh', starIds: ['dia_khong', 'dia_kiep'] },
+                sourceSupported: true,
+                evidenceRefs: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt:L30-34', 'W3-W1-COMBO_57'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'W3-W1-COMBO_57:establishment',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'flank_split', target: 'menh', starIds: ['dia_khong', 'dia_kiep'] },
+                        { op: 'tu_hoa', starIds: ['hoa_ky'], target: 'menh', at: 'target' },
+                    ],
+                },
+                sourceSupported: true,
+                evidenceRefs: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt:L30-34', 'W3-W1-COMBO_57'],
+                blockingContracts: ['MDC-SCOPE006-FORM/2#S6-D3-NATAL'],
+            }),
+            reinforcement: null,
+            breaker: null,
+            transformation: phaseSpec({
+                predicateId: 'W3-W1-COMBO_57:bien_cach_giap_ky',
+                ast: {
+                    op: 'and',
+                    items: [
+                        { op: 'flank_split', target: 'menh', starIds: ['dia_khong', 'dia_kiep'] },
+                        { op: 'tu_hoa', starIds: ['hoa_ky'], target: 'menh', at: 'target' },
+                    ],
+                },
+                sourceSupported: true,
+                evidenceRefs: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt:L30-34', 'W3-W1-COMBO_57'],
+                blockingContracts: ['MDC-SCOPE006-FORM/2#S6-D3-NATAL'],
+            }),
+            rescue: null,
+        },
+    },
+];
 
 // Validate every AST tree at module load so malformed specs fail loudly during testing.
-for (const spec of [...RAW_DECLARATIVE_PHASE_SPECS, ...RAW_CONFLICT_VARIANT_DECLARATIVE_SPECS]) {
+for (const spec of [
+    ...RAW_DECLARATIVE_PHASE_SPECS,
+    ...RAW_CONFLICT_VARIANT_DECLARATIVE_SPECS,
+    ...RAW_ADDITIVE_MING_W1_DECLARATIVE_SPECS,
+]) {
     for (const phaseName of ['baseStructure', 'establishment', 'reinforcement', 'breaker', 'transformation', 'rescue']) {
         const phase = spec.phases[phaseName];
         if (!phase) continue;
@@ -1709,6 +1816,7 @@ for (const spec of [...RAW_DECLARATIVE_PHASE_SPECS, ...RAW_CONFLICT_VARIANT_DECL
 
 export const DECLARATIVE_PHASE_CATALOG = deepFreeze(RAW_DECLARATIVE_PHASE_SPECS);
 export const CONFLICT_VARIANT_DECLARATIVE_PHASE_SPECS = deepFreeze(RAW_CONFLICT_VARIANT_DECLARATIVE_SPECS);
+export const ADDITIVE_MING_W1_DECLARATIVE_PHASE_SPECS = deepFreeze(RAW_ADDITIVE_MING_W1_DECLARATIVE_SPECS);
 
 const SPEC_LOOKUP = new Map();
 for (const spec of DECLARATIVE_PHASE_CATALOG) {
@@ -1716,7 +1824,7 @@ for (const spec of DECLARATIVE_PHASE_CATALOG) {
     SPEC_LOOKUP.set(spec.specId, spec);
     SPEC_LOOKUP.set(spec.definitionId, spec);
 }
-for (const spec of CONFLICT_VARIANT_DECLARATIVE_PHASE_SPECS) {
+for (const spec of [...CONFLICT_VARIANT_DECLARATIVE_PHASE_SPECS, ...ADDITIVE_MING_W1_DECLARATIVE_PHASE_SPECS]) {
     if (!SPEC_LOOKUP.has(spec.formationId)) {
         SPEC_LOOKUP.set(spec.formationId, spec);
     }
@@ -1775,6 +1883,12 @@ function detectCalendarUncertainty(chartObj, provenanceObj, optionsProvenance = 
     ) {
         return { uncertain: true, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
     }
+    if (
+        (chartObj?.calendarCertainty !== undefined && chartObj.calendarCertainty !== 'COMPUTED')
+        || (chartObj?.calendar?.certainty !== undefined && chartObj.calendar.certainty !== 'COMPUTED')
+    ) {
+        return { uncertain: true, reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
+    }
     const solarCandidates = [
         chartObj?.input,
         chartObj?.input?.solar,
@@ -1783,56 +1897,169 @@ function detectCalendarUncertainty(chartObj, provenanceObj, optionsProvenance = 
         chartObj?.calendar?.solar,
     ];
     for (const solar of solarCandidates) {
-        if (
-            solar
-            && typeof solar === 'object'
-            && Number.isInteger(solar.year)
-            && Number.isInteger(solar.month)
-            && Number.isInteger(solar.day)
-            && isB3LunarYearUncertain({ year: solar.year, month: solar.month, day: solar.day })
-        ) {
+        if (!solar || typeof solar !== 'object') continue;
+        const y = Object.hasOwn(solar, 'year') ? solar.year : undefined;
+        const m = Object.hasOwn(solar, 'month') ? solar.month : undefined;
+        const d = Object.hasOwn(solar, 'day') ? solar.day : undefined;
+        const hasAnyDate = (y !== undefined && y !== null) || (m !== undefined && m !== null) || (d !== undefined && d !== null);
+        if (!hasAnyDate) continue;
+        if (!Number.isSafeInteger(y) || !Number.isSafeInteger(m) || !Number.isSafeInteger(d)) {
+            return { uncertain: true, reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
+        }
+        if (isB3LunarYearUncertain({ year: y, month: m, day: d })) {
             return { uncertain: true, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
+        }
+        const b3 = convertB3({ year: y, month: m, day: d });
+        if (!b3.ok || b3.calendar?.certainty !== 'COMPUTED') {
+            return { uncertain: true, reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
         }
     }
     return { uncertain: false, reasonCode: null };
 }
 
+function ownOpt(options, key) {
+    return options && typeof options === 'object' && Object.hasOwn(options, key) ? options[key] : undefined;
+}
+
+function normalizeComparableString(v) {
+    return typeof v === 'string' ? v.trim().normalize('NFC') : null;
+}
+
 function extractCanonicalBirthForwarding(options) {
     const out = {};
-    if (options.hour !== undefined) out.hour = options.hour;
-    if (options.hourBranch !== undefined) out.hourBranch = options.hourBranch;
-    if (options.chiHour !== undefined) out.chiHour = options.chiHour;
-    if (options.yearStem !== undefined) out.yearStem = options.yearStem;
-    if (options.canYear !== undefined) out.canYear = options.canYear;
-    if (options.gender !== undefined) out.gender = options.gender;
-    if (options.birthContext !== undefined) out.birthContext = options.birthContext;
+    const hourVal = ownOpt(options, 'hour');
+    const hourBranchVal = ownOpt(options, 'hourBranch');
+    const chiHourVal = ownOpt(options, 'chiHour');
+    const yearStemVal = ownOpt(options, 'yearStem');
+    const canYearVal = ownOpt(options, 'canYear');
+    const genderVal = ownOpt(options, 'gender');
+    const birthContextVal = ownOpt(options, 'birthContext');
+    const birthTimeVal = ownOpt(options, 'birthTime');
+    const birthStemVal = ownOpt(options, 'birthStem');
 
-    // Backwards-compatible mapping from convenience keys into canonical prepareFormationChartV3Ext keys
-    if (options.birthTime !== undefined) {
-        if (Number.isInteger(options.birthTime) && out.hour === undefined) {
-            out.hour = options.birthTime;
-        } else if (typeof options.birthTime === 'string' && out.hourBranch === undefined) {
-            out.hourBranch = options.birthTime;
-        } else if (isPlainRecord(options.birthTime)) {
-            if (options.birthTime.hour !== undefined && out.hour === undefined) out.hour = options.birthTime.hour;
-            if (options.birthTime.hourBranch !== undefined && out.hourBranch === undefined) out.hourBranch = options.birthTime.hourBranch;
-            if (options.birthTime.chiHour !== undefined && out.chiHour === undefined) out.chiHour = options.birthTime.chiHour;
+    if (hourVal !== undefined) out.hour = hourVal;
+    if (hourBranchVal !== undefined) out.hourBranch = hourBranchVal;
+    if (chiHourVal !== undefined) out.chiHour = chiHourVal;
+    if (yearStemVal !== undefined) out.yearStem = yearStemVal;
+    if (canYearVal !== undefined) out.canYear = canYearVal;
+    if (genderVal !== undefined) out.gender = genderVal;
+    if (birthContextVal !== undefined) out.birthContext = birthContextVal;
+
+    // Backwards-compatible alias mapping: never silently drop conflicting aliases (SEC-F03)
+    if (birthTimeVal !== undefined) {
+        if (Number.isInteger(birthTimeVal)) {
+            if (out.hour !== undefined && out.hour !== birthTimeVal) {
+                return { ok: false, reasonCode: 'BIRTH_TIME_FACT_CONFLICT' };
+            }
+            out.hour = birthTimeVal;
+        } else if (typeof birthTimeVal === 'string') {
+            const btNorm = normalizeComparableString(birthTimeVal);
+            if (out.hourBranch !== undefined && normalizeComparableString(out.hourBranch) !== btNorm) {
+                return { ok: false, reasonCode: 'BIRTH_TIME_FACT_CONFLICT' };
+            }
+            if (out.chiHour !== undefined && normalizeComparableString(out.chiHour) !== btNorm) {
+                return { ok: false, reasonCode: 'BIRTH_TIME_FACT_CONFLICT' };
+            }
+            out.hourBranch = birthTimeVal;
+        } else if (isPlainRecord(birthTimeVal) && !hasHostileDescriptors(birthTimeVal)) {
+            const btHour = ownOpt(birthTimeVal, 'hour');
+            const btBranch = ownOpt(birthTimeVal, 'hourBranch');
+            const btChi = ownOpt(birthTimeVal, 'chiHour');
+            if (btHour !== undefined) {
+                if (out.hour !== undefined && out.hour !== btHour) {
+                    return { ok: false, reasonCode: 'BIRTH_TIME_FACT_CONFLICT' };
+                }
+                out.hour = btHour;
+            }
+            if (btBranch !== undefined) {
+                if (out.hourBranch !== undefined && normalizeComparableString(out.hourBranch) !== normalizeComparableString(btBranch)) {
+                    return { ok: false, reasonCode: 'BIRTH_TIME_FACT_CONFLICT' };
+                }
+                out.hourBranch = btBranch;
+            }
+            if (btChi !== undefined) {
+                if (out.chiHour !== undefined && normalizeComparableString(out.chiHour) !== normalizeComparableString(btChi)) {
+                    return { ok: false, reasonCode: 'BIRTH_TIME_FACT_CONFLICT' };
+                }
+                out.chiHour = btChi;
+            }
+        } else {
+            return { ok: false, reasonCode: 'BIRTH_TIME_FACT_CONFLICT' };
         }
     }
-    if (options.birthStem !== undefined && out.yearStem === undefined) {
-        out.yearStem = options.birthStem;
+
+    if (birthStemVal !== undefined) {
+        const bsNorm = normalizeComparableString(birthStemVal);
+        if (out.yearStem !== undefined) {
+            if (bsNorm === null || normalizeComparableString(out.yearStem) !== bsNorm) {
+                return { ok: false, reasonCode: 'BIRTH_STEM_FACT_CONFLICT' };
+            }
+        } else {
+            out.yearStem = birthStemVal;
+        }
+        if (out.canYear !== undefined) {
+            if (bsNorm === null || normalizeComparableString(out.canYear) !== bsNorm) {
+                return { ok: false, reasonCode: 'BIRTH_STEM_FACT_CONFLICT' };
+            }
+        }
     }
-    return out;
+
+    return { ok: true, forward: out };
+}
+
+/**
+ * Preserves an existing prepared handle's trusted provenance (`kind`, `castStarIds`, `markersCast`)
+ * and merges calendar-uncertainty flags OR-wise from caller options — never downgrading uncertainty
+ * or upgrading `SYNTHETIC_PARTIAL` to `ENGINE_CAST` (SEC-F01).
+ */
+function mergeHandleProvenance(handleProv, optionsProv) {
+    const base = isPlainRecord(handleProv) ? { ...handleProv } : { kind: 'ENGINE_CAST' };
+    const optProv = isPlainRecord(optionsProv) ? optionsProv : null;
+    if (optProv) {
+        if (ownOpt(optProv, 'lunarYearUncertain') === true) base.lunarYearUncertain = true;
+        if (ownOpt(optProv, 'calendarBoundaryUncertain') === true) base.calendarBoundaryUncertain = true;
+    }
+    return base;
 }
 
 function resolvePreparedHandle(rawChart, options) {
     if (rawChart === null || rawChart === undefined || typeof rawChart !== 'object' || types.isProxy(rawChart)) {
         return { ok: false, reasonCode: 'INVALID_CHART' };
     }
+    const extracted = extractCanonicalBirthForwarding(options);
+    if (!extracted.ok) {
+        return { ok: false, reasonCode: extracted.reasonCode };
+    }
+    const canonicalForward = extracted.forward;
+    const hasBirthForwarding = Object.keys(canonicalForward).length > 0;
+    const optProv = ownOpt(options, 'provenance');
+    const wrapPreparedFromChart = (chartObj, provenanceObj, fromPreparedHandle = false) => {
+        const effectiveProvenance = fromPreparedHandle
+            ? mergeHandleProvenance(provenanceObj, optProv)
+            : (optProv ?? provenanceObj ?? { kind: 'ENGINE_CAST' });
+        const prepared = prepareFormationChartV3Ext({
+            chart: chartObj,
+            provenance: effectiveProvenance,
+            ...canonicalForward,
+        });
+        if (!prepared.valid || !prepared.handle) {
+            const firstErr = prepared.errors?.[0];
+            const errCode = typeof firstErr === 'string' ? firstErr : (firstErr?.code ?? 'CHART_PREPARATION_FAILED');
+            return { ok: false, reasonCode: errCode };
+        }
+        const rec = formationChartRecordV3Ext(prepared.handle);
+        if (!rec || rec.valid !== true) {
+            return { ok: false, reasonCode: 'INVALID_PREPARED_HANDLE' };
+        }
+        return { ok: true, handle: prepared.handle, chart: rec.chart ?? chartObj, provenance: rec.provenance ?? effectiveProvenance ?? null };
+    };
     const existingExtRecord = formationChartRecordV3Ext(rawChart);
     if (existingExtRecord) {
         if (existingExtRecord.valid !== true) {
             return { ok: false, reasonCode: 'INVALID_PREPARED_HANDLE' };
+        }
+        if (hasBirthForwarding) {
+            return wrapPreparedFromChart(existingExtRecord.chart, existingExtRecord.provenance, true);
         }
         return { ok: true, handle: rawChart, chart: existingExtRecord.chart, provenance: existingExtRecord.provenance };
     }
@@ -1840,6 +2067,9 @@ function resolvePreparedHandle(rawChart, options) {
     if (existingV1Record) {
         if (existingV1Record.valid !== true) {
             return { ok: false, reasonCode: 'INVALID_PREPARED_HANDLE' };
+        }
+        if (hasBirthForwarding) {
+            return wrapPreparedFromChart(existingV1Record.chart, existingV1Record.provenance, true);
         }
         return { ok: true, handle: rawChart, chart: existingV1Record.chart, provenance: existingV1Record.provenance };
     }
@@ -1854,11 +2084,17 @@ function resolvePreparedHandle(rawChart, options) {
         const recExt = formationChartRecordV3Ext(handleProp.value);
         if (recExt) {
             if (recExt.valid !== true) return { ok: false, reasonCode: 'INVALID_PREPARED_HANDLE' };
+            if (hasBirthForwarding) {
+                return wrapPreparedFromChart(recExt.chart, recExt.provenance, true);
+            }
             return { ok: true, handle: handleProp.value, chart: recExt.chart, provenance: recExt.provenance };
         }
         const recV1 = formationChartRecord(handleProp.value);
         if (recV1) {
             if (recV1.valid !== true) return { ok: false, reasonCode: 'INVALID_PREPARED_HANDLE' };
+            if (hasBirthForwarding) {
+                return wrapPreparedFromChart(recV1.chart, recV1.provenance, true);
+            }
             return { ok: true, handle: handleProp.value, chart: recV1.chart, provenance: recV1.provenance };
         }
         return { ok: false, reasonCode: 'INVALID_PREPARED_HANDLE' };
@@ -1866,22 +2102,7 @@ function resolvePreparedHandle(rawChart, options) {
     if (hasHostileDescriptors(rawChart)) {
         return { ok: false, reasonCode: 'HOSTILE_CHART_DESCRIPTOR' };
     }
-    const canonicalForward = extractCanonicalBirthForwarding(options);
-    const prepared = prepareFormationChartV3Ext({
-        chart: rawChart,
-        provenance: options.provenance ?? { kind: 'ENGINE_CAST' },
-        ...canonicalForward,
-    });
-    if (!prepared.valid || !prepared.handle) {
-        const firstErr = prepared.errors?.[0];
-        const errCode = typeof firstErr === 'string' ? firstErr : (firstErr?.code ?? 'CHART_PREPARATION_FAILED');
-        return { ok: false, reasonCode: errCode };
-    }
-    const rec = formationChartRecordV3Ext(prepared.handle);
-    if (!rec || rec.valid !== true) {
-        return { ok: false, reasonCode: 'INVALID_PREPARED_HANDLE' };
-    }
-    return { ok: true, handle: prepared.handle, chart: rec.chart ?? rawChart, provenance: rec.provenance ?? null };
+    return wrapPreparedFromChart(rawChart, null, false);
 }
 
 function evaluateSinglePhaseAst(phase, handle, treeOptions) {
@@ -2038,7 +2259,7 @@ export function evaluateFormationLifecycleDeclarative(chart, formationId, option
         });
     }
 
-    const cal = detectCalendarUncertainty(prepared.chart, prepared.provenance, options?.provenance ?? null);
+    const cal = detectCalendarUncertainty(prepared.chart, prepared.provenance, ownOpt(options, 'provenance') ?? null);
     if (cal.uncertain) {
         const calLifecycle = computeCanonicalLifecycleState({
             formationId: spec.formationId,
@@ -2095,6 +2316,12 @@ export function evaluateFormationLifecycleDeclarative(chart, formationId, option
         ...(spec.phases.rescue?.blockingContracts ?? []),
     ]);
 
+    const geometryActiveForHold = Boolean(
+        spec.evidenceHoldReason
+        && ((baseEval && baseEval.signal.status !== N) || (estEval && estEval.signal.status !== N))
+    );
+    const extraUnresolvedReasons = geometryActiveForHold ? [spec.evidenceHoldReason] : [];
+
     const lifecycle = computeCanonicalLifecycleState({
         formationId: spec.formationId,
         definitionId: spec.definitionId,
@@ -2108,8 +2335,16 @@ export function evaluateFormationLifecycleDeclarative(chart, formationId, option
         ...(rescueEval ? { rescue: rescueEval.signal } : {}),
         ...(Array.isArray(options?.adverseSignals) ? { adverseSignals: options.adverseSignals } : {}),
         ...(Array.isArray(options?.polarityContrastSignals) ? { polarityContrastSignals: options.polarityContrastSignals } : {}),
+        ...(extraUnresolvedReasons.length > 0 ? { unresolvedReasons: extraUnresolvedReasons } : {}),
         blockingContracts,
     });
+
+    const chosenMatchedPalaces = estEval?.signal.status === M
+        ? estEval.signal.matchedPalaces
+        : (baseEval?.signal.status === M ? baseEval.signal.matchedPalaces : []);
+    const matchedPalaceSet = new Set(chosenMatchedPalaces);
+    const filteredActiveAnchors = (spec.anchors ?? []).filter((anc) => matchedPalaceSet.has(anc));
+    const activeAnchors = filteredActiveAnchors.length > 0 ? filteredActiveAnchors : [...chosenMatchedPalaces];
 
     return deepFreeze({
         schema: DECLARATIVE_PHASE_CATALOG_SCHEMA,
@@ -2120,6 +2355,7 @@ export function evaluateFormationLifecycleDeclarative(chart, formationId, option
         definitionId: spec.definitionId,
         name: spec.name,
         anchors: spec.anchors,
+        activeAnchors,
         evaluationMode: 'DECLARATIVE_AST_V3_EXT',
         primaryLifecycleState: lifecycle.primaryLifecycleState,
         activeStates: lifecycle.activeStates,

@@ -190,9 +190,42 @@ for (const [key, reportPath] of [
     });
 }
 
-test('Phase 5D reconciliation rejects backend lane-count drift with unchanged total', () => {
-    const liveMetrics = { ...reconciliation.liveMetrics, backendUnitTests: 434, backendIntegrationTests: 122 };
-    assert.throws(() => verifyReconciliation({ ...reconciliation, liveMetrics }, fixtureRead), /PHASE5D_CENSUS_MISMATCH:backendUnitTests/u);
+test('Phase 5D reconciliation accepts monotonic backend suite additions while rejecting regression below baseline or sum drift', () => {
+    const okResult = verifyReconciliation(reconciliation, fixtureRead);
+    assert.equal(okResult.ok, true);
+    assert.ok(okResult.backendRegisteredSuites >= reconciliation.liveMetrics.backendRegisteredSuites);
+
+    // Regression below baseline (or lane exceeding live count) must fail closed
+    const regressedUnit = {
+        ...reconciliation.liveMetrics,
+        backendUnitTests: okResult.backendRegisteredSuites,
+        backendIntegrationTests: 0,
+        backendRegisteredSuites: okResult.backendRegisteredSuites,
+    };
+    assert.throws(
+        () => verifyReconciliation({ ...reconciliation, liveMetrics: regressedUnit }, fixtureRead),
+        /PHASE5D_CENSUS_MISMATCH:backendUnitTests/u,
+    );
+
+    const regressedTotal = {
+        ...reconciliation.liveMetrics,
+        backendRegisteredSuites: okResult.backendRegisteredSuites + 1,
+        backendUnitTests: reconciliation.liveMetrics.backendUnitTests + 1,
+    };
+    assert.throws(
+        () => verifyReconciliation({ ...reconciliation, liveMetrics: regressedTotal }, fixtureRead),
+        /PHASE5D_CENSUS_MISMATCH:backendRegisteredSuites/u,
+    );
+
+    // Sum drift (unit + integration !== total) must fail closed even when each count <= live
+    const sumDrift = {
+        ...reconciliation.liveMetrics,
+        backendUnitTests: reconciliation.liveMetrics.backendUnitTests - 1,
+    };
+    assert.throws(
+        () => verifyReconciliation({ ...reconciliation, liveMetrics: sumDrift }, fixtureRead),
+        /PHASE5D_CENSUS_MISMATCH:backendSuiteSum/u,
+    );
 });
 
 test('Phase 5D frontend census counts dotfiles and honors case-sensitive Vitest exclusions', (t) => {

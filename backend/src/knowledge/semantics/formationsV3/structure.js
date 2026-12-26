@@ -54,6 +54,17 @@ export const FORMATION_EXCLUSIONS_EXT_V2 = freeze([
         basis: 'Thái Âm is placed once: W3-PURE-03-DINGGUI-04 needs Tý while FD-04 needs Hợi' }
 ]);
 
+export const FORMATION_EXCLUSIONS_VARIANT_B_V1 = freeze([
+    { exclusionId: 'FX-03B', left: 'FD-01', right: 'FD-V55B', kind: 'STRUCTURALLY_EXCLUSIVE',
+        basis: 'Mệnh has a single branch: FD-01 needs Dần/Thân while FD-V55B needs Ngọ' },
+    { exclusionId: 'FX-04B', left: 'FD-P3-28', right: 'FD-V12B', kind: 'STRUCTURALLY_EXCLUSIVE',
+        basis: 'Tham Lang is placed once and Mệnh has a single branch: FD-P3-28 needs Hợi/Tý while FD-V12B needs Sửu' },
+    { exclusionId: 'FX-06B', left: 'FD-02', right: 'FD-V55B', kind: 'STRUCTURALLY_EXCLUSIVE',
+        basis: 'FD-02 requires zero major stars in Mệnh while FD-V55B requires Thái Dương in Mệnh' },
+    { exclusionId: 'FX-07B', left: 'W3-PURE-05-DINGGUI-18', right: 'FD-V12B', kind: 'STRUCTURALLY_EXCLUSIVE',
+        basis: 'Vũ Khúc is placed once: W3-PURE-05-DINGGUI-18 needs Mão while FD-V12B needs Sửu' }
+]);
+
 /**
  * Priority between formations (one superseding another) needs a source-stated relation AND an adopted decision record.
  * None exists: the list is empty and any supplied priority is reported NOT_APPLIED.
@@ -66,20 +77,51 @@ const POSITIVE = new Set(['APPLIES', 'APPLIES_UNDER_CONVENTION']);
  * results: evaluateFormationBatch(...).results. Returns per-result cách state, exclusion checks and priority notes.
  * A violated exclusion marks both sides FACT_CONFLICT in `conflicts`; statuses are never rewritten here.
  */
-export function analyzeFormationSet(results, { exclusions = FORMATION_EXCLUSIONS_V1, extendedExclusions = FORMATION_EXCLUSIONS_EXT_V2, priorities = FORMATION_PRIORITIES_V1, lifecycles = [] } = {}) {
+export function analyzeFormationSet(results, { exclusions = FORMATION_EXCLUSIONS_V1, extendedExclusions = FORMATION_EXCLUSIONS_EXT_V2, variantBExclusions = FORMATION_EXCLUSIONS_VARIANT_B_V1, priorities = FORMATION_PRIORITIES_V1, lifecycles = [] } = {}) {
     const list = Array.isArray(results) ? results : [];
     const lifecycleList = Array.isArray(lifecycles) ? lifecycles : [];
-    const byId = new Map(list.map(r => [r?.definitionId, r]));
+    const byId = new Map();
+    const seenIds = new Set();
+    const duplicateDefinitionIdSet = new Set();
+    const positiveAnchorsById = new Map();
+    const extractResultAnchors = (r) => {
+        if (Array.isArray(r?.matchedAnchors) && r.matchedAnchors.length > 0) return r.matchedAnchors.filter(isStr);
+        if (Array.isArray(r?.activeAnchors) && r.activeAnchors.length > 0) return r.activeAnchors.filter(isStr);
+        if (Array.isArray(r?.anchors) && r.anchors.length > 0) return r.anchors.filter(isStr);
+        return [];
+    };
+    for (const r of list) {
+        const id = r?.definitionId;
+        if (!isStr(id)) continue;
+        if (seenIds.has(id)) {
+            duplicateDefinitionIdSet.add(id);
+            const prev = byId.get(id);
+            if (!POSITIVE.has(prev?.status) && POSITIVE.has(r?.status)) {
+                byId.set(id, r);
+            }
+        } else {
+            seenIds.add(id);
+            byId.set(id, r);
+        }
+        if (POSITIVE.has(r?.status)) {
+            const set = positiveAnchorsById.get(id) ?? new Set();
+            for (const anc of extractResultAnchors(r)) set.add(anc);
+            positiveAnchorsById.set(id, set);
+        }
+    }
+    const duplicateDefinitionIds = [...duplicateDefinitionIdSet].sort();
     const checkRules = (rules) => rules.map(rule => {
         const left = byId.get(rule.left), right = byId.get(rule.right);
         if (!left || !right) return { exclusionId: rule.exclusionId, state: 'NOT_CHECKED', reason: 'MEMBER_NOT_IN_BATCH' };
         const both = POSITIVE.has(left.status) && POSITIVE.has(right.status);
         return { exclusionId: rule.exclusionId, state: both ? 'VIOLATED' : 'CONSISTENT', left: rule.left, right: rule.right };
     });
-    const exclusionChecks = checkRules(exclusions);
+    const exclusionChecks = checkRules(Array.isArray(exclusions) ? exclusions : []);
     const extendedExclusionChecks = checkRules(Array.isArray(extendedExclusions) ? extendedExclusions : []);
+    const variantBExclusionChecks = checkRules(Array.isArray(variantBExclusions) ? variantBExclusions : []);
     const conflicts = exclusionChecks.filter(c => c.state === 'VIOLATED').flatMap(c => [c.left, c.right]);
     const extendedConflicts = extendedExclusionChecks.filter(c => c.state === 'VIOLATED').flatMap(c => [c.left, c.right]);
+    const variantBConflicts = variantBExclusionChecks.filter(c => c.state === 'VIOLATED').flatMap(c => [c.left, c.right]);
     const priorityNotes = (Array.isArray(priorities) ? priorities : []).map(p => ({
         priorityId: isStr(p?.priorityId) ? p.priorityId : null, effect: 'NOT_APPLIED',
         reason: isStr(p?.adoptedDecisionRef) ? 'PRIORITY_CONTRACT_NOT_WIRED' : 'PRIORITY_NOT_AUTHORIZED'
@@ -89,10 +131,33 @@ export function analyzeFormationSet(results, { exclusions = FORMATION_EXCLUSIONS
         list.filter(r => POSITIVE.has(r?.status) && isStr(r?.definitionId)).map(r => r.definitionId)
     )].sort();
 
+    const sharedAnchorOverlaps = [];
+    for (let i = 0; i < simultaneousQualifying.length; i += 1) {
+        const idA = simultaneousQualifying[i];
+        const anchorsA = [...(positiveAnchorsById.get(idA) ?? [])].sort();
+        if (anchorsA.length === 0) continue;
+        for (let j = i + 1; j < simultaneousQualifying.length; j += 1) {
+            const idB = simultaneousQualifying[j];
+            const setB = positiveAnchorsById.get(idB);
+            if (!setB || setB.size === 0) continue;
+            const sharedAnchors = anchorsA.filter(anc => setB.has(anc));
+            if (sharedAnchors.length > 0) {
+                sharedAnchorOverlaps.push({
+                    definitions: [idA, idB],
+                    sharedAnchors,
+                    precedence: 'NONE',
+                    netting: false,
+                    winner: null
+                });
+            }
+        }
+    }
+
     const coexistingSupportAndDisruption = [];
     const partialMitigations = [];
     const competingTransformations = [];
-    const unresolvedConflicts = [...new Set([...conflicts, ...extendedConflicts])];
+    const contestedLifecycles = [];
+    const unresolvedConflicts = [...new Set([...conflicts, ...extendedConflicts, ...variantBConflicts, ...duplicateDefinitionIds])];
 
     for (const lc of lifecycleList) {
         const core = lc?.canonicalLifecycle ?? lc;
@@ -100,9 +165,12 @@ export function analyzeFormationSet(results, { exclusions = FORMATION_EXCLUSIONS
         const id = core.definitionId ?? core.formationId ?? null;
         if (!id) continue;
         const active = Array.isArray(core.activeStates) ? core.activeStates : [];
-        const hasSupport = active.includes('FULLY_SATISFIED_THANH_CACH') || active.includes('FAVOURABLE_REINFORCEMENT');
+        const hasSupport = active.includes('FULLY_SATISFIED_THANH_CACH')
+            || active.includes('FAVOURABLE_REINFORCEMENT')
+            || active.includes('CUU_GIAI_RESTORED');
         const hasDisruption = active.includes('FORMATION_BROKEN_PHA_CACH')
-            || (core.preservedEvidence?.adverseSignalsWithoutBreaker?.length ?? 0) > 0;
+            || (core.preservedEvidence?.adverseSignalsWithoutBreaker?.length ?? 0) > 0
+            || (core.preservedEvidence?.polarityContrastsWithoutTransformation?.length ?? 0) > 0;
         if (hasSupport && hasDisruption) {
             coexistingSupportAndDisruption.push({
                 id,
@@ -122,6 +190,22 @@ export function analyzeFormationSet(results, { exclusions = FORMATION_EXCLUSIONS
         if (active.includes('FORMATION_TRANSFORMED_BIEN_CACH')) {
             competingTransformations.push({ id, state: 'FORMATION_TRANSFORMED_BIEN_CACH' });
         }
+        const isContestedLifecycle = Boolean(
+            lc?.contested === true
+            || lc?.schoolDisagreement?.divergesOnChart === true
+            || core.preservedEvidence?.contradictorySignalsCoexisting === true
+        );
+        if (isContestedLifecycle) {
+            unresolvedConflicts.push(id);
+            contestedLifecycles.push({
+                id,
+                contested: lc?.contested === true,
+                schoolDivergence: lc?.schoolDisagreement?.divergesOnChart === true,
+                contradictorySignalsCoexisting: core.preservedEvidence?.contradictorySignalsCoexisting === true,
+                netting: false,
+                winner: null
+            });
+        }
         if (active.includes('EXPLICITLY_UNRESOLVED')) {
             unresolvedConflicts.push(id);
         }
@@ -136,10 +220,14 @@ export function analyzeFormationSet(results, { exclusions = FORMATION_EXCLUSIONS
 
     const interactions = {
         simultaneousQualifying,
+        sharedAnchorOverlaps,
         extendedExclusionChecks,
+        variantBExclusionChecks,
+        duplicateDefinitionIds,
         coexistingSupportAndDisruption,
         partialMitigations,
         competingTransformations,
+        contestedLifecycles,
         unresolvedConflicts: [...new Set(unresolvedConflicts)].sort(),
         precedence: 'NONE',
         netting: false

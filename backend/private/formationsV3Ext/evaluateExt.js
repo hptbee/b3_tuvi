@@ -565,7 +565,10 @@ export function evaluateOnePerPalaceLeaf(node, extChartHandle, assignment = {}, 
     let anyUnresolved = false;
 
     const extRec = formationChartRecordV3Ext(extChartHandle);
-    const gatedChartArg = extRec?.v1Handle ?? extChartHandle;
+    const extBirthStem = extRec?.extFacts?.birthStem ?? null;
+    const gatedChartArg = extRec?.v1Handle
+        ? (extBirthStem ? { handle: extRec.v1Handle, birthStemFact: extBirthStem } : extRec.v1Handle)
+        : extChartHandle;
 
     for (const pTarget of clean.palaces) {
         let mCount = 0;
@@ -695,9 +698,11 @@ function evaluateSingleLeafNode(node, extChartEnv, assignment, leafGates, tempor
     }
 
     const v1Handle = extChartEnv.record.v1Handle;
+    const birthStemFact = extChartEnv.record.extFacts?.birthStem ?? null;
+    const v1WithBirthStem = birthStemFact ? { handle: v1Handle, birthStemFact } : v1Handle;
 
     if (op === 'tu_hoa_on_star') {
-        const leaf = evaluateTuHoaOnStarLeaf(node, v1Handle, assignment, leafGates, at);
+        const leaf = evaluateTuHoaOnStarLeaf(node, v1WithBirthStem, assignment, leafGates, at);
         const target = leaf.target ?? null;
         return {
             status: leaf.status,
@@ -717,10 +722,14 @@ function evaluateSingleLeafNode(node, extChartEnv, assignment, leafGates, tempor
 
     if (op === 'temporal_limit') {
         const temporalObj = temporalContext ?? extChartEnv.record.temporalContext ?? undefined;
-        const temporalInput =
-            temporalObj !== undefined && temporalObj !== null
-                ? { handle: v1Handle, temporalContext: temporalObj }
-                : v1Handle;
+        const hasTemporal = temporalObj !== undefined && temporalObj !== null;
+        const temporalInput = hasTemporal || birthStemFact
+            ? {
+                handle: v1Handle,
+                ...(hasTemporal ? { temporalContext: temporalObj } : {}),
+                ...(birthStemFact ? { birthStemFact } : {}),
+            }
+            : v1Handle;
         const leaf = evaluateTemporalLimitLeaf(node, temporalInput, leafGates, at);
         const target = leaf.target ?? (typeof node.target === 'string' ? node.target : null);
         return {
@@ -740,7 +749,7 @@ function evaluateSingleLeafNode(node, extChartEnv, assignment, leafGates, tempor
     }
 
     if (V1_LEAF_SET.has(op)) {
-        const leaf = evaluateV1LeafInExtContext(node, v1Handle, assignment, leafGates, at);
+        const leaf = evaluateV1LeafInExtContext(node, v1WithBirthStem, assignment, leafGates, at);
         const target = leaf.target ?? null;
         return {
             status: leaf.status,

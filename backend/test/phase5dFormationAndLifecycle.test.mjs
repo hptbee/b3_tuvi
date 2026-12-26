@@ -372,7 +372,9 @@ test('WS5 Witnesses: all 33 Phase 5C witnesses + 7 lifecycle categories on real 
     const c58W1Chart = castWitnessChart({ year: 1971, month: 10, day: 19, hour: 2, gender: 1 }).chart;
     const c58W1Dyn = evaluateDynamicFormationLifecycle('W3-W1-COMBO_58', c58W1Chart, { d3AllTuHoaUnanimousActive: true });
     assert.ok(c58W1Dyn.canonicalLifecycle.activeStates.includes('FORMATION_TRANSFORMED_BIEN_CACH'));
-    assert.ok(c58W1Dyn.canonicalLifecycle.activeStates.includes('EXPLICITLY_UNRESOLVED'));
+    // Phase 6A W9-1: rescue: U without a breaker records axes.rescue.status='UNRESOLVED' honestly without poisoning activeStates
+    assert.equal(c58W1Dyn.canonicalLifecycle.axes.rescue.status, 'UNRESOLVED');
+    assert.ok(c58W1Dyn.canonicalLifecycle.reasonCodes.includes('UNDEFINED_SOURCE_SET'));
     assert.equal(c58W1Dyn.canonicalLifecycle.primaryLifecycleState, 'FORMATION_TRANSFORMED_BIEN_CACH');
     const c58W1Dpc = evaluateFormationLifecycleDeclarative(c58W1Chart, 'W3-W1-COMBO_58', { probeToken: PROBE_ALL_ACTIVE });
     assert.ok(c58W1Dpc.lifecycle.activeStates.includes('FORMATION_TRANSFORMED_BIEN_CACH'));
@@ -397,7 +399,9 @@ test('WS5 Witnesses: all 33 Phase 5C witnesses + 7 lifecycle categories on real 
     const c26Open = evaluateDynamicFormationLifecycle('combo_26', c26Pos, { sp01MarkerActive: true });
     assert.ok(c26Open.canonicalLifecycle.activeStates.includes('FULLY_SATISFIED_THANH_CACH'));
     assert.ok(c26Open.canonicalLifecycle.reasonCodes.includes('UNDEFINED_SOURCE_SET'));
-    assert.equal(c26Open.canonicalLifecycle.primaryLifecycleState, 'EXPLICITLY_UNRESOLVED');
+    // Phase 6A W9-1: clean Thanh Cach (breaker=null) is not downgraded by unresolved rescue; rescue axis records UNRESOLVED
+    assert.equal(c26Open.canonicalLifecycle.axes.rescue.status, 'UNRESOLVED');
+    assert.equal(c26Open.canonicalLifecycle.primaryLifecycleState, 'FULLY_SATISFIED_THANH_CACH');
 
     // 8. UNRESOLVED: closed holds, markersKnown === false, FD-P57/FD-P58 unsourced holds, and non-netted multi-formation catalog
     assert.equal(evaluateDynamicFormationLifecycle('combo_58', c58W1Chart).canonicalLifecycle.primaryLifecycleState, 'EXPLICITLY_UNRESOLVED');
@@ -576,11 +580,11 @@ test('F08: dingfu-02 (Nhật Nguyệt Giáp Tài) agrees across dynamic and decl
 });
 
 test('WS2 (BUG-1 / ADV-CE-01): FD-V38A vs FD-V38B evaluate independently without aliasing on 1970-01-03 h=6 g=1', () => {
-    // Additive B-variant specs keep historical catalog lengths intact
+    // Additive B-variant specs keep historical catalog lengths intact (Phase 6A W9-5 adds FD-C60A/B -> 15)
     assert.equal(SHARED_DECLARATIVE_PHASE_SPECS.length, 86);
     assert.equal(CONFLICT_VARIANT_B_PHASE_SPECS.length, 10);
     assert.equal(DECLARATIVE_PHASE_CATALOG.length, 27);
-    assert.equal(CONFLICT_VARIANT_DECLARATIVE_PHASE_SPECS.length, 13);
+    assert.equal(CONFLICT_VARIANT_DECLARATIVE_PHASE_SPECS.length, 15);
 
     const advCe01 = castWitnessChart({ year: 1970, month: 1, day: 3, hour: 6, gender: 1 }).chart;
 
@@ -595,14 +599,18 @@ test('WS2 (BUG-1 / ADV-CE-01): FD-V38A vs FD-V38B evaluate independently without
     assert.deepEqual(dynA.anchors, ['menh', 'quan_loc']);
     assert.deepEqual(dynB.anchors, ['menh', 'quan_loc']);
     assert.equal(dynA.canonicalLifecycle.primaryLifecycleState, 'NOT_APPLICABLE');
-    assert.equal(dynB.canonicalLifecycle.primaryLifecycleState, 'FULLY_SATISFIED_THANH_CACH');
+    // Phase 6A W9-7: FD-V38B wires source-supported Q-19.5 breaker parity (matches FD-V05A/B F07 contract)
+    assert.equal(dynB.canonicalLifecycle.axes.fullSatisfaction.satisfied, true);
+    assert.ok(dynB.canonicalLifecycle.activeStates.includes('FULLY_SATISFIED_THANH_CACH'));
+    assert.equal(dynB.canonicalLifecycle.axes.breaker.status, 'UNRESOLVED');
+    assert.equal(dynB.canonicalLifecycle.primaryLifecycleState, 'EXPLICITLY_UNRESOLVED');
     assert.ok(dynB.explainability.evidenceRefs.some((r) => r.includes('review-b.json')));
     assert.ok(!dynA.explainability.evidenceRefs.some((r) => r.includes('review-b.json')));
 
     // Side-by-side variantOutcomes must reflect independent A/B evaluation on both calls
     for (const r of [dynA, dynB]) {
         assert.equal(r.variantOutcomes['FD-V38A'].primaryLifecycleState, 'NOT_APPLICABLE');
-        assert.equal(r.variantOutcomes['FD-V38B'].primaryLifecycleState, 'FULLY_SATISFIED_THANH_CACH');
+        assert.equal(r.variantOutcomes['FD-V38B'].primaryLifecycleState, 'EXPLICITLY_UNRESOLVED');
         assert.equal(r.schoolDisagreement.divergesOnChart, true);
         assert.ok(r.schoolDisagreement.reasonCodes.includes('CONFLICT_VARIANT_DIVERGENCE'));
         assert.equal(r.contested, true);
@@ -618,7 +626,9 @@ test('WS2 (BUG-1 / ADV-CE-01): FD-V38A vs FD-V38B evaluate independently without
     assert.equal(decA.definitionId, 'FD-V38A');
     assert.equal(decB.definitionId, 'FD-V38B');
     assert.equal(decA.primaryLifecycleState, 'NOT_APPLICABLE');
-    assert.equal(decB.primaryLifecycleState, 'FULLY_SATISFIED_THANH_CACH');
+    assert.equal(decB.primaryLifecycleState, 'EXPLICITLY_UNRESOLVED');
+    assert.equal(decB.lifecycle.axes.fullSatisfaction.satisfied, true);
+    assert.equal(decB.lifecycle.axes.breaker.status, 'UNRESOLVED');
     assert.equal(decA.winner, null);
     assert.equal(decB.winner, null);
     assert.equal(decA.publication, 'WITHHELD');
@@ -632,7 +642,7 @@ test('WS2 (BUG-1 / ADV-CE-01): FD-V38A vs FD-V38B evaluate independently without
     assert.equal(batch.totalSpecsEvaluated, 2);
     assert.deepEqual(batch.results.map((r) => r.definitionId), ['FD-V38A', 'FD-V38B']);
     assert.equal(batch.byDefinitionId['FD-V38A'].canonicalLifecycle.primaryLifecycleState, 'NOT_APPLICABLE');
-    assert.equal(batch.byDefinitionId['FD-V38B'].canonicalLifecycle.primaryLifecycleState, 'FULLY_SATISFIED_THANH_CACH');
+    assert.equal(batch.byDefinitionId['FD-V38B'].canonicalLifecycle.primaryLifecycleState, 'EXPLICITLY_UNRESOLVED');
     assert.equal(batch.byFormationId['combo_38'].definitionId, 'FD-V38A');
     assert.deepEqual(batch.byFormationIdAll['combo_38'].map((r) => r.definitionId), ['FD-V38A', 'FD-V38B']);
     assert.deepEqual(batch.crossFormationAnalysis.coOccurringFormations, []);

@@ -362,6 +362,18 @@ function extractBirthStemFact(chart, provenance, birthContext, request) {
         ...chartNamedOrCaller
     ];
 
+    // SEC-F02: cross-check any present stem assertion against convertB3(chart.input).lunar.canIndex
+    // whenever solar date input exists (even if chart.lunar.canIndex is absent), blocking forged overrides.
+    if (allPresent.length > 0 && isPlainRecord(chart?.input)) {
+        const { year, month, day } = chart.input;
+        if (Number.isSafeInteger(year) && Number.isSafeInteger(month) && Number.isSafeInteger(day) && !isB3LunarYearUncertain({ year, month, day })) {
+            const b3 = convertB3({ year, month, day });
+            if (b3.ok && b3.calendar?.certainty === 'COMPUTED' && Number.isInteger(b3.lunar?.canIndex)) {
+                allPresent.push(parseStemIndexAssertion(b3.lunar.canIndex));
+            }
+        }
+    }
+
     const validAssertions = allPresent.filter(a => a.valid);
     const distinctValidIndices = new Set(validAssertions.map(a => a.canIndex));
 
