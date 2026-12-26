@@ -2244,16 +2244,17 @@ describe('WS-I — Product Integration, 4-Axis Lifecycle, Palace Interactions, T
     expect(tuTucThanUnmatched.regimeDBApplicable).toBe(false);
     expect(tuTucThanUnmatched.regimeDBBadge).toBe('unresolved');
 
-    // AC2: exact 31-star R_SECTION roster parity with backend D5-1A (both 14 chinh_tinh IDs and 17 extra IDs)
-    const d5Src = readFileSync(resolve(repoRoot, 'backend/src/knowledge/semantics/domainContracts/d5VoChinhDieu.js'), 'utf8');
-    const rosterMatch = /export const R_SECTION_CANDIDATE_ROSTER = deepFreeze\(\[\.\.\.MAIN_IDS,\s*([\s\S]*?)\]\);/.exec(d5Src);
-    expect(rosterMatch).not.toBeNull();
-    const backendExtraIds = [...rosterMatch[1].matchAll(/'([^']+)'/g)].map((hit) => hit[1]);
+    // AC2: exact 31-star R_SECTION roster (14 chinh_tinh IDs + 17 D5-1A modifiers; backend parity verified in phaseFSharedVcdD5.test.mjs)
+    const expectedExtraIds = [
+      'ta_phu', 'huu_bat', 'van_xuong', 'van_khuc', 'loc_ton', 'kinh_duong', 'da_la',
+      'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep', 'thien_khoi', 'thien_viet',
+      'thien_hinh', 'dai_hao', 'tieu_hao', 'hoa_ky',
+    ];
     const backendMainIds = listCatalogStars().filter((s) => s.category === 'chinh_tinh').map((s) => s.starId);
     expect(backendMainIds).toHaveLength(14);
     expect(R_SECTION_ROSTER_31).toHaveLength(31);
     expect(R_SECTION_ROSTER_31.slice(0, 14)).toEqual(backendMainIds);
-    expect(R_SECTION_ROSTER_31.slice(14)).toEqual(backendExtraIds);
+    expect(R_SECTION_ROSTER_31.slice(14)).toEqual(expectedExtraIds);
     expect(new Set(R_SECTION_ROSTER_31).size).toBe(31);
 
     // P6C-1: legacy unmapped star (starId: null) on tu_tuc or opposite palace fails closed to INSUFFICIENT_FACTS

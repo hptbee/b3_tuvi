@@ -158,7 +158,7 @@ export const SECONDARY_CONTRACT_BOUNDED_FILTERS = Object.freeze({
   tat_ach: Object.freeze(['liem_trinh', 'that_sat', 'thien_luong', 'thai_duong', 'thai_am', 'cu_mon']),
 });
 
-// Exact 31-star R_SECTION roster parity with backend/src/knowledge/semantics/domainContracts/d5VoChinhDieu.js.
+// Exact 31-star R_SECTION roster parity with backend D5-1A (verified by backend/test/phaseFSharedVcdD5.test.mjs).
 // 14 major stars + 17 supporting/hoa stars (刑 = thien_hinh, 耗 = dai_hao + tieu_hao, 忌 = hoa_ky).
 export const R_SECTION_ROSTER_31 = Object.freeze([
   'tu_vi', 'thien_phu', 'thai_duong', 'vu_khuc', 'thien_dong', 'liem_trinh', 'thai_am',
