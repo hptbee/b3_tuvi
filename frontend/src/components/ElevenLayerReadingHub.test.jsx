@@ -22,6 +22,7 @@ import {
   isCalendarYearUncertain,
   resolveFormationLifecycle,
   supportingStarsOf,
+  supportingToneBucket,
 } from '../tuvi/readingLayers.js';
 import { normalizeChartReadings } from '../tuvi/chartReadings.js';
 import { contextualStarId } from '../tuvi/contextualInterpretations.js';
@@ -144,6 +145,8 @@ describe('Phase K — 6 Epistemic Regime Badges', () => {
     expect(badgeForV3Reading({ regime: 'derived_rule' }).id).toBe('controlled_derived');
     expect(badgeForV3Reading({ regime: 'formation_peer' }).id).toBe('source_conditional');
     expect(badgeForV3Reading({ regime: 'explicit_rule' }).id).toBe('source_conditional');
+    expect(badgeForV3Reading({ cohostStarIds: [], conditionVi: 'Khi tọa thủ cung Mệnh.' }).id).toBe('source_conditional');
+    expect(badgeForV3Reading({ cohostStarIds: [], conditionVi: '   ' }).id).toBe('classical_direct');
     expect(badgeForV3Reading({ cohostStarIds: [] }).id).toBe('classical_direct');
   });
 });
@@ -1720,7 +1723,7 @@ describe('WS-I — Product Integration, 4-Axis Lifecycle, Palace Interactions, T
     expect(await screen.findByText('SYN_COMPUTED_SUPPORTING_FALLBACK_OK')).toBeVisible();
     expect(fetchMock).toHaveBeenCalledTimes(1);
     const header = within(container.querySelector('.hub-layer-panel-header'));
-    expect(header.getByText(EPISTEMIC_BADGES.classical_direct.label)).toBeVisible();
+    expect(header.getByText(EPISTEMIC_BADGES.source_conditional.label)).toBeVisible();
   });
 
   it('WS10 F2/F4/F5/F6 & SEC-02: gates Layer 7 loading/unavailable copy, sums coverage pill with formations, preserves peer on fallback HTTP 500, cleans Layer 8/11 text, and gates uncertain charts across Layers 7 & 11', async () => {
@@ -1941,5 +1944,187 @@ describe('WS-I — Product Integration, 4-Axis Lifecycle, Palace Interactions, T
     // S2: isCalendarYearUncertain detects normalizedChart.lunar.yearCertainty while keeping minimal null-calendar charts safe
     expect(isCalendarYearUncertain({ normalizedChart: { lunar: { yearCertainty: 'UNCERTAIN' } } })).toBe(true);
     expect(isCalendarYearUncertain({ normalizedChart: { ok: true, palaces: [] } })).toBe(false);
+  });
+
+  it('P6C-T003: activates D-6 brightness suffixes, fixes supporting taxonomy & tu_hoa exclusion, and distinguishes no_applicable vs none_released', async () => {
+    const user = userEvent.setup();
+    const { birth, chartData } = realChartFixture();
+    const chart = mapChart(chartData);
+    const menh = chart.palaces[chart.menhId];
+    const menhMajors = menh.stars.filter((s) => s.category === 'chinh_tinh' || s.list === 'major');
+    expect(menhMajors.length).toBeGreaterThanOrEqual(1);
+
+    // 1. Pure supportingStarsOf excludes chinh_tinh, tu_hoa, and marker
+    const syntheticPalace = {
+      id: menh.id,
+      cungName: menh.cungName,
+      functionLabel: menh.functionLabel,
+      branchName: menh.branchName,
+      stars: [
+        { key: 'm1', starId: 'tu_vi', name: 'Tử Vi', category: 'chinh_tinh', list: 'major', brightness: 'M', brightnessLabel: 'Miếu' },
+        { key: 'th1', starId: 'hoa_loc', name: 'Hóa Lộc', category: 'tu_hoa', list: 'good', brightness: 'M', brightnessLabel: 'Miếu' },
+        { key: 'mk1', starId: 'tuan', name: 'Tuần', category: 'marker', list: 'minor', brightness: null, brightnessLabel: null },
+        { key: 'tq1', starId: 'tuong_quan', name: 'Tướng Quân', category: 'phu_tinh', list: 'good', brightness: null, brightnessLabel: null },
+        { key: 'qp1', starId: 'quan_phu_f9', name: 'Quan Phù', category: 'phu_tinh', list: 'good', brightness: null, brightnessLabel: null },
+        { key: 'tp1', starId: 'ta_phu', name: 'Tả Phù', category: 'phu_tinh', list: 'good', brightness: null, brightnessLabel: null },
+      ],
+    };
+    const filteredSup = supportingStarsOf(syntheticPalace);
+    expect(filteredSup.map((s) => s.starId)).toEqual(['tuong_quan', 'quan_phu_f9', 'ta_phu']);
+
+    // 2. buildPalaceInteractionSummary classifies tuong_quan -> adverse, quan_phu_f9 -> other, ta_phu -> beneficial (disjoint) and preserves brightness
+    const syntheticChart = { ...chart, palaces: { ...chart.palaces, [menh.id]: syntheticPalace } };
+    const interaction = buildPalaceInteractionSummary(syntheticChart, menh.id);
+    expect(interaction.majors[0].brightness).toBe('M');
+    expect(interaction.supportingStars.beneficial.map((s) => s.starId)).toEqual(['ta_phu']);
+    expect(interaction.supportingStars.adverse.map((s) => s.starId)).toEqual(['tuong_quan']);
+    expect(interaction.supportingStars.other.map((s) => s.starId)).toEqual(['quan_phu_f9']);
+    // P6C-2: starId takes precedence over name when present; legacy stars without starId fall back to exact name
+    expect(supportingToneBucket({ starId: 'ta_phu', name: 'Tướng Quân', list: 'good' })).toBe('beneficial');
+    expect(supportingToneBucket({ starId: null, name: 'Tướng Quân', list: 'good' })).toBe('adverse');
+    expect(supportingToneBucket({ starId: null, name: 'Quan Phù', list: 'good' })).toBe('other');
+
+    // 3. Layer 3 distinguishes no_applicable vs none_released and routes brightness through D-6 provenance
+    const firstMajor = menhMajors[0];
+    const secondMajor = menhMajors[1] || null;
+    const readings = {
+      status: 'available',
+      availability: 'released',
+      palaces: Object.keys(PALACE_LABELS).map((palaceId) => ({
+        palaceId,
+        readings: palaceId === 'menh'
+          ? [
+            {
+              availability: 'no_applicable',
+              selection: { starId: firstMajor.starId, palaceId: 'menh' },
+              interpretations: [],
+              undetermined: false,
+            },
+            ...(secondMajor ? [{
+              availability: 'none_released',
+              selection: { starId: secondMajor.starId, palaceId: 'menh' },
+              interpretations: [],
+              undetermined: false,
+            }] : []),
+          ]
+          : [],
+      })),
+    };
+
+    const { container } = render(
+      <ElevenLayerReadingHub
+        chartData={chartData}
+        userInfo={birth}
+        chartReadings={readings}
+        selection={{ palaceId: menh.id, star: null }}
+      />,
+    );
+    const tabs = screen.getByRole('tablist', { name: '11 tầng đọc lá số' });
+    await user.click(within(tabs).getByRole('tab', { name: /Chính Tinh/ }));
+    const layer3 = container.querySelector('.hub-layer-panel');
+    const majorChips = within(screen.getByRole('group', { name: /Chuyển nhanh chính tinh/ })).getAllByRole('button');
+    expect(majorChips[0].textContent).toContain('Không khớp điều kiện');
+    if (firstMajor.brightnessLabel) {
+      expect(majorChips[0].textContent).toContain('theo Tân Biên');
+      expect(majorChips[0].textContent).not.toContain('((');
+    }
+    expect(layer3.textContent).toContain('Các luận giải đã phát hành cho lựa chọn này không khớp điều kiện trên lá số đang xem');
+    if (secondMajor) {
+      expect(majorChips[1].textContent).toContain('Chưa phát hành');
+      await user.click(majorChips[1]);
+      expect(layer3.textContent).toContain('Chưa có diễn giải đã phát hành cho lựa chọn này');
+    }
+
+    // 4. Layer 4 supporting star panel also shows no_applicable copy when batch entry has availability: 'no_applicable'
+    const supStar = supportingStarsOf(menh).find((s) => contextualStarId(s));
+    const supStarId = contextualStarId(supStar);
+    const supReadings = {
+      status: 'available',
+      availability: 'released',
+      palaces: Object.keys(PALACE_LABELS).map((palaceId) => ({
+        palaceId,
+        readings: palaceId === 'menh'
+          ? [{
+            availability: 'no_applicable',
+            selection: { starId: supStarId, palaceId: 'menh' },
+            interpretations: [],
+            undetermined: false,
+          }]
+          : [],
+      })),
+    };
+    cleanup();
+    render(
+      <ElevenLayerReadingHub
+        chartData={chartData}
+        userInfo={birth}
+        chartReadings={supReadings}
+        selection={{ palaceId: menh.id, star: supStar }}
+      />,
+    );
+    await user.click(within(screen.getByRole('tablist', { name: '11 tầng đọc lá số' })).getByRole('tab', { name: /Phụ Tinh/ }));
+    expect(screen.getByText(/Các luận giải đã phát hành cho lựa chọn này không khớp điều kiện trên lá số đang xem/)).toBeVisible();
+
+    // 5. Real normalizeChartReadings payload (omitted stars under availability: 'none_released') + real single-star fetch
+    //    via useV3PublicInterpretations returning 'no_applicable' vs 'none_released' end-to-end on Layer 4
+    const hold = { availability: 'withheld', interpretation: null, method: 'NONE' };
+    const noneReleasedBatch = normalizeChartReadings({
+      schema: 'b3.v3-public-chart-readings/2',
+      availability: 'none_released',
+      formations: { ...hold },
+      synthesis: { ...hold },
+      palaces: Object.keys(PALACE_LABELS).map((palaceId) => ({ palaceId, readings: [] })),
+    });
+    expect(noneReleasedBatch.status).toBe('available');
+
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        text: async () => JSON.stringify({
+          schema: 'b3.v3-public-interpretations/2',
+          availability: 'no_applicable',
+          selection: { starId: supStarId, palaceId: 'menh' },
+          interpretations: [],
+          undetermined: false,
+        }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        text: async () => JSON.stringify({
+          schema: 'b3.v3-public-interpretations/2',
+          availability: 'none_released',
+          selection: { starId: supStarId, palaceId: 'menh' },
+          interpretations: [],
+          undetermined: false,
+        }),
+      });
+    vi.stubGlobal('fetch', fetchMock);
+
+    cleanup();
+    const { rerender: rerenderSingle } = render(
+      <ElevenLayerReadingHub
+        chartData={chartData}
+        userInfo={birth}
+        chartReadings={noneReleasedBatch}
+        selection={{ palaceId: menh.id, star: supStar }}
+      />,
+    );
+    await user.click(within(screen.getByRole('tablist', { name: '11 tầng đọc lá số' })).getByRole('tab', { name: /Phụ Tinh/ }));
+    expect(await screen.findByText(/Các luận giải đã phát hành cho lựa chọn này không khớp điều kiện trên lá số đang xem/)).toBeVisible();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    // Changing birth hour triggers a fresh single-star fetch returning none_released -> truthful "Chưa có diễn giải đã phát hành"
+    rerenderSingle(
+      <ElevenLayerReadingHub
+        chartData={chartData}
+        userInfo={{ ...birth, hour: 10 }}
+        chartReadings={noneReleasedBatch}
+        selection={{ palaceId: menh.id, star: supStar }}
+      />,
+    );
+    expect(await screen.findByText(/Chưa có diễn giải đã phát hành cho lựa chọn này/)).toBeVisible();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 });

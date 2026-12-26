@@ -205,7 +205,9 @@ export function majorStarsOf(palace) {
 
 export function supportingStarsOf(palace) {
   if (!palace?.stars) return [];
-  return palace.stars.filter((s) => s.category !== 'chinh_tinh' && s.list !== 'major');
+  return palace.stars.filter(
+    (s) => s.category !== 'chinh_tinh' && s.category !== 'tu_hoa' && s.category !== 'marker' && s.list !== 'major',
+  );
 }
 
 /**
@@ -515,6 +517,21 @@ function resolvePalaceRecord(chart, palaceIdOrPos) {
   return null;
 }
 
+// Preserve legacy chartDigest placement in boxes while mapping V3/UI taxonomy accurately:
+// GOLDEN-DIGEST INVARIANT: backend/src/engine/tuviRules.mjs keeps "Tướng Quân" and "Quan Phù" in boxes[pos].goodStars
+// to preserve chartDigest immutability and P5 chart-synthesis.json input pin 38b34638...; UI taxonomy overrides them here.
+// tuong_quan ("Tướng Quân") -> unfavourable (adverse / Sát/Bại), quan_phu_f9 ("Quan Phù") -> mixed (other / Khác).
+// Prefer canonical starId when present; fall back to exact star.name only for legacy stars without starId.
+export function supportingToneBucket(star) {
+  if (!star) return 'other';
+  const id = typeof star.starId === 'string' && star.starId ? star.starId : null;
+  if (id ? id === 'tuong_quan' : star.name === 'Tướng Quân') return 'adverse';
+  if (id ? id === 'quan_phu_f9' : star.name === 'Quan Phù') return 'other';
+  if (star.list === 'good') return 'beneficial';
+  if (star.list === 'bad') return 'adverse';
+  return 'other';
+}
+
 /**
  * Summarizes palace-level structural interactions for Layers 3 & 4 without inventing prose
  * or duplicating general star descriptions across palaces:
@@ -534,14 +551,15 @@ export function buildPalaceInteractionSummary(chart, palaceId, analysis = null) 
   const doiCung = geometry?.xungChieu || null;
   const isVoChinhDieu = majors.length === 0;
 
-  const beneficial = supportings.filter((s) => s.list === 'good');
-  const adverse = supportings.filter((s) => s.list === 'bad');
-  const other = supportings.filter((s) => s.list !== 'good' && s.list !== 'bad');
+  const beneficial = supportings.filter((s) => supportingToneBucket(s) === 'beneficial');
+  const adverse = supportings.filter((s) => supportingToneBucket(s) === 'adverse');
+  const other = supportings.filter((s) => supportingToneBucket(s) === 'other');
   const toStarBrief = (s) => ({
     key: s.key,
     starId: s.starId || null,
     name: s.name,
     list: s.list,
+    brightness: s.brightness || null,
     brightnessLabel: s.brightnessLabel || null,
   });
 

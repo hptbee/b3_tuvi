@@ -95,6 +95,9 @@ export function badgeForV3Reading(reading) {
   if (Array.isArray(reading.cohostStarIds) && reading.cohostStarIds.length > 0) {
     return EPISTEMIC_BADGES.source_conditional;
   }
+  if (typeof reading.conditionVi === 'string' && reading.conditionVi.trim().length > 0) {
+    return EPISTEMIC_BADGES.source_conditional;
+  }
   return EPISTEMIC_BADGES.classical_direct;
 }
 

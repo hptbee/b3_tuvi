@@ -1,9 +1,8 @@
 // D-6 brightness display labels (owner decision OD-D1D6-P2-01 Q4 = D6-B; contract key MDC-P2BR/1#P2-D6-LABELS).
 // Labels and provenance only: the displayed grade letter and its value never change, and no label grants interpretation authority.
 //
-// INACTIVE. D6_LABELS_ACTIVE stays false until the D-6 key is active on the trusted base through a valid adoption record and pin
-// (AUTHORITY_V2 lane). Turning it on is a reviewed code change made only after that; while it is false every view renders exactly as before.
-export const D6_LABELS_ACTIVE = false;
+// ACTIVE under adopted contract key MDC-P2BR/1#P2-D6-LABELS (labels and provenance only; never alters grade letters or grants interpretation authority).
+export const D6_LABELS_ACTIVE = true;
 
 export const D6_TAN_BIEN = 'theo Tân Biên';
 export const D6_NO_SOURCE = 'chưa có nguồn';
