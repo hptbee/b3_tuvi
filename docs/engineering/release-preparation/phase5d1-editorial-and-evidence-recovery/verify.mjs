@@ -61,8 +61,8 @@ const CANONICAL_WS2_WITNESS_CONTRACTS = Object.freeze({
   'W-F5S1-UNR-NOW-FUTURE-NEG-ZERO-SAT': Object.freeze({ role: 'UNRESOLVED_NOW_FUTURE_NEGATIVE_CONTROL', gender: 1, tuViInMenh: true, expectedFrozenCore: 'UNRESOLVED', expectedF5S1Core: 'UNRESOLVED', expectedPostErshaRuling: 'DOES_NOT_APPLY' }),
 });
 
-// Independently locked supported 7-file repo snapshots (P5D1-R2) — prevents repinned manifest bypass.
-const CANONICAL_SUPPORTED_SNAPSHOT_FILES = Object.freeze({
+// Independently locked supported 7-file repo snapshots (P5D1-R2 + POST_PHASE6A) — prevents repinned manifest bypass.
+export const CANONICAL_SUPPORTED_SNAPSHOT_FILES = Object.freeze({
   ORIGIN_MAIN: Object.freeze({
     'docs/engineering/release-preparation/phase4-deep-star-palace-reassessment/phase4-derived-cell-reassessment.v1.json': '0072d98c66cddf63a1d3e08d448b552dbc1f6f2bda956232fc5d4ce706ca7589',
     'backend/src/knowledge/v3Release/v3-release.v1.json': '2164e9a5058dac127b73be801241df2ca9e9795375b0f8d6af827ff032ddbec8',
@@ -81,7 +81,65 @@ const CANONICAL_SUPPORTED_SNAPSHOT_FILES = Object.freeze({
     'backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js': 'fc8d61e9bb41226672883960b741b1aacf0f3c56c7343015c4285b84676a86cb',
     'backend/private/formationsV3Ext/declarativePhaseCatalog.js': '12a721011af77ad687f0e9d833fbcb44a2f842206344398eeb10cf4ecc8f0118',
   }),
+  POST_PHASE6A: Object.freeze({
+    'docs/engineering/release-preparation/phase4-deep-star-palace-reassessment/phase4-derived-cell-reassessment.v1.json': 'd2b8828834fe8c87f0e620993a603e6d6bdfe59c7780158068131ea2592795cd',
+    'backend/src/knowledge/v3Release/v3-release.v1.json': 'b4faf5b7a1526a962e28d309c5f506c9c5562db6760fa92a892e602ca77a6b90',
+    'backend/src/knowledge/semantics/formationsV3/lifecycleEngine.js': '2a7d1a74352d5d116485736a557f73a6c2dbbfbf488a30099b99b7b5c6d91e3b',
+    'backend/src/knowledge/semantics/formationsV3/formationLifecycleMetadata.js': 'b3fd39c405efd51a80fbd1311803b1172374a5136dcbd99e15b7bf884ba4d8fd',
+    'backend/src/knowledge/semantics/formationsV3/scope006FormationReadiness.js': '55518bdda23a7b31b76286ae7e94c3eb83d2774bd111296fe871863515947c21',
+    'backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js': '7cfb109f1f7127caf7db3bba72f1a63fdc2f3b1097a0db3749917368b5bbc39a',
+    'backend/private/formationsV3Ext/declarativePhaseCatalog.js': 'e0dbb7b1af0fdaf2b7ca42a50624582c3022501db8231f75eff00eefaac46e44',
+  }),
 });
+
+// Independently locked POST_PHASE6A F13 expectation overrides (applied ONLY when all 7 repo files match POST_PHASE6A).
+// Keeps all PR #1109 historical JSON artifacts and packageSha256 byte-for-byte immutable while enforcing
+// exact Q-19.5 breaker semantics wired on FD-V11A and FD-V38A/B in Phase 6A (PR #1113).
+export const CANONICAL_POST_PHASE6A_F13_OVERRIDES = Object.freeze({
+  'ADV-CE-01': Object.freeze({
+    directLookupFound: true,
+    resolvedDefinitionId: 'FD-V38A',
+    expectedAnchors: Object.freeze(['menh', 'quan_loc']),
+    expectedLifecycleState: 'NOT_APPLICABLE',
+    requiredMissingPredicates: Object.freeze(['FD-V38A:breaker_q19_5:UNRESOLVED']),
+  }),
+  'ADV-CE-10': Object.freeze({
+    directLookupFound: true,
+    resolvedDefinitionId: 'FD-V11A',
+    expectedAnchors: Object.freeze(['menh', 'quan_loc']),
+    expectedLifecycleState: 'NOT_APPLICABLE',
+    requiredMissingPredicates: Object.freeze(['FD-V11A:breaker_q19_5:UNRESOLVED']),
+  }),
+  'ADV-CE-11': Object.freeze({
+    directLookupFound: true,
+    resolvedDefinitionId: 'FD-V11A',
+    expectedAnchors: Object.freeze(['menh', 'quan_loc']),
+    expectedLifecycleState: 'EXPLICITLY_UNRESOLVED',
+    requiredMissingPredicates: Object.freeze(['FD-V11A:breaker_q19_5:UNRESOLVED']),
+  }),
+});
+
+export function isTrackedLifecyclePredicate(pred) {
+  return (
+    typeof pred === 'string' &&
+    (pred.startsWith('combo_19:breaker_companion_q3_t1_ma') ||
+      pred.startsWith('FD-V05A:breaker_q19_5') ||
+      pred.startsWith('FD-V11A:breaker_q19_5') ||
+      pred.startsWith('FD-V38A:breaker_q19_5') ||
+      pred.startsWith('FD-V38B:breaker_q19_5'))
+  );
+}
+
+export function resolveWs5Expectation(entry, snapshotId) {
+  if (!Object.hasOwn(CANONICAL_SUPPORTED_SNAPSHOT_FILES, snapshotId)) return null;
+  const baseSnapshotId = snapshotId === 'POST_PHASE6A' ? 'POST_PR1108' : snapshotId;
+  const baseExp = entry?.expectationsBySnapshot?.[baseSnapshotId];
+  if (!baseExp) return null;
+  if (snapshotId === 'POST_PHASE6A' && Object.hasOwn(CANONICAL_POST_PHASE6A_F13_OVERRIDES, entry.id)) {
+    return CANONICAL_POST_PHASE6A_F13_OVERRIDES[entry.id];
+  }
+  return baseExp;
+}
 
 // Independently locked F13 witness contracts (P5D1-R2) — cannot be bypassed by repinning manifest + ws5 JSONs alone.
 const CANONICAL_F13_CONTRACTS = Object.freeze({
@@ -473,28 +531,28 @@ function assertBug4PostPatchInvariants(patched, targetPath) {
   }
 }
 
-function resolveRepoSnapshot(readRootText, supportedRepoSnapshots) {
-  const snaps = Object.values(supportedRepoSnapshots || {});
-  if (snaps.length !== 2) throw new Error('MANIFEST_SNAPSHOT_COUNT_INVALID');
+export function resolveRepoSnapshotFromHashes(actualByPath, supportedRepoSnapshots) {
+  const manifestSnaps = Object.values(supportedRepoSnapshots || {});
+  if (manifestSnaps.length !== 2) throw new Error('MANIFEST_SNAPSHOT_COUNT_INVALID');
   for (const snapId of ['ORIGIN_MAIN', 'POST_PR1108']) {
     const manifestFiles = supportedRepoSnapshots?.[snapId]?.files;
     if (!manifestFiles || canonicalJson(manifestFiles) !== canonicalJson(CANONICAL_SUPPORTED_SNAPSHOT_FILES[snapId])) {
       throw new Error(`MANIFEST_SNAPSHOT_TAMPERED:${snapId}`);
     }
   }
-  const fileSet = new Set(Object.keys(snaps[0].files || {}));
+  const fileSet = new Set(Object.keys(CANONICAL_SUPPORTED_SNAPSHOT_FILES.ORIGIN_MAIN));
   if (fileSet.size !== 7) throw new Error('MANIFEST_SNAPSHOT_FILESET_INVALID');
-  const actualByPath = {};
-  for (const rel of fileSet) {
-    actualByPath[rel] = sha256Lf(readRootText(rel));
-  }
+  const snaps = [
+    ...manifestSnaps,
+    { snapshotId: 'POST_PHASE6A', files: CANONICAL_SUPPORTED_SNAPSHOT_FILES.POST_PHASE6A },
+  ];
   const matched = [];
   for (const snap of snaps) {
     const keys = Object.keys(snap.files || {});
     if (keys.length !== fileSet.size || keys.some((k) => !fileSet.has(k))) {
       throw new Error(`MANIFEST_SNAPSHOT_SCHEMA_INVALID:${snap.snapshotId}`);
     }
-    if (keys.every((k) => actualByPath[k] === snap.files[k])) {
+    if (keys.every((k) => actualByPath?.[k] === snap.files[k])) {
       matched.push(snap);
     }
   }
@@ -502,6 +560,15 @@ function resolveRepoSnapshot(readRootText, supportedRepoSnapshots) {
     throw new Error(`MIXED_OR_UNSUPPORTED_REPO_SNAPSHOT:matched=${matched.length}`);
   }
   return matched[0];
+}
+
+function resolveRepoSnapshot(readRootText, supportedRepoSnapshots) {
+  const fileSet = Object.keys(CANONICAL_SUPPORTED_SNAPSHOT_FILES.ORIGIN_MAIN);
+  const actualByPath = {};
+  for (const rel of fileSet) {
+    actualByPath[rel] = sha256Lf(readRootText(rel));
+  }
+  return resolveRepoSnapshotFromHashes(actualByPath, supportedRepoSnapshots);
 }
 
 export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsRuntime = DEFAULT_FORMATIONS_RUNTIME } = {}) {
@@ -1066,8 +1133,8 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
   const allFormationIds = new Set([...allFormationDefs.values()].map((d) => d.formationId));
   const validLcStates = new Set(lcStates);
 
-  // On POST_PR1108, verify declarativePhaseCatalog F07/F08 anchors, combo_19 breaker, BUG-1 B-variant & BUG-5 roster invariants independently
-  if (snapshotId === 'POST_PR1108') {
+  // On POST_PR1108 and POST_PHASE6A, verify declarativePhaseCatalog F07/F08 anchors, combo_19 breaker, BUG-1 B-variant & BUG-5 roster invariants independently
+  if (snapshotId === 'POST_PR1108' || snapshotId === 'POST_PHASE6A') {
     const dpcText = readRootText('backend/private/formationsV3Ext/declarativePhaseCatalog.js');
     if (
       dpcText.includes('dingfu-02:cuu_giai_gia_cat_dieu') ||
@@ -1075,6 +1142,16 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
       !dpcText.includes("predicateId: 'combo_19:breaker_companion_q3_t1_ma'")
     ) {
       throw new Error('WS5_DPC_POST_PR1108_INVARIANT_BROKEN');
+    }
+    if (
+      snapshotId === 'POST_PHASE6A' &&
+      (!dpcText.includes('Q195_VARIANT_DEF_IDS') ||
+        !dpcText.includes("'FD-V11A'") ||
+        !dpcText.includes("'FD-V38A'") ||
+        !dpcText.includes("'FD-V38B'") ||
+        !dpcText.includes('predicateId: `${def.definitionId}:breaker_q19_5`'))
+    ) {
+      throw new Error('WS5_DPC_POST_PHASE6A_INVARIANT_BROKEN');
     }
     const readinessText = readRootText('backend/src/knowledge/semantics/formationsV3/scope006FormationReadiness.js');
     if (
@@ -1115,6 +1192,7 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
   if (ws5.baselineWitnesses33Count !== 33 || ws5.baselineWitnesses33.length !== 33) {
     throw new Error(`WS5_WITNESS33_COUNT:${ws5.baselineWitnesses33.length}`);
   }
+  const ws5BaseSnapshotId = snapshotId === 'POST_PHASE6A' ? 'POST_PR1108' : snapshotId;
   const bwIds = new Set();
   let baselineFactsVerified = 0;
   let baselineLifecycleVerified = 0;
@@ -1126,7 +1204,11 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
     if (!def || def.formationId !== bw.formationId) {
       throw new Error(`WS5_DEF_FORMATION_MISMATCH:bw:${bw.id}:${bw.definitionId}`);
     }
-    const exp = bw.expectationsBySnapshot?.[snapshotId];
+    const baseExp = bw.expectationsBySnapshot?.[ws5BaseSnapshotId];
+    if (!baseExp || !validLcStates.has(baseExp.expectedLifecycleState)) {
+      throw new Error(`WS5_INVALID_EXPECTED_LIFECYCLE_STATE:bw:${bw.id}:${snapshotId}`);
+    }
+    const exp = resolveWs5Expectation(bw, snapshotId);
     if (!exp || !validLcStates.has(exp.expectedLifecycleState)) {
       throw new Error(`WS5_INVALID_EXPECTED_LIFECYCLE_STATE:bw:${bw.id}:${snapshotId}`);
     }
@@ -1192,7 +1274,7 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
       throw new Error(`WS5_LIFECYCLE_STATE_MISMATCH:${bw.id}:${snapshotId}:${actualLcState}!=${exp.expectedLifecycleState}`);
     }
     const actualTrackedPreds = (dyn.explainability?.missingPredicates || [])
-      .filter((p) => p.startsWith('combo_19:breaker_companion_q3_t1_ma') || p.startsWith('FD-V05A:breaker_q19_5'))
+      .filter(isTrackedLifecyclePredicate)
       .sort();
     if (JSON.stringify(actualTrackedPreds) !== JSON.stringify([...exp.requiredMissingPredicates].sort())) {
       throw new Error(`WS5_MISSING_PREDICATE_MISMATCH:${bw.id}:${snapshotId}:${JSON.stringify(actualTrackedPreds)}!=${JSON.stringify(exp.requiredMissingPredicates)}`);
@@ -1207,7 +1289,11 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
     if (ceIds.has(ce.id)) throw new Error(`WS5_DUPLICATE_CE_ID:${ce.id}`);
     ceIds.add(ce.id);
     if (!allFormationIds.has(ce.formationId)) throw new Error(`WS5_UNKNOWN_FORMATION_ID:ce:${ce.id}:${ce.formationId}`);
-    const exp = ce.expectationsBySnapshot?.[snapshotId];
+    const baseExp = ce.expectationsBySnapshot?.[ws5BaseSnapshotId];
+    if (!baseExp || !validLcStates.has(baseExp.expectedLifecycleState)) {
+      throw new Error(`WS5_INVALID_EXPECTED_LIFECYCLE_STATE:ce:${ce.id}:${snapshotId}`);
+    }
+    const exp = resolveWs5Expectation(ce, snapshotId);
     if (!exp || !validLcStates.has(exp.expectedLifecycleState)) {
       throw new Error(`WS5_INVALID_EXPECTED_LIFECYCLE_STATE:ce:${ce.id}:${snapshotId}`);
     }
@@ -1248,20 +1334,32 @@ export function verifyPhase5d1({ root = REPO_ROOT, pkgDir = PKG_DIR, formationsR
       throw new Error(`WS5_ADV_LIFECYCLE_STATE_MISMATCH:${ce.id}:${snapshotId}:${actualLcState}!=${exp.expectedLifecycleState}`);
     }
     const actualTrackedPreds = (dyn.explainability?.missingPredicates || [])
-      .filter((p) => p.startsWith('combo_19:breaker_companion_q3_t1_ma') || p.startsWith('FD-V05A:breaker_q19_5'))
+      .filter(isTrackedLifecyclePredicate)
       .sort();
     if (JSON.stringify(actualTrackedPreds) !== JSON.stringify([...exp.requiredMissingPredicates].sort())) {
       throw new Error(`WS5_ADV_MISSING_PREDICATE_MISMATCH:${ce.id}:${snapshotId}`);
     }
-    if (snapshotId === 'POST_PR1108' && ce.id === 'ADV-CE-01') {
+    if ((snapshotId === 'POST_PR1108' || snapshotId === 'POST_PHASE6A') && ce.id === 'ADV-CE-01') {
       const dyn38b = evalDynLC('FD-V38B', res.normalizedChart);
+      const expected38bState =
+        snapshotId === 'POST_PHASE6A' ? 'EXPLICITLY_UNRESOLVED' : 'FULLY_SATISFIED_THANH_CACH';
+      const expected38bPreds =
+        snapshotId === 'POST_PHASE6A' ? ['FD-V38B:breaker_q19_5:UNRESOLVED'] : [];
+      const actual38bPreds = (dyn38b?.explainability?.missingPredicates || [])
+        .filter(isTrackedLifecyclePredicate)
+        .sort();
       if (
         !dyn38b?.found ||
         dyn38b.definitionId !== 'FD-V38B' ||
-        dyn38b.canonicalLifecycle?.primaryLifecycleState !== 'FULLY_SATISFIED_THANH_CACH' ||
-        JSON.stringify(dyn38b.anchors || []) !== JSON.stringify(['menh', 'quan_loc'])
+        dyn38b.canonicalLifecycle?.primaryLifecycleState !== expected38bState ||
+        JSON.stringify(dyn38b.anchors || []) !== JSON.stringify(['menh', 'quan_loc']) ||
+        JSON.stringify(actual38bPreds) !== JSON.stringify(expected38bPreds)
       ) {
-        throw new Error('WS5_BUG1_POST_PR1108_FD_V38B_INVARIANT_BROKEN');
+        throw new Error(
+          snapshotId === 'POST_PHASE6A'
+            ? 'WS5_BUG1_POST_PHASE6A_FD_V38B_INVARIANT_BROKEN'
+            : 'WS5_BUG1_POST_PR1108_FD_V38B_INVARIANT_BROKEN',
+        );
       }
     }
     advLifecycleVerified += 1;

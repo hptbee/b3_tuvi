@@ -7,11 +7,16 @@ import test from 'node:test';
 import {
   CANONICAL_LIFECYCLE_DEEP_SEMANTICS_SLICE_SHA256,
   CANONICAL_POST_BUG4_TARGET_SHAS,
+  CANONICAL_POST_PHASE6A_F13_OVERRIDES,
   CANONICAL_PRE_BUG4_TARGET_SHAS,
+  CANONICAL_SUPPORTED_SNAPSHOT_FILES,
   PKG_DIR,
   REPO_ROOT,
   canonicalSha256,
+  isTrackedLifecyclePredicate,
   lifecycleDeepSemanticsSliceSha256,
+  resolveRepoSnapshotFromHashes,
+  resolveWs5Expectation,
   sha256Lf,
   verifyPhase5d1,
 } from './verify.mjs';
@@ -143,7 +148,7 @@ const makeRuntimeOverride = (overrideEval) => ({
 test('Phase 5D.1 package passes full non-circular verification across WS1-WS5, F5-S1, BUG-4 & Cross-PR', () => {
   const res = verifyPhase5d1();
   assert.equal(res.ok, true);
-  assert.ok(['ORIGIN_MAIN', 'POST_PR1108'].includes(res.snapshotId));
+  assert.ok(['ORIGIN_MAIN', 'POST_PR1108', 'POST_PHASE6A'].includes(res.snapshotId));
   assert.equal(res.bug4State, 'POST_BUG4_APPLIED');
   assert.deepEqual(res.ws1, { total: 10, approved: 8, rejected: 2, uniqueGlobalSessions: 20 });
   assert.deepEqual(res.ws2, { verdict: 'VALID_PENDING_GOVERNED_ACTIVATION', witnesses: 6, semanticEvalVerified: true });
@@ -192,7 +197,7 @@ test('F13 negative controls: partial rollback, mixed snapshot, missing breaker, 
         ...out,
         explainability: {
           ...out.explainability,
-          missingPredicates: curSnap === 'POST_PR1108' ? [] : ['combo_19:breaker_companion_q3_t1_ma:UNRESOLVED'],
+          missingPredicates: curSnap === 'ORIGIN_MAIN' ? ['combo_19:breaker_companion_q3_t1_ma:UNRESOLVED'] : [],
         },
       };
     }
@@ -221,6 +226,174 @@ test('F13 negative controls: partial rollback, mixed snapshot, missing breaker, 
     rePinAll(tmp);
     assert.throws(() => verifyPhase5d1({ pkgDir: tmp }), /MANIFEST_SNAPSHOT_TAMPERED/);
   });
+});
+
+test('POST_PHASE6A snapshot cohort coherence, mixed-snapshot rejection, and strict F13 override enforcement', () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(PKG_DIR, 'evidence-manifest.v1.json'), 'utf8'));
+  const ws5 = JSON.parse(fs.readFileSync(path.join(PKG_DIR, 'ws5-formations-and-lifecycle-audit.v1.json'), 'utf8'));
+
+  // 1. Exact 7-file cohort recognition across all 3 supported snapshots
+  assert.equal(
+    resolveRepoSnapshotFromHashes(CANONICAL_SUPPORTED_SNAPSHOT_FILES.ORIGIN_MAIN, manifest.supportedRepoSnapshots).snapshotId,
+    'ORIGIN_MAIN',
+  );
+  assert.equal(
+    resolveRepoSnapshotFromHashes(CANONICAL_SUPPORTED_SNAPSHOT_FILES.POST_PR1108, manifest.supportedRepoSnapshots).snapshotId,
+    'POST_PR1108',
+  );
+  assert.equal(
+    resolveRepoSnapshotFromHashes(CANONICAL_SUPPORTED_SNAPSHOT_FILES.POST_PHASE6A, manifest.supportedRepoSnapshots).snapshotId,
+    'POST_PHASE6A',
+  );
+
+  // 2. All-or-nothing cohort coherence: mixing ANY single file between POST_PR1108 and POST_PHASE6A fails closed
+  const phase6aChangedFiles = [
+    'backend/src/knowledge/semantics/formationsV3/lifecycleEngine.js',
+    'backend/src/knowledge/semantics/formationsV3/formationLifecycleMetadata.js',
+    'backend/src/knowledge/semantics/formationsV3/scope006FormationReadiness.js',
+    'backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js',
+    'backend/private/formationsV3Ext/declarativePhaseCatalog.js',
+  ];
+  for (const rel of phase6aChangedFiles) {
+    assert.notEqual(
+      CANONICAL_SUPPORTED_SNAPSHOT_FILES.POST_PR1108[rel],
+      CANONICAL_SUPPORTED_SNAPSHOT_FILES.POST_PHASE6A[rel],
+      `expected distinct POST_PR1108 vs POST_PHASE6A hash for ${rel}`,
+    );
+    const mixed4of5 = {
+      ...CANONICAL_SUPPORTED_SNAPSHOT_FILES.POST_PHASE6A,
+      [rel]: CANONICAL_SUPPORTED_SNAPSHOT_FILES.POST_PR1108[rel],
+    };
+    assert.throws(
+      () => resolveRepoSnapshotFromHashes(mixed4of5, manifest.supportedRepoSnapshots),
+      /MIXED_OR_UNSUPPORTED_REPO_SNAPSHOT:matched=0/,
+    );
+    const mixed1of5 = {
+      ...CANONICAL_SUPPORTED_SNAPSHOT_FILES.POST_PR1108,
+      [rel]: CANONICAL_SUPPORTED_SNAPSHOT_FILES.POST_PHASE6A[rel],
+    };
+    assert.throws(
+      () => resolveRepoSnapshotFromHashes(mixed1of5, manifest.supportedRepoSnapshots),
+      /MIXED_OR_UNSUPPORTED_REPO_SNAPSHOT:matched=0/,
+    );
+  }
+  const mixedOriginPhase4WithP6a = {
+    ...CANONICAL_SUPPORTED_SNAPSHOT_FILES.POST_PHASE6A,
+    'docs/engineering/release-preparation/phase4-deep-star-palace-reassessment/phase4-derived-cell-reassessment.v1.json':
+      CANONICAL_SUPPORTED_SNAPSHOT_FILES.ORIGIN_MAIN[
+        'docs/engineering/release-preparation/phase4-deep-star-palace-reassessment/phase4-derived-cell-reassessment.v1.json'
+      ],
+  };
+  assert.throws(
+    () => resolveRepoSnapshotFromHashes(mixedOriginPhase4WithP6a, manifest.supportedRepoSnapshots),
+    /MIXED_OR_UNSUPPORTED_REPO_SNAPSHOT:matched=0/,
+  );
+
+  // 3. CANONICAL_POST_PHASE6A_F13_OVERRIDES apply ONLY under POST_PHASE6A, never under ORIGIN_MAIN or POST_PR1108
+  assert.deepEqual(Object.keys(CANONICAL_POST_PHASE6A_F13_OVERRIDES).sort(), ['ADV-CE-01', 'ADV-CE-10', 'ADV-CE-11']);
+  const ce01 = ws5.adversarialCounterexamples.find((x) => x.id === 'ADV-CE-01');
+  const ce10 = ws5.adversarialCounterexamples.find((x) => x.id === 'ADV-CE-10');
+  const ce11 = ws5.adversarialCounterexamples.find((x) => x.id === 'ADV-CE-11');
+
+  assert.deepEqual(resolveWs5Expectation(ce11, 'POST_PR1108').expectedLifecycleState, 'FULLY_SATISFIED_THANH_CACH');
+  assert.deepEqual(resolveWs5Expectation(ce11, 'POST_PR1108').requiredMissingPredicates, []);
+  assert.deepEqual(resolveWs5Expectation(ce11, 'POST_PHASE6A').expectedLifecycleState, 'EXPLICITLY_UNRESOLVED');
+  assert.deepEqual(resolveWs5Expectation(ce11, 'POST_PHASE6A').requiredMissingPredicates, ['FD-V11A:breaker_q19_5:UNRESOLVED']);
+
+  assert.deepEqual(resolveWs5Expectation(ce10, 'POST_PR1108').expectedLifecycleState, 'NOT_APPLICABLE');
+  assert.deepEqual(resolveWs5Expectation(ce10, 'POST_PR1108').requiredMissingPredicates, []);
+  assert.deepEqual(resolveWs5Expectation(ce10, 'POST_PHASE6A').expectedLifecycleState, 'NOT_APPLICABLE');
+  assert.deepEqual(resolveWs5Expectation(ce10, 'POST_PHASE6A').requiredMissingPredicates, ['FD-V11A:breaker_q19_5:UNRESOLVED']);
+
+  assert.deepEqual(resolveWs5Expectation(ce01, 'POST_PR1108').requiredMissingPredicates, []);
+  assert.deepEqual(resolveWs5Expectation(ce01, 'POST_PHASE6A').requiredMissingPredicates, ['FD-V38A:breaker_q19_5:UNRESOLVED']);
+  assert.equal(resolveWs5Expectation(ce11, 'UNKNOWN_SNAPSHOT'), null);
+
+  assert.equal(isTrackedLifecyclePredicate('FD-V11A:breaker_q19_5:UNRESOLVED'), true);
+  assert.equal(isTrackedLifecyclePredicate('FD-V38A:breaker_q19_5:UNRESOLVED'), true);
+  assert.equal(isTrackedLifecyclePredicate('FD-V38B:breaker_q19_5:UNRESOLVED'), true);
+
+  // 4. Live runtime override enforcement: cross-cohort behavior fails closed on both POST_PR1108 and POST_PHASE6A
+  const curSnap = verifyPhase5d1().snapshotId;
+  if (curSnap === 'POST_PR1108' || curSnap === 'POST_PHASE6A') {
+    const isP6a = curSnap === 'POST_PHASE6A';
+    // ADV-CE-11 state mismatch (POST_PHASE6A state under POST_PR1108 or POST_PR1108 state under POST_PHASE6A)
+    const wrongCe11StateRuntime = makeRuntimeOverride((id, chart) => {
+      const out = evaluateDynamicFormationLifecycle(id, chart);
+      if (out?.definitionId === 'FD-V11A' && out.canonicalLifecycle?.primaryLifecycleState !== 'NOT_APPLICABLE') {
+        return {
+          ...out,
+          canonicalLifecycle: {
+            ...out.canonicalLifecycle,
+            primaryLifecycleState: isP6a ? 'FULLY_SATISFIED_THANH_CACH' : 'EXPLICITLY_UNRESOLVED',
+          },
+          explainability: {
+            ...out.explainability,
+            missingPredicates: isP6a ? [] : ['FD-V11A:breaker_q19_5:UNRESOLVED'],
+          },
+        };
+      }
+      return out;
+    });
+    assert.throws(() => verifyPhase5d1({ formationsRuntime: wrongCe11StateRuntime }), /WS5_ADV_LIFECYCLE_STATE_MISMATCH:ADV-CE-11/);
+
+    // ADV-CE-10 tracked predicate mismatch (Q-19.5 on NOT_APPLICABLE FD-V11A)
+    const wrongCe10PredRuntime = makeRuntimeOverride((id, chart) => {
+      const out = evaluateDynamicFormationLifecycle(id, chart);
+      if (out?.definitionId === 'FD-V11A' && out.canonicalLifecycle?.primaryLifecycleState === 'NOT_APPLICABLE') {
+        const filtered = (out.explainability?.missingPredicates || []).filter((p) => !p.startsWith('FD-V11A:breaker_q19_5'));
+        return {
+          ...out,
+          explainability: {
+            ...out.explainability,
+            missingPredicates: isP6a ? filtered : [...filtered, 'FD-V11A:breaker_q19_5:UNRESOLVED'],
+          },
+        };
+      }
+      return out;
+    });
+    assert.throws(() => verifyPhase5d1({ formationsRuntime: wrongCe10PredRuntime }), /WS5_ADV_MISSING_PREDICATE_MISMATCH:ADV-CE-10/);
+
+    // ADV-CE-01 FD-V38A tracked predicate mismatch
+    const wrongCe01PredRuntime = makeRuntimeOverride((id, chart) => {
+      const out = evaluateDynamicFormationLifecycle(id, chart);
+      if (out?.definitionId === 'FD-V38A') {
+        const filtered = (out.explainability?.missingPredicates || []).filter((p) => !p.startsWith('FD-V38A:breaker_q19_5'));
+        return {
+          ...out,
+          explainability: {
+            ...out.explainability,
+            missingPredicates: isP6a ? filtered : [...filtered, 'FD-V38A:breaker_q19_5:UNRESOLVED'],
+          },
+        };
+      }
+      return out;
+    });
+    assert.throws(() => verifyPhase5d1({ formationsRuntime: wrongCe01PredRuntime }), /WS5_ADV_MISSING_PREDICATE_MISMATCH:ADV-CE-01/);
+
+    // ADV-CE-01 FD-V38B invariant mismatch
+    const wrongV38bRuntime = makeRuntimeOverride((id, chart) => {
+      const out = evaluateDynamicFormationLifecycle(id, chart);
+      if (id === 'FD-V38B') {
+        return {
+          ...out,
+          canonicalLifecycle: {
+            ...out.canonicalLifecycle,
+            primaryLifecycleState: isP6a ? 'FULLY_SATISFIED_THANH_CACH' : 'EXPLICITLY_UNRESOLVED',
+          },
+          explainability: {
+            ...out.explainability,
+            missingPredicates: isP6a ? [] : ['FD-V38B:breaker_q19_5:UNRESOLVED'],
+          },
+        };
+      }
+      return out;
+    });
+    assert.throws(
+      () => verifyPhase5d1({ formationsRuntime: wrongV38bRuntime }),
+      isP6a ? /WS5_BUG1_POST_PHASE6A_FD_V38B_INVARIANT_BROKEN/ : /WS5_BUG1_POST_PR1108_FD_V38B_INVARIANT_BROKEN/,
+    );
+  }
 });
 
 test('F14 negative controls: repinned gender flip and APPLIES substitution on W-F5S1-NEG-SEX-PARITY both fail', () => {
