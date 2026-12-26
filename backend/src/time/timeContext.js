@@ -184,16 +184,20 @@ function thaiTueCapability(chart, view, conventions) {
 
 const NATAL_UNCERTAIN_REASON = 'NATAL_CALENDAR_BOUNDARY_UNCERTAIN';
 const NATAL_CONFLICT_REASON = 'CONFLICTING_NATAL_CALENDAR';
-/** Natal calendar certainty under the B3 convention, from the chart's own solar date: COMPUTED, BOUNDARY_UNCERTAIN or NOT_CHECKED (no usable date). */
+/** Natal calendar certainty under the B3 convention, from the chart's own solar date or propagated calendar metadata: COMPUTED, BOUNDARY_UNCERTAIN or NOT_CHECKED. */
 function natalCertainty(chart) {
     const i = chart.input;
-    if (!object(i) || ![i.day, i.month, i.year].every(Number.isInteger)) return 'NOT_CHECKED';
+    const calendarUncertain = object(chart.calendar)
+        && (chart.calendar.certainty === 'BOUNDARY_UNCERTAIN' || chart.calendar.lunarYearUncertain === true);
+    if (!object(i) || ![i.day, i.month, i.year].every(Number.isInteger)) {
+        return calendarUncertain ? 'BOUNDARY_UNCERTAIN' : 'NOT_CHECKED';
+    }
     const c = convertB3({ day: i.day, month: i.month, year: i.year });
-    if (!c.ok) return 'NOT_CHECKED';
+    if (!c.ok) return calendarUncertain ? 'BOUNDARY_UNCERTAIN' : 'NOT_CHECKED';
     // The chart's own lunar date must be the B3 conversion of its birth date; a chart cast with another converter changes year stem, Mệnh and Cục.
     const l = chart.lunar;
     if (!object(l) || ['lunarYear', 'lunarMonth', 'lunarDay', 'isLeapMonth'].some(k => l[k] !== c.lunar[k])) return 'CONFLICTING';
-    return c.calendar.certainty;
+    return calendarUncertain ? 'BOUNDARY_UNCERTAIN' : c.calendar.certainty;
 }
 
 /** Opt-in classical Đại hạn: runs only for majorPeriod.profile === quanshu-classical-major-v1; never falls back to or from the modern profile. */
@@ -329,6 +333,14 @@ export function createFortuneTimeContext(normalizedChart, rawOptions = {}) {
         dto.capabilities[id] = { ...closed('UNRESOLVED', natalCert === 'CONFLICTING' ? NATAL_CONFLICT_REASON : NATAL_UNCERTAIN_REASON, c.nativeStatus, id),
             profile: c.profile, nominalAge: c.nominalAge };
     }
+    if (natalCert === 'BOUNDARY_UNCERTAIN') {
+        // Year-keyed annual stars keep their viewing-year branch placement, while their uncertain natal function mapping fails closed.
+        for (const id of ['thien_duc', 'nguyet_duc']) {
+            const c = dto.capabilities[id];
+            if (c.status !== 'SUPPORTED') continue;
+            dto.capabilities[id] = { ...c, functionId: null, reason: NATAL_UNCERTAIN_REASON };
+        }
+    }
     // One policy per DTO: when the sibling year-keyed capabilities are closed by the context gating (for example no
     // timezone), a branch-only pointer must not stay SUPPORTED. It takes the sibling's status and reason. The standalone
     // luuThaiTuePosition keeps TSV-05 (a caller-supplied branch needs no calendar).
@@ -337,6 +349,15 @@ export function createFortuneTimeContext(normalizedChart, rawOptions = {}) {
         ? closed(sibling.status, sibling.reason, thaiTue.nativeStatus, 'luu_thai_tue') : thaiTue;
     if (natalCert === 'CONFLICTING' && dto.capabilities.luu_thai_tue.status === 'SUPPORTED')
         dto.capabilities.luu_thai_tue = closed('UNRESOLVED', NATAL_CONFLICT_REASON, dto.capabilities.luu_thai_tue.nativeStatus, 'luu_thai_tue');
+    else if (natalCert === 'BOUNDARY_UNCERTAIN' && dto.capabilities.luu_thai_tue.status === 'SUPPORTED') {
+        const cur = dto.capabilities.luu_thai_tue;
+        dto.capabilities.luu_thai_tue = {
+            ...cur,
+            functionId: null,
+            evidenceStatus: 'SUPPORTED_WITH_CONVENTION',
+            conventionReasons: unique([...(cur.conventionReasons ?? []), NATAL_UNCERTAIN_REASON]),
+        };
+    }
     if (dto.derived.viewLunarCalendar?.isLeapMonth) dto.capabilities.leap_month_fortune = closed('UNSUPPORTED_CONVENTION', 'NO_APPROVED_LEAP_MONTH_FORTUNE');
     dto.reasons = unique([...conventionReasons, ...(derivedAgeReason ? [derivedAgeReason] : []), ...(dto.view.year === null ? ['MISSING_VIEW_YEAR'] : []),
         ...(opts.gender === undefined && (opts.majorPeriod || opts.minorPeriod) ? ['MISSING_GENDER'] : [])]);

@@ -63,10 +63,21 @@ function result(status, reason, extra = {}) {
     });
 }
 
+function isNatalCalendarBoundaryUncertain(chart) {
+    const i = chart.input ?? {};
+    if ([i.year, i.month, i.day].every(Number.isInteger)) {
+        const conv = convertB3({ year: i.year, month: i.month, day: i.day });
+        if (conv.ok && conv.calendar?.certainty === 'BOUNDARY_UNCERTAIN') return true;
+    }
+    return object(chart.calendar)
+        && (chart.calendar.certainty === 'BOUNDARY_UNCERTAIN' || chart.calendar.lunarYearUncertain === true);
+}
+
 /** Natal-side convention codes (TSV-11, 22, 23). Only facts the normalized chart carries are used; missing facts add nothing. */
 function natalConventions(chart) {
     const out = [], l = chart.lunar ?? {}, i = chart.input ?? {};
     if (l.isLeapMonth === true) out.push('NATAL_LEAP_MONTH_CONVENTION');
+    if (isNatalCalendarBoundaryUncertain(chart)) out.push('NATAL_CALENDAR_BOUNDARY_UNCERTAIN');
     if ([i.year, i.month, i.day].every(Number.isInteger)) {
         // Calendar V4: the natal civil date's lunar year is boundary-uncertain under the B3 convention.
         if (isB3LunarYearUncertain({ year: i.year, month: i.month, day: i.day })) out.push('NATAL_DATE_IN_AMBIGUOUS_CALENDAR_WINDOW');
@@ -142,5 +153,12 @@ export function luuThaiTuePosition(normalizedChart, rawOptions = {}) {
                 { view: { lunarYear: null, yearBranch: null, origin }, conventionReasons });
         }
     }
-    return result('SUPPORTED', null, { ...viewFacts, conventionReasons, branch: yearBranch, palaceId: mapped.palaceId, functionId: mapped.functionId });
+    const natalBoundaryUncertain = isNatalCalendarBoundaryUncertain(chart);
+    return result('SUPPORTED', null, {
+        ...viewFacts,
+        conventionReasons,
+        branch: yearBranch,
+        palaceId: mapped.palaceId,
+        functionId: natalBoundaryUncertain ? null : mapped.functionId,
+    });
 }

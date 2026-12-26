@@ -21,7 +21,10 @@ import {
     MULTI_PLATE_GOVERNANCE_LOCKS,
     MULTI_PLATE_PHI_TINH_SCHEMA,
     MULTI_PLATE_SCHOOL_IDS,
+    chartDigestLocal,
+    createTemporalEvalContext,
     evaluateMultiPlatePhiTinhInteractions,
+    evaluateMultiPlatePhiTinhInteractionsWithContext,
 } from '../private/phiTinh/index.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -435,6 +438,105 @@ describe('Workstream G — Multi-Plate Natal <-> Đại Vận <-> Lưu Niên Phi
         const uncRes = evaluateMultiPlatePhiTinhInteractions(uncertainChart, { viewDate: '2029-06-15' });
         assert.equal(uncRes.ok, false);
         assert.equal(uncRes.reasonCode, 'NATAL_CALENDAR_UNCERTAIN');
+
+        // P6B Bug 6: late-Ty hour 23, canhGioBoundary, and leap-month day 15 fail closed UNRESOLVED
+        const lateTyChart = castLocalChart({ ...MULTI_PLATE_CHARTS[0].birthInput, hour: 23 }).normalizedChart;
+        const lateTyRes = evaluateMultiPlatePhiTinhInteractions(lateTyChart, { viewDate: '2029-06-15' });
+        assert.equal(lateTyRes.ok, false);
+        assert.equal(lateTyRes.status, 'UNRESOLVED');
+        assert.equal(lateTyRes.reasonCode, 'DUAL_CANDIDATE_LATE_TY_BOUNDARY');
+
+        const evenCanhBoundaryRes = evaluateMultiPlatePhiTinhInteractions(
+            { ...chart, canhGioBoundary: true },
+            { viewDate: '2029-06-15' },
+        );
+        assert.equal(evenCanhBoundaryRes.ok, false);
+        assert.equal(evenCanhBoundaryRes.status, 'BLOCKED');
+        assert.equal(evenCanhBoundaryRes.reasonCode, 'INVALID_CANH_GIO_BOUNDARY_HOUR');
+
+        const oddHourChart = castLocalChart({ ...MULTI_PLATE_CHARTS[0].birthInput, hour: 15 }).normalizedChart;
+        const canhBoundaryRes = evaluateMultiPlatePhiTinhInteractions(
+            { ...oddHourChart, canhGioBoundary: true },
+            { viewDate: '2029-06-15' },
+        );
+        assert.equal(canhBoundaryRes.ok, false);
+        assert.equal(canhBoundaryRes.status, 'UNRESOLVED');
+        assert.equal(canhBoundaryRes.reasonCode, 'DUAL_CANDIDATE_CANH_GIO_BOUNDARY');
+
+        const leap15Res = evaluateMultiPlatePhiTinhInteractions(
+            { day: 7, month: 7, year: 1990, hour: 8, gender: 1 },
+            { viewDate: '2026-06-15' },
+        );
+        assert.equal(leap15Res.ok, false);
+        assert.equal(leap15Res.status, 'UNRESOLVED');
+        assert.equal(leap15Res.reasonCode, 'LEAP_MONTH_DAY15_SPLIT_CONFLICT');
+
+        // P6B Bug 6: crossSchoolComparison discloses DV1/DV4 divergence & extended 6-slot Tu Hoa disputes
+        const quyRes = evaluateMultiPlatePhiTinhInteractions(
+            { day: 15, month: 6, year: 1993, hour: 8, gender: -1 },
+            { viewDate: '2026-06-15' },
+        );
+        assert.equal(quyRes.ok, true);
+        assert.equal(quyRes.crossSchoolComparison.dv1VsDv4Disclosure.dv1VsDv4Diverges, true);
+        assert.ok(
+            quyRes.crossSchoolComparison.extendedDisputedSlotsDisclosure.affectedUncoveredActiveCells.includes('Quý:hoa_khoa'),
+        );
+        assert.equal(quyRes.crossSchoolComparison.allSchoolsAgreeTuHoaTriggerChains, false);
+
+        // S3: Array index 0 getter never fires; sparse array & huge graph fail closed
+        let arrGetterFired = false;
+        const hostileArr = [];
+        Object.defineProperty(hostileArr, '0', {
+            enumerable: true,
+            configurable: true,
+            get() {
+                arrGetterFired = true;
+                return 1;
+            },
+        });
+        const arrRes = evaluateMultiPlatePhiTinhInteractions(
+            { ...MULTI_PLATE_CHARTS[0].birthInput, extra: hostileArr },
+            { viewDate: '2029-06-15' },
+        );
+        assert.equal(arrGetterFired, false, 'S3: array index 0 getter must never fire');
+        assert.equal(arrRes.ok, false);
+        assert.equal(arrRes.reasonCode, 'ACCESSOR_OR_NON_ENUMERABLE_REJECTED');
+
+        const sparseArr = [];
+        sparseArr.length = 1e9;
+        const sparseRes = evaluateMultiPlatePhiTinhInteractions(
+            { ...MULTI_PLATE_CHARTS[0].birthInput, extra: sparseArr },
+            { viewDate: '2029-06-15' },
+        );
+        assert.equal(sparseRes.ok, false);
+        assert.equal(sparseRes.reasonCode, 'INPUT_KEY_LIMIT_EXCEEDED');
+
+        const hugeGraph = { items: Array.from({ length: 1500 }, (_, i) => ({ a: i, b: i + 1, c: i + 2 })) };
+        const hugeRes = evaluateMultiPlatePhiTinhInteractions(hugeGraph, { viewDate: '2029-06-15' });
+        assert.equal(hugeRes.ok, false);
+        assert.equal(hugeRes.reasonCode, 'INPUT_NODE_LIMIT_EXCEEDED');
+
+        // S6: Spoofed cached chart.calendar.certainty === 'COMPUTED' on BOUNDARY_UNCERTAIN birth date (1967-07-07) cannot bypass fail-closed gate
+        const boundaryBirth = { day: 7, month: 7, year: 1967, hour: 8, gender: 1 };
+        const realBoundaryChart = castLocalChart(boundaryBirth).normalizedChart;
+        const spoofedCachedChart = {
+            ...realBoundaryChart,
+            calendar: { ...realBoundaryChart.calendar, certainty: 'COMPUTED', lunarYearUncertain: false },
+        };
+        const spoofCtx = createTemporalEvalContext({
+            input: boundaryBirth,
+            chart: spoofedCachedChart,
+            digest: chartDigestLocal(spoofedCachedChart),
+            viewDate: { year: 2026, month: 6, day: 15 },
+        });
+        const spoofCtxRes = evaluateMultiPlatePhiTinhInteractionsWithContext(
+            boundaryBirth,
+            { viewDate: '2026-06-15' },
+            {},
+            spoofCtx,
+        );
+        assert.equal(spoofCtxRes.ok, false);
+        assert.equal(spoofCtxRes.reasonCode, 'NATAL_CALENDAR_UNCERTAIN');
     });
 });
 

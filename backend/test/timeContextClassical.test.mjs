@@ -211,4 +211,24 @@ test('natal-layout closure: tieu_han_modern, thien_duc, nguyet_duc on CONFLICTIN
         assert.deepEqual([c.status, c.reason, c.branch, c.palaceId], ['UNRESOLVED', 'NATAL_CALENDAR_BOUNDARY_UNCERTAIN', null, null], id);
     }
     assert.equal(pick(uncertain, 'thien_duc').status, 'SUPPORTED');
+    assert.equal(pick(uncertain, 'thien_duc').functionId, null);
+    assert.equal(pick(uncertain, 'thien_duc').reason, 'NATAL_CALENDAR_BOUNDARY_UNCERTAIN');
+    assert.equal(pick(uncertain, 'nguyet_duc').status, 'SUPPORTED');
+    assert.equal(pick(uncertain, 'nguyet_duc').functionId, null);
+    assert.equal(pick(uncertain, 'nguyet_duc').reason, 'NATAL_CALENDAR_BOUNDARY_UNCERTAIN');
+    assert.equal(pick(uncertain, 'luu_thai_tue').status, 'SUPPORTED');
+    assert.equal(pick(uncertain, 'luu_thai_tue').functionId, null);
+    assert.ok(pick(uncertain, 'luu_thai_tue').conventionReasons.includes('NATAL_CALENDAR_BOUNDARY_UNCERTAIN'));
+
+    // Inputless chart carrying propagated calendar.certainty === 'BOUNDARY_UNCERTAIN' also fails closed via natalCertainty().
+    const propagated = structuredClone(chartWithInput(7, 7, 1967));
+    propagated.input.day = propagated.input.month = propagated.input.year = null;
+    propagated.calendar = { convention: 'b3-vietnamese-utc7/v1', certainty: 'BOUNDARY_UNCERTAIN', reason: 'NEW_MOON_NEAR_LOCAL_MIDNIGHT', lunarYearUncertain: false };
+    const propDto = req(propagated, { view: { date: { day: 15, month: 6, year: 2026 }, timezone: TZ }, majorPeriod: { profile: MODERN_MAJOR_PROFILE, nominalAge: 30 } });
+    assert.equal(pick(propDto, 'dai_han_modern').status, 'UNRESOLVED');
+    assert.equal(pick(propDto, 'dai_han_modern').reason, 'NATAL_CALENDAR_BOUNDARY_UNCERTAIN');
+    assert.equal(pick(propDto, 'thien_duc').functionId, null);
+    assert.equal(pick(propDto, 'nguyet_duc').functionId, null);
+    assert.equal(pick(propDto, 'luu_thai_tue').functionId, null);
+    assert.ok(pick(propDto, 'luu_thai_tue').conventionReasons.includes('NATAL_CALENDAR_BOUNDARY_UNCERTAIN'));
 });
