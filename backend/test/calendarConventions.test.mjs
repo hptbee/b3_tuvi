@@ -1,7 +1,11 @@
 // Pins CURRENT engine calendar conventions (E-08). These are engine conventions, not verified classical rules.
 // Doc: docs/tuvi/ENGINE_CALENDAR_CONVENTIONS.md
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { solarToLunar } from '../src/engine/lunar.js';
 import { hourBranchIndex } from '../src/engine/hourBranch.js';
 import { calculateTuVi, resolveAnSaoMonth } from '../src/engine/tuviRules.mjs';
@@ -130,4 +134,105 @@ test('6. DEFAULT_SCHOOL: exactly 3 of 10 option keys change calculateTuVi output
     assert.deepEqual(wired, ['chuMenhBy', 'luuHaTable', 'vanTinhNham']);
     for (const k of ['leapMonth', 'tyHour']) assert.deepEqual(run({ ...DEFAULT_SCHOOL, [k]: alternative[k] }), base);
     assert.equal(DEFAULT_SCHOOL.leapMonth, 'day15'); assert.equal(DEFAULT_SCHOOL.tyHour, 'keepSolarDate');
+});
+
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const PINNED_TUVI_RULES_SHA256 = '38b34638d584f491fe7fc5fb24f1e32d2d85eb8cee2c6d48db88ed4621a597ec';
+const fixChi1 = (x) => { const r = x % 12; return r <= 0 ? r + 12 : r; };
+const findStarBranch = (boxes, starName) => {
+    const matches = [];
+    for (let b = 1; b <= 12; b += 1) {
+        const stars = [...boxes[b].majorStars, ...boxes[b].goodStars, ...boxes[b].badStars];
+        if (stars.some((s) => s === starName || s.startsWith(`${starName} (`))) matches.push(b);
+    }
+    assert.equal(matches.length, 1, `Expected exactly one placement for ${starName}, got ${matches.join(',')}`);
+    return matches[0];
+};
+
+test('7. Hoa Tinh / Linh Tinh: tuviRules.mjs SHA-256 is byte-pinned and 144/144 (chi, hour) layouts stay invariant across identical isDuong branches', () => {
+    const tuviRulesPath = path.join(REPO_ROOT, 'backend/src/engine/tuviRules.mjs');
+    const tuviRulesLf = readFileSync(tuviRulesPath, 'utf8').replace(/\r/g, '');
+    assert.equal(
+        createHash('sha256').update(tuviRulesLf).digest('hex'),
+        PINNED_TUVI_RULES_SHA256,
+        'tuviRules.mjs is double byte-pinned; refactoring requires a dedicated pin-rebind decision'
+    );
+
+    const lines = tuviRulesLf.split('\n');
+    // Lines 172-176 (1-indexed; pre-OD-CALC-LH-01 :169-173) hold the intentionally identical if (isDuong) / else bodies.
+    assert.equal(lines[171].trim(), 'if (isDuong) {');
+    assert.equal(lines[173].trim(), '} else {');
+    assert.equal(lines[175].trim(), '}');
+    assert.equal(lines[172].trim(), lines[174].trim());
+
+    const startForChi = (chi) => {
+        if ([3, 7, 11].includes(chi)) return [2, 4];
+        if ([9, 1, 5].includes(chi)) return [3, 11];
+        if ([6, 10, 2].includes(chi)) return [4, 11];
+        return [10, 11];
+    };
+
+    let layoutCount = 0;
+    for (let chi = 1; chi <= 12; chi += 1) {
+        const [hoaStart, linhStart] = startForChi(chi);
+        for (let hour = 1; hour <= 12; hour += 1) {
+            // isThuan = true: Dương Nam (can=0, gender=1) vs Âm Nữ (can=1, gender=-1)
+            const duongNam = calculateTuVi(0, chi, 15, 6, hour, 1, false, DEFAULT_SCHOOL);
+            const amNu = calculateTuVi(1, chi, 15, 6, hour, -1, false, DEFAULT_SCHOOL);
+            const expHtThuan = fixChi1(hoaStart + hour - 1);
+            const expLtThuan = fixChi1(linhStart - hour + 1);
+            assert.equal(findStarBranch(duongNam.boxes, 'Hỏa Tinh'), expHtThuan);
+            assert.equal(findStarBranch(duongNam.boxes, 'Linh Tinh'), expLtThuan);
+            assert.equal(findStarBranch(amNu.boxes, 'Hỏa Tinh'), expHtThuan);
+            assert.equal(findStarBranch(amNu.boxes, 'Linh Tinh'), expLtThuan);
+
+            // isThuan = false: Âm Nam (can=1, gender=1) vs Dương Nữ (can=0, gender=-1)
+            const amNam = calculateTuVi(1, chi, 15, 6, hour, 1, false, DEFAULT_SCHOOL);
+            const duongNu = calculateTuVi(0, chi, 15, 6, hour, -1, false, DEFAULT_SCHOOL);
+            const expHtNghich = fixChi1(hoaStart - hour + 1);
+            const expLtNghich = fixChi1(linhStart + hour - 1);
+            assert.equal(findStarBranch(amNam.boxes, 'Hỏa Tinh'), expHtNghich);
+            assert.equal(findStarBranch(amNam.boxes, 'Linh Tinh'), expLtNghich);
+            assert.equal(findStarBranch(duongNu.boxes, 'Hỏa Tinh'), expHtNghich);
+            assert.equal(findStarBranch(duongNu.boxes, 'Linh Tinh'), expLtNghich);
+
+            layoutCount += 1;
+        }
+    }
+    assert.equal(layoutCount, 144);
+});
+
+test('8. ENGINE_CALENDAR_CONVENTIONS.md doc-drift guard matches live DEFAULT_SCHOOL counts, luuHaTable, and tuviRules.mjs pin', () => {
+    const docPath = path.join(REPO_ROOT, 'docs/tuvi/ENGINE_CALENDAR_CONVENTIONS.md');
+    const doc = readFileSync(docPath, 'utf8').replace(/\r/g, '');
+    const optionKeys = Object.keys(DEFAULT_SCHOOL).filter((k) => !['id', 'label'].includes(k)).sort();
+    const totalCount = optionKeys.length;
+    const wiredKeys = ['chuMenhBy', 'luuHaTable', 'vanTinhNham'];
+    const descriptiveCount = totalCount - wiredKeys.length;
+
+    assert.equal(totalCount, 10);
+    assert.equal(wiredKeys.length, 3);
+    assert.equal(descriptiveCount, 7);
+
+    // No stale 2-of-9 claims remain.
+    for (const stale of ['2 trong 9', '2 of 9', '**9** option keys', '**2 are wired**']) {
+        assert.ok(!doc.includes(stale), `Stale text found in ENGINE_CALENDAR_CONVENTIONS.md: ${stale}`);
+    }
+
+    // Live wired/descriptive/total counts must match the doc.
+    assert.ok(doc.includes(`${wiredKeys.length} trong ${totalCount}`));
+    assert.ok(doc.includes(`**${totalCount}** option keys`));
+    assert.ok(doc.includes(`**${wiredKeys.length} are wired**`));
+    assert.ok(doc.includes(`**${descriptiveCount} are descriptive only**`));
+
+    // Every option key (including luuHaTable) and OD-CALC-LH-01 must be documented.
+    for (const key of optionKeys) {
+        assert.ok(doc.includes(`\`${key}\``), `Missing option key in doc: ${key}`);
+    }
+    assert.ok(doc.includes('OD-CALC-LH-01'));
+
+    // Exact tuviRules.mjs SHA-256 and both byte-pin references must be documented.
+    assert.ok(doc.includes(PINNED_TUVI_RULES_SHA256));
+    assert.ok(doc.includes('brightnessProfiles.test.mjs'));
+    assert.ok(doc.includes('v3-p5-ref001-normalization-rebind/chart-synthesis.json'));
 });

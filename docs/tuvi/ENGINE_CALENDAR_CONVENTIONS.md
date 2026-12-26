@@ -2,7 +2,7 @@
 
 Roadmap item E-08. Every row below is an **engine convention**: what the code does today, pinned by a test. None of it is a verified classical rule, and nothing here is expert or human verified. Alternatives exist and are listed. Reasoning and measured impact of the alternatives are in the [A9 fortune conventions](../knowledge/research/vietnamese-editorial-adjudication-v1/a9-fortune/FORTUNE_CONVENTIONS.md); school key background is in [TU_VI_SCHOOL_VARIANTS.md](TU_VI_SCHOOL_VARIANTS.md).
 
-Legacy convention tests are in [calendarConventions.test.mjs](../../backend/test/calendarConventions.test.mjs) (test numbers 1-6 below). Public Calendar V4 behavior is additionally pinned by `backend/test/b3Calendar.test.mjs` and `b3CalendarRoutes.integration.test.mjs`. The [active roadmap](../planning/TUVI_ACTIVE_ROADMAP.md) owns implementation/release status.
+Legacy convention tests are in [calendarConventions.test.mjs](../../backend/test/calendarConventions.test.mjs) (test numbers 1-8 below). Public Calendar V4 behavior is additionally pinned by `backend/test/b3Calendar.test.mjs` and `b3CalendarRoutes.integration.test.mjs`. The [active roadmap](../planning/TUVI_ACTIVE_ROADMAP.md) owns implementation/release status.
 
 ## Tóm tắt cho người dùng (user summary)
 
@@ -13,13 +13,13 @@ Legacy convention tests are in [calendarConventions.test.mjs](../../backend/test
 | Đổi năm | Năm Can Chi đổi vào mùng 1 Tết, không phải 1/1 dương lịch hay Lập Xuân. |
 | Tuổi mụ | Engine không tự tính tuổi; tuổi do người gọi nhập. |
 | Phạm vi | Public input: 01/01/1960–31/12/2199, convention `b3-vietnamese-utc7/v1`. UTC+7 là quy ước sản phẩm; không tái tạo toàn bộ múi giờ lịch sử. |
-| Trường phái | Chỉ 2 trong 9 tùy chọn của hồ sơ mặc định thực sự đổi kết quả. |
+| Trường phái | 3 trong 10 tùy chọn của hồ sơ mặc định thực sự đổi kết quả (7 khóa chỉ mô tả). |
 
 ## Conventions
 
 ### 1. Leap month (tháng nhuận), day-15 split
 - Behaviour: for a birth in a leap month, day < 15 keeps the month number; day >= 15 uses the next month (leap month 12 from day 15 becomes month 1). Ordinary months are never shifted. The shifted number (`anSaoMonth`) drives Mệnh/Thân, Tả Phù/Hữu Bật, five minor stars and Đẩu Quân.
-- Code: `backend/src/engine/tuviRules.mjs:22-26` (`resolveAnSaoMonth`), used at `:64`. Leap status is not user input: `isLeapMonth` comes from the lunar table (`backend/src/engine/lunar.js:122`) and is passed to `calculateTuVi(..., isLeapMonth)` (`tuviRules.mjs:62`, default `false`). The `leapMonth: 'day15'` key (`schoolProfile.js:21-22`) is documentation only; no code reads it.
+- Code: `backend/src/engine/tuviRules.mjs:22-26` (`resolveAnSaoMonth`), used at `:67`. Leap status is not user input: `isLeapMonth` comes from the lunar table (`backend/src/engine/lunar.js:122`) and is passed to `calculateTuVi(..., isLeapMonth)` (`tuviRules.mjs:62`, default `false`). The `leapMonth: 'day15'` key (`schoolProfile.js:21-22`) is documentation only; no code reads it.
 - Test: 1 (2023 leap month 2: 4 Apr is day 14 and keeps month 2; 5 Apr day 15 and 6 Apr day 16 use month 3; the month-12 wrap; the descriptive key in test 6).
 - Alternatives: leap treated as an ordinary month; always the following month; split only after day 15. Day 15 itself is an open question (A9-04). No classical witness states a leap rule.
 
@@ -51,15 +51,24 @@ Legacy convention tests are in [calendarConventions.test.mjs](../../backend/test
 - Tests: `b3Calendar.test.mjs`, `b3CalendarOracle.test.mjs`, `b3CalendarRoutes.integration.test.mjs`, `frontend/src/App.flow.test.jsx`; generated behavior/compatibility is recorded in [Calendar V4 compatibility](../engineering/calendar/CALENDAR_V4_COMPATIBILITY.md).
 
 ### 6. DEFAULT_SCHOOL wiring
-`DEFAULT_SCHOOL` (`backend/src/engine/schoolProfile.js`) has `id`, `label` and **9** option keys. Exactly **2 are wired** into `calculateTuVi`; the other **7 are descriptive only** (changing them changes no chart). The roadmap figure (2 of 9) is confirmed.
+`DEFAULT_SCHOOL` (`backend/src/engine/schoolProfile.js`) has `id`, `label` and **10** option keys. Exactly **3 are wired** into `calculateTuVi`; the other **7 are descriptive only** (changing them changes no chart).
 
 | Key | Default | Wired? | Code |
 | --- | --- | --- | --- |
-| `chuMenhBy` | `yearChi` | yes (`menhChi` alternative) | `tuviRules.mjs:268` |
-| `vanTinhNham` | `dan` | yes (`dau` alternative) | `tuviRules.mjs:221` |
+| `chuMenhBy` | `yearChi` | yes (`menhChi` alternative) | `tuviRules.mjs:270` |
+| `vanTinhNham` | `dan` | yes (`dau` alternative) | `tuviRules.mjs:223` |
+| `luuHaTable` | `t1-tan-bien-8-31` | yes (`b3-legacy-initial` alternative; `OD-CALC-LH-01`, issue #236) | `tuviRules.mjs:243`, `:277`; `schoolProfile.js:47` |
 | `chuThanNgo`, `ducBy`, `phaToaiBy`, `duongPhuBy`, `leapMonth`, `tyHour`, `thienThuongSwap` | see file | no | hard-coded in `tuviRules.mjs` |
 
-Test: 6 (varies every key over a sample of 240 inputs including leap months). Wiring any further key needs a separate change (SP-11).
+Test: 6 (varies every key over a sample of 240 inputs including leap months); Test: 8 (doc-drift guard against live `DEFAULT_SCHOOL` keys and counts). Wiring any further key needs a separate change (SP-11).
+
+### 7. `Hỏa Tinh` / `Linh Tinh` duplicate `if (isDuong)` branches (byte-pin locked)
+- Behaviour: in `backend/src/engine/tuviRules.mjs:172-176` (pre-`OD-CALC-LH-01` line range `:169-173`), the `if (isDuong) { ... } else { ... }` block assigns identical `(hoaStart, linhStart)` starting branches in both branches (`[3, 7, 11]` → `2, 4`; `[9, 1, 5]` → `3, 11`; `[6, 10, 2]` → `4, 11`; `[12, 4, 8]` → `10, 11`). Placement direction (`:177-178`) depends only on `isThuan` (`(gender === 1 && isDuong) || (gender === -1 && !isDuong)`).
+- **Intentionally unchanged & double byte-pin-locked:** `backend/src/engine/tuviRules.mjs` is exact LF SHA-256 pinned to `38b34638d584f491fe7fc5fb24f1e32d2d85eb8cee2c6d48db88ed4621a597ec` in **both**:
+  - [brightnessProfiles.test.mjs](../../backend/test/brightnessProfiles.test.mjs#L377) (`H-P0-3` / `0161af3` byte-reconstruction lock and `OD-CALC-LH-01` edit-revert lock)
+  - [chart-synthesis.json](../knowledge/research/v3-p5-ref001-normalization-rebind/chart-synthesis.json#L231-L232) (and `:2658-2659`)
+- Refactoring or removing those duplicate branches (even changing a single comment byte) breaks those byte-pin locks and requires a dedicated pin-rebind decision, not an incidental cleanup.
+- Test: 7 (verifies `tuviRules.mjs` SHA-256 pin, identical `if (isDuong)`/`else` branch source text, and 144/144 `(chiYearIndex, hour)` layout invariance across both `isThuan` directions).
 
 ## Known limitations (recorded, not changed)
 
