@@ -5,7 +5,7 @@ import {functionPalaceId} from '../tuvi/contextualInterpretations.js';
 import {mapChart} from '../tuvi/chartModel.js';
 import {validateBirthInput} from '../tuvi/birthInput.js';
 import {loadV3PublicInterpretations} from '../tuvi/v3PublicClient.js';
-import {isCalendarYearUncertain,normalizeFormationName} from '../tuvi/readingLayers.js';
+import {formationPeerDedupeKey,isCalendarYearUncertain} from '../tuvi/readingLayers.js';
 import ReleasedV3Readings from './ReleasedV3Readings';
 const BIRTH_INPUT_KEYS=['day','month','year','hour','gender'];
 const MAX_SUPPORTING_CONCURRENCY=4;
@@ -41,7 +41,7 @@ function dedupePalaceReadings(readings,palaceId){
   const filtered=[];
   for(const item of r.interpretations??[]){
    if(item.regime==='formation_peer'){
-    const key=`${palaceId}|${normalizeFormationName(item.formationName)}`;
+    const key=formationPeerDedupeKey(palaceId,item,`${r.selection?.starId??''}:${filtered.length}`);
     if(seenFormations.has(key))continue;
     seenFormations.add(key);
    }
@@ -60,7 +60,7 @@ function collectUniqueReleasedFormations(resource){
    if(r.availability!=='released')continue;
    for(const item of r.interpretations??[]){
     if(item.regime!=='formation_peer'||!item.formationName)continue;
-    const key=`${p.palaceId}|${normalizeFormationName(item.formationName)}`;
+    const key=formationPeerDedupeKey(p.palaceId,item,list.length);
     if(seen.has(key))continue;
     seen.add(key);
     list.push({palaceId:p.palaceId,formationName:item.formationName});
@@ -69,11 +69,11 @@ function collectUniqueReleasedFormations(resource){
  }
  return list;
 }
-function dedupeSupportingItems(interpretations,palaceId,seenFormations){
+function dedupeSupportingItems(interpretations,palaceId,seenFormations,starId=''){
  const filtered=[];
  for(const item of interpretations??[]){
   if(item.regime==='formation_peer'){
-   const key=`${palaceId}|${normalizeFormationName(item.formationName)}`;
+   const key=formationPeerDedupeKey(palaceId,item,`${starId}:${filtered.length}`);
    if(seenFormations.has(key))continue;
    seenFormations.add(key);
   }
@@ -280,16 +280,18 @@ function PalaceReadings({resource,palaceId,chart=null,calendarUncertain=false,bi
 
  const seenFormations=new Set();
  for(const r of released){
+  let idx=0;
   for(const item of r.interpretations){
    if(item.regime==='formation_peer'){
-    seenFormations.add(`${palaceId}|${normalizeFormationName(item.formationName)}`);
+    seenFormations.add(formationPeerDedupeKey(palaceId,item,`${r.selection?.starId??''}:${idx}`));
    }
+   idx+=1;
   }
  }
  const explicitEntries=canFetchSupporting?explicitSupStars.map(s=>{
   const entry=supResults.get(`${keyPrefix}${s.starId}`);
   const dedupedItems=entry?.status==='available'&&entry.availability==='released'
-   ?dedupeSupportingItems(entry.interpretations,palaceId,seenFormations)
+   ?dedupeSupportingItems(entry.interpretations,palaceId,seenFormations,s.starId)
    :[];
   return {starId:s.starId,entry,dedupedItems};
  }):[];
@@ -299,7 +301,7 @@ function PalaceReadings({resource,palaceId,chart=null,calendarUncertain=false,bi
   const requested=requestedDerivedKeys.has(k);
   const entry=requested?supResults.get(k):null;
   const dedupedItems=requested&&entry?.status==='available'&&entry.availability==='released'
-   ?dedupeSupportingItems(entry.interpretations,palaceId,seenFormations)
+   ?dedupeSupportingItems(entry.interpretations,palaceId,seenFormations,s.starId)
    :[];
   return {starId:s.starId,requested,entry,dedupedItems};
  }):[];

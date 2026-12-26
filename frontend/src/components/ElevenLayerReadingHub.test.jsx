@@ -17,12 +17,16 @@ import {
   buildControlledSummaryModel,
   buildFormationLayerModel,
   buildLaiNhanModel,
+  buildLayer1TuHoaAttribution,
   buildPalaceInteractionSummary,
   buildStarSystemSummary,
   buildTemporalDisplayModel,
   buildTuHoaAndFlyingSummary,
+  canonicalCatalogFormationIdOf,
+  canonicalFormationIdOf,
   classifyTetVsLapXuanWindow,
   describeNatalBoundary,
+  formationPeerDedupeKey,
   isCalendarBoundaryUncertain,
   isCalendarYearUncertain,
   resolveFormationLifecycle,
@@ -95,6 +99,7 @@ function makeReleasedResource(chartData) {
     palace: 'menh',
     cohostStarIds: [],
     polarity: 'unfavourable',
+    formationId: 'cach-cuc-thu-nghiem-song-song',
     formationName: 'Cách cục thử nghiệm song song',
     regime: 'formation_peer',
     peerPolicy: { precedence: 'NONE', netting: false, suppression: false, polarityRead: false },
@@ -346,7 +351,8 @@ describe('Phase K — ElevenLayerReadingHub (11 layers, 3 schools, a11y, isolati
     await user.click(within(schoolTablist).getByRole('tab', { name: /Bắc Phái/ }));
     const layer8BacText = container.querySelector('.hub-layer-panel').textContent;
     expect(layer8BacText).toContain('12 cung (nút) · 48 cung-cạnh Tứ Hóa');
-    expect(layer8BacText).toContain('19/40 ô giữ trạng thái Chưa xác định');
+    expect(layer8BacText).toContain('21/40 ô có ghi nhận tư liệu Khâm Thiên; 19/40 ô giữ trạng thái chưa phân giải');
+    expect(layer8BacText).not.toContain('tư liệu Khâm Thiên xác thực');
     expect(layer8BacText).toContain('giữ trạng thái Chưa xác định (dị bản thiên can)');
     expect(layer8BacText).not.toMatch(/Phúc Đức chi thần|Chưởng phán sinh sát|Đa quản chi thần|Toàn Thư \(Quyển 2\)/u);
     await user.click(within(schoolTablist).getByRole('tab', { name: /Nam Phái/ }));
@@ -1517,6 +1523,7 @@ describe('WS-I — Product Integration, 4-Axis Lifecycle, Palace Interactions, T
       starId: 'huu_bat',
       palace: 'menh',
       regime: 'formation_peer',
+      formationId: 'phu-bat-cung-chu',
       formationName: 'Phụ Bật Củng Chủ',
       peerPolicy: { precedence: 'NONE', netting: false, suppression: false, polarityRead: false },
       lifecycle: { thanhCach: 'SOURCE_BACKED', phaCach: 'UNRESOLVED', bienCach: 'UNRESOLVED', cuuGiai: 'UNRESOLVED' },
@@ -1616,7 +1623,7 @@ describe('WS-I — Product Integration, 4-Axis Lifecycle, Palace Interactions, T
         userInfo={birth}
         chartReadings={chartReadings}
         selection={{ palaceId: menh.id, star: huuBat }}
-        formations={[{ id: 'f_pbcc', name: 'Phụ Bật Củng Chủ', type: 'cat_cach', palaceIds: [menh.id], sourceProfile: 'tan-bien', formulaVersion: 'v2' }]}
+        formations={[{ id: 'f_pbcc', catalogId: 'phu_bat_cung_chu', name: 'Phụ Bật Củng Chủ', type: 'cat_cach', palaceIds: [menh.id], sourceProfile: 'tan-bien', formulaVersion: 'v2' }]}
       />,
     );
 
@@ -1744,6 +1751,7 @@ describe('WS-I — Product Integration, 4-Axis Lifecycle, Palace Interactions, T
       starId: 'huu_bat',
       palace: 'menh',
       regime: 'formation_peer',
+      formationId: 'phu-bat-cung-chu',
       formationName: 'Phụ Bật Củng Chủ',
       peerPolicy: { precedence: 'NONE', netting: false, suppression: false, polarityRead: false },
       attributionVi: 'Nguồn: Tử Vi Đẩu Số Toàn Thư',
@@ -1892,7 +1900,7 @@ describe('WS-I — Product Integration, 4-Axis Lifecycle, Palace Interactions, T
 
     const chartReadings = makeReleasedResource(chartData);
     const formations = [
-      { id: 'f_peer', name: 'Cách cục thử nghiệm song song', type: 'cat_cach', palaceIds: [chart.menhId], anchorPalaceId: chart.menhId },
+      { id: 'f_peer', catalogId: 'cach_cuc_thu_nghiem_song_song', name: 'Cách cục thử nghiệm song song', type: 'cat_cach', palaceIds: [chart.menhId], anchorPalaceId: chart.menhId },
       { id: 'f_struct', name: 'Thiên Ất Củng Mệnh', type: 'cat_cach', palaceIds: [dualMajorPalace.id], anchorPalaceId: dualMajorPalace.id },
     ];
     const { container } = render(
@@ -2713,5 +2721,216 @@ describe('WS-I — Product Integration, 4-Axis Lifecycle, Palace Interactions, T
     expect(matchingNotice).toHaveLength(1);
     expect(mgPanel.querySelector('details p.hub-neutral-box')?.textContent).toContain('Chưa đủ dữ liệu thiên can năm sinh');
     missingGenderView.unmount();
+  });
+});
+
+describe('W5 P6E-T002 — Layer 1 disputed Tứ Hóa attribution, Layer 8 21/40 copy, and canonical formationId joins', () => {
+  const INTERNAL_LEAK_RX = /\b(?:vn-tam-hop-default|RUNTIME_ENGINE|L10_EXTENDED_CONSENSUS_34|hoa_khoa|hoa_quyen|hoa_ky|hoa_loc|UNRESOLVED_OR_GATED)\b|\(E-4b\)|[\u4e00-\u9fff]/u;
+
+  it('discloses disputed natal Tứ Hóa slots honestly on Layer 1 under all school tabs, notes unanimous stems, and fails closed on uncertain calendar', async () => {
+    const user = userEvent.setup();
+    const cases = [
+      { birth: { day: 15, month: 6, year: 1988, hour: 8, gender: 1, name: '' }, stem: 'Mậu', expected: ['Hóa Khoa', 'Hữu Bật', 'Thái Dương'], expectedBadges: 2 },
+      { birth: { day: 15, month: 6, year: 1990, hour: 8, gender: 1, name: '' }, stem: 'Canh', expected: ['Hóa Khoa', 'Thái Âm', 'Thiên Đồng', 'Thiên Phủ', 'Hóa Kỵ', 'Thiên Tướng'], expectedBadges: 3 },
+      { birth: { day: 15, month: 6, year: 1991, hour: 8, gender: 1, name: '' }, stem: 'Tân', expected: ['Hóa Quyền', 'Thái Dương', 'Thiên Lương'], expectedBadges: 2 },
+      { birth: { day: 15, month: 6, year: 1992, hour: 8, gender: 1, name: '' }, stem: 'Nhâm', expected: ['Hóa Khoa', 'Tả Phù', 'Thiên Phủ'], expectedBadges: 2 },
+      { birth: { day: 15, month: 6, year: 1993, hour: 8, gender: 1, name: '' }, stem: 'Quý', expected: ['Hóa Khoa', 'Thái Âm', 'Thái Dương'], expectedBadges: 2 },
+    ];
+
+    for (const c of cases) {
+      const { birth, chartData } = realChartFixture(c.birth);
+      const view = render(<ElevenLayerReadingHub chartData={chartData} userInfo={birth} />);
+      const layer1Text = view.container.querySelector('.hub-layer-panel').textContent;
+      expect(layer1Text).toContain('bảng an sao mặc định của hệ thống');
+      expect(layer1Text).toContain('Nam Phái Toàn Thư');
+      expect(layer1Text).toContain(`Can ${c.stem}`);
+      for (const token of c.expected) {
+        expect(layer1Text).toContain(token);
+      }
+      expect(layer1Text).not.toMatch(RAW_INTERNAL_ID_RX);
+      expect(layer1Text).not.toMatch(PRIVATE_PUBLIC_TEXT);
+      expect(layer1Text).not.toMatch(INTERNAL_LEAK_RX);
+      expect(within(view.container.querySelector('[aria-label="Lưu ý bảng Tứ Hóa trên lá số"]')).getAllByText('Chưa đủ chứng cứ / chưa xác định')).toHaveLength(c.expectedBadges);
+
+      const schoolTablist = within(view.container).getByRole('tablist', { name: 'Trường phái đang xem:' });
+      await user.click(within(schoolTablist).getByRole('tab', { name: /Trung Châu/ }));
+      expect(view.container.querySelector('.hub-layer-panel').textContent).toContain('bảng an sao mặc định của hệ thống');
+      await user.click(within(schoolTablist).getByRole('tab', { name: /Bắc Phái/ }));
+      expect(view.container.querySelector('.hub-layer-panel').textContent).toContain('bảng an sao mặc định của hệ thống');
+      view.unmount();
+
+      const model = buildLayer1TuHoaAttribution(mapChart(chartData), chartData.lunarInfo, 'nam_phai', chartData.calendar, birth);
+      expect(model.hasDisputedSlots).toBe(true);
+      expect(model.winner).toBeNull();
+      expect(model.disputedSlots.every((s) => s.winner === null && s.badgeId === 'unresolved')).toBe(true);
+    }
+
+    // Unanimous stem (Giáp — 1984-06-15 -> note: check stemName explicitly via 1994)
+    const giap = realChartFixture({ day: 15, month: 6, year: 1994, hour: 8, gender: 1, name: '' });
+    expect(giap.chartData.lunarInfo.canName).toBe('Giáp');
+    const giapView = render(<ElevenLayerReadingHub chartData={giap.chartData} userInfo={giap.birth} />);
+    const giapText = giapView.container.querySelector('.hub-layer-panel').textContent;
+    expect(giapText).toContain('chỉ cấu trúc, chưa mở lời luận');
+    expect(giapText).toContain('Giáp');
+    expect(giapView.container.querySelector('[aria-label="Lưu ý bảng Tứ Hóa trên lá số"]')).toBeNull();
+    expect(giapText).not.toMatch(RAW_INTERNAL_ID_RX);
+    expect(giapText).not.toMatch(PRIVATE_PUBLIC_TEXT);
+    expect(giapText).not.toMatch(INTERNAL_LEAK_RX);
+    giapView.unmount();
+
+    // Uncertain calendar fail-closed (1967-07-07 with boundary-uncertain calendar)
+    const unc = realChartFixture({ day: 7, month: 7, year: 1967, hour: 8, gender: 1, name: '' });
+    const uncChartData = {
+      ...unc.chartData,
+      calendar: { convention: 'b3-vietnamese-utc7/v1', certainty: 'BOUNDARY_UNCERTAIN', reason: 'LUNAR_MONTH_BOUNDARY_UNCERTAIN' },
+    };
+    const uncModel = buildLayer1TuHoaAttribution(mapChart(uncChartData), uncChartData.lunarInfo, 'nam_phai', uncChartData.calendar, unc.birth);
+    expect(uncModel.available).toBe(false);
+    expect(uncModel.uncertainCalendar).toBe(true);
+    expect(uncModel.stemName).toBeNull();
+    expect(uncModel.disputedSlots).toEqual([]);
+    const uncView = render(<ElevenLayerReadingHub chartData={uncChartData} userInfo={unc.birth} />);
+    const uncText = uncView.container.querySelector('.hub-layer-panel').textContent;
+    expect(uncText).not.toContain(`Can ${unc.chartData.lunarInfo.canName}`);
+    expect(uncText).not.toMatch(INTERNAL_LEAK_RX);
+    uncView.unmount();
+
+    // P6E-4: yearCertainty UNCERTAIN only on normalizedChart.lunar must still hide Layer 1 Can <stem>
+    const normUnc = realChartFixture({ day: 15, month: 6, year: 1990, hour: 8, gender: 1, name: '' });
+    const normUncChartData = {
+      ...normUnc.chartData,
+      normalizedChart: {
+        ...normUnc.chartData.normalizedChart,
+        lunar: { ...normUnc.chartData.normalizedChart.lunar, yearCertainty: 'UNCERTAIN' },
+      },
+    };
+    const normUncView = render(<ElevenLayerReadingHub chartData={normUncChartData} userInfo={normUnc.birth} />);
+    const normUncText = normUncView.container.querySelector('.hub-layer-panel').textContent;
+    expect(normUncText).not.toContain('Can Canh');
+    expect(normUncText).not.toContain('Thái Âm');
+    normUncView.unmount();
+
+    // leapZone === 'day_15' (1990-07-07) and late Tý hour === 23 fail closed on buildLayer1TuHoaAttribution
+    const leap15 = realChartFixture({ day: 7, month: 7, year: 1990, hour: 8, gender: 1, name: '' });
+    const leap15Model = buildLayer1TuHoaAttribution(mapChart(leap15.chartData), leap15.chartData.lunarInfo, 'nam_phai', leap15.chartData.calendar, leap15.birth);
+    expect(leap15Model.available).toBe(false);
+    expect(leap15Model.uncertainCalendar).toBe(true);
+    expect(leap15Model.stemName).toBeNull();
+    expect(leap15Model.disputedSlots).toEqual([]);
+
+    const lateTy = realChartFixture({ day: 15, month: 6, year: 1990, hour: 23, gender: 1, name: '' });
+    const lateTyModel = buildLayer1TuHoaAttribution(mapChart(lateTy.chartData), lateTy.chartData.lunarInfo, 'nam_phai', lateTy.chartData.calendar, lateTy.birth);
+    expect(lateTyModel.available).toBe(false);
+    expect(lateTyModel.uncertainCalendar).toBe(true);
+    expect(lateTyModel.stemName).toBeNull();
+    expect(lateTyModel.disputedSlots).toEqual([]);
+  });
+
+  it('reports Khâm Thiên 21/40 attested vs 19/40 unresolved cleanly on Layer 8 under Bắc Phái without internal tokens', async () => {
+    const user = userEvent.setup();
+    const { birth, chartData } = realChartFixture({ day: 15, month: 6, year: 1990, hour: 8, gender: 1, name: '' });
+    const model = buildTuHoaAndFlyingSummary(mapChart(chartData), chartData.lunarInfo, chartData.calendar, birth);
+    expect(model.khamThienAttestedSlots).toBe(21);
+    expect(model.khamThienUnresolvedSlots).toBe(19);
+    expect(model.khamThienTotalSlots).toBe(40);
+
+    const { container } = render(<ElevenLayerReadingHub chartData={chartData} userInfo={birth} />);
+    const layerTabs = within(screen.getByRole('tablist', { name: '11 tầng đọc lá số' })).getAllByRole('tab');
+    const schoolTablist = screen.getByRole('tablist', { name: 'Trường phái đang xem:' });
+    await user.click(layerTabs[7]);
+    await user.click(within(schoolTablist).getByRole('tab', { name: /Bắc Phái/ }));
+    const layer8Text = container.querySelector('.hub-layer-panel').textContent;
+    expect(layer8Text).toContain('21/40 ô có ghi nhận tư liệu Khâm Thiên; 19/40 ô giữ trạng thái chưa phân giải');
+    expect(layer8Text).not.toContain('tư liệu Khâm Thiên xác thực');
+    expect(layer8Text).not.toContain('34/40');
+    expect(layer8Text).not.toMatch(RAW_INTERNAL_ID_RX);
+    expect(layer8Text).not.toMatch(PRIVATE_PUBLIC_TEXT);
+    expect(layer8Text).not.toMatch(INTERNAL_LEAK_RX);
+  });
+
+  it('joins Layer 7 formations strictly by canonical formationId and rejects same-name spoof without matching ID', async () => {
+    const user = userEvent.setup();
+    const { birth, chartData } = realChartFixture({ day: 15, month: 6, year: 1990, hour: 8, gender: 1, name: '' });
+    const chart = mapChart(chartData);
+    const menh = chart.palaces[chart.menhId];
+    const menhMajor = menh.stars.find((s) => s.category === 'chinh_tinh' || s.list === 'major');
+    const starId = menhMajor?.starId || 'tu_vi';
+
+    expect(canonicalFormationIdOf('cu-nhat-dong-cung')).toBe('cu-nhat-dong-cung');
+    expect(canonicalFormationIdOf('Cu_Nhat')).toBeNull();
+    expect(canonicalFormationIdOf('a'.repeat(65))).toBeNull();
+    expect(canonicalFormationIdOf('__proto__')).toBeNull();
+    expect(canonicalFormationIdOf('prototype')).toBeNull();
+    expect(canonicalFormationIdOf('constructor')).toBeNull();
+    expect(canonicalFormationIdOf('tostring')).toBeNull();
+    expect(canonicalFormationIdOf('valueof')).toBeNull();
+    expect(canonicalFormationIdOf('hasownproperty')).toBeNull();
+    expect(canonicalCatalogFormationIdOf({ catalogId: 'cu_nhat_dong_cung', name: 'Ignored' })).toBe('cu-nhat-dong-cung');
+    expect(canonicalCatalogFormationIdOf({ catalogId: 'a'.repeat(65) })).toBeNull();
+    expect(canonicalCatalogFormationIdOf({ catalogId: 'constructor' })).toBeNull();
+    expect(canonicalCatalogFormationIdOf({ catalogId: 'toString' })).toBeNull();
+    expect(canonicalCatalogFormationIdOf(Object.create({ catalogId: 'inherited_id' }))).toBeNull();
+    expect(canonicalCatalogFormationIdOf({ name: 'Cự Nhật Đồng Cung' })).toBeNull();
+    expect(formationPeerDedupeKey('menh', { formationId: 'cu-nhat-dong-cung', formationName: 'Cự Nhật' })).toBe(JSON.stringify(['menh', 'id', 'cu-nhat-dong-cung']));
+    expect(formationPeerDedupeKey('menh', { formationName: '  Cự Nhật Cách  ' })).toBe(JSON.stringify(['menh', 'legacyExact', '  Cự Nhật Cách  ']));
+    expect(formationPeerDedupeKey('menh', {}, 'tu_vi:0')).toBe(JSON.stringify(['menh', 'item', 'tu_vi:0']));
+
+    const hold = { availability: 'withheld', interpretation: null, method: 'NONE' };
+    const chartReadings = normalizeChartReadings({
+      schema: 'b3.v3-public-chart-readings/2',
+      availability: 'released',
+      formations: { ...hold },
+      synthesis: { ...hold },
+      palaces: Object.keys(PALACE_LABELS).map((palaceId) => ({
+        palaceId,
+        readings: palaceId === 'menh'
+          ? [{
+            schema: 'b3.v3-public-interpretations/2',
+            availability: 'released',
+            selection: { starId, palaceId: 'menh' },
+            interpretations: [{
+              ...item(),
+              starId,
+              palace: 'menh',
+              cohostStarIds: [],
+              regime: 'formation_peer',
+              formationId: 'cu-nhat-dong-cung',
+              formationName: 'Cự Nhật Đồng Cung',
+              peerPolicy: { precedence: 'NONE', netting: false, suppression: false, polarityRead: false },
+              paragraphs: ['SYN_CU_NHAT_PEER'],
+            }],
+            undetermined: false,
+          }]
+          : [],
+      })),
+    });
+
+    const formations = [
+      { id: 'f_real', catalogId: 'cu_nhat_dong_cung', name: 'Cự Nhật Đồng Cung', type: 'cat_cach', palaceIds: [chart.menhId], anchorPalaceId: chart.menhId },
+      { id: 'f_spoof', catalogId: 'spoof_other', name: 'Cự Nhật Đồng Cung', type: 'cat_cach', palaceIds: [chart.menhId], anchorPalaceId: chart.menhId },
+    ];
+    const model = buildFormationLayerModel(chartReadings, formations, chartData.calendar, chartData.lunarInfo);
+    expect(model.structuralMatches.find((m) => m.id === 'f_real').interpretationReleased).toBe(true);
+    expect(model.structuralMatches.find((m) => m.id === 'f_spoof').interpretationReleased).toBe(false);
+
+    const onNavigateAnchor = vi.fn();
+    const { container } = render(
+      <ElevenLayerReadingHub
+        chartData={chartData}
+        userInfo={birth}
+        chartReadings={chartReadings}
+        formations={formations}
+        onNavigateAnchor={onNavigateAnchor}
+      />,
+    );
+    const layerTabs = within(screen.getByRole('tablist', { name: '11 tầng đọc lá số' })).getAllByRole('tab');
+    await user.click(layerTabs[6]);
+    const layer7Text = container.querySelector('.hub-layer-panel').textContent;
+    expect(within(container.querySelector('.hub-layer-panel')).getAllByText('Đã có lời luận song song phía trên')).toHaveLength(1);
+    expect(layer7Text).not.toMatch(RAW_INTERNAL_ID_RX);
+    expect(layer7Text).not.toMatch(PRIVATE_PUBLIC_TEXT);
+    expect(layer7Text).not.toMatch(INTERNAL_LEAK_RX);
+    await user.click(within(container.querySelector('.hub-formation-peer-block')).getByRole('button', { name: /Mở cung/ }));
+    expect(onNavigateAnchor).toHaveBeenCalledWith(chart.menhId, 'f_real');
   });
 });

@@ -4,7 +4,7 @@ import { FORMATION_TYPES, certaintyLabel, formationMatchesSelection, gradeLabel,
 import './CachCucPanel.css';
 import { publicApiFailure } from '../utils/publicApiFailure';
 import { sourceProfileText } from '../tuvi/vocabulary';
-import { normalizeFormationName } from '../tuvi/readingLayers';
+import { canonicalCatalogFormationIdOf, canonicalFormationIdOf } from '../tuvi/readingLayers';
 
 // Presentation tones only; the type classification itself comes from the API.
 const TYPE_CONFIG = {
@@ -161,21 +161,25 @@ export default function CachCucPanel({ chartData, userInfo, onFormations, highli
   const resourceAvailable = resourceStatus === 'available';
   const resourceLoading = resourceProvided && (resourceStatus === 'loading' || resourceStatus === 'idle');
   const resourceUnavailable = resourceProvided && !resourceAvailable && !resourceLoading;
-  const releasedFormationNames = new Set();
+  const releasedFormationIds = new Set();
   if (resourceAvailable && Array.isArray(releasedChartResource.palaces)) {
     for (const p of releasedChartResource.palaces) {
       for (const r of p.readings || []) {
         if (r.availability !== 'released') continue;
         for (const it of r.interpretations || []) {
-          if (it.regime === 'formation_peer' && it.formationName) {
-            const norm = normalizeFormationName(it.formationName);
-            if (norm) releasedFormationNames.add(norm);
+          if (it.regime === 'formation_peer') {
+            const fid = canonicalFormationIdOf(it.formationId);
+            if (fid) releasedFormationIds.add(fid);
           }
         }
       }
     }
   }
-  const hasOverlappingReleasedFormation = resourceAvailable && formations.some(f => releasedFormationNames.has(normalizeFormationName(f.name)));
+  const isFormationReleased = (formation) => {
+    const fid = canonicalCatalogFormationIdOf(formation);
+    return fid !== null && releasedFormationIds.has(fid);
+  };
+  const hasOverlappingReleasedFormation = resourceAvailable && formations.some(isFormationReleased);
   const boundaryNotice = resourceLoading
     ? 'Chỉ đối chiếu cấu trúc sao, không phải lời luận về cuộc đời. Các nhãn Cát / Hung là tên phân loại truyền thống; đang kiểm tra trạng thái phát hành lời luận cho lá số này.'
     : resourceUnavailable
@@ -312,7 +316,7 @@ export default function CachCucPanel({ chartData, userInfo, onFormations, highli
                     ? <p className="card-desc card-pending">Đang kiểm tra trạng thái phát hành lời luận cho cách cục này.</p>
                     : resourceUnavailable
                       ? <p className="card-desc card-unavailable">Chưa tải được trạng thái phát hành lời luận cho cách cục này.</p>
-                      : releasedFormationNames.has(normalizeFormationName(formation.name))
+                      : isFormationReleased(formation)
                         ? <p className="card-desc card-released">Cách cục này đã có lời luận song song phát hành (xem tại mục Diễn giải theo cung / Tầng 7).</p>
                         : <p className="card-desc card-withheld">Lời luận cho cách cục này chưa được phát hành.</p>}
                   {typeof onHighlight === 'function' && (

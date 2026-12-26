@@ -16,7 +16,7 @@ import {TIME_TEXT} from '../tuvi/vocabulary';
 import {UNDETERMINED_NOTE} from './ReleasedV3Readings';
 import {CONTEXT_STAR_NAMES} from '../tuvi/publicStarIdentities.js';
 import {PALACE_LABELS} from './structuredAnalysisContract.js';
-import {normalizeFormationName} from '../tuvi/readingLayers.js';
+import {formationPeerDedupeKey} from '../tuvi/readingLayers.js';
 let child,host;
 const artifact=JSON.parse(readFileSync(new NodeURL('../../../backend/src/knowledge/v3Release/v3-release.v1.json',import.meta.url),'utf8'));
 const remote=(pathname,options={})=>new Promise((resolve,reject)=>{
@@ -492,9 +492,9 @@ it.each([...phaCases,...otherCases,...palaceCases])('canonical /2 Workspace: %s'
   for(const r of batch.palaces.find(p=>p.palaceId===palaceId).readings){
    if(r.selection.starId===starId)break;
    if(r.availability!=='released')continue;
-   for(const it of r.interpretations??[])if(it.regime==='formation_peer'&&it.formationName)priorFormations.add(normalizeFormationName(it.formationName));
+   for(const it of r.interpretations??[])if(it.regime==='formation_peer'&&it.formationName)priorFormations.add(formationPeerDedupeKey(palaceId,it,it.starId??''));
   }
-  const uniqueFormationPeersForStar=formationPeerItems.filter(it=>!priorFormations.has(normalizeFormationName(it.formationName)));
+  const uniqueFormationPeersForStar=formationPeerItems.filter(it=>!priorFormations.has(formationPeerDedupeKey(palaceId,it,it.starId??'')));
   const released=await within(panel).findByRole('region',{name:regionName});
   const articles=within(released).getAllByRole('article');expect(articles).toHaveLength(expected.length+uniqueFormationPeersForStar.length);
   for(const fp of formationPeerItems)expect(within(panel).getAllByText(`Cách cục · ${fp.formationName}`)).toHaveLength(1);

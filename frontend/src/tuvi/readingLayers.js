@@ -115,6 +115,37 @@ const DISPUTED_STEM_SLOTS = Object.freeze(new Set([
   '9:hoa_khoa', // Quý Hóa Khoa (extended split)
 ]));
 
+// Plain-Vietnamese attribution metadata for the 6 disputed natal Tứ Hóa stem-slots.
+// Derives slotId, slotLabel, stemName, defaultCarrier, badgeId, and winner directly
+// from DISPUTED_STEM_SLOTS, HOA_SLOTS, HEAVENLY_STEMS, and NATAL_TU_HOA_TABLE.
+// Zero raw internal IDs, zero Han characters, zero personal author names.
+const DISPUTED_NATAL_TU_HOA_META = Object.freeze({
+  '4:hoa_khoa': Object.freeze({
+    variantCarriers: Object.freeze(['Hữu Bật', 'Thái Dương']),
+    sourceNoteVi: 'dị bản Hữu Bật / Thái Dương (Trung Châu Phái)',
+  }),
+  '6:hoa_khoa': Object.freeze({
+    variantCarriers: Object.freeze(['Thái Âm', 'Thiên Đồng', 'Thiên Phủ']),
+    sourceNoteVi: 'dị bản Thái Âm / Thiên Đồng / Thiên Phủ',
+  }),
+  '6:hoa_ky': Object.freeze({
+    variantCarriers: Object.freeze(['Thái Âm', 'Thiên Đồng', 'Thiên Tướng']),
+    sourceNoteVi: 'dị bản Thái Âm / Thiên Đồng / Thiên Tướng',
+  }),
+  '7:hoa_quyen': Object.freeze({
+    variantCarriers: Object.freeze(['Thái Dương', 'Thiên Lương']),
+    sourceNoteVi: 'dị bản Thái Dương / Thiên Lương',
+  }),
+  '8:hoa_khoa': Object.freeze({
+    variantCarriers: Object.freeze(['Tả Phù', 'Thiên Phủ']),
+    sourceNoteVi: 'dị bản Tả Phù / Thiên Phủ (tư liệu Toàn Thư / Trung Châu Phái)',
+  }),
+  '9:hoa_khoa': Object.freeze({
+    variantCarriers: Object.freeze(['Thái Âm', 'Thái Dương']),
+    sourceNoteVi: 'dị bản Thái Âm / Thái Dương (Trung Châu Phái)',
+  }),
+});
+
 // Directed 1-6 (Nhất Lục cộng tông) & 1-9 (Khí số vị) maps matching backend shared structural geometry.
 const NHAT_LUC_1_6 = Object.freeze({
   menh: 'tat_ach',
@@ -415,14 +446,57 @@ export function isCalendarBoundaryUncertain(calendarOrChart, lunarInfo = null) {
 
 export const isCalendarYearUncertain = isCalendarBoundaryUncertain;
 
-export function normalizeFormationName(name) {
-  if (typeof name !== 'string') return '';
-  return name
-    .normalize('NFC')
-    .trim()
-    .toLocaleLowerCase('vi')
-    .replace(/\s+/g, ' ')
-    .replace(/\s+cách$/u, '');
+const CANONICAL_FORMATION_ID_RX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const FORBIDDEN_FORMATION_IDS = new Set([
+  '__proto__',
+  'prototype',
+  'constructor',
+  'tostring',
+  'valueof',
+  'hasownproperty',
+]);
+
+/**
+ * Validates a canonical kebab-case formationId machine identifier.
+ * Returns the validated ID string, or null when missing/malformed/forbidden.
+ * Never reads or normalizes human-readable display names.
+ */
+export function canonicalFormationIdOf(value) {
+  if (typeof value !== 'string' || value.length === 0 || value.length > 64) return null;
+  if (FORBIDDEN_FORMATION_IDS.has(value)) return null;
+  return CANONICAL_FORMATION_ID_RX.test(value) ? value : null;
+}
+
+/**
+ * Extracts a canonical kebab-case formationId strictly from own structural catalog
+ * machine identifiers (formationId or catalogId, converting snake_case `_` to `-`).
+ * Never reads formation.name or item.formationName.
+ */
+export function canonicalCatalogFormationIdOf(formation) {
+  if (!formation || typeof formation !== 'object') return null;
+  let raw = null;
+  if (Object.hasOwn(formation, 'formationId') && typeof formation.formationId === 'string') {
+    raw = formation.formationId;
+  } else if (Object.hasOwn(formation, 'catalogId') && typeof formation.catalogId === 'string') {
+    if (formation.catalogId.length > 64) return null;
+    raw = formation.catalogId.replaceAll('_', '-');
+  }
+  return canonicalFormationIdOf(raw);
+}
+
+/**
+ * Within-V3 same-palace peer deduplication key ONLY (unambiguous JSON tuple).
+ * Uses canonical formationId when present; falls back to exact un-normalized
+ * formationName ONLY when formationId is absent (legacy fixture compatibility).
+ * NEVER use this helper for cross-system joins.
+ */
+export function formationPeerDedupeKey(palaceId, item, fallbackSuffix = '') {
+  const fid = canonicalFormationIdOf(item?.formationId);
+  if (fid) return JSON.stringify([palaceId, 'id', fid]);
+  if (typeof item?.formationName === 'string' && item.formationName.length > 0) {
+    return JSON.stringify([palaceId, 'legacyExact', item.formationName]);
+  }
+  return JSON.stringify([palaceId, 'item', String(fallbackSuffix)]);
 }
 
 export function resolveStemIndex(lunarInfo) {
@@ -872,24 +946,25 @@ export function buildPalaceInteractionSummary(chart, palaceId, analysis = null) 
 
 /**
  * Extracts all released formation_peer readings from chartReadings across all 12 palaces,
- * deduplicated by (palaceId, normalized formationName), and maps structural formations to
- * honest source-backed lifecycle badges while cross-referencing released peers.
+ * deduplicated within V3 by formationPeerDedupeKey, and maps structural formations to
+ * honest source-backed lifecycle badges while cross-referencing released peers strictly
+ * by canonical formationId (never by display name).
  * Never hardcodes Thành Cách when item.lifecycle is absent from the backend DTO.
  */
 export function buildFormationLayerModel(chartReadings, formations = [], calendar = null, lunarInfo = null) {
   const calendarUncertain = isCalendarYearUncertain(calendar, lunarInfo);
   const releasedPeers = [];
   const seenPeerByKey = new Map();
-  const releasedNames = new Set();
+  const releasedFormationIds = new Set();
   if (!calendarUncertain && chartReadings?.status === 'available' && Array.isArray(chartReadings.palaces)) {
     for (const p of chartReadings.palaces) {
       for (const r of p.readings || []) {
         if (r.availability !== 'released') continue;
         for (const item of r.interpretations || []) {
           if (item.regime !== 'formation_peer') continue;
-          const normName = normalizeFormationName(item.formationName);
-          if (normName) releasedNames.add(normName);
-          const dedupeKey = normName ? `${p.palaceId}|${normName}` : `${p.palaceId}|${item.starId}|${releasedPeers.length}`;
+          const peerFid = canonicalFormationIdOf(item.formationId);
+          if (peerFid) releasedFormationIds.add(peerFid);
+          const dedupeKey = formationPeerDedupeKey(p.palaceId, item, `${item.starId}|${releasedPeers.length}`);
           const starName = CONTEXT_STAR_NAMES[item.starId] || item.starId;
           const existing = seenPeerByKey.get(dedupeKey);
           if (existing) {
@@ -907,6 +982,7 @@ export function buildFormationLayerModel(chartReadings, formations = [], calenda
             starName,
             peerStarIds: item.starId ? [item.starId] : [],
             peerStarNames: starName ? [starName] : [],
+            formationId: peerFid,
             item,
             lifecycle: resolveFormationLifecycle(item),
           };
@@ -918,9 +994,10 @@ export function buildFormationLayerModel(chartReadings, formations = [], calenda
   }
 
   const structuralMatches = (Array.isArray(formations) ? formations : []).map((f) => {
-    const normName = normalizeFormationName(f.name);
+    const structFid = canonicalCatalogFormationIdOf(f);
     return {
       id: f.id,
+      formationId: structFid,
       name: f.name,
       type: f.type,
       palaceIds: Array.isArray(f.palaceIds) ? f.palaceIds : [],
@@ -931,7 +1008,7 @@ export function buildFormationLayerModel(chartReadings, formations = [], calenda
       gradeStatus: f.gradeStatus || null,
       certainty: f.certainty || null,
       lifecycle: resolveFormationLifecycle(f),
-      interpretationReleased: Boolean(normName && releasedNames.has(normName)),
+      interpretationReleased: Boolean(structFid !== null && releasedFormationIds.has(structFid)),
     };
   });
 
@@ -959,6 +1036,103 @@ export function computePalaceStems(birthStemIndex) {
   stems[1] = { branchId: 1, branchName: BRANCH_NAMES_1_12[1], canIndex: danStem, stemName: HEAVENLY_STEMS[danStem] };
   stems[2] = { branchId: 2, branchName: BRANCH_NAMES_1_12[2], canIndex: (danStem + 1) % 10, stemName: HEAVENLY_STEMS[(danStem + 1) % 10] };
   return stems;
+}
+
+/**
+ * Layer 1 school-aware disclosure for natal Tứ Hóa markers drawn on the 12-palace grid.
+ * Fails closed on uncertain calendar boundaries, leap-month day 15, or uncertain birth hour.
+ * Never claims unanimous school agreement on any of the 6 disputed stem-slots.
+ */
+export function buildLayer1TuHoaAttribution(chart, lunarInfo, schoolView, calendar = null, birthInfo = null) {
+  const activeSchool = SCHOOL_VIEWS.find((s) => s.id === schoolView) || SCHOOL_VIEWS[0];
+  const effectiveCalendar = calendar ?? chart?.calendar ?? null;
+  const effectiveLunar = lunarInfo ?? chart?.lunarInfo ?? null;
+  const effectiveBirth = birthInfo ?? chart?.input ?? null;
+  const tableLabel = 'bảng an sao mặc định của hệ thống';
+  const boundary = describeNatalBoundary({
+    calendar: effectiveCalendar,
+    lunarInfo: effectiveLunar,
+    input: effectiveBirth,
+  });
+
+  if (boundary.isCalendarBoundaryUncertain || boundary.leapZone === 'day_15' || boundary.isHourUncertain) {
+    return Object.freeze({
+      available: false,
+      uncertainCalendar: true,
+      stemName: null,
+      stemIndex: null,
+      schoolView: activeSchool.id,
+      schoolLabel: activeSchool.label,
+      tableLabel,
+      hasDisputedSlots: false,
+      disputedSlots: Object.freeze([]),
+      winner: null,
+      badgeId: 'unresolved',
+      proseReleased: false,
+      noticeVi: 'Chưa xác định thiên can năm sinh hay phân bổ Tứ Hóa trên lá số do ranh giới lịch hoặc giờ sinh chưa chắc chắn.',
+    });
+  }
+
+  const stemIndex = resolveStemIndex(effectiveLunar);
+  if (stemIndex === null) {
+    return Object.freeze({
+      available: false,
+      uncertainCalendar: false,
+      stemName: null,
+      stemIndex: null,
+      schoolView: activeSchool.id,
+      schoolLabel: activeSchool.label,
+      tableLabel,
+      hasDisputedSlots: false,
+      disputedSlots: Object.freeze([]),
+      winner: null,
+      badgeId: 'unresolved',
+      proseReleased: false,
+      noticeVi: null,
+    });
+  }
+
+  const stemName = HEAVENLY_STEMS[stemIndex];
+  const row = NATAL_TU_HOA_TABLE[stemIndex];
+  const disputedSlots = Object.freeze(
+    HOA_SLOTS
+      .map((slot) => {
+        const key = `${stemIndex}:${slot.id}`;
+        if (!DISPUTED_STEM_SLOTS.has(key) || !Object.hasOwn(DISPUTED_NATAL_TU_HOA_META, key)) return null;
+        const meta = DISPUTED_NATAL_TU_HOA_META[key];
+        return Object.freeze({
+          slotId: slot.id,
+          slotLabel: slot.label,
+          stemName,
+          defaultCarrier: row[slot.idx],
+          variantCarriers: meta.variantCarriers,
+          sourceNoteVi: meta.sourceNoteVi,
+          badgeId: 'unresolved',
+          winner: null,
+        });
+      })
+      .filter(Boolean),
+  );
+  const hasDisputedSlots = disputedSlots.length > 0;
+  const noticeVi = hasDisputedSlots
+    ? `Các nhãn Tứ Hóa hiển thị trên lưới 12 cung lấy theo ${tableLabel}, không phải quy ước đồng thuận duy nhất của ${activeSchool.label}. Với can năm ${stemName}, các vị trí dưới đây còn dị bản và giữ trạng thái chưa chọn bên thắng:`
+    : `Với can năm ${stemName}, 4 vị trí Tứ Hóa nguyên cục đồng thuận trên các bảng đối chiếu (chỉ cấu trúc, chưa mở lời luận). Nhãn trên lưới 12 cung lấy theo ${tableLabel}.`;
+
+  return Object.freeze({
+    available: true,
+    uncertainCalendar: false,
+    stemName,
+    stemIndex,
+    schoolView: activeSchool.id,
+    schoolLabel: activeSchool.label,
+    tableLabel,
+    hasDisputedSlots,
+    disputedSlots,
+    winner: null,
+    badgeId: hasDisputedSlots ? 'unresolved' : 'structural_analysis',
+    proseReleased: false,
+    noticeVi,
+  });
 }
 
 /**
@@ -998,6 +1172,7 @@ export function buildTuHoaAndFlyingSummary(chart, lunarInfo, calendar = null, bi
       stemName: null,
       natalSlots: [],
       topology: null,
+      khamThienAttestedSlots: 21,
       khamThienUnresolvedSlots: 19,
       khamThienTotalSlots: 40,
       structuralSlots: TU_HOA_STRUCTURAL_SLOTS,
@@ -1014,6 +1189,7 @@ export function buildTuHoaAndFlyingSummary(chart, lunarInfo, calendar = null, bi
       stemName: null,
       natalSlots: [],
       topology: null,
+      khamThienAttestedSlots: 21,
       khamThienUnresolvedSlots: 19,
       khamThienTotalSlots: 40,
       structuralSlots: TU_HOA_STRUCTURAL_SLOTS,
@@ -1104,6 +1280,7 @@ export function buildTuHoaAndFlyingSummary(chart, lunarInfo, calendar = null, bi
       topologyOnly: true,
       proseAuthorized: false,
     },
+    khamThienAttestedSlots: 21,
     khamThienUnresolvedSlots: 19,
     khamThienTotalSlots: 40,
     structuralSlots: TU_HOA_STRUCTURAL_SLOTS,
@@ -1812,7 +1989,7 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
             provenanceNotes.add(item.provenance.noteVi.trim());
           }
           if (item.regime === 'formation_peer') {
-            const formKey = normalizeFormationName(item.formationName) || `${item.starId}:${stats.formationCount}`;
+            const formKey = formationPeerDedupeKey(p.palaceId, item, `${item.starId}:${stats.formationCount}`);
             if (seenFormationsInPalace.has(formKey)) continue;
             seenFormationsInPalace.add(formKey);
             palaceHasReleased = true;

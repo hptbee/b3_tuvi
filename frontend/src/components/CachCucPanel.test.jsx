@@ -381,10 +381,11 @@ it('does not refetch or emit spurious loading callbacks on referential chartData
   expect(onFormations).not.toHaveBeenCalled();
 });
 
-it('WS10 #3: marks structural matches whose formationName matches a released formation_peer as having parallel released readings', async () => {
+it('WS10 #3: marks structural matches strictly by canonical formationId matching a released formation_peer and rejects same-name spoof without matching ID', async () => {
   vi.stubGlobal('fetch', vi.fn(async () => success([
-    { ...combination, name: 'Phụ Bật Củng Chủ', catalogId: 'pbcc' },
-    { ...combination, name: 'Cách chưa phát hành', catalogId: 'unrel' },
+    { ...combination, name: 'Phụ Bật Củng Chủ', catalogId: 'phu_bat_cung_chu' },
+    { ...combination, name: 'Phụ Bật Củng Chủ', catalogId: 'unrel' },
+    { ...combination, name: 'Cách chưa phát hành', catalogId: 'chua_phat_hanh' },
   ])));
   const releasedChartResource = {
     status: 'available',
@@ -392,14 +393,44 @@ it('WS10 #3: marks structural matches whose formationName matches a released for
       palaceId: 'menh',
       readings: [{
         availability: 'released',
-        interpretations: [{ regime: 'formation_peer', formationName: 'Phụ Bật Củng Chủ' }],
+        interpretations: [{
+          regime: 'formation_peer',
+          formationId: 'phu-bat-cung-chu',
+          formationName: 'Phụ Bật Củng Chủ',
+        }],
+      }],
+    }],
+  };
+  render(<CachCucPanel chartData={chart} userInfo={birth} releasedChartResource={releasedChartResource} />);
+  await screen.findAllByRole('button', { name: 'Phụ Bật Củng Chủ', exact: true });
+  expect(screen.getAllByText(/Cách cục này đã có lời luận song song phát hành/)).toHaveLength(1);
+  expect(screen.getAllByText('Lời luận cho cách cục này chưa được phát hành.')).toHaveLength(2);
+});
+
+it('P6E-T002 negative controls: rejects released formation_peer without formationId and prototype-name catalogId', async () => {
+  vi.stubGlobal('fetch', vi.fn(async () => success([
+    { ...combination, name: 'Phụ Bật Củng Chủ', catalogId: 'phu_bat_cung_chu' },
+    { ...combination, name: 'Prototype Constructor', catalogId: 'constructor' },
+    { ...combination, name: 'Prototype ToString', catalogId: 'toString' },
+  ])));
+  const releasedChartResource = {
+    status: 'available',
+    palaces: [{
+      palaceId: 'menh',
+      readings: [{
+        availability: 'released',
+        interpretations: [
+          { regime: 'formation_peer', formationName: 'Phụ Bật Củng Chủ' },
+          { regime: 'formation_peer', formationId: 'constructor', formationName: 'Prototype Constructor' },
+          { regime: 'formation_peer', formationId: 'tostring', formationName: 'Prototype ToString' },
+        ],
       }],
     }],
   };
   render(<CachCucPanel chartData={chart} userInfo={birth} releasedChartResource={releasedChartResource} />);
   await screen.findByRole('button', { name: 'Phụ Bật Củng Chủ', exact: true });
-  expect(screen.getByText(/Cách cục này đã có lời luận song song phát hành/)).toBeVisible();
-  expect(screen.getAllByText('Lời luận cho cách cục này chưa được phát hành.')).toHaveLength(1);
+  expect(screen.queryByText(/Cách cục này đã có lời luận song song phát hành/)).not.toBeInTheDocument();
+  expect(screen.getAllByText('Lời luận cho cách cục này chưa được phát hành.')).toHaveLength(3);
 });
 
 it('WS10 F1: renders neutral loading/unavailable wording when releasedChartResource is not available and scopes non-overlapping available banner accurately', async () => {
