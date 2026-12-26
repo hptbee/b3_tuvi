@@ -21,6 +21,7 @@ import {
   normalizeFormationName,
   palaceByFunctionId,
   supportingStarsOf,
+  supportingToneBucket,
 } from '../tuvi/readingLayers.js';
 import { certaintyLabel, gradeLabel } from '../tuvi/formationModel.js';
 import { sourceProfileText } from '../tuvi/vocabulary.js';
@@ -309,7 +310,9 @@ function SupportingStarContextualPanel({ star, palace, committedChart, committed
   const invalidResponse = batchInvalid || (needSingle && single.status === 'invalid_response');
   const fetchError = batchFailed || (needSingle && (single.status === 'error' || single.status === 'unavailable'));
   const uncertain = natalUncertain || batchEntry?.availability === 'not_evaluable' || (needSingle && single.status === 'uncertain');
-  const noApplicable = batchEntry && !batchOnlyFormationPeers ? batchEntry.availability === 'no_applicable' : false;
+  const noApplicable = batchEntry && !batchOnlyFormationPeers
+    ? batchEntry.availability === 'no_applicable'
+    : Boolean(needSingle && single.availability === 'no_applicable');
   const retryFn = batchFailed || batchInvalid ? chartReadings?.retry : single.retry;
 
   const { explicit, derived, formation } = useMemo(() => partitionV3Readings(interpretations), [interpretations]);
@@ -1100,15 +1103,12 @@ function ElevenLayerReadingHub({
                   <div className="hub-chip-list">
                     {palaceSupportings.map((s) => {
                       const isSelected = s.key === activeSupportingStar?.key;
-                      const toneTag = (s.starId === 'tuong_quan' || s.name === 'Tướng Quân')
-                        ? 'Sát/Bại'
-                        : (s.starId === 'quan_phu_f9' || s.name === 'Quan Phù')
-                          ? 'Khác'
-                          : s.list === 'good'
-                            ? 'Cát/Phụ'
-                            : s.list === 'bad'
-                              ? 'Sát/Bại'
-                              : 'Phụ';
+                      const bucket = supportingToneBucket(s);
+                      const toneTag = bucket === 'beneficial'
+                        ? 'Cát/Phụ'
+                        : bucket === 'adverse'
+                          ? 'Sát/Bại'
+                          : 'Khác';
                       const supMeta = !calendarUncertain ? supportingSummaryByStarId.get(contextualStarId(s)) : null;
                       const supStatusTag = supMeta
                         ? (supMeta.regimes.includes('explicit_rule') ? ' · Sách cổ' : ' · Suy dẫn')

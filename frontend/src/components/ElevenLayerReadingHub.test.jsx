@@ -22,6 +22,7 @@ import {
   isCalendarYearUncertain,
   resolveFormationLifecycle,
   supportingStarsOf,
+  supportingToneBucket,
 } from '../tuvi/readingLayers.js';
 import { normalizeChartReadings } from '../tuvi/chartReadings.js';
 import { contextualStarId } from '../tuvi/contextualInterpretations.js';
@@ -1978,6 +1979,10 @@ describe('WS-I — Product Integration, 4-Axis Lifecycle, Palace Interactions, T
     expect(interaction.supportingStars.beneficial.map((s) => s.starId)).toEqual(['ta_phu']);
     expect(interaction.supportingStars.adverse.map((s) => s.starId)).toEqual(['tuong_quan']);
     expect(interaction.supportingStars.other.map((s) => s.starId)).toEqual(['quan_phu_f9']);
+    // P6C-2: starId takes precedence over name when present; legacy stars without starId fall back to exact name
+    expect(supportingToneBucket({ starId: 'ta_phu', name: 'Tướng Quân', list: 'good' })).toBe('beneficial');
+    expect(supportingToneBucket({ starId: null, name: 'Tướng Quân', list: 'good' })).toBe('adverse');
+    expect(supportingToneBucket({ starId: null, name: 'Quan Phù', list: 'good' })).toBe('other');
 
     // 3. Layer 3 distinguishes no_applicable vs none_released and routes brightness through D-6 provenance
     const firstMajor = menhMajors[0];
@@ -2059,5 +2064,67 @@ describe('WS-I — Product Integration, 4-Axis Lifecycle, Palace Interactions, T
     );
     await user.click(within(screen.getByRole('tablist', { name: '11 tầng đọc lá số' })).getByRole('tab', { name: /Phụ Tinh/ }));
     expect(screen.getByText(/Các luận giải đã phát hành cho lựa chọn này không khớp điều kiện trên lá số đang xem/)).toBeVisible();
+
+    // 5. Real normalizeChartReadings payload (omitted stars under availability: 'none_released') + real single-star fetch
+    //    via useV3PublicInterpretations returning 'no_applicable' vs 'none_released' end-to-end on Layer 4
+    const hold = { availability: 'withheld', interpretation: null, method: 'NONE' };
+    const noneReleasedBatch = normalizeChartReadings({
+      schema: 'b3.v3-public-chart-readings/2',
+      availability: 'none_released',
+      formations: { ...hold },
+      synthesis: { ...hold },
+      palaces: Object.keys(PALACE_LABELS).map((palaceId) => ({ palaceId, readings: [] })),
+    });
+    expect(noneReleasedBatch.status).toBe('available');
+
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        text: async () => JSON.stringify({
+          schema: 'b3.v3-public-interpretations/2',
+          availability: 'no_applicable',
+          selection: { starId: supStarId, palaceId: 'menh' },
+          interpretations: [],
+          undetermined: false,
+        }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        text: async () => JSON.stringify({
+          schema: 'b3.v3-public-interpretations/2',
+          availability: 'none_released',
+          selection: { starId: supStarId, palaceId: 'menh' },
+          interpretations: [],
+          undetermined: false,
+        }),
+      });
+    vi.stubGlobal('fetch', fetchMock);
+
+    cleanup();
+    const { rerender: rerenderSingle } = render(
+      <ElevenLayerReadingHub
+        chartData={chartData}
+        userInfo={birth}
+        chartReadings={noneReleasedBatch}
+        selection={{ palaceId: menh.id, star: supStar }}
+      />,
+    );
+    await user.click(within(screen.getByRole('tablist', { name: '11 tầng đọc lá số' })).getByRole('tab', { name: /Phụ Tinh/ }));
+    expect(await screen.findByText(/Các luận giải đã phát hành cho lựa chọn này không khớp điều kiện trên lá số đang xem/)).toBeVisible();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    // Changing birth hour triggers a fresh single-star fetch returning none_released -> truthful "Chưa có diễn giải đã phát hành"
+    rerenderSingle(
+      <ElevenLayerReadingHub
+        chartData={chartData}
+        userInfo={{ ...birth, hour: 10 }}
+        chartReadings={noneReleasedBatch}
+        selection={{ palaceId: menh.id, star: supStar }}
+      />,
+    );
+    expect(await screen.findByText(/Chưa có diễn giải đã phát hành cho lựa chọn này/)).toBeVisible();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 });
