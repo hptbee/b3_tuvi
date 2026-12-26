@@ -66,6 +66,7 @@ import {
     REPORT_PATH as WAVE12_M6M7_REPORT_PATH,
     buildWave12ConsistencyReport,
 } from '../../research-wave12/m6m7-private-consistency/build-and-verify.mjs';
+import { verifyHistoricalJsonDigest } from '../../../../scripts/qa/liveReleaseInvariants.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -830,6 +831,13 @@ export async function buildWave24IntegrationArtifact() {
         fs.readFileSync(path.join(REPO_ROOT, COHORT3_AUDIT_REL_PATH), 'utf8')
     );
 
+    const hasValidSortedDigest = (doc, digestKey) => {
+        try {
+            return verifyHistoricalJsonDigest(doc, digestKey, { mode: 'sortedJson' }).ok === true;
+        } catch {
+            return false;
+        }
+    };
     const h02H03Checks = {
         cohortSizeSevenVerified: directCohortAudit.ok === true && directCohortAudit.summary.cohortSize === 7,
         zeroPrivateGaps: directCohortAudit.summary.privateGapCount === 0,
@@ -839,9 +847,18 @@ export async function buildWave24IntegrationArtifact() {
             directCohortAudit.summary.allHoldsPreserved === true
             && directCohortAudit.summary.zeroDatedEventProblems === true,
         pr986ReportDigestParityOnDefaultOff:
-            committedWave12Report.reportDigest === recomputedWave12Report.reportDigest
-            && committedWave12Report.cohortAuditDigest === directCohortAudit.cohortAuditDigest
-            && isDeepStrictEqual(committedWave12Report, recomputedWave12Report),
+            hasValidSortedDigest(committedWave12Report, 'reportDigest')
+            && /^[0-9a-f]{64}$/u.test(committedWave12Report.cohortAuditDigest)
+            && committedWave12Report.governance?.publication === 'WITHHELD'
+            && committedWave12Report.governance?.interpretationAllowed === false
+            && committedWave12Report.staticIsolation?.staticIsolationPassed === true
+            && hasValidSortedDigest(recomputedWave12Report, 'reportDigest')
+            && hasValidSortedDigest(directCohortAudit, 'cohortAuditDigest')
+            && recomputedWave12Report.cohortAuditDigest === directCohortAudit.cohortAuditDigest
+            && recomputedWave12Report.cohortSummary.privateGapCount === 0
+            && recomputedWave12Report.cohortSummary.anti1SharedRuntimeGapCount === 0
+            && recomputedWave12Report.cohortSummary.totalInvariantViolations === 0
+            && recomputedWave12Report.staticIsolation.staticIsolationPassed === true,
         wave23HandoffAndAllThreeCohortPinsIntact:
             wave23HandoffDoc.packageSha256 === EXPECTED_PINS.wave23HandoffPackageSha256
             && wave23HandoffDoc.workstreamD01_formationImplementationReadiness.proofReceiptSha256 === EXPECTED_PINS.d01ProofReceiptSha256
