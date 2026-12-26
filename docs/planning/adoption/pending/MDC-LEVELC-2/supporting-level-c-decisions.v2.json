@@ -1,0 +1,33 @@
+{
+  "schema": "b3.p2-domain-decisions/1",
+  "id": "SUP-LEVELC-DFR/2",
+  "contract": "MDC-LEVELC/2",
+  "supersedes": "MDC-LEVELC/1",
+  "supersedesScope": "OVERLAPPING_CELLS_SUPPRESSION_RULE_ONLY",
+  "status": "DRAFT_INERT_PENDING_ADOPTION",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "about": "Inert staged specification for controlled derived fallback (regime: derived_fallback, explicitRulePresent: false) when every authorized explicit single-star record for a cell evaluates convention-free DOES_NOT_APPLY. Supersedes MDC-LEVELC/1's unconditional suppression rule on overlapping cells only; because AUTHORITY_V2 scope extensions are strictly add-only (authorityV2.js:105-108), MDC-LEVELC/1 remains active for uncovered cells (authorizedExplicit.length === 0). Preserves formation_peer non-suppression (F-06), clean-room anti-laundering whitelist (OD-SRC-TB-01), OD-INTERP-01/02 polarity preservation, Rule G non-certainty framing, zero numeric scoring, and b3-release-policy/3 carbon-high-editorial review.",
+  "decisions": [
+    {
+      "id": "OD-SUP-FALLBACK-01",
+      "statement": "S1",
+      "title": "Allow derived_fallback serving of an independently reviewed Level C :1 card strictly when explicitResults.length > 0 && explicitResults.every(r => r.conventionFree === true && r.result === 'DOES_NOT_APPLY'), tagged with typed regime: 'derived_fallback' (explicitRulePresent: false) and never replacing an applicable explicit_rule."
+    },
+    {
+      "id": "OD-SUP-FALLBACK-PEER-01",
+      "statement": "S2",
+      "title": "Preserve isFormationRecord / formation_peer non-suppressing coexistence in v3Runtime.js (F-06): formation_peer records neither count toward explicitResults nor get suppressed by explicit_rule, derived_rule, or derived_fallback, keeping peerPolicy { precedence: 'NONE', netting: false, suppression: false, polarityRead: false }."
+    },
+    {
+      "id": "OD-SUP-FALLBACK-CLEANROOM-01",
+      "statement": "S3",
+      "title": "Enforce concise clean-room template constraints on governed :1 cards (< 600 words, 0 barred Tan Bien prose under OD-SRC-TB-01, 0 Wikisource-gated excerpts, 0 unverified NAJ plates, 0 raw Han, 0 internal codes, PRECONDITION_DROPPED === 0, OD-INTERP-01/02 polarity preservation, Rule G non-certainty framing, zero numeric scoring, OD-SUP-KV-01 caveat, and luu_ha t1-tan-bien-8-31 dependency notice)."
+    },
+    {
+      "id": "OD-SUP-FALLBACK-NEGCTRL-01",
+      "statement": "S4",
+      "title": "Unconditionally exclude derived_fallback whenever any authorized explicit record on the cell returns EXCLUDED (even convention-free), undetermined (failed execution, null, thrown error, or non-empty conventions), CONTESTED, UNRESOLVED, or not_evaluable; preserve truthful no_applicable or not_evaluable responses."
+    }
+  ]
+}
