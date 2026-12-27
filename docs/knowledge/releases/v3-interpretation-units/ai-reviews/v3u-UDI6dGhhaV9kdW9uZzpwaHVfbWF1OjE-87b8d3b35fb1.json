@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpwaHVfbWF1OjE",
+  "reviewedDigest": "87b8d3b35fb1f17f770d4ba5e187fba94ecaf07bef2db520bb58c951190317eb",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T13:04:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.relationNoticeVi",
+          "text": "Mechanical citation-replacement stutter in reader-facing prose: replacing 'ở J2:833' after 'mục Thiên Lương' produced the ungrammatical duplicated phrase 'có mâu thuẫn đối chiếu với mục Thiên Lương trong mục Thiên Lương (“Thái Dương đồng khắc trì”)'. Remove the redundant 'trong mục Thiên Lương' so it reads 'với mục Thiên Lương (“Thái Dương đồng khắc trì”)'."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:thai_duong:phu_mau:1 (revision 1, V3-QA-419) on vietnamese_accuracy due to a mechanical duplicated phrase 'với mục Thiên Lương trong mục Thiên Lương (“Thái Dương đồng khắc trì”)' in publicContent.relationNoticeVi introduced while removing J2:833. All other six dimensions pass: source claims, co-location and host-palace six-malefic preconditions, seven auspicious supporting-star unresolved exclusions, unfavourable polarity ('sớm có hình khắc với cha mẹ'), mandatory Phụ Mẫu opening section notice, prose-hygiene token removal (zero raw Han, internal codes, J2:NNN citations, or rights claims), Rule G framing, and UNRESOLVED statuses are otherwise intact.",
+  "provenanceEvidence": "Independent Antigravity B3 Tử Vi editorial review session Conversation ID c63759e3-cafe-4d01-98d2-6f82d0198002 (role: independent editorial reviewer, profileId: carbon-high-editorial, model: gemini-4-carbon-high, rubricVersion: b3-ai-editorial-rubric/1, apiRequestId: NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME); reviewed bundle .b3/ai-review/v3/v3u-UDI6dGhhaV9kdW9uZzpwaHVfbWF1OjE.json (reviewedDigest 87b8d3b35fb1f17f770d4ba5e187fba94ecaf07bef2db520bb58c951190317eb) against definition, publicContent, citations, editorialDefinition.revision, and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

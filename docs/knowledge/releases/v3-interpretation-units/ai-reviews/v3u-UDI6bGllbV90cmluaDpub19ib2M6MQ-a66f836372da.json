@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDpub19ib2M6MQ",
+  "reviewedDigest": "a66f836372dade9475bb7dcd1d155145ffc00791088e4693326b42157268055d",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T13:04:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Nội dung bám đúng câu “Tham Lang đồng khiếm lực” và vế cuối bốn sát tinh “gia Dương Đà Hỏa Linh bất vượng, hội tẩu” của mục Liêm Trinh phần Nô Bộc, tách bạch rõ với vế sáu sát tinh của mục Tham Lang và các mục phụ tinh.",
+          "locator": "paragraphs; exclusionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Điều kiện đồng cung Liêm Trinh - Tham Lang tại Nô Bộc, nhánh loại trừ bốn sát tinh tại bản cung, nhánh chưa phân giải cho bốn sát tinh ở đối cung, nhánh chưa phân giải cho Không/Kiếp cùng năm phụ tinh và lưu ý hai cung tam hợp đều khớp biểu thức mã hóa.",
+          "locator": "conditionVi; exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Giữ nguyên cực tính bất lợi (unfavourable: thuộc hạ, cộng sự hoặc bạn bè kém đắc lực) mà không làm dịu.",
+          "locator": "paragraphs; cautionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Trường sourceExplanationVi (editorial.detailVi) bị lỗi lặp cụm từ phi tự nhiên do thay thế cơ học mã dòng nguồn: “thuộc mục Liêm Trinh mục Liêm Trinh phần Nô Bộc” và “khác với mục Tham Lang của mục Tham Lang”, đồng thời còn cụm siêu dữ liệu kỹ thuật “bản kế nhiệm này” trong văn bản hiển thị cho người đọc.",
+          "locator": "publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Nêu rõ các phương án quy ước thay thế (cấp từng vế, chỉ xét chính cung, trình bày song song phụ tinh) và trình bày độc lập lời luận mục Tham Lang.",
+          "locator": "exclusionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Giới hạn rõ ở lời luận truyền thống, không phán đoán tất định về đời sống thực tế.",
+          "locator": "cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Ghi nguồn quyển 2 Toàn Thư và công bố bản chép chưa đối chiếu bản khắc gốc đầy đủ, không chứa từ ngữ bản quyền, giữ sourceAuthentication và rights là UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. Dù P2:liem_trinh:no_boc:1 giữ đúng nghĩa gốc, cực tính bất lợi và toàn bộ điều kiện/lưu ý phạm vi cung, trường sourceExplanationVi bị lỗi ngữ pháp tiếng Việt do thay thế cơ học ký hiệu dòng nguồn (“thuộc mục Liêm Trinh mục Liêm Trinh phần Nô Bộc”, “khác với mục Tham Lang của mục Tham Lang”) kèm cụm “bản kế nhiệm này”.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://7d4ffa7c-473b-4856-9786-b2d35f3e825e (role=disjoint default-tier B3 editorial reviewer; parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=6deacf063193a871c61f9f8608d0c9adc5057154c982cf2b0a256135784f04ba; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

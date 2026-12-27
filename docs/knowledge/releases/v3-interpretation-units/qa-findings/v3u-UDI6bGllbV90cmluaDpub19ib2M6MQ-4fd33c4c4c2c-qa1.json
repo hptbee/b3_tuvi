@@ -1,0 +1,32 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:liem_trinh:no_boc:1",
+  "starId": "v3u-UDI6bGllbV90cmluaDpub19ib2M6MQ",
+  "reviewedDigest": "4fd33c4c4c2cff68f9b227f581abe559c19682645a832444249a03fd142bf05d",
+  "allegedDefect": "Released prose of P2:liem_trinh:no_boc:1 violates V3 prose-hygiene rules INTERNAL_CODE and SOURCE_LINE_CITATION across publicContent.exclusionVi ('EX-1', 'CO-1', 'J2:718', 'J2:727-735', 'J2:721'), publicContent.sourceExplanationVi ('J2:718', 'J2:721'), publicContent.relationNoticeVi ('J2:721'), and publicContent.attributionVi ('J2:718', 'J2:721', 'J2:727-735').",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.exclusionVi exposes internal convention codes 'EX-1' and 'CO-1' to public readers, violating V3 prose-hygiene rule INTERNAL_CODE (P7A-T004B).",
+      "evidence": "publicContent.exclusionVi contains 'nên quy ước EX-1 chỉ dùng bốn sát tinh này tại Nô Bộc' and 'dưới quy ước CO-1 xuất phát từ các mục phụ tinh...; phương án thay thế CO-1'.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    },
+    {
+      "defect": "publicContent.exclusionVi, publicContent.sourceExplanationVi, publicContent.relationNoticeVi, and publicContent.attributionVi expose internal source-line citations, violating V3 prose-hygiene rule SOURCE_LINE_CITATION (P7A-T004B).",
+      "evidence": "publicContent.exclusionVi cites 'J2:718', 'J2:727-735', and 'J2:721'; publicContent.sourceExplanationVi cites 'J2:718' and 'J2:721'; publicContent.relationNoticeVi cites 'J2:721'; publicContent.attributionVi cites 'J2:718', 'J2:721', and 'J2:727-735'.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction replacing internal codes ('EX-1', 'CO-1') and all 'J2:NNN' line citations in editorial.exclusionVi, editorial.sourceExplanationVi, editorial.relationNoticeVi, and editorial.attributionVi with clean Vietnamese chapter/entry references while preserving the Liêm Trinh + Tham Lang co-host precondition at Nô Bộc, four-malefic vs Không Kiếp and opposite/tam hợp disclosures, classical meaning ('Tham Lang đồng khiếm lực'), and unfavourable polarity, with zero raw Han, J2:NNN locators, internal codes, MDC-* tokens, or stale revision meta.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "3e0742ff-7bf3-4dca-9279-ae97e05e8a9f"
+  },
+  "reviewedAt": "2026-12-27T10:05:00Z"
+}

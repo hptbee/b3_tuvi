@@ -220,7 +220,7 @@ const hd1Cohort='docs/engineering/release-preparation/huynh-de-batch1-cohort/can
 });
 test('cohort identities bind frozen source, exact clauses, editorial and independent decisions',()=>{
  const parsedReal=JSON.parse(real.packet),records=parsedReal.records;
- assert.equal(records[0].contentDigest,'6fbd9be424704ea176ceb1ce7b16caa11bc18f9fddba860026ace95d9be89dcf');
+ assert.equal(records[0].contentDigest,'814adace6884ac1cdf3185d934fdb23648351ff1c268bb036c9fc43309691bcd');
  const ref001=[...records.slice(1,REF001_UNIT_IDS.length),...records.slice(REF001_UNIT_IDS.length+WAVE_UNIT_IDS.length,REF001_UNIT_IDS.length+WAVE_UNIT_IDS.length+REF001_COHORT_UNIT_IDS.length)],wave=records.slice(REF001_UNIT_IDS.length,REF001_UNIT_IDS.length+WAVE_UNIT_IDS.length);
  assert.equal(wave.length,WAVE_UNIT_IDS.length);
  const packetPrefix=`{"schema":${JSON.stringify(parsedReal.schema)},"libraryId":${JSON.stringify(parsedReal.libraryId)},"records":[`;

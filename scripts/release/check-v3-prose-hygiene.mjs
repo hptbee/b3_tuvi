@@ -68,41 +68,9 @@ export const LEVEL_C_PATTERN = /không ghi mục riêng trực tiếp|chưa có 
 export const PLACEHOLDER_CONDITION_PATTERN = /^(?:n\/a|none|tbd|todo|null|undefined|[-—–_.]+|không có|chưa có)$/iu;
 export const CROSS_PALACE_DICE_THRESHOLD = 0.8;
 
-// Shrink-only baseline offender allowlist measured from v3-release.v1.json at base e83ab9bb.
-// 30 unique released units across 1,236 released candidates.
-// Never add new candidateIds or new rule codes here; remove entries as units are cleaned.
-export const BASELINE_OFFENDER_ALLOWLIST = Object.freeze({
-    'v3u-TTM6bWVuaDpsaWVtX3RyaW5oOjA5': Object.freeze(['RAW_HAN']),
-    'v3u-UDI6bGllbV90cmluaDp0YXRfYWNoOjE': Object.freeze(['INTERNAL_CODE', 'SOURCE_LINE_CITATION']),
-    'v3u-UDI6bGllbV90cmluaDpub19ib2M6MQ': Object.freeze(['INTERNAL_CODE', 'SOURCE_LINE_CITATION']),
-    'v3u-UDI6bGllbV90cmluaDpwaHVjX2R1Yzo1': Object.freeze(['RAW_HAN']),
-    'v3u-UDI6bGllbV90cmluaDpxdWFuX2xvYzoy': Object.freeze(['RAW_HAN']),
-    'v3u-UDI6cGhhX3F1YW46aHV5bmhfZGU6MQ': Object.freeze(['INTERNAL_CODE', 'SOURCE_LINE_CITATION']),
-    'v3u-UDI6cGhhX3F1YW46cGh1X3RoZToy': Object.freeze(['RAW_HAN']),
-    'v3u-UDI6dGhhaV9hbTp0dV90dWM6MQ': Object.freeze(['INTERNAL_CODE', 'SOURCE_LINE_CITATION']),
-    'v3u-UDI6dGhhaV9hbTpkaWVuX3RyYWNoOjE': Object.freeze(['INTERNAL_CODE', 'SOURCE_LINE_CITATION']),
-    'v3u-UDI6dGhhaV9hbTpodXluaF9kZTox': Object.freeze(['INTERNAL_CODE', 'SOURCE_LINE_CITATION']),
-    'v3u-UDI6dGhhaV9kdW9uZzpkaWVuX3RyYWNoOjE': Object.freeze(['SOURCE_LINE_CITATION']),
-    'v3u-UDI6dGhhaV9kdW9uZzpwaHVfbWF1OjE': Object.freeze(['SOURCE_LINE_CITATION']),
-    'v3u-UDI6dGhhaV9kdW9uZzpwaHVfdGhlOjE': Object.freeze(['SOURCE_LINE_CITATION']),
-    'v3u-UDI6dGhhaV9kdW9uZzpxdWFuX2xvYzox': Object.freeze(['INTERNAL_CODE', 'RAW_HAN', 'SOURCE_LINE_CITATION']),
-    'v3u-UDI6dGhhbV9sYW5nOm5vX2JvYzox': Object.freeze(['INTERNAL_CODE', 'SOURCE_LINE_CITATION']),
-    'v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjI': Object.freeze(['RAW_HAN']),
-    'v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjM': Object.freeze(['RAW_HAN']),
-    'v3u-UDI6dGhhbV9sYW5nOnRoaWVuX2RpOjE': Object.freeze(['INTERNAL_CODE', 'SOURCE_LINE_CITATION']),
-    'v3u-UDI6dGhhdF9zYXQ6cXVhbl9sb2M6Mg': Object.freeze(['RAW_HAN']),
-    'v3u-UDI6dGhpZW5fbHVvbmc6bm9fYm9jOjI': Object.freeze(['RAW_HAN']),
-    'v3u-UDI6dGhpZW5fbHVvbmc6cGh1X21hdTox': Object.freeze(['INTERNAL_CODE', 'SOURCE_LINE_CITATION']),
-    'v3u-UDI6dGhpZW5fbHVvbmc6dGFpX2JhY2g6MQ': Object.freeze(['INTERNAL_CODE', 'INTERNAL_MDC', 'SOURCE_LINE_CITATION']),
-    'v3u-UDI6dGhpZW5fdHVvbmc6cXVhbl9sb2M6NQ': Object.freeze(['RAW_HAN']),
-    'v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Mg': Object.freeze(['INTERNAL_CODE', 'INTERNAL_MDC', 'STALE_REVISION_META']),
-    'v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Mw': Object.freeze(['INTERNAL_CODE', 'INTERNAL_MDC', 'STALE_REVISION_META']),
-    'v3u-UDI6dGhpZW5fZG9uZzpodXluaF9kZTox': Object.freeze(['INTERNAL_CODE', 'SOURCE_LINE_CITATION']),
-    'v3u-UDI6dnVfa2h1YzpodXluaF9kZTox': Object.freeze(['INTERNAL_CODE', 'SOURCE_LINE_CITATION']),
-    'v3u-UDI6dnVfa2h1YzpwaHVfdGhlOjE': Object.freeze(['INTERNAL_CODE', 'SOURCE_LINE_CITATION']),
-    'v3u-UDI6dnVfa2h1YzpxdWFuX2xvYzox': Object.freeze(['INTERNAL_CODE', 'SOURCE_LINE_CITATION']),
-    'v3u-UDI6Y3VfbW9uOm5vX2JvYzox': Object.freeze(['INTERNAL_CODE', 'SOURCE_LINE_CITATION'])
-});
+// Shrink-only baseline offender allowlist (emptied by W12-2 / P7A-T004B — 0 live offenders across 1,258 released units).
+// Never add new candidateIds or new rule codes here.
+export const BASELINE_OFFENDER_ALLOWLIST = Object.freeze({});
 
 function countWords(text) {
     if (typeof text !== 'string') return 0;

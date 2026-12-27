@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6aG9uZ19sb2FuOm1lbmg6MQ",
+  "reviewedDigest": "577473f9bfec435f443318b97610db4eed42cc3b96a6a8005eba648390565ce4",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T13:04:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:hong_loan:menh:1 (revision 1, V3-QA-422). All seven rubric dimensions pass: concise Level-C controlled-derivation prose (477 words < 600 words) faithfully reflects the released Hồng Loan general dossier (Tử Vi Đẩu Số Toàn Thư quyển 2 placement verse; Tử Vi Đẩu Số Tân Biên Đào Hoa – Hồng Loan joint section) and absence of a direct 12-palace clause, preserves natal Mệnh occupancy precondition (counting backward from Mão at Tý to birth year branch, excluding chiếu/hội/giáp/governs), retains mixed polarity across both auspicious hỷ sự/công danh/Tam Minh themes and adverse đa tình/lẳng lơ/hoa nguyệt themes alongside Mệnh/Thân conditional caveats and joint Đào–Hồng source scope, contains zero raw Han, internal codes, line citations, stale metadata, or rights wording, upholds Rule G, and keeps sourceAuthentication and rights UNRESOLVED.",
+  "provenanceEvidence": "Independent Antigravity B3 Tử Vi editorial review session Conversation ID c63759e3-cafe-4d01-98d2-6f82d0198002 (role: independent editorial reviewer, profileId: carbon-high-editorial, model: gemini-4-carbon-high, rubricVersion: b3-ai-editorial-rubric/1, apiRequestId: NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME); reviewed bundle .b3/ai-review/v3/v3u-UDI6aG9uZ19sb2FuOm1lbmg6MQ.json (reviewedDigest 577473f9bfec435f443318b97610db4eed42cc3b96a6a8005eba648390565ce4) against definition, publicContent, citations, editorialDefinition.revision, and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

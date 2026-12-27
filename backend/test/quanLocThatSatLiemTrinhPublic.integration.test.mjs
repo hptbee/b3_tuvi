@@ -60,7 +60,7 @@ test('all 7 Quan Lộc batch-1 records including Liêm Trinh:1 r2 are released o
  const sat=record(THAT_SAT).definition;
  assert.ok(sat.exclusion&&sat.exclusion.op==='or',"successor exclusion");assert.equal(sat.lineage.unit.supersedes.unitId,THAT_SAT);
  assert.notEqual(record(THAT_SAT).contentDigest,'fea8e81474b26ca321b2067992d921802caefac748338f004f56e6bbc41027b0');
- assert.equal(record(LIEM_TRINH).contentDigest,'6af9af257e97817b332861b15921d34a507eb8f08587e35b807245f7eac71d4d');
+ assert.equal(record(LIEM_TRINH).contentDigest,'e0418e7f477e7990609d831c6febefffa43d0f39f92f957c2e45319521af86e2');
  assert.equal(record(THAT_SAT).publicContent.polarity,'favourable');assert.equal(record(LIEM_TRINH).publicContent.polarity,'neutral');
 });
 

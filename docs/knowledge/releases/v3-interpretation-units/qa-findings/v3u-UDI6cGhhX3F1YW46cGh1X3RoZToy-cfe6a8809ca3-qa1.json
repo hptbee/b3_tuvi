@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:pha_quan:phu_the:2",
+  "starId": "v3u-UDI6cGhhX3F1YW46cGh1X3RoZToy",
+  "reviewedDigest": "cfe6a8809ca3634eb0a594791cbb28180d69568eccedebcfc88b77db15c035ab",
+  "allegedDefect": "Released unit P2:pha_quan:phu_the:2 (digest cfe6a8809ca3634eb0a594791cbb28180d69568eccedebcfc88b77db15c035ab) triggers prose-hygiene rule RAW_HAN in publicContent.paragraphs[0] via raw Han token '克三' ('克', '三').",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.paragraphs[0] contains raw Han parenthetical token '克三' ('克', '三'), violating V3 reader-facing prose-hygiene rule RAW_HAN (P7A-T004A/B).",
+      "evidence": "publicContent.paragraphs[0] reads: 'Toàn Thư ghi ở cung Phu Thê: Phá Quân đồng cung Vũ Khúc thì “khắc tam” (克三), tức theo lời sách là hình khắc đến ba lần trong đường vợ chồng.'; check-v3-prose-hygiene.mjs flags rule RAW_HAN on paragraphs[0].",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction revision removing the raw Han parenthetical '(克三)' from editorial.paragraphs[0] while keeping the Sino-Vietnamese gloss 'khắc tam' and its Vietnamese explanation, preserving all preconditions, classical meaning, and unfavourable polarity, with zero raw Han, source-line citations, internal codes, MDC identifiers, or stale revision metadata.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "a90d70b7-65f4-4e8d-acab-bbc75c621ecd"
+  },
+  "reviewedAt": "2026-12-27T10:05:00Z"
+}

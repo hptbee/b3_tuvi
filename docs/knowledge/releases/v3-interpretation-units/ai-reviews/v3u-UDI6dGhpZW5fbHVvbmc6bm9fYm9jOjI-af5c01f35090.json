@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fbHVvbmc6bm9fYm9jOjI",
+  "reviewedDigest": "af5c01f35090555c2be621a0cda5a981d8f0cbf6c76e02388a36e45870394f4a",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T13:04:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi; citations J2-724",
+          "text": "Bám sát mệnh đề Thiên Cơ đồng cung Thiên Lương tại Nô Bộc thì người hầu/kẻ dưới “không một lòng” (bất nhất tâm), giữ đúng phạm vi chủ–người hầu truyền thống của mục Nô Bộc."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; definition.condition",
+          "text": "Nêu chính xác điều kiện Thiên Lương và Thiên Cơ cùng ở cung Nô Bộc, loại trừ rõ trường hợp đứng riêng, đồng cung Thiên Đồng hoặc chỉ chiếu đến, và không suy rộng sang mọi quan hệ xã hội."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.polarity; publicContent.paragraphs[0]; publicContent.relationNoticeVi",
+          "text": "Bảo toàn trọn vẹn sắc thái bất lợi (unfavourable) của nhận định “không một lòng”, không cộng gộp hay làm dịu bởi câu mở đầu thuận lợi trong cùng dòng."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent",
+          "text": "Câu văn tiếng Việt mạch lạc, chuẩn xác, dùng âm Hán Việt “bất nhất tâm” thay cho chữ Hán thô; không chứa mã quy tắc nội bộ, mã MDC, trích dẫn dòng J2 hay dấu vết bản sửa cũ."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.relationNoticeVi; definition.lineage.relationships",
+          "text": "Giải thích trung lập hai cách đọc (thay thế hoặc bổ sung) giữa biến thể Thiên Cơ bất lợi và câu mở đầu thuận lợi của dòng Thiên Lương mà không tự ý gộp nghĩa."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.cautionVi",
+          "text": "Đặt đúng giới hạn tham khảo theo sách cổ, không quy kết chắc chắn một cá nhân cụ thể sẽ phản bội hay có phẩm chất xấu."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; unresolved",
+          "text": "Ghi đúng xuất xứ Toàn Thư bản chép iztro quyển 2 (mục Nô Bộc, dòng Thiên Lương) và câu công bố nguồn chưa đối chiếu bản khắc gốc; không nêu từ ngữ bản quyền và giữ UNRESOLVED cho cả hai trạng thái."
+        }
+      ]
+    }
+  },
+  "summary": "Đạt cả 7 chiều rubric. Bản sửa V3-QA-392 thay chữ Hán thô bằng cụm Hán Việt “bất nhất tâm” chính xác, bảo toàn đầy đủ điều kiện đồng cung tại Nô Bộc, cực tính bất lợi và lưu ý quan hệ với câu mở đầu.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://366107dc-f11f-4517-977e-1a904fd97054 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=b764719707a2c410cb856959223be9613c206e7d8d83e4d631b812a42ab50014; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

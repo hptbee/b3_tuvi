@@ -1,0 +1,32 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:cu_mon:no_boc:1",
+  "starId": "v3u-UDI6Y3VfbW9uOm5vX2JvYzox",
+  "reviewedDigest": "13daed33942d46f1650e4643e906f5677e691669b503b4ab2caf070fb815bc6f",
+  "allegedDefect": "Released prose of P2:cu_mon:no_boc:1 violates V3 prose-hygiene rules INTERNAL_CODE and SOURCE_LINE_CITATION across publicContent.exclusionVi ('EX-1', 'CO-1', 'J2:722', 'J2:717', 'J2:727-735'), publicContent.sourceExplanationVi ('J2:722'), publicContent.relationNoticeVi ('J2:717'), and publicContent.attributionVi ('J2:722', 'J2:717', 'J2:727-735').",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.exclusionVi exposes internal convention codes 'EX-1' and 'CO-1' to public readers, violating V3 prose-hygiene rule INTERNAL_CODE (P7A-T004B).",
+      "evidence": "publicContent.exclusionVi contains 'nhưng theo quy ước EX-1, hai vế cuối của mục đồng cung Thiên Đồng...' and 'thứ ba, quy ước CO-1 giữ trạng thái chưa phân giải...'.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    },
+    {
+      "defect": "publicContent.exclusionVi, publicContent.sourceExplanationVi, publicContent.relationNoticeVi, and publicContent.attributionVi expose internal source-line citations, violating V3 prose-hygiene rule SOURCE_LINE_CITATION (P7A-T004B).",
+      "evidence": "publicContent.exclusionVi cites 'J2:722', 'J2:717', and 'J2:727-735'; publicContent.sourceExplanationVi cites 'J2:722'; publicContent.relationNoticeVi cites 'J2:717'; publicContent.attributionVi cites 'J2:722', 'J2:717', and 'J2:727-735'.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction replacing internal codes ('EX-1', 'CO-1') and all 'J2:NNN' line citations in editorial.exclusionVi, editorial.sourceExplanationVi, editorial.relationNoticeVi, and editorial.attributionVi with clean Vietnamese chapter/entry descriptions while preserving the Cự Môn + Thiên Đồng co-host precondition at Nô Bộc, six-malefic/supporting-star and opposite/tam hợp disclosures, textual-corruption disclosure ('Thiên Đồng thiên nhất tâm'), classical meaning ('Thiên Đồng đồng mạt niên chiêu đắc'), and mixed polarity, with zero raw Han, J2:NNN locators, internal codes, MDC-* tokens, or stale revision meta.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "3e0742ff-7bf3-4dca-9279-ae97e05e8a9f"
+  },
+  "reviewedAt": "2026-12-27T10:05:00Z"
+}

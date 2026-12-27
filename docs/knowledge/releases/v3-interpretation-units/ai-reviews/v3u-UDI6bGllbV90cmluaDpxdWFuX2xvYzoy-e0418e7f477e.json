@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDpxdWFuX2xvYzoy",
+  "reviewedDigest": "e0418e7f477e7990609d831c6febefffa43d0f39f92f957c2e45319521af86e2",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T13:04:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Bám sát nguyên văn mục Liêm Trinh phần cung Quan Lộc trong Tử Vi Đẩu Số Toàn Thư quyển 2 (“Thất Sát đồng, quân lữ xuất thân”), giải thích đúng nghĩa chữ về xuất thân/khởi đầu từ quân ngũ mà không suy diễn ngoài nguồn.",
+          "locator": "paragraphs; sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Điều kiện áp dụng khớp chính xác với biểu thức mã hóa (Liêm Trinh đồng cung Thất Sát tại Quan Lộc, chỉ xuất hiện ở Sửu/Mùi); nêu rõ câu gốc không đặt điều kiện loại trừ và không tự gắn phần mở đầu nhập miếu hay độ sáng chưa quyết định.",
+          "locator": "conditionVi; exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Giữ đúng sắc thái trung tính (neutral) vì câu nguồn chỉ nêu nguồn gốc xuất thân quân lữ, không phán cát hay hung.",
+          "locator": "paragraphs; cautionVi; sourceExplanationVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Tiếng Việt tự nhiên, chuẩn xác, giữ thuật ngữ Hán-Việt rõ nghĩa; không còn chữ Hán thô, mã quy ước nội bộ, trích dẫn dòng J1/J2 hay siêu dữ liệu bản sửa cũ.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Trình bày trung lập câu hỏi còn mở về phạm vi áp dụng phần mở đầu nhập miếu và quan hệ song song không cộng trừ với mục đồng cung khác trong cùng phần Quan Lộc.",
+          "locator": "exclusionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Lưu ý phi tất định đầy đủ, không khuyên chọn nghề và không đưa dự đoán chắc chắn về nghề nghiệp hay đời sống cá nhân.",
+          "locator": "cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Ghi nguồn quyển 2 Toàn Thư chuẩn xác, có câu công bố bản chép chưa đối chiếu bản khắc gốc, không chứa từ ngữ bản quyền và giữ sourceAuthentication cùng rights ở trạng thái UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. P2:liem_trinh:quan_loc:2 diễn đạt trung thực câu “Thất Sát đồng, quân lữ xuất thân” với sắc thái trung tính, bảo toàn đầy đủ điều kiện đồng cung tại Quan Lộc, công bố rõ các khoảng trống quy ước và sạch hoàn toàn chữ Hán thô cũng như mã nội bộ.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://7d4ffa7c-473b-4856-9786-b2d35f3e825e (role=disjoint default-tier B3 editorial reviewer; parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=dbbd77ecf8b94402e3ec8e8cf3233918af9c3dbda18ef6c36a2f3c8401176048; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

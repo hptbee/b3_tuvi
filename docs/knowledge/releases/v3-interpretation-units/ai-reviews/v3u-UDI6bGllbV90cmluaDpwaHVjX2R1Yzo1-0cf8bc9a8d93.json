@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDpwaHVjX2R1Yzo1",
+  "reviewedDigest": "0cf8bc9a8d93b0e8bc1cb28d460fa3af25fc5af2c05a10acbf16a4e8fda6be83",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T13:04:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.paragraphs[0]; publicContent.relationNoticeVi; citations J2-797",
+          "text": "Chuyển dịch chuẩn xác mệnh đề Liêm Trinh đồng cung Phá Quân tại Phúc Đức là “bất thủ tĩnh, lao tâm phí lực” (không giữ được sự yên tĩnh, tốn nhiều tâm trí và sức lực) và tóm lược đúng cả hai vế của câu đuôi khi thêm Kình, Đà, Hỏa, Linh."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.sourceExplanationVi; definition.condition",
+          "text": "Giữ đúng điều kiện Liêm Trinh và Phá Quân cùng ở cung Phúc Đức, phân biệt rạch ròi với trường hợp Liêm Trinh đứng một mình hoặc đồng cung Thiên Tướng, Thiên Phủ."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.polarity; publicContent.paragraphs[0]; publicContent.relationNoticeVi",
+          "text": "Bảo toàn cực tính bất lợi (unfavourable) của vế “bất thủ tĩnh, lao tâm phí lực” và khẳng định rõ vế đuôi (nếu có tứ sát) không làm nhẹ lời luận này."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent",
+          "text": "Diễn đạt tiếng Việt chuẩn xác, mượt mà, dùng âm Hán Việt “bất thủ tĩnh, lao tâm phí lực” thay chữ Hán thô; không còn chữ Hán, mã nội bộ, mã MDC hay trích dẫn dòng J2."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.relationNoticeVi",
+          "text": "Nêu trung lập điểm chưa rõ trong nguyên văn về việc vế đuôi Kình Dương, Đà La, Hỏa Tinh, Linh Tinh (“lao khổ suốt đời, nhưng cuối đời như ý”) gắn riêng với vế Phá Quân hay gắn với toàn dòng Liêm Trinh."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.cautionVi",
+          "text": "Xác định rõ đây là nhận định truyền thống để tham khảo, không phải lời dự đoán tất định."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; unresolved",
+          "text": "Ghi nguồn Toàn Thư bản chép iztro quyển 2 (mục Phúc Đức, dòng Liêm Trinh) và lưu ý chưa đối chiếu bản khắc gốc đúng chuẩn; không chứa từ ngữ bản quyền và giữ UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Đạt cả 7 chiều rubric. Bản sửa V3-QA-397 thay chữ Hán thô bằng âm Hán Việt “bất thủ tĩnh, lao tâm phí lực” chuẩn xác, giữ nguyên điều kiện Liêm Trinh – Phá Quân đồng cung Phúc Đức, cực tính bất lợi và lưu ý phạm vi câu đuôi tứ sát.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://366107dc-f11f-4517-977e-1a904fd97054 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=8f77c20df898dd35ec227a3088f343de1f6e52b7522226974194693331f00f74; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:tue_pha:menh:1",
+  "starId": "v3u-UDI6dHVlX3BoYTptZW5oOjE",
+  "reviewedDigest": "d9cc764660cfa66361e585c22d73a9ccc3096e3506256c33f67f34a296a35294",
+  "allegedDefect": "Level-C derived fallback card P2:tue_pha:menh:1 exceeds the < 600-word (<= 599w) concise Level-C verbosity ceiling under MDC-LEVELC/2 (OD-SUP-FALLBACK-CLEANROOM-01) and P7A-T004B at 1023 total served words across publicContent.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "Total served prose word count of Level-C derived card P2:tue_pha:menh:1 (1023 words) exceeds the strict < 600-word (<= 599w) concise card ceiling due to duplicated Level-C derivation boilerplate and ring-disambiguation prose across served fields.",
+      "evidence": "Whitespace-delimited word count across all 8 served editorial fields = 1023 words (> 599w): paragraphs[0]=194w, paragraphs[1]=75w, paragraphs[2]=83w (paragraphs=352w), conditionVi=84w, exclusionVi=77w, cautionVi=112w, sourceExplanationVi=151w, relationNoticeVi=146w, attributionVi=43w, sourceDisclosureVi=58w; ring-disambiguation and Level-C absence disclaimers are repeated nearly verbatim across paragraphs[2], sourceExplanationVi, relationNoticeVi, cautionVi, and sourceDisclosureVi.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction re-authoring P2:tue_pha:menh:1 as a <= 599-word clean-room concise Level-C derived card, deduplicating boilerplate while preserving all preconditions (Tuế Phá tọa thủ cung Mệnh trên lá số gốc, an theo địa chi năm sinh xung chiếu Thái Tuế; phân biệt Đại Hao vòng Bác Sĩ và không mở rộng Tuế Phá lưu niên), classical unfavourable meaning from Tử Vi Đẩu Số Tân Biên mục 3.62 (hành Hỏa, ngang ngược, phá tán, hao sứt, răng xấu/đau gắn Mệnh/Thân), verbatim palace/governance notices, and unfavourable polarity; ensure zero raw Han, J2:NNN, internal codes, MDC-*, or stale revision meta.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "37a6fa58-eb20-4d15-8cde-903e28dbc32f"
+  },
+  "reviewedAt": "2026-12-27T10:05:00Z"
+}

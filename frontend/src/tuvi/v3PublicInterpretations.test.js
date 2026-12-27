@@ -30,7 +30,11 @@ it('rejects incomplete conditions/cautions, private fields, malformed states/ide
  const prose=payload();for(const field of publicTextFields)prose.interpretations[0][field]=field==='paragraphs'?['Theo sách cổ, cát/hung và “phúc mỏng” giữ nguyên sắc thái.']:'Theo sách cổ, cát/hung và “phúc mỏng” giữ nguyên sắc thái.';
  expect(normalizeV3PublicInterpretations(prose,selection).status).toBe('available');
  const adoptedDisclosure=payload();adoptedDisclosure.interpretations[0].cautionVi='Chỉ hiển thị sau khi các quyết định (MDC-P2SETS/1, MDC-D3/1, MDC-P2BR/1.) có hiệu lực.';
- expect(normalizeV3PublicInterpretations(adoptedDisclosure,selection).status).toBe('available');
+ expect(normalizeV3PublicInterpretations(adoptedDisclosure,selection).status).toBe('invalid_response');
+ for(const mdcToken of ['MDC-P2SETS/1','MDC-D3/1','MDC-P2BR/1']){
+  const d=payload();d.interpretations[0].cautionVi=`Theo quy ước ${mdcToken} đã thông qua.`;
+  expect(normalizeV3PublicInterpretations(d,selection).status,mdcToken).toBe('invalid_response');
+ }
  let read=false;const bad=payload();Object.defineProperty(bad.interpretations[0],'conditionVi',{enumerable:true,get(){read=true;return 'leak';}});expect(normalizeV3PublicInterpretations(bad,selection).status).toBe('invalid_response');expect(read).toBe(false);
 });
 it('client sends selected birth inputs as POST only with no-store/omit and enforces response size',async()=>{

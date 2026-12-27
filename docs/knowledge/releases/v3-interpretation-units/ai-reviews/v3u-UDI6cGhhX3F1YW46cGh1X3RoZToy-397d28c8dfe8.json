@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6cGhhX3F1YW46cGh1X3RoZToy",
+  "reviewedDigest": "397d28c8dfe8378cf533575dc1a061dff829bf1fd00f4b51282acf34b13fd35b",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T13:04:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi; citations J2-591",
+          "text": "Phản ánh sát mệnh đề Vũ Khúc đồng cung Phá Quân tại Phu Thê thì “khắc tam” (hình khắc đến ba lần trong đường vợ chồng), đồng thời ghi nhận trung thực rằng sách không giải thích cụ thể “ba lần” là gì."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; definition.condition",
+          "text": "Khớp chính xác điều kiện Phá Quân và Vũ Khúc cùng ở cung Phu Thê, tách biệt rõ với câu mở đầu và các biến thể đồng cung Liêm Trinh hoặc Tử Vi."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.polarity; publicContent.paragraphs[0]",
+          "text": "Giữ nguyên cực tính bất lợi (unfavourable) và thuật ngữ hình khắc nặng “khắc tam” trong cung Phu Thê theo đúng chính sách OD-INTERP-02, không làm nhẹ hay né tránh chủ đề hôn nhân/gia đạo."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent",
+          "text": "Tiếng Việt tự nhiên, giải thích gọn rõ âm Hán Việt “khắc tam” và chữ “đồng”; không còn chữ Hán thô, không có mã quy tắc nội bộ, mã MDC hay trích dẫn dòng J2."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.paragraphs[0]; publicContent.relationNoticeVi",
+          "text": "Nêu rõ khoảng trống ngữ nghĩa của cụm “ba lần” trong cổ văn và điểm chưa xác định về việc có đọc kèm câu mở đầu dòng Phá Quân khi hai sao đồng cung hay không."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.cautionVi",
+          "text": "Đóng khung đúng là nhận định truyền thống, không dự đoán chắc chắn về số lần kết hôn hay hạnh phúc hôn nhân của người có lá số."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; unresolved",
+          "text": "Ghi nguồn Toàn Thư bản chép iztro quyển 2 (mục Phu Thê, dòng Phá Quân) và lưu ý nguồn chưa đối chiếu bản khắc gốc đầy đủ; không có từ ngữ bản quyền và giữ UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Đạt cả 7 chiều rubric. Bản sửa V3-QA-395 thay chữ Hán thô bằng âm Hán Việt “khắc tam” chuẩn xác, giữ nguyên điều kiện Phá Quân – Vũ Khúc đồng cung Phu Thê, cực tính bất lợi về hình khắc vợ chồng và lưu ý phạm vi câu mở đầu.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://366107dc-f11f-4517-977e-1a904fd97054 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=676e425fe3196d208418498882a4e8a3d3141fb4224217eb7a741388a28a75da; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

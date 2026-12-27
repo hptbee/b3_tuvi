@@ -106,8 +106,8 @@ export function buildAll() {
     }
     const liemToken = tokenOf('M3:menh:liem_trinh:09');
     const liemRec = releasedEval.find((r) => r.starId === liemToken);
-    if (!liemRec || liemRec.contentDigest !== THAT_SAT_19_ISOLATED_SUCCESSOR_PINS.expectedDigests.liemTrinh09BaseContentDigest
-        || !historicalReleased.some((record) => record.candidateId === liemToken && record.contentDigest === liemRec.contentDigest)) {
+    if (!liemRec || !THAT_SAT_19_ISOLATED_SUCCESSOR_PINS.expectedDigests.liemTrinh09AllowedContentDigests.includes(liemRec.contentDigest)
+        || !historicalReleased.some((record) => record.candidateId === liemToken && record.contentDigest === THAT_SAT_19_ISOLATED_SUCCESSOR_PINS.expectedDigests.liemTrinh09BaseContentDigest)) {
         throw new Error('M3:menh:liem_trinh:09 released digest drifted');
     }
     const ts19Token = tokenOf('M3:menh:that_sat:19');

@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDpsaWVtX3RyaW5oOjA5",
+  "reviewedDigest": "4a3873704c67807dd0e6ffa0b0adf192bed38f8af3b1cde4f7dca55b07ccdc08",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T13:04:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.paragraphs[0]; publicContent.relationNoticeVi; citations J2-219..J2-232, J2-312, J2-367, J2-370",
+          "text": "Phiên âm Hán Việt “lục Bính sinh nhân Mệnh tọa Tý Ngọ Mão Dậu, hoạnh phát hoạnh phá bất nại cửu” và dịch nghĩa sát từng vế; phần đối chiếu ngữ cảnh mục Liêm Trinh, Thiên Tướng và Phá Quân phản ánh trung thực toàn bộ câu văn xuôi, bảng cung và phú nam/nữ mệnh đã trích dẫn."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; definition.condition; definition.lineage.relationSuccessors",
+          "text": "Giữ nguyên đủ ba điều kiện (Liêm Trinh thủ Mệnh; Mệnh tại Tý, Ngọ, Mão hoặc Dậu; tuổi thiên can Bính) và giải thích rõ cơ chế tranh chấp tại Tý/Ngọ (nơi Thiên Tướng luôn đồng cung) khiến lời luận chỉ hiển thị trên lá số Mệnh tại Mão hoặc Dậu."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.polarity; publicContent.paragraphs[0]; publicContent.relationNoticeVi",
+          "text": "Bảo toàn cả hai vế “hoạnh phát” và “hoạnh phá bất nại cửu” dưới nhãn hỗn hợp (mixed) có giải thích rõ, đồng thời giữ nguyên cường độ các lời luận cát/hung nặng trong ngữ cảnh mục Liêm Trinh theo đúng OD-INTERP-02."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent",
+          "text": "Diễn đạt tiếng Việt chuẩn xác, phân biệt rõ “thân mệnh” (cung Thân hoặc cung Mệnh) với địa chi Thân và phiên âm chuẩn “yêu túc tai tàn nan thoát ách”; hoàn toàn sạch chữ Hán thô, mã nội bộ, mã MDC và số dòng J2."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.relationNoticeVi",
+          "text": "Trình bày trung lập tranh chấp phạm vi câu “Thiên Tướng cùng cung hóa được cái ác” tại Tý/Ngọ, sự tương đồng với dòng Phá Quân tại Mão/Dậu và sự khác chiều giữa văn xuôi với bài phú nam mệnh về tính cách."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.cautionVi; publicContent.relationNoticeVi",
+          "text": "Ghi rõ nguồn không xác định lĩnh vực, mức độ hay thời điểm phát/phá; mọi mệnh đề nặng về tật ách, thọ mệnh hay gia đạo trong ngữ cảnh đều được đóng khung theo lời sách cổ/bài phú, không dự đoán tất định cho người đọc."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; unresolved",
+          "text": "Ghi nguồn Tử Vi Đẩu Số Toàn Thư bản chép điện tử (iztro) quyển 2 mục Liêm Trinh đầy đủ kèm câu công bố chưa đối chiếu bản khắc gốc; không chứa từ ngữ bản quyền và giữ UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Đạt cả 7 chiều rubric. Bản sửa V3-QA-394 chuyển toàn bộ chữ Hán thô sang âm Hán Việt và giải nghĩa rõ ràng, bảo toàn trọn vẹn bộ ba điều kiện can Bính – tứ chính, cơ chế tranh chấp tại Tý/Ngọ, cực tính hỗn hợp và toàn bộ ngữ cảnh mục Liêm Trinh tại Mệnh.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://366107dc-f11f-4517-977e-1a904fd97054 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=52c12e72547c405c316a9487e6dbea855e78857eb140e35c47f843e2910d5d74; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

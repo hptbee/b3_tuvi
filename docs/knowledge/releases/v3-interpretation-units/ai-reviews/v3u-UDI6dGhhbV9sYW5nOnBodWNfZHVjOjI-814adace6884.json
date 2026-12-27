@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjI",
+  "reviewedDigest": "814adace6884ac1cdf3185d934fdb23648351ff1c268bb036c9fc43309691bcd",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T13:04:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi; citations J2-800",
+          "text": "Diễn đạt chuẩn xác mệnh đề “phúc bạc” (phúc mỏng) khi Tham Lang đồng cung Liêm Trinh tại Phúc Đức theo dòng Tham Lang quyển 2; không thêm thắt ngoài nguồn và không chép nguyên văn chữ Hán dài."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; definition.condition",
+          "text": "Bảo toàn đầy đủ điều kiện Tham Lang và Liêm Trinh đồng cung tại Phúc Đức (star_present + same_palace), ghi rõ không có điều kiện loại trừ, độ sáng, tuổi, giới tính hay Tứ Hóa."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.polarity; publicContent.paragraphs[0]; publicContent.sourceExplanationVi",
+          "text": "Giữ nguyên cực tính bất lợi (unfavourable) và mức độ “phúc mỏng” của cụm từ Hán Việt “phúc bạc”, không làm nhẹ hay né tránh."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent",
+          "text": "Tiếng Việt tự nhiên, rõ nghĩa, thuật ngữ Hán Việt “phúc bạc” đi kèm giải nghĩa “phúc mỏng”; không còn chữ Hán thô, không có mã quy tắc nội bộ, mã MDC hay trích dẫn số dòng J2."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.relationNoticeVi; definition.lineage.relations",
+          "text": "Trình bày trung lập điểm chưa thống nhất giữa cách đọc thay thế và cách đọc bổ sung/cùng chiều đối với câu mở đầu dòng Tham Lang mà không rò rỉ mã quy ước nội bộ hay trích văn bản đơn vị chưa công bố."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.cautionVi",
+          "text": "Khung diễn giải truyền thống rõ ràng, không khẳng định tất định về phúc phận cá nhân, không có dự đoán y tế, thọ mệnh hay sinh nở."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; unresolved",
+          "text": "Ghi nguồn Tử Vi Đẩu Số Toàn Thư (bản chép iztro quyển 2, mục Phúc Đức, dòng Tham Lang) và câu lưu ý chưa đối chiếu bản khắc gốc đúng quy định; không chứa từ ngữ bản quyền và giữ nguyên trạng thái UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Đạt cả 7 chiều rubric. Bản sửa V3-QA-391 chuyển cụm chữ Hán thô sang âm Hán Việt “phúc bạc” (phúc mỏng) tự nhiên, giữ nguyên điều kiện Tham Lang – Liêm Trinh đồng cung Phúc Đức, cực tính bất lợi và lưu ý phạm vi câu mở đầu.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://366107dc-f11f-4517-977e-1a904fd97054 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=b3438e7630241329d977d2e2b24c2143e96d9670a0c6cd73e39515612a03e2b6; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

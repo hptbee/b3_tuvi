@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1YzpodXluaF9kZTox",
+  "reviewedDigest": "6fd0cc0657a54145db34f1e9278b85edafbcbb6b2df782cd6a8e13415a24bda1",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T13:04:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs dẫn và dịch sát nghĩa câu “Thiên Tướng đồng nhị nhân” ở mục Vũ Khúc phần cung Huynh Đệ (có hai anh chị em). exclusionVi, sourceExplanationVi và relationNoticeVi phản ánh trung thực câu mở đầu tùy độ sáng, vế hội Xương Khúc Tả Hữu, hai vế cuối “kiến Dương Đà Hỏa Linh Không Kiếp cô đơn” của mục Vũ Khúc và Thiên Tướng, cùng câu đối ứng “Vũ Khúc đồng nhị nhân” ở mục Thiên Tướng.",
+          "locator": "publicContent.paragraphs; publicContent.exclusionVi; publicContent.sourceExplanationVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi khớp chính xác với definition.condition (Vũ Khúc đồng cung Thiên Tướng tại Huynh Đệ, chỉ đồng cung ở Dần hoặc Thân, không gán thêm độ sáng hay chi cung). exclusionVi diễn đạt đầy đủ ba nhánh loại trừ trong AST (sáu sát tinh tại chính cung theo chữ “kiến”, sáu sát tinh ở đối cung chưa phân giải, năm phụ tinh Văn Xương/Văn Khúc/Tả Phù/Hữu Bật/Lộc Tồn tại bản cung chưa phân giải) cùng thuyết minh không xét tam hợp và cách đọc tam phương tứ chính.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; definition.condition; definition.exclusion"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Bảo toàn cực tính trung tính (neutral) của vế đếm số anh chị em và giữ nguyên sắc thái các vế bất lợi trong văn cảnh liên quan (“bất hợp”, “hãm cung gia sát chỉ nhất nhân”, “kiến Dương Đà Hỏa Linh Không Kiếp cô đơn”) không làm nhẹ nghĩa.",
+          "locator": "publicContent.polarity; publicContent.exclusionVi; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Tiếng Việt tự nhiên, chuẩn xác, thay thế hoàn chỉnh mã KONG-B trước đây bằng diễn giải rõ nghĩa “xét thêm Tuần Không / Triệt Lộ”; không có chữ Hán thô, mã MDC-*/N, mã quy ước nội bộ (EX-1, CO-1, P2-KIAN, P2-KONG, KONG-B), mã dòng J2:NNN hay siêu dữ liệu bản sửa.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Công bố minh bạch và trung lập các quy ước đang áp dụng cùng phương án thay thế (cách hiểu chữ “kiến” tại chính cung, tách biệt vế cuối mục, Địa Không – Địa Kiếp so với Tuần Không / Triệt Lộ, đối cung, phụ tinh đồng cung, tam hợp so với tam phương tứ chính) cũng như các vế tùy độ sáng không gộp vào điều kiện.",
+          "locator": "publicContent.exclusionVi; publicContent.sourceExplanationVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi nêu rõ đây là con số truyền thống của sách cổ về cung Huynh Đệ, không phải khẳng định tất định về số anh chị em thực tế; không có nhận định vượt ngoài nguồn.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi dẫn đúng Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Huynh Đệ, mục Vũ Khúc, mục Thiên Tướng và các mục phụ tinh liên quan); sourceDisclosureVi đúng nguyên văn câu chuẩn; không có từ ngữ bản quyền/quyền sử dụng; sourceAuthentication và rights giữ nguyên UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Chấp thuận (approved). Bản sửa hậu phát hành r2 (V3-QA-408) của P2:vu_khuc:huynh_de:1 đã làm sạch hoàn toàn mã nội bộ và mã dòng nguồn, diễn đạt tường minh phương án Tuần Không / Triệt Lộ bằng tiếng Việt, bảo toàn trọn vẹn tiền đề, cực tính và nghĩa cổ văn.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://de20ab03-0921-4e6a-8f84-b53c28ea3c56 (role=independent-editorial-reviewer; parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundlePath=.b3/ai-review/v3/v3u-UDI6dnVfa2h1YzpodXluaF9kZTox.json; bundleLfSha256=3eacd8443c3134179ae931386002275a91e751618b4449a049d4986fc11bb3e9; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

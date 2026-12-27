@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thai_duong:phu_mau:1",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpwaHVfbWF1OjE",
+  "reviewedDigest": "cfdc19064cb55a09c894875ed0201c7652ad11f2b0fd8714d702268f564a1a77",
+  "allegedDefect": "Released prose of P2:thai_duong:phu_mau:1 violates V3 prose-hygiene rule SOURCE_LINE_CITATION ('J2:823', 'J2:836-840', 'J2:845', 'J2:841-844', 'J2:841', 'J2:843', 'J2:822', 'J2:830', 'J2:833', 'J2:818', 'J2:822-823', 'J2:836-845' across publicContent.exclusionVi, publicContent.sourceExplanationVi, publicContent.relationNoticeVi, and publicContent.attributionVi, alongside internal option label 'KONG-B' in publicContent.conditionVi).",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.exclusionVi, publicContent.sourceExplanationVi, publicContent.relationNoticeVi, and publicContent.attributionVi expose raw source line-locator tokens (rule SOURCE_LINE_CITATION).",
+      "evidence": "SOURCE_LINE_CITATION hits: publicContent.exclusionVi ['J2:823', 'J2:836-840', 'J2:845', 'J2:841-844', 'J2:841', 'J2:843']; publicContent.sourceExplanationVi ['J2:823', 'J2:822']; publicContent.relationNoticeVi ['J2:830', 'J2:823', 'J2:833']; publicContent.attributionVi ['J2:818', 'J2:822-823', 'J2:830', 'J2:833', 'J2:836-845'] (plus internal option tag 'KONG-B' in publicContent.conditionVi).",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction replacing all J2:NNN line locators across exclusionVi, sourceExplanationVi, relationNoticeVi, and attributionVi (and internal option tag 'KONG-B' in conditionVi) with natural Vietnamese section/star-entry wording while preserving all preconditions in conditionVi (Thái Dương đồng cung Cự Môn tại Phụ Mẫu ở Dần/Thân có ít nhất một sao trong Tứ Sát hoặc Địa Không, Địa Kiếp tại chính cung), supporting-star UNRESOLVED disclosure, Phụ Mẫu opening notice, classical early-affliction meaning, and unfavourable polarity; ensure zero raw Han, J2:NNN, internal codes, MDC-*, or stale revision meta.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "37a6fa58-eb20-4d15-8cde-903e28dbc32f"
+  },
+  "reviewedAt": "2026-12-27T10:05:00Z"
+}

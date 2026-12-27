@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thai_duong:dien_trach:1",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpkaWVuX3RyYWNoOjE",
+  "reviewedDigest": "e14de7f6132097ffdd1a31e9cad7de69c787f774fb21258753aafbbc3605a9ba",
+  "allegedDefect": "Released prose of P2:thai_duong:dien_trach:1 violates V3 prose-hygiene rule SOURCE_LINE_CITATION ('J2:768', 'J2:776', 'J2:780-783', 'J2:780-787' across publicContent.conditionVi, publicContent.exclusionVi, publicContent.sourceExplanationVi, publicContent.relationNoticeVi, and publicContent.attributionVi, alongside internal option label 'KONG-B' in publicContent.exclusionVi).",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.conditionVi, publicContent.exclusionVi, publicContent.sourceExplanationVi, publicContent.relationNoticeVi, and publicContent.attributionVi expose raw source line-locator tokens (rule SOURCE_LINE_CITATION).",
+      "evidence": "SOURCE_LINE_CITATION hits: publicContent.conditionVi ['J2:768']; publicContent.exclusionVi ['J2:768', 'J2:776', 'J2:780-783', 'J2:780-787'] (plus internal option label 'KONG-B'); publicContent.sourceExplanationVi ['J2:768']; publicContent.relationNoticeVi ['J2:776']; publicContent.attributionVi ['J2:768', 'J2:776', 'J2:780-783'].",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction replacing all J2:NNN line locators (and internal option tag 'KONG-B') across conditionVi, exclusionVi, sourceExplanationVi, relationNoticeVi, and attributionVi with plain reader-facing Vietnamese section/entry descriptions while preserving every precondition token in conditionVi (Thái Dương đồng cung Cự Môn tại cung Điền Trạch nằm đúng tại cung Dần, tách biệt trường hợp cung Thân), opposite/tam hợp/supporting-star disclosures, classical estate-prosperity meaning, and favourable polarity; ensure zero raw Han, J2:NNN, internal codes, MDC-*, or stale revision meta.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "37a6fa58-eb20-4d15-8cde-903e28dbc32f"
+  },
+  "reviewedAt": "2026-12-27T10:05:00Z"
+}

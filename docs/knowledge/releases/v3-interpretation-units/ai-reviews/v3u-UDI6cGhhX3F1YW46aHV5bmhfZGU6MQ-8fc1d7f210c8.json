@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6cGhhX3F1YW46aHV5bmhfZGU6MQ",
+  "reviewedDigest": "8fc1d7f210c8ff5875303fe8009f1ef145ba8d3e1b082c8b9219b34d028ef028",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T13:04:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs trích dẫn và dịch đúng nguyên văn câu đồng cung “Tử Vi đồng nhị nhân” ở mục Phá Quân phần cung Huynh Đệ (có hai anh chị em). exclusionVi, sourceExplanationVi và relationNoticeVi dẫn chính xác câu mở đầu tùy độ sáng, vế hội Xương Khúc Tả Hữu, hai vế sát tinh cuối mục Phá Quân (“Dương Đà Hỏa Linh Không Kiếp cô đơn”) và mục Tử Vi (“gia Dương Đà Hỏa Linh Không Kiếp khắc hại hữu tắc khiếm hòa”), cũng như sự tồn tại câu đồng cung riêng ở mục Tử Vi.",
+          "locator": "publicContent.paragraphs; publicContent.exclusionVi; publicContent.sourceExplanationVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi khớp hoàn toàn với definition.condition (Phá Quân và Tử Vi đồng cung tại Huynh Đệ, cấu trúc an sao ở Sửu/Mùi, không thêm lá độ sáng hay chi cung). exclusionVi bảo toàn đầy đủ cả ba nhánh loại trừ trong AST (sáu sát tinh tại bản cung Huynh Đệ, sáu sát tinh ở cung đối diện chưa phân giải, năm phụ tinh Văn Xương/Văn Khúc/Tả Phù/Hữu Bật/Lộc Tồn tại Huynh Đệ chưa phân giải) và thuyết minh phạm vi tam hợp không xét so với tam phương tứ chính, không làm rơi bất kỳ tiền đề nào.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; definition.condition; definition.exclusion"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Giữ đúng cực tính trung tính (neutral) của lời luận số anh chị em ở vế chính, đồng thời bảo toàn nguyên vẹn cường độ các vế bất lợi (“cô đơn”, “hãm địa gia sát cô đơn”, “khắc hại hữu tắc khiếm hòa”) không làm dịu hay né tránh theo OD-INTERP-02.",
+          "locator": "publicContent.polarity; publicContent.paragraphs; publicContent.exclusionVi; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Văn phong tiếng Việt và thuật ngữ Hán-Việt chuẩn xác, mạch lạc; hoàn toàn sạch chữ Hán thô, không còn mã hợp đồng MDC-*/N, mã quy ước nội bộ (EX-1, CO-1, P2-KONG, KONG-B...), mã dòng J2:NNN hay ghi chú lịch sử bản sửa.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Trình bày khách quan mọi quy ước và phương án thay thế bằng tiếng Việt phổ thông dễ hiểu (cấp từng vế so với loại trừ sát tinh, cặp Địa Không – Địa Kiếp so với cách đọc Không Vong là Tuần Không / Triệt Lộ Không Vong, chính cung so với đối cung, trình bày song song phụ tinh, phạm vi tam hợp so với tam phương tứ chính) và nêu rõ câu tương ứng ở mục Tử Vi chưa phát hành riêng mà không trích lộ văn bản chưa công bố.",
+          "locator": "publicContent.exclusionVi; publicContent.sourceExplanationVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi đóng khung rõ con số hai anh chị em là lời luận truyền thống của sách cổ, không phải khẳng định chắc chắn về gia đình thực tế của người đọc; không có suy diễn ngoài nguồn hay dự đoán cá nhân tất định (Rule G).",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi ghi nhận đúng Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Huynh Đệ, mục Phá Quân, mục Tử Vi và các mục phụ tinh liên quan) không kèm mã dòng nội bộ; sourceDisclosureVi giữ nguyên văn câu công bố chuẩn; không chứa từ ngữ bản quyền/quyền sử dụng và giữ sourceAuthentication cùng rights ở trạng thái UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Chấp thuận (approved). Bản sửa hậu phát hành r3 (V3-QA-407) của P2:pha_quan:huynh_de:1 đã loại bỏ triệt để toàn bộ mã quy ước nội bộ và mã dòng nguồn khỏi văn bản phục vụ người đọc, đồng thời giữ nguyên mọi điều kiện áp dụng, nhánh loại trừ, cực tính cổ văn và lưu ý phạm vi.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://de20ab03-0921-4e6a-8f84-b53c28ea3c56 (role=independent-editorial-reviewer; parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundlePath=.b3/ai-review/v3/v3u-UDI6cGhhX3F1YW46aHV5bmhfZGU6MQ.json; bundleLfSha256=169fe9d4db416e23e2164765c6ecfd3e73b17d250bd9a7164e483374a394d791; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:liem_trinh:phuc_duc:5",
+  "starId": "v3u-UDI6bGllbV90cmluaDpwaHVjX2R1Yzo1",
+  "reviewedDigest": "cc7f68a9fa88c70f24ef762074f0f3c012adf6bd5e7e970794c3f783dbfec7c2",
+  "allegedDefect": "Released unit P2:liem_trinh:phuc_duc:5 (digest cc7f68a9fa88c70f24ef762074f0f3c012adf6bd5e7e970794c3f783dbfec7c2) triggers prose-hygiene rule RAW_HAN in publicContent.paragraphs[0] via raw Han tokens '不守靜，勞心費力' ('不', '守', '靜', '勞', '心', '費', '力').",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.paragraphs[0] contains raw Han parenthetical clause '不守靜，勞心費力' ('不', '守', '靜', '勞', '心', '費', '力'), violating V3 reader-facing prose-hygiene rule RAW_HAN (P7A-T004A/B).",
+      "evidence": "publicContent.paragraphs[0] reads: 'Toàn Thư ghi ở cung Phúc Đức: Liêm Trinh đồng cung Phá Quân thì “bất thủ tĩnh, lao tâm phí lực” (不守靜，勞心費力), tức không giữ được sự yên tĩnh, tốn nhiều tâm trí và sức lực.'; check-v3-prose-hygiene.mjs flags rule RAW_HAN on paragraphs[0].",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction revision removing the raw Han parenthetical '(不守靜，勞心費力)' (including the fullwidth comma) from editorial.paragraphs[0] while keeping the Sino-Vietnamese gloss 'bất thủ tĩnh, lao tâm phí lực' and its Vietnamese explanation, preserving all preconditions, classical meaning, and unfavourable polarity, with zero raw Han, source-line citations, internal codes, MDC identifiers, or stale revision metadata.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "a90d70b7-65f4-4e8d-acab-bbc75c621ecd"
+  },
+  "reviewedAt": "2026-12-27T10:05:00Z"
+}

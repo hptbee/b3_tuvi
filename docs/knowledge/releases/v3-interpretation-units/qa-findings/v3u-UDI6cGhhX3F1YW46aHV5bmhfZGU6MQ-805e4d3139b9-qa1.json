@@ -1,0 +1,32 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:pha_quan:huynh_de:1",
+  "starId": "v3u-UDI6cGhhX3F1YW46aHV5bmhfZGU6MQ",
+  "reviewedDigest": "805e4d3139b98eb47254b48b9b1732241f54ae7fb340ef0e0c1fbec8333961b5",
+  "allegedDefect": "Released prose of P2:pha_quan:huynh_de:1 fails V3 prose hygiene rules INTERNAL_CODE (tokens EX-1, CO-1 in publicContent.exclusionVi) and SOURCE_LINE_CITATION (tokens J2:567, J2:554, J2:568-574 across publicContent.exclusionVi, publicContent.sourceExplanationVi, publicContent.relationNoticeVi, and publicContent.attributionVi).",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.exclusionVi exposes internal project rule codes (INTERNAL_CODE: EX-1, CO-1, alongside internal convention tags P2-KONG, KONG-B) to end-user readers.",
+      "evidence": "publicContent.exclusionVi contains exact tokens 'EX-1' and 'CO-1' ('theo quy ước EX-1', 'quy ước CO-1') plus internal tags 'P2-KONG' and 'KONG-B'.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    },
+    {
+      "defect": "publicContent.exclusionVi, publicContent.sourceExplanationVi, publicContent.relationNoticeVi, and publicContent.attributionVi expose internal source line citations (SOURCE_LINE_CITATION: J2:567, J2:554, J2:568-574) in served reader prose.",
+      "evidence": "publicContent.exclusionVi contains 'J2:567', 'J2:554', 'J2:568-574'; publicContent.sourceExplanationVi contains 'J2:567'; publicContent.relationNoticeVi contains 'J2:554'; publicContent.attributionVi contains 'J2:567', 'J2:554', 'J2:568-574'.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction replacing EX-1, CO-1 (and internal tags P2-KONG, KONG-B) and all J2:567, J2:554, J2:568-574 line-number tokens across exclusionVi, sourceExplanationVi, relationNoticeVi, and attributionVi with natural Vietnamese chapter/star-entry phrasing while preserving all preconditions, neutral polarity, classical meaning, and opposite-palace/tam hợp disclosures, with zero raw Han, J2:NNN, internal codes, MDC-*, or stale revision meta.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "d645a83c-5bca-45b7-bfd3-10f840d4ddd4"
+  },
+  "reviewedAt": "2026-12-27T10:05:00Z"
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:that_sat:quan_loc:2",
+  "starId": "v3u-UDI6dGhhdF9zYXQ6cXVhbl9sb2M6Mg",
+  "reviewedDigest": "d426f34311ecdaf13e5cb8ef521b1bbf65c5ddaa5430c8a3a9e71a219d8a6cdd",
+  "allegedDefect": "Released unit P2:that_sat:quan_loc:2 (digest d426f34311ecdaf13e5cb8ef521b1bbf65c5ddaa5430c8a3a9e71a219d8a6cdd) triggers prose-hygiene rule RAW_HAN in publicContent.sourceExplanationVi via raw Han tokens '廉貞', '同', '功名', and '顯達' ('廉', '貞', '同', '功', '名', '顯', '達').",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.sourceExplanationVi contains raw Han parenthetical tokens '廉貞', '同', '功名', and '顯達' ('廉', '貞', '同', '功', '名', '顯', '達'), violating V3 reader-facing prose-hygiene rule RAW_HAN (P7A-T004A/B).",
+      "evidence": "publicContent.sourceExplanationVi reads: 'Từng chữ của câu gốc: Liêm Trinh (廉貞) là chính tinh đồng cung; đồng (同) là cùng một cung; công danh (功名) là danh vị và sự nghiệp; hiển đạt (顯達) là vẻ vang, thành đạt.'; check-v3-prose-hygiene.mjs flags rule RAW_HAN on sourceExplanationVi.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction revision removing the raw Han parentheticals '(廉貞)', '(同)', '(功名)', and '(顯達)' from editorial.sourceExplanationVi while retaining the Vietnamese/Sino-Vietnamese term explanations and preserving all preconditions, opposite-palace and tam hợp non-evaluation disclosures, classical meaning, and favourable polarity, with zero raw Han, source-line citations, internal codes, MDC identifiers, or stale revision metadata.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "a90d70b7-65f4-4e8d-acab-bbc75c621ecd"
+  },
+  "reviewedAt": "2026-12-27T10:05:00Z"
+}

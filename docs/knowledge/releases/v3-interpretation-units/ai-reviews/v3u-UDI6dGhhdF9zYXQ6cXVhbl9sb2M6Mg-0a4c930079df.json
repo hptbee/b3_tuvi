@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhdF9zYXQ6cXVhbl9sb2M6Mg",
+  "reviewedDigest": "0a4c930079df2688d1943fafdcb0f1f8ae092fd541d1fd1f826915b75a1202f9",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T13:04:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi; citations J2-753, J2-756..J2-763",
+          "text": "Chuyển dịch chính xác mệnh đề “Liêm Trinh đồng, công danh hiển đạt” tại mục Thất Sát phần cung Quan Lộc, đồng thời tóm lược đúng nội dung các mục sao phụ liên quan trong cùng phần Quan Lộc."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; definition.condition; definition.exclusion",
+          "text": "Mô tả đầy đủ và khớp tuyệt đối với biểu thức mã hóa: điều kiện Thất Sát – Liêm Trinh đồng cung Quan Lộc (không xét độ sáng chính tinh), toàn bộ 6 nhánh loại trừ/chưa phân giải theo sao phụ tại bản cung, cùng hai lưu ý bắt buộc về phạm vi xung chiếu (cung đối diện) và hai cung tam hợp."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.polarity; publicContent.paragraphs[0]; publicContent.cautionVi",
+          "text": "Giữ nguyên cực tính cát lợi (favourable) và mức độ “công danh hiển đạt” (vẻ vang, thành đạt), không thổi phồng thành lời hứa chắc chắn về bậc quan hay ngành nghề cụ thể."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent",
+          "text": "Tiếng Việt rõ ràng, mạch lạc, giải thích từng thành tố Hán Việt (“đồng”, “công danh”, “hiển đạt”) tự nhiên; hoàn toàn không có chữ Hán thô, mã quy ước nội bộ (CO-1, R-GRADE...), mã MDC hay trích dẫn dòng J2."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.exclusionVi; publicContent.relationNoticeVi; definition.lineage.relations",
+          "text": "Công bố minh bạch quy ước nội bộ chưa thông qua về loại trừ theo sao phụ, khoảng trống bảng độ sáng sao phụ và tập “cát tinh”, phạm vi bản cung so với xung chiếu/tam hợp, và cách hiển thị riêng rẽ không cộng trừ điểm với mục Liêm Trinh – Thất Sát tương ứng."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.cautionVi",
+          "text": "Giới hạn rõ đây là lời bình cát lợi truyền thống, không phải dự báo hay bảo đảm thành tựu thực tế của người xem."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; unresolved",
+          "text": "Ghi nguồn Tử Vi Đẩu Số Toàn Thư quyển 2 (phần cung Quan Lộc, mục Thất Sát và các mục sao phụ cùng phần) kèm lưu ý chưa đối chiếu bản khắc gốc; không có từ ngữ bản quyền và giữ UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Đạt cả 7 chiều rubric. Bản sửa V3-QA-398 chuyển câu gốc sang âm Hán Việt “Liêm Trinh đồng, công danh hiển đạt” chuẩn xác, bảo toàn nguyên vẹn điều kiện đồng cung, toàn bộ nhánh loại trừ sao phụ tại Quan Lộc, các lưu ý phạm vi xung chiếu/tam hợp và cực tính cát lợi.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://366107dc-f11f-4517-977e-1a904fd97054 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=148ec2cafc03eae20b9bbcf66739fe578d3e676cdc9e12a95ec54be0330bab22; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -48,11 +48,12 @@ test('TT5 real engine casts match hand-positive/host-negative geometry and uncer
 
 test('TT5 is released on the recorded rejection path and every released digest is pinned', () => {
     assert.equal(inputs.revisionProblem, null);
-    assert.equal(record.contentDigest, '75d23744956f8d97735d914ff5da2a4cbc3f7038d643d66eb7889b5d52107db0');
+    assert.equal(record.contentDigest, '501e9ab578a25b877a2284af85456a6030f18a628ad46be3cf1f1dabe2b5ff06');
     const ledger = JSON.parse(inputs.aiLedger).entries.find(e => e.starId === TT_TOKEN);
     assert.deepEqual(ledger.aiVerification.map(d => [d.decision, d.profileId, d.reviewedDigest]), [
         ['rejected', 'claude-opus-editorial', '0059c1c1787ed516d746da7e3daf01f7994a9b544cf044a1c3f9a95566e30812'],
-        ['approved', 'claude-opus-editorial', record.contentDigest]]);
+        ['approved', 'claude-opus-editorial', '75d23744956f8d97735d914ff5da2a4cbc3f7038d643d66eb7889b5d52107db0'],
+        ['approved', 'carbon-high-editorial', record.contentDigest]]);
     const {artifact, evaluation} = deriveV3Release(inputs);
     assert.equal(artifact.candidates.find(c => c.candidateId === TT_TOKEN).publication, 'released');
     assert.deepEqual(evaluation.records.find(r => r.starId === TT_TOKEN).reasons, []);

@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fdHVvbmc6cXVhbl9sb2M6NQ",
+  "reviewedDigest": "501e9ab578a25b877a2284af85456a6030f18a628ad46be3cf1f1dabe2b5ff06",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T13:04:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi; citations J2-750-751",
+          "text": "Chuyển dịch trung thành mệnh đề Vũ Khúc đồng cung Thiên Tướng tại Quan Lộc là “chức vụ nơi biên di” (vùng biên viễn) và diễn giải trung thực phần đuôi “biếm trích” (giáng chức, đày đi) cùng cách gọi tắt “Không Kiếp”."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; definition.condition",
+          "text": "Giữ đúng điều kiện Thiên Tướng và Vũ Khúc đồng cung tại Quan Lộc, không áp cho trường hợp đứng riêng hay chỉ chiếu đến, đồng thời nêu rõ không kéo điều kiện “nhập miếu” của câu mở đầu sang biến thể này."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.polarity; publicContent.paragraphs[0]; publicContent.cautionVi",
+          "text": "Bảo toàn cực tính hỗn hợp (mixed): có chức vụ nhưng ở nơi biên viễn theo cách gọi cổ, không tô hồng thành đại phú đại quý và không che giấu vế bất lợi biếm trích ở cuối mục."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "publicContent.cautionVi; publicContent.sourceExplanationVi",
+          "text": "Văn bản còn giữ nhãn phân loại tiếng Anh “MIXED” kế thừa từ bản duyệt trước thay vì dịch hoàn toàn sang “hỗn hợp/pha trộn”, nhưng nghĩa vẫn rõ ràng và không phải mã quy tắc nội bộ bị cấm."
+        },
+        {
+          "severity": "INFO",
+          "locator": "publicContent",
+          "text": "Đã thay thế sạch chữ Hán thô bằng thuật ngữ Hán Việt chuẩn xác (“nhập miếu”, “biên di”, “biếm trích”, “Không Kiếp”); không có mã MDC, mã quy tắc nội bộ hay trích dẫn dòng J2."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.sourceExplanationVi; publicContent.relationNoticeVi",
+          "text": "Công bố minh bạch hai điểm còn bỏ ngỏ: danh tính sao cụ thể của cách gọi tắt “Không Kiếp” và phạm vi gắn kết của vế đuôi “biếm trích” khi có Kình, Đà, Hỏa, Linh, Không/Kiếp."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.paragraphs[0]; publicContent.cautionVi",
+          "text": "Đặt từ “biên di” đúng ngữ cảnh lịch sử trong sách cổ, không dùng để đánh giá cộng đồng hiện đại và không dự báo chắc chắn về nghề nghiệp hay nơi làm việc."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; unresolved",
+          "text": "Ghi nguồn Toàn Thư bản chép iztro quyển 2 (mục Quan Lộc, dòng Thiên Tướng) cùng câu lưu ý nguồn chưa đối chiếu bản khắc gốc; không có từ ngữ bản quyền và giữ UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Đạt cả 7 chiều rubric. Bản sửa V3-QA-393 loại bỏ hoàn toàn chữ Hán thô bằng các thuật ngữ Hán Việt chuẩn xác (“nhập miếu”, “Không Kiếp”, “biếm trích”), giữ nguyên điều kiện đồng cung, cực tính mixed và các lưu ý phạm vi đuôi bất lợi.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://366107dc-f11f-4517-977e-1a904fd97054 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=f577ca1a829bfbf3886b48f4eab91de3ff0ba6e1d6fa15e1fdfc30db31a3cfb2; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

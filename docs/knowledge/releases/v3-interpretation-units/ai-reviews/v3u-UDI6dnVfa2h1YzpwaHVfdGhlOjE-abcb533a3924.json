@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1YzpwaHVfdGhlOjE",
+  "reviewedDigest": "abcb533a3924863f8320cc59bab7847983c4762b7262cbab16559eb867ca65fc",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T13:04:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs trích dẫn và dịch thẳng, sát nghĩa câu “Thất Sát đồng khắc nhị tam thê” ở mục Vũ Khúc phần cung Phu Thê (hình khắc hai đến ba đời vợ). exclusionVi, sourceExplanationVi và relationNoticeVi dẫn chính xác toàn bộ phần mở đầu mục Vũ Khúc, vế gia tăng “gia Dương Đà Hỏa Linh Không Kiếp cánh khắc” và lời luận đối ứng ở mục Thất Sát (“Vũ Khúc đồng diệc khắc, hoặc trì thú miễn hình... gia Dương Đà Hỏa Linh Không Kiếp khắc tam thê”, ghi rõ câu riêng của Liêm Trinh nằm xen giữa).",
+          "locator": "publicContent.paragraphs; publicContent.exclusionVi; publicContent.sourceExplanationVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi khớp hoàn toàn với definition.condition (Vũ Khúc và Thất Sát đồng cung tại Phu Thê, chỉ đồng cung ở Mão hoặc Dậu, không thêm độ sáng hay chi cung). exclusionVi khớp chính xác cả hai nhánh loại trừ chưa phân giải trong AST (mười một phụ tinh có mục riêng ở Phu Thê đồng cung tại bản cung, và sáu sát tinh chỉ ở cung đối diện) cùng lưu ý không xét tam hợp, không làm rơi sót bất kỳ điều kiện nào.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; definition.condition; definition.exclusion"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Giữ nguyên cực tính bất lợi (unfavourable) và toàn bộ sức nặng cổ văn (“hình khắc hai đến ba đời vợ”, “cánh khắc”, “khắc tam thê”, “hung thú nhân thê khứ sản”) không hề làm nhẹ, che giấu hay uyển ngữ hóa theo đúng Rule A, Rule E và OD-INTERP-02.",
+          "locator": "publicContent.polarity; publicContent.paragraphs; publicContent.exclusionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Tiếng Việt chuẩn mực, rõ nghĩa, phiên âm Hán-Việt chính xác từng vế; hoàn toàn không có chữ Hán thô, mã MDC-*/N, mã quy ước nội bộ (CO-1, P2-KIAN, P2-KONG, KONG-B), mã dòng J2:NNN hay ghi chú hậu trường bản sửa.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Trình bày trung lập hai nhánh chưa phân giải cùng phương án thay thế (trình bày song song các câu phụ tinh Phu Thê; chỉ xét chính cung không xét đối cung; cặp Địa Không – Địa Kiếp so với cách đọc Không Vong là Tuần Không / Triệt Lộ Không Vong), phạm vi tam hợp so với tam phương tứ chính, và sự độc lập giữa mục Vũ Khúc với mục Thất Sát.",
+          "locator": "publicContent.exclusionVi; publicContent.sourceExplanationVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi đóng khung trung thực đây là lời luận bất lợi truyền thống để tra cứu cổ thư, tuyệt đối không phải khẳng định hay dự đoán chắc chắn về hôn nhân thực tế của người đọc (Rule G).",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi dẫn đúng Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phu Thê, mục Vũ Khúc, mục Thất Sát và các mục phụ tinh liên quan); sourceDisclosureVi khớp nguyên văn câu công bố chuẩn; không chứa từ ngữ bản quyền/quyền sử dụng; sourceAuthentication và rights giữ UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Chấp thuận (approved). Bản sửa hậu phát hành r3 (V3-QA-414) của P2:vu_khuc:phu_the:1 đã loại bỏ hoàn toàn mã nội bộ và mã dòng nguồn khỏi lời văn phục vụ người đọc, đồng thời bảo toàn nguyên vẹn tiền đề áp dụng, cực tính bất lợi của cổ văn và các thuyết minh phạm vi.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://de20ab03-0921-4e6a-8f84-b53c28ea3c56 (role=independent-editorial-reviewer; parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundlePath=.b3/ai-review/v3/v3u-UDI6dnVfa2h1YzpwaHVfdGhlOjE.json; bundleLfSha256=255dc6facbd702f86788409b2ac468d5c3bd195f4495fcab0e1828987398f9b8; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

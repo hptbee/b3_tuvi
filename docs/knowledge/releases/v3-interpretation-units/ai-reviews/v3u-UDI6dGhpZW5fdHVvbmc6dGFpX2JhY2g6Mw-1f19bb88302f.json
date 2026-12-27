@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Mw",
+  "reviewedDigest": "1f19bb88302f47cdc06b19a7241fde95c9c9a8459bc417926af8ffc558eef196",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T13:04:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Chuyển dịch chính xác vế “Tử Vi đồng tài khí hoành tiến” (tiền của đến nhiều và bất ngờ) cùng vế cuối mục Thiên Tướng và lời luận đối ứng ở mục Tử Vi (“Thiên Tướng đồng tài bạch súc tích”).",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Bảo toàn chính xác điều kiện Thiên Tướng đồng cung Tử Vi tại Tài Bạch (Thìn/Tuất), đầy đủ các nhánh loại trừ sát tinh, Đại/Tiểu Hao, Hóa Kỵ, các nhánh phụ tinh chưa phân giải, phương án phạm vi vế cuối mục và lưu ý cung đối diện - hai cung tam hợp.",
+          "locator": "conditionVi; exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Giữ nguyên cực tính cát lợi và sắc thái “hoành tiến”, đồng thời bảo toàn đầy đủ vế bất lợi “thành bại vô tích tụ” khi gặp sát tinh, Hao, Kỵ.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Tiếng Việt tự nhiên, chuẩn xác, giữ nguyên thuật ngữ cổ có nghĩa; không có chữ Hán thô, mã MDC, mã nội bộ, trích dẫn dòng J1/J2 hay siêu dữ liệu bản sửa cũ.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Ghi nhận trung lập hai cách hiểu về phạm vi vế cuối mục Thiên Tướng đối với câu cặp sao, cách hiểu thay thế của Hao và Kỵ, bất đồng Tứ Hóa can Canh, các nhánh phụ tinh chưa phân giải và câu đối ứng ở mục Tử Vi.",
+          "locator": "exclusionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Khẳng định rõ giới hạn diễn giải cổ văn, không dự đoán chắc chắn hay cam đoan tài sản thực tế của người xem.",
+          "locator": "cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Ghi nguồn Tử Vi Đẩu Số Toàn Thư quyển 2 (bản chép iztro) chuẩn xác, không chứa từ ngữ bản quyền và giữ sourceAuthentication cùng rights là UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. P2:thien_tuong:tai_bach:3 bảo toàn trọn vẹn nghĩa gốc “Tử Vi đồng tài khí hoành tiến”, điều kiện đồng cung tại Tài Bạch, toàn bộ điều kiện loại trừ và công bố Hao/Kỵ/tam phương, sạch hoàn toàn mã nội bộ và siêu dữ liệu bản sửa cũ.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://7d4ffa7c-473b-4856-9786-b2d35f3e825e (role=disjoint default-tier B3 editorial reviewer; parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=7a585595a238697a38beb420b8e563e205675d9536ab236047441e01eedb0943; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

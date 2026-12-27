@@ -1,0 +1,38 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thien_luong:tai_bach:1",
+  "starId": "v3u-UDI6dGhpZW5fbHVvbmc6dGFpX2JhY2g6MQ",
+  "reviewedDigest": "2a7f5ede5df2931c3c5606017178e5a403549cfbbc36d1701b886d147c3e05ed",
+  "allegedDefect": "Released prose of P2:thien_luong:tai_bach:1 violates V3 prose-hygiene rules INTERNAL_MDC, INTERNAL_CODE, and SOURCE_LINE_CITATION across publicContent.conditionVi ('MDC-P2BR/1', 'SCOPE-1'), publicContent.exclusionVi ('EX-1', 'D-04', 'CO-1', 'J2:649', 'J2:650', 'J2:653-656'), publicContent.sourceExplanationVi ('SCOPE-1', 'J2:649', 'J2:650'), publicContent.relationNoticeVi ('J2:653-656'), and publicContent.attributionVi ('MDC-P2BR/1', 'J2:649-650', 'J2:653-656').",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.conditionVi and publicContent.attributionVi expose internal domain-contract identifier 'MDC-P2BR/1', violating V3 prose-hygiene rule INTERNAL_MDC (P7A-T004B).",
+      "evidence": "publicContent.conditionVi contains 'theo bảng độ sáng quyển 2 (MDC-P2BR/1, không tự mở rộng sang vị trí vượng)'; publicContent.attributionVi contains 'độ sáng theo quyển 2 trong MDC-P2BR/1'.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    },
+    {
+      "defect": "publicContent.conditionVi, publicContent.exclusionVi, and publicContent.sourceExplanationVi expose internal codes 'SCOPE-1', 'EX-1', 'D-04', and 'CO-1', violating V3 prose-hygiene rule INTERNAL_CODE (P7A-T004B).",
+      "evidence": "publicContent.conditionVi cites 'SCOPE-1'; publicContent.exclusionVi cites 'EX-1', 'D-04', and 'CO-1'; publicContent.sourceExplanationVi cites 'SCOPE-1'.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    },
+    {
+      "defect": "publicContent.exclusionVi, publicContent.sourceExplanationVi, publicContent.relationNoticeVi, and publicContent.attributionVi expose internal source-line citations, violating V3 prose-hygiene rule SOURCE_LINE_CITATION (P7A-T004B).",
+      "evidence": "publicContent.exclusionVi cites 'J2:649', 'J2:650', and 'J2:653-656'; publicContent.sourceExplanationVi cites 'J2:649' and 'J2:650'; publicContent.relationNoticeVi cites 'J2:653-656'; publicContent.attributionVi cites 'J2:649-650' and 'J2:653-656'.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction replacing 'MDC-P2BR/1', internal codes ('SCOPE-1', 'EX-1', 'D-04', 'CO-1'), and all 'J2:NNN' line citations across editorial.conditionVi, editorial.exclusionVi, editorial.sourceExplanationVi, editorial.relationNoticeVi, and editorial.attributionVi with plain Vietnamese descriptions while strictly preserving all conditionVi preconditions (solo Thiên Lương at Tài Bạch, nhập miếu brightness per quyển 2 without widening to vượng, and Thái Dương co-host unresolved handling), exclusion/tam hợp disclosures, classical meaning ('Thiên Lương phú túc nhập miếu thượng đẳng phú quý'), and favourable polarity, with zero raw Han, J2:NNN locators, internal codes, MDC-* tokens, or stale revision meta.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "3e0742ff-7bf3-4dca-9279-ae97e05e8a9f"
+  },
+  "reviewedAt": "2026-12-27T10:05:00Z"
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:hong_loan:menh:1",
+  "starId": "v3u-UDI6aG9uZ19sb2FuOm1lbmg6MQ",
+  "reviewedDigest": "8be20ee6d9d8964b696b19020e59ed714b1f6152215c93ffc7d82d2e6342952e",
+  "allegedDefect": "Level-C derived fallback card P2:hong_loan:menh:1 exceeds the < 600-word (<= 599w) concise Level-C verbosity ceiling under MDC-LEVELC/2 (OD-SUP-FALLBACK-CLEANROOM-01) and P7A-T004B at 1119 total served words across publicContent.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "Total served prose word count of Level-C derived card P2:hong_loan:menh:1 (1119 words) exceeds the strict < 600-word (<= 599w) concise card ceiling due to duplicated Level-C derivation boilerplate and verbatim repeated source-scope clauses across served fields.",
+      "evidence": "Whitespace-delimited word count across all 8 served editorial fields = 1119 words (> 599w): paragraphs[0]=214w, paragraphs[1]=76w, paragraphs[2]=117w (paragraphs=407w), conditionVi=96w, exclusionVi=77w, cautionVi=118w, sourceExplanationVi=192w, relationNoticeVi=111w, attributionVi=60w, sourceDisclosureVi=58w; the 74-word Tân Biên Mệnh/Thân scope and Đào–Hồng merged-entry disclaimer appears word-for-word in both paragraphs[2] and sourceExplanationVi alongside repeated Level-C framing.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction re-authoring P2:hong_loan:menh:1 as a <= 599-word clean-room concise Level-C derived card, deduplicating boilerplate while preserving all preconditions (Hồng Loan tọa thủ cung Mệnh trên lá số gốc, khởi từ cung Mão tính năm Tý đếm nghịch đến địa chi năm sinh), both favourable (hành Thủy đới Kim, vui vẻ, mau mắn, hỷ sự cưới hỏi, lợi thi cử công danh, Tam Minh / Tử Phủ Nhật Nguyệt) and unfavourable (đa tình, lẳng lơ, hoa nguyệt, hai đời phối ngẫu, giảm thọ khi gặp nhiều sát tinh, tổn danh tiết khi hội Riêu, Đà, Kỵ, Binh, Tướng, Thai gắn Mệnh/Thân) classical meanings from Toàn Thư quyển 2 and Tân Biên mục Đào Hoa – Hồng Loan, verbatim palace/governance notices, and mixed polarity; ensure zero raw Han, J2:NNN, internal codes, MDC-*, or stale revision meta.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "37a6fa58-eb20-4d15-8cde-903e28dbc32f"
+  },
+  "reviewedAt": "2026-12-27T10:05:00Z"
+}

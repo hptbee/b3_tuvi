@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpwaHVfdGhlOjE",
+  "reviewedDigest": "03794b7893077ea82421abf79fefd862dbc9da7ad1145d34035362fa69071a53",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T13:04:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "publicContent.sourceExplanationVi",
+          "text": "The parenthetical note 'trong cùng mục' inside 'hai vế đồng cung khác trong mục Thái Dương (“dữ Thiên Lương đồng gia Tả Hữu chiêu hiền minh chi thê” trong cùng mục và “Thái Âm đồng nội trợ”)' is slightly redundant after replacing 'ở J2:579', though grammatically valid and clear."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:thai_duong:phu_the:1 (revision 2, V3-QA-418). All seven rubric dimensions pass: Vietnamese prose accurately renders Tử Vi Đẩu Số Toàn Thư quyển 2 Phu Thê Thái Dương clause “Cự Môn đồng vô Dương Đà Hỏa Linh Không Kiếp bất khắc”, preserves co-location and six-malefic absence preconditions, Đại Hao/Tiểu Hao tail exclusion (with Đại Hao-only and pair-level alternatives), opposite-palace malefic and seven auspicious supporting-star unresolved arms, trine malefic disclosure, converse adverse clauses, and reciprocal Cự Môn comparison without netting, eliminates all internal codes and J2:NNN line citations with zero raw Han or rights wording, upholds Rule G, and keeps sourceAuthentication and rights UNRESOLVED.",
+  "provenanceEvidence": "Independent Antigravity B3 Tử Vi editorial review session Conversation ID c63759e3-cafe-4d01-98d2-6f82d0198002 (role: independent editorial reviewer, profileId: carbon-high-editorial, model: gemini-4-carbon-high, rubricVersion: b3-ai-editorial-rubric/1, apiRequestId: NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME); reviewed bundle .b3/ai-review/v3/v3u-UDI6dGhhaV9kdW9uZzpwaHVfdGhlOjE.json (reviewedDigest 03794b7893077ea82421abf79fefd862dbc9da7ad1145d34035362fa69071a53) against definition, publicContent, citations, editorialDefinition.revision, and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
