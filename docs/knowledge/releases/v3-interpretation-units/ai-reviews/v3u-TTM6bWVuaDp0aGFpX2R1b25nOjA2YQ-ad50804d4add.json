@@ -1,0 +1,64 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDp0aGFpX2R1b25nOjA2YQ",
+  "reviewedDigest": "ad50804d4add01009d0d668a2bc1b5638bf70df0d5497260e34f4043a6660b9d",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T15:27:45Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "publicContent.conditionVi / publicContent.relationNoticeVi",
+          "text": "Overgeneralizes day/night applicability and omits active UNRESOLVED boundaries under MDC-D1-D6/1#DN-COMBINED. Runtime dnAgree resolves ONLY giờ Ngọ as DAY and giờ Tý as NIGHT, holding all 10 other birth hours UNRESOLVED (DN_BOUNDARY_OPEN); combined with the SCOPE-1 solo-host gate, this unit matches on real charts only for giờ Ngọ births with solo Thái Dương at Mệnh in Thìn, Tị, or Ngọ, and omits giờ Ngọ births at non-miếu/vượng seats (DN_GRADE_DISAGREE)."
+        },
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.conditionVi",
+          "text": "Omits source-bound brightness table attribution required by BR-ATTRIBUTION/1: evaluation uses Toàn Thư quyển 2 seat grades (J2-165..170), which differ from the chart UI Tân Biên labels at Tị, Ngọ, Mão, and Sửu."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.conditionVi / publicContent.relationNoticeVi",
+          "text": "Fails to disclose (1) the open day/night boundary on 10 of 12 birth hours outside giờ Tý and giờ Ngọ (DN_BOUNDARY_OPEN), and (2) the grade divergence between Toàn Thư quyển 2 (used for clause evaluation) and Tân Biên (displayed on the chart UI, BR-ATTRIBUTION/1)."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected on conditional_applicability and disputes_and_gaps: conditionVi and relationNoticeVi overgeneralize DN-COMBINED beyond the giờ Ngọ / giờ Tý boundary (10 open birth hours remain UNRESOLVED), omit giờ Ngọ mismatches at non-miếu/vượng seats, and omit BR-ATTRIBUTION/1 disclosure that evaluation uses Toàn Thư quyển 2 brightness grades rather than displayed Tân Biên grades.",
+  "provenanceEvidence": "Independent Antigravity subagent editorial review session abe406cd-c3f8-4cc1-8f31-759f89e717e4 (profile carbon-high-editorial, model gemini-4-carbon-high, provider google), transcript.jsonl sha256=1a6fe574b48fd826890fadb8509548d6fb710c4bdbd6f6e8f5be91b0b126b4e0, transcript_full.jsonl sha256=27421452a721d64ef89131cbfde058f3de63a59b1958f3f5b3967dc301975a5f, apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME. Isolated from content authoring under b3-release-policy/3.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

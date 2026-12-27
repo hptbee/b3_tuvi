@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDp0aGFpX2R1b25nOjA2YQ",
+  "reviewedDigest": "fdebcb7851f2b99ed786aff3d694734c1bf6c1a5979ec1dec5d6a61b72744ae0",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T15:45:06Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.conditionVi",
+          "text": "Misstates giờ Tý and co-host outcomes under DN-COMBINED and Kleene AND: at giờ Tý on the 4 Toàn Thư hãm seats (Tý, Sửu including co-hosted Thái Âm, Tuất, Hợi), both J2-164 (夜生陷) and J2-165..170 agree on 陷, so the unit determinately evaluates to DOES_NOT_APPLY rather than UNRESOLVED. Only giờ Tý on the 8 non-hãm seats stays UNRESOLVED (DN_GRADE_DISAGREE)."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.conditionVi / publicContent.relationNoticeVi",
+          "text": "Omits the intra-source basis of DN-COMBINED (J2-164 夜生陷日生廟旺 vs J2-165..170 seat table) and conflates determinate giờ Tý hãm-seat DOES_NOT_APPLY with genuine intra-source grade disagreement UNRESOLVED."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected on conditional_applicability and disputes_and_gaps (rev=1, digest fdebcb7851f2...): rev=1 fixed the 10 open hours, solo Thìn/Tị/Ngọ giờ Ngọ domain, and Toàn Thư vs Tân Biên attribution, but misclassified giờ Tý on the 4 hãm seats (Tý, Sửu, Tuất, Hợi) as UNRESOLVED instead of DOES_NOT_APPLY and omitted the J2-164 vs J2-165..170 agreement rule.",
+  "provenanceEvidence": "Independent Antigravity subagent editorial review session 974528c9-a6c5-496c-b25c-2cfeedaa7384 (profile carbon-high-editorial, model gemini-4-carbon-high, provider google), transcript.jsonl sha256=7ae38c063ead3833526f297f7c351535da854990cb91b2f7c85e0f5bf23c8f0c, transcript_full.jsonl sha256=c6cefcef724d2ee70cc52fc26684234d684157516866ddf9273102c4f8dde7e4, apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME. Isolated from content authoring under b3-release-policy/3.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

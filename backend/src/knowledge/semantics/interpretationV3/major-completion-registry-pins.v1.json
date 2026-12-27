@@ -12,7 +12,8 @@
     "docs/knowledge/research/v3-domain-rulings-p1/conventions.json": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
     "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
     "docs/knowledge/research/v3-domain-rulings-p1/relations.json": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
-    "docs/knowledge/research/v3-p2-major-w12-taibach-quanloc/units.json": "959e272f27d517d200808e85b91dc999e3eac3d70dd34f85c761750f14d13a93"
+    "docs/knowledge/research/v3-p2-major-w12-taibach-quanloc/units.json": "959e272f27d517d200808e85b91dc999e3eac3d70dd34f85c761750f14d13a93",
+    "docs/knowledge/research/v3-p2-major-w13-phuthe/units.json": "6ffb0bcba636fde66019570dd21fc313a9eb041ab0714eac8f7736acad53985f"
   },
   "families": [
     {
@@ -140,6 +141,34 @@
         "P2:thai_am:tai_bach:4": "a9ef1463f4297ab8c7363db7db83b3282194bf146f7b55d83e36f6c94d874015",
         "P2:thai_duong:tai_bach:2": "46ad427b269446f91a23b9b00150fd792ba0898f9efd0bbdac99ee8a90e0458e",
         "P2:thai_am:quan_loc:3": "1d74d046fb3bc0d18942c02828f6d04b44081b8c0fe9b1015a60e68c757fb92c"
+      }
+    },
+    {
+      "id": "major-w13-phuthe-3",
+      "sourceKind": "MAJOR_CT13_EXPLICIT",
+      "packetRef": "docs/knowledge/research/v3-p2-major-w13-phuthe/units.json",
+      "unitsSha256": "6ffb0bcba636fde66019570dd21fc313a9eb041ab0714eac8f7736acad53985f",
+      "stars": [
+        "pha_quan",
+        "that_sat",
+        "tu_vi"
+      ],
+      "palaces": [
+        "phu_the"
+      ],
+      "cells": [
+        "pha_quan:phu_the",
+        "that_sat:phu_the",
+        "tu_vi:phu_the"
+      ],
+      "packet": "9e1559098df0d6d5daf66de5bc978a593b2679fbeef80ecb3751229d10e1c992",
+      "source": "321dce5cc38be85d326156ac6a439c2790ebec2c7f66d78f0a1bf78226a3f880",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:tu_vi:phu_the:2": "7a08ac9435efcba79117098c1184224a411a44ed0d8d8655576deef257404bb3",
+        "P2:pha_quan:phu_the:3": "6d9b001c9274aa1ebf075a3d51328975086fc55330b038ee8d38e5a742ff226a",
+        "P2:that_sat:phu_the:2": "aa66ab23dac782b7a5e4932da5d16eb5d16cea76d949d344245893fc99f0d9d2"
       }
     }
   ]

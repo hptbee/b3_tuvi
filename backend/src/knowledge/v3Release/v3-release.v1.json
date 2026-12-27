@@ -4,11 +4,11 @@
   "policy": "b3-release-policy/3",
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
-    "packetSha256": "a5aaae41882b9fcb41cb7664cdbfebfeea29535dd4b5dd8065f8cd517e0a9ad6",
-    "aiLedgerSha256": "d056ab4b05b88e7528e5dd671e51beffc9a26bf78c0e43928eb273e8e3ddafe5",
+    "packetSha256": "ec63e583aa23d227b7e02448c90bc6c1bc78d7f4ac95af01c19bf573d69b2084",
+    "aiLedgerSha256": "f8286a0f3d05bbbb8d86ef7fa57c5dbf4d1e0eca16e4e4b6e83b7cdd7c33bc1e",
     "aiReviewersSha256": "8ee8fb173ad286d1a2bd6dc03356ba633a8f96c46904c63b258b7d8a3444471a",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "1c7dc982e7268ed01d1e0dcc37ca08c7202348c821e1f884dbf40153d3919bfd"
+    "reportsSha256": "e1384f969e2197c8da5adb82c14688141e3a3b6e7aa103714147e3ac24258c60"
   },
   "candidates": [
     {
@@ -918,6 +918,31 @@
         "cautionVi": "Đây là lời mô tả dung mạo theo cách nói truyền thống của sách cổ, không phải lời khẳng định chắc chắn cho mọi người có lá số. Việc chỉ đưa ra lời này khi Thái Dương đứng một mình ở Mệnh là cách đọc thống nhất của trang.",
         "sourceExplanationVi": "Câu này nằm ở dòng mở đầu mục sao Thái Dương trong quyển 2. Các vế tiếp theo trong cùng dòng nói về sinh ngày/đêm, tính tình, cách cục hay các sao sát kỵ được xét thành những đơn vị riêng, không gộp vào lời mô tả dung mạo này.",
         "relationNoticeVi": "Trong mục sao Thái Dương, sách còn nhiều lời luận khác về ngày đêm, tính cách, phú quý và tai ách tùy theo cung vị, năm sinh, giới tính và các sao hội hợp; mỗi lời có điều kiện riêng và không được gộp hay cộng trừ với lời này.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Thái Dương, phần mở đầu.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-TTM6bWVuaDp0aGFpX2R1b25nOjA2YQ",
+      "publication": "released",
+      "contentDigest": "a8a469bf24396adcaf504f66851d20d0486c5604076d9d0250c7701acb4f9b8a",
+      "publicContent": {
+        "starId": "thai_duong",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Toàn Thư chép trong phần mở đầu mục sao Thái Dương ở cung Mệnh: “miếu vượng chung thân phú quý”. Nghĩa là khi sao Thái Dương ở vị trí miếu hoặc vượng tại cung Mệnh thì theo lời sách suốt đời giàu sang, phú quý."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi cả ba điều sau cùng đúng: sao Thái Dương tọa thủ ở cung Mệnh; Thái Dương là chính tinh duy nhất tại cung Mệnh; và độ sáng của Thái Dương đạt mức miếu hoặc vượng khi cả hai cách xét trong Toàn Thư quyển 2 cùng thống nhất (phần mở đầu ghi đêm sinh hãm, ngày sinh miếu vượng; các dòng tiếp theo xếp độ sáng theo địa chi cung Mệnh). Theo quy tắc ngày – đêm hiện hành, hệ thống chỉ xác định chắc chắn giờ Ngọ là ban ngày và giờ Tý là ban đêm; mười giờ sinh còn lại (Sửu, Dần, Mão, Thìn, Tị, Mùi, Thân, Dậu, Tuất, Hợi) được giữ chưa giải quyết vì chưa mở ranh giới sáng tối. Do đó trên thực tế lá số: (1) lời này khớp khi sinh giờ Ngọ và Thái Dương đơn thủ tại Mệnh ở Thìn, Tị hoặc Ngọ; (2) lời này xác định là không áp dụng khi Thái Dương không ở Mệnh, hoặc khi sinh giờ Tý tại bốn cung hãm theo Toàn Thư là Tý, Sửu (kể cả khi đồng cung Thái Âm), Tuất và Hợi vì cả giờ sinh lẫn vị trí cung đều thống nhất là hãm; (3) hệ thống giữ trạng thái chưa giải quyết khi sinh vào mười giờ chưa mở ranh giới, khi sinh giờ Ngọ ở Dần hoặc Mão (độ sáng đạt vượng hoặc miếu nhưng đồng cung Cự Môn hoặc Thiên Lương), khi sinh giờ Ngọ ở bảy cung ngoài miếu vượng (Tý, Sửu, Mùi, Thân, Dậu, Tuất, Hợi), hoặc khi sinh giờ Tý ở tám cung không phải hãm (Dần, Mão, Thìn, Tị, Ngọ, Mùi, Thân, Dậu).",
+        "exclusionVi": "Câu gốc này không nêu trường hợp loại trừ riêng, cũng không kèm điều kiện bắt buộc về năm sinh hay giới tính.",
+        "cautionVi": "Đây là cách nói biểu tượng truyền thống của sách cổ về phú quý, không phải lời khẳng định hay bảo đảm chắc chắn về giàu nghèo cho bất kỳ cá nhân nào. Việc xét độ sáng miếu – vượng theo quy tắc ngày/đêm và giới hạn Thái Dương đứng một mình tại Mệnh là quy ước thống nhất của trang.",
+        "sourceExplanationVi": "Nguyên văn nằm ở phần mở đầu mục sao Thái Dương trong quyển 2. Trong cùng đoạn mở đầu còn có nhiều vế khác nói về hãm địa, hóa kỵ, tuổi sinh, giới tính và các sao sát trợ; những vế đó được tách thành đơn vị riêng chứ không gộp vào câu này.",
+        "relationNoticeVi": "Phần đánh giá độ sáng của lời này đối chiếu đồng thời hai căn cứ ngay trong Toàn Thư quyển 2 (quy tắc đêm sinh hãm, ngày sinh miếu vượng ở đoạn mở đầu và bảng độ sáng theo địa chi: Mão miếu; Dần, Thìn, Tị, Ngọ vượng; Mùi, Thân đắc địa; Dậu hòa bình; Tý, Sửu, Tuất, Hợi hãm), nên khác với nhãn độ sáng theo Tân Biên hiển thị trên lá số ở một số cung (như Tị và Ngọ: Toàn Thư ghi vượng còn Tân Biên ghi miếu; Mão: Toàn Thư ghi miếu còn Tân Biên ghi vượng; Sửu: Toàn Thư ghi hãm còn Tân Biên ghi đắc địa). Khi hai căn cứ trong Toàn Thư trái chiều nhau, hoặc khi Mệnh có thêm chính tinh khác mà độ sáng chưa loại trừ hẳn, hệ thống không tự gộp mà giữ chưa giải quyết. Các lời luận khác về Thái Dương khi đồng cung chính tinh khác hoặc ở cung hãm được đọc tách biệt và không cộng trừ với lời này.",
         "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Thái Dương, phần mở đầu.",
         "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
       },
@@ -32184,6 +32209,87 @@
         "sourceExplanationVi": "Nguyên văn không ghi kèm điều kiện độ sáng cho riêng vế đồng cung Thiên Cơ này, nên quy tắc chỉ xét sự đồng cung của Thái Âm và Thiên Cơ tại cung Quan Lộc cùng hàng rào sát tinh chuẩn.",
         "relationNoticeVi": "Khác với các câu nói về bậc tam phẩm khi hội Xương Khúc, Tả Hữu và Thái Dương trong cùng mục Thái Âm, lời này xét riêng cặp đồng cung Thái Âm – Thiên Cơ và không thay thế hay cộng trừ với các lời Quan Lộc khác.",
         "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Quan Lộc, mục sao Thái Âm.",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dHVfdmk6cGh1X3RoZToy",
+      "publication": "released",
+      "contentDigest": "31b97fee725ee14c287e82b03c2a393c355f1d516b1a01236b862c7285e7af62",
+      "publicContent": {
+        "starId": "tu_vi",
+        "palace": "phu_the",
+        "cohostStarIds": [
+          "thien_phu"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Phu Thê, mục sao Tử Vi ghi khi Tử Vi đồng cung với Thiên Phủ thì “thiên phủ đồng hài lão”, nghĩa là vợ chồng gắn bó, sống với nhau đến tuổi già."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Tử Vi và sao Thiên Phủ cùng tọa thủ tại cung Phu Thê (hai sao này chỉ đồng cung ở Dần hoặc Thân theo cách an sao truyền thống).",
+        "exclusionVi": "Nếu tại cung Phu Thê xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), lời luận không được áp dụng. Nếu một trong các sát tinh đó đứng ở cung đối diện (đối cung xung chiếu), hoặc tại cung Phu Thê có thêm phụ tinh thuộc nhóm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt, hệ thống giữ trạng thái chưa giải quyết do phạm vi cách cục. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận thuận lợi theo truyền thống về độ bền hôn nhân, không phải bảo đảm tuyệt đối cho mọi lá số. Khi gặp sát tinh hội hợp, câu gốc ở mục Tử Vi có nhắc đến hình khắc và được giữ rào cản an toàn ở điều kiện loại trừ.",
+        "sourceExplanationVi": "Nguyên văn đặt vế đồng cung Thiên Phủ ngay trong câu mở đầu mục sao Tử Vi tại cung Phu Thê, không kèm điều kiện độ sáng hay năm sinh riêng cho vế này.",
+        "relationNoticeVi": "Mục sao Thiên Phủ tại cung Phu Thê không nhắc lại cặp đồng cung Tử Vi; đây là ghi chép một chiều từ mục Tử Vi và được giữ minh bạch để đối chiếu, không tự động gộp hay cộng trừ với lời Thiên Phủ.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Phu Thê, mục sao Tử Vi.",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6cGhhX3F1YW46cGh1X3RoZToz",
+      "publication": "released",
+      "contentDigest": "b6dfa568ed65c8e75ecd7d769adc7397f0fe2266181bc629eb0f4e3269092b61",
+      "publicContent": {
+        "starId": "pha_quan",
+        "palace": "phu_the",
+        "cohostStarIds": [
+          "liem_trinh"
+        ],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Phu Thê, mục sao Phá Quân ghi khi Phá Quân đồng cung với Liêm Trinh thì “diệc khắc thả khiếm hòa”, nghĩa là đường vợ chồng cũng có sự hình khắc và lại thiếu hòa thuận."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Phá Quân và sao Liêm Trinh cùng tọa thủ tại cung Phu Thê (hai sao này chỉ đồng cung ở Mão hoặc Dậu theo cách an sao truyền thống).",
+        "exclusionVi": "Nếu tại cung Phu Thê xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), lời luận không được áp dụng theo hàng rào an toàn chung. Nếu một trong các sát tinh đó đứng ở cung đối diện (đối cung xung chiếu), hoặc tại cung Phu Thê có thêm phụ tinh nhóm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt, hệ thống giữ trạng thái chưa giải quyết do phạm vi cách cục. Các sao ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận bất lợi theo truyền thống được giữ nguyên sắc thái gốc, không làm nhẹ ý hình khắc hay thiếu hòa thuận, và không phải dự đoán tất yếu về tan vỡ hay biến cố cá nhân.",
+        "sourceExplanationVi": "Câu gốc nằm trong mục sao Phá Quân tại cung Phu Thê, không kèm điều kiện độ sáng hay tuổi kết hôn riêng. Rào cản an toàn với lục sát tinh và phụ tinh được giữ thống nhất với các quy tắc đồng cung khác.",
+        "relationNoticeVi": "Mục sao Liêm Trinh tại cung Phu Thê trong bản chép này có dấu hiệu lỗi sao chép và không ghi cặp đồng cung với Phá Quân; vì vậy đây là ghi chép một chiều từ phía Phá Quân và không được tự động gộp với lời Liêm Trinh.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Phu Thê, mục sao Phá Quân.",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGhhdF9zYXQ6cGh1X3RoZToy",
+      "publication": "released",
+      "contentDigest": "9d1b526a056aa41ff39502b91c784cf6ef7e0b637cbf48241c3fc3b9180ad800",
+      "publicContent": {
+        "starId": "that_sat",
+        "palace": "phu_the",
+        "cohostStarIds": [
+          "vu_khuc"
+        ],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Phu Thê, mục sao Thất Sát ghi khi Thất Sát đồng cung với Vũ Khúc thì “diệc khắc, hoặc trì thú miễn hình”, nghĩa là đường vợ chồng cũng có hình khắc, hoặc lấy muộn thì tránh được hình khắc."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Thất Sát và sao Vũ Khúc cùng tọa thủ tại cung Phu Thê (hai sao này chỉ đồng cung ở Mão hoặc Dậu theo cách an sao truyền thống).",
+        "exclusionVi": "Nếu tại cung Phu Thê xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), lời luận không được áp dụng theo hàng rào an toàn chung. Nếu một trong các sát tinh đó đứng ở cung đối diện (đối cung xung chiếu), hoặc tại cung Phu Thê có thêm phụ tinh nhóm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt, hệ thống giữ trạng thái chưa giải quyết do phạm vi cách cục. Các sao ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Sắc thái hình khắc được giữ nguyên theo đúng nguyên văn truyền thống, không làm nhẹ đi. Vế “lấy muộn thì tránh được hình khắc” là ghi chú mô tả cổ điển, không phải ngưỡng tuổi kết hôn được mã hóa hay khẳng định chắc chắn về đời sống hôn nhân.",
+        "sourceExplanationVi": "Câu gốc không nêu ngưỡng tuổi cụ thể cho “trì thú”, cũng không kèm điều kiện độ sáng cho riêng cặp này. Trường hợp Vũ Khúc – Thất Sát gặp thêm sát tinh nặng được ghi ở đoạn sau của mục sao và không gộp vào điều kiện đơn vị này.",
+        "relationNoticeVi": "Tại mục sao Vũ Khúc cung Phu Thê, sách có lời đối chiếu tương ứng ghi cặp đồng cung Thất Sát khắc hai đến ba đời vợ; hai lời cùng chiều bất lợi nhưng khác mức độ diễn đạt và được trình bày tách bạch, không cộng trừ hay thay thế nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Phu Thê, mục sao Thất Sát.",
         "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc."
       },
       "provenance": {

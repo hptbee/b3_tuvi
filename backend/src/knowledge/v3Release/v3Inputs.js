@@ -58,7 +58,9 @@ export const V3_WAVE_COHORTS=Object.freeze([
  cohortOf('docs/engineering/release-preparation/menh-that-sat-02-d8a-cohort/candidates.authored.json','94a0a3392e5fd624ada87c925e1236d5750231c840314d2eda7e4394f6cf60ca',
   `${R}v3-m3-menh-wave2b-units/wave2b-units.json`,'93a2103caee3f203f0ff8958e99ca42a700bada9e3cab169b101c6efb376c230',WAVE_UNIT_IDS.slice(34,35)),
  cohortOf('docs/engineering/release-preparation/menh-thai-duong-02a-cohort/candidates.authored.json','97ebf4704a09e883f21d443c9467fe8d65c209f23d5ab2e41255d23083762f75',
-  `${R}v3-m3-menh-wave2c-units/wave2c-units.json`,'477e823108d79b5e9b829aaac1e066f55c9afda9bda99ddaedbddd89a7de8194',WAVE_UNIT_IDS.slice(35,36))]);
+  `${R}v3-m3-menh-wave2c-units/wave2c-units.json`,'477e823108d79b5e9b829aaac1e066f55c9afda9bda99ddaedbddd89a7de8194',WAVE_UNIT_IDS.slice(35,36)),
+ cohortOf('docs/engineering/release-preparation/menh-thai-duong-06a-cohort/candidates.authored.json','cc33276c5849a0d85c5053ac79ad8524759141f3d187fe89ec54f66226feee36',
+  `${R}v3-m3-menh-wave2c-units/wave2c-units.json`,'477e823108d79b5e9b829aaac1e066f55c9afda9bda99ddaedbddd89a7de8194',WAVE_UNIT_IDS.slice(36,37))]);
 // Reviewed relation successors (wave2-relation-successors.v1.json) that touch a unit are part of its digest-bound lineage.
 // OD-THAT-SAT-19-ISOLATED-01: W2B-TS19-TS09A is bound exclusively to M3:menh:that_sat:19 so M3:menh:liem_trinh:09 retains 0 digest drift.
 const SUCCESSOR_FILE='backend/src/knowledge/semantics/interpretationV3/wave2-relation-successors.v1.json';
@@ -130,6 +132,8 @@ const D8A_SOLO=Object.freeze({decision:'MDC-D8A/1#D8A-SOLO',adoptionRecord:'docs
 const D8_REG=Object.freeze({decision:'MDC-D8/1#D8-REG',adoptionRecord:'docs/planning/adoption/M3-D8.adoption.json',pinsPath:ADOPTION_PINS});
 // D-1 (SCH.BRIGHTNESS) is active on the AUTHORITY_V2 lane via M3-D1-D6.ai-delegated.v2.json (pinned in adoptionPins.v2.json).
 const D1_BRIGHTNESS=Object.freeze({decision:'MDC-D1-D6/1#D1',adoptionRecord:'docs/planning/adoption/v2/M3-D1-D6.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
+const D1_DN_COMBINED=Object.freeze({decision:'MDC-D1-D6/1#DN-COMBINED',adoptionRecord:'docs/planning/adoption/v2/M3-D1-D6.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
+const BR_MV_PAIR=Object.freeze({decision:'MDC-BR-COMPLETE/1#BR-MV-PAIR',adoptionRecord:'docs/planning/adoption/v2/BR-COMPLETE.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
 const SUPCTX_EX1=Object.freeze({decision:'MDC-SUPCTX/1#SUP-EX1',adoptionRecord:'docs/planning/adoption/v2/SUPCTX.adoption.v2.json',pinsPath:ADOPTION_PINS_V2});
 const SUPCTX_ZONE=Object.freeze({decision:'MDC-SUPCTX/1#SUP-ZONE',adoptionRecord:'docs/planning/adoption/v2/SUPCTX.adoption.v2.json',pinsPath:ADOPTION_PINS_V2});
 const SUPCTX_SOLO=Object.freeze({decision:'MDC-SUPCTX/1#SUP-SOLO',adoptionRecord:'docs/planning/adoption/v2/SUPCTX.adoption.v2.json',pinsPath:ADOPTION_PINS_V2});
@@ -162,10 +166,15 @@ const CT13_02=Object.freeze({decision:'MDC-CT13/1#OD-CT13-02',adoptionRecord:'do
 const CT13_04=Object.freeze({decision:'MDC-CT13/1#OD-CT13-04',adoptionRecord:'docs/planning/adoption/v2/CT13.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
 const CT13_CO1_REPORT_BOTH=Object.freeze({decision:'MDC-CT13/1#CO1-REPORT-BOTH',adoptionRecord:'docs/planning/adoption/v2/CT13.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
 const MAJ_LEVELC_DERIVED=Object.freeze({decision:'MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01',adoptionRecord:'docs/planning/adoption/v2/MAJ-LEVELC.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
-export const V3_DECISION_FOR_BLOCKER=Object.freeze({'D-8a (SCOPE-1)':D8A_SOLO,'D-8a':D8A_SOLO,'DSP-11':D8_REG,'DSP-64':D8_REG,'D-1 (SCH.BRIGHTNESS)':D1_BRIGHTNESS,'MDC-SUPCTX/1#SUP-EX1':SUPCTX_EX1,'MDC-SUPCTX/1#SUP-ZONE':SUPCTX_ZONE,'MDC-SUPCTX/1#SUP-SOLO':SUPCTX_SOLO,'MDC-SUPCTX-S4/1#SUP-XIANGSHENG':SUPCTX_S4_XIANGSHENG,'MDC-SUPCTX-S4/1#PRE553-MENH':SUPCTX_S4_PRE553,'MDC-SUPBR/1#SUP-BR':SUPBR_BR,'MDC-SUPSET/1#SUP-JI':SUPSET_JI,'MDC-SUPSET/1#SUP-SISHA':SUPSET_SISHA,'MDC-SUPSET/1#SUP-SHA':SUPSET_SHA,'MDC-SUPGRP/1#SUP-GRP':SUPGRP_GRP,'MDC-P2-HAO/1#OD-P2-HAO-01':P2_HAO_OD,'MDC-P2-HAO/1#GATE-P2-HAO-IDENTITY-05':P2_HAO_ID05,'MDC-COSTAR/1#OD-COSTAR-PAIRING-01':COSTAR_PAIRING,'MDC-COSTAR/1#OD-P3-COSTARS':COSTAR_P3,'MDC-COSTAR/1#OD-Q1-COSTAR-01':COSTAR_Q1,'MDC-COSTAR/1#OD-SUP-VERB-HAO-01':COSTAR_VERB_HAO,'MDC-COSTAR/1#GEOMETRIC-DIA-KIEP-INVARIANT':COSTAR_GEO_DK,'MDC-COSTAR/1#OD-SUP-THAN-01':COSTAR_THAN,'MDC-SUPBR-EXT/1#OD-SUPBR-EXT-01':SUPBR_EXT_OD,'MDC-SPEC-AUX-VAR/1#OD-SPEC-AUX-VAR-01':SPEC_AUX_VAR_OD,'MDC-LEVELC/1#OD-SUP-DERIVED-01':SUP_LEVELC_DERIVED,'MDC-D3/1#L-10':D3_L10,'MDC-P2SETS/1#P2-HAO':P2SETS_HAO,'MDC-P2SETS/1#P2-KONG':P2SETS_KONG,'MDC-P2SETS/1#P2-SISHA':P2SETS_SISHA,'MDC-P2SETS/1#P2-J2-604':P2SETS_J2_604,'MDC-P2BR/1#P2-BR':P2BR_BR,'MDC-CT13/1#OD-CT13-01':CT13_01,'MDC-CT13/1#OD-CT13-02':CT13_02,'MDC-CT13/1#OD-CT13-04':CT13_04,'MDC-CT13/1#CO1-REPORT-BOTH':CT13_CO1_REPORT_BOTH,'MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01':MAJ_LEVELC_DERIVED});
+export const V3_DECISION_FOR_BLOCKER=Object.freeze({'D-8a (SCOPE-1)':D8A_SOLO,'D-8a':D8A_SOLO,'DSP-11':D8_REG,'DSP-64':D8_REG,'D-1 (SCH.BRIGHTNESS)':D1_BRIGHTNESS,'MDC-D1-D6/1#DN-COMBINED':D1_DN_COMBINED,'MDC-BR-COMPLETE/1#BR-MV-PAIR':BR_MV_PAIR,'MDC-SUPCTX/1#SUP-EX1':SUPCTX_EX1,'MDC-SUPCTX/1#SUP-ZONE':SUPCTX_ZONE,'MDC-SUPCTX/1#SUP-SOLO':SUPCTX_SOLO,'MDC-SUPCTX-S4/1#SUP-XIANGSHENG':SUPCTX_S4_XIANGSHENG,'MDC-SUPCTX-S4/1#PRE553-MENH':SUPCTX_S4_PRE553,'MDC-SUPBR/1#SUP-BR':SUPBR_BR,'MDC-SUPSET/1#SUP-JI':SUPSET_JI,'MDC-SUPSET/1#SUP-SISHA':SUPSET_SISHA,'MDC-SUPSET/1#SUP-SHA':SUPSET_SHA,'MDC-SUPGRP/1#SUP-GRP':SUPGRP_GRP,'MDC-P2-HAO/1#OD-P2-HAO-01':P2_HAO_OD,'MDC-P2-HAO/1#GATE-P2-HAO-IDENTITY-05':P2_HAO_ID05,'MDC-COSTAR/1#OD-COSTAR-PAIRING-01':COSTAR_PAIRING,'MDC-COSTAR/1#OD-P3-COSTARS':COSTAR_P3,'MDC-COSTAR/1#OD-Q1-COSTAR-01':COSTAR_Q1,'MDC-COSTAR/1#OD-SUP-VERB-HAO-01':COSTAR_VERB_HAO,'MDC-COSTAR/1#GEOMETRIC-DIA-KIEP-INVARIANT':COSTAR_GEO_DK,'MDC-COSTAR/1#OD-SUP-THAN-01':COSTAR_THAN,'MDC-SUPBR-EXT/1#OD-SUPBR-EXT-01':SUPBR_EXT_OD,'MDC-SPEC-AUX-VAR/1#OD-SPEC-AUX-VAR-01':SPEC_AUX_VAR_OD,'MDC-LEVELC/1#OD-SUP-DERIVED-01':SUP_LEVELC_DERIVED,'MDC-D3/1#L-10':D3_L10,'MDC-P2SETS/1#P2-HAO':P2SETS_HAO,'MDC-P2SETS/1#P2-KONG':P2SETS_KONG,'MDC-P2SETS/1#P2-SISHA':P2SETS_SISHA,'MDC-P2SETS/1#P2-J2-604':P2SETS_J2_604,'MDC-P2BR/1#P2-BR':P2BR_BR,'MDC-CT13/1#OD-CT13-01':CT13_01,'MDC-CT13/1#OD-CT13-02':CT13_02,'MDC-CT13/1#OD-CT13-04':CT13_04,'MDC-CT13/1#CO1-REPORT-BOTH':CT13_CO1_REPORT_BOTH,'MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01':MAJ_LEVELC_DERIVED});
+const hasExactMvBrightnessLeaf=n=>Array.isArray(n)?n.some(hasExactMvBrightnessLeaf):!!(n&&typeof n==='object'&&((n.op==='brightness'&&Array.isArray(n.grades)&&n.grades.length===2&&n.grades[0]==='M'&&n.grades[1]==='V')||Object.values(n).some(v=>v&&typeof v==='object'&&hasExactMvBrightnessLeaf(v))));
 export function servedUnderOf(read,c,u,sources){
  const d=c.servedUnder,map=u.blockers.map(b=>V3_DECISION_FOR_BLOCKER[b]);
  if(u.encodeStatus!=='READY_PENDING_DECISION'||!u.blockers.length||map.some(m=>!m))throw Error();
+ if(u.blockers.includes('D-1 (SCH.BRIGHTNESS)')&&hasExactMvBrightnessLeaf([u.condition,u.exclusion])){
+  map.push(BR_MV_PAIR);
+  if(u.starId==='thai_duong'&&u.palace==='menh')map.push(D1_DN_COMBINED);
+ }
  const keys=[...new Set(map.map(m=>m.decision))].sort();
  if(!d||!Array.isArray(d.decisions)||d.decisions.length!==keys.length||d.decisions.some((x,i)=>x!==keys[i]))throw Error();
  const records=[...new Map(map.map(m=>[m.adoptionRecord,m])).values()].sort((a,b)=>a.adoptionRecord.localeCompare(b.adoptionRecord));
@@ -1269,7 +1278,6 @@ const MAJOR_LEVELC_SHARED_REFS=Object.freeze({
  'DECISION-RECORD:MAJ-LEVELC':Object.freeze({path:'docs/planning/adoption/v2/MAJ-LEVELC.ai-delegated.v2.json',role:'ai_delegated_decision_record'})
 });
 const MAJOR_CT13_SHARED_REFS=Object.freeze({
- 'MAJOR-CT13-UNITS':Object.freeze({path:'docs/knowledge/research/v3-p2-major-ct13-explicit/units.json',role:'source_units'}),
  'DECISION-RECORD:CT13':Object.freeze({path:'docs/planning/adoption/v2/CT13.ai-delegated.v2.json',role:'ai_delegated_decision_record'}),
  'DECISION-RECORD:M3-D3':Object.freeze({path:'docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json',role:'ai_delegated_decision_record'}),
  'DECISION-RECORD:P2-BR':Object.freeze({path:'docs/planning/adoption/v2/P2-BR.adoption.v2.json',role:'owner_adoption_record'}),

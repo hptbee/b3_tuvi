@@ -230,6 +230,55 @@ export const MAJOR_COMPLETION_COHORTS = freeze([
       "P2:thai_duong:tai_bach:2": "8092a931c1bcadc688bbee97ddd5ec94bf8869140122564bba2386d27ed4356b",
       "P2:thai_am:quan_loc:3": "3bd779597b9d774480a0fc1b8f6e999aad49c43242dd5d126b9380a49264a2e6"
     }
+  },
+  {
+    "cohortId": "major-w13-phuthe-3",
+    "cohort": "docs/engineering/release-preparation/major-w13-phuthe-3/candidates.authored.json",
+    "units": "docs/knowledge/research/v3-p2-major-w13-phuthe/units.json",
+    "sourceFamily": "MAJOR_CT13_EXPLICIT",
+    "unitIds": [
+      "P2:tu_vi:phu_the:2",
+      "P2:pha_quan:phu_the:3",
+      "P2:that_sat:phu_the:2"
+    ],
+    "cohortSha256": "3d31a4affc3ce2620f64080604c476128f384bcd8dc7f86b190b057dfd7daa36",
+    "unitsSha256": "6ffb0bcba636fde66019570dd21fc313a9eb041ab0714eac8f7736acad53985f",
+    "publicIdentities": {
+      "P2:tu_vi:phu_the:2": [
+        "tu_vi",
+        "phu_the",
+        [
+          "thien_phu"
+        ],
+        "favourable"
+      ],
+      "P2:pha_quan:phu_the:3": [
+        "pha_quan",
+        "phu_the",
+        [
+          "liem_trinh"
+        ],
+        "unfavourable"
+      ],
+      "P2:that_sat:phu_the:2": [
+        "that_sat",
+        "phu_the",
+        [
+          "vu_khuc"
+        ],
+        "unfavourable"
+      ]
+    },
+    "definitions": {
+      "P2:tu_vi:phu_the:2": "f9b890b297c4e15805c65b45760eb184143934bd02a5d5af9eb69f4e73ac98eb",
+      "P2:pha_quan:phu_the:3": "c797aa0602a5e329d4df43b57545abcfdd3e46d8380c4e397b1cde8ba314fafd",
+      "P2:that_sat:phu_the:2": "b276ec51da4bcf7a3c70ba3a867c7a214d067e6f93b671f7b7eb0f36cf29a05b"
+    },
+    "contentDigests": {
+      "P2:tu_vi:phu_the:2": "31b97fee725ee14c287e82b03c2a393c355f1d516b1a01236b862c7285e7af62",
+      "P2:pha_quan:phu_the:3": "b6dfa568ed65c8e75ecd7d769adc7397f0fe2266181bc629eb0f4e3269092b61",
+      "P2:that_sat:phu_the:2": "9d1b526a056aa41ff39502b91c784cf6ef7e0b637cbf48241c3fc3b9180ad800"
+    }
   }
 ]);
 export const MAJOR_CT13_EXPLICIT_UNIT_IDS = Object.freeze(MAJOR_COMPLETION_COHORTS.filter((c) => c.sourceFamily === 'MAJOR_CT13_EXPLICIT').flatMap((c) => c.unitIds));
