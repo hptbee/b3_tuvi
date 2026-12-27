@@ -1,0 +1,866 @@
+{
+  "schema": "b3.wave9-ws07-scope006-formation-matrix/1",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "claimedReleasedDelta": 0,
+  "activationStatus": "ACTIVATION_BLOCKED_PENDING_OWNER_GITHUB_DELEGATION_AND_TWO_PR_AUTHORITY_V2",
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "ownerAuthorized": false,
+  "releaseAuthorized": false,
+  "isPermissionToPublish": false,
+  "scoring": "NONE",
+  "netting": false,
+  "winner": null,
+  "baselineWorktree": "anti1-w9-baseline",
+  "baselineBranch": "anti1/w9-conditional-activation-readiness",
+  "baselineCommitSha": "559f8e4d526856a90849035ecbdcdee5ab6d3132",
+  "v3DomainAuthorityV2Base": "fd6c5e1ad851531c5b3273fdcfc70be535bb4759",
+  "v3ReleaseSha256Lf": "b4faf5b7a1526a962e28d309c5f506c9c5562db6760fa92a892e602ca77a6b90",
+  "aiReleaseLedgerSha256Lf": "f6902ec0b3c2d029bf9e17429b12e7f04882e6cc25c8ce8839f202dd56ac0b43",
+  "scope006Contract": {
+    "path": "docs/planning/adoption/contracts-2026-12-16/scope006-formation-decisions.v2.json",
+    "lfSha256": "cce01a6fd020122075f06984544d1a746deb62bef7ebe86d0d91eb394ccd5aba",
+    "id": "SCOPE006-FORM-DFR/2",
+    "contract": "MDC-SCOPE006-FORM/2",
+    "status": "PROPOSED_AWAITING_OWNER_ADOPTION"
+  },
+  "counts": {
+    "totalStagedFormations": 29,
+    "categoryBDelegatedCount": 15,
+    "categoryCOwnerGatedCount": 14,
+    "canonicalDefDigestMatches": 29,
+    "currentlyReleasedP3Formations": 10,
+    "ceilingAllEligible": 38,
+    "ceilingFormula": "10 + 28 (combo_25 / FD-P3-25 remains CONTESTED/UNRESOLVED)",
+    "ceilingCatBOnly": 25,
+    "ceilingCatBFormula": "10 + 15"
+  },
+  "alreadyClosedFixes": [
+    {
+      "path": "backend/src/knowledge/semantics/formationsV3/leaves.js",
+      "lineRefs": [
+        11,
+        12,
+        18,
+        19,
+        57,
+        196,
+        199,
+        207
+      ],
+      "note": "D-3 tu_hoa stars_in_zone bypass closed (BLOCKED_OPERAND:tu_hoa)."
+    },
+    {
+      "path": "backend/src/knowledge/v3Release/v3ChartReadings.js",
+      "lineRefs": [
+        65,
+        68,
+        69,
+        101
+      ],
+      "note": "Peer filtering preserves formation_peer coexistence alongside explicit/derived readings."
+    }
+  ],
+  "remainingGate2Items": [
+    {
+      "id": "G2-DINGGUI-08",
+      "path": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+      "lineRefs": [
+        3508,
+        3536,
+        3640
+      ],
+      "detail": "CW-62 4-profile AST divergence (W1_QUANSHU_MA_AN_MENH_PLUS1 vs W1_CANDIDATE_MA_MENH_AN_LOC_MINUS1)."
+    },
+    {
+      "id": "G2-DINGFU-03",
+      "paths": [
+        "backend/src/knowledge/v3Release/v3Inputs.js",
+        "backend/src/knowledge/v3Release/v3Policy.js"
+      ],
+      "lineRefs": {
+        "v3Inputs": [
+          2751,
+          2756,
+          2757,
+          2758
+        ],
+        "v3Policy": [
+          180,
+          195
+        ]
+      },
+      "detail": "v2 re-pin for RF-P1-W1-dingfu-03 / tai_loc_giap_ma after OD-S6-BARE-LOC-01."
+    },
+    {
+      "id": "G2-PUBLIC-LIFECYCLE",
+      "path": "frontend/src/tuvi/v3PublicInterpretations.js",
+      "lineRefs": [
+        12,
+        13,
+        48
+      ],
+      "detail": "validLifecycle check enforcement alongside strict exact-key DTO validation."
+    },
+    {
+      "id": "G2-NEON-P5C-02-04-05",
+      "path": "docs/engineering/release-preparation/phase5c-domain-editorial-and-lifecycle/phase5c-neon-handoff-and-prereview.v1.json",
+      "detail": "NEON-P5C-02 (shared Scope-006 wiring & 5-profile D3 unanimity), NEON-P5C-04 (combo_15/dinggui-01/combo_45 AST cleanup), NEON-P5C-05 (additive W3-W1-COMBO_57/58 preserving FD-P57/FD-P58/FREL-01)."
+    },
+    {
+      "id": "G2-LT-QL-HAN",
+      "unitIds": [
+        "P2:liem_trinh:quan_loc:1",
+        "P2:liem_trinh:quan_loc:2"
+      ],
+      "detail": "Live v3-release shows P2:liem_trinh:quan_loc:1 is withheld (no publicContent); P2:liem_trinh:quan_loc:2 is released and still contains raw Han [廉貞入廟, 七殺, 同, 軍旅, 出身] — verify Han cleanup target on both :1 successor and :2."
+    },
+    {
+      "id": "G2-FORMULA-SLUG-ALIGNMENT",
+      "path": "backend/src/data/formulaV1.mjs",
+      "detail": "63 top-level FORMULAS (89 unique raw id: literals) in formulaV1.mjs must stay explicitly mapped to P3:formation:<slug>:1 canonical unit IDs (never heuristic string rewriting)."
+    }
+  ],
+  "rosterReconciliationNote": "scope006-formation-decisions.v2.json covers 29 formations (15 Cat-B + 14 Cat-C, 29/29 canonicalDefDigest match). scope006FormationReadiness.js FORMATION_READINESS_ROSTER also has 29 entries, substituting [combo_02, combo_16, combo_32, combo_54, combo_59] in place of [combo_57, combo_58, combo_05, combo_11, combo_38]; reconcile before Gate-2 wiring.",
+  "formations29": [
+    {
+      "formationId": "combo_01",
+      "definitionId": "FD-01",
+      "definitionDigest": "4fba298ee31d1716faa584568f65b85de8f70ff48fcd8f627b64996fe8c9f688",
+      "canonicalDefDigestMatchesScope006V2": true,
+      "category": "CAT_C",
+      "odS6Decision": [
+        "S6-D2P3-EXT",
+        "S6-D2P7-PREFACE",
+        "S6-D2P8-OPS"
+      ],
+      "requiredOwnerDecisions": [
+        "OD-S6-PREFACE-BREAKERS-01"
+      ],
+      "technicallyReady": true,
+      "sourceReady": true,
+      "editoriallyReady": false,
+      "authorityReady": false,
+      "runtimeEligible": false,
+      "includedInUpperCeiling38": true,
+      "blockedBy": [
+        "AUTHORITY_V2_SCOPE_006_UNADOPTED",
+        "B3_RELEASE_POLICY_3_FRESH_REVIEW",
+        "OWNER_SUBSTANTIVE_DECISION_REQUIRED"
+      ]
+    },
+    {
+      "formationId": "combo_03",
+      "definitionId": "FD-06",
+      "definitionDigest": "c9714811b304290bb480d3ca90409b366ad02749f9b28c793b0411d4a9805672",
+      "canonicalDefDigestMatchesScope006V2": true,
+      "category": "CAT_C",
+      "odS6Decision": [
+        "S6-D2P5-HOIHOP"
+      ],
+      "requiredOwnerDecisions": [
+        "OD-S6-HOIHOP-01"
+      ],
+      "technicallyReady": true,
+      "sourceReady": true,
+      "editoriallyReady": false,
+      "authorityReady": false,
+      "runtimeEligible": false,
+      "includedInUpperCeiling38": true,
+      "blockedBy": [
+        "AUTHORITY_V2_SCOPE_006_UNADOPTED",
+        "B3_RELEASE_POLICY_3_FRESH_REVIEW",
+        "OWNER_SUBSTANTIVE_DECISION_REQUIRED"
+      ]
+    },
+    {
+      "formationId": "combo_05",
+      "definitionId": "FD-V05A",
+      "definitionDigest": "1426bc310accbdc34912eb4270187b99257ee333efa421c0a61f8792b3af8fed",
+      "canonicalDefDigestMatchesScope006V2": true,
+      "category": "CAT_C",
+      "odS6Decision": [
+        "S6-D2P3-EXT",
+        "S6-D2P7-PREFACE",
+        "S6-D2P8-OPS",
+        "S6-SP01-KONG"
+      ],
+      "requiredOwnerDecisions": [
+        "OD-S6-MULTI-SCHOOL-CONTESTED-01"
+      ],
+      "technicallyReady": true,
+      "sourceReady": true,
+      "editoriallyReady": false,
+      "authorityReady": false,
+      "runtimeEligible": false,
+      "includedInUpperCeiling38": true,
+      "blockedBy": [
+        "AUTHORITY_V2_SCOPE_006_UNADOPTED",
+        "B3_RELEASE_POLICY_3_FRESH_REVIEW",
+        "OWNER_SUBSTANTIVE_DECISION_REQUIRED"
+      ]
+    },
+    {
+      "formationId": "combo_06",
+      "definitionId": "FD-P3-06",
+      "definitionDigest": "b4ee569b68590cd9ded44d2236178226b09dbc87cee9e136afc9467c58f1421b",
+      "canonicalDefDigestMatchesScope006V2": true,
+      "category": "CAT_B",
+      "odS6Decision": [
+        "S6-D2P3-EXT",
+        "S6-D2P7-PREFACE",
+        "S6-D2P8-OPS",
+        "S6-SP01-KONG"
+      ],
+      "requiredOwnerDecisions": [],
+      "technicallyReady": true,
+      "sourceReady": true,
+      "editoriallyReady": false,
+      "authorityReady": false,
+      "runtimeEligible": false,
+      "includedInUpperCeiling38": true,
+      "blockedBy": [
+        "AUTHORITY_V2_SCOPE_006_UNADOPTED",
+        "B3_RELEASE_POLICY_3_FRESH_REVIEW"
+      ]
+    },
+    {
+      "formationId": "combo_09",
+      "definitionId": "FD-04",
+      "definitionDigest": "7dba51cab569f0e8d61bfc3680311bf80df91abf22ba10ac170ec26a669185de",
+      "canonicalDefDigestMatchesScope006V2": true,
+      "category": "CAT_B",
+      "odS6Decision": [
+        "S6-D2P7-PREFACE",
+        "S6-D2P8-OPS",
+        "S6-SP01-KONG"
+      ],
+      "requiredOwnerDecisions": [],
+      "technicallyReady": true,
+      "sourceReady": true,
+      "editoriallyReady": false,
+      "authorityReady": false,
+      "runtimeEligible": false,
+      "includedInUpperCeiling38": true,
+      "blockedBy": [
+        "AUTHORITY_V2_SCOPE_006_UNADOPTED",
+        "B3_RELEASE_POLICY_3_FRESH_REVIEW"
+      ]
+    },
+    {
+      "formationId": "combo_11",
+      "definitionId": "FD-V11A",
+      "definitionDigest": "b69defc831ef6cf5b6788b77fc392468f65c2f43dc05baf547aa546c81f0198e",
+      "canonicalDefDigestMatchesScope006V2": true,
+      "category": "CAT_C",
+      "odS6Decision": [
+        "S6-D2P3-EXT",
+        "S6-D2P7-PREFACE",
+        "S6-D2P8-OPS",
+        "S6-SP01-KONG"
+      ],
+      "requiredOwnerDecisions": [
+        "OD-S6-MULTI-SCHOOL-CONTESTED-01"
+      ],
+      "technicallyReady": true,
+      "sourceReady": true,
+      "editoriallyReady": false,
+      "authorityReady": false,
+      "runtimeEligible": false,
+      "includedInUpperCeiling38": true,
+      "blockedBy": [
+        "AUTHORITY_V2_SCOPE_006_UNADOPTED",
+        "B3_RELEASE_POLICY_3_FRESH_REVIEW",
+        "OWNER_SUBSTANTIVE_DECISION_REQUIRED"
+      ]
+    },
+    {
+      "formationId": "combo_15",
+      "definitionId": "W3-GATED-01-COMBO_15",
+      "definitionDigest": "177824e88fa6a2cdda0eb4faf9a56f504e7cc9a7d07efbb14e18afd9c378cd98",
+      "canonicalDefDigestMatchesScope006V2": true,
+      "category": "CAT_C",
+      "odS6Decision": [
+        "S6-D2P3-EXT",
+        "S6-D2P8-OPS",
+        "S6-D3-NATAL"
+      ],
+      "requiredOwnerDecisions": [
+        "OD-S6-MULTI-SCHOOL-CONTESTED-01"
+      ],
+      "technicallyReady": false,
+      "sourceReady": true,
+      "editoriallyReady": false,
+      "authorityReady": false,
+      "runtimeEligible": false,
+      "includedInUpperCeiling38": true,
+      "blockedBy": [
+        "AUTHORITY_V2_SCOPE_006_UNADOPTED",
+        "B3_RELEASE_POLICY_3_FRESH_REVIEW",
+        "OWNER_SUBSTANTIVE_DECISION_REQUIRED",
+        "REQUIRES_GATE2_IMPLEMENTATION_FIX",
+        "NEON-P5C-04 Menh/Than AST split & unsupported exclusion cleanup",
+        "OWNER_ADOPTION_REQUIRED"
+      ]
+    },
+    {
+      "formationId": "combo_19",
+      "definitionId": "FD-P3-19",
+      "definitionDigest": "d41d3beeb94e4f0a4d9afbae682d91bf2a617a9dd5b42e578c2855ddf3a15212",
+      "canonicalDefDigestMatchesScope006V2": true,
+      "category": "CAT_C",
+      "odS6Decision": [
+        "S6-D2P3-EXT",
+        "S6-D2P8-OPS"
+      ],
+      "requiredOwnerDecisions": [
+        "OD-S6-COMBO19-ANCHOR-01"
+      ],
+      "technicallyReady": true,
+      "sourceReady": false,
+      "editoriallyReady": false,
+      "authorityReady": false,
+      "runtimeEligible": false,
+      "includedInUpperCeiling38": true,
+      "blockedBy": [
+        "AUTHORITY_V2_SCOPE_006_UNADOPTED",
+        "B3_RELEASE_POLICY_3_FRESH_REVIEW",
+        "OWNER_SUBSTANTIVE_DECISION_REQUIRED",
+        "SOURCE_BLOCKED_OR_CONTESTED"
+      ]
+    },
+    {
+      "formationId": "combo_25",
+      "definitionId": "FD-P3-25",
+      "definitionDigest": "52d2880934f88ea43898294e74f4f9ced2a6ae1a74ec714ed02442c67a2a0c40",
+      "canonicalDefDigestMatchesScope006V2": true,
+      "category": "CAT_C",
+      "odS6Decision": [
+        "S6-D2P3-EXT",
+        "S6-D2P8-OPS",
+        "S6-D3-NATAL"
+      ],
+      "requiredOwnerDecisions": [
+        "OD-S6-BARE-LOC-01"
+      ],
+      "technicallyReady": true,
+      "sourceReady": false,
+      "editoriallyReady": false,
+      "authorityReady": false,
+      "runtimeEligible": false,
+      "includedInUpperCeiling38": false,
+      "blockedBy": [
+        "AUTHORITY_V2_SCOPE_006_UNADOPTED",
+        "B3_RELEASE_POLICY_3_FRESH_REVIEW",
+        "OWNER_SUBSTANTIVE_DECISION_REQUIRED",
+        "SOURCE_BLOCKED_OR_CONTESTED",
+        "FD-P3-25 remains CONTESTED/UNRESOLVED on bare Loc (R-LOC-TON vs R-HOA-LOC)",
+        "CEILING_EXCLUDED",
+        "OWNER_ADOPTION_REQUIRED"
+      ]
+    },
+    {
+      "formationId": "combo_27",
+      "definitionId": "FD-P3-27",
+      "definitionDigest": "a39e3b5bb621b6f1aba0df8c7deb5ebf7f5e890cfb69bc961a6ef869100e9170",
+      "canonicalDefDigestMatchesScope006V2": true,
+      "category": "CAT_C",
+      "odS6Decision": [
+        "S6-D2P3-EXT",
+        "S6-D2P5-HOIHOP",
+        "S6-D2P7-PREFACE"
+      ],
+      "requiredOwnerDecisions": [
+        "OD-S6-HOIHOP-01",
+        "OD-S6-PREFACE-BREAKERS-01"
+      ],
+      "technicallyReady": true,
+      "sourceReady": true,
+      "editoriallyReady": false,
+      "authorityReady": false,
+      "runtimeEligible": false,
+      "includedInUpperCeiling38": true,
+      "blockedBy": [
+        "AUTHORITY_V2_SCOPE_006_UNADOPTED",
+        "B3_RELEASE_POLICY_3_FRESH_REVIEW",
+        "OWNER_SUBSTANTIVE_DECISION_REQUIRED",
+        "REQUIRES_EDITORIAL_REVISION"
+      ]
+    },
+    {
+      "formationId": "combo_33",
+      "definitionId": "FD-P3-33",
+      "definitionDigest": "21c6f26c122365b4ea306871bd76958ee5236af111fdc9e299c882bc3d658ea6",
+      "canonicalDefDigestMatchesScope006V2": true,
+      "category": "CAT_B",
+      "odS6Decision": [
+        "S6-D2P7-PREFACE",
+        "S6-D2P8-OPS",
+        "S6-D3-NATAL"
+      ],
+      "requiredOwnerDecisions": [],
+      "technicallyReady": true,
+      "sourceReady": true,
+      "editoriallyReady": false,
+      "authorityReady": false,
+      "runtimeEligible": false,
+      "includedInUpperCeiling38": true,
+      "blockedBy": [
+        "AUTHORITY_V2_SCOPE_006_UNADOPTED",
+        "B3_RELEASE_POLICY_3_FRESH_REVIEW"
+      ]
+    },
+    {
+      "formationId": "combo_36",
+      "definitionId": "FD-03",
+      "definitionDigest": "ddb6ef350f536b8304349d445d5b6655b750c76cfa32a1f35ab026b47b4f8b52",
+      "canonicalDefDigestMatchesScope006V2": true,
+      "category": "CAT_B",
+      "odS6Decision": [
+        "S6-D2P7-PREFACE"
+      ],
+      "requiredOwnerDecisions": [],
+      "technicallyReady": true,
+      "sourceReady": true,
+      "editoriallyReady": false,
+      "authorityReady": false,
+      "runtimeEligible": false,
+      "includedInUpperCeiling38": true,
+      "blockedBy": [
+        "AUTHORITY_V2_SCOPE_006_UNADOPTED",
+        "B3_RELEASE_POLICY_3_FRESH_REVIEW"
+      ]
+    },
+    {
+      "formationId": "combo_38",
+      "definitionId": "FD-V38B",
+      "definitionDigest": "531814c1ffe276054d73d36086634d9d5348a225a520adea70f6cbbfefa4e17a",
+      "canonicalDefDigestMatchesScope006V2": true,
+      "category": "CAT_C",
+      "odS6Decision": [
+        "S6-D2P3-EXT",
+        "S6-D2P7-PREFACE",
+        "S6-D2P8-OPS",
+        "S6-SP01-KONG"
+      ],
+      "requiredOwnerDecisions": [
+        "OD-S6-MULTI-SCHOOL-CONTESTED-01"
+      ],
+      "technicallyReady": true,
+      "sourceReady": true,
+      "editoriallyReady": false,
+      "authorityReady": false,
+      "runtimeEligible": false,
+      "includedInUpperCeiling38": true,
+      "blockedBy": [
+        "AUTHORITY_V2_SCOPE_006_UNADOPTED",
+        "B3_RELEASE_POLICY_3_FRESH_REVIEW",
+        "OWNER_SUBSTANTIVE_DECISION_REQUIRED"
+      ]
+    },
+    {
+      "formationId": "combo_44",
+      "definitionId": "W3-GATED-02-COMBO_44",
+      "definitionDigest": "6fd0861b1c04743166cb6265e48bca501464c9e1ece89eaf1bb285efd1ef10be",
+      "canonicalDefDigestMatchesScope006V2": true,
+      "category": "CAT_B",
+      "odS6Decision": [
+        "S6-D2P8-OPS",
+        "S6-D3-NATAL"
+      ],
+      "requiredOwnerDecisions": [],
+      "technicallyReady": true,
+      "sourceReady": false,
+      "editoriallyReady": false,
+      "authorityReady": false,
+      "runtimeEligible": false,
+      "includedInUpperCeiling38": true,
+      "blockedBy": [
+        "AUTHORITY_V2_SCOPE_006_UNADOPTED",
+        "B3_RELEASE_POLICY_3_FRESH_REVIEW",
+        "REQUIRES_EDITORIAL_REVISION"
+      ]
+    },
+    {
+      "formationId": "combo_45",
+      "definitionId": "W3-GATED-03-COMBO_45",
+      "definitionDigest": "55704730bccb9da05ed58a1d9c2ec40a66a1edbf30e3076ba37b5193b6d9422a",
+      "canonicalDefDigestMatchesScope006V2": true,
+      "category": "CAT_B",
+      "odS6Decision": [
+        "S6-D2P8-OPS",
+        "S6-SP01-KONG"
+      ],
+      "requiredOwnerDecisions": [],
+      "technicallyReady": true,
+      "sourceReady": true,
+      "editoriallyReady": false,
+      "authorityReady": false,
+      "runtimeEligible": false,
+      "includedInUpperCeiling38": true,
+      "blockedBy": [
+        "AUTHORITY_V2_SCOPE_006_UNADOPTED",
+        "B3_RELEASE_POLICY_3_FRESH_REVIEW",
+        "REQUIRES_EDITORIAL_REVISION",
+        "NEON-P5C-04 & OD-INTERP-02 adverse prose repair",
+        "OWNER_ADOPTION_REQUIRED"
+      ]
+    },
+    {
+      "formationId": "combo_57",
+      "definitionId": "W3-W1-COMBO_57",
+      "definitionDigest": "4739e1f3d6906238948d11a3368ad71cba51696c19774d9c8850b61d288f26f3",
+      "canonicalDefDigestMatchesScope006V2": true,
+      "category": "CAT_B",
+      "odS6Decision": [
+        "S6-D2P8-OPS",
+        "S6-D3-NATAL"
+      ],
+      "requiredOwnerDecisions": [],
+      "technicallyReady": false,
+      "sourceReady": true,
+      "editoriallyReady": false,
+      "authorityReady": false,
+      "runtimeEligible": false,
+      "includedInUpperCeiling38": true,
+      "blockedBy": [
+        "AUTHORITY_V2_SCOPE_006_UNADOPTED",
+        "B3_RELEASE_POLICY_3_FRESH_REVIEW",
+        "REQUIRES_GATE2_IMPLEMENTATION_FIX",
+        "NEON-P5C-05 additive W3-W1-COMBO_57 (preserve immutable FD-P57)",
+        "OWNER_ADOPTION_REQUIRED"
+      ]
+    },
+    {
+      "formationId": "combo_58",
+      "definitionId": "W3-W1-COMBO_58",
+      "definitionDigest": "fcdcabad9fd33a0fbd89d8e90dc1ee22c929fff001ec6e39417e4bb05dd78a5a",
+      "canonicalDefDigestMatchesScope006V2": true,
+      "category": "CAT_B",
+      "odS6Decision": [
+        "S6-D1-MENH",
+        "S6-D2P7-PREFACE",
+        "S6-D2P8-OPS",
+        "S6-D3-NATAL"
+      ],
+      "requiredOwnerDecisions": [],
+      "technicallyReady": false,
+      "sourceReady": true,
+      "editoriallyReady": false,
+      "authorityReady": false,
+      "runtimeEligible": false,
+      "includedInUpperCeiling38": true,
+      "blockedBy": [
+        "AUTHORITY_V2_SCOPE_006_UNADOPTED",
+        "B3_RELEASE_POLICY_3_FRESH_REVIEW",
+        "REQUIRES_GATE2_IMPLEMENTATION_FIX",
+        "NEON-P5C-05 additive W3-W1-COMBO_58 (preserve immutable FD-P58 & FREL-01)",
+        "OWNER_ADOPTION_REQUIRED"
+      ]
+    },
+    {
+      "formationId": "dingfu-02",
+      "definitionId": "W3-DISP-24-DINGFU_02",
+      "definitionDigest": "923dd2c708917583a3ea3bcafb655c80c82463586b26d9755cca7cd7cce3a7c5",
+      "canonicalDefDigestMatchesScope006V2": true,
+      "category": "CAT_C",
+      "odS6Decision": [
+        "S6-D2P3-EXT",
+        "S6-D2P7-PREFACE",
+        "S6-D2P8-OPS",
+        "S6-EXT07-OFFSET"
+      ],
+      "requiredOwnerDecisions": [
+        "OD-S6-MULTI-SCHOOL-CONTESTED-01",
+        "OD-S6-PREFACE-BREAKERS-01"
+      ],
+      "technicallyReady": true,
+      "sourceReady": true,
+      "editoriallyReady": false,
+      "authorityReady": false,
+      "runtimeEligible": false,
+      "includedInUpperCeiling38": true,
+      "blockedBy": [
+        "AUTHORITY_V2_SCOPE_006_UNADOPTED",
+        "B3_RELEASE_POLICY_3_FRESH_REVIEW",
+        "OWNER_SUBSTANTIVE_DECISION_REQUIRED"
+      ]
+    },
+    {
+      "formationId": "dingfu-03",
+      "definitionId": "W3-PURE-06-DINGFU-03",
+      "definitionDigest": "838244b8092337f42eb37c62aaac8bea5e9112c13ff40155d7f67688a359d3f8",
+      "canonicalDefDigestMatchesScope006V2": true,
+      "category": "CAT_C",
+      "odS6Decision": [
+        "S6-D2P3-EXT",
+        "S6-D2P8-OPS"
+      ],
+      "requiredOwnerDecisions": [
+        "OD-S6-BARE-LOC-01"
+      ],
+      "technicallyReady": false,
+      "sourceReady": true,
+      "editoriallyReady": false,
+      "authorityReady": false,
+      "runtimeEligible": false,
+      "includedInUpperCeiling38": true,
+      "blockedBy": [
+        "AUTHORITY_V2_SCOPE_006_UNADOPTED",
+        "B3_RELEASE_POLICY_3_FRESH_REVIEW",
+        "OWNER_SUBSTANTIVE_DECISION_REQUIRED",
+        "REQUIRES_GATE2_IMPLEMENTATION_FIX",
+        "v2 re-pin at v3Inputs.js:2751-2767 & v3Policy.js:180,195 (tai_loc_giap_ma)",
+        "OD-S6-BARE-LOC-01",
+        "OWNER_ADOPTION_REQUIRED"
+      ]
+    },
+    {
+      "formationId": "dinggui-01",
+      "definitionId": "W3-GATED-04-DINGGUI-01",
+      "definitionDigest": "7ea6932d27030915498f5b8f23c040cb7932e9ca157d13263d073c96b20644c0",
+      "canonicalDefDigestMatchesScope006V2": true,
+      "category": "CAT_C",
+      "odS6Decision": [
+        "S6-D2P7-PREFACE",
+        "S6-D2P8-OPS",
+        "S6-SP01-KONG"
+      ],
+      "requiredOwnerDecisions": [
+        "OD-S6-PREFACE-BREAKERS-01"
+      ],
+      "technicallyReady": false,
+      "sourceReady": true,
+      "editoriallyReady": false,
+      "authorityReady": false,
+      "runtimeEligible": false,
+      "includedInUpperCeiling38": true,
+      "blockedBy": [
+        "AUTHORITY_V2_SCOPE_006_UNADOPTED",
+        "B3_RELEASE_POLICY_3_FRESH_REVIEW",
+        "OWNER_SUBSTANTIVE_DECISION_REQUIRED",
+        "REQUIRES_GATE2_IMPLEMENTATION_FIX",
+        "NEON-P5C-04 than mismatch & 7-star Cat Tinh substitution removal",
+        "OWNER_ADOPTION_REQUIRED"
+      ]
+    },
+    {
+      "formationId": "dinggui-08",
+      "definitionId": "W3-DISP-22-DINGGUI_08",
+      "definitionDigest": "e3d9e112bff03d3f5ae3c3d999b38ed2d650c4a113b8e81ba996d6cd4c3466fd",
+      "canonicalDefDigestMatchesScope006V2": true,
+      "category": "CAT_C",
+      "odS6Decision": [
+        "S6-D2P3-EXT",
+        "S6-D2P8-OPS",
+        "S6-EXT07-OFFSET"
+      ],
+      "requiredOwnerDecisions": [
+        "OD-S6-DINGGUI08-01"
+      ],
+      "technicallyReady": false,
+      "sourceReady": true,
+      "editoriallyReady": false,
+      "authorityReady": false,
+      "runtimeEligible": false,
+      "includedInUpperCeiling38": true,
+      "blockedBy": [
+        "AUTHORITY_V2_SCOPE_006_UNADOPTED",
+        "B3_RELEASE_POLICY_3_FRESH_REVIEW",
+        "OWNER_SUBSTANTIVE_DECISION_REQUIRED",
+        "REQUIRES_GATE2_IMPLEMENTATION_FIX",
+        "CW-62 4-profile AST at catalogW1Ext.js:3536-3640",
+        "S6-EXT07-OFFSET",
+        "OWNER_ADOPTION_REQUIRED"
+      ]
+    },
+    {
+      "formationId": "dinggui-22",
+      "definitionId": "W3-GATED-05-DINGGUI-22",
+      "definitionDigest": "cba82aac6c4faf416802c4be6b7417dcef3acd88e7b019f17224b71408df573b",
+      "canonicalDefDigestMatchesScope006V2": true,
+      "category": "CAT_B",
+      "odS6Decision": [
+        "S6-D1-MENH",
+        "S6-D2P8-OPS",
+        "S6-D3-NATAL"
+      ],
+      "requiredOwnerDecisions": [],
+      "technicallyReady": true,
+      "sourceReady": true,
+      "editoriallyReady": false,
+      "authorityReady": false,
+      "runtimeEligible": false,
+      "includedInUpperCeiling38": true,
+      "blockedBy": [
+        "AUTHORITY_V2_SCOPE_006_UNADOPTED",
+        "B3_RELEASE_POLICY_3_FRESH_REVIEW"
+      ]
+    },
+    {
+      "formationId": "dinggui-25",
+      "definitionId": "W3-DISP-23-DINGGUI_25",
+      "definitionDigest": "3337c3f6835ac209326fa40181a9a5db59aef61ba5cd64a2b3870c6e1f28f674",
+      "canonicalDefDigestMatchesScope006V2": true,
+      "category": "CAT_C",
+      "odS6Decision": [
+        "S6-D2P3-EXT",
+        "S6-D2P8-OPS",
+        "S6-D3-NATAL"
+      ],
+      "requiredOwnerDecisions": [
+        "OD-S6-MULTI-SCHOOL-CONTESTED-01"
+      ],
+      "technicallyReady": true,
+      "sourceReady": true,
+      "editoriallyReady": false,
+      "authorityReady": false,
+      "runtimeEligible": false,
+      "includedInUpperCeiling38": true,
+      "blockedBy": [
+        "AUTHORITY_V2_SCOPE_006_UNADOPTED",
+        "B3_RELEASE_POLICY_3_FRESH_REVIEW",
+        "OWNER_SUBSTANTIVE_DECISION_REQUIRED",
+        "REQUIRES_EDITORIAL_REVISION"
+      ]
+    },
+    {
+      "formationId": "dingpin-01",
+      "definitionId": "W3-GATED-06-DINGPIN-01",
+      "definitionDigest": "4abe93d75d5792dca7014e48a30b2245f9fd078fc6f650770617e10354b709d5",
+      "canonicalDefDigestMatchesScope006V2": true,
+      "category": "CAT_B",
+      "odS6Decision": [
+        "S6-D2P8-OPS",
+        "S6-SP01-KONG"
+      ],
+      "requiredOwnerDecisions": [],
+      "technicallyReady": true,
+      "sourceReady": true,
+      "editoriallyReady": false,
+      "authorityReady": false,
+      "runtimeEligible": false,
+      "includedInUpperCeiling38": true,
+      "blockedBy": [
+        "AUTHORITY_V2_SCOPE_006_UNADOPTED",
+        "B3_RELEASE_POLICY_3_FRESH_REVIEW"
+      ]
+    },
+    {
+      "formationId": "dingpin-05",
+      "definitionId": "W3-GATED-07-DINGPIN-05",
+      "definitionDigest": "337006f2a0baac340b65fd156f404c937a3b265fe6ce6fc3fe3513c472c4ba9c",
+      "canonicalDefDigestMatchesScope006V2": true,
+      "category": "CAT_B",
+      "odS6Decision": [
+        "S6-D2P8-OPS"
+      ],
+      "requiredOwnerDecisions": [],
+      "technicallyReady": true,
+      "sourceReady": true,
+      "editoriallyReady": false,
+      "authorityReady": false,
+      "runtimeEligible": false,
+      "includedInUpperCeiling38": true,
+      "blockedBy": [
+        "AUTHORITY_V2_SCOPE_006_UNADOPTED",
+        "B3_RELEASE_POLICY_3_FRESH_REVIEW"
+      ]
+    },
+    {
+      "formationId": "dingpin-06",
+      "definitionId": "W3-GATED-08-DINGPIN-06",
+      "definitionDigest": "194b8c0df144001b639f7e6e105e1a48247d908190f1e2413ef436cbeb90f0b9",
+      "canonicalDefDigestMatchesScope006V2": true,
+      "category": "CAT_B",
+      "odS6Decision": [
+        "S6-D1-MENH",
+        "S6-D2P8-OPS"
+      ],
+      "requiredOwnerDecisions": [],
+      "technicallyReady": true,
+      "sourceReady": true,
+      "editoriallyReady": false,
+      "authorityReady": false,
+      "runtimeEligible": false,
+      "includedInUpperCeiling38": true,
+      "blockedBy": [
+        "AUTHORITY_V2_SCOPE_006_UNADOPTED",
+        "B3_RELEASE_POLICY_3_FRESH_REVIEW"
+      ]
+    },
+    {
+      "formationId": "dingpin-08",
+      "definitionId": "W3-GATED-09-DINGPIN-08",
+      "definitionDigest": "a7f2f96340842f05ad33f42e3271d88dcbb68f2f64a501377c28361c5294fad6",
+      "canonicalDefDigestMatchesScope006V2": true,
+      "category": "CAT_B",
+      "odS6Decision": [
+        "S6-D2P8-OPS",
+        "S6-D3-NATAL"
+      ],
+      "requiredOwnerDecisions": [],
+      "technicallyReady": true,
+      "sourceReady": true,
+      "editoriallyReady": false,
+      "authorityReady": false,
+      "runtimeEligible": false,
+      "includedInUpperCeiling38": true,
+      "blockedBy": [
+        "AUTHORITY_V2_SCOPE_006_UNADOPTED",
+        "B3_RELEASE_POLICY_3_FRESH_REVIEW"
+      ]
+    },
+    {
+      "formationId": "patterns-21",
+      "definitionId": "W3-DISP-20-PATTERNS_21",
+      "definitionDigest": "50568125cc75946dc7ca0e6dc1a9cb8e54ca3dd8d128f0119acad3ef01fff533",
+      "canonicalDefDigestMatchesScope006V2": true,
+      "category": "CAT_B",
+      "odS6Decision": [
+        "S6-D2P3-EXT",
+        "S6-D2P8-OPS"
+      ],
+      "requiredOwnerDecisions": [],
+      "technicallyReady": true,
+      "sourceReady": true,
+      "editoriallyReady": false,
+      "authorityReady": false,
+      "runtimeEligible": false,
+      "includedInUpperCeiling38": true,
+      "blockedBy": [
+        "AUTHORITY_V2_SCOPE_006_UNADOPTED",
+        "B3_RELEASE_POLICY_3_FRESH_REVIEW",
+        "REQUIRES_EDITORIAL_REVISION"
+      ]
+    },
+    {
+      "formationId": "patterns-27",
+      "definitionId": "W3-DISP-21-PATTERNS_27",
+      "definitionDigest": "a102942432fa022e5068b14f43dc8f4c7a6221774e18147b5b6a14faa779ad53",
+      "canonicalDefDigestMatchesScope006V2": true,
+      "category": "CAT_B",
+      "odS6Decision": [
+        "S6-D2P3-EXT",
+        "S6-D2P8-OPS"
+      ],
+      "requiredOwnerDecisions": [],
+      "technicallyReady": true,
+      "sourceReady": true,
+      "editoriallyReady": false,
+      "authorityReady": false,
+      "runtimeEligible": false,
+      "includedInUpperCeiling38": true,
+      "blockedBy": [
+        "AUTHORITY_V2_SCOPE_006_UNADOPTED",
+        "B3_RELEASE_POLICY_3_FRESH_REVIEW",
+        "REQUIRES_EDITORIAL_REVISION"
+      ]
+    }
+  ]
+}

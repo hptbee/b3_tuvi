@@ -1,0 +1,171 @@
+{
+  "schema": "b3.wave9-ws11-f5s1-and-ws12-d4d5d7-readiness/1",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "claimedReleasedDelta": 0,
+  "activationStatus": "ACTIVATION_BLOCKED_PENDING_OWNER_GITHUB_DELEGATION_AND_TWO_PR_AUTHORITY_V2",
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "ownerAuthorized": false,
+  "releaseAuthorized": false,
+  "isPermissionToPublish": false,
+  "scoring": "NONE",
+  "netting": false,
+  "winner": null,
+  "baselineWorktree": "anti1-w9-baseline",
+  "baselineBranch": "anti1/w9-conditional-activation-readiness",
+  "baselineCommitSha": "559f8e4d526856a90849035ecbdcdee5ab6d3132",
+  "v3DomainAuthorityV2Base": "fd6c5e1ad851531c5b3273fdcfc70be535bb4759",
+  "v3ReleaseSha256Lf": "b4faf5b7a1526a962e28d309c5f506c9c5562db6760fa92a892e602ca77a6b90",
+  "aiReleaseLedgerSha256Lf": "f6902ec0b3c2d029bf9e17429b12e7f04882e6cc25c8ce8839f202dd56ac0b43",
+  "gate3AF5S1": {
+    "adapterPath": "backend/src/knowledge/semantics/interpretationV3/wave2OverlayReviewAdapter.js",
+    "pinsPath": "backend/src/knowledge/semantics/interpretationV3/wave2-overlay-reviewed-pins.v1.json",
+    "pinsDigest": "aa5381e7fa2975b9139b49b50ce41594aa7a14265a2ea78f699f3de1a2761c65",
+    "overlayId": "F5-S1",
+    "supersedes": "F5",
+    "candidateId": "CSI-v1-tu_vi-menh-17",
+    "sourceSpans": {
+      "j2_135": {
+        "source": "J2",
+        "line": 135,
+        "lfSha256": "051613a79aabc887c7c7fcfb5ff1a26626991189848046b1a05d13d51cd7b5bb",
+        "role": "condition",
+        "dispute": "DSP-58",
+        "status": "CONDITION_BOUND"
+      },
+      "j2_137": {
+        "source": "J2",
+        "line": 137,
+        "lfSha256": "12d204d9d9d95c34be2f0baa805b2f64a05bf653d3c1c2a56e679351737448b4",
+        "role": "primary",
+        "dispute": "DSP-10",
+        "openOperand": "RU.ERSHA",
+        "status": "FAIL_CLOSED_UNRESOLVED"
+      }
+    },
+    "inProfile": false,
+    "editorialRelease": "WITHHELD"
+  },
+  "gate3BJ1Major5": {
+    "proposalPath": "docs/engineering/release-preparation/phase5d1-ws4-j1-contracts/j1-contract-proposal.v1.json",
+    "contractId": "MDC-CT13-06-J1/1",
+    "proposalState": "PROPOSED_NOT_ADOPTED",
+    "j1ThienLuongAbsentLocally": true,
+    "j1GatedCount": 3,
+    "noStandaloneClassicalClauseCount": 2,
+    "preservedDerivedCells": [
+      "that_sat:tai_bach",
+      "thien_luong:phuc_duc"
+    ],
+    "readyForAuthoringToday": 0
+  },
+  "d4d5d7Readiness": {
+    "m6m7ConsistencyAuditor": {
+      "path": "backend/private/integrationHub/m6m7ConsistencyAuditor.js",
+      "forbiddenPublicLeakKeysLineRange": [
+        155,
+        185
+      ],
+      "forbiddenPublicLeakKeysCount": 29,
+      "forbiddenPublicLeakKeys": [
+        "wave5ControlledSynthesis",
+        "releasedEditorialEnvelope",
+        "experimentalStructuralEnvelope",
+        "linkageDimensions",
+        "bridgeDigest",
+        "auditDigest",
+        "trungChau60",
+        "phiTinh",
+        "formationsV3Ext",
+        "formationParity",
+        "daiVanPointer",
+        "luuNienPointer",
+        "threePlateOverlay",
+        "tamBan",
+        "temporalBoundary",
+        "temporalReadiness",
+        "fourLayerIsolation",
+        "d4ContractBoundary",
+        "d4GovernanceGuard",
+        "unresolvedAndCountervailing",
+        "eventDate",
+        "predictedDate",
+        "predictedEvent",
+        "datedEvent",
+        "numericScore",
+        "polarityScore",
+        "nettedPolarity",
+        "netScore",
+        "totalScore"
+      ],
+      "forbiddenSchemaRegexLineRange": [
+        187,
+        195
+      ],
+      "forbiddenSchemaRegexCount": 7,
+      "forbiddenSchemaRegexes": [
+        "/b3\\.private-/i,",
+        "/b3\\.temporal-/i,",
+        "/b3\\.m6-/i,",
+        "/b3\\.m7-/i,",
+        "/b3\\.chart-evidence\\//i,",
+        "/b3\\.formations-ast\\/3-ext/i,",
+        "/m6m7ConsistencyAuditor/i,"
+      ]
+    },
+    "publicSurfaceBudgets": {
+      "temporalSurfaceSchema": "b3.public.temporal-surface/1",
+      "temporalSurfaceMaxBytes": 131072,
+      "temporalSurfaceMaxKiB": 128,
+      "temporalSurfaceRef": "backend/src/time/sharedTemporalDisplay.js:64-65",
+      "d4SummaryMaxBytes": 262144,
+      "d4SummaryMaxKiB": 256,
+      "d4SummaryRef": "backend/src/interpretation/releasedSynthesisSections.js:1132"
+    },
+    "temporalParityGapsVsPost1144ReadingLayers": [
+      {
+        "gapId": "TEMP-PARITY-01",
+        "area": "viewConv leapDay15 checks",
+        "detail": "frontend/src/tuvi/readingLayers.js checks natal effectiveCalendar.leapDay15 (L432-438, L1622-1623) but lacks viewConv leapDay15 parity checks vs sharedTemporalDisplay.js (L873, L942-943, L980-981)."
+      },
+      {
+        "gapId": "TEMP-PARITY-02",
+        "area": "e4bTetVsLapXuan omitted from hasUncertainty",
+        "detail": "isE4bBoundary is computed at L1624 but excluded from hasUncertainty = calendarBoundaryUncertain || hourUncertain || isLeapFirstHalf at L1625."
+      },
+      {
+        "gapId": "TEMP-PARITY-03",
+        "area": "1984 UTC+7/UTC+8 divergence omitted from hasUncertainty",
+        "detail": "is1984Utc7VsUtc8 is computed at L1621 (disclosed at L1885, L1913) but excluded from hasUncertainty at L1625."
+      }
+    ],
+    "liveLineRefs": {
+      "readingLayersBuildTemporalDisplayModel": "frontend/src/tuvi/readingLayers.js:1611-1679",
+      "readingLayersHasUncertainty": "frontend/src/tuvi/readingLayers.js:1621-1625",
+      "readingLayersBoundaryDisclosures": "frontend/src/tuvi/readingLayers.js:1879-1924",
+      "readingLayersDerivedRuleTally": "frontend/src/tuvi/readingLayers.js:2203",
+      "elevenLayerReadingHubTemporal": "frontend/src/components/ElevenLayerReadingHub.jsx:238",
+      "note": "Replaces stale pre-#1144 references (e.g. :994-1213)."
+    },
+    "d5MenhVcdBoundary": {
+      "borrowingDecision": "D5-S2_BLOCKED_WITHHELD",
+      "borrowedStarsMutateOccupancy": false,
+      "oppositeStemBorrowed": false
+    },
+    "ws14ParallelPrW9_1Note": {
+      "status": "PREPARED_IN_PARALLEL_PR_W9_1_NOT_YET_MERGED",
+      "components": [
+        "frontend/src/components/StarQuickView.jsx",
+        "frontend/src/features/birth-hour-comparison/BirthHourPage.jsx",
+        "frontend/src/components/ChartPrintSummary.jsx",
+        "frontend/src/components/readingHub/hubHelpers.js (computePalaceCoverageByFnId)"
+      ],
+      "mergedOnBaseline": false
+    }
+  }
+}

@@ -1,0 +1,1140 @@
+{
+  "schema": "b3.wave9-ws01-mdc-levelc2-readiness/1",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "claimedReleasedDelta": 0,
+  "activationStatus": "ACTIVATION_BLOCKED_PENDING_OWNER_GITHUB_DELEGATION_AND_TWO_PR_AUTHORITY_V2",
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "ownerAuthorized": false,
+  "releaseAuthorized": false,
+  "isPermissionToPublish": false,
+  "scoring": "NONE",
+  "netting": false,
+  "winner": null,
+  "baselineWorktree": "anti1-w9-baseline",
+  "baselineBranch": "anti1/w9-conditional-activation-readiness",
+  "baselineCommitSha": "559f8e4d526856a90849035ecbdcdee5ab6d3132",
+  "v3DomainAuthorityV2Base": "fd6c5e1ad851531c5b3273fdcfc70be535bb4759",
+  "v3ReleaseSha256Lf": "b4faf5b7a1526a962e28d309c5f506c9c5562db6760fa92a892e602ca77a6b90",
+  "aiReleaseLedgerSha256Lf": "f6902ec0b3c2d029bf9e17429b12e7f04882e6cc25c8ce8839f202dd56ac0b43",
+  "contractPackage": {
+    "contractId": "MDC-LEVELC/2",
+    "specId": "SUP-LEVELC-DFR/2",
+    "adoptionName": "SUP-LEVELC-V2",
+    "decisionContractPath": "docs/planning/adoption/pending/MDC-LEVELC-2/DECISION_CONTRACT_MDC_LEVELC_2.md",
+    "decisionContractLfSha256": "5416c9ed9f6e8d08f95a1edecb5210e7cf3fe9a385f6388c50a0dcfdf650d38d",
+    "decisionsSpecPath": "docs/planning/adoption/pending/MDC-LEVELC-2/supporting-level-c-decisions.v2.json",
+    "decisionsSpecLfSha256": "e8868708bd46e24522fb87e5e87adb3ccbf108d99ea87c12311d7e076f176700",
+    "consumerChecklistPath": "docs/planning/adoption/pending/MDC-LEVELC-2/CONSUMER_CHECKLIST.md",
+    "conciseTemplatePath": "docs/planning/adoption/pending/MDC-LEVELC-2/CONCISE_COMPLEMENT_TEMPLATE.md"
+  },
+  "strictFallbackPredicate": {
+    "expression": "explicitResults.length > 0 && explicitResults.every(r => r.conventionFree === true && r.result === 'DOES_NOT_APPLY')",
+    "emittedRegime": "derived_fallback",
+    "explicitRulePresent": false,
+    "formationPeerExcludedFromExplicitResults": true,
+    "vcdMenhAbsentAnchorTriggersFallback": false,
+    "negativeControlMatrix": [
+      {
+        "id": "NC-01",
+        "case": "All explicitResults (length >= 1) conventionFree === true && result === DOES_NOT_APPLY",
+        "formationPeer": false,
+        "triggersFallback": true,
+        "expectedAvailability": "released",
+        "expectedRegime": "derived_fallback"
+      },
+      {
+        "id": "NC-02",
+        "case": "Mixed DOES_NOT_APPLY + APPLIES / lifted APPLIES_UNDER_CONVENTION",
+        "formationPeer": false,
+        "triggersFallback": false,
+        "expectedAvailability": "released",
+        "expectedRegime": "explicit_rule"
+      },
+      {
+        "id": "NC-03",
+        "case": "Any explicit EXCLUDED (even conventionFree === true)",
+        "formationPeer": false,
+        "triggersFallback": false,
+        "expectedAvailability": "no_applicable",
+        "expectedRegime": null
+      },
+      {
+        "id": "NC-04",
+        "case": "Any explicit undetermined (non-empty conventions[])",
+        "formationPeer": false,
+        "triggersFallback": false,
+        "expectedAvailability": "not_evaluable",
+        "expectedRegime": null
+      },
+      {
+        "id": "NC-05",
+        "case": "Executor null / mismatched unitId / thrown exception",
+        "formationPeer": false,
+        "triggersFallback": false,
+        "expectedAvailability": "not_evaluable",
+        "expectedRegime": null
+      },
+      {
+        "id": "NC-06",
+        "case": "CONTESTED / UNRESOLVED / NOT_EVALUABLE",
+        "formationPeer": false,
+        "triggersFallback": false,
+        "expectedAvailability": "not_evaluable",
+        "expectedRegime": null
+      },
+      {
+        "id": "NC-07",
+        "case": "Missing explicit (authorizedExplicit.length === 0)",
+        "formationPeer": false,
+        "triggersFallback": false,
+        "expectedAvailability": "released",
+        "expectedRegime": "derived_rule"
+      },
+      {
+        "id": "NC-08",
+        "case": "Unknown convention or non-empty conventions[]",
+        "formationPeer": false,
+        "triggersFallback": false,
+        "expectedAvailability": "not_evaluable",
+        "expectedRegime": null
+      },
+      {
+        "id": "NC-09",
+        "case": "Invalid chart identity / certainty !== COMPUTED",
+        "formationPeer": false,
+        "triggersFallback": false,
+        "expectedAvailability": "not_evaluable",
+        "expectedRegime": null
+      },
+      {
+        "id": "NC-10",
+        "case": "VCD menh absent anchor star (starInPalace === false)",
+        "formationPeer": true,
+        "triggersFallback": false,
+        "expectedAvailability": "released",
+        "expectedRegime": "formation_peer"
+      },
+      {
+        "id": "NC-11",
+        "case": "formation_peer coexistence with all explicitResults conventionFree DOES_NOT_APPLY (F-06)",
+        "formationPeer": true,
+        "triggersFallback": true,
+        "expectedAvailability": "released",
+        "expectedRegime": "derived_fallback+formation_peer"
+      },
+      {
+        "id": "NC-12",
+        "case": "formation_peer alone with zero explicit single-star records",
+        "formationPeer": true,
+        "triggersFallback": false,
+        "expectedAvailability": "released",
+        "expectedRegime": "derived_rule+formation_peer"
+      }
+    ]
+  },
+  "counts": {
+    "supportingLevelCTotal": 839,
+    "proseHygieneLevelCStratumTotal": 847,
+    "overlappingTotal": 39,
+    "shadowedCount": 37,
+    "exp4Count": 2,
+    "nonOverlappingLevelCStratumCount": 808,
+    "allOverlappingContainPhraseKhongGhiCauLuanTrucTiep": true,
+    "overlappingExceeding600PublicWords": 39,
+    "overlappingTotalWordCountGt600": 39,
+    "overlappingBodyWordCountGt600": 6,
+    "overlappingBodyWordCountLe600": 33,
+    "overlappingBodyWordCountLe600Range": "559–599",
+    "wordCountDistinctionNote": "39/39 total wordCount > 600 (6/39 bodyWordCount > 600; remaining 33 are 559–599)."
+  },
+  "consumers": {
+    "checklistBackendFiles": [
+      {
+        "path": "backend/src/knowledge/v3Release/v3Runtime.js",
+        "lineRefs": [
+          66,
+          68,
+          69,
+          82,
+          84,
+          303,
+          304,
+          321,
+          331
+        ],
+        "note": "Post-#1144 line refs; V3_DOMAIN_AUTHORITY_V2_BASE at L66, DERIVED_DECISION_KEYS at L68, unconditional suppression at L303-304."
+      },
+      {
+        "path": "backend/src/knowledge/v3Release/v3Revisions.js",
+        "lineRefs": [],
+        "note": "Register successor revisions for the 39 re-authored :1 cards under new digests."
+      },
+      {
+        "path": "backend/src/knowledge/v3Release/v3ChartReadings.js",
+        "lineRefs": [
+          10,
+          65,
+          97,
+          101,
+          106,
+          107,
+          108,
+          114
+        ],
+        "note": "Classify derived_fallback alongside derived_rule without misclassifying as explicit_rule; preserve formation_peer coexistence."
+      }
+    ],
+    "checklistFrontendFiles": [
+      {
+        "path": "frontend/src/tuvi/v3PublicInterpretations.js",
+        "lineRefs": [
+          13,
+          44,
+          46,
+          48,
+          49
+        ],
+        "note": "Extend strict regime allowlist from explicit_rule|derived_rule to include derived_fallback."
+      },
+      {
+        "path": "frontend/src/tuvi/chartReadings.js",
+        "lineRefs": [],
+        "note": "Extend SUPPORTING_REGIMES set and regimes.length upper bound from 2 to 3."
+      },
+      {
+        "path": "frontend/src/tuvi/epistemicBadges.js",
+        "lineRefs": [],
+        "note": "Map derived_fallback to controlled_derived bucket."
+      },
+      {
+        "path": "frontend/src/tuvi/readingLayers.js",
+        "lineRefs": [
+          2203
+        ],
+        "note": "Post-#1144 line ref (2639 lines total): item.regime === derived_rule tally at L2203."
+      },
+      {
+        "path": "frontend/src/components/ElevenLayerReadingHub.jsx",
+        "lineRefs": [
+          77,
+          78,
+          318,
+          392
+        ],
+        "note": "Post-#1144 line ref (593 lines total): activeSupSummaryEntry.regimes.map at L78."
+      },
+      {
+        "path": "frontend/src/components/readingHub/StarPalaceLayers.jsx",
+        "lineRefs": [
+          10,
+          42,
+          118,
+          119,
+          285,
+          286,
+          339,
+          376,
+          378
+        ],
+        "note": "Post-#1144 extracted subcomponent from ElevenLayerReadingHub.jsx; renders regimeSummaryNoteVi and Sách cổ/Suy dẫn labels."
+      },
+      {
+        "path": "frontend/src/components/readingHub/hubHelpers.js",
+        "lineRefs": [
+          14,
+          66,
+          72,
+          80
+        ],
+        "note": "Post-#1144 extracted helper holding regimeSummaryNoteVi and canonical computePalaceCoverageByFnId."
+      },
+      {
+        "path": "frontend/src/components/ReleasedV3Readings.jsx",
+        "lineRefs": [],
+        "note": "Switch on typed c.regime === derived_fallback for plain-Vietnamese fallback disclosure."
+      }
+    ],
+    "extraConsumersMissedByChecklist": [
+      {
+        "path": "frontend/src/components/ChartPrintSummary.jsx",
+        "lineRefs": [
+          103
+        ],
+        "note": "Checks c.regime === derived_rule for print label; must handle derived_fallback."
+      },
+      {
+        "path": "frontend/src/components/ChartReadings.jsx",
+        "lineRefs": [
+          123,
+          127
+        ],
+        "note": "Filters supStars by regimes.includes(explicit_rule) and regimes.includes(derived_rule); must include derived_fallback."
+      },
+      {
+        "path": "backend/src/knowledge/semantics/interpretationV3/supportingExp4Prepared.js",
+        "lineRefs": [
+          98,
+          429,
+          447
+        ],
+        "note": "Maintains DERIVED_DECISION_KEYS (L98) and verifies explicit_rule > derived_rule precedence (L429, L447); must stay aligned with MDC-LEVELC/2."
+      }
+    ],
+    "downstreamBackendAuditTargets": [
+      "backend/src/interpretation/deepStarPalaceInteractions.js",
+      "backend/src/interpretation/derivedMajorBasis.js",
+      "backend/src/interpretation/releasedSynthesisSections.js",
+      "backend/src/knowledge/semantics/interpretationV3/temporalNatalOverlay.js",
+      "backend/src/time/sharedTemporalDisplay.js"
+    ]
+  },
+  "overlappingCards39": [
+    {
+      "unitId": "P2:da_la:tu_tuc:1",
+      "cell": "da_la:tu_tuc",
+      "candidateId": "v3u-UDI6ZGFfbGE6dHVfdHVjOjE",
+      "contentDigest": "5c56ee1f857ba93ee12afd30d9c46f85bb4e20cabcd98f5d88034b9b757cbedb",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1375,
+      "bodyWordCount": 599,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:da_la:tu_tuc:2",
+          "publication": "released"
+        },
+        {
+          "unitId": "P2:da_la:tu_tuc:3",
+          "publication": "released"
+        },
+        {
+          "unitId": "P2:da_la:tu_tuc:4",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:dia_khong:menh:1",
+      "cell": "dia_khong:menh",
+      "candidateId": "v3u-UDI6ZGlhX2tob25nOm1lbmg6MQ",
+      "contentDigest": "3d7c6e253469bdf68904e5d5df8c8968e2c6b295e7ada93e76531727e0115633",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1069,
+      "bodyWordCount": 559,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:dia_khong:menh:2",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:hoa_tinh:huynh_de:1",
+      "cell": "hoa_tinh:huynh_de",
+      "candidateId": "v3u-UDI6aG9hX3Rpbmg6aHV5bmhfZGU6MQ",
+      "contentDigest": "a7ee7946527e7fea9a01ff58e7ea6592046d5ab7678844f7e8844f91a2b8b089",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1082,
+      "bodyWordCount": 587,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:hoa_tinh:huynh_de:2",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:hoa_tinh:menh:1",
+      "cell": "hoa_tinh:menh",
+      "candidateId": "v3u-UDI6aG9hX3Rpbmg6bWVuaDox",
+      "contentDigest": "f2b76f30e6ab5fc9b6e3af5ae0bb5f7c4627ab07f0b3c30955677e6658f0969b",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1063,
+      "bodyWordCount": 574,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:hoa_tinh:menh:2",
+          "publication": "released"
+        },
+        {
+          "unitId": "P2:hoa_tinh:menh:3",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:hoa_tinh:no_boc:1",
+      "cell": "hoa_tinh:no_boc",
+      "candidateId": "v3u-UDI6aG9hX3Rpbmg6bm9fYm9jOjE",
+      "contentDigest": "7be9b49f1520f24d09174a87767819ababef3469df77903f8aaa2b871ed6a2e3",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1102,
+      "bodyWordCount": 598,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:hoa_tinh:no_boc:2",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:hoa_tinh:quan_loc:1",
+      "cell": "hoa_tinh:quan_loc",
+      "candidateId": "v3u-UDI6aG9hX3Rpbmg6cXVhbl9sb2M6MQ",
+      "contentDigest": "23b19ba4ae229ec4aff873b6edb550df240bc59f14d5891ff310b171527c11ac",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1084,
+      "bodyWordCount": 585,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:hoa_tinh:quan_loc:2",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:hoa_tinh:tai_bach:1",
+      "cell": "hoa_tinh:tai_bach",
+      "candidateId": "v3u-UDI6aG9hX3Rpbmg6dGFpX2JhY2g6MQ",
+      "contentDigest": "3028caf51544dd79560d1be19dc987ec5b130cce751421b2fe25962dc5df7689",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1083,
+      "bodyWordCount": 584,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:hoa_tinh:tai_bach:2",
+          "publication": "released"
+        },
+        {
+          "unitId": "P2:hoa_tinh:tai_bach:3",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:hoa_tinh:tu_tuc:1",
+      "cell": "hoa_tinh:tu_tuc",
+      "candidateId": "v3u-UDI6aG9hX3Rpbmg6dHVfdHVjOjE",
+      "contentDigest": "310be973966a34dcbd9f9355543ad41d2a5ae2c450140661dc86ffe013597539",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1358,
+      "bodyWordCount": 592,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:hoa_tinh:tu_tuc:2",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:huu_bat:menh:1",
+      "cell": "huu_bat:menh",
+      "candidateId": "v3u-UDI6aHV1X2JhdDptZW5oOjE",
+      "contentDigest": "c3e0e389fdf140117b8c87c8a4bfba0e8bb73d7f20bcf71d99737cfc6901e92e",
+      "publication": "released",
+      "overlapGroup": "EXP_4",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1050,
+      "bodyWordCount": 565,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:huu_bat:menh:2",
+          "publication": "withheld"
+        },
+        {
+          "unitId": "P2:huu_bat:menh:3",
+          "publication": "withheld"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:huu_bat:phu_the:1",
+      "cell": "huu_bat:phu_the",
+      "candidateId": "v3u-UDI6aHV1X2JhdDpwaHVfdGhlOjE",
+      "contentDigest": "0682b0e13c00a2596cf4eeb0c6dfc777e4198da04c2420b46bb48633f0b56f83",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1077,
+      "bodyWordCount": 582,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:huu_bat:phu_the:2",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:kinh_duong:menh:1",
+      "cell": "kinh_duong:menh",
+      "candidateId": "v3u-UDI6a2luaF9kdW9uZzptZW5oOjE",
+      "contentDigest": "f4d57be7f004ba7e8e52a48e839c7336b14723252752479442d25cfb06ac1745",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1102,
+      "bodyWordCount": 595,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:kinh_duong:menh:2",
+          "publication": "released"
+        },
+        {
+          "unitId": "P2:kinh_duong:menh:4",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:kinh_duong:phu_mau:1",
+      "cell": "kinh_duong:phu_mau",
+      "candidateId": "v3u-UDI6a2luaF9kdW9uZzpwaHVfbWF1OjE",
+      "contentDigest": "c3a6cb8f0cd01f5b2e433341f992b2300591fba0594ddbcb9c7194613cb55d7e",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1284,
+      "bodyWordCount": 614,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:kinh_duong:phu_mau:2",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:kinh_duong:tu_tuc:1",
+      "cell": "kinh_duong:tu_tuc",
+      "candidateId": "v3u-UDI6a2luaF9kdW9uZzp0dV90dWM6MQ",
+      "contentDigest": "bce2500d145ec322d9d2ef46c962c6a0b861ec858cad25e29c56915bf2004685",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1397,
+      "bodyWordCount": 613,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:kinh_duong:tu_tuc:2",
+          "publication": "released"
+        },
+        {
+          "unitId": "P2:kinh_duong:tu_tuc:3",
+          "publication": "released"
+        },
+        {
+          "unitId": "P2:kinh_duong:tu_tuc:4",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:linh_tinh:dien_trach:1",
+      "cell": "linh_tinh:dien_trach",
+      "candidateId": "v3u-UDI6bGluaF90aW5oOmRpZW5fdHJhY2g6MQ",
+      "contentDigest": "792e2e86d01ad4e0de0d7b7b4bb014fa352c99dd0838dd56eedff75b1605c06d",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1078,
+      "bodyWordCount": 585,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:linh_tinh:dien_trach:2",
+          "publication": "released"
+        },
+        {
+          "unitId": "P2:linh_tinh:dien_trach:3",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:linh_tinh:huynh_de:1",
+      "cell": "linh_tinh:huynh_de",
+      "candidateId": "v3u-UDI6bGluaF90aW5oOmh1eW5oX2RlOjE",
+      "contentDigest": "9ebdd8c76053d381e51f95a7e79f300d7bac4ca150f4d755c52f8f011c9e8dda",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1074,
+      "bodyWordCount": 585,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:linh_tinh:huynh_de:2",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:linh_tinh:menh:1",
+      "cell": "linh_tinh:menh",
+      "candidateId": "v3u-UDI6bGluaF90aW5oOm1lbmg6MQ",
+      "contentDigest": "0d67c5ca85ccd9211d78d6f78c865c70282352293b617ad3b6977f050b0f5933",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1055,
+      "bodyWordCount": 572,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:linh_tinh:menh:2",
+          "publication": "released"
+        },
+        {
+          "unitId": "P2:linh_tinh:menh:3",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:linh_tinh:no_boc:1",
+      "cell": "linh_tinh:no_boc",
+      "candidateId": "v3u-UDI6bGluaF90aW5oOm5vX2JvYzox",
+      "contentDigest": "6e24d226a50665da364e1cc09de2f3bee4642f24006e4437fba935319e6716cd",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1094,
+      "bodyWordCount": 596,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:linh_tinh:no_boc:2",
+          "publication": "released"
+        },
+        {
+          "unitId": "P2:linh_tinh:no_boc:3",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:linh_tinh:quan_loc:1",
+      "cell": "linh_tinh:quan_loc",
+      "candidateId": "v3u-UDI6bGluaF90aW5oOnF1YW5fbG9jOjE",
+      "contentDigest": "a3ab53eb3fccca7d720f25b2f8591cee51db95789cd5019198353ebdbf812d33",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1076,
+      "bodyWordCount": 583,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:linh_tinh:quan_loc:2",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:linh_tinh:tu_tuc:1",
+      "cell": "linh_tinh:tu_tuc",
+      "candidateId": "v3u-UDI6bGluaF90aW5oOnR1X3R1Yzox",
+      "contentDigest": "0f1bacff693ff4daffa063e5f49f3d43d619132331ee8c9ee7e2ca118472ef2f",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1350,
+      "bodyWordCount": 590,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:linh_tinh:tu_tuc:2",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:loc_ton:huynh_de:1",
+      "cell": "loc_ton:huynh_de",
+      "candidateId": "v3u-UDI6bG9jX3RvbjpodXluaF9kZTox",
+      "contentDigest": "9ddf4ac331fed5f32655f46976ca4fca0744520debd897379ecbb273a180bbd1",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1149,
+      "bodyWordCount": 607,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:loc_ton:huynh_de:2",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:loc_ton:menh:1",
+      "cell": "loc_ton:menh",
+      "candidateId": "v3u-UDI6bG9jX3RvbjptZW5oOjE",
+      "contentDigest": "cb15ec9991b2a391104f40ecad0762fdae24720d7401f6a392c205847b261081",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1130,
+      "bodyWordCount": 594,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:loc_ton:menh:3",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:ta_phu:menh:1",
+      "cell": "ta_phu:menh",
+      "candidateId": "v3u-UDI6dGFfcGh1Om1lbmg6MQ",
+      "contentDigest": "8d6d7696eaf8cee74ecdf3a93b8389a509f25e153fd9a8a6278fee7cf2a7acd2",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1082,
+      "bodyWordCount": 585,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:ta_phu:menh:2",
+          "publication": "released"
+        },
+        {
+          "unitId": "P2:ta_phu:menh:3",
+          "publication": "released"
+        },
+        {
+          "unitId": "P2:ta_phu:menh:4",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:ta_phu:no_boc:1",
+      "cell": "ta_phu:no_boc",
+      "candidateId": "v3u-UDI6dGFfcGh1Om5vX2JvYzox",
+      "contentDigest": "b394b7a49aa0167233e4d8464688e3ec3fbc141f97c821b030d1efd297ee57b5",
+      "publication": "released",
+      "overlapGroup": "EXP_4",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1121,
+      "bodyWordCount": 609,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:ta_phu:no_boc:2",
+          "publication": "withheld"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:ta_phu:phu_the:1",
+      "cell": "ta_phu:phu_the",
+      "candidateId": "v3u-UDI6dGFfcGh1OnBodV90aGU6MQ",
+      "contentDigest": "9d4370c501c7979ecad2cc79435968c70a1cd54e7e7ad7c3120a4f0a8311759f",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1109,
+      "bodyWordCount": 602,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:ta_phu:phu_the:2",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:ta_phu:phuc_duc:1",
+      "cell": "ta_phu:phuc_duc",
+      "candidateId": "v3u-UDI6dGFfcGh1OnBodWNfZHVjOjE",
+      "contentDigest": "302b5d9f1555f0660ef3448ab4abc2e05d3d4a73b275210c3c052352151b01ca",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1102,
+      "bodyWordCount": 597,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:ta_phu:phuc_duc:2",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:ta_phu:quan_loc:1",
+      "cell": "ta_phu:quan_loc",
+      "candidateId": "v3u-UDI6dGFfcGh1OnF1YW5fbG9jOjE",
+      "contentDigest": "09ee437f136048ca86af86a220d91d8f5666da334ff952d9ecee162c9b8a6ac1",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1103,
+      "bodyWordCount": 596,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:ta_phu:quan_loc:2",
+          "publication": "released"
+        },
+        {
+          "unitId": "P2:ta_phu:quan_loc:3",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:ta_phu:tu_tuc:1",
+      "cell": "ta_phu:tu_tuc",
+      "candidateId": "v3u-UDI6dGFfcGh1OnR1X3R1Yzox",
+      "contentDigest": "bc4ac067c39e64f06c81042e365e1283718afa2f1da5849d644cef3cb5234f7e",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1377,
+      "bodyWordCount": 603,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:ta_phu:tu_tuc:3",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:van_khuc:dien_trach:1",
+      "cell": "van_khuc:dien_trach",
+      "candidateId": "v3u-UDI6dmFuX2todWM6ZGllbl90cmFjaDox",
+      "contentDigest": "b85a4a7a378268e0e7a6b24d5299a33ccd7202278e90481296cf1f03419e6630",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1068,
+      "bodyWordCount": 575,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:van_khuc:dien_trach:2",
+          "publication": "released"
+        },
+        {
+          "unitId": "P2:van_khuc:dien_trach:3",
+          "publication": "released"
+        },
+        {
+          "unitId": "P2:van_khuc:dien_trach:4",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:van_khuc:menh:1",
+      "cell": "van_khuc:menh",
+      "candidateId": "v3u-UDI6dmFuX2todWM6bWVuaDox",
+      "contentDigest": "7abe7a30ea000022ddda1a71bd3bc20a345ced7e6a3b0d8ab168a2e7db1bb7b3",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1045,
+      "bodyWordCount": 562,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:van_khuc:menh:2",
+          "publication": "released"
+        },
+        {
+          "unitId": "P2:van_khuc:menh:3",
+          "publication": "released"
+        },
+        {
+          "unitId": "P2:van_khuc:menh:4",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:van_khuc:phu_the:1",
+      "cell": "van_khuc:phu_the",
+      "candidateId": "v3u-UDI6dmFuX2todWM6cGh1X3RoZTox",
+      "contentDigest": "c8633ac763e16932f7545b892ecfe31e084efc7145978a3831c5b23b60ad44bd",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1072,
+      "bodyWordCount": 579,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:van_khuc:phu_the:2",
+          "publication": "released"
+        },
+        {
+          "unitId": "P2:van_khuc:phu_the:3",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:van_khuc:tai_bach:1",
+      "cell": "van_khuc:tai_bach",
+      "candidateId": "v3u-UDI6dmFuX2todWM6dGFpX2JhY2g6MQ",
+      "contentDigest": "2e0ad28d15fd2d31d2378f9c00f85a17b98c8f858e1bdb3cd68597cab4813a25",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1065,
+      "bodyWordCount": 572,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:van_khuc:tai_bach:2",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:van_khuc:tat_ach:1",
+      "cell": "van_khuc:tat_ach",
+      "candidateId": "v3u-UDI6dmFuX2todWM6dGF0X2FjaDox",
+      "contentDigest": "c1272afe334dbaeba3dfc365acd0047ec81de1bdc2eebe12533ed9cbc01aee8d",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1068,
+      "bodyWordCount": 576,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:van_khuc:tat_ach:2",
+          "publication": "released"
+        },
+        {
+          "unitId": "P2:van_khuc:tat_ach:3",
+          "publication": "released"
+        },
+        {
+          "unitId": "P2:van_khuc:tat_ach:4",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:van_khuc:tu_tuc:1",
+      "cell": "van_khuc:tu_tuc",
+      "candidateId": "v3u-UDI6dmFuX2todWM6dHVfdHVjOjE",
+      "contentDigest": "634270f21b443f79e45dcd4f0850dc3f22cc8ec50f84fb74bc43675982cc69c8",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1340,
+      "bodyWordCount": 580,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:van_khuc:tu_tuc:2",
+          "publication": "released"
+        },
+        {
+          "unitId": "P2:van_khuc:tu_tuc:3",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:van_xuong:no_boc:1",
+      "cell": "van_xuong:no_boc",
+      "candidateId": "v3u-UDI6dmFuX3h1b25nOm5vX2JvYzox",
+      "contentDigest": "7dfda0585e311b40a3a673a84f4145a0004d7e8f661b61de3d8bb34e71ed9431",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1096,
+      "bodyWordCount": 589,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:van_xuong:no_boc:2",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:van_xuong:phu_mau:1",
+      "cell": "van_xuong:phu_mau",
+      "candidateId": "v3u-UDI6dmFuX3h1b25nOnBodV9tYXU6MQ",
+      "contentDigest": "2b571b917b029fc15b685be3c1cbfe299d097b71822f1d149a6fc96944bb97f7",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1239,
+      "bodyWordCount": 584,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:van_xuong:phu_mau:2",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:van_xuong:phu_the:1",
+      "cell": "van_xuong:phu_the",
+      "candidateId": "v3u-UDI6dmFuX3h1b25nOnBodV90aGU6MQ",
+      "contentDigest": "a7d64c9c7b417d304acead78f27c0c2f75a4a2310aa76add0a1b0fa7e5131e36",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1084,
+      "bodyWordCount": 582,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:van_xuong:phu_the:2",
+          "publication": "released"
+        },
+        {
+          "unitId": "P2:van_xuong:phu_the:3",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:van_xuong:quan_loc:1",
+      "cell": "van_xuong:quan_loc",
+      "candidateId": "v3u-UDI6dmFuX3h1b25nOnF1YW5fbG9jOjE",
+      "contentDigest": "5e62ad11bdc8b97b43ca51961de671c1466d8df911ab1491687994ef91eee487",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1078,
+      "bodyWordCount": 576,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:van_xuong:quan_loc:2",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:van_xuong:tai_bach:1",
+      "cell": "van_xuong:tai_bach",
+      "candidateId": "v3u-UDI6dmFuX3h1b25nOnRhaV9iYWNoOjE",
+      "contentDigest": "bde4734a20fe55698c364c406d08b3c8ea2a983836f1d8db6b9736aa710b936c",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1077,
+      "bodyWordCount": 575,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:van_xuong:tai_bach:2",
+          "publication": "released"
+        },
+        {
+          "unitId": "P2:van_xuong:tai_bach:3",
+          "publication": "released"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:van_xuong:tu_tuc:1",
+      "cell": "van_xuong:tu_tuc",
+      "candidateId": "v3u-UDI6dmFuX3h1b25nOnR1X3R1Yzox",
+      "contentDigest": "e40fe313bc95df8d4984069b9d33e33c846ae86aa565d409e2fba12278f18ca9",
+      "publication": "released",
+      "overlapGroup": "SHADOWED",
+      "cohort": "supporting-levelc-rem-1",
+      "wordCount": 1352,
+      "bodyWordCount": 583,
+      "exceedsConcise600WordTarget": true,
+      "hasKhongGhiCauLuanTrucTiep": true,
+      "explicitSiblings": [
+        {
+          "unitId": "P2:van_xuong:tu_tuc:2",
+          "publication": "released"
+        },
+        {
+          "unitId": "P2:van_xuong:tu_tuc:3",
+          "publication": "released"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "schema": "b3.wave9-ws13-benchmark-and-editorial-hygiene/1",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "claimedReleasedDelta": 0,
+  "activationStatus": "ACTIVATION_BLOCKED_PENDING_OWNER_GITHUB_DELEGATION_AND_TWO_PR_AUTHORITY_V2",
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "ownerAuthorized": false,
+  "releaseAuthorized": false,
+  "isPermissionToPublish": false,
+  "scoring": "NONE",
+  "netting": false,
+  "winner": null,
+  "baselineWorktree": "anti1-w9-baseline",
+  "baselineBranch": "anti1/w9-conditional-activation-readiness",
+  "baselineCommitSha": "559f8e4d526856a90849035ecbdcdee5ab6d3132",
+  "v3DomainAuthorityV2Base": "fd6c5e1ad851531c5b3273fdcfc70be535bb4759",
+  "v3ReleaseSha256Lf": "b4faf5b7a1526a962e28d309c5f506c9c5562db6760fa92a892e602ca77a6b90",
+  "aiReleaseLedgerSha256Lf": "f6902ec0b3c2d029bf9e17429b12e7f04882e6cc25c8ce8839f202dd56ac0b43",
+  "proseHygiene": {
+    "sourceArtifact": "w9-prose-hygiene.json",
+    "scriptPath": "scripts/release/check-v3-prose-hygiene.mjs",
+    "ok": true,
+    "exitCode": 0,
+    "counts": {
+      "totalCandidates": 1255,
+      "released": 1236,
+      "withheld": 19,
+      "offendingUnits": 30,
+      "allowlistedUnits": 30,
+      "regressions": 0,
+      "cleanedAllowlistEntries": 0
+    },
+    "ruleBreakdown": {
+      "RAW_HAN": 10,
+      "INTERNAL_MDC": 3,
+      "INTERNAL_CODE": 18,
+      "SOURCE_LINE_CITATION": 19,
+      "STALE_REVISION_META": 2,
+      "PRECONDITION_DROPPED": 0,
+      "RULE_G_CERTAINTY": 0
+    },
+    "majExpAllowlistedCount": 30,
+    "majExpAllHavePublicContent": true,
+    "derivedPolishCount": 2,
+    "derivedPolishUnits": [
+      "P2:thien_tuong:tai_bach:2",
+      "P2:thien_tuong:tai_bach:3"
+    ],
+    "uniqueOffendingUnits": 30,
+    "totalChecklistItemsIncludingDerivedPolishOverlap": 32,
+    "overlapNote": "P2:thien_tuong:tai_bach:2 and P2:thien_tuong:tai_bach:3 are already included inside the 30 MAJ_EXP allowlisted offenders (carrying STALE_REVISION_META). Unique offending units = 30; do not double-count as 32 distinct units.",
+    "withheldSummary": {
+      "total": 19,
+      "withPublicContent": 0,
+      "withoutPublicContent": 19,
+      "offendersWithPublicContent": 0
+    }
+  },
+  "levelCMath": {
+    "levelCStratumTotal": 847,
+    "supportingLevelCCohortsTotal": 839,
+    "majorDerivedMatchingLevelCPattern": 8,
+    "shadowedByExplicit": 37,
+    "exp4Overlap": 2,
+    "nonOverlappingLevelCCards": 808,
+    "formula": "847 - 37 - 2 = 808"
+  },
+  "benchmarksAndWitnesses": {
+    "layout144BenchmarkStatus": "NOT_RUN_DEFERRED_TO_POST_ACTIVATION_AND_OWNER_ADOPTION",
+    "stratifiedWitnessCorpus": {
+      "path": "backend/test/stratifiedWitnessCorpus.test.mjs",
+      "witnessCount": 23,
+      "classification": "ENGINE_CAST / B3_CALENDAR regression witnesses (not expert-verified goldens)"
+    },
+    "referenceChart001": {
+      "docPath": "docs/tuvi/REFERENCE_CHART_001.md",
+      "baselinePath": "docs/engineering/quality/REFERENCE_CHART_001_BASELINE.md",
+      "expertVerified": false
+    },
+    "emptyGoldenSlot": {
+      "path": "docs/engineering/TEST_FIXTURES.md",
+      "lineRefs": [
+        94,
+        96
+      ],
+      "status": "NO_EXPERT_VERIFIED_GOLDEN_CHART_ON_DISK"
+    }
+  }
+}
