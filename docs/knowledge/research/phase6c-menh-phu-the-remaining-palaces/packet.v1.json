@@ -1,0 +1,571 @@
+{
+  "schema": "b3.wave9-classical-research-packet/1",
+  "packetId": "phase6c-menh-phu-the-remaining-palaces",
+  "title": "Phase 6C — Mệnh Diagnostics, Phu Thê Symmetry & Remaining 8 Derived Major Cells",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "claimedReleasedDelta": 0,
+  "scoring": "NONE",
+  "netting": false,
+  "winner": null,
+  "tanBienPolicyEnforced": "OD-SRC-TB-01_ZERO_NEW_TAN_BIEN_TEXT",
+  "baselineHeadSha": "559f8e4d526856a90849035ecbdcdee5ab6d3132",
+  "phuTheAudit": {
+    "sourceSpan": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "startLine": 576,
+      "endLine": 599,
+      "lfSpanSha256": "5a30d0702bae7452547d2f7f965ad9e8dc3b84b3a8b07753b9172563c7691a74",
+      "excerpt": "夫妻宮 ​\n紫微晚聘諧老性剛，天府同諧老，天相同年少，破軍同刑克，加羊陀火鈴亦刑，貪狼同有吉星免刑。\n天機宜年少剛強之，妻可配夫宜長，加羊陀火鈴主生離，晚娶吉，天梁同宜年長，太陰同內助美容。\n太陽廟旺遲娶吉，早娶克，因妻得貴，與天梁同加左右招賢明之妻，\n太陰同內助，巨門同無羊陀火鈴空劫不克，有此四殺，反空劫定克，遇耗非禮成婚。\n武曲背克宜遲娶，同年夫婦也相當，加吉星因妻得財，兇娶因妻去產，貪狼同招遲無刑七殺同克二三妻，加羊陀火鈴空劫更克。\n天同遲娶諧老，夫宜長妻宜少，加四殺欠和生離，巨門同加四殺亦克，太陰同助美容，天梁同極美夫婦。\n廉貞三度作新郎，即貪狼同愈克七殺同亦刑，且欠和加，羊陀火鈴主生離，府諧老性剛者無克。\n天府相生寵愛夫主貴，見羊陀火鈴空劫遲娶免刑，晚娶得諧老。\n太陰入廟男女皆貴美夫婦，加昌曲極美，加羊陀火鈴空劫耗忌，不克主生離，太陽同諧老，夫同同內助，天機同美好宜少年。\n貪狼男女不得美，三次作新郎，入廟宜遲娶，廉貞同主克，加羊陀火鈴主生離，紫微同年長方可對。\n巨門宜年長定克欠和，太陽同無四殺加諧老，天機同內助美貌，天同同性聰之妻並頭，加羊陀火鈴空劫定克二妻或主生離。\n天相貌美賢淑夫宜年長，親上成親，紫微同諧老，武曲少和，廉貞同入廟免刑，加羊陀火鈴空劫刑克。\n天梁妻宜大美容，天同同和氣，天機招美淑，加羊陀火鈴空劫朵不和順。\n七殺早克，武曲同亦克，或遲娶免刑，廉貞主生離，加羊陀火鈴空劫克三妻。\n破軍男女俱克別聚主生離，武曲同克三，廉貞亦克且欠和，紫微同宜年長之妻。\n文昌妻少內助聰明，天機太陰同主美容，不宜陷地，加羊陀火鈴空劫深忌。\n文曲相生會太陰諸吉星諧老，同昌曲妻妾多，加羊陀火鈴空劫忌星有克。\n祿存相生無克，妻宜年少並頭遲娶者，加羊陀火鈴空劫見截路空亡孤單。\n左輔右弼諧老，加羊陀火鈴空劫貪廉同，宜年長剛強之妻。\n羊陀入廟加吉星，遲娶免刑或久和，陷地早克，加日月巨機火鈴武殺，主生離。\n火星鈴星入廟加吉無刑，陷地刑克。\n天魁天鉞多主夫婦美麗，坐妻宮必主得妻財，加吉星同主貴美夫婦。\n鬥君過度在妻宮逢吉星妻妾美無災克，逢惡星妻妾有災厄，又看人本命妻宮若克妻者的主其年刑傷妻妾，若不克者可斷其年有災。"
+    },
+    "majorReleasedCount": 15,
+    "majorCellsCovered": "14/14",
+    "symmetry24Pairs": {
+      "totalFeasibleSamePalaceMajorPairs": 24,
+      "bothEntriesCitePair": 12,
+      "bothEntriesAbsent": 2,
+      "asymmetricOneSideOnly": 9,
+      "corruptTextAffected": 1,
+      "sumCheck": 24,
+      "corruptLinesVerified": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "startLine": 583,
+          "endLine": 583,
+          "lfSpanSha256": "fd482629c88c8266c1f5f408c202731c19a43259b710ae8ed6817a37fae166da",
+          "excerpt": "廉貞三度作新郎，即貪狼同愈克七殺同亦刑，且欠和加，羊陀火鈴主生離，府諧老性剛者無克。"
+        },
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "startLine": 585,
+          "endLine": 585,
+          "lfSpanSha256": "f4427862e74027897287be8ed3ada15f2129a852dbdd7aeb66ddca79297a3a41",
+          "excerpt": "太陰入廟男女皆貴美夫婦，加昌曲極美，加羊陀火鈴空劫耗忌，不克主生離，太陽同諧老，夫同同內助，天機同美好宜少年。"
+        },
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "startLine": 589,
+          "endLine": 589,
+          "lfSpanSha256": "c241087fa39c77a40db731dec371f0e141a00c79c80652ce877fd560baa41aed",
+          "excerpt": "天梁妻宜大美容，天同同和氣，天機招美淑，加羊陀火鈴空劫朵不和順。"
+        },
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "startLine": 743,
+          "endLine": 743,
+          "lfSpanSha256": "3a8fdd4962ac33ecd5abec00257fbb8825104ff992c09c3c49b8793daac3d543",
+          "excerpt": "天同入廟文武皆宜，無羊陀火鈴吉，巨門同先小後大，太陽昌曲科權祿吉美天姿，同權貴太陰同，陷宮胥更論。"
+        }
+      ],
+      "note": "J2:585 prints 夫同同內助 (corrupt for 天同同內助); J2:583 prints 即貪狼同 / 且欠和加，羊陀火鈴 / 府諧老; J2:589 prints 朵不和順 (corrupt for 多不和順); J2:743 (Quan Lộc 天同) has transposed/corrupt 太陽昌曲科權祿吉美天姿，同權貴太陰同."
+    }
+  },
+  "menhDiagnostics": {
+    "M3:menh:thai_duong:02a": {
+      "inV3Release": true,
+      "brightnessLeaf": [
+        "M"
+      ],
+      "diagnosis": "solo ∩ Mão = ∅ (Thái Dương never stands solo at Mão in standard placement) AND DN_GRADE_DISAGREE under combined day/night rule when evaluated at non-M/V seats.",
+      "ruleRef": "backend/src/knowledge/semantics/domainContracts/d1Brightness.js"
+    },
+    "M3:menh:that_sat:02": {
+      "inV3Release": true,
+      "hasOwnBrightnessLeaf": false,
+      "draggedByLivePeer": "M3:menh:that_sat:03a",
+      "peerBrightnessLeaf": [
+        "M",
+        "V"
+      ],
+      "exactFailurePoint": "backend/src/knowledge/semantics/domainContracts/d1Brightness.js:166 (calls decodeWave1Letters on [\"M\",\"V\"], which sourceBrightness.js:291-304 rejects with UNSUPPORTED_LEAF_ENCODING — note line 158 resolves displayed star object on palace)",
+      "consequence": "M3:menh:that_sat:02 carries NO brightness leaf of its own, yet is dragged to CONTESTED / not_evaluable because live peer M3:menh:that_sat:03a uses [\"M\",\"V\"]! Note: M3:menh:that_sat:03a is a live Wave-2 registry pin (wave2-registry-pins.v1.json / wave2b-units.json), not standalone in v3-release.v1.json.",
+      "wave2RegistryPinsRef": "backend/src/knowledge/semantics/interpretationV3/wave2-registry-pins.v1.json",
+      "wave2UnitsRef": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json"
+    }
+  },
+  "derivedMajorCells8": {
+    "totalCount": 8,
+    "ct13Derived5": {
+      "sourcePacket": "docs/knowledge/research/v3-p2-major-levelc-ct13-5/units.json",
+      "units": [
+        "P2:that_sat:tai_bach:1",
+        "P2:thien_luong:phuc_duc:1",
+        "P2:that_sat:dien_trach:1",
+        "P2:tham_lang:tat_ach:1",
+        "P2:thien_luong:tat_ach:1"
+      ]
+    },
+    "naj3HeldOnGatePlateNaj03": {
+      "sourcePacket": "docs/knowledge/research/v3-p2-major-levelc-naj-3/units.json",
+      "gate": "GATE-PLATE-NAJ-03",
+      "units": [
+        "P2:thien_dong:quan_loc:1",
+        "P2:thien_phu:thien_di:1",
+        "P2:thien_phu:phu_the:1"
+      ]
+    }
+  },
+  "sourceFiles": [
+    {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "lfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/domainContracts/d1Brightness.js",
+      "lfSha256": "f6f75c954bdd06057813c2d65603597f0c104acd988f82c58f06b5e1fd5d116f"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/sourceBrightness/sourceBrightness.js",
+      "lfSha256": "aadb6dfabb05ad2e21840d0fa57e19425e2d2b817ad19a948886e181f1d93e65"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "P2:tu_vi:phu_the:2",
+      "target": {
+        "starId": "tu_vi",
+        "functionPalace": "phu_the",
+        "cohostStarIds": [
+          "thien_phu"
+        ]
+      },
+      "source": "Tử Vi Đẩu Số Toàn Thư (Quyển 2, Phu Thê cung)",
+      "edition": "derived-juan2.txt (iztro.com web transcription, unauthenticated)",
+      "locator": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 577,
+        "endLine": 577,
+        "lfSpanSha256": "0283dcbe613ebda2617200c8509249c718b46a94071ef0a402ff11fbdfd432e0",
+        "excerpt": "紫微晚聘諧老性剛，天府同諧老，天相同年少，破軍同刑克，加羊陀火鈴亦刑，貪狼同有吉星免刑。"
+      },
+      "school": "quanshu-j2",
+      "originalMeaning": "Tử Vi đồng cung Thiên Phủ tại Phu Thê chủ giai lão (hài lão).",
+      "supportedConditions": [
+        "tu_vi occupies phu_the",
+        "thien_phu co-hosts phu_the (Dần/Thân)"
+      ],
+      "exclusionConditions": [
+        "Check whether reciprocal thien_phu entry J2:584 mentions 紫微同 (symmetric/asymmetric classification)"
+      ],
+      "polarity": "favourable",
+      "competingInterpretations": [
+        "Keep traditional marriage-harmony wording without promising outcomes or euphemizing adverse peers."
+      ],
+      "existingEngineSupport": "castLocalChart detects tu_vi + thien_phu in phu_the.",
+      "requiredNewCapabilities": [
+        "Author co-host unit packet + reciprocal relation disclosure"
+      ],
+      "positiveWitness": {
+        "evidenceClass": "ENGINE_CAST",
+        "role": "POSITIVE",
+        "input": {
+          "day": 9,
+          "month": 1,
+          "year": 1972,
+          "hour": 3,
+          "gender": 1
+        },
+        "calendarCertainty": "COMPUTED",
+        "lunarSummary": {
+          "lunarDay": 23,
+          "lunarMonth": 11,
+          "lunarYear": 1971,
+          "canIndex": 7,
+          "chiIndex": 12,
+          "isLeapMonth": false
+        },
+        "palace": {
+          "functionId": "phu_the",
+          "branchId": 9,
+          "branchName": "Thân",
+          "majorStars": [
+            "tu_vi",
+            "thien_phu"
+          ],
+          "supportingStarCount": 8
+        },
+        "verificationNote": "tu_vi + thien_phu co-host in phu_the"
+      },
+      "negativeControl": {
+        "evidenceClass": "ENGINE_CAST",
+        "role": "NEGATIVE",
+        "input": {
+          "day": 15,
+          "month": 1,
+          "year": 1972,
+          "hour": 13,
+          "gender": 1
+        },
+        "calendarCertainty": "COMPUTED",
+        "lunarSummary": {
+          "lunarDay": 29,
+          "lunarMonth": 11,
+          "lunarYear": 1971,
+          "canIndex": 7,
+          "chiIndex": 12,
+          "isLeapMonth": false
+        },
+        "palace": {
+          "functionId": "phu_the",
+          "branchId": 4,
+          "branchName": "Mão",
+          "majorStars": [
+            "tu_vi",
+            "tham_lang"
+          ],
+          "supportingStarCount": 6
+        },
+        "verificationNote": "tu_vi in phu_the without thien_phu"
+      },
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "editorialReviewRequirements": [
+        "Clean-room Vietnamese prose",
+        "Registered AI editorial review"
+      ],
+      "authorityRequirements": [
+        "Relation symmetry disclosure for (tu_vi, thien_phu) at phu_the"
+      ],
+      "proposedTaskAndPrBoundary": "[Anti2] Separate Wave 10 candidate PR for Phu Thê Tier-1 pair."
+    },
+    {
+      "candidateId": "P2:pha_quan:phu_the:3",
+      "target": {
+        "starId": "pha_quan",
+        "functionPalace": "phu_the",
+        "cohostStarIds": [
+          "liem_trinh"
+        ]
+      },
+      "source": "Tử Vi Đẩu Số Toàn Thư (Quyển 2, Phu Thê cung)",
+      "edition": "derived-juan2.txt (iztro.com web transcription, unauthenticated)",
+      "locator": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 591,
+        "endLine": 591,
+        "lfSpanSha256": "ea22e0c967cc93de13b97ae477c946b3a4e0b5604f3a47b81b3866b35d849e1c",
+        "excerpt": "破軍男女俱克別聚主生離，武曲同克三，廉貞亦克且欠和，紫微同宜年長之妻。"
+      },
+      "school": "quanshu-j2",
+      "originalMeaning": "Phá Quân đồng cung Liêm Trinh tại Phu Thê chủ khắc và thiếu hòa thuận.",
+      "supportedConditions": [
+        "pha_quan occupies phu_the",
+        "liem_trinh co-hosts phu_the (Mão/Dậu)"
+      ],
+      "exclusionConditions": [
+        "Corrupt neighbour J2:583 (廉貞 entry) omits Phá Quân — asymmetric one-side-only pair"
+      ],
+      "polarity": "unfavourable",
+      "competingInterpretations": [
+        "Preserve classic adverse wording verbatim in meaning (OD-INTERP-02: never soften kin/family/marriage readings)."
+      ],
+      "existingEngineSupport": "castLocalChart detects pha_quan + liem_trinh in phu_the.",
+      "requiredNewCapabilities": [
+        "Author co-host unit packet disclosing asymmetry vs J2:583"
+      ],
+      "positiveWitness": {
+        "evidenceClass": "ENGINE_CAST",
+        "role": "POSITIVE",
+        "input": {
+          "day": 27,
+          "month": 1,
+          "year": 1972,
+          "hour": 3,
+          "gender": 1
+        },
+        "calendarCertainty": "COMPUTED",
+        "lunarSummary": {
+          "lunarDay": 12,
+          "lunarMonth": 12,
+          "lunarYear": 1971,
+          "canIndex": 7,
+          "chiIndex": 12,
+          "isLeapMonth": false
+        },
+        "palace": {
+          "functionId": "phu_the",
+          "branchId": 10,
+          "branchName": "Dậu",
+          "majorStars": [
+            "liem_trinh",
+            "pha_quan"
+          ],
+          "supportingStarCount": 6
+        },
+        "verificationNote": "pha_quan + liem_trinh co-host in phu_the"
+      },
+      "negativeControl": {
+        "evidenceClass": "ENGINE_CAST",
+        "role": "NEGATIVE",
+        "input": {
+          "day": 3,
+          "month": 1,
+          "year": 1972,
+          "hour": 3,
+          "gender": 1
+        },
+        "calendarCertainty": "COMPUTED",
+        "lunarSummary": {
+          "lunarDay": 17,
+          "lunarMonth": 11,
+          "lunarYear": 1971,
+          "canIndex": 7,
+          "chiIndex": 12,
+          "isLeapMonth": false
+        },
+        "palace": {
+          "functionId": "phu_the",
+          "branchId": 9,
+          "branchName": "Thân",
+          "majorStars": [
+            "pha_quan"
+          ],
+          "supportingStarCount": 9
+        },
+        "verificationNote": "pha_quan in phu_the without liem_trinh"
+      },
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "editorialReviewRequirements": [
+        "Clean-room Vietnamese prose",
+        "No softening of adverse reading",
+        "Registered AI editorial review"
+      ],
+      "authorityRequirements": [
+        "Asymmetric pair disclosure vs J2:583"
+      ],
+      "proposedTaskAndPrBoundary": "[Anti2] Separate Wave 10 candidate PR for P2:pha_quan:phu_the:3."
+    },
+    {
+      "candidateId": "P2:that_sat:phu_the:2",
+      "target": {
+        "starId": "that_sat",
+        "functionPalace": "phu_the",
+        "cohostStarIds": [
+          "vu_khuc"
+        ]
+      },
+      "source": "Tử Vi Đẩu Số Toàn Thư (Quyển 2, Phu Thê cung)",
+      "edition": "derived-juan2.txt (iztro.com web transcription, unauthenticated)",
+      "locator": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 590,
+        "endLine": 590,
+        "lfSpanSha256": "bc6fc6cdeb4b8e1886ad29040811894a574ab97ee3039cc31790ba068221cf33",
+        "excerpt": "七殺早克，武曲同亦克，或遲娶免刑，廉貞主生離，加羊陀火鈴空劫克三妻。"
+      },
+      "school": "quanshu-j2",
+      "originalMeaning": "Thất Sát đồng cung Vũ Khúc tại Phu Thê chủ khắc, hoặc kết hôn muộn thì miễn hình.",
+      "supportedConditions": [
+        "that_sat occupies phu_the",
+        "vu_khuc co-hosts phu_the (Mão/Dậu)"
+      ],
+      "exclusionConditions": [
+        "遲娶免刑 is a descriptive traditional qualifier, not an encoded age threshold"
+      ],
+      "polarity": "unfavourable",
+      "competingInterpretations": [
+        "Symmetrical with J2:580 (武曲 entry: 七殺同克二三妻) — note severity framing difference without netting."
+      ],
+      "existingEngineSupport": "castLocalChart detects that_sat + vu_khuc in phu_the; P2:vu_khuc:phu_the:1 is already released.",
+      "requiredNewCapabilities": [
+        "Author co-host unit packet + reciprocal link to P2:vu_khuc:phu_the:1"
+      ],
+      "positiveWitness": {
+        "evidenceClass": "ENGINE_CAST",
+        "role": "POSITIVE",
+        "input": {
+          "day": 27,
+          "month": 1,
+          "year": 1972,
+          "hour": 15,
+          "gender": 1
+        },
+        "calendarCertainty": "COMPUTED",
+        "lunarSummary": {
+          "lunarDay": 12,
+          "lunarMonth": 12,
+          "lunarYear": 1971,
+          "canIndex": 7,
+          "chiIndex": 12,
+          "isLeapMonth": false
+        },
+        "palace": {
+          "functionId": "phu_the",
+          "branchId": 4,
+          "branchName": "Mão",
+          "majorStars": [
+            "vu_khuc",
+            "that_sat"
+          ],
+          "supportingStarCount": 6
+        },
+        "verificationNote": "that_sat + vu_khuc co-host in phu_the"
+      },
+      "negativeControl": {
+        "evidenceClass": "ENGINE_CAST",
+        "role": "NEGATIVE",
+        "input": {
+          "day": 3,
+          "month": 1,
+          "year": 1972,
+          "hour": 5,
+          "gender": 1
+        },
+        "calendarCertainty": "COMPUTED",
+        "lunarSummary": {
+          "lunarDay": 17,
+          "lunarMonth": 11,
+          "lunarYear": 1971,
+          "canIndex": 7,
+          "chiIndex": 12,
+          "isLeapMonth": false
+        },
+        "palace": {
+          "functionId": "phu_the",
+          "branchId": 8,
+          "branchName": "Mùi",
+          "majorStars": [
+            "that_sat",
+            "liem_trinh"
+          ],
+          "supportingStarCount": 9
+        },
+        "verificationNote": "that_sat in phu_the without vu_khuc"
+      },
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "editorialReviewRequirements": [
+        "Clean-room Vietnamese prose",
+        "No euphemising khắc wording",
+        "Registered AI editorial review"
+      ],
+      "authorityRequirements": [
+        "Reciprocal relation check vs P2:vu_khuc:phu_the:1"
+      ],
+      "proposedTaskAndPrBoundary": "[Anti2] Separate Wave 10 candidate PR for P2:that_sat:phu_the:2."
+    },
+    {
+      "candidateId": "P2:that_sat:phu_the:3",
+      "target": {
+        "starId": "that_sat",
+        "functionPalace": "phu_the",
+        "cohostStarIds": [
+          "liem_trinh"
+        ]
+      },
+      "source": "Tử Vi Đẩu Số Toàn Thư (Quyển 2, Phu Thê cung)",
+      "edition": "derived-juan2.txt (iztro.com web transcription, unauthenticated)",
+      "locator": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 590,
+        "endLine": 590,
+        "lfSpanSha256": "bc6fc6cdeb4b8e1886ad29040811894a574ab97ee3039cc31790ba068221cf33",
+        "excerpt": "七殺早克，武曲同亦克，或遲娶免刑，廉貞主生離，加羊陀火鈴空劫克三妻。"
+      },
+      "school": "quanshu-j2",
+      "originalMeaning": "Thất Sát đồng cung Liêm Trinh tại Phu Thê chủ sinh ly.",
+      "supportedConditions": [
+        "that_sat occupies phu_the",
+        "liem_trinh co-hosts phu_the (Sửu/Mùi)"
+      ],
+      "exclusionConditions": [
+        "Ensure non-duplication with already-released P2:that_sat:phu_the:1 (verify exact clause split before authoring)"
+      ],
+      "polarity": "unfavourable",
+      "competingInterpretations": [
+        "Compare J2:583 (廉貞 entry: 七殺同亦刑，且欠和) — both adverse, keep distinct clauses visible."
+      ],
+      "existingEngineSupport": "castLocalChart detects that_sat + liem_trinh in phu_the; P2:liem_trinh:phu_the:1 and P2:that_sat:phu_the:1 are released.",
+      "requiredNewCapabilities": [
+        "Verify slot index uniqueness against released P2:that_sat:phu_the:1",
+        "Author distinct J2:590 廉貞主生離 clause if uncovered"
+      ],
+      "positiveWitness": {
+        "evidenceClass": "ENGINE_CAST",
+        "role": "POSITIVE",
+        "input": {
+          "day": 3,
+          "month": 1,
+          "year": 1972,
+          "hour": 5,
+          "gender": 1
+        },
+        "calendarCertainty": "COMPUTED",
+        "lunarSummary": {
+          "lunarDay": 17,
+          "lunarMonth": 11,
+          "lunarYear": 1971,
+          "canIndex": 7,
+          "chiIndex": 12,
+          "isLeapMonth": false
+        },
+        "palace": {
+          "functionId": "phu_the",
+          "branchId": 8,
+          "branchName": "Mùi",
+          "majorStars": [
+            "that_sat",
+            "liem_trinh"
+          ],
+          "supportingStarCount": 9
+        },
+        "verificationNote": "that_sat + liem_trinh co-host in phu_the"
+      },
+      "negativeControl": {
+        "evidenceClass": "ENGINE_CAST",
+        "role": "NEGATIVE",
+        "input": {
+          "day": 9,
+          "month": 1,
+          "year": 1972,
+          "hour": 7,
+          "gender": 1
+        },
+        "calendarCertainty": "COMPUTED",
+        "lunarSummary": {
+          "lunarDay": 23,
+          "lunarMonth": 11,
+          "lunarYear": 1971,
+          "canIndex": 7,
+          "chiIndex": 12,
+          "isLeapMonth": false
+        },
+        "palace": {
+          "functionId": "phu_the",
+          "branchId": 7,
+          "branchName": "Ngọ",
+          "majorStars": [
+            "that_sat"
+          ],
+          "supportingStarCount": 8
+        },
+        "verificationNote": "that_sat in phu_the without liem_trinh"
+      },
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "editorialReviewRequirements": [
+        "Clean-room Vietnamese prose",
+        "No softening of sinh ly wording",
+        "Registered AI editorial review"
+      ],
+      "authorityRequirements": [
+        "Slot deduplication check vs P2:that_sat:phu_the:1"
+      ],
+      "proposedTaskAndPrBoundary": "[Anti2] Separate Wave 10 candidate PR for P2:that_sat:phu_the:3."
+    }
+  ]
+}

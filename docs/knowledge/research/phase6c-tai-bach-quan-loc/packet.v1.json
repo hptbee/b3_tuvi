@@ -1,0 +1,899 @@
+{
+  "schema": "b3.wave9-classical-research-packet/1",
+  "packetId": "phase6c-tai-bach-quan-loc",
+  "title": "Phase 6C — Tài Bạch & Quan Lộc Classical Gap Research Packet",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "claimedReleasedDelta": 0,
+  "scoring": "NONE",
+  "netting": false,
+  "winner": null,
+  "tanBienPolicyEnforced": "OD-SRC-TB-01_ZERO_NEW_TAN_BIEN_TEXT",
+  "baselineHeadSha": "559f8e4d526856a90849035ecbdcdee5ab6d3132",
+  "palaceSnapshotFromBaseline": {
+    "taiBach": {
+      "majorReleasedCount": 23,
+      "majorWithheldCount": 0,
+      "vuKhucSoloStatus": "DUAL_ONLY_NO_RELEASED_SOLO",
+      "thatSatTaiBachClauseStatus": "NO_STANDALONE_CLASSICAL_CLAUSE",
+      "co1AnomalyJ2_653_656": {
+        "locator": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "startLine": 653,
+          "endLine": 656,
+          "lfSpanSha256": "b3686aa8172ad0b40b66bd2b580fd8c7cf2f7f245e7e2a70f60097e310a74d69",
+          "excerpt": "文昌富足倉箱，加吉星財氣旺，巨門同富，陷地將同陀火鈴空敗寒儒輩。\n文曲入廟富足，加吉星得貴人財，加羊陀火鈴空劫家忌，東來西去成敗不遂。\n左輔右弼，諸宮富足，會諸吉星得貴人財，加羊陀火鈴空劫耗忌，主成敗而不聚。\n祿存富足倉箱堆金積玉，加吉美不待勞而財自加，羊陀火鈴空劫耗忌先無後有。"
+        },
+        "j2_654_token": "家忌",
+        "j2_655_656_token": "耗忌",
+        "note": "J2:654 (文曲) prints 家忌 while J2:655 (左輔右弼) and J2:656 (祿存) print 耗忌 — likely transcription drift; keep unencoded and honestly disclosed."
+      }
+    },
+    "quanLoc": {
+      "majorReleasedCount": 17,
+      "majorWithheldCount": 3,
+      "withheldUnits": [
+        {
+          "unitId": "P2:that_sat:quan_loc:1",
+          "track": "r2_cohort_prepared",
+          "reason": "withheld in v3-release.v1.json pending r2 editorial/review closure"
+        },
+        {
+          "unitId": "P2:thai_am:quan_loc:1",
+          "track": "r2_cohort_prepared",
+          "reason": "withheld in v3-release.v1.json pending r2 editorial/review closure"
+        },
+        {
+          "unitId": "P2:liem_trinh:quan_loc:1",
+          "track": "batch1_hard_blocked",
+          "hanTokensInDetailVi": [
+            "貪狼",
+            "同",
+            "鬧中",
+            "權貴"
+          ],
+          "reason": "batch-1 editorial.detailVi contains raw Han tokens; requires r2 successor"
+        }
+      ],
+      "lackingReleasedSoloCount": 11,
+      "lackingReleasedSoloStars": [
+        "cu_mon",
+        "liem_trinh",
+        "pha_quan",
+        "thai_duong",
+        "tham_lang",
+        "that_sat",
+        "thien_luong",
+        "thien_phu",
+        "thien_tuong",
+        "tu_vi",
+        "vu_khuc"
+      ],
+      "quanLocRelationsLock": {
+        "path": "backend/src/knowledge/semantics/interpretationV3/quanLocRelations.js",
+        "lfSha256": "7d8c3fb3f97583ba09d353e2e039a44e41e57200f990b0d291e2f44c571f5c4b",
+        "enforcedInvariants": [
+          "s.type === null",
+          "s.status === 'COMPATIBLE_NO_RELATION'",
+          "s.peerEffect === 'SHOWN_TOGETHER'",
+          "s.anchors.functionPalace === 'quan_loc'"
+        ]
+      },
+      "vanXuongQuanLocShadowNote": {
+        "locator": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "startLine": 755,
+          "endLine": 756,
+          "lfSpanSha256": "20c4bcfb09e286cd7d345a8dafe3ba48a3c774b8199b2a57ab34cb6d6f753cf4",
+          "excerpt": "文昌入廟太陽同加吉科權祿，文武之材，同天府文曲富貴雙全。\n文曲廟旺文武皆宜，陷宮與天機太陰同宮，胥吏權貴，會紫府左右近君頻而執政，加羊陀火鈴空劫平常。"
+        },
+        "note": "J2:755 (文昌) and J2:756 (文曲) are present; any shadow pairing with van_xuong:quan_loc must keep type===null and avoid cross-attaching Văn Khúc clauses."
+      }
+    }
+  },
+  "sourceFiles": [
+    {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "lfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "lineCount": 850
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/quanLocRelations.js",
+      "lfSha256": "7d8c3fb3f97583ba09d353e2e039a44e41e57200f990b0d291e2f44c571f5c4b"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "P2:vu_khuc:tai_bach:3",
+      "target": {
+        "starId": "vu_khuc",
+        "functionPalace": "tai_bach",
+        "cohostStarIds": [
+          "thien_tuong"
+        ]
+      },
+      "source": "Tử Vi Đẩu Số Toàn Thư (Quyển 2, Tài Bạch cung)",
+      "edition": "derived-juan2.txt (iztro.com web transcription, unauthenticated)",
+      "locator": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 638,
+        "endLine": 639,
+        "lfSpanSha256": "559b93b68d8378813a53d5bf40d6ebd25874d1f5c25b8b0475ab126aa65056aa",
+        "excerpt": "武曲豐足化吉有巨萬家資，無吉加鬧中進財，破軍同東來西去先無後有，天相同財帛豐盈，遇貴生財成家，\n七殺同白手生財成家，貪狼同三十年後方發財，加羊陀火鈴不聚極怕空亡。"
+      },
+      "school": "quanshu-j2",
+      "originalMeaning": "Vũ Khúc đồng cung Thiên Tướng tại Tài Bạch chủ tài bạch phong doanh; gặp quý sinh tài thành gia.",
+      "supportedConditions": [
+        "vu_khuc occupies function palace tai_bach",
+        "thien_tuong co-hosts tai_bach"
+      ],
+      "exclusionConditions": [
+        "OPEN: 遇貴 identity/scope not encoded; J2:639 trailing 加羊陀火鈴不聚極怕空亡 requires scope decision before attachment"
+      ],
+      "polarity": "favourable",
+      "competingInterpretations": [
+        "Cross-reference thien_tuong entry J2:647 (武曲同加四殺百工生財) — opposite/conditional flavour requires CO-1 / relation disclosure, never netting."
+      ],
+      "existingEngineSupport": "castLocalChart + normalizeChart detect vu_khuc + thien_tuong co-host in tai_bach; no standalone P2:vu_khuc:tai_bach:3 unit registered in v3-release.",
+      "requiredNewCapabilities": [
+        "Author reviewed co-host unit packet + reciprocal relation disclosure against thien_tuong:tai_bach",
+        "Resolve trailing 加羊陀火鈴不聚極怕空亡 attachment scope"
+      ],
+      "positiveWitness": {
+        "evidenceClass": "ENGINE_CAST",
+        "role": "POSITIVE",
+        "input": {
+          "day": 9,
+          "month": 1,
+          "year": 1972,
+          "hour": 11,
+          "gender": 1
+        },
+        "calendarCertainty": "COMPUTED",
+        "lunarSummary": {
+          "lunarDay": 23,
+          "lunarMonth": 11,
+          "lunarYear": 1971,
+          "canIndex": 7,
+          "chiIndex": 12,
+          "isLeapMonth": false
+        },
+        "palace": {
+          "functionId": "tai_bach",
+          "branchId": 3,
+          "branchName": "Dần",
+          "majorStars": [
+            "vu_khuc",
+            "thien_tuong"
+          ],
+          "supportingStarCount": 7
+        },
+        "verificationNote": "vu_khuc + thien_tuong co-host in tai_bach"
+      },
+      "negativeControl": {
+        "evidenceClass": "ENGINE_CAST",
+        "role": "NEGATIVE",
+        "input": {
+          "day": 15,
+          "month": 1,
+          "year": 1972,
+          "hour": 3,
+          "gender": 1
+        },
+        "calendarCertainty": "COMPUTED",
+        "lunarSummary": {
+          "lunarDay": 29,
+          "lunarMonth": 11,
+          "lunarYear": 1971,
+          "canIndex": 7,
+          "chiIndex": 12,
+          "isLeapMonth": false
+        },
+        "palace": {
+          "functionId": "tai_bach",
+          "branchId": 7,
+          "branchName": "Ngọ",
+          "majorStars": [
+            "thien_phu",
+            "vu_khuc"
+          ],
+          "supportingStarCount": 8
+        },
+        "verificationNote": "vu_khuc present in tai_bach without thien_tuong"
+      },
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "editorialReviewRequirements": [
+        "Clean-room Vietnamese prose (0 Han, 0 line codes)",
+        "Disclose 遇貴 as unencoded phrase",
+        "Registered AI editorial review under b3-release-policy/3"
+      ],
+      "authorityRequirements": [
+        "Scope check under MDC-P2SETS/1 for trailing malefic exclusion if encoded",
+        "CO-1 compatibility review vs J2:647"
+      ],
+      "proposedTaskAndPrBoundary": "[Anti2] Separate Wave 10 research/candidate PR for P2:vu_khuc:tai_bach:3 only; zero edits to v3-release until review passes."
+    },
+    {
+      "candidateId": "P2:thai_am:tai_bach:4",
+      "target": {
+        "starId": "thai_am",
+        "functionPalace": "tai_bach",
+        "cohostStarIds": [
+          "thien_co"
+        ]
+      },
+      "source": "Tử Vi Đẩu Số Toàn Thư (Quyển 2, Tài Bạch cung)",
+      "edition": "derived-juan2.txt (iztro.com web transcription, unauthenticated)",
+      "locator": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 644,
+        "endLine": 644,
+        "lfSpanSha256": "d1d3f300a6049d3c64b22f3359dc778e48c5d4ee40fe40338769ac944a741dc1",
+        "excerpt": "太陰入廟富足倉箱，陷宮成敗不聚，太陽同先少後多，天機同白手生財成家，天同同財旺生身，祿存兼左右同主大富。"
+      },
+      "school": "quanshu-j2",
+      "originalMeaning": "Thái Âm đồng cung Thiên Cơ tại Tài Bạch chủ bạch thủ sinh tài thành gia.",
+      "supportedConditions": [
+        "thai_am occupies function palace tai_bach",
+        "thien_co co-hosts tai_bach"
+      ],
+      "exclusionConditions": [
+        "OPEN: CO-1 reciprocal with J2:636 (thien_co entry: 太陰同陷宮成敗) requires explicit Q-BR-01 / relation ruling"
+      ],
+      "polarity": "favourable",
+      "competingInterpretations": [
+        "J2:636 (天機 entry) says 太陰同陷宮成敗 — opposite polarity when 陷, creating a CO-1 asymmetric reciprocal."
+      ],
+      "existingEngineSupport": "castLocalChart detects thai_am + thien_co co-host in tai_bach; no P2:thai_am:tai_bach:4 in v3-release.",
+      "requiredNewCapabilities": [
+        "CO-1 reciprocal disclosure link to thien_co:tai_bach (J2:636)",
+        "Keep Q-BR-01 brightness evaluation explicit on the reciprocal clause"
+      ],
+      "positiveWitness": {
+        "evidenceClass": "ENGINE_CAST",
+        "role": "POSITIVE",
+        "input": {
+          "day": 3,
+          "month": 1,
+          "year": 1972,
+          "hour": 11,
+          "gender": 1
+        },
+        "calendarCertainty": "COMPUTED",
+        "lunarSummary": {
+          "lunarDay": 17,
+          "lunarMonth": 11,
+          "lunarYear": 1971,
+          "canIndex": 7,
+          "chiIndex": 12,
+          "isLeapMonth": false
+        },
+        "palace": {
+          "functionId": "tai_bach",
+          "branchId": 3,
+          "branchName": "Dần",
+          "majorStars": [
+            "thien_co",
+            "thai_am"
+          ],
+          "supportingStarCount": 6
+        },
+        "verificationNote": "thai_am + thien_co co-host in tai_bach"
+      },
+      "negativeControl": {
+        "evidenceClass": "ENGINE_CAST",
+        "role": "NEGATIVE",
+        "input": {
+          "day": 3,
+          "month": 1,
+          "year": 1972,
+          "hour": 17,
+          "gender": 1
+        },
+        "calendarCertainty": "COMPUTED",
+        "lunarSummary": {
+          "lunarDay": 17,
+          "lunarMonth": 11,
+          "lunarYear": 1971,
+          "canIndex": 7,
+          "chiIndex": 12,
+          "isLeapMonth": false
+        },
+        "palace": {
+          "functionId": "tai_bach",
+          "branchId": 12,
+          "branchName": "Hợi",
+          "majorStars": [
+            "thai_am"
+          ],
+          "supportingStarCount": 7
+        },
+        "verificationNote": "thai_am present in tai_bach without thien_co"
+      },
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "editorialReviewRequirements": [
+        "Clean-room Vietnamese prose",
+        "Disclose CO-1 reciprocal J2:636 without netting",
+        "Registered AI editorial review"
+      ],
+      "authorityRequirements": [
+        "Relation registry entry (SHOWN_TOGETHER / COMPATIBLE_NO_RELATION or CO-1 ruling)"
+      ],
+      "proposedTaskAndPrBoundary": "[Anti2] Separate Wave 10 candidate PR bundled with reciprocal thien_co:tai_bach relation disclosure."
+    },
+    {
+      "candidateId": "P2:thai_duong:tai_bach:2",
+      "target": {
+        "starId": "thai_duong",
+        "functionPalace": "tai_bach",
+        "cohostStarIds": [
+          "thai_am"
+        ]
+      },
+      "source": "Tử Vi Đẩu Số Toàn Thư (Quyển 2, Tài Bạch cung)",
+      "edition": "derived-juan2.txt (iztro.com web transcription, unauthenticated)",
+      "locator": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 637,
+        "endLine": 637,
+        "lfSpanSha256": "9c8e9124c60432fb6045dfc3cec6a6f596ecbba836297a817ba745572d1bace7",
+        "excerpt": "太陽入廟豐足，陷宮勞碌不遂，太陰同加左右吉星發財不小，祿存同操心得財玫大富，巨門同早年成敗中未充盈。"
+      },
+      "school": "quanshu-j2",
+      "originalMeaning": "Thái Dương đồng cung Thái Âm tại Tài Bạch, thêm Tả Hữu cát tinh, chủ phát tài bất tiểu.",
+      "supportedConditions": [
+        "thai_duong occupies function palace tai_bach",
+        "thai_am co-hosts tai_bach",
+        "auspicious co-star scope (加左右吉星) must be explicitly scoped"
+      ],
+      "exclusionConditions": [
+        "OPEN: 太陽 day/night DN-COMBINED check when brightness is paired; 加左右吉星 quantifier requires explicit contract scope"
+      ],
+      "polarity": "favourable",
+      "competingInterpretations": [
+        "J2:644 (太陰 entry) gives 先少後多 for 太陽同 — temporal progression vs magnitude framing, no contradiction netting."
+      ],
+      "existingEngineSupport": "castLocalChart detects thai_duong + thai_am in tai_bach (Sửu/Mùi); P2BR_DN_PALACES already includes tai_bach.",
+      "requiredNewCapabilities": [
+        "Explicit encoding decision for 加左右吉星 (exact pair vs OR vs unencoded)",
+        "Reciprocal SHOWN_TOGETHER disclosure with thai_am:tai_bach"
+      ],
+      "positiveWitness": {
+        "evidenceClass": "ENGINE_CAST",
+        "role": "POSITIVE",
+        "input": {
+          "day": 15,
+          "month": 1,
+          "year": 1972,
+          "hour": 1,
+          "gender": 1
+        },
+        "calendarCertainty": "COMPUTED",
+        "lunarSummary": {
+          "lunarDay": 29,
+          "lunarMonth": 11,
+          "lunarYear": 1971,
+          "canIndex": 7,
+          "chiIndex": 12,
+          "isLeapMonth": false
+        },
+        "palace": {
+          "functionId": "tai_bach",
+          "branchId": 8,
+          "branchName": "Mùi",
+          "majorStars": [
+            "thai_am",
+            "thai_duong"
+          ],
+          "supportingStarCount": 7
+        },
+        "verificationNote": "thai_duong + thai_am co-host in tai_bach"
+      },
+      "negativeControl": {
+        "evidenceClass": "ENGINE_CAST",
+        "role": "NEGATIVE",
+        "input": {
+          "day": 9,
+          "month": 1,
+          "year": 1972,
+          "hour": 9,
+          "gender": 1
+        },
+        "calendarCertainty": "COMPUTED",
+        "lunarSummary": {
+          "lunarDay": 23,
+          "lunarMonth": 11,
+          "lunarYear": 1971,
+          "canIndex": 7,
+          "chiIndex": 12,
+          "isLeapMonth": false
+        },
+        "palace": {
+          "functionId": "tai_bach",
+          "branchId": 4,
+          "branchName": "Mão",
+          "majorStars": [
+            "thai_duong",
+            "thien_luong"
+          ],
+          "supportingStarCount": 6
+        },
+        "verificationNote": "thai_duong present in tai_bach without thai_am"
+      },
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "editorialReviewRequirements": [
+        "Clean-room Vietnamese prose",
+        "Disclose unencoded 吉星 scope honestly",
+        "Registered AI editorial review"
+      ],
+      "authorityRequirements": [
+        "Owner/domain scoping if 加左右吉星 is encoded as a predicate leaf; DN-COMBINED applies if brightness leaf is used"
+      ],
+      "proposedTaskAndPrBoundary": "[Anti2] Separate Wave 10 candidate PR for P2:thai_duong:tai_bach:2."
+    },
+    {
+      "candidateId": "P2:liem_trinh:quan_loc:1",
+      "target": {
+        "starId": "liem_trinh",
+        "functionPalace": "quan_loc",
+        "cohostStarIds": [
+          "tham_lang"
+        ],
+        "revision": "r2"
+      },
+      "source": "Tử Vi Đẩu Số Toàn Thư (Quyển 2, Quan Lộc cung)",
+      "edition": "derived-juan2.txt (iztro.com web transcription, unauthenticated)",
+      "locator": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 744,
+        "endLine": 747,
+        "lfSpanSha256": "09095913c1d9bd21055b587a9547cd7f332515a818eca92c843955f51d4402be",
+        "excerpt": "廉貞入廟武職權貴不耐久，貪狼同鬧中權貴，紫微會三方文職諭，七殺同軍旅出身，天相天府同衣錦富貴。\n天府入廟文武皆吉，無羊陀火鈴空耗全美，紫微同文武聲名，廉貞武曲同權貴，見空劫平常。\n太陰入廟多貴，陷地氣高橫破難顯達，會太陽昌曲左右三品之貴，天同同文武皆宜，天機同鬧中進身吏員立腳。\n貪狼入廟遇火鈴武職掌大權，紫微同文武之職權貴非小，陷宮貪汙之官，加羊陀空劫平常。"
+      },
+      "school": "quanshu-j2",
+      "originalMeaning": "Liêm Trinh đồng cung Tham Lang tại Quan Lộc chủ náo trung quyền quý; đối chiếu mục Tham Lang (hãm cung tham ô, thêm Kình Đà Không Kiếp bình thường).",
+      "supportedConditions": [
+        "liem_trinh occupies function palace quan_loc",
+        "tham_lang co-hosts quan_loc"
+      ],
+      "exclusionConditions": [
+        "BATCH-1 HARD BLOCK: editorial.detailVi in quan-loc-batch1-cohort contains raw Han tokens (貪狼, 同, 鬧中, 權貴) — r2 successor must strip all Han characters and pair with quanLocRelations.js SHOWN_TOGETHER disclosure"
+      ],
+      "polarity": "favourable",
+      "competingInterpretations": [
+        "J2:747 (tham_lang entry) holds adverse/conditional clause 陷宮貪汙之官，加羊陀空劫平常 — must remain visibly disclosed beside r2, never netted."
+      ],
+      "existingEngineSupport": "castLocalChart detects liem_trinh + tham_lang in quan_loc; quanLocRelations.js supports type===null, status===COMPATIBLE_NO_RELATION, peerEffect===SHOWN_TOGETHER.",
+      "requiredNewCapabilities": [
+        "Create r2 editorial successor stripping all 4 raw Han tokens from detailVi",
+        "Add QL1-REL-* SHOWN_TOGETHER row pinning compatibility with tham_lang:quan_loc"
+      ],
+      "positiveWitness": {
+        "evidenceClass": "ENGINE_CAST",
+        "role": "POSITIVE",
+        "input": {
+          "day": 27,
+          "month": 1,
+          "year": 1972,
+          "hour": 23,
+          "gender": 1
+        },
+        "calendarCertainty": "COMPUTED",
+        "lunarSummary": {
+          "lunarDay": 12,
+          "lunarMonth": 12,
+          "lunarYear": 1971,
+          "canIndex": 7,
+          "chiIndex": 12,
+          "isLeapMonth": false
+        },
+        "palace": {
+          "functionId": "quan_loc",
+          "branchId": 6,
+          "branchName": "Tị",
+          "majorStars": [
+            "tham_lang",
+            "liem_trinh"
+          ],
+          "supportingStarCount": 6
+        },
+        "verificationNote": "liem_trinh + tham_lang co-host in quan_loc"
+      },
+      "negativeControl": {
+        "evidenceClass": "ENGINE_CAST",
+        "role": "NEGATIVE",
+        "input": {
+          "day": 9,
+          "month": 1,
+          "year": 1972,
+          "hour": 11,
+          "gender": 1
+        },
+        "calendarCertainty": "COMPUTED",
+        "lunarSummary": {
+          "lunarDay": 23,
+          "lunarMonth": 11,
+          "lunarYear": 1971,
+          "canIndex": 7,
+          "chiIndex": 12,
+          "isLeapMonth": false
+        },
+        "palace": {
+          "functionId": "quan_loc",
+          "branchId": 11,
+          "branchName": "Tuất",
+          "majorStars": [
+            "thien_phu",
+            "liem_trinh"
+          ],
+          "supportingStarCount": 8
+        },
+        "verificationNote": "liem_trinh present in quan_loc without tham_lang"
+      },
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "editorialReviewRequirements": [
+        "ZERO raw Han characters in all publicContent fields (resolving batch-1 hard block)",
+        "Preserve J2:747 adverse disclosure verbatim in meaning without softening",
+        "Registered AI editorial review"
+      ],
+      "authorityRequirements": [
+        "quan-loc-relation-successors.v1.json pin update (type===null, status===COMPATIBLE_NO_RELATION)",
+        "Release replacement revision superseding withheld batch-1"
+      ],
+      "proposedTaskAndPrBoundary": "[Anti2]+[Anti1] Isolated r2 successor PR strictly for P2:liem_trinh:quan_loc:1 (do not bundle unrelated palaces)."
+    },
+    {
+      "candidateId": "P2:thai_am:quan_loc:3",
+      "target": {
+        "starId": "thai_am",
+        "functionPalace": "quan_loc",
+        "cohostStarIds": [
+          "thien_co"
+        ]
+      },
+      "source": "Tử Vi Đẩu Số Toàn Thư (Quyển 2, Quan Lộc cung)",
+      "edition": "derived-juan2.txt (iztro.com web transcription, unauthenticated)",
+      "locator": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 746,
+        "endLine": 746,
+        "lfSpanSha256": "dfe1a6df1fa7fc6a403ddedda8e9cc2825e9470a3b6623baaf42eb847ef0c5eb",
+        "excerpt": "太陰入廟多貴，陷地氣高橫破難顯達，會太陽昌曲左右三品之貴，天同同文武皆宜，天機同鬧中進身吏員立腳。"
+      },
+      "school": "quanshu-j2",
+      "originalMeaning": "Thái Âm đồng cung Thiên Cơ tại Quan Lộc chủ náo trung tiến thân, lại viên lập cước.",
+      "supportedConditions": [
+        "thai_am occupies function palace quan_loc",
+        "thien_co co-hosts quan_loc"
+      ],
+      "exclusionConditions": [
+        "OPEN: 鬧中進身吏員立腳 descriptive context is unencodable; no brightness requirement printed on this sub-clause"
+      ],
+      "polarity": "mixed",
+      "competingInterpretations": [
+        "Compare J2:740 (thien_co entry) — ensure reciprocal relation uses SHOWN_TOGETHER / COMPATIBLE_NO_RELATION under quanLocRelations.js."
+      ],
+      "existingEngineSupport": "castLocalChart detects thai_am + thien_co co-host in quan_loc (Dần/Thân); quanLocRelations.js locks type===null.",
+      "requiredNewCapabilities": [
+        "Author co-host unit packet + QL1-REL-* relation row if paired with thien_co:quan_loc"
+      ],
+      "positiveWitness": {
+        "evidenceClass": "ENGINE_CAST",
+        "role": "POSITIVE",
+        "input": {
+          "day": 3,
+          "month": 1,
+          "year": 1972,
+          "hour": 15,
+          "gender": 1
+        },
+        "calendarCertainty": "COMPUTED",
+        "lunarSummary": {
+          "lunarDay": 17,
+          "lunarMonth": 11,
+          "lunarYear": 1971,
+          "canIndex": 7,
+          "chiIndex": 12,
+          "isLeapMonth": false
+        },
+        "palace": {
+          "functionId": "quan_loc",
+          "branchId": 9,
+          "branchName": "Thân",
+          "majorStars": [
+            "thien_co",
+            "thai_am"
+          ],
+          "supportingStarCount": 6
+        },
+        "verificationNote": "thai_am + thien_co co-host in quan_loc"
+      },
+      "negativeControl": {
+        "evidenceClass": "ENGINE_CAST",
+        "role": "NEGATIVE",
+        "input": {
+          "day": 9,
+          "month": 1,
+          "year": 1972,
+          "hour": 5,
+          "gender": 1
+        },
+        "calendarCertainty": "COMPUTED",
+        "lunarSummary": {
+          "lunarDay": 23,
+          "lunarMonth": 11,
+          "lunarYear": 1971,
+          "canIndex": 7,
+          "chiIndex": 12,
+          "isLeapMonth": false
+        },
+        "palace": {
+          "functionId": "quan_loc",
+          "branchId": 2,
+          "branchName": "Sửu",
+          "majorStars": [
+            "thai_am",
+            "thai_duong"
+          ],
+          "supportingStarCount": 4
+        },
+        "verificationNote": "thai_am present in quan_loc without thien_co"
+      },
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "editorialReviewRequirements": [
+        "Clean-room Vietnamese prose",
+        "Preserve mixed/modest career framing without euphemism",
+        "Registered AI editorial review"
+      ],
+      "authorityRequirements": [
+        "Relation registry check under quanLocRelations.js"
+      ],
+      "proposedTaskAndPrBoundary": "[Anti2] Separate Wave 10 candidate PR for P2:thai_am:quan_loc:3."
+    },
+    {
+      "candidateId": "P2:that_sat:quan_loc:3",
+      "target": {
+        "starId": "that_sat",
+        "functionPalace": "quan_loc",
+        "cohostStarIds": [
+          "liem_trinh"
+        ]
+      },
+      "source": "Tử Vi Đẩu Số Toàn Thư (Quyển 2, Quan Lộc cung)",
+      "edition": "derived-juan2.txt (iztro.com web transcription, unauthenticated)",
+      "locator": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 753,
+        "endLine": 753,
+        "lfSpanSha256": "e158c74ecf982ebd5aaf42b8bb3b89140d626b89e47106a939478d902a75ca50",
+        "excerpt": "七殺廟旺武職崢嶸權貴非小，不宜文人，武曲同權貴，廉貞同功名顯達。"
+      },
+      "school": "quanshu-j2",
+      "originalMeaning": "Thất Sát đồng cung Liêm Trinh tại Quan Lộc chủ công danh hiển đạt.",
+      "supportedConditions": [
+        "that_sat occupies function palace quan_loc",
+        "liem_trinh co-hosts quan_loc"
+      ],
+      "exclusionConditions": [
+        "OPEN: check whether trailing clause inherits 廟旺 from opening sentence of J2:753 or stands unconditionally as co-host"
+      ],
+      "polarity": "favourable",
+      "competingInterpretations": [
+        "J2:744 (liem_trinh entry: 七殺同軍旅出身) — complementary career-channel framing; keep both visible under SHOWN_TOGETHER."
+      ],
+      "existingEngineSupport": "castLocalChart detects that_sat + liem_trinh in quan_loc (Sửu/Mùi); note that_sat:quan_loc:2 is already released.",
+      "requiredNewCapabilities": [
+        "Verify non-duplication with released P2:that_sat:quan_loc:2 and withheld P2:that_sat:quan_loc:1 r2",
+        "Add QL1-REL-* SHOWN_TOGETHER if co-present"
+      ],
+      "positiveWitness": {
+        "evidenceClass": "ENGINE_CAST",
+        "role": "POSITIVE",
+        "input": {
+          "day": 21,
+          "month": 1,
+          "year": 1972,
+          "hour": 19,
+          "gender": 1
+        },
+        "calendarCertainty": "COMPUTED",
+        "lunarSummary": {
+          "lunarDay": 6,
+          "lunarMonth": 12,
+          "lunarYear": 1971,
+          "canIndex": 7,
+          "chiIndex": 12,
+          "isLeapMonth": false
+        },
+        "palace": {
+          "functionId": "quan_loc",
+          "branchId": 8,
+          "branchName": "Mùi",
+          "majorStars": [
+            "that_sat",
+            "liem_trinh"
+          ],
+          "supportingStarCount": 5
+        },
+        "verificationNote": "that_sat + liem_trinh co-host in quan_loc"
+      },
+      "negativeControl": {
+        "evidenceClass": "ENGINE_CAST",
+        "role": "NEGATIVE",
+        "input": {
+          "day": 9,
+          "month": 1,
+          "year": 1972,
+          "hour": 3,
+          "gender": 1
+        },
+        "calendarCertainty": "COMPUTED",
+        "lunarSummary": {
+          "lunarDay": 23,
+          "lunarMonth": 11,
+          "lunarYear": 1971,
+          "canIndex": 7,
+          "chiIndex": 12,
+          "isLeapMonth": false
+        },
+        "palace": {
+          "functionId": "quan_loc",
+          "branchId": 3,
+          "branchName": "Dần",
+          "majorStars": [
+            "that_sat"
+          ],
+          "supportingStarCount": 7
+        },
+        "verificationNote": "that_sat present in quan_loc without liem_trinh"
+      },
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "editorialReviewRequirements": [
+        "Clean-room Vietnamese prose",
+        "Registered AI editorial review"
+      ],
+      "authorityRequirements": [
+        "Scope decision on inheritance of 廟旺 across comma clauses in J2:753"
+      ],
+      "proposedTaskAndPrBoundary": "[Anti2] Separate Wave 10 candidate PR for P2:that_sat:quan_loc:3."
+    },
+    {
+      "candidateId": "P2:tu_vi:quan_loc:3",
+      "target": {
+        "starId": "tu_vi",
+        "functionPalace": "quan_loc",
+        "cohostStarIds": [],
+        "requiredAuxSet": [
+          "ta_phu",
+          "huu_bat",
+          "van_xuong",
+          "van_khuc",
+          "thien_khoi",
+          "thien_viet"
+        ]
+      },
+      "source": "Tử Vi Đẩu Số Toàn Thư (Quyển 2, Quan Lộc cung)",
+      "edition": "derived-juan2.txt (iztro.com web transcription, unauthenticated)",
+      "locator": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 738,
+        "endLine": 738,
+        "lfSpanSha256": "aa2a1aea9715e635a14860697fb14f68bcec1ff4db330680bce564f309a231f2",
+        "excerpt": "紫微廟旺遇左右昌曲魁鉞，軒勝位至封候伯，加羊陀火鈴平常，天府同權貴名利兩全，天相加內外權貴清正，破軍同鬧中安身。"
+      },
+      "school": "quanshu-j2",
+      "originalMeaning": "Tử Vi miếu vượng tại Quan Lộc gặp Tả Hữu, Xương Khúc, Khôi Việt chủ hiên thắng vị chí phong hầu bá.",
+      "supportedConditions": [
+        "tu_vi occupies quan_loc",
+        "tu_vi brightness in [M, V] (blocked until MDC-BR-COMPLETE-1)",
+        "遇左右昌曲魁鉞 quantifier (BLOCKED: OPEN:QUANTITY-THRESHOLD)"
+      ],
+      "exclusionConditions": [
+        "BLOCKED BY OPEN:QUANTITY-THRESHOLD (all 6 vs pair vs >=1 auspicious stars)",
+        "BLOCKED BY [\"M\",\"V\"] multi-letter brightness decoding in d1Brightness.js:166 / sourceBrightness.js:291-304",
+        "GEOMETRIC INVARIANT: thien_khoi and thien_viet never co-occupy the same palace (0/1,440 charts)"
+      ],
+      "polarity": "favourable",
+      "competingInterpretations": [
+        "Cannot be reduced to single-star presence without violating source fidelity; same gate blocks thien_khoi:quan_loc and thien_viet:quan_loc in Wave EXP-1."
+      ],
+      "existingEngineSupport": "castLocalChart detects tu_vi + supporting stars; compiler lacks [\"M\",\"V\"] decoding and quantity-threshold predicate.",
+      "requiredNewCapabilities": [
+        "Owner decision OPEN:QUANTITY-THRESHOLD (OD-SUP-QUANTITY-01)",
+        "MDC-BR-COMPLETE-1 [\"M\",\"V\"] multi-letter support",
+        "Zone decision (host vs tam phương tứ chính) because Khôi/Việt never co-occupy"
+      ],
+      "positiveWitness": {
+        "evidenceClass": "ENGINE_CAST",
+        "role": "POSITIVE",
+        "input": {
+          "day": 3,
+          "month": 1,
+          "year": 1972,
+          "hour": 19,
+          "gender": 1
+        },
+        "calendarCertainty": "COMPUTED",
+        "lunarSummary": {
+          "lunarDay": 17,
+          "lunarMonth": 11,
+          "lunarYear": 1971,
+          "canIndex": 7,
+          "chiIndex": 12,
+          "isLeapMonth": false
+        },
+        "palace": {
+          "functionId": "quan_loc",
+          "branchId": 7,
+          "branchName": "Ngọ",
+          "majorStars": [
+            "tu_vi"
+          ],
+          "supportingStarCount": 6
+        },
+        "verificationNote": "tu_vi at miao/wang seat in quan_loc with >=1 named auspicious star"
+      },
+      "negativeControl": {
+        "evidenceClass": "ENGINE_CAST",
+        "role": "NEGATIVE",
+        "input": {
+          "day": 3,
+          "month": 1,
+          "year": 1972,
+          "hour": 13,
+          "gender": 1
+        },
+        "calendarCertainty": "COMPUTED",
+        "lunarSummary": {
+          "lunarDay": 17,
+          "lunarMonth": 11,
+          "lunarYear": 1971,
+          "canIndex": 7,
+          "chiIndex": 12,
+          "isLeapMonth": false
+        },
+        "palace": {
+          "functionId": "quan_loc",
+          "branchId": 10,
+          "branchName": "Dậu",
+          "majorStars": [
+            "tu_vi",
+            "tham_lang"
+          ],
+          "supportingStarCount": 6
+        },
+        "verificationNote": "tu_vi in quan_loc with 0 of the 6 named auspicious stars"
+      },
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "editorialReviewRequirements": [
+        "BLOCKED pending OPEN:QUANTITY-THRESHOLD and [\"M\",\"V\"] contract decision; do not draft public release text"
+      ],
+      "authorityRequirements": [
+        "OD-SUP-QUANTITY-01",
+        "MDC-BR-COMPLETE-1",
+        "OD-P3-COSTARS zone scope"
+      ],
+      "proposedTaskAndPrBoundary": "[Anti2] Hold INERT until OPEN:QUANTITY-THRESHOLD and MDC-BR-COMPLETE-1 owner decisions land."
+    }
+  ]
+}

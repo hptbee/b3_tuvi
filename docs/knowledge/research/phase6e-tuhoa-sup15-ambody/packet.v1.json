@@ -1,0 +1,585 @@
+{
+  "schema": "b3.wave9-classical-research-packet/1",
+  "packetId": "phase6e-tuhoa-sup15-ambody",
+  "title": "Phase 6E — 15 Supporting Cells Gate Audit, 4 Tứ Hóa General Essays & AM-BODY Matrix",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "claimedReleasedDelta": 0,
+  "scoring": "NONE",
+  "netting": false,
+  "winner": null,
+  "tanBienPolicyEnforced": "OD-SRC-TB-01_ZERO_NEW_TAN_BIEN_TEXT",
+  "baselineHeadSha": "559f8e4d526856a90849035ecbdcdee5ab6d3132",
+  "sup15Audit": {
+    "totalCells": 15,
+    "zeroDecisionAuthorableToday": 0,
+    "honestFinding": "0/15 zero-decision authorable today: every cell in the 15-cell set carries at least one open contract/owner gate or EXP-1 rejection boundary (kiep_sat:tu_tuc).",
+    "cells": [
+      {
+        "cell": "loc_ton:phu_the",
+        "starId": "loc_ton",
+        "palaceId": "phu_the",
+        "unitIds": [
+          "P2:loc_ton:phu_the:1"
+        ],
+        "clusterDecisionKey": "OD-SPEC-AUX-VAR-01",
+        "post1028RemainingOwnerGates": [
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUPCTX-S4-01"
+        ],
+        "missingContractGates": [
+          "MDC-SUPCTX/1#SUP-XIANGSHENG",
+          "OD-SUP-VERB-HAO-01",
+          "TRIET_LO_KHONG_VONG",
+          "WUKE_BASE_SEPARATION",
+          "XIANGSHENG_NON_YIN_BRANCHES"
+        ],
+        "zeroDecisionAuthorableToday": false,
+        "j2Locator": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "startLine": 594,
+          "endLine": 594,
+          "lfSpanSha256": "3e7c467d076c983fa1346bc2364b8f7a3a5ef76f6423131d88da5c5349f19440",
+          "excerpt": "祿存相生無克，妻宜年少並頭遲娶者，加羊陀火鈴空劫見截路空亡孤單。"
+        },
+        "specialPolicyNote": null
+      },
+      {
+        "cell": "van_xuong:phuc_duc",
+        "starId": "van_xuong",
+        "palaceId": "phuc_duc",
+        "unitIds": [
+          "P2:van_xuong:phuc_duc:1"
+        ],
+        "clusterDecisionKey": "OD-COSTAR-PAIRING-01",
+        "post1028RemainingOwnerGates": [
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUPBR-EXT-01"
+        ],
+        "missingContractGates": [
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUPBR-EXT-01",
+          "TAIL_VERB_NGO_UNRESOLVED",
+          "VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR",
+          "VAN_XUONG_XIAN_NO_J2_REFERENT"
+        ],
+        "zeroDecisionAuthorableToday": false,
+        "j2Locator": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "startLine": 806,
+          "endLine": 806,
+          "lfSpanSha256": "577e8bcb6ccf0c93d7ad007c8eeac8128bcab2f088559fa08957f200a2c72119",
+          "excerpt": "文昌加吉星入廟享福快樂，陷地遇羊陀火鈴空劫，心身俱不得安靜。"
+        },
+        "specialPolicyNote": null
+      },
+      {
+        "cell": "huu_bat:quan_loc",
+        "starId": "huu_bat",
+        "palaceId": "quan_loc",
+        "unitIds": [
+          "P2:huu_bat:quan_loc:1"
+        ],
+        "clusterDecisionKey": "OD-COSTAR-PAIRING-01",
+        "post1028RemainingOwnerGates": [
+          "OD-P3-COSTARS",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUPBR-EXT-01"
+        ],
+        "missingContractGates": [
+          "COSTAR_RELATION_SCOPE",
+          "HUU_BAT_BRIGHTNESS_NO_REPO_TABLE",
+          "OD-P3-COSTARS",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUPBR-EXT-01",
+          "ODD_TOKEN_MEI_TUO",
+          "TAIL_VERB_DONG_UNRESOLVED"
+        ],
+        "zeroDecisionAuthorableToday": false,
+        "j2Locator": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "startLine": 758,
+          "endLine": 758,
+          "lfSpanSha256": "08e3b3fbd543487d82b194505f5d33a49977f0a9de1aaedd2a54b054fbee9040",
+          "excerpt": "右弼宜居武職，不和文人，與紫府昌曲同，財官雙美，陷宮成敗有貶謫，見美陀火鈴空劫亦有黜降。"
+        },
+        "specialPolicyNote": null
+      },
+      {
+        "cell": "kiep_sat:tu_tuc",
+        "starId": "kiep_sat",
+        "palaceId": "tu_tuc",
+        "unitIds": [
+          "P2:kiep_sat:tu_tuc:1"
+        ],
+        "clusterDecisionKey": "OD-SPEC-AUX-VAR-01",
+        "post1028RemainingOwnerGates": [],
+        "missingContractGates": [
+          "SECTION_PREAMBLE_SHA_JI_IDENTITY",
+          "TAIL_VERB_JIA_CONFLICT"
+        ],
+        "zeroDecisionAuthorableToday": false,
+        "j2Locator": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "startLine": 601,
+          "endLine": 601,
+          "lfSpanSha256": "aecbd5a3f6c23bd143ee9871a49cac49832d925fee4ee1a7f0ca8a234d820407",
+          "excerpt": "凡看子女先看本宮星宿主有幾子。若加羊陀火玲空劫殺忌主生子女有刑克，次看對宮有沖刑否。"
+        },
+        "specialPolicyNote": "EXP-1 DROP RULE: do NOT re-author P2:kiep_sat:tu_tuc:2 from J2:601 — rejected because J2:601 names Six Malefics plus unresolved bare 殺/忌, not a standalone kiep_sat reading."
+      },
+      {
+        "cell": "da_la:huynh_de",
+        "starId": "da_la",
+        "palaceId": "huynh_de",
+        "unitIds": [
+          "P2:da_la:huynh_de:1"
+        ],
+        "clusterDecisionKey": "OD-SUPBR-EXT-01",
+        "post1028RemainingOwnerGates": [
+          "OD-SUP-QUANTITY-01"
+        ],
+        "missingContractGates": [
+          "OD-SUP-QUANTITY-01",
+          "QUANTITY_THRESHOLD"
+        ],
+        "zeroDecisionAuthorableToday": false,
+        "j2Locator": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "startLine": 572,
+          "endLine": 572,
+          "lfSpanSha256": "a8341c01bcb7955cc69f92ce932961990e6507797dcbdc778bdb2c785247bf87",
+          "excerpt": "羊玲克害入廟一人，眾吉星加有二三人，陷地全無。"
+        },
+        "specialPolicyNote": null
+      },
+      {
+        "cell": "kinh_duong:huynh_de",
+        "starId": "kinh_duong",
+        "palaceId": "huynh_de",
+        "unitIds": [
+          "P2:kinh_duong:huynh_de:1"
+        ],
+        "clusterDecisionKey": "OD-SUPBR-EXT-01",
+        "post1028RemainingOwnerGates": [
+          "OD-SUP-QUANTITY-01"
+        ],
+        "missingContractGates": [
+          "OD-SUP-QUANTITY-01",
+          "QUANTITY_THRESHOLD"
+        ],
+        "zeroDecisionAuthorableToday": false,
+        "j2Locator": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "startLine": 572,
+          "endLine": 572,
+          "lfSpanSha256": "a8341c01bcb7955cc69f92ce932961990e6507797dcbdc778bdb2c785247bf87",
+          "excerpt": "羊玲克害入廟一人，眾吉星加有二三人，陷地全無。"
+        },
+        "specialPolicyNote": null
+      },
+      {
+        "cell": "dai_hao:menh",
+        "starId": "dai_hao",
+        "palaceId": "menh",
+        "unitIds": [
+          "P2:dai_hao:menh:1"
+        ],
+        "clusterDecisionKey": "OD-P2-HAO-01",
+        "post1028RemainingOwnerGates": [
+          "OD-P3-COSTARS",
+          "OD-SUP-THAN-01"
+        ],
+        "missingContractGates": [
+          "COSTAR_HOA_QUYEN_YANG_TUO_KONG_JIE",
+          "HAO_SHI_ABBREVIATION_AND_SHEN_MING_XIAN_SCOPE"
+        ],
+        "zeroDecisionAuthorableToday": false,
+        "j2Locator": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "startLine": 528,
+          "endLine": 528,
+          "lfSpanSha256": "dcf9537a83afa361e41b121f341b60725958af6fbdf418400a896e87e3a75e06",
+          "excerpt": "化權星木，掌判生殺之神，守身命科祿相迎，則出將入相， 會巨門武曲必專大事，掌握兵符，為人極古怪，到處欲人敬重， 小限相逢無有不吉，大限十年必遂，逢兇亦不為災，如遇羊陀耗使空劫，聽說貽累，官災貶謫。 女人得之內外稱意，僧道掌山林，有師號。"
+        },
+        "specialPolicyNote": null
+      },
+      {
+        "cell": "tieu_hao:menh",
+        "starId": "tieu_hao",
+        "palaceId": "menh",
+        "unitIds": [
+          "P2:tieu_hao:menh:1"
+        ],
+        "clusterDecisionKey": "OD-P2-HAO-01",
+        "post1028RemainingOwnerGates": [
+          "OD-P3-COSTARS",
+          "OD-SUP-THAN-01"
+        ],
+        "missingContractGates": [
+          "COSTAR_HOA_QUYEN_YANG_TUO_KONG_JIE",
+          "HAO_SHI_ABBREVIATION_AND_SHEN_MING_XIAN_SCOPE"
+        ],
+        "zeroDecisionAuthorableToday": false,
+        "j2Locator": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "startLine": 528,
+          "endLine": 528,
+          "lfSpanSha256": "dcf9537a83afa361e41b121f341b60725958af6fbdf418400a896e87e3a75e06",
+          "excerpt": "化權星木，掌判生殺之神，守身命科祿相迎，則出將入相， 會巨門武曲必專大事，掌握兵符，為人極古怪，到處欲人敬重， 小限相逢無有不吉，大限十年必遂，逢兇亦不為災，如遇羊陀耗使空劫，聽說貽累，官災貶謫。 女人得之內外稱意，僧道掌山林，有師號。"
+        },
+        "specialPolicyNote": null
+      },
+      {
+        "cell": "hoa_tinh:phu_the",
+        "starId": "hoa_tinh",
+        "palaceId": "phu_the",
+        "unitIds": [
+          "P2:hoa_tinh:phu_the:1"
+        ],
+        "clusterDecisionKey": "OD-SUPBR-EXT-01",
+        "post1028RemainingOwnerGates": [
+          "OD-SUPBR-EXT-01"
+        ],
+        "missingContractGates": [
+          "BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
+          "BRIGHTNESS_NO_J2_TABLE:LINH_TINH",
+          "OD-SUPBR-EXT-01"
+        ],
+        "zeroDecisionAuthorableToday": false,
+        "j2Locator": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "startLine": 597,
+          "endLine": 597,
+          "lfSpanSha256": "ef4785fb06668932302a374ca89f06606ad4d96d9e13ba9ffa6933828f184811",
+          "excerpt": "火星鈴星入廟加吉無刑，陷地刑克。"
+        },
+        "specialPolicyNote": null
+      },
+      {
+        "cell": "linh_tinh:phu_the",
+        "starId": "linh_tinh",
+        "palaceId": "phu_the",
+        "unitIds": [
+          "P2:linh_tinh:phu_the:1"
+        ],
+        "clusterDecisionKey": "OD-SUPBR-EXT-01",
+        "post1028RemainingOwnerGates": [
+          "OD-SUPBR-EXT-01"
+        ],
+        "missingContractGates": [
+          "BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
+          "BRIGHTNESS_NO_J2_TABLE:LINH_TINH",
+          "OD-SUPBR-EXT-01"
+        ],
+        "zeroDecisionAuthorableToday": false,
+        "j2Locator": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "startLine": 597,
+          "endLine": 597,
+          "lfSpanSha256": "ef4785fb06668932302a374ca89f06606ad4d96d9e13ba9ffa6933828f184811",
+          "excerpt": "火星鈴星入廟加吉無刑，陷地刑克。"
+        },
+        "specialPolicyNote": null
+      },
+      {
+        "cell": "hoa_tinh:tat_ach",
+        "starId": "hoa_tinh",
+        "palaceId": "tat_ach",
+        "unitIds": [
+          "P2:hoa_tinh:tat_ach:1"
+        ],
+        "clusterDecisionKey": "OD-SUPBR-EXT-01",
+        "post1028RemainingOwnerGates": [
+          "OD-P3-COSTARS",
+          "OD-SUPBR-EXT-01"
+        ],
+        "missingContractGates": [
+          "BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
+          "COSTAR_KINH_DUONG",
+          "COSTAR_MAJOR_THIEN_CO"
+        ],
+        "zeroDecisionAuthorableToday": false,
+        "j2Locator": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "startLine": 666,
+          "endLine": 666,
+          "lfSpanSha256": "652b66d891ed65136e4cbe851f9410adf5978f2a0e2b160a10d9d25c788b4295",
+          "excerpt": "天機繈褓多災，陷地頭面破相，巨門同血氣疾，天梁同下部疾，太陰同瘡災，加羊火陷宮有目疾，四肢無力。"
+        },
+        "specialPolicyNote": null
+      },
+      {
+        "cell": "linh_tinh:tai_bach",
+        "starId": "linh_tinh",
+        "palaceId": "tai_bach",
+        "unitIds": [
+          "P2:linh_tinh:tai_bach:1"
+        ],
+        "clusterDecisionKey": "OD-SUPBR-EXT-01",
+        "post1028RemainingOwnerGates": [
+          "OD-SUPBR-EXT-01"
+        ],
+        "missingContractGates": [
+          "BRIGHTNESS_NO_J2_TABLE:LINH_TINH",
+          "OD-SUPBR-EXT-01"
+        ],
+        "zeroDecisionAuthorableToday": false,
+        "j2Locator": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "startLine": 660,
+          "endLine": 660,
+          "lfSpanSha256": "5a22754ea95284d74412af436b9414fbd0dc0ab5d4960e55178140c9a32723ba",
+          "excerpt": "鈴星入廟獨守橫發，陷地孤寒辛苦度日。"
+        },
+        "specialPolicyNote": null
+      },
+      {
+        "cell": "linh_tinh:tat_ach",
+        "starId": "linh_tinh",
+        "palaceId": "tat_ach",
+        "unitIds": [
+          "P2:linh_tinh:tat_ach:1"
+        ],
+        "clusterDecisionKey": "OD-SUPBR-EXT-01",
+        "post1028RemainingOwnerGates": [
+          "OD-P3-COSTARS"
+        ],
+        "missingContractGates": [
+          "CORRUPT_PAIR_TOKEN_YANG_LING_VS_YANG_TUO",
+          "COSTAR_KINH_DUONG"
+        ],
+        "zeroDecisionAuthorableToday": false,
+        "j2Locator": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "startLine": 685,
+          "endLine": 685,
+          "lfSpanSha256": "7ccf37847a4457509d634a3b41a48f84f308a56f2fa88a9dc572986a70572273",
+          "excerpt": "羊鈴主一生災少，身體健旺伶俐。"
+        },
+        "specialPolicyNote": null
+      },
+      {
+        "cell": "thien_khoi:quan_loc",
+        "starId": "thien_khoi",
+        "palaceId": "quan_loc",
+        "unitIds": [
+          "P2:thien_khoi:quan_loc:1"
+        ],
+        "clusterDecisionKey": "OD-COSTAR-PAIRING-01",
+        "post1028RemainingOwnerGates": [
+          "OD-P3-COSTARS"
+        ],
+        "missingContractGates": [
+          "COSTAR_MAJOR_TU_VI_MIAO_WANG",
+          "COSTAR_SIX_AUSPICIOUS_SET"
+        ],
+        "zeroDecisionAuthorableToday": false,
+        "j2Locator": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "startLine": 738,
+          "endLine": 738,
+          "lfSpanSha256": "aa2a1aea9715e635a14860697fb14f68bcec1ff4db330680bce564f309a231f2",
+          "excerpt": "紫微廟旺遇左右昌曲魁鉞，軒勝位至封候伯，加羊陀火鈴平常，天府同權貴名利兩全，天相加內外權貴清正，破軍同鬧中安身。"
+        },
+        "specialPolicyNote": null
+      },
+      {
+        "cell": "thien_viet:quan_loc",
+        "starId": "thien_viet",
+        "palaceId": "quan_loc",
+        "unitIds": [
+          "P2:thien_viet:quan_loc:1"
+        ],
+        "clusterDecisionKey": "OD-COSTAR-PAIRING-01",
+        "post1028RemainingOwnerGates": [
+          "OD-P3-COSTARS"
+        ],
+        "missingContractGates": [
+          "COSTAR_MAJOR_TU_VI_MIAO_WANG",
+          "COSTAR_SIX_AUSPICIOUS_SET"
+        ],
+        "zeroDecisionAuthorableToday": false,
+        "j2Locator": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "startLine": 738,
+          "endLine": 738,
+          "lfSpanSha256": "aa2a1aea9715e635a14860697fb14f68bcec1ff4db330680bce564f309a231f2",
+          "excerpt": "紫微廟旺遇左右昌曲魁鉞，軒勝位至封候伯，加羊陀火鈴平常，天府同權貴名利兩全，天相加內外權貴清正，破軍同鬧中安身。"
+        },
+        "specialPolicyNote": null
+      }
+    ]
+  },
+  "tuHoaGeneralEssays": [
+    {
+      "id": "GENERAL_ESSAY:hoa_loc",
+      "starId": "hoa_loc",
+      "bucket": "NON_EVALUATIVE_GENERAL_STAR_LIBRARY",
+      "locator": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 520,
+        "endLine": 526,
+        "lfSpanSha256": "0f1006a2020db292cc114c9f912ac624ba6b3968349fa13c95bcb7e22abb1fbf",
+        "excerpt": "化祿\n化祿星土，為福德之神，守身命官祿之位，科權相遇必作大臣之職， 小限逢之主進仕之喜，大限十年吉慶，惡曜來臨並羊陀火忌沖照，亦不為害。 女人吉湊作命婦，內外威嚴，殺湊平常。\n化祿入命斷訣：\n十幹化祿最為榮，男命逢之福自申，武職題名邊塞上，文人名譽滿朝廷。\n祿主天同遇太陽，常人大富足田莊，資財六畜皆生旺，凡有施為盡吉祥。\n化祿入限斷訣：\n限中若遇祿來臨，爵位高遷佐聖明，常庶相逢當大貴，自然蓄積廣金銀。"
+      },
+      "draftPublicProseVi": "Trong truyền thống Tử Vi cổ điển, Hóa Lộc thường được mô tả gắn với hành Thổ và vai trò phúc đức, chủ về sự dồi dào, thuận lợi và niềm vui về tài lộc hay công danh khi hội hợp cùng các sao tốt. Khi bàn về vị trí thủ thân mệnh hay cung quan lộc, sách cổ nhấn mạnh bối cảnh kết hợp với Hóa Khoa và Hóa Quyền để diễn tả sự phát triển rộng mở; trong phần luận nữ mệnh, sách cũng nêu rõ sắc thái hội cát tinh là tốt đẹp, còn khi sát tinh tụ hội thì hạ xuống mức bình thường. Trong phần luận vận hạn, sách nêu sắc thái cát lợi theo từng chu kỳ mà không xem đây là lời bảo đảm chắc chắn. Nội dung này chỉ mang tính tham khảo thư viện kiến thức chung về sao, không chấm điểm hay kết luận riêng cho một lá số cụ thể."
+    },
+    {
+      "id": "GENERAL_ESSAY:hoa_quyen",
+      "starId": "hoa_quyen",
+      "bucket": "NON_EVALUATIVE_GENERAL_STAR_LIBRARY",
+      "locator": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 527,
+        "endLine": 534,
+        "lfSpanSha256": "4805784e857db915b2eb2b1189d72507b5c57ee162b4eb07f3dc4f74444594b1",
+        "excerpt": "化權\n化權星木，掌判生殺之神，守身命科祿相迎，則出將入相， 會巨門武曲必專大事，掌握兵符，為人極古怪，到處欲人敬重， 小限相逢無有不吉，大限十年必遂，逢兇亦不為災，如遇羊陀耗使空劫，聽說貽累，官災貶謫。 女人得之內外稱意，僧道掌山林，有師號。\n化權入男命吉兇訣\n權星最喜吉星扶，事業軒昂膽氣粗，更值巨門兼武曜，三邊鎮守掌兵符。\n化權入女命吉兇訣\n化權吉曜喜相逢，更吉加臨衣祿豐，富貴雙全人性硬，奪夫權柄福興隆。\n化權入限吉兇訣\n此星主限喜非常，官祿高升佐帝王，財帛豐添宜創業，從今家道保安康。 權星若遇武貪臨，作事求謀盡得成，士子名高添福祿，庶人得此積金銀。"
+      },
+      "draftPublicProseVi": "Theo cách trình bày cổ điển, Hóa Quyền được quy thuộc hành Mộc và gắn với ý niệm nắm giữ quyền bính, tính quyết đoán và mong muốn được tôn trọng. Khi xét cùng Hóa Khoa và Hóa Lộc, sách cổ mô tả khí chất nổi bật trong việc gánh vác công việc lớn, song đồng thời cũng cảnh báo rằng khi gặp các sao sát phạt, hao tán hoặc không vong thì dễ phát sinh ràng buộc, thị phi hay trở ngại. Nội dung thuộc thư viện kiến thức chung về sao, trình bày cả mặt thuận và mặt bất lợi theo văn phong truyền thống và không tạo ra dự đoán chắc chắn."
+    },
+    {
+      "id": "GENERAL_ESSAY:hoa_khoa",
+      "starId": "hoa_khoa",
+      "bucket": "NON_EVALUATIVE_GENERAL_STAR_LIBRARY",
+      "locator": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 535,
+        "endLine": 544,
+        "lfSpanSha256": "bb7964da6e430b87cd5adf41b9a306ed1ee50b965c7e0850fd0d0c9dd031936f",
+        "excerpt": "化科\n化科星水，上界應試之神，主掌文墨之神。 守身命權祿相逢，主人聰明通達，最喜逢魁鉞，必中科第，作宰臣之職，如遇惡星，亦為文章秀士， 或作群英師範，但嫌截路空亡、旬空、亦畏忌天空。\n女命科星拱守，作公卿婦，雖四殺沖破也主富貴。\n化科入男命吉兇訣\n科星文宿最為奇，包藏錦繡美文章，一躍禹門龍變化，管教聲達譽朝堂。\n科星入命豈尋常，錦繡才華展廟廊，更遇曲昌魁鉞宿，龍門一躍姓名揚。\n化科入女命吉兇訣\n化科女命是良星，四德兼全性格清，更遇吉星權祿湊，夫榮子貴作夫人。\n化科入限吉兇訣\n科星二限遇文昌，士子逢之姓名香，僧道庶人多富貴，百謀百遂事英揚。"
+      },
+      "draftPublicProseVi": "Hóa Khoa trong sách cổ được quy thuộc hành Thủy, tượng trưng cho học vấn, văn chương, khoa cử và sự minh đạt. Khi gặp Hóa Quyền, Hóa Lộc cùng các cát tinh phù trợ văn học, sách cổ diễn tả khả năng tiếp thu nhanh và tiếng tăm trong học thuật hoặc công việc đòi hỏi tri thức. Tuy nhiên, truyền thống cũng lưu ý một số sao không vong có thể làm giảm đi nét thuận lợi vốn có. Đây là phần giới thiệu tổng quát trong thư viện kiến thức chung về sao, tách biệt với việc xét điều kiện của từng lá số."
+    },
+    {
+      "id": "GENERAL_ESSAY:hoa_ky",
+      "starId": "hoa_ky",
+      "bucket": "NON_EVALUATIVE_GENERAL_STAR_LIBRARY",
+      "locator": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 545,
+        "endLine": 552,
+        "lfSpanSha256": "4e1b08c51b3bf84a2ad34018c1b759cb46af893c21a07436c55b5ecac74636ae",
+        "excerpt": "化忌\n化忌星水，為多管之神，守身命一生不順，招是非， 小限逢之一年不足，大限相遇十年悔吝，二限並太歲交臨，斷然蹭蹬，文人不耐久，武人縱有官災口舌不妨，然商賈藝人在處不宜，難立腳， 如遇紫府昌曲同吉利，權祿與忌同宮又兼羊火鈴空作事進退，橫發橫破，始終不得久遠，即系發不住財是也，一生奔波勞碌或帶疾貧夭，僧道亦流移還俗。 然天同在戌化忌，丁生人遇吉，巨門在辰化忌辛生人返佳， 若太陽在寅卯辰巳午化忌，太陰在酉戌亥子化忌為福論。若日月陷地化忌，主大兇。 如廉貞在亥化忌是也，火入泉鄉，又逢水命人化忌也不為害。\n化忌入男命吉兇訣\n諸星化忌不宜逢，更會兇星愈肆兇，若得吉星來助救，縱然富貴不豐隆。 貪狼破軍居陷地，遇吉化忌終不利，男為奸盜女淫娼，加殺照命無眠睡。\n化忌入女命吉兇訣\n女命化忌本非奇，更遇兇星是禍基，衣食艱辛貧賤甚，吉星湊合減災危。\n化忌入限吉兇訣\n忌星入廟反為佳，縱有官災亦不傷，一進一退名不遂，更兼遇吉保安康。 二限宮中見忌星，致災為禍必家傾，為官退職遭贓濫，胥吏須防禁杖刑。 忌星落陷在閑宮，惡殺加臨作禍兇，財散人離多疾苦，傷官退職孝重逢。 祿會祿存富貴，權會巨武英揚，科會魁鉞貴顯，忌會身命招是非。"
+      },
+      "draftPublicProseVi": "Theo văn bản cổ điển, Hóa Kỵ được quy thuộc hành Thủy và được mô tả là sao đa đoan, chủ thị phi; khi thủ thân mệnh, cuộc đời dễ gặp trắc trở, bôn ba lao lực, kém thuận. Khi hội cùng sát tinh hoặc ở vị trí hãm địa, sách cổ còn dùng các hình ảnh tượng trưng nặng nề để diễn tả cảnh khốn khó và hao tổn như tài tán nhân ly (hao tài, ly tán), đới tật bần yểu (tật bệnh, nghèo khó, yểu mệnh), thương quan thoái chức (tổn hại chức vị, phải rời chức) và y thực gian tân (ăn mặc chật vật); đây là các mô-típ cổ văn truyền thống, không phải lời khẳng định chắc chắn về bệnh tật, tuổi thọ, sinh sản hay định mệnh của một cá nhân. Ngược lại, ở một số thế miếu vượng hoặc khi hội cát tinh, sách cổ vẫn ghi nhận khả năng giảm nhẹ hoặc chuyển biến khác biệt thay vì một chiều duy nhất. Đáng chú ý, bản chép cổ có hai câu ví dụ về thiên can hóa Kỵ lệch với bảng an Tứ Hóa phổ biến đang dùng trong hệ thống: thứ nhất là \"Thiên Đồng tại Tuất hóa Kỵ, Đinh sinh nhân ngộ cát\" (lưu ý trong bảng Tứ Hóa chuẩn thì Hóa Kỵ tuổi Đinh là Cự Môn còn Thiên Đồng hóa Kỵ thuộc tuổi Canh); thứ hai là \"Cự Môn tại Thìn hóa Kỵ, Tân sinh nhân phản giai\" (lưu ý trong bảng Tứ Hóa chuẩn thì Hóa Kỵ tuổi Tân là Văn Xương còn Cự Môn hóa Kỵ thuộc tuổi Đinh). Các ví dụ lệch bảng này được giữ riêng ở phần nghiên cứu nguồn và không dùng để tự động áp dụng. Nội dung này chỉ nhằm mục đích giới thiệu thư viện kiến thức chung, không đưa ra dự đoán định mệnh hay sức khỏe chắc chắn.",
+      "anomaliesVsTuHoaMap": [
+        {
+          "anomalyId": "J2_546_DINH_HOA_KY",
+          "j2Excerpt": "天同在戌化忌，丁生人遇吉",
+          "tuHoaMapRef": "backend/src/data/tuHoaMap.json",
+          "tuHoaMapFact": "tuHoaMap[\"3\"] (Đinh) Kỵ = \"Cự Môn\"; Thiên Đồng Kỵ is Canh (\"6\") = \"Thiên Đồng\""
+        },
+        {
+          "anomalyId": "J2_546_TAN_HOA_KY",
+          "j2Excerpt": "巨門在辰化忌辛生人返佳",
+          "tuHoaMapRef": "backend/src/data/tuHoaMap.json",
+          "tuHoaMapFact": "tuHoaMap[\"7\"] (Tân) Kỵ = \"Văn Xương\"; Cự Môn Kỵ is Đinh (\"3\") = \"Cự Môn\""
+        }
+      ]
+    }
+  ],
+  "amBodyAudit": {
+    "reachableBodyPalacesCount": 6,
+    "menhPartialCount": 1,
+    "nonMenhSourceMissingCount": 5,
+    "disagreementDisclosure": {
+      "j3Reading": "命弱身強 (Juan 3 comparative context in v3-body-and-csi07-source-hardening)",
+      "j3Locator": {
+        "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+        "fileLfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+        "startLine": 550,
+        "endLine": 550,
+        "lfSpanSha256": "8c61a0c239799c5457dac8b5d67b6b075f3eeeeb51da0bb2bb6eec5c3d26feaf",
+        "excerpt": "命弱身強財源不聚"
+      },
+      "w1Reading": "命強身弱 (W1 Tongyuan / Ming comparative context)",
+      "w1Locator": {
+        "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+        "fileLfSha256": "f9cc6f899e2f7d2d019e6deef9aae38e4671855f84bf9d6a2feb32582a1beb4b",
+        "startLine": 42,
+        "endLine": 42,
+        "lfSpanSha256": "9825fab30ebc7919218bb75440c7e9ece8a41fb77e2f2cd561e684fb6dd5d54e",
+        "excerpt": "9 命強身弱財源不聚"
+      },
+      "resolution": "UNRESOLVED — disclosed side-by-side without choosing a winner."
+    },
+    "palaces": [
+      {
+        "palace": "menh",
+        "status": "PARTIAL_COLOCATION_ONLY",
+        "note": "Only qualified Tứ Mộ/VCD case formalized in v3-body-and-csi07-source-hardening/BODY_SEMANTICS_MATRIX.md; general Tý/Ngọ & Mệnh-Thân comparisons remain AM-BODY blocked."
+      },
+      {
+        "palace": "phuc_duc",
+        "status": "SOURCE_MISSING",
+        "note": "Non-T1 standalone Thân cư Phúc Đức clause missing; inherits AM-BODY."
+      },
+      {
+        "palace": "quan_loc",
+        "status": "SOURCE_MISSING",
+        "note": "Non-T1 unconditional clause missing; sex-branched research rows stay PREDICATE_BLOCKED under AM-BODY."
+      },
+      {
+        "palace": "thien_di",
+        "status": "SOURCE_MISSING",
+        "note": "Non-T1 standalone clause missing; inherits AM-BODY."
+      },
+      {
+        "palace": "tai_bach",
+        "status": "SOURCE_MISSING",
+        "note": "Non-T1 standalone clause missing; inherits AM-BODY."
+      },
+      {
+        "palace": "phu_the",
+        "status": "SOURCE_MISSING",
+        "note": "Non-T1 standalone clause missing; inherits AM-BODY."
+      }
+    ]
+  },
+  "sourceFiles": [
+    {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "lfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "path": "backend/src/data/tuHoaMap.json",
+      "lfSha256": "9701e02c33471ecccdc60b070e6a419b172e9e86928151230fe92979fcbc7494"
+    },
+    {
+      "path": "docs/planning/adoption/pending/OD-DOM-CLUSTERS-94-01/od-dom-clusters-94-and-gated-184.v1.json",
+      "lfSha256": "bac1b76a7862caafa12dd770eb60ca1526fb003526c1b0091a0007e58d808572"
+    },
+    {
+      "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+      "lfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+      "lfSha256": "f9cc6f899e2f7d2d019e6deef9aae38e4671855f84bf9d6a2feb32582a1beb4b"
+    }
+  ]
+}

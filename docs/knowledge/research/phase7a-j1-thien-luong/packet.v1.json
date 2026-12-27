@@ -1,0 +1,159 @@
+{
+  "schema": "b3.wave9-classical-research-packet/1",
+  "packetId": "phase7a-j1-thien-luong",
+  "title": "Phase 7A — J1 Thiên Lương Availability Audit & 5 Derived Major Classifications",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "claimedReleasedDelta": 0,
+  "scoring": "NONE",
+  "netting": false,
+  "winner": null,
+  "tanBienPolicyEnforced": "OD-SRC-TB-01_ZERO_NEW_TAN_BIEN_TEXT",
+  "baselineHeadSha": "559f8e4d526856a90849035ecbdcdee5ab6d3132",
+  "j1ThienLuongQaStatus": {
+    "decisionGate": "MDC-CT13-06-J1/1",
+    "searchedPhrase": "問天梁星所主若何",
+    "presentLocallyInDocsKnowledge": false,
+    "status": "ABSENT_LOCALLY_LOCATOR_README_ONLY",
+    "requiredAction": "Acquire photographed/verified J1 witness for 問天梁星所主若何？ before attempting to replace J1-gated derived major units."
+  },
+  "derivedMajor5Classification": {
+    "total": 5,
+    "j1GatedCount": 3,
+    "noStandaloneClauseCount": 2,
+    "cells": [
+      {
+        "unitId": "P2:that_sat:tai_bach:1",
+        "starId": "that_sat",
+        "palace": "tai_bach",
+        "classification": "NO_STANDALONE_CLASSICAL_CLAUSE",
+        "crossChecks": [],
+        "openGates": [
+          "NO_STANDALONE_CLASSICAL_CLAUSE",
+          "MDC-MAJ-LEVELC/1"
+        ]
+      },
+      {
+        "unitId": "P2:thien_luong:phuc_duc:1",
+        "starId": "thien_luong",
+        "palace": "phuc_duc",
+        "classification": "NO_STANDALONE_CLASSICAL_CLAUSE",
+        "crossChecks": [],
+        "openGates": [
+          "NO_STANDALONE_CLASSICAL_CLAUSE",
+          "MDC-MAJ-LEVELC/1"
+        ]
+      },
+      {
+        "unitId": "P2:that_sat:dien_trach:1",
+        "starId": "that_sat",
+        "palace": "dien_trach",
+        "classification": "J1_GATED_DERIVED_MAJOR",
+        "crossChecks": [
+          {
+            "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+            "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+            "startLine": 772,
+            "endLine": 772,
+            "lfSpanSha256": "eb6ed8f4237ca9913a31ea0e7505dacd32aef30868a61d363d0c246f4ecc2c0a",
+            "excerpt": "廉貞破祖，貪狼同有祖業，不耐久，七殺同自置，天府同守見成家業，天相同先無後有。"
+          }
+        ],
+        "openGates": [
+          "MDC-CT13-06-J1/1",
+          "J1_THIEN_LUONG_QA_MISSING_LOCALLY",
+          "OPEN:XING_QIU_IDENTITY",
+          "OPEN:AN_SHA_OPERAND_SET"
+        ]
+      },
+      {
+        "unitId": "P2:tham_lang:tat_ach:1",
+        "starId": "tham_lang",
+        "palace": "tat_ach",
+        "classification": "J1_GATED_DERIVED_MAJOR",
+        "crossChecks": [
+          {
+            "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+            "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+            "startLine": 666,
+            "endLine": 666,
+            "lfSpanSha256": "652b66d891ed65136e4cbe851f9410adf5978f2a0e2b160a10d9d25c788b4295",
+            "excerpt": "天機繈褓多災，陷地頭面破相，巨門同血氣疾，天梁同下部疾，太陰同瘡災，加羊火陷宮有目疾，四肢無力。"
+          }
+        ],
+        "openGates": [
+          "MDC-CT13-06-J1/1",
+          "J1_THIEN_LUONG_QA_MISSING_LOCALLY",
+          "OPEN:XING_QIU_IDENTITY",
+          "OPEN:AN_SHA_OPERAND_SET"
+        ]
+      },
+      {
+        "unitId": "P2:thien_luong:tat_ach:1",
+        "starId": "thien_luong",
+        "palace": "tat_ach",
+        "classification": "J1_GATED_DERIVED_MAJOR",
+        "crossChecks": [
+          {
+            "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+            "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+            "startLine": 669,
+            "endLine": 669,
+            "lfSpanSha256": "e6d29ac85400348b9e92a17549bdccc81cea2ab7b8b9db19ff84596a7236f54c",
+            "excerpt": "天同入廟災少，巨門同心氣疾，太陰同加羊火血氣疾，天梁同加四殺心氣疾。"
+          }
+        ],
+        "openGates": [
+          "MDC-CT13-06-J1/1",
+          "J1_THIEN_LUONG_QA_MISSING_LOCALLY",
+          "OPEN:XING_QIU_IDENTITY",
+          "OPEN:AN_SHA_OPERAND_SET"
+        ]
+      }
+    ]
+  },
+  "crossCheckedJ2Lines": {
+    "J2:666": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "startLine": 666,
+      "endLine": 666,
+      "lfSpanSha256": "652b66d891ed65136e4cbe851f9410adf5978f2a0e2b160a10d9d25c788b4295",
+      "excerpt": "天機繈褓多災，陷地頭面破相，巨門同血氣疾，天梁同下部疾，太陰同瘡災，加羊火陷宮有目疾，四肢無力。"
+    },
+    "J2:669": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "startLine": 669,
+      "endLine": 669,
+      "lfSpanSha256": "e6d29ac85400348b9e92a17549bdccc81cea2ab7b8b9db19ff84596a7236f54c",
+      "excerpt": "天同入廟災少，巨門同心氣疾，太陰同加羊火血氣疾，天梁同加四殺心氣疾。"
+    },
+    "J2:772": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "startLine": 772,
+      "endLine": 772,
+      "lfSpanSha256": "eb6ed8f4237ca9913a31ea0e7505dacd32aef30868a61d363d0c246f4ecc2c0a",
+      "excerpt": "廉貞破祖，貪狼同有祖業，不耐久，七殺同自置，天府同守見成家業，天相同先無後有。"
+    }
+  },
+  "openIdentityGates": [
+    "OPEN:XING_QIU_IDENTITY",
+    "OPEN:AN_SHA_OPERAND_SET"
+  ],
+  "sourceFiles": [
+    {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "lfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p2-major-levelc-ct13-5/units.json",
+      "lfSha256": "a366223ca8b7c786cf066e2943933504bca4c1aeb6f2201c9aba5d8e02971f84"
+    }
+  ]
+}

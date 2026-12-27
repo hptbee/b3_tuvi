@@ -1,0 +1,1021 @@
+{
+  "schema": "b3.wave9-mdc-br-complete-1-simulation/1",
+  "packetId": "MDC-BR-COMPLETE-1",
+  "title": "MDC-BR-COMPLETE-1 Read-Only Brightness Research & [\"M\",\"V\"] Simulation",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "claimedReleasedDelta": 0,
+  "scoring": "NONE",
+  "netting": false,
+  "winner": null,
+  "tanBienPolicyEnforced": "OD-SRC-TB-01_ZERO_NEW_TAN_BIEN_TEXT",
+  "baselineHeadSha": "559f8e4d526856a90849035ecbdcdee5ab6d3132",
+  "codeAnchors": {
+    "sourceBrightnessDecodeWave1Letters": {
+      "path": "backend/src/knowledge/semantics/sourceBrightness/sourceBrightness.js",
+      "lines": "291-304",
+      "lfSha256": "aadb6dfabb05ad2e21840d0fa57e19425e2d2b817ad19a948886e181f1d93e65"
+    },
+    "d1BrightnessHook": {
+      "path": "backend/src/knowledge/semantics/domainContracts/d1Brightness.js",
+      "lines": "158,166-167",
+      "lfSha256": "f6f75c954bdd06057813c2d65603597f0c104acd988f82c58f06b5e1fd5d116f"
+    },
+    "odQbr01a01KleeneMaskingStatus": {
+      "liveInCode": true,
+      "path": "backend/src/knowledge/semantics/interpretationV3/domainContractBatch.js",
+      "lines": "88-96",
+      "lfSha256": "29b3f1e992e96883f58b7eef05f6d334dd78452c0804c5707324e7bf55c27f40",
+      "staleMemoNote": "docs/planning/adoption/pending/Q-BR-01A/DECISION_MEMO.md still reads DRAFT_PENDING_OWNER_SELECTION (stale relative to live Kleene masking in domainContractBatch.js:88-96). Existing DECISION_MEMO.md intentionally untouched."
+    }
+  },
+  "mvBlockedUnits": {
+    "liveCount": 5,
+    "researchOnlyCount": 1,
+    "liveUnits": [
+      {
+        "unitId": "M3:menh:that_sat:03a",
+        "starId": "that_sat",
+        "grades": [
+          "M",
+          "V"
+        ],
+        "sourceFile": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+        "note": "Also drags peer M3:menh:that_sat:02 (no brightness leaf of its own)."
+      },
+      {
+        "unitId": "M3:menh:that_sat:03b",
+        "starId": "that_sat",
+        "grades": [
+          "M",
+          "V"
+        ],
+        "sourceFile": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+        "note": "Also carries D-8/DSP-11/DSP-64 blockers."
+      },
+      {
+        "unitId": "M3:menh:thai_duong:06a",
+        "starId": "thai_duong",
+        "grades": [
+          "M",
+          "V"
+        ],
+        "sourceFile": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+        "note": "Also subject to DN-AGREE/1 + COMBINED."
+      },
+      {
+        "unitId": "M3:menh:tham_lang:15a",
+        "starId": "tham_lang",
+        "grades": [
+          "M",
+          "V"
+        ],
+        "sourceFile": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+        "note": "Branches 5 (Thìn), 11 (Tuất), 2 (Sửu), 8 (Mùi) in BR-CONTEST; branch 5 carries 閑 overlay."
+      },
+      {
+        "unitId": "M3:menh:tham_lang:15b",
+        "starId": "tham_lang",
+        "grades": [
+          "M",
+          "V"
+        ],
+        "sourceFile": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+        "note": "Same BR-CONTEST + branch 5 閑 overlay exposure."
+      }
+    ],
+    "researchOnlyUnits": [
+      {
+        "unitId": "M3:menh:thien_dong:13b",
+        "starId": "thien_dong",
+        "grades": [
+          "M",
+          "V"
+        ],
+        "sourceFile": "docs/knowledge/research/v3-m3-menh-wave2e-thien-dong-units/wave2e-units.json",
+        "note": "Research-only unit (not in live M3 release cohort)."
+      }
+    ],
+    "overlayCaveat": "that_sat@Thìn(5) and tham_lang@Thìn(5) carry 閑 overlay -> remain OVERLAY_PENDING_QBR01A even if [\"M\",\"V\"] is enabled."
+  },
+  "xianOverlaySeats15": {
+    "total": 15,
+    "documented": 12,
+    "unresolved": 3,
+    "seats": [
+      {
+        "starId": "tu_vi",
+        "branchId": 1,
+        "branchName": "Tý",
+        "status": "UNRESOLVED",
+        "printedLabel": null,
+        "foldedGrade": null,
+        "gapReason": "UNMARKED_IN_SOURCE"
+      },
+      {
+        "starId": "tu_vi",
+        "branchId": 5,
+        "branchName": "Thìn",
+        "status": "DOCUMENTED",
+        "printedLabel": "得地",
+        "foldedGrade": null,
+        "gapReason": null
+      },
+      {
+        "starId": "tu_vi",
+        "branchId": 12,
+        "branchName": "Hợi",
+        "status": "DOCUMENTED",
+        "printedLabel": "旺地",
+        "foldedGrade": "旺",
+        "gapReason": null
+      },
+      {
+        "starId": "thien_co",
+        "branchId": 6,
+        "branchName": "Tỵ",
+        "status": "DOCUMENTED",
+        "printedLabel": "和平",
+        "foldedGrade": "平和",
+        "gapReason": null
+      },
+      {
+        "starId": "vu_khuc",
+        "branchId": 9,
+        "branchName": "Thân",
+        "status": "DOCUMENTED",
+        "printedLabel": "得地",
+        "foldedGrade": null,
+        "gapReason": null
+      },
+      {
+        "starId": "tham_lang",
+        "branchId": 3,
+        "branchName": "Dần",
+        "status": "DOCUMENTED",
+        "printedLabel": "和平",
+        "foldedGrade": "平和",
+        "gapReason": null
+      },
+      {
+        "starId": "tham_lang",
+        "branchId": 5,
+        "branchName": "Thìn",
+        "status": "DOCUMENTED",
+        "printedLabel": "入廟",
+        "foldedGrade": "廟",
+        "gapReason": null
+      },
+      {
+        "starId": "thien_tuong",
+        "branchId": 5,
+        "branchName": "Thìn",
+        "status": "DOCUMENTED",
+        "printedLabel": "得地",
+        "foldedGrade": null,
+        "gapReason": null
+      },
+      {
+        "starId": "thien_tuong",
+        "branchId": 11,
+        "branchName": "Tuất",
+        "status": "DOCUMENTED",
+        "printedLabel": "得地",
+        "foldedGrade": null,
+        "gapReason": null
+      },
+      {
+        "starId": "thien_luong",
+        "branchId": 6,
+        "branchName": "Tỵ",
+        "status": "UNRESOLVED",
+        "printedLabel": null,
+        "foldedGrade": null,
+        "gapReason": "OVERLAY_ONLY"
+      },
+      {
+        "starId": "thien_luong",
+        "branchId": 10,
+        "branchName": "Dậu",
+        "status": "DOCUMENTED",
+        "printedLabel": "得地",
+        "foldedGrade": null,
+        "gapReason": null
+      },
+      {
+        "starId": "that_sat",
+        "branchId": 5,
+        "branchName": "Thìn",
+        "status": "DOCUMENTED",
+        "printedLabel": "入廟",
+        "foldedGrade": "廟",
+        "gapReason": null
+      },
+      {
+        "starId": "that_sat",
+        "branchId": 12,
+        "branchName": "Hợi",
+        "status": "DOCUMENTED",
+        "printedLabel": "和平",
+        "foldedGrade": "平和",
+        "gapReason": null
+      },
+      {
+        "starId": "pha_quan",
+        "branchId": 6,
+        "branchName": "Tỵ",
+        "status": "UNRESOLVED",
+        "printedLabel": null,
+        "foldedGrade": null,
+        "gapReason": "UNMARKED_IN_SOURCE"
+      },
+      {
+        "starId": "pha_quan",
+        "branchId": 9,
+        "branchName": "Thân",
+        "status": "DOCUMENTED",
+        "printedLabel": "得地",
+        "foldedGrade": null,
+        "gapReason": null
+      }
+    ]
+  },
+  "q3DayNightHours": {
+    "decidedHours": 2,
+    "decidedList": [
+      "Tý (1) = NIGHT",
+      "Ngọ (7) = DAY"
+    ],
+    "openHours": 10,
+    "openList": [
+      "Sửu (2)",
+      "Dần (3)",
+      "Mão (4)",
+      "Thìn (5)",
+      "Tỵ (6)",
+      "Mùi (8)",
+      "Thân (9)",
+      "Dậu (10)",
+      "Tuất (11)",
+      "Hợi (12)"
+    ],
+    "ruleRef": "backend/src/knowledge/semantics/domainContracts/d1Brightness.js (dnAgree)"
+  },
+  "liLiyiPendingSeats": {
+    "total": 13,
+    "labels": [
+      "利",
+      "利益"
+    ],
+    "seats": [
+      {
+        "starId": "thien_co",
+        "branchId": 5,
+        "branchName": "Thìn",
+        "printedLabel": "利益",
+        "status": "DOCUMENTED"
+      },
+      {
+        "starId": "thien_co",
+        "branchId": 11,
+        "branchName": "Tuất",
+        "printedLabel": "利益",
+        "status": "DOCUMENTED"
+      },
+      {
+        "starId": "vu_khuc",
+        "branchId": 4,
+        "branchName": "Mão",
+        "printedLabel": "利益",
+        "status": "DOCUMENTED"
+      },
+      {
+        "starId": "vu_khuc",
+        "branchId": 10,
+        "branchName": "Dậu",
+        "printedLabel": "利益",
+        "status": "DOCUMENTED"
+      },
+      {
+        "starId": "thien_dong",
+        "branchId": 3,
+        "branchName": "Dần",
+        "printedLabel": "利",
+        "status": "DOCUMENTED"
+      },
+      {
+        "starId": "liem_trinh",
+        "branchId": 2,
+        "branchName": "Sửu",
+        "printedLabel": "利益",
+        "status": "DOCUMENTED"
+      },
+      {
+        "starId": "liem_trinh",
+        "branchId": 5,
+        "branchName": "Thìn",
+        "printedLabel": "利益",
+        "status": "DOCUMENTED"
+      },
+      {
+        "starId": "liem_trinh",
+        "branchId": 8,
+        "branchName": "Mùi",
+        "printedLabel": "利益",
+        "status": "DOCUMENTED"
+      },
+      {
+        "starId": "liem_trinh",
+        "branchId": 11,
+        "branchName": "Tuất",
+        "printedLabel": "利益",
+        "status": "DOCUMENTED"
+      },
+      {
+        "starId": "thai_am",
+        "branchId": 8,
+        "branchName": "Mùi",
+        "printedLabel": "利益",
+        "status": "DOCUMENTED"
+      },
+      {
+        "starId": "thai_am",
+        "branchId": 9,
+        "branchName": "Thân",
+        "printedLabel": "利益",
+        "status": "DOCUMENTED"
+      },
+      {
+        "starId": "tham_lang",
+        "branchId": 4,
+        "branchName": "Mão",
+        "printedLabel": "利益",
+        "status": "DOCUMENTED"
+      },
+      {
+        "starId": "tham_lang",
+        "branchId": 10,
+        "branchName": "Dậu",
+        "printedLabel": "利益",
+        "status": "DOCUMENTED"
+      }
+    ]
+  },
+  "brContestCells8": {
+    "count": 8,
+    "summary": "thien_luong@9 (1), thai_am@10,11,12 (3), tham_lang@2,5,8,11 (4) = 8 BR-CONTEST cells",
+    "note": "tham_lang@2,5,8,11 carry brContest: true yet yield hypoContested: 0 because BR_CONTEST candidates [\"入廟\",\"廟\",\"旺\"] all agree under [\"M\",\"V\"] (backend/src/knowledge/semantics/domainContracts/d1Brightness.js:206)."
+  },
+  "simulation": {
+    "method": "Read-only comparison of live decodeWave1Letters([\"M\",\"V\"]) vs hypothetical MV_WORDS={\"廟\",\"旺\"} with strict preservation of BR-CONTEST, 閑 overlay, and UNKNOWN cells as UNRESOLVED/CONTESTED.",
+    "branchMatrixSummary": {
+      "totalStarBranchCells": 48,
+      "baselineAllUnresolved": 48,
+      "hypotheticalMatch": 23,
+      "hypotheticalNoMatch": 21,
+      "hypotheticalOverlayPending": 4,
+      "hypotheticalContested": 0,
+      "hypotheticalUnknown": 0
+    },
+    "byStarBranchMatrix": {
+      "that_sat": [
+        {
+          "branchId": 1,
+          "branchName": "Tý",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "旺地",
+          "foldedGrade": "旺",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 2,
+          "branchName": "Sửu",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "入廟",
+          "foldedGrade": "廟",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 3,
+          "branchName": "Dần",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "入廟",
+          "foldedGrade": "廟",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 4,
+          "branchName": "Mão",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "旺地",
+          "foldedGrade": "旺",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 5,
+          "branchName": "Thìn",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "入廟",
+          "foldedGrade": "廟",
+          "overlay": [
+            "閑"
+          ],
+          "brContest": false,
+          "hypotheticalMvResult": "UNRESOLVED",
+          "hypotheticalReason": "OVERLAY_PENDING_QBR01A"
+        },
+        {
+          "branchId": 6,
+          "branchName": "Tỵ",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "和平",
+          "foldedGrade": "平和",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "NO_MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 7,
+          "branchName": "Ngọ",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "旺地",
+          "foldedGrade": "旺",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 8,
+          "branchName": "Mùi",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "入廟",
+          "foldedGrade": "廟",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 9,
+          "branchName": "Thân",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "入廟",
+          "foldedGrade": "廟",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 10,
+          "branchName": "Dậu",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "旺地",
+          "foldedGrade": "旺",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 11,
+          "branchName": "Tuất",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "入廟",
+          "foldedGrade": "廟",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 12,
+          "branchName": "Hợi",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "和平",
+          "foldedGrade": "平和",
+          "overlay": [
+            "閑"
+          ],
+          "brContest": false,
+          "hypotheticalMvResult": "UNRESOLVED",
+          "hypotheticalReason": "OVERLAY_PENDING_QBR01A"
+        }
+      ],
+      "thai_duong": [
+        {
+          "branchId": 1,
+          "branchName": "Tý",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "陷",
+          "foldedGrade": "陷",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "NO_MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 2,
+          "branchName": "Sửu",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "陷",
+          "foldedGrade": "陷",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "NO_MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 3,
+          "branchName": "Dần",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "旺",
+          "foldedGrade": "旺",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 4,
+          "branchName": "Mão",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "廟",
+          "foldedGrade": "廟",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 5,
+          "branchName": "Thìn",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "旺",
+          "foldedGrade": "旺",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 6,
+          "branchName": "Tỵ",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "旺",
+          "foldedGrade": "旺",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 7,
+          "branchName": "Ngọ",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "旺",
+          "foldedGrade": "旺",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 8,
+          "branchName": "Mùi",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "得地",
+          "foldedGrade": "得地",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "NO_MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 9,
+          "branchName": "Thân",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "得地",
+          "foldedGrade": "得地",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "NO_MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 10,
+          "branchName": "Dậu",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "和平",
+          "foldedGrade": "平和",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "NO_MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 11,
+          "branchName": "Tuất",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "陷",
+          "foldedGrade": "陷",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "NO_MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 12,
+          "branchName": "Hợi",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "陷",
+          "foldedGrade": "陷",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "NO_MATCH",
+          "hypotheticalReason": null
+        }
+      ],
+      "tham_lang": [
+        {
+          "branchId": 1,
+          "branchName": "Tý",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "旺地",
+          "foldedGrade": "旺",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 2,
+          "branchName": "Sửu",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "入廟",
+          "foldedGrade": "廟",
+          "overlay": [],
+          "brContest": true,
+          "hypotheticalMvResult": "MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 3,
+          "branchName": "Dần",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "和平",
+          "foldedGrade": "平和",
+          "overlay": [
+            "閑"
+          ],
+          "brContest": false,
+          "hypotheticalMvResult": "UNRESOLVED",
+          "hypotheticalReason": "OVERLAY_PENDING_QBR01A"
+        },
+        {
+          "branchId": 4,
+          "branchName": "Mão",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "利益",
+          "foldedGrade": "利益",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "NO_MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 5,
+          "branchName": "Thìn",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "入廟",
+          "foldedGrade": "廟",
+          "overlay": [
+            "閑"
+          ],
+          "brContest": true,
+          "hypotheticalMvResult": "UNRESOLVED",
+          "hypotheticalReason": "OVERLAY_PENDING_QBR01A"
+        },
+        {
+          "branchId": 6,
+          "branchName": "Tỵ",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "陷地",
+          "foldedGrade": "陷",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "NO_MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 7,
+          "branchName": "Ngọ",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "旺地",
+          "foldedGrade": "旺",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 8,
+          "branchName": "Mùi",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "入廟",
+          "foldedGrade": "廟",
+          "overlay": [],
+          "brContest": true,
+          "hypotheticalMvResult": "MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 9,
+          "branchName": "Thân",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "和平",
+          "foldedGrade": "平和",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "NO_MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 10,
+          "branchName": "Dậu",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "利益",
+          "foldedGrade": "利益",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "NO_MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 11,
+          "branchName": "Tuất",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "入廟",
+          "foldedGrade": "廟",
+          "overlay": [],
+          "brContest": true,
+          "hypotheticalMvResult": "MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 12,
+          "branchName": "Hợi",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "陷地",
+          "foldedGrade": "陷",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "NO_MATCH",
+          "hypotheticalReason": null
+        }
+      ],
+      "thien_dong": [
+        {
+          "branchId": 1,
+          "branchName": "Tý",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "旺地",
+          "foldedGrade": "旺",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 2,
+          "branchName": "Sửu",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "不得地",
+          "foldedGrade": "不得地",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "NO_MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 3,
+          "branchName": "Dần",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "利",
+          "foldedGrade": "利",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "NO_MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 4,
+          "branchName": "Mão",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "和平",
+          "foldedGrade": "平和",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "NO_MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 5,
+          "branchName": "Thìn",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "和平",
+          "foldedGrade": "平和",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "NO_MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 6,
+          "branchName": "Tỵ",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "入廟",
+          "foldedGrade": "廟",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 7,
+          "branchName": "Ngọ",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "陷",
+          "foldedGrade": "陷",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "NO_MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 8,
+          "branchName": "Mùi",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "不得地",
+          "foldedGrade": "不得地",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "NO_MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 9,
+          "branchName": "Thân",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "旺",
+          "foldedGrade": "旺",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 10,
+          "branchName": "Dậu",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "和平",
+          "foldedGrade": "平和",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "NO_MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 11,
+          "branchName": "Tuất",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "和平",
+          "foldedGrade": "平和",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "NO_MATCH",
+          "hypotheticalReason": null
+        },
+        {
+          "branchId": 12,
+          "branchName": "Hợi",
+          "baselineResult": "UNRESOLVED",
+          "baselineReason": "UNSUPPORTED_LEAF_ENCODING",
+          "printedLabel": "入廟",
+          "foldedGrade": "廟",
+          "overlay": [],
+          "brContest": false,
+          "hypotheticalMvResult": "MATCH",
+          "hypotheticalReason": null
+        }
+      ]
+    },
+    "deterministicEngineCastCohortSummary": {
+      "totalCharts": 2160,
+      "byStar": {
+        "that_sat": {
+          "chartsPresent": 177,
+          "baselineUnresolved": 177,
+          "hypoMatch": 121,
+          "hypoNoMatch": 24,
+          "hypoOverlayPending": 32,
+          "hypoContested": 0,
+          "hypoUnknown": 0
+        },
+        "thai_duong": {
+          "chartsPresent": 175,
+          "baselineUnresolved": 175,
+          "hypoMatch": 74,
+          "hypoNoMatch": 101,
+          "hypoOverlayPending": 0,
+          "hypoContested": 0,
+          "hypoUnknown": 0
+        },
+        "tham_lang": {
+          "chartsPresent": 159,
+          "baselineUnresolved": 159,
+          "hypoMatch": 61,
+          "hypoNoMatch": 68,
+          "hypoOverlayPending": 30,
+          "hypoContested": 0,
+          "hypoUnknown": 0
+        },
+        "thien_dong": {
+          "chartsPresent": 165,
+          "baselineUnresolved": 165,
+          "hypoMatch": 54,
+          "hypoNoMatch": 111,
+          "hypoOverlayPending": 0,
+          "hypoContested": 0,
+          "hypoUnknown": 0
+        }
+      }
+    },
+    "warning": "SIMULATION ONLY — not an activation, not a policy adoption, and thai_duong still requires DN-AGREE/1 + COMBINED day/night hour checks."
+  }
+}
