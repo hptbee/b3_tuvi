@@ -223,3 +223,21 @@ test('basis-aligned mixed polarity across all 49 reconciled units (giai_than, di
     }
   }
 });
+
+test('all 847 Level-C derived cards (839 supporting + 8 major) stay strictly under the 600-word served ceiling (<= 599w)', () => {
+  const wc = (pc) => servedTexts(pc).join(' ').trim().split(/\s+/u).filter(Boolean).length;
+  const allLevelC = packet.records.filter(r => ['SUPPORTING_LEVEL_C_DERIVED', 'MAJOR_LEVEL_C_DERIVED'].includes(r.definition?.lineage?.unit?.source));
+  assert.equal(allLevelC.length, 847, '839 supporting + 8 major Level-C units');
+  const relDoc = JSON.parse(fs.readFileSync(path.join(root, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8'));
+  const relByStar = new Map(relDoc.candidates.map(c => [c.candidateId, c]));
+  for (const r of allLevelC) {
+    const uid = r.definition.unitId;
+    const pktWords = wc(r.publicContent);
+    assert.ok(pktWords <= 599, `${uid} derived packet servedTexts=${pktWords}w exceeds 599w ceiling`);
+    const relRec = relByStar.get(r.starId);
+    assert.ok(relRec, `${uid} present in v3-release.v1.json`);
+    assert.equal(relRec.publication, 'released', `${uid} is released`);
+    const relWords = wc(relRec.publicContent);
+    assert.ok(relWords <= 599, `${uid} released artifact servedTexts=${relWords}w exceeds 599w ceiling`);
+  }
+});

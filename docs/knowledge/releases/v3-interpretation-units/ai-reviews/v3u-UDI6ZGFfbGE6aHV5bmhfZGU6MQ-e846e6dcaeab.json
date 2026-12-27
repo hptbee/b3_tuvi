@@ -1,0 +1,62 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6ZGFfbGE6aHV5bmhfZGU6MQ",
+  "reviewedDigest": "e846e6dcaeab8d8bf3dc1357d50767d750e0994e5e91625f2e7fbc6500d38801",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T16:49:10Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "paragraphs[0] attributes unattested 'trì trệ, ngầm cản trở' glosses to đoạn tổng luận (absent from supporting-star-release.v1 da_la) and conflates Hy Di's Miếu military-rise clause with another witness's tứ mộ + cát tinh blessing; paragraphs[1] generalises nam-mệnh 'khẩu thiệt' and palace-scoped 'thị phi', attaches hãm/sát kỵ conditions across general/Miếu traits, turns tứ mộ conjunction into 'hoặc', and omits 'yểu chiết' alongside 'hình thương' at Dần/Thân/Tỵ/Hợi."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "paragraphs[0] attributes unattested 'trì trệ, ngầm cản trở' glosses to đoạn tổng luận (absent from supporting-star-release.v1 da_la) and conflates Hy Di's Miếu military-rise clause with another witness's tứ mộ + cát tinh blessing; paragraphs[1] generalises nam-mệnh 'khẩu thiệt' and palace-scoped 'thị phi', attaches hãm/sát kỵ conditions across general/Miếu traits, turns tứ mộ conjunction into 'hoặc', and omits 'yểu chiết' alongside 'hình thương' at Dần/Thân/Tỵ/Hợi."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "paragraphs[0] attributes unattested 'trì trệ, ngầm cản trở' glosses to đoạn tổng luận (absent from supporting-star-release.v1 da_la) and conflates Hy Di's Miếu military-rise clause with another witness's tứ mộ + cát tinh blessing; paragraphs[1] generalises nam-mệnh 'khẩu thiệt' and palace-scoped 'thị phi', attaches hãm/sát kỵ conditions across general/Miếu traits, turns tứ mộ conjunction into 'hoặc', and omits 'yểu chiết' alongside 'hình thương' at Dần/Thân/Tỵ/Hợi."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Wave B1 Batch 05 independent carbon-high-editorial review REJECTED P2:da_la:huynh_de:1 (483w): paragraphs[0] attributes unattested 'trì trệ, ngầm cản trở' glosses to đoạn tổng luận (absent from supporting-star-release.v1 da_la) and conflates Hy Di's Miếu military-rise clause with another witness's tứ mộ + cát tinh blessing; paragraphs[1] generalises nam-mệnh 'khẩu thiệt' and palace-scoped 'thị phi', attaches hãm/sát kỵ conditions across general/Miếu traits, turns tứ mộ conjunction into 'hoặc', and omits 'yểu chiết' alongside 'hình thương' at Dần/Thân/Tỵ/Hợi.",
+  "provenanceEvidence": "Antigravity isolated research subagent conversationId=06f91e18-a6ad-48a0-93b7-b98ec11d7749, model=gemini-4-carbon-high, profileId=carbon-high-editorial, role=W13-2 Editorial Reviewer Batch 05, transcriptSha256=1dad0926c19ae01f44eb53c4a2e26be640a3302bbc3150a3efab85e1408a2059, apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME (disjoint from authoring and all Wave A QA sessions).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,1252 @@
+{
+  "schema": "b3.v3-editorial-revisions/1",
+  "libraryId": "v3-interpretation-units",
+  "policy": "b3-release-policy/3",
+  "revisions": [
+    {
+      "starId": "v3u-UDI6cGhhX3RvYWk6ZGllbl90cmFjaDox",
+      "baseDigest": "712bd9ac91db00ff0fad43b86b6abe52d7fc94b6bd5842a1452d08a01e5e1777",
+      "revision": 5,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6cGhhX3RvYWk6ZGllbl90cmFjaDox-712bd9ac91db.json",
+      "editorial": {
+        "paragraphs": [
+          "Các mục mười hai cung đã kiểm tra không ghi câu luận trực tiếp riêng cho sao Phá Toái tại cung Điền Trạch; đây là suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao. Theo mục 3.55 sách Tử Vi Đẩu Số Tân Biên trong hồ sơ chung đã công bố, Phá Toái thuộc hành Hỏa đới Kim, mang tính chất bất lợi nền tảng là chủ sự táo bạo, chóng chán, phá ngang, hao tán và gây trở ngại trong các công việc.",
+          "Suy dẫn tại Điền Trạch, tính chất nền của Phá Toái gợi mở sự táo bạo, chóng chán, phá ngang, hao tán và trở ngại. Do mục 3.55 Tân Biên còn ghi câu thuận ở cung Mệnh (đồng cung Lưu – Phá thì dũng mãnh, hiển đạt võ nghiệp, uy danh lừng lẫy; chữ viết tắt “Phá” còn tranh biện chỉ Phá Toái hay cả Phá Toái lẫn Phá Quân), nền đơn vị giữ sắc thái hai chiều nhưng tại Điền Trạch không tự áp ngoại lệ riêng của Mệnh.",
+          "Theo hồ sơ trường phái mặc định của ứng dụng, Phá Toái được an theo ba nhóm Tứ Chính, Tứ Sinh, Tứ Mộ của địa chi năm sinh (chỉ đóng tại Tỵ, Dậu hoặc Sửu), tách biệt rõ với sao Phá Quân thuộc mười bốn chính tinh."
+        ],
+        "conditionVi": "Áp dụng khi sao Phá Toái thực sự tọa thủ tại cung Điền Trạch trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Phá Toái được an trên lá số gốc theo nhóm Tứ Chính, Tứ Sinh, Tứ Mộ của địa chi năm sinh (Tý, Ngọ, Mão, Dậu an tại Tỵ; Dần, Thân, Tỵ, Hợi an tại Dậu; Thìn, Tuất, Sửu, Mùi an tại Sửu).",
+        "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
+        "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Chưa có câu riêng mười hai cung; suy dẫn từ hồ sơ chung đã công bố, giữ đủ chiều thuận nghịch và không trích văn bản chưa kiểm định.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn từ hồ sơ chung sao Phá Toái (Tử Vi Đẩu Số Tân Biên, mục 3.55) sang cung Điền Trạch.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "a806225887852ab0fb7b074894f6c0ba5865409ac4efaa67f59c969e5ac4b8e5",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "6fc11bf7d41d2cb9a77d1a327c09ae4777879ad080d62d0335aa4e66b2686679",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "ae3740babf34971827ef8dbd07fa7e1c1feccd39c178d0f02dc28ba0242cce6d",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "2dfc1dba73c1a2b60688993a2cbe42e088fa5d2653ce2051dacac8f23afcafd7",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "ff2a544879d227d8886ed6fb6f21901c6379ae16c4b9207d1967bbbd64f6b25c",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "3b541fc106a785c573607719e738fc056ea78a990ac1f15bf9f009062833552d",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "W13-2 P7B-T002 (REVISIONS-80): fix Tân Biên §3.55 abbreviated “Phá” dispute wording to 'chỉ Phá Toái hay cả Phá Toái lẫn Phá Quân' on P2:pha_toai:dien_trach:1 (448w <= 599w)."
+    },
+    {
+      "starId": "v3u-UDI6cGhhX3RvYWk6aHV5bmhfZGU6MQ",
+      "baseDigest": "e214adb8b4ff6662eb93254b424a69973d346cd6bcf0065962a970dc76cf6d34",
+      "revision": 5,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6cGhhX3RvYWk6aHV5bmhfZGU6MQ-e214adb8b4ff.json",
+      "editorial": {
+        "paragraphs": [
+          "Các mục mười hai cung đã kiểm tra không ghi câu luận trực tiếp riêng cho sao Phá Toái tại cung Huynh Đệ; đây là suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao. Theo mục 3.55 sách Tử Vi Đẩu Số Tân Biên trong hồ sơ chung đã công bố, Phá Toái thuộc hành Hỏa đới Kim, mang tính chất bất lợi nền tảng là chủ sự táo bạo, chóng chán, phá ngang, hao tán và gây trở ngại trong các công việc.",
+          "Suy dẫn tại Huynh Đệ, tính chất nền của Phá Toái gợi mở sự táo bạo, chóng chán, phá ngang, hao tán và trở ngại. Do mục 3.55 Tân Biên còn ghi câu thuận ở cung Mệnh (đồng cung Lưu – Phá thì dũng mãnh, hiển đạt võ nghiệp, uy danh lừng lẫy; chữ viết tắt “Phá” còn tranh biện chỉ Phá Toái hay cả Phá Toái lẫn Phá Quân), nền đơn vị giữ sắc thái hai chiều nhưng tại Huynh Đệ không tự áp ngoại lệ riêng của Mệnh.",
+          "Theo hồ sơ trường phái mặc định của ứng dụng, Phá Toái được an theo ba nhóm Tứ Chính, Tứ Sinh, Tứ Mộ của địa chi năm sinh (chỉ đóng tại Tỵ, Dậu hoặc Sửu), tách biệt rõ với sao Phá Quân thuộc mười bốn chính tinh."
+        ],
+        "conditionVi": "Áp dụng khi sao Phá Toái thực sự tọa thủ tại cung Huynh Đệ trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Phá Toái được an trên lá số gốc theo nhóm Tứ Chính, Tứ Sinh, Tứ Mộ của địa chi năm sinh (Tý, Ngọ, Mão, Dậu an tại Tỵ; Dần, Thân, Tỵ, Hợi an tại Dậu; Thìn, Tuất, Sửu, Mùi an tại Sửu).",
+        "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
+        "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Chưa có câu riêng mười hai cung; suy dẫn từ hồ sơ chung đã công bố, giữ đủ chiều thuận nghịch và không trích văn bản chưa kiểm định.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn từ hồ sơ chung sao Phá Toái (Tử Vi Đẩu Số Tân Biên, mục 3.55) sang cung Huynh Đệ.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "03ef5b4c00bdc3a6853a8ad06a1988c7d8dc2ba731980b199fde0fd154db43d3",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "749c1c209eb659fe3dd37c686b46113273b0c1d9e88725a352f6376db34bbd54",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "ae3740babf34971827ef8dbd07fa7e1c1feccd39c178d0f02dc28ba0242cce6d",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "2dfc1dba73c1a2b60688993a2cbe42e088fa5d2653ce2051dacac8f23afcafd7",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "ff2a544879d227d8886ed6fb6f21901c6379ae16c4b9207d1967bbbd64f6b25c",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "ded30a73d5d02e88323ed0f91b824f9faaac4d25b6664034c70b2878974280b7",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "W13-2 P7B-T002 (REVISIONS-80): fix Tân Biên §3.55 abbreviated “Phá” dispute wording to 'chỉ Phá Toái hay cả Phá Toái lẫn Phá Quân' on P2:pha_toai:huynh_de:1 (448w <= 599w)."
+    },
+    {
+      "starId": "v3u-UDI6cGhhX3RvYWk6bm9fYm9jOjE",
+      "baseDigest": "c1c7dd5645497d9d34140051707ebbd47cde7d4ea6977d24db6c7cf476f29196",
+      "revision": 5,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6cGhhX3RvYWk6bm9fYm9jOjE-c1c7dd564549.json",
+      "editorial": {
+        "paragraphs": [
+          "Các mục mười hai cung đã kiểm tra không ghi câu luận trực tiếp riêng cho sao Phá Toái tại cung Nô Bộc; đây là suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao. Theo mục 3.55 sách Tử Vi Đẩu Số Tân Biên trong hồ sơ chung đã công bố, Phá Toái thuộc hành Hỏa đới Kim, mang tính chất bất lợi nền tảng là chủ sự táo bạo, chóng chán, phá ngang, hao tán và gây trở ngại trong các công việc.",
+          "Suy dẫn tại Nô Bộc, tính chất nền của Phá Toái gợi mở sự táo bạo, chóng chán, phá ngang, hao tán và trở ngại. Do mục 3.55 Tân Biên còn ghi câu thuận ở cung Mệnh (đồng cung Lưu – Phá thì dũng mãnh, hiển đạt võ nghiệp, uy danh lừng lẫy; chữ viết tắt “Phá” còn tranh biện chỉ Phá Toái hay cả Phá Toái lẫn Phá Quân), nền đơn vị giữ sắc thái hai chiều nhưng tại Nô Bộc không tự áp ngoại lệ riêng của Mệnh.",
+          "Theo hồ sơ trường phái mặc định của ứng dụng, Phá Toái được an theo ba nhóm Tứ Chính, Tứ Sinh, Tứ Mộ của địa chi năm sinh (chỉ đóng tại Tỵ, Dậu hoặc Sửu), tách biệt rõ với sao Phá Quân thuộc mười bốn chính tinh."
+        ],
+        "conditionVi": "Áp dụng khi sao Phá Toái thực sự tọa thủ tại cung Nô Bộc trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Phá Toái được an trên lá số gốc theo nhóm Tứ Chính, Tứ Sinh, Tứ Mộ của địa chi năm sinh (Tý, Ngọ, Mão, Dậu an tại Tỵ; Dần, Thân, Tỵ, Hợi an tại Dậu; Thìn, Tuất, Sửu, Mùi an tại Sửu).",
+        "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
+        "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Chưa có câu riêng mười hai cung; suy dẫn từ hồ sơ chung đã công bố, giữ đủ chiều thuận nghịch và không trích văn bản chưa kiểm định.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn từ hồ sơ chung sao Phá Toái (Tử Vi Đẩu Số Tân Biên, mục 3.55) sang cung Nô Bộc.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "49348284a226321989e3fdca6c595b88b54947d492170086d11ecfbe725d5d65",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "f3e700a3d2b4283f8fcc826a1eb37ee877a01700da0112048dd32be43925e23e",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "ae3740babf34971827ef8dbd07fa7e1c1feccd39c178d0f02dc28ba0242cce6d",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "2dfc1dba73c1a2b60688993a2cbe42e088fa5d2653ce2051dacac8f23afcafd7",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "ff2a544879d227d8886ed6fb6f21901c6379ae16c4b9207d1967bbbd64f6b25c",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "59784b66560d5e0dbe3916babb04346f56b1389b5b1efe346483c5f1ccaa1719",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "W13-2 P7B-T002 (REVISIONS-80): fix Tân Biên §3.55 abbreviated “Phá” dispute wording to 'chỉ Phá Toái hay cả Phá Toái lẫn Phá Quân' on P2:pha_toai:no_boc:1 (448w <= 599w)."
+    },
+    {
+      "starId": "v3u-UDI6cGhhX3RvYWk6cGh1X21hdTox",
+      "baseDigest": "f4ccc0f06a138ad9ebea870e0e71e79886328ea3afff761f087b9474b9c947cc",
+      "revision": 5,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6cGhhX3RvYWk6cGh1X21hdTox-f4ccc0f06a13.json",
+      "editorial": {
+        "paragraphs": [
+          "Các mục đã kiểm tra không ghi câu luận trực tiếp cho Phá Toái tại cung Phụ Mẫu; đây là suy dẫn từ hồ sơ chung. Theo mục 3.55 sách Tử Vi Đẩu Số Tân Biên trong hồ sơ chung đã công bố, Phá Toái thuộc hành Hỏa đới Kim, mang tính chất bất lợi nền tảng là chủ sự táo bạo, chóng chán, phá ngang, hao tán và gây trở ngại trong các công việc.",
+          "Suy dẫn tại Phụ Mẫu, tính chất nền của Phá Toái gợi mở sự táo bạo, chóng chán, phá ngang, hao tán và trở ngại. Do mục 3.55 Tân Biên còn ghi câu thuận ở cung Mệnh (đồng cung Lưu – Phá thì dũng mãnh, hiển đạt võ nghiệp, uy danh lừng lẫy; chữ viết tắt “Phá” còn tranh biện chỉ Phá Toái hay cả Phá Toái lẫn Phá Quân), nền đơn vị giữ sắc thái hai chiều nhưng tại Phụ Mẫu không tự áp ngoại lệ riêng của Mệnh.",
+          "Theo hồ sơ trường phái mặc định của ứng dụng, Phá Toái được an theo ba nhóm Tứ Chính, Tứ Sinh, Tứ Mộ của địa chi năm sinh (chỉ đóng tại Tỵ, Dậu hoặc Sửu), tách biệt rõ với sao Phá Quân thuộc mười bốn chính tinh."
+        ],
+        "conditionVi": "Áp dụng khi sao Phá Toái thực sự tọa thủ tại cung Phụ Mẫu trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Phá Toái được an trên lá số gốc theo nhóm Tứ Chính, Tứ Sinh, Tứ Mộ của địa chi năm sinh (Tý, Ngọ, Mão, Dậu an tại Tỵ; Dần, Thân, Tỵ, Hợi an tại Dậu; Thìn, Tuất, Sửu, Mùi an tại Sửu).",
+        "exclusionVi": "Không loại trừ tự động; độ sáng, Tuần/Triệt và sao hội xét chung.",
+        "cautionVi": "Suy dẫn tham khảo giữ đủ thuận nghịch; không phải dự đoán chắc chắn.",
+        "detailVi": "Chưa có câu riêng; suy dẫn từ hồ sơ sao.",
+        "relationNoticeVi": "Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Chỉ xét tọa thủ; chiếu, hội, giáp và chủ quản khác tọa thủ.",
+        "attributionVi": "Suy dẫn từ hồ sơ chung sao Phá Toái (Tử Vi Đẩu Số Tân Biên, mục 3.55) sang cung Phụ Mẫu.",
+        "sourceDisclosureVi": "Suy dẫn hồ sơ chung; giữ thuận nghịch."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "315276f2c9c0067db2f3613f66ab7b6060fb837da19b8718c5d76e512d4f53ba",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-818",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "e7b3379d95b83d3bc2abaeefe9ddb60608a93e36eadc3791d492ac5de01adcf2",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-818",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "caff5e684d184fad783b730c59742a597c9d1bfea127eddf15ff3ba92bac11dc",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-818",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "dcb56f25e4aaf3dab0cdcf7431c05eee0478e9522d64112bb20c41ed8a3787c7",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-818",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "2e9c61407a1e0c2065860df607eb94b19c0d5ce8b71fc1a9f0ced33f2dc8c952",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-818",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "24781c7c48adc81b475dda009095d48d3359dda5de92af69b6ef2598aa8661ea",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-818",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "6e67ccc5c900c6bec5f801dc75b08362005e7185891e0bd4533d32519da97991",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-818",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "c18a808ce823f4627bb4a74851d0a80b2c35bd9c2eeead736c45f31d9dcaf4ab",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-818",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "W13-2 P7B-T002 (REVISIONS-80): fix Tân Biên §3.55 abbreviated “Phá” dispute wording to 'chỉ Phá Toái hay cả Phá Toái lẫn Phá Quân' on P2:pha_toai:phu_mau:1 (534w <= 599w)."
+    },
+    {
+      "starId": "v3u-UDI6cGhhX3RvYWk6cGh1X3RoZTox",
+      "baseDigest": "8798b4e0175087a035bac48a5628e47b0f23eac2e2f0a74eab3ebe7c01915b9b",
+      "revision": 5,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6cGhhX3RvYWk6cGh1X3RoZTox-8798b4e01750.json",
+      "editorial": {
+        "paragraphs": [
+          "Các mục mười hai cung đã kiểm tra không ghi câu luận trực tiếp riêng cho sao Phá Toái tại cung Phu Thê; đây là suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao. Theo mục 3.55 sách Tử Vi Đẩu Số Tân Biên trong hồ sơ chung đã công bố, Phá Toái thuộc hành Hỏa đới Kim, mang tính chất bất lợi nền tảng là chủ sự táo bạo, chóng chán, phá ngang, hao tán và gây trở ngại trong các công việc.",
+          "Suy dẫn tại Phu Thê, tính chất nền của Phá Toái gợi mở sự táo bạo, chóng chán, phá ngang, hao tán và trở ngại. Do mục 3.55 Tân Biên còn ghi câu thuận ở cung Mệnh (đồng cung Lưu – Phá thì dũng mãnh, hiển đạt võ nghiệp, uy danh lừng lẫy; chữ viết tắt “Phá” còn tranh biện chỉ Phá Toái hay cả Phá Toái lẫn Phá Quân), nền đơn vị giữ sắc thái hai chiều nhưng tại Phu Thê không tự áp ngoại lệ riêng của Mệnh.",
+          "Theo hồ sơ trường phái mặc định của ứng dụng, Phá Toái được an theo ba nhóm Tứ Chính, Tứ Sinh, Tứ Mộ của địa chi năm sinh (chỉ đóng tại Tỵ, Dậu hoặc Sửu), tách biệt rõ với sao Phá Quân thuộc mười bốn chính tinh."
+        ],
+        "conditionVi": "Áp dụng khi sao Phá Toái thực sự tọa thủ tại cung Phu Thê trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Phá Toái được an trên lá số gốc theo nhóm Tứ Chính, Tứ Sinh, Tứ Mộ của địa chi năm sinh (Tý, Ngọ, Mão, Dậu an tại Tỵ; Dần, Thân, Tỵ, Hợi an tại Dậu; Thìn, Tuất, Sửu, Mùi an tại Sửu).",
+        "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
+        "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Chưa có câu riêng mười hai cung; suy dẫn từ hồ sơ chung đã công bố, giữ đủ chiều thuận nghịch và không trích văn bản chưa kiểm định.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn từ hồ sơ chung sao Phá Toái (Tử Vi Đẩu Số Tân Biên, mục 3.55) sang cung Phu Thê.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "74d059555611410f724d5836a0741ca0e7af9e4bfe2df88a607a8183f91f2fc6",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "a733f6e9d55c178df1be88cbe7a9db733b99caad3813ce9e21c4363864491167",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "ae3740babf34971827ef8dbd07fa7e1c1feccd39c178d0f02dc28ba0242cce6d",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "2dfc1dba73c1a2b60688993a2cbe42e088fa5d2653ce2051dacac8f23afcafd7",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "ff2a544879d227d8886ed6fb6f21901c6379ae16c4b9207d1967bbbd64f6b25c",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "e608eab7ec1f7e88dd4a315fb0d65a7bb312165dc3a0b45a38be6a659c945e83",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "W13-2 P7B-T002 (REVISIONS-80): fix Tân Biên §3.55 abbreviated “Phá” dispute wording to 'chỉ Phá Toái hay cả Phá Toái lẫn Phá Quân' on P2:pha_toai:phu_the:1 (448w <= 599w)."
+    },
+    {
+      "starId": "v3u-UDI6cGhhX3RvYWk6cGh1Y19kdWM6MQ",
+      "baseDigest": "4f3743a89627ba673fc57dcf9bb35c13782119722b82a708cc1a0b97448bdb41",
+      "revision": 5,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6cGhhX3RvYWk6cGh1Y19kdWM6MQ-4f3743a89627.json",
+      "editorial": {
+        "paragraphs": [
+          "Các mục mười hai cung đã kiểm tra không ghi câu luận trực tiếp riêng cho sao Phá Toái tại cung Phúc Đức; đây là suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao. Theo mục 3.55 sách Tử Vi Đẩu Số Tân Biên trong hồ sơ chung đã công bố, Phá Toái thuộc hành Hỏa đới Kim, mang tính chất bất lợi nền tảng là chủ sự táo bạo, chóng chán, phá ngang, hao tán và gây trở ngại trong các công việc.",
+          "Suy dẫn tại Phúc Đức, tính chất nền của Phá Toái gợi mở sự táo bạo, chóng chán, phá ngang, hao tán và trở ngại. Do mục 3.55 Tân Biên còn ghi câu thuận ở cung Mệnh (đồng cung Lưu – Phá thì dũng mãnh, hiển đạt võ nghiệp, uy danh lừng lẫy; chữ viết tắt “Phá” còn tranh biện chỉ Phá Toái hay cả Phá Toái lẫn Phá Quân), nền đơn vị giữ sắc thái hai chiều nhưng tại Phúc Đức không tự áp ngoại lệ riêng của Mệnh.",
+          "Theo hồ sơ trường phái mặc định của ứng dụng, Phá Toái được an theo ba nhóm Tứ Chính, Tứ Sinh, Tứ Mộ của địa chi năm sinh (chỉ đóng tại Tỵ, Dậu hoặc Sửu), tách biệt rõ với sao Phá Quân thuộc mười bốn chính tinh."
+        ],
+        "conditionVi": "Áp dụng khi sao Phá Toái thực sự tọa thủ tại cung Phúc Đức trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Phá Toái được an trên lá số gốc theo nhóm Tứ Chính, Tứ Sinh, Tứ Mộ của địa chi năm sinh (Tý, Ngọ, Mão, Dậu an tại Tỵ; Dần, Thân, Tỵ, Hợi an tại Dậu; Thìn, Tuất, Sửu, Mùi an tại Sửu).",
+        "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
+        "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Chưa có câu riêng mười hai cung; suy dẫn từ hồ sơ chung đã công bố, giữ đủ chiều thuận nghịch và không trích văn bản chưa kiểm định.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn từ hồ sơ chung sao Phá Toái (Tử Vi Đẩu Số Tân Biên, mục 3.55) sang cung Phúc Đức.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "edd684bcd042f29213f60a1c988b5326f3212a9d97a67eb0edfb312f3e7ed568",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "ff279f044057d1cb6f7708ebfc68eefba5456880e2fe698cdc4270f5cc1d1460",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "ae3740babf34971827ef8dbd07fa7e1c1feccd39c178d0f02dc28ba0242cce6d",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "2dfc1dba73c1a2b60688993a2cbe42e088fa5d2653ce2051dacac8f23afcafd7",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "ff2a544879d227d8886ed6fb6f21901c6379ae16c4b9207d1967bbbd64f6b25c",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "9b88cc5c0da448d311f8ba74bbf17548e831d7bcd7b22c288bced9d3ea04f168",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "W13-2 P7B-T002 (REVISIONS-80): fix Tân Biên §3.55 abbreviated “Phá” dispute wording to 'chỉ Phá Toái hay cả Phá Toái lẫn Phá Quân' on P2:pha_toai:phuc_duc:1 (448w <= 599w)."
+    },
+    {
+      "starId": "v3u-UDI6cGhhX3RvYWk6cXVhbl9sb2M6MQ",
+      "baseDigest": "edbdf3d387d6953d826912590ea4ec3132a926ba39cd5c1eb4aaca94dfc213a8",
+      "revision": 5,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6cGhhX3RvYWk6cXVhbl9sb2M6MQ-edbdf3d387d6.json",
+      "editorial": {
+        "paragraphs": [
+          "Các mục mười hai cung đã kiểm tra không ghi câu luận trực tiếp riêng cho sao Phá Toái tại cung Quan Lộc; đây là suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao. Theo mục 3.55 sách Tử Vi Đẩu Số Tân Biên trong hồ sơ chung đã công bố, Phá Toái thuộc hành Hỏa đới Kim, mang tính chất bất lợi nền tảng là chủ sự táo bạo, chóng chán, phá ngang, hao tán và gây trở ngại trong các công việc.",
+          "Suy dẫn tại Quan Lộc, tính chất nền của Phá Toái gợi mở sự táo bạo, chóng chán, phá ngang, hao tán và trở ngại. Do mục 3.55 Tân Biên còn ghi câu thuận ở cung Mệnh (đồng cung Lưu – Phá thì dũng mãnh, hiển đạt võ nghiệp, uy danh lừng lẫy; chữ viết tắt “Phá” còn tranh biện chỉ Phá Toái hay cả Phá Toái lẫn Phá Quân), nền đơn vị giữ sắc thái hai chiều nhưng tại Quan Lộc không tự áp ngoại lệ riêng của Mệnh.",
+          "Theo hồ sơ trường phái mặc định của ứng dụng, Phá Toái được an theo ba nhóm Tứ Chính, Tứ Sinh, Tứ Mộ của địa chi năm sinh (chỉ đóng tại Tỵ, Dậu hoặc Sửu), tách biệt rõ với sao Phá Quân thuộc mười bốn chính tinh."
+        ],
+        "conditionVi": "Áp dụng khi sao Phá Toái thực sự tọa thủ tại cung Quan Lộc trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Phá Toái được an trên lá số gốc theo nhóm Tứ Chính, Tứ Sinh, Tứ Mộ của địa chi năm sinh (Tý, Ngọ, Mão, Dậu an tại Tỵ; Dần, Thân, Tỵ, Hợi an tại Dậu; Thìn, Tuất, Sửu, Mùi an tại Sửu).",
+        "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
+        "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Chưa có câu riêng mười hai cung; suy dẫn từ hồ sơ chung đã công bố, giữ đủ chiều thuận nghịch và không trích văn bản chưa kiểm định.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn từ hồ sơ chung sao Phá Toái (Tử Vi Đẩu Số Tân Biên, mục 3.55) sang cung Quan Lộc.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "33b0a43e9e4efab4cf44325a6d5d238a127069d7f1fbe00b979b3bf9cb206858",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "540eee4a7b44a701830ddbafbe59794155eabcbd0a285f271f0411bd3da51f5c",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "ae3740babf34971827ef8dbd07fa7e1c1feccd39c178d0f02dc28ba0242cce6d",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "2dfc1dba73c1a2b60688993a2cbe42e088fa5d2653ce2051dacac8f23afcafd7",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "ff2a544879d227d8886ed6fb6f21901c6379ae16c4b9207d1967bbbd64f6b25c",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "0ff48d7c57c2cee524a791503d368e72e9be2edf90bb49ac9753512cfd5226bb",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "W13-2 P7B-T002 (REVISIONS-80): fix Tân Biên §3.55 abbreviated “Phá” dispute wording to 'chỉ Phá Toái hay cả Phá Toái lẫn Phá Quân' on P2:pha_toai:quan_loc:1 (448w <= 599w)."
+    },
+    {
+      "starId": "v3u-UDI6cGhhX3RvYWk6dGFpX2JhY2g6MQ",
+      "baseDigest": "b97f8ace0feba2cb53b26532d2efa0b3e6380bb6b6e9cdf88ccc53a121b1fc74",
+      "revision": 5,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6cGhhX3RvYWk6dGFpX2JhY2g6MQ-b97f8ace0feb.json",
+      "editorial": {
+        "paragraphs": [
+          "Các mục mười hai cung đã kiểm tra không ghi câu luận trực tiếp riêng cho sao Phá Toái tại cung Tài Bạch; đây là suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao. Theo mục 3.55 sách Tử Vi Đẩu Số Tân Biên trong hồ sơ chung đã công bố, Phá Toái thuộc hành Hỏa đới Kim, mang tính chất bất lợi nền tảng là chủ sự táo bạo, chóng chán, phá ngang, hao tán và gây trở ngại trong các công việc.",
+          "Suy dẫn tại Tài Bạch, tính chất nền của Phá Toái gợi mở sự táo bạo, chóng chán, phá ngang, hao tán và trở ngại. Do mục 3.55 Tân Biên còn ghi câu thuận ở cung Mệnh (đồng cung Lưu – Phá thì dũng mãnh, hiển đạt võ nghiệp, uy danh lừng lẫy; chữ viết tắt “Phá” còn tranh biện chỉ Phá Toái hay cả Phá Toái lẫn Phá Quân), nền đơn vị giữ sắc thái hai chiều nhưng tại Tài Bạch không tự áp ngoại lệ riêng của Mệnh.",
+          "Theo hồ sơ trường phái mặc định của ứng dụng, Phá Toái được an theo ba nhóm Tứ Chính, Tứ Sinh, Tứ Mộ của địa chi năm sinh (chỉ đóng tại Tỵ, Dậu hoặc Sửu), tách biệt rõ với sao Phá Quân thuộc mười bốn chính tinh."
+        ],
+        "conditionVi": "Áp dụng khi sao Phá Toái thực sự tọa thủ tại cung Tài Bạch trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Phá Toái được an trên lá số gốc theo nhóm Tứ Chính, Tứ Sinh, Tứ Mộ của địa chi năm sinh (Tý, Ngọ, Mão, Dậu an tại Tỵ; Dần, Thân, Tỵ, Hợi an tại Dậu; Thìn, Tuất, Sửu, Mùi an tại Sửu).",
+        "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
+        "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Chưa có câu riêng mười hai cung; suy dẫn từ hồ sơ chung đã công bố, giữ đủ chiều thuận nghịch và không trích văn bản chưa kiểm định.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn từ hồ sơ chung sao Phá Toái (Tử Vi Đẩu Số Tân Biên, mục 3.55) sang cung Tài Bạch.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "b76a3f054dd4acd08150c5ebec4cc80650b991992d70aef33047e8460aa7d576",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "e949f9a31f1f4bc50dc0a06df5f8d1274846b5d1a42670e3d08c67175909881c",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "ae3740babf34971827ef8dbd07fa7e1c1feccd39c178d0f02dc28ba0242cce6d",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "2dfc1dba73c1a2b60688993a2cbe42e088fa5d2653ce2051dacac8f23afcafd7",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "ff2a544879d227d8886ed6fb6f21901c6379ae16c4b9207d1967bbbd64f6b25c",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "2f4ad886905bf19f8131ebb930df492abedcdd021d4432bc1fab9668e6f6eb41",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "W13-2 P7B-T002 (REVISIONS-80): fix Tân Biên §3.55 abbreviated “Phá” dispute wording to 'chỉ Phá Toái hay cả Phá Toái lẫn Phá Quân' on P2:pha_toai:tai_bach:1 (448w <= 599w)."
+    },
+    {
+      "starId": "v3u-UDI6cGhhX3RvYWk6dGF0X2FjaDox",
+      "baseDigest": "9cc6dab11c93757d2564b574fa6c51450476717fac3ca821de48b12f73ae7ffb",
+      "revision": 5,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6cGhhX3RvYWk6dGF0X2FjaDox-9cc6dab11c93.json",
+      "editorial": {
+        "paragraphs": [
+          "Các mục mười hai cung đã kiểm tra không ghi câu luận trực tiếp riêng cho sao Phá Toái tại cung Tật Ách; đây là suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao. Theo mục 3.55 sách Tử Vi Đẩu Số Tân Biên trong hồ sơ chung đã công bố, Phá Toái thuộc hành Hỏa đới Kim, mang tính chất bất lợi nền tảng là chủ sự táo bạo, chóng chán, phá ngang, hao tán và gây trở ngại trong các công việc.",
+          "Suy dẫn tại Tật Ách, tính chất nền của Phá Toái gợi mở sự táo bạo, chóng chán, phá ngang, hao tán và trở ngại. Do mục 3.55 Tân Biên còn ghi câu thuận ở cung Mệnh (đồng cung Lưu – Phá thì dũng mãnh, hiển đạt võ nghiệp, uy danh lừng lẫy; chữ viết tắt “Phá” còn tranh biện chỉ Phá Toái hay cả Phá Toái lẫn Phá Quân), nền đơn vị giữ sắc thái hai chiều nhưng tại Tật Ách không tự áp ngoại lệ riêng của Mệnh.",
+          "Theo hồ sơ trường phái mặc định của ứng dụng, Phá Toái được an theo ba nhóm Tứ Chính, Tứ Sinh, Tứ Mộ của địa chi năm sinh (chỉ đóng tại Tỵ, Dậu hoặc Sửu), tách biệt rõ với sao Phá Quân thuộc mười bốn chính tinh."
+        ],
+        "conditionVi": "Áp dụng khi sao Phá Toái thực sự tọa thủ tại cung Tật Ách trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Phá Toái được an trên lá số gốc theo nhóm Tứ Chính, Tứ Sinh, Tứ Mộ của địa chi năm sinh (Tý, Ngọ, Mão, Dậu an tại Tỵ; Dần, Thân, Tỵ, Hợi an tại Dậu; Thìn, Tuất, Sửu, Mùi an tại Sửu).",
+        "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
+        "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải chẩn đoán y khoa hay dự đoán chắc chắn.",
+        "detailVi": "Chưa có câu riêng mười hai cung; suy dẫn từ hồ sơ chung đã công bố, giữ đủ chiều thuận nghịch và không trích văn bản chưa kiểm định.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn từ hồ sơ chung sao Phá Toái (Tử Vi Đẩu Số Tân Biên, mục 3.55) sang cung Tật Ách.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "10d7cdaa55c345bf58dca65fbbf96fd7d9354296d07ce0f9c835c3f03c0f4800",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "882ba3d27b22b16aee6ca8802cc1e3e7475a0cf6838aa91197079d8634c9c338",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "ae3740babf34971827ef8dbd07fa7e1c1feccd39c178d0f02dc28ba0242cce6d",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "fae4fff601112b04c2281d2b01b575f3722bd25514386a0e791ca4cce7abe518",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "ff2a544879d227d8886ed6fb6f21901c6379ae16c4b9207d1967bbbd64f6b25c",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "81ac4ba842674ab73b799282b8dbeaa52bff6ef9a7e7941f83e9b877b8d1937d",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "W13-2 P7B-T002 (REVISIONS-80): fix Tân Biên §3.55 abbreviated “Phá” dispute wording to 'chỉ Phá Toái hay cả Phá Toái lẫn Phá Quân' on P2:pha_toai:tat_ach:1 (450w <= 599w)."
+    },
+    {
+      "starId": "v3u-UDI6cGhhX3RvYWk6dGhpZW5fZGk6MQ",
+      "baseDigest": "b2044846d172847be9f99b9e194c9a60aec6656b549d2476f904c973fbb8d2c6",
+      "revision": 5,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6cGhhX3RvYWk6dGhpZW5fZGk6MQ-b2044846d172.json",
+      "editorial": {
+        "paragraphs": [
+          "Các mục mười hai cung đã kiểm tra không ghi câu luận trực tiếp riêng cho sao Phá Toái tại cung Thiên Di; đây là suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao. Theo mục 3.55 sách Tử Vi Đẩu Số Tân Biên trong hồ sơ chung đã công bố, Phá Toái thuộc hành Hỏa đới Kim, mang tính chất bất lợi nền tảng là chủ sự táo bạo, chóng chán, phá ngang, hao tán và gây trở ngại trong các công việc.",
+          "Suy dẫn tại Thiên Di, tính chất nền của Phá Toái gợi mở sự táo bạo, chóng chán, phá ngang, hao tán và trở ngại. Do mục 3.55 Tân Biên còn ghi câu thuận ở cung Mệnh (đồng cung Lưu – Phá thì dũng mãnh, hiển đạt võ nghiệp, uy danh lừng lẫy; chữ viết tắt “Phá” còn tranh biện chỉ Phá Toái hay cả Phá Toái lẫn Phá Quân), nền đơn vị giữ sắc thái hai chiều nhưng tại Thiên Di không tự áp ngoại lệ riêng của Mệnh.",
+          "Theo hồ sơ trường phái mặc định của ứng dụng, Phá Toái được an theo ba nhóm Tứ Chính, Tứ Sinh, Tứ Mộ của địa chi năm sinh (chỉ đóng tại Tỵ, Dậu hoặc Sửu), tách biệt rõ với sao Phá Quân thuộc mười bốn chính tinh."
+        ],
+        "conditionVi": "Áp dụng khi sao Phá Toái thực sự tọa thủ tại cung Thiên Di trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Phá Toái được an trên lá số gốc theo nhóm Tứ Chính, Tứ Sinh, Tứ Mộ của địa chi năm sinh (Tý, Ngọ, Mão, Dậu an tại Tỵ; Dần, Thân, Tỵ, Hợi an tại Dậu; Thìn, Tuất, Sửu, Mùi an tại Sửu).",
+        "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
+        "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Chưa có câu riêng mười hai cung; suy dẫn từ hồ sơ chung đã công bố, giữ đủ chiều thuận nghịch và không trích văn bản chưa kiểm định.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn từ hồ sơ chung sao Phá Toái (Tử Vi Đẩu Số Tân Biên, mục 3.55) sang cung Thiên Di.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "e31435c7064f2032495f02b352cdf6f8e44d416c9a9e1fc0073a333b77f8e082",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "f0e617b93d005126a4c77c6d7b0bf8783045ebc58ccceebd0e97ed1e1e62660f",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "ae3740babf34971827ef8dbd07fa7e1c1feccd39c178d0f02dc28ba0242cce6d",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "2dfc1dba73c1a2b60688993a2cbe42e088fa5d2653ce2051dacac8f23afcafd7",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "ff2a544879d227d8886ed6fb6f21901c6379ae16c4b9207d1967bbbd64f6b25c",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "a27f19c2c5fe3ad7283d87b015bfae0bf9f21ffee0e23324d1c1ff61333d22c9",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "W13-2 P7B-T002 (REVISIONS-80): fix Tân Biên §3.55 abbreviated “Phá” dispute wording to 'chỉ Phá Toái hay cả Phá Toái lẫn Phá Quân' on P2:pha_toai:thien_di:1 (448w <= 599w)."
+    },
+    {
+      "starId": "v3u-UDI6cGhhX3RvYWk6dHVfdHVjOjE",
+      "baseDigest": "5f19c469416b559f53511fc5d87537999e199b47236efe5312451f95ca74cdbf",
+      "revision": 5,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6cGhhX3RvYWk6dHVfdHVjOjE-5f19c469416b.json",
+      "editorial": {
+        "paragraphs": [
+          "Các mục đã kiểm tra không ghi câu luận trực tiếp cho Phá Toái tại cung Tử Tức; đây là suy dẫn từ hồ sơ chung. Theo mục 3.55 sách Tử Vi Đẩu Số Tân Biên trong hồ sơ chung đã công bố, Phá Toái thuộc hành Hỏa đới Kim, mang tính chất bất lợi nền tảng là chủ sự táo bạo, chóng chán, phá ngang, hao tán và gây trở ngại trong các công việc.",
+          "Suy dẫn tại Tử Tức, tính chất nền của Phá Toái gợi mở sự táo bạo, chóng chán, phá ngang, hao tán và trở ngại. Do mục 3.55 Tân Biên còn ghi câu thuận ở cung Mệnh (đồng cung Lưu – Phá thì dũng mãnh, hiển đạt võ nghiệp, uy danh lừng lẫy; chữ viết tắt “Phá” còn tranh biện chỉ Phá Toái hay cả Phá Toái lẫn Phá Quân), nền đơn vị giữ sắc thái hai chiều nhưng tại Tử Tức không tự áp ngoại lệ riêng của Mệnh.",
+          "Theo hồ sơ trường phái mặc định của ứng dụng, Phá Toái được an theo ba nhóm Tứ Chính, Tứ Sinh, Tứ Mộ của địa chi năm sinh (chỉ đóng tại Tỵ, Dậu hoặc Sửu), tách biệt rõ với sao Phá Quân thuộc mười bốn chính tinh."
+        ],
+        "conditionVi": "Áp dụng khi sao Phá Toái thực sự tọa thủ tại cung Tử Tức trên lá số gốc (không tính chiếu, hội hay giáp cung).",
+        "exclusionVi": "Không loại trừ tự động; độ sáng, Tuần/Triệt và sao hội xét chung.",
+        "cautionVi": "Suy dẫn tham khảo giữ thuận nghịch; không phải chẩn đoán y khoa hay dự đoán chắc chắn.",
+        "detailVi": "Chưa có câu riêng; suy dẫn từ hồ sơ sao.",
+        "relationNoticeVi": "Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Khác biệt chữ “tất nhiên” (tất yếu) và “e” được giữ nguyên. Điều kiện chưa xác định, không loại bỏ luận giải trên, và không phải dự đoán chắc chắn. Chỉ xét tọa thủ; chiếu, hội, giáp và chủ quản khác tọa thủ.",
+        "attributionVi": "Suy dẫn từ hồ sơ chung sao Phá Toái (Tử Vi Đẩu Số Tân Biên, mục 3.55) sang cung Tử Tức.",
+        "sourceDisclosureVi": "Suy dẫn hồ sơ chung; giữ thuận nghịch."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "6a339d14de9c87bca1f76fa58292163fff567d877f026e6320d332b92a44270c",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-601",
+            "J2-604",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "9d5ad20f76e048a151120cefbcbcf668ae8b19e03cecb352bcdf17c560cec45a",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-601",
+            "J2-604",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "caff5e684d184fad783b730c59742a597c9d1bfea127eddf15ff3ba92bac11dc",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-601",
+            "J2-604",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "3aa79eb908c57a08410d75456c2bf2a92471af57bf1c1e3a426a6eecaefe5999",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-601",
+            "J2-604",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "2e9c61407a1e0c2065860df607eb94b19c0d5ce8b71fc1a9f0ced33f2dc8c952",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-601",
+            "J2-604",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "d290a22913f486b0b3dcca4bd2b68a8f493bbd81fcbc0692067069c4c7184f73",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-601",
+            "J2-604",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "a79a7c92d49593db370df7f48856a3bc8c8382cdce164b068b3780d7e69630d7",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-601",
+            "J2-604",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "c18a808ce823f4627bb4a74851d0a80b2c35bd9c2eeead736c45f31d9dcaf4ab",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-601",
+            "J2-604",
+            "LEVELC-BASIS-PHA_TOAI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "W13-2 P7B-T002 (REVISIONS-80): fix Tân Biên §3.55 abbreviated “Phá” dispute wording to 'chỉ Phá Toái hay cả Phá Toái lẫn Phá Quân' on P2:pha_toai:tu_tuc:1 (559w <= 599w)."
+    }
+  ]
+}

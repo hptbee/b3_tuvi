@@ -1,0 +1,67 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6ZGlhX2tob25nOnBodV90aGU6MQ",
+  "reviewedDigest": "3f9fee7ba2f4ef1782dd11b6d8038f6a35f9817f6a73976d6b0041e258495f7a",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T16:50:08Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "paragraphs[1] asserts 'càng gặp nhiều sao trong Tứ sát hay Hóa Kỵ càng thêm nặng', turning commentary 'giáp Kỵ' (flanking Mệnh, unresolved natal-vs-limit scope) into natal 'gặp Hóa Kỵ'; omits unconditional 'tính ác, không đi đường ngay' and the non-palace-restricted classical female solo clause ('làm thiếp, kỹ nữ hoặc tì nữ')."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "paragraphs[1] asserts 'càng gặp nhiều sao trong Tứ sát hay Hóa Kỵ càng thêm nặng', turning commentary 'giáp Kỵ' (flanking Mệnh, unresolved natal-vs-limit scope) into natal 'gặp Hóa Kỵ'; omits unconditional 'tính ác, không đi đường ngay' and the non-palace-restricted classical female solo clause ('làm thiếp, kỹ nữ hoặc tì nữ')."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "paragraphs[1] asserts 'càng gặp nhiều sao trong Tứ sát hay Hóa Kỵ càng thêm nặng', turning commentary 'giáp Kỵ' (flanking Mệnh, unresolved natal-vs-limit scope) into natal 'gặp Hóa Kỵ'; omits unconditional 'tính ác, không đi đường ngay' and the non-palace-restricted classical female solo clause ('làm thiếp, kỹ nữ hoặc tì nữ')."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "paragraphs[1] asserts 'càng gặp nhiều sao trong Tứ sát hay Hóa Kỵ càng thêm nặng', turning commentary 'giáp Kỵ' (flanking Mệnh, unresolved natal-vs-limit scope) into natal 'gặp Hóa Kỵ'; omits unconditional 'tính ác, không đi đường ngay' and the non-palace-restricted classical female solo clause ('làm thiếp, kỹ nữ hoặc tì nữ')."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Wave B1 Batch 08 independent carbon-high-editorial review REJECTED P2:dia_khong:phu_the:1 (461w): paragraphs[1] asserts 'càng gặp nhiều sao trong Tứ sát hay Hóa Kỵ càng thêm nặng', turning commentary 'giáp Kỵ' (flanking Mệnh, unresolved natal-vs-limit scope) into natal 'gặp Hóa Kỵ'; omits unconditional 'tính ác, không đi đường ngay' and the non-palace-restricted classical female solo clause ('làm thiếp, kỹ nữ hoặc tì nữ').",
+  "provenanceEvidence": "Antigravity isolated research subagent conversationId=a453d3bc-404b-4102-98d6-1c1ca1ce2f3d, model=gemini-4-carbon-high, profileId=carbon-high-editorial, role=W13-2 Editorial Reviewer Batch 08, transcriptSha256=ca7756545d9510b08a23f5772e59d7d8a4279d35789da195e1f434abbbe8ea5b, apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME (disjoint from authoring and all Wave A QA sessions).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

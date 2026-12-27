@@ -54,7 +54,7 @@ const EXPECTED_NORMALIZE_CHART_SHA256 = '403af468b1f152f1b5689e4955852788b26895c
 const HISTORICAL_WAVE16_V3_RELEASE_LF_SHA256 = 'ffb83a08f4e4ca2b9db0a52c1266c396d0444137a5ce2ac8276f2763b3485421';
 const HISTORICAL_PR968_MAIN_SHA = '08e1a05ee135646a977c67fa5675e7d0e131824f';
 const EXPECTED_V3_RELEASE_LF_SHA256 = 'd5488e8815143350df1ba66727da3d55f0dc73bade3a3c66d16d1b8d23fd685e';
-const LIVE_V3_RELEASE_LF_SHA256 = '12d31e8e2925b0fa03048f3db61ca76dd695083a8f51344df1aa4fdc665965e2';
+const LIVE_V3_RELEASE_LF_SHA256 = '2af76b79e7bc19d9cba648cf08896d5609eaa2d0eedcbb7afdada0e48f4aa3e2';
 const BASELINE_WAVE15_MAIN_SHA = '3455a3672e571b9e18ffac226bb292e1a1b15724';
 
 const lf = (s) => String(s).replaceAll('\r\n', '\n');
@@ -106,7 +106,7 @@ test('1: verify-anti1-calendar-patch.mjs reports ALREADY_APPLIED cleanly while p
     });
     assert.equal(sha256Lf(pr968V3Raw), EXPECTED_V3_RELEASE_LF_SHA256);
 
-    // Live v3-release.v1.json invariant on disk (1,270 registered = 1,262 RELEASED + 8 WITHHELD)
+    // Live v3-release.v1.json invariant on disk (1,274 registered = 1,266 RELEASED + 8 WITHHELD)
     const v3Raw = fs.readFileSync(path.join(REPO_ROOT, v3RelPath), 'utf8');
     assert.equal(v3Raw.includes('\r'), false, 'Live v3-release.v1.json must remain LF-only');
     assert.equal(sha256Lf(v3Raw), LIVE_V3_RELEASE_LF_SHA256);

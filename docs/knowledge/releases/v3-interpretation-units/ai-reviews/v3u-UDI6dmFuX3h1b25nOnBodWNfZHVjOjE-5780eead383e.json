@@ -1,0 +1,65 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dmFuX3h1b25nOnBodWNfZHVjOjE",
+  "reviewedDigest": "5780eead383ef0d78d7773db72e59200975cb46380f63802b71ad8388a56cab1",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T16:49:14Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Adds unsupported 'lễ nghĩa' (absent from cited supporting-star-release.v1.json van_xuong), misclassifies chính tinh Vũ Khúc under 'hội cát tinh như ... Vũ Khúc', and alters 'chủ gặp hình phạt, không tốt, lại hay khoe khoang' into 'dễ vướng hình phạt khoe khoang'.",
+          "locator": "publicContent.paragraphs[1]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Drops co-star Văn Khúc ('Xương, Khúc') on all three adverse clauses from cited supporting-star-release.v1.json, drops branch/co-star conditions 'ở Dần, Mão' and 'Kình Dương' on 'Xương, Khúc cùng Phá Quân ở Dần, Mão mà bị sát tinh và Kình Dương xung phá', and projects the Thân/Mệnh-scoped Vũ Khúc combination onto Phúc Đức without its stated palace/branch limitation.",
+          "locator": "publicContent.paragraphs[1]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Missing comma/conjunction in 'dễ vướng hình phạt khoe khoang' fuses two separate classical predicates ('gặp hình phạt' and 'hay khoe khoang') into a distorted Vietnamese noun phrase ('punishment of boasting').",
+          "locator": "publicContent.paragraphs[1]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Wave B1 Batch 02 independent carbon-high-editorial review REJECTED P2:van_xuong:phuc_duc:1 (468w): Independent editorial review rejected this revision.",
+  "provenanceEvidence": "Antigravity isolated research subagent conversationId=488efb3b-ec19-4c58-80e2-177db88090d0, model=gemini-4-carbon-high, profileId=carbon-high-editorial, role=W13-2 Editorial Reviewer Batch 02, transcriptSha256=8d999cd98c6dbddcf02f9839dad8d16335f7067330282a60e99f58d4a094bdb4, apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME (disjoint from authoring and all Wave A QA sessions).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

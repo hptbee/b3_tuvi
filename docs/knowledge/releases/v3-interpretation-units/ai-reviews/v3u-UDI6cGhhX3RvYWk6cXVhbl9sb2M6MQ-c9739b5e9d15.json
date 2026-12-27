@@ -1,0 +1,62 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6cGhhX3RvYWk6cXVhbl9sb2M6MQ",
+  "reviewedDigest": "c9739b5e9d154d0306300ad3299708505ee171378c4f74899af49e1e03d40762",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T17:33:44Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "publicContent.paragraphs[1] ('Suy dẫn tại Quan Lộc, tính chất nền của Phá Toái gợi mở sự táo bạo, chóng chán, phá ngang, hao tán và trở ngại; ngoại lệ đồng cung Lưu – Phá tại Mệnh không áp vào cung này nên giữ sắc thái hai chiều.') has an inverted Vietnamese causal clause ('không áp vào cung này nên giữ sắc thái hai chiều'), completely omits the favourable võ nghiệp meaning of Tân Biên §3.55 across all paragraphs on a mixed-polarity unit claiming 'giữ đủ chiều thuận nghịch', and drops the open disputed:true ambiguity on abbreviated 'Phá' from supporting-star-release.v1.json."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "publicContent.paragraphs[1] ('Suy dẫn tại Quan Lộc, tính chất nền của Phá Toái gợi mở sự táo bạo, chóng chán, phá ngang, hao tán và trở ngại; ngoại lệ đồng cung Lưu – Phá tại Mệnh không áp vào cung này nên giữ sắc thái hai chiều.') has an inverted Vietnamese causal clause ('không áp vào cung này nên giữ sắc thái hai chiều'), completely omits the favourable võ nghiệp meaning of Tân Biên §3.55 across all paragraphs on a mixed-polarity unit claiming 'giữ đủ chiều thuận nghịch', and drops the open disputed:true ambiguity on abbreviated 'Phá' from supporting-star-release.v1.json."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "publicContent.paragraphs[1] ('Suy dẫn tại Quan Lộc, tính chất nền của Phá Toái gợi mở sự táo bạo, chóng chán, phá ngang, hao tán và trở ngại; ngoại lệ đồng cung Lưu – Phá tại Mệnh không áp vào cung này nên giữ sắc thái hai chiều.') has an inverted Vietnamese causal clause ('không áp vào cung này nên giữ sắc thái hai chiều'), completely omits the favourable võ nghiệp meaning of Tân Biên §3.55 across all paragraphs on a mixed-polarity unit claiming 'giữ đủ chiều thuận nghịch', and drops the open disputed:true ambiguity on abbreviated 'Phá' from supporting-star-release.v1.json."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "W13-2 Editorial Reviewer REV-78 REJECTED P2:pha_toai:quan_loc:1 (403w): publicContent.paragraphs[1] ('Suy dẫn tại Quan Lộc, tính chất nền của Phá Toái gợi mở sự táo bạo, chóng chán, phá ngang, hao tán và trở ngại; ngoại lệ đồng cung Lưu – Phá tại Mệnh không áp vào cung này nên giữ sắc thái hai chiều.') has an inverted Vietnamese causal clause ('không áp vào cung này nên giữ sắc thái hai chiều'), completely omits the favourable võ nghiệp meaning of Tân Biên §3.55 across all paragraphs on a mixed-polarity unit claiming 'giữ đủ chiều thuận nghịch', and drops the open disputed:true ambiguity on abbreviated 'Phá' from supporting-star-release.v1.json.",
+  "provenanceEvidence": "Antigravity isolated research subagent conversationId=5ffde060-9d4e-4028-a086-4fe0d76cb82c, model=gemini-4-carbon-high, profileId=carbon-high-editorial, role=W13-2 Editorial Reviewer REV-78, transcriptSha256=61d08dd37207a120f32a7d23fc98ab5543535c9c88c535b983fa6530825625e7, apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME (disjoint from authoring, Wave A QA, Wave B1, Wave B2, and rev77).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

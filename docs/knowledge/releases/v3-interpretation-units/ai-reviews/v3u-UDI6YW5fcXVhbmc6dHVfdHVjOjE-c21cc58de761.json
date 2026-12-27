@@ -1,0 +1,52 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6YW5fcXVhbmc6dHVfdHVjOjE",
+  "reviewedDigest": "c21cc58de7612f4f01923243346aa1c350fe0185e5f51f15c66b40a011cafd3a",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T16:45:45Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Mechanical semicolon truncation of paragraphs[1] deleted the two conditional clauses ('; sách nguồn còn nêu hai vế điều kiện là chế bớt tính hoa nguyệt khi gặp Đào Hoa, Hồng Loan và gặp sát tinh thì vô hại') while leaving paragraphs[2] referencing 'trong hai câu phụ', creating an orphaned back-reference and omitting both conditional themes (restrains_dao_hong, unharmed_by_sat) from source_fidelity."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Wave B1 Batch 01 independent carbon-high-editorial review REJECTED P2:an_quang:tu_tuc:1 (591w): Mechanical semicolon truncation of paragraphs[1] deleted the two conditional clauses ('; sách nguồn còn nêu hai vế điều kiện là chế bớt tính hoa nguyệt khi gặp Đào Hoa, Hồng Loan và gặp sát tinh thì vô hại') while leaving paragraphs[2] referencing 'trong hai câu phụ', creating an orphaned back-reference and omitting both conditional themes (restrains_dao_hong, unharmed_by_sat) from source_fidelity.",
+  "provenanceEvidence": "Antigravity isolated research subagent conversationId=10f7aa17-f847-4b34-8a5f-bbb94454d62d, model=gemini-4-carbon-high, profileId=carbon-high-editorial, role=W13-2 Editorial Reviewer Batch 01, transcriptSha256=8fdfcb6df041ba54ba95986f35d4fac6f61af2c7d68fc490ac507703411933a4, apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME (disjoint from authoring and all Wave A QA sessions).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

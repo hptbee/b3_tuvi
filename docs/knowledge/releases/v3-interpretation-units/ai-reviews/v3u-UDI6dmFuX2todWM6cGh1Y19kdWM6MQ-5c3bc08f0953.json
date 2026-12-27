@@ -1,0 +1,62 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dmFuX2todWM6cGh1Y19kdWM6MQ",
+  "reviewedDigest": "5c3bc08f09537244c1a6aad476f827c8716924171db0b74e9b47ced7e39fec84",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T16:49:10Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "paragraphs[0] introduces unattested favourable 'tài biện thuyết' absent from released Toàn Thư basis; paragraphs[0..1] euphemise/omit 'chủ mất mạng, yểu chiết' (theme early_death_fallen_with_malefics) into 'nhiều hiểm trở' and soften 'kẻ vô danh, xảo ngôn nịnh bợ' into 'khéo lời mà thiếu thực danh' (violating OD-INTERP-01/02); paragraphs[1] merges three distinct malefic combinations into one undifferentiated list."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "paragraphs[0] introduces unattested favourable 'tài biện thuyết' absent from released Toàn Thư basis; paragraphs[0..1] euphemise/omit 'chủ mất mạng, yểu chiết' (theme early_death_fallen_with_malefics) into 'nhiều hiểm trở' and soften 'kẻ vô danh, xảo ngôn nịnh bợ' into 'khéo lời mà thiếu thực danh' (violating OD-INTERP-01/02); paragraphs[1] merges three distinct malefic combinations into one undifferentiated list."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "paragraphs[0] introduces unattested favourable 'tài biện thuyết' absent from released Toàn Thư basis; paragraphs[0..1] euphemise/omit 'chủ mất mạng, yểu chiết' (theme early_death_fallen_with_malefics) into 'nhiều hiểm trở' and soften 'kẻ vô danh, xảo ngôn nịnh bợ' into 'khéo lời mà thiếu thực danh' (violating OD-INTERP-01/02); paragraphs[1] merges three distinct malefic combinations into one undifferentiated list."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Wave B1 Batch 05 independent carbon-high-editorial review REJECTED P2:van_khuc:phuc_duc:1 (465w): paragraphs[0] introduces unattested favourable 'tài biện thuyết' absent from released Toàn Thư basis; paragraphs[0..1] euphemise/omit 'chủ mất mạng, yểu chiết' (theme early_death_fallen_with_malefics) into 'nhiều hiểm trở' and soften 'kẻ vô danh, xảo ngôn nịnh bợ' into 'khéo lời mà thiếu thực danh' (violating OD-INTERP-01/02); paragraphs[1] merges three distinct malefic combinations into one undifferentiated list.",
+  "provenanceEvidence": "Antigravity isolated research subagent conversationId=06f91e18-a6ad-48a0-93b7-b98ec11d7749, model=gemini-4-carbon-high, profileId=carbon-high-editorial, role=W13-2 Editorial Reviewer Batch 05, transcriptSha256=1dad0926c19ae01f44eb53c4a2e26be640a3302bbc3150a3efab85e1408a2059, apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME (disjoint from authoring and all Wave A QA sessions).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

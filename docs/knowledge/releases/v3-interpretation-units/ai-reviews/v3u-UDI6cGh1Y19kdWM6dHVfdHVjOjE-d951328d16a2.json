@@ -1,0 +1,67 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6cGh1Y19kdWM6dHVfdHVjOjE",
+  "reviewedDigest": "d951328d16a2245990a0fc4350a745ee77ad98d2fc07523d8f5be7cba08fa783",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T16:47:59Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "(1) paragraphs[1] headless truncated noun phrase 'Tính chất của sao Phúc Đức vòng Thái Tuế tại Tử Tức, nét đoan chính... tại Tử Tức'; (2) relationNoticeVi mangles J2:604 ('Sách viết tiếp ban ngày e Thái Âm lâm, ban đêm e Thái Dương chiếu; giữ khác biệt “tất yếu” và “e”'), dropping birth-time 'sinh' ('sinh ban ngày/đêm'), replacing 'sợ nhất' (最怕) with 'e', completely omitting the classical consequence 'sao ấy nếu ở cung con cái thì sách luận là e không có con' (此星若在兒女宮方恐無兒), and leaving editor-imperative fragment 'giữ khác biệt “tất yếu” và “e”'."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "(1) paragraphs[1] headless truncated noun phrase 'Tính chất của sao Phúc Đức vòng Thái Tuế tại Tử Tức, nét đoan chính... tại Tử Tức'; (2) relationNoticeVi mangles J2:604 ('Sách viết tiếp ban ngày e Thái Âm lâm, ban đêm e Thái Dương chiếu; giữ khác biệt “tất yếu” và “e”'), dropping birth-time 'sinh' ('sinh ban ngày/đêm'), replacing 'sợ nhất' (最怕) with 'e', completely omitting the classical consequence 'sao ấy nếu ở cung con cái thì sách luận là e không có con' (此星若在兒女宮方恐無兒), and leaving editor-imperative fragment 'giữ khác biệt “tất yếu” và “e”'."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "(1) paragraphs[1] headless truncated noun phrase 'Tính chất của sao Phúc Đức vòng Thái Tuế tại Tử Tức, nét đoan chính... tại Tử Tức'; (2) relationNoticeVi mangles J2:604 ('Sách viết tiếp ban ngày e Thái Âm lâm, ban đêm e Thái Dương chiếu; giữ khác biệt “tất yếu” và “e”'), dropping birth-time 'sinh' ('sinh ban ngày/đêm'), replacing 'sợ nhất' (最怕) with 'e', completely omitting the classical consequence 'sao ấy nếu ở cung con cái thì sách luận là e không có con' (此星若在兒女宮方恐無兒), and leaving editor-imperative fragment 'giữ khác biệt “tất yếu” và “e”'."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "(1) paragraphs[1] headless truncated noun phrase 'Tính chất của sao Phúc Đức vòng Thái Tuế tại Tử Tức, nét đoan chính... tại Tử Tức'; (2) relationNoticeVi mangles J2:604 ('Sách viết tiếp ban ngày e Thái Âm lâm, ban đêm e Thái Dương chiếu; giữ khác biệt “tất yếu” và “e”'), dropping birth-time 'sinh' ('sinh ban ngày/đêm'), replacing 'sợ nhất' (最怕) with 'e', completely omitting the classical consequence 'sao ấy nếu ở cung con cái thì sách luận là e không có con' (此星若在兒女宮方恐無兒), and leaving editor-imperative fragment 'giữ khác biệt “tất yếu” và “e”'."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Wave B1 Batch 06 independent carbon-high-editorial review REJECTED P2:phuc_duc:tu_tuc:1 (592w): (1) paragraphs[1] headless truncated noun phrase 'Tính chất của sao Phúc Đức vòng Thái Tuế tại Tử Tức, nét đoan chính... tại Tử Tức'; (2) relationNoticeVi mangles J2:604 ('Sách viết tiếp ban ngày e Thái Âm lâm, ban đêm e Thái Dương chiếu; giữ khác biệt “tất yếu” và “e”'), dropping birth-time 'sinh' ('sinh ban ngày/đêm'), replacing 'sợ nhất' (最怕) with 'e', completely omitting the classical consequence 'sao ấy nếu ở cung con cái thì sách luận là e không có con' (此星若在兒女宮方恐無兒), and leaving editor-imperative fragment 'giữ khác biệt “tất yếu” và “e”'.",
+  "provenanceEvidence": "Antigravity isolated research subagent conversationId=cdec3b95-6def-4396-950a-bb1fa3d8253c, model=gemini-4-carbon-high, profileId=carbon-high-editorial, role=W13-2 Editorial Reviewer Batch 06, transcriptSha256=04c47819527d6579065ae2e8f6224ee3c92213ec0981831d695198528180c56f, apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME (disjoint from authoring and all Wave A QA sessions).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

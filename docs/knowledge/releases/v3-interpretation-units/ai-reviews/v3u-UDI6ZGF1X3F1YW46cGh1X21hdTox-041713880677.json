@@ -1,0 +1,62 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6ZGF1X3F1YW46cGh1X21hdTox",
+  "reviewedDigest": "04171388067799668613d3c4d1bfb749af30b20a9c955a65981abb1c8af05c19",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T16:50:08Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Mechanical semicolon truncation in paragraphs[1] (31w vs 106w) deletes the entire 'chiều bất lợi' contextual projection AND drops the required non-quan_loc scope-exclusion rule for quan_loc_favourable, leaving an orphan 'chiều thuận...' half-correlative."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Mechanical semicolon truncation in paragraphs[1] (31w vs 106w) deletes the entire 'chiều bất lợi' contextual projection AND drops the required non-quan_loc scope-exclusion rule for quan_loc_favourable, leaving an orphan 'chiều thuận...' half-correlative."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Mechanical semicolon truncation in paragraphs[1] (31w vs 106w) deletes the entire 'chiều bất lợi' contextual projection AND drops the required non-quan_loc scope-exclusion rule for quan_loc_favourable, leaving an orphan 'chiều thuận...' half-correlative."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Wave B1 Batch 08 independent carbon-high-editorial review REJECTED P2:dau_quan:phu_mau:1 (541w): Mechanical semicolon truncation in paragraphs[1] (31w vs 106w) deletes the entire 'chiều bất lợi' contextual projection AND drops the required non-quan_loc scope-exclusion rule for quan_loc_favourable, leaving an orphan 'chiều thuận...' half-correlative.",
+  "provenanceEvidence": "Antigravity isolated research subagent conversationId=a453d3bc-404b-4102-98d6-1c1ca1ce2f3d, model=gemini-4-carbon-high, profileId=carbon-high-editorial, role=W13-2 Editorial Reviewer Batch 08, transcriptSha256=ca7756545d9510b08a23f5772e59d7d8a4279d35789da195e1f434abbbe8ea5b, apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME (disjoint from authoring and all Wave A QA sessions).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

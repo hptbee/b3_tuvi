@@ -1,0 +1,57 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6cGhhX3RvYWk6ZGllbl90cmFjaDox",
+  "reviewedDigest": "712bd9ac91db00ff0fad43b86b6abe52d7fc94b6bd5842a1452d08a01e5e1777",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T17:46:04Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "publicContent.paragraphs[1] states 'chữ viết tắt “Phá” còn tranh biện là Phá Toái hay Phá Quân', which invents an unsupported either/or reading ('Phá Quân' alone instead of 'Phá Toái'); in cited supporting-star-release.v1.json (pha_toai.publicContent.sections[4] 'Khác biệt nguồn'), the two readings of abbreviated 'Phá' in Tân Biên §3.55 are 'chỉ Phá Toái' (Phá Toái alone) vs 'cả Phá Toái lẫn Phá Quân' (both Phá Toái and Phá Quân together, linked to 'lưỡng phá')."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "publicContent.paragraphs[1] mischaracterizes the open dispute from supporting-star-release.v1.json ('chỉ Phá Toái; hoặc cả Phá Toái lẫn Phá Quân') as a binary star-identity alternative ('là Phá Toái hay Phá Quân'), distorting the two sides of the recorded §3.55 co-host ambiguity."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "W13-2 Editorial Reviewer REV-79 REJECTED P2:pha_toai:dien_trach:1 (444w): abbreviated “Phá” mischaracterized as 'Phá Toái hay Phá Quân' instead of 'chỉ Phá Toái hay cả Phá Toái lẫn Phá Quân'.",
+  "provenanceEvidence": "Antigravity isolated research subagent conversationId=5adc4889-ad14-4371-8fda-2ed82c0b83d6, model=gemini-4-carbon-high, profileId=carbon-high-editorial, role=W13-2 Editorial Reviewer REV-79, transcriptSha256=5747ad3446004219a462adfc4dd28cb98372137974ffb7e76789e71af836daf8, apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME (disjoint from all prior W13-2 sessions).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
