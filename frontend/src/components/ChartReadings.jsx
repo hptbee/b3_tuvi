@@ -124,7 +124,7 @@ function PalaceReadings({resource,palaceId,chart=null,calendarUncertain=false,bi
   [supStars,releasedNonFormationStarIds]
  );
  const derivedOnlySupStars=useMemo(
-  ()=>supStars.filter(s=>!s.regimes.includes('explicit_rule')&&s.regimes.includes('derived_rule')&&!releasedNonFormationStarIds.has(s.starId)),
+  ()=>supStars.filter(s=>!s.regimes.includes('explicit_rule')&&(s.regimes.includes('derived_rule')||s.regimes.includes('derived_fallback'))&&!releasedNonFormationStarIds.has(s.starId)),
   [supStars,releasedNonFormationStarIds]
  );
 

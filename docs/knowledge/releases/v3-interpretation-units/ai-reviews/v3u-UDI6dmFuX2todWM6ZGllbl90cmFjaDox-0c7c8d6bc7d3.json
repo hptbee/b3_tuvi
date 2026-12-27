@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dmFuX2todWM6ZGllbl90cmFjaDox",
+  "reviewedDigest": "0c7c8d6bc7d358d75e814e1ef2f8f3e85c7aa10fea7d3f22316d509b53dec4e7",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T08:20:04Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Independent carbon-high-editorial review PASS across all 7 rubric dimensions and Q1-Q8 gates for P2:van_khuc:dien_trach:1 (+r3): +r2 finding cleanly remediated by separating each co-host/branch condition verbatim per supporting-star-release.v1.json (cung hãm + Kình/Đà/Không/Kiếp -> hư danh; đơn thủ Thân/Mệnh + sát tinh -> vô danh, xảo ngôn nịnh bợ; Ngọ/Tuất + Cự Môn/Kình/Đà xung -> dấu hiệu yểu chiết và hiểm nạn sông nước; cùng Liêm Trinh ở Tị/Hợi -> chủ hình phạt; gặp Phá Quân ở Dần/Mão lại bị phá -> vất vả phiêu bạt), 475w (< 600w), 0 false absence claims, 0 Han, 0 internal IDs, 0 rights wording, 0 Tân Biên expansion, sourceAuthentication=UNRESOLVED, rights=UNRESOLVED.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://bb6e31ab-e238-4471-b873-ad6bd958d2f2 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=8178a87151665ccdf5b58a446b558a75fa27825e2cdcd5fecd30aebb5f292060; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

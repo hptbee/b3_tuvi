@@ -1,0 +1,67 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGluaF90aW5oOm1lbmg6MQ",
+  "reviewedDigest": "665d3bc8f9efb28396023ff0db8ba13314d1e5f27acccd7e4f46286a28d188e3",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T07:44:41Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Substitutes ungrounded folklore traits (âm ỉ, gay gắt, quyết đoán) omitting cited linh_tinh claims (tính độc, hình thần phá tướng, gan dạ xuất chúng, tuổi Dần/Ngọ/Tuất)."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Distorts \"nhập Miếu gặp Tham Lang/Vũ Khúc\" into disjunction and conditionVi omits stem/sex counting direction."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Omits/euphemises severe hung symbolism (tính độc, hình thần phá tướng, yểu chiết, ly tổ) under OD-INTERP-01/02."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Asserts modernized character/career traits beyond clean-room whitelist."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:linh_tinh:menh:1: mechanical gates pass, but paragraphs[1] substitutes folklore traits, euphemises severe adverse readings, and omits stem/sex counting direction.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://fb66f24b-af88-48fc-a951-f156f60f3281 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=34564d8a58413c59fec8236bee154a8cc56619ecb623b7002c4e203b9c95e216; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

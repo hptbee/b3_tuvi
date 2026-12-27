@@ -217,12 +217,12 @@ test('all 13 Phase B1-B2 major units are RELEASED with digest-bound carbon-high-
   }
 });
 
-test('168/168 live Major cell closure: 160 explicit + 8 clean-room derived = 168/168 RELEASED (1,243/1,255 total V3)', () => {
+test('168/168 live Major cell closure: 160 explicit + 8 clean-room derived = 168/168 RELEASED (1,246/1,255 total V3)', () => {
   const released = RAW_RELEASE.candidates.filter((c) => c.publication === 'released');
   const withheld = RAW_RELEASE.candidates.filter((c) => c.publication !== 'released');
   assert.equal(RAW_RELEASE.candidates.length, 1255);
-  assert.equal(released.length, 1243);
-  assert.equal(withheld.length, 12);
+  assert.equal(released.length, 1246);
+  assert.equal(withheld.length, 9);
 
   const derivedTokens = new Set(MAJOR_LEVELC_DERIVED_UNIT_IDS.map(tokenOf));
   const explicitMajorCells = new Set();
@@ -449,7 +449,7 @@ test('explicit_rule > derived_rule precedence: v3Runtime suppresses derived_rule
 });
 
 test('live HTTP POST /api/released-interpretations/v3 serves all 13 released Major-168 units (5 explicit + 8 derived_rule)', async (t) => {
-  assert.equal(defaultV3Release.releasedCount(), 1243);
+  assert.equal(defaultV3Release.releasedCount(), 1246);
   const server = createApp({ v3Release: defaultV3Release, publicRateLimit: { maxRequests: 200 } }).listen(0, '127.0.0.1');
   await new Promise((resolve) => server.once('listening', resolve));
   t.after(async () => {

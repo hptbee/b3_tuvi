@@ -10,11 +10,13 @@ import {
  loadPublishedDomainAuthority,
  PUBLIC_V3_SCHEMA,
  V3_BOOT_ERRORS,
- V3_DOMAIN_AUTHORITY_BASE
+ V3_DOMAIN_AUTHORITY_BASE,
+ V3_DOMAIN_AUTHORITY_V2_BASE
 } from '../src/knowledge/v3Release/v3Runtime.js';
+import {inspectAuthority,activeDecisions} from '../src/knowledge/semantics/domainContracts/authority.js';
 import {readV3Inputs,readV3Text,V3_LIBRARY,V3_PATHS,deriveV3Release} from '../scripts/buildV3Release.mjs';
 import {createApp} from '../src/app.js';
-import {normalizedChartOf} from '../src/routes/contextualRoutes.js';
+import {normalizedChartCastOf,normalizedChartOf} from '../src/routes/contextualRoutes.js';
 import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
 import {PILOT_TOKEN,PILOT_UNIT_ID,V3_RECORD_IDS,tokenOf,unitIdOf} from '../src/knowledge/v3Release/v3Content.js';
 
@@ -143,8 +145,8 @@ test('star absent from the selected palace is no_applicable for both 1 and 2 mat
  emptyShape(one,'no_applicable');emptyShape(two,'no_applicable');assert.equal(JSON.stringify(one),JSON.stringify(two));assert.equal(calls,0);
 });
 
-test('defaultV3Release with current strict clock reports 1243 released, ready status, and empty boot diagnostics',()=>{
- assert.equal(defaultV3Release.releasedCount(),1243);
+test('defaultV3Release with current strict clock reports 1246 released, ready status, and empty boot diagnostics',()=>{
+ assert.equal(defaultV3Release.releasedCount(),1246);
  assert.equal(defaultV3Release.readinessStatus(),'ready');
  assert.deepEqual(defaultV3Release.bootDiagnostics(),[]);
  assert.equal(Object.isFrozen(defaultV3Release.bootDiagnostics()),true);
@@ -233,4 +235,201 @@ test('GET /api/health exposes v3Release readiness without invoking executorFacto
   assert.equal(body.v3Release,expected);
  }
  assert.equal(executorCalls,0,'GET /api/health must never trigger executorFactory');
+});
+
+test('MDC-LEVELC/2 derived_fallback matrix (NC-01..NC-09, NC-11) and 4-key capability gate',()=>{
+ const LEVELC2_KEYS=[
+  'MDC-LEVELC/2#OD-SUP-FALLBACK-01',
+  'MDC-LEVELC/2#OD-SUP-FALLBACK-PEER-01',
+  'MDC-LEVELC/2#OD-SUP-FALLBACK-CLEANROOM-01',
+  'MDC-LEVELC/2#OD-SUP-FALLBACK-NEGCTRL-01'
+ ];
+ const capability=loadPublishedDomainAuthority(root,Date.now(),V3_DOMAIN_AUTHORITY_BASE,V3_DOMAIN_AUTHORITY_V2_BASE);
+ const capReport=inspectAuthority(capability);
+ assert.equal(capReport?.adopted,true);
+ const active=activeDecisions(capability);
+ for(const k of LEVELC2_KEYS)assert.equal(active.has(k),true,`expected active MDC-LEVELC/2 key ${k}`);
+ const v1OnlyCapability=loadPublishedDomainAuthority(root,Date.now(),V3_DOMAIN_AUTHORITY_BASE,null);
+ const formDecision=[...active].find(k=>k.startsWith('MDC-D2P3/1#'))??'MDC-LEVELC/2#OD-SUP-FALLBACK-PEER-01';
+ const derivedDecision='MDC-LEVELC/1#OD-SUP-DERIVED-01';
+
+ const findCast=pred=>{
+  for(let year=1985;year<=1995;year+=1)for(let month=1;month<=12;month+=1)for(const day of [1,8,15,22])for(let hour=0;hour<24;hour+=2){
+   const cast=normalizedChartCastOf({day,month,year,hour,gender:1,name:''});
+   if(cast?.chart?.ok&&pred(cast.chart))return cast;
+  }
+  return null;
+ };
+ const sel={starId:'ta_phu',palaceId:'menh'};
+ const presentCast=findCast(ch=>Boolean(ch.palaces.find(p=>p.functionId==='menh')?.stars.some(s=>s.starId==='ta_phu')));
+ const vcdAbsentCast=findCast(ch=>{
+  const p=ch.palaces.find(x=>x.functionId==='menh');
+  return Boolean(p)&&!p.stars.some(s=>s.category==='chinh_tinh')&&!p.stars.some(s=>s.starId==='ta_phu');
+ });
+ assert.ok(presentCast,'need a real chart with ta_phu in menh');
+ assert.ok(vcdAbsentCast,'need a real VCD menh chart without ta_phu');
+
+ const baseContent=(tag,starId='ta_phu',palace='menh')=>({
+  starId,palace,cohostStarIds:[],polarity:'mixed',paragraphs:[`SYN_${tag}`],
+  conditionVi:'SYN điều kiện kiểm thử.',exclusionVi:'SYN không có loại trừ bổ sung.',cautionVi:'SYN lưu ý kiểm thử.',
+  sourceExplanationVi:'SYN giải thích nguồn.',relationNoticeVi:'SYN phạm vi kiểm thử.',attributionVi:'SYN Nguồn giả lập.',
+  sourceDisclosureVi:'SYN công bố nguồn.'
+ });
+ const expUnit1='P2:ta_phu:menh:2',expUnit2='P2:ta_phu:menh:3',drvUnit='P2:ta_phu:menh:1',frmUnit='P3:formation:phu_bat_giap_menh:1';
+ const mkRec=(unitId,tag,{servedUnder,extra={}}={})=>({
+  candidateId:tokenOf(unitId),
+  contentDigest:'a'.repeat(64),
+  publication:'released',
+  provenance:{noteVi:'SYN nguồn kiểm thử'},
+  ...(servedUnder?{servedUnder:{decisions:servedUnder}}:{}),
+  publicContent:{...baseContent(tag),...extra}
+ });
+ const exp1=mkRec(expUnit1,'EXPLICIT_1');
+ const exp2=mkRec(expUnit2,'EXPLICIT_2');
+ const drv=mkRec(drvUnit,'DERIVED_1',{servedUnder:[derivedDecision]});
+ const frm=mkRec(frmUnit,'FORMATION_PEER',{servedUnder:[formDecision],extra:{formationName:'Phụ Bật Giáp Mệnh',cohostStarIds:['huu_bat']}});
+ const lifted=(unitId,decisions,report=capReport,extra={})=>({
+  unitId,result:'APPLIES_UNDER_CONVENTION',conventions:[],
+  domainContracts:{authorityMode:report.mode,adopted:true,simulated:false,lifted:true,flags:[],reasons:[],decisions:[...decisions]},
+  ...extra
+ });
+ const formLifted=lifted(frmUnit,[formDecision],capReport,{formationAttachment:{matchedAnchor:'menh',peerPolicy:{precedence:'NONE',netting:false,suppression:false,polarityRead:false}}});
+ const runWith=(records,resultsMap,{cap=capability,cast=presentCast,certainty='COMPUTED',onEval=null}={})=>{
+  const r=createV3Interpreter(records,{root,capability:cap,executorFactory:()=>(chart,unitId)=>{
+   onEval?.(unitId);
+   const res=resultsMap[unitId];
+   if(typeof res==='function')return res(unitId);
+   return res??null;
+  }});
+  return r.interpretCastIdentified(cast,certainty,sel);
+ };
+ const cfDna=unitId=>({unitId,result:'DOES_NOT_APPLY',conventions:[]});
+ const cfExc=unitId=>({unitId,result:'EXCLUDED',conventions:[]});
+ const cfApp=unitId=>({unitId,result:'APPLIES',conventions:[]});
+
+ // NC-01 (Happy path): all explicit results convention-free DOES_NOT_APPLY => derived_fallback served.
+ {
+  const evalOrder=[];
+  const {response:out,served,undetermined,traceStatus}=runWith([drv,exp1,exp2],{
+   [expUnit1]:cfDna(expUnit1),[expUnit2]:cfDna(expUnit2),[drvUnit]:lifted(drvUnit,[derivedDecision])
+  },{onEval:id=>evalOrder.push(id)});
+  assert.equal(out.availability,'released');
+  assert.equal(out.undetermined,false);
+  assert.equal(out.interpretations.length,1);
+  assert.equal(out.interpretations[0].regime,'derived_fallback');
+  assert.equal(out.interpretations[0].paragraphs[0],'SYN_DERIVED_1');
+  assert.deepEqual(evalOrder,[expUnit1,expUnit2,drvUnit],'explicit records must evaluate before derived_fallback');
+  assert.equal(traceStatus,'COMPLETE');
+  assert.deepEqual(served.map(s=>s.unitId),[drvUnit]);
+  assert.deepEqual(undetermined,[]);
+ }
+ // Gate check: without MDC-LEVELC/2 (V1-only capability), derived_fallback must NOT fire.
+ {
+  const evalOrder=[];
+  const v1Report=inspectAuthority(v1OnlyCapability);
+  const {response:out}=runWith([exp1,drv],{
+   [expUnit1]:cfDna(expUnit1),[drvUnit]:lifted(drvUnit,[derivedDecision],v1Report)
+  },{cap:v1OnlyCapability,onEval:id=>evalOrder.push(id)});
+  assert.equal(out.availability,'no_applicable');
+  assert.deepEqual(evalOrder,[expUnit1]);
+ }
+ // NC-02 (Mixed DOES_NOT_APPLY + APPLIES / lifted APPLIES_UNDER_CONVENTION): explicit only, no fallback.
+ {
+  const evalOrder=[];
+  const {response:out}=runWith([exp1,exp2,drv],{
+   [expUnit1]:cfDna(expUnit1),[expUnit2]:cfApp(expUnit2),[drvUnit]:lifted(drvUnit,[derivedDecision])
+  },{onEval:id=>evalOrder.push(id)});
+  assert.equal(out.availability,'released');
+  assert.equal(out.undetermined,false);
+  assert.deepEqual(out.interpretations.map(i=>i.paragraphs[0]),['SYN_EXPLICIT_2']);
+  assert.equal(out.interpretations[0].regime,undefined);
+  assert.deepEqual(evalOrder,[expUnit1,expUnit2]);
+
+  const liftedExpDecision=[...active][0];
+  const exp2Lifted=mkRec(expUnit2,'EXPLICIT_2_LIFTED',{servedUnder:[liftedExpDecision]});
+  const liftedRes=runWith([exp1,exp2Lifted,drv],{
+   [expUnit1]:cfDna(expUnit1),[expUnit2]:lifted(expUnit2,[liftedExpDecision]),[drvUnit]:lifted(drvUnit,[derivedDecision])
+  }).response;
+  assert.equal(liftedRes.availability,'released');
+  assert.deepEqual(liftedRes.interpretations.map(i=>i.paragraphs[0]),['SYN_EXPLICIT_2_LIFTED']);
+ }
+ // NC-03 (EXCLUDED convention-free, alone or mixed with DOES_NOT_APPLY): never triggers fallback, no_applicable.
+ for(const [recs,map] of [
+  [[exp1,drv],{[expUnit1]:cfExc(expUnit1),[drvUnit]:lifted(drvUnit,[derivedDecision])}],
+  [[exp1,exp2,drv],{[expUnit1]:cfDna(expUnit1),[expUnit2]:cfExc(expUnit2),[drvUnit]:lifted(drvUnit,[derivedDecision])}]
+ ]){
+  const evalOrder=[];
+  const {response:out}=runWith(recs,map,{onEval:id=>evalOrder.push(id)});
+  assert.equal(out.availability,'no_applicable');
+  assert.equal(out.undetermined,false);
+  assert.equal(evalOrder.includes(drvUnit),false);
+ }
+ // NC-04 (undetermined — non-empty conventions): never triggers fallback, not_evaluable.
+ for(const badNeg of [{result:'DOES_NOT_APPLY',conventions:['EX-1']},{result:'EXCLUDED',conventions:['EX-1']}]){
+  const evalOrder=[];
+  const {response:out}=runWith([exp1,exp2,drv],{
+   [expUnit1]:cfDna(expUnit1),[expUnit2]:{unitId:expUnit2,...badNeg},[drvUnit]:lifted(drvUnit,[derivedDecision])
+  },{onEval:id=>evalOrder.push(id)});
+  assert.equal(out.availability,'not_evaluable');
+  assert.equal(evalOrder.includes(drvUnit),false);
+ }
+ // NC-05 (undetermined — executor null, wrong unitId, or throw): never triggers fallback, not_evaluable.
+ for(const badExec of [null,{unitId:'P2:wrong:menh:9',result:'DOES_NOT_APPLY',conventions:[]},()=>{throw Error('boom');}]){
+  const evalOrder=[];
+  const {response:out}=runWith([exp1,drv],{
+   [expUnit1]:badExec,[drvUnit]:lifted(drvUnit,[derivedDecision])
+  },{onEval:id=>evalOrder.push(id)});
+  assert.equal(out.availability,'not_evaluable');
+  assert.equal(evalOrder.includes(drvUnit),false);
+ }
+ // NC-06 (CONTESTED / UNRESOLVED / NOT_EVALUABLE): never triggers fallback, not_evaluable.
+ for(const st of ['CONTESTED','UNRESOLVED','NOT_EVALUABLE']){
+  const evalOrder=[];
+  const {response:out}=runWith([exp1,drv],{
+   [expUnit1]:{unitId:expUnit1,result:st,conventions:[]},[drvUnit]:lifted(drvUnit,[derivedDecision])
+  },{onEval:id=>evalOrder.push(id)});
+  assert.equal(out.availability,'not_evaluable');
+  assert.equal(evalOrder.includes(drvUnit),false);
+ }
+ // NC-07 (not_evaluable calendar / invalid chart): never triggers fallback.
+ {
+  let evals=0;
+  const r1=runWith([exp1,drv],{[expUnit1]:cfDna(expUnit1),[drvUnit]:lifted(drvUnit,[derivedDecision])},{certainty:'UNCERTAIN',onEval:()=>{evals+=1;}}).response;
+  const r2=runWith([exp1,drv],{[expUnit1]:cfDna(expUnit1),[drvUnit]:lifted(drvUnit,[derivedDecision])},{cast:{chart:{ok:false,palaces:[]}},onEval:()=>{evals+=1;}}).response;
+  assert.equal(r1.availability,'not_evaluable');
+  assert.equal(r2.availability,'not_evaluable');
+  assert.equal(evals,0);
+ }
+ // NC-08 (formation_peer coexistence — F-06): both derived_fallback and formation_peer served in artifact order.
+ {
+  const {response:out,served,traceStatus}=runWith([frm,exp1,drv],{
+   [expUnit1]:cfDna(expUnit1),[drvUnit]:lifted(drvUnit,[derivedDecision]),[frmUnit]:formLifted
+  });
+  assert.equal(out.availability,'released');
+  assert.equal(out.undetermined,false);
+  assert.deepEqual(out.interpretations.map(i=>i.regime),['formation_peer','derived_fallback']);
+  assert.equal(traceStatus,'COMPLETE');
+  assert.deepEqual(served.map(s=>s.unitId),[frmUnit,drvUnit]);
+ }
+ // NC-09 (formation_peer alone with 0 explicit records): emits derived_rule (NOT derived_fallback) + formation_peer.
+ {
+  const {response:out,served,traceStatus}=runWith([drv,frm],{
+   [drvUnit]:lifted(drvUnit,[derivedDecision]),[frmUnit]:formLifted
+  });
+  assert.equal(out.availability,'released');
+  assert.equal(out.undetermined,false);
+  assert.deepEqual(out.interpretations.map(i=>i.regime),['derived_rule','formation_peer']);
+  assert.equal(traceStatus,'COMPLETE');
+  assert.deepEqual(served.map(s=>s.unitId),[drvUnit,frmUnit]);
+ }
+ // NC-11 (VCD menh absent anchor star): only formation_peer eligible; derived_fallback never fires.
+ {
+  const evalOrder=[];
+  const {response:out}=runWith([exp1,drv,frm],{
+   [expUnit1]:cfDna(expUnit1),[drvUnit]:lifted(drvUnit,[derivedDecision]),[frmUnit]:formLifted
+  },{cast:vcdAbsentCast,onEval:id=>evalOrder.push(id)});
+  assert.equal(out.availability,'released');
+  assert.deepEqual(out.interpretations.map(i=>i.regime),['formation_peer']);
+  assert.deepEqual(evalOrder,[frmUnit]);
+ }
 });

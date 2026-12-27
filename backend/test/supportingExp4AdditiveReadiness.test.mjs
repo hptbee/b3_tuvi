@@ -82,20 +82,20 @@ test('EXP-4 preserves frozen EXP23 pins, live v3-release 0-delta, and INERT/WITH
     root: REPO_ROOT,
     v3Text,
     ledText,
-    baselineMetrics: { v3TotalRegistered: 1255, v3Released: 1236, v3Withheld: 19 },
+    baselineMetrics: { v3TotalRegistered: 1255, v3Released: 1246, v3Withheld: 9 },
     isDefaultLiveRead: true
   });
   const v3Rel = integrity.v3;
   const exp4Tokens = new Set(packet.candidates.map((c) => c.recordId.split('.').at(-1)));
   assert.equal(exp4Tokens.size, 3, 'EXP4 packet must contain 3 distinct unprefixed candidate tokens');
-  let matchedWithheld = 0;
+  let matchedReleased = 0;
   for (const cand of v3Rel.candidates) {
     if (exp4Tokens.has(cand.candidateId)) {
-      assert.equal(cand.publication, 'withheld', `EXP4 candidate ${cand.candidateId} must remain WITHHELD`);
-      matchedWithheld += 1;
+      assert.equal(cand.publication, 'released', `EXP4 candidate ${cand.candidateId} must be RELEASED after Stage 1B`);
+      matchedReleased += 1;
     }
   }
-  assert.equal(matchedWithheld, 3, 'all 3 EXP4 candidates must be present and WITHHELD in v3-release.v1.json');
+  assert.equal(matchedReleased, 3, 'all 3 EXP4 candidates must be present and RELEASED in v3-release.v1.json');
 });
 
 test('EXP-4 additive preparation compiles cleanly without colliding with EXP23 family lookup', () => {
@@ -227,7 +227,7 @@ test('EXP-4 predicates evaluate real ENGINE_CAST positive, negative, near-miss, 
   }
 });
 
-test('EXP-4 respects explicit_rule > derived_rule fallback while keeping live :1 derived serving untouched', () => {
+test('EXP-4 respects explicit_rule > derived_fallback precedence on live Stage-1B runtime', () => {
   const prepared = deriveExp4PreparedRecords(REPO_ROOT);
   const v3Rel = readJson('backend/src/knowledge/v3Release/v3-release.v1.json');
   const derivedRecords = ['P2:huu_bat:menh:1', 'P2:ta_phu:no_boc:1'].map((uid) => {
@@ -242,23 +242,31 @@ test('EXP-4 respects explicit_rule > derived_rule fallback while keeping live :1
     };
   });
 
-  // 1. Live runtime still serves :1 derived_rule while EXP-4 is WITHHELD
+  // 1. Live runtime now serves promoted EXP-4 explicit units on positive witnesses and suppresses :1.
   assert.equal(defaultV3Release.warm(), true);
   const liveHuuBat = defaultV3Release.interpretIdentified(
     { day: 20, month: 11, year: 1971, hour: 20, gender: 1 },
     { starId: 'huu_bat', palaceId: 'menh' }
   );
   assert.equal(liveHuuBat.response.availability, 'released');
-  assert.ok(liveHuuBat.served.some((s) => s.unitId === 'P2:huu_bat:menh:1'));
-  assert.equal(liveHuuBat.served.some((s) => EXP4_UNIT_IDS.includes(s.unitId)), false);
+  assert.deepEqual(liveHuuBat.served.map((s) => s.unitId), ['P2:huu_bat:menh:2', 'P2:huu_bat:menh:3']);
+  assert.equal(liveHuuBat.served.some((s) => s.unitId === 'P2:huu_bat:menh:1'), false);
+
+  const liveHuuBatLimb2 = defaultV3Release.interpretIdentified(
+    { day: 8, month: 3, year: 1970, hour: 12, gender: 1 },
+    { starId: 'huu_bat', palaceId: 'menh' }
+  );
+  assert.equal(liveHuuBatLimb2.response.availability, 'released');
+  assert.ok(liveHuuBatLimb2.served.some((s) => s.unitId === 'P2:huu_bat:menh:3'));
+  assert.equal(liveHuuBatLimb2.served.some((s) => s.unitId === 'P2:huu_bat:menh:1'), false);
 
   const liveTaPhu = defaultV3Release.interpretIdentified(
     { day: 2, month: 1, year: 1970, hour: 6, gender: 1 },
     { starId: 'ta_phu', palaceId: 'no_boc' }
   );
   assert.equal(liveTaPhu.response.availability, 'released');
-  assert.ok(liveTaPhu.served.some((s) => s.unitId === 'P2:ta_phu:no_boc:1'));
-  assert.equal(liveTaPhu.served.some((s) => EXP4_UNIT_IDS.includes(s.unitId)), false);
+  assert.deepEqual(liveTaPhu.served.map((s) => s.unitId), ['P2:ta_phu:no_boc:2']);
+  assert.equal(liveTaPhu.served.some((s) => s.unitId === 'P2:ta_phu:no_boc:1'), false);
 
   // 2. Fallback helper: WITHHELD preserves :1; simulated release supersedes :1
   for (const [sel, exp4Ids, derivedId] of [

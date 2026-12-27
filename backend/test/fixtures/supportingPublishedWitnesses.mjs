@@ -67,6 +67,10 @@ export const explicitS004SupportingInputs = Object.freeze([
     ['P2:huu_bat:tai_bach:2', birth(25, 5, 1988, 12, 1)],
     ['P2:van_khuc:quan_loc:1', birth(13, 2, 1970, 2, 1)],
     ['P2:van_khuc:quan_loc:2', birth(25, 9, 1984, 22, 1)],
+    // W11-3 Stage 1B EXP-4 explicit supporting-star promotion:
+    ['P2:huu_bat:menh:2', birth(20, 11, 1971, 20, 1)],
+    ['P2:huu_bat:menh:3', birth(8, 3, 1970, 12, 1)],
+    ['P2:ta_phu:no_boc:2', birth(2, 1, 1970, 6, 1)],
 ]);
 
 export function supportingPublishedWitnesses(artifact, wave9) {

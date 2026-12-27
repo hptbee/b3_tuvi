@@ -332,6 +332,29 @@ test('committed runtime: every AUTHORITY_V2-cited released record is served exac
         }
         assert.ok(servedPos >= 1, `${uid} served on at least one r2 positive witness`);
     }
+    // W11-3 Stage 1B EXP-4 explicit supporting-star units: positive witnesses live in exp4-review-packet.v1.json.
+    const exp4Packet = JSON.parse(fs.readFileSync(new URL('../../docs/engineering/release-preparation/supporting-toan-thu-explicit-exp4-context-1/exp4-review-packet.v1.json', import.meta.url), 'utf8'));
+    for (const cand of exp4Packet.candidates) {
+        const uid = cand.unitId;
+        const row = releasedRows.find(c => c.candidateId === tokenOf(uid));
+        assert.ok(row, `${uid} released`);
+        const [, starId, palaceId] = uid.split(':');
+        const selection = {starId, palaceId};
+        let servedPos = 0;
+        for (const [label, w] of Object.entries(cand.witnesses)) {
+            const input = {...w.birth, name: ''};
+            // P2:ta_phu:no_boc:2 positiveKy carries maskedUnresolved reason OPPOSITE_ONLY in domainContracts.reasons,
+            // so servedUnderDecision intentionally fails closed (undetermined / not_evaluable).
+            const isMaskedReasonHold = uid === 'P2:ta_phu:no_boc:2' && label === 'positiveKy';
+            const expectServed = w.expectedDecision === 'APPLIES_UNDER_CONVENTION' && !isMaskedReasonHold;
+            const gotOn = on.interpret(input, selection).interpretations.filter(i => i.paragraphs[0] === row.publicContent.paragraphs[0]);
+            const gotOff = laneOff.interpret(input, selection).interpretations.filter(i => i.paragraphs[0] === row.publicContent.paragraphs[0]);
+            assert.equal(gotOn.length, expectServed ? 1 : 0, `${uid} ${label} (${w.expectedDecision}) on committed runtime`);
+            assert.equal(gotOff.length, 0, `${uid} ${label} must not serve with v2 lane off`);
+            if (expectServed) servedPos += 1;
+        }
+        assert.ok(servedPos >= 1, `${uid} served on at least one EXP-4 positive witness`);
+    }
     console.log(`AUTHORITY_V2-cited records served on the committed runtime: ${ids.length} units, ${positives} APPLIES witnesses served, ${negatives} non-APPLIES witnesses not served`);
 });
 
@@ -408,12 +431,46 @@ test('v3Runtime canonical cell precedence & regime=derived_rule: explicit_rule s
         },
     };
 
-    // 1. Mixed cell (explicit_rule + derived_rule): APPLIES, DOES_NOT_APPLY, EXCLUDED, and UNRESOLVED on explicit_rule all suppress derived_rule
+    // 1a. Historical MDC-LEVELC/1 negative control: APPLIES, DOES_NOT_APPLY, EXCLUDED, and UNRESOLVED all suppress derived_rule
+    const v1OnlyCap = {
+        ...capability,
+        hasDecision: (key) => (typeof key === 'string' && key.startsWith('MDC-LEVELC/2#') ? false : capability.hasDecision(key)),
+        activeDecisions: [...(capability.activeDecisions ?? [])].filter((key) => !String(key).startsWith('MDC-LEVELC/2#')),
+    };
     for (const [explicitResult, expectedAvailability, expectedParagraphs] of [
         ['APPLIES', 'released', ['SYN_EXPLICIT_RULE_PARAGRAPH']],
         ['DOES_NOT_APPLY', 'no_applicable', []],
         ['EXCLUDED', 'no_applicable', []],
         ['UNRESOLVED', 'not_evaluable', []],
+    ]) {
+        let derivedEvaluated = false;
+        const interp = createV3Interpreter([explicitRecord, derivedRecord], {
+            root,
+            capability: v1OnlyCap,
+            executorFactory: () => (_c, uid) => {
+                if (uid === derivedUnitId) {
+                    derivedEvaluated = true;
+                    return liftedDerivedRow;
+                }
+                return {unitId: explicitUnitId, result: explicitResult, conventions: []};
+            },
+        });
+        const res = interp.interpret(birth, {starId: 'vu_khuc', palaceId: 'tat_ach'});
+        assert.equal(derivedEvaluated, false, `derived_rule must not evaluate under MDC-LEVELC/1 when explicit_rule exists (${explicitResult})`);
+        assert.equal(res.availability, expectedAvailability);
+        assert.deepEqual(res.interpretations.map(x => x.paragraphs[0]), expectedParagraphs);
+        if (res.interpretations.length === 1) {
+            assert.equal(Object.keys(res.interpretations[0]).length, 14);
+            assert.equal(Object.hasOwn(res.interpretations[0], 'regime'), false);
+        }
+    }
+
+    // 1b. Active MDC-LEVELC/2 mixed cell: APPLIES, EXCLUDED, and UNRESOLVED suppress derived fallback; convention-free DOES_NOT_APPLY serves derived_fallback
+    for (const [explicitResult, expectDerivedEval, expectedAvailability, expectedParagraphs, expectedRegime] of [
+        ['APPLIES', false, 'released', ['SYN_EXPLICIT_RULE_PARAGRAPH'], undefined],
+        ['DOES_NOT_APPLY', true, 'released', ['SYN_DERIVED_RULE_PARAGRAPH'], 'derived_fallback'],
+        ['EXCLUDED', false, 'no_applicable', [], undefined],
+        ['UNRESOLVED', false, 'not_evaluable', [], undefined],
     ]) {
         let derivedEvaluated = false;
         const interp = createV3Interpreter([explicitRecord, derivedRecord], {
@@ -428,12 +485,12 @@ test('v3Runtime canonical cell precedence & regime=derived_rule: explicit_rule s
             },
         });
         const res = interp.interpret(birth, {starId: 'vu_khuc', palaceId: 'tat_ach'});
-        assert.equal(derivedEvaluated, false, `derived_rule must not evaluate when explicit_rule exists (${explicitResult})`);
+        assert.equal(derivedEvaluated, expectDerivedEval, `MDC-LEVELC/2 derivedEvaluated mismatch for (${explicitResult})`);
         assert.equal(res.availability, expectedAvailability);
         assert.deepEqual(res.interpretations.map(x => x.paragraphs[0]), expectedParagraphs);
         if (res.interpretations.length === 1) {
-            assert.equal(Object.keys(res.interpretations[0]).length, 14);
-            assert.equal(Object.hasOwn(res.interpretations[0], 'regime'), false);
+            assert.equal(res.interpretations[0].regime, expectedRegime);
+            assert.equal(Object.keys(res.interpretations[0]).length, expectedRegime ? 15 : 14);
         }
     }
 

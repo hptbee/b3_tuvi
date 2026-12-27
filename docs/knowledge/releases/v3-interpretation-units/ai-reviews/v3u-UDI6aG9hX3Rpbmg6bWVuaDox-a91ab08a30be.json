@@ -1,0 +1,67 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6aG9hX3Rpbmg6bWVuaDox",
+  "reviewedDigest": "a91ab08a30be73389909cebd98aa73420eda260a8a7ca0a3cffb3d998ad63847",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T07:44:41Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Substitutes ungrounded folklore traits (nóng nảy, bộc phát, phát đạt nhanh võ nghiệp) omitting cited hoa_tinh attributes (không tốt ở cung nào, cứng mạnh, thương tích thân thể)."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Widens conjunctive \"cùng độ Tham Lang ở Miếu/Vượng\" to disjunction \"đắc thế miếu hoặc hội Tham Lang, cát tinh\", and conditionVi omits stem/sex counting direction."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Softens unconditional hung baseline behind \"khi hãm hoặc gặp sát\" (OD-INTERP-01/02)."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Asserts folklore character/career traits beyond clean-room whitelist."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:hoa_tinh:menh:1: mechanical gates pass, but paragraphs[1] substitutes folklore traits, distorts conjunctive Tham Lang condition, and omits stem/sex counting direction.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://fb66f24b-af88-48fc-a951-f156f60f3281 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=1c9ddaa11064d812e15647c3f919826e68bc66354e77a1bf3b72e8c77da8ebb2; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -102,7 +102,7 @@ function PrintV3Readings({ resource, calendarUncertain }) {
                         <h4>
                             {isFormation
                                 ? `Cách cục · ${c.formationName} — ${polarityLabel}${lifecycle ? ` · Trạng thái: ${lifecycle.label}` : ''}`
-                                : `${starLabel} tại cung ${section.palaceLabel} — ${polarityLabel}${c.regime === 'derived_rule' ? ' · Diễn giải suy dẫn có kiểm soát' : ''}`}
+                                : `${starLabel} tại cung ${section.palaceLabel} — ${polarityLabel}${c.regime === 'derived_rule' ? ' · Diễn giải suy dẫn có kiểm soát' : c.regime === 'derived_fallback' ? ' · Diễn giải suy dẫn bổ sung có kiểm soát' : ''}`}
                         </h4>
                         {lifecycle?.heldAxes?.length > 0 && <p>{lifecycle.heldAxes.map(ax => ax.shortPillVi).join(' · ')}</p>}
                         {cohosts.length > 0 && <p>Sao nêu trong điều kiện: {cohosts.join(', ')}.</p>}

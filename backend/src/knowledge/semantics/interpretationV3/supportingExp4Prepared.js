@@ -95,7 +95,11 @@ const PUBLIC_MARKUP_CONTROL = /[<>`]|\*\*|\]\(|[\p{Cf}\u2028\u2029\p{Cc}]/u;
 const PRIVATE_PUBLIC_TEXT = /(?:(?:P[1-7]:|P2M3:|P2S:|M3:|P3-[IF]-|P5-[CG]-|FD-P3-[A-Z0-9-]+|FD-V[0-9]+|W3-PURE-|RF-P1-|P3C-[A-Z0-9-]+|combo_[0-9]+|definitionDigestV1|passageDigest|REL-R-|CSI-(?:v[0-9]*|D-)[A-Za-z0-9_-]*|CLM-[A-Za-z0-9_.-]+|DE-P[0-9]+-[0-9]+|B3-[A-Z]+-v[0-9]+-[0-9]+|MDC-(?!(?:P2SETS|D3|P2BR)\/1(?![A-Za-z0-9_/#-]|[.:][0-9A-Za-z]))[A-Z0-9-]+\/[0-9]+|v3u-)|\bai-reviews\b|\bfile:|\b(?:backend|frontend|scripts|docs|src|test|tests|deploy|node_modules)[\\/]|(?:^|[\s("'“‘[{=:;])(?:\.(?:b3|git|github|agents|cursor)[\\/]|\.{1,2}[\\/]|~[\\/]|[A-Za-z]:[\\/]|[\\/]{1,2})[^\s"'“”‘’<>]+)/iu;
 const PUBLIC_RIGHTS_WORDING = /quyền sử dụng|bản quyền|quyền tác giả|giấy phép|\b(?:rights?|copyright|licen[cs]e)\b/iu;
 const ADVERSE_TRINE_STARS = new Set(['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep']);
-const DERIVED_DECISION_KEYS = new Set(['MDC-LEVELC/1#OD-SUP-DERIVED-01', 'MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01']);
+const DERIVED_DECISION_KEYS = new Set([
+  'MDC-LEVELC/1#OD-SUP-DERIVED-01',
+  'MDC-LEVELC/2#OD-SUP-FALLBACK-01',
+  'MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01'
+]);
 
 const semanticUnit = (u) =>
   Object.fromEntries(Object.entries(u).filter(([k]) => !['expected', 'witnesses', 'coverage'].includes(k)));

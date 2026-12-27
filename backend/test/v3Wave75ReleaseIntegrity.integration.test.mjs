@@ -88,42 +88,11 @@ const ALLOWED_DISCLOSURES = Object.freeze([
 const EXPECTED_HELD_UNITS = Object.freeze([
     'M3:menh:thai_duong:02a',
     'M3:menh:that_sat:02',
-    'P2:da_la:tu_tuc:1',
-    'P2:dia_khong:menh:1',
-    'P2:hoa_tinh:huynh_de:1',
-    'P2:hoa_tinh:menh:1',
-    'P2:hoa_tinh:no_boc:1',
-    'P2:hoa_tinh:quan_loc:1',
-    'P2:hoa_tinh:tai_bach:1',
-    'P2:hoa_tinh:tu_tuc:1',
-    'P2:huu_bat:phu_the:1',
-    'P2:kinh_duong:menh:1',
-    'P2:kinh_duong:phu_mau:1',
-    'P2:kinh_duong:tu_tuc:1',
+    // 5 overlapping Level-C cards remain honestly fail-closed under MDC-LEVELC/2 (explicit sibling undetermined/covering):
     'P2:linh_tinh:dien_trach:1',
-    'P2:linh_tinh:huynh_de:1',
-    'P2:linh_tinh:menh:1',
-    'P2:linh_tinh:no_boc:1',
-    'P2:linh_tinh:quan_loc:1',
-    'P2:linh_tinh:tu_tuc:1',
-    'P2:loc_ton:huynh_de:1',
-    'P2:loc_ton:menh:1',
     'P2:ta_phu:menh:1',
-    'P2:ta_phu:phu_the:1',
-    'P2:ta_phu:phuc_duc:1',
     'P2:ta_phu:quan_loc:1',
-    'P2:ta_phu:tu_tuc:1',
-    'P2:van_khuc:dien_trach:1',
     'P2:van_khuc:menh:1',
-    'P2:van_khuc:phu_the:1',
-    'P2:van_khuc:tai_bach:1',
-    'P2:van_khuc:tat_ach:1',
-    'P2:van_khuc:tu_tuc:1',
-    'P2:van_xuong:no_boc:1',
-    'P2:van_xuong:phu_mau:1',
-    'P2:van_xuong:phu_the:1',
-    'P2:van_xuong:quan_loc:1',
-    'P2:van_xuong:tai_bach:1',
     'P2:van_xuong:tu_tuc:1',
     'P2M3:pha_quan:menh:25',
     'P2M3:pha_quan:menh:26',
@@ -142,6 +111,38 @@ function collectSeedInputs() {
     for (const c of m2VuKhucCases) addInput(c?.input);
     const wave9 = readJson('docs/engineering/release-preparation/supporting-wave9-supctx-evidence/wave9-supctx-evidence.v1.json');
     for (const witness of supportingPublishedWitnesses(artifact, wave9).values()) addInput(witness);
+    // Deterministic W11-3 MDC-LEVELC/2 derived_fallback witnesses for the 33 newly reachable overlapping Level-C cards:
+    for (const fallbackInput of [
+        { day: 15, month: 3, year: 1972, hour: 4, gender: -1 },
+        { day: 15, month: 11, year: 1970, hour: 0, gender: 1 },
+        { day: 15, month: 2, year: 1970, hour: 2, gender: -1 },
+        { day: 15, month: 8, year: 1974, hour: 6, gender: 1 },
+        { day: 15, month: 8, year: 1970, hour: 0, gender: -1 },
+        { day: 15, month: 9, year: 1970, hour: 0, gender: -1 },
+        { day: 15, month: 5, year: 1970, hour: 4, gender: -1 },
+        { day: 15, month: 4, year: 1970, hour: 4, gender: -1 },
+        { day: 15, month: 1, year: 1970, hour: 4, gender: -1 },
+        { day: 15, month: 1, year: 1970, hour: 0, gender: -1 },
+        { day: 15, month: 1, year: 1970, hour: 12, gender: -1 },
+        { day: 15, month: 1, year: 1970, hour: 14, gender: 1 },
+        { day: 15, month: 4, year: 1970, hour: 6, gender: 1 },
+        { day: 15, month: 3, year: 1970, hour: 0, gender: 1 },
+        { day: 15, month: 10, year: 1970, hour: 12, gender: 1 },
+        { day: 15, month: 11, year: 1970, hour: 12, gender: 1 },
+        { day: 15, month: 1, year: 1970, hour: 8, gender: -1 },
+        { day: 15, month: 1, year: 1976, hour: 6, gender: -1 },
+        { day: 15, month: 1, year: 1970, hour: 16, gender: -1 },
+        { day: 15, month: 2, year: 1970, hour: 0, gender: 1 },
+        { day: 15, month: 3, year: 1970, hour: 2, gender: -1 },
+        { day: 15, month: 2, year: 1970, hour: 8, gender: 1 },
+        { day: 15, month: 4, year: 1970, hour: 8, gender: -1 },
+        { day: 15, month: 3, year: 1970, hour: 8, gender: 1 },
+        { day: 15, month: 5, year: 1970, hour: 0, gender: -1 },
+        { day: 15, month: 9, year: 1970, hour: 0, gender: -1 },
+        { day: 15, month: 12, year: 1970, hour: 0, gender: -1 },
+        { day: 15, month: 6, year: 1970, hour: 0, gender: 1 },
+        { day: 15, month: 2, year: 1970, hour: 2, gender: -1 },
+    ]) addInput(fallbackInput);
     const httpCasesSrc = fs.readFileSync(ROOT + 'frontend/src/components/ChartReadings.http.integration.test.jsx', 'utf8');
     for (const match of httpCasesSrc.matchAll(/birth\((\d+),(\d+),(\d+),(\d+),(-?1)\)/g)) {
         addInput({
@@ -406,12 +407,12 @@ test('createV3Interpreter.warm() is idempotent, lazy-free, and fails closed once
     }
 });
 
-test('full 1243/1243 released V3 units serve on real ENGINE_CAST charts (withheld 12/12 unserved; 0/12 WITHHELD served)', () => {
+test('full 1246/1246 released V3 units serve on real ENGINE_CAST charts (withheld 9/9 unserved; 0/9 WITHHELD served)', () => {
     assert.equal(defaultV3Release.warm(), true);
     assert.equal(defaultV3Release.warm(), true);
-    assert.equal(defaultV3Release.releasedCount(), 1243);
-    assert.equal(releasedCandidates.length, 1243);
-    assert.equal(withheldCandidates.length, 12);
+    assert.equal(defaultV3Release.releasedCount(), 1246);
+    assert.equal(releasedCandidates.length, 1246);
+    assert.equal(withheldCandidates.length, 9);
 
     const withheldUnitIds = new Set(withheldCandidates.map((c) => unitIdOf(c.candidateId)));
     const expectedHeldSet = new Set(EXPECTED_HELD_UNITS);
@@ -489,7 +490,7 @@ test('full 1243/1243 released V3 units serve on real ENGINE_CAST charts (withhel
         .map((c) => unitIdOf(c.candidateId))
         .filter((id) => !servedUnits.has(id))
         .sort();
-    assert.equal(servedUnits.size, 1200, `expected 1200 served units; missing ${remainingOutsideHeld().join(', ')}`);
+    assert.equal(servedUnits.size, 1235, `expected 1235 served units; missing ${remainingOutsideHeld().join(', ')}`);
     assert.deepEqual(unservedReleased, [...EXPECTED_HELD_UNITS]);
 
     // Verify Rule-E CONTESTED OD-PP-1 r2 Phá Quân × Mệnh units (:25..:28) evaluate honestly in undetermined (0 served) on canonical witnesses

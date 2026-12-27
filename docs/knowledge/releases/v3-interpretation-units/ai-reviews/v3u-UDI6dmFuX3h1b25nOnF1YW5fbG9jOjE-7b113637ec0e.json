@@ -1,0 +1,67 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dmFuX3h1b25nOnF1YW5fbG9jOjE",
+  "reviewedDigest": "7b113637ec0e0090f63c6cdfbce975c4f2bef26049ebf3d140c1f7657b972708",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T07:46:52Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Falsely claims Ming and Qing brightness tables differ (source states \"Bảng độ sáng đời Thanh và đời Minh như nhau\") and adds unattested \"lễ nghĩa\"."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Gates unconditional core literary attributes on \"khi sáng hoặc hội cát\"."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Omits explicit unfavourable illness reading (đất hãm đơn độc gặp sát tinh thì mang bệnh tật)."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Misstates Văn Xương source dispute as Ming-vs-Qing instead of brightness tables vs verse/prose."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:van_xuong:quan_loc:1: mechanical gates pass, but sourceExplanationVi contradicts van_xuong release by claiming Ming and Qing brightness tables differ.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://6db78a7c-c524-4da7-aa7e-818212b4f442 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=b52e50c1d161c438c6606f61ca1a876d0d06125479ec1cb5119a530051f59392; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dmFuX2todWM6ZGllbl90cmFjaDox",
+  "reviewedDigest": "020e9082e99a29b528be3038f17acae4bcf287a64946f0941b4db88184dc1902",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T07:48:53Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Introduces ungrounded \"sát kỵ\" (Tứ Hóa excluded in van_khuc basis) and \"thiếu bền\"."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Turns conjunctive conditions into disjunction, drops đơn thủ Thân/Mệnh, and gates unconditional khoa cử on sáng/hội cát."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Euphemises \"kẻ vô danh, xảo ngôn nịnh bợ\" into \"khéo nói thiếu bền\" and softens yểu chiết / hiểm nạn."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Asserts \"gặp sát kỵ\" and \"thiếu bền\" beyond cited van_khuc record."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:van_khuc:dien_trach:1: mechanical gates pass, but paragraphs[1] adds excluded Tứ Hóa (\"sát kỵ\") and euphemises \"vô danh, xảo ngôn nịnh bợ\" into \"khéo nói thiếu bền\".",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://4fbd2287-35fb-4204-810a-e7d1dfefb7fc (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=af857bd97c8eef385bdc583bef9b7a4baca8fdaee0be92d0fea7fefd62a14608; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -141,11 +141,37 @@ describe('ReleasedV3Readings (contract /2)', () => {
     else expect(screen.queryByText(UNDETERMINED_NOTE)).not.toBeInTheDocument();
   });
 
-  it('renders the controlled-derived Vietnamese badge when regime is derived_rule and classical badge otherwise', () => {
+  it('renders the controlled-derived Vietnamese badge when regime is derived_rule, fallback badge for derived_fallback, and classical badge otherwise', () => {
     const view = render(<ReleasedV3Readings interpretations={[{ ...first(), regime: 'derived_rule' }]} starName="Phá Quân" palaceName="Mệnh" />);
     expect(view.container.querySelector('.released-v3-kind')).toHaveTextContent('· Diễn giải suy dẫn có kiểm soát — chưa có diễn giải sách cổ riêng được phát hành tại cung này');
+    view.rerender(<ReleasedV3Readings interpretations={[{ ...first(), regime: 'derived_fallback' }]} starName="Phá Quân" palaceName="Mệnh" />);
+    expect(view.container.querySelector('.released-v3-kind')).toHaveTextContent('· Diễn giải suy dẫn bổ sung có kiểm soát — điều kiện sách cổ riêng tại cung này không áp dụng trên lá số đang xem');
     view.rerender(<ReleasedV3Readings interpretations={[first()]} starName="Phá Quân" palaceName="Mệnh" />);
     expect(view.container.querySelector('.released-v3-kind')).toHaveTextContent('· Diễn giải theo sách cổ tại cung đang xem');
+  });
+
+  it('NC-10: renders derived_fallback coexisting cleanly alongside formation_peer without suppression or netting', () => {
+    const fallbackItem = { ...first(), starId: 'ta_phu', palace: 'menh', regime: 'derived_fallback', paragraphs: ['SYN_TA_PHU_FALLBACK_COMPLEMENT'] };
+    const peerItem = {
+      ...first(),
+      starId: 'ta_phu',
+      palace: 'menh',
+      cohostStarIds: ['huu_bat'],
+      polarity: 'favourable',
+      formationName: 'Phụ Bật Giáp Mệnh',
+      regime: 'formation_peer',
+      peerPolicy: { precedence: 'NONE', netting: false, suppression: false, polarityRead: false },
+      paragraphs: ['SYN_PHU_BAT_GIAP_MENH_PEER'],
+    };
+    const { container } = render(
+      <ReleasedV3Readings interpretations={[fallbackItem, peerItem]} starName="Tả Phụ" palaceName="Mệnh" />
+    );
+    expect(screen.getByText('SYN_TA_PHU_FALLBACK_COMPLEMENT')).toBeVisible();
+    expect(container.querySelector('.released-v3-reading:not(.released-v3-formation-peer) .released-v3-kind'))
+      .toHaveTextContent('· Diễn giải suy dẫn bổ sung có kiểm soát — điều kiện sách cổ riêng tại cung này không áp dụng trên lá số đang xem');
+    expect(container.querySelector('.released-v3-formation-badge')).toHaveTextContent('Cách cục · Phụ Bật Giáp Mệnh');
+    expect(container.querySelector('.released-v3-formation-peer .released-v3-kind'))
+      .toHaveTextContent('Hiển thị song song cùng đơn tinh — không cộng trừ hay triệt tiêu');
   });
 
   it('resets detail disclosure state when switching stars in ReleasedV3Readings', async () => {

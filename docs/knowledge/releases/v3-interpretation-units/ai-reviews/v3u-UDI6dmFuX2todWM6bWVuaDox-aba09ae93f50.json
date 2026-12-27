@@ -1,0 +1,67 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dmFuX2todWM6bWVuaDox",
+  "reviewedDigest": "aba09ae93f50056fe74e0d3984cb2ae64bd6a335d01a12c4d3d7b7bd507e3c0d",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T07:48:53Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Introduces ungrounded \"sát kỵ\" (Tứ Hóa excluded in van_khuc basis) and \"thiếu bền\"."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Turns conjunctive conditions into disjunction, drops đơn thủ Thân/Mệnh, and gates unconditional khoa cử on sáng/hội cát."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Euphemises \"kẻ vô danh, xảo ngôn nịnh bợ\" into \"khéo nói thiếu bền\" and softens yểu chiết / hiểm nạn."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Asserts \"gặp sát kỵ\" and \"thiếu bền\" beyond cited van_khuc record."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:van_khuc:menh:1: mechanical gates pass, but paragraphs[1] adds excluded Tứ Hóa (\"sát kỵ\") and euphemises \"vô danh, xảo ngôn nịnh bợ\" into \"khéo nói thiếu bền\".",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://4fbd2287-35fb-4204-810a-e7d1dfefb7fc (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=274aee6ca1d2f247a1e92699eab1c1c2c054a3c0a6be72fd32b52d974538b7ad; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
