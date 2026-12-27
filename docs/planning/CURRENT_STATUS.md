@@ -1,5 +1,53 @@
 # Tử Vi current status
 
+## Phase 6C–7B Waves 1a–8 Complete (`27/27 READY` PRs `#1118`–`#1144` MERGED) — 2026-12-27 (`origin/main` `559f8e4d`; `W9` `IN_PROGRESS_PR_PENDING`)
+
+> **Live Canonical State on `origin/main` `559f8e4d526856a90849035ecbdcdee5ab6d3132` *(post PR `#1144` merge, `2026-12-27`; also incorporates PR [`#1115`](https://github.com/hptbee/b3_tuvi/pull/1115) `e83ab9bb` docs sync; `RELEASED` / `RUNTIME_AUTHORIZED` / `SERVED` deltas since `a8d6cc40` = `0` / `0` / `0`; `Scope-005` `54` active keys unchanged at `V3_DOMAIN_AUTHORITY_V2_BASE=fd6c5e1ad851531c5b3273fdcfc70be535bb4759`; `Docker`, `M0`, `M1`, `P6C-T001C`, `P7B-T005` `DEFERRED`)*:**
+> - **Explicit State Separation on `origin/main` `559f8e4d` (verified directly against disk):**
+>   - `v3-release.v1.json` ([`v3-release.v1.json`](../../backend/src/knowledge/v3Release/v3-release.v1.json)): LF SHA-256 **`b4faf5b7a1526a962e28d309c5f506c9c5562db6760fa92a892e602ca77a6b90`**.
+>   - `ai-release-ledger.json` ([`ai-release-ledger.json`](../knowledge/releases/v3-interpretation-units/ai-release-ledger.json)): LF SHA-256 **`f6902ec0b3c2d029bf9e17429b12e7f04882e6cc25c8ce8839f202dd56ac0b43`** (`1,255` entries).
+>   - `REGISTERED`: **`1,255`** V3 units (`14/14` general major, `79/79` general supporting, `168/168` major cells [`160` explicit + `8` derived], `926/926` reachable supporting cells [`124` explicit + `802` active derived], `11` registered `P3:formation:*` units, `92` tracked formations total).
+>   - `RELEASED` & `RUNTIME_AUTHORIZED` *(live on `main`)*: **`1,236`** V3 units (`19` `WITHHELD`, `10` public P3 formations, `54` active `Scope-005` keys = `2` V1 + `52` V2, `0` active `Scope-006` keys).
+>   - `SERVED` *(live-servable on real `ENGINE_CAST` charts)*: **`1,197`** V3 units (`1,236 - 37` explicit-shadowed Level-C derived units `- 2` M3 contract-held units).
+>   - `DEPLOYED`: **`NOT_RUN — Docker / Deployment DEFERRED`** per Owner directive.
+> - **Phase 6C–7B Master Implementation Plan v4 Ledger (`27` `READY` + `8` `CONDITIONAL` + `7` `RESEARCH_REQUIRED` + `2` `DEFERRED` = `44` tasks):**
+>   - **`27/27 READY` — `MERGED` (PRs `#1118`–`#1144`, table below):** All autonomous engineering, verification, memo, and inert-spec tasks across Waves 1a–8 are merged onto `origin/main` `559f8e4d` (note: [`COVERAGE_MATRIX.md`](chinhtinh-campaign/COVERAGE_MATRIX.md), [`ENGINE_CALENDAR_CONVENTIONS.md`](../tuvi/ENGINE_CALENDAR_CONVENTIONS.md), inert [`MDC-LEVELC/2`](adoption/pending/MDC-LEVELC-2/DECISION_CONTRACT_MDC_LEVELC_2.md) + [`CONCISE_COMPLEMENT_TEMPLATE.md`](adoption/pending/MDC-LEVELC-2/CONCISE_COMPLEMENT_TEMPLATE.md) + [`CONSUMER_CHECKLIST.md`](adoption/pending/MDC-LEVELC-2/CONSUMER_CHECKLIST.md), and inert [`OD-D7-PUBLIC-TEMPORAL-01.md`](adoption/pending/D7/OD-D7-PUBLIC-TEMPORAL-01.md) are documentation/readiness artifacts only with `0` runtime activation).
+>   - **`8 CONDITIONAL` — `ACTIVATION_BLOCKED`:** All `8` conditional tasks (including repo-referenced `P6C-T007B`, `P6E-T007`, and `P7B-T002`) remain blocked pending a **real Owner GitHub delegation comment** (`OWNER_INSTRUCTION_URL`) and the **Two-PR `AUTHORITY_V2` sequence (`Adoption PR A → Base-Move PR B`)**. No conditional task is merged, activated, or released.
+>   - **`7 RESEARCH_REQUIRED` — `NOT_MERGED`:** Remain outside `origin/main` `559f8e4d`. Any companion Wave 9 research/readiness packets are prepared in separate pending Wave 9 PRs only.
+>   - **`2 DEFERRED` — `DEFERRED`:** `P6C-T001C` and `P7B-T005` remain deferred (alongside `Docker`, `M0`, `M1`).
+>   - **Wave 9 (`W9-1..W9-4` & WS-15 docs sync):** **`IN_PROGRESS_PR_PENDING`** — none of the Wave 9 PRs are merged or released on `origin/main` `559f8e4d`.
+> - **Owner Decision Package:** [`OWNER_DECISION_PACKAGE_PHASE5D1_PHASE6A_VI.md`](../engineering/release-preparation/phase6a-owner-decision-package/OWNER_DECISION_PACKAGE_PHASE5D1_PHASE6A_VI.md) (synced in PR [`#1115`](https://github.com/hptbee/b3_tuvi/pull/1115), `e83ab9bb`, `2026-12-26`).
+
+| Wave | PR | Merge SHA | Date | Task ID | Summary (`MERGED` on `origin/main` `559f8e4d`) |
+| --- | --- | --- | --- | --- | --- |
+| W1a | [`#1118`](https://github.com/hptbee/b3_tuvi/pull/1118) | `16601309` | 2026-12-26 | `P7B-T004B` | Decouple historical wave file-count and fingerprint pins (Merge First) |
+| W1a | [`#1119`](https://github.com/hptbee/b3_tuvi/pull/1119) | `cd2faf07` | 2026-12-26 | `P7B-T004A` | Ignore `.worktrees` and add numerology proxy-spoofing regressions |
+| W1a | [`#1120`](https://github.com/hptbee/b3_tuvi/pull/1120) | `5770bd5e` | 2026-12-26 | `P6C-T001A` | Strict-clock non-PII V3 boot diagnostics and health readiness |
+| W1a | [`#1121`](https://github.com/hptbee/b3_tuvi/pull/1121) | `39800aa0` | 2026-12-26 | `P6C-T001B` | Non-fatal optional SQLite degraded startup |
+| W1a | [`#1122`](https://github.com/hptbee/b3_tuvi/pull/1122) | `9cc05c8b` | 2026-12-26 | `P6C-T003` | Brightness provenance labels, supporting taxonomy and badge fixes |
+| W1a | [`#1123`](https://github.com/hptbee/b3_tuvi/pull/1123) | `a18eaa4e` | 2026-12-26 | `P6D-T002` | Fix 1984 divergence hold/disclosure checks and D7 symbol alias |
+| W1a | [`#1124`](https://github.com/hptbee/b3_tuvi/pull/1124) | `e98ccbca` | 2026-12-26 | `P6E-T001` | Quarantine legacy combinations API and gate `dynamicLifecycle` |
+| W1a | [`#1125`](https://github.com/hptbee/b3_tuvi/pull/1125) | `3beaf646` | 2026-12-26 | `P7A-T004A` | Add early V3 prose-hygiene CLI and self-test |
+| W1b | [`#1126`](https://github.com/hptbee/b3_tuvi/pull/1126) | `6a568209` | 2026-12-26 | `P6C-T002A` | VCD flanking P3 formations, `SEC-03` guard and `formationId` DTO |
+| W1b | [`#1127`](https://github.com/hptbee/b3_tuvi/pull/1127) | `197ea981` | 2026-12-26 | `P6C-T004` | Layer 6/11 parity, remove dead V1 PII fetch and client V3 cache |
+| W1b | [`#1128`](https://github.com/hptbee/b3_tuvi/pull/1128) | `78ac857e` | 2026-12-26 | `P6E-T004` | Fix synthesis `releasedFormationCount`, single-cast reuse and A-30 VCD locators |
+| W1b | [`#1129`](https://github.com/hptbee/b3_tuvi/pull/1129) | `d4de26ce` | 2026-12-26 | `P7A-T001` | Inline stratified 4-polarity, 12-hour and 2100–2199 witness corpus |
+| W1b | [`#1130`](https://github.com/hptbee/b3_tuvi/pull/1130) | `bd18a9b4` | 2026-12-26 | `P7B-T003A` | Audit duplicate `tuviRules` branch pin and calendar conventions doc |
+| W2 | [`#1131`](https://github.com/hptbee/b3_tuvi/pull/1131) | `9927a590` | 2026-12-26 | `P6C-T002B` | Regenerate `COVERAGE_MATRIX.md` with empirical serving rates |
+| W2 | [`#1132`](https://github.com/hptbee/b3_tuvi/pull/1132) | `53479d22` | 2026-12-26 | `P6C-T005` | Unified Per-Palace Deep Dossier reusing `supportingSummary` |
+| W2 | [`#1133`](https://github.com/hptbee/b3_tuvi/pull/1133) | `e8a4d53f` | 2026-12-26 | `P6C-T007A` | Draft inert `MDC-LEVELC/2` contract and concise complement template |
+| W2 | [`#1134`](https://github.com/hptbee/b3_tuvi/pull/1134) | `d1e66beb` | 2026-12-26 | `P6E-T005A` | `Scope-006` per-definition isolation and 4-axis lifecycle validation |
+| W2 | [`#1135`](https://github.com/hptbee/b3_tuvi/pull/1135) | `deaeeb66` | 2026-12-26 | `P7A-T002` | Add 144-layout reachability, vacuity and 24-pair symmetry gate |
+| W2 | [`#1136`](https://github.com/hptbee/b3_tuvi/pull/1136) | `192b6729` | 2026-12-26 | `P7B-T003B` | Synchronous lazy `defaultV3Release` init under 50 ms |
+| W3 | [`#1137`](https://github.com/hptbee/b3_tuvi/pull/1137) | `f7a2a8a3` | 2026-12-26 | `P6D-T001` | Cross-layer boundary parity, `timeEngine` guard and UI disclosures |
+| W3 | [`#1138`](https://github.com/hptbee/b3_tuvi/pull/1138) | `43ee2595` | 2026-12-26 | `P6D-T005` | Decision memo reusing `MDC-D4`/`D5`/`D7` public surfaces |
+| W4 | [`#1139`](https://github.com/hptbee/b3_tuvi/pull/1139) | `a661ec51` | 2026-12-27 | `P6D-T003` | Layer 10 viewing year/age, `DV-1`/`DV-4` parallel table and `E-4b` detection |
+| W5 | [`#1140`](https://github.com/hptbee/b3_tuvi/pull/1140) | `4ef26947` | 2026-12-27 | `P6D-T004` | Stratified 8-class temporal boundary matrix tests |
+| W5 | [`#1141`](https://github.com/hptbee/b3_tuvi/pull/1141) | `6b5c4be7` | 2026-12-27 | `P6E-T002` | Cross-school Tứ Hóa attribution, `L10` profile and `formationId` joins |
+| W6 | [`#1142`](https://github.com/hptbee/b3_tuvi/pull/1142) | `99ab72d4` | 2026-12-27 | `P6E-T003` | Enrich Layers 2–5 with Mệnh–Thân–Cục, Nhị Hợp and Tuần/Triệt |
+| W7 | [`#1143`](https://github.com/hptbee/b3_tuvi/pull/1143) | `92220c2a` | 2026-12-27 | `P7B-T001` | Complete secondary UX journeys, glossary, print and mobile scroll |
+| W8 | [`#1144`](https://github.com/hptbee/b3_tuvi/pull/1144) | `559f8e4d` | 2026-12-27 | `P7B-T003C` | Split `ElevenLayerReadingHub` into `readingHub` subcomponents |
+
 ## Phase 5D.1 Final Closure → Phase 6A & Phase 6B Hardening — 2026-12-26 (`origin/main` `a8d6cc40`; PRs `#1110`, `#1111`, `#1112`, `#1113`, `#1114`, `#1116`, `#1117` MERGED; `#1115` docs sync)
 
 > **Live Canonical State on `origin/main` `a8d6cc40` *(PRs `#1108`, `#1109`, `#1110`, `#1111`, `#1112`, `#1113`, `#1114`, `#1116`, `#1117` merged & Wave 12/24/25/26/Phase 5D verifiers reconciled; `RELEASED` / `RUNTIME_AUTHORIZED` / `SERVED` deltas on `main` = `0` / `0` / `0`; `Docker`, `M0`, `M1` `DEFERRED`)*:**
