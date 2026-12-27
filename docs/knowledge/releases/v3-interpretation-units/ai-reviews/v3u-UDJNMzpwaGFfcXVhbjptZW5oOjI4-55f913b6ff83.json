@@ -1,0 +1,98 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI4",
+  "reviewedDigest": "55f913b6ff83118ca8313f9eb0a4324ea0219b8f4211b9a15ddcef1d7bba5cdd",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-20T12:13:48Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "J2-379",
+          "text": "publicContent.relationNoticeVi (\"bài ca nam mệnh Thân cư Mệnh (Liêm Trinh luôn đối cung ở Tý Ngọ, thương tàn hoặc yểu thọ)\") and publicContent.exclusionVi (\"...các lời bất lợi nặng hơn cho ... hoặc Thân cư Mệnh\") misstate J2-379 (\"破軍不喜在身宮，廉貞火羊陀會兇，不見傷殘定壽夭，只宜僧道度平生。\"): they omit the explicit malefic co-stars 火羊陀 (Hỏa Tinh, Kình Dương, Đà La) required for the severe outcome \"不見傷殘定壽夭\" while inserting the un-cited chart-geometry note \"Liêm Trinh luôn đối cung ở Tý Ngọ\"."
+        },
+        {
+          "severity": "MEDIUM",
+          "locator": "editorialDefinition.sentenceMap",
+          "text": "editorialDefinition.sentenceMap for exclusionVi lists [\"J2-369\", \"J2-376\", \"J2-377\", \"J2-381\", \"UNITS\", \"EDITORIAL-POLICY\"] and omits \"J2-367\" and \"J2-379\", even though exclusionVi explicitly cites substantive claims from J2-367 (\"Bính, Mậu sinh năm Dần\", \"Văn Khúc đồng độ\") and J2-379 (\"Thân cư Mệnh\"), and neither Văn Khúc đồng độ nor Thân cư Mệnh is recorded in definition.lineage.relations."
+        },
+        {
+          "severity": "LOW",
+          "locator": "J2-378",
+          "text": "publicContent.relationNoticeVi groups \"và câu mở đầu bất lợi cho nam nữ\" (J2-378 \"破軍一曜最難當\" and J2-382 \"破軍女命不宜逢\") under \"cùng chiều bất lợi nặng hơn\" than 主困; those opening headers alone are general cautions rather than more severe verdicts unless conflated with their hãm-địa + malefic continuations, and attributionVi's sentenceMap also omits J2-378, J2-379, and J2-382."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "J2-379",
+          "text": "While the unit's own AST condition for J2-369 (Phá Quân at Mệnh in Tý/Ngọ [1, 7] with birth stems Bính or Mậu, exclusion: null) matches conditionVi, served publicContent over-generalizes peer preconditions in exclusionVi and relationNoticeVi by dropping 火羊陀 (Hỏa Tinh, Kình Dương, Đà La) from J2-379 (and omitting nam mệnh in exclusionVi), implying that any (male) Thân cư Mệnh chart at Tý/Ngọ satisfies J2-379's severe 傷殘/壽夭 condition solely because Liêm Trinh is always opposite."
+        },
+        {
+          "severity": "MEDIUM",
+          "locator": "J2-367",
+          "text": "publicContent.exclusionVi states \"cho Bính, Mậu sinh năm Dần\" unconditionally for J2-367 (\"若丙戊寅生人命坐子午宮...\"), committing to the sexagenary-pillar condition (Bính Dần / Mậu Dần) without qualification and contradicting sourceExplanationVi, which explicitly records that the syntactic scope of 寅 in 丙戊寅生人 remains unresolved."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "J2-369",
+          "text": "The primary reading \"丙戊生人主困\" preserves exact adverse polarity (unfavourable / UNFAVOURABLE) and classical strength (\"chủ khốn, tức chủ về khốn khó, vất vả\") without softening, euphemism, or topic-based hiding of severe peer terms (OD-INTERP-01, OD-INTERP-02)."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "publicContent.sourceExplanationVi",
+          "text": "All served Vietnamese fields are natural, properly toned, free of Han characters, snake_case, raw internal IDs, and markup; only minor phrasing awkwardness appears in \"người sinh năm Bính, Mậu năm Dần ở Tý Ngọ\" in sourceExplanationVi."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "J2-367",
+          "text": "Intra-chapter contradictions at Tý/Ngọ (J2-369 vs J2-376, J2-377, J2-381) and the open 入廟 seat-vs-brightness question are disclosed neutrally without quoting unreleased peers, though exclusionVi omits the open-reading caveat for 丙戊寅生人 stated in sourceExplanationVi (which itself omits the third coordinative reading can Bính, can Mậu hoặc chi năm Dần)."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "publicContent.relationNoticeVi",
+          "text": "Rule G passes cleanly with traditional framing and zero certain personal medical, mortality, or fertility predictions; note that \"Liêm Trinh luôn đối cung ở Tý Ngọ\" is a deterministic Tử Vi star-placement deduction rather than a statement in the cited J2 lines (whose interaction with omitting 火羊陀 is failed under source_fidelity and conditional_applicability)."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected under b3-ai-editorial-rubric/1 due to two blocking defects in served peer/exclusion disclosures and sentenceMap provenance: (1) publicContent.exclusionVi and relationNoticeVi summarize J2-379 (\"破軍不喜在身宮，廉貞火羊陀會兇，不見傷殘定壽夭...\") by stating \"Liêm Trinh luôn đối cung ở Tý Ngọ, thương tàn hoặc yểu thọ\" for Thân cư Mệnh while completely omitting the required malefic co-stars 火羊陀 (Hỏa Tinh, Kình Dương, Đà La), and exclusionVi also commits J2-367's open \"丙戊寅生人\" clause unconditionally to \"Bính, Mậu sinh năm Dần\" against sourceExplanationVi's open-ambiguity note; (2) editorialDefinition.sentenceMap for exclusionVi omits J2-367 and J2-379 despite explicit textual claims drawn from both lines. Core J2-369 (\"丙戊生人主困\") AST encoding, adverse polarity preservation, Vietnamese hygiene, Rule G framing, and UNRESOLVED source/rights disclosures are otherwise sound.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://c2498bbe-a24e-478e-83fd-8d9e10a3808f (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c@invokeStep:1911->deliveryStep:1944; hostVerifiedModel=gemini-4-carbon-high; plannerSteps=[1,5,7,9,11,13,15,17,19,21,23]; tokensIn=752278/out=53130; window=2026-12-20T12:03:34Z..2026-12-20T12:13:48Z; readFiles=[v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI4.json,RELEASE_GOVERNANCE_V2.md,INTERPRETATION_EDITORIAL_POLICY.md]; bundleSha256=373504c0d07a3219cf8c431b6543ebcb17f7157f75a0bf1649dd1e629ec44726; transcriptJsonlSha256=04eed425009f2631c44ed775bc0f4329c09b11f619c0708cb46d4732b4c7125b (49567B); transcriptFullSha256=dde00c1b3cf42a1d02d079a8a6110c50f3448c8acc831f8d6e83ead8d8612a6a (208342B); apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

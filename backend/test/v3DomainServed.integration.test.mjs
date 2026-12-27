@@ -271,7 +271,7 @@ test('committed runtime: every AUTHORITY_V2-cited released record is served exac
     // withholding holds until Q-BR-01a or EX-1 masked-unresolved handling is adopted.
     // SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS: Wave 7.1 supporting witnesses are exercised in supportingToanThuSupCtxW7.test.mjs.
     // SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS: Tier-1 W26 supporting witnesses are exercised in tier1W26.test.mjs & regimeAndHttpAcceptance.test.mjs.
-    const NO_WITNESS_INPUTS_P2 = new Set([...P2BR_G2_UNIT_IDS, ...P2BR_DISPUTED_COHORTS_UNIT_IDS, ...NOD_WAVE_UNIT_IDS, ...TAT_ACH_WHB_UNIT_IDS, ...SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS, ...SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_EXP23_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_EXP4_UNIT_IDS, ...SUPPORTING_LEVELC_UNIT_IDS, ...TU_TUC_CM2_UNIT_IDS, ...MAJOR_COMPLETION_UNIT_IDS, 'P2:tu_vi:quan_loc:1']);
+    const NO_WITNESS_INPUTS_P2 = new Set([...P2BR_G2_UNIT_IDS, ...P2BR_DISPUTED_COHORTS_UNIT_IDS, ...NOD_WAVE_UNIT_IDS, ...TAT_ACH_WHB_UNIT_IDS, ...SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS, ...SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_EXP23_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_EXP4_UNIT_IDS, ...SUPPORTING_LEVELC_UNIT_IDS, ...TU_TUC_CM2_UNIT_IDS, ...MAJOR_COMPLETION_UNIT_IDS, 'P2:tu_vi:quan_loc:1', 'P2:that_sat:quan_loc:1', 'P2:thai_am:quan_loc:1']);
     const ids = V3_COMMITTED_V2_CITED.map(t => Buffer.from(t.slice(4), 'base64url').toString()).filter(id => id.startsWith('P2:') && !NO_WITNESS_INPUTS_P2.has(id));
     const CONVENTION_DECIDED = new Set(['P2:thien_tuong:tai_bach:2#opposite_only_tail_star', 'P2:thien_tuong:tai_bach:3#opposite_only_tail_star']);
     // Witnesses from each unit's research packet; the latest source successor packet (*-r2) replaces its base packet's cases for that unit.
@@ -310,6 +310,28 @@ test('committed runtime: every AUTHORITY_V2-cited released record is served exac
         assert.ok(unitPositives >= 1, `${id} served on at least one APPLIES witness`);
     }
     assert.ok(positives >= ids.length && negatives > positives, `${positives} positives, ${negatives} negatives`);
+    // Gate 1 Stage 1A Quan Lộc r2 successors: witnesses live under docs/engineering/release-preparation/quan-loc-*-1-r2-units/.
+    for (const [uid, relFile] of [
+        ['P2:that_sat:quan_loc:1', 'docs/engineering/release-preparation/quan-loc-that-sat-1-r2-units/quan-loc-that-sat-1-units-r2.json'],
+        ['P2:thai_am:quan_loc:1', 'docs/engineering/release-preparation/quan-loc-thai-am-1-r2-units/quan-loc-thai-am-1-units-r2.json'],
+    ]) {
+        const row = releasedRows.find(c => c.candidateId === tokenOf(uid));
+        assert.ok(row, `${uid} released`);
+        const [, starId, palaceId] = uid.split(':');
+        const selection = {starId, palaceId};
+        const unit = JSON.parse(fs.readFileSync(new URL(`../../${relFile}`, import.meta.url), 'utf8')).units[0];
+        let servedPos = 0;
+        for (const w of unit.witnesses) {
+            const input = {...w.cast, name: ''};
+            const expectServed = w.expected === 'APPLIES_UNDER_CONVENTION';
+            const gotOn = on.interpret(input, selection).interpretations.filter(i => i.paragraphs[0] === row.publicContent.paragraphs[0]);
+            const gotOff = laneOff.interpret(input, selection).interpretations.filter(i => i.paragraphs[0] === row.publicContent.paragraphs[0]);
+            assert.equal(gotOn.length, expectServed ? 1 : 0, `${uid} ${w.role} (${w.expected}) on committed runtime`);
+            assert.equal(gotOff.length, 0, `${uid} ${w.role} must not serve with v2 lane off`);
+            if (expectServed) servedPos += 1;
+        }
+        assert.ok(servedPos >= 1, `${uid} served on at least one r2 positive witness`);
+    }
     console.log(`AUTHORITY_V2-cited records served on the committed runtime: ${ids.length} units, ${positives} APPLIES witnesses served, ${negatives} non-APPLIES witnesses not served`);
 });
 

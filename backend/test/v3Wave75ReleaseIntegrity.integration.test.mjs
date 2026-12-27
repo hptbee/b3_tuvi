@@ -125,6 +125,10 @@ const EXPECTED_HELD_UNITS = Object.freeze([
     'P2:van_xuong:quan_loc:1',
     'P2:van_xuong:tai_bach:1',
     'P2:van_xuong:tu_tuc:1',
+    'P2M3:pha_quan:menh:25',
+    'P2M3:pha_quan:menh:26',
+    'P2M3:pha_quan:menh:27',
+    'P2M3:pha_quan:menh:28',
 ]);
 
 function collectSeedInputs() {
@@ -174,6 +178,10 @@ function collectSeedInputs() {
         { day: 28, month: 3, year: 1971, hour: 0, gender: 1 },   // P2:thai_duong:tat_ach:2
         { day: 16, month: 4, year: 1973, hour: 0, gender: 1 },   // P2:thai_am:phu_the:1
         { day: 4, month: 9, year: 1974, hour: 12, gender: 1 },   // P2:liem_trinh:thien_di:1
+        // Positive ENGINE_CAST witnesses for Gate 1 Stage 1A (P6C-T008) servable r2 units:
+        { day: 1, month: 4, year: 1960, hour: 10, gender: 1 },   // P2:that_sat:quan_loc:1
+        { day: 4, month: 1, year: 1960, hour: 10, gender: 1 },   // P2:thai_am:quan_loc:1
+        { day: 10, month: 7, year: 1966, hour: 6, gender: -1 },  // P2M3:pha_quan:menh:29
         // Positive ENGINE_CAST witnesses for Wave EXP-2/3 explicit supporting units (52 units / 32 cells):
         { day: 27, month: 4, year: 1970, hour: 8, gender: 1 },
         { day: 8, month: 5, year: 1970, hour: 4, gender: -1 },
@@ -364,7 +372,7 @@ test('createV3Interpreter.warm() is idempotent, lazy-free, and fails closed once
         const failHit = failRuntime.interpret(input, selection);
         assert.equal(failFactoryCalls, 1);
         assert.equal(warnings.length, 1);
-        assert.match(warnings[0], /SYNTHETIC_EXECUTOR_FAILURE/);
+        assert.equal(warnings[0], 'V3_BOOT_ERROR:EXECUTOR_UNAVAILABLE');
         assert.equal(failHit.availability, 'not_evaluable');
         assert.deepEqual(failHit.interpretations, []);
     } finally {
@@ -389,7 +397,7 @@ test('createV3Interpreter.warm() is idempotent, lazy-free, and fails closed once
             const badHit = badRuntime.interpret(input, selection);
             assert.equal(calls, 1);
             assert.equal(badWarnings.length, 1);
-            assert.match(badWarnings[0], /V3_EXECUTOR_INVALID/);
+            assert.equal(badWarnings[0], 'V3_BOOT_ERROR:EXECUTOR_UNAVAILABLE');
             assert.equal(badHit.availability, 'not_evaluable');
             assert.deepEqual(badHit.interpretations, []);
         } finally {
@@ -398,12 +406,12 @@ test('createV3Interpreter.warm() is idempotent, lazy-free, and fails closed once
     }
 });
 
-test('full 1236/1236 released V3 units serve on real ENGINE_CAST charts (withheld 19/19 unserved; 0/19 WITHHELD served)', () => {
+test('full 1243/1243 released V3 units serve on real ENGINE_CAST charts (withheld 12/12 unserved; 0/12 WITHHELD served)', () => {
     assert.equal(defaultV3Release.warm(), true);
     assert.equal(defaultV3Release.warm(), true);
-    assert.equal(defaultV3Release.releasedCount(), 1236);
-    assert.equal(releasedCandidates.length, 1236);
-    assert.equal(withheldCandidates.length, 19);
+    assert.equal(defaultV3Release.releasedCount(), 1243);
+    assert.equal(releasedCandidates.length, 1243);
+    assert.equal(withheldCandidates.length, 12);
 
     const withheldUnitIds = new Set(withheldCandidates.map((c) => unitIdOf(c.candidateId)));
     const expectedHeldSet = new Set(EXPECTED_HELD_UNITS);
@@ -481,8 +489,23 @@ test('full 1236/1236 released V3 units serve on real ENGINE_CAST charts (withhel
         .map((c) => unitIdOf(c.candidateId))
         .filter((id) => !servedUnits.has(id))
         .sort();
-    assert.equal(servedUnits.size, 1197, `expected 1197 served units; missing ${remainingOutsideHeld().join(', ')}`);
+    assert.equal(servedUnits.size, 1200, `expected 1200 served units; missing ${remainingOutsideHeld().join(', ')}`);
     assert.deepEqual(unservedReleased, [...EXPECTED_HELD_UNITS]);
+
+    // Verify Rule-E CONTESTED OD-PP-1 r2 Phá Quân × Mệnh units (:25..:28) evaluate honestly in undetermined (0 served) on canonical witnesses
+    for (const [unitId, input] of [
+        ['P2M3:pha_quan:menh:25', { year: 1984, month: 1, day: 1, hour: 0, gender: -1 }],
+        ['P2M3:pha_quan:menh:26', { year: 1976, month: 3, day: 15, hour: 16, gender: -1 }],
+        ['P2M3:pha_quan:menh:27', { year: 1966, month: 3, day: 10, hour: 22, gender: 1 }],
+        ['P2M3:pha_quan:menh:28', { year: 1966, month: 1, day: 20, hour: 2, gender: -1 }],
+    ]) {
+        const w2 = readJson('docs/engineering/release-preparation/menh-pha-quan-r2-units/menh-pha-quan-r2-units.json');
+        const unit = w2.units.find((u) => u.unitId === unitId);
+        const wCast = unit.witnesses.find((w) => w.expected === 'CONTESTED')?.cast ?? input;
+        const trace = defaultV3Release.interpretIdentified(wCast, { starId: 'pha_quan', palaceId: 'menh' });
+        assert.equal(trace.served.some((s) => s.unitId === unitId), false, `${unitId} must not be served while CONTESTED`);
+        assert.equal(trace.undetermined.some((u) => u.unitId === unitId), true, `${unitId} must appear in undetermined while CONTESTED`);
+    }
 
     // Verify both remaining released units honestly evaluate to not_evaluable on positive host charts
     for (const [unitId, selection, input] of [

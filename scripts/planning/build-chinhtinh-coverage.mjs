@@ -488,6 +488,18 @@ const LEFT_RULES = {
   'Human print-edition verification of Vuong Dinh Chi and Luc Ban Trieu Trung Chau editions (DR-T20 / TSV-02; explicitTrungChauPrintVerified remains false)': { kind: 'NOT_CLAUSE', why: 'human print-edition verification status for 60 Tinh Hệ' },
   'Quarantined SB_ZZ software data, 0/12 geometrically impossible axis verses (SYS_22, SYS_49, C:29, C:110, D:27, and explicit SYS_05/SYS_60 audits), and unvarianted secondary palaces phu_mau/no_boc/huynh_de (0/60)': { kind: 'NOT_CLAUSE', why: '60 Tinh Hệ system exclusions; binds no single-star P2 clause' },
   'Machine-verified Regime D-A (systemId, lineSpan) manifest authoring and independent b3-release-policy/3 carbon-high-editorial reviews for any Regime D-A or D-B unit': { kind: 'NOT_CLAUSE', why: '60 Tinh Hệ manifest authoring and editorial review gate' },
+  // ---- Scope-006 AUTHORITY_V2 records (PR #1150) ----
+  'sourceAuthentication and rights stay UNRESOLVED; expertVerified stays false': { kind: 'NOT_CLAUSE', why: 'non-delegable provenance/rights status; binds no P2 star-palace clause' },
+  'D4 static templates remain gated on independent b3-release-policy/3 AI review before public serving in P6E-T007': { kind: 'NOT_CLAUSE', why: 'D4 public serving editorial gate in P6E-T007; binds no P2 star-palace clause' },
+  'D5-S2 universal VCD borrowing, borrowedStarsMutateOccupancy, and brightnessAtEmptyBranch remain BLOCKED/WITHHELD': { kind: 'NOT_CLAUSE', why: 'D5 VCD borrowing remains blocked/withheld; binds no star-occupied P2 clause' },
+  'Public structural route mounting and parity fixes across readingLayers.js remain gated in P6E-T007': { kind: 'NOT_CLAUSE', why: 'public structural route mounting/parity work in P6E-T007; binds no P2 star-palace clause' },
+  '3 temporal parity gaps (viewConv leapDay15, e4bTetVsLapXuan, 1984 UTC+7/UTC+8) must be aligned in P6E-T007': { kind: 'NOT_CLAUSE', why: 'temporal parity alignment tracked in P6E-T007; binds no natal P2 star-palace clause' },
+  'A-44 temporal prose remains inert pending MDC-D7/2; sourceAuthentication and rights stay UNRESOLVED': { kind: 'NOT_CLAUSE', why: 'A-44 temporal prose remains inert pending MDC-D7/2; binds no natal P2 star-palace clause' },
+  'scope006FormationReadiness.js FORMATION_READINESS_ROSTER 5-ID mismatch must be reconciled before Gate-2 wiring': { kind: 'NOT_CLAUSE', why: 'P3 formation readiness roster reconciliation prerequisite; binds no P2 star-palace clause' },
+  'dinggui-08 CW-62 AST and pin prerequisite remains gated prior to activation': { kind: 'NOT_CLAUSE', why: 'P3 formation dinggui-08 AST/pin prerequisite; binds no P2 star-palace clause' },
+  'combo_25 remains CONTESTED/UNRESOLVED keeping ceiling at most 38 formations': { kind: 'NOT_CLAUSE', why: 'P3 formation combo_25 remains CONTESTED/UNRESOLVED; binds no P2 star-palace clause' },
+  '39 overlapping :1 cards require concise clean-room re-authoring and fresh b3-release-policy/3 reviews in P6C-T007B': { kind: 'NOT_CLAUSE', why: 'Level-C supporting-star complement re-authoring and review gate in P6C-T007B; binds no P2 Chính Tinh clause' },
+  '9 consumers including ChartPrintSummary.jsx, ChartReadings.jsx, and supportingExp4Prepared.js must update atomically in P6C-T007B': { kind: 'NOT_CLAUSE', why: 'Level-C consumer migration gate in P6C-T007B; binds no P2 Chính Tinh clause' },
 };
 const LEFT_UNMAPPED = AUTH_RECORDS.filter((r) => r.on).flatMap((r) => r.leftUnresolved.filter((x) => !LEFT_RULES[x]).map((x) => `${r.path}: ${x}`));
 // Lexical operand scan of one verbatim (J2 text) -> decision keys / open items it needs. Compounds are matched first and removed,

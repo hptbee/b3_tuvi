@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { countFrontendTests, verifyEditorialBundles, verifyReconciliation } from '../../docs/engineering/release-preparation/phase5d-autonomous-completion/verify.mjs';
 import { validateRegistry } from '../scripts/runTests.mjs';
 import { sha256Hex } from '../src/knowledge/stars/starContent.js';
-import { isLegitimatelyPromotedLedgerEntry, verifyHistoricalJsonDigest } from '../../scripts/qa/liveReleaseInvariants.mjs';
+import { isLegitimatelyPromotedLedgerEntry, isLegitimatelyRevisedFromHistoricalDigest, verifyHistoricalJsonDigest } from '../../scripts/qa/liveReleaseInvariants.mjs';
 import { readV3Inputs, deriveV3Release } from '../scripts/buildV3Release.mjs';
 import { derivePhaQuanMenhR2Records } from '../src/knowledge/v3Release/v3Inputs.js';
 import { createPublishedP2Executor } from '../src/knowledge/v3Release/v3Execution.js';
@@ -22,7 +22,9 @@ const artifact = JSON.parse(read('backend/src/knowledge/v3Release/v3-release.v1.
 const ledger = JSON.parse(read('docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json'));
 const reconciliation = JSON.parse(read('docs/engineering/release-preparation/phase5d-autonomous-completion/phase5d-reconciliation.v1.json'));
 
-test('Phase 5D reconciliation accepts the exact withheld inventory regardless of row order', () => {
+test('Phase 5D reconciliation accepts the exact historical inventory with verified Stage-1A promotions/revisions regardless of row order', () => {
+    const promotedEntry = ledger.entries.find((e) => e.starId === tokenOf('P2M3:pha_quan:menh:28'));
+    assert.equal(promotedEntry?.aiVerification?.some((d) => d.decision === 'approved'), true);
     assert.doesNotThrow(() => verifyEditorialBundles(
         reconciliation.actionableEditorialBundles.toReversed(),
         artifact.candidates,
@@ -274,15 +276,24 @@ test('Phase 5D reconciliation rejects cross-release substitution of the reported
         rel === phase5aPath ? JSON.stringify(wrongBaseline) : fixtureRead(rel)), /PHASE5D_CENSUS_LINEAGE/u);
 });
 
-test('Phase 5D all 7 actionable r2 successors stay registered WITHHELD while preserving superseded/immutable history and release invariance', () => {
+test('Phase 5D all 7 actionable r2 successors are legitimately RELEASED while 12 units (incl. 3 EXP-4 & historical rejected) stay WITHHELD', () => {
     assert.equal(artifact.candidates.length, 1255);
-    assert.equal(artifact.candidates.filter((c) => c.publication === 'released').length, 1236);
-    assert.equal(artifact.candidates.filter((c) => c.publication === 'withheld').length, 19);
+    assert.equal(artifact.candidates.filter((c) => c.publication === 'released').length, 1243);
+    assert.equal(artifact.candidates.filter((c) => c.publication === 'withheld').length, 12);
 
-    const expectedWithheld = [
+    const expectedReleased = [
         ...PHA_QUAN_MENH_R2_UNIT_IDS,
         'P2:that_sat:quan_loc:1',
         'P2:thai_am:quan_loc:1',
+    ];
+    for (const unitId of expectedReleased) {
+        const token = tokenOf(unitId);
+        const cand = artifact.candidates.find((c) => c.candidateId === token);
+        assert.ok(cand, `missing candidate ${unitId}`);
+        assert.equal(cand.publication, 'released', `${unitId} must be RELEASED after Gate 1 Stage 1A`);
+    }
+
+    const expectedWithheld = [
         'P2M3:pha_quan:menh:04a',
         'P2M3:pha_quan:menh:05',
         'P2M3:pha_quan:menh:07',
@@ -290,7 +301,11 @@ test('Phase 5D all 7 actionable r2 successors stay registered WITHHELD while pre
         'P2M3:pha_quan:menh:14',
         'P2:cu_mon:tu_tuc:1',
         'P2:loc_ton:dien_trach:1',
-        'P2:liem_trinh:quan_loc:1'
+        'P2:liem_trinh:quan_loc:1',
+        'P3:formation:tai_loc_giap_ma:1',
+        'P2:huu_bat:menh:2',
+        'P2:huu_bat:menh:3',
+        'P2:ta_phu:no_boc:2',
     ];
     for (const unitId of expectedWithheld) {
         const token = tokenOf(unitId);
@@ -331,7 +346,7 @@ test('Phase 5D all 7 actionable r2 successors pass public content gates and deri
             assert.equal(/[\u4E00-\u9FFF]/u.test(txt), false, `${id} no Han chars`);
         }
         const ev = evalByToken.get(tokenOf(id));
-        assert.equal(ev?.eligible, false, `${id} must remain withheld without genuine carbon-high review`);
+        assert.equal(ev?.eligible, true, `${id} must be eligible after Gate 1 Stage 1A carbon-high review`);
     }
 });
 
@@ -449,7 +464,7 @@ test('AC3 positive & negative controls: decoupled monotonic growth, legitimate p
         };
     };
 
-    // Positive: +1 frontendTestFiles (109), +1 backendSerialTests (14), +1 legitimately approved release (1237/18).
+    // Positive: +1 frontendTestFiles (109), +1 backendSerialTests (14), +1 legitimately approved release (1244/11).
     const baseReg = validateRegistry();
     const promotedRead = makePromotedFixture();
     const posRes = verifyReconciliation(reconciliation, promotedRead, {
@@ -458,8 +473,30 @@ test('AC3 positive & negative controls: decoupled monotonic growth, legitimate p
     });
     assert.equal(posRes.ok, true);
     assert.equal(posRes.v3Total, 1255);
-    assert.equal(posRes.v3Released, 1237);
-    assert.equal(posRes.v3Withheld, 18);
+    assert.equal(posRes.v3Released, 1244);
+    assert.equal(posRes.v3Withheld, 11);
+
+    // Negative control: unmotivated editorial revision (no motivating rejection on historical digest) must be rejected.
+    const huuBat3Bundle = reconciliation.actionableEditorialBundles.find((b) => b.unitId === 'P2:huu_bat:menh:3');
+    const huuBat3Entry = ledger.entries.find((e) => e.starId === huuBat3Bundle.token);
+    const huuBat3Cand = artifact.candidates.find((c) => c.candidateId === huuBat3Bundle.token);
+    assert.equal(isLegitimatelyRevisedFromHistoricalDigest(huuBat3Entry, huuBat3Bundle, huuBat3Cand), true);
+    assert.equal(
+        isLegitimatelyRevisedFromHistoricalDigest(
+            { ...huuBat3Entry, aiVerification: [] },
+            huuBat3Bundle,
+            huuBat3Cand,
+        ),
+        false,
+    );
+    assert.equal(
+        isLegitimatelyRevisedFromHistoricalDigest(
+            { ...huuBat3Entry, sourceRevision: 'f'.repeat(64) },
+            huuBat3Bundle,
+            huuBat3Cand,
+        ),
+        false,
+    );
 
     // Positive: historical JSON digest helper matches Wave 12 (sortedJson) and Wave 24/25 (canonicalJson).
     const w12Doc = JSON.parse(fixtureRead('docs/engineering/research-wave12/m6m7-private-consistency/m6m7-consistency-report.v1.json'));

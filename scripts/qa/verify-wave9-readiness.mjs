@@ -347,8 +347,59 @@ const liveWitnessCount = (swcText.match(/^\s*\{\s*id:/gm) || []).length;
 const ws13 = parsed['ws13-benchmark-and-editorial-hygiene.v1.json'];
 if (ws13) {
   assert(ws13.proseHygiene?.counts?.totalCandidates === v3.candidates.length, `WS13 totalCandidates mismatch (got ${ws13.proseHygiene?.counts?.totalCandidates}, live ${v3.candidates.length})`);
-  assert(ws13.proseHygiene?.counts?.released === liveReleasedCount, `WS13 released count mismatch (got ${ws13.proseHygiene?.counts?.released}, live ${liveReleasedCount})`);
-  assert(ws13.proseHygiene?.counts?.withheld === liveWithheldCount, `WS13 withheld count mismatch (got ${ws13.proseHygiene?.counts?.withheld}, live ${liveWithheldCount})`);
+  // Immutable Wave-9 snapshot invariants for WS13 (559f8e4d baseline: 1236 released + 19 withheld)
+  assert(ws13.proseHygiene?.counts?.released === 1236, `WS13 snapshot released must be 1236 (got ${ws13.proseHygiene?.counts?.released})`);
+  assert(ws13.proseHygiene?.counts?.withheld === 19, `WS13 snapshot withheld must be 19 (got ${ws13.proseHygiene?.counts?.withheld})`);
+  // Live BASELINE_ROOT check: must be 1236 (pre-Stage-1A), 1243 (Stage 1A only), or 1246 (Stage 1A + 1B)
+  assert(liveReleasedCount + liveWithheldCount === v3.candidates.length, `Live released+withheld mismatch (${liveReleasedCount}+${liveWithheldCount} !== ${v3.candidates.length})`);
+  const EXPECTED_STAGE1A_UNITS = Object.freeze([
+    'P2:thai_am:quan_loc:1',
+    'P2:that_sat:quan_loc:1',
+    'P2M3:pha_quan:menh:25',
+    'P2M3:pha_quan:menh:26',
+    'P2M3:pha_quan:menh:27',
+    'P2M3:pha_quan:menh:28',
+    'P2M3:pha_quan:menh:29'
+  ]);
+  const EXPECTED_STAGE1B_UNITS = Object.freeze([
+    'P2:huu_bat:menh:2',
+    'P2:huu_bat:menh:3',
+    'P2:ta_phu:no_boc:2'
+  ]);
+  const stage1AUnits = ws08?.stagedEditorialAudit?.stage1ANonExp4UniqueUnits;
+  const stage1BUnits = ws08?.stagedEditorialAudit?.stage1BExp4UniqueUnits;
+  assert(Array.isArray(stage1AUnits) && stage1AUnits.length === 7, `WS08 stage1ANonExp4UniqueUnits must have 7 units (got ${stage1AUnits?.length})`);
+  assert(Array.isArray(stage1BUnits) && stage1BUnits.length === 3, `WS08 stage1BExp4UniqueUnits must have 3 units (got ${stage1BUnits?.length})`);
+  assert(
+    Array.isArray(stage1AUnits) && [...stage1AUnits].sort().join(',') === [...EXPECTED_STAGE1A_UNITS].sort().join(','),
+    'WS08 stage1ANonExp4UniqueUnits membership mismatch'
+  );
+  assert(
+    Array.isArray(stage1BUnits) && [...stage1BUnits].sort().join(',') === [...EXPECTED_STAGE1B_UNITS].sort().join(','),
+    'WS08 stage1BExp4UniqueUnits membership mismatch'
+  );
+  assert(new Set([...EXPECTED_STAGE1A_UNITS, ...EXPECTED_STAGE1B_UNITS]).size === 10, 'Stage-1A and Stage-1B sets must be disjoint');
+  if (liveReleasedCount === 1236) {
+    assert(liveWithheldCount === 19, 'Pre-Stage-1A baseline must have 19 withheld');
+    for (const u of [...EXPECTED_STAGE1A_UNITS, ...EXPECTED_STAGE1B_UNITS]) {
+      assert(candByUid.get(u)?.publication === 'withheld', `Pre-Stage-1A baseline must keep ${u} withheld`);
+    }
+  } else if (liveReleasedCount === 1243) {
+    assert(liveWithheldCount === 12, 'Stage-1A live release must have 12 withheld');
+    for (const u of EXPECTED_STAGE1A_UNITS) {
+      assert(candByUid.get(u)?.publication === 'released', `Stage-1A live release must release ${u}`);
+    }
+    for (const u of EXPECTED_STAGE1B_UNITS) {
+      assert(candByUid.get(u)?.publication === 'withheld', `Stage-1A live release must keep EXP-4 unit ${u} withheld`);
+    }
+  } else if (liveReleasedCount === 1246) {
+    assert(liveWithheldCount === 9, 'Stage-1A+1B live release must have 9 withheld');
+    for (const u of [...EXPECTED_STAGE1A_UNITS, ...EXPECTED_STAGE1B_UNITS]) {
+      assert(candByUid.get(u)?.publication === 'released', `Stage-1A+1B live release must release ${u}`);
+    }
+  } else {
+    assert(false, `Unexpected liveReleasedCount ${liveReleasedCount} (expected 1236, 1243, or 1246)`);
+  }
   assert(ws13.proseHygiene?.counts?.allowlistedUnits === liveAllowlistKeys.length, `WS13 allowlistedUnits mismatch (got ${ws13.proseHygiene?.counts?.allowlistedUnits}, live ${liveAllowlistKeys.length})`);
   assert(ws13.proseHygiene?.uniqueOffendingUnits === liveAllowlistKeys.length, `WS13 uniqueOffendingUnits mismatch (got ${ws13.proseHygiene?.uniqueOffendingUnits}, live ${liveAllowlistKeys.length})`);
   assert(ws13.levelCMath?.supportingLevelCCohortsTotal === liveSlcIds.size, `WS13 supportingLevelCCohortsTotal mismatch (got ${ws13.levelCMath?.supportingLevelCCohortsTotal}, live ${liveSlcIds.size})`);
