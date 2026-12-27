@@ -382,4 +382,91 @@ describe('partial contextual availability', () => {
       expect(fetchSpy).not.toHaveBeenCalled();
     } finally { fetchSpy.mockRestore(); }
   });
+  it('fails closed when committedChart.lunarInfo.yearCertainty is UNCERTAIN even if calendar.certainty is COMPUTED', () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch');
+    try {
+      const staleBatch = {
+        status: 'available',
+        availability: 'released',
+        palaces: [{
+          palaceId: 'menh',
+          readings: [{
+            selection: { starId: 'tu_vi', palaceId: 'menh' },
+            availability: 'released',
+            interpretations: [v3Item()],
+          }],
+        }],
+      };
+      render(
+        <StarQuickView
+          star={star}
+          palace={palace}
+          client={noFetch()}
+          committedBirth={{ day: 4, month: 2, year: 1990, hour: 8, gender: 1 }}
+          committedChart={{
+            calendar: { convention: 'b3-vietnamese-utc7/v1', certainty: 'COMPUTED', reason: null },
+            lunarInfo: { yearCertainty: 'UNCERTAIN' },
+          }}
+          releasedChartResource={staleBatch}
+        />,
+      );
+      expect(screen.getByRole('status')).toHaveTextContent('Chưa đủ dữ liệu chắc chắn');
+      expect(screen.queryByText(v3Item().paragraphs[0])).not.toBeInTheDocument();
+      expect(fetchSpy).not.toHaveBeenCalled();
+    } finally { fetchSpy.mockRestore(); }
+  });
+  it('does not trigger a single-star /v3 fallback fetch for a supporting star on a top-level not_evaluable empty batch', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch');
+    try {
+      const supporting = { key: '1:kd', starId: 'kinh_duong', name: 'Kình Dương', category: 'phu_tinh', list: 'bad' };
+      render(
+        <StarQuickView
+          star={supporting}
+          palace={palace}
+          client={noFetch()}
+          committedBirth={{ day: 15, month: 6, year: 1990, hour: 8, gender: 1 }}
+          committedChart={{
+            calendar: { convention: 'b3-vietnamese-utc7/v1', certainty: 'COMPUTED', reason: null },
+            lunarInfo: { yearCertainty: 'COMPUTED' },
+          }}
+          releasedChartResource={{ status: 'available', availability: 'not_evaluable', palaces: [] }}
+        />,
+      );
+      await act(async () => {});
+      expect(screen.getByRole('status')).toHaveTextContent('Chưa đủ dữ liệu chắc chắn');
+      expect(fetchSpy).not.toHaveBeenCalled();
+    } finally { fetchSpy.mockRestore(); }
+  });
+  it('does not trigger a single-star /v3 fallback fetch for a supporting star on a real 12-empty-palace not_evaluable batch', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch');
+    try {
+      const supporting = { key: '1:kd', starId: 'kinh_duong', name: 'Kình Dương', category: 'phu_tinh', list: 'bad' };
+      const palaceIds = ['menh', 'phu_mau', 'phuc_duc', 'dien_trach', 'quan_loc', 'no_boc', 'thien_di', 'tat_ach', 'tai_bach', 'tu_tuc', 'phu_the', 'huynh_de'];
+      const emptyTwelvePalaces = palaceIds.map(palaceId => ({
+        palaceId,
+        readings: [],
+        supportingSummary: {
+          releasedCount: 0, explicitCount: 0, derivedCount: 0,
+          favourableCount: 0, unfavourableCount: 0, mixedOrNeutralCount: 0,
+          notEvaluableCount: 0, stars: [],
+        },
+      }));
+      render(
+        <StarQuickView
+          star={supporting}
+          palace={palace}
+          client={noFetch()}
+          committedBirth={{ day: 15, month: 6, year: 1990, hour: 8, gender: 1 }}
+          committedChart={{
+            calendar: { convention: 'b3-vietnamese-utc7/v1', certainty: 'COMPUTED', reason: null },
+            lunarInfo: { yearCertainty: 'COMPUTED' },
+          }}
+          releasedChartResource={{ status: 'available', availability: 'not_evaluable', palaces: emptyTwelvePalaces }}
+        />,
+      );
+      await act(async () => {});
+      expect(screen.getByRole('status')).toHaveTextContent('Chưa đủ dữ liệu chắc chắn');
+      expect(fetchSpy).not.toHaveBeenCalled();
+    } finally { fetchSpy.mockRestore(); }
+  });
 });

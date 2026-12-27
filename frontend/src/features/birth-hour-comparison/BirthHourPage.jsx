@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { API_BASE } from '../../apiBase';
 import { BIRTH_RANGE_TEXT, validateBirthInput } from '../../tuvi/birthInput';
-import { formationPeerDedupeKey, isCalendarBoundaryUncertain } from '../../tuvi/readingLayers';
+import { computePalaceCoverageByFnId, isCalendarBoundaryUncertain } from '../../tuvi/readingLayers';
 import { loadChartReadings } from '../../tuvi/useChartReadings';
 import { PALACE_LABELS } from '../../components/structuredAnalysisContract.js';
 import CalendarNotice from '../../components/CalendarNotice';
@@ -54,6 +54,12 @@ function previewCacheKey(birth, scenario) {
   return `${birth?.day}:${birth?.month}:${birth?.year}:${hour}:${birth?.gender}`;
 }
 
+function scrollToTop() {
+  if (typeof window.scrollTo === 'function') {
+    try { window.scrollTo(0, 0); } catch { /* jsdom */ }
+  }
+}
+
 function summarizeV3Preview(resource) {
   if (!resource || resource.status === 'loading') return { kind: 'loading', text: 'Đang tải tóm tắt luận giải đã phát hành…' };
   if (resource.status !== 'available') return { kind: 'error', text: 'Chưa tải được tóm tắt luận giải đã phát hành.' };
@@ -62,32 +68,16 @@ function summarizeV3Preview(resource) {
   if (resource.availability === 'not_evaluable' && !hasAnyReadings) {
     return { kind: 'not_evaluable', text: 'Luận giải đã phát hành: Chưa đủ dữ liệu chắc chắn để đánh giá.' };
   }
+  const coverage = computePalaceCoverageByFnId(resource, { calendarUncertain: false, readingsStatus: resource.status });
   let totalItems = 0;
   let hasNotEvaluable = false;
   const palaceNames = [];
   for (const p of palaces) {
-    const sup = p.supportingSummary || null;
-    if ((sup?.notEvaluableCount ?? 0) > 0) hasNotEvaluable = true;
-    const supStarIds = new Set((sup?.stars || []).map((s) => s.starId));
-    const seenFormations = new Set();
-    let count = 0;
-    for (const r of p.readings || []) {
-      if (r.availability === 'not_evaluable') hasNotEvaluable = true;
-      if (r.availability !== 'released') continue;
-      for (const it of r.interpretations || []) {
-        if (it.regime === 'formation_peer') {
-          const key = formationPeerDedupeKey(p.palaceId, it, `${it.starId}:${count}`);
-          if (seenFormations.has(key)) continue;
-          seenFormations.add(key);
-          count += 1;
-        } else if (!supStarIds.has(it.starId)) {
-          count += 1;
-        }
-      }
-    }
-    const palaceTotal = count + (sup?.releasedCount ?? 0);
-    if (palaceTotal > 0) {
-      totalItems += palaceTotal;
+    const cov = coverage.get(p.palaceId);
+    if (!cov) continue;
+    if (cov.hasNotEvaluable) hasNotEvaluable = true;
+    if (cov.totalCount > 0) {
+      totalItems += cov.totalCount;
       if (Object.hasOwn(PALACE_LABELS, p.palaceId)) palaceNames.push(PALACE_LABELS[p.palaceId]);
     }
   }
@@ -233,7 +223,7 @@ function PrintableComparison({ document }) {
     <p>{document.birth.day}/{document.birth.month}/{document.birth.year} · {document.birth.gender === 1 ? 'Nam' : 'Nữ'}</p>
     {document.rows.map(item => {
       const noticeBirth = noticeBirthFor(item.scenario, item.birth);
-      const showNotice = item.normalized.facts.calendarCertainty !== 'COMPUTED'
+      const showNotice = isCalendarBoundaryUncertain(item.chart)
         || item.chart?.lunarInfo?.isLeapMonth === true
         || noticeBirth.hour === 23;
       return <article key={item.id}>
@@ -295,7 +285,7 @@ export default function BirthHourPage({ prefill, onResetPrefill }) {
       returnTarget?.focus();
     } else {
       heading.current?.focus({ preventScroll: true });
-      window.scrollTo(0, 0);
+      scrollToTop();
     }
     wasViewingChart.current = viewingChart;
   }, [viewingChart]);
@@ -409,7 +399,7 @@ export default function BirthHourPage({ prefill, onResetPrefill }) {
     setRange({ start: 21, end: 2 });
     setSpecific([]);
     heading.current?.focus();
-    window.scrollTo(0, 0);
+    scrollToTop();
   }
 
   async function run(targets, allScenarios = scenarios) {
@@ -499,7 +489,7 @@ export default function BirthHourPage({ prefill, onResetPrefill }) {
     />
     <Suspense fallback={<p role="status">Đang tải lá số…</p>}>
       <ChartScroll skipTargetId="bh-full-chart-end"><TuViChart lunarInfo={openItem.chart.lunarInfo} tuviInfo={openItem.chart.tuviInfo}
-        normalizedChart={openItem.chart.normalizedChart} calendar={openItem.chart.calendar} userInfo={openItem.birth}
+        normalizedChart={openItem.chart.normalizedChart} calendar={openItem.chart.calendar} userInfo={{ ...openItem.birth, hour: scenarioInputHour(openItem.scenario) }}
         releasedChartResource={openPreviewResource}
         birthHourLabel={`${openItem.scenario.selectedRange ?? openItem.scenario.range} · ${openItem.scenario.label}`} /></ChartScroll>
     </Suspense>

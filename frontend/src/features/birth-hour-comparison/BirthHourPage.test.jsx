@@ -9,7 +9,21 @@ import { calculateTuVi } from '../../../../backend/src/engine/tuviRules.mjs';
 import { UNVERIFIED_SOURCE_NOTE } from '../../tuvi/publicProvenance';
 import BirthHourPage, { buildLaSoHref } from './BirthHourPage';
 
+const tuViChartPropsLog = [];
+vi.mock('../../components/TuViChart', async (importOriginal) => {
+  const actual = await importOriginal();
+  const RealTuViChart = actual.default;
+  return {
+    ...actual,
+    default: function SpyTuViChart(props) {
+      tuViChartPropsLog.push(props);
+      return <RealTuViChart {...props} />;
+    },
+  };
+});
+
 afterEach(() => {
+  tuViChartPropsLog.length = 0;
   cleanup();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
@@ -259,5 +273,79 @@ describe('BirthHourPage secondary UX journeys (SEC-07, late-Tý, capped V3 previ
     await user.click(tyCheckbox);
     expect(await within(screen.getByRole('article', { name: 'Giờ Tý' })).findByText('Luận giải đã phát hành: 1 mục tại 1 cung (Mệnh).')).toBeVisible();
     expect(tyAttempts).toBe(2);
+  });
+
+  // Verifies PrintableComparison parity with CandidateCard via isCalendarBoundaryUncertain
+  // (note: structure.mjs also maps lunarInfo.yearCertainty === 'UNCERTAIN' into calendarCertainty).
+  it('verifies PrintableComparison parity with CandidateCard via isCalendarBoundaryUncertain when lunarInfo.yearCertainty is UNCERTAIN', async () => {
+    const user = userEvent.setup();
+    vi.stubGlobal('fetch', vi.fn(async (url, init) => {
+      const target = String(url);
+      if (target.endsWith('/api/charts/generate')) {
+        const req = JSON.parse(init.body);
+        return new Response(
+          JSON.stringify(buildApiChart(req, {
+            calendar: { convention: 'b3-vietnamese-utc7/v1', certainty: 'COMPUTED', reason: null },
+            lunarPatch: req.hour === 1 ? { yearCertainty: 'UNCERTAIN' } : {},
+          })),
+          { status: 200, headers: { 'Content-Type': 'application/json' } },
+        );
+      }
+      return new Response(JSON.stringify(mockReleasedV3Payload()), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    }));
+
+    const { container } = render(
+      <MemoryRouter initialEntries={['/so-sanh-gio-sinh']}>
+        <BirthHourPage prefill={{ day: 4, month: 2, year: 1990, gender: 1 }} />
+      </MemoryRouter>,
+    );
+    await user.click(screen.getByRole('radio', { name: 'Có vài giờ nghi ngờ' }));
+    await user.click(screen.getByRole('checkbox', { name: /Tý 23:00–00:59/ }));
+    await user.click(screen.getByRole('checkbox', { name: /Sửu 01:00–02:59/ }));
+    await user.click(screen.getByRole('button', { name: /Lập lá số theo giờ sinh/ }));
+
+    const tyCard = await screen.findByRole('article', { name: 'Giờ Tý' });
+    const suuCard = await screen.findByRole('article', { name: 'Giờ Sửu' });
+    await user.click(within(tyCard).getByRole('checkbox', { name: 'Đối chiếu Giờ Tý' }));
+    await user.click(within(suuCard).getByRole('checkbox', { name: 'Đối chiếu Giờ Sửu' }));
+
+    const printSection = container.querySelector('.bh-print');
+    expect(printSection).not.toBeNull();
+    const printArticles = within(printSection).getAllByRole('article');
+    const suuPrintArticle = printArticles.find((el) => /Giờ Sửu/.test(el.textContent));
+    expect(suuPrintArticle).toBeDefined();
+    expect(within(suuPrintArticle).getByRole('note', { name: 'Quy ước lịch' })).toBeInTheDocument();
+  });
+
+  it('propagates hour=23 into inline TuViChart userInfo and CalendarNotice for leading late-Tý range [23]', async () => {
+    const user = userEvent.setup();
+    vi.stubGlobal('fetch', vi.fn(async (url, init) => {
+      if (String(url).endsWith('/api/charts/generate')) {
+        return new Response(JSON.stringify(buildApiChart(JSON.parse(init.body))), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      }
+      return new Response(JSON.stringify(mockReleasedV3Payload()), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    }));
+
+    const { container } = render(
+      <MemoryRouter initialEntries={['/so-sanh-gio-sinh']}>
+        <BirthHourPage prefill={{ day: 15, month: 6, year: 1990, gender: 1 }} />
+      </MemoryRouter>,
+    );
+    await user.click(screen.getByRole('radio', { name: 'Nhớ khoảng giờ' }));
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Từ giờ' }), '23');
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Đến hết giờ' }), '23');
+    await user.click(screen.getByRole('button', { name: /Lập lá số theo giờ sinh/ }));
+
+    const tyCard = await screen.findByRole('article', { name: 'Giờ Tý' });
+    await user.click(within(tyCard).getByRole('button', { name: 'Mở lá số Giờ Tý' }));
+
+    const fullChart = await screen.findByRole('heading', { name: 'Lá số giờ Tý' });
+    expect(fullChart).toBeVisible();
+    const chartSection = container.querySelector('.bh-full-chart');
+    expect(within(chartSection).getByRole('note', { name: 'Quy ước lịch' })).toHaveTextContent('Giờ 23:00–23:59 (Tý muộn)');
+    expect(within(chartSection).getByRole('link', { name: 'Đọc luận giải đầy đủ giờ Tý' }))
+      .toHaveAttribute('href', '/la-so?day=15&month=6&year=1990&hour=23&gender=1');
+    await vi.waitFor(() => expect(tuViChartPropsLog.length).toBeGreaterThan(0));
+    expect(tuViChartPropsLog.at(-1).userInfo).toMatchObject({ day: 15, month: 6, year: 1990, hour: 23, gender: 1 });
   });
 });

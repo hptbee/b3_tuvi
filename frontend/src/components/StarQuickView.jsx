@@ -65,12 +65,19 @@ export default function StarQuickView({ star, palace, client, formations = [], o
     && (released.interpretations?.length ?? 0) > 0
     && released.interpretations.every(item => item.regime === 'formation_peer')
   );
-  const natalUncertain = isCalendarBoundaryUncertain(committedChart);
-  const supportingFallback = releasedChartResource?.status === 'available'
-    && (!released || batchOnlyFormationPeers) && supportingSelection && !natalUncertain;
-  const single=useV3PublicInterpretations(!releasedChartResource || supportingFallback ? committedChart : null,committedBirth,selected);
+  const natalUncertain = isCalendarBoundaryUncertain(committedChart, committedChart?.lunarInfo);
   // Top-level not_evaluable is chart-wide only when no palace lists a per-star reading.
   const chartWideUncertain=releasedChartResource?.availability==='not_evaluable'&&!(releasedChartResource.palaces??[]).some(p=>(p.readings??[]).length>0);
+  // Suppress supporting-star fallback for empty chart-wide not_evaluable envelopes: either palaces: []
+  // or the backend's 12-empty-palace envelope (all readings empty and no supportingSummary.releasedCount).
+  // Preserves independent supporting evaluation when a batch carries palace entries with unresolved main readings.
+  const batchPalaces=releasedChartResource?.palaces??[];
+  const emptyChartWideUncertain=releasedChartResource?.availability==='not_evaluable'
+    &&(batchPalaces.length===0
+      ||(batchPalaces.length===12&&batchPalaces.every(p=>(p?.readings??[]).length===0&&!(p?.supportingSummary?.releasedCount>0))));
+  const supportingFallback = releasedChartResource?.status === 'available'
+    && (!released || batchOnlyFormationPeers) && supportingSelection && !natalUncertain && !emptyChartWideUncertain;
+  const single=useV3PublicInterpretations(!releasedChartResource || supportingFallback ? committedChart : null,committedBirth,selected);
   const batchStatus=natalUncertain?'uncertain'
     :releasedChartResource?.status==='loading'?'loading'
       :releasedChartResource?.status==='idle'?'ready'
