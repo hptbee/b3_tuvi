@@ -1,5 +1,7 @@
 // E-04 automated accessibility gate: axe-core over the main routes in the real App shell (jsdom).
 // Matrix: docs/engineering/quality/RELEASE_QUALITY_MATRIX.md
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 import axe from 'axe-core';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -9,7 +11,11 @@ import App from './App';
 import { KienThuc } from './pages/Pages';
 import { UNVERIFIED_SOURCE_NOTE } from './tuvi/publicProvenance';
 // Real backend engine produces the chart fixture so the UI renders the actual response shape.
-import { solarToLunar } from '../../backend/src/engine/lunar.js';
+// Load b3Calendar.js via native Node ESM require (Node 22) so its internal readFileSync(new URL(..., import.meta.url))
+// receives a real file:// URL instead of Vitest's transformed module URL.
+const { convertB3, publicCalendarBlock } = createRequire(fileURLToPath(import.meta.url))(
+  '../../backend/src/calendar/b3Calendar.js',
+);
 import { calculateTuVi } from '../../backend/src/engine/tuviRules.mjs';
 import { hourBranchIndex } from '../../backend/src/engine/hourBranch.js';
 
@@ -31,9 +37,11 @@ const AXE_OPTIONS = {
 };
 
 function chartResponse() {
-  const ld = solarToLunar(15, 6, 1990);
+  const conversion = convertB3({ day: 15, month: 6, year: 1990 });
+  if (!conversion.ok) throw new Error(`convertB3 failed in a11y fixture: ${conversion.code}`);
+  const ld = { ...conversion.lunar };
   const tuviInfo = calculateTuVi(ld.canIndex, ld.chiIndex, ld.lunarDay, ld.lunarMonth, hourBranchIndex(8), 1, ld.isLeapMonth);
-  return { lunarInfo: ld, tuviInfo, normalizedChart: null };
+  return { lunarInfo: ld, tuviInfo, normalizedChart: null, calendar: publicCalendarBlock(conversion) };
 }
 function stubFetch() {
   vi.stubGlobal('fetch', vi.fn(async url => {
