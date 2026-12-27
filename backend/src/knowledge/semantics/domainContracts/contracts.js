@@ -298,6 +298,13 @@ export const D7_ASSESS_DECISION_SPEC = deepFreeze({
 });
 export const D7_ASSESS_STATEMENT_IDS = Object.freeze(['S1']);
 
+export const SUP_LEVELC_V2_DECISION_SPEC = deepFreeze({
+    id: 'SUP-LEVELC-DFR/2',
+    path: 'docs/planning/adoption/pending/MDC-LEVELC-2/supporting-level-c-decisions.v2.json',
+    sha256: 'e8868708bd46e24522fb87e5e87adb3ccbf108d99ea87c12311d7e076f176700',
+});
+export const SUP_LEVELC_V2_STATEMENT_IDS = Object.freeze(['S1', 'S2', 'S3', 'S4']);
+
 export const CONTRACTS = deepFreeze([
     contract('MDC-D8', 1, 'M3-DFR-D8/1', 'M3-D8', 'docs/planning/M3_DECISION_CONTRACT_D8.md', '52340f3c030bf1875eff8b14625ca91190606f2377aae05d3c08fc7bcc5560f0', [
         { id: 'D8-REG', statements: ['S1', 'S2'], requires: [], title: 'D8-A for the 11 named p1 registry entries (PVE not adopted)', ids: D8_REG_IDS },
@@ -446,6 +453,12 @@ export const CONTRACTS = deepFreeze([
     contract('MDC-D7-ASSESS', 1, 'D7-ASSESS-DFR/1', 'D7-ASSESS', 'docs/planning/adoption/contracts-2026-12-13/DECISION_CONTRACT_D7_ASSESS.md', '1b2cef1a5da012375978e6c19514512057fd7457748a0a73936b60b8f8d78338', [
         { id: 'D7-ASSESS-V1', statements: ['S1'], requires: ['D7-LN1', 'OD-D3-TUHOA-AB'], title: 'Bounded structural temporal assessment (b3.temporal-assessment/1, <= 128 KiB, datedEventProblemsCount === 0) exposing only LUU_THAI_TUE_QUANSHU_YEAR_BRANCH, DV-5 parallel DV-1/DV-4, and NATAL_NOT_PERIOD_BOUND L-10 Tu Hoa markers.' },
     ], { spec: D7_ASSESS_DECISION_SPEC, statementIds: D7_ASSESS_STATEMENT_IDS }),
+    contract('MDC-LEVELC', 2, 'SUP-LEVELC-DFR/2', 'SUP-LEVELC-V2', 'docs/planning/adoption/pending/MDC-LEVELC-2/DECISION_CONTRACT_MDC_LEVELC_2.md', '5416c9ed9f6e8d08f95a1edecb5210e7cf3fe9a385f6388c50a0dcfdf650d38d', [
+        { id: 'OD-SUP-FALLBACK-01', statements: ['S1'], requires: [], title: 'Controlled derived_fallback strictly when explicitResults.length > 0 && explicitResults.every(r => r.conventionFree === true && r.result === DOES_NOT_APPLY), typed regime derived_fallback (explicitRulePresent: false), never replacing an applicable explicit_rule.' },
+        { id: 'OD-SUP-FALLBACK-PEER-01', statements: ['S2'], requires: ['OD-SUP-FALLBACK-01'], title: 'Preserve isFormationRecord / formation_peer non-suppressing coexistence in v3Runtime.js with peerPolicy { precedence: NONE, netting: false, suppression: false, polarityRead: false }.' },
+        { id: 'OD-SUP-FALLBACK-CLEANROOM-01', statements: ['S3'], requires: ['OD-SUP-FALLBACK-01'], title: 'Concise clean-room template constraints on governed :1 cards (< 600 words, OD-SRC-TB-01 zero Tan Bien prose, OD-INTERP-01/02 polarity preservation, Rule G non-certainty, zero scoring, fresh b3-release-policy/3 reviews).' },
+        { id: 'OD-SUP-FALLBACK-NEGCTRL-01', statements: ['S4'], requires: ['OD-SUP-FALLBACK-01'], title: 'Unconditionally block derived_fallback on EXCLUDED, undetermined, CONTESTED, UNRESOLVED, or not_evaluable; preserve truthful no_applicable / not_evaluable responses.' },
+    ], { spec: SUP_LEVELC_V2_DECISION_SPEC, statementIds: SUP_LEVELC_V2_STATEMENT_IDS }),
 ]);
 export const CONTRACT_IDS = Object.freeze(CONTRACTS.map((c) => c.id));
 export const contractById = (id) => CONTRACTS.find((c) => c.id === id) ?? null;
@@ -525,6 +538,10 @@ export const DK = Object.freeze({
     D4_SUMMARY_V1: 'MDC-D4-SUMMARY/1#D4-SUMMARY-V1',
     D5_MENH_STRUCT_V1: 'MDC-D5-MENH-STRUCT/1#D5-MENH-STRUCT-V1',
     D7_ASSESS_V1: 'MDC-D7-ASSESS/1#D7-ASSESS-V1',
+    OD_SUP_FALLBACK_01: 'MDC-LEVELC/2#OD-SUP-FALLBACK-01',
+    OD_SUP_FALLBACK_PEER_01: 'MDC-LEVELC/2#OD-SUP-FALLBACK-PEER-01',
+    OD_SUP_FALLBACK_CLEANROOM_01: 'MDC-LEVELC/2#OD-SUP-FALLBACK-CLEANROOM-01',
+    OD_SUP_FALLBACK_NEGCTRL_01: 'MDC-LEVELC/2#OD-SUP-FALLBACK-NEGCTRL-01',
 });
 
 export const SUPPORTING_REACHABLE_DECISION_KEYS = Object.freeze([

@@ -1,0 +1,57 @@
+{
+  "id": "D5-MENH-STRUCT.ai-delegated",
+  "schema": "b3.ai-delegated-domain-decision/1",
+  "decisionKind": "AI_DELEGATED_DOMAIN_DECISION",
+  "status": "DELEGATED_DECISION_RECORDED",
+  "decisionRef": {
+    "spec": "docs/planning/adoption/contracts-2026-12-13/d5-menh-struct-decisions.v1.json",
+    "specSha256": "94d810696ab10a46fc9688877d4b449911fa5802ce3103f14aee13591e222e63",
+    "decisionId": "D5-MENH-STRUCT-DFR/1",
+    "reviewedContract": "docs/planning/adoption/contracts-2026-12-13/DECISION_CONTRACT_D5_MENH_STRUCT.md"
+  },
+  "statementsSelected": [
+    "S1"
+  ],
+  "scope": {
+    "decisionKeys": [
+      "MDC-D5-MENH-STRUCT/1#D5-MENH-STRUCT-V1"
+    ],
+    "leftUnresolved": [
+      "D5-S2 universal VCD borrowing, borrowedStarsMutateOccupancy, and brightnessAtEmptyBranch remain BLOCKED/WITHHELD",
+      "sourceAuthentication and rights stay UNRESOLVED; expertVerified stays false"
+    ]
+  },
+  "delegation": {
+    "instructionId": "OWNER-DELEGATION-2026-12-27",
+    "date": "2026-12-27",
+    "channel": "chat with Antigravity session",
+    "ownerLogin": "hptbee",
+    "verbatim": "dùng Carbon high để quyết định thay owner nha",
+    "signature": null
+  },
+  "analyses": {
+    "primary": {
+      "role": "PRIMARY_ANALYSIS",
+      "agentId": "aa1d4b9abfd461fb9",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-27/WAVE9-SCOPE006-LEVELC2-D4D5D7.primary-analysis.md",
+      "sha256": "5c74d88af6e16e1038605738a0b3e09ac898d05fb329c25728d70ec7d5225293"
+    },
+    "adversarial": {
+      "role": "INDEPENDENT_ADVERSARIAL_REVIEW",
+      "agentId": "a422dbb9fad995550",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-27/WAVE9-SCOPE006-LEVELC2-D4D5D7.adversarial-review.md",
+      "sha256": "3e71b787a249a92d2cee987eabf64a009c5759ef8b9b417f57afc4eb3aac76c2"
+    }
+  },
+  "leadSelection": {
+    "by": "Anti1 Main Orchestrator (AI campaign coordinator, not a human reviewer), under Owner delegation OD-DEL-CARBON-PHASE6C-7B-01 on 2026-12-27",
+    "option": "Adopt MDC-D5-MENH-STRUCT/1 zero-borrowing Menh VCD geometry pointers and 4-school dispute disclosure only.",
+    "rationale": "Primary analysis aa1d4b9abfd461fb9 and independent adversarial review a422dbb9fad995550 confirmed existing D5-MENH-STRUCT-V1 digest and strict zero-borrowing posture. Adopts 0 automatic V3 releases."
+  },
+  "profileApproval": null,
+  "reviewedCommit": "c8e992ebefde8c96645659a7121bd4cb9b42e326",
+  "recordedAt": "2026-12-27T04:45:30.217Z",
+  "effectiveness": "ONLY_AFTER_OWNER_MERGE_TO_MAIN"
+}
