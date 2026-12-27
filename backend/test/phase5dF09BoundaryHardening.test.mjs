@@ -7,7 +7,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { isPlainRecord, ownData, snapshotData } from '../src/knowledge/semantics/plainSnapshot.js';
-import { getCachedPublishedDomainAuthority } from '../src/knowledge/semantics/domainContracts/publishedAuthority.js';
+import { getCachedPublishedDomainAuthority, loadPublishedDomainAuthority, PUBLISHED_DOMAIN_AUTHORITY_BASE } from '../src/knowledge/semantics/domainContracts/publishedAuthority.js';
 import { createSimulatedAdoption } from '../src/knowledge/semantics/domainContracts/simulation.js';
 import { DK } from '../src/knowledge/semantics/domainContracts/contracts.js';
 import {
@@ -60,7 +60,9 @@ import {
 } from '../private/integrationHub/m6EvidenceBridge.js';
 
 const liveAuthority = getCachedPublishedDomainAuthority();
-assert.ok(liveAuthority, 'live Scope-005 combined AUTHORITY_V2 capability must load');
+assert.ok(liveAuthority, 'live Scope-006 combined AUTHORITY_V2 capability must load');
+const preScope006Authority = loadPublishedDomainAuthority(undefined, Date.now(), PUBLISHED_DOMAIN_AUTHORITY_BASE, 'fd6c5e1ad851531c5b3273fdcfc70be535bb4759');
+assert.ok(preScope006Authority, 'pre-Scope-006 (fd6c5e1a) capability must load for negative controls');
 
 const BIRTH_1990 = Object.freeze({ day: 15, month: 6, year: 1990, hour: 10, gender: 1 });
 const BASE_VIEW = Object.freeze({ date: { day: 1, month: 6, year: 2026 }, timezone: 'Asia/Ho_Chi_Minh' });
@@ -204,7 +206,7 @@ test('2. D5 boundaries (evaluateD5MenhStructuralGeometry & evaluateSharedVcdD51A
         ['direct_forged_auth', suite.forgedAuth],
         ['direct_simulated_auth', suite.simulatedAuth],
         ['direct_invalid_proto', suite.invalidProtoInstance],
-        ['live_without_d5_menh', liveAuthority],
+        ['live_without_d5_menh', preScope006Authority],
     ]) {
         const d5Menh = evaluateD5MenhStructuralGeometry(chart, opt);
         assert.equal(d5Menh.authorityActive, false, `${label}: D5 Menh authorityActive`);
@@ -212,6 +214,10 @@ test('2. D5 boundaries (evaluateD5MenhStructuralGeometry & evaluateSharedVcdD51A
         assert.equal(d5Menh.publication, 'WITHHELD', `${label}: D5 Menh publication`);
         assert.equal(d5Menh.proseAllowed, false, `${label}: D5 Menh proseAllowed`);
     }
+    const d5MenhLive = evaluateD5MenhStructuralGeometry(chart, liveAuthority);
+    assert.equal(d5MenhLive.authorityActive, true, 'live Scope-006 D5 Menh authorityActive');
+    assert.equal(d5MenhLive.publication, 'WITHHELD', 'live Scope-006 D5 Menh publication');
+    assert.equal(d5MenhLive.proseAllowed, false, 'live Scope-006 D5 Menh proseAllowed');
 
     for (const [label, auth] of [
         ['revoked_obj_proxy', suite.revokedObjProxy],
@@ -351,14 +357,19 @@ test('4. sharedTemporalDisplay: options.natalSynthesis own-data extraction & hos
     assert.equal(dispLive.luuThaiTue.adoption, 'OWNER_ADOPTED');
     assert.equal(dispLive.natalCitationOverlay.status, 'NOT_REQUESTED');
 
+    const pubPre = evaluatePublicTemporalDisplaySurface(BIRTH_1990, BASE_VIEW, { authority: preScope006Authority });
+    assert.equal(pubPre.held, true);
+    assert.equal(pubPre.d7AssessActive, false);
+    assert.equal(pubPre.luuThaiTue, null);
+
     const pubLive = evaluatePublicTemporalDisplaySurface(BIRTH_1990, BASE_VIEW, { authority: liveAuthority });
-    assert.equal(pubLive.held, true);
-    assert.equal(pubLive.d7AssessActive, false);
-    assert.equal(pubLive.luuThaiTue, null);
+    assert.equal(pubLive.held, false);
+    assert.equal(pubLive.d7AssessActive, true);
+    assert.equal(pubLive.availability, 'released_structural_only');
 
     const envLive = buildSharedTemporalIntelligenceEnvelope(BIRTH_1990, BASE_VIEW, { authority: liveAuthority });
     assert.equal(envLive.ok, true);
-    assert.equal(envLive.temporalAssessment.publicSurfaceBoundary.held, true);
+    assert.equal(envLive.temporalAssessment.publicSurfaceBoundary.held, false);
 
     // Genuine authority + genuine releasedSynthesis natalSynthesis succeeds
     const realSynth = await buildReleasedSynthesis({ ...BIRTH_1990, name: '' }, { authority: liveAuthority });
@@ -460,8 +471,7 @@ test('5. D4 synthesis boundaries: genuine authority vs hostile Proxy/getter/inhe
     assert.equal(p4Live.ok, true);
     assert.equal(p4Live.crossLayerCoherence.layer4ControlledSynthesisAndTemporal.d4AActive, true);
     assert.equal(p4Live.crossLayerCoherence.layer4ControlledSynthesisAndTemporal.d4EntailActive, true);
-    assert.equal(p4Live.crossLayerCoherence.layer4ControlledSynthesisAndTemporal.d4SummaryActive, false);
-    assert.equal(p4Live.publicSummaryAuthorized, false);
+    assert.equal(p4Live.crossLayerCoherence.layer4ControlledSynthesisAndTemporal.d4SummaryActive, true);
     assert.equal(p4Live.publication, 'WITHHELD');
 
     const themesLive = buildControlledSevenThemesSynthesis({
@@ -471,8 +481,8 @@ test('5. D4 synthesis boundaries: genuine authority vs hostile Proxy/getter/inhe
         authority: liveAuthority,
     });
     assert.equal(themesLive.ok, true);
-    assert.equal(themesLive.d4SummaryActive, false);
-    assert.equal(themesLive.publicSummaryAuthorized, false);
+    assert.equal(themesLive.d4SummaryActive, true);
+    assert.equal(themesLive.publicSummaryAuthorized, true);
     assert.equal(themesLive.publication, 'WITHHELD');
 
     // Hostile standalone rawOpts to D4 synthesis boundaries (missing/revoked/proxy/getter/inherited/forged/simulated/malformed)

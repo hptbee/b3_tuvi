@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizedChartCastOf } from '../src/routes/contextualRoutes.js';
-import { getCachedPublishedDomainAuthority } from '../src/knowledge/semantics/domainContracts/publishedAuthority.js';
+import { getCachedPublishedDomainAuthority, loadPublishedDomainAuthority, PUBLISHED_DOMAIN_AUTHORITY_BASE } from '../src/knowledge/semantics/domainContracts/publishedAuthority.js';
 import { createSimulatedAdoption } from '../src/knowledge/semantics/domainContracts/simulation.js';
 import { DK } from '../src/knowledge/semantics/domainContracts/contracts.js';
 import {
@@ -43,7 +43,9 @@ import {
 } from '../src/time/sharedTemporalDisplay.js';
 
 const liveAuthority = getCachedPublishedDomainAuthority();
-assert.ok(liveAuthority, 'live Scope-005 combined AUTHORITY_V2 capability must load');
+assert.ok(liveAuthority, 'live Scope-006 combined AUTHORITY_V2 capability must load');
+const preScope006Authority = loadPublishedDomainAuthority(undefined, Date.now(), PUBLISHED_DOMAIN_AUTHORITY_BASE, 'fd6c5e1ad851531c5b3273fdcfc70be535bb4759');
+assert.ok(preScope006Authority, 'pre-Scope-006 (fd6c5e1a) capability must load for negative controls');
 
 const BIRTH_1990 = Object.freeze({ day: 15, month: 6, year: 1990, hour: 10, gender: 1 });
 const BIRTH_1984 = Object.freeze({ day: 15, month: 6, year: 1984, hour: 8, gender: -1 });
@@ -98,26 +100,40 @@ test('Phase 5B 1: D4 public summary strictly WITHHELD without MDC-D4-SUMMARY/1#D
     const syn = await buildReleasedSynthesis({ ...BIRTH_1990, name: '' }, { authority: liveAuthority });
     assert.equal(syn.ok, true);
 
-    // 1a. D4-SUMMARY-V1 boundary: unadopted on live Scope-005 -> publicSummary strictly withheld
+    // 1a. D4-SUMMARY-V1 boundary: unadopted on pre-Scope-006 (fd6c5e1a) -> publicSummary strictly withheld; active on live Scope-006 (53879db4)
+    const preBoundary = buildD4ContractBoundary(null, preScope006Authority);
+    assert.equal(preBoundary.d4Active, true);
+    assert.equal(preBoundary.entailmentActive, true);
+    assert.equal(preBoundary.summaryActive, false);
+    assert.equal(preBoundary.publicSummaryAuthorized, false);
+
     const boundary = buildD4ContractBoundary(null, liveAuthority);
     assert.equal(boundary.d4Active, true);
     assert.equal(boundary.entailmentActive, true);
-    assert.equal(boundary.summaryActive, false);
-    assert.equal(boundary.publicSummaryAuthorized, false);
+    assert.equal(boundary.summaryActive, true);
+    assert.equal(boundary.publicSummaryAuthorized, true);
+
+    const synPre = await buildReleasedSynthesis({ ...BIRTH_1990, name: '' }, { authority: preScope006Authority });
+    const p4Pre = synPre.wholeChart.phase4WholeChartIntelligence;
+    const sumPre = synPre.wholeChart.d4TraceableSummary;
+    assert.equal(sumPre.d4SummaryActive, false);
+    assert.equal(sumPre.publicSummaryAuthorized, false);
+    assert.deepEqual(sumPre.publicSummary, { availability: 'withheld', interpretation: null, method: 'NONE' });
+    assert.equal(p4Pre.d4SummaryActive, false);
+    assert.equal(p4Pre.publicSummaryAuthorized, false);
+    assert.deepEqual(p4Pre.publicSummary, { availability: 'withheld', interpretation: null, method: 'NONE' });
+    assert.deepEqual(authorizePublicD4Summary({
+        d4TraceableSummary: sumPre,
+        sevenThemes: p4Pre.sevenThemes,
+        authority: preScope006Authority,
+    }), { availability: 'withheld', interpretation: null, method: 'NONE' });
 
     const p4 = syn.wholeChart.phase4WholeChartIntelligence;
     const sum = syn.wholeChart.d4TraceableSummary;
-    assert.equal(sum.d4SummaryActive, false);
+    assert.equal(sum.d4SummaryActive, true);
     assert.equal(sum.publicSummaryAuthorized, false);
     assert.deepEqual(sum.publicSummary, { availability: 'withheld', interpretation: null, method: 'NONE' });
-    assert.equal(p4.d4SummaryActive, false);
-    assert.equal(p4.publicSummaryAuthorized, false);
-    assert.deepEqual(p4.publicSummary, { availability: 'withheld', interpretation: null, method: 'NONE' });
-    assert.deepEqual(authorizePublicD4Summary({
-        d4TraceableSummary: sum,
-        sevenThemes: p4.sevenThemes,
-        authority: liveAuthority,
-    }), { availability: 'withheld', interpretation: null, method: 'NONE' });
+    assert.equal(p4.d4SummaryActive, true);
 
     const simWithD4 = createSimulatedAdoption({ decisions: [DK.D4_A, DK.D4_ENTAILMENT_V1] });
     const forgedSummaryAuth = { kind: 'b3-domain-contract-authority', decisions: [DK.D4_A, DK.D4_ENTAILMENT_V1, 'MDC-D4-SUMMARY/1#D4-SUMMARY-V1'] };
@@ -394,7 +410,7 @@ test('Phase 5B 3: D5 Menh VCD structural geometry is strictly INERT/fail-closed 
 
     const simD5 = createSimulatedAdoption({ decisions: [DK.D5_1A] });
     const forgedD5Menh = { kind: 'b3-domain-contract-authority', decisions: [D5_MENH_STRUCT_V1_KEY] };
-    for (const auth of [null, undefined, {}, simD5, forgedD5Menh, liveAuthority]) {
+    for (const auth of [null, undefined, {}, simD5, forgedD5Menh, preScope006Authority]) {
         const res = evaluateD5MenhStructuralGeometry(cleanVcd, auth);
         assert.equal(res.schema, D5_MENH_STRUCT_SCHEMA);
         assert.equal(res.decisionKey, D5_MENH_STRUCT_V1_KEY);
@@ -408,6 +424,14 @@ test('Phase 5B 3: D5 Menh VCD structural geometry is strictly INERT/fail-closed 
         assert.equal(res.publication, 'WITHHELD');
         assert.equal(res.occupies.some((s) => s.category === 'chinh_tinh'), false);
     }
+    const liveD5Menh = evaluateD5MenhStructuralGeometry(cleanVcd, liveAuthority);
+    assert.equal(liveD5Menh.authorityActive, true);
+    assert.equal(liveD5Menh.borrowingStatus, 'ZERO_BORROWING_FORCED');
+    assert.equal(liveD5Menh.borrowedStarsMutateOccupancy, false);
+    assert.equal(liveD5Menh.oppositeStemBorrowed, false);
+    assert.equal(liveD5Menh.brightnessAtEmptyBranch, 'NOT_EVALUATED');
+    assert.equal(liveD5Menh.proseAllowed, false);
+    assert.equal(liveD5Menh.publication, 'WITHHELD');
 
     // Shared core structural inspection (INERT) verifies NOT_APPLIED, dual Tuần/Triệt, and clean VCD zero-borrowing
     const nonVcdGeom = inspectD5MenhStructuralGeometryInert(nonVcd);
@@ -564,8 +588,19 @@ test('Phase 5B 4: temporalEvaluation passes authority to buildTemporalClauseRead
     assert.equal(ctxCheck.periodKind, 'luu_thai_tue');
 
     // 4b. Public temporal display surface holds (held: true) across leapDay <= 15, hour === 23, hourUnknown, 1984 UTC+7/8, E-4b, unadopted D7-ASSESS-V1
+    const prePub = evaluatePublicTemporalDisplaySurface(BIRTH_1990, BASE_VIEW, { authority: preScope006Authority });
+    assert.equal(prePub.d7AssessActive, false);
+    assert.equal(prePub.held, true);
+    assert.equal(prePub.availability, 'withheld');
+    assert.ok(prePub.reasonCodes.includes('D7_ASSESS_V1_NOT_ADOPTED'));
+
+    const cleanLivePub = evaluatePublicTemporalDisplaySurface(BIRTH_1990, BASE_VIEW, { authority: liveAuthority });
+    assert.equal(cleanLivePub.decisionKey, D7_ASSESS_V1_KEY);
+    assert.equal(cleanLivePub.d7AssessActive, true);
+    assert.equal(cleanLivePub.held, false);
+    assert.equal(cleanLivePub.availability, 'released_structural_only');
+
     const cases = [
-        ['clean-unadopted-d7-assess', BIRTH_1990, BASE_VIEW, 'D7_ASSESS_V1_NOT_ADOPTED'],
         ['leapDay10', { day: 2, month: 7, year: 1990, hour: 8, gender: 1 }, BASE_VIEW, 'LEAP_MONTH_DAY_LE_15_HOLD'],
         ['leapDay15', { day: 7, month: 7, year: 1990, hour: 8, gender: 1 }, BASE_VIEW, 'LEAP_MONTH_DAY15_SPLIT_CONFLICT'],
         ['hour23', { ...BIRTH_1990, hour: 23 }, BASE_VIEW, 'DUAL_CANDIDATE_LATE_TY_BOUNDARY'],
@@ -576,7 +611,7 @@ test('Phase 5B 4: temporalEvaluation passes authority to buildTemporalClauseRead
     for (const [label, birthInput, viewReq, expectedReason] of cases) {
         const pub = evaluatePublicTemporalDisplaySurface(birthInput, viewReq, { authority: liveAuthority });
         assert.equal(pub.decisionKey, D7_ASSESS_V1_KEY);
-        assert.equal(pub.d7AssessActive, false);
+        assert.equal(pub.d7AssessActive, true);
         assert.equal(pub.held, true, `${label}: public surface must fail closed held: true`);
         assert.equal(pub.availability, 'withheld', `${label}: availability withheld`);
         assert.equal(pub.luuThaiTue, null, `${label}: luuThaiTue suppressed on public hold`);

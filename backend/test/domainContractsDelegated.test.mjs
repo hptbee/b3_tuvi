@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CONTRACTS, DECISION_SPEC, DK, D1_PROFILE_PIN } from '../src/knowledge/semantics/domainContracts/contracts.js';
+import { CONTRACTS, DECISION_SPEC, DK, D1_PROFILE_PIN, specOf } from '../src/knowledge/semantics/domainContracts/contracts.js';
 import { resolveDomainContractAuthority, activeDecisions, trustedBaseProblems, ADOPTION_PINS_PATH, TRUSTED_ADOPTION_RECORD_SHA256 } from '../src/knowledge/semantics/domainContracts/authority.js';
 import { adoptionPathFor } from '../src/knowledge/semantics/domainContracts/contracts.js';
 import {
@@ -177,4 +177,40 @@ test('(f) real adapter: inactive while only on a branch; active (D1 + DN-COMBINE
     assert.deepEqual(after.report.decisions, [DK.D1, DK.DN_COMBINED].sort());
     assert.deepEqual(after.report.delegatedDecisions, [DK.D1, DK.DN_COMBINED].sort());
     for (const c of CONTRACTS) if (c.id !== D1D6.id) assert.equal(after.report.contracts[c.id].adopted, false);
+});
+
+test('W10A-L1: delegatedRecordProblems closes intra-contract requires while leaving cross-contract requires to closeDecisions', () => {
+    const D4SUM = CONTRACTS.find((c) => c.id === 'MDC-D4-SUMMARY/1');
+    const D7ASSESS = CONTRACTS.find((c) => c.id === 'MDC-D7-ASSESS/1');
+    assert.ok(D4SUM && D7ASSESS);
+    const makeCrossRec = (c, id, dk) => {
+        const s = specOf(c);
+        return {
+            id, schema: DELEGATED_SCHEMA, decisionKind: DELEGATED_KIND, status: 'DELEGATED_DECISION_RECORDED',
+            decisionRef: { spec: s.path, specSha256: s.sha256, decisionId: c.decisionId, reviewedContract: c.docPath },
+            statementsSelected: ['S1'],
+            scope: { decisionKeys: [dk], leftUnresolved: [] },
+            delegation: { instructionId: REG.id, date: REG.date, channel: REG.channel, ownerLogin: REG.ownerLogin, verbatim: REG.verbatim, signature: null },
+            analyses: {
+                primary: { role: 'PRIMARY_ANALYSIS', agentId: 'a8687825c973c9fd4', model: 'gemini-4-carbon-high', path: PRIMARY, sha256: sha(FILES[PRIMARY]) },
+                adversarial: { role: 'INDEPENDENT_ADVERSARIAL_REVIEW', agentId: 'a25a980a4da3ea07d', model: 'gemini-4-carbon-high', path: ADVERSARIAL, sha256: sha(FILES[ADVERSARIAL]) },
+            },
+            leadSelection: { by: 'Lead', option: 'OPTION-1', rationale: 'cross-contract prereq test' },
+            profileApproval: null,
+            reviewedCommit: 'd'.repeat(40), recordedAt: '2026-11-09T00:00:00.000Z', effectiveness: 'ONLY_AFTER_OWNER_MERGE_TO_MAIN',
+        };
+    };
+    const d4Text = JSON.stringify(makeCrossRec(D4SUM, 'D4-SUMMARY.ai-delegated', DK.D4_SUMMARY_V1));
+    const d4Res = delegatedRecordProblems(D4SUM, d4Text, ctxFor(d4Text, { docText: readRepo(D4SUM.docPath), specText: readRepo(specOf(D4SUM).path) }));
+    assert.deepEqual(d4Res.problems, []);
+    assert.deepEqual(d4Res.decisions, ['D4-SUMMARY-V1']);
+    const d7Text = JSON.stringify(makeCrossRec(D7ASSESS, 'D7-ASSESS.ai-delegated', DK.D7_ASSESS_V1));
+    const d7Res = delegatedRecordProblems(D7ASSESS, d7Text, ctxFor(d7Text, { docText: readRepo(D7ASSESS.docPath), specText: readRepo(specOf(D7ASSESS).path) }));
+    assert.deepEqual(d7Res.problems, []);
+    assert.deepEqual(d7Res.decisions, ['D7-ASSESS-V1']);
+    // Intra-contract missing prerequisite (DN-COMBINED requires D1 inside MDC-D1-D6/1) is refused
+    const intraText = JSON.stringify(recordOf({ scope: { decisionKeys: [DK.DN_COMBINED], leftUnresolved: [] } }));
+    const intraRes = delegatedRecordProblems(D1D6, intraText, ctxFor(intraText));
+    assert.deepEqual(codes(intraRes), ['DELEGATED_SCOPE_INVALID']);
+    assert.deepEqual(intraRes.decisions, []);
 });

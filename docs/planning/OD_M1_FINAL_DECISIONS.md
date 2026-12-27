@@ -204,6 +204,7 @@ backend/src/knowledge/semantics/autonomousAuthority
 backend/src/interpretation/releasedSynthesisSections.js
 backend/src/knowledge/semantics/interpretationV3/p3FormationPilotReadiness.js
 scripts/qa/supporting-150-owner-path.mjs
+scripts/qa/liveReleaseInvariants.mjs
 backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js
 backend/src/routes/starRoutes.js
 backend/src/routes/contextualRoutes.js

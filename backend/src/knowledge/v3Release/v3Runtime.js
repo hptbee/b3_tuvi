@@ -54,16 +54,18 @@ function maxLedgerReviewedAtMs(ledgerText){
 // is honoured only after a reviewed change moves this pin to an accepted commit that carries it.
 export const V3_DOMAIN_AUTHORITY_BASE='57eee2073cd44fc8c19cfb8aad15f92f2804af3f';
 // AUTHORITY_V2 lane (docs/engineering/M3_DOMAIN_CONTRACT_RUNTIME.md, v2 section). Set by a reviewed change to the full SHA of an accepted
-// origin/main commit that contains the v2 records: merge fd6c5e1a (#1066) carries the genesis, the v2 records, all five one-off scope
+// origin/main commit that contains the v2 records: merge 53879db4 (#1150) carries the genesis, the v2 records, all six one-off scope
 // extensions AUTHORITY_V2.scope-001 (MDC-P2BR/1, active since d539bf6e / #621), AUTHORITY_V2.scope-002 (MDC-SUPCTX/1 S1-S3, OD-SUPCTX-W7-01,
 // active since 048371b3 / #854), AUTHORITY_V2.scope-003 (Tier-1 MDC-SUPBR/1, MDC-SUPSET/1, MDC-SUPGRP/1, OD-SUP-TIER1-01, active since
 // 84b94e33 / #1027), AUTHORITY_V2.scope-004 (Cluster-94 MDC-P2-HAO/1, MDC-COSTAR/1, MDC-SUPBR-EXT/1, MDC-SPEC-AUX-VAR/1, minimal
-// MDC-D2/1, MDC-D4/1, MDC-D7/1, and MDC-LEVELC/1, OD-DOM-CLUSTERS-94-01 / OD-DEL-CARBON-ULTIMATE-01, active since e66d483b / #1052), and
+// MDC-D2/1, MDC-D4/1, MDC-D7/1, and MDC-LEVELC/1, OD-DOM-CLUSTERS-94-01 / OD-DEL-CARBON-ULTIMATE-01, active since e66d483b / #1052),
 // AUTHORITY_V2.scope-005 (Phase 3 MDC-D2P3/1, MDC-D5/1, MDC-SUPCTX-S4/1, MDC-CT13/1, MDC-LEVELC-MAJOR/1, MDC-D4-ENTAIL/1, MDC-D3-TUHOA/1,
-// MDC-TINHHE-DERIVED/1, OD-DOM-PHASE3-SCOPE005-01 / OWNER-DELEGATION-2026-12-07), and the 24-pin adoptionPins.v2.json.
-// Earlier v2 bases: 8bb26890 (#530/#600), d539bf6e (#606/#621), 048371b3 (#854), 84b94e33 (#1027), and e66d483b (#1052). null would close the lane (v1 only).
+// MDC-TINHHE-DERIVED/1, OD-DOM-PHASE3-SCOPE005-01 / OWNER-DELEGATION-2026-12-07, active since fd6c5e1a / #1066), and
+// AUTHORITY_V2.scope-006 (Phase 6C-7B MDC-LEVELC/2, MDC-SCOPE006-FORM/2, MDC-D4-SUMMARY/1, MDC-D5-MENH-STRUCT/1, MDC-D7-ASSESS/1,
+// OD-DOM-PHASE6C-7B-SCOPE006-01 / OD-DEL-CARBON-PHASE6C-7B-01 / OWNER-DELEGATION-2026-12-27), and the 29-pin adoptionPins.v2.json.
+// Earlier v2 bases: 8bb26890 (#530/#600), d539bf6e (#606/#621), 048371b3 (#854), 84b94e33 (#1027), e66d483b (#1052), and fd6c5e1a (#1066). null would close the lane (v1 only).
 // No environment variable, flag, option or request input sets or overrides it.
-export const V3_DOMAIN_AUTHORITY_V2_BASE='fd6c5e1ad851531c5b3273fdcfc70be535bb4759';
+export const V3_DOMAIN_AUTHORITY_V2_BASE='53879db4082ff49a0860aa35b3f38ff3624d7b61';
 const OWNER_MODES=new Set(['OWNER_ADOPTION',COMBINED_AUTHORITY_MODE]);
 const DERIVED_DECISION_KEYS=new Set(['MDC-LEVELC/1#OD-SUP-DERIVED-01','MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01']);
 const isDerivedRecord=r=>Boolean(r.servedUnder?.decisions?.some(d=>DERIVED_DECISION_KEYS.has(d)));

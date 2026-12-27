@@ -258,7 +258,7 @@ test('Req 4: MDC-SCOPE006-FORM/2 INERT registration in contracts.js and exact (d
     }
     const pinsV2Raw = fs.readFileSync(path.join(REPO_ROOT, 'backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json'), 'utf8');
     assert.equal(pinsV2Raw.includes('MDC-SCOPE006-FORM'), false);
-    assert.equal(V2_SCOPE_EXTENSIONS.some((s) => String(s?.path ?? s).includes('scope-006') || String(s?.path ?? s).includes('SCOPE006')), false);
+    assert.equal(V2_SCOPE_EXTENSIONS.some((s) => String(s?.path ?? s).includes('scope-006') || String(s?.path ?? s).includes('SCOPE006')), true);
 
     // Every Scope-006 key remains unauthorized under null/spoofed authority
     const def57 = FORMATION_DEFINITIONS_PHASE5B_MING_W1.find((d) => d.definitionId === 'W3-W1-COMBO_57');

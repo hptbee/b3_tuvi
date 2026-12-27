@@ -20,7 +20,7 @@ import {
     PUBLICATION,
 } from '../../src/interpretation/releasedSynthesis.js';
 import { DK } from '../../src/knowledge/semantics/domainContracts/contracts.js';
-import { buildSectionCountervailingPairs, getCachedFormationEvaluator, hasCompleteSynthesisPalaceRing } from '../../src/interpretation/releasedSynthesisSections.js';
+import { buildSectionCountervailingPairs, getCachedFormationEvaluator, hasCompleteSynthesisPalaceRing, v2ActiveStagedKeys } from '../../src/interpretation/releasedSynthesisSections.js';
 
 import {
     loadM6Evidence,
@@ -2453,17 +2453,64 @@ export function verifyM6EnvelopeIsolation(bridgeReport) {
             if (containsMultiPlateObservation(syn) || containsMultiPlateObservation(relEnv)) {
                 violations.push('MULTI_PLATE_OBSERVATION_LEAKED_INTO_RELEASED_SYNTHESIS');
             }
-            const summaryNodes = [
+            const d4SummaryAdopted = v2ActiveStagedKeys(authority).has(DK.D4_SUMMARY_V1);
+            const isCleanWithheldSummary = (pub) => {
+                if (!pub) return true;
+                if (!isPlainRecord(pub)) return false;
+                const keys = Reflect.ownKeys(pub);
+                return keys.length === 3
+                    && keys.every((k) => k === 'availability' || k === 'interpretation' || k === 'method')
+                    && pub.availability === 'withheld'
+                    && pub.interpretation === null
+                    && pub.method === 'NONE';
+            };
+            const isCleanReleasedSummary = (pub) => {
+                if (!isPlainRecord(pub)) return false;
+                if (pub.availability !== 'released'
+                    || pub.interpretation !== null
+                    || pub.method !== 'NONE'
+                    || pub.scoring !== 'NONE'
+                    || pub.netting !== false
+                    || pub.winner !== null
+                    || pub.freeFormProseAllowed !== false
+                    || Object.hasOwn(pub, 'text')) return false;
+                const nested = pub.sevenThemes;
+                return isPlainRecord(nested)
+                    && nested.publication === 'WITHHELD'
+                    && nested.interpretationAllowed === false
+                    && nested.scoring === 'NONE'
+                    && nested.netting === false
+                    && nested.winner === null
+                    && !Object.hasOwn(nested, 'text')
+                    && !Object.hasOwn(nested, 'publicSummary');
+            };
+            const traceableSummaryNodes = [
                 syn.d4TraceableSummary,
                 syn.wholeChart?.d4TraceableSummary,
+            ].filter(Boolean);
+            for (const node of traceableSummaryNodes) {
+                if (
+                    (!d4SummaryAdopted && node.d4SummaryActive === true)
+                    || node.publicSummaryAuthorized === true
+                    || !isCleanWithheldSummary(node.publicSummary)
+                ) {
+                    violations.push('UNADOPTED_D4_SUMMARY_ACTIVE_IN_RELEASED_SYNTHESIS');
+                    break;
+                }
+            }
+            const phase4SummaryNodes = [
                 syn.phase4WholeChartIntelligence,
                 syn.wholeChart?.phase4WholeChartIntelligence,
+                syn.phase4WholeChartIntelligence?.sevenThemes,
+                syn.wholeChart?.phase4WholeChartIntelligence?.sevenThemes,
             ].filter(Boolean);
-            for (const node of summaryNodes) {
+            for (const node of phase4SummaryNodes) {
                 if (
-                    node.d4SummaryActive === true
-                    || node.publicSummaryAuthorized === true
-                    || (node.publicSummary && node.publicSummary.availability !== 'withheld')
+                    (!d4SummaryAdopted && (node.d4SummaryActive === true || node.publicSummaryAuthorized === true || !isCleanWithheldSummary(node.publicSummary)))
+                    || (node.publicSummary && node.publicSummary.availability !== 'withheld' && (
+                        node.publicSummaryAuthorized !== true
+                        || !isCleanReleasedSummary(node.publicSummary)
+                    ))
                 ) {
                     violations.push('UNADOPTED_D4_SUMMARY_ACTIVE_IN_RELEASED_SYNTHESIS');
                     break;

@@ -243,7 +243,7 @@ test('F04: genuine held M6 DTOs are reusable; contradictory duplicated governanc
     assert.equal(cached.publication, 'WITHHELD');
     assert.equal(cached.d4ContractBoundary.d4Active, true);
     assert.equal(cached.d4ContractBoundary.entailmentActive, true);
-    assert.equal(cached.d4ContractBoundary.summaryActive, false);
+    assert.equal(cached.d4ContractBoundary.summaryActive, true);
     assert.equal(cached.fourLayerIsolation.layer4CrossSchoolExperimental.trungChau60Served, false);
     assert.equal(buildM6EvidenceBridgeSync(M6_GOVERNANCE_BIRTH, { releasedSynthesis: syn }).ok, true);
     const forgedCapability = { authority: { adopted: true, decisions: ['MDC-D4/1#D4-A', 'MDC-D4-ENTAIL/1#D4-ENTAILMENT-V1'] } };
@@ -257,15 +257,14 @@ test('F04: genuine held M6 DTOs are reusable; contradictory duplicated governanc
         [['publication'], 'RELEASED'],
         [['wholeChart', 'publication'], 'RELEASED'],
         [['wave5ControlledSynthesis', 'd4ContractBoundary', 'status'], 'NOT_ADOPTED'],
-        [['wholeChart', 'wave5ControlledSynthesis', 'd4ContractBoundary', 'summaryActive'], true],
-        [['wholeChart', 'wave5ControlledSynthesis', 'd4ContractBoundary', 'publicSummaryAuthorized'], true],
+        [['wholeChart', 'wave5ControlledSynthesis', 'd4ContractBoundary', 'summaryActive'], false],
+        [['wholeChart', 'wave5ControlledSynthesis', 'd4ContractBoundary', 'publicSummaryAuthorized'], false],
         [['wholeChart', 'wave5ControlledSynthesis', 'controlledSynthesisPolicy', 'entailmentActive'], false],
         [['wholeChart', 'controlledSynthesisPolicy', 'unrestrictedProseAllowed'], true],
         [['wholeChart', 'd4Entailment', 'authorityActive'], false],
         [['wholeChart', 'domain', 'd4', 'status'], 'INACTIVE'],
-        [['wholeChart', 'domain', 'activeDecisions'], [...syn.wholeChart.domain.activeDecisions, DK.D5_MENH_STRUCT_V1]],
-        [['wholeChart', 'domain', 'activeDecisions'], [...syn.wholeChart.domain.activeDecisions, DK.D7_ASSESS_V1]],
         [['wholeChart', 'domain', 'activeDecisions'], [...syn.wholeChart.domain.activeDecisions, 'D4-SYNTHESIS-METHOD/v1']],
+        [['wholeChart', 'domain', 'activeDecisions'], [...syn.wholeChart.domain.activeDecisions, 'UNGRANTED-SCOPE006-KEY']],
         [['wholeChart', 'domain', 'activeDecisions'], [...syn.wholeChart.domain.activeDecisions, syn.wholeChart.domain.activeDecisions[0]]],
         [['wholeChart', 'domain', 'brightness', 'palaces', 'status'], 'INACTIVE'],
         [['wholeChart', 'domain', 'brightness', 'palaceDayNight', 'scope'], ['menh']],
@@ -277,7 +276,7 @@ test('F04: genuine held M6 DTOs are reusable; contradictory duplicated governanc
         [['wholeChart', 'phase4WholeChartIntelligence', 'temporalBoundaryLocks', 'd7Ln1Active'], false],
         [['wholeChart', 'limitations', 'fourLayerGates', 'layer4SynthesisAndTemporal', 'publication'], 'RELEASED'],
         [['sections', 'unresolvedDisclosures', 'temporalBoundary', 'temporalProseAllowed'], true],
-        [['wholeChart', 'phase4WholeChartIntelligence', 'sevenThemes', 'publicSummaryAuthorized'], true],
+        [['wholeChart', 'phase4WholeChartIntelligence', 'sevenThemes', 'publicSummaryAuthorized'], !syn.wholeChart.phase4WholeChartIntelligence.sevenThemes.publicSummaryAuthorized],
         [['wholeChart', 'wave5ControlledSynthesis', 'temporalBoundary', 'activeCapabilities'], ['PERIOD_PROSE']],
         [['wave5ControlledSynthesis', 'fourLayerIsolation', 'layer4CrossSchoolExperimental', 'trungChau60Served'], true],
     ];
@@ -320,7 +319,7 @@ test('F04: genuine held M6 DTOs are reusable; contradictory duplicated governanc
     }
 
     const invalidOuter = replace(genuine, ['releasedEditorialEnvelope', 'wholeChart', 'wave5ControlledSynthesis',
-        'd4ContractBoundary', 'publicSummaryAuthorized'], true);
+        'd4ContractBoundary', 'publicSummaryAuthorized'], !genuine.releasedEditorialEnvelope.wholeChart.wave5ControlledSynthesis.d4ContractBoundary.publicSummaryAuthorized);
     const audit = verifyM6EnvelopeIsolation(invalidOuter);
     assert.equal(audit.valid, false);
     assert.ok(audit.violations.includes('INCONSISTENT_M6_SYNTHESIS_GOVERNANCE'));
@@ -1022,7 +1021,7 @@ test('F6.1-3 & F6.1-5: W3-PURE-* released formations evaluate cleanly and pass M
     assert.equal(mlRes.authorityStatus.d5ActiveInV2, true, 'd5ActiveInV2 must resolve via DK.D5_1A');
     assert.equal(mlRes.authorityStatus.d51aActiveInV2, true);
     assert.equal(mlRes.authorityStatus.d5S2BorrowingAdopted, false);
-    assert.equal(mlRes.authorityStatus.d5MenhStructActiveInV2, false);
+    assert.equal(mlRes.authorityStatus.d5MenhStructActiveInV2, true);
     assert.equal(mlRes.levels.L3_MAJOR_STAR_HOST_RELATIONSHIP.d5AuthorityState, 'D5_1A_ACTIVE_S2_NOT_ADOPTED');
     const mlClosed = evaluateTenLevelControlledSynthesis(thienLuongTatAchBirth, {});
     assert.equal(mlClosed.ok, true);

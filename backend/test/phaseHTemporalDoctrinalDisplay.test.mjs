@@ -765,13 +765,14 @@ test('P6D-T002: 1984 divergence hold/disclosure strictly scoped to 69 divergent 
                 assert.equal(disc, null, `${side} ${tag}: year1984Disclosure null outside 1984`);
             }
 
-            // MDC-D7-ASSESS/1 remains unadopted independently of the 1984 hold
+            // MDC-D7-ASSESS/1 active on live Scope-006 (pre-Scope-006 D7_ASSESS_V1_NOT_ADOPTED controls live in phase5bSynthesisTemporalD5Hardening & phase5dF09BoundaryHardening)
             const boundary = env.temporalAssessment.publicSurfaceBoundary;
-            assert.equal(boundary.d7AssessActive, false, `${side} ${tag}: d7AssessActive false`);
-            assert.equal(boundary.held, true, `${side} ${tag}: held true due to unadopted D7-ASSESS-V1`);
-            assert.ok(
+            assert.equal(boundary.d7AssessActive, true, `${side} ${tag}: d7AssessActive true`);
+            assert.equal(boundary.held, expectedDivergent, `${side} ${tag}: held matches 1984 divergence span`);
+            assert.equal(
                 boundary.reasonCodes.includes('D7_ASSESS_V1_NOT_ADOPTED'),
-                `${side} ${tag}: D7_ASSESS_V1_NOT_ADOPTED checked separately`,
+                false,
+                `${side} ${tag}: D7_ASSESS_V1_NOT_ADOPTED absent on live Scope-006`,
             );
 
             assert.equal(
@@ -822,7 +823,10 @@ test('P6D-T002: 1984 divergence hold/disclosure strictly scoped to 69 divergent 
         else nonDivergentCount += 1;
 
         const boundary = env.temporalAssessment.publicSurfaceBoundary;
-        assert.ok(boundary.reasonCodes.includes('D7_ASSESS_V1_NOT_ADOPTED'));
+        assert.equal(boundary.d7AssessActive, true);
+        const hasOtherHold = boundary.reasonCodes.includes('E4B_TET_VS_LAP_XUAN_HOLD');
+        assert.equal(boundary.held, isDiv || hasOtherHold);
+        assert.equal(boundary.reasonCodes.includes('D7_ASSESS_V1_NOT_ADOPTED'), false);
         assert.equal(boundary.reasonCodes.includes('CALENDAR_1984_UTC7_VS_UTC8_HOLD'), isDiv);
         assert.equal(
             env.temporalAssessment.countervailingEvidence.some(
