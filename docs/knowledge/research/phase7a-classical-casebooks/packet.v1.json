@@ -1,0 +1,96 @@
+{
+  "schema": "b3.wave9-classical-research-packet/1",
+  "packetId": "phase7a-classical-casebooks",
+  "title": "Phase 7A — Classical Casebook Inventory & Expert-Chart Protocol",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "claimedReleasedDelta": 0,
+  "scoring": "NONE",
+  "netting": false,
+  "winner": null,
+  "tanBienPolicyEnforced": "OD-SRC-TB-01_ZERO_NEW_TAN_BIEN_TEXT",
+  "baselineHeadSha": "559f8e4d526856a90849035ecbdcdee5ab6d3132",
+  "expertGoldenGate": {
+    "testFixturesPath": "docs/engineering/TEST_FIXTURES.md",
+    "headingLine": 94,
+    "sectionStatus": "EMPTY_NO_EXPERT_VERIFIED_GOLDEN_CHART",
+    "stratifiedWitnessCorpusCount": 23,
+    "stratifiedWitnessIds": [
+      "quad_duong_nam",
+      "quad_am_nam",
+      "quad_duong_nu",
+      "quad_am_nu",
+      "hr_ty_23",
+      "hr_thin",
+      "hr_ti",
+      "hr_ngo",
+      "hr_mui",
+      "hr_than",
+      "hr_dau",
+      "hr_tuat",
+      "hr_hoi",
+      "leap2_d14",
+      "leap2_d15",
+      "leap2_d16",
+      "leap11_d14",
+      "leap11_d15",
+      "leap11_d16",
+      "c21_2117_uncertain",
+      "c21_2150_0615",
+      "c21_2150_0715",
+      "c21_2199_edge"
+    ],
+    "referenceChart001": {
+      "input": {
+        "name": "",
+        "day": 10,
+        "month": 3,
+        "year": 1993,
+        "hour": 12,
+        "gender": 1
+      },
+      "classification": "BASELINE_ENGINE_CAST_NOT_EXPERT_VERIFIED",
+      "expertVerified": false
+    },
+    "allFixturesExpertVerified": false
+  },
+  "coverageAudit": {
+    "sexCoverage": "male (1) + female (0) via quad_duong_nam / quad_am_nam / quad_duong_nu / quad_am_nu",
+    "hourBoundaries": "hr_ty_23 (late Tý), hr_thin .. hr_hoi",
+    "leapMonthBoundaries": "leap2_d14/15/16 and leap11_d14/15/16",
+    "c21Boundaries": "c21_2117_uncertain, c21_2150_0615, c21_2150_0715, c21_2199_edge",
+    "vcdCheck": "Real VCD charts verified via castLocalChart cohort (no invented golden claims)"
+  },
+  "classicalCasebookInventory": [
+    {
+      "id": "CASEBOOK-QS-J6-MING",
+      "title": "Tử Vi Đẩu Số Toàn Thư (Ming print, juan 6 example charts)",
+      "localStatus": "PARTIAL_AI_DERIVED_CHECKS_IN_classicalDaiHanGolden.test.mjs",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "expertVerified": false
+    },
+    {
+      "id": "CASEBOOK-T1-TAN-BIEN",
+      "title": "Tân Biên (OD-SRC-TB-01 zero new body text)",
+      "localStatus": "QUARANTINED_NO_NEW_TEXT",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "expertVerified": false
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "docs/engineering/TEST_FIXTURES.md",
+      "lfSha256": "50a28e73377679f597f7db0e5d8eb6167060db3beddde574e8e72f0e5036c773"
+    },
+    {
+      "path": "backend/test/stratifiedWitnessCorpus.test.mjs",
+      "lfSha256": "ef6b9cf32bbe6cd925aba833bbd331acdaac64a4e466eadd5100f56dbe4ec810"
+    }
+  ]
+}
