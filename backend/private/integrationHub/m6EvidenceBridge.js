@@ -3230,7 +3230,8 @@ export function verifyM6BridgeLiveReleaseParity(birthInputOrList, options = {}) 
 
     const artifactCountsOk = v3Snap.v3UnitsCount >= 215
         && v3Snap.releasedCount >= 204
-        && v3Snap.withheldCount >= 11
+        && v3Snap.withheldCount >= 0
+        && (v3Snap.releasedCount + v3Snap.withheldCount === v3Snap.v3UnitsCount)
         && v3Snap.releasedCellCount >= 155; // 141 Chính Tinh + 14 Phụ Tinh cells
 
     const allChartsOk = chartReports.length > 0 && chartReports.every((c) => c.ok);

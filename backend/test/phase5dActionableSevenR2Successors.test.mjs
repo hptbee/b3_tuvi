@@ -141,8 +141,26 @@ const reconciliationMutations = [
 for (const [label, expectedError, mutate] of reconciliationMutations) {
     test(`Phase 5D reconciliation rejects ${label}`, () => {
         const bundles = structuredClone(reconciliation.actionableEditorialBundles);
-        const candidates = artifact.candidates.map((candidate) => ({ ...candidate }));
-        const entries = ledger.entries.map((entry) => ({ ...entry }));
+        const byToken = new Map(bundles.map((b) => [b.token, b]));
+        // Pre-promotion historical baseline so mutation tests isolate the exact invariant on bundles[0].
+        const candidates = artifact.candidates.map((candidate) => (
+            byToken.has(candidate.candidateId)
+                ? { candidateId: candidate.candidateId, publication: 'withheld' }
+                : { ...candidate }
+        ));
+        const entries = ledger.entries.map((entry) => {
+            const b = byToken.get(entry.starId);
+            if (!b) return { ...entry };
+            return {
+                ...entry,
+                contentDigest: b.contentDigest,
+                sourceRevision: b.sourceRevision,
+                editorialVersion: b.editorialVersion,
+                aiVerification: [],
+                sourceAuthentication: { status: 'UNRESOLVED' },
+                rights: { status: 'UNRESOLVED' },
+            };
+        });
         mutate(bundles, candidates, entries);
         assert.throws(() => verifyEditorialBundles(bundles, candidates, entries), expectedError);
     });
@@ -276,15 +294,18 @@ test('Phase 5D reconciliation rejects cross-release substitution of the reported
         rel === phase5aPath ? JSON.stringify(wrongBaseline) : fixtureRead(rel)), /PHASE5D_CENSUS_LINEAGE/u);
 });
 
-test('Phase 5D all 7 actionable r2 successors are legitimately RELEASED while 12 units (incl. 3 EXP-4 & historical rejected) stay WITHHELD', () => {
+test('Phase 5D all 7 actionable r2 successors + 3 EXP-4 Stage-1B units are legitimately RELEASED while 9 historical units stay WITHHELD', () => {
     assert.equal(artifact.candidates.length, 1255);
-    assert.equal(artifact.candidates.filter((c) => c.publication === 'released').length, 1243);
-    assert.equal(artifact.candidates.filter((c) => c.publication === 'withheld').length, 12);
+    assert.equal(artifact.candidates.filter((c) => c.publication === 'released').length, 1246);
+    assert.equal(artifact.candidates.filter((c) => c.publication === 'withheld').length, 9);
 
     const expectedReleased = [
         ...PHA_QUAN_MENH_R2_UNIT_IDS,
         'P2:that_sat:quan_loc:1',
         'P2:thai_am:quan_loc:1',
+        'P2:huu_bat:menh:2',
+        'P2:huu_bat:menh:3',
+        'P2:ta_phu:no_boc:2',
     ];
     for (const unitId of expectedReleased) {
         const token = tokenOf(unitId);
@@ -303,9 +324,6 @@ test('Phase 5D all 7 actionable r2 successors are legitimately RELEASED while 12
         'P2:loc_ton:dien_trach:1',
         'P2:liem_trinh:quan_loc:1',
         'P3:formation:tai_loc_giap_ma:1',
-        'P2:huu_bat:menh:2',
-        'P2:huu_bat:menh:3',
-        'P2:ta_phu:no_boc:2',
     ];
     for (const unitId of expectedWithheld) {
         const token = tokenOf(unitId);
@@ -432,10 +450,13 @@ test('AC3 positive & negative controls: decoupled monotonic growth, legitimate p
     };
     const sampleReleasedCandidate = artifact.candidates.find((c) => c.publication === 'released');
 
-    // Build simulated +1 legitimately approved release (1237 released / 18 withheld).
+    // Build pre-promotion baseline (1245/10 with targetBundle withheld) and simulated +1 legitimately approved release (1246/9).
     const makePromotedFixture = ({ aiVerification = [validDecision], sourceAuthentication = { status: 'UNRESOLVED' }, rights = { status: 'UNRESOLVED' } } = {}) => {
         const nextLedger = structuredClone(ledger);
         const ledEntry = nextLedger.entries.find((e) => e.starId === targetBundle.token);
+        ledEntry.contentDigest = targetBundle.contentDigest;
+        ledEntry.sourceRevision = targetBundle.sourceRevision;
+        ledEntry.editorialVersion = targetBundle.editorialVersion;
         ledEntry.aiVerification = aiVerification;
         ledEntry.sourceAuthentication = sourceAuthentication;
         ledEntry.rights = rights;
@@ -464,7 +485,7 @@ test('AC3 positive & negative controls: decoupled monotonic growth, legitimate p
         };
     };
 
-    // Positive: +1 frontendTestFiles (109), +1 backendSerialTests (14), +1 legitimately approved release (1244/11).
+    // Positive: +1 frontendTestFiles (109), +1 backendSerialTests (14), live Stage-1B release counts (1246/9).
     const baseReg = validateRegistry();
     const promotedRead = makePromotedFixture();
     const posRes = verifyReconciliation(reconciliation, promotedRead, {
@@ -473,8 +494,8 @@ test('AC3 positive & negative controls: decoupled monotonic growth, legitimate p
     });
     assert.equal(posRes.ok, true);
     assert.equal(posRes.v3Total, 1255);
-    assert.equal(posRes.v3Released, 1244);
-    assert.equal(posRes.v3Withheld, 11);
+    assert.equal(posRes.v3Released, 1246);
+    assert.equal(posRes.v3Withheld, 9);
 
     // Negative control: unmotivated editorial revision (no motivating rejection on historical digest) must be rejected.
     const huuBat3Bundle = reconciliation.actionableEditorialBundles.find((b) => b.unitId === 'P2:huu_bat:menh:3');

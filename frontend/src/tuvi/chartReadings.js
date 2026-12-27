@@ -5,7 +5,7 @@ const PALACES=Object.keys(PALACE_LABELS);
 const MAJOR_STAR_IDS=new Set(['tu_vi','thien_phu','thai_duong','vu_khuc','thien_dong','liem_trinh','thai_am','tham_lang','cu_mon','thien_tuong','thien_co','thien_luong','that_sat','pha_quan']);
 const SUPPORTING_SUMMARY_KEYS=['releasedCount','explicitCount','derivedCount','favourableCount','unfavourableCount','mixedOrNeutralCount','notEvaluableCount','stars'];
 const SUPPORTING_STAR_KEYS=['starId','releasedCount','regimes'];
-const SUPPORTING_REGIMES=new Set(['explicit_rule','derived_rule']);
+const SUPPORTING_REGIMES=new Set(['explicit_rule','derived_rule','derived_fallback']);
 const exact=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
 const nonNegInt=(v,max=256)=>Number.isInteger(v)&&v>=0&&v<=max;
 function snapshotChartPayload(input){
@@ -54,7 +54,7 @@ function normalizeSupportingSummary(summary){
   if(!exact(entry,SUPPORTING_STAR_KEYS)||typeof entry.starId!=='string'||!Object.hasOwn(CONTEXT_STAR_NAMES,entry.starId)
    ||MAJOR_STAR_IDS.has(entry.starId)
    ||seen.has(entry.starId)||!Number.isInteger(entry.releasedCount)||entry.releasedCount<1||entry.releasedCount>16
-   ||!Array.isArray(entry.regimes)||entry.regimes.length<1||entry.regimes.length>2
+   ||!Array.isArray(entry.regimes)||entry.regimes.length<1||entry.regimes.length>3
    ||!entry.regimes.every(r=>typeof r==='string'&&SUPPORTING_REGIMES.has(r))
    ||new Set(entry.regimes).size!==entry.regimes.length)throw Error();
   seen.add(entry.starId);starUnits+=entry.releasedCount;

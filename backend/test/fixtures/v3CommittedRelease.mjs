@@ -625,6 +625,50 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6bGluaF90aW5oOm1lbmg6Mg': 'e0d63db478f6b4bbe7d17152ec6a7c9d53b912b6de67a77017b2684ebb5bd7e7', // P2:linh_tinh:menh:2
     'v3u-UDI6bGluaF90aW5oOm1lbmg6Mw': '10c0fc3483edaf987db3758d80f8a71f3c31da848e7646be385b3b3b1b370b21', // P2:linh_tinh:menh:3
     'v3u-UDI6ZGlhX2tob25nOm1lbmg6Mg': 'b1a2a5b3bcb7f332e841e90fc9dadf5924c8b4b32af6da53efdbc8f4431c4d96', // P2:dia_khong:menh:2
+    // W11-3 (P6C-T008 Stage 1B) EXP-4 explicit supporting-star promotion (3 units):
+    'v3u-UDI6aHV1X2JhdDptZW5oOjI': '83a1fe883c29d35fd1c1888712397ec390d63fc3c4b28f3c0529f42e2fd98a5e', // P2:huu_bat:menh:2
+    'v3u-UDI6aHV1X2JhdDptZW5oOjM': '47683458db63ba3d1a903c619cb46dacd96768c486b17d2c0ced7d73734288e6', // P2:huu_bat:menh:3 (+r1)
+    'v3u-UDI6dGFfcGh1Om5vX2JvYzoy': '645921e95a6c6ae5bced9b8352523b5bebeeef982224ccbd0096b36d2355e156', // P2:ta_phu:no_boc:2
+    // W11-3 (P6C-T007B) 39 overlapping Level-C supporting-star revisions (REVISIONS-49..51):
+    'v3u-UDI6ZGFfbGE6dHVfdHVjOjE': '18e725db5bd2d0518e63c7a3c3a73138dcab8ac6e80897ba4230e1c3e1ea07d3', // P2:da_la:tu_tuc:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6ZGlhX2tob25nOm1lbmg6MQ': 'd977d4bcd4ee72570eb4b5e77b4b521f0152f7b09f3ee99f2975662d3c9b2bb1', // P2:dia_khong:menh:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6aG9hX3Rpbmg6aHV5bmhfZGU6MQ': '6a9e35ee95a89610e629bf55259581c9c9c09bd2ec389e0789f33d6360ae499c', // P2:hoa_tinh:huynh_de:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6aG9hX3Rpbmg6bWVuaDox': 'ad8dc5facb8b0f7029cc10492cf2ec174fca42ad534f25ea1913f8b2c6db6f2a', // P2:hoa_tinh:menh:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6aG9hX3Rpbmg6bm9fYm9jOjE': 'febc2a75aaaaa23922c8be952f5db9805df65f1dcc723e5c6ef9c47344aca853', // P2:hoa_tinh:no_boc:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6aG9hX3Rpbmg6cXVhbl9sb2M6MQ': 'f015e354a147537fc162f8138728f47e10bbc410dee06e3591adea0a064cd6bd', // P2:hoa_tinh:quan_loc:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6aG9hX3Rpbmg6dGFpX2JhY2g6MQ': 'df3e2aca04846e8eb75f36df0e37aca80853d152a25b5bc495680312efa479c6', // P2:hoa_tinh:tai_bach:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6aG9hX3Rpbmg6dHVfdHVjOjE': '89f8271f4e82cb99ac77aa8bf32031da85238b30a6e237d14424f831161ae59a', // P2:hoa_tinh:tu_tuc:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6aHV1X2JhdDptZW5oOjE': '7e28150dc30de58288eef413f351006626971fafc676f1e9036fd66993e06838', // P2:huu_bat:menh:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6aHV1X2JhdDpwaHVfdGhlOjE': '4ee06aabe914a4eafadea0535c8cbbd0e2501b41def1106ac2da3f17e289e84a', // P2:huu_bat:phu_the:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6a2luaF9kdW9uZzptZW5oOjE': '682e1866a0819185248177d306ce1b154d90e10e48252deff8fb15a9bf65dc2f', // P2:kinh_duong:menh:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6a2luaF9kdW9uZzpwaHVfbWF1OjE': '0a8b934ae2a649629cb45a45ed03056bd89800e56222002bfb1aba5ee793e7be', // P2:kinh_duong:phu_mau:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6a2luaF9kdW9uZzp0dV90dWM6MQ': '81e72f495d721f561f3f3f5fe6a0f5118660ae1f8f8724ee9c4ab42b71c595e2', // P2:kinh_duong:tu_tuc:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6bGluaF90aW5oOmRpZW5fdHJhY2g6MQ': 'a0f76403e13ed0139d9ad4ffb3a1f4fe1cc71e0d20ba7ef6425d09a84e18a5df', // P2:linh_tinh:dien_trach:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6bGluaF90aW5oOmh1eW5oX2RlOjE': 'a8e045c6ac3451faece0ae6fc35631f7b011079b02148220cf35f50b15a74a79', // P2:linh_tinh:huynh_de:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6bGluaF90aW5oOm1lbmg6MQ': '81ee0371b60131d27bf6645395640b9e327f9bc187d100422022fd34bf895766', // P2:linh_tinh:menh:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6bGluaF90aW5oOm5vX2JvYzox': 'c9a1593bbbfaeff6cc8fee7c66b90b534c9d4992610b606b5490ee676dd7a78a', // P2:linh_tinh:no_boc:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6bGluaF90aW5oOnF1YW5fbG9jOjE': '7ec076aa5f0557d5666d077ed83947f9c98150572161cdcb5f0ec5750111b958', // P2:linh_tinh:quan_loc:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6bGluaF90aW5oOnR1X3R1Yzox': '19fb30be312bca9da2f0d5bd8b191a63d067dee8a04babcd563ded47707be662', // P2:linh_tinh:tu_tuc:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6bG9jX3RvbjpodXluaF9kZTox': '669fb16b12debc9ab2b03c15411dc1ecfe875726b5926166f75baa93906deb3e', // P2:loc_ton:huynh_de:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6bG9jX3RvbjptZW5oOjE': '8bef720396357fd4f0c73130953bfe146097098fd557cc159e77d89b9947083f', // P2:loc_ton:menh:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6dGFfcGh1Om1lbmg6MQ': '7193907e15c201feb83692fc646dbfa42497227c867749e7aadc389c70169d37', // P2:ta_phu:menh:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6dGFfcGh1Om5vX2JvYzox': '10c093ee0f0a8a185272067379081acc9ec0486b700048cf4db162be4ca0e288', // P2:ta_phu:no_boc:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6dGFfcGh1OnBodV90aGU6MQ': '8a9f0ecc29681bd3148e26fbe0ef04af2f8d6a1c2b5915e6abf92fd544d1ee6c', // P2:ta_phu:phu_the:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6dGFfcGh1OnBodWNfZHVjOjE': '0a0484e97a0232222596ca477f38f30e3fc608f257413235a882fe12f0823964', // P2:ta_phu:phuc_duc:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6dGFfcGh1OnF1YW5fbG9jOjE': '2201ee8eba357cdf57abfb41b42a397a29415a29094dbc85f6c7fdc40266d2cc', // P2:ta_phu:quan_loc:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6dGFfcGh1OnR1X3R1Yzox': '994924d3451792acfbd96fd265eedd6eb10b502915102700d8d39b2a38698853', // P2:ta_phu:tu_tuc:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6dmFuX2todWM6ZGllbl90cmFjaDox': '0c7c8d6bc7d358d75e814e1ef2f8f3e85c7aa10fea7d3f22316d509b53dec4e7', // P2:van_khuc:dien_trach:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6dmFuX2todWM6bWVuaDox': 'd8552a1b33f3d6740e8feeda42eb5d60d314f12c9d780a40bd72f7f5e265281b', // P2:van_khuc:menh:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6dmFuX2todWM6cGh1X3RoZTox': '9e564632f10ac0de4e0d3feef9315b34240b8f59537db054f5ad72433c80bc81', // P2:van_khuc:phu_the:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6dmFuX2todWM6dGFpX2JhY2g6MQ': '885d8acc9050ed12252e42c172f6c5aa40ac125c34573f1a54e5f6a8b8f1e4a4', // P2:van_khuc:tai_bach:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6dmFuX2todWM6dGF0X2FjaDox': '6991471ce1b448b6b2af5d058636dcc924e00ac1a26716654e302f41c50d2186', // P2:van_khuc:tat_ach:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6dmFuX2todWM6dHVfdHVjOjE': '87182cc46de94f3bf2b12b24c13be76a192c4094ae38f6e09cef1e3f5473b625', // P2:van_khuc:tu_tuc:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6dmFuX3h1b25nOm5vX2JvYzox': 'c2ff9c6a3f81590ba34de4d11d4f01d6d32cb1d079e50cbf92a4c6a30e7dab50', // P2:van_xuong:no_boc:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6dmFuX3h1b25nOnBodV9tYXU6MQ': 'a97e03289edc70a6d4d3727ad04a405ddf8028fc31cf759d369421fe9667c73b', // P2:van_xuong:phu_mau:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6dmFuX3h1b25nOnBodV90aGU6MQ': '4af87653b8acfe54508bbc93f0e1aa08d0549170b2e69eb71eaea2019f018000', // P2:van_xuong:phu_the:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6dmFuX3h1b25nOnF1YW5fbG9jOjE': '4051d63f29bd561d271b1f9f673361f980ca676e7093bde76856d85be7111984', // P2:van_xuong:quan_loc:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6dmFuX3h1b25nOnRhaV9iYWNoOjE': '615020ba448fa4af9c394deeedc2f381378c929e770430940af31605cb1097f9', // P2:van_xuong:tai_bach:1 (W11-3 MDC-LEVELC/2 rev)
+    'v3u-UDI6dmFuX3h1b25nOnR1X3R1Yzox': '64472106bd98582455a8e3ea82ac093e89c4776475a6b61fff3069c33ce74ead', // P2:van_xuong:tu_tuc:1 (W11-3 MDC-LEVELC/2 rev)
     // Phase 5D.1 / Gate 1 Stage 1A (P6C-T008) clean-slate Phá Quân × Mệnh r2 successors (:28 promoted at +r1 via REVISIONS-48.json):
     'v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI1': 'ccab0728e19103adc2dd7922cc406a225f23a305ca5838da403e3a6a4bb66ac9', // P2M3:pha_quan:menh:25
     'v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI2': 'cc4ddb6d9d0a72ac4aa57c0cbba2ec1dd138f693e9905aa6726e2633b7de72e4', // P2M3:pha_quan:menh:26
@@ -674,7 +718,9 @@ export const V3_COMMITTED_V2_CITED = Object.freeze(["v3u-TTM6bWVuaDp0aGFpX2R1b25
     // Phase C2 Wave EXP-2 & EXP-3 explicit supporting-star upgrade (52 units / 32 cells):
     'v3u-UDI6aG9hX3Rpbmg6bm9fYm9jOjI', 'v3u-UDI6aG9hX3Rpbmg6dGFpX2JhY2g6Mg', 'v3u-UDI6aG9hX3Rpbmg6dGFpX2JhY2g6Mw', 'v3u-UDI6aG9hX3Rpbmg6dHVfdHVjOjI', 'v3u-UDI6aG9hX3Rpbmg6aHV5bmhfZGU6Mg', 'v3u-UDI6aG9hX3Rpbmg6cXVhbl9sb2M6Mg', 'v3u-UDI6bGluaF90aW5oOmRpZW5fdHJhY2g6Mg', 'v3u-UDI6bGluaF90aW5oOmRpZW5fdHJhY2g6Mw', 'v3u-UDI6bGluaF90aW5oOm5vX2JvYzoy', 'v3u-UDI6bGluaF90aW5oOm5vX2JvYzoz', 'v3u-UDI6bGluaF90aW5oOnF1YW5fbG9jOjI', 'v3u-UDI6bGluaF90aW5oOnR1X3R1Yzoy', 'v3u-UDI6bGluaF90aW5oOmh1eW5oX2RlOjI', 'v3u-UDI6dGFfcGh1OnF1YW5fbG9jOjI', 'v3u-UDI6dGFfcGh1OnF1YW5fbG9jOjM', 'v3u-UDI6dGFfcGh1OnBodWNfZHVjOjI', 'v3u-UDI6dGFfcGh1OnR1X3R1Yzoz', 'v3u-UDI6dmFuX3h1b25nOm5vX2JvYzoy', 'v3u-UDI6dmFuX3h1b25nOnBodV9tYXU6Mg', 'v3u-UDI6dmFuX3h1b25nOnBodV90aGU6Mg', 'v3u-UDI6dmFuX3h1b25nOnBodV90aGU6Mw', 'v3u-UDI6dmFuX3h1b25nOnF1YW5fbG9jOjI', 'v3u-UDI6dmFuX3h1b25nOnRhaV9iYWNoOjI', 'v3u-UDI6dmFuX3h1b25nOnRhaV9iYWNoOjM', 'v3u-UDI6dmFuX3h1b25nOnR1X3R1Yzoy', 'v3u-UDI6dmFuX3h1b25nOnR1X3R1Yzoz', 'v3u-UDI6dmFuX2todWM6dHVfdHVjOjI', 'v3u-UDI6dmFuX2todWM6dHVfdHVjOjM', 'v3u-UDI6dmFuX2todWM6cGh1X3RoZToy', 'v3u-UDI6dmFuX2todWM6cGh1X3RoZToz', 'v3u-UDI6bG9jX3RvbjpodXluaF9kZToy', 'v3u-UDI6a2luaF9kdW9uZzp0dV90dWM6Mg', 'v3u-UDI6a2luaF9kdW9uZzp0dV90dWM6Mw', 'v3u-UDI6a2luaF9kdW9uZzp0dV90dWM6NA', 'v3u-UDI6ZGFfbGE6dHVfdHVjOjI', 'v3u-UDI6ZGFfbGE6dHVfdHVjOjM', 'v3u-UDI6ZGFfbGE6dHVfdHVjOjQ', 'v3u-UDI6a2luaF9kdW9uZzpwaHVfbWF1OjI', 'v3u-UDI6dmFuX2todWM6bWVuaDoy', 'v3u-UDI6dmFuX2todWM6bWVuaDoz', 'v3u-UDI6dmFuX2todWM6bWVuaDo0', 'v3u-UDI6dGFfcGh1Om1lbmg6Mg', 'v3u-UDI6dGFfcGh1Om1lbmg6Mw', 'v3u-UDI6dGFfcGh1Om1lbmg6NA', 'v3u-UDI6bG9jX3RvbjptZW5oOjM', 'v3u-UDI6a2luaF9kdW9uZzptZW5oOjI', 'v3u-UDI6a2luaF9kdW9uZzptZW5oOjQ', 'v3u-UDI6aG9hX3Rpbmg6bWVuaDoy', 'v3u-UDI6aG9hX3Rpbmg6bWVuaDoz', 'v3u-UDI6bGluaF90aW5oOm1lbmg6Mg', 'v3u-UDI6bGluaF90aW5oOm1lbmg6Mw', 'v3u-UDI6ZGlhX2tob25nOm1lbmg6Mg',
     // Gate 1 Stage 1A (P6C-T008) Quan Lộc r2 AUTHORITY_V2-cited units (MDC-D3/1#L-10, MDC-P2BR/1#P2-BR):
-    'v3u-UDI6dGhhdF9zYXQ6cXVhbl9sb2M6MQ', 'v3u-UDI6dGhhaV9hbTpxdWFuX2xvYzox']);
+    'v3u-UDI6dGhhdF9zYXQ6cXVhbl9sb2M6MQ', 'v3u-UDI6dGhhaV9hbTpxdWFuX2xvYzox',
+    // W11-3 (P6C-T008 Stage 1B) EXP-4 AUTHORITY_V2-cited units:
+    'v3u-UDI6aHV1X2JhdDptZW5oOjI', 'v3u-UDI6aHV1X2JhdDptZW5oOjM', 'v3u-UDI6dGFfcGh1Om5vX2JvYzoy']);
 export const V3_COMMITTED_RUNTIME_RELEASED_COUNT = V3_COMMITTED_RELEASED.length - V3_COMMITTED_UNSERVED.length;
 // Vu Khuc / Thien Di (the M2 pilot record) keeps its own pinned digest.
 export const V3_COMMITTED_RELEASED_DIGEST = V3_COMMITTED_RELEASED_DIGESTS['v3u-UDI6dnVfa2h1Yzp0aGllbl9kaToy'];

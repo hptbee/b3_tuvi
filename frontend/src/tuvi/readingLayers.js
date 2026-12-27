@@ -2290,7 +2290,7 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
             majorTotalCount += 1;
             stats.releasedCount += 1;
             stats.majorReleasedCount += 1;
-            if (item.regime === 'derived_rule') {
+            if (item.regime === 'derived_rule' || item.regime === 'derived_fallback') {
               derivedCount += 1;
               majorDerivedCount += 1;
               stats.derivedCount += 1;

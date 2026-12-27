@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { isLegitimatelyPromotedLedgerEntry, isLegitimatelyRevisedFromHistoricalDigest } from './liveReleaseInvariants.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -157,6 +158,9 @@ const liveWithheldCount = v3.candidates.filter((c) => c.publication === 'withhel
 const candByUid = new Map(v3.candidates.map((c) => [decodeV3UnitId(c.candidateId), c]));
 
 const slcMod = await import(pathToFileURL(path.join(BASELINE_ROOT, 'backend/src/knowledge/v3Release/supportingLevelCCohorts.js')).href);
+const liveLedgerPath = path.join(BASELINE_ROOT, 'docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json');
+const liveLedger = fs.existsSync(liveLedgerPath) ? JSON.parse(fs.readFileSync(liveLedgerPath, 'utf8')) : { entries: [] };
+const ledgerByStarId = new Map((liveLedger.entries || []).map((e) => [e.starId, e]));
 const liveSlcIds = new Set(slcMod.SUPPORTING_LEVELC_UNIT_IDS || []);
 const liveByCell = new Map();
 for (const c of v3.candidates) {
@@ -194,9 +198,24 @@ if (ws01) {
     const live = candByUid.get(card.unitId);
     assert(Boolean(live), `WS01 live candidate missing for ${card.unitId}`);
     if (live) {
-      assert(card.contentDigest === live.contentDigest, `WS01 contentDigest mismatch for ${card.unitId}`);
       const hasPhrase = JSON.stringify(live.publicContent || {}).includes('không ghi câu luận trực tiếp');
-      assert(card.hasKhongGhiCauLuanTrucTiep === hasPhrase, `WS01 phrase flag mismatch for ${card.unitId}`);
+      if (card.contentDigest === live.contentDigest) {
+        assert(card.hasKhongGhiCauLuanTrucTiep === hasPhrase, `WS01 phrase flag mismatch for ${card.unitId}`);
+      } else {
+        const ledgerEntry = ledgerByStarId.get(live.candidateId);
+        const qaPath = path.join(BASELINE_ROOT, `docs/knowledge/releases/v3-interpretation-units/qa-findings/${live.candidateId}-${card.contentDigest.slice(0, 12)}-qa1.json`);
+        let hasMatchingQa = false;
+        if (fs.existsSync(qaPath)) {
+          const qa = JSON.parse(fs.readFileSync(qaPath, 'utf8'));
+          hasMatchingQa = qa?.starId === live.candidateId && qa?.reviewedDigest === card.contentDigest && qa?.verdict === 'defect_confirmed';
+        }
+        assert(
+          isLegitimatelyRevisedFromHistoricalDigest(ledgerEntry, card, live)
+            || (hasMatchingQa && isLegitimatelyPromotedLedgerEntry(ledgerEntry, live)),
+          `WS01 contentDigest mismatch for ${card.unitId}`
+        );
+        assert(hasPhrase === false, `WS01 revised ${card.unitId} must not retain "không ghi câu luận trực tiếp"`);
+      }
     }
   }
   assert(shadowed === 37 && exp4 === 2, `WS01 group split must be 37 shadowed + 2 EXP_4 (got ${shadowed}+${exp4})`);

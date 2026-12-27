@@ -245,6 +245,7 @@ const YEAR_BOUNDARY = 'lunar_new_year';
 const RELEASED_SYNTHESIS_SCHEMA_ID = 'b3.private-released-synthesis/1';
 const DERIVED_DECISION_KEYS = new Set([
     'MDC-LEVELC/1#OD-SUP-DERIVED-01',
+    'MDC-LEVELC/2#OD-SUP-FALLBACK-01',
     'MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01',
 ]);
 
@@ -514,7 +515,7 @@ function regimeOfEvidence(e) {
     const content = ownDataField(e, 'content', null);
     const explicit = strOrNull(ownDataField(e, 'regime', null))
         ?? strOrNull(isPlainRecord(content) ? ownDataField(content, 'regime', null) : null);
-    if (explicit === 'derived_rule' || explicit === 'formation_peer' || explicit === 'explicit_rule') return explicit;
+    if (explicit === 'derived_rule' || explicit === 'derived_fallback' || explicit === 'formation_peer' || explicit === 'explicit_rule') return explicit;
     const served = stringsOf(ownDataField(e, 'servedUnder', null));
     if (served.some((k) => DERIVED_DECISION_KEYS.has(k))) return 'derived_rule';
     return 'explicit_rule';
@@ -682,7 +683,7 @@ function buildAllowlistedNatalCitationOverlay(chart, allowedBranchEntries, natal
             palacesWithCitations: overlays.filter((o) => o.natalCitations.length > 0).length,
             citations: overlays.reduce((n, o) => n + o.natalCitations.length, 0),
             derivedCitations: overlays.reduce(
-                (n, o) => n + o.natalCitations.filter((c) => c.regime === 'derived_rule').length,
+                (n, o) => n + o.natalCitations.filter((c) => c.regime === 'derived_rule' || c.regime === 'derived_fallback').length,
                 0,
             ),
             explicitCitations: overlays.reduce(

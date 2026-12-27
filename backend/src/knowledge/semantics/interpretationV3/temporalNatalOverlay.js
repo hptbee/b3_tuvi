@@ -19,12 +19,13 @@ const strings = v => (Array.isArray(v) ? v.filter(x => typeof x === 'string') : 
 const D7_HOLD = 'UNRESOLVED_D7_OPEN';
 const DERIVED_DECISION_KEYS = new Set([
     'MDC-LEVELC/1#OD-SUP-DERIVED-01',
+    'MDC-LEVELC/2#OD-SUP-FALLBACK-01',
     'MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01',
 ]);
 
 function regimeOf(e) {
     const explicit = str(e?.regime) ?? str(e?.content?.regime);
-    if (explicit === 'derived_rule' || explicit === 'formation_peer' || explicit === 'explicit_rule') return explicit;
+    if (explicit === 'derived_rule' || explicit === 'derived_fallback' || explicit === 'formation_peer' || explicit === 'explicit_rule') return explicit;
     const served = strings(e?.servedUnder);
     if (served.some(k => DERIVED_DECISION_KEYS.has(k))) return 'derived_rule';
     return 'explicit_rule';

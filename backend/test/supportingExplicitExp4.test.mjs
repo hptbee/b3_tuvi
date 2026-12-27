@@ -135,23 +135,23 @@ test('EXP-4 live runtime keeps WITHHELD with 0 leak and published executor + exp
     assert.notEqual(uncertainOut?.result, 'APPLIES_UNDER_CONVENTION', `Uncertain boundary must fail closed for ${cand.unitId}`);
   }
 
-  // Live default runtime remains strictly WITHHELD and serves :1 derived_rule cleanly.
+  // Live default runtime now serves promoted Stage-1B EXP-4 explicit units and suppresses :1.
   assert.equal(defaultV3Release.warm(), true);
   const liveHuuBat = defaultV3Release.interpretIdentified(
     { day: 20, month: 11, year: 1971, hour: 20, gender: 1 },
     { starId: 'huu_bat', palaceId: 'menh' }
   );
   assert.equal(liveHuuBat.response.availability, 'released');
-  assert.ok(liveHuuBat.served.some((s) => s.unitId === 'P2:huu_bat:menh:1'));
-  assert.equal(liveHuuBat.served.some((s) => SUPPORTING_TOAN_THU_EXPLICIT_EXP4_UNIT_IDS.includes(s.unitId)), false);
+  assert.deepEqual(liveHuuBat.served.map((s) => s.unitId), ['P2:huu_bat:menh:2', 'P2:huu_bat:menh:3']);
+  assert.equal(liveHuuBat.served.some((s) => s.unitId === 'P2:huu_bat:menh:1'), false);
 
   const liveTaPhu = defaultV3Release.interpretIdentified(
     { day: 2, month: 1, year: 1970, hour: 6, gender: 1 },
     { starId: 'ta_phu', palaceId: 'no_boc' }
   );
   assert.equal(liveTaPhu.response.availability, 'released');
-  assert.ok(liveTaPhu.served.some((s) => s.unitId === 'P2:ta_phu:no_boc:1'));
-  assert.equal(liveTaPhu.served.some((s) => SUPPORTING_TOAN_THU_EXPLICIT_EXP4_UNIT_IDS.includes(s.unitId)), false);
+  assert.deepEqual(liveTaPhu.served.map((s) => s.unitId), ['P2:ta_phu:no_boc:2']);
+  assert.equal(liveTaPhu.served.some((s) => s.unitId === 'P2:ta_phu:no_boc:1'), false);
 
   // Isolated in-memory interpreter with EXP-4 records alongside live :1 derived records triggers auto-suppression (explicit_rule > derived_rule).
   const v3Rel = JSON.parse(readRepo('backend/src/knowledge/v3Release/v3-release.v1.json'));

@@ -1,0 +1,62 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dmFuX2todWM6bWVuaDox",
+  "reviewedDigest": "8378e1018928621d9d45179d20eb9fa0505f4e8f15c298721c815163826622ea",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T08:11:44Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "paragraphs[1] attributes \"hình phạt và phiêu bạt\" to \"ở thế hãm cùng sát tinh\", contradicting supporting-star-release.v1.json where \"hình phạt\" belongs solely to \"Cùng Liêm Trinh ở Tị, Hợi\" and \"phiêu bạt\" belongs solely to \"Gặp Phá Quân ở Dần, Mão lại bị phá\"."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Collapses distinct co-host/branch conditions (Liêm Trinh at Tị/Hợi; Phá Quân at Dần/Mão; Cự Môn/Kình/Đà at Ngọ/Tuất) under \"ở thế hãm cùng sát tinh\"."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Asserts \"ở thế hãm cùng sát tinh\" causes \"hình phạt và phiêu bạt\" without support in cited van_khuc record."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:van_khuc:menh:1 (+r2): mechanical gates pass, but paragraphs[1] falsely collapses \"hình phạt\" (Liêm Trinh at Tị/Hợi) and \"phiêu bạt\" (Phá Quân at Dần/Mão bị phá) under \"ở thế hãm cùng sát tinh\".",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://ec5451e7-a0cb-4e77-bf4c-cbf03b1cdcca (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=ec13ab0aaf2629119cf8de3fc7124b77bbe8639ab89e049732d13acf256436f0; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

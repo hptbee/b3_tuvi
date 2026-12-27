@@ -46,7 +46,7 @@ export function normalizeV3PublicInterpretations(payload,selection){
     &&c.regime==='formation_peer'&&plain(c.formationName)&&validPeerPolicy(c.peerPolicy)
     &&(!hasFormationId||validFormationId(c.formationId))
     &&(!hasLifecycle||validLifecycle(c.lifecycle));
-   const validKeys=exact(c,fields)||(exact(c,[...fields,'regime'])&&['explicit_rule','derived_rule'].includes(c.regime))||isFormationPeer;
+   const validKeys=exact(c,fields)||(exact(c,[...fields,'regime'])&&['explicit_rule','derived_rule','derived_fallback'].includes(c.regime))||isFormationPeer;
    if(!validKeys||c.starId!==selection.starId||c.palace!==selection.palaceId||c.applicability!=='APPLIES'
     ||!['favourable','unfavourable','mixed','neutral'].includes(c.polarity)||!Array.isArray(c.cohostStarIds)||new Set(c.cohostStarIds).size!==c.cohostStarIds.length
     ||c.cohostStarIds.some(id=>id===c.starId||!Object.hasOwn(CONTEXT_STAR_NAMES,id))||!Array.isArray(c.paragraphs)||!c.paragraphs.length||c.paragraphs.length>8||!c.paragraphs.every(plain)

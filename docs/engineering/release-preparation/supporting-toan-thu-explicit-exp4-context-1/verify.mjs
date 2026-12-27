@@ -25,6 +25,7 @@ import { DEFAULT_SCHOOL } from '../../../../backend/src/engine/schoolProfile.js'
 import { hourBranchIndex } from '../../../../backend/src/engine/hourBranch.js';
 import { calculationIdentityFromProducer } from '../../../../backend/src/engine/calculationIdentity.js';
 import {
+  isLegitimatelyPromotedLedgerEntry,
   isLegitimatelyRevisedFromHistoricalDigest,
   verifyLiveV3ReleaseIntegrity
 } from '../../../../scripts/qa/liveReleaseInvariants.mjs';
@@ -105,7 +106,16 @@ export function runExp4Verification() {
     const token = cand.recordId.split('.').at(-1);
     const liveCand = v3RelJson.candidates.find((c) => c.candidateId === token);
     const ledgerEntry = ledgerJson.entries.find((e) => e.starId === token);
-    assert(liveCand && liveCand.publication === 'withheld', `EXP4 ${cand.unitId} must stay registered WITHHELD in v3-release.v1.json`);
+    assert(
+      liveCand && (liveCand.publication === 'withheld' || liveCand.publication === 'released'),
+      `EXP4 ${cand.unitId} must be registered in v3-release.v1.json`
+    );
+    if (liveCand.publication === 'released') {
+      assert(
+        isLegitimatelyPromotedLedgerEntry(ledgerEntry, liveCand),
+        `EXP4 ${cand.unitId} released without matching AI editorial approval in ledger`
+      );
+    }
     assert(ledgerEntry && ledgerEntry.sourceAuthentication?.status === 'UNRESOLVED' && ledgerEntry.rights?.status === 'UNRESOLVED', `EXP4 ${cand.unitId} sourceAuthentication/rights must stay UNRESOLVED`);
     assert(
       ledgerEntry && (
@@ -137,8 +147,23 @@ export function runExp4Verification() {
     assert(rec.sourceRevision === cand.sourceRevision, `sourceRevision ${cand.unitId}`);
     assert(rec.editorialVersion === cand.editorialVersion, `editorialVersion ${cand.unitId}`);
     const sup = cand.supersedesOnRelease;
-    const derivedLive = v3RelJson.candidates.find((c) => c.candidateId === 'v3u-' + Buffer.from(sup.unitId, 'utf8').toString('base64url'));
-    assert(derivedLive && derivedLive.publication === 'released' && derivedLive.contentDigest === sup.contentDigest, `live :1 record ${sup.unitId}`);
+    const derivedToken = 'v3u-' + Buffer.from(sup.unitId, 'utf8').toString('base64url');
+    const derivedLive = v3RelJson.candidates.find((c) => c.candidateId === derivedToken);
+    const derivedLedger = ledgerJson.entries.find((e) => e.starId === derivedToken);
+    const derivedQaPath = path.join(REPO_ROOT, `docs/knowledge/releases/v3-interpretation-units/qa-findings/${derivedToken}-${sup.contentDigest.slice(0, 12)}-qa1.json`);
+    let derivedQaOk = false;
+    if (fs.existsSync(derivedQaPath)) {
+      const qa = JSON.parse(fs.readFileSync(derivedQaPath, 'utf8'));
+      derivedQaOk = qa?.starId === derivedToken && qa?.reviewedDigest === sup.contentDigest && qa?.verdict === 'defect_confirmed';
+    }
+    assert(
+      derivedLive && derivedLive.publication === 'released' && (
+        derivedLive.contentDigest === sup.contentDigest
+        || isLegitimatelyRevisedFromHistoricalDigest(derivedLedger, sup, derivedLive)
+        || (derivedQaOk && isLegitimatelyPromotedLedgerEntry(derivedLedger, derivedLive))
+      ),
+      `live :1 record ${sup.unitId}`
+    );
   }
 
   // 4. Real ENGINE_CAST witness evaluation under live V2 authority & fail-closed checks

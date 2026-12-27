@@ -7,7 +7,8 @@ import { createApp } from '../src/app.js';
 import { convertB3 } from '../src/calendar/b3Calendar.js';
 import { normalizedChartCastOf } from '../src/routes/contextualRoutes.js';
 import { createPublishedP2Executor } from '../src/knowledge/v3Release/v3Execution.js';
-import { createV3Interpreter, defaultV3Release, loadPublishedDomainAuthority } from '../src/knowledge/v3Release/v3Runtime.js';
+import { createV3Interpreter, defaultV3Release, loadPublishedDomainAuthority, V3_DOMAIN_AUTHORITY_BASE } from '../src/knowledge/v3Release/v3Runtime.js';
+import { activeDecisions } from '../src/knowledge/semantics/domainContracts/authority.js';
 import {
   SUPPORTING_TOAN_THU_EXPLICIT_EXP23_UNIT_IDS,
   PRIVATE_PUBLIC_TEXT,
@@ -701,10 +702,10 @@ test('EXP-2/3 inventory: 32 net-new cells, 52 atomic units (:2+), zero EXP-1/Lev
   // Verify every EXP-2/3 unit is RELEASED in v3-release.v1.json and backed by a genuine carbon-high-editorial approval in ai-release-ledger.json
   const release = JSON.parse(readRepo('backend/src/knowledge/v3Release/v3-release.v1.json'));
   assert.equal(release.candidates.length, 1255);
-  assert.equal(release.candidates.filter((c) => c.publication === 'released').length, 1243);
-  assert.equal(release.candidates.filter((c) => c.publication === 'withheld').length, 12);
+  assert.equal(release.candidates.filter((c) => c.publication === 'released').length, 1246);
+  assert.equal(release.candidates.filter((c) => c.publication === 'withheld').length, 9);
   assert.equal(defaultV3Release.releasedCount(), V3_COMMITTED_RUNTIME_RELEASED_COUNT);
-  assert.equal(V3_COMMITTED_RUNTIME_RELEASED_COUNT, 1243);
+  assert.equal(V3_COMMITTED_RUNTIME_RELEASED_COUNT, 1246);
 
   const byCandId = new Map(release.candidates.map((c) => [c.candidateId, c]));
   const ledger = JSON.parse(readRepo('docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json'));
@@ -834,34 +835,55 @@ test('EXP-2/3 Level-C canonical suppression on both positive AND host-present ne
     };
   };
 
-  // One shared combined interpreter and one shared Level-C-only control interpreter across all 9 cells.
+  // One shared combined interpreter, a v1-only (MDC-LEVELC/1 no-fallback) control, and a Level-C-only control across all 9 cells.
   const allLcRecords = LEVELC_SUPPRESSION_CASES.map((sc) => toSyntheticAuthorized(sc.levelCUnitId));
   const allExpRecords = LEVELC_SUPPRESSION_CASES.flatMap((sc) => sc.explicitUnitIds.map(toSyntheticAuthorized));
+  // Genuine pre-Scope-006 v2 base (fd6c5e1a) carries MDC-LEVELC/1#OD-SUP-DERIVED-01 without MDC-LEVELC/2#OD-SUP-FALLBACK-01.
+  const v1OnlyCapability = loadPublishedDomainAuthority(REPO_ROOT, Date.now(), V3_DOMAIN_AUTHORITY_BASE, 'fd6c5e1ad851531c5b3273fdcfc70be535bb4759');
+  assert.equal(activeDecisions(v1OnlyCapability).has('MDC-LEVELC/1#OD-SUP-DERIVED-01'), true);
+  assert.equal(activeDecisions(v1OnlyCapability).has('MDC-LEVELC/2#OD-SUP-FALLBACK-01'), false);
   const combined = createV3Interpreter([...allLcRecords, ...allExpRecords], { root: REPO_ROOT, capability, executorFactory });
+  const combinedV1Only = createV3Interpreter([...allLcRecords, ...allExpRecords], { root: REPO_ROOT, capability: v1OnlyCapability, executorFactory });
   const levelCOnly = createV3Interpreter(allLcRecords, { root: REPO_ROOT, capability, executorFactory });
 
   for (const sc of LEVELC_SUPPRESSION_CASES) {
     const selection = { starId: sc.starId, palaceId: sc.palaceId };
 
-    // 1. Positive explicit chart -> explicit served, zero derived_rule
+    // 1. Positive explicit chart -> explicit served, zero derived_rule and zero derived_fallback
     const posRes = combined.interpret(sc.positiveBirth, selection);
     assert.equal(posRes.availability, 'released', `Expected released on positive chart for ${sc.cell}`);
     assert.ok(posRes.interpretations.length >= 1);
     for (const item of posRes.interpretations) {
       assert.notEqual(item.regime, 'derived_rule', `Level-C leaked on positive chart for ${sc.cell}`);
+      assert.notEqual(item.regime, 'derived_fallback', `Level-C fallback leaked on positive chart for ${sc.cell}`);
     }
 
-    // 2. Host-present negative chart -> Level-C ONLY serves derived_rule, but combined suppresses Level-C (no fallback!)
+    // 2a. Historical MDC-LEVELC/1 negative control: without MDC-LEVELC/2, Level-C stays suppressed (no fallback!).
     const negControl = levelCOnly.interpret(sc.hostPresentNonMatchBirth, selection);
     assert.equal(negControl.availability, 'released', `Control Level-C should apply on host-present negative chart for ${sc.cell}`);
     assert.equal(negControl.interpretations[0]?.regime, 'derived_rule');
 
-    const negCombined = combined.interpret(sc.hostPresentNonMatchBirth, selection);
+    const negV1 = combinedV1Only.interpret(sc.hostPresentNonMatchBirth, selection);
     assert.ok(
-      negCombined.availability === 'no_applicable' || negCombined.availability === 'not_evaluable',
-      `Expected no_applicable/not_evaluable on host-present negative chart for ${sc.cell}, got ${negCombined.availability}`
+      negV1.availability === 'no_applicable' || negV1.availability === 'not_evaluable',
+      `MDC-LEVELC/1 control must stay suppressed on host-present negative chart for ${sc.cell}, got ${negV1.availability}`
     );
-    assert.equal(negCombined.interpretations.length, 0, `Level-C leaked on host-present negative chart for ${sc.cell}`);
+    assert.equal(negV1.interpretations.length, 0, `Level-C leaked under MDC-LEVELC/1 control for ${sc.cell}`);
+
+    // 2b. Live MDC-LEVELC/2 behavior: fallback ONLY when every explicit sibling is conventionFree DOES_NOT_APPLY; otherwise not_evaluable.
+    const negCombined = combined.interpret(sc.hostPresentNonMatchBirth, selection);
+    if (negCombined.availability === 'released') {
+      const expectedLc = releaseByCandId.get(tokenOf(sc.levelCUnitId));
+      assert.equal(negCombined.interpretations.length, 1, `Expected single derived_fallback card for ${sc.cell}`);
+      assert.equal(negCombined.interpretations[0].regime, 'derived_fallback', `Expected derived_fallback regime on negative chart for ${sc.cell}`);
+      assert.equal(negCombined.interpretations[0].paragraphs[0], expectedLc.publicContent.paragraphs[0], `Fallback content must match ${sc.levelCUnitId}`);
+    } else {
+      assert.ok(
+        negCombined.availability === 'no_applicable' || negCombined.availability === 'not_evaluable',
+        `Expected no_applicable/not_evaluable/derived_fallback on host-present negative chart for ${sc.cell}, got ${negCombined.availability}`
+      );
+      assert.equal(negCombined.interpretations.length, 0, `Unexpected interpretations when held for ${sc.cell}`);
+    }
 
     // 3. Host-present unresolved chart (when present) -> Level-C ONLY serves derived_rule, combined stays not_evaluable (no fallback!)
     if (sc.hostPresentUnresolvedBirth) {
@@ -945,9 +967,9 @@ test('EXP-2/3 live HTTP POST /api/released-interpretations/v3 serves all 52 rele
     assert.equal(trace.response.availability, 'released', `Live defaultV3Release must serve ${unitId}`);
     assert.ok(trace.served.some((row) => row.unitId === unitId), `Expected live served unit ${unitId}`);
     assert.equal(
-      trace.response.interpretations.some((item) => item.regime === 'derived_rule'),
+      trace.response.interpretations.some((item) => item.regime === 'derived_rule' || item.regime === 'derived_fallback'),
       false,
-      `Live defaultV3Release must suppress Level-C derived_rule for ${unitId}`
+      `Live defaultV3Release must suppress Level-C derived_rule/derived_fallback for ${unitId}`
     );
 
     const res = await fetch(endpoint, {
@@ -960,13 +982,16 @@ test('EXP-2/3 live HTTP POST /api/released-interpretations/v3 serves all 52 rele
     assert.equal(body.availability, 'released', `HTTP availability released expected for ${unitId}`);
     assert.ok(body.interpretations.length >= 1, `Expected >= 1 HTTP interpretation for ${unitId}`);
     assert.equal(
-      body.interpretations.some((item) => item.regime === 'derived_rule'),
+      body.interpretations.some((item) => item.regime === 'derived_rule' || item.regime === 'derived_fallback'),
       false,
-      `HTTP response must suppress Level-C derived_rule for ${unitId}`
+      `HTTP response must suppress Level-C derived_rule/derived_fallback for ${unitId}`
     );
   }
 
-  // 2. Live HTTP Level-C suppression on host-present negative and unresolved charts across all 9 representative cells
+  // 2. Live HTTP MDC-LEVELC/2 fallback/suppression on host-present negative and unresolved charts across all 9 representative cells
+  const releaseByCandId = new Map(
+    JSON.parse(readRepo('backend/src/knowledge/v3Release/v3-release.v1.json')).candidates.map((c) => [c.candidateId, c])
+  );
   for (const sc of LEVELC_SUPPRESSION_CASES) {
     const selection = { starId: sc.starId, palaceId: sc.palaceId };
     const negRes = await fetch(endpoint, {
@@ -976,11 +1001,18 @@ test('EXP-2/3 live HTTP POST /api/released-interpretations/v3 serves all 52 rele
     });
     assert.equal(negRes.status, 200);
     const negBody = await negRes.json();
-    assert.ok(
-      negBody.availability === 'no_applicable' || negBody.availability === 'not_evaluable',
-      `HTTP negative chart must suppress Level-C for ${sc.cell}, got ${negBody.availability}`
-    );
-    assert.deepEqual(negBody.interpretations, [], `HTTP negative chart must not leak Level-C for ${sc.cell}`);
+    if (negBody.availability === 'released') {
+      const expectedLc = releaseByCandId.get(tokenOf(sc.levelCUnitId));
+      assert.equal(negBody.interpretations.length, 1, `HTTP expected single derived_fallback card for ${sc.cell}`);
+      assert.equal(negBody.interpretations[0].regime, 'derived_fallback', `HTTP expected derived_fallback on negative chart for ${sc.cell}`);
+      assert.equal(negBody.interpretations[0].paragraphs[0], expectedLc.publicContent.paragraphs[0], `HTTP fallback content must match ${sc.levelCUnitId}`);
+    } else {
+      assert.ok(
+        negBody.availability === 'no_applicable' || negBody.availability === 'not_evaluable',
+        `HTTP negative chart must be no_applicable/not_evaluable or derived_fallback for ${sc.cell}, got ${negBody.availability}`
+      );
+      assert.deepEqual(negBody.interpretations, [], `HTTP negative chart must not leak when held for ${sc.cell}`);
+    }
 
     if (sc.hostPresentUnresolvedBirth) {
       const unresRes = await fetch(endpoint, {

@@ -54,7 +54,7 @@ const EXPECTED_NORMALIZE_CHART_SHA256 = '403af468b1f152f1b5689e4955852788b26895c
 const HISTORICAL_WAVE16_V3_RELEASE_LF_SHA256 = 'ffb83a08f4e4ca2b9db0a52c1266c396d0444137a5ce2ac8276f2763b3485421';
 const HISTORICAL_PR968_MAIN_SHA = '08e1a05ee135646a977c67fa5675e7d0e131824f';
 const EXPECTED_V3_RELEASE_LF_SHA256 = 'd5488e8815143350df1ba66727da3d55f0dc73bade3a3c66d16d1b8d23fd685e';
-const LIVE_V3_RELEASE_LF_SHA256 = 'f646d394ad4aa3d3141d6a6788addb310904718b422390829e68ab0d2c416e2b';
+const LIVE_V3_RELEASE_LF_SHA256 = '724d170c868ccb910ab623376421f28c6f510d03a0f498001138c684df675eec';
 const BASELINE_WAVE15_MAIN_SHA = '3455a3672e571b9e18ffac226bb292e1a1b15724';
 
 const lf = (s) => String(s).replaceAll('\r\n', '\n');
@@ -106,15 +106,15 @@ test('1: verify-anti1-calendar-patch.mjs reports ALREADY_APPLIED cleanly while p
     });
     assert.equal(sha256Lf(pr968V3Raw), EXPECTED_V3_RELEASE_LF_SHA256);
 
-    // Live v3-release.v1.json invariant on disk (1,255 registered = 1,243 RELEASED + 12 WITHHELD)
+    // Live v3-release.v1.json invariant on disk (1,255 registered = 1,246 RELEASED + 9 WITHHELD)
     const v3Raw = fs.readFileSync(path.join(REPO_ROOT, v3RelPath), 'utf8');
     assert.equal(v3Raw.includes('\r'), false, 'Live v3-release.v1.json must remain LF-only');
     assert.equal(sha256Lf(v3Raw), LIVE_V3_RELEASE_LF_SHA256);
     const liveV3 = JSON.parse(v3Raw);
     assert.equal(liveV3.candidates.length, 1255);
-    assert.equal(liveV3.candidates.filter((c) => c.publication === 'released').length, 1243);
-    assert.equal(liveV3.candidates.filter((c) => c.publication !== 'released').length, 12);
-    assert.equal(defaultV3Release.releasedCount(), 1243);
+    assert.equal(liveV3.candidates.filter((c) => c.publication === 'released').length, 1246);
+    assert.equal(liveV3.candidates.filter((c) => c.publication !== 'released').length, 9);
+    assert.equal(defaultV3Release.releasedCount(), 1246);
 });
 
 test('2: castLocalChart propagates normalizedChart.calendar certainty across 2117-02-01, 1967-07-07, 1990 leap months, late-Ti, and COMPUTED charts while keeping chartDigest bit-identical', () => {

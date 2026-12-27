@@ -32,7 +32,7 @@ import {
     evaluateDeepStarPalaceInteractions,
 } from '../../../../backend/src/interpretation/deepStarPalaceInteractions.js';
 import { checkMarkdownFile } from '../../../../scripts/check-doc-links.mjs';
-import { verifyLiveV3ReleaseIntegrity } from '../../../../scripts/qa/liveReleaseInvariants.mjs';
+import { isLegitimatelyPromotedLedgerEntry, verifyLiveV3ReleaseIntegrity } from '../../../../scripts/qa/liveReleaseInvariants.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -167,7 +167,7 @@ function deepQualifiersForCell(starId, palaceId, category, extra = {}) {
     };
 }
 
-export function buildReassessmentArtifact() {
+export function buildReassessmentArtifact({ excludePromotedUnits = null, knownCandidateIds = null } = {}) {
     const v3RelPath = 'backend/src/knowledge/v3Release/v3-release.v1.json';
     const w19v2Path = 'docs/engineering/release-preparation/supporting-wave19-canonical-948-census/successor.v2.json';
     const g184Path = 'docs/planning/adoption/pending/OD-DOM-CLUSTERS-94-01/od-dom-clusters-94-and-gated-184.v1.json';
@@ -206,8 +206,9 @@ export function buildReassessmentArtifact() {
     let withheldTotal = 0;
 
     for (const c of v3.candidates) {
+        if (knownCandidateIds && !knownCandidateIds.has(c.candidateId)) continue;
         const uid = unitIdOf(c.candidateId);
-        if (c.publication !== 'released') {
+        if (c.publication !== 'released' || excludePromotedUnits?.has(uid)) {
             withheldTotal += 1;
             continue;
         }
@@ -556,14 +557,28 @@ export function verifyReassessment() {
     });
     const v3Changed = expected.inputArtifactPins.v3ReleaseSha256 !== recorded.inputArtifactPins.v3ReleaseSha256;
     if (v3Changed) {
+        const liveV3 = JSON.parse(v3Buf.toString('utf8'));
+        const liveLedger = JSON.parse(ledBuf.toString('utf8'));
+        const ledgerById = new Map((liveLedger.entries ?? []).map((e) => [e.starId, e]));
+        const excludePromotedUnits = new Set();
+        for (const uid of ['P2:huu_bat:menh:2', 'P2:huu_bat:menh:3', 'P2:ta_phu:no_boc:2']) {
+            const token = 'v3u-' + Buffer.from(uid, 'utf8').toString('base64url');
+            const cand = liveV3.candidates.find((c) => c.candidateId === token);
+            if (cand?.publication === 'released' && isLegitimatelyPromotedLedgerEntry(ledgerById.get(token), cand)) {
+                excludePromotedUnits.add(uid);
+            }
+        }
+        const historicalRebuilt = excludePromotedUnits.size > 0
+            ? buildReassessmentArtifact({ excludePromotedUnits })
+            : expected;
         const normalizedExpected = {
-            ...expected,
+            ...historicalRebuilt,
             inputArtifactPins: {
-                ...expected.inputArtifactPins,
+                ...historicalRebuilt.inputArtifactPins,
                 v3ReleaseSha256: recorded.inputArtifactPins.v3ReleaseSha256,
             },
             liveBaselineCounts: {
-                ...expected.liveBaselineCounts,
+                ...historicalRebuilt.liveBaselineCounts,
                 v3TotalCandidates: recorded.liveBaselineCounts.v3TotalCandidates,
                 v3ReleasedUnits: recorded.liveBaselineCounts.v3ReleasedUnits,
                 v3WithheldUnits: recorded.liveBaselineCounts.v3WithheldUnits,

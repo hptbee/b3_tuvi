@@ -59,12 +59,12 @@ export function getEpistemicBadge(badgeId) {
 
 /**
  * Classifies a released public V3 reading DTO into one of 3 disjoint regime buckets:
- * 'explicit' (single-star classical), 'derived_rule' (controlled derived), or 'formation_peer'.
+ * 'explicit' (single-star classical), 'derived_rule' (controlled derived or derived_fallback), or 'formation_peer'.
  */
 export function classifyV3Regime(reading) {
   if (!reading || typeof reading !== 'object') return 'explicit';
   if (reading.regime === 'formation_peer') return 'formation_peer';
-  if (reading.regime === 'derived_rule') return 'derived_rule';
+  if (reading.regime === 'derived_rule' || reading.regime === 'derived_fallback') return 'derived_rule';
   return 'explicit';
 }
 
@@ -89,7 +89,7 @@ export function partitionV3Readings(readings) {
  */
 export function badgeForV3Reading(reading) {
   if (!reading || typeof reading !== 'object') return EPISTEMIC_BADGES.unresolved;
-  if (reading.regime === 'derived_rule') return EPISTEMIC_BADGES.controlled_derived;
+  if (reading.regime === 'derived_rule' || reading.regime === 'derived_fallback') return EPISTEMIC_BADGES.controlled_derived;
   if (reading.regime === 'formation_peer') return EPISTEMIC_BADGES.source_conditional;
   if (reading.regime === 'explicit_rule') return EPISTEMIC_BADGES.source_conditional;
   if (Array.isArray(reading.cohostStarIds) && reading.cohostStarIds.length > 0) {

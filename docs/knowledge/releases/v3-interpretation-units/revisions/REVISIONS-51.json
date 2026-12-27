@@ -1,0 +1,557 @@
+{
+  "schema": "b3.v3-editorial-revisions/1",
+  "libraryId": "v3-interpretation-units",
+  "policy": "b3-release-policy/3",
+  "revisions": [
+    {
+      "starId": "v3u-UDI6dmFuX2todWM6ZGllbl90cmFjaDox",
+      "baseDigest": "cda1ffe591312eec5641cb0e613ec5317dc6c7303ce6d148b8c4b060bf9e545d",
+      "revision": 3,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dmFuX2todWM6ZGllbl90cmFjaDox-cda1ffe59131.json",
+      "editorial": {
+        "paragraphs": [
+          "Khi Văn Khúc cư cung Điền Trạch mà các điều kiện cổ điển riêng của ô này không khớp trên lá số hiện tại, phần dưới đây suy dẫn có kiểm soát từ bản chất chung đã phát hành của Văn Khúc đặt vào phạm vi nhà cửa và cơ nghiệp tích lũy.",
+          "Theo sách cổ trong hồ sơ gốc: Văn Khúc là cát tinh hành Thủy, thuộc Bắc đẩu, đi đôi với Văn Xương. Sách cổ ghi Văn Khúc chủ khoa cử; gặp Văn Xương và cát tinh thì đỗ đạt, đi với Tham Lang và Hỏa Tinh thì thành cách tướng soái. Ngược lại, ở cung hãm bị Kình, Đà, Không, Kiếp phá thì chỉ có hư danh; đơn thủ Thân, Mệnh gặp sát tinh thì là kẻ vô danh, xảo ngôn nịnh bợ; ở Ngọ, Tuất bị Cự Môn, Kình, Đà xung thì gắn với dấu hiệu yểu chiết và hiểm nạn sông nước; cùng Liêm Trinh ở Tị, Hợi thì chủ hình phạt; gặp Phá Quân ở Dần, Mão lại bị phá thì vất vả phiêu bạt."
+        ],
+        "conditionVi": "Chỉ hiển thị bổ sung khi Văn Khúc tọa thủ tại cung Điền Trạch (theo giờ sinh, khởi Thìn đếm thuận) trên lá số chắc chắn, và mọi quy tắc cổ điển riêng đã phát hành cho cặp sao–cung này đều không áp dụng.",
+        "exclusionVi": "Không hiển thị nếu bất kỳ quy tắc riêng nào của Văn Khúc tại cung Điền Trạch áp dụng, rơi vào diện loại trừ hoặc chưa xác định. Không suy rộng từ tam hợp, đối xung, cách cục đồng hiện hay sao khác.",
+        "cautionVi": "Đây là diễn giải suy dẫn mang tính biểu tượng truyền thống, không phải cam kết chắc chắn về tài sản hay nhà đất, và không cộng trừ điểm số với luận giải khác.",
+        "detailVi": "Hồ sơ chung của Văn Khúc ghi nhận: về bảng độ sáng, bảng ở phần phú đời Thanh giống bảng Văn Xương còn bảng đời Minh và các dòng bản đời Thanh phân khác (Hợi, Mão, Mùi Vượng; Ngọ, Tuất hãm); vai trò Tứ Hóa để ngoài phạm vi hồ sơ chung. Các điều kiện chưa phân giải được giữ mở để tham khảo.",
+        "relationNoticeVi": "Chỉ xét Văn Khúc tọa thủ tại cung Điền Trạch; chiếu, hội, giáp hoặc chủ quản không đồng nghĩa với tọa thủ. Khi đồng cung nhiều sao, các đơn vị đọc song song và không cộng trừ điểm số. Xem ý nghĩa đầy đủ tại Kiến thức chung về sao.",
+        "attributionVi": "Tổng hợp suy dẫn từ hồ sơ chung đã phát hành của sao Văn Khúc và định nghĩa chức năng cung Điền Trạch.",
+        "sourceDisclosureVi": "Không viện dẫn bản văn hạn chế; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "6ce49c051abed6535aaff4a75ac9cd6488b8bad210c64e94f8f1b86e1dcae9ac",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "017de95efcd80604e1fc0cf5d6a9dc288f01fa7be3e3cb5ded0422780bca30f4",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "6473553119d315a7b387deed0d6a1e53af7ae6a0c1e90326e913470a805363f8",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "a23831a154ed41ba2afdf18caea9ddef29413892015c9e9a2c60dbf84d58466d",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "92a82bfb920bc9c6054e057990ffbb7abcabc3b817f4e166ee7870fac4da880e",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "eb6030ba1ff8fe0ec5f7b3afed77673e185990bb3575fcb2dd4dac03cd88ea24",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "383421aec9c6213574ee37a844aee791c067d9f4ffb55d1b423171b2962c1cb0",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "10cbb2a8cdd3ee7843d739215ae1cf374f8b22d396dcfe96d5052b75ecb2be23",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "Remediate carbon-high-editorial r2 rejection (docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dmFuX2todWM6ZGllbl90cmFjaDox-cda1ffe59131.json): separate co-host/branch conditions verbatim per supporting-star-release.v1.json (Ngọ/Tuất + Cự Môn/Kình/Đà -> yểu chiết/hiểm nạn sông nước; Liêm Trinh at Tị/Hợi -> hình phạt; Phá Quân at Dần/Mão bị phá -> vất vả phiêu bạt). Word count=457w (<600w)."
+    },
+    {
+      "starId": "v3u-UDI6dmFuX2todWM6bWVuaDox",
+      "baseDigest": "8378e1018928621d9d45179d20eb9fa0505f4e8f15c298721c815163826622ea",
+      "revision": 3,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dmFuX2todWM6bWVuaDox-8378e1018928.json",
+      "editorial": {
+        "paragraphs": [
+          "Khi Văn Khúc cư cung Mệnh mà các điều kiện cổ điển riêng của ô này không khớp trên lá số hiện tại, phần dưới đây suy dẫn có kiểm soát từ bản chất chung đã phát hành của Văn Khúc đặt vào phạm vi tính cách và khuynh hướng bản thân.",
+          "Theo sách cổ trong hồ sơ gốc: Văn Khúc là cát tinh hành Thủy, thuộc Bắc đẩu, đi đôi với Văn Xương. Sách cổ ghi Văn Khúc chủ khoa cử; gặp Văn Xương và cát tinh thì đỗ đạt, đi với Tham Lang và Hỏa Tinh thì thành cách tướng soái. Ngược lại, ở cung hãm bị Kình, Đà, Không, Kiếp phá thì chỉ có hư danh; đơn thủ Thân, Mệnh gặp sát tinh thì là kẻ vô danh, xảo ngôn nịnh bợ; ở Ngọ, Tuất bị Cự Môn, Kình, Đà xung thì gắn với dấu hiệu yểu chiết và hiểm nạn sông nước; cùng Liêm Trinh ở Tị, Hợi thì chủ hình phạt; gặp Phá Quân ở Dần, Mão lại bị phá thì vất vả phiêu bạt."
+        ],
+        "conditionVi": "Chỉ hiển thị bổ sung khi Văn Khúc tọa thủ tại cung Mệnh (theo giờ sinh, khởi Thìn đếm thuận) trên lá số chắc chắn, và mọi quy tắc cổ điển riêng đã phát hành cho cặp sao–cung này đều không áp dụng.",
+        "exclusionVi": "Không hiển thị nếu bất kỳ quy tắc riêng nào của Văn Khúc tại cung Mệnh áp dụng, rơi vào diện loại trừ hoặc chưa xác định. Không suy rộng từ tam hợp, đối xung, cách cục đồng hiện hay sao khác.",
+        "cautionVi": "Đây là diễn giải suy dẫn mang tính biểu tượng truyền thống, không phải kết luận chắc chắn về bản tính hay số phận, và không cộng trừ điểm số với luận giải khác.",
+        "detailVi": "Hồ sơ chung của Văn Khúc ghi nhận: về bảng độ sáng, bảng ở phần phú đời Thanh giống bảng Văn Xương còn bảng đời Minh và các dòng bản đời Thanh phân khác (Hợi, Mão, Mùi Vượng; Ngọ, Tuất hãm); vai trò Tứ Hóa để ngoài phạm vi hồ sơ chung. Các điều kiện chưa phân giải được giữ mở để tham khảo.",
+        "relationNoticeVi": "Chỉ xét Văn Khúc tọa thủ tại cung Mệnh; chiếu, hội, giáp hoặc chủ quản không đồng nghĩa với tọa thủ. Khi đồng cung nhiều sao, các đơn vị đọc song song và không cộng trừ điểm số. Xem ý nghĩa đầy đủ tại Kiến thức chung về sao.",
+        "attributionVi": "Tổng hợp suy dẫn từ hồ sơ chung đã phát hành của sao Văn Khúc và định nghĩa chức năng cung Mệnh.",
+        "sourceDisclosureVi": "Không viện dẫn bản văn hạn chế; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "14e262381642d5771b81bda5acbe328de11f2ce8d25efad8051ab5504fc09334",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "47697677bbf257a85f2873a1ebba2e5372e983a62e87635cb123989ec750bba5",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "6cb8fb824ec5db04026c703cd437541f9ef7a38bfb21a2dd6da8f3750b99322c",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "7e8c61651c6335433b60bac15e38ef039ef55f0a5bbb19d8a51546a155097bc8",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "92a82bfb920bc9c6054e057990ffbb7abcabc3b817f4e166ee7870fac4da880e",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "e58a9513c0e020eaff5163faa99c8e09c8465b757340b537a1cc39e2d4e79be4",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "88783470b0aeb6f4cd66b8d3971abd012e37f17d9b77479a4bc269385391c80e",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "10cbb2a8cdd3ee7843d739215ae1cf374f8b22d396dcfe96d5052b75ecb2be23",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "Remediate carbon-high-editorial r2 rejection (docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dmFuX2todWM6bWVuaDox-8378e1018928.json): separate co-host/branch conditions verbatim per supporting-star-release.v1.json (Ngọ/Tuất + Cự Môn/Kình/Đà -> yểu chiết/hiểm nạn sông nước; Liêm Trinh at Tị/Hợi -> hình phạt; Phá Quân at Dần/Mão bị phá -> vất vả phiêu bạt). Word count=452w (<600w)."
+    },
+    {
+      "starId": "v3u-UDI6dmFuX2todWM6cGh1X3RoZTox",
+      "baseDigest": "5064804b1e6dee5a7af2c64c7b7dc77bd44f58d9ad92715d3dbb0dd22a97b862",
+      "revision": 3,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dmFuX2todWM6cGh1X3RoZTox-5064804b1e6d.json",
+      "editorial": {
+        "paragraphs": [
+          "Khi Văn Khúc cư cung Phu Thê mà các điều kiện cổ điển riêng của ô này không khớp trên lá số hiện tại, phần dưới đây suy dẫn có kiểm soát từ bản chất chung đã phát hành của Văn Khúc đặt vào phạm vi quan hệ phối ngẫu và gắn kết hôn nhân.",
+          "Theo sách cổ trong hồ sơ gốc: Văn Khúc là cát tinh hành Thủy, thuộc Bắc đẩu, đi đôi với Văn Xương. Sách cổ ghi Văn Khúc chủ khoa cử; gặp Văn Xương và cát tinh thì đỗ đạt, đi với Tham Lang và Hỏa Tinh thì thành cách tướng soái. Ngược lại, ở cung hãm bị Kình, Đà, Không, Kiếp phá thì chỉ có hư danh; đơn thủ Thân, Mệnh gặp sát tinh thì là kẻ vô danh, xảo ngôn nịnh bợ; ở Ngọ, Tuất bị Cự Môn, Kình, Đà xung thì gắn với dấu hiệu yểu chiết và hiểm nạn sông nước; cùng Liêm Trinh ở Tị, Hợi thì chủ hình phạt; gặp Phá Quân ở Dần, Mão lại bị phá thì vất vả phiêu bạt."
+        ],
+        "conditionVi": "Chỉ hiển thị bổ sung khi Văn Khúc tọa thủ tại cung Phu Thê (theo giờ sinh, khởi Thìn đếm thuận) trên lá số chắc chắn, và mọi quy tắc cổ điển riêng đã phát hành cho cặp sao–cung này đều không áp dụng.",
+        "exclusionVi": "Không hiển thị nếu bất kỳ quy tắc riêng nào của Văn Khúc tại cung Phu Thê áp dụng, rơi vào diện loại trừ hoặc chưa xác định. Không suy rộng từ tam hợp, đối xung, cách cục đồng hiện hay sao khác.",
+        "cautionVi": "Đây là diễn giải suy dẫn mang tính biểu tượng truyền thống, không phải dự đoán chắc chắn về hôn nhân hay sự ly hợp, và không cộng trừ điểm số với luận giải khác.",
+        "detailVi": "Hồ sơ chung của Văn Khúc ghi nhận: về bảng độ sáng, bảng ở phần phú đời Thanh giống bảng Văn Xương còn bảng đời Minh và các dòng bản đời Thanh phân khác (Hợi, Mão, Mùi Vượng; Ngọ, Tuất hãm); vai trò Tứ Hóa để ngoài phạm vi hồ sơ chung. Các điều kiện chưa phân giải được giữ mở để tham khảo.",
+        "relationNoticeVi": "Chỉ xét Văn Khúc tọa thủ tại cung Phu Thê; chiếu, hội, giáp hoặc chủ quản không đồng nghĩa với tọa thủ. Khi đồng cung nhiều sao, các đơn vị đọc song song và không cộng trừ điểm số. Xem ý nghĩa đầy đủ tại Kiến thức chung về sao.",
+        "attributionVi": "Tổng hợp suy dẫn từ hồ sơ chung đã phát hành của sao Văn Khúc và định nghĩa chức năng cung Phu Thê.",
+        "sourceDisclosureVi": "Không viện dẫn bản văn hạn chế; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "6a1aa82bc65b46e8b94eceaf11b85a0ce4e10263c9bc23c1d1504169aeb4ce6b",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "772d441eee16beef535cb9b0b76cf0262a236aa389264f4e03d2094d1e6c69d0",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "d9e61e8fa55042a924ef09784a9e7d7bb651dac47511b82e85cb1c61b1510ada",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "dfa4efb6657d495dcb16d38e68e301aee7e56e8b1d73e9aa3469ede0957630c8",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "92a82bfb920bc9c6054e057990ffbb7abcabc3b817f4e166ee7870fac4da880e",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "94ec5a9d4b05c4a0ba0f49e6ed95a4289668970dc0b6be0befdf0ca9f1e84353",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "90888683d470e4e07f385b002c29f15738be5526a4ce1a94a841f4351a89a253",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "10cbb2a8cdd3ee7843d739215ae1cf374f8b22d396dcfe96d5052b75ecb2be23",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "Remediate carbon-high-editorial r2 rejection (docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dmFuX2todWM6cGh1X3RoZTox-5064804b1e6d.json): separate co-host/branch conditions verbatim per supporting-star-release.v1.json (Ngọ/Tuất + Cự Môn/Kình/Đà -> yểu chiết/hiểm nạn sông nước; Liêm Trinh at Tị/Hợi -> hình phạt; Phá Quân at Dần/Mão bị phá -> vất vả phiêu bạt). Word count=460w (<600w)."
+    },
+    {
+      "starId": "v3u-UDI6dmFuX2todWM6dGFpX2JhY2g6MQ",
+      "baseDigest": "9a520fc2bb998a2de1872582989c2e97b5532254b9e62bd908b9873d166e8fd7",
+      "revision": 3,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dmFuX2todWM6dGFpX2JhY2g6MQ-9a520fc2bb99.json",
+      "editorial": {
+        "paragraphs": [
+          "Khi Văn Khúc cư cung Tài Bạch mà các điều kiện cổ điển riêng của ô này không khớp trên lá số hiện tại, phần dưới đây suy dẫn có kiểm soát từ bản chất chung đã phát hành của Văn Khúc đặt vào phạm vi cách kiếm tiền và giữ gìn tài lộc.",
+          "Theo sách cổ trong hồ sơ gốc: Văn Khúc là cát tinh hành Thủy, thuộc Bắc đẩu, đi đôi với Văn Xương. Sách cổ ghi Văn Khúc chủ khoa cử; gặp Văn Xương và cát tinh thì đỗ đạt, đi với Tham Lang và Hỏa Tinh thì thành cách tướng soái. Ngược lại, ở cung hãm bị Kình, Đà, Không, Kiếp phá thì chỉ có hư danh; đơn thủ Thân, Mệnh gặp sát tinh thì là kẻ vô danh, xảo ngôn nịnh bợ; ở Ngọ, Tuất bị Cự Môn, Kình, Đà xung thì gắn với dấu hiệu yểu chiết và hiểm nạn sông nước; cùng Liêm Trinh ở Tị, Hợi thì chủ hình phạt; gặp Phá Quân ở Dần, Mão lại bị phá thì vất vả phiêu bạt."
+        ],
+        "conditionVi": "Chỉ hiển thị bổ sung khi Văn Khúc tọa thủ tại cung Tài Bạch (theo giờ sinh, khởi Thìn đếm thuận) trên lá số chắc chắn, và mọi quy tắc cổ điển riêng đã phát hành cho cặp sao–cung này đều không áp dụng.",
+        "exclusionVi": "Không hiển thị nếu bất kỳ quy tắc riêng nào của Văn Khúc tại cung Tài Bạch áp dụng, rơi vào diện loại trừ hoặc chưa xác định. Không suy rộng từ tam hợp, đối xung, cách cục đồng hiện hay sao khác.",
+        "cautionVi": "Đây là diễn giải suy dẫn mang tính biểu tượng truyền thống, không phải bảo đảm chắc chắn về giàu nghèo hay lợi nhuận, và không cộng trừ điểm số với luận giải khác.",
+        "detailVi": "Hồ sơ chung của Văn Khúc ghi nhận: về bảng độ sáng, bảng ở phần phú đời Thanh giống bảng Văn Xương còn bảng đời Minh và các dòng bản đời Thanh phân khác (Hợi, Mão, Mùi Vượng; Ngọ, Tuất hãm); vai trò Tứ Hóa để ngoài phạm vi hồ sơ chung. Các điều kiện chưa phân giải được giữ mở để tham khảo.",
+        "relationNoticeVi": "Chỉ xét Văn Khúc tọa thủ tại cung Tài Bạch; chiếu, hội, giáp hoặc chủ quản không đồng nghĩa với tọa thủ. Khi đồng cung nhiều sao, các đơn vị đọc song song và không cộng trừ điểm số. Xem ý nghĩa đầy đủ tại Kiến thức chung về sao.",
+        "attributionVi": "Tổng hợp suy dẫn từ hồ sơ chung đã phát hành của sao Văn Khúc và định nghĩa chức năng cung Tài Bạch.",
+        "sourceDisclosureVi": "Không viện dẫn bản văn hạn chế; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "870e197a47dc9906cfe71bca4da818342b1599450ad328a31544d8356fa5ad5a",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "0b7c49ff9c7c1a02e60ee0e4111b2512cbcc55b12e8a9324dba93185aca039d7",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "4b43de8b445fdc0ea3970da55d6e6fd52323a21b7277ca777e655d24e1762aee",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "1c37dc07540ddca1900b851709719ce58ddd4f50c9cab45f40c5b5dd26dedfc4",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "92a82bfb920bc9c6054e057990ffbb7abcabc3b817f4e166ee7870fac4da880e",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "7572e0eb871a1564fff6aebfd9e1da3bb6c0c08046ed3b3bbf7b379ab0d6d615",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "19da716c4c2472b809fd28dbc5d4ceed1160db73a7f179a10ee4a42b8b99de2b",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "10cbb2a8cdd3ee7843d739215ae1cf374f8b22d396dcfe96d5052b75ecb2be23",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "Remediate carbon-high-editorial r2 rejection (docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dmFuX2todWM6dGFpX2JhY2g6MQ-9a520fc2bb99.json): separate co-host/branch conditions verbatim per supporting-star-release.v1.json (Ngọ/Tuất + Cự Môn/Kình/Đà -> yểu chiết/hiểm nạn sông nước; Liêm Trinh at Tị/Hợi -> hình phạt; Phá Quân at Dần/Mão bị phá -> vất vả phiêu bạt). Word count=458w (<600w)."
+    },
+    {
+      "starId": "v3u-UDI6dmFuX2todWM6dGF0X2FjaDox",
+      "baseDigest": "dea2cf525b8730f985c1da301624b91f85529afd9452b0515e299ef1169e5d33",
+      "revision": 3,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dmFuX2todWM6dGF0X2FjaDox-dea2cf525b87.json",
+      "editorial": {
+        "paragraphs": [
+          "Khi Văn Khúc cư cung Tật Ách mà các điều kiện cổ điển riêng của ô này không khớp trên lá số hiện tại, phần dưới đây suy dẫn có kiểm soát từ bản chất chung đã phát hành của Văn Khúc đặt vào phạm vi thể trạng và rủi ro sức khỏe theo biểu tượng cổ.",
+          "Theo sách cổ trong hồ sơ gốc: Văn Khúc là cát tinh hành Thủy, thuộc Bắc đẩu, đi đôi với Văn Xương. Sách cổ ghi Văn Khúc chủ khoa cử; gặp Văn Xương và cát tinh thì đỗ đạt, đi với Tham Lang và Hỏa Tinh thì thành cách tướng soái. Ngược lại, ở cung hãm bị Kình, Đà, Không, Kiếp phá thì chỉ có hư danh; đơn thủ Thân, Mệnh gặp sát tinh thì là kẻ vô danh, xảo ngôn nịnh bợ; ở Ngọ, Tuất bị Cự Môn, Kình, Đà xung thì gắn với dấu hiệu yểu chiết và hiểm nạn sông nước; cùng Liêm Trinh ở Tị, Hợi thì chủ hình phạt; gặp Phá Quân ở Dần, Mão lại bị phá thì vất vả phiêu bạt."
+        ],
+        "conditionVi": "Chỉ hiển thị bổ sung khi Văn Khúc tọa thủ tại cung Tật Ách (theo giờ sinh, khởi Thìn đếm thuận) trên lá số chắc chắn, và mọi quy tắc cổ điển riêng đã phát hành cho cặp sao–cung này đều không áp dụng.",
+        "exclusionVi": "Không hiển thị nếu bất kỳ quy tắc riêng nào của Văn Khúc tại cung Tật Ách áp dụng, rơi vào diện loại trừ hoặc chưa xác định. Không suy rộng từ tam hợp, đối xung, cách cục đồng hiện hay sao khác.",
+        "cautionVi": "Đây là diễn giải suy dẫn mang tính biểu tượng truyền thống, không phải chẩn đoán y khoa hay lời tiên đoán bệnh tật, thọ yểu, và không cộng trừ điểm số với luận giải khác.",
+        "detailVi": "Hồ sơ chung của Văn Khúc ghi nhận: về bảng độ sáng, bảng ở phần phú đời Thanh giống bảng Văn Xương còn bảng đời Minh và các dòng bản đời Thanh phân khác (Hợi, Mão, Mùi Vượng; Ngọ, Tuất hãm); vai trò Tứ Hóa để ngoài phạm vi hồ sơ chung. Các điều kiện chưa phân giải được giữ mở để tham khảo.",
+        "relationNoticeVi": "Chỉ xét Văn Khúc tọa thủ tại cung Tật Ách; chiếu, hội, giáp hoặc chủ quản không đồng nghĩa với tọa thủ. Khi đồng cung nhiều sao, các đơn vị đọc song song và không cộng trừ điểm số. Xem ý nghĩa đầy đủ tại Kiến thức chung về sao.",
+        "attributionVi": "Tổng hợp suy dẫn từ hồ sơ chung đã phát hành của sao Văn Khúc và định nghĩa chức năng cung Tật Ách.",
+        "sourceDisclosureVi": "Không viện dẫn bản văn hạn chế; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "00f972c771c5aadad1a37dd020b6e30a7c81a340b563578f4955e3f3483e52d2",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "97026c8648e03df83e13be8e4941004efbb8ea327e4bb38b09765a81b5a41492",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "437fefd9c018c2ca43a348aa7fbc3183e51043c4d5d9aec9b35f6c8b0ffce51b",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "eb0de4b3d9246a9965c4895f2834dc62cdb92ad18402d8aed85de877204cb652",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "92a82bfb920bc9c6054e057990ffbb7abcabc3b817f4e166ee7870fac4da880e",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "1677eff801eb21508d1a31a05ff3d3961d06c89984d838bb7b881883f98b260d",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "727b4387b016f5ed881cd19f156e839361e50812c784dbc81483fd54b4f9fcb0",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "10cbb2a8cdd3ee7843d739215ae1cf374f8b22d396dcfe96d5052b75ecb2be23",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_KHUC",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "Remediate carbon-high-editorial r2 rejection (docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dmFuX2todWM6dGF0X2FjaDox-dea2cf525b87.json): separate co-host/branch conditions verbatim per supporting-star-release.v1.json (Ngọ/Tuất + Cự Môn/Kình/Đà -> yểu chiết/hiểm nạn sông nước; Liêm Trinh at Tị/Hợi -> hình phạt; Phá Quân at Dần/Mão bị phá -> vất vả phiêu bạt). Word count=463w (<600w)."
+    }
+  ]
+}

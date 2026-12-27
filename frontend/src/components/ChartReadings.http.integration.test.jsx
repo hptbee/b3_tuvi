@@ -114,10 +114,12 @@ const phaCases=[
  // 04a, 05, 07, 12 and 14 are withheld by their OD-PP-1 commissioned rejections and never served.
  ['04a only, withheld (Tử Vi co-hosts: 02/03 UNRESOLVED)',birth(17,11,1995,18,-1),[],false,'not_evaluable'],
  ['04a then 07, both withheld (Tử Vi co-hosts: 02/03 UNRESOLVED)',birth(22,11,1996,20,-1),[],false,'not_evaluable'],
- ['05 withheld, then 10a (Phá Quân sole: D-8a 02 and 03 also served)',birth(6,1,1974,14,1),['10a','02','03'],false,'released'],
- ['10a then 12 withheld (Phá Quân sole: D-8a 02 and 03 also served)',birth(27,3,1996,6,1),['10a','02','03'],false,'released'],
+ // Historical 05/12 remain withheld and unserved; their Wave-10 Stage-1A clean-slate r2 successors (P2M3:pha_quan:menh:26/:28)
+ // are RELEASED and evaluate Rule-E CONTESTED, setting selection.undetermined = true and displaying UNDETERMINED_NOTE.
+ ['05 withheld, then 10a (Phá Quân sole: D-8a 02 and 03 also served)',birth(6,1,1974,14,1),['10a','02','03'],true,'released'],
+ ['10a then 12 withheld (Phá Quân sole: D-8a 02 and 03 also served)',birth(27,3,1996,6,1),['10a','02','03'],true,'released'],
  ['14 withheld, with convention-dependent sibling',birth(26,8,1964,21,1),[],false,'not_evaluable'],
- ['10a with its sibling 05 withheld (Phá Quân sole: D-8a 02 and 03 also served)',birth(12,9,1974,16,1),['10a','02','03'],false,'released'],
+ ['10a with its sibling 05 withheld (Phá Quân sole: D-8a 02 and 03 also served)',birth(12,9,1974,16,1),['10a','02','03'],true,'released'],
  ['only convention-dependent',birth(21,8,1993,17,1),[],false,'not_evaluable'],
  ['star outside Menh',birth(10,3,1993,12,1),[],false,'no_applicable'],
  ['uncertain calendar',birth(7,7,1967,18,1),[],false,'not_evaluable'],
@@ -421,10 +423,10 @@ it('covers every actually released record with a literal real-chart rendering wi
  for(const id of [...witnessed,...failClosedRuntimeCases.map(row=>row[0])]){
   expect(releasedIds.has('v3u-'+Buffer.from(id).toString('base64url')),id).toBe(true);
  }
- // 19 canonical withheld units: 5 P2M3 pha_quan menh historical, 3 unreleased quan_loc batch-1 units, retired P2:cu_mon:tu_tuc:1 (superseded by :2),
- // supporting P2:loc_ton:dien_trach:1 (AI_NO_DECISION), P3:formation:tai_loc_giap_ma:1 (held on bare 祿 ambiguity),
- // plus Phase 5D AI_NO_DECISION withheld bundles: 3 EXP-4 (huu_bat:menh:2,3, ta_phu:no_boc:2) and 5 Phá Quân Mệnh r2 (:25..:29).
- const withheld=['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:cu_mon:tu_tuc:1','P2:loc_ton:dien_trach:1','P3:formation:tai_loc_giap_ma:1','P2:huu_bat:menh:2','P2:huu_bat:menh:3','P2:ta_phu:no_boc:2','P2M3:pha_quan:menh:25','P2M3:pha_quan:menh:26','P2M3:pha_quan:menh:27','P2M3:pha_quan:menh:28','P2M3:pha_quan:menh:29'];
+ // 9 canonical withheld units: 5 P2M3 pha_quan menh historical, 1 unreleased quan_loc batch-1 unit (liem_trinh:quan_loc:1),
+ // retired P2:cu_mon:tu_tuc:1 (superseded by :2), supporting P2:loc_ton:dien_trach:1 (AI_NO_DECISION),
+ // and P3:formation:tai_loc_giap_ma:1 (held on bare 祿 ambiguity).
+ const withheld=['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','P2:liem_trinh:quan_loc:1','P2:cu_mon:tu_tuc:1','P2:loc_ton:dien_trach:1','P3:formation:tai_loc_giap_ma:1'];
  expect(artifact.candidates.filter(c=>c.publication!=='released').map(c=>Buffer.from(c.candidateId.slice(4),'base64url').toString())).toEqual(withheld);
  expect(committedReleasedCount).toBe(artifact.candidates.length-withheld.length);
 });

@@ -744,6 +744,7 @@ function validateAndParseOptions(rawOptions) {
             const isDerived = Boolean(
                 (uid && (DERIVED_MAJOR_UNIT_SET.has(uid) || SUPPORTING_LEVELC_UNIT_SET.has(uid)))
                 || c.regime === 'derived_rule'
+                || c.regime === 'derived_fallback'
                 || c.explicitRulePresent === false
                 || c.regime === 'formation_peer',
             );

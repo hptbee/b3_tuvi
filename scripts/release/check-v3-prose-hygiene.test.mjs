@@ -61,8 +61,8 @@ test('live v3-release.v1.json passes --check and fails --strict with exact basel
     assert.equal(checkRun.status, 0, checkRun.stderr || checkRun.stdout);
     const checkData = JSON.parse(checkRun.stdout);
     assert.equal(checkData.ok, true);
-    assert.equal(checkData.counts.released, 1243);
-    assert.equal(checkData.counts.withheld, 12);
+    assert.equal(checkData.counts.released, 1246);
+    assert.equal(checkData.counts.withheld, 9);
     assert.equal(checkData.counts.offendingUnits, Object.keys(BASELINE_OFFENDER_ALLOWLIST).length);
     assert.equal(checkData.counts.offendingUnits, 30);
     assert.equal(checkData.counts.regressions, 0);
@@ -77,7 +77,7 @@ test('live v3-release.v1.json passes --check and fails --strict with exact basel
         RULE_G_CERTAINTY: 0
     });
     assert.equal(checkData.withheldSummary.withPublicContent, 0);
-    assert.equal(checkData.withheldSummary.withoutPublicContent, 12);
+    assert.equal(checkData.withheldSummary.withoutPublicContent, 9);
     // Level-C doctrinal overlap is reported, never fails --check
     assert.ok(checkData.metrics.crossPalaceSimilarity.strata.LEVEL_C.pairsAboveThreshold > 1000);
     assert.equal(checkData.metrics.disclosureToBodyRatio.disclosureFields.length, 3);

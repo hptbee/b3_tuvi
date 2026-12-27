@@ -1,0 +1,32 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:hoa_tinh:tu_tuc:1",
+  "starId": "v3u-UDI6aG9hX3Rpbmg6dHVfdHVjOjE",
+  "reviewedDigest": "310be973966a34dcbd9f9355543ad41d2a5ae2c450140661dc86ffe013597539",
+  "allegedDefect": "Level-C complement card P2:hoa_tinh:tu_tuc:1 overlaps explicit sibling units (P2:hoa_tinh:tu_tuc:2) while claiming no direct classical 12-palace clause exists and exceeding the < 600-word concise complement target (1355 words).",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "Served prose falsely claims checked classical 12-palace chapters contain no direct or standalone clause for P2:hoa_tinh:tu_tuc:1, contradicting registered explicit sibling units (P2:hoa_tinh:tu_tuc:2) under MDC-LEVELC/2 (OD-SUP-FALLBACK-CLEANROOM-01).",
+      "evidence": "paragraphs[0], conditionVi, cautionVi, sourceExplanationVi, and sourceDisclosureVi assert no direct 12-palace clause exists even though 1 explicit sibling(s) exist for hoa_tinh:tu_tuc.",
+      "severity": "HIGH",
+      "servingUnsafe": false
+    },
+    {
+      "defect": "Total served prose word count (1355 words) exceeds the strict < 600-word concise complement target required by MDC-LEVELC/2 and P7B-T002.",
+      "evidence": "Total whitespace-delimited words across all 8 served editorial fields = 1355 (> 599).",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Re-author via post_release_correction to a concise < 600-word clean-room derived_fallback card removing all false source-absence claims, keeping polarity mixed, placement rule, zero Tan Bien expansion, rightsWordingIn=false, and verbatim palace notices (OD-H5-SCOPE-01 tu_tuc + MDC-P2SETS/1#P2-J2-604), followed by fresh b3-release-policy/3 editorial review.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "49988fc2-c1a8-43eb-a9b9-94ac433c6451"
+  },
+  "reviewedAt": "2026-12-27T07:30:13Z"
+}

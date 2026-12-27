@@ -103,8 +103,8 @@ export function releasedChartReadings(input,runtime=defaultV3Release){
      const regimes=[];
      for(const r of individualItems){
       supportingSummary.releasedCount+=1;
-      const reg=r?.regime==='derived_rule'?'derived_rule':'explicit_rule';
-      if(reg==='derived_rule')supportingSummary.derivedCount+=1;
+      const reg=r?.regime==='derived_rule'||r?.regime==='derived_fallback'?r.regime:'explicit_rule';
+      if(reg==='derived_rule'||reg==='derived_fallback')supportingSummary.derivedCount+=1;
       else supportingSummary.explicitCount+=1;
       if(!regimes.includes(reg))regimes.push(reg);
       if(r?.polarity==='favourable')supportingSummary.favourableCount+=1;

@@ -1,0 +1,57 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6ZGFfbGE6dHVfdHVjOjE",
+  "reviewedDigest": "ab367cd2834cca59d9f1f3cb007eb958ab77bdcdea08cdc8f65533ca81713f5f",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T07:46:52Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Introduces unattested \"trì trệ, ngầm cản trở\" glosses absent from cited da_la basis."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Imports nam-mệnh-scoped \"khẩu thiệt khi hãm\", gates unconditional base traits on hãm/sát kỵ, and conflates Miếu military rise with tuổi tứ mộ + cát tinh blessing."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:da_la:tu_tuc:1 (ab367cd2834c): mechanical gates pass (543w), but paragraphs[1] introduces unattested glosses and conflates source conditions.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://6db78a7c-c524-4da7-aa7e-818212b4f442 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=ee9f1375a9320bed7f0fd18a22009c08a41bbdb015ac96746aaeab9318772e7d; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

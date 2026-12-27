@@ -179,6 +179,7 @@ const unitFamilyOf = (unitId) => (typeof unitId === 'string' ? unitId.split(':')
 
 export const OD_MAJ_DERIVED_01_KEY = DERIVED_MAJOR_DECISION_KEY;
 export const OD_SUP_DERIVED_01_KEY = 'MDC-LEVELC/1#OD-SUP-DERIVED-01';
+export const OD_SUP_FALLBACK_01_KEY = 'MDC-LEVELC/2#OD-SUP-FALLBACK-01';
 export const OD_MAJ_DERIVED_UNIT_IDS = DERIVED_MAJOR_UNIT_IDS;
 
 /**
@@ -197,7 +198,7 @@ export function classifyUnitRuleBasis(entry) {
             candidateId: entry?.candidateId ?? null,
             servedUnder,
         })
-        || (entry?.hostCategory === 'chinh_tinh' && explicitRegime === 'derived_rule')
+        || (entry?.hostCategory === 'chinh_tinh' && (explicitRegime === 'derived_rule' || explicitRegime === 'derived_fallback'))
     ) {
         return {
             ruleBasis: 'derived_rule',
@@ -222,12 +223,16 @@ export function classifyUnitRuleBasis(entry) {
             derivedDecisionKey: null,
         };
     }
-    if (servedUnder.includes(OD_SUP_DERIVED_01_KEY) || explicitRegime === 'derived_rule') {
+    const hasSupDerivedKey = servedUnder.includes(OD_SUP_DERIVED_01_KEY);
+    const hasSupFallbackKey = servedUnder.includes(OD_SUP_FALLBACK_01_KEY);
+    if (hasSupDerivedKey || hasSupFallbackKey || explicitRegime === 'derived_rule' || explicitRegime === 'derived_fallback') {
+        const derivedDecisionKey = hasSupFallbackKey ? OD_SUP_FALLBACK_01_KEY : (hasSupDerivedKey ? OD_SUP_DERIVED_01_KEY : null);
+        const ruleBasisSource = hasSupFallbackKey ? 'OD_SUP_FALLBACK_01' : (hasSupDerivedKey ? 'OD_SUP_DERIVED_01' : (explicitRegime === 'derived_fallback' ? 'MDC_LEVELC2_FALLBACK' : 'OD_SUP_DERIVED_01'));
         return {
             ruleBasis: 'derived_rule',
-            ruleBasisSource: 'OD_SUP_DERIVED_01',
+            ruleBasisSource,
             isDerivedMajorRule: false,
-            derivedDecisionKey: servedUnder.includes(OD_SUP_DERIVED_01_KEY) ? OD_SUP_DERIVED_01_KEY : null,
+            derivedDecisionKey,
         };
     }
     return {

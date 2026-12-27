@@ -1,0 +1,67 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6aHV1X2JhdDptZW5oOjE",
+  "reviewedDigest": "2dc857620586b0d968b8d702f1b4db551b4a4fe5382c29e68342b00d0f7bb804",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T07:46:52Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Misattributes intra-Qing Q&A-vs-star-description malefic-severity discrepancy (hạ cục vs phúc mỏng) to Ming-vs-Qing editions."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Conflates distinct conditions into generic \"đồng cung hoặc hội chính tinh cát\" and (on phu_the) omits Thân/Mệnh scope on đơn thủ không chính tinh."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Hides concrete classical unfavourable meanings (ly tông, hạ cục / phúc mỏng) behind bare \"có vế bất lợi\" (OD-INTERP-02)."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Mischaracterises intra-text Q&A-vs-prose severity dispute as Ming-vs-Qing."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:huu_bat:menh:1: mechanical gates pass, but paragraphs[1] hides concrete adverse outcomes behind bare label and sourceExplanationVi misattributes intra-Qing dispute to Ming-vs-Qing.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://6db78a7c-c524-4da7-aa7e-818212b4f442 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=0a108f378300ff7081f439289cd8d5317f1d3ce02031176d7ae354ca8b9745ff; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

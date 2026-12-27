@@ -688,3 +688,24 @@ test('9: SEC-01..03 adversarial hardening: unverifiable precomputed calendar, sp
     assert.equal(sec03c.blocked, true);
     assert.equal(sec03c.evaluationStatus, 'REJECTED_INVALID_INPUT');
 });
+
+test('10: MDC-LEVELC/2 activation leaves 18-cell inert pilot locks intact while defaultV3Release exposes all 4 MDC-LEVELC/2 keys', () => {
+    const active = new Set(defaultV3Release.activeDecisionIds() || []);
+    for (const key of [
+        'MDC-LEVELC/2#OD-SUP-FALLBACK-01',
+        'MDC-LEVELC/2#OD-SUP-FALLBACK-PEER-01',
+        'MDC-LEVELC/2#OD-SUP-FALLBACK-CLEANROOM-01',
+        'MDC-LEVELC/2#OD-SUP-FALLBACK-NEGCTRL-01',
+    ]) {
+        assert.equal(active.has(key), true, `defaultV3Release must carry active ${key}`);
+    }
+    assert.equal(CONTROLLED_DERIVED_PILOT_GOVERNANCE_LOCKS.inert, true);
+    assert.equal(CONTROLLED_DERIVED_PILOT_GOVERNANCE_LOCKS.servingEligible, false);
+    assert.equal(CONTROLLED_DERIVED_PILOT_GOVERNANCE_LOCKS.regime, 'derived_rule');
+    assert.equal(CONTROLLED_DERIVED_PILOT_GOVERNANCE_LOCKS.publicExposure, false);
+    const evalRes = evaluateLevelCDerivedPilotCell('bac_si:quan_loc');
+    assert.equal(evalRes.ok, true);
+    assert.equal(evalRes.regime, 'derived_rule');
+    assert.equal(evalRes.servingEligible, false);
+    assert.equal(evalRes.publicExposure, false);
+});

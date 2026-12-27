@@ -301,7 +301,7 @@ export async function runAudit({mainRef='origin/main',mainSha=null,fast=false}={
    for(const p of out.palaces??[])for(const r of p.readings??[])for(const it of r.interpretations??[]){
     const content={...it};delete content.applicability;delete content.provenance;
     const isFormationPeer=content.regime==='formation_peer';
-    if(content.regime==='derived_rule'||content.regime==='explicit_rule'||isFormationPeer)delete content.regime;
+    if(content.regime==='derived_rule'||content.regime==='derived_fallback'||content.regime==='explicit_rule'||isFormationPeer)delete content.regime;
     if(isFormationPeer)delete content.peerPolicy;
     const rid=isFormationPeer?byFormationSig.get(canonicalJson(content)):bySig.get(canonicalJson(content));
     if(!rid){witness.servedUnknown++;add('CRITICAL','served-unknown','*',`HTTP served an interpretation that is not a released artifact record (star ${r.selection?.starId}, palace ${p.palaceId}; ${JSON.stringify(input)})`);continue;}

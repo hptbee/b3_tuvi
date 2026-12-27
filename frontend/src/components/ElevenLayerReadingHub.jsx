@@ -75,7 +75,7 @@ function computeLayerBadgeState({
       layerBadgeIds = badgeIdsForV3Readings(activeSupportingItems);
       layerHasFormationPeer = partitionV3Readings(activeSupportingItems).formation.length > 0;
     } else if (activeSupSummaryEntry?.regimes?.length > 0) {
-      layerBadgeIds = activeSupSummaryEntry.regimes.map((reg) => (reg === 'derived_rule' ? 'controlled_derived' : 'source_conditional'));
+      layerBadgeIds = activeSupSummaryEntry.regimes.map((reg) => (reg === 'derived_rule' || reg === 'derived_fallback' ? 'controlled_derived' : 'source_conditional'));
     } else {
       layerBadgeIds = ['unresolved'];
     }

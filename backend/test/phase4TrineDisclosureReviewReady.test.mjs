@@ -319,7 +319,7 @@ test('3: enforces Four-Layer isolation (zero backend/private imports in backend/
 
     const artifact = JSON.parse(fs.readFileSync(V3_ARTIFACT_PATH, 'utf8'));
     assert.equal(artifact.candidates.length, 1255);
-    assert.equal(artifact.candidates.filter((c) => c.publication === 'released').length, 1243);
+    assert.equal(artifact.candidates.filter((c) => c.publication === 'released').length, 1246);
     assert.equal(
         fs.existsSync(path.join(REPO_ROOT, 'docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-46.json')),
         true,

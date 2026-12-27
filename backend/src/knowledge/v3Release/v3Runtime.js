@@ -67,7 +67,13 @@ export const V3_DOMAIN_AUTHORITY_BASE='57eee2073cd44fc8c19cfb8aad15f92f2804af3f'
 // No environment variable, flag, option or request input sets or overrides it.
 export const V3_DOMAIN_AUTHORITY_V2_BASE='53879db4082ff49a0860aa35b3f38ff3624d7b61';
 const OWNER_MODES=new Set(['OWNER_ADOPTION',COMBINED_AUTHORITY_MODE]);
-const DERIVED_DECISION_KEYS=new Set(['MDC-LEVELC/1#OD-SUP-DERIVED-01','MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01']);
+const DERIVED_DECISION_KEYS=new Set(['MDC-LEVELC/1#OD-SUP-DERIVED-01','MDC-LEVELC/2#OD-SUP-FALLBACK-01','MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01']);
+const LEVELC2_DECISION_KEYS=Object.freeze([
+ 'MDC-LEVELC/2#OD-SUP-FALLBACK-01',
+ 'MDC-LEVELC/2#OD-SUP-FALLBACK-PEER-01',
+ 'MDC-LEVELC/2#OD-SUP-FALLBACK-CLEANROOM-01',
+ 'MDC-LEVELC/2#OD-SUP-FALLBACK-NEGCTRL-01'
+]);
 const isDerivedRecord=r=>Boolean(r.servedUnder?.decisions?.some(d=>DERIVED_DECISION_KEYS.has(d)));
 const P3_FORMATION_UNIT_SET=new Set(P3_FORMATION_UNIT_IDS);
 const P3_FLANKING_MENH_ANCHOR_STARS=Object.freeze({
@@ -284,7 +290,10 @@ export function createV3Interpreter(records,options={}){
  const cachedAuthorizedSelections=freeze(selectionPairs);
  const cachedAuthorizedFormationSelections=freeze(formationSelectionPairs);
  const cachedVcdFlankingMenhStars=freeze(vcdFlankingMenhStars);
- const cachedActiveDecisionIds=capability?freeze([...activeDecisions(capability)].sort()):null;
+ const activeDecisionSet=capability?activeDecisions(capability):new Set();
+ const cachedActiveDecisionIds=capability?freeze([...activeDecisionSet].sort()):null;
+ const capReport=capability?inspectAuthority(capability):null;
+ const levelC2Active=Boolean(capReport&&OWNER_MODES.has(capReport.mode)&&capReport.adopted===true&&capReport.simulated===false&&LEVELC2_DECISION_KEYS.every(k=>activeDecisionSet.has(k)));
  let executor=null,executorReady=false,warmed=false;
  // Built once per process. A failed build is cached as an executor that determines nothing (fail closed, logged
  // once) instead of re-loading every pinned wave source on each request.
@@ -300,49 +309,111 @@ export function createV3Interpreter(records,options={}){
    const chart=cast?.chart;if(!chart?.ok)return response('not_evaluable',selection);
    const palace=chart.palaces.find(p=>p.functionId===selection.palaceId);
    const starInPalace=Boolean(palace?.stars.some(s=>s.starId===selection.starId));
-   let matches;
-   if(starInPalace){
-    const hasExplicitStar=rawMatches.some(r=>!isDerivedRecord(r)&&!isFormationRecord(r));
-    matches=hasExplicitStar?rawMatches.filter(r=>!isDerivedRecord(r)):rawMatches;
-   }else{
-    // SEC-03: only canonical anchor stars of authorized flanking Mệnh formations may bypass occupancy on VCD Mệnh;
-    // never spoof starId occupancy and never evaluate non-formation or non-Mệnh records when starId is absent.
-    const isVcdMenh=selection.palaceId==='menh'&&Boolean(palace)&&!palace.stars.some(s=>s.category==='chinh_tinh');
-    matches=isVcdMenh?rawMatches.filter(r=>isFlankingMenhAnchorRecord(r,selection)):[];
-    if(!matches.length)return response('no_applicable',selection);
-   }
-   const run=ensureExecutor();
-   const prepared=preparedChart??(typeof run.prepare==='function'?run.prepare(chart,cast.calculationIdentity):null);
-   const items=[];let undetermined=false;
-   for(const released of matches){
+   const evalRecord=(runFn,prepared,released)=>{
     const unitId=unitIdOf(released.candidateId);let actual=null;
-    try{actual=run(chart,unitId,certainty,{...(released.servedUnder?{underDecision:true}:{}),calculationIdentity:cast.calculationIdentity,...(prepared?{preparedChart:prepared}:{})});}catch{actual=null;}
+    try{actual=runFn(chart,unitId,certainty,{...(released.servedUnder?{underDecision:true}:{}),calculationIdentity:cast.calculationIdentity,...(prepared?{preparedChart:prepared}:{})});}catch{actual=null;}
+    return {unitId,actual};
+   };
+   const isConventionFreeNeg=(actual,unitId,released=null)=>{
+    if(!(actual&&actual.unitId===unitId&&Array.isArray(actual.conventions)&&!actual.conventions.length&&['DOES_NOT_APPLY','EXCLUDED'].includes(actual.result)))return false;
+    if(released?.servedUnder&&actual.domainContracts){
+     if(!capReport||actual.domainContracts.authorityMode!==capReport.mode||actual.domainContracts.adopted!==true||actual.domainContracts.simulated!==false)return false;
+    }
+    return true;
+   };
+   const isCleanFallbackNeg=(actual)=>Boolean(!(actual?.domainContracts?.flags?.length)&&!(actual?.domainContracts?.reasons?.length));
+   const isLevelC2Record=r=>Boolean(r.servedUnder?.decisions?.some(d=>LEVELC2_DECISION_KEYS.includes(d)));
+   const items=[];let undetermined=false;
+   const servedEntries=[];
+   const evalFormationRecord=(released,idx,runFn,prepared)=>{
+    const {unitId,actual}=evalRecord(runFn,prepared,released);
+    if(servedUnderDecision(actual,unitId,released.servedUnder,capability)&&validFormationAttachment(actual,selection.palaceId)){
+     const peerCohosts=[...new Set([released.publicContent.starId,...(released.publicContent.cohostStarIds||[])])].filter(s=>s&&s!==selection.starId);
+     const lifecycle=actual.formationAttachment?.lifecycle;
+     const formationId=publicFormationIdOf(unitId);
+     servedEntries.push({idx,item:{...released.publicContent,starId:selection.starId,cohostStarIds:peerCohosts,applicability:'APPLIES',provenance:released.provenance,regime:'formation_peer',peerPolicy:{precedence:'NONE',netting:false,suppression:false,polarityRead:false},...(formationId?{formationId}:{}),...(lifecycle?{lifecycle}:{})},identity:identityOf(released,unitId)});
+    }else if(!isConventionFreeNeg(actual,unitId)){undetermined=true;trace?.undetermined.push(identityOf(released,unitId));}
+   };
+   const evalStandardRecord=(released,idx,runFn,prepared,derivedRegime='derived_rule')=>{
+    const {unitId,actual}=evalRecord(runFn,prepared,released);
+    // SEC-01: MDC-LEVELC/2 records require active levelC2Active in both explicit-present and explicit-absent branches.
+    if(isLevelC2Record(released)&&!levelC2Active){
+     if(isConventionFreeNeg(actual,unitId,released))return {conventionFree:true,result:actual.result,fallbackEligible:false};
+     undetermined=true;trace?.undetermined.push(identityOf(released,unitId));
+     return {conventionFree:false,result:'UNDETERMINED',fallbackEligible:false};
+    }
     // A record served under an owner-adopted decision (owner choice 2026-11-05 UTC: presented as APPLIES, its dependency disclosed in
     // the record's reviewed prose) is served only by servedUnderDecision; any other positive on it is undetermined.
     if(released.servedUnder){
-     if(isFormationRecord(released)){
-      if(servedUnderDecision(actual,unitId,released.servedUnder,capability)&&validFormationAttachment(actual,selection.palaceId)){
-       const peerCohosts=[...new Set([released.publicContent.starId,...(released.publicContent.cohostStarIds||[])])].filter(s=>s&&s!==selection.starId);
-       const lifecycle=actual.formationAttachment?.lifecycle;
-       const formationId=publicFormationIdOf(unitId);
-       items.push({...released.publicContent,starId:selection.starId,cohostStarIds:peerCohosts,applicability:'APPLIES',provenance:released.provenance,regime:'formation_peer',peerPolicy:{precedence:'NONE',netting:false,suppression:false,polarityRead:false},...(formationId?{formationId}:{}),...(lifecycle?{lifecycle}:{})});
-       trace?.served.push(identityOf(released,unitId));
-      }else if(!(actual&&actual.unitId===unitId&&Array.isArray(actual.conventions)&&!actual.conventions.length&&['DOES_NOT_APPLY','EXCLUDED'].includes(actual.result))){undetermined=true;trace?.undetermined.push(identityOf(released,unitId));}
-      continue;
+     if(servedUnderDecision(actual,unitId,released.servedUnder,capability)){
+      servedEntries.push({idx,item:{...released.publicContent,applicability:'APPLIES',provenance:released.provenance,...(isDerivedRecord(released)?{regime:derivedRegime}:{})},identity:identityOf(released,unitId)});
+      return {conventionFree:true,result:'APPLIES',fallbackEligible:false};
      }
-     if(servedUnderDecision(actual,unitId,released.servedUnder,capability)){items.push({...released.publicContent,applicability:'APPLIES',provenance:released.provenance,...(isDerivedRecord(released)?{regime:'derived_rule'}:{})});trace?.served.push(identityOf(released,unitId));}
-     else if(!(actual&&actual.unitId===unitId&&Array.isArray(actual.conventions)&&!actual.conventions.length&&['DOES_NOT_APPLY','EXCLUDED'].includes(actual.result))){undetermined=true;trace?.undetermined.push(identityOf(released,unitId));}
-     continue;
+     if(isConventionFreeNeg(actual,unitId,released))return {conventionFree:true,result:actual.result,fallbackEligible:actual.result==='DOES_NOT_APPLY'&&isCleanFallbackNeg(actual)};
+     undetermined=true;trace?.undetermined.push(identityOf(released,unitId));
+     return {conventionFree:false,result:'UNDETERMINED',fallbackEligible:false};
     }
     // CONTESTED or convention-dependent results require an independently reviewed typed
     // disclosure contract; the current records authorize only unconditional APPLIES.
     // A negative is determined only when it is convention-free too: a decisive convention (e.g. an EX-1 tail exclusion
     // whose alternative reading applies) leaves the record undetermined, never a settled DOES_NOT_APPLY/EXCLUDED.
-    const conventionFree=actual&&actual.unitId===unitId&&Array.isArray(actual.conventions)&&!actual.conventions.length;
+    const conventionFree=Boolean(actual&&actual.unitId===unitId&&Array.isArray(actual.conventions)&&!actual.conventions.length);
     if(conventionFree&&actual.result==='APPLIES'){
-     items.push({...released.publicContent,applicability:'APPLIES',provenance:released.provenance});trace?.served.push(identityOf(released,unitId));}
-    else if(!(conventionFree&&['DOES_NOT_APPLY','EXCLUDED'].includes(actual.result))){undetermined=true;trace?.undetermined.push(identityOf(released,unitId));}
+     servedEntries.push({idx,item:{...released.publicContent,applicability:'APPLIES',provenance:released.provenance},identity:identityOf(released,unitId)});
+     return {conventionFree:true,result:'APPLIES',fallbackEligible:false};
+    }
+    if(conventionFree&&['DOES_NOT_APPLY','EXCLUDED'].includes(actual.result))return {conventionFree:true,result:actual.result,fallbackEligible:actual.result==='DOES_NOT_APPLY'&&isCleanFallbackNeg(actual)};
+    undetermined=true;trace?.undetermined.push(identityOf(released,unitId));
+    return {conventionFree:false,result:'UNDETERMINED',fallbackEligible:false};
+   };
+   if(starInPalace){
+    const explicitIndexed=[],derivedIndexed=[],formationIndexed=[];
+    for(let i=0;i<rawMatches.length;i+=1){
+     const r=rawMatches[i];
+     if(isFormationRecord(r))formationIndexed.push({r,idx:i});
+     else if(isDerivedRecord(r))derivedIndexed.push({r,idx:i});
+     else explicitIndexed.push({r,idx:i});
+    }
+    const run=ensureExecutor();
+    const prepared=preparedChart??(typeof run.prepare==='function'?run.prepare(chart,cast.calculationIdentity):null);
+    if(explicitIndexed.length===0){
+     for(let i=0;i<rawMatches.length;i+=1){
+      const released=rawMatches[i];
+      if(released.servedUnder&&isFormationRecord(released))evalFormationRecord(released,i,run,prepared);
+      else evalStandardRecord(released,i,run,prepared,'derived_rule');
+     }
+    }else{
+     const explicitResults=[];
+     for(const {r,idx} of explicitIndexed)explicitResults.push(evalStandardRecord(r,idx,run,prepared,'derived_rule'));
+     const canTriggerDerivedFallback=levelC2Active
+      &&derivedIndexed.length>0
+      &&explicitResults.length===explicitIndexed.length
+      &&explicitResults.length>0
+      &&explicitResults.every(res=>res.conventionFree===true&&res.result==='DOES_NOT_APPLY'&&res.fallbackEligible===true);
+     if(canTriggerDerivedFallback){
+      for(const {r,idx} of derivedIndexed)evalStandardRecord(r,idx,run,prepared,'derived_fallback');
+     }
+     for(const {r,idx} of formationIndexed){
+      if(r.servedUnder)evalFormationRecord(r,idx,run,prepared);
+      else evalStandardRecord(r,idx,run,prepared,'derived_rule');
+     }
+    }
+   }else{
+    // SEC-03: only canonical anchor stars of authorized flanking Mệnh formations may bypass occupancy on VCD Mệnh;
+    // never spoof starId occupancy and never evaluate non-formation or non-Mệnh records when starId is absent.
+    const isVcdMenh=selection.palaceId==='menh'&&Boolean(palace)&&!palace.stars.some(s=>s.category==='chinh_tinh');
+    const matches=isVcdMenh?rawMatches.filter(r=>isFlankingMenhAnchorRecord(r,selection)):[];
+    if(!matches.length)return response('no_applicable',selection);
+    const run=ensureExecutor();
+    const prepared=preparedChart??(typeof run.prepare==='function'?run.prepare(chart,cast.calculationIdentity):null);
+    for(let i=0;i<matches.length;i+=1){
+     const released=matches[i];
+     if(released.servedUnder&&isFormationRecord(released))evalFormationRecord(released,i,run,prepared);
+     else evalStandardRecord(released,i,run,prepared,'derived_rule');
+    }
    }
+   servedEntries.sort((a,b)=>a.idx-b.idx);
+   for(const entry of servedEntries){items.push(entry.item);trace?.served.push(entry.identity);}
    if(!items.length)return response(undetermined?'not_evaluable':'no_applicable',selection);
    const out=response('released',selection,items,undetermined);if(Buffer.byteLength(JSON.stringify(out))>64*1024){if(trace)trace.status='RESPONSE_BUDGET_EXCEEDED';return response('not_evaluable',selection);}
    return out;

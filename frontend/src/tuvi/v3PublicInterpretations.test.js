@@ -1,5 +1,8 @@
 import {it,expect,vi} from 'vitest';
 import {normalizeV3PublicInterpretations} from './v3PublicInterpretations.js';
+import {normalizeChartReadings} from './chartReadings.js';
+import {classifyV3Regime,partitionV3Readings,badgeForV3Reading} from './epistemicBadges.js';
+import {PALACE_LABELS} from '../components/structuredAnalysisContract.js';
 import {loadV3PublicInterpretations} from './v3PublicClient.js';
 import {birth,selection,item,payload} from '../test/v3PublicFixtures.js';
 it('accepts only complete selected-star public presentation and empty release states, preserving adverse/source disclosures',()=>{
@@ -56,22 +59,70 @@ it('contract /2 rejects undetermined without a released item, a missing or non-b
  const oldShape=payload();oldShape.schema='b3.v3-public-interpretations/1';delete oldShape.undetermined;expect(normalizeV3PublicInterpretations(oldShape,selection).status).toBe('invalid_response');
  const extra=payload();extra.reviewer='x';expect(normalizeV3PublicInterpretations(extra,selection).status).toBe('invalid_response');
 });
-it('accepts optional typed regime (explicit_rule or derived_rule) and rejects invalid regime values',()=>{
+it('accepts optional typed regime (explicit_rule, derived_rule, or derived_fallback) and rejects invalid regime values',()=>{
  const derivedItem={...item(),regime:'derived_rule'};
+ const fallbackItem={...item(),regime:'derived_fallback'};
  const explicitItem={...item(),regime:'explicit_rule'};
  const dDerived=normalizeV3PublicInterpretations(payload('released',[derivedItem]),selection);
  expect(dDerived.status).toBe('available');
  expect(dDerived.interpretations[0].regime).toBe('derived_rule');
+ const dFallback=normalizeV3PublicInterpretations(payload('released',[fallbackItem]),selection);
+ expect(dFallback.status).toBe('available');
+ expect(dFallback.interpretations[0].regime).toBe('derived_fallback');
  const dExplicit=normalizeV3PublicInterpretations(payload('released',[explicitItem]),selection);
  expect(dExplicit.status).toBe('available');
  expect(dExplicit.interpretations[0].regime).toBe('explicit_rule');
  const dOmitted=normalizeV3PublicInterpretations(payload('released',[item()]),selection);
  expect(dOmitted.status).toBe('available');
  expect(Object.keys(dOmitted.interpretations[0])).toHaveLength(14);
- for(const badRegime of [null,undefined,'','LEVEL_C','unknown',123,[],{}]){
+ for(const badRegime of [null,undefined,'','LEVEL_C','derived_fallbacks','unknown',123,[],{}]){
   const bad=payload('released',[{...item(),regime:badRegime}]);
   expect(normalizeV3PublicInterpretations(bad,selection)).toEqual({status:'invalid_response'});
  }
+});
+it('NC-10: chart-readings DTO, epistemicBadges, and regime partitioning accept derived_fallback and fail closed on unknown regimes',()=>{
+ const hold={availability:'withheld',interpretation:null,method:'NONE'};
+ const makeChartDto=(regimes,releasedCount=regimes.length,derivedCount=regimes.filter(r=>r==='derived_rule'||r==='derived_fallback').length,explicitCount=releasedCount-derivedCount)=>({
+  schema:'b3.v3-public-chart-readings/2',
+  availability:'released',
+  formations:{...hold},
+  synthesis:{...hold},
+  palaces:Object.keys(PALACE_LABELS).map(palaceId=>({
+   palaceId,
+   readings:palaceId==='phuc_duc'?[payload('released',[{...item(),regime:'derived_fallback'}])]:[],
+   supportingSummary:palaceId==='phuc_duc'
+    ?{
+     releasedCount,
+     explicitCount,
+     derivedCount,
+     favourableCount:0,
+     unfavourableCount:releasedCount,
+     mixedOrNeutralCount:0,
+     notEvaluableCount:0,
+     stars:[{starId:'huu_bat',releasedCount,regimes}],
+    }
+    :{releasedCount:0,explicitCount:0,derivedCount:0,favourableCount:0,unfavourableCount:0,mixedOrNeutralCount:0,notEvaluableCount:0,stars:[]},
+  })),
+ });
+ const okFallback=normalizeChartReadings(makeChartDto(['derived_fallback'],1,1,0));
+ expect(okFallback.status).toBe('available');
+ expect(okFallback.palaces.find(p=>p.palaceId==='phuc_duc').supportingSummary.stars[0].regimes).toEqual(['derived_fallback']);
+ const okAllThree=normalizeChartReadings(makeChartDto(['explicit_rule','derived_rule','derived_fallback'],3,2,1));
+ expect(okAllThree.status).toBe('available');
+ expect(okAllThree.palaces.find(p=>p.palaceId==='phuc_duc').supportingSummary.stars[0].regimes).toEqual(['explicit_rule','derived_rule','derived_fallback']);
+ expect(normalizeChartReadings(makeChartDto(['explicit_rule','derived_rule','derived_fallback','unknown'],4,2,2))).toEqual({status:'invalid_response'});
+ expect(normalizeChartReadings(makeChartDto(['unknown'],1,0,1))).toEqual({status:'invalid_response'});
+ expect(classifyV3Regime({regime:'derived_fallback'})).toBe('derived_rule');
+ expect(badgeForV3Reading({regime:'derived_fallback'}).id).toBe('controlled_derived');
+ const partitioned=partitionV3Readings([
+  {starId:'huu_bat',regime:'explicit_rule'},
+  {starId:'huu_bat',regime:'derived_rule'},
+  {starId:'huu_bat',regime:'derived_fallback'},
+  {starId:'huu_bat',regime:'formation_peer'},
+ ]);
+ expect(partitioned.explicit).toHaveLength(1);
+ expect(partitioned.derived).toHaveLength(2);
+ expect(partitioned.formation).toHaveLength(1);
 });
 it('accepts formation_peer with valid peerPolicy and optional valid lifecycle, rejecting invalid lifecycle enums or extra keys',()=>{
  const peerPolicy={precedence:'NONE',netting:false,suppression:false,polarityRead:false};
