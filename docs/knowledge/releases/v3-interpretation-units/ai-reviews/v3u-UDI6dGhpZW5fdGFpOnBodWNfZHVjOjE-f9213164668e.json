@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fdGFpOnBodWNfZHVjOjE",
+  "reviewedDigest": "f9213164668ea03178f1d5e9738128b176d6b4e7ba556f4e669034828c3df4f7",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T17:04:54Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "W13-2 Editorial Reviewer Batch 14 APPROVED P2:thien_tai:phuc_duc:1 (476w <= 599w) across all 7 b3-ai-editorial-rubric/1 dimensions.",
+  "provenanceEvidence": "Antigravity isolated research subagent conversationId=d46fa2f5-c198-48ca-b981-376189bedbca, model=gemini-4-carbon-high, profileId=carbon-high-editorial, role=W13-2 Editorial Reviewer Batch 14, transcriptSha256=b8504fe3f7377e3bab7b0d5778850d8e12ed1688150585b008454c284ae32c17, apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME (disjoint from authoring, Wave A QA, and Wave B1).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

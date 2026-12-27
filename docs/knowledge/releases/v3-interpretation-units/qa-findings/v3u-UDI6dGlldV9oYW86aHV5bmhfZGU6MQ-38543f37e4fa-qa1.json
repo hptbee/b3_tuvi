@@ -1,0 +1,32 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:tieu_hao:huynh_de:1",
+  "starId": "v3u-UDI6dGlldV9oYW86aHV5bmhfZGU6MQ",
+  "reviewedDigest": "38543f37e4fa17cc0a44ad2fe2fe640aa8ef36f51832e8c020f4386df274a348",
+  "allegedDefect": "Level-C derived card P2:tieu_hao:huynh_de:1 exceeds the < 600-word (<= 599w) concise Level-C verbosity ceiling under P7B-T002 (current: 1163 served words incl. provenance.noteVi).",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "Total served prose of Level-C derived card P2:tieu_hao:huynh_de:1 (1163 words incl. provenance.noteVi) exceeds the strict < 600-word (<= 599w) concise card ceiling due to repeated Level-C derivation disclaimers and duplicated source-scope prose across served fields.",
+      "evidence": "Batch 16 Wave A QA audit verified live v3-release.v1.json record v3u-UDI6dGlldV9oYW86aHV5bmhfZGU6MQ at digest 38543f37e4fa17cc0a44ad2fe2fe640aa8ef36f51832e8c020f4386df274a348: 1163 served words (> 599w ceiling), star_present condition and polarity sound.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    },
+    {
+      "defect": "Served prose includes minor corpus line-number citation (dòng N); omit during the concise rewrite.",
+      "evidence": "Batch 16 Wave A QA audit verified live v3-release.v1.json record v3u-UDI6dGlldV9oYW86aHV5bmhfZGU6MQ at digest 38543f37e4fa17cc0a44ad2fe2fe640aa8ef36f51832e8c020f4386df274a348: 1163 served words (> 599w ceiling), star_present condition and polarity sound.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction reducing P2:tieu_hao:huynh_de:1 to <= 599 total served words (incl. provenance.noteVi) while preserving classical meaning, polarity, LEVEL_C_PATTERN, preconditions, required palace notices, and source-scope caveats.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "dc477753-c5a2-41d5-bdc1-2a388b418ca4"
+  },
+  "reviewedAt": "2026-12-27T16:24:56Z"
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thien_dieu:menh:1",
+  "starId": "v3u-UDI6dGhpZW5fZGlldTptZW5oOjE",
+  "reviewedDigest": "59e736cc3f9174374120000feebcb0995ae06a6789d644fe9e7bdd57727811cc",
+  "allegedDefect": "Level-C derived card P2:thien_dieu:menh:1 exceeds the < 600-word (<= 599w) concise Level-C verbosity ceiling under P7B-T002 (current: 1099 served words incl. provenance.noteVi).",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "Total served prose of Level-C derived card P2:thien_dieu:menh:1 (1099 words incl. provenance.noteVi) exceeds the strict < 600-word (<= 599w) concise card ceiling due to repeated Level-C derivation disclaimers and duplicated source-scope prose across served fields.",
+      "evidence": "Batch 01 Wave A QA audit verified live v3-release.v1.json record v3u-UDI6dGhpZW5fZGlldTptZW5oOjE at digest 59e736cc3f9174374120000feebcb0995ae06a6789d644fe9e7bdd57727811cc: 1099 served words (> 599w ceiling), star_present condition and polarity sound.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction reducing P2:thien_dieu:menh:1 to <= 599 total served words (incl. provenance.noteVi) while preserving classical meaning, polarity, LEVEL_C_PATTERN, preconditions, required palace notices, and source-scope caveats.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "e68d6b41-bdf2-460e-af2e-940fb660d543"
+  },
+  "reviewedAt": "2026-12-27T16:20:10Z"
+}

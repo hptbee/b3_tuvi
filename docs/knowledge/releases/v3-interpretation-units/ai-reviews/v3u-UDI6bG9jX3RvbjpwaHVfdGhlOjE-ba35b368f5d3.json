@@ -1,0 +1,65 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bG9jX3RvbjpwaHVfdGhlOjE",
+  "reviewedDigest": "ba35b368f5d3e4c44e729284941c8a86eaff0961262ff57682425a786e279934",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T16:52:40Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "paragraphs[0] ('Các mục mười hai cung đã kiểm tra không ghi câu luận trực tiếp riêng cho sao Lộc Tồn tại cung Phu Thê') and sourceExplanationVi ('Chưa có câu riêng mười hai cung') directly contradict the bundle's own cited source SUPPORTING-STAR-RELEASE-V1 (supporting-star-release.v1.json, loc_ton sections[5].paragraphs[6]), which explicitly records Toàn Thư's direct Phu Thê clause for Lộc Tồn ('Phu Thê: tương sinh thì không khắc, vợ nên ít tuổi, xứng đôi, và nên lấy muộn; thêm Kình, Đà, Hỏa, Linh, Không, Kiếp, gặp Triệt Lộ Không Vong thì cô đơn', derived-juan2.txt L594).",
+          "locator": "publicContent.paragraphs[0], publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Misstates the evidence gap as total absence of a 12-palace Phu Thê clause rather than explaining that the classical Phu Thê clause documented in the general dossier uses operands (tương sinh, Triệt Lộ Không Vong) not yet deterministically encoded as an independent rule.",
+          "locator": "publicContent.paragraphs[0], publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Asserts that checked 12-palace chapters contain no direct clause for Lộc Tồn at Phu Thê, a false claim visibly contradicted by the collapsed general-star section on the same inspector panel.",
+          "locator": "publicContent.paragraphs[0], publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Wave B1 Batch 07 independent carbon-high-editorial review REJECTED P2:loc_ton:phu_the:1 (497w): Independent editorial review rejected this revision.",
+  "provenanceEvidence": "Antigravity isolated research subagent conversationId=f8d111fe-28f6-4240-98f2-126dea8e4f5e, model=gemini-4-carbon-high, profileId=carbon-high-editorial, role=W13-2 Editorial Reviewer Batch 07, transcriptSha256=75017e153e10f2d15483da91a715d6513c473298a48446fcc8a14c90bf757ab1, apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME (disjoint from authoring and all Wave A QA sessions).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

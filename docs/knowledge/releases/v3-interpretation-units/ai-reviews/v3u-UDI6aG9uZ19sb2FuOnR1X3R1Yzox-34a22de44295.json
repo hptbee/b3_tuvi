@@ -1,0 +1,72 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6aG9uZ19sb2FuOnR1X3R1Yzox",
+  "reviewedDigest": "34a22de442950aef5f000a11384b112824cb9ec3ef656c2413ae8699c13aac4e",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T16:50:08Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "(1) attributionVi falsely cites 'Tử Vi Đẩu Số Toàn Thư quyển 2 khẩu quyết an sao'; (2) semicolon truncation in paragraphs[1] deletes the entire 'chiều bất lợi' clause, leaving an orphan 'chiều thuận...' half-correlative; (3) relationNoticeVi mangles J2:604 into 'ban ngày e Thái Âm lâm, ban đêm e Thái Dương chiếu; giữ khác biệt “tất yếu” và “e”', omitting the outcome 'e không có con' (恐無兒), dropping 'sinh' from 日生/夜生 birth-time condition, and misattaching 'e' (恐) to 最怕 ('sợ nhất')."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "(1) attributionVi falsely cites 'Tử Vi Đẩu Số Toàn Thư quyển 2 khẩu quyết an sao'; (2) semicolon truncation in paragraphs[1] deletes the entire 'chiều bất lợi' clause, leaving an orphan 'chiều thuận...' half-correlative; (3) relationNoticeVi mangles J2:604 into 'ban ngày e Thái Âm lâm, ban đêm e Thái Dương chiếu; giữ khác biệt “tất yếu” và “e”', omitting the outcome 'e không có con' (恐無兒), dropping 'sinh' from 日生/夜生 birth-time condition, and misattaching 'e' (恐) to 最怕 ('sợ nhất')."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "(1) attributionVi falsely cites 'Tử Vi Đẩu Số Toàn Thư quyển 2 khẩu quyết an sao'; (2) semicolon truncation in paragraphs[1] deletes the entire 'chiều bất lợi' clause, leaving an orphan 'chiều thuận...' half-correlative; (3) relationNoticeVi mangles J2:604 into 'ban ngày e Thái Âm lâm, ban đêm e Thái Dương chiếu; giữ khác biệt “tất yếu” và “e”', omitting the outcome 'e không có con' (恐無兒), dropping 'sinh' from 日生/夜生 birth-time condition, and misattaching 'e' (恐) to 最怕 ('sợ nhất')."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "(1) attributionVi falsely cites 'Tử Vi Đẩu Số Toàn Thư quyển 2 khẩu quyết an sao'; (2) semicolon truncation in paragraphs[1] deletes the entire 'chiều bất lợi' clause, leaving an orphan 'chiều thuận...' half-correlative; (3) relationNoticeVi mangles J2:604 into 'ban ngày e Thái Âm lâm, ban đêm e Thái Dương chiếu; giữ khác biệt “tất yếu” và “e”', omitting the outcome 'e không có con' (恐無兒), dropping 'sinh' from 日生/夜生 birth-time condition, and misattaching 'e' (恐) to 最怕 ('sợ nhất')."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "(1) attributionVi falsely cites 'Tử Vi Đẩu Số Toàn Thư quyển 2 khẩu quyết an sao'; (2) semicolon truncation in paragraphs[1] deletes the entire 'chiều bất lợi' clause, leaving an orphan 'chiều thuận...' half-correlative; (3) relationNoticeVi mangles J2:604 into 'ban ngày e Thái Âm lâm, ban đêm e Thái Dương chiếu; giữ khác biệt “tất yếu” và “e”', omitting the outcome 'e không có con' (恐無兒), dropping 'sinh' from 日生/夜生 birth-time condition, and misattaching 'e' (恐) to 最怕 ('sợ nhất')."
+        }
+      ]
+    }
+  },
+  "summary": "Wave B1 Batch 08 independent carbon-high-editorial review REJECTED P2:hong_loan:tu_tuc:1 (598w): (1) attributionVi falsely cites 'Tử Vi Đẩu Số Toàn Thư quyển 2 khẩu quyết an sao'; (2) semicolon truncation in paragraphs[1] deletes the entire 'chiều bất lợi' clause, leaving an orphan 'chiều thuận...' half-correlative; (3) relationNoticeVi mangles J2:604 into 'ban ngày e Thái Âm lâm, ban đêm e Thái Dương chiếu; giữ khác biệt “tất yếu” và “e”', omitting the outcome 'e không có con' (恐無兒), dropping 'sinh' from 日生/夜生 birth-time condition, and misattaching 'e' (恐) to 最怕 ('sợ nhất').",
+  "provenanceEvidence": "Antigravity isolated research subagent conversationId=a453d3bc-404b-4102-98d6-1c1ca1ce2f3d, model=gemini-4-carbon-high, profileId=carbon-high-editorial, role=W13-2 Editorial Reviewer Batch 08, transcriptSha256=ca7756545d9510b08a23f5772e59d7d8a4279d35789da195e1f434abbbe8ea5b, apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME (disjoint from authoring and all Wave A QA sessions).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -178,6 +178,14 @@ test('all Phase B1-B2 + W12-3 major-completion units are RELEASED with digest-bo
     'P2:thai_duong:tat_ach:2': '8f582f29439524e5f56a394287403088bc3379646cb5d41f65f830215b4557c0',
     'P2:thai_am:phu_the:1': 'b7f8598ec69d4c267f0d1af7e748d5398c3d2d1658ef184543a29457548e6381',
     'P2:vu_khuc:tai_bach:3': '36957d1ced72a0ed95a4d5759da908aff2e5cccd9f1961d3236824a539e0da4e',
+    'P2:that_sat:tai_bach:1': 'ee508ec9fdfdda762faf6c807cc8c2e0f5d8f4b35572a666293aa881e803bef3',
+    'P2:thien_luong:phuc_duc:1': '919189b1fed35e755ddf43ac13f9eb1db0920c214f18355fee0c0697e52915cb',
+    'P2:that_sat:dien_trach:1': 'd0b3690f3b71a1d2d902ae2d295fcda1f3c6e6291cc81c87bd5dd6149fc1722b',
+    'P2:tham_lang:tat_ach:1': '7e90de3c8524d227d8670fac98422043e890b499425b45bc350e73aeadff9b42',
+    'P2:thien_luong:tat_ach:1': '44659f2b4a8e77bf42f88af4c6086c5865e4e6ebc51c733b57d9b9ff7cddcc00',
+    'P2:thien_dong:quan_loc:1': '72d233b889d4964ace5725e570f84611b4c0b0d7b4fe9829938d78ca87e99a96',
+    'P2:thien_phu:thien_di:1': '335bf5a566f403d5e9eeee99b30e77d78b74dde59e6d5bd614ceee7718e6602f',
+    'P2:thien_phu:phu_the:1': '38f85435f65f1ae22886704e9149de8596d764ed2ae310247305b7503af4b8b0',
   };
 
   for (const unitId of MAJOR_COMPLETION_UNIT_IDS) {
@@ -405,7 +413,7 @@ test('Phase B2 (+8 clean-room MDC-LEVELC-MAJOR/1 derived cells): real ENGINE_CAS
     assert.equal(outPos.interpretations[0].applicability, 'APPLIES');
     assert.equal(outPos.interpretations[0].regime, 'derived_rule', `${w.unitId} must carry regime=derived_rule`);
     assert.ok(
-      outPos.interpretations[0].paragraphs.join(' ').includes('diễn giải suy dẫn có kiểm soát'),
+      outPos.interpretations[0].paragraphs.join(' ').includes('suy dẫn có kiểm soát'),
       `${w.unitId} must honestly disclose controlled-derived non-palace-specific status`,
     );
     assert.ok(

@@ -1,0 +1,57 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6cGhhX3RvYWk6cGh1X21hdTox",
+  "reviewedDigest": "f4ccc0f06a138ad9ebea870e0e71e79886328ea3afff761f087b9474b9c947cc",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T17:46:04Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "publicContent.paragraphs[1] states 'chữ viết tắt “Phá” còn tranh biện là Phá Toái hay Phá Quân', contradicting cited supporting-star-release.v1.json (pha_toai 'Khác biệt nguồn'), where the two readings of 'Phá' in Tân Biên §3.55 are 'chỉ Phá Toái' vs 'cả Phá Toái lẫn Phá Quân' (never 'Phá Quân' alone)."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "publicContent.paragraphs[1] misstates the open §3.55 dispute ('chỉ Phá Toái; hoặc cả Phá Toái lẫn Phá Quân') as 'là Phá Toái hay Phá Quân'."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "W13-2 Editorial Reviewer REV-79 REJECTED P2:pha_toai:phu_mau:1 (530w): abbreviated “Phá” mischaracterized as 'Phá Toái hay Phá Quân' instead of 'chỉ Phá Toái hay cả Phá Toái lẫn Phá Quân'.",
+  "provenanceEvidence": "Antigravity isolated research subagent conversationId=5adc4889-ad14-4371-8fda-2ed82c0b83d6, model=gemini-4-carbon-high, profileId=carbon-high-editorial, role=W13-2 Editorial Reviewer REV-79, transcriptSha256=5747ad3446004219a462adfc4dd28cb98372137974ffb7e76789e71af836daf8, apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME (disjoint from all prior W13-2 sessions).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

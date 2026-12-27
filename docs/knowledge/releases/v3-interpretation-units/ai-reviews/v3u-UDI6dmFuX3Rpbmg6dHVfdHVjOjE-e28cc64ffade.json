@@ -1,0 +1,71 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dmFuX3Rpbmg6dHVfdHVjOjE",
+  "reviewedDigest": "e28cc64ffade6a607ee59837bbe9051e524eb077aded6cb0b106a7a642472f2d",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T16:52:40Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Mutilates the cited J2-604 notice into 'Sách viết tiếp ban ngày e Thái Âm lâm, ban đêm e Thái Dương chiếu; giữ khác biệt “tất yếu” và “e”.' — mistranslating 最怕 ('sợ nhất') as 'e' (恐) and completely omitting the consequent clause 此星若在兒女宮方恐無兒 ('sao ấy nếu ở cung con cái thì sách luận là e không có con'), leaving the claim about preserving 'tất yếu' vs 'e' unintelligible.",
+          "locator": "publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Drops 'sinh' from 日生 / 夜生 ('sinh ban ngày' / 'sinh ban đêm' -> 'ban ngày' / 'ban đêm', altering natal day/night birth conditions into diurnal time) and drops the palace condition 此星若在兒女宮 ('sao ấy nếu ở cung con cái').",
+          "locator": "publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Omits the classical adverse childlessness outcome 方恐無兒 ('e không có con') of the second J2-604 clause.",
+          "locator": "publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Serves telegraphic editor-directive fragments ('giữ khác biệt “tất yếu” và “e”. Chưa xác định điều kiện “hình sát”, “chế hóa tương sinh”; không phải dự đoán chắc chắn.') as reader prose and drops the companion-notice non-override clause ('không loại bỏ hay thay đổi luận giải trên').",
+          "locator": "publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Wave B1 Batch 07 independent carbon-high-editorial review REJECTED P2:van_tinh:tu_tuc:1 (586w): Independent editorial review rejected this revision.",
+  "provenanceEvidence": "Antigravity isolated research subagent conversationId=f8d111fe-28f6-4240-98f2-126dea8e4f5e, model=gemini-4-carbon-high, profileId=carbon-high-editorial, role=W13-2 Editorial Reviewer Batch 07, transcriptSha256=75017e153e10f2d15483da91a715d6513c473298a48446fcc8a14c90bf757ab1, apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME (disjoint from authoring and all Wave A QA sessions).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

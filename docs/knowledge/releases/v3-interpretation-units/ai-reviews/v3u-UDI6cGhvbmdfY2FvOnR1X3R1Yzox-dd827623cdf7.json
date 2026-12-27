@@ -1,0 +1,57 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6cGhvbmdfY2FvOnR1X3R1Yzox",
+  "reviewedDigest": "dd827623cdf711ce637ac49402503a301b88ba5fb6103de2b1498761abecbd1d",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T17:21:26Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "While relationNoticeVi fixes the Wave B1 J2:604 truncation, publicContent.attributionVi still falsely cites 'Tử Vi Đẩu Số Toàn Thư quyển 2 khẩu quyết an sao và Tử Vi Đẩu Số Tân Biên mục Thai Phụ – Phong Cáo'. Released supporting-star-release.v1.json (phong_cao) and LEVELC-BASIS-PHONG_CAO ground Phong Cáo solely in Tân Biên mục Thai Phụ – Phong Cáo; committed derived-juan2.txt has no Phong Cáo placement verse, bundle citations list no Toàn Thư placement source (J2-601/J2-604 are Tử Tức section notices only), and unbundled QING_WS2_ONLY Wikisource lines are barred under MDC-LEVELC/1 §2 (OD-RIGHTS-WIKISOURCE-02)."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "While relationNoticeVi fixes the Wave B1 J2:604 truncation, publicContent.attributionVi still falsely cites 'Tử Vi Đẩu Số Toàn Thư quyển 2 khẩu quyết an sao và Tử Vi Đẩu Số Tân Biên mục Thai Phụ – Phong Cáo'. Released supporting-star-release.v1.json (phong_cao) and LEVELC-BASIS-PHONG_CAO ground Phong Cáo solely in Tân Biên mục Thai Phụ – Phong Cáo; committed derived-juan2.txt has no Phong Cáo placement verse, bundle citations list no Toàn Thư placement source (J2-601/J2-604 are Tử Tức section notices only), and unbundled QING_WS2_ONLY Wikisource lines are barred under MDC-LEVELC/1 §2 (OD-RIGHTS-WIKISOURCE-02)."
+        }
+      ]
+    }
+  },
+  "summary": "W13-2 Editorial Reviewer REV-77 REJECTED P2:phong_cao:tu_tuc:1 (563w): While relationNoticeVi fixes the Wave B1 J2:604 truncation, publicContent.attributionVi still falsely cites 'Tử Vi Đẩu Số Toàn Thư quyển 2 khẩu quyết an sao và Tử Vi Đẩu Số Tân Biên mục Thai Phụ – Phong Cáo'. Released supporting-star-release.v1.json (phong_cao) and LEVELC-BASIS-PHONG_CAO ground Phong Cáo solely in Tân Biên mục Thai Phụ – Phong Cáo; committed derived-juan2.txt has no Phong Cáo placement verse, bundle citations list no Toàn Thư placement source (J2-601/J2-604 are Tử Tức section notices only), and unbundled QING_WS2_ONLY Wikisource lines are barred under MDC-LEVELC/1 §2 (OD-RIGHTS-WIKISOURCE-02).",
+  "provenanceEvidence": "Antigravity isolated research subagent conversationId=40bf402c-78a5-4e87-9ba8-fa366f42b223, model=gemini-4-carbon-high, profileId=carbon-high-editorial, role=W13-2 Editorial Reviewer REV-77, transcriptSha256=7623b316a12fc081d2b5f47d17431df63a093cab504b96b2468b24f53281a6c7, apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME (disjoint from authoring, Wave A QA, and Wave B1).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

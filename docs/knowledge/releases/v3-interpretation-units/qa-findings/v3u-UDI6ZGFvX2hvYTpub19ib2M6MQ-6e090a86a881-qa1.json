@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:dao_hoa:no_boc:1",
+  "starId": "v3u-UDI6ZGFvX2hvYTpub19ib2M6MQ",
+  "reviewedDigest": "6e090a86a881e8c7aa12588ffa6fee22b30e41491af3f10020594243714be1b1",
+  "allegedDefect": "Level-C derived card P2:dao_hoa:no_boc:1 exceeds the < 600-word (<= 599w) concise Level-C verbosity ceiling under P7B-T002 (current: 1267 served words incl. provenance.noteVi).",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "Total served prose of Level-C derived card P2:dao_hoa:no_boc:1 (1267 words incl. provenance.noteVi) exceeds the strict < 600-word (<= 599w) concise card ceiling due to repeated Level-C derivation disclaimers and duplicated source-scope prose across served fields.",
+      "evidence": "Batch 07 Wave A QA audit verified live v3-release.v1.json record v3u-UDI6ZGFvX2hvYTpub19ib2M6MQ at digest 6e090a86a881e8c7aa12588ffa6fee22b30e41491af3f10020594243714be1b1: 1267 served words (> 599w ceiling), star_present condition and polarity sound.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction reducing P2:dao_hoa:no_boc:1 to <= 599 total served words (incl. provenance.noteVi) while preserving classical meaning, polarity, LEVEL_C_PATTERN, preconditions, required palace notices, and source-scope caveats.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "1a76b689-8342-465b-94aa-ef46698dcac8"
+  },
+  "reviewedAt": "2026-12-27T16:17:23Z"
+}

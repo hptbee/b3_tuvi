@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thien_tai:tai_bach:1",
+  "starId": "v3u-UDI6dGhpZW5fdGFpOnRhaV9iYWNoOjE",
+  "reviewedDigest": "dc4bacaa60432a78b133bb0d43e17a46d13dc6b33da416d581c211da41c6f7a4",
+  "allegedDefect": "Level-C derived card P2:thien_tai:tai_bach:1 exceeds the < 600-word (<= 599w) concise Level-C verbosity ceiling under P7B-T002 (current: 1097 served words incl. provenance.noteVi).",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "Total served prose of Level-C derived card P2:thien_tai:tai_bach:1 (1097 words incl. provenance.noteVi) exceeds the strict < 600-word (<= 599w) concise card ceiling due to repeated Level-C derivation disclaimers and duplicated source-scope prose across served fields.",
+      "evidence": "Batch 14 Wave A QA audit verified live v3-release.v1.json record v3u-UDI6dGhpZW5fdGFpOnRhaV9iYWNoOjE at digest dc4bacaa60432a78b133bb0d43e17a46d13dc6b33da416d581c211da41c6f7a4: 1097 served words (> 599w ceiling), star_present condition and polarity sound.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction reducing P2:thien_tai:tai_bach:1 to <= 599 total served words (incl. provenance.noteVi) while preserving classical meaning, polarity, LEVEL_C_PATTERN, preconditions, required palace notices, and source-scope caveats.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "9ec337c6-41dc-40df-b592-5502be86af5e"
+  },
+  "reviewedAt": "2026-12-27T16:26:13Z"
+}

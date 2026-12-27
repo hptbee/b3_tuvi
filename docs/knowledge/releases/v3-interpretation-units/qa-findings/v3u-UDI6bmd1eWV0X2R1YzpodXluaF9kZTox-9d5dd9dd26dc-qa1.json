@@ -1,0 +1,32 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:nguyet_duc:huynh_de:1",
+  "starId": "v3u-UDI6bmd1eWV0X2R1YzpodXluaF9kZTox",
+  "reviewedDigest": "9d5dd9dd26dca71756736f3c98023f291832d846e93208b327a2ff0f21d0fdfb",
+  "allegedDefect": "Level-C derived card P2:nguyet_duc:huynh_de:1 exceeds the < 600-word (<= 599w) concise Level-C verbosity ceiling under P7B-T002 (current: 1044 served words incl. provenance.noteVi).",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "Total served prose of Level-C derived card P2:nguyet_duc:huynh_de:1 (1044 words incl. provenance.noteVi) exceeds the strict < 600-word (<= 599w) concise card ceiling due to repeated Level-C derivation disclaimers and duplicated source-scope prose across served fields.",
+      "evidence": "Batch 02 Wave A QA audit verified live v3-release.v1.json record v3u-UDI6bmd1eWV0X2R1YzpodXluaF9kZTox at digest 9d5dd9dd26dca71756736f3c98023f291832d846e93208b327a2ff0f21d0fdfb: 1044 served words (> 599w ceiling), star_present condition and polarity sound.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    },
+    {
+      "defect": "Served prose includes minor corpus line-number citation (dòng N); omit during the concise rewrite.",
+      "evidence": "Batch 02 Wave A QA audit verified live v3-release.v1.json record v3u-UDI6bmd1eWV0X2R1YzpodXluaF9kZTox at digest 9d5dd9dd26dca71756736f3c98023f291832d846e93208b327a2ff0f21d0fdfb: 1044 served words (> 599w ceiling), star_present condition and polarity sound.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction reducing P2:nguyet_duc:huynh_de:1 to <= 599 total served words (incl. provenance.noteVi) while preserving classical meaning, polarity, LEVEL_C_PATTERN, preconditions, required palace notices, and source-scope caveats.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "a088855e-3d5c-4eea-884c-52ae6daba28a"
+  },
+  "reviewedAt": "2026-12-27T16:15:10Z"
+}

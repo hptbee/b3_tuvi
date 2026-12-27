@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dmFuX3h1b25nOnBodWNfZHVjOjE",
+  "reviewedDigest": "ed67df5b28dbedc24a7cd345bcf4d0802046c8bdee8bf3018975b7e7d236d3fa",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T17:33:44Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "W13-2 Editorial Reviewer REV-78 APPROVED P2:van_xuong:phuc_duc:1 (443w <= 599w) across all 7 b3-ai-editorial-rubric/1 dimensions.",
+  "provenanceEvidence": "Antigravity isolated research subagent conversationId=5ffde060-9d4e-4028-a086-4fe0d76cb82c, model=gemini-4-carbon-high, profileId=carbon-high-editorial, role=W13-2 Editorial Reviewer REV-78, transcriptSha256=61d08dd37207a120f32a7d23fc98ab5543535c9c88c535b983fa6530825625e7, apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME (disjoint from authoring, Wave A QA, Wave B1, Wave B2, and rev77).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

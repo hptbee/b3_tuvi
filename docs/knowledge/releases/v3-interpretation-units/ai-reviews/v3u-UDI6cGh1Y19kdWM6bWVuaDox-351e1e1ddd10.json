@@ -1,0 +1,52 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6cGh1Y19kdWM6bWVuaDox",
+  "reviewedDigest": "351e1e1ddd10b930cca2a3226d51eab2982973c806f7df717f265524c20ffd25",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T16:47:59Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "paragraphs[1] begins with headless truncated noun phrase 'Tính chất của sao Phúc Đức vòng Thái Tuế tại Mệnh, nét đoan chính... tại Mệnh'."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Wave B1 Batch 06 independent carbon-high-editorial review REJECTED P2:phuc_duc:menh:1 (446w): paragraphs[1] begins with headless truncated noun phrase 'Tính chất của sao Phúc Đức vòng Thái Tuế tại Mệnh, nét đoan chính... tại Mệnh'.",
+  "provenanceEvidence": "Antigravity isolated research subagent conversationId=cdec3b95-6def-4396-950a-bb1fa3d8253c, model=gemini-4-carbon-high, profileId=carbon-high-editorial, role=W13-2 Editorial Reviewer Batch 06, transcriptSha256=04c47819527d6579065ae2e8f6224ee3c92213ec0981831d695198528180c56f, apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME (disjoint from authoring and all Wave A QA sessions).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

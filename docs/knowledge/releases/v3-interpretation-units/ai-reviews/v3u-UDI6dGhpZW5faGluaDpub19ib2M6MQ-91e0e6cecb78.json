@@ -1,0 +1,67 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5faGluaDpub19ib2M6MQ",
+  "reviewedDigest": "91e0e6cecb7804f5ccbf2157cd5857fc1cc03e0b0f7e0af9f6e799f366ffc610",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T16:48:19Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "paragraphs[0..1] omit classical short-life and kin-incompleteness clauses ('không yểu thì bần; cha mẹ, anh em không được toàn vẹn', OD-INTERP-02), drop the explicit 'giữ Mệnh, Thân' and 'nếu không làm tăng hoặc đạo sĩ' conditions while inventing an unsupported 'rơi vào thế hãm' brightness condition, and assert unsourced folk/Tân Biên traits ('hình thương', 'kỷ luật nghiêm cẩn, quyết đoán sắc bén', 'khắt khe, tranh chấp hình sự', and 'bại tinh' label) outside supporting-star-release.v1.json (thien_hinh)."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "paragraphs[0..1] omit classical short-life and kin-incompleteness clauses ('không yểu thì bần; cha mẹ, anh em không được toàn vẹn', OD-INTERP-02), drop the explicit 'giữ Mệnh, Thân' and 'nếu không làm tăng hoặc đạo sĩ' conditions while inventing an unsupported 'rơi vào thế hãm' brightness condition, and assert unsourced folk/Tân Biên traits ('hình thương', 'kỷ luật nghiêm cẩn, quyết đoán sắc bén', 'khắt khe, tranh chấp hình sự', and 'bại tinh' label) outside supporting-star-release.v1.json (thien_hinh)."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "paragraphs[0..1] omit classical short-life and kin-incompleteness clauses ('không yểu thì bần; cha mẹ, anh em không được toàn vẹn', OD-INTERP-02), drop the explicit 'giữ Mệnh, Thân' and 'nếu không làm tăng hoặc đạo sĩ' conditions while inventing an unsupported 'rơi vào thế hãm' brightness condition, and assert unsourced folk/Tân Biên traits ('hình thương', 'kỷ luật nghiêm cẩn, quyết đoán sắc bén', 'khắt khe, tranh chấp hình sự', and 'bại tinh' label) outside supporting-star-release.v1.json (thien_hinh)."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "paragraphs[0..1] omit classical short-life and kin-incompleteness clauses ('không yểu thì bần; cha mẹ, anh em không được toàn vẹn', OD-INTERP-02), drop the explicit 'giữ Mệnh, Thân' and 'nếu không làm tăng hoặc đạo sĩ' conditions while inventing an unsupported 'rơi vào thế hãm' brightness condition, and assert unsourced folk/Tân Biên traits ('hình thương', 'kỷ luật nghiêm cẩn, quyết đoán sắc bén', 'khắt khe, tranh chấp hình sự', and 'bại tinh' label) outside supporting-star-release.v1.json (thien_hinh)."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Wave B1 Batch 04 independent carbon-high-editorial review REJECTED P2:thien_hinh:no_boc:1 (482w): paragraphs[0..1] omit classical short-life and kin-incompleteness clauses ('không yểu thì bần; cha mẹ, anh em không được toàn vẹn', OD-INTERP-02), drop the explicit 'giữ Mệnh, Thân' and 'nếu không làm tăng hoặc đạo sĩ' conditions while inventing an unsupported 'rơi vào thế hãm' brightness condition, and assert unsourced folk/Tân Biên traits ('hình thương', 'kỷ luật nghiêm cẩn, quyết đoán sắc bén', 'khắt khe, tranh chấp hình sự', and 'bại tinh' label) outside supporting-star-release.v1.json (thien_hinh).",
+  "provenanceEvidence": "Antigravity isolated research subagent conversationId=fa5797c1-3cac-4265-8053-cce13d49d012, model=gemini-4-carbon-high, profileId=carbon-high-editorial, role=W13-2 Editorial Reviewer Batch 04, transcriptSha256=94b2433ba8a7e846256ae8a49841cf88b16101eada5f6a5dee0acb5d78cd02d0, apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME (disjoint from authoring and all Wave A QA sessions).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

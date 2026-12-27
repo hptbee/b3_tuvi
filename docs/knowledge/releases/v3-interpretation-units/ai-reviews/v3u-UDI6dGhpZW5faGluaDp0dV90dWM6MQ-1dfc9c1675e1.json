@@ -1,0 +1,72 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5faGluaDp0dV90dWM6MQ",
+  "reviewedDigest": "1dfc9c1675e1a07644de823118b7add684d08ce7cc439ef1f8bec40d644140b2",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T16:48:19Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Shares all thien_hinh paragraphs[0..1] defects (omits 'không yểu thì bần; cha mẹ, anh em không được toàn vẹn', drops 'giữ Mệnh, Thân' and 'không làm tăng hoặc đạo sĩ' conditions, invents 'rơi vào thế hãm', drops Thiên Hỷ thần disambiguation, and adds unsourced folk/Tân Biên traits), AND relationNoticeVi truncates/distorts J2:604 ('ban ngày e Thái Âm lâm...; giữ khác biệt “tất yếu” và “e”', dropping 'sinh', mistranslating 最怕 as 'e', omitting 'sao ấy nếu ở cung con cái thì e không có con', and serving telegraphic directive prose)."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Shares all thien_hinh paragraphs[0..1] defects (omits 'không yểu thì bần; cha mẹ, anh em không được toàn vẹn', drops 'giữ Mệnh, Thân' and 'không làm tăng hoặc đạo sĩ' conditions, invents 'rơi vào thế hãm', drops Thiên Hỷ thần disambiguation, and adds unsourced folk/Tân Biên traits), AND relationNoticeVi truncates/distorts J2:604 ('ban ngày e Thái Âm lâm...; giữ khác biệt “tất yếu” và “e”', dropping 'sinh', mistranslating 最怕 as 'e', omitting 'sao ấy nếu ở cung con cái thì e không có con', and serving telegraphic directive prose)."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Shares all thien_hinh paragraphs[0..1] defects (omits 'không yểu thì bần; cha mẹ, anh em không được toàn vẹn', drops 'giữ Mệnh, Thân' and 'không làm tăng hoặc đạo sĩ' conditions, invents 'rơi vào thế hãm', drops Thiên Hỷ thần disambiguation, and adds unsourced folk/Tân Biên traits), AND relationNoticeVi truncates/distorts J2:604 ('ban ngày e Thái Âm lâm...; giữ khác biệt “tất yếu” và “e”', dropping 'sinh', mistranslating 最怕 as 'e', omitting 'sao ấy nếu ở cung con cái thì e không có con', and serving telegraphic directive prose)."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Shares all thien_hinh paragraphs[0..1] defects (omits 'không yểu thì bần; cha mẹ, anh em không được toàn vẹn', drops 'giữ Mệnh, Thân' and 'không làm tăng hoặc đạo sĩ' conditions, invents 'rơi vào thế hãm', drops Thiên Hỷ thần disambiguation, and adds unsourced folk/Tân Biên traits), AND relationNoticeVi truncates/distorts J2:604 ('ban ngày e Thái Âm lâm...; giữ khác biệt “tất yếu” và “e”', dropping 'sinh', mistranslating 最怕 as 'e', omitting 'sao ấy nếu ở cung con cái thì e không có con', and serving telegraphic directive prose)."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Shares all thien_hinh paragraphs[0..1] defects (omits 'không yểu thì bần; cha mẹ, anh em không được toàn vẹn', drops 'giữ Mệnh, Thân' and 'không làm tăng hoặc đạo sĩ' conditions, invents 'rơi vào thế hãm', drops Thiên Hỷ thần disambiguation, and adds unsourced folk/Tân Biên traits), AND relationNoticeVi truncates/distorts J2:604 ('ban ngày e Thái Âm lâm...; giữ khác biệt “tất yếu” và “e”', dropping 'sinh', mistranslating 最怕 as 'e', omitting 'sao ấy nếu ở cung con cái thì e không có con', and serving telegraphic directive prose)."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Wave B1 Batch 04 independent carbon-high-editorial review REJECTED P2:thien_hinh:tu_tuc:1 (596w): Shares all thien_hinh paragraphs[0..1] defects (omits 'không yểu thì bần; cha mẹ, anh em không được toàn vẹn', drops 'giữ Mệnh, Thân' and 'không làm tăng hoặc đạo sĩ' conditions, invents 'rơi vào thế hãm', drops Thiên Hỷ thần disambiguation, and adds unsourced folk/Tân Biên traits), AND relationNoticeVi truncates/distorts J2:604 ('ban ngày e Thái Âm lâm...; giữ khác biệt “tất yếu” và “e”', dropping 'sinh', mistranslating 最怕 as 'e', omitting 'sao ấy nếu ở cung con cái thì e không có con', and serving telegraphic directive prose).",
+  "provenanceEvidence": "Antigravity isolated research subagent conversationId=fa5797c1-3cac-4265-8053-cce13d49d012, model=gemini-4-carbon-high, profileId=carbon-high-editorial, role=W13-2 Editorial Reviewer Batch 04, transcriptSha256=94b2433ba8a7e846256ae8a49841cf88b16101eada5f6a5dee0acb5d78cd02d0, apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME (disjoint from authoring and all Wave A QA sessions).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

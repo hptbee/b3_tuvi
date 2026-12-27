@@ -1,0 +1,57 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dHJ1Y19waHU6ZGllbl90cmFjaDox",
+  "reviewedDigest": "b2ec67f05b7b9a313412719ee089794326da27302ef896127327ccfc7f18cb06",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T16:49:10Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "paragraphs[1] begins with truncated dangling noun phrase 'Tính chất bất lợi của Trực Phù tại Điền Trạch, sao thường gợi mở...' (missing governing verb/preposition after stripping 'Khi phóng chiếu có kiểm soát'); conditionVi uses raw signed-offset syntax 'ở cung Thái Tuế -1 cung theo chiều nghịch' which is unnatural prose and directionally contradicts 'đứng liền trước cung Thái Tuế 1 cung theo chiều thuận'."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "paragraphs[1] begins with truncated dangling noun phrase 'Tính chất bất lợi của Trực Phù tại Điền Trạch, sao thường gợi mở...' (missing governing verb/preposition after stripping 'Khi phóng chiếu có kiểm soát'); conditionVi uses raw signed-offset syntax 'ở cung Thái Tuế -1 cung theo chiều nghịch' which is unnatural prose and directionally contradicts 'đứng liền trước cung Thái Tuế 1 cung theo chiều thuận'."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Wave B1 Batch 05 independent carbon-high-editorial review REJECTED P2:truc_phu:dien_trach:1 (419w): paragraphs[1] begins with truncated dangling noun phrase 'Tính chất bất lợi của Trực Phù tại Điền Trạch, sao thường gợi mở...' (missing governing verb/preposition after stripping 'Khi phóng chiếu có kiểm soát'); conditionVi uses raw signed-offset syntax 'ở cung Thái Tuế -1 cung theo chiều nghịch' which is unnatural prose and directionally contradicts 'đứng liền trước cung Thái Tuế 1 cung theo chiều thuận'.",
+  "provenanceEvidence": "Antigravity isolated research subagent conversationId=06f91e18-a6ad-48a0-93b7-b98ec11d7749, model=gemini-4-carbon-high, profileId=carbon-high-editorial, role=W13-2 Editorial Reviewer Batch 05, transcriptSha256=1dad0926c19ae01f44eb53c4a2e26be640a3302bbc3150a3efab85e1408a2059, apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME (disjoint from authoring and all Wave A QA sessions).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

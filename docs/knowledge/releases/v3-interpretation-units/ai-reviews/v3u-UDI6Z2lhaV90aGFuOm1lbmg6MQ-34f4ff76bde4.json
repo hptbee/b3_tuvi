@@ -1,0 +1,57 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6Z2lhaV90aGFuOm1lbmg6MQ",
+  "reviewedDigest": "34f4ff76bde40b27b1de7761e13acabc39dc92df628d79d7091faff9184c8f56",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T17:04:22Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "paragraphs[1] ('Gồm nét thuận lợi cứu giải của Tân Biên và điểm bất lợi/chưa rõ khi nguồn gộp chung Giải Thần, nên giữ sắc thái hai chiều.') is a headless subjectless fragment with raw slash shorthand ('bất lợi/chưa rõ'), drops the palace projection, and conflates the shared 3-star favourable gloss uncertainty with the separate named Điền Trạch/Tài Bạch adverse clause."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "paragraphs[1] ('Gồm nét thuận lợi cứu giải của Tân Biên và điểm bất lợi/chưa rõ khi nguồn gộp chung Giải Thần, nên giữ sắc thái hai chiều.') is a headless subjectless fragment with raw slash shorthand ('bất lợi/chưa rõ'), drops the palace projection, and conflates the shared 3-star favourable gloss uncertainty with the separate named Điền Trạch/Tài Bạch adverse clause."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "W13-2 Editorial Reviewer Batch 15 REJECTED P2:giai_than:menh:1 (409w): paragraphs[1] ('Gồm nét thuận lợi cứu giải của Tân Biên và điểm bất lợi/chưa rõ khi nguồn gộp chung Giải Thần, nên giữ sắc thái hai chiều.') is a headless subjectless fragment with raw slash shorthand ('bất lợi/chưa rõ'), drops the palace projection, and conflates the shared 3-star favourable gloss uncertainty with the separate named Điền Trạch/Tài Bạch adverse clause.",
+  "provenanceEvidence": "Antigravity isolated research subagent conversationId=39119d72-01a9-49ce-9a1c-f0d9f5851598, model=gemini-4-carbon-high, profileId=carbon-high-editorial, role=W13-2 Editorial Reviewer Batch 15, transcriptSha256=fca8c1597d8401a9fbefff3c736ae028dec52d8a4af3eceeb20d70e74aec9a19, apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME (disjoint from authoring, Wave A QA, and Wave B1).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

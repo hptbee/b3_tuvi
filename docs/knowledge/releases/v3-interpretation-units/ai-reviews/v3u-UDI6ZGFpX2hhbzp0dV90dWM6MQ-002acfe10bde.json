@@ -1,0 +1,52 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6ZGFpX2hhbzp0dV90dWM6MQ",
+  "reviewedDigest": "002acfe10bde4b93cb956bc3bdf4ac3e51957cb08978ecdb386e96a0d0165209",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T17:04:22Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "paragraphs[1] begins with an uncapitalized lowercase word ('khi suy dẫn mệnh đề Đại Hao thoái tổ tại Tử Tức,...' instead of 'Khi suy dẫn...') left over from shortening 'Khi phóng chiếu có kiểm soát'."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "W13-2 Editorial Reviewer Batch 15 REJECTED P2:dai_hao:tu_tuc:1 (589w): paragraphs[1] begins with an uncapitalized lowercase word ('khi suy dẫn mệnh đề Đại Hao thoái tổ tại Tử Tức,...' instead of 'Khi suy dẫn...') left over from shortening 'Khi phóng chiếu có kiểm soát'.",
+  "provenanceEvidence": "Antigravity isolated research subagent conversationId=39119d72-01a9-49ce-9a1c-f0d9f5851598, model=gemini-4-carbon-high, profileId=carbon-high-editorial, role=W13-2 Editorial Reviewer Batch 15, transcriptSha256=fca8c1597d8401a9fbefff3c736ae028dec52d8a4af3eceeb20d70e74aec9a19, apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME (disjoint from authoring, Wave A QA, and Wave B1).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:dau_quan:tat_ach:1",
+  "starId": "v3u-UDI6ZGF1X3F1YW46dGF0X2FjaDox",
+  "reviewedDigest": "6b4c305aadbe83f8f7f7e69ecf427fde3d0d4fb38a51259015efb52e58854dcc",
+  "allegedDefect": "Level-C derived card P2:dau_quan:tat_ach:1 exceeds the < 600-word (<= 599w) concise Level-C verbosity ceiling under P7B-T002 (current: 1173 served words incl. provenance.noteVi).",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "Total served prose of Level-C derived card P2:dau_quan:tat_ach:1 (1173 words incl. provenance.noteVi) exceeds the strict < 600-word (<= 599w) concise card ceiling due to repeated Level-C derivation disclaimers and duplicated source-scope prose across served fields.",
+      "evidence": "Batch 08 Wave A QA audit verified live v3-release.v1.json record v3u-UDI6ZGF1X3F1YW46dGF0X2FjaDox at digest 6b4c305aadbe83f8f7f7e69ecf427fde3d0d4fb38a51259015efb52e58854dcc: 1173 served words (> 599w ceiling), star_present condition and polarity sound.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction reducing P2:dau_quan:tat_ach:1 to <= 599 total served words (incl. provenance.noteVi) while preserving classical meaning, polarity, LEVEL_C_PATTERN, preconditions, required palace notices, and source-scope caveats.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "53e90874-789a-4929-882a-7b095c033b2d"
+  },
+  "reviewedAt": "2026-12-27T16:19:54Z"
+}

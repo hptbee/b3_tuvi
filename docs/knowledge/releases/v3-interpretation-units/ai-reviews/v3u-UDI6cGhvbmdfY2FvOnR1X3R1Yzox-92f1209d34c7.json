@@ -1,0 +1,67 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6cGhvbmdfY2FvOnR1X3R1Yzox",
+  "reviewedDigest": "92f1209d34c7ae34d1cceb6c4148e575c0cf606e64326bcaf0eea053e2824fda",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T16:48:19Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "relationNoticeVi truncates and distorts the J2:604 companion notice into 'Sách viết tiếp ban ngày e Thái Âm lâm, ban đêm e Thái Dương chiếu; giữ khác biệt “tất yếu” và “e”. Chưa xác định điều kiện “hình sát”, “chế hóa tương sinh”; không phải dự đoán chắc chắn.' — dropping 'sinh' from the natal birth-time conditions (日生/夜生 = sinh ban ngày/sinh ban đêm), mistranslating 最怕 ('sợ nhất') as 'e', completely omitting the palace condition and adverse outcome 'sao ấy nếu ở cung con cái thì sách luận là e không có con' (此星若在兒女宮方恐無兒, leaving the 'tất yếu' vs 'e' contrast unanchored), and serving telegraphic editor-directive shorthand ('giữ khác biệt...') as public prose."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "relationNoticeVi truncates and distorts the J2:604 companion notice into 'Sách viết tiếp ban ngày e Thái Âm lâm, ban đêm e Thái Dương chiếu; giữ khác biệt “tất yếu” và “e”. Chưa xác định điều kiện “hình sát”, “chế hóa tương sinh”; không phải dự đoán chắc chắn.' — dropping 'sinh' from the natal birth-time conditions (日生/夜生 = sinh ban ngày/sinh ban đêm), mistranslating 最怕 ('sợ nhất') as 'e', completely omitting the palace condition and adverse outcome 'sao ấy nếu ở cung con cái thì sách luận là e không có con' (此星若在兒女宮方恐無兒, leaving the 'tất yếu' vs 'e' contrast unanchored), and serving telegraphic editor-directive shorthand ('giữ khác biệt...') as public prose."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "relationNoticeVi truncates and distorts the J2:604 companion notice into 'Sách viết tiếp ban ngày e Thái Âm lâm, ban đêm e Thái Dương chiếu; giữ khác biệt “tất yếu” và “e”. Chưa xác định điều kiện “hình sát”, “chế hóa tương sinh”; không phải dự đoán chắc chắn.' — dropping 'sinh' from the natal birth-time conditions (日生/夜生 = sinh ban ngày/sinh ban đêm), mistranslating 最怕 ('sợ nhất') as 'e', completely omitting the palace condition and adverse outcome 'sao ấy nếu ở cung con cái thì sách luận là e không có con' (此星若在兒女宮方恐無兒, leaving the 'tất yếu' vs 'e' contrast unanchored), and serving telegraphic editor-directive shorthand ('giữ khác biệt...') as public prose."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "relationNoticeVi truncates and distorts the J2:604 companion notice into 'Sách viết tiếp ban ngày e Thái Âm lâm, ban đêm e Thái Dương chiếu; giữ khác biệt “tất yếu” và “e”. Chưa xác định điều kiện “hình sát”, “chế hóa tương sinh”; không phải dự đoán chắc chắn.' — dropping 'sinh' from the natal birth-time conditions (日生/夜生 = sinh ban ngày/sinh ban đêm), mistranslating 最怕 ('sợ nhất') as 'e', completely omitting the palace condition and adverse outcome 'sao ấy nếu ở cung con cái thì sách luận là e không có con' (此星若在兒女宮方恐無兒, leaving the 'tất yếu' vs 'e' contrast unanchored), and serving telegraphic editor-directive shorthand ('giữ khác biệt...') as public prose."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Wave B1 Batch 04 independent carbon-high-editorial review REJECTED P2:phong_cao:tu_tuc:1 (581w): relationNoticeVi truncates and distorts the J2:604 companion notice into 'Sách viết tiếp ban ngày e Thái Âm lâm, ban đêm e Thái Dương chiếu; giữ khác biệt “tất yếu” và “e”. Chưa xác định điều kiện “hình sát”, “chế hóa tương sinh”; không phải dự đoán chắc chắn.' — dropping 'sinh' from the natal birth-time conditions (日生/夜生 = sinh ban ngày/sinh ban đêm), mistranslating 最怕 ('sợ nhất') as 'e', completely omitting the palace condition and adverse outcome 'sao ấy nếu ở cung con cái thì sách luận là e không có con' (此星若在兒女宮方恐無兒, leaving the 'tất yếu' vs 'e' contrast unanchored), and serving telegraphic editor-directive shorthand ('giữ khác biệt...') as public prose.",
+  "provenanceEvidence": "Antigravity isolated research subagent conversationId=fa5797c1-3cac-4265-8053-cce13d49d012, model=gemini-4-carbon-high, profileId=carbon-high-editorial, role=W13-2 Editorial Reviewer Batch 04, transcriptSha256=94b2433ba8a7e846256ae8a49841cf88b16101eada5f6a5dee0acb5d78cd02d0, apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME (disjoint from authoring and all Wave A QA sessions).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
