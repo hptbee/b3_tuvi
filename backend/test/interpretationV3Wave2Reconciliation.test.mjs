@@ -12,6 +12,8 @@ import { validateReviewedPacket, OFFLINE_NO_PINS } from '../src/knowledge/semant
 import { loadApplicabilityCorpus } from '../src/knowledge/semantics/interpretationV3/applicabilityReport.js';
 import { loadP2Wave2 } from '../src/knowledge/semantics/interpretationV3/p2Wave2.js';
 import { loadP2Wave1 } from '../src/knowledge/semantics/interpretationV3/p2Wave1.js';
+import { loadWave2F5S1OverlayReview, evaluateWave2F5S1Witness, OVERLAY_PINS_REL_PATH } from '../src/knowledge/semantics/interpretationV3/wave2OverlayReviewAdapter.js';
+import { b3UncertainSpans } from '../src/calendar/b3Calendar.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const COMMITTED = ['docs/knowledge/research/contextual-stars-v2/SPECS.json', 'docs/knowledge/research/v3-domain-rulings-p1/node-origins.json',
@@ -412,4 +414,118 @@ test('L-6: patch engine refuses prototype segments, verifies move sources are go
     const r = buildWave2Reconciliation(root, { corpus, wave2, successors: { ...file, successors: [{ ...forged, successorDigest: canonicalDigest(forged) }] } });
     const s = r.fixes.find(f => f.fixId === 'F5').successor;
     assert.deepEqual([s.state, s.structurallyValid, s.effective], ['INVALID', false, false]);
+});
+
+const WS2_F5S1_REVIEW_PATH = 'docs/engineering/release-preparation/phase5d1-editorial-and-evidence-recovery/ws2-wave2-f5-s1-review.v1.json';
+
+test('F5-S1 overlay review adapter: non-promotion guard and all 6 canonical witnesses match WS2 expectations', () => {
+    const overlay = loadWave2F5S1OverlayReview(root);
+    const ws2 = JSON.parse(fs.readFileSync(path.join(root, WS2_F5S1_REVIEW_PATH), 'utf8'));
+    assert.equal(ws2.witnesses.length, 6);
+
+    assert.equal(overlay.overlayId, 'F5-S1');
+    assert.equal(overlay.supersedes, 'F5');
+    assert.equal(overlay.candidateId, 'CSI-v1-tu_vi-menh-17');
+    assert.equal(overlay.pinsVerified, true);
+    assert.equal(overlay.reviewReportVerified, true);
+    assert.equal(overlay.frozenInputsUnchanged, true);
+    assert.equal(overlay.activationAuthorized, false);
+    assert.equal(overlay.status, 'INERT');
+    assert.equal(overlay.publication, 'WITHHELD');
+    assert.equal(overlay.editorialRelease, 'WITHHELD');
+    assert.equal(overlay.claimedReleasedDelta, 0);
+    assert.equal(overlay.compileSummary.baselinePinMismatchOnly, true);
+    assert.equal(overlay.compileSummary.overlayStructureValid, true);
+
+    const guard = overlay.nonPromotionGuard;
+    assert.equal(guard.candidateId, 'CSI-v1-tu_vi-menh-17');
+    assert.equal(guard.disposition, 'BLOCKED');
+    assert.equal(guard.migrationDisposition, 'BLOCKED_SOURCE_OR_DOMAIN');
+    assert.ok(guard.requiredBlockers.includes('SPEC_ONLY_NOT_EVALUABLE'));
+    assert.equal(guard.inProfile, false);
+    assert.equal(guard.stillBlocked, true);
+    assert.equal(guard.editorialRelease, 'WITHHELD');
+    assert.equal(guard.claimedReleasedDelta, 0);
+    assert.equal(guard.activationAuthorized, false);
+    assert.ok(guard.openDisputes.includes('DSP-10'));
+    assert.ok(guard.openOperands.includes('RU.ERSHA'));
+    assert.equal(overlay.patchedRow.inProfile, false);
+    assert.equal(overlay.patchedUnit.status.editorialRelease.state, 'WITHHELD');
+    assert.ok(overlay.patchedUnit.statement.domains.includes('DEATH'));
+    assert.ok(overlay.patchedOrigin.nodes.some(n =>
+        n.side === 'condition'
+        && n.op === 'unresolved'
+        && n.origin === 'RESEARCH_UNRESOLVED'
+        && n.conventions.includes('RU.ERSHA')));
+
+    const results = new Map();
+    for (const w of ws2.witnesses) {
+        const res = evaluateWave2F5S1Witness(w.cast, overlay);
+        assert.deepEqual(res.cast, w.cast, w.id);
+        assert.equal(res.calendarCertainty, w.calendarCertainty, w.id);
+        assert.equal(res.frozenCore, w.expectedFrozenCore, w.id);
+        assert.equal(res.f5s1Core, w.expectedF5S1Core, w.id);
+        assert.deepEqual(res.observed, w.observed, w.id);
+        assert.deepEqual(res.nonPromotionGuard, guard, w.id);
+        results.set(w.id, { witness: w, result: res });
+    }
+
+    const negSex = results.get('W-F5S1-NEG-SEX-PARITY');
+    const unrTwin = results.get('W-F5S1-UNR-MALE-PARITY-TWIN');
+    assert.ok(negSex && unrTwin);
+    assert.equal(negSex.witness.cast.gender, -1);
+    assert.equal(unrTwin.witness.cast.gender, 1);
+    assert.deepEqual({ ...negSex.witness.cast, gender: 1 }, unrTwin.witness.cast);
+    assert.deepEqual(negSex.result.observed, unrTwin.result.observed);
+    assert.equal(negSex.result.frozenCore, 'UNRESOLVED');
+    assert.equal(negSex.result.f5s1Core, 'DOES_NOT_APPLY');
+    assert.equal(unrTwin.result.frozenCore, 'UNRESOLVED');
+    assert.equal(unrTwin.result.f5s1Core, 'UNRESOLVED');
+});
+
+test('F5-S1 overlay review adapter negative controls: forged bundle, tampered pinsDigest, and non-COMPUTED calendar downgrade', () => {
+    const overlay = loadWave2F5S1OverlayReview(root);
+    const ws2 = JSON.parse(fs.readFileSync(path.join(root, WS2_F5S1_REVIEW_PATH), 'utf8'));
+    const negSexCast = ws2.witnesses.find(w => w.id === 'W-F5S1-NEG-SEX-PARITY').cast;
+
+    // Plain-object clone bypasses the module-private WeakSet and must be rejected.
+    const forgedBundle = structuredClone(overlay);
+    assert.throws(() => evaluateWave2F5S1Witness(negSexCast, forgedBundle), /OVERLAY_UNVERIFIED_BUNDLE/);
+    assert.throws(() => evaluateWave2F5S1Witness(negSexCast, {
+        schema: overlay.schema,
+        pinsVerified: true,
+        nonPromotionGuard: { ...overlay.nonPromotionGuard },
+    }), /OVERLAY_UNVERIFIED_BUNDLE/);
+
+    // Tampered pinsDigest or mutated pins body must fail closed.
+    const rawPins = JSON.parse(fs.readFileSync(path.join(root, OVERLAY_PINS_REL_PATH), 'utf8'));
+    assert.throws(
+        () => loadWave2F5S1OverlayReview(root, { pinsDoc: { ...structuredClone(rawPins), pinsDigest: '0'.repeat(64) } }),
+        /OVERLAY_PINS_DIGEST_MISMATCH/,
+    );
+    const mutatedPins = structuredClone(rawPins);
+    mutatedPins.overlays['F5-S1'].overlayPins.unit = 'f'.repeat(64);
+    assert.throws(
+        () => loadWave2F5S1OverlayReview(root, { pinsDoc: mutatedPins }),
+        /OVERLAY_PINS_DIGEST_MISMATCH/,
+    );
+
+    // Caller may downgrade a COMPUTED witness, but can never upgrade a non-COMPUTED boundary date to COMPUTED.
+    const downgraded = evaluateWave2F5S1Witness(negSexCast, overlay, { calendarCertainty: 'BOUNDARY_UNCERTAIN' });
+    assert.equal(downgraded.calendarCertainty, 'BOUNDARY_UNCERTAIN');
+    assert.equal(downgraded.frozenCore, 'NOT_EVALUABLE');
+    assert.equal(downgraded.f5s1Core, 'NOT_EVALUABLE');
+    assert.equal(downgraded.observed, null);
+    assert.deepEqual(downgraded.tptcFourSat, []);
+    assert.deepEqual(downgraded.tptcSixSat, []);
+
+    const [uncertainYear, uncertainMonth, uncertainDay] = b3UncertainSpans()[0].from.split('-').map(Number);
+    const uncertainCast = { year: uncertainYear, month: uncertainMonth, day: uncertainDay, hour: 12, gender: 1 };
+    const noUpgrade = evaluateWave2F5S1Witness(uncertainCast, overlay, { calendarCertainty: 'COMPUTED' });
+    assert.equal(noUpgrade.calendarCertainty, 'BOUNDARY_UNCERTAIN');
+    assert.equal(noUpgrade.frozenCore, 'NOT_EVALUABLE');
+    assert.equal(noUpgrade.f5s1Core, 'NOT_EVALUABLE');
+    assert.equal(noUpgrade.observed, null);
+    assert.deepEqual(noUpgrade.tptcFourSat, []);
+    assert.deepEqual(noUpgrade.tptcSixSat, []);
 });
