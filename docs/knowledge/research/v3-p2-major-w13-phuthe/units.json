@@ -1,0 +1,1473 @@
+{
+  "schema": "b3.major-completion-p2-source-units/1",
+  "scope": "PROPOSED_NOT_REGISTERED_WITHHELD",
+  "method": "EXPLICIT_CT13_PURE_J2",
+  "releaseAuthority": "NONE",
+  "source": {
+    "sourceId": "ziwei-quanshu-iztro-transcription",
+    "editionId": "iztro-juan2-2f00e2ab0c80",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+    "witnessFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION",
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "independentOfJ2": null
+  },
+  "units": [
+    {
+      "unitId": "P2:tu_vi:phu_the:2",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "tu_vi",
+      "palace": "phu_the",
+      "supporting": false,
+      "cohostStarId": "thien_phu",
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 577,
+        "lfLineSha256": "0283dcbe613ebda2617200c8509249c718b46a94071ef0a402ff11fbdfd432e0"
+      },
+      "clause": "天府同諧老",
+      "gloss": "Tử Vi đồng cung Thiên Phủ tại cung Phu Thê: sách cổ luận vợ chồng sống hòa hợp đến già (giai lão).",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "MARRIAGE",
+        "KIN"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "phu_the",
+            "starId": "tu_vi"
+          },
+          {
+            "op": "same_palace",
+            "target": "phu_the",
+            "starIds": [
+              "tu_vi",
+              "thien_phu"
+            ]
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "or",
+        "items": [
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "linh_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "dia_kiep"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "opposite",
+                    "target": "phu_the",
+                    "starIds": [
+                      "kinh_duong"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "phu_the",
+                    "starIds": [
+                      "da_la"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "phu_the",
+                    "starIds": [
+                      "hoa_tinh"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "phu_the",
+                    "starIds": [
+                      "linh_tinh"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "phu_the",
+                    "starIds": [
+                      "dia_khong"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "phu_the",
+                    "starIds": [
+                      "dia_kiep"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "formation"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "van_xuong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "van_khuc"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "ta_phu"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "huu_bat"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "loc_ton"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "thien_khoi"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "thien_viet"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "kinh_duong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "da_la"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "hoa_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "linh_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "dia_khong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "dia_kiep"
+                  }
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "formation"
+              }
+            ]
+          }
+        ]
+      },
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "or",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0]",
+          "op": "or",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[2]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[3]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[4]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[5]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1]",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0]",
+          "op": "or",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0].items[0]",
+          "op": "opposite",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0].items[1]",
+          "op": "opposite",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0].items[2]",
+          "op": "opposite",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0].items[3]",
+          "op": "opposite",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0].items[4]",
+          "op": "opposite",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0].items[5]",
+          "op": "opposite",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[1]",
+          "op": "unresolved",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2]",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0]",
+          "op": "or",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[2]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[3]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[4]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[5]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[6]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[7]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[8]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[9]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[10]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[11]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[12]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[1]",
+          "op": "unresolved",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "W13-1 P6C-T009 pure-J2 unit. Asymmetric pair: reciprocal Thiên Phủ entry J2:584 does not mention Tử Vi co-host. Trailing clause 加羊陀火鈴亦刑 guarded by standard adverse-star/CO-1 exclusion.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02",
+        "MDC-P2SETS/1#P2-KONG",
+        "MDC-P2SETS/1#P2-SISHA"
+      ]
+    },
+    {
+      "unitId": "P2:pha_quan:phu_the:3",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "pha_quan",
+      "palace": "phu_the",
+      "supporting": false,
+      "cohostStarId": "liem_trinh",
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 591,
+        "lfLineSha256": "ea22e0c967cc93de13b97ae477c946b3a4e0b5604f3a47b81b3866b35d849e1c"
+      },
+      "clause": "廉貞亦克且欠和",
+      "gloss": "Phá Quân đồng cung Liêm Trinh tại cung Phu Thê: sách cổ luận cũng có hình khắc và lại thiếu hòa thuận.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "MARRIAGE",
+        "KIN"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "phu_the",
+            "starId": "pha_quan"
+          },
+          {
+            "op": "same_palace",
+            "target": "phu_the",
+            "starIds": [
+              "pha_quan",
+              "liem_trinh"
+            ]
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "or",
+        "items": [
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "linh_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "dia_kiep"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "opposite",
+                    "target": "phu_the",
+                    "starIds": [
+                      "kinh_duong"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "phu_the",
+                    "starIds": [
+                      "da_la"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "phu_the",
+                    "starIds": [
+                      "hoa_tinh"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "phu_the",
+                    "starIds": [
+                      "linh_tinh"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "phu_the",
+                    "starIds": [
+                      "dia_khong"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "phu_the",
+                    "starIds": [
+                      "dia_kiep"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "formation"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "van_xuong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "van_khuc"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "ta_phu"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "huu_bat"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "loc_ton"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "thien_khoi"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "thien_viet"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "kinh_duong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "da_la"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "hoa_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "linh_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "dia_khong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "dia_kiep"
+                  }
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "formation"
+              }
+            ]
+          }
+        ]
+      },
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "or",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0]",
+          "op": "or",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[2]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[3]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[4]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[5]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1]",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0]",
+          "op": "or",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0].items[0]",
+          "op": "opposite",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0].items[1]",
+          "op": "opposite",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0].items[2]",
+          "op": "opposite",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0].items[3]",
+          "op": "opposite",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0].items[4]",
+          "op": "opposite",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0].items[5]",
+          "op": "opposite",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[1]",
+          "op": "unresolved",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2]",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0]",
+          "op": "or",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[2]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[3]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[4]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[5]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[6]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[7]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[8]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[9]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[10]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[11]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[12]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[1]",
+          "op": "unresolved",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "W13-1 P6C-T009 pure-J2 unit. Preserves classic adverse khắc/khiếm hòa polarity without softening. Asymmetric one-side-only pair: corrupt neighbour J2:583 (Liêm Trinh entry) omits Phá Quân.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02",
+        "MDC-P2SETS/1#P2-KONG",
+        "MDC-P2SETS/1#P2-SISHA"
+      ]
+    },
+    {
+      "unitId": "P2:that_sat:phu_the:2",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "that_sat",
+      "palace": "phu_the",
+      "supporting": false,
+      "cohostStarId": "vu_khuc",
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 590,
+        "lfLineSha256": "bc6fc6cdeb4b8e1886ad29040811894a574ab97ee3039cc31790ba068221cf33"
+      },
+      "clause": "武曲同亦克，或遲娶免刑",
+      "gloss": "Thất Sát đồng cung Vũ Khúc tại cung Phu Thê: sách cổ luận cũng có hình khắc, hoặc lấy muộn thì tránh được hình khắc.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "MARRIAGE",
+        "KIN"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "phu_the",
+            "starId": "that_sat"
+          },
+          {
+            "op": "same_palace",
+            "target": "phu_the",
+            "starIds": [
+              "that_sat",
+              "vu_khuc"
+            ]
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "or",
+        "items": [
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "linh_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "dia_kiep"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "opposite",
+                    "target": "phu_the",
+                    "starIds": [
+                      "kinh_duong"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "phu_the",
+                    "starIds": [
+                      "da_la"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "phu_the",
+                    "starIds": [
+                      "hoa_tinh"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "phu_the",
+                    "starIds": [
+                      "linh_tinh"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "phu_the",
+                    "starIds": [
+                      "dia_khong"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "phu_the",
+                    "starIds": [
+                      "dia_kiep"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "formation"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "van_xuong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "van_khuc"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "ta_phu"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "huu_bat"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "loc_ton"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "thien_khoi"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "thien_viet"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "kinh_duong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "da_la"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "hoa_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "linh_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "dia_khong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "dia_kiep"
+                  }
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "formation"
+              }
+            ]
+          }
+        ]
+      },
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "or",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0]",
+          "op": "or",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[2]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[3]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[4]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[5]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1]",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0]",
+          "op": "or",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0].items[0]",
+          "op": "opposite",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0].items[1]",
+          "op": "opposite",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0].items[2]",
+          "op": "opposite",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0].items[3]",
+          "op": "opposite",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0].items[4]",
+          "op": "opposite",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0].items[5]",
+          "op": "opposite",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[1]",
+          "op": "unresolved",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2]",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0]",
+          "op": "or",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[2]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[3]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[4]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[5]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[6]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[7]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[8]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[9]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[10]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[11]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[12]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[1]",
+          "op": "unresolved",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "W13-1 P6C-T009 pure-J2 unit. Preserves adverse khắc polarity and notes 遲娶免刑 as traditional descriptive qualifier without encoding an age threshold. Reciprocal Vũ Khúc entry is J2:581 (NOT J2:580).",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02",
+        "MDC-P2SETS/1#P2-KONG",
+        "MDC-P2SETS/1#P2-SISHA"
+      ]
+    }
+  ]
+}

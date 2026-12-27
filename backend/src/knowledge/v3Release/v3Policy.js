@@ -38,6 +38,8 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  "fe7b0d3cbb068024c1087a70cfa913a9617c29f98d523c125e4fc92ab2efc837",
  // Served under dual adoption records (MDC-D1-D6/1#D1 + MDC-D8A/1#D8A-SOLO): Thái Dương 02a.
  "813b34d69a7130e4ed6bb88331657c4b774575bca9c3fea36737b4b9d1f063a3",
+ // Served under tri-record adoption (MDC-BR-COMPLETE/1#BR-MV-PAIR + MDC-D1-D6/1#D1 + MDC-D1-D6/1#DN-COMBINED + MDC-D8A/1#D8A-SOLO): Thái Dương 06a.
+ "ac16448caa62423181d5a1166cd85c8be20b9c3d47a6b1fbd138094ccda707b8",
  // Ref001 co-host cohort (ref001-cohost-1): pha_quan phu_the 2, tham_lang phuc_duc 3, liem_trinh phuc_duc 5.
  "9c93d4e8e4ce8cbf1004525a68d8f528f8cbb1c0f3cdbcea48c518b13932f790","88e59b8a18dfb790fe404fd8f19dbf4a20118a4fd3a83b9c6db6dc94f51fc392","1d6c63e7a76487e499ae083eaf0316fdc1dd8326bbf35d5a1b2f2f4c48da0c35",
  // One bounded prepared palace registration: Thất Sát / Thiên Di :5. No editorial approval is supplied.

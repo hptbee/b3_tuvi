@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDp0aGFpX2R1b25nOjA2YQ",
+  "reviewedDigest": "a8a469bf24396adcaf504f66851d20d0486c5604076d9d0250c7701acb4f9b8a",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T15:57:26Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved. Verified M3:menh:thai_duong:06a (rev=2, digest a8a469bf24396adcaf504f66851d20d0486c5604076d9d0250c7701acb4f9b8a) directly against J2-163, J2-164 (廟旺終身富貴 and 夜生陷日生廟旺), J2-165..170 seat-grade lines, pinned domain-contract adoption records, and empirical 144-cell hour-by-branch plus 12-hour absent runtime execution. All 7 rubric dimensions PASS.",
+  "provenanceEvidence": "Independent Antigravity subagent editorial review session f3891c0d-c857-4501-9b66-7564e3cc0b55 (profile carbon-high-editorial, model gemini-4-carbon-high, provider google), transcript.jsonl sha256=d34ff59feff2d874f037f0a9f5d4a316b978d2e142937d07a4dd152424c35def, transcript_full.jsonl sha256=ad913dfbce175ba9b8f69701a9b654ef35f0c6530cc85d21d6306036be5c600f, apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME. Isolated from content authoring under b3-release-policy/3.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

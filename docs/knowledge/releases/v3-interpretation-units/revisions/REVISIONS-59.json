@@ -1,0 +1,180 @@
+{
+  "schema": "b3.v3-editorial-revisions/1",
+  "libraryId": "v3-interpretation-units",
+  "policy": "b3-release-policy/3",
+  "revisions": [
+    {
+      "starId": "v3u-TTM6bWVuaDp0aGFpX2R1b25nOjA2YQ",
+      "baseDigest": "ad50804d4add01009d0d668a2bc1b5638bf70df0d5497260e34f4043a6660b9d",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-TTM6bWVuaDp0aGFpX2R1b25nOjA2YQ-ad50804d4add.json",
+      "editorial": {
+        "paragraphs": [
+          "Toàn Thư chép trong phần mở đầu mục sao Thái Dương ở cung Mệnh: “miếu vượng chung thân phú quý”. Nghĩa là khi sao Thái Dương ở vị trí miếu hoặc vượng tại cung Mệnh thì theo lời sách suốt đời giàu sang, phú quý."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi cả ba điều sau cùng đúng: sao Thái Dương tọa thủ ở cung Mệnh; Thái Dương là chính tinh duy nhất tại cung Mệnh; và độ sáng của Thái Dương đạt mức miếu hoặc vượng theo bảng độ sáng trong Toàn Thư quyển 2 kết hợp quy tắc giờ sinh ngày – đêm đang áp dụng. Theo quy tắc ngày – đêm hiện hành, hệ thống chỉ xác định chắc chắn giờ Ngọ là ban ngày và giờ Tý là ban đêm; mười giờ sinh còn lại (Sửu, Dần, Mão, Thìn, Tị, Mùi, Thân, Dậu, Tuất, Hợi) được giữ chưa xác định để tránh suy đoán ranh giới sáng tối. Vì Thái Dương ở Mão và Dần luôn đồng cung chính tinh khác (lần lượt Thiên Lương và Cự Môn), nên trên thực tế lá số, lời này chỉ khớp khi sinh giờ Ngọ và Thái Dương đứng một mình tại Mệnh ở Thìn, Tị hoặc Ngọ. Khi Mệnh còn chính tinh khác, khi sinh vào mười giờ chưa mở ranh giới, khi sinh giờ Tý, hoặc khi sinh giờ Ngọ nhưng Thái Dương ở cung khác miếu vượng, hệ thống giữ trạng thái chưa giải quyết và không tự động đưa ra lời này.",
+        "exclusionVi": "Câu gốc này không nêu trường hợp loại trừ riêng, cũng không kèm điều kiện bắt buộc về năm sinh hay giới tính.",
+        "cautionVi": "Đây là cách nói biểu tượng truyền thống của sách cổ về phú quý, không phải lời khẳng định hay bảo đảm chắc chắn về giàu nghèo cho bất kỳ cá nhân nào. Việc xét độ sáng miếu – vượng theo quy tắc ngày/đêm và giới hạn Thái Dương đứng một mình tại Mệnh là quy ước thống nhất của trang.",
+        "detailVi": "Nguyên văn nằm ở phần mở đầu mục sao Thái Dương trong quyển 2. Trong cùng đoạn mở đầu còn có nhiều vế khác nói về hãm địa, hóa kỵ, tuổi sinh, giới tính và các sao sát trợ; những vế đó được tách thành đơn vị riêng chứ không gộp vào câu này.",
+        "relationNoticeVi": "Phần đánh giá độ sáng của lời này dùng bảng của Toàn Thư quyển 2 (Mão miếu; Dần, Thìn, Tị, Ngọ vượng), khác với nhãn độ sáng theo Tân Biên hiển thị trên lá số ở một số cung (như Tị và Ngọ: Toàn Thư ghi vượng còn Tân Biên ghi miếu; Mão: Toàn Thư ghi miếu còn Tân Biên ghi vượng; Sửu: Toàn Thư ghi hãm còn Tân Biên ghi đắc địa). Do ranh giới ngày – đêm chỉ mở tại giờ Ngọ và giờ Tý, các trường hợp sinh giờ Ngọ với Thái Dương đơn thủ ở Thìn, Tị hoặc Ngọ mới khớp hoàn toàn. Các lời luận khác về Thái Dương khi đồng cung chính tinh khác hoặc ở cung hãm được đọc tách biệt và không cộng trừ với lời này.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Thái Dương, phần mở đầu.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "9820627e3297c26cfa420484ac75e13d451f8993019b8db7c572aec100e86119",
+          "sourceIds": [
+            "J2-163",
+            "J2-164",
+            "J2-165",
+            "J2-166",
+            "J2-167",
+            "J2-168",
+            "J2-169",
+            "J2-170",
+            "W2C-UNITS",
+            "EDITORIAL-POLICY",
+            "D8A-ADOPTION",
+            "BR-COMPLETE-ADOPTION",
+            "D1-ADOPTION"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "cd9f1d978b6e040b42271a1521f67bc901298049c5aa2d6c1db298eea249b4ac",
+          "sourceIds": [
+            "J2-163",
+            "J2-164",
+            "J2-165",
+            "J2-166",
+            "J2-167",
+            "J2-168",
+            "J2-169",
+            "J2-170",
+            "W2C-UNITS",
+            "EDITORIAL-POLICY",
+            "D8A-ADOPTION",
+            "BR-COMPLETE-ADOPTION",
+            "D1-ADOPTION"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "58c51e7b80ddb2d32f458a6b79a12a0b842951ca5ea70d6fb581b3542b669686",
+          "sourceIds": [
+            "J2-163",
+            "J2-164",
+            "J2-165",
+            "J2-166",
+            "J2-167",
+            "J2-168",
+            "J2-169",
+            "J2-170",
+            "W2C-UNITS",
+            "EDITORIAL-POLICY",
+            "D8A-ADOPTION",
+            "BR-COMPLETE-ADOPTION",
+            "D1-ADOPTION"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "e648cd44735bab4b457e166db086dd5a4199faf240efddd115eabe5350bb5f0d",
+          "sourceIds": [
+            "J2-163",
+            "J2-164",
+            "J2-165",
+            "J2-166",
+            "J2-167",
+            "J2-168",
+            "J2-169",
+            "J2-170",
+            "W2C-UNITS",
+            "EDITORIAL-POLICY",
+            "D8A-ADOPTION",
+            "BR-COMPLETE-ADOPTION",
+            "D1-ADOPTION"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "525105241f79e19fe27184e59258ad639d8b058ce8443a987625c1bd6302e2db",
+          "sourceIds": [
+            "J2-163",
+            "J2-164",
+            "J2-165",
+            "J2-166",
+            "J2-167",
+            "J2-168",
+            "J2-169",
+            "J2-170",
+            "W2C-UNITS",
+            "EDITORIAL-POLICY",
+            "D8A-ADOPTION",
+            "BR-COMPLETE-ADOPTION",
+            "D1-ADOPTION"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "a2c820d36665f30e9cf4c981269ec00eecdcb56c2602c9f8118374fd4f557f5f",
+          "sourceIds": [
+            "J2-163",
+            "J2-164",
+            "J2-165",
+            "J2-166",
+            "J2-167",
+            "J2-168",
+            "J2-169",
+            "J2-170",
+            "W2C-UNITS",
+            "EDITORIAL-POLICY",
+            "D8A-ADOPTION",
+            "BR-COMPLETE-ADOPTION",
+            "D1-ADOPTION"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "5673915cb2667a15e7fa549a07297e3fe8c36d19f92d8a9a04867bc4c3af85fe",
+          "sourceIds": [
+            "J2-163",
+            "J2-164",
+            "J2-165",
+            "J2-166",
+            "J2-167",
+            "J2-168",
+            "J2-169",
+            "J2-170",
+            "W2C-UNITS",
+            "EDITORIAL-POLICY",
+            "D8A-ADOPTION",
+            "BR-COMPLETE-ADOPTION",
+            "D1-ADOPTION"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "J2-163",
+            "J2-164",
+            "J2-165",
+            "J2-166",
+            "J2-167",
+            "J2-168",
+            "J2-169",
+            "J2-170",
+            "W2C-UNITS",
+            "EDITORIAL-POLICY",
+            "D8A-ADOPTION",
+            "BR-COMPLETE-ADOPTION",
+            "D1-ADOPTION"
+          ]
+        }
+      ],
+      "rationale": "Resolve rejection findings from session abe406cd-c3f8-4cc1-8f31-759f89e717e4: accurately scope DN-COMBINED to the giờ Ngọ / giờ Tý boundary (10 other birth hours remain UNRESOLVED; solo seats Thìn, Tị, Ngọ at giờ Ngọ; giờ Ngọ at non-miếu/vượng seats remain UNRESOLVED) and explicitly attribute evaluation brightness to Toàn Thư quyển 2 vs displayed Tân Biên labels (Tị, Ngọ, Mão, Sửu)."
+    }
+  ]
+}

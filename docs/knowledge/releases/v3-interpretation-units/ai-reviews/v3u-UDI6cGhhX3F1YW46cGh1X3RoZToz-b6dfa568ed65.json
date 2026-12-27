@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6cGhhX3F1YW46cGh1X3RoZToz",
+  "reviewedDigest": "b6dfa568ed65c8e75ecd7d769adc7397f0fe2266181bc629eb0f4e3269092b61",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T15:27:45Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved. Verified P2:pha_quan:phu_the:3 directly against J2-576, J2-591 (廉貞亦克且欠和), and J2-583 (corrupt Liêm Trinh Phu Thê line omitting Phá Quân). Sino-Vietnamese, Mão/Dậu co-location, conditionVi/exclusionVi matching AST and tam hợp non-evaluation, unsoftened adverse polarity per OD-INTERP-02, neutral J2-583 asymmetry disclosure, clean Vietnamese tone marks, and unresolved source/rights disclosures all pass.",
+  "provenanceEvidence": "Independent Antigravity subagent editorial review session abe406cd-c3f8-4cc1-8f31-759f89e717e4 (profile carbon-high-editorial, model gemini-4-carbon-high, provider google), transcript.jsonl sha256=1a6fe574b48fd826890fadb8509548d6fb710c4bdbd6f6e8f5be91b0b126b4e0, transcript_full.jsonl sha256=27421452a721d64ef89131cbfde058f3de63a59b1958f3f5b3967dc301975a5f, apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME. Isolated from content authoring under b3-release-policy/3.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,525 @@
+{
+  "schema": "b3.v3-wave-editorial-candidates/2",
+  "cohortId": "major-w13-phuthe-3",
+  "about": "W13-1 (P6C-T009) pure-J2 Phu Thê co-host contextual readings under MDC-CT13/1#OD-CT13-02 + MDC-P2SETS/1#P2-KONG + MDC-P2SETS/1#P2-SISHA.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-argon",
+    "model": "gemini-neon-execution"
+  },
+  "unitsRef": {
+    "path": "docs/knowledge/research/v3-p2-major-w13-phuthe/units.json",
+    "sha256": "6ffb0bcba636fde66019570dd21fc313a9eb041ab0714eac8f7736acad53985f"
+  },
+  "sources": [
+    {
+      "id": "J2-576",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 576,
+      "endLine": 576,
+      "sha256": "1ee5c0bb025c4412e10aa22dc76650942a4ea2cc7dc1a0909d3b7f42c714d7f0",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "夫妻宮 ​",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-577",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 577,
+      "endLine": 577,
+      "sha256": "0283dcbe613ebda2617200c8509249c718b46a94071ef0a402ff11fbdfd432e0",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "紫微晚聘諧老性剛，天府同諧老，天相同年少，破軍同刑克，加羊陀火鈴亦刑，貪狼同有吉星免刑。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-581",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 581,
+      "endLine": 581,
+      "sha256": "30ef84d4f89604bec8f926637cde8d7623e2be5fd62683916c8016d0c59eba2d",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "武曲背克宜遲娶，同年夫婦也相當，加吉星因妻得財，兇娶因妻去產，貪狼同招遲無刑七殺同克二三妻，加羊陀火鈴空劫更克。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-583",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 583,
+      "endLine": 583,
+      "sha256": "fd482629c88c8266c1f5f408c202731c19a43259b710ae8ed6817a37fae166da",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "廉貞三度作新郎，即貪狼同愈克七殺同亦刑，且欠和加，羊陀火鈴主生離，府諧老性剛者無克。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-584",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 584,
+      "endLine": 584,
+      "sha256": "bfbd111110e4565f2079795cdbc40ef46ad06c587ac7022f96a0c57081ac7c37",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "天府相生寵愛夫主貴，見羊陀火鈴空劫遲娶免刑，晚娶得諧老。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-590",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 590,
+      "endLine": 590,
+      "sha256": "bc6fc6cdeb4b8e1886ad29040811894a574ab97ee3039cc31790ba068221cf33",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "七殺早克，武曲同亦克，或遲娶免刑，廉貞主生離，加羊陀火鈴空劫克三妻。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-591",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 591,
+      "endLine": 591,
+      "sha256": "ea22e0c967cc93de13b97ae477c946b3a4e0b5604f3a47b81b3866b35d849e1c",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "破軍男女俱克別聚主生離，武曲同克三，廉貞亦克且欠和，紫微同宜年長之妻。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "MAJOR-CT13-UNITS",
+      "path": "docs/knowledge/research/v3-p2-major-w13-phuthe/units.json",
+      "sha256": "6ffb0bcba636fde66019570dd21fc313a9eb041ab0714eac8f7736acad53985f",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "source_units"
+    },
+    {
+      "id": "DECISION-RECORD:CT13",
+      "path": "docs/planning/adoption/v2/CT13.ai-delegated.v2.json",
+      "sha256": "a7cbc6d77ded2a4b3cf93dc58c8a78be368d24b7898f172fe89e887bb307b8d2",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "ai_delegated_decision_record"
+    },
+    {
+      "id": "DECISION-RECORD:P2-SETS",
+      "path": "docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json",
+      "sha256": "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "ai_delegated_decision_record"
+    }
+  ],
+  "candidates": [
+    {
+      "unitId": "P2:tu_vi:phu_the:2",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "tu_vi",
+        "functionPalaceId": "phu_the",
+        "cohostStarIds": [
+          "thien_phu"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "major-w13-phuthe-tu_vi-phu-the-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-CT13/1#OD-CT13-02",
+          "MDC-P2SETS/1#P2-KONG",
+          "MDC-P2SETS/1#P2-SISHA"
+        ],
+        "adoptionRecordSha256s": [
+          "a7cbc6d77ded2a4b3cf93dc58c8a78be368d24b7898f172fe89e887bb307b8d2",
+          "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+        ]
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Phu Thê, mục sao Tử Vi ghi khi Tử Vi đồng cung với Thiên Phủ thì “thiên phủ đồng hài lão”, nghĩa là vợ chồng gắn bó, sống với nhau đến tuổi già."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Tử Vi và sao Thiên Phủ cùng tọa thủ tại cung Phu Thê (hai sao này chỉ đồng cung ở Dần hoặc Thân theo cách an sao truyền thống).",
+        "exclusionVi": "Nếu tại cung Phu Thê xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), lời luận không được áp dụng. Nếu một trong các sát tinh đó đứng ở cung đối diện (đối cung xung chiếu), hoặc tại cung Phu Thê có thêm phụ tinh thuộc nhóm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt, hệ thống giữ trạng thái chưa giải quyết do phạm vi cách cục. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận thuận lợi theo truyền thống về độ bền hôn nhân, không phải bảo đảm tuyệt đối cho mọi lá số. Khi gặp sát tinh hội hợp, câu gốc ở mục Tử Vi có nhắc đến hình khắc và được giữ rào cản an toàn ở điều kiện loại trừ.",
+        "detailVi": "Nguyên văn đặt vế đồng cung Thiên Phủ ngay trong câu mở đầu mục sao Tử Vi tại cung Phu Thê, không kèm điều kiện độ sáng hay năm sinh riêng cho vế này.",
+        "relationNoticeVi": "Mục sao Thiên Phủ tại cung Phu Thê không nhắc lại cặp đồng cung Tử Vi; đây là ghi chép một chiều từ mục Tử Vi và được giữ minh bạch để đối chiếu, không tự động gộp hay cộng trừ với lời Thiên Phủ.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Phu Thê, mục sao Tử Vi.",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "25ef59ba0a55a83c3b0c4864ee3be568046884f2d700964a3f711a6012226750",
+          "sourceIds": [
+            "J2-576",
+            "J2-577",
+            "J2-584",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "ed33608f593c3947de0b9e9e9c966847a30518f7edc48fd0da02bbc58d3b4cea",
+          "sourceIds": [
+            "J2-576",
+            "J2-577",
+            "J2-584",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "5179a110bbc2d6f5fdcadd637ec934a02eaf186ac9c0d72047d04bfd9619fe7c",
+          "sourceIds": [
+            "J2-576",
+            "J2-577",
+            "J2-584",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "6f5d54f1ecdad6800f71083397ba9a2d3e9d65280abc5a64e65f442ac56bd3be",
+          "sourceIds": [
+            "J2-576",
+            "J2-577",
+            "J2-584",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "3ea1bdb740275881a4c266b7c50f9cc6f7c1882a8e3180b93a4449ca8db2aa5a",
+          "sourceIds": [
+            "J2-576",
+            "J2-577",
+            "J2-584",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "e96c43f7fe5bce9814a3ad212f189748bbb7cf9902687889076ca907c3c2a641",
+          "sourceIds": [
+            "J2-576",
+            "J2-577",
+            "J2-584",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "51c543ac89ebdb1841de0ad5d022e6f719def976fa07aebbe3d8be9dddd81f47",
+          "sourceIds": [
+            "J2-576",
+            "J2-577",
+            "J2-584",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "8d9782ab3cfc828652d35ed1c14fd1b95b5a06830be01ced2c3d4bdfea38d2f2",
+          "sourceIds": [
+            "J2-576",
+            "J2-577",
+            "J2-584",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2:pha_quan:phu_the:3",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "pha_quan",
+        "functionPalaceId": "phu_the",
+        "cohostStarIds": [
+          "liem_trinh"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "major-w13-phuthe-pha_quan-phu-the-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-CT13/1#OD-CT13-02",
+          "MDC-P2SETS/1#P2-KONG",
+          "MDC-P2SETS/1#P2-SISHA"
+        ],
+        "adoptionRecordSha256s": [
+          "a7cbc6d77ded2a4b3cf93dc58c8a78be368d24b7898f172fe89e887bb307b8d2",
+          "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+        ]
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Phu Thê, mục sao Phá Quân ghi khi Phá Quân đồng cung với Liêm Trinh thì “diệc khắc thả khiếm hòa”, nghĩa là đường vợ chồng cũng có sự hình khắc và lại thiếu hòa thuận."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Phá Quân và sao Liêm Trinh cùng tọa thủ tại cung Phu Thê (hai sao này chỉ đồng cung ở Mão hoặc Dậu theo cách an sao truyền thống).",
+        "exclusionVi": "Nếu tại cung Phu Thê xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), lời luận không được áp dụng theo hàng rào an toàn chung. Nếu một trong các sát tinh đó đứng ở cung đối diện (đối cung xung chiếu), hoặc tại cung Phu Thê có thêm phụ tinh nhóm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt, hệ thống giữ trạng thái chưa giải quyết do phạm vi cách cục. Các sao ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận bất lợi theo truyền thống được giữ nguyên sắc thái gốc, không làm nhẹ ý hình khắc hay thiếu hòa thuận, và không phải dự đoán tất yếu về tan vỡ hay biến cố cá nhân.",
+        "detailVi": "Câu gốc nằm trong mục sao Phá Quân tại cung Phu Thê, không kèm điều kiện độ sáng hay tuổi kết hôn riêng. Rào cản an toàn với lục sát tinh và phụ tinh được giữ thống nhất với các quy tắc đồng cung khác.",
+        "relationNoticeVi": "Mục sao Liêm Trinh tại cung Phu Thê trong bản chép này có dấu hiệu lỗi sao chép và không ghi cặp đồng cung với Phá Quân; vì vậy đây là ghi chép một chiều từ phía Phá Quân và không được tự động gộp với lời Liêm Trinh.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Phu Thê, mục sao Phá Quân.",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "f52e11aab7448d28ee99ce4feb2bfbe290fe9e746d9007325d01893e206f3eed",
+          "sourceIds": [
+            "J2-576",
+            "J2-583",
+            "J2-591",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "dbf5a449211313403faf0fba66665d71af7e6180e3a5af08f58a5b466c247465",
+          "sourceIds": [
+            "J2-576",
+            "J2-583",
+            "J2-591",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "05e1badae5079cfec4ca288f01c974ec6e48e492b42d4e99c0ddaa458576cc97",
+          "sourceIds": [
+            "J2-576",
+            "J2-583",
+            "J2-591",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "07e1e593b1278cf64345c64e505e88d602f105e6c5b450ddf46808735877de41",
+          "sourceIds": [
+            "J2-576",
+            "J2-583",
+            "J2-591",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "e7f127a74ef22db364ee9caa80688611bb72f88cdc818021e9aab8aa5be2ff7f",
+          "sourceIds": [
+            "J2-576",
+            "J2-583",
+            "J2-591",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "884b7c7d41295c09f022f560865868133e8cf1a92c6c1aed6c646058123f6597",
+          "sourceIds": [
+            "J2-576",
+            "J2-583",
+            "J2-591",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "a33acbd5dbdde6836a5d9c45c9632c720538e9c45e25de7fe41c16df87b22feb",
+          "sourceIds": [
+            "J2-576",
+            "J2-583",
+            "J2-591",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "8d9782ab3cfc828652d35ed1c14fd1b95b5a06830be01ced2c3d4bdfea38d2f2",
+          "sourceIds": [
+            "J2-576",
+            "J2-583",
+            "J2-591",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2:that_sat:phu_the:2",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "that_sat",
+        "functionPalaceId": "phu_the",
+        "cohostStarIds": [
+          "vu_khuc"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "major-w13-phuthe-that_sat-phu-the-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-CT13/1#OD-CT13-02",
+          "MDC-P2SETS/1#P2-KONG",
+          "MDC-P2SETS/1#P2-SISHA"
+        ],
+        "adoptionRecordSha256s": [
+          "a7cbc6d77ded2a4b3cf93dc58c8a78be368d24b7898f172fe89e887bb307b8d2",
+          "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+        ]
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Phu Thê, mục sao Thất Sát ghi khi Thất Sát đồng cung với Vũ Khúc thì “diệc khắc, hoặc trì thú miễn hình”, nghĩa là đường vợ chồng cũng có hình khắc, hoặc lấy muộn thì tránh được hình khắc."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Thất Sát và sao Vũ Khúc cùng tọa thủ tại cung Phu Thê (hai sao này chỉ đồng cung ở Mão hoặc Dậu theo cách an sao truyền thống).",
+        "exclusionVi": "Nếu tại cung Phu Thê xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), lời luận không được áp dụng theo hàng rào an toàn chung. Nếu một trong các sát tinh đó đứng ở cung đối diện (đối cung xung chiếu), hoặc tại cung Phu Thê có thêm phụ tinh nhóm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt, hệ thống giữ trạng thái chưa giải quyết do phạm vi cách cục. Các sao ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Sắc thái hình khắc được giữ nguyên theo đúng nguyên văn truyền thống, không làm nhẹ đi. Vế “lấy muộn thì tránh được hình khắc” là ghi chú mô tả cổ điển, không phải ngưỡng tuổi kết hôn được mã hóa hay khẳng định chắc chắn về đời sống hôn nhân.",
+        "detailVi": "Câu gốc không nêu ngưỡng tuổi cụ thể cho “trì thú”, cũng không kèm điều kiện độ sáng cho riêng cặp này. Trường hợp Vũ Khúc – Thất Sát gặp thêm sát tinh nặng được ghi ở đoạn sau của mục sao và không gộp vào điều kiện đơn vị này.",
+        "relationNoticeVi": "Tại mục sao Vũ Khúc cung Phu Thê, sách có lời đối chiếu tương ứng ghi cặp đồng cung Thất Sát khắc hai đến ba đời vợ; hai lời cùng chiều bất lợi nhưng khác mức độ diễn đạt và được trình bày tách bạch, không cộng trừ hay thay thế nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Phu Thê, mục sao Thất Sát.",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "0e915fce641b48c55dd30c53c15f16a1d3fe76dbce759acdc88b8b530758f638",
+          "sourceIds": [
+            "J2-576",
+            "J2-581",
+            "J2-590",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "23ff739e70b6df8618874f9a2b0b4fba456e6b9bd2cb4cbceef4a23a9b221c88",
+          "sourceIds": [
+            "J2-576",
+            "J2-581",
+            "J2-590",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "05e1badae5079cfec4ca288f01c974ec6e48e492b42d4e99c0ddaa458576cc97",
+          "sourceIds": [
+            "J2-576",
+            "J2-581",
+            "J2-590",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "9de57cd2c17d06fa5e95a2ac507b46bc33f4d571a9289af9d98a3e29a72e61ba",
+          "sourceIds": [
+            "J2-576",
+            "J2-581",
+            "J2-590",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "c7d1adfa212c99ae9c595995c0918212d5b9d7b0febfdf33b8efa1ddaeb905f5",
+          "sourceIds": [
+            "J2-576",
+            "J2-581",
+            "J2-590",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "5b1268eb3ab11b4c1f65be978874175febaba3d7f7519ff3260a43eeee04848f",
+          "sourceIds": [
+            "J2-576",
+            "J2-581",
+            "J2-590",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "5a342291607c7976f6d11e65165ea570fed04767216bbfd660f473ed7e5fcb20",
+          "sourceIds": [
+            "J2-576",
+            "J2-581",
+            "J2-590",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "8d9782ab3cfc828652d35ed1c14fd1b95b5a06830be01ced2c3d4bdfea38d2f2",
+          "sourceIds": [
+            "J2-576",
+            "J2-581",
+            "J2-590",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        }
+      ]
+    }
+  ]
+}
